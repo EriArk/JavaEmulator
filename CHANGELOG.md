@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-29 - Siemens firmware game and Motorola ELF checks
+
+**Reference tests.** Siemens 3D Rally ran with steering and game audio in the CX70 v56 firmware on Retroid using the upstream emulator. An on-device probe identified a Memory64 limitation in the installed Android WebView. Recorded two Motorola native game fixtures for a future ElfPack runtime. [Siemens](docs/checks/2026-11-29-siemens.md) · [Motorola](docs/checks/2026-11-29-p2k.md)
+
 ## 2026-11-29 - Playable classic BlackBerry COD games
 
 **Private combined ARM64 build, source on main.** Added the BlackBerry OS library, sibling-module import, game artwork, keyboard and controller mapping, shared display settings and per-game RMS storage. Arkanoid DX played with sound and scored 100 points on Retroid. Assassin’s Creed II reached playable Venice. [Checks and screenshots](docs/checks/2026-11-29-blackberry.md)
