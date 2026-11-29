@@ -1,6 +1,6 @@
 # Classic BlackBerry game packages on 2026-11-29
 
-Compared three user-supplied game editions. The two COD games contain RIM bytecode. Castlevania ships as an ordinary Java ME MIDlet. The private ARM64 installation on Retroid Pocket Classic still has 59 platforms. The existing Java ME runtime handled Castlevania.
+Compared three user-supplied game editions. The two COD games contain RIM bytecode. Castlevania ships as an ordinary Java ME MIDlet. The initial package checks used the 59-platform build. The existing Java ME runtime handled Castlevania.
 
 | Package | Verified result |
 | --- | --- |
@@ -18,7 +18,7 @@ Both COD main modules resolve their loader entry to `javax.microedition.midlet.M
 | Wait until presentation 125 | [Language menu with English selected](../../screenshots/development/2026-11-29-blackberry/arkanoid-language.png). |
 | Inject MIDP Down at presentation 120, release on the next frame | [Deutsch selected at presentation 125](../../screenshots/development/2026-11-29-blackberry/arkanoid-language-down.png). The changed frame also matched Linux. |
 
-On Retroid the game created RMS stores `Cfg` and `HiS` and wrote one record to `HiS`. Confirming the language on Linux reached an unimplemented `java.lang.String` constructor. The first playable level, sound, physical and touch controls, and in-app COD import remain open. Assassin's Creed II has package and linker checks only. The separate Castlevania JAR ran through the installed app.
+During the standalone check the game created RMS stores `Cfg` and `HiS` and wrote one record to `HiS`. Confirming the language on Linux reached an unimplemented `java.lang.String` constructor. The first playable level, sound, physical and touch controls, and in-app COD import were open at this point. Assassin's Creed II initially had package and linker checks only. The separate Castlevania JAR ran through the installed app.
 
 The local inspector reads module and class-reference tables directly, reconciles sibling names, and reports external references separately. Repacking preserves the literal hyphen in each sibling filename. All 17 recovered filenames and payloads were compared with the original entries. A deliberately damaged member was rejected in a separate test. [Inspector and source provenance](../../engines/blackberry/README.md)
 
@@ -27,3 +27,18 @@ The local inspector reads module and class-reference tables directly, reconciles
 | Assassin Creed 2.zip | `037376eb34fe9467facc38bfdff6afdfab3e4bf6cc4ec1f690d2e423dcd0f9b8` |
 | ArkanoidDX28352x416_s60v329.cod | `99b293177da50c1916c29bc9a5f023049ca2fb72227484720d02d7c3c00a3d38` |
 | Castlevaniaorderofshadows_v0_0_5_BBos6.jar | `c110571a98594694875368c5c8e306e2f3a556dcf1bbe3a948f6245f97032782` |
+
+## Installed Android library
+
+The combined private ARM64 APK was updated in place on the USB-connected Retroid Pocket Classic. It uses the same application ID and signing identity. BlackBerry OS is shelf 60. The old library inventory matched after the update: all 179 Java ME database entries, 376 earlier package cards, and hashes for 736 existing files under managed data directories (BREW excluded from the hash inventory).
+
+* Imported the original Arkanoid DX COD through Android file routing. Reimporting identical content from another path kept the existing card and its RMS directory. Cold launch restored the game's language choice and the saved display profile.
+* Selected New Game with an injected controller event, launched the ball with the touch deck and reached 100 points. Show FPS counted guest frame submissions. Its readout was 12 FPS in the pictured round. Physical controller feel and a complete playthrough remain unverified. [Round one on Retroid](../../screenshots/development/2026-11-29-blackberry/arkanoid-retroid-play.png)
+* Captured 22 seconds of Android device playback with the game running. Peak was −27.5 dBFS and mean level −50.6 dBFS. Separate runtime tracing recorded the guest starting original MIDI and WAV resources.
+* Imported the recovered Assassin's Creed II ZIP as a second game. The loader reassembles split resources by their byte offsets. The original game passed the Gameloft and Ubisoft screens, selected a difficulty, loaded Venice, displayed the mission dialogue and accepted injected Right to move the player and scroll the dock. [Venice gameplay on Retroid](../../screenshots/development/2026-11-29-blackberry/assassins-creed-retroid-play.png)
+* With Yes selected in Assassin's Creed II's sound prompt, Android registered a 22.05 kHz stereo player. An 18-second playback capture measured −17.3 dBFS mean and 0.0 dBFS peak. The original system media volume was restored. Both game cards had icons from their own packages.
+* The isolated on-device backup test compared the installed COD, per-game records and configuration with the restored copies. The temporary instrumentation package was removed. The source-level tests also cover conflict handling when merging sibling modules, split game resources and RMS data.
+
+The standalone Arkanoid run also completed 1,500 guest presentations after testing signed long division and remainder. Five host regressions passed, including Java arithmetic overflow. The platform history validator checked 60 cards in eight languages.
+
+The final installed APK has SHA-256 `0a5405c0157530419b8e11b6d4e9faca78dfeb8280edbe3a07d4bb88c7dcbcf0`. The opt-in APK uses the existing local incremental development build cache. Public release builds and distributed APKs were not updated.

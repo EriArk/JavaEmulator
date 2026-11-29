@@ -120,7 +120,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         try (InputStream in = new AtomicFile(new File(dir,"card.properties")).openRead()) { p.load(in); }
         return p;
     }
-    private static void store(File dir, Properties p) throws IOException {
+    protected static void store(File dir, Properties p) throws IOException {
         AtomicFile file = new AtomicFile(new File(dir,"card.properties"));
         FileOutputStream out = file.startWrite();
         try { p.store(out,null); file.finishWrite(out); }

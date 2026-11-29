@@ -21,12 +21,74 @@ class Instance:
 VOID = object()
 
 
+def transform_region(source, x, y, width, height, transform):
+    image = source.crop((x, y, x + width, y + height))
+    operations = (
+        None,
+        Image.Transpose.FLIP_TOP_BOTTOM,
+        Image.Transpose.FLIP_LEFT_RIGHT,
+        Image.Transpose.ROTATE_180,
+        Image.Transpose.TRANSPOSE,
+        Image.Transpose.ROTATE_270,
+        Image.Transpose.ROTATE_90,
+        Image.Transpose.TRANSVERSE,
+    )
+    return image.transpose(operations[transform]) if transform else image
+
+
+class GuestException(Exception):
+    def __init__(self, name, message=""):
+        super().__init__(message or name)
+        self.value = Instance(name, {"message": message})
+
+    def matches(self, caught):
+        parents = {
+            "java.lang.ArithmeticException": "java.lang.RuntimeException",
+            "java.lang.ArrayIndexOutOfBoundsException": "java.lang.IndexOutOfBoundsException",
+            "java.lang.IndexOutOfBoundsException": "java.lang.RuntimeException",
+            "java.lang.RuntimeException": "java.lang.Exception",
+            "javax.microedition.rms.RecordStoreNotFoundException": "javax.microedition.rms.RecordStoreException",
+            "javax.microedition.rms.InvalidRecordIDException": "javax.microedition.rms.RecordStoreException",
+            "javax.microedition.rms.RecordStoreException": "java.lang.Exception",
+            "java.io.IOException": "java.lang.Exception",
+            "java.lang.Exception": "java.lang.Throwable",
+        }
+        name = self.value.name
+        while name:
+            if caught is None or name == caught:
+                return True
+            name = parents.get(name)
+        return False
+
+
 class Long(int):
     """A two-slot guest stack value."""
 
 
+class SessionEnded(Exception):
+    """The Android activity closed the session."""
+
+
 class FrameReady(Exception):
     """The guest presented the requested nonblack frame."""
+
+
+GAME_ACTIONS = {
+    -1: 1,
+    -2: 6,
+    -3: 2,
+    -4: 5,
+    -5: 8,
+    50: 1,
+    56: 6,
+    52: 2,
+    54: 5,
+    53: 8,
+    49: 9,
+    51: 10,
+    55: 11,
+    57: 12,
+}
 
 
 class MidpHost(ABC):
@@ -36,6 +98,7 @@ class MidpHost(ABC):
 
     def __init__(self, width, height, presentation):
         self.resources = {}
+        self.application = Instance("net.rim.device.api.system.Application")
         self.display = Instance("javax.microedition.lcdui.Display")
         self.canvas = None
         self.threads = []
@@ -47,11 +110,52 @@ class MidpHost(ABC):
         self.color = 0
         self.graphics = Instance("javax.microedition.lcdui.Graphics")
         self.key_events = []
+        self.held_keys = set()
+        self.latched_actions = 0
         self.elapsed_sleep = 0
         self.presents = 0
         self.presentation = presentation
+        self.device = None
+        self.input_frame = -1
 
     def system_call(self, owner, name, args, parameter_types):
+        if owner == "java.lang.String" and name == "<init>":
+            obj, *values = args
+            if not values:
+                value = ""
+            elif isinstance(values[0], Instance):
+                value = values[0].fields["text"]
+            elif isinstance(values[0], str):
+                value = values[0]
+            elif parameter_types[1] == (1, 2):
+                data = bytes(b & 255 for b in values[0])
+                start, size = (
+                    (values[1], values[2]) if len(values) >= 3 else (0, len(data))
+                )
+                if start < 0 or size < 0 or start + size > len(data):
+                    raise GuestException("java.lang.IndexOutOfBoundsException")
+                encoding = values[-1] if isinstance(values[-1], str) else "utf-8"
+                value = data[start : start + size].decode(encoding, "replace")
+            elif parameter_types[1] == (1, 3):
+                units = values[0]
+                if len(values) == 3:
+                    start, size = values[1:]
+                    if start < 0 or size < 0 or start + size > len(units):
+                        raise IndexError("Invalid String character slice")
+                    units = units[start : start + size]
+                value = b"".join(struct.pack(">H", unit) for unit in units).decode(
+                    "utf-16be", "surrogatepass"
+                )
+            else:
+                raise NotImplementedError(f"String constructor {parameter_types}")
+            obj.fields["text"] = value
+            return VOID
+        args = [
+            v.fields["text"]
+            if isinstance(v, Instance) and v.name == "java.lang.String"
+            else v
+            for v in args
+        ]
         self.calls[(owner, name)] += 1
         simple = owner.rsplit(".", 1)[-1]
         if name == "<init>" and simple in (
@@ -60,6 +164,7 @@ class MidpHost(ABC):
             "Thread",
             "MIDlet",
             "GameCanvas",
+            "Canvas",
             "Object",
             "Resource",
             "StringBuffer",
@@ -77,10 +182,123 @@ class MidpHost(ABC):
             if simple == "Thread":
                 args[0].fields["target"] = args[1]
             return VOID
+        if simple == "MIDlet" and name == "getAppProperty":
+            return self.manifest.get(args[1])
+        if owner == "net.rim.device.api.system.DeviceInfo" and name == "getDeviceName":
+            return "9000"
+        if owner == "net.rim.device.api.servicebook.ServiceBook":
+            if name == "getSB":
+                return Instance(owner)
+            if name == "findRecordsByCid":
+                return []  # An offline handset has no carrier provisioning records.
+        if owner == self.application.name:
+            if name == "getApplication":
+                return self.application
+            if name in (
+                "addKeyListener",
+                "addGlobalEventListener",
+                "addSystemListener",
+                "addTrackwheelListener",
+            ):
+                self.application.fields[name] = args[1]
+                return VOID
+            if name == "isForeground":
+                return 1
+        if (simple, name) == ("Manager", "createPlayer"):
+            stream, mime = args
+            if not stream:
+                raise GuestException("java.io.IOException", "Missing audio resource")
+            samples = stream.fields["stream"].read()
+            player = self.device.createAudio(samples, mime) if self.device else None
+            return Instance(
+                "javax.microedition.media.Player",
+                {"player": player, "type": mime, "state": 100, "mediaTime": 0},
+            )
+        if simple == "Player":
+            player = args[0].fields["player"]
+            fields = args[0].fields
+            if name == "getState":
+                return player.getState() if player is not None else fields["state"]
+            if name == "getDuration":
+                return Long(player.getDuration() if player is not None else -1)
+            if name == "getMediaTime":
+                return Long(
+                    player.getMediaTime() if player is not None else fields["mediaTime"]
+                )
+            if name == "getContentType":
+                return fields["type"]
+            if name == "getControl" and args[1].split(".")[-1] == "VolumeControl":
+                control = player.getControl(args[1]) if player is not None else None
+                return (
+                    Instance(
+                        "javax.microedition.media.control.VolumeControl",
+                        {"control": control},
+                    )
+                    if control is not None or self.device is None
+                    else None
+                )
+            if name == "close":
+                fields["state"] = 0
+                if player is not None:
+                    self.device.disposeAudio(player)
+                return VOID
+            if name in (
+                "realize",
+                "prefetch",
+                "start",
+                "stop",
+                "deallocate",
+                "setLoopCount",
+                "setMediaTime",
+            ):
+                if player is not None:
+                    result = getattr(player, name)(*args[1:])
+                else:
+                    current = fields["state"]
+                    if name == "setMediaTime":
+                        fields["mediaTime"] = args[1]
+                    fields["state"] = {
+                        "realize": max(current, 200),
+                        "prefetch": max(current, 300),
+                        "start": 400,
+                        "stop": min(current, 300),
+                        "deallocate": min(current, 200),
+                    }.get(name, current)
+                    result = args[1] if name == "setMediaTime" else None
+                return Long(result) if name == "setMediaTime" else VOID
+        if (simple, name) == ("VolumeControl", "setLevel"):
+            control = args[0].fields["control"]
+            return (
+                control.setLevel(args[1])
+                if control is not None
+                else min(100, max(0, args[1]))
+            )
         if owner.startswith("java.io."):
             return self.stream_call(simple, name, args)
+        if (simple, name) == ("System", "arraycopy"):
+            source, start, dest, target, n = args
+            if (
+                min(start, target, n) < 0
+                or start + n > len(source)
+                or target + n > len(dest)
+            ):
+                raise GuestException("java.lang.ArrayIndexOutOfBoundsException")
+            values = source[start : start + n]
+            dest[target : target + n] = (
+                bytes(x & 255 for x in values)
+                if isinstance(dest, bytearray)
+                else values
+            )
+            return VOID
         if (simple, name) == ("Object", "getClass"):
-            return Instance("java.lang.Class", {"type": args[0].name})
+            return Instance(
+                "java.lang.Class",
+                {
+                    "type": "java.lang.String"
+                    if isinstance(args[0], str)
+                    else args[0].name
+                },
+            )
         if (simple, name) == ("Class", "getResourceAsStream"):
             path = args[1]
             if not path.startswith("/"):
@@ -136,30 +354,109 @@ class MidpHost(ABC):
             return len(args[0].fields["items"])
         if simple == "RecordStore":
             if name == "openRecordStore":
-                self.stores.open(args[0], args[1])
+                try:
+                    self.stores.open(args[0], args[1])
+                except LookupError as exc:
+                    raise GuestException(
+                        "javax.microedition.rms.RecordStoreNotFoundException"
+                    ) from exc
                 return Instance(owner, {"store": args[0]})
             if name == "deleteRecordStore":
                 self.stores.delete(args[0])
                 return VOID
+            if name == "listRecordStores":
+                return self.stores.names() or None
             store = args[0].fields["store"]
+            if name == "getNextRecordID":
+                return self.stores.next_id(store)
             if name == "getNumRecords":
                 return self.stores.count(store)
-            if name == "getRecord":
-                return self.stores.get(store, args[1])
+            try:
+                if name == "deleteRecord":
+                    self.stores.remove(store, args[1])
+                    return VOID
+                if name == "setRecord":
+                    self.stores.replace(store, *args[1:])
+                    return VOID
+                if name in ("getRecord", "getRecordSize"):
+                    value = self.stores.get(store, args[1])
+                    if name == "getRecordSize":
+                        return len(value)
+                    if len(args) == 2:
+                        return value
+                    buffer, offset = args[2:]
+                    if offset < 0 or offset + len(value) > len(buffer):
+                        raise GuestException("java.lang.ArrayIndexOutOfBoundsException")
+                    buffer[offset : offset + len(value)] = value
+                    return len(value)
+            except LookupError as exc:
+                raise GuestException(
+                    "javax.microedition.rms.InvalidRecordIDException"
+                ) from exc
             if name == "addRecord":
                 return self.stores.add(store, *args[1:])
             if name == "closeRecordStore":
                 del args[0].fields["store"]
                 return VOID
+        if (simple, name) == ("Image", "createRGBImage"):
+            colors, w, h, alpha = args
+            if min(w, h) < 1 or w * h > len(colors):
+                raise ValueError("Invalid RGB image dimensions")
+            raw = b"".join(
+                struct.pack("<I", (c if alpha else c | 0xFF000000) & 0xFFFFFFFF)
+                for c in colors[: w * h]
+            )
+            return Image.frombytes("RGBA", (w, h), raw, "raw", "BGRA")
         if (simple, name) == ("Image", "createImage"):
+            if isinstance(args[0], Image.Image):
+                return transform_region(*args) if len(args) == 6 else args[0].copy()
+            if len(args) == 2 and all(isinstance(v, int) for v in args):
+                w, h = args
+                if min(w, h) < 1 or w * h > 16_777_216:
+                    raise ValueError("Invalid mutable image dimensions")
+                return Image.new("RGBA", (w, h), "white")
+            if len(args) == 3:
+                data, offset, count = args
+                if offset < 0 or count < 0 or offset + count > len(data):
+                    raise GuestException("java.lang.ArrayIndexOutOfBoundsException")
+                return Image.open(
+                    BytesIO(bytes(x & 255 for x in data[offset : offset + count]))
+                ).convert("RGBA")
             path = args[0].lstrip("/")
+            if path not in self.resources:
+                raise GuestException("java.io.IOException", path)
             return Image.open(BytesIO(self.resources[path])).convert("RGBA")
+        if (simple, name) == ("Image", "getGraphics"):
+            image = args[0]
+            return Instance(
+                "javax.microedition.lcdui.Graphics",
+                {
+                    "target": image,
+                    "clip": (0, 0, *image.size),
+                    "color": 0,
+                    "font": self.font,
+                },
+            )
         if (simple, name) in (("Image", "getWidth"), ("Image", "getHeight")):
             return args[0].width if name == "getWidth" else args[0].height
-        if (simple, name) == ("Font", "getFont"):
+        if simple == "Font" and name in ("getFont", "getDefaultFont"):
             return ImageFont.load_default()
         if (simple, name) == ("Font", "getHeight"):
             return args[0].getbbox("Mg")[3]
+        if simple == "Font" and name in (
+            "stringWidth",
+            "substringWidth",
+            "charWidth",
+            "charsWidth",
+        ):
+            value = args[1]
+            if name == "charWidth":
+                value = chr(value)
+            elif name == "charsWidth":
+                value = "".join(map(chr, value))
+            if len(args) == 4:
+                value = value[args[2] : args[2] + args[3]]
+            return round(args[0].getlength(value))
         if (simple, name) == ("System", "getProperty"):
             return {
                 "microedition.locale": "en-US",
@@ -174,10 +471,21 @@ class MidpHost(ABC):
         ):
             args[0].fields["commandListener"] = args[1]
             return VOID
-        if (simple, name) == ("Thread", "sleep"):
+        if simple == "Thread" and name in ("sleep", "yield"):
+            if name == "yield":
+                args = [0]
             if args[0] < 0:
                 raise ValueError("Negative Java sleep duration")
-            self.elapsed_sleep += args[0]
+            # Run pending Runnables at the guest's yield point. Remove each job
+            # before dispatch so nested sleeps cannot run the same thread twice.
+            while self.threads:
+                self.callback(self.threads.pop(0), "run")
+            if self.device is None:
+                self.elapsed_sleep += args[0]
+            else:
+                if not self.device.waitForGame(int(args[0])):
+                    raise SessionEnded()
+                self.poll_input()
             while (
                 self.canvas is not None
                 and self.key_events
@@ -187,7 +495,27 @@ class MidpHost(ABC):
                 canvas = self.canvas
                 self.callback(canvas, method, key)
             return VOID
-        if simple == "GameCanvas":
+        if simple in ("Canvas", "GameCanvas") and name in (
+            "hasPointerEvents",
+            "hasPointerMotionEvents",
+            "hasRepeatEvents",
+        ):
+            return 1
+        if simple in ("GameCanvas", "Canvas"):
+            if name == "getGameAction":
+                return GAME_ACTIONS.get(args[1], 0)
+            if name == "getKeyCode":
+                for key, action in GAME_ACTIONS.items():
+                    if action == args[1]:
+                        return key
+                raise GuestException("java.lang.IllegalArgumentException")
+            if name == "getKeyStates":
+                mask = self.latched_actions
+                self.latched_actions = 0
+                for key in self.held_keys:
+                    if key in GAME_ACTIONS:
+                        mask |= 1 << GAME_ACTIONS[key]
+                return mask
             if name == "getGraphics":
                 return self.graphics
             if name == "repaint":
@@ -197,14 +525,39 @@ class MidpHost(ABC):
                 if args[0].fields.pop("repaint", False):
                     canvas = args[0]
                     self.callback(canvas, "paint", self.graphics)
+                    if simple == "Canvas":
+                        self.present_frame()
                 return VOID
             if name == "flushGraphics":
-                self.presents += 1
-                if self.presents >= self.presentation and self.buffer.getbbox():
-                    raise FrameReady()
+                self.present_frame()
                 return VOID
         if simple == "Graphics":
-            return self.draw(name, args[1:])
+            g = args[0].fields
+            if "target" not in g:
+                return self.draw(name, args[1:])
+            saved = (
+                self.buffer,
+                self.width,
+                self.height,
+                self.clip,
+                self.color,
+                self.font,
+            )
+            self.buffer = g["target"]
+            self.width, self.height = self.buffer.size
+            self.clip, self.color, self.font = g["clip"], g["color"], g["font"]
+            try:
+                return self.draw(name, args[1:])
+            finally:
+                g.update(clip=self.clip, color=self.color, font=self.font)
+                (
+                    self.buffer,
+                    self.width,
+                    self.height,
+                    self.clip,
+                    self.color,
+                    self.font,
+                ) = saved
         if (simple, name) == ("Vector", "removeAllElements"):
             args[0].fields["items"].clear()
             return VOID
@@ -250,6 +603,14 @@ class MidpHost(ABC):
                 return word(text.encode("utf-16le", "surrogatepass"), 2 * args[1])
             if name == "substring":
                 return text[args[1] : args[2] if len(args) > 2 else None]
+            if name == "startsWith":
+                return int(text.startswith(args[1], args[2] if len(args) > 2 else 0))
+            if name in ("toLowerCase", "toUpperCase"):
+                return text.lower() if name == "toLowerCase" else text.upper()
+            if name == "getBytes":
+                return bytearray(
+                    text.encode(args[1] if len(args) > 1 else "utf-8", "replace")
+                )
             if name == "endsWith":
                 return int(text.endswith(args[1]))
             if name == "length":
@@ -264,11 +625,50 @@ class MidpHost(ABC):
         if (simple, name) == ("Thread", "start"):
             self.threads.append(args[0].fields["target"])
             return VOID
-        if (simple, name) in (("GameCanvas", "setFullScreenMode"), ("System", "gc")):
+        if (simple, name) in (
+            ("GameCanvas", "setFullScreenMode"),
+            ("Canvas", "setFullScreenMode"),
+            ("System", "gc"),
+        ):
             return VOID
         if simple in ("Canvas", "GameCanvas") and name in ("getWidth", "getHeight"):
             return self.width if name == "getWidth" else self.height
         raise NotImplementedError(f"host method {owner}.{name}")
+
+    def poll_input(self):
+        if self.canvas is None or self.input_frame == self.presents:
+            return
+        self.input_frame = self.presents
+        events = iter(self.device.takeEvents())
+        callbacks = (
+            "keyReleased",
+            "keyPressed",
+            "keyRepeated",
+            "pointerPressed",
+            "pointerDragged",
+            "pointerReleased",
+        )
+        for kind, x, y in zip(events, events, events):
+            if kind in (1, 2):
+                self.held_keys.add(x)
+                if x in GAME_ACTIONS:
+                    self.latched_actions |= 1 << GAME_ACTIONS[x]
+            elif kind == 0:
+                self.held_keys.discard(x)
+            method = callbacks[kind]
+            if self.has_callback(self.canvas, method):
+                self.callback(self.canvas, method, *([x] if kind < 3 else [x, y]))
+
+    def present_frame(self):
+        self.presents += 1
+        if self.device is not None:
+            # A busy game can omit Thread.sleep for every frame on a slow device.
+            if not self.device.waitForGame(0):
+                raise SessionEnded()
+            self.device.present(self.buffer.tobytes("raw", "BGRX"))
+            self.poll_input()
+        elif self.presents >= self.presentation and self.buffer.getbbox():
+            raise FrameReady()
 
     def stream_call(self, owner, name, args):
         obj = args[0]
@@ -284,6 +684,26 @@ class MidpHost(ABC):
             obj.fields["stream"] = stream
             return VOID
         stream = obj.fields["stream"]
+        if name in ("skip", "skipBytes", "available"):
+            available = len(stream.getbuffer()) - stream.tell()
+            if name == "available":
+                return available
+            count = min(max(0, args[1]), available)
+            stream.seek(count, 1)
+            return Long(count) if name == "skip" else count
+        if name in (
+            "readShort",
+            "readUnsignedShort",
+            "readUnsignedByte",
+            "readBoolean",
+        ):
+            fmt = {
+                "readShort": ">h",
+                "readUnsignedShort": ">H",
+                "readUnsignedByte": "B",
+                "readBoolean": "?",
+            }[name]
+            return int(struct.unpack(fmt, stream.read(struct.calcsize(fmt)))[0])
         if name == "close":
             # Underlying memory streams remain readable after close in Java.
             return VOID
@@ -349,13 +769,25 @@ class MidpHost(ABC):
         elif name == "getColor":
             return self.color
         elif name == "setColor":
-            self.color = args[0] & 0xFFFFFF
+            self.color = (
+                args[0]
+                if len(args) == 1
+                else (args[0] << 16) | (args[1] << 8) | args[2]
+            ) & 0xFFFFFF
         elif name == "getFont":
             return self.font
         elif name == "setFont":
             self.font = args[0] or ImageFont.load_default()
         else:
-            layer = self.buffer.copy()
+            left, top, right, bottom = self.clip
+            if left >= right or top >= bottom:
+                return VOID
+            layer = (
+                self.buffer
+                if self.clip == (0, 0, self.width, self.height)
+                or name in ("drawImage", "drawRegion")
+                else self.buffer.copy()
+            )
             draw = ImageDraw.Draw(layer)
             color = f"#{self.color:06x}"
             if name in ("fillRect", "drawRect"):
@@ -364,24 +796,75 @@ class MidpHost(ABC):
                     draw.rectangle((x, y, x + w - 1, y + h - 1), fill=color)
                 elif name == "drawRect" and w >= 0 and h >= 0:
                     draw.rectangle((x, y, x + w, y + h), outline=color)
+            elif name in ("drawRoundRect", "fillRoundRect"):
+                x, y, w, h, aw, ah = args
+                filled = name == "fillRoundRect"
+                right = x + w - int(filled)
+                bottom = y + h - int(filled)
+                if right >= x and bottom >= y:
+                    aw, ah = min(max(0, aw), right - x), min(max(0, ah), bottom - y)
+                    if not aw or not ah:
+                        draw.rectangle(
+                            (x, y, right, bottom),
+                            fill=color if filled else None,
+                            outline=None if filled else color,
+                        )
+                    else:
+                        if filled:
+                            draw.rectangle(
+                                (x + aw // 2, y, right - aw // 2, bottom), fill=color
+                            )
+                            draw.rectangle(
+                                (x, y + ah // 2, right, bottom - ah // 2), fill=color
+                            )
+                        else:
+                            for edge in (y, bottom):
+                                draw.line(
+                                    (x + aw // 2, edge, right - aw // 2, edge),
+                                    fill=color,
+                                )
+                            for edge in (x, right):
+                                draw.line(
+                                    (edge, y + ah // 2, edge, bottom - ah // 2),
+                                    fill=color,
+                                )
+                        for cx, cy, angle in (
+                            (x, y, 180),
+                            (right - aw, y, 270),
+                            (right - aw, bottom - ah, 0),
+                            (x, bottom - ah, 90),
+                        ):
+                            arc = draw.pieslice if filled else draw.arc
+                            arc(
+                                (cx, cy, cx + aw, cy + ah),
+                                angle,
+                                angle + 90,
+                                fill=color,
+                            )
+            elif name in ("drawString", "drawChar", "drawSubstring", "drawChars"):
+                text, x, y, anchor = args[0], *args[-3:]
+                if name == "drawChar":
+                    text = chr(text)
+                if name == "drawChars":
+                    text = "".join(map(chr, text))
+                if name in ("drawSubstring", "drawChars"):
+                    text = text[args[1] : args[1] + args[2]]
+                advance = round(self.font.getlength(text))
+                if anchor & 1:
+                    x -= advance // 2
+                elif anchor & 8:
+                    x -= advance
+                if anchor & 32:
+                    y -= self.font.getbbox("Mg")[3]
+                if anchor & 64:
+                    y -= self.font.getbbox("M")[3]
+                draw.text((x, y), text, fill=color, font=self.font)
             elif name == "drawLine":
                 draw.line(tuple(args), fill=color)
             elif name in ("drawImage", "drawRegion"):
                 if name == "drawRegion":
                     source, sx, sy, w, h, transform, x, y, anchor = args
-                    image = source.crop((sx, sy, sx + w, sy + h))
-                    ops = (
-                        None,
-                        Image.Transpose.FLIP_TOP_BOTTOM,
-                        Image.Transpose.FLIP_LEFT_RIGHT,
-                        Image.Transpose.ROTATE_180,
-                        Image.Transpose.TRANSPOSE,
-                        Image.Transpose.ROTATE_270,
-                        Image.Transpose.ROTATE_90,
-                        Image.Transpose.TRANSVERSE,
-                    )
-                    if transform:
-                        image = image.transpose(ops[transform])
+                    image = transform_region(source, sx, sy, w, h, transform)
                 else:
                     image, x, y, anchor = args
                 if anchor & 1:
@@ -392,10 +875,21 @@ class MidpHost(ABC):
                     y -= image.height // 2
                 elif anchor & 32:
                     y -= image.height
-                layer.paste(image, (x, y), image)
+                bounds = (
+                    max(x, left),
+                    max(y, top),
+                    min(x + image.width, right),
+                    min(y + image.height, bottom),
+                )
+                x1, y1, x2, y2 = bounds
+                if x2 > x1 and y2 > y1:
+                    if bounds != (x, y, x + image.width, y + image.height):
+                        image = image.crop((x1 - x, y1 - y, x2 - x, y2 - y))
+                    self.buffer.paste(image, (x1, y1), image)
+                return VOID
             else:
                 raise NotImplementedError(f"Graphics.{name}")
             left, top, right, bottom = self.clip
-            if right > left and bottom > top:
+            if layer is not self.buffer:
                 self.buffer.paste(layer.crop(self.clip), (left, top))
         return VOID

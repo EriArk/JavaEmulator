@@ -60,6 +60,11 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void blackBerryRoundTripAndRouting() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.BLACKBERRY_PROBE);
+        verifyInstalledArchive(60, "blackberry", "game.cod");
+    }
+
     private void verifyInstalledArchive(int shelf, String engine, String filename) throws Exception {
         List<AppItem> games = ExternalLibrary.packageProvider(shelf).read(c);
         Assume.assumeFalse("Install a " + engine + " game ZIP first", games.isEmpty());
@@ -70,7 +75,7 @@ public class HandheldCycleTest {
             if (!game.engine.equals(engine)) continue;
             paths.addAll(Arrays.asList(game.card(), game.data(), game.config()));
             File installed = new File(source, game.card() + "/" + filename);
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), filename.endsWith(".sgs") ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), (filename.endsWith(".cod") || filename.endsWith(".sgs")) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)
@@ -478,6 +483,7 @@ public class HandheldCycleTest {
         if (ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE && new File(source,"hartung/packages").isDirectory()) ids.add(28);
         if (ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE && new File(source,"epoch/packages").isDirectory()) ids.add(29);
         if (ru.playsoftware.j2meloader.BuildConfig.IPHONE_PROBE && new File(source,"iphone/packages").isDirectory()) ids.add(24);
+        if (ru.playsoftware.j2meloader.BuildConfig.BLACKBERRY_PROBE && new File(source,"blackberry/packages").isDirectory()) ids.add(60);
         return ids;
     }
 

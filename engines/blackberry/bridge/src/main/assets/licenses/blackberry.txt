@@ -1,0 +1,13 @@
+BlackBerry Bold 9700 photograph by Kpjas. Cropped for the platform sticker.
+https://commons.wikimedia.org/wiki/File:Blackberry_bold_9700.jpg
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The identifier tokens are adapted from waltermin/bb-tools (MIT).
+The Python module includes LICENSE-bb-tools.txt.
+https://github.com/waltermin/bb-tools
+
+Android Python host: Chaquopy 16.1.0, CPython 3.12 and Pillow 11.0.0.
+https://github.com/chaquo/chaquopy
+https://www.python.org/downloads/
+https://github.com/python-pillow/Pillow/tree/11.0.0

@@ -42,9 +42,48 @@ class RecordStores:
             raise LookupError("No such record")
         return bytearray(row[0])
 
-    def add(self, name, data, offset, size):
+    def names(self):
+        return [
+            row[0]
+            for row in self.db.execute(
+                "SELECT name FROM stores WHERE suite=? ORDER BY name", (self.suite,)
+            )
+        ]
+
+    def next_id(self, name):
+        return self.db.execute(
+            "SELECT next_id FROM stores WHERE suite=? AND name=?", (self.suite, name)
+        ).fetchone()[0]
+
+    def remove(self, name, record):
+        with self.db:
+            changed = self.db.execute(
+                "DELETE FROM records WHERE suite=? AND name=? AND id=?",
+                (self.suite, name, record),
+            ).rowcount
+            if not changed:
+                raise LookupError("No such record")
+
+    def replace(self, name, record, data, offset, size):
+        value = self.slice(data, offset, size)
+        with self.db:
+            changed = self.db.execute(
+                "UPDATE records SET bytes=? WHERE suite=? AND name=? AND id=?",
+                (value, self.suite, name, record),
+            ).rowcount
+            if not changed:
+                raise LookupError("No such record")
+
+    @staticmethod
+    def slice(data, offset, size):
+        if data is None and offset == size == 0:
+            return b""
         if offset < 0 or size < 0 or offset + size > len(data):
             raise ValueError("Invalid record slice")
+        return bytes(b & 255 for b in data[offset : offset + size])
+
+    def add(self, name, data, offset, size):
+        value = self.slice(data, offset, size)
         with self.db:
             (record,) = self.db.execute(
                 "UPDATE stores SET next_id=next_id+1 WHERE suite=? AND name=? RETURNING next_id-1",
@@ -56,7 +95,7 @@ class RecordStores:
                     self.suite,
                     name,
                     record,
-                    bytes(b & 255 for b in data[offset : offset + size]),
+                    value,
                 ),
             )
             return record

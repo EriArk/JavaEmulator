@@ -44,6 +44,8 @@ class Module:
         self.code = blob[44 : 44 + size]
         data = self.data = blob[44 + size : 44 + size + data_size]
         self.classes = []
+        self.parents = {}
+        self.virtuals = {}
         self.methods = {}
         self.clinit = {}
         self.relocations = {}
@@ -52,6 +54,12 @@ class Module:
             pos = word(data, 52 + 2 * index)
             owner = self.qualified_name(pos)
             self.classes.append(owner)
+            self.parents[owner] = tuple(data[pos + 4 : pos + 6])
+            first_virtual, first_nonvirtual = word(data, pos + 24), word(data, pos + 26)
+            self.virtuals[owner] = [
+                word(data, off)
+                for off in range(pos + first_virtual, pos + first_nonvirtual, 2)
+            ]
             self.clinit[owner] = word(data, pos + 8)
             first, last = word(data, pos + 24), word(data, pos + 30)
             for offset in range(pos + first, pos + last, 2):
@@ -96,6 +104,30 @@ class Module:
             self.read_relocations(
                 word(data, 26), word(data, 30), "class", info["format"]
             )
+
+    def handlers(self, method, pc):
+        entry = method.entry
+        attributes = (
+            self.code[entry - 4]
+            if self.code[entry - 5] > 1
+            else word(self.code, entry - 6)
+        )
+        if attributes & 0x40:
+            offset = method.end
+            while word(self.code, offset) != 0xFFFF:
+                start, end, handler, module, cls = struct.unpack_from(
+                    "<3H2B", self.code, offset
+                )
+                if start <= pc < end:
+                    caught = self.relocations.get(offset + 6)
+                    if caught is None and (module, cls) != (255, 255):
+                        caught = (
+                            self.classes[cls]
+                            if module == 0
+                            else self.qualified_name(word(self.data, 18) + cls * 8 + 2)
+                        )
+                    yield caught, handler
+                offset += 8
 
     def types(self, offset):
         data = self.data

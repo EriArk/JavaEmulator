@@ -39,6 +39,7 @@ public final class ExternalLibrary {
             case 45: provider = "io.github.eriark.abyssme.pewpew.PewLibrary"; break;
             case 44: provider = "io.github.eriark.abyssme.playdate.PlaydateLibrary"; break;
             case 57: provider = "io.github.eriark.abyssme.gp2x.WizLibrary"; break;
+            case 60: provider = "io.github.eriark.abyssme.blackberry.BlackBerryLibrary"; break;
             case 59: provider = "io.github.eriark.abyssme.gnex.GnexLibrary"; break;
             case 58: provider = "io.github.eriark.abyssme.gp2x.CaanooLibrary"; break;
             case 56: provider = "io.github.eriark.abyssme.gp2x.Gp2xLibrary"; break;
@@ -121,6 +122,7 @@ public final class ExternalLibrary {
         if (BuildConfig.PICOPAD_PROBE) games.addAll(packageProvider(46).read(context));
         if (BuildConfig.PEWPEW_PROBE) games.addAll(packageProvider(45).read(context));
         if (BuildConfig.PLAYDATE_PROBE) games.addAll(packageProvider(44).read(context));
+        if (BuildConfig.BLACKBERRY_PROBE) games.addAll(packageProvider(60).read(context));
         if (BuildConfig.GNEX_PROBE) games.addAll(packageProvider(59).read(context));
         if (BuildConfig.GP2X_PROBE) {
             games.addAll(packageProvider(56).read(context));

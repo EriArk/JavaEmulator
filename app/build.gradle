@@ -70,6 +70,7 @@ android {
         buildConfigField 'boolean', 'EZPLUS_PROBE', 'false'
         buildConfigField 'boolean', 'GP2X_PROBE', 'false'
         buildConfigField 'boolean', 'WIZ_PROBE', 'false'
+        buildConfigField 'boolean', 'BLACKBERRY_PROBE', 'false'
         buildConfigField 'boolean', 'GNEX_PROBE', 'false'
         buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
         buildConfigField 'boolean', 'BREW_PROBE', 'false'
@@ -698,6 +699,11 @@ if (providers.gradleProperty('dojaProbe').orNull == 'true') {
     android.sourceSets.debug.assets.srcDir rootProject.file('engines/doja/assets')
 }
 
+if (findProject(':blackberry-probe') != null) {
+    dependencies.add('debugImplementation', project(':blackberry-probe'))
+    android.buildTypes.debug.buildConfigField 'boolean', 'BLACKBERRY_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/blackberry/host')
+}
 if (findProject(':gnex-probe') != null) {
     dependencies.add('debugImplementation', project(':gnex-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'GNEX_PROBE', 'true'

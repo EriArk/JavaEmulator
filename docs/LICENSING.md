@@ -22,6 +22,7 @@ The [November 22 distribution follow-up](checks/2026-11-22-license-remediation.m
 
 | Component | Source and terms |
 | --- | --- |
+| Classic BlackBerry COD host (optional private ARM64 build) | Original AbyssME interpreter, MIT-licensed identifier tokens from bb-tools, Chaquopy 16.1.0 with CPython 3.12 and Pillow 11.0.0. The Bold 9700 sticker adapts Kpjas’s CC BY-SA 4.0 photograph. [Component notices](../engines/blackberry/bridge/src/main/assets/licenses/blackberry.txt). |
 | J2ME Loader / MIDPShell / JL-Mod and inherited Android implementation | Apache-2.0; retained headers |
 | PewPew / Lite (private debug host) | The adapted Pix class, font, key constants and board illustration retain separate CC BY-SA 4.0 notices. The Android host uses the existing MicroPython runtime. Games are supplied separately. [Engine and attribution](../engines/pewpew/README.md). |
 | Nokia Asha gesture compatibility (optional Java ME debug build) | Original AbyssME gestures and controller integration, GPL-3.0-only. The guest thread adapter in dexlib carries an Apache-2.0 header. The build contains no Nokia SDK, firmware or test game. [Source and device checks](checks/2026-11-21-asha.md). |

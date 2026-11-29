@@ -8,9 +8,9 @@ import struct
 import operator
 
 from cod_runtime import Module, word
-from inspect_cod import modules_in
+from inspect_cod import identifier, modules_in
 from rms import RecordStores
-from midp_host import FrameReady, Instance, Long, MidpHost, VOID
+from midp_host import FrameReady, GuestException, Instance, Long, MidpHost, VOID
 
 
 class Runtime(MidpHost):
@@ -20,14 +20,41 @@ class Runtime(MidpHost):
         self.static = {}
         self.initialized = set()
         self.instructions = 0
+        self.last_presentation = 0
+        self.last_frame_instruction = 0
         super().__init__(width, height, presentation)
 
-    def callback(self, receiver, method, *args):
-        return self.execute(
-            self.owners[receiver.name],
-            self.find(receiver.name, method).entry,
-            [receiver, *args],
-        )
+    def ancestors(self, owner):
+        visited = set()
+        while owner in self.owners and owner not in visited:
+            visited.add(owner)
+            yield owner
+            mod = self.owners[owner]
+            parent_module, index = mod.parents[owner]
+            if (
+                parent_module >= len(mod.imports)
+                or mod.imports[parent_module] not in self.modules
+            ):
+                break
+            owner = self.modules[mod.imports[parent_module]].classes[index]
+
+    def callback_method(self, receiver, name):
+        for owner in self.ancestors(receiver.name):
+            mod = self.owners[owner]
+            for entry in mod.virtuals[owner]:
+                if mod.methods[entry].name == name:
+                    return mod, mod.methods[entry]
+        return None
+
+    def has_callback(self, receiver, name):
+        return self.callback_method(receiver, name) is not None
+
+    def callback(self, receiver, name, *args):
+        match = self.callback_method(receiver, name)
+        if match is None:
+            raise NotImplementedError(f"Missing guest callback {receiver.name}.{name}")
+        module, method = match
+        return self.execute(module, method.entry, [receiver, *args])
 
     def initialize(self, name):
         if name in self.initialized:
@@ -43,10 +70,26 @@ class Runtime(MidpHost):
             m for m in module.methods.values() if m.owner == owner and m.name == name
         ]
         if signature is not None:
-            matches = [m for m in matches if (m.prototype, m.result) == signature]
+            matches = [
+                m
+                for m in matches
+                if m.prototype == signature[0] and signature[1] in (None, m.result)
+            ]
         if len(matches) != 1:
             raise ValueError(f"Cannot resolve {owner}.{name} {signature}")
         return matches[0]
+
+    def external_class(self, mod, operand):
+        if operand in mod.relocations:
+            return mod.relocations[operand]
+        module, index = mod.code[operand : operand + 2]
+        if mod.imports[module] in self.modules:
+            return self.modules[mod.imports[module]].classes[index]
+        start, end = struct.unpack_from("<2H", mod.data, 18)
+        for offset in range(start + index * 8, end, 256 * 8):
+            if word(mod.data, offset) == module:
+                return mod.qualified_name(offset + 2)
+        raise NotImplementedError(f"Unresolved class {mod.imports[module]}[{index}]")
 
     def invoke(self, mod, pc, op, stack, locals_):
         code = mod.code
@@ -61,14 +104,17 @@ class Runtime(MidpHost):
                     target = self.find(owner, name, signature)
                 else:
                     other = self.owners[owner]
-                    params, result = (mod.types(i) for i in signature)
+                    params = mod.types(signature[0])
+                    result = (
+                        mod.types(signature[1]) if signature[1] is not None else None
+                    )
                     matches = [
                         m
                         for m in other.methods.values()
                         if m.owner == owner
                         and m.name == name
                         and other.types(m.prototype) == params
-                        and other.types(m.result) == result
+                        and (result is None or other.types(m.result) == result)
                     ]
                     if len(matches) != 1:
                         raise ValueError(
@@ -79,10 +125,8 @@ class Runtime(MidpHost):
                 count = target.parameters
             elif tail:
                 count = len(locals_)
-            elif op == 8:
-                count = len(mod.types(mod.prototypes[pc + 1][0]))
             else:
-                count = code[pc + {1: 3, 6: 4, 4: 4}[op]]
+                count = len(mod.types(mod.prototypes[pc + 1][0]))
         else:
             cross = op in (4, 6, 8, 13)
             other = self.modules[mod.imports[code[pc + 1]]] if cross else mod
@@ -100,6 +144,30 @@ class Runtime(MidpHost):
         if target:
             if op in (7, 8):
                 self.initialize(owner)
+            if (
+                op == 1
+                and args
+                and isinstance(args[0], Instance)
+                and args[0].name != owner
+            ):
+                params = self.owners[owner].types(target.prototype)[1:]
+                for cls in self.ancestors(args[0].name):
+                    if cls == owner:
+                        break
+                    candidate = self.owners[cls]
+                    override = next(
+                        (
+                            candidate.methods[e]
+                            for e in candidate.virtuals[cls]
+                            if candidate.methods[e].name == name
+                            and candidate.types(candidate.methods[e].prototype)[1:]
+                            == params
+                        ),
+                        None,
+                    )
+                    if override:
+                        owner, target = cls, override
+                        break
             result = self.execute(self.owners[owner], target.entry, args)
         else:
             result = self.system_call(
@@ -120,8 +188,13 @@ class Runtime(MidpHost):
         pc = entry
         while pc < method.end:
             self.instructions += 1
-            if self.instructions > 1_000_000:
-                raise RuntimeError("Startup instruction budget exhausted")
+            if self.last_presentation != self.presents:
+                self.last_presentation = self.presents
+                self.last_frame_instruction = self.instructions
+            if self.instructions - self.last_frame_instruction > 5_000_000:
+                raise RuntimeError(
+                    "Game executed five million instructions without presenting a frame"
+                )
             op = code[pc]
             try:
                 if op in (14, 15, 16, 0xDD, 0x14):
@@ -156,10 +229,20 @@ class Runtime(MidpHost):
                     sign = 0 if op == 0x73 else 1 << (bits - 1)
                     stack.append(((value + sign) % (1 << bits)) - sign)
                     pc += 1
+                elif op in (0x75, 0x76, 0x77):
+                    value = stack.pop()
+                    width = 64 if op == 0x77 else 32
+                    if op != 0x75:
+                        value = -value
+                    signed = (value + (1 << (width - 1))) % (1 << width) - (
+                        1 << (width - 1)
+                    )
+                    stack.append(Long(signed) if width == 64 else signed)
+                    pc += 1
                 elif op == 0x74:
                     stack.append(Long(stack.pop()))
                     pc += 1
-                elif op in (0x7B, 0x7D, 0x89, 0x85, 0x87, 0x8B, 0x8D, 0x8F):
+                elif op in (0x7B, 0x7D, 0x7F, 0x89, 0x85, 0x87, 0x8B, 0x8D, 0x8F):
                     right, left = stack.pop(), stack.pop()
                     if op in (0x8B, 0x8D, 0x8F):
                         right &= 63
@@ -168,6 +251,7 @@ class Runtime(MidpHost):
                     calc = {
                         0x7B: operator.add,
                         0x7D: operator.sub,
+                        0x7F: operator.mul,
                         0x89: operator.xor,
                         0x85: operator.and_,
                         0x87: operator.or_,
@@ -191,13 +275,45 @@ class Runtime(MidpHost):
                         value = ((value & 0xFFFFFFFF) if op == 0x8E else value) >> count
                     stack.append(value)
                     pc += 1
-                elif op in (0x80, 0x82):
+                elif op in (0x80, 0x81, 0x82, 0x83):
                     right, left = stack.pop(), stack.pop()
+                    if not right:
+                        raise GuestException(
+                            "java.lang.ArithmeticException", "Division by zero"
+                        )
                     quotient = abs(left) // abs(right)
                     if (left < 0) != (right < 0):
                         quotient = -quotient
-                    stack.append(quotient if op == 0x80 else left - quotient * right)
+                    value = quotient if op in (0x80, 0x81) else left - quotient * right
+                    bits = 64 if op & 1 else 32
+                    sign = 1 << (bits - 1)
+                    value = (value + sign) % (sign << 1) - sign
+                    stack.append(Long(value) if op & 1 else value)
                     pc += 1
+                elif op in (0xD9, 0xDA):
+                    index = stack.pop() if op == 0xDA else None
+                    text = stack.pop()
+                    units = (
+                        text.fields["text"] if isinstance(text, Instance) else text
+                    ).encode("utf-16le", "surrogatepass")
+                    if index is not None and not 0 <= index < len(units) // 2:
+                        raise GuestException("java.lang.IndexOutOfBoundsException")
+                    stack.append(
+                        len(units) // 2 if index is None else word(units, 2 * index)
+                    )
+                    pc += 1
+                elif op == 0xDF:
+                    stack.append("")
+                    pc += 1
+                elif op == 0x2A:
+                    offset = word(code, pc + 3)
+                    end = offset
+                    while word(mod.data, end):
+                        end += 2
+                    stack.append(
+                        mod.data[offset:end].decode("utf-16le", "surrogatepass")
+                    )
+                    pc += 5
                 elif op == 0x28:
                     offset = word(code, pc + 1)
                     end = mod.data.index(0, offset)
@@ -219,15 +335,57 @@ class Runtime(MidpHost):
                     locals_.extend([None] * (slot + 1 - len(locals_)))
                     locals_[slot] = stack.pop()
                     pc += 1
-                elif op == 0xD0:
-                    if isinstance(stack[-1], Long):
-                        stack.append(stack[-1])
-                    else:
-                        stack.extend(stack[-2:])
+                elif 0xD0 <= op <= 0xD4:
+                    top_words, below_words = ((2, 0), (1, 1), (1, 2), (2, 1), (2, 2))[
+                        op - 0xD0
+                    ]
+                    boundary = len(stack)
+                    for words in (top_words, below_words):
+                        while words > 0:
+                            boundary -= 1
+                            if boundary < 0:
+                                raise ValueError("Stack underflow in dup")
+                            words -= 2 if isinstance(stack[boundary], Long) else 1
+                        if words < 0:
+                            raise ValueError("Invalid wide operand in dup")
+                    # The copied values remain at the top after insertion.
+                    top_count = (
+                        1 if top_words == 1 or isinstance(stack[-1], Long) else 2
+                    )
+                    stack[boundary:boundary] = stack[-top_count:]
+                    pc += 1
+                elif op == 0xD5:
+                    stack[-1], stack[-2] = stack[-2], stack[-1]
                     pc += 1
                 elif op == 0xCF:
                     stack.append(stack[-1])
                     pc += 1
+                elif op == 0xCE:
+                    if not isinstance(stack.pop(), Long):
+                        stack.pop()
+                    pc += 1
+                elif op in (0x15, 0x16, 0x17):
+                    return struct.unpack_from(
+                        {0x15: "b", 0x16: "<h", 0x17: "<i"}[op], code, pc + 1
+                    )[0]
+                elif op in (0x19, 0x1C):
+                    return locals_[0].fields.get(
+                        mod.relocations.get(pc + 1, code[pc + 1]), 0
+                    )
+                elif op == 0x5D:
+                    if pc == entry and method.end == entry + 2:
+                        target, value = locals_[:2]
+                    else:
+                        value, target = stack.pop(), stack.pop()
+                    target.fields[mod.relocations.get(pc + 1, code[pc + 1])] = value
+                    return VOID
+                elif op == 0xBC:
+                    value = stack.pop()
+                    if isinstance(value, Instance):
+                        raise GuestException(
+                            value.name, value.fields.get("message", "")
+                        )
+                    raise GuestException("java.lang.NullPointerException")
                 elif op == 0xCD:
                     stack.pop()
                     pc += 1
@@ -251,11 +409,20 @@ class Runtime(MidpHost):
                         value = stack.pop()
                         stack.pop().fields[slot] = value
                     pc += 2
+                elif op in (0xBD, 0xBE, 0xC6, 0xC7, 0xC8, 0xC9):
+                    value = stack[-1]
+                    # The probe represents primitive and reference arrays as Python sequences.
+                    is_array = isinstance(value, (list, bytes, bytearray))
+                    if op in (0xBD, 0xC6, 0xC7):
+                        stack[-1] = int(is_array)
+                    elif value not in (0, None) and not is_array:
+                        raise GuestException("java.lang.ClassCastException")
+                    pc += 4 if op in (0xC7, 0xC9) else 3
                 elif op in (0xC1, 0xC2):
                     expected = (
                         mod.classes[code[pc + 1]]
                         if op == 0xC1
-                        else mod.relocations[pc + 1]
+                        else self.external_class(mod, pc + 1)
                     )
                     value = stack[-1]
                     actual = (
@@ -274,7 +441,7 @@ class Runtime(MidpHost):
                 elif op in (0xB8, 0xB9, 0xBA, 0xBB):
                     external = op in (0xB9, 0xBB)
                     owner = (
-                        mod.relocations[pc + 1]
+                        self.external_class(mod, pc + 1)
                         if external
                         else mod.classes[code[pc + 1]]
                     )
@@ -292,25 +459,30 @@ class Runtime(MidpHost):
                         ]
                     )
                     pc += 4 + 2 * count
-                elif op == 0xA6:
-                    dimensions, rank = code[pc + 1 : pc + 3]
+                elif op in (0xA6, 0xAA, 0xAB):
+                    start = pc + {0xA6: 1, 0xAA: 2, 0xAB: 3}[op]
+                    dimensions, rank = code[start : start + 2]
+                    if not 0 < dimensions <= rank or dimensions > len(stack):
+                        raise ValueError("Invalid multidimensional array rank")
                     sizes = stack[-dimensions:]
                     del stack[-dimensions:]
 
                     def allocate(depth):
                         if depth == dimensions:
-                            return 0 if dimensions == rank else None
+                            return 0 if op == 0xA6 and dimensions == rank else None
                         length = sizes[depth]
                         if not 0 <= length <= 100000:
                             raise ValueError("Invalid array dimension")
                         return [allocate(depth + 1) for _ in range(length)]
 
                     stack.append(allocate(0))
-                    pc += 4
+                    pc += 5 if op == 0xAB else 4
                 elif 0xB2 <= op <= 0xB7:
                     value, index, array = stack.pop(), stack.pop(), stack.pop()
                     if not 0 <= index < len(array):
-                        raise IndexError("Array store outside guest array")
+                        raise GuestException(
+                            "java.lang.ArrayIndexOutOfBoundsException", str(index)
+                        )
                     if op == 0xB2:
                         value &= 255
                     elif op == 0xB3:
@@ -322,7 +494,9 @@ class Runtime(MidpHost):
                 elif 0xAC <= op <= 0xB1:
                     index, array = stack.pop(), stack.pop()
                     if not 0 <= index < len(array):
-                        raise IndexError("Array load outside guest array")
+                        raise GuestException(
+                            "java.lang.ArrayIndexOutOfBoundsException", str(index)
+                        )
                     value = array[index]
                     stack.append(((value + 128) & 255) - 128 if op == 0xAC else value)
                     pc += 1
@@ -334,8 +508,13 @@ class Runtime(MidpHost):
                             raise ValueError("Incomplete array literal")
                     else:
                         fmt = {1: "B", 3: "H", 4: "h", 5: "i", 6: "q"}[kind]
+                        width = struct.calcsize("<" + fmt)
+                        if length % width:
+                            raise ValueError("Unaligned primitive array literal")
                         value = list(
-                            struct.unpack_from(f"<{length}{fmt}", mod.data, offset)
+                            struct.unpack_from(
+                                f"<{length // width}{fmt}", mod.data, offset
+                            )
                         )
                     stack.append(value)
                     pc += 6
@@ -358,10 +537,12 @@ class Runtime(MidpHost):
                     num = calc(left, right)
                     stack.append((num + 0x80000000) % 0x100000000 - 0x80000000)
                     pc += 1
-                elif op in (0x91, 0x94, 0x97, 0x99, 0x9B, 0x9D):
+                elif op in (0x91, 0x92, 0x95, 0x94, 0x97, 0x99, 0x9B, 0x9D):
                     right, left = stack.pop(), stack.pop()
                     compare = {
                         0x91: operator.eq,
+                        0x92: operator.is_,
+                        0x95: operator.is_not,
                         0x94: operator.ne,
                         0x97: operator.gt,
                         0x99: operator.ge,
@@ -418,6 +599,62 @@ class Runtime(MidpHost):
                         if jump
                         else pc + 2
                     )
+                elif op == 0xDE or (op == 1 and pc + 1 not in mod.relocations):
+                    slot, words = (
+                        (code[pc + 1] >> 2, 1 + (code[pc + 1] & 3))
+                        if op == 0xDE
+                        else (word(code, pc + 1), code[pc + 3])
+                    )
+                    if not 0 < words <= len(stack):
+                        raise ValueError("Invalid virtual call receiver")
+                    arguments = stack[-words:]
+                    del stack[-words:]
+                    receiver = arguments[0]
+                    if slot == 1 and words == 2:
+                        if (
+                            isinstance(receiver, str)
+                            or isinstance(receiver, Instance)
+                            and receiver.name == "java.lang.String"
+                        ):
+                            result = self.system_call(
+                                "java.lang.String", "equals", arguments, ()
+                            )
+                        else:
+                            result = int(receiver is arguments[1])
+                    elif (
+                        slot == 2
+                        and words == 1
+                        and isinstance(receiver, Instance)
+                        and receiver.name
+                        in ("java.lang.StringBuffer", "java.lang.String")
+                    ):
+                        result = receiver.fields["text"]
+                    else:
+                        raise NotImplementedError(
+                            f"Virtual method slot {slot} of {getattr(receiver, 'name', type(receiver).__name__)}"
+                        )
+                    stack.append(result)
+                    pc += 2 if op == 0xDE else 4
+                elif op == 2:
+                    offset = word(code, pc + 1)
+                    _, _, name, prototype, _ = struct.unpack_from(
+                        "<BBHHH", mod.data, offset
+                    )
+                    types = mod.types(prototype)
+                    count = len(types)
+                    if not 0 < count <= len(stack):
+                        raise ValueError("Invalid interface call stack")
+                    actuals = stack[-count:]
+                    del stack[-count:]
+                    receiver = actuals[0]
+                    member = identifier(mod.data, name)
+                    if receiver.name in self.owners:
+                        result = self.callback(receiver, member, *actuals[1:])
+                    else:
+                        result = self.system_call(receiver.name, member, actuals, types)
+                    if result is not VOID:
+                        stack.append(result)
+                    pc += 6
                 elif op in (1, 3, 4, 5, 6, 7, 8, 12, 13):
                     result = self.invoke(mod, pc, op, stack, locals_)
                     if op in (12, 13):
@@ -425,10 +662,77 @@ class Runtime(MidpHost):
                     pc += 5 if op in (4, 6, 8) else 4
                 else:
                     raise NotImplementedError(f"RIM opcode 0x{op:02x}")
+            except GuestException as exc:
+                for caught, handler in mod.handlers(method, pc):
+                    if exc.matches(caught):
+                        stack[:] = [exc.value]
+                        pc = handler
+                        break
+                else:
+                    raise
             except (NotImplementedError, KeyError, ValueError, IndexError) as exc:
                 exc.add_note(f"{method.owner}.{method.name} at 0x{pc:04x}")
                 raise
         raise ValueError("Routine ended without return")
+
+
+def join_resource_chunks(resources):
+    chunks = {}
+    for key, data in resources.items():
+        if isinstance(key, str) and key.startswith("__"):
+            base, separator, offset = key[2:].rpartition("@")
+            if (
+                separator
+                and offset.isascii()
+                and offset.isdecimal()
+                and base in resources
+            ):
+                chunks.setdefault(base, []).append((int(offset), data))
+    for base, parts in chunks.items():
+        parts.sort(key=lambda part: part[0])
+        if parts[0] != (0, resources[base]):
+            continue
+        joined = bytearray()
+        for offset, data in parts:
+            if offset != len(joined):
+                raise ValueError(
+                    f"Incomplete COD resource {base} at byte {len(joined)}"
+                )
+            joined.extend(data)
+        resources[base] = joined
+
+
+def start_midlet(vm, database):
+    providers = [name for name in vm.owners if name.endswith("RIMResources")]
+    if len(providers) != 1:
+        raise ValueError("Expected one RIMResources provider")
+    provider = providers[0]
+    vm.stores = RecordStores(database, vm.owners[provider].name)
+    vm.initialize(provider)
+    tables = [
+        v
+        for v in vm.static.values()
+        if isinstance(v, Instance) and v.name == "java.util.Hashtable"
+    ]
+    entries = {k: v for t in tables for k, v in t.fields.items()}
+    manifest = next(
+        v for k, v in entries.items() if k.upper().lstrip("/") == "META-INF/MANIFEST.MF"
+    )
+    vm.manifest = message_from_bytes(manifest)
+    cls = vm.manifest["MIDlet-1"].split(",")[-1].strip()
+    vm.resources = next(
+        t.fields
+        for t in tables
+        if any(k.upper().lstrip("/") == "META-INF/MANIFEST.MF" for k in t.fields)
+    )
+    join_resource_chunks(vm.resources)
+    mod = vm.owners[provider]
+    factory = Instance(provider)
+    vm.execute(mod, vm.find(provider, "<init>").entry, [factory])
+    midlet = vm.execute(
+        mod, vm.find(provider, "instantiateMIDlet").entry, [factory, cls]
+    )
+    vm.execute(vm.owners[midlet.name], vm.find(midlet.name, "startApp").entry, [midlet])
 
 
 def main():
@@ -466,49 +770,16 @@ def main():
         parser.error("Presentation number and screen dimensions must be positive")
     parts = [Module(b) for b in modules_in(args.bundle.name, args.bundle.read_bytes())]
     vm = Runtime(parts, args.width, args.height, args.presentation)
-    providers = [name for name in vm.owners if name.endswith("RIMResources")]
-    if len(providers) != 1:
-        raise ValueError("Expected one RIMResources provider")
-    provider = providers[0]
     vm.key_events = sorted(
         (frame + delta, callback, key)
         for frame, key in args.key
         for delta, callback in ((0, "keyPressed"), (1, "keyReleased"))
     )
-    vm.stores = RecordStores(args.data, vm.owners[provider].name)
-    vm.initialize(provider)
-    tables = [
-        v
-        for v in vm.static.values()
-        if isinstance(v, Instance) and v.name == "java.util.Hashtable"
-    ]
-    entries = {k: v for t in tables for k, v in t.fields.items()}
-    manifest = next(
-        v for k, v in entries.items() if k.upper().lstrip("/") == "META-INF/MANIFEST.MF"
-    )
-    cls = message_from_bytes(manifest)["MIDlet-1"].split(",")[-1].strip()
-    vm.resources = next(
-        t.fields
-        for t in tables
-        if any(k.upper().lstrip("/") == "META-INF/MANIFEST.MF" for k in t.fields)
-    )
-    mod = vm.owners[provider]
-    factory = Instance(provider)
-    vm.execute(mod, vm.find(provider, "<init>").entry, [factory])
-    midlet = vm.execute(
-        mod, vm.find(provider, "instantiateMIDlet").entry, [factory, cls]
-    )
-    print(
-        f"{len(parts)} COD modules, {len(vm.resources)} resources, MIDlet {midlet.name}",
-        flush=True,
-    )
-    vm.execute(vm.owners[midlet.name], vm.find(midlet.name, "startApp").entry, [midlet])
-    print(
-        f"Display {vm.canvas.name}, {len(vm.threads)} queued thread(s), {vm.instructions} instructions"
-    )
+    start_midlet(vm, args.data)
     if args.frame:
         try:
-            for target in vm.threads:
+            while vm.threads:
+                target = vm.threads.pop(0)
                 vm.execute(
                     vm.owners[target.name], vm.find(target.name, "run").entry, [target]
                 )

@@ -37,4 +37,75 @@ class CodTests(unittest.TestCase):
             store.open("settings", False)
             self.assertEqual(store.get("settings", record), b"\xff*")
             self.assertEqual(store.add("settings", [], 0, 0), record + 1)
+            store.replace("settings", record, [0, 1], 1, 1)
+            self.assertEqual(store.get("settings", record), b"\x01")
+            store.remove("settings", record)
+            self.assertEqual(store.next_id("settings"), record + 2)
+            with self.assertRaises(LookupError):
+                store.get("settings", record)
             store.db.close()
+
+    def test_segmented_resource_offsets(self):
+        from run_cod import join_resource_chunks
+
+        parts = {"level": b"base", "__level@4": b"tail", "__level@0": b"base"}
+        join_resource_chunks(parts)
+        self.assertEqual(parts["level"], b"basetail")
+        with self.assertRaisesRegex(ValueError, "Incomplete COD resource"):
+            join_resource_chunks({"level": b"a", "__level@0": b"a", "__level@3": b"b"})
+
+    def test_sibling_import_preserves_suite_and_rejects_conflict(self):
+        import json
+        from android_cod import metadata, merge, read_suite
+
+        def module(name):
+            section = bytearray(56)
+            section[4] = 1
+            struct.pack_into("<HH", section, 52, 56, 57 + len(name))
+            section.extend(name + b"\x00" + b"1.0\x00")
+            header = bytearray(44)
+            header[:4] = MAGIC
+            struct.pack_into("<4H", header, 36, 80, 0, len(section), 0)
+            return bytes(header + section)
+
+        with tempfile.TemporaryDirectory() as directory:
+            main = Path(directory) / "first.cod"
+            other = Path(directory) / "second.cod"
+            main.write_bytes(module(b"Demo"))
+            other.write_bytes(module(b"Demo-1"))
+            self.assertEqual(
+                json.loads(metadata(main))["id"], json.loads(metadata(other))["id"]
+            )
+            merge(main, other)
+            self.assertEqual(set(read_suite(main)), {"Demo", "Demo-1"})
+            saved = main.read_bytes()
+            other.write_bytes(other.read_bytes() + b"revision")
+            with self.assertRaisesRegex(ValueError, "Different editions"):
+                merge(main, other)
+            self.assertEqual(main.read_bytes(), saved)
+
+    def test_long_division_uses_java_rounding_and_overflow(self):
+        from types import SimpleNamespace
+        from run_cod import Runtime
+        from midp_host import Long
+
+        vm = Runtime([], 1, 1)
+        for op, left, right, expected in [
+            (0x81, -11, 3, -3),
+            (0x83, -11, 3, -2),
+            (0x81, -(1 << 63), -1, -(1 << 63)),
+        ]:
+            # Two long literals, the requested arithmetic opcode and lreturn.
+            code = (
+                b"\x27"
+                + struct.pack("<q", left)
+                + b"\x27"
+                + struct.pack("<q", right)
+                + bytes([op, 0x1E])
+            )
+            guest = SimpleNamespace(
+                code=code, methods={0: SimpleNamespace(end=len(code), parameters=0)}
+            )
+            result = vm.execute(guest, 0, [])
+            self.assertIsInstance(result, Long)
+            self.assertEqual(result, expected)

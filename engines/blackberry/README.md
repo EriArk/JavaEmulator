@@ -6,7 +6,7 @@ Run `python3 engines/blackberry/inspect_cod.py game.cod`, or pass several loose 
 
 For an archive missing its central directory, `--recover` can recover complete stored or deflated COD entries with local lengths and matching CRCs. Recovery stops when it reaches a partial record or an entry whose length depends on a data descriptor. The command reports the interruption on stderr.
 
-The binary layout was checked against bb-tools. The identifier token table is adapted from that project's bb-cod crate under the included MIT license. No game or system module is included. The inspector runs on the development host. The standalone interpreter has also run on Android ARM64. [Upstream source revision](https://github.com/waltermin/bb-tools/tree/b2b1194996cf5c7b4569040fafbdc3713814e5c3/crates/bb-cod) · [Device and package checks](../../docs/checks/2026-11-29-blackberry.md)
+The binary layout was checked against bb-tools. The identifier token table is adapted from that project's bb-cod crate under the included MIT license. No game or system module is included. The inspector runs on the development host. The same interpreter powers the optional Android ARM64 shelf. [Upstream source revision](https://github.com/waltermin/bb-tools/tree/b2b1194996cf5c7b4569040fafbdc3713814e5c3/crates/bb-cod) · [Device and package checks](../../docs/checks/2026-11-29-blackberry.md)
 
 ## Running a MIDlet
 
@@ -17,4 +17,10 @@ python3 engines/blackberry/run_cod.py game.cod --width 352 --height 416 \
   --key 120 -2 --presentation 125 --frame menu.png
 ```
 
-Omit `--key` to capture the untouched menu. The default capture starts at the first nonblack presentation. Use `--data records.sqlite` to retain per-suite RMS records between runs. The tool stops at an unsupported instruction or platform method and reports the guest call site. It currently exercises startup, painting and menu input for this edition. Games run inside a development process with a framebuffer. The Android app does not yet expose a COD library.
+Omit `--key` to capture the untouched menu. The default capture starts at the first nonblack presentation. Use `--data records.sqlite` to retain per-suite RMS records between runs. The tool stops at an unsupported instruction or platform method and reports the guest call site.
+
+## Android library
+
+Enable the private shelf with `-PblackberryProbe=true` in the ARM64 debug build. Gradle stages the interpreter, CPython 3.12, Pillow and the device sticker. The installed app runs games offline. In **BlackBerry OS**, add a COD, a ZIP-wrapped COD or a ZIP of sibling modules for one game. Loose siblings can be imported into the same card. The importer uses the suite name and version; repeated imports preserve game records and settings. A MIDlet needs its game modules and no system ROM. Ordinary MIDP JARs use the Java ME library.
+
+The shared game menu offers display and controller profiles, touch zones, Show FPS and a BlackBerry keyboard. The game supplies the framebuffer, icon and media. Java MMAPI plays sampled audio and MIDI. RMS data lives under `blackberry/data/<suite-id>` and travels with the card in a library backup. This host implements the guest APIs exercised by compatible MIDlets. Native RIM UI services and full handset compatibility are still incomplete. [Tested games and limits](../../docs/checks/2026-11-29-blackberry.md)

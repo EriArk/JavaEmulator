@@ -1,0 +1,3 @@
+<resources>
+    <string name="library_blackberry_import_hint">Add a COD game or a ZIP containing its sibling modules. No firmware is required for MIDlet games.</string>
+</resources>

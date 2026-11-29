@@ -454,7 +454,7 @@ public final class ControllerMapperView extends LinearLayout {
         }
         if (platform != null && navigationPage) {
             addPlatformRow(PlatformControls.DIRECTIONS);
-            for (PlatformControls.Button[] row : platform.rows) addPlatformRow(row);
+            for (PlatformControls.Button[] row : platform.mappingRows()) addPlatformRow(row);
         } else {
             if (compactPhone && !pagedPhone) {
                 LinearLayout keys = new LinearLayout(getContext());

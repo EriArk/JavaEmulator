@@ -182,6 +182,10 @@ if (providers.gradleProperty('newtonProbe').orNull == 'true') {
     include ':newton-probe'
     project(':newton-probe').projectDir = file('engines/newton/bridge')
 }
+if (providers.gradleProperty('blackberryProbe').orNull == 'true') {
+    include ':blackberry-probe'
+    project(':blackberry-probe').projectDir = file('engines/blackberry/bridge')
+}
 if (providers.gradleProperty('gnexProbe').orNull == 'true') {
     include ':gnex-probe'
     project(':gnex-probe').projectDir = file('engines/gnex/bridge')

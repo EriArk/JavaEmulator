@@ -14,9 +14,9 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
-## BlackBerry OS 4–7 package research (2026-11-29)
+## BlackBerry OS 4–7 on Retroid (2026-11-29, private combined ARM64 build)
 
-A standalone COD interpreter ran Arkanoid DX to its language menu on Linux and Retroid. Injected Down changed the selection. COD integration into the Android library and gameplay past language confirmation remain open. The inspector recovered all 17 Assassin’s Creed II modules. Castlevania’s MIDP JAR reached gameplay through the installed Java ME runtime. [Package and device results](checks/2026-11-29-blackberry.md)
+Shelf 60 imports COD games and ZIPs of sibling modules. Arkanoid DX reached round one and scored 100 points on Retroid. Assassin’s Creed II reached playable Venice. Game audio, the shared FPS overlay, persistent records and an isolated library backup were checked. Castlevania’s ordinary MIDP JAR runs through Java ME. Native BlackBerry UI applications and title-specific compatibility remain open. [Device checks and screenshots](checks/2026-11-29-blackberry.md)
 
 ## GVM / GNEX on Retroid (2026-11-29, private combined ARM64 build)
 

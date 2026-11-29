@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-29 - Playable classic BlackBerry COD games
+
+**Private combined ARM64 build, source on main.** Added the BlackBerry OS library, sibling-module import, game artwork, keyboard and controller mapping, shared display settings and per-game RMS storage. Arkanoid DX played with sound and scored 100 points on Retroid. Assassin’s Creed II reached playable Venice. [Checks and screenshots](docs/checks/2026-11-29-blackberry.md)
+
 ## 2026-11-29 - Classic BlackBerry package checks
 
 **Public source, standalone development tool.** Added a COD inspector and interpreter. Original Arkanoid DX bytecode drew the TAITO splash and language menu on Retroid and Linux. A simulated Down press moved the selection to Deutsch. Recovered all 17 Assassin’s Creed II modules with their original filenames from a truncated archive. The separate Castlevania JAR reached gameplay on the existing Java ME shelf. [Checks](docs/checks/2026-11-29-blackberry.md)

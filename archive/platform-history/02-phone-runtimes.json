@@ -630,6 +630,56 @@
           "article": "早期的 BREW 手机可以下载原生游戏。玩家用方向键移动，用数字键执行动作，屏幕下方的两个软键则会随菜单改变功能。2010 年推出的 HTC Smart 在触屏手机上使用了 Brew Mobile Platform。许多更早的作品仍然更适合用数字键盘操作。"
         }
       }
+    },
+    {
+      "id": "blackberry",
+      "device": "BlackBerry Bold 9700",
+      "year": "2009",
+      "maker": "Research In Motion",
+      "country": "CA",
+      "image": "design-concepts/platform-stickers/blackberry.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000062/pr102109.htm"
+      ],
+      "specs": {
+        "display": "480 × 360",
+        "input": "QWERTY + trackpad"
+      },
+      "copy": {
+        "en": {
+          "headline": "A trackpad above the keyboard",
+          "article": "On the Bold 9700, your thumb could slide across a small optical trackpad and press it to select an item. A row of call and menu keys flanked the pad, with a full keyboard just below. The wide display sat above both. A game written for the BlackBerry Java platform could assign letters to actions, or use the trackpad for navigation. This arrangement gave a pocket-sized phone a surprisingly varied set of game controls."
+        },
+        "ru": {
+          "headline": "Трекпад над клавиатурой",
+          "article": "У Bold 9700 под широким экраном стоял маленький оптический трекпад. По нему водили большим пальцем, а нажатием выбирали пункт меню. Рядом располагались клавиши вызова и меню, ниже — полная клавиатура. Игры для BlackBerry Java могли использовать и буквы, и направления."
+        },
+        "es": {
+          "headline": "Un panel óptico sobre el teclado",
+          "article": "En el Bold 9700 se deslizaba el pulgar sobre un pequeño panel óptico y se pulsaba para elegir una opción. A sus lados estaban las teclas de llamada y menú. Debajo, el teclado completo ofrecía a los juegos más botones que los de un teléfono numérico."
+        },
+        "pt-BR": {
+          "headline": "Um trackpad acima do teclado",
+          "article": "No Bold 9700, bastava deslizar o polegar sobre o pequeno trackpad óptico e pressioná-lo para escolher uma opção. As teclas de chamada e menu ficavam ao lado. Logo abaixo, o teclado completo dava aos jogos acesso às letras além dos comandos de direção."
+        },
+        "de": {
+          "headline": "Ein Trackpad über der Tastatur",
+          "article": "Beim Bold 9700 bewegte man den Daumen über ein kleines optisches Trackpad. Ein Druck bestätigte die Auswahl. Daneben lagen Anruf- und Menütasten, darunter die vollständige Tastatur. Spiele konnten so außer den Richtungen auch Buchstaben für Aktionen nutzen."
+        },
+        "fr": {
+          "headline": "Un pavé optique au-dessus du clavier",
+          "article": "Sur le Bold 9700, on glissait le pouce sur un petit pavé optique, puis on appuyait pour valider. Les touches d’appel et de menu l’entouraient. Juste en dessous, le clavier complet permettait aux jeux d’associer des actions aux lettres en plus des directions."
+        },
+        "ja": {
+          "headline": "キーボードの上のトラックパッド",
+          "article": "Bold 9700では、親指で小さな光学式トラックパッドをなぞり、押し込んで項目を選んだ。左右には通話とメニューのキーがあり、その下にはフルキーボードが並んだ。ゲームでは方向操作に加えて文字キーにも操作を割り当てられた。"
+        },
+        "zh-CN": {
+          "headline": "键盘上方的光学触控板",
+          "article": "在 Bold 9700 上，拇指可以在小巧的光学触控板上滑动，按下即可选择项目。通话键和菜单键分列两侧，下面则是完整的字母键盘。为 BlackBerry Java 平台编写的游戏既能用方向键导航，也能给字母键分配动作。"
+        }
+      }
     }
   ]
 }

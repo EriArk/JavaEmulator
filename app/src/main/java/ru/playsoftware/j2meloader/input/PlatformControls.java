@@ -165,8 +165,8 @@ public final class PlatformControls {
                 row(b('1',"1"),b('2',"2"),b('3',"3")), row(b('4',"4"),b('5',"5"),b('6',"6")),
                 row(b('7',"7"),b('8',"8"),b('9',"9")), row(b('*',"*"),b('0',"0"),b('#',"#")), special);
     }
-    private static final PlatformControls WIPI = phone("wipi", true), GNEX = phone("gnex", true), KEYPAD = phone("keypad", false);
-    boolean phoneKeypad() { return this == WIPI || this == GNEX || this == KEYPAD; }
+    private static final PlatformControls WIPI = phone("wipi", true), GNEX = phone("gnex", true), BLACKBERRY = phone("blackberry", true), KEYPAD = phone("keypad", false);
+    boolean phoneKeypad() { return this == WIPI || this == BLACKBERRY || this == GNEX || this == KEYPAD; }
 
     public static PlatformControls forEngine(String engine) {
         if (engine == null) return null;
@@ -196,6 +196,7 @@ public final class PlatformControls {
             case "pokitto": return POKITTO;
             case "gamebuino": return GAMEBUINO;
             case "iphone": return IPHONE;
+            case "blackberry": return BLACKBERRY;
             case "gnex": return GNEX;
             case "wipi": return WIPI;
             case "caanoo": return CAANOO;
@@ -283,10 +284,30 @@ public final class PlatformControls {
         if (overrides == null || overrides.indexOfKey(source) < 0) map.put(source, target);
     }
 
+    private static Button[] letters(String keys) {
+        Button[] result = new Button[keys.length()];
+        for (int i = 0; i < result.length; i++) {
+            char key = keys.charAt(i);
+            result[i] = b(key, Character.toString(Character.toUpperCase(key)));
+        }
+        return result;
+    }
+    private static final Button[][] BLACKBERRY_KEYS = {
+            letters("qwertyuiop"), letters("asdfghjkl"), letters("zxcvbnm"), row(b(32,"Space"), b(10,"Enter"))
+    };
+    Button[][] mappingRows() {
+        if (this != BLACKBERRY) return rows;
+        Button[][] all = java.util.Arrays.copyOf(rows, rows.length + BLACKBERRY_KEYS.length);
+        System.arraycopy(BLACKBERRY_KEYS, 0, all, rows.length, BLACKBERRY_KEYS.length);
+        return all;
+    }
     Button find(int code) {
         for (Button direction : DIRECTIONS) if (direction.code == code && supportsDirection(code)) return direction;
         for (Button[] row : rows) for (Button button : row)
             if (button != null && button.code == code) return button;
+        if (this == BLACKBERRY)
+            for (Button[] row : BLACKBERRY_KEYS) for (Button button : row)
+                if (button.code == code) return button;
         return null;
     }
     Button binding(int code) {
