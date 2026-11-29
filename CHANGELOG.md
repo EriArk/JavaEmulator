@@ -12,7 +12,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-11-29 - Classic BlackBerry package checks
 
-**Local research.** Added COD sibling and dependency inspection. Recovered the complete Assassin’s Creed II module set from a truncated archive and identified Arkanoid DX as the first execution target. The separate Castlevania JAR reached gameplay on the existing Java ME shelf. [Checks](docs/checks/2026-11-29-blackberry.md)
+**Public source, standalone development tool.** Added a COD inspector and interpreter. Original Arkanoid DX bytecode drew the TAITO splash and language menu on Retroid and Linux. A simulated Down press moved the selection to Deutsch. Recovered all 17 Assassin’s Creed II modules with their original filenames from a truncated archive. The separate Castlevania JAR reached gameplay on the existing Java ME shelf. [Checks](docs/checks/2026-11-29-blackberry.md)
 
 ## 2026-11-29 - GVM / GNEX
 

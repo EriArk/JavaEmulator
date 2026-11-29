@@ -16,7 +16,7 @@ The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specifi
 
 ## BlackBerry OS 4–7 package research (2026-11-29)
 
-The local inspector recovered all 17 Assassin’s Creed II modules and identified Arkanoid DX’s four siblings and single external module. Castlevania’s MIDP JAR reached gameplay on Retroid through Java ME. RIM bytecode execution remains open. [Package and device results](checks/2026-11-29-blackberry.md)
+A standalone COD interpreter ran Arkanoid DX to its language menu on Linux and Retroid. Injected Down changed the selection. COD integration into the Android library and gameplay past language confirmation remain open. The inspector recovered all 17 Assassin’s Creed II modules. Castlevania’s MIDP JAR reached gameplay through the installed Java ME runtime. [Package and device results](checks/2026-11-29-blackberry.md)
 
 ## GVM / GNEX on Retroid (2026-11-29, private combined ARM64 build)
 

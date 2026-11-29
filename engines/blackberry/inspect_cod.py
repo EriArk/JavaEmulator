@@ -43,7 +43,9 @@ def inspect(data):
     if modules == 0:
         raise ValueError("No module identity")
     offsets = struct.unpack_from(f"<{modules}H", section, 52 + 2 * classes)
-    names = [identifier(section, offset) for offset in offsets]
+    # Module filenames are literal C strings. Only class/member identifiers use
+    # the token dictionary (ASCII "-" would expand to the unrelated token "ry").
+    names = [section[offset:section.index(0, offset)].decode("latin1") for offset in offsets]
     refs_start, refs_end = struct.unpack_from("<2H", section, 18)
     if not refs_start <= refs_end <= len(section) or (refs_end - refs_start) % 8:
         raise ValueError("Invalid class reference table")
