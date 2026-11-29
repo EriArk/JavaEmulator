@@ -186,6 +186,10 @@ if (providers.gradleProperty('pmb887xProbe').orNull == 'true') {
     include ':pmb887x-probe'
     project(':pmb887x-probe').projectDir = file('engines/pmb887x/bridge')
 }
+if (providers.gradleProperty('nokiageosProbe').orNull == 'true') {
+    include ':nokiageos-probe'
+    project(':nokiageos-probe').projectDir = file('engines/nokiageos/bridge')
+}
 if (providers.gradleProperty('blackberryProbe').orNull == 'true') {
     include ':blackberry-probe'
     project(':blackberry-probe').projectDir = file('engines/blackberry/bridge')

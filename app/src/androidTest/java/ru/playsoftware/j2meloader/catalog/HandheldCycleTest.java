@@ -65,6 +65,39 @@ public class HandheldCycleTest {
         verifyInstalledArchive(60, "blackberry", "game.cod");
     }
 
+    @Test public void communicatorBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.NOKIAGEOS_PROBE);
+        verifyInstalledArchive(62, "nokiageos", "game.pkg");
+        assertTrue(ExternalLibrary.read(c).stream().filter(item -> item instanceof ExternalLibrary.Item)
+                .anyMatch(item -> ((ExternalLibrary.Item)item).platformId() == 62));
+    }
+
+    @Test public void communicatorStandaloneGeodeImport() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.NOKIAGEOS_PROBE);
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(62);
+        Context sandbox = isolated(new File(work, "raw-geode-library"));
+        for (HandheldBackup card : HandheldBackup.list(source)) {
+            if (!card.engine.equals("nokiageos")) continue;
+            File extras = new File(source, card.card() + "/payload/WORLD/EXTRAPPS");
+            File[] files = extras.listFiles((dir, name) -> name.endsWith(".GEO"));
+            if (files == null) continue;
+            for (File geode : files) {
+                String title;
+                try (InputStream in = new FileInputStream(geode)) {
+                    title = GeosPackage.title(in);
+                }
+                if (title == null) continue;
+                Uri uri = Uri.fromFile(geode);
+                assertTrue(HandheldFormat.detect(c, uri, geode.getName()).contains(62));
+                assertEquals(title, provider.install(sandbox, uri).getTitle());
+                provider.install(sandbox, uri);
+                assertEquals(1, provider.read(sandbox).size());
+                return;
+            }
+        }
+        Assume.assumeTrue("Install a Communicator game with an application geode first", false);
+    }
+
     @Test public void siemensFirmwareBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.PMB887X_PROBE);
         verifyInstalledArchive(SiemensFlash.SHELF, "pmb887x", "original.bin");
@@ -83,6 +116,11 @@ public class HandheldCycleTest {
             if (!game.engine.equals(engine)) continue;
             paths.addAll(Arrays.asList(game.card(), game.data(), game.config()));
             File installed = new File(source, game.card() + "/" + filename);
+            if (shelf == 62) {
+                try (InputStream in = new FileInputStream(installed)) {
+                    if (GeosPackage.title(in) != null) { assertEquals(62, HandheldFormat.platform("game.geo")); continue; }
+                }
+            }
             Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), (filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }

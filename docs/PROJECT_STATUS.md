@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## Nokia 9000i / 9110 Communicator on Retroid (2026-11-30, private combined ARM64 build)
+
+Shelf 62 runs Nokia GEOS applications from their own game cards. SAME reached a score of 9 on the 9000i system, and Geo Raycast rendered its maze and map on the 9110 system. A note written on the 9000i survived a cold restart. [Device checks and screenshots](checks/2026-11-30-communicator.md)
+
 ## Siemens CX70 on Retroid (2026-11-30, private combined ARM64 build)
 
 Shelf 61 imports Siemens phone images. Siemens 3D Rally reached the track with steering, pause, captured audio and the shared FPS overlay. Game settings survived a cold restart and the phone restored from a library backup. The native host was checked with the CX70 v56. [Device checks and screenshots](checks/2026-11-30-siemens.md)

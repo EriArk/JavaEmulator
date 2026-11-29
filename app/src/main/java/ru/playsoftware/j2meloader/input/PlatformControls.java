@@ -78,6 +78,10 @@ public final class PlatformControls {
             row(b('*',"L"), b('#',"R"), b('7',"Fn"), b('9',"Select"), b('0',"Home")));
     private static final PlatformControls NEWTON = new PlatformControls("newton", false,
             row(b(KEY_SOFT_RIGHT,"Esc"), b(KEY_FIRE,"Return")), row(b(32,"Space"), b(KEY_SOFT_LEFT,"Extras")));
+    private static final PlatformControls COMMUNICATOR = new PlatformControls("nokiageos", false,
+            row(b(KEY_FIRE,"Enter"), b(KEY_CLEAR,"⌫","Backspace"), b(' ',"Space")),
+            row(b(KEY_SOFT_LEFT,"F1"), b('2',"F2"), b('3',"F3"), b(KEY_SOFT_RIGHT,"F4")),
+            row(b('*',"Extras"), b('#',"Menu")));
     private static final PlatformControls PSION = new PlatformControls("psion", false,
             row(b(KEY_SOFT_RIGHT,"Esc"), b(KEY_FIRE,"Enter")), row(b(KEY_SOFT_LEFT,"Menu"), b(32,"Space")));
     private static final PlatformControls PICOPAD = new PlatformControls("picopad", true,
@@ -177,6 +181,7 @@ public final class PlatformControls {
             case "thumby": return THUMBY;
             case "zodiac": return ZODIAC;
             case "newton": return NEWTON;
+            case "nokiageos": return COMMUNICATOR;
             case "psion": return PSION;
             case "picopad": return PICOPAD;
             case "pewpew": return PEW;
@@ -237,6 +242,15 @@ public final class PlatformControls {
     }
     public static android.util.SparseIntArray resolveMappings(PlatformControls platform, android.util.SparseIntArray overrides) {
         android.util.SparseIntArray map = javax.microedition.lcdui.keyboard.KeyMapper.resolveMappings(overrides);
+        if (platform == COMMUNICATOR) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, KEY_SOFT_LEFT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, ' ');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, '2');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '3');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '*');
+        }
         if (platform == PSION || platform == NEWTON) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);

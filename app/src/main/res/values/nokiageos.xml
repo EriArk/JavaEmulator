@@ -1,0 +1,4 @@
+<resources>
+    <string name="platform_files_nokiageos">Nokia Communicator SDK target as a ZIP with LOADER.EXE, NET.INI and SYSTEM, including the DOS display, keyboard and filesystem drivers.</string>
+    <string name="library_nokiageos_hint">Import a native Communicator .geo application or its original installation ZIP.</string>
+</resources>

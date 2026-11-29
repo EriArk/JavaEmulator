@@ -71,6 +71,7 @@ android {
         buildConfigField 'boolean', 'GP2X_PROBE', 'false'
         buildConfigField 'boolean', 'WIZ_PROBE', 'false'
         buildConfigField 'boolean', 'PMB887X_PROBE', 'false'
+        buildConfigField 'boolean', 'NOKIAGEOS_PROBE', 'false'
         buildConfigField 'boolean', 'BLACKBERRY_PROBE', 'false'
         buildConfigField 'boolean', 'GNEX_PROBE', 'false'
         buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
@@ -704,6 +705,12 @@ if (findProject(':pmb887x-probe') != null) {
     dependencies.add('debugImplementation', project(':pmb887x-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'PMB887X_PROBE', 'true'
     android.sourceSets.debug.java.srcDir rootProject.file('engines/pmb887x/host')
+    android.packagingOptions.jniLibs.useLegacyPackaging = true
+}
+if (findProject(':nokiageos-probe') != null) {
+    dependencies.add('debugImplementation', project(':nokiageos-probe'))
+    android.buildTypes.debug.buildConfigField 'boolean', 'NOKIAGEOS_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/nokiageos/host')
     android.packagingOptions.jniLibs.useLegacyPackaging = true
 }
 if (findProject(':blackberry-probe') != null) {

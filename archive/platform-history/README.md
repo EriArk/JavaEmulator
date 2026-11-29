@@ -6,7 +6,7 @@ Short, readable historical portraits for AbyssME's platform gallery. The style i
 
 **Editorial snapshot: 2026-11-22.** The initial collection covers **32 existing development platform shelves**, with **8 complete locale versions per card (256 articles)**. The private 2026-11-27 combined build displays these records in the native Gallery layout. See [issue #114](https://github.com/EriArk/JavaEmulator/issues/114).
 
-The 2026-11-28 private build adds J-SKY, DoJa / i-mode, Tizen Mobile, MakeCode Arcade, Microvision and Brick Game, bringing the collection to 38 shelves and 304 localized articles. The 2026-11-29 catalog has 59 shelves and 472 localized articles.
+The 2026-11-28 private build adds J-SKY, DoJa / i-mode, Tizen Mobile, MakeCode Arcade, Microvision and Brick Game, bringing the collection to 38 shelves and 304 localized articles. The 2026-11-29 catalog had 59 shelves and 472 localized articles. On 2026-11-30 the catalog reached 62 shelves and 496 localized articles.
 
 **Historical fact-check:** [2026-11-22 editorial review](HISTORICAL_REVIEW.md) covers every existing card, source upgrades, chronology corrections, and unresolved ambiguities. Core historical facts have been cross-checked, but native-speaker proofreading and image licensing remain separate acceptance steps.
 
@@ -15,9 +15,9 @@ The 2026-11-28 private build adds J-SKY, DoJa / i-mode, Tizen Mobile, MakeCode A
 | File | Covered platforms | Cards |
 | --- | --- | ---: |
 | [01-public.json](01-public.json) | Java ME, Mophun, Symbian/S60, N-Gage | 4 |
-| [02-phone-runtimes.json](02-phone-runtimes.json) | WIPI/SKVM, MRE, Flash Lite, webOS, Firefox OS, KaiOS, J-SKY, DoJa / i-mode, Tizen Mobile, Star, EZplus, Qualcomm BREW | 12 |
-| [03-pocket-computers.json](03-pocket-computers.json) | Palm OS, Pocket PC, early iPhone OS, Atari Portfolio, Psion, Newton, Zodiac | 7 |
-| [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, P/ECE, GP32, Supervision, Mega Duck | 6 |
+| [02-phone-runtimes.json](02-phone-runtimes.json) | WIPI/SKVM, MRE, Flash Lite, webOS, Firefox OS, KaiOS, J-SKY, DoJa / i-mode, Tizen Mobile, Star, EZplus, Qualcomm BREW, BlackBerry OS, Siemens / BenQ-Siemens | 14 |
+| [03-pocket-computers.json](03-pocket-computers.json) | Palm OS, Pocket PC, early iPhone OS, Atari Portfolio, Psion, Newton, Zodiac, Nokia Communicator | 8 |
+| [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, P/ECE, GP32, Supervision, Mega Duck, GP2X, Wiz, Caanoo, GVM / GNEX | 10 |
 | [05-handhelds-b.json](05-handhelds-b.json) | Cybiko, Gamate, GameKing, Gizmondo, Hartung, Epoch, Microvision, Brick Game, Tamagotchi, Game & Watch, Tiger LCD, R-Zone, Game.com, Playdate, V.Smile, Leapster, Zeebo | 17 |
 | [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy, Gamebuino, Pokitto, Thumby, Thumby Color, ESPboy, MakeCode Arcade, PewPew, PicoPad | 9 |
 | [localization.json](localization.json) | UI labels, country names, translated specifications and date-period labels | — |

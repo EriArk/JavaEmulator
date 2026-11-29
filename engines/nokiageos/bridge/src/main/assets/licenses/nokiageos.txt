@@ -1,0 +1,10 @@
+Nokia Communicator private ARM64 host
+AbyssME Android host, installer and native display adapter: GPL-3.0-only.
+DOSBox-SVN libretro: https://github.com/libretro/dosbox-svn (GPL and component notices).
+GNU mtools 4.0.49: GPL-3.0-or-later.
+FreeDOS 1.3 LiteUSB supplies its FAT boot sector, kernel, FreeCOM and HIMEMX.
+Syslinux supplies the force-first-disk MBR. See private staging notes.
+The Communicator sticker adapts textlad's photograph:
+https://commons.wikimedia.org/wiki/File:Nokia_Communicator_9000_Opened_01.jpg
+Creative Commons Attribution 2.0: https://creativecommons.org/licenses/by/2.0/
+The handset system components and geodes are imported separately.

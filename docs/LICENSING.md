@@ -22,6 +22,7 @@ The [November 22 distribution follow-up](checks/2026-11-22-license-remediation.m
 
 | Component | Source and terms |
 | --- | --- |
+| Nokia Communicator GEOS (private ARM64 build) | Original GPL-3.0-only adapter, DOSBox-SVN core, GNU mtools 4.0.49, FreeDOS boot sector and utilities, and Syslinux MBR. Public binary distribution requires corresponding source and a component notice review. The handset SDK targets and games are user-supplied. The sticker adapts textlad’s CC BY 2.0 photo. [Component notices](../engines/nokiageos/bridge/src/main/assets/licenses/nokiageos.txt) · [Build inputs](../engines/nokiageos/README.md). |
 | PMB887x phone host (private ARM64 build) | Original GPL-3.0-only Android adapter, separate QEMU executable with GPLv2 and per-file notices, MIT board descriptions. Upstream boot ROM and DSP table distribution terms remain under review. Handset flash is supplied separately. [Components and build](../engines/pmb887x/README.md). |
 | Classic BlackBerry COD host (optional private ARM64 build) | Original AbyssME interpreter, MIT-licensed identifier tokens from bb-tools, Chaquopy 16.1.0 with CPython 3.12 and Pillow 11.0.0. The Bold 9700 sticker adapts Kpjas’s CC BY-SA 4.0 photograph. [Component notices](../engines/blackberry/bridge/src/main/assets/licenses/blackberry.txt). |
 | J2ME Loader / MIDPShell / JL-Mod and inherited Android implementation | Apache-2.0; retained headers |

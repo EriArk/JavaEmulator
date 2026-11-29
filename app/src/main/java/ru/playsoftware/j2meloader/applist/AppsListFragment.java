@@ -610,6 +610,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 41: return R.string.platform_files_tiger;
             case 49: return R.string.platform_files_zodiac;
             case 48: return R.string.platform_files_newton;
+            case 62: return R.string.platform_files_nokiageos;
             case 59: return R.string.platform_files_gnex;
             case 53: return R.string.platform_files_leapster;
             case 52: return R.string.platform_files_vsmile;
@@ -686,7 +687,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		if (!platformHome && platform == 44) {
             dialog.action("Playdate companion", R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); openPlaydateCompanion(); });
-        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59)) {
+        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62)) {
             int selectedPlatform = platform;
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); pickHandheldFiles(selectedPlatform, true, null); });
@@ -1715,7 +1716,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 27 ? getString(R.string.library_pokitto_import_hint)
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
-				: platform == 61 ? getString(R.string.library_pmb_import_hint)
+				: platform == 62 ? getString(R.string.library_nokiageos_hint)
+                : platform == 61 ? getString(R.string.library_pmb_import_hint)
 				: platform == 60 ? getString(R.string.library_blackberry_import_hint)
 				: platform == 59 ? getString(R.string.library_gnex_import_hint)
 				: platform == 58 ? getString(R.string.library_caanoo_import_hint)

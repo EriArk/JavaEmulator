@@ -39,3 +39,5 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers/brick-e23.webp -export-ignore
 /design-concepts/platform-stickers/makecode.webp -export-ignore
 /design-concepts/platform-stickers/pewpew.webp -export-ignore
+
+/design-concepts/platform-stickers/n9000.webp -export-ignore

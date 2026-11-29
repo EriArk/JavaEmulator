@@ -375,6 +375,60 @@
           "article": "Tapwave 在横向屏幕两侧放置了模拟摇杆和四个动作键。使用 Palm OS 应用时仍然可以拿起触控笔。在 Spout 里，按右肩键就能启动推进器，在洞穴中开出一条路。"
         }
       }
+    },
+    {
+      "id": "nokiageos",
+      "device": "Nokia 9000 Communicator",
+      "year": "1996",
+      "maker": "Nokia",
+      "country": "FI",
+      "image": "design-concepts/platform-stickers/n9000.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://bluewaysw.github.io/pcgeos/Devices/Nokia9000/ngrabbag.html",
+        "https://www.mgroeber.de/nokia.html",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8439032/nokia-9000-communicator-mobile-phone",
+        "https://ithistory.org/hardware/nokia-9000-communicator"
+      ],
+      "specs": {
+        "display": "640 × 200",
+        "software": "GEOS",
+        "input": "QWERTY"
+      },
+      "copy": {
+        "en": {
+          "headline": "A computer inside a phone",
+          "article": "In 1996, Nokia introduced the Communicator 9000. Closed, it resembled a rather large telephone; opened, it revealed a wide display and full keyboard. PEN/GEOS powered email, fax, documents and installable software. A small library of native games existed alongside its business tools. These unusual devices remind us that the convergence of computing, communication and pocket entertainment began well before Symbian, touchscreen interfaces and the familiar modern idea of what a smartphone should look like."
+        },
+        "ru": {
+          "headline": "Компьютер под крышкой телефона",
+          "article": "В 1996 году Nokia представила Communicator 9000. В закрытом состоянии он выглядел как большой телефон, но стоило раскрыть корпус — появлялись широкий экран и полноценная клавиатура. Внутри работала PEN/GEOS, позволявшая использовать почту, факс, документы и дополнительные программы. Небольшая библиотека нативных игр существовала рядом с деловыми инструментами. Эти аппараты напоминают, что объединение компьютера, телефона и развлечений началось ещё до Symbian, сенсорных экранов и привычного понятия смартфона."
+        },
+        "es": {
+          "headline": "Un ordenador dentro de un teléfono",
+          "article": "En 1996, Nokia presentó el Communicator 9000. Cerrado, parecía un teléfono bastante grande. Al abrirlo aparecían una pantalla ancha y un teclado completo. PEN/GEOS permitía enviar correos y faxes, trabajar con documentos e instalar programas. Junto a las herramientas de oficina había un pequeño catálogo de juegos nativos. Estos singulares aparatos recuerdan que la informática, la comunicación y el entretenimiento de bolsillo empezaron a confluir mucho antes de Symbian, las pantallas táctiles y la idea que hoy tenemos de un teléfono inteligente."
+        },
+        "pt-BR": {
+          "headline": "Um computador dentro de um telefone",
+          "article": "Em 1996, a Nokia apresentou o Communicator 9000. Fechado, parecia um telefone um tanto grande. Ao abri-lo, apareciam uma tela larga e um teclado completo. O PEN/GEOS permitia enviar e-mails e fax, trabalhar com documentos e instalar programas. Ao lado das ferramentas de trabalho, havia um pequeno catálogo de jogos nativos. Esses aparelhos incomuns lembram que a computação, a comunicação e a diversão de bolso começaram a se encontrar muito antes do Symbian, das telas sensíveis ao toque e da ideia que hoje fazemos de um smartphone."
+        },
+        "fr": {
+          "headline": "Un ordinateur dans un téléphone",
+          "article": "En 1996, Nokia présente le Communicator 9000. Fermé, il ressemble à un téléphone plutôt encombrant. Ouvert, il dévoile un écran large et un clavier complet. PEN/GEOS permet de gérer le courrier électronique, les fax et les documents, et d’installer des logiciels. Un petit catalogue de jeux natifs côtoie les outils de travail. Ces appareils singuliers rappellent que l’informatique, les communications et le jeu de poche se rejoignaient déjà bien avant Symbian, les écrans tactiles et le smartphone tel qu’on le connaît aujourd’hui."
+        },
+        "de": {
+          "headline": "Ein Computer im Telefon",
+          "article": "1996 stellte Nokia den Communicator 9000 vor. Zugeklappt sah er wie ein recht großes Telefon aus. Klappte man ihn auf, kamen ein breites Display und eine vollständige Tastatur zum Vorschein. Unter PEN/GEOS konnte man E-Mails und Faxe verschicken, Dokumente bearbeiten und Programme installieren. Neben den Büroanwendungen gab es eine kleine Auswahl nativer Spiele. Diese ungewöhnlichen Geräte erinnern daran, dass Computer, Kommunikation und Unterhaltung für unterwegs schon lange vor Symbian, Touchscreens und unserer heutigen Vorstellung vom Smartphone zusammenfanden."
+        },
+        "ja": {
+          "headline": "電話の中のコンピューター",
+          "article": "1996年、ノキアはCommunicator 9000を発表した。閉じていると少し大ぶりな電話に見えるが、開くと横長の画面とフルキーボードが現れる。PEN/GEOS上で電子メールやファクスを送ったり、文書を扱ったり、ソフトを追加したりできた。仕事用のツールの傍らには、この端末向けに作られたゲームも少数ながらそろっていた。こうしたユニークな端末を振り返ると、コンピューターと通信、携帯ゲームがひとつになり始めたのは、Symbianやタッチ画面、そして今おなじみのスマートフォンが登場するずっと前だったことがわかる。"
+        },
+        "zh-CN": {
+          "headline": "藏在电话里的电脑",
+          "article": "1996 年，诺基亚推出了 Communicator 9000。合上时，它像一部个头偏大的电话；翻开后，宽屏幕和全键盘就展现在眼前。PEN/GEOS 系统可以收发电子邮件和传真、处理文档，还能安装软件。除了办公工具，用户也能玩到少量专为这款设备开发的游戏。这些与众不同的设备提醒着人们，计算、通信和掌上娱乐早已开始走到一起，那时还没有 Symbian、触屏界面，也没有今天人们所熟悉的智能手机。"
+        }
+      }
     }
   ]
 }

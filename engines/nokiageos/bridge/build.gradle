@@ -1,0 +1,21 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.nokiageos.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.jniLibs.srcDir rootProject.file('build/nokiageos/jniLibs')
+    sourceSets.main.assets.srcDir rootProject.file('build/nokiageos/assets')
+}
+def sticker = tasks.register('prepareGeosSticker', Copy) {
+    from rootProject.file('design-concepts/platform-stickers/n9000.webp')
+    into layout.buildDirectory.dir('generated/sticker/res/drawable-nodpi')
+    rename { 'sticker_nokiageos.webp' }
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/sticker/res')
+tasks.named('preBuild').configure {
+    dependsOn sticker
+    doLast {
+        if (!rootProject.file('build/nokiageos/assets/nokiageos/boot.fdpack').isFile())
+            throw new GradleException('Stage the native Communicator runtime before building this private variant')
+    }
+}
