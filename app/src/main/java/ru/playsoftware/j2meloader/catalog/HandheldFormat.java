@@ -104,7 +104,7 @@ public final class HandheldFormat {
     private static boolean binaryFile(String name) {
         return name.endsWith(".bin") || ((BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE) && name.endsWith(".rom"));
     }
-    static boolean enabled() { return BuildConfig.BLACKBERRY_PROBE || BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
+    static boolean enabled() { return BuildConfig.PMB887X_PROBE || BuildConfig.BLACKBERRY_PROBE || BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
     static boolean candidate(String name) {
         String s=name.toLowerCase(Locale.ROOT);
         return enabled() && (BuildConfig.BREW_PROBE && s.endsWith(".rar") || platform(s)!=0 || BuildConfig.PSION_PROBE && s.endsWith(".sis") || BuildConfig.MAKECODE_PROBE && s.endsWith(".png") || s.endsWith(".zip") || binaryFile(s) || s.endsWith(".exe"));
@@ -153,6 +153,15 @@ public final class HandheldFormat {
         Set<Integer> result=new LinkedHashSet<>();
         String s=name.toLowerCase(Locale.ROOT);
         int platform=platform(s);
+        if (BuildConfig.PMB887X_PROBE && s.endsWith(".bin")) {
+            try (android.content.res.AssetFileDescriptor fd = c.getContentResolver().openAssetFileDescriptor(uri,"r")) {
+                if (fd != null && (fd.getLength() < 0 || fd.getLength() >= 8L << 20)) {
+                    try (InputStream in = fd.createInputStream()) {
+                        if (SiemensFlash.model(in, fd.getLength()) != null) return Collections.singleton(SiemensFlash.SHELF);
+                    }
+                }
+            }
+        }
         if (BuildConfig.GAMEKING_PROBE && (VSmileMedia.image(s) || LeapsterMedia.image(s))) {
             if (s.endsWith(".leapster")) return Collections.singleton(LeapsterMedia.SHELF);
             if (s.endsWith(".vsmile")) return Collections.singleton(VSmileMedia.SHELF);
@@ -202,6 +211,14 @@ public final class HandheldFormat {
                 if (BuildConfig.PSION_PROBE && SiboPackage.archive(f)) return Collections.singleton(47);
                 if (BuildConfig.GAMEKING_PROBE && GameComMedia.recognizes(f)) return Collections.singleton(GameComMedia.SHELF);
                 try (ZipFile zip=new ZipFile(f,StandardCharsets.ISO_8859_1)) {
+                    if (BuildConfig.PMB887X_PROBE) {
+                        for (ZipEntry entry : Collections.list(zip.entries())) {
+                            if (entry.isDirectory() || !entry.getName().toLowerCase(Locale.ROOT).endsWith(".bin")) continue;
+                            try (InputStream in = zip.getInputStream(entry)) {
+                                if (SiemensFlash.model(in, entry.getSize()) != null) return Collections.singleton(SiemensFlash.SHELF);
+                            }
+                        }
+                    }
                     if (BuildConfig.BLACKBERRY_PROBE && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".cod"))) return Collections.singleton(60);
                     if (BuildConfig.GNEX_PROBE && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".sgs"))) return Collections.singleton(59);
                     if (BuildConfig.GP2X_PROBE && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".gpe"))) {

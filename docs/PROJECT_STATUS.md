@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-11-29.** Verification dates are recorded per section.
+**Last updated: 2026-11-30.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -14,9 +14,13 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## Siemens CX70 on Retroid (2026-11-30, private combined ARM64 build)
+
+Shelf 61 imports Siemens phone images. Siemens 3D Rally reached the track with steering, pause, captured audio and the shared FPS overlay. Game settings survived a cold restart and the phone restored from a library backup. The native host was checked with the CX70 v56. [Device checks and screenshots](checks/2026-11-30-siemens.md)
+
 ## Siemens CX70 and Motorola P2K feasibility (2026-11-29)
 
-Siemens 3D Rally reached a race with steering, pause and measured game audio on Retroid in the upstream firmware emulator. The installed Android WebView lacks the Memory64 support required by its browser engine. Native Android integration remains open. Motorola P2K is deferred after inspecting original Spout and 2048 executables. Neither platform has an AbyssME shelf. [CX70 device checks](checks/2026-11-29-siemens.md) · [Motorola package checks](checks/2026-11-29-p2k.md)
+Siemens 3D Rally reached a race with steering, pause and measured game audio on Retroid in the upstream firmware emulator. The installed Android WebView lacks the Memory64 support required by its browser engine. This standalone result preceded the native CX70 integration above. Motorola P2K is deferred after inspecting original Spout and 2048 executables. P2K remains deferred. [CX70 device checks](checks/2026-11-29-siemens.md) · [Motorola package checks](checks/2026-11-29-p2k.md)
 
 ## BlackBerry OS 4–7 on Retroid (2026-11-29, private combined ARM64 build)
 

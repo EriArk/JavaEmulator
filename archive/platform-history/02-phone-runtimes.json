@@ -680,6 +680,56 @@
           "article": "在 Bold 9700 上，拇指可以在小巧的光学触控板上滑动，按下即可选择项目。通话键和菜单键分列两侧，下面则是完整的字母键盘。为 BlackBerry Java 平台编写的游戏既能用方向键导航，也能给字母键分配动作。"
         }
       }
+    },
+    {
+      "id": "pmb887x",
+      "device": "Siemens S65",
+      "year": "2004",
+      "maker": "Siemens",
+      "country": "DE",
+      "image": "design-concepts/platform-stickers/pmb.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/siemens-mobile-hacks/pmb887x-emu"
+      ],
+      "specs": {
+        "input": "Joystick and phone keypad",
+        "display": "132 × 176"
+      },
+      "copy": {
+        "en": {
+          "headline": "Games inside the phone",
+          "article": "On the Siemens S65, the joystick and the two soft keys served both the phone menus and its games. The labels at the bottom of the screen changed as you moved from one menu to another. On the related CX70, opening Surf & fun and then Games brought up a list that could include Siemens 3D Rally. Starting the race meant choosing a car and a course with the same keypad you used to make a call."
+        },
+        "ru": {
+          "headline": "Игры внутри телефона",
+          "article": "У Siemens S65 джойстик и две софт-клавиши служили и для меню телефона, и для игр. Надписи внизу экрана менялись при переходе между меню. У родственного CX70 в разделе Surf & fun была папка Games, где встречалась Siemens 3D Rally. Машину и трассу выбирали теми же клавишами, которыми набирали номер."
+        },
+        "es": {
+          "headline": "Juegos dentro del teléfono",
+          "article": "En el Siemens S65, el joystick y las dos teclas de función servían tanto para los menús como para los juegos. Las etiquetas cambiaban al pasar de un menú a otro. En el CX70, de la misma familia, la carpeta Games de Surf & fun podía incluir Siemens 3D Rally. El coche y el circuito se elegían con el mismo teclado que se usaba para llamar."
+        },
+        "pt-BR": {
+          "headline": "Jogos dentro do telefone",
+          "article": "No Siemens S65, o joystick e as duas teclas de função serviam para navegar nos menus e jogar. As legendas na parte inferior da tela mudavam a cada menu. No modelo CX70, a pasta Games em Surf & fun podia trazer Siemens 3D Rally. O jogador escolhia o carro e a pista no mesmo teclado que usava para fazer uma ligação."
+        },
+        "de": {
+          "headline": "Spiele im Handy",
+          "article": "Beim Siemens S65 bedienten der Joystick und die beiden Softkeys die Telefonmenüs und die Spiele. Ihre Beschriftung am unteren Bildschirmrand wechselte mit dem Menü. Beim verwandten CX70 führte Surf & fun zum Ordner Games, in dem Siemens 3D Rally liegen konnte. Auto und Strecke wählte man mit denselben Tasten, mit denen man eine Telefonnummer eingab."
+        },
+        "fr": {
+          "headline": "Des jeux dans le téléphone",
+          "article": "Sur le Siemens S65, le joystick et les deux touches de fonction servaient autant à parcourir les menus qu’à jouer. Leurs libellés changeaient au bas de l’écran selon le menu. Sur le CX70 de la même famille, le dossier Games de Surf & fun pouvait contenir Siemens 3D Rally. On choisissait voiture et circuit avec le clavier qui servait à téléphoner."
+        },
+        "ja": {
+          "headline": "携帯電話の中のゲーム",
+          "article": "Siemens S65 では、ジョイスティックと左右のソフトキーで電話のメニューもゲームも操作した。画面下のキー表示はメニューに応じて変わった。同系統の CX70 では、Surf & fun の Games フォルダーに Siemens 3D Rally が入っている機種もあった。車やコースを選ぶのは、電話をかけるときと同じキーだった。"
+        },
+        "zh-CN": {
+          "headline": "手机里的游戏",
+          "article": "在西门子 S65 上，摇杆和两个软键既用于浏览手机菜单，也用于玩游戏。屏幕底部的按键文字会随菜单变化。在同系列的 CX70 上，从 Surf & fun 打开 Games 文件夹，有时可以看到 Siemens 3D Rally。选择赛车和赛道，用的就是平时拨号的那套按键。"
+        }
+      }
     }
   ]
 }

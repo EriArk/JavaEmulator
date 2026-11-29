@@ -1,0 +1,3 @@
+<resources>
+    <string name="library_pmb_import_hint">Add a Siemens or BenQ-Siemens fullflash (.bin). You can also select a ZIP with the flash and its matching .cfi-otp0, .cfi-otp1 or .cfi-efa files. Open the phone to play the games installed in its firmware.</string>
+</resources>

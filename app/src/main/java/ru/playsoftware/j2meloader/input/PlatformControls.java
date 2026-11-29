@@ -165,8 +165,8 @@ public final class PlatformControls {
                 row(b('1',"1"),b('2',"2"),b('3',"3")), row(b('4',"4"),b('5',"5"),b('6',"6")),
                 row(b('7',"7"),b('8',"8"),b('9',"9")), row(b('*',"*"),b('0',"0"),b('#',"#")), special);
     }
-    private static final PlatformControls WIPI = phone("wipi", true), GNEX = phone("gnex", true), BLACKBERRY = phone("blackberry", true), KEYPAD = phone("keypad", false);
-    boolean phoneKeypad() { return this == WIPI || this == BLACKBERRY || this == GNEX || this == KEYPAD; }
+    private static final PlatformControls WIPI = phone("wipi", true), GNEX = phone("gnex", true), BLACKBERRY = phone("blackberry", true), PMB = phone("pmb887x", true), KEYPAD = phone("keypad", false);
+    boolean phoneKeypad() { return this == WIPI || this == BLACKBERRY || this == PMB || this == GNEX || this == KEYPAD; }
 
     public static PlatformControls forEngine(String engine) {
         if (engine == null) return null;
@@ -196,6 +196,7 @@ public final class PlatformControls {
             case "pokitto": return POKITTO;
             case "gamebuino": return GAMEBUINO;
             case "iphone": return IPHONE;
+            case "pmb887x": return PMB;
             case "blackberry": return BLACKBERRY;
             case "gnex": return GNEX;
             case "wipi": return WIPI;

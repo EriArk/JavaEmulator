@@ -1715,6 +1715,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 27 ? getString(R.string.library_pokitto_import_hint)
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
+				: platform == 61 ? getString(R.string.library_pmb_import_hint)
 				: platform == 60 ? getString(R.string.library_blackberry_import_hint)
 				: platform == 59 ? getString(R.string.library_gnex_import_hint)
 				: platform == 58 ? getString(R.string.library_caanoo_import_hint)

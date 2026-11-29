@@ -1,0 +1,8 @@
+Private PMB887x integration
+AbyssME host and framebuffer client: GPL-3.0-only.
+QEMU PMB887x fork: https://github.com/Azq2/qemu-pmb887x
+See QEMU LICENSE, COPYING and per-file notices for the separate executable.
+Board definitions: https://github.com/Azq2/pmb887x-dev (MIT).
+The private engine build includes upstream PMB boot ROM and DSP tables.
+Their redistribution status has not been established. Handset fullflashes
+and game files are imported separately by the user.

@@ -1,0 +1,21 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.pmb887x.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.jniLibs.srcDir rootProject.file('build/pmb887x/jniLibs')
+    sourceSets.main.assets.srcDir rootProject.file('build/pmb887x/assets')
+}
+def sticker = tasks.register('preparePmbSticker', Copy) {
+    from rootProject.file('design-concepts/platform-stickers/pmb.webp')
+    into layout.buildDirectory.dir('generated/sticker/res/drawable-nodpi')
+    rename { 'sticker_pmb887x.webp' }
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/sticker/res')
+tasks.named('preBuild').configure {
+    dependsOn sticker
+    doLast {
+        if (!rootProject.file('build/pmb887x/assets/pmb887x/libraries').isFile())
+            throw new GradleException('Stage the native PMB887x runtime before building this private variant')
+    }
+}
