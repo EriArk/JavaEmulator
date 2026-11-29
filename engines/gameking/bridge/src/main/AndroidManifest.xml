@@ -1,5 +1,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <application>
+        <activity android:name="io.github.eriark.abyssme.gameking.LeapsterActivity" android:process=":leapster"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name="io.github.eriark.abyssme.gameking.VSmileActivity" android:process=":vsmile"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name="io.github.eriark.abyssme.gameking.GameComActivity" android:process=":gamecom"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name="io.github.eriark.abyssme.gameking.RZoneActivity" android:process=":rzone"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name="io.github.eriark.abyssme.gameking.TigerActivity" android:process=":tigerlcd"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name="io.github.eriark.abyssme.gameking.BallActivity" android:process=":gnw_ball"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <service android:name="io.github.eriark.abyssme.gameking.TamaCareJob"
+            android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" android:process=":tamacare" />
+        <activity android:name="io.github.eriark.abyssme.gameking.TamaActivity" android:exported="false"
+            android:process=":tamagotchi" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
         <activity android:name="io.github.eriark.abyssme.gameking.GameKingGameActivity"
             android:exported="false" android:process=":gameking"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
@@ -8,6 +26,12 @@
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
         <activity android:name="io.github.eriark.abyssme.gameking.EpochGameActivity"
             android:exported="false" android:process=":epoch"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity android:name="io.github.eriark.abyssme.gameking.MicrovisionGameActivity"
+            android:exported="false" android:process=":microvision"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity android:name="io.github.eriark.abyssme.gameking.BrickGameActivity"
+            android:exported="false" android:process=":brick"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
         <activity android:name="ru.playsoftware.j2meloader.MainActivity">
             <intent-filter>
@@ -32,6 +56,8 @@
                 <data android:pathSuffix=".rom" android:pathPattern=".*.rom" />
                 <data android:pathSuffix=".ROM" android:pathPattern=".*.ROM" />
                 <data android:pathSuffix=".gm" android:pathPattern=".*.gm" />
+                <data android:pathSuffix=".mv" android:pathPattern=".*.mv" />
+                <data android:pathSuffix=".MV" android:pathPattern=".*.MV" />
                 <data android:pathSuffix=".egpc" android:pathPattern=".*.egpc" />
                 <data android:pathSuffix=".EGPC" android:pathPattern=".*.EGPC" />
                 <data android:pathSuffix=".GM" android:pathPattern=".*.GM" />

@@ -110,7 +110,7 @@ public class MediaPlayerBox extends Canvas implements MediaPlayerInterface {
 
 			if (player != null)
 				try {
-					if (state != PLAY) {
+					if (player.getState() != Player.STARTED) {
 						player.setLoopCount(count);
 						player.start();
 						state = PLAY;
@@ -154,7 +154,8 @@ public class MediaPlayerBox extends Canvas implements MediaPlayerInterface {
 
 	@Override
 	public void setResource(MediaResource resource) {
-		if (state != STOP) throw new IllegalStateException();
+		if (this.resource != null && this.resource._getPlayer() != null
+                && this.resource._getPlayer().getState() == Player.STARTED) throw new IllegalStateException();
 		if (resource == null) throw new NullPointerException();
 		this.resource = resource;
 

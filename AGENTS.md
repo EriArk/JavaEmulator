@@ -38,3 +38,5 @@ ongoing platform work.
 For platform development, follow the platform lifecycle checks in
 `docs/PLATFORM_ISSUES.md`. On Retroid, check that existing games and saves
 remain visible after updating the installed app.
+
+For every new platform, wire and verify the shared Show FPS overlay as part of the platform lifecycle checks in `docs/PLATFORM_ISSUES.md`.

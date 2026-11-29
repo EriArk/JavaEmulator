@@ -1,0 +1,22 @@
+diff --git a/ports/webassembly/mphalport.c b/ports/webassembly/mphalport.c
+--- a/ports/webassembly/mphalport.c
++++ b/ports/webassembly/mphalport.c
+@@ -26,3 +26,4 @@
+ 
+ #include <unistd.h>
++#include <emscripten.h>
+ #include "library.h"
+@@ -42,5 +43,12 @@
+ void mp_hal_delay_ms(mp_uint_t ms) {
+     uint32_t start = mp_hal_ticks_ms();
+-    while (mp_hal_ticks_ms() - start < ms) {
++    for (;;) {
++        uint32_t elapsed = mp_hal_ticks_ms() - start;
++        if (elapsed >= ms) {
++            return;
++        }
++        // The guest clock can pause or change speed while the worker yields.
++        uint32_t remaining = ms - elapsed;
++        emscripten_sleep(remaining > 12 ? 12 : remaining);
+     }
+ }

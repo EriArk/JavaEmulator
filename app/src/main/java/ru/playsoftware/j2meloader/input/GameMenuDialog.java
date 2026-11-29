@@ -460,6 +460,14 @@ public final class GameMenuDialog extends Dialog {
         content.addView(input, params);
         return input;
     }
+    public void focusPageHeader() {
+        focusDefault(navigation);
+    }
+
+    public void addSection(View section) {
+        content.addView(section, new LinearLayout.LayoutParams(-1, -2));
+    }
+
     public void message(String value) {
         TextView text = new TextView(getContext());
         text.setText(value); text.setTextSize(14); text.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_secondary));

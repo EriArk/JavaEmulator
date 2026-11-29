@@ -119,6 +119,10 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 		return filteredList.size();
 	}
 
+	int gameCount() {
+		return LibraryQuery.gameCount(filteredList);
+	}
+
 	public AppItem getItem(int position) {
 		return filteredList.get(position);
 	}

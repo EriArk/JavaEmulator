@@ -1,0 +1,120 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package io.github.eriark.abyssme.gp2x;
+
+import android.os.Bundle;
+import android.view.MotionEvent;
+import android.util.SparseIntArray;
+import ru.playsoftware.j2meloader.config.ProfileModel;
+import ru.playsoftware.j2meloader.input.ControllerMotion;
+import ru.playsoftware.j2meloader.input.ControllerZones;
+import android.widget.ProgressBar;
+import android.widget.Toast;
+import android.view.Gravity;
+import android.widget.FrameLayout;
+import io.github.eriark.abyssme.storage.StoragePaths;
+import ru.playsoftware.j2meloader.config.Config;
+import ru.playsoftware.j2meloader.handheld.HandheldActivity;
+import ru.playsoftware.j2meloader.handheld.LibretroKeys;
+import ru.playsoftware.j2meloader.input.ControllerInput;
+import ru.playsoftware.j2meloader.input.GameMenuDialog;
+import ru.playsoftware.j2meloader.storage.StorageActivity;
+import java.io.*;
+import java.util.Properties;
+
+public final class Gp2xActivity extends HandheldActivity {
+    private Gp2xSession session;
+    private int mask;
+    private boolean caanoo, touchscreen;
+    private String machineName;
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        if (StorageActivity.guard(this)) return;
+        String requested = getIntent().getStringExtra("artworkEngine");
+        caanoo = "caanoo".equals(requested);
+        touchscreen = caanoo || "wiz".equals(requested);
+        String engine = touchscreen ? requested : "gp2x";
+        machineName = caanoo ? "Caanoo" : touchscreen ? "GP2X Wiz" : "GP2X";
+        FrameLayout loading=new FrameLayout(this);
+        ProgressBar spinner=new ProgressBar(this);
+        spinner.setContentDescription("Starting " + machineName);
+        loading.addView(spinner,new FrameLayout.LayoutParams(-2,-2,Gravity.CENTER));
+        setContentView(loading);
+        String id=getIntent().getStringExtra("installed");
+        try {
+            Gp2xLibrary library=caanoo ? new CaanooLibrary() : touchscreen ? new WizLibrary() : new Gp2xLibrary();
+            File dir=library.installed(this,id);
+            Properties meta=library.metadata(dir);
+            meta.setProperty("machine", engine);
+            prepareSession(new File(Config.getConfigsDir(),engine+"-"+id));
+            File saves=new File(StoragePaths.library(this),engine+"/data/"+id);
+            new Thread(()->{
+                try {
+                    Gp2xSession started=new Gp2xSession(this,new File(dir,"card.pkg"),meta,saves);
+                    runOnUiThread(()->{
+                        if (isDestroyed() || isFinishing()) { started.close(); return; }
+                        session=started;
+                        sessionStarted(meta.getProperty("title"));
+                    });
+                    // The guest receives a parent-death signal when its launching thread exits.
+                    started.awaitExit();
+                } catch (IOException e) { runOnUiThread(()->{ if (!isDestroyed() && !isFinishing()) fail(e.getMessage()); }); }
+            },"Starting GP2X").start();
+        } catch (IOException e) { fail(e.getMessage()); }
+    }
+    @Override protected boolean usesStylus() { return touchscreen; }
+    @Override protected void stylus(float x, float y, boolean down) {
+        if (session != null && touchscreen) session.touch((int)x, (int)y, down);
+    }
+    @Override protected void controllerMotion(ControllerInput input, MotionEvent event, ProfileModel settings) {
+        if (!caanoo) { super.controllerMotion(input, event, settings); return; }
+        if (event.getActionMasked() != MotionEvent.ACTION_MOVE) return;
+        SparseIntArray overrides = settings.getActiveKeyMappings();
+        boolean analog = settings.controllerTouchZones == null ||
+                !settings.controllerTouchZones.containsKey(ControllerZones.LEFT_STICK);
+        for (int i = 0; analog && overrides != null && i < 8; i++)
+            analog = overrides.indexOfKey(ControllerInput.STICK_UP - i) < 0;
+        ControllerMotion.Sticks sticks = ControllerMotion.sticks(event);
+        ControllerMotion.updateButtons(input, event, sticks, analog, false);
+        if (session != null) session.axes(analog ? sticks.leftX : 0, analog ? sticks.leftY : 0);
+    }
+    @Override protected void resetStick() { if (caanoo && session != null) session.axes(0, 0); }
+    @Override protected int width() { return 320; }
+    @Override protected int height() { return 240; }
+    @Override protected int artworkWarmupFrames() { return 300; }
+    @Override protected boolean supportsFastForward() { return false; }
+    @Override protected void setSpeed(int speed) {}
+    @Override protected boolean frame(int[] pixels) { return session!=null && session.frame(pixels); }
+    @Override protected boolean exited() { return session!=null && session.exited(); }
+    @Override protected String error() { return session==null ? null : session.failure; }
+    @Override protected void pauseCore(boolean paused) { if (session!=null) session.pause(paused); }
+    @Override protected void stopCore() { if (session!=null) { session.close(); session=null; } }
+    @Override protected ControllerInput.Sink keys() {
+        return new LibretroKeys() {
+            final int[] bits={13,15,9,8,0,4,2,6,12,14,10,11,16,17,18,-1};
+            @Override protected void button(int id,boolean down) {
+                if (bits[id]<0) return;
+                int bit=1<<bits[id];
+                mask=down ? mask|bit : mask&~bit;
+                int guest=mask;
+                if ((mask&5)==5) guest|=1<<1;
+                if ((mask&20)==20) guest|=1<<3;
+                if ((mask&80)==80) guest|=1<<5;
+                if ((mask&65)==65) guest|=1<<7;
+                if (session!=null) session.buttons(guest);
+            }
+        };
+    }
+    @Override protected void more(GameMenuDialog menu) {
+        menu.page(machineName);
+        menu.action("Save state",android.R.drawable.ic_menu_save,()->checkpoint(menu,true));
+        menu.action("Load state",android.R.drawable.ic_menu_revert,()->checkpoint(menu,false));
+    }
+    private void checkpoint(GameMenuDialog menu,boolean save) {
+        if (session==null) return;
+        session.checkpoint(save,message->runOnUiThread(()->{
+            if (isFinishing() || isDestroyed()) return;
+            if (message==null) menu.dismiss();
+            Toast.makeText(this,message==null ? (save?"State saved":"State loaded") : message,Toast.LENGTH_LONG).show();
+        }));
+    }
+}

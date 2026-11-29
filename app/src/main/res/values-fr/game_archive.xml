@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archive_online">Informations en ligne</string>
+    <string name="archive_disclosure">La recherche envoie le titre, la plateforme, le fournisseur, la version et la langue. Les fiches enregistrées restent accessibles hors ligne.</string>
+    <string name="archive_loading">Recherche des informations du jeu…</string>
+    <string name="archive_wait">La recherche continue. Vous pouvez revenir en arrière.</string>
+    <string name="archive_timeout">Le délai de réponse est dépassé.</string>
+    <string name="archive_unavailable">Archive inaccessible. Vérifiez votre connexion et réessayez.</string>
+    <string name="archive_busy">Le service est occupé. Réessayez plus tard.</string>
+    <string name="archive_missing">Aucune fiche vérifiée pour cette édition.</string>
+    <string name="archive_ambiguous">Les sources ne permettent pas de distinguer cette édition.</string>
+    <string name="archive_saved">Résultat enregistré.</string>
+    <string name="archive_local">Informations du jeu installé.</string>
+    <string name="archive_unconfigured">Les fiches en ligne sont indisponibles dans cette version.</string>
+    <string-array name="archive_fields">
+        <item>Développeur</item>
+        <item>Éditeur</item>
+        <item>Année de sortie</item>
+        <item>Genre</item>
+    </string-array>
+</resources>

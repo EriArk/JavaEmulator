@@ -15,12 +15,18 @@ public final class ControllerMotion {
         }
     }
 
-    public static Sticks sticks(MotionEvent event) {
+    public interface Rotation { void position(int deviceId, float x, float y); }
+
+    private static RightStickAxes.Ranges ranges(MotionEvent event) {
         InputDevice device = event.getDevice();
-        RightStickAxes.Ranges ranges = axis -> {
+        return axis -> {
             InputDevice.MotionRange range = device == null ? null : device.getMotionRange(axis, event.getSource());
             return range == null ? null : new RightStickAxes.Range(range.getMin(), range.getMax(), range.getFlat());
         };
+    }
+
+    public static Sticks sticks(MotionEvent event) {
+        RightStickAxes.Ranges ranges = ranges(event);
         RightStickAxes axes = RightStickAxes.select(ranges);
         float rx = axes.x < 0 ? 0 : ranges.get(axes.x).value(event.getAxisValue(axes.x));
         float ry = axes.y < 0 ? 0 : ranges.get(axes.y).value(event.getAxisValue(axes.y));
@@ -35,11 +41,32 @@ public final class ControllerMotion {
     }
 
     public static void update(ControllerInput input, MotionEvent event) {
+        update(input, event, false, null);
+    }
+
+    public static void update(ControllerInput input, MotionEvent event, boolean left, Rotation crank) {
         if (event.getActionMasked() != MotionEvent.ACTION_MOVE || !event.isFromSource(InputDevice.SOURCE_JOYSTICK)) return;
         Sticks s = sticks(event);
-        input.axes(event.getDeviceId(), s.leftX, s.leftY,
+        if (crank != null) {
+            RightStickAxes axes = RightStickAxes.select(ranges(event));
+            int x = left ? MotionEvent.AXIS_X : axes.x;
+            int y = left ? MotionEvent.AXIS_Y : axes.y;
+            if (x >= 0 && y >= 0) {
+                for (int i = 0; i < event.getHistorySize(); i++)
+                    crank.position(event.getDeviceId(), event.getHistoricalAxisValue(x,i), event.getHistoricalAxisValue(y,i));
+                crank.position(event.getDeviceId(), event.getAxisValue(x), event.getAxisValue(y));
+            }
+        }
+        updateButtons(input, event, s, crank != null && left, crank != null && !left);
+    }
+
+    /** Preserve hats and triggers when the guest reads a stick as analog axes. */
+    public static void updateButtons(ControllerInput input, MotionEvent event, Sticks sticks,
+                                     boolean analogLeft, boolean analogRight) {
+        input.axes(event.getDeviceId(), analogLeft ? 0 : sticks.leftX, analogLeft ? 0 : sticks.leftY,
                 centered(event, MotionEvent.AXIS_HAT_X), centered(event, MotionEvent.AXIS_HAT_Y),
                 Math.max(event.getAxisValue(MotionEvent.AXIS_LTRIGGER), event.getAxisValue(MotionEvent.AXIS_BRAKE)),
-                Math.max(event.getAxisValue(MotionEvent.AXIS_RTRIGGER), event.getAxisValue(MotionEvent.AXIS_GAS)), s.rightX, s.rightY);
+                Math.max(event.getAxisValue(MotionEvent.AXIS_RTRIGGER), event.getAxisValue(MotionEvent.AXIS_GAS)),
+                analogRight ? 0 : sticks.rightX, analogRight ? 0 : sticks.rightY);
     }
 }

@@ -28,6 +28,22 @@ public class PhysicalProfilesTest {
         assertEquals(55,right(p));assertEquals(2,p.touchSize);assertEquals(2,p.retroShader);
         assertEquals(0,p.physicalOverrides.size());
     }
+    @Test public void crankHandednessInheritsIndependentlyFromBindings() throws Exception {
+        SharedProfiles.Catalog c = new SharedProfiles.Catalog();
+        c.defaults = bindings(53);
+        physical.write(root,c);
+        ProfileModel p = game("playdate-fixture");
+        p.playdateCrankStick = 1;
+        assertTrue(ProfilesManager.saveConfig(p));
+        assertEquals(1,p.physicalOverrides.size());
+        c.defaults = bindings(55);
+        physical.write(root,c);
+        p = ProfilesManager.loadConfig(p.dir);
+        assertEquals(55,right(p));
+        assertEquals(1,p.playdateCrankStick);
+        physical.clear(p,"PlaydateCrankStick",c);
+        assertEquals(0,p.playdateCrankStick);
+    }
     @Test public void existingMappingsStayUntilExplicitReset()throws Exception{
         ProfileModel p=game("old");physical.applyValues(p,bindings(49));p.physicalSettings=false;p.physicalSnapshot=null;p.physicalOverrides=null;
         Files.write(new File(p.dir,"config.json").toPath(),new Gson().toJson(p).getBytes(StandardCharsets.UTF_8));

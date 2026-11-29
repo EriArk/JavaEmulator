@@ -364,6 +364,13 @@ public final class LibraryImporter {
 			// Recompile original classes instead of trusting a foreign converted.dex.
 			Main.main(new String[]{"--no-optimize", "--core-library", "--output=" + new File(app, "converted.dex"), jar.getPath()});
 			if (!new File(app, "converted.dex").isFile()) throw LibraryTransferFailure.of(R.string.library_transfer_source_invalid,"Missing converted code");
+			if (DojaPackages.isDoja(descriptor) || DojaPackages.isStar(descriptor)) {
+                DocumentFile seed = find(entry.game,"doja-seed.sp");
+                if (seed != null) copyFile(seed,new File(app,"doja-seed.sp"));
+            }
+            DojaPackages.mark(app, descriptor);
+            EzplusPackages.mark(app, descriptor);
+			JskyPackages.index(app, descriptor);
 			descriptor.writeTo(new File(app, "converted.dex.conf"));
 			DocumentFile hints = find(entry.game, SourceHints.FILE);
 			String hintName = null;

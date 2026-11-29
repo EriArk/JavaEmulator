@@ -56,3 +56,9 @@ __pycache__/
 /*.zip
 /*.rom
 /*.rpkg
+
+# Locally staged runtime payloads and private device photographs
+/engines/picopad/assets/picopad/pico-vm.*
+/engines/picopad/assets/picopad/sfx_*.mp3
+/design-concepts/platform-stickers/picopad.webp
+/design-concepts/platform-stickers/tigerlcd.webp

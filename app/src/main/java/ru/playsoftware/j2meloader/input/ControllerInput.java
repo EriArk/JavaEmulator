@@ -44,7 +44,17 @@ public final class ControllerInput {
     public synchronized void shortcut(java.util.function.IntSupplier key, java.util.function.Consumer<Boolean> action) {
         clear(); shortcutKey = key; shortcut = action;
     }
+    private ControllerZones zones;
+    public synchronized void touchZones(ControllerZones next) { clear(); zones = next; }
+    public boolean hasTouchButton(int code) { return zones != null && zones.buttonTarget(code) != 0; }
+    public boolean mapsTo(int input, int key) { return mapped(input) == key; }
+
+    private int target(int code) {
+        int zone = zones == null ? 0 : zones.buttonTarget(code);
+        return zone == 0 ? mapping.get(code) : zone;
+    }
     private int mapped(int input) {
+        if (hasTouchButton(input)) return zones.buttonTarget(input);
         return input != 0 && input == shortcutKey.getAsInt() ? SHORTCUT : mapping.get(input);
     }
 
@@ -105,7 +115,7 @@ public final class ControllerInput {
             Set<Integer> repeated = new LinkedHashSet<>();
             if (bit != 0) addDirections(repeated, device.dpad | device.hat, false);
             else add(repeated, mapped(input));
-            for (int key : repeated) if (key != SHORTCUT && held.contains(key)) sink.repeat(key);
+            for (int key : repeated) if (key != SHORTCUT && !ControllerZones.isButton(key) && held.contains(key)) sink.repeat(key);
             return;
         }
         if (bit != 0) device.dpad = down ? device.dpad | bit : device.dpad & ~bit;
@@ -122,8 +132,8 @@ public final class ControllerInput {
     public synchronized void axes(int deviceId, float x, float y, float hatX, float hatY,
                      float leftTrigger, float rightTrigger, float rightX, float rightY) {
         Device device = devices.computeIfAbsent(deviceId, id -> new Device());
-        device.stick = axisMask(x, y, device.stick);
-        device.rightStick = axisMask(rightX, rightY, device.rightStick);
+        device.stick = zones != null && zones.stick(deviceId, ControllerZones.LEFT_STICK, x, y) ? 0 : axisMask(x, y, device.stick);
+        device.rightStick = zones != null && zones.stick(deviceId, ControllerZones.RIGHT_STICK, rightX, rightY) ? 0 : axisMask(rightX, rightY, device.rightStick);
         device.hat = axisMask(hatX, hatY, device.hat);
         device.leftTrigger = leftTrigger > (device.leftTrigger ? 0.30f : 0.55f);
         device.rightTrigger = rightTrigger > (device.rightTrigger ? 0.30f : 0.55f);
@@ -132,12 +142,14 @@ public final class ControllerInput {
 
     public synchronized void removeDevice(int deviceId) {
         devices.remove(deviceId);
+        if (zones != null) zones.removeDevice(deviceId);
         reconcile();
     }
 
     public synchronized void clear() {
         devices.clear();
         reconcile();
+        if (zones != null) zones.clear();
     }
 
     private void reconcile() {
@@ -153,25 +165,32 @@ public final class ControllerInput {
         // Release replaced cardinal outputs before pressing a diagonal. Output sets
         // also prevent a second source from releasing a key that is still held.
         for (int key : held) if (!next.contains(key)) {
-            if (key == SHORTCUT) shortcut.accept(false); else sink.release(key);
+            if (key == SHORTCUT) shortcut.accept(false);
+            else if (zones != null && ControllerZones.isButton(key)) zones.button(key, false);
+            else sink.release(key);
         }
         for (int key : next) if (!held.contains(key)) {
-            if (key == SHORTCUT) shortcut.accept(true); else sink.press(key);
+            if (key == SHORTCUT) shortcut.accept(true);
+            else if (zones != null && ControllerZones.isButton(key)) zones.button(key, true);
+            else sink.press(key);
         }
         held = next;
     }
 
     private void addDirections(Set<Integer> output, int mask, boolean stick) {
         int diagonal = diagonal(mask, stick);
-        int target = diagonal == 0 ? 0 : mapping.get(diagonal);
+        boolean zoneDirection = !stick && zones != null && (
+                (mask & UP) != 0 && hasTouchButton(19) || (mask & DOWN) != 0 && hasTouchButton(20) ||
+                (mask & LEFT) != 0 && hasTouchButton(21) || (mask & RIGHT) != 0 && hasTouchButton(22));
+        int target = diagonal == 0 || zoneDirection ? 0 : mapping.get(diagonal);
         if (target != 0) {
             add(output, target);
             return;
         }
-        if ((mask & UP) != 0) add(output, mapping.get(stick ? STICK_UP : 19));
-        if ((mask & DOWN) != 0) add(output, mapping.get(stick ? STICK_DOWN : 20));
-        if ((mask & LEFT) != 0) add(output, mapping.get(stick ? STICK_LEFT : 21));
-        if ((mask & RIGHT) != 0) add(output, mapping.get(stick ? STICK_RIGHT : 22));
+        if ((mask & UP) != 0) add(output, target(stick ? STICK_UP : 19));
+        if ((mask & DOWN) != 0) add(output, target(stick ? STICK_DOWN : 20));
+        if ((mask & LEFT) != 0) add(output, target(stick ? STICK_LEFT : 21));
+        if ((mask & RIGHT) != 0) add(output, target(stick ? STICK_RIGHT : 22));
     }
 
     private void addRightDirections(Set<Integer> output, int mask) {

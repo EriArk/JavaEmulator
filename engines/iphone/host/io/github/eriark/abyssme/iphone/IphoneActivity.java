@@ -34,6 +34,8 @@ public final class IphoneActivity extends SDLActivity {
     private float x, y;
     private boolean left, right, up, down, pressed, cursor;
     private long lastFrame;
+    private static native long presentations();
+    @Override protected long presentedFrames() { return presentations(); }
     private static native void pauseGuest(boolean value);
 
     @Override public void onCreate(Bundle state) {

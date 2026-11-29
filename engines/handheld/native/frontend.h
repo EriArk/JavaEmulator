@@ -159,8 +159,14 @@ static void poll(void) {
             --minimum_ticks[id];
         }
     }
+#ifdef FRONTEND_POLL
+    FRONTEND_POLL(polled_buttons);
+#endif
 }
 static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id) {
+#ifdef FRONTEND_INPUT
+    if (FRONTEND_INPUT) return frontend_input(port, device, index, id);
+#endif
     return port == 0 && device == 1 && index == 0 && id < 16 && (polled_buttons & (1 << id));
 }
 static int64_t now(void) {

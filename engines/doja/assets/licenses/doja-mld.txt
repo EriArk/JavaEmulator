@@ -1,0 +1,7 @@
+Keitai Wiki Community Music Implementation
+Originally written and contributed by Guy Perfect. Continued maintenance by SquirrelJME / Stephanie Gawroriski.
+The MLD parser, sequencer and sine sampler are taken from openDoJa revision 840abe17785505e2219085fc7a61c61c9308f6f9. Individual source headers carry the public domain dedication and warranty disclaimer.
+https://github.com/GrenderG/openDoJa/tree/840abe17785505e2219085fc7a61c61c9308f6f9/src/main/java/opendoja/audio/mld/ma3
+
+The mono packed ADPCM predictor in PackedAdpcm.java is adapted from openDoJa under GNU GPL version 3. The Android adapter selects its 2-bit and 4-bit mono decoding paths.
+https://github.com/GrenderG/openDoJa/blob/5fce986c84f27721e589fbbe7ed70f5a2907e4fc/src/main/java/opendoja/audio/mld/MLDNativeADPCMDecoder.java

@@ -126,14 +126,10 @@ public final class FlashGameActivity extends HandheldActivity {
     @Override protected int height() { return height; }
     @Override protected String error() { return failure; }
     @Override protected boolean exited() { return done; }
-    @Override protected void gameTap(float x,float y) {
-        if (web==null) return;
-        long now=SystemClock.uptimeMillis();
-        for (int action:new int[]{MotionEvent.ACTION_DOWN,MotionEvent.ACTION_UP}) {
-            MotionEvent e=MotionEvent.obtain(now,now,action,x,y,0);
-            web.dispatchTouchEvent(e); e.recycle();
-        }
-    }
+    private final ru.playsoftware.j2meloader.handheld.GuestTouchEvents fingers =
+            new ru.playsoftware.j2meloader.handheld.GuestTouchEvents();
+    @Override protected boolean multiTouch() { return true; }
+    @Override protected void guestTouch(int id,int action,float x,float y) { fingers.send(web,id,action,x,y); }
     private void key(int key,boolean down) {
         String code, text;
         switch (key) {

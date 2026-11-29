@@ -1,0 +1,8 @@
+<resources>
+    <string name="controller_touch_zones">Сенсорные зоны геймпада</string>
+    <string name="zone_button_hint">Коснитесь нужного места на игровом экране. Пока кнопка нажата, касание удерживается.</string>
+    <string name="zone_stick_hint">Коснитесь экрана, чтобы задать центр стика, или проведите от центра до края нужной зоны. В нейтрали стик отпускает касание.</string>
+    <string name="zone_remove">Отвязать</string>
+    <string name="zone_game_screen">Игровой экран для размещения сенсорных зон</string>
+    <string name="zone_frame_unavailable">Нужен кадр игры. Вернитесь в игру и попробуйте снова.</string>
+</resources>

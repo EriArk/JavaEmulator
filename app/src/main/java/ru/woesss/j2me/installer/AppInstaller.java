@@ -78,6 +78,8 @@ public class AppInstaller {
 
 	private Uri uri;
 	private Descriptor manifest;
+    private Descriptor dojaJam;
+    private File dojaSeed;
 	private Descriptor newDesc;
 	private String appDirName;
 	private File targetDir;
@@ -160,7 +162,36 @@ public class AppInstaller {
 			}
 		}
 
-		if (name.toLowerCase().endsWith(".jad")) {
+		if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE && name.toLowerCase(Locale.ROOT).endsWith(".jam")) {
+            dojaJam = ru.playsoftware.j2meloader.catalog.DojaPackages.readJam(srcFile);
+            newDesc = dojaJam;
+            String leaf = Uri.parse(newDesc.getJarUrl()).getLastPathSegment();
+            if (leaf == null || leaf.contains("/") || leaf.contains("\\") || !leaf.toLowerCase(Locale.ROOT).endsWith(".jar"))
+                throw new IOException("Select the matching DoJa JAR");
+            File sibling = new File(srcFile.getParentFile(), leaf);
+            String seedName = leaf.substring(0,leaf.length()-4) + ".sp";
+            if (isContentUri) {
+                Uri seed = ru.playsoftware.j2meloader.catalog.DojaPackages.sibling(context,uri,seedName);
+                if (seed != null) {
+                    dojaSeed = new File(cacheDir,"doja-seed.sp");
+                    try (InputStream in = context.getContentResolver().openInputStream(seed)) {
+                        if (in != null) java.nio.file.Files.copy(in,dojaSeed.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    }
+                }
+                Uri jar = ru.playsoftware.j2meloader.catalog.DojaPackages.sibling(context,uri,leaf);
+                if (jar != null) {
+                    srcJar = FileUtils.getFileForUri(context,jar);
+                    manifest = loadManifest(srcJar);
+                }
+            } else dojaSeed = new File(srcFile.getParentFile(),seedName);
+            if (!isContentUri && sibling.isFile()) {
+                srcJar = sibling;
+                manifest = loadManifest(sibling);
+            } else if (srcJar == null) {
+                emitter.onSuccess(STATUS_NEED_JAD);
+                return;
+            }
+        } else if (name.toLowerCase().endsWith(".jad")) {
 			newDesc = new Descriptor(srcFile, true);
 			String url = newDesc.getJarUrl();
 			if (url == null) {
@@ -181,7 +212,6 @@ public class AppInstaller {
 		} else if (name.toLowerCase().endsWith(".kjx")) {
 			// Load kjx file
 			parseKjx();
-			newDesc = new Descriptor(srcFile, true);
 		} else {
 			srcJar = srcFile;
 			newDesc = loadManifest(srcFile);
@@ -226,7 +256,8 @@ public class AppInstaller {
 				emitter.onSuccess(STATUS_ADDITIONAL_GAME);
 				return;
 			}
-			newDesc = loadManifest(srcJar);
+			if (isKjx(entryName)) parseKjx();
+			else newDesc = loadManifest(srcJar);
 			emitter.onSuccess(checkDescriptor());
 		});
 	}
@@ -238,9 +269,21 @@ public class AppInstaller {
 	private void resolveArchive(File archive, String entryName) throws IOException {
 		if (!cacheDir.exists() && !cacheDir.mkdirs()) throw new IOException("Can't create installer cache");
 		boolean mophun = GameArchive.mophun(entryName);
-		File output = new File(cacheDir, mophun ? "archive-game.mpn" : "archive-game.jar");
+		File output = new File(cacheDir, mophun ? "archive-game.mpn" : isKjx(entryName) ? "archive-game.kjx" : "archive-game.jar");
 		GameArchive.extract(archive, entryName, output);
-		selectedArchiveEntry = entryName;
+		dojaJam = null;
+        dojaSeed = null;
+        if (!mophun && ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE
+                && entryName.toLowerCase(Locale.ROOT).endsWith(".jar")) {
+            String stem = entryName.substring(0,entryName.length()-4);
+            File jam = new File(cacheDir,"archive-descriptor.jam");
+            if (GameArchive.companion(archive,stem+".jam",jam,1024*1024)) {
+                dojaJam = ru.playsoftware.j2meloader.catalog.DojaPackages.readJam(jam);
+                File seed = new File(cacheDir,"archive-seed.sp");
+                if (GameArchive.companion(archive,stem+".sp",seed,64L*1024*1024)) dojaSeed = seed;
+            }
+        }
+        selectedArchiveEntry = entryName;
 		srcFile = output;
 		srcJar = mophun ? null : output;
 		sourceName = mophun ? GameArchive.leaf(entryName) : SourceHints.fileName(entryName);
@@ -264,55 +307,17 @@ public class AppInstaller {
 		});
 	}
 
-	private void parseKjx() throws ConverterException {
-		if (!cacheDir.exists() && !cacheDir.mkdirs()) {
-			throw new ConverterException("Can't create cache dir");
-		}
-		try (DataInputStream dis = new DataInputStream(new FileInputStream(srcFile))) {
-			byte[] magic = new byte[3];
-			dis.readFully(magic, 0, 3);
-			if (!Arrays.equals(magic, "KJX".getBytes())) {
-				throw new ConverterException("Magic KJX does not match: " + new String(magic));
-			}
+    private static boolean isKjx(String name) {
+        return ru.playsoftware.j2meloader.catalog.EzplusPackages.isKjx(name);
+    }
 
-			/*byte startJadPos = */dis.readByte();
-			byte lenKjxFileName = dis.readByte();
-			dis.skipBytes(lenKjxFileName);
-			int lenJadFileContent = dis.readUnsignedShort();
-			byte lenJadFileName = dis.readByte();
-			byte[] jadFileName = new byte[lenJadFileName];
-			dis.readFully(jadFileName, 0, lenJadFileName);
-			String strJadFileName = new String(jadFileName);
-
-			int bufSize = 2048;
-			byte[] buf = new byte[bufSize];
-
-			File jadFile = new File(cacheDir, strJadFileName);
-			try (FileOutputStream fos = new FileOutputStream(jadFile)) {
-				int restSize = lenJadFileContent;
-				while (restSize > 0) {
-					int readSize = dis.read(buf, 0, Math.min(restSize, bufSize));
-					fos.write(buf, 0, readSize);
-					restSize -= readSize;
-				}
-			}
-
-			File jarFile = new File(cacheDir, strJadFileName.substring(0, strJadFileName.length() - 4) + ".jar");
-			try (FileOutputStream fos = new FileOutputStream(jarFile)) {
-				int length;
-				while ((length = dis.read(buf)) > 0) {
-					fos.write(buf, 0, length);
-				}
-			}
-
-			srcFile = jadFile;
-			srcJar = jarFile;
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
+    private void parseKjx() throws IOException {
+        if (!cacheDir.isDirectory() && !cacheDir.mkdirs()) throw new IOException("Cannot create installer cache");
+        File payload = new File(cacheDir, "carrier-game.jar");
+        newDesc = KjxPackage.extract(srcFile, payload);
+        srcJar = payload;
+        manifest = null;
+    }
 
 	private void downloadJad() throws ConverterException {
 		if (!cacheDir.exists() && !cacheDir.mkdirs()) {
@@ -408,6 +413,12 @@ public class AppInstaller {
 			Log.w(TAG, "Can't extract artwork", e);
 		}
 		if (currentApp != null) GameArtwork.preserveUserArt(new File(currentApp.getPathExt()), tmpDir);
+		File seedTarget = new File(tmpDir,"doja-seed.sp");
+        if (dojaSeed != null && dojaSeed.isFile()) FileUtils.copyFileUsingChannel(dojaSeed,seedTarget);
+        else java.nio.file.Files.deleteIfExists(seedTarget.toPath());
+        ru.playsoftware.j2meloader.catalog.DojaPackages.mark(tmpDir, newDesc);
+        ru.playsoftware.j2meloader.catalog.EzplusPackages.mark(tmpDir, newDesc);
+		ru.playsoftware.j2meloader.catalog.JskyPackages.index(tmpDir, newDesc);
 		newDesc.writeTo(new File(tmpDir, Config.MIDLET_MANIFEST_FILE));
 		SourceHints.write(tmpDir, sourceName);
 		FileUtils.deleteDirectory(targetDir);
@@ -461,9 +472,17 @@ public class AppInstaller {
 
 
 	private Descriptor loadManifest(File jar) throws IOException {
-		ZipFile zip = new ZipFile(jar);
+		if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE && dojaJam != null)
+            return ru.playsoftware.j2meloader.catalog.DojaPackages.fromJar(jar, dojaJam);
+        ZipFile zip = new ZipFile(jar);
 		FileHeader manifest = zip.getFileHeader(JarFile.MANIFEST_NAME);
-		if (manifest == null) throw new IOException("JAR not have " + JarFile.MANIFEST_NAME);
+		if (manifest == null) {
+            if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE) {
+                Descriptor carrier = ru.playsoftware.j2meloader.catalog.DojaPackages.fromJar(jar, null);
+                if (carrier != null) return carrier;
+            }
+            throw new IOException("JAR lacks " + JarFile.MANIFEST_NAME);
+        }
 		try (ZipInputStream is = zip.getInputStream(manifest)) {
 			ByteArrayOutputStream baos = new ByteArrayOutputStream(20480);
 			byte[] buf = new byte[4096];
@@ -471,7 +490,14 @@ public class AppInstaller {
 			while ((read = is.read(buf)) != -1) {
 				baos.write(buf, 0, read);
 			}
-			return new Descriptor(baos.toString(), false);
+			try { return new Descriptor(baos.toString(), false); }
+            catch (IOException invalid) {
+                if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE) {
+                    Descriptor carrier = ru.playsoftware.j2meloader.catalog.DojaPackages.fromJar(jar, null);
+                    if (carrier != null) return carrier;
+                }
+                throw invalid;
+            }
 		}
 	}
 

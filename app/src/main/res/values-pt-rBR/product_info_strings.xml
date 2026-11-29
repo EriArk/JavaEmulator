@@ -11,8 +11,8 @@
     <string name="product_help_online">Jogo online\nAs salas do Fluxer e o jogo Java Bluetooth pela internet são recursos experimentais em estágio inicial, com baixa compatibilidade. Ambos os jogadores precisam da mesma edição compatível do jogo. Uma sala disponível não garante que o jogo ou a rede funcionará.</string>
     <string name="game_info_external">Plataforma: %1$s\nTelefone: %2$s</string>
     <string name="game_info_mophun">Plataforma: Mophun\nVersão: %1$s</string>
-    <string name="game_info_java">Plataforma: Java ME\nVersão: %1$s\nFornecedor: %2$s</string>
-    <string name="game_info_unreadable">Plataforma: Java ME\nVersão: indisponível\nNão foi possível ler as informações do jogo instalado.</string>
+    <string name="game_info_java">Plataforma: %3$s\nVersão: %1$s\nFornecedor: %2$s</string>
+    <string name="game_info_unreadable">Plataforma: %1$s\nVersão: indisponível\nNão foi possível ler as informações do jogo instalado.</string>
     <string name="game_info_missing">Não informado</string>
     <string name="product_website">Site AbyssTail</string>
     <string name="product_link_unavailable">Não foi possível abrir o link</string>

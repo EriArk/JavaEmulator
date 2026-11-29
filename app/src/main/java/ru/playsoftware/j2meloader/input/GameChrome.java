@@ -8,10 +8,11 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.config.ProfileModel;
 
-/** Phone-only transient shortcuts. Only the explicit handle reveals the row. */
+/** Hosts the transient shortcut handle and optional compact phone toolbar. */
 public final class GameChrome {
     static final long HIDE_DELAY_MS = 5000;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -21,6 +22,48 @@ public final class GameChrome {
     private final View display, screenshot, menu, fastForward;
     private boolean available, expanded, displayEnabled, screenshotEnabled;
     private String labelLanguage;
+    private LinearLayout bar;
+    private ImageButton keypadButton, cameraButton, optionsButton;
+    private TouchDeck deck;
+
+    public void bindKeypad(TouchDeck touchDeck, Runnable resize) {
+        deck = touchDeck;
+        deck.attachCompactBar();
+        bar = new LinearLayout(root.getContext());
+        bar.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        bar.setVisibility(View.GONE);
+        keypadButton = addButton(R.drawable.ic_action_keyboard, R.string.nokia_open_keypad, () -> {
+            deck.setCompactKeypad(!deck.compactKeypadOpen());
+            resize.run();
+            render();
+        });
+        cameraButton = addButton(R.drawable.ic_action_screenshot, R.string.capture_screenshot, screenshot::performClick);
+        optionsButton = addButton(R.drawable.ic_baseline_tune_24, R.string.game_menu_title, menu::performClick);
+        root.addView(bar, new FrameLayout.LayoutParams(-2, dp(48), Gravity.TOP | Gravity.RIGHT));
+        render();
+    }
+
+    private ImageButton addButton(int icon, int label, Runnable action) {
+        ImageButton button = new ImageButton(root.getContext());
+        button.setImageResource(icon);
+        button.setPadding(dp(12), dp(12), dp(12), dp(12));
+        describe(button, label);
+        button.setOnClickListener(v -> action.run());
+        bar.addView(button, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        return button;
+    }
+
+    private void styleBar() {
+        if (bar == null) return;
+        android.content.Context palette = TouchAppearance.palette(root.getContext(), profile);
+        int color = ru.playsoftware.j2meloader.ui.AppPalette.color(palette, R.color.text_primary);
+        for (ImageButton button : new ImageButton[]{keypadButton, cameraButton, optionsButton}) {
+            button.setBackground(palette.getDrawable(R.drawable.bg_touch_shortcut));
+            button.setImageTintList(android.content.res.ColorStateList.valueOf(color));
+        }
+        bar.setAlpha(TouchAppearance.opacity(root.getContext(), profile.gameShortcutOpacity) / 100f);
+    }
+
     private final Runnable timeout = this::collapse;
 
     @SuppressLint("ClickableViewAccessibility")
@@ -67,6 +110,7 @@ public final class GameChrome {
         this.screenshotEnabled = screenshotEnabled;
         if (!available) { expanded = false; handler.removeCallbacks(timeout); }
         TouchAppearance.shortcuts(root, profile);
+        styleBar();
         render();
     }
 
@@ -88,16 +132,28 @@ public final class GameChrome {
         String language = root.getResources().getConfiguration().getLocales().toLanguageTags();
         if (!language.equals(labelLanguage)) {
             labelLanguage = language;
+            describe(optionsButton, R.string.game_menu_title);
+            describe(cameraButton, R.string.capture_screenshot);
             describe(handle, R.string.controls_show_game);
             describe(display, R.string.game_display);
             describe(screenshot, R.string.capture_screenshot);
             describe(menu, R.string.game_menu_title);
         }
         positionHandle();
-        visible(handle, available && !expanded && profile.gameHandleVisible && !previewCoversHandle());
-        visible(display, available && expanded && displayEnabled);
-        visible(screenshot, available && expanded && screenshotEnabled);
-        visible(menu, available && expanded);
+        boolean compact = deck != null && deck.compactMode();
+        if (bar != null) {
+            visible(bar, compact && available && !previewVisible());
+            visible(keypadButton, profile.getTouchVisibility() != DeviceControls.OFF);
+            visible(cameraButton, screenshotEnabled);
+            cameraButton.setEnabled(screenshot.isEnabled());
+            int label = deck.compactKeypadOpen() ? R.string.nokia_close_keypad : R.string.nokia_open_keypad;
+            if (!root.getContext().getString(label).contentEquals(keypadButton.getContentDescription())) describe(keypadButton, label);
+            keypadButton.setSelected(deck.compactKeypadOpen());
+        }
+        visible(handle, !compact && available && !expanded && profile.gameHandleVisible && !previewCoversHandle());
+        visible(display, !compact && available && expanded && displayEnabled);
+        visible(screenshot, !compact && available && expanded && screenshotEnabled);
+        visible(menu, !compact && available && expanded);
         visible(fastForward, available && profile.fastForwardOnScreen
                 && (expanded || fastForward != null && fastForward.isSelected()));
     }
@@ -106,6 +162,14 @@ public final class GameChrome {
         if (view == null) return;
         view.setContentDescription(root.getContext().getString(resource));
         view.setTooltipText(view.getContentDescription());
+    }
+
+    private boolean previewVisible() {
+        for (int i = 0; i < root.getChildCount(); i++) {
+            View child = root.getChildAt(i);
+            if (child instanceof SettingsPreviewBar && child.isShown()) return true;
+        }
+        return false;
     }
 
     private boolean previewCoversHandle() {
@@ -138,6 +202,16 @@ public final class GameChrome {
             safe.bottom = Math.min(safe.bottom, root.getRootView().getHeight() - edges.bottom - origin[1]);
         }
         safe.right = Math.max(safe.left, safe.right); safe.bottom = Math.max(safe.top, safe.bottom);
+        if (bar != null && profile.compactGameBar) {
+            FrameLayout.LayoutParams barParams = (FrameLayout.LayoutParams) bar.getLayoutParams();
+            int right = Math.max(0, Math.round(root.getWidth() - root.getPaddingRight() - safe.right));
+            int top = Math.max(0, Math.round(safe.top - root.getPaddingTop()));
+            if (barParams.rightMargin != right || barParams.topMargin != top) {
+                barParams.rightMargin = right;
+                barParams.topMargin = top;
+                bar.setLayoutParams(barParams);
+            }
+        }
         android.graphics.RectF rect = GameHandlePlacement.bounds(profile, root.getWidth() > root.getHeight(), safe, dp(48));
         FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) handle.getLayoutParams();
         int left = Math.round(rect.left), top = Math.round(rect.top);

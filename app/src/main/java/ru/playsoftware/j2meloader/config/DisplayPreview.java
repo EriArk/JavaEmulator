@@ -39,6 +39,7 @@ public final class DisplayPreview {
     }
     public static void copyPicture(ProfileModel from, ProfileModel to) {
         SharedProfiles.GRAPHICS.applyValues(to,SharedProfiles.GRAPHICS.values(from));
+        to.showFps = from.showFps;
         to.graphicsSettings=from.graphicsSettings; to.graphicsProfileId=from.graphicsProfileId;
         to.graphicsOverrides=from.graphicsOverrides==null?null:from.graphicsOverrides.deepCopy();
         to.graphicsSnapshot=from.graphicsSnapshot==null?null:from.graphicsSnapshot.deepCopy();

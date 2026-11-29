@@ -13,14 +13,19 @@ import ru.playsoftware.j2meloader.handheld.ManagedGameLibrary;
 
 public class ThumbyLibrary extends ManagedGameLibrary {
     private final boolean color;
+    private final boolean circuitEntry;
     public ThumbyLibrary() { this(false, ThumbyGameActivity.class); }
     protected ThumbyLibrary(boolean color, Class<? extends android.app.Activity> activity) {
-        super(color ? "thumby_color" : "thumby", activity);
+        this(color ? "thumby_color" : "thumby", color, activity);
+    }
+    protected ThumbyLibrary(String engine, boolean color, Class<? extends android.app.Activity> activity) {
+        super(engine, activity);
         this.color = color;
+        this.circuitEntry = engine.equals("pewpew") || engine.equals("picopad");
     }
 
     @Override public void installSystemFile(Context context, android.net.Uri uri, String model) throws IOException {
-        if (color) throw new IOException("Thumby Color uses its built-in runtime");
+        if (color) throw new IOException("This platform uses its built-in runtime");
         ThumbyFirmware.install(context, uri);
     }
 
@@ -36,7 +41,7 @@ public class ThumbyLibrary extends ManagedGameLibrary {
             Files.move(packed.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
         }
         try (ZipFile zip = new ZipFile(file)) {
-            ThumbyPackage game = ThumbyPackage.read(zip, color, name.replaceFirst("(?i)\\.(zip|py)$", ""));
+            ThumbyPackage game = ThumbyPackage.read(zip, color, name.replaceFirst("(?i)\\.(zip|py)$", ""), circuitEntry);
             if (color) info.setProperty("directory", game.title);
             info.setProperty("title", game.title);
             // Identity is independent of ZIP compression, wrapper folders and optional arcade artwork.

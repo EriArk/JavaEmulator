@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package ru.playsoftware.j2meloader.config;
 
+import ru.playsoftware.j2meloader.input.TouchDeck;
+
 import android.content.Context;
 import android.widget.EditText;
 import androidx.appcompat.app.AlertDialog;
@@ -23,8 +25,8 @@ public final class SharedProfileDialog {
     private final Map<String,Integer> usages = new HashMap<>();
     private boolean busy;
     private int platformChoice;
-    private static final String[] ENGINES = {"", "dingoo", "gp32", "piece", "gizmondo", "cybiko", "palm", "palm-classic", "portfolio", "pocketpc", "flash", "webos", "firefox", "wipi", "kaios", "iphone", "arduboy", "gamebuino", "pokitto", "epoch", "thumby", "thumby_color", "espboy"};
-    private static final String[] BUTTON_SETS = {"Phone keypad", "Dingoo", "GP32", "Two-button handheld", "Gizmondo", "Cybiko", "Palm five-way", "Palm page buttons", "Atari Portfolio", "Pocket PC", "Flash", "webOS", "Firefox OS", "WIPI / SKVM", "KaiOS / MRE", "iPhone OS", "Arduboy / FX", "Gamebuino Classic", "Pokitto", "Epoch Game Pocket Computer", "Thumby", "Thumby Color", "ESPboy"};
+    private static final String[] ENGINES = {"", "dingoo", "gp32", "piece", "gizmondo", "cybiko", "palm", "palm-classic", "portfolio", "pocketpc", "flash", "webos", "firefox", "wipi", "kaios", "iphone", "arduboy", "gamebuino", "pokitto", "epoch", "thumby", "thumby_color", "espboy", "tizen", "makecode", "microvision", "brick", "tamagotchi", "gamewatch", "tigerlcd", "rzone", "brew", "zeebo", "gp2x", "wiz", "caanoo", "gnex", "leapster", "vsmile", "gamecom", "playdate", "pewpew", "picopad", "psion", "newton", "zodiac"};
+    private static final String[] BUTTON_SETS = {"Phone keypad", "Dingoo", "GP32", "Two-button handheld", "Gizmondo", "Cybiko", "Palm five-way", "Palm page buttons", "Atari Portfolio", "Pocket PC", "Flash", "webOS", "Firefox OS", "WIPI / SKVM", "KaiOS / MRE", "iPhone OS", "Arduboy / FX", "Gamebuino Classic", "Pokitto", "Epoch Game Pocket Computer", "Thumby", "Thumby Color", "ESPboy", "Tizen Mobile", "MakeCode Arcade", "Microvision", "Brick Game", "Tamagotchi", "Game & Watch", "Tiger LCD", "Tiger R-Zone", "Qualcomm BREW", "Zeebo", "GP2X", "GP2X Wiz", "Caanoo", "GVM / GNEX", "Leapster", "V.Smile Pocket", "Tiger Game.com", "Playdate", "PewPew / Lite", "PicoPad", "Psion", "Apple Newton", "Tapwave Zodiac"};
     private SharedProfileDialog(Context context, ProfileModel game, Runnable done, SharedProfiles.Store store) {
         this.store=store;
         this.context=context;this.game=game;this.done=done;root=SharedProfiles.root(game);
@@ -84,7 +86,8 @@ public final class SharedProfileDialog {
         });
         action("Manage shared profiles",this::home);
         action("Reset all game overrides",()->confirm("Reset overrides?",store.title()+" will inherit the selected base. Other categories and saves are unchanged.",()->{store.clear(game,null,catalog);game();}));
-        for(int i=0;i<(store.physical?1:store.FIELDS.length);i++){
+        for(int i=0;i<store.FIELDS.length;i++){
+            if (store.physical && (i == 1 || i == 2 || i == 3 && game.platformControls != ru.playsoftware.j2meloader.input.PlatformControls.forEngine("playdate"))) continue;
             String key=store.FIELDS[i],label=store.LABELS[i];
             action(label+" · "+store.source(game,key,catalog),()->{
                 if(store.overrides(game).has(key))confirm("Use inherited setting?",label+" will use the currently assigned profile or Global default.",()->{store.clear(game,key,catalog);game();});
@@ -125,12 +128,21 @@ public final class SharedProfileDialog {
         }
         if(store.graphics) graphicsEditor(e,draft);
         else if(store.physical) {
+            GameSettingsPages.crankStickChoice(menu, draft);
             action("Edit physical buttons / sticks",()->menu.editPhysicalMapping(draft,()->edit(e,draft)));
         }
         else {
-            menu.choice("Touch layout",new String[]{draft.platformControls == null ? "Default layout" : "Platform buttons","Gamepad"},draft.touchLayout!=null&&draft.touchLayout==1?1:0,i->draft.touchLayout=i);
+            String[] layouts = menu.labels(R.array.game_native_touch_layouts);
+            if (draft.platformControls != null) layouts[0] = "Platform buttons";
+            int selected = draft.touchLayout == null ? 0 : draft.touchLayout == TouchDeck.SPLIT ? 2 : draft.touchLayout == TouchDeck.GAMEPAD ? 1 : 0;
+            menu.choice(menu.text(R.string.game_touch_layout), layouts, selected,
+                    i -> { draft.touchLayout = i == 2 ? TouchDeck.SPLIT : i; edit(e, draft); });
+            if (selected == 2)
+                menu.toggle(menu.text(R.string.split_dpad_left), draft.splitDpadLeft, enabled -> draft.splitDpadLeft = enabled);
             action("Edit touch layout / extra buttons",()->menu.editTouchLayout(draft,()->edit(e,draft)));
             menu.choice("On-screen buttons",menu.labels(R.array.game_touch_visibility_modes),draft.getTouchVisibility(),i->draft.touchVisibility=i);
+            if (!ru.playsoftware.j2meloader.BuildConfig.HANDHELD_MODE)
+                menu.toggle(menu.text(R.string.compact_game_bar), draft.compactGameBar, enabled -> draft.compactGameBar = enabled);
             menu.toggle("Tactile feedback",draft.vkFeedback,v->draft.vkFeedback=v);
         }
         action("Save shared settings",()->confirm("Save shared settings?","Applies to "+affected(e==null?null:e.id)+" linked games the next time they open. Game overrides are retained.",()->{

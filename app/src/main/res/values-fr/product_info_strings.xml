@@ -11,8 +11,8 @@
     <string name="product_help_online">Jeu en ligne\nLes salons Fluxer et le jeu Java Bluetooth via Internet sont des fonctions expérimentales précoces, à faible compatibilité. Les deux joueurs doivent utiliser la même édition d\'un jeu pris en charge. La disponibilité d\'un salon ne garantit pas le fonctionnement d\'un jeu ou d\'un réseau.</string>
     <string name="game_info_external">Plateforme : %1$s\nTéléphone : %2$s</string>
     <string name="game_info_mophun">Plateforme : Mophun\nVersion : %1$s</string>
-    <string name="game_info_java">Plateforme : Java ME\nVersion : %1$s\nÉditeur : %2$s</string>
-    <string name="game_info_unreadable">Plateforme : Java ME\nVersion : indisponible\nImpossible de lire les informations du jeu installé.</string>
+    <string name="game_info_java">Plateforme : %3$s\nVersion : %1$s\nÉditeur : %2$s</string>
+    <string name="game_info_unreadable">Plateforme : %1$s\nVersion : indisponible\nImpossible de lire les informations du jeu installé.</string>
     <string name="game_info_missing">Non fourni</string>
     <string name="product_website">Site web AbyssTail</string>
     <string name="product_link_unavailable">Impossible d’ouvrir ce lien</string>

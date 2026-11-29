@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archive_online">Сведения об играх из интернета</string>
+    <string name="archive_disclosure">Для поиска отправляются название, платформа, издатель или разработчик из файла, версия и язык. Сохранённые карточки доступны без сети.</string>
+    <string name="archive_loading">Ищем сведения об игре…</string>
+    <string name="archive_wait">Поиск источников продолжается. Можно вернуться в библиотеку.</string>
+    <string name="archive_timeout">Архив не успел ответить.</string>
+    <string name="archive_unavailable">Не удалось связаться с архивом. Проверьте соединение и попробуйте ещё раз.</string>
+    <string name="archive_busy">Архив занят. Попробуйте чуть позже.</string>
+    <string name="archive_missing">Для этого издания пока нет подтверждённых сведений.</string>
+    <string name="archive_ambiguous">По источникам не удалось однозначно определить издание.</string>
+    <string name="archive_saved">Показан сохранённый результат.</string>
+    <string name="archive_local">Показаны сведения об установленной игре.</string>
+    <string name="archive_unconfigured">Онлайн-архив недоступен в этой сборке.</string>
+    <string-array name="archive_fields">
+        <item>Разработчик</item>
+        <item>Издатель</item>
+        <item>Год выхода</item>
+        <item>Жанр</item>
+    </string-array>
+</resources>

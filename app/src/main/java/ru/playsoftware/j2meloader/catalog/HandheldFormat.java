@@ -34,6 +34,24 @@ public final class HandheldFormat {
         } catch (IOException | RuntimeException invalid) { return false; }
     }
 
+    // A console dump pairs mif/<id>.mif with mod/<id>/<program>.mod.
+    // Handset packages may also contain both extensions.
+    private static boolean zeeboPackage(ZipFile zip) {
+        Set<String> names = new HashSet<>();
+        zip.stream().filter(e -> !e.isDirectory()).forEach(e ->
+                names.add("/" + e.getName().replace('\\','/').toLowerCase(Locale.ROOT)));
+        for (String name : names) {
+            int mod = name.lastIndexOf("/mod/");
+            if (mod < 0 || !name.endsWith(".mod")) continue;
+            int end = name.indexOf('/', mod + 5);
+            if (end < 0) continue;
+            String id = name.substring(mod + 5, end);
+            if (id.matches("[0-9]+") && names.contains(name.substring(0, mod) + "/mif/" + id + ".mif"))
+                return true;
+        }
+        return false;
+    }
+
     private HandheldFormat() {}
     static String name(Context c, Uri uri) {
         if ("content".equals(uri.getScheme())) try (Cursor cursor=c.getContentResolver().query(uri,
@@ -46,6 +64,10 @@ public final class HandheldFormat {
     }
     static int platform(String name) {
         String s=name.toLowerCase(Locale.ROOT);
+        if (BuildConfig.GNEX_PROBE && s.endsWith(".sgs")) return 59;
+        if (BuildConfig.GP2X_PROBE && s.endsWith(".gpe")) return 56;
+        if (BuildConfig.NEWTON_PROBE && s.endsWith(".pkg")) return 48;
+        if (BuildConfig.PSION_PROBE && SiboPackage.executable(s)) return 47;
         if (BuildConfig.ARDUBOY_PROBE && (s.endsWith(".hex") || s.endsWith(".arduboy"))) return 25;
         if (BuildConfig.GAMEBUINO_PROBE && s.endsWith(".hex")) return 26;
         if (BuildConfig.ESPBOY_PROBE && s.endsWith(".lge")) return 32;
@@ -54,9 +76,17 @@ public final class HandheldFormat {
         if (BuildConfig.IPHONE_PROBE && s.endsWith(".ipa")) return 24;
         if (BuildConfig.POCKETPC_PROBE && s.endsWith(".cab")) return 22;
         if (BuildConfig.PORTFOLIO_PROBE && s.endsWith(".com")) return 21;
+        if (BuildConfig.GAMEWATCH_PROBE && s.endsWith(".mgw")) return 40;
+        if (BuildConfig.GAMEKING_PROBE && TamaSet.generation(s,0)!=0) return 39;
+        if (BuildConfig.GAMEKING_PROBE && s.endsWith(".mv")) return 37;
+        if (BuildConfig.MAKECODE_PROBE && (s.endsWith(".mkcd") || s.endsWith(".mkcd-arcade"))) return 36;
+        if (BuildConfig.TIZEN_PROBE && s.endsWith(".wgt")) return TizenWidget.SHELF;
         if (BuildConfig.WEBOS_PROBE && s.endsWith(".ipk")) return 18;
         if (BuildConfig.MRE_PROBE && s.endsWith(".vxp")) return 17;
         if (BuildConfig.PALM_PROBE && (s.endsWith(".prc") || s.endsWith(".pdb"))) return 16;
+        if (BuildConfig.GAMEKING_PROBE && s.endsWith(".leapster")) return LeapsterMedia.SHELF;
+        if (BuildConfig.GAMEKING_PROBE && s.endsWith(".vsmile")) return VSmileMedia.SHELF;
+        if (BuildConfig.GAMEKING_PROBE && s.endsWith(".tgc")) return GameComMedia.SHELF;
         if (BuildConfig.GAMEKING_PROBE && s.endsWith(".egpc")) return 29;
         if (BuildConfig.GAMEKING_PROBE && (s.endsWith(".gm") || s.endsWith(".u1"))) return 28;
         if (BuildConfig.GAMEKING_PROBE && s.endsWith(".gk")) return 15;
@@ -73,15 +103,89 @@ public final class HandheldFormat {
     private static boolean binaryFile(String name) {
         return name.endsWith(".bin") || ((BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE) && name.endsWith(".rom"));
     }
-    static boolean enabled() { return BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
+    static boolean enabled() { return BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
     static boolean candidate(String name) {
         String s=name.toLowerCase(Locale.ROOT);
-        return enabled() && (platform(s)!=0 || s.endsWith(".zip") || binaryFile(s) || s.endsWith(".exe"));
+        return enabled() && (BuildConfig.BREW_PROBE && s.endsWith(".rar") || platform(s)!=0 || BuildConfig.PSION_PROBE && s.endsWith(".sis") || BuildConfig.MAKECODE_PROBE && s.endsWith(".png") || s.endsWith(".zip") || binaryFile(s) || s.endsWith(".exe"));
     }
+    private static boolean picoFile(Context c, Uri uri) throws IOException {
+        try (InputStream in = c.getContentResolver().openInputStream(uri)) {
+            return in != null && ThumbyPackage.picoScript(in);
+        }
+    }
+    private static boolean pewFile(Context c, Uri uri) throws IOException {
+        try (InputStream in = c.getContentResolver().openInputStream(uri)) {
+            return in != null && ThumbyPackage.pewScript(in);
+        }
+    }
+    static int detectCartridge(Context context, InputStream in) throws IOException {
+        java.util.zip.CRC32 crc = new java.util.zip.CRC32();
+        byte[] bytes = new byte[16384];
+        int total = 0;
+        for (int n; (n = in.read(bytes)) != -1;) {
+            total += n;
+            if (total > VSmileMedia.MAX_CART) return 0;
+            crc.update(bytes,0,n);
+        }
+        long sum = crc.getValue();
+        if (VSmileMedia.recognized(context, total, sum)) return VSmileMedia.SHELF;
+        return LeapsterMedia.recognized(context, total, sum) ? LeapsterMedia.SHELF : 0;
+    }
+
+    private static Set<Integer> gphPlatforms(String name, ZipFile zip) {
+        if (BuildConfig.CAANOO_PROBE && modelName(name, zip, "caanoo")) return Collections.singleton(58);
+        if (BuildConfig.WIZ_PROBE && modelName(name, zip, "wiz")) return Collections.singleton(57);
+        if (modelName(name, zip, "gp2x")) return Collections.singleton(56);
+        Set<Integer> candidates = new java.util.LinkedHashSet<>();
+        candidates.add(56);
+        if (BuildConfig.WIZ_PROBE) candidates.add(57);
+        if (BuildConfig.CAANOO_PROBE) candidates.add(58);
+        return candidates;
+    }
+
+    private static boolean modelName(String name, ZipFile zip, String model) {
+        return name.contains(model) || (zip != null && zip.stream().anyMatch(entry ->
+                entry.getName().toLowerCase(Locale.ROOT).matches("(?:.*[/_. -])?" + model + "(?:[./_ -].*)?")));
+    }
+
     static Set<Integer> detect(Context c, Uri uri, String name) throws IOException {
         Set<Integer> result=new LinkedHashSet<>();
         String s=name.toLowerCase(Locale.ROOT);
         int platform=platform(s);
+        if (BuildConfig.GAMEKING_PROBE && (VSmileMedia.image(s) || LeapsterMedia.image(s))) {
+            if (s.endsWith(".leapster")) return Collections.singleton(LeapsterMedia.SHELF);
+            if (s.endsWith(".vsmile")) return Collections.singleton(VSmileMedia.SHELF);
+            try (android.content.res.AssetFileDescriptor fd = c.getContentResolver().openAssetFileDescriptor(uri,"r")) {
+                long size = fd == null ? -1 : fd.getLength();
+                if (size == -1 || size >= 1024 * 1024 && size <= VSmileMedia.MAX_CART) {
+                    try (InputStream in = c.getContentResolver().openInputStream(uri)) {
+                        if (in != null) {
+                            int detected = detectCartridge(c, in);
+                            if (detected != 0) return Collections.singleton(detected);
+                        }
+                    }
+                }
+            }
+        }
+        if (BuildConfig.ZODIAC_PROBE && s.endsWith(".prc")) {
+            try (InputStream in=c.getContentResolver().openInputStream(uri)) {
+                if (in != null && ZodiacMedia.title(in) != null) return Collections.singleton(49);
+            }
+        }
+        if (platform == 56 && s.endsWith(".gpe")) {
+            return gphPlatforms(s, null);
+        }
+        if (platform==48) {
+            try (InputStream in=c.getContentResolver().openInputStream(uri)) {
+                return in!=null && NewtonPackage.signature(in) ? Collections.singleton(48) : Collections.emptySet();
+            }
+        }
+        if (BuildConfig.PSION_PROBE && s.endsWith(".sis")) {
+            try (InputStream in = c.getContentResolver().openInputStream(uri)) {
+                if (in != null && SiboPackage.epocInstaller(in)) return Collections.singleton(47);
+            }
+            return Collections.emptySet();
+        }
         if (s.endsWith(".zip")) {
             File tmp=null;
             try {
@@ -94,11 +198,39 @@ public final class HandheldFormat {
                         Files.copy(in,tmp.toPath(),StandardCopyOption.REPLACE_EXISTING);
                     }
                 }
+                if (BuildConfig.PSION_PROBE && SiboPackage.archive(f)) return Collections.singleton(47);
+                if (BuildConfig.GAMEKING_PROBE && GameComMedia.recognizes(f)) return Collections.singleton(GameComMedia.SHELF);
                 try (ZipFile zip=new ZipFile(f,StandardCharsets.ISO_8859_1)) {
+                    if (BuildConfig.GNEX_PROBE && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".sgs"))) return Collections.singleton(59);
+                    if (BuildConfig.GP2X_PROBE && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".gpe"))) {
+                        return gphPlatforms(s, zip);
+                    }
+                    if (BuildConfig.BREW_PROBE && zeeboPackage(zip)) return Collections.singleton(55);
+                    if (BuildConfig.BREW_PROBE && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".mif"))
+                            && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".mod"))) return Collections.singleton(54);
+                    if (BuildConfig.GAMEKING_PROBE && LeapsterMedia.archive(c,zip)) return Collections.singleton(LeapsterMedia.SHELF);
+                    if (BuildConfig.GAMEKING_PROBE && VSmileMedia.archive(c,zip)) return Collections.singleton(VSmileMedia.SHELF);
+                    if (BuildConfig.ZODIAC_PROBE && !ZodiacMedia.games(zip).isEmpty()) return Collections.singleton(49);
+                    if (BuildConfig.PLAYDATE_PROBE && PlaydatePackage.read(zip)!=null) return Collections.singleton(44);
+                    if (BuildConfig.GAMEWATCH_PROBE && BuildConfig.GAMEKING_PROBE
+                            && zip.stream().anyMatch(e -> !e.isDirectory() && BallSet.region(e.getName()))) return Collections.singleton(40);
+                    if (BuildConfig.GAMEWATCH_PROBE && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".mgw"))) return Collections.singleton(40);
+                    if (BuildConfig.GAMEKING_PROBE && TamaSet.program(zip,0) != null) return Collections.singleton(39);
+                    if (BuildConfig.GAMEKING_PROBE && RZoneCartridge.identify(zip) != null) return Collections.singleton(42);
+                    if (BuildConfig.GAMEKING_PROBE && LcdMachineSet.TIGER_BATMAN.recognizes(zip)) return Collections.singleton(41);
+                    if (BuildConfig.GAMEKING_PROBE && BrickSet.recognizes(zip)) return Collections.singleton(38);
+                    if (BuildConfig.MAKECODE_PROBE && MakeCodeProject.manifest(zip)!=null) return Collections.singleton(36);
+                    if (BuildConfig.TIZEN_PROBE && zip.getEntry("config.xml") != null) {
+                        try {
+                            if (TizenWidget.read(zip) != null) return Collections.singleton(TizenWidget.SHELF);
+                        } catch (IOException ignored) { /* Other platforms can use config.xml too. */ }
+                    }
                     if (BuildConfig.B2G_PROBE) {
                         B2gManifest web = B2gManifest.read(zip);
                         if (web != null) return web.platforms;
                     }
+                    if (BuildConfig.PICOPAD_PROBE && ThumbyPackage.picoArchive(zip)) return Collections.singleton(46);
+                    if (BuildConfig.PEWPEW_PROBE && ThumbyPackage.pewArchive(zip)) return Collections.singleton(45);
                     if (BuildConfig.THUMBY_COLOR_PROBE && ThumbyPackage.colorArchive(zip)) return Collections.singleton(31);
                     if (BuildConfig.THUMBY_PROBE && ThumbyPackage.recognizes(zip)) return Collections.singleton(30);
                     boolean arduboyBundle = BuildConfig.ARDUBOY_PROBE && arduboyBundle(zip);
@@ -111,6 +243,10 @@ public final class HandheldFormat {
                         }
                         if (e.isDirectory()) continue;
                         int id=platform(p);
+                        if (id==48) {
+                            try (InputStream in=zip.getInputStream(e)) { if (!NewtonPackage.signature(in)) continue; }
+                        }
+                        if (BuildConfig.GAMEKING_PROBE && MicrovisionCatalog.size(e.getSize()) && MicrovisionCatalog.find(c, e.getCrc()) != null) id = 37;
                         if (id == 30) continue; // Python helpers alone do not identify a Thumby archive.
                         if (BuildConfig.POKITTO_PROBE && p.endsWith(".bin") && e.getSize() <= 262144) {
                             try (InputStream in = zip.getInputStream(e)) {
@@ -160,6 +296,16 @@ public final class HandheldFormat {
                     if (!result.isEmpty() && (legacy || jar&&!carrier)) result.add(0);
                 }
             } finally { if(tmp!=null)tmp.delete(); }
+        } else if (BuildConfig.MAKECODE_PROBE && s.endsWith(".png")) {
+            try (InputStream in=c.getContentResolver().openInputStream(uri)) {
+                if (MakeCodeProject.cartridge(in)) result.add(36);
+            }
+        } else if (platform == 39) {
+            result.add(39);
+        } else if (platform == 30 && BuildConfig.PICOPAD_PROBE && picoFile(c, uri)) {
+            result.add(46);
+        } else if (platform == 30 && BuildConfig.PEWPEW_PROBE && pewFile(c, uri)) {
+            result.add(45);
         } else if (platform == 30 && BuildConfig.THUMBY_COLOR_PROBE) {
             try (InputStream in = c.getContentResolver().openInputStream(uri)) {
                 result.add(in != null && ThumbyPackage.colorScript(in) ? 31 : 30);
@@ -176,7 +322,24 @@ public final class HandheldFormat {
                     try (android.content.res.AssetFileDescriptor fd = c.getContentResolver().openAssetFileDescriptor(uri,"r")) {
                         length = fd == null ? -1 : fd.getLength();
                     }
-                    int id = cartridgeOrFirmware(in, h, length);
+                    if (BuildConfig.GAMEKING_PROBE && (GameComMedia.firmware(GameComMedia.basename(s),length) != null
+                            || gameComImage(c,uri,h,length))) {
+                        result.add(GameComMedia.SHELF);
+                        return result;
+                    }
+                    InputStream remaining = in;
+                    int id = 0;
+                    if (BuildConfig.GAMEKING_PROBE && (MicrovisionCatalog.size(length) || length < 0)) {
+                        byte[] tail = prefix(in, 2049 - h.length);
+                        if (MicrovisionCatalog.size(h.length + tail.length)) {
+                            CRC32 crc = new CRC32();
+                            crc.update(h);
+                            crc.update(tail);
+                            if (MicrovisionCatalog.find(c, crc.getValue()) != null) id = 37;
+                        }
+                        remaining = new SequenceInputStream(new ByteArrayInputStream(tail), in);
+                    }
+                    if (id == 0) id = cartridgeOrFirmware(remaining, h, length);
                     if (id != 0) result.add(id);
                 }
                 if (s.endsWith(".exe") && BuildConfig.POCKETPC_PROBE) {
@@ -216,6 +379,13 @@ public final class HandheldFormat {
         return true;
     }
     private static boolean ccdl(byte[] h) {return h.length>=4 && h[0]=='C' && h[1]=='C' && h[2]=='D' && h[3]=='L';}
+    private static boolean gameComImage(Context c, android.net.Uri uri, byte[] h, long length) throws IOException {
+        if (length >= 0 && !GameComMedia.cartridgeSize(length)) return false;
+        if (h.length < 14 || (h[5] != 'T' && h[0] != 0 && h[0] != -1)) return false;
+        try (InputStream stream = c.getContentResolver().openInputStream(uri)) {
+            return stream != null && GameComMedia.cartridge(stream,length);
+        }
+    }
     private static int binary(byte[] h,long length) {
         if (h.length>=28 && BuildConfig.PIECE_PROBE && new String(h,8,20,StandardCharsets.US_ASCII).equals("Piece Kernel Program")) return 8;
         if (h.length>=32 && BuildConfig.GP32_PROBE && length<=524288) {
@@ -312,8 +482,10 @@ public final class HandheldFormat {
         return Arrays.copyOf(bytes,n);
     }
     public static int indexedPlatform(String path) {
-        if (path != null && path.matches("pending_([5-9]|1[0-9]|2[0-9]|3[0-2])_[a-f0-9]+"))
-            return Integer.parseInt(path.substring(8, path.indexOf('_', 8)));
+        if (path != null && path.matches("pending_[0-9]{1,3}_[a-f0-9]+")) {
+            int platform = Integer.parseInt(path.substring(8, path.indexOf('_', 8)));
+            if (platform >= 5 && platform < ru.playsoftware.j2meloader.applist.LibraryQuery.PLATFORMS.length) return platform;
+        }
         return 0;
     }
 }

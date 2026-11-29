@@ -16,7 +16,7 @@ fi
 git -C "$mp" submodule update --init TinyCircuits-Tiny-Game-Engine
 engine="$mp/TinyCircuits-Tiny-Game-Engine"
 git -C "$engine" submodule update --init --recursive
-for target in micropython engine; do
+for target in micropython engine wasm-sleep; do
     tree="$mp"
     [[ "$target" != engine ]] || tree="$engine"
     patch="$here/native/$target.patch"

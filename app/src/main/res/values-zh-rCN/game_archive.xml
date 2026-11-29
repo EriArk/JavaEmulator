@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archive_online">在线游戏资料</string>
+    <string name="archive_disclosure">查询会发送游戏名称、平台、供应商、版本和语言。已保存的卡片可离线查看。</string>
+    <string name="archive_loading">正在查找游戏资料…</string>
+    <string name="archive_wait">仍在查找来源。你可以随时返回。</string>
+    <string name="archive_timeout">资料库响应超时。</string>
+    <string name="archive_unavailable">无法连接资料库。请检查网络后重试。</string>
+    <string name="archive_busy">资料库繁忙，请稍后重试。</string>
+    <string name="archive_missing">没有找到此版本的已核实资料。</string>
+    <string name="archive_ambiguous">现有来源无法准确区分此版本。</string>
+    <string name="archive_saved">正在显示已保存的结果。</string>
+    <string name="archive_local">正在显示已安装游戏的信息。</string>
+    <string name="archive_unconfigured">此构建不提供在线资料。</string>
+    <string-array name="archive_fields">
+        <item>开发商</item>
+        <item>发行商</item>
+        <item>发行年份</item>
+        <item>类型</item>
+    </string-array>
+</resources>

@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Managed handheld packages are already portable. Publish each card after its dependencies. */
 final class HandheldBackup {
-    static final List<String> ENGINES = Arrays.asList("wipi", "dingoo", "piece", "gp32", "supervision", "megaduck", "cybiko", "flash", "gamate", "gameking", "palm", "mre", "webos", "firefox", "kaios", "portfolio", "pocketpc", "gizmondo", "iphone", "arduboy", "gamebuino", "pokitto", "hartung", "epoch", "thumby", "thumby_color", "espboy");
+    static final List<String> ENGINES = Arrays.asList("wipi", "dingoo", "piece", "gp32", "supervision", "megaduck", "cybiko", "flash", "gamate", "gameking", "palm", "mre", "webos", "firefox", "kaios", "portfolio", "pocketpc", "gizmondo", "iphone", "arduboy", "gamebuino", "pokitto", "hartung", "epoch", "thumby", "thumby_color", "espboy", "tizen", "makecode", "microvision", "brick", "tamagotchi", "gamewatch", "tigerlcd", "rzone", "brew", "zeebo", "gp2x", "wiz", "caanoo", "gnex", "leapster", "vsmile", "gamecom", "playdate", "pewpew", "picopad", "psion", "newton", "zodiac");
     final String engine, id, title, format;
     final File root;
     HandheldBackup(File root, String engine, String id, Properties metadata) {
@@ -87,6 +87,17 @@ final class HandheldBackup {
             }
         } else if (!engine.equals("piece")) {
             merge(system, new File(destination, engine + "/system"), cancelled);
+        }
+        if (engine.equals("gamecom")) {
+            File marker = new File(root, data() + "/slot2");
+            if (marker.isFile() && marker.length() == 64) {
+                String other = new String(Files.readAllBytes(marker.toPath()), StandardCharsets.US_ASCII);
+                if (other.matches("[a-f0-9]{64}") && !id.equals(other)) {
+                    String peer = engine + "/packages/" + other;
+                    if (new File(root, peer + "/game.bin").isFile())
+                        restoreCard(new File(root, peer), new File(destination, peer), cancelled);
+                }
+            }
         }
         merge(new File(root, data()), new File(destination, data()), cancelled);
         restoreCard(new File(root, card()), new File(destination, card()), cancelled);

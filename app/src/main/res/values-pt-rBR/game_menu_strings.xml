@@ -133,14 +133,17 @@
         <item>Sempre</item>
         <item>Desativados</item>
     </string-array>
+    <string name="split_dpad_left">Direcional à esquerda</string>
     <string-array name="game_touch_layouts">
         <item>Telefone</item>
         <item>Controle</item>
         <item>Antigo</item>
+        <item>Teclado dividido</item>
     </string-array>
     <string-array name="game_native_touch_layouts">
         <item>Telefone</item>
         <item>Controle</item>
+        <item>Teclado dividido</item>
     </string-array>
     <string-array name="game_keypad_placements">
         <item>Separado</item>

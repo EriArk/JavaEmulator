@@ -1,0 +1,4 @@
+<resources>
+    <string name="library_leapster_import_hint">Add a Leapster cartridge BIN or an individual game ZIP.</string>
+    <string name="platform_files_leapster">Choose a Leapster or Leapster 2 BIOS ZIP, or a BIOS BIN such as 155-10072-a.bin or 152-12659_m9.bin.</string>
+</resources>

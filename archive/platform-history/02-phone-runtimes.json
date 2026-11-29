@@ -323,6 +323,313 @@
           "article": "2018 年的 Nokia 8110 4G 让经典的弧形滑盖造型重获新生，但内部软件已属于新时代。KaiOS 把网页应用、4G 网络和应用商店带到带有实体数字键的平价手机上。游戏和界面必须在没有触屏的情况下运行。它既不是旧式 Java 手机，也不是完整意义上的智能手机，证明简单的按键手机仍在进化。"
         }
       }
+    },
+    {
+      "id": "jsky",
+      "device": "Sharp J-SH51",
+      "year": "2002",
+      "maker": "Sharp",
+      "country": "JP",
+      "image": "design-concepts/platform-stickers/jsky.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.itmedia.co.jp/mobile/0203/08/n_j1.html",
+        "https://www.itmedia.co.jp/mobile/0204/12/n_jjava_3.html"
+      ],
+      "specs": {
+        "software": "J-SKY Java",
+        "region": "Japan"
+      },
+      "copy": {
+        "en": {
+          "headline": "A game in a phone download",
+          "article": "In 2002 the Sharp J-SH51 could download Java applications over the J-PHONE packet network in Japan. Programmers could combine ordinary Java drawing with small tiled sprites and a separate frame buffer. An example published that April lets the player steer a swinging character with the left and right keys. Its original distribution is just two files: a short text descriptor and the Java archive containing the game and its artwork."
+        },
+        "ru": {
+          "headline": "Игра по мобильной сети",
+          "article": "В 2002 году владельцы Sharp J-SH51 в Японии могли скачивать Java-приложения по сети J-PHONE. Для графики телефон предлагал маленькие спрайты и отдельный буфер кадра. В апрельском примере игрок клавишами влево и вправо управляет раскачивающимся персонажем. В комплекте два файла — текстовое описание и архив с игрой и графикой."
+        },
+        "es": {
+          "headline": "Un juego por la red móvil",
+          "article": "En 2002 el Sharp J-SH51 descargaba aplicaciones Java por la red japonesa J-PHONE. Su interfaz gráfica combinaba pequeños sprites con un búfer de imagen. En un juego publicado en abril se guía a un personaje oscilante con las teclas izquierda y derecha."
+        },
+        "pt-BR": {
+          "headline": "Um jogo pela rede móvel",
+          "article": "Em 2002, o Sharp J-SH51 baixava aplicativos Java pela rede japonesa J-PHONE. Pequenos sprites e um buffer de imagem ajudavam a desenhar os jogos. Em um exemplo de abril, as teclas esquerda e direita guiam um personagem que balança."
+        },
+        "fr": {
+          "headline": "Un jeu sur le réseau mobile",
+          "article": "En 2002, le Sharp J-SH51 téléchargeait des applications Java sur le réseau japonais J-PHONE. De petits sprites et une mémoire d’image servaient au dessin. Dans un jeu publié en avril, on guide un personnage qui oscille avec les touches gauche et droite."
+        },
+        "de": {
+          "headline": "Ein Spiel aus dem Mobilfunknetz",
+          "article": "2002 lud das Sharp J-SH51 Java-Anwendungen über das japanische J-PHONE-Netz. Kleine Sprites und ein eigener Bildpuffer dienten zur Darstellung. In einem im April veröffentlichten Spiel steuert man eine pendelnde Figur mit der linken und rechten Taste."
+        },
+        "ja": {
+          "headline": "携帯電話でゲームをダウンロード",
+          "article": "2002年、シャープのJ-SH51はJ-フォンのパケット通信でJavaアプリをダウンロードできました。小さなスプライトとフレームバッファを使って描画でき、4月に公開されたゲームでは左右キーで揺れるキャラクターを操作します。"
+        },
+        "zh-CN": {
+          "headline": "从移动网络下载游戏",
+          "article": "2002年，日本的夏普 J-SH51 可以通过 J-PHONE 网络下载 Java 应用。开发者可以用小型精灵图和独立的帧缓冲区绘图。四月发表的一款示例游戏让玩家用左右键控制摆动的角色。"
+        }
+      }
+    },
+    {
+      "id": "doja",
+      "device": "NEC N503i",
+      "year": "2001",
+      "maker": "NEC",
+      "country": "JP",
+      "image": "design-concepts/platform-stickers/doja.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.docomo.ne.jp/english/binary/pdf/service/developer/make/content/iappli/technical_data/doja/jguideforDoJa3_0_E.pdf",
+        "https://github.com/hectormoralespiloni/DoJa-1942"
+      ],
+      "specs": {
+        "software": "DoJa / i-mode",
+        "region": "Japan"
+      },
+      "copy": {
+        "en": {
+          "headline": "Two files for a pocket arcade",
+          "article": "On the NEC N503i, i-mode subscribers in Japan could download Java applications written for DoCoMo’s DoJa profile. A small descriptor named the application and pointed the phone to the archive containing its code and artwork. Games could give the two soft keys different jobs on each screen. Later, an independent developer used the same idea for a scrolling aircraft game, with one key to start flying and another to quit."
+        },
+        "ru": {
+          "headline": "Два файла для карманной аркады",
+          "article": "В Японии на NEC N503i можно было скачивать Java-игры для i-mode. Небольшое описание указывало на архив с кодом и графикой. Назначение двух клавиш под экраном задавала сама игра. В любительской аркаде про самолёты одна начинала полёт, а другая завершала игру."
+        },
+        "de": {
+          "headline": "Zwei Dateien für unterwegs",
+          "article": "Auf dem NEC N503i ließen sich in Japan Java-Spiele über i-mode herunterladen. Eine kleine Beschreibungsdatei verwies auf das Archiv mit Code und Bildern. Das Spiel bestimmte die Funktion der beiden Tasten unter dem Bildschirm."
+        },
+        "es": {
+          "headline": "Dos archivos para jugar",
+          "article": "En Japón, el NEC N503i descargaba juegos Java por i-mode. Un pequeño descriptor indicaba dónde encontrar el archivo con el programa y sus imágenes. Cada juego podía cambiar la función de las dos teclas bajo la pantalla."
+        },
+        "fr": {
+          "headline": "Deux fichiers pour jouer",
+          "article": "Au Japon, le NEC N503i téléchargeait des jeux Java sur i-mode. Un petit descripteur indiquait où trouver le programme et ses images. Le jeu pouvait attribuer une action différente aux deux touches sous l’écran."
+        },
+        "pt-BR": {
+          "headline": "Dois arquivos para jogar",
+          "article": "No Japão, o NEC N503i baixava jogos Java pelo i-mode. Um pequeno descritor indicava onde encontrar o arquivo com o programa e as imagens. Cada jogo podia definir as funções das duas teclas sob a tela."
+        },
+        "ja": {
+          "headline": "二つのファイルで遊ぶ",
+          "article": "日本のNEC N503iでは、iモードからJavaゲームをダウンロードできました。小さな記述ファイルがプログラムと画像を含むアーカイブの場所を示し、画面下の二つのキーにはゲームごとに異なる操作を割り当てることができました。"
+        },
+        "zh-CN": {
+          "headline": "两个文件里的游戏",
+          "article": "在日本，NEC N503i 可以通过 i-mode 下载 Java 游戏。小小的描述文件指向装有程序和图像的压缩包，游戏还可以为屏幕下方的两个软键指定不同的操作。"
+        }
+      }
+    },
+    {
+      "id": "tizen",
+      "device": "Samsung Z1",
+      "year": "2015",
+      "maker": "Samsung Electronics",
+      "country": "KR",
+      "image": "design-concepts/platform-stickers/tizen.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://api.samsungmobilepress.com/press-releases/samsung-unveils-the-samsung-z1-the-first-tizen-powered-smartphone-for-indian-consumers",
+        "https://github.com/TizenTeam/tizen2048",
+        "https://github.com/vikramdattu/PacMan"
+      ],
+      "specs": {
+        "software": "Tizen Mobile",
+        "input": "Touchscreen"
+      },
+      "copy": {
+        "en": {
+          "headline": "A phone game written like a website",
+          "article": "Samsung introduced the Z1 in India in January 2015. Its Tizen software gave a web developer a route onto the home screen: gather the game’s HTML, images and sounds into a widget and add a manifest that names the start page. In a puzzle like 2048, a swipe on the touchscreen could move an entire board. Other games listened for the phone’s Back key to hide or exit."
+        },
+        "ru": {
+          "headline": "Веб-игра на экране телефона",
+          "article": "В январе 2015 года Samsung представила Z1 в Индии. Разработчик мог упаковать страницы, графику и звук игры в один виджет Tizen. Манифест указывал, какую страницу открыть. В 2048 плитки двигались от взмаха пальца, а игры могли обрабатывать отдельную кнопку «Назад»."
+        },
+        "fr": {
+          "headline": "Un jeu web sur le téléphone",
+          "article": "Samsung a présenté le Z1 en Inde en janvier 2015. Un widget Tizen réunissait le code HTML, les images et les sons du jeu. Son manifeste indiquait la page à ouvrir, et les jeux pouvaient réagir aux gestes et à la touche Retour."
+        },
+        "de": {
+          "headline": "Ein Webspiel fürs Telefon",
+          "article": "Samsung stellte das Z1 im Januar 2015 in Indien vor. Ein Tizen-Widget bündelte HTML, Bilder und Klänge eines Spiels. Im Manifest stand die Startseite. Spiele konnten auf Wischgesten und die Zurück-Taste reagieren."
+        },
+        "es": {
+          "headline": "Un juego web en el teléfono",
+          "article": "Samsung presentó el Z1 en la India en enero de 2015. Un widget de Tizen reunía el HTML, las imágenes y el sonido del juego. El manifiesto indicaba la página inicial y el juego podía responder tanto a los gestos como a la tecla Atrás."
+        },
+        "pt-BR": {
+          "headline": "Um jogo web no telefone",
+          "article": "A Samsung apresentou o Z1 na Índia em janeiro de 2015. Um widget Tizen reunia o HTML, as imagens e os sons do jogo. O manifesto indicava a página inicial. Os jogos podiam responder a gestos e ao botão Voltar."
+        },
+        "ja": {
+          "headline": "ウェブの技術で遊ぶ携帯電話",
+          "article": "サムスンは2015年1月にインドでZ1を発表した。TizenのウィジェットにはゲームのHTMLや画像、音声をまとめ、最初に開くページを設定ファイルに記述する。ゲームはスワイプや端末の戻るキーにも反応できた。"
+        },
+        "zh-CN": {
+          "headline": "手机里的网页游戏",
+          "article": "三星于2015年1月在印度推出Z1。开发者可以把游戏的网页、图片和声音打包成一个Tizen小部件，通过清单指定首页。玩家在2048里滑动手指便能移动方块，游戏也可以响应手机的返回键。"
+        }
+      }
+    },
+    {
+      "id": "star",
+      "device": "Fujitsu F-01A",
+      "year": "2008",
+      "maker": "Fujitsu",
+      "country": "JP",
+      "image": "design-concepts/platform-stickers/star.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://info.archives.global.fujitsu/jp/news/2008/11/5-1.html",
+        "https://book.mynavi.jp/files/user/support/pc/star/"
+      ],
+      "specs": {
+        "software": "Star i-appli",
+        "region": "Japan"
+      },
+      "copy": {
+        "en": {
+          "headline": "A treasure hunt on a flip phone",
+          "article": "When Fujitsu introduced the F-01A in Japan in 2008, its folding screen could turn outward for touch input. A game for this generation of i-mode phones could still make good use of the keypad. In Treasure Getter, a programming example published by Mynavi, the soft keys start or end a round. The little adventurer jumps between ledges while music plays. Its Star edition and DoJa edition look alike, but call different Java classes."
+        },
+        "ru": {
+          "headline": "За сокровищами с раскладушкой",
+          "article": "В 2008 году Fujitsu представила в Японии F-01A с поворотным сенсорным экраном. Для игр пригодились и обычные кнопки. В Treasure Getter от Mynavi софт-клавиши начинают и завершают раунд, а герой прыгает по уступам под музыку. У изданий Star и DoJa похожая картинка, но разные классы Java."
+        },
+        "es": {
+          "headline": "Un tesoro en un teléfono plegable",
+          "article": "Fujitsu presentó el F-01A en Japón en 2008 con una pantalla giratoria y táctil. En Treasure Getter, un ejemplo de Mynavi, las teclas de función inician o terminan la partida. El personaje salta entre plataformas al son de la música. Las ediciones Star y DoJa usan clases Java distintas."
+        },
+        "pt-BR": {
+          "headline": "Caça ao tesouro no celular",
+          "article": "A Fujitsu apresentou o F-01A no Japão em 2008 com tela giratória sensível ao toque. Em Treasure Getter, exemplo publicado pela Mynavi, as teclas de função iniciam ou encerram a partida. O personagem pula entre plataformas ao som da música. As edições Star e DoJa usam classes Java diferentes."
+        },
+        "fr": {
+          "headline": "Chasse au trésor sur un téléphone à clapet",
+          "article": "Fujitsu a présenté le F-01A au Japon en 2008 avec un écran tactile pivotant. Dans Treasure Getter, un exemple publié par Mynavi, les touches de fonction lancent ou terminent la partie. Le personnage saute de plateforme en plateforme en musique. Les éditions Star et DoJa utilisent des classes Java différentes."
+        },
+        "de": {
+          "headline": "Schatzsuche auf dem Klapphandy",
+          "article": "Fujitsu stellte das F-01A 2008 in Japan mit einem drehbaren Touchscreen vor. Im Programmierbeispiel Treasure Getter von Mynavi starten und beenden die Softkeys das Spiel. Die Figur springt zu Musik von einem Vorsprung zum nächsten. Die Ausgaben für Star und DoJa verwenden unterschiedliche Java-Klassen."
+        },
+        "ja": {
+          "headline": "折りたたみ携帯で宝探し",
+          "article": "富士通が2008年に日本で発表したF-01Aは、画面を回転させてタッチ操作できた。マイナビのサンプルゲーム「トレジャーゲッター」ではソフトキーでゲームを開始・終了し、音楽に合わせて足場を飛び移る。Star版とDoJa版は見た目が似ていても、呼び出すJavaクラスは異なる。"
+        },
+        "zh-CN": {
+          "headline": "翻盖手机上的寻宝游戏",
+          "article": "富士通于2008年在日本发布了配备旋转触摸屏的F-01A。在Mynavi出版的编程示例《Treasure Getter》中，玩家用软键开始或结束游戏，操纵角色伴着音乐在平台之间跳跃。Star版和DoJa版的外观相似，但调用的Java类不同。"
+        }
+      }
+    },
+    {
+      "id": "ezplus",
+      "device": "Casio A3012CA",
+      "year": "2002",
+      "maker": "Casio",
+      "country": "JP",
+      "image": "design-concepts/platform-stickers/ezplus.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.kddi.com/english/corporate/news_release/archive/2001/0625/",
+        "https://www.kddi.com/english/corporate/news_release/archive/2002/0311/index2.html"
+      ],
+      "specs": {
+        "software": "EZplus (Java)",
+        "region": "Japan"
+      },
+      "copy": {
+        "en": {
+          "headline": "A game behind the number keys",
+          "article": "In 2001, KDDI introduced EZplus so people could download Java applications to their au phones. Casio’s A3012CA followed in 2002. Open the clamshell and the number keys doubled as a game controller. A download could arrive as a single KJX file containing both the program and its description. The games took very different forms on that little screen, from turning over discs in Reversi to dodging spikes in NS-SHAFT."
+        },
+        "ru": {
+          "headline": "Игры под цифровыми клавишами",
+          "article": "В 2001 году KDDI запустила EZplus для загрузки Java-приложений на телефоны au. Год спустя появилась раскладушка Casio A3012CA. Цифровые клавиши служили и для звонков, и для игр. Файл KJX вмещал программу с её описанием. На одном маленьком экране можно было переворачивать фишки в Reversi и уворачиваться от шипов в NS-SHAFT."
+        },
+        "es": {
+          "headline": "Jugar con las teclas de marcar",
+          "article": "En 2001 KDDI presentó EZplus para descargar aplicaciones Java en los teléfonos au. En 2002 llegó el Casio A3012CA. Sus teclas numéricas servían para llamar y jugar. Un archivo KJX reunía el programa y su descripción. En la misma pantalla cabían el tablero de Reversi y los pinchos de NS-SHAFT."
+        },
+        "pt-BR": {
+          "headline": "Jogos nas teclas de discagem",
+          "article": "Em 2001 a KDDI apresentou o EZplus para baixar aplicativos Java nos celulares au. O Casio A3012CA chegou em 2002. As teclas numéricas também serviam de controle. Um arquivo KJX reunia o programa e sua descrição. A mesma tela mostrava as peças de Reversi e os espinhos de NS-SHAFT."
+        },
+        "fr": {
+          "headline": "Jouer sur le clavier du téléphone",
+          "article": "En 2001, KDDI présente EZplus pour télécharger des applications Java sur ses téléphones au. Le Casio A3012CA arrive en 2002. Son pavé numérique sert aussi à jouer. Un fichier KJX réunit le programme et sa description. On retourne les pions de Reversi et on évite les pointes de NS-SHAFT sur le même petit écran."
+        },
+        "de": {
+          "headline": "Spielen auf dem Ziffernblock",
+          "article": "2001 führte KDDI EZplus ein. Damit ließen sich Java-Anwendungen auf au-Handys laden. 2002 folgte das Casio A3012CA. Seine Zifferntasten dienten beim Spielen als Steuerung. Eine KJX-Datei enthielt Programm und Beschreibung. Auf demselben kleinen Bildschirm konnte man in Reversi Steine wenden oder in NS-SHAFT Stacheln ausweichen."
+        },
+        "ja": {
+          "headline": "テンキーで遊ぶ",
+          "article": "KDDIは2001年にau端末向けにJavaアプリをダウンロードできるEZplusを発表した。翌年にはカシオのA3012CAが登場。電話をかけるテンキーがゲームの操作にも使えた。KJXファイルにはプログラムとその説明が収まり、小さな画面でリバーシの石を返したり、NS-SHAFTで針をかわしたりできた。"
+        },
+        "zh-CN": {
+          "headline": "拨号键也是游戏按键",
+          "article": "2001年，KDDI推出EZplus，让用户能在au手机上下载Java应用。卡西欧A3012CA于次年问世。翻开手机，拨号用的数字键也能操控游戏。一个KJX文件就装下了程序和说明。在同一块小屏幕上，玩家可以在黑白棋中翻子，也可以在NS-SHAFT里躲避尖刺。"
+        }
+      }
+    },
+    {
+      "id": "brew",
+      "device": "HTC Smart",
+      "year": "2010",
+      "maker": "HTC",
+      "country": "TW",
+      "image": "design-concepts/platform-stickers/brew.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.qualcomm.com/news/onq/2010/02/2009-was-year-smartphone-what-can-we-expect-moving-forward",
+        "https://www.qualcomm.com/news/releases/2010/01/market-launch-brew-mobile-platform-open-operating-system-be-accompanied"
+      ],
+      "specs": {
+        "software": "Brew Mobile Platform",
+        "formats": "MOD / MIF / BAR"
+      },
+      "copy": {
+        "en": {
+          "headline": "From the keypad to the touchscreen",
+          "article": "Before touchscreens became common, BREW let handset makers offer downloadable native games. Players steered with the directional pad, dialled digits to perform actions and watched the labels above the two soft keys change from screen to screen. The HTC Smart represents a later chapter. Released in 2010, it used Qualcomm’s Brew Mobile Platform on a touchscreen phone. Earlier titles in the same family often still play best with a keypad."
+        },
+        "ru": {
+          "headline": "От клавиатуры к сенсорному экрану",
+          "article": "На кнопочных телефонах BREW позволяла загружать игры с нативным кодом. Направление задавали крестовиной, для действий нажимали цифры, а назначение двух клавиш под экраном менялось вместе с меню. HTC Smart вышел в 2010 году и показал другой этап развития платформы. Он использовал Brew Mobile Platform на сенсорном телефоне. Для многих более ранних игр цифровая клавиатура по-прежнему удобнее."
+        },
+        "es": {
+          "headline": "Del teclado a la pantalla táctil",
+          "article": "En los primeros teléfonos BREW, las flechas servían para moverse, las teclas numéricas para actuar y dos teclas cambiaban de función según el menú. En 2010 el HTC Smart llevó Brew Mobile Platform a un teléfono táctil. Muchos juegos anteriores conservan el manejo con teclado para el que fueron diseñados."
+        },
+        "pt-BR": {
+          "headline": "Do teclado à tela sensível ao toque",
+          "article": "Nos primeiros celulares BREW, os jogadores usavam o direcional e as teclas numéricas. Duas teclas logo abaixo da tela mudavam de função a cada menu. Em 2010, o HTC Smart levou a Brew Mobile Platform a um aparelho com tela sensível ao toque. Muitos jogos anteriores ainda funcionam melhor com teclado."
+        },
+        "fr": {
+          "headline": "Du clavier à l’écran tactile",
+          "article": "Les premiers téléphones BREW permettaient de télécharger des jeux natifs. La croix et les touches numériques commandaient les actions, tandis que deux touches changeaient de rôle selon le menu. En 2010, le HTC Smart a proposé Brew Mobile Platform sur un téléphone tactile. Beaucoup de jeux plus anciens restent plus maniables au clavier."
+        },
+        "de": {
+          "headline": "Von den Tasten zum Touchscreen",
+          "article": "Auf frühen BREW-Handys steuerten Spieler mit dem Richtungskreuz und lösten Aktionen über Zifferntasten aus. Zwei Funktionstasten wechselten je nach Menü ihre Aufgabe. Das HTC Smart brachte Brew Mobile Platform 2010 auf ein Touchscreen-Handy. Viele frühere Spiele lassen sich weiterhin am besten mit der gewohnten Tastatur bedienen."
+        },
+        "ja": {
+          "headline": "数字キーからタッチスクリーンへ",
+          "article": "初期のBREW携帯電話では、ネイティブゲームをダウンロードできた。方向キーで移動し、数字キーでアクションを選ぶ。画面下の二つのソフトキーはメニューによって役割が変わった。2010年のHTC Smartはタッチスクリーン端末にBrew Mobile Platformを採用したが、初期のゲームの多くは今でも数字キーで遊びやすい。"
+        },
+        "zh-CN": {
+          "headline": "从数字键盘到触摸屏",
+          "article": "早期的 BREW 手机可以下载原生游戏。玩家用方向键移动，用数字键执行动作，屏幕下方的两个软键则会随菜单改变功能。2010 年推出的 HTC Smart 在触屏手机上使用了 Brew Mobile Platform。许多更早的作品仍然更适合用数字键盘操作。"
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,21 @@
+# Original GP2X F100 private host
+
+The optional ARM64 development target uses `-Pgp2xProbe=true`. It boots an ARM Linux guest in QEMU, imports the game archive into its initial ramdisk and gives each game a separate writable SD image. GP2X processes and their launcher scripts run inside the guest. The host exposes the virtual disk and two virtio serial ports. Video, buttons and PCM pass over those ports. The Linux guest supplies the original ARM syscall ABI and LinuxThreads semantics used by statically linked GP2X games. The runtime has no firmware picker requirement.
+
+The peripheral companion models the MMSP2 timer, the 320 × 240 RGB565 layer, a subset of blitter copy/fill operations, the directional and face buttons and OSS audio. Dynamically linked games that require additional GP2X system libraries, indexed-colour scanout, ARM940 code and F200 touch need further work. Wiz and Caanoo have a different SoC.
+
+## Staging the private build
+
+Use an ARM64 build of Alpine 3.22 QEMU System ARM (tested with 10.0.0-r1), its musl loader and runtime libraries in `$GP2X_WORK/machine/`, with their SONAME links. Supply Linux 6.1.193 sources in `$GP2X_WORK/linux-6.1.193/` and the armel static BusyBox in `$GP2X_WORK/guest-tools/bin/busybox` (tested with Debian 1.35.0-4+deb12u1+b1). Run `build-guest.sh` with the Android NDK, LLVM, GNU make, bison, flex, an ARMv5 soft-float static Linux C toolchain, e2fsprogs and qemu-img. Build the private combined APK with the other existing platform flags. Package no games with the app. The internal snapshot and SD changes share the game's QCOW2 image, which is included in the usual library backup.
+
+[Linux sources](https://www.kernel.org/) · [QEMU sources](https://www.qemu.org/download/) · [Alpine package](https://pkgs.alpinelinux.org/package/v3.22/community/aarch64/qemu-system-arm) · [BusyBox](https://busybox.net/) · [MMSP2 developer references](https://www.gp2x.dev/) · [Game fixture](https://www.retroguru.com/xump/)
+
+## GP2X Wiz
+
+The same private ARM64 host can add the Wiz as a separate platform. Its boot overlay contains the original ARM Linux loader and shared libraries for SDL, image loading, music and touchscreen input. The console uses fbdev with page panning, the Pollux timer and vertical blank, the guest OSS mixer and the Wiz GPIO layout. The touchscreen is a Linux input device with the event protocol version expected by the original tslib. Android touch zones and per-game profiles operate through the shared handheld screen.
+
+To stage the Wiz overlay, set `WIZ_SDK` to the unpacked `GPH_SDK` directory of the GPH 10.02 Linux SDK and `WIZ_FIRMWARE_LIB` to the extracted Wiz 1.2.6 root filesystem’s `lib` directory before running the guest build. Only the library dependencies selected by `wiz-libs.py` and the raw tslib input module are copied. The tested SDK archive has SHA-256 `c0945d5a0ebe1ac75fe0046c1bc80e15be7286cd8ac3accf3f89c6c816d45988`. The firmware archive has SHA-256 `28bd17f356b2f4ec7c4e0710e2320591c03192c3d18d961ad30fc916e0d69574`. The private APK exposes Wiz when its separate boot overlay has been staged. [SDK and firmware mirror](https://github.com/steward-fu/website/releases/tag/wiz) · [Game checks](../../docs/checks/2026-11-29-wiz.md)
+
+## Caanoo
+
+Set `CAANOO_ROOTFS` to the unpacked Caanoo firmware root when building the private guest. The overlay stages the EABI loader and the selected libraries from version 1.6.1. The firmware ZIP used in testing has SHA-256 `ce4a07ce9a4ad05c3bc9ca31a7f7d117a9cebf2cabc776410db343f85e9ed31a`. The Caanoo uses the shared framebuffer, touchscreen and sound devices, plus a Linux joystick with analog X/Y axes. The Android D-pad supplies full axis deflection for handhelds without sticks. Mapped stick directions and touch zones take precedence over native analog input. See the [device checks](../../docs/checks/2026-11-29-caanoo.md).

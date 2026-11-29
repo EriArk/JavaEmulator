@@ -111,6 +111,7 @@ public final class TouchLayoutEditor extends Dialog {
     public static void copyLayout(ProfileModel from, ProfileModel to) {
         ProfileModel copy = ProfilesManager.copy(from);
         to.touchLayout = copy.touchLayout; to.touchSize = copy.touchSize;
+        to.splitDpadLeft = copy.splitDpadLeft;
         to.touchKeypadOverlay = copy.touchKeypadOverlay; to.forcePhoneKeypad = copy.forcePhoneKeypad;
         to.touchTheme = copy.touchTheme; to.touchOpacity = copy.touchOpacity;
         to.touchPortraitReach = copy.touchPortraitReach; to.touchLandscapeReach = copy.touchLandscapeReach;
@@ -169,7 +170,17 @@ public final class TouchLayoutEditor extends Dialog {
         controls.removeAllViews();
         scale = null;
         if (handleMode) {
-            choice(getContext().getString(R.string.controls_preview), getContext().getResources().getStringArray(R.array.controls_preview_orientations), landscape ? 1 : 0, i -> {
+            if (draft.touchLayout != null && draft.touchLayout == TouchDeck.SPLIT) {
+            androidx.appcompat.widget.SwitchCompat mirror = new androidx.appcompat.widget.SwitchCompat(getContext());
+            mirror.setText(R.string.split_dpad_left);
+            mirror.setChecked(draft.splitDpadLeft);
+            mirror.setOnCheckedChangeListener((button, checked) -> {
+                draft.splitDpadLeft = checked;
+                preview.rebuild();
+            });
+            controls.addView(mirror, new LinearLayout.LayoutParams(-1, dp(48)));
+        }
+        choice(getContext().getString(R.string.controls_preview), getContext().getResources().getStringArray(R.array.controls_preview_orientations), landscape ? 1 : 0, i -> {
                 landscape = i == 1; preview.rebuild(); buildControls();
             });
             addMoveButtons();
@@ -193,7 +204,7 @@ public final class TouchLayoutEditor extends Dialog {
         choice(getContext().getString(R.string.controls_layout), PlatformControls.layoutNames(draft, getContext().getResources().getStringArray(R.array.game_native_touch_layouts)), PlatformControls.layoutChoice(draft), i -> {
             PlatformControls.selectLayout(draft,i); selected=0; preview.rebuild(); buildControls();
         });
-        if (draft.touchLayout == null || draft.touchLayout == TouchDeck.PHONE)
+        if (draft.touchLayout == null || draft.touchLayout == TouchDeck.PHONE || draft.touchLayout == TouchDeck.SPLIT)
             choice(getContext().getString(R.string.game_keypad_placement), getContext().getResources().getStringArray(R.array.game_keypad_placements), draft.touchKeypadOverlay ? 1 : 0,
                     i -> { draft.touchKeypadOverlay = i == 1; preview.rebuild(); buildControls(); });
         choice(getContext().getString(R.string.controls_preview), getContext().getResources().getStringArray(R.array.controls_preview_orientations), landscape ? 1 : 0, i -> {
@@ -203,7 +214,11 @@ public final class TouchLayoutEditor extends Dialog {
             draft.touchSize=i; preview.rebuild(); updateScale();
         });
         } else if (tab == 1) {
-        choice(getContext().getString(R.string.controls_block), preview.deck.groupCount()==1 ? getContext().getResources().getStringArray(R.array.controls_phone_blocks) : getContext().getResources().getStringArray(R.array.controls_gamepad_blocks), selected, i -> {
+        String[] blocks = getContext().getResources().getStringArray(preview.deck.groupCount() == 1
+                ? R.array.controls_phone_blocks : R.array.controls_gamepad_blocks);
+        if (preview.deck.groupCount() == 2 && draft.touchLayout != null && draft.touchLayout == TouchDeck.SPLIT)
+            blocks = draft.splitDpadLeft ? new String[]{"↑ ↓ ← →", "123"} : new String[]{"123", "↑ ↓ ← →"};
+        choice(getContext().getString(R.string.controls_block), blocks, selected, i -> {
             selected=i; preview.invalidate(); updateScale();
         });
         scaleLabel=label(getContext().getString(R.string.controls_block_size),14); controls.addView(scaleLabel);

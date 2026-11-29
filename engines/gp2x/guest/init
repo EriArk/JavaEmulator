@@ -1,0 +1,63 @@
+#!/bin/busybox sh
+set -eu
+export PATH=/bin
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+# Guest hardware mappings live in tmpfs. Never expose physical guest RAM.
+rm -f /dev/mem
+if [ -f /wiz ] || [ -f /caanoo ]; then
+    export SDL_VIDEODRIVER=fbcon SDL_MOUSEDRV=TSLIB TSLIB_TSDEVICE=/dev/wiz-pen
+    export TSLIB_CONFFILE=/etc/ts.conf TSLIB_PLUGINDIR=/lib/ts
+    mkdir -p /etc
+    echo "module_raw input" > /etc/ts.conf
+    printf 'mode "320x240"\n geometry 320 240 320 480 16\n timings 100000 8 8 8 8 8 8\nendmode\n' > /etc/fb.modes
+else
+    rm -f /dev/fb0
+    touch /dev/fb0
+fi
+mkdir -p /save /rom /game /usr/gp2x /mnt/sd /dev/sound
+ln -s /bin/true /usr/gp2x/gp2xmenu
+ln -s /dev/dsp /dev/sound/dsp
+ln -s /dev/mixer /dev/sound/mixer
+mount -t ext4 -o sync /dev/vda /save
+mkdir -p /save/upper /save/work
+cd /rom
+if [ -f /source.zip ]; then
+    unzip -oq /source.zip
+else
+    cp /source.gpe ./game.gpe
+fi
+# GP2X archive tools sometimes lose executable mode bits. Set modes in the
+# read-only base before overlayfs so cold starts do not copy game assets to the SD.
+chmod -R u+X /rom
+find /rom -type f -exec chmod u+x {} +
+mount -t overlay overlay -o lowerdir=/rom,upperdir=/save/upper,workdir=/save/work /game
+mount --bind /game /mnt/sd
+cd /game
+IFS= read -r launch < /entry
+cd "$(dirname "$launch")"
+launch="./$(basename "$launch")"
+for port in /sys/class/virtio-ports/*; do
+    case "$(cat "$port/name")" in
+        display) screen="/dev/${port##*/}";;
+        audio) audio="/dev/${port##*/}";;
+    esac
+done
+/display "$screen" "$audio" &
+companion=$!
+while [ ! -e /dev/mem ]; do kill -0 "$companion" || exit 1; sleep 0.05; done
+if [ -f /wiz ] || [ -f /caanoo ]; then
+    for event in /sys/class/input/event*; do
+        if [ "$(cat "$event/device/name")" = "AbyssME Wiz touchscreen" ]; then
+            ln -s "/dev/input/${event##*/}" /dev/wiz-pen
+            break
+        fi
+    done
+fi
+export HOME=/save SDL_AUDIODRIVER=dsp
+"$launch" || echo "GP2X game exited with status $?"
+sync
+/bin/busybox reboot -f
+sleep 10

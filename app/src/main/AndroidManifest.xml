@@ -42,6 +42,7 @@
         tools:targetApi="r"
         tools:ignore="RtlEnabled">
         <activity android:name=".ui.GameAreaActivity" android:theme="@style/AppTheme.NoActionBar" android:exported="false" />
+        <activity android:name=".applist.PlatformHistoryActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
         <activity android:name=".storage.StorageActivity" android:launchMode="singleTask" android:exported="false" android:process=":storage" android:taskAffinity="${applicationId}.storage" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
         <activity
             android:name=".MainActivity"
@@ -132,6 +133,18 @@
                 <data android:pathPattern=".*..*..*..*.KJX" />
             </intent-filter>
         </activity>
+        <activity-alias android:name=".DojaDescriptor" android:targetActivity=".MainActivity"
+            android:enabled="${enableDojaDescriptor}" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/x-jam" />
+            </intent-filter>
+        </activity-alias>
+
         <activity
             android:name=".config.ConfigActivity"
             android:exported="true"

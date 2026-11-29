@@ -1,5 +1,6 @@
 package io.github.eriark.abyssme.symbian;
 
+import javax.microedition.lcdui.overlay.FpsCounter;
 import android.app.Activity;
 import android.content.pm.ActivityInfo;
 import android.graphics.*;
@@ -30,6 +31,7 @@ final class SymbianSessionUi {
         void restart();
         Bitmap capture() throws IOException;
     }
+    private FpsCounter fpsHud;
     private final Activity activity;
     private final Host host;
     private final String title;
@@ -54,8 +56,10 @@ final class SymbianSessionUi {
     private int selectDevice;
     private int[] lcdGeometry;
     private long nextLcdGeometry;
+    private long presentations;
     void frameAvailable() {
         if (closed) return;
+        presentations++;
         long now = SystemClock.uptimeMillis();
         if (now < nextLcdGeometry) return;
         nextLcdGeometry = now + 200;
@@ -99,6 +103,7 @@ final class SymbianSessionUi {
         };
         root.setBackgroundColor(Color.BLACK); root.addView(surface);
         deckView = new DeckView(keys.source()); root.addView(deckView, new FrameLayout.LayoutParams(-1,-1));
+        fpsHud = new FpsCounter(root, () -> presentations);
         ImageButton settings = icon(activity.getString(R.string.game_menu_title), R.drawable.ic_baseline_tune_24, this::showMenu);
         settings.setId(R.id.game_menu_button);
         root.addView(settings, new FrameLayout.LayoutParams(dp(48),dp(48), Gravity.TOP | Gravity.END));
@@ -109,7 +114,21 @@ final class SymbianSessionUi {
         preview.attachTo(root);
         fastForward = new FastForwardControl(root, profile, () -> true, host::speed, host::frameRate, false);
         input.shortcut(fastForward::binding, fastForward::button);
+        input.touchZones(new ControllerZones(() -> profile.controllerTouchZones, new ControllerZones.Surface() {
+            public int width() { RectF b = touchBounds(); return b == null ? 1 : Math.max(1,Math.round(b.width())); }
+            public int height() { RectF b = touchBounds(); return b == null ? 1 : Math.max(1,Math.round(b.height())); }
+            public int contacts() { return touchBounds() == null ? 0 : SymbianTouch.MAX_POINTERS; }
+            public void pointer(int slot,int action,int x,int y) {
+                int id = 32 + slot;
+                if (action == ControllerZones.UP) { deckView.touch.up(id); return; }
+                RectF b = touchBounds();
+                if (b == null) return;
+                if (action == ControllerZones.DOWN) deckView.touch.down(id,b.left+x,b.top+y,1,b);
+                else deckView.touch.move(id,b.left+x,b.top+y,1);
+            }
+        }));
         gameChrome = BuildConfig.HANDHELD_MODE ? null : new GameChrome(root, profile);
+        if (gameChrome != null) gameChrome.bindKeypad(deckView.deck, this::layout);
         fastForward.changed(() -> { if (gameChrome != null) gameChrome.render(); });
         devices = new DeviceControls(activity, () -> { fastForward.cancel(); clear(); }, this::layout, () -> {
             if (visible) showMenu();
@@ -164,9 +183,10 @@ final class SymbianSessionUi {
         if (value) updateShortcuts(); pause();
     }
     private void updateShortcuts() {
+        fpsHud.active(profile.showFps && !closed && visible && focused && menu == null && mapper == null && !devices.resumeRequired());
         camera.setVisibility(Screenshots.isButtonVisible(activity) ? View.VISIBLE : View.GONE);
         if (gameChrome != null) gameChrome.update(!closed && visible && focused && menu == null && mapper == null,
-                false, Screenshots.isButtonVisible(activity));
+                false, profile.compactGameBar || Screenshots.isButtonVisible(activity));
     }
     void focused(boolean value) { if (!value) fastForward.cancel(); focused = value; pause(); }
     private void pause() {
@@ -181,7 +201,7 @@ final class SymbianSessionUi {
         if (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_MENU) {
             if (event.getAction() == KeyEvent.ACTION_UP) showMenu(); return true;
         }
-        if (code == KeyEvent.KEYCODE_BUTTON_SELECT) {
+        if (code == KeyEvent.KEYCODE_BUTTON_SELECT && !input.hasTouchButton(code)) {
             if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
                 selectDown = true; selectDevice = event.getDeviceId(); handler.postDelayed(holdSelect, 450);
             } else if (event.getAction() == KeyEvent.ACTION_UP) {
@@ -194,7 +214,7 @@ final class SymbianSessionUi {
             }
             return true;
         }
-        if (mappings.get(code, 0) == 0 && fastForward.binding() != code) return false;
+        if (!input.hasTouchButton(code) && mappings.get(code, 0) == 0 && fastForward.binding() != code) return false;
         input.key(event.getDeviceId(), code, event.getAction() == KeyEvent.ACTION_DOWN, event.getRepeatCount() > 0); return true;
     }
     boolean motion(MotionEvent event) {
@@ -262,6 +282,17 @@ final class SymbianSessionUi {
     }
     private GameSettingsPages pages() {
         return new GameSettingsPages(menu, profile, true, false, new GameSettingsPages.Host() {
+            public boolean touchZonesAvailable() { return touchBounds() != null; }
+            public Bitmap touchZoneFrame() {
+                RectF b = touchBounds();
+                Bitmap surfaceFrame = surface.getBitmap();
+                if (b == null || surfaceFrame == null) return null;
+                android.graphics.Rect rect = new android.graphics.Rect();
+                b.roundOut(rect);
+                if (!rect.intersect(0,0,surfaceFrame.getWidth(),surfaceFrame.getHeight())) return null;
+                return Bitmap.createBitmap(surfaceFrame,rect.left,rect.top,rect.width(),rect.height());
+            }
+            public boolean supportsCompactBar() { return true; }
             public void preview(ProfileModel draft) { trySettings(draft); }
             public void mapping(ProfileModel draft, Runnable back) { showMapping(draft); }
             public void advanced() { }
@@ -361,6 +392,7 @@ final class SymbianSessionUi {
         if (!closed) Toast.makeText(activity, success ? R.string.screenshot_gallery_saved : R.string.screenshot_failed, Toast.LENGTH_SHORT).show();
     }
     void close() {
+        fpsHud.active(false);
         fastForward.cancel();
         if (closed) return; closed = true; clear(); preview.stop();
         devices.close();
@@ -390,6 +422,10 @@ final class SymbianSessionUi {
         }
         void layoutDeck(int w,int h) { cancel(); if (!BuildConfig.HANDHELD_MODE) deck.layout(w,h); }
         void cancel() { touch.cancel(); deck.cancel(); }
+        void cancelScreen() {
+            for (int id = 0; id < 32; id++) touch.up(id);
+            deck.cancel();
+        }
         private void point(MotionEvent event, int index) {
             point[0] = event.getX(index) - surface.getLeft();
             point[1] = event.getY(index) - surface.getTop();
@@ -422,7 +458,7 @@ final class SymbianSessionUi {
             int index = event.getActionIndex(), id = event.getPointerId(index);
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
-                    cancel(); down(event,index); break;
+                    cancelScreen(); down(event,index); break;
                 case MotionEvent.ACTION_POINTER_DOWN: down(event,index); break;
                 case MotionEvent.ACTION_MOVE:
                     for (int i=0;i<event.getPointerCount();i++) {
@@ -432,8 +468,8 @@ final class SymbianSessionUi {
                     }
                     break;
                 case MotionEvent.ACTION_POINTER_UP: touch.up(id); deck.up(id); break;
-                case MotionEvent.ACTION_UP: touch.up(id); deck.up(id); cancel(); break;
-                case MotionEvent.ACTION_CANCEL: cancel(); break;
+                case MotionEvent.ACTION_UP: touch.up(id); deck.up(id); cancelScreen(); break;
+                case MotionEvent.ACTION_CANCEL: cancelScreen(); break;
             }
             return true;
         }

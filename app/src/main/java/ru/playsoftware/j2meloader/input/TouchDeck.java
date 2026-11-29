@@ -16,6 +16,17 @@ import ru.playsoftware.j2meloader.R;
 
 /** Touch-only MIDP controls. Physical controller mappings remain independent. */
 public final class TouchDeck {
+    public interface Dial {
+        float angle();
+        void turn(float degrees);
+    }
+    private Dial dial;
+    private Key dialKey;
+    private int dialPointer = -1;
+    private final RotaryGesture gesture = new RotaryGesture();
+    public void setDial(Dial dial) { this.dial = dial; }
+    private boolean hasDial() { return settings.platformControls == PlatformControls.forEngine("playdate"); }
+
     public interface Sink {
         void press(int key);
         void release(int key);
@@ -23,7 +34,7 @@ public final class TouchDeck {
         void feedback();
         void invalidate();
     }
-    public static final int PHONE = 0, GAMEPAD = 1, LEGACY = 2;
+    public static final int PHONE = 0, GAMEPAD = 1, LEGACY = 2, SPLIT = 3;
     public static final int THEME_APP = 0, THEME_DARK = 1, THEME_LIGHT = 2;
     private static final Typeface KEY_FONT = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     private static final String[] LETTERS = {"+", "", "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"};
@@ -40,7 +51,7 @@ public final class TouchDeck {
             this.bounds = bounds; this.label = label; this.id = id;
             this.defaults = defaults; this.codes = codes;
         }
-        public boolean isLayoutSwitch() { return defaults[0] == NUMBERS; }
+        public boolean isLayoutSwitch() { return defaults.length > 0 && defaults[0] == NUMBERS; }
         public boolean isMappable() { return id.startsWith("platform:") || TouchMappings.index(id) >= 0; }
         public String displayLabel() {
             if (id.startsWith("platform:") || java.util.Arrays.equals(defaults, codes)) return label;
@@ -62,9 +73,20 @@ public final class TouchDeck {
     private final RectF[] originalGroups = {new RectF(), new RectF()};
     private float width, height;
     private boolean numbers;
+    private boolean compactSupported, compactNumbers;
+
+    void attachCompactBar() { compactSupported = true; }
+    public boolean compactMode() { return compactSupported && settings.compactGameBar; }
+    public boolean compactKeypadOpen() { return compactMode() && compactNumbers; }
+    void setCompactKeypad(boolean open) {
+        compactNumbers = open;
+        layout(width, height);
+    }
+    private boolean digitsOpen() { return compactMode() ? compactNumbers : numbers; }
     private boolean enabled = true;
 
     public synchronized void setEnabled(boolean enabled) {
+        enabled |= compactKeypadOpen() && settings.getTouchVisibility() != DeviceControls.OFF;
         if (this.enabled == enabled) return;
         cancel(); this.enabled = enabled;
         layout(width, height);
@@ -125,33 +147,63 @@ public final class TouchDeck {
     }
     private boolean platformPhone() { return platformLayout() && settings.platformControls.phoneKeypad(); }
     private int platformRows(boolean landscape) {
+        if (hasDial()) return 4;
         if (platformPhone()) return landscape ? 5 : 7;
         return Math.max(3, settings.platformControls.rows.length);
     }
-    private boolean overlay() { return style() == PHONE && settings.touchKeypadOverlay; }
+    private boolean overlay() { return (style() == PHONE || style() == SPLIT || compactMode()) && settings.touchKeypadOverlay; }
     private int opacity() { return TouchAppearance.opacity(themeContext, settings.touchOpacity); }
     private RectF separateGameArea(float w, float h) {
         if (!enabled) return new RectF(0, 0, w, h);
         float unit = unit(w, h);
+        if (style() == SPLIT && !sideBlocks(w, h)) {
+            float reach = Math.max(0, Math.min(1, settings.touchPortraitReach));
+            return new RectF(0, 0, w, Math.max(0, h - 4 * unit - dp(32) * reach));
+        }
         if (w > h) return new RectF(3 * unit + dp(12), dp(8), w - 3 * unit - dp(12), h - dp(8));
-        float rows = platformLayout() ? platformRows(w > h) : style() == PHONE ? 6 : 5;
+        float rows = platformLayout() ? platformRows(w > h) : style() == PHONE ? 6 : compactMode() && !compactNumbers ? 4 : 5;
         return new RectF(dp(8), dp(8), w - dp(8), Math.max(dp(96),
                 h - rows * unit - dp(12) - dp(32) * Math.max(0,Math.min(1,settings.touchPortraitReach))));
     }
-    private int style() { return settings.touchLayout == null ? PHONE : settings.touchLayout; }
+    private int style() {
+        int selected = settings.touchLayout == null ? PHONE : settings.touchLayout;
+        if (compactMode() && !(selected == SPLIT && compactNumbers)) return GAMEPAD;
+        return selected;
+    }
+    private boolean sideBlocks(float w, float h) {
+        return style() == SPLIT ? w > h * 1.4f : w > h;
+    }
     private float unit(float w, float h) {
         float requested = dp(48 + Math.max(0, Math.min(2, settings.touchSize)) * 6);
+        if (style() == SPLIT) {
+            if (sideBlocks(w, h)) return Math.max(1, Math.min(requested, Math.min((h - dp(52)) / 4, (w - dp(24)) / 10)));
+            float cellHeight = w / 6 * (1 + .12f * Math.max(0, Math.min(2, settings.touchSize)));
+            return Math.max(1, Math.min(cellHeight, h * .107f));
+        }
         return Math.min(requested, Math.min((w - dp(24)) / (w > h ? 7 : 6),
                 (h - dp(56)) / (platformLayout() ? platformRows(w > h) + (w > h ? 0 : 2) : w > h ? 5 : 8)));
     }
     private float dp(float value) { return value * density; }
     public synchronized void layout(float w, float h) {
         cancel();
-        width = w; height = h; keys.clear(); viewport.set(separateGameArea(w, h));
+        if (!compactMode()) compactNumbers = false;
+        width = w; height = h; keys.clear(); dialKey = null; viewport.set(separateGameArea(w, h));
         if (!enabled) { sink.invalidate(); return; }
         float u = unit(w, h);
         boolean landscape = w > h;
-        if (platformLayout() && !platformPhone()) {
+        if (style() == SPLIT) {
+            boolean sides = sideBlocks(w, h);
+            float col = sides ? u : w / 6;
+            float left = sides ? dp(4) : 0;
+            float right = sides ? w - 3 * col - dp(4) : 3 * col;
+            float reach = Math.max(0, Math.min(1, settings.touchLandscapeReach));
+            float y = sides ? dp(48) + Math.max(0, h - dp(52) - 4 * u) * (1 - reach) : viewport.bottom;
+            float pad = settings.splitDpadLeft ? left : right;
+            digits(settings.splitDpadLeft ? right : left, y, col, u);
+            key(pad, y, col, u, "L", -6);
+            key(pad + 2 * col, y, col, u, "R", -7);
+            dpad(pad, y + u, col, u);
+        } else if (platformLayout() && !platformPhone()) {
             layoutPlatform(w, h, u, landscape);
         } else if (!landscape && style() == PHONE) {
             float x = dp(8), y = viewport.bottom + dp(8), col = (w - dp(16)) / 3;
@@ -174,7 +226,7 @@ public final class TouchDeck {
             key(left + 1.5f * u, y, 1.5f * u, u, "R", -7);
             dpad(left, y + u, u);
             if (platformPhone()) phoneSpecials(left, y + 4 * u, 3 * u, u);
-            if (style() == PHONE || numbers) {
+            if (style() == PHONE || digitsOpen()) {
                 digits(right, y + u, u, u);
             } else {
                 key(right + u, y + u, u, u, "1", 49);
@@ -182,7 +234,7 @@ public final class TouchDeck {
                 key(right + 2 * u, y + 2 * u, u, u, "5", 53);
                 key(right + u, y + 3 * u, u, u, "0", 48);
             }
-            if (style() == GAMEPAD) key(right, y, 3 * u, u, numbers ? "Actions" : "123", NUMBERS);
+            if (style() == GAMEPAD && !compactMode()) key(right, y, 3 * u, u, numbers ? "Actions" : "123", NUMBERS);
         }
         applyPlacements();
         addExtraButtons();
@@ -203,14 +255,25 @@ public final class TouchDeck {
         float y = landscape ? dp(48) + Math.max(0, h - dp(52) - platformRows(landscape) * u) * (1 - reach)
                 : viewport.bottom + dp(8);
         float padY = y + (platformRows(landscape) - 3) * u / 2;
-        if (controls.supportsDirection(-3)) dpad(dp(4), padY, u);
-        else {
+        if (!controls.supportsDirection(-1) && controls.supportsDirection(-3)) {
+            key(dp(4), padY + u, 1.5f * u, u, "←", -3);
+            key(dp(4) + 1.5f * u, padY + u, 1.5f * u, u, "→", -4);
+        } else if (controls.supportsDirection(-3)) dpad(dp(4), padY, u);
+        else if (controls.supportsDirection(-1)) {
             key(dp(4) + u, padY, u, u, "↑", -1);
             key(dp(4) + u, padY + u, u, u, "↓", -2);
         }
-        float right = w - 3 * u - dp(4);
-        float actionY = y + (platformRows(landscape) - controls.rows.length) * u / 2;
+        float right = !controls.supportsDirection(-1) && !controls.supportsDirection(-3)
+                ? (w - 3 * u) / 2 : w - 3 * u - dp(4);
+        float actionY = hasDial() ? y : y + (platformRows(landscape) - controls.rows.length) * u / 2;
         for (PlatformControls.Button[] row : controls.rows) {
+            if (hasDial() && row[0].code == '*') {
+                float x = right + u / 2;
+                dialKey = new Key(new RectF(x, actionY, x+2*u, actionY+2*u), "Crank", "dial", new int[0], new int[0]);
+                keys.add(dialKey);
+                actionY += 2*u;
+                continue;
+            }
             float col = 3 * u / row.length;
             for (int i = 0; i < row.length; i++) {
                 PlatformControls.Button button = row[i];
@@ -254,9 +317,12 @@ public final class TouchDeck {
         layout(width,height);
     }
 
-    public int groupCount() { return width <= height && style() == PHONE && (!platformLayout() || platformPhone()) ? 1 : 2; }
+    public int groupCount() {
+        if (style() == SPLIT) return sideBlocks(width, height) ? 2 : 1;
+        return width <= height && style() == PHONE && (!platformLayout() || platformPhone()) ? 1 : 2;
+    }
     public RectF groupBounds(int group) { return new RectF(groups[group]); }
-    public String placementId(int group) { return (width > height ? "landscape" : "portrait") + ":" + (platformLayout() ? "platform" : style()) + ":" + group
+    public String placementId(int group) { return (sideBlocks(width, height) ? "landscape" : "portrait") + ":" + (platformLayout() ? "platform" : style()) + ":" + group
             + (overlay() ? ":overlay" : ""); }
     public TouchPlacement placement(int group) {
         if (settings.touchPlacements == null) settings.touchPlacements = new HashMap<>();
@@ -288,10 +354,12 @@ public final class TouchDeck {
         for (Key key : keys) originalGroups[group(key)].union(key.bounds);
         for (int i = 0; i < groupCount(); i++) {
             RectF base = originalGroups[i], lane = lanes[i];
-            if (width > height) lane.set(i == 0 ? dp(4) : viewport.right + dp(4), dp(48),
+            if (sideBlocks(width, height)) lane.set(i == 0 ? dp(4) : viewport.right + dp(4), dp(48),
                     i == 0 ? viewport.left - dp(4) : width - dp(4), height - dp(4));
             else lane.set(i == 0 ? dp(4) : width / 2 + dp(4), viewport.bottom + dp(8),
                     groupCount() == 1 || i == 1 ? width - dp(4) : width / 2 - dp(4), height - dp(4));
+            if (style() == SPLIT && !sideBlocks(width, height))
+                lane.set(0, viewport.bottom, width, height);
             if (overlay()) lane.set(i == 0 ? dp(4) : width / 2 + dp(4), dp(48),
                     groupCount() == 1 || i == 1 ? width - dp(4) : width / 2 - dp(4), height - dp(4));
             TouchPlacement placement = settings.touchPlacements == null ? null : settings.touchPlacements.get(placementId(i));
@@ -310,9 +378,12 @@ public final class TouchDeck {
         }
     }
     private void dpad(float x, float y, float u) {
+        dpad(x, y, u, u);
+    }
+    private void dpad(float x, float y, float col, float row) {
         String[] labels = {"\u2196", "\u2191", "\u2197", "\u2190", "OK", "\u2192", "\u2199", "\u2193", "\u2198"};
         int[][] codes = {{-1,-3},{-1},{-1,-4},{-3},{-5},{-4},{-2,-3},{-2},{-2,-4}};
-        for (int i = 0; i < 9; i++) if (!platformLayout() || platformPhone() || i != 4) key(x + i % 3 * u, y + i / 3 * u, u, u, labels[i], codes[i]);
+        for (int i = 0; i < 9; i++) if (!platformLayout() || platformPhone() || i != 4) key(x + i % 3 * col, y + i / 3 * row, col, row, i == 4 && style() == SPLIT ? "F" : labels[i], codes[i]);
     }
     private void digits(float x, float y, float w, float h) {
         String[] labels = {"1","2","3","4","5","6","7","8","9","*","0","#"};
@@ -325,7 +396,7 @@ public final class TouchDeck {
             else if (codes[0] < 0) {
                 String[] names = {"up", "down", "left", "right", "fire", "soft_left", "soft_right"};
                 id = names[-codes[0] - 1];
-            } else if (!numbers && codes[0] != NUMBERS) {
+            } else if (!digitsOpen() && codes[0] != NUMBERS) {
                 id = codes[0] == 49 ? "action_top" : codes[0] == 42 ? "action_left"
                         : codes[0] == 53 ? "action_right" : "action_bottom";
             }
@@ -343,14 +414,26 @@ public final class TouchDeck {
     }
     public synchronized boolean containsKey(float x, float y) { return at(x,y) != null; }
     private Key at(float x, float y) {
-        for (int i=keys.size()-1;i>=0;i--) if (keys.get(i).bounds.contains(x,y)) return keys.get(i);
+        for (int i=keys.size()-1;i>=0;i--) {
+            Key key = keys.get(i);
+            if (!key.bounds.contains(x,y)) continue;
+            if (key == dialKey && Math.hypot(x-key.bounds.centerX(), y-key.bounds.centerY()) >
+                    Math.min(key.bounds.width(),key.bounds.height()) / 2) continue;
+            return key;
+        }
         return null;
     }
     public synchronized boolean down(int pointer, float x, float y) {
         Key key = at(x,y);
         if (key == null) return false;
         boolean fresh = !pointers.containsValue(key);
-        if (key.isLayoutSwitch()) {
+        if (key == dialKey) {
+            if (dialPointer < 0) {
+                dialPointer = pointer;
+                pointers.put(pointer, key);
+                sampleDial(x, y);
+            }
+        } else if (key.isLayoutSwitch()) {
             numbers = !numbers; layout(width,height);
             pointers.put(pointer, null);
         } else {
@@ -360,9 +443,10 @@ public final class TouchDeck {
         sink.invalidate(); return true;
     }
     public synchronized boolean move(int pointer, float x, float y) {
+        if (pointer == dialPointer) { sampleDial(x,y); return true; }
         if (!pointers.containsKey(pointer)) return false;
         Key old = pointers.get(pointer), next = at(x,y);
-        if (next != null && next.isLayoutSwitch()) next = null;
+        if (next != null && (next == dialKey || next.isLayoutSwitch())) next = null;
         if (old != next) {
             boolean fresh = next != null && !pointers.containsValue(next);
             pointers.put(pointer,next); syncHeld(); sink.invalidate();
@@ -372,7 +456,32 @@ public final class TouchDeck {
     }
     public synchronized boolean up(int pointer) {
         if (!pointers.containsKey(pointer)) return false;
+        if (pointer == dialPointer) { dialPointer = -1; gesture.reset(); }
         pointers.remove(pointer); syncHeld(); sink.invalidate(); return true;
+    }
+    public boolean isDialPointer(int id) { return dialPointer >= 0 && dialPointer == id; }
+    private void sampleDial(float x, float y) {
+        RectF r = dialKey.bounds;
+        float radius = Math.min(r.width(),r.height()) / 2;
+        float degrees = gesture.sample((x-r.centerX())/radius,(y-r.centerY())/radius);
+        if (degrees != 0 && dial != null) { dial.turn(degrees); sink.invalidate(); }
+    }
+
+    private void drawDial(Canvas canvas, RectF bounds) {
+        float x = bounds.centerX(), y = bounds.centerY();
+        float radius = Math.min(bounds.width(),bounds.height()) / 2 - dp(3);
+        if (radius <= 0) return;
+        paint.setColor(line); canvas.drawCircle(x,y,radius,paint);
+        paint.setColor(button); canvas.drawCircle(x,y,radius*.96f,paint);
+        canvas.save();
+        canvas.rotate(dial == null ? 0 : dial.angle(),x,y);
+        paint.setColor(accent); paint.setStrokeWidth(radius*.10f);
+        canvas.drawLine(x,y,x,y-radius*.67f,paint);
+        canvas.drawCircle(x,y,radius*.13f,paint);
+        canvas.drawCircle(x,y-radius*.67f,radius*.23f,paint);
+        paint.setColor(dialPointer >= 0 ? onAccent : button);
+        canvas.drawCircle(x,y-radius*.67f,radius*.10f,paint);
+        canvas.restore();
     }
     private void syncHeld() {
         SparseIntArray desired = new SparseIntArray();
@@ -395,6 +504,7 @@ public final class TouchDeck {
     public synchronized void cancel() {
         handler.removeCallbacks(repeat);
         for (int i=0;i<held.size();i++) sink.release(held.keyAt(i));
+        dialPointer = -1; gesture.reset();
         held.clear(); pointers.clear(); sink.invalidate();
     }
     public synchronized void draw(Canvas canvas) {
@@ -402,25 +512,31 @@ public final class TouchDeck {
         updateTheme();
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(surface);
-        if (!overlay() && width > height) {
+        if (!overlay() && sideBlocks(width, height)) {
             canvas.drawRect(0,0,viewport.left,height,paint);
             canvas.drawRect(viewport.right,0,width,height,paint);
         } else if (!overlay()) canvas.drawRect(0,viewport.bottom,width,height,paint);
         // Composite the complete keys once, including action faces, borders and labels.
         int alpha = opacity() * 255 / 100;
         int layer = alpha == 255 ? canvas.save() : canvas.saveLayerAlpha(0, 0, width, height, alpha);
+        if (style() == SPLIT) {
+            drawSplitGrid(canvas);
+            canvas.restoreToCount(layer);
+            return;
+        }
         boolean cross = platformLayout() && !platformPhone() || style() == GAMEPAD || width > height;
         if (cross && (!platformLayout() || settings.platformControls.supportsDirection(-3))) drawDpadBase(canvas);
         paint.setTextAlign(Paint.Align.CENTER);
         paint.setTypeface(KEY_FONT);
         for (Key key : keys) {
+            if (key == dialKey) { drawDial(canvas, key.bounds); continue; }
             int extraLayer = key.isExtra() ? canvas.saveLayerAlpha(key.bounds, key.alpha*255/100) : -1;
             RectF rect = new RectF(key.bounds); rect.inset(dp(3),dp(3));
             float labelScale = Math.min(1, key.bounds.height() / dp(48));
             boolean pressed = pointers.containsValue(key);
             boolean dpad = cross && isDpad(key) && (!platformLayout() || settings.platformControls.supportsDirection(-3));
             if (dpad && key.defaults.length == 1) pressed = held.get(key.codes[0]) > 0;
-            boolean action = platformLayout() && !platformPhone() && !dpad && key.label.length() <= 2 || key.isExtra() || style() == GAMEPAD && !numbers && key.defaults[0] > 0 && !key.isLayoutSwitch();
+            boolean action = platformLayout() && !platformPhone() && !dpad && key.label.length() <= 2 || key.isExtra() || style() == GAMEPAD && !digitsOpen() && key.defaults[0] > 0 && !key.isLayoutSwitch();
             int opacity = 100;
             paint.setColor(pressed ? accent : button);
             paint.setAlpha(opacity * 255 / 100);
@@ -449,7 +565,7 @@ public final class TouchDeck {
             String label = key.displayLabel();
             paint.setTextSize(dp(dpad && key.defaults.length > 1 ? 13 : label.length() > 2 ? 14 : 20) * labelScale);
             if (dpad && key.defaults.length > 1 && !pressed) paint.setColor(muted);
-            boolean digit = (!platformLayout() || platformPhone() && java.util.Arrays.equals(key.defaults,key.codes)) && !key.isExtra() && (style() == PHONE || numbers) && key.defaults.length == 1 && key.defaults[0] >= 48 && key.defaults[0] <= 57;
+            boolean digit = (!platformLayout() || platformPhone() && java.util.Arrays.equals(key.defaults,key.codes)) && !key.isExtra() && (style() == PHONE || digitsOpen()) && key.defaults.length == 1 && key.defaults[0] >= 48 && key.defaults[0] <= 57;
             if (digit) paint.setTextSize(dp(23) * labelScale);
             float labelWidth = paint.measureText(label);
             if (labelWidth > rect.width() - dp(3) && labelWidth > 0)
@@ -467,6 +583,28 @@ public final class TouchDeck {
             if (extraLayer >= 0) canvas.restoreToCount(extraLayer);
         }
         canvas.restoreToCount(layer);
+    }
+
+    private void drawSplitGrid(Canvas canvas) {
+        paint.setTypeface(KEY_FONT);
+        paint.setTextAlign(Paint.Align.CENTER);
+        boolean contrast = "contrast".equals(paletteStyle);
+        boolean dark = themeMode == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        int face = contrast ? button : dark ? 0xff373c47 : 0xffdcdde3;
+        int legend = contrast ? text : dark ? 0xffeef0fa : 0xff434963;
+        RectF tile = new RectF();
+        for (Key key : keys) {
+            boolean pressed = pointers.containsValue(key);
+            tile.set(key.bounds);
+            tile.inset(dp(.6f), dp(.6f));
+            float radius = Math.min(tile.width(), tile.height()) * .17f;
+            paint.setColor(pressed ? accent : face);
+            if (overlay() && !pressed && !contrast) paint.setAlpha(215);
+            canvas.drawRoundRect(tile, radius, radius, paint);
+            paint.setColor(pressed ? onAccent : legend);
+            paint.setTextSize(Math.min(dp(23), Math.min(tile.width(), tile.height()) * .42f));
+            canvas.drawText(key.label, tile.centerX(), tile.centerY() - (paint.ascent() + paint.descent()) / 2, paint);
+        }
     }
 
     private void drawPhoneKey(Canvas canvas, RectF face, boolean pressed, int opacity) {

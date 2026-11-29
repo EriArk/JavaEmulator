@@ -221,6 +221,160 @@
           "article": "1989 年问世的 Atari Portfolio 是一台口袋电脑，搭载与 IBM PC 部分兼容的 DOS，但硬件并不完全兼容。它由英国 DIP Research 设计、Atari 销售，配备小键盘、黑白屏幕和类似 DOS 的系统。除了笔记和电子表格，还能运行小程序及游戏。后来它在电影《终结者 2》中亮相，让这台小电脑走出了计算机爱好者的圈子。"
         }
       }
+    },
+    {
+      "id": "psion3",
+      "device": "Psion Series 3",
+      "maker": "Psion",
+      "country": "GB",
+      "year": "1991",
+      "image": "design-concepts/platform-stickers/psion3.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://collection.sciencemuseumgroup.org.uk/objects/co410080/psion-series-3-1991",
+        "https://www.computinghistory.org.uk/det/57141/Psion-Series-3/",
+        "https://www.davros.org/psion/psionics/"
+      ],
+      "specs": {
+        "display": "240 × 80 LCD",
+        "input": "QWERTY"
+      },
+      "copy": {
+        "en": {
+          "headline": "Playing cards on eight lines of screen",
+          "article": "Open the lid of a Series 3 and a keyboard fills the lower half. The display above it fits eight lines of text. Psion sold the British-made machine in 1991 with a word processor and a spreadsheet, but owners could also write and exchange programs in OPL. Solitaire makes especially good use of those 240 by 80 pixels. Its author packed the card faces into a custom font and drew a hand by printing the matching characters."
+        },
+        "ru": {
+          "headline": "Колода в восьми строках",
+          "article": "Под крышкой Series 3 помещались клавиатура и экран на восемь строк. В 1991 году Psion предлагала на нём работать с текстами и таблицами. Игрокам тоже хватало места. В Solitaire изображения карт хранятся в шрифте, и для расклада программа печатает нужные символы."
+        },
+        "es": {
+          "headline": "Una baraja en ocho líneas",
+          "article": "La pantalla del Series 3 mostraba ocho líneas sobre el teclado. Psion lo vendía en 1991 con un procesador de textos y una hoja de cálculo. En Solitaire, los dibujos de las cartas ocupan una fuente propia y el programa reparte la mano imprimiendo sus caracteres."
+        },
+        "pt-BR": {
+          "headline": "Um baralho em oito linhas",
+          "article": "A tela do Series 3 mostrava oito linhas acima do teclado. A Psion vendia o aparelho em 1991 com editor de texto e planilha. No Solitaire, as figuras das cartas ficam em uma fonte própria. Para distribuir a mão, o programa desenha os caracteres correspondentes."
+        },
+        "de": {
+          "headline": "Ein Kartenspiel auf acht Zeilen",
+          "article": "Über der Tastatur des Series 3 war Platz für acht Textzeilen. Psion lieferte 1991 eine Textverarbeitung und eine Tabellenkalkulation mit. Solitaire nutzte die kleine Fläche für Spielkarten. Die Kartenbilder stecken in einer eigenen Schrift und erscheinen durch die Ausgabe der passenden Zeichen."
+        },
+        "fr": {
+          "headline": "Un jeu de cartes sur huit lignes",
+          "article": "Au-dessus du clavier du Series 3, l’écran affichait huit lignes. Psion proposait en 1991 un traitement de texte et un tableur. Dans Solitaire, les dessins des cartes occupent une police spéciale. Le jeu distribue une main en affichant les caractères correspondants."
+        },
+        "ja": {
+          "headline": "八行の画面に広がるトランプ",
+          "article": "Series 3 のふたを開けると、キーボードの上に八行分の画面が現れます。1991 年に発売されたこの端末では文書や表を作れました。Solitaire ではカードの絵を専用フォントに収め、文字を表示する仕組みで手札を画面に並べています。"
+        },
+        "zh-CN": {
+          "headline": "八行屏幕上的一副纸牌",
+          "article": "打开 Series 3 的上盖，键盘上方的屏幕能显示八行文字。Psion 在 1991 年推出这款机器，用户可以编辑文档和表格，也能交换用 OPL 编写的游戏。Solitaire 把牌面画进专用字体，发牌时只需在屏幕上显示相应的字符。"
+        }
+      }
+    },
+    {
+      "id": "newton",
+      "device": "Newton MessagePad",
+      "maker": "Apple",
+      "country": "US",
+      "year": "1993",
+      "image": "design-concepts/platform-stickers/newton.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.si.edu/object/apple-newton-messagepad-model-h1000%3Anmah_552319",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co409514/apple-newton-messagepad-with-case"
+      ],
+      "specs": {
+        "display": "LCD",
+        "input": "Stylus"
+      },
+      "copy": {
+        "en": {
+          "headline": "Writing on glass",
+          "article": "Apple released the first Newton MessagePad in 1993. Its pen served two jobs on the same screen. You could select a tool with a tap, then use the pen to write a note by hand. The software tried to recognise the handwriting. Games later used that same pointing device in their own ways. In Attaxx, a player taps a piece and then its destination on the board."
+        },
+        "es": {
+          "headline": "Escribir sobre cristal",
+          "article": "Apple lanzó el primer Newton MessagePad en 1993. El lápiz permitía elegir una herramienta con un toque y escribir una nota a mano en la misma pantalla. El software intentaba reconocer la escritura. En el juego Attaxx se elige una ficha y luego se toca la casilla de destino."
+        },
+        "pt-BR": {
+          "headline": "Escrita na tela",
+          "article": "A Apple lançou o primeiro Newton MessagePad em 1993. Com a caneta era possível escolher uma ferramenta e escrever um lembrete à mão na mesma tela. O sistema tentava reconhecer a escrita. No jogo Attaxx, o jogador toca em uma peça e depois na casa de destino."
+        },
+        "ru": {
+          "headline": "Заметка от руки",
+          "article": "Apple выпустила первый Newton MessagePad в 1993 году. Стилусом можно было выбрать инструмент и тут же написать заметку от руки. Система пыталась распознать почерк. В играх стилусом распоряжались иначе. В Attaxx игрок касается фишки, а затем клетки, на которую хочет сходить."
+        },
+        "fr": {
+          "headline": "Écrire sur la vitre",
+          "article": "Apple a commercialisé le premier Newton MessagePad en 1993. Le stylet servait à choisir un outil et à écrire une note à la main sur le même écran. Le logiciel tentait de reconnaître cette écriture. Dans le jeu Attaxx, on touche un pion puis sa case de destination."
+        },
+        "de": {
+          "headline": "Mit dem Stift aufs Glas",
+          "article": "Apple brachte das erste Newton MessagePad 1993 heraus. Auf demselben Bildschirm konnte man mit dem Stift ein Werkzeug antippen und eine Notiz von Hand schreiben. Die Software versuchte, die Handschrift zu erkennen. Im Spiel Attaxx tippt man erst einen Stein und dann das Zielfeld an."
+        },
+        "ja": {
+          "headline": "ペンで書く画面",
+          "article": "Appleは1993年に最初のNewton MessagePadを発売した。同じ画面上でペンを使って道具を選び、そのまま手書きのメモを取ることができた。ソフトウェアは筆跡を文字として認識しようとした。ゲームのAttaxxでは、駒をタップしてから移動先のマスを選ぶ。"
+        },
+        "zh-CN": {
+          "headline": "在屏幕上写字",
+          "article": "苹果在1993年推出了第一款Newton MessagePad。用户可以用笔点选工具，随后在同一块屏幕上手写便笺，软件则尝试识别笔迹。在游戏Attaxx里，笔又有了另一种用途：先点一枚棋子，再点想走到的格子。"
+        }
+      }
+    },
+    {
+      "id": "zodiac",
+      "device": "Zodiac",
+      "maker": "Tapwave",
+      "country": "US",
+      "year": "2003",
+      "image": "design-concepts/platform-stickers/zodiac.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.khronos.org/assets/uploads/news/articles/TechWatch_03-28-05.pdf",
+        "https://www.pocketdimension.com/"
+      ],
+      "specs": {
+        "display": "480 × 320",
+        "input": "Analog stick · Stylus"
+      },
+      "copy": {
+        "en": {
+          "headline": "A Palm handheld built for two hands",
+          "article": "Tapwave put a landscape Palm OS screen between an analog stick and four action buttons. A player could hold the Zodiac in both hands and steer with a thumb, then pick up the stylus to use a Palm application on the same screen. Game designers could choose either kind of input. In Spout, for example, the right shoulder trigger fires the thruster that carves a path through the cave."
+        },
+        "es": {
+          "headline": "Una Palm para jugar con las dos manos",
+          "article": "Tapwave situó la pantalla horizontal entre una palanca analógica y cuatro botones. El lápiz seguía sirviendo para las aplicaciones de Palm OS. En Spout, el gatillo derecho activa el propulsor con el que se abre camino por la cueva."
+        },
+        "pt-BR": {
+          "headline": "Um Palm para jogar com as duas mãos",
+          "article": "A tela horizontal ficava entre o direcional analógico e quatro botões. A caneta continuava disponível para os aplicativos do Palm OS. Em Spout, o gatilho direito aciona o propulsor que abre caminho pela caverna."
+        },
+        "ru": {
+          "headline": "Palm для игры двумя руками",
+          "article": "По сторонам горизонтального экрана Tapwave разместила аналоговый стик и четыре кнопки. Стилус по-прежнему подходил для обычных программ Palm OS. В Spout можно было нажать правый курок и струёй из двигателя проложить дорогу сквозь пещеру."
+        },
+        "fr": {
+          "headline": "Un Palm qui se joue à deux mains",
+          "article": "Tapwave a placé un écran horizontal entre un stick analogique et quatre boutons. Le stylet servait toujours aux applications Palm OS. Dans Spout, la gâchette droite actionne le propulseur qui permet de se frayer un chemin dans la grotte."
+        },
+        "de": {
+          "headline": "Ein Palm für beide Hände",
+          "article": "Tapwave setzte das Display im Querformat zwischen einen Analogstick und vier Aktionstasten. Für Palm-OS-Programme stand weiterhin der Stift bereit. In Spout schaltet die rechte Schultertaste das Triebwerk ein, mit dem sich das Schiff einen Weg durch die Höhle bahnt."
+        },
+        "ja": {
+          "headline": "両手で遊ぶためのPalm",
+          "article": "横長の画面を挟んでアナログスティックと四つのボタンが並ぶ。Palm OSのアプリではペンも使えた。Spoutでは右のトリガーで噴射し、洞窟の壁を削りながら先へ進む。"
+        },
+        "zh-CN": {
+          "headline": "用双手玩的 Palm 掌机",
+          "article": "Tapwave 在横向屏幕两侧放置了模拟摇杆和四个动作键。使用 Palm OS 应用时仍然可以拿起触控笔。在 Spout 里，按右肩键就能启动推进器，在洞穴中开出一条路。"
+        }
+      }
     }
   ]
 }

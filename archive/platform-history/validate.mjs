@@ -66,7 +66,9 @@ async function main() {
       for (const field of ["device", "year", "maker", "country", "image", "imageAttribution"]) {
         assert(typeof card[field] === "string" && card[field].trim(), tag + ": missing " + field);
       }
-      assert(await exists(card.image), tag + ": image not found: " + card.image);
+      if (card.imageAvailability !== "private") {
+        assert(await exists(card.image), tag + ": image not found: " + card.image);
+      }
       assert(await exists(card.imageAttribution), tag + ": attribution catalog not found");
       assert(Array.isArray(card.sources) && card.sources.length > 0, tag + ": no sources");
       for (const source of card.sources) {
@@ -98,7 +100,7 @@ async function main() {
       count++;
     }
   }
-  assert(count === 32, "Expected 32 researched platform cards, found " + count);
+  assert(count === 59, "Expected 59 researched platform cards, found " + count);
   console.log("Validated " + count + " cards × " + locales.length +
     " locales = " + (count * locales.length) + " complete histories");
   console.log("Image paths, source lists, stable IDs, facts and editorial length checks passed.");

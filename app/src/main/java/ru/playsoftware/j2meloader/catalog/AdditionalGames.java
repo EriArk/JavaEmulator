@@ -75,6 +75,11 @@ public final class AdditionalGames {
     }
 
     static void installLegacy(Context context, FragmentManager fragments, Uri uri, boolean autoStart, boolean finishHost) {
+        if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE
+                && HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT).endsWith(".jam")) {
+            InstallerDialog.newInstance(uri, autoStart, finishHost).show(fragments, "installer");
+            return;
+        }
         if (ru.playsoftware.j2meloader.BuildConfig.SYMBIAN_EXPERIMENT) {
             try {
                 ImportRouter router = Class.forName("io.github.eriark.abyssme.symbian.SymbianImportDialog")

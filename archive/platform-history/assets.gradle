@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Package the edited histories without a second copy of the text or device art.
+def records = rootProject.fileTree('archive/platform-history') { include '0*.json' }
+def vocabulary = rootProject.file('archive/platform-history/localization.json')
+def attributions = rootProject.file('design-concepts/platform-stickers/README.md')
+def assetRoot = layout.buildDirectory.dir('generated/platformHistory/assets')
+def prepareHistory = tasks.register('preparePlatformHistory') {
+    inputs.files(records, vocabulary, attributions)
+    outputs.dir(assetRoot)
+    doLast {
+        def folder = new File(assetRoot.get().asFile, 'platform-history')
+        project.delete(folder)
+        folder.mkdirs()
+        new File(folder, 'localization.json').bytes = vocabulary.bytes
+        def rows = attributions.readLines('UTF-8').findAll { it.startsWith('|') }
+        def json = new groovy.json.JsonSlurper()
+        records.each { group ->
+            json.parse(group, 'UTF-8').cards.each { card ->
+                def image = new File(card.image).name
+                def row = rows.find { it.contains("/" + image + ")") || it.contains("(" + image + ")") }
+                if (!row) throw new GradleException("Missing illustration credit for " + image)
+                def columns = row.split(/\|/)
+                def source = columns[3] =~ /\]\((https?:\/\/.+)\)/
+                if (!source.find()) throw new GradleException("Missing illustration reference for " + image)
+                card.creditSource = source.group(1)
+                card.credit = columns[4].trim()
+                def target = new File(folder, card.id + '.json')
+                if (target.exists()) throw new GradleException("Duplicate platform history id: " + card.id)
+                target.setText(groovy.json.JsonOutput.toJson(card), 'UTF-8')
+            }
+        }
+    }
+}
+android.sourceSets.main.assets.srcDir(assetRoot)
+tasks.named('preBuild').configure { dependsOn(prepareHistory) }

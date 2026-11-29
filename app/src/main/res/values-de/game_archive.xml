@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archive_online">Online-Spielinformationen</string>
+    <string name="archive_disclosure">Die Suche sendet Titel, Plattform, Anbieter, Version und Sprache. Gespeicherte Karten sind offline verfügbar.</string>
+    <string name="archive_loading">Spielinformationen werden gesucht…</string>
+    <string name="archive_wait">Die Quellensuche läuft. Du kannst jederzeit zurückgehen.</string>
+    <string name="archive_timeout">Das Archiv hat nicht rechtzeitig geantwortet.</string>
+    <string name="archive_unavailable">Archiv nicht erreichbar. Prüfe die Verbindung und versuche es erneut.</string>
+    <string name="archive_busy">Das Archiv ist ausgelastet. Versuche es später erneut.</string>
+    <string name="archive_missing">Kein bestätigter Eintrag für diese Ausgabe.</string>
+    <string name="archive_ambiguous">Die Quellen identifizieren diese Ausgabe nicht eindeutig.</string>
+    <string name="archive_saved">Gespeichertes Ergebnis.</string>
+    <string name="archive_local">Installierte Spielinformationen.</string>
+    <string name="archive_unconfigured">Das Onlinearchiv ist in diesem Build nicht verfügbar.</string>
+    <string-array name="archive_fields">
+        <item>Entwickler</item>
+        <item>Publisher</item>
+        <item>Erscheinungsjahr</item>
+        <item>Genre</item>
+    </string-array>
+</resources>

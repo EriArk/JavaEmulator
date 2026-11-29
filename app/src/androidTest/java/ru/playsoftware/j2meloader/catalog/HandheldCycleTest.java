@@ -35,6 +35,63 @@ public class HandheldCycleTest {
         assertNotEquals(SourceIdentity.libraryKey(indexed), SourceIdentity.libraryKey(direct.replace("test.documents","other.documents")));
         assertNotEquals(SourceIdentity.libraryKey(indexed), SourceIdentity.libraryKey(direct + "?variant=2"));
     }
+    @Test public void zeeboFixtureRoundTripAndRouting() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.BREW_PROBE);
+        verifyInstalledArchive(55, "zeebo", "package.bin");
+    }
+
+    @Test public void gp2xFixtureRoundTripAndRouting() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.GP2X_PROBE);
+        verifyInstalledArchive(56, "gp2x", "card.pkg");
+    }
+
+    @Test public void wizFixtureRoundTripAndRouting() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.WIZ_PROBE);
+        verifyInstalledArchive(57, "wiz", "card.pkg");
+    }
+
+    @Test public void caanooFixtureRoundTripAndRouting() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.CAANOO_PROBE);
+        verifyInstalledArchive(58, "caanoo", "card.pkg");
+    }
+
+    @Test public void gnexFixtureRoundTripAndRouting() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.GNEX_PROBE);
+        verifyInstalledArchive(59, "gnex", "game.sgs");
+    }
+
+    private void verifyInstalledArchive(int shelf, String engine, String filename) throws Exception {
+        List<AppItem> games = ExternalLibrary.packageProvider(shelf).read(c);
+        Assume.assumeFalse("Install a " + engine + " game ZIP first", games.isEmpty());
+        File fixture = new File(work, "fixture");
+        List<String> paths = new ArrayList<>();
+        if (new File(source, engine + "/system").isDirectory()) paths.add(engine + "/system");
+        for (HandheldBackup game : HandheldBackup.list(source)) {
+            if (!game.engine.equals(engine)) continue;
+            paths.addAll(Arrays.asList(game.card(), game.data(), game.config()));
+            File installed = new File(source, game.card() + "/" + filename);
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), filename.endsWith(".sgs") ? filename : "game.zip");
+            assertTrue(detected.toString(), detected.contains(shelf));
+        }
+        for (String path : paths)
+            ProvidedBackupRoundTrip.copy(new File(source, path), new File(fixture, path));
+        File output = new File(work, "game.abyssme");
+        LibraryArchive archive = new LibraryArchive(cancel);
+        try (OutputStream out = new FileOutputStream(output)) {
+            assertEquals(games.size(), archive.write(fixture, Collections.emptyList(), out));
+        }
+        File dest = new File(work, "restored");
+        try (InputStream in = new FileInputStream(output)) {
+            File stage = archive.unpack(in, work);
+            LibraryImporter importer = new LibraryImporter(isolated(dest), dest, null, cancel);
+            LibraryImporter.Preview preview = importer.scanBackup(stage);
+            assertEquals(games.size(), preview.entries.size());
+            for (LibraryImporter.Entry item : preview.entries) importer.importEntry(item);
+        }
+        for (String path : paths) verify(new File(fixture, path), new File(dest, path));
+        assertEquals(games.size(), ExternalLibrary.packageProvider(shelf).read(isolated(dest)).size());
+    }
+
     @Test public void populatedLibraryRoundTrip() throws Exception {
         File zip=new File(work,"backup.zip"),dest=new File(work,"restored");
         List<HandheldBackup> cards=HandheldBackup.list(source);

@@ -1,0 +1,13 @@
+--- a/drivers/input/evdev.c
++++ b/drivers/input/evdev.c
+@@ -1049,6 +1049,10 @@
+ 	switch (cmd) {
+ 
+ 	case EVIOCGVERSION:
++		/* The Wiz tslib driver accepts only its original evdev protocol revision. */
++		if (dev->id.bustype == BUS_VIRTUAL && dev->name &&
++		    !strcmp(dev->name, "AbyssME Wiz touchscreen"))
++			return put_user(0x010000, ip);
+ 		return put_user(EV_VERSION, ip);
+ 
+ 	case EVIOCGID:

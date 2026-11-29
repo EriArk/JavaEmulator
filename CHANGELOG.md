@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-11-22**. This is not a claim that all
+local/private build records through **2026-11-29**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -9,6 +9,190 @@ Labels: **Public source** means implemented on `main` but unreleased unless
 stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
+
+## 2026-11-29 - Classic BlackBerry package checks
+
+**Local research.** Added COD sibling and dependency inspection. Recovered the complete Assassin’s Creed II module set from a truncated archive and identified Arkanoid DX as the first execution target. The separate Castlevania JAR reached gameplay on the existing Java ME shelf. [Checks](docs/checks/2026-11-29-blackberry.md)
+
+## 2026-11-29 - GVM / GNEX
+
+**Private combined ARM64 build.** Added a GVM / GNEX library for Korean phone games with SGS and ZIP import, system-file setup, game artwork and controller profiles. Tested two generations of games on Retroid, captured audio from Chase and verified backup restoration. [Device checks](docs/checks/2026-11-29-gnex.md)
+
+## 2026-11-29 - Caanoo
+
+**Private combined ARM64 build.** Added a Caanoo library with menu-file import, controller profiles, analog input, touchscreen and save states. Retroguru’s Caanoo edition of Xump reached level 01 on Retroid. [Device checks](docs/checks/2026-11-29-caanoo.md)
+
+## 2026-11-29 - GP2X Wiz
+
+**Private combined ARM64 build.** Added a separate Wiz library, game archive routing, a Wiz touch deck and touchscreen input. Xump and The Cheap Game Show: Car ran from the authors’ archives on Retroid. Xump’s checkpoint and an isolated backup of both games restored successfully. [Retroid results](docs/checks/2026-11-29-wiz.md)
+
+## 2026-11-29 - Original GP2X
+
+**Private combined ARM64 build.** Added the GP2X platform tile and game library with ZIP import, package artwork, GP2X controls and per-game virtual SD storage. Xump reached level 01 with stereo music on Retroid. Its save state survived an app update and its library backup restored in isolation. [Retroid checks and screenshots](docs/checks/2026-11-29-gp2x.md)
+
+## 2026-11-29 - Zeebo
+
+**Private combined ARM64 build.** Added a Zeebo platform tile and tab, package routing, console controls, generated gallery artwork and isolated game saves. Galaxy on Fire reached the first flight with recorded audio on Retroid and resumed from a checkpoint after an update. [Retroid checks](docs/checks/2026-11-29-zeebo.md)
+
+## 2026-11-29 - Qualcomm BREW handset shelf
+
+**Private combined ARM64 build.** Added game import from ZIP and RAR packages, a BREW gallery tile, original MIF artwork, shared controls and per-game saves. Pac-Man now draws its maze with a black background and plays its level-start audio through Android. The More menu offers a save state, restore and bitmap background selection. [Retroid results](docs/checks/2026-11-29-brew.md)
+
+## 2026-11-29 - Qualcomm BREW handset research
+
+**Local experiment.** An ARM64 handset runtime reached playable Pac-Man on Retroid. A standalone AbyssME diagnostic loaded Asteroids and rendered input-dependent frames. These initial checks preceded the integrated handset shelf. [Device results and remaining issues](docs/checks/2026-11-29-brew.md)
+
+## 2026-11-29 - Leapster 2
+
+**Private combined ARM64 build.** Added a per-game console choice to the Leapster shelf. The file picker recognizes Leapster 2 BIOS images in combined archives. The second-generation model includes calibrated stylus input, SPI flash and the CIP3 NAND board. Fixed an ARC branch that prevented cartridges from reaching gameplay. [Retroid checks](docs/checks/2026-11-29-leapster2.md)
+
+## 2026-11-29 - Original LeapFrog Leapster
+
+**Private combined ARM64 build.** Added a Leapster tile, cartridge and BIOS import, touchscreen calibration, gamepad mapping and cartridge-specific saves. Cars reached the night drive and Cosmic Math reached its asteroid activity with working pause controls. Both restored checkpoints after reopening. [Retroid evidence and screenshots](docs/checks/2026-11-29-leapster.md)
+
+## 2026-11-29 - V.Smile Pocket
+
+**Private combined ARM64 build.** Added a platform tile, a cartridge library and V.Smile controls with four colored buttons. Import a firmware BIN or ZIP once, then add cartridges from the shelf. The shared library counter now excludes firmware-only cards wherever the platform already identifies them. Dora’s Fix-It Adventure reached gameplay and restored a saved map on Retroid. [Device checks and screenshots](docs/checks/2026-11-29-vsmile.md)
+
+## 2026-11-29 - KDDI EZplus on Retroid
+
+**Private combined ARM64 build.** Added the EZplus shelf, archive selection for KJX games, handset directional keys and QCELP effects. NS-SHAFT, NS-TOWER, Booby Reversi Mobile and Dragon Attack+ F reached gameplay. Uribo3 stops on a missing 3D API. [Retroid checks](docs/checks/2026-11-29-ezplus.md)
+
+## 2026-11-29 - DoJa shooters and Star i-appli
+
+**Private combined ARM64 build.** Three supplied Touhou games now reach their first stages on Retroid. The DoJa adapter handles textured polygons, scaled images, independent sound presenters and sampled MLD effects. A separate Star i-appli shelf runs the Star FullApp edition of Treasure Getter with the shared virtual keypad and controller mapping. [Device checks](docs/checks/2026-11-29-i-appli.md)
+
+## 2026-11-29 - Tapwave Zodiac on Retroid
+
+**Private combined ARM64 build.** Added a Zodiac library shelf, hardware history, PRC and game ZIP detection, firmware updater import, SD-card installation from SimpleInstaller manifests, and a native Ecliptic host with shared controls, guest frames and stereo audio. Verified Spout and Thruster inside AbyssME. The Palm OS shelf also ran the supplied Warfare Incorporated demo with its own assets. [Device checks](docs/checks/2026-11-29-zodiac.md)
+
+## 2026-11-29 - Apple Newton in the combined app
+
+**Private combined ARM64 build.** Added the Apple Newton shelf, platform history, package and firmware import, pen and controller touch zones, audio, per-game flash and session restore. Tested Attaxx on Retroid with MessagePad 2100 firmware. Updating the existing app preserved the previous library and audited save files. [Device check](docs/checks/2026-11-29-newton.md)
+
+## 2026-11-29 - Apple Newton device check
+
+**Local experiment.** Tested the supplied MessagePad 2100 ROM and the freeware Attaxx package on Retroid with upstream Einstein. One-player moves, computer replies and cold session restore worked. The subsequent combined-build check above covers audio output and shared controls. [Device check](docs/checks/2026-11-29-newton.md).
+
+## 2026-11-29 - Series 5mx display and pen
+
+**Private combined ARM64 build.** Psion firmware selection now offers a 16-grey Series 5mx mode. It makes dark game graphics easier to distinguish and keeps its own resume session. Display taps and controller touch zones use the 5mx digitiser offset. The original 4Play SIS shows its upper three rows on the 640 × 240 screen. Series 7 shows all six. [Retroid display check](docs/checks/2026-11-29-psion5.md#series-5mx-grey-levels-and-pen).
+
+## 2026-11-29 - EPOC games on the Psion shelf
+
+**Private combined ARM64 build.** Early Psion SIS installers now share the existing Psion shelf with Series 3 games. Choose a Series 7 or 5mx ROM, install from the virtual card and launch the game through Psion Extras. The host supports stylus input, physical control mappings, sound and per-game resume. Fixed a Series 7 audio timer that could freeze 4Play after the computer’s reply. A restored match reached the win dialog with sound enabled on Retroid. [4Play device check](docs/checks/2026-11-29-psion5.md#combined-app).
+
+## 2026-11-29 - Psion Series 5 compatibility check
+
+**Local experiment.** Original Series 5 and Series 5mx firmware booted on Retroid. Fixed a Series 5mx CompactFlash read that damaged the installed 4Play executable. 4Play now launches on 5mx, where the board stays black. On an emulated Series 7 the same SIS drew the board, accepted a move and responded with a computer turn and captured game audio on Retroid. [Checks and observed errors](docs/checks/2026-11-29-psion5.md).
+
+## 2026-11-29 - Psion Series 3
+
+**Private combined ARM64 build.** Added Series 3 OPL game import, a keyboard-oriented touch deck, controller mappings and per-game storage. Restored the original card and tile artwork by decoding FN1 fonts. Solitaire and Minesweeper are installed on Retroid. [Device checks](docs/checks/2026-11-29-psion.md).
+
+## 2026-11-29 - PicoPad / picogame
+
+**Private combined ARM64 build.** Added a PicoPad shelf with offline Python game import, D-pad and A/B/X/Y controls, game audio and portable NVM. PicoRacer and PicoWing are available on the Retroid. [Checks and screenshots](docs/checks/2026-11-29-picopad.md).
+
+## 2026-11-29 - PewPew / Lite
+
+**Private combined ARM64 build.** Added the PewPew shelf, Python game import, the Lite and standalone LED palettes, and on-screen and physical D-pad, O and X controls. Snake and Lights Out are installed on the Retroid. [Device checks](docs/checks/2026-11-29-pewpew.md).
+
+## 2026-11-28 - Playdate
+
+**Private combined ARM64 build.** Added a Playdate shelf with PDX folder and ZIP import, original game cards, a circular touch crank and access to the game's own system menu. Rotate either analog stick or hold L1/L2 or R1/R2 for steady rotation. The crank stick can be selected per game or in a shared physical profile. Celeste Classic and Root Bear reached gameplay with audio on Retroid. The CrankLab companion supplies the runtime separately. [Device checks and native-game limits](docs/checks/2026-11-28-playdate.md).
+
+## 2026-11-28 - Tiger Game.com
+
+**Private combined ARM64 build.** Added Tiger Game.com with its touchscreen, two cartridge slots, offline history, controller profiles and checkpoints. One collection installed 20 games and the original built-in applications on Retroid. The library reads cartridge artwork directly from each game. [Gameplay and preservation checks](docs/checks/2026-11-28-gamecom.md).
+
+## 2026-11-28 - Tiger R-Zone HeadGear
+
+**Private combined ARM64 build.** Added a dedicated platform for R-Zone cartridges, with the original button layout, automatic game previews, controller mapping and checkpoints. Battle Arena Toshinden reached a timed fight on Retroid with captured audio, and its saved LCD frame matched after cold restore. [Device evidence](docs/checks/2026-11-28-rzone.md).
+
+## 2026-11-28 - Tiger LCD and Batman: The Animated Series
+
+**Private combined ARM64 build.** Added a Tiger LCD shelf, the 72-505 device image, offline history and original button layout. Batman imports from its ROM ZIP and can load the optional printed Gotham background separately. Tested gameplay, audio capture, controller and touch input, checkpoint restore and duplicate import on Retroid Pocket Classic. [Device check](docs/checks/2026-11-28-tiger-lcd.md).
+
+## 2026-11-28 - Nintendo Ball hardware support
+
+**Private Retroid build.** Original AC-01 Ball joins the Game & Watch shelf. Import the program and LCD artwork together in one ZIP. Both game modes, touch and physical mappings, sound and saved-state restore reached the Retroid. [Device checks](docs/checks/2026-11-28-ball.md).
+
+## 2026-11-28 - Game & Watch simulator collection
+
+**Private Retroid build.** The Game & Watch shelf accepts individual MADrigal simulators and ZIP collections. Games show their own cabinet artwork and keep their own records. Older packages now accept touch on cabinet switches, alongside physical and virtual controls. The supplied collection added 58 games. [Retroid check](docs/checks/2026-11-28-gamewatch.md).
+
+## 2026-11-28 - Original Tamagotchi
+
+**Private Retroid build.** Added P1 and P2 imports, three-button touch and controller layouts, buzzer audio and automatic pet checkpoints. Pets age between sessions. Each pet can send Android care alerts from its own attention signal. [Device check](docs/checks/2026-11-28-tamagotchi.md).
+
+## 2026-11-28 - Brick Game 96 in 1
+
+**Private Retroid build.** Added the E-23 Plus Mark II with ZIP import, segmented LCD, buzzer, touch and controller mapping, artwork capture and save states. [Device check](docs/checks/2026-11-28-brick-game.md).
+
+## 2026-11-28 - Milton Bradley Microvision
+
+**Private Retroid build.** Added Microvision cartridge import, the rotary paddle and membrane buttons, per-game save states and cover art. Super Blockbuster is installed on the Retroid. [Device check](docs/checks/2026-11-28-microvision.md).
+
+## 2026-11-28 - MakeCode Arcade
+
+**Private Retroid build.** Added offline MakeCode Arcade project import and playback, with cartridge artwork, controller mapping, touch controls and portable game data. Space Destroyer and Memory are installed on the Retroid. [Device checks](engines/makecode/README.md).
+
+## 2026-11-28 - Map controller inputs to the game screen
+
+**Private Retroid build.** Touch games can now keep per-game bindings between physical buttons and positions on the game screen. Both analog sticks support a movable center and adjustable reach. The editor uses the paused game image. Touch-enabled packaged web games accept simultaneous controller and finger contacts. PacMan and 2048 retained their bindings after updating AbyssME in place. [Device checks and screenshots](docs/PROJECT_STATUS.md#controller-touch-zones-2026-11-28-private-retroid-build).
+
+## 2026-11-28 - Tizen Mobile web games
+
+- **Private Retroid build.** Added a Tizen Mobile shelf with widget import, game artwork and portable saves. 2048 restored its board after a cold launch. PacMan reached gameplay with audio. [Device checks and screenshots](docs/PROJECT_STATUS.md#tizen-mobile-web-games-on-retroid-2026-11-28-private-build).
+
+## 2026-11-28 - Split phone keypad
+
+- **Private Retroid build.** Added a portrait touch layout with a number pad beside eight directions, Fire and soft keys. The D-pad can sit under either thumb, with handedness saved per game or in a shared touch profile. [Screenshots and device check](docs/PROJECT_STATUS.md#split-phone-keypad-2026-11-28-private-retroid-build).
+
+## 2026-11-28 - DoJa / i-mode
+
+- **Private Retroid build.** Added a DoJa shelf, JAM/JAR import, 2D graphics, keypad input, MLD music and persistent scratchpads. Original copies of 1942 Clone for i-mode and Treasure Getter reached gameplay. [Device results and screenshots](docs/PROJECT_STATUS.md#doja--i-mode-on-retroid-2026-11-28-private-build).
+
+## 2026-11-28 - J-SKY
+
+- **Private Retroid build.** Added a J-SKY library tab, J-PHONE key mapping, Sharp sprite drawing and Yamaha SMAF playback. The author’s sprite game and separate audio example run on the handheld. [Device results and screenshots](docs/PROJECT_STATUS.md#j-sky-on-retroid-2026-11-28-private-build).
+
+## 2026-11-28 - Optional in-game toolbar
+
+- **Private Retroid build.** Added an optional compact toolbar for opening the full phone keypad, saving a screenshot and accessing game options. The setting is available per game and in shared touch profiles. [Device checks and screenshots](docs/PROJECT_STATUS.md#compact-game-toolbar-2026-11-28-private-retroid-build).
+
+## 2026-11-27 - Asphalt 3 cold-launch check
+
+The N-Gage edition of Asphalt 3 still showed a blank play area one minute after a fresh launch on the private Retroid build. The host menu responded. [Device check](docs/PROJECT_STATUS.md#asphalt-3-cold-launch-2026-11-27-private-retroid-build).
+
+## 2026-11-27 - On-demand game information
+
+The private Retroid build displays online game cards on request. Players see their local game details immediately, a waiting indicator during lookup, and a retry button after a timeout. The new private APK reaches the shared archive over public HTTPS. When a source describes gameplay, the paragraph can highlight a detail about playing the game. Credits and dates appear in their own fields. Previously fetched cards remain readable offline and open at the description on a handheld. Games with multiple ports can show a separate sourced detail for the selected edition. The public server now also looks up Mophun filename titles in a platform-specific catalog when Wikidata has no matching edition. Approximate title and publisher matching, plus platform evidence from the linked article, resolved the earlier Boulder Dash and Tower Bloxx misses on Retroid. [Availability and Retroid checks](docs/PROJECT_STATUS.md#on-demand-game-cards-2026-11-27-private-retroid-build).
+
+## 2026-11-27 - Offline platform history cards
+
+Added the Gallery design to the private combined build. Long-press a platform or press X on its tile to read about the device in the app's language. The 32 cards include the original archive texts, illustrations, hardware facts and credits. [Retroid screenshots and checks](docs/PROJECT_STATUS.md#platform-history-gallery-2026-11-27-private-retroid-build).
+
+## 2026-11-27 - Shared in-game FPS counter
+
+The private combined build adds an optional FPS readout to the in-game Display menu across all 32 platform shelves. Each game remembers its setting. The counter follows the engine's delivered frames and excludes interpolated frames where interpolation is enabled. [Retroid checks and measurement details](docs/PROJECT_STATUS.md#in-game-fps-counter-2026-11-27-private-retroid-build).
+
+## 2026-11-27 - AMOLED visual style
+
+Added a selectable true-black dark palette and matching light palette. Verified selection, focus and persistence on the owner's Retroid. [Private build and device checks](docs/PROJECT_STATUS.md#amoled-palette-2026-11-27-private-retroid-build).
+
+## 2026-11-27 - Symbian SIS uninstall compatibility
+
+**Unreleased source.** Fixed uninstall rejection for supported cleanup records and added specific diagnostics for unresolved paths. Verified Xump removal and reinstall on a copied Nokia N95 system on Retroid. [Device checks and limits](docs/PROJECT_STATUS.md#symbian-package-removal-2026-11-27-local-source).
+
+## 2026-11-22 - Retroid owner test library
+
+Added 53 freeware and homebrew game entries to the owner's Retroid for hands-on testing. [Sample launches and preservation checks](docs/PROJECT_STATUS.md#retroid-owner-game-library-2026-11-22).
+
+## 2026-11-22 - Private phone test build
+
+Prepared the complete 32-platform ARM64 APK for owner testing with the Beta 1 host fixes. [Build identity and verification](docs/PROJECT_STATUS.md#private-phone-test-apk-2026-11-22).
 
 ## 2026-11-22 - 0.8.0 Beta 1 released
 

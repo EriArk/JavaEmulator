@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_history">Platform history</string>
+    <string name="platform_history_shortcut">Platform history · Hold or press X</string>
+</resources>

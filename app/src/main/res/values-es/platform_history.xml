@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_history">Historia de la plataforma</string>
+    <string name="platform_history_shortcut">Historia de la plataforma · Mantén pulsado o pulsa X</string>
+</resources>

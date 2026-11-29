@@ -14,19 +14,31 @@ public final class ThumbyPackage {
     private static final java.util.regex.Pattern COLOR_IMPORT = java.util.regex.Pattern.compile(
             "(?m)^\\s*(?:from\\s+engine(?:_\\w+)?\\s+import|import\\s+(?:[\\w.]+\\s*,\\s*)*engine(?:_\\w+)?\\b)");
 
-    public static boolean colorScript(InputStream in) throws IOException {
+    private static final java.util.regex.Pattern PEW_IMPORT = java.util.regex.Pattern.compile(
+            "(?m)^\\s*(?:from\\s+pew\\s+import|import\\s+(?:[\\w.]+\\s*,\\s*)*pew\\b)");
+    private static final java.util.regex.Pattern PICO_IMPORT = java.util.regex.Pattern.compile(
+            "(?m)^\\s*(?:from\\s+picogame(?:_\\w+)?\\s+import|import\\s+(?:[\\w.]+\\s*,\\s*)*picogame(?:_\\w+)?\\b)");
+    static boolean picoScript(InputStream in) throws IOException { return script(in, PICO_IMPORT); }
+    static boolean picoArchive(ZipFile zip) throws IOException { return archiveImports(zip, PICO_IMPORT); }
+    public static boolean pewScript(InputStream in) throws IOException { return script(in, PEW_IMPORT); }
+    public static boolean colorScript(InputStream in) throws IOException { return script(in, COLOR_IMPORT); }
+    private static boolean script(InputStream in, java.util.regex.Pattern pattern) throws IOException {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
             String line;
-            while ((line = reader.readLine()) != null) if (COLOR_IMPORT.matcher(line).find()) return true;
+            while ((line = reader.readLine()) != null) if (pattern.matcher(line).find()) return true;
         }
         return false;
     }
 
     static boolean colorArchive(ZipFile zip) throws IOException {
+        return archiveImports(zip, COLOR_IMPORT);
+    }
+    static boolean pewArchive(ZipFile zip) throws IOException { return archiveImports(zip, PEW_IMPORT); }
+    private static boolean archiveImports(ZipFile zip, java.util.regex.Pattern pattern) throws IOException {
         ThumbyPackage game;
-        try { game = read(zip, true, "main"); } catch (IllegalArgumentException invalid) { return false; }
+        try { game = read(zip, true, "main", pattern != COLOR_IMPORT); } catch (IllegalArgumentException invalid) { return false; }
         for (ZipEntry entry : game.files.values()) {
-            if (entry.getName().endsWith(".py") && colorScript(zip.getInputStream(entry))) return true;
+            if (entry.getName().endsWith(".py") && script(zip.getInputStream(entry),pattern)) return true;
         }
         return false;
     }
@@ -52,6 +64,10 @@ public final class ThumbyPackage {
     }
 
     public static ThumbyPackage read(ZipFile zip, boolean color, String archiveTitle) throws IOException {
+        return read(zip, color, archiveTitle, false);
+    }
+
+    public static ThumbyPackage read(ZipFile zip, boolean color, String archiveTitle, boolean pew) throws IOException {
         List<String> python = new ArrayList<>(), named = new ArrayList<>();
         for (Enumeration<? extends ZipEntry> it = zip.entries(); it.hasMoreElements();) {
             String path = it.nextElement().getName();
@@ -66,6 +82,12 @@ public final class ThumbyPackage {
             List<String> mains = new ArrayList<>();
             for (String path : python) if (path.equals("main.py") || path.endsWith("/main.py")) mains.add(path);
             if (!mains.isEmpty()) named = mains;
+        }
+        if (pew) {
+            List<String> entries = new ArrayList<>();
+            for (String path : python)
+                if (path.equals("code.py") || path.endsWith("/code.py")) entries.add(path);
+            if (!entries.isEmpty()) named = entries;
         }
         if (named.isEmpty() && python.size() == 1) named.add(python.get(0));
         if (named.isEmpty()) for (String path : python) {
@@ -89,14 +111,15 @@ public final class ThumbyPackage {
             }
             for (String path : python) if (!helpers.contains(path)) named.add(path);
         }
-        if (named.size() != 1) throw new IllegalArgumentException("Choose one Thumby game folder with its main Python script");
+        if (named.size() != 1) throw new IllegalArgumentException("Choose one game folder with its main Python script");
         String entry = named.get(0), root = entry.substring(0, entry.lastIndexOf('/') + 1);
         String main = entry.substring(root.length()), title = main.substring(0, main.length()-3);
-        if ("main".equals(title) && !root.isEmpty()) {
+        boolean generic = "main".equals(title) || pew && "code".equals(title);
+        if (generic && !root.isEmpty()) {
             String folder = root.substring(0, root.length()-1);
             title = folder.substring(folder.lastIndexOf('/')+1);
         }
-        if (color && root.isEmpty() && main.equals("main.py")) title = archiveTitle;
+        if (color && root.isEmpty() && generic) title = archiveTitle;
         if (title.contains("/") || title.isEmpty() || title.equals(".") || title.equals("..") || title.contains("\\"))
             throw new IllegalArgumentException("Invalid game directory");
         ThumbyPackage game = new ThumbyPackage(title, main);

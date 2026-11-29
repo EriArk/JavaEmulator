@@ -9,6 +9,7 @@ public final class GameMenuPages {
         void controls();
         void more();
         void exit();
+        default boolean autoSavesOnExit() { return false; }
         default boolean canSaveOnExit() { return false; }
         default void saveAndExit() { exit(); }
         void restart();
@@ -70,10 +71,10 @@ public final class GameMenuPages {
     public void confirmExit() {
         // Keep the same dialog alive so the engine stays paused until the user decides.
         menu.confirmationPage(menu.text(R.string.game_exit_question));
-        menu.message(menu.text(R.string.game_exit_warning));
+        if (!host.autoSavesOnExit()) menu.message(menu.text(R.string.game_exit_warning));
         menu.action(menu.text(R.string.game_resume), android.R.drawable.ic_media_play, menu::dismiss);
         if (host.canSaveOnExit()) menu.action(menu.text(R.string.game_save_and_exit), android.R.drawable.ic_menu_save, host::saveAndExit);
-        menu.action(menu.text(R.string.game_leave_without_saving), android.R.drawable.ic_menu_close_clear_cancel, host::exit);
+        menu.action(menu.text(host.autoSavesOnExit() ? R.string.game_save_and_exit : R.string.game_leave_without_saving), android.R.drawable.ic_menu_close_clear_cancel, host::exit);
         menu.setBackAction(this::home);
     }
 }

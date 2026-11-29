@@ -32,6 +32,29 @@ public final class ExternalLibrary {
             case 26: provider = "io.github.eriark.abyssme.gamebuino.GamebuinoLibrary"; break;
             case 27: provider = "io.github.eriark.abyssme.pokitto.PokittoLibrary"; break;
             case 30: provider = "io.github.eriark.abyssme.thumby.ThumbyLibrary"; break;
+            case 49: provider = "io.github.eriark.abyssme.palm.ZodiacLibrary"; break;
+            case 48: provider = "io.github.eriark.abyssme.newton.NewtonLibrary"; break;
+            case 47: provider = "io.github.eriark.abyssme.psion.PsionLibrary"; break;
+            case 46: provider = "io.github.eriark.abyssme.picopad.PicoLibrary"; break;
+            case 45: provider = "io.github.eriark.abyssme.pewpew.PewLibrary"; break;
+            case 44: provider = "io.github.eriark.abyssme.playdate.PlaydateLibrary"; break;
+            case 57: provider = "io.github.eriark.abyssme.gp2x.WizLibrary"; break;
+            case 59: provider = "io.github.eriark.abyssme.gnex.GnexLibrary"; break;
+            case 58: provider = "io.github.eriark.abyssme.gp2x.CaanooLibrary"; break;
+            case 56: provider = "io.github.eriark.abyssme.gp2x.Gp2xLibrary"; break;
+            case 55: provider = "io.github.eriark.abyssme.brew.ZeeboLibrary"; break;
+            case 54: provider = "io.github.eriark.abyssme.brew.BrewLibrary"; break;
+            case 53: provider = "io.github.eriark.abyssme.gameking.LeapsterLibrary"; break;
+            case 52: provider = "io.github.eriark.abyssme.gameking.VSmileLibrary"; break;
+            case 43: provider = "io.github.eriark.abyssme.gameking.GameComLibrary"; break;
+            case 42: provider = "io.github.eriark.abyssme.gameking.RZoneLibrary"; break;
+            case 41: provider = "io.github.eriark.abyssme.gameking.TigerLibrary"; break;
+            case 40: provider = "io.github.eriark.abyssme.gamewatch.WatchLibrary"; break;
+            case 39: provider = "io.github.eriark.abyssme.gameking.TamaLibrary"; break;
+            case 38: provider = "io.github.eriark.abyssme.gameking.BrickLibrary"; break;
+            case 37: provider = "io.github.eriark.abyssme.gameking.MicrovisionLibrary"; break;
+            case 36: provider = "io.github.eriark.abyssme.makecode.ArcadeLibrary"; break;
+            case 35: provider = "io.github.eriark.abyssme.tizen.TizenLibrary"; break;
             case 32: provider = "io.github.eriark.abyssme.espboy.EspboyLibrary"; break;
             case 31: provider = "io.github.eriark.abyssme.thumby.ThumbyColorLibrary"; break;
             case 28: provider = "io.github.eriark.abyssme.gameking.HartungLibrary"; break;
@@ -54,7 +77,12 @@ public final class ExternalLibrary {
         } catch (ReflectiveOperationException e) { throw new IOException("Cannot load handheld library", e); }
     }
     public abstract static class Item extends AppItem {
-        protected Item(String path, String title, String platform, String phone) { super(path, title, platform, phone); }
+        private final String importedTitle;
+        protected Item(String path, String title, String platform, String phone) {
+            super(path, title, platform, phone);
+            importedTitle = title;
+        }
+        public String archiveTitle() { return importedTitle; }
         public int platformId() { return getAuthor() != null && getAuthor().toLowerCase(Locale.ROOT).contains("n-gage") ? 4 : 3; }
         public abstract void launch(Activity activity, boolean systemSettings);
         public void removePackage() throws IOException { throw new IOException("Use the system uninstall screen"); }
@@ -87,6 +115,33 @@ public final class ExternalLibrary {
         if (BuildConfig.GAMEBUINO_PROBE) games.addAll(packageProvider(26).read(context));
         if (BuildConfig.POKITTO_PROBE) games.addAll(packageProvider(27).read(context));
         if (BuildConfig.THUMBY_PROBE) games.addAll(packageProvider(30).read(context));
+        if (BuildConfig.ZODIAC_PROBE) games.addAll(packageProvider(49).read(context));
+        if (BuildConfig.NEWTON_PROBE) games.addAll(packageProvider(48).read(context));
+        if (BuildConfig.PSION_PROBE) games.addAll(packageProvider(47).read(context));
+        if (BuildConfig.PICOPAD_PROBE) games.addAll(packageProvider(46).read(context));
+        if (BuildConfig.PEWPEW_PROBE) games.addAll(packageProvider(45).read(context));
+        if (BuildConfig.PLAYDATE_PROBE) games.addAll(packageProvider(44).read(context));
+        if (BuildConfig.GNEX_PROBE) games.addAll(packageProvider(59).read(context));
+        if (BuildConfig.GP2X_PROBE) {
+            games.addAll(packageProvider(56).read(context));
+            if (BuildConfig.WIZ_PROBE) games.addAll(packageProvider(57).read(context));
+            if (BuildConfig.CAANOO_PROBE) games.addAll(packageProvider(58).read(context));
+        }
+        if (BuildConfig.BREW_PROBE) {
+            games.addAll(packageProvider(54).read(context));
+            games.addAll(packageProvider(55).read(context));
+        }
+        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(53).read(context));
+        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(52).read(context));
+        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(43).read(context));
+        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(42).read(context));
+        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(41).read(context));
+        if (BuildConfig.GAMEWATCH_PROBE) games.addAll(packageProvider(40).read(context));
+        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(39).read(context));
+        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(38).read(context));
+        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(37).read(context));
+        if (BuildConfig.MAKECODE_PROBE) games.addAll(packageProvider(36).read(context));
+        if (BuildConfig.TIZEN_PROBE) games.addAll(packageProvider(35).read(context));
         if (BuildConfig.ESPBOY_PROBE) games.addAll(packageProvider(32).read(context));
         if (BuildConfig.THUMBY_COLOR_PROBE) games.addAll(packageProvider(31).read(context));
         if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(28).read(context));

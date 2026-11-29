@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archive_online">Información en línea</string>
+    <string name="archive_disclosure">La búsqueda envía título, plataforma, proveedor, versión e idioma. Las fichas guardadas se leen sin conexión.</string>
+    <string name="archive_loading">Buscando información del juego…</string>
+    <string name="archive_wait">La búsqueda continúa. Puedes volver cuando quieras.</string>
+    <string name="archive_timeout">El archivo tardó demasiado en responder.</string>
+    <string name="archive_unavailable">No se pudo acceder al archivo. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="archive_busy">El archivo está ocupado. Inténtalo más tarde.</string>
+    <string name="archive_missing">No hay una entrada verificada para esta edición.</string>
+    <string name="archive_ambiguous">Las fuentes no identifican esta edición con certeza.</string>
+    <string name="archive_saved">Se muestra el resultado guardado.</string>
+    <string name="archive_local">Se muestran los datos del juego instalado.</string>
+    <string name="archive_unconfigured">El archivo en línea no está disponible en esta compilación.</string>
+    <string-array name="archive_fields">
+        <item>Desarrollador</item>
+        <item>Distribuidor</item>
+        <item>Año de lanzamiento</item>
+        <item>Género</item>
+    </string-array>
+</resources>

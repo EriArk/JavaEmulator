@@ -63,6 +63,24 @@ android {
         resValue 'string', 'app_name', rootProject.name
         // Legacy build flag retained for old test/source consumers. All builds are adaptive.
         buildConfigField 'boolean', 'HANDHELD_MODE', 'false'
+        buildConfigField 'String', 'GAME_ARCHIVE_URL', groovy.json.JsonOutput.toJson(providers.gradleProperty('gameArchiveUrl').getOrElse('https://abyssme-archive.abysstail.art/v1/card'))
+        buildConfigField 'boolean', 'JSKY_PROBE', 'false'
+        manifestPlaceholders.enableDojaDescriptor = 'false'
+        buildConfigField 'boolean', 'DOJA_PROBE', 'false'
+        buildConfigField 'boolean', 'EZPLUS_PROBE', 'false'
+        buildConfigField 'boolean', 'GP2X_PROBE', 'false'
+        buildConfigField 'boolean', 'WIZ_PROBE', 'false'
+        buildConfigField 'boolean', 'GNEX_PROBE', 'false'
+        buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
+        buildConfigField 'boolean', 'BREW_PROBE', 'false'
+        buildConfigField 'boolean', 'ZODIAC_PROBE', 'false'
+        buildConfigField 'boolean', 'NEWTON_PROBE', 'false'
+        buildConfigField 'boolean', 'PSION_PROBE', 'false'
+        buildConfigField 'boolean', 'PICOPAD_PROBE', 'false'
+        buildConfigField 'boolean', 'PEWPEW_PROBE', 'false'
+        buildConfigField 'boolean', 'PLAYDATE_PROBE', 'false'
+        buildConfigField 'boolean', 'TIZEN_PROBE', 'false'
+        buildConfigField 'boolean', 'MAKECODE_PROBE', 'false'
         buildConfigField 'boolean', 'ASHA_PROBE', 'false'
         buildConfigField 'String', 'DISTRIBUTION', '"' + (armv7 ? 'ARMv7' : symbianEnabled ? 'ARM64' : 'Java/Mophun') + '"'
         buildConfigField 'boolean', 'EXPERIMENTAL_MULTIPLAYER', 'true'
@@ -70,6 +88,7 @@ android {
         buildConfigField 'boolean', 'SUPERVISION_PROBE', (findProject(':supervision-probe') != null).toString()
         buildConfigField 'boolean', 'MEGADUCK_PROBE', (findProject(':megaduck-probe') != null).toString()
         buildConfigField 'boolean', 'GAMATE_PROBE', (findProject(':gamate-probe') != null).toString()
+        buildConfigField 'boolean', 'GAMEWATCH_PROBE', (findProject(':gamewatch-probe') != null).toString()
         buildConfigField 'boolean', 'GAMEKING_PROBE', (findProject(':gameking-probe') != null).toString()
         buildConfigField 'boolean', 'MRE_PROBE', (findProject(':mre-probe') != null).toString()
         buildConfigField 'boolean', 'WEBOS_PROBE', (findProject(':webos-probe') != null).toString()
@@ -131,6 +150,8 @@ android {
                     ((m3gReleaseCheck || symbianReleaseCheck) ? signingConfigs.debug : signingConfigs.release)
         }
         debug {
+            if (providers.gradleProperty('gameArchiveDebugUrl').isPresent())
+                buildConfigField 'String', 'GAME_ARCHIVE_URL', groovy.json.JsonOutput.toJson(providers.gradleProperty('gameArchiveDebugUrl').get())
             applicationIdSuffix '.debug'
             pseudoLocalesEnabled true
             jniDebuggable true
@@ -247,6 +268,8 @@ android {
         androidTest.assets.srcDir rootProject.file('test-games/sudoku-j2me')
     }
 }
+
+apply from: rootProject.file('archive/platform-history/assets.gradle')
 
 if (symbianEnabled) {
     if (symbianExperiment || symbianReleaseCheck) {
@@ -477,6 +500,15 @@ if (findProject(':gameking-probe') != null) {
     android.sourceSets.debug.java.srcDir rootProject.file('engines/gameking/host')
     android.sourceSets.androidTest.java.srcDir rootProject.file('engines/gameking/tests')
 }
+if (findProject(':gamewatch-probe') != null) {
+    if (armv7) throw new GradleException('The Game & Watch integration requires ARM64')
+    android.defaultConfig.ndk.abiFilters 'arm64-v8a'
+    android.variantFilter { v -> v.ignore = v.buildType.name != 'debug' || !(v.flavors*.name == ['fdroid']) }
+    android.buildTypes.debug.applicationIdSuffix = findProject(':dingoo-probe') != null ? '.dingoocheck.debug' : '.gamewatchcheck.debug'
+    dependencies.add('debugImplementation', project(':gamewatch-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/gamewatch/host')
+    android.sourceSets.androidTest.java.srcDir rootProject.file('engines/gamewatch/tests')
+}
 
 if (findProject(':mre-probe') != null) {
     if (armv7) throw new GradleException('The MRE integration requires ARM64')
@@ -487,7 +519,7 @@ if (findProject(':mre-probe') != null) {
     android.sourceSets.debug.java.srcDir rootProject.file('engines/mre/host')
 }
 
-if (findProject(':espboy-probe') != null || findProject(':thumby-probe') != null || findProject(':webos-probe') != null || findProject(':b2g-probe') != null || findProject(':portfolio-probe') != null || findProject(':gamebuino-probe') != null) {
+if (findProject(':makecode-probe') != null || findProject(':tizen-probe') != null || findProject(':espboy-probe') != null || findProject(':thumby-probe') != null || findProject(':webos-probe') != null || findProject(':b2g-probe') != null || findProject(':portfolio-probe') != null || findProject(':gamebuino-probe') != null) {
     android.sourceSets.debug.assets.srcDir rootProject.file('engines/webgames/assets')
 }
 
@@ -592,4 +624,100 @@ if (providers.gradleProperty('ashaProbe').orNull == 'true') {
     android.buildTypes.debug.buildConfigField 'boolean', 'ASHA_PROBE', 'true'
     android.sourceSets.debug.java.srcDir rootProject.file('engines/asha/java')
     android.sourceSets.androidTest.java.srcDir rootProject.file('engines/asha/tests')
+}
+
+if (providers.gradleProperty('jskyProbe').orNull == 'true') {
+    android.buildTypes.debug.buildConfigField 'boolean', 'JSKY_PROBE', 'true'
+    dependencies.add('debugImplementation', project(':jsky-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/jsky/java')
+    android.sourceSets.debug.res.srcDir rootProject.file('engines/jsky/res')
+}
+
+if (providers.gradleProperty('pewpewProbe').orNull == 'true') {
+    if (providers.gradleProperty('thumbyColorProbe').orNull != 'true')
+        throw new GradleException('PewPew needs the shared MicroPython runtime (-PthumbyColorProbe=true)')
+    android.buildTypes.debug.buildConfigField 'boolean', 'PEWPEW_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/pewpew/host')
+    android.sourceSets.androidTest.java.srcDir rootProject.file('engines/pewpew/tests')
+    android.sourceSets.debug.assets.srcDir rootProject.file('engines/pewpew/assets')
+}
+if (findProject(':zodiac-probe') != null) {
+    if (findProject(':palm-probe') == null) throw new GradleException('Zodiac uses the Palm native Android host. Enable palmProbe as well.')
+    dependencies.add('debugImplementation', project(':zodiac-probe'))
+    android.buildTypes.debug.buildConfigField 'boolean', 'ZODIAC_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/zodiac/host')
+    android.sourceSets.debug.jniLibs.srcDir rootProject.file('build/zodiac/jni')
+    android.sourceSets.debug.res.srcDir rootProject.file('build/zodiac/res')
+}
+if (findProject(':newton-probe') != null) {
+    dependencies.add('debugImplementation', project(':newton-probe'))
+    android.buildTypes.debug.buildConfigField 'boolean', 'NEWTON_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/newton/host')
+    android.sourceSets.debug.jniLibs.srcDir rootProject.file('build/newton/jni')
+    android.sourceSets.debug.res.srcDir rootProject.file('build/newton/res')
+}
+if (providers.gradleProperty('psionProbe').orNull == 'true') {
+    dependencies.add('debugImplementation', project(':psion-probe'))
+    android.buildTypes.debug.buildConfigField 'boolean', 'PSION_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/psion/host')
+    android.sourceSets.debug.jniLibs.srcDir rootProject.file('build/psion/jni')
+    android.sourceSets.debug.res.srcDir rootProject.file('build/psion/res')
+    android.packagingOptions.jniLibs.useLegacyPackaging = true
+    dependencies.add('debugImplementation', files(rootProject.file('build/psion/Qt6Android.jar')))
+}
+if (findProject(':picopad-probe') != null) {
+    if (providers.gradleProperty('thumbyColorProbe').orNull != 'true')
+        throw new GradleException('PicoPad uses the shared Python package host (-PthumbyColorProbe=true)')
+    android.buildTypes.debug.buildConfigField 'boolean', 'PICOPAD_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/picopad/host')
+    android.sourceSets.androidTest.java.srcDir rootProject.file('engines/picopad/tests')
+    dependencies.add('debugImplementation', project(':picopad-probe'))
+}
+if (findProject(':playdate-probe') != null) {
+    android.buildTypes.debug.buildConfigField 'boolean', 'PLAYDATE_PROBE', 'true'
+    dependencies.add('debugImplementation', project(':playdate-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/playdate/host')
+    android.sourceSets.androidTest.java.srcDir rootProject.file('engines/playdate/tests')
+}
+if (findProject(':tizen-probe') != null) {
+    android.buildTypes.debug.buildConfigField 'boolean', 'TIZEN_PROBE', 'true'
+    dependencies.add('debugImplementation', project(':tizen-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/tizen/host')
+}
+if (findProject(':makecode-probe') != null) {
+    android.buildTypes.debug.buildConfigField 'boolean', 'MAKECODE_PROBE', 'true'
+    dependencies.add('debugImplementation', project(':makecode-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/makecode/host')
+}
+
+if (providers.gradleProperty('dojaProbe').orNull == 'true') {
+    android.buildTypes.debug.manifestPlaceholders.enableDojaDescriptor = 'true'
+    android.buildTypes.debug.buildConfigField 'boolean', 'DOJA_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/doja/java')
+    android.sourceSets.debug.res.srcDir rootProject.file('engines/doja/res')
+    android.sourceSets.debug.assets.srcDir rootProject.file('engines/doja/assets')
+}
+
+if (findProject(':gnex-probe') != null) {
+    dependencies.add('debugImplementation', project(':gnex-probe'))
+    android.buildTypes.debug.buildConfigField 'boolean', 'GNEX_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/gnex/host')
+}
+if (findProject(':gp2x-probe') != null) {
+    dependencies.add('debugImplementation', project(':gp2x-probe'))
+    android.buildTypes.debug.buildConfigField 'boolean', 'GP2X_PROBE', 'true'
+    android.buildTypes.debug.buildConfigField 'boolean', 'WIZ_PROBE', rootProject.file('build/gp2x/assets/gp2x/wiz.img').isFile().toString()
+    android.buildTypes.debug.buildConfigField 'boolean', 'CAANOO_PROBE', rootProject.file('build/gp2x/assets/gp2x/caanoo.img').isFile().toString()
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/gp2x/host')
+}
+if (findProject(':brew-probe') != null) {
+    android.packagingOptions.jniLibs.pickFirsts.add('lib/arm64-v8a/libc++_shared.so')
+    dependencies.add('debugImplementation', project(':brew-probe'))
+    android.buildTypes.debug.buildConfigField 'boolean', 'BREW_PROBE', 'true'
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/brew/host')
+}
+if (providers.gradleProperty('ezplusProbe').orNull == 'true') {
+    android.buildTypes.debug.buildConfigField 'boolean', 'EZPLUS_PROBE', 'true'
+    android.sourceSets.debug.res.srcDir rootProject.file('engines/ezplus/res')
+    android.sourceSets.debug.assets.srcDir rootProject.file('engines/ezplus/assets')
 }

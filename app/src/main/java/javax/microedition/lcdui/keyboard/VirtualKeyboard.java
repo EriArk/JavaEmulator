@@ -180,6 +180,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 	private boolean controlsEnabled = true;
 
 	public void setControlsEnabled(boolean enabled) {
+		enabled |= touchDeck.compactKeypadOpen() && settings.getTouchVisibility() != ru.playsoftware.j2meloader.input.DeviceControls.OFF;
 		if (controlsEnabled == enabled) return;
 		cancel();
 		controlsEnabled = enabled;
@@ -828,7 +829,8 @@ public class VirtualKeyboard implements Overlay, Runnable {
 		return controlsEnabled && !hasTouchDeck() && (layoutVariant == TYPE_PHONE || layoutVariant == TYPE_PHONE_ARROWS);
 	}
 
-	public boolean hasTouchDeck() { return settings.touchLayout != null && settings.touchLayout != 2; }
+	public ru.playsoftware.j2meloader.input.TouchDeck getTouchDeck() { return touchDeck; }
+	public boolean hasTouchDeck() { return touchDeck.compactMode() || settings.touchLayout != null && settings.touchLayout != 2; }
 
 	public RectF getGameArea(float width, float height) { return touchDeck.gameArea(width, height); }
 

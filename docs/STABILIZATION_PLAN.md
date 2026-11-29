@@ -26,11 +26,11 @@ Evidence: [0.7 Beta 1 checks](releases/v0.7.0-beta.1-checks.md),
 
 ## Proposed Next Development Pass
 
-1. Identify/reproduce #52's launch failure and resume #48's unresolved N95
-   startup investigation. A failure before LCD selection is not proof of an LCD cause.
-2. Continue #50 only within proven guest-mode capabilities; preserve original
+1. Implement [#116](https://github.com/EriArk/JavaEmulator/issues/116), the optional compact in-game toolbar and numeric keypad.
+2. Identify/reproduce #52's reported launch failure.
+3. Continue #50 only within proven guest-mode capabilities; preserve original
    phone data and avoid arbitrary-resolution or universal-widescreen claims.
-3. Implement #51's small support-link task after verifying the official destinations.
+4. Implement #51's small support-link task after verifying the official destinations.
 
 This is a proposed order, not a promised release scope. #44 new-platform work
 remains deferred by the existing maintainer decision. Additional languages remain

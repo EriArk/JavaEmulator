@@ -10,5 +10,8 @@ final class GameKingCore {
     static native void pause(boolean paused);
     static native boolean frame(int[] pixels);
     static native boolean exited();
+    static native int displaySlot();
+    static native void pen(int cell);
+    static native void paddle(int value);
     static native void button(int id, boolean down);
 }

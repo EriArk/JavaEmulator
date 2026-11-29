@@ -1,0 +1,26 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="io.github.eriark.abyssme.tizen.TizenGameActivity"
+            android:exported="false" android:process=":tizen"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity-alias android:name="io.github.eriark.abyssme.tizen.OpenWidget"
+            android:targetActivity="ru.playsoftware.j2meloader.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="file"/><data android:scheme="content"/>
+                <data android:mimeType="application/widget"/>
+                <data android:mimeType="application/x-widget"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="content"/><data android:scheme="file"/>
+                <data android:host="*"/><data android:mimeType="*/*"/>
+                <data android:pathPattern=".*\\.wgt"/><data android:pathPattern=".*\\.WGT"/>
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

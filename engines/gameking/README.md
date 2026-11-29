@@ -1,4 +1,4 @@
-# TimeTop GameKing, Hartung Game Master and Epoch Game Pocket Computer
+# TimeTop GameKing, Hartung Game Master, Epoch Game Pocket Computer, Microvision and Brick Game
 
 The optional ARM64 F-Droid debug integration runs the GM-218 and GM-220 in the GameKing tab. Add the matching BIOS through the normal import action. Opening a BIOS card starts its built-in software. A cartridge can be a raw BIN, a GK file or an individual game ZIP. To index a collection containing game ZIPs, extract the outer archive into a folder and add that folder to the library. The GM-218 and GM-220 firmware files can coexist.
 
@@ -12,9 +12,21 @@ The same build adds a separate Game Master tile and library. Import `gmaster.zip
 
 Import `gamepock.zip` or `egpcboot.bin` once. Opening its library card runs the built-in graphics editor and sliding puzzle without a cartridge. Import cartridge BIN, ROM or EGPC files, or an individual game ZIP. A cartridge uses the installed system ROM and its own profile and save-state directory. The touch layout and physical mapping editor expose the D-pad, four numbered buttons, Select and Start. The global profile editor includes the Epoch button set. [Retroid verification](../../docs/checks/2026-11-22-epoch.md).
 
+## Milton Bradley Microvision
+
+The same optional module runs the cartridge MCU and 16 × 16 display without a console BIOS. Import an individual cartridge ZIP or raw image. The supplied Super Blockbuster archive uses labeled Speed and Go controls and a rotary paddle. [Import formats, source pins and device verification](../../docs/checks/2026-11-28-microvision.md).
+
+## Brick Game
+
+Import the complete E-23 Plus Mark II set from the Brick Game shelf. Its program, melody ROM and LCD artwork supply everything needed to play. The build script backports Holtek audio support and applies the E-23 melody and noise settings. [Device verification and sources](../../docs/checks/2026-11-28-brick-game.md).
+
+## Tamagotchi P1 / P2
+
+The same optional build packages a separate TamaLIB-based native library for the two original pets. Import either generation’s program, or a ROM ZIP. Each pet persists independently. To enable Android care notifications for a pet, open **Game menu → More → Turn on pet alerts**. [Implementation and Retroid checks](../../docs/checks/2026-11-28-tamagotchi.md).
+
 ## Build
 
-Start with libretro/mame at commit `5f5a07748ce5c239c4118463ce8e6473743d4859`. Rebuild the native libraries when updating an older GameKing checkout. The MAME subset includes the GameKing, Game Master and Epoch Game Pocket Computer drivers and registers four machines. The libretro core uses the software renderer. The native build needs GNU Make, Python 3, the host tools required by MAME and the Android NDK (validated with r28c on Linux).
+Start with libretro/mame at commit `5f5a07748ce5c239c4118463ce8e6473743d4859`. Rebuild the native libraries when updating an older GameKing checkout. The MAME subset includes drivers for GameKing, Game Master, Epoch Game Pocket Computer, Microvision, Brick Game and the SM5xx handhelds. The Game & Watch shelf uses the SM5A driver for [original Ball](../../docs/checks/2026-11-28-ball.md). The libretro core uses the software renderer. The native build needs GNU Make, Python 3, the host tools required by MAME and the Android NDK (validated with r28c on Linux).
 
 ```sh
 git -C /path/to/mame checkout 5f5a07748ce5c239c4118463ce8e6473743d4859
@@ -23,3 +35,29 @@ engines/gameking/build-native.sh /path/to/mame
 ```
 
 The native build copies upstream COPYING and legal texts into the APK. The source checkout, user firmware, games and compiled libraries stay outside Git. The GameKing driver flags imperfect sound on GM-218 and GM-220. [Pinned source and terms](https://github.com/libretro/mame/tree/5f5a07748ce5c239c4118463ce8e6473743d4859) · [GameKing driver](https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/gameking.cpp) · [Game Master driver](https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/gmaster.cpp) · [Epoch driver](https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/epoch/gamepock.cpp) · [Sticker attribution](bridge/src/main/assets/licenses/gameking-art.txt).
+
+## Tiger LCD
+
+The Tiger LCD shelf recognizes the three regions of Batman: The Animated Series (Tiger 72-505, `tbatmana`) inside a ZIP. Import the ROM ZIP with **Add games**. To add the printed city behind the LCD segments, choose **Install system files** on the Tiger LCD shelf and select the separate artwork ZIP containing `bg.jpg` and `default.lay`. The original controls, reversible checkpoints and game previews use the shared handheld frontend. [Retroid check](../../docs/checks/2026-11-28-tiger-lcd.md).
+
+## Tiger R-Zone
+
+Choose **Add games** on the R-Zone shelf and select a cartridge ZIP. Toshinden and Indy 500 use a program and an LCD segment SVG. Batman Forever also needs its cartridge melody. The built-in HeadGear layout supplies the red backlight. The four face buttons map to A, B, C and D. Start, Select, Pause, Sound and both power buttons are available in the touch deck and controller mapper. [Retroid cartridge check](../../docs/checks/2026-11-28-rzone.md).
+
+## Tiger Game.com
+
+Choose **Install system files** for the original Game.com's 4 KiB `internal.bin` and 256 KiB `external.bin`, individually or together in a ZIP. A new library card opens the built-in applications. Use **Add games** for loose BIN or TGC cartridges, cartridge ZIPs, or a ZIP collection with individual cartridge ZIPs inside. A collection can install the firmware and games together. The library extracts each available cartridge label for the game list.
+
+Open a cartridge, then select **Cartridge** on the firmware desktop. For two games, open **Game menu → More → Cartridge slot 2**, choose another installed cartridge and select it on the original firmware screen. Choose **Empty slot** to return to the single-cartridge game and its checkpoint. Each cartridge pairing keeps separate state. The common controls page supports hardware button mapping and controller touch zones. [Retroid check](../../docs/checks/2026-11-28-gamecom.md).
+
+## V.Smile Pocket
+
+Use the V.Smile Pocket shelf to add a cartridge BIN, U1, U3, VSMILE or ZIP. Its system file action accepts the V.Smile 1.00, 1.02 and 1.03 firmware and recognizes the byte-swapped 1.03 dump. If several revisions are installed, the runtime selects the newest supported revision. The common game menu provides controller mapping, touch layout, display settings and a checkpoint for each game. [Retroid check](../../docs/checks/2026-11-29-vsmile.md)
+
+## LeapFrog Leapster
+
+The optional combined ARM64 build runs original Leapster cartridges from raw BIN files or individual game ZIPs. Install the original console BIOS once through the Leapster shelf. At first boot tap the five targets to calibrate the stylus. Exiting the game saves console settings for the next cartridge. Each game retains its own cartridge EEPROM and checkpoint. The common controls page provides A, B, the D-pad, Pause, Hint, Home, physical remapping and controller touch zones.
+
+Leapster 2 uses the same shelf and cartridges. Import a BIOS BIN or ZIP through the shelf and use **Game menu → More → Console model** to select the hardware for each game. A new Leapster 2 comes with virtual-panel calibration. The model selection persists and each game keeps separate checkpoints for each model. [Leapster 2 checks](../../docs/checks/2026-11-29-leapster2.md)
+
+The native patch backports Alice Shelton and David Haywood’s Leapster driver, cartridge bus, sound and ARC CPU changes from MAME. Local changes connect the Android stylus, allow factory calibration on a blank system, select the EEPROM board for raw images and adapt LCD configuration to the pinned libretro core. Upstream license and copyright headers are retained. [Upstream revision](https://github.com/mamedev/mame/tree/b3e964c2f12e78b6ab250a69f21bca74beec4f3a) · [Retroid check](../../docs/checks/2026-11-29-leapster.md)

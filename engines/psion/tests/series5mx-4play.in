@@ -1,0 +1,28 @@
+step 1630
+tap 646 262
+step 64
+tap 100 164
+step 200
+card
+step 1200
+tap 16 25
+tap 197 20
+tap 310 122
+tap 475 150
+step 280
+tap 97 35
+tap 97 35
+step 900
+key 3
+step 1600
+rgb installer.ppm
+key 3
+step 70
+tap 646 262
+step 90
+tap 100 164
+step 400
+rgb config.ppm
+tap 286 207
+step 320
+rgb board.ppm

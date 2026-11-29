@@ -11,8 +11,8 @@
     <string name="product_help_online">Сетевая игра\nКомнаты Fluxer и Java-игра по Bluetooth через интернет находятся на ранней экспериментальной стадии с низкой совместимостью. Обоим игрокам нужно одно и то же поддерживаемое издание игры. Доступное лобби не гарантирует, что игра или сеть будут работать.</string>
     <string name="game_info_external">Платформа: %1$s\nТелефон: %2$s</string>
     <string name="game_info_mophun">Платформа: Mophun\nВерсия: %1$s</string>
-    <string name="game_info_java">Платформа: Java ME\nВерсия: %1$s\nРазработчик: %2$s</string>
-    <string name="game_info_unreadable">Платформа: Java ME\nВерсия: недоступна\nНе удалось прочитать сведения об установленной игре.</string>
+    <string name="game_info_java">Платформа: %3$s\nВерсия: %1$s\nРазработчик: %2$s</string>
+    <string name="game_info_unreadable">Платформа: %1$s\nВерсия: недоступна\nНе удалось прочитать сведения об установленной игре.</string>
     <string name="game_info_missing">Не указано</string>
     <string name="product_website">Сайт AbyssTail</string>
     <string name="product_link_unavailable">Не удалось открыть ссылку</string>

@@ -1,0 +1,15 @@
+diff --git a/core/windermere.cpp b/core/windermere.cpp
+index 188c671..d47b989 100644
+--- a/core/windermere.cpp
++++ b/core/windermere.cpp
+@@ -2351,7 +2351,9 @@ void Emulator::executeUntil(int64_t cycles) {
+ 		// completes and the file server waits for ever. It hit about one
+ 		// boot in two of Doom's WAD loads, depending on the RTC seed.
+ 		uint32_t cpuMode = getCPSR() & 0x1F;
+-		if (cfDirectInvoke && cfDirectInvokeThis && cfCard.inserted() &&
++		// On the 5mx, a nested retry callback can shift a sector in the
++		// middle of a SIS read. Let the guest service its own CF timer.
++		if (variant() != Variant::Mx5 && cfDirectInvoke && cfDirectInvokeThis && cfCard.inserted() &&
+ 		    cfCard.irqAsserted() &&
+ 		    (interruptMask & (1u << EINT3)) == 0 &&
+ 		    (cpuMode == 0x1B || cpuMode == 0x10) &&

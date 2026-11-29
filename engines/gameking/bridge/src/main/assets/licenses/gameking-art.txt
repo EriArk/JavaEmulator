@@ -9,3 +9,44 @@ CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 Epoch Game Pocket Computer photograph by Evan-Amos, adapted for the platform launcher.
 https://commons.wikimedia.org/wiki/File:Epoch-Game-Pocket-Computer-FL.jpg
 Public domain.
+
+Microvision photograph by Evan-Amos, adapted for the platform launcher.
+https://commons.wikimedia.org/wiki/File:Milton-Bradley-Microvision-Handheld-FL.jpg
+Public domain. The Microvision cartridge catalog is from the pinned MAME source (CC0-1.0).
+
+E-23 Plus Mark II device drawing and hardware mask values: azya52 / BrickEmuPy, CC0-1.0. The sticker uses a dimmed LCD and reduced size.
+https://github.com/azya52/BrickEmuPy/tree/07fca03ac50ce39e13190de4f058ed65d5b6af22
+HT1130 sound backport: MAME commit 74875f30a743b98d01efeeae0c760b515f4d954b, BSD-3-Clause, with AbyssME keypad and LCD configuration.
+
+Original Bandai Tamagotchi photograph by Tomasz Sienicki (tsca), cut out and resized for the platform launcher.
+https://commons.wikimedia.org/wiki/File:Tamagotchi_0124_ubt.jpeg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+TamaLIB CPU and hardware by Jean-Christophe Rona. GPL-2.0-or-later.
+https://github.com/jcrona/tamalib/tree/ce304d55f9a73c60232ce3f552e7983db3fa399c
+
+Tiger LCD, Batman: The Animated Series (model 72-505)
+Cabinet photograph from Arcade Database / progetto-SNAPS. Private build asset.
+https://adb.arcadeitalia.net/media/mame.current/cabinets/tbatmana.png
+The SM511 machine driver credits hap and Henrik Algestam (BSD-3-Clause).
+The program, melody, LCD segment mask and optional background are installed separately.
+
+Tiger R-Zone HeadGear photograph by Evan-Amos, public domain.
+https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg
+R-Zone driver by hap (BSD-3-Clause), with hardware research by Sean Riddle.
+R-Zone internal backlight layout by hap (CC0-1.0).
+https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/rzone.cpp
+
+Tiger Game.com photograph by Evan-Amos, public domain.
+https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg
+Game.com driver by Wilbert Pol and Robbbert (BSD-3-Clause), libretro/MAME.
+https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/tiger/gamecom.cpp
+
+V.Smile Cyber Pocket sticker adapted from a photograph by Miguel Durán, Museo8bits.
+https://commons.wikimedia.org/wiki/File:V.Smile_Cyber_Pocket_WP_20221020_09_59_00_Pro.jpg
+Photo and adaptation licensed under CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+V.Smile cartridge recognition uses CRCs from the pinned MAME vsmile_cart and vsmilem_cart software lists.
+
+Leapster sticker adapted from a photograph by Raimond Spekking.
+https://commons.wikimedia.org/wiki/File:LeapFrog_Leapster-0593.jpg
+Photo and adaptation licensed under CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+Leapster cartridge CRCs come from the MAME Leapster software list.

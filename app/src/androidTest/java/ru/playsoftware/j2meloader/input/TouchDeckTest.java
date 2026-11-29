@@ -1,5 +1,6 @@
 package ru.playsoftware.j2meloader.input;
 
+import ru.playsoftware.j2meloader.ui.AppPalette;
 import android.graphics.RectF;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -75,7 +76,7 @@ public class TouchDeckTest {
                 Context palette = TouchAppearance.palette(light, profile);
                 for (int i = 0; i < root.getChildCount(); i++) {
                     android.widget.ImageButton button = (android.widget.ImageButton) root.getChildAt(i);
-                    assertEquals(palette.getColor(R.color.text_primary),
+                    assertEquals(AppPalette.color(palette, R.color.text_primary),
                             androidx.core.widget.ImageViewCompat.getImageTintList(button).getDefaultColor());
                     for (boolean pressed : new boolean[]{false, true}) {
                         button.setPressed(pressed);
@@ -83,7 +84,7 @@ public class TouchDeckTest {
                         background.setBounds(0, 0, 96, 96);
                         Bitmap bitmap = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888);
                         background.draw(new Canvas(bitmap));
-                        assertEquals(palette.getColor(pressed ? R.color.touch_surface : R.color.touch_button), bitmap.getPixel(48, 48));
+                        assertEquals(AppPalette.color(palette, pressed ? R.color.touch_surface : R.color.touch_button), bitmap.getPixel(48, 48));
                         bitmap.recycle();
                     }
                     button.performClick();
@@ -100,6 +101,54 @@ public class TouchDeckTest {
             public void repeat(int code) { events.add("r"+code); }
             public void feedback() { }
             public void invalidate() { }
+        });
+    }
+    @Test public void splitKeypadKeepsAllKeysAndIndependentTouchHolds() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            ProfileModel profile = new ProfileModel();
+            profile.touchLayout = TouchDeck.SPLIT;
+            ArrayList<String> events = new ArrayList<>();
+            TouchDeck deck = create(profile, events);
+            for (int[] dimensions : new int[][]{{360, 800}, {620, 540}, {800, 360}}) {
+                int w = dimensions[0], h = dimensions[1];
+                deck.layout(w, h);
+                RectF game = deck.gameArea(w, h);
+                assertEquals(23, deck.getKeys().size());
+                for (TouchDeck.Key key : deck.getKeys()) {
+                    assertTrue(new RectF(0, 0, w, h).contains(key.bounds));
+                    assertFalse(RectF.intersects(game, key.bounds));
+                }
+                TouchDeck.Key left = key(deck, "1"), soft = key(deck, "L"), right = key(deck, "R");
+                assertEquals(left.bounds.top, soft.bounds.top, .01f);
+                assertTrue(left.bounds.right <= soft.bounds.left);
+                assertFalse(deck.containsKey((soft.bounds.right + right.bounds.left) / 2, soft.bounds.centerY()));
+                for (char digit : "123456789*0#".toCharArray())
+                    assertArrayEquals(new int[]{digit}, key(deck, String.valueOf(digit)).codes);
+                TouchDeck.Key diagonal = key(deck, "↗"), fire = key(deck, "F");
+                events.clear();
+                deck.down(0, diagonal.bounds.centerX(), diagonal.bounds.centerY());
+                deck.down(1, fire.bounds.centerX(), fire.bounds.centerY());
+                deck.up(0);
+                assertTrue(events.contains("+-1") && events.contains("+-4") && events.contains("+-5"));
+                assertFalse(events.contains("--5"));
+                deck.up(1);
+                assertEquals("--5", events.get(events.size() - 1));
+                profile.splitDpadLeft = true;
+                deck.layout(w, h);
+                assertTrue(key(deck, "R").bounds.right <= key(deck, "1").bounds.left);
+                assertTrue(key(deck, "1").bounds.right <= key(deck, "2").bounds.left + .01f);
+                assertArrayEquals(new int[]{-1, -4}, key(deck, "↗").codes);
+                assertEquals(game, deck.gameArea(w, h));
+                profile.splitDpadLeft = false;
+            }
+            profile.touchKeypadOverlay = true;
+            deck.attachCompactBar();
+            profile.compactGameBar = true;
+            deck.setCompactKeypad(true);
+            assertEquals(23, deck.getKeys().size());
+            assertEquals(new RectF(0, 0, 800, 360), deck.gameArea(800, 360));
+            deck.setCompactKeypad(false);
+            assertTrue(deck.getKeys().stream().noneMatch(k -> k.label.equals("F")));
         });
     }
     @Test public void layoutsReserveGameAreaAndDoNotOverlap() {
@@ -202,12 +251,10 @@ public class TouchDeckTest {
                     deck.down(0, five.bounds.centerX(), five.bounds.centerY());
                     for (int theme : new int[]{TouchDeck.THEME_DARK, TouchDeck.THEME_LIGHT, TouchDeck.THEME_APP, 99}) {
                         profile.touchTheme = theme;
-                        int effective = theme == TouchDeck.THEME_DARK ? Configuration.UI_MODE_NIGHT_YES
-                                : theme == TouchDeck.THEME_LIGHT ? Configuration.UI_MODE_NIGHT_NO : night;
                         Bitmap bitmap = Bitmap.createBitmap(360, 640, Bitmap.Config.ARGB_8888);
                         try {
                             deck.draw(new Canvas(bitmap));
-                            assertEquals(themed(effective).getColor(R.color.touch_surface), bitmap.getPixel(0, 639));
+                            assertEquals(AppPalette.color(TouchAppearance.palette(context, profile), R.color.touch_surface), bitmap.getPixel(0, 639));
                             assertEquals("App palette must not change", context.getColor(R.color.touch_surface),
                                     themed(night).getColor(R.color.touch_surface));
                             assertEquals(original, key(deck, "5").bounds);
@@ -243,8 +290,7 @@ public class TouchDeckTest {
                             deck.draw(new Canvas(up));
                             deck.down(0, five.bounds.centerX(), five.bounds.centerY()); deck.draw(new Canvas(down));
                             int differences = 0, foreground = 0;
-                            int expectedText = themed(theme == TouchDeck.THEME_DARK
-                                    ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO).getColor(R.color.text_primary);
+                            int expectedText = AppPalette.color(TouchAppearance.palette(themed(Configuration.UI_MODE_NIGHT_NO), profile), R.color.text_primary);
                             for (int y = (int) five.bounds.top; y < five.bounds.bottom; y++) {
                                 for (int x = (int) five.bounds.left; x < five.bounds.right; x++) {
                                     if (up.getPixel(x, y) != down.getPixel(x, y)) differences++;

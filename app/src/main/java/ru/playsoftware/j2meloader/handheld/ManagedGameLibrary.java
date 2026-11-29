@@ -31,6 +31,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
     protected abstract String variant(Properties info);
     protected abstract String filename(Properties info);
     protected abstract int firstCardId();
+    protected String activityName(Properties info) { return activityClass.getName(); }
     protected void configureProfile(ProfileModel profile) {}
 
     protected void extractInstalledArt(File game, File directory) throws IOException {}
@@ -50,29 +51,34 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
     protected void imported(Context context, String id, Properties info) throws IOException {}
 
     protected File root(Context c) { return new File(StoragePaths.library(c), engine + "/packages"); }
-    @Override public ExternalLibrary.Item install(Context context, Uri uri) throws IOException {
+    protected static String displayName(Context context, Uri uri) {
         String name = uri.getLastPathSegment();
         if ("content".equals(uri.getScheme())) try (Cursor c = context.getContentResolver().query(uri,
                 new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
             if (c != null && c.moveToFirst()) name = c.getString(0);
         }
-        if (name == null) name = "Game";
+        return name == null ? "Game" : name;
+    }
+    @Override public ExternalLibrary.Item install(Context context, Uri uri) throws IOException {
+        String name = displayName(context, uri);
+        try (InputStream in=context.getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new IOException("Could not open game file");
+            return installStream(context, name, ru.playsoftware.j2meloader.catalog.SourceIdentity.key(uri), in);
+        }
+    }
+    protected final ExternalLibrary.Item installStream(Context context, String name, String source, InputStream in) throws IOException {
         File root = root(context);
         Files.createDirectories(root.toPath());
         File tmp = Files.createTempDirectory(root.toPath(), ".import-").toFile();
         try {
             File content = new File(tmp,"import");
-            try (InputStream in = context.getContentResolver().openInputStream(uri)) {
-                if (in == null) throw new IOException("Could not open game file");
-                Files.copy(in, content.toPath());
-            }
+            Files.copy(in, content.toPath());
             Properties info = new Properties();
             if (name.toLowerCase(Locale.ROOT).endsWith(".zip")) {
                 try { GameArtwork.extractArchive(content, tmp, null, false); }
                 catch (IOException | IllegalArgumentException e) { android.util.Log.d("ManagedGameLibrary", "Archive artwork unavailable", e); }
             }
             String id = inspect(context, content, name, info);
-            String source = ru.playsoftware.j2meloader.catalog.SourceIdentity.key(uri);
             info.setProperty("source",source);
             File dir = new File(root, id);
             File game = new File(dir, filename(info));
@@ -80,6 +86,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
                 mergePackage(tmp, dir);
                 Properties existing = load(dir);
                 existing.setProperty("source",source);
+                if (info.containsKey("controlLayout")) existing.setProperty("controlLayout", info.getProperty("controlLayout"));
                 store(dir,existing);
                 for (String art : new String[]{"cover.png", "icon.png"}) {
                     File found = new File(tmp, art);
@@ -150,14 +157,19 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
     private final class Card extends ExternalLibrary.Item {
         private final File dir;
         private final int platform;
+        private final String importedTitle, controls, activityName;
         Card(File dir, Properties p, int id) {
             super(engine + "/" + dir.getName(), p.getProperty("title"), platformName(p), variant(p));
+            activityName = activityName(p);
+            controls = p.getProperty("controlLayout", engine);
+            importedTitle = p.getProperty("importedTitle", getTitle());
             platform = ManagedGameLibrary.this.platformId(p);
             this.dir=dir; setId(id); setSourceKey(p.getProperty("source"));
             setLastPlayedAt(Long.parseLong(p.getProperty("last","0")));
             setPlayCount(Integer.parseInt(p.getProperty("count","0")));
             setFavorite(Boolean.parseBoolean(p.getProperty("favorite","false")));
         }
+        @Override public String archiveTitle() { return importedTitle; }
         @Override public int platformId() { return platform; }
         @Override public void launch(Activity activity, boolean settings) {
             if (!settings) {
@@ -168,7 +180,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
                     store(dir,p);
                 } catch(IOException e) { android.util.Log.w("ManagedGameLibrary","Cannot save play history",e); }
             }
-            activity.startActivity(new Intent(activity,activityClass)
+            activity.startActivity(new Intent().setClassName(activity,activityName)
                     .putExtra("artworkEngine", engine).putExtra("installed",dir.getName()).putExtra("title",getTitle()));
         }
         @Override public void favorite() {
@@ -178,7 +190,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
             } catch(IOException e) { android.util.Log.w("ManagedGameLibrary","Cannot save favorite",e); }
         }
         @Override public void rename(String title) throws IOException {
-            Properties p=load(dir); p.setProperty("title",title); store(dir,p); setTitle(title);
+            Properties p=load(dir); p.setProperty("importedTitle",importedTitle); p.setProperty("title",title); store(dir,p); setTitle(title);
         }
         @Override public File getArtworkDirectory() { return dir; }
         private String artwork(String... names) {
@@ -196,7 +208,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
             Files.createDirectories(config.toPath());
             ProfileModel profile=ProfilesManager.loadConfig(config);
             if (profile == null) profile = new ProfileModel(config);
-            profile.platformControls = ru.playsoftware.j2meloader.input.PlatformControls.forEngine(engine);
+            profile.platformControls = ru.playsoftware.j2meloader.input.PlatformControls.forEngine(controls);
             configureProfile(profile);
             return profile;
         }

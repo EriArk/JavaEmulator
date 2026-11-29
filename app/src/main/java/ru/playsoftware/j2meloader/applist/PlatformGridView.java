@@ -195,6 +195,11 @@ public final class PlatformGridView extends LinearLayout {
         empty.setVisibility(matches.isEmpty() ? VISIBLE : GONE);
     }
 
+    boolean openFocusedHistory() {
+        View tile = grid.getFocusedChild();
+        return tile != null && tile.performLongClick();
+    }
+
     boolean focusPlatform(int id) {
         View target = grid.findViewWithTag(id);
         if (target == null && grid.getChildCount() > 0) target = grid.getChildAt(0);
@@ -239,8 +244,17 @@ public final class PlatformGridView extends LinearLayout {
         image.setPadding(dp(6), dp(6), dp(6), dp(6));
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         int art = id < ART.length ? ART[id] : getResources().getIdentifier(
-                id == 6 ? "sticker_dingoo" : id == 7 ? "sticker_gemei" : id == 8 ? "sticker_piece" : id == 9 ? "sticker_gp32" : id == 10 ? "sticker_supervision" : id == 11 ? "sticker_megaduck" : id == 12 ? "sticker_cybiko" : id == 13 ? "sticker_flash" : id == 14 ? "sticker_gamate" : id == 15 ? "sticker_gameking" : id == 16 ? "sticker_palm" : id == 17 ? "sticker_mre" : id == 18 ? "sticker_webos" : id == 19 ? "sticker_firefox" : id == 20 ? "sticker_kaios" : id == 21 ? "sticker_portfolio" : id == 22 ? "sticker_pocketpc" : id == 32 ? "sticker_espboy" : id == 31 ? "sticker_thumby_color" : id == 30 ? "sticker_thumby" : id == 29 ? "sticker_epoch" : id == 28 ? "sticker_hartung" : id == 27 ? "sticker_pokitto" : id == 26 ? "sticker_gamebuino" : id == 25 ? "sticker_arduboy" : id == 24 ? "sticker_iphone" : "sticker_gizmondo", "drawable", context.getPackageName());
+                id == 6 ? "sticker_dingoo" : id == 7 ? "sticker_gemei" : id == 8 ? "sticker_piece" : id == 9 ? "sticker_gp32" : id == 10 ? "sticker_supervision" : id == 11 ? "sticker_megaduck" : id == 12 ? "sticker_cybiko" : id == 13 ? "sticker_flash" : id == 14 ? "sticker_gamate" : id == 15 ? "sticker_gameking" : id == 16 ? "sticker_palm" : id == 17 ? "sticker_mre" : id == 18 ? "sticker_webos" : id == 19 ? "sticker_firefox" : id == 20 ? "sticker_kaios" : id == 21 ? "sticker_portfolio" : id == 22 ? "sticker_pocketpc" : id == 59 ? "sticker_gnex" : id == 58 ? "sticker_caanoo" : id == 57 ? "sticker_wiz" : id == 56 ? "sticker_gp2x" : id == 55 ? "sticker_zeebo" : id == 54 ? "sticker_brew" : id == 53 ? "sticker_leapster" : id == 52 ? "sticker_vsmile" : id == 51 ? "sticker_ezplus" : id == 50 ? "sticker_star" : id == 49 ? "sticker_zodiac" : id == 48 ? "sticker_newton" : id == 47 ? "sticker_psion3" : id == 46 ? "sticker_picopad" : id == 45 ? "sticker_pewpew" : id == 44 ? "sticker_playdate" : id == 43 ? "sticker_gamecom" : id == 42 ? "sticker_rzone" : id == 41 ? "sticker_tigerlcd" : id == 40 ? "sticker_gamewatch" : id == 39 ? "sticker_tamagotchi" : id == 38 ? "sticker_brick_e23" : id == 37 ? "sticker_microvision" : id == 36 ? "sticker_makecode" : id == 35 ? "sticker_tizen" : id == 34 ? "doja" : id == 33 ? "jsky" : id == 32 ? "sticker_espboy" : id == 31 ? "sticker_thumby_color" : id == 30 ? "sticker_thumby" : id == 29 ? "sticker_epoch" : id == 28 ? "sticker_hartung" : id == 27 ? "sticker_pokitto" : id == 26 ? "sticker_gamebuino" : id == 25 ? "sticker_arduboy" : id == 24 ? "sticker_iphone" : "sticker_gizmondo", "drawable", context.getPackageName());
         image.setImageResource(art);
+        if (art != 0 && PlatformHistoryActivity.cardId(id) != null) {
+            tile.setTooltipText(context.getString(R.string.platform_history_shortcut));
+            tile.setOnLongClickListener(v -> {
+                tile.requestFocusFromTouch();
+                context.startActivity(new android.content.Intent(context, PlatformHistoryActivity.class)
+                        .putExtra("art", art).putExtra("shelf", id));
+                return true;
+            });
+        }
         image.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         tile.addView(image, new LayoutParams(-1, 0, 1));
         TextView label = new TextView(context);

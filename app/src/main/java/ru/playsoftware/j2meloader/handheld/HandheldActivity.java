@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package ru.playsoftware.j2meloader.handheld;
 
+import javax.microedition.lcdui.overlay.FpsCounter;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -19,6 +20,7 @@ import ru.playsoftware.j2meloader.ui.*;
 import ru.playsoftware.j2meloader.util.AppearanceContext;
 
 public abstract class HandheldActivity extends Activity {
+    private FpsCounter fpsHud;
     private static HandheldActivity activeSession;
     private boolean started, resumed, failed;
     private ProfileModel profile;
@@ -34,13 +36,17 @@ public abstract class HandheldActivity extends Activity {
 
 
     protected abstract ControllerInput.Sink keys();
+    protected boolean supportsFastForward() { return true; }
     protected abstract void setSpeed(int percent);
     protected abstract void pauseCore(boolean paused);
     protected abstract void stopCore();
     protected void more(GameMenuDialog dialog) {}
+    protected boolean autoSavesOnExit() { return false; }
     protected boolean canSaveOnExit() { return false; }
     protected void saveAndExit() { finish(); }
     protected abstract boolean frame(int[] pixels);
+    protected long presentedFrames() { return screen.presentationSerial(); }
+    protected int artworkWarmupFrames() { return 240; }
     protected boolean artworkReady() { return true; }
     protected void configureProfile(ProfileModel profile) {}
     protected void usePlatformControls(String engine) { profile.platformControls = PlatformControls.forEngine(engine); }
@@ -54,6 +60,11 @@ public abstract class HandheldActivity extends Activity {
     protected void guestTouch(int id, int action, float x, float y) {}
     protected boolean usesStylus() { return false; }
     protected void stylus(float x, float y, boolean down) {}
+    protected TouchDeck.Dial crankDial() { return null; }
+    protected void resetStick() {}
+    protected void controllerMotion(ControllerInput input, MotionEvent event, ProfileModel settings) {
+        ControllerMotion.update(input, event);
+    }
     protected void gameTap(float x,float y) {}
     protected String error() { return null; }
 
@@ -86,6 +97,8 @@ public abstract class HandheldActivity extends Activity {
         physical = new ControllerInput(code -> mappings.get(code, 0), keys);
         root = new FrameLayout(this);
         screen = new HandheldScreen(this, profile, keys);
+        if (usesStylus() || multiTouch())
+            physical.touchZones(new ControllerZones(() -> profile.controllerTouchZones, screen));
         View surface = guestSurface();
         if (surface != null) root.addView(surface, new FrameLayout.LayoutParams(width(), height()));
         root.addView(screen);
@@ -97,8 +110,9 @@ public abstract class HandheldActivity extends Activity {
         button.setOnClickListener(v -> openMenu());
         int size = Math.round(48 * getResources().getDisplayMetrics().density);
         root.addView(button, new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.END));
-        fast = new FastForwardControl(root, profile, () -> true, this::setSpeed, fps -> screen.fps = fps, false);
+        fast = new FastForwardControl(root, profile, this::supportsFastForward, this::setSpeed, fps -> screen.fps = fps, false);
         physical.shortcut(fast::binding, fast::button);
+        fpsHud = new FpsCounter(root, this::presentedFrames);
         chrome = new GameChrome(root, profile);
         fast.changed(chrome::render);
         preview = new SettingsPreviewBar(this, this::keep, this::undo);
@@ -161,6 +175,8 @@ public abstract class HandheldActivity extends Activity {
                 preview.start();
             }
             public void mapping(ProfileModel draft, Runnable back) { menu.editPhysicalMapping(draft, back); }
+            public boolean touchZonesAvailable() { return usesStylus() || multiTouch(); }
+            public android.graphics.Bitmap touchZoneFrame() { return screen.zoneFrame(); }
             public boolean mophunTuning() { return false; }
             public void advanced() { home(); }
             public void back() { home(); }
@@ -174,6 +190,7 @@ public abstract class HandheldActivity extends Activity {
             public void more() { HandheldActivity.this.more(menu); }
             public void restart() { menu.dismiss(); recreate(); }
             public void exit() { finish(); }
+            public boolean autoSavesOnExit() { return HandheldActivity.this.autoSavesOnExit(); }
             public boolean canSaveOnExit() { return HandheldActivity.this.canSaveOnExit(); }
             public void saveAndExit() { HandheldActivity.this.saveAndExit(); }
             public boolean hasPreview() { return ProfilesManager.isPreview(profile); }
@@ -200,6 +217,7 @@ public abstract class HandheldActivity extends Activity {
                 .setPositiveButton("Close", (d, w) -> finish()).setOnCancelListener(d -> finish()).show();
     }
     private void releaseKeys() {
+        resetStick();
         if (screen != null) screen.release();
         if (physical != null) physical.clear();
         if (fast != null) fast.cancel();
@@ -210,6 +228,7 @@ public abstract class HandheldActivity extends Activity {
         if (paused) releaseKeys();
         pauseCore(paused);
         screen.paused = paused;
+        fpsHud.active(profile.showFps && !paused, profile.frameInterpolation);
         if (preview != null) { if (paused) preview.suspend(); else preview.resume(); }
         if (chrome != null) chrome.update(!paused, false, false);
         screen.invalidate();
@@ -234,6 +253,7 @@ public abstract class HandheldActivity extends Activity {
     private void closeSession() {
         if (activeSession != this) return;
         activeSession = null;
+        if (fpsHud != null) fpsHud.active(false);
         if (screen != null) screen.paused = true;
         releaseKeys();
         if (menu != null) { menu.setOnDismissListener(null); menu.dismiss(); }
@@ -253,7 +273,7 @@ public abstract class HandheldActivity extends Activity {
             if (event.getAction() == KeyEvent.ACTION_UP) openMenu();
             return true;
         }
-        if (mappings.get(key, 0) != 0 || key == fast.binding()) {
+        if (physical.hasTouchButton(key) || mappings.get(key, 0) != 0 || key == fast.binding()) {
             physical.key(event.getDeviceId(), key, event.getAction() == KeyEvent.ACTION_DOWN, event.getRepeatCount() > 0);
             return true;
         }
@@ -261,7 +281,7 @@ public abstract class HandheldActivity extends Activity {
     }
     @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
         if (screen != null && !screen.paused && event.isFromSource(InputDevice.SOURCE_JOYSTICK)) {
-            ControllerMotion.update(physical, event);
+            controllerMotion(physical, event, profile);
             return true;
         }
         return super.dispatchGenericMotionEvent(event);

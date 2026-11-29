@@ -4,7 +4,9 @@
 
 Short, readable historical portraits for AbyssME's platform gallery. The style is deliberately restrained: **one device image, one headline, one compact paragraph, and a few facts** — closer to a *Gran Turismo 7* vehicle description than an encyclopedia page.
 
-**Editorial snapshot: 2026-11-22.** The initial collection covers **32 existing development platform shelves**, with **8 complete locale versions per card (256 articles)**. These are content drafts stored in the repository. **No history-card UI or long-press behavior has been added to the Android app by these files.** Interaction and release acceptance remain under [issue #114](https://github.com/EriArk/JavaEmulator/issues/114).
+**Editorial snapshot: 2026-11-22.** The initial collection covers **32 existing development platform shelves**, with **8 complete locale versions per card (256 articles)**. The private 2026-11-27 combined build displays these records in the native Gallery layout. See [issue #114](https://github.com/EriArk/JavaEmulator/issues/114).
+
+The 2026-11-28 private build adds J-SKY, DoJa / i-mode, Tizen Mobile, MakeCode Arcade, Microvision and Brick Game, bringing the collection to 38 shelves and 304 localized articles. The 2026-11-29 catalog has 59 shelves and 472 localized articles.
 
 **Historical fact-check:** [2026-11-22 editorial review](HISTORICAL_REVIEW.md) covers every existing card, source upgrades, chronology corrections, and unresolved ambiguities. Core historical facts have been cross-checked, but native-speaker proofreading and image licensing remain separate acceptance steps.
 
@@ -13,11 +15,11 @@ Short, readable historical portraits for AbyssME's platform gallery. The style i
 | File | Covered platforms | Cards |
 | --- | --- | ---: |
 | [01-public.json](01-public.json) | Java ME, Mophun, Symbian/S60, N-Gage | 4 |
-| [02-phone-runtimes.json](02-phone-runtimes.json) | WIPI/SKVM, MRE, Flash Lite, webOS, Firefox OS, KaiOS | 6 |
-| [03-pocket-computers.json](03-pocket-computers.json) | Palm OS, Pocket PC, early iPhone OS, Atari Portfolio | 4 |
+| [02-phone-runtimes.json](02-phone-runtimes.json) | WIPI/SKVM, MRE, Flash Lite, webOS, Firefox OS, KaiOS, J-SKY, DoJa / i-mode, Tizen Mobile, Star, EZplus, Qualcomm BREW | 12 |
+| [03-pocket-computers.json](03-pocket-computers.json) | Palm OS, Pocket PC, early iPhone OS, Atari Portfolio, Psion, Newton, Zodiac | 7 |
 | [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, P/ECE, GP32, Supervision, Mega Duck | 6 |
-| [05-handhelds-b.json](05-handhelds-b.json) | Cybiko, Gamate, GameKing, Gizmondo, Hartung, Epoch | 6 |
-| [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy, Gamebuino, Pokitto, Thumby, Thumby Color, ESPboy | 6 |
+| [05-handhelds-b.json](05-handhelds-b.json) | Cybiko, Gamate, GameKing, Gizmondo, Hartung, Epoch, Microvision, Brick Game, Tamagotchi, Game & Watch, Tiger LCD, R-Zone, Game.com, Playdate, V.Smile, Leapster, Zeebo | 17 |
+| [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy, Gamebuino, Pokitto, Thumby, Thumby Color, ESPboy, MakeCode Arcade, PewPew, PicoPad | 9 |
 | [localization.json](localization.json) | UI labels, country names, translated specifications and date-period labels | — |
 
 The remaining planned platforms can use **the same format** once their exact representative devices and source materials are settled. Nokia Asha/Series 40 is intentionally represented by the existing Java ME shelf rather than counted as an extra platform.
@@ -77,13 +79,13 @@ The `device` is an **illustrative historical device**, not an assertion that it 
 
 The `year` is the year the **representative hardware first became commercially available**, not necessarily the first prototype, crowdfunding announcement or first appearance of the software ecosystem. The `maker` and `country` describe the pictured device's manufacturer/brand origin, not every company involved in its operating system or the country where each unit was physically assembled. Qualified exceptions and uncertain details are documented in [HISTORICAL_REVIEW.md](HISTORICAL_REVIEW.md). For broad runtimes such as WIPI or MRE, one representative handset is pictured, clearly described as such in the underlying data. Similarly, a shelf such as N-Gage can cover more than one generation.
 
-### Suggested rendering behavior (future UI)
+### Android Gallery layout
 
-- Use the platform's stable card `id` to find its record. A gallery adapter will need to map existing platform IDs to these IDs; these content files alone do not change navigation.
-- On **long-press** or controller **History** action, show a compact responsive surface with the device image, localized headline, paragraph and at most **2–4 facts**. Do not turn it into a multi-screen presentation.
+- The launcher maps its numeric shelf ID to the stable archive ID in `PlatformHistoryActivity`. New platforms can use the same layout and illustration resources.
+- Long-press a tile or press **X** with a tile focused to open a compact responsive surface with the device image, localized headline, paragraph and at most **2–4 facts**. Do not turn it into a multi-screen presentation.
 - Select the configured AbyssME locale; if that locale is unknown, fall back to English. Resolve labels, countries, descriptive specs and non-numeric year periods through [localization.json](localization.json).
 - Keep the existing normal tap-to-open-library action unchanged. Close/Back returns focus to the original platform tile.
-- Package text and approved images locally if the future UI needs offline access; **the JSON files in the GitHub tree are not automatically Android assets**.
+- The Gradle asset task packages the articles, glossary, source links and illustration credits. The card uses the same bundled sticker as the tile. Reading the article works offline.
 - Provide a small **Sources / Image credits** affordance without overwhelming the card.
 
 ### An example, in Russian
@@ -102,9 +104,11 @@ The `year` is the year the **representative hardware first became commercially a
 2. **Image rights.** A linked sticker and its attributed source do not automatically permit every repackaging or redistribution method. Retain source credits and review license obligations, especially ShareAlike works and photographs adapted with generative tooling.
 3. **Concise copy.** Keep each English original around 60–100 words; translated lengths may differ naturally. Prefer a real fact or an interesting design story over marketing hype. Avoid repeating the same boilerplate across all cards.
 4. **Existing translations.** Preserve eight-language completeness when changing text. Historical product names and personal names must remain accurate.
-5. **Release boundaries.** The 32 platform records represent *private/test development integration* as of this snapshot, while the official public `0.7.0 Beta 10` contains only four platforms. No history-card UI is publicly available yet.
+5. **Release boundaries.** The catalog includes private development platforms. Check the dated availability records in [project status](../../docs/PROJECT_STATUS.md) before using these entries for a release announcement.
 6. **No game/firmware content.** These records only describe history. No ROM, game, BIOS or proprietary firmware is included.
 
 Run `node archive/platform-history/validate.mjs` from the repository root to check the collection's structure, locale coverage, image path existence and basic editorial length constraints.
 
 **Related:** [history-card UI issue #114](https://github.com/EriArk/JavaEmulator/issues/114) · [platform roadmap](../../docs/PLATFORM_ISSUES.md) · [current test evidence](../../docs/PROJECT_STATUS.md).
+
+Two reference photographs are available in the maintainer's private collection. Their cards carry `imageAvailability: private`. A source checkout validates their text and attribution without requiring the local photographs.

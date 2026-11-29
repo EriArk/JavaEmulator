@@ -133,14 +133,17 @@
         <item>始终显示</item>
         <item>关闭</item>
     </string-array>
+    <string name="split_dpad_left">方向键在左侧</string>
     <string-array name="game_touch_layouts">
         <item>手机键盘</item>
         <item>手柄</item>
         <item>旧版</item>
+        <item>分区键盘</item>
     </string-array>
     <string-array name="game_native_touch_layouts">
         <item>手机键盘</item>
         <item>手柄</item>
+        <item>分区键盘</item>
     </string-array>
     <string-array name="game_keypad_placements">
         <item>分离</item>

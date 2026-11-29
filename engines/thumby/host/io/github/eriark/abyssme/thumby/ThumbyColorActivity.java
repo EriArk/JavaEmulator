@@ -14,7 +14,7 @@ import ru.playsoftware.j2meloader.handheld.PackagedWebActivity;
 import ru.playsoftware.j2meloader.input.GameMenuDialog;
 import static javax.microedition.lcdui.Canvas.*;
 
-public final class ThumbyColorActivity extends PackagedWebActivity {
+public class ThumbyColorActivity extends PackagedWebActivity {
     private ZipFile zip;
     private final List<ZipEntry> files = new ArrayList<>();
     private byte[] manifest;
@@ -36,9 +36,9 @@ public final class ThumbyColorActivity extends PackagedWebActivity {
         Properties info = new Properties();
         try (InputStream in = new FileInputStream(new File(card, "card.properties"))) { info.load(in); }
         zip = new ZipFile(new File(card, "game.zip"));
-        ThumbyPackage game = ThumbyPackage.read(zip, true, info.getProperty("directory", "main"));
+        ThumbyPackage game = ThumbyPackage.read(zip, true, info.getProperty("directory", "main"), engine().equals("pewpew") || engine().equals("picopad"));
         files.addAll(game.files.values());
-        manifest = new JSONObject().put("title", game.title).put("main", game.main)
+        manifest = new JSONObject().put("platform", engine()).put("title", game.title).put("main", game.main)
                 .put("files", new JSONArray(game.files.keySet())).toString().getBytes(StandardCharsets.UTF_8);
         save = new AtomicFile(new File(root, "data/" + id + "/filesystem.json"));
         return "/index.html";

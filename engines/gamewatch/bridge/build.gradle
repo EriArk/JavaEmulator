@@ -1,0 +1,19 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.gamewatch.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.jniLibs.srcDir rootProject.file('build/gamewatch/jniLibs')
+}
+if (!rootProject.file('build/gamewatch/jniLibs/arm64-v8a/libabyssgamewatch.so').isFile())
+    throw new GradleException('Build the pinned GameWatch frontend first (engines/gamewatch/README.md)')
+
+def stickers = tasks.register('prepareGameWatchStickers', Sync) {
+    from(rootProject.file('design-concepts/platform-stickers')) {
+        include 'gamewatch.webp'
+        rename { name -> "sticker_" + name }
+    }
+    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+tasks.named('preBuild').configure { dependsOn stickers }

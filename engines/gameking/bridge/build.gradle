@@ -6,13 +6,13 @@ android {
     sourceSets.main.assets.srcDir rootProject.file('build/gameking/assets')
     sourceSets.main.jniLibs.srcDir rootProject.file('build/gameking/jniLibs')
 }
-if (!rootProject.file('build/gameking/jniLibs/arm64-v8a/libabyssgameking.so').isFile())
+if (['libabyssgameking.so', 'libabysstama.so'].any { !rootProject.file("build/gameking/jniLibs/arm64-v8a/$it").isFile() })
     throw new GradleException('Build the pinned GameKing frontend first (engines/gameking/README.md)')
 
 def stickers = tasks.register('prepareGameKingStickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
-        include 'gameking.webp', 'hartung.webp', 'epoch.webp'
-        rename { name -> "sticker_" + name }
+        include 'gameking.webp', 'hartung.webp', 'epoch.webp', 'microvision.webp', 'brick-e23.webp', 'tamagotchi.webp', 'tigerlcd.webp', 'rzone.webp', 'gamecom.webp', 'vsmile.webp', 'leapster.webp'
+        rename { name -> "sticker_" + name.replace('-', '_') }
     }
     into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
 }

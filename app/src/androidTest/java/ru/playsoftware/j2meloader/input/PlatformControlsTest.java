@@ -28,7 +28,7 @@ public class PlatformControlsTest {
     }
     @Test public void nativeButtonsAreReachableInBothOrientationsAndReleaseOnCancel() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
-            for (String engine : Arrays.asList("dingoo","gp32","piece","supervision","megaduck","gamate","gameking","arduboy","gamebuino","pokitto","hartung","epoch","thumby","thumby_color","espboy",
+            for (String engine : Arrays.asList("dingoo","gp32","piece","supervision","megaduck","gamate","gameking","arduboy","gamebuino","pokitto","hartung","epoch","microvision","microvision-sprblock","brick","tamagotchi","gamewatch","gamewatch-ball","tigerlcd","rzone","gamecom","playdate","pewpew","picopad","thumby","thumby_color","espboy",
                     "wipi","kaios","mre","gizmondo","cybiko","palm","palm-classic","portfolio","pocketpc","flash","webos","firefox")) {
                 ProfileModel p = new ProfileModel();
                 p.platformControls = PlatformControls.forEngine(engine);
@@ -37,6 +37,20 @@ public class PlatformControlsTest {
                 for (int[] size : new int[][]{{360,640},{640,360},{400,350},{350,400}}) {
                     deck.layout(size[0],size[1]);
                     for (PlatformControls.Button b : p.platformControls.buttons()) {
+                        if (engine.equals("playdate") && (b.code == '*' || b.code == '#')) {
+                            TouchDeck.Key dial = deck.getKeys().stream().filter(k -> k.id.equals("dial")).findFirst().get();
+                            float[] rotation = {0};
+                            deck.setDial(new TouchDeck.Dial() {
+                                public float angle() { return rotation[0]; }
+                                public void turn(float degrees) { rotation[0] += degrees; }
+                            });
+                            float x = dial.bounds.centerX(), y = dial.bounds.centerY(), r = dial.bounds.width()*.35f;
+                            assertTrue(deck.down(1,x+r,y));
+                            assertTrue(deck.move(1,x,y+(b.code == '#' ? r : -r)));
+                            deck.cancel();
+                            assertEquals(b.code == '#' ? 90f : -90f, rotation[0], .01f);
+                            continue;
+                        }
                         TouchDeck.Key key = deck.getKeys().stream().filter(k -> k.id.equals(p.platformControls.prefix + b.code))
                                 .findFirst().orElseThrow(AssertionError::new);
                         assertEquals(b.face,key.displayLabel());

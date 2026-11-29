@@ -43,6 +43,19 @@ public final class PlatformControls {
 
     private static final PlatformControls TWO_BUTTON = new PlatformControls("two_button", true,
             row(B,A), row(SELECT,START));
+    private static final PlatformControls GP2X = new PlatformControls("gp2x", true,
+            row(L,R), row(null,b('5',"Y"),null), row(A,null,B), row(null,b(KEY_SOFT_LEFT,"X"),null),
+            row(SELECT,START), row(b(INSERT,"Vol−"),b(F1,"Stick"),b(DELETE,"Vol+")));
+    private static final PlatformControls WIZ = new PlatformControls("wiz", true,
+            row(L,R), row(null,b('5',"Y"),null), row(A,null,B), row(null,b(KEY_SOFT_LEFT,"X"),null),
+            row(b('7',"Select"),b('9',"Menu")), row(b(INSERT,"Vol−"),b(DELETE,"Vol+")));
+    private static final PlatformControls CAANOO = new PlatformControls("caanoo", true,
+            row(L,R), row(null,b('5',"Y"),null), row(A,null,B), row(null,b(KEY_SOFT_LEFT,"X"),null),
+            row(b('9',"I"),b(DELETE,"Home"),b('7',"II")), row(b(F1,"Stick")));
+    private static final PlatformControls ZEEBO = new PlatformControls("zeebo", true,
+            row(b('*',"L1"), b('#',"R1"), b(DELETE,"L2"), b(INSERT,"R2")),
+            row(b(KEY_SOFT_LEFT,"3"), b('5',"4")), row(b(KEY_SOFT_RIGHT,"2"), b(KEY_FIRE,"1")),
+            row(b('7',"Home"), START), row(b(F1,"L3"), b(F2,"R3")));
     private static final PlatformControls GP32 = new PlatformControls("gp32", true,
             row(L,R), row(B,A), row(SELECT,START));
     private static final PlatformControls DINGOO = new PlatformControls("dingoo", true,
@@ -60,6 +73,54 @@ public final class PlatformControls {
     private static final PlatformControls THUMBY_COLOR = new PlatformControls("thumby_color", true,
             row(b('*', "LB"), b('#', "RB")), row(B, A), row(b('9', "Menu")));
     private static final PlatformControls THUMBY = new PlatformControls("thumby", true, row(B, A));
+    private static final PlatformControls ZODIAC = new PlatformControls("zodiac", true,
+            row(b(KEY_FIRE,"A"), b(KEY_SOFT_RIGHT,"B"), b(KEY_SOFT_LEFT,"C"), b('5',"D")),
+            row(b('*',"L"), b('#',"R"), b('7',"Fn"), b('9',"Select"), b('0',"Home")));
+    private static final PlatformControls NEWTON = new PlatformControls("newton", false,
+            row(b(KEY_SOFT_RIGHT,"Esc"), b(KEY_FIRE,"Return")), row(b(32,"Space"), b(KEY_SOFT_LEFT,"Extras")));
+    private static final PlatformControls PSION = new PlatformControls("psion", false,
+            row(b(KEY_SOFT_RIGHT,"Esc"), b(KEY_FIRE,"Enter")), row(b(KEY_SOFT_LEFT,"Menu"), b(32,"Space")));
+    private static final PlatformControls PICOPAD = new PlatformControls("picopad", true,
+            row(b('3',"X"), b('1',"Y")), row(b(KEY_SOFT_RIGHT,"B"), b(KEY_FIRE,"A")));
+    private static final PlatformControls PEW = new PlatformControls("pewpew", true, row(b(KEY_SOFT_RIGHT,"O"),b(KEY_FIRE,"X")));
+    private static final PlatformControls PLAYDATE = new PlatformControls("playdate", true, row(B,A),
+            row(b('*',"↶","Crank counterclockwise"), b('#',"↷","Crank clockwise")), row(b('7',"Dock","Dock or undock crank"),b('9',"Menu","Playdate system menu")));
+    private static final PlatformControls LEAPSTER = new PlatformControls("leapster", true,
+            row(b(KEY_FIRE,"A"), b(KEY_SOFT_RIGHT,"B")), row(b('9',"Pause"), b(KEY_SOFT_LEFT,"Hint"), b('7',"Home")));
+    private static final PlatformControls VSMILE = new PlatformControls("vsmile", true,
+            row(b(KEY_FIRE,"OK"), b('7',"Quit"), b('#',"Help"), b('9',"ABC")),
+            row(b(KEY_SOFT_RIGHT,"🔴","Red"), b('5',"🟡","Yellow"), b(KEY_SOFT_LEFT,"🔵","Blue"), b('*',"🟢","Green")));
+    private static final PlatformControls GAMECOM = new PlatformControls("gamecom", true,
+            row(b(KEY_FIRE,"A"), b(KEY_SOFT_RIGHT,"B"), b(KEY_SOFT_LEFT,"C"), b('5',"D")),
+            row(b('7',"Menu"), b('9',"Pause"), b('*',"Sound"), b(DELETE,"Reset")));
+    private static final PlatformControls RZONE = new PlatformControls("rzone", true,
+            row(b(KEY_FIRE,"A"), b(KEY_SOFT_RIGHT,"B"), b(KEY_SOFT_LEFT,"C"), b('5',"D")),
+            row(b('7',"Select"), b('9',"Start"), b('#',"Pause")),
+            row(b(DELETE,"On","Power on"), b('*',"Sound"), b(INSERT,"Off","Power off")));
+    private static final PlatformControls TIGER = new PlatformControls("tigerlcd", true,
+            row(b(KEY_UP,"Jump"), b(KEY_DOWN,"Fast"), b(KEY_FIRE,"Attack","Throw / Attack")),
+            row(b('7',"Score","Max score"), b('9',"Start","Power on / Start"), b(KEY_SOFT_RIGHT,"Sound")),
+            row(b(KEY_SOFT_LEFT,"Off","Power off"), b('5',"ACL","All clear")));
+    private static final PlatformControls BALL = new PlatformControls("gamewatch-ball", true,
+            row(b(KEY_FIRE,"Game A"), b(KEY_SOFT_RIGHT,"Game B")),
+            row(b('7',"Time"), b(KEY_SOFT_LEFT,"ACL","All clear")));
+    private static final PlatformControls WATCH = new PlatformControls("gamewatch", true,
+            row(b(KEY_SOFT_LEFT,"X"), b('5',"Y"), b(KEY_SOFT_RIGHT,"B"), b(KEY_FIRE,"A")),
+            row(b('*',"L1"), b('#',"R1"), b(DELETE,"L2"), b(INSERT,"R2")),
+            row(b('7',"Select","Cycle cabinet controls"), b('9',"Start","Activate cabinet control")));
+    private static final PlatformControls TAMA = new PlatformControls("tamagotchi", true,
+            row(b(KEY_SOFT_LEFT, "A", "Select"), b(KEY_FIRE, "B", "Confirm / Clock"), b(KEY_SOFT_RIGHT, "C", "Cancel")));
+    private static final PlatformControls BRICK = new PlatformControls("brick", true,
+            row(b(KEY_FIRE, "Rotate"), b('9', "Start", "Start / Pause")),
+            row(b('7', "Sound", "Sound on / off"), b(KEY_SOFT_RIGHT, "Power", "Power on / off")));
+    // The console has a 3 × 4 switch matrix. An overlay exposes the switches used by its cartridge.
+    private static final PlatformControls MICROVISION = new PlatformControls("microvision", true,
+            row(b(KEY_SOFT_LEFT,"1"), b('5',"2"), b('7',"3")),
+            row(b(KEY_SOFT_RIGHT,"4"), b('9',"5"), b(KEY_FIRE,"6")),
+            row(b('*',"7"), b('#',"8"), b(DELETE,"9")),
+            row(b(INSERT,"10"), b(F1,"11"), b(F2,"12")));
+    private static final PlatformControls SUPER_BLOCKBUSTER = new PlatformControls("microvision", true,
+            row(b(KEY_SOFT_RIGHT, "Speed"), b(KEY_FIRE, "Go")));
     private static final PlatformControls EPOCH = new PlatformControls("epoch", true,
             row(b(KEY_SOFT_LEFT, "1", "Button 1"), b('5', "2", "Button 2")),
             row(b(KEY_FIRE, "3", "Button 3"), b(KEY_SOFT_RIGHT, "4", "Button 4")), row(SELECT, START));
@@ -90,19 +151,22 @@ public final class PlatformControls {
             row(b(KEY_SOFT_LEFT,"PgUp","Page Up"),b(KEY_SOFT_RIGHT,"PgDn","Page Down")));
     private static final PlatformControls WEBOS = new PlatformControls("webos", false,
             row(b(KEY_FIRE,"Enter"),b(KEY_SOFT_LEFT,"Space"),b(KEY_SOFT_RIGHT,"Esc")));
+    private static final PlatformControls MAKECODE = new PlatformControls("makecode", true, row(B,A), row(b(KEY_SOFT_LEFT,"Menu")));
+    private static final PlatformControls TIZEN = new PlatformControls("tizen", false,
+            row(b(KEY_FIRE,"Enter"),b(KEY_SOFT_LEFT,"Menu"),b(KEY_SOFT_RIGHT,"Back")));
     private static final PlatformControls FIREFOX = new PlatformControls("firefox", false,
             row(b(KEY_FIRE,"Enter"),b(KEY_CLEAR,"⌫","Backspace")),
             row(b(KEY_SOFT_LEFT,"Soft L","Soft Left"),b(KEY_SOFT_RIGHT,"Soft R","Soft Right")));
 
-    private static PlatformControls phone(boolean calls) {
+    private static PlatformControls phone(String engine, boolean calls) {
         Button[] special = calls ? row(b(KEY_SEND,"Call"), b(KEY_CLEAR,"CLR","Clear"), b(KEY_END,"End")) : row(b(KEY_CLEAR,"⌫","Backspace"));
-        return new PlatformControls(calls ? "wipi" : "keypad", false,
+        return new PlatformControls(engine, false,
                 row(b(KEY_SOFT_LEFT,"L","Soft Left"), b(KEY_FIRE,"OK"), b(KEY_SOFT_RIGHT,"R","Soft Right")),
                 row(b('1',"1"),b('2',"2"),b('3',"3")), row(b('4',"4"),b('5',"5"),b('6',"6")),
                 row(b('7',"7"),b('8',"8"),b('9',"9")), row(b('*',"*"),b('0',"0"),b('#',"#")), special);
     }
-    private static final PlatformControls WIPI = phone(true), KEYPAD = phone(false);
-    boolean phoneKeypad() { return this == WIPI || this == KEYPAD; }
+    private static final PlatformControls WIPI = phone("wipi", true), GNEX = phone("gnex", true), KEYPAD = phone("keypad", false);
+    boolean phoneKeypad() { return this == WIPI || this == GNEX || this == KEYPAD; }
 
     public static PlatformControls forEngine(String engine) {
         if (engine == null) return null;
@@ -111,12 +175,34 @@ public final class PlatformControls {
             case "espboy": return ESPBOY;
             case "thumby_color": return THUMBY_COLOR;
             case "thumby": return THUMBY;
+            case "zodiac": return ZODIAC;
+            case "newton": return NEWTON;
+            case "psion": return PSION;
+            case "picopad": return PICOPAD;
+            case "pewpew": return PEW;
+            case "playdate": return PLAYDATE;
+            case "leapster": return LEAPSTER;
+            case "vsmile": return VSMILE;
+            case "gamecom": return GAMECOM;
+            case "rzone": return RZONE;
+            case "tigerlcd": return TIGER;
+            case "gamewatch": return WATCH;
+            case "gamewatch-ball": return BALL;
+            case "tamagotchi": return TAMA;
+            case "brick": return BRICK;
+            case "microvision": return MICROVISION;
+            case "microvision-sprblock": return SUPER_BLOCKBUSTER;
             case "epoch": return EPOCH;
             case "pokitto": return POKITTO;
             case "gamebuino": return GAMEBUINO;
             case "iphone": return IPHONE;
+            case "gnex": return GNEX;
             case "wipi": return WIPI;
-            case "mre": case "kaios": return KEYPAD;
+            case "caanoo": return CAANOO;
+            case "wiz": return WIZ;
+            case "gp2x": return GP2X;
+            case "zeebo": return ZEEBO;
+            case "brew": case "mre": case "kaios": return KEYPAD;
             case "piece": case "supervision": case "megaduck": case "gamate": case "gameking": case "hartung": return TWO_BUTTON;
             case "gp32": return GP32;
             case "dingoo": return DINGOO;
@@ -128,6 +214,8 @@ public final class PlatformControls {
             case "palm-classic": return PALM_CLASSIC;
             case "flash": return FLASH;
             case "webos": return WEBOS;
+            case "makecode": return MAKECODE;
+            case "tizen": return TIZEN;
             case "firefox": return FIREFOX;
             default: return null;
         }
@@ -139,12 +227,45 @@ public final class PlatformControls {
         for (Button[] row : rows) for (Button button : row) if (button != null) result.add(button);
         return result;
     }
-    boolean supportsDirection(int code) { return this != PALM_CLASSIC || code == KEY_UP || code == KEY_DOWN; }
+    boolean supportsDirection(int code) { if (this == TAMA || this == TIGER) return false;
+        if (this == BALL || this == MICROVISION || this == SUPER_BLOCKBUSTER) return code == KEY_LEFT || code == KEY_RIGHT;
+        return this != PALM_CLASSIC || code == KEY_UP || code == KEY_DOWN; }
     public static boolean extraCode(int code) {
         return code == KEY_CLEAR || code == KEY_SEND || code == KEY_END || code >= APP1 && code <= APP4 || code >= DELETE && code <= F2;
     }
     public static android.util.SparseIntArray resolveMappings(PlatformControls platform, android.util.SparseIntArray overrides) {
         android.util.SparseIntArray map = javax.microedition.lcdui.keyboard.KeyMapper.resolveMappings(overrides);
+        if (platform == PSION || platform == NEWTON) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, 32);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, KEY_SOFT_LEFT);
+        }
+        if (platform == GP2X || platform == WIZ || platform == CAANOO) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, KEY_SOFT_LEFT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, '5');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, '*');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '#');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_THUMBL, F1);
+        }
+        if (platform == CAANOO) putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L2, DELETE);
+        if (platform == ZEEBO) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L2, DELETE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R2, INSERT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_THUMBL, F1);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_THUMBR, F2);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
+        }
+        if (platform == PICOPAD) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, '3');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, '1');
+        }
+        if (platform == MAKECODE) putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, KEY_SOFT_LEFT);
         if (platform == ESPBOY) putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
         if (platform == THUMBY_COLOR || platform == ESPBOY) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
@@ -195,14 +316,16 @@ public final class PlatformControls {
     }
     public static String[] layoutNames(ProfileModel p, String[] original) {
         if (p.platformControls == null) return original;
-        return new String[]{"Platform buttons", original[1], original[0]};
+        return new String[]{"Platform buttons", original[1], original[0], original[2]};
     }
     public static int layoutChoice(ProfileModel p) {
         if (p.touchLayout != null && p.touchLayout == TouchDeck.GAMEPAD) return 1;
+        if (p.touchLayout != null && p.touchLayout == TouchDeck.SPLIT) return p.platformControls == null ? 2 : 3;
         return p.platformControls != null && p.forcePhoneKeypad ? 2 : 0;
     }
     public static void selectLayout(ProfileModel p, int index) {
-        p.touchLayout = index == 1 ? TouchDeck.GAMEPAD : TouchDeck.PHONE;
-        p.forcePhoneKeypad = index == 2;
+        int splitIndex = p.platformControls == null ? 2 : 3;
+        p.touchLayout = index == splitIndex ? TouchDeck.SPLIT : index == 1 ? TouchDeck.GAMEPAD : TouchDeck.PHONE;
+        p.forcePhoneKeypad = p.platformControls != null && index == 2;
     }
 }

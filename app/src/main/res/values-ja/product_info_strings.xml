@@ -11,8 +11,8 @@
     <string name="product_help_online">オンラインプレイ\nFluxer のルームと、インターネット経由の Java Bluetooth プレイは、互換性が低い試験的な初期機能です。両プレイヤーに、同じ版の対応ゲームが必要です。ロビーが利用可能でも、ゲームやネットワークの動作は保証されません。</string>
     <string name="game_info_external">プラットフォーム: %1$s\n携帯電話: %2$s</string>
     <string name="game_info_mophun">プラットフォーム: Mophun\nバージョン: %1$s</string>
-    <string name="game_info_java">プラットフォーム: Java ME\nバージョン: %1$s\nベンダー: %2$s</string>
-    <string name="game_info_unreadable">プラットフォーム: Java ME\nバージョン: 不明\nインストール済みのゲーム情報を読み取れませんでした。</string>
+    <string name="game_info_java">プラットフォーム: %3$s\nバージョン: %1$s\nベンダー: %2$s</string>
+    <string name="game_info_unreadable">プラットフォーム: %1$s\nバージョン: 不明\nインストール済みのゲーム情報を読み取れませんでした。</string>
     <string name="game_info_missing">情報なし</string>
     <string name="product_website">AbyssTail ウェブサイト</string>
     <string name="product_link_unavailable">リンクを開けません</string>

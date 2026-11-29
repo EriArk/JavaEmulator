@@ -10,12 +10,12 @@ import org.apache.commons.compress.archivers.sevenz.*;
 /** Bounded, selected-entry extraction. Archive paths are never used as output paths. */
 final class GameArchive {
     private static final long MB = 1024L * 1024;
-    private static final int MAX_ENTRIES = 10000, MAX_GAMES = 1024;
+    private static final int MAX_ENTRIES = 10000;
     private GameArchive() { }
 
     static boolean mophun(String name) { return name.toLowerCase(Locale.ROOT).endsWith(".mpn"); }
     static String leaf(String name) { return name.replace('\\', '/').substring(name.replace('\\', '/').lastIndexOf('/') + 1); }
-    private static boolean supported(String name) { return mophun(name) || name.toLowerCase(Locale.ROOT).endsWith(".jar"); }
+    private static boolean supported(String name) { return mophun(name) || name.toLowerCase(Locale.ROOT).endsWith(".kjx") || name.toLowerCase(Locale.ROOT).endsWith(".jar"); }
     private static long limit(String name) { return (mophun(name) ? 16 : 64) * MB; }
     private static void check() throws InterruptedIOException {
         if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException("Archive import cancelled");
@@ -44,7 +44,6 @@ final class GameArchive {
             if (size < 0 || size > 1024 * MB - expanded) throw new IOException("Expanded archive exceeds 1 GB");
             expanded += size;
             if (!directory && supported(name)) {
-                if (games.size() >= MAX_GAMES) throw new IOException("Too many games. Select a smaller archive.");
                 games.add(name);
             }
         }
@@ -62,8 +61,20 @@ final class GameArchive {
                     listing.add(entry.getName(), entry.isDirectory(), entry.getSize());
             }
         }
-        if (listing.games.isEmpty()) throw new IOException("Archive does not contain a JAR or MPN game");
+        if (listing.games.isEmpty()) throw new IOException("Archive does not contain a JAR, KJX or MPN game");
         return listing.games;
+    }
+    static boolean companion(File source,String name,File output,long limit) throws IOException {
+        if (!zip(source)) return false;
+        try (ZipFile archive = new ZipFile(source)) {
+            FileHeader entry = archive.getFileHeader(name);
+            if (entry == null || entry.isDirectory()) return false;
+            if (entry.isEncrypted() || entry.getUncompressedSize() > limit) throw new IOException("Invalid companion " + name);
+            try (InputStream in = archive.getInputStream(entry); OutputStream out = new FileOutputStream(output)) {
+                copy(in,out,limit);
+            }
+            return true;
+        }
     }
     static void extract(File source, String name, File output) throws IOException {
         // Recheck the archive after the chooser; never trust a stale entry name or size.

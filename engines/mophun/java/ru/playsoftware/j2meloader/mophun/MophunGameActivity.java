@@ -1,5 +1,6 @@
 package ru.playsoftware.j2meloader.mophun;
 
+import javax.microedition.lcdui.overlay.FpsCounter;
 import android.app.Activity;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
@@ -53,6 +54,7 @@ public final class MophunGameActivity extends Activity {
         super.attachBaseContext(ru.playsoftware.j2meloader.util.AppearanceContext.wrap(base));
     }
 
+    private FpsCounter fpsHud;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService disk = Executors.newSingleThreadExecutor();
     private MophunSession session;
@@ -95,7 +97,7 @@ public final class MophunGameActivity extends Activity {
             profile = ProfilesManager.loadConfig(configDir);
             if (profile == null) profile = new ProfileModel(configDir);
             ru.playsoftware.j2meloader.config.SettingsTrial.claim(profile);
-            if (profile.touchLayout == null || profile.touchLayout != TouchDeck.GAMEPAD) profile.touchLayout = TouchDeck.PHONE;
+            if (profile.touchLayout == null || (profile.touchLayout != TouchDeck.GAMEPAD && profile.touchLayout != TouchDeck.SPLIT)) profile.touchLayout = TouchDeck.PHONE;
             applyOrientation();
             profile.ensureKeyMappingProfiles();
             mappings = KeyMapper.resolveMappings(profile.getActiveKeyMappings());
@@ -112,6 +114,10 @@ public final class MophunGameActivity extends Activity {
             root = new FrameLayout(this);
             frameView = new FrameView();
             root.addView(frameView);
+            fpsHud = new FpsCounter(root, () -> {
+                Screen source = session == null ? null : session.screen();
+                return source == null ? 0 : source.presentationSerial();
+            });
             if (!BuildConfig.HANDHELD_MODE) {
                 touch = new NativeTouchControls(profile, getResources().getDisplayMetrics().density,
                         ViewConfiguration.get(this).getScaledTouchSlop(), sink.newSource(),
@@ -147,7 +153,10 @@ public final class MophunGameActivity extends Activity {
                     session::setEmulationSpeed, session::setFrameRateLimit, false);
             input.shortcut(fastForward::binding, fastForward::button);
             fastForward.configure();
-            if (!BuildConfig.HANDHELD_MODE) gameChrome = new ru.playsoftware.j2meloader.input.GameChrome(root, profile);
+            if (!BuildConfig.HANDHELD_MODE) {
+                gameChrome = new ru.playsoftware.j2meloader.input.GameChrome(root, profile);
+                gameChrome.bindKeypad(touch.deck, this::updateControllerMode);
+            }
             fastForward.changed(() -> { if (gameChrome != null) gameChrome.render(); });
             updateScreenshotButton();
             if (ProfilesManager.isPreview(profile)) previewBar.start();
@@ -204,7 +213,7 @@ public final class MophunGameActivity extends Activity {
         screenshotButton.setVisibility(Screenshots.isButtonVisible(this) && mapper == null ? View.VISIBLE : View.GONE);
         screenshotButton.setEnabled(!screenshotPending);
         if (gameChrome != null) gameChrome.update(visible && hasWindowFocus() && mapper == null && menu == null
-                && (settingsMapper == null || !settingsMapper.isShowing()), false, Screenshots.isButtonVisible(this));
+                && (settingsMapper == null || !settingsMapper.isShowing()), false, profile.compactGameBar || Screenshots.isButtonVisible(this));
     }
 
     private void takeScreenshot() {
@@ -290,6 +299,7 @@ public final class MophunGameActivity extends Activity {
                 || (devices != null && devices.resumeRequired());
         if (paused) clearInput();
         gamePaused = paused;
+        if (fpsHud != null) fpsHud.active(!paused && profile.showFps, profile.frameInterpolation);
         if (session != null) session.pause(paused);
         updateGpu();
         if (previewBar != null) { if (paused) previewBar.suspend(); else previewBar.resume(); }
@@ -433,6 +443,7 @@ public final class MophunGameActivity extends Activity {
     private ru.playsoftware.j2meloader.config.GameSettingsPages settingsPages() {
         return new ru.playsoftware.j2meloader.config.GameSettingsPages(menu, profile, true, false,
                 new ru.playsoftware.j2meloader.config.GameSettingsPages.Host() {
+                    public boolean supportsCompactBar() { return true; }
                     public void preview(ProfileModel draft) {
                         ProfilesManager.beginPreview(profile);
                         ProfilesManager.copyInto(draft, profile);
@@ -488,10 +499,15 @@ public final class MophunGameActivity extends Activity {
 
     private void showTouchPage() {
         menu.page(getString(R.string.game_touch_controls));
-        menu.choice(getString(R.string.controls_layout), menu.labels(R.array.game_native_touch_layouts), profile.touchLayout, index -> {
+        menu.choice(getString(R.string.controls_layout), menu.labels(R.array.game_native_touch_layouts), profile.touchLayout == TouchDeck.SPLIT ? 2 : profile.touchLayout, index -> {
             int before = profile.touchLayout;
-            changeTouch(() -> profile.touchLayout = index, () -> profile.touchLayout = before);
+            changeTouch(() -> profile.touchLayout = index == 2 ? TouchDeck.SPLIT : index, () -> profile.touchLayout = before);
         });
+        if (profile.touchLayout == TouchDeck.SPLIT)
+            menu.toggle(getString(R.string.split_dpad_left), profile.splitDpadLeft, enabled -> {
+                boolean before = profile.splitDpadLeft;
+                changeTouch(() -> profile.splitDpadLeft = enabled, () -> profile.splitDpadLeft = before);
+            });
         menu.choice(getString(R.string.game_button_theme), menu.labels(R.array.game_button_themes), Math.max(0, Math.min(2, profile.touchTheme)), index -> {
             int before = profile.touchTheme;
             changeTouch(() -> profile.touchTheme = index, () -> profile.touchTheme = before);

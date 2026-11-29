@@ -1,0 +1,3474 @@
+--- a/scripts/src/bus.lua
++++ b/scripts/src/bus.lua
+@@ -6521,3 +6521,18 @@
+ 		MAME_DIR .. "src/devices/bus/zbi/s8k_smdc.h",
+ 	}
+ end
++
++
++---------------------------------------------------
++--
++--@src/devices/bus/leapster/slot.h,BUSES["LEAPSTER"] = true
++---------------------------------------------------
++
++if BUSES["LEAPSTER"] then
++	files {
++		MAME_DIR .. "src/devices/bus/leapster/slot.cpp",
++		MAME_DIR .. "src/devices/bus/leapster/slot.h",
++		MAME_DIR .. "src/devices/bus/leapster/rom.cpp",
++		MAME_DIR .. "src/devices/bus/leapster/rom.h",
++	}
++end
+--- /dev/null
++++ b/src/devices/bus/leapster/rom.cpp
+@@ -0,0 +1,121 @@
++// license:BSD-3-Clause
++// copyright-holders:David Haywood
++
++#include "emu.h"
++#include "rom.h"
++
++//-------------------------------------------------
++//  leapster_rom_device - constructor
++//-------------------------------------------------
++
++DEFINE_DEVICE_TYPE(LEAPSTER_ROM_PLAIN,         leapster_rom_plain_device,       "leapster_rom_plain",        "LeapFrog Leapster Cartridge")
++DEFINE_DEVICE_TYPE(LEAPSTER_ROM_NVRAM,         leapster_rom_nvram_device,       "leapster_rom_nvram",        "LeapFrog Leapster Cartridge (NVRAM)")
++
++
++leapster_rom_plain_device::leapster_rom_plain_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, uint32_t clock) :
++	device_t(mconfig, type, tag, owner, clock), device_leapster_interface(mconfig, *this)
++{
++}
++
++leapster_rom_plain_device::leapster_rom_plain_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock) :
++	leapster_rom_plain_device(mconfig, LEAPSTER_ROM_PLAIN, tag, owner, clock)
++{
++}
++
++leapster_rom_nvram_device::leapster_rom_nvram_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, uint32_t clock) :
++	leapster_rom_plain_device(mconfig, type, tag, owner, clock),
++	m_nvram(*this, "nvram")
++{
++}
++
++leapster_rom_nvram_device::leapster_rom_nvram_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock) :
++	leapster_rom_nvram_device(mconfig, LEAPSTER_ROM_NVRAM, tag, owner, clock)
++{
++}
++
++/*-------------------------------------------------
++ mapper specific handlers
++ -------------------------------------------------*/
++
++// plain cartridge
++
++void leapster_rom_plain_device::device_start()
++{
++}
++
++uint16_t leapster_rom_plain_device::read_cart(offs_t offset)
++{
++	return read_rom(offset);
++}
++
++uint16_t leapster_rom_plain_device::read_rom(offs_t offset)
++{
++	return m_rom[offset & (m_rom_size-1)];
++}
++
++void leapster_rom_plain_device::write_cart(offs_t offset, uint16_t data)
++{
++	write_rom(offset, data);
++}
++
++void leapster_rom_plain_device::write_rom(offs_t offset, uint16_t data)
++{
++	logerror("leapster_rom_plain_device::write_rom %08x %04x\n", offset, data);
++}
++
++uint8_t leapster_rom_plain_device::read_nvram(uint16_t offset)
++{
++	return 0x00;
++}
++
++void leapster_rom_plain_device::write_nvram(uint16_t offset, uint8_t data)
++{
++
++}
++
++// cartridge with NVRAM (exact NVRAM/EEPROM type unknown)
++
++void leapster_rom_nvram_device::write_rom(offs_t offset, uint16_t data)
++{
++	logerror("leapster_rom_nvram_device::write_rom %08x %04x\n", offset, data);
++}
++
++uint16_t leapster_rom_nvram_device::read_rom(offs_t offset)
++{
++	return m_rom[offset & (m_rom_size - 1)];
++}
++
++
++uint8_t leapster_rom_nvram_device::read_nvram(uint16_t offset)
++{
++	return m_cartridge_eeprom.get()[offset & (NVRAM_SIZE-1)];
++}
++
++void leapster_rom_nvram_device::write_nvram(uint16_t offset, uint8_t data)
++{
++	m_cartridge_eeprom.get()[offset & (NVRAM_SIZE-1)] = data;
++}
++
++
++void leapster_rom_nvram_device::device_add_mconfig(machine_config &config)
++{
++	NVRAM(config, m_nvram);
++}
++
++void leapster_rom_nvram_device::device_start()
++{
++	leapster_rom_plain_device::device_start();
++	m_cartridge_eeprom = make_unique_clear<uint8_t[]>(NVRAM_SIZE);
++	m_nvram->set_base(m_cartridge_eeprom.get(), NVRAM_SIZE);
++	save_pointer(NAME(m_cartridge_eeprom.get()), NVRAM_SIZE);
++}
++
++/*-------------------------------------------------
++ slot interface
++ -------------------------------------------------*/
++
++void leapster_cart(device_slot_interface &device)
++{
++	device.option_add_internal("plain",       LEAPSTER_ROM_PLAIN);
++	device.option_add_internal("rom_nvram",   LEAPSTER_ROM_NVRAM);
++}
+--- /dev/null
++++ b/src/devices/bus/leapster/rom.h
+@@ -0,0 +1,70 @@
++// license:BSD-3-Clause
++// copyright-holders:David Haywood
++#ifndef MAME_BUS_LEAPSTER_ROM_H
++#define MAME_BUS_LEAPSTER_ROM_H
++
++#pragma once
++
++#include "slot.h"
++#include "machine/nvram.h"
++
++// ======================> leapster_rom_plain_device
++
++class leapster_rom_plain_device : public device_t,
++						public device_leapster_interface
++{
++public:
++	// construction/destruction
++	leapster_rom_plain_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock);
++
++	// reading and writing
++	virtual uint16_t read_cart(offs_t offset) override;
++	virtual void write_cart(offs_t offset, uint16_t data) override;
++
++	virtual uint8_t read_nvram(uint16_t offset) override;
++	virtual void write_nvram(uint16_t offset, uint8_t data) override;
++
++	virtual uint16_t read_rom(offs_t offset);
++	virtual void write_rom(offs_t offset, uint16_t data);
++
++protected:
++	leapster_rom_plain_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, uint32_t clock);
++
++	// device-level overrides
++	virtual void device_start() override ATTR_COLD;
++};
++
++// ======================> leapster_rom_nvram_device
++
++class leapster_rom_nvram_device : public leapster_rom_plain_device
++{
++public:
++	// construction/destruction
++	leapster_rom_nvram_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock);
++
++protected:
++	leapster_rom_nvram_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, uint32_t clock);
++
++	// device-level overrides
++	virtual void device_add_mconfig(machine_config &config) override ATTR_COLD;
++	virtual void device_start() override ATTR_COLD;
++
++	// reading and writing
++	virtual uint16_t read_rom(offs_t offset) override;
++	virtual void write_rom(offs_t offset, uint16_t data) override;
++
++	virtual uint8_t read_nvram(uint16_t offset) override;
++	virtual void write_nvram(uint16_t offset, uint8_t data) override;
++
++private:
++	required_device<nvram_device> m_nvram;
++	std::unique_ptr<uint8_t[]> m_cartridge_eeprom;
++
++	static constexpr int NVRAM_SIZE = 0x800;
++};
++
++// device type definition
++DECLARE_DEVICE_TYPE(LEAPSTER_ROM_PLAIN,    leapster_rom_plain_device)
++DECLARE_DEVICE_TYPE(LEAPSTER_ROM_NVRAM,    leapster_rom_nvram_device)
++
++#endif // MAME_BUS_LEAPSTER_ROM_H
+--- /dev/null
++++ b/src/devices/bus/leapster/slot.cpp
+@@ -0,0 +1,170 @@
++// license:BSD-3-Clause
++// copyright-holders:David Haywood
++
++#include "emu.h"
++#include "slot.h"
++
++//**************************************************************************
++//  GLOBAL VARIABLES
++//**************************************************************************
++
++DEFINE_DEVICE_TYPE(LEAPSTER_SLOT, leapster_slot_device, "leapster_slot", "LeapFrog Leapster Cartridge Slot")
++
++//**************************************************************************
++//    LeapFrog Leapster cartridges Interface
++//**************************************************************************
++
++//-------------------------------------------------
++//  device_leapster_interface - constructor
++//-------------------------------------------------
++
++device_leapster_interface::device_leapster_interface(const machine_config &mconfig, device_t &device) :
++	device_interface(device, "leapstercart"),
++	m_rom(nullptr),
++	m_rom_size(0)
++{
++}
++
++
++//-------------------------------------------------
++//  ~device_leapster_interface - destructor
++//-------------------------------------------------
++
++device_leapster_interface::~device_leapster_interface()
++{
++}
++
++//-------------------------------------------------
++//  rom_alloc - alloc the space for the cart
++//-------------------------------------------------
++
++void device_leapster_interface::rom_alloc(uint32_t size, const char *tag)
++{
++	if (m_rom == nullptr)
++	{
++		m_rom = device().machine().memory().region_alloc(std::string(tag).append(LEAPSTER_ROM_REGION_TAG), size, 1, ENDIANNESS_BIG)->base();
++		m_rom_size = size;
++	}
++}
++
++//**************************************************************************
++//  LIVE DEVICE
++//**************************************************************************
++
++//-------------------------------------------------
++//  leapster_slot_device - constructor
++//-------------------------------------------------
++leapster_slot_device::leapster_slot_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock) :
++	device_t(mconfig, LEAPSTER_SLOT, tag, owner, clock),
++	device_cartrom_image_interface(mconfig, *this),
++	device_single_card_slot_interface<device_leapster_interface>(mconfig, *this),
++	m_type(LEAPSTER_PLAIN),
++	m_cart(nullptr)
++{
++}
++
++//-------------------------------------------------
++//  leapster_slot_device - destructor
++//-------------------------------------------------
++
++leapster_slot_device::~leapster_slot_device()
++{
++}
++
++//-------------------------------------------------
++//  device_start - device-specific startup
++//-------------------------------------------------
++
++void leapster_slot_device::device_start()
++{
++	m_cart = get_card_device();
++}
++
++
++/*-------------------------------------------------
++ call load
++ -------------------------------------------------*/
++
++std::pair<std::error_condition, std::string> leapster_slot_device::call_load()
++{
++	if (!m_cart)
++		return std::make_pair(std::error_condition(), std::string());
++
++	uint32_t const len = !loaded_through_softlist() ? length() : get_software_region_length("rom");
++
++	if (len > 0x100'0000)
++		return std::make_pair(image_error::INVALIDLENGTH, "Cartridges larger than 16MB are not supported");
++
++	m_cart->rom_alloc(len, tag());
++
++	uint8_t *const ROM = m_cart->get_rom_base();
++
++	if (!loaded_through_softlist())
++	{
++		const u32 cnt = fread(ROM, len);
++		if (cnt != len)
++			return std::make_pair(std::errc::io_error, "Error reading cartridge file");
++	}
++	else
++	{
++		memcpy(ROM, get_software_region("rom"), len);
++	}
++
++	if (!loaded_through_softlist())
++	{
++		// The retail software list uses the EEPROM board for raw cartridge equivalents.
++		m_type = LEAPSTER_NVRAM;
++	}
++	else
++	{
++		// or for softlist loading, use the type specified
++		const char *pcb_name = get_feature("slot");
++		if (pcb_name)
++			m_type = leapster_get_pcb_id(pcb_name);
++	}
++	
++	return std::make_pair(std::error_condition(), std::string());
++}
++
++/*-------------------------------------------------
++ get default card software
++ -------------------------------------------------*/
++
++std::string leapster_slot_device::get_default_card_software(get_default_card_software_hook &hook) const
++{
++	return software_get_default_slot("rom_nvram");
++}
++
++/*-------------------------------------------------
++ read
++ -------------------------------------------------*/
++
++uint16_t leapster_slot_device::read_cart(offs_t offset)
++{
++	return m_cart->read_cart(offset);
++}
++
++/*-------------------------------------------------
++ write
++ -------------------------------------------------*/
++
++void leapster_slot_device::write_cart(offs_t offset, uint16_t data)
++{
++	m_cart->write_cart(offset, data);
++}
++
++/*-------------------------------------------------
++ read seeprom
++ -------------------------------------------------*/
++
++uint8_t leapster_slot_device::read_nvram(uint16_t offset)
++{
++	return m_cart->read_nvram(offset);
++}
++
++void leapster_slot_device::write_nvram(uint16_t offset, uint8_t data)
++{
++	m_cart->write_nvram(offset, data);
++}
++
++
+--- /dev/null
++++ b/src/devices/bus/leapster/slot.h
+@@ -0,0 +1,135 @@
++// license:BSD-3-Clause
++// copyright-holders:David Haywood
++#ifndef MAME_BUS_LEAPSTER_SLOT_H
++#define MAME_BUS_LEAPSTER_SLOT_H
++
++#pragma once
++
++#include "imagedev/cartrom.h"
++
++/***************************************************************************
++ TYPE DEFINITIONS
++ ***************************************************************************/
++
++// ======================> device_leapster_interface
++
++class device_leapster_interface : public device_interface
++{
++public:
++	// construction/destruction
++	virtual ~device_leapster_interface();
++
++	// reading and writing
++	virtual uint16_t read_cart(offs_t offset) { return 0xffff; }
++	virtual void write_cart(offs_t offset, uint16_t data) { }
++
++	virtual uint8_t read_nvram(uint16_t offset) { return 0xff; }
++	virtual void write_nvram(uint16_t offset, uint8_t data) { }
++
++	void rom_alloc(uint32_t size, const char *tag);
++	uint8_t* get_rom_base() { return m_rom; }
++	uint32_t get_rom_size() { return m_rom_size; }
++
++protected:
++	device_leapster_interface(const machine_config &mconfig, device_t &device);
++
++	// internal state
++	uint8_t *m_rom;
++	uint32_t m_rom_size;
++};
++
++// ======================> leapster_slot_device
++
++class leapster_slot_device : public device_t,
++								public device_cartrom_image_interface,
++								public device_single_card_slot_interface<device_leapster_interface>
++{
++public:
++	// construction/destruction
++	leapster_slot_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock = 0);
++
++	template <typename T>
++	leapster_slot_device(const machine_config &mconfig, const char *tag, device_t *owner, T &&opts, const char *dflt)
++		: leapster_slot_device(mconfig, tag, owner)
++	{
++		set_options(std::forward<T>(opts), dflt, false);
++	}
++
++	virtual ~leapster_slot_device();
++
++	// device_image_interface implementation
++	virtual std::pair<std::error_condition, std::string> call_load() override;
++	virtual void call_unload() override { }
++
++	virtual bool is_reset_on_load() const noexcept override { return true; }
++	virtual const char *image_interface() const noexcept override { return "leapster_cart"; }
++	virtual const char *file_extensions() const noexcept override { return "bin"; }
++
++	// device_slot_interface implementation
++	virtual std::string get_default_card_software(get_default_card_software_hook &hook) const override;
++
++	int get_type() { return m_type; }
++	static int get_cart_type(const uint8_t *ROM, uint32_t len);
++
++	// reading and writing
++	uint16_t read_cart(offs_t offset);
++	void write_cart(offs_t offset, uint16_t data);
++
++	uint8_t read_nvram(uint16_t offset);
++	void write_nvram(uint16_t offset, uint8_t data);
++
++	bool has_cart() { return m_cart ? true : false; }
++
++protected:
++	// device_t implementation
++	virtual void device_start() override ATTR_COLD;
++
++	int m_type;
++	device_leapster_interface *m_cart;
++
++private:
++	/* PCB */
++	enum
++	{
++		LEAPSTER_PLAIN = 0,
++		LEAPSTER_NVRAM,
++	};
++
++	struct leapster_slot
++	{
++		int                     pcb_id;
++		const char              *slot_option;
++	};
++
++	// Here, we take the feature attribute from .xml (i.e. the PCB name) and we assign a unique ID to it
++	static constexpr leapster_slot slot_list[] =
++	{
++		{ LEAPSTER_PLAIN,       "plain" },
++		{ LEAPSTER_NVRAM,       "rom_nvram" },
++	};
++
++	static int leapster_get_pcb_id(const char *slot)
++	{
++		for (auto & elem : slot_list)
++		{
++			if (!strcmp(elem.slot_option, slot))
++				return elem.pcb_id;
++		}
++
++		return 0;
++	}
++
++};
++
++// device type definition
++DECLARE_DEVICE_TYPE(LEAPSTER_SLOT, leapster_slot_device)
++
++/***************************************************************************
++ DEVICE CONFIGURATION MACROS
++ ***************************************************************************/
++
++#define LEAPSTER_ROM_REGION_TAG ":cart:rom"
++
++void leapster_cart(device_slot_interface &device);
++
++#endif // MAME_BUS_LEAPSTER_SLOT_H
+--- a/src/devices/cpu/arcompact/arcompact.cpp
++++ b/src/devices/cpu/arcompact/arcompact.cpp
+@@ -8,8 +8,6 @@
+   - ARCtangent-A5
+   - ARC 600
+   - ARC 700
+-
+- (this is a skeleton core)
+ 
+  ARCompact is a 32-bit CPU that freely mixes 32-bit and 16-bit instructions
+ 
+@@ -160,6 +158,11 @@
+ 
+ void arcompact_device::arcompact_auxreg_map(address_map& map)
+ {
++	if (m_has_dsp)
++	{
++		map(0x80, 0x9f).rw(FUNC(arcompact_device::dsp_aux_r), FUNC(arcompact_device::dsp_aux_w));
++		map(0x41, 0x41).lrw32(NAME([this]() { return m_macmode; }), NAME([this](u32 data) { m_macmode = (m_macmode & (BIT(data, 1) ? 0U : 0x120U)) | (data & ~0x122U); }));
++	}
+ 	//map(0x000000000, 0x000000000) // STATUS register in ARCtangent-A4 format (legacy)
+ 	//map(0x000000001, 0x000000001) // SEMAPHORE (for multi-cpu comms)
+ 	map(0x000000002, 0x000000002).rw(FUNC(arcompact_device::arcompact_auxreg002_LPSTART_r), FUNC(arcompact_device::arcompact_auxreg002_LPSTART_w));
+@@ -221,7 +224,11 @@
+ 	: cpu_device(mconfig, ARCA5, tag, owner, clock)
+ 	, m_program_config("program", ENDIANNESS_LITTLE, 32, 32, 0) // some docs describe these as 'middle endian'
+ 	, m_io_config("io", ENDIANNESS_LITTLE, 32, 32, -2, address_map_constructor(FUNC(arcompact_device::arcompact_auxreg_map), this))
++	, m_has_dsp(false)
++	, m_is_leapster_cpu(false)
+ 	, m_default_vector_base(0)
++	, m_dword_alignment_mask(0xffffffff)
++	, m_word_alignment_mask(0xffffffff)
+ {
+ }
+ 
+@@ -275,17 +282,21 @@
+ 		state_add(i, arcompact_disassembler::regnames[i - 0x100], m_debugger_temp).callimport().callexport().formatstr("%08X");
+ 	}
+ 
+-	m_irq_pending = false;
++	m_pending_ints = 0;
+ 
+ 	set_icountptr(m_icount);
+ 
+ 	save_item(NAME(m_pc));
+ 	save_item(NAME(m_regs));
++	save_item(NAME(m_xy_aux));
++	save_item(NAME(m_xy_mem));
++	save_item(NAME(m_macmode));
++	save_item(NAME(m_mac_acc));
+ 	save_item(NAME(m_delayactive));
+ 	save_item(NAME(m_delaylinks));
+ 	save_item(NAME(m_delayjump));
+ 	save_item(NAME(m_allow_loop_check));
+-	save_item(NAME(m_irq_pending));
++	save_item(NAME(m_pending_ints));
+ 	save_item(NAME(m_status32));
+ 	save_item(NAME(m_status32_l1));
+ 	save_item(NAME(m_status32_l2));
+@@ -373,10 +384,16 @@
+ void arcompact_device::device_reset()
+ {
+ 	m_pc = m_INTVECTORBASE = m_default_vector_base;
++	std::fill(std::begin(m_xy_aux), std::end(m_xy_aux), 0);
++	for (auto &bank : m_xy_mem)
++		for (auto &plane : bank)
++			std::fill(std::begin(plane), std::end(plane), 0);
++	m_macmode = 0;
++	m_mac_acc[0] = m_mac_acc[1] = 0;
+ 
+ 	m_delayactive = false;
+ 	m_delayjump = 0x00000000;
+-	m_irq_pending = false;
++	m_pending_ints = 0;
+ 
+ 	for (auto& elem : m_regs)
+ 		elem = 0;
+@@ -404,9 +421,9 @@
+ void arcompact_device::execute_set_input(int irqline, int state)
+ {
+ 	if (state == ASSERT_LINE)
+-		m_irq_pending = true;
++		m_pending_ints |= (1 << irqline);
+ 	else
+-		m_irq_pending = false;
++		m_pending_ints &= ~(1 << irqline);
+ }
+ 
+ /*****************************************************************************/
+@@ -1796,23 +1813,23 @@
+ 					case 0x0c:
+ 					{
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-// Unknown Extension Op
+-// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-						return handleop32_general(op, handleop32_UNKNOWN_05_0c_do_op);
++// MULDW - dual signed 16-bit multiplication
++// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
++						return handleop32_general(op, handleop32_MULDW_do_op);
+ 					}
+ 					case 0x10:
+ 					{
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-// Unknown Extension Op
+-// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-						return handleop32_general(op, handleop32_UNKNOWN_05_10_do_op);
++// MACDW - dual signed 16-bit multiply/accumulate
++// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
++						return handleop32_general(op, handleop32_MACDW_do_op);
+ 					}
+ 					case 0x14:
+ 					{
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-// Unknown Extension Op
+-// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-						return handleop32_general(op, handleop32_UNKNOWN_05_14_do_op);
++// MSUBDW - dual signed 16-bit multiply/subtract
++// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
++						return handleop32_general(op, handleop32_MSUBDW_do_op);
+ 					}
+ 					case 0x28:
+ 					{
+@@ -2947,3 +2964,128 @@
+ 	}
+ 	return 0;
+ }
++
++// Subset of the ARC XY/DSP extension used by Leapster firmware. Other data
++// transforms, burst modes and accumulator access registers remain unimplemented.
++// Core registers 32..55 alias four address generators
++// in each memory. u0/u1 select a post-modifier; nu leaves the address alone.
++uint32_t arcompact_device::read_reg(unsigned reg)
++{
++	return m_has_dsp && reg >= 32 && reg < 56 ? xy_read(reg) : m_regs[reg];
++}
++
++void arcompact_device::write_reg(unsigned reg, uint32_t data)
++{
++	if (m_has_dsp && reg >= 32 && reg < 56)
++		xy_write(reg, data);
++	else
++		m_regs[reg] = data;
++}
++
++void arcompact_device::xy_update(unsigned index, uint32_t modifier)
++{
++	// The modulus counts accesses (words, or halfwords for 16-bit format).
++	// Zero selects linear addressing; non-power-of-two rings are aligned to
++	// the next power of two.
++	int const increment = int16_t(modifier);
++	u32 const length = (modifier >> 16) & 0x0fff;
++	u32 const address = m_xy_aux[index];
++	if (length)
++	{
++		u32 const base = address & ~(std::bit_ceil(length) - 1);
++		int const offset = (int(address - base) + increment) % int(length);
++		m_xy_aux[index] = base + (offset < 0 ? offset + length : offset);
++	}
++	else
++		m_xy_aux[index] += increment;
++}
++
++uint32_t arcompact_device::xy_read(unsigned reg)
++{
++	unsigned const index = reg < 48 ? (reg - 32) / 2 : reg - 48;
++	unsigned const which = reg < 48 ? reg & 1 : 0;
++	u32 const modifier = m_xy_aux[8 + index * 2 + which];
++	u32 const address = m_xy_aux[index];
++	u32 const *memory = m_xy_mem[m_xy_aux[0x18] & 1][index / 4];
++	u32 result;
++	if (BIT(modifier, 29))
++	{
++		result = (memory[(address / 2) & 0x3ff] >> ((address & 1) * 16)) & 0xffff;
++		result <<= 16;
++	}
++	else
++		result = memory[address & 0x3ff];
++	if (reg < 48)
++		xy_update(index, modifier);
++	return result;
++}
++
++void arcompact_device::xy_write(unsigned reg, uint32_t data)
++{
++	unsigned const index = reg < 48 ? (reg - 32) / 2 : reg - 48;
++	unsigned const which = reg < 48 ? reg & 1 : 0;
++	u32 const modifier = m_xy_aux[8 + index * 2 + which];
++	u32 const address = m_xy_aux[index];
++	u32 *memory = m_xy_mem[m_xy_aux[0x18] & 1][index / 4];
++	if (BIT(modifier, 29))
++	{
++		unsigned const shift = (address & 1) * 16;
++		data >>= 16;
++		memory[(address / 2) & 0x3ff] = (memory[(address / 2) & 0x3ff] & ~(0xffffU << shift)) | ((data & 0xffff) << shift);
++	}
++	else
++		memory[address & 0x3ff] = data;
++	if (reg < 48)
++		xy_update(index, modifier);
++}
++
++uint32_t arcompact_device::dsp_aux_r(offs_t offset)
++{
++	// Bursts complete synchronously, so XYCONFIG's busy bit is clear.
++	return m_xy_aux[offset] & (offset == 0x18 ? ~0x10U : ~0U);
++}
++
++void arcompact_device::dsp_aux_w(offs_t offset, uint32_t data)
++{
++	m_xy_aux[offset] = data;
++	if (offset == 0x1b)
++	{
++		u32 const system = m_xy_aux[0x19];
++		u32 const xy = m_xy_aux[0x1a];
++		u32 const size = (data & 0xffff) + 1;
++		u32 *memory = m_xy_mem[m_xy_aux[0x18] & 1][BIT(data, 29)];
++		for (u32 i = 0; i < size; i += 4)
++		{
++			u32 &word = memory[(xy + i / 4) & 0x3ff];
++			if (BIT(data, 30))
++				word = m_program->read_dword(system + i);
++			else
++				m_program->write_dword(system + i, word);
++		}
++	}
++}
++
++// Dual signed 16-bit multiply, accumulate and subtract. Keep the two
++// accumulators separate; only the returned packed result is saturated.
++uint32_t arcompact_device::dsp_multiply(uint32_t src1, uint32_t src2, int operation, bool set_flags)
++{
++	if (!m_has_dsp)
++		fatalerror("ARC dual multiply extension not configured at %08x", m_pc);
++	u32 result = 0;
++	for (int lane = 0; lane < 2; ++lane)
++	{
++		int64_t const product = int64_t(int16_t(src1 >> (lane * 16))) * int16_t(src2 >> (lane * 16));
++		if (!operation)
++			m_mac_acc[lane] = product;
++		else
++			m_mac_acc[lane] += operation * product;
++		int64_t const scaled = (m_mac_acc[lane] + (BIT(m_macmode, 2) ? 0x4000 : 0)) >> (BIT(m_macmode, 3) ? 15 : 16);
++		int64_t const sample = std::clamp<int64_t>(scaled, -32768, 32767);
++		if (sample != scaled)
++			m_macmode |= lane ? 0x100 : 0x20;
++		result |= u32(u16(sample)) << (lane * 16);
++	}
++	if (set_flags)
++		do_flags_nz(result);
++	return result;
++}
+--- a/src/devices/cpu/arcompact/arcompact.h
++++ b/src/devices/cpu/arcompact/arcompact.h
+@@ -19,6 +19,9 @@
+ 	arcompact_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock);
+ 
+ 	void set_default_vector_base(uint32_t address) { m_default_vector_base = address & 0xfffffc00; }
++	void set_dsp(bool enabled) { m_has_dsp = enabled; }
++	void set_is_leapster_cpu(bool is_leapster) { m_is_leapster_cpu = is_leapster; }
++	void set_memory_access_alignment(uint32_t word, uint32_t dword) { m_word_alignment_mask = word; m_dword_alignment_mask = dword; }
+ 
+ protected:
+ 	// device-level overrides
+@@ -334,9 +337,9 @@
+ 	static uint32_t handleop32_ASRS_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags);
+ 	static uint32_t handleop32_ADDSDW_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags);
+ 	static uint32_t handleop32_SUBSDW_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags);
+-	static uint32_t handleop32_UNKNOWN_05_0c_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags);
+-	static uint32_t handleop32_UNKNOWN_05_10_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags);
+-	static uint32_t handleop32_UNKNOWN_05_14_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags);
++	static uint32_t handleop32_MULDW_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags);
++	static uint32_t handleop32_MACDW_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags);
++	static uint32_t handleop32_MSUBDW_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags);
+ 
+ 	// arcompact_execute_ops_05_2f_sop.cpp
+ 	static uint32_t handleop32_NORM_do_op(arcompact_device &o, uint32_t src, bool set_flags);
+@@ -505,32 +508,19 @@
+ 
+ 	uint32_t READ32(uint32_t address)
+ 	{
+-		if (address & 0x3)
+-			fatalerror("%08x: attempted unaligned READ32 on address %08x", m_pc, address);
+-
+-		return m_program->read_dword(address);
+-	}
+-
++		return m_program->read_dword(address & m_dword_alignment_mask);
++	}
+ 	void WRITE32(uint32_t address, uint32_t data)
+ 	{
+-		if (address & 0x3)
+-			fatalerror("%08x: attempted unaligned WRITE32 on address %08x", m_pc, address);
+-
+-		m_program->write_dword(address, data);
++		m_program->write_dword(address & m_dword_alignment_mask, data);
+ 	}
+ 	uint16_t READ16(uint32_t address)
+ 	{
+-		if (address & 0x1)
+-			fatalerror("%08x: attempted unaligned READ16 on address %08x", m_pc, address);
+-
+-		return m_program->read_word(address);
++		return m_program->read_word(address & m_word_alignment_mask);
+ 	}
+ 	void WRITE16(uint32_t address, uint16_t data)
+ 	{
+-		if (address & 0x1)
+-			fatalerror("%08x: attempted unaligned WRITE16 on address %08x", m_pc, address);
+-
+-		m_program->write_word(address, data);
++		m_program->write_word(address & m_word_alignment_mask, data);
+ 	}
+ 	uint8_t READ8(uint32_t address)
+ 	{
+@@ -546,7 +536,8 @@
+ 
+ 	// arcompact_helper.ipp
+ 	bool check_condition(uint8_t condition);
+-	void do_flags_overflow(uint32_t result, uint32_t b, uint32_t c);
++	void do_flags_overflow_add(uint32_t result, uint32_t b, uint32_t c);
++	void do_flags_overflow_sub(uint32_t result, uint32_t b, uint32_t c);
+ 	void do_flags_add(uint32_t result, uint32_t b, uint32_t c);
+ 	void do_flags_sub(uint32_t result, uint32_t b, uint32_t c);
+ 	void do_flags_nz(uint32_t result);
+@@ -560,8 +551,19 @@
+ 	uint32_t handleop32_general_SOP_group(uint32_t op, ophandler32_sop ophandler);
+ 	void arcompact_handle_ld_helper(uint32_t op, uint8_t areg, uint8_t breg, uint32_t s, uint8_t X, uint8_t Z, uint8_t a);
+ 
+-	// config
+-	uint32_t m_default_vector_base;
++	uint32_t dsp_aux_r(offs_t offset);
++	void dsp_aux_w(offs_t offset, uint32_t data);
++	uint32_t read_reg(unsigned reg);
++	void write_reg(unsigned reg, uint32_t data);
++	uint32_t xy_read(unsigned reg);
++	void xy_write(unsigned reg, uint32_t data);
++	void xy_update(unsigned index, uint32_t modifier);
++	uint32_t dsp_multiply(uint32_t src1, uint32_t src2, int operation, bool set_flags);
++
++	uint32_t m_xy_aux[0x20];
++	uint32_t m_xy_mem[2][2][0x400];
++	uint32_t m_macmode;
++	int64_t m_mac_acc[2];
+ 
+ 	// internal state
+ 	uint32_t m_pc;
+@@ -571,7 +573,7 @@
+ 	bool m_delaylinks;
+ 	uint32_t m_delayjump;
+ 	bool m_allow_loop_check;
+-	bool m_irq_pending;
++	uint32_t m_pending_ints;
+ 
+ //  f  e  d  c| b  a  9  8| 7  6  5  4| 3  2  1  0
+ //  -  -  -  L| Z  N  C  V| U DE AE A2|A1 E2 E1  H
+@@ -590,6 +592,13 @@
+ 	uint32_t m_INTVECTORBASE;
+ 	uint32_t m_AUX_IRQ_LV12;
+ 	uint32_t m_AUX_IRQ_LEV;
++
++	// config
++	bool m_has_dsp;
++	bool m_is_leapster_cpu;
++	uint32_t m_default_vector_base;
++	uint32_t m_dword_alignment_mask;
++	uint32_t m_word_alignment_mask;
+ };
+ 
+ DECLARE_DEVICE_TYPE(ARCA5, arcompact_device)
+--- a/src/devices/cpu/arcompact/arcompact_execute.cpp
++++ b/src/devices/cpu/arcompact/arcompact_execute.cpp
+@@ -44,54 +44,57 @@
+  16    | 0x80   | IRQ16 (extended)               | ILINK1           | lv. 1 (low)   | L16
+  17    | 0x87   | IRQ17 (extended)               | ILINK1           | lv. 1 (low)   | L15
+ ....
+- 16    | 0xf0   | IRQ30 (extended)               | ILINK1           | lv. 1 (low)   | L2
+- 17    | 0xf8   | IRQ31 (extended)               | ILINK1           | lv. 1 (low)   | L1
++ 30    | 0xf0   | IRQ30 (extended)               | ILINK1           | lv. 1 (low)   | L2
++ 31    | 0xf8   | IRQ31 (extended)               | ILINK1           | lv. 1 (low)   | L1
+ --------------------------------------------------------------------------------------------------------
+ 
+ */
+ 
+-// currently causes the Leapster to put an unhandled interrupt exception string in RAM
+-// at 0x03000800
+ void arcompact_device::check_interrupts()
+ {
+-	int vector = 8;
++	// Mapping of relative priorities to their vector number, with index 0 = highest priority
++	constexpr int RELATIVE_PRIORITY[0x20] = {0x00, 0x01, 0x02, 0x07, 0x06, 0x1f, 0x1e, 0x1d, 0x1c, 0x1b, 0x1a, 0x19,
++			0x18, 0x17, 0x16, 0x15, 0x14, 0x13, 0x12, 0x11, 0x10, 0x0f, 0x0e, 0x0d, 0x0c, 0x0b, 0x0a, 0x09, 0x08, 0x05, 0x04, 0x03};
+ 
+-	if (vector < 3)
++	uint32_t level_masked_ints;
++
++	// STATUS32 & 0x04 = level2 ints enabled, & 0x02 = level1 ints enabled
++	if (m_status32 & 0x0000'0004 && (m_pending_ints & m_AUX_IRQ_LEV) != 0)
+ 	{
+-		fatalerror("check_interrupts called for vector < 3 (these are special exceptions)");
++		level_masked_ints = m_pending_ints & (m_AUX_IRQ_LEV);
++
++		m_regs[REG_ILINK2] = m_pc;
++		m_status32_l2 = m_status32;
++		m_status32 &= 0xffff'fff9;
++		m_AUX_IRQ_LV12 |= 0x00000002;
++	}
++	else if (m_status32 & 0x0000'0002 && (m_pending_ints & ~m_AUX_IRQ_LEV) != 0)
++	{
++		level_masked_ints = m_pending_ints & ~m_AUX_IRQ_LEV;
++
++		m_regs[REG_ILINK1] = m_pc;
++		m_status32_l1 = m_status32;
++		m_status32 &= 0xffff'fffd;
++		m_AUX_IRQ_LV12 |= 0x00000001;
++	}
++	else
++	{
++		return;
+ 	}
+ 
+-	if (m_irq_pending)
+-	{
+-		if (m_status32 & 0x00000002) // & 0x04 = level2, & 0x02 = level1
+-		{
+-			int level = ((m_AUX_IRQ_LEV >> vector) & 1) + 1;
++	// Rearrange pending interrupts to be positioned based on priority, with MSB = highest priority interrupt (reset)
++	// Most bits are already arranged this way, but there are a few distinct groups that have to be moved around
++	uint32_t priority_adjusted_ints = (bitswap(level_masked_ints, 0, 1, 2) << 29) | (BIT(level_masked_ints, 6, 2) << 27) |
++			(BIT(level_masked_ints, 8, 24) << 3) | BIT(level_masked_ints, 3, 3);
++	// Get position of highest priority set interrupt bit and use lookup table to recover vector from it
++	int vector = RELATIVE_PRIORITY[std::countl_zero(priority_adjusted_ints)];
+ 
+-			logerror("HACK/TEST IRQ\n");
++	standard_irq_callback(vector, m_pc);
+ 
+-			standard_irq_callback(level, m_pc);
+-			if (level == 1)
+-			{
+-				m_regs[REG_ILINK1] = m_pc;
+-				m_status32_l1 = m_status32;
+-				m_AUX_IRQ_LV12 |= 0x00000001;
+-			}
+-			else if (level == 2)
+-			{
+-				m_regs[REG_ILINK2] = m_pc;
+-				m_status32_l2 = m_status32;
+-				m_AUX_IRQ_LV12 |= 0x00000002;
+-			}
+-			else
+-			{
+-				fatalerror("illegal IRQ level\n");
+-			}
+-
+-			set_pc(m_INTVECTORBASE + vector * 8);
+-			m_irq_pending = 0;
+-			debugreg_clear_ZZ();
+-		}
+-	}
++	set_pc(m_INTVECTORBASE + vector * 8);
++	m_allow_loop_check = false;
++	m_pending_ints &= ~(1 << vector);
++	debugreg_clear_ZZ();
+ }
+ 
+ void arcompact_device::execute_run()
+@@ -120,6 +123,7 @@
+ 
+ 				m_delayactive = false;
+ 				m_delaylinks = false;
++				m_allow_loop_check = false;
+ 			}
+ 			else
+ 			{
+@@ -129,9 +133,9 @@
+ 
+ 			// hardware loops
+ 
+-			// NOTE: if LPcc condition code fails, the m_PC returned will be m_LP_END
+-			// which will then cause this check to happen and potentially jump back to
+-			// the start of the loop if LP_COUNT is anything other than 1, this should
++			// NOTE: if LPcc condition code fails or a jump happens, the m_PC returned
++			// can be m_LP_END which will then cause this check to happen and potentially
++			// jump to the start of the loop if LP_COUNT is anything other than 1, this should
+ 			// not happen.  It could be our PC handling needs to be better?  Either way
+ 			// guard against it!
+ 			if (m_allow_loop_check)
+--- a/src/devices/cpu/arcompact/arcompact_execute_ops_00to01.cpp
++++ b/src/devices/cpu/arcompact/arcompact_execute_ops_00to01.cpp
+@@ -28,6 +28,8 @@
+ 	{
+ 		if (link)
+ 			m_regs[REG_BLINK] = m_pc + size;
++		// A taken branch to LP_END exits the hardware loop.
++		m_allow_loop_check = false;
+ 		return realaddress;
+ 	}
+ }
+--- a/src/devices/cpu/arcompact/arcompact_execute_ops_04.cpp
++++ b/src/devices/cpu/arcompact/arcompact_execute_ops_04.cpp
+@@ -238,7 +238,7 @@
+ 	if (set_flags) // TODO: verify
+ 	{
+ 		o.do_flags_nz(alu);
+-		o.do_flags_overflow(alu, src1, src2);
++		o.do_flags_overflow_sub(alu, src1, src2);
+ 		if ((int32_t)src2 >= (int32_t)src1)
+ 			o.status32_set_c();
+ 		else
+@@ -277,7 +277,7 @@
+ 	if (set_flags) // TODO: verify
+ 	{
+ 		o.do_flags_nz(alu);
+-		o.do_flags_overflow(alu, src1, src2);
++		o.do_flags_overflow_sub(alu, src1, src2);
+ 		if ((int32_t)src2 <= (int32_t)src1)
+ 			o.status32_set_c();
+ 		else
+@@ -306,9 +306,9 @@
+ 
+ void arcompact_device::handleop32_MOV_do_op(uint32_t breg, uint32_t src2, bool set_flags)
+ {
+-	m_regs[breg] = src2;
+-	if (set_flags)
+-		do_flags_nz(m_regs[breg]);
++	write_reg(breg, src2);
++	if (set_flags)
++		do_flags_nz(src2);
+ }
+ 
+ uint32_t arcompact_device::handleop32_MOV(uint32_t op)
+@@ -320,7 +320,7 @@
+ 		uint8_t breg = common32_get_breg(op);
+ 		uint8_t creg = common32_get_creg(op);
+ 		int size = check_limm(creg);
+-		handleop32_MOV_do_op(breg, m_regs[creg], common32_get_F(op));
++		handleop32_MOV_do_op(breg, read_reg(creg), common32_get_F(op));
+ 		return m_pc + size;
+ 	}
+ 	case 0x01:
+@@ -345,7 +345,7 @@
+ 			uint8_t creg = common32_get_creg(op);
+ 			int size = check_limm(creg);
+ 			if (check_condition(common32_get_condition(op)))
+-				handleop32_MOV_do_op(breg, m_regs[creg], common32_get_F(op));
++				handleop32_MOV_do_op(breg, read_reg(creg), common32_get_F(op));
+ 			return m_pc + size;
+ 		}
+ 		case 0x01:
+--- a/src/devices/cpu/arcompact/arcompact_execute_ops_04_jumps.cpp
++++ b/src/devices/cpu/arcompact/arcompact_execute_ops_04_jumps.cpp
+@@ -19,6 +19,7 @@
+ 	{
+ 		if (link)
+ 			m_regs[REG_BLINK] = next_addr;
++		m_allow_loop_check = false;
+ 		return address;
+ 	}
+ }
+--- a/src/devices/cpu/arcompact/arcompact_execute_ops_05.cpp
++++ b/src/devices/cpu/arcompact/arcompact_execute_ops_05.cpp
+@@ -122,19 +122,17 @@
+ 
+ uint32_t arcompact_device::handleop32_ROR_multiple_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags)
+ {
+-	uint32_t result = src1 >> (src2 & 0x1f);
+-	result |= src1 << (31 - (src2 & 0x1f));
++	unsigned const shift = src2 & 0x1f;
++	uint32_t const result = std::rotr(src1, shift);
+ 
+ 	if (set_flags)
+ 	{
+ 		o.do_flags_nz(result);
+-		if (src2 != 0)
+-		{
+-			if (src1 & (1 << (src2 - 1)))
+-				o.status32_set_c();
+-			else
+-				o.status32_clear_c();
+-		}
++		// ARCv1 clears C for a zero effective rotation.
++		if (shift && BIT(src1, shift - 1))
++			o.status32_set_c();
++		else
++			o.status32_clear_c();
+ 	}
+ 	return result;
+ }
+@@ -156,9 +154,19 @@
+ 
+ void arcompact_device::handleop32_MUL64_do_op(arcompact_device &o, uint32_t src1, uint32_t src2)
+ {
+-	uint64_t result = (int32_t)src1 * (int32_t)src2;
++	uint64_t result = (int64_t)(int32_t)src1 * (int64_t)(int32_t)src2;
+ 	o.m_regs[REG_MLO] = result & 0xffffffff;
+-	o.m_regs[REG_MMID] = (result >> 16) & 0xffffffff;
++
++	if (o.m_is_leapster_cpu)
++	{
++		// The Leapster's CPU seems to also store the lower 32-bits of result in MMID. See comment in handleop_MUL64_S_0_b_c
++		o.m_regs[REG_MMID] = result & 0xffffffff;
++	}
++	else
++	{
++		o.m_regs[REG_MMID] = (result >> 16) & 0xffffffff;
++	}
++
+ 	o.m_regs[REG_MHI] = (result >> 32) & 0xffffffff;
+ }
+ 
+@@ -180,9 +188,19 @@
+ 
+ void arcompact_device::handleop32_MULU64_do_op(arcompact_device &o, uint32_t src1, uint32_t src2)
+ {
+-	uint64_t result = src1 * src2;
++	uint64_t result = (uint64_t)src1 * (uint64_t)src2;
+ 	o.m_regs[REG_MLO] = result & 0xffffffff;
+-	o.m_regs[REG_MMID] = (result >> 16) & 0xffffffff;
++
++	if (o.m_is_leapster_cpu)
++	{
++		// The Leapster's CPU seems to also store the lower 32-bits of result in MMID. See comment in handleop_MUL64_S_0_b_c
++		o.m_regs[REG_MMID] = result & 0xffffffff;
++	}
++	else
++	{
++		o.m_regs[REG_MMID] = (result >> 16) & 0xffffffff;
++	}
++
+ 	o.m_regs[REG_MHI] = (result >> 32) & 0xffffffff;
+ }
+ 
+@@ -329,23 +347,22 @@
+ }
+ 
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-// Unknown Extension Ops
+-//
+-// the Leapster BIOS makes use of these in one small area of the code
+-// probably dual-16bit ops, but also making use of a bunch of AUX ports for data?
+-// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-
+-uint32_t arcompact_device::handleop32_UNKNOWN_05_0c_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags)
+-{
+-	fatalerror("UNKNOWN_05_0c unhandled");
+-}
+-
+-uint32_t arcompact_device::handleop32_UNKNOWN_05_10_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags)
+-{
+-	fatalerror("UNKNOWN_05_10 unhandled");
+-}
+-
+-uint32_t arcompact_device::handleop32_UNKNOWN_05_14_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags)
+-{
+-	fatalerror("UNKNOWN_05_14 unhandled");
+-}
++// Dual 16-bit DSP multiply/accumulate instructions
++//
++// Used with XY memory operands by the Leapster software resampler and mixer.
++// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
++
++uint32_t arcompact_device::handleop32_MULDW_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags)
++{
++	return o.dsp_multiply(src1, src2, 0, set_flags);
++}
++
++uint32_t arcompact_device::handleop32_MACDW_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags)
++{
++	return o.dsp_multiply(src1, src2, 1, set_flags);
++}
++
++uint32_t arcompact_device::handleop32_MSUBDW_do_op(arcompact_device &o, uint32_t src1, uint32_t src2, bool set_flags)
++{
++	return o.dsp_multiply(src1, src2, -1, set_flags);
++}
+--- a/src/devices/cpu/arcompact/arcompact_execute_ops_05_2f_sop.cpp
++++ b/src/devices/cpu/arcompact/arcompact_execute_ops_05_2f_sop.cpp
+@@ -46,9 +46,9 @@
+ 	if ((src == 0xffffffff) || (src == 0x00000000))
+ 		result = 0x1f;
+ 	else if (src & 0x80000000)
+-		result = std::countl_one(src);
++		result = std::countl_one(src) - 1;
+ 	else
+-		result = std::countl_zero(src);
++		result = std::countl_zero(src) - 1;
+ 
+ 	if (set_flags)
+ 		o.do_flags_nz(src);
+@@ -169,9 +169,9 @@
+ 	if ((source == 0x0000ffff) || (source == 0x00000000))
+ 		result = 0x0f;
+ 	else if (source & 0x00008000)
+-		result = std::countl_one(source) - 0x10;
++		result = std::countl_one(source) - 0x11;
+ 	else
+-		result = std::countl_zero(source) - 0x10;
++		result = std::countl_zero(source) - 0x11;
+ 
+ 	if (set_flags)
+ 		fatalerror("handleop32_NORMW (F set)\n"); // not yet supported
+--- a/src/devices/cpu/arcompact/arcompact_execute_ops_0e_16bit.cpp
++++ b/src/devices/cpu/arcompact/arcompact_execute_ops_0e_16bit.cpp
+@@ -31,7 +31,7 @@
+ 	uint8_t h = group_0e_get_h(op);
+ 	uint8_t breg = common16_get_and_expand_breg(op);
+ 	int size = check_limm16(h);
+-	m_regs[breg] = m_regs[h];
++	write_reg(breg, read_reg(h));
+ 	return m_pc + size;
+ }
+ 
+@@ -61,6 +61,6 @@
+ {
+ 	uint8_t h = group_0e_get_h(op);
+ 	uint8_t breg = common16_get_and_expand_breg(op);
+-	m_regs[h] = m_regs[breg];
++	write_reg(h, read_reg(breg));
+ 	return m_pc + 2;
+ }
+--- a/src/devices/cpu/arcompact/arcompact_execute_ops_0f_16bit.cpp
++++ b/src/devices/cpu/arcompact/arcompact_execute_ops_0f_16bit.cpp
+@@ -87,7 +87,7 @@
+ 	// unlike most 16-bit opcodes, TST_S sets flags
+ 	if (!result) { status32_set_z(); }
+ 	else { status32_clear_z(); }
+-	if (result & 0x8000000) { status32_set_n(); }
++	if (result & 0x8000'0000) { status32_set_n(); }
+ 	else { status32_clear_n(); }
+ 	return m_pc + 2;
+ }
+@@ -101,9 +101,23 @@
+ {
+ 	uint8_t breg = common16_get_and_expand_breg(op);
+ 	uint8_t creg = common16_get_and_expand_creg(op);
+-	uint64_t result = (int32_t)m_regs[breg] * (int32_t)m_regs[creg];
++	uint64_t result = (int64_t)(int32_t)m_regs[breg] * (int64_t)(int32_t)m_regs[creg];
+ 	m_regs[REG_MLO] = result & 0xffffffff;
+-	m_regs[REG_MMID] = (result >> 16) & 0xffffffff;
++
++	if (m_is_leapster_cpu)
++	{
++		// At 0x4007'6958 in the original Leapster BIOS there is an add instruction that uses the MMID register to attempt to
++		// get the lower 32 bits of a multiplication result. If MMID contains the middle 32 bits, subsequent instructions will
++		// corrupt the heap and cause a hang during boot. This sequence of instructions is still present through the Leapster 2
++		// BIOS. To avoid this for now, the lower 32 bits are also stored in MMID.
++		// TODO: Test on hardware to figure out exactly what's going on
++		m_regs[REG_MMID] = result & 0xffffffff;
++	}
++	else
++	{
++		m_regs[REG_MMID] = (result >> 16) & 0xffffffff;
++	}
++
+ 	m_regs[REG_MHI] = (result >> 32) & 0xffffffff;
+ 	return m_pc + 2;
+ }
+--- a/src/devices/cpu/arcompact/arcompact_execute_ops_1dto1f_16bit.cpp
++++ b/src/devices/cpu/arcompact/arcompact_execute_ops_1dto1f_16bit.cpp
+@@ -10,6 +10,7 @@
+ 	{
+ 		int s = util::sext(op, width);
+ 		uint32_t realaddress = (m_pc & 0xfffffffc) + (s * 2);
++		m_allow_loop_check = false;
+ 		return realaddress;
+ 	}
+ 	return m_pc + 2;
+--- a/src/devices/cpu/arcompact/arcompact_helper.ipp
++++ b/src/devices/cpu/arcompact/arcompact_helper.ipp
+@@ -35,25 +35,34 @@
+ }
+ 
+ 
+-inline void arcompact_device::do_flags_overflow(uint32_t result, uint32_t b, uint32_t c)
+-{
+-	if ((b & 0x80000000) == (c & 0x80000000))
+-	{
+-		if ((result & 0x80000000) != (b & 0x80000000))
+-		{
+-			status32_set_v();
+-		}
+-		else
+-		{
+-			status32_clear_v();
+-		}
++inline void arcompact_device::do_flags_overflow_add(uint32_t result, uint32_t b, uint32_t c)
++{
++	if ((b & 0x80000000) == (c & 0x80000000) && (result & 0x80000000) != (b & 0x80000000))
++	{
++		status32_set_v();
++	}
++	else
++	{
++		status32_clear_v();
++	}
++}
++
++inline void arcompact_device::do_flags_overflow_sub(uint32_t result, uint32_t b, uint32_t c)
++{
++	if ((b & 0x80000000) != (c & 0x80000000) && (result & 0x80000000) != (b & 0x80000000))
++	{
++		status32_set_v();
++	}
++	else
++	{
++		status32_clear_v();
+ 	}
+ }
+ 
+ inline void arcompact_device::do_flags_add(uint32_t result, uint32_t b, uint32_t c)
+ {
+ 	do_flags_nz(result);
+-	do_flags_overflow(result, b, c);
++	do_flags_overflow_add(result, b, c);
+ 
+ 	if (result < b)
+ 	{
+@@ -68,7 +77,7 @@
+ inline void arcompact_device::do_flags_sub(uint32_t result, uint32_t b, uint32_t c)
+ {
+ 	do_flags_nz(result);
+-	do_flags_overflow(result, b, c);
++	do_flags_overflow_sub(result, b, c);
+ 
+ 	if (result > b)
+ 	{
+@@ -184,7 +193,9 @@
+ 		uint8_t breg = common32_get_breg(op);
+ 		uint8_t creg = common32_get_creg(op);
+ 		int size = check_limm(breg, creg);
+-		m_regs[common32_get_areg(op)] = ophandler(*this, m_regs[breg], m_regs[creg], common32_get_F(op));
++		u32 const src1 = read_reg(breg);
++		u32 const src2 = read_reg(creg);
++		write_reg(common32_get_areg(op), ophandler(*this, src1, src2, common32_get_F(op)));
+ 		return m_pc + size;
+ 	}
+ 
+@@ -192,14 +203,14 @@
+ 	{
+ 		uint8_t breg = common32_get_breg(op);
+ 		int size = check_limm(breg);
+-		m_regs[common32_get_areg(op)] = ophandler(*this, m_regs[breg], common32_get_u6(op), common32_get_F(op));
++		write_reg(common32_get_areg(op), ophandler(*this, read_reg(breg), common32_get_u6(op), common32_get_F(op)));
+ 		return m_pc + size;
+ 	}
+ 	case 0x02:
+ 	{
+ 		uint8_t breg = common32_get_breg(op);
+ 		int size = check_limm(breg);
+-		m_regs[breg] = ophandler(*this, m_regs[breg], common32_get_s12(op), common32_get_F(op));
++		write_reg(breg, ophandler(*this, read_reg(breg), common32_get_s12(op), common32_get_F(op)));
+ 		return m_pc + size;
+ 	}
+ 	case 0x03:
+@@ -212,7 +223,11 @@
+ 			uint8_t creg = common32_get_creg(op);
+ 			int size = check_limm(breg, creg);
+ 			if (check_condition(common32_get_condition(op)))
+-				m_regs[breg] = ophandler(*this, m_regs[breg], m_regs[creg], common32_get_F(op));
++			{
++				u32 const src1 = read_reg(breg);
++				u32 const src2 = read_reg(creg);
++				write_reg(breg, ophandler(*this, src1, src2, common32_get_F(op)));
++			}
+ 			return m_pc + size;
+ 		}
+ 		case 0x01:
+@@ -220,7 +235,7 @@
+ 			uint8_t breg = common32_get_breg(op);
+ 			int size = check_limm(breg);
+ 			if (check_condition(common32_get_condition(op)))
+-				m_regs[breg] = ophandler(*this, m_regs[breg], common32_get_u6(op), common32_get_F(op));
++				write_reg(breg, ophandler(*this, read_reg(breg), common32_get_u6(op), common32_get_F(op)));
+ 			return m_pc + size;
+ 		}
+ 		}
+@@ -349,16 +364,15 @@
+ 	{
+ 		uint8_t breg = common32_get_breg(op);
+ 		uint8_t creg = common32_get_creg(op);
+-		int size = check_limm(breg, creg);
++		int size = check_limm(creg);
+ 		m_regs[breg] = ophandler(*this, m_regs[creg], common32_get_F(op));
+ 		return m_pc + size;
+ 	}
+ 	case 0x01:
+ 	{
+ 		uint8_t breg = common32_get_breg(op);
+-		int size = check_limm(breg);
+ 		m_regs[breg] = ophandler(*this, common32_get_u6(op), common32_get_F(op));
+-		return m_pc + size;
++		return m_pc + 4;
+ 	}
+ 	case 0x02:
+ 	case 0x03:
+--- a/src/devices/cpu/arcompact/arcompactdasm.cpp
++++ b/src/devices/cpu/arcompact/arcompactdasm.cpp
+@@ -1964,29 +1964,29 @@
+ 					case 0x0c:
+ 					{
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-// Unknown Extension Op
++// Dual 16-bit DSP multiply/accumulate instruction
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+ 						// Leapster BIOS uses this in loop at 400384a0
+-						size = handle04_helper_dasm(stream, pc, op, opcodes, "UNKNOWN 0x05-0x0c op", 0,0);
++						size = handle04_helper_dasm(stream, pc, op, opcodes, "MULDW", 0,0);
+ 						break;
+ 					}
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-// Unknown Extension Op
++// Dual 16-bit DSP multiply/accumulate instruction
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 					case 0x10:
+ 					{
+ 						// Leapster BIOS uses this in loop at 400384a0
+-						size = handle04_helper_dasm(stream, pc, op, opcodes, "UNKNOWN 0x05-0x10 op", 0,0);
++						size = handle04_helper_dasm(stream, pc, op, opcodes, "MACDW", 0,0);
+ 						break;
+ 					}
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-// Unknown Extension Op
++// Dual 16-bit DSP multiply/accumulate instruction
+ // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 					case 0x14:
+ 					{
+ 						// Leapster BIOS uses this in loop at 400384a0
+-						size = handle04_helper_dasm(stream, pc, op, opcodes, "UNKNOWN 0x05-0x14 op", 0,0);
++						size = handle04_helper_dasm(stream, pc, op, opcodes, "MSUBDW", 0,0);
+ 						break;
+ 					}
+ 					case 0x28:
+--- a/src/mame/leapfrog/leapster.cpp
++++ b/src/mame/leapfrog/leapster.cpp
+@@ -1,5 +1,5 @@
+ // license:BSD-3-Clause
+-// copyright-holders:David Haywood
++// copyright-holders:David Haywood, Alice Shelton
+ /*
+     LeapFrog - Leapster
+ 
+@@ -195,14 +195,82 @@
+ 
+ #include "emu.h"
+ 
+-#include "bus/generic/slot.h"
+-#include "bus/generic/carts.h"
++#include "bus/leapster/slot.h"
+ #include "cpu/arcompact/arcompact.h"
++#include "machine/nvram.h"
++
++#include "leapster_a.h"
+ 
+ #include "emupal.h"
+ #include "screen.h"
++#include "machine/nandflash.h"
++#include "emuopts.h"
+ #include "softlist_dev.h"
+-
++#include "speaker.h"
++
++
++// The CIP3 motherboard uses a 1 Gbit large-page NAND on the expansion bus.
++class leapster_nand_device;
++DECLARE_DEVICE_TYPE(LEAPSTER_NAND, leapster_nand_device)
++
++class leapster_nand_device : public nand_device
++{
++public:
++	leapster_nand_device(const machine_config &config, const char *tag, device_t *owner, uint32_t clock = 0)
++		: nand_device(config, LEAPSTER_NAND, tag, owner, clock)
++	{
++		m_id_len = 4;
++		m_id[0] = 0x20; m_id[1] = 0xf1; m_id[2] = 0; m_id[3] = 0x1d;
++		m_page_data_size = 2048;
++		m_page_total_size = 2112;
++		m_num_pages = 65536;
++		m_log2_pages_per_block = 6;
++		m_col_address_cycles = m_row_address_cycles = 2;
++		m_sequential_row_read = 0;
++	}
++
++protected:
++	void device_start() override
++	{
++		nand_device::device_start();
++		save_item(NAME(m_addr_load_ptr));
++		save_item(NAME(m_program_byte_count));
++		save_pointer(NAME(m_pagereg), m_page_total_size);
++	}
++
++	// An erased chip occupies only the page-presence bitmap on disk.
++	bool nvram_write(util::write_stream &file) override
++	{
++		std::array<uint8_t, 8192> present{};
++		for (uint32_t page = 0; page < m_num_pages; ++page) {
++			const uint8_t *ptr = nand_data() + page * m_page_total_size;
++			if (std::any_of(ptr, ptr + m_page_total_size, [](uint8_t v) { return v != 0xff; }))
++				present[page / 8] |= 1U << (page % 8);
++		}
++		auto [err, count] = write(file, present.data(), present.size());
++		if (err || count != present.size()) return false;
++		for (uint32_t page = 0; page < m_num_pages; ++page) {
++			if (!BIT(present[page / 8], page % 8)) continue;
++			auto [error, size] = write(file, nand_data() + page * m_page_total_size, m_page_total_size);
++			if (error || size != m_page_total_size) return false;
++		}
++		return true;
++	}
++	bool nvram_read(util::read_stream &file) override
++	{
++		nvram_default();
++		std::array<uint8_t, 8192> present;
++		auto [err, count] = read(file, present.data(), present.size());
++		if (err || count != present.size()) return false;
++		for (uint32_t page = 0; page < m_num_pages; ++page) {
++			if (!BIT(present[page / 8], page % 8)) continue;
++			auto [error, size] = read(file, nand_data() + page * m_page_total_size, m_page_total_size);
++			if (error || size != m_page_total_size) return false;
++		}
++		return true;
++	}
++};
++DEFINE_DEVICE_TYPE(LEAPSTER_NAND, leapster_nand_device, "leap2nand", "Leapster 2 CIP3 NAND")
+ 
+ namespace {
+ 
+@@ -213,35 +281,105 @@
+ 		driver_device(mconfig, type, tag),
+ 		m_maincpu(*this, "maincpu"),
+ 		m_cart(*this, "cartslot"),
+-		m_palette(*this, "palette")
+-		{ }
++		m_palette(*this, "palette"),
++		m_nvram(*this, "nvram"),
++		m_nand(*this, "nand"),
++		m_sound(*this, "leapster_snd"),
++		m_buttons(*this, "BUTTONS"),
++		m_force_calibration(*this, "FORCE_CALIBRATION"),
++		m_touch(*this, {"TOUCHX", "TOUCHY", "TOUCH"})
++	{ }
+ 
+ 	void leapster(machine_config &config);
++	void leapster2(machine_config &config);
++	void second_map(address_map &map);
+ 
+ 	void init_leapster();
+ 
++	DECLARE_INPUT_CHANGED_MEMBER(leapster_touch_down);
++
+ private:
++	void fire_adc_interrupt()
++	{
++		m_int_fired_flags |= 0x100;
++		m_maincpu->set_input_line(0x10, ASSERT_LINE);
++	}
++
++	void adc_fifo_push(int channel, int data)
++	{
++		if (m_adc_fifo_base == m_adc_fifo_head && !m_adc_fifo_empty)
++		{
++			fatalerror("ADC FIFO full!\n");
++		}
++
++		m_adc_fifo.get()[m_adc_fifo_head] = (channel << 16) | (data << 5);
++		m_adc_fifo_head += 1;
++		m_adc_fifo_head %= ADC_FIFO_SIZE;
++		m_adc_fifo_empty = false;
++	}
++
++	uint32_t adc_fifo_pop()
++	{
++		if (machine().side_effects_disabled())
++			return 0;
++
++		if(m_adc_fifo_empty)
++		{
++			return 0;
++		}
++
++		uint32_t ret = m_adc_fifo.get()[m_adc_fifo_base];
++		m_adc_fifo_base += 1;
++		m_adc_fifo_base %= ADC_FIFO_SIZE;
++		m_adc_fifo_empty = m_adc_fifo_head == m_adc_fifo_base;
++
++		return ret;
++	}
++
+ 	virtual void machine_start() override ATTR_COLD;
+ 	virtual void machine_reset() override ATTR_COLD;
+ 
+ 	uint32_t screen_update_leapster(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect);
+-	DECLARE_DEVICE_IMAGE_LOAD_MEMBER(cart_load);
+-
+-	INTERRUPT_GEN_MEMBER(testirq);
+-
++
++	TIMER_CALLBACK_MEMBER(leapster_timer_overflow);
++	TIMER_CALLBACK_MEMBER(leapster_touch_adc_update);
+ 	uint32_t leapster_1801000_r();
+ 	uint32_t leapster_1801004_r();
+ 	uint32_t leapster_1801008_r();
+ 	uint32_t leapster_180100c_r();
+ 	uint32_t leapster_1801018_r();
+ 	uint32_t leapster_1809004_r();
+-	uint32_t leapster_1809008_r();
+ 	uint32_t leapster_180b000_r();
+ 	uint32_t leapster_180b004_r();
+ 	uint32_t leapster_180b008_r();
+-	uint32_t leapster_180d400_r();
+ 	uint32_t leapster_180d514_r();
+-	uint32_t leapster_180d800_r();
++
++	uint32_t leapster_180004c_r();
++
++	void leapster_1802070_w(uint32_t data);
++	uint32_t leapster_1802078_r();
++
++	uint32_t leapster_eeprom_r(uint32_t offset);
++	void leapster_eeprom_w(uint32_t offset, uint32_t data);
++
++	uint32_t leapster_cpu_clock_r();
++	void leapster_cpu_clock_w(uint32_t data);
++
++	uint32_t leapster_int_flag_r();
++	void leapster_int_flag_w(uint32_t data);
++	void pcm_irq_w(uint8_t data);
++	uint32_t int_enable_r() { return m_int_enable; }
++	void int_enable_w(offs_t offset, uint32_t data, uint32_t mem_mask = ~0U);
++	void update_pcm_irq();
++
++	uint32_t leapster_adc_r(uint32_t offset);
++	void leapster_adc_w(uint32_t offset, uint32_t data);
++	uint32_t leapster_lcd_r(uint32_t offset);
++	void leapster_lcd_w(uint32_t offset, uint32_t data);
++	uint32_t leapster_dma_r(uint32_t offset);
++	void leapster_dma_w(uint32_t offset, uint32_t data);
++	uint32_t leapster_timer_r(uint32_t offset);
++	void leapster_timer_w(uint32_t offset, uint32_t data);
+ 
+ 	void leapster_aux0047_w(uint32_t data);
+ 	uint32_t leapster_aux0048_r();
+@@ -260,15 +398,104 @@
+ 	uint16_t m_1a_data[0x800];
+ 	int m_1a_pointer;
+ 
++	uint32_t m_timer_ticks[3];
++	uint32_t m_timer_control[3];
++	uint32_t m_timer_max[3];
++	emu_timer *m_overflow_timer[3];
++	static constexpr int TIMER_IRQS[3] = {0x19, 0x1a, 0x1e};
++
++	uint16_t m_framebuffer_base;
++	uint32_t m_display_format;
++	uint32_t m_display_stride;
++
++	uint32_t m_dma_src_addr;
++	uint32_t m_dma_scanline_count;
++	uint32_t m_dma_start_offset;
++	uint32_t m_dma_stride; // Counted in words
++
++	uint32_t m_clock_div;
++
++	emu_timer *m_adc_timer;
++
++	uint32_t m_adc_channel_control[4];
++	uint32_t m_adc_config = 0xffffff81;
++	uint8_t m_adc_slot = 0;
++
++	static constexpr int ADC_FIFO_SIZE = 0x10000;
++	std::unique_ptr<uint32_t[]> m_adc_fifo;
++	uint32_t m_adc_fifo_base;
++	uint32_t m_adc_fifo_head;
++	bool m_adc_fifo_empty;
++
++	bool m_touchscreen_initted;
++	uint32_t m_released_counter;
++
++	uint32_t m_int_fired_flags;
++	uint32_t m_int_enable;
++
++	uint32_t m_current_eeprom_command;
++
++	std::unique_ptr<uint8_t[]> m_system_eeprom;
++
+ 	required_device<arcompact_device> m_maincpu;
+-	required_device<generic_slot_device> m_cart;
++	required_device<leapster_slot_device> m_cart;
+ 	required_device<palette_device> m_palette;
++	required_device<nvram_device> m_nvram;
++	optional_device<leapster_nand_device> m_nand;
++	required_device<leapster_snd_device> m_sound;
++
++	required_ioport m_buttons;
++	required_ioport m_force_calibration;
++	required_ioport_array<3> m_touch;
+ 
+ 	memory_region *m_cart_rom = nullptr;
++	// Second-generation boards bit-bang their internal 1-Mbit SPI NOR via GPIO.
++	bool m_second = false;
++	uint32_t m_boot_mode = 1;
++	uint32_t m_gpio[9]{};
++	uint8_t m_spi_command = 0, m_spi_tx = 0xff, m_spi_rx = 0, m_spi_bits = 0;
++	uint32_t m_spi_bytes = 0, m_spi_addr = 0;
++	bool m_spi_writable = false, m_spi_out = true;
++	uint8_t spi_exchange(uint8_t value);
++	void gpio_write(offs_t offset, uint32_t data, uint32_t mem_mask);
++	uint32_t gpio_read(offs_t offset);
++	void power_write(offs_t offset, uint32_t data, uint32_t mem_mask);
++	uint32_t m_cart_bit = 0x0400'0000;
+ };
+ 
+ 
+ static INPUT_PORTS_START( leapster )
++	PORT_START("BUTTONS")
++	PORT_BIT(0x0000'0080, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT) PORT_NAME("Right") PORT_CODE(KEYCODE_RIGHT)
++	PORT_BIT(0x0000'0100, IP_ACTIVE_LOW, IPT_JOYSTICK_DOWN)  PORT_NAME("Down") PORT_CODE(KEYCODE_DOWN)
++	PORT_BIT(0x0000'0200, IP_ACTIVE_LOW, IPT_JOYSTICK_LEFT)  PORT_NAME("Left") PORT_CODE(KEYCODE_LEFT)
++	PORT_BIT(0x0000'2000, IP_ACTIVE_LOW, IPT_BUTTON3)        PORT_NAME("B") PORT_CODE(KEYCODE_B)
++	PORT_BIT(0x0000'4000, IP_ACTIVE_LOW, IPT_BUTTON2)        PORT_NAME("A") PORT_CODE(KEYCODE_A)
++	PORT_BIT(0x0000'8000, IP_ACTIVE_LOW, IPT_VOLUME_DOWN)    PORT_NAME("Volume Down")
++	PORT_BIT(0x0001'0000, IP_ACTIVE_LOW, IPT_VOLUME_UP)      PORT_NAME("Volume Up")
++	PORT_BIT(0x0400'0000, IP_ACTIVE_LOW, IPT_SELECT)         PORT_NAME("Pause") PORT_CODE(KEYCODE_P)
++	PORT_BIT(0x1000'0000, IP_ACTIVE_LOW, IPT_BUTTON4)        PORT_NAME("Hint") PORT_CODE(KEYCODE_H)
++	PORT_BIT(0x2000'0000, IP_ACTIVE_LOW, IPT_BUTTON5)        PORT_NAME("Home") PORT_CODE(KEYCODE_M)
++	PORT_BIT(0x8000'0000, IP_ACTIVE_LOW, IPT_JOYSTICK_UP)    PORT_NAME("Up") PORT_CODE(KEYCODE_UP)
++
++	// Also used to dump Flash debug info in software
++	PORT_BIT(0x0002'0000, IP_ACTIVE_LOW, IPT_UNKNOWN)        PORT_NAME("Brightness Down")
++	PORT_BIT(0x0100'0000, IP_ACTIVE_LOW, IPT_UNKNOWN)        PORT_NAME("Brightness Up")
++	PORT_BIT(0x0200'0000, IP_ACTIVE_LOW, IPT_UNKNOWN)        PORT_NAME("Contrast")
++
++	PORT_START("TOUCHX")
++	PORT_BIT(0x7ff, 0x3df, IPT_LIGHTGUN_X) PORT_MINMAX(0x00, 0x7f0) PORT_CROSSHAIR(X, 1.0, 0.0, 0) PORT_SENSITIVITY(25) PORT_CHANGED_MEMBER(DEVICE_SELF, FUNC(leapster_state::leapster_touch_down), 1)
++
++	PORT_START("TOUCHY")
++	PORT_BIT(0x7ff, 0x3df, IPT_LIGHTGUN_Y) PORT_MINMAX(0x00, 0x7f0) PORT_CROSSHAIR(Y, 1.0, 0.0, 0) PORT_SENSITIVITY(25) PORT_CHANGED_MEMBER(DEVICE_SELF, FUNC(leapster_state::leapster_touch_down), 1)
++
++	PORT_START("TOUCH")
++	PORT_BIT(0x01, IP_ACTIVE_HIGH, IPT_BUTTON1) PORT_CHANGED_MEMBER(DEVICE_SELF, FUNC(leapster_state::leapster_touch_down), 0) PORT_NAME("Touchscreen Touch")
++
++	PORT_START("FORCE_CALIBRATION")
++	PORT_CONFNAME(0x01, 0x01, "Force Calibration" )
++	PORT_CONFSETTING(0x01, DEF_STR( Off ) )
++	PORT_CONFSETTING(0x00, DEF_STR( On ) )
+ INPUT_PORTS_END
+ 
+ void leapster_state::leapster_aux0010_w(uint32_t data)
+@@ -358,17 +585,79 @@
+ 	return 0x00000000;
+ }
+ 
++// Bits: UUUU UCSS SLDU UUUU FTUU UUUU UUUP UUUQ
++// C: 0 if a cartridge is present, 1 otherwise
++// S: Identifies the LCD the leapster was manufactured with? On the original Leapster, 4, 6, and 7 are valid possibilites.
++// L: Controls logging level?
++// D: If not set, there are many places where execution infinite loops on error rather than panic. Controls debug logging level
++// F: If not set, Flash will run at 10x the SWF framerate (effectively uncapping the framerate)
++// T: If not set, the system will boot to the touch calibration
++// P: Checked for PEG engine games
++// Q: Also checked for PEG engine games, but its effect is OR'ed with P
++// U: Unknown
++//   The Flash uncapping bit at least is known to be toggleable by shorting one of the cartridge pins
++// Value taken from testing with a Leapster 2 with a retail cartridge
+ uint32_t leapster_state::leapster_1809004_r()
+ {
+ 	logerror("%s: leapster_1809004_r (return usually checked against 0x00200000)\n", machine().describe_context());
+-	// does an AND with 0x00200000 and often jumps to dead loops if that fails
+-	return 0x00200000;
+-}
+-
+-uint32_t leapster_state::leapster_1809008_r()
+-{
+-	logerror("%s: leapster_1809008_r\n", machine().describe_context());
+-	return 0x00000000;
++	// Let the firmware calibrate a fresh virtual display on first boot.
++	const bool initialized = m_second || std::any_of(m_system_eeprom.get(), m_system_eeprom.get() + 0x30,
++		[](uint8_t value) { return value != 0 && value != 0xff; });
++	return 0x63ff'bfff | m_cart_bit | ((initialized && m_force_calibration->read()) ? 0x4000 : 0);
++}
++
++uint32_t leapster_state::leapster_eeprom_r(uint32_t offset)
++{
++	if(offset == 2)
++	{
++		uint16_t eeprom_address = m_current_eeprom_command >> 16;
++		// This is seems hacky and needs a better defined solution to identify the target bank
++		if (BIT(m_current_eeprom_command, 8, 8) == 0x26)
++			return m_system_eeprom.get()[eeprom_address & 0x1ff];
++		else
++			if (m_cart && m_cart->exists())
++				return m_cart->read_nvram(eeprom_address);
++	}
++
++	return 0;
++}
++
++void leapster_state::leapster_eeprom_w(uint32_t offset, uint32_t data)
++{
++	switch(offset)
++	{
++		case 0:
++			m_current_eeprom_command = data;
++			break;
++		case 1:
++			if(data == 2)
++			{
++				uint16_t eeprom_address = m_current_eeprom_command >> 16;
++				uint8_t eeprom_data = m_current_eeprom_command & 0xff;
++
++				// This is seems hacky and needs a better defined solution to identify the target bank
++				if (BIT(m_current_eeprom_command, 8, 8) == 0x26)
++					m_system_eeprom.get()[eeprom_address & 0x1ff] = eeprom_data;
++				else
++					if (m_cart && m_cart->exists())
++						m_cart->write_nvram(eeprom_address, eeprom_data);
++			}
++
++			break;
++	}
++}
++
++uint32_t leapster_state::leapster_cpu_clock_r()
++{
++	return m_clock_div;
++}
++
++// Lower 3 bits are always masked for after read, but upper 29 bits never set?
++void leapster_state::leapster_cpu_clock_w(uint32_t data)
++{
++	m_clock_div = data;
++	// Commented out for performance reasons while testing for my sanity
++//  m_maincpu->set_unscaled_clock_int(96000000 / (1 << (data & 0x07)));
+ }
+ 
+ uint32_t leapster_state::leapster_180b000_r()
+@@ -389,103 +678,675 @@
+ 	// checks bit 1 (using BMSK instruction and AND instruction)
+ 	// writes back to same address?
+ 	logerror("%s: leapster_180b008_r\n", machine().describe_context());
+-	return 0x00000001;
+-}
+-
+-uint32_t leapster_state::leapster_180d400_r()
+-{
+-	logerror("%s: leapster_180d400_r (return usually checked against 0x0030d400)\n", machine().describe_context());
+-	// does a BRLO.ND against it
+-	// loops against 0x0030d400 (3,200,000) at 4003A52A for example
+-	return 0x0030d400;
+-}
+-
++	return m_second ? m_boot_mode : 1;
++}
++
++// UART Status register (0x0180'd510) bits:
++// 0x80 (R): 1 indicates ready for output
++// 0x40 (W): 1 causes the current byte in the transfer register to be sent
++// 0x20 (R): 0 indicates transfer register contains a received byte
++// 0x04 (W): 1 sets IRQ line clear?
++// 0x01..0x02 (R): Unknown, used when recieving bytes
++// Interrupts are done on IRQ 0x1b when a byte is received or when the other end is ready for another transfer
+ uint32_t leapster_state::leapster_180d514_r()
+ {
+ 	logerror("%s: leapster_180d514_r (return usually checked against 0x0030d400)\n", machine().describe_context());
+ 	// leapster -bios 0 does a BRNE in a loop comparing with 0x80
+-	return 0x00000080;
+-}
+-
+-uint32_t leapster_state::leapster_180d800_r()
+-{
+-	logerror("%s: leapster_180d800_r (return usually checked against 0x00027100 or 0x00003e80)\n", machine().describe_context());
+-	// does a BRLO.ND against it
+-	// loops against 0x00027100 (160,000)
+-	// loops against 0x00003e80 (16,000) in other places 4003A56C for example
+-	return 0x00027100;
++	return 0x000000a0;
++}
++
++// Official name: GIODataIn
++// The GIO bus seems to be composed as a bitfield combining:
++//  1.) Power / docking info
++//  2.) Button input state
++//  3.) (On Leapster 2): Internal Flash data in
++uint8_t leapster_state::spi_exchange(uint8_t value)
++{
++	constexpr uint32_t mask = 0x1ffff;
++	const uint32_t index = m_spi_bytes++;
++	if (!index) {
++		m_spi_command = value;
++		m_spi_addr = 0;
++		if (value == 0x06 || value == 0x04) m_spi_writable = value == 0x06;
++	} else if (index <= 3) {
++		m_spi_addr = ((m_spi_addr << 8) | value) & mask;
++	}
++	switch (m_spi_command) {
++	case 0xab:
++	case 0x9f: {
++		const unsigned first = m_spi_command == 0xab ? 3 : 0;
++		static constexpr uint8_t id[] = {0x9d, 0x7c, 0x7f};
++		return index < first ? 0xff : id[(index - first) % 3];
++	}
++	case 0x05: return m_spi_writable ? 2 : 0;
++	case 0x03:
++	case 0x0b:
++		if (index >= (m_spi_command == 0x03 ? 3U : 4U))
++			return m_system_eeprom[(m_spi_addr++) & mask];
++		break;
++	case 0x02:
++		if (index > 3 && m_spi_writable) {
++			m_system_eeprom[m_spi_addr] &= value;
++			m_spi_addr = (m_spi_addr & ~0xffU) | ((m_spi_addr + 1) & 0xff);
++		}
++		break;
++	case 0xd7:
++	case 0x20:
++	case 0xd8:
++		if (index == 3 && m_spi_writable) {
++			const unsigned size = m_spi_command == 0xd8 ? 65536 : 4096;
++			std::fill_n(&m_system_eeprom[m_spi_addr & ~(size - 1)], size, 0xff);
++			m_spi_writable = false;
++		}
++		break;
++	}
++	return 0xff;
++}
++
++uint32_t leapster_state::gpio_read(offs_t offset)
++{
++	if (offset == 3) {
++		const uint32_t buttons = leapster_180004c_r();
++		return m_second ? ((buttons & ~(1U << 18)) | (uint32_t(m_spi_out) << 18)) : buttons;
++	}
++	return m_second ? m_gpio[offset] : 0xffffffff;
++}
++
++void leapster_state::gpio_write(offs_t offset, uint32_t data, uint32_t mem_mask)
++{
++	if (!m_second) return;
++	const uint32_t old = m_gpio[offset];
++	COMBINE_DATA(&m_gpio[offset]);
++	if (offset != 0) return;
++	const uint32_t pins = m_gpio[0];
++	if (BIT(pins, 4)) {
++		if (!BIT(old, 4) && m_spi_command == 0x02) m_spi_writable = false;
++		m_spi_bits = m_spi_bytes = m_spi_rx = m_spi_command = 0;
++		m_spi_tx = 0xff;
++		m_spi_out = true;
++	} else if (!BIT(old, 11) && BIT(pins, 11)) {
++		m_spi_tx <<= 1;
++		m_spi_rx = (m_spi_rx << 1) | BIT(pins, 6);
++		if (++m_spi_bits == 8) {
++			m_spi_tx = spi_exchange(m_spi_rx);
++			m_spi_bits = 0;
++			m_spi_rx = 0;
++		}
++		m_spi_out = BIT(m_spi_tx, 7);
++	}
++}
++
++void leapster_state::power_write(offs_t offset, uint32_t data, uint32_t mem_mask)
++{
++	if (!m_second) return;
++	if (offset == 2) COMBINE_DATA(&m_boot_mode);
++	else if (offset == 0 && (data & mem_mask & 0x100)) machine().schedule_soft_reset();
++}
++
++uint32_t leapster_state::leapster_180004c_r()
++{
++	// Set all non-button bits to 1 to avoid detecting a shutdown for now
++	return (0xffff'ffff & ~(0xb703'e380)) | m_buttons->read();
++}
++
++// Seems to be used to commit a change to a hardware voice
++// The lower 3 bits are the voice index and the upper 29 are a command
++// After this data is received, the audio unit acks it by raising IRQ 0x1d
++// The audio driver will wait for this before making any more voice changes
++void leapster_state::leapster_1802070_w(uint32_t data)
++{
++	m_maincpu->set_input_line(0x1d, ASSERT_LINE);
++
++	m_sound->do_voice_command(data >> 3, BIT(data, 0, 3));
++}
++
++// Returns a bitfield indicating which audio voices are currently active
++//   In a somewhat weird order, see leapster_snd_device::get_triggered_voices
++uint32_t leapster_state::leapster_1802078_r()
++{
++	return m_sound->get_triggered_voices();
++}
++
++// Seems to signal fired interrupts for cases where one line is used by 2 sources
++// ADC in particular uses this
++// EEPROM IO expects bit 7 to be set as a ready bit before doing anything
++uint32_t leapster_state::leapster_int_flag_r()
++{
++	return m_int_fired_flags | 0x80;
++}
++
++// Writing a 1 to a flag bit seems to ACK and set it to 0
++void leapster_state::leapster_int_flag_w(uint32_t data)
++{
++	m_int_fired_flags &= ~data;
++	update_pcm_irq();
++}
++
++void leapster_state::pcm_irq_w(uint8_t data)
++{
++	m_int_fired_flags |= uint32_t(data) << 20;
++	update_pcm_irq();
++}
++
++void leapster_state::int_enable_w(offs_t offset, uint32_t data, uint32_t mem_mask)
++{
++	COMBINE_DATA(&m_int_enable);
++	update_pcm_irq();
++}
++
++void leapster_state::update_pcm_irq()
++{
++	m_maincpu->set_input_line(0x13, (m_int_fired_flags & m_int_enable & 0x00300000) ? ASSERT_LINE : CLEAR_LINE);
++}
++
++// ADC: I/O registers 0x0180'0090 - 0x0180'00ab, Drives IRQ vector 0x10
++// 0x0180'0090 - 0x0180'009f: ADC channel controls
++// 0x0180'00a0: ADC in: UUUU UUUU UUUU UUCC DDDD DDDD DDDU UUUU
++//   C: Channel index
++//   D: Packet data
++//   U: Unknown
++// 0x0180'00a8: Seems to be a status register. Bit 8 being 0 indicates that there is waiting input data
++//   Reading from 0x0180'00a0 (or maybe 0x0180'00a8 itself?) is taken as an ACK and can set bit 8
++
++// ADC input is almost certainly a FIFO, but I'm not sure what the depth or exact behaviour is
++//   and for MAME's purposes, only the touchscreen is emulated anyway
++
++// The ADC takes in 4 channels as input
++// Channel 0: Touchscreen
++// Channel 1: Unused?
++// Channel 2: Something to do with the LCD
++// Channel 3: Power / Battery level info?
++
++// After the touchscreen ADC channel is activated, the BIOS waits for it to send 17 packets.
++// The actual data of the first 8 of these packets is completely ignored.
++// The next 8 are summed and stored, but never used after that.
++// The last one is ignored
++
++uint32_t leapster_state::leapster_adc_r(uint32_t offset)
++{
++	switch (offset)
++	{
++		case 0x00:
++		case 0x01:
++		case 0x02:
++		case 0x03:
++			return m_adc_channel_control[offset];
++		case 0x04:
++			return adc_fifo_pop();
++		case 0x05: // ADC clock divider
++			if (m_second) return m_adc_config;
++			break;
++		case 0x06:
++			return m_adc_fifo_empty << 8;
++	}
++
++	logerror("%s: Unknown ADC I/O read! Addr: %08x\n", machine().describe_context(), 0x0180'0090 + (offset * 4));
++	return 0;
++}
++
++void leapster_state::leapster_adc_w(uint32_t offset, uint32_t data)
++{
++	if (m_second) {
++		const bool previously_running = std::any_of(std::begin(m_adc_channel_control), std::end(m_adc_channel_control),
++			[](uint32_t channel) { return BIT(channel, 15); });
++		if (offset == 5) m_adc_config = data;
++		if (offset < 4) m_adc_channel_control[offset] = data;
++		const bool enabled = std::any_of(std::begin(m_adc_channel_control), std::end(m_adc_channel_control),
++			[](uint32_t channel) { return BIT(channel, 15); });
++		if (enabled && !previously_running)
++			m_adc_timer->adjust(attotime::from_ticks(1 + BIT(m_adc_config, 8, 12), 16000000));
++		else if (!enabled)
++			m_adc_timer->adjust(attotime::never);
++		return;
++	}
++
++	switch (offset)
++	{
++		// Channel 0 (Touchscreen) control
++		case 0x00:
++			// Channel enable bit
++			if (data & 0x8000)
++			{
++				m_adc_timer->enable();
++
++//              // Begin init process
++				if (!m_touchscreen_initted)
++				{
++					fire_adc_interrupt();
++
++					// Whatever these are, they're never used
++					for (int i = 0; i < 17; i++)
++					{
++						adc_fifo_push(0, 0);
++					}
++
++					m_touchscreen_initted = true;
++
++					m_adc_timer->reset(attotime::from_hz(60));
++				}
++			}
++			else
++			{
++				m_adc_timer->enable(false);
++			}
++			[[fallthrough]];
++		case 0x01:
++		case 0x02:
++		case 0x03:
++			m_adc_channel_control[offset] = data;
++	}
++
++	logerror("%s: Unknown ADC I/O write! Addr: %08x, data: %08x\n", machine().describe_context(), 0x0180'0090 + (offset * 4), data);
++}
++
++uint32_t leapster_state::leapster_lcd_r(uint32_t offset)
++{
++	switch (offset)
++	{
++		case 0: // Written once, never read
++			break;
++		case 1: // Framebuffer base
++			return m_framebuffer_base;
++		case 2: // Stride
++			return m_display_stride;
++		case 3: // Display format
++			return m_display_format;
++		case 4: // Unknown
++			break;
++		case 5: // Never written
++			break;
++		case 6: // Written once, never read
++			break;
++	}
++
++	logerror("%s: Unknown LCD I/O read! Addr: %08x\n", machine().describe_context(), 0x0180'8084 + (offset * 4));
++
++	return 0;
++}
++
++void leapster_state::leapster_lcd_w(uint32_t offset, uint32_t data)
++{
++	switch (offset)
++	{
++		case 1:
++			m_framebuffer_base = data;
++			return;
++		case 2: // Stride
++			m_display_stride = data;
++			return;
++		case 3: // Display format
++			if (BIT(data, 31) && BIT(data, 0, 30) != 4)
++			{
++//              fatalerror("Unimplemented display mode\n");
++			}
++
++			m_display_format = data;
++			return;
++	}
++
++	logerror("%s: Unknown LCD I/O write! Addr: %08x, data: %08x\n", machine().describe_context(), 0x0180'8084 + (offset * 4), data);
++}
++
++uint32_t leapster_state::leapster_dma_r(uint32_t offset)
++{
++	return 0;
++}
++
++void leapster_state::leapster_dma_w(uint32_t offset, uint32_t data)
++{
++	switch (offset)
++	{
++		case 0:
++		{
++			if (data == 0x1b)
++			{
++				uint32_t dmaDst = 0x0300'0000 + m_framebuffer_base + m_dma_start_offset;
++				uint32_t dmaSrc = m_dma_src_addr;
++
++				for (int i = 0; i < m_dma_scanline_count; i++)
++				{
++					for (int j = 0; j < m_dma_stride; j++)
++					{
++						m_maincpu->space().write_dword(dmaDst, m_maincpu->space().read_dword(dmaSrc));
++						dmaDst += 4;
++						dmaSrc += 4;
++					}
++				}
++
++				// IRQ 0x12 when DMA is finished
++				m_maincpu->set_input_line(0x12, ASSERT_LINE);
++			}
++
++			return;
++		}
++		case 1:
++			m_dma_src_addr = data;
++			return;
++		case 2:
++			m_dma_stride = data;
++			return;
++		case 3:
++			m_dma_scanline_count = data;
++			return;
++		case 4:
++			m_dma_start_offset = data;
++			return;
++	}
++}
++
++uint32_t leapster_state::leapster_timer_r(uint32_t offset)
++{
++	offset *= 4;
++
++	int index = BIT(offset, 10, 2);
++
++	// Normalize timer 0 address to be in line with timers 1 and 2
++	if (index == 0)
++	{
++		offset -= 0x84;
++	}
++
++	switch (BIT(offset, 2, 2))
++	{
++		case 0: // Tick count
++			return m_timer_ticks[index] + m_overflow_timer[index]->elapsed().as_ticks(16'000'000);
++		case 1: // Control register
++			return m_timer_control[index];
++		case 2: // Max ticks
++			return m_timer_max[index];
++	}
++
++	return 0;
++}
++
++void leapster_state::leapster_timer_w(uint32_t offset, uint32_t data)
++{
++	offset *= 4;
++
++	if (offset == 0x0510)
++	{
++		logerror("%c", data);
++		return;
++	}
++
++	if (offset == 0x0514)
++	{
++		// MQX blocks when the output queue fills, so the UART IRQ must have at least bare-bones emulation for transfer
++		if (data == 0x44)
++		{
++			m_maincpu->set_input_line(0x1b, ASSERT_LINE);
++		}
++
++		return;
++	}
++
++	if (offset & 0x0300)
++	{
++		return;
++	}
++
++	int index = BIT(offset, 10, 2);
++
++	// Normalize timer 0 address to be in line with timers 1 and 2
++	if (index == 0)
++	{
++		offset -= 0x84;
++	}
++
++	switch (BIT(offset, 2, 2))
++	{
++		case 0:
++		{ // Tick count
++			m_timer_ticks[index] = data;
++			uint32_t ticks_until_overflow = data >= m_timer_max[index] ? 0 : m_timer_max[index] - data;
++			m_overflow_timer[index]->reset(attotime::from_ticks(ticks_until_overflow, 16'000'000));
++			break;
++		}
++		case 1: // Control register
++			m_timer_control[index] = data;
++			break;
++		case 2:
++		{ // Max ticks
++			m_timer_max[index] = data;
++			m_timer_ticks[index] += m_overflow_timer[index]->elapsed().as_ticks(16'000'000);
++			uint32_t ticks_until_overflow = m_timer_ticks[index] >= data ? 0 : data - m_timer_ticks[index];
++			m_overflow_timer[index]->reset(attotime::from_ticks(ticks_until_overflow, 16'000'000));
++			break;
++		}
++	}
+ }
+ 
+ uint32_t leapster_state::screen_update_leapster(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect)
+ {
++	if (!BIT(m_display_format, 31) || (BIT(m_display_format, 0, 30) != 4 && BIT(m_display_format, 0, 30) != 3))
++	{
++		return 0;
++	}
++
++	if (BIT(m_display_format, 0, 30) == 4)
++	{
++		for (int i = cliprect.min_y; i <= cliprect.max_y; i++)
++		{
++			for (int j = cliprect.min_x; j <= cliprect.max_x; j++)
++			{
++				const uint8_t byte1 = m_maincpu->space().read_byte(0x0300'0000 + m_framebuffer_base + i * m_display_stride + (j >> 1) * 3 + 1);
++
++				if (j & 1)
++				{
++					const uint8_t byte2 = m_maincpu->space().read_byte(0x0300'0000 + m_framebuffer_base + i * m_display_stride + (j >> 1) * 3 + 2);
++					bitmap.pix(i, j) = pal444((byte2 << 4) | (byte1 & 0x0f), 0, 8, 4);
++				}
++				else
++				{
++					const uint8_t byte0 = m_maincpu->space().read_byte(0x0300'0000 + m_framebuffer_base + i * m_display_stride + (j >> 1) * 3);
++					bitmap.pix(i, j) = pal444(byte0 | ((byte1 & 0xf0) << 4), 8, 4, 0);
++				}
++			}
++		}
++	}
++	else if (BIT(m_display_format, 0, 30) == 3) // Used in touch cal
++	{
++		for (int i = cliprect.min_y; i <= cliprect.max_y; i++)
++		{
++			for (int j = cliprect.min_x; j < (cliprect.max_x + 1); j++)
++			{
++				const uint8_t byte = m_maincpu->space().read_byte(0x0300'0000 + m_framebuffer_base + i * m_display_stride + j);
++				bitmap.pix(i, j) = pal332(byte, 5, 2, 0);
++			}
++		}
++	}
++
+ 	return 0;
+ }
+ 
+-DEVICE_IMAGE_LOAD_MEMBER( leapster_state::cart_load )
+-{
+-	uint32_t size = m_cart->common_get_size("rom");
+-
+-	m_cart->rom_alloc(size, GENERIC_ROM32_WIDTH, ENDIANNESS_LITTLE);
+-	m_cart->common_load_rom(m_cart->get_rom_base(), size, "rom");
+-
+-	return std::make_pair(std::error_condition(), std::string());
+-}
+-
+ void leapster_state::machine_start()
+ {
+-	std::string region_tag;
+-	m_cart_rom = memregion(region_tag.assign(m_cart->tag()).append(GENERIC_ROM_REGION_TAG).c_str());
+-
+-	if (m_cart_rom)
+-	{
+-		m_maincpu->space(AS_PROGRAM).install_rom(0x80000000, 0x807fffff, m_cart_rom->base());
+-	}
++	// if there's a cart, override the standard banking
++	if (m_cart && m_cart->exists())
++	{
++		std::string region_tag;
++		m_cart_rom = memregion(region_tag.assign(m_cart->tag()).append(LEAPSTER_ROM_REGION_TAG).c_str());
++		m_maincpu->space(AS_PROGRAM).install_rom(0x8000'0000, 0x8000'0000 + m_cart_rom->bytes() - 1, m_cart_rom->base());
++		m_cart_bit = 0;
++	}
++
++	for (uint32_t i = 0; i < 3; i++)
++	{
++		m_overflow_timer[i] = timer_alloc(FUNC(leapster_state::leapster_timer_overflow), this);
++		m_overflow_timer[i]->set_param(i);
++	}
++
++	m_adc_timer = timer_alloc(FUNC(leapster_state::leapster_touch_adc_update), this);
++
++	m_second = !strcmp(machine().system().name, "leapster2");
++	m_boot_mode = m_second && m_cart_bit == 0 ? 3 : 1;
++	const unsigned storage_size = m_second ? 0x20000 : 0x200;
++	m_system_eeprom = make_unique_clear<uint8_t[]>(storage_size);
++	m_nvram->set_base(m_system_eeprom.get(), storage_size);
++	if (m_second) {
++		save_item(NAME(m_adc_config)); save_item(NAME(m_adc_slot));
++		save_item(NAME(m_boot_mode)); save_item(NAME(m_gpio)); save_item(NAME(m_spi_command));
++		save_item(NAME(m_spi_tx)); save_item(NAME(m_spi_rx)); save_item(NAME(m_spi_bits));
++		save_item(NAME(m_spi_bytes)); save_item(NAME(m_spi_addr)); save_item(NAME(m_spi_writable));
++		save_item(NAME(m_spi_out));
++	}
++
++	m_adc_fifo = make_unique_clear<uint32_t[]>(ADC_FIFO_SIZE);
+ 
+ 	save_item(NAME(m_1a_data));
++	save_item(NAME(m_1a_pointer));
++	save_item(NAME(m_timer_ticks));
++	save_item(NAME(m_timer_control));
++	save_item(NAME(m_timer_max));
++	save_item(NAME(m_framebuffer_base));
++	save_item(NAME(m_display_format));
++	save_item(NAME(m_display_stride));
++	save_item(NAME(m_dma_src_addr));
++	save_item(NAME(m_dma_scanline_count));
++	save_item(NAME(m_dma_start_offset));
++	save_item(NAME(m_dma_stride));
++	save_item(NAME(m_clock_div));
++	save_item(NAME(m_adc_channel_control));
++	save_pointer(NAME(m_adc_fifo), ADC_FIFO_SIZE);
++	save_item(NAME(m_adc_fifo_base));
++	save_item(NAME(m_adc_fifo_head));
++	save_item(NAME(m_adc_fifo_empty));
++	save_item(NAME(m_touchscreen_initted));
++	save_item(NAME(m_released_counter));
++	save_item(NAME(m_int_fired_flags));
++	save_item(NAME(m_int_enable));
++	save_item(NAME(m_current_eeprom_command));
++	save_pointer(NAME(m_system_eeprom), storage_size);
++
++	m_sound->set_address_space(&m_maincpu->space());
+ }
+ 
+ void leapster_state::machine_reset()
+ {
+ 	m_1a_pointer = 0;
++	m_int_fired_flags = 0;
++	m_int_enable = 0;
+ 	for (int i = 0; i < 0x800; i++)
+ 		m_1a_data[i] = 0;
++
++	for (int i = 0; i < 3; i++)
++	{
++		m_timer_ticks[i] = 0;
++		m_timer_control[i] = 0;
++		m_timer_max[i] = 0xffffffff;
++		m_overflow_timer[i]->reset(attotime::from_ticks(m_timer_max[i], 16'000'000));
++	}
++
++	m_display_format = 0;
++	m_display_stride = 0;
++	m_framebuffer_base = 0;
++
++	m_dma_src_addr = 0;
++	m_dma_scanline_count = 0;
++	m_dma_start_offset = 0;
++	m_dma_stride = 0;
++
++	for (int i = 0; i < 4; i++)
++	{
++		m_adc_channel_control[i] = 0;
++	}
++
++	m_adc_timer->enable(false);
++
++	m_adc_fifo_base = 0;
++	m_adc_fifo_head = 0;
++	m_adc_fifo_empty = true;
++
++	m_touchscreen_initted = false;
++	m_released_counter = 30;
++
++	m_current_eeprom_command = 0;
++	m_clock_div = 0;
+ }
+ 
+ void leapster_state::leapster_map(address_map &map)
+ {
+ //  A vector table is copied from 0x00000000 to 0x3c000000, but it is unclear if that is a BIOS mirror
+ //  or if it should be copying a different table.
+-	map(0x00000000, 0x007fffff).mirror(0x40000000).rom().region("maincpu", 0);
+-	//map(0x40000000, 0x407fffff).rom().region("maincpu", 0);
+-
+-//  map(0x01800000, 0x0180ffff).ram();
+-
+-	map(0x01801000, 0x01801003).r(FUNC(leapster_state::leapster_1801000_r));
+-	map(0x01801004, 0x01801007).r(FUNC(leapster_state::leapster_1801004_r));
+-	map(0x01801008, 0x0180100b).r(FUNC(leapster_state::leapster_1801008_r));
+-	map(0x0180100c, 0x0180100f).r(FUNC(leapster_state::leapster_180100c_r));
+-	map(0x01801018, 0x0180101b).r(FUNC(leapster_state::leapster_1801018_r));
+-
+-	map(0x01809004, 0x01809007).r(FUNC(leapster_state::leapster_1809004_r));
+-	map(0x01809008, 0x0180900b).r(FUNC(leapster_state::leapster_1809008_r));
+-
+-	map(0x0180b000, 0x0180b003).r(FUNC(leapster_state::leapster_180b000_r));
+-	map(0x0180b004, 0x0180b007).r(FUNC(leapster_state::leapster_180b004_r));
+-	map(0x0180b008, 0x0180b00b).r(FUNC(leapster_state::leapster_180b008_r));
+-
+-	map(0x0180d400, 0x0180d403).r(FUNC(leapster_state::leapster_180d400_r));
+-
+-	map(0x0180d514, 0x0180d517).r(FUNC(leapster_state::leapster_180d514_r));
+-
+-	map(0x0180d800, 0x0180d803).r(FUNC(leapster_state::leapster_180d800_r));
+-
+-	map(0x03000000, 0x030007ff).ram(); // puts stack here, writes a pointer @ 0x03000000 on startup
+-	map(0x03000800, 0x0300ffff).ram(); // some of the later models need to store stack values here (or code execution has gone wrong?)
+-	map(0x3c000000, 0x3c1fffff).ram(); // vector base gets moved here with new IRQ table, puts task stacks etc. here
+-	map(0x3c200000, 0x3fffffff).ram();
+-	// map(0x80000000, 0x807fffff).bankr("cartrom"); // game ROM pointers are all to the 80xxxxxx region, so I assume it maps here - installed if a cart is present
+-}
+-
++	map(0x0000'0000, 0x007f'ffff).mirror(0x40000000).rom().region("maincpu", 0);
++//  map(0x4000'0000, 0x407f'ffff).rom().region("maincpu", 0);
++
++	map(0x0180'0030, 0x0180'003f).rw(FUNC(leapster_state::leapster_eeprom_r), FUNC(leapster_state::leapster_eeprom_w));
++
++	map(0x0180'0080, 0x0180'0083).rw(FUNC(leapster_state::leapster_int_flag_r), FUNC(leapster_state::leapster_int_flag_w));
++	map(0x0180'0084, 0x0180'0087).rw(FUNC(leapster_state::int_enable_r), FUNC(leapster_state::int_enable_w));
++	map(0x0180'3000, 0x0180'300f).rw(m_sound, FUNC(leapster_snd_device::pcm_r), FUNC(leapster_snd_device::pcm_w));
++
++	map(0x0180'0090, 0x0180'00ab).rw(FUNC(leapster_state::leapster_adc_r), FUNC(leapster_state::leapster_adc_w));
++
++	map(0x0180'1000, 0x0180'1003).r(FUNC(leapster_state::leapster_1801000_r));
++	map(0x0180'1004, 0x0180'1007).r(FUNC(leapster_state::leapster_1801004_r));
++	map(0x0180'1008, 0x0180'100b).r(FUNC(leapster_state::leapster_1801008_r));
++	map(0x0180'100c, 0x0180'100f).r(FUNC(leapster_state::leapster_180100c_r));
++	map(0x0180'1018, 0x0180'101b).r(FUNC(leapster_state::leapster_1801018_r));
++
++	map(0x0180'004c, 0x0180'004f).r(FUNC(leapster_state::leapster_180004c_r));
++
++	map(0x0180'2070, 0x0180'2073).w(FUNC(leapster_state::leapster_1802070_w));
++	map(0x0180'2078, 0x0180'207b).r(FUNC(leapster_state::leapster_1802078_r));
++	map(0x0180'20e0, 0x0180'20e7).w(m_sound, FUNC(leapster_snd_device::lfc_codebook_w)).umask32(0x0000ffff);
++
++	map(0x0180'4000, 0x0180'4fff).m(m_sound, FUNC(leapster_snd_device::map));
++
++	map(0x0180'8084, 0x0180'809b).rw(FUNC(leapster_state::leapster_lcd_r), FUNC(leapster_state::leapster_lcd_w));
++
++	map(0x0180'8800, 0x0180'881b).rw(FUNC(leapster_state::leapster_dma_r), FUNC(leapster_state::leapster_dma_w));
++
++	map(0x0180'9004, 0x0180'9007).r(FUNC(leapster_state::leapster_1809004_r));
++	map(0x0180'9008, 0x0180'900b).rw(FUNC(leapster_state::leapster_cpu_clock_r), FUNC(leapster_state::leapster_cpu_clock_w));
++
++	map(0x0180'b000, 0x0180'b003).r(FUNC(leapster_state::leapster_180b000_r));
++	map(0x0180'b004, 0x0180'b007).r(FUNC(leapster_state::leapster_180b004_r));
++	map(0x0180'b008, 0x0180'b00b).r(FUNC(leapster_state::leapster_180b008_r));
++
++	map(0x0180'd000, 0x0180'd8ff).rw(FUNC(leapster_state::leapster_timer_r), FUNC(leapster_state::leapster_timer_w));
++
++	map(0x0180'd514, 0x0180'd517).r(FUNC(leapster_state::leapster_180d514_r));
++
++	// VRAM, also used for stack prior to MQX boot
++	map(0x0300'0000, 0x0300'ffff).ram();
++
++	// The original Leapster BIOS can write past the end of VRAM in its clear screen function (caused by asl by 2 at 0x4007'bc32)
++	// This seems to be a bug (pointer arithmetic done on the wrong size?) and doesn't appear in later BIOS
++	map(0x0301'0000, 0x0302'ffff).nopw();
++
++	map(0x3c00'0000, 0x3c1f'ffff).ram(); // Main memory
++	map(0x3c20'0000, 0x3fff'ffff).ram();
++	// map(0x8000'0000, 0x807f'ffff).bankr("cartrom"); // game ROM pointers are all to the 80xxxxxx region, so I assume it maps here - installed if a cart is present
++}
++
++
++void leapster_state::second_map(address_map &map)
++{
++	leapster_map(map);
++	map(0x0180'0040, 0x0180'0063).rw(FUNC(leapster_state::gpio_read), FUNC(leapster_state::gpio_write));
++	map(0x0180'b000, 0x0180'b00b).w(FUNC(leapster_state::power_write));
++	if (subdevice("nand")) {
++		map(0x0180'100c, 0x0180'100f).lr32(NAME([]() -> uint32_t { return 0x01000000; }));
++		map(0xe000'0000, 0xe000'0003).lrw32(NAME([this]() -> uint32_t { return m_nand->data_r(); }),
++			NAME([this](uint32_t data) {
++				if (BIT(data, 24)) m_nand->command_w(data);
++				else if (BIT(data, 25)) m_nand->address_w(data);
++				else m_nand->data_w(data);
++			}));
++	}
++	// Delay counter completion; SD write-busy released and card-detect high (empty slot).
++	map(0x0180'0010, 0x0180'001b).lr32(NAME([]() -> uint32_t { return 0; }));
++	map(0x0180'00ec, 0x0180'00ef).lr32(NAME([]() -> uint32_t { return 0x42; }));
++	map(0x0400'0000, 0x0400'1fff).ram();
++}
++void leapster_state::leapster2(machine_config &config)
++{
++	leapster(config);
++	const std::string_view bios(config.options().bios());
++	if (bios.empty() || bios == "2xcip3_m9" || bios == "0") LEAPSTER_NAND(config, m_nand);
++	m_maincpu->set_addrmap(AS_PROGRAM, &leapster_state::second_map);
++}
+ 
+ void leapster_state::leapster_aux(address_map &map)
+ {
+@@ -500,20 +1361,160 @@
+ 	map(0x00000004b, 0x00000004b).w(FUNC(leapster_state::leapster_aux004b_w));
+ }
+ 
+-INTERRUPT_GEN_MEMBER(leapster_state::testirq)
+-{
+-	m_maincpu->set_input_line(0, ASSERT_LINE);
++TIMER_CALLBACK_MEMBER(leapster_state::leapster_timer_overflow)
++{
++	m_timer_ticks[param] = 0;
++	m_overflow_timer[param]->reset(attotime::from_ticks(m_timer_max[param], 16'000'000));
++
++	if (BIT(m_timer_control[param], 0))
++	{
++		m_maincpu->set_input_line(TIMER_IRQS[param], ASSERT_LINE);
++	}
++}
++
++// Android supplies a panel position sampled on this emulation thread.
++static int android_pen = -1;
++extern "C" void abyss_leapster_pen(int position) { android_pen = position; }
++
++TIMER_CALLBACK_MEMBER(leapster_state::leapster_touch_adc_update)
++{
++	if (m_second) {
++		// The guest selects a pin and changes the GPIO drive between conversions.
++		// Take one sample per interrupt so its next drive setting is observable.
++		for (unsigned i = 0; i < 4; ++i) {
++			m_adc_slot = (m_adc_slot + 1) & 3;
++			const uint32_t cfg = m_adc_channel_control[m_adc_slot];
++			if (!BIT(cfg, 15)) continue;
++			const unsigned input = cfg & 7;
++			const unsigned driven = BIT(m_gpio[2], 20, 4);
++			const bool down = android_pen >= 0 || m_touch[2]->read();
++			const uint16_t x = android_pen < 0 ? m_touch[0]->read() : (android_pen & 255) * 0x7f0 / 159;
++			const uint16_t y = android_pen < 0 ? m_touch[1]->read() : (android_pen >> 8) * 0x7f0 / 159;
++			uint16_t value = 0;
++			if (input == 6) value = 0x490; // battery ADC
++			else if (input == 1 && driven == 5) value = down ? x : 0x7ff;
++			else if (input == 2 && driven == 10) value = down ? y : 0;
++			else if (input == 1 || input == 3) value = down ? 0x300 : 0x7ff;
++			if (m_adc_fifo_empty) {
++				adc_fifo_push(m_adc_slot, value);
++				fire_adc_interrupt();
++			}
++			m_adc_timer->adjust(attotime::from_ticks(1 + BIT(m_adc_config, 8, 12), 16000000));
++			return;
++		}
++		return;
++	}
++	uint16_t pressure;
++	uint16_t adc_x;
++	uint16_t adc_y;
++
++	adc_x = android_pen < 0 ? m_touch[0]->read() : (android_pen & 255) * 0x7f0 / 159;
++	adc_y = android_pen < 0 ? m_touch[1]->read() : (android_pen >> 8) * 0x7f0 / 159;
++
++	if(android_pen < 0 && !m_touch[2]->read())
++	{
++		pressure = 0x7ff;
++	}
++	else
++	{
++		m_released_counter = 0;
++		pressure = 0;
++	}
++
++	// Takes 2 groups of 6 samples and discards any inputs where
++	//   The two groups differ significantly.
++	// Not exactly sure what's up with samples 0, 1, 4, and 5, but if their average is
++	//   greater than 0x7F0 it'll get interpreted as there not being a touch, so I'm assuming
++	//   they're pressure or something?
++
++	adc_fifo_push(0, pressure);
++	adc_fifo_push(0, pressure);
++	adc_fifo_push(0, adc_x);
++	adc_fifo_push(0, adc_y);
++	adc_fifo_push(0, pressure);
++	adc_fifo_push(0, pressure);
++
++	adc_fifo_push(0, pressure);
++	adc_fifo_push(0, pressure);
++	adc_fifo_push(0, adc_x);
++	adc_fifo_push(0, adc_y);
++	adc_fifo_push(0, pressure);
++	adc_fifo_push(0, pressure);
++
++	fire_adc_interrupt();
++
++	// The leapster touch driver will wait 3 or 4 accepted inputs before confirming a touchscreen
++	//   press and 6 or 7 before confirming a release. I'm not sure what the intended frequency is,
++	//   so I've just set it at 60.
++
++	m_adc_timer->reset(attotime::from_hz(60));
++}
++
++INPUT_CHANGED_MEMBER(leapster_state::leapster_touch_down)
++{
++	if (m_touchscreen_initted && (m_adc_channel_control[0] & 0x8000))
++	{
++		if (0) // unused for now
++		{
++			uint16_t adc_x;
++			uint16_t adc_y;
++
++			// Movement without a touch down
++			if (param && !m_touch[2]->read())
++			{
++				return;
++			}
++
++			// Touch release
++			if (!param && !newval)
++			{
++				adc_x = 0x7ff;
++				adc_y = 0x7ff;
++			}
++			else
++			{
++				adc_x = m_touch[0]->read();
++				adc_y = m_touch[0]->read();
++			}
++
++			logerror("Touch at %02X, %02X\n", m_touch[0]->read(), m_touch[1]->read());
++
++			adc_fifo_push(0, adc_x);
++			adc_fifo_push(0, adc_y);
++			adc_fifo_push(0, 0); // Unk
++			adc_fifo_push(0, 0); // Unk
++			adc_fifo_push(0, adc_x);
++			adc_fifo_push(0, adc_y);
++
++			adc_fifo_push(0, adc_x);
++			adc_fifo_push(0, adc_y);
++			adc_fifo_push(0, 0); // Unk
++			adc_fifo_push(0, 0); // Unk
++			adc_fifo_push(0, adc_x);
++			adc_fifo_push(0, adc_y);
++
++			fire_adc_interrupt();
++		}
++	}
+ }
+ 
+ void leapster_state::leapster(machine_config &config)
+ {
+ 	// Basic machine hardware
+ 	// CPU is ArcTangent-A5 '5.1' (ARCompact core)
+-	ARCA5(config, m_maincpu, 96000000);
++	// "/ 2" gives a closer speed/framerate to real hardware videos, unknown if the CPU runs slower, or if waitstates are involved.
++	ARCA5(config, m_maincpu, 96000000 / 2);
++	m_maincpu->set_dsp(true);
++	m_maincpu->set_is_leapster_cpu(true);
+ 	m_maincpu->set_addrmap(AS_PROGRAM, &leapster_state::leapster_map);
+ 	m_maincpu->set_addrmap(AS_IO, &leapster_state::leapster_aux);
+ 	m_maincpu->set_default_vector_base(0x40000000);
+-	m_maincpu->set_vblank_int("screen", FUNC(leapster_state::testirq));
++	// On ARCtangent-A5/ARC600, the effect of unaligned data access is implementation dependent.
++	// The Leapster seems to simply ignore misaligned bits. This has been tested and confirmed on
++	// a Leapster 2.  This is required to emulate, as the Leapster's Flash implementation has a bug
++	// that causes it to dereference a null pointer, read a garbage pointer from that dereference,
++	// and do a misaligned memory access with it.
++	m_maincpu->set_memory_access_alignment(0xfffffffe, 0xfffffffc);
+ 
+ 	// Video hardware
+ 	screen_device &screen(SCREEN(config, "screen", SCREEN_TYPE_LCD));
+@@ -522,10 +1523,18 @@
+ 	screen.set_visarea(0, 160-1, 0, 160-1);
+ 	screen.set_screen_update(FUNC(leapster_state::screen_update_leapster));
+ 
++	SPEAKER(config, "mono").front_center();
++	LEAPSTER_SOUND(config, m_sound, 96000000);
++	m_sound->add_route(ALL_OUTPUTS, "mono", 1.00);
++	m_sound->pcm_irq_cb().set(FUNC(leapster_state::pcm_irq_w));
++
+ 	PALETTE(config, "palette").set_format(palette_device::xRGB_444, 0x800).set_endianness(ENDIANNESS_BIG);
+ 
++	NVRAM(config, m_nvram);
++
+ 	// Cartridge
+-	GENERIC_CARTSLOT(config, "cartslot", generic_plain_slot, "leapster_cart", "bin").set_device_load(FUNC(leapster_state::cart_load));
++	//LEAPSTER_CARTSLOT(config, "cartslot", leapster_cartslot_device, "leapster_cart", "bin");// .set_device_load(FUNC(leapster_state::cart_load));
++	LEAPSTER_SLOT(config, "cartslot", leapster_cart, nullptr);
+ 
+ 	// Software lists
+ 	SOFTWARE_LIST(config, "cart_list").set_original("leapster");
+@@ -544,9 +1553,6 @@
+ 	ROM_REGION(0x800000, "maincpu", ROMREGION_ERASE00)
+ 	ROM_SYSTEM_BIOS( 0, "uni15", "Universal v1.5" ) // 152-10346 Leapster BaseROM Universal v1.5 - Sep 04 2003 10:46:47
+ 	ROM_LOAD_BIOS( 0, "155-10072-a.bin"   , 0x00000, 0x200000, CRC(af05e5a0) SHA1(d4468d060543ba7e44785041093bc98bcd9afa07) )
+-
+-	// most (all?) ROMs below seem to be from LMAX devices, or Leapster 2 devices based on the boot logos contained within!
+-	// TODO: properly sort once they boot in the driver
+ 	ROM_SYSTEM_BIOS( 1, "us21",  "USA v2.1" )       // 152-11265 Leapster BaseROM US v2.1        - Apr 13 2005 15:34:57
+ 	ROM_LOAD_BIOS( 1, "152-11265_2.1.bin",  0x00000, 0x800000, CRC(9639b3ae) SHA1(002873b782e823c7a8159deed16c78c149f2afab) )
+ 	ROM_SYSTEM_BIOS( 2, "uk21",  "UK v2.1" )        // 152-11452 Leapster BaseROM UK v2.1        - Aug 30 2005 16:01:46
+@@ -555,9 +1561,10 @@
+ 	ROM_LOAD_BIOS( 3, "leapster2_1006.bin", 0x00000, 0x800000, BAD_DUMP CRC(a69ed8ca) SHA1(e6aacba0c39b1465f344c2b07ff1cbd8a395adac) ) // BADADDR xxx-xxxxxxxxxxxxxxxxxxx
+ 	ROM_SYSTEM_BIOS( 4, "sp10",  "Spanish v1.0" )   // 152-11546 Leapster Baserom SP v1.0        - Apr 03 2006 06:26:00
+ 	ROM_LOAD_BIOS( 4, "leapster2_1008.bin", 0x00000, 0x800000, CRC(b43345e7) SHA1(31c27e79568115bf36e5ef668f528e3005054152) )
+-	ROM_SYSTEM_BIOS( 5, "connb5",  "Connected B5" )  // 152-12076 Leapster Connected Baserom B5   - Feb 29 2008 18:11:21
+-	ROM_LOAD_BIOS( 5, "152-12076_b5.bin",   0x00000, 0x800000, CRC(4d223022) SHA1(bdc10ad70aa7641716e16fbea16bd0ef35f6e85e) ) // is this a Leapster 2 BIOS or another device called "Leapster Connected"?
+ 	ROM_DEFAULT_BIOS( "uni15" )
++
++	ROM_REGION(0x200, "nvram", ROMREGION_ERASE00) // calibrated defaults
++	ROM_LOAD_OPTIONAL( "nvram", 0x000, 0x200, CRC(972dafe9) SHA1(ba97757bbe0357a97240e55a16076737c3012985) )
+ ROM_END
+ 
+ ROM_START(leapstertv)
+@@ -573,6 +1580,8 @@
+ 	ROM_LOAD_BIOS( 0, "152-12659_m9.bin",  0x00000, 0x800000, CRC(57bde604) SHA1(4b5eaac1e40bc605eb4cf6d4ad212343334762fd) )
+ 	ROM_SYSTEM_BIOS( 1, "2x_06",     "2x 0.6" )     // 152-12206 Leapster 2x Baserom 0.6     - Feb 02 2009 17:15:38
+ 	ROM_LOAD_BIOS( 1, "152-12206_0.6.bin", 0x00000, 0x800000, CRC(fa94d9a7) SHA1(c5bd84146701dc4a7635b0e37adedb90747adf32) )
++	ROM_SYSTEM_BIOS( 2, "connb5",  "Connected B5" )  // 152-12076 Leapster Connected Baserom B5   - Feb 29 2008 18:11:21
++	ROM_LOAD_BIOS( 2, "152-12076_b5.bin",   0x00000, 0x800000, CRC(4d223022) SHA1(bdc10ad70aa7641716e16fbea16bd0ef35f6e85e) )
+ 	ROM_DEFAULT_BIOS( "2xcip3_m9" )
+ ROM_END
+ 
+@@ -585,14 +1594,10 @@
+ 	ROM_DEFAULT_BIOS( "lmax_2_2" )
+ ROM_END
+ 
+-void leapster_state::init_leapster()
+-{
+-}
+-
+ } // anonymous namespace
+ 
+ 
+-CONS( 2003, leapster,    0,        0, leapster, leapster, leapster_state, init_leapster, "LeapFrog", "Leapster",       MACHINE_NO_SOUND | MACHINE_NOT_WORKING )
+-CONS( 2005, leapstertv,  leapster, 0, leapster, leapster, leapster_state, init_leapster, "LeapFrog", "Leapster TV",    MACHINE_NO_SOUND | MACHINE_NOT_WORKING )
+-CONS( 2005, leapsterlmx, leapster, 0, leapster, leapster, leapster_state, init_leapster, "LeapFrog", "Leapster L-MAX", MACHINE_NO_SOUND | MACHINE_NOT_WORKING )
+-CONS( 2009, leapster2,   leapster, 0, leapster, leapster, leapster_state, init_leapster, "LeapFrog", "Leapster 2",     MACHINE_NO_SOUND | MACHINE_NOT_WORKING )
++CONS( 2003, leapster,    0,        0, leapster, leapster, leapster_state, empty_init, "LeapFrog", "Leapster",       MACHINE_NOT_WORKING )
++CONS( 2005, leapstertv,  leapster, 0, leapster, leapster, leapster_state, empty_init, "LeapFrog", "Leapster TV",    MACHINE_NOT_WORKING )
++CONS( 2005, leapsterlmx, leapster, 0, leapster, leapster, leapster_state, empty_init, "LeapFrog", "Leapster L-MAX", MACHINE_NOT_WORKING )
++CONS( 2009, leapster2,   leapster, 0, leapster2, leapster, leapster_state, empty_init, "LeapFrog", "Leapster 2",     MACHINE_NOT_WORKING )
+--- /dev/null
++++ b/src/mame/leapfrog/leapster_a.cpp
+@@ -0,0 +1,520 @@
++// license:BSD-3-Clause
++// copyright-holders:Alice Shelton, Peter Wilhelmsen
++#include "emu.h"
++#include "leapster_a.h"
++
++#define LOG_SOUND    (1U << 1)
++
++#define VERBOSE (0)
++
++#include "logmacro.h"
++
++
++/*
++    The legacy 16-bit voice interface may share a design with earlier LeapFrog
++    products, but the speech engine's manufacturer and physical integration
++    have not been established.
++
++    The Leapster has 8 sound channels:
++      0-4: Pitched audio: Take an ALAW waveform, with a register providing the pitch
++      5-6: Raw audio: Simply take an 8 KHz ALAW waveform
++        7: Speech: LFC, using quantised LPC reflection coefficients and excitation.
++           Output is mono at 8 kHz, using a tenth-order synthesis filter.
++           The first little-endian 16-bit word selects Level4/6/8 (0/1/2).
++           Each record starts with a 16-bit control word; its upper four bits are zero.
++           Bits 0-5 mark active subframes; bits 6-11 select pulses rather than noise.
++           A nonzero active mask is followed by a 32-bit reflection-coefficient word.
++           Its ten indices have widths 5,4,4,3,3,3,3,3,2,2 bits, least significant first.
++           Indices select signed Q15 values from scalar tables at codebook + 0x880.
++           The BIOS supplies the 0x4f00-byte codebook; no tables are embedded here.
++           Each record represents six 32-sample subframes: 192 samples / 24 ms.
++           Excitation payload belongs to the PREVIOUS record's control flags.
++           Subframes are stored in descending flag-bit order, bit 5 through bit 0.
++           Unvoiced subframes use one 16-bit word selecting a 32-sample noise vector,
++           a five-bit gain index and a polarity bit; inactive subframes have no payload.
++           Voiced subframes occupy 32/48/64 bits in Level4/6/8 respectively.
++           They encode 4/6/8 signed pulses, a five-bit gain and a six-bit shape index.
++           Level4 positions are even samples; Level6/8 can address all 32 positions.
++           The first pulse sets the amplitude; the shape gives ratios for the others.
++           Coincident pulses add; noise vectors, gains and shapes come from the codebook.
++           A record's reflection coefficients are converted to prediction coefficients
++           by the step-up recursion and held, without interpolation, for the whole
++           192-sample frame of excitation that the same record's control word describes
++           (the payload of which arrives one record later).
++
++           Excitation drives the synthesis filter, retaining ten samples of history.
++           Control 0x0fc0 terminates the stream after its pending excitation payload.
++           A zero control word inside a stream is valid and does not terminate it.
++           The decoder discards 256 startup samples and drains a 192-sample tail; the
++           resulting output aligns sample-exactly with the source recordings.
++           Fixed-point arithmetic, saturation and exact hardware timing remain unverified.
++
++    School House Rock! America Rock and Grammar Rock also use their own software
++    "Screech2" decoder for separate CodecAudio assets, feeding the ARC PCM mixer.
++
++    All 93,721 distinct valid indexed LFC streams in the 135 supplied cartridge dumps
++    decoded successfully; one malformed Spider-Man L-MAX indexed entry is excluded.
++
++    Two circular DMA channels let software mix decoded PCM with these voices.
++    The first captures the legacy mix; the second feeds signed 16-bit PCM to
++    the DAC. The observed 0x7f01 configuration runs at 32 kHz, with an interrupt
++    after each half-buffer. Other control settings and analog filtering need
++    further hardware verification.
++
++    The 8 kHz legacy mix is raised to the 32 kHz stream rate with a 64-tap
++    polyphase interpolation filter (3.9 kHz cutoff, images below -30 dB,
++    1 ms delay). Whether the hardware interpolates or simply repeats samples
++    is unverified; repeating them leaves the speech band mirrored at 4-12 kHz
++    only 3-6 dB down, which is audible as a metallic, harsh edge.
++
++
++*/
++
++DEFINE_DEVICE_TYPE(LEAPSTER_SOUND, leapster_snd_device, "leapster_snd", "Leapster Sound")
++
++leapster_snd_device::leapster_snd_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock) :
++	device_t(mconfig, LEAPSTER_SOUND, tag, owner, clock),
++	device_sound_interface(mconfig, *this),
++	m_pcm_irq_cb(*this)
++{
++
++}
++
++void leapster_snd_device::do_voice_command(uint8_t command, uint8_t voice)
++{
++	LOGMASKED(LOG_SOUND, "Received command %i.%i\n", command, voice);
++
++	m_stream->update();
++
++	if(command == 0x10)
++	{
++		if(voice < 5)
++		{
++			m_channel_dx[voice] =  ((float) m_pitch[voice]) / 0x8000;
++			m_channel_index[voice] = (float) BIT(m_data_source_start[voice], 0, 16);
++			m_channel_triggered[voice] = true;
++			LOGMASKED(LOG_SOUND, "Triggering channel %i, Diff: %i, Pitch register: %04hX (%f)\n",
++				   voice, (BIT(m_data_source_end[voice], 16, 16) - BIT(m_data_source_end[voice], 0, 16)),
++				   m_pitch[voice], m_channel_dx[voice]);
++		}
++		else if(voice < 7)
++		{
++			m_channel_dx[voice] = 1.0f;
++			m_channel_index[voice] = 0.0f;
++			m_channel_triggered[voice] = true;
++			LOGMASKED(LOG_SOUND, "Triggering channel %i\n", voice);
++		}
++		else
++		{
++			lfc_start();
++		}
++	}
++	else
++	{
++		m_channel_triggered[voice] = false;
++	}
++}
++
++uint8_t leapster_snd_device::get_triggered_voices()
++{
++	m_stream->update();
++
++	// Voice 0 doesn't have any special significance so I'm not sure why it's out of place here
++	//   Maybe historical reasons from older revisions of the audio hardware?
++	uint8_t triggered_voices = ((uint8_t) m_channel_triggered[0]) << 7;
++
++	for(int i = 1; i < 8; i++)
++	{
++		triggered_voices |= ((uint8_t) m_channel_triggered[i]) << (i - 1);
++	}
++
++	return triggered_voices;
++}
++
++// The BIOS writes the low and high halves of (codebook_address >> 15).
++// The 0x4f00-byte table must reside at offset 0x900 within that page.
++void leapster_snd_device::lfc_codebook_w(offs_t offset, uint16_t data)
++{
++	m_stream->update();
++	if (offset == 0)
++		m_lfc_codebook_page = (m_lfc_codebook_page & 0xffff0000) | data;
++	else if (offset == 2)
++		m_lfc_codebook_page = (m_lfc_codebook_page & 0x0000ffff) | (uint32_t(data) << 16);
++}
++
++uint16_t leapster_snd_device::lfc_read_word()
++{
++	uint16_t const value = m_space->read_word(m_lfc_pointer);
++	m_lfc_pointer += 2;
++	return value;
++}
++
++double leapster_snd_device::lfc_table(uint32_t offset)
++{
++	return int16_t(m_space->read_word(((m_lfc_codebook_page << 15) | 0x900) + offset)) / 32768.0;
++}
++
++void leapster_snd_device::lfc_start()
++{
++	m_lfc_pointer = m_data_source_start[7];
++	m_lfc_mode = lfc_read_word();
++	m_lfc_flags = 0;
++	m_lfc_position = 192;
++	m_lfc_skip = 256;
++	m_lfc_end = 0;
++	for (auto &coeff : m_lfc_coeff)
++		std::fill_n(coeff, 10, 0.0);
++	std::fill_n(m_lfc_history, 10, 0.0);
++	m_channel_triggered[7] = (m_lfc_mode <= 2) && m_lfc_codebook_page;
++}
++
++void leapster_snd_device::lfc_excitation(double *samples, bool voiced)
++{
++	uint64_t code = lfc_read_word();
++	if (!voiced)
++	{
++		double const gain = 32768.0 * lfc_table(0x840 + 2 * BIT(code, 8, 5));
++		double const sign = BIT(code, 13) ? -1.0 : 1.0;
++		uint32_t const base = 0xf00 + 64 * BIT(code, 0, 8);
++		for (int i = 0; i < 32; ++i)
++			samples[i] = gain * sign * lfc_table(base + 2 * i);
++		return;
++	}
++
++	for (int i = 1; i < 2 + m_lfc_mode; ++i)
++		code |= uint64_t(lfc_read_word()) << (16 * i);
++
++	static constexpr int positions[3][8] = {
++		{ 12, 20, 24, 28 },
++		{ 11, 22, 27, 32, 37, 42 },
++		{ 11, 22, 27, 32, 37, 42, 48, 53 }
++	};
++	static constexpr int signs[3][8] = {
++		{ 16, 17, 18, 19 },
++		{ 16, 17, 18, 19, 20, 21 },
++		{ 16, 17, 18, 19, 20, 21, 47, 63 }
++	};
++	static constexpr uint32_t shapes[] = { 0x000, 0x180, 0x400 };
++	int const count = 4 + 2 * m_lfc_mode;
++	double const gain = 32768.0 * lfc_table(0x780 + 0x40 * m_lfc_mode + 2 * BIT(code, 0, 5));
++	uint32_t const shape = shapes[m_lfc_mode] + 2 * (count - 1) * BIT(code, 5, 6);
++	for (int i = 0; i < count; ++i)
++	{
++		int const position = BIT(code, positions[m_lfc_mode][i], m_lfc_mode ? 5 : 4) * (m_lfc_mode ? 1 : 2);
++		double const amplitude = gain * (i ? lfc_table(shape + 2 * (i - 1)) : 1.0);
++		samples[position] += BIT(code, signs[m_lfc_mode][i]) ? -amplitude : amplitude;
++	}
++}
++
++void leapster_snd_device::lfc_synth(double *samples)
++{
++	// The frame's excitation is the one described by the previous record, so it
++	// is filtered with that record's coefficients (m_lfc_coeff[0]), held for all
++	// 192 samples. Fixed-point rounding and saturation behaviour are TODO.
++	double a[10]{};
++	for (int order = 0; order < 10; ++order)
++	{
++		double const k = m_lfc_coeff[0][order];
++		double old[10];
++		std::copy_n(a, 10, old);
++		for (int i = 0; i < order; ++i)
++			a[i] = old[i] - k * old[order - 1 - i];
++		a[order] = k;
++	}
++	for (int i = 0; i < 192; ++i)
++	{
++		double value = samples[i];
++		for (int j = 0; j < 10; ++j)
++			value += a[j] * m_lfc_history[j];
++		for (int j = 9; j > 0; --j)
++			m_lfc_history[j] = m_lfc_history[j - 1];
++		m_lfc_history[0] = value;
++		samples[i] = std::clamp(value, -32768.0, 32767.0);
++	}
++}
++
++bool leapster_snd_device::lfc_frame()
++{
++	if (m_lfc_end == 2)
++		return false;
++	std::fill_n(m_lfc_samples, 192, 0.0);
++	// The record read last time becomes the current one; its excitation payload
++	// is in the record read now.
++	std::copy_n(m_lfc_coeff[1], 10, m_lfc_coeff[0]);
++	if (m_lfc_end)
++	{
++		// Drain the synthesis filter after the terminal record's pending blocks.
++		m_lfc_end = 2;
++	}
++	else
++	{
++		uint16_t const flags = lfc_read_word();
++		if (flags & 0xf000)
++			return false;
++		if (flags & 0x3f)
++		{
++			uint32_t code = lfc_read_word();
++			code |= uint32_t(lfc_read_word()) << 16;
++			static constexpr int bits[] = { 5, 4, 4, 3, 3, 3, 3, 3, 2, 2 };
++			uint32_t table = 0x880;
++			for (int i = 0; i < 10; ++i)
++			{
++				m_lfc_coeff[1][i] = lfc_table(table + 2 * BIT(code, 0, bits[i]));
++				code >>= bits[i];
++				table += 2 << bits[i];
++			}
++		}
++		// Flags describe excitation carried by the following record. The six
++		// subframes are stored in descending flag-bit order, each 32 samples.
++		for (int i = 0; i < 6; ++i)
++			if (BIT(m_lfc_flags, 5 - i))
++				lfc_excitation(m_lfc_samples + 32 * i, BIT(m_lfc_flags, 11 - i));
++		m_lfc_flags = flags;
++		if (flags == 0x0fc0)
++			m_lfc_end = 1;
++	}
++	lfc_synth(m_lfc_samples);
++	m_lfc_position = 0;
++	return true;
++}
++
++void leapster_snd_device::voice_generic_w(uint32_t off, uint16_t value)
++{
++	LOGMASKED(LOG_SOUND, "Wrote %04X to %03X\n", value, off << 1);
++}
++
++void leapster_snd_device::voice_start_w(uint32_t off, uint16_t value)
++{
++	auto channel = off >> 2;
++
++	switch(BIT(off, 0, 2))
++	{
++		case 0:
++			m_data_source_start[channel] = (((uint32_t) value) << 16) | BIT(m_data_source_start[channel], 0, 16);
++			break;
++		case 2:
++			m_data_source_start[channel] = (BIT(m_data_source_start[channel], 16, 16) << 16) | value;
++			break;
++		case 3:
++		default:
++			LOGMASKED(LOG_SOUND, "%s: voice_start_w write to %i\n", machine().describe_context(), BIT(off, 0, 2));
++	}
++}
++
++void leapster_snd_device::voice_end_w(uint32_t off, uint16_t value)
++{
++	auto channel = off >> 2;
++
++	switch(BIT(off, 0, 2))
++	{
++		case 0:
++			m_data_source_end[channel] = (((uint32_t) value) << 16) | BIT(m_data_source_end[channel], 0, 16);
++			break;
++		case 2:
++			m_data_source_end[channel] = (BIT(m_data_source_end[channel], 16, 16) << 16) | value;
++			break;
++		default:
++			LOGMASKED(LOG_SOUND, "%s: voice_start_w write to %i\n", machine().describe_context(), BIT(off, 0, 2));
++	}
++}
++
++void leapster_snd_device::voice_volume_w(uint32_t off, uint16_t value)
++{
++	if(off & 1)
++	{
++		LOGMASKED(LOG_SOUND, "%s: voice_volume_w write odd halfword\n", machine().describe_context());
++		return;
++	}
++
++	LOGMASKED(LOG_SOUND, "Set volume %i\n", value);
++
++	m_volume[off >> 1] = value;
++}
++
++// 1.15 fixed point number giving "dx" value in bytes for the wave source each sampling tick
++void leapster_snd_device::voice_pitch_w(uint32_t off, uint16_t value)
++{
++	if(off & 1)
++	{
++		LOGMASKED(LOG_SOUND, "%s: voice_pitch_w write odd halfword\n", machine().describe_context());
++		return;
++	}
++
++	m_pitch[off >> 1] = value;
++}
++
++void leapster_snd_device::map(address_map &map)
++{
++	map(0x000, 0xfff).w(FUNC(leapster_snd_device::voice_generic_w));
++	map(0x0c4, 0x103).w(FUNC(leapster_snd_device::voice_start_w));
++	map(0x104, 0x13b).w(FUNC(leapster_snd_device::voice_end_w));
++	map(0x13c, 0x15b).w(FUNC(leapster_snd_device::voice_volume_w));
++	map(0x15c, 0x16f).w(FUNC(leapster_snd_device::voice_pitch_w));
++}
++
++void leapster_snd_device::device_start()
++{
++	m_stream = stream_alloc(0, 1, 32000);
++	for (int i = 0; i < 2; ++i)
++		m_pcm_timer[i] = timer_alloc(FUNC(leapster_snd_device::pcm_tick), this);
++	save_item(NAME(m_pcm_control));
++	save_item(NAME(m_pcm_base));
++	save_item(NAME(m_pcm_position));
++	save_item(NAME(m_legacy_history));
++	save_item(NAME(m_legacy_phase));
++
++	save_item(NAME(m_lfc_codebook_page));
++	save_item(NAME(m_lfc_pointer));
++	save_item(NAME(m_lfc_mode));
++	save_item(NAME(m_lfc_flags));
++	save_item(NAME(m_lfc_position));
++	save_item(NAME(m_lfc_skip));
++	save_item(NAME(m_lfc_end));
++	save_item(NAME(m_lfc_coeff));
++	save_item(NAME(m_lfc_history));
++	save_item(NAME(m_lfc_samples));
++	save_item(NAME(m_data_source_start));
++	save_item(NAME(m_data_source_end));
++	save_item(NAME(m_volume));
++	save_item(NAME(m_pitch));
++	save_item(NAME(m_channel_triggered));
++	save_item(NAME(m_channel_dx));
++	save_item(NAME(m_channel_index));
++}
++
++void leapster_snd_device::device_reset()
++{
++	std::fill_n(m_channel_triggered, 8, false);
++	std::fill_n(m_pcm_control, 2, 0);
++	std::fill_n(m_pcm_base, 2, 0);
++	std::fill_n(m_pcm_position, 2, 0);
++	for (auto *timer : m_pcm_timer)
++		timer->adjust(attotime::never);
++	std::fill_n(m_legacy_history, 16, 0);
++	m_legacy_phase = 0;
++	m_lfc_codebook_page = 0;
++
++	std::fill_n(m_data_source_start, 8, 0);
++	std::fill_n(m_data_source_end, 8, 0);
++	std::fill_n(m_volume, 8, 0);
++	std::fill_n(m_pitch, 5, 0);
++}
++
++
++// The two circular DMA channels connect the legacy 8 kHz synthesizer to
++// the ARC mixer, and the mixer's signed 16-bit PCM back to the DAC. Firmware
++// refills alternating halves on status bits 20/21 of the shared audio IRQ.
++uint32_t leapster_snd_device::pcm_r(offs_t offset)
++{
++	m_stream->update();
++	int const channel = offset / 2;
++	return (offset & 1) ? m_pcm_base[channel] + m_pcm_position[channel] : m_pcm_control[channel];
++}
++
++void leapster_snd_device::pcm_w(offs_t offset, uint32_t data, uint32_t mem_mask)
++{
++	m_stream->update();
++	int const channel = offset / 2;
++	if (offset & 1)
++	{
++		COMBINE_DATA(&m_pcm_base[channel]);
++		m_pcm_position[channel] = 0;
++	}
++	else
++	{
++		COMBINE_DATA(&m_pcm_control[channel]);
++		m_pcm_position[channel] = 0;
++		// 0x7f01 selects two halves of 128 16-bit samples. The DAC is
++		// clocked at 32 kHz; the ARC resamples 8/11.025 kHz codec audio.
++		u32 const samples = ((m_pcm_control[channel] >> 8) & 0x7f) + 1;
++		attotime const period = attotime::from_ticks(samples, 32000);
++		m_pcm_timer[channel]->adjust(BIT(m_pcm_control[channel], 0) ? period : attotime::never, channel, period);
++	}
++}
++
++TIMER_CALLBACK_MEMBER(leapster_snd_device::pcm_tick)
++{
++	m_stream->update();
++	m_pcm_irq_cb(1U << param);
++}
++
++int32_t leapster_snd_device::legacy_sample()
++{
++	double mix = 0;
++	for (int voice = 0; voice < 7; ++voice)
++	{
++		if (!m_channel_triggered[voice])
++			continue;
++		u32 const start = m_data_source_start[voice];
++		float &position = m_channel_index[voice];
++		u32 const address = voice < 5 ? (start & 0xffff0000) | u16(position) : start + u32(position);
++		mix += conv_alaw_sample(m_space->read_byte(address)) * (0.125 * m_volume[voice] / 0x4000);
++		position += m_channel_dx[voice];
++		if (voice < 5)
++		{
++			u16 const end = m_data_source_end[voice] >> 16;
++			u16 const loop = m_data_source_end[voice];
++			if (position >= end)
++			{
++				if (int(end) - int(loop) < 2)
++					m_channel_triggered[voice] = false;
++				else
++					position = position - end + loop;
++			}
++		}
++		else if (start + u32(position) >= m_data_source_end[voice])
++			m_channel_triggered[voice] = false;
++	}
++	while (m_channel_triggered[7])
++	{
++		if (m_lfc_position == 192 && !lfc_frame())
++		{
++			m_channel_triggered[7] = false;
++			break;
++		}
++		double const sample = m_lfc_samples[m_lfc_position++];
++		if (m_lfc_skip)
++			--m_lfc_skip;
++		else
++		{
++			mix += sample * (0.125 * m_volume[7] / 0x4000);
++			break;
++		}
++	}
++	return std::clamp<int32_t>(mix, -32768, 32767);
++}
++
++void leapster_snd_device::sound_stream_update(sound_stream &stream)
++{
++	// 4x polyphase interpolation of the 8 kHz legacy mix: 64-tap Kaiser-windowed
++	// sinc (beta 6, 3.9 kHz cutoff), each phase normalised to unity DC gain.
++	// Output phase p after 8 kHz sample m: sum_j INTERP[p][j] * x[m - j].
++	static constexpr double INTERP[4][16] = {
++		{ -0.0005094, +0.0025431, -0.0068394, +0.0143336, -0.0260942, +0.0440515, -0.0745725, +0.1565483, +0.9505791, -0.0801511, +0.0273811, -0.0095530, +0.0023707, +0.0001665, -0.0006333, +0.0003789 },
++		{ -0.0010008, +0.0042238, -0.0112934, +0.0245213, -0.0474114, +0.0872235, -0.1680786, +0.4713854, +0.7696265, -0.1867429, +0.0869947, -0.0441397, +0.0216283, -0.0095494, +0.0035005, -0.0008878 },
++		{ -0.0008878, +0.0035005, -0.0095494, +0.0216283, -0.0441397, +0.0869947, -0.1867429, +0.7696265, +0.4713854, -0.1680786, +0.0872235, -0.0474114, +0.0245213, -0.0112934, +0.0042238, -0.0010008 },
++		{ +0.0003789, -0.0006333, +0.0001665, +0.0023707, -0.0095530, +0.0273811, -0.0801511, +0.9505791, +0.1565483, -0.0745725, +0.0440515, -0.0260942, +0.0143336, -0.0068394, +0.0025431, -0.0005094 }
++	};
++
++	for (int i = 0; i < stream.samples(); ++i)
++	{
++		if (!m_legacy_phase)
++		{
++			std::copy_backward(m_legacy_history, m_legacy_history + 15, m_legacy_history + 16);
++			m_legacy_history[0] = legacy_sample();
++		}
++		double interpolated = 0.0;
++		for (int j = 0; j < 16; ++j)
++			interpolated += INTERP[m_legacy_phase][j] * m_legacy_history[j];
++		m_legacy_phase = (m_legacy_phase + 1) & 3;
++		int32_t sample = std::clamp<int32_t>(std::lround(interpolated), -32768, 32767);
++		if (BIT(m_pcm_control[0], 0))
++			m_space->write_word(m_pcm_base[0] + m_pcm_position[0], u16(sample));
++		if (BIT(m_pcm_control[1], 0))
++			sample = int16_t(m_space->read_word(m_pcm_base[1] + m_pcm_position[1]));
++		for (int channel = 0; channel < 2; ++channel)
++			if (BIT(m_pcm_control[channel], 0))
++				m_pcm_position[channel] = (m_pcm_position[channel] + 2) % ((((m_pcm_control[channel] >> 8) & 0x7f) + 1) * 4);
++		stream.put_int(0, i, sample, 32768);
++	}
++}
+--- /dev/null
++++ b/src/mame/leapfrog/leapster_a.h
+@@ -0,0 +1,101 @@
++// license:BSD-3-Clause
++// copyright-holders:Alice Shelton
++#ifndef MAME_LEAPFROG_LEAPSTER_A_H
++#define MAME_LEAPFROG_LEAPSTER_A_H
++
++#pragma once
++
++class leapster_snd_device : public device_t,
++							public device_sound_interface
++{
++public:
++	leapster_snd_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock);
++
++	void do_voice_command(uint8_t command, uint8_t voice);
++	uint8_t get_triggered_voices();
++	void set_address_space(address_space *space) { m_space = space; }
++	uint32_t pcm_r(offs_t offset);
++	void pcm_w(offs_t offset, uint32_t data, uint32_t mem_mask = ~0U);
++	void lfc_codebook_w(offs_t offset, uint16_t data);
++	auto pcm_irq_cb() { return m_pcm_irq_cb.bind(); }
++
++	void map(address_map &map) ATTR_COLD;
++
++protected:
++	virtual void device_start() override ATTR_COLD;
++	virtual void device_reset() override ATTR_COLD;
++	virtual void sound_stream_update(sound_stream &stream) override;
++
++private:
++	void lfc_start();
++	bool lfc_frame();
++	uint16_t lfc_read_word();
++	double lfc_table(uint32_t offset);
++	void lfc_excitation(double *samples, bool voiced);
++	void lfc_synth(double *samples);
++	int32_t legacy_sample();
++	TIMER_CALLBACK_MEMBER(pcm_tick);
++
++	void voice_generic_w(uint32_t off, uint16_t value);
++	void voice_start_w(uint32_t off, uint16_t value);
++	void voice_end_w(uint32_t off, uint16_t value);
++	void voice_volume_w(uint32_t off, uint16_t value);
++	void voice_pitch_w(uint32_t off, uint16_t value);
++
++	static int16_t conv_alaw_sample(uint8_t raw_sample)
++	{
++		raw_sample ^= 0x55;
++
++		auto exp = BIT(raw_sample, 4, 3);
++		uint16_t base = (BIT(raw_sample, 0, 4) << 1) | 1;
++
++		if(exp != 0)
++		{
++			base |= 0x20;
++			exp -= 1;
++		}
++
++		int16_t sample = base << (exp + 2);
++
++		if(BIT(raw_sample, 7))
++		{
++			sample = -sample;
++		}
++
++		return sample;
++	}
++
++	sound_stream *m_stream;
++	address_space *m_space;
++	devcb_write8 m_pcm_irq_cb;
++	emu_timer *m_pcm_timer[2];
++	uint32_t m_pcm_control[2];
++	uint32_t m_pcm_base[2];
++	uint32_t m_pcm_position[2];
++	int32_t m_legacy_history[16];
++	uint8_t m_legacy_phase;
++
++	uint32_t m_lfc_codebook_page;
++	uint32_t m_lfc_pointer;
++	uint16_t m_lfc_mode;
++	uint16_t m_lfc_flags;
++	uint16_t m_lfc_position;
++	uint16_t m_lfc_skip;
++	uint8_t m_lfc_end;
++	double m_lfc_coeff[2][10];
++	double m_lfc_history[10];
++	double m_lfc_samples[192];
++
++	uint32_t m_data_source_start[8];
++	uint32_t m_data_source_end[8];
++	uint16_t m_volume[8];
++	uint16_t m_pitch[5];
++
++	bool m_channel_triggered[8];
++	float m_channel_dx[8];
++	float m_channel_index[8];
++};
++
++DECLARE_DEVICE_TYPE(LEAPSTER_SOUND, leapster_snd_device)
++
++#endif

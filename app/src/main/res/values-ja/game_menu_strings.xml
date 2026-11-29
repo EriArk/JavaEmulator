@@ -112,8 +112,9 @@
     <string-array name="game_orientations"><item>自動</item><item>縦向き</item><item>横向き</item></string-array>
     <string-array name="game_control_modes"><item>自動</item><item>タッチ</item><item>コントローラー</item></string-array>
     <string-array name="game_touch_visibility_modes"><item>自動</item><item>常に表示</item><item>オフ</item></string-array>
-    <string-array name="game_touch_layouts"><item>携帯電話</item><item>ゲームパッド</item><item>旧式</item></string-array>
-    <string-array name="game_native_touch_layouts"><item>携帯電話</item><item>ゲームパッド</item></string-array>
+    <string name="split_dpad_left">方向キーを左に配置</string>
+    <string-array name="game_touch_layouts"><item>携帯電話</item><item>ゲームパッド</item><item>旧式</item><item>分割キーパッド</item></string-array>
+    <string-array name="game_native_touch_layouts"><item>携帯電話</item><item>ゲームパッド</item><item>分割キーパッド</item></string-array>
     <string-array name="game_keypad_placements"><item>映像と分離</item><item>映像に重ねる</item></string-array>
     <string-array name="game_button_themes"><item>アプリ設定に従う</item><item>ダーク</item><item>ライト</item></string-array>
     <string-array name="game_button_sizes"><item>標準</item><item>大</item><item>特大</item></string-array>

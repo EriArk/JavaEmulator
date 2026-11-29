@@ -1,0 +1,8 @@
+<resources>
+    <string name="controller_touch_zones">Controller touch zones</string>
+    <string name="zone_button_hint">Tap the game screen to place the selected button. Holding the button holds the touch.</string>
+    <string name="zone_stick_hint">Tap to set the stick center, or drag from the center to set its reach. Returning to center lifts the touch.</string>
+    <string name="zone_remove">Unbind</string>
+    <string name="zone_game_screen">Game screen for placing touch zones</string>
+    <string name="zone_frame_unavailable">A game frame is needed. Resume the game and try again.</string>
+</resources>

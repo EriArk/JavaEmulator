@@ -1,0 +1,18 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.makecode.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+}
+def stickers = tasks.register('prepareArcadeStickers', Sync) {
+    from(rootProject.file('design-concepts/platform-stickers')) {
+        include 'makecode.webp'
+        rename { name -> "sticker_" + name }
+    }
+    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+tasks.named('preBuild').configure { dependsOn stickers }
+
+android.sourceSets.main.assets.srcDir rootProject.file('build/makecode/assets')
+tasks.named('preBuild').configure { doFirst { if (!rootProject.file('build/makecode/assets/makecode/target.json').isFile()) throw new GradleException('Run engines/makecode/prepare.py first') } }

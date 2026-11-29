@@ -52,6 +52,10 @@ public final class DisplayPanel {
             menu.choice(menu.text(R.string.game_rotation), menu.labels(R.array.game_rotations),
                     Math.floorMod(draft.screenRotation / 90, 4), i -> { draft.screenRotation = i * 90; apply(); });
         }
+        menu.toggle(menu.text(R.string.PREF_SHOW_FPS), draft.showFps, enabled -> {
+            draft.showFps = enabled;
+            apply();
+        });
         menu.previewDecisions(() -> {
             if (preview.keep()) back.run(); else menu.message(menu.text(R.string.game_save_settings_failed));
         }, () -> { undoQuietly(); back.run(); });

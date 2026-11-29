@@ -1,0 +1,39 @@
+step 3000
+card
+step 2600
+key 148
+step 90
+tap 147 10
+step 50
+tap 329 116
+step 50
+tap 374 167
+step 700
+tap 90 32
+tap 90 32
+step 900
+key 3
+step 1600
+key 3
+step 135
+tap 677 458
+step 125
+tap 600 357
+step 400
+rgb config.ppm
+chord 22 83
+step 280
+rgb board.ppm
+pcm moves.pcm
+tap 200 110
+step 460
+rgb move.ppm
+tap 338 110
+step 460
+rgb second-move.ppm
+tap 455 110
+step 460
+rgb third-move.ppm
+key 148
+step 140
+rgb game-menu.ppm

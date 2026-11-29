@@ -186,7 +186,9 @@
       "HK": "Hong Kong",
       "—": "Not specified",
       "RU": "Russia",
-      "DE": "Germany"
+      "DE": "Germany",
+      "CZ": "Czechia",
+      "BR": "Brazil"
     },
     "es": {
       "FI": "Finlandia",
@@ -201,7 +203,9 @@
       "HK": "Hong Kong",
       "—": "Sin especificar",
       "RU": "Rusia",
-      "DE": "Alemania"
+      "DE": "Alemania",
+      "CZ": "Chequia",
+      "BR": "Brasil"
     },
     "pt-BR": {
       "FI": "Finlândia",
@@ -216,7 +220,9 @@
       "HK": "Hong Kong",
       "—": "Não informado",
       "RU": "Rússia",
-      "DE": "Alemanha"
+      "DE": "Alemanha",
+      "CZ": "Tchéquia",
+      "BR": "Brasil"
     },
     "ru": {
       "FI": "Финляндия",
@@ -231,7 +237,9 @@
       "HK": "Гонконг",
       "—": "Не указана",
       "RU": "Россия",
-      "DE": "Германия"
+      "DE": "Германия",
+      "CZ": "Чехия",
+      "BR": "Бразилия"
     },
     "fr": {
       "FI": "Finlande",
@@ -246,7 +254,9 @@
       "HK": "Hong Kong",
       "—": "Non précisé",
       "RU": "Russie",
-      "DE": "Allemagne"
+      "DE": "Allemagne",
+      "CZ": "Tchéquie",
+      "BR": "Brésil"
     },
     "de": {
       "FI": "Finnland",
@@ -261,7 +271,9 @@
       "HK": "Hongkong",
       "—": "Nicht angegeben",
       "RU": "Russland",
-      "DE": "Deutschland"
+      "DE": "Deutschland",
+      "CZ": "Tschechien",
+      "BR": "Brasilien"
     },
     "ja": {
       "FI": "フィンランド",
@@ -276,7 +288,9 @@
       "HK": "香港",
       "—": "記載なし",
       "RU": "ロシア",
-      "DE": "ドイツ"
+      "DE": "ドイツ",
+      "CZ": "チェコ",
+      "BR": "ブラジル"
     },
     "zh-CN": {
       "FI": "芬兰",
@@ -291,7 +305,9 @@
       "HK": "中国香港",
       "—": "未注明",
       "RU": "俄罗斯",
-      "DE": "德国"
+      "DE": "德国",
+      "CZ": "捷克",
+      "BR": "巴西"
     }
   },
   "specValues": {

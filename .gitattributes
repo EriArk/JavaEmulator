@@ -36,3 +36,6 @@ test-games/sudoku-j2me/*.zip -text
 
 /tools/remote-build/*.sh text eol=lf
 /tools/remote-build/Dockerfile text eol=lf
+/design-concepts/platform-stickers/brick-e23.webp -export-ignore
+/design-concepts/platform-stickers/makecode.webp -export-ignore
+/design-concepts/platform-stickers/pewpew.webp -export-ignore

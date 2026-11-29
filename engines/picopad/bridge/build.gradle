@@ -1,0 +1,7 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.picopad.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.assets.srcDir '../assets'
+}

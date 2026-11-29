@@ -53,16 +53,21 @@ public final class NativeTouchControls {
                 break;
             case MotionEvent.ACTION_MOVE:
                 for (int p = 0; p < event.getPointerCount(); p++) {
+                    if (deck.isDialPointer(event.getPointerId(p)))
+                        for (int h = 0; h < event.getHistorySize(); h++)
+                            deck.move(event.getPointerId(p),event.getHistoricalX(p,h),event.getHistoricalY(p,h));
                     deck.move(event.getPointerId(p), event.getX(p), event.getY(p));
                     if (event.getPointerId(p) == tapPointer &&
                             Math.hypot(event.getX(p) - downX, event.getY(p) - downY) > slop) tapPointer = -1;
                 }
                 break;
             case MotionEvent.ACTION_POINTER_UP:
+                if (deck.isDialPointer(id)) deck.move(id,event.getX(index),event.getY(index));
                 deck.up(id);
                 tapPointer = -1;
                 break;
             case MotionEvent.ACTION_UP:
+                if (deck.isDialPointer(id)) deck.move(id,event.getX(index),event.getY(index));
                 deck.up(id);
                 boolean click = tapPointer == id && area.contains(event.getX(), event.getY()) &&
                         Math.hypot(event.getX() - downX, event.getY() - downY) <= slop;

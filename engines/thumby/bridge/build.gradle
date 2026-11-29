@@ -4,9 +4,13 @@ android {
     compileSdk 34
     defaultConfig { minSdk 29 }
 }
+if (project.findProperty('pewpewProbe') == 'true')
+    android.sourceSets.debug.manifest.srcFile rootProject.file('engines/pewpew/AndroidManifest.xml')
 def stickers = tasks.register('prepareThumbyStickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
         include 'thumby.webp'
+        if (project.findProperty('picopadProbe') == 'true') include 'picopad.webp'
+        if (project.findProperty('pewpewProbe') == 'true') include 'pewpew.webp'
         if (project.findProperty('thumbyColorProbe') == 'true') include 'thumby_color.webp'
         rename { name -> "sticker_" + name }
     }

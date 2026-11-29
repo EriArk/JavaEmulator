@@ -137,7 +137,9 @@ public class FileUtils {
 			} else if (prefix >= 3 && buf[0] == 'K' && buf[1] == 'J' && buf[2] == 'X') {
 				file = new File(tmpDir, TEMP_KJX_NAME);
 			} else {
-				file = new File(tmpDir, TEMP_JAD_NAME);
+				String hint = ru.playsoftware.j2meloader.catalog.SourceHints.fromUri(context, uri);
+                file = new File(tmpDir, ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE && hint != null
+                        && hint.toLowerCase(java.util.Locale.ROOT).endsWith(".jam") ? "tmp.jam" : TEMP_JAD_NAME);
 			}
 			try (OutputStream out = new FileOutputStream(file)) {
 				int len;
@@ -157,7 +159,8 @@ public class FileUtils {
 		if (TEMP_JAR_NAME.equals(file.getName())) {
 			boolean midletJar;
 			try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(file)) {
-				midletJar = zip.getEntry("META-INF/MANIFEST.MF") != null;
+				midletJar = zip.getEntry("META-INF/MANIFEST.MF") != null
+                        || ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE && zip.stream().anyMatch(e -> e.getName().endsWith(".class"));
 			}
 			if (!midletJar) file = java.nio.file.Files.move(file.toPath(), new File(tmpDir, "tmp.zip").toPath(),
 					java.nio.file.StandardCopyOption.REPLACE_EXISTING).toFile();

@@ -114,8 +114,9 @@
     <string-array name="game_orientations"><item>Automatisch</item><item>Hochformat</item><item>Querformat</item></string-array>
     <string-array name="game_control_modes"><item>Automatisch</item><item>Touch</item><item>Controller</item></string-array>
     <string-array name="game_touch_visibility_modes"><item>Automatisch</item><item>Immer</item><item>Aus</item></string-array>
-    <string-array name="game_touch_layouts"><item>Telefon</item><item>Gamepad</item><item>Alt</item></string-array>
-    <string-array name="game_native_touch_layouts"><item>Telefon</item><item>Gamepad</item></string-array>
+    <string name="split_dpad_left">Steuerkreuz links</string>
+    <string-array name="game_touch_layouts"><item>Telefon</item><item>Gamepad</item><item>Alt</item><item>Geteiltes Tastenfeld</item></string-array>
+    <string-array name="game_native_touch_layouts"><item>Telefon</item><item>Gamepad</item><item>Geteiltes Tastenfeld</item></string-array>
     <string-array name="game_keypad_placements"><item>Getrennt</item><item>Überlagert</item></string-array>
     <string-array name="game_button_themes"><item>Wie App</item><item>Dunkel</item><item>Hell</item></string-array>
     <string-array name="game_button_sizes"><item>Standard</item><item>Groß</item><item>Sehr groß</item></string-array>

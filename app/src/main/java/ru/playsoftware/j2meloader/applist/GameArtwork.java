@@ -54,7 +54,7 @@ public final class GameArtwork {
                 String name = entry.getName().toLowerCase(Locale.ROOT);
                 if (entry.isDirectory() || entry.getSize() < 0 || entry.getSize() > MAX_BYTES
                         || !(entry.getName().equals(preferred) || name.endsWith(".png")
-                        || name.endsWith(".jpg") || name.endsWith(".jpeg"))) continue;
+                        || name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".gif"))) continue;
                 BitmapFactory.Options bounds = new BitmapFactory.Options();
                 bounds.inJustDecodeBounds = true;
                 try (InputStream in = zip.getInputStream(entry)) { BitmapFactory.decodeStream(in, null, bounds); }
@@ -94,11 +94,11 @@ public final class GameArtwork {
         if (lower.matches(".*(font|sprite|atlas|sheet|texture|tile|button|digit|cursor|arrow|hud|congrat|game.?over|publisher|copyright|credits).*")) return 0;
         if (!cover) {
             if (width < 8 || height < 8 || width > 512 || height > 512 || ratio < .75f || ratio > 1.34f) return 0;
-            return name.matches("(icon|midlet.?icon|app.?icon)([_.-]?[0-9]+)?\\.(png|jpe?g)") ? 100 : 0;
+            return name.matches("(icon|midlet.?icon|app.?icon)([_.-]?[0-9]+)?\\.(png|jpe?g|gif)") ? 100 : 0;
         }
         if (width < 96 || height < 96 || ratio < .45f || ratio > 2.6f) return 0;
-        if (name.matches(".*(cover|title).*")) return 120;
-        if (lower.matches(".*menu[/_-](background|bg)\\.(png|jpe?g)")) return 100;
+        if (name.equals("intro.gif") || name.matches(".*(cover|title).*")) return 120;
+        if (lower.matches(".*menu[/_-](background|bg)\\.(png|jpe?g|gif)")) return 100;
         return 0;
     }
 

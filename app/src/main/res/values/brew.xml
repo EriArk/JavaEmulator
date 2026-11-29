@@ -1,0 +1,4 @@
+<resources>
+    <string name="library_brew_import_hint">Add a BREW game ZIP, RAR, or a ZIP collection. Keep the module, manifest and companion files together.</string>
+    <string name="library_zeebo_import_hint">Add a Zeebo game archive with its MOD, MIF and game resources.</string>
+</resources>

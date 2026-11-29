@@ -377,3 +377,10 @@ index d4eae99..ae1eea8 100644
                  E::AppWillEnterBackground { .. } => {
                      log!("Received app-will-resign-active event.");
                      assert!(self.high_priority_event.is_none());
+@@ -1268,4 +1269,6 @@
+     /// presented.
+     pub fn swap_window(&self) {
+         self.window.gl_swap_window();
++        #[cfg(target_os = "android")]
++        crate::abyss_android::presented();
+     }

@@ -1,0 +1,139 @@
+diff --git a/src/audio.cpp b/src/audio.cpp
+index 479027a..7880bd8 100644
+--- a/src/audio.cpp
++++ b/src/audio.cpp
+@@ -1,6 +1,7 @@
+ // Sound Manager HLE: SndStream* (ARM callbacks pulled from the emulation thread), SndPlayResource,
+ // Tapwave volume APIs. Output: SDL queue-based device, 44.1 kHz stereo.
+ #include "audio.h"
++#include "android_host.h"
+ #include "palmos.h"
+ #include <SDL2/SDL.h>
+ #include <cmath>
+@@ -180,6 +181,7 @@ void pump() {
+             v = v > 1 ? 1 : v < -1 ? -1 : v;
+             pcm[i] = (int16_t)(v * 32767);
+         }
++        android_pcm(pcm.data(), pcm.size());
+         if (g_dev) SDL_QueueAudio(g_dev, pcm.data(), (Uint32)(pcm.size() * 2));
+         g_produced += CHUNK;
+         if (g.quit) break;
+diff --git a/src/dm.cpp b/src/dm.cpp
+index 69a5bed..9af21cd 100644
+--- a/src/dm.cpp
++++ b/src/dm.cpp
+@@ -134,10 +134,11 @@ static bool save(Db* db) {
+         mem_read(heap::deref(h), &out[pos], s);
+     }
+     fs::create_directories(fs::path(db->save_path).parent_path());
+-    FILE* f = fopen(db->save_path.c_str(), "wb");
++    std::string tmp = db->save_path + ".tmp";
++    FILE* f = fopen(tmp.c_str(), "wb");
+     if (!f) return false;
+-    fwrite(out.data(), 1, out.size(), f);
+-    fclose(f);
++    bool ok = fwrite(out.data(), 1, out.size(), f) == out.size();
++    if (fclose(f) != 0 || !ok || rename(tmp.c_str(), db->save_path.c_str()) != 0) { remove(tmp.c_str()); return false; }
+     return true;
+ }
+ 
+diff --git a/src/host.cpp b/src/host.cpp
+index f43f7ef..72f0524 100644
+--- a/src/host.cpp
++++ b/src/host.cpp
+@@ -2,6 +2,7 @@
+ #include "host.h"
+ #include "palmos.h"
+ #include "audio.h"
++#include "android_host.h"
+ #include <SDL2/SDL.h>
+ #include <filesystem>
+ #include <vector>
+@@ -43,6 +44,7 @@ void host_load_ram_dir(const std::string& dir) {
+ }
+ 
+ void host_init() {
++    SDL_SetMainReady();
+     SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
+     if (SDL_Init(SDL_INIT_TIMER | SDL_INIT_EVENTS | (g.opt.headless ? 0 : SDL_INIT_VIDEO)) != 0) {
+         LOG("SDL_Init: %s", SDL_GetError());
+@@ -169,6 +171,7 @@ bool host_pump() {
+     uint32_t k = g_input.keys;
+     g_input.joy_x = (k & 0x00040000) ? -0x7fff : (k & 0x00080000) ? 0x7fff : 0;
+     g_input.joy_y = (k & 0x00010000) ? -0x7fff : (k & 0x00020000) ? 0x7fff : 0;
++    android_input(g_input);
+     check_exit();
+     audio::pump();
+     midi_pump();
+@@ -177,6 +180,7 @@ bool host_pump() {
+ 
+ void host_present() {
+     host_pump();
++    android_frame(host_ptr(screen_addr, SCREEN_W * SCREEN_H * 2), scr_w(), scr_h());
+     if (!tex) return;
+     uint8_t* p = host_ptr(screen_addr, SCREEN_W * SCREEN_H * 2);
+     if (p) SDL_UpdateTexture(tex, nullptr, p, scr_w() * 2);
+diff --git a/src/main.cpp b/src/main.cpp
+index b82b7a4..abf2933 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -7,6 +7,7 @@
+ #include <thread>
+ #include <cstdlib>
+ #include "m68k.h"
++#include "android_host.h"
+ #include "tna.h"
+ 
+ Emu g;
+@@ -149,5 +150,6 @@ int main(int argc, char** argv) {
+     dm::save_all();
+     if (!g.opt.blocks_file.empty()) cpu_dump_blocks(g.opt.blocks_file);
+     glue_report();
++    android_exit(g.watchdog_fired);
+     return 0;
+ }
+diff --git a/src/mem.cpp b/src/mem.cpp
+index 0d7a7bc..f6d67b5 100644
+--- a/src/mem.cpp
++++ b/src/mem.cpp
+@@ -1,5 +1,6 @@
+ // Emulated memory access and the Palm-style heap (pointers + handles).
+ #include "emu.h"
++#include "android_host.h"
+ #include <map>
+ 
+ using namespace layout;
+@@ -79,6 +80,10 @@ uint32_t alloc(uint32_t size, bool zero) {
+         if (zero) mem_fill(a, 0, sz);
+         return a;
+     }
++    // With missing system resources some programs retry the same allocation forever.
++    // Allow callers to free memory and recover from an ordinary failed allocation.
++    if (freel.empty() && g.opt.rom_path.empty())
++        android_failed("The Zodiac game ran out of memory. Import Zodiac firmware and reopen the game.");
+     LOG("!! heap exhausted allocating %u bytes", size);
+     return 0;
+ }
+diff --git a/src/vfs.cpp b/src/vfs.cpp
+index 29d529f..ed8d85a 100644
+--- a/src/vfs.cpp
++++ b/src/vfs.cpp
+@@ -84,6 +84,7 @@ static fs::path resolve(const Volume& v, const std::string& vpath) {
+         std::string part = p.substr(i, j - i);
+         i = j + 1;
+         if (part.empty() || part == ".") continue;
++        if (part == "..") { if (cur != root(v)) cur = cur.parent_path(); continue; }
+         fs::path next = cur / part;
+         std::error_code ec;
+         if (!fs::exists(next, ec) && fs::is_directory(cur, ec)) {
+@@ -322,7 +323,9 @@ HLE(VFSFileRename) {
+     if (!v || !mounted(*v)) return vfsErrVolumeBadRef;
+     fs::path hp = resolve(*v, rstr(a[1]));
+     std::error_code ec;
+-    fs::rename(hp, hp.parent_path() / rstr(a[2]), ec);
++    std::string name = rstr(a[2]);
++    if (hp == root(*v) || name.empty() || name == "." || name == ".." || name.find_first_of("/\\") != std::string::npos) return vfsErrFileGeneric;
++    fs::rename(hp, hp.parent_path() / name, ec);
+     return ec ? vfsErrFileGeneric : 0;
+ }
+ HLE(VFSDirCreate) {

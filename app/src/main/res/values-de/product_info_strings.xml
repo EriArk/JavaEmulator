@@ -11,8 +11,8 @@
     <string name="product_help_online">Online spielen\nFluxer-Räume und Java-Bluetooth-Spiele über das Internet sind frühe experimentelle Funktionen mit geringer Kompatibilität. Beide Spieler benötigen dieselbe unterstützte Spielausgabe. Eine verfügbare Lobby garantiert nicht, dass ein Spiel oder Netzwerk funktioniert.</string>
     <string name="game_info_external">Plattform: %1$s\nTelefon: %2$s</string>
     <string name="game_info_mophun">Plattform: Mophun\nVersion: %1$s</string>
-    <string name="game_info_java">Plattform: Java ME\nVersion: %1$s\nHersteller: %2$s</string>
-    <string name="game_info_unreadable">Plattform: Java ME\nVersion: Nicht verfügbar\nDie Informationen zum installierten Spiel konnten nicht gelesen werden.</string>
+    <string name="game_info_java">Plattform: %3$s\nVersion: %1$s\nHersteller: %2$s</string>
+    <string name="game_info_unreadable">Plattform: %1$s\nVersion: Nicht verfügbar\nDie Informationen zum installierten Spiel konnten nicht gelesen werden.</string>
     <string name="game_info_missing">Nicht angegeben</string>
     <string name="product_website">AbyssTail-Website</string>
     <string name="product_link_unavailable">Link kann nicht geöffnet werden</string>

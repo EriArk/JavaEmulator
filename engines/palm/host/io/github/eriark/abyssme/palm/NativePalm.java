@@ -26,6 +26,7 @@ final class NativePalm implements AutoCloseable {
         void legacy();
         void saved(String error);
         void failed(String error);
+        default void finished() {}
     }
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -42,7 +43,16 @@ final class NativePalm implements AutoCloseable {
         this.listener = listener;
     }
 
+    NativePalm(Listener listener) {
+        this.checkpoint = null;
+        this.listener = listener;
+    }
+
     void start(List<String> args, File cache, ZipFile archive, List<ZipEntry> entries) {
+        start(args, cache, archive, entries, null);
+    }
+
+    void start(List<String> args, File cache, ZipFile archive, List<ZipEntry> entries, File workingDir) {
         new Thread(() -> {
             File temp = null;
             try {
@@ -57,13 +67,13 @@ final class NativePalm implements AutoCloseable {
                 }
                 synchronized (this) {
                     if (closed) return;
-                    process = new ProcessBuilder(args).redirectError(new File("/dev/null")).start();
+                    process = new ProcessBuilder(args).directory(workingDir).redirectError(new File("/dev/null")).start();
                 }
                 try (DataInputStream input = new DataInputStream(new BufferedInputStream(process.getInputStream(), 65536))) {
                     receive(input);
                 }
             } catch (Exception e) {
-                post(() -> listener.failed("Palm OS: " + e.getMessage()));
+                post(() -> listener.failed((workingDir == null ? "Palm OS: " : "Tapwave Zodiac: ") + e.getMessage()));
             } finally {
                 Process child = process;
                 if (child != null) child.destroy();
@@ -90,6 +100,10 @@ final class NativePalm implements AutoCloseable {
                 int size = Integer.reverseBytes(in.readInt());
                 if (size < 0) throw new IOException("Invalid native packet length");
                 switch (type) {
+                    case 'X':
+                        if (size != 0 || checkpoint != null) throw new IOException("Unexpected machine exit");
+                        post(listener::finished);
+                        return;
                     case 'W':
                         post(listener::legacy);
                         return;
@@ -126,6 +140,7 @@ final class NativePalm implements AutoCloseable {
                         if (track != null) { track.pause(); track.flush(); }
                         break;
                     case 'S':
+                        if (checkpoint == null) throw new IOException("Unexpected machine checkpoint");
                         String error = writeCheckpoint(in, size);
                         post(() -> listener.saved(error));
                         break;
@@ -134,7 +149,7 @@ final class NativePalm implements AutoCloseable {
                         byte[] message = new byte[size];
                         in.readFully(message);
                         String reason = new String(message, java.nio.charset.StandardCharsets.UTF_8);
-                        if (type == 's') post(() -> listener.saved(reason));
+                        if (type == 's') post(() -> listener.saved(reason.isEmpty() ? null : reason));
                         else { post(() -> listener.failed(reason)); return; }
                         break;
                     default: throw new IOException("Unknown native packet " + type);

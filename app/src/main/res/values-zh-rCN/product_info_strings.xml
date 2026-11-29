@@ -11,8 +11,8 @@
     <string name="product_help_online">联机游玩\nFluxer 房间和通过互联网进行的 Java 蓝牙联机属于早期实验性功能，兼容性较低。双方需要相同且受支持的游戏版本。大厅可用并不保证游戏或网络能够正常运行。</string>
     <string name="game_info_external">平台：%1$s\n手机：%2$s</string>
     <string name="game_info_mophun">平台：Mophun\n版本：%1$s</string>
-    <string name="game_info_java">平台：Java ME\n版本：%1$s\n厂商：%2$s</string>
-    <string name="game_info_unreadable">平台：Java ME\n版本：不可用\n无法读取已安装游戏的信息。</string>
+    <string name="game_info_java">平台：%3$s\n版本：%1$s\n厂商：%2$s</string>
+    <string name="game_info_unreadable">平台：%1$s\n版本：不可用\n无法读取已安装游戏的信息。</string>
     <string name="game_info_missing">未提供</string>
     <string name="product_website">AbyssTail 网站</string>
     <string name="product_link_unavailable">无法打开链接</string>

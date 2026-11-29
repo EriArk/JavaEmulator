@@ -1,0 +1,21 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.gnex.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.assets.srcDirs += [rootProject.file('engines/gnex/assets'), rootProject.file('build/gnex/assets')]
+}
+def images = layout.buildDirectory.dir('generated/sticker/res')
+def sticker = tasks.register('prepareGnexSticker', Copy) {
+    from rootProject.file('design-concepts/platform-stickers/gnex.webp')
+    into images.map { it.dir('drawable-nodpi') }
+    rename { 'sticker_gnex.webp' }
+}
+android.sourceSets.main.res.srcDir images
+tasks.named('preBuild').configure {
+    dependsOn sticker
+    doLast {
+        if (!rootProject.file('build/gnex/assets/gnex/engine/vendor/unicorn_arm.wasm').isFile())
+            throw new GradleException('Run python3 engines/gnex/prepare.py first')
+    }
+}

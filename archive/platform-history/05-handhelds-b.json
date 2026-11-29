@@ -326,6 +326,567 @@
           "article": "1984 年，远早于 Game Boy，日本 Epoch 推出了 Game Pocket Computer。75×64 像素的黑白屏幕可以呈现比固定液晶段丰富得多的画面，卡带则能带来新游戏。机内还预装绘图程序和拼图游戏。商业游戏目录始终很小，机器也未能大众化。今天，它让我们窥见掌机历史本可能走向的另一条道路。"
         }
       }
+    },
+    {
+      "id": "microvision",
+      "device": "Milton Bradley Microvision",
+      "year": "1979",
+      "maker": "Milton Bradley",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/microvision.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/mamedev/mame/blob/master/src/mame/miltonbradley/microvision.cpp",
+        "https://github.com/mamedev/mame/blob/master/hash/microvision.xml"
+      ],
+      "specs": {
+        "display": "16 × 16 px",
+        "media": "ROM cartridges"
+      },
+      "copy": {
+        "en": {
+          "headline": "A console inside each cartridge",
+          "article": "Changing a Microvision game meant swapping most of the front of the handheld. The cartridge carried the processor, its program and a printed panel that exposed just the buttons that game needed. The body supplied the sixteen-by-sixteen LCD, sound and a rotary knob. In Super Blockbuster you could choose a speed, serve the ball and turn that knob to follow a single dot across the tiny court."
+        },
+        "ru": {
+          "headline": "Процессор в каждом картридже",
+          "article": "Чтобы сменить игру, владелец Microvision снимал почти всю лицевую панель. В картридже находились процессор, программа и накладка с подписями нужных кнопок. В корпусе оставались экран 16 × 16 точек, звук и поворотная ручка. В Super Blockbuster игрок выбирал скорость, подавал мяч и поворачивал ручку, чтобы отбить летящую точку."
+        },
+        "es": {
+          "headline": "Un procesador en cada cartucho",
+          "article": "Al cambiar de juego se cambiaba casi todo el frente de la Microvision. El cartucho llevaba el procesador, el programa y una lámina que dejaba al descubierto los botones necesarios. La pantalla de 16 × 16 puntos y el mando giratorio se quedaban en la consola. En Super Blockbuster bastaba con elegir la velocidad, sacar y girar el mando para devolver la pelota."
+        },
+        "pt-BR": {
+          "headline": "Um processador em cada cartucho",
+          "article": "Trocar de jogo no Microvision significava trocar quase toda a frente do aparelho. O cartucho trazia o processador, o programa e uma placa que deixava à mostra os botões usados pelo jogo. A tela de 16 × 16 pontos e o controle giratório ficavam no corpo. Em Super Blockbuster, o jogador escolhia a velocidade e girava o controle para rebater a bola."
+        },
+        "fr": {
+          "headline": "Un processeur par cartouche",
+          "article": "Changer de jeu sur Microvision revenait à remplacer presque toute la façade. La cartouche portait le processeur, le programme et un panneau qui ne découvrait que les touches utiles. La console gardait son écran de 16 × 16 points et sa molette. Dans Super Blockbuster, on choisissait la vitesse avant de servir, puis on tournait la molette pour renvoyer la balle."
+        },
+        "de": {
+          "headline": "Ein Prozessor pro Spielmodul",
+          "article": "Beim Spielwechsel tauschte man fast die ganze Vorderseite des Microvision aus. Das Modul enthielt den Prozessor, das Programm und eine Blende für die benötigten Tasten. Das Display mit 16 × 16 Punkten und der Drehknopf gehörten zum Gehäuse. In Super Blockbuster wählte man das Tempo, schlug auf und drehte am Knopf, um den Ball zurückzuspielen."
+        },
+        "ja": {
+          "headline": "カートリッジの中のプロセッサ",
+          "article": "Microvision ではゲームを替えると本体の前面もほとんど入れ替わった。カートリッジにはプロセッサ、プログラム、必要なボタンだけを露出させるパネルが収まっていた。16 × 16 ドットの液晶と回転つまみは本体側に残る。Super Blockbuster では速度を選んでボールを打ち出し、つまみを回して打ち返す。"
+        },
+        "zh-CN": {
+          "headline": "每张卡带都有处理器",
+          "article": "在 Microvision 上换游戏，几乎等于换掉整块前面板。卡带内置处理器和程序，面板上只露出游戏所需的按键。16 × 16 点阵液晶屏和旋钮留在机身上。在 Super Blockbuster 里，玩家选好速度、发出小球，再转动旋钮接球。"
+        }
+      }
+    },
+    {
+      "id": "brick",
+      "device": "E-23 Plus Mark II",
+      "maker": "E-Star",
+      "year": "1993",
+      "country": "—",
+      "image": "design-concepts/platform-stickers/brick-e23.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/mamedev/mame/blob/74875f30a743b98d01efeeae0c760b515f4d954b/src/mame/handheld/hh_ht11xx.cpp",
+        "https://github.com/azya52/BrickEmuPy/blob/07fca03ac50ce39e13190de4f058ed65d5b6af22/assets/E23PlusMarkII96in1.brick"
+      ],
+      "specs": {
+        "display": "10 × 20",
+        "input": "Rotate / Start / Pause"
+      },
+      "copy": {
+        "en": {
+          "headline": "One screen, two sets of controls",
+          "article": "Before a round, the buttons below the screen choose the game mode, speed and starting level. Press Start and the same buttons move the pieces, while the round button on the right turns them. The E-23 Plus Mark II fits its playfield into just ten columns and twenty rows. Alongside them, dedicated LCD segments show the score, the next piece and whether the game is paused."
+        },
+        "ru": {
+          "headline": "Одни кнопки для меню и игры",
+          "article": "Перед партией кнопками под экраном выбирают режим, скорость и начальный уровень. После нажатия Start те же кнопки двигают фигуру, а круглая кнопка справа поворачивает её. У E-23 Plus Mark II поле умещается в десяти столбцах и двадцати строках. Рядом отдельные сегменты ЖК-экрана показывают счёт, следующую фигуру и паузу."
+        },
+        "es": {
+          "headline": "Los botones cambian de función",
+          "article": "Antes de empezar, los botones bajo la pantalla permiten elegir el modo, la velocidad y el nivel inicial. Al pulsar Start, esos mismos botones mueven las piezas y el botón redondo de la derecha las gira. El tablero ocupa diez columnas y veinte filas. Otros segmentos de la pantalla indican la puntuación, la siguiente pieza y la pausa."
+        },
+        "pt-BR": {
+          "headline": "Botões de dupla função",
+          "article": "Antes da partida, os botões abaixo da tela selecionam o modo, a velocidade e o nível inicial. Depois de apertar Start, eles passam a mover as peças, enquanto o botão redondo à direita faz a rotação. O campo tem dez colunas e vinte linhas. Ao lado, segmentos dedicados do LCD indicam a pontuação, a próxima peça e a pausa."
+        },
+        "fr": {
+          "headline": "Des touches à double usage",
+          "article": "Avant la partie, les touches sous l’écran servent à choisir le mode, la vitesse et le niveau de départ. Une pression sur Start et elles déplacent les pièces, tandis que le bouton rond à droite les fait pivoter. Le terrain compte dix colonnes et vingt lignes. Des segments distincts affichent le score, la pièce suivante et la pause."
+        },
+        "de": {
+          "headline": "Tasten mit zwei Aufgaben",
+          "article": "Vor dem Start stellen die Tasten unter dem Display Spielmodus, Tempo und Anfangslevel ein. Im Spiel verschieben sie die Steine, die runde Taste rechts dreht sie. Das Spielfeld des E-23 Plus Mark II hat zehn Spalten und zwanzig Zeilen. Eigene LCD-Segmente zeigen daneben Punktestand, Vorschau und Pause an."
+        },
+        "ja": {
+          "headline": "メニューとゲームを兼ねるボタン",
+          "article": "スタート前には画面下のボタンでモード、速度、開始レベルを選ぶ。ゲーム中は同じボタンでブロックを動かし、右側の丸いボタンで回転させる。E-23 Plus Mark II の盤面は横10列、縦20行。得点や次のブロック、一時停止の表示には専用の液晶セグメントを使っている。"
+        },
+        "zh-CN": {
+          "headline": "一组按键，两种用途",
+          "article": "开始前，屏幕下方的按键用来选择模式、速度和起始等级。按下 Start 后，它们就用来移动方块，右侧圆键负责旋转。E-23 Plus Mark II 的游戏区只有十列二十行，旁边则用独立的液晶段显示分数、下一个方块和暂停状态。"
+        }
+      }
+    },
+    {
+      "id": "tamagotchi",
+      "device": "Tamagotchi P1 / P2",
+      "maker": "Bandai",
+      "year": "1996–1997",
+      "country": "JP",
+      "image": "design-concepts/platform-stickers/tamagotchi.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/jcrona/tamalib/tree/ce304d55f9a73c60232ce3f552e7983db3fa399c",
+        "https://tamagotchi-official.com/us/series/original/"
+      ],
+      "specs": {
+        "display": "32 × 16",
+        "input": "A / B / C"
+      },
+      "copy": {
+        "en": {
+          "headline": "A pet that calls for you",
+          "article": "Bandai put a tiny creature, a clock and three buttons on a keychain. The egg waits for its owner to set the time. After it hatches, the buttons select icons for food, play and other kinds of care. Even when its owner puts the toy down, the clock keeps running. A buzzer and a special attention icon tell the owner when to pick it up again."
+        },
+        "ru": {
+          "headline": "Питомец, который сам тебя позовёт",
+          "article": "В маленьком брелоке Bandai поместились питомец, часы и три кнопки. Яйцо ждёт, пока хозяин выставит время. После вылупления кнопками выбирают еду, игру и уход. Когда брелок откладывают, часы продолжают идти, а питомец может позвать хозяина писком и значком внимания на экране."
+        },
+        "es": {
+          "headline": "Una mascota que te llama",
+          "article": "El llavero de Bandai reúne una mascota, un reloj y tres botones. Tras poner el reloj en hora, el huevo puede eclosionar. Los botones sirven para elegir comida, juegos y cuidados. El reloj sigue en marcha al guardar el juguete. Un pitido y un icono avisan cuando la mascota reclama atención."
+        },
+        "pt-BR": {
+          "headline": "Um bichinho que chama por você",
+          "article": "O chaveiro da Bandai reúne um bichinho, um relógio e três botões. O ovo espera o dono acertar as horas. Depois que ele se abre, os botões escolhem comida, brincadeiras e cuidados. O relógio continua mesmo com o brinquedo guardado. Um sinal sonoro e um ícone avisam quando o bichinho chama."
+        },
+        "fr": {
+          "headline": "Un compagnon qui vous appelle",
+          "article": "Bandai a logé dans un porte-clés un petit animal, une horloge et trois boutons. Une fois l’heure réglée, l’œuf peut éclore. Les boutons servent à choisir les repas, les jeux et les soins. L’horloge continue quand on range le jouet. Un bip et une icône signalent que le compagnon réclame de l’attention."
+        },
+        "de": {
+          "headline": "Ein Haustier, das nach dir ruft",
+          "article": "Im Schlüsselanhänger von Bandai stecken ein Haustier, eine Uhr und drei Tasten. Erst stellt man die Uhr, dann kann das Tier schlüpfen. Mit den Tasten wählt man Futter, Spiele und Pflege. Auch in der Tasche läuft die Uhr weiter. Ein Piepton und ein Symbol zeigen, wann das Tier Aufmerksamkeit braucht."
+        },
+        "ja": {
+          "headline": "呼びかけてくる小さなペット",
+          "article": "バンダイはペットと時計と三つのボタンを小さなキーチェーンに収めた。時刻を合わせると卵がかえる。ボタンで食事や遊び、お世話のアイコンを選ぶ。手を離しても時計は動き続け、呼び出し音と専用のマークでお世話の時間を知らせる。"
+        },
+        "zh-CN": {
+          "headline": "会呼唤主人的宠物",
+          "article": "万代把宠物、时钟和三个按钮装进了一个小钥匙扣。主人设定时间后，蛋才会孵化。按钮用来选择喂食、游戏和照料。即使把玩具放回口袋，时钟依然在走。宠物需要照顾时会发出提示音，屏幕上也会亮起呼叫图标。"
+        }
+      }
+    },
+    {
+      "id": "gamewatch",
+      "device": "Game & Watch Donkey Kong II",
+      "maker": "Nintendo",
+      "year": "1983",
+      "country": "JP",
+      "image": "design-concepts/platform-stickers/gamewatch.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Nintendo_Game_%26_Watch_-_Donkey_Kong_II.jpg",
+        "https://github.com/libretro/gw-libretro/blob/91d599b951e7bfe7e040347f58667cba20074adc/games/dkong2/main.lua"
+      ],
+      "specs": {
+        "display": "LCD × 2",
+        "input": "D-pad + Jump"
+      },
+      "copy": {
+        "en": {
+          "headline": "A climb across the hinge",
+          "article": "Donkey Kong II opens like a book turned on its side. The lower display holds the start of Junior’s climb, and the upper display shows his father in chains. Each screen lights fixed liquid-crystal shapes in sequence to make Junior move. The direction pad and jump button stay on the lower half of the case, so the player can keep both screens in view."
+        },
+        "ru": {
+          "headline": "Лестница через сгиб",
+          "article": "У Donkey Kong II два экрана. На нижнем Джуниор начинает подъём, на верхнем его ждёт отец в цепях. Герой двигается, когда готовые сегменты ЖК-экрана загораются по очереди. Крестовина и кнопка прыжка находятся на нижней половине корпуса, поэтому при игре видны оба экрана."
+        },
+        "es": {
+          "headline": "Una escalada entre dos pantallas",
+          "article": "En Donkey Kong II, Junior empieza a trepar en la pantalla inferior y encuentra a su padre encadenado en la superior. Las figuras fijas del cristal líquido se encienden en secuencia para representar el movimiento. La cruceta y el botón de salto comparten la mitad inferior de la carcasa."
+        },
+        "pt-BR": {
+          "headline": "Uma escalada entre duas telas",
+          "article": "Junior começa a subir na tela de baixo de Donkey Kong II. Na de cima, o pai aguarda acorrentado. Figuras fixas de cristal líquido se acendem em sequência para criar o movimento. O direcional e o botão de pulo ficam na metade inferior do aparelho."
+        },
+        "fr": {
+          "headline": "Une ascension sur deux écrans",
+          "article": "Dans Donkey Kong II, Junior commence son ascension sur l’écran inférieur. Son père enchaîné l’attend sur celui du haut. Les silhouettes fixes de l’afficheur à cristaux liquides s’allument tour à tour. La croix directionnelle et le bouton de saut occupent la partie inférieure du boîtier."
+        },
+        "de": {
+          "headline": "Ein Aufstieg über zwei Bildschirme",
+          "article": "Junior beginnt seinen Aufstieg in Donkey Kong II auf dem unteren Bildschirm. Oben wartet sein angeketteter Vater. Fest angeordnete Figuren leuchten nacheinander auf und erzeugen den Eindruck von Bewegung. Steuerkreuz und Sprungtaste sitzen auf der unteren Gehäusehälfte, sodass beide Bildschirme sichtbar bleiben."
+        },
+        "ja": {
+          "headline": "二画面をまたぐ登り道",
+          "article": "ドンキーコングIIでは、ジュニアが下の画面から登り始める。上の画面には鎖につながれた父親が待っている。決まった形の液晶セグメントを順に表示することで動きを表現する。十字キーとジャンプボタンは本体の下半分にある。"
+        },
+        "zh-CN": {
+          "headline": "跨过转轴的攀登",
+          "article": "在《大金刚II》中，小金刚从下方屏幕开始攀登，父亲被铁链困在上方屏幕。液晶屏上的固定图形依次亮起，看起来就像角色在移动。方向键和跳跃键都在机身下半部，游玩时可以同时看见两块屏幕。"
+        }
+      }
+    },
+    {
+      "id": "tigerlcd",
+      "device": "Batman: The Animated Series",
+      "maker": "Tiger Electronics",
+      "year": "1992",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/tigerlcd.webp",
+      "imageAvailability": "private",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/hh_sm510.cpp#L11224-L11305",
+        "https://handheldempire.com/game.jsp?game=1673"
+      ],
+      "specs": {
+        "display": "LCD",
+        "processor": "Sharp SM511"
+      },
+      "copy": {
+        "en": {
+          "headline": "Gotham behind the glass",
+          "article": "In Tiger’s Batman: The Animated Series, the city behind Batman is a printed picture. The figures, projectiles and score are separate shapes in the LCD glass. Switching these shapes on and off gives Batman just a few places to stand, jump or attack. Two triangular buttons on the left choose Jump and Fast. The large round button on the right makes Batman throw or attack. Four small switches beneath the display handle power, sound and the high score."
+        },
+        "ru": {
+          "headline": "Готэм под стеклом",
+          "article": "Город за Бэтменом напечатан на цветной подложке. Герой, снаряды и цифры счёта образованы отдельными сегментами ЖК-экрана. Слева расположены две треугольные кнопки Jump и Fast, а справа — круглая кнопка броска и атаки."
+        },
+        "es": {
+          "headline": "Gotham bajo el cristal",
+          "article": "La ciudad es una ilustración impresa detrás de la pantalla. Batman, los proyectiles y la puntuación se dibujan con segmentos de cristal líquido. Dos botones triangulares activan Jump y Fast, y el botón redondo de la derecha sirve para lanzar o atacar."
+        },
+        "pt-BR": {
+          "headline": "Gotham atrás do vidro",
+          "article": "A cidade é uma ilustração impressa atrás da tela. Batman, os projéteis e o placar são segmentos de cristal líquido. À esquerda ficam os botões triangulares Jump e Fast e, à direita, o botão redondo de ataque."
+        },
+        "fr": {
+          "headline": "Gotham sous le verre",
+          "article": "La ville est imprimée derrière l’écran. Batman, les projectiles et le score apparaissent sur des segments à cristaux liquides. Deux touches triangulaires commandent Jump et Fast. Le bouton rond à droite permet de lancer un projectile ou de frapper."
+        },
+        "de": {
+          "headline": "Gotham hinter Glas",
+          "article": "Die Stadt hinter Batman ist aufgedruckt. Figuren, Geschosse und Punktestand bestehen aus festen LCD-Segmenten. Links liegen zwei dreieckige Tasten für Jump und Fast. Mit der runden Taste rechts kann Batman werfen oder angreifen."
+        },
+        "ja": {
+          "headline": "ガラスの向こうのゴッサム",
+          "article": "画面奥の街並みは印刷された背景だ。バットマンや弾、得点は形の決まった液晶セグメントで表示する。左の三角形のボタンはジャンプと高速移動、右の丸いボタンは投げ技と攻撃に使う。"
+        },
+        "zh-CN": {
+          "headline": "玻璃后面的哥谭市",
+          "article": "蝙蝠侠身后的城市是一幅印刷画。角色、投射物和分数由固定形状的液晶段显示。左边的两个三角键分别标着 Jump 和 Fast，右侧的大圆键用来投掷或攻击。"
+        }
+      }
+    },
+    {
+      "id": "rzone",
+      "device": "R-Zone HeadGear",
+      "maker": "Tiger Electronics",
+      "year": "1995",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/rzone.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/rzone.cpp",
+        "https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg"
+      ],
+      "specs": {
+        "display": "LCD",
+        "media": "Cartridge"
+      },
+      "copy": {
+        "en": {
+          "headline": "The game inside the visor",
+          "article": "Slide a cartridge into the R-Zone HeadGear and you change the display itself. Each cartridge carries a small processor and a piece of LCD glass etched with the shapes its game needs. A red light shines through the glass and a clear reflector places the image in front of the player’s right eye. The directional pad and four lettered action buttons sit on a separate wired controller, out of the player’s line of sight."
+        },
+        "ru": {
+          "headline": "Игра внутри визора",
+          "article": "При смене картриджа R-Zone HeadGear меняется и сам экран. В каждом картридже есть процессор и ЖК-стекло с фигурами для конкретной игры. Красный свет проходит сквозь стекло, и отражатель направляет изображение к правому глазу. Крестовина и четыре кнопки с буквами находятся на отдельном проводном контроллере."
+        },
+        "es": {
+          "headline": "Un juego dentro del visor",
+          "article": "Cada cartucho contiene un procesador y el cristal líquido con las figuras del juego. Una luz roja ilumina el cristal y un reflector coloca la imagen ante el ojo derecho. La cruceta y los cuatro botones con letras están en un mando con cable."
+        },
+        "pt-BR": {
+          "headline": "O jogo dentro do visor",
+          "article": "Cada cartucho leva seu próprio processador e uma tela de cristal líquido com as figuras do jogo. A luz vermelha atravessa o vidro e um refletor leva a imagem ao olho direito. O direcional e os quatro botões com letras ficam no controle com fio."
+        },
+        "fr": {
+          "headline": "Le jeu dans la visière",
+          "article": "Chaque cartouche contient son processeur et le verre à cristaux liquides portant les silhouettes du jeu. Une lumière rouge traverse le verre et un réflecteur renvoie l’image devant l’œil droit. La croix et les quatre boutons à lettres sont sur une manette filaire."
+        },
+        "de": {
+          "headline": "Das Spiel im Visier",
+          "article": "Jedes Modul enthält einen Prozessor und ein eigenes LCD-Glas mit den Figuren des Spiels. Rotes Licht fällt durch das Glas. Ein Reflektor lenkt das Bild vor das rechte Auge. Steuerkreuz und vier Buchstabentasten sitzen auf einem separaten Controller mit Kabel."
+        },
+        "ja": {
+          "headline": "バイザーの中のゲーム",
+          "article": "カートリッジにはゲームごとのプロセッサーと、登場人物などの形を刻んだ液晶ガラスが入っている。赤い光がガラスを通り、反射板が映像を右目の前に映す。十字キーと四つのアクションボタンは別の有線コントローラーに付いている。"
+        },
+        "zh-CN": {
+          "headline": "藏在目镜里的游戏",
+          "article": "每盘卡带都装有处理器和一块带有游戏专用图案的液晶玻璃。红光穿过玻璃，反射片将画面投到右眼前方。方向键和四个带字母的动作键位于独立的有线手柄上。"
+        }
+      }
+    },
+    {
+      "id": "gamecom",
+      "device": "Game.com",
+      "maker": "Tiger Electronics",
+      "year": "1997",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/gamecom.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/tiger/gamecom.cpp",
+        "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg"
+      ],
+      "specs": {
+        "display": "200 × 160 LCD",
+        "media": "Cartridge × 2"
+      },
+      "copy": {
+        "en": {
+          "headline": "Two cartridges and a stylus",
+          "article": "On the original Game.com, two cartridges can stay in the console at once. Players choose between them on the built-in menu. The screen also takes input from a stylus: tap a square in Lights Out and the neighbouring lights change along with it. Direction and action buttons sit on either side of the display. Without a cartridge, the same machine offers a calculator, a calendar and a game of solitaire."
+        },
+        "ru": {
+          "headline": "Два картриджа и стилус",
+          "article": "В оригинальную Game.com можно вставить два картриджа и переключаться между ними через меню. Стилусом в Lights Out нажимают на клетку, меняя её и соседние огни. По бокам экрана есть крестовина и кнопки. Без картриджа доступны калькулятор, календарь и пасьянс."
+        },
+        "es": {
+          "headline": "Dos cartuchos y un lápiz",
+          "article": "La Game.com original admite dos cartuchos a la vez. El menú permite elegir entre ellos. En Lights Out se toca una casilla con el lápiz para cambiar también las luces vecinas. La consola incluye calculadora, calendario y solitario."
+        },
+        "pt-BR": {
+          "headline": "Dois cartuchos e uma caneta",
+          "article": "O Game.com original aceita dois cartuchos ao mesmo tempo. O jogador escolhe entre eles no menu. Em Lights Out, tocar uma casa com a caneta muda também as luzes vizinhas. A máquina traz calculadora, calendário e paciência."
+        },
+        "fr": {
+          "headline": "Deux cartouches et un stylet",
+          "article": "La Game.com originale peut accueillir deux cartouches à la fois. On choisit le jeu dans le menu. Dans Lights Out, toucher une case au stylet change aussi les lumières voisines. La console propose une calculatrice, un calendrier et un solitaire."
+        },
+        "de": {
+          "headline": "Zwei Module und ein Stift",
+          "article": "In das ursprüngliche Game.com passen zwei Spielmodule gleichzeitig. Die Auswahl erfolgt im Menü. Bei Lights Out verändert ein Fingertipp mit dem Stift neben dem gewählten Feld auch benachbarte Lichter. Ein Rechner, ein Kalender und ein Solitärspiel sind eingebaut."
+        },
+        "ja": {
+          "headline": "二つのカートリッジとペン",
+          "article": "初代Game.comはカートリッジを二本同時に挿し、メニューで選べる。Lights Outではペンで押したマスとその隣の明かりが切り替わる。本体だけでも電卓、カレンダー、ソリティアが使える。"
+        },
+        "zh-CN": {
+          "headline": "两盘卡带和一支触控笔",
+          "article": "初代 Game.com 可以同时插入两盘卡带，再从菜单选择。在 Lights Out 中，用笔点一个方格，它和相邻灯的状态都会改变。不插卡时也能使用计算器、日历或玩纸牌。"
+        }
+      }
+    },
+    {
+      "id": "playdate",
+      "device": "Playdate",
+      "maker": "Panic",
+      "year": "2022",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/playdate.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://play.date/",
+        "https://sdk.play.date/inside-playdate/"
+      ],
+      "specs": {
+        "display": "400 × 240 monochrome LCD",
+        "input": "D-pad, A, B, crank"
+      },
+      "copy": {
+        "en": {
+          "headline": "A handle that games can read",
+          "article": "The little handle on the right folds into the Playdate. Unfold it and games can read its angle, how far it turns and which way it moves. In Root Bear you work the tap to fill a glass, while Celeste Classic uses the directional pad and face buttons to climb. Both games share a black-and-white screen with 400 pixels across and 240 from top to bottom."
+        },
+        "ru": {
+          "headline": "Рукоятка для игр",
+          "article": "Рукоятка складывается в правую грань Playdate. Игры считывают её угол и направление вращения. В Root Bear ею регулируют кран, чтобы наполнить стакан. В Celeste Classic для прыжков по скалам нужны крестовина и кнопки. Обе игры используют чёрно-белый экран."
+        },
+        "es": {
+          "headline": "Una manivela plegable",
+          "article": "La manivela se guarda en el lado derecho de la Playdate. Los juegos leen su ángulo y la dirección del giro. Root Bear la utiliza para llenar un vaso. Celeste Classic usa la cruceta y los botones para escalar en la misma pantalla en blanco y negro."
+        },
+        "pt-BR": {
+          "headline": "Uma manivela dobrável",
+          "article": "A manivela recolhe na lateral direita do Playdate. Os jogos leem seu ângulo e o sentido da rotação. Em Root Bear ela controla a torneira. Em Celeste Classic os saltos usam os botões e o direcional na mesma tela em preto e branco."
+        },
+        "fr": {
+          "headline": "Une manivelle repliable",
+          "article": "La manivelle se range sur le côté droit de la Playdate. Les jeux lisent son angle et son sens de rotation. Dans Root Bear elle commande le robinet. Celeste Classic utilise la croix et les boutons pour grimper sur le même écran noir et blanc."
+        },
+        "de": {
+          "headline": "Eine ausklappbare Kurbel",
+          "article": "Die Kurbel lässt sich rechts in das Gehäuse der Playdate einklappen. Spiele lesen Winkel und Drehrichtung ab. In Root Bear bedient sie den Zapfhahn. Celeste Classic nutzt das Steuerkreuz und die Tasten zum Klettern auf demselben Schwarzweißbildschirm."
+        },
+        "ja": {
+          "headline": "折り畳めるクランク",
+          "article": "Playdateの右側には折り畳めるクランクがある。ゲームは回転の角度と向きを読み取れる。Root Bearでは飲み物を注ぐのに使い、Celeste Classicでは十字キーとボタンで山を登る。どちらも白黒の画面で遊ぶ。"
+        },
+        "zh-CN": {
+          "headline": "可以收起的摇柄",
+          "article": "Playdate 的摇柄可折入机身右侧。游戏能读取它的角度和旋转方向。Root Bear 用它控制龙头往杯里倒饮料。Celeste Classic 则靠方向键和按钮攀登，两者都使用同一块黑白屏幕。"
+        }
+      }
+    },
+    {
+      "id": "vsmile",
+      "device": "VTech V.Smile Cyber Pocket",
+      "year": "2008",
+      "maker": "VTech",
+      "country": "HK",
+      "image": "design-concepts/platform-stickers/vsmile.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.vtech.com/en/press_release/2008/vtech-launches-2008-product-line-with-focus-on-high-tech-creativity-and-motion-activated-play/"
+      ],
+      "specs": {
+        "media": "Smartridge",
+        "display": "LCD"
+      },
+      "copy": {
+        "en": {
+          "headline": "Taking Dora along",
+          "article": "A child could start a cartridge at home on the television, unplug the Cyber Pocket and carry on using its folding screen. VTech introduced this model in 2008 and kept the cartridge slot compatible with its earlier V.Smile games. The four coloured buttons let a game ask a question before a child can read the answers. A separate writing pad under the screen gave games another way to ask for a response."
+        },
+        "ru": {
+          "headline": "Дора отправляется в дорогу",
+          "article": "В 2008 году VTech выпустила Cyber Pocket со складным экраном. Можно было начать игру на телевизоре, отсоединить кабель и продолжить на портативке. Подходили и прежние картриджи V.Smile. Вместо чтения ответов ребёнок мог выбрать цвет кнопки, а в некоторых играх — написать ответ стилусом на отдельной площадке."
+        },
+        "es": {
+          "headline": "Dora sale de viaje",
+          "article": "En 2008 VTech presentó Cyber Pocket. Una partida iniciada en el televisor podía continuar en su pantalla plegable. Aceptaba los cartuchos de V.Smile. Cuatro botones de colores permitían responder sin leer y algunos juegos aprovechaban el lápiz y la superficie de escritura."
+        },
+        "pt-BR": {
+          "headline": "Dora pega a estrada",
+          "article": "O Cyber Pocket de 2008 permitia começar um jogo na televisão e continuar na tela dobrável. O aparelho aceitava cartuchos de V.Smile. As crianças podiam responder usando quatro botões coloridos ou escrever com a caneta na área reservada para isso."
+        },
+        "fr": {
+          "headline": "Dora prend la route",
+          "article": "En 2008, VTech présente le Cyber Pocket. Une partie commencée sur le téléviseur continue sur son écran rabattable une fois le câble débranché. Il accepte les cartouches V.Smile. Quatre boutons de couleur et une tablette pour le stylet offrent plusieurs façons de répondre aux questions."
+        },
+        "de": {
+          "headline": "Dora geht auf Reisen",
+          "article": "2008 stellte VTech das Cyber Pocket vor. Ein am Fernseher begonnenes Spiel lief nach dem Abziehen des Kabels auf dem Klappbildschirm weiter. Die älteren V.Smile-Module passten auch hier. Kinder konnten mit vier Farbtasten antworten oder mit dem Stift auf dem Schreibfeld zeichnen."
+        },
+        "ja": {
+          "headline": "ドーラと外へ",
+          "article": "2008年に登場したCyber Pocketは、テレビにつないで遊び、ケーブルを抜けば折りたたみ式の画面でそのまま続けられた。従来のV.Smile用カートリッジにも対応。四つの色ボタンで答えを選んだり、専用のパッドにペンで書いたりできた。"
+        },
+        "zh-CN": {
+          "headline": "带朵拉出门",
+          "article": "伟易达在2008年推出Cyber Pocket。孩子可以在电视上开始游戏，再拔下连接线，用翻盖屏幕继续玩。旧款V.Smile卡带依然适用。四颗彩色按钮方便孩子选择答案，部分游戏还支持在书写板上用笔作答。"
+        }
+      }
+    },
+    {
+      "id": "leapster",
+      "device": "LeapFrog Leapster",
+      "year": "2003",
+      "maker": "LeapFrog",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/leapster.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/mamedev/mame/blob/b3e964c2f12e78b6ab250a69f21bca74beec4f3a/src/mame/leapfrog/leapster.cpp",
+        "https://commons.wikimedia.org/wiki/File:LeapFrog_Leapster-0593.jpg"
+      ],
+      "specs": {
+        "display": "160 × 160 LCD",
+        "media": "Cartridge"
+      },
+      "copy": {
+        "en": {
+          "headline": "A pencil for a cartridge game",
+          "article": "On the original Leapster, a tethered stylus shares the front of the handheld with a directional pad and two action buttons. Children could point at an answer, draw a shape or move a character without changing devices. The square color screen is 160 pixels on each side. Games came on interchangeable cartridges. A dedicated Hint button let a player ask for help in the middle of an activity."
+        },
+        "ru": {
+          "headline": "Карандаш для игры на картридже",
+          "article": "У первого Leapster были стилус на шнурке, крестовина и две игровые кнопки. На квадратном цветном экране ребёнок выбирал ответ или рисовал фигуру, а кнопка Hint давала подсказку прямо во время игры."
+        },
+        "es": {
+          "headline": "Un lápiz para jugar",
+          "article": "La primera Leapster combinaba un lápiz sujeto con un cordón, una cruceta y dos botones de acción. El niño podía señalar una respuesta en la pantalla cuadrada o pedir ayuda con el botón de pistas."
+        },
+        "pt-BR": {
+          "headline": "Um lápis para jogar",
+          "article": "O primeiro Leapster reunia uma caneta presa por um cordão, um direcional e dois botões de ação. A criança podia indicar uma resposta na tela quadrada ou pedir ajuda apertando o botão de dicas."
+        },
+        "fr": {
+          "headline": "Un stylet pour jouer",
+          "article": "Sur la première Leapster, le stylet attaché par un cordon côtoyait la croix directionnelle et deux boutons de jeu. On pouvait toucher une réponse sur l’écran carré et demander un indice pendant une activité."
+        },
+        "de": {
+          "headline": "Ein Stift für das Spielmodul",
+          "article": "Beim ersten Leapster ergänzte ein angebundener Stift das Steuerkreuz und zwei Aktionstasten. Kinder konnten auf dem quadratischen Farbbildschirm eine Antwort antippen und mitten im Spiel mit der Hilfetaste einen Hinweis anfordern."
+        },
+        "ja": {
+          "headline": "ペンで遊ぶカートリッジ",
+          "article": "初代Leapsterは、ひも付きのペンと十字キー、二つのアクションボタンを備えていた。正方形のカラー画面で答えを選び、遊んでいる途中でもヒントボタンで助けを求めることができた。"
+        },
+        "zh-CN": {
+          "headline": "用触控笔玩卡带游戏",
+          "article": "初代 Leapster 配有系绳触控笔、方向键和两个动作键。孩子可以在方形彩屏上点选答案或画出形状，也可以在活动中按提示键求助。"
+        }
+      }
+    },
+    {
+      "id": "zeebo",
+      "device": "Zeebo",
+      "year": "2009",
+      "maker": "Tectoy / Zeebo Inc.",
+      "country": "BR",
+      "image": "design-concepts/platform-stickers/zeebo.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.qsound.com/library/2009/spotlights/Zeebo_Apr2009.pdf",
+        "https://commons.wikimedia.org/wiki/File:Zeebo-Real_Console.jpg"
+      ],
+      "specs": {
+        "software": "BREW",
+        "connectivity": "3G"
+      },
+      "copy": {
+        "en": {
+          "headline": "A game shop inside the console",
+          "article": "In 2009 the Zeebo brought a different kind of game shop into Brazilian living rooms. Players chose a title on the television and downloaded it through the console’s built-in cellular connection. The same BREW technology used in mobile phones powered games designed for a television and a dedicated controller. A digital catalog made it possible to bring familiar mobile series to the bigger screen."
+        },
+        "ru": {
+          "headline": "Магазин игр внутри приставки",
+          "article": "В 2009 году в Бразилии появилась Zeebo. Игрок выбирал игру на телевизоре, а приставка скачивала её через встроенную сотовую связь. Внутри работала знакомая по мобильным телефонам технология BREW. Для телевизора разработчики переделывали интерфейсы и приспосабливали управление к геймпаду."
+        },
+        "es": {
+          "headline": "Una tienda dentro de la consola",
+          "article": "En 2009, Zeebo llegó a Brasil con una tienda en el televisor. Los jugadores elegían un título y lo descargaban a través de la conexión móvil de la consola. La tecnología BREW de los teléfonos pasó a dar vida a juegos para una pantalla grande y un mando propio."
+        },
+        "pt-BR": {
+          "headline": "Uma loja dentro do console",
+          "article": "Em 2009, o Zeebo chegou às salas brasileiras com uma loja na própria TV. O jogador escolhia um título e fazia o download pela rede celular do console. O sistema usava a tecnologia BREW dos celulares para rodar jogos adaptados à tela grande e ao controle."
+        },
+        "fr": {
+          "headline": "Une boutique dans le salon",
+          "article": "En 2009, la Zeebo arrive au Brésil avec une boutique accessible depuis le téléviseur. Les joueurs choisissent un jeu et le téléchargent grâce à la connexion mobile de la console. La technologie BREW, déjà utilisée dans les téléphones, fait tourner ces jeux adaptés au grand écran et à la manette."
+        },
+        "de": {
+          "headline": "Ein Spieleladen im Wohnzimmer",
+          "article": "2009 erschien die Zeebo in Brasilien. Spiele ließen sich direkt am Fernseher aussuchen und über die Mobilfunkverbindung der Konsole herunterladen. Die aus Handys bekannte BREW-Technik betrieb hier Spiele, deren Steuerung und Darstellung für einen eigenen Controller und den großen Bildschirm angepasst waren."
+        },
+        "ja": {
+          "headline": "テレビに開いたゲームショップ",
+          "article": "2009年にブラジルで発売されたZeeboでは、テレビで遊びたい作品を選び、本体の携帯電話回線でダウンロードできた。携帯電話で使われていたBREWを採用し、テレビの大きな画面と専用のコントローラーでゲームを楽しめるようにした。"
+        },
+        "zh-CN": {
+          "headline": "电视里的游戏商店",
+          "article": "2009年，Zeebo在巴西上市。玩家在电视上挑选游戏，通过主机内置的移动网络下载到本地。它使用了手机上常见的BREW技术，开发者则针对电视画面和专用手柄重新设计游戏体验。"
+        }
+      }
     }
   ]
 }

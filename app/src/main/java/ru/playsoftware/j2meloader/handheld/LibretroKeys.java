@@ -41,10 +41,16 @@ public abstract class LibretroKeys implements ControllerInput.Sink {
     public void repeat(int key) {}
 
     public static void defaultMappings(ru.playsoftware.j2meloader.config.ProfileModel profile) {
+        defaultMappings(profile, '7', '9');
+    }
+
+    public static void defaultMappings(ru.playsoftware.j2meloader.config.ProfileModel profile, int leftTrigger, int rightTrigger) {
         profile.ensureKeyMappingProfiles();
         for (ru.playsoftware.j2meloader.config.ProfileModel.KeyMappingProfile binding : profile.keyMappingProfiles) {
             if (binding.mappings != null) continue;
             binding.mappings = javax.microedition.lcdui.keyboard.KeyMapper.getDefaultKeyMap();
+            binding.mappings.put(android.view.KeyEvent.KEYCODE_BUTTON_L2, leftTrigger);
+            binding.mappings.put(android.view.KeyEvent.KEYCODE_BUTTON_R2, rightTrigger);
             binding.mappings.put(android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
             binding.mappings.put(android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
         }

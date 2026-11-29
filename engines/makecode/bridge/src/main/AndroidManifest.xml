@@ -1,0 +1,26 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="io.github.eriark.abyssme.makecode.ArcadeActivity"
+            android:exported="false" android:process=":makecode"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity-alias android:name="io.github.eriark.abyssme.makecode.OpenProject"
+            android:targetActivity="ru.playsoftware.j2meloader.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="file"/><data android:scheme="content"/>
+                <data android:mimeType="application/x-makecode-arcade"/>
+                <data android:mimeType="application/x-mkcd-arcade"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="content"/><data android:scheme="file"/>
+                <data android:host="*"/><data android:mimeType="*/*"/>
+                <data android:pathPattern=".*\\.mkcd"/><data android:pathPattern=".*\\.mkcd-arcade"/>
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

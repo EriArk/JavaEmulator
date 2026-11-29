@@ -1,0 +1,18 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.playdate.bridge'
+    compileSdk 34
+    ndkVersion '28.2.13676358'
+    defaultConfig {
+        minSdk 29
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    externalNativeBuild { cmake { path file('../native/CMakeLists.txt'); version '3.22.1' } }
+}
+def stickers = tasks.register('preparePlaydateSticker', Sync) {
+    from(rootProject.file('design-concepts/platform-stickers/playdate.webp'))
+    rename { 'sticker_playdate.webp' }
+    into layout.buildDirectory.dir('generated/sticker/drawable-nodpi')
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/sticker')
+tasks.named('preBuild').configure { dependsOn stickers }

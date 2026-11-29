@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archive_online">Online game information</string>
+    <string name="archive_disclosure">Look up games by title, platform, vendor, version and language. Saved cards are available offline.</string>
+    <string name="archive_loading">Looking up this game…</string>
+    <string name="archive_wait">Still looking for sources. You can go back at any time.</string>
+    <string name="archive_timeout">The archive took too long to respond.</string>
+    <string name="archive_unavailable">Could not reach the archive. Check your connection and try again.</string>
+    <string name="archive_busy">The archive is busy. Please try again shortly.</string>
+    <string name="archive_missing">No verified entry was found for this edition.</string>
+    <string name="archive_ambiguous">The sources do not identify this edition clearly enough.</string>
+    <string name="archive_saved">Showing the saved result.</string>
+    <string name="archive_local">Only installed game details are shown.</string>
+    <string name="archive_unconfigured">Online game information is unavailable in this build.</string>
+    <string-array name="archive_fields">
+        <item>Developer</item>
+        <item>Publisher</item>
+        <item>Release year</item>
+        <item>Genre</item>
+    </string-array>
+</resources>

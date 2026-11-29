@@ -1,0 +1,4 @@
+The platform sticker depicts Adafruit PyBadge. Built-in ImageGen used the front
+photograph in Microsoft's MakeCode Arcade hardware catalog as its reference.
+https://github.com/microsoft/pxt-arcade/blob/d33d588c5969b2d378dfbd071a603c3f067e2b13/docs/static/hardware/pybadge.jpg
+https://www.adafruit.com/product/4200

@@ -1,0 +1,173 @@
+diff --git a/core/src/fns.lua b/core/src/fns.lua
+index 6086079..2accbc4 100644
+--- a/core/src/fns.lua
++++ b/core/src/fns.lua
+@@ -682,7 +682,7 @@ function gLoadFont(stack, runtime) -- 0x29
+         local fonts = runtime:getResource("fonts")
+         if not fonts then
+             fonts = { loaded = {} }
+-            self:setResource("fonts", fonts)
++            runtime:setResource("fonts", fonts)
+         end
+ 
+         table.insert(fonts.loaded, font)
+@@ -1500,7 +1500,7 @@ function CmdStr(stack, runtime) -- 0xD6
+                 "LOC::"..filePath,
+                 exists and "O" or "C",
+                 "",
+-                aif.captions.en_GB or "",
++                aif and aif.captions and aif.captions.en_GB or "",
+             }
+         else
+             cmdStr = {
+diff --git a/core/src/font.lua b/core/src/font.lua
+index 50125cf..3af843e 100644
+--- a/core/src/font.lua
++++ b/core/src/font.lua
+@@ -27,7 +27,7 @@ SOFTWARE.
+ _ENV = module()
+ 
+ MagicFont = "FON\xE300"
+-MagicFast = "FNI\xC5\x10\x10"
++MagicFast = "FN1\xC5\x10\x10"
+ 
+ local function bit(data, idx)
+     local byteIdx = idx // 8
+@@ -65,8 +65,14 @@ function parseFont(data)
+     local stride
+     if fast then
+         for i = 0, 255 do
+-            widths[1 + i] = string.byte(data, pos + i)
++            local width = string.byte(data, pos + i)
++            assert(width and width <= 8, "Invalid FN1 glyph width")
++            widths[1 + i] = width
++            charStarts[i] = i * 8
++            maxWidth = math.max(maxWidth, width)
+         end
++        stride = 256 * 8
++        assert(height > 0 and height <= (#data - 318) // 256, "Incomplete FN1 bitmap")
+     else
+         for i = lo, hi do
+             local offset, nextOffset = string.unpack("<HH", data, pos)
+@@ -95,12 +101,8 @@ function parseFont(data)
+         -- io.stdout:write(str)
+     end
+ 
+-    if fast then
+-        local dataStart = 0x13F
+-        error"TODO"
+-    else
+-        local dataStart = offsetTableStart + 4 + (hi - lo) * 2
+-        assert(dataStart == pos + 2)
++    do
++        local dataStart = fast and (offsetTableStart + 256) or (pos + 2)
+ 
+         -- The characters are laid out as if it's a bit-indexed bitmap of width (in bits) equal to 'stride', and height
+         -- (in bits, rounded up to the nearest byte) equal to the font height, with all the chars laid out in one long
+diff --git a/core/src/opl.lua b/core/src/opl.lua
+index 8a068f7..1c6c9a1 100644
+--- a/core/src/opl.lua
++++ b/core/src/opl.lua
+@@ -1836,6 +1836,7 @@ local KFnTimerAbsolute = 2
+ local KConsoleRequestHandle = -2
+ local KIoConsoleRequestSense = 8
+ local KIoConsoleRequestInquire = 12
++local KIoConsoleReadKey = 14
+ local KFnSoundChannel1 = 1
+ local KFnSoundChannel2 = 2
+ local KFnSoundDtmf = 10
+@@ -1858,7 +1859,11 @@ local KDtmfTones = {
+ function IOA(h, fn, stat, a, b)
+     -- See CIOCollection::HandleConsoleRequest()
+     if h == KConsoleRequestHandle then
+-        if fn == KIoConsoleRequestSense then
++        if fn == KIoConsoleReadKey and runtime:isSibo() then
++            stat(KErrFilePending)
++            KEYA(stat, a)
++            return KErrNone
++        elseif fn == KIoConsoleRequestSense then
+             local screen = runtime:getGraphics().screen
+             -- rect_tl, rect_br, point_pos
+             a:write(string.pack("hhhhhh",
+@@ -1888,6 +1893,11 @@ function IOA(h, fn, stat, a, b)
+     end
+     
+     if f.timer then
++        if fn == 4 and runtime:isSibo() then -- P_FCANCEL
++            local err = IOCANCEL(h)
++            runtime:requestComplete(stat, err)
++            return err
++        end
+         assert(f.stat == nil or not f.stat:isPending(), "Cannot have 2 outstanding timer requests at once!")
+         a = a:asVariable(DataTypes.ELong)
+         if fn == KFnTimerRelative then
+diff --git a/core/src/sibosyscalls.lua b/core/src/sibosyscalls.lua
+index 198b724..06d8bb1 100644
+--- a/core/src/sibosyscalls.lua
++++ b/core/src/sibosyscalls.lua
+@@ -33,6 +33,7 @@ fns = {
+     [0x870A] = "FilStatusDevice",
+     [0x8800] = "ProcId",
+     [0x880C] = "ProcRename",
++    [0x8B07] = "GenGetOsData",
+     [0x8B05] = "GenGetCountryData",
+     [0x8B0D] = "GenGetRamSizeInParas",
+     [0x8B12] = "GenMarkActive",
+@@ -135,6 +136,22 @@ function ProcRename(runtime, params) -- 0x880C
+     runtime:iohandler().system("setAppTitle", str)
+ end
+ 
++-- The SIBO kernel clock area is byte-addressable through GenGetOsData.
++-- 1052: free-running ticks, 1056: ticks until the next second, 1058: abstime.
++function GenGetOsData(runtime, params)
++    local first, count = params.si & 0xffff, params.cx & 0xffff
++    if count == 0 then return end
++    if first < 1052 or first + count > 1062 then
++        unimplemented(string.format("GenGetOsData [%d,%d)", first, first + count))
++    end
++    local now = runtime:iohandler().getTime()
++    local seconds = math.floor(now)
++    local ticks = math.floor(now * 32)
++    local clock = string.pack("<I2I2I2I4", ticks & 0xffff, 0, 32 - ticks % 32, seconds & 0xffffffff)
++    local off = first - 1052
++    runtime:addrFromInt(params.di):write(clock:sub(off + 1, off + count))
++end
++
+ function GenGetCountryData(runtime, params) -- 0x8B05
+     local date = require("opx.date")
+     local systinfo = require("opx.systinfo")
+diff --git a/qt/audioplayer.cpp b/qt/audioplayer.cpp
+index 11ea1a8..0a1a9b1 100644
+--- a/qt/audioplayer.cpp
++++ b/qt/audioplayer.cpp
+@@ -17,6 +17,11 @@ AudioPlayer::AudioPlayer(QObject* parent)
+ 
+ void AudioPlayer::playSound(AsyncHandle* handle, const QByteArray& data)
+ {
++#ifdef Q_OS_ANDROID
++    extern void abyssPlaySound(AsyncHandle*, const QByteArray&);
++    abyssPlaySound(handle, data);
++    return;
++#endif
+     Q_ASSERT(mAudioAsync == nullptr);
+     mAudioAsync = handle;
+     connect(mAudioAsync, &QObject::destroyed, this, &AudioPlayer::audioHandleDeleted);
+diff --git a/qt/mainwindow.cpp b/qt/mainwindow.cpp
+index e719a68..44a1c55 100644
+--- a/qt/mainwindow.cpp
++++ b/qt/mainwindow.cpp
+@@ -501,6 +501,14 @@ void MainWindow::openFileEx(const QString& path, bool debugger)
+         } else {
+             qDebug("Don't know how to launch %s", qPrintable(path));
+         }
++    } else if (extension == "opo" && info.dir().dirName().compare("OPO", Qt::CaseInsensitive) == 0
++               && info.dir().absolutePath().section('/', -2, -2).compare("m", Qt::CaseInsensitive) == 0) {
++        // Keep the M: layout for a Series 3 program which opens files in sibling OPD.
++        QDir drive = info.dir();
++        drive.cdUp();
++        getRuntime().setDeviceType(psionSeries3);
++        getRuntime().setDrive(Drive::M, drive.absolutePath());
++        getRuntime().run("M:\\OPO\\" + info.fileName());
+     } else {
+         getRuntime().setDrive(Drive::D, getSharedDrive());
+         getRuntime().runOpo(path);

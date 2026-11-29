@@ -1,0 +1,91 @@
+--- a/gwlua/lua/system.lua
++++ b/gwlua/lua/system.lua
+@@ -497,7 +497,7 @@
+       M.snes = snes
+       M.hand = hand
+       M.render = createlabel
+-      return compatinit( background, keymap, keydown, keyup, timers, zoom, options, M )
++      return compatinit( background, keymap, keydown, keyup, timers, zoom, options, M, cache[ "unit1.lua" ] )
+     else
+       options = background
+       
+--- a/gwlua/lua/compatinit.lua
++++ b/gwlua/lua/compatinit.lua
+@@ -216,7 +216,7 @@
+   return menu
+ end
+ 
+-return function( background, keymap, keydown, keyup, timers, zoom, options, M )
++return function( background, keymap, keydown, keyup, timers, zoom, options, M, unit )
+   system.setbackground( background.picture )
+   local bgwidth, bgheight = background.width, background.height
+   background.picture = nil
+@@ -224,19 +224,23 @@
+   local state, newstate = {}, {}
+   local zoomed = false
+ 
+-  if options then
+-    local del = {}
+-
+-    for _, option in ipairs( options ) do
+-      for button, keys in pairs( keymap ) do
+-        if keys[ 1 ] == option[ 3 ] then
+-          del[ button ] = true
+-        end
+-      end
+-    end
+-
+-    for button in pairs( del ) do
+-      keymap[ button ] = nil
++  -- Older simulators supply the cabinet switch rectangles in their menu.
++  -- Some also expose the movement buttons as named sprites on the game form.
++  local switches = {}
++  for _, option in ipairs( options or {} ) do
++    switches[ #switches + 1 ] = { sprite = option[1], keys = { option[3] } }
++  end
++  local form = unit and unit.form1
++  if form then
++    for _, keys in pairs( keymap ) do
++      local label = keys[#keys]
++      if type(label) == 'string' then
++        local name = 'btn_' .. label:lower():gsub('[^%w]+', '_')
++        local sprite = form[name .. '_down'] or form[name .. '_top']
++        if sprite then
++          switches[#switches + 1] = { sprite = sprite, keys = keys }
++        end
++      end
+     end
+   end
+ 
+@@ -265,6 +269,7 @@
+     menu = createmenu( keydown, keyup, zoom, bgwidth, options, help, M )
+   end
+   
++  local held
+   return function()
+     local gameactive = true
+     
+@@ -277,6 +282,23 @@
+     end
+ 
+     system.inputstate( newstate )
++    local target
++    if newstate.pointer_pressed and gameactive then
++      local x, y = newstate.pointer_x, newstate.pointer_y
++      for _, control in ipairs(switches) do
++        local s = control.sprite
++        if x >= s.left and y >= s.top and x < s.left+s.width and y < s.top+s.height then
++          target = control.keys
++          break
++        end
++      end
++    end
++    if target ~= held then
++      if held then for _, key in ipairs(held) do keyup(key) end end
++      held = target
++      if held then for _, key in ipairs(held) do keydown(key) end end
++    end
++    newstate.pointer_x, newstate.pointer_y, newstate.pointer_pressed = nil, nil, nil
+     
+     for button, pressed in pairs( newstate ) do
+       if state[ button ] ~= pressed then

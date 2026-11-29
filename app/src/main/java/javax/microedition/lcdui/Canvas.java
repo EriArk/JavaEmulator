@@ -71,7 +71,6 @@ import javax.microedition.lcdui.graphics.ShaderProgram;
 import javax.microedition.lcdui.graphics.ScreenRotation;
 import javax.microedition.lcdui.keyboard.KeyMapper;
 import javax.microedition.lcdui.keyboard.VirtualKeyboard;
-import javax.microedition.lcdui.overlay.FpsCounter;
 import javax.microedition.lcdui.overlay.Layer;
 import javax.microedition.lcdui.overlay.Overlay;
 import javax.microedition.lcdui.overlay.OverlayView;
@@ -130,7 +129,7 @@ public abstract class Canvas extends Displayable {
 	private static ShaderInfo shaderFilter;
 	private static boolean parallelRedraw;
 	private static boolean forceFullscreen;
-	private static boolean showFps;
+	private static volatile boolean showFps;
 	private static int backgroundColor;
 	private static int scaleRatio;
 	private static volatile int fpsLimit;
@@ -196,7 +195,9 @@ public abstract class Canvas extends Displayable {
 	private final FramePacer framePacer = new FramePacer(() -> fpsLimit);
 	private FramePresenter framePresenter;
 	private Overlay overlay;
-	private FpsCounter fpsCounter;
+	private final java.util.concurrent.atomic.AtomicLong presentedFrames = new java.util.concurrent.atomic.AtomicLong();
+
+	public long presentedFrames() { return presentedFrames.get(); }
 	private boolean skipLeftSoft;
 	private boolean skipRightSoft;
 	private final int[][] lastPointerPos = new int[32][2];
@@ -303,7 +304,35 @@ public abstract class Canvas extends Displayable {
 		}
 	}
 
-	public void postKeyPressed(int keyCode) {
+    private volatile int ezplusKeyState;
+
+    public final int getEzplusKeyState() {
+        return ezplusKeyState;
+    }
+
+    protected final synchronized void updateEzplusKey(int key, boolean down) {
+        int bit;
+        switch (key) {
+            case KEY_STAR: bit = 10; break;
+            case KEY_POUND: bit = 11; break;
+            case KEY_UP: bit = 12; break;
+            case KEY_LEFT: bit = 13; break;
+            case KEY_RIGHT: bit = 14; break;
+            case KEY_DOWN: bit = 15; break;
+            case KEY_FIRE: bit = 16; break;
+            case KEY_SOFT_LEFT: bit = 17; break;
+            case KEY_SOFT_RIGHT: bit = 18; break;
+            case KEY_CLEAR: bit = 24; break;
+            default:
+                if (key < KEY_NUM0 || key > KEY_NUM9) return;
+                bit = key - KEY_NUM0;
+        }
+        if (down) ezplusKeyState |= 1 << bit;
+        else ezplusKeyState &= ~(1 << bit);
+    }
+
+    public void postKeyPressed(int keyCode) {
+        updateEzplusKey(keyCode, true);
 		if (gestureKey(keyCode, CanvasEvent.KEY_PRESSED)) return;
 		if (keyCode == KEY_SOFT_LEFT && softBar.fireLeftSoft()) {
 			skipLeftSoft = true;
@@ -318,6 +347,7 @@ public abstract class Canvas extends Displayable {
 	}
 
 	public void postKeyReleased(int keyCode) {
+        updateEzplusKey(keyCode, false);
 		if (gestureKey(keyCode, CanvasEvent.KEY_RELEASED)) return;
 		if (keyCode == KEY_SOFT_LEFT && skipLeftSoft) {
 			skipLeftSoft = false;
@@ -369,6 +399,7 @@ public abstract class Canvas extends Displayable {
 		if (displayVisible || !visible) return;
 		framePacer.reset();
 		visible = false;
+        ezplusKeyState = 0;
 		if (gestureInput != null) gestureInput.cancel();
 		hideNotify();
 	}
@@ -394,10 +425,32 @@ public abstract class Canvas extends Displayable {
 			offscreenCopy.getBitmap().prepareToDraw();
 			g.drawImage(offscreenCopy, virtualScreen, drawRotation);
 		}
-		if (fpsCounter != null) {
-			fpsCounter.increment();
-		}
+		if (showFps) presentedFrames.incrementAndGet();
 	}
+
+    private int controllerFingers;
+    public Bitmap controllerZoneFrame() {
+        synchronized (bufferLock) {
+            if (offscreenCopy == null || width <= 0 || height <= 0) return null;
+            Bitmap frame = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            new android.graphics.Canvas(frame).drawBitmap(offscreenCopy.getBitmap(), 0, 0, null);
+            return frame;
+        }
+    }
+    public int controllerContacts() {
+        if (!hasPointerEvents()) return 0;
+        for (boolean down : gamePointers) if (down) return 0;
+        return Display.isMultiTouchSupported() ? 8 : 1;
+    }
+    public void controllerPointer(int slot, int action, int x, int y) {
+        int phase;
+        switch (action) {
+            case android.view.MotionEvent.ACTION_DOWN: controllerFingers |= 1 << slot; phase = CanvasEvent.POINTER_PRESSED; break;
+            case android.view.MotionEvent.ACTION_UP: controllerFingers &= ~(1 << slot); phase = CanvasEvent.POINTER_RELEASED; break;
+            default: phase = CanvasEvent.POINTER_DRAGGED;
+        }
+        Display.postEvent(CanvasEvent.getInstance(this, phase, slot, x, y, android.os.SystemClock.uptimeMillis()));
+    }
 
 	public Single<Bitmap> getScreenShot() {
 		if (renderer != null && !screenshotRawMode) {
@@ -844,6 +897,27 @@ public abstract class Canvas extends Displayable {
 
 	protected abstract void paint(Graphics g);
 
+	private Graphics guestPaintTarget;
+    protected void paintGuestFrame(Graphics g) {
+        guestPaintTarget = g;
+        try { paint(g); } finally { guestPaintTarget = null; }
+    }
+
+    public void drawGuestMediaImage(Image image, int x, int y, int w, int h) {
+        android.graphics.RectF destination = new android.graphics.RectF(x, y, x + w, y + h);
+        Graphics target = guestPaintTarget;
+        if (target != null) target.getCanvas().drawBitmap(image.getBitmap(), null, destination, null);
+        else {
+            synchronized (bufferLock) {
+                if (offscreenCopy == null) return;
+                offscreenCopy.getSingleGraphics().getCanvas().drawBitmap(image.getBitmap(), null, destination, null);
+                frameSerial++;
+                frameReadyNanos = System.nanoTime();
+            }
+            requestFlushToScreen();
+        }
+    }
+
 	protected final void resizeGameBuffer(Image image) {
 		image.setSize(width, maxHeight);
 	}
@@ -926,9 +1000,7 @@ public abstract class Canvas extends Displayable {
 				}
 				surface.unlockCanvasAndPost(canvas);
 			}
-			if (fpsCounter != null) {
-				fpsCounter.increment();
-			}
+			if (showFps) presentedFrames.incrementAndGet();
 		} catch (Exception e) {
 			Log.w(TAG, "repaintScreen: " + e);
 		}
@@ -1207,7 +1279,7 @@ public abstract class Canvas extends Displayable {
 		private void countGuestFrame(long serial) {
 			if (countedSerial != serial) {
 				countedSerial = serial;
-				if (fpsCounter != null) fpsCounter.increment();
+				if (showFps) presentedFrames.incrementAndGet();
 			}
 		}
 
@@ -1336,7 +1408,7 @@ public abstract class Canvas extends Displayable {
 			Graphics g = offscreen.getSingleGraphics();
 			g.reset(l, t, r, b);
 			try {
-				paint(g);
+				paintGuestFrame(g);
 			} catch (Throwable e) {
 				Log.e(TAG, "Error in paint()", e);
 			}
@@ -1575,7 +1647,7 @@ public abstract class Canvas extends Displayable {
 					if (overlay != null) {
 						consumed = overlay.pointerPressed(id, x, y);
 					}
-					if (touchInput && !consumed && virtualScreen.contains(x, y)) {
+					if (touchInput && controllerFingers == 0 && !consumed && virtualScreen.contains(x, y)) {
 						gamePointers[id] = true;
 						int cX = Math.round(convertPointerX(x, y));
 						int cY = Math.round(convertPointerY(x, y));
@@ -1718,10 +1790,6 @@ public abstract class Canvas extends Displayable {
 			surface = holder.getSurface();
 			// Guest painting targets the offscreen buffer; Android surface creation is presentation only.
 			requestFlushToScreen();
-			if (showFps) {
-				fpsCounter = new FpsCounter(overlayView);
-				overlayView.addLayer(fpsCounter);
-			}
 			overlayView.addLayer(softBar, 0);
 			overlayView.addLayer(lcdLayer, 0);
 			overlayView.setVisibility(true);
@@ -1743,11 +1811,6 @@ public abstract class Canvas extends Displayable {
 			}
 			synchronized (surfaceLock) {
 				surface = null;
-			}
-			if (fpsCounter != null) {
-				fpsCounter.stop();
-				overlayView.removeLayer(fpsCounter);
-				fpsCounter = null;
 			}
 			overlayView.removeLayer(softBar);
 			overlayView.removeLayer(lcdLayer);

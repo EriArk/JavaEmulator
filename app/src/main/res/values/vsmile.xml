@@ -1,0 +1,4 @@
+<resources>
+    <string name="library_vsmile_import_hint">Add a V.Smile cartridge as a BIN, U1, U3 or ZIP file.</string>
+    <string name="platform_files_vsmile">Choose vsmile_v103.bin, vsmile_v102.bin, vsmile_v100.bin or a BIOS ZIP. One revision is enough.</string>
+</resources>

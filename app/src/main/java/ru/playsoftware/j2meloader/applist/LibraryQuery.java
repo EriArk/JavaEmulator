@@ -10,7 +10,7 @@ import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 
 /** Shared collection rules. Platform inspection runs on the adapter's filter worker. */
 public final class LibraryQuery {
-    public static final String[] PLATFORMS = {"All platforms", "Java ME", "Mophun", "Symbian", "N-Gage", "WIPI / SKVM", "Dingoo A320", "Gemei A330", "Aquaplus P/ECE", "GamePark GP32", "Watara Supervision", "Mega Duck", "Cybiko", "Flash Lite", "Gamate", "GameKing", "Palm OS", "MediaTek MRE", "Palm webOS", "Firefox OS", "KaiOS", "Atari Portfolio", "Pocket PC", "Gizmondo", "iPhone OS", "Arduboy / FX", "Gamebuino Classic", "Pokitto", "Hartung Game Master", "Epoch Game Pocket Computer", "Thumby", "Thumby Color", "ESPboy"};
+    public static final String[] PLATFORMS = {"All platforms", "Java ME", "Mophun", "Symbian", "N-Gage", "WIPI / SKVM", "Dingoo A320", "Gemei A330", "Aquaplus P/ECE", "GamePark GP32", "Watara Supervision", "Mega Duck", "Cybiko", "Flash Lite", "Gamate", "GameKing", "Palm OS", "MediaTek MRE", "Palm webOS", "Firefox OS", "KaiOS", "Atari Portfolio", "Pocket PC", "Gizmondo", "iPhone OS", "Arduboy / FX", "Gamebuino Classic", "Pokitto", "Hartung Game Master", "Epoch Game Pocket Computer", "Thumby", "Thumby Color", "ESPboy", "J-SKY", "DoJa / i-mode", "Tizen Mobile", "MakeCode Arcade", "Microvision", "Brick Game", "Tamagotchi", "Game & Watch", "Tiger LCD", "Tiger R-Zone", "Tiger Game.com", "Playdate", "PewPew / Lite", "PicoPad / picogame", "Psion", "Apple Newton", "Tapwave Zodiac", "Star i-appli", "KDDI EZplus", "V.Smile Pocket", "Leapster", "Qualcomm BREW", "Zeebo", "GP2X", "GP2X Wiz", "Caanoo", "GVM / GNEX"};
     private LibraryQuery() { }
     public static int platform(AppItem item) {
         if (item instanceof ExternalLibrary.Item) {
@@ -18,7 +18,14 @@ public final class LibraryQuery {
         }
         int indexed=ru.playsoftware.j2meloader.catalog.HandheldFormat.indexedPlatform(item.getPath());
         if(indexed!=0)return indexed;
-        return AdditionalGames.isManaged(new File(item.getPathExt())) ? 2 : 1;
+        File dir = new File(item.getPathExt());
+        if (ru.playsoftware.j2meloader.BuildConfig.EZPLUS_PROBE && ru.playsoftware.j2meloader.catalog.EzplusPackages.installed(dir, item))
+            return ru.playsoftware.j2meloader.catalog.EzplusPackages.SHELF;
+        if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE && new java.io.File(dir, ".star").isFile())
+            return ru.playsoftware.j2meloader.catalog.DojaPackages.STAR_SHELF;
+        if (ru.playsoftware.j2meloader.catalog.DojaPackages.installed(dir)) return ru.playsoftware.j2meloader.catalog.DojaPackages.SHELF;
+        if (ru.playsoftware.j2meloader.catalog.JskyPackages.installed(dir)) return ru.playsoftware.j2meloader.catalog.JskyPackages.SHELF;
+        return AdditionalGames.isManaged(dir) ? 2 : 1;
     }
     static boolean countsAsGame(int platform, AppItem item) {
         if (!(item instanceof ExternalLibrary.Item)) return true;
@@ -27,11 +34,21 @@ public final class LibraryQuery {
         switch (platform) {
             case 8: return !"PFI".equals(format);
             case 9: return !"bin".equals(format);
+            case 53:
+            case 52:
             case 14: return !"BIOS".equals(format);
             case 16: return !"ROM".equals(format) && !"NAND".equals(format) && !"Database".equals(format);
             case 28: return !"System BIOS".equals(format);
             default: return true;
         }
+    }
+
+    static int gameCount(List<AppItem> items) {
+        int count = 0;
+        for (AppItem item : items) {
+            if (!(item instanceof ExternalLibrary.Item) || countsAsGame(((ExternalLibrary.Item) item).platformId(), item)) count++;
+        }
+        return count;
     }
 
     public static List<AppItem> select(List<AppItem> items, int category, int platform, String query) {

@@ -1,0 +1,7 @@
+<resources>
+    <string name="library_gp2x_import_hint">Add a GP2X ZIP with its launcher and game files, or a standalone GPE executable.</string>
+    <string name="library_wiz_import_hint">Add a Wiz game ZIP with its launcher and companion files, or a standalone GPE executable. No BIOS is required.</string>
+    <string name="library_caanoo_import_hint">Add a Caanoo game ZIP with its launcher and companion files, or a standalone GPE executable. No BIOS is required.</string>
+    <string name="library_gnex_import_hint">Add compiled SGS games or a ZIP collection.</string>
+    <string name="platform_files_gnex">Kingston K-PEX 100 v2.12 ROM. Swerve 2.1 module for games using 3D.</string>
+</resources>

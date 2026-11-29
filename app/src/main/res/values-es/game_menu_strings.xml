@@ -112,8 +112,9 @@
     <string-array name="game_orientations"><item>Automática</item><item>Vertical</item><item>Horizontal</item></string-array>
     <string-array name="game_control_modes"><item>Automático</item><item>Táctil</item><item>Mando</item></string-array>
     <string-array name="game_touch_visibility_modes"><item>Automático</item><item>Siempre</item><item>Desactivados</item></string-array>
-    <string-array name="game_touch_layouts"><item>Teléfono</item><item>Mando</item><item>Antigua</item></string-array>
-    <string-array name="game_native_touch_layouts"><item>Teléfono</item><item>Mando</item></string-array>
+    <string name="split_dpad_left">Cruceta a la izquierda</string>
+    <string-array name="game_touch_layouts"><item>Teléfono</item><item>Mando</item><item>Antigua</item><item>Teclado dividido</item></string-array>
+    <string-array name="game_native_touch_layouts"><item>Teléfono</item><item>Mando</item><item>Teclado dividido</item></string-array>
     <string-array name="game_keypad_placements"><item>Separado</item><item>Superpuesto</item></string-array>
     <string-array name="game_button_themes"><item>Como la aplicación</item><item>Oscuro</item><item>Claro</item></string-array>
     <string-array name="game_button_sizes"><item>Normal</item><item>Grande</item><item>Muy grande</item></string-array>

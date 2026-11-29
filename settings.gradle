@@ -81,6 +81,10 @@ if (providers.gradleProperty('gamekingProbe').orNull == 'true') {
     include ':gameking-probe'
     project(':gameking-probe').projectDir = file('engines/gameking/bridge')
 }
+if (providers.gradleProperty('gamewatchProbe').orNull == 'true') {
+    include ':gamewatch-probe'
+    project(':gamewatch-probe').projectDir = file('engines/gamewatch/bridge')
+}
 
 if (providers.gradleProperty('mreProbe').orNull == 'true') {
     include ':mre-probe'
@@ -106,6 +110,24 @@ if (providers.gradleProperty('pokittoProbe').orNull == 'true') {
     include ':pokitto-probe'
     project(':pokitto-probe').projectDir = file('engines/pokitto/bridge')
 }
+if (providers.gradleProperty('makecodeProbe').orNull == 'true') {
+    include ':makecode-probe'
+    project(':makecode-probe').projectDir = file('engines/makecode/bridge')
+}
+
+if (providers.gradleProperty('picopadProbe').orNull == 'true') {
+    include ':picopad-probe'
+    project(':picopad-probe').projectDir = file('engines/picopad/bridge')
+}
+if (providers.gradleProperty('playdateProbe').orNull == 'true') {
+    include ':playdate-probe'
+    project(':playdate-probe').projectDir = file('engines/playdate/bridge')
+}
+if (providers.gradleProperty('tizenProbe').orNull == 'true') {
+    include ':tizen-probe'
+    project(':tizen-probe').projectDir = file('engines/tizen/bridge')
+}
+
 if (providers.gradleProperty('espboyProbe').orNull == 'true') {
     include ':espboy-probe'
     project(':espboy-probe').projectDir = file('engines/espboy/bridge')
@@ -145,4 +167,34 @@ if (providers.gradleProperty('cybikoProbe').orNull == 'true') {
 if (providers.gradleProperty('flashProbe').orNull == 'true') {
     include ':flash-probe'
     project(':flash-probe').projectDir = file('engines/flash/bridge')
+}
+
+if (providers.gradleProperty('jskyProbe').orNull == 'true') {
+    include ':jsky-probe'
+    project(':jsky-probe').projectDir = file('engines/jsky/bridge')
+}
+
+if (providers.gradleProperty('zodiacProbe').orNull == 'true') {
+    include ':zodiac-probe'
+    project(':zodiac-probe').projectDir = file('engines/zodiac/bridge')
+}
+if (providers.gradleProperty('newtonProbe').orNull == 'true') {
+    include ':newton-probe'
+    project(':newton-probe').projectDir = file('engines/newton/bridge')
+}
+if (providers.gradleProperty('gnexProbe').orNull == 'true') {
+    include ':gnex-probe'
+    project(':gnex-probe').projectDir = file('engines/gnex/bridge')
+}
+if (providers.gradleProperty('gp2xProbe').orNull == 'true') {
+    include ':gp2x-probe'
+    project(':gp2x-probe').projectDir = file('engines/gp2x/bridge')
+}
+if (providers.gradleProperty('brewProbe').orNull == 'true') {
+    include ':brew-probe'
+    project(':brew-probe').projectDir = file('engines/brew/bridge')
+}
+if (providers.gradleProperty('psionProbe').orNull == 'true') {
+    include ':psion-probe'
+    project(':psion-probe').projectDir = file('engines/psion/bridge')
 }

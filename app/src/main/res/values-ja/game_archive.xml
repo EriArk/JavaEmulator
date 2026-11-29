@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archive_online">オンラインのゲーム情報</string>
+    <string name="archive_disclosure">検索ではタイトル、機種、提供元、バージョン、言語を送信します。保存したカードはオフラインで読めます。</string>
+    <string name="archive_loading">ゲーム情報を検索しています…</string>
+    <string name="archive_wait">資料を検索中です。いつでも戻れます。</string>
+    <string name="archive_timeout">応答がタイムアウトしました。</string>
+    <string name="archive_unavailable">接続できませんでした。通信環境を確認して再試行してください。</string>
+    <string name="archive_busy">混み合っています。しばらくしてから再試行してください。</string>
+    <string name="archive_missing">この版について確認済みの情報はありません。</string>
+    <string name="archive_ambiguous">資料からこの版を特定できません。</string>
+    <string name="archive_saved">保存済みの結果です。</string>
+    <string name="archive_local">インストール済みのゲーム情報です。</string>
+    <string name="archive_unconfigured">このビルドではオンライン情報を利用できません。</string>
+    <string-array name="archive_fields">
+        <item>開発元</item>
+        <item>発売元</item>
+        <item>発売年</item>
+        <item>ジャンル</item>
+    </string-array>
+</resources>

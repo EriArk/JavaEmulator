@@ -1,15 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-only
 (() => {
     const screen = document.querySelector('canvas').getContext('2d');
-    const frame = screen.createImageData(128,128);
+    const {width, height} = screen.canvas;
+    const frame = screen.createImageData(width,height);
     screen.fillStyle = 'white';
     screen.font = '10px sans-serif';
     screen.textAlign = 'center';
-    screen.fillText('Starting game…',64,66);
+    screen.fillText('Starting game…',width/2,height/2);
     const worker = new Worker('/worker.js', {type:'module'});
-    const audio = new AudioContext();
+    const board = window.pewBoard;
+    const pico = window.picoBoard;
+    const audio = board || pico ? null : new AudioContext();
+    if (board) {
+        window.pewStandalone = standalone => worker.postMessage({standalone});
+        window.pewStandalone(board === "standalone");
+    }
     let active = true, next = 0, first = true;
-    const fail = message => { worker.terminate(); audio.close(); prompt('abyss-webos-error',String(message)); };
+    const fail = message => { worker.terminate(); audio?.close(); prompt('abyss-webos-error',String(message)); };
     worker.onerror = e => fail(e.message);
     worker.onmessage = ({data}) => {
         if (data.frame) {
@@ -22,7 +29,13 @@
                 frame.data[p+3]=255;
             }
             screen.putImageData(frame,0,0);
+            if (pico) prompt("pico-presented","");
+            else if (board) prompt("pew-presented","");
             if (first) { first=false; prompt('color-frame',''); }
+        } else if (pico && active && data.sfx) {
+            prompt('picopad-sfx',data.sfx);
+        } else if (pico && active && data.beep) {
+            prompt('picopad-tone',JSON.stringify(data.beep));
         } else if (data.pcm && active) {
             const samples = data.pcm;
             const buffer = audio.createBuffer(1,samples.length,22050);
@@ -46,9 +59,9 @@
         else if (data.exit) prompt('color-exit','');
     };
     window.colorKey = (mask,down) => worker.postMessage({mask,down});
-    document.addEventListener('mojo-deactivate', () => { active=false; worker.postMessage({active}); audio.suspend(); next=0; });
-    document.addEventListener('mojo-activate', () => { active=true; worker.postMessage({active}); audio.resume(); });
+    document.addEventListener('mojo-deactivate', () => { active=false; worker.postMessage({active}); audio?.suspend(); next=0; });
+    document.addEventListener('mojo-activate', () => { active=true; worker.postMessage({active}); audio?.resume(); });
     const previousSpeed = window.abyssWebSpeed;
     window.abyssWebSpeed = percent => { previousSpeed(percent); worker.postMessage({speed:percent/100}); };
-    audio.resume();
+    audio?.resume();
 })();

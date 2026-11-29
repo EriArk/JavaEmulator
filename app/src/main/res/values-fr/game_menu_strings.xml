@@ -134,14 +134,17 @@
         <item>Toujours</item>
         <item>Désactivés</item>
     </string-array>
+    <string name="split_dpad_left">Croix directionnelle à gauche</string>
     <string-array name="game_touch_layouts">
         <item>Téléphone</item>
         <item>Manette</item>
         <item>Ancien</item>
+        <item>Clavier divisé</item>
     </string-array>
     <string-array name="game_native_touch_layouts">
         <item>Téléphone</item>
         <item>Manette</item>
+        <item>Clavier divisé</item>
     </string-array>
     <string-array name="game_keypad_placements">
         <item>Séparé</item>

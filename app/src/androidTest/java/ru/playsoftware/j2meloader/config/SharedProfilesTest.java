@@ -17,6 +17,20 @@ public class SharedProfilesTest {
     private void remove(File f)throws Exception{File[] a=f.listFiles();if(a!=null)for(File c:a)remove(c);assertTrue(f.delete());}
     private ProfileModel game(String name)throws Exception{File d=new File(root,"configs/"+name);assertTrue(d.mkdirs());ProfileModel p=new ProfileModel(d);assertEquals(root,SharedProfiles.root(p)); if(SharedProfiles.read(root).defaults.has("touchTheme"))assertEquals("Constructor must resolve global default; overrides="+p.sharedOverrides,SharedProfiles.read(root).defaults.get("touchTheme").getAsInt(),p.touchTheme);assertTrue(ProfilesManager.saveConfig(p));return p;}
     private SharedProfiles.Catalog catalog(int filter)throws Exception{SharedProfiles.Catalog c=new SharedProfiles.Catalog();c.defaults.addProperty("touchTheme",filter);SharedProfiles.write(root,c);return c;}
+    @Test public void splitKeypadHandednessSurvivesLinkedProfileReload() throws Exception {
+        SharedProfiles.Catalog catalog = new SharedProfiles.Catalog();
+        ProfileModel layout = new ProfileModel();
+        layout.touchLayout = ru.playsoftware.j2meloader.input.TouchDeck.SPLIT;
+        layout.splitDpadLeft = true;
+        SharedProfiles.Entry entry = SharedProfiles.create(catalog, "Left pad", SharedProfiles.CONTROLS.values(layout));
+        SharedProfiles.write(root, catalog);
+        ProfileModel game = game("phone");
+        SharedProfiles.assign(game, entry.id, SharedProfiles.read(root));
+        assertTrue(ProfilesManager.saveConfig(game));
+        ProfileModel restored = ProfilesManager.loadConfig(game.dir);
+        assertEquals(layout.touchLayout, restored.touchLayout);
+        assertTrue(restored.splitDpadLeft);
+    }
     @Test public void legacySettingsNeverBecomeImplicitGlobalDefaults()throws Exception{
         catalog(2);ProfileModel p=game("legacy");JsonObject raw=new Gson().toJsonTree(p).getAsJsonObject();
         for(String key:new String[]{"sharedSettings","sharedOverrides","sharedProfileId","sharedPortable"})raw.remove(key);

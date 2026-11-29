@@ -23,7 +23,7 @@ public final class SourceHints {
         if (value.isEmpty() || value.length() > 512) return null;
         for (int i = 0; i < value.length(); i++) if (Character.isISOControl(value.charAt(i))) return null;
         String lower = value.toLowerCase(Locale.ROOT);
-        return lower.endsWith(".jar") || lower.endsWith(".jad") || lower.endsWith(".kjx") ? value : null;
+        return lower.endsWith(".jar") || lower.endsWith(".jam") || lower.endsWith(".jad") || lower.endsWith(".kjx") ? value : null;
     }
 
     public static String fromUri(Context context, Uri uri) {

@@ -26,7 +26,7 @@ public final class ConsoleSurface extends Drawable {
     }
     private final Kind kind;
     private final float dp;
-    private final boolean dark, contrast;
+    private final boolean dark, contrast, blackBackdrop;
     private final int surface, accent, tint;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF face = new RectF();
@@ -39,6 +39,8 @@ public final class ConsoleSurface extends Drawable {
         this.kind = kind;
         dp = context.getResources().getDisplayMetrics().density;
         int background = AppPalette.color(context, R.color.background);
+        blackBackdrop = background == Color.BLACK
+                && (kind == Kind.CHASSIS || kind == Kind.SCREEN || kind == Kind.PANEL);
         dark = ColorUtils.calculateLuminance(background) < .25;
         contrast = "contrast".equals(AppPalette.selected(context));
         boolean classic = "classic".equals(AppPalette.selected(context));
@@ -91,6 +93,11 @@ public final class ConsoleSurface extends Drawable {
     }
     @Override public void draw(Canvas canvas) {
         if (face.isEmpty()) return;
+        if (blackBackdrop) {
+            solid(Color.BLACK, Paint.Style.FILL, 0);
+            canvas.drawRect(getBounds(), paint);
+            return;
+        }
         float radius = (kind == Kind.CHASSIS || kind == Kind.SCREEN || kind == Kind.PANEL ? 12 : 8) * dp;
         if (key() && !contrast) {
             solid(dark ? 0xff090b0d : 0xffbecbd0, Paint.Style.FILL, 0);

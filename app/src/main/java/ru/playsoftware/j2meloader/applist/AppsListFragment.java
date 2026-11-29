@@ -132,7 +132,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	private boolean changingPlatform;
 	private boolean bothNgageGenerations;
 	private boolean databaseLoaded;
-	private boolean externalLoaded = !BuildConfig.SYMBIAN_EXPERIMENT && !BuildConfig.WIPI_PROBE && !BuildConfig.DINGOO_PROBE && !BuildConfig.PIECE_PROBE && !BuildConfig.GP32_PROBE && !BuildConfig.SUPERVISION_PROBE && !BuildConfig.MEGADUCK_PROBE && !BuildConfig.CYBIKO_PROBE && !BuildConfig.FLASH_PROBE && !BuildConfig.GAMATE_PROBE && !BuildConfig.GAMEKING_PROBE && !BuildConfig.PALM_PROBE && !BuildConfig.MRE_PROBE && !BuildConfig.WEBOS_PROBE && !BuildConfig.B2G_PROBE && !BuildConfig.PORTFOLIO_PROBE && !BuildConfig.ESPBOY_PROBE && !BuildConfig.THUMBY_PROBE && !BuildConfig.POCKETPC_PROBE;
+	private boolean externalLoaded = !BuildConfig.SYMBIAN_EXPERIMENT && !BuildConfig.WIPI_PROBE && !BuildConfig.DINGOO_PROBE && !BuildConfig.PIECE_PROBE && !BuildConfig.GP32_PROBE && !BuildConfig.SUPERVISION_PROBE && !BuildConfig.MEGADUCK_PROBE && !BuildConfig.CYBIKO_PROBE && !BuildConfig.FLASH_PROBE && !BuildConfig.GAMATE_PROBE && !BuildConfig.GAMEKING_PROBE && !BuildConfig.PALM_PROBE && !BuildConfig.MRE_PROBE && !BuildConfig.WEBOS_PROBE && !BuildConfig.B2G_PROBE && !BuildConfig.PORTFOLIO_PROBE && !BuildConfig.ESPBOY_PROBE && !BuildConfig.TIZEN_PROBE && !BuildConfig.MAKECODE_PROBE && !BuildConfig.THUMBY_PROBE && !BuildConfig.POCKETPC_PROBE;
 	private boolean restoreLocation = true;
 	private String restoredSelection;
 	private boolean searchExpanded;
@@ -150,6 +150,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	private final ActivityResultLauncher<String> openFileLauncher = registerForActivityResult(
 			FileUtils.getFilePicker(),
 			this::onPickFileResult);
+    private final ActivityResultLauncher<Uri> playdateFolderPicker = registerForActivityResult(
+            new ActivityResultContracts.OpenDocumentTree(), folder -> {
+                if (folder == null) return;
+                pickerPlatform = 44;
+                pickingSystemFiles = false;
+                onHandheldFiles(java.util.Collections.singletonList(folder));
+            });
     private int pickerPlatform;
     private boolean pickingSystemFiles;
     private String pickerModel;
@@ -434,7 +441,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             }
             return;
         }
-        if (platform >= 5) {
+        if (platform == 44) {
+            GameMenuDialog dialog = libraryDialog("Add Playdate games");
+            dialog.action("Choose game ZIPs", R.drawable.ic_add_white, () -> { dialog.dismiss(); pickHandheldFiles(44,false,null); });
+            dialog.action("Choose a .pdx folder", R.drawable.ic_setting_folder, () -> { dialog.dismiss(); playdateFolderPicker.launch(null); });
+            return;
+        }
+        if (platform >= 5 && platform != ru.playsoftware.j2meloader.catalog.JskyPackages.SHELF && platform != ru.playsoftware.j2meloader.catalog.DojaPackages.SHELF && platform != ru.playsoftware.j2meloader.catalog.DojaPackages.STAR_SHELF && platform != ru.playsoftware.j2meloader.catalog.EzplusPackages.SHELF) {
             pickHandheldFiles(platform, false, null);
             return;
         }
@@ -480,7 +493,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	}
 
 	private GameMenuDialog libraryDialog(String title) {
-		int count = platformHome ? databaseItems.size() + externalItems.size() : adapter.getItemCount();
+		int count = platformHome ? LibraryQuery.gameCount(databaseItems) + LibraryQuery.gameCount(externalItems) : adapter.gameCount();
 		GameMenuDialog dialog = new GameMenuDialog(requireContext(),
 				getResources().getQuantityString(R.plurals.library_games, count, count));
 		dialog.useEdgePanel();
@@ -594,6 +607,14 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 28: return R.string.platform_files_hartung;
             case 29: return R.string.platform_files_epoch;
             case 30: return R.string.platform_files_thumby;
+            case 41: return R.string.platform_files_tiger;
+            case 49: return R.string.platform_files_zodiac;
+            case 48: return R.string.platform_files_newton;
+            case 59: return R.string.platform_files_gnex;
+            case 53: return R.string.platform_files_leapster;
+            case 52: return R.string.platform_files_vsmile;
+            case 43: return R.string.platform_files_gamecom;
+            case 44: return R.string.platform_files_playdate;
             default: return R.string.platform_no_system;
         }
     }
@@ -607,7 +628,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         dialog.primaryAction(getString(R.string.platform_add_games), R.drawable.ic_add_white, () -> {
             dialog.dismiss();
             enterPlatform(id);
-            if (id >= 5) openLastDirectory();
+            if (id >= 5 && id != ru.playsoftware.j2meloader.catalog.JskyPackages.SHELF && id != ru.playsoftware.j2meloader.catalog.DojaPackages.SHELF && id != ru.playsoftware.j2meloader.catalog.DojaPackages.STAR_SHELF && id != ru.playsoftware.j2meloader.catalog.EzplusPackages.SHELF) openLastDirectory();
             else {
                 GameMenuDialog source = libraryDialog(getString(R.string.platform_add_games));
                 source.action(getString(R.string.library_add_game), R.drawable.ic_add_white,
@@ -618,7 +639,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         });
         dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder, () -> {
             dialog.dismiss();
-            if (id == 3 || id == 4) openSymbianSystemFiles();
+            if (id == 44) openPlaydateCompanion();
+            else if (id == 3 || id == 4) openSymbianSystemFiles();
             else if (id == 12) {
                 GameMenuDialog models = libraryDialog("Cybiko");
                 models.action("Classic (v1)", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "classic"); });
@@ -626,6 +648,11 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             } else pickHandheldFiles(id, true, null);
         }).setEnabled(hint != R.string.platform_no_system);
         dialog.message(getString(hint));
+    }
+
+    private void openPlaydateCompanion() {
+        startActivity(new Intent(Intent.ACTION_VIEW,
+                Uri.parse("https://github.com/dodola/playdate-emu/releases/tag/v0.3.0-beta.1")));
     }
 
     private void openSymbianSystemFiles() {
@@ -656,9 +683,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		if (!platformHome) dialog.action(getString(R.string.library_collection), R.drawable.ic_list, () -> {
 			dialog.dismiss(); showCategoryMenu();
 		});
-		if (!platformHome && platform == 30) {
+		if (!platformHome && platform == 44) {
+            dialog.action("Playdate companion", R.drawable.ic_setting_folder,
+                    () -> { dialog.dismiss(); openPlaydateCompanion(); });
+        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59)) {
+            int selectedPlatform = platform;
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
-                    () -> { dialog.dismiss(); pickHandheldFiles(30, true, null); });
+                    () -> { dialog.dismiss(); pickHandheldFiles(selectedPlatform, true, null); });
         } else if (BuildConfig.SYMBIAN_EXPERIMENT) {
 			dialog.action(getString(R.string.settings_system_files), R.drawable.ic_baseline_tune_24, () -> {
 				dialog.dismiss();
@@ -1231,6 +1262,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 focusPlatformHome();
                 return true;
             }
+            if (keyCode == KeyEvent.KEYCODE_BUTTON_X) return binding.platformGrid.openFocusedHistory();
             if (keyCode == KeyEvent.KEYCODE_BUTTON_START || keyCode == KeyEvent.KEYCODE_MENU) {
                 showLibraryMenu();
                 return true;
@@ -1314,7 +1346,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         }
         dialog.action(getString(R.string.library_information), android.R.drawable.ic_menu_info_details, () -> {
             dialog.page(getString(R.string.library_information));
-            dialog.message(ru.playsoftware.j2meloader.catalog.GameInformation.describe(requireContext(),item));
+            ru.playsoftware.j2meloader.catalog.GameArchiveSection.show(dialog, item);
             dialog.setBackAction(() -> populateGameActions(dialog, item));
         });
         dialog.action(item.isFavorite() ? getString(R.string.library_remove_favorite) : getString(R.string.library_add_favorite), android.R.drawable.btn_star, () -> {
@@ -1439,6 +1471,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         ru.playsoftware.j2meloader.config.GameSettingsPages pages = new ru.playsoftware.j2meloader.config.GameSettingsPages(
                 dialog, profile, false, external == null && !ru.playsoftware.j2meloader.catalog.AdditionalGames.isManaged(app),
                 new ru.playsoftware.j2meloader.config.GameSettingsPages.Host() {
+                    public boolean supportsCompactBar() { return external == null || external.platformId() == 3 || external.platformId() == 4; }
                     public void preview(ru.playsoftware.j2meloader.config.ProfileModel draft) {
                         try {
                             ru.playsoftware.j2meloader.config.SettingsTrial.launch(draft, () -> startApp(item, false));
@@ -1595,7 +1628,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void reloadExternalLibrary() {
 		if (!isAdded() || binding == null) return;
-		if (!BuildConfig.SYMBIAN_EXPERIMENT && !BuildConfig.WIPI_PROBE && !BuildConfig.DINGOO_PROBE && !BuildConfig.PIECE_PROBE && !BuildConfig.GP32_PROBE && !BuildConfig.SUPERVISION_PROBE && !BuildConfig.MEGADUCK_PROBE && !BuildConfig.CYBIKO_PROBE && !BuildConfig.FLASH_PROBE && !BuildConfig.GAMATE_PROBE && !BuildConfig.GAMEKING_PROBE && !BuildConfig.PALM_PROBE && !BuildConfig.MRE_PROBE && !BuildConfig.WEBOS_PROBE && !BuildConfig.B2G_PROBE && !BuildConfig.PORTFOLIO_PROBE && !BuildConfig.ESPBOY_PROBE && !BuildConfig.THUMBY_PROBE && !BuildConfig.POCKETPC_PROBE) return;
+		if (!BuildConfig.SYMBIAN_EXPERIMENT && !BuildConfig.WIPI_PROBE && !BuildConfig.DINGOO_PROBE && !BuildConfig.PIECE_PROBE && !BuildConfig.GP32_PROBE && !BuildConfig.SUPERVISION_PROBE && !BuildConfig.MEGADUCK_PROBE && !BuildConfig.CYBIKO_PROBE && !BuildConfig.FLASH_PROBE && !BuildConfig.GAMATE_PROBE && !BuildConfig.GAMEKING_PROBE && !BuildConfig.PALM_PROBE && !BuildConfig.MRE_PROBE && !BuildConfig.WEBOS_PROBE && !BuildConfig.B2G_PROBE && !BuildConfig.PORTFOLIO_PROBE && !BuildConfig.ESPBOY_PROBE && !BuildConfig.TIZEN_PROBE && !BuildConfig.MAKECODE_PROBE && !BuildConfig.THUMBY_PROBE && !BuildConfig.POCKETPC_PROBE) return;
 		Context context = requireContext().getApplicationContext();
 		android.app.Activity activity = requireActivity();
 		int generation = ++externalGeneration;
@@ -1681,6 +1714,30 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 26 ? getString(R.string.library_gamebuino_import_hint)
 				: platform == 27 ? getString(R.string.library_pokitto_import_hint)
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
+				: platform == 57 ? getString(R.string.library_wiz_import_hint)
+				: platform == 59 ? getString(R.string.library_gnex_import_hint)
+				: platform == 58 ? getString(R.string.library_caanoo_import_hint)
+				: platform == 56 ? getString(R.string.library_gp2x_import_hint)
+				: platform == 55 ? getString(R.string.library_zeebo_import_hint)
+				: platform == 54 ? getString(R.string.library_brew_import_hint)
+				: platform == 53 ? getString(R.string.library_leapster_import_hint)
+				: platform == 52 ? getString(R.string.library_vsmile_import_hint)
+                : platform == 51 ? getString(R.string.library_ezplus_import_hint)
+                : platform == 49 ? getString(R.string.library_zodiac_import_hint)
+                : platform == 48 ? getString(R.string.library_newton_import_hint)
+                : platform == 47 ? getString(R.string.library_psion_import_hint)
+                : platform == 46 ? getString(R.string.library_picopad_import_hint)
+                : platform == 45 ? getString(R.string.library_pewpew_import_hint)
+                : platform == 44 ? getString(R.string.library_playdate_import_hint)
+                : platform == 43 ? getString(R.string.library_gamecom_import_hint)
+				: platform == 42 ? getString(R.string.library_rzone_import_hint)
+				: platform == 41 ? getString(R.string.library_tiger_import_hint)
+				: platform == 40 ? getString(BuildConfig.GAMEKING_PROBE ? R.string.library_gamewatch_ball_import_hint : R.string.library_gamewatch_import_hint)
+				: platform == 39 ? getString(R.string.library_tama_import_hint)
+				: platform == 38 ? getString(R.string.library_brick_import_hint)
+				: platform == 37 ? getString(R.string.library_microvision_import_hint)
+				: platform == 36 ? getString(R.string.library_makecode_import_hint)
+				: platform == 35 ? getString(R.string.library_tizen_import_hint)
 				: platform == 32 ? getString(R.string.library_espboy_import_hint)
 				: platform == 31 ? getString(R.string.library_thumby_color_import_hint)
 				: platform == 28 ? getString(R.string.library_hartung_import_hint)
@@ -1700,8 +1757,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		binding.libraryEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);
 		binding.emptyAddGame.setVisibility(category == 0 && restoredSearch.isEmpty() ? View.VISIBLE : View.GONE);
 		binding.appsRecycler.setVisibility(empty ? View.GONE : View.VISIBLE);
-		binding.libraryCount.setText(getResources().getQuantityString(R.plurals.library_games,
-				adapter.getItemCount(), adapter.getItemCount()));
+		int count = adapter.gameCount();
+		binding.libraryCount.setText(getResources().getQuantityString(R.plurals.library_games, count, count));
 	}
 
     private void onLauncherLinkExported(Uri uri) {
@@ -1720,7 +1777,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     private void showGameInformation(AppItem item) {
         GameMenuDialog dialog = new GameMenuDialog(requireContext(), item.getTitle());
         dialog.show(); dialog.page(getString(R.string.library_information));
-        dialog.message(ru.playsoftware.j2meloader.catalog.GameInformation.describe(requireContext(),item));
+        ru.playsoftware.j2meloader.catalog.GameArchiveSection.show(dialog, item);
     }
 
 	private void updateDetail(AppItem item) {

@@ -21,7 +21,7 @@ public class GameKingGameActivity extends HandheldActivity {
         if (StorageActivity.guard(this)) return;
         try {
             String id = getIntent().getStringExtra("installed");
-            saves = new File(StoragePaths.library(this), engine() + "/data/" + id);
+            saves = sessionData(id);
             Files.createDirectories(saves.toPath());
             prepareSession(new File(Config.getConfigsDir(), engine() + "-" + id));
             File command = prepareCommand(id);
@@ -29,6 +29,9 @@ public class GameKingGameActivity extends HandheldActivity {
             if (!GameKingCore.start(command.getPath(), saves.getPath())) throw new IOException("Could not start the emulation core.");
             sessionStarted(getIntent().getStringExtra("title"));
         } catch (IOException | LinkageError e) { fail(e.toString()); }
+    }
+    protected File sessionData(String id) throws IOException {
+        return new File(StoragePaths.library(this), engine() + "/data/" + id);
     }
     protected String engine() { return "gameking"; }
 
@@ -51,7 +54,7 @@ public class GameKingGameActivity extends HandheldActivity {
         return command;
     }
 
-    private static String quoted(File file) throws IOException {
+    protected static String quoted(File file) throws IOException {
         String path = file.getCanonicalPath();
         if (path.contains("\"") || path.contains("\n") || path.contains("\r")
                 || path.getBytes(java.nio.charset.StandardCharsets.UTF_8).length >= 1000)

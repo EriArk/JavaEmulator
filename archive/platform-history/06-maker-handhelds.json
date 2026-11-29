@@ -325,6 +325,162 @@
           "article": "ESPboy 源于创作者 Roman Sokolov 的想法：把游戏、学习和电子实验装进同一个口袋设备。ESP8266 芯片、彩色屏幕、Wi-Fi 和扩展接口让它不仅是一台固定用途的游戏机。Little Game Engine 提供小型编程环境和自己的游戏，社区也创造了其他项目。更换软件、加装模块本身就是乐趣：ESPboy 是一间可以玩耍的口袋工作室。"
         }
       }
+    },
+    {
+      "id": "makecode",
+      "device": "Adafruit PyBadge",
+      "year": "2019",
+      "maker": "Adafruit",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/makecode.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.adafruit.com/product/4200",
+        "https://arcade.makecode.com/hardware/adding"
+      ],
+      "specs": {
+        "display": "160 × 128 TFT",
+        "processor": "ATSAMD51J19"
+      },
+      "copy": {
+        "en": {
+          "headline": "From a project to a pocket game",
+          "article": "The PyBadge put a color screen, buttons and a row of programmable lights on a board small enough to wear on a lanyard. MakeCode Arcade let players build games with blocks or TypeScript and try them in a simulator before putting them on a board. The same game could travel between different Arcade handhelds. An exported picture cartridge even carried the project inside its pixels."
+        },
+        "ru": {
+          "headline": "Игра внутри картинки",
+          "article": "На плате PyBadge поместились цветной экран, кнопки и ряд программируемых огней. В MakeCode Arcade можно собрать игру из блоков или написать её на TypeScript, проверить в симуляторе и перенести на портативку. А в картридже PNG исходники игры хранятся прямо в пикселях картинки."
+        },
+        "es": {
+          "headline": "Un juego dentro de una imagen",
+          "article": "PyBadge reunió una pantalla en color, botones y luces programables en una placa que se podía llevar al cuello. MakeCode Arcade permitía probar un juego de bloques o TypeScript antes de cargarlo en la consola. Un cartucho PNG guarda el proyecto en los propios píxeles."
+        },
+        "pt-BR": {
+          "headline": "Um jogo dentro da imagem",
+          "article": "A PyBadge reuniu tela colorida, botões e luzes programáveis numa placa que cabia num cordão. Com o MakeCode Arcade, dava para testar um jogo de blocos ou TypeScript no simulador antes de passá-lo ao portátil. O cartucho PNG guarda o projeto nos pixels."
+        },
+        "fr": {
+          "headline": "Un jeu dans une image",
+          "article": "La PyBadge réunissait écran couleur, boutons et voyants programmables sur une carte à porter autour du cou. MakeCode Arcade permet de tester un jeu écrit avec des blocs ou en TypeScript avant de le transférer sur la console. Une cartouche PNG cache le projet dans les pixels."
+        },
+        "de": {
+          "headline": "Ein Spiel im Bild",
+          "article": "Das PyBadge vereinte Farbdisplay, Tasten und programmierbare LEDs auf einer Platine zum Umhängen. Mit MakeCode Arcade konnten Spieler ihre Spiele aus Blöcken oder TypeScript im Simulator testen und dann auf das Gerät laden. Ein PNG-Modul speichert das Projekt in den Bildpunkten."
+        },
+        "ja": {
+          "headline": "画像の中のゲーム",
+          "article": "PyBadge は首から下げられる基板にカラー画面、ボタン、プログラム可能な LED を載せた。MakeCode Arcade ではブロックや TypeScript でゲームを作り、シミュレーターで試してから実機に転送できる。PNG カートリッジでは、画像の画素にプロジェクトが保存される。"
+        },
+        "zh-CN": {
+          "headline": "藏在图片中的游戏",
+          "article": "PyBadge 在可挂在颈间的电路板上装入彩屏、按键和可编程指示灯。借助 MakeCode Arcade，玩家可以用积木或 TypeScript 编写游戏，先在模拟器里试玩，再传到掌机。导出的 PNG 卡带会把项目藏在图片的像素里。"
+        }
+      }
+    },
+    {
+      "id": "pewpew",
+      "device": "PewPew Lite FeatherWing",
+      "maker": "Radomir Dopieralski",
+      "country": "—",
+      "year": "2017",
+      "image": "design-concepts/platform-stickers/pewpew.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://pewpew.readthedocs.io/en/latest/pewpewlite/hardware.html",
+        "https://pewpew.readthedocs.io/en/latest/pewpew10/hardware.html",
+        "https://github.com/pypewpew/game-snake"
+      ],
+      "specs": {
+        "display": "8 × 8 LED",
+        "input": "D-pad, O, X"
+      },
+      "copy": {
+        "en": {
+          "headline": "A game in sixty-four lights",
+          "article": "The PewPew Lite plugs into an Adafruit Feather. Its eight rows of LEDs give a game sixty-four places to draw. Each point can show green, red or the two together. Snake uses one color for the apple and another for its head, so there is room for a chase on a board this small. The standalone PewPew 10 uses different intensities of red. Both designs have four directions and two action buttons."
+        },
+        "ru": {
+          "headline": "Игра из шестидесяти четырёх огней",
+          "article": "У PewPew Lite восемь рядов по восемь светодиодов. Зелёный и красный можно включить вместе, чтобы получить жёлтый. В Snake этого хватает, чтобы различить яблоко и голову змейки. Модуль подключается к плате Feather, а самостоятельная PewPew 10 показывает оттенки красного."
+        },
+        "es": {
+          "headline": "Un juego en 64 luces",
+          "article": "PewPew Lite se conecta a una placa Feather. Snake distingue la manzana y la cabeza con los colores de su matriz de ocho por ocho. La PewPew 10 independiente utiliza distintas intensidades de rojo."
+        },
+        "pt-BR": {
+          "headline": "Um jogo em 64 luzes",
+          "article": "O PewPew Lite se conecta a uma placa Feather. Snake diferencia a maçã e a cabeça com as cores da matriz de oito por oito. O PewPew 10 independente usa intensidades diferentes de vermelho."
+        },
+        "fr": {
+          "headline": "Un jeu en 64 lumières",
+          "article": "La PewPew Lite se branche sur une carte Feather. Dans Snake, les couleurs de sa matrice de huit par huit distinguent la pomme de la tête. La PewPew 10 autonome utilise plusieurs intensités de rouge."
+        },
+        "de": {
+          "headline": "Ein Spiel aus 64 Lichtern",
+          "article": "Das PewPew Lite wird auf ein Feather-Board gesteckt. Snake unterscheidet den Apfel und den Kopf durch die Farben der acht mal acht LEDs. Das eigenständige PewPew 10 zeigt verschiedene Rotstufen."
+        },
+        "ja": {
+          "headline": "64個の光で遊ぶ",
+          "article": "PewPew LiteはFeather基板に接続する。縦横8個ずつのLEDで、Snakeはリンゴとヘビの頭を色で描き分ける。単体で動作するPewPew 10では、赤いLEDの明るさを変えて表示する。"
+        },
+        "zh-CN": {
+          "headline": "六十四盏灯的游戏",
+          "article": "PewPew Lite 插在 Feather 开发板上。贪吃蛇用八行八列的彩色灯区分苹果和蛇头。独立运行的 PewPew 10 则用不同亮度的红灯显示游戏。"
+        }
+      }
+    },
+    {
+      "id": "picopad",
+      "device": "PicoPad",
+      "maker": "Pájeníčko",
+      "country": "CZ",
+      "year": "2023",
+      "image": "design-concepts/platform-stickers/picopad.webp",
+      "imageAvailability": "private",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/Pajenicko/Picopad",
+        "https://github.com/MakerClassCZ/picogame"
+      ],
+      "specs": {
+        "processor": "RP2040",
+        "display": "320 × 240 ST7789",
+        "input": "D-pad, A/B/X/Y"
+      },
+      "copy": {
+        "en": {
+          "headline": "A racetrack on a circuit board",
+          "article": "The PicoPad puts a Raspberry Pi RP2040 behind a small colour screen. Four switches under the left thumb steer, and four on the right handle the action. With picogame installed, a developer can copy a Python script and its artwork to the board to try a game. PicoRacer uses that arrangement to scroll a tiled road under a little red car. PicoWing puts the same controls to work dodging aircraft and firing across the screen."
+        },
+        "ru": {
+          "headline": "Гоночная трасса на плате",
+          "article": "У PicoPad цветной экран, крестовина и четыре кнопки под правым пальцем. В PicoRacer под красной машинкой движется трасса из плиток. Чтобы перенести игру на плату с picogame, достаточно скопировать скрипт Python и графику."
+        },
+        "es": {
+          "headline": "Un circuito sobre una placa",
+          "article": "PicoPad combina una pantalla en color y cuatro botones de acción. En PicoRacer, la pista se desplaza bajo el coche rojo. El juego y sus imágenes se copian a la placa como archivos."
+        },
+        "pt-BR": {
+          "headline": "Uma pista na placa",
+          "article": "O PicoPad combina uma tela colorida com quatro botões de ação. Em PicoRacer, a pista passa por baixo do carro vermelho. O jogo em Python e as imagens podem ser copiados para a placa."
+        },
+        "de": {
+          "headline": "Eine Rennstrecke auf der Platine",
+          "article": "Das PicoPad hat einen Farbbildschirm und vier Aktionstasten. In PicoRacer zieht die Strecke unter einem kleinen roten Auto vorbei. Spiel und Grafiken lassen sich als Dateien auf die Platine kopieren."
+        },
+        "fr": {
+          "headline": "Un circuit sur la carte",
+          "article": "Le PicoPad associe un écran couleur et quatre boutons d’action. Dans PicoRacer, la piste défile sous la petite voiture rouge. Le jeu Python et ses images se copient directement sur la carte."
+        },
+        "ja": {
+          "headline": "基板の上のサーキット",
+          "article": "PicoPad はカラー画面と四つのアクションボタンを備えています。PicoRacer では小さな赤い車の下をコースが流れます。ゲームのスクリプトと画像を基板にコピーして遊べます。"
+        },
+        "zh-CN": {
+          "headline": "电路板上的赛道",
+          "article": "PicoPad 配有彩色屏幕、方向键和四个动作按钮。PicoRacer 的赛道在红色小车下方滚动。将 Python 脚本和图像复制到装有 picogame 的电路板上，就可以运行游戏。"
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,64 @@
+--- a/core/sa1100.cpp
++++ b/core/sa1100.cpp
+@@ -27793,13 +27793,11 @@
+     // when tickDeferredCsint refills the FIFO at the codec rate.
+     bool rxPending = s7SspAudioRx() ? !audio_.isRxFifoEmpty()
+                                     : sspRxValid_;
+-    // Series 7 playback (TX): assert IRQ_SSP when the SAC TX FIFO has room
+-    // (level-sensitive on !isTxFifoFull, matching the SASR.TBS we report) and
+-    // the TX interrupt is enabled (SSCR1 bit 1, set by PlayConfig).  The
+-    // kernel's TX-fill loop then writes the next clip samples to SADR; once
+-    // the FIFO is full the IRQ deasserts, and it re-asserts as the FIFO drains
+-    // at the codec rate (tickTxFifoDrain) — pacing playback to ~8 kHz.
+-    bool txPending = s7SspAudioTx() && (sscr1_ & 0x02u) && !audio_.isTxFifoFull();
++    // TX service and TX not-full are different signals. The codec clocks the
++    // next service request when the pending burst drains below its watermark.
++    // A request for each freed slot can re-arm the EPOC playback timer too early.
++    bool txPending = s7SspAudioTx() && (sscr1_ & 0x02u)
++                  && audio_.txFifoLevel() < AudioCodecModel::kTxFifoWatermark;
+     // Note recent codec activity so the synthetic-event force-unwedge backs off
+     // around recording/playback (and its teardown) — see s7CodecActiveUntil_.
+     if (s7SspAudioRx() || s7SspAudioTx())
+--- a/core/sa1100_cpu.cpp
++++ b/core/sa1100_cpu.cpp
+@@ -294,6 +294,40 @@
+ 
+ std::pair<MaybeU32, ARM710::MMUFault>
+ SA1100Bridge::readVirtual(uint32_t virtAddr, ValueSize valueSize) {
++    // EPOC R5 SAC playback can re-arm an NTimer before its previous expiry.
++    // At the timer insert's initial head load, unlink the pending instance
++    // just as NTimerQ::Cancel does, preserving the other absolute deadlines.
++    constexpr uint32_t timerHead = 0x800007b8u;
++    if (virtAddr == timerHead && valueSize == V32 &&
++        getRealPC() >= 0x50010904u && getRealPC() <= 0x50010910u) {
++        auto *machine = static_cast<const SA1100::Emulator *>(getOwner());
++        const uint32_t timer = getGPR(12);
++        if (machine->isSeries7Rom_ && !machine->isNetBookRom_ &&
++            timer >= 0x80000000u && timer < 0x90000000u &&
++            readVirtualDebug(timer + 12u, V32).value_or(0) == 0x507132c4u) {
++            uint32_t link = timerHead;
++            for (int remaining = 128; remaining > 0; --remaining) {
++                const uint32_t node = readVirtualDebug(link, V32).value_or(0);
++                if (node < 0x80000000u || node >= 0x90000000u) break;
++                if (node == timer) {
++                    const auto next = readVirtualDebug(node, V32);
++                    const auto delta = readVirtualDebug(node + 4u, V32);
++                    if (!next || !delta || *next == node) break;
++                    if (*next != 0) {
++                        const auto successorDelta = readVirtualDebug(*next + 4u, V32);
++                        if (!successorDelta) break;
++                        writeVirtual(*successorDelta + *delta, *next + 4u, V32);
++                    }
++                    writeVirtual(*next, link, V32);
++                    writeVirtual(0, node, V32);
++                    break;
++                }
++                if (link == node) break;
++                link = node;
++            }
++        }
++    }
++
+ 	// Recording-timer investigation read-watches (opt-in only).  These ran on
+ 	// EVERY read in the host-pointer fast path; even capped, the per-access
+ 	// address compares plus the fprintf-to-console hits made the netBook OS UI

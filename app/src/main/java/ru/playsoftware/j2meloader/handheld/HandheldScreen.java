@@ -11,7 +11,7 @@ import ru.playsoftware.j2meloader.mophun.MophunGpuView;
 import ru.playsoftware.j2meloader.ui.*;
 
 /** Native-frame consumer shared by the Canvas and enhancement pipeline. */
-final class HandheldScreen extends View implements NativeFrame {
+final class HandheldScreen extends View implements NativeFrame, ControllerZones.Surface {
     private final int W, H;
     private final ProfileModel profile;
     private final HandheldActivity host;
@@ -26,13 +26,14 @@ final class HandheldScreen extends View implements NativeFrame {
     private final android.graphics.Matrix stageToView = new android.graphics.Matrix();
     private final float[] tapPoint = new float[2];
     private java.io.File preview;
-    private long nextPreviewFrame = 240;
+    private long nextPreviewFrame;
     boolean paused = true;
     int fps;
     MophunGpuView gpu;
 
     HandheldScreen(HandheldActivity host, ProfileModel profile, ControllerInput.Sink keys) {
         super(host);
+        nextPreviewFrame = host.artworkWarmupFrames();
         this.host = host;
         String engine = host.getIntent().getStringExtra("artworkEngine");
         String id = host.getIntent().getStringExtra("installed");
@@ -51,6 +52,7 @@ final class HandheldScreen extends View implements NativeFrame {
                 ViewConfiguration.get(host).getScaledTouchSlop(), keys, this::invalidate, this::stageTap,
                 () -> TouchFeedback.perform(this, profile.vkFeedback));
         touch.deck.setTheme(host);
+        touch.deck.setDial(host.crankDial());
     }
     void layoutControls(boolean connected) {
         boolean automatic = profile.getTouchVisibility() == 0 && profile.controlMode == 0;
@@ -59,6 +61,20 @@ final class HandheldScreen extends View implements NativeFrame {
         invalidate();
     }
     private int penPointer = -1;
+    private boolean controllerPen;
+    synchronized Bitmap zoneFrame() { return serial == 0 ? null : bitmap.copy(Bitmap.Config.ARGB_8888, false); }
+    public int width() { return W; }
+    public int height() { return H; }
+    public int contacts() { return host.multiTouch() ? 8 : penPointer == -1 ? 1 : 0; }
+    public void pointer(int slot, int action, int x, int y) {
+        if (host.multiTouch()) {
+            // Android touch IDs are 0..31. SDL accepts independent finger IDs.
+            host.guestTouch(32 + slot, action, x, y);
+        } else {
+            controllerPen = action != ControllerZones.UP;
+            host.stylus(x, y, controllerPen);
+        }
+    }
     private void liftPen() {
         if (penPointer != -1) host.stylus(0, 0, false);
         penPointer = -1;
@@ -101,7 +117,7 @@ final class HandheldScreen extends View implements NativeFrame {
     @Override public boolean onTouchEvent(MotionEvent event) {
         if (paused) return false;
         if (host.multiTouch()) routeFingers(event);
-        else if (host.usesStylus()) routePen(event);
+        else if (host.usesStylus() && !controllerPen) routePen(event);
         tapPoint[0]=event.getX(); tapPoint[1]=event.getY();
         return touch.touch(event);
     }

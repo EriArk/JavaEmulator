@@ -16,16 +16,45 @@
 
 package com.kddi.system;
 
-import javax.microedition.lcdui.keyboard.VirtualKeyboard;
+import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Display;
+import javax.microedition.lcdui.Displayable;
 import javax.microedition.util.ContextHolder;
 
 public class PhoneSystem {
-	public PhoneSystem() {
-	}
+    public static final int MAX_TIMEOUT = 60000;
 
-	public static int getKeyState(boolean eightDirections) {
-		VirtualKeyboard vk = ContextHolder.getVk();
-		return vk.getKeyStatesVodafone();
-	}
+    public static String getID() {
+        return "CA21";
+    }
 
+    public static int getKeyState(boolean eightDirections) {
+        Display display = Display.getDisplay(null);
+        Displayable screen = display == null ? null : display.getCurrent();
+        int keys = screen instanceof Canvas ? ((Canvas)screen).getEzplusKeyState() : 0;
+        if (!eightDirections) return keys;
+        // The handset reports a diagonal instead of its two component directions.
+        int directions = (keys >>> 12) & 15;
+        int diagonal;
+        switch (directions) {
+            case 5: diagonal = 20; break; // up and right
+            case 3: diagonal = 21; break; // up and left
+            case 12: diagonal = 22; break; // down and right
+            case 10: diagonal = 23; break; // down and left
+            default: return keys;
+        }
+        return (keys & ~(15 << 12)) | (1 << diagonal);
+    }
+
+    public static boolean isSupportedEightDirections() {
+        return true;
+    }
+
+    public static void onVibration(int milliseconds) {
+        ContextHolder.vibrate(Math.min(MAX_TIMEOUT, Math.max(0, milliseconds)));
+    }
+
+    public static void offVibration() {
+        ContextHolder.vibrate(0);
+    }
 }

@@ -16,6 +16,7 @@
 #include <stdexcept>
 #include <thread>
 #include "card_identity.h"
+#include "removal_target.h"
 
 extern std::unique_ptr<eka2l1::android::emulator> state;
 extern std::unique_ptr<std::thread> os_thread_obj, gr_thread_obj;
@@ -29,13 +30,14 @@ std::u16string fold(std::u16string path) {
 bool owns(const package::object &pkg, apa_app_registry &app) {
     const auto resource = fold(app.rsc_path), executable = fold(app.mandatory_info.app_path.to_std_string(nullptr));
     for (const auto &file : pkg.file_descriptions)
-        if (fold(file.target) == resource || fold(file.target) == executable) return true;
+        if (!file.target.empty() && (fold(file.target) == resource || fold(file.target) == executable)) return true;
     return false;
 }
 struct plan {
     package::object *owner = nullptr;
     std::vector<std::string> rows;
     std::set<std::u16string> files;
+    std::vector<package::file_description> removal_files;
 };
 void require(bool condition, const char *message) { if (!condition) throw std::runtime_error(message); }
 plan inspect(JNIEnv *env, jlong uid, const std::string &runtime) {
@@ -81,15 +83,37 @@ plan inspect(JNIEnv *env, jlong uid, const std::string &runtime) {
             "A package path points outside this phone. Removal was blocked");
         return resolved;
     };
+    // Only an installed executable can establish ownership of a private tree.
+    // Validate each of these targets in the main pass before executing the plan.
+    std::set<std::u16string> owned_private;
     for (const auto &file : pkg.file_descriptions) {
-        // Match the core's removal operations; SIS text prompts do not name files.
-        if(file.operation!=static_cast<int>(loader::ss_op::install)
-                && file.operation!=static_cast<int>(loader::ss_op::undefined)
-                && file.operation!=static_cast<int>(loader::ss_op::null)) continue;
         const auto path = fold(file.target);
-        require(package::is_valid_target_path(path) && path.size() > 3 && (path[0] == u'c' || path[0] == u'e')
-                && path.find_first_of(u"*?") == std::u16string::npos && path.back() != u'\\',
-            "The package contains unsupported removal paths");
+        if (!file.sid || (file.operation != static_cast<int>(loader::ss_op::install)
+                && file.operation != static_cast<int>(loader::ss_op::undefined))
+                || path.size() < 4 || (path[0] != u'c' && path[0] != u'e')) continue;
+        char hex[9];
+        snprintf(hex, sizeof(hex), "%08x", file.sid);
+        for (auto drive : {u'c', u'e'})
+            owned_private.insert(std::u16string(1, drive) + u":\\private\\"
+                + common::utf8_to_ucs2(hex) + u"\\");
+    }
+    for (const auto &file : pkg.file_descriptions) {
+        const bool cleanup = file.operation == static_cast<int>(loader::ss_op::null);
+        if (!cleanup && file.operation != static_cast<int>(loader::ss_op::install)
+                && file.operation != static_cast<int>(loader::ss_op::undefined)) continue;
+        const auto path = fold(file.target);
+        try {
+            if (!abyssme::remove_concrete_target(path, cleanup, package::is_valid_target_path,
+                    [&](const auto &target) {
+                        for (const auto &dir : owned_private)
+                            if (target.compare(0, dir.size(), dir) == 0) return true;
+                        return false;
+                    })) continue;
+        } catch (const std::runtime_error &e) {
+            throw std::runtime_error(std::string(e.what()) + " (SIS operation "
+                + std::to_string(file.operation) + ", target "
+                + (path.empty() ? "<empty>" : common::ucs2_to_utf8(path)) + "). Nothing was removed");
+        }
         require(path.find(u"\\sys\\install\\") == std::u16string::npos
                 && path.find(u"\\system\\install\\") == std::u16string::npos
                 && path.find(u"\\system\\libs\\") == std::u16string::npos
@@ -99,8 +123,12 @@ plan inspect(JNIEnv *env, jlong uid, const std::string &runtime) {
         require(!io->exist(rom), "The package replaces a built-in file. Removal was blocked");
         auto resolved=contained(path);
         require(!fs::is_directory(resolved), "The package claims a whole directory. Removal was blocked");
+        auto planned = file;
+        planned.target = path;
+        if (cleanup) planned.sid = 0;
+        result.removal_files.push_back(std::move(planned));
         host_files.insert(resolved); result.files.insert(path);
-        if (file.sid) sids.insert(file.sid);
+        if (!cleanup && file.sid) sids.insert(file.sid);
     }
     std::vector<std::u16string> private_dirs;
     std::vector<fs::path> private_hosts;
@@ -212,7 +240,9 @@ Java_com_github_eka2l1_emu_Emulator_uninstallGame(JNIEnv *env, jclass, jlong uid
         auto result = inspect(env, uid, text(env, runtime));
         require(result.owner->uid == owner && result.owner->index == index, "Package ownership changed. Review removal again");
         auto *sys = state->symsys.get();
-        require(sys->get_packages()->uninstall_package(*result.owner), "Package removal did not complete. Restore a phone backup before retrying");
+        auto approved = *result.owner;
+        approved.file_descriptions = std::move(result.removal_files);
+        require(sys->get_packages()->uninstall_package(approved), "Package removal did not complete. Restore a phone backup before retrying");
         for (const auto &path : result.files) require(!sys->get_io_system()->exist(path), "Some package files could not be removed. The library entry has been kept");
         require(!sys->get_packages()->package(owner, index), "The package is still registered");
     } catch (const std::exception &error) { env->ThrowNew(env->FindClass("java/io/IOException"), error.what()); }

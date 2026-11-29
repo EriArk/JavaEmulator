@@ -1,0 +1,56 @@
+diff --git a/src/machine/bitmap.rs b/src/machine/bitmap.rs
+index 790adcf..4598e3b 100644
+--- a/src/machine/bitmap.rs
++++ b/src/machine/bitmap.rs
+@@ -879,10 +879,12 @@ impl<C: CpuBackend> Machine<C> {
+                 // chave: nascido preto, cada helicóptero virado para a direita, avião e explosão
+                 // saía dentro de um retângulo preto.
+                 let mut novo = Framebuffer::new(width, height);
+-                novo.fill_rect_native(
+-                    Rect { x: 0, y: 0, width: width as i16, height: height as i16 },
+-                    TRANSPARENT_KEY,
+-                );
++                if !self.black_compatible_bitmaps {
++                    novo.fill_rect_native(
++                        Rect { x: 0, y: 0, width: width as i16, height: height as i16 },
++                        TRANSPARENT_KEY,
++                    );
++                }
+                 self.bitmaps.insert(addr, novo);
+                 // **O bitmap compatível já nasce `IDIB`, com os campos públicos preenchidos.** O
+                 // Zenonia cria o canvas 320x240 assim e lê `cx`, `cy` e `pBmp` direto da struct,
+diff --git a/src/machine/mod.rs b/src/machine/mod.rs
+index 9ae1f12..751660e 100644
+--- a/src/machine/mod.rs
++++ b/src/machine/mod.rs
+@@ -2574,6 +2574,7 @@ pub struct Machine<C: CpuBackend> {
+     /// não depende de quão rápido o emulador consegue interpretar as instruções, e uma mesma
+     /// execução dá sempre o mesmo resultado.
+     clock_us: u64,
++    pub(crate) black_compatible_bitmaps: bool,
+     handset_clock: Option<crate::handset::clock::RealtimeClock>,
+     spin_polls: u32,
+     /// Instante do próximo retraço vertical, em microssegundos.
+@@ -3449,6 +3450,7 @@ impl<C: CpuBackend> Machine<C> {
+             current_applet: 0,
+             random_state: 0x1234_5678,
+             clock_us: 0,
++            black_compatible_bitmaps: false,
+             handset_clock: None,
+             spin_polls: 0,
+             next_vsync_us: 0,
+diff --git a/src/session.rs b/src/session.rs
+index 784c2ae..8bcb035 100644
+--- a/src/session.rs
++++ b/src/session.rs
+@@ -1591,6 +1591,10 @@ impl Session {
+         linhas
+     }
+ 
++    pub fn set_black_compatible_bitmaps(&mut self, black: bool) {
++        self.machine.black_compatible_bitmaps = black;
++    }
++
+     /// Mistura o som num `Mixer` sem placa, para gravar: quem chama pede os quadros com
+     /// `render` no ritmo do relógio virtual.
+     pub fn grava_audio(&mut self, taxa: u32) -> crate::audio::Mixer {

@@ -1,0 +1,457 @@
+--- a/src/devices/cpu/ht1130/ht1130.cpp
++++ b/src/devices/cpu/ht1130/ht1130.cpp
+@@ -32,6 +32,7 @@
+ 
+ ht1130_device::ht1130_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock, address_map_constructor data)
+ 	: cpu_device(mconfig, type, tag, owner, clock)
++	, device_sound_interface(mconfig, *this)
+ 	, m_tempram(*this, "tempram")
+ 	, m_displayram(*this, "displayram")
+ 	, m_space_config("program", ENDIANNESS_LITTLE, 8, 12, 0, address_map_constructor(FUNC(ht1130_device::internal_map), this))
+@@ -41,6 +42,9 @@
+ 	, m_port_in_pp(*this, 0xff)
+ 	, m_port_out_pa(*this)
+ 	, m_segment_out(*this)
++	, m_sound_effect(*this, finder_base::DUMMY_TAG)
++	, m_sound_speed_div(*this, finder_base::DUMMY_TAG)
++	, m_melody_rom(*this, "melody")
+ {
+ }
+ 
+@@ -67,6 +71,68 @@
+ 	};
+ }
+ 
++void ht1130_device::sound_stream_update(sound_stream &stream)
++{
++	if (!m_sound_on || !m_melody_rom || !m_melody_rom.found())
++	{
++		stream.fill(0, 0);
++		return;
++	}
++
++	u32 offset;
++	if (m_sound_channel < 12)
++		offset = m_sound_channel * 32 + (m_note_counter & 31);
++	else
++		offset = 12 * 32 + (m_sound_channel - 12) * 64 + (m_note_counter & 63);
++
++	if (offset >= m_melody_rom.bytes())
++	{
++		stream.fill(0, 0);
++		return;
++	}
++
++	u8 note = m_melody_rom[offset];
++	if (note == 0)
++	{
++		stream.fill(0, 0);
++		return;
++	}
++
++	u32 div = m_lfsr2div[note & 0x7f];
++	if (div == 0)
++	{
++		stream.fill(0, 0);
++		return;
++	}
++
++	// The stream runs at the CPU tick rate. A half-wave takes divider * note / 4 oscillator clocks.
++	u32 period = m_sound_freq_div * div / (4 * m_sound_clocks_per_tick);
++	if (period == 0) period = 1;
++
++	bool noise = m_sound_effect && m_sound_effect.found() && (m_sound_channel < m_sound_effect.bytes()) && m_sound_effect[m_sound_channel];
++
++	for (int i = 0; i < stream.samples(); i++)
++	{
++		if (m_sound_pos >= period)
++		{
++			m_sound_pos -= period;
++			m_sound_signal = !m_sound_signal;
++
++			if (noise)
++			{
++				m_sound_rand = ((m_sound_rand << 1) | (((m_sound_rand >> 14) ^ (m_sound_rand >> 13)) & 1)) & 0x7fff;
++			}
++		}
++
++		if (noise)
++			stream.put(0, i, (m_sound_rand & 1) ? 1.0 : -1.0);
++		else
++			stream.put(0, i, m_sound_signal ? 1.0 : -1.0);
++
++		m_sound_pos++;
++	}
++}
++
+ void ht1130_device::internal_map(address_map &map)
+ {
+ 	map(0x000, 0xfff).rom();
+@@ -189,6 +255,27 @@
+ 	map(0xb0, 0xff).ram().w(FUNC(ht1190_device::displayram_w)).share(m_displayram);
+ }
+ 
++void ht1130_device::build_lfsr_div_table()
++{
++	// The HT1130 melody generator uses a 7-bit Fibonacci LFSR as its
++	// programmable frequency divider.  A note byte holds an LFSR state; the
++	// audible divisor is that state's index within the LFSR sequence.
++	std::fill(std::begin(m_lfsr2div), std::end(m_lfsr2div), 0);
++
++	u8 state = 0x40; // sequence seed: this state has divisor 1
++	for (unsigned pos = 1; pos <= 127; pos++)
++	{
++		m_lfsr2div[state] = u8(pos);
++
++		// advance 7-bit LFSR: shift left, feed in bit6 XOR bit0
++		const u8 feedback = ((state >> 6) ^ state) & 1;
++		state = u8(((state << 1) | feedback) & 0x7f);
++	}
++
++	// m_lfsr2div[0] intentionally left 0: the all-zero LFSR state is
++	// unreachable, and note value 0 is handled as silence before lookup.
++}
++
+ void ht1130_device::init_lcd(u8 compins)
+ {
+ 	m_lcd_timer = timer_alloc(FUNC(ht1130_device::update_lcd), this);
+@@ -258,6 +345,17 @@
+ 	m_timer = 0;
+ 	m_comcount = 0;
+ 
++	m_sound_on = false;
++	m_sound_repeat = false;
++	m_sound_channel = 0;
++	m_note_counter = 0;
++	m_sound_clock_counter = 0;
++	m_sound_pos = 0;
++	m_sound_signal = 0;
++	m_sound_rand = 1;
++
++	build_lfsr_div_table();
++
+ 	// savestates
+ 	save_item(NAME(m_pc));
+ 	save_item(NAME(m_regs));
+@@ -272,18 +370,31 @@
+ 	save_item(NAME(m_comcount));
+ 	save_item(NAME(m_stackaddr));
+ 	save_item(NAME(m_stackcarry));
++
++	save_item(NAME(m_sound_on));
++	save_item(NAME(m_sound_repeat));
++	save_item(NAME(m_sound_channel));
++	save_item(NAME(m_note_counter));
++	save_item(NAME(m_sound_clock_counter));
++	save_item(NAME(m_sound_pos));
++	save_item(NAME(m_sound_signal));
++	save_item(NAME(m_sound_rand));
+ }
+ 
+ void ht1130_device::device_start()
+ {
+ 	init_common();
+ 	init_lcd(4); // 4 COM pins
++
++	m_stream = stream_alloc(0, 1, clock());
+ }
+ 
+ void ht1190_device::device_start()
+ {
+ 	init_common();
+ 	init_lcd(8); // 8 COM pins
++
++	m_stream = stream_alloc(0, 1, clock());
+ }
+ 
+ void ht1130_device::device_reset()
+@@ -1027,37 +1138,50 @@
+ 	}
+ 
+ 	///////////////////////////////////////////////////////////////////////////////////////
+-	// SOUND Ops (unimplemented)
++	// SOUND Ops
+ 	///////////////////////////////////////////////////////////////////////////////////////
+ 
+ 	case 0b01001011: // SOUND A : Activate sound channel with accumulator
+ 	{
+-		LOGMASKED(LOG_UNHANDLED_SOUND_OPS, "SOUND A");
++		m_stream->update();
++		m_sound_channel = getacc();
++		m_note_counter = 0;
++		m_sound_on = true;
++		m_sound_pos = 0;
++		u8 speed_idx = (m_sound_speed_div && m_sound_speed_div.found() && m_sound_speed_div.bytes() > 0) ? m_sound_speed_div[m_sound_channel % m_sound_speed_div.bytes()] : 1;
++		m_sound_clock_counter = (u32)m_lfsr2div[speed_idx & 0x7f] * m_sound_freq_div * 16 / m_sound_clocks_per_tick;
+ 		return;
+ 	}
+ 
+ 	case 0b01001001: // SOUND LOOP : Turn on sound repeat cycle
+ 	{
+-		LOGMASKED(LOG_UNHANDLED_SOUND_OPS, "SOUND LOOP");
++		m_sound_repeat = true;
+ 		return;
+ 	}
+ 
+ 	case 0b01001010: // SOUND OFF : Turn off sound
+ 	{
+-		LOGMASKED(LOG_UNHANDLED_SOUND_OPS, "SOUND OFF");
++		m_stream->update();
++		m_sound_on = false;
+ 		return;
+ 	}
+ 
+ 	case 0b01001000: // SOUND ONE : Turn on sound 1 cycle
+ 	{
+-		LOGMASKED(LOG_UNHANDLED_SOUND_OPS, "SOUND ONE");
++		m_sound_repeat = false;
+ 		return;
+ 	}
+ 
+ 	case 0b01000101: // (with 4 bit immediate) : SOUND n : Activate sound channel n
+ 	{
+ 		u8 operand = fetch() & 0x0f;
+-		LOGMASKED(LOG_UNHANDLED_SOUND_OPS, "SOUND %d", operand);
++		m_stream->update();
++		m_sound_channel = operand;
++		m_note_counter = 0;
++		m_sound_on = true;
++		m_sound_pos = 0;
++		u8 speed_idx = (m_sound_speed_div && m_sound_speed_div.found() && m_sound_speed_div.bytes() > 0) ? m_sound_speed_div[m_sound_channel % m_sound_speed_div.bytes()] : 1;
++		m_sound_clock_counter = (u32)m_lfsr2div[speed_idx & 0x7f] * m_sound_freq_div * 16 / m_sound_clocks_per_tick;
+ 		return;
+ 	}
+ 
+@@ -1102,13 +1226,47 @@
+ 	{
+ 		debugger_instruction_hook(m_pc);
+ 
++		s32 prev_icount = m_icount;
+ 		do_op();
++		s32 diff = prev_icount - m_icount;
+ 
+ 		if (m_timer & 0x100)
+ 		{
+ 			m_timer -= 0x100;
+ 			m_timerover = 1; // can also generate an interrupt
+ 		}
++
++		if (m_sound_on)
++		{
++			if (m_sound_clock_counter <= (u32)diff)
++			{
++				m_stream->update();
++
++				m_note_counter++;
++				u8 limit = (m_sound_channel < 12) ? 32 : 64;
++				if (m_note_counter >= limit)
++				{
++					if (m_sound_repeat)
++					{
++						m_note_counter = 0;
++					}
++					else
++					{
++						m_sound_on = false;
++					}
++				}
++
++				if (m_sound_on)
++				{
++					u8 speed_idx = (m_sound_speed_div && m_sound_speed_div.found() && m_sound_speed_div.bytes() > 0) ? m_sound_speed_div[m_sound_channel % m_sound_speed_div.bytes()] : 1;
++					m_sound_clock_counter = (u32)m_lfsr2div[speed_idx & 0x7f] * m_sound_freq_div * 16 / m_sound_clocks_per_tick;
++				}
++			}
++			else
++			{
++				m_sound_clock_counter -= diff;
++			}
++		}
+ 	}
+ }
+ 
+--- a/src/devices/cpu/ht1130/ht1130.h
++++ b/src/devices/cpu/ht1130/ht1130.h
+@@ -11,7 +11,7 @@
+ #define HT1130_EXT_WAKEUP_LINE 0
+ 
+ 
+-class ht1130_device : public cpu_device
++class ht1130_device : public cpu_device, public device_sound_interface
+ {
+ public:
+ 	ht1130_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock);
+@@ -38,6 +38,13 @@
+ 	// LCD output: COM in offset, SEG in data
+ 	auto segment_out_cb() { return m_segment_out.bind(); }
+ 
++	// sound configuration
++	void set_sound_clocks_per_tick(u8 clocks) { m_sound_clocks_per_tick = clocks; }
++	void set_sound_freq_div(u8 div) { m_sound_freq_div = div; }
++	template <typename T> void set_sound_effect(T &&effect) { m_sound_effect.set_tag(std::forward<T>(effect)); }
++	template <typename T> void set_sound_speed_div(T &&speed_div) { m_sound_speed_div.set_tag(std::forward<T>(speed_div)); }
++	template <typename T> void set_melody_rom(T &&melody) { m_melody_rom.set_tag(std::forward<T>(melody)); }
++
+ protected:
+ 	ht1130_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock, address_map_constructor data);
+ 
+@@ -53,6 +60,9 @@
+ 
+ 	virtual space_config_vector memory_space_config() const override;
+ 
++	// device_sound_interface overrides
++	virtual void sound_stream_update(sound_stream &stream) override;
++
+ 	void internal_map(address_map &map) ATTR_COLD;
+ 	void internal_data_map(address_map &map) ATTR_COLD;
+ 
+@@ -122,6 +132,28 @@
+ 	devcb_write8 m_port_out_pa;
+ 
+ 	devcb_write64 m_segment_out;
++
++	sound_stream *m_stream;
++
++	u8 m_sound_freq_div = 64;
++	u8 m_sound_clocks_per_tick = 1;
++	optional_region_ptr<u8> m_sound_effect;
++	optional_region_ptr<u8> m_sound_speed_div;
++	optional_region_ptr<u8> m_melody_rom;
++
++	bool m_sound_on;
++	bool m_sound_repeat;
++	u8 m_sound_channel;
++	u8 m_note_counter;
++	u32 m_sound_clock_counter;
++
++	u32 m_sound_pos;
++	s32 m_sound_signal;
++	u32 m_sound_rand;
++
++	// sound: LFSR-state -> frequency-divisor lookup, built at start
++	u8 m_lfsr2div[128];
++	void build_lfsr_div_table();
+ };
+ 
+ class ht1190_device : public ht1130_device
+--- a/src/mame/handheld/hh_ht11xx.cpp
++++ b/src/mame/handheld/hh_ht11xx.cpp
+@@ -119,6 +119,10 @@
+ 	m_maincpu->pp_in_cb().set_ioport(m_in_pp);
+ 	m_maincpu->pm_in_cb().set_ioport(m_in_pm);
+ 
++	m_maincpu->set_melody_rom(":melody");
++
++	m_maincpu->add_route(ALL_OUTPUTS, "speaker", 1.0);
++
+ 	SPEAKER(config, "speaker").front_center();
+ 
+ 	mcfg_svg_screen(config, 698, 1080);
+@@ -173,16 +177,16 @@
+ 
+ static INPUT_PORTS_START( brke23p2 )
+ 	PORT_START("PS")
+-	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_START ) PORT_NAME("Start / Pause")
+-	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_VOLUME_DOWN ) PORT_NAME("Mute")
+-	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_POWER_ON ) PORT_NAME("On / Off") PORT_CHANGED_MEMBER(DEVICE_SELF, FUNC(hh_ht11xx_state::input_wakeup), 0)
++	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_START ) PORT_CODE(KEYCODE_S) PORT_NAME("Start / Pause")
++	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_VOLUME_DOWN ) PORT_CODE(KEYCODE_M) PORT_NAME("Mute")
++	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_POWER_ON ) PORT_CODE(KEYCODE_P) PORT_NAME("On / Off") PORT_CHANGED_MEMBER(DEVICE_SELF, FUNC(hh_ht11xx_state::input_wakeup), 0)
+ 	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_UNUSED )
+ 
+ 	PORT_START("PP") // not a joystick, but buttons are used for directional inputs in the snake game etc.
+-	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_NAME("Rotate / Direction")
+-	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_NAME("Down / Mode")
+-	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_BUTTON3 ) PORT_NAME("Right / Speed")
+-	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_BUTTON4 ) PORT_NAME("Left / Level")
++	PORT_BIT( 0x01, IP_ACTIVE_LOW, IPT_BUTTON1 ) PORT_CODE(KEYCODE_A) PORT_NAME("Rotate / Direction")
++	PORT_BIT( 0x02, IP_ACTIVE_LOW, IPT_BUTTON2 ) PORT_CODE(KEYCODE_DOWN) PORT_NAME("Down / Mode")
++	PORT_BIT( 0x04, IP_ACTIVE_LOW, IPT_BUTTON3 ) PORT_CODE(KEYCODE_RIGHT) PORT_NAME("Right / Speed")
++	PORT_BIT( 0x08, IP_ACTIVE_LOW, IPT_BUTTON4 ) PORT_CODE(KEYCODE_LEFT) PORT_NAME("Left / Level")
+ INPUT_PORTS_END
+ 
+ 
+@@ -194,9 +198,16 @@
+ 	m_maincpu->ps_in_cb().set_ioport(m_in_ps);
+ 	m_maincpu->pp_in_cb().set_ioport(m_in_pp);
+ 
++	m_maincpu->set_melody_rom(":melody");
++
++	m_maincpu->set_sound_clocks_per_tick(8); // 1 MHz oscillator, 125 kHz CPU ticks
++	m_maincpu->set_sound_speed_div(":sound_speed");
++	m_maincpu->set_sound_effect(":sound_effect");
++	m_maincpu->add_route(ALL_OUTPUTS, "speaker", 0.20);
++
+ 	SPEAKER(config, "speaker").front_center();
+ 
+-	mcfg_svg_screen(config, 755, 1080);
++	mcfg_svg_screen(config, 252, 360);
+ }
+ 
+ 
+@@ -207,6 +218,31 @@
+ 	ROM_REGION( 0x280, "melody", 0 )
+ 	ROM_LOAD( "e23plusmarkii96in1.srom", 0x000, 0x280, CRC(591a8a21) SHA1(f039359e8e1d1bf75581a4c852b263c8c140e072) )
+ 
++	// E-23 Plus Mark II mask options, from the BrickEmuPy device description (CC0).
++	ROM_REGION( 0x10, "sound_speed", ROMREGION_ERASE00 )
++	ROM_FILL( 0x00, 1, 0x07 )
++	ROM_FILL( 0x01, 1, 0x29 )
++	ROM_FILL( 0x02, 1, 0x67 )
++	ROM_FILL( 0x03, 1, 0x1f )
++	ROM_FILL( 0x04, 1, 0x3f )
++	ROM_FILL( 0x05, 1, 0x3f )
++	ROM_FILL( 0x06, 1, 0x6d )
++	ROM_FILL( 0x07, 1, 0x1f )
++	ROM_FILL( 0x08, 1, 0x7b )
++	ROM_FILL( 0x09, 1, 0x77 )
++	ROM_FILL( 0x0a, 1, 0x01 )
++	ROM_FILL( 0x0b, 1, 0x25 )
++	ROM_FILL( 0x0c, 1, 0x11 )
++	ROM_FILL( 0x0d, 1, 0x72 )
++	ROM_FILL( 0x0e, 1, 0x0b )
++	ROM_FILL( 0x0f, 1, 0x0b )
++
++	ROM_REGION( 0x10, "sound_effect", ROMREGION_ERASE00 )
++	ROM_FILL( 0x03, 1, 0x01 )
++	ROM_FILL( 0x04, 1, 0x01 )
++	ROM_FILL( 0x05, 1, 0x01 )
++	ROM_FILL( 0x0b, 1, 0x01 )
++
+ 	ROM_REGION( 160500, "screen", 0)
+ 	ROM_LOAD( "brke23p2.svg", 0, 160500, CRC(9edf8aab) SHA1(f2ab907d23517612196648f1b5b0cb9b4a1ab3bd) )
+ ROM_END
+@@ -287,6 +323,9 @@
+ void hh_ht1130_state::piko55(machine_config &config)
+ {
+ 	ht1130_common(config);
++	m_maincpu->set_sound_freq_div(64);
++	m_maincpu->set_sound_effect(":sound_effect");
++	m_maincpu->set_sound_speed_div(":sound_speed");
+ }
+ 
+ 
+@@ -297,6 +336,13 @@
+ 	ROM_REGION( 0x280, "melody", 0 )
+ 	ROM_LOAD( "keychain55in1.srom", 0x000, 0x280, CRC(5667eb80) SHA1(4aee372f87a988ae46790538f4435c4a249e3686) )
+ 
++	ROM_REGION( 0x10, "sound_effect", 0 )
++	ROM_FILL( 0x00, 0x0c, 0x00 )
++	ROM_FILL( 0x0c, 0x04, 0x01 )
++
++	ROM_REGION( 0x10, "sound_speed", 0 )
++	ROM_FILL( 0x00, 0x10, 0x01 )
++
+ 	ROM_REGION( 85508, "screen", 0)
+ 	ROM_LOAD( "keychain55in1.svg", 0, 85508, CRC(9ab6dd67) SHA1(a4365a00204bf4e376f28600c0b87289bda0cbb0) )
+ ROM_END
+@@ -312,6 +358,6 @@
+ *******************************************************************************/
+ 
+ //    YEAR  NAME        PARENT  COMPAT  MACHINE   INPUT     CLASS            INIT        COMPANY,       FULLNAME,                                   FLAGS
+-CONS( 1993, brke23p2,   0,      0,      brke23p2, brke23p2, hh_ht1190_state, empty_init, "E-Star",      "Brick Game 96 in 1 (E-23 Plus Mark II)",   MACHINE_IMPERFECT_TIMING | MACHINE_NO_SOUND ) // some other dieshots have 1996 on them, it is also possible the software is from Holtek
+-CONS( 199?, ga888,      0,      0,      ga888,    ga888,    hh_ht1130_state, empty_init, "<unknown>",   "Block Game & Echo Key GA888",              MACHINE_IMPERFECT_TIMING | MACHINE_NO_SOUND ) // clone of Tetris Jr?
+-CONS( 199?, piko55,     0,      0,      piko55,   piko55,   hh_ht1130_state, empty_init, "Gametech",    "Pikorin 55",                               MACHINE_IMPERFECT_TIMING | MACHINE_NO_SOUND )
++CONS( 1993, brke23p2,   0,      0,      brke23p2, brke23p2, hh_ht1190_state, empty_init, "E-Star",      "Brick Game 96 in 1 (E-23 Plus Mark II)",   MACHINE_IMPERFECT_TIMING ) // some other dieshots have 1996 on them, it is also possible the software is from Holtek
++CONS( 199?, ga888,      0,      0,      ga888,    ga888,    hh_ht1130_state, empty_init, "<unknown>",   "Block Game & Echo Key GA888",              MACHINE_IMPERFECT_TIMING ) // clone of Tetris Jr?
++CONS( 199?, piko55,     0,      0,      piko55,   piko55,   hh_ht1130_state, empty_init, "Gametech",    "Pikorin 55",                               MACHINE_IMPERFECT_TIMING )

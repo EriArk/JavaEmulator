@@ -48,5 +48,13 @@
         <item>High contrast</item>
         <item>Ocean</item>
         <item>Amber</item>
+        <item>AMOLED</item>
     </string-array>
+    <string name="settings_layout_title">Appearance / Layout</string>
+    <string name="settings_game_area_portrait_title">Portrait game area</string>
+    <string name="settings_game_area_landscape_title">Landscape game area</string>
+    <string name="settings_menu_orientation_title">Menu orientation</string>
+    <string name="settings_portrait_menu_margin_title">Portrait menu margin</string>
+    <string name="settings_reset_menu_margin_title">Reset portrait menu margin</string>
+    <string name="settings_library_storage_title">Library storage location</string>
 </resources>

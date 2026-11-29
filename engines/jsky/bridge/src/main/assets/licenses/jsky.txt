@@ -1,0 +1,5 @@
+J-SKY sound: Andreas Wendorf's Yamaha SMAF player (Apache-2.0), as adapted by libinfinisound.
+https://github.com/infiniforge/libinfinisound/tree/d5614c6b477c184b421f1c2a85dd0401e7c440c3/audio-processing/src/main/cpp/third_party/smaf
+Sharp J-SH51 sticker: adapted from the photograph by ひおお, CC BY-SA 3.0.
+https://commons.wikimedia.org/wiki/File:J-SH51.JPG
+https://creativecommons.org/licenses/by-sa/3.0/

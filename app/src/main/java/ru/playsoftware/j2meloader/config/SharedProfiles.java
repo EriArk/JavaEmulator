@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package ru.playsoftware.j2meloader.config;
 
+import ru.playsoftware.j2meloader.input.TouchDeck;
 import android.util.AtomicFile;
 import com.google.gson.*;
 import java.io.*;
@@ -17,10 +18,10 @@ public final class SharedProfiles {
     private static final String[] LCD_FIELDS = {"ScreenEffect", "ScreenEffectIntensity", "ScreenshotWithEffect"};
     public static final String[] FIELDS = {"touchLayout", "touchKeypadOverlay", "touchSize", "touchTheme",
             "touchOpacity", "touchPortraitReach", "touchLandscapeReach", "touchPlacements",
-            "touchGamepadMappings", "extraTouchButtons", "TouchVisibility", "VirtualKeyboardFeedback", "platformTouchMappings"};
+            "touchGamepadMappings", "extraTouchButtons", "TouchVisibility", "VirtualKeyboardFeedback", "platformTouchMappings", "compactGameBar", "splitDpadLeft"};
     public static final String[] LABELS = {"Touch layout", "Keypad placement", "Button size", "Button theme",
             "Button opacity", "Portrait reach", "Landscape reach", "Control positions",
-            "Touch key mappings", "Extra buttons", "On-screen buttons", "Tactile feedback", "Platform button mappings"};
+            "Touch key mappings", "Extra buttons", "On-screen buttons", "Tactile feedback", "Platform button mappings", "Compact game toolbar", "D-pad on the left"};
     public static final Store CONTROLS = new Store(false, FILE, FIELDS, LABELS);
     public static final Store GRAPHICS = new Store(true, GRAPHICS_FILE,
             new String[]{"ScreenScaleType", "ScreenScaleRatio", "ScreenGravity", "ScreenRotation", "Orientation",
@@ -30,8 +31,8 @@ public final class SharedProfiles {
                     "Background color", "Smoothing", "Retro shader", "FSR upscaling", "FSR sharpness",
                     "Frame interpolation", "LCD filter", "LCD intensity", "Screenshot filter", "Mophun capture image"});
     public static final Store PHYSICAL = new Store(false, PHYSICAL_FILE,
-            new String[]{"KeyMappings", "KeyMappingProfiles", "ActiveKeyMappingProfile"},
-            new String[]{"Physical bindings", "Mapping presets", "Active mapping preset"});
+            new String[]{"KeyMappings", "KeyMappingProfiles", "ActiveKeyMappingProfile", "PlaydateCrankStick"},
+            new String[]{"Physical bindings", "Mapping presets", "Active mapping preset", "Playdate crank stick"});
     public static final class Entry {
         public String id, name, importedFrom;
         @com.google.gson.annotations.JsonAdapter(SharedValuesAdapter.class)
@@ -130,7 +131,7 @@ public final class SharedProfiles {
                                 throw new IOException("Invalid physical mapping preset");
                     }
                 }
-                if(p.touchLayout!=null && (p.touchLayout<0 || p.touchLayout>1))throw new IOException("Shared profiles support Phone keypad and Gamepad layouts. Legacy layouts remain per game.");
+                if(p.touchLayout!=null && (p.touchLayout<0 || p.touchLayout>1 && p.touchLayout!=TouchDeck.SPLIT))throw new IOException("Choose a shared touch layout. Legacy layouts are saved per game.");
                 if(p.extraTouchButtons!=null){
                     if(p.extraTouchButtons.size()>ru.playsoftware.j2meloader.input.ExtraTouchButton.LIMIT)throw new IOException("Too many extra buttons");
                     HashSet<String> ids=new HashSet<>();
@@ -167,7 +168,13 @@ public final class SharedProfiles {
         }
         /** Existing game files become explicit overrides, never silently adopted into defaults. */
         public void resolve(ProfileModel p,boolean existing){
-            if(!settings(p)){setSettings(p,true);setOverrides(p,existing?values(p):new JsonObject());}
+            if(!settings(p)){
+                setSettings(p,true);
+                JsonObject legacy = existing ? values(p) : new JsonObject();
+                // Legacy controller configs only contained the three binding fields.
+                if (physical && p.playdateCrankStick == 0) legacy.remove("PlaydateCrankStick");
+                setOverrides(p,legacy);
+            }
             if(overrides(p)==null)setOverrides(p,new JsonObject());
             setOverrides(p,filtered(overrides(p)));
             try{
@@ -186,16 +193,27 @@ public final class SharedProfiles {
             if(!settings(p)) {setSettings(p,true);setOverrides(p,values(p));}
             if(overrides(p)==null)setOverrides(p,new JsonObject());
             JsonObject now=values(p);
-            if (physical && snapshot(p)!=null && !now.equals(snapshot(p))) {
-                // Preset list, selected index and effective map form one atomic setting.
-                setOverrides(p,now.deepCopy());
+            if (physical && snapshot(p)!=null) {
+                // Save the binding table, presets and selected index as one unit.
+                for (int i=0; i<3; i++) {
+                    if (Objects.equals(now.get(FIELDS[i]), snapshot(p).get(FIELDS[i]))) continue;
+                    for (int j=0; j<3; j++) overrides(p).add(FIELDS[j], now.get(FIELDS[j]));
+                    break;
+                }
             }
             if(snapshot(p)!=null)for(String key:FIELDS)
                 if(!Objects.equals(now.get(key),snapshot(p).get(key)))overrides(p).add(key,now.get(key).deepCopy());
             setSnapshot(p,now);
         }
         public void assign(ProfileModel p,String id,Catalog c){capture(p);setProfileId(p,id);refresh(p,c);}
-        public void clear(ProfileModel p,String key,Catalog c){capture(p);if(key==null || physical)setOverrides(p,new JsonObject());else overrides(p).remove(key);refresh(p,c);}
+        public void clear(ProfileModel p,String key,Catalog c){
+            capture(p);
+            if(key==null) setOverrides(p,new JsonObject());
+            else if(physical && !key.equals("PlaydateCrankStick")) {
+                for (int i=0; i<3; i++) overrides(p).remove(FIELDS[i]);
+            } else overrides(p).remove(key);
+            refresh(p,c);
+        }
         private void refresh(ProfileModel p,Catalog c){JsonObject b=base(c,profileId(p));overlay(b,overrides(p));applyValues(p,b);setSnapshot(p,values(p));}
         public ProfileModel editor(Catalog c,String id){ProfileModel p=new ProfileModel();applyValues(p,base(c,id));return p;}
         public String source(ProfileModel p,String key,Catalog c){

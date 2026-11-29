@@ -64,6 +64,15 @@ public class KeyMapper {
 	private static final SparseIntArray gameActionToKeyCode = new SparseIntArray();
 	private static SparseIntArray androidToMIDP;
 	private static int layoutType;
+    private static int[] carrierKeyCodes;
+    private static final int[] EZPLUS_KEYS = {UP, DOWN, LEFT, RIGHT, FIRE, KEY_SOFT_LEFT, KEY_SOFT_RIGHT};
+    private static final int[] JPHONE_NATIVE = {KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_FIRE, KEY_SOFT_LEFT, KEY_SOFT_RIGHT};
+    private static final int[] JPHONE_GUEST = {UP, DOWN, LEFT, RIGHT, FIRE, -21, -22};
+
+    private static int translateCarrierKey(int code, int[] from, int[] to) {
+        for (int i = 0; i < from.length; i++) if (code == from[i]) return to[i];
+        return code;
+    }
 
 	static {
 		keyCodeToGameAction.put(KEY_NUM0, 0);
@@ -184,6 +193,7 @@ public class KeyMapper {
 	}
 
 	public static int convertKeyCode(int keyCode) {
+		if (carrierKeyCodes != null) return translateCarrierKey(keyCode, JPHONE_NATIVE, carrierKeyCodes);
 		if (layoutType == DEFAULT_LAYOUT) {
 			return keyCode;
 		}
@@ -191,7 +201,20 @@ public class KeyMapper {
 	}
 
 	public static void setKeyMapping(ProfileModel params) {
-		layoutType = params.keyCodesLayout;
+		setKeyMapping(params, false);
+    }
+
+    public static void setKeyMapping(ProfileModel params, boolean jPhone) {
+        setKeyMapping(params, jPhone, false);
+    }
+
+    public static void setKeyMapping(ProfileModel params, boolean jPhone, boolean ezplus) {
+        layoutType = params.keyCodesLayout;
+        carrierKeyCodes = null;
+        if (layoutType == DEFAULT_LAYOUT) {
+            if (ezplus) carrierKeyCodes = EZPLUS_KEYS;
+            else if (jPhone) carrierKeyCodes = JPHONE_GUEST;
+        }
 		SparseIntArray map = getDefaultKeyMap();
 		params.ensureKeyMappingProfiles();
 		SparseIntArray customKeyMap = params.getActiveKeyMappings();
@@ -205,15 +228,18 @@ public class KeyMapper {
 	}
 
 	public static int getKeyCode(int gameAction) {
-		return gameActionToKeyCode.get(gameAction, Integer.MAX_VALUE);
+		int key = gameActionToKeyCode.get(gameAction, Integer.MAX_VALUE);
+        return carrierKeyCodes != null ? translateCarrierKey(key, JPHONE_NATIVE, carrierKeyCodes) : key;
 	}
 
 	public static int getGameAction(int keyCode) {
-		return keyCodeToGameAction.get(keyCode, 0);
+		if (carrierKeyCodes != null) keyCode = translateCarrierKey(keyCode, carrierKeyCodes, JPHONE_NATIVE);
+        return keyCodeToGameAction.get(keyCode, 0);
 	}
 
 	public static String getKeyName(int keyCode) {
-		String name = keyCodeToKeyName.get(keyCode);
+		if (carrierKeyCodes != null) keyCode = translateCarrierKey(keyCode, carrierKeyCodes, JPHONE_NATIVE);
+        String name = keyCodeToKeyName.get(keyCode);
 		if (name == null) {
 			if (Character.isValidCodePoint(keyCode)) {
 				name = new String(Character.toChars(keyCode));

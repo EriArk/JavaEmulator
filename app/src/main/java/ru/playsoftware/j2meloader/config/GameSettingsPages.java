@@ -1,6 +1,8 @@
 /* Copyright 2026. Licensed under the Apache License, Version 2.0. */
 package ru.playsoftware.j2meloader.config;
 
+import ru.playsoftware.j2meloader.ui.AppPalette;
+import ru.playsoftware.j2meloader.input.TouchDeck;
 import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.input.GameMenuDialog;
@@ -10,9 +12,12 @@ public final class GameSettingsPages {
     public interface Host {
         void preview(ProfileModel draft);
         void mapping(ProfileModel draft, Runnable back);
+        default boolean touchZonesAvailable() { return false; }
+        default android.graphics.Bitmap touchZoneFrame() { return null; }
         void advanced();
         void back();
         default void legacyControls() { advanced(); }
+        default boolean supportsCompactBar() { return false; }
         default boolean mophunTuning() { return true; }
     }
     private final GameMenuDialog menu;
@@ -50,6 +55,9 @@ public final class GameSettingsPages {
     public void display() {
         menu.page(menu.text(R.string.game_display));
         profileAction(this::display, SharedProfiles.GRAPHICS);
+        if (draft.platformControls == ru.playsoftware.j2meloader.input.PlatformControls.forEngine("pewpew"))
+            menu.choice("LED matrix", new String[]{"PewPew Lite · four colors", "PewPew 10 · red"}, draft.pewStandalone ? 1 : 0,
+                    i -> draft.pewStandalone = i == 1);
         frameRateChoice();
         if (speedAvailable()) speedChoice(menu, draft);
         menu.choice(menu.text(R.string.game_picture_size), menu.labels(R.array.game_picture_sizes), clamp(draft.screenScaleType, 4),
@@ -103,6 +111,12 @@ public final class GameSettingsPages {
         footer();
     }
 
+    static void crankStickChoice(GameMenuDialog menu, ProfileModel draft) {
+        if (draft.platformControls == ru.playsoftware.j2meloader.input.PlatformControls.forEngine("playdate"))
+            menu.choice("Crank stick", new String[]{"Right stick", "Left stick", "Buttons only"},
+                    clamp(draft.playdateCrankStick, 3), i -> draft.playdateCrankStick = i);
+    }
+
     public void controls() {
         menu.page(menu.text(R.string.game_controls));
         profileAction(this::controls);
@@ -111,23 +125,30 @@ public final class GameSettingsPages {
                 i -> draft.controlMode = i);
         menu.choice(menu.text(R.string.game_touch_visibility), menu.labels(R.array.game_touch_visibility_modes), draft.getTouchVisibility(),
                 i -> draft.touchVisibility = i);
+        if (!BuildConfig.HANDHELD_MODE && (javaGame || host.supportsCompactBar()))
+            menu.toggle(menu.text(R.string.compact_game_bar), draft.compactGameBar, enabled -> draft.compactGameBar = enabled);
         if (javaGame && BuildConfig.ASHA_PROBE)
             menu.toggle(menu.text(R.string.game_nokia_gesture_keys), draft.nokiaGestureKeys, value -> draft.nokiaGestureKeys = value);
         menu.action(menu.text(R.string.game_controller_mapping), R.drawable.ic_action_keyboard, () -> host.mapping(draft, this::controls));
+        crankStickChoice(menu, draft);
+        if (host.touchZonesAvailable()) menu.action(menu.text(R.string.controller_touch_zones), R.drawable.ic_baseline_tune_24,
+                () -> ru.playsoftware.j2meloader.input.TouchZoneEditor.show(menu.getContext(), draft, host.touchZoneFrame()));
         menu.action(menu.text(R.string.game_fast_forward), android.R.drawable.ic_media_ff, () -> fastForward(this::controls));
         if (!BuildConfig.HANDHELD_MODE) {
             if (javaGame) menu.action(menu.getContext().getString(R.string.game_shortcut_appearance), R.drawable.ic_baseline_tune_24,
                     () -> gameShortcuts(this::controls));
-            int layout = draft.touchLayout == null ? 0 : clamp(draft.touchLayout, javaGame ? 3 : 2);
+            int layout = draft.touchLayout == null ? 0 : clamp(draft.touchLayout, 4);
             String[] layouts = javaGame ? menu.labels(R.array.game_touch_layouts) : ru.playsoftware.j2meloader.input.PlatformControls.layoutNames(draft, menu.labels(R.array.game_native_touch_layouts));
-            menu.choice(menu.text(R.string.game_touch_layout), layouts, draft.platformControls == null ? layout : ru.playsoftware.j2meloader.input.PlatformControls.layoutChoice(draft), i -> {
-                if (draft.platformControls == null) draft.touchLayout = i;
+            menu.choice(menu.text(R.string.game_touch_layout), layouts, javaGame && draft.platformControls == null ? layout : ru.playsoftware.j2meloader.input.PlatformControls.layoutChoice(draft), i -> {
+                if (javaGame && draft.platformControls == null) draft.touchLayout = i;
                 else ru.playsoftware.j2meloader.input.PlatformControls.selectLayout(draft, i);
                 controls();
             });
             menu.toggle(menu.text(R.string.game_feedback), draft.vkFeedback, value -> draft.vkFeedback = value);
-            if (layout == 0) menu.choice(menu.text(R.string.game_keypad_placement), menu.labels(R.array.game_keypad_placements),
+            if (layout == 0 || layout == TouchDeck.SPLIT) menu.choice(menu.text(R.string.game_keypad_placement), menu.labels(R.array.game_keypad_placements),
                     draft.touchKeypadOverlay ? 1 : 0, i -> { draft.touchKeypadOverlay = i == 1; controls(); });
+            if (layout == TouchDeck.SPLIT)
+                menu.toggle(menu.text(R.string.split_dpad_left), draft.splitDpadLeft, enabled -> draft.splitDpadLeft = enabled);
             if (layout == 2) {
                 if (!live || legacyActive) menu.action(menu.text(R.string.game_legacy_editor), R.drawable.ic_action_keyboard, host::legacyControls);
                 controlsFooter(); return;
@@ -170,7 +191,7 @@ public final class GameSettingsPages {
     }
 
     private void contrastOpacityNotice() {
-        if ("contrast".equals(ru.playsoftware.j2meloader.ui.AppPalette.selected(menu.getContext())))
+        if ("contrast".equals(AppPalette.selected(menu.getContext())))
             menu.message(menu.getContext().getString(R.string.touch_contrast_opacity));
     }
 
@@ -305,6 +326,7 @@ public final class GameSettingsPages {
     public static void frameRateChoice(GameMenuDialog menu, ProfileModel draft, boolean javaGame) {
         java.util.ArrayList<Integer> values = new java.util.ArrayList<>();
         java.util.Collections.addAll(values, 0, 15, 20, 25, 30, 50, 60);
+        menu.toggle(menu.text(R.string.PREF_SHOW_FPS), draft.showFps, value -> draft.showFps = value);
         int current = javaGame ? Math.max(0, draft.fpsLimit) : draft.getNativeFpsLimit();
         if (!values.contains(current)) values.add(current);
         String[] labels = new String[values.size()];

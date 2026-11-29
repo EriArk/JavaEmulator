@@ -324,6 +324,216 @@
           "article": "Welback Holdings 在 1993 年推出 Mega Duck，试图成为 Game Boy 的又一位卡带掌机对手。外形似曾相识，但游戏属于独立的平台。在不同市场，它还以 Cougar Boy、Creatronic 等名称出现。不断变化的品牌让这段历史容易被忽略，而这些名字背后其实藏着一套值得保存的小型专属游戏目录。"
         }
       }
+    },
+    {
+      "id": "gp2x",
+      "device": "GP2X F100",
+      "year": "2005",
+      "maker": "GamePark Holdings",
+      "country": "KR",
+      "image": "design-concepts/platform-stickers/gp2x.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.cl.cam.ac.uk/~mr10/GP2X.html",
+        "https://www.gp2x.dev/",
+        "https://www.retroguru.com/xump/"
+      ],
+      "specs": {
+        "display": "320 × 240 px",
+        "software": "Linux",
+        "formats": "GPE / ELF"
+      },
+      "copy": {
+        "en": {
+          "headline": "A Linux handheld with room for homemade games",
+          "article": "An SD card was the link between the GP2X and a home computer. Players could copy over a folder, put the card back in the handheld and launch the program. The F100 paired an eight-way stick with four face buttons around a 320 × 240 colour screen. Its Linux system also attracted programmers with projects beyond games. Martin Richards used his handheld to run a terminal emulator, while Retroguru later brought its puzzle game Xump to the same hardware."
+        },
+        "es": {
+          "headline": "Linux en una consola de bolsillo",
+          "article": "La tarjeta SD permitía copiar una carpeta desde el ordenador y abrir el programa en la consola. La F100 combinaba una palanca de ocho direcciones con cuatro botones y una pantalla en color de 320 × 240. Martin Richards llevó un emulador de terminal a la máquina. Retroguru publicó para ella su juego de puzles Xump."
+        },
+        "pt-BR": {
+          "headline": "Uma portátil Linux para jogos caseiros",
+          "article": "Era possível copiar uma pasta do computador para o cartão SD e abrir o programa no GP2X. O F100 tinha uma alavanca de oito direções, quatro botões frontais e uma tela colorida de 320 × 240. Martin Richards adaptou um emulador de terminal para ele. A Retroguru também lançou o quebra-cabeça Xump para o aparelho."
+        },
+        "ru": {
+          "headline": "Карманный Linux для домашних игр",
+          "article": "Чтобы запустить игру на GP2X, можно было скопировать её папку с компьютера на карту SD и вернуть карту в консоль. У F100 были восьмипозиционный джойстик, четыре лицевые кнопки и цветной экран 320 × 240. Мартин Ричардс перенёс на портативку эмулятор терминала, а Retroguru выпустила для неё головоломку Xump."
+        },
+        "fr": {
+          "headline": "Linux et les jeux maison en poche",
+          "article": "Une carte SD reliait le GP2X à l’ordinateur. Il suffisait d’y copier un dossier pour emporter son programme. Le F100 associait un manche à huit directions, quatre boutons de façade et un écran couleur de 320 × 240. Martin Richards y a porté un émulateur de terminal et Retroguru y a publié son jeu de réflexion Xump."
+        },
+        "de": {
+          "headline": "Linux und selbst entwickelte Spiele für unterwegs",
+          "article": "Über die SD-Karte gelangten ganze Programmordner vom Rechner auf den GP2X. Der F100 hatte einen Achtwege-Stick, vier Aktionstasten und ein Farbdisplay mit 320 × 240 Pixeln. Martin Richards brachte einen Terminalemulator auf den Handheld. Auch das Rätselspiel Xump von Retroguru erschien für das Gerät."
+        },
+        "ja": {
+          "headline": "SDカードで持ち歩くLinuxゲーム機",
+          "article": "パソコンからSDカードにフォルダーをコピーし、GP2Xに戻せばプログラムを起動できた。F100は8方向スティックと4つのボタン、320×240ドットのカラー画面を搭載。Martin Richardsは端末エミュレーターを移植し、Retroguruはこの機種向けにパズルゲーム『Xump』を公開した。"
+        },
+        "zh-CN": {
+          "headline": "用 SD 卡装游戏的 Linux 掌机",
+          "article": "把电脑上的程序文件夹复制到 SD 卡，再将卡插回 GP2X，就能启动程序。F100 配有八向摇杆、四个正面按键和 320 × 240 彩屏。Martin Richards 为掌机移植了终端模拟器，Retroguru 后来也为它推出了解谜游戏《Xump》。"
+        }
+      }
+    },
+    {
+      "id": "wiz",
+      "device": "GP2X Wiz",
+      "year": "2009",
+      "maker": "GamePark Holdings",
+      "country": "KR",
+      "image": "design-concepts/platform-stickers/wiz.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.gp2x.dev/",
+        "https://www.fumi2kick.com/gp2xwiz/",
+        "https://www.retroguru.com/xump/"
+      ],
+      "specs": {
+        "display": "320 × 240 px",
+        "software": "Linux",
+        "formats": "GPE / ELF"
+      },
+      "copy": {
+        "en": {
+          "headline": "A Linux arcade in your pocket",
+          "article": "The Wiz put an OLED touchscreen between two sets of physical controls. A developer could distribute a game as a folder on an SD card, with its executable, music and pictures side by side. Rerofumi used that route for The Cheap Game Show: Car, a scrolling game in which a little car dodges traffic. Retroguru later released a separate Wiz build of its puzzle game Xump."
+        },
+        "es": {
+          "headline": "Una recreativa de bolsillo",
+          "article": "La Wiz tenía una pantalla táctil OLED entre dos grupos de botones. En la tarjeta SD se guardaban juntos el programa, las imágenes y la música. Rerofumi distribuyó así su juego de coches The Cheap Game Show: Car. Retroguru también publicó una versión de Xump para la Wiz."
+        },
+        "pt-BR": {
+          "headline": "Um fliperama Linux de bolso",
+          "article": "O Wiz tinha uma tela OLED sensível ao toque entre dois conjuntos de botões. Os jogos podiam ser distribuídos em pastas para o cartão SD, com músicas e imagens junto do executável. Rerofumi publicou assim The Cheap Game Show: Car. A Retroguru também lançou uma edição de Xump para o Wiz."
+        },
+        "ru": {
+          "headline": "Карманные аркады на Linux",
+          "article": "У Wiz между двумя группами кнопок был сенсорный OLED-экран. Автор мог раздать игру одной папкой для карты SD, положив рядом программу, музыку и графику. Так распространялась The Cheap Game Show: Car от Rerofumi, где маленький автомобиль уворачивается от встречных машин. Retroguru тоже выпустила отдельную версию Xump для Wiz."
+        },
+        "fr": {
+          "headline": "Une borne Linux de poche",
+          "article": "La Wiz plaçait un écran tactile OLED entre deux groupes de boutons. Le programme, les images et la musique tenaient dans un dossier sur carte SD. Rerofumi a distribué ainsi The Cheap Game Show: Car, un jeu où une voiture évite la circulation. Retroguru a aussi publié une version de Xump pour la Wiz."
+        },
+        "de": {
+          "headline": "Ein Linux-Spielautomat für unterwegs",
+          "article": "Die Wiz hatte einen OLED-Touchscreen zwischen zwei Tastenfeldern. Spiele ließen sich als Ordner mit Programm, Musik und Bildern auf eine SD-Karte kopieren. So erschien Rerofumis The Cheap Game Show: Car, in dem ein kleines Auto dem Verkehr ausweicht. Retroguru veröffentlichte auch eine eigene Wiz-Fassung von Xump."
+        },
+        "ja": {
+          "headline": "ポケットの中のLinuxゲーム機",
+          "article": "Wizは有機ELタッチ画面の両側に操作ボタンを備えていた。SDカードのフォルダーに実行ファイルと音楽、画像をまとめてゲームを配布できた。れろふみの『The Cheap Game Show: Car』では、小さな車を上下に動かして敵をかわす。Retroguruも『Xump』のWiz版を公開した。"
+        },
+        "zh-CN": {
+          "headline": "口袋里的 Linux 街机",
+          "article": "Wiz 的 OLED 触摸屏两侧都有实体按键。开发者可以把程序、音乐和图像放进同一个文件夹，让玩家复制到 SD 卡。Rerofumi 的《The Cheap Game Show: Car》便采用这种方式发行，玩家操纵小车躲避迎面而来的车辆。Retroguru 也为 Wiz 制作了专用的《Xump》版本。"
+        }
+      }
+    },
+    {
+      "id": "caanoo",
+      "device": "Caanoo",
+      "year": "2010",
+      "maker": "GamePark Holdings",
+      "country": "KR",
+      "image": "design-concepts/platform-stickers/caanoo.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.gerwiki.de/_media/caanoo_usermanual_v.1.0_eng.pdf",
+        "https://www.retroguru.com/xump/"
+      ],
+      "specs": {
+        "display": "320 × 240 px",
+        "software": "Linux",
+        "formats": "GPE / ELF"
+      },
+      "copy": {
+        "en": {
+          "headline": "A thumbstick for a tiny puzzle",
+          "article": "On the Caanoo, your left thumb rested on an analog stick and your right hand could reach for a stylus. GamePark Holdings put both controls on its Linux handheld in 2010. Games lived on an SD card alongside their folders of music and artwork. Retroguru made a dedicated Caanoo edition of Xump, a puzzle in which a small robot clears tiles from platforms hanging over a void."
+        },
+        "ru": {
+          "headline": "Стиком по исчезающим плиткам",
+          "article": "В 2010 году GamePark Holdings выпустила Caanoo с аналоговым стиком под левым большим пальцем и сенсорным экраном для стилуса. Игры вместе с музыкой и графикой хранились на SD-карте. В отдельной версии Xump для Caanoo маленький робот убирает плитки над пропастью."
+        },
+        "es": {
+          "headline": "Un pequeño robot sobre el vacío",
+          "article": "La Caanoo de GamePark Holdings combinaba una palanca analógica con una pantalla táctil. Los juegos se copiaban a una tarjeta SD. Retroguru publicó una edición de Xump en la que un pequeño robot retira baldosas suspendidas sobre el vacío."
+        },
+        "pt-BR": {
+          "headline": "Um robô sobre o abismo",
+          "article": "A Caanoo tinha um controle analógico à esquerda e uma tela sensível ao toque. Os jogos ficavam no cartão SD. Na edição de Xump para Caanoo, um pequeno robô precisa remover os ladrilhos de plataformas suspensas sobre o vazio."
+        },
+        "fr": {
+          "headline": "Au bord du vide",
+          "article": "La Caanoo associait un stick analogique à un écran tactile utilisable au stylet. Les jeux se copiaient sur une carte SD. Dans la version de Xump signée Retroguru, un petit robot doit faire disparaître les dalles de plateformes suspendues dans le vide."
+        },
+        "de": {
+          "headline": "Ein kleiner Roboter über dem Abgrund",
+          "article": "Beim Caanoo lag der Analogstick unter dem linken Daumen. Für den Touchscreen gab es einen Stift. Spiele kamen auf die SD-Karte. Retroguru veröffentlichte eine eigene Version von Xump, in der ein kleiner Roboter Platten über einem Abgrund abräumt."
+        },
+        "ja": {
+          "headline": "足場を消す小さなロボット",
+          "article": "Caanooは左側にアナログスティックを備え、タッチ画面をスタイラスでも操作できた。ゲームは音楽や画像と一緒にSDカードに保存する。Retroguruが移植した『Xump』では、小さなロボットが宙に浮く足場のタイルを消していく。"
+        },
+        "zh-CN": {
+          "headline": "悬空平台上的小机器人",
+          "article": "Caanoo 的左侧是模拟摇杆，屏幕则支持触控笔。玩家把游戏和配套的音乐、图像一起存入 SD 卡。Retroguru 为它推出了专用版《Xump》，让玩家操纵小机器人，清除悬空平台上的地砖。"
+        }
+      }
+    },
+    {
+      "id": "gnex",
+      "device": "GVM / GNEX",
+      "year": "2004",
+      "maker": "Sinjisoft",
+      "country": "KR",
+      "image": "design-concepts/platform-stickers/gnex.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/kosooyoul/gnex-push-stone",
+        "https://github.com/ALEXGREENCH/KPEX100-Reunion/blob/main/doc/gvm-gnex-lineage.md",
+        "https://game.donga.com/22554/"
+      ],
+      "specs": {
+        "software": "Mobile C",
+        "formats": "SGS"
+      },
+      "copy": {
+        "en": {
+          "headline": "Puzzles for a phone keypad",
+          "article": "Sinjisoft’s GVM and its successor GNEX let developers write games in Mobile C for Korean mobile phones. A compiler packed the program and its graphics into an SGS file. Players used the number keys, direction keys and soft keys of the handset. In 2009 one developer used those tools to make Push Stone. Its small characters and blocks fit on a portrait screen, and its source and compiled game survive together."
+        },
+        "ru": {
+          "headline": "Головоломки для телефонной клавиатуры",
+          "article": "В Корее разработчики писали игры для GVM и GNEX на Mobile C. Компилятор собирал программу и графику в файл SGS. Игрок управлял персонажем стрелками, цифрами и софт-клавишами телефона. В 2009 году так появилась головоломка Push Stone. Автор сохранил исходники вместе с готовой игрой."
+        },
+        "es": {
+          "headline": "Puzles para un teclado de teléfono",
+          "article": "GVM y GNEX permitían crear juegos en Mobile C para teléfonos coreanos. El compilador reunía el programa y los gráficos en un archivo SGS. Push Stone, de 2009, conserva tanto su código fuente como el juego compilado."
+        },
+        "pt-BR": {
+          "headline": "Quebra-cabeças de bolso",
+          "article": "Com GVM e GNEX, desenvolvedores escreviam jogos em Mobile C para celulares coreanos. O compilador reunia programa e gráficos em um arquivo SGS. O autor de Push Stone preservou o código-fonte e o jogo compilado de 2009."
+        },
+        "fr": {
+          "headline": "Des puzzles au clavier",
+          "article": "Les développeurs écrivaient en Mobile C pour les téléphones coréens équipés de GVM ou GNEX. Le compilateur réunissait programme et graphismes dans un fichier SGS. Le code source et la version compilée de Push Stone, sorti en 2009, ont été conservés ensemble."
+        },
+        "de": {
+          "headline": "Rätsel auf der Handytastatur",
+          "article": "Mit GVM und GNEX schrieben Entwickler Spiele für koreanische Handys in Mobile C. Der Compiler packte Programm und Grafik in eine SGS-Datei. Von Push Stone aus dem Jahr 2009 sind sowohl der Quelltext als auch das fertige Spiel erhalten."
+        },
+        "ja": {
+          "headline": "携帯電話のキーで解くパズル",
+          "article": "韓国の携帯電話向けに、開発者はMobile CでGVMやGNEX用のゲームを書いた。コンパイラはプログラムと画像をSGSファイルにまとめた。2009年のパズル『Push Stone』はソースコードと実行ファイルの両方が残っている。"
+        },
+        "zh-CN": {
+          "headline": "用手机按键解谜",
+          "article": "韩国开发者使用 Mobile C 为 GVM 和 GNEX 手机编写游戏。编译器把程序和图像打包成 SGS 文件，玩家用方向键、数字键和软键操作。2009 年的《Push Stone》同时保留了源代码和编译好的游戏。"
+        }
+      }
     }
   ]
 }

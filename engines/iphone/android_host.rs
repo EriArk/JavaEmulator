@@ -108,3 +108,14 @@ pub extern "system" fn Java_io_github_eriark_abyssme_iphone_IphoneActivity_setGu
     clock.anchor();
     clock.percent = percent.max(1) as u32;
 }
+
+static PRESENTATIONS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub fn presented() {
+    PRESENTATIONS.fetch_add(1, Ordering::Relaxed);
+}
+#[no_mangle]
+pub extern "system" fn Java_io_github_eriark_abyssme_iphone_IphoneActivity_presentations(
+    _: *mut c_void, _: *mut c_void,
+) -> i64 {
+    PRESENTATIONS.load(Ordering::Relaxed) as i64
+}

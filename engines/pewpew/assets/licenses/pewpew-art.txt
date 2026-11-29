@@ -1,0 +1,4 @@
+PewPew Lite FeatherWing illustration, Radomir Dopieralski, 2017.
+Source: https://github.com/pypewpew/pewpew/blob/4d3036f74d92f02ab050f89cbdd8bfb1aba347e3/docs/pewpewlite/pew.svg
+Rendered and resized for the platform tile. CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/

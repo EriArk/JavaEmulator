@@ -19,6 +19,7 @@
 
 package javax.microedition.shell;
 
+import javax.microedition.lcdui.overlay.FpsCounter;
 import static ru.playsoftware.j2meloader.util.Constants.*;
 
 import android.annotation.SuppressLint;
@@ -97,12 +98,14 @@ import ru.playsoftware.j2meloader.input.SettingsPreviewBar;
 import ru.playsoftware.j2meloader.databinding.ActivityMicroBinding;
 import ru.playsoftware.j2meloader.diagnostics.LaunchDiagnostics;
 import ru.playsoftware.j2meloader.input.ControllerInput;
+import ru.playsoftware.j2meloader.input.ControllerZones;
 import ru.playsoftware.j2meloader.input.ControllerMapperView;
 import ru.playsoftware.j2meloader.util.Constants;
 import ru.playsoftware.j2meloader.util.LogUtils;
 import ru.playsoftware.j2meloader.util.Screenshots;
 
 public class MicroActivity extends AppCompatActivity {
+    private FpsCounter fpsHud;
 	private static final int ORIENTATION_DEFAULT = 0;
 	private static final int ORIENTATION_AUTO = 1;
 	private static final int ORIENTATION_PORTRAIT = 2;
@@ -284,8 +287,23 @@ public class MicroActivity extends AppCompatActivity {
 		binding.gameDisplayButton.setOnClickListener(v -> { openOptionsMenu(); showDisplayPage(); });
 		fastForward = new ru.playsoftware.j2meloader.input.FastForwardControl(binding.midletFrame,
 				microLoader.getTouchSettings(), GuestTime::available, GuestTime::speed, Canvas::setLimitFps, true);
+        controllerInput.touchZones(new ControllerZones(
+                () -> current instanceof Canvas && ((Canvas) current).hasPointerEvents() && microLoader != null
+                        ? microLoader.getTouchSettings().controllerTouchZones : null, new ControllerZones.Surface() {
+            public int width() { return ((Canvas) current).getWidth(); }
+            public int height() { return ((Canvas) current).getHeight(); }
+            public int contacts() { return ((Canvas) current).controllerContacts(); }
+            public void pointer(int slot,int action,int x,int y) { ((Canvas) current).controllerPointer(slot,action,x,y); }
+        }));
 		controllerInput.shortcut(fastForward::binding, fastForward::button);
-		if (!BuildConfig.HANDHELD_MODE) gameChrome = new ru.playsoftware.j2meloader.input.GameChrome(binding.midletFrame, microLoader.getTouchSettings());
+		fpsHud = new FpsCounter(binding.midletFrame, () -> current instanceof Canvas ? ((Canvas) current).presentedFrames() : 0);
+		if (!BuildConfig.HANDHELD_MODE) {
+            gameChrome = new ru.playsoftware.j2meloader.input.GameChrome(binding.midletFrame, microLoader.getTouchSettings());
+            if (vk != null) gameChrome.bindKeypad(vk.getTouchDeck(), () -> {
+                updateControllerMode();
+                vk.refreshTouchLayout();
+            });
+        }
 		fastForward.changed(() -> { if (gameChrome != null) gameChrome.render(); });
 		devices = new ru.playsoftware.j2meloader.input.DeviceControls(this, this::releaseControllerState,
 				this::updateControllerMode, this::controllerDisconnected);
@@ -365,6 +383,7 @@ public class MicroActivity extends AppCompatActivity {
 		VirtualKeyboard vk = ContextHolder.getVk();
 		if (vk != null) vk.cancel();
 		visible = false;
+		if (fpsHud != null) fpsHud.active(false);
 		if (gameMenu != null) gameMenu.cancelPreviewPage();
 		hideSoftInput();
 		cancelQuickMapTrigger();
@@ -540,8 +559,9 @@ public class MicroActivity extends AppCompatActivity {
 	public void setCurrent(Displayable displayable) {
 		synchronized (controllerInput) {
 			controllerInput.clear();
-			ViewHandler.postEvent(new SetCurrentEvent(current, displayable));
+			Displayable previous = current;
 			current = displayable;
+			ViewHandler.postEvent(new SetCurrentEvent(previous, displayable));
 		}
 	}
 
@@ -583,7 +603,7 @@ public class MicroActivity extends AppCompatActivity {
 			if (!controllerMapper.handleKey(event)) super.dispatchKeyEvent(event);
 			return true;
 		}
-		if (handleQuickMapKeyEvent(event)) {
+		if (!controllerInput.hasTouchButton(key) && handleQuickMapKeyEvent(event)) {
 			return true;
 		}
 		if (key == KeyEvent.KEYCODE_BACK && microLoader != null && !microLoader.getTouchSettings().gameHandleVisible) {
@@ -742,7 +762,10 @@ public class MicroActivity extends AppCompatActivity {
 		binding.gameDisplayButton.setVisibility(unobscured && !BuildConfig.HANDHELD_MODE
 				&& ru.playsoftware.j2meloader.util.GameShortcuts.isDisplayVisible(this) ? View.VISIBLE : View.GONE);
 		binding.gameMenuButton.setVisibility(unobscured && !BuildConfig.HANDHELD_MODE ? View.VISIBLE : View.GONE);
-		boolean show = current instanceof Canvas && Screenshots.isButtonVisible(this) && unobscured;
+		if (fpsHud != null) fpsHud.active(microLoader.getTouchSettings().showFps && current instanceof Canvas
+				&& visible && hasWindowFocus() && unobscured && (gameMenu == null || !gameMenu.isShowing())
+				&& (settingsMapper == null || !settingsMapper.isShowing()), microLoader.getTouchSettings().frameInterpolation);
+		boolean show = current instanceof Canvas && (Screenshots.isButtonVisible(this) || microLoader != null && microLoader.getTouchSettings().compactGameBar) && unobscured;
 		binding.gameScreenshotButton.setVisibility(show ? View.VISIBLE : View.GONE);
 		binding.gameScreenshotButton.setEnabled(!screenshotPending);
 		if (gameChrome != null) gameChrome.update(visible && hasWindowFocus() && unobscured
@@ -1002,7 +1025,9 @@ public class MicroActivity extends AppCompatActivity {
 
 	private GameSettingsPages settingsPages() {
 		return new GameSettingsPages(gameMenu, microLoader.getTouchSettings(), true, new GameSettingsPages.Host() {
-			public void preview(ProfileModel draft) { previewSettings(draft); }
+			public boolean touchZonesAvailable() { return current instanceof Canvas && ((Canvas) current).hasPointerEvents(); }
+            public android.graphics.Bitmap touchZoneFrame() { return current instanceof Canvas ? ((Canvas) current).controllerZoneFrame() : null; }
+            public void preview(ProfileModel draft) { previewSettings(draft); }
 			public void mapping(ProfileModel draft, Runnable back) {
 				gameMenu.hide();
 				settingsMapper = new MapperDialog(MicroActivity.this, appName, draft, () -> {

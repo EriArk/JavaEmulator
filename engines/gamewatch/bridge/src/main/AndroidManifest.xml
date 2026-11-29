@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="io.github.eriark.abyssme.gamewatch.WatchActivity" android:process=":gamewatch"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity android:name="ru.playsoftware.j2meloader.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="content"/><data android:scheme="file"/><data android:host="*"/>
+                <data android:mimeType="*/*"/><data android:pathSuffix=".mgw" android:pathPattern=".*.mgw"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

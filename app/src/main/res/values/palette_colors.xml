@@ -92,4 +92,16 @@
     <color name="amber_touch_line">#7F6B50</color>
     <color name="amber_touch_key_highlight">#FFFFFF</color>
     <color name="amber_touch_key_shadow">#C7B392</color>
+    <color name="amoled_background">#FAFAFA</color>
+    <color name="amoled_panel">#FFFFFF</color>
+    <color name="amoled_raised">#EAEEF0</color>
+    <color name="amoled_pressed">#C4D8DE</color>
+    <color name="amoled_focus">#C3E7FA</color>
+    <color name="amoled_selected">#D5E8EE</color>
+    <color name="amoled_line">#65757D</color>
+    <color name="amoled_text">#172027</color>
+    <color name="amoled_secondary">#35454F</color>
+    <color name="amoled_accent">#005C81</color>
+    <color name="amoled_green">#126444</color>
+    <color name="amoled_on_accent">#FFFFFF</color>
 </resources>

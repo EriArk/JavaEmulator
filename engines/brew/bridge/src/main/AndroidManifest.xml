@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="io.github.eriark.abyssme.brew.BrewActivity"
+            android:exported="false" android:process=":brew"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name="io.github.eriark.abyssme.brew.ZeeboActivity"
+            android:exported="false" android:process=":zeebo"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+    </application>
+</manifest>

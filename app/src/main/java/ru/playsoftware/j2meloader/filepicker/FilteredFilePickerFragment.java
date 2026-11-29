@@ -36,7 +36,7 @@ import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.BuildConfig;
 
 public class FilteredFilePickerFragment extends FilePickerFragment {
-	private static final List<String> extList = Arrays.asList(".jad", ".jar", ".kjx");
+	private static final List<String> extList = ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE ? Arrays.asList(".jad", ".jar", ".kjx", ".jam") : Arrays.asList(".jad", ".jar", ".kjx");
 	private static final List<String> symbianExtList = Arrays.asList(".sis", ".sisx", ".n-gage", ".zip", ".rar", ".7z", ".rom", ".rpkg");
 	private static final Stack<File> history = new Stack<>();
 	private static File currentDir = Environment.getExternalStorageDirectory();

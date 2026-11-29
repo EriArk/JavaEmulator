@@ -15,43 +15,85 @@
  */
 package javax.microedition.lcdui.overlay;
 
+import android.graphics.Color;
+import android.os.SystemClock;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.function.LongSupplier;
 
-import java.util.Timer;
-import java.util.TimerTask;
+/** Samples a producer's monotonic presentation count; generated frames are excluded. */
+public final class FpsCounter extends TextView implements Runnable {
+    private final LongSupplier frames;
+    private String suffix = " FPS";
+    private long previousFrames, previousTime;
 
-import javax.microedition.lcdui.graphics.CanvasWrapper;
+    public FpsCounter(FrameLayout root, LongSupplier frames) {
+        super(root.getContext());
+        this.frames = frames;
+        float density = getResources().getDisplayMetrics().density;
+        int pad = Math.round(5 * density);
+        setPadding(pad, 0, pad, 0);
+        setTextSize(13);
+        setTextColor(Color.WHITE);
+        setBackgroundColor(0xb0000000);
+        setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        setVisibility(GONE);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        params.topMargin = pad;
+        root.addView(this, params);
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(this, (view, insets) -> {
+            int top = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars()
+                    | androidx.core.view.WindowInsetsCompat.Type.displayCutout()).top;
+            int[] origin = new int[2];
+            root.getLocationInWindow(origin);
+            int margin = pad + Math.max(0, top - origin[1] - root.getPaddingTop());
+            if (params.topMargin != margin) {
+                params.topMargin = margin;
+                setLayoutParams(params);
+            }
+            return insets;
+        });
+    }
 
-public class FpsCounter extends TimerTask implements Layer {
+    public void active(boolean enabled) {
+        active(enabled, false);
+    }
 
-	private final View view;
-	private String prevFrameCount = "0";
-	private int totalFrameCount;
-	private final Timer timer;
+    public void active(boolean enabled, boolean interpolation) {
+        suffix = interpolation ? " " + getResources().getString(ru.playsoftware.j2meloader.R.string.game_source_fps) : " FPS";
+        if (enabled == (getVisibility() == VISIBLE)) return;
+        setVisibility(enabled ? VISIBLE : GONE);
+        removeCallbacks(this);
+        if (enabled && isAttachedToWindow()) begin();
+    }
 
-	public FpsCounter(View view) {
-		this.view = view;
-		timer = new Timer("FpsCounter", true);
-		timer.scheduleAtFixedRate(this, 0, 1000);
-	}
+    private void begin() {
+        previousFrames = frames.getAsLong();
+        previousTime = SystemClock.elapsedRealtime();
+        setText("…" + suffix);
+        postDelayed(this, 1000);
+    }
 
-	public void run() {
-		prevFrameCount = String.valueOf(totalFrameCount);
-		totalFrameCount = 0;
-		view.postInvalidate();
-	}
+    @Override public void run() {
+        long now = SystemClock.elapsedRealtime(), count = frames.getAsLong();
+        long delta = count - previousFrames;
+        if (delta >= 0 && now > previousTime)
+            setText(Math.round(delta * 1000.0 / (now - previousTime)) + suffix);
+        else setText("…" + suffix);
+        previousTime = now;
+        previousFrames = count;
+        postDelayed(this, 1000);
+    }
 
-	public void increment() {
-		totalFrameCount++;
-	}
+    @Override protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (getVisibility() == VISIBLE) begin();
+    }
 
-	public void paint(CanvasWrapper g) {
-		g.setFillColor(0x90000000);
-		g.setTextColor(0xFF00FF00);
-		g.drawBackgroundedText(prevFrameCount);
-	}
-
-	public void stop() {
-		timer.cancel();
-	}
+    @Override protected void onDetachedFromWindow() {
+        removeCallbacks(this);
+        super.onDetachedFromWindow();
+    }
 }

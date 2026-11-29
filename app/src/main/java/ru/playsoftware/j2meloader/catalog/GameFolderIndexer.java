@@ -104,9 +104,12 @@ public final class GameFolderIndexer {
 			result.skippedFolders++;
 			return;
 		}
-		Set<String> jars = new HashSet<>();
+		Set<String> jams = new HashSet<>();
+        Set<String> jars = new HashSet<>();
 		for (Entry entry : entries) {
-			if (!entry.directory() && entry.name != null && entry.name.toLowerCase(Locale.ROOT).endsWith(".jar")) {
+			if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE && !entry.directory() && entry.name != null && entry.name.toLowerCase(Locale.ROOT).endsWith(".jam"))
+                jams.add(entry.name.substring(0, entry.name.length()-4).toLowerCase(Locale.ROOT));
+            if (!entry.directory() && entry.name != null && entry.name.toLowerCase(Locale.ROOT).endsWith(".jar")) {
 				jars.add(entry.name.substring(0, entry.name.length() - 4).toLowerCase(Locale.ROOT));
 			}
 		}
@@ -118,7 +121,13 @@ public final class GameFolderIndexer {
 			String stem = name.substring(0, name.lastIndexOf('.'));
 			if (name.toLowerCase(Locale.ROOT).endsWith(".jad") && jars.contains(stem.toLowerCase(Locale.ROOT))) continue;
 			Uri uri = DocumentsContract.buildDocumentUriUsingTree(tree, entry.id);
-			int platform = 0;
+			boolean descriptor = name.toLowerCase(Locale.ROOT).endsWith(".jam");
+            if (name.toLowerCase(Locale.ROOT).endsWith(".jar") && jams.contains(stem.toLowerCase(Locale.ROOT))) continue;
+            int platform = ru.playsoftware.j2meloader.BuildConfig.EZPLUS_PROBE && EzplusPackages.isKjx(name) ? EzplusPackages.SHELF : 0;
+            if (descriptor) {
+                try { platform = DojaPackages.indexedShelf(context, uri); }
+                catch (IOException unavailable) { platform = DojaPackages.SHELF; }
+            }
             if (HandheldFormat.candidate(name)) {
                 Set<Integer> detected;
                 try { detected = HandheldFormat.detect(context,uri,name); }
@@ -155,7 +164,7 @@ public final class GameFolderIndexer {
 
     private static boolean isLegacyFormat(String name) {
 		String lower = name.toLowerCase(Locale.ROOT);
-		return lower.endsWith(".jar") || lower.endsWith(".jad") || lower.endsWith(".kjx")
+		return ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE && lower.endsWith(".jam") || lower.endsWith(".jar") || lower.endsWith(".jad") || lower.endsWith(".kjx")
 				|| lower.endsWith(".mpn") || lower.endsWith(".zip") || lower.endsWith(".7z");
 	}
 }

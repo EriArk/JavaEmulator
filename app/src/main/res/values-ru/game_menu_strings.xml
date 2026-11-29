@@ -133,14 +133,17 @@
         <item>Всегда</item>
         <item>Выкл.</item>
     </string-array>
+    <string name="split_dpad_left">Крестовина слева</string>
     <string-array name="game_touch_layouts">
         <item>Телефон</item>
         <item>Геймпад</item>
         <item>Прежняя</item>
+        <item>Раздельная клавиатура</item>
     </string-array>
     <string-array name="game_native_touch_layouts">
         <item>Телефон</item>
         <item>Геймпад</item>
+        <item>Раздельная клавиатура</item>
     </string-array>
     <string-array name="game_keypad_placements">
         <item>Отдельно</item>
@@ -227,4 +230,5 @@
         <item>Чёткие пиксели</item>
         <item>Сглаживание</item>
     </string-array>
+    <string name="game_source_fps">FPS до интерполяции</string>
 </resources>

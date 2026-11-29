@@ -26,7 +26,8 @@ public abstract class CartridgeLibrary extends ManagedGameLibrary {
                 }
                 Files.move(extracted.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 name = new File(image.getName().replace('\\','/')).getName();
-                info.setProperty("title", name.substring(0, name.lastIndexOf('.')));
+                int dot = name.lastIndexOf('.');
+                info.setProperty("title", dot > 0 ? name.substring(0, dot) : name);
             }
         }
         inspectImage(file, name, info);

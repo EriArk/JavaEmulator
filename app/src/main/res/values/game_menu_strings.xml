@@ -115,8 +115,9 @@
     <string-array name="game_orientations"><item>Auto</item><item>Portrait</item><item>Landscape</item></string-array>
     <string-array name="game_control_modes"><item>Auto</item><item>Touch</item><item>Controller</item></string-array>
     <string-array name="game_touch_visibility_modes"><item>Auto</item><item>Always</item><item>Off</item></string-array>
-    <string-array name="game_touch_layouts"><item>Phone</item><item>Gamepad</item><item>Legacy</item></string-array>
-    <string-array name="game_native_touch_layouts"><item>Phone</item><item>Gamepad</item></string-array>
+    <string name="split_dpad_left">D-pad on the left</string>
+    <string-array name="game_touch_layouts"><item>Phone</item><item>Gamepad</item><item>Legacy</item><item>Split keypad</item></string-array>
+    <string-array name="game_native_touch_layouts"><item>Phone</item><item>Gamepad</item><item>Split keypad</item></string-array>
     <string-array name="game_keypad_placements"><item>Separate</item><item>Overlay</item></string-array>
     <string-array name="game_button_themes"><item>Follow app</item><item>Dark</item><item>Light</item></string-array>
     <string-array name="game_button_sizes"><item>Standard</item><item>Large</item><item>Extra large</item></string-array>
@@ -133,4 +134,5 @@
     <string-array name="game_display_native_presets"><item>Original</item><item>LCD Soft</item><item>LCD Classic</item></string-array>
     <string-array name="game_display_gpu_presets"><item>Original</item><item>Pixel sharp</item><item>Smooth</item><item>FSR</item><item>xBRZ</item><item>CRT</item></string-array>
     <string-array name="game_display_software_presets"><item>Original</item><item>Pixel sharp</item><item>Smooth</item></string-array>
+    <string name="game_source_fps">source FPS</string>
 </resources>

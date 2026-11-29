@@ -75,6 +75,7 @@ public class MicroLoader {
 	private static final String TAG = MicroLoader.class.getName();
 
 	private final File appDir;
+    private final boolean ezplusKeys;
 	private final Context context;
 	private final String workDir;
 	private final String appDirName;
@@ -90,6 +91,9 @@ public class MicroLoader {
 	MicroLoader(Context context, String appPath) {
 		this.context = context;
 		this.appDir = new File(appPath);
+        ezplusKeys = ru.playsoftware.j2meloader.BuildConfig.EZPLUS_PROBE &&
+                (new File(appDir, ".ezplus").isFile() || ru.playsoftware.j2meloader.catalog.EzplusPackages.isKjx(
+                        ru.playsoftware.j2meloader.catalog.SourceHints.read(appDir)));
 		File converted = appDir.getParentFile();
 		if (converted == null)
 			throw new NullPointerException("Can't access to parent of " + appPath);
@@ -415,7 +419,7 @@ public class MicroLoader {
 
 			Font.applySettings(params);
 
-			KeyMapper.setKeyMapping(params);
+			KeyMapper.setKeyMapping(params, ru.playsoftware.j2meloader.catalog.JskyPackages.installed(appDir), ezplusKeys);
 			Canvas.setHasTouchInput(!BuildConfig.HANDHELD_MODE && params.touchInput);
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -461,6 +465,7 @@ public class MicroLoader {
 	}
 
 	void applyPreviewSettings() {
+		Canvas.setShowFps(params.showFps);
 		Canvas.nokiaGestureKeys = BuildConfig.ASHA_PROBE && params.nokiaGestureKeys;
 		Canvas.setBackgroundColor(params.screenBackgroundColor);
 		Canvas.setEnhancements(params.fsrUpscaling, params.frameInterpolation, params.fsrSharpness, params.getRetroShader());
@@ -471,7 +476,7 @@ public class MicroLoader {
 		Canvas.setScale(params.screenGravity, params.screenScaleType, params.screenScaleRatio);
 		Canvas.setFilterBitmap(params.screenFilter);
 		Canvas.setScreenRotation(params.screenRotation);
-		KeyMapper.setKeyMapping(params);
+		KeyMapper.setKeyMapping(params, ru.playsoftware.j2meloader.catalog.JskyPackages.installed(appDir), ezplusKeys);
 	}
 
 	boolean saveTouchSettings() { return ProfilesManager.saveConfig(params); }
@@ -511,13 +516,13 @@ public class MicroLoader {
 			params.keyMappings = previousMappings;
 			return false;
 		}
-		KeyMapper.setKeyMapping(params);
+		KeyMapper.setKeyMapping(params, ru.playsoftware.j2meloader.catalog.JskyPackages.installed(appDir), ezplusKeys);
 		return true;
 	}
 
 	private void saveKeyMappingConfiguration() {
 		ProfilesManager.saveConfig(params);
-		KeyMapper.setKeyMapping(params);
+		KeyMapper.setKeyMapping(params, ru.playsoftware.j2meloader.catalog.JskyPackages.installed(appDir), ezplusKeys);
 	}
 
 	private void saveDisplayConfiguration() {

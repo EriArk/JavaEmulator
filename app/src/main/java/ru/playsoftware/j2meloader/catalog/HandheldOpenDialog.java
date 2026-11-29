@@ -31,6 +31,27 @@ public final class HandheldOpenDialog extends DialogFragment {
                 .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ids->{
                     int selected = requireArguments().getInt("preferred", -1);
+                    if (((selected == 45 && ru.playsoftware.j2meloader.BuildConfig.PEWPEW_PROBE)
+                            || (selected == 46 && ru.playsoftware.j2meloader.BuildConfig.PICOPAD_PROBE)) && (ids.isEmpty() || ids.equals(java.util.Collections.singleton(30)))) {
+                        String file = HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT);
+                        if (file.endsWith(".py") || file.endsWith(".zip")) { open(uri,selected); return; }
+                    }
+                    if ((selected == 56 || (selected == 58 && ru.playsoftware.j2meloader.BuildConfig.CAANOO_PROBE) || (selected == 57 && ru.playsoftware.j2meloader.BuildConfig.WIZ_PROBE)) && ru.playsoftware.j2meloader.BuildConfig.GP2X_PROBE && ids.isEmpty()) {
+                        String file = HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT);
+                        if (file.endsWith(".zip") || file.endsWith(".gpe")) { open(uri, selected); return; }
+                    }
+                    if ((selected == 54 || selected == 55) && ru.playsoftware.j2meloader.BuildConfig.BREW_PROBE) {
+                        String file = HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT);
+                        if (file.endsWith(".zip") || file.endsWith(".rar")) { open(uri, selected); return; }
+                    }
+                    if (selected == LeapsterMedia.SHELF && ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE) {
+                        String file = HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT);
+                        if (LeapsterMedia.image(file) || file.endsWith(".zip")) { open(uri,selected); return; }
+                    }
+                    if (selected == VSmileMedia.SHELF && ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE) {
+                        String file = HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT);
+                        if (VSmileMedia.image(file) || file.endsWith(".zip")) { open(uri,selected); return; }
+                    }
                     if (selected == 32 && ru.playsoftware.j2meloader.BuildConfig.ESPBOY_PROBE) {
                         String file=HandheldFormat.name(context,uri).toLowerCase(java.util.Locale.ROOT);
                         if (file.endsWith(".bin") || (file.endsWith(".zip") && ids.isEmpty())) {
@@ -56,7 +77,7 @@ public final class HandheldOpenDialog extends DialogFragment {
                         return;
                     }
                     if(ids.size()==1){open(uri,ids.iterator().next());return;}
-                    if ((ids.contains(25) && ids.contains(26)) ||
+                    if ((ids.contains(56) && (ids.contains(57) || ids.contains(58))) || (ids.contains(25) && ids.contains(26)) ||
                             (ids.contains(B2gManifest.FIREFOX) && ids.contains(B2gManifest.KAIOS))) {
                         int preferred = requireArguments().getInt("preferred", -1);
                         if (!ids.contains(preferred)) preferred = HandheldFormat.remembered(context, uri);

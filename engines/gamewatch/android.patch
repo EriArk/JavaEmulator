@@ -1,0 +1,30 @@
+diff --git a/gwlua/gwlua.c b/gwlua/gwlua.c
+index 6c58ae1..50d25a3 100644
+--- a/gwlua/gwlua.c
++++ b/gwlua/gwlua.c
+@@ -106,7 +106,7 @@ int gwlua_create( gwlua_t* state, gwrom_t* rom )
+     { LUA_STRLIBNAME, luaopen_string },
+     { LUA_MATHLIBNAME, luaopen_math },
+     { LUA_UTF8LIBNAME, luaopen_utf8 },
+-    { LUA_DBLIBNAME, luaopen_debug },
++
+   };
+ 
+   state->L = lua_newstate( l_alloc, NULL );
+@@ -127,6 +127,16 @@ int gwlua_create( gwlua_t* state, gwrom_t* rom )
+     lua_pop( state->L, 1 );
+   }
+   
++  /* Android host: game units come from the MGW, while require("math") uses package.loaded. */
++  lua_pushnil(state->L); lua_setglobal(state->L, "loadfile");
++  lua_pushnil(state->L); lua_setglobal(state->L, "dofile");
++  lua_getglobal(state->L, "package");
++  lua_pushnil(state->L); lua_setfield(state->L, -2, "loadlib");
++  lua_pushnil(state->L); lua_setfield(state->L, -2, "searchpath");
++  lua_getfield(state->L, -1, "searchers");
++  for (i = 2; i <= 4; ++i) { lua_pushnil(state->L); lua_rawseti(state->L, -2, i); }
++  lua_pop(state->L, 2);
++
+   state->rom = rom;
+   state->width = state->height = 0;
+   state->zoom.x0 = state->zoom.y0 = state->zoom.w = state->zoom.h = -1;

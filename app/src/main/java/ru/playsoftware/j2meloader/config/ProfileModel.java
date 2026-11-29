@@ -223,17 +223,28 @@ public class ProfileModel {
 
 	@SerializedName("touchLayout")
 	public Integer touchLayout;
+    @SerializedName("PewStandalone")
+    public boolean pewStandalone;
+    @SerializedName("PlaydateCrankStick")
+    public int playdateCrankStick; // 0 right, 1 left, 2 buttons only
     public transient ru.playsoftware.j2meloader.input.PlatformControls platformControls;
     @SerializedName("forcePhoneKeypad")
     public boolean forcePhoneKeypad;
 	@SerializedName("touchKeypadOverlay")
 	public boolean touchKeypadOverlay;
+    @SerializedName("controllerTouchZones")
+    public java.util.Map<Integer, float[]> controllerTouchZones;
+
+    @SerializedName("splitDpadLeft")
+    public boolean splitDpadLeft;
 	@SerializedName("touchSize")
 	public int touchSize;
 	@SerializedName("touchTheme")
 	public int touchTheme;
 	@SerializedName("touchOpacity")
 	public int touchOpacity = 100;
+	@SerializedName("compactGameBar")
+	public boolean compactGameBar;
 	@SerializedName("gameHandleVisible")
 	public boolean gameHandleVisible = true;
 	@SerializedName("gameShortcutOpacity")

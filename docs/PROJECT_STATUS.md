@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-11-22.** Verification dates are recorded per section.
+**Last updated: 2026-11-29.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -13,6 +13,196 @@ calling a version "latest" after this date. If local evidence is inaccessible,
 attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
+
+## BlackBerry OS 4–7 package research (2026-11-29)
+
+The local inspector recovered all 17 Assassin’s Creed II modules and identified Arkanoid DX’s four siblings and single external module. Castlevania’s MIDP JAR reached gameplay on Retroid through Java ME. RIM bytecode execution remains open. [Package and device results](checks/2026-11-29-blackberry.md)
+
+## GVM / GNEX on Retroid (2026-11-29, private combined ARM64 build)
+
+Shelf 59 imports SGS games and collections. Push Stone reached a playable puzzle, Zola reached a fight, and Chase produced game audio. A diagnostic verified persistent game storage across a cold restart. Four games remain installed on Retroid. [Device checks and screenshots](checks/2026-11-29-gnex.md)
+
+## Caanoo on Retroid (2026-11-29, private combined ARM64 build)
+
+Shelf 58 imports the Caanoo edition of Xump and runs level 01 with stereo sound. Tested the touch deck, Android controller input, guest stylus coordinates, a cold checkpoint restore and an isolated library backup. The prior games and saves survived the in-place update. [Results and screenshots](checks/2026-11-29-caanoo.md)
+
+## GP2X Wiz on Retroid (2026-11-29, private combined ARM64 build)
+
+Shelf 57 runs the Wiz versions of Xump and The Cheap Game Show: Car. Xump reached level 01 with captured stereo sound and a cold checkpoint restore. Car reached 3,860 points. Both games restored in an isolated library backup. [Retroid screenshots and checks](checks/2026-11-29-wiz.md)
+
+## Original GP2X on Retroid (2026-11-29, private combined ARM64 build)
+
+Shelf 56 imports original GP2X game archives without a BIOS. Retroguru’s Xump reached level 01 with recorded stereo audio on the Retroid Pocket Classic. The touch deck and injected controller events operated the game. Its checkpoint restored after an in-place update and cold launch. [Device evidence](checks/2026-11-29-gp2x.md)
+
+## Zeebo on Retroid (2026-11-29, private combined ARM64 build)
+
+Shelf 55 imports console games with their companion files. Galaxy on Fire reached playable flight with Android audio, the numbered Zeebo touch deck and injected controller input. A flight checkpoint restored after an in-place update, and a library backup restored in isolation. [Device results](checks/2026-11-29-zeebo.md)
+
+## Qualcomm BREW phones (2026-11-29, private combined ARM64 build)
+
+Shelf 54 imported all 103 games in the supplied ZIP and RAR collection on Retroid. It keeps each applet with its resources and uses the shared phone keypad, controller profiles and game settings. Pac-Man reached play with a black maze and captured game audio. Its 70-point checkpoint restored after a cold launch on Retroid. Asteroids reached the asteroid field. [On-device checks](checks/2026-11-29-brew.md)
+
+## Leapster 2 on Retroid (2026-11-29, private combined build)
+
+The Leapster shelf can run the same cartridge on either generation. Cosmic Math accepted stylus input, ran the asteroid activity and restored its checkpoint after a cold launch on Leapster 2. Console selection is saved per game. Three second-generation firmware revisions produced video and audio in on-device core checks. [Device results and screenshots](checks/2026-11-29-leapster2.md)
+
+## Original LeapFrog Leapster on Retroid (2026-11-29, private combined build)
+
+Shelf 53 runs Cars and Cosmic Math with audio on the Retroid. The stylus setup is shared across games, and each cartridge has its own saves. Both checkpoints restored after an in-place update. The device check covered touch controls, injected controller input and the shared FPS display. [Media and Retroid evidence](checks/2026-11-29-leapster.md)
+
+## V.Smile Pocket on Retroid (2026-11-29, private combined build)
+
+The 52nd platform shelf imports V.Smile firmware and cartridges. Dora’s Fix-It Adventure (USA) reached Number River on the Retroid with captured audio, touch controls and controller input. Loading a checkpoint after reopening the game returned to the activity map. The shelf counts Dora as one game alongside its separate firmware card. [Retroid evidence](checks/2026-11-29-vsmile.md)
+
+## KDDI EZplus on Retroid (2026-11-29, private combined build)
+
+The EZplus shelf imports KJX packages and uses the shared controls and game settings. Four games reached play on Retroid. NS-SHAFT now produces recorded QCELP effects. Uribo3 needs the J-Blend M3D renderer. The APK parsed all 306 KJX packages supplied for the check. [Device evidence](checks/2026-11-29-ezplus.md)
+
+## DoJa shooters and Star i-appli on Retroid (2026-11-29, private combined build)
+
+The supplied yaku, thshot and tohoSINMA JAM/JAR pairs reached gameplay on the DoJa shelf with captured Android audio. Their checks cover new 2D drawing operations, textured primitives and sampled effects. Shelf 50 separately runs the publisher's Star FullApp edition of Treasure Getter with shared controls, platform history and isolated scratchpad storage. MiniApps and broader Star compatibility remain open. [Device evidence](checks/2026-11-29-i-appli.md)
+
+## Tapwave Zodiac on Retroid (2026-11-29, private combined build)
+
+Shelf 49 runs Tapwave Native Applications and imports the original Zodiac 1.1 update ZIP. Spout responded to virtual controls and an injected controller button on Retroid. Thruster loaded its SD assets, entered gameplay, and produced recorded Android audio. The supplied Warfare Incorporated distribution uses a Palm OS 5 application. It ran through the existing Tungsten E2 host and reached its playable demo campaign. [Device checks and screenshots](checks/2026-11-29-zodiac.md)
+
+## Apple Newton on Retroid (2026-11-29, private combined build)
+
+The private ARM64 build includes an Apple Newton shelf, a firmware picker and support for individual Newton packages and multi-game ZIPs. Attaxx ran with MessagePad 2100 firmware inside AbyssME on Retroid. Pen moves and a mapped controller button changed the board, the computer responded, and Android playback capture recorded game audio. A cold launch restored the saved position. [Device checks and screenshots](checks/2026-11-29-newton.md)
+
+## Psion on Retroid (2026-11-29, private build)
+
+Shelf 47 imports Series 3 OPL programs and their archived assets. Solitaire dealt cards and Minesweeper responded to touch and controller input with working graphics, sound and timer on Retroid. The separate [Series 5 / 5mx runtime check](checks/2026-11-29-psion5.md) booted both systems on Retroid. The 5mx CompactFlash fix lets the installed 4Play open its setup dialog. The optional Series 5mx 16-grey profile distinguishes the board and its holes. The 640 × 240 LCD shows the upper three rows of this fixed-size game. The same SIS displayed its colour board, accepted a move and played the computer’s reply with captured game audio on the emulated Series 7 on Retroid. The private combined app now also imports early EPOC32 SIS files on shelf 47, opens the firmware picker on first launch and runs 4Play on Series 7 with touch, controller input and Android audio. A saved match resumed on cold launch and reached the result dialog after the playback timer fix. [Device checks, inventory and screenshots](checks/2026-11-29-psion.md).
+
+## PicoPad / picogame on Retroid (2026-11-29, private build)
+
+Shelf 46 runs Python picogame packages. PicoRacer and PicoWing are installed on the Retroid Pocket Classic. PicoRacer sustained 37.5 presented frames per second over one three-second sample. The Android playback recording captured PicoWing effects. The game library includes package icons, captured covers, shared controller profiles, file saves and board NVM. [Device checks and limits](checks/2026-11-29-picopad.md).
+
+## PewPew / Lite on Retroid (2026-11-29, private build)
+
+Shelf 45 opens PewPew Python scripts and game ZIPs without a firmware install. Snake ran with the Lite palette and Lights Out with PewPew 10 red LEDs. The shared display HUD showed the games’ respective 4 and 6 FPS. A separate fixture exercised button remapping, guest file writes, cold restore and backup. [Retroid checks](checks/2026-11-29-pewpew.md).
+
+## Playdate on Retroid (2026-11-28, private build)
+
+Shelf 44 runs Celeste Classic and Root Bear using the ARM64 runtime from a separately installed CrankLab companion. AbyssME handles the library, artwork, saves, crank controls and game display. Celeste resumed at 100 m after the update. Root Bear accepted the circular touch dial, rotation on either selected stick and both shoulder-button pairs. Playback capture confirmed game audio in the earlier check. The two native C fixtures failed on different runtime APIs. [Retroid evidence and screenshots](checks/2026-11-28-playdate.md).
+
+## Tiger Game.com on Retroid (2026-11-28, private build)
+
+Shelf 43 imports both firmware images and collections of cartridges, with original labels for the game list. Lights Out responded to touch and controller zones, Batman & Robin ran from the second slot with sound, and a saved puzzle survived an in-place update. [Device checks and screenshots](checks/2026-11-28-gamecom.md).
+
+## Tiger R-Zone on Retroid (2026-11-28, private build)
+
+Shelf 42 runs Battle Arena Toshinden with the red HeadGear display. The Retroid reached Eiji's fight with Sofia, produced game audio and restored a saved round after an app update. The same cartridge importer recognizes Batman Forever and Indy 500. Device evidence currently covers Toshinden. [Retroid check and screenshots](checks/2026-11-28-rzone.md).
+
+## Tiger LCD on Retroid (2026-11-28, private build)
+
+Shelf 41 runs Tiger's 1992 Batman: The Animated Series with its original LCD and sound. The Retroid loaded the separate color backdrop, accepted virtual and controller input and restored a saved fight after an in-place update. The file picker and the game ZIP work without the optional backdrop. [Retroid evidence and screenshots](checks/2026-11-28-tiger-lcd.md).
+
+## Game & Watch on Retroid (2026-11-28, private build)
+
+Shelf 40 runs MADrigal MGW simulators. The supplied ZIP installed 58 cards with cabinet artwork. Parachute and Donkey Kong II reached gameplay. The same shelf also runs the original AC-01 Ball program with its own segment artwork, controls, audio and save states. [Ball device check](checks/2026-11-28-ball.md). [Controls, audio and save checks](checks/2026-11-28-gamewatch.md).
+
+## Tamagotchi P1 and P2 on Retroid (2026-11-28, private build)
+
+Shelf 39 runs the original Bandai digital pets. Each generation keeps its own pet, clock and care-alert preference. The app advances the original program across absences. Optional Android notifications open the pet that called. [Device and timing checks](checks/2026-11-28-tamagotchi.md).
+
+## Brick Game on Retroid (2026-11-28, private build)
+
+Brick Game is shelf 38 in the combined ARM64 build. The E-23 Plus Mark II 96 in 1 imports from a single ZIP and runs with its original LCD layout, melody data and controls. The falling-block game reached gameplay and restored a saved board after an in-place update. [Retroid verification and screenshots](checks/2026-11-28-brick-game.md).
+
+## Microvision on Retroid (2026-11-28, private build)
+
+The combined ARM64 build has 37 shelves. The supplied Super Blockbuster cartridge reached gameplay with paddle movement, Speed and Go, captured sound and a restored save state. Importing the ZIP and loose BIN kept one card with the supplied artwork. All 612 pre-existing game-data files retained their checksums. [Retroid checks and screenshots](checks/2026-11-28-microvision.md).
+
+## MakeCode Arcade on Retroid (2026-11-28, private build)
+
+The 36th shelf in the combined ARM64 test build imports source ZIPs, PNG cartridges and .mkcd / .mkcd-arcade projects. Games compile on the device and run offline. The grid includes the PyBadge sticker and a history card in eight languages.
+
+Space Destroyer responded to injected Retroid controller events for movement and firing. Memory accepted touch controls and played its sequence in a digital audio capture. Reimporting Memory in another format retained one card and its saved run counter. All 169 prior catalog entries, 157 managed cards and 610 game-data files matched the pre-update snapshot. [Retroid screenshots, source versions and test scope](../engines/makecode/README.md).
+
+## Controller touch zones (2026-11-28, private Retroid build)
+
+During a game, open **Controls → Controller touch zones**. Select a button and tap its target on the paused game image. For either analog stick, drag from the desired center to set its travel. Choose **OK → Try changes**, then save the preview to keep the bindings for this game. Buttons hold a contact until released and sticks lift on returning to center. Touch-capable Java ME canvases, Symbian sessions with screen bounds, Palm OS, Pocket PC, MRE, early iPhone OS, Flash and the touch-enabled packaged web hosts use the shared editor.
+
+On the Retroid Pocket Classic, PacMan started level 1 with A mapped to its on-screen Start button. In 2048, an Android virtual joystick moved the board and a second swipe after an in-place APK update raised the score from 20 to 24. Both games retained their separate bindings across relaunch. The controller suites passed 24 JVM tests and four Android tests, including concurrent stick, button and finger contacts at the guest View boundary. Physical analog hardware and the other guest engines were not exercised in these game checks. All 169 catalog entries, 157 managed game cards and 610 existing game-data paths survived the update. Only the played 2048 save changed content. [Button placement](../screenshots/development/2026-11-28-controller-zones/pacman-zone.png) · [Stick center and reach](../screenshots/development/2026-11-28-controller-zones/2048-stick-zone.png).
+
+## Tizen Mobile web games on Retroid (2026-11-28, private build)
+
+The combined ARM64 test build has 35 platform shelves. Tizen Mobile imports local web widgets (.wgt), reads their game icons and launches them without firmware. The platform grid includes the Samsung Z1 sticker and an offline history card in eight languages.
+
+2048 accepted swipes, an on-screen direction and injected controller events. The board and best score survived an APK update, relaunch from the library and a repeat import from ZIP. PacMan reached level 1 with captured game audio. The shared picture settings, touch settings and FPS display were exercised on Retroid. Native Tizen packages (.tpk) are a separate roadmap task. [Source revisions, limits and device checks](../engines/tizen/README.md) · Screenshots (local device capture).
+
+## Split phone keypad (2026-11-28, private Retroid build)
+
+Select **Game menu → Controls → Touch layout → Split keypad**. In portrait, four rows below the game put the phone number pad beside eight direction keys, Fire and the two soft keys. **D-pad on the left** swaps the two blocks. It can be saved for a game or in a shared touch profile. Keypad placement, button theme and opacity use the existing touch settings. A wide landscape display puts the blocks beside the game.
+
+Treasure Getter moved in response to the mirrored touch controls on Retroid. The saved layout survived a cold launch. The [right-hand](../screenshots/development/2026-11-28-split-keypad/portrait-right.png) and [left-hand](../screenshots/development/2026-11-28-split-keypad/portrait-left.png) examples are from the Retroid running with a temporary 720×1600 viewport. [Native Retroid proportions](../screenshots/development/2026-11-28-split-keypad/cold-retroid.png) were restored afterward. Automated checks covered simultaneous direction and Fire, the individual digit codes, mirrored geometry and the optional compact toolbar. The update retained 169 catalog entries, the managed game cards and 607 previously hashed data files.
+
+## DoJa / i-mode on Retroid (2026-11-28, private build)
+
+The 34th shelf in the combined ARM64 build runs DoJa games through the shared Java host. The grid includes an NEC N503i sticker and an offline history article in eight languages. Import a JAM alongside its JAR, an eligible standalone JAR, or a ZIP containing the pair. No BIOS is required. A companion .sp can supply initial save data.
+
+On the Retroid Pocket Classic, 1942 Clone for i-mode flew past moving enemies after a tap on Play. The publisher's DoJa 5.1 edition of Treasure Getter rendered its tile map at 10 FPS. Injected controller and touchscreen events moved the player and triggered a jump. Digital capture confirmed in-game MLD music. A scratchpad fixture opened its existing save after the APK was updated in place. All 167 original catalog entries remain present. Managed game cards and all 607 previously hashed data files matched the pre-update snapshot. The DoJa library contains the two original games. The run did not cover a full playthrough, every DoJa API, manual controller operation or a library backup round trip. [Runtime, original titles and measurements](../engines/doja/README.md) · Retroid screenshots (local device capture).
+
+## J-SKY on Retroid (2026-11-28, private build)
+
+The combined ARM64 build has 33 platform shelves. **J-SKY** uses the Java host, its touch and controller settings, shared profiles and frame counter. Import a J-PHONE JAR or open its JAD alongside the matching JAR. No BIOS is required. Carrier descriptors and bytecode references identify the game. The launcher has a Sharp J-SH51 sticker and an offline history card in eight languages.
+
+On the Retroid Pocket Classic, Connect Corp.’s 2002 Sample2Db displayed moving sprites and a score. An injected controller hat event moved the player indicator to the right, and tapping the on-screen left arrow moved it back. The selected touch layout and FPS toggle survived a cold launch. The game showed 10 FPS in one capture. A separate original TestMediaPlayer played its embedded Yamaha SMAF score through Android audio output (recorded peak −3.0 dBFS). The 165 existing catalog entries, managed game cards and 607 previously hashed game-data files survived the in-place update. The library gained the two original test applications. These examples exercise early J-PHONE APIs. Later Vodafone V-Appli and SoftBank S! Appli editions still need matching titles. Retroid captures (local device capture) · [Runtime and original test programs](../engines/jsky/README.md).
+
+## Compact game toolbar (2026-11-28, private Retroid build)
+
+In **Game menu → Controls**, enable **Compact game toolbar** to put the keypad, screenshot and game menu within one tap. It defaults to off and can also be set in a shared touch profile. The full keypad includes 0–9, star and hash. Closing it restores the compact layout. Turning the toolbar off restores the previous controls. Java ME, Mophun and the Symbian/N-Gage session use the same toolbar. [Issue #116](https://github.com/EriArk/JavaEmulator/issues/116).
+
+Verified on the Retroid Pocket Classic touchscreen using injected taps in g2048 and Boulder-Dash. The Java ME check covered saving a screenshot, opening the menu, keeping the setting across a cold launch and restoring the shortcut handle. Seven Android instrumentation tests passed, including all twelve key codes at portrait and landscape sizes. The in-place update retained 165 catalog entries, the managed game cards and all 607 previously hashed game-data files. Symbian/N-Gage and a separate phone were not exercised in this check. Retroid screenshots (local device capture).
+
+## Asphalt 3 cold launch (2026-11-27, private Retroid build)
+
+One cold launch from the N-Gage library on the Retroid Pocket Classic reproduced the unresolved N95 issue. No AbyssME process remained before launch. After one minute, the new Symbian process still showed a blank white and black play area. The AbyssME menu responded. No display filter was changed. The log again recorded unsupported socket opcode 1005 and an invalid window region buffer. The cause remains undetermined. Local evidence is in `build/checks/n95-current/`. [Earlier cold and warm comparison](checks/2026-11-10-retroid.md) · [Issue #48](https://github.com/EriArk/JavaEmulator/issues/48).
+
+## On-demand game cards (2026-11-27, private Retroid build)
+
+Open a game's context menu and select **Game information**. The Android app contains the template and local package information. An optional online lookup fills the template on demand. The private service caches source-backed records and their localized cards for later users. Confirmed games link to Wikidata and, where available, to the attributed localized Wikipedia article. The device keeps fetched results for offline reading. [Service configuration and cache behavior](../services/game-archive/README.md).
+
+On the USB-connected Retroid Pocket Classic, looking up the installed N-Gage game Snakes showed the loading indicator, then the sourced game record. A separate device test stalled the connection, checked the extended waiting message and timeout, retried successfully, then reopened the saved result with its test server closed. Six backend tests checked matching, shared cache reuse, source attribution and failure handling, corrections and spending controls. The live service returned English and Russian entries for Snakes and served the repeated English request from cache. The first test used USB forwarding. The active endpoint now accepts HTTPS at `https://abyssme-archive.abysstail.art/v1/card` through a dedicated Cloudflare Tunnel. A subsequent in-place private APK update fetched Snakes over Wi-Fi on the Retroid with USB forwarding removed. The test used public DNS while the home resolver still cached a negative answer. The phone’s original DNS settings were restored. The current service pairs the introduction with a sourced gameplay detail when available. Seven backend tests pass. [Wi-Fi result](../screenshots/development/2026-11-27-game-archive/https.png). Optional paid generation has only been exercised with a mocked response. The in-place update retained 165 catalog entries, 155 installed package cards and 607 inventoried game-data files. [Loading](../screenshots/development/2026-11-27-game-archive/loading.png) · [First result](../screenshots/development/2026-11-27-game-archive/result.png) · [Issue #137](https://github.com/EriArk/JavaEmulator/issues/137).
+
+A follow-up check on the Retroid used the ordinary home Wi-Fi and the original DNS settings. With no USB forwarding, the game menu fetched a previously uncached Russian card for Snakes. After disabling Wi-Fi and confirming Android had no default network, a cold launch showed the same card. This check exposed an initial focus jump to the online switch on long saved cards. The updated private APK now opens at the description. A second cold offline launch verified the fix. Wi-Fi and the original app language were restored. The in-place update retained all 165 catalog entries, 155 installed package cards and 607 inventoried game-data hashes. [Offline Snakes card](../screenshots/development/2026-11-27-game-archive/retroid-offline-ru.png).
+
+For games with several ports, the server now labels shared game history and shows a separate edition detail when the article names the selected platform. Frozen Bubble for Symbian was checked in English and Russian on the Retroid. The Russian source describes the mobile campaign of 100 levels. The port's release year remains unknown. Eight backend checks passed, including separation of edition details from article references. [Frozen Bubble card](../screenshots/development/2026-11-27-game-archive/frozen-bubble-ru.png).
+
+On the Retroid, four library requests were checked against their exact archive request keys. Java ME used the installed MIDlet title, vendor and version. [Bounce Tales](../screenshots/development/2026-11-27-game-archive/java-bounce-tales.png) matched with Nokia and version 1.15 in the query. Tower Bloxx 1.3.10 had no verified Java ME result. When Wikidata has no Mophun edition, the public server now checks Sczther’s Mophun catalog on demand. The installed filename title `1849-Gold-Rush` matched [1849 Gold Rush](../screenshots/development/2026-11-27-game-archive/mophun-gold-rush.png) and showed MAX Artists. The shorter `Boulder-Dash` did not match the catalogued title `Boulder Dash M.E.`. Nine backend tests passed. This update required no APK change. [Catalog source](https://github.com/ptnnx/Mophun/wiki/Mophun-games-list-by-Sczther).
+
+A subsequent public server update resolved both misses from that sample. Approximate title and vendor matching handles punctuation, edition labels and minor spelling differences. A linked game's Wikipedia platform field can establish an edition missing from Wikidata. On the same Retroid APK, after expiring the two earlier negative test results, [Boulder-Dash](../screenshots/development/2026-11-27-game-archive/boulder-dash-match.png) matched Boulder Dash M.E. by InstantCom and [Tower Bloxx](../screenshots/development/2026-11-27-game-archive/tower-bloxx-match.png) matched Digital Chocolate's Java ME game. Eleven backend tests passed. Optional model-assisted candidate selection used mocked responses in tests. The live archive has no OpenAI key configured.
+
+## Platform history gallery (2026-11-27, private Retroid build)
+
+Long-press a tile in Platforms or press **X** on a focused tile to open its native Gallery card. Tap or **A** opens the game library. The card shows the representative device, its sticker, a localized history and hardware facts. Source references and illustration credits open from the footer. The APK carries the text, artwork and credits offline. Reading external references opens the browser. The 32 authored cards cover eight locales. Each build exposes the cards for its available platform tiles.
+
+On the USB-connected Retroid Pocket Classic, instrumentation opened all 32 available tiles and checked each displayed device name, matching sticker and eight packaged translations. Separate injected touch and controller events opened the N-Gage card, showed sources and credits, returned focus to N-Gage, and opened the two installed games' library with A. Java ME displayed its representative Nokia 6230. The Russian N-Gage card was captured in [handheld landscape](../screenshots/development/2026-11-27-platform-history/retroid.png) and [portrait](../screenshots/development/2026-11-27-platform-history/portrait.png). The language and rotation settings were restored. The in-place private update kept the 165 catalog rows, 155 managed package cards and all 607 inventoried game-data hashes. Local build and verification records are in `build/checks/platform-cards-114/`. [Editorial collection](../archive/platform-history/README.md) · [Issue #114](https://github.com/EriArk/JavaEmulator/issues/114).
+
+## In-game FPS counter (2026-11-27, private Retroid build)
+
+Open **Display → Show FPS** in the game menu. Keep saves the choice for that game. New profiles default to off and existing Java ME profiles retain their preference. The top-center readout samples frames supplied by the engine over elapsed time. The shared handheld host counts newly supplied buffers, Java ME counts renderer submissions, Mophun uses the producer's frame serial, Symbian and N-Gage use texture updates, and touchHLE counts window swaps. With frame interpolation enabled on supported renderers, the label identifies source FPS. A static scene can read zero. These rates describe frames delivered to the renderer and do not measure game logic speed.
+
+A USB-connected Retroid Pocket Classic showed a numeric readout in one installed title from each of the 32 platform shelves, including the 2048 board, the Frozen Bubble menu and the Snakes startup screen. These were short launch samples. A separate device test measured a 20 FPS producer before and after a pause. A second test covered the default, undoing a change and reloading the saved on/off choices. In Crystball, an automated run opened the actual game menu, switched Show FPS off and on, chose Keep each time and checked both the on-screen result and the saved profile. The combined APK updated the existing installation in place. The 165 catalog rows, 155 installed package cards and all 607 previously inventoried game-data paths remained present. Two runtime logs and the Gizmondo runtime registry changed during game launches. Local build logs, screenshots, test results and the APK digest are in `build/checks/fps-136/`. The [platform integration checklist](PLATFORM_ISSUES.md) requires FPS evidence for future engines. [Issue #136](https://github.com/EriArk/JavaEmulator/issues/136).
+
+## AMOLED palette (2026-11-27, private Retroid build)
+
+The visual style picker offers AMOLED in all eight supported languages. Dark mode uses pure black for the library, platform gallery and main panel backgrounds. Light mode uses a neutral light palette. The private 32-platform APK was updated in place on the Retroid Pocket Classic and includes the Symbian uninstall fix below. Touch selection survived a cold restart. Pixel sampling confirmed black on the dark platform gallery. D-pad focus was checked with an injected Android key event. Both brightness modes passed picker and touch-editor capture tests. The library was also inspected at a 720 × 1440 portrait display override on the same Retroid. The update retained 165 catalog rows, 155 managed package cards and all 607 previously hashed game-data files. Local logs and screenshots are in `build/checks/amoled-138/`. [Issue #138](https://github.com/EriArk/JavaEmulator/issues/138).
+
+## Symbian package removal (2026-11-27, local source)
+
+The native uninstaller recognizes redundant FILENULL cleanup records inside an application's owned private directory, empty cleanup targets and ROM entries. Preflight and removal use the same concrete file list. Unsupported paths report the guest target, operation and reason.
+
+On a Retroid Pocket Classic, a copy of the Nokia N95 (RM-320) phone with Xump reproduced the original error after replacing one registry cleanup target with a private-directory wildcard. The revised ARM64 library uninstalled the game and reinstalled the original SISX. Outside Xump's registry, only the guest SMS settings changed among the 6,926 inventoried files. In a separate uninstall of the original package, Frozen Bubble reached its main menu on that phone copy. The installed APK was unchanged. The reporter's package and exact failing record remain unknown. Local evidence: `build/checks/sis-removal-135/`. [Issue #135](https://github.com/EriArk/JavaEmulator/issues/135).
+
+## Retroid owner game library (2026-11-22)
+
+The owner's existing 32-platform installation gained 53 freeware and homebrew game entries across 23 shelves. All 32 shelves contain games. On the Retroid, Java ME g2048 accepted moves, Flash FlxInvaders rendered the playfield, and Mega Duck Canyon Racer reached its title screen from its library card. The post-import inventory retained every previous catalog path and all 575 previously hashed game-data and save files matched. Local evidence is in `build/checks/retroid-games-32/` (initial and final catalogs, save hashes and screenshots). The added games are private device content.
+
+## Private phone test APK (2026-11-22)
+
+The ARM64 owner test APK includes all 32 platform shelves, including the eight development-only systems. It uses the existing combined debug package, code 325, Android 10+. Verified the APK signature, 32 sticker resources, enabled platform flags and 39 ARM64 native libraries. SHA-256: `d3da55b24d2f289e8415883ef32884a324ded85e57f05809ac83dfdeef76264a`. The APK was prepared for private phone testing. No handset run was performed for this rebuild.
 
 ## 0.8.0 Beta 1 released (2026-11-22)
 
@@ -1804,7 +1994,7 @@ reservation is removed; normal gameplay taps do not open the panel. Handheld
 behavior is unchanged. This is included in beta.5.
 Final verification: 43 selected Phone emulator checks, 34 shared-component
 checks on Retroid, and a real Phone settings/relaunch/auto-hide UI case passed.
-[Fresh development captures](../screenshots/development/2026-10-18-phone-controls)
+Fresh development captures (local device capture)
 show both touch layouts and orientations; they are not public-beta screenshots.
 
 ## Changes Released in Beta.4
@@ -1827,7 +2017,7 @@ physical Retroid Pocket Classic. Bounce Tales, Deep Abyss and Snakes returned to
 their game menus after restarting on Retroid. This does not establish full-game,
 audio or save-roundtrip compatibility. No physical RG Cube was available.
 [Checks and limits](checks/2026-10-17-gallery-restart.md),
-[development screenshots](../screenshots/development/2026-10-17-gallery-restart/).
+development screenshots (local device capture).
 The development checks above preceded release packaging. Beta.4 is now published
 as a new release; no older APK was overwritten. Final signed-build checks and
 their distinct limits are recorded below.

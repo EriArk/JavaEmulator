@@ -4,8 +4,16 @@
 
 static const struct retro_core_option_v2_definition *options;
 
+static retro_keyboard_event_t keyboard;
+void gameking_keyboard(bool down, unsigned key) {
+    if (keyboard) keyboard(down, key, 0, 0);
+}
+
 bool gameking_environment(unsigned cmd, void *data, const char *directory) {
     switch (cmd) {
+        case RETRO_ENVIRONMENT_SET_KEYBOARD_CALLBACK:
+            keyboard = ((struct retro_keyboard_callback *)data)->callback;
+            return true;
         case RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY:
         case RETRO_ENVIRONMENT_GET_CONTENT_DIRECTORY:
             *(const char **)data = directory;

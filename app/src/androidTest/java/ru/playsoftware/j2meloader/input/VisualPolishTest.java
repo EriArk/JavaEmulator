@@ -47,9 +47,12 @@ public class VisualPolishTest {
                     final ru.playsoftware.j2meloader.ui.PaletteDialog[] picker={null};
                     scenario.onActivity(activity->{
                         picker[0]=new ru.playsoftware.j2meloader.ui.PaletteDialog(activity); picker[0].show();
+                    });
+                    InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                    scenario.onActivity(activity->{
                         android.view.View row=findDescription(picker[0].getWindow().getDecorView(),
                             activity.getResources().getStringArray(R.array.palette_names)[java.util.Arrays.asList(AppPalette.VALUES).indexOf(style)]);
-                        assertNotNull(row); assertTrue(row.requestFocus());
+                        assertNotNull(row); assertTrue("Palette row accepts controller focus", row.requestFocusFromTouch());
                         android.view.accessibility.AccessibilityNodeInfo node=row.createAccessibilityNodeInfo();
                         assertTrue(node.isCheckable()); assertTrue(node.isChecked()); node.recycle();
                     });
@@ -109,6 +112,13 @@ public class VisualPolishTest {
         main(()->{
             for(String style:AppPalette.VALUES) for(int mode:new int[]{Configuration.UI_MODE_NIGHT_NO,Configuration.UI_MODE_NIGHT_YES}) {
                 Context c=AppPalette.preview(context,style,mode);
+                if ("amoled".equals(style)) {
+                    int background = AppPalette.color(c, R.color.background);
+                    if (mode == Configuration.UI_MODE_NIGHT_YES) assertEquals(Color.BLACK, background);
+                    else assertTrue(ColorUtils.calculateLuminance(background) > 0.8);
+                    assertTrue(ColorUtils.calculateContrast(AppPalette.color(c, R.color.accent),
+                            AppPalette.color(c, R.color.focus_surface)) >= 3);
+                }
                 for(int background:new int[]{R.color.background,R.color.phone_panel,R.color.config_card,R.color.touch_button,R.color.selected_surface}) {
                     for(int text:new int[]{R.color.text_primary,R.color.text_secondary})
                         assertTrue(style+" / "+mode+" / "+background+" / "+text,

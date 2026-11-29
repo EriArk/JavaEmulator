@@ -93,6 +93,7 @@ public class GameCanvas extends Canvas {
 				}
 			}
 			if (suppressCommands) {
+                updateEzplusKey(keyCode, true);
 				return;
 			}
 		}
@@ -113,6 +114,7 @@ public class GameCanvas extends Canvas {
 				}
 			}
 			if (suppressCommands) {
+                updateEzplusKey(keyCode, false);
 				return;
 			}
 		}

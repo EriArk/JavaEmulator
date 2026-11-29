@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries><package android:name="com.cranklab.emulator"/></queries>
+    <application>
+        <activity android:name="io.github.eriark.abyssme.playdate.PlaydateActivity"
+            android:exported="false" android:process=":playdate"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+    </application>
+</manifest>

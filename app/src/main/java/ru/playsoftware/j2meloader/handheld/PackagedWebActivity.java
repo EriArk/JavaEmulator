@@ -4,10 +4,8 @@ package ru.playsoftware.j2meloader.handheld;
 import android.app.AlertDialog;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.SystemClock;
 import android.util.AtomicFile;
 import android.view.KeyEvent;
-import android.view.MotionEvent;
 import android.webkit.*;
 import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
@@ -53,8 +51,7 @@ public abstract class PackagedWebActivity extends HandheldActivity {
     private int size;
     private boolean paused;
     private int speed = 100;
-    private long pointerStart;
-    private float lastX, lastY;
+    private final GuestTouchEvents fingers = new GuestTouchEvents();
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -231,16 +228,9 @@ public abstract class PackagedWebActivity extends HandheldActivity {
         closeGame();
     }
     @Override protected boolean usesStylus() { return true; }
-    @Override protected void stylus(float x, float y, boolean down) {
-        if (display == null) return;
-        long now = SystemClock.uptimeMillis();
-        int action = down ? (pointerStart == 0 ? MotionEvent.ACTION_DOWN : MotionEvent.ACTION_MOVE) : MotionEvent.ACTION_UP;
-        if (action == MotionEvent.ACTION_DOWN) pointerStart = now;
-        if (down) { lastX = x; lastY = y; }
-        MotionEvent event = MotionEvent.obtain(pointerStart, now, action, lastX, lastY, 0);
-        event.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
-        display.web.dispatchTouchEvent(event); event.recycle();
-        if (!down) pointerStart = 0;
+    @Override protected boolean multiTouch() { return usesStylus(); }
+    @Override protected void guestTouch(int id,int action,float x,float y) {
+        if (display != null) fingers.send(display.web,id,action,x,y);
     }
     protected void key(int key, boolean down) {
         if (display == null) return;

@@ -170,6 +170,7 @@ public class AppUtils {
 				continue;
 			}
 			if (appFoldersList.remove(item.getPath())) {
+				ru.playsoftware.j2meloader.catalog.JskyPackages.indexExisting(new File(item.getPathExt()));
 				iterator.remove();
 			}
 		}
