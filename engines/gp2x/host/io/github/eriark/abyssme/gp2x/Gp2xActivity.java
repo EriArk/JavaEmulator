@@ -24,16 +24,21 @@ import java.util.Properties;
 public final class Gp2xActivity extends HandheldActivity {
     private Gp2xSession session;
     private int mask;
-    private boolean caanoo, touchscreen;
+    private boolean caanoo, touchscreen, phone;
+    private boolean paused;
+    private ProgressBar bootProgress;
+    private int panelWidth = 320;
     private String machineName;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         if (StorageActivity.guard(this)) return;
         String requested = getIntent().getStringExtra("artworkEngine");
         caanoo = "caanoo".equals(requested);
-        touchscreen = caanoo || "wiz".equals(requested);
+        phone = LinuxPhoneLibrary.handset(requested);
+        if (phone) panelWidth = LinuxPhoneLibrary.panelWidth(requested);
+        touchscreen = phone || caanoo || "wiz".equals(requested);
         String engine = touchscreen ? requested : "gp2x";
-        machineName = caanoo ? "Caanoo" : touchscreen ? "GP2X Wiz" : "GP2X";
+        machineName = phone ? ("maemo".equals(engine) ? "Maemo 5" : "MeeGo Harmattan") : caanoo ? "Caanoo" : touchscreen ? "GP2X Wiz" : "GP2X";
         FrameLayout loading=new FrameLayout(this);
         ProgressBar spinner=new ProgressBar(this);
         spinner.setContentDescription("Starting " + machineName);
@@ -41,7 +46,7 @@ public final class Gp2xActivity extends HandheldActivity {
         setContentView(loading);
         String id=getIntent().getStringExtra("installed");
         try {
-            Gp2xLibrary library=caanoo ? new CaanooLibrary() : touchscreen ? new WizLibrary() : new Gp2xLibrary();
+            Gp2xLibrary library=phone ? ("maemo".equals(engine) ? new LinuxPhoneLibrary() : new LinuxPhoneLibrary.Harmattan()) : caanoo ? new CaanooLibrary() : touchscreen ? new WizLibrary() : new Gp2xLibrary();
             File dir=library.installed(this,id);
             Properties meta=library.metadata(dir);
             meta.setProperty("machine", engine);
@@ -54,6 +59,12 @@ public final class Gp2xActivity extends HandheldActivity {
                         if (isDestroyed() || isFinishing()) { started.close(); return; }
                         session=started;
                         sessionStarted(meta.getProperty("title"));
+                        if (phone) {
+                            bootProgress = new ProgressBar(this);
+                            bootProgress.setContentDescription("Starting " + machineName);
+                            FrameLayout content = findViewById(android.R.id.content);
+                            content.addView(bootProgress,new FrameLayout.LayoutParams(-2,-2,Gravity.CENTER));
+                        }
                     });
                     // The guest receives a parent-death signal when its launching thread exits.
                     started.awaitExit();
@@ -78,17 +89,27 @@ public final class Gp2xActivity extends HandheldActivity {
         if (session != null) session.axes(analog ? sticks.leftX : 0, analog ? sticks.leftY : 0);
     }
     @Override protected void resetStick() { if (caanoo && session != null) session.axes(0, 0); }
-    @Override protected int width() { return 320; }
-    @Override protected int height() { return 240; }
-    @Override protected int artworkWarmupFrames() { return 300; }
+    @Override protected int width() { return panelWidth; }
+    @Override protected int height() { return phone ? 480 : 240; }
+    @Override protected int artworkWarmupFrames() { return phone ? 2 : 300; }
     @Override protected boolean supportsFastForward() { return false; }
     @Override protected void setSpeed(int speed) {}
-    @Override protected boolean frame(int[] pixels) { return session!=null && session.frame(pixels); }
+    @Override protected boolean frame(int[] pixels) { boolean fresh = session!=null && session.frame(pixels);
+        if (fresh && bootProgress != null) {
+            ProgressBar ready = bootProgress;
+            bootProgress = null;
+            ready.post(() -> {
+                if (ready.getParent() instanceof android.view.ViewGroup)
+                    ((android.view.ViewGroup)ready.getParent()).removeView(ready);
+            });
+        }
+        return fresh; }
     @Override protected boolean exited() { return session!=null && session.exited(); }
     @Override protected String error() { return session==null ? null : session.failure; }
-    @Override protected void pauseCore(boolean paused) { if (session!=null) session.pause(paused); }
+    @Override protected void pauseCore(boolean paused) { this.paused = paused; if (session!=null) session.pause(paused); }
     @Override protected void stopCore() { if (session!=null) { session.close(); session=null; } }
     @Override protected ControllerInput.Sink keys() {
+        if (phone) return new LinuxPhoneKeys(this::sendPhoneKey);
         return new LibretroKeys() {
             final int[] bits={13,15,9,8,0,4,2,6,12,14,10,11,16,17,18,-1};
             @Override protected void button(int id,boolean down) {
@@ -104,8 +125,26 @@ public final class Gp2xActivity extends HandheldActivity {
             }
         };
     }
+    private void sendPhoneKey(int symbol, boolean down) {
+        if (session != null) session.buttons(0x20000000 | (down ? 1 << 24 : 0) | symbol);
+    }
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        if (phone && session != null && !paused && LinuxPhoneKeys.physical(event,this::sendPhoneKey)) return true;
+        return super.dispatchKeyEvent(event);
+    }
     @Override protected void more(GameMenuDialog menu) {
         menu.page(machineName);
+        if (phone) menu.action("Type on handset",android.R.drawable.ic_menu_edit,()->{
+            menu.dismiss();
+            android.widget.EditText text = new android.widget.EditText(this);
+            text.setSingleLine();
+            new android.app.AlertDialog.Builder(this).setTitle("Handset keyboard").setView(text)
+                    .setNegativeButton(android.R.string.cancel,null).setPositiveButton("Type",(d,w)->{
+                        for (char ch : text.getText().toString().toCharArray()) {
+                            sendPhoneKey(ch,true); sendPhoneKey(ch,false);
+                        }
+                    }).show();
+        });
         menu.action("Save state",android.R.drawable.ic_menu_save,()->checkpoint(menu,true));
         menu.action("Load state",android.R.drawable.ic_menu_revert,()->checkpoint(menu,false));
     }

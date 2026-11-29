@@ -77,7 +77,7 @@ public final class HandheldOpenDialog extends DialogFragment {
                         return;
                     }
                     if(ids.size()==1){open(uri,ids.iterator().next());return;}
-                    if ((ids.contains(56) && (ids.contains(57) || ids.contains(58))) || (ids.contains(25) && ids.contains(26)) ||
+                    if ((ids.contains(LinuxPhoneDeb.MAEMO) && ids.contains(LinuxPhoneDeb.HARMATTAN)) || (ids.contains(56) && (ids.contains(57) || ids.contains(58))) || (ids.contains(25) && ids.contains(26)) ||
                             (ids.contains(B2gManifest.FIREFOX) && ids.contains(B2gManifest.KAIOS))) {
                         int preferred = requireArguments().getInt("preferred", -1);
                         if (!ids.contains(preferred)) preferred = HandheldFormat.remembered(context, uri);
@@ -98,7 +98,7 @@ public final class HandheldOpenDialog extends DialogFragment {
         Context c=requireContext().getApplicationContext();
         work=Single.fromCallable(()->ExternalLibrary.packageProvider(platform).install(c,uri))
                 .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(item->{
-                    if (platform == 25 || platform == 26 || platform == B2gManifest.FIREFOX || platform == B2gManifest.KAIOS)
+                    if (platform == LinuxPhoneDeb.MAEMO || platform == LinuxPhoneDeb.HARMATTAN || platform == 25 || platform == 26 || platform == B2gManifest.FIREFOX || platform == B2gManifest.KAIOS)
                         HandheldFormat.remember(c, uri, platform);
                     Bundle result=new Bundle();result.putInt("platform",item.platformId());
                     getParentFragmentManager().setFragmentResult("handheld-installed",result);

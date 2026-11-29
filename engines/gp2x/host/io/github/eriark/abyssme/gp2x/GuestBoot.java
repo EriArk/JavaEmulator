@@ -25,11 +25,17 @@ final class GuestBoot {
             try (InputStream in = c.getAssets().open("gp2x/boot.img")) { initial = copy(in,out); }
             pad(out,initial);
             String machine = meta.getProperty("machine");
+            boolean phone = LinuxPhoneLibrary.handset(machine);
+            if (phone) {
+                try (InputStream in = c.getAssets().open("gp2x/phones.img")) { pad(out,copy(in,out)); }
+                byte[] width = Integer.toString(LinuxPhoneLibrary.panelWidth(machine)).getBytes(StandardCharsets.US_ASCII);
+                entry(out,"panel",width.length,new ByteArrayInputStream(width),4);
+            }
             if ("wiz".equals(machine) || "caanoo".equals(machine)) {
                 try (InputStream in = c.getAssets().open("gp2x/" + machine + ".img")) { pad(out,copy(in,out)); }
             }
             try (InputStream in = new FileInputStream(game)) {
-                entry(out,Boolean.parseBoolean(meta.getProperty("archive")) ? "source.zip" : "source.gpe",game.length(),in,1);
+                entry(out,phone ? "source.deb" : Boolean.parseBoolean(meta.getProperty("archive")) ? "source.zip" : "source.gpe",game.length(),in,1);
             }
             byte[] entryName = (meta.getProperty("entry")+"\n").getBytes(StandardCharsets.UTF_8);
             entry(out,"entry",entryName.length,new ByteArrayInputStream(entryName),2);

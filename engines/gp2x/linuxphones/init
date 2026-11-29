@@ -1,0 +1,53 @@
+#!/bin/busybox sh
+set -eu
+trap 'code=$?; if [ "$code" != 0 ]; then echo "Handset launch failed (status $code)"; sync; reboot -f; fi' EXIT
+export PATH=/bin:/usr/bin:/usr/games
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+for module in /modules/*.ko; do insmod "$module"; done
+mkdir -p /save /rom /game /home/user
+mount -t ext4 -o sync /dev/vda /save
+mkdir -p /save/home /save/upper /save/work
+mount --bind /save/home /home/user
+export HOME=/home/user
+mkdir -p /etc
+printf 'root:x:0:0:root:/root:/bin/sh\nuser:x:1000:100:User:/home/user:/bin/sh\n' > /etc/passwd
+printf 'root:x:0:\nusers:x:100:\n' > /etc/group
+dpkg-deb -x /source.deb /rom
+mount -t overlay overlay -o lowerdir=/rom,upperdir=/save/upper,workdir=/save/work /game
+for name in opt usr/share usr/games var/games; do
+    if [ -d "/game/$name" ]; then
+        mkdir -p "/$name"
+        mount --bind "/game/$name" "/$name"
+    fi
+done
+export PATH=/game/usr/bin:/game/usr/games:$PATH
+export LD_LIBRARY_PATH=/game/usr/lib:/lib
+for port in /sys/class/virtio-ports/*; do
+    case "$(cat "$port/name")" in
+        display) export ABYSS_DISPLAY="/dev/${port##*/}";;
+        audio) export SDL_DISKAUDIOFILE="/dev/${port##*/}";;
+    esac
+done
+export ABYSS_WIDTH=$(cat /panel)
+export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=disk
+# Debian game packages can seed levels or settings in the handset user's home.
+# Run package configuration once inside the isolated, networkless guest.
+if [ ! -f /save/configured ]; then
+    dpkg-deb -e /source.deb /tmp/control
+    if [ -f /tmp/control/postinst ]; then
+        chmod +x /tmp/control/postinst
+        /tmp/control/postinst configure
+    fi
+    touch /save/configured
+    sync
+fi
+set --
+while IFS= read -r arg; do set -- "$@" "$arg"; done < /entry
+case "$1" in /usr/bin/*) launch="/game$1"; shift; set -- "$launch" "$@";; esac
+cd "$HOME"
+"$@"
+sync
+reboot -f

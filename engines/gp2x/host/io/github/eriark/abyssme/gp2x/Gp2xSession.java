@@ -16,7 +16,9 @@ import java.util.concurrent.*;
 final class Gp2xSession {
     private final File run;
     private final ExecutorService commands = Executors.newSingleThreadExecutor();
-    private final int[] latest = new int[320 * 240];
+    private final int[] latest;
+    private final int width, height;
+    private final boolean phone;
     private long produced, shown;
     private Process process;
     private LocalSocket video, audio, monitor;
@@ -43,14 +45,18 @@ final class Gp2xSession {
     }
 
     Gp2xSession(Context c, File game, Properties meta, File data) throws IOException {
+        String machine = meta.getProperty("machine");
+        phone = LinuxPhoneLibrary.handset(machine);
+        width = phone ? LinuxPhoneLibrary.panelWidth(machine) : 320;
+        height = phone ? 480 : 240;
+        latest = new int[width * height];
         run = createRun(c.getCacheDir());
         try {
             Properties libs = GuestBoot.libraries(c,run);
             File dir = new File(c.getApplicationInfo().nativeLibraryDir);
-            String machine = meta.getProperty("machine");
             boolean fb = "wiz".equals(machine) || "caanoo".equals(machine);
-            GuestBoot.asset(c,"kernel",new File(run,"kernel"));
-            GuestBoot.asset(c,"board.dtb",new File(run,"board.dtb"));
+            GuestBoot.asset(c,phone ? "phone-kernel" : "kernel",new File(run,"kernel"));
+            if (!phone) GuestBoot.asset(c,"board.dtb",new File(run,"board.dtb"));
             GuestBoot.initrd(c,game,meta,new File(run,"ramdisk"));
             Files.createDirectories(data.toPath());
             File card = new File(data,"sd.qcow2");
@@ -65,11 +71,12 @@ final class Gp2xSession {
             List<String> args = new ArrayList<>(Arrays.asList(
                     new File(dir,"libgp2x_launch.so").toString(), new File(dir,libs.getProperty("ld-musl-aarch64.so.1")).toString(),
                     "--library-path",run.toString(),new File(dir,libs.getProperty("qemu-system-arm")).toString(),
-                    "-M","versatilepb","-cpu","arm926","-m","256M","-display","none","-audio","none",
+                    "-M",phone ? "virt,highmem=off" : "versatilepb","-cpu",phone ? "cortex-a15" : "arm926","-m","256M","-display","none","-audio","none",
                     "-nic","none","-no-reboot","-monitor","none","-serial","file:guest.log","-kernel","kernel",
-                    "-dtb","board.dtb","-initrd","ramdisk","-append","console=ttyAMA0 rdinit=/init panic=-1" + (fb ? " video=vfb:320x240-16" : ""),
+                    "-initrd","ramdisk","-append","console=ttyAMA0 rdinit=/init panic=-1" + (fb ? " video=vfb:320x240-16" : ""),
                     "-drive","if=none,id=card,file=sd,format=qcow2","-device","virtio-blk-pci,drive=card",
                     "-device","virtio-serial-pci"));
+            if (!phone) Collections.addAll(args,"-dtb","board.dtb");
             for (String port : new String[]{"display","audio"}) {
                 Collections.addAll(args,"-chardev","socket,id="+port+",path="+port+",server=on,wait=off",
                         "-device","virtserialport,chardev="+port+",name="+port);
@@ -120,7 +127,7 @@ final class Gp2xSession {
             log.seek(Math.max(0, log.length() - 1024));
             String line;
             while ((line = log.readLine()) != null)
-                if (line.startsWith("GP2X game exited with status ")) return line;
+                if (line.startsWith("GP2X game exited with status ") || line.startsWith("Handset launch failed")) return line;
         } catch (IOException ignored) {}
         return null;
     }
@@ -168,6 +175,11 @@ final class Gp2xSession {
     }
     void axes(float x, float y) { buttons(0x40000000 | axis(x) | (axis(y) << 15)); }
     void touch(int x, int y, boolean down) {
+        if (phone) {
+            buttons(0x80000000 | (down ? 1 << 24 : 0) |
+                    (Math.max(0,Math.min(height-1,y)) << 10) | Math.max(0,Math.min(width-1,x)));
+            return;
+        }
         int point = 0x80000000 | (down ? 1 << 24 : 0) | (Math.max(0, Math.min(239, y)) << 9)
                 | Math.max(0, Math.min(319, x));
         buttons(point);
@@ -230,6 +242,7 @@ final class Gp2xSession {
         commands.execute(()->{
             try {
                 String message=command("human-monitor-command",(save?"savevm ":"loadvm ")+"user").trim();
+                if (phone && !save && message.isEmpty()) buttons(0x10000000);
                 result.accept(message.isEmpty()? null:message);
             } catch (IOException e) { result.accept(e.toString()); }
         });

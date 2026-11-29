@@ -1,0 +1,20 @@
+Maemo 5 and MeeGo Harmattan software-rendered SDL runtime (private development build)
+
+Original Android package importer, guest launcher and QEMU integration: GPL-3.0-only.
+SDL 1.2.15 and modifications to its dummy video and disk audio drivers:
+LGPL-2.1-or-later. Upstream source: https://www.libsdl.org/release/SDL-1.2.15.tar.gz
+Modified source inputs: engines/gp2x/linuxphones/patch-sdl.py and sdl-display.inc.
+
+The separate Linux kernel is Alpine's armv7 linux-virt 6.12.119-r0 (GPL-2.0).
+The ARM Linux guest uses Debian wheezy armel shared libraries, including glibc,
+the GCC runtime, SDL_image, SDL_mixer and their codec dependencies. Each retains
+its own copyright, component license and source obligations. See the Debian
+copyright files of the pinned packages in engines/gp2x/linuxphones/debian.tsv.
+QEMU and BusyBox are shared with the GP2X host. No Nokia system or game is bundled.
+
+N900 image: Raimond Spekking, CC BY-SA 4.0, adapted.
+https://commons.wikimedia.org/wiki/File:Nokia_N900,_type_RX-51-7969.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+N9 image: Animist, CC BY-SA 3.0, adapted.
+https://commons.wikimedia.org/wiki/File:Nokia_N9.jpg
+https://creativecommons.org/licenses/by-sa/3.0/

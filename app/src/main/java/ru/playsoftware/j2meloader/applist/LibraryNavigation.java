@@ -41,7 +41,7 @@ final class LibraryNavigation {
                 || (id == 27 && BuildConfig.POKITTO_PROBE)
                 || (id == 30 && BuildConfig.THUMBY_PROBE)
                 || (id == ru.playsoftware.j2meloader.catalog.JskyPackages.SHELF && BuildConfig.JSKY_PROBE)
-                || (id == 56 && BuildConfig.GP2X_PROBE) || (id == 57 && BuildConfig.WIZ_PROBE) || (id == 58 && BuildConfig.CAANOO_PROBE) || (id == 59 && BuildConfig.GNEX_PROBE) || (id == 60 && BuildConfig.BLACKBERRY_PROBE) || (id == 61 && BuildConfig.PMB887X_PROBE) || (id == 62 && BuildConfig.NOKIAGEOS_PROBE)
+                || (id == 56 && BuildConfig.GP2X_PROBE) || (id == 57 && BuildConfig.WIZ_PROBE) || (id == 58 && BuildConfig.CAANOO_PROBE) || (id == 59 && BuildConfig.GNEX_PROBE) || (id == 60 && BuildConfig.BLACKBERRY_PROBE) || (id == 61 && BuildConfig.PMB887X_PROBE) || (id == 62 && BuildConfig.NOKIAGEOS_PROBE) || ((id == 63 || id == 64) && BuildConfig.LINUX_PHONE_PROBE)
                 || ((id == 54 || id == 55) && BuildConfig.BREW_PROBE)
                 || (id == 49 && BuildConfig.ZODIAC_PROBE)
                 || (id == 48 && BuildConfig.NEWTON_PROBE)

@@ -75,6 +75,7 @@ android {
         buildConfigField 'boolean', 'BLACKBERRY_PROBE', 'false'
         buildConfigField 'boolean', 'GNEX_PROBE', 'false'
         buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
+        buildConfigField 'boolean', 'LINUX_PHONE_PROBE', 'false'
         buildConfigField 'boolean', 'BREW_PROBE', 'false'
         buildConfigField 'boolean', 'ZODIAC_PROBE', 'false'
         buildConfigField 'boolean', 'NEWTON_PROBE', 'false'
@@ -727,6 +728,7 @@ if (findProject(':gp2x-probe') != null) {
     dependencies.add('debugImplementation', project(':gp2x-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'GP2X_PROBE', 'true'
     android.buildTypes.debug.buildConfigField 'boolean', 'WIZ_PROBE', rootProject.file('build/gp2x/assets/gp2x/wiz.img').isFile().toString()
+    android.buildTypes.debug.buildConfigField 'boolean', 'LINUX_PHONE_PROBE', ['phone-kernel','phones.img'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }.toString()
     android.buildTypes.debug.buildConfigField 'boolean', 'CAANOO_PROBE', rootProject.file('build/gp2x/assets/gp2x/caanoo.img').isFile().toString()
     android.sourceSets.debug.java.srcDir rootProject.file('engines/gp2x/host')
 }

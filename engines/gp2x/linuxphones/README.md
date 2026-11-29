@@ -1,0 +1,15 @@
+# Nokia N900 and N9 Linux game profiles
+
+The private ARM64 build exposes Maemo 5 and MeeGo Harmattan as separate shelves when both handset boot assets are staged. Each shelf imports original Debian game packages, reads the desktop launcher and icon, and maintains its own controls, game storage and snapshots. If a package does not reliably identify its platform, open it from the appropriate shelf or select the target in the import dialog.
+
+The phone profiles share the QEMU executable, BusyBox boot archive, writable card format and Android PCM, display and snapshot transport with the [GP2X host](../README.md). The handsets boot an ARMv7 Linux virtual machine with a software SDL 1.2 environment. The N900 panel is 800 × 480 and the N9 panel is 854 × 480. The guest preserves the game's aspect ratio and translates screen coordinates back to the application's SDL surface. The phone-specific SDL drivers publish RGB565 frames, keyboard and mouse events and PCM. The ABI library set includes SDL_image, SDL_mixer and their codec dependencies. Programs requiring Hildon, Qt Quick, Harmattan invoker, hardware GLES or system D-Bus services need additional runtime components.
+
+The guest runs the package's post-install configuration on first boot. Each card has its own writable home and package overlay. A QEMU checkpoint also preserves the running game. Guest network interfaces are disabled and package scripts run inside the guest. The importer reads metadata on Android without executing the scripts there.
+
+## Stage a private build
+
+1. Stage the original GP2X runtime and card template as documented in the parent directory. The handset profiles reuse its BusyBox and ARM64 QEMU files.
+2. Obtain the ARM little-endian soft-float userland packages from the [Debian archive](https://archive.debian.org/debian/) using the paths and SHA-256 entries in [debian.tsv](debian.tsv). Extract them into a scratch sysroot with dpkg-deb. The headers are build inputs.
+3. Use [SDL 1.2.15](https://www.libsdl.org/release/SDL-1.2.15.tar.gz), SHA-256 `d6d316a793e5e348155f0dd93b979798933fb98aa1edebcc108829d6474aad00`. Run `python3 patch-sdl.py <fresh SDL tree>`. Configure with an arm-linux-gnueabi C compiler targeting the sysroot and ARMv7-A softfp, enable the dummy video and disk audio drivers, disable assembly, X11, DirectFB, fbcon, OpenGL, ALSA, PulseAudio, OSS, joystick and CD-ROM support. Build the shared libSDL-1.2.so.0.
+4. Obtain [Alpine armv7 linux-virt 6.12.119-r0](https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/linux-virt-6.12.119-r0.apk), SHA-256 `82dbe895ad85b5af3ddc85a2e42a6318ee7b1855a9b7c05beffc785978aa4965`. Run `python3 stage.py <kernel.apk> <sysroot> <libSDL-1.2.so.0> <repository>/build/gp2x/assets/gp2x`. The script collects the guest kernel, required modules and the ELF dependency closure of the SDL libraries.
+5. Build the private combined variant with `-Pgp2xProbe=true`. Original game packages are imported on the device. Before distributing a runtime, review the individual Debian copyright files and provide matching source and notices for the actual binaries. [Retroid checks](../../../docs/checks/2026-11-30-linux-phones.md)

@@ -65,6 +65,12 @@ public class HandheldCycleTest {
         verifyInstalledArchive(60, "blackberry", "game.cod");
     }
 
+    @Test public void linuxHandsetBackups() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.LINUX_PHONE_PROBE);
+        verifyInstalledArchive(LinuxPhoneDeb.MAEMO, "maemo", "card.pkg");
+        verifyInstalledArchive(LinuxPhoneDeb.HARMATTAN, "meego", "card.pkg");
+    }
+
     @Test public void communicatorBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.NOKIAGEOS_PROBE);
         verifyInstalledArchive(62, "nokiageos", "game.pkg");
@@ -109,7 +115,7 @@ public class HandheldCycleTest {
     private void verifyInstalledArchive(int shelf, String engine, String filename) throws Exception {
         List<AppItem> games = ExternalLibrary.packageProvider(shelf).read(c);
         Assume.assumeFalse("Install a " + engine + " game ZIP first", games.isEmpty());
-        File fixture = new File(work, "fixture");
+        File fixture = new File(work, engine + "-fixture");
         List<String> paths = new ArrayList<>();
         if (new File(source, engine + "/system").isDirectory()) paths.add(engine + "/system");
         for (HandheldBackup game : HandheldBackup.list(source)) {
@@ -121,7 +127,7 @@ public class HandheldCycleTest {
                     if (GeosPackage.title(in) != null) { assertEquals(62, HandheldFormat.platform("game.geo")); continue; }
                 }
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), (filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)
@@ -131,7 +137,7 @@ public class HandheldCycleTest {
         try (OutputStream out = new FileOutputStream(output)) {
             assertEquals(games.size(), archive.write(fixture, Collections.emptyList(), out));
         }
-        File dest = new File(work, "restored");
+        File dest = new File(work, engine + "-restored");
         try (InputStream in = new FileInputStream(output)) {
             File stage = archive.unpack(in, work);
             LibraryImporter importer = new LibraryImporter(isolated(dest), dest, null, cancel);
@@ -537,8 +543,21 @@ public class HandheldCycleTest {
     private static void verify(File a,File b) throws Exception {
         if(!a.exists())return;
         if(a.isDirectory()){if(a.list().length>0)assertTrue(b.toString(),b.isDirectory());for(File f:a.listFiles())verify(f,new File(b,f.getName()));}
-        else assertEquals(a.toString(),SourceIdentity.sha256(a),SourceIdentity.sha256(b));
+        else if ("config.json".equals(a.getName()) && a.getParentFile().getParentFile().getName().equals("configs")) {
+            // Restore resolves portable profiles and serializes them into the destination library.
+            com.google.gson.JsonObject expected = readSettings(a);
+            com.google.gson.JsonObject restored = readSettings(b);
+            for (String key : Arrays.asList("ShowFps", "VirtualKeyboardType", "KeyMappingProfiles",
+                    "ActiveKeyMappingProfile", "ScreenScaleType", "ScreenScaleRatio", "ScreenRotation"))
+                assertEquals(a + " " + key, expected.get(key), restored.get(key));
+        } else assertEquals(a.toString(),SourceIdentity.sha256(a),SourceIdentity.sha256(b));
     }
+    private static com.google.gson.JsonObject readSettings(File file) throws IOException {
+        try (Reader reader = new InputStreamReader(new FileInputStream(file), java.nio.charset.StandardCharsets.UTF_8)) {
+            return com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+        }
+    }
+
     private Context isolated(File dest) {
         return new android.content.ContextWrapper(c) {
             @Override public File getFilesDir(){return dest;}

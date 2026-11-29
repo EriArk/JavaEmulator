@@ -19,3 +19,7 @@ To stage the Wiz overlay, set `WIZ_SDK` to the unpacked `GPH_SDK` directory of t
 ## Caanoo
 
 Set `CAANOO_ROOTFS` to the unpacked Caanoo firmware root when building the private guest. The overlay stages the EABI loader and the selected libraries from version 1.6.1. The firmware ZIP used in testing has SHA-256 `ce4a07ce9a4ad05c3bc9ca31a7f7d117a9cebf2cabc776410db343f85e9ed31a`. The Caanoo uses the shared framebuffer, touchscreen and sound devices, plus a Linux joystick with analog X/Y axes. The Android D-pad supplies full axis deflection for handhelds without sticks. Mapped stick directions and touch zones take precedence over native analog input. See the [device checks](../../docs/checks/2026-11-29-caanoo.md).
+
+## Maemo 5 and MeeGo Harmattan
+
+The optional ARMv7 Linux guest shares the Android QEMU transport with GP2X. Each handset has a separate library and profile. [Build, supported APIs and checks](linuxphones/README.md)

@@ -429,6 +429,110 @@
           "article": "1996 年，诺基亚推出了 Communicator 9000。合上时，它像一部个头偏大的电话；翻开后，宽屏幕和全键盘就展现在眼前。PEN/GEOS 系统可以收发电子邮件和传真、处理文档，还能安装软件。除了办公工具，用户也能玩到少量专为这款设备开发的游戏。这些与众不同的设备提醒着人们，计算、通信和掌上娱乐早已开始走到一起，那时还没有 Symbian、触屏界面，也没有今天人们所熟悉的智能手机。"
         }
       }
+    },
+    {
+      "id": "maemo",
+      "device": "Nokia N900",
+      "year": "2009",
+      "maker": "Nokia",
+      "country": "FI",
+      "image": "design-concepts/platform-stickers/maemo.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://wiki.maemo.org/Nokia_N900",
+        "https://sailfishos.org/info/",
+        "https://github.com/EriArk/JavaEmulator/issues/78"
+      ],
+      "specs": {
+        "display": "800 × 480",
+        "software": "Maemo 5"
+      },
+      "copy": {
+        "es": {
+          "headline": "Un ordenador de bolsillo que también era teléfono",
+          "article": "En 2009, Nokia presentó el N900, heredero de sus tabletas de Internet con Maemo. En lugar de un sistema telefónico convencional, ofrecía un ordenador de bolsillo con Linux, teclado deslizante y programas creados por la comunidad que cada cual podía instalar. Para los aficionados a los juegos, esto abría las puertas a títulos nativos, adaptaciones y experimentos de código abierto. A medio camino entre teléfono y ordenador en miniatura, el N900 era una máquina que sus dueños podían transformar."
+        },
+        "pt-BR": {
+          "headline": "Um computador de bolso com telefone",
+          "article": "Em 2009, a Nokia lançou o N900, dando continuidade aos seus tablets de internet com Maemo. Em vez de um sistema de telefone convencional, o aparelho trazia um computador Linux de bolso com teclado deslizante e a possibilidade de instalar programas feitos pela comunidade. Para quem gostava de jogos, havia títulos nativos, conversões e experiências com software livre. Entre o smartphone e o computador em miniatura, o N900 era uma máquina que seus donos podiam usar e também transformar."
+        },
+        "de": {
+          "headline": "Ein Taschencomputer mit Telefonfunktion",
+          "article": "2009 brachte Nokia das N900 heraus und knüpfte damit an seine Internet-Tablets mit Maemo an. Statt eines herkömmlichen Telefonsystems bot es einen Linux-Rechner für die Hosentasche mit ausziehbarer Tastatur, auf dem sich Programme aus der Community installieren ließen. Für Spielefans waren vor allem native Spiele, Portierungen und Experimente mit freier Software interessant. Das N900 stand zwischen Smartphone und Miniaturcomputer. Seine Besitzer konnten es nutzen und selbst umgestalten."
+        },
+        "fr": {
+          "headline": "Un ordinateur de poche qui savait téléphoner",
+          "article": "En 2009, Nokia lance le N900 dans la lignée de ses tablettes Internet Maemo. À la place d’un système téléphonique classique, on découvre un ordinateur de poche sous Linux, doté d’un clavier coulissant et ouvert aux logiciels de la communauté. Les joueurs y trouvent des créations natives, des portages et des expériences menées avec des logiciels libres. À mi-chemin entre smartphone et ordinateur miniature, le N900 est une machine que ses propriétaires peuvent utiliser, mais aussi transformer."
+        },
+        "ja": {
+          "headline": "電話にもなるポケットコンピューター",
+          "article": "2009年、ノキアはMaemoを搭載したインターネットタブレットの流れをくむN900を発売した。従来の電話用OSに代わり、スライド式キーボードを備え、コミュニティが作ったソフトを自由に追加できるポケットサイズのLinuxコンピューターだった。ゲーム好きには、この端末向けの作品や移植、オープンソースを使った実験も魅力だった。スマートフォンと小型パソコンの間に立つN900は、持ち主が自分の手で作り変えられる機械でもあった。"
+        },
+        "zh-CN": {
+          "headline": "能打电话的掌上电脑",
+          "article": "2009 年，诺基亚推出了 N900，延续了 Maemo 互联网平板的设计路线。用户拿到的是一台带滑盖键盘的掌上 Linux 电脑，可以安装社区编写的软件。原生游戏、移植作品和各种开源实验尤其吸引游戏爱好者。N900 介于智能手机与微型电脑之间，机主除了日常使用，还能亲手改变它。"
+        },
+        "ru": {
+          "headline": "Карманный компьютер с функцией телефона",
+          "article": "В 2009 году Nokia выпустила N900, продолжив линию интернет-планшетов Maemo. Вместо привычной телефонной системы пользователь получил карманный Linux-компьютер с выдвижной клавиатурой и возможностью устанавливать программы, созданные сообществом. Для любителей игр особенно интересны нативные проекты, порты и эксперименты с открытым программным обеспечением. N900 занимала промежуточное положение между смартфоном и миниатюрным компьютером — устройством, которое владельцы могли не только использовать, но и самостоятельно переделывать."
+        },
+        "en": {
+          "headline": "A pocket computer that could make calls",
+          "article": "In 2009, Nokia released the N900, extending the Maemo internet tablet lineage into a cellular device. Instead of a conventional phone operating system, owners received a pocket Linux computer with a sliding keyboard and access to community-developed applications. Native games, ports and experiments with open software were especially interesting parts of its culture. The N900 occupied a space between smartphone and miniature computer: a machine its owners could not only use, but also actively change."
+        }
+      }
+    },
+    {
+      "id": "meego",
+      "device": "Nokia N9",
+      "year": "2011",
+      "maker": "Nokia",
+      "country": "FI",
+      "image": "design-concepts/platform-stickers/meego.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://wiki.maemo.org/Nokia_N9",
+        "https://sailfishos.org/info/",
+        "https://github.com/EriArk/JavaEmulator/issues/78"
+      ],
+      "specs": {
+        "display": "854 × 480",
+        "software": "MeeGo Harmattan"
+      },
+      "copy": {
+        "es": {
+          "headline": "El Nokia N9 y su peculiar interfaz",
+          "article": "El Nokia N9 llegó en 2011 con una interfaz poco habitual para su época. Los gestos desde los bordes de la pantalla sustituían al botón de inicio. Funcionaba con MeeGo Harmattan, un sistema basado en Linux cuyas herramientas Qt permitían crear aplicaciones y juegos nativos. Nokia ya había elegido otro rumbo y el N9 no dio origen a una gran familia. El software que se conserva permite imaginar cómo podrían haber sido sus teléfonos si la empresa hubiera seguido ese camino."
+        },
+        "pt-BR": {
+          "headline": "O Nokia N9 e sua interface incomum",
+          "article": "O Nokia N9 chegou em 2011 com uma interface incomum para a época. Gestos a partir das bordas da tela faziam o papel do botão de início. Por dentro, rodava o MeeGo Harmattan, baseado em Linux, com ferramentas Qt para criar aplicativos e jogos nativos. A Nokia já havia escolhido outro rumo, e o N9 não se tornou o primeiro de uma grande família. O software que sobreviveu dá uma ideia do caminho que os smartphones da empresa poderiam ter seguido."
+        },
+        "de": {
+          "headline": "Das Nokia N9 und seine ungewöhnliche Bedienung",
+          "article": "Das Nokia N9 erschien 2011 mit einer damals ungewöhnlichen Bedienung. Wischgesten vom Bildschirmrand ersetzten die vertraute Home-Taste. Im Inneren lief das Linux-basierte MeeGo Harmattan, dessen Qt-Werkzeuge die Entwicklung nativer Programme und Spiele ermöglichten. Nokia hatte sich bereits für eine andere Strategie entschieden, und das N9 begründete keine große Gerätefamilie. Die erhaltene Software lässt erahnen, wie sich Nokias Smartphones auf diesem eigenen Weg hätten entwickeln können."
+        },
+        "fr": {
+          "headline": "Le Nokia N9 et son interface singulière",
+          "article": "Sorti en 2011, le Nokia N9 proposait une interface inhabituelle à l’époque. Un geste depuis le bord de l’écran remplaçait le bouton d’accueil. Le téléphone tournait sous MeeGo Harmattan, un environnement Linux dont les outils Qt permettaient de créer des applications et des jeux natifs. Nokia avait déjà choisi une autre stratégie et le N9 n’a pas donné naissance à une grande famille. Les logiciels préservés donnent un aperçu de ce qu’auraient pu devenir ses smartphones si l’entreprise avait poursuivi cette voie."
+        },
+        "ja": {
+          "headline": "Nokia N9の独特な操作方法",
+          "article": "2011年に登場したNokia N9は、当時としては珍しい操作方法を採用した。ホームボタンに代わり、画面の端から指を滑らせるジェスチャーを使う。内部ではLinuxベースのMeeGo Harmattanが動き、Qtの開発ツールで端末向けのアプリやゲームを作ることができた。ノキアはすでに別の戦略に舵を切っており、N9が大きなシリーズに育つことはなかった。今も残るソフトからは、ノキアが独自路線を続けていたらどんなスマートフォンが生まれたかを想像できる。"
+        },
+        "zh-CN": {
+          "headline": "诺基亚 N9 与它独特的界面",
+          "article": "诺基亚 N9 于 2011 年问世，采用了当时少见的操作方式：从屏幕边缘滑动，就能代替熟悉的主屏键。机内运行基于 Linux 的 MeeGo Harmattan，开发者可以借助 Qt 工具制作原生应用和游戏。诺基亚当时已经选择了另一个方向，N9 没能发展成庞大的产品家族。今天留存的软件，让人得以想象诺基亚如果沿着自己的路线继续前进，智能手机会是什么模样。"
+        },
+        "ru": {
+          "headline": "Nokia N9 и её необычный интерфейс",
+          "article": "Nokia N9 вышла в 2011 году с необычным для своего времени интерфейсом: привычную кнопку возврата домой заменили жесты от краёв экрана. Внутри работала Linux-система MeeGo Harmattan, а инструменты Qt позволяли создавать собственные приложения и игры. Nokia уже выбрала другое направление развития, поэтому N9 не стала началом большого семейства. Её программное наследие особенно интересно именно этим: оно показывает, каким мог стать смартфон Nokia, если бы компания продолжила собственный путь."
+        },
+        "en": {
+          "headline": "The Nokia N9 and its unusual interface",
+          "article": "Nokia's N9 arrived in 2011 with an interface unusual for its time, replacing the familiar home button with gestures from the edges of the display. Inside was the Linux-based MeeGo Harmattan environment, where Qt tools provided a path to native applications and games. Nokia had already chosen another strategic direction, so the N9 never became the start of a large family. Its surviving software offers a glimpse of the smartphone future Nokia might have pursued."
+        }
+      }
     }
   ]
 }

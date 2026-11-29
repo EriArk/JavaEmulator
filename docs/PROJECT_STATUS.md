@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## Maemo 5 and MeeGo Harmattan on Retroid (2026-11-30, private combined ARM64 build)
+
+Shelves 63 and 64 import native Debian games. Alien Blaster reached playable flight with recorded audio on the N900 profile. A Quest Too Far entered its dungeon and restored a checkpoint after a cold restart on the N9 profile. Both currently target software SDL 1.2 games. [Device checks and screenshots](checks/2026-11-30-linux-phones.md)
+
 ## Nokia 9000i / 9110 Communicator on Retroid (2026-11-30, private combined ARM64 build)
 
 Shelf 62 runs Nokia GEOS applications from their own game cards. SAME reached a score of 9 on the 9000i system, and Geo Raycast rendered its maze and map on the 9110 system. A note written on the 9000i survived a cold restart. [Device checks and screenshots](checks/2026-11-30-communicator.md)

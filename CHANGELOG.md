@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Maemo 5 and MeeGo Harmattan SDL games
+
+**Private combined ARM64 build, adapter source on main.** Added separate libraries for N900 and N9 Debian packages, including original artwork, handset controls and per-game disks and checkpoints. Alien Blaster and A Quest Too Far reached gameplay on Retroid. [Checks and screenshots](docs/checks/2026-11-30-linux-phones.md)
+
 ## 2026-11-30 - Nokia Communicator GEOS games
 
 **Private combined ARM64 build, adapter source on main.** Added the Nokia Communicator library with system ZIP import, game installation, a writable phone disk per game, and backups. SAME and Geo Raycast ran on Retroid with the Communicator soft keys, shared controller mapping and FPS display. [Device checks and screenshots](docs/checks/2026-11-30-communicator.md)
