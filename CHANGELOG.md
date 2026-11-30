@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Portable systems in the Rdx roadmap
+
+Narrowed the proposed expansion to six handheld research tasks. Removed DVD/TV targets and separated Leapster L-MAX from the TV-only Leapster model. [Roadmap decision](https://github.com/EriArk/JavaEmulator/issues/142)
+
 ## 2026-11-30 - SnowFish / STEP library and gameplay
 
 **Unreleased source and private combined build.** Added APP/ZIP import, keypad and controller mapping, game artwork, audio and save states. Fixed the black screen in 跳跃涂鸦2 by recognizing an additional ARM service-call sequence. The supplied game reached a scrolling level inside AbyssME on Retroid. [Device results and screenshots](docs/checks/2026-11-30-snowfish.md#installed-android-library)

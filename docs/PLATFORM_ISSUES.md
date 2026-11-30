@@ -144,7 +144,7 @@ The maintainer excluded Pokémon Mini (#90), PocketStation (#91), Dreamcast VMU 
 
 ## Rdx emulator expansion — 2026-11-30
 
-Maintainer approved pursuing the complete useful Rdx list in [#142](https://github.com/EriArk/JavaEmulator/issues/142), including the identified rare nonportable systems as explicit narrow exceptions. Existing mainstream-console exclusions remain. The previous verified snapshot of 68 private shelves / 84 planned profiles predates this expansion; new candidate issues do not increase the implemented count. Reconcile the total after catalog and profile deduplication, including WQX/LavaX and LeapFrog variants. Unidentified platforms, backends and firmware models are not automatically new shelves.
+The Rdx expansion covers games for portable devices that can be played without an external display. Optional TV output is fine. Six focused tasks remain in [#142](https://github.com/EriArk/JavaEmulator/issues/142). The private SnowFish build has 70 shelves from the earlier 84-profile plan. The six research tasks are tracked separately until distinct catalogs are confirmed.
 
 | Candidate | Task | Next gate |
 | --- | --- | --- |
@@ -153,11 +153,7 @@ Maintainer approved pursuing the complete useful Rdx list in [#142](https://gith
 | BBK electronic dictionary / Wenquxing (WQX) | [#145](https://github.com/EriArk/JavaEmulator/issues/145) | Two candidate ecosystems; verify independent game catalogs and LavaX overlap |
 | TI-Nspire | [#146](https://github.com/EriArk/JavaEmulator/issues/146) | Firebird GPLv3, Android; confirm games per model |
 | Sharp Zaurus | [#147](https://github.com/EriArk/JavaEmulator/issues/147) | Frond GPLv3+ and existing Linux guest path; Qtopia native games |
-| Additional LeapFrog systems | [#148](https://github.com/EriArk/JavaEmulator/issues/148) | Didj, Explorer, RockIt Twist first; other educational devices conditional; Ribbit rights reserved |
-| Sunplus Native32 / other Sunplus research | [#149](https://github.com/EriArk/JavaEmulator/issues/149) | SMF/SGM core; SonnyDroid device identification separately |
-| Bandai Playdia | [#150](https://github.com/EriArk/JavaEmulator/issues/150) | BSD-3 HLE/libretro; interactive CD titles |
-| VTech V.Flash / V.Smile Pro | [#151](https://github.com/EriArk/JavaEmulator/issues/151) | MIT root; Android libretro; original ROM/discs |
-| Mattel HyperScan | [#152](https://github.com/EriArk/JavaEmulator/issues/152) | BSD-3 LLE; BIOS/loading only, gameplay still open |
+| Additional LeapFrog handhelds | [#148](https://github.com/EriArk/JavaEmulator/issues/148) | Start with Didj, Leapster Explorer and RockIt Twist. Ribbit reserves all rights. |
 
 **Near-term priority:** [SnowFish #124 now has a private Retroid shelf](checks/2026-11-30-snowfish.md#installed-android-library). Continue with Mythroad #59 (SkyEngine/skymrp/MrpEmu), Coolbar #122 (CoolbarEmu), ExEn #60; then native bada #75 (Badanaut) and existing-engine compatibility upgrades. Preserve existing PocketHLE/DoJa/WPR/Flash/MAME/Linux/PDA backends unless comparative Retroid testing warrants changes. No new release or runtime implementation is claimed by this planning update.
 

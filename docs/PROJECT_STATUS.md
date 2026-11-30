@@ -12,7 +12,9 @@ not a live feed. Verify GitHub Releases, recent commits and build notes before
 calling a version "latest" after this date. If local evidence is inaccessible,
 attribute its results to the dated maintainer record below; do not infer a pass.
 
-The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
+The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
+
+The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
 ## SnowFish / STEP (2026-11-30, private combined ARM64 build)
 
@@ -20,7 +22,7 @@ The combined build has **70 of 84** shelves from the pre-expansion plan. SnowFis
 
 ## Pimoroni PicoSystem (2026-11-30, private combined ARM64 build)
 
-Additional Rdx candidates are tracked in the [roadmap](PLATFORM_ISSUES.md). PicoSystem imports UF2 and single-game ZIPs and uses a separately installed RP2040 boot ROM. Invader restored its high score and produced Android audio, Match 3 reached the board and PiKart reached its first race. PiKart remains slow. [In-app tests and captures](checks/2026-11-30-picosystem.md#private-android-shelf)
+PicoSystem imports UF2 and single-game ZIPs and uses a separately installed RP2040 boot ROM. Invader restored its high score and produced Android audio, Match 3 reached the board and PiKart reached its first race. PiKart remains slow. [In-app tests and captures](checks/2026-11-30-picosystem.md#private-android-shelf)
 
 ## TTPCom WGE (2026-11-30, historical research)
 
