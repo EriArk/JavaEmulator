@@ -12,7 +12,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-01 - 0.9.0 Beta 1
 
-**Released.** Renumbered the platform release to 0.9.0 Beta 1 (Android code 327) and withdrew the brief 0.8.0 Beta 2 listing. The public ARM64 library contains 27 platforms, and the ARMv7 build supports Java ME and Mophun. [Downloads](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.1) · [Verification](docs/releases/v0.9.0-beta.1-checks.md)
+**Released.** Renumbered the platform release to 0.9.0 Beta 1 (Android code 327) and withdrew the brief 0.8.0 Beta 2 listing. The public ARM64 library contains 27 platforms, and the ARMv7 build supports Java ME and Mophun. The separate ARM64 tester was delivered through Nextcloud. [Downloads](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.1) · [Verification](docs/releases/v0.9.0-beta.1-checks.md)
 
 ## 2026-12-01 - 0.8.0 Beta 2
 

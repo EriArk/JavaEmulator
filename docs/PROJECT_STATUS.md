@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## 0.9.0 Beta 1 (2026-12-01)
 
-The renumbered release supersedes the withdrawn 0.8.0 Beta 2 listing. The public ARM64 edition includes 27 shelves and ARMv7 includes two. The private 75-shelf tester updated the existing Retroid installation. The portrait tour is available in the repository. [Release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.1) · [Tour and verification](releases/v0.9.0-beta.1-checks.md)
+The renumbered release supersedes the withdrawn 0.8.0 Beta 2 listing. The public ARM64 edition includes 27 shelves and ARMv7 includes two. The private 75-shelf tester updated the existing Retroid installation and was delivered to the owner through Nextcloud. The portrait tour is available in the repository. [Release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.1) · [Tour and verification](releases/v0.9.0-beta.1-checks.md)
 
 ## 0.8.0 Beta 2 and separate tester build (2026-12-01)
 
