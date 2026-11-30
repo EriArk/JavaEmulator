@@ -1036,6 +1036,57 @@
           "article": "上海酷吧为硬件各异的功能手机开发了应用平台。CBE 文件把游戏程序和资源打包在一起。如今留存的软件让人看到，即使两部手机的外观看起来相似，能玩的游戏也可能截然不同。"
         }
       }
+    },
+    {
+      "id": "exen",
+      "device": "In-Fusio ExEn",
+      "year": "2000s",
+      "maker": "In-Fusio",
+      "country": "FR",
+      "image": "design-concepts/platform-stickers/exen.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/zdiemer/exen-reloaded",
+        "https://github.com/mohamedahmed166e/my-mre-emulator"
+      ],
+      "specs": {
+        "software": "ExEn V2",
+        "input": "Keypad"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Французская альтернатива мобильной Java",
+          "article": "На рубеже тысячелетий французская In-Fusio предложила операторам ExEn — среду, специально созданную для мобильных игр. Владельцы совместимых телефонов могли загружать новые развлечения, уровни и персонажей, а затем играть без постоянного соединения с сетью. Для эпохи маленьких экранов и медленного мобильного интернета это была смелая идея. ExEn существовала рядом с Java и другими телефонными платформами, оставив самостоятельный каталог игр, многие из которых сегодня непросто даже отыскать."
+        },
+        "en": {
+          "headline": "A French alternative to mobile Java",
+          "article": "Around the turn of the millennium, French company In-Fusio introduced ExEn, an environment designed specifically for mobile games. Owners of compatible phones could download entertainment, levels and characters, then play locally without keeping a network connection open. It was an ambitious idea in an age of small displays and slow mobile internet. ExEn flourished alongside Java and other handset platforms, leaving a catalogue of distinctive game editions, many of which are now difficult even to locate."
+        },
+        "fr": {
+          "headline": "Une autre voie pour les jeux sur mobile",
+          "article": "Au tournant des années 2000, In-Fusio proposa aux opérateurs un environnement français dédié aux jeux sur téléphone. Les joueurs pouvaient télécharger de nouveaux jeux, niveaux et personnages, puis jouer hors ligne. À côté des jeux Java, ExEn possédait son propre catalogue, dont certains titres sont aujourd’hui difficiles à retrouver."
+        },
+        "es": {
+          "headline": "Una alternativa francesa a Java móvil",
+          "article": "A comienzos de los años 2000, In-Fusio ofreció a los operadores un entorno dedicado a los juegos para móviles. Sus usuarios podían descargar nuevos juegos, niveles y personajes para jugar sin conexión. ExEn convivió con Java y reunió un catálogo propio que hoy resulta difícil de reconstruir."
+        },
+        "pt-BR": {
+          "headline": "Uma alternativa francesa ao Java móvel",
+          "article": "Na virada do milênio, a francesa In-Fusio ofereceu às operadoras um ambiente dedicado aos jogos de celular. Nos aparelhos compatíveis, era possível baixar jogos, fases e personagens para jogar sem conexão. A ExEn coexistiu com o Java móvel e deixou um catálogo próprio, hoje difícil de reunir."
+        },
+        "de": {
+          "headline": "Eine französische Alternative zu mobilem Java",
+          "article": "Um die Jahrtausendwende bot In-Fusio den Mobilfunkbetreibern eine eigene Plattform für Handyspiele an. Auf passenden Geräten ließen sich Spiele, Level und Figuren herunterladen und anschließend offline nutzen. Neben Java entstand so ein eigener Spielekatalog, von dem heute manche Titel kaum noch zu finden sind."
+        },
+        "ja": {
+          "headline": "フランスから生まれた携帯ゲーム環境",
+          "article": "2000年前後、フランスのIn-Fusioは携帯電話事業者にゲーム専用の実行環境ExEnを提供した。対応機種ではゲーム本体に加え、ステージやキャラクターをダウンロードし、その後は回線につながず遊ぶことができた。携帯Javaと並んで独自の作品群が育ち、現在では入手の難しいものも多い。"
+        },
+        "zh-CN": {
+          "headline": "来自法国的手机游戏平台",
+          "article": "世纪之交，法国公司 In-Fusio 向运营商推出了专为手机游戏设计的 ExEn。用户可以在兼容的手机上下载游戏、关卡和角色，随后离线游玩。在屏幕很小、移动网络缓慢的年代，ExEn 与手机 Java 并行发展，留下了一批如今已很难找到的作品。"
+        }
+      }
     }
   ]
 }

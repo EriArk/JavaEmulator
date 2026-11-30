@@ -227,6 +227,10 @@ if (providers.gradleProperty('coolbarProbe').orNull == 'true') {
     include ':coolbar-probe'
     project(':coolbar-probe').projectDir = file('engines/coolbar/bridge')
 }
+if (providers.gradleProperty('exenProbe').orNull == 'true') {
+    include ':exen-probe'
+    project(':exen-probe').projectDir = file('engines/exen/bridge')
+}
 
 if (providers.gradleProperty('hiptopProbe').orNull == 'true') {
     include ':hiptop-probe'

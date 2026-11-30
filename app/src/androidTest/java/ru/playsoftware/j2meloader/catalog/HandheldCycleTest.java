@@ -60,6 +60,30 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void exenImportAndRestore() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.EXEN_PROBE);
+        File dir = new File(files, "exen");
+        File game = new File(dir, "cobra.exn");
+        Assume.assumeTrue(game.isFile());
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(73);
+        provider.installSystemFile(c, Uri.fromFile(new File(dir, "system.zip")), null);
+        File firmware = new File(source, "exen/system/gensimu.exe");
+        assertEquals("4a07fa5ee8961497c8e323e077867fdfd0ff7ce7001797bfe8dcb2ce9f3d2189", SourceIdentity.sha256(firmware));
+        for (String name : new String[]{"cobra.exn", "cobra.zip"}) {
+            Uri uri = Uri.fromFile(new File(dir, name));
+            assertEquals(Collections.singleton(73), HandheldFormat.detect(c, uri, name));
+            provider.install(c, uri);
+        }
+        File card = new File(source, "exen/packages/" + SourceIdentity.sha256(game));
+        assertEquals(SourceIdentity.sha256(game), SourceIdentity.sha256(new File(card, "game.exn")));
+        provider.read(c);
+        assertTrue(new File(card, "icon.png").length() > 0);
+        File invalid = new File(work, "invalid.exn");
+        Files.write(invalid.toPath(), new byte[]{78,69,88,69});
+        assertFalse(HandheldFormat.detect(c,Uri.fromFile(invalid),invalid.getName()).contains(73));
+        verifyInstalledArchive(73, "exen", "game.exn");
+    }
+
     @Test public void coolbarImportAndRestore() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.COOLBAR_PROBE);
         ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(72);
@@ -313,7 +337,7 @@ public class HandheldCycleTest {
             if (shelf == 68) try (InputStream input = new FileInputStream(installed)) {
                 hiptopName = input.read() == 'B' ? "game.bndl" : "game.jar";
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)

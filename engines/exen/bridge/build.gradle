@@ -1,0 +1,20 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.exen.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.assets.srcDir rootProject.file('build/exen/assets')
+    sourceSets.main.jniLibs.srcDir rootProject.file('build/exen/jniLibs')
+}
+if (!rootProject.file('build/exen/jniLibs/arm64-v8a/libabyssexen.so').isFile())
+    throw new GradleException('Build the pinned Exen frontend first (engines/exen/README.md)')
+
+def stickers = tasks.register('prepareExenStickers', Sync) {
+    from(rootProject.file('design-concepts/platform-stickers')) {
+        include 'exen.webp'
+        rename { name -> "sticker_" + name }
+    }
+    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+tasks.named('preBuild').configure { dependsOn stickers }

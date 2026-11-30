@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - In-Fusio ExEn phone games
+
+**Unreleased adapter and private ARM64 build.** Added an ExEn shelf for original gamelets, with system-file import, game artwork, a handset history card and selectable LCD sizes. Fixed animated playfield sprites in the adapted VM. Crazy Cobra reached its first level on Retroid and restored the snake's position after restarting the app. [Device checks](docs/checks/2026-11-30-exen.md)
+
 ## 2026-11-30 - Coolbar handset games
 
 **Unreleased adapter and private ARM64 build.** Added Coolbar / CBE with game import, original game icons, touchscreen and keypad controls, save states, a Nicai i9 sticker and a localized history card. Four CBE games were installed on Retroid. Doodle Jump and Whac-a-Mole resumed saved games after a process restart. [On-device checks](docs/checks/2026-11-30-coolbar.md)

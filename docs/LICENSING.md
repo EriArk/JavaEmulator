@@ -233,3 +233,9 @@ The private ARM64 module uses the standalone MIT-licensed [SkyEngine core](https
 ## Coolbar / CBE
 
 The private module links the BSD-3-Clause CoolbarEmu v0.2.0 ARM64 core. Its notice accompanies the adapter. The core uses armv4t_emu, Symphonia, Unifont, image decoding and serialization dependencies. The release binary's transitive notices and embedded font terms still require reconciliation before public APK distribution. The launcher uses a generated handset illustration. Original CBE games are imported separately. [Source revision and build recipe](../engines/coolbar/README.md)
+
+## In-Fusio ExEn
+
+The private ARM64 module builds the [Handyplay VM at 460b1493](https://github.com/mohamedahmed166e/my-mre-emulator/tree/460b149302e9a52523bc314a37efabbee9f3d666) with the [AbyssME modifications and build instructions](../engines/exen/README.md). Its AGPLv3 text is packaged under `assets/licenses/exen/`. The modified VM uses AGPLv3 and the Android frontend uses GPLv3. Preserve both licenses and the corresponding source for any future distribution. Framework and font bytes are read from the owner's simulator at runtime. The game and simulator are external inputs.
+
+[ExEn Reloaded](https://github.com/zdiemer/exen-reloaded) was tested as a separate executable and is outside the APK. The [upstream request](https://github.com/zdiemer/exen-reloaded/issues/54) asks about permission to integrate that backend.

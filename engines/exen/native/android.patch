@@ -1,0 +1,477 @@
+diff --git a/exen-core/core/exen.zig b/exen-core/core/exen.zig
+index 8766556..9ff514d 100644
+--- a/exen-core/core/exen.zig
++++ b/exen-core/core/exen.zig
+@@ -108,6 +108,13 @@ pub fn boot(
+     allocator: std.mem.Allocator,
+     ini_path: []const u8,
+ ) !void {
++    g_tick_count = 0;
++    key_count = 0;
++    g_keypress_pending = false;
++    g_keyrelease_pending = false;
++    g_sms_result_pending = false;
++    g_timer_period_ms = 0;
++    g_catalog_state = .{};
+     g_alloc = allocator;
+ 
+     // 1. simulator.ini is OPTIONAL config (device profile + heap sizing), NOT firmware.
+@@ -119,8 +126,8 @@ pub fn boot(
+     if (ini) |i| log.info("loaded {s}: {d} sections", .{ ini_path, i.sectionCount() }) else log.info("no simulator.ini — default device 132x176", .{});
+ 
+     // 2. Resolve flash + server directories.
+-    g_flash_dir = try sanitizePath(allocator, if (ini) |i| (i.get("Path", "FLASH_PATH") orelse "flash/") else "flash/");
+-    g_server_dir = try sanitizePath(allocator, if (ini) |i| (i.get("Path", "SERVER_PATH") orelse "server/") else "server/");
++    g_flash_dir = try allocator.dupe(u8, "flash/");
++    g_server_dir = try allocator.dupe(u8, "server/");
+     try ensureDir(g_flash_dir);
+     try ensureDir(g_server_dir);
+     log.info("flash={s} server={s}", .{ g_flash_dir, g_server_dir });
+@@ -141,6 +148,7 @@ pub fn boot(
+     const manuf_section = try std.fmt.bufPrint(&section_buf, "Manuf.{d:0>3}", .{manuf_idx});
+     g_screen_w = if (ini) |i| i.getU32(manuf_section, "EXEN_DISPLAY_WIDTH", 132) else 132;
+     g_screen_h = if (ini) |i| i.getU32(manuf_section, "EXEN_DISPLAY_HEIGHT", 176) else 176;
++    if (g_screen_w == 0 or g_screen_h == 0 or g_screen_w > 320 or g_screen_h > 320) return error.InvalidDisplay;
+     const depth = if (ini) |i| i.getU32(manuf_section, "EXEN_DISPLAY_DEPTH", 8) else 8;
+     log.info("device [{s}] {d}x{d} depth={d}", .{ manuf_section, g_screen_w, g_screen_h, depth });
+ 
+@@ -149,12 +157,7 @@ pub fn boot(
+     log.info("vm_state initialized ({d} bytes, FUSIO/XCELL identity)", .{g_vm.bytes.len});
+ 
+     // 7. Composite VM heap size (Manuf.003 defaults).
+-    const vm_size_small = if (ini) |i| i.getU32(manuf_section, "EXEN_VM_SIZE_SMALL", 46080) else 46080;
+-    const vm_size_big = if (ini) |i| i.getU32(manuf_section, "EXEN_VM_SIZE_BIG", 59392) else 59392;
+-    const core_size = if (ini) |i| i.getU32(manuf_section, "EXEN_CORE_MEMORY_SIZE", 32768) else 32768;
+-    const extra_enabled = if (ini) |i| (i.getInt("Extra Memory", "EXTRA_MEMORY", 0) != 0) else false;
+-    const extra: u32 = if (extra_enabled) 102_400 else 0;
+-    const vm_heap_size: usize = vm_size_small + vm_size_big + core_size + extra;
++    const vm_heap_size: usize = 46080 + 59392 + 32768;
+     g_vm_heap = try allocator.alignedAlloc(u8, .of(u32), vm_heap_size);
+     @memset(g_vm_heap, 0);
+ 
+@@ -179,10 +182,11 @@ pub fn boot(
+     // 11. Load the built-in 4CVP class definitions (~50 classes including
+     //     vm.sys.Bootstrap, exen.Graphics, etc.) extracted from
+     //     the reference simulator's .rdata section.
+-    const builtins_blob = std.fs.cwd().readFileAlloc(allocator, "assets/unk_4494F0.bin", 1 << 20) catch |err| {
+-        log.warn("unk_4494F0.bin not loaded: {s} — VM will be inert", .{@errorName(err)});
+-        return;
+-    };
++    const fw = try std.fs.cwd().openFile("../../system/gensimu.exe", .{});
++    defer fw.close();
++    const builtins_blob = try allocator.alloc(u8, 44940);
++    errdefer if (g_builtins_blob == null) allocator.free(builtins_blob);
++    if (try fw.preadAll(builtins_blob, 0x494f0) != builtins_blob.len) return error.InvalidFirmware;
+     g_builtins_blob = builtins_blob;
+ 
+     var registry = class_registry.Registry.init(allocator);
+@@ -212,13 +216,7 @@ pub fn boot(
+     g_vm_interp = try interp.Vm.init(obj_alloc, obj_alloc, &g_registry.?, 256 * 1024);
+     if (g_fb) |*fb| g_vm_interp.?.framebuffer = fb;
+ 
+-    // 13. Native font atlas — the 5×8 1bpp glyphs baked into
+-    //     the reference simulator at `unk_454DD0` (extracted to core/assets/font_5x8.bin).
+-    //     Matches sub_413A40(&unk_454DD0, 0x500, 8, 5, 9, 0x100) at
+-    //     ref:5699. No external font file required.
+-    text.init(allocator, "", 0) catch |err| {
+-        log.warn("font init failed: {s} — text won't render", .{@errorName(err)});
+-    };
++    try text.init(allocator, "", 0);
+ }
+ 
+ /// Inject the host's native-method dispatcher. Frontends call this
+@@ -558,6 +556,16 @@ pub const KEY_SOFT2: i32 = -7; // right / secondary command (index 0)
+ pub var g_keypress_pending: bool = false;
+ pub var g_keyrelease_pending: bool = false;
+ pub var g_key_code: i32 = 0;
++// Android samples at most fifteen buttons immediately before each guest tick.
++const KeyEdge = struct { down: bool, code: i32 };
++var key_edges: [16]KeyEdge = undefined;
++var key_count: usize = 0;
++pub fn queueKey(code: i32, down: bool) void {
++    if (key_count == key_edges.len) return;
++    key_edges[key_count] = .{ .down = down, .code = code };
++    key_count += 1;
++    if (down) signalKeypress(code);
++}
+ 
+ /// `onSmsSent(boolean)` gamelet callback (hash 0x305a7631, verified in
+ /// core/debug/names.zig). Fired one tick after `Gamelet.sendSms` to
+@@ -693,14 +701,13 @@ pub fn tick(delta_ms: u32) void {
+     // If a key event is pending, route it to the gamelet's
+     // keypress/keyrelease lifecycle methods (passing the ExEn
+     // key code), so menu navigation works. Consumed once per tick.
+-    if (g_keypress_pending) {
+-        dispatchGameletCallback(vm, class_registry.METHOD_KEYPRESS, g_key_code);
+-        g_keypress_pending = false;
+-    }
+-    if (g_keyrelease_pending) {
+-        dispatchGameletCallback(vm, class_registry.METHOD_KEYRELEASE, g_key_code);
+-        g_keyrelease_pending = false;
++    for (key_edges[0..key_count]) |edge| {
++        const method: u32 = if (edge.down) class_registry.METHOD_KEYPRESS else class_registry.METHOD_KEYRELEASE;
++        dispatchGameletCallback(vm, method, edge.code);
+     }
++    key_count = 0;
++    g_keypress_pending = false;
++    g_keyrelease_pending = false;
+ 
+     // Deliver a pending SMS send-result to the gamelet's onSmsSent(bool)
+     // callback (canonical event 257, one tick after the send). Releases
+@@ -1028,6 +1035,7 @@ fn dispatchGameletCallback(vm: *interp.Vm, method_hash: u32, arg0: i32) void {
+ 
+ /// Borrowed view of the simulated LCD framebuffer. Host wraps it in
+ /// an SDL_Texture and uploads on each frame.
++pub var lcd_presented = false;
+ pub fn framebuffer() ?*gfx.Framebuffer {
+     if (g_fb) |*fb| return fb;
+     return null;
+@@ -1104,7 +1112,7 @@ pub fn shutdown() void {
+ // objects. Same-session / rewind only. Taken between ticks (quiescent VM).
+ // ===========================================================================
+ const ST_MAGIC: u32 = 0x4558_4E53; // "EXNS"
+-const ST_VERSION: u32 = 3; // v3: no FBA — slab + class statics serialized explicitly (v2 flat-dumped them)
++const ST_VERSION: u32 = 4; // Includes image buffers and palettes for cold restore.
+ 
+ /// Serialized size of the class-statics table (count + one flat record per class).
+ fn classStaticsSize() usize {
+@@ -1118,6 +1126,7 @@ fn heapStateSize() usize {
+     var it = h.instances.valueIterator();
+     while (it.next()) |pp| {
+         const inst = pp.*;
++        n += 8 + (if (inst.pixels) |px| px.len * 4 else 0) + (if (inst.pixel_indices) |idx| idx.len else 0);
+         n += 8 + 64 * 4 + 32; // handle+class, fields[64], scalars (padded)
+         n += 4 + (if (inst.field_map_init) inst.field_map.count() * 8 else 0);
+         n += 4 + (if (inst.bytes) |b| b.len else 0);
+@@ -1132,7 +1141,7 @@ pub fn stateSize() usize {
+     if (g_vm_interp == null) return 0;
+     const fb_bytes: usize = if (g_fb) |fb| fb.pixels.len * 4 else 0;
+     const slab_bytes = g_vm_interp.?.slab.len * 4 + 8;
+-    return @sizeOf(interp.Vm) + slab_bytes + classStaticsSize() + g_vm_heap.len + g_vm.bytes.len + fb_bytes + heapStateSize() + 8192;
++    return @sizeOf(interp.Vm) + slab_bytes + classStaticsSize() + g_vm_heap.len + g_vm.bytes.len + fb_bytes + heapStateSize() + interp.Vm.palette_state.count() * 264 + 8192;
+ }
+ 
+ pub fn saveState(out: []u8) !usize {
+@@ -1140,8 +1149,13 @@ pub fn saveState(out: []u8) !usize {
+     var w = savestate.Cursor{ .buf = out };
+     w.u32v(ST_MAGIC);
+     w.u32v(ST_VERSION);
+-    // interp Vm struct (by value — scalars/flags; pointer fields re-pinned on load).
+-    w.bytes(std.mem.asBytes(&g_vm_interp.?));
++    // Only guest execution state survives across processes.
++    const vm = &g_vm_interp.?;
++    w.val(vm.clock_ms);
++    w.u32v(vm.rng_a);
++    w.u32v(vm.rng_b);
++    w.u32v(vm.slab_top);
++    w.u32v(@intFromBool(vm.exit_requested));
+     // operand slab contents (fixed-size []u32).
+     w.usizev(g_vm_interp.?.slab.len);
+     w.bytes(std.mem.sliceAsBytes(g_vm_interp.?.slab));
+@@ -1187,6 +1201,8 @@ pub fn saveState(out: []u8) !usize {
+         } else w.u32v(0);
+         if (inst.bytes) |b| { w.u32v(@intCast(b.len)); w.bytes(b); } else w.u32v(0xFFFF_FFFF);
+         if (inst.ints) |a| { w.u32v(@intCast(a.len)); for (a) |x| w.u32v(x); } else w.u32v(0xFFFF_FFFF);
++        if (inst.pixels) |px| { w.usizev(px.len); w.bytes(std.mem.sliceAsBytes(px)); } else w.u32v(0);
++        if (inst.pixel_indices) |idx| { w.usizev(idx.len); w.bytes(idx); } else w.u32v(0);
+         w.u32v(inst.pix_w);
+         w.u32v(inst.pix_h);
+         w.val(inst.is_render_target);
+@@ -1197,6 +1213,13 @@ pub fn saveState(out: []u8) !usize {
+         w.val(inst.desc_depth);
+         w.val(inst.is_image_descriptor);
+     }
++    w.u32v(interp.Vm.palette_state.count());
++    var palettes = interp.Vm.palette_state.iterator();
++    while (palettes.next()) |entry| {
++        w.u32v(entry.key_ptr.*);
++        w.u32v(entry.value_ptr.cursor);
++        w.bytes(&entry.value_ptr.bytes);
++    }
+     return w.pos;
+ }
+ 
+@@ -1211,21 +1234,12 @@ pub fn loadState(in: []const u8) !void {
+     // `class_objects`, and `heap` keep their live allocations and have their CONTENTS
+     // rebuilt below (the dumped pointers are stale).
+     const cur = &g_vm_interp.?;
+-    const keep_registry = cur.registry;
+-    const keep_native = cur.native_fn;
+-    const keep_fb = cur.framebuffer;
+-    const keep_exn = cur.exn_raw;
+-    const keep_heap = cur.heap;
+-    const keep_slab = cur.slab;
+-    const keep_classes = cur.class_objects;
+-    @memcpy(std.mem.asBytes(cur), try r.bytes(@sizeOf(interp.Vm)));
+-    cur.registry = keep_registry;
+-    cur.native_fn = keep_native;
+-    cur.framebuffer = keep_fb;
+-    cur.exn_raw = keep_exn;
+-    cur.heap = keep_heap;
+-    cur.slab = keep_slab;
+-    cur.class_objects = keep_classes;
++    cur.clock_ms = try r.val(u64);
++    cur.rng_a = try r.u32v();
++    cur.rng_b = try r.u32v();
++    cur.slab_top = try r.u32v();
++    if (cur.slab_top > cur.slab.len) return error.BadSlab;
++    cur.exit_requested = (try r.u32v()) != 0;
+ 
+     // operand slab contents
+     const slab_len = try r.usizev();
+@@ -1297,10 +1311,21 @@ pub fn loadState(in: []const u8) !void {
+             if (blen != 0xFFFF_FFFF) inst.bytes = try A.dupe(u8, try r.bytes(blen));
+             const ilen = try r.u32v();
+             if (ilen != 0xFFFF_FFFF) {
++                const encoded = try r.bytes(@as(usize, ilen) * 4);
+                 const arr = try A.alloc(u32, ilen);
+-                for (arr) |*x| x.* = try r.u32v();
++                @memcpy(std.mem.sliceAsBytes(arr), encoded);
+                 inst.ints = arr;
+             }
++            const pixels = try r.usizev();
++            if (pixels > 0) {
++                const encoded = try r.bytes(pixels * 4);
++                const dst = try A.alloc(u32,pixels);
++                @memcpy(std.mem.sliceAsBytes(dst),encoded);
++                inst.pixels_owned = dst;
++                inst.pixels = dst;
++            }
++            const indices = try r.usizev();
++            if (indices > 0) inst.pixel_indices = try A.dupe(u8,try r.bytes(indices));
+             inst.pix_w = try r.u32v();
+             inst.pix_h = try r.u32v();
+             inst.is_render_target = try r.val(bool);
+@@ -1313,6 +1338,14 @@ pub fn loadState(in: []const u8) !void {
+             try h.instances.put(handle, inst);
+         }
+     }
++    interp.Vm.palette_state.clearRetainingCapacity();
++    const colors = try r.u32v();
++    for (0..colors) |_| {
++        const key = try r.u32v();
++        var palette: interp.Vm.PaletteState = .{ .cursor=try r.u32v() };
++        @memcpy(&palette.bytes,try r.bytes(256));
++        try interp.Vm.palette_state.put(key,palette);
++    }
+ }
+ 
+ pub fn screenWidth() u32 {
+diff --git a/exen-core/core/text.zig b/exen-core/core/text.zig
+index 1a1e345..54ae09f 100644
+--- a/exen-core/core/text.zig
++++ b/exen-core/core/text.zig
+@@ -14,18 +14,15 @@
+ //! `((1 << (7 - (j & 7))) & byte) == 0` at `ref:15444`. We
+ //! preserve that convention.
+ //!
+-//! The atlas bytes are extracted from `the reference simulator` at file offset
+-//! `0x54DD0` (PE VA `0x454DD0`) and embedded into the binary via
+-//! `@embedFile`, so we have zero runtime dependency on FreeType or an
+-//! external font file.
++//! The Android host reads the atlas from the installed simulator at offset 0x54DD0.
+ 
+ const std = @import("std");
+ 
+ const log = std.log.scoped(.text);
+ 
+-/// Embedded 5×8 1bpp font atlas (160 bytes per row × 8 rows = 1280 B).
++/// Native 5×8 1bpp font atlas (160 bytes per row × 8 rows = 1280 B).
+ /// Glyph `n` occupies columns `n*5 .. n*5+4` of every row.
+-const ATLAS: *const [1280]u8 = @embedFile("assets/font_5x8.bin");
++var ATLAS: [1280]u8 = undefined;
+ 
+ const GLYPH_WIDTH: u32 = 5;
+ const GLYPH_HEIGHT: u32 = 8;
+@@ -37,16 +34,19 @@ pub const Target = struct {
+     height: u32,
+ };
+ 
+-/// No-op kept for API compatibility with the previous FreeType backend.
++/// Load the guest font alongside the framework.
+ pub fn init(
+     allocator: std.mem.Allocator,
+     font_path: [:0]const u8,
+     pixel_size: u32,
+ ) !void {
+     _ = allocator;
++    const fw = try std.fs.cwd().openFile("../../system/gensimu.exe", .{});
++    defer fw.close();
++    if (try fw.preadAll(&ATLAS,0x54dd0) != ATLAS.len) return error.InvalidFont;
+     _ = font_path;
+     _ = pixel_size;
+-    log.info("font ready: 5×8 native atlas (256 glyphs, embedded)", .{});
++    log.info("font ready: 5×8 native atlas (256 glyphs)", .{});
+ }
+ 
+ pub fn deinit() void {}
+diff --git a/exen-core/natives/exen/AnimBitmap.zig b/exen-core/natives/exen/AnimBitmap.zig
+index 32deb3c..7242ad6 100644
+--- a/exen-core/natives/exen/AnimBitmap.zig
++++ b/exen-core/natives/exen/AnimBitmap.zig
+@@ -5,8 +5,7 @@
+ //! Currently ported:
+ //!   45 → sub_42467B  getRealFrame(this, idx) — frame-index normalisation
+ //!   43 → sub_42469C  draw(graphics, dx, dy, frame, mode) — sprite renderer
+-//! Stub (defer to defaultNativeStub):
+-//!   44 → sub_4245FE  (frame helper) — pending
++//!   44 → moduloFrame(this, idx) — wrap an index into its animation sequence.
+ 
+ const std = @import("std");
+ const core = @import("core");
+@@ -171,7 +170,7 @@ fn blit(
+     sx: i32, sy: i32, sw: i32, sh: i32,
+     dx: i32, dy: i32,
+     mode: u32,
+-    kernel: u32,
++    _: u32,
+     tr_skip_idx: ?u8,
+     cl: Clip,
+ ) void {
+@@ -182,22 +181,21 @@ fn blit(
+     const ih: i32 = @intCast(src_inst.pix_h);
+     if (sx < 0 or sy < 0 or sx + sw > iw or sy + sh > ih) return;
+ 
+-    // MIDP transform semantics: mode 1 = TRANS_MIRROR_ROT180 (flip-Y only),
+-    // mode 3 = TRANS_ROT180 (flip-X + flip-Y). (Modes 4/7 keep existing flags.)
+-    const flip_x = (mode == 2 or mode == 3 or mode == 4 or mode == 7);
+-    const flip_y = (mode == 1 or mode == 3 or mode == 4 or mode == 7);
+-    const silhouette_color: u32 = 0xff404040;
++    const rotated = mode == 4 or mode == 5;
++    const width = if (rotated) sh else sw;
++    const height = if (rotated) sw else sh;
++
+ 
+     var j: i32 = 0;
+-    while (j < sh) : (j += 1) {
++    while (j < height) : (j += 1) {
+         const py = dy + j;
+         if (py < cl.y0 or py >= cl.y1) continue;
+         var i: i32 = 0;
+-        while (i < sw) : (i += 1) {
++        while (i < width) : (i += 1) {
+             const px_x = dx + i;
+             if (px_x < cl.x0 or px_x >= cl.x1) continue;
+-            const u: i32 = if (flip_x) sw - 1 - i else i;
+-            const v: i32 = if (flip_y) sh - 1 - j else j;
++            const u: i32 = switch (mode) { 2, 3 => sw - 1 - i, 4 => sw - 1 - j, 5 => j, else => i };
++            const v: i32 = switch (mode) { 1, 3 => sh - 1 - j, 4 => i, 5 => sh - 1 - i, else => j };
+             const sxx: usize = @intCast(sx + u);
+             const syy: usize = @intCast(sy + v);
+             const src_idx = syy * src_inst.pix_w + sxx;
+@@ -216,8 +214,7 @@ fn blit(
+                     if (src_idx < idxbuf.len and idxbuf[src_idx] == tk) continue;
+                 }
+             }
+-            const write_px = if (kernel == 3) silhouette_color else p;
+-            target.pixels[@as(usize, @intCast(py)) * target.width + @as(usize, @intCast(px_x))] = write_px;
++            target.pixels[@as(usize, @intCast(py)) * target.width + @as(usize, @intCast(px_x))] = p;
+         }
+     }
+ }
+@@ -242,7 +239,7 @@ fn blit(
+ //   }
+ //   sub_418008(target, dx, dy, sw, sh, src, sx, sy, sw, sh, v6, mode);
+ //   return 0;
+-fn draw(vm: *Vm, args: bridge.ArgFrame) i16 {
++pub fn draw(vm: *Vm, args: bridge.ArgFrame) i16 {
+     const this = args.this();
+     const graphics = args.handle(1);
+     const dx = args.getI32(2);
+@@ -366,17 +363,18 @@ fn draw(vm: *Vm, args: bridge.ArgFrame) i16 {
+     return 0;
+ }
+ 
+-/// Known names for idxs in this class's range that have NO Zig handler
+-/// yet (they hit `defaultNativeStub` at runtime). Consumed by
+-/// `natives/mod.zig::native_names` for logs/tools; idxs in range but
+-/// absent here AND in `entries` render as "Class.?N". When porting one
+-/// of these, move the row into `entries` with its handler.
+-pub const stub_names = .{
+-    .{ 44, "moduloFrame" },   // sub_4245FE
+-};
++fn moduloFrame(vm: *Vm, args: bridge.ArgFrame) i16 {
++    const obj = args.this();
++    const sequence = vm.heap.get(_h.instField(vm, obj, FIELD_FRAME_REMAP));
++    const length = if (sequence) |array| array.fields[0] else _h.instField(vm, obj, FIELD_FRAME_COUNT);
++    const index = args.getI32(1);
++    args.setReturnI32(if (length > 0 and length <= std.math.maxInt(i32)) @mod(index, @as(i32, @intCast(length))) else 0);
++    return 1;
++}
+ 
+ pub const entries = .{
+     .{ 43, "draw",         draw },
++    .{ 44, "moduloFrame", moduloFrame },
+     .{ 45, "getRealFrame", getRealFrame },
+ };
+ 
+diff --git a/exen-core/natives/exen/Gamelet.zig b/exen-core/natives/exen/Gamelet.zig
+index 7ba3a89..c7f0066 100644
+--- a/exen-core/natives/exen/Gamelet.zig
++++ b/exen-core/natives/exen/Gamelet.zig
+@@ -78,6 +78,7 @@ fn screenUpdate(vm: *Vm, args: bridge.ArgFrame) i16 {
+     const fb = vm.framebuffer orelse return 0;
+     const img = vm.heap.get(img_handle) orelse return 0;
+     const src = img.pixels orelse return 0;
++    core.lcd_presented = true;
+     const w = @min(img.pix_w, fb.width);
+     const h = @min(img.pix_h, fb.height);
+     var y: u32 = 0;
+diff --git a/exen-core/natives/exen/PlayField.zig b/exen-core/natives/exen/PlayField.zig
+index 7587a32..ac5d72a 100644
+--- a/exen-core/natives/exen/PlayField.zig
++++ b/exen-core/natives/exen/PlayField.zig
+@@ -18,6 +18,7 @@
+ //!            so always 0 → unsigned tile reads — we drop it here).
+ 
+ const std = @import("std");
++const sprites = @import("SpriteList.zig");
+ const core = @import("core");
+ const _h = @import("../_helpers.zig");
+ const interp = core.interp;
+@@ -217,6 +218,7 @@ fn unnamed_sub_42712F(vm: *Vm, args: bridge.ArgFrame) i16 {
+ // Canonical-shape wrapper around the typed `drawImpl`.
+ fn draw(vm: *Vm, args: bridge.ArgFrame) i16 {
+     _ = drawImpl(vm, args.this(), args.handle(1), args.getI32(2), args.getI32(3));
++    sprites.draw(vm,args);
+     return 0;
+ }
+ 
+@@ -406,24 +408,6 @@ fn getCellTile(vm: *Vm, args: bridge.ArgFrame) i16 {
+     return 1;
+ }
+ 
+-// [51] sub_427F95 — addSprite(sprite). ⚠ Zig impl pending.
+-fn unnamed_sub_427F95(vm: *Vm, args: bridge.ArgFrame) i16 {
+-    _ = vm; _ = args;
+-    return 0;
+-}
+-
+-// [52] sub_4280BD — removeSprite(sprite). ⚠ Zig impl pending.
+-fn unnamed_sub_4280BD(vm: *Vm, args: bridge.ArgFrame) i16 {
+-    _ = vm; _ = args;
+-    return 0;
+-}
+-
+-// [53] sub_428208 — removeAllSprite(). ⚠ Zig impl pending.
+-fn unnamed_sub_428208(vm: *Vm, args: bridge.ArgFrame) i16 {
+-    _ = vm; _ = args;
+-    return 0;
+-}
+-
+ // Canonical-exact dispatch: every native takes (vm, ArgFrame) and returns
+ // push count (i16). The bridge propagates frame.slab[0..push] back to the
+ // caller's operand stack — matches ref's `SP += 4 * sub_407A94(...)`.
+@@ -433,9 +417,9 @@ pub const entries = .{
+     .{ 48, "draw",            draw },
+     .{ 49, "setCellTile",     setCellTile },
+     .{ 50, "getCellTile",     getCellTile },
+-    .{ 51, "addSprite",       unnamed_sub_427F95 },
+-    .{ 52, "removeSprite",    unnamed_sub_4280BD },
+-    .{ 53, "removeAllSprite", unnamed_sub_428208 },
++    .{ 51, "addSprite",       sprites.add },
++    .{ 52, "removeSprite",    sprites.remove },
++    .{ 53, "removeAllSprite", sprites.clear },
+ };
+ 
+ pub const handle = bridge.canonical(entries);

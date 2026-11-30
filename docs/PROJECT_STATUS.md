@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## In-Fusio ExEn (2026-11-30, private combined ARM64 build)
+
+Crazy Cobra reached level 001 on Retroid, with the snake, obstacles, guest melodies and shared FPS display. The library imports original EXN gamelets and their icons, installs the simulator data, and includes game state in backups. This brings the private launcher to **73 of 84** planned systems and profiles. [Gameplay, sound and cold restore](checks/2026-11-30-exen.md)
+
 ## Coolbar / CBE (2026-11-30, private combined ARM64 build)
 
 The Coolbar shelf brings the private build to **72 of 84** planned platforms. Doodle Jump reached gameplay with captured Android audio and a cold state restore. Whac-a-Mole restored its timed field. The common host follows the guest LCD size, and the library imports raw CBE applications and ZIP bundles with companion data. [Retroid tests and screenshots](checks/2026-11-30-coolbar.md)
