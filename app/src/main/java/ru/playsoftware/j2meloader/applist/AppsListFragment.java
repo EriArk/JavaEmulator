@@ -616,6 +616,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 41: return R.string.platform_files_tiger;
             case 49: return R.string.platform_files_zodiac;
             case 48: return R.string.platform_files_newton;
+            case 74: return R.string.platform_files_spmp8000;
             case 73: return R.string.platform_files_exen;
             case 71: return R.string.platform_files_mythroad;
             case 69: return R.string.platform_files_picosystem;
@@ -697,7 +698,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		if (!platformHome && platform == 44) {
             dialog.action("Playdate companion", R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); openPlaydateCompanion(); });
-        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73)) {
+        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73 || platform == 74)) {
             int selectedPlatform = platform;
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); pickHandheldFiles(selectedPlatform, true, null); });
@@ -1727,6 +1728,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 74 ? getString(R.string.platform_files_spmp8000)
                 : platform == 73 ? "Add an ExEn game (.exn) or a game ZIP. Install gensimu.exe under System files."
                 : platform == 72 ? "Add a CBE game or a ZIP with its resources. Games run offline without a BIOS."
                 : platform == 71 ? "Add an MRP game or a ZIP containing the game. No BIOS is required."

@@ -60,6 +60,28 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void letcoolGameAndInstrumentImport() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.SPMP8000_PROBE);
+        File dir = new File(files, "spmp8000");
+        File game = new File(dir, "GoBang.bin");
+        Assume.assumeTrue(game.isFile());
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(74);
+        for (String name : new String[]{"GoBang.bin", "GoBang.zip"}) {
+            Uri uri = Uri.fromFile(new File(dir, name));
+            assertEquals(Collections.singleton(74), HandheldFormat.detect(c, uri, name));
+            provider.install(c, uri);
+        }
+        String id = SourceIdentity.sha256(game);
+        File card = new File(source, "spmp8000/packages/" + id);
+        assertEquals(id, SourceIdentity.sha256(new File(card, "content/game.bin")));
+        assertTrue(new File(card, "icon.png").length() > 0);
+        File tones = new File(dir, "tonelib.bin");
+        assertFalse(HandheldFormat.detect(c, Uri.fromFile(tones), tones.getName()).contains(74));
+        provider.installSystemFile(c, Uri.fromFile(tones), null);
+        assertEquals(SourceIdentity.sha256(tones), SourceIdentity.sha256(new File(source, "spmp8000/system/spmp8000/tonelib.bin")));
+        verifyInstalledArchive(74, "spmp8000", "content/game.bin");
+    }
+
     @Test public void exenImportAndRestore() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.EXEN_PROBE);
         File dir = new File(files, "exen");
@@ -351,6 +373,10 @@ public class HandheldCycleTest {
             if (!game.engine.equals(engine)) continue;
             paths.addAll(Arrays.asList(game.card(), game.data(), game.config()));
             File installed = new File(source, game.card() + "/" + filename);
+            if (shelf == 74) {
+                assertEquals(Collections.singleton(74), HandheldFormat.detect(c, Uri.fromFile(installed), installed.getName()));
+                continue;
+            }
             if (shelf == 72) {
                 if (!installed.isFile()) {
                     File content = new File(installed.getParentFile(), "content");

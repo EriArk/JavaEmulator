@@ -241,3 +241,7 @@ The private module links the BSD-3-Clause CoolbarEmu v0.2.0 ARM64 core. Its noti
 The private ARM64 module builds the [Handyplay VM at 460b1493](https://github.com/mohamedahmed166e/my-mre-emulator/tree/460b149302e9a52523bc314a37efabbee9f3d666) with the [AbyssME modifications and build instructions](../engines/exen/README.md). Its AGPLv3 text is packaged under `assets/licenses/exen/`. The modified VM uses AGPLv3 and the Android frontend uses GPLv3. Preserve both licenses and the corresponding source for any future distribution. Framework and font bytes are read from the owner's simulator at runtime. The game and simulator are external inputs.
 
 [ExEn Reloaded](https://github.com/zdiemer/exen-reloaded) was tested as a separate executable and is outside the APK. The [upstream request](https://github.com/zdiemer/exen-reloaded/issues/54) asks about permission to integrate that backend.
+
+## Letcool N350JP / SPMP8000
+
+The private ARM64 adapter builds the pinned BSD-3-Clause SPMP8000Emu source with local patches. Its notice is packaged in the optional module. The original game and optional firmware instrument bank are user inputs. The shelf illustration was generated using the handheld as a reference. See the [source and build recipe](../engines/spmp8000/README.md).

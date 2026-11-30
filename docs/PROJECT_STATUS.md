@@ -16,9 +16,9 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## Sunplus SPMP8000 (2026-11-30, standalone ARM64 evaluation)
+## Letcool N350JP (2026-11-30, private ARM64 integration)
 
-A native MIDI diagnostic produced audio on Retroid with software synthesis and with optional original instrument samples. The rebuilt core fixes ARM indirect calls. The xrick port still stops during file access, before gameplay. The private launcher remains at **73 of the original 84** planned systems and profiles. [Retroid results](checks/2026-11-30-spmp8000.md)
+The Letcool shelf imports native NGame BINs and single-game ZIPs, reads embedded game art and supports an optional instrument bank. GoBang accepted moves, played sound and restored its board after a new core process started on Retroid. The xrick port still stops during file access. This is the first shelf from the Rdx expansion, alongside 73 shelves from the original 84. [Retroid results](checks/2026-11-30-spmp8000.md)
 
 ## Samsung bada native package recognition (2026-11-30, private combined ARM64 build)
 

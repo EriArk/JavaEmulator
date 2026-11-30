@@ -1,0 +1,102 @@
+diff --git a/crates/spmp8000emu-core/src/api/emu_fs.rs b/crates/spmp8000emu-core/src/api/emu_fs.rs
+index a6a9ac5..eb64684 100644
+--- a/crates/spmp8000emu-core/src/api/emu_fs.rs
++++ b/crates/spmp8000emu-core/src/api/emu_fs.rs
+@@ -6,10 +6,29 @@ use std::io::{Read, Seek, SeekFrom, Write};
+ use std::path::PathBuf;
+
+ impl NGameApi {
+-    fn resolve_host_path(&self, pathname: &str) -> PathBuf {
++    pub(super) fn resolve_host_path(&self, pathname: &str) -> Option<PathBuf> {
++        use std::path::{Component, Path};
+         let normalized = pathname.replace('\\', "/");
+-        let relative = normalized.trim_start_matches('/');
+-        PathBuf::from(&self.game_dir).join(relative)
++        let mut relative = PathBuf::new();
++        for part in Path::new(normalized.trim_start_matches('/')).components() {
++            match part {
++                Component::Normal(name) => relative.push(name),
++                Component::CurDir => (),
++                Component::ParentDir if relative.pop() => (),
++                _ => return None,
++            }
++        }
++        if relative.as_os_str().is_empty() { return None; }
++        let mut path = PathBuf::from(&self.game_dir);
++        for name in relative.components() {
++            path.push(name);
++            match std::fs::symlink_metadata(&path) {
++                Ok(info) if info.file_type().is_symlink() => return None,
++                Err(e) if e.kind() != std::io::ErrorKind::NotFound => return None,
++                _ => (),
++            }
++        }
++        Some(path)
+     }
+
+     fn read_host_file_into_memory(
+@@ -72,7 +91,10 @@ impl NGameApi {
+
+         log::debug!("emuIfFsFileOpen: {} (flags=0x{:X})", pathname, flags);
+
+-        let host_path = self.resolve_host_path(&pathname);
++        let Some(host_path) = self.resolve_host_path(&pathname) else {
++            memory.set_register(crate::memory::REG_R0, u32::MAX);
++            return;
++        };
+
+         // Check if file exists
+         let file_exists = host_path.exists();
+@@ -226,7 +248,10 @@ impl NGameApi {
+
+         log::debug!("NativeGE_fsOpen: {} (flags=0x{:X})", filename, flags);
+
+-        let host_path = self.resolve_host_path(&filename);
++        let Some(host_path) = self.resolve_host_path(&filename) else {
++            memory.set_register(crate::memory::REG_R0, 2);
++            return;
++        };
+
+         if host_path.exists() {
+             let size = std::fs::metadata(&host_path).map(|m| m.len()).unwrap_or(0);
+@@ -344,7 +369,10 @@ impl NGameApi {
+             .unwrap_or(0);
+
+         let pathname = memory.read_string(pathname_addr, 256).unwrap_or_default();
+-        let host_path = self.resolve_host_path(&pathname);
++        let Some(host_path) = self.resolve_host_path(&pathname) else {
++            memory.set_register(crate::memory::REG_R0, 5);
++            return;
++        };
+
+         log::debug!(
+             "NativeGE_readRecord: {} offset={} count={}",
+@@ -371,7 +399,10 @@ impl NGameApi {
+             .unwrap_or(0);
+
+         let pathname = memory.read_string(pathname_addr, 256).unwrap_or_default();
+-        let host_path = self.resolve_host_path(&pathname);
++        let Some(host_path) = self.resolve_host_path(&pathname) else {
++            memory.set_register(crate::memory::REG_R0, 5);
++            return;
++        };
+
+         log::debug!(
+             "NativeGE_writeRecord: {} offset={} count={}",
+diff --git a/crates/spmp8000emu-core/src/api/mod.rs b/crates/spmp8000emu-core/src/api/mod.rs
+index cb42faa..22758da 100644
+--- a/crates/spmp8000emu-core/src/api/mod.rs
++++ b/crates/spmp8000emu-core/src/api/mod.rs
+@@ -179,7 +179,11 @@ impl NGameApi {
+                 .keys()
+                 .any(|fd| *fd < 3 || *fd >= self.next_fd)
+             || self.open_files.values().any(|file| {
+-                file.host_path.is_empty()
++                std::path::Path::new(&file.host_path)
++                    .strip_prefix(expected_game_dir)
++                    .ok()
++                    .and_then(|p| self.resolve_host_path(p.to_str()?))
++                    .as_deref() != Some(std::path::Path::new(&file.host_path))
+                     || file.host_path.contains('\0')
+                     || file.position > u64::MAX - file.size
+             })

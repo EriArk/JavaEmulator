@@ -13,6 +13,7 @@ git -C "$upstream" archive "$revision" -- Cargo.lock Cargo.toml crates \
     ':!crates/spmp8000emu-core/assets/tonelib.bin' | tar -x -C "$stage"
 git -C "$stage" apply "$patch_dir/optional-system-tones.patch"
 git -C "$stage" apply "$patch_dir/arm-indirect-calls.patch"
+git -C "$stage" apply "$patch_dir/guest-files.patch"
 export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang"
 export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-"$stage/target"}
 cargo build --manifest-path "$stage/Cargo.toml" --locked --release \

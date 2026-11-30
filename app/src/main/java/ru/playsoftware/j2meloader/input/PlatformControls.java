@@ -41,6 +41,8 @@ public final class PlatformControls {
     }
     private static Button[] row(Button... buttons) { return buttons; }
 
+    private static final PlatformControls SPMP = new PlatformControls("spmp8000", true,
+            row(b(KEY_SOFT_RIGHT,"×"),b(KEY_FIRE,"○")), row(SELECT, START));
     private static final PlatformControls TWO_BUTTON = new PlatformControls("two_button", true,
             row(B,A), row(SELECT,START));
     private static final PlatformControls GP2X = new PlatformControls("gp2x", true,
@@ -240,6 +242,7 @@ public final class PlatformControls {
             case "gp2x": return GP2X;
             case "zeebo": return ZEEBO;
             case "brew": case "mre": case "kaios": return KEYPAD;
+            case "spmp8000": return SPMP;
             case "piece": case "supervision": case "megaduck": case "gamate": case "gameking": case "hartung": return TWO_BUTTON;
             case "gp32": return GP32;
             case "dingoo": return DINGOO;

@@ -1,0 +1,19 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.spmp8000.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.jniLibs.srcDir rootProject.file('build/spmp8000/jniLibs')
+}
+if (!rootProject.file('build/spmp8000/jniLibs/arm64-v8a/libabyssspmp8000.so').isFile())
+    throw new GradleException('Build the pinned Spmp frontend first (engines/spmp8000/README.md)')
+
+def stickers = tasks.register('prepareSpmpStickers', Sync) {
+    from(rootProject.file('design-concepts/platform-stickers')) {
+        include 'spmp8000.webp'
+        rename { name -> "sticker_" + name }
+    }
+    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+tasks.named('preBuild').configure { dependsOn stickers }
