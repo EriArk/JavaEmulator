@@ -23,3 +23,7 @@ Set `CAANOO_ROOTFS` to the unpacked Caanoo firmware root when building the priva
 ## Maemo 5 and MeeGo Harmattan
 
 The optional ARMv7 Linux guest shares the Android QEMU transport with GP2X. Each handset has a separate library and profile. [Build, supported APIs and checks](linuxphones/README.md)
+
+## Sailfish OS
+
+The private Sailfish guest uses a separate ARM hard-float userland and the Linux virtual console. The same shelf also opens bundled HTML games declared by a SilicaWebView launcher. [Build and runtime coverage](sailfish/README.md)

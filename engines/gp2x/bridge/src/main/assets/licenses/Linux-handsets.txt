@@ -18,3 +18,16 @@ https://creativecommons.org/licenses/by-sa/4.0/
 N9 image: Animist, CC BY-SA 3.0, adapted.
 https://commons.wikimedia.org/wiki/File:Nokia_N9.jpg
 https://creativecommons.org/licenses/by-sa/3.0/
+
+Sailfish OS private guest and RPM importer
+The original Android display, RPM reader, guest terminal transport and launcher
+are GPL-3.0-only. The ARMv7 hard-float runtime includes Debian Bookworm glibc
+(LGPL-2.1-or-later and per-file notices), ncurses/libtinfo and terminfo
+(MIT-style ncurses license) and libgcc (GPLv3 with GCC Runtime Library Exception).
+The terminal helper links the GNU C library. Package hashes and paths are in
+engines/gp2x/sailfish/debian.tsv. Android RPM decoding uses zstd-jni 1.5.7-6
+(BSD-2-Clause, includes Zstandard under a BSD license).
+https://github.com/luben/zstd-jni/tree/v1.5.7-6
+Jolla Phone image: Erik Lundin, CC BY-SA 3.0, adapted.
+https://commons.wikimedia.org/wiki/File:Jolla_phone_white_top_right_02.jpg
+https://creativecommons.org/licenses/by-sa/3.0/

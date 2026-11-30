@@ -533,6 +533,57 @@
           "article": "Nokia's N9 arrived in 2011 with an interface unusual for its time, replacing the familiar home button with gestures from the edges of the display. Inside was the Linux-based MeeGo Harmattan environment, where Qt tools provided a path to native applications and games. Nokia had already chosen another strategic direction, so the N9 never became the start of a large family. Its surviving software offers a glimpse of the smartphone future Nokia might have pursued."
         }
       }
+    },
+    {
+      "id": "sailfish",
+      "device": "Jolla Phone",
+      "year": "2013",
+      "maker": "Jolla",
+      "country": "FI",
+      "image": "design-concepts/platform-stickers/sailfish.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://sailfishos.org/info/",
+        "https://blog.jolla.com/happy-birthday-jolla-phone/"
+      ],
+      "specs": {
+        "display": "540 × 960",
+        "software": "Sailfish OS"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Жизнь после MeeGo",
+          "article": "Когда Nokia свернула развитие MeeGo, часть команды решила не оставлять идею независимой мобильной системы. Так появилась финская Jolla, выпустившая первый смартфон с Sailfish OS в 2013 году. Жестовый интерфейс, Linux и инструменты Qt продолжили традицию, начатую ещё в Maemo. Наряду с совместимостью с Android вокруг Sailfish развивалась собственная культура нативных приложений. Она стала примером того, как мобильная экосистема может жить благодаря небольшому сообществу, даже не соревнуясь с крупнейшими магазинами мира."
+        },
+        "en": {
+          "headline": "Life after MeeGo",
+          "article": "When Nokia stepped away from MeeGo, some of its developers decided not to abandon the idea of an independent mobile operating system. Finland's Jolla emerged from that decision and released its first Sailfish phone in 2013. Gestures, Linux and Qt tools continued a tradition that reached back to Maemo. Alongside Android application compatibility, Sailfish developed its own native software culture. It illustrates how a mobile ecosystem can endure through a dedicated community without matching the world's largest app stores."
+        },
+        "de": {
+          "headline": "Das Leben nach MeeGo",
+          "article": "Als Nokia sich von MeeGo abwandte, wollten einige Entwickler die Idee eines unabhängigen mobilen Betriebssystems weiterverfolgen. Daraus entstand die finnische Firma Jolla. 2013 brachte sie ihr erstes Smartphone mit Sailfish OS auf den Markt. Gestensteuerung, Linux und Qt knüpften an die Tradition von Maemo an. Neben der Unterstützung für Android-Apps entwickelte sich eine eigene Kultur nativer Anwendungen. Eine engagierte Gemeinschaft hielt sie auch ohne einen großen App-Store lebendig."
+        },
+        "fr": {
+          "headline": "La vie après MeeGo",
+          "article": "Lorsque Nokia abandonne MeeGo, une partie de ses développeurs décide de poursuivre l’idée d’un système mobile indépendant. De cette décision naît la société finlandaise Jolla, qui sort son premier téléphone sous Sailfish OS en 2013. Les gestes, Linux et les outils Qt prolongent une tradition remontant à Maemo. À côté des applications Android, Sailfish développe sa propre culture de logiciels natifs, portée par une communauté fidèle malgré la taille modeste de son catalogue."
+        },
+        "es": {
+          "headline": "La vida después de MeeGo",
+          "article": "Cuando Nokia se apartó de MeeGo, algunos desarrolladores quisieron mantener viva la idea de un sistema móvil independiente. Así nació la empresa finlandesa Jolla, que lanzó su primer teléfono con Sailfish OS en 2013. Los gestos, Linux y las herramientas Qt continuaban una tradición iniciada con Maemo. Junto a la compatibilidad con Android creció una cultura propia de aplicaciones nativas. Una comunidad pequeña mantuvo vivo ese ecosistema sin necesitar una tienda de alcance mundial."
+        },
+        "pt-BR": {
+          "headline": "A vida depois do MeeGo",
+          "article": "Quando a Nokia deixou o MeeGo, alguns de seus desenvolvedores decidiram continuar a construir um sistema móvel independente. Nasceu assim a finlandesa Jolla, que lançou seu primeiro telefone com Sailfish OS em 2013. A navegação por gestos, o Linux e as ferramentas Qt davam continuidade à tradição do Maemo. Ao lado da compatibilidade com Android, surgiu uma cultura própria de aplicativos nativos. Uma comunidade dedicada manteve esse ecossistema vivo mesmo sem uma loja de alcance mundial."
+        },
+        "ja": {
+          "headline": "MeeGo のその後",
+          "article": "ノキアが MeeGo から手を引いたとき、開発者の一部は独立したモバイル OS を作るという考えを受け継いだ。そこからフィンランドの Jolla が生まれ、2013 年に初の Sailfish OS 搭載スマートフォンを発売した。ジェスチャー操作、Linux、Qt の開発環境には Maemo 以来の伝統が息づいていた。Android アプリとの互換性に加え、専用アプリを作る文化も育った。大規模なストアを持たなくても、熱心な利用者たちがこの環境を支え続けた。"
+        },
+        "zh-CN": {
+          "headline": "MeeGo 之后",
+          "article": "诺基亚放弃 MeeGo 后，一些开发者决定继续探索独立的移动操作系统。芬兰公司 Jolla 由此诞生，并在 2013 年推出首款搭载 Sailfish OS 的手机。手势操作、Linux 和 Qt 工具延续了 Maemo 的传统。除了兼容安卓应用，Sailfish 还发展出自己的原生软件文化。即使无法与大型应用商店比肩，这个生态仍然靠一群热心的开发者和用户延续了下来。"
+        }
+      }
     }
   ]
 }

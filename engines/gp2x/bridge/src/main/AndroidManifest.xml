@@ -8,8 +8,12 @@
                 <data android:scheme="file"/>
                 <data android:mimeType="application/vnd.debian.binary-package"/>
                 <data android:mimeType="application/x-debian-package"/>
+                <data android:mimeType="application/x-rpm"/>
+                <data android:mimeType="application/x-redhat-package-manager"/>
             </intent-filter>
         </activity>
+        <activity android:name="io.github.eriark.abyssme.gp2x.SailfishWebActivity" android:exported="false" android:process=":sailfishweb"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
         <activity android:name="io.github.eriark.abyssme.gp2x.Gp2xActivity"
             android:exported="false" android:process=":gp2x"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>

@@ -34,7 +34,14 @@ final class GuestBoot {
             if ("wiz".equals(machine) || "caanoo".equals(machine)) {
                 try (InputStream in = c.getAssets().open("gp2x/" + machine + ".img")) { pad(out,copy(in,out)); }
             }
-            try (InputStream in = new FileInputStream(game)) {
+            if ("sailfish".equals(machine)) {
+                try (InputStream in = c.getAssets().open("gp2x/sailfish.img")) { pad(out,copy(in,out)); }
+                File cpio = File.createTempFile("rpm-", ".cpio", target.getParentFile());
+                try {
+                    new ru.playsoftware.j2meloader.catalog.SailfishRpm(game).unpackPayload(cpio);
+                    try (InputStream in = new FileInputStream(cpio)) { entry(out,"package.cpio",cpio.length(),in,1); }
+                } finally { Files.deleteIfExists(cpio.toPath()); }
+            } else try (InputStream in = new FileInputStream(game)) {
                 entry(out,phone ? "source.deb" : Boolean.parseBoolean(meta.getProperty("archive")) ? "source.zip" : "source.gpe",game.length(),in,1);
             }
             byte[] entryName = (meta.getProperty("entry")+"\n").getBytes(StandardCharsets.UTF_8);

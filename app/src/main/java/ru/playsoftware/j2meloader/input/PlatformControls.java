@@ -86,6 +86,10 @@ public final class PlatformControls {
                 row(b(APP1,"KP Enter"), b('z',"Z"), b('x',"X")));
     }
     private static final PlatformControls MAEMO = linuxPhone("maemo"), HARMATTAN = linuxPhone("meego");
+    private static final PlatformControls SAILFISH = new PlatformControls("sailfish", false,
+            row(b(KEY_FIRE,"Enter"), b(KEY_SOFT_RIGHT,"Esc"), b(32,"Space")),
+            row(b('y',"Y"), b('n',"N"), b('?',"?"), b('.', ".")),
+            row(b('s',"S"), b('*',"Shift"), b(KEY_SOFT_LEFT,"Ctrl")));
     private static final PlatformControls COMMUNICATOR = new PlatformControls("nokiageos", false,
             row(b(KEY_FIRE,"Enter"), b(KEY_CLEAR,"⌫","Backspace"), b(' ',"Space")),
             row(b(KEY_SOFT_LEFT,"F1"), b('2',"F2"), b('3',"F3"), b(KEY_SOFT_RIGHT,"F4")),
@@ -190,6 +194,7 @@ public final class PlatformControls {
             case "zodiac": return ZODIAC;
             case "newton": return NEWTON;
             case "maemo": return MAEMO;
+            case "sailfish": return SAILFISH;
             case "meego": return HARMATTAN;
             case "nokiageos": return COMMUNICATOR;
             case "psion": return PSION;
@@ -252,7 +257,7 @@ public final class PlatformControls {
     }
     public static android.util.SparseIntArray resolveMappings(PlatformControls platform, android.util.SparseIntArray overrides) {
         android.util.SparseIntArray map = javax.microedition.lcdui.keyboard.KeyMapper.resolveMappings(overrides);
-        if (platform == MAEMO || platform == HARMATTAN) {
+        if (platform == MAEMO || platform == HARMATTAN || platform == SAILFISH) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, platform == MAEMO ? APP1 : KEY_FIRE);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, KEY_SOFT_LEFT);

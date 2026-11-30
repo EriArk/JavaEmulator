@@ -43,3 +43,4 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers/n9000.webp -export-ignore
 /design-concepts/platform-stickers/maemo.webp -export-ignore
 /design-concepts/platform-stickers/meego.webp -export-ignore
+/design-concepts/platform-stickers/sailfish.webp -export-ignore

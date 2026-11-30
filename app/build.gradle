@@ -75,6 +75,7 @@ android {
         buildConfigField 'boolean', 'BLACKBERRY_PROBE', 'false'
         buildConfigField 'boolean', 'GNEX_PROBE', 'false'
         buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
+        buildConfigField 'boolean', 'SAILFISH_PROBE', 'false'
         buildConfigField 'boolean', 'LINUX_PHONE_PROBE', 'false'
         buildConfigField 'boolean', 'BREW_PROBE', 'false'
         buildConfigField 'boolean', 'ZODIAC_PROBE', 'false'
@@ -523,7 +524,7 @@ if (findProject(':mre-probe') != null) {
     android.sourceSets.debug.java.srcDir rootProject.file('engines/mre/host')
 }
 
-if (findProject(':makecode-probe') != null || findProject(':tizen-probe') != null || findProject(':espboy-probe') != null || findProject(':thumby-probe') != null || findProject(':webos-probe') != null || findProject(':b2g-probe') != null || findProject(':portfolio-probe') != null || findProject(':gamebuino-probe') != null) {
+if (findProject(':gp2x-probe') != null || findProject(':makecode-probe') != null || findProject(':tizen-probe') != null || findProject(':espboy-probe') != null || findProject(':thumby-probe') != null || findProject(':webos-probe') != null || findProject(':b2g-probe') != null || findProject(':portfolio-probe') != null || findProject(':gamebuino-probe') != null) {
     android.sourceSets.debug.assets.srcDir rootProject.file('engines/webgames/assets')
 }
 
@@ -726,8 +727,11 @@ if (findProject(':gnex-probe') != null) {
 }
 if (findProject(':gp2x-probe') != null) {
     dependencies.add('debugImplementation', project(':gp2x-probe'))
+    if (rootProject.file('build/gp2x/assets/gp2x/sailfish.img').isFile())
+        dependencies.add('debugImplementation', 'com.github.luben:zstd-jni:1.5.7-6@aar')
     android.buildTypes.debug.buildConfigField 'boolean', 'GP2X_PROBE', 'true'
     android.buildTypes.debug.buildConfigField 'boolean', 'WIZ_PROBE', rootProject.file('build/gp2x/assets/gp2x/wiz.img').isFile().toString()
+    android.buildTypes.debug.buildConfigField 'boolean', 'SAILFISH_PROBE', ['phone-kernel','phones.img','sailfish.img'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }.toString()
     android.buildTypes.debug.buildConfigField 'boolean', 'LINUX_PHONE_PROBE', ['phone-kernel','phones.img'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }.toString()
     android.buildTypes.debug.buildConfigField 'boolean', 'CAANOO_PROBE', rootProject.file('build/gp2x/assets/gp2x/caanoo.img').isFile().toString()
     android.sourceSets.debug.java.srcDir rootProject.file('engines/gp2x/host')

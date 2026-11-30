@@ -24,21 +24,24 @@ import java.util.Properties;
 public final class Gp2xActivity extends HandheldActivity {
     private Gp2xSession session;
     private int mask;
-    private boolean caanoo, touchscreen, phone;
+    private boolean caanoo, touchscreen, phone, terminal;
     private boolean paused;
     private ProgressBar bootProgress;
     private int panelWidth = 320;
     private String machineName;
+    private android.util.AtomicFile directionSetting;
+    private boolean viDirections;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         if (StorageActivity.guard(this)) return;
         String requested = getIntent().getStringExtra("artworkEngine");
         caanoo = "caanoo".equals(requested);
+        terminal = "sailfish".equals(requested);
         phone = LinuxPhoneLibrary.handset(requested);
         if (phone) panelWidth = LinuxPhoneLibrary.panelWidth(requested);
         touchscreen = phone || caanoo || "wiz".equals(requested);
         String engine = touchscreen ? requested : "gp2x";
-        machineName = phone ? ("maemo".equals(engine) ? "Maemo 5" : "MeeGo Harmattan") : caanoo ? "Caanoo" : touchscreen ? "GP2X Wiz" : "GP2X";
+        machineName = terminal ? "Sailfish OS" : phone ? ("maemo".equals(engine) ? "Maemo 5" : "MeeGo Harmattan") : caanoo ? "Caanoo" : touchscreen ? "GP2X Wiz" : "GP2X";
         FrameLayout loading=new FrameLayout(this);
         ProgressBar spinner=new ProgressBar(this);
         spinner.setContentDescription("Starting " + machineName);
@@ -46,12 +49,19 @@ public final class Gp2xActivity extends HandheldActivity {
         setContentView(loading);
         String id=getIntent().getStringExtra("installed");
         try {
-            Gp2xLibrary library=phone ? ("maemo".equals(engine) ? new LinuxPhoneLibrary() : new LinuxPhoneLibrary.Harmattan()) : caanoo ? new CaanooLibrary() : touchscreen ? new WizLibrary() : new Gp2xLibrary();
+            Gp2xLibrary library=terminal ? new SailfishLibrary() : phone ? ("maemo".equals(engine) ? new LinuxPhoneLibrary() : new LinuxPhoneLibrary.Harmattan()) : caanoo ? new CaanooLibrary() : touchscreen ? new WizLibrary() : new Gp2xLibrary();
             File dir=library.installed(this,id);
             Properties meta=library.metadata(dir);
             meta.setProperty("machine", engine);
             prepareSession(new File(Config.getConfigsDir(),engine+"-"+id));
             File saves=new File(StoragePaths.library(this),engine+"/data/"+id);
+            if (terminal) {
+                directionSetting = new android.util.AtomicFile(new File(saves,"direction-keys"));
+                String launcher = meta.getProperty("entry","").split("\n")[0];
+                viDirections = new File(launcher).getName().equals("nethack");
+                try (InputStream in = directionSetting.openRead()) { viDirections = in.read() == 1; }
+                catch (FileNotFoundException ignored) {}
+            }
             new Thread(()->{
                 try {
                     Gp2xSession started=new Gp2xSession(this,new File(dir,"card.pkg"),meta,saves);
@@ -72,7 +82,7 @@ public final class Gp2xActivity extends HandheldActivity {
             },"Starting GP2X").start();
         } catch (IOException e) { fail(e.getMessage()); }
     }
-    @Override protected boolean usesStylus() { return touchscreen; }
+    @Override protected boolean usesStylus() { return touchscreen && !terminal; }
     @Override protected void stylus(float x, float y, boolean down) {
         if (session != null && touchscreen) session.touch((int)x, (int)y, down);
     }
@@ -126,6 +136,14 @@ public final class Gp2xActivity extends HandheldActivity {
         };
     }
     private void sendPhoneKey(int symbol, boolean down) {
+        if (terminal && viDirections) {
+            switch (symbol) {
+                case 273: symbol = 'k'; break;
+                case 274: symbol = 'j'; break;
+                case 275: symbol = 'l'; break;
+                case 276: symbol = 'h'; break;
+            }
+        }
         if (session != null) session.buttons(0x20000000 | (down ? 1 << 24 : 0) | symbol);
     }
     @Override public boolean dispatchKeyEvent(android.view.KeyEvent event) {
@@ -145,6 +163,19 @@ public final class Gp2xActivity extends HandheldActivity {
                         }
                     }).show();
         });
+        if (terminal) menu.choice("Direction keys",new String[]{"Terminal arrows","Roguelike (H J K L)"},
+                viDirections ? 1 : 0, selected -> {
+                    FileOutputStream out = null;
+                    try {
+                        out = directionSetting.startWrite();
+                        out.write(selected);
+                        directionSetting.finishWrite(out);
+                        viDirections = selected == 1;
+                    } catch (IOException e) {
+                        directionSetting.failWrite(out);
+                        Toast.makeText(this,"Could not save direction keys",Toast.LENGTH_LONG).show();
+                    }
+                });
         menu.action("Save state",android.R.drawable.ic_menu_save,()->checkpoint(menu,true));
         menu.action("Load state",android.R.drawable.ic_menu_revert,()->checkpoint(menu,false));
     }

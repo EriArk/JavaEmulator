@@ -1,0 +1,5 @@
+libgcc-s1	pool/main/g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_armhf.deb	f58562bf01efd6112b914182147ee149e0d4c90869046e31844da8803669eeb3
+libc6	pool/main/g/glibc/libc6_2.36-9+deb12u14_armhf.deb	758c68b92654747025b48476a45c315bf16df1321224abdd9be672bfd120be45
+libncurses6	pool/main/n/ncurses/libncurses6_6.4-4_armhf.deb	33f263e5f73e9657ca1c3ff88c60ef6d294cacaa2804d2ff775d4188c9e4732c
+libtinfo6	pool/main/n/ncurses/libtinfo6_6.4-4_armhf.deb	5990d010cc1f96d166c1fb1bce06822f14665dc9d83e528b166e129982b09d7b
+ncurses-base	pool/main/n/ncurses/ncurses-base_6.4-4_all.deb	bfd1d89f833c09a28b062ee916495cf69649ca2bf529532476c7b69d75d24909

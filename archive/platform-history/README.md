@@ -6,7 +6,7 @@ Short, readable historical portraits for AbyssME's platform gallery. The style i
 
 **Editorial snapshot: 2026-11-22.** The initial collection covers **32 existing development platform shelves**, with **8 complete locale versions per card (256 articles)**. The private 2026-11-27 combined build displays these records in the native Gallery layout. See [issue #114](https://github.com/EriArk/JavaEmulator/issues/114).
 
-The 2026-11-28 private build adds J-SKY, DoJa / i-mode, Tizen Mobile, MakeCode Arcade, Microvision and Brick Game, bringing the collection to 38 shelves and 304 localized articles. The 2026-11-29 catalog had 59 shelves and 472 localized articles. On 2026-11-30 the catalog reached 64 shelves and 512 localized articles.
+The 2026-11-28 private build adds J-SKY, DoJa / i-mode, Tizen Mobile, MakeCode Arcade, Microvision and Brick Game, bringing the collection to 38 shelves and 304 localized articles. The 2026-11-29 catalog had 59 shelves and 472 localized articles. On 2026-11-30 the catalog reached 65 shelves and 520 localized articles.
 
 **Historical fact-check:** [2026-11-22 editorial review](HISTORICAL_REVIEW.md) covers every existing card, source upgrades, chronology corrections, and unresolved ambiguities. Core historical facts have been cross-checked, but native-speaker proofreading and image licensing remain separate acceptance steps.
 

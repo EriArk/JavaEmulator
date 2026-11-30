@@ -1,0 +1,38 @@
+#!/bin/busybox sh
+set -eu
+trap 'code=$?; if [ "$code" != 0 ]; then echo "Handset launch failed (status $code)"; sync; reboot -f; fi' EXIT
+/bin/busybox --install -s /bin
+export PATH=/bin:/usr/bin:/usr/games
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+for module in /modules/*.ko; do insmod "$module"; done
+mkdir -p /save /rom /game /home/nemo
+mount -t ext4 -o sync /dev/vda /save
+mkdir -p /save/home /save/upper /save/work
+mount --bind /save/home /home/nemo
+(cd /rom && cpio -idm < /package.cpio)
+# Provide standard utilities at their Sailfish /usr/bin paths below package files.
+mkdir -p /base/usr/bin
+/bin/busybox --install -s /base/usr/bin
+mount -t overlay overlay -o lowerdir=/rom:/base,upperdir=/save/upper,workdir=/save/work /game
+for name in usr opt etc var; do
+    if [ -d "/game/$name" ]; then
+        mkdir -p "/$name"
+        mount --bind "/game/$name" "/$name"
+    fi
+done
+export HOME=/home/nemo USER=nemo LOGNAME=nemo TERM=linux TERMINFO=/terminfo
+export LD_LIBRARY_PATH=/usr/lib:/libhf
+mkdir -p /etc /tmp
+test -f /etc/passwd || printf 'root:x:0:0:nemo:/home/nemo:/bin/sh\nnemo:x:1000:100:nemo:/home/nemo:/bin/sh\n' >/etc/passwd
+echo 1 >/proc/sys/dev/tty/legacy_tiocsti
+for port in /sys/class/virtio-ports/*; do
+    if [ "$(cat "$port/name")" = display ]; then /terminal "/dev/${port##*/}" & fi
+done
+set --
+while IFS= read -r arg; do set -- "$@" "$arg"; done < /entry
+cd "$HOME"
+setsid -c "$@" </dev/tty1 >/dev/tty1 2>&1
+sync
+reboot -f

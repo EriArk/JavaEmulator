@@ -92,7 +92,7 @@ Already represented in the development build: WIPI/SKVM (#57), Dingoo/Gemei (#89
 | 43 | [Siemens / BenQ-Siemens / LG PMB887x (#81)](https://github.com/EriArk/JavaEmulator/issues/81) | Shelf 61 runs CX70 v56 and Siemens 3D Rally in the private native ARM64 build. LG import and other handset checks remain open. [Retroid checks](checks/2026-11-30-siemens.md). |
 | 44 | [Nokia 9000 / 9110 Communicator (#103)](https://github.com/EriArk/JavaEmulator/issues/103) | Shelf 62 runs SAME on the 9000i SDK target and Geo Raycast on the 9110 target in the private ARM64 build. [Retroid checks](checks/2026-11-30-communicator.md). |
 | 45 | [Maemo 5 / MeeGo Harmattan (#78)](https://github.com/EriArk/JavaEmulator/issues/78) | Shelves 63 and 64 run original N900 and N9 SDL 1.2 packages in the private ARM64 build. GTK/Hildon and Qt/QML games need additional libraries and services. [Retroid checks](checks/2026-11-30-linux-phones.md). |
-| 46 | [Sailfish OS (#79)](https://github.com/EriArk/JavaEmulator/issues/79) | Reuse applicable Linux integration. Reproduce the Qt/Silica and OS services a native Jolla game uses. |
+| 46 | [Sailfish OS (#79)](https://github.com/EriArk/JavaEmulator/issues/79) | Shelf 65 runs native ARMv7 terminal games and local SilicaWebView games in the private build. General Qt/Silica and system services remain open. [NetHack and 2048 checks](checks/2026-11-30-sailfish.md). |
 
 ### 5. Research first; the implementation path depends on a game and its ABI
 

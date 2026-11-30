@@ -83,11 +83,13 @@ public final class LinuxPhoneDeb {
     }
 
     // Desktop Entry Exec supports quoted arguments and field codes. No shell is involved.
-    public String arguments() throws IOException {
+    public String arguments() throws IOException { return arguments(desktop.getProperty("Exec"),desktop); }
+
+    static String arguments(String command, Properties desktop) throws IOException {
         List<String> args = new ArrayList<>();
         StringBuilder token = new StringBuilder();
         boolean quoted=false, escape=false;
-        for (char ch : (desktop.getProperty("Exec")+" ").toCharArray()) {
+        for (char ch : (command+" ").toCharArray()) {
             if (ch < 32) throw new IOException("Invalid launcher argument");
             if (escape) { token.append(ch); escape=false; }
             else if (ch=='\\') escape=true;

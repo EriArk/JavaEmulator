@@ -19,6 +19,7 @@ final class Gp2xSession {
     private final int[] latest;
     private final int width, height;
     private final boolean phone;
+    private final boolean terminal;
     private long produced, shown;
     private Process process;
     private LocalSocket video, audio, monitor;
@@ -47,6 +48,7 @@ final class Gp2xSession {
     Gp2xSession(Context c, File game, Properties meta, File data) throws IOException {
         String machine = meta.getProperty("machine");
         phone = LinuxPhoneLibrary.handset(machine);
+        terminal = "sailfish".equals(machine);
         width = phone ? LinuxPhoneLibrary.panelWidth(machine) : 320;
         height = phone ? 480 : 240;
         latest = new int[width * height];
@@ -152,16 +154,21 @@ final class Gp2xSession {
         int[] pixels = new int[latest.length];
         try {
             DataInputStream in = new DataInputStream(video.getInputStream());
+            SailfishConsole console = terminal ? new SailfishConsole() : null;
             while (!closed) {
-                in.readFully(raw);
-                for (int i=0;i<pixels.length;i++) {
-                    int value=(raw[i*2]&255) | ((raw[i*2+1]&255)<<8);
-                    int r=value>>11, g=(value>>5)&63, b=value&31;
-                    pixels[i]=0xff000000 | ((r<<3 | r>>2)<<16) | ((g<<2 | g>>4)<<8) | (b<<3 | b>>2);
-                }
+                if (console != null) console.read(in,pixels);
+                else readRgb565(in,raw,pixels);
                 synchronized (latest) { System.arraycopy(pixels,0,latest,0,pixels.length); produced++; }
             }
         } catch (IOException e) { if (!closed) android.util.Log.d("AbyssGP2X","Display disconnected",e); }
+    }
+    private static void readRgb565(DataInputStream in, byte[] raw, int[] pixels) throws IOException {
+        in.readFully(raw);
+        for (int i=0;i<pixels.length;i++) {
+            int value=(raw[i*2]&255) | ((raw[i*2+1]&255)<<8);
+            int r=value>>11, g=(value>>5)&63, b=value&31;
+            pixels[i]=0xff000000 | ((r<<3 | r>>2)<<16) | ((g<<2 | g>>4)<<8) | (b<<3 | b>>2);
+        }
     }
     boolean frame(int[] pixels) {
         synchronized (latest) {

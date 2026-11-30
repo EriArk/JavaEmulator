@@ -8,7 +8,7 @@ android {
 }
 def stickerDir = layout.buildDirectory.dir('generated/sticker/res')
 def sticker = tasks.register('prepareGp2xSticker', Copy) {
-    from rootProject.file('design-concepts/platform-stickers/gp2x.webp'), rootProject.file('design-concepts/platform-stickers/wiz.webp'), rootProject.file('design-concepts/platform-stickers/caanoo.webp'), rootProject.file('design-concepts/platform-stickers/maemo.webp'), rootProject.file('design-concepts/platform-stickers/meego.webp')
+    from rootProject.file('design-concepts/platform-stickers/gp2x.webp'), rootProject.file('design-concepts/platform-stickers/wiz.webp'), rootProject.file('design-concepts/platform-stickers/caanoo.webp'), rootProject.file('design-concepts/platform-stickers/maemo.webp'), rootProject.file('design-concepts/platform-stickers/meego.webp'), rootProject.file('design-concepts/platform-stickers/sailfish.webp')
     into stickerDir.map { it.dir('drawable-nodpi') }
     rename { 'sticker_' + it }
 }
