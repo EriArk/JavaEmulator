@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## Windows Phone 7 and 8.1 feasibility (2026-11-30, standalone Retroid checks)
+
+Astro Flare reached playable combat with captured audio after restoring the XNA asset tree from the original WP7 package. The native WP8.1 reVC executable stopped before its first frame. An older source-backed Android prototype omitted its managed assemblies. Windows Phone remains outside the 65 combined-build shelves. [Device evidence, sources and next integration check](checks/2026-11-30-winphone.md)
+
 ## BlackBerry 10 feasibility (2026-11-30, standalone checks)
 
 The private combined app has 65 of the 84 planned system profiles. BlackBerry 10 remains pending. OpenTyrian requires an unavailable QNX ARM loader. X2048’s original web board reached score 12 on Retroid with a small Cascades message adapter. [Platform count](PLATFORM_ISSUES.md) · [BB10 checks and capture](checks/2026-11-30-bb10.md)

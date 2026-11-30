@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Windows Phone game checks
+
+**Host tooling and private device research.** Fixed XNA content staging for original XAPs with Windows asset paths. Astro Flare reached combat with sound in a standalone Android runner. Recorded separate Silverlight and native Windows Phone 8.1 results. [Device checks and capture](docs/checks/2026-11-30-winphone.md)
+
 ## 2026-11-30 - BlackBerry 10 package investigation
 
 **Host tooling and private device research.** Added a BAR inspector and checked two native game packages, an Android wrapper and an AIR package. On Retroid, swipes moved and merged tiles in X2048’s packaged web board. Native QNX gameplay remains open. [Device checks](docs/checks/2026-11-30-bb10.md)
