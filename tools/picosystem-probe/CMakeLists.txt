@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(picosystem_probe LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(BUILD_SDL OFF CACHE BOOL "Build the upstream desktop frontend")
+add_subdirectory("${DERP}" derp-build)
+add_executable(picosystem-probe probe.cpp "${DERP}/minsdl/board/PicoSystem.cpp")
+target_include_directories(picosystem-probe PRIVATE "${DERP}/minsdl" "${SDL_HEADERS}")
+target_link_libraries(picosystem-probe PRIVATE DERPCore usbip-server)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    # The upstream USB translation unit uses timeval without including its definition on musl.
+    set_property(SOURCE "${DERP}/core/USB.cpp" APPEND PROPERTY COMPILE_OPTIONS -include sys/time.h)
+endif()

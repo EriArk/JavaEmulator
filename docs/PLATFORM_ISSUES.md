@@ -112,7 +112,7 @@ For the first three steps, [Handyplay’s core and runtime inventory](https://gi
 
 ### Maker handhelds awaiting an engine decision
 
-Pimoroni PicoSystem has native UF2 games. DERP's reuse terms and the board support in pico-emu need investigation. Gamebuino META has a partial MIT SAMD21 implementation and Tiny Arcade has a downloadable catalog but still needs a TinyScreen+ host. These three stay in research while the nine candidates above enter the numbered queue. [PicoSystem (#112)](https://github.com/EriArk/JavaEmulator/issues/112) · [DIY ecosystems (#113)](https://github.com/EriArk/JavaEmulator/issues/113) · [Evidence and next test for each](checks/2026-11-21-maker-handhelds.md).
+Pimoroni PicoSystem runs three native UF2 games on the Retroid with a standalone DERP probe. PiKart runs slowly. DERP's distribution terms and an alternative board adapter remain open. [Device checks and captures](checks/2026-11-30-picosystem.md). Gamebuino META has a partial MIT SAMD21 implementation and Tiny Arcade has a downloadable catalog but still needs a TinyScreen+ host. These three stay in research while the nine candidates above enter the numbered queue. [PicoSystem (#112)](https://github.com/EriArk/JavaEmulator/issues/112) · [DIY ecosystems (#113)](https://github.com/EriArk/JavaEmulator/issues/113) · [Evidence and next test for each](checks/2026-11-21-maker-handhelds.md).
 
 ## First integration candidates in the order recorded in #44
 

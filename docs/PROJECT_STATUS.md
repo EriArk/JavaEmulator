@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## Pimoroni PicoSystem (2026-11-30, standalone ARM64 check)
+
+Invader scored 50, PiKart reached Fox Den Ring, and Match 3 responded to direction and swap inputs on the Retroid. Invader and PiKart produced changing audio samples. PiKart ran slowly. The private combined launcher still has 68 of 84 shelves. [Exact game editions, captures and limits](checks/2026-11-30-picosystem.md)
+
 ## TTPCom WGE (2026-11-30, historical research)
 
 TTPCom’s archived catalog identifies 19 games. Toshiba and Panasonic document retail handset editions. The original SDK installer and a handset game binary are still needed to establish the loader format and test execution. The private combined build has 68 shelves out of 84 planned systems and profiles. [Vendor records and fixture search](checks/2026-11-30-wge.md)

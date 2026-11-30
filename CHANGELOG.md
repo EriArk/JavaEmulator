@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - PicoSystem games on Retroid
+
+**Standalone compatibility check.** Added a reproducible UF2 controller and audio probe. Invader, PiKart and Match 3 reached gameplay on the Retroid. PiKart timing and Android host integration remain open. [Game results and screenshots](docs/checks/2026-11-30-picosystem.md)
+
 ## 2026-11-30 - TTPCom WGE identification
 
 **Research.** Identified the native ARM game platform in TTPCom’s engineering presentation, matched games to the Toshiba TS222i and Panasonic EB-G51M manuals, and recovered the vendor catalog and SDK registration page. Handset package inspection and gameplay remain pending. [Research record](docs/checks/2026-11-30-wge.md)
