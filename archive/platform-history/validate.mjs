@@ -100,7 +100,11 @@ async function main() {
       count++;
     }
   }
-  assert(count === 73, "Expected 73 researched platform cards, found " + count);
+  const activity = await readFile(resolve(root, "app/src/main/java/ru/playsoftware/j2meloader/applist/PlatformHistoryActivity.java"), "utf8");
+  const table = activity.match(/String\[\] CARD_IDS = \{([^}]+)\}/s);
+  assert(table, "Missing Android shelf-to-exhibit table");
+  const mapped = [...table[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
+  assert(sameKeys(mapped, [...ids]) && new Set(mapped).size === count, "Gallery and catalog exhibit IDs differ");
   console.log("Validated " + count + " cards × " + locales.length +
     " locales = " + (count * locales.length) + " complete histories");
   console.log("Image paths, source lists, stable IDs, facts and editorial length checks passed.");

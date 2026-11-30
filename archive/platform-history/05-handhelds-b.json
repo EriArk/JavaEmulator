@@ -337,7 +337,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://github.com/mamedev/mame/blob/master/src/mame/miltonbradley/microvision.cpp",
-        "https://github.com/mamedev/mame/blob/master/hash/microvision.xml"
+        "https://github.com/mamedev/mame/blob/master/hash/microvision.xml",
+        "https://www.computinghistory.org.uk/det/60105/Microvision/"
       ],
       "specs": {
         "display": "16 × 16 px",
@@ -345,36 +346,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A console inside each cartridge",
-          "article": "Changing a Microvision game meant swapping most of the front of the handheld. The cartridge carried the processor, its program and a printed panel that exposed just the buttons that game needed. The body supplied the sixteen-by-sixteen LCD, sound and a rotary knob. In Super Blockbuster you could choose a speed, serve the ball and turn that knob to follow a single dot across the tiny court."
+          "headline": "A processor in every cartridge",
+          "article": "In 1979, Milton Bradley introduced one of the earliest handheld systems with interchangeable games. The Microvision's remarkable idea was to place the processor inside each cartridge, which also replaced most of the front of the machine. Each game could therefore present its own labelled controls. A modest sixteen-by-sixteen display still supported a distinct catalogue. Long before the Game Boy, Microvision offered an early glimpse of how a single pocket device could become several different gaming worlds."
         },
         "ru": {
           "headline": "Процессор в каждом картридже",
-          "article": "Чтобы сменить игру, владелец Microvision снимал почти всю лицевую панель. В картридже находились процессор, программа и накладка с подписями нужных кнопок. В корпусе оставались экран 16 × 16 точек, звук и поворотная ручка. В Super Blockbuster игрок выбирал скорость, подавал мяч и поворачивал ручку, чтобы отбить летящую точку."
+          "article": "В 1979 году Milton Bradley предложила одну из первых портативных приставок со сменными играми. Необычность Microvision заключалась в том, что процессор находился в каждом картридже, который одновременно заменял почти всю лицевую панель. Для каждой игры можно было подобрать собственную раскладку кнопок. Скромный экран в шестнадцать на шестнадцать точек не помешал появлению самостоятельного каталога. Задолго до Game Boy Microvision показала, что одна карманная игрушка может вмещать несколько игровых миров."
         },
         "es": {
           "headline": "Un procesador en cada cartucho",
-          "article": "Al cambiar de juego se cambiaba casi todo el frente de la Microvision. El cartucho llevaba el procesador, el programa y una lámina que dejaba al descubierto los botones necesarios. La pantalla de 16 × 16 puntos y el mando giratorio se quedaban en la consola. En Super Blockbuster bastaba con elegir la velocidad, sacar y girar el mando para devolver la pelota."
+          "article": "En 1979, Milton Bradley presentó uno de los primeros sistemas portátiles con juegos intercambiables. La notable idea de Microvision fue colocar el procesador dentro de cada cartucho, lo que también reemplazó la mayor parte del frente de la máquina. Por tanto, cada juego podría presentar sus propios controles etiquetados. Una modesta exhibición de dieciséis por dieciséis todavía sostenía un catálogo distinto. Mucho antes de Game Boy, Microvision ofreció una visión temprana de cómo un solo dispositivo de bolsillo podía convertirse en varios mundos de juego diferentes."
         },
         "pt-BR": {
           "headline": "Um processador em cada cartucho",
-          "article": "Trocar de jogo no Microvision significava trocar quase toda a frente do aparelho. O cartucho trazia o processador, o programa e uma placa que deixava à mostra os botões usados pelo jogo. A tela de 16 × 16 pontos e o controle giratório ficavam no corpo. Em Super Blockbuster, o jogador escolhia a velocidade e girava o controle para rebater a bola."
+          "article": "Em 1979, Milton Bradley introduziu um dos primeiros sistemas portáteis com jogos intercambiáveis. A ideia notável da Microvision foi colocar o processador dentro de cada cartucho, o que também substituiu a maior parte da frente da máquina. Cada jogo poderia, portanto, apresentar seus próprios controles rotulados. Uma modesta tela de dezesseis por dezesseis ainda sustentava um catálogo distinto. Muito antes do Game Boy, a Microvision ofereceu um vislumbre de como um único dispositivo de bolso poderia se tornar vários mundos de jogos diferentes."
         },
         "fr": {
-          "headline": "Un processeur par cartouche",
-          "article": "Changer de jeu sur Microvision revenait à remplacer presque toute la façade. La cartouche portait le processeur, le programme et un panneau qui ne découvrait que les touches utiles. La console gardait son écran de 16 × 16 points et sa molette. Dans Super Blockbuster, on choisissait la vitesse avant de servir, puis on tournait la molette pour renvoyer la balle."
+          "headline": "Un processeur dans chaque cartouche",
+          "article": "En 1979, Milton Bradley a présenté l’un des premiers systèmes portables dotés de jeux interchangeables. L'idée remarquable de Microvision était de placer le processeur à l'intérieur de chaque cartouche, qui remplaçait également la majeure partie de la façade de la machine. Chaque jeu pourrait donc présenter ses propres commandes étiquetées. Un modeste présentoir de seize sur seize supportait toujours un catalogue distinct. Bien avant la Game Boy, Microvision offrait un premier aperçu de la façon dont un seul appareil de poche pouvait devenir plusieurs mondes de jeu différents."
         },
         "de": {
-          "headline": "Ein Prozessor pro Spielmodul",
-          "article": "Beim Spielwechsel tauschte man fast die ganze Vorderseite des Microvision aus. Das Modul enthielt den Prozessor, das Programm und eine Blende für die benötigten Tasten. Das Display mit 16 × 16 Punkten und der Drehknopf gehörten zum Gehäuse. In Super Blockbuster wählte man das Tempo, schlug auf und drehte am Knopf, um den Ball zurückzuspielen."
+          "headline": "Ein Prozessor in jeder Kassette",
+          "article": "1979 stellte Milton Bradley eines der ersten Handheld-Systeme mit austauschbaren Spielen vor. Die bemerkenswerte Idee von Microvision bestand darin, den Prozessor in jeder Kassette zu platzieren, wodurch auch ein Großteil der Vorderseite des Geräts ersetzt wurde. Jedes Spiel könnte daher seine eigenen beschrifteten Steuerelemente aufweisen. Eine bescheidene Ausstellung im Format sechzehn mal sechzehn unterstützte immer noch einen eindeutigen Katalog. Lange vor dem Game Boy bot Microvision einen ersten Einblick, wie aus einem einzigen Taschengerät mehrere verschiedene Spielwelten werden könnten."
         },
         "ja": {
-          "headline": "カートリッジの中のプロセッサ",
-          "article": "Microvision ではゲームを替えると本体の前面もほとんど入れ替わった。カートリッジにはプロセッサ、プログラム、必要なボタンだけを露出させるパネルが収まっていた。16 × 16 ドットの液晶と回転つまみは本体側に残る。Super Blockbuster では速度を選んでボールを打ち出し、つまみを回して打ち返す。"
+          "headline": "すべてのカートリッジにプロセッサーを搭載",
+          "article": "1979 年に、ミルトン ブラッドリーは、交換可能なゲームを備えた最も初期のハンドヘルド システムの 1 つを導入しました。 Microvision の注目に値するアイデアは、各カートリッジ内にプロセッサーを配置することであり、これによりマシンの前面の大部分も置き換えられました。したがって、各ゲームは独自のラベル付きコントロールを表示できます。控えめな 16 × 16 のディスプレイでも、個別のカタログをサポートしていました。ゲームボーイのずっと前に、マイクロビジョンは、1 つのポケット デバイスがどのようにして複数の異なるゲームの世界になるのかを初期に垣間見せました。"
         },
         "zh-CN": {
           "headline": "每张卡带都有处理器",
-          "article": "在 Microvision 上换游戏，几乎等于换掉整块前面板。卡带内置处理器和程序，面板上只露出游戏所需的按键。16 × 16 点阵液晶屏和旋钮留在机身上。在 Super Blockbuster 里，玩家选好速度、发出小球，再转动旋钮接球。"
+          "article": "1979 年，Milton Bradley 推出了最早一批可更换游戏的掌机之一。Microvision 的巧思在于把处理器放进每张卡带。换上卡带时，机身正面的大部分也随之换掉，因此每款游戏都可以带有自己标好用途的按键。虽然屏幕只有 16×16 像素，它仍拥有一批风格各异的游戏。早在 Game Boy 问世前，Microvision 已展示了一台小小掌机如何容纳多个游戏世界。"
         }
       }
     },
@@ -396,36 +397,36 @@
       },
       "copy": {
         "en": {
-          "headline": "One screen, two sets of controls",
-          "article": "Before a round, the buttons below the screen choose the game mode, speed and starting level. Press Start and the same buttons move the pieces, while the round button on the right turns them. The E-23 Plus Mark II fits its playfield into just ten columns and twenty rows. Alongside them, dedicated LCD segments show the score, the next piece and whether the game is paused."
+          "headline": "The era of pocket block games",
+          "article": "In the 1990s, inexpensive Brick Game devices became a pocket gaming culture of their own. Instead of interchangeable cartridges, they offered built-in collections, often advertised with enormous numbers of game variations. Falling blocks, racing games and simple action titles shared a grid of LCD cells and a handful of controls. Many versions appeared under different names. The E-23 Plus Mark II is one surviving example of this widespread yet surprisingly poorly documented branch of electronic entertainment."
         },
         "ru": {
-          "headline": "Одни кнопки для меню и игры",
-          "article": "Перед партией кнопками под экраном выбирают режим, скорость и начальный уровень. После нажатия Start те же кнопки двигают фигуру, а круглая кнопка справа поворачивает её. У E-23 Plus Mark II поле умещается в десяти столбцах и двадцати строках. Рядом отдельные сегменты ЖК-экрана показывают счёт, следующую фигуру и паузу."
+          "headline": "Эпоха карманных тетрисов",
+          "article": "В 1990-х недорогие электронные Brick Game стали отдельным явлением карманной игровой культуры. Вместо сменных картриджей они предлагали встроенные наборы игр, часто с огромным числом вариантов на упаковке. Падающие фигуры, гонки и простые аркады приспосабливались к одному клеточному экрану и нескольким кнопкам. Такие устройства выпускались под множеством названий. Конкретная модель E-23 Plus Mark II — один из уцелевших примеров этой массовой, но удивительно плохо задокументированной ветви электроники."
         },
         "es": {
-          "headline": "Los botones cambian de función",
-          "article": "Antes de empezar, los botones bajo la pantalla permiten elegir el modo, la velocidad y el nivel inicial. Al pulsar Start, esos mismos botones mueven las piezas y el botón redondo de la derecha las gira. El tablero ocupa diez columnas y veinte filas. Otros segmentos de la pantalla indican la puntuación, la siguiente pieza y la pausa."
+          "headline": "La era de los juegos de bloques de bolsillo",
+          "article": "En la década de 1990, los dispositivos Brick Game económicos se convirtieron en una cultura de juego de bolsillo propia. En lugar de cartuchos intercambiables, ofrecían colecciones integradas, a menudo anunciadas con enormes cantidades de variaciones de juegos. Bloques que caen, juegos de carreras y títulos de acción simples compartían una cuadrícula de celdas LCD y un puñado de controles. Muchas versiones aparecieron con diferentes nombres. El E-23 Plus Mark II es un ejemplo sobreviviente de esta rama del entretenimiento electrónico tan extendida pero sorprendentemente mal documentada."
         },
         "pt-BR": {
-          "headline": "Botões de dupla função",
-          "article": "Antes da partida, os botões abaixo da tela selecionam o modo, a velocidade e o nível inicial. Depois de apertar Start, eles passam a mover as peças, enquanto o botão redondo à direita faz a rotação. O campo tem dez colunas e vinte linhas. Ao lado, segmentos dedicados do LCD indicam a pontuação, a próxima peça e a pausa."
+          "headline": "A era dos jogos de blocos de bolso",
+          "article": "Na década de 1990, os dispositivos Brick Game baratos tornaram-se uma cultura própria de jogos de bolso. Em vez de cartuchos intercambiáveis, eles ofereciam coleções integradas, muitas vezes anunciadas com um enorme número de variações de jogos. Blocos em queda, jogos de corrida e títulos de ação simples compartilhavam uma grade de células LCD e um punhado de controles. Muitas versões apareceram com nomes diferentes. O E-23 Plus Mark II é um exemplo sobrevivente desse ramo de entretenimento eletrônico difundido, mas surpreendentemente mal documentado."
         },
         "fr": {
-          "headline": "Des touches à double usage",
-          "article": "Avant la partie, les touches sous l’écran servent à choisir le mode, la vitesse et le niveau de départ. Une pression sur Start et elles déplacent les pièces, tandis que le bouton rond à droite les fait pivoter. Le terrain compte dix colonnes et vingt lignes. Des segments distincts affichent le score, la pièce suivante et la pause."
+          "headline": "L'ère des jeux de blocs de poche",
+          "article": "Dans les années 1990, les appareils Brick Game bon marché sont devenus une culture de jeu de poche à part entière. Au lieu de cartouches interchangeables, ils proposaient des collections intégrées, souvent annoncées avec un très grand nombre de variantes de jeux. Les chutes de blocs, les jeux de course et les titres d'action simples partageaient une grille de cellules LCD et une poignée de commandes. De nombreuses versions sont apparues sous des noms différents. L'E-23 Plus Mark II est un exemple survivant de cette branche du divertissement électronique répandue mais étonnamment mal documentée."
         },
         "de": {
-          "headline": "Tasten mit zwei Aufgaben",
-          "article": "Vor dem Start stellen die Tasten unter dem Display Spielmodus, Tempo und Anfangslevel ein. Im Spiel verschieben sie die Steine, die runde Taste rechts dreht sie. Das Spielfeld des E-23 Plus Mark II hat zehn Spalten und zwanzig Zeilen. Eigene LCD-Segmente zeigen daneben Punktestand, Vorschau und Pause an."
+          "headline": "Die Ära der Pocket-Block-Spiele",
+          "article": "In den 1990er Jahren entwickelten sich kostengünstige Brick-Game-Geräte zu einer eigenen Taschenspielkultur. Anstelle von Wechselkassetten boten sie integrierte Sammlungen an, die oft mit einer enormen Anzahl an Spielvarianten beworben wurden. Fallende Blöcke, Rennspiele und einfache Actiontitel teilten sich ein Raster aus LCD-Zellen und eine Handvoll Steuerelemente. Viele Versionen erschienen unter verschiedenen Namen. Der E-23 Plus Mark II ist ein erhaltenes Beispiel für diesen weit verbreiteten, aber überraschend schlecht dokumentierten Zweig der elektronischen Unterhaltung."
         },
         "ja": {
-          "headline": "メニューとゲームを兼ねるボタン",
-          "article": "スタート前には画面下のボタンでモード、速度、開始レベルを選ぶ。ゲーム中は同じボタンでブロックを動かし、右側の丸いボタンで回転させる。E-23 Plus Mark II の盤面は横10列、縦20行。得点や次のブロック、一時停止の表示には専用の液晶セグメントを使っている。"
+          "headline": "ポケットブロックゲームの時代",
+          "article": "1990 年代には、安価な Brick Game デバイスが独自のポケット ゲーム文化になりました。交換可能なカートリッジの代わりに、ビルトインのコレクションが提供され、多くの場合、膨大な数のゲームのバリエーションが宣伝されていました。落ちてくるブロック、レーシング ゲーム、シンプルなアクション タイトルは、LCD セルのグリッドといくつかのコントロールを共有していました。多くのバージョンが異なる名前で登場しました。 E-23 Plus Mark II は、この電子エンターテイメント分野の広く普及しているにもかかわらず、驚くほど文書化されていない、現存する一例です。"
         },
         "zh-CN": {
-          "headline": "一组按键，两种用途",
-          "article": "开始前，屏幕下方的按键用来选择模式、速度和起始等级。按下 Start 后，它们就用来移动方块，右侧圆键负责旋转。E-23 Plus Mark II 的游戏区只有十列二十行，旁边则用独立的液晶段显示分数、下一个方块和暂停状态。"
+          "headline": "口袋方块机的年代",
+          "article": "20 世纪 90 年代，廉价的 Brick Game 方块机形成了自己的掌上游戏文化。游戏内置在机器里，广告常常以惊人的玩法数量吸引买家。下落方块、赛车和简单的动作游戏，共用一块网格式液晶屏和几个按键。它们以不同名称衍生出众多版本。E-23 Plus Mark II 就是留存至今的一例，让人看见这类曾遍布各地、却鲜有系统记录的电子玩具。"
         }
       }
     },
@@ -439,7 +440,9 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://github.com/jcrona/tamalib/tree/ce304d55f9a73c60232ce3f552e7983db3fa399c",
-        "https://tamagotchi-official.com/us/series/original/"
+        "https://tamagotchi-official.com/us/series/original/",
+        "https://tamagotchi-official.com/jp/history/",
+        "https://www.bandainamco.co.jp/en/ir/library/2026_feature_07.html"
       ],
       "specs": {
         "display": "32 × 16",
@@ -447,36 +450,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A pet that calls for you",
-          "article": "Bandai put a tiny creature, a clock and three buttons on a keychain. The egg waits for its owner to set the time. After it hatches, the buttons select icons for food, play and other kinds of care. Even when its owner puts the toy down, the clock keeps running. A buzzer and a special attention icon tell the owner when to pick it up again."
+          "headline": "Life with three buttons",
+          "article": "In November 1996, Bandai released Tamagotchi in Japan: a tiny digital pet with a clock of its own. Unlike an ordinary game that could wait until a free evening, the creature might demand attention while its owner was busy elsewhere. Simple pixel characters unexpectedly became part of everyday life for millions of people. Tamagotchi turned caring for a virtual creature into a form of entertainment in its own right, demonstrating how little hardware an emotional connection could require."
         },
         "ru": {
-          "headline": "Питомец, который сам тебя позовёт",
-          "article": "В маленьком брелоке Bandai поместились питомец, часы и три кнопки. Яйцо ждёт, пока хозяин выставит время. После вылупления кнопками выбирают еду, игру и уход. Когда брелок откладывают, часы продолжают идти, а питомец может позвать хозяина писком и значком внимания на экране."
+          "headline": "Жизнь на трёх кнопках",
+          "article": "В ноябре 1996 года Bandai выпустила в Японии Tamagotchi — маленького цифрового питомца, живущего по собственным часам. В отличие от обычной игры, которую можно отложить до следующего свободного вечера, питомец требовал внимания и тогда, когда хозяин был занят другими делами. Простые пиксельные существа неожиданно стали частью повседневной жизни миллионов людей. Tamagotchi превратила заботу о виртуальном персонаже в самостоятельный вид развлечения и наглядно показала, как мало железа нужно для эмоциональной связи."
         },
         "es": {
-          "headline": "Una mascota que te llama",
-          "article": "El llavero de Bandai reúne una mascota, un reloj y tres botones. Tras poner el reloj en hora, el huevo puede eclosionar. Los botones sirven para elegir comida, juegos y cuidados. El reloj sigue en marcha al guardar el juguete. Un pitido y un icono avisan cuando la mascota reclama atención."
+          "headline": "La vida con tres botones",
+          "article": "En noviembre de 1996, Bandai lanzó Tamagotchi en Japón: una pequeña mascota digital con su propio reloj. A diferencia de un juego normal que podía esperar hasta una noche libre, la criatura podía exigir atención mientras su dueño estaba ocupado en otra parte. Los simples caracteres de píxeles se convirtieron inesperadamente en parte de la vida cotidiana de millones de personas. Tamagotchi convirtió el cuidado de una criatura virtual en una forma de entretenimiento en sí misma, demostrando cuán poco hardware puede requerir una conexión emocional."
         },
         "pt-BR": {
-          "headline": "Um bichinho que chama por você",
-          "article": "O chaveiro da Bandai reúne um bichinho, um relógio e três botões. O ovo espera o dono acertar as horas. Depois que ele se abre, os botões escolhem comida, brincadeiras e cuidados. O relógio continua mesmo com o brinquedo guardado. Um sinal sonoro e um ícone avisam quando o bichinho chama."
+          "headline": "Vida com três botões",
+          "article": "Em novembro de 1996, a Bandai lançou o Tamagotchi no Japão: um pequeno animal de estimação digital com relógio próprio. Ao contrário de um jogo comum que poderia esperar até uma noite livre, a criatura poderia exigir atenção enquanto seu dono estivesse ocupado em outro lugar. Caracteres simples de pixels tornaram-se inesperadamente parte da vida cotidiana de milhões de pessoas. Tamagotchi transformou o cuidado de uma criatura virtual em uma forma de entretenimento por si só, demonstrando quão pouco hardware uma conexão emocional pode exigir."
         },
         "fr": {
-          "headline": "Un compagnon qui vous appelle",
-          "article": "Bandai a logé dans un porte-clés un petit animal, une horloge et trois boutons. Une fois l’heure réglée, l’œuf peut éclore. Les boutons servent à choisir les repas, les jeux et les soins. L’horloge continue quand on range le jouet. Un bip et une icône signalent que le compagnon réclame de l’attention."
+          "headline": "La vie avec trois boutons",
+          "article": "En novembre 1996, Bandai a lancé Tamagotchi au Japon : un petit animal de compagnie numérique doté de sa propre horloge. Contrairement à un jeu ordinaire qui pouvait attendre une soirée libre, la créature pouvait exiger de l'attention pendant que son propriétaire était occupé ailleurs. De simples personnages en pixels sont devenus de manière inattendue partie intégrante de la vie quotidienne de millions de personnes. Tamagotchi a transformé le fait de prendre soin d'une créature virtuelle en une forme de divertissement à part entière, démontrant à quel point une connexion émotionnelle pouvait nécessiter peu de matériel."
         },
         "de": {
-          "headline": "Ein Haustier, das nach dir ruft",
-          "article": "Im Schlüsselanhänger von Bandai stecken ein Haustier, eine Uhr und drei Tasten. Erst stellt man die Uhr, dann kann das Tier schlüpfen. Mit den Tasten wählt man Futter, Spiele und Pflege. Auch in der Tasche läuft die Uhr weiter. Ein Piepton und ein Symbol zeigen, wann das Tier Aufmerksamkeit braucht."
+          "headline": "Leben mit drei Knöpfen",
+          "article": "Im November 1996 brachte Bandai in Japan Tamagotchi auf den Markt: ein kleines digitales Haustier mit einer eigenen Uhr. Im Gegensatz zu einem gewöhnlichen Spiel, das bis zu einem freien Abend warten kann, kann es sein, dass die Kreatur Aufmerksamkeit verlangt, während ihr Besitzer woanders beschäftigt ist. Einfache Pixelzeichen gehörten für Millionen von Menschen unerwartet zum Alltag. Tamagotchi machte die Pflege einer virtuellen Kreatur zu einer eigenständigen Form der Unterhaltung und zeigte, wie wenig Hardware für eine emotionale Verbindung erforderlich sein kann."
         },
         "ja": {
-          "headline": "呼びかけてくる小さなペット",
-          "article": "バンダイはペットと時計と三つのボタンを小さなキーチェーンに収めた。時刻を合わせると卵がかえる。ボタンで食事や遊び、お世話のアイコンを選ぶ。手を離しても時計は動き続け、呼び出し音と専用のマークでお世話の時間を知らせる。"
+          "headline": "ボタンが 3 つある生活",
+          "article": "1996 年 11 月、バンダイは日本でたまごっちを発売しました。これは、独自の時計を備えた小さなデジタル ペットです。自由な夜まで待つことができる通常のゲームとは異なり、生き物は飼い主が他の場所で忙しいときに注意を要求する可能性があります。シンプルなピクセル文字は、思いがけず何百万もの人々の日常生活の一部になりました。たまごっちは、仮想の生き物の世話をそれ自体でエンターテイメントの形式に変え、感情的なつながりに必要なハードウェアがいかに少ないかを示しました。"
         },
         "zh-CN": {
-          "headline": "会呼唤主人的宠物",
-          "article": "万代把宠物、时钟和三个按钮装进了一个小钥匙扣。主人设定时间后，蛋才会孵化。按钮用来选择喂食、游戏和照料。即使把玩具放回口袋，时钟依然在走。宠物需要照顾时会发出提示音，屏幕上也会亮起呼叫图标。"
+          "headline": "三个按键，照料一个生命",
+          "article": "1996 年 11 月，万代在日本推出拓麻歌子。这只小小的电子宠物有自己的时钟。普通游戏可以留到有空的晚上再玩，它却可能在主人忙别的事时也需要照顾。几个像素组成的角色，就这样走进了数百万人的日常生活。拓麻歌子让照料虚拟生命本身成为一种娱乐，也让人发现，建立情感联系所需的硬件其实可以非常简单。"
         }
       }
     },
@@ -490,7 +493,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://commons.wikimedia.org/wiki/File:Nintendo_Game_%26_Watch_-_Donkey_Kong_II.jpg",
-        "https://github.com/libretro/gw-libretro/blob/91d599b951e7bfe7e040347f58667cba20074adc/games/dkong2/main.lua"
+        "https://github.com/libretro/gw-libretro/blob/91d599b951e7bfe7e040347f58667cba20074adc/games/dkong2/main.lua",
+        "https://nintendogameandwatch.com/about/"
       ],
       "specs": {
         "display": "LCD × 2",
@@ -498,36 +502,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A climb across the hinge",
-          "article": "Donkey Kong II opens like a book turned on its side. The lower display holds the start of Junior’s climb, and the upper display shows his father in chains. Each screen lights fixed liquid-crystal shapes in sequence to make Junior move. The direction pad and jump button stay on the lower half of the case, so the player can keep both screens in view."
+          "headline": "Nintendo before the Game Boy",
+          "article": "In 1980, Nintendo introduced Game & Watch, a series of slim electronic devices combining a game with a clock. Each machine was designed around a particular idea, with fixed display segments becoming characters and scenery. The Multi Screen series introduced folding cases and a second display: in Donkey Kong II, the adventure literally continued across the hinge. Long before the Game Boy, these carefully designed little devices helped Nintendo establish its own language of portable play."
         },
         "ru": {
-          "headline": "Лестница через сгиб",
-          "article": "У Donkey Kong II два экрана. На нижнем Джуниор начинает подъём, на верхнем его ждёт отец в цепях. Герой двигается, когда готовые сегменты ЖК-экрана загораются по очереди. Крестовина и кнопка прыжка находятся на нижней половине корпуса, поэтому при игре видны оба экрана."
+          "headline": "Nintendo до Game Boy",
+          "article": "В 1980 году Nintendo начала выпуск Game & Watch — тонких электронных устройств, совмещавших игру и часы. Каждая модель была спроектирована под конкретную игровую идею, а готовые сегменты дисплея становились персонажами и декорациями. Серия Multi Screen добавила второй экран и складной корпус: в Donkey Kong II приключение буквально продолжалось по другую сторону шарнира. Задолго до Game Boy эти маленькие устройства помогли Nintendo сформировать собственный язык портативных игр."
         },
         "es": {
-          "headline": "Una escalada entre dos pantallas",
-          "article": "En Donkey Kong II, Junior empieza a trepar en la pantalla inferior y encuentra a su padre encadenado en la superior. Las figuras fijas del cristal líquido se encienden en secuencia para representar el movimiento. La cruceta y el botón de salto comparten la mitad inferior de la carcasa."
+          "headline": "Nintendo antes de Game Boy",
+          "article": "En 1980, Nintendo presentó Game & Watch, una serie de dispositivos electrónicos delgados que combinaban un juego con un reloj. Cada máquina fue diseñada en torno a una idea particular, con segmentos de pantalla fijos que se convirtieron en personajes y escenarios. La serie Multi Screen introdujo estuches plegables y una segunda pantalla: en Donkey Kong II, la aventura continuó literalmente a través de las bisagras. Mucho antes de Game Boy, estos pequeños dispositivos cuidadosamente diseñados ayudaron a Nintendo a establecer su propio lenguaje de juego portátil."
         },
         "pt-BR": {
-          "headline": "Uma escalada entre duas telas",
-          "article": "Junior começa a subir na tela de baixo de Donkey Kong II. Na de cima, o pai aguarda acorrentado. Figuras fixas de cristal líquido se acendem em sequência para criar o movimento. O direcional e o botão de pulo ficam na metade inferior do aparelho."
+          "headline": "Nintendo antes do Game Boy",
+          "article": "Em 1980, a Nintendo lançou o Game & Watch, uma série de dispositivos eletrônicos finos que combinavam um jogo com um relógio. Cada máquina foi projetada em torno de uma ideia específica, com segmentos fixos de exibição transformando-se em personagens e cenários. A série Multi Screen introduziu caixas dobráveis ​​e um segundo display: em Donkey Kong II, a aventura continuou literalmente através da dobradiça. Muito antes do Game Boy, esses pequenos dispositivos cuidadosamente projetados ajudaram a Nintendo a estabelecer sua própria linguagem de jogo portátil."
         },
         "fr": {
-          "headline": "Une ascension sur deux écrans",
-          "article": "Dans Donkey Kong II, Junior commence son ascension sur l’écran inférieur. Son père enchaîné l’attend sur celui du haut. Les silhouettes fixes de l’afficheur à cristaux liquides s’allument tour à tour. La croix directionnelle et le bouton de saut occupent la partie inférieure du boîtier."
+          "headline": "Nintendo avant la Game Boy",
+          "article": "En 1980, Nintendo a lancé Game & Watch, une série d'appareils électroniques minces combinant un jeu et une horloge. Chaque machine a été conçue autour d'une idée particulière, avec des segments d'affichage fixes devenant personnages et décors. La série Multi Screen a introduit des étuis pliables et un deuxième écran : dans Donkey Kong II, l'aventure s'est littéralement poursuivie à travers la charnière. Bien avant la Game Boy, ces petits appareils soigneusement conçus ont aidé Nintendo à établir son propre langage de jeu portable."
         },
         "de": {
-          "headline": "Ein Aufstieg über zwei Bildschirme",
-          "article": "Junior beginnt seinen Aufstieg in Donkey Kong II auf dem unteren Bildschirm. Oben wartet sein angeketteter Vater. Fest angeordnete Figuren leuchten nacheinander auf und erzeugen den Eindruck von Bewegung. Steuerkreuz und Sprungtaste sitzen auf der unteren Gehäusehälfte, sodass beide Bildschirme sichtbar bleiben."
+          "headline": "Nintendo vor dem Game Boy",
+          "article": "1980 stellte Nintendo Game & Watch vor, eine Reihe schlanker elektronischer Geräte, die ein Spiel mit einer Uhr kombinieren. Jede Maschine wurde nach einer bestimmten Idee entworfen, wobei feste Anzeigesegmente zu Charakteren und Kulissen wurden. Mit der Multi Screen-Serie wurden Klapphüllen und ein zweites Display eingeführt: In Donkey Kong II ging das Abenteuer buchstäblich über das Scharnier hinaus weiter. Lange vor dem Game Boy halfen diese sorgfältig gestalteten kleinen Geräte Nintendo dabei, seine eigene Sprache des tragbaren Spielens zu etablieren."
         },
         "ja": {
-          "headline": "二画面をまたぐ登り道",
-          "article": "ドンキーコングIIでは、ジュニアが下の画面から登り始める。上の画面には鎖につながれた父親が待っている。決まった形の液晶セグメントを順に表示することで動きを表現する。十字キーとジャンプボタンは本体の下半分にある。"
+          "headline": "ゲームボーイ以前の任天堂",
+          "article": "1980 年、任天堂はゲームと時計を組み合わせたスリムな電子機器シリーズであるゲーム & ウォッチを発表しました。各マシンは特定のアイデアに基づいて設計されており、固定表示セグメントがキャラクターや風景になります。マルチ スクリーン シリーズでは、折りたたみケースと 2 番目のディスプレイが導入されました。ドンキーコング II では、文字通りヒンジを越えて冒険が続きました。ゲームボーイが登場するずっと前に、これらの慎重に設計された小さなデバイスは、任天堂がポータブル プレイの独自の言語を確立するのに役立ちました。"
         },
         "zh-CN": {
-          "headline": "跨过转轴的攀登",
-          "article": "在《大金刚II》中，小金刚从下方屏幕开始攀登，父亲被铁链困在上方屏幕。液晶屏上的固定图形依次亮起，看起来就像角色在移动。方向键和跳跃键都在机身下半部，游玩时可以同时看见两块屏幕。"
+          "headline": "Game Boy 之前的任天堂",
+          "article": "1980 年，任天堂推出 Game & Watch 系列，把游戏和时钟装进纤薄的机身。每一款都围绕一个具体玩法设计，以位置固定的液晶片段构成人物和场景。Multi Screen 系列采用折叠机身并增加了第二块屏幕：《Donkey Kong II》的冒险真的会延续到转轴的另一边。早在 Game Boy 出现之前，这些精心设计的小机器就帮助任天堂找到了自己的掌上游戏语言。"
         }
       }
     },
@@ -542,7 +546,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/hh_sm510.cpp#L11224-L11305",
-        "https://handheldempire.com/game.jsp?game=1673"
+        "https://handheldempire.com/game.jsp?game=1673",
+        "https://code198x.com/vault/companies/tiger-electronics/"
       ],
       "specs": {
         "display": "LCD",
@@ -550,36 +555,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Gotham behind the glass",
-          "article": "In Tiger’s Batman: The Animated Series, the city behind Batman is a printed picture. The figures, projectiles and score are separate shapes in the LCD glass. Switching these shapes on and off gives Batman just a few places to stand, jump or attack. Two triangular buttons on the left choose Jump and Fast. The large round button on the right makes Batman throw or attack. Four small switches beneath the display handle power, sound and the high score."
+          "headline": "Pocket adaptations of games and films",
+          "article": "During the rise of home consoles, Tiger Electronics offered another way to carry familiar films and video games in a pocket. Each small electronic device was designed for one title: a printed backdrop provided the setting, and fixed LCD segments brought the characters to life. Batman: The Animated Series is one example of how elaborate adventures were reduced to a handful of actions. These machines formed their own kind of accessible electronic entertainment rather than simply replacing conventional consoles."
         },
         "ru": {
-          "headline": "Готэм под стеклом",
-          "article": "Город за Бэтменом напечатан на цветной подложке. Герой, снаряды и цифры счёта образованы отдельными сегментами ЖК-экрана. Слева расположены две треугольные кнопки Jump и Fast, а справа — круглая кнопка броска и атаки."
+          "headline": "Карманные версии известных игр и фильмов",
+          "article": "В эпоху домашних приставок Tiger Electronics предложила собственный способ переносить знакомые фильмы и видеоигры в карман. Каждый небольшой электронный аппарат создавался под одну игру: цветной печатный фон изображал мир, а фиксированные сегменты LCD оживляли персонажей. Batman: The Animated Series — один из примеров того, как сложные приключения превращались в игру на нескольких кнопках. Такие устройства были не заменой полноценной консоли, а самостоятельной формой доступного электронного развлечения."
         },
         "es": {
-          "headline": "Gotham bajo el cristal",
-          "article": "La ciudad es una ilustración impresa detrás de la pantalla. Batman, los proyectiles y la puntuación se dibujan con segmentos de cristal líquido. Dos botones triangulares activan Jump y Fast, y el botón redondo de la derecha sirve para lanzar o atacar."
+          "headline": "Adaptaciones de bolsillo de juegos y películas",
+          "article": "Durante el auge de las consolas domésticas, Tiger Electronics ofreció otra forma de llevar películas y videojuegos familiares en un bolsillo. Cada pequeño dispositivo electrónico fue diseñado para un título: un fondo impreso proporcionó el escenario y segmentos fijos de LCD dieron vida a los personajes. Batman: The Animated Series es un ejemplo de cómo las aventuras elaboradas se redujeron a un puñado de acciones. Estas máquinas formaron su propio tipo de entretenimiento electrónico accesible en lugar de simplemente reemplazar a las consolas convencionales."
         },
         "pt-BR": {
-          "headline": "Gotham atrás do vidro",
-          "article": "A cidade é uma ilustração impressa atrás da tela. Batman, os projéteis e o placar são segmentos de cristal líquido. À esquerda ficam os botões triangulares Jump e Fast e, à direita, o botão redondo de ataque."
+          "headline": "Adaptações de bolso de jogos e filmes",
+          "article": "Durante a ascensão dos consoles domésticos, a Tiger Electronics ofereceu outra maneira de carregar filmes e videogames familiares no bolso. Cada pequeno dispositivo eletrônico foi projetado para um título: um cenário impresso fornecia o cenário e segmentos fixos de LCD davam vida aos personagens. Batman: a série animada é um exemplo de como aventuras elaboradas foram reduzidas a um punhado de ações. Essas máquinas formaram seu próprio tipo de entretenimento eletrônico acessível, em vez de simplesmente substituir os consoles convencionais."
         },
         "fr": {
-          "headline": "Gotham sous le verre",
-          "article": "La ville est imprimée derrière l’écran. Batman, les projectiles et le score apparaissent sur des segments à cristaux liquides. Deux touches triangulaires commandent Jump et Fast. Le bouton rond à droite permet de lancer un projectile ou de frapper."
+          "headline": "Adaptations de poche de jeux et de films",
+          "article": "Lors de l'essor des consoles de salon, Tiger Electronics a proposé un autre moyen de transporter des films et des jeux vidéo familiers dans une poche. Chaque petit appareil électronique était conçu pour un titre : un fond imprimé fournissait le décor et des segments LCD fixes donnaient vie aux personnages. Batman : la série animée est un exemple de la façon dont des aventures élaborées ont été réduites à une poignée d'actions. Ces machines constituaient leur propre type de divertissement électronique accessible plutôt que de simplement remplacer les consoles conventionnelles."
         },
         "de": {
-          "headline": "Gotham hinter Glas",
-          "article": "Die Stadt hinter Batman ist aufgedruckt. Figuren, Geschosse und Punktestand bestehen aus festen LCD-Segmenten. Links liegen zwei dreieckige Tasten für Jump und Fast. Mit der runden Taste rechts kann Batman werfen oder angreifen."
+          "headline": "Taschenadaptionen von Spielen und Filmen",
+          "article": "Mit dem Siegeszug der Heimkonsolen bot Tiger Electronics eine weitere Möglichkeit, bekannte Filme und Videospiele in der Tasche zu transportieren. Jedes kleine elektronische Gerät wurde für einen Titel konzipiert: Ein gedruckter Hintergrund sorgte für die Kulisse, und feste LCD-Segmente erweckten die Charaktere zum Leben. Batman: The Animated Series ist ein Beispiel dafür, wie aufwändige Abenteuer auf eine Handvoll Aktionen reduziert wurden. Diese Maschinen bildeten eine eigene Art zugänglicher elektronischer Unterhaltung und ersetzten nicht einfach nur herkömmliche Konsolen."
         },
         "ja": {
-          "headline": "ガラスの向こうのゴッサム",
-          "article": "画面奥の街並みは印刷された背景だ。バットマンや弾、得点は形の決まった液晶セグメントで表示する。左の三角形のボタンはジャンプと高速移動、右の丸いボタンは投げ技と攻撃に使う。"
+          "headline": "ゲームや映画のポケット版",
+          "article": "家庭用ゲーム機の隆盛期に、Tiger Electronics は、おなじみの映画やビデオ ゲームをポケットに入れて持ち運ぶ別の方法を提供しました。それぞれの小型電子デバイスは 1 つのタイトル用に設計されています。印刷された背景が設定を提供し、固定された LCD セグメントがキャラクターに命を吹き込みます。 『バットマン: アニメイテッド シリーズ』は、手の込んだ冒険が少数のアクションに縮小された一例です。これらのマシンは、単に従来のコンソールを置き換えるのではなく、独自の種類のアクセス可能な電子エンターテイメントを形成しました。"
         },
         "zh-CN": {
-          "headline": "玻璃后面的哥谭市",
-          "article": "蝙蝠侠身后的城市是一幅印刷画。角色、投射物和分数由固定形状的液晶段显示。左边的两个三角键分别标着 Jump 和 Fast，右侧的大圆键用来投掷或攻击。"
+          "headline": "装进口袋的电影与游戏",
+          "article": "家用主机兴起的年代，Tiger Electronics 为人们提供了另一种随身体验熟悉电影和电子游戏的方式。每台小机器只为一款游戏而造，印刷背景交代场景，预制的液晶片段让角色动起来。《Batman: The Animated Series》便是一例：一场复杂的冒险被浓缩成几个关键动作。这些价格亲民的小机器形成了自己的电子娱乐形式，并非仅仅充当家用主机的替代品。"
         }
       }
     },
@@ -601,36 +606,36 @@
       },
       "copy": {
         "en": {
-          "headline": "The game inside the visor",
-          "article": "Slide a cartridge into the R-Zone HeadGear and you change the display itself. Each cartridge carries a small processor and a piece of LCD glass etched with the shapes its game needs. A red light shines through the glass and a clear reflector places the image in front of the player’s right eye. The directional pad and four lettered action buttons sit on a separate wired controller, out of the player’s line of sight."
+          "headline": "A console you could wear",
+          "article": "In 1995, Tiger Electronics tried to give its familiar LCD games an entirely different form. The R-Zone HeadGear directed a red image from a cartridge towards a reflector in front of one eye, leaving the controls in the player's hands. It was not stereoscopic virtual reality, but the unusual construction captured the decade's fascination with new ways of entering a game. R-Zone sits somewhere between simple electronic toys and the ambitious dreams of future gaming displays."
         },
         "ru": {
-          "headline": "Игра внутри визора",
-          "article": "При смене картриджа R-Zone HeadGear меняется и сам экран. В каждом картридже есть процессор и ЖК-стекло с фигурами для конкретной игры. Красный свет проходит сквозь стекло, и отражатель направляет изображение к правому глазу. Крестовина и четыре кнопки с буквами находятся на отдельном проводном контроллере."
+          "headline": "Игровая приставка на голове",
+          "article": "В 1995 году Tiger Electronics попробовала придать привычным LCD-играм совершенно новый облик. R-Zone HeadGear переносила красное изображение с картриджа на отражатель перед одним глазом игрока, а управление оставалось в руках. Это не было стереоскопической виртуальной реальностью, но необычная конструкция отражала интерес девяностых к новым способам погружения в игру. R-Zone осталась причудливым мостом между простыми электронными игрушками и мечтами о будущем игровых дисплеев."
         },
         "es": {
-          "headline": "Un juego dentro del visor",
-          "article": "Cada cartucho contiene un procesador y el cristal líquido con las figuras del juego. Una luz roja ilumina el cristal y un reflector coloca la imagen ante el ojo derecho. La cruceta y los cuatro botones con letras están en un mando con cable."
+          "headline": "Una consola que se llevaba puesta",
+          "article": "En 1995, Tiger Electronics intentó darle a sus conocidos juegos LCD una forma completamente diferente. El R-Zone HeadGear dirigió una imagen roja de un cartucho hacia un reflector frente a un ojo, dejando los controles en las manos del jugador. No era realidad virtual estereoscópica, pero la construcción inusual capturó la fascinación de la década por las nuevas formas de entrar en un juego. R-Zone se encuentra en algún lugar entre los simples juguetes electrónicos y los ambiciosos sueños de futuras pantallas de juegos."
         },
         "pt-BR": {
-          "headline": "O jogo dentro do visor",
-          "article": "Cada cartucho leva seu próprio processador e uma tela de cristal líquido com as figuras do jogo. A luz vermelha atravessa o vidro e um refletor leva a imagem ao olho direito. O direcional e os quatro botões com letras ficam no controle com fio."
+          "headline": "Um console de vestir",
+          "article": "Em 1995, a Tiger Electronics tentou dar aos seus familiares jogos LCD uma forma totalmente diferente. O R-Zone HeadGear direcionou uma imagem vermelha de um cartucho para um refletor na frente de um olho, deixando os controles nas mãos do jogador. Não era realidade virtual estereoscópica, mas a construção incomum capturou o fascínio da década por novas formas de entrar em um jogo. R-Zone fica em algum lugar entre simples brinquedos eletrônicos e os sonhos ambiciosos de futuros monitores de jogos."
         },
         "fr": {
-          "headline": "Le jeu dans la visière",
-          "article": "Chaque cartouche contient son processeur et le verre à cristaux liquides portant les silhouettes du jeu. Une lumière rouge traverse le verre et un réflecteur renvoie l’image devant l’œil droit. La croix et les quatre boutons à lettres sont sur une manette filaire."
+          "headline": "Une console à porter sur soi",
+          "article": "En 1995, Tiger Electronics a tenté de donner à ses jeux LCD familiers une forme totalement différente. Le R-Zone HeadGear dirigeait une image rouge d'une cartouche vers un réflecteur devant un œil, laissant les commandes entre les mains du joueur. Il ne s’agissait pas d’une réalité virtuelle stéréoscopique, mais la construction inhabituelle reflétait la fascination de la décennie pour les nouvelles façons d’entrer dans un jeu. R-Zone se situe quelque part entre les simples jouets électroniques et les rêves ambitieux des futurs écrans de jeux."
         },
         "de": {
-          "headline": "Das Spiel im Visier",
-          "article": "Jedes Modul enthält einen Prozessor und ein eigenes LCD-Glas mit den Figuren des Spiels. Rotes Licht fällt durch das Glas. Ein Reflektor lenkt das Bild vor das rechte Auge. Steuerkreuz und vier Buchstabentasten sitzen auf einem separaten Controller mit Kabel."
+          "headline": "Eine Konsole zum Aufsetzen",
+          "article": "1995 versuchte Tiger Electronics, seinen bekannten LCD-Spielen eine ganz andere Form zu geben. Das R-Zone HeadGear richtete ein rotes Bild von einer Patrone auf einen Reflektor vor einem Auge, sodass die Steuerung in den Händen des Spielers blieb. Es war keine stereoskopische virtuelle Realität, aber die ungewöhnliche Konstruktion spiegelte die Faszination des Jahrzehnts für neue Einstiegsmöglichkeiten in ein Spiel wider. R-Zone liegt irgendwo zwischen einfachem elektronischem Spielzeug und den ehrgeizigen Träumen zukünftiger Gaming-Displays."
         },
         "ja": {
-          "headline": "バイザーの中のゲーム",
-          "article": "カートリッジにはゲームごとのプロセッサーと、登場人物などの形を刻んだ液晶ガラスが入っている。赤い光がガラスを通り、反射板が映像を右目の前に映す。十字キーと四つのアクションボタンは別の有線コントローラーに付いている。"
+          "headline": "身に着けるゲーム機",
+          "article": "1995 年、タイガー エレクトロニクスは、おなじみの LCD ゲームにまったく異なる形を与えようとしました。 R ゾーン ヘッドギアは、カートリッジからの赤いイメージを片目の前の反射板に向け、コントロールをプレーヤーの手に残しました。それは立体的な仮想現実ではありませんでしたが、その珍しい構造は、ゲームに参加する新しい方法で 10 年間の魅力を捉えていました。 R-Zone は、単純な電子玩具と将来のゲーム ディスプレイの野心的な夢の間のどこかに位置します。"
         },
         "zh-CN": {
-          "headline": "藏在目镜里的游戏",
-          "article": "每盘卡带都装有处理器和一块带有游戏专用图案的液晶玻璃。红光穿过玻璃，反射片将画面投到右眼前方。方向键和四个带字母的动作键位于独立的有线手柄上。"
+          "headline": "戴在头上的游戏机",
+          "article": "1995 年，Tiger Electronics 试着给自家的液晶游戏换一种截然不同的形式。R-Zone HeadGear 将卡带中的红色画面投向一只眼睛前的反射片，玩家仍用手里的控制器操作。它并不具备立体虚拟现实效果，却以独特的结构体现了那个年代对游戏体验新形式的想象。R-Zone 正处在简单的电子玩具和人们对未来游戏显示设备的大胆憧憬之间。"
         }
       }
     },
@@ -644,7 +649,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/tiger/gamecom.cpp",
-        "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg"
+        "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg",
+        "https://obsoletemedia.org/game-com/"
       ],
       "specs": {
         "display": "200 × 160 LCD",
@@ -652,36 +658,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Two cartridges and a stylus",
-          "article": "On the original Game.com, two cartridges can stay in the console at once. Players choose between them on the built-in menu. The screen also takes input from a stylus: tap a square in Lights Out and the neighbouring lights change along with it. Direction and action buttons sit on either side of the display. Without a cartridge, the same machine offers a calculator, a calendar and a game of solitaire."
+          "headline": "A touchscreen console with internet access",
+          "article": "In 1997, Tiger Electronics released the Game.com, an attempt to combine a portable games console with a pocket organiser. A touchscreen, two cartridge slots and optional dial-up internet access were ambitious features for the time. Familiar game series shared the machine with a calendar and address book. The console never became a major rival to the Game Boy, yet its combination of games, touch input and online functions anticipated ideas that would later become familiar in mobile devices."
         },
         "ru": {
-          "headline": "Два картриджа и стилус",
-          "article": "В оригинальную Game.com можно вставить два картриджа и переключаться между ними через меню. Стилусом в Lights Out нажимают на клетку, меняя её и соседние огни. По бокам экрана есть крестовина и кнопки. Без картриджа доступны калькулятор, календарь и пасьянс."
+          "headline": "Сенсорная приставка с интернетом",
+          "article": "В 1997 году Tiger Electronics выпустила Game.com — попытку объединить портативную приставку и карманный органайзер. Сенсорный экран, два разъёма для картриджей и возможность подключения к интернету через дополнительный модем выглядели смело для своего времени. Знакомые игровые серии соседствовали с календарём и записной книжкой. Консоль не смогла стать серьёзным конкурентом Game Boy, но её сочетание игр, сенсорного управления и сетевых возможностей удивительно близко к идеям последующих мобильных устройств."
         },
         "es": {
-          "headline": "Dos cartuchos y un lápiz",
-          "article": "La Game.com original admite dos cartuchos a la vez. El menú permite elegir entre ellos. En Lights Out se toca una casilla con el lápiz para cambiar también las luces vecinas. La consola incluye calculadora, calendario y solitario."
+          "headline": "Una consola táctil con acceso a Internet",
+          "article": "En 1997, Tiger Electronics lanzó Game.com, un intento de combinar una consola de juegos portátil con un organizador de bolsillo. Una pantalla táctil, dos ranuras para cartuchos y acceso telefónico a Internet opcional eran características ambiciosas para la época. La serie de juegos familiares compartía la máquina con un calendario y una libreta de direcciones. La consola nunca se convirtió en un rival importante de Game Boy, pero su combinación de juegos, entrada táctil y funciones en línea anticipó ideas que luego se volverían familiares en los dispositivos móviles."
         },
         "pt-BR": {
-          "headline": "Dois cartuchos e uma caneta",
-          "article": "O Game.com original aceita dois cartuchos ao mesmo tempo. O jogador escolhe entre eles no menu. Em Lights Out, tocar uma casa com a caneta muda também as luzes vizinhas. A máquina traz calculadora, calendário e paciência."
+          "headline": "Um console com tela sensível ao toque e acesso à internet",
+          "article": "Em 1997, a Tiger Electronics lançou o Game.com, uma tentativa de combinar um console de jogos portátil com um organizador de bolso. Uma tela sensível ao toque, dois slots para cartuchos e acesso discado opcional à Internet eram recursos ambiciosos para a época. Séries de jogos familiares compartilhavam a máquina com um calendário e uma agenda de endereços. O console nunca se tornou um grande rival do Game Boy, mas sua combinação de jogos, entrada por toque e funções online antecipou ideias que mais tarde se tornariam familiares em dispositivos móveis."
         },
         "fr": {
-          "headline": "Deux cartouches et un stylet",
-          "article": "La Game.com originale peut accueillir deux cartouches à la fois. On choisit le jeu dans le menu. Dans Lights Out, toucher une case au stylet change aussi les lumières voisines. La console propose une calculatrice, un calendrier et un solitaire."
+          "headline": "Une console tactile connectée à Internet",
+          "article": "En 1997, Tiger Electronics a lancé Game.com, une tentative de combiner une console de jeux portable avec un organiseur de poche. Un écran tactile, deux emplacements pour cartouches et un accès Internet commuté en option étaient des fonctionnalités ambitieuses pour l'époque. Les séries de jeux familières partageaient la machine avec un calendrier et un carnet d'adresses. La console n'est jamais devenue une rivale majeure de la Game Boy, mais sa combinaison de jeux, de saisie tactile et de fonctions en ligne anticipait des idées qui deviendront plus tard familières sur les appareils mobiles."
         },
         "de": {
-          "headline": "Zwei Module und ein Stift",
-          "article": "In das ursprüngliche Game.com passen zwei Spielmodule gleichzeitig. Die Auswahl erfolgt im Menü. Bei Lights Out verändert ein Fingertipp mit dem Stift neben dem gewählten Feld auch benachbarte Lichter. Ein Rechner, ein Kalender und ein Solitärspiel sind eingebaut."
+          "headline": "Eine Touchscreen-Konsole mit Internetzugang",
+          "article": "1997 veröffentlichte Tiger Electronics Game.com, einen Versuch, eine tragbare Spielekonsole mit einem Taschen-Organizer zu kombinieren. Ein Touchscreen, zwei Kassettenschächte und optionaler DFÜ-Internetzugang waren für die damalige Zeit anspruchsvolle Ausstattungsmerkmale. Bekannte Spieleserien teilten den Automaten mit Kalender und Adressbuch. Die Konsole wurde nie zu einem großen Konkurrenten des Game Boy, doch ihre Kombination aus Spielen, Touch-Eingabe und Online-Funktionen nahm Ideen vorweg, die später auf mobilen Geräten bekannt werden sollten."
         },
         "ja": {
-          "headline": "二つのカートリッジとペン",
-          "article": "初代Game.comはカートリッジを二本同時に挿し、メニューで選べる。Lights Outではペンで押したマスとその隣の明かりが切り替わる。本体だけでも電卓、カレンダー、ソリティアが使える。"
+          "headline": "インターネットにつながるタッチ式携帯ゲーム機",
+          "article": "1997 年、Tiger Electronics は、ポータブル ゲーム コンソールとポケット オーガナイザーを組み合わせる試みである Game.com をリリースしました。タッチスクリーン、2 つのカートリッジ スロット、およびオプションのダイヤルアップ インターネット アクセスは、当時としては野心的な機能でした。おなじみのゲームシリーズは、カレンダーとアドレス帳を備えたマシンを共有しました。このコンソールはゲームボーイの大きなライバルになることはありませんでしたが、ゲーム、タッチ入力、オンライン機能の組み合わせは、後にモバイル機器でおなじみになるアイデアを先取りしていました。"
         },
         "zh-CN": {
-          "headline": "两盘卡带和一支触控笔",
-          "article": "初代 Game.com 可以同时插入两盘卡带，再从菜单选择。在 Lights Out 中，用笔点一个方格，它和相邻灯的状态都会改变。不插卡时也能使用计算器、日历或玩纸牌。"
+          "headline": "能上网的触屏掌机",
+          "article": "1997 年，Tiger Electronics 推出 Game.com，试着把游戏掌机与电子记事本合为一体。触摸屏、双卡带插槽和可选的拨号上网功能，在当时都相当前卫。熟悉的游戏系列与日历、通讯录共处一机。它最终没有成为 Game Boy 的主要对手，但把游戏、触控和联网放在一起的想法，后来在移动设备上变得习以为常。"
         }
       }
     },
@@ -695,7 +701,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://play.date/",
-        "https://sdk.play.date/inside-playdate/"
+        "https://sdk.play.date/inside-playdate/",
+        "https://panic.com/blog/playdate/"
       ],
       "specs": {
         "display": "400 × 240 monochrome LCD",
@@ -703,36 +710,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A handle that games can read",
-          "article": "The little handle on the right folds into the Playdate. Unfold it and games can read its angle, how far it turns and which way it moves. In Root Bear you work the tap to fill a glass, while Celeste Classic uses the directional pad and face buttons to climb. Both games share a black-and-white screen with 400 pixels across and 240 from top to bottom."
+          "headline": "Against the current",
+          "article": "As portable consoles increasingly pursued the power of their living-room counterparts, Panic chose another direction. Released in 2022, the Playdate paired a monochrome screen and a compact body with an unusual rotating crank. Its initial games arrived in a season, gradually introducing owners to new experiments. Rather than competing through specifications, Playdate offered creators a fresh set of constraints. It demonstrated that even in a mature gaming industry, an unfamiliar idea can begin with a single new control."
         },
         "ru": {
-          "headline": "Рукоятка для игр",
-          "article": "Рукоятка складывается в правую грань Playdate. Игры считывают её угол и направление вращения. В Root Bear ею регулируют кран, чтобы наполнить стакан. В Celeste Classic для прыжков по скалам нужны крестовина и кнопки. Обе игры используют чёрно-белый экран."
+          "headline": "Против течения",
+          "article": "Когда портативные приставки вновь стремились приблизиться к мощности домашних консолей, компания Panic выбрала другой путь. Вышедшая в 2022 году Playdate сочетала монохромный экран с необычной вращающейся ручкой и компактным корпусом. Первые игры распространялись сезонами, постепенно открывая владельцам новые эксперименты. Playdate предложила авторам не гонку за техническими характеристиками, а новые творческие ограничения. Она напомнила, что даже в зрелой игровой индустрии совершенно свежая идея может начаться с одной дополнительной ручки."
         },
         "es": {
-          "headline": "Una manivela plegable",
-          "article": "La manivela se guarda en el lado derecho de la Playdate. Los juegos leen su ángulo y la dirección del giro. Root Bear la utiliza para llenar un vaso. Celeste Classic usa la cruceta y los botones para escalar en la misma pantalla en blanco y negro."
+          "headline": "Contra la corriente",
+          "article": "Mientras las portátiles intentaban acercarse a la potencia de las consolas de sobremesa, Panic tomó otro rumbo. Lanzada en 2022, Playdate reunía una pantalla monocroma, una carcasa compacta y una insólita manivela. Sus primeros juegos se distribuyeron a lo largo de una temporada, y los jugadores descubrían poco a poco cada nueva propuesta. En lugar de competir en prestaciones, Playdate invitaba a los creadores a trabajar con otras limitaciones. Incluso en una industria madura, un solo mando inusual podía ser el punto de partida de una idea nueva."
         },
         "pt-BR": {
-          "headline": "Uma manivela dobrável",
-          "article": "A manivela recolhe na lateral direita do Playdate. Os jogos leem seu ângulo e o sentido da rotação. Em Root Bear ela controla a torneira. Em Celeste Classic os saltos usam os botões e o direcional na mesma tela em preto e branco."
+          "headline": "Contra a corrente",
+          "article": "Enquanto os portáteis buscavam alcançar a potência dos consoles de mesa, a Panic seguiu outro caminho. Lançado em 2022, o Playdate combinava tela monocromática, corpo compacto e uma manivela pouco comum. Os jogos da primeira temporada chegavam aos poucos, dando aos jogadores tempo para descobrir cada experiência. Em vez de disputar especificações técnicas, o Playdate propunha aos criadores um novo conjunto de limitações. Mesmo em uma indústria madura, bastava um controle diferente para abrir caminho a uma ideia nova."
         },
         "fr": {
-          "headline": "Une manivelle repliable",
-          "article": "La manivelle se range sur le côté droit de la Playdate. Les jeux lisent son angle et son sens de rotation. Dans Root Bear elle commande le robinet. Celeste Classic utilise la croix et les boutons pour grimper sur le même écran noir et blanc."
+          "headline": "À contre-courant",
+          "article": "À mesure que les consoles portables se rapprochaient de la puissance des consoles de salon, Panic prenait une autre voie. Sortie en 2022, la Playdate associait un écran monochrome et un boîtier compact à une étonnante manivelle. Ses premiers jeux arrivaient au fil d’une saison, laissant aux joueurs le temps de découvrir chaque nouvelle expérience. Plutôt que de rivaliser sur les performances, Panic proposait aux créateurs d’autres contraintes. Même dans une industrie bien établie, une commande inhabituelle pouvait encore faire naître une idée neuve."
         },
         "de": {
-          "headline": "Eine ausklappbare Kurbel",
-          "article": "Die Kurbel lässt sich rechts in das Gehäuse der Playdate einklappen. Spiele lesen Winkel und Drehrichtung ab. In Root Bear bedient sie den Zapfhahn. Celeste Classic nutzt das Steuerkreuz und die Tasten zum Klettern auf demselben Schwarzweißbildschirm."
+          "headline": "Gegen den Strom",
+          "article": "Während tragbare Konsolen ihren Verwandten im Wohnzimmer in der Leistung immer näher kommen wollten, schlug Panic einen anderen Weg ein. Die 2022 erschienene Playdate verband einen monochromen Bildschirm und ein kompaktes Gehäuse mit einer ungewöhnlichen Handkurbel. Die ersten Spiele erschienen nach und nach im Rahmen einer Staffel. So konnten die Spieler jedes Experiment für sich entdecken. Statt um technische Bestwerte zu wetteifern, gab Playdate den Entwicklern neue gestalterische Grenzen. Selbst in einer etablierten Branche konnte ein einziges neues Bedienelement eine ungewohnte Spielidee anstoßen."
         },
         "ja": {
-          "headline": "折り畳めるクランク",
-          "article": "Playdateの右側には折り畳めるクランクがある。ゲームは回転の角度と向きを読み取れる。Root Bearでは飲み物を注ぐのに使い、Celeste Classicでは十字キーとボタンで山を登る。どちらも白黒の画面で遊ぶ。"
+          "headline": "流れに逆らって",
+          "article": "携帯ゲーム機が据え置き機の性能に近づこうとするなか、Panicは別の道を選んだ。2022年に発売したPlaydateは、小さな本体にモノクロ画面と一風変わった手回しクランクを備えていた。最初のゲームは一つのシーズンを通じて順次配信され、持ち主は新しい試みを一作ずつ味わえた。性能を競う代わりに、作り手に新たな制約を与える。成熟したゲーム業界でも、たった一つの新しい操作方法から今までにない発想が生まれることを、Playdateは示した。"
         },
         "zh-CN": {
-          "headline": "可以收起的摇柄",
-          "article": "Playdate 的摇柄可折入机身右侧。游戏能读取它的角度和旋转方向。Root Bear 用它控制龙头往杯里倒饮料。Celeste Classic 则靠方向键和按钮攀登，两者都使用同一块黑白屏幕。"
+          "headline": "逆流而行",
+          "article": "当许多游戏掌机都在追赶客厅主机的性能时，Panic 选择了另一条路。2022 年推出的 Playdate 机身小巧，配有单色屏和一支少见的旋转摇柄。首批游戏按季陆续送达，让玩家逐步体验不同的尝试。Playdate 把一组新的设计限制交给创作者，而没有加入硬件参数的竞赛。即使在已相当成熟的游戏行业里，一种新玩法也可能始于一个陌生的控制装置。"
         }
       }
     },
@@ -753,36 +760,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Taking Dora along",
-          "article": "A child could start a cartridge at home on the television, unplug the Cyber Pocket and carry on using its folding screen. VTech introduced this model in 2008 and kept the cartridge slot compatible with its earlier V.Smile games. The four coloured buttons let a game ask a question before a child can read the answers. A separate writing pad under the screen gave games another way to ask for a response."
+          "headline": "Learning with cartoon characters",
+          "article": "During the 2000s, VTech developed the V.Smile family around a marriage of video games and early childhood learning. Familiar cartoon characters turned exercises in counting, reading and reasoning into small adventures. The Cyber Pocket of 2008 brought that approach from the television into a folding handheld while retaining compatibility with the family's cartridges. It represents a distinct branch of games hardware in which the central design challenge was helping a young player discover and understand something new."
         },
         "ru": {
-          "headline": "Дора отправляется в дорогу",
-          "article": "В 2008 году VTech выпустила Cyber Pocket со складным экраном. Можно было начать игру на телевизоре, отсоединить кабель и продолжить на портативке. Подходили и прежние картриджи V.Smile. Вместо чтения ответов ребёнок мог выбрать цвет кнопки, а в некоторых играх — написать ответ стилусом на отдельной площадке."
+          "headline": "Учёба с героями мультфильмов",
+          "article": "В 2000-х VTech развивала семейство V.Smile, соединяя видеоигры с обучением маленьких детей. Знакомые персонажи из мультфильмов превращали упражнения на счёт, чтение и логику в небольшие приключения. Cyber Pocket 2008 года перенесла эту идею с телевизора в портативный складной корпус, сохранив совместимость с картриджами семейства. Это была особая ветвь игровых устройств, где главной задачей разработчиков было не бросить игроку вызов, а помочь ему освоить что-то новое."
         },
         "es": {
-          "headline": "Dora sale de viaje",
-          "article": "En 2008 VTech presentó Cyber Pocket. Una partida iniciada en el televisor podía continuar en su pantalla plegable. Aceptaba los cartuchos de V.Smile. Cuatro botones de colores permitían responder sin leer y algunos juegos aprovechaban el lápiz y la superficie de escritura."
+          "headline": "Aprendiendo con personajes de dibujos animados",
+          "article": "Durante la década de 2000, VTech desarrolló la familia V.Smile en torno a una combinación de videojuegos y aprendizaje en la primera infancia. Personajes de dibujos animados familiares convirtieron los ejercicios de contar, leer y razonar en pequeñas aventuras. El Cyber ​​Pocket de 2008 trajo ese enfoque del televisor a una computadora de mano plegable manteniendo la compatibilidad con los cartuchos de la familia. Representa una rama distinta del hardware de juegos en la que el desafío central del diseño era ayudar a un jugador joven a descubrir y comprender algo nuevo."
         },
         "pt-BR": {
-          "headline": "Dora pega a estrada",
-          "article": "O Cyber Pocket de 2008 permitia começar um jogo na televisão e continuar na tela dobrável. O aparelho aceitava cartuchos de V.Smile. As crianças podiam responder usando quatro botões coloridos ou escrever com a caneta na área reservada para isso."
+          "headline": "Aprendendo com personagens de desenhos animados",
+          "article": "Durante a década de 2000, a VTech desenvolveu a família V.Smile em torno de um casamento entre videogames e aprendizagem na primeira infância. Personagens de desenhos animados familiares transformaram exercícios de contagem, leitura e raciocínio em pequenas aventuras. O Cyber ​​Pocket de 2008 trouxe essa abordagem da televisão para um portátil dobrável, mantendo a compatibilidade com os cartuchos da família. Representa um ramo distinto de hardware de jogos em que o desafio central do design era ajudar um jovem jogador a descobrir e compreender algo novo."
         },
         "fr": {
-          "headline": "Dora prend la route",
-          "article": "En 2008, VTech présente le Cyber Pocket. Une partie commencée sur le téléviseur continue sur son écran rabattable une fois le câble débranché. Il accepte les cartouches V.Smile. Quatre boutons de couleur et une tablette pour le stylet offrent plusieurs façons de répondre aux questions."
+          "headline": "Apprendre avec des personnages de dessins animés",
+          "article": "Au cours des années 2000, VTech a développé la famille V.Smile autour d'un mariage de jeu vidéo et d'apprentissage de la petite enfance. Des personnages de dessins animés familiers ont transformé des exercices de comptage, de lecture et de raisonnement en petites aventures. Le Cyber ​​Pocket de 2008 a apporté cette approche du téléviseur à un ordinateur de poche pliable tout en conservant la compatibilité avec les cartouches de la famille. Il représente une branche distincte du matériel de jeu dans laquelle le principal défi de conception consistait à aider un jeune joueur à découvrir et à comprendre quelque chose de nouveau."
         },
         "de": {
-          "headline": "Dora geht auf Reisen",
-          "article": "2008 stellte VTech das Cyber Pocket vor. Ein am Fernseher begonnenes Spiel lief nach dem Abziehen des Kabels auf dem Klappbildschirm weiter. Die älteren V.Smile-Module passten auch hier. Kinder konnten mit vier Farbtasten antworten oder mit dem Stift auf dem Schreibfeld zeichnen."
+          "headline": "Lernen mit Zeichentrickfiguren",
+          "article": "In den 2000er Jahren entwickelte VTech die V.Smile-Familie rund um eine Verbindung von Videospielen und frühkindlichem Lernen. Bekannte Zeichentrickfiguren verwandelten Übungen zum Zählen, Lesen und Denken in kleine Abenteuer. Der Cyber ​​Pocket von 2008 brachte diesen Ansatz vom Fernseher in einen faltbaren Handheld, wobei die Kompatibilität mit den Kassetten der Familie gewahrt blieb. Es stellt einen besonderen Zweig der Spielehardware dar, bei dem die zentrale Designherausforderung darin bestand, einem jungen Spieler dabei zu helfen, etwas Neues zu entdecken und zu verstehen."
         },
         "ja": {
-          "headline": "ドーラと外へ",
-          "article": "2008年に登場したCyber Pocketは、テレビにつないで遊び、ケーブルを抜けば折りたたみ式の画面でそのまま続けられた。従来のV.Smile用カートリッジにも対応。四つの色ボタンで答えを選んだり、専用のパッドにペンで書いたりできた。"
+          "headline": "漫画のキャラクターと一緒に学ぶ",
+          "article": "2000 年代、VTech はビデオ ゲームと幼児学習の融合を中心に V.Smile ファミリーを開発しました。おなじみの漫画のキャラクターが、数えたり、読んだり、推論したりする練習を小さな冒険に変えました。 2008 年の Cyber Pocket は、そのファミリーのカートリッジとの互換性を維持しながら、テレビからのアプローチを折りたたみ式ハンドヘルドに持ち込みました。これは、若いプレイヤーが何か新しいことを発見し、理解できるよう支援することが中心的な設計上の課題であった、ゲーム ハードウェアの独特な分野を表しています。"
         },
         "zh-CN": {
-          "headline": "带朵拉出门",
-          "article": "伟易达在2008年推出Cyber Pocket。孩子可以在电视上开始游戏，再拔下连接线，用翻盖屏幕继续玩。旧款V.Smile卡带依然适用。四颗彩色按钮方便孩子选择答案，部分游戏还支持在书写板上用笔作答。"
+          "headline": "跟着卡通人物学习",
+          "article": "在 2000 年代，伟易达围绕电子游戏与幼儿学习的结合，开发了 V.Smile 系列。熟悉的卡通角色把数数、阅读和推理练习变成小小的冒险。2008 年的 Cyber Pocket 把这套玩法从电视移到折叠式掌机上，并保留了对该系列卡带的支持。这是游戏硬件史上一条独特的支线：设计的核心难题，是怎样帮助年幼的玩家发现并理解新事物。"
         }
       }
     },
@@ -796,7 +803,9 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://github.com/mamedev/mame/blob/b3e964c2f12e78b6ab250a69f21bca74beec4f3a/src/mame/leapfrog/leapster.cpp",
-        "https://commons.wikimedia.org/wiki/File:LeapFrog_Leapster-0593.jpg"
+        "https://commons.wikimedia.org/wiki/File:LeapFrog_Leapster-0593.jpg",
+        "https://www.sec.gov/Archives/edgar/data/1138951/000119312504018516/dex991.htm",
+        "https://artsandculture.google.com/asset/electronic-game-leapster-leapfrog-enterprises-inc/xAHRlnuCZZmF2A?hl=en"
       ],
       "specs": {
         "display": "160 × 160 LCD",
@@ -804,36 +813,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A pencil for a cartridge game",
-          "article": "On the original Leapster, a tethered stylus shares the front of the handheld with a directional pad and two action buttons. Children could point at an answer, draw a shape or move a character without changing devices. The square color screen is 160 pixels on each side. Games came on interchangeable cartridges. A dedicated Hint button let a player ask for help in the middle of an activity."
+          "headline": "A handheld made for learning",
+          "article": "In 2003, LeapFrog introduced the Leapster, a handheld gaming system built around children's learning. A touchscreen and stylus allowed drawing and writing to become part of play, while interchangeable cartridges opened up new adventures. Familiar characters guided young players through reading, mathematics and other subjects. Leapster demonstrated that educational electronics could be more than a digital textbook: it could become a distinct gaming platform with an audience, a catalogue and its own approach to game design."
         },
         "ru": {
-          "headline": "Карандаш для игры на картридже",
-          "article": "У первого Leapster были стилус на шнурке, крестовина и две игровые кнопки. На квадратном цветном экране ребёнок выбирал ответ или рисовал фигуру, а кнопка Hint давала подсказку прямо во время игры."
+          "headline": "Игровая приставка для учёбы",
+          "article": "В 2003 году LeapFrog представила Leapster — портативную игровую систему, построенную вокруг детского обучения. Сенсорный экран и стилус позволяли совместить рисование, письмо и привычные игровые действия, а сменные картриджи открывали новые приключения. Знакомые персонажи сопровождали ребёнка в заданиях по чтению, математике и другим предметам. Leapster показала, что образовательная электроника может быть не просто электронным учебником, а полноценной игровой платформой со своей аудиторией и собственной библиотекой."
         },
         "es": {
-          "headline": "Un lápiz para jugar",
-          "article": "La primera Leapster combinaba un lápiz sujeto con un cordón, una cruceta y dos botones de acción. El niño podía señalar una respuesta en la pantalla cuadrada o pedir ayuda con el botón de pistas."
+          "headline": "Un dispositivo portátil hecho para aprender",
+          "article": "En 2003, LeapFrog presentó Leapster, un sistema de juegos portátil creado en torno al aprendizaje de los niños. Una pantalla táctil y un lápiz óptico permitieron que dibujar y escribir se convirtieran en parte del juego, mientras que los cartuchos intercambiables abrieron nuevas aventuras. Personajes familiares guiaron a los jóvenes jugadores a través de la lectura, las matemáticas y otras materias. Leapster demostró que la electrónica educativa podría ser más que un libro de texto digital: podría convertirse en una plataforma de juegos distinta con una audiencia, un catálogo y su propio enfoque para el diseño de juegos."
         },
         "pt-BR": {
-          "headline": "Um lápis para jogar",
-          "article": "O primeiro Leapster reunia uma caneta presa por um cordão, um direcional e dois botões de ação. A criança podia indicar uma resposta na tela quadrada ou pedir ajuda apertando o botão de dicas."
+          "headline": "Um dispositivo portátil feito para aprender",
+          "article": "Em 2003, a LeapFrog lançou o Leapster, um sistema de jogo portátil desenvolvido em torno do aprendizado das crianças. Uma tela sensível ao toque e uma caneta permitiram que o desenho e a escrita se tornassem parte do jogo, enquanto os cartuchos intercambiáveis ​​abriam novas aventuras. Personagens familiares guiaram os jovens jogadores na leitura, matemática e outras disciplinas. O Leapster demonstrou que a electrónica educacional poderia ser mais do que um livro digital: poderia tornar-se uma plataforma de jogos distinta com um público, um catálogo e uma abordagem própria ao design de jogos."
         },
         "fr": {
-          "headline": "Un stylet pour jouer",
-          "article": "Sur la première Leapster, le stylet attaché par un cordon côtoyait la croix directionnelle et deux boutons de jeu. On pouvait toucher une réponse sur l’écran carré et demander un indice pendant une activité."
+          "headline": "Un ordinateur de poche conçu pour apprendre",
+          "article": "En 2003, LeapFrog a présenté le Leapster, un système de jeu portable construit autour de l'apprentissage des enfants. Un écran tactile et un stylet permettaient au dessin et à l'écriture de devenir partie intégrante du jeu, tandis que les cartouches interchangeables ouvraient de nouvelles aventures. Des personnages familiers guidaient les jeunes joueurs dans la lecture, les mathématiques et d'autres matières. Leapster a démontré que l'électronique éducative pouvait être plus qu'un manuel numérique : elle pouvait devenir une plate-forme de jeu distincte avec un public, un catalogue et sa propre approche de la conception de jeux."
         },
         "de": {
-          "headline": "Ein Stift für das Spielmodul",
-          "article": "Beim ersten Leapster ergänzte ein angebundener Stift das Steuerkreuz und zwei Aktionstasten. Kinder konnten auf dem quadratischen Farbbildschirm eine Antwort antippen und mitten im Spiel mit der Hilfetaste einen Hinweis anfordern."
+          "headline": "Ein Handheld zum Lernen",
+          "article": "Im Jahr 2003 stellte LeapFrog den Leapster vor, ein Handheld-Gaming-System, das auf das Lernen von Kindern ausgerichtet ist. Ein Touchscreen und ein Stift ermöglichten das Zeichnen und Schreiben zum Teil des Spiels, während austauschbare Patronen neue Abenteuer eröffneten. Bekannte Charaktere führten junge Spieler durch Lesen, Mathematik und andere Fächer. Leapster hat gezeigt, dass Bildungselektronik mehr sein kann als ein digitales Lehrbuch: Sie könnte zu einer eigenständigen Spieleplattform mit einem Publikum, einem Katalog und einem eigenen Ansatz für das Spieledesign werden."
         },
         "ja": {
-          "headline": "ペンで遊ぶカートリッジ",
-          "article": "初代Leapsterは、ひも付きのペンと十字キー、二つのアクションボタンを備えていた。正方形のカラー画面で答えを選び、遊んでいる途中でもヒントボタンで助けを求めることができた。"
+          "headline": "学習用に作られたハンドヘルド",
+          "article": "2003 年、LeapFrog は、子供の学習を中心に構築されたハンドヘルド ゲーム システムである Leapster を発表しました。タッチスクリーンとスタイラスを使用すると、絵を描いたり書いたりすることが遊びの一部となり、交換可能なカートリッジが新たな冒険の扉を開きました。おなじみのキャラクターが、読書、数学、その他の科目を通じて若いプレーヤーを導きました。 Leapster は、教育用エレクトロニクスが単なるデジタル教科書以上のものになる可能性があることを実証しました。それは、視聴者、カタログ、ゲーム デザインへの独自のアプローチを備えた独特のゲーム プラットフォームになる可能性があります。"
         },
         "zh-CN": {
-          "headline": "用触控笔玩卡带游戏",
-          "article": "初代 Leapster 配有系绳触控笔、方向键和两个动作键。孩子可以在方形彩屏上点选答案或画出形状，也可以在活动中按提示键求助。"
+          "headline": "为学习而设计的掌机",
+          "article": "2003 年，LeapFrog 推出专为儿童学习设计的游戏掌机 Leapster。触摸屏和触控笔让绘画、书写也成为游戏的一部分，更换卡带就能展开新的冒险。孩子们跟着熟悉的角色学习阅读、数学和其他科目。Leapster 展示了电子教育产品如何走出数字课本的形式，成为拥有自己的玩家、作品和设计思路的游戏平台。"
         }
       }
     },
@@ -847,7 +856,9 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://www.qsound.com/library/2009/spotlights/Zeebo_Apr2009.pdf",
-        "https://commons.wikimedia.org/wiki/File:Zeebo-Real_Console.jpg"
+        "https://commons.wikimedia.org/wiki/File:Zeebo-Real_Console.jpg",
+        "https://www.gamedeveloper.com/game-platforms/interview-making-plans-for-zeebo",
+        "https://gamesbeat.com/zeebo-ships-game-consoles-to-stores-in-brazil/"
       ],
       "specs": {
         "software": "BREW",
@@ -855,36 +866,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A game shop inside the console",
-          "article": "In 2009 the Zeebo brought a different kind of game shop into Brazilian living rooms. Players chose a title on the television and downloaded it through the console’s built-in cellular connection. The same BREW technology used in mobile phones powered games designed for a television and a dedicated controller. A digital catalog made it possible to bring familiar mobile series to the bigger screen."
+          "headline": "Games over a cellular network",
+          "article": "In 2009, Zeebo, developed with the involvement of Brazil's Tectoy and Qualcomm, sought to make console gaming more accessible in emerging markets. Instead of discs and costly physical distribution, it used an integrated cellular connection to deliver games. The familiar mobile-phone technology BREW powered this unusual home system. The venture was short-lived, but it left a distinctive catalogue and a fascinating example of how mobile technology could reshape not only pocket games, but also the living-room console."
         },
         "ru": {
-          "headline": "Магазин игр внутри приставки",
-          "article": "В 2009 году в Бразилии появилась Zeebo. Игрок выбирал игру на телевизоре, а приставка скачивала её через встроенную сотовую связь. Внутри работала знакомая по мобильным телефонам технология BREW. Для телевизора разработчики переделывали интерфейсы и приспосабливали управление к геймпаду."
+          "headline": "Игры через сотовую сеть",
+          "article": "В 2009 году Zeebo, созданная при участии бразильской Tectoy и Qualcomm, попыталась сделать консольные игры доступнее на развивающихся рынках. Вместо дисков и дорогих физических копий она использовала встроенную сотовую связь для загрузки игр. В основе системы лежала знакомая по мобильным телефонам технология BREW. Проект оказался недолговечным, но оставил необычную библиотеку и свидетельство того, как мобильные технологии могли изменить не только карманный, но и домашний гейминг."
         },
         "es": {
-          "headline": "Una tienda dentro de la consola",
-          "article": "En 2009, Zeebo llegó a Brasil con una tienda en el televisor. Los jugadores elegían un título y lo descargaban a través de la conexión móvil de la consola. La tecnología BREW de los teléfonos pasó a dar vida a juegos para una pantalla grande y un mando propio."
+          "headline": "Juegos a través de una red celular",
+          "article": "En 2009, Zeebo, desarrollado con la participación de Tectoy y Qualcomm de Brasil, buscó hacer que los juegos de consola fueran más accesibles en los mercados emergentes. En lugar de discos y una costosa distribución física, utilizó una conexión celular integrada para entregar juegos. La conocida tecnología de telefonía móvil BREW impulsó este inusual sistema doméstico. La empresa duró poco, pero dejó un catálogo distintivo y un ejemplo fascinante de cómo la tecnología móvil podría remodelar no sólo los juegos de bolsillo, sino también la consola de la sala de estar."
         },
         "pt-BR": {
-          "headline": "Uma loja dentro do console",
-          "article": "Em 2009, o Zeebo chegou às salas brasileiras com uma loja na própria TV. O jogador escolhia um título e fazia o download pela rede celular do console. O sistema usava a tecnologia BREW dos celulares para rodar jogos adaptados à tela grande e ao controle."
+          "headline": "Jogos em uma rede celular",
+          "article": "Em 2009, o Zeebo, desenvolvido com o envolvimento das brasileiras Tectoy e Qualcomm, procurou tornar os jogos de console mais acessíveis nos mercados emergentes. Em vez de discos e dispendiosa distribuição física, utilizou uma conexão celular integrada para entregar jogos. A conhecida tecnologia de telefonia móvel BREW alimentou esse sistema doméstico incomum. O empreendimento durou pouco, mas deixou um catálogo distinto e um exemplo fascinante de como a tecnologia móvel poderia remodelar não apenas os jogos de bolso, mas também o console da sala de estar."
         },
         "fr": {
-          "headline": "Une boutique dans le salon",
-          "article": "En 2009, la Zeebo arrive au Brésil avec une boutique accessible depuis le téléviseur. Les joueurs choisissent un jeu et le téléchargent grâce à la connexion mobile de la console. La technologie BREW, déjà utilisée dans les téléphones, fait tourner ces jeux adaptés au grand écran et à la manette."
+          "headline": "Jeux sur un réseau cellulaire",
+          "article": "En 2009, Zeebo, développé avec la participation des brésiliens Tectoy et Qualcomm, cherchait à rendre les jeux sur console plus accessibles sur les marchés émergents. Au lieu de disques et d’une distribution physique coûteuse, il a utilisé une connexion cellulaire intégrée pour diffuser les jeux. La technologie de téléphonie mobile familière BREW alimentait ce système domestique inhabituel. L’entreprise fut de courte durée, mais elle laissa un catalogue distinctif et un exemple fascinant de la façon dont la technologie mobile pouvait remodeler non seulement les jeux de poche, mais aussi la console de salon."
         },
         "de": {
-          "headline": "Ein Spieleladen im Wohnzimmer",
-          "article": "2009 erschien die Zeebo in Brasilien. Spiele ließen sich direkt am Fernseher aussuchen und über die Mobilfunkverbindung der Konsole herunterladen. Die aus Handys bekannte BREW-Technik betrieb hier Spiele, deren Steuerung und Darstellung für einen eigenen Controller und den großen Bildschirm angepasst waren."
+          "headline": "Spiele über ein Mobilfunknetz",
+          "article": "Im Jahr 2009 versuchte Zeebo, das unter Beteiligung der brasilianischen Unternehmen Tectoy und Qualcomm entwickelt wurde, Konsolenspiele in Schwellenländern zugänglicher zu machen. Anstelle von Discs und kostspieliger physischer Verteilung wurde eine integrierte Mobilfunkverbindung zur Bereitstellung der Spiele genutzt. Dieses ungewöhnliche Heimsystem wurde von der bekannten Mobiltelefontechnologie BREW angetrieben. Das Unterfangen war nur von kurzer Dauer, aber es hinterließ einen unverwechselbaren Katalog und ein faszinierendes Beispiel dafür, wie mobile Technologie nicht nur Taschenspiele, sondern auch die Wohnzimmerkonsole verändern konnte."
         },
         "ja": {
-          "headline": "テレビに開いたゲームショップ",
-          "article": "2009年にブラジルで発売されたZeeboでは、テレビで遊びたい作品を選び、本体の携帯電話回線でダウンロードできた。携帯電話で使われていたBREWを採用し、テレビの大きな画面と専用のコントローラーでゲームを楽しめるようにした。"
+          "headline": "携帯電話ネットワークを介したゲーム",
+          "article": "2009 年、ブラジルの Tectoy と Qualcomm の協力を得て開発された Zeebo は、新興市場でコンソール ゲームをよりアクセスしやすくすることを目指しました。ディスクや高価な物流の代わりに、統合された携帯電話接続を使用してゲームを配信しました。この珍しいホーム システムには、おなじみの携帯電話テクノロジー BREW が搭載されています。このベンチャーは短命に終わりましたが、特徴的なカタログと、モバイル テクノロジーがポケット ゲームだけでなくリビング ルームのコンソールをどのように再形成できるかを示す興味深い例を残しました。"
         },
         "zh-CN": {
-          "headline": "电视里的游戏商店",
-          "article": "2009年，Zeebo在巴西上市。玩家在电视上挑选游戏，通过主机内置的移动网络下载到本地。它使用了手机上常见的BREW技术，开发者则针对电视画面和专用手柄重新设计游戏体验。"
+          "headline": "通过移动网络发行游戏",
+          "article": "2009 年，巴西 Tectoy 与高通参与开发的 Zeebo 希望让新兴市场的玩家更容易接触家用主机游戏。为了省去光盘和昂贵的实体分销，它借助内置的移动网络连接发行游戏。支撑这台特殊家用主机的，是手机领域熟悉的 BREW 技术。项目虽不长久，却留下了独特的游戏阵容，也展示了移动技术除了改变掌上游戏，还可以怎样改变客厅里的主机。"
         }
       }
     }

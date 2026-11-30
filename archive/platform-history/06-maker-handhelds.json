@@ -344,36 +344,36 @@
       },
       "copy": {
         "en": {
-          "headline": "From a project to a pocket game",
-          "article": "The PyBadge put a color screen, buttons and a row of programmable lights on a board small enough to wear on a lanyard. MakeCode Arcade let players build games with blocks or TypeScript and try them in a simulator before putting them on a board. The same game could travel between different Arcade handhelds. An exported picture cartridge even carried the project inside its pixels."
+          "headline": "Games you can make yourself",
+          "article": "MakeCode Arcade offered beginners a path from their first lines of code to a game running on a real handheld. Projects could be assembled from visual blocks or written in TypeScript, then transferred to compatible hardware such as Adafruit's PyBadge. Even a game cartridge could take the form of an ordinary PNG image carrying its project inside. This ecosystem is particularly interesting because the distance between playing a game and becoming its creator is surprisingly small."
         },
         "ru": {
-          "headline": "Игра внутри картинки",
-          "article": "На плате PyBadge поместились цветной экран, кнопки и ряд программируемых огней. В MakeCode Arcade можно собрать игру из блоков или написать её на TypeScript, проверить в симуляторе и перенести на портативку. А в картридже PNG исходники игры хранятся прямо в пикселях картинки."
+          "headline": "Игры, которые можно написать самому",
+          "article": "MakeCode Arcade предложила начинающим разработчикам путь от первых строк кода до настоящей карманной игры. В браузере можно собрать проект из блоков или написать его на TypeScript, а затем перенести на совместимое устройство, например Adafruit PyBadge. Игровой картридж здесь может выглядеть как обычная PNG-картинка, внутри которой спрятан проект. Эта экосистема особенно интересна тем, что граница между игроком и создателем игры оказывается удивительно тонкой."
         },
         "es": {
-          "headline": "Un juego dentro de una imagen",
-          "article": "PyBadge reunió una pantalla en color, botones y luces programables en una placa que se podía llevar al cuello. MakeCode Arcade permitía probar un juego de bloques o TypeScript antes de cargarlo en la consola. Un cartucho PNG guarda el proyecto en los propios píxeles."
+          "headline": "Juegos que puedes hacer tú mismo",
+          "article": "MakeCode Arcade ofreció a los principiantes un camino desde sus primeras líneas de código hasta un juego que se ejecuta en una computadora de mano real. Los proyectos podrían ensamblarse a partir de bloques visuales o escribirse en TypeScript y luego transferirse a hardware compatible como PyBadge de Adafruit. Incluso un cartucho de juego podría tomar la forma de una imagen PNG ordinaria que lleve su proyecto en su interior. Este ecosistema es particularmente interesante porque la distancia entre jugar un juego y convertirse en su creador es sorprendentemente pequeña."
         },
         "pt-BR": {
-          "headline": "Um jogo dentro da imagem",
-          "article": "A PyBadge reuniu tela colorida, botões e luzes programáveis numa placa que cabia num cordão. Com o MakeCode Arcade, dava para testar um jogo de blocos ou TypeScript no simulador antes de passá-lo ao portátil. O cartucho PNG guarda o projeto nos pixels."
+          "headline": "Jogos que você mesmo pode fazer",
+          "article": "MakeCode Arcade ofereceu aos iniciantes um caminho desde as primeiras linhas de código até um jogo rodando em um dispositivo portátil real. Os projetos podem ser montados a partir de blocos visuais ou escritos em TypeScript e depois transferidos para hardware compatível, como o PyBadge da Adafruit. Até mesmo um cartucho de jogo pode assumir a forma de uma imagem PNG comum contendo seu projeto. Este ecossistema é particularmente interessante porque a distância entre jogar um jogo e tornar-se o seu criador é surpreendentemente pequena."
         },
         "fr": {
-          "headline": "Un jeu dans une image",
-          "article": "La PyBadge réunissait écran couleur, boutons et voyants programmables sur une carte à porter autour du cou. MakeCode Arcade permet de tester un jeu écrit avec des blocs ou en TypeScript avant de le transférer sur la console. Une cartouche PNG cache le projet dans les pixels."
+          "headline": "Des jeux que vous pouvez créer vous-même",
+          "article": "MakeCode Arcade a offert aux débutants un chemin depuis leurs premières lignes de code jusqu'à un jeu fonctionnant sur un véritable ordinateur de poche. Les projets peuvent être assemblés à partir de blocs visuels ou écrits en TypeScript, puis transférés vers du matériel compatible tel que PyBadge d'Adafruit. Même une cartouche de jeu pourrait prendre la forme d’une image PNG ordinaire contenant son projet à l’intérieur. Cet écosystème est particulièrement intéressant car la distance entre jouer à un jeu et en devenir le créateur est étonnamment petite."
         },
         "de": {
-          "headline": "Ein Spiel im Bild",
-          "article": "Das PyBadge vereinte Farbdisplay, Tasten und programmierbare LEDs auf einer Platine zum Umhängen. Mit MakeCode Arcade konnten Spieler ihre Spiele aus Blöcken oder TypeScript im Simulator testen und dann auf das Gerät laden. Ein PNG-Modul speichert das Projekt in den Bildpunkten."
+          "headline": "Spiele zum Selbermachen",
+          "article": "MakeCode Arcade bot Anfängern den Weg von den ersten Codezeilen bis hin zu einem Spiel, das auf einem echten Handheld läuft. Projekte könnten aus visuellen Blöcken zusammengestellt oder in TypeScript geschrieben und dann auf kompatible Hardware wie PyBadge von Adafruit übertragen werden. Sogar eine Spielkassette könnte die Form eines gewöhnlichen PNG-Bildes annehmen, das sein Projekt enthält. Dieses Ökosystem ist besonders interessant, da der Abstand zwischen dem Spielen eines Spiels und dem Werden zu seinem Schöpfer überraschend gering ist."
         },
         "ja": {
-          "headline": "画像の中のゲーム",
-          "article": "PyBadge は首から下げられる基板にカラー画面、ボタン、プログラム可能な LED を載せた。MakeCode Arcade ではブロックや TypeScript でゲームを作り、シミュレーターで試してから実機に転送できる。PNG カートリッジでは、画像の画素にプロジェクトが保存される。"
+          "headline": "自分で作れるゲーム",
+          "article": "MakeCode Arcade は、初心者にコードの最初の行から実際のハンドヘルドで実行されるゲームへの道を提供しました。プロジェクトはビジュアル ブロックから組み立てたり、TypeScript で記述したりして、Adafruit の PyBadge などの互換性のあるハードウェアに転送できます。ゲーム カートリッジでも、そのプロジェクトを内部に保持する通常の PNG イメージの形式を取ることができます。このエコシステムは、ゲームをプレイしてからその作成者になるまでの距離が驚くほど短いため、特に興味深いです。"
         },
         "zh-CN": {
-          "headline": "藏在图片中的游戏",
-          "article": "PyBadge 在可挂在颈间的电路板上装入彩屏、按键和可编程指示灯。借助 MakeCode Arcade，玩家可以用积木或 TypeScript 编写游戏，先在模拟器里试玩，再传到掌机。导出的 PNG 卡带会把项目藏在图片的像素里。"
+          "headline": "自己动手做游戏",
+          "article": "MakeCode Arcade 为初学者搭起了一条从写下第一行代码到在真正的掌机上玩自己作品的路。项目可以用可视化积木拼成，也可以用 TypeScript 编写，再传到 Adafruit PyBadge 等兼容设备上。连游戏卡带也可以是一张普通的 PNG 图片，整个项目就保存在图中。在这个生态里，从玩游戏的人变成制作游戏的人，两者之间的距离短得出人意料。"
         }
       }
     },
@@ -388,7 +388,8 @@
       "sources": [
         "https://pewpew.readthedocs.io/en/latest/pewpewlite/hardware.html",
         "https://pewpew.readthedocs.io/en/latest/pewpew10/hardware.html",
-        "https://github.com/pypewpew/game-snake"
+        "https://github.com/pypewpew/game-snake",
+        "https://certification.oshwa.org/ch000013.html"
       ],
       "specs": {
         "display": "8 × 8 LED",
@@ -396,36 +397,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A game in sixty-four lights",
-          "article": "The PewPew Lite plugs into an Adafruit Feather. Its eight rows of LEDs give a game sixty-four places to draw. Each point can show green, red or the two together. Snake uses one color for the apple and another for its head, so there is room for a chase on a board this small. The standalone PewPew 10 uses different intensities of red. Both designs have four directions and two action buttons."
+          "headline": "Games on 64 LEDs",
+          "article": "PewPew is a family of small devices designed to introduce people to programming and electronics. Instead of a conventional display, the PewPew Lite uses a matrix of just sixty-four LEDs. Those constraints invite developers to reconsider even the simplest game ideas: a character, obstacle or objective might occupy a single point of light. The limitations become part of the design itself. PewPew demonstrates that learning to create games does not require complex hardware, only room to imagine."
         },
         "ru": {
-          "headline": "Игра из шестидесяти четырёх огней",
-          "article": "У PewPew Lite восемь рядов по восемь светодиодов. Зелёный и красный можно включить вместе, чтобы получить жёлтый. В Snake этого хватает, чтобы различить яблоко и голову змейки. Модуль подключается к плате Feather, а самостоятельная PewPew 10 показывает оттенки красного."
+          "headline": "Игры на 64 светодиодах",
+          "article": "PewPew — семейство маленьких устройств, созданных для знакомства с программированием и электроникой. Вместо привычного дисплея PewPew Lite использует матрицу из шестидесяти четырёх светодиодов. В таких условиях разработчику приходится переосмысливать даже простейшие игровые идеи: персонаж, препятствие или цель могут занимать одну светящуюся точку. Здесь ограничения становятся частью замысла. PewPew напоминает, что научиться создавать игры можно и без сложного железа, если устройство оставляет достаточно пространства для воображения."
         },
         "es": {
-          "headline": "Un juego en 64 luces",
-          "article": "PewPew Lite se conecta a una placa Feather. Snake distingue la manzana y la cabeza con los colores de su matriz de ocho por ocho. La PewPew 10 independiente utiliza distintas intensidades de rojo."
+          "headline": "Juegos en 64 LED",
+          "article": "PewPew es una familia de pequeños dispositivos diseñados para introducir a las personas en la programación y la electrónica. En lugar de una pantalla convencional, el PewPew Lite utiliza una matriz de sólo sesenta y cuatro LED. Esas limitaciones invitan a los desarrolladores a reconsiderar incluso las ideas de juego más simples: un personaje, obstáculo u objetivo puede ocupar un único punto de luz. Las limitaciones pasan a formar parte del diseño mismo. PewPew demuestra que aprender a crear juegos no requiere hardware complejo, sólo espacio para imaginar."
         },
         "pt-BR": {
-          "headline": "Um jogo em 64 luzes",
-          "article": "O PewPew Lite se conecta a uma placa Feather. Snake diferencia a maçã e a cabeça com as cores da matriz de oito por oito. O PewPew 10 independente usa intensidades diferentes de vermelho."
+          "headline": "Jogos em 64 LEDs",
+          "article": "PewPew é uma família de pequenos dispositivos projetados para apresentar programação e eletrônica às pessoas. Em vez de um display convencional, o PewPew Lite usa uma matriz de apenas sessenta e quatro LEDs. Essas restrições convidam os desenvolvedores a reconsiderar até mesmo as ideias de jogo mais simples: um personagem, obstáculo ou objetivo pode ocupar um único ponto de luz. As limitações passam a fazer parte do próprio design. PewPew demonstra que aprender a criar jogos não requer hardware complexo, apenas espaço para imaginar."
         },
         "fr": {
-          "headline": "Un jeu en 64 lumières",
-          "article": "La PewPew Lite se branche sur une carte Feather. Dans Snake, les couleurs de sa matrice de huit par huit distinguent la pomme de la tête. La PewPew 10 autonome utilise plusieurs intensités de rouge."
+          "headline": "Jeux sur 64 LED",
+          "article": "PewPew est une famille de petits appareils conçus pour initier les gens à la programmation et à l'électronique. Au lieu d'un écran conventionnel, le PewPew Lite utilise une matrice de seulement soixante-quatre LED. Ces contraintes invitent les développeurs à reconsidérer même les idées de jeu les plus simples : un personnage, un obstacle ou un objectif peut occuper un seul point lumineux. Les limitations font partie de la conception elle-même. PewPew démontre qu'apprendre à créer des jeux ne nécessite pas de matériel complexe, mais seulement de la place pour imaginer."
         },
         "de": {
-          "headline": "Ein Spiel aus 64 Lichtern",
-          "article": "Das PewPew Lite wird auf ein Feather-Board gesteckt. Snake unterscheidet den Apfel und den Kopf durch die Farben der acht mal acht LEDs. Das eigenständige PewPew 10 zeigt verschiedene Rotstufen."
+          "headline": "Spiele auf 64 LEDs",
+          "article": "PewPew ist eine Familie kleiner Geräte, die Menschen in die Programmierung und Elektronik einführen sollen. Anstelle eines herkömmlichen Displays verwendet das PewPew Lite eine Matrix aus nur vierundsechzig LEDs. Diese Einschränkungen verleiten Entwickler dazu, selbst die einfachsten Spielideen zu überdenken: Ein Charakter, ein Hindernis oder ein Ziel könnte einen einzelnen Lichtpunkt einnehmen. Die Einschränkungen werden Teil des Designs selbst. PewPew zeigt, dass das Erlernen des Erstellens von Spielen keine komplexe Hardware erfordert, sondern nur Raum für Vorstellungskraft."
         },
         "ja": {
-          "headline": "64個の光で遊ぶ",
-          "article": "PewPew LiteはFeather基板に接続する。縦横8個ずつのLEDで、Snakeはリンゴとヘビの頭を色で描き分ける。単体で動作するPewPew 10では、赤いLEDの明るさを変えて表示する。"
+          "headline": "64個のLEDを使ったゲーム",
+          "article": "PewPew は、人々にプログラミングとエレクトロニクスを紹介するために設計された小型デバイス ファミリです。 PewPew Lite は、従来のディスプレイの代わりに、わずか 64 個の LED のマトリクスを使用します。これらの制約により、開発者は最も単純なゲームのアイデアでさえ再考するよう求められます。つまり、キャラクター、障害物、または目標が単一の光点を占める可能性があります。制限は設計自体の一部になります。 PewPew は、ゲームの作成を学ぶには複雑​​なハードウェアは必要なく、想像する余地だけが必要であることを示しています。"
         },
         "zh-CN": {
-          "headline": "六十四盏灯的游戏",
-          "article": "PewPew Lite 插在 Feather 开发板上。贪吃蛇用八行八列的彩色灯区分苹果和蛇头。独立运行的 PewPew 10 则用不同亮度的红灯显示游戏。"
+          "headline": "64 个灯点上的游戏",
+          "article": "PewPew 是一个为编程和电子技术入门设计的小型设备家族。PewPew Lite 用 64 个 LED 排成的点阵代替了传统屏幕。这让开发者连最简单的游戏想法也要重新琢磨：角色、障碍物或目标都可能只占一个光点。限制本身成了设计的一部分。PewPew 表明，学习制作游戏无需复杂的硬件，只要还留有想象的空间。"
         }
       }
     },
@@ -449,36 +450,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A racetrack on a circuit board",
-          "article": "The PicoPad puts a Raspberry Pi RP2040 behind a small colour screen. Four switches under the left thumb steer, and four on the right handle the action. With picogame installed, a developer can copy a Python script and its artwork to the board to try a game. PicoRacer uses that arrangement to scroll a tiled road under a little red car. PicoWing puts the same controls to work dodging aircraft and firing across the screen."
+          "headline": "Python games on the RP2040",
+          "article": "PicoPad appeared in the Czech Republic in 2023, another example of how an inexpensive microcontroller can become the heart of a gaming handheld. A colour screen and familiar buttons turn its RP2040 board into a compact place for experimentation. The picogame library lets creators write Python games and transfer them to the device together with their artwork. In projects like this, the pleasure lies not only in the finished games, but also in understanding and changing them."
         },
         "ru": {
-          "headline": "Гоночная трасса на плате",
-          "article": "У PicoPad цветной экран, крестовина и четыре кнопки под правым пальцем. В PicoRacer под красной машинкой движется трасса из плиток. Чтобы перенести игру на плату с picogame, достаточно скопировать скрипт Python и графику."
+          "headline": "Игры на Python и RP2040",
+          "article": "PicoPad появился в Чехии в 2023 году как ещё один пример того, что портативку можно создать вокруг недорогого микроконтроллера. Цветной дисплей и обычные игровые кнопки превращают плату на RP2040 в небольшую площадку для экспериментов. Библиотека picogame позволяет писать игры на Python и переносить их на устройство вместе с графикой. В таких проектах важен не только готовый каталог: сама возможность понять, изменить и дополнить программу становится частью удовольствия."
         },
         "es": {
-          "headline": "Un circuito sobre una placa",
-          "article": "PicoPad combina una pantalla en color y cuatro botones de acción. En PicoRacer, la pista se desplaza bajo el coche rojo. El juego y sus imágenes se copian a la placa como archivos."
+          "headline": "Juegos de Python en el RP2040",
+          "article": "PicoPad apareció en la República Checa en 2023, otro ejemplo de cómo un microcontrolador económico puede convertirse en el corazón de una computadora de mano para juegos. Una pantalla a color y botones familiares convierten su placa RP2040 en un lugar compacto para la experimentación. La biblioteca picogame permite a los creadores escribir juegos en Python y transferirlos al dispositivo junto con su obra de arte. En proyectos como éste, el placer no sólo reside en los juegos terminados, sino también en comprenderlos y modificarlos."
         },
         "pt-BR": {
-          "headline": "Uma pista na placa",
-          "article": "O PicoPad combina uma tela colorida com quatro botões de ação. Em PicoRacer, a pista passa por baixo do carro vermelho. O jogo em Python e as imagens podem ser copiados para a placa."
+          "headline": "Jogos Python no RP2040",
+          "article": "O PicoPad apareceu na República Tcheca em 2023, outro exemplo de como um microcontrolador barato pode se tornar o coração de um portátil para jogos. Uma tela colorida e botões familiares transformam sua placa RP2040 em um local compacto para experimentação. A biblioteca picogame permite que os criadores escrevam jogos em Python e os transfiram para o dispositivo junto com sua arte. Em projetos como este, o prazer não está apenas nos jogos finalizados, mas também em compreendê-los e alterá-los."
         },
         "de": {
-          "headline": "Eine Rennstrecke auf der Platine",
-          "article": "Das PicoPad hat einen Farbbildschirm und vier Aktionstasten. In PicoRacer zieht die Strecke unter einem kleinen roten Auto vorbei. Spiel und Grafiken lassen sich als Dateien auf die Platine kopieren."
+          "headline": "Python-Spiele auf dem RP2040",
+          "article": "PicoPad erschien 2023 in der Tschechischen Republik, ein weiteres Beispiel dafür, wie ein kostengünstiger Mikrocontroller zum Herzstück eines Gaming-Handhelds werden kann. Ein Farbbildschirm und bekannte Tasten machen das RP2040-Board zu einem kompakten Ort zum Experimentieren. Mit der Picogame-Bibliothek können Entwickler Python-Spiele schreiben und diese zusammen mit ihren Kunstwerken auf das Gerät übertragen. Bei Projekten wie diesem liegt die Freude nicht nur in den fertigen Spielen, sondern auch darin, diese zu verstehen und zu verändern."
         },
         "fr": {
-          "headline": "Un circuit sur la carte",
-          "article": "Le PicoPad associe un écran couleur et quatre boutons d’action. Dans PicoRacer, la piste défile sous la petite voiture rouge. Le jeu Python et ses images se copient directement sur la carte."
+          "headline": "Jeux Python sur le RP2040",
+          "article": "PicoPad est apparu en République tchèque en 2023, un autre exemple de la façon dont un microcontrôleur bon marché peut devenir le cœur d'un ordinateur de poche de jeu. Un écran couleur et des boutons familiers transforment sa carte RP2040 en un lieu compact d'expérimentation. La bibliothèque picogame permet aux créateurs d'écrire des jeux Python et de les transférer sur l'appareil avec leurs illustrations. Dans des projets comme celui-ci, le plaisir ne réside pas seulement dans les jeux terminés, mais aussi dans leur compréhension et leur modification."
         },
         "ja": {
-          "headline": "基板の上のサーキット",
-          "article": "PicoPad はカラー画面と四つのアクションボタンを備えています。PicoRacer では小さな赤い車の下をコースが流れます。ゲームのスクリプトと画像を基板にコピーして遊べます。"
+          "headline": "RP2040 上の Python ゲーム",
+          "article": "PicoPad は 2023 年にチェコ共和国で登場しました。これは、安価なマイクロコントローラーがどのようにゲーム用ハンドヘルドの心臓部になり得るかを示すもう 1 つの例です。カラー画面と使い慣れたボタンにより、RP2040 ボードが実験用のコンパクトな場所に変わります。 picogame ライブラリを使用すると、クリエイターは Python ゲームを作成し、アートワークとともにデバイスに転送できます。このようなプロジェクトでは、完成したゲームだけでなく、それを理解し、変更することにも喜びがあります。"
         },
         "zh-CN": {
-          "headline": "电路板上的赛道",
-          "article": "PicoPad 配有彩色屏幕、方向键和四个动作按钮。PicoRacer 的赛道在红色小车下方滚动。将 Python 脚本和图像复制到装有 picogame 的电路板上，就可以运行游戏。"
+          "headline": "在 RP2040 上用 Python 做游戏",
+          "article": "PicoPad 于 2023 年在捷克问世，是廉价微控制器成为游戏掌机核心的又一个例子。一块彩屏和一组熟悉的按键，让采用 RP2040 的电路板变成了小巧的实验场。借助 picogame 库，创作者可以用 Python 编写游戏，把程序连同画面素材一起传到设备上。这样的项目带来的乐趣，既来自玩到的游戏，也来自亲手弄懂它、改变它的过程。"
         }
       }
     },

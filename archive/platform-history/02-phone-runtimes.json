@@ -342,36 +342,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A game in a phone download",
-          "article": "In 2002 the Sharp J-SH51 could download Java applications over the J-PHONE packet network in Japan. Programmers could combine ordinary Java drawing with small tiled sprites and a separate frame buffer. An example published that April lets the player steer a swinging character with the left and right keys. Its original distribution is just two files: a short text descriptor and the Java archive containing the game and its artwork."
+          "headline": "J-PHONE's take on mobile Java",
+          "article": "At the beginning of the 2000s, Japanese mobile operators competed to turn ordinary telephones into entertainment devices. J-PHONE developed its own flavour of mobile Java, while manufacturers such as Sharp equipped handsets with colour screens and specialised graphics capabilities. Games circulated through carrier services and developers worked within the particular possibilities of each handset generation. The result was a distinct chapter of Japanese mobile gaming that cannot be reconstructed through standard Java ME alone."
         },
         "ru": {
-          "headline": "Игра по мобильной сети",
-          "article": "В 2002 году владельцы Sharp J-SH51 в Японии могли скачивать Java-приложения по сети J-PHONE. Для графики телефон предлагал маленькие спрайты и отдельный буфер кадра. В апрельском примере игрок клавишами влево и вправо управляет раскачивающимся персонажем. В комплекте два файла — текстовое описание и архив с игрой и графикой."
+          "headline": "Японская Java от J-PHONE",
+          "article": "В начале 2000-х японские мобильные операторы наперегонки превращали телефоны в полноценные развлекательные устройства. J-PHONE предложила собственную разновидность мобильной Java, а производители вроде Sharp снабжали аппараты цветными экранами и специальными графическими возможностями. Игры распространялись через операторские сервисы и создавались с оглядкой на конкретное поколение телефонов. Так возникла самостоятельная японская игровая сцена, которую невозможно полностью восстановить с помощью обычного эмулятора Java ME."
         },
         "es": {
-          "headline": "Un juego por la red móvil",
-          "article": "En 2002 el Sharp J-SH51 descargaba aplicaciones Java por la red japonesa J-PHONE. Su interfaz gráfica combinaba pequeños sprites con un búfer de imagen. En un juego publicado en abril se guía a un personaje oscilante con las teclas izquierda y derecha."
+          "headline": "Java móvil según J-PHONE",
+          "article": "A principios de la década de 2000, los operadores móviles japoneses compitieron para convertir los teléfonos comunes en dispositivos de entretenimiento. J-PHONE desarrolló su propia versión de Java móvil, mientras que fabricantes como Sharp equiparon teléfonos con pantallas a color y capacidades gráficas especializadas. Los juegos circularon a través de servicios de operadores y los desarrolladores trabajaron dentro de las posibilidades particulares de cada generación de teléfonos. El resultado fue un capítulo distinto de los juegos móviles japoneses que no se puede reconstruir únicamente con el estándar Java ME."
         },
         "pt-BR": {
-          "headline": "Um jogo pela rede móvel",
-          "article": "Em 2002, o Sharp J-SH51 baixava aplicativos Java pela rede japonesa J-PHONE. Pequenos sprites e um buffer de imagem ajudavam a desenhar os jogos. Em um exemplo de abril, as teclas esquerda e direita guiam um personagem que balança."
+          "headline": "O Java móvel da J-PHONE",
+          "article": "No início da década de 2000, as operadoras móveis japonesas competiram para transformar telefones comuns em dispositivos de entretenimento. A J-PHONE desenvolveu seu próprio tipo de Java móvel, enquanto fabricantes como a Sharp equiparam aparelhos com telas coloridas e recursos gráficos especializados. Os jogos circulavam pelos serviços das operadoras e os desenvolvedores trabalhavam dentro das possibilidades particulares de cada geração de aparelhos. O resultado foi um capítulo distinto dos jogos móveis japoneses que não pode ser reconstruído apenas através do Java ME padrão."
         },
         "fr": {
-          "headline": "Un jeu sur le réseau mobile",
-          "article": "En 2002, le Sharp J-SH51 téléchargeait des applications Java sur le réseau japonais J-PHONE. De petits sprites et une mémoire d’image servaient au dessin. Dans un jeu publié en avril, on guide un personnage qui oscille avec les touches gauche et droite."
+          "headline": "Le Java mobile de J-PHONE",
+          "article": "Au début des années 2000, les opérateurs mobiles japonais rivalisaient pour transformer les téléphones ordinaires en appareils de divertissement. J-PHONE a développé sa propre version de Java mobile, tandis que des fabricants tels que Sharp ont équipé les combinés d'écrans couleur et de capacités graphiques spécialisées. Les jeux circulaient via les services des opérateurs et les développeurs travaillaient dans le cadre des possibilités particulières de chaque génération de combinés. Le résultat a été un chapitre distinct du jeu mobile japonais qui ne peut pas être reconstruit uniquement via Java ME standard."
         },
         "de": {
-          "headline": "Ein Spiel aus dem Mobilfunknetz",
-          "article": "2002 lud das Sharp J-SH51 Java-Anwendungen über das japanische J-PHONE-Netz. Kleine Sprites und ein eigener Bildpuffer dienten zur Darstellung. In einem im April veröffentlichten Spiel steuert man eine pendelnde Figur mit der linken und rechten Taste."
+          "headline": "Mobiles Java bei J-PHONE",
+          "article": "Zu Beginn der 2000er Jahre konkurrierten japanische Mobilfunkbetreiber darum, gewöhnliche Telefone in Unterhaltungsgeräte umzuwandeln. J-PHONE entwickelte seine eigene Version von mobilem Java, während Hersteller wie Sharp Mobiltelefone mit Farbbildschirmen und speziellen Grafikfunktionen ausstatteten. Spiele wurden über Mobilfunkanbieter verbreitet und Entwickler arbeiteten im Rahmen der besonderen Möglichkeiten jeder Mobiltelefongeneration. Das Ergebnis war ein besonderes Kapitel japanischer Mobilspiele, das nicht allein mit Standard-Java ME rekonstruiert werden kann."
         },
         "ja": {
-          "headline": "携帯電話でゲームをダウンロード",
-          "article": "2002年、シャープのJ-SH51はJ-フォンのパケット通信でJavaアプリをダウンロードできました。小さなスプライトとフレームバッファを使って描画でき、4月に公開されたゲームでは左右キーで揺れるキャラクターを操作します。"
+          "headline": "J-PHONEのモバイルJava",
+          "article": "2000 年代初頭、日本の携帯電話会社は、普通の電話をエンターテイメント機器に変えるために競い合いました。 J-PHONE は独自のモバイル Java を開発しましたが、シャープなどのメーカーはカラー画面と特殊なグラフィックス機能を備えた携帯電話機を備えていました。ゲームは通信事業者のサービスを通じて流通し、開発者は携帯電話の各世代の特定の可能性の範囲内で取り組みました。その結果、標準の Java ME だけでは再構築できない、日本のモバイル ゲームの明確な一章が生まれました。"
         },
         "zh-CN": {
-          "headline": "从移动网络下载游戏",
-          "article": "2002年，日本的夏普 J-SH51 可以通过 J-PHONE 网络下载 Java 应用。开发者可以用小型精灵图和独立的帧缓冲区绘图。四月发表的一款示例游戏让玩家用左右键控制摆动的角色。"
+          "headline": "J-PHONE 的手机 Java",
+          "article": "21 世纪初，日本各家移动运营商竞相把普通手机变成娱乐设备。J-PHONE 开发了自己的手机 Java 平台，夏普等厂商则为手机配上彩屏和专门的图形功能。游戏通过运营商的服务发行，开发者根据每一代机型的特点设计作品。这段日本手机游戏史，仅凭标准 Java ME 已难以完整重现。"
         }
       }
     },
@@ -385,7 +385,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://www.docomo.ne.jp/english/binary/pdf/service/developer/make/content/iappli/technical_data/doja/jguideforDoJa3_0_E.pdf",
-        "https://github.com/hectormoralespiloni/DoJa-1942"
+        "https://github.com/hectormoralespiloni/DoJa-1942",
+        "https://www.docomo.ne.jp/english/binary/pdf/corporate/technology/rd/technical_journal/bn/vol10_4/vol10_4_051en.pdf"
       ],
       "specs": {
         "software": "DoJa / i-mode",
@@ -393,36 +394,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Two files for a pocket arcade",
-          "article": "On the NEC N503i, i-mode subscribers in Japan could download Java applications written for DoCoMo’s DoJa profile. A small descriptor named the application and pointed the phone to the archive containing its code and artwork. Games could give the two soft keys different jobs on each screen. Later, an independent developer used the same idea for a scrolling aircraft game, with one key to start flying and another to quit."
+          "headline": "Gaming on i-mode",
+          "article": "Long before modern app stores, NTT DoCoMo had built a world of mobile internet services in Japan. In 2001, i-appli introduced downloadable Java applications for phones equipped with the DoJa profile. Established publishers and independent creators gained a new place to make pocket games. Distinctive software interfaces and successive generations of handsets gave the platform a character of its own. Much of the resulting game library remained unfamiliar to audiences outside Japan."
         },
         "ru": {
-          "headline": "Два файла для карманной аркады",
-          "article": "В Японии на NEC N503i можно было скачивать Java-игры для i-mode. Небольшое описание указывало на архив с кодом и графикой. Назначение двух клавиш под экраном задавала сама игра. В любительской аркаде про самолёты одна начинала полёт, а другая завершала игру."
+          "headline": "Игры для i-mode",
+          "article": "Задолго до появления современных магазинов приложений NTT DoCoMo создала в Японии собственный мир мобильного интернета. В 2001 году сервис i-appli позволил загружать Java-программы для телефонов с профилем DoJa. Крупные издатели и независимые авторы получили новую площадку для карманных игр. Особые программные интерфейсы и меняющиеся поколения аппаратов сделали эту культуру самобытной. За пределами Японии о многих её играх почти не знали."
         },
         "de": {
-          "headline": "Zwei Dateien für unterwegs",
-          "article": "Auf dem NEC N503i ließen sich in Japan Java-Spiele über i-mode herunterladen. Eine kleine Beschreibungsdatei verwies auf das Archiv mit Code und Bildern. Das Spiel bestimmte die Funktion der beiden Tasten unter dem Bildschirm."
+          "headline": "Spielen auf i-mode",
+          "article": "Lange vor modernen App-Stores hatte NTT DoCoMo in Japan eine Welt mobiler Internetdienste aufgebaut. Im Jahr 2001 führte i-appli herunterladbare Java-Anwendungen für Telefone ein, die mit dem DoJa-Profil ausgestattet sind. Etablierte Verlage und unabhängige Entwickler haben einen neuen Ort für die Entwicklung von Taschenspielen gewonnen. Markante Softwareschnittstellen und aufeinanderfolgende Generationen von Mobiltelefonen verliehen der Plattform einen ganz eigenen Charakter. Ein Großteil der daraus resultierenden Spielbibliothek blieb dem Publikum außerhalb Japans unbekannt."
         },
         "es": {
-          "headline": "Dos archivos para jugar",
-          "article": "En Japón, el NEC N503i descargaba juegos Java por i-mode. Un pequeño descriptor indicaba dónde encontrar el archivo con el programa y sus imágenes. Cada juego podía cambiar la función de las dos teclas bajo la pantalla."
+          "headline": "Juegos en i-mode",
+          "article": "Mucho antes de las tiendas de aplicaciones modernas, NTT DoCoMo había creado un mundo de servicios de Internet móvil en Japón. En 2001, i-appli introdujo aplicaciones Java descargables para teléfonos equipados con el perfil DoJa. Los editores establecidos y los creadores independientes obtuvieron un nuevo lugar para crear juegos de bolsillo. Las distintivas interfaces de software y las sucesivas generaciones de teléfonos dieron a la plataforma un carácter propio. Gran parte de la biblioteca de juegos resultante seguía siendo desconocida para el público fuera de Japón."
         },
         "fr": {
-          "headline": "Deux fichiers pour jouer",
-          "article": "Au Japon, le NEC N503i téléchargeait des jeux Java sur i-mode. Un petit descripteur indiquait où trouver le programme et ses images. Le jeu pouvait attribuer une action différente aux deux touches sous l’écran."
+          "headline": "Jouer sur i-mode",
+          "article": "Bien avant les magasins d'applications modernes, NTT DoCoMo avait construit un monde de services Internet mobiles au Japon. En 2001, i-appli a introduit des applications Java téléchargeables pour les téléphones équipés du profil DoJa. Les éditeurs établis et les créateurs indépendants ont acquis une nouvelle place pour créer des jeux de poche. Des interfaces logicielles distinctives et des générations successives de combinés ont donné à la plateforme un caractère qui lui est propre. Une grande partie de la bibliothèque de jeux résultante est restée inconnue du public en dehors du Japon."
         },
         "pt-BR": {
-          "headline": "Dois arquivos para jogar",
-          "article": "No Japão, o NEC N503i baixava jogos Java pelo i-mode. Um pequeno descritor indicava onde encontrar o arquivo com o programa e as imagens. Cada jogo podia definir as funções das duas teclas sob a tela."
+          "headline": "Jogos no i-mode",
+          "article": "Muito antes das lojas de aplicativos modernas, a NTT DoCoMo já havia construído um mundo de serviços de internet móvel no Japão. Em 2001, a i-appli introduziu aplicativos Java para download para telefones equipados com o perfil DoJa. Editoras estabelecidas e criadores independentes ganharam um novo lugar para fazer jogos de bolso. Interfaces de software distintas e gerações sucessivas de aparelhos deram à plataforma um caráter próprio. Grande parte da biblioteca de jogos resultante permaneceu desconhecida do público fora do Japão."
         },
         "ja": {
-          "headline": "二つのファイルで遊ぶ",
-          "article": "日本のNEC N503iでは、iモードからJavaゲームをダウンロードできました。小さな記述ファイルがプログラムと画像を含むアーカイブの場所を示し、画面下の二つのキーにはゲームごとに異なる操作を割り当てることができました。"
+          "headline": "iモードのゲーム",
+          "article": "現在のアプリ ストアよりずっと前に、NTT ドコモは日本にモバイル インターネット サービスの世界を構築していました。 2001 年、i アプリは、DoJa プロファイルを備えた携帯電話用のダウンロード可能な Java アプリケーションを導入しました。確立されたパブリッシャーと独立系クリエイターは、ポケット ゲームを作成するための新たな場所を獲得しました。独特のソフトウェア インターフェイスと歴代のハンドセットにより、プラットフォームに独自の性格が与えられました。結果として得られたゲーム ライブラリの多くは、日本国外の視聴者には馴染みのないままでした。"
         },
         "zh-CN": {
-          "headline": "两个文件里的游戏",
-          "article": "在日本，NEC N503i 可以通过 i-mode 下载 Java 游戏。小小的描述文件指向装有程序和图像的压缩包，游戏还可以为屏幕下方的两个软键指定不同的操作。"
+          "headline": "在 i-mode 上玩游戏",
+          "article": "早在今天的应用商店出现之前，NTT DoCoMo 就已在日本建立了丰富的移动互联网服务。2001 年推出的 i-appli 让支持 DoJa 规范的手机可以下载 Java 应用。老牌发行商和独立作者都找到了制作掌上游戏的新天地。独特的软件接口和不断更迭的机型塑造了平台的个性，其中许多游戏至今仍鲜为日本以外的玩家所知。"
         }
       }
     },
@@ -437,7 +438,8 @@
       "sources": [
         "https://api.samsungmobilepress.com/press-releases/samsung-unveils-the-samsung-z1-the-first-tizen-powered-smartphone-for-indian-consumers",
         "https://github.com/TizenTeam/tizen2048",
-        "https://github.com/vikramdattu/PacMan"
+        "https://github.com/vikramdattu/PacMan",
+        "https://news.samsung.com/global/samsung-z1-makes-strong-statement-in-indian-market"
       ],
       "specs": {
         "software": "Tizen Mobile",
@@ -445,36 +447,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A phone game written like a website",
-          "article": "Samsung introduced the Z1 in India in January 2015. Its Tizen software gave a web developer a route onto the home screen: gather the game’s HTML, images and sounds into a widget and add a manifest that names the start page. In a puzzle like 2048, a swipe on the touchscreen could move an entire board. Other games listened for the phone’s Back key to hide or exit."
+          "headline": "An alternative to Android and iOS",
+          "article": "By the mid-2010s, Android and iOS were shaping the smartphone market, yet Samsung was exploring another direction with Tizen. Its affordable Z1 appeared in India in 2015, with first-time smartphone buyers among its intended audience. Web technologies offered one route for developers to create applications and games without adopting the familiar tools of rival platforms. Tizen never became a third mainstream phone ecosystem, but its mobile software preserves evidence of another possible future for the smartphone."
         },
         "ru": {
-          "headline": "Веб-игра на экране телефона",
-          "article": "В январе 2015 года Samsung представила Z1 в Индии. Разработчик мог упаковать страницы, графику и звук игры в один виджет Tizen. Манифест указывал, какую страницу открыть. В 2048 плитки двигались от взмаха пальца, а игры могли обрабатывать отдельную кнопку «Назад»."
+          "headline": "Альтернатива Android и iOS",
+          "article": "В середине 2010-х рынок смартфонов уже складывался вокруг Android и iOS, но Samsung продолжала экспериментировать с альтернативной системой Tizen. В 2015 году компания представила недорогой Z1 в Индии, рассчитывая в том числе на покупателей первого смартфона. Веб-технологии позволяли создавать приложения и игры без привычного для других систем набора инструментов. Tizen не стала третьей массовой мобильной платформой, но сохранила след ещё одной попытки сделать смартфоны иными."
         },
         "fr": {
-          "headline": "Un jeu web sur le téléphone",
-          "article": "Samsung a présenté le Z1 en Inde en janvier 2015. Un widget Tizen réunissait le code HTML, les images et les sons du jeu. Son manifeste indiquait la page à ouvrir, et les jeux pouvaient réagir aux gestes et à la touche Retour."
+          "headline": "Une alternative à Android et iOS",
+          "article": "Au milieu des années 2010, Android et iOS façonnaient le marché des smartphones, mais Samsung explorait une autre direction avec Tizen. Son Z1 abordable est apparu en Inde en 2015, avec parmi son public cible les nouveaux acheteurs de smartphone. Les technologies Web offraient aux développeurs une voie permettant de créer des applications et des jeux sans adopter les outils familiers des plates-formes concurrentes. Tizen n'est jamais devenu un troisième écosystème téléphonique grand public, mais son logiciel mobile préserve la preuve d'un autre avenir possible pour le smartphone."
         },
         "de": {
-          "headline": "Ein Webspiel fürs Telefon",
-          "article": "Samsung stellte das Z1 im Januar 2015 in Indien vor. Ein Tizen-Widget bündelte HTML, Bilder und Klänge eines Spiels. Im Manifest stand die Startseite. Spiele konnten auf Wischgesten und die Zurück-Taste reagieren."
+          "headline": "Eine Alternative zu Android und iOS",
+          "article": "Mitte der 2010er Jahre prägten Android und iOS den Smartphone-Markt, doch Samsung erkundete mit Tizen eine andere Richtung. Das preisgünstige Z1 kam 2015 in Indien auf den Markt und richtete sich an Erstkäufer von Smartphones. Webtechnologien boten Entwicklern eine Möglichkeit, Anwendungen und Spiele zu erstellen, ohne die vertrauten Tools konkurrierender Plattformen zu übernehmen. Tizen wurde nie zu einem dritten Mainstream-Telefon-Ökosystem, aber seine mobile Software bewahrt Hinweise auf eine andere mögliche Zukunft für das Smartphone."
         },
         "es": {
-          "headline": "Un juego web en el teléfono",
-          "article": "Samsung presentó el Z1 en la India en enero de 2015. Un widget de Tizen reunía el HTML, las imágenes y el sonido del juego. El manifiesto indicaba la página inicial y el juego podía responder tanto a los gestos como a la tecla Atrás."
+          "headline": "Una alternativa a Android e iOS",
+          "article": "A mediados de la década de 2010, Android e iOS estaban dando forma al mercado de teléfonos inteligentes, pero Samsung estaba explorando otra dirección con Tizen. Su asequible Z1 apareció en India en 2015, entre su público objetivo los compradores primerizos de teléfonos inteligentes. Las tecnologías web ofrecieron una ruta para que los desarrolladores crearan aplicaciones y juegos sin adoptar las herramientas familiares de plataformas rivales. Tizen nunca se convirtió en un tercer ecosistema telefónico convencional, pero su software móvil preserva evidencia de otro posible futuro para el teléfono inteligente."
         },
         "pt-BR": {
-          "headline": "Um jogo web no telefone",
-          "article": "A Samsung apresentou o Z1 na Índia em janeiro de 2015. Um widget Tizen reunia o HTML, as imagens e os sons do jogo. O manifesto indicava a página inicial. Os jogos podiam responder a gestos e ao botão Voltar."
+          "headline": "Uma alternativa para Android e iOS",
+          "article": "Em meados da década de 2010, o Android e o iOS estavam moldando o mercado de smartphones, mas a Samsung explorava outra direção com o Tizen. Seu acessível Z1 apareceu na Índia em 2015, com compradores de smartphones pela primeira vez entre o público-alvo. As tecnologias da Web ofereceram um caminho para os desenvolvedores criarem aplicativos e jogos sem adotar as ferramentas familiares das plataformas rivais. O Tizen nunca se tornou um terceiro ecossistema telefônico convencional, mas seu software móvel preserva evidências de outro futuro possível para o smartphone."
         },
         "ja": {
-          "headline": "ウェブの技術で遊ぶ携帯電話",
-          "article": "サムスンは2015年1月にインドでZ1を発表した。TizenのウィジェットにはゲームのHTMLや画像、音声をまとめ、最初に開くページを設定ファイルに記述する。ゲームはスワイプや端末の戻るキーにも反応できた。"
+          "headline": "Android と iOS の代替手段",
+          "article": "2010 年代半ばまでに、Android と iOS がスマートフォン市場を形成していましたが、Samsung は Tizen で別の方向を模索していました。手頃な価格の Z1 は 2015 年にインドで登場し、スマートフォンを初めて購入するユーザーが対象読者でした。 Web テクノロジーは、開発者がライバル プラットフォームの使い慣れたツールを採用せずにアプリケーションやゲームを作成できる 1 つのルートを提供しました。 Tizen は決して 3 番目の主流の電話エコシステムにはなりませんでしたが、そのモバイル ソフトウェアはスマートフォンの別の可能性のある未来の証拠を保存しています。"
         },
         "zh-CN": {
-          "headline": "手机里的网页游戏",
-          "article": "三星于2015年1月在印度推出Z1。开发者可以把游戏的网页、图片和声音打包成一个Tizen小部件，通过清单指定首页。玩家在2048里滑动手指便能移动方块，游戏也可以响应手机的返回键。"
+          "headline": "Android 和 iOS 之外的选择",
+          "article": "到了 2010 年代中期，Android 和 iOS 已主导智能手机市场，三星却仍在借 Tizen 探索另一条路。价格亲民的 Z1 于 2015 年在印度上市，面向的用户就包括第一次购买智能手机的人。借助网页技术，开发者无需沿用竞争平台的工具也能制作应用和游戏。Tizen 最终没有成为第三大手机生态，但留下的软件记录了智能手机曾经可能走向的另一种未来。"
         }
       }
     },
@@ -488,7 +490,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://info.archives.global.fujitsu/jp/news/2008/11/5-1.html",
-        "https://book.mynavi.jp/files/user/support/pc/star/"
+        "https://book.mynavi.jp/files/user/support/pc/star/",
+        "https://www.docomo.ne.jp/english/binary/pdf/corporate/technology/rd/technical_journal/bn/vol10_4/vol10_4_051en.pdf"
       ],
       "specs": {
         "software": "Star i-appli",
@@ -496,36 +499,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A treasure hunt on a flip phone",
-          "article": "When Fujitsu introduced the F-01A in Japan in 2008, its folding screen could turn outward for touch input. A game for this generation of i-mode phones could still make good use of the keypad. In Treasure Getter, a programming example published by Mynavi, the soft keys start or end a round. The little adventurer jumps between ledges while music plays. Its Star edition and DoJa edition look alike, but call different Java classes."
+          "headline": "The next generation of i-appli",
+          "article": "By the late 2000s, Japanese feature phones had become considerably more capable than their predecessors. In 2008, NTT DoCoMo introduced Star, a new generation of the i-appli Java platform that built upon DoJa. Handsets such as the Fujitsu F-01A combined familiar physical keys with newer forms of interaction. Developers gained room to explore more ambitious software, while players remained part of a remarkably rich i-mode culture. Japanese mobile Java was still evolving as modern smartphones arrived."
         },
         "ru": {
-          "headline": "За сокровищами с раскладушкой",
-          "article": "В 2008 году Fujitsu представила в Японии F-01A с поворотным сенсорным экраном. Для игр пригодились и обычные кнопки. В Treasure Getter от Mynavi софт-клавиши начинают и завершают раунд, а герой прыгает по уступам под музыку. У изданий Star и DoJa похожая картинка, но разные классы Java."
+          "headline": "Новое поколение i-appli",
+          "article": "К концу 2000-х японские кнопочные телефоны стали куда мощнее своих предшественников. В 2008 году NTT DoCoMo представила Star — новое поколение Java-платформы i-appli, развивавшее возможности DoJa. Такие аппараты, как Fujitsu F-01A, сочетали привычную клавиатуру с новыми способами взаимодействия. Для разработчиков это означало более широкие возможности, а для игроков — продолжение необычайно богатой культуры i-mode. Даже в эпоху первых современных смартфонов японская мобильная Java продолжала идти своим путём."
         },
         "es": {
-          "headline": "Un tesoro en un teléfono plegable",
-          "article": "Fujitsu presentó el F-01A en Japón en 2008 con una pantalla giratoria y táctil. En Treasure Getter, un ejemplo de Mynavi, las teclas de función inician o terminan la partida. El personaje salta entre plataformas al son de la música. Las ediciones Star y DoJa usan clases Java distintas."
+          "headline": "La próxima generación de i-appli",
+          "article": "A finales de la década de 2000, los teléfonos básicos japoneses se habían vuelto considerablemente más capaces que sus predecesores. En 2008, NTT DoCoMo presentó Star, una nueva generación de la plataforma Java i-appli basada en DoJa. Los teléfonos como el Fujitsu F-01A combinaban teclas físicas familiares con formas más nuevas de interacción. Los desarrolladores ganaron espacio para explorar software más ambicioso, mientras que los jugadores siguieron siendo parte de una cultura i-mode notablemente rica. El Java móvil japonés todavía estaba evolucionando a medida que llegaban los teléfonos inteligentes modernos."
         },
         "pt-BR": {
-          "headline": "Caça ao tesouro no celular",
-          "article": "A Fujitsu apresentou o F-01A no Japão em 2008 com tela giratória sensível ao toque. Em Treasure Getter, exemplo publicado pela Mynavi, as teclas de função iniciam ou encerram a partida. O personagem pula entre plataformas ao som da música. As edições Star e DoJa usam classes Java diferentes."
+          "headline": "A próxima geração de i-appli",
+          "article": "No final dos anos 2000, os feature phones japoneses tornaram-se consideravelmente mais capazes do que seus antecessores. Em 2008, a NTT DoCoMo lançou Star, uma nova geração da plataforma i-appli Java desenvolvida sobre DoJa. Aparelhos como o Fujitsu F-01A combinavam teclas físicas familiares com novas formas de interação. Os desenvolvedores ganharam espaço para explorar softwares mais ambiciosos, enquanto os jogadores permaneceram parte de uma cultura i-mode extraordinariamente rica. O Java móvel japonês ainda estava evoluindo com a chegada dos smartphones modernos."
         },
         "fr": {
-          "headline": "Chasse au trésor sur un téléphone à clapet",
-          "article": "Fujitsu a présenté le F-01A au Japon en 2008 avec un écran tactile pivotant. Dans Treasure Getter, un exemple publié par Mynavi, les touches de fonction lancent ou terminent la partie. Le personnage saute de plateforme en plateforme en musique. Les éditions Star et DoJa utilisent des classes Java différentes."
+          "headline": "La prochaine génération d'i-appli",
+          "article": "À la fin des années 2000, les téléphones multifonctions japonais étaient devenus considérablement plus performants que leurs prédécesseurs. En 2008, NTT DoCoMo a présenté Star, une nouvelle génération de la plate-forme Java i-appli basée sur DoJa. Les combinés tels que le Fujitsu F-01A combinaient des touches physiques familières avec de nouvelles formes d'interaction. Les développeurs ont gagné de la place pour explorer des logiciels plus ambitieux, tandis que les joueurs sont restés partie intégrante d'une culture i-mode remarquablement riche. Le Java mobile japonais évoluait encore avec l'arrivée des smartphones modernes."
         },
         "de": {
-          "headline": "Schatzsuche auf dem Klapphandy",
-          "article": "Fujitsu stellte das F-01A 2008 in Japan mit einem drehbaren Touchscreen vor. Im Programmierbeispiel Treasure Getter von Mynavi starten und beenden die Softkeys das Spiel. Die Figur springt zu Musik von einem Vorsprung zum nächsten. Die Ausgaben für Star und DoJa verwenden unterschiedliche Java-Klassen."
+          "headline": "Die nächste Generation von i-appli",
+          "article": "Ende der 2000er Jahre waren japanische Feature-Phones deutlich leistungsfähiger als ihre Vorgänger. Im Jahr 2008 stellte NTT DoCoMo Star vor, eine neue Generation der i-appli-Java-Plattform, die auf DoJa aufbaut. Mobiltelefone wie das Fujitsu F-01A kombinierten bekannte physische Tasten mit neueren Formen der Interaktion. Entwickler gewannen Raum, um anspruchsvollere Software zu erforschen, während Spieler Teil einer bemerkenswert reichhaltigen i-mode-Kultur blieben. Das japanische mobile Java entwickelte sich noch weiter, als moderne Smartphones auf den Markt kamen."
         },
         "ja": {
-          "headline": "折りたたみ携帯で宝探し",
-          "article": "富士通が2008年に日本で発表したF-01Aは、画面を回転させてタッチ操作できた。マイナビのサンプルゲーム「トレジャーゲッター」ではソフトキーでゲームを開始・終了し、音楽に合わせて足場を飛び移る。Star版とDoJa版は見た目が似ていても、呼び出すJavaクラスは異なる。"
+          "headline": "次世代iアプリ",
+          "article": "2000 年代後半までに、日本のフィーチャーフォンは以前のものよりもかなり高性能になりました。 2008 年、NTT ドコモは、DoJa を基盤とした新世代の i アプリ Java プラットフォームである Star を導入しました。富士通 F-01A などのハンドセットは、使い慣れた物理キーと新しい形式のインタラクションを組み合わせました。開発者はより野心的なソフトウェアを探索する余地を獲得しましたが、プレイヤーは依然として非常に豊かな i モード文化の一部でした。最新のスマートフォンが登場しても、日本のモバイル Java はまだ進化していました。"
         },
         "zh-CN": {
-          "headline": "翻盖手机上的寻宝游戏",
-          "article": "富士通于2008年在日本发布了配备旋转触摸屏的F-01A。在Mynavi出版的编程示例《Treasure Getter》中，玩家用软键开始或结束游戏，操纵角色伴着音乐在平台之间跳跃。Star版和DoJa版的外观相似，但调用的Java类不同。"
+          "headline": "新一代 i-appli",
+          "article": "到了 2000 年代末，日本功能手机的性能已远胜早期机型。2008 年，NTT DoCoMo 在 DoJa 基础上推出新一代 i-appli Java 平台 Star。富士通 F-01A 等手机既保留了熟悉的实体按键，也引入了新的交互方式。开发者得以尝试更复杂的作品，玩家则继续活跃在丰富的 i-mode 文化之中。现代智能手机登场之际，日本的手机 Java 仍在演进。"
         }
       }
     },
@@ -547,36 +550,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A game behind the number keys",
-          "article": "In 2001, KDDI introduced EZplus so people could download Java applications to their au phones. Casio’s A3012CA followed in 2002. Open the clamshell and the number keys doubled as a game controller. A download could arrive as a single KJX file containing both the program and its description. The games took very different forms on that little screen, from turning over discs in Reversi to dodging spikes in NS-SHAFT."
+          "headline": "Mobile gaming on the au network",
+          "article": "In 2001, Japanese operator KDDI introduced EZplus for its au handsets. It formed a separate branch of mobile Java alongside i-appli and J-SKY. Phones and games might look familiar at first glance, yet different software interfaces and application formats required developers to take each carrier's ecosystem into account. Japan was home to several parallel mobile gaming cultures rather than a single universal platform. EZplus represents one of those distinctive worlds, shaped by its own network and devices."
         },
         "ru": {
-          "headline": "Игры под цифровыми клавишами",
-          "article": "В 2001 году KDDI запустила EZplus для загрузки Java-приложений на телефоны au. Год спустя появилась раскладушка Casio A3012CA. Цифровые клавиши служили и для звонков, и для игр. Файл KJX вмещал программу с её описанием. На одном маленьком экране можно было переворачивать фишки в Reversi и уворачиваться от шипов в NS-SHAFT."
+          "headline": "Мобильные игры в сети au",
+          "article": "В 2001 году японский оператор KDDI запустил EZplus для телефонов au. Это была собственная ветвь мобильной Java, существовавшая рядом с i-appli и J-SKY. На первый взгляд аппараты и игры могли казаться похожими, но различия в программных интерфейсах и форматах распространяемых приложений заставляли разработчиков учитывать особенности каждой сети. Япония оказалась целой страной параллельных игровых платформ, и EZplus занимала в этом необычном мире своё место."
         },
         "es": {
-          "headline": "Jugar con las teclas de marcar",
-          "article": "En 2001 KDDI presentó EZplus para descargar aplicaciones Java en los teléfonos au. En 2002 llegó el Casio A3012CA. Sus teclas numéricas servían para llamar y jugar. Un archivo KJX reunía el programa y su descripción. En la misma pantalla cabían el tablero de Reversi y los pinchos de NS-SHAFT."
+          "headline": "Juegos móviles en la red au",
+          "article": "En 2001, el operador japonés KDDI introdujo EZplus para sus teléfonos móviles. Formó una rama separada de Java móvil junto con i-appli y J-SKY. Los teléfonos y los juegos pueden parecer familiares a primera vista, pero las diferentes interfaces de software y formatos de aplicaciones requirieron que los desarrolladores tuvieran en cuenta el ecosistema de cada operador. Japón era el hogar de varias culturas paralelas de juegos móviles en lugar de una única plataforma universal. EZplus representa uno de esos mundos distintivos, moldeado por su propia red y dispositivos."
         },
         "pt-BR": {
-          "headline": "Jogos nas teclas de discagem",
-          "article": "Em 2001 a KDDI apresentou o EZplus para baixar aplicativos Java nos celulares au. O Casio A3012CA chegou em 2002. As teclas numéricas também serviam de controle. Um arquivo KJX reunia o programa e sua descrição. A mesma tela mostrava as peças de Reversi e os espinhos de NS-SHAFT."
+          "headline": "Jogos móveis na rede au",
+          "article": "Em 2001, a operadora japonesa KDDI lançou o EZplus para seus aparelhos au. Ele formou um ramo separado do Java móvel ao lado do i-appli e do J-SKY. Telefones e jogos podem parecer familiares à primeira vista, mas diferentes interfaces de software e formatos de aplicativos exigem que os desenvolvedores levem em consideração o ecossistema de cada operadora. O Japão foi o lar de várias culturas paralelas de jogos móveis, em vez de uma única plataforma universal. EZplus representa um desses mundos distintos, moldado pela sua própria rede e dispositivos."
         },
         "fr": {
-          "headline": "Jouer sur le clavier du téléphone",
-          "article": "En 2001, KDDI présente EZplus pour télécharger des applications Java sur ses téléphones au. Le Casio A3012CA arrive en 2002. Son pavé numérique sert aussi à jouer. Un fichier KJX réunit le programme et sa description. On retourne les pions de Reversi et on évite les pointes de NS-SHAFT sur le même petit écran."
+          "headline": "Jeux mobiles sur le réseau au",
+          "article": "En 2001, l'opérateur japonais KDDI a introduit EZplus pour ses combinés au. Il formait une branche distincte de Java mobile aux côtés d'i-appli et de J-SKY. Les téléphones et les jeux peuvent sembler familiers à première vue, mais les différentes interfaces logicielles et formats d'application obligent les développeurs à prendre en compte l'écosystème de chaque opérateur. Le Japon abritait plusieurs cultures parallèles de jeux mobiles plutôt qu’une seule plateforme universelle. EZplus représente l'un de ces mondes distinctifs, façonné par son propre réseau et ses propres appareils."
         },
         "de": {
-          "headline": "Spielen auf dem Ziffernblock",
-          "article": "2001 führte KDDI EZplus ein. Damit ließen sich Java-Anwendungen auf au-Handys laden. 2002 folgte das Casio A3012CA. Seine Zifferntasten dienten beim Spielen als Steuerung. Eine KJX-Datei enthielt Programm und Beschreibung. Auf demselben kleinen Bildschirm konnte man in Reversi Steine wenden oder in NS-SHAFT Stacheln ausweichen."
+          "headline": "Mobiles Gaming im au-Netz",
+          "article": "Im Jahr 2001 führte der japanische Betreiber KDDI EZplus für seine Au-Handys ein. Es bildete neben i-appli und J-SKY einen separaten Zweig von Mobile Java. Telefone und Spiele mögen auf den ersten Blick bekannt vorkommen, doch unterschiedliche Softwareschnittstellen und Anwendungsformate erforderten von den Entwicklern, das Ökosystem jedes Anbieters zu berücksichtigen. Japan war die Heimat mehrerer paralleler mobiler Gaming-Kulturen und nicht einer einzigen universellen Plattform. EZplus repräsentiert eine dieser unverwechselbaren Welten, geprägt von einem eigenen Netzwerk und eigenen Geräten."
         },
         "ja": {
-          "headline": "テンキーで遊ぶ",
-          "article": "KDDIは2001年にau端末向けにJavaアプリをダウンロードできるEZplusを発表した。翌年にはカシオのA3012CAが登場。電話をかけるテンキーがゲームの操作にも使えた。KJXファイルにはプログラムとその説明が収まり、小さな画面でリバーシの石を返したり、NS-SHAFTで針をかわしたりできた。"
+          "headline": "auネットワーク上のモバイルゲーム",
+          "article": "2001 年、日本の通信事業者 KDDI は、au 携帯電話機に EZplus を導入しました。 iアプリやJ-SKYと並んで、モバイルJavaの別の部門を形成しました。電話とゲームは一見見慣れたものに見えますが、ソフトウェア インターフェイスとアプリケーション形式が異なるため、開発者は各通信事業者のエコシステムを考慮する必要がありました。日本には、単一のユニバーサル プラットフォームではなく、複数のモバイル ゲーム文化が並行して存在していました。 EZplus は、独自のネットワークとデバイスによって形成される、独特の世界の 1 つを表します。"
         },
         "zh-CN": {
-          "headline": "拨号键也是游戏按键",
-          "article": "2001年，KDDI推出EZplus，让用户能在au手机上下载Java应用。卡西欧A3012CA于次年问世。翻开手机，拨号用的数字键也能操控游戏。一个KJX文件就装下了程序和说明。在同一块小屏幕上，玩家可以在黑白棋中翻子，也可以在NS-SHAFT里躲避尖刺。"
+          "headline": "au 网络上的手机游戏",
+          "article": "2001 年，日本运营商 KDDI 为旗下 au 手机推出 EZplus，与 i-appli 和 J-SKY 并列，形成手机 Java 的另一条分支。手机和游戏乍看相似，软件接口和应用格式却各有不同，开发者必须分别适配各家运营商。在日本，同时并存着几种手机游戏文化。EZplus 就是其中之一，它的面貌由自己的网络和机型共同塑造。"
         }
       }
     },
@@ -598,36 +601,36 @@
       },
       "copy": {
         "en": {
-          "headline": "From the keypad to the touchscreen",
-          "article": "Before touchscreens became common, BREW let handset makers offer downloadable native games. Players steered with the directional pad, dialled digits to perform actions and watched the labels above the two soft keys change from screen to screen. The HTC Smart represents a later chapter. Released in 2010, it used Qualcomm’s Brew Mobile Platform on a touchscreen phone. Earlier titles in the same family often still play best with a keypad."
+          "headline": "Beyond mobile Java",
+          "article": "In the early 2000s, Qualcomm offered handset makers and mobile operators an alternative to Java through BREW, an environment for delivering applications containing native code to compatible phones. Games could draw on device capabilities within a separate system of software distribution. The platform later evolved towards touch-oriented products, including the HTC Smart. BREW belongs to an era when two outwardly similar telephones could contain very different software worlds, with their own games, editions and communities of players."
         },
         "ru": {
-          "headline": "От клавиатуры к сенсорному экрану",
-          "article": "На кнопочных телефонах BREW позволяла загружать игры с нативным кодом. Направление задавали крестовиной, для действий нажимали цифры, а назначение двух клавиш под экраном менялось вместе с меню. HTC Smart вышел в 2010 году и показал другой этап развития платформы. Он использовал Brew Mobile Platform на сенсорном телефоне. Для многих более ранних игр цифровая клавиатура по-прежнему удобнее."
+          "headline": "Игры за пределами Java",
+          "article": "В начале 2000-х Qualcomm предложила производителям и операторам альтернативу мобильной Java: среду BREW, позволявшую распространять приложения с нативным кодом на совместимых телефонах. Игры могли использовать возможности конкретного железа и существовали в отдельной системе доставки контента. С развитием платформы появились и сенсорные аппараты, такие как HTC Smart. Сегодня BREW напоминает о времени, когда одинаковые с виду телефоны могли скрывать совершенно разные игровые миры."
         },
         "es": {
-          "headline": "Del teclado a la pantalla táctil",
-          "article": "En los primeros teléfonos BREW, las flechas servían para moverse, las teclas numéricas para actuar y dos teclas cambiaban de función según el menú. En 2010 el HTC Smart llevó Brew Mobile Platform a un teléfono táctil. Muchos juegos anteriores conservan el manejo con teclado para el que fueron diseñados."
+          "headline": "Más allá de Java móvil",
+          "article": "A principios de la década de 2000, Qualcomm ofreció a los fabricantes de teléfonos y operadores móviles una alternativa a Java a través de BREW, un entorno para entregar aplicaciones que contienen código nativo a teléfonos compatibles. Los juegos podrían aprovechar las capacidades de los dispositivos dentro de un sistema separado de distribución de software. Posteriormente, la plataforma evolucionó hacia productos táctiles, incluido el HTC Smart. BREW pertenece a una era en la que dos teléfonos aparentemente similares podían contener mundos de software muy diferentes, con sus propios juegos, ediciones y comunidades de jugadores."
         },
         "pt-BR": {
-          "headline": "Do teclado à tela sensível ao toque",
-          "article": "Nos primeiros celulares BREW, os jogadores usavam o direcional e as teclas numéricas. Duas teclas logo abaixo da tela mudavam de função a cada menu. Em 2010, o HTC Smart levou a Brew Mobile Platform a um aparelho com tela sensível ao toque. Muitos jogos anteriores ainda funcionam melhor com teclado."
+          "headline": "Além do Java móvel",
+          "article": "No início dos anos 2000, a Qualcomm ofereceu aos fabricantes de celulares e às operadoras móveis uma alternativa ao Java por meio do BREW, um ambiente para entrega de aplicativos contendo código nativo para telefones compatíveis. Os jogos poderiam aproveitar as capacidades dos dispositivos dentro de um sistema separado de distribuição de software. A plataforma evoluiu posteriormente para produtos orientados ao toque, incluindo o HTC Smart. O BREW pertence a uma época em que dois telefones aparentemente semelhantes podiam conter mundos de software muito diferentes, com seus próprios jogos, edições e comunidades de jogadores."
         },
         "fr": {
-          "headline": "Du clavier à l’écran tactile",
-          "article": "Les premiers téléphones BREW permettaient de télécharger des jeux natifs. La croix et les touches numériques commandaient les actions, tandis que deux touches changeaient de rôle selon le menu. En 2010, le HTC Smart a proposé Brew Mobile Platform sur un téléphone tactile. Beaucoup de jeux plus anciens restent plus maniables au clavier."
+          "headline": "Au-delà du Java mobile",
+          "article": "Au début des années 2000, Qualcomm a proposé aux fabricants de téléphones et aux opérateurs mobiles une alternative à Java via BREW, un environnement permettant de fournir des applications contenant du code natif aux téléphones compatibles. Les jeux pourraient s’appuyer sur les capacités des appareils au sein d’un système distinct de distribution de logiciels. La plateforme a ensuite évolué vers des produits tactiles, dont le HTC Smart. BREW appartient à une époque où deux téléphones apparemment similaires pouvaient contenir des mondes logiciels très différents, avec leurs propres jeux, éditions et communautés de joueurs."
         },
         "de": {
-          "headline": "Von den Tasten zum Touchscreen",
-          "article": "Auf frühen BREW-Handys steuerten Spieler mit dem Richtungskreuz und lösten Aktionen über Zifferntasten aus. Zwei Funktionstasten wechselten je nach Menü ihre Aufgabe. Das HTC Smart brachte Brew Mobile Platform 2010 auf ein Touchscreen-Handy. Viele frühere Spiele lassen sich weiterhin am besten mit der gewohnten Tastatur bedienen."
+          "headline": "Jenseits von mobilem Java",
+          "article": "In den frühen 2000er Jahren bot Qualcomm Mobiltelefonherstellern und Mobilfunkbetreibern mit BREW eine Alternative zu Java an, einer Umgebung zur Bereitstellung von Anwendungen mit nativem Code für kompatible Telefone. Spiele könnten auf Gerätefunktionen innerhalb eines separaten Softwareverteilungssystems zurückgreifen. Später entwickelte sich die Plattform hin zu berührungsorientierten Produkten, darunter dem HTC Smart. BREW gehört zu einer Zeit, in der zwei äußerlich ähnliche Telefone sehr unterschiedliche Softwarewelten mit eigenen Spielen, Editionen und Spielergemeinschaften enthalten konnten."
         },
         "ja": {
-          "headline": "数字キーからタッチスクリーンへ",
-          "article": "初期のBREW携帯電話では、ネイティブゲームをダウンロードできた。方向キーで移動し、数字キーでアクションを選ぶ。画面下の二つのソフトキーはメニューによって役割が変わった。2010年のHTC Smartはタッチスクリーン端末にBrew Mobile Platformを採用したが、初期のゲームの多くは今でも数字キーで遊びやすい。"
+          "headline": "モバイル Java を超えて",
+          "article": "2000 年代初頭、クアルコムは、ネイティブ コードを含むアプリケーションを互換性のある携帯電話に配信するための環境である BREW を通じて、Java の代替手段を携帯電話メーカーと携帯電話事業者に提供しました。ゲームは、ソフトウェア配布の別のシステム内のデバイスの機能を利用することができます。このプラットフォームは後に、HTC Smart などのタッチ指向の製品に向けて進化しました。 BREW は、外見的には似ている 2 台の電話機に、独自のゲーム、エディション、プレイヤーのコミュニティを持つ、まったく異なるソフトウェアの世界を含めることができた時代に属しています。"
         },
         "zh-CN": {
-          "headline": "从数字键盘到触摸屏",
-          "article": "早期的 BREW 手机可以下载原生游戏。玩家用方向键移动，用数字键执行动作，屏幕下方的两个软键则会随菜单改变功能。2010 年推出的 HTC Smart 在触屏手机上使用了 Brew Mobile Platform。许多更早的作品仍然更适合用数字键盘操作。"
+          "headline": "手机 Java 之外",
+          "article": "21 世纪初，高通向手机厂商和运营商推出 BREW，为 Java 之外提供了另一种选择。通过这套体系，含有原生代码的应用可以分发到兼容手机上，游戏也能利用设备自身的性能。平台后来扩展到 HTC Smart 等面向触控的产品。当时，两部外观相似的手机可能拥有截然不同的软件世界，各有各的游戏、版本和玩家社群，BREW 便是这样一个世界。"
         }
       }
     },
@@ -640,7 +643,8 @@
       "image": "design-concepts/platform-stickers/blackberry.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000062/pr102109.htm"
+        "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000062/pr102109.htm",
+        "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000021/pr040109.htm"
       ],
       "specs": {
         "display": "480 × 360",
@@ -648,36 +652,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A trackpad above the keyboard",
-          "article": "On the Bold 9700, your thumb could slide across a small optical trackpad and press it to select an item. A row of call and menu keys flanked the pad, with a full keyboard just below. The wide display sat above both. A game written for the BlackBerry Java platform could assign letters to actions, or use the trackpad for navigation. This arrangement gave a pocket-sized phone a surprisingly varied set of game controls."
+          "headline": "The gaming side of BlackBerry",
+          "article": "Research In Motion's BlackBerry became a symbol of mobile email and business communication. Behind that sober exterior, however, lay a distinct world of entertainment. RIM's Java platform and COD format gave developers a way to create games for the characteristic keyboards and navigation controls of BlackBerry handsets. BlackBerry App World arrived in 2009, bringing software discovery onto the device. As the classic operating system receded, this unusual chapter of mobile gaming was overshadowed by better-known platforms."
         },
         "ru": {
-          "headline": "Трекпад над клавиатурой",
-          "article": "У Bold 9700 под широким экраном стоял маленький оптический трекпад. По нему водили большим пальцем, а нажатием выбирали пункт меню. Рядом располагались клавиши вызова и меню, ниже — полная клавиатура. Игры для BlackBerry Java могли использовать и буквы, и направления."
+          "headline": "Игровая сторона BlackBerry",
+          "article": "BlackBerry канадской компании Research In Motion стала символом мобильной почты и делового общения. Однако за строгим обликом этих аппаратов скрывался и самостоятельный мир развлечений. Собственная Java-платформа RIM и формат COD позволяли создавать игры, рассчитанные на характерные клавиатуры и средства навигации BlackBerry. В 2009 году появился магазин BlackBerry App World. С уходом классической системы этот необычный пласт мобильного гейминга остался в тени гораздо более известных платформ."
         },
         "es": {
-          "headline": "Un panel óptico sobre el teclado",
-          "article": "En el Bold 9700 se deslizaba el pulgar sobre un pequeño panel óptico y se pulsaba para elegir una opción. A sus lados estaban las teclas de llamada y menú. Debajo, el teclado completo ofrecía a los juegos más botones que los de un teléfono numérico."
+          "headline": "Los juegos de BlackBerry",
+          "article": "El BlackBerry de Research In Motion se convirtió en un símbolo del correo electrónico móvil y la comunicación empresarial. Sin embargo, detrás de ese exterior sobrio se esconde un mundo distinto de entretenimiento. La plataforma Java de RIM y el formato COD brindaron a los desarrolladores una forma de crear juegos para los teclados y controles de navegación característicos de los teléfonos BlackBerry. BlackBerry App World llegó en 2009, incorporando el descubrimiento de software al dispositivo. A medida que el sistema operativo clásico retrocedió, este capítulo inusual de los juegos móviles fue eclipsado por plataformas más conocidas."
         },
         "pt-BR": {
-          "headline": "Um trackpad acima do teclado",
-          "article": "No Bold 9700, bastava deslizar o polegar sobre o pequeno trackpad óptico e pressioná-lo para escolher uma opção. As teclas de chamada e menu ficavam ao lado. Logo abaixo, o teclado completo dava aos jogos acesso às letras além dos comandos de direção."
+          "headline": "O lado dos jogos do BlackBerry",
+          "article": "O BlackBerry da Research In Motion tornou-se um símbolo do e-mail móvel e da comunicação empresarial. Por trás desse exterior sóbrio, porém, havia um mundo distinto de entretenimento. A plataforma Java e o formato COD da RIM deram aos desenvolvedores uma maneira de criar jogos para os teclados e controles de navegação característicos dos aparelhos BlackBerry. O BlackBerry App World chegou em 2009, trazendo a descoberta de software para o dispositivo. À medida que o sistema operacional clássico retrocedia, este capítulo incomum dos jogos móveis foi ofuscado por plataformas mais conhecidas."
         },
         "de": {
-          "headline": "Ein Trackpad über der Tastatur",
-          "article": "Beim Bold 9700 bewegte man den Daumen über ein kleines optisches Trackpad. Ein Druck bestätigte die Auswahl. Daneben lagen Anruf- und Menütasten, darunter die vollständige Tastatur. Spiele konnten so außer den Richtungen auch Buchstaben für Aktionen nutzen."
+          "headline": "Die Spielewelt des BlackBerry",
+          "article": "Der BlackBerry von Research In Motion wurde zum Symbol für mobile E-Mail und Geschäftskommunikation. Hinter diesem nüchternen Äußeren verbirgt sich jedoch eine eigene Welt der Unterhaltung. Die Java-Plattform und das COD-Format von RIM gaben Entwicklern die Möglichkeit, Spiele für die charakteristischen Tastaturen und Navigationssteuerungen von BlackBerry-Handys zu erstellen. BlackBerry App World kam 2009 auf den Markt und brachte die Softwareerkennung auf das Gerät. Mit dem Verschwinden des klassischen Betriebssystems wurde dieses ungewöhnliche Kapitel des mobilen Gamings von bekannteren Plattformen überschattet."
         },
         "fr": {
-          "headline": "Un pavé optique au-dessus du clavier",
-          "article": "Sur le Bold 9700, on glissait le pouce sur un petit pavé optique, puis on appuyait pour valider. Les touches d’appel et de menu l’entouraient. Juste en dessous, le clavier complet permettait aux jeux d’associer des actions aux lettres en plus des directions."
+          "headline": "BlackBerry côté jeux",
+          "article": "Le BlackBerry de Research In Motion est devenu un symbole du courrier électronique mobile et de la communication professionnelle. Mais derrière cet extérieur sobre se cache un monde de divertissement distinct. La plate-forme Java et le format COD de RIM ont permis aux développeurs de créer des jeux pour les claviers et les commandes de navigation caractéristiques des combinés BlackBerry. BlackBerry App World est arrivé en 2009, apportant la découverte de logiciels sur l'appareil. À mesure que le système d’exploitation classique reculait, ce chapitre inhabituel du jeu mobile a été éclipsé par des plateformes plus connues."
         },
         "ja": {
-          "headline": "キーボードの上のトラックパッド",
-          "article": "Bold 9700では、親指で小さな光学式トラックパッドをなぞり、押し込んで項目を選んだ。左右には通話とメニューのキーがあり、その下にはフルキーボードが並んだ。ゲームでは方向操作に加えて文字キーにも操作を割り当てられた。"
+          "headline": "ゲーム機としてのBlackBerry",
+          "article": "Research In Motion の BlackBerry は、モバイル電子メールとビジネス コミュニケーションの象徴となりました。しかし、その地味な外観の裏側には、独特のエンターテイメントの世界が隠されていました。 RIM の Java プラットフォームと COD 形式により、開発者は BlackBerry ハンドセットの特徴的なキーボードとナビゲーション コントロール用のゲームを作成する方法が得られました。 BlackBerry App World は 2009 年に登場し、デバイスにソフトウェアの検出をもたらしました。古典的なオペレーティング システムが後退するにつれて、モバイル ゲームのこの異例の章は、よく知られたプラットフォームの影に隠れてしまいました。"
         },
         "zh-CN": {
-          "headline": "键盘上方的光学触控板",
-          "article": "在 Bold 9700 上，拇指可以在小巧的光学触控板上滑动，按下即可选择项目。通话键和菜单键分列两侧，下面则是完整的字母键盘。为 BlackBerry Java 平台编写的游戏既能用方向键导航，也能给字母键分配动作。"
+          "headline": "黑莓也能玩游戏",
+          "article": "Research In Motion 的黑莓手机曾是移动邮件和商务通信的象征。严肃的外表下，其实也藏着独特的娱乐天地。开发者借助 RIM 的 Java 平台和 COD 格式，为黑莓特有的键盘和导航装置设计游戏。2009 年问世的 BlackBerry App World 让用户可以直接在手机上发现软件。随着经典黑莓系统淡出，这段游戏史也逐渐被更知名的平台盖过。"
         }
       }
     },
@@ -690,7 +694,8 @@
       "image": "design-concepts/platform-stickers/pmb.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://github.com/siemens-mobile-hacks/pmb887x-emu"
+        "https://github.com/siemens-mobile-hacks/pmb887x-emu",
+        "https://mobile.softpedia.com/phones/Siemens/Siemens-CX70.shtml"
       ],
       "specs": {
         "input": "Joystick and phone keypad",
@@ -698,36 +703,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Games inside the phone",
-          "article": "On the Siemens S65, the joystick and the two soft keys served both the phone menus and its games. The labels at the bottom of the screen changed as you moved from one menu to another. On the related CX70, opening Surf & fun and then Games brought up a list that could include Siemens 3D Rally. Starting the race meant choosing a car and a course with the same keypad you used to make a call."
+          "headline": "Games inside Siemens firmware",
+          "article": "In the early 2000s, Siemens sought to make the ordinary mobile phone a small multimedia device. Colour displays, polyphonic sound and emerging three-dimensional graphics were changing expectations of what could be played on a handset with physical keys. Alongside downloadable Java games, some models offered entertainment embedded in the phone's own software. The history of Siemens and related hardware platforms therefore survives not only in game archives, but also in the original handset firmware."
         },
         "ru": {
-          "headline": "Игры внутри телефона",
-          "article": "У Siemens S65 джойстик и две софт-клавиши служили и для меню телефона, и для игр. Надписи внизу экрана менялись при переходе между меню. У родственного CX70 в разделе Surf & fun была папка Games, где встречалась Siemens 3D Rally. Машину и трассу выбирали теми же клавишами, которыми набирали номер."
+          "headline": "Игры в прошивках Siemens",
+          "article": "В начале 2000-х Siemens стремилась сделать обычный мобильный телефон небольшим мультимедийным устройством. Цветные экраны, полифония и появление трёхмерной графики постепенно меняли представление о том, во что можно играть на кнопочном аппарате. Помимо загружаемых Java-игр, отдельные модели имели развлечения, встроенные в собственное программное обеспечение телефона. Поэтому история Siemens и родственных аппаратных платформ сохранилась не только в архивах игр, но и в самих прошивках."
         },
         "es": {
-          "headline": "Juegos dentro del teléfono",
-          "article": "En el Siemens S65, el joystick y las dos teclas de función servían tanto para los menús como para los juegos. Las etiquetas cambiaban al pasar de un menú a otro. En el CX70, de la misma familia, la carpeta Games de Surf & fun podía incluir Siemens 3D Rally. El coche y el circuito se elegían con el mismo teclado que se usaba para llamar."
+          "headline": "Juegos dentro del firmware de Siemens",
+          "article": "A principios de la década de 2000, Siemens intentó convertir el teléfono móvil corriente en un pequeño dispositivo multimedia. Las pantallas en color, el sonido polifónico y los gráficos tridimensionales emergentes estaban cambiando las expectativas sobre lo que se podía reproducir en un teléfono con teclas físicas. Además de los juegos Java descargables, algunos modelos ofrecían entretenimiento integrado en el propio software del teléfono. Por lo tanto, la historia de Siemens y las plataformas de hardware relacionadas sobrevive no sólo en los archivos de juegos, sino también en el firmware original del teléfono."
         },
         "pt-BR": {
-          "headline": "Jogos dentro do telefone",
-          "article": "No Siemens S65, o joystick e as duas teclas de função serviam para navegar nos menus e jogar. As legendas na parte inferior da tela mudavam a cada menu. No modelo CX70, a pasta Games em Surf & fun podia trazer Siemens 3D Rally. O jogador escolhia o carro e a pista no mesmo teclado que usava para fazer uma ligação."
+          "headline": "Jogos dentro do firmware Siemens",
+          "article": "No início dos anos 2000, a Siemens procurou transformar o telemóvel comum num pequeno dispositivo multimédia. Telas coloridas, som polifônico e gráficos tridimensionais emergentes estavam mudando as expectativas sobre o que poderia ser reproduzido em um aparelho com teclas físicas. Juntamente com os jogos Java para download, alguns modelos ofereciam entretenimento incorporado no software do próprio telefone. A história da Siemens e das plataformas de hardware relacionadas sobrevive, portanto, não apenas nos arquivos dos jogos, mas também no firmware original do aparelho."
         },
         "de": {
-          "headline": "Spiele im Handy",
-          "article": "Beim Siemens S65 bedienten der Joystick und die beiden Softkeys die Telefonmenüs und die Spiele. Ihre Beschriftung am unteren Bildschirmrand wechselte mit dem Menü. Beim verwandten CX70 führte Surf & fun zum Ordner Games, in dem Siemens 3D Rally liegen konnte. Auto und Strecke wählte man mit denselben Tasten, mit denen man eine Telefonnummer eingab."
+          "headline": "Spiele in der Siemens-Firmware",
+          "article": "Anfang der 2000er Jahre wollte Siemens das gewöhnliche Mobiltelefon zu einem kleinen Multimedia-Gerät machen. Farbdisplays, polyphoner Klang und aufkommende dreidimensionale Grafiken veränderten die Erwartungen an das, was auf einem Mobiltelefon mit physischen Tasten abgespielt werden konnte. Neben herunterladbaren Java-Spielen boten einige Modelle Unterhaltung, die in die eigene Software des Telefons integriert war. Die Geschichte von Siemens und verwandten Hardwareplattformen ist daher nicht nur in Spielearchiven, sondern auch in der Original-Firmware des Mobiltelefons erhalten."
         },
         "fr": {
-          "headline": "Des jeux dans le téléphone",
-          "article": "Sur le Siemens S65, le joystick et les deux touches de fonction servaient autant à parcourir les menus qu’à jouer. Leurs libellés changeaient au bas de l’écran selon le menu. Sur le CX70 de la même famille, le dossier Games de Surf & fun pouvait contenir Siemens 3D Rally. On choisissait voiture et circuit avec le clavier qui servait à téléphoner."
+          "headline": "Jeux dans le firmware Siemens",
+          "article": "Au début des années 2000, Siemens a cherché à faire du téléphone mobile ordinaire un petit appareil multimédia. Les écrans couleur, le son polyphonique et les graphiques tridimensionnels émergents modifiaient les attentes quant à ce qui pouvait être joué sur un combiné doté de touches physiques. Outre les jeux Java téléchargeables, certains modèles proposaient des divertissements intégrés au logiciel du téléphone. L'histoire de Siemens et des plates-formes matérielles associées survit donc non seulement dans les archives des jeux, mais également dans le firmware original du combiné."
         },
         "ja": {
-          "headline": "携帯電話の中のゲーム",
-          "article": "Siemens S65 では、ジョイスティックと左右のソフトキーで電話のメニューもゲームも操作した。画面下のキー表示はメニューに応じて変わった。同系統の CX70 では、Surf & fun の Games フォルダーに Siemens 3D Rally が入っている機種もあった。車やコースを選ぶのは、電話をかけるときと同じキーだった。"
+          "headline": "Siemens ファームウェア内のゲーム",
+          "article": "2000 年代初頭、シーメンスは通常の携帯電話を小型のマルチメディア デバイスにしようとしました。カラー ディスプレイ、ポリフォニック サウンド、新たな 3 次元グラフィックスにより、物理キーを備えたハンドセットで何が再生できるかという期待が変わりました。ダウンロード可能な Java ゲームに加えて、一部のモデルでは、携帯電話自体のソフトウェアに埋め込まれたエンターテイメントが提供されていました。したがって、シーメンスと関連ハードウェア プラットフォームの歴史は、ゲーム アーカイブだけでなく、オリジナルの携帯電話のファームウェアにも残っています。"
         },
         "zh-CN": {
-          "headline": "手机里的游戏",
-          "article": "在西门子 S65 上，摇杆和两个软键既用于浏览手机菜单，也用于玩游戏。屏幕底部的按键文字会随菜单变化。在同系列的 CX70 上，从 Surf & fun 打开 Games 文件夹，有时可以看到 Siemens 3D Rally。选择赛车和赛道，用的就是平时拨号的那套按键。"
+          "headline": "藏在西门子固件里的游戏",
+          "article": "21 世纪初，西门子试图把普通手机变成小型多媒体设备。彩屏、和弦铃声和初露头角的三维图形，改变了人们对按键手机游戏的想象。除了可以下载的 Java 游戏，一些机型还把娱乐软件直接做进了系统。正因如此，西门子及其相关硬件平台的游戏历史，既保存在游戏档案里，也留在手机原本的固件中。"
         }
       }
     },

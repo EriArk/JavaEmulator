@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-11-30**. This is not a claim that all
+local/private build records through **2026-12-01**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -9,6 +9,10 @@ Labels: **Public source** means implemented on `main` but unreleased unless
 stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
+
+## 2026-12-01 - Platform history cards
+
+Replaced 29 gallery articles with the owner's approved historical texts and added Letcool N350JP. The gallery now contains 74 exhibits in eight languages. [Editorial and gallery checks](docs/checks/2026-12-01-platform-history.md)
 
 ## 2026-11-30 - LavaX games on Wenquxing handhelds
 

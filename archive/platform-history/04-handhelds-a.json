@@ -345,36 +345,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A Linux handheld with room for homemade games",
-          "article": "An SD card was the link between the GP2X and a home computer. Players could copy over a folder, put the card back in the handheld and launch the program. The F100 paired an eight-way stick with four face buttons around a 320 × 240 colour screen. Its Linux system also attracted programmers with projects beyond games. Martin Richards used his handheld to run a terminal emulator, while Retroguru later brought its puzzle game Xump to the same hardware."
+          "headline": "Linux for handheld gaming",
+          "article": "In 2005, South Korea's GamePark Holdings released the GP2X, a Linux handheld that gave independent developers considerable room to experiment. Games, emulators, utilities and unusual programs circulated among enthusiasts, with an ordinary SD card serving as a convenient bridge between computer and console. Its attraction was not limited to a finished catalogue: owners could help determine what their machine would become. Devices like the GP2X helped establish the culture of open gaming handhelds."
         },
         "es": {
-          "headline": "Linux en una consola de bolsillo",
-          "article": "La tarjeta SD permitía copiar una carpeta desde el ordenador y abrir el programa en la consola. La F100 combinaba una palanca de ocho direcciones con cuatro botones y una pantalla en color de 320 × 240. Martin Richards llevó un emulador de terminal a la máquina. Retroguru publicó para ella su juego de puzles Xump."
+          "headline": "Linux para juegos portátiles",
+          "article": "En 2005, GamePark Holdings de Corea del Sur lanzó GP2X, una computadora de mano Linux que dio a los desarrolladores independientes un espacio considerable para experimentar. Entre los entusiastas circularon juegos, emuladores, utilidades y programas inusuales, y una tarjeta SD común y corriente servía como un cómodo puente entre la computadora y la consola. Su atractivo no se limitaba a un catálogo terminado: los propietarios podían ayudar a determinar en qué se convertiría su máquina. Dispositivos como el GP2X ayudaron a establecer la cultura de las computadoras portátiles de juegos abiertas."
         },
         "pt-BR": {
-          "headline": "Uma portátil Linux para jogos caseiros",
-          "article": "Era possível copiar uma pasta do computador para o cartão SD e abrir o programa no GP2X. O F100 tinha uma alavanca de oito direções, quatro botões frontais e uma tela colorida de 320 × 240. Martin Richards adaptou um emulador de terminal para ele. A Retroguru também lançou o quebra-cabeça Xump para o aparelho."
+          "headline": "Linux para jogos portáteis",
+          "article": "Em 2005, a GamePark Holdings da Coreia do Sul lançou o GP2X, um portátil Linux que deu aos desenvolvedores independentes um espaço considerável para experimentar. Jogos, emuladores, utilitários e programas inusitados circularam entre os entusiastas, com um cartão SD comum servindo como uma ponte conveniente entre o computador e o console. A sua atracção não se limitava a um catálogo acabado: os proprietários podiam ajudar a determinar o que a sua máquina se tornaria. Dispositivos como o GP2X ajudaram a estabelecer a cultura de dispositivos portáteis para jogos abertos."
         },
         "ru": {
-          "headline": "Карманный Linux для домашних игр",
-          "article": "Чтобы запустить игру на GP2X, можно было скопировать её папку с компьютера на карту SD и вернуть карту в консоль. У F100 были восьмипозиционный джойстик, четыре лицевые кнопки и цветной экран 320 × 240. Мартин Ричардс перенёс на портативку эмулятор терминала, а Retroguru выпустила для неё головоломку Xump."
+          "headline": "Linux для карманных игр",
+          "article": "В 2005 году южнокорейская GamePark Holdings выпустила GP2X — портативную систему на Linux, открывшую широкие возможности для независимых разработчиков. Игры, эмуляторы, утилиты и экспериментальные программы распространялись среди энтузиастов, а обычная SD-карта служила удобным мостом между компьютером и приставкой. GP2X привлекала не только готовым каталогом, но и возможностью самостоятельно определять, чем станет устройство. Именно такие проекты заложили культурную основу открытых игровых портативок."
         },
         "fr": {
-          "headline": "Linux et les jeux maison en poche",
-          "article": "Une carte SD reliait le GP2X à l’ordinateur. Il suffisait d’y copier un dossier pour emporter son programme. Le F100 associait un manche à huit directions, quatre boutons de façade et un écran couleur de 320 × 240. Martin Richards y a porté un émulateur de terminal et Retroguru y a publié son jeu de réflexion Xump."
+          "headline": "Linux pour les jeux portables",
+          "article": "En 2005, la société sud-coréenne GamePark Holdings a lancé le GP2X, un ordinateur de poche Linux qui a donné aux développeurs indépendants une marge d'expérimentation considérable. Jeux, émulateurs, utilitaires et programmes insolites circulaient parmi les passionnés, une simple carte SD servant de pont pratique entre l'ordinateur et la console. Son attrait ne se limitait pas à un catalogue fini : les propriétaires pouvaient contribuer à déterminer ce que deviendrait leur machine. Des appareils comme le GP2X ont contribué à établir la culture des ordinateurs de poche de jeu ouverts."
         },
         "de": {
-          "headline": "Linux und selbst entwickelte Spiele für unterwegs",
-          "article": "Über die SD-Karte gelangten ganze Programmordner vom Rechner auf den GP2X. Der F100 hatte einen Achtwege-Stick, vier Aktionstasten und ein Farbdisplay mit 320 × 240 Pixeln. Martin Richards brachte einen Terminalemulator auf den Handheld. Auch das Rätselspiel Xump von Retroguru erschien für das Gerät."
+          "headline": "Linux für Handheld-Spiele",
+          "article": "Im Jahr 2005 veröffentlichte die südkoreanische GamePark Holdings den GP2X, einen Linux-Handheld, der unabhängigen Entwicklern viel Raum zum Experimentieren gab. Spiele, Emulatoren, Dienstprogramme und ungewöhnliche Programme kursierten unter Enthusiasten, wobei eine gewöhnliche SD-Karte als praktische Brücke zwischen Computer und Konsole diente. Der Reiz beschränkte sich nicht nur auf einen fertigen Katalog: Besitzer konnten mitbestimmen, was aus ihrer Maschine werden würde. Geräte wie das GP2X haben dazu beigetragen, die Kultur offener Gaming-Handhelds zu etablieren."
         },
         "ja": {
-          "headline": "SDカードで持ち歩くLinuxゲーム機",
-          "article": "パソコンからSDカードにフォルダーをコピーし、GP2Xに戻せばプログラムを起動できた。F100は8方向スティックと4つのボタン、320×240ドットのカラー画面を搭載。Martin Richardsは端末エミュレーターを移植し、Retroguruはこの機種向けにパズルゲーム『Xump』を公開した。"
+          "headline": "ハンドヘルドゲーム用の Linux",
+          "article": "2005 年、韓国の GamePark Holdings は、独立系開発者に実験の余地を与えた Linux ハンドヘルドである GP2X をリリースしました。ゲーム、エミュレータ、ユーティリティ、珍しいプログラムが愛好家の間で流通し、通常の SD カードがコンピュータとコンソールの間の便利な橋渡しとして機能しました。その魅力は完成したカタログに限定されませんでした。所有者は自分のマシンがどのようなものになるかを決定するのに役立ちました。 GP2X のようなデバイスは、オープン ゲーム ハンドヘルドの文化の確立に貢献しました。"
         },
         "zh-CN": {
-          "headline": "用 SD 卡装游戏的 Linux 掌机",
-          "article": "把电脑上的程序文件夹复制到 SD 卡，再将卡插回 GP2X，就能启动程序。F100 配有八向摇杆、四个正面按键和 320 × 240 彩屏。Martin Richards 为掌机移植了终端模拟器，Retroguru 后来也为它推出了解谜游戏《Xump》。"
+          "headline": "用 Linux 玩掌机游戏",
+          "article": "2005 年，韩国 GamePark Holdings 推出 Linux 掌机 GP2X，为独立开发者留下了广阔的实验空间。爱好者彼此分享游戏、模拟器、实用工具和各种奇特的程序，用普通 SD 卡就能在电脑与掌机之间传递文件。它的吸引力不只来自现成的游戏，用户也能参与决定手中的机器会变成什么样。GP2X 这样的设备推动了开放式掌机文化的形成。"
         }
       }
     },
@@ -398,36 +398,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A Linux arcade in your pocket",
-          "article": "The Wiz put an OLED touchscreen between two sets of physical controls. A developer could distribute a game as a folder on an SD card, with its executable, music and pictures side by side. Rerofumi used that route for The Cheap Game Show: Car, a scrolling game in which a little car dodges traffic. Retroguru later released a separate Wiz build of its puzzle game Xump."
+          "headline": "GP2X with an OLED screen",
+          "article": "In 2009, GamePark Holdings continued the GP2X story with the Wiz. A more compact body, an OLED touchscreen and updated hardware gave its familiar Linux approach a new form. Rather than relying on the libraries of Nintendo or Sony, the device attracted its own community of independent creators and software ports. The Wiz belonged to a generation of handhelds in which the people writing and sharing software were central to the appeal of the machine itself."
         },
         "es": {
-          "headline": "Una recreativa de bolsillo",
-          "article": "La Wiz tenía una pantalla táctil OLED entre dos grupos de botones. En la tarjeta SD se guardaban juntos el programa, las imágenes y la música. Rerofumi distribuyó así su juego de coches The Cheap Game Show: Car. Retroguru también publicó una versión de Xump para la Wiz."
+          "headline": "GP2X con pantalla OLED",
+          "article": "En 2009, GamePark Holdings continuó la historia de GP2X con Wiz. Un cuerpo más compacto, una pantalla táctil OLED y hardware actualizado le dieron una nueva forma a su familiar enfoque Linux. En lugar de depender de las bibliotecas de Nintendo o Sony, el dispositivo atrajo a su propia comunidad de creadores independientes y versiones de software. El Wiz pertenecía a una generación de dispositivos portátiles en los que las personas que escribían y compartían software eran fundamentales para el atractivo de la máquina misma."
         },
         "pt-BR": {
-          "headline": "Um fliperama Linux de bolso",
-          "article": "O Wiz tinha uma tela OLED sensível ao toque entre dois conjuntos de botões. Os jogos podiam ser distribuídos em pastas para o cartão SD, com músicas e imagens junto do executável. Rerofumi publicou assim The Cheap Game Show: Car. A Retroguru também lançou uma edição de Xump para o Wiz."
+          "headline": "GP2X com tela OLED",
+          "article": "Em 2009, a GamePark Holdings continuou a história do GP2X com o Wiz. Um corpo mais compacto, uma tela sensível ao toque OLED e hardware atualizado deram uma nova forma à sua familiar abordagem Linux. Em vez de depender das bibliotecas da Nintendo ou da Sony, o dispositivo atraiu sua própria comunidade de criadores independentes e versões de software. O Wiz pertencia a uma geração de dispositivos portáteis em que as pessoas que escreviam e compartilhavam software eram fundamentais para o apelo da própria máquina."
         },
         "ru": {
-          "headline": "Карманные аркады на Linux",
-          "article": "У Wiz между двумя группами кнопок был сенсорный OLED-экран. Автор мог раздать игру одной папкой для карты SD, положив рядом программу, музыку и графику. Так распространялась The Cheap Game Show: Car от Rerofumi, где маленький автомобиль уворачивается от встречных машин. Retroguru тоже выпустила отдельную версию Xump для Wiz."
+          "headline": "GP2X с OLED-экраном",
+          "article": "В 2009 году GamePark Holdings продолжила историю GP2X выпуском Wiz. Более компактный корпус, яркий сенсорный OLED-экран и обновлённое железо придали знакомой Linux-платформе новый облик. Её привлекательность заключалась не в попытке повторить каталог Nintendo или Sony, а в собственной сцене независимых авторов и портов. Wiz принадлежала поколению устройств, для которых сообщество разработчиков было важной частью самой идеи портативной консоли."
         },
         "fr": {
-          "headline": "Une borne Linux de poche",
-          "article": "La Wiz plaçait un écran tactile OLED entre deux groupes de boutons. Le programme, les images et la musique tenaient dans un dossier sur carte SD. Rerofumi a distribué ainsi The Cheap Game Show: Car, un jeu où une voiture évite la circulation. Retroguru a aussi publié une version de Xump pour la Wiz."
+          "headline": "GP2X avec un écran OLED",
+          "article": "En 2009, GamePark Holdings a poursuivi l'histoire du GP2X avec le Wiz. Un boîtier plus compact, un écran tactile OLED et un matériel mis à jour ont donné une nouvelle forme à son approche Linux familière. Plutôt que de s'appuyer sur les bibliothèques de Nintendo ou de Sony, l'appareil a attiré sa propre communauté de créateurs indépendants et de ports de logiciels. Le Wiz appartenait à une génération d'ordinateurs de poche dans laquelle les personnes qui écrivaient et partageaient des logiciels étaient au cœur de l'attrait de la machine elle-même."
         },
         "de": {
-          "headline": "Ein Linux-Spielautomat für unterwegs",
-          "article": "Die Wiz hatte einen OLED-Touchscreen zwischen zwei Tastenfeldern. Spiele ließen sich als Ordner mit Programm, Musik und Bildern auf eine SD-Karte kopieren. So erschien Rerofumis The Cheap Game Show: Car, in dem ein kleines Auto dem Verkehr ausweicht. Retroguru veröffentlichte auch eine eigene Wiz-Fassung von Xump."
+          "headline": "GP2X mit OLED-Bildschirm",
+          "article": "Im Jahr 2009 setzte GamePark Holdings die GP2X-Geschichte mit dem Wiz fort. Ein kompakteres Gehäuse, ein OLED-Touchscreen und aktualisierte Hardware gaben dem bekannten Linux-Ansatz eine neue Form. Anstatt sich auf die Bibliotheken von Nintendo oder Sony zu verlassen, zog das Gerät eine eigene Community unabhängiger Entwickler und Software-Ports an. Der Wiz gehörte zu einer Generation von Handhelds, bei denen die Menschen, die Software schrieben und teilten, für die Attraktivität der Maschine selbst von zentraler Bedeutung waren."
         },
         "ja": {
-          "headline": "ポケットの中のLinuxゲーム機",
-          "article": "Wizは有機ELタッチ画面の両側に操作ボタンを備えていた。SDカードのフォルダーに実行ファイルと音楽、画像をまとめてゲームを配布できた。れろふみの『The Cheap Game Show: Car』では、小さな車を上下に動かして敵をかわす。Retroguruも『Xump』のWiz版を公開した。"
+          "headline": "OLEDスクリーンを備えたGP2X",
+          "article": "2009 年、GamePark Holdings は Wiz で GP2X ストーリーを継続しました。よりコンパクトなボディ、OLED タッチスクリーン、最新のハードウェアにより、おなじみの Linux アプローチが新しい形になりました。このデバイスは、任天堂やソニーのライブラリに依存するのではなく、独立したクリエイターとソフトウェアの移植による独自のコミュニティを惹きつけました。 Wiz は、ソフトウェアを作成して共有する人々がマシン自体の魅力の中心となっていたハンドヘルド機器の世代に属していました。"
         },
         "zh-CN": {
-          "headline": "口袋里的 Linux 街机",
-          "article": "Wiz 的 OLED 触摸屏两侧都有实体按键。开发者可以把程序、音乐和图像放进同一个文件夹，让玩家复制到 SD 卡。Rerofumi 的《The Cheap Game Show: Car》便采用这种方式发行，玩家操纵小车躲避迎面而来的车辆。Retroguru 也为 Wiz 制作了专用的《Xump》版本。"
+          "headline": "配备 OLED 屏幕的 GP2X 后继机",
+          "article": "2009 年，GamePark Holdings 推出 Wiz，延续了 GP2X 的路线。更小巧的机身、OLED 触摸屏和更新的硬件，给熟悉的 Linux 掌机带来了新面貌。它的作品并非来自任天堂或索尼的游戏库，而是出自自己的独立作者和移植社群。对那一代掌机来说，编写和分享软件的人，本就是机器最吸引人的地方。"
         }
       }
     },
@@ -441,7 +441,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://www.gerwiki.de/_media/caanoo_usermanual_v.1.0_eng.pdf",
-        "https://www.retroguru.com/xump/"
+        "https://www.retroguru.com/xump/",
+        "https://ris.utwente.nl/ws/portalfiles/portal/253066749/Zaggl_2020_The_dynamics_of_openness_and_the_ro.pdf"
       ],
       "specs": {
         "display": "320 × 240 px",
@@ -450,36 +451,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A thumbstick for a tiny puzzle",
-          "article": "On the Caanoo, your left thumb rested on an analog stick and your right hand could reach for a stylus. GamePark Holdings put both controls on its Linux handheld in 2010. Games lived on an SD card alongside their folders of music and artwork. Retroguru made a dedicated Caanoo edition of Xump, a puzzle in which a small robot clears tiles from platforms hanging over a void."
+          "headline": "GamePark Holdings' final handheld",
+          "article": "The Caanoo appeared in 2010, continuing the South Korean lineage of GP2X and Wiz Linux handhelds. An analog stick, a touchscreen and a development environment familiar to the community made it another home for independent games. The market was changing quickly, however, and smaller manufacturers struggled to sustain an audience. The Caanoo became GamePark Holdings' final gaming handheld, preserving the character of an era defined by homemade ports, community projects and the freedom to experiment with one's own machine."
         },
         "ru": {
-          "headline": "Стиком по исчезающим плиткам",
-          "article": "В 2010 году GamePark Holdings выпустила Caanoo с аналоговым стиком под левым большим пальцем и сенсорным экраном для стилуса. Игры вместе с музыкой и графикой хранились на SD-карте. В отдельной версии Xump для Caanoo маленький робот убирает плитки над пропастью."
+          "headline": "Последняя портативка GamePark Holdings",
+          "article": "Caanoo появилась в 2010 году, продолжив линию южнокорейских Linux-портативок GP2X и Wiz. Аналоговый стик, сенсорный экран и привычная для сообщества открытая среда сделали её удобной площадкой для независимых игр. Однако рынок быстро менялся, а небольшим производителям становилось труднее удерживать аудиторию. Caanoo стала последней игровой портативкой GamePark Holdings. В ней сохранилась целая эпоха домашних портов, любительских проектов и свободы распоряжаться собственным устройством."
         },
         "es": {
-          "headline": "Un pequeño robot sobre el vacío",
-          "article": "La Caanoo de GamePark Holdings combinaba una palanca analógica con una pantalla táctil. Los juegos se copiaban a una tarjeta SD. Retroguru publicó una edición de Xump en la que un pequeño robot retira baldosas suspendidas sobre el vacío."
+          "headline": "La última computadora de mano de GamePark Holdings",
+          "article": "El Caanoo apareció en 2010, continuando el linaje surcoreano de dispositivos portátiles GP2X y Wiz Linux. Un dispositivo analógico, una pantalla táctil y un entorno de desarrollo familiar para la comunidad lo convirtieron en otro hogar para los juegos independientes. Sin embargo, el mercado estaba cambiando rápidamente y los fabricantes más pequeños luchaban por mantener una audiencia. Caanoo se convirtió en la última computadora de mano para juegos de GamePark Holdings, preservando el carácter de una era definida por puertos caseros, proyectos comunitarios y la libertad de experimentar con la propia máquina."
         },
         "pt-BR": {
-          "headline": "Um robô sobre o abismo",
-          "article": "A Caanoo tinha um controle analógico à esquerda e uma tela sensível ao toque. Os jogos ficavam no cartão SD. Na edição de Xump para Caanoo, um pequeno robô precisa remover os ladrilhos de plataformas suspensas sobre o vazio."
+          "headline": "Último dispositivo portátil da GamePark Holdings",
+          "article": "O Caanoo apareceu em 2010, continuando a linhagem sul-coreana de portáteis GP2X e Wiz Linux. Um stick analógico, uma tela sensível ao toque e um ambiente de desenvolvimento familiar à comunidade fizeram dele mais um lar para jogos independentes. No entanto, o mercado estava mudando rapidamente e os fabricantes menores lutavam para manter um público. O Caanoo se tornou o último portátil para jogos da GamePark Holdings, preservando o caráter de uma era definida por portos caseiros, projetos comunitários e a liberdade de experimentar sua própria máquina."
         },
         "fr": {
-          "headline": "Au bord du vide",
-          "article": "La Caanoo associait un stick analogique à un écran tactile utilisable au stylet. Les jeux se copiaient sur une carte SD. Dans la version de Xump signée Retroguru, un petit robot doit faire disparaître les dalles de plateformes suspendues dans le vide."
+          "headline": "Le dernier ordinateur de poche de GamePark Holdings",
+          "article": "Le Caanoo est apparu en 2010, poursuivant la lignée sud-coréenne des ordinateurs de poche GP2X et Wiz Linux. Un stick analogique, un écran tactile et un environnement de développement familier à la communauté en ont fait un autre foyer pour les jeux indépendants. Cependant, le marché évoluait rapidement et les petits fabricants avaient du mal à conserver leur audience. Le Caanoo est devenu le dernier ordinateur de poche de jeu de GamePark Holdings, préservant le caractère d'une époque définie par les ports faits maison, les projets communautaires et la liberté d'expérimenter avec sa propre machine."
         },
         "de": {
-          "headline": "Ein kleiner Roboter über dem Abgrund",
-          "article": "Beim Caanoo lag der Analogstick unter dem linken Daumen. Für den Touchscreen gab es einen Stift. Spiele kamen auf die SD-Karte. Retroguru veröffentlichte eine eigene Version von Xump, in der ein kleiner Roboter Platten über einem Abgrund abräumt."
+          "headline": "Der letzte Handheld von GamePark Holdings",
+          "article": "Der Caanoo erschien 2010 und führte die südkoreanische Linie der GP2X- und Wiz-Linux-Handhelds fort. Ein Analogstick, ein Touchscreen und eine der Community vertraute Entwicklungsumgebung machten es zu einem weiteren Zuhause für Independent-Spiele. Der Markt veränderte sich jedoch schnell und kleinere Hersteller hatten Mühe, ein Publikum zu halten. Der Caanoo wurde zum letzten Gaming-Handheld von GamePark Holdings und bewahrte den Charakter einer Ära, die von hausgemachten Häfen, Gemeinschaftsprojekten und der Freiheit, mit dem eigenen Gerät zu experimentieren, geprägt war."
         },
         "ja": {
-          "headline": "足場を消す小さなロボット",
-          "article": "Caanooは左側にアナログスティックを備え、タッチ画面をスタイラスでも操作できた。ゲームは音楽や画像と一緒にSDカードに保存する。Retroguruが移植した『Xump』では、小さなロボットが宙に浮く足場のタイルを消していく。"
+          "headline": "GamePark Holdings の最後の携帯ゲーム機",
+          "article": "Caanoo は 2010 年に登場し、韓国の GP2X および Wiz Linux ハンドヘルドの系譜を引き継ぎました。コミュニティに馴染みのあるアナログ スティック、タッチスクリーン、開発環境により、このコミュニティは独立系ゲームの新たな拠点となりました。しかし、市場は急速に変化しており、小規模メーカーは視聴者を維持するのに苦労していました。 Caanoo は GamePark Holdings の最後の携帯ゲーム機となり、自家製ポート、コミュニティ プロジェクト、自分のマシンを実験する自由によって定義された時代の特徴を保っていました。"
         },
         "zh-CN": {
-          "headline": "悬空平台上的小机器人",
-          "article": "Caanoo 的左侧是模拟摇杆，屏幕则支持触控笔。玩家把游戏和配套的音乐、图像一起存入 SD 卡。Retroguru 为它推出了专用版《Xump》，让玩家操纵小机器人，清除悬空平台上的地砖。"
+          "headline": "GamePark Holdings 的最后一款掌机",
+          "article": "Caanoo 于 2010 年问世，延续了韩国 GP2X 和 Wiz 两款 Linux 掌机的传统。模拟摇杆、触摸屏和社群熟悉的开发环境，使它成为独立游戏的又一个家。市场很快发生变化，小厂商越来越难留住玩家。Caanoo 最终成为 GamePark Holdings 的最后一款游戏掌机，也留下了那个时代的印记：玩家自行移植游戏、合作开发项目，自由试验自己的机器。"
         }
       }
     },
@@ -502,36 +503,90 @@
       },
       "copy": {
         "en": {
-          "headline": "Puzzles for a phone keypad",
-          "article": "Sinjisoft’s GVM and its successor GNEX let developers write games in Mobile C for Korean mobile phones. A compiler packed the program and its graphics into an SGS file. Players used the number keys, direction keys and soft keys of the handset. In 2009 one developer used those tools to make Push Stone. Its small characters and blocks fit on a portrait screen, and its source and compiled game survive together."
+          "headline": "Korean games written in Mobile C",
+          "article": "While mobile gaming in many countries was closely associated with Java, South Korea developed other approaches. Sinjisoft's GVM and its successor GNEX let developers create software in Mobile C for compatible handsets. Small games, distinctive package formats and a local programming culture flourished alongside better-known environments. The surviving SGS files, together with source code preserved by some creators, offer a window into a part of mobile gaming history that attracted little attention outside Korea."
         },
         "ru": {
-          "headline": "Головоломки для телефонной клавиатуры",
-          "article": "В Корее разработчики писали игры для GVM и GNEX на Mobile C. Компилятор собирал программу и графику в файл SGS. Игрок управлял персонажем стрелками, цифрами и софт-клавишами телефона. В 2009 году так появилась головоломка Push Stone. Автор сохранил исходники вместе с готовой игрой."
+          "headline": "Корейские игры на Mobile C",
+          "article": "Пока во многих странах мобильные игры ассоциировались прежде всего с Java, в Южной Корее развивались и другие среды. GVM и её преемница GNEX от Sinjisoft позволяли создавать программы на Mobile C для совместимых телефонов. Небольшие игры, собственные форматы и локальная культура разработки существовали рядом с более известными платформами. Сохранившиеся SGS-файлы и исходники отдельных проектов сегодня открывают окно в историю мобильного гейминга, которую за пределами Кореи почти не замечали."
         },
         "es": {
-          "headline": "Puzles para un teclado de teléfono",
-          "article": "GVM y GNEX permitían crear juegos en Mobile C para teléfonos coreanos. El compilador reunía el programa y los gráficos en un archivo SGS. Push Stone, de 2009, conserva tanto su código fuente como el juego compilado."
+          "headline": "Juegos coreanos escritos en Mobile C",
+          "article": "Si bien los juegos móviles en muchos países estaban estrechamente asociados con Java, Corea del Sur desarrolló otros enfoques. GVM de Sinjisoft y su sucesor GNEX permiten a los desarrolladores crear software en Mobile C para teléfonos compatibles. Juegos pequeños, formatos de paquetes distintivos y una cultura de programación local florecieron junto con entornos más conocidos. Los archivos SGS supervivientes, junto con el código fuente conservado por algunos creadores, ofrecen una ventana a una parte de la historia de los juegos móviles que atrajo poca atención fuera de Corea."
         },
         "pt-BR": {
-          "headline": "Quebra-cabeças de bolso",
-          "article": "Com GVM e GNEX, desenvolvedores escreviam jogos em Mobile C para celulares coreanos. O compilador reunia programa e gráficos em um arquivo SGS. O autor de Push Stone preservou o código-fonte e o jogo compilado de 2009."
+          "headline": "Jogos coreanos escritos em Mobile C",
+          "article": "Embora os jogos móveis em muitos países estivessem intimamente associados ao Java, a Coreia do Sul desenvolveu outras abordagens. O GVM da Sinjisoft e seu sucessor GNEX permitem que os desenvolvedores criem software em Mobile C para aparelhos compatíveis. Jogos pequenos, formatos de pacotes diferenciados e uma cultura de programação local floresceram ao lado de ambientes mais conhecidos. Os arquivos SGS sobreviventes, juntamente com o código-fonte preservado por alguns criadores, oferecem uma janela para uma parte da história dos jogos móveis que atraiu pouca atenção fora da Coreia."
         },
         "fr": {
-          "headline": "Des puzzles au clavier",
-          "article": "Les développeurs écrivaient en Mobile C pour les téléphones coréens équipés de GVM ou GNEX. Le compilateur réunissait programme et graphismes dans un fichier SGS. Le code source et la version compilée de Push Stone, sorti en 2009, ont été conservés ensemble."
+          "headline": "Jeux coréens écrits en Mobile C",
+          "article": "Alors que dans de nombreux pays, le jeu mobile était étroitement associé à Java, la Corée du Sud a développé d’autres approches. GVM de Sinjisoft et son successeur GNEX permettent aux développeurs de créer des logiciels en Mobile C pour les combinés compatibles. Les petits jeux, les formats de packages distinctifs et une culture de programmation locale ont prospéré aux côtés d'environnements plus connus. Les fichiers SGS survivants, ainsi que le code source conservé par certains créateurs, offrent une fenêtre sur une partie de l'histoire du jeu mobile qui a peu attiré l'attention en dehors de la Corée."
         },
         "de": {
-          "headline": "Rätsel auf der Handytastatur",
-          "article": "Mit GVM und GNEX schrieben Entwickler Spiele für koreanische Handys in Mobile C. Der Compiler packte Programm und Grafik in eine SGS-Datei. Von Push Stone aus dem Jahr 2009 sind sowohl der Quelltext als auch das fertige Spiel erhalten."
+          "headline": "Koreanische Spiele, die in Mobile C geschrieben wurden",
+          "article": "Während Mobile Gaming in vielen Ländern eng mit Java verbunden war, entwickelte Südkorea andere Ansätze. Mit GVM von Sinjisoft und seinem Nachfolger GNEX können Entwickler Software in Mobile C für kompatible Mobiltelefone erstellen. Kleine Spiele, besondere Paketformate und eine lokale Programmierkultur blühten neben bekannteren Umgebungen auf. Die erhaltenen SGS-Dateien bieten zusammen mit dem von einigen Entwicklern aufbewahrten Quellcode einen Einblick in einen Teil der Geschichte mobiler Spiele, der außerhalb Koreas wenig Beachtung fand."
         },
         "ja": {
-          "headline": "携帯電話のキーで解くパズル",
-          "article": "韓国の携帯電話向けに、開発者はMobile CでGVMやGNEX用のゲームを書いた。コンパイラはプログラムと画像をSGSファイルにまとめた。2009年のパズル『Push Stone』はソースコードと実行ファイルの両方が残っている。"
+          "headline": "Mobile C で書かれた韓国のゲーム",
+          "article": "多くの国でモバイル ゲームは Java と密接に関連していましたが、韓国は別のアプローチを開発しました。 Sinjisoft の GVM とその後継の GNEX を使用すると、開発者は互換性のある携帯電話向けに Mobile C でソフトウェアを作成できます。小規模なゲーム、独特のパッケージ形式、地元のプログラミング文化が、よく知られた環境とともに繁栄しました。生き残った SGS ファイルは、一部の作成者によって保存されたソース コードとともに、韓国以外ではほとんど注目を集めなかったモバイル ゲームの歴史の一端を知る窓を提供します。"
         },
         "zh-CN": {
-          "headline": "用手机按键解谜",
-          "article": "韩国开发者使用 Mobile C 为 GVM 和 GNEX 手机编写游戏。编译器把程序和图像打包成 SGS 文件，玩家用方向键、数字键和软键操作。2009 年的《Push Stone》同时保留了源代码和编译好的游戏。"
+          "headline": "用 Mobile C 编写的韩国手机游戏",
+          "article": "在许多国家，手机游戏几乎成了 Java 的代名词，韩国却走出了别的路。Sinjisoft 的 GVM 及其后继平台 GNEX 让开发者用 Mobile C 为兼容手机编写程序。在那些更知名的平台之外，小型游戏、独特的软件包格式和本土编程文化也在生长。留存下来的 SGS 文件和部分作者保存的源码，让人得以一窥这段在韩国以外少有人关注的历史。"
+        }
+      }
+    },
+    {
+      "id": "spmp8000",
+      "device": "Letcool N350JP",
+      "year": "2010",
+      "maker": "Letcool",
+      "country": "CN",
+      "image": "design-concepts/platform-stickers/spmp8000.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://archive.org/details/LetCoolN350JPpreloadedgames",
+        "https://archive.org/details/SP3052",
+        "https://handheldsarena.com/devices/letcool/n350jp/",
+        "https://github.com/EriArk/JavaEmulator/issues/143"
+      ],
+      "specs": {
+        "processor": "Sunplus SPMP8000",
+        "display": "320 × 240 px",
+        "formats": "NGame"
+      },
+      "copy": {
+        "en": {
+          "headline": "More than emulation",
+          "article": "At the turn of the 2010s, inexpensive Chinese handhelds were often sold as all-purpose multimedia devices for music, video and older console games. The Letcool N350JP belonged to this generation. Yet devices based on the Sunplus SPMP8000 also had a library of their own, distributed as native NGame programs. Alongside familiar console titles, owners could discover small arcade games and puzzles made for the handheld itself. This less familiar side of its library is what makes Letcool interesting today."
+        },
+        "es": {
+          "headline": "Más que emulación",
+          "article": "A principios de la década de 2010, los dispositivos portátiles chinos económicos se vendían a menudo como dispositivos multimedia multiuso para música, vídeo y juegos de consola más antiguos. El Letcool N350JP pertenecía a esta generación. Sin embargo, los dispositivos basados ​​en Sunplus SPMP8000 también tenían su propia biblioteca, distribuida como programas nativos de NGame. Además de los títulos familiares de consola, los propietarios podrían descubrir pequeños juegos de arcade y rompecabezas creados para la computadora de mano. Este lado menos familiar de su biblioteca es lo que hace que Letcool sea interesante hoy."
+        },
+        "pt-BR": {
+          "headline": "Além da emulação",
+          "article": "Na virada da década de 2010, os portáteis chineses baratos eram frequentemente vendidos como dispositivos multimídia multifuncionais para música, vídeo e jogos de console mais antigos. O Letcool N350JP pertencia a esta geração. No entanto, os dispositivos baseados no Sunplus SPMP8000 também tinham uma biblioteca própria, distribuída como programas NGame nativos. Juntamente com títulos familiares de console, os proprietários puderam descobrir pequenos jogos de arcade e quebra-cabeças feitos para o próprio portátil. Esse lado menos familiar de sua biblioteca é o que torna o Letcool interessante hoje."
+        },
+        "ru": {
+          "headline": "Не только эмуляция",
+          "article": "На рубеже 2000-х и 2010-х годов недорогие китайские портативки часто продавались как универсальные мультимедийные устройства: для музыки, видео и старых консольных игр. Letcool N350JP была одной из таких моделей. Однако у аппаратов на Sunplus SPMP8000 существовала и собственная библиотека игр в нативном формате NGame. Помимо знакомых консольных хитов владельцы могли обнаружить небольшие аркады и головоломки, созданные для самой портативки. Именно эта менее известная часть её библиотеки делает Letcool интересной для истории игр."
+        },
+        "fr": {
+          "headline": "Au-delà de l’émulation",
+          "article": "Au tournant des années 2010, les ordinateurs de poche chinois bon marché étaient souvent vendus comme appareils multimédias polyvalents pour la musique, la vidéo et les anciens jeux sur console. Le Letcool N350JP appartenait à cette génération. Pourtant, les appareils basés sur le Sunplus SPMP8000 disposaient également de leur propre bibliothèque, distribuée sous forme de programmes NGame natifs. Aux côtés des titres de console familiers, les propriétaires ont pu découvrir de petits jeux d'arcade et des puzzles conçus pour l'ordinateur de poche lui-même. Ce côté moins familier de sa bibliothèque est ce qui rend Letcool intéressant aujourd'hui."
+        },
+        "de": {
+          "headline": "Mehr als Emulation",
+          "article": "Zu Beginn der 2010er-Jahre wurden preiswerte chinesische Handhelds häufig als universelle Multimediageräte für Musik, Videos und ältere Konsolenspiele verkauft. Der Letcool N350JP gehörte zu dieser Generation. Doch auch Geräte, die auf dem Sunplus SPMP8000 basierten, verfügten über eine eigene Bibliothek, die als native NGame-Programme verteilt wurde. Neben bekannten Konsolentiteln konnten Besitzer kleine Arcade-Spiele und Puzzles entdecken, die speziell für den Handheld entwickelt wurden. Diese weniger bekannte Seite seiner Bibliothek macht Letcool heute interessant."
+        },
+        "ja": {
+          "headline": "エミュレーションだけではない",
+          "article": "2010 年代に入ると、安価な中国製ハンドヘルド機器が、音楽、ビデオ、古いコンソール ゲーム用の多目的マルチメディア デバイスとして販売されることが多くなりました。 Letcool N350JP はこの世代に属します。しかし、Sunplus SPMP8000 ベースのデバイスには、ネイティブ NGame プログラムとして配布される独自のライブラリもありました。所有者は、おなじみのコンソール タイトルに加えて、ハンドヘルド自体のために作られた小さなアーケード ゲームやパズルを見つけることができました。このライブラリのあまり馴染みのない側面が、今日の Letcool の興味深い点です。"
+        },
+        "zh-CN": {
+          "headline": "不只是模拟器",
+          "article": "在 2000 年代末到 2010 年代初，许多价格亲民的中国掌机都以多媒体设备为卖点，能听音乐、看视频，还能玩老主机游戏。Letcool N350JP 就属于这一代。不过，采用凌阳 SPMP8000 的设备还有自己的游戏，以原生 NGame 程序发行。除了耳熟能详的主机作品，玩家也能找到专为这类掌机制作的街机小游戏和益智游戏。这些少为人知的作品，正是今天回看 Letcool 时格外有意思的地方。"
         }
       }
     }

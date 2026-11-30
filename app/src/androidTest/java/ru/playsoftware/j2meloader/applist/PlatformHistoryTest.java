@@ -33,8 +33,12 @@ public class PlatformHistoryTest {
                     grid.setShowEmpty(true);
                     View tile = grid.findViewWithTag(id);
                     assertNotNull(LibraryQuery.PLATFORMS[id], tile);
-                    assertTrue(tile.performLongClick());
+                    if (id == 75) { // LavaX awaits historical provenance before publication.
+                        assertNull(PlatformHistoryActivity.cardId(id));
+                        assertFalse(tile.isLongClickable());
+                    } else assertTrue(LibraryQuery.PLATFORMS[id], tile.performLongClick());
                 });
+                if (id == 75) continue;
                 Activity card = resumed(inst, PlatformHistoryActivity.class);
                 assertNotNull(LibraryQuery.PLATFORMS[id], card);
                 try {
@@ -45,7 +49,13 @@ public class PlatformHistoryTest {
                         JSONObject entry = new JSONObject(reader.next());
                         assertEquals(8, entry.getJSONObject("copy").length());
                         String file = new java.io.File(entry.getString("image")).getName().replace(".webp", "");
-                        String sticker = file.startsWith("sticker_") ? file : "sticker_" + file;
+                        String sticker;
+                        switch (file) {
+                            case "jsky": case "doja": sticker = file; break;
+                            case "pmb": sticker = "sticker_pmb887x"; break;
+                            case "n9000": sticker = "sticker_nokiageos"; break;
+                            default: sticker = file.startsWith("sticker_") ? file : "sticker_" + file.replace('-', '_');
+                        }
                         assertEquals(sticker, card.getResources().getResourceEntryName(card.getIntent().getIntExtra("art", 0)));
                         inst.runOnMainSync(() -> {
                             ArrayList<View> found = new ArrayList<>();

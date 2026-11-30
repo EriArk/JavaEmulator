@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-11-30.** Verification dates are recorded per section.
+**Last updated: 2026-12-01.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## Platform history gallery (2026-12-01)
+
+The combined build has 75 shelves and 74 offline exhibits in eight languages. Long-press a device to read its history and inspect its sources. LavaX has a game shelf while provenance for its article is being checked. [Editorial verification and phone screenshots](checks/2026-12-01-platform-history.md)
 
 ## LavaX (2026-11-30, private ARM64 integration)
 

@@ -241,36 +241,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Playing cards on eight lines of screen",
-          "article": "Open the lid of a Series 3 and a keyboard fills the lower half. The display above it fits eight lines of text. Psion sold the British-made machine in 1991 with a word processor and a spreadsheet, but owners could also write and exchange programs in OPL. Solitaire makes especially good use of those 240 by 80 pixels. Its author packed the card faces into a custom font and drew a hand by printing the matching characters."
+          "headline": "A pocket computer before smartphones",
+          "article": "In 1991, Britain's Psion released the Series 3, a folding pocket computer with a keyboard and its own OPL programming language. Owners could do more than manage documents: they could create applications and games to share with fellow enthusiasts. The later Series 5 continued this tradition on a new generation of EPOC, which would become the foundation of Symbian OS. Psion's story connects the independent culture of pocket computing with the next generation of mobile phones."
         },
         "ru": {
-          "headline": "Колода в восьми строках",
-          "article": "Под крышкой Series 3 помещались клавиатура и экран на восемь строк. В 1991 году Psion предлагала на нём работать с текстами и таблицами. Игрокам тоже хватало места. В Solitaire изображения карт хранятся в шрифте, и для расклада программа печатает нужные символы."
+          "headline": "Карманный компьютер до смартфонов",
+          "article": "В 1991 году британская Psion выпустила Series 3 — складной карманный компьютер с клавиатурой и собственным языком OPL. Владельцы могли не только работать с документами, но и создавать программы и игры, которыми обменивались с другими энтузиастами. Поздние Series 5 развили эту идею на новой версии EPOC, из которой впоследствии выросла Symbian OS. История Psion связывает культуру карманных компьютеров с будущим поколением смартфонов."
         },
         "es": {
-          "headline": "Una baraja en ocho líneas",
-          "article": "La pantalla del Series 3 mostraba ocho líneas sobre el teclado. Psion lo vendía en 1991 con un procesador de textos y una hoja de cálculo. En Solitaire, los dibujos de las cartas ocupan una fuente propia y el programa reparte la mano imprimiendo sus caracteres."
+          "headline": "Un ordenador de bolsillo antes del smartphone",
+          "article": "En 1991, la británica Psion lanzó la Serie 3, una computadora de bolsillo plegable con teclado y su propio lenguaje de programación OPL. Los propietarios podrían hacer más que gestionar documentos: podrían crear aplicaciones y juegos para compartir con otros entusiastas. La posterior Serie 5 continuó esta tradición en una nueva generación de EPOC, que se convertiría en la base del sistema operativo Symbian. La historia de Psion conecta la cultura independiente de la informática de bolsillo con la próxima generación de teléfonos móviles."
         },
         "pt-BR": {
-          "headline": "Um baralho em oito linhas",
-          "article": "A tela do Series 3 mostrava oito linhas acima do teclado. A Psion vendia o aparelho em 1991 com editor de texto e planilha. No Solitaire, as figuras das cartas ficam em uma fonte própria. Para distribuir a mão, o programa desenha os caracteres correspondentes."
+          "headline": "Um computador de bolso antes dos smartphones",
+          "article": "Em 1991, a britânica Psion lançou o Series 3, um computador de bolso dobrável com teclado e sua própria linguagem de programação OPL. Os proprietários poderiam fazer mais do que gerenciar documentos: poderiam criar aplicativos e jogos para compartilhar com outros entusiastas. A Série 5 posterior continuou esta tradição em uma nova geração de EPOC, que se tornaria a base do sistema operacional Symbian. A história da Psion conecta a cultura independente da computação de bolso com a próxima geração de telefones celulares."
         },
         "de": {
-          "headline": "Ein Kartenspiel auf acht Zeilen",
-          "article": "Über der Tastatur des Series 3 war Platz für acht Textzeilen. Psion lieferte 1991 eine Textverarbeitung und eine Tabellenkalkulation mit. Solitaire nutzte die kleine Fläche für Spielkarten. Die Kartenbilder stecken in einer eigenen Schrift und erscheinen durch die Ausgabe der passenden Zeichen."
+          "headline": "Ein Taschencomputer vor der Smartphone-Ära",
+          "article": "1991 brachte das britische Unternehmen Psion die Serie 3 auf den Markt, einen faltbaren Taschencomputer mit Tastatur und eigener OPL-Programmiersprache. Besitzer könnten mehr tun, als nur Dokumente zu verwalten: Sie könnten Anwendungen und Spiele erstellen, um sie mit anderen Enthusiasten zu teilen. Die spätere Serie 5 setzte diese Tradition mit einer neuen EPOC-Generation fort, die die Grundlage des Symbian-Betriebssystems bilden sollte. Die Geschichte von Psion verbindet die unabhängige Kultur des Pocket-Computing mit der nächsten Generation von Mobiltelefonen."
         },
         "fr": {
-          "headline": "Un jeu de cartes sur huit lignes",
-          "article": "Au-dessus du clavier du Series 3, l’écran affichait huit lignes. Psion proposait en 1991 un traitement de texte et un tableur. Dans Solitaire, les dessins des cartes occupent une police spéciale. Le jeu distribue une main en affichant les caractères correspondants."
+          "headline": "Un ordinateur de poche avant les smartphones",
+          "article": "En 1991, la société britannique Psion a lancé la série 3, un ordinateur de poche pliable doté d'un clavier et de son propre langage de programmation OPL. Les propriétaires pourraient faire plus que gérer des documents : ils pourraient créer des applications et des jeux à partager avec d’autres passionnés. La dernière série 5 a poursuivi cette tradition sur une nouvelle génération d'EPOC, qui deviendra la base de Symbian OS. L'histoire de Psion relie la culture indépendante de l'informatique de poche à la prochaine génération de téléphones mobiles."
         },
         "ja": {
-          "headline": "八行の画面に広がるトランプ",
-          "article": "Series 3 のふたを開けると、キーボードの上に八行分の画面が現れます。1991 年に発売されたこの端末では文書や表を作れました。Solitaire ではカードの絵を専用フォントに収め、文字を表示する仕組みで手札を画面に並べています。"
+          "headline": "スマートフォン以前のポケットコンピューター",
+          "article": "1991 年、英国の Psion は、キーボードと独自の OPL プログラミング言語を備えた折りたたみポケット コンピューターであるシリーズ 3 をリリースしました。所有者はドキュメントを管理するだけではなく、他の愛好家と共有するアプリケーションやゲームを作成することもできます。後のシリーズ 5 では、Symbian OS の基礎となる新世代の EPOC でこの伝統が引き継がれました。サイオンの物語は、ポケット コンピューティングの独立した文化と次世代の携帯電話を結びつけます。"
         },
         "zh-CN": {
-          "headline": "八行屏幕上的一副纸牌",
-          "article": "打开 Series 3 的上盖，键盘上方的屏幕能显示八行文字。Psion 在 1991 年推出这款机器，用户可以编辑文档和表格，也能交换用 OPL 编写的游戏。Solitaire 把牌面画进专用字体，发牌时只需在屏幕上显示相应的字符。"
+          "headline": "智能手机之前的掌上电脑",
+          "article": "1991 年，英国 Psion 推出 Series 3，一台配有键盘、自带 OPL 编程语言的折叠式掌上电脑。除了管理文档，用户还可以编写应用和游戏，与同好分享。后来的 Series 5 在新一代 EPOC 上延续了这一传统，EPOC 又成为 Symbian OS 的基础。Psion 的经历把掌上电脑爱好者的独立创作文化与下一代手机联系在了一起。"
         }
       }
     },
@@ -292,36 +292,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Writing on glass",
-          "article": "Apple released the first Newton MessagePad in 1993. Its pen served two jobs on the same screen. You could select a tool with a tap, then use the pen to write a note by hand. The software tried to recognise the handwriting. Games later used that same pointing device in their own ways. In Attaxx, a player taps a piece and then its destination on the board."
+          "headline": "A handheld built around handwriting",
+          "article": "In 1993, Apple introduced the Newton MessagePad as an attempt to make a personal digital assistant that people could carry with them. In place of a mouse and keyboard came a pen and software designed to recognise handwriting. Newton never became a mass-market success, but it attracted developers who created an assortment of applications, including games. Long before the iPhone, Apple was already exploring how people might interact more naturally with a computer held in their hands."
         },
         "es": {
-          "headline": "Escribir sobre cristal",
-          "article": "Apple lanzó el primer Newton MessagePad en 1993. El lápiz permitía elegir una herramienta con un toque y escribir una nota a mano en la misma pantalla. El software intentaba reconocer la escritura. En el juego Attaxx se elige una ficha y luego se toca la casilla de destino."
+          "headline": "Una computadora de mano basada en la escritura a mano",
+          "article": "En 1993, Apple presentó el Newton MessagePad como un intento de crear un asistente digital personal que la gente pudiera llevar consigo. En lugar de un mouse y un teclado, llegó un lápiz y un software diseñado para reconocer la escritura a mano. Newton nunca tuvo éxito en el mercado masivo, pero atrajo a desarrolladores que crearon una variedad de aplicaciones, incluidos juegos. Mucho antes del iPhone, Apple ya estaba explorando cómo las personas podrían interactuar de manera más natural con una computadora en sus manos."
         },
         "pt-BR": {
-          "headline": "Escrita na tela",
-          "article": "A Apple lançou o primeiro Newton MessagePad em 1993. Com a caneta era possível escolher uma ferramenta e escrever um lembrete à mão na mesma tela. O sistema tentava reconhecer a escrita. No jogo Attaxx, o jogador toca em uma peça e depois na casa de destino."
+          "headline": "Um dispositivo portátil construído em torno da escrita à mão",
+          "article": "Em 1993, a Apple lançou o Newton MessagePad como uma tentativa de criar um assistente digital pessoal que as pessoas pudessem carregar consigo. No lugar do mouse e do teclado, surgiram uma caneta e um software projetado para reconhecer a escrita à mão. Newton nunca se tornou um sucesso no mercado de massa, mas atraiu desenvolvedores que criaram uma variedade de aplicativos, incluindo jogos. Muito antes do iPhone, a Apple já explorava como as pessoas poderiam interagir mais naturalmente com um computador nas mãos."
         },
         "ru": {
-          "headline": "Заметка от руки",
-          "article": "Apple выпустила первый Newton MessagePad в 1993 году. Стилусом можно было выбрать инструмент и тут же написать заметку от руки. Система пыталась распознать почерк. В играх стилусом распоряжались иначе. В Attaxx игрок касается фишки, а затем клетки, на которую хочет сходить."
+          "headline": "КПК с рукописным вводом",
+          "article": "В 1993 году Apple представила Newton MessagePad — попытку создать персональный цифровой помощник, который можно было носить с собой. Вместо мыши и клавиатуры пользователь получил стилус и систему, пытавшуюся понимать рукописный текст. Newton не стал массовым продуктом, но вокруг него сформировалось сообщество разработчиков, создававших самые разные программы, включая игры. Его история показывает, как задолго до iPhone Apple искала естественный способ общения человека с карманным компьютером."
         },
         "fr": {
-          "headline": "Écrire sur la vitre",
-          "article": "Apple a commercialisé le premier Newton MessagePad en 1993. Le stylet servait à choisir un outil et à écrire une note à la main sur le même écran. Le logiciel tentait de reconnaître cette écriture. Dans le jeu Attaxx, on touche un pion puis sa case de destination."
+          "headline": "Un ordinateur de poche construit autour de l'écriture manuscrite",
+          "article": "En 1993, Apple a présenté le Newton MessagePad dans le but de créer un assistant numérique personnel que les gens pourraient emporter avec eux. À la place d'une souris et d'un clavier sont venus un stylet et un logiciel conçus pour reconnaître l'écriture manuscrite. Newton n'est jamais devenu un succès sur le marché de masse, mais il a attiré des développeurs qui ont créé un assortiment d'applications, y compris des jeux. Bien avant l’iPhone, Apple étudiait déjà comment les gens pourraient interagir plus naturellement avec un ordinateur qu’ils tenaient entre leurs mains."
         },
         "de": {
-          "headline": "Mit dem Stift aufs Glas",
-          "article": "Apple brachte das erste Newton MessagePad 1993 heraus. Auf demselben Bildschirm konnte man mit dem Stift ein Werkzeug antippen und eine Notiz von Hand schreiben. Die Software versuchte, die Handschrift zu erkennen. Im Spiel Attaxx tippt man erst einen Stein und dann das Zielfeld an."
+          "headline": "Ein Handheld, bei dem die Handschrift im Mittelpunkt steht",
+          "article": "Im Jahr 1993 stellte Apple das Newton MessagePad vor, als Versuch, einen persönlichen digitalen Assistenten zu entwickeln, den man mit sich führen kann. Anstelle von Maus und Tastatur gab es einen Stift und eine Software zur Handschrifterkennung. Newton wurde nie ein Massenmarkterfolg, lockte aber Entwickler an, die eine Reihe von Anwendungen, darunter auch Spiele, entwickelten. Lange vor dem iPhone untersuchte Apple bereits, wie Menschen mit einem Computer in der Hand natürlicher interagieren könnten."
         },
         "ja": {
-          "headline": "ペンで書く画面",
-          "article": "Appleは1993年に最初のNewton MessagePadを発売した。同じ画面上でペンを使って道具を選び、そのまま手書きのメモを取ることができた。ソフトウェアは筆跡を文字として認識しようとした。ゲームのAttaxxでは、駒をタップしてから移動先のマスを選ぶ。"
+          "headline": "手書きを中心に構築されたハンドヘルド",
+          "article": "1993 年、Apple は、人々が持ち運べる携帯情報端末を作る試みとして、Newton MessagePad を発表しました。マウスとキーボードの代わりに、手書きを認識するように設計されたペンとソフトウェアが登場しました。 Newton は大衆市場で成功することはありませんでしたが、ゲームを含むさまざまなアプリケーションを作成する開発者を惹きつけました。 iPhone が登場するずっと前から、Apple は人々が手に持ったコンピュータとより自然に対話する方法をすでに模索していました。"
         },
         "zh-CN": {
-          "headline": "在屏幕上写字",
-          "article": "苹果在1993年推出了第一款Newton MessagePad。用户可以用笔点选工具，随后在同一块屏幕上手写便笺，软件则尝试识别笔迹。在游戏Attaxx里，笔又有了另一种用途：先点一枚棋子，再点想走到的格子。"
+          "headline": "为手写而设计的掌上电脑",
+          "article": "1993 年，苹果推出 Newton MessagePad，希望打造一款可随身携带的个人数字助理。取代鼠标和键盘的是一支笔，以及可以识别手写字迹的软件。Newton 没有在大众市场取得成功，却吸引了一批开发者，为它编写了包括游戏在内的多种应用。早在 iPhone 出现之前，苹果就在探索人们如何更自然地使用手中这台电脑。"
         }
       }
     },
@@ -335,7 +335,9 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://www.khronos.org/assets/uploads/news/articles/TechWatch_03-28-05.pdf",
-        "https://www.pocketdimension.com/"
+        "https://www.pocketdimension.com/",
+        "https://www.gamespot.com/articles/tapwave-terminates-zodiac/1100-6129949/",
+        "https://www.palminfocenter.com/news/5898/more-on-the-tapwave-zodiac/"
       ],
       "specs": {
         "display": "480 × 320",
@@ -343,36 +345,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A Palm handheld built for two hands",
-          "article": "Tapwave put a landscape Palm OS screen between an analog stick and four action buttons. A player could hold the Zodiac in both hands and steer with a thumb, then pick up the stylus to use a Palm application on the same screen. Game designers could choose either kind of input. In Spout, for example, the right shoulder trigger fires the thruster that carves a path through the cave."
+          "headline": "A games console running Palm OS",
+          "article": "In 2003, American company Tapwave offered an unusual answer to the future of pocket computing. The Zodiac combined Palm OS with dedicated game controls, a landscape colour display and multimedia features. Productivity tools, independent software and console-oriented game releases could coexist on one device. Tapwave discontinued the product in 2005, but the Zodiac remains a striking example of an era when the distinction between personal digital assistants and gaming handhelds might have disappeared along a very different path."
         },
         "es": {
-          "headline": "Una Palm para jugar con las dos manos",
-          "article": "Tapwave situó la pantalla horizontal entre una palanca analógica y cuatro botones. El lápiz seguía sirviendo para las aplicaciones de Palm OS. En Spout, el gatillo derecho activa el propulsor con el que se abre camino por la cueva."
+          "headline": "Una consola de juegos con Palm OS",
+          "article": "En 2003, la empresa estadounidense Tapwave ofreció una respuesta inusual al futuro de la informática de bolsillo. Zodiac combinó Palm OS con controles de juego dedicados, una pantalla en color horizontal y funciones multimedia. Herramientas de productividad, software independiente y lanzamientos de juegos orientados a consolas podrían coexistir en un solo dispositivo. Tapwave descontinuó el producto en 2005, pero Zodiac sigue siendo un ejemplo sorprendente de una era en la que la distinción entre asistentes digitales personales y dispositivos portátiles para juegos podría haber desaparecido por un camino muy diferente."
         },
         "pt-BR": {
-          "headline": "Um Palm para jogar com as duas mãos",
-          "article": "A tela horizontal ficava entre o direcional analógico e quatro botões. A caneta continuava disponível para os aplicativos do Palm OS. Em Spout, o gatilho direito aciona o propulsor que abre caminho pela caverna."
+          "headline": "Um console de jogos rodando Palm OS",
+          "article": "Em 2003, a empresa americana Tapwave ofereceu uma resposta incomum para o futuro da computação de bolso. O Zodiac combinou o Palm OS com controles de jogo dedicados, uma tela colorida em paisagem e recursos multimídia. Ferramentas de produtividade, software independente e lançamentos de jogos voltados para console poderiam coexistir em um único dispositivo. A Tapwave descontinuou o produto em 2005, mas o Zodiac continua sendo um exemplo notável de uma época em que a distinção entre assistentes digitais pessoais e dispositivos portáteis para jogos pode ter desaparecido por um caminho muito diferente."
         },
         "ru": {
-          "headline": "Palm для игры двумя руками",
-          "article": "По сторонам горизонтального экрана Tapwave разместила аналоговый стик и четыре кнопки. Стилус по-прежнему подходил для обычных программ Palm OS. В Spout можно было нажать правый курок и струёй из двигателя проложить дорогу сквозь пещеру."
+          "headline": "Игровая приставка на Palm OS",
+          "article": "В 2003 году американская Tapwave предложила необычный ответ на вопрос о будущем карманных устройств. Zodiac объединяла возможности Palm OS с игровым управлением, широким цветным экраном и мультимедийными функциями. На одном аппарате соседствовали деловые приложения, независимые проекты и специально разработанные консольные игры. Компания прекратила работу уже в 2005 году, но Zodiac осталась свидетельством времени, когда граница между КПК и игровой приставкой могла исчезнуть совсем иначе."
         },
         "fr": {
-          "headline": "Un Palm qui se joue à deux mains",
-          "article": "Tapwave a placé un écran horizontal entre un stick analogique et quatre boutons. Le stylet servait toujours aux applications Palm OS. Dans Spout, la gâchette droite actionne le propulseur qui permet de se frayer un chemin dans la grotte."
+          "headline": "Une console de jeux sous Palm OS",
+          "article": "En 2003, la société américaine Tapwave a proposé une réponse inhabituelle à l'avenir de l'informatique de poche. Le Zodiac combinait Palm OS avec des commandes de jeu dédiées, un écran couleur paysage et des fonctionnalités multimédia. Des outils de productivité, des logiciels indépendants et des versions de jeux orientées console pourraient coexister sur un seul appareil. Tapwave a abandonné le produit en 2005, mais le Zodiac reste un exemple frappant d'une époque où la distinction entre les assistants numériques personnels et les ordinateurs de poche de jeu aurait pu disparaître par un chemin très différent."
         },
         "de": {
-          "headline": "Ein Palm für beide Hände",
-          "article": "Tapwave setzte das Display im Querformat zwischen einen Analogstick und vier Aktionstasten. Für Palm-OS-Programme stand weiterhin der Stift bereit. In Spout schaltet die rechte Schultertaste das Triebwerk ein, mit dem sich das Schiff einen Weg durch die Höhle bahnt."
+          "headline": "Eine Spielekonsole mit Palm OS",
+          "article": "Im Jahr 2003 bot das amerikanische Unternehmen Tapwave eine ungewöhnliche Antwort auf die Zukunft des Pocket-Computing. Der Zodiac kombinierte Palm OS mit dedizierten Spielsteuerungen, einem Farbdisplay im Querformat und Multimediafunktionen. Produktivitätstools, unabhängige Software und konsolenorientierte Spieleveröffentlichungen könnten auf einem Gerät nebeneinander existieren. Tapwave stellte das Produkt im Jahr 2005 ein, aber das Zodiac bleibt ein eindrucksvolles Beispiel für eine Ära, in der die Unterscheidung zwischen persönlichen digitalen Assistenten und Gaming-Handhelds möglicherweise auf einem ganz anderen Weg verschwunden wäre."
         },
         "ja": {
-          "headline": "両手で遊ぶためのPalm",
-          "article": "横長の画面を挟んでアナログスティックと四つのボタンが並ぶ。Palm OSのアプリではペンも使えた。Spoutでは右のトリガーで噴射し、洞窟の壁を削りながら先へ進む。"
+          "headline": "Palm OS を実行するゲーム コンソール",
+          "article": "2003 年、アメリカの会社 Tapwave は、ポケット コンピューティングの将来に対して珍しい答えを提示しました。 Zodiac は、Palm OS に専用のゲーム コントロール、ランドスケープ カラー ディスプレイ、マルチメディア機能を組み合わせたものです。生産性向上ツール、独立したソフトウェア、コンソール向けゲームのリリースが 1 つのデバイス上で共存できます。 Tapwave は 2005 年にこの製品を廃止しましたが、Zodiac は、携帯情報端末とゲーム用ハンドヘルドの区別がまったく異なる道をたどって消え去った可能性がある時代の顕著な例として残っています。"
         },
         "zh-CN": {
-          "headline": "用双手玩的 Palm 掌机",
-          "article": "Tapwave 在横向屏幕两侧放置了模拟摇杆和四个动作键。使用 Palm OS 应用时仍然可以拿起触控笔。在 Spout 里，按右肩键就能启动推进器，在洞穴中开出一条路。"
+          "headline": "运行 Palm OS 的游戏掌机",
+          "article": "2003 年，美国公司 Tapwave 为掌上电脑的未来给出了一个少见的答案。Zodiac 把 Palm OS、专用游戏按键、横向彩屏和多媒体功能装进一台设备，办公工具、独立软件和面向主机玩家的游戏得以共存。Tapwave 于 2005 年停产这款产品。Zodiac 让人看见，当年个人数字助理与游戏掌机之间的界线，完全可能沿着另一条路消失。"
         }
       }
     },
