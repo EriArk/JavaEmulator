@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## BlackBerry 10 feasibility (2026-11-30, standalone checks)
+
+The private combined app has 65 of the 84 planned system profiles. BlackBerry 10 remains pending. OpenTyrian requires an unavailable QNX ARM loader. X2048’s original web board reached score 12 on Retroid with a small Cascades message adapter. [Platform count](PLATFORM_ISSUES.md) · [BB10 checks and capture](checks/2026-11-30-bb10.md)
+
 ## Tizen Mobile native package check (2026-11-30, isolated Retroid guest)
 
 Tizen 2.2 installed the original ScummVM ARM package and launched its 720 × 1280 OSP window. The guest graphics library provided empty OpenGL ES drawing functions, and the process faulted before Beneath a Steel Sky reached gameplay. The Tizen shelf supports web widgets. Native TPKs remain research-only. [Package, device trace and outstanding checks](checks/2026-11-30-tizen-native.md)

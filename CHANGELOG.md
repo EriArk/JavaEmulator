@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - BlackBerry 10 package investigation
+
+**Host tooling and private device research.** Added a BAR inspector and checked two native game packages, an Android wrapper and an AIR package. On Retroid, swipes moved and merged tiles in X2048’s packaged web board. Native QNX gameplay remains open. [Device checks](docs/checks/2026-11-30-bb10.md)
+
 ## 2026-11-30 - Native Tizen package investigation
 
 **Private device research.** Confirmed original ScummVM TPK installation and window creation on Retroid, and identified a missing OpenGL ES driver in the test guest. Added a host tool for inspecting both generations of native Tizen manifests and their executables. [Device check](docs/checks/2026-11-30-tizen-native.md)

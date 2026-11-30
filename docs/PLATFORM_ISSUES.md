@@ -2,6 +2,8 @@
 
 GitHub snapshot reviewed on 2026-11-21. There are 51 open platform research or development issues in the ranges below. Some cover several distinct devices. The [maintainer roadmap (#44)](https://github.com/EriArk/JavaEmulator/issues/44) defines the scope. Follow the [integration queue](#integration-queue-easiest-first) for the order of upcoming work. [Engine host and import architecture (#83)](https://github.com/EriArk/JavaEmulator/issues/83) tracks shared work. Public availability and device results are tracked in [project status](PROJECT_STATUS.md).
 
+**2026-11-30 platform count: 65 of 84 planned systems and profiles have a shelf in the private combined build; 19 remain.** The [launcher array](../app/src/main/java/ru/playsoftware/j2meloader/applist/LibraryQuery.java) contains 65 platform names after its “All platforms” filter. The [expanded inventory](../archive/platform-history/EDITORIAL_REPLACEMENTS_2026-11-29.md#appendix-inventory) contains 23 planned/planned-profile rows. Four already have shelves (Nokia Communicator, Maemo, MeeGo and Sailfish). Seven further scope-review profiles and one provisional profile bring the wider inventory to 92 including candidates. Unidentified format names and extra compatibility paths on an existing shelf are excluded. The numbered integration steps below sometimes share or group systems.
+
 Five distinct native games can justify keeping a platform. An unverified catalog stays under investigation. The roadmap ranks early implementations by existing reusable cores, Android ARM64 feasibility and available game fixtures. The first engine should demonstrate gameplay before the launcher gains another platform tab.
 
 The [device sticker catalog](../design-concepts/platform-stickers/README.md) maps reference hardware to these issues and includes a contact sheet.
@@ -100,7 +102,7 @@ Already represented in the development build: WIPI/SKVM (#57), Dingoo/Gemei (#89
 | ---: | --- | --- |
 | 47 | [Palm webOS · native PDK (#69)](https://github.com/EriArk/JavaEmulator/issues/69) | Commander Keen and SuperTux run on the existing shelf using software SDL 1.2. GLES and system services remain open. [Retroid checks](checks/2026-11-30-webos-pdk.md). |
 | 48 | [Tizen Mobile · native games (#76)](https://github.com/EriArk/JavaEmulator/issues/76) | [ScummVM 1.7.0 installed and opened an OSP window on Retroid](checks/2026-11-30-tizen-native.md). The RD-PQ guest lacks a working GLES 1.x driver. Verify a game frame and input before integrating TPK launch. |
-| 49 | [BlackBerry 10 / QNX (#71)](https://github.com/EriArk/JavaEmulator/issues/71) | Classify native BAR games and Android-runtime packages separately. A native title needs QNX services. |
+| 49 | [BlackBerry 10 / QNX (#71)](https://github.com/EriArk/JavaEmulator/issues/71) | [Two native games and an Android wrapper inspected](checks/2026-11-30-bb10.md). OpenTyrian needs the QNX ARM loader and Screen/BPS. X2048’s web board accepted swipes in a separate Retroid probe. Native gameplay remains open. |
 | 50 | [Windows Phone 7 / 8 (#77)](https://github.com/EriArk/JavaEmulator/issues/77) | Identify a managed Silverlight/XNA title and a native title. Each needs its own graphics and runtime path. |
 | 51 | [Samsung bada (#75)](https://github.com/EriArk/JavaEmulator/issues/75) | Trace a native Wave game and its device APIs. Establish a usable Android host. |
 | 52 | [Danger Hiptop / Sidekick (#80)](https://github.com/EriArk/JavaEmulator/issues/80) | Find a runnable archived game and establish the device APIs and a reusable runtime. |
