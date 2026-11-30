@@ -1725,6 +1725,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 70 ? "Add a SnowFish APP, or a ZIP with the game and its companion files. No BIOS is required."
                 : platform == 69 ? "Add a PicoSystem game (.uf2) or a ZIP containing one game."
                 : platform == 68 ? "Add a Danger handset bundle (.bndl) or simulator game (.jar)."
                 : platform == 67 ? "Add a Samsung bada Marmalade game (.zip or .rar). No firmware is needed."

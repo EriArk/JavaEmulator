@@ -221,3 +221,7 @@ The private shelf uses AbyssME's GPL-3.0-only Android host, package reader and h
 ## Pimoroni PicoSystem
 
 The private ARM64 build uses a separately supplied DERP core. A project-wide redistribution grant for the tested revision remains unverified. The public build excludes the core. Users supply the RP2040 boot ROM and game firmware separately. [Adapter and component revisions](../engines/picosystem/README.md)
+
+## SnowFish / STEP
+
+The optional private module uses the BSD-3-Clause SnowFishEmu core with an AbyssME compatibility patch. The Unifont Rust wrapper is MIT. The font data, archive codecs, transitive dependencies and emulator artwork require a full binary-distribution review. Games are user-supplied. [Module and locked build inputs](../engines/snowfish/README.md)

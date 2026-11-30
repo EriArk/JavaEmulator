@@ -15,7 +15,7 @@ The 2026-11-28 private build adds J-SKY, DoJa / i-mode, Tizen Mobile, MakeCode A
 | File | Covered platforms | Cards |
 | --- | --- | ---: |
 | [01-public.json](01-public.json) | Java ME, Mophun, Symbian/S60, N-Gage | 4 |
-| [02-phone-runtimes.json](02-phone-runtimes.json) | WIPI/SKVM, MRE, Flash Lite, webOS, Firefox OS, KaiOS, J-SKY, DoJa / i-mode, Tizen Mobile, Star, EZplus, Qualcomm BREW, BlackBerry OS, Siemens / BenQ-Siemens | 14 |
+| [02-phone-runtimes.json](02-phone-runtimes.json) | WIPI/SKVM, MRE, Flash Lite, webOS, Firefox OS, KaiOS, J-SKY, DoJa / i-mode, Tizen Mobile, Star, EZplus, Qualcomm BREW, BlackBerry OS, Siemens / BenQ-Siemens, SnowFish / STEP | 15 |
 | [03-pocket-computers.json](03-pocket-computers.json) | Palm OS, Pocket PC, early iPhone OS, Atari Portfolio, Psion, Newton, Zodiac, Nokia Communicator, Maemo 5, MeeGo Harmattan | 10 |
 | [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, P/ECE, GP32, Supervision, Mega Duck, GP2X, Wiz, Caanoo, GVM / GNEX | 10 |
 | [05-handhelds-b.json](05-handhelds-b.json) | Cybiko, Gamate, GameKing, Gizmondo, Hartung, Epoch, Microvision, Brick Game, Tamagotchi, Game & Watch, Tiger LCD, R-Zone, Game.com, Playdate, V.Smile, Leapster, Zeebo | 17 |

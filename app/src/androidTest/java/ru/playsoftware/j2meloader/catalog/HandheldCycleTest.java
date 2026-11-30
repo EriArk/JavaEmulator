@@ -60,6 +60,38 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void snowFishImportAndRestore() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.SNOWFISH_PROBE);
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(70);
+        File dir = new File(files, "snowfish");
+        File archive = new File(dir, "tiaoyuetuya.zip");
+        Assume.assumeTrue(archive.isFile());
+        Uri zip = Uri.fromFile(archive);
+        assertEquals(Collections.singleton(70), HandheldFormat.detect(c, zip, archive.getName()));
+        provider.install(c, zip);
+        int count = provider.read(c).size();
+        File app = new File(dir, "tiaoyuetuya_qvga_snowfishv2.app");
+        assertEquals(Collections.singleton(70), HandheldFormat.detect(c, Uri.fromFile(app), app.getName()));
+        provider.install(c, Uri.fromFile(app));
+        assertEquals(count, provider.read(c).size());
+        verifyInstalledArchive(70, "snowfish", "game.app");
+
+        File bundled = new File(work, "companions.zip");
+        try (java.util.zip.ZipOutputStream out = new java.util.zip.ZipOutputStream(new FileOutputStream(bundled))) {
+            out.putNextEntry(new java.util.zip.ZipEntry("nested/game.res"));
+            out.write(1);
+            out.closeEntry();
+            out.putNextEntry(new java.util.zip.ZipEntry("nested/game.app"));
+            Files.copy(app.toPath(), out);
+            out.closeEntry();
+        }
+        File separateLibrary = new File(work, "companions-library");
+        provider.install(isolated(separateLibrary), Uri.fromFile(bundled));
+        String identity = SourceIdentity.sha256(bundled);
+        File preserved = new File(separateLibrary, "snowfish/packages/" + identity + "/game.zip");
+        assertEquals(identity, SourceIdentity.sha256(preserved));
+    }
+
     @Test public void picoSystemImportAndRestore() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.PICOSYSTEM_PROBE);
         ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(69);
@@ -202,6 +234,11 @@ public class HandheldCycleTest {
             if (!game.engine.equals(engine)) continue;
             paths.addAll(Arrays.asList(game.card(), game.data(), game.config()));
             File installed = new File(source, game.card() + "/" + filename);
+            if (shelf == 70) {
+                if (!installed.isFile()) installed = new File(source, game.card() + "/game.zip");
+                assertEquals(Collections.singleton(70), HandheldFormat.detect(c, Uri.fromFile(installed), installed.getName()));
+                continue;
+            }
             if (shelf == 62) {
                 try (InputStream in = new FileInputStream(installed)) {
                     if (GeosPackage.title(in) != null) { assertEquals(62, HandheldFormat.platform("game.geo")); continue; }

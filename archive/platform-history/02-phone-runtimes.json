@@ -883,6 +883,57 @@
           "article": "Danger 于 2002 年推出 Hiptop。旋开屏幕就能看到键盘，用户可以用两个拇指回复消息。它的应用目录里也有游戏。由于手机的许多功能依赖 Danger 的服务，今天要保存这些软件，还得重建当年的部分运行环境。"
         }
       }
+    },
+    {
+      "id": "snowfish",
+      "device": "SnowFish / STEP",
+      "year": "2008",
+      "maker": "Shanghai SnowFish",
+      "country": "CN",
+      "image": "design-concepts/platform-stickers/snowfish.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=2465635&stockid=002231",
+        "https://jingyan.baidu.com/article/e73e26c0ce691624adb6a7dc.html"
+      ],
+      "specs": {
+        "software": "STEP",
+        "input": "Keypad"
+      },
+      "copy": {
+        "ru": {
+          "headline": "STEP для кнопочных телефонов",
+          "article": "Китайская компания SnowFish развивала собственные мультимедийные технологии для недорогих мобильных телефонов. В 2008 году её платформа STEP вышла в коммерческое использование, предлагая производителям способ расширять возможности аппаратов с разным железом. Игры и приложения этого мира распространялись отдельно от привычной Java. Сохранившиеся APP-пакеты показывают, что развитие мобильных развлечений шло не только через знаменитые международные бренды. В Китае существовали самостоятельные программные экосистемы, о которых сегодня известно гораздо меньше, чем они заслуживают."
+        },
+        "en": {
+          "headline": "STEP for feature phones",
+          "article": "Chinese company SnowFish developed multimedia technologies for affordable mobile phones. Its STEP platform entered commercial use in 2008, offering manufacturers a way to extend the capabilities of handsets with different hardware. Games and applications from this world circulated separately from familiar Java software. The surviving APP packages show that mobile entertainment did not develop solely through famous international brands. China was home to independent software ecosystems whose histories are now much less visible than they deserve to be."
+        },
+        "es": {
+          "headline": "STEP para teléfonos con teclado",
+          "article": "La firma china SnowFish desarrolló STEP para ofrecer aplicaciones y juegos en teléfonos económicos con distintos componentes. La plataforma llegó al mercado en 2008. Los archivos APP que se conservan documentan una parte de la historia del juego móvil en China que transcurrió en paralelo a Java."
+        },
+        "pt-BR": {
+          "headline": "STEP nos celulares de teclado",
+          "article": "A empresa chinesa SnowFish criou o STEP para levar jogos e aplicativos a celulares acessíveis com diferentes componentes. A plataforma entrou em uso comercial em 2008. Os pacotes APP preservados registram uma parte da história dos jogos para celular na China que se desenvolveu em paralelo ao Java."
+        },
+        "fr": {
+          "headline": "STEP sur les téléphones à clavier",
+          "article": "La société chinoise SnowFish a développé STEP pour proposer des jeux et des applications sur des téléphones abordables aux composants variés. La plateforme est entrée en service commercial en 2008. Les fichiers APP conservés témoignent d’une histoire du jeu mobile chinois qui s’est écrite en parallèle de celle de Java."
+        },
+        "de": {
+          "headline": "STEP für Tastentelefone",
+          "article": "Der chinesische Hersteller SnowFish entwickelte STEP für preiswerte Mobiltelefone mit unterschiedlicher Hardware. Ab 2008 konnten Anbieter die Plattform kommerziell einsetzen. Die erhaltenen APP-Dateien erzählen von einer eigenständigen Spielewelt, die in China parallel zu den damals verbreiteten Java-Spielen entstand."
+        },
+        "ja": {
+          "headline": "携帯電話を広げたSTEP",
+          "article": "中国のSnowFishは、さまざまな機種の低価格携帯電話でゲームやアプリを動かすためにSTEPを開発しました。商用化は2008年です。現存するAPP形式のソフトは、Javaとは別に育った中国の携帯ゲーム文化を伝えています。"
+        },
+        "zh-CN": {
+          "headline": "功能手机上的 STEP",
+          "article": "上海雪鲤鱼为采用不同硬件的平价手机开发了 STEP 平台，并于 2008 年投入商用。开发者通过它提供游戏和应用。今天留存的 APP 格式软件，让人们仍能看到在 Java 游戏之外，中国功能手机上曾经活跃的另一种游戏生态。"
+        }
+      }
     }
   ]
 }

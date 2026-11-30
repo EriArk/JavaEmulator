@@ -1,0 +1,43 @@
+diff --git a/crates/snowfishemu-core/src/machine.rs b/crates/snowfishemu-core/src/machine.rs
+index 5b390af..dbe00d1 100644
+--- a/crates/snowfishemu-core/src/machine.rs
++++ b/crates/snowfishemu-core/src/machine.rs
+@@ -68,6 +68,15 @@ pub fn scan_wrappers(code: &[u8]) -> Vec<Wrapper> {
+         let w4 = rd(w * 4 + 16);
+         let loader = w0 == 0xE513_3004 || w0 == 0xE51C_C004;
+         let hook = CODE_BASE + (w * 4) as u32;
++        // ARM interworking wrappers fetch the service into ip, set lr and
++        // bx ip. Intercept the branch after the guest has set lr, so both
++        // an inline call and a stub with a stack epilogue resume correctly.
++        let indirect_slot = matches!((w0, w1 & 0xFFFF_F000),
++            (0xE513_3004, 0xE593_C000) | (0xE51C_C004, 0xE59C_C000));
++        if indirect_slot && w2 == 0xE1A0_E00F && w3 == 0xE12F_FF1C {
++            out.push(Wrapper { slot: w1 & 0xFFF, hook: hook + 12, ret: hook + 16 });
++            continue;
++        }
+         // The glyph-width wrapper narrows r0 to UTF-16 before dispatch.
+         if w0 == 0xE513_3004
+             && w1 == 0xE1A0_0820
+@@ -2928,6 +2937,22 @@ fn build_test_image() -> Vec<u8> {
+         v
+     }
+
++    #[test]
++    fn interworking_wrappers_resume_after_the_indirect_call() {
++        for (load_root, load_slot) in [(0xE513_3004u32, 0xE593_C0ACu32), (0xE51C_C004, 0xE59C_C038)] {
++            let code: Vec<u8> = [load_root, load_slot, 0xE1A0_E00F, 0xE12F_FF1C]
++                .into_iter().flat_map(u32::to_le_bytes).collect();
++            let wrappers = scan_wrappers(&code);
++            assert_eq!(wrappers.len(), 1);
++            assert_eq!(wrappers[0].slot, load_slot & 0xfff);
++            assert_eq!(wrappers[0].hook, CODE_BASE + 12);
++            assert_eq!(wrappers[0].ret, CODE_BASE + 16);
++            let mut unrelated = code;
++            unrelated[12] = 0x13; // bx r3 rather than the loaded ip
++            assert!(scan_wrappers(&unrelated).is_empty());
++        }
++    }
++
+     #[test]
+     fn boots_and_registers_handler() {
+         let container = build_test_image();
