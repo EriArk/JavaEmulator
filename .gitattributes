@@ -49,3 +49,13 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers/README.md -export-ignore
 /design-concepts/platform-stickers/playdate.webp -export-ignore
 /design-concepts/platform-stickers/tizen.webp -export-ignore
+/design-concepts/platform-stickers/gamewatch.webp -export-ignore
+/design-concepts/platform-stickers/danger.webp -export-ignore
+/design-concepts/platform-stickers/exen.webp -export-ignore
+/design-concepts/platform-stickers/tamagotchi.webp -export-ignore
+/design-concepts/platform-stickers/zeebo.webp -export-ignore
+/design-concepts/platform-stickers/brew.webp -export-ignore
+/design-concepts/platform-stickers/blackberry.webp -export-ignore
+/design-concepts/platform-stickers/coolbar.webp -export-ignore
+/design-concepts/platform-stickers/snowfish.webp -export-ignore
+/design-concepts/platform-stickers/psion5.webp -export-ignore

@@ -17,3 +17,11 @@ def stickers = tasks.register('prepareSnowFishStickers', Sync) {
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
 tasks.named('preBuild').configure { dependsOn stickers }
+
+if (project.findProperty('platformRelease') == 'true') {
+    android.sourceSets.main.assets.srcDir rootProject.file('build/snowfish/publicAssets')
+    tasks.named('preBuild').configure { doFirst {
+        if (!rootProject.file('build/snowfish/publicAssets/licenses/snowfish/dependency-notices.txt').isFile())
+            throw new GradleException('Restore the snowfish public inputs before building')
+    } }
+}

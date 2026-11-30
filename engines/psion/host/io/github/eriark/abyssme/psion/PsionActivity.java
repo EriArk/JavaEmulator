@@ -27,6 +27,12 @@ public final class PsionActivity extends HandheldActivity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         if (StorageActivity.guard(this)) return;
+        if (!ru.playsoftware.j2meloader.BuildConfig.PSION_SIBO) {
+            new AlertDialog.Builder(this).setMessage("This Series 3 game requires the SIBO runtime.")
+                    .setPositiveButton(android.R.string.ok, (dialog, which) -> finish())
+                    .setOnCancelListener(dialog -> finish()).show();
+            return;
+        }
         try {
             String id = getIntent().getStringExtra("installed");
             PsionLibrary library = new PsionLibrary();
@@ -34,7 +40,7 @@ public final class PsionActivity extends HandheldActivity {
             File disk = library.disk(this, id);
             prepareSession(new File(Config.getConfigsDir(), "psion-" + id));
             ProcessBuilder builder = new ProcessBuilder("/system/bin/app_process", "/system/bin",
-                    PsionGuest.class.getName(), disk.getPath(), entry);
+                    "io.github.eriark.abyssme.psion.PsionGuest", disk.getPath(), entry);
             builder.environment().put("CLASSPATH", getApplicationInfo().sourceDir);
             builder.environment().put("LD_LIBRARY_PATH", getApplicationInfo().nativeLibraryDir);
             builder.directory(getCacheDir());

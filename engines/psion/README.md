@@ -41,3 +41,7 @@ Shelf 47 distinguishes early EPOC SIS files by their two installer UIDs. The exi
 For a private ARM64 build, apply `series5mx-cf.patch` and `series7-audio-service.patch` to the pinned emulator checkout. Set `CXX` to the NDK's `aarch64-linux-android29-clang++`, run `engines/psion/native/epoc/build.sh /path/to/patched-checkout /path/to/output`, then copy `libpsionepoc.so` to `build/psion/jni/arm64-v8a/` before the combined debug build. Psion Web Emulator by Joe Haines — https://joehaines.com/psion. The Android bridge, the 5mx media fix and the Series 7 audio interrupt pacing change are local modifications. Retain the upstream LICENSE and NOTICE.md with the private build inputs.
 
 The host stores a versioned input journal under each game's data directory, separately for each machine and ROM digest. On relaunch the guest boots, mounts the same installer card and replays the session silently before accepting input. Restore time grows with the guest time recorded. The host checkpoints periodically and on pause or exit. Each OPL game retains its existing M: drive.
+
+## Public ARM64 edition
+
+The public Psion shelf runs EPOC32 SIS packages on the native Series 5/5mx and Series 7 backend. Supply the matching machine ROM in the player. The SIBO OPL/Qt runtime for Series 3 remains available in the combined tester. Psion Web Emulator by Joe Haines — https://joehaines.com/psion. The source archive includes the core, with the Android changes in this repository.

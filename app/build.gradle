@@ -58,8 +58,8 @@ android {
         if (armv7) ndk { abiFilters 'armeabi-v7a' }
         minSdk MIN_SDK
         targetSdk TARGET_SDK
-        versionCode 327
-        versionName "0.9.0-beta.1"
+        versionCode 328
+        versionName "0.9.0-beta.2"
         resValue 'string', 'app_name', rootProject.name
         // Legacy build flag retained for old test/source consumers. All builds are adaptive.
         buildConfigField 'boolean', 'HANDHELD_MODE', 'false'
@@ -91,6 +91,7 @@ android {
         buildConfigField 'boolean', 'BREW_PROBE', 'false'
         buildConfigField 'boolean', 'ZODIAC_PROBE', 'false'
         buildConfigField 'boolean', 'NEWTON_PROBE', 'false'
+        buildConfigField 'boolean', 'PSION_SIBO', (providers.gradleProperty('psionProbe').orNull == 'true').toString()
         buildConfigField 'boolean', 'PSION_PROBE', 'false'
         buildConfigField 'boolean', 'PICOPAD_PROBE', 'false'
         buildConfigField 'boolean', 'PEWPEW_PROBE', 'false'
@@ -105,6 +106,7 @@ android {
         buildConfigField 'boolean', 'MEGADUCK_PROBE', (findProject(':megaduck-probe') != null).toString()
         buildConfigField 'boolean', 'GAMATE_PROBE', (findProject(':gamate-probe') != null).toString()
         buildConfigField 'boolean', 'GAMEWATCH_PROBE', (findProject(':gamewatch-probe') != null).toString()
+        buildConfigField 'boolean', 'TAMAGOTCHI_PROBE', (findProject(':gameking-probe') != null || findProject(':tamagotchi-probe') != null).toString()
         buildConfigField 'boolean', 'GAMEKING_PROBE', (findProject(':gameking-probe') != null).toString()
         buildConfigField 'boolean', 'MRE_PROBE', (findProject(':mre-probe') != null).toString()
         buildConfigField 'boolean', 'WEBOS_PROBE', (findProject(':webos-probe') != null).toString()
@@ -421,9 +423,16 @@ dependencies { implementation project(':storage-core') }
 
 if (providers.gradleProperty('platformRelease').orNull == 'true') {
     android.variantFilter { variant -> variant.ignore = variant.flavors*.name != ['fdroid'] }
-    ['PLAYDATE_PROBE', 'TIZEN_PROBE', 'LAVAX_PROBE'].each { field ->
+    ['PLAYDATE_PROBE', 'TIZEN_PROBE', 'LAVAX_PROBE', 'JSKY_PROBE', 'MAKECODE_PROBE',
+     'DOJA_PROBE', 'EZPLUS_PROBE', 'HIPTOP_PROBE', 'EXEN_PROBE', 'SPMP8000_PROBE',
+     'THUMBY_COLOR_PROBE', 'PEWPEW_PROBE', 'PICOPAD_PROBE', 'BREW_PROBE',
+     'SNOWFISH_PROBE', 'COOLBAR_PROBE', 'BLACKBERRY_PROBE', 'PSION_PROBE', 'SAILFISH_PROBE'].each { field ->
         android.defaultConfig.buildConfigField 'boolean', field, 'true'
     }
+    android.defaultConfig.manifestPlaceholders.enableDojaDescriptor = 'true'
+    android.sourceSets.main.java.srcDirs rootProject.file('engines/jsky/java'), rootProject.file('engines/doja/java')
+    for (name in ['jsky', 'doja', 'ezplus']) android.sourceSets.main.res.srcDir rootProject.file("engines/$name/res")
+    for (name in ['doja', 'ezplus']) android.sourceSets.main.assets.srcDir rootProject.file("engines/$name/assets")
     android.defaultConfig.buildConfigField 'boolean', 'ASHA_PROBE', 'true'
     android.packagingOptions.jniLibs.useLegacyPackaging = true
     gradle.ext.releaseHandhelds.each { name ->
@@ -431,7 +440,13 @@ if (providers.gradleProperty('platformRelease').orNull == 'true') {
         android.sourceSets.main.java.srcDir rootProject.file("engines/$name/host")
     }
     android.sourceSets.main.java.srcDirs rootProject.file('engines/asha/java'), rootProject.file('build/iphone/sdl-java')
-    android.sourceSets.main.java.exclude '**/ThumbyColorActivity.java', '**/ThumbyColorLibrary.java'
+    android.sourceSets.main.java.srcDir rootProject.file('engines/gp2x/host')
+    dependencies.add('implementation', 'com.github.luben:zstd-jni:1.5.7-6@aar')
+    dependencies.add('implementation', 'org.brotli:dec:0.1.2')
+    android.sourceSets.main.java.exclude '**/PsionGuest.java'
+    android.sourceSets.main.java.srcDir rootProject.file('engines/pewpew/host')
+    android.sourceSets.main.assets.srcDir rootProject.file('engines/pewpew/assets')
+    android.packagingOptions.jniLibs.pickFirsts.add('lib/arm64-v8a/libc++_shared.so')
     android.sourceSets.main.assets.srcDir rootProject.file('engines/webgames/assets')
     dependencies.add('implementation', 'com.orangesignal:orangesignal-csv:2.2.1') { transitive = false }
     dependencies.add('implementation', 'com.googlecode.plist:dd-plist:1.28')
@@ -516,7 +531,7 @@ if (findProject(':gameking-probe') != null) {
     android.variantFilter { v -> v.ignore = v.buildType.name != 'debug' || !(v.flavors*.name == ['fdroid']) }
     android.buildTypes.debug.applicationIdSuffix = findProject(':dingoo-probe') != null ? '.dingoocheck.debug' : '.gamekingcheck.debug'
     dependencies.add('debugImplementation', project(':gameking-probe'))
-    android.sourceSets.debug.java.srcDir rootProject.file('engines/gameking/host')
+    android.sourceSets.debug.java.srcDirs rootProject.file('engines/gameking/host'), rootProject.file('engines/tamagotchi/host')
     android.sourceSets.androidTest.java.srcDir rootProject.file('engines/gameking/tests')
 }
 if (findProject(':gamewatch-probe') != null) {

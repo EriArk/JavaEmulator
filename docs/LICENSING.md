@@ -1,5 +1,7 @@
 # Licensing
 
+The [December 1 release audit](checks/2026-12-01-public-platform-audit.md) maps the public 0.9.0 Beta 2 package and the outstanding distribution work. Historical private-build notes below refer to their original configurations.
+
 ## Current Source
 
 The combined AbyssME application uses **GPL-3.0-only**, with the complete text

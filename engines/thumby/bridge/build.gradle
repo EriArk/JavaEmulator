@@ -4,13 +4,18 @@ android {
     compileSdk 34
     defaultConfig { minSdk 29 }
 }
+def publicPlatforms = project.findProperty('platformRelease') == 'true'
+if (publicPlatforms) {
+    android.sourceSets.release.manifest.srcFile rootProject.file('engines/pewpew/AndroidManifest.xml')
+    android.sourceSets.main.res.srcDir rootProject.file('engines/thumby/color/release-res')
+}
 if (project.findProperty('pewpewProbe') == 'true')
     android.sourceSets.debug.manifest.srcFile rootProject.file('engines/pewpew/AndroidManifest.xml')
 def stickers = tasks.register('prepareThumbyStickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
         include 'thumby.webp'
         if (project.findProperty('picopadProbe') == 'true') include 'picopad.webp'
-        if (project.findProperty('pewpewProbe') == 'true') include 'pewpew.webp'
+        if (publicPlatforms || project.findProperty('pewpewProbe') == 'true') include 'pewpew.webp'
         if (project.findProperty('thumbyColorProbe') == 'true') include 'thumby_color.webp'
         rename { name -> "sticker_" + name }
     }
@@ -36,7 +41,7 @@ tasks.named('preBuild').configure {
     }
 }
 
-if (project.findProperty('thumbyColorProbe') == 'true') {
+if (publicPlatforms || project.findProperty('thumbyColorProbe') == 'true') {
     android.sourceSets.main.assets.srcDirs rootProject.file('engines/thumby/color/assets'), rootProject.file('build/thumby-color/assets')
     tasks.named('preBuild').configure {
         doFirst {

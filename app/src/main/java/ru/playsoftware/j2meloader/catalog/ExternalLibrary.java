@@ -171,7 +171,7 @@ public final class ExternalLibrary {
         if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(42).read(context));
         if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(41).read(context));
         if (BuildConfig.GAMEWATCH_PROBE) games.addAll(packageProvider(40).read(context));
-        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(39).read(context));
+        if (BuildConfig.TAMAGOTCHI_PROBE) games.addAll(packageProvider(39).read(context));
         if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(38).read(context));
         if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(37).read(context));
         if (BuildConfig.MAKECODE_PROBE) games.addAll(packageProvider(36).read(context));

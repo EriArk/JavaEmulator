@@ -1,0 +1,6 @@
+Psion Web Emulator by Joe Haines — https://joehaines.com/psion
+EPOC core revision 774e230e8f9e9c4cf188b164910f6bb8d54609c6.
+AbyssME adds an Android frontend, CF retry scheduling and Series 7 audio changes.
+The corresponding source and patches accompany the Android release.
+Series 5mx Pro photograph by Georg Dembowski (Schoschi), public domain.
+https://commons.wikimedia.org/wiki/File:2005-04-16_Psion_Serie_5mx_PRO_24MB_beschn_unscharf_scharf.JPG

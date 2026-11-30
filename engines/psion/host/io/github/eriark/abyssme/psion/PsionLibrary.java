@@ -32,6 +32,9 @@ public final class PsionLibrary extends ManagedGameLibrary {
             info.setProperty("runtime", "EPOC32");
             return SourceIdentity.sha256(source);
         }
+        if (!ru.playsoftware.j2meloader.BuildConfig.PSION_SIBO) {
+            throw new IOException("Select an EPOC32 SIS installer for this edition.");
+        }
         File disk = new File(source.getParentFile(), "drive");
         String program = SiboPackage.install(source, name, disk.toPath());
         info.setProperty("entry", program);

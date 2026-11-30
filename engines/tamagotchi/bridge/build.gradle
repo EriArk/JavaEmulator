@@ -1,0 +1,21 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.tamagotchi.bridge'
+    compileSdk 34
+    ndkVersion NDK_VERSION
+    defaultConfig { minSdk 29 }
+    externalNativeBuild.ndkBuild.path file('Android.mk')
+}
+def sticker = tasks.register('prepareTamagotchiSticker', Copy) {
+    from rootProject.file('design-concepts/platform-stickers/tamagotchi.webp')
+    into layout.buildDirectory.dir('generated/art/drawable-nodpi')
+    rename { 'sticker_' + it }
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/art')
+def license = tasks.register('prepareTamaLicense', Copy) {
+    from rootProject.file('engines/gameking/tama/vendor/LICENSE')
+    into layout.buildDirectory.dir('generated/notices/licenses')
+    rename { 'TamaLIB-GPL.txt' }
+}
+android.sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/notices')
+tasks.named('preBuild').configure { dependsOn sticker, license }

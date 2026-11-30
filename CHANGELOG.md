@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-01 - 0.9.0 Beta 2
+
+Expanded public ARM64 support from 27 to 47 platforms. Psion includes the EPOC32 player, Sailfish OS runs local web RPMs, and Tamagotchi uses a separate bridge. ARMv7 retains Java ME and Mophun. Both APKs use version code 328. [Edition contents](docs/releases/v0.9.0-beta.2.md) · [Upgrade and package checks](docs/releases/v0.9.0-beta.2-checks.md)
+
 ## 2026-12-01 - 0.9.0 Beta 1
 
 **Released.** Renumbered the platform release to 0.9.0 Beta 1 (Android code 327) and withdrew the brief 0.8.0 Beta 2 listing. The public ARM64 library contains 27 platforms, and the ARMv7 build supports Java ME and Mophun. The separate ARM64 tester was delivered through Nextcloud. [Downloads](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.1) · [Verification](docs/releases/v0.9.0-beta.1-checks.md)

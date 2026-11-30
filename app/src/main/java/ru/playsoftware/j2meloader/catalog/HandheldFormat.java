@@ -71,7 +71,7 @@ public final class HandheldFormat {
         if (BuildConfig.GNEX_PROBE && s.endsWith(".sgs")) return 59;
         if (BuildConfig.GP2X_PROBE && s.endsWith(".gpe")) return 56;
         if (BuildConfig.NEWTON_PROBE && s.endsWith(".pkg")) return 48;
-        if (BuildConfig.PSION_PROBE && SiboPackage.executable(s)) return 47;
+        if (BuildConfig.PSION_SIBO && SiboPackage.executable(s)) return 47;
         if (BuildConfig.ARDUBOY_PROBE && (s.endsWith(".hex") || s.endsWith(".arduboy"))) return 25;
         if (BuildConfig.GAMEBUINO_PROBE && s.endsWith(".hex")) return 26;
         if (BuildConfig.ESPBOY_PROBE && s.endsWith(".lge")) return 32;
@@ -81,7 +81,7 @@ public final class HandheldFormat {
         if (BuildConfig.POCKETPC_PROBE && s.endsWith(".cab")) return 22;
         if (BuildConfig.PORTFOLIO_PROBE && s.endsWith(".com")) return 21;
         if (BuildConfig.GAMEWATCH_PROBE && s.endsWith(".mgw")) return 40;
-        if (BuildConfig.GAMEKING_PROBE && TamaSet.generation(s,0)!=0) return 39;
+        if (BuildConfig.TAMAGOTCHI_PROBE && TamaSet.generation(s,0)!=0) return 39;
         if (BuildConfig.GAMEKING_PROBE && s.endsWith(".mv")) return 37;
         if (BuildConfig.MAKECODE_PROBE && (s.endsWith(".mkcd") || s.endsWith(".mkcd-arcade"))) return 36;
         if (BuildConfig.WP7_PROBE && s.endsWith(".xap")) return 66;
@@ -238,7 +238,7 @@ public final class HandheldFormat {
                         return BadaPackage.inspect(zip) != null ? Collections.singleton(67) : Collections.emptySet();
                     }
                 }
-                if (BuildConfig.PSION_PROBE && SiboPackage.archive(f)) return Collections.singleton(47);
+                if (BuildConfig.PSION_SIBO && SiboPackage.archive(f)) return Collections.singleton(47);
                 if (BuildConfig.GAMEKING_PROBE && GameComMedia.recognizes(f)) return Collections.singleton(GameComMedia.SHELF);
                 try (ZipFile zip=new ZipFile(f,StandardCharsets.ISO_8859_1)) {
                     if (BuildConfig.HIPTOP_PROBE && (HiptopPackage.simulator(zip) || HiptopPackage.wrapped(zip) != null))
@@ -268,7 +268,7 @@ public final class HandheldFormat {
                     if (BuildConfig.GAMEWATCH_PROBE && BuildConfig.GAMEKING_PROBE
                             && zip.stream().anyMatch(e -> !e.isDirectory() && BallSet.region(e.getName()))) return Collections.singleton(40);
                     if (BuildConfig.GAMEWATCH_PROBE && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".mgw"))) return Collections.singleton(40);
-                    if (BuildConfig.GAMEKING_PROBE && TamaSet.program(zip,0) != null) return Collections.singleton(39);
+                    if (BuildConfig.TAMAGOTCHI_PROBE && TamaSet.program(zip,0) != null) return Collections.singleton(39);
                     if (BuildConfig.GAMEKING_PROBE && RZoneCartridge.identify(zip) != null) return Collections.singleton(42);
                     if (BuildConfig.GAMEKING_PROBE && LcdMachineSet.TIGER_BATMAN.recognizes(zip)) return Collections.singleton(41);
                     if (BuildConfig.GAMEKING_PROBE && BrickSet.recognizes(zip)) return Collections.singleton(38);

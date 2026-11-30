@@ -15,3 +15,7 @@ bash engines/coolbar/build-native.sh coolbaremu-android/arm64-v8a/coolbaremu_lib
 ```
 
 Enable the module with `-PcoolbarProbe=true` for the combined debug APK. The upstream BSD-3-Clause notice is packaged with the module. Games, firmware and compiled upstream libraries are outside the source tree. [Device checks](../../docs/checks/2026-11-30-coolbar.md)
+
+## Public ARM64 build
+
+Run `bash engines/coolbar/build-public-core.sh /path/to/CoolbarEmu` with the Android NDK and Rust ARM64 target configured. The script uses the pinned v0.2.0 source and the lockfile in this directory. The public inputs carry the generated library, dependency notices and Unifont 15.1.05 license. The matching registry sources, including Symphonia, accompany the release.

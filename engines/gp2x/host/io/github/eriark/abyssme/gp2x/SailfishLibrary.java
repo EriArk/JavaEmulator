@@ -14,10 +14,13 @@ public final class SailfishLibrary extends Gp2xLibrary {
     @Override protected String variant(Properties p) { return p.getProperty("arch","RPM"); }
     @Override protected int firstCardId() { return -865000000; }
     @Override protected String activityName(Properties p) {
-        return "web".equals(p.getProperty("runtime")) ? SailfishWebActivity.class.getName() : super.activityName(p);
+        return !ru.playsoftware.j2meloader.BuildConfig.GP2X_PROBE || "web".equals(p.getProperty("runtime")) ? SailfishWebActivity.class.getName() : super.activityName(p);
     }
     @Override protected String inspect(Context c, File file, String name, Properties info) throws IOException {
         new SailfishRpm(file).install(file.getParentFile(),info);
+        if (!ru.playsoftware.j2meloader.BuildConfig.GP2X_PROBE && !"web".equals(info.getProperty("runtime"))) {
+            throw new IOException("This RPM needs the native Sailfish guest. This edition runs local web games.");
+        }
         return SourceIdentity.sha256(file);
     }
 }

@@ -4,3 +4,14 @@ android {
     compileSdk 34
     defaultConfig { minSdk 29 }
 }
+
+if (project.findProperty('platformRelease') == 'true') {
+    android.sourceSets.main.jniLibs.srcDir rootProject.file('build/psion/epoc-jni')
+    def sticker = tasks.register('prepareEpocSticker', Copy) {
+        from rootProject.file('design-concepts/platform-stickers/psion5.webp')
+        into layout.buildDirectory.dir('generated/art/drawable-nodpi')
+        rename { 'sticker_psion3.webp' } // The gallery uses one resource ID for both Psion runtimes.
+    }
+    android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/art')
+    tasks.named('preBuild').configure { dependsOn sticker }
+}

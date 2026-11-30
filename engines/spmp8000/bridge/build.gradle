@@ -17,3 +17,11 @@ def stickers = tasks.register('prepareSpmpStickers', Sync) {
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
 tasks.named('preBuild').configure { dependsOn stickers }
+
+if (project.findProperty('platformRelease') == 'true') {
+    android.sourceSets.main.assets.srcDir rootProject.file('build/spmp8000/publicAssets')
+    tasks.named('preBuild').configure { doFirst {
+        if (!rootProject.file('build/spmp8000/publicAssets/licenses/spmp8000/dependency-notices.txt').isFile())
+            throw new GradleException('Restore the spmp8000 public inputs before building')
+    } }
+}

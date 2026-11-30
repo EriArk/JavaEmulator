@@ -1,0 +1,13 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.sailfish.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+}
+def sticker = tasks.register('prepareSailfishSticker', Copy) {
+    from rootProject.file('design-concepts/platform-stickers/sailfish.webp')
+    into layout.buildDirectory.dir('generated/art/drawable-nodpi')
+    rename { 'sticker_' + it }
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/art')
+tasks.named('preBuild').configure { dependsOn sticker }
