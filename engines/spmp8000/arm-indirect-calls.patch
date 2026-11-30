@@ -1,0 +1,47 @@
+diff --git a/crates/spmp8000emu-core/src/arm_cpu.rs b/crates/spmp8000emu-core/src/arm_cpu.rs
+index 90fdcef..d7428c8 100644
+--- a/crates/spmp8000emu-core/src/arm_cpu.rs
++++ b/crates/spmp8000emu-core/src/arm_cpu.rs
+@@ -374,7 +374,7 @@ impl ArmCpu {
+             return Ok(CpuResult::Continue);
+         }
+ 
+-        if (instr & 0x0FFFFFF0) == 0x012FFF10 {
++        if matches!(instr & 0x0FFF_FFF0, 0x012F_FF10 | 0x012F_FF30) {
+             return self.execute_branch_exchange(instr);
+         }
+ 
+@@ -833,7 +833,10 @@ impl ArmCpu {
+         if self.thumb_mode {
+             return Err(CpuError::InvalidInstruction(instr));
+         }
+-        self.regs.pc = target & !1;
++        if instr & 0x20 != 0 {
++            self.regs.lr = self.regs.pc;
++        }
++        self.regs.pc = target & !3;
+         Ok(CpuResult::Continue)
+     }
+     /// Execute branch instruction
+@@ -1098,6 +1101,21 @@ mod tests {
+         assert_eq!(cpu.regs.r3, 0xFFFF_FFFF);
+     }
+ 
++    #[test]
++    fn blx_lr_calls_the_original_target_and_bx_lr_returns_to_the_caller() {
++        let mut cpu = ArmCpu::new().unwrap();
++        let mut memory = Memory::new();
++        memory.init_default().unwrap();
++        memory.write_u32(0x1000, 0xe12f_ff3e).unwrap(); // BLX LR
++        memory.write_u32(0x2000, 0xe12f_ff1e).unwrap(); // BX LR
++        cpu.regs.pc = 0x1000;
++        cpu.regs.lr = 0x2000;
++        cpu.step(&mut memory).unwrap();
++        assert_eq!((cpu.regs.pc, cpu.regs.lr), (0x2000, 0x1004));
++        cpu.step(&mut memory).unwrap();
++        assert_eq!((cpu.regs.pc, cpu.regs.lr), (0x1004, 0x1004));
++    }
++
+     #[test]
+     fn test_condition_check() {
+         let mut cpu = ArmCpu::new().unwrap();

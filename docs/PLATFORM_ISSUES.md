@@ -148,13 +148,13 @@ The Rdx expansion covers games for portable devices that can be played without a
 
 | Candidate | Task | Next gate |
 | --- | --- | --- |
-| SPMP8000 / WooBooKong | [#143](https://github.com/EriArk/JavaEmulator/issues/143) | BSD-3 Rust/libretro; native NGame1.0 games |
+| SPMP8000 / WooBooKong | [#143](https://github.com/EriArk/JavaEmulator/issues/143) | [Standalone ARM64 check](checks/2026-11-30-spmp8000.md). Native MIDI works. xrick stops at file open. Awaiting a stock-ABI game for comparison. |
 | LavaX | [#144](https://github.com/EriArk/JavaEmulator/issues/144) | GPL-2.0-or-later Rust/libretro; LAV/PAC |
 | BBK electronic dictionary / Wenquxing (WQX) | [#145](https://github.com/EriArk/JavaEmulator/issues/145) | Two candidate ecosystems; verify independent game catalogs and LavaX overlap |
 | TI-Nspire | [#146](https://github.com/EriArk/JavaEmulator/issues/146) | Firebird GPLv3, Android; confirm games per model |
 | Sharp Zaurus | [#147](https://github.com/EriArk/JavaEmulator/issues/147) | Frond GPLv3+ and existing Linux guest path; Qtopia native games |
 | Additional LeapFrog handhelds | [#148](https://github.com/EriArk/JavaEmulator/issues/148) | Start with Didj, Leapster Explorer and RockIt Twist. Ribbit reserves all rights. |
 
-**Near-term priority:** [SnowFish #124 now has a private Retroid shelf](checks/2026-11-30-snowfish.md#installed-android-library). [Mythroad #59 has a private Retroid shelf](checks/2026-11-30-mythroad.md). [Coolbar #122 has a private Retroid shelf](checks/2026-11-30-coolbar.md). [ExEn #60 runs Crazy Cobra on Retroid](checks/2026-11-30-exen.md). The [native bada check](checks/2026-11-30-badanaut.md) is pending HLE reuse permission and a working OSP game. The next new handheld candidate is SPMP8000 / WooBooKong (#143). Preserve existing PocketHLE/DoJa/WPR/Flash/MAME/Linux/PDA backends unless comparative Retroid testing warrants changes. No new release or runtime implementation is claimed by this planning update.
+**Near-term priority:** [SnowFish #124 now has a private Retroid shelf](checks/2026-11-30-snowfish.md#installed-android-library). [Mythroad #59 has a private Retroid shelf](checks/2026-11-30-mythroad.md). [Coolbar #122 has a private Retroid shelf](checks/2026-11-30-coolbar.md). [ExEn #60 runs Crazy Cobra on Retroid](checks/2026-11-30-exen.md). The [native bada check](checks/2026-11-30-badanaut.md) is pending HLE reuse permission and a working OSP game. [SPMP8000 / WooBooKong](checks/2026-11-30-spmp8000.md) awaits a playable original package. LavaX (#144) follows it in the expansion queue. Preserve existing PocketHLE/DoJa/WPR/Flash/MAME/Linux/PDA backends unless comparative Retroid testing warrants changes. No new release or runtime implementation is claimed by this planning update.
 
 Existing engine issues updated: #59, #61, #64, #65, #66, #75, #76, #77, #78, #85, #89, #93, #94, #95, #102, #118, #122, #124, #139. See #142 for all 23 original URLs, individual core alternatives and common acceptance. New exhibits require authored history and approved imagery under #141; never substitute test reports for historical narratives.

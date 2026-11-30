@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - SPMP8000 standalone core
+
+**Experimental.** Added a pinned ARM64 build with register-indirect ARM calls and optional user-supplied MIDI instruments. A native diagnostic produced sound on Retroid. xrick still stops before its first game screen. [Device results](docs/checks/2026-11-30-spmp8000.md)
+
 ## 2026-11-30 - Samsung Wave game imports
 
 **Unreleased source and private ARM64 build.** The Samsung bada shelf accepts Marmalade archives with the OAP extension. Native OSP archives now show a specific compatibility message. Existing ZIP and RAR games continue to use their original library entries and saves. [Import and standalone engine checks](docs/checks/2026-11-30-badanaut.md)

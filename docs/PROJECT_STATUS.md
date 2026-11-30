@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Sunplus SPMP8000 (2026-11-30, standalone ARM64 evaluation)
+
+A native MIDI diagnostic produced audio on Retroid with software synthesis and with optional original instrument samples. The rebuilt core fixes ARM indirect calls. The xrick port still stops during file access, before gameplay. The private launcher remains at **73 of the original 84** planned systems and profiles. [Retroid results](checks/2026-11-30-spmp8000.md)
+
 ## Samsung bada native package recognition (2026-11-30, private combined ARM64 build)
 
 The Wave shelf accepts ZIP-based OAP files and distinguishes native ARM packages from playable Marmalade games. BadaDoom entered the game thread in two standalone Badanaut builds on Retroid, then stopped before rendering. The original HLE author and Badanaut maintainer have been asked for reuse permission. [Device results](checks/2026-11-30-badanaut.md)

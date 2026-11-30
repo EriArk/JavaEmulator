@@ -1,0 +1,278 @@
+diff --git a/crates/spmp8000emu-core/src/audio_engine.rs b/crates/spmp8000emu-core/src/audio_engine.rs
+index ccd6b48..3a8b9a6 100644
+--- a/crates/spmp8000emu-core/src/audio_engine.rs
++++ b/crates/spmp8000emu-core/src/audio_engine.rs
+@@ -62,6 +62,8 @@ pub struct AudioEngine {
+     buffer: Vec<i16>,
+     resource_playbacks: HashMap<u32, Playback>,
+     volume: f32,
++    #[serde(skip)]
++    pub(crate) tone_bank: Vec<u8>,
+ }
+ 
+ impl AudioEngine {
+@@ -74,6 +76,7 @@ impl AudioEngine {
+             buffer: Vec::new(),
+             resource_playbacks: HashMap::new(),
+             volume: 1.0,
++            tone_bank: Vec::new(),
+         }
+     }
+ 
+@@ -119,7 +122,7 @@ impl AudioEngine {
+                 resource_type,
+                 repeat,
+                 data,
+-            } => match decode_resource(resource_type, &data, self.sample_rate) {
++            } => match decode_resource(resource_type, &data, self.sample_rate, &self.tone_bank) {
+                 Ok(samples) if !samples.is_empty() => {
+                     log::debug!(
+                         "Decoded audio resource type {} to {} stereo frames",
+diff --git a/crates/spmp8000emu-core/src/audio_resource.rs b/crates/spmp8000emu-core/src/audio_resource.rs
+index 8cb4d32..c7b6b67 100644
+--- a/crates/spmp8000emu-core/src/audio_resource.rs
++++ b/crates/spmp8000emu-core/src/audio_resource.rs
+@@ -1,5 +1,5 @@
+ use crate::memory::Memory;
+-use crate::tone_library::{ToneLibrary, ToneSample, EMBEDDED_TONE_LIBRARY};
++use crate::tone_library::{ToneLibrary, ToneSample};
+ use serde::{Deserialize, Serialize};
+ 
+ pub(crate) const RESOURCE_TYPE_WAV: u32 = 1;
+@@ -63,10 +63,11 @@ pub(crate) fn decode_resource(
+     resource_type: u32,
+     data: &[u8],
+     output_rate: u32,
++    bank: &[u8],
+ ) -> Result<Vec<i16>, String> {
+     match resource_type {
+         RESOURCE_TYPE_WAV => decode_wav(data, output_rate),
+-        RESOURCE_TYPE_MIDI => render_midi(data, output_rate),
++        RESOURCE_TYPE_MIDI => render_midi(data, output_rate, bank),
+         _ => Err(format!("unsupported audio resource type {resource_type}")),
+     }
+ }
+@@ -214,14 +215,14 @@ struct MidiEvent {
+     message: MidiMessage,
+ }
+ 
+-fn render_midi(data: &[u8], sample_rate: u32) -> Result<Vec<i16>, String> {
++fn render_midi(data: &[u8], sample_rate: u32, bank: &[u8]) -> Result<Vec<i16>, String> {
+     if sample_rate == 0 {
+         return Err("invalid MIDI output sample rate".to_string());
+     }
+     let (ticks_per_quarter, mut events) = parse_midi(data)?;
+     events.sort_by_key(|event| (event.tick, event.order));
+ 
+-    let mut synth = MidiSynth::new(sample_rate);
++    let mut synth = MidiSynth::new(sample_rate, bank);
+     let mut output = Vec::new();
+     let mut current_tick = 0u64;
+     let mut tempo = 500_000u32;
+@@ -468,13 +469,13 @@ impl Default for MidiChannel {
+ }
+ 
+ #[derive(Debug)]
+-struct MidiVoice {
++struct MidiVoice<'a> {
+     channel: u8,
+     note: u8,
+     program: u8,
+     velocity: f32,
+     phase: f64,
+-    tone_sample: Option<ToneSample<'static>>,
++    tone_sample: Option<ToneSample<'a>>,
+     sample_finished: bool,
+     age: usize,
+     release_remaining: Option<usize>,
+@@ -484,19 +485,18 @@ struct MidiVoice {
+ }
+ 
+ #[derive(Debug)]
+-struct MidiSynth {
++struct MidiSynth<'a> {
+     sample_rate: u32,
+-    tone_library: ToneLibrary<'static>,
++    tone_library: Option<ToneLibrary<'a>>,
+     channels: [MidiChannel; 16],
+-    voices: Vec<MidiVoice>,
++    voices: Vec<MidiVoice<'a>>,
+ }
+ 
+-impl MidiSynth {
+-    fn new(sample_rate: u32) -> Self {
++impl<'a> MidiSynth<'a> {
++    fn new(sample_rate: u32, bank: &'a [u8]) -> Self {
+         Self {
+             sample_rate,
+-            tone_library: ToneLibrary::new(EMBEDDED_TONE_LIBRARY)
+-                .expect("embedded tone library must be valid"),
++            tone_library: ToneLibrary::new(bank),
+             channels: [MidiChannel::default(); 16],
+             voices: Vec::new(),
+         }
+@@ -526,9 +526,11 @@ impl MidiSynth {
+         self.note_off(channel, note);
+         let program = self.channels[usize::from(channel)].program;
+         let tone_sample = if channel == 9 {
+-            self.tone_library.percussion_sample(note)
++            self.tone_library
++                .and_then(|library| library.percussion_sample(note))
+         } else {
+-            self.tone_library.melodic_sample(program, note)
++            self.tone_library
++                .and_then(|library| library.melodic_sample(program, note))
+         };
+         let percussion_length =
+             (channel == 9 && tone_sample.is_none()).then_some((self.sample_rate / 4) as usize);
+@@ -611,7 +613,7 @@ impl MidiSynth {
+     }
+ }
+ 
+-impl MidiVoice {
++impl<'a> MidiVoice<'a> {
+     fn envelope(&self, sample_rate: u32) -> f32 {
+         let attack_length = (sample_rate / 100).max(1) as usize;
+         let attack = if self.channel == 9 {
+@@ -642,7 +644,7 @@ impl MidiVoice {
+         sample
+     }
+ 
+-    fn next_tone_sample(&mut self, tone_sample: ToneSample<'static>, output_rate: u32) -> f32 {
++    fn next_tone_sample(&mut self, tone_sample: ToneSample<'a>, output_rate: u32) -> f32 {
+         if self.sample_finished || tone_sample.data.is_empty() {
+             return 0.0;
+         }
+@@ -810,7 +812,7 @@ mod tests {
+ 
+     #[test]
+     fn renders_standard_midi_as_non_silent_stereo() {
+-        let rendered = render_midi(&test_midi(), 8_000).unwrap();
++        let rendered = render_midi(&test_midi(), 8_000, &[]).unwrap();
+ 
+         assert!(rendered.len() >= 8_000);
+         assert!(rendered.iter().any(|sample| *sample != 0));
+@@ -819,7 +821,7 @@ mod tests {
+ 
+     #[test]
+     fn midi_voices_use_embedded_tone_samples() {
+-        let mut synth = MidiSynth::new(22_050);
++        let mut synth = MidiSynth::new(22_050, crate::tone_library::EMBEDDED_TONE_LIBRARY);
+         synth.handle(MidiMessage::Program {
+             channel: 0,
+             program: 48,
+diff --git a/crates/spmp8000emu-core/src/emulator.rs b/crates/spmp8000emu-core/src/emulator.rs
+index 6e15a2c..9cb2e39 100644
+--- a/crates/spmp8000emu-core/src/emulator.rs
++++ b/crates/spmp8000emu-core/src/emulator.rs
+@@ -487,12 +487,18 @@ impl Emulator {
+             exit_requested: state.exit_requested,
+         };
+         replacement.set_config(self.config.clone());
++        replacement.audio.tone_bank = std::mem::take(&mut self.audio.tone_bank);
+         *self = replacement;
+         self.sync_cheat_freezes();
+         log::info!("Emulator state restored");
+         Ok(())
+     }
+ 
++    /// Optional original instrument samples supplied by the frontend at game load.
++    pub fn set_tone_bank(&mut self, data: Vec<u8>) {
++        self.audio.tone_bank = data;
++    }
++
+     fn content_crc32(&self) -> u32 {
+         crc32fast::hash(&self.boot_code)
+     }
+@@ -526,6 +532,7 @@ impl Emulator {
+         self.memory.copy_state_from(&replacement.memory)?;
+         std::mem::swap(&mut self.memory, &mut replacement.memory);
+         replacement.cheats = self.cheats.clone();
++        replacement.audio.tone_bank = std::mem::take(&mut self.audio.tone_bank);
+         *self = replacement;
+         self.sync_cheat_freezes();
+         log::info!("Emulator reset");
+@@ -667,6 +674,7 @@ mod tests {
+     #[test]
+     fn reset_rebuilds_runtime_state_and_preserves_configuration() {
+         let mut emu = test_emulator(37);
++        emu.set_tone_bank(vec![42]);
+         let initial_trampoline = emu.memory.read_u32(FUNC_TABLE_BASE).unwrap();
+         let ram_pointer = emu.memory.system_ram_mut().unwrap().as_mut_ptr();
+         let vram_pointer = emu.memory.video_ram_mut().unwrap().as_mut_ptr();
+@@ -714,6 +722,7 @@ mod tests {
+ 
+         emu.reset().unwrap();
+ 
++        assert_eq!(emu.audio.tone_bank, [42]);
+         assert!(!emu.is_running());
+         assert!(!emu.should_exit());
+         assert_eq!(emu.get_tick_count(), 0);
+@@ -904,7 +913,9 @@ mod tests {
+         let mut state = vec![0u8; emu.serialize_size()];
+         emu.serialize(&mut state).unwrap();
+         emu.reset().unwrap();
++        emu.set_tone_bank(vec![17]);
+         emu.deserialize(&state).unwrap();
++        assert_eq!(emu.audio.tone_bank, [17]);
+ 
+         assert!(emu.cpu.thumb_mode);
+         assert_eq!(emu.cpu.instruction_count, 123_456);
+diff --git a/crates/spmp8000emu-core/src/tone_library.rs b/crates/spmp8000emu-core/src/tone_library.rs
+index ba1b691..d9f4d2d 100644
+--- a/crates/spmp8000emu-core/src/tone_library.rs
++++ b/crates/spmp8000emu-core/src/tone_library.rs
+@@ -5,6 +5,7 @@ const PERCUSSION_PATCH_BASE: usize = 128;
+ const MAX_ALIAS_DEPTH: usize = 16;
+ const MAX_ZONE_COUNT: usize = 32;
+ 
++#[cfg(test)]
+ pub(crate) const EMBEDDED_TONE_LIBRARY: &[u8] = include_bytes!("../assets/tonelib.bin");
+ 
+ #[derive(Debug, Clone, Copy)]
+diff --git a/crates/spmp8000emu-libretro/src/libretro/api.rs b/crates/spmp8000emu-libretro/src/libretro/api.rs
+index 4ba62de..37f75f8 100644
+--- a/crates/spmp8000emu-libretro/src/libretro/api.rs
++++ b/crates/spmp8000emu-libretro/src/libretro/api.rs
+@@ -17,6 +17,33 @@ use std::ptr;
+ 
+ const PERFORMANCE_LEVEL: u32 = 4;
+ 
++fn load_system_tones() -> Vec<u8> {
++    use std::io::Read;
++    let mut dir: *const c_char = ptr::null();
++    if !callbacks::environment(
++        RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY,
++        ptr::addr_of_mut!(dir).cast(),
++    ) || dir.is_null()
++    {
++        return Vec::new();
++    }
++    let Ok(dir) = (unsafe { CStr::from_ptr(dir) }).to_str() else {
++        return Vec::new();
++    };
++    let path = std::path::Path::new(dir)
++        .join("spmp8000")
++        .join("tonelib.bin");
++    let Ok(file) = std::fs::File::open(path) else {
++        return Vec::new();
++    };
++    const LIMIT: u64 = 8 * 1024 * 1024;
++    let mut bytes = Vec::new();
++    if file.take(LIMIT + 1).read_to_end(&mut bytes).is_err() || bytes.len() as u64 > LIMIT {
++        return Vec::new();
++    }
++    bytes
++}
++
+ /// Global emulator instance
+ static mut EMULATOR: Option<Emulator> = None;
+ 
+@@ -196,6 +223,7 @@ pub extern "C" fn retro_load_game(info: *const retro_game_info) -> bool {
+         // Create emulator instance
+         match Emulator::from_path_with_config(std::path::PathBuf::from(path), config) {
+             Ok(mut emu) => {
++                emu.set_tone_bank(load_system_tones());
+                 let (width, height) = emu.get_resolution();
+                 log::info!("Game loaded: {} ({}x{})", path, width, height);
+                 emu.start();
