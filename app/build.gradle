@@ -58,8 +58,8 @@ android {
         if (armv7) ndk { abiFilters 'armeabi-v7a' }
         minSdk MIN_SDK
         targetSdk TARGET_SDK
-        versionCode 325
-        versionName "0.8.0-beta.1"
+        versionCode 326
+        versionName "0.8.0-beta.2"
         resValue 'string', 'app_name', rootProject.name
         // Legacy build flag retained for old test/source consumers. All builds are adaptive.
         buildConfigField 'boolean', 'HANDHELD_MODE', 'false'
@@ -421,6 +421,9 @@ dependencies { implementation project(':storage-core') }
 
 if (providers.gradleProperty('platformRelease').orNull == 'true') {
     android.variantFilter { variant -> variant.ignore = variant.flavors*.name != ['fdroid'] }
+    ['PLAYDATE_PROBE', 'TIZEN_PROBE', 'LAVAX_PROBE'].each { field ->
+        android.defaultConfig.buildConfigField 'boolean', field, 'true'
+    }
     android.defaultConfig.buildConfigField 'boolean', 'ASHA_PROBE', 'true'
     android.packagingOptions.jniLibs.useLegacyPackaging = true
     gradle.ext.releaseHandhelds.each { name ->

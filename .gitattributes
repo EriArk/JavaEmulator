@@ -46,3 +46,6 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers/sailfish.webp -export-ignore
 /design-concepts/platform-stickers/spmp8000.webp -export-ignore
 /design-concepts/platform-stickers/lavax.webp -export-ignore
+/design-concepts/platform-stickers/README.md -export-ignore
+/design-concepts/platform-stickers/playdate.webp -export-ignore
+/design-concepts/platform-stickers/tizen.webp -export-ignore

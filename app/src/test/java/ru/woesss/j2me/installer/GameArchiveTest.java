@@ -58,7 +58,7 @@ public class GameArchiveTest {
     @Test public void missingSelectionAndNonGamesAreRejected() throws Exception {
         for (boolean seven : new boolean[]{false, true}) {
             try { GameArchive.list(archive(seven, "readme.txt")); fail(); }
-            catch (IOException expected) { assertTrue(expected.getMessage().contains("JAR or MPN")); }
+            catch (IOException expected) { assertTrue(expected.getMessage().contains("JAR, KJX or MPN")); }
             File output = new File(files.getRoot(), "never-created");
             try { GameArchive.extract(archive(seven, "game.mpn"), "other.mpn", output); fail(); }
             catch (IOException expected) { }
