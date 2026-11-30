@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## TTPCom WGE (2026-11-30, historical research)
+
+TTPCom’s archived catalog identifies 19 games. Toshiba and Panasonic document retail handset editions. The original SDK installer and a handset game binary are still needed to establish the loader format and test execution. The private combined build has 68 shelves out of 84 planned systems and profiles. [Vendor records and fixture search](checks/2026-11-30-wge.md)
+
 ## Danger Hiptop / Sidekick (2026-11-30, private combined ARM64 build)
 
 Shelf 68 imports original handset BNDLs and simulator JARs. The separately installed system pack includes shared SDK maps. LED Football reached a tackle with audible output and Predictoball responded to its virtual trackball. Train opened its timetable. The shared game screen supplies controller mapping, touch controls, graphics settings and a guest-frame FPS counter. The installed packages, data and settings passed isolated backup/restore. Availability is limited to the private combined build and the source adapter. [Inputs and device checks](checks/2026-11-30-hiptop.md#private-android-shelf)

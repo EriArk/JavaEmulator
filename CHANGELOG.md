@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - TTPCom WGE identification
+
+**Research.** Identified the native ARM game platform in TTPCom’s engineering presentation, matched games to the Toshiba TS222i and Panasonic EB-G51M manuals, and recovered the vendor catalog and SDK registration page. Handset package inspection and gameplay remain pending. [Research record](docs/checks/2026-11-30-wge.md)
+
 ## 2026-11-30 - Danger Hiptop / Sidekick library
 
 **Unreleased source and private combined build.** Added shelf 68 for Danger games, single-game ZIP import, a system-pack picker, native card artwork, shared touch and controller profiles, keyboard input, graphics, FPS and library backup. V1.d games resolve handset calls at runtime using a common SDK map. LED Football and Predictoball ran from original phone packages on the USB Retroid. Train ran from its simulator JAR. [Device evidence](docs/checks/2026-11-30-hiptop.md#private-android-shelf)

@@ -37,3 +37,7 @@ The Retroid test ran under a temporary shell directory, outside the installed ap
 | **Tiny Arcade** | The official SD collection includes ColorMonster, CutieCritters, Hecubus, Flappy Birdz and MicroVektoRoids. Use a native game directory with assets, for example CutieCritters. It runs on TinyScreen+ hardware. A suitable reusable host for this board's display, joystick, audio and SD loader is still unidentified. Reassess with the SAMD21 work for META. [Manufacturer's game files](https://github.com/TinyCircuits/TinyCircuits-Tiny-Arcade-Games/tree/master/Tiny-Arcade-All-Games) · [Device and loader](https://learn.tinycircuits.com/Help/Tiny-Arcade-DIY-Kit_Menu-Update/) |
 
 For every new adapter the remaining device work includes the normal AbyssME library import, shared display settings, touch layout, physical remapping, game saves and backup/restore. All packaged games remain separate from the emulator. The next Arduboy check can use the upstream fixtures without a maintainer-supplied ROM.
+
+## PicoSystem firmware check (30 November 2026)
+
+The [Invader author's firmware](https://github.com/lummi01/Picosystem-Invader/blob/cd93bfb146352a9321a13c3cff288ea50e9a9c9e/invader.uf2) is 314,880 bytes (SHA-256 `aa7738fa61d9273bf5b5263de23a937601e81bbdd9c1676ed7323c1aaf71b521`). All 615 UF2 blocks passed magic, payload length, numbering and RP2040 family-ID checks. They cover consecutive 256-byte addresses from `0x10000000` through `0x100266ff`. This supplies a real firmware input for the next engine test. Boot, display, audio and controls remain untested.
