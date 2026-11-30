@@ -1,0 +1,5 @@
+fe42c489d767d39ea85c51f629735d95eaff172d611701ca5357d9c92aa69279  AbyssME-0.9.0-beta.1-armv7.apk
+08f6e65b57ca2fd1bc8b1e585d9c5cb06becf9df3ea1353712549ec263ae49e3  AbyssME-0.9.0-beta.1.apk
+37e21e9698928458ff609afcca10e8b599efb4ddf755f9bb6017c0d309a1921f  AbyssME-0.9.0-beta.1-app-source.zip
+624c7e0d92ee33bceed6524f49c06a30e6870f189da58faab247b178f23efcc3  AbyssME-0.9.0-beta.1-lavax-inputs.zip
+ff23c4ffff627e5b33382619cd6080adaacc9b64852d7ca97893eb98189fd598  AbyssME-0.9.0-beta.1-lavax-sources.zip
