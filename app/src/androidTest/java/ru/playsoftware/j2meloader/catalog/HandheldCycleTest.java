@@ -240,6 +240,45 @@ public class HandheldCycleTest {
         verifyInstalledArchive(18, "webos", "game.ipk");
     }
 
+    @Test public void badaNativeAndMarmaladeRouting() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.BADA_PROBE);
+        File fixture = new File(files, "bada-native");
+        Assume.assumeTrue(new File(fixture, "native.zip").isFile());
+        Uri nativeGame = Uri.fromFile(new File(fixture, "native.zip"));
+        assertEquals(Collections.singleton(67), HandheldFormat.detect(c, nativeGame, "game.zip"));
+        assertEquals(Collections.singleton(67), HandheldFormat.detect(c, nativeGame, "game.OAP"));
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(67);
+        int before = provider.read(c).size();
+        try {
+            provider.install(c, nativeGame);
+            fail("The Marmalade runner must not install an OSP-only game");
+        } catch (IOException expected) { assertTrue(expected.toString(), expected.getMessage().contains("OSP")); }
+        assertEquals(before, provider.read(c).size());
+        File unrelated = new File(work, "unrelated.oap");
+        try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(unrelated));
+             ZipFile real = new ZipFile(new File(fixture, "native.zip"))) {
+            zip.putNextEntry(new ZipEntry("wave/Info/manifest.xml"));
+            zip.write("<Manifest/>".getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+            zip.putNextEntry(new ZipEntry("wave/Bin/Simulator.exe"));
+            zip.write(new byte[]{'M', 'Z'});
+            zip.putNextEntry(new ZipEntry("another/Bin/Device.exe"));
+            try (DataInputStream elf = new DataInputStream(real.getInputStream(real.getEntry("Bin/BadaDoomApp.exe")))) {
+                byte[] header = new byte[52];
+                elf.readFully(header);
+                zip.write(header);
+            }
+        }
+        assertTrue(HandheldFormat.detect(c, Uri.fromFile(unrelated), unrelated.getName()).isEmpty());
+        Uri marmalade = Uri.fromFile(new File(fixture, "slam.oap"));
+        assertTrue(HandheldFormat.candidate("SLAM.OAP"));
+        assertEquals(Collections.singleton(67), HandheldFormat.detect(c, marmalade, "slam.oap"));
+        provider.install(c, marmalade);
+        int installed = provider.read(c).size();
+        provider.install(c, marmalade);
+        assertEquals(installed, provider.read(c).size());
+        verifyInstalledArchive(67, "bada", "game.zip");
+    }
+
     @Test public void badaGameBackups() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.BADA_PROBE);
         verifyInstalledArchive(67, "bada", "game.zip");

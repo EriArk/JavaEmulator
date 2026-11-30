@@ -1,6 +1,6 @@
 # Samsung bada Marmalade games
 
-The optional private ARM64 module opens original ZIP and RAR packages with an S3E game in the Data directory and bada application manifests in Info. It reads the manifest title and icon, keeps a game-specific save directory and uses the common game screen, settings, controller touch zones and frame counter. The S3E runner uses an offscreen EGL surface for the guest. Android receives completed frames over a pipe. Games do not need a Samsung SDK, firmware or network connection. Native OSP applications require a separate implementation.
+The optional private ARM64 module opens original ZIP, ZIP-based OAP and RAR packages with an S3E game in the Data directory and bada application manifests in Info. It reads the manifest title and icon, keeps a game-specific save directory and uses the common game screen, settings, controller touch zones and frame counter. The S3E runner uses an offscreen EGL surface for the guest. Android receives completed frames over a pipe. Games do not need a Samsung SDK, firmware or network connection. The importer recognizes an ARM32 executable and matching Info directory in native OSP packages and explains the missing engine. [Separate Badanaut device evaluation](../../docs/checks/2026-11-30-badanaut.md).
 
 ## Preparing the private build
 

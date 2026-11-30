@@ -35,8 +35,11 @@ public final class BadaLibrary extends ManagedGameLibrary {
             }
         }
         try (ZipFile zip = new ZipFile(file)) {
-            String prefix = BadaPackage.root(zip);
-            if (prefix == null) throw new IOException("Choose a bada package containing Data/*.s3e and its Info manifests");
+            BadaPackage wave = BadaPackage.inspect(zip);
+            if (wave == null) throw new IOException("Choose a Samsung bada game package.");
+            String prefix = wave.marmaladeRoot;
+            if (prefix == null)
+                throw new IOException("This game uses native Samsung bada APIs (OSP). The installed engine supports Marmalade games.");
             String icon = "Application.png";
             try (InputStream in = zip.getInputStream(zip.getEntry(prefix + "Info/application.xml"))) {
                 XmlPullParser xml = Xml.newPullParser();

@@ -6,25 +6,70 @@ import android.net.Uri;
 import java.io.*;
 import java.nio.file.Files;
 import java.util.Enumeration;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 /** Recognizes a Wave application at the archive root or inside a distributor's folder. */
 public final class BadaPackage {
-    private BadaPackage() {}
-    public static String root(ZipFile zip) {
+    /** Null for native OSP. A non-null root locates the playable Marmalade package. */
+    public final String marmaladeRoot;
+    private BadaPackage(String marmaladeRoot) { this.marmaladeRoot = marmaladeRoot; }
+
+    /** Match manifests and payloads under one package prefix, even inside a wrapper directory. */
+    public static BadaPackage inspect(ZipFile zip) throws IOException {
+        Set<String> nativeRoots = new HashSet<>();
+        List<ZipEntry> executables = new ArrayList<>();
         Enumeration<? extends ZipEntry> entries = zip.entries();
         while (entries.hasMoreElements()) {
-            String path = entries.nextElement().getName();
-            String manifest = "Info/application.xml";
-            if (!path.equals(manifest) && !path.endsWith("/" + manifest)) continue;
-            String prefix = path.substring(0, path.length() - manifest.length());
-            if (zip.getEntry(prefix + "Info/manifest.xml") != null && zip.stream().anyMatch(e ->
-                    e.getName().startsWith(prefix + "Data/") && e.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".s3e")))
-                return prefix;
+            ZipEntry entry = entries.nextElement();
+            if (entry.isDirectory()) continue;
+            String path = entry.getName();
+            String lower = path.toLowerCase(Locale.ROOT);
+            if (lower.endsWith(".s3e")) {
+                // The S3E installer reads these manifest and directory names verbatim.
+                String absolute = "/" + path;
+                for (int data = absolute.indexOf("/Data/"); data >= 0; data = absolute.indexOf("/Data/", data + 1)) {
+                    String prefix = path.substring(0, data);
+                    if (zip.getEntry(prefix + "Info/application.xml") != null && zip.getEntry(prefix + "Info/manifest.xml") != null)
+                        return new BadaPackage(prefix);
+                }
+            } else {
+                int slash = lower.lastIndexOf('/');
+                if (slash < 0) continue;
+                String dir = lower.substring(0, slash + 1);
+                String leaf = lower.substring(slash + 1);
+                if ((leaf.equals("manifest.xml") || leaf.equals("appinfo.sys")) && inDirectory(dir, "info/"))
+                    nativeRoots.add(dir.substring(0, dir.length() - 5));
+                if (leaf.endsWith(".exe") && inDirectory(dir, "bin/")) executables.add(entry);
+            }
+        }
+        for (ZipEntry exe : executables) {
+            String path = exe.getName().toLowerCase(Locale.ROOT);
+            String root = path.substring(0, path.lastIndexOf('/') + 1 - "bin/".length());
+            if (nativeRoots.contains(root) && armExecutable(zip, exe)) return new BadaPackage(null);
         }
         return null;
     }
+    private static boolean inDirectory(String path, String dir) {
+        return path.equals(dir) || path.endsWith("/" + dir);
+    }
+    private static boolean armExecutable(ZipFile zip, ZipEntry entry) throws IOException {
+        byte[] header = new byte[52];
+        try (DataInputStream in = new DataInputStream(zip.getInputStream(entry))) {
+            in.readFully(header);
+        } catch (EOFException truncated) { return false; }
+        // ELF32, little-endian, executable or shared object, EM_ARM.
+        return header[0] == 0x7f && header[1] == 'E' && header[2] == 'L' && header[3] == 'F'
+                && header[4] == 1 && header[5] == 1 && header[6] == 1
+                && (header[16] == 2 || header[16] == 3) && header[17] == 0
+                && header[18] == 40 && header[19] == 0;
+    }
+
     private static native boolean hasBadaManifest(String source);
     private static native void convertRar(String source, String target) throws IOException;
 

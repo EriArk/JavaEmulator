@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Samsung bada native package recognition (2026-11-30, private combined ARM64 build)
+
+The Wave shelf accepts ZIP-based OAP files and distinguishes native ARM packages from playable Marmalade games. BadaDoom entered the game thread in two standalone Badanaut builds on Retroid, then stopped before rendering. The original HLE author and Badanaut maintainer have been asked for reuse permission. [Device results](checks/2026-11-30-badanaut.md)
+
 ## In-Fusio ExEn (2026-11-30, private combined ARM64 build)
 
 Crazy Cobra reached level 001 on Retroid, with the snake, obstacles, guest melodies and shared FPS display. The library imports original EXN gamelets and their icons, installs the simulator data, and includes game state in backups. This brings the private launcher to **73 of 84** planned systems and profiles. [Gameplay, sound and cold restore](checks/2026-11-30-exen.md)

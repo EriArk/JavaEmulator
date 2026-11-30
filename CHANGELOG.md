@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Samsung Wave game imports
+
+**Unreleased source and private ARM64 build.** The Samsung bada shelf accepts Marmalade archives with the OAP extension. Native OSP archives now show a specific compatibility message. Existing ZIP and RAR games continue to use their original library entries and saves. [Import and standalone engine checks](docs/checks/2026-11-30-badanaut.md)
+
 ## 2026-11-30 - In-Fusio ExEn phone games
 
 **Unreleased adapter and private ARM64 build.** Added an ExEn shelf for original gamelets, with system-file import, game artwork, a handset history card and selectable LCD sizes. Fixed animated playfield sprites in the adapted VM. Crazy Cobra reached its first level on Retroid and restored the snake's position after restarting the app. [Device checks](docs/checks/2026-11-30-exen.md)

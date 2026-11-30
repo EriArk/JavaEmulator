@@ -1733,7 +1733,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 : platform == 70 ? "Add a SnowFish APP, or a ZIP with the game and its companion files. No BIOS is required."
                 : platform == 69 ? "Add a PicoSystem game (.uf2) or a ZIP containing one game."
                 : platform == 68 ? "Add a Danger handset bundle (.bndl) or simulator game (.jar)."
-                : platform == 67 ? "Add a Samsung bada Marmalade game (.zip or .rar). No firmware is needed."
+                : platform == 67 ? "Add a Samsung bada Marmalade game (.zip, .oap or .rar). No firmware is needed."
                 : platform == 66 ? "Add a Windows Phone XNA game (.xap)."
                 : platform == 65 ? "Add a Sailfish OS game package (.rpm)."
                 : platform == 64 ? "Add a MeeGo Harmattan game package (.deb)."
