@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Native Tizen package investigation
+
+**Private device research.** Confirmed original ScummVM TPK installation and window creation on Retroid, and identified a missing OpenGL ES driver in the test guest. Added a host tool for inspecting both generations of native Tizen manifests and their executables. [Device check](docs/checks/2026-11-30-tizen-native.md)
+
 ## 2026-11-30 - Native Palm webOS PDK games
 
 **Private combined ARM64 build, adapter source on main.** The Palm webOS shelf imports original native SDL game IPKs, reads their icons and launches them with touchscreen and remappable gamepad controls. Native games have per-game storage and save states. [Device checks](docs/checks/2026-11-30-webos-pdk.md)

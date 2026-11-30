@@ -13,6 +13,10 @@ The activity reads resources from the widget and runs them in the Android system
 
 A Retroid instrumentation test exercised manifest detection, nested start pages and a backup restore of a widget and its save into an isolated folder. The in-place APK update preserved 169 catalog entries, 155 existing managed cards and 607 previously hashed game-data files. Both game cards show artwork from their manifests. The handheld checks used injected screen and controller events. Device screenshots (local device capture).
 
+## Native TPK research
+
+Run `python3 engines/tizen/inspect_tpk.py path/to/game.tpk` with GNU readelf installed to inspect the package profile and executables. The original ScummVM 1.7.0 mobile TPK opened an OSP window in a separate Tizen 2.2 guest on Retroid. Game rendering still requires a working GLES driver. [Test setup and trace](../../docs/checks/2026-11-30-tizen-native.md)
+
 ## Components and distribution
 
 | Component | Source and availability |

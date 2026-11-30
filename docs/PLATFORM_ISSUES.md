@@ -99,7 +99,7 @@ Already represented in the development build: WIPI/SKVM (#57), Dingoo/Gemei (#89
 | Order | Platform | What determines the effort |
 | ---: | --- | --- |
 | 47 | [Palm webOS · native PDK (#69)](https://github.com/EriArk/JavaEmulator/issues/69) | Commander Keen and SuperTux run on the existing shelf using software SDL 1.2. GLES and system services remain open. [Retroid checks](checks/2026-11-30-webos-pdk.md). |
-| 48 | [Tizen Mobile · native games (#76)](https://github.com/EriArk/JavaEmulator/issues/76) | Trace an ARM `.tpk` and its native platform dependencies. |
+| 48 | [Tizen Mobile · native games (#76)](https://github.com/EriArk/JavaEmulator/issues/76) | [ScummVM 1.7.0 installed and opened an OSP window on Retroid](checks/2026-11-30-tizen-native.md). The RD-PQ guest lacks a working GLES 1.x driver. Verify a game frame and input before integrating TPK launch. |
 | 49 | [BlackBerry 10 / QNX (#71)](https://github.com/EriArk/JavaEmulator/issues/71) | Classify native BAR games and Android-runtime packages separately. A native title needs QNX services. |
 | 50 | [Windows Phone 7 / 8 (#77)](https://github.com/EriArk/JavaEmulator/issues/77) | Identify a managed Silverlight/XNA title and a native title. Each needs its own graphics and runtime path. |
 | 51 | [Samsung bada (#75)](https://github.com/EriArk/JavaEmulator/issues/75) | Trace a native Wave game and its device APIs. Establish a usable Android host. |
