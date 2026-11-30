@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Danger Hiptop / Sidekick library
+
+**Unreleased source and private combined build.** Added shelf 68 for Danger games, single-game ZIP import, a system-pack picker, native card artwork, shared touch and controller profiles, keyboard input, graphics, FPS and library backup. V1.d games resolve handset calls at runtime using a common SDK map. LED Football and Predictoball ran from original phone packages on the USB Retroid. Train ran from its simulator JAR. [Device evidence](docs/checks/2026-11-30-hiptop.md#private-android-shelf)
+
 ## 2026-11-30 - Original Sidekick phone packages on Retroid
 
 **Standalone experiment.** The Hiptop adapter runs V1.d phone packages with their matching SDK linker listings. LED Football reached fourth down and produced recorded sound. Predictoball answered the virtual trackball. Both ran from the handset game code. [Checks and screenshots](docs/checks/2026-11-30-hiptop.md#follow-up-with-original-phone-editions)

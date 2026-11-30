@@ -832,6 +832,57 @@
           "article": "2010 年，三星推出 Wave，这是首款搭载自家 bada 系统的智能手机。bada 的意思是海洋。鲜明的 Super AMOLED 屏幕和 Samsung Apps 商店给原生游戏提供了舞台。三星后来又推出数款 Wave 手机，随后转向其他系统。今天留存下来的游戏，让人得以一窥当年的另一种智能手机体验。"
         }
       }
+    },
+    {
+      "id": "danger",
+      "device": "T-Mobile Sidekick II",
+      "year": "2004",
+      "maker": "Danger",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/danger.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/mondain/hiptop/tree/e5a0f2b617b266eb9faacf10c36c6db93f7d5d70/sdk/examples",
+        "https://github.com/EriArk/JavaEmulator/issues/80"
+      ],
+      "specs": {
+        "software": "Danger OS",
+        "input": "QWERTY"
+      },
+      "copy": {
+        "en": {
+          "headline": "Gaming on the Sidekick",
+          "article": "In 2002, Danger introduced the Hiptop, a device that made continuous mobile communication part of everyday life long before the modern smartphone era. A swivelling display concealed a keyboard, while software and services were closely connected to Danger's infrastructure. Its application catalogue also made room for games. The Sidekick became memorable for its unusual shape and its place in youth culture. Dependence on services that have since changed makes its software heritage an especially interesting preservation challenge."
+        },
+        "es": {
+          "headline": "Jugar en el Sidekick",
+          "article": "El Hiptop de Danger llegó en 2002. Bajo la pantalla giratoria escondía un teclado que permitía pasar de leer un mensaje a escribir con los pulgares. Su catálogo también ofrecía juegos. El teléfono dependía de los servicios de Danger, y conservar hoy ese software exige reconstruir parte del entorno en el que funcionaba."
+        },
+        "pt-BR": {
+          "headline": "Jogos no Sidekick",
+          "article": "Lançado em 2002, o Hiptop da Danger escondia um teclado sob a tela giratória. Era fácil passar da leitura de uma mensagem para a digitação com os polegares. Seu catálogo também incluía jogos. Como o aparelho dependia dos serviços da Danger, preservar esses programas hoje exige reconstruir parte do ambiente em que funcionavam."
+        },
+        "ru": {
+          "headline": "Игры на Sidekick",
+          "article": "В 2002 году Danger предложила Hiptop — устройство, которое сделало постоянное общение частью мобильной жизни задолго до современной эпохи смартфонов. Под поворотным экраном скрывалась клавиатура, а программы и сервисы были тесно связаны с инфраструктурой компании. В каталоге приложений нашлось место и играм. Sidekick особенно запомнился своей необычной формой и молодёжной культурой. Зависимость от давно изменившихся сетевых сервисов делает его программное наследие одной из непростых задач цифрового сохранения."
+        },
+        "fr": {
+          "headline": "Jouer sur le Sidekick",
+          "article": "En 2002, Danger lance le Hiptop. Un mouvement de son écran pivotant révèle un clavier sur lequel on peut répondre à un message avec les pouces. Son catalogue accueille aussi des jeux. La place des services de Danger dans le fonctionnement du téléphone complique aujourd’hui la préservation de ses logiciels."
+        },
+        "de": {
+          "headline": "Spielen auf dem Sidekick",
+          "article": "Danger brachte das Hiptop 2002 auf den Markt. Unter dem schwenkbaren Bildschirm lag eine Tastatur, auf der sich Nachrichten mit beiden Daumen tippen ließen. Der App-Katalog enthielt auch Spiele. Weil das Gerät eng mit den Diensten von Danger verbunden war, müssen für die Erhaltung der Software heute Teile ihrer ursprünglichen Umgebung nachgebildet werden."
+        },
+        "ja": {
+          "headline": "Sidekickで遊ぶ",
+          "article": "2002年にDangerが発売したHiptopは、画面を回すとキーボードが現れ、両手の親指でメッセージを入力できた。アプリのカタログにはゲームも並んだ。端末の機能はDangerのサービスと深く結びついており、当時のソフトを保存するには動作環境の一部を再現する必要がある。"
+        },
+        "zh-CN": {
+          "headline": "在 Sidekick 上玩游戏",
+          "article": "Danger 于 2002 年推出 Hiptop。旋开屏幕就能看到键盘，用户可以用两个拇指回复消息。它的应用目录里也有游戏。由于手机的许多功能依赖 Danger 的服务，今天要保存这些软件，还得重建当年的部分运行环境。"
+        }
+      }
     }
   ]
 }

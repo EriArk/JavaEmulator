@@ -100,7 +100,7 @@ async function main() {
       count++;
     }
   }
-  assert(count === 67, "Expected 67 researched platform cards, found " + count);
+  assert(count === 68, "Expected 68 researched platform cards, found " + count);
   console.log("Validated " + count + " cards × " + locales.length +
     " locales = " + (count * locales.length) + " complete histories");
   console.log("Image paths, source lists, stable IDs, facts and editorial length checks passed.");

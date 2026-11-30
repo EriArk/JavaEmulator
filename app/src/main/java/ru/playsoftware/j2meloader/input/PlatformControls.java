@@ -144,6 +144,10 @@ public final class PlatformControls {
             row(null, A), row(B, null), row(b(KEY_SOFT_LEFT, "C"), b(KEY_CLEAR, "Flash")));
     private static final PlatformControls GAMEBUINO = new PlatformControls("gamebuino", true, row(b(KEY_SOFT_LEFT, "C"), null), row(A, B));
     private static final PlatformControls ARDUBOY = new PlatformControls("arduboy", true, row(A,B));
+    private static final PlatformControls HIPTOP = new PlatformControls("hiptop", true,
+            row(b(KEY_SOFT_LEFT,"Menu"), b(KEY_SOFT_RIGHT,"Done")),
+            row(b(KEY_FIRE,"Trackball"), b(KEY_CLEAR,"Cancel")),
+            row(b('1',"L"), b('3',"R")), row(b('2',"Roll ↑"), b('8',"Roll ↓")));
     private static final PlatformControls BADA = new PlatformControls("bada", false, row(b(KEY_FIRE,"Touch")));
     private static final PlatformControls WP7 = new PlatformControls("wp7", false, row(b(KEY_FIRE,"Touch")));
     private static final PlatformControls IPHONE = new PlatformControls("iphone", false, row(b(KEY_FIRE,"Touch")));
@@ -220,6 +224,7 @@ public final class PlatformControls {
             case "epoch": return EPOCH;
             case "pokitto": return POKITTO;
             case "gamebuino": return GAMEBUINO;
+            case "hiptop": return HIPTOP;
             case "bada": return BADA;
             case "wp7": return WP7;
             case "iphone": return IPHONE;
@@ -272,6 +277,16 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, 32);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, '*');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '#');
+        }
+        if (platform == HIPTOP) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, KEY_SOFT_LEFT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, KEY_CLEAR);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, '1');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '3');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L2, '2');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R2, '8');
         }
         if (platform == WEBOS_PDK) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L2, 'b');

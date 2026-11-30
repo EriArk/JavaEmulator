@@ -213,3 +213,7 @@ The private build stages Reunion's MIT-licensed interpreter host, Unicorn.js ARM
 ## Samsung bada Marmalade (private ARM64 build)
 
 The adapter uses VectorVita's MIT host, Android builds of CPython, Unicorn and Capstone, miniaudio, and the existing libarchive/unarr importer. The private staging step collects the packaged library notices. The Wave sticker retains its CC BY-SA 3.0 attribution. Game packages remain user-supplied. Public binary distribution of this combination remains unreviewed. [Build inputs](../engines/bada/README.md) · [Sticker credit](../design-concepts/platform-stickers/README.md)
+
+## Danger Hiptop / Sidekick
+
+The private shelf uses AbyssME's GPL-3.0-only Android host, package reader and handset ABI adapter. Its separate system pack is built locally from the pinned Re:Danger websim host, Danger SDK libraries/link maps and provisioned Java runtime. Danger's SDK and archived software have separate terms. Upstream host redistribution and binary provenance remain unresolved. The public source and APK packaging exclude the system pack and games. See the [component and input inventory](checks/2026-11-30-hiptop.md).

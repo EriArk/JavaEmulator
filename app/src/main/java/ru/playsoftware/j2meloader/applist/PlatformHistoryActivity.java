@@ -42,7 +42,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             "dingoo-a320", "gemei-a330", "piece", "gp32", "supervision", "mega-duck", "cybiko", "flash-lite",
             "gamate", "gameking", "palm-os", "mre", "palm-webos", "firefox-os", "kaios", "atari-portfolio",
             "pocket-pc", "gizmondo", "iphone-os", "arduboy", "gamebuino", "pokitto", "hartung", "epoch",
-            "thumby", "thumby-color", "espboy", "jsky", "doja", "tizen", "makecode", "microvision", "brick", "tamagotchi", "gamewatch", "tigerlcd", "rzone", "gamecom", "playdate", "pewpew", "picopad", "psion3", "newton", "zodiac", "star", "ezplus", "vsmile", "leapster", "brew", "zeebo", "gp2x", "wiz", "caanoo", "gnex", "blackberry", "pmb887x", "nokiageos", "maemo", "meego", "sailfish", "wp7", "bada"};
+            "thumby", "thumby-color", "espboy", "jsky", "doja", "tizen", "makecode", "microvision", "brick", "tamagotchi", "gamewatch", "tigerlcd", "rzone", "gamecom", "playdate", "pewpew", "picopad", "psion3", "newton", "zodiac", "star", "ezplus", "vsmile", "leapster", "brew", "zeebo", "gp2x", "wiz", "caanoo", "gnex", "blackberry", "pmb887x", "nokiageos", "maemo", "meego", "sailfish", "wp7", "bada", "danger"};
 
     static String cardId(int shelf) { return shelf > 0 && shelf < CARD_IDS.length ? CARD_IDS[shelf] : null; }
 

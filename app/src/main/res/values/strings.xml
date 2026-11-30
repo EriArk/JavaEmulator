@@ -346,4 +346,5 @@
         <item>Soft left</item><item>Soft right</item><item>Action top</item><item>Action left</item>
         <item>Action right</item><item>Action bottom</item>
     </string-array>
+    <string name="platform_files_hiptop">Install the Hiptop system pack (.zip) containing the simulator runtime and handset SDK link maps.</string>
 </resources>

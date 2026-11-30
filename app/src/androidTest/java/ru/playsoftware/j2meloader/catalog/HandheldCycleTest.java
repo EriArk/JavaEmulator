@@ -60,6 +60,48 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void hiptopImportAndRestore() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.HIPTOP_PROBE);
+        File pack = new File(files, "hiptop-system.zip");
+        Assume.assumeTrue(pack.isFile());
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(68);
+        provider.installSystemFile(c, Uri.fromFile(pack), null);
+        for (String sample : new String[]{"football.bndl", "predictoball.bndl", "train.jar"}) {
+            File game = new File(files, sample);
+            assertTrue(game.isFile());
+            assertEquals(Collections.singleton(68), HandheldFormat.detect(c, Uri.fromFile(game), sample));
+            assertEquals(68, provider.install(c,Uri.fromFile(game)).platformId());
+        }
+        File wrapper = new File(work,"wrapped.zip");
+        try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(wrapper))) {
+            zip.putNextEntry(new ZipEntry("SDK/football.bndl"));
+            Files.copy(new File(files,"football.bndl").toPath(),zip);
+        }
+        assertEquals(Collections.singleton(68),HandheldFormat.detect(c,Uri.fromFile(wrapper),"wrapped.zip"));
+        int installed = provider.read(c).size();
+        assertEquals(68,provider.install(c,Uri.fromFile(wrapper)).platformId());
+        assertEquals(installed,provider.read(c).size());
+        // Keep the stable original source associated with the game after the duplicate check.
+        provider.install(c,Uri.fromFile(new File(files,"football.bndl")));
+        File legacy = new File(work,"midlet.jar");
+        try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(legacy))) {
+            zip.putNextEntry(new ZipEntry("META-INF/MANIFEST.MF"));
+            zip.write("MIDlet-Name: Example\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+        assertTrue(HandheldFormat.detect(c,Uri.fromFile(legacy),"midlet.jar").isEmpty());
+        File football = new File(source, "hiptop/packages/715235ad3352cc7da916520f2cb8aa6aa8c135df759616a06b8d877e5eba9a3c");
+        android.graphics.Bitmap splash = android.graphics.BitmapFactory.decodeFile(new File(football,"cover.png").getPath());
+        assertNotNull(splash);
+        try {
+            // The yellow handset in the original splash uses the SDK's BGR565 palette.
+            int pixel = splash.getPixel(20,86);
+            assertEquals(255,android.graphics.Color.red(pixel));
+            assertTrue(android.graphics.Color.green(pixel) >= 240);
+            assertEquals(0,android.graphics.Color.blue(pixel));
+        } finally { splash.recycle(); }
+        verifyInstalledArchive(68, "hiptop", "game.pkg");
+    }
+
     @Test public void blackBerryRoundTripAndRouting() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.BLACKBERRY_PROBE);
         verifyInstalledArchive(60, "blackberry", "game.cod");
@@ -147,7 +189,11 @@ public class HandheldCycleTest {
                     if (GeosPackage.title(in) != null) { assertEquals(62, HandheldFormat.platform("game.geo")); continue; }
                 }
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            String hiptopName = null;
+            if (shelf == 68) try (InputStream input = new FileInputStream(installed)) {
+                hiptopName = input.read() == 'B' ? "game.bndl" : "game.jar";
+            }
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)

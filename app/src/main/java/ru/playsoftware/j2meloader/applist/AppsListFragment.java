@@ -616,6 +616,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 41: return R.string.platform_files_tiger;
             case 49: return R.string.platform_files_zodiac;
             case 48: return R.string.platform_files_newton;
+            case 68: return R.string.platform_files_hiptop;
             case 62: return R.string.platform_files_nokiageos;
             case 59: return R.string.platform_files_gnex;
             case 53: return R.string.platform_files_leapster;
@@ -693,7 +694,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		if (!platformHome && platform == 44) {
             dialog.action("Playdate companion", R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); openPlaydateCompanion(); });
-        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62)) {
+        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68)) {
             int selectedPlatform = platform;
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); pickHandheldFiles(selectedPlatform, true, null); });
@@ -1723,6 +1724,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 68 ? "Add a Danger handset bundle (.bndl) or simulator game (.jar)."
                 : platform == 67 ? "Add a Samsung bada Marmalade game (.zip or .rar). No firmware is needed."
                 : platform == 66 ? "Add a Windows Phone XNA game (.xap)."
                 : platform == 65 ? "Add a Sailfish OS game package (.rpm)."

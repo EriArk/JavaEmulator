@@ -178,9 +178,9 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
             bitmap.setPixels(pixels, 0, W, 0, 0, W, H);
             nanos = System.nanoTime();
             serial++;
-            if (preview != null && serial >= nextPreviewFrame) {
+            if (preview != null && serial >= nextPreviewFrame && host.artworkReady()) {
                 nextPreviewFrame = serial + 60;
-                if (host.artworkReady() && hasPreviewContent()) {
+                if (hasPreviewContent()) {
                     java.io.File target = preview;
                     preview = null;
                     Bitmap copy = bitmap.copy(Bitmap.Config.ARGB_8888, false);

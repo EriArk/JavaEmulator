@@ -116,3 +116,5 @@ Two reference photographs are available in the maintainer's private collection. 
 The November 30 WP7 XNA shelf promotes the Windows Phone 7 card and its existing Lumia 800 illustration. The collection now contains 66 cards in eight locales.
 
 The Samsung bada shelf adds the Wave S8500 card and credited device illustration, bringing the archive to 67 cards in eight locales.
+
+The Sidekick II illustration and history bring the archive to 68 cards in eight locales. Shelf 68 uses the existing Danger sticker.

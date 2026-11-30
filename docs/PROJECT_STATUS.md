@@ -14,9 +14,9 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
-## Danger Hiptop / Sidekick (2026-11-30, standalone Retroid check)
+## Danger Hiptop / Sidekick (2026-11-30, private combined ARM64 build)
 
-LED Football and Predictoball ran from both their simulator JARs and their original handset BNDLs. The phone packages used matching SDK linker listings. Football reached fourth down with captured audio. Predictoball answered a virtual trackball press. These are standalone checks on Retroid. The shelf and support for handset packages without listings remain open. [Screenshots, package details and reproduction](checks/2026-11-30-hiptop.md)
+Shelf 68 imports original handset BNDLs and simulator JARs. The separately installed system pack includes shared SDK maps. LED Football reached a tackle with audible output and Predictoball responded to its virtual trackball. Train opened its timetable. The shared game screen supplies controller mapping, touch controls, graphics settings and a guest-frame FPS counter. The installed packages, data and settings passed isolated backup/restore. Availability is limited to the private combined build and the source adapter. [Inputs and device checks](checks/2026-11-30-hiptop.md#private-android-shelf)
 
 ## Samsung bada on Retroid (2026-11-30, private combined ARM64 build)
 

@@ -76,6 +76,7 @@ android {
         buildConfigField 'boolean', 'GNEX_PROBE', 'false'
         buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
         buildConfigField 'boolean', 'WEBOS_PDK_PROBE', 'false'
+        buildConfigField 'boolean', 'HIPTOP_PROBE', 'false'
         buildConfigField 'boolean', 'BADA_PROBE', 'false'
         buildConfigField 'boolean', 'WP7_PROBE', 'false'
         buildConfigField 'boolean', 'SAILFISH_PROBE', 'false'
@@ -727,6 +728,12 @@ if (findProject(':gnex-probe') != null) {
     dependencies.add('debugImplementation', project(':gnex-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'GNEX_PROBE', 'true'
     android.sourceSets.debug.java.srcDir rootProject.file('engines/gnex/host')
+}
+if (findProject(':hiptop-probe') != null) {
+    dependencies.add('debugImplementation', project(':hiptop-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/hiptop/host')
+    android.sourceSets.debug.assets.srcDir rootProject.file('engines/webgames/assets')
+    android.buildTypes.debug.buildConfigField 'boolean', 'HIPTOP_PROBE', 'true'
 }
 if (findProject(':bada-probe') != null) {
     dependencies.add('debugImplementation', project(':bada-probe'))
