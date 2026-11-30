@@ -1,13 +1,16 @@
-#!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
 """Trace a bada Marmalade game with the external VectorVita research host."""
+
 import argparse
 import importlib.util
+import struct
+import time
+import xml.etree.ElementTree as ET
+import zlib
 from pathlib import Path, PurePosixPath
 from shutil import copyfileobj
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
-import xml.etree.ElementTree as ET
 
 
 def stage_data(archive, directory):
@@ -45,30 +48,41 @@ def asset_lookup(directory):
 
 
 def bada_config(host, data, api, pixels):
-    # Let the upstream ICF parser handle groups, comments and non-OS predicates.
-    # Its built-in OS selector is fixed to Android. Select bada blocks first.
+    # OS and ID both select devices. ID=ANY ends an OS-specific block,
+    # including at the boundary between the SDK defaults and the game's ICF.
     lines = []
-    active = True
     for line in data.decode("latin1").splitlines():
         condition = line.strip()
         if condition.startswith("{OS=") and condition.endswith("}"):
             os_name, *version = condition[4:-1].split()
             active = os_name == "BADA" and (not version or version == ["==", api])
-            continue
-        if condition == "{}":
-            active = True
-        if active:
+            # The upstream parser tracks ID independently of class and runtime.
+            lines.append("{ID=ANY}" if active else "{ID=UNMATCHED}")
+        else:
             lines.append(line)
     return host.parse_icf("\n".join(lines), pixels)
 
 
-def trace(package, tool, frames, calls, audio_sample):
+def trace(
+    package,
+    tool,
+    frames,
+    calls,
+    audio_sample,
+    render_dir=None,
+    preview_port=None,
+    audio_lib=None,
+    size=(480, 800),
+    getc_bridge=None,
+    save_dir=None,
+):
     spec = importlib.util.spec_from_file_location("s3e_trace_host", tool)
     host = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(host)
     with TemporaryDirectory() as temp, ZipFile(package) as archive:
-        assets, saves = Path(temp) / "assets", Path(temp) / "save"
-        saves.mkdir()
+        assets = Path(temp) / "assets"
+        saves = save_dir if save_dir else Path(temp) / "save"
+        saves.mkdir(parents=True, exist_ok=True)
         app = ET.fromstring(archive.read("Info/application.xml"))
         manifest = ET.fromstring(archive.read("Info/manifest.xml"))
         api = manifest.findtext("DeviceProfile/APIVersion")
@@ -89,18 +103,89 @@ def trace(package, tool, frames, calls, audio_sample):
                 return str(match) if match else None
             return None
 
+        # Marmalade archive callbacks take a package-relative path.
+        user_open = host.user_open
+
+        def open_archive_file(guest, path, mode):
+            drive, rest = host.strip_drive(path)
+            if drive in (None, "rom"):
+                name = PurePosixPath(rest.lstrip("/"))
+                if ".." not in name.parts:
+                    return (yield from user_open(guest, name.as_posix(), mode))
+            return None
+
+        host.user_open = open_archive_file
         host.read_path = read_path
         host.DEVICE_STR[0] = "BADA"
         host.DEVICE_STR.pop(1, None)
         host.DEVICE_INT[0] = 18  # S3E_OS_ID_BADA
-        width, height = 480, 800  # Wave WVGA portrait profile
-        host.SURFACE_INT.update({0: width, 1: height, 2: width * 2, 4: width, 5: height})
+        host.DEVICE_INT[4] = 1  # S3E_DEVICE_LANGUAGE_ENGLISH
+        width, height = size
+        host.SURFACE_INT.update(
+            {0: width, 1: height, 2: width * 2, 4: width, 5: height}
+        )
         info = host.parse(payload.read_bytes())
-        print(app.findtext("Name"), manifest.findtext("AppVersion"),
-              "bada API", api)
+        print(app.findtext("Name"), manifest.findtext("AppVersion"), "bada API", api)
         print(payload.name, len(info["names"]), "imports")
         emu = host.Emu(info)
         emu.handlers = host.H.copy()
+
+        # AAPCS returns int64 in r0:r1, including when the high word is zero.
+        def timer(read):
+            def call(guest):
+                value = read()
+                guest.uc.reg_write(host.UC_ARM_REG_R1, value >> 32)
+                return value
+
+            return call
+
+        file_stat = emu.handlers["s3eFileGetFileInt"]
+
+        def file_int64(guest):
+            value = yield from file_stat(guest)
+            # The pinned host's generator trampoline only writes r1 when ret >> 32
+            # is nonzero. It masks both words to 32 bits when writing them.
+            return (1 << 64) | value
+
+        emu.handlers["s3eFileGetFileInt"] = file_int64
+        start = time.monotonic_ns()
+
+        def elapsed():
+            return (time.monotonic_ns() - start) // 1_000_000
+
+        emu.handlers["s3eTimerGetMs"] = timer(elapsed)
+        emu.handlers["s3eTimerGetUST"] = timer(elapsed)
+        emu.handlers["s3eTimerGetUTC"] = timer(lambda: time.time_ns() // 1_000_000)
+        from guest_heap import install
+
+        allocate = install(emu, host.sizes)
+
+        def decompress(guest):
+            source, length, target_ref, size_ref, codec = guest.args(5)
+            if codec not in (2, 3) or not source or not target_ref or not size_ref:
+                return 1
+            target = struct.unpack("<I", guest.uc.mem_read(target_ref, 4))[0]
+            capacity = struct.unpack("<I", guest.uc.mem_read(size_ref, 4))[0]
+            limit = (
+                capacity if target else host.HEAP + host.HEAP_SIZE - guest.heap_top - 16
+            )
+            try:
+                stream = zlib.decompressobj(15 if codec == 2 else 31)
+                data = stream.decompress(
+                    bytes(guest.uc.mem_read(source, length)), limit + 1
+                )
+            except zlib.error:
+                return 1
+            if len(data) > limit or not stream.eof:
+                return 1
+            if not target:
+                target = allocate(len(data))
+                guest.uc.mem_write(target_ref, struct.pack("<I", target))
+            guest.uc.mem_write(target, data)
+            guest.uc.mem_write(size_ref, struct.pack("<I", len(data)))
+            return 0
+
+        emu.handlers["s3eCompressionDecomp"] = decompress
         surface = emu.malloc(width * height * 2)
         emu.handlers["s3eSurfacePtr"] = lambda guest: surface
         captured_audio = False
@@ -116,11 +201,54 @@ def trace(package, tool, frames, calls, audio_sample):
             return 1  # The diagnostic host has no playback device.
 
         emu.handlers["s3eAudioPlayFromBuffer"] = capture_audio
-        emu.config = bada_config(host, info["cfg"], api,
-                                 width * height)
+        emu.config = bada_config(host, info["cfg"], api, width * height)
         emu.verbose = False
         emu.max_frames = frames
-        emu.run(calls)
+        sound = None
+        if audio_lib:
+            from sound import Sound
+
+            sound = Sound(audio_lib)
+            sound.install(emu, capture_audio, read_path)
+        if getc_bridge:
+            import file_getc
+
+            file_getc.install(host, emu, info, getc_bridge)
+        renderer = None
+        preview = None
+        if preview_port is not None:
+            from preview import Preview
+
+            preview = Preview(preview_port, width, height)
+            preview.install(host, emu)
+        if render_dir or preview:
+            from gles import Renderer
+
+            if render_dir:
+                render_dir.mkdir(parents=True, exist_ok=True)
+
+            def save_frame(number, data):
+                if preview:
+                    preview.frame = number, data
+                if not render_dir:
+                    return
+                frame = render_dir / "frame.tmp"
+                frame.write_bytes(data)
+                frame.replace(render_dir / "frame.png")
+                if number in (1, 10, 30):
+                    (render_dir / f"frame-{number}.png").write_bytes(data)
+
+            renderer = Renderer(width, height)
+            renderer.install(emu, save_frame)
+        try:
+            emu.run(calls)
+        finally:
+            if renderer:
+                renderer.close()
+            if preview:
+                preview.close()
+            if sound:
+                sound.close()
         emu.summary()
         return emu.frames >= frames
 
@@ -131,6 +259,52 @@ if __name__ == "__main__":
     parser.add_argument("host", type=Path, help="VectorVita tools/emu_boot.py")
     parser.add_argument("--frames", type=int, default=5)
     parser.add_argument("--calls", type=int, default=400000)
-    parser.add_argument("--audio-sample", type=Path, help="Save the first submitted encoded audio buffer")
+    parser.add_argument(
+        "--audio-sample",
+        type=Path,
+        help="Save the first submitted encoded audio buffer",
+    )
+    parser.add_argument(
+        "--render-dir", type=Path, help="Render frames to PNG with native GLES2"
+    )
+    parser.add_argument(
+        "--preview-port",
+        type=int,
+        help="Show the diagnostic on loopback with touch input",
+    )
+    parser.add_argument(
+        "--audio-lib", type=Path, help="Play music and PCM via the native probe mixer"
+    )
+    parser.add_argument(
+        "--size", type=int, nargs=2, default=(480, 800), metavar=("WIDTH", "HEIGHT")
+    )
+    parser.add_argument(
+        "--getc-bridge",
+        type=Path,
+        help="Use the assembled guest file_getc.S for byte reads",
+    )
+    parser.add_argument(
+        "--save-dir",
+        type=Path,
+        help="Keep this game’s saves across diagnostic sessions",
+    )
     args = parser.parse_args()
-    raise SystemExit(0 if trace(args.package, args.host, args.frames, args.calls, args.audio_sample) else 1)
+    if min(args.size) <= 0:
+        parser.error("Width and height must be positive")
+    raise SystemExit(
+        0
+        if trace(
+            args.package,
+            args.host,
+            args.frames,
+            args.calls,
+            args.audio_sample,
+            args.render_dir,
+            args.preview_port,
+            args.audio_lib,
+            args.size,
+            args.getc_bridge,
+            args.save_dir,
+        )
+        else 1
+    )

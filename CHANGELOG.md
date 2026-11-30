@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Samsung bada games on Retroid
+
+**Standalone diagnostic source, private device checks.** Fixed Marmalade configuration selection, filesystem paths and 64-bit file results. Added native rendering, touch input and music and effect playback to the diagnostic runner. Slam Dunk Basketball reached a court, Battle Frogging II reached its first cannon tutorial and Farm Frenzy 2 opened its first level. No APK or game assets were distributed. [Device checks and reproduction](docs/checks/2026-11-30-bada.md)
+
 ## 2026-11-30 - Samsung bada game trace
 
 **Public diagnostic tooling and private sample.** Added a Wave profile and case-insensitive game asset lookup for the host-side Marmalade trace. Slam Dunk Basketball submitted graphics commands and a decodable stereo music stream. The native launcher stopped before entering the game on Retroid. [Checks and reproduction](docs/checks/2026-11-30-bada.md)

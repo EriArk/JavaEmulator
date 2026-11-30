@@ -16,7 +16,7 @@ The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specifi
 
 ## Samsung bada feasibility (2026-11-30, standalone checks)
 
-The original Slam Dunk Basketball package reached the game's draw loop in a host-side Marmalade trace. Its music buffer decoded as stereo MP3. On Retroid, direct loading stopped before the bada launcher entered the game. A rendered, playable Android session remains open. [Package, device and host evidence](checks/2026-11-30-bada.md)
+In a standalone Retroid runner, Slam Dunk Basketball reached a match, Battle Frogging II reached its cannon tutorial and Farm Frenzy 2 created a profile and opened its first level on a cold launch. All three responded to injected touches and produced nonzero samples in the Android playback callback. Samsung bada still awaits library and lifecycle integration. [Game results and reproduction](checks/2026-11-30-bada.md)
 
 ## Windows Phone 7 XNA (2026-11-30, private combined Retroid build)
 
