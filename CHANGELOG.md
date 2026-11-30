@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Samsung bada game trace
+
+**Public diagnostic tooling and private sample.** Added a Wave profile and case-insensitive game asset lookup for the host-side Marmalade trace. Slam Dunk Basketball submitted graphics commands and a decodable stereo music stream. The native launcher stopped before entering the game on Retroid. [Checks and reproduction](docs/checks/2026-11-30-bada.md)
+
 ## 2026-11-30 - Windows Phone 7 XNA in the private combined build
 
 **Private ARM64 device build, unreleased.** Added Windows Phone 7 to the platform grid and library. Original XNA XAPs import with their icon and run with touch, controller touch zones, game-specific storage and the shared FPS counter. Astro Flare reached combat and Moto Trial Racer opened Level 1 with sound on Retroid using the source-built runtime. [Device evidence](docs/checks/2026-11-30-winphone.md)

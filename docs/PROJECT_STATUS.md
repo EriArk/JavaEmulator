@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## Samsung bada feasibility (2026-11-30, standalone checks)
+
+The original Slam Dunk Basketball package reached the game's draw loop in a host-side Marmalade trace. Its music buffer decoded as stereo MP3. On Retroid, direct loading stopped before the bada launcher entered the game. A rendered, playable Android session remains open. [Package, device and host evidence](checks/2026-11-30-bada.md)
+
 ## Windows Phone 7 XNA (2026-11-30, private combined Retroid build)
 
 The Windows Phone 7 shelf brings the combined build to **66 of the 84 planned systems and profiles**. Astro Flare imports from its original XAP, with artwork, play history, shared FPS and controller touch zones. On Retroid it reached combat with captured audio, and its auto-fire setting survived a cold launch. Moto Trial Racer opened Level 1 with sound after fixing sensor initialization and touch polling. Both titles passed the backup and restore check. The runner is embedded in the same APK. Silverlight and native WP8.1 remain standalone research. [Integration and device checks](checks/2026-11-30-winphone.md)
