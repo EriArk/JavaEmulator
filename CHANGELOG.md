@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - SnowFish package inspection and ARM64 check
+
+**Development tools.** Added raw and zipped SFA/TFA package inspection. Verified diagnostic input and state restore on Retroid with the separate ARM64 core. Game-level acceptance is open. [Device results](docs/checks/2026-11-30-snowfish.md)
+
 ## 2026-11-30 - PicoSystem library and gameplay
 
 **Unreleased source and private combined build.** Added the PicoSystem shelf, UF2 and ZIP import, RP2040 boot ROM setup, native video and audio, platform controls and persistent flash. Three games ran in the installed Retroid app. PiKart timing remains under investigation. [Device evidence](docs/checks/2026-11-30-picosystem.md#private-android-shelf)

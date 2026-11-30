@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## SnowFish / STEP (2026-11-30, standalone ARM64 check)
+
+The Retroid loaded SFA, TFA and a nested ZIP using SnowFishEmu. All three diagnostic runs restored core state. The device still needs an original game for gameplay, control, sound and library acceptance. [Results and input details](checks/2026-11-30-snowfish.md)
+
 ## Pimoroni PicoSystem (2026-11-30, private combined ARM64 build)
 
 The private combined launcher has **69 of 84** shelves from the pre-expansion plan. Additional Rdx candidates are tracked in the [roadmap](PLATFORM_ISSUES.md). PicoSystem imports UF2 and single-game ZIPs and uses a separately installed RP2040 boot ROM. Invader restored its high score and produced Android audio, Match 3 reached the board and PiKart reached its first race. PiKart remains slow. [In-app tests and captures](checks/2026-11-30-picosystem.md#private-android-shelf)
