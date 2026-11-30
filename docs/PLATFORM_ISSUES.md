@@ -2,7 +2,7 @@
 
 GitHub snapshot reviewed on 2026-11-21. There are 51 open platform research or development issues in the ranges below. Some cover several distinct devices. The [maintainer roadmap (#44)](https://github.com/EriArk/JavaEmulator/issues/44) defines the scope. Follow the [integration queue](#integration-queue-easiest-first) for the order of upcoming work. [Engine host and import architecture (#83)](https://github.com/EriArk/JavaEmulator/issues/83) tracks shared work. Public availability and device results are tracked in [project status](PROJECT_STATUS.md).
 
-**2026-11-30 platform count: 69 of 84 planned systems and profiles have a shelf in the private combined build; 15 remain.** The [launcher array](../app/src/main/java/ru/playsoftware/j2meloader/applist/LibraryQuery.java) contains 69 platform names after its “All platforms” filter. The [expanded inventory](../archive/platform-history/EDITORIAL_REPLACEMENTS_2026-11-29.md#appendix-inventory) contains 23 planned/planned-profile rows. Eight already have shelves (Nokia Communicator, Maemo, MeeGo, Sailfish, Windows Phone 7, Samsung bada, Danger Hiptop and Pimoroni PicoSystem). Seven further scope-review profiles and one provisional profile bring the wider inventory to 92 including candidates. Unidentified format names and extra compatibility paths on an existing shelf are excluded. The numbered integration steps below sometimes share or group systems.
+**2026-11-30 platform count: 69 of the 84 systems and profiles in the pre-expansion plan have a shelf in the private combined build. That leaves 15 from that plan.** The Rdx expansion below adds candidates whose catalogs still require deduplication. The [launcher array](../app/src/main/java/ru/playsoftware/j2meloader/applist/LibraryQuery.java) contains 69 platform names after its “All platforms” filter. The [expanded inventory](../archive/platform-history/EDITORIAL_REPLACEMENTS_2026-11-29.md#appendix-inventory) contains 23 planned/planned-profile rows. Eight already have shelves (Nokia Communicator, Maemo, MeeGo, Sailfish, Windows Phone 7, Samsung bada, Danger Hiptop and Pimoroni PicoSystem). Seven further scope-review profiles and one provisional profile bring the wider inventory to 92 including candidates. Unidentified format names and extra compatibility paths on an existing shelf are excluded. The numbered integration steps below sometimes share or group systems.
 
 Five distinct native games can justify keeping a platform. An unverified catalog stays under investigation. The roadmap ranks early implementations by existing reusable cores, Android ARM64 feasibility and available game fixtures. The first engine should demonstrate gameplay before the launcher gains another platform tab.
 
@@ -35,7 +35,7 @@ Already represented in the development build: WIPI/SKVM (#57), Dingoo/Gemei (#89
 | Order | Platform | What determines the effort |
 | ---: | --- | --- |
 | 1 | [MediaTek MRE (#58)](https://github.com/EriArk/JavaEmulator/issues/58) | Private ARM64 checkpoint reached. Crossfire and Flappy Bird ran on Retroid. Public distribution terms remain open. |
-| 2 | [Mythroad / Sky-Mobi MRP (#59)](https://github.com/EriArk/JavaEmulator/issues/59) | Deferred by the maintainer until a game and matching `cfunction.ext` are available. The MRE host and ARM backend are reusable. |
+| 2 | [Mythroad / Sky-Mobi MRP (#59)](https://github.com/EriArk/JavaEmulator/issues/59) | Near-term candidate: compare [SkyEngine v2](https://github.com/open-skyengine/skyengine-v2), [skymrp-emu](https://github.com/open-mythroad/skymrp-emu) and [MrpEmu](https://github.com/AloysHF/MrpEmu) with the original Handyplay path; verify actual game/EXT dependencies. |
 | 3 | [In-Fusio ExEn (#60)](https://github.com/EriArk/JavaEmulator/issues/60) | Preferred candidate is now [ExEn Reloaded](https://github.com/zdiemer/exen-reloaded) (portable C11, libretro, upstream 47/47 tested games). Near-term priority after GPLv3-compatible permission and ARM64 verification; user-supplied `gensimu.exe` provides framework data. Handyplay remains a fallback; its `exen_builtins.bin` is not required by ExEn Reloaded. |
 | 4 | [Palm webOS · Mojo / Enyo (#69)](https://github.com/EriArk/JavaEmulator/issues/69) | Private device checkpoint reached with 2048, Far Out Fowl, Wordsel and Tetris. [Web host coverage and pending work](checks/2026-11-21-webos.md). |
 | 5 | [Firefox OS / KaiOS · packaged web games (#72)](https://github.com/EriArk/JavaEmulator/issues/72) | Firefox OS, KaiOS legacy and a modern KaiOS package reached gameplay in the private Retroid build. A game specifically targeting KaiOS 4 remains unverified. |
@@ -141,3 +141,24 @@ The [BREW research branch](https://github.com/EriArk/JavaEmulator/tree/research/
 [WonderSwan (#96)](https://github.com/EriArk/JavaEmulator/issues/96)
 
 The maintainer excluded Pokémon Mini (#90), PocketStation (#91), Dreamcast VMU (#92), Neo Geo Pocket / Color and Atari Lynx. Earlier suggestions in comments on #83 predate that scope decision.
+
+## Rdx emulator expansion — 2026-11-30
+
+Maintainer approved pursuing the complete useful Rdx list in [#142](https://github.com/EriArk/JavaEmulator/issues/142), including the identified rare nonportable systems as explicit narrow exceptions. Existing mainstream-console exclusions remain. The previous verified snapshot of 68 private shelves / 84 planned profiles predates this expansion; new candidate issues do not increase the implemented count. Reconcile the total after catalog and profile deduplication, including WQX/LavaX and LeapFrog variants. Unidentified platforms, backends and firmware models are not automatically new shelves.
+
+| Candidate | Task | Next gate |
+| --- | --- | --- |
+| SPMP8000 / WooBooKong | [#143](https://github.com/EriArk/JavaEmulator/issues/143) | BSD-3 Rust/libretro; native NGame1.0 games |
+| LavaX | [#144](https://github.com/EriArk/JavaEmulator/issues/144) | GPL-2.0-or-later Rust/libretro; LAV/PAC |
+| BBK electronic dictionary / Wenquxing (WQX) | [#145](https://github.com/EriArk/JavaEmulator/issues/145) | Two candidate ecosystems; verify independent game catalogs and LavaX overlap |
+| TI-Nspire | [#146](https://github.com/EriArk/JavaEmulator/issues/146) | Firebird GPLv3, Android; confirm games per model |
+| Sharp Zaurus | [#147](https://github.com/EriArk/JavaEmulator/issues/147) | Frond GPLv3+ and existing Linux guest path; Qtopia native games |
+| Additional LeapFrog systems | [#148](https://github.com/EriArk/JavaEmulator/issues/148) | Didj, Explorer, RockIt Twist first; other educational devices conditional; Ribbit rights reserved |
+| Sunplus Native32 / other Sunplus research | [#149](https://github.com/EriArk/JavaEmulator/issues/149) | SMF/SGM core; SonnyDroid device identification separately |
+| Bandai Playdia | [#150](https://github.com/EriArk/JavaEmulator/issues/150) | BSD-3 HLE/libretro; interactive CD titles |
+| VTech V.Flash / V.Smile Pro | [#151](https://github.com/EriArk/JavaEmulator/issues/151) | MIT root; Android libretro; original ROM/discs |
+| Mattel HyperScan | [#152](https://github.com/EriArk/JavaEmulator/issues/152) | BSD-3 LLE; BIOS/loading only, gameplay still open |
+
+**Near-term priority:** SnowFish #124 (SnowFishEmu), Mythroad #59 (SkyEngine/skymrp/MrpEmu), Coolbar #122 (CoolbarEmu), ExEn #60; then native bada #75 (Badanaut) and existing-engine compatibility upgrades. Preserve existing PocketHLE/DoJa/WPR/Flash/MAME/Linux/PDA backends unless comparative Retroid testing warrants changes. No new release or runtime implementation is claimed by this planning update.
+
+Existing engine issues updated: #59, #61, #64, #65, #66, #75, #76, #77, #78, #85, #89, #93, #94, #95, #102, #118, #122, #124, #139. See #142 for all 23 original URLs, individual core alternatives and common acceptance. New exhibits require authored history and approved imagery under #141; never substitute test reports for historical narratives.

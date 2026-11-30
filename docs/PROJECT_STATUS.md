@@ -16,7 +16,7 @@ The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specifi
 
 ## Pimoroni PicoSystem (2026-11-30, private combined ARM64 build)
 
-The private combined launcher has **69 of 84** planned shelves. PicoSystem imports UF2 and single-game ZIPs and uses a separately installed RP2040 boot ROM. Invader restored its high score and produced Android audio, Match 3 reached the board and PiKart reached its first race. PiKart remains slow. [In-app tests and captures](checks/2026-11-30-picosystem.md#private-android-shelf)
+The private combined launcher has **69 of 84** shelves from the pre-expansion plan. Additional Rdx candidates are tracked in the [roadmap](PLATFORM_ISSUES.md). PicoSystem imports UF2 and single-game ZIPs and uses a separately installed RP2040 boot ROM. Invader restored its high score and produced Android audio, Match 3 reached the board and PiKart reached its first race. PiKart remains slow. [In-app tests and captures](checks/2026-11-30-picosystem.md#private-android-shelf)
 
 ## TTPCom WGE (2026-11-30, historical research)
 
