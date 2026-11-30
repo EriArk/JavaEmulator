@@ -76,6 +76,7 @@ android {
         buildConfigField 'boolean', 'GNEX_PROBE', 'false'
         buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
         buildConfigField 'boolean', 'WEBOS_PDK_PROBE', 'false'
+        buildConfigField 'boolean', 'WP7_PROBE', 'false'
         buildConfigField 'boolean', 'SAILFISH_PROBE', 'false'
         buildConfigField 'boolean', 'LINUX_PHONE_PROBE', 'false'
         buildConfigField 'boolean', 'BREW_PROBE', 'false'
@@ -725,6 +726,11 @@ if (findProject(':gnex-probe') != null) {
     dependencies.add('debugImplementation', project(':gnex-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'GNEX_PROBE', 'true'
     android.sourceSets.debug.java.srcDir rootProject.file('engines/gnex/host')
+}
+if (findProject(':wp7-probe') != null) {
+    dependencies.add('debugImplementation', project(':wp7-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/winphone/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'WP7_PROBE', 'true'
 }
 if (findProject(':gp2x-probe') != null) {
     dependencies.add('debugImplementation', project(':gp2x-probe'))

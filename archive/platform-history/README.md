@@ -112,3 +112,5 @@ Run `node archive/platform-history/validate.mjs` from the repository root to che
 **Related:** [history-card UI issue #114](https://github.com/EriArk/JavaEmulator/issues/114) · [platform roadmap](../../docs/PLATFORM_ISSUES.md) · [current test evidence](../../docs/PROJECT_STATUS.md).
 
 Two reference photographs are available in the maintainer's private collection. Their cards carry `imageAvailability: private`. A source checkout validates their text and attribution without requiring the local photographs.
+
+The November 30 WP7 XNA shelf promotes the Windows Phone 7 card and its existing Lumia 800 illustration. The collection now contains 66 cards in eight locales.

@@ -81,6 +81,7 @@ public final class HandheldFormat {
         if (BuildConfig.GAMEKING_PROBE && TamaSet.generation(s,0)!=0) return 39;
         if (BuildConfig.GAMEKING_PROBE && s.endsWith(".mv")) return 37;
         if (BuildConfig.MAKECODE_PROBE && (s.endsWith(".mkcd") || s.endsWith(".mkcd-arcade"))) return 36;
+        if (BuildConfig.WP7_PROBE && s.endsWith(".xap")) return 66;
         if (BuildConfig.SAILFISH_PROBE && s.endsWith(".rpm")) return SailfishRpm.SHELF;
         if (BuildConfig.TIZEN_PROBE && s.endsWith(".wgt")) return TizenWidget.SHELF;
         if (BuildConfig.WEBOS_PROBE && s.endsWith(".ipk")) return 18;

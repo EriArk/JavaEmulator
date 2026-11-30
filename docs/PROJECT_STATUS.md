@@ -14,13 +14,13 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
-## Windows Phone 7 and 8.1 feasibility (2026-11-30, standalone Retroid checks)
+## Windows Phone 7 XNA (2026-11-30, private combined Retroid build)
 
-Astro Flare reached playable combat with captured audio after restoring the XNA asset tree from the original WP7 package. The native WP8.1 reVC executable stopped before its first frame. An older source-backed Android prototype omitted its managed assemblies. Windows Phone remains outside the 65 combined-build shelves. [Device evidence, sources and next integration check](checks/2026-11-30-winphone.md)
+The Windows Phone 7 shelf brings the combined build to **66 of the 84 planned systems and profiles**. Astro Flare imports from its original XAP, with artwork, play history, shared FPS and controller touch zones. On Retroid it reached combat with captured audio, and its auto-fire setting survived a cold launch. Moto Trial Racer opened Level 1 with sound after fixing sensor initialization and touch polling. Both titles passed the backup and restore check. The runner is embedded in the same APK. Silverlight and native WP8.1 remain standalone research. [Integration and device checks](checks/2026-11-30-winphone.md)
 
 ## BlackBerry 10 feasibility (2026-11-30, standalone checks)
 
-The private combined app has 65 of the 84 planned system profiles. BlackBerry 10 remains pending. OpenTyrian requires an unavailable QNX ARM loader. X2048’s original web board reached score 12 on Retroid with a small Cascades message adapter. [Platform count](PLATFORM_ISSUES.md) · [BB10 checks and capture](checks/2026-11-30-bb10.md)
+BlackBerry 10 remains pending. OpenTyrian requires an unavailable QNX ARM loader. X2048’s original web board reached score 12 on Retroid with a small Cascades message adapter. [Platform count](PLATFORM_ISSUES.md) · [BB10 checks and capture](checks/2026-11-30-bb10.md)
 
 ## Tizen Mobile native package check (2026-11-30, isolated Retroid guest)
 

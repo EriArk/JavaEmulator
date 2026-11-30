@@ -1,0 +1,21 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.wp7.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 28 }
+    sourceSets.main.assets.srcDir rootProject.file('build/wp7/assets')
+}
+def stickerDir = layout.buildDirectory.dir('generated/sticker/res')
+def sticker = tasks.register('prepareWp7Sticker', Copy) {
+    from rootProject.file('design-concepts/platform-stickers/wp7.webp')
+    into stickerDir.map { it.dir('drawable-nodpi') }
+    rename { 'sticker_' + it }
+}
+android.sourceSets.main.res.srcDir stickerDir
+tasks.named('preBuild').configure {
+    dependsOn sticker
+    doFirst {
+        if (!rootProject.file('build/wp7/assets/wp7/engine.apk').isFile())
+            throw new GradleException('Stage the aligned WP7 runtime first (engines/winphone/README.md)')
+    }
+}

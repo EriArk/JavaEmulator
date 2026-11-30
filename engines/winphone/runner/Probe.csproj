@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-android34.0</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>io.github.eriark.abyssme.wp7.runtime</ApplicationId>
+    <XamarinGoogleGuavaListenableFutureOptOut>true</XamarinGoogleGuavaListenableFutureOptOut>
+    <XamarinGoogleGuavaOptOut>true</XamarinGoogleGuavaOptOut>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <PublishTrimmed>false</PublishTrimmed>
+    <RunAOTCompilation>false</RunAOTCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(SolutionDir)ThirdParty/fna/bin/$(Configuration)/net8.0/$(RuntimeIdentifier)/FNA.dll" LogicalName="AbyssME.WinPhone.FNA.dll" />
+    <ProjectReference Include="$(SolutionDir)Core/WPR/WPR.csproj" />
+    <ProjectReference Include="$(SolutionDir)JavaBindings/Org.Libsdl.App/Org.Libsdl.App.csproj" />
+    <AndroidNativeLibrary Include="$(SolutionDir)UI/WPR.UI.Android/Libraries/arm64-v8a/lib*.so" Exclude="$(SolutionDir)UI/WPR.UI.Android/Libraries/arm64-v8a/libVkLayer*.so">
+      <Abi>arm64-v8a</Abi>
+      <Link>lib/arm64-v8a/%(Filename)%(Extension)</Link>
+    </AndroidNativeLibrary>
+  </ItemGroup>
+</Project>

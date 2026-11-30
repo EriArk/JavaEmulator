@@ -730,6 +730,57 @@
           "article": "在西门子 S65 上，摇杆和两个软键既用于浏览手机菜单，也用于玩游戏。屏幕底部的按键文字会随菜单变化。在同系列的 CX70 上，从 Surf & fun 打开 Games 文件夹，有时可以看到 Siemens 3D Rally。选择赛车和赛道，用的就是平时拨号的那套按键。"
         }
       }
+    },
+    {
+      "id": "wp7",
+      "device": "Nokia Lumia 800",
+      "year": "2011",
+      "maker": "Nokia",
+      "country": "FI",
+      "image": "design-concepts/platform-stickers/wp7.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://news.microsoft.com/source/2010/08/16/with-xbox-live-and-a-blockbuster-title-lineup-windows-phone-7-marks-a-new-era-in-mobile-gaming/",
+        "https://blogs.windows.com/devices/2011/10/26/nokia-lumia-800-preview/"
+      ],
+      "specs": {
+        "display": "3.7″",
+        "software": "Windows Phone 7.5"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Xbox в кармане",
+          "article": "В 2010 году Microsoft отказалась от привычного облика Windows Mobile и представила Windows Phone 7 с живыми плитками и новой программной платформой. Одним из её отличий стала связь с Xbox Live: достижения, аватары и знакомые игровые серии теперь могли сопровождать владельца телефона. Среда XNA привлекала разработчиков, уже знакомых с игровыми инструментами Microsoft. Для мобильной индустрии это был любопытный эксперимент: построить смартфон вокруг связанной игровой культуры, а не только вокруг магазина приложений."
+        },
+        "en": {
+          "headline": "Xbox in a pocket",
+          "article": "In 2010, Microsoft left the familiar Windows Mobile design behind and introduced Windows Phone 7, with live tiles and a new software platform. One distinctive feature was its connection to Xbox Live: achievements, avatars and familiar game series could accompany their owners beyond the living room. XNA also appealed to developers familiar with Microsoft's game tools. It was an unusual experiment in building a smartphone around a connected gaming culture rather than merely an application store."
+        },
+        "es": {
+          "headline": "Xbox en el bolsillo",
+          "article": "En 2010 Microsoft presentó Windows Phone 7. Los mosaicos animados de la pantalla de inicio sustituyeron al diseño de Windows Mobile. Con Xbox Live, los jugadores llevaban sus avatares y logros del salón al teléfono y volvían a encontrarse con series conocidas. Quienes ya hacían juegos con XNA podían aprovechar esa experiencia para desarrollar en la nueva plataforma."
+        },
+        "pt-BR": {
+          "headline": "Xbox no bolso",
+          "article": "Em 2010, a Microsoft apresentou o Windows Phone 7, com blocos dinâmicos e uma interface diferente da do Windows Mobile. O Xbox Live levou avatares, conquistas e séries de jogos conhecidas da sala de casa para o telefone. Quem desenvolvia com XNA já conhecia parte das ferramentas. A conexão com a comunidade do Xbox dava aos jogos um lugar próprio no celular."
+        },
+        "fr": {
+          "headline": "Une Xbox dans la poche",
+          "article": "En 2010, Microsoft a présenté Windows Phone 7, ses tuiles animées et une interface qui rompait avec Windows Mobile. Grâce au Xbox Live, les joueurs retrouvaient sur leur téléphone leurs avatars, leurs succès et des séries connues sur console. Les créateurs de jeux familiers de XNA pouvaient aussi réutiliser leurs connaissances. Le téléphone prolongeait ainsi une partie de la vie de joueur du salon."
+        },
+        "de": {
+          "headline": "Xbox für die Hosentasche",
+          "article": "2010 stellte Microsoft Windows Phone 7 vor. Animierte Kacheln prägten die Oberfläche, die sich deutlich von Windows Mobile unterschied. Über Xbox Live begleiteten Avatare, Erfolge und bekannte Spieleserien die Spieler vom Wohnzimmer aufs Telefon. Wer bereits Spiele mit XNA entwickelte, konnte vertraute Werkzeuge auf der neuen Plattform nutzen. So wurde das Handy auch unterwegs zum Zugang zur eigenen Xbox-Spielwelt."
+        },
+        "ja": {
+          "headline": "ポケットの中の Xbox",
+          "article": "2010 年、マイクロソフトは従来の Windows Mobile から外観を一新し、ライブ タイルを備えた Windows Phone 7 を発表した。Xbox Live との連携により、家庭用ゲーム機で親しんだ実績やアバター、ゲームシリーズを外出先でも楽しめた。開発者には使い慣れた XNA の道具を活かせる利点があり、携帯電話と Xbox の遊びの場がつながった。"
+        },
+        "zh-CN": {
+          "headline": "口袋里的 Xbox",
+          "article": "2010 年，微软推出 Windows Phone 7，用动态磁贴取代了 Windows Mobile 原有的界面。借助 Xbox Live，玩家可以把熟悉的虚拟形象、成就和游戏系列从客厅带到手机上。对使用过 XNA 的开发者来说，既有经验也能用来制作手机游戏。手机由此成为玩家离开主机后继续参与 Xbox 游戏生活的一种方式。"
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,265 @@
+--- a/Src/Core/WPR/ApplicationPatcher.cs
++++ b/Src/Core/WPR/ApplicationPatcher.cs
+@@ -40,8 +40,11 @@
+         private Dictionary<string, TypePatchInfo> Patches;
+         private Dictionary<string, Type> MemberPatches;
+ 
+-        public ApplicationPatcher()
++        private readonly string? referenceDirectory;
++
++        public ApplicationPatcher(string? referenceDirectory = null)
+         {
++            this.referenceDirectory = referenceDirectory;
+             FNARef = AssemblyNameReference.Parse("FNA");
+             FNACompRef = AssemblyNameReference.Parse("WPR.XnaCompability");
+             SystemRunTimeRef = AssemblyNameReference.Parse("System.Runtime");
+@@ -485,8 +488,11 @@
+         public void PatchDll(string modulePath)
+         {
+             // ReadAssembly
+-            AssemblyDefinition assemblyData =
+-                Mono.Cecil.AssemblyDefinition.ReadAssembly(modulePath);
++            using var resolver = new DefaultAssemblyResolver();
++            resolver.AddSearchDirectory(Path.GetDirectoryName(modulePath)!);
++            if (referenceDirectory != null) resolver.AddSearchDirectory(referenceDirectory);
++            using var assemblyData = AssemblyDefinition.ReadAssembly(modulePath,
++                new ReaderParameters { AssemblyResolver = resolver });
+ 
+             Mono.Cecil.ModuleDefinition module = assemblyData.MainModule;
+ 
+@@ -657,7 +663,7 @@
+                 Debug.WriteLine("[error] " + modulePath + "can't patch normally :(");
+ 
+                 assemblyData.Dispose();
+-                return;
++                throw new InvalidDataException("Cannot write " + modulePath, ex);
+             }
+ 
+             assemblyData.Dispose();
+@@ -690,8 +696,7 @@
+                 }
+                 catch (Exception ex)
+                 {
+-                    Log.Error(LogCategory.AppInstall, $"Fail to patch DLL with path: {filename}. Error:\n{ex}");
+-                    continue;
++                    throw new InvalidDataException("Cannot patch " + filename, ex);
+                 }
+ 
+                 current++;
+--- a/Src/ThirdParty/fna/src/Game.cs
++++ b/Src/ThirdParty/fna/src/Game.cs
+@@ -23,6 +23,8 @@
+ {
+ 	public class Game : IDisposable
+ 	{
++		public static Action<Exception> RuntimeError { get; set; }
++
+ 		#region Public Properties
+ 
+ 		public GameComponentCollection Components
+@@ -419,6 +421,7 @@
+ 			}
+ 			catch (Exception ex)
+             {
++				RuntimeError?.Invoke(ex);
+                 Debug.WriteLine("[ex] Game - BeginRun ex: " + ex.Message);
+             }
+ 
+@@ -428,6 +431,7 @@
+ 			}
+ 			catch (Exception ex)
+ 			{
++				RuntimeError?.Invoke(ex);
+ 				Debug.WriteLine("[ex] Game - BeforeLoop ex: " + ex.Message);
+ 			}
+ 
+@@ -437,6 +441,7 @@
+ 			}
+ 			catch (Exception ex) 
+ 			{
++				RuntimeError?.Invoke(ex);
+                 Debug.WriteLine("[ex] Game - StartNow ex: " + ex.Message);
+             }
+ 
+@@ -446,6 +451,7 @@
+ 			}
+ 			catch (Exception ex)
+ 			{
++				RuntimeError?.Invoke(ex);
+                 Debug.WriteLine("[ex] Game - RunLoop ex: " + ex.Message);
+                 Debug.WriteLine( "StackTrace: " + ex.StackTrace.ToString() );
+ 				throw;
+@@ -457,6 +463,7 @@
+ 			} 
+ 			catch (Exception ex)
+             {
++				RuntimeError?.Invoke(ex);
+                 Debug.WriteLine("[ex] Game - EndRun ex: " + ex.Message);
+             }
+ 
+@@ -466,6 +473,7 @@
+ 			}
+ 			catch (Exception ex)
+             {
++				RuntimeError?.Invoke(ex);
+                 Debug.WriteLine("[ex] Game - AfterLoop ex: " + ex.Message);
+             }
+ 		}
+@@ -536,10 +544,11 @@
+ 
+ 					try
+ 					{
+-						Update(gameTime);
++						FrameworkDispatcher.Update();						Update(gameTime);
+ 					}
+ 					catch (Exception ex)
+ 					{
++						RuntimeError?.Invoke(ex);
+ 						Debug.WriteLine("[ex] Game (gameTime) error: " + ex.Message);
+ 					}
+ 				}
+@@ -605,10 +614,11 @@
+                 // Plan B
+                 try
+                 {
+-                    Update(gameTime);
++                    FrameworkDispatcher.Update();                    Update(gameTime);
+                 }
+                 catch (Exception ex2)
+                 {
++                    RuntimeError?.Invoke(ex2);
+                     Debug.WriteLine("[ex2] Game (gameTime) error: " + ex2.Message);
+ 					Exit();
+                 }
+@@ -633,6 +643,7 @@
+ 					}
+ 					catch (Exception ex)
+ 					{
++						RuntimeError?.Invoke(ex);
+ 						Debug.WriteLine("[ex] Game Draw ex. : " + ex.Message);
+ 					}
+ 
+@@ -642,6 +653,7 @@
+                     }
+                     catch (Exception ex)
+                     {
++                        RuntimeError?.Invoke(ex);
+                         Debug.WriteLine("[ex] Game EndDraw ex. : " + ex.Message);
+                     }
+ 					                    
+@@ -744,6 +756,7 @@
+ 					}
+ 					catch (Exception ex)
+ 					{
++						RuntimeError?.Invoke(ex);
+ 						Debug.WriteLine("[ex] UnloadContent ex. : " + ex.Message);
+ 					}
+ 				};
+@@ -791,6 +804,7 @@
+ 			}
+ 			catch (Exception ex)
+ 			{
++				RuntimeError?.Invoke(ex);
+ 				Debug.WriteLine("[ex] Game - Update - Lock: " + ex.Message);
+ 			}
+ 
+@@ -806,6 +820,7 @@
+ 						}
+ 						catch (Exception ex)
+ 						{
++							RuntimeError?.Invoke(ex);
+ 							Debug.WriteLine("[ex] ComponentsUpdate ex.: " + ex.Message);
+ 							throw;
+ 						}
+@@ -814,6 +829,7 @@
+ 			}
+ 			catch (Exception ex)
+             {
++				RuntimeError?.Invoke(ex);
+                 Debug.WriteLine("[ex] Game - Update components: " + ex.Message);
+             }
+ 
+@@ -823,16 +839,8 @@
+ 			}
+ 			catch (Exception ex)
+             {
++				RuntimeError?.Invoke(ex);
+                 Debug.WriteLine("[ex] Game - Components clear: " + ex.Message);
+-            }
+-
+-			try
+-			{
+-				FrameworkDispatcher.Update();
+-			}
+-			catch (Exception ex)
+-            {
+-                Debug.WriteLine("[ex] Game - FrameworkDispatcher Update : " + ex.Message);
+             }
+ 		}
+ 
+@@ -914,6 +922,7 @@
+ 			}
+ 			catch (Exception ex)
+ 			{
++				RuntimeError?.Invoke(ex);
+ 				Debug.WriteLine("[ex] Game init ex. : " + ex.Message);
+ #if __ANDROID__
+ 				throw;
+--- a/Src/ThirdParty/fna/src/Graphics/GraphicsDevice.cs
++++ b/Src/ThirdParty/fna/src/Graphics/GraphicsDevice.cs
+@@ -550,6 +550,8 @@
+ 
+ 		#region Public Present Method
+ 
++		public static Action FramePresented { get; set; }
++
+ 		public void Present()
+ 		{
+ 			FNA3D.FNA3D_SwapBuffers(
+@@ -558,6 +560,7 @@
+ 				IntPtr.Zero,
+ 				PresentationParameters.DeviceWindowHandle
+ 			);
++			FramePresented?.Invoke();
+ 		}
+ 
+ 		public void Present(
+@@ -609,6 +612,7 @@
+ 					overrideWindowHandle
+ 				);
+ 			}
++			FramePresented?.Invoke();
+ 		}
+ 
+ 		#endregion
+--- a/Src/ThirdParty/fna/src/Input/Touch/TouchPanel.cs
++++ b/Src/ThirdParty/fna/src/Input/Touch/TouchPanel.cs
+@@ -87,7 +87,7 @@
+ 
+ 		internal static bool TouchDeviceExists;
+ 		internal static bool _MouseAsTouch = false;
+-		internal static int LastActiveTouchId = 0;
++		internal static long LastActiveTouchId = 0;
+ 
+ 		#endregion
+ 
+--- a/Src/ThirdParty/fna/src/FNAPlatform/SDL2_FNAPlatform.cs
++++ b/Src/ThirdParty/fna/src/FNAPlatform/SDL2_FNAPlatform.cs
+@@ -987,7 +987,7 @@
+ 				{
+ 					// Windows only notices a touch screen once it's touched
+ 					TouchPanel.TouchDeviceExists = true;
+-					TouchPanel.LastActiveTouchId = (int)evt.tfinger.touchId;
++					TouchPanel.LastActiveTouchId = evt.tfinger.touchId;
+ 
+ 					TouchPanel.INTERNAL_onTouchEvent(
+ 						(int) evt.tfinger.fingerId,
+@@ -2365,7 +2365,7 @@
+ 		public static int GetNumTouchFingers()
+ 		{
+ 			return SDL.SDL_GetNumTouchFingers(
+-				SDL.SDL_GetTouchDevice(TouchPanel.LastActiveTouchId)
++				TouchPanel.LastActiveTouchId
+ 			);
+ 		}
+ 

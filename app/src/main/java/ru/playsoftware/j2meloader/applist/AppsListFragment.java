@@ -1717,6 +1717,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 66 ? "Add a Windows Phone XNA game (.xap)."
                 : platform == 65 ? "Add a Sailfish OS game package (.rpm)."
                 : platform == 64 ? "Add a MeeGo Harmattan game package (.deb)."
                 : platform == 62 ? getString(R.string.library_nokiageos_hint)

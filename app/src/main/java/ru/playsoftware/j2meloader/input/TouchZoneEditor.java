@@ -20,6 +20,10 @@ public final class TouchZoneEditor {
             "D-pad ↑","D-pad ↓","D-pad ←","D-pad →","Left stick","Right stick"};
 
     public static void show(Context context, ProfileModel draft, Bitmap frame) {
+        show(context, draft, frame, () -> {});
+    }
+
+    public static void show(Context context, ProfileModel draft, Bitmap frame, Runnable saved) {
         if (frame == null) {
             Toast.makeText(context, R.string.zone_frame_unavailable, Toast.LENGTH_SHORT).show();
             return;
@@ -60,7 +64,10 @@ public final class TouchZoneEditor {
         update.run();
         AlertDialog dialog = new AlertDialog.Builder(context).setTitle(R.string.controller_touch_zones)
                 .setView(body).setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(android.R.string.ok, (d,w) -> draft.controllerTouchZones = bindings.isEmpty() ? null : bindings)
+                .setPositiveButton(android.R.string.ok, (d,w) -> {
+                    draft.controllerTouchZones = bindings.isEmpty() ? null : bindings;
+                    saved.run();
+                })
                 .create();
         dialog.show();
         dialog.getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);

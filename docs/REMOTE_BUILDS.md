@@ -25,6 +25,8 @@ SDK image installation is separate from compilation.
 No existing image, volume, service or Windows cache is automatically deleted.
 Output and cache retention is explicit, not an unattended cleanup job.
 
+On the Linux maintainer workstation, the SSH alias for this host is `abyssdeck-server`. The Windows alias is `books-server`. The private Windows Phone .NET build used the existing builder image and the same account-wide build lock. [WP7 build inputs](../engines/winphone/README.md)
+
 ## Run from Windows
 
 Use the project's existing verified SSH alias. The default is `books-server`;

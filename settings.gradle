@@ -210,3 +210,8 @@ if (providers.gradleProperty('psionProbe').orNull == 'true') {
     include ':psion-probe'
     project(':psion-probe').projectDir = file('engines/psion/bridge')
 }
+
+if (providers.gradleProperty('wp7Probe').orNull == 'true') {
+    include ':wp7-probe'
+    project(':wp7-probe').projectDir = file('engines/winphone/bridge')
+}
