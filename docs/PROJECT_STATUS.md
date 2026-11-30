@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## 0.8.0 Beta 2 and separate tester build (2026-12-01)
+
+The public ARM64 edition includes 27 shelves. Playdate requires a separately installed CrankLab companion, Tizen Mobile runs web widgets and LavaX runs LAV and PAC games. The public ARMv7 edition has two shelves. The separate 75-shelf tester APK uses the existing private test identity and was installed over the Retroid's previous build. [Public release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.8.0-beta.2) · [Build and installation checks](releases/v0.8.0-beta.2-checks.md)
+
 ## Platform history gallery (2026-12-01)
 
 The combined build has 75 shelves and 74 offline exhibits in eight languages. Long-press a device to read its history and inspect its sources. LavaX has a game shelf while provenance for its article is being checked. [Editorial verification and phone screenshots](checks/2026-12-01-platform-history.md)

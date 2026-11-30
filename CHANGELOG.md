@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-01 - 0.8.0 Beta 2
+
+**Released.** The official ARM64 APK now has 27 platforms, including Playdate, Tizen Mobile and LavaX. The ARMv7 edition includes Java ME and Mophun. Both signed APKs update Beta 1 in place. [Downloads](https://github.com/EriArk/JavaEmulator/releases/tag/v0.8.0-beta.2) · [Upgrade checks](docs/releases/v0.8.0-beta.2-checks.md)
+
 ## 2026-12-01 - Platform history cards
 
 Replaced 29 gallery articles with the owner's approved historical texts and added Letcool N350JP. The gallery now contains 74 exhibits in eight languages. [Editorial and gallery checks](docs/checks/2026-12-01-platform-history.md)
