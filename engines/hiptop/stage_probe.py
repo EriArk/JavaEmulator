@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import tempfile
 from urllib.parse import quote
@@ -18,7 +19,7 @@ def replace_once(source, before, after):
     return source.replace(before, after)
 
 
-def stage(websim, vendor, game, linker, output):
+def stage(websim, vendor, game, linker, output, listing=None):
     info = inspect(game)
     if output.exists():
         raise ValueError("Choose a new output directory")
@@ -33,8 +34,12 @@ def stage(websim, vendor, game, linker, output):
         src = replace_once(worker.read_text(), '"apps/classof09.jar"', '"apps/game.jar"')
         database = json.dumps("hiptop:" + info["name"])
         main = root / "src/main.js"
-        main.write_text(replace_once(main.read_text(), 'indexedDB.deleteDatabase("websim")',
-                                     'indexedDB.deleteDatabase(' + database + ')'))
+        page = replace_once(main.read_text(), 'indexedDB.deleteDatabase("websim")',
+                            'indexedDB.deleteDatabase(' + database + ')')
+        # Touch browsers can defer Web Audio activation until the gesture finishes.
+        page = replace_once(page, 'if (unlocked) return;', 'if (unlocked && actx?.state === "running") return;')
+        listener = 'document.addEventListener("pointerdown", unlock, true);'
+        main.write_text(replace_once(page, listener, listener + '\ndocument.addEventListener("pointerup", unlock, true);'))
         src = replace_once(src, 'indexedDB.open("websim", 1)',
                            'indexedDB.open(' + database + ', 1)')
         src = replace_once(src, '  self.onmessage = (e) => {',
@@ -58,7 +63,7 @@ def stage(websim, vendor, game, linker, output):
                 raise ValueError("Incomplete runtime chunk: " + file)
             shutil.copyfile(vendor / file, runtime / file)
         (runtime / "card-manifest.json").write_text("[]\n")
-        prepare(game, runtime / "apps/game.jar", info, linker)
+        prepare(game, runtime / "apps/game.jar", info, linker, listing)
         root.rename(output)
     return "/?autostart=" + quote(info["name"], safe="")
 
@@ -68,8 +73,9 @@ if __name__ == "__main__":
     for name in ("websim", "vendor", "game", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--linker", type=Path)
+    parser.add_argument("--listing", type=Path, metavar="SDK_LST")
     args = parser.parse_args()
     try:
-        print(stage(args.websim, args.vendor, args.game, args.linker, args.output))
-    except (ValueError, KeyError, BadZipFile, OSError, subprocess.CalledProcessError) as err:
+        print(stage(args.websim, args.vendor, args.game, args.linker, args.output, args.listing))
+    except (ValueError, KeyError, IndexError, struct.error, OverflowError, BadZipFile, OSError, subprocess.CalledProcessError) as err:
         parser.exit(1, f"{err}\n")

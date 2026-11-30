@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Original Sidekick phone packages on Retroid
+
+**Standalone experiment.** The Hiptop adapter runs V1.d phone packages with their matching SDK linker listings. LED Football reached fourth down and produced recorded sound. Predictoball answered the virtual trackball. Both ran from the handset game code. [Checks and screenshots](docs/checks/2026-11-30-hiptop.md#follow-up-with-original-phone-editions)
+
 ## 2026-11-30 - Danger Hiptop games on Retroid
 
 **Standalone experiment.** Added a Hiptop package inspector, a local simulator staging tool and sampled sound playback. LED Football reached gameplay with recorded audio, and Predictoball accepted input. [Device checks](docs/checks/2026-11-30-hiptop.md)

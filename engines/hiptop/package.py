@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Inspect Danger bundles and prepare simulator JAR resources for SDK 3.4."""
+"""Inspect Danger bundles and prepare Hiptop games for the SDK 3.4 websim probe."""
 import argparse
 import copy
+import io
 import json
 import os
 from pathlib import Path
@@ -9,7 +10,9 @@ import shutil
 import struct
 import subprocess
 import tempfile
-from zipfile import BadZipFile, ZipFile
+from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
+
+from handset import Handset
 
 
 def header(stream, size):
@@ -55,37 +58,27 @@ def inspect(path):
         return dict(format="simulator JAR", classes=classes, **details)
 
 
-def relink(jar, info, tool, work):
-    sections = info["sections"]
-    resource = sections["RSRC"]
-    if not info["version"].startswith("V1.") or sections["MAIN"]["stored"] or resource["codec"] != "NONE":
-        raise ValueError("Expected an SDK 1.x resource-only application.dat")
+def link_resources(src, remaining, info, tool, work):
     paths = []
-    with jar.open("application.dat") as src:
-        size = jar.getinfo("application.dat").file_size
-        remaining = resource["stored"]
-        if size != 256 + remaining or not remaining:
-            raise ValueError("Unexpected resource section size")
-        src.read(256)
-        while remaining:
-            prefix = src.read(12)
-            if len(prefix) != 12 or prefix[:4] != b"J4FF":
-                raise ValueError("Missing resource database")
-            length = struct.unpack_from("<I", prefix, 8)[0]
-            if not 12 <= length <= remaining:
-                raise ValueError("Invalid resource database length")
-            path = work / f"resource-{len(paths)}.rdb"
-            with path.open("wb") as out:
-                out.write(prefix)
-                left = length - len(prefix)
-                while left:
-                    block = src.read(min(65536, left))
-                    if not block:
-                        raise ValueError("Incomplete resource database")
-                    out.write(block)
-                    left -= len(block)
-            remaining -= length
-            paths.append(path)
+    while remaining:
+        prefix = src.read(12)
+        if len(prefix) != 12 or prefix[:4] != b"J4FF":
+            raise ValueError("Missing resource database")
+        length = struct.unpack_from("<I", prefix, 8)[0]
+        if not 12 <= length <= remaining:
+            raise ValueError("Invalid resource database length")
+        path = work / f"resource-{len(paths)}.rdb"
+        with path.open("wb") as out:
+            out.write(prefix)
+            left = length - len(prefix)
+            while left:
+                block = src.read(min(65536, left))
+                if not block:
+                    raise ValueError("Incomplete resource database")
+                out.write(block)
+                left -= len(block)
+        remaining -= length
+        paths.append(path)
     result = work / "application.dat"
     subprocess.run([tool.resolve(), "-n", info["name"], "-o", result, *paths], check=True)
     with result.open("rb") as src:
@@ -95,21 +88,41 @@ def relink(jar, info, tool, work):
     return result
 
 
-def prepare(source, dest, info, linker):
-    if info["format"] != "simulator JAR" or not info["classes"]:
+def prepare(source, dest, info, linker, listing=None):
+    handset = info["format"] == "handset bundle"
+    if handset and listing is None:
+        listing = source.with_suffix(".lst")
+    if handset and (not listing.is_file() or not linker):
+        raise ValueError("Handset translation requires the matching SDK .lst and SDK 3.4 mkbundle")
+    if not handset and not info["classes"]:
         raise ValueError("Simulator requires a JAR containing Java classes")
     if source.resolve() == dest.resolve():
         raise ValueError("Use a separate output file")
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         work = Path(tmp).resolve()
         output = work / "game.jar"
-        if info["version"] == "V2.4":
+        if handset:
+            linked = Handset(source.read_bytes(), info, listing.read_text(encoding="latin-1"))
+            classes = linked.translate()
+            result = link_resources(io.BytesIO(linked.resources), len(linked.resources), info, linker, work)
+            with ZipFile(output, "w", ZIP_DEFLATED) as new:
+                new.write(result, "application.dat")
+                for name, data in classes.items():
+                    new.writestr(name, data)
+        elif info["version"] == "V2.4":
             shutil.copyfile(source, output)
         else:
             if not linker:
                 raise ValueError("Specify SDK 3.4 mkbundle with --linker")
             with ZipFile(source) as jar:
-                result = relink(jar, info, linker, work)
+                resource = info["sections"]["RSRC"]
+                if (not info["version"].startswith("V1.") or info["sections"]["MAIN"]["stored"] or
+                        resource["codec"] != "NONE" or not resource["stored"] or
+                        jar.getinfo("application.dat").file_size != 256 + resource["stored"]):
+                    raise ValueError("Unexpected SDK 1.x simulator resource layout")
+                with jar.open("application.dat") as src:
+                    src.read(256)
+                    result = link_resources(src, resource["stored"], info, linker, work)
                 with ZipFile(output, "w") as new:
                     for member in jar.infolist():
                         with (result.open("rb") if member.filename == "application.dat" else jar.open(member)) as src:
@@ -123,11 +136,12 @@ if __name__ == "__main__":
     parser.add_argument("package", type=Path)
     parser.add_argument("--prepare", type=Path, metavar="OUTPUT_JAR")
     parser.add_argument("--linker", type=Path, metavar="MKBUNDLE")
+    parser.add_argument("--listing", type=Path, metavar="SDK_LST")
     args = parser.parse_args()
     try:
         info = inspect(args.package)
         if args.prepare:
-            prepare(args.package, args.prepare, info, args.linker)
+            prepare(args.package, args.prepare, info, args.linker, args.listing)
         print(json.dumps(info, indent=2))
-    except (BadZipFile, ValueError, OSError, subprocess.CalledProcessError) as e:
+    except (BadZipFile, ValueError, OSError, IndexError, KeyError, struct.error, OverflowError, subprocess.CalledProcessError) as e:
         parser.exit(1, f"{args.package}: {e}\n")

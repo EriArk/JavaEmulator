@@ -16,7 +16,7 @@ The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specifi
 
 ## Danger Hiptop / Sidekick (2026-11-30, standalone Retroid check)
 
-LED Football reached a tackle with captured sound on the Retroid Pocket Classic. Predictoball answered a virtual trackball press. Both used their original simulator JAR classes with relinked resources and a separately supplied Danger SDK. Handset BNDL execution and the AbyssME shelf remain open. [Screenshots, package details and reproduction](checks/2026-11-30-hiptop.md)
+LED Football and Predictoball ran from both their simulator JARs and their original handset BNDLs. The phone packages used matching SDK linker listings. Football reached fourth down with captured audio. Predictoball answered a virtual trackball press. These are standalone checks on Retroid. The shelf and support for handset packages without listings remain open. [Screenshots, package details and reproduction](checks/2026-11-30-hiptop.md)
 
 ## Samsung bada on Retroid (2026-11-30, private combined ARM64 build)
 
