@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Samsung bada shelf in the combined build
+
+**Private ARM64 device build, unreleased.** Samsung bada Marmalade games now import from their original ZIP or RAR, with game artwork, history, controller touch zones, FPS and backups. Windows Phone 7 and Samsung bada also appear in the horizontal tab strip, which now picks up new shelves automatically. The Wave platform card is available offline in eight languages. [Retroid checks](docs/checks/2026-11-30-bada.md)
+
 ## 2026-11-30 - Samsung bada games on Retroid
 
 **Standalone diagnostic source, private device checks.** Fixed Marmalade configuration selection, filesystem paths and 64-bit file results. Added native rendering, touch input and music and effect playback to the diagnostic runner. Slam Dunk Basketball reached a court, Battle Frogging II reached its first cannon tutorial and Farm Frenzy 2 opened its first level. No APK or game assets were distributed. [Device checks and reproduction](docs/checks/2026-11-30-bada.md)

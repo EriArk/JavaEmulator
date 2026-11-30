@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="48dp"
+    android:minWidth="112dp"
+    android:paddingHorizontal="18dp"
+    android:background="@drawable/bg_library_tab"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:singleLine="true"
+    android:textColor="?attr/abyss_text_primary"
+    android:textSize="16sp" />

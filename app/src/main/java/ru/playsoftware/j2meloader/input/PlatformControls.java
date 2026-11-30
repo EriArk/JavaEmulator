@@ -144,6 +144,7 @@ public final class PlatformControls {
             row(null, A), row(B, null), row(b(KEY_SOFT_LEFT, "C"), b(KEY_CLEAR, "Flash")));
     private static final PlatformControls GAMEBUINO = new PlatformControls("gamebuino", true, row(b(KEY_SOFT_LEFT, "C"), null), row(A, B));
     private static final PlatformControls ARDUBOY = new PlatformControls("arduboy", true, row(A,B));
+    private static final PlatformControls BADA = new PlatformControls("bada", false, row(b(KEY_FIRE,"Touch")));
     private static final PlatformControls WP7 = new PlatformControls("wp7", false, row(b(KEY_FIRE,"Touch")));
     private static final PlatformControls IPHONE = new PlatformControls("iphone", false, row(b(KEY_FIRE,"Touch")));
     private static final PlatformControls CYBIKO = new PlatformControls("cybiko", true,
@@ -219,6 +220,7 @@ public final class PlatformControls {
             case "epoch": return EPOCH;
             case "pokitto": return POKITTO;
             case "gamebuino": return GAMEBUINO;
+            case "bada": return BADA;
             case "wp7": return WP7;
             case "iphone": return IPHONE;
             case "pmb887x": return PMB;

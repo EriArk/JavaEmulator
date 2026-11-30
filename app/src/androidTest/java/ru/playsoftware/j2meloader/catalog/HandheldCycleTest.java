@@ -70,6 +70,11 @@ public class HandheldCycleTest {
         verifyInstalledArchive(18, "webos", "game.ipk");
     }
 
+    @Test public void badaGameBackups() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.BADA_PROBE);
+        verifyInstalledArchive(67, "bada", "game.zip");
+    }
+
     @Test public void wp7XnaGameBackups() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.WP7_PROBE);
         verifyInstalledArchive(66, "wp7", "game.xap");

@@ -14,9 +14,9 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
-## Samsung bada feasibility (2026-11-30, standalone checks)
+## Samsung bada on Retroid (2026-11-30, private combined ARM64 build)
 
-In a standalone Retroid runner, Slam Dunk Basketball reached a match, Battle Frogging II reached its cannon tutorial and Farm Frenzy 2 created a profile and opened its first level on a cold launch. All three responded to injected touches and produced nonzero samples in the Android playback callback. Samsung bada still awaits library and lifecycle integration. [Game results and reproduction](checks/2026-11-30-bada.md)
+Shelf 67 imports original Marmalade games from ZIP and RAR with their titles and artwork. Farm Frenzy 2, Battle Frogging II and Slam Dunk Basketball launch in the shared AbyssME game screen. The runtime supports direct touch, controller touch zones and per-game storage. The shared HUD counts completed guest frames. General native OSP games remain open. [Device results and build inputs](checks/2026-11-30-bada.md)
 
 ## Windows Phone 7 XNA (2026-11-30, private combined Retroid build)
 

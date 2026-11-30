@@ -311,6 +311,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		});
 		libraryDevices = new ru.playsoftware.j2meloader.input.DeviceControls(requireContext(), () -> {},
 				this::updateLibraryControls, () -> {});
+		// Older shelf tabs have stable XML IDs used by existing navigation and tests.
+		for (int id = binding.libraryPlatformTabs.getChildCount() + 1; id < LibraryQuery.PLATFORMS.length; id++) {
+			TextView tab = (TextView) getLayoutInflater().inflate(R.layout.library_platform_tab, binding.libraryPlatformTabs, false);
+			tab.setText(LibraryQuery.PLATFORMS[id]);
+			binding.libraryPlatformTabs.addView(tab);
+		}
 		updateLibraryControls();
 		binding.getRoot().addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob) -> {
 			if (r-l != or-ol || b-t != ob-ot) v.post(() -> {
@@ -1717,6 +1723,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 67 ? "Add a Samsung bada Marmalade game (.zip or .rar). No firmware is needed."
                 : platform == 66 ? "Add a Windows Phone XNA game (.xap)."
                 : platform == 65 ? "Add a Sailfish OS game package (.rpm)."
                 : platform == 64 ? "Add a MeeGo Harmattan game package (.deb)."

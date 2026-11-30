@@ -1,0 +1,22 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.bada.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 28 }
+    sourceSets.main.assets.srcDir rootProject.file('build/bada/assets')
+    sourceSets.main.jniLibs.srcDir rootProject.file('build/bada/jni')
+}
+def stickerDir = layout.buildDirectory.dir('generated/sticker/res')
+def sticker = tasks.register('prepareBadaSticker', Copy) {
+    from rootProject.file('design-concepts/platform-stickers/bada.webp')
+    into stickerDir.map { it.dir('drawable-nodpi') }
+    rename { 'sticker_' + it }
+}
+android.sourceSets.main.res.srcDir stickerDir
+tasks.named('preBuild').configure {
+    dependsOn sticker
+    doFirst {
+        if (!rootProject.file('build/bada/assets/bada/runtime.zip').isFile())
+            throw new GradleException('Stage the bada ARM64 runtime first (engines/bada/README.md)')
+    }
+}

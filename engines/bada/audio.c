@@ -106,3 +106,8 @@ void audio_close(void) {
     for (int i = 0; i <= MUSIC; i++) voice_stop(i);
     ma_engine_uninit(&engine);
 }
+
+void audio_suspend(int pause) {
+    if (pause) ma_engine_stop(&engine);
+    else ma_engine_start(&engine);
+}

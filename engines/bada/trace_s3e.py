@@ -13,10 +13,12 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 
-def stage_data(archive, directory):
+def stage_data(archive, directory, prefix=""):
     payloads = []
     for member in archive.infolist():
-        path = PurePosixPath(member.filename)
+        if not member.filename.startswith(prefix):
+            continue
+        path = PurePosixPath(member.filename[len(prefix):])
         if path.parts[:1] != ("Data",) or member.is_dir():
             continue
         if ".." in path.parts:
@@ -75,6 +77,7 @@ def trace(
     size=(480, 800),
     getc_bridge=None,
     save_dir=None,
+    player=None,
 ):
     spec = importlib.util.spec_from_file_location("s3e_trace_host", tool)
     host = importlib.util.module_from_spec(spec)
@@ -83,10 +86,15 @@ def trace(
         assets = Path(temp) / "assets"
         saves = save_dir if save_dir else Path(temp) / "save"
         saves.mkdir(parents=True, exist_ok=True)
-        app = ET.fromstring(archive.read("Info/application.xml"))
-        manifest = ET.fromstring(archive.read("Info/manifest.xml"))
+        manifests = [name for name in archive.namelist()
+                     if name == "Info/application.xml" or name.endswith("/Info/application.xml")]
+        if len(manifests) != 1:
+            raise ValueError("Expected one bada application manifest")
+        prefix = manifests[0][:-len("Info/application.xml")]
+        app = ET.fromstring(archive.read(manifests[0]))
+        manifest = ET.fromstring(archive.read(prefix + "Info/manifest.xml"))
         api = manifest.findtext("DeviceProfile/APIVersion")
-        payload = stage_data(archive, assets)
+        payload = stage_data(archive, assets, prefix)
         lookup = asset_lookup(assets)
         host.ROM, host.SAVE = str(assets), str(saves)
         host.DUMP_DIR = None
@@ -151,7 +159,7 @@ def trace(
         start = time.monotonic_ns()
 
         def elapsed():
-            return (time.monotonic_ns() - start) // 1_000_000
+            return player.elapsed_ms() if player else (time.monotonic_ns() - start) // 1_000_000
 
         emu.handlers["s3eTimerGetMs"] = timer(elapsed)
         emu.handlers["s3eTimerGetUST"] = timer(elapsed)
@@ -221,7 +229,10 @@ def trace(
 
             preview = Preview(preview_port, width, height)
             preview.install(host, emu)
-        if render_dir or preview:
+        if player:
+            player.install(host, emu)
+            player.sound = sound
+        if render_dir or preview or player:
             from gles import Renderer
 
             if render_dir:
@@ -239,7 +250,7 @@ def trace(
                     (render_dir / f"frame-{number}.png").write_bytes(data)
 
             renderer = Renderer(width, height)
-            renderer.install(emu, save_frame)
+            renderer.install(emu, player.present if player else save_frame, raw=player is not None)
         try:
             emu.run(calls)
         finally:
@@ -249,6 +260,8 @@ def trace(
                 preview.close()
             if sound:
                 sound.close()
+        if player:
+            return player.closed or emu.uc.reg_read(host.UC_ARM_REG_PC) == host.EXIT_ADDR
         emu.summary()
         return emu.frames >= frames
 

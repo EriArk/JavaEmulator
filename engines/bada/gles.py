@@ -103,7 +103,7 @@ class Renderer:
         self.arrays = {}
         self.unpack_alignment = 4
 
-    def install(self, emu, on_frame):
+    def install(self, emu, on_frame, raw=False):
         handlers, gl = emu.handlers, self.gl
 
         def choose_config(e):
@@ -531,7 +531,14 @@ class Renderer:
             # Android presents the game surface as opaque, independent of EGL destination alpha.
             data = bytearray(pixels)
             data[3::4] = b"\xff" * (self.width * self.height)
-            on_frame(e.frames, png(self.width, self.height, data))
+            if raw:
+                # Android int pixels use BGRA byte order; GLES reads bottom row first.
+                data[0::4], data[2::4] = data[2::4], data[0::4]
+                stride = self.width * 4
+                on_frame(e.frames, b"".join(data[y:y+stride] for y in
+                                            range(len(data)-stride, -1, -stride)))
+            else:
+                on_frame(e.frames, png(self.width, self.height, data))
             if e.frames >= e.max_frames:
                 e.uc.emu_stop()
             return 1

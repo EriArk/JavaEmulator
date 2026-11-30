@@ -781,6 +781,57 @@
           "article": "2010 年，微软推出 Windows Phone 7，用动态磁贴取代了 Windows Mobile 原有的界面。借助 Xbox Live，玩家可以把熟悉的虚拟形象、成就和游戏系列从客厅带到手机上。对使用过 XNA 的开发者来说，既有经验也能用来制作手机游戏。手机由此成为玩家离开主机后继续参与 Xbox 游戏生活的一种方式。"
         }
       }
+    },
+    {
+      "id": "bada",
+      "device": "Samsung Wave S8500",
+      "year": "2010",
+      "maker": "Samsung",
+      "country": "KR",
+      "image": "design-concepts/platform-stickers/bada.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.samsungmobilepress.com/articles/samsung-delivers-brilliant-new-smart-phone-experience-with-launch-of-samsung-wave",
+        "https://www.samsungmobilepress.com/articles/new-samsung-wave-family-smartphones-make-social-networking-and-apps-easy"
+      ],
+      "specs": {
+        "display": "Super AMOLED",
+        "software": "bada"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Собственная система Samsung",
+          "article": "В 2010 году Samsung представила Wave — первый смартфон на собственной системе bada. Название платформы означало «океан», а её замысел заключался в том, чтобы предложить возможности смартфона широкой аудитории. Яркий Super AMOLED и магазин Samsung Apps открывали дорогу нативным играм и приложениям. У bada было несколько поколений телефонов, но долгосрочное будущее компании оказалось связано с другими системами. Сохранившиеся игры Wave рассказывают о смартфоне, который мог пойти совершенно иным путём."
+        },
+        "en": {
+          "headline": "Samsung's own mobile operating system",
+          "article": "In 2010, Samsung introduced the Wave, the first smartphone running its own bada platform. The name means ocean, and the ambition was to bring smartphone capabilities to a broad audience. A vivid Super AMOLED display and Samsung Apps provided a stage for native games and other software. Several Wave handsets followed, but Samsung's future became associated with other operating systems. Surviving bada games belong to an alternative chapter in the evolution of the smartphone."
+        },
+        "es": {
+          "headline": "El sistema de Samsung",
+          "article": "En 2010 Samsung presentó el Wave, su primer teléfono con bada. El nombre significa océano. Con su pantalla Super AMOLED y la tienda Samsung Apps, el Wave ofrecía un escaparate a los juegos nativos. Hubo más modelos de la familia, aunque Samsung acabó apostando por otros sistemas. Los juegos que se conservan permiten conocer aquel breve capítulo de los teléfonos inteligentes."
+        },
+        "pt-BR": {
+          "headline": "O sistema da Samsung",
+          "article": "Em 2010 a Samsung apresentou o Wave, seu primeiro celular com bada. O nome significa oceano. A tela Super AMOLED e a loja Samsung Apps davam espaço aos jogos nativos. Vieram outros aparelhos da família Wave, mas a empresa acabou seguindo outro caminho. Os jogos preservados mostram como era usar um smartphone nessa fase da história da Samsung."
+        },
+        "fr": {
+          "headline": "Le système de Samsung",
+          "article": "En 2010, Samsung présente le Wave, son premier téléphone sous bada, un nom qui signifie océan. Les jeux natifs trouvent leur place sur son écran Super AMOLED et dans la boutique Samsung Apps. Plusieurs autres modèles Wave suivent. Samsung se tourne ensuite vers d’autres systèmes, mais les jeux conservés témoignent de cette période de son histoire."
+        },
+        "de": {
+          "headline": "Samsungs eigenes System",
+          "article": "2010 stellte Samsung das Wave vor, sein erstes Smartphone mit bada. Der Name bedeutet Ozean. Das Super-AMOLED-Display und der Laden Samsung Apps boten eine Bühne für native Spiele. Weitere Wave-Modelle folgten, bevor Samsung sich anderen Systemen zuwandte. Die erhaltenen Spiele zeigen, wie ein Smartphone aus dieser Zeit abseits der heute vertrauten Plattformen aussah."
+        },
+        "ja": {
+          "headline": "サムスン独自の OS",
+          "article": "2010 年に登場した Wave は、サムスン独自の OS「bada」を搭載した最初のスマートフォンだった。名前は海を意味する。鮮やかな Super AMOLED 画面と Samsung Apps ストアは、専用ゲームの舞台にもなった。後継機が数機種登場したあと、同社は別の OS に軸足を移した。当時の遊び心は、現存するゲームからうかがえる。"
+        },
+        "zh-CN": {
+          "headline": "三星自己的操作系统",
+          "article": "2010 年，三星推出 Wave，这是首款搭载自家 bada 系统的智能手机。bada 的意思是海洋。鲜明的 Super AMOLED 屏幕和 Samsung Apps 商店给原生游戏提供了舞台。三星后来又推出数款 Wave 手机，随后转向其他系统。今天留存下来的游戏，让人得以一窥当年的另一种智能手机体验。"
+        }
+      }
     }
   ]
 }

@@ -208,3 +208,7 @@ The private Caanoo overlay uses the loader, SDL and other shared libraries from 
 ## GVM / GNEX private host
 
 The private build stages Reunion's MIT-licensed interpreter host, Unicorn.js ARM under GPL-2.0 and the Apache-2.0 SMAF player with their notices. The user supplies Kingston firmware, games and any optional Swerve module separately. The upstream provenance record identifies corresponding source revisions and modifications. Public binary distribution has not been reviewed for this integration. [Upstream component notices](https://github.com/ALEXGREENCH/KPEX100-Reunion/blob/fa0e366ddbd57c60e2875f4967e7195febabffcd/THIRD_PARTY.md) · [Private build inputs](../engines/gnex/README.md)
+
+## Samsung bada Marmalade (private ARM64 build)
+
+The adapter uses VectorVita's MIT host, Android builds of CPython, Unicorn and Capstone, miniaudio, and the existing libarchive/unarr importer. The private staging step collects the packaged library notices. The Wave sticker retains its CC BY-SA 3.0 attribution. Game packages remain user-supplied. Public binary distribution of this combination remains unreviewed. [Build inputs](../engines/bada/README.md) · [Sticker credit](../design-concepts/platform-stickers/README.md)
