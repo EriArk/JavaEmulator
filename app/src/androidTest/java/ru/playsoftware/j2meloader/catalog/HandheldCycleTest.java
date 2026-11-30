@@ -60,6 +60,34 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void coolbarImportAndRestore() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.COOLBAR_PROBE);
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(72);
+        File dir = new File(files, "coolbar");
+        File game = new File(dir, "Doodle Jump.cbe");
+        Assume.assumeTrue(game.isFile());
+        for (String name : new String[]{"Whac-a-Mole.cbe", "Doodle Jump.cbe", "Fruit Master.cbe", "Diamond 3.cbe"}) {
+            Uri uri = Uri.fromFile(new File(dir, name));
+            assertEquals(Collections.singleton(72), HandheldFormat.detect(c, uri, name));
+            provider.install(c, uri);
+        }
+        int count = provider.read(c).size();
+        File archive = new File(dir, "doodle.zip");
+        assertEquals(Collections.singleton(72), HandheldFormat.detect(c, Uri.fromFile(archive), archive.getName()));
+        provider.install(c, Uri.fromFile(archive));
+        assertEquals(count, provider.read(c).size());
+        File bundle = new File(dir, "doodle-resources.zip");
+        File isolatedLibrary = new File(work, "bundle-library");
+        provider.install(isolated(isolatedLibrary), Uri.fromFile(bundle));
+        File packed = new File(isolatedLibrary, "coolbar/packages/" + SourceIdentity.sha256(bundle) + "/content/handset");
+        assertEquals(SourceIdentity.sha256(game), SourceIdentity.sha256(new File(packed, game.getName())));
+        assertTrue(new File(packed, "assets/test.cbd").isFile());
+        File invalid = new File(work, "wrong.cbe");
+        Files.write(invalid.toPath(), new byte[256]);
+        assertFalse(HandheldFormat.detect(c, Uri.fromFile(invalid), invalid.getName()).contains(72));
+        verifyInstalledArchive(72, "coolbar", "game.cbe");
+    }
+
     @Test public void mythroadImportAndRestore() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.MYTHROAD_PROBE);
         File dir = new File(files, "mythroad");
@@ -260,6 +288,17 @@ public class HandheldCycleTest {
             if (!game.engine.equals(engine)) continue;
             paths.addAll(Arrays.asList(game.card(), game.data(), game.config()));
             File installed = new File(source, game.card() + "/" + filename);
+            if (shelf == 72) {
+                if (!installed.isFile()) {
+                    File content = new File(installed.getParentFile(), "content");
+                    try (java.util.stream.Stream<java.nio.file.Path> files = Files.walk(content.toPath())) {
+                        installed = files.filter(path -> path.toString().toLowerCase(Locale.ROOT).endsWith(".cbe"))
+                                .findFirst().get().toFile();
+                    }
+                }
+                assertEquals(Collections.singleton(72), HandheldFormat.detect(c, Uri.fromFile(installed), installed.getName()));
+                continue;
+            }
             if (shelf == 70) {
                 if (!installed.isFile()) installed = new File(source, game.card() + "/game.zip");
                 assertEquals(Collections.singleton(70), HandheldFormat.detect(c, Uri.fromFile(installed), installed.getName()));

@@ -261,7 +261,12 @@ JNIEXPORT jboolean JNICALL JNI_METHOD(start)(JNIEnv *env, jclass cls, jstring ga
     atomic_store(&speed,100); atomic_store(&paused,true);
     atomic_store(&stopping,false); atomic_store(&exited,false); fresh = false;
 #ifndef FRONTEND_DIRECT_CORE
-    retro_set_environment(environment); retro_set_video_refresh(video);
+    retro_set_environment(environment);
+#ifdef FRONTEND_VIDEO
+    retro_set_video_refresh(FRONTEND_VIDEO);
+#else
+    retro_set_video_refresh(video);
+#endif
     retro_set_audio_sample(sample); retro_set_audio_sample_batch(pcm);
     retro_set_input_poll(poll); retro_set_input_state(input);
     retro_init();
@@ -319,8 +324,11 @@ JNIEXPORT void JNICALL JNI_METHOD(button)(JNIEnv *env,jclass cls,jint id,jboolea
 }
 JNIEXPORT jboolean JNICALL JNI_METHOD(exited)(JNIEnv *env,jclass cls) { return atomic_load(&exited); }
 JNIEXPORT jboolean JNICALL JNI_METHOD(frame)(JNIEnv *env,jclass cls,jintArray target) {
-    if ((*env)->GetArrayLength(env,target) != W * H) return JNI_FALSE;
     pthread_mutex_lock(&frame_lock);
+    if ((*env)->GetArrayLength(env,target) != W * H) {
+        pthread_mutex_unlock(&frame_lock);
+        return JNI_FALSE;
+    }
     bool copied = fresh;
     if (fresh) (*env)->SetIntArrayRegion(env,target,0,W*H,(jint *)pixels);
     fresh = false;

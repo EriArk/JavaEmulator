@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Coolbar handset games
+
+**Unreleased adapter and private ARM64 build.** Added Coolbar / CBE with game import, original game icons, touchscreen and keypad controls, save states, a Nicai i9 sticker and a localized history card. Four CBE games were installed on Retroid. Doodle Jump and Whac-a-Mole resumed saved games after a process restart. [On-device checks](docs/checks/2026-11-30-coolbar.md)
+
 ## 2026-11-30 - Mythroad handset games
 
 **Unreleased adapter and private ARM64 build.** Added the Mythroad shelf, raw MRP and ZIP import, per-game files, optional plug-ins, the handset controls and the shared FPS overlay. Reversi restored its saved board, and the aircraft shooter 雷电1941 reached its first mission on Retroid. [Device checks](docs/checks/2026-11-30-mythroad.md)

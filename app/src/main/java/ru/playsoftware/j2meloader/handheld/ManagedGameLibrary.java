@@ -36,8 +36,10 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
 
     protected void extractInstalledArt(File game, File directory) throws IOException {}
 
+    protected String packageArtMarker() { return "package-art-v2"; }
+
     private void backfillArt(File directory, File game) {
-        File done = new File(directory, "package-art-v2");
+        File done = new File(directory, packageArtMarker());
         if (done.isFile()) return;
         try {
             extractInstalledArt(game, directory);

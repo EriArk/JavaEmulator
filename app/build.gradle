@@ -77,6 +77,7 @@ android {
         buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
         buildConfigField 'boolean', 'WEBOS_PDK_PROBE', 'false'
         buildConfigField 'boolean', 'MYTHROAD_PROBE', 'false'
+        buildConfigField 'boolean', 'COOLBAR_PROBE', 'false'
         buildConfigField 'boolean', 'SNOWFISH_PROBE', 'false'
         buildConfigField 'boolean', 'PICOSYSTEM_PROBE', 'false'
         buildConfigField 'boolean', 'HIPTOP_PROBE', 'false'
@@ -746,6 +747,11 @@ if (findProject(':mythroad-probe') != null) {
     dependencies.add('debugImplementation', project(':mythroad-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/mythroad/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'MYTHROAD_PROBE', 'true'
+}
+if (findProject(':coolbar-probe') != null) {
+    dependencies.add('debugImplementation', project(':coolbar-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/coolbar/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'COOLBAR_PROBE', 'true'
 }
 if (findProject(':hiptop-probe') != null) {
     dependencies.add('debugImplementation', project(':hiptop-probe'))

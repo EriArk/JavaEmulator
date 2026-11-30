@@ -2,6 +2,7 @@
 package io.github.eriark.abyssme.dingoo;
 
 import android.content.Context;
+import ru.playsoftware.j2meloader.handheld.NativeGameArchive;
 import java.io.*;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -16,7 +17,7 @@ public final class DingooLibrary extends ManagedGameLibrary {
         String archiveId = null;
         if (name.toLowerCase(Locale.ROOT).endsWith(".zip")) {
             archiveId = SourceIdentity.sha256(file);
-            name = DingooArchive.unpack(file,info);
+            name = NativeGameArchive.unpack(file, info, DingooArchive::executable, true);
             String leaf = new File(name).getName();
             info.setProperty("title",leaf.substring(0,leaf.lastIndexOf('.')));
         }
@@ -50,7 +51,7 @@ public final class DingooLibrary extends ManagedGameLibrary {
     }
     @Override protected String filename(Properties info) { String entry = info.getProperty("entry");
         if (entry == null) return "game." + variant(info);
-        try { return "content/" + DingooArchive.relative(entry); }
+        try { return "content/" + NativeGameArchive.relative(entry); }
         catch (IOException e) { throw new IllegalArgumentException("Invalid archived executable path",e); } }
     @Override protected String variant(Properties info) {
         String ext = info.getProperty("format","");

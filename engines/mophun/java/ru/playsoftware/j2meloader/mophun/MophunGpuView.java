@@ -216,19 +216,30 @@ public final class MophunGpuView extends GLSurfaceView implements GLSurfaceView.
         }
         if (pipeline == null) pipeline = new EnhancementPipeline();
         pipeline.setRetroShader(current.retro);
-        if (source != current.screen) {
-            source = current.screen; stamp[0] = 0; renderedSerial = 0;
-            if (source.frameWidth() <= 0 || source.frameHeight() <= 0 || (long)source.frameWidth()*source.frameHeight() > 1_048_576L)
-                throw new IllegalArgumentException("Enhancement texture budget exceeded");
-            if (bitmap != null) bitmap.recycle();
-            bitmap = Bitmap.createBitmap(source.frameWidth(), source.frameHeight(), Bitmap.Config.ARGB_8888);
-            pixels = new int[source.frameWidth() * source.frameHeight()]; pipeline.resetHistory();
+        boolean resized;
+        boolean copied;
+        int width, height;
+        synchronized (current.screen) {
+            width = current.screen.frameWidth();
+            height = current.screen.frameHeight();
+            resized = source != current.screen || bitmap == null
+                    || bitmap.getWidth() != width || bitmap.getHeight() != height;
+            if (resized) {
+                if (width <= 0 || height <= 0 || (long)width * height > 1_048_576L)
+                    throw new IllegalArgumentException("Enhancement texture budget exceeded");
+                source = current.screen;
+                stamp[0] = 0;
+                renderedSerial = 0;
+                if (bitmap != null) bitmap.recycle();
+                bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                pixels = new int[width * height];
+            }
+            copied = source.copyPresented(pixels, stamp, stamp[0]);
         }
-        // The guest lock is held only for the snapshot, never during GPU upload or processing.
-        if (source.copyPresented(pixels, stamp, stamp[0]))
-            bitmap.setPixels(pixels, 0, source.frameWidth(), 0, 0, source.frameWidth(), source.frameHeight());
+        if (resized) pipeline.resetHistory();
+        if (copied) bitmap.setPixels(pixels, 0, width, 0, 0, width, height);
         if (stamp[0] == 0) return;
-        pipeline.upload(bitmap, stamp[0], source.frameWidth(), source.frameHeight(), current.motion, stamp[1]);
+        pipeline.upload(bitmap, stamp[0], width, height, current.motion, stamp[1]);
         if (!allow) pipeline.skipInterpolation();
         int texture = pipeline.renderForPresentation(current.width, current.height,
                 current.fsr, current.sharpness);

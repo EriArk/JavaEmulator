@@ -223,6 +223,10 @@ if (providers.gradleProperty('mythroadProbe').orNull == 'true') {
     include ':mythroad-probe'
     project(':mythroad-probe').projectDir = file('engines/mythroad/bridge')
 }
+if (providers.gradleProperty('coolbarProbe').orNull == 'true') {
+    include ':coolbar-probe'
+    project(':coolbar-probe').projectDir = file('engines/coolbar/bridge')
+}
 
 if (providers.gradleProperty('hiptopProbe').orNull == 'true') {
     include ':hiptop-probe'

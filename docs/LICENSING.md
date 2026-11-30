@@ -229,3 +229,7 @@ The optional private module uses the BSD-3-Clause SnowFishEmu core with an Abyss
 ## Mythroad / Sky-Mobi MRP
 
 The private ARM64 module uses the standalone MIT-licensed [SkyEngine core](https://github.com/open-skyengine/skyengine-v2/tree/d91245b4c2743dbe539908d4912067f64377b62f). Its notice accompanies the adapter. The binary dependency inventory and separate rights to the upstream UC2 fonts require review before public distribution. Original games and optional plug-ins are supplied at import. [Private build inputs](../engines/mythroad/README.md)
+
+## Coolbar / CBE
+
+The private module links the BSD-3-Clause CoolbarEmu v0.2.0 ARM64 core. Its notice accompanies the adapter. The core uses armv4t_emu, Symphonia, Unifont, image decoding and serialization dependencies. The release binary's transitive notices and embedded font terms still require reconciliation before public APK distribution. The launcher uses a generated handset illustration. Original CBE games are imported separately. [Source revision and build recipe](../engines/coolbar/README.md)

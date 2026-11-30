@@ -12,12 +12,12 @@ import ru.playsoftware.j2meloader.ui.*;
 
 /** Native-frame consumer shared by the Canvas and enhancement pipeline. */
 final class HandheldScreen extends View implements NativeFrame, ControllerZones.Surface {
-    private final int W, H;
+    private int W, H;
     private final ProfileModel profile;
     private final HandheldActivity host;
     private final NativeTouchControls touch;
-    private final Bitmap bitmap;
-    private final int[] pixels;
+    private Bitmap bitmap;
+    private int[] pixels;
     private final RectF dest = new RectF();
     private final Paint paint = new Paint();
     private final LcdEffect lcd = new LcdEffect();
@@ -155,7 +155,7 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     public int frameHeight() { return H; }
     public long presentationSerial() { return serial; }
     public synchronized boolean copyPresented(int[] out, long[] stamp, long previous) {
-        if (serial == 0 || serial == previous) return false;
+        if (serial == 0 || serial == previous || out.length < pixels.length) return false;
         System.arraycopy(pixels, 0, out, 0, pixels.length);
         stamp[0] = serial;
         stamp[1] = nanos;
@@ -174,12 +174,19 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
         return different>pixels.length/140;
     }
     private synchronized void poll() {
+        int geometry = host.framebufferGeometry();
+        if (geometry != 0 && geometry != ((W << 16) | H)) {
+            W = geometry >>> 16;
+            H = geometry & 65535;
+            bitmap = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
+            pixels = new int[W * H];
+        }
         if (host.frame(pixels)) {
             bitmap.setPixels(pixels, 0, W, 0, 0, W, H);
             nanos = System.nanoTime();
             serial++;
             if (preview != null && serial >= nextPreviewFrame && host.artworkReady()) {
-                nextPreviewFrame = serial + 60;
+                nextPreviewFrame = serial + Math.max(1, Math.min(60, host.artworkWarmupFrames()));
                 if (hasPreviewContent()) {
                     java.io.File target = preview;
                     preview = null;

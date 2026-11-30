@@ -985,6 +985,57 @@
           "article": "中国的斯凯通过 Mythroad 平台和冒泡服务，向多个厂商的平价功能手机分发游戏和应用。如今留存的 MRP 软件包记录了智能手机普及以前，中国玩家如何在带实体键盘的手机上获取游戏。"
         }
       }
+    },
+    {
+      "id": "coolbar",
+      "device": "Coolbar / CBE",
+      "year": "Early 2010s",
+      "maker": "Shanghai Coolbar",
+      "country": "CN",
+      "image": "design-concepts/platform-stickers/coolbar.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://docs.libretro.com/library/coolbaremu/",
+        "https://gddhy.net/2021/jiu-ji-bo-wu-guan-ni-cai-i9/"
+      ],
+      "specs": {
+        "software": "CBE",
+        "input": "Keypad / touchscreen"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Китайские игры в формате CBE",
+          "article": "Китайские кнопочные телефоны могли скрывать игровые платформы, совершенно незнакомые владельцам европейских аппаратов. Одной из таких сред была Coolbar, созданная в Шанхае для приложений на телефонах с разным железом. Вместо привычных JAR-файлов её игры распространялись в собственных пакетах CBE, объединявших программный код и ресурсы. Уцелевшие файлы напоминают, насколько разнообразной была мобильная индустрия до распространения нескольких универсальных систем. Даже похожие телефоны могли открывать доступ к совершенно разным каталогам развлечений."
+        },
+        "en": {
+          "headline": "Chinese games in the CBE format",
+          "article": "Chinese feature phones could conceal software platforms unfamiliar to owners of European handsets. One such environment was Coolbar, developed in Shanghai for applications on a variety of hardware. Instead of familiar JAR files, its games circulated in distinctive CBE packages containing executable code and resources. Surviving files reveal how varied the mobile industry was before a handful of universal systems became dominant. Even outwardly similar phones could open the door to entirely different catalogues of entertainment."
+        },
+        "fr": {
+          "headline": "Les jeux chinois au format CBE",
+          "article": "À Shanghai, Coolbar a développé un environnement de jeux pour plusieurs familles de téléphones. Les fichiers CBE réunissaient le programme et ses ressources. Deux téléphones semblables pouvaient ainsi donner accès à des catalogues très différents."
+        },
+        "de": {
+          "headline": "Chinesische Spiele im CBE-Format",
+          "article": "Coolbar aus Shanghai entwickelte eine Spieleplattform für verschiedene Handys. Die CBE-Dateien enthielten sowohl den Programmcode als auch die Spieldaten. Äußerlich ähnliche Geräte konnten so ganz unterschiedliche Spielkataloge bieten."
+        },
+        "pt-BR": {
+          "headline": "Jogos chineses no formato CBE",
+          "article": "A Coolbar, de Xangai, criou uma plataforma para celulares de diferentes fabricantes. Os pacotes CBE reuniam o código e os recursos dos jogos. Dois aparelhos de aparência semelhante podiam oferecer catálogos bem diferentes."
+        },
+        "es": {
+          "headline": "Juegos chinos en formato CBE",
+          "article": "Coolbar desarrolló en Shanghái una plataforma para teléfonos con distintos tipos de hardware. Los archivos CBE reunían el código y los recursos del juego. Dos teléfonos de aspecto parecido podían tener catálogos muy diferentes."
+        },
+        "ja": {
+          "headline": "CBE形式の中国製携帯ゲーム",
+          "article": "上海のCoolbarは、機種ごとに異なるハードウェアでゲームを動かす環境を開発した。CBEファイルにはプログラムと素材が一緒に収められている。外観が似た携帯電話でも遊べる作品は大きく異なっていた。"
+        },
+        "zh-CN": {
+          "headline": "CBE 格式的国产手机游戏",
+          "article": "上海酷吧为硬件各异的功能手机开发了应用平台。CBE 文件把游戏程序和资源打包在一起。如今留存的软件让人看到，即使两部手机的外观看起来相似，能玩的游戏也可能截然不同。"
+        }
+      }
     }
   ]
 }

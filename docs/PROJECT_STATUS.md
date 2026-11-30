@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Coolbar / CBE (2026-11-30, private combined ARM64 build)
+
+The Coolbar shelf brings the private build to **72 of 84** planned platforms. Doodle Jump reached gameplay with captured Android audio and a cold state restore. Whac-a-Mole restored its timed field. The common host follows the guest LCD size, and the library imports raw CBE applications and ZIP bundles with companion data. [Retroid tests and screenshots](checks/2026-11-30-coolbar.md)
+
 ## Mythroad / Sky-Mobi MRP (2026-11-30, private combined ARM64 build)
 
-The private Retroid installation has **71 of 84** shelves from the pre-expansion plan. Reversi accepts keypad and direct touch input and reloads a saved position. 雷电1941 reaches flight with its companion plug-ins and produces recorded Android audio. Raw packages and game ZIPs use the shared library, remapping, FPS and backup facilities. [Retroid checks](checks/2026-11-30-mythroad.md)
+The Mythroad build reached **71 of 84** shelves from the pre-expansion plan. Reversi accepts keypad and direct touch input and reloads a saved position. 雷电1941 reaches flight with its companion plug-ins and produces recorded Android audio. Raw packages and game ZIPs use the shared library, remapping, FPS and backup facilities. [Retroid checks](checks/2026-11-30-mythroad.md)
 
 ## SnowFish / STEP (2026-11-30, private combined ARM64 build)
 
