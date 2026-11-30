@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## LavaX (2026-11-30, private ARM64 integration)
 
-The Wenquxing LavaX game shelf imports LAV programs, PAC packages and game ZIPs with resources. Tetris, BomberMan, Strategy One and Ninja were exercised on the Retroid. The runtime includes per-game file storage, checkpoints and a synthesized guest beep. The private launcher now has 75 shelves. The offline history article awaits the owner's manuscript. [Device results](checks/2026-11-30-lavax.md)
+The Wenquxing LavaX game shelf imports LAV programs, PAC packages and game ZIPs with resources. Tetris, BomberMan, Strategy One and Ninja were exercised on the Retroid. The runtime includes per-game file storage, checkpoints and a synthesized guest beep. The private launcher now has 75 shelves. The [owner’s EN/RU history](../archive/platform-history/EDITORIAL_AUDIT_AND_EXPANSION_2026-11-30.md#2-lavax--lavax) is available. Gallery publication awaits historical verification of the runtime’s origin, developer and chronology. [Device results](checks/2026-11-30-lavax.md)
 
 ## Letcool N350JP (2026-11-30, private ARM64 integration)
 
