@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - LavaX games on Wenquxing handhelds
+
+**Unreleased adapter for private ARM64 builds.** Added LAV, PAC and ZIP import, an NC3000 launcher sticker, gameplay previews, keyboard and controller mappings, FPS, guest file persistence, checkpoints and backup. The player runs without a dictionary BIOS. [Retroid checks](docs/checks/2026-11-30-lavax.md)
+
 ## 2026-11-30 - Letcool N350JP game library
 
 **Unreleased adapter for private ARM64 builds.** Added native game import, package artwork, on-screen controls, controller profiles, FPS, backups and save states. GoBang played through an exchange of moves and restored its board on Retroid. [Device results](docs/checks/2026-11-30-spmp8000.md)

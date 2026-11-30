@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## LavaX (2026-11-30, private ARM64 integration)
+
+The Wenquxing LavaX game shelf imports LAV programs, PAC packages and game ZIPs with resources. Tetris, BomberMan, Strategy One and Ninja were exercised on the Retroid. The runtime includes per-game file storage, checkpoints and a synthesized guest beep. The private launcher now has 75 shelves. The offline history article awaits the owner's manuscript. [Device results](checks/2026-11-30-lavax.md)
+
 ## Letcool N350JP (2026-11-30, private ARM64 integration)
 
 The Letcool shelf imports native NGame BINs and single-game ZIPs, reads embedded game art and supports an optional instrument bank. GoBang accepted moves, played sound and restored its board after a new core process started on Retroid. The xrick port still stops during file access. This is the first shelf from the Rdx expansion, alongside 73 shelves from the original 84. [Retroid results](checks/2026-11-30-spmp8000.md)

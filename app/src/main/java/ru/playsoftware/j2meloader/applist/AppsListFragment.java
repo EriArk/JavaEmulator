@@ -1728,6 +1728,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 75 ? getString(R.string.platform_files_lavax)
                 : platform == 74 ? getString(R.string.platform_files_spmp8000)
                 : platform == 73 ? "Add an ExEn game (.exn) or a game ZIP. Install gensimu.exe under System files."
                 : platform == 72 ? "Add a CBE game or a ZIP with its resources. Games run offline without a BIOS."

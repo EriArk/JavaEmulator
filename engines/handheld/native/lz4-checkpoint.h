@@ -2,7 +2,13 @@
 #ifndef STATE_PREFIX_SIZE
 #define STATE_PREFIX_SIZE 0
 #endif
-#define STATE_HEADER_SIZE (STATE_PREFIX_SIZE + 32)
+#ifndef STATE_INNER_HEADER_SIZE
+#define STATE_INNER_HEADER_SIZE 32
+#endif
+#ifndef STATE_PAYLOAD_OFFSET
+#define STATE_PAYLOAD_OFFSET 16
+#endif
+#define STATE_HEADER_SIZE (STATE_PREFIX_SIZE + STATE_INNER_HEADER_SIZE)
 JNIEXPORT jboolean JNICALL JNI_METHOD(checkpoint)(JNIEnv *env,jclass cls,jstring directory,jboolean save) {
     const char *dir = (*env)->GetStringUTFChars(env,directory,NULL);
     if (!dir) return JNI_FALSE;
@@ -16,9 +22,9 @@ JNIEXPORT jboolean JNICALL JNI_METHOD(checkpoint)(JNIEnv *env,jclass cls,jstring
     size_t capacity = retro_serialize_size();
     uint8_t *buffer = capacity ? calloc(1,capacity) : NULL;
     bool ok = false;
-    if (buffer && save && retro_serialize(buffer,capacity) && capacity >= STATE_HEADER_SIZE && memcmp(buffer + STATE_PREFIX_SIZE,STATE_MAGIC,8) == 0) {
+    if (buffer && save && retro_serialize(buffer,capacity) && capacity >= STATE_HEADER_SIZE && memcmp(buffer + STATE_PREFIX_SIZE,STATE_MAGIC,sizeof(STATE_MAGIC)-1) == 0) {
         uint32_t payload;
-        memcpy(&payload,buffer + STATE_PREFIX_SIZE + 16,sizeof(payload));
+        memcpy(&payload,buffer + STATE_PREFIX_SIZE + STATE_PAYLOAD_OFFSET,sizeof(payload));
         if (payload <= capacity - STATE_HEADER_SIZE) {
             size_t length = STATE_HEADER_SIZE + (size_t)payload;
             FILE *f = fopen(staging,"wb");
@@ -37,8 +43,8 @@ JNIEXPORT jboolean JNICALL JNI_METHOD(checkpoint)(JNIEnv *env,jclass cls,jstring
                 if (length >= STATE_HEADER_SIZE && (size_t)length <= capacity && fseek(f,0,SEEK_SET) == 0
                         && fread(buffer,1,length,f) == (size_t)length) {
                     uint32_t payload;
-                    memcpy(&payload,buffer + STATE_PREFIX_SIZE + 16,sizeof(payload));
-                    if (memcmp(buffer + STATE_PREFIX_SIZE,STATE_MAGIC,8) == 0 && payload == (size_t)length - STATE_HEADER_SIZE)
+                    memcpy(&payload,buffer + STATE_PREFIX_SIZE + STATE_PAYLOAD_OFFSET,sizeof(payload));
+                    if (memcmp(buffer + STATE_PREFIX_SIZE,STATE_MAGIC,sizeof(STATE_MAGIC)-1) == 0 && payload == (size_t)length - STATE_HEADER_SIZE)
                         ok = retro_unserialize(buffer,capacity);
                 }
             }

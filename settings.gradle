@@ -223,6 +223,10 @@ if (providers.gradleProperty('mythroadProbe').orNull == 'true') {
     include ':mythroad-probe'
     project(':mythroad-probe').projectDir = file('engines/mythroad/bridge')
 }
+if (providers.gradleProperty('lavaxProbe').orNull == 'true') {
+    include ':lavax-probe'
+    project(':lavax-probe').projectDir = file('engines/lavax/bridge')
+}
 if (providers.gradleProperty('spmp8000Probe').orNull == 'true') {
     include ':spmp8000-probe'
     project(':spmp8000-probe').projectDir = file('engines/spmp8000/bridge')

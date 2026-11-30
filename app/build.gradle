@@ -78,6 +78,7 @@ android {
         buildConfigField 'boolean', 'WEBOS_PDK_PROBE', 'false'
         buildConfigField 'boolean', 'MYTHROAD_PROBE', 'false'
         buildConfigField 'boolean', 'COOLBAR_PROBE', 'false'
+        buildConfigField 'boolean', 'LAVAX_PROBE', 'false'
         buildConfigField 'boolean', 'SPMP8000_PROBE', 'false'
         buildConfigField 'boolean', 'EXEN_PROBE', 'false'
         buildConfigField 'boolean', 'SNOWFISH_PROBE', 'false'
@@ -749,6 +750,11 @@ if (findProject(':mythroad-probe') != null) {
     dependencies.add('debugImplementation', project(':mythroad-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/mythroad/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'MYTHROAD_PROBE', 'true'
+}
+if (findProject(':lavax-probe') != null) {
+    dependencies.add('debugImplementation', project(':lavax-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/lavax/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'LAVAX_PROBE', 'true'
 }
 if (findProject(':spmp8000-probe') != null) {
     dependencies.add('debugImplementation', project(':spmp8000-probe'))

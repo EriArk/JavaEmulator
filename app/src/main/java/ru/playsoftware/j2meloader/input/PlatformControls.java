@@ -41,6 +41,9 @@ public final class PlatformControls {
     }
     private static Button[] row(Button... buttons) { return buttons; }
 
+    private static final PlatformControls LAVA = new PlatformControls("lavax", false,
+            row(b(KEY_FIRE,"Enter"), b(KEY_SOFT_RIGHT,"Esc")), row(b(KEY_SOFT_LEFT,"B"), b(32,"Space")),
+            row(b(280,"PgUp"), b(281,"PgDn")), row(b('a',"A"), b('n',"N"), b('m',"M")));
     private static final PlatformControls SPMP = new PlatformControls("spmp8000", true,
             row(b(KEY_SOFT_RIGHT,"×"),b(KEY_FIRE,"○")), row(SELECT, START));
     private static final PlatformControls TWO_BUTTON = new PlatformControls("two_button", true,
@@ -242,6 +245,7 @@ public final class PlatformControls {
             case "gp2x": return GP2X;
             case "zeebo": return ZEEBO;
             case "brew": case "mre": case "kaios": return KEYPAD;
+            case "lavax": return LAVA;
             case "spmp8000": return SPMP;
             case "piece": case "supervision": case "megaduck": case "gamate": case "gameking": case "hartung": return TWO_BUTTON;
             case "gp32": return GP32;
@@ -283,6 +287,11 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, 32);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, '*');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '#');
+        }
+        if (platform == LAVA) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, 32);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, 280);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, 281);
         }
         if (platform == HIPTOP) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
@@ -372,18 +381,29 @@ public final class PlatformControls {
     private static final Button[][] BLACKBERRY_KEYS = {
             letters("qwertyuiop"), letters("asdfghjkl"), letters("zxcvbnm"), row(b(32,"Space"), b(10,"Enter"))
     };
+    private static final Button[][] LAVA_KEYS = {
+            letters("qwertyuiop"), letters("sdfghjkl"), letters("zxcv"), letters("0123456789"),
+            row(b(282,"F1"), b(283,"F2"), b(284,"F3"), b(285,"F4"), b(286,"F5"), b(287,"F6"), b(304,"Shift"))
+    };
+    private Button[][] keyboardRows() {
+        if (this == LAVA) return LAVA_KEYS;
+        if (this == BLACKBERRY) return BLACKBERRY_KEYS;
+        return null;
+    }
     Button[][] mappingRows() {
-        if (this != BLACKBERRY) return rows;
-        Button[][] all = java.util.Arrays.copyOf(rows, rows.length + BLACKBERRY_KEYS.length);
-        System.arraycopy(BLACKBERRY_KEYS, 0, all, rows.length, BLACKBERRY_KEYS.length);
+        Button[][] keyboard = keyboardRows();
+        if (keyboard == null) return rows;
+        Button[][] all = java.util.Arrays.copyOf(rows, rows.length + keyboard.length);
+        System.arraycopy(keyboard, 0, all, rows.length, keyboard.length);
         return all;
     }
     Button find(int code) {
         for (Button direction : DIRECTIONS) if (direction.code == code && supportsDirection(code)) return direction;
         for (Button[] row : rows) for (Button button : row)
             if (button != null && button.code == code) return button;
-        if (this == BLACKBERRY)
-            for (Button[] row : BLACKBERRY_KEYS) for (Button button : row)
+        Button[][] keyboard = keyboardRows();
+        if (keyboard != null)
+            for (Button[] row : keyboard) for (Button button : row)
                 if (button.code == code) return button;
         return null;
     }

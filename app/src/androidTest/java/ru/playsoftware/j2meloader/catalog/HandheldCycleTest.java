@@ -60,6 +60,27 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void lavaProgramsPackagesAndBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.LAVAX_PROBE);
+        File dir = new File(files, "lavax");
+        Assume.assumeTrue(new File(dir, "Tetris.lav").isFile());
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(75);
+        for (String name : new String[]{"Tetris.lav", "Tetris.zip", "Strategy1.pac", "BomberMan.zip"}) {
+            Uri uri = Uri.fromFile(new File(dir, name));
+            assertEquals(Collections.singleton(75), HandheldFormat.detect(c, uri, name));
+            provider.install(c, uri);
+        }
+        File packages = new File(source, "lavax/packages");
+        String tetris = SourceIdentity.sha256(new File(dir, "Tetris.lav"));
+        assertEquals(tetris, SourceIdentity.sha256(new File(packages, tetris + "/content/game.lav")));
+        String bomber = SourceIdentity.sha256(new File(dir, "BomberMan.zip"));
+        assertTrue(new File(packages, bomber + "/content/LavaData/bombr.dat").length() > 0);
+        byte[] noProgram = new byte[18];
+        System.arraycopy(new byte[]{80, 65, 67, 32}, 0, noProgram, 0, 4);
+        assertFalse(LavaPackage.playable(new ByteArrayInputStream(noProgram), "data.pac"));
+        verifyInstalledArchive(75, "lavax", null);
+    }
+
     @Test public void letcoolGameAndInstrumentImport() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.SPMP8000_PROBE);
         File dir = new File(files, "spmp8000");
@@ -372,6 +393,15 @@ public class HandheldCycleTest {
         for (HandheldBackup game : HandheldBackup.list(source)) {
             if (!game.engine.equals(engine)) continue;
             paths.addAll(Arrays.asList(game.card(), game.data(), game.config()));
+            if (shelf == 75) {
+                Properties metadata = new Properties();
+                File directory = new File(source, game.card());
+                try (InputStream in = new FileInputStream(new File(directory, "card.properties"))) { metadata.load(in); }
+                String entry = metadata.getProperty("entry", "game." + metadata.getProperty("format").toLowerCase(Locale.ROOT));
+                File executable = new File(new File(directory, "content"), entry);
+                assertEquals(Collections.singleton(75), HandheldFormat.detect(c, Uri.fromFile(executable), executable.getName()));
+                continue;
+            }
             File installed = new File(source, game.card() + "/" + filename);
             if (shelf == 74) {
                 assertEquals(Collections.singleton(74), HandheldFormat.detect(c, Uri.fromFile(installed), installed.getName()));

@@ -1,0 +1,384 @@
+diff --git a/crates/lavaxemu-core/src/emulator.rs b/crates/lavaxemu-core/src/emulator.rs
+index 1908093..fbe8e5f 100644
+--- a/crates/lavaxemu-core/src/emulator.rs
++++ b/crates/lavaxemu-core/src/emulator.rs
+@@ -223,6 +223,8 @@ pub struct Emulator {
+     pub(crate) frame_index: u64,
+     pub(crate) delay_remaining_ticks: u32,
+     pub(crate) delay_tick_carry: u32,
++    #[serde(skip)]
++    pub(crate) buzzer_sample: usize,
+     pub(crate) waiting_for_key: bool,
+     pub(crate) random_seed: i32,
+     pub(crate) calendar: [u8; 8],
+@@ -245,6 +247,7 @@ impl Emulator {
+             frame_index: 0,
+             delay_remaining_ticks: 0,
+             delay_tick_carry: 0,
++            buzzer_sample: 0,
+             waiting_for_key: false,
+             random_seed: 1,
+             calendar: [0xd0, 0x07, 1, 1, 0, 0, 0, 6],
+@@ -256,6 +259,20 @@ impl Emulator {
+         emulator
+     }
+
++    /// A short approximation of the dictionary buzzer for the parameterless Beep service.
++    pub fn buzzer_pcm(&mut self, stereo: &mut [i16]) {
++        const LENGTH: usize = 2940; // 1/15 second at the frontend's 44.1 kHz.
++        for pair in stereo.chunks_exact_mut(2) {
++            let value = if self.buzzer_sample == 0 { 0 } else {
++                let at = LENGTH - self.buzzer_sample;
++                let envelope = at.min(self.buzzer_sample).min(100) as i16;
++                self.buzzer_sample -= 1;
++                if (at / 21) % 2 == 0 { 36 * envelope } else { -36 * envelope }
++            };
++            pair.fill(value);
++        }
++    }
++
+     pub fn reset(&mut self) {
+         self.vm.reset();
+         self.display.reset();
+@@ -268,6 +285,7 @@ impl Emulator {
+         self.frame_index = 0;
+         self.delay_remaining_ticks = 0;
+         self.delay_tick_carry = 0;
++        self.buzzer_sample = 0;
+         self.waiting_for_key = false;
+         self.random_seed = 1;
+         self.file_list = FileListState::default();
+diff --git a/crates/lavaxemu-core/src/system.rs b/crates/lavaxemu-core/src/system.rs
+index f098451..09afdb5 100644
+--- a/crates/lavaxemu-core/src/system.rs
++++ b/crates/lavaxemu-core/src/system.rs
+@@ -44,7 +44,7 @@ impl Emulator {
+             23 => self.system_box(),
+             24 => self.system_circle(),
+             25 => self.system_ellipse(),
+-            26 => Ok(HostAction::Continue),
++            26 => { self.buzzer_sample = 2940; Ok(HostAction::Continue) },
+             27..=37 => self.system_ctype(call),
+             38 => self.system_strcat(),
+             39 => self.system_strchr(),
+@@ -1350,6 +1350,19 @@ mod tests {
+         Emulator::new(Program::load(&image).unwrap())
+     }
+
++    #[test]
++    fn only_guest_beep_generates_a_finite_buzzer_pulse() {
++        let mut emu = emulator(&[0x40]);
++        let mut pcm = [0; 1470];
++        emu.buzzer_pcm(&mut pcm);
++        assert!(pcm.iter().all(|s| *s == 0));
++        emu.dispatch_system_call(26).unwrap();
++        emu.buzzer_pcm(&mut pcm);
++        assert!(pcm.iter().any(|s| *s != 0));
++        for _ in 0..4 { emu.buzzer_pcm(&mut pcm); }
++        assert!(pcm.iter().all(|s| *s == 0));
++    }
++
+     #[test]
+     fn runs_drawing_calls_and_presents_a_frame() {
+         let mut emulator = emulator(&[
+diff --git a/crates/lavaxemu-core/src/vfs.rs b/crates/lavaxemu-core/src/vfs.rs
+index 327395e..0e1c2dc 100644
+--- a/crates/lavaxemu-core/src/vfs.rs
++++ b/crates/lavaxemu-core/src/vfs.rs
+@@ -27,6 +27,8 @@ struct OpenFile {
+ pub struct VirtualFileSystem {
+     files: BTreeMap<String, FileEntry>,
+     directories: BTreeSet<String>,
++    #[serde(skip)]
++    medium_changed: bool,
+     cwd: String,
+     handles: [Option<OpenFile>; 3],
+ }
+@@ -36,6 +38,7 @@ impl Default for VirtualFileSystem {
+         Self {
+             files: BTreeMap::new(),
+             directories: BTreeSet::from(["/".to_owned()]),
++            medium_changed: false,
+             cwd: "/".to_owned(),
+             handles: std::array::from_fn(|_| None),
+         }
+@@ -79,6 +82,33 @@ impl VirtualFileSystem {
+         output
+     }
+
++    // The medium contains virtual paths only. Host filenames are fixed by the frontend.
++    pub fn save_medium(&mut self, path: &std::path::Path) -> std::io::Result<()> {
++        use std::io::Write;
++        if !self.medium_changed { return Ok(()); }
++        let temporary = path.with_extension("tmp");
++        let mut file = std::io::BufWriter::new(std::fs::File::create(&temporary)?);
++        bincode::serialize_into(&mut file, &(&self.files, &self.directories))
++            .map_err(std::io::Error::other)?;
++        file.flush()?;
++        file.get_ref().sync_all()?;
++        drop(file);
++        std::fs::rename(temporary, path)?;
++        self.medium_changed = false;
++        Ok(())
++    }
++
++    pub fn restore_medium(&mut self, path: &std::path::Path) -> std::io::Result<()> {
++        use bincode::Options;
++        let file = std::fs::File::open(path)?;
++        (self.files, self.directories) = bincode::options().with_fixint_encoding()
++            .with_limit(64 * 1024 * 1024).deserialize_from(std::io::BufReader::new(file))
++            .map_err(std::io::Error::other)?;
++        Ok(())
++    }
++
++    pub fn mark_medium_changed(&mut self) { self.medium_changed = true; }
++
+     pub fn current_directory(&self) -> &str {
+         &self.cwd
+     }
+@@ -100,7 +130,9 @@ impl VirtualFileSystem {
+             return false;
+         };
+         self.create_parent_directories(&path);
+-        self.directories.insert(path)
++        let inserted = self.directories.insert(path);
++        self.medium_changed |= inserted;
++        inserted
+     }
+
+     pub fn delete(&mut self, path: &str) -> bool {
+@@ -108,12 +140,15 @@ impl VirtualFileSystem {
+             return false;
+         };
+         if self.files.remove(&path).is_some() {
++            self.medium_changed = true;
+             return true;
+         }
+         if path == "/" || self.files.keys().any(|file| parent_path(file) == path) {
+             return false;
+         }
+-        self.directories.remove(&path)
++        let removed = self.directories.remove(&path);
++        self.medium_changed |= removed;
++        removed
+     }
+
+     pub fn count(&self, path: &str) -> i32 {
+@@ -168,6 +203,7 @@ impl VirtualFileSystem {
+         }
+         if mode.starts_with('w') || (append && !self.files.contains_key(&path)) {
+             self.create_parent_directories(&path);
++            self.medium_changed = true;
+             self.files.insert(
+                 path.clone(),
+                 FileEntry {
+@@ -226,6 +262,7 @@ impl VirtualFileSystem {
+         }
+         entry.data[open.offset..end].copy_from_slice(data);
+         open.offset = end;
++        self.medium_changed = true;
+         entry.dirty = true;
+         Some(data.len())
+     }
+diff --git a/crates/lavaxemu-libretro/src/lib.rs b/crates/lavaxemu-libretro/src/lib.rs
+index abd2df6..f50ad9c 100644
+--- a/crates/lavaxemu-libretro/src/lib.rs
++++ b/crates/lavaxemu-libretro/src/lib.rs
+@@ -37,6 +37,8 @@ struct Core {
+     callbacks: Callbacks,
+     emulator: Option<Emulator>,
+     video: Vec<u16>,
++    medium: Option<PathBuf>,
++    frames_until_flush: u8,
+ }
+
+ static CORE: Mutex<Core> = Mutex::new(Core {
+@@ -49,6 +51,8 @@ static CORE: Mutex<Core> = Mutex::new(Core {
+     },
+     emulator: None,
+     video: Vec::new(),
++    medium: None,
++    frames_until_flush: 60,
+ });
+
+ fn core() -> MutexGuard<'static, Core> {
+@@ -314,7 +318,18 @@ pub unsafe extern "C" fn retro_load_game(info: *const GameInfo) -> bool {
+             import_packaged_resources(&path, &mut emulator);
+         }
+
++        let mut directory: *const c_char = ptr::null();
++        let medium = if call_environment(environment, 31, ptr::from_mut(&mut directory).cast()) {
++            game_path(directory).map(|dir| dir.join("medium.bin"))
++        } else { None };
++        if let Some(path) = medium.as_ref().filter(|p| p.is_file()) {
++            if let Err(error) = emulator.files_mut().restore_medium(path) {
++                return fail(&format!("Could not read the saved LavaX filesystem: {error}"));
++            }
++        }
+         let mut core = core();
++        core.medium = medium;
++        core.frames_until_flush = 60;
+         core.video.clear();
+         core.emulator = Some(emulator);
+         let environment = core.callbacks.environment;
+@@ -334,10 +349,19 @@ pub extern "C" fn retro_load_game_special(
+     guard(false, || false)
+ }
+
++fn flush_medium(core: &mut Core) {
++    if let (Some(path), Some(emu)) = (&core.medium, &mut core.emulator) {
++        if let Err(error) = emu.files_mut().save_medium(path) {
++            log::error!("Could not save LavaX filesystem: {error}");
++        }
++    }
++}
++
+ #[unsafe(no_mangle)]
+ pub extern "C" fn retro_unload_game() {
+     guard((), || {
+         let mut core = core();
++        flush_medium(&mut core);
+         core.emulator = None;
+         core.video.clear();
+     });
+@@ -376,6 +400,8 @@ pub extern "C" fn retro_run() {
+             log::error!("frame execution failed: {error}");
+         }
+
++        let mut sound = [0_i16; AUDIO_FRAMES_PER_VIDEO_FRAME * 2];
++        emulator.buzzer_pcm(&mut sound);
+         let width = u32::from(emulator.display().width());
+         let height = u32::from(emulator.display().height());
+         let pixels = usize::try_from(width * height).expect("display dimensions fit usize");
+@@ -395,7 +421,11 @@ pub extern "C" fn retro_run() {
+                 )
+             };
+         }
+-        emit_silence(&core.callbacks);
++        if let Some(callback) = core.callbacks.audio_sample_batch {
++            unsafe { callback(sound.as_ptr(), AUDIO_FRAMES_PER_VIDEO_FRAME) };
++        }
++        core.frames_until_flush -= 1;
++        if core.frames_until_flush == 0 { flush_medium(&mut core); core.frames_until_flush = 60; }
+     });
+ }
+
+@@ -486,7 +516,7 @@ pub unsafe extern "C" fn retro_unserialize(data: *const c_void, size: usize) ->
+             return false;
+         };
+         match emulator.load_state(payload) {
+-            Ok(()) => true,
++            Ok(()) => { emulator.files_mut().mark_medium_changed(); true },
+             Err(error) => {
+                 log::error!("failed to restore state: {error}");
+                 false
+@@ -818,13 +848,6 @@ fn read_pointer(callback: InputStateCallback, width: u16, height: u16) -> Option
+     })
+ }
+
+-fn emit_silence(callbacks: &Callbacks) {
+-    static SILENCE: [i16; AUDIO_FRAMES_PER_VIDEO_FRAME * 2] = [0; AUDIO_FRAMES_PER_VIDEO_FRAME * 2];
+-    if let Some(callback) = callbacks.audio_sample_batch {
+-        unsafe { callback(SILENCE.as_ptr(), AUDIO_FRAMES_PER_VIDEO_FRAME) };
+-    }
+-}
+-
+ fn game_path(path: *const c_char) -> Option<PathBuf> {
+     if path.is_null() {
+         return None;
+@@ -836,34 +859,18 @@ fn game_path(path: *const c_char) -> Option<PathBuf> {
+     std::path::absolute(PathBuf::from(path.to_string_lossy().as_ref())).ok()
+ }
+
++fn content_root(program: &Path) -> &Path {
++    let parent = program.parent().unwrap_or_else(|| Path::new("."));
++    parent.ancestors().find(|dir| dir.file_name().is_some_and(|n| n == "content")
++        && dir.parent().is_some_and(|card| card.join("card.properties").is_file()))
++        .unwrap_or(parent)
++}
++
+ fn import_companion_files(
+     program_path: &Path,
+     files: &mut lavaxemu_core::VirtualFileSystem,
+ ) -> std::io::Result<()> {
+-    let parent = program_path.parent().unwrap_or_else(|| Path::new("."));
+-    let root = parent
+-        .ancestors()
+-        .take(4)
+-        .find(|ancestor| {
+-            let device_folder = program_path
+-                .strip_prefix(ancestor)
+-                .ok()
+-                .and_then(|relative| relative.components().next());
+-            if !device_folder.is_some_and(|folder| {
+-                folder.as_os_str().eq_ignore_ascii_case("GVmaker")
+-                    || folder.as_os_str().eq_ignore_ascii_case("LAVA")
+-                    || folder.as_os_str().eq_ignore_ascii_case("LAVA2")
+-            }) {
+-                return false;
+-            }
+-            fs::read_dir(ancestor).is_ok_and(|entries| {
+-                entries.filter_map(Result::ok).any(|entry| {
+-                    entry.file_type().is_ok_and(|kind| kind.is_dir())
+-                        && entry.file_name().eq_ignore_ascii_case("LavaData")
+-                })
+-            })
+-        })
+-        .unwrap_or(parent);
++    let root = content_root(program_path);
+     // EmulatorJS unpacks a flat ZIP archive into the wasm filesystem root,
+     // which also holds its own virtual directories (/dev, /proc, /usr). Only
+     // import the files sitting directly in the root in that case.
+@@ -873,7 +880,7 @@ fn import_companion_files(
+
+ fn import_packaged_resources(program_path: &Path, emulator: &mut Emulator) {
+     let parent = program_path.parent().unwrap_or_else(|| Path::new("."));
+-    for directory in parent.ancestors().take(2) {
++    for directory in parent.ancestors().take_while(|d| d.starts_with(content_root(program_path))) {
+         let Ok(entries) = fs::read_dir(directory) else {
+             continue;
+         };
+@@ -1082,10 +1089,33 @@ mod tests {
+         assert_eq!(keys, [13, 20, 25, 26, b'b', b'g']);
+     }
+
++    #[test]
++    fn game_medium_persists_changes_and_deletions_without_shared_host_paths() {
++        use lavaxemu_core::VirtualFileSystem;
++        let root = tempfile::tempdir().unwrap();
++        let path = root.path().join("medium.bin");
++        let mut files = VirtualFileSystem::default();
++        files.import_file("/LavaData/original", vec![1]);
++        assert!(files.delete("/LavaData/original"));
++        let slot = files.open("/LavaData/save.dat", "w").unwrap();
++        files.write(slot, &[2, 3]).unwrap();
++        files.close(slot);
++        files.save_medium(&path).unwrap();
++        let mut fresh = VirtualFileSystem::default();
++        fresh.import_file("/LavaData/original", vec![1]);
++        fresh.restore_medium(&path).unwrap();
++        assert_eq!(fresh.file("/LavaData/save.dat"), Some(&[2, 3][..]));
++        assert!(fresh.file("/LavaData/original").is_none());
++        assert!(!root.path().join("LavaData").exists());
++    }
++
+     #[test]
+     fn finds_matching_packages_beside_the_unpacked_directory() {
+         let root = tempfile::tempdir().unwrap();
+-        let unpacked = root.path().join("unpacked");
++        let content = root.path().join("content");
++        fs::create_dir(&content).unwrap();
++        fs::write(root.path().join("card.properties"), b"").unwrap();
++        let unpacked = content.join("unpacked");
+         fs::create_dir(&unpacked).unwrap();
+         let image = b"LAV\x12\0\0\0\0\0\0\0\0\0\0\0\0\x40";
+         let path = unpacked.join("test.lav");
+@@ -1103,7 +1133,7 @@ mod tests {
+             package.extend_from_slice(&header);
+             package.extend_from_slice(bytes);
+         }
+-        fs::write(root.path().join("test.pac"), package).unwrap();
++        fs::write(content.join("test.pac"), package).unwrap();
+         let mut emulator = Emulator::load_content(image).unwrap();
+         import_packaged_resources(&path, &mut emulator);
+         assert_eq!(emulator.files().file("/LavaData/data.dat"), Some(&[7][..]));
