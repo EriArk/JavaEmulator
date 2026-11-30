@@ -934,6 +934,57 @@
           "article": "上海雪鲤鱼为采用不同硬件的平价手机开发了 STEP 平台，并于 2008 年投入商用。开发者通过它提供游戏和应用。今天留存的 APP 格式软件，让人们仍能看到在 Java 游戏之外，中国功能手机上曾经活跃的另一种游戏生态。"
         }
       }
+    },
+    {
+      "id": "mrp",
+      "device": "Mythroad / Sky-Mobi MRP",
+      "year": "2006",
+      "maker": "Sky-Mobi",
+      "country": "CN",
+      "image": "design-concepts/platform-stickers/mrp.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1500252/000095012311028529/h04940exv99w1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1500252/000095012311007604/h04820exv99w1.htm"
+      ],
+      "specs": {
+        "software": "MRP",
+        "input": "Keypad"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Магазин приложений для кнопочных телефонов",
+          "article": "Пока мир привыкал к смартфонам, китайская Sky-Mobi развивала собственную экосистему приложений для недорогих кнопочных телефонов. Платформа Mythroad и сервис Maopao позволяли распространять игры и программы среди владельцев аппаратов разных производителей. Для миллионов пользователей мобильные развлечения вовсе не начинались с Android или iPhone. Сохранившиеся MRP-пакеты открывают малоизвестную за пределами Китая историю цифровой дистрибуции, выросшей вокруг доступного и очень разнообразного железа."
+        },
+        "en": {
+          "headline": "An app store for feature phones",
+          "article": "While the world was getting used to smartphones, China's Sky-Mobi developed an application ecosystem for affordable feature phones. Its MRP platform and Maopao service brought games and other software to handsets made by many manufacturers. For a vast audience, mobile entertainment did not begin with Android or the iPhone. Surviving MRP packages reveal a chapter of digital distribution that grew around inexpensive, varied hardware and remains little known beyond its original market."
+        },
+        "es": {
+          "headline": "Una tienda para teléfonos con teclado",
+          "article": "Sky-Mobi llevó juegos y aplicaciones a teléfonos económicos de distintos fabricantes a través de Mythroad y su servicio Maopao. Los paquetes MRP que se conservan documentan cómo se distribuían juegos móviles en China antes de que dominaran los teléfonos inteligentes."
+        },
+        "pt-BR": {
+          "headline": "Uma loja para celulares com teclado",
+          "article": "Na China, a Sky-Mobi distribuía jogos e programas para celulares baratos de vários fabricantes por meio da plataforma Mythroad e do serviço Maopao. Os pacotes MRP preservados mostram como funcionava esse mercado de jogos para celulares com teclado."
+        },
+        "fr": {
+          "headline": "Une boutique pour les téléphones à clavier",
+          "article": "En Chine, Sky-Mobi distribuait des jeux et des applications sur des téléphones abordables de nombreuses marques grâce à Mythroad et au service Maopao. Les fichiers MRP conservés témoignent de ce marché du jeu mobile avant la généralisation des smartphones."
+        },
+        "de": {
+          "headline": "Ein App-Shop für Tastenhandys",
+          "article": "Sky-Mobi brachte mit Mythroad und dem Dienst Maopao Spiele und Anwendungen auf preiswerte Mobiltelefone verschiedener Hersteller. Die erhaltenen MRP-Pakete dokumentieren, wie Spiele in China auf Tastenhandys verbreitet wurden, bevor Smartphones den Markt prägten."
+        },
+        "ja": {
+          "headline": "携帯電話向けのアプリストア",
+          "article": "中国のSky-Mobiは、MythroadとMaopaoというサービスを通じて、さまざまなメーカーの安価な携帯電話にゲームやアプリを配信した。現存するMRPパッケージからは、スマートフォンが普及する以前の中国の携帯ゲーム市場を知ることができる。"
+        },
+        "zh-CN": {
+          "headline": "功能手机上的应用商店",
+          "article": "中国的斯凯通过 Mythroad 平台和冒泡服务，向多个厂商的平价功能手机分发游戏和应用。如今留存的 MRP 软件包记录了智能手机普及以前，中国玩家如何在带实体键盘的手机上获取游戏。"
+        }
+      }
     }
   ]
 }

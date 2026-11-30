@@ -1,0 +1,20 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.mythroad.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.assets.srcDir rootProject.file('build/mythroad/assets')
+    sourceSets.main.jniLibs.srcDir rootProject.file('build/mythroad/jniLibs')
+}
+if (!rootProject.file('build/mythroad/jniLibs/arm64-v8a/libabyssmythroad.so').isFile())
+    throw new GradleException('Build the pinned Mythroad frontend first (engines/mythroad/README.md)')
+
+def stickers = tasks.register('prepareMythroadStickers', Sync) {
+    from(rootProject.file('design-concepts/platform-stickers')) {
+        include 'mrp.webp'
+        rename { name -> "sticker_" + name }
+    }
+    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+tasks.named('preBuild').configure { dependsOn stickers }

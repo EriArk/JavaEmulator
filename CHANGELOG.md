@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Mythroad handset games
+
+**Unreleased adapter and private ARM64 build.** Added the Mythroad shelf, raw MRP and ZIP import, per-game files, optional plug-ins, the handset controls and the shared FPS overlay. Reversi restored its saved board, and the aircraft shooter 雷电1941 reached its first mission on Retroid. [Device checks](docs/checks/2026-11-30-mythroad.md)
+
 ## 2026-11-30 - Portable systems in the Rdx roadmap
 
 Narrowed the proposed expansion to six handheld research tasks. Removed DVD/TV targets and separated Leapster L-MAX from the TV-only Leapster model. [Roadmap decision](https://github.com/EriArk/JavaEmulator/issues/142)

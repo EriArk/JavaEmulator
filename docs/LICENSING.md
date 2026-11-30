@@ -225,3 +225,7 @@ The private ARM64 build uses a separately supplied DERP core. A project-wide red
 ## SnowFish / STEP
 
 The optional private module uses the BSD-3-Clause SnowFishEmu core with an AbyssME compatibility patch. The Unifont Rust wrapper is MIT. The font data, archive codecs, transitive dependencies and emulator artwork require a full binary-distribution review. Games are user-supplied. [Module and locked build inputs](../engines/snowfish/README.md)
+
+## Mythroad / Sky-Mobi MRP
+
+The private ARM64 module uses the standalone MIT-licensed [SkyEngine core](https://github.com/open-skyengine/skyengine-v2/tree/d91245b4c2743dbe539908d4912067f64377b62f). Its notice accompanies the adapter. The binary dependency inventory and separate rights to the upstream UC2 fonts require review before public distribution. Original games and optional plug-ins are supplied at import. [Private build inputs](../engines/mythroad/README.md)

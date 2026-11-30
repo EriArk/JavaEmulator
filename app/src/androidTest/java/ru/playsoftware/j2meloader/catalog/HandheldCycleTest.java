@@ -60,6 +60,32 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void mythroadImportAndRestore() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.MYTHROAD_PROBE);
+        File dir = new File(files, "mythroad");
+        Assume.assumeTrue(new File(dir, "whiteNoAI240.mrp").isFile());
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(71);
+        for (String name : new String[]{"whiteNoAI240.mrp", "gamedemo_mtk_240.mrp"}) {
+            Uri uri = Uri.fromFile(new File(dir, name));
+            assertEquals(Collections.singleton(71), HandheldFormat.detect(c, uri, name));
+            provider.install(c, uri);
+        }
+        int count = provider.read(c).size();
+        Uri zip = Uri.fromFile(new File(dir, "reversi.zip"));
+        assertEquals(Collections.singleton(71), HandheldFormat.detect(c, zip, "reversi.zip"));
+        provider.install(c, zip);
+        assertEquals(count, provider.read(c).size());
+        File plugin = new File(dir, "advbar.mrp");
+        provider.installSystemFile(c, Uri.fromFile(plugin), null);
+        assertEquals(SourceIdentity.sha256(plugin), SourceIdentity.sha256(new File(source, "mythroad/system/plugins/advbar.mrp")));
+        File bundle = new File(dir, "optwar.zip");
+        assertEquals(Collections.singleton(71), HandheldFormat.detect(c, Uri.fromFile(bundle), "optwar.zip"));
+        provider.install(c, Uri.fromFile(bundle));
+        File companions = new File(source, "mythroad/packages/" + SourceIdentity.sha256(bundle) + "/companions/plugins");
+        assertTrue(new File(companions, "advbar.mrp").isFile());
+        verifyInstalledArchive(71, "mythroad", "game.mrp");
+    }
+
     @Test public void snowFishImportAndRestore() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.SNOWFISH_PROBE);
         ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(70);
@@ -248,7 +274,7 @@ public class HandheldCycleTest {
             if (shelf == 68) try (InputStream input = new FileInputStream(installed)) {
                 hiptopName = input.read() == 'B' ? "game.bndl" : "game.jar";
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)

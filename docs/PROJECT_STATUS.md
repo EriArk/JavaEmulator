@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Mythroad / Sky-Mobi MRP (2026-11-30, private combined ARM64 build)
+
+The private Retroid installation has **71 of 84** shelves from the pre-expansion plan. Reversi accepts keypad and direct touch input and reloads a saved position. 雷电1941 reaches flight with its companion plug-ins and produces recorded Android audio. Raw packages and game ZIPs use the shared library, remapping, FPS and backup facilities. [Retroid checks](checks/2026-11-30-mythroad.md)
+
 ## SnowFish / STEP (2026-11-30, private combined ARM64 build)
 
-The combined build has **70 of 84** shelves from the pre-expansion plan. SnowFish imports native APP and ZIP games without a BIOS. A service-call fix lets 跳跃涂鸦2 reach its playable level with sound, on-screen controls, controller remapping and per-game state restore on Retroid. The game includes its original activation prompt. [Device checks and captures](checks/2026-11-30-snowfish.md#installed-android-library)
+The SnowFish build reached **70 of 84** shelves from the pre-expansion plan. SnowFish imports native APP and ZIP games without a BIOS. A service-call fix lets 跳跃涂鸦2 reach its playable level with sound, on-screen controls, controller remapping and per-game state restore on Retroid. The game includes its original activation prompt. [Device checks and captures](checks/2026-11-30-snowfish.md#installed-android-library)
 
 ## Pimoroni PicoSystem (2026-11-30, private combined ARM64 build)
 

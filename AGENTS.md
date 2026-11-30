@@ -35,7 +35,7 @@ the combined test build in place using its existing application ID
 instrumentation packages after testing. Use the existing Git branch for
 ongoing platform work.
 
-When an original game runs in a platform feasibility check, continue directly into library integration and in-app verification in the same task unless the owner defers it or a concrete blocker remains.
+Complete each new platform in one pass, from finding game and system files through integration and in-app verification on Retroid. Search local collections and upstream or homebrew sources yourself. Ask the owner for a file only after those searches fail, and finish independent work while waiting.
 
 For platform development, follow the platform lifecycle checks in
 `docs/PLATFORM_ISSUES.md`. On Retroid, check that existing games and saves
