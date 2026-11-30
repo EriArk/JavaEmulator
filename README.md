@@ -23,7 +23,7 @@ It began as an independent [J2ME Loader](https://github.com/nikita36078/J2ME-Loa
 > [!IMPORTANT]
 > **What's available right now — December 1, 2026**
 >
-> **Public release:** **AbyssME 0.8.0 Beta 2** runs on Android 10 and newer. The ARM64 download includes **27 platforms**. The ARMv7 download includes **Java ME and Mophun**.
+> **Public release:** **AbyssME 0.9.0 Beta 1** runs on Android 10 and newer. The ARM64 download includes **27 platforms**. The ARMv7 download includes **Java ME and Mophun**.
 >
 > **Development builds:** **75 platform shelves** are available in the combined ARM64 tester build. The status log records the level of compatibility verified for each shelf. Integration and short gameplay checks are not a promise of complete game compatibility.
 >
@@ -34,6 +34,8 @@ It began as an independent [J2ME Loader](https://github.com/nikita36078/J2ME-Loa
 Don't start with a list of emulator cores. Start with the devices themselves.
 
 AbyssME's platform gallery is made of illustrated phones, handhelds and pocket computers. Select one and its game shelf opens. When using a controller, the device in focus lights up. By default, the gallery shows platforms that already have games; choose **Show platforms without games** to discover the empty shelves and add games or required system files. Or skip the gallery and return directly to the last library tab.
+
+[Watch the 65-second portrait tour of the 75-platform tester library](screenshots/releases/v0.9.0-beta.1/platform-library.mp4).
 
 **A glimpse of the archive — private development build, not the public download:**
 
@@ -73,7 +75,7 @@ The archive's experimental platform count describes **library entries in develop
 
 ### Handhelds and pocket computers
 
-Beta 2 adds Playdate, Tizen Mobile and LavaX. The following table covers the original 32 shelves. The ARM64 edition includes those systems except **MediaTek MRE, Pocket PC, GP32, GameKing, Gizmondo, Hartung, Epoch and Thumby Color**. The [release list](docs/releases/v0.8.0-beta.2.md) identifies each included system. Game compatibility varies by title.
+Version 0.9 adds Playdate, Tizen Mobile and LavaX. The following table covers the original 32 shelves. The ARM64 edition includes those systems except **MediaTek MRE, Pocket PC, GP32, GameKing, Gizmondo, Hartung, Epoch and Thumby Color**. The [release list](docs/releases/v0.9.0-beta.1.md) identifies each included system. Game compatibility varies by title.
 
 | Part of the archive | Platform shelves |
 | --- | --- |
@@ -109,12 +111,12 @@ For the full picture, including original GameKing, Gamate, GP32, Cybiko, MRE, we
 
 ## Take a game out of the archive
 
-The currently downloadable release is **AbyssME 0.8.0 Beta 2**. It needs **Android 10 or newer**; touch works without a controller.
+The currently downloadable release is **AbyssME 0.9.0 Beta 1**. It needs **Android 10 or newer**; touch works without a controller.
 
 | Download | Android architecture | Included engines |
 | --- | --- | --- |
-| **[ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.8.0-beta.2/AbyssME-0.8.0-beta.2.apk)** | 64-bit ARM | 27 platforms, including Java ME, Mophun, Symbian and N-Gage |
-| **[ARMv7 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.8.0-beta.2/AbyssME-0.8.0-beta.2-armv7.apk)** | 32-bit ARM | Java ME and Mophun only |
+| **[ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.1/AbyssME-0.9.0-beta.1.apk)** | 64-bit ARM | 27 platforms, including Java ME, Mophun, Symbian and N-Gage |
+| **[ARMv7 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.1/AbyssME-0.9.0-beta.1-armv7.apk)** | 32-bit ARM | Java ME and Mophun only |
 
 Choose ARM64 when supported. ARMv7 does not run on every ARM64-only device. Both official APKs share the package ID `io.github.eriark.abyssme` and can update a compatible installation.
 
@@ -127,7 +129,7 @@ Choose ARM64 when supported. ARMv7 does not run on every ARM64-only device. Both
 
 **Upgrading or moving from another app?** Back up your games and saves first. The former separate AbyssME Phone package (`io.github.eriark.abyssme.phone`) uses a [migration flow](docs/LIBRARY_TRANSFER.md); don't uninstall it until you've checked the transfer. J2ME Loader has its own import workflow.
 
-For the history of public builds, see the [changelog](CHANGELOG.md) and [0.8.0 Beta 2 notes](docs/releases/v0.8.0-beta.2.md).
+For the history of public builds, see the [changelog](CHANGELOG.md) and [0.9.0 Beta 1 notes](docs/releases/v0.9.0-beta.1.md).
 
 ## Some worlds can be shared
 
