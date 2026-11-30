@@ -36,7 +36,7 @@ Already represented in the development build: WIPI/SKVM (#57), Dingoo/Gemei (#89
 | ---: | --- | --- |
 | 1 | [MediaTek MRE (#58)](https://github.com/EriArk/JavaEmulator/issues/58) | Private ARM64 checkpoint reached. Crossfire and Flappy Bird ran on Retroid. Public distribution terms remain open. |
 | 2 | [Mythroad / Sky-Mobi MRP (#59)](https://github.com/EriArk/JavaEmulator/issues/59) | Deferred by the maintainer until a game and matching `cfunction.ext` are available. The MRE host and ARM backend are reusable. |
-| 3 | [In-Fusio ExEn (#60)](https://github.com/EriArk/JavaEmulator/issues/60) | Awaiting an `.exn` game and the ExEn 2 runtime file `exen_builtins.bin` for the Handyplay VM. |
+| 3 | [In-Fusio ExEn (#60)](https://github.com/EriArk/JavaEmulator/issues/60) | Preferred candidate is now [ExEn Reloaded](https://github.com/zdiemer/exen-reloaded) (portable C11, libretro, upstream 47/47 tested games). Near-term priority after GPLv3-compatible permission and ARM64 verification; user-supplied `gensimu.exe` provides framework data. Handyplay remains a fallback; its `exen_builtins.bin` is not required by ExEn Reloaded. |
 | 4 | [Palm webOS · Mojo / Enyo (#69)](https://github.com/EriArk/JavaEmulator/issues/69) | Private device checkpoint reached with 2048, Far Out Fowl, Wordsel and Tetris. [Web host coverage and pending work](checks/2026-11-21-webos.md). |
 | 5 | [Firefox OS / KaiOS · packaged web games (#72)](https://github.com/EriArk/JavaEmulator/issues/72) | Firefox OS, KaiOS legacy and a modern KaiOS package reached gameplay in the private Retroid build. A game specifically targeting KaiOS 4 remains unverified. |
 | 6 | [Atari Portfolio (#101)](https://github.com/EriArk/JavaEmulator/issues/101) | Bomber, Dozen and Cribbage ran under DIP-DOS on Retroid. The private build imports firmware, runs programs from a writable card and supports machine snapshots. |
@@ -108,7 +108,7 @@ Already represented in the development build: WIPI/SKVM (#57), Dingoo/Gemei (#89
 | 52 | [Danger Hiptop / Sidekick (#80)](https://github.com/EriArk/JavaEmulator/issues/80) | Private shelf 68 runs original V1.d handset packages using shared SDK link maps and imports simulator JARs. [Library, controls, audio, FPS and restore on Retroid](checks/2026-11-30-hiptop.md#private-android-shelf). |
 | 53 | [WGE and other unidentified phone formats (#82)](https://github.com/EriArk/JavaEmulator/issues/82) | TTPCom's native engine, 19 catalog titles and two retail handsets are documented. Recover an original game or SDK to identify the handset binary format. [Sources and search result](checks/2026-11-30-wge.md). |
 
-For the first three steps, [Handyplay’s core and runtime inventory](https://github.com/mohamedahmed166e/my-mre-emulator#readme) lists the game formats, external files and ARM backend. A working upstream core still needs a Retroid gameplay check inside AbyssME. Use the [platform lifecycle checks](#checking-a-platform-with-a-real-game) for each entry.
+For the MRE/MRP steps and the ExEn fallback, [Handyplay’s core and runtime inventory](https://github.com/mohamedahmed166e/my-mre-emulator#readme) lists the game formats, external files and ARM backend. A working upstream core still needs a Retroid gameplay check inside AbyssME. Use the [platform lifecycle checks](#checking-a-platform-with-a-real-game) for each entry.
 
 ### Maker handhelds awaiting an engine decision
 
