@@ -211,6 +211,11 @@ if (providers.gradleProperty('psionProbe').orNull == 'true') {
     project(':psion-probe').projectDir = file('engines/psion/bridge')
 }
 
+if (providers.gradleProperty('picosystemProbe').orNull == 'true') {
+    include ':picosystem-probe'
+    project(':picosystem-probe').projectDir = file('engines/picosystem/bridge')
+}
+
 if (providers.gradleProperty('hiptopProbe').orNull == 'true') {
     include ':hiptop-probe'
     project(':hiptop-probe').projectDir = file('engines/hiptop/bridge')

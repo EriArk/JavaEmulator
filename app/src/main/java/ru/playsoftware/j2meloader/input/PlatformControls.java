@@ -144,6 +144,8 @@ public final class PlatformControls {
             row(null, A), row(B, null), row(b(KEY_SOFT_LEFT, "C"), b(KEY_CLEAR, "Flash")));
     private static final PlatformControls GAMEBUINO = new PlatformControls("gamebuino", true, row(b(KEY_SOFT_LEFT, "C"), null), row(A, B));
     private static final PlatformControls ARDUBOY = new PlatformControls("arduboy", true, row(A,B));
+    private static final PlatformControls PICOSYSTEM = new PlatformControls("picosystem", true,
+            row(b(KEY_SOFT_LEFT,"X")), row(b('3',"Y"), b(KEY_FIRE,"A")), row(b(KEY_SOFT_RIGHT,"B")));
     private static final PlatformControls HIPTOP = new PlatformControls("hiptop", true,
             row(b(KEY_SOFT_LEFT,"Menu"), b(KEY_SOFT_RIGHT,"Done")),
             row(b(KEY_FIRE,"Trackball"), b(KEY_CLEAR,"Cancel")),
@@ -224,6 +226,7 @@ public final class PlatformControls {
             case "epoch": return EPOCH;
             case "pokitto": return POKITTO;
             case "gamebuino": return GAMEBUINO;
+            case "picosystem": return PICOSYSTEM;
             case "hiptop": return HIPTOP;
             case "bada": return BADA;
             case "wp7": return WP7;
@@ -306,6 +309,12 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, 32);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, KEY_SOFT_LEFT);
+        }
+        if (platform == PICOSYSTEM) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, KEY_SOFT_LEFT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, '3');
         }
         if (platform == GP2X || platform == WIZ || platform == CAANOO) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);

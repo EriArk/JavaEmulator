@@ -42,6 +42,7 @@ The roadmap includes multiple hardware families within single issues. WonderSwan
 | [#78](https://github.com/EriArk/JavaEmulator/issues/78) | [Nokia N9](../../design-concepts/platform-stickers/meego.webp) | [Source photograph](https://commons.wikimedia.org/wiki/File:Nokia_N9.jpg) | Animist · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [#79](https://github.com/EriArk/JavaEmulator/issues/79) | [Jolla Phone](../../design-concepts/platform-stickers/sailfish.webp) | [Source photograph](https://commons.wikimedia.org/wiki/File:Jolla_phone_white_top_right_02.jpg) | Erik Lundin · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [#80](https://github.com/EriArk/JavaEmulator/issues/80) | [T-Mobile Sidekick II](../../design-concepts/platform-stickers/danger.webp) | [Source photograph](https://commons.wikimedia.org/wiki/File:SidekickII.jpg) | Mediaguru at English Wikipedia · Public domain |
+| [#112](https://github.com/EriArk/JavaEmulator/issues/112) | [Pimoroni PicoSystem](../../design-concepts/platform-stickers/picosystem.webp) | [Pimoroni product reference](https://shop.pimoroni.com/products/picosystem) | AbyssME illustration generated with ImageGen from the product reference. |
 | [#81](https://github.com/EriArk/JavaEmulator/issues/81) | [Siemens S65](../../design-concepts/platform-stickers/pmb.webp) | [Source photograph](https://commons.wikimedia.org/wiki/File:Siemens_S65_AF.jpg) | Afrank99 · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
 | [#84](https://github.com/EriArk/JavaEmulator/issues/84) | [Gizmondo](../../design-concepts/platform-stickers/gizmondo.webp) | [Source photograph](https://commons.wikimedia.org/wiki/File:Gizmondo.jpg) | Evan-Amos · Public domain |
 | [#85](https://github.com/EriArk/JavaEmulator/issues/85) | [Tapwave Zodiac 2](../../design-concepts/platform-stickers/zodiac.webp) | [Source photograph](https://commons.wikimedia.org/wiki/File:Tapwave-Zodiac2-FL.jpg) | Evan-Amos · Public domain |
@@ -94,3 +95,9 @@ The roadmap includes multiple hardware families within single issues. WonderSwan
 
 | [#113](https://github.com/EriArk/JavaEmulator/issues/113) | [PewPew Lite FeatherWing](pewpew.webp) | [Original board illustration](https://github.com/pypewpew/pewpew/blob/4d3036f74d92f02ab050f89cbdd8bfb1aba347e3/docs/pewpewlite/pew.svg) | Radomir Dopieralski · CC BY-SA 4.0 · resized from the hardware illustration |
 | [#113](https://github.com/EriArk/JavaEmulator/issues/113) | [PicoPad](picopad.webp) | [Pájeníčko hardware photograph](https://github.com/Pajenicko/Picopad/blob/main/hardware/images/picopad.jpg) | Manufacturer photograph of the RP2040 board, private build. |
+
+### PicoSystem illustration
+
+The built-in ImageGen tool produced [the transparent sticker](picosystem.webp) with the Pimoroni product photograph as its reference.
+
+> Create one original realistic die-cut game-library sticker illustration of the Pimoroni PicoSystem based on the supplied product photo. Show only the complete small slim landscape handheld, slightly tilted, pale D-pad on the left, square LCD in the middle with original simple pixel scenery, four pale round buttons in a diamond to the right, brushed brass, white and black abstract geometric faceplate. Thin pale contour, transparent outside, no cord, background, caption or other objects.

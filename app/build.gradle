@@ -76,6 +76,7 @@ android {
         buildConfigField 'boolean', 'GNEX_PROBE', 'false'
         buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
         buildConfigField 'boolean', 'WEBOS_PDK_PROBE', 'false'
+        buildConfigField 'boolean', 'PICOSYSTEM_PROBE', 'false'
         buildConfigField 'boolean', 'HIPTOP_PROBE', 'false'
         buildConfigField 'boolean', 'BADA_PROBE', 'false'
         buildConfigField 'boolean', 'WP7_PROBE', 'false'
@@ -728,6 +729,11 @@ if (findProject(':gnex-probe') != null) {
     dependencies.add('debugImplementation', project(':gnex-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'GNEX_PROBE', 'true'
     android.sourceSets.debug.java.srcDir rootProject.file('engines/gnex/host')
+}
+if (findProject(':picosystem-probe') != null) {
+    dependencies.add('debugImplementation', project(':picosystem-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/picosystem/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'PICOSYSTEM_PROBE', 'true'
 }
 if (findProject(':hiptop-probe') != null) {
     dependencies.add('debugImplementation', project(':hiptop-probe'))

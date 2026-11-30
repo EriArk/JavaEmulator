@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - PicoSystem library and gameplay
+
+**Unreleased source and private combined build.** Added the PicoSystem shelf, UF2 and ZIP import, RP2040 boot ROM setup, native video and audio, platform controls and persistent flash. Three games ran in the installed Retroid app. PiKart timing remains under investigation. [Device evidence](docs/checks/2026-11-30-picosystem.md#private-android-shelf)
+
 ## 2026-11-30 - PicoSystem games on Retroid
 
 **Standalone compatibility check.** Added a reproducible UF2 controller and audio probe. Invader, PiKart and Match 3 reached gameplay on the Retroid. PiKart timing and Android host integration remain open. [Game results and screenshots](docs/checks/2026-11-30-picosystem.md)

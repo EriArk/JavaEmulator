@@ -19,7 +19,7 @@ The 2026-11-28 private build adds J-SKY, DoJa / i-mode, Tizen Mobile, MakeCode A
 | [03-pocket-computers.json](03-pocket-computers.json) | Palm OS, Pocket PC, early iPhone OS, Atari Portfolio, Psion, Newton, Zodiac, Nokia Communicator, Maemo 5, MeeGo Harmattan | 10 |
 | [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, P/ECE, GP32, Supervision, Mega Duck, GP2X, Wiz, Caanoo, GVM / GNEX | 10 |
 | [05-handhelds-b.json](05-handhelds-b.json) | Cybiko, Gamate, GameKing, Gizmondo, Hartung, Epoch, Microvision, Brick Game, Tamagotchi, Game & Watch, Tiger LCD, R-Zone, Game.com, Playdate, V.Smile, Leapster, Zeebo | 17 |
-| [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy, Gamebuino, Pokitto, Thumby, Thumby Color, ESPboy, MakeCode Arcade, PewPew, PicoPad | 9 |
+| [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy, Gamebuino, Pokitto, Thumby, Thumby Color, ESPboy, MakeCode Arcade, PewPew, PicoPad, Pimoroni PicoSystem | 10 |
 | [localization.json](localization.json) | UI labels, country names, translated specifications and date-period labels | — |
 
 The remaining planned platforms can use **the same format** once their exact representative devices and source materials are settled. Nokia Asha/Series 40 is intentionally represented by the existing Java ME shelf rather than counted as an extra platform.
@@ -118,3 +118,5 @@ The November 30 WP7 XNA shelf promotes the Windows Phone 7 card and its existing
 The Samsung bada shelf adds the Wave S8500 card and credited device illustration, bringing the archive to 67 cards in eight locales.
 
 The Sidekick II illustration and history bring the archive to 68 cards in eight locales. Shelf 68 uses the existing Danger sticker.
+
+The PicoSystem shelf adds card 69 in all eight locales on 30 November 2026.

@@ -1,5 +1,9 @@
 # PicoSystem firmware on Retroid Pocket Classic (30 November 2026)
 
+See the [private Android shelf](#private-android-shelf) for the installed app results.
+
+## Standalone feasibility check
+
 Three original RP2040 game images ran on the USB-connected Retroid as a standalone ARM64 process with the DERP PicoSystem board. The [probe](../../tools/picosystem-probe/README.md) replays guest button presses and releases, captures the 240 × 240 board framebuffer, and records the PWM audio stream at 48 kHz. Invader also reached its title screen in upstream's interactive desktop frontend.
 
 | Game and firmware source | Observed on Retroid | Audio capture |
@@ -23,3 +27,17 @@ Only the guest input path was exercised. A real Android touch overlay, physical 
 DERP is a working reference for private tests. A project-wide distribution license was not identified in the inspected checkout. The separate pico-sdk headers have a BSD notice, SDL2 headers have their own license, and the B2 boot ROM has component-specific terms. The repository contains the original probe and test sequences. Engine sources, game firmware and the boot ROM are supplied separately. [DERP sources](https://github.com/Daft-Freak/DERP/tree/9411555f3b4db5ebcffb33e2e0d8ca1287bc8ad8) · [B2 terms and exceptions](https://github.com/raspberrypi/pico-bootrom-rp2040/blob/b2/LICENSE.TXT)
 
 The next integration test is to drive these same firmware images through a PicoSystem display, input and PWM adapter for an engine with redistribution terms. The MIT pico-emu project implements RP2040 GPIO, PIO and PWM. Its board-level compatibility with these games is still open. Use Invader's score and PiKart's race clock for comparison. [pico-emu revision](https://github.com/danish9661/pico-emulator/tree/b83786f856eafee9158300234145747169643dec) · [Platform issue](https://github.com/EriArk/JavaEmulator/issues/112)
+
+## Private Android shelf
+
+Shelf **69** runs the same three original UF2 images inside the installed AbyssME handheld activity on Retroid Pocket Classic. The enabled private engine uses a separately installed RP2040 boot ROM, native board emulation and Android AAudio. The isolated command-line check above remains useful for comparing other engines.
+
+| Check | Observed in the installed app |
+| --- | --- |
+| Library and setup | Opened the tile and its offline history, entered the games tab, and launched games from the shelf. Installed the B2 BIN and three UF2 games through the shared provider. A single-game ZIP deduplicated against raw Invader. The games acquired their own previews. [Shelf](../../screenshots/development/2026-11-30-picosystem/library.png) · [Offline history](../../screenshots/development/2026-11-30-picosystem/history.png) |
+| Invader | Started with A, moved and fired. Shared display settings enabled a live 22 FPS reading during play. The touchscreen layout and Android gamepad key-event paths were exercised by ADB injection. Invader restored a high score of 10 from its own flash after an in-place update. [Game, controls and FPS](../../screenshots/development/2026-11-30-picosystem/invader.png) |
+| Sound | Recorded 12.82 seconds of Android output during Invader. With the idle piezo DC level removed, mean level was −22.0 dBFS and peak was −12.1 dBFS. This verifies the mixed output path. Listening through the device speaker and hand-pressing its controls remain unverified. |
+| Match 3 and PiKart | Match 3 displayed the board and accepted directional and face-button input. PiKart reached lap one of Acorn Cup at Fox Den Ring. Its countdown and race remain slow on the reference core. [Race](../../screenshots/development/2026-11-30-picosystem/pikart.png) |
+| Retroid lifecycle | The isolated archive restore test covered the packages, system ROM, game data and settings. All 472 pre-existing library records and the hashes of 159 existing Java save files survived the in-place update. The inventory now holds 475 records. The instrumentation package was removed. |
+
+The native library was compiled with Android NDK r28c on the build server. The private combined APK was assembled incrementally in the existing maintainer workspace and signed for the existing application ID. Public release contents were unchanged. [Private build recipe](../../engines/picosystem/README.md)

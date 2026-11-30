@@ -217,3 +217,7 @@ The adapter uses VectorVita's MIT host, Android builds of CPython, Unicorn and C
 ## Danger Hiptop / Sidekick
 
 The private shelf uses AbyssME's GPL-3.0-only Android host, package reader and handset ABI adapter. Its separate system pack is built locally from the pinned Re:Danger websim host, Danger SDK libraries/link maps and provisioned Java runtime. Danger's SDK and archived software have separate terms. Upstream host redistribution and binary provenance remain unresolved. The public source and APK packaging exclude the system pack and games. See the [component and input inventory](checks/2026-11-30-hiptop.md).
+
+## Pimoroni PicoSystem
+
+The private ARM64 build uses a separately supplied DERP core. A project-wide redistribution grant for the tested revision remains unverified. The public build excludes the core. Users supply the RP2040 boot ROM and game firmware separately. [Adapter and component revisions](../engines/picosystem/README.md)

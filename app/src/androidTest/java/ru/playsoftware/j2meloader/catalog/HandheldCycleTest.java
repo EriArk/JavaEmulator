@@ -60,6 +60,24 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void picoSystemImportAndRestore() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.PICOSYSTEM_PROBE);
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(69);
+        File inputs = new File(files, "picosystem");
+        provider.installSystemFile(c, Uri.fromFile(new File(inputs, "bootrom.bin")), null);
+        for (String name : new String[]{"invader.uf2", "match3.uf2", "pikart.uf2"}) {
+            Uri uri = Uri.fromFile(new File(inputs, name));
+            assertEquals(Collections.singleton(69), HandheldFormat.detect(c, uri, name));
+            provider.install(c, uri);
+        }
+        File zip = new File(inputs, "invader.zip");
+        assertEquals(Collections.singleton(69), HandheldFormat.detect(c, Uri.fromFile(zip), zip.getName()));
+        int before = provider.read(c).size();
+        provider.install(c, Uri.fromFile(zip));
+        assertEquals(before, provider.read(c).size());
+        verifyInstalledArchive(69, "picosystem", "game.uf2");
+    }
+
     @Test public void hiptopImportAndRestore() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.HIPTOP_PROBE);
         File pack = new File(files, "hiptop-system.zip");
@@ -193,7 +211,7 @@ public class HandheldCycleTest {
             if (shelf == 68) try (InputStream input = new FileInputStream(installed)) {
                 hiptopName = input.read() == 'B' ? "game.bndl" : "game.jar";
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)

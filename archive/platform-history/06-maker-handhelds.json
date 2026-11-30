@@ -481,6 +481,58 @@
           "article": "PicoPad 配有彩色屏幕、方向键和四个动作按钮。PicoRacer 的赛道在红色小车下方滚动。将 Python 脚本和图像复制到装有 picogame 的电路板上，就可以运行游戏。"
         }
       }
+    },
+    {
+      "id": "picosystem",
+      "device": "Pimoroni PicoSystem",
+      "year": "2021",
+      "maker": "Pimoroni",
+      "country": "GB",
+      "image": "design-concepts/platform-stickers/picosystem.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/pimoroni/picosystem",
+        "https://shop.pimoroni.com/products/picosystem"
+      ],
+      "specs": {
+        "display": "240 × 240 IPS",
+        "processor": "RP2040",
+        "input": "D-pad, A/B/X/Y"
+      },
+      "copy": {
+        "en": {
+          "headline": "A handheld for game developers",
+          "article": "The arrival of the inexpensive RP2040 microcontroller inspired a variety of unusual electronics projects. Britain's Pimoroni turned it into PicoSystem, a compact gaming handheld intended for original programs and developers' experiments. A square colour display and simple controls create constraints that make a game's design especially visible. PicoSystem belongs to the modern culture of small independent consoles, where a device is interesting not only for the games it plays, but for what its owners can create themselves."
+        },
+        "es": {
+          "headline": "Una consola para crear juegos",
+          "article": "Pimoroni creó PicoSystem alrededor del RP2040. Su pantalla cuadrada, la cruceta y cuatro botones ofrecen un punto de partida para pequeños juegos independientes."
+        },
+        "pt-BR": {
+          "headline": "Um portátil para criar jogos",
+          "article": "A Pimoroni criou o PicoSystem em torno do RP2040. A tela quadrada, o direcional e os quatro botões servem de ponto de partida para jogos independentes."
+        },
+        "ru": {
+          "headline": "Портативка для разработчиков игр",
+          "article": "Появление недорогого микроконтроллера RP2040 вдохновило множество необычных электронных проектов. Британская Pimoroni превратила его в PicoSystem — компактную игровую портативку, рассчитанную на собственные программы и эксперименты разработчиков. Цветной квадратный экран и простое управление задают условия, в которых особенно заметна изобретательность автора игры. PicoSystem принадлежит к современной культуре маленьких независимых приставок: здесь устройство интересно не только тем, во что на нём можно играть, но и тем, что можно создать самостоятельно."
+        },
+        "fr": {
+          "headline": "Une console pour créer des jeux",
+          "article": "Pimoroni a conçu la PicoSystem autour du RP2040. Son écran carré, sa croix directionnelle et ses quatre boutons invitent à créer de petits jeux indépendants."
+        },
+        "de": {
+          "headline": "Ein Handheld zum Spieleentwickeln",
+          "article": "Pimoroni entwickelte das PicoSystem mit dem RP2040. Das quadratische Display, das Steuerkreuz und vier Tasten bilden die Grundlage für kleine, selbst entwickelte Spiele."
+        },
+        "ja": {
+          "headline": "ゲームを作るための携帯機",
+          "article": "Pimoroni は RP2040 を使って PicoSystem を開発した。正方形の画面と十字キー、4 つのボタンを使い、自作ゲームを楽しめる。"
+        },
+        "zh-CN": {
+          "headline": "为游戏开发者打造的掌机",
+          "article": "英国厂商 Pimoroni 采用 RP2040 芯片打造了 PicoSystem。方形彩屏、方向键和四枚按键为独立开发者提供了创作小游戏的空间。"
+        }
+      }
     }
   ]
 }
