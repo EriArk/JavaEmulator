@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Danger Hiptop games on Retroid
+
+**Standalone experiment.** Added a Hiptop package inspector, a local simulator staging tool and sampled sound playback. LED Football reached gameplay with recorded audio, and Predictoball accepted input. [Device checks](docs/checks/2026-11-30-hiptop.md)
+
 ## 2026-11-30 - Samsung bada shelf in the combined build
 
 **Private ARM64 device build, unreleased.** Samsung bada Marmalade games now import from their original ZIP or RAR, with game artwork, history, controller touch zones, FPS and backups. Windows Phone 7 and Samsung bada also appear in the horizontal tab strip, which now picks up new shelves automatically. The Wave platform card is available offline in eight languages. [Retroid checks](docs/checks/2026-11-30-bada.md)

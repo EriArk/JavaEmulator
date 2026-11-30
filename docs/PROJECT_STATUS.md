@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## Danger Hiptop / Sidekick (2026-11-30, standalone Retroid check)
+
+LED Football reached a tackle with captured sound on the Retroid Pocket Classic. Predictoball answered a virtual trackball press. Both used their original simulator JAR classes with relinked resources and a separately supplied Danger SDK. Handset BNDL execution and the AbyssME shelf remain open. [Screenshots, package details and reproduction](checks/2026-11-30-hiptop.md)
+
 ## Samsung bada on Retroid (2026-11-30, private combined ARM64 build)
 
 Shelf 67 imports original Marmalade games from ZIP and RAR with their titles and artwork. Farm Frenzy 2, Battle Frogging II and Slam Dunk Basketball launch in the shared AbyssME game screen. The runtime supports direct touch, controller touch zones and per-game storage. The shared HUD counts completed guest frames. General native OSP games remain open. [Device results and build inputs](checks/2026-11-30-bada.md)
