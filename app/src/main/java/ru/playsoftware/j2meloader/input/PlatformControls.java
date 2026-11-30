@@ -165,6 +165,9 @@ public final class PlatformControls {
     private static final PlatformControls FLASH = new PlatformControls("flash", false,
             row(b(KEY_FIRE,"Enter"),b(KEY_CLEAR,"⌫","Backspace")),
             row(b(KEY_SOFT_LEFT,"PgUp","Page Up"),b(KEY_SOFT_RIGHT,"PgDn","Page Down")));
+    private static final PlatformControls WEBOS_PDK = new PlatformControls("webos-pdk", true,
+            row(b(KEY_FIRE,"Enter"), b(KEY_SOFT_RIGHT,"Esc"), b(32,"Space")),
+            row(b(KEY_SOFT_LEFT,"Ctrl"), b('#',"Alt"), b('*',"Shift")), row(b('b',"B"), b('.',".")));
     private static final PlatformControls WEBOS = new PlatformControls("webos", false,
             row(b(KEY_FIRE,"Enter"),b(KEY_SOFT_LEFT,"Space"),b(KEY_SOFT_RIGHT,"Esc")));
     private static final PlatformControls MAKECODE = new PlatformControls("makecode", true, row(B,A), row(b(KEY_SOFT_LEFT,"Menu")));
@@ -236,6 +239,7 @@ public final class PlatformControls {
             case "palm-classic": return PALM_CLASSIC;
             case "flash": return FLASH;
             case "webos": return WEBOS;
+            case "webos-pdk": return WEBOS_PDK;
             case "makecode": return MAKECODE;
             case "tizen": return TIZEN;
             case "firefox": return FIREFOX;
@@ -257,13 +261,17 @@ public final class PlatformControls {
     }
     public static android.util.SparseIntArray resolveMappings(PlatformControls platform, android.util.SparseIntArray overrides) {
         android.util.SparseIntArray map = javax.microedition.lcdui.keyboard.KeyMapper.resolveMappings(overrides);
-        if (platform == MAEMO || platform == HARMATTAN || platform == SAILFISH) {
+        if (platform == MAEMO || platform == HARMATTAN || platform == SAILFISH || platform == WEBOS_PDK) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, platform == MAEMO ? APP1 : KEY_FIRE);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, KEY_SOFT_LEFT);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, 32);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, '*');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '#');
+        }
+        if (platform == WEBOS_PDK) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L2, 'b');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R2, '.');
         }
         if (platform == COMMUNICATOR) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);

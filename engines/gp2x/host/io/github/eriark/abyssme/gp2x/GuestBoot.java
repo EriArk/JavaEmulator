@@ -34,6 +34,13 @@ final class GuestBoot {
             if ("wiz".equals(machine) || "caanoo".equals(machine)) {
                 try (InputStream in = c.getAssets().open("gp2x/" + machine + ".img")) { pad(out,copy(in,out)); }
             }
+            if ("webos".equals(machine)) {
+                try (InputStream in = c.getAssets().open("gp2x/pdk-lib")) {
+                    ByteArrayOutputStream library = new ByteArrayOutputStream();
+                    copy(in, library);
+                    entry(out,"lib/libpdl.so",library.size(),new ByteArrayInputStream(library.toByteArray()),5);
+                }
+            }
             if ("sailfish".equals(machine)) {
                 try (InputStream in = c.getAssets().open("gp2x/sailfish.img")) { pad(out,copy(in,out)); }
                 File cpio = File.createTempFile("rpm-", ".cpio", target.getParentFile());
@@ -42,7 +49,7 @@ final class GuestBoot {
                     try (InputStream in = new FileInputStream(cpio)) { entry(out,"package.cpio",cpio.length(),in,1); }
                 } finally { Files.deleteIfExists(cpio.toPath()); }
             } else try (InputStream in = new FileInputStream(game)) {
-                entry(out,phone ? "source.deb" : Boolean.parseBoolean(meta.getProperty("archive")) ? "source.zip" : "source.gpe",game.length(),in,1);
+                entry(out,"webos".equals(machine) ? "source.ipk" : phone ? "source.deb" : Boolean.parseBoolean(meta.getProperty("archive")) ? "source.zip" : "source.gpe",game.length(),in,1);
             }
             byte[] entryName = (meta.getProperty("entry")+"\n").getBytes(StandardCharsets.UTF_8);
             entry(out,"entry",entryName.length,new ByteArrayInputStream(entryName),2);

@@ -65,6 +65,11 @@ public class HandheldCycleTest {
         verifyInstalledArchive(60, "blackberry", "game.cod");
     }
 
+    @Test public void webOsGameBackups() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.WEBOS_PDK_PROBE);
+        verifyInstalledArchive(18, "webos", "game.ipk");
+    }
+
     @Test public void sailfishGameBackups() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.SAILFISH_PROBE);
         verifyInstalledArchive(SailfishRpm.SHELF, "sailfish", "card.pkg");
@@ -132,7 +137,7 @@ public class HandheldCycleTest {
                     if (GeosPackage.title(in) != null) { assertEquals(62, HandheldFormat.platform("game.geo")); continue; }
                 }
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)

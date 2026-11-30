@@ -14,6 +14,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 
 The [platform issue index](PLATFORM_ISSUES.md) maps the 51 open platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
+## Palm webOS native games on Retroid (2026-11-30, private combined ARM64 build)
+
+The existing Palm webOS shelf launches native ARM software SDL games alongside web games. Commander Keen reached the first episode’s world map, produced audio and restored its position after a cold launch. [Device checks and screenshots](checks/2026-11-30-webos-pdk.md)
+
 ## Sailfish OS on Retroid (2026-11-30, private combined ARM64 build)
 
 Shelf 65 imports original game RPMs. NetHack reached its dungeon through the ARM hard-float terminal guest. The Sailfish edition of 2048 ran from its bundled web assets and preserved its board after reimport. General native Qt/Silica support remains open. [Device checks and screenshots](checks/2026-11-30-sailfish.md)

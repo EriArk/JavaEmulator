@@ -1,8 +1,21 @@
-# Palm webOS packaged web games
+# Palm webOS games
 
 The optional Android host runs HTML, JavaScript and CSS from a Palm webOS IPK in a dedicated in-app WebView process. No firmware or Palm SDK is required. The archive reader accepts ar and gzip-compressed tar IPKs with a data.tar or data.tar.gz payload. Single-game ZIPs and loose IPKs share one library identity. The library extracts the title, version and PNG icon from the application manifest. Games open offline with separate origins. Installation scripts and native PDK executables are outside the web runtime.
 
-## Build
+## Native PDK games
+
+The same shelf recognizes a PDK manifest and routes its ARM32 little-endian executable to the private Linux handset guest. The software SDL 1.2 surface, mouse input and PCM audio share the Retroid renderer and mixer used by the other Linux handsets. The native control layout provides arrows, Enter, Escape, Space, Ctrl, Shift, Alt, B and period. Under Game menu → More → Direction keys, choose standard arrows or the G/F/T/V bindings used by landscape Palm games. SuperTux defaults to the latter. Existing controller mappings and touch-zone profiles apply. Each game has a writable application directory, private home, internal media directory and whole-machine save state on its own backed-up disk.
+
+Stage the [Linux handset guest](../gp2x/linuxphones/README.md), including its current init script. Compile the small Palm fullscreen compatibility library using the same ARMv7 softfp toolchain:
+
+```sh
+arm-linux-gnueabi-gcc -march=armv7-a -mfloat-abi=softfp -shared -nostdlib -fPIC -Os \
+    -Wl,-soname,libpdl.so engines/gp2x/linuxphones/pdl.c -o build/gp2x/assets/gp2x/pdk-lib
+```
+
+Enable both `-PwebosProbe=true` and `-Pgp2xProbe=true` when assembling the combined ARM64 debug build. The guest does not need Palm firmware. Graphics use the software surface; GLES, Luna services, hybrid web plugins and sensor input remain open. [Native game checks](../../docs/checks/2026-11-30-webos-pdk.md)
+
+## Web runtime build
 
 Clone [enyojs/enyo-1.0](https://github.com/enyojs/enyo-1.0), then run the commands below from the repository root. The preparation step reads the pinned Git object even if the checkout is on a different branch.
 

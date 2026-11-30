@@ -36,6 +36,16 @@ public final class WebOsLibrary extends ManagedGameLibrary {
             info.setProperty("title", manifest.optString("title", manifest.getString("id")));
             info.setProperty("version", manifest.optString("version"));
             info.setProperty("format", "IPK");
+            if (Ipk.nativeApp(manifest)) {
+                if (!ru.playsoftware.j2meloader.BuildConfig.WEBOS_PDK_PROBE)
+                    throw new IOException("This build has no native Palm webOS runtime");
+                String appId = manifest.getString("id"), entry = manifest.getString("main");
+                if (!appId.matches("[A-Za-z0-9._-]+") || entry.contains("\n") || entry.contains("\r"))
+                    throw new IOException("Invalid PDK launch path");
+                info.setProperty("entry", appId + "/" + entry);
+                info.setProperty("format", "PDK");
+                info.setProperty("controlLayout", "webos-pdk");
+            }
             String icon = manifest.optString("icon", "icon.png");
             if (!icon.isEmpty()) {
                 File image = Ipk.resource(app, icon);
@@ -46,6 +56,9 @@ public final class WebOsLibrary extends ManagedGameLibrary {
         return id;
     }
 
+    @Override protected String activityName(Properties info) {
+        return "PDK".equals(info.getProperty("format")) ? "io.github.eriark.abyssme.gp2x.Gp2xActivity" : super.activityName(info);
+    }
     File installed(Context c, String id) throws IOException {
         if (id == null || !id.matches("[0-9a-f]{64}")) throw new IOException("Invalid webOS game identity");
         return Ipk.application(c, new File(new File(root(c), id), "game.ipk"), id);

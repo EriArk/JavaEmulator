@@ -15,7 +15,18 @@ export HOME=/home/user
 mkdir -p /etc
 printf 'root:x:0:0:root:/root:/bin/sh\nuser:x:1000:100:User:/home/user:/bin/sh\n' > /etc/passwd
 printf 'root:x:0:\nusers:x:100:\n' > /etc/group
-dpkg-deb -x /source.deb /rom
+if [ -f /source.ipk ]; then
+    case "$(od -An -tx1 -N2 /source.ipk | tr -d ' ')" in
+        1f8b) member=$(tar tzf /source.ipk | grep -E '^(\./)?data\.tar(\.gz)?$')
+              case "$member" in
+                  *.gz) tar xOzf /source.ipk "$member" | tar xzf - -C /rom ;;
+                  *) tar xOzf /source.ipk "$member" | tar xf - -C /rom ;;
+              esac ;;
+        *) dpkg-deb -x /source.ipk /rom ;;
+    esac
+else
+    dpkg-deb -x /source.deb /rom
+fi
 mount -t overlay overlay -o lowerdir=/rom,upperdir=/save/upper,workdir=/save/work /game
 for name in opt usr/share usr/games var/games; do
     if [ -d "/game/$name" ]; then
@@ -33,6 +44,21 @@ for port in /sys/class/virtio-ports/*; do
 done
 export ABYSS_WIDTH=$(cat /panel)
 export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=disk
+if [ -f /source.ipk ]; then
+    entry=$(cat /entry)
+    apps=/usr/palm/applications
+    mkdir -p "$apps" /media/cryptofs/apps/usr/palm /save/internal /media/internal
+    mount --bind "/game$apps" "$apps"
+    ln -s "$apps" /media/cryptofs/apps/usr/palm/applications
+    mount --bind /save/internal /media/internal
+    cd "$apps/${entry%%/*}"
+    export LD_LIBRARY_PATH="$PWD/lib:$PWD/libs:$PWD:/lib"
+    chmod +x "./${entry#*/}"
+    "./${entry#*/}"
+    sync
+    reboot -f
+    exit 0
+fi
 # Debian game packages can seed levels or settings in the handset user's home.
 # Run package configuration once inside the isolated, networkless guest.
 if [ ! -f /save/configured ]; then

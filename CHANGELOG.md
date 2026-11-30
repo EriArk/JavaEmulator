@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-11-30 - Native Palm webOS PDK games
+
+**Private combined ARM64 build, adapter source on main.** The Palm webOS shelf imports original native SDL game IPKs, reads their icons and launches them with touchscreen and remappable gamepad controls. Native games have per-game storage and save states. [Device checks](docs/checks/2026-11-30-webos-pdk.md)
+
 ## 2026-11-30 - Sailfish OS game packages
 
 **Private combined ARM64 build, adapter source on main.** Added a Jolla Phone shelf with original RPM import, game icons, settings and per-game storage. On Retroid, NetHack ran its native ARM executable and 2048 ran its packaged web game. [Device checks](docs/checks/2026-11-30-sailfish.md)

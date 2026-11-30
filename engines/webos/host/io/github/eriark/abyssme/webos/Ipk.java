@@ -21,6 +21,16 @@ final class Ipk {
             throw new IOException("Invalid webOS resource path");
         return file;
     }
+    static boolean nativeApp(JSONObject meta) {
+        return "pdk".equalsIgnoreCase(meta.optString("type")) || "game".equalsIgnoreCase(meta.optString("type"));
+    }
+    private static boolean armExecutable(File file) throws IOException {
+        byte[] h = new byte[20];
+        try (DataInputStream in = new DataInputStream(new FileInputStream(file))) { in.readFully(h); }
+        catch (EOFException e) { return false; }
+        return h[0] == 127 && h[1] == 'E' && h[2] == 'L' && h[3] == 'F' &&
+                h[4] == 1 && h[5] == 1 && h[18] == 40 && h[19] == 0;
+    }
     static JSONObject manifest(File app) throws IOException, JSONException {
         return new JSONObject(new String(Files.readAllBytes(new File(app, "appinfo.json").toPath()), StandardCharsets.UTF_8));
     }
@@ -38,12 +48,15 @@ final class Ipk {
                 if (!new File(dir, "appinfo.json").isFile()) continue;
                 JSONObject meta = manifest(dir);
                 if (!dir.getName().equals(meta.getString("id"))) throw new IOException("IPK application ID mismatch");
-                if (!"web".equalsIgnoreCase(meta.optString("type", "web"))) continue;
-                if (!resource(dir, meta.optString("main", "index.html")).isFile()) throw new IOException("Missing webOS start page");
-                if (selected != null) throw new IOException("IPK contains multiple web apps");
+                boolean nativeGame = nativeApp(meta);
+                if (!nativeGame && !"web".equalsIgnoreCase(meta.optString("type", "web"))) continue;
+                File main = resource(dir, meta.optString("main", "index.html"));
+                if (!main.isFile()) throw new IOException("Missing webOS application entry");
+                if (nativeGame && !armExecutable(main)) throw new IOException("This PDK entry requires a different executable format");
+                if (selected != null) throw new IOException("IPK contains multiple applications");
                 selected = dir;
             }
-            if (selected == null) throw new IOException("This IPK has no web application; native PDK games need a different runtime");
+            if (selected == null) throw new IOException("No supported webOS application in this IPK");
             if (!selected.renameTo(ready) && !ready.isDirectory()) throw new IOException("Cannot prepare webOS application");
             return ready;
         } catch (JSONException e) { throw new IOException("Invalid webOS app manifest", e); }
@@ -56,6 +69,7 @@ final class Ipk {
     }
     private static String name(String path) {
         while (path.startsWith("./")) path = path.substring(2);
+        if (path.startsWith("/")) path = path.substring(1);
         return path;
     }
     private static void unpack(File ipk, File staging) throws IOException {
