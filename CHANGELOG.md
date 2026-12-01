@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-01 - Docked game toolbar and new launcher icon in Beta 2 build 335
+
+**Released on ARM64 and ARMv7.** The compact toolbar can occupy a separate row above the game. The keypad toggle, camera and three-dot menu stay accessible without covering gameplay. Select **Dock above game** in a game's controls or in a shared control profile. The new launcher icon pairs a handheld console with a keypad phone. [Screenshot](screenshots/releases/v0.9.0-beta.2/docked-toolbar-java-portrait.png) · [Build checks](docs/releases/v0.9.0-beta.2-checks.md#public-and-private-build-335)
+
 ## 2026-12-01 - Minimal on-screen controls in Beta 2 build 334
 
 **Released on ARM64 and ARMv7.** Minimal shows the legends of idle buttons on the game image or keypad surface. The compact toolbar uses three unframed icons. Choose the style per game or in a control profile, with either light or dark colors. [Portrait comparison](screenshots/releases/v0.9.0-beta.2/minimal-keypad-portrait.png) · [Build and device checks](docs/releases/v0.9.0-beta.2-checks.md#public-and-private-build-334)
