@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-01 - Reusable keypads and individual platform buttons in Beta 2 build 333
+
+**Released on ARM64 and ARMv7.** Save the original Java Legacy keypad as a named control profile. Compatible phones can reuse the key anchors, dimensions, visibility and appearance. The platform control editor can move, resize, hide and restore individual buttons in portrait or landscape, including the Playdate crank. The 75-platform tester is available through its existing share. [Using the editor](docs/SHARED_PROFILES.md#control-contents-and-upgrade-preservation) · [Build and device checks](docs/releases/v0.9.0-beta.2-checks.md#public-and-private-build-333)
+
 ## 2026-12-01 - Library migration and hidden keypad in Beta 2 build 332
 
 **Released on ARM64 and ARMv7.** Import J2ME Loader 1.9.1 backup ZIPs with games, RMS saves and compatible settings from Library transfer. The default Java ME Fit profile centers the picture, and disabling the virtual keypad frees its space and touch targets. Java display settings now expose picture position for existing profiles. The 75-platform tester is available through its existing share. [Verification and Retroid screenshots](docs/releases/v0.9.0-beta.2-checks.md#public-and-private-build-332)
