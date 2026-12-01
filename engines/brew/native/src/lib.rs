@@ -20,7 +20,7 @@ struct Game {
     state: PathBuf,
     error: Option<String>,
     stopped: bool,
-    first: bool,
+    last_screen_writes: Option<u64>,
 }
 thread_local! { static GAME: RefCell<Option<Game>> = const { RefCell::new(None) }; }
 
@@ -85,7 +85,7 @@ pub extern "system" fn Java_io_github_eriark_abyssme_brew_BrewCore_open(
             state: root.join("checkpoint.bin"),
             error: None,
             stopped: false,
-            first: true,
+            last_screen_writes: None,
         }));
         Ok(((width as i32) << 16) | height as i32)
     };
@@ -109,7 +109,17 @@ pub extern "system" fn Java_io_github_eriark_abyssme_brew_BrewCore_frame(
         if g.stopped {
             return -1;
         }
-        match g.session.step(Duration::from_millis(5), true) {
+        // Console games can queue several 2D display updates inside one guest
+        // callback. Present one per tick: the core waits for the queue to drain
+        // before advancing. The handset step handles its own display queue.
+        let console = !g.session.is_handset();
+        let intermediate = console && g.session.mostra_quadro_intermediario();
+        let step = if intermediate {
+            Step::Presented
+        } else {
+            g.session.step(Duration::from_millis(5), true)
+        };
+        match step {
             Step::Stopped => {
                 g.stopped = true;
                 if !g.session.saiu_normalmente() {
@@ -118,12 +128,17 @@ pub extern "system" fn Java_io_github_eriark_abyssme_brew_BrewCore_frame(
                 return -1;
             }
             Step::Presented => {}
-            _ if g.first => {}
+            // A single console 2D update writes straight to the framebuffer
+            // and need not produce a GL swap or a Presented result.
+            _ if g.last_screen_writes.is_none()
+                || (console && g.last_screen_writes != Some(g.session.screen().escritas())) => {}
             _ => return 0,
         }
-        g.first = false;
         g.session.materializa_quadro_gl();
         let screen = g.session.screen();
+        // After a queued snapshot, show the live framebuffer even if its write
+        // counter happens to match the snapshot's.
+        g.last_screen_writes = (!intermediate).then(|| screen.escritas());
         if screen.pixels().len() != g.argb.len() {
             g.error = Some("The guest changed display dimensions".into());
             g.stopped = true;
@@ -263,7 +278,7 @@ pub extern "system" fn Java_io_github_eriark_abyssme_brew_BrewCore_checkpoint(
                 g.session
                     .restaura_estado(&data)
                     .map_err(|e| e.to_string())?;
-                g.first = true;
+                g.last_screen_writes = None;
             } else {
                 g.session.pode_salvar()?;
                 let temp = g.state.with_extension("tmp");

@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-01 - Zeebo 2D display updates
+
+**Public source, unreleased.** Bejeweled Twist passes the PopCap loading screen and enters Classic mode. Verified gem rotation, sound and a cold checkpoint restore on Retroid. [Device check](docs/checks/2026-11-29-zeebo.md#bejeweled-twist-loading-regression-december-1)
+
 ## 2026-12-01 - Symbian package removal
 
 **Public source, unreleased.** Symbian games such as Dirk Dagger can be uninstalled when their SIS cleanup records name a game folder. AbyssME preserves the folder and unrelated files. Verified removal and reinstall on an isolated Nokia 5320 profile on Retroid. [Verification](docs/PROJECT_STATUS.md#symbian-package-removal-updated-2026-12-01)

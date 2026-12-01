@@ -138,6 +138,8 @@ Shelf 56 imports original GP2X game archives without a BIOS. Retroguru’s Xump 
 
 Shelf 55 imports console games with their companion files. Galaxy on Fire reached playable flight with Android audio, the numbered Zeebo touch deck and injected controller input. A flight checkpoint restored after an in-place update, and a library backup restored in isolation. [Device results](checks/2026-11-29-zeebo.md)
 
+On December 1 the updated console bridge passed the Bejeweled Twist loading regression on Retroid. Classic mode accepted gamepad input, played audio and restored the board after a cold start. Galaxy on Fire restored its flight checkpoint. The correction is in public source and the local Retroid tester, pending public APK release. [Issue #154 device check](checks/2026-11-29-zeebo.md#bejeweled-twist-loading-regression-december-1)
+
 ## Qualcomm BREW phones (2026-11-29, private combined ARM64 build)
 
 Shelf 54 imported all 103 games in the supplied ZIP and RAR collection on Retroid. It keeps each applet with its resources and uses the shared phone keypad, controller profiles and game settings. Pac-Man reached play with a black maze and captured game audio. Its 70-point checkpoint restored after a cold launch on Retroid. Asteroids reached the asteroid field. [On-device checks](checks/2026-11-29-brew.md)
