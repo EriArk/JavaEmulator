@@ -1,0 +1,9 @@
+GVM / GNEX for AbyssME
+
+K-PEX 100 Reunion contributors, MIT. Pinned source fa0e366ddbd57c60e2875f4967e7195febabffcd.
+The original worker and engine modules were adapted for Android key names and older WebView syntax.
+The Unicorn.js ARM bridge was adapted for older JavaScript syntax. Its WebAssembly binary is unchanged.
+See engine/vendor/LICENSE (Unicorn), vendor/fflate-LICENSE.txt and engine/vendor/smaf-LICENSE.txt.
+The companion GNEX source archive includes the upstream code, provenance, monitor sources, renderer patches,
+source licenses and the matching prepared assets. See engines/gnex/prepare.py in the application sources.
+https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.2

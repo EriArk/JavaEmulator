@@ -1,6 +1,6 @@
 # Public ARM64 platform audit, December 1, 2026
 
-Beta 1 exposed 27 of the 75 shelves. This review follows the inputs to the Android build, including the libraries loaded at runtime, artwork, fonts and guest images. Beta 2 build 328 added 20 shelves. Build 329 adds Apple Newton and Mythroad, for 49 of 75. The two ARMv7 shelves are Java ME and Mophun. Shelf numbers below are the stable IDs used by the library.
+Beta 1 exposed 27 of the 75 shelves. This review follows the inputs to the Android build, including the libraries loaded at runtime, artwork, fonts and guest images. Beta 2 build 328 added 20 shelves. Build 329 adds Apple Newton and Mythroad, for 49 of 75. Build 330 adds GVM / GNEX as the 50th public ARM64 shelf. The two ARMv7 shelves are Java ME and Mophun. Shelf numbers below are the stable IDs used by the library.
 
 ## Added to public ARM64
 
@@ -20,8 +20,9 @@ Beta 1 exposed 27 of the 75 shelves. This review follows the inputs to the Andro
 | 73 In-Fusio ExEn | Handyplay's AGPLv3 ExEn VM, GPLv3 host, corresponding Zig sources and Android modifications. No MRE or Unicorn library is linked by this build. | Original simulator executable for its framework/font and an EXN game. |
 | 48 Apple Newton | Source-built Einstein and SDL, an AbyssME Android support library and rebuilt REx without NewtTest or NTHelp. | Newton OS ROM and PKG application. |
 | 71 Mythroad | Source-built SkyEngine with locked crates and GNU Unifont bitmap tables. | MRP game and any plug-ins. |
+| 59 GVM / GNEX | Reunion runs the Unicorn.js CPU in a dedicated emulator worker. Frames, media and saves cross the message channel. Audio decoders run in the presentation context. The GNEX supplement contains the source, component notices and prepared modules. | Kingston K-PEX 100 v2.12 ROM, SGS games and optional Swerve module. |
 
-## Remaining 26 shelves
+## Remaining 25 shelves
 
 These are the obstacles in the **current Android packages**. A missing corresponding-source bundle is a release engineering task. It does not by itself imply that the upstream project requires individual permission.
 
@@ -33,7 +34,6 @@ These are the obstacles in the **current Android packages**. A missing correspon
 | 49 Tapwave Zodiac | The child executable itself statically links the GPLv3-only Android glue and the Unicorn ARM/M68K build. The existing process boundary separates the app from this executable but leaves those two parts linked. [Build and exact pins](../../engines/zodiac/native/build.sh) |
 | 56 GP2X | Its APK ships Alpine's QEMU and its shared-library closure, a modified Linux kernel and an armel Debian BusyBox. The matched package sources, distro patches and notices must accompany this assembled binary set. [Build inputs](../../engines/gp2x/README.md) |
 | 57 GP2X Wiz, 58 Caanoo | In addition to the GP2X host, Wiz packages an SDK/firmware overlay with an ARM loader, SDL and codecs. Caanoo stages shared libraries from GPH firmware 1.6.1. Map each overlay library to redistributable sources or move these overlays to the system-file importer. [Overlay staging](../../engines/gp2x/wiz-libs.py) |
-| 59 GVM / GNEX | The Reunion player imports both the GPLv2 Unicorn.js CPU library and the Apache-2.0 SMAF player into its JavaScript runtime. Resolve the combination or isolate the affected component. Upstream identifies the exact Unicorn sources. Kingston firmware is already imported separately. [Staged modules](../../engines/gnex/prepare.py) · [Component terms](https://github.com/ALEXGREENCH/KPEX100-Reunion/blob/fa0e366ddbd57c60e2875f4967e7195febabffcd/THIRD_PARTY.md) |
 | 61 Siemens / BenQ-Siemens | The PMB887x fork embeds boot-ROM and DSP data inside the QEMU executable. Separate them for user import or establish their redistribution terms. [Native build](../../engines/pmb887x/README.md) |
 | 62 Nokia Communicator | The pinned DOSBox-SVN binary has a known digest but lacks a matched source build in the release bundle. The generated boot disk additionally contains the FreeDOS kernel, FreeCOM, HIMEMX and Syslinux boot code. [Exact inputs](../../engines/nokiageos/README.md) |
 | 63 Maemo 5, 64 MeeGo Harmattan | The Linux phone shelves add an Alpine kernel/modules and an ARM guest userspace to the QEMU host. The shipped SDL and ELF dependency closure needs its matching distro sources and notices. Sailfish additionally uses the RPM/guest overlay. [Guest construction](../../engines/gp2x/linuxphones/README.md) · [Sailfish](../../engines/gp2x/sailfish/README.md) |

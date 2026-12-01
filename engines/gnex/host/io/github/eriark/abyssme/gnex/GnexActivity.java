@@ -106,7 +106,7 @@ public final class GnexActivity extends HandheldActivity {
         else if ("/firmware".equals(path) || "/engine/vendor/swerve/swv21brew.mod".equals(path)) {
             File file=new File(GnexLibrary.system(this), "/firmware".equals(path) ? GnexLibrary.ROM : GnexLibrary.SWERVE);
             data=new FileInputStream(file); mime="application/octet-stream";
-        } else if (path!=null && (path.equals("/player.js") || path.startsWith("/engine/"))
+        } else if (path!=null && (path.equals("/player.js") || path.equals("/worker.js") || path.equals("/local-assets.js") || path.equals("/vendor/fflate.js") || path.startsWith("/engine/"))
                 && path.matches("/[a-zA-Z0-9_./-]+") && !path.contains("..")) {
             data=getAssets().open("gnex"+path);
             mime=path.endsWith(".wasm") ? "application/wasm" : "text/javascript";

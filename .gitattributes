@@ -61,3 +61,5 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers/psion5.webp -export-ignore
 /design-concepts/platform-stickers/mrp.webp -export-ignore
 /design-concepts/platform-stickers/newton.webp -export-ignore
+
+/design-concepts/platform-stickers/gnex.webp -export-ignore

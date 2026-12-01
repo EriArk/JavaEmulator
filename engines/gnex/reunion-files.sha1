@@ -1,10 +1,16 @@
 d3b4e1e2a4c05db5533b9f233efbeb2399f6612d  LICENSE
 f331570b2f8ea33651b174340e2435853d6b74da  THIRD_PARTY.md
 329f773eb8396f4cc6891a720f60a14ced4aa2dd  web/data/catalog.json
+fb8526f1c0e8bbc85d55ea893d24ff8cff3d8283  web/engine/ads-audio.js
+d0dbc162effbb330bd3dca990ce5bd4b159163e0  web/engine/ads.js
 62e3c5c4db3af1c41ad8f268c269701217c7e7bb  web/engine/block-monitor.js
 2e4aa23dfa9416245f6bd49a49a0a44c89c165c3  web/engine/block-monitor.wasm
 3e9d0b57f1e63131cfab8268c0ce03c677c367b5  web/engine/buzzer.js
+95980614184a36746c84ab85849db306cdec0b29  web/engine/cartridge-disk.js
 33f4d48402f83044fcde9b60be8b40531ab1840d  web/engine/cpu.js
+ca347b04eb7eb92ede292533baed8d0373cc8038  web/engine/disk.js
+3ab3b3245c41ce4171b0c00191b5739526c32595  web/engine/firmware-clock.js
+b9113656fef88cbb16f9e545547d58ce9edbc51c  web/engine/firmware.js
 9d72521e634b55b619346836b3eacd78303cea03  web/engine/gnex.js
 6be2618a243968ad8751c633438191c8c6c1ae4a  web/engine/instruction-monitor.js
 f478fed3e22583d47564bb6ee9510f248c8d7086  web/engine/instruction-monitor.wasm
@@ -29,3 +35,7 @@ ebe97824c7809dc039244dc7205c1c2d7bca283b  web/engine/vendor/smaf-LICENSE.txt
 0d1154ac9d56f31f9e01e057632812bf1958f772  web/engine/vendor/unicorn_arm.wasm
 33842ed25ade183048d063da733e35e08cd14ef7  web/engine/vendor/unicorn_arm_legacy.js
 b77de09c0f707200fd1f05c321afdd2b9ed74728  web/engine/vfs.js
+364679571646cf077f6bf7110eb2548febd7af57  web/local-assets.js
+e84f0d6caca033c62946025c0237a499459af698  web/vendor/fflate-LICENSE.txt
+e1a21e982fefc2021cce24909764661ac6e0fd37  web/vendor/fflate.js
+fba41324e5170958ffad08b2b3a6999a7787595e  web/worker.js

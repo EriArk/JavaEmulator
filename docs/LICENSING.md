@@ -208,9 +208,9 @@ The private Wiz image adds the ARM loader, SDL 1.2 libraries, codecs and other s
 
 The private Caanoo overlay uses the loader, SDL and other shared libraries from GPH firmware 1.6.1. Redistribution clearance for the assembled overlay remains unverified. The game archive is a separate author download. The Caanoo sticker adapts Elvis untot’s photograph under CC BY-SA 3.0. [Image credit](../engines/gp2x/bridge/src/main/assets/licenses/Caanoo-device-art.txt)
 
-## GVM / GNEX private host
+## GVM / GNEX
 
-The private build stages Reunion's MIT-licensed interpreter host, Unicorn.js ARM under GPL-2.0 and the Apache-2.0 SMAF player with their notices. The user supplies Kingston firmware, games and any optional Swerve module separately. The upstream provenance record identifies corresponding source revisions and modifications. Public binary distribution has not been reviewed for this integration. [Upstream component notices](https://github.com/ALEXGREENCH/KPEX100-Reunion/blob/fa0e366ddbd57c60e2875f4967e7195febabffcd/THIRD_PARTY.md) · [Private build inputs](../engines/gnex/README.md)
+The ARM64 build packages Reunion’s MIT emulator worker with the GPL-2.0 Unicorn.js engine. It exchanges serialized commands, complete frames, save records and encoded media with the presentation context. The Apache-2.0 SMAF renderer loads only in that presentation context. The release supplement includes upstream inputs, the Unicorn.js and Unicorn Engine sources, WebAssembly monitor source and the SMAF renderer sources and patches. The user supplies Kingston firmware, games and any optional Swerve module separately. The upstream provenance record identifies corresponding source revisions and modifications. The preparation script records the Android keypad and WebView compatibility adaptations. [Upstream component notices](https://github.com/ALEXGREENCH/KPEX100-Reunion/blob/fa0e366ddbd57c60e2875f4967e7195febabffcd/THIRD_PARTY.md) · [Build inputs](../engines/gnex/README.md)
 
 ## Samsung bada Marmalade (private ARM64 build)
 
