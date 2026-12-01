@@ -14,6 +14,8 @@ combined builds; released experimental features are explicitly identified.
 
 **Released.** Expanded public ARM64 support from 27 to 47 platforms in build 328. Build 329 adds Mythroad and Apple Newton, bringing the public ARM64 total to 49. Build 330 adds GVM / GNEX as the 50th platform. Import a Kingston K-PEX 100 v2.12 ROM and SGS games from the shelf. Psion includes the EPOC32 player, Sailfish OS runs local web RPMs, and Tamagotchi uses a separate bridge. ARMv7 retains Java ME and Mophun. The revised APKs use version code 330. [Edition contents](docs/releases/v0.9.0-beta.2.md) · [Upgrade and package checks](docs/releases/v0.9.0-beta.2-checks.md)
 
+**Private tester.** Updated the 75-platform ARM64 tester to build 330 on Retroid and on the existing Nextcloud share. [Installation and download checks](docs/releases/v0.9.0-beta.2-checks.md#private-arm64-tester-android-build-330)
+
 ## 2026-12-01 - 0.9.0 Beta 1
 
 **Released.** Renumbered the platform release to 0.9.0 Beta 1 (Android code 327) and withdrew the brief 0.8.0 Beta 2 listing. The public ARM64 library contains 27 platforms, and the ARMv7 build supports Java ME and Mophun. The separate ARM64 tester was delivered through Nextcloud. [Downloads](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.1) · [Verification](docs/releases/v0.9.0-beta.1-checks.md)
