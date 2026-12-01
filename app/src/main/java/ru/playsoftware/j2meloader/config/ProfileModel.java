@@ -376,7 +376,7 @@ public class ProfileModel {
 		screenHeight = 320;
 		screenBackgroundColor = 0x101218;
 		screenScaleType = 1;
-		screenGravity = ru.playsoftware.j2meloader.input.DeviceControls.connected(ContextHolder.getAppContext()) ? 2 : 1;
+		screenGravity = 2;
 		screenScaleRatio = 100;
 		orientation = 1;
 		screenScaleToFit = true;

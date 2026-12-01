@@ -180,7 +180,8 @@ public class VirtualKeyboard implements Overlay, Runnable {
 	private boolean controlsEnabled = true;
 
 	public void setControlsEnabled(boolean enabled) {
-		enabled |= touchDeck.compactKeypadOpen() && settings.getTouchVisibility() != ru.playsoftware.j2meloader.input.DeviceControls.OFF;
+		touchDeck.setEnabled(enabled);
+		enabled = touchDeck.isEnabled();
 		if (controlsEnabled == enabled) return;
 		cancel();
 		controlsEnabled = enabled;

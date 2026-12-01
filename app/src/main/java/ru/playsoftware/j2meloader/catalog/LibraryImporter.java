@@ -211,11 +211,14 @@ public final class LibraryImporter {
 	}
 
 	public Preview scan(DocumentFile root) throws IOException {
-		return scan(root, null);
+		return scan(root, null, false);
 	}
 
 	public Preview scanBackup(File root) throws IOException {
-		Preview preview=scan(DocumentFile.fromFile(root), LibraryArchive.readManifest(root));
+		DocumentFile folder = DocumentFile.fromFile(root);
+        if (new File(root, LibraryArchive.LOADER_MANIFEST).isFile())
+            return scan(folder, null, true);
+        Preview preview=scan(folder, LibraryArchive.readManifest(root), false);
         ru.playsoftware.j2meloader.config.SharedProfiles.Catalog profiles=ru.playsoftware.j2meloader.config.SharedProfiles.read(root);
         ru.playsoftware.j2meloader.config.SharedProfiles.Catalog graphics=ru.playsoftware.j2meloader.config.SharedProfiles.GRAPHICS.read(root);
         ru.playsoftware.j2meloader.config.SharedProfiles.Catalog physical=ru.playsoftware.j2meloader.config.SharedProfiles.PHYSICAL.read(root);
@@ -255,12 +258,12 @@ public final class LibraryImporter {
 		Preview preview = new Preview(); preview.entries.add(entry); return preview;
 	}
 
-	private Preview scan(DocumentFile root, JsonObject backup) throws IOException {
+	private Preview scan(DocumentFile root, JsonObject backup, boolean loaderZip) throws IOException {
 		checkCancelled();
 		if (root == null || !root.isDirectory() || !root.canRead()) throw LibraryTransferFailure.of(R.string.library_transfer_source_access,"Cannot read this folder");
 		sourceTree = root.getUri();
 		DocumentFile converted = find(root, "converted");
-		if ((converted == null || !converted.isDirectory()) && backup == null) throw LibraryTransferFailure.of(R.string.library_transfer_source_layout,"Select the J2ME Loader folder containing converted, data and configs");
+		if ((converted == null || !converted.isDirectory()) && backup == null && !loaderZip) throw LibraryTransferFailure.of(R.string.library_transfer_source_layout,"Select the J2ME Loader folder containing converted, data and configs");
 		Preview result = new Preview();
 		result.shared = find(root, "fs");
 		result.sharedFiles = result.shared != null && children(result.shared).length > 0;
@@ -294,7 +297,10 @@ public final class LibraryImporter {
 				} else {
 					Descriptor descriptor = new Descriptor(readText(find(game, "converted.dex.conf"), 1024 * 1024), false);
 					entry.title = descriptor.getName(); entry.vendor = descriptor.getVendor(); entry.version = descriptor.getVersion();
-					if (find(game, "res.jar") == null) entry.reject(LibraryTransferFailure.of(R.string.library_transfer_jar_required,"Original JAR required (no res.jar)"));
+					DocumentFile jar = find(game, "res.jar");
+                    if (loaderZip && jar != null)
+                        entry.sourceKey = "j2me-loader-zip:" + SourceIdentity.sha256(new File(jar.getUri().getPath())) + ":" + game.getName();
+                    if (jar == null) entry.reject(LibraryTransferFailure.of(R.string.library_transfer_jar_required,"Original JAR required (no res.jar)"));
 				}
 				entry.data = data == null ? null : find(data, game.getName());
 				entry.config = configs == null ? null : find(configs, game.getName());

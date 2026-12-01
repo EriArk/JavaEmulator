@@ -82,7 +82,7 @@ public final class SharedProfiles {
         private JsonObject builtIn() {
             ProfileModel p = new ProfileModel(); p.touchLayout=0; p.touchVisibility=0;
             p.screenScaleType=1; p.screenScaleRatio=100;
-            p.screenGravity=ru.playsoftware.j2meloader.input.DeviceControls.connected(javax.microedition.util.ContextHolder.getAppContext())?2:1;
+            p.screenGravity=2;
             p.orientation=1; p.screenBackgroundColor=0x101218;
             return values(p);
         }

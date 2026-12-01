@@ -12,7 +12,7 @@ public final class NativeTouchControls {
     public final TouchDeck deck;
     private final Runnable gameTap;
     private final float slop;
-    private final RectF area = new RectF();
+    private int width, height;
     private int tapPointer = -1;
     private float downX, downY;
 
@@ -32,10 +32,11 @@ public final class NativeTouchControls {
     public void layout(int width, int height) {
         cancel();
         deck.layout(width, height);
-        area.set(deck.gameArea(width, height));
+        this.width = width;
+        this.height = height;
     }
 
-    public RectF gameArea() { return new RectF(area); }
+    public RectF gameArea() { return deck.gameArea(width, height); }
     public void draw(Canvas canvas) { deck.draw(canvas); }
     public void cancel() { tapPointer = -1; deck.cancel(); }
 
@@ -45,7 +46,7 @@ public final class NativeTouchControls {
             case MotionEvent.ACTION_DOWN:
                 cancel();
                 downX = event.getX(); downY = event.getY();
-                if (!deck.down(id, downX, downY) && area.contains(downX, downY)) tapPointer = id;
+                if (!deck.down(id, downX, downY) && gameArea().contains(downX, downY)) tapPointer = id;
                 break;
             case MotionEvent.ACTION_POINTER_DOWN:
                 tapPointer = -1;
@@ -69,7 +70,7 @@ public final class NativeTouchControls {
             case MotionEvent.ACTION_UP:
                 if (deck.isDialPointer(id)) deck.move(id,event.getX(index),event.getY(index));
                 deck.up(id);
-                boolean click = tapPointer == id && area.contains(event.getX(), event.getY()) &&
+                boolean click = tapPointer == id && gameArea().contains(event.getX(), event.getY()) &&
                         Math.hypot(event.getX() - downX, event.getY() - downY) <= slop;
                 cancel();
                 if (click) gameTap.run();

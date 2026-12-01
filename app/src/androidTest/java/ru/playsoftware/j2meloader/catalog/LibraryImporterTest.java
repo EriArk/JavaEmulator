@@ -84,6 +84,40 @@ public class LibraryImporterTest {
 		return importer.scan(DocumentFile.fromFile(source)).entries.get(0);
 	}
 
+    @Test public void loader191ZipRecompilesGameAndKeepsNewerSavesOnRepeat() throws Exception {
+        write(source, "backup.json", "{\"format\":\"j2me-loader-backup\",\"version\":1}");
+        java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+        try (java.util.zip.ZipOutputStream out = new java.util.zip.ZipOutputStream(bytes)) {
+            for (String path : new String[]{"backup.json", "converted/old-folder/res.jar",
+                    "converted/old-folder/converted.dex", "converted/old-folder/converted.dex.conf",
+                    "configs/old-folder/config.json", "data/old-folder/sudoku.rms"}) {
+                out.putNextEntry(new java.util.zip.ZipEntry(path));
+                Files.copy(new File(source, path).toPath(), out);
+                out.closeEntry();
+            }
+        }
+        for (int pass = 0; pass < 2; pass++) {
+            File stage = new LibraryArchive(cancel).unpack(new java.io.ByteArrayInputStream(bytes.toByteArray()), context.getCacheDir());
+            try {
+                assertFalse(new File(stage, "converted/old-folder/converted.dex").exists());
+                LibraryImporter.Entry game = importer.scanBackup(stage).entries.get(0);
+                if (pass == 0) {
+                    assertTrue(game.selected);
+                    importer.importEntry(game);
+                    String id = catalog.bySource(game.sourceKey).getPath();
+                    assertEquals(176, ProfilesManager.loadConfig(new File(destination, "configs/" + id)).screenWidth);
+                    assertEquals("saved progress", new String(Files.readAllBytes(new File(destination, "data/" + id + "/sudoku.rms").toPath()), StandardCharsets.UTF_8));
+                    write(destination, "data/" + id + "/sudoku.rms", "newer");
+                } else {
+                    assertFalse(game.selected);
+                    assertNotNull(game.problem);
+                    String id = catalog.bySource(game.sourceKey).getPath();
+                    assertEquals("newer", new String(Files.readAllBytes(new File(destination, "data/" + id + "/sudoku.rms").toPath()), StandardCharsets.UTF_8));
+                }
+            } finally { LibraryArchive.remove(stage); }
+        }
+    }
+
 	@Test public void restrictedProviderResumesWithExplicitGrantsAndKeepsSourceIdentity() throws Exception {
 		File second = new File(source, "converted/second-folder"); assertTrue(second.mkdirs());
 		for (String name : new String[]{"res.jar", "converted.dex.conf"})

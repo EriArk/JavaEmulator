@@ -62,6 +62,8 @@ public final class GameSettingsPages {
         if (speedAvailable()) speedChoice(menu, draft);
         menu.choice(menu.text(R.string.game_picture_size), menu.labels(R.array.game_picture_sizes), clamp(draft.screenScaleType, 4),
                 i -> { draft.screenScaleType = i; draft.screenScaleRatio = 100; });
+        if (javaGame) menu.choice(menu.text(R.string.pref_screen_gravity), menu.labels(R.array.pref_screen_gravity_entries),
+                clamp(draft.screenGravity, 5), i -> draft.screenGravity = i);
         if (!enhancementGpuAvailable() || draft.getRetroShader() == 0) {
             menu.toggle(menu.text(R.string.game_smoothing), draft.screenFilter, value -> draft.screenFilter = value);
             screenEffectChoice(menu, draft);

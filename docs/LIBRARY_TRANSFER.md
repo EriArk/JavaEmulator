@@ -6,7 +6,9 @@ backup until you have checked your games and saves in the destination app.
 
 ## From J2ME Loader
 
-Choose **Import from J2ME Loader > Whole library** and select an accessible library folder in Android's file
+In J2ME Loader 1.9.1, export a ZIP from **Settings > Backup**. In AbyssME select **Import from J2ME Loader > Backup ZIP**, choose that file and review the games and saves before importing. **Restore backup** also recognizes this format.
+
+For a folder, choose **Import from J2ME Loader > Whole library** and select an accessible library folder in Android's file
 picker. Review the detected games, select the ones to copy, then import.
 
 Some J2ME Loader document providers reject nested folders under a library-wide

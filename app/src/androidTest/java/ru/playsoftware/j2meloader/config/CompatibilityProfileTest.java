@@ -219,7 +219,7 @@ public class CompatibilityProfileTest {
         assertEquals(240, model.screenWidth);
         assertEquals(320, model.screenHeight);
         assertEquals(0, model.detectedScreenWidth);
-        assertEquals(ru.playsoftware.j2meloader.input.DeviceControls.connected(context) ? 2 : 1, model.screenGravity);
+        assertEquals(2, model.screenGravity);
         assertTrue(model.systemProperties.contains("microedition.platform: J2ME-Loader/Auto"));
     }
 

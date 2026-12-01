@@ -20,6 +20,7 @@
     <string name="transfer_phone_missing">未安装 AbyssME Phone</string>
     <string name="transfer_native_help">Symbian / N-Gage 使用单独的手机备份。请在旧应用中逐部导出手机，再在此处恢复，包括其中已安装的游戏和存档。应用全局偏好设置不会迁移。</string>
     <string name="transfer_close_loader">导入前请关闭 J2ME Loader。原始文件保持不变。</string>
+    <string name="transfer_loader_zip">备份 ZIP（J2ME Loader 1.9.1）</string>
     <string name="transfer_whole_library">整个游戏库</string>
     <string name="transfer_single_game">单个游戏</string>
     <string name="transfer_shared_conflict">共享文件冲突时，将保留此设备上已有的文件。</string>

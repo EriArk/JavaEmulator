@@ -63,6 +63,16 @@ public class ProvidedJavaSweepTest {
                 profile.screenHeight = Integer.parseInt(args.getString("javaHeight"));
             }
             profile.showKeyboard = false; profile.touchInput = true;
+            if (args.containsKey("javaTouchVisibility")) {
+                profile.touchVisibility = Integer.parseInt(args.getString("javaTouchVisibility"));
+                profile.touchLayout = 0;
+                profile.touchKeypadOverlay = false;
+                profile.graphicsMode = Integer.parseInt(args.getString("javaRenderer", "1"));
+                profile.orientation = 1;
+                profile.screenScaleType = 1;
+                profile.screenScaleRatio = 100;
+                profile.screenGravity = 2;
+            }
             if (sharedCheck) {
                 SharedProfiles.Catalog catalog = SharedProfiles.read(catalogFile.getParentFile());
                 ProfileModel base = new ProfileModel(); base.touchLayout = 1; base.touchVisibility = 1;

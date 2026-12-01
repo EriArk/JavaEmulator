@@ -16,6 +16,7 @@ import ru.playsoftware.j2meloader.R;
 /** Portable data only: never restore databases, DEX files, or filesystem permissions. */
 public final class LibraryArchive {
     public static final String MANIFEST = "abyssme-backup.json";
+    static final String LOADER_MANIFEST = "backup.json";
     private static final long MAX_BYTES = 2L * 1024 * 1024 * 1024;
     private static final int MAX_FILES = 50000;
     private final AtomicBoolean cancelled;
@@ -156,6 +157,7 @@ public final class LibraryArchive {
         Map<String, String> hashes = new HashMap<>();
         Set<String> names = new HashSet<>();
         try (ZipInputStream zip = new ZipInputStream(new BufferedInputStream(input))) {
+            boolean loader = false;
             ZipEntry entry;
             while ((entry = zip.getNextEntry()) != null) {
                 check();
@@ -164,7 +166,29 @@ public final class LibraryArchive {
                 if (parts.length > 26) throw LibraryTransferFailure.of(R.string.library_transfer_import_limit,"Backup folders are too deep");
                 for (String part : parts) safeName(part);
                 if (!names.add(path) || ++files > MAX_FILES) throw LibraryTransferFailure.of(R.string.library_transfer_source_invalid,"Duplicate or excessive backup entries");
-                if (!path.equals(MANIFEST) && !path.equals(ru.playsoftware.j2meloader.config.SharedProfiles.FILE) && !path.equals(ru.playsoftware.j2meloader.config.SharedProfiles.GRAPHICS_FILE) && !path.equals(ru.playsoftware.j2meloader.config.SharedProfiles.PHYSICAL_FILE) && !(parts.length >= 3 && Arrays.asList("converted", "data", "configs").contains(parts[0]))
+                if (files == 1 && path.equals(LOADER_MANIFEST)) {
+                    // The upstream 1.9.1 exporter writes its format marker before any library files.
+                    byte[] metadata = new byte[8193];
+                    int size = 0, n;
+                    while (size < metadata.length && (n = zip.read(metadata, size, metadata.length - size)) != -1) size += n;
+                    if (size == metadata.length) throw new IOException("J2ME Loader backup header is too large");
+                    JsonObject header = JsonParser.parseString(new String(metadata, 0, size, StandardCharsets.UTF_8)).getAsJsonObject();
+                    if (!"j2me-loader-backup".equals(header.get("format").getAsString()))
+                        throw new IOException("Unrecognized J2ME Loader backup");
+                    if (!"1".equals(header.get("version").getAsString()))
+                        throw LibraryTransferFailure.of(R.string.library_transfer_backup_version, "Unsupported J2ME Loader backup version");
+                    Files.write(new File(stage, LOADER_MANIFEST).toPath(), Arrays.copyOf(metadata, size));
+                    loader = true;
+                    continue;
+                }
+                if (loader && path.equals(MANIFEST)) throw new IOException("Conflicting backup formats");
+                if (loader && !loaderFile(parts, entry.isDirectory())) {
+                    byte[] buffer = new byte[65536];
+                    int n;
+                    while ((n = zip.read(buffer)) != -1) { check(); limit(n); }
+                    continue;
+                }
+                if (!loader && !path.equals(MANIFEST) && !path.equals(ru.playsoftware.j2meloader.config.SharedProfiles.FILE) && !path.equals(ru.playsoftware.j2meloader.config.SharedProfiles.GRAPHICS_FILE) && !path.equals(ru.playsoftware.j2meloader.config.SharedProfiles.PHYSICAL_FILE) && !(parts.length >= 3 && Arrays.asList("converted", "data", "configs").contains(parts[0]))
                         && !HandheldBackup.handheldPath(parts) && !(parts.length >= 2 && parts[0].equals("fs")))
                     throw LibraryTransferFailure.of(R.string.library_transfer_source_invalid,"Unexpected backup file: " + path);
                 if (entry.isDirectory()) {
@@ -182,8 +206,9 @@ public final class LibraryArchive {
                         digest.update(buffer, 0, n); out.write(buffer, 0, n);
                     }
                 }
-                if (!path.equals(MANIFEST)) hashes.put(path, hex(digest.digest()));
+                if (!loader && !path.equals(MANIFEST)) hashes.put(path, hex(digest.digest()));
             }
+            if (loader) { complete = true; return stage; }
             JsonObject manifest = readManifest(stage);
             JsonObject expected = manifest.getAsJsonObject("files");
             if (expected.size() != hashes.size()) throw LibraryTransferFailure.of(R.string.library_transfer_source_invalid,"Backup is incomplete");
@@ -196,6 +221,18 @@ public final class LibraryArchive {
             if (e instanceof CancellationException) throw e;
             throw LibraryTransferFailure.caused(R.string.library_transfer_source_invalid,"Invalid AbyssME backup", e);
         } finally { if (!complete) remove(stage); }
+    }
+
+    private static boolean loaderFile(String[] parts, boolean directory) {
+        if (directory || parts.length < 2) return false;
+        if (parts[0].equals("fs")) return true;
+        if (parts.length < 3) return false;
+        if (parts[0].equals("data")) return true;
+        if (parts.length != 3) return false;
+        if (parts[0].equals("configs"))
+            return parts[2].equals("config.json") || parts[2].equals("VirtualKeyboardLayout");
+        return parts[0].equals("converted") && !parts[1].equals(".tmp")
+                && (parts[2].equals("res.jar") || parts[2].equals("converted.dex.conf"));
     }
 
     static JsonObject readManifest(File stage) throws IOException {

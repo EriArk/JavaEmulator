@@ -20,6 +20,7 @@
     <string name="transfer_phone_missing">AbyssME Phone はインストールされていません</string>
     <string name="transfer_native_help">Symbian / N-Gage は携帯電話単位の別のバックアップを使用します。旧アプリで各携帯電話をエクスポートし、インストール済みのゲームとセーブデータを含めてここで復元してください。アプリ全体の設定は移行されません。</string>
     <string name="transfer_close_loader">インポート前に J2ME Loader を終了してください。元のファイルは変更しません。</string>
+    <string name="transfer_loader_zip">バックアップ ZIP（J2ME Loader 1.9.1）</string>
     <string name="transfer_whole_library">ライブラリ全体</string>
     <string name="transfer_single_game">単一のゲーム</string>
     <string name="transfer_shared_conflict">共有ファイルが競合する場合、この端末にあるファイルを保持します。</string>

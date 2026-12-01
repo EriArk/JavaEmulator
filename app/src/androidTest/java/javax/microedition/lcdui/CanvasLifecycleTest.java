@@ -22,6 +22,43 @@ import static org.junit.Assert.*;
 
 /** Guest display lifecycle with a host that deliberately never creates an Android Surface. */
 public class CanvasLifecycleTest {
+    @Test public void hiddenKeypadReleasesViewportAndHitTargets() throws Exception {
+        int oldW = Displayable.getVirtualWidth(), oldH = Displayable.getVirtualHeight();
+        Field dw = Canvas.class.getDeclaredField("displayWidth"), dh = Canvas.class.getDeclaredField("displayHeight");
+        Field bounds = Canvas.class.getDeclaredField("virtualScreen");
+        dw.setAccessible(true); dh.setAccessible(true); bounds.setAccessible(true);
+        Displayable.setVirtualSize(240, 320);
+        try {
+            Screen canvas = screen();
+            canvas.setFullScreenMode(true);
+            for (int layout : new int[]{0, 1, 2, 3}) {
+                ru.playsoftware.j2meloader.config.ProfileModel p = new ru.playsoftware.j2meloader.config.ProfileModel(host.getCacheDir());
+                p.touchLayout = layout;
+                p.vkType = 1; // Legacy phone layout.
+                javax.microedition.lcdui.keyboard.VirtualKeyboard vk = new javax.microedition.lcdui.keyboard.VirtualKeyboard(p);
+                ContextHolder.setVk(vk);
+                vk.setTarget(canvas);
+                for (int[] size : new int[][]{{480, 800}, {800, 480}}) {
+                    dw.setInt(canvas, size[0]); dh.setInt(canvas, size[1]);
+                    Canvas.setScale(2, 1, 100);
+                    vk.setControlsEnabled(true);
+                    canvas.updateSize();
+                    vk.setControlsEnabled(false);
+                    assertTrue(vk.getTouchDeck().getKeys().isEmpty());
+                    assertEquals(new android.graphics.RectF(0, 0, size[0], size[1]), vk.getGameArea(size[0], size[1]));
+                    android.graphics.RectF b = (android.graphics.RectF) bounds.get(canvas);
+                    assertEquals(size[0] / 2f, b.centerX(), .5f);
+                    assertEquals(size[1] / 2f, b.centerY(), .5f);
+                    assertEquals(Math.min(size[0] / 240f, size[1] / 320f), b.width() / 240f, .01f);
+                    assertEquals(240, canvas.getWidth()); assertEquals(320, canvas.getHeight());
+                    assertFalse(vk.pointerPressed(0, 5, size[1] - 1));
+                    vk.setControlsEnabled(true);
+                }
+                vk.setTarget(null);
+            }
+        } finally { Displayable.setVirtualSize(oldW, oldH); }
+    }
+
     @Test public void integerScalePreservesGuestSizeAndPixelBoundsAcrossRotations() throws Exception {
         int oldW=Displayable.getVirtualWidth(),oldH=Displayable.getVirtualHeight();
         Field dw=Canvas.class.getDeclaredField("displayWidth"),dh=Canvas.class.getDeclaredField("displayHeight");

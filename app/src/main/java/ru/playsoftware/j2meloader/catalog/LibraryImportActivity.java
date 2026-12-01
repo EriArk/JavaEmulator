@@ -191,6 +191,9 @@ public class LibraryImportActivity extends CompactSettingsActivity {
     private void showImportSources() {
         GameMenuDialog dialog = menu("J2ME Loader");
         dialog.message(getString(R.string.transfer_close_loader));
+        dialog.action(getString(R.string.transfer_loader_zip), android.R.drawable.ic_menu_revert, () -> {
+            dialog.dismiss(); launchPicker(restorePicker, new String[]{"application/zip", "application/octet-stream"});
+        });
         dialog.action(getString(R.string.transfer_whole_library), R.drawable.ic_setting_folder, () -> { dialog.dismiss(); launchPicker(picker, null); });
         dialog.action(getString(R.string.transfer_single_game), R.drawable.ic_list, () -> { dialog.dismiss(); selectSinglePart(0); });
     }
