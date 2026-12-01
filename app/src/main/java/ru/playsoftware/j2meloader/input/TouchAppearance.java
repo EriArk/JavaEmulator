@@ -48,6 +48,15 @@ public final class TouchAppearance {
         }
     }
 
+    static android.graphics.drawable.Drawable minimalToolbarFeedback(int foreground) {
+        android.graphics.drawable.StateListDrawable feedback = new android.graphics.drawable.StateListDrawable();
+        int tint = androidx.core.graphics.ColorUtils.setAlphaComponent(foreground, 48);
+        for (int state : new int[]{android.R.attr.state_pressed, android.R.attr.state_focused})
+            feedback.addState(new int[]{state}, new android.graphics.drawable.ColorDrawable(tint));
+        feedback.addState(new int[0], new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        return feedback;
+    }
+
     public static int opacity(Context context, int value) {
         return context != null && "contrast".equals(ru.playsoftware.j2meloader.ui.AppPalette.selected(context))
                 ? 100 : Math.max(20, Math.min(100, value));

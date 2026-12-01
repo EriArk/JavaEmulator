@@ -597,6 +597,11 @@ public final class TouchDeck {
         // Composite the complete keys once, including action faces, borders and labels.
         int alpha = opacity() * 255 / 100;
         int layer = alpha == 255 ? canvas.save() : canvas.saveLayerAlpha(0, 0, width, height, alpha);
+        if (settings.minimalTouchStyle) {
+            drawMinimal(canvas);
+            canvas.restoreToCount(layer);
+            return;
+        }
         if (style() == SPLIT) {
             drawSplitGrid(canvas);
             canvas.restoreToCount(layer);
@@ -661,6 +666,56 @@ public final class TouchDeck {
             if (extraLayer >= 0) canvas.restoreToCount(extraLayer);
         }
         canvas.restoreToCount(layer);
+    }
+
+    private void drawMinimal(Canvas canvas) {
+        paint.setTypeface(KEY_FONT);
+        paint.setTextAlign(Paint.Align.CENTER);
+        boolean overGame = overlay();
+        for (Key key : keys) {
+            RectF rect = key.bounds;
+            float x = rect.centerX(), y = rect.centerY();
+            int alpha = key.isExtra() ? key.alpha * 255 / 100 : 255;
+            boolean pressed = pointers.containsValue(key) || key.codes.length == 1 && held.get(key.codes[0]) > 0;
+            if (pressed) {
+                paint.setColor(text);
+                paint.setAlpha(alpha / 5);
+                canvas.drawRoundRect(rect.left + dp(1), rect.top + dp(1), rect.right - dp(1), rect.bottom - dp(1),
+                        dp(4), dp(4), paint);
+            }
+            paint.setColor(text);
+            paint.setAlpha(alpha);
+            if (key == dialKey) {
+                float arm = Math.min(rect.width(), rect.height()) * .32f;
+                canvas.save();
+                canvas.rotate(dial == null ? 0 : dial.angle(), x, y);
+                paint.setStrokeWidth(Math.max(dp(2), arm * .12f));
+                canvas.drawLine(x, y, x, y - arm, paint);
+                canvas.drawCircle(x, y, arm * .12f, paint);
+                canvas.drawCircle(x, y - arm, arm * .25f, paint);
+                canvas.restore();
+                continue;
+            }
+            String label = key.displayLabel();
+            paint.setTextSize(Math.min(dp(23), rect.height() * .48f));
+            float maxWidth = Math.max(1, rect.width() - dp(4));
+            float measured = paint.measureText(label);
+            if (measured > maxWidth) paint.setTextSize(paint.getTextSize() * maxWidth / measured);
+            float baseline = y - (paint.ascent() + paint.descent()) / 2;
+            if (overGame) {
+                // A contrasting edge follows only the lettering over a changing game image.
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(dp(2));
+                paint.setColor(surface);
+                paint.setAlpha(alpha);
+                canvas.drawText(label, x, baseline, paint);
+                paint.setStyle(Paint.Style.FILL);
+                paint.setColor(text);
+                paint.setAlpha(alpha);
+            }
+            canvas.drawText(label, x, baseline, paint);
+        }
+        paint.setAlpha(255);
     }
 
     private void drawSplitGrid(Canvas canvas) {

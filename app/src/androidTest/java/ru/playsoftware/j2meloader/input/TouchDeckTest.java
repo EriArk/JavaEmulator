@@ -306,6 +306,75 @@ public class TouchDeckTest {
         });
     }
 
+    @Test public void minimalOnlyPaintsLegendsAndKeepsHitTargetsAndSimultaneousActions() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            for (int style : new int[]{TouchDeck.PHONE, TouchDeck.SPLIT, TouchDeck.GAMEPAD}) {
+                for (int theme : new int[]{TouchDeck.THEME_LIGHT, TouchDeck.THEME_DARK}) {
+                    ProfileModel p = new ProfileModel(); p.touchLayout = style; p.touchTheme = theme;
+                    ArrayList<String> events = new ArrayList<>();
+                    TouchDeck deck = create(p, events);
+                    Context context = themed(Configuration.UI_MODE_NIGHT_NO);
+                    deck.setTheme(context); deck.layout(360, 640);
+                    TouchDeck.Key five = key(deck, "5");
+                    RectF bounds = new RectF(five.bounds), stage = deck.gameArea(360, 640);
+                    Bitmap frame = Bitmap.createBitmap(360, 640, Bitmap.Config.ARGB_8888);
+                    Canvas canvas = new Canvas(frame);
+                    try {
+                        p.minimalTouchStyle = true;
+                        deck.draw(canvas);
+                        assertEquals(bounds, key(deck, "5").bounds);
+                        assertEquals(stage, deck.gameArea(360, 640));
+                        int surface = AppPalette.color(TouchAppearance.palette(context, p), R.color.touch_surface);
+                        int ink = AppPalette.color(TouchAppearance.palette(context, p), R.color.text_primary);
+                        int letters = 0;
+                        for (int x = (int)Math.ceil(bounds.left); x < (int)bounds.right; x++) {
+                            for (int y = (int)Math.ceil(bounds.top); y < (int)bounds.bottom; y++) {
+                                int pixel = frame.getPixel(x, y);
+                                // Idle corners and edges must be the common surface, including on Gamepad.
+                                if (Math.abs(x - bounds.centerX()) > bounds.width() * .36f
+                                        || Math.abs(y - bounds.centerY()) > bounds.height() * .4f)
+                                    assertEquals(surface, pixel);
+                                if (pixel == ink) letters++;
+                            }
+                        }
+                        assertTrue("Visible key legend", letters > 3);
+                        assertTrue(deck.down(0, bounds.left + 4, bounds.top + 4));
+                        deck.draw(canvas);
+                        assertNotEquals(surface, frame.getPixel((int)bounds.centerX(), (int)bounds.top + 5));
+                        TouchDeck.Key other = key(deck, "L");
+                        assertTrue(deck.down(1, other.bounds.centerX(), other.bounds.centerY()));
+                        deck.up(0); deck.up(1);
+                        assertEquals(Arrays.asList("+53", "+-6", "-53", "--6"), events);
+                    } finally { deck.cancel(); frame.recycle(); }
+                }
+            }
+        });
+    }
+
+    @Test public void minimalPreservesNativeCrankAndAdditionalButtonInLandscape() throws Exception {
+        ProfileModel p = new ProfileModel();
+        p.platformControls = PlatformControls.forEngine("playdate");
+        p.minimalTouchStyle = true;
+        ExtraTouchButton extra = new ExtraTouchButton();
+        extra.label = "Jump"; extra.code = -5;
+        p.extraTouchButtons = new ArrayList<>(); p.extraTouchButtons.add(extra);
+        TouchDeck deck = create(p, new ArrayList<>());
+        deck.setTheme(themed(Configuration.UI_MODE_NIGHT_YES)); deck.layout(640, 360);
+        Bitmap frame = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        try {
+            TouchDeck.Key crank = key(deck, "Crank"), jump = key(deck, "Jump");
+            deck.draw(new Canvas(frame));
+            assertTrue(deck.down(0, crank.bounds.centerX(), crank.bounds.centerY()));
+            assertTrue(deck.isDialPointer(0));
+            assertTrue(deck.down(1, jump.bounds.centerX(), jump.bounds.centerY()));
+            java.io.File image = new java.io.File(InstrumentationRegistry.getInstrumentation().getTargetContext().getCacheDir(),
+                    "minimal-playdate.png");
+            try (java.io.OutputStream out = new java.io.FileOutputStream(image)) {
+                assertTrue(frame.compress(Bitmap.CompressFormat.PNG, 100, out));
+            }
+        } finally { deck.cancel(); frame.recycle(); }
+    }
+
     private Context themed(int night) {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Configuration config = new Configuration(context.getResources().getConfiguration());

@@ -175,6 +175,8 @@ public final class SharedProfileDialog {
             }
             if (selected != shared || draft.platformControls != null && !draft.platformControls.phoneKeypad())
                 action("Edit touch layout / extra buttons",()->menu.editTouchLayout(draft,()->edit(e,draft)));
+            menu.choice(menu.text(R.string.game_button_style), menu.labels(R.array.game_button_styles),
+                    draft.minimalTouchStyle ? 1 : 0, i -> draft.minimalTouchStyle = i == 1);
             menu.choice("On-screen buttons",menu.labels(R.array.game_touch_visibility_modes),draft.getTouchVisibility(),i->draft.touchVisibility=i);
             if (!ru.playsoftware.j2meloader.BuildConfig.HANDHELD_MODE)
                 menu.toggle(menu.text(R.string.compact_game_bar), draft.compactGameBar, enabled -> draft.compactGameBar = enabled);

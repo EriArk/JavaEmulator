@@ -44,6 +44,8 @@
     <string name="game_keypad_placement">Keypad placement</string>
     <string name="game_legacy_editor">Legacy layout editor</string>
     <string name="game_touch_editor">Edit touch layout</string>
+    <string name="game_button_style">Button style</string>
+    <string-array name="game_button_styles"><item>Default</item><item>Minimal</item></string-array>
     <string name="game_button_theme">Button theme</string>
     <string name="game_button_size">Button size</string>
     <string name="game_portrait_position">Portrait position</string>

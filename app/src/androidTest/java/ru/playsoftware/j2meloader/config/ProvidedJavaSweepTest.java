@@ -88,6 +88,13 @@ public class ProvidedJavaSweepTest {
                     ru.playsoftware.j2meloader.input.LegacyKeypadEditor.select(base);
                     base.legacyKeypad.alpha = 200;
                 }
+                if (args.containsKey("javaButtonStyle")) {
+                    base.minimalTouchStyle = "minimal".equals(args.getString("javaButtonStyle"));
+                    base.touchTheme = Integer.parseInt(args.getString("javaTouchPalette", "1"));
+                    base.touchLayout = Integer.parseInt(args.getString("javaTouchLayout", "3"));
+                    base.compactGameBar = base.touchLayout == ru.playsoftware.j2meloader.input.TouchDeck.SPLIT;
+                    profile.orientation = Integer.parseInt(args.getString("javaOrientation", "2"));
+                }
                 SharedProfiles.Entry entry = SharedProfiles.create(catalog, id, SharedProfiles.values(base));
                 SharedProfiles.write(catalogFile.getParentFile(), catalog);
                 SharedProfiles.assign(profile, entry.id, catalog); SharedProfiles.clear(profile, null, catalog);
@@ -107,7 +114,8 @@ public class ProvidedJavaSweepTest {
                     + " profile=" + profile.compatibilityProfile + " reasons=" + profile.compatibilityReasons + "\n"); i.sendStatus(0, status);
             context.startActivity(new Intent(context, MicroActivity.class).setData(Uri.parse(game.getPath()))
                     .putExtra(Constants.KEY_MIDLET_NAME, name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            SystemClock.sleep(10000); capture(i, output, "startup");
+            SystemClock.sleep(10000);
+            capture(i, output, "startup");
             actions(i, output, args.getString("javaActions", ""), "step-");
             SystemClock.sleep(2000); capture(i, output, "final");
             if ("true".equals(args.getString("javaBackupRoundTrip"))) {
@@ -135,10 +143,17 @@ public class ProvidedJavaSweepTest {
                 ru.playsoftware.j2meloader.catalog.ProvidedBackupRoundTrip.Restored restored =
                         ru.playsoftware.j2meloader.catalog.ProvidedBackupRoundTrip.restore(context,
                                 new File(Config.getEmulatorDir()), item, backupWork,
-                                new File(output, "backup.json"), !"true".equals(args.getString("javaLegacyKeypad")));
+                                new File(output, "backup.json"), !"true".equals(args.getString("javaLegacyKeypad"))
+                                        && !args.containsKey("javaButtonStyle"));
                 if ("true".equals(args.getString("javaLegacyKeypad"))) {
                     ProfileModel recovered = ProfilesManager.loadConfig(new File(restored.root, "configs/" + restored.id));
                     assertTrue(recovered.usesSharedKeypad()); assertEquals(200, recovered.legacyKeypad.alpha);
+                }
+                if (args.containsKey("javaButtonStyle")) {
+                    ProfileModel recovered = ProfilesManager.loadConfig(new File(restored.root, "configs/" + restored.id));
+                    assertEquals(profile.minimalTouchStyle, recovered.minimalTouchStyle);
+                    assertEquals(profile.touchTheme, recovered.touchTheme);
+                    assertEquals(profile.touchLayout, recovered.touchLayout);
                 }
                 // The game process resolves saves from Config's normal root. Replace only this
                 // invocation's UUID fixture with the restored payload, never another library row.

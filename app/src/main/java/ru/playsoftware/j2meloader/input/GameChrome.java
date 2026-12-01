@@ -40,6 +40,7 @@ public final class GameChrome {
         cameraButton = addButton(R.drawable.ic_action_screenshot, R.string.capture_screenshot, screenshot::performClick);
         optionsButton = addButton(R.drawable.ic_baseline_tune_24, R.string.game_menu_title, menu::performClick);
         root.addView(bar, new FrameLayout.LayoutParams(-2, dp(48), Gravity.TOP | Gravity.RIGHT));
+        styleBar();
         render();
     }
 
@@ -57,8 +58,13 @@ public final class GameChrome {
         if (bar == null) return;
         android.content.Context palette = TouchAppearance.palette(root.getContext(), profile);
         int color = ru.playsoftware.j2meloader.ui.AppPalette.color(palette, R.color.text_primary);
+        bar.setBackgroundColor(profile.minimalTouchStyle
+                ? ru.playsoftware.j2meloader.ui.AppPalette.color(palette, R.color.touch_surface)
+                : android.graphics.Color.TRANSPARENT);
         for (ImageButton button : new ImageButton[]{keypadButton, cameraButton, optionsButton}) {
-            button.setBackground(palette.getDrawable(R.drawable.bg_touch_shortcut));
+            button.setBackground(profile.minimalTouchStyle
+                    ? TouchAppearance.minimalToolbarFeedback(color)
+                    : palette.getDrawable(R.drawable.bg_touch_shortcut));
             button.setImageTintList(android.content.res.ColorStateList.valueOf(color));
         }
         bar.setAlpha(TouchAppearance.opacity(root.getContext(), profile.gameShortcutOpacity) / 100f);

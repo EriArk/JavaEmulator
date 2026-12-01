@@ -57,6 +57,29 @@ public class SharedProfilesTest {
         assertArrayEquals(original, Files.readAllBytes(layout.toPath()));
     }
 
+    @Test public void minimalStyleInheritsAndSupportsPreviewKeepAndUndo() throws Exception {
+        SharedProfiles.Catalog catalog = catalog(1);
+        ProfileModel game = game("style");
+        assertFalse(game.minimalTouchStyle);
+        SharedProfiles.Entry entry = SharedProfiles.create(catalog, "Minimal controls", new JsonObject());
+        entry.values.addProperty("minimalTouchStyle", true);
+        SharedProfiles.write(root, catalog);
+        SharedProfiles.assign(game, entry.id, catalog);
+        assertTrue(game.minimalTouchStyle);
+        ProfilesManager.beginPreview(game);
+        game.minimalTouchStyle = false;
+        ProfilesManager.undoPreview(game);
+        assertTrue(game.minimalTouchStyle);
+        ProfilesManager.beginPreview(game);
+        game.minimalTouchStyle = false;
+        assertTrue(ProfilesManager.keepPreview(game));
+        game = ProfilesManager.loadConfig(game.dir);
+        assertFalse(game.minimalTouchStyle);
+        assertEquals(1, game.touchTheme);
+        SharedProfiles.clear(game, "minimalTouchStyle", catalog);
+        assertTrue(game.minimalTouchStyle);
+    }
+
     @Test public void splitKeypadHandednessSurvivesLinkedProfileReload() throws Exception {
         SharedProfiles.Catalog catalog = new SharedProfiles.Catalog();
         ProfileModel layout = new ProfileModel();

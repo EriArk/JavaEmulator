@@ -245,6 +245,9 @@ public class ProfileModel {
     public boolean splitDpadLeft;
 	@SerializedName("touchSize")
 	public int touchSize;
+    @SerializedName("minimalTouchStyle")
+    public boolean minimalTouchStyle;
+
 	@SerializedName("touchTheme")
 	public int touchTheme;
 	@SerializedName("touchOpacity")

@@ -117,6 +117,7 @@ public final class TouchLayoutEditor extends Dialog {
         to.touchLayout = copy.touchLayout; to.touchSize = copy.touchSize;
         to.splitDpadLeft = copy.splitDpadLeft;
         to.touchKeypadOverlay = copy.touchKeypadOverlay; to.forcePhoneKeypad = copy.forcePhoneKeypad;
+        to.minimalTouchStyle = copy.minimalTouchStyle;
         to.touchTheme = copy.touchTheme; to.touchOpacity = copy.touchOpacity;
         to.touchPortraitReach = copy.touchPortraitReach; to.touchLandscapeReach = copy.touchLandscapeReach;
         to.touchPlacements = copy.touchPlacements; to.buttonGeometry = copy.buttonGeometry;
@@ -240,6 +241,8 @@ public final class TouchLayoutEditor extends Dialog {
         } else if (tab == 3) {
             buildMapping();
         } else {
+        choice(getContext().getString(R.string.game_button_style), getContext().getResources().getStringArray(R.array.game_button_styles),
+                draft.minimalTouchStyle ? 1 : 0, i -> { draft.minimalTouchStyle = i == 1; preview.invalidate(); });
         choice(getContext().getString(R.string.game_button_theme),getContext().getResources().getStringArray(R.array.game_button_themes),Math.max(0,Math.min(2,draft.touchTheme)), i->{draft.touchTheme=i; preview.rebuild();});
         TextView opacity=label(getContext().getString(R.string.touch_button_opacity_value, draft.touchOpacity),14); controls.addView(opacity);
         int minimum = 20;
