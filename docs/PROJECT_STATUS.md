@@ -20,7 +20,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 The [published ARM64 release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.2) includes 50 of the 75 tester platforms, an increase of 23 over Beta 1. Build 329 added Mythroad and Apple Newton. Build 330 adds GVM / GNEX with user-installed Kingston firmware. ARMv7 includes Java ME and Mophun. The [audit](checks/2026-12-01-public-platform-audit.md) identifies the component and remaining work for each of the other 25 platforms. See the [release notes](releases/v0.9.0-beta.2.md) and [verification record](releases/v0.9.0-beta.2-checks.md).
 
-The private ARM64 tester also uses build 330. All 75 shelves are enabled. The Retroid received an in-place update and the existing read-only Nextcloud share serves the verified APK. [Tester checks](releases/v0.9.0-beta.2-checks.md#private-arm64-tester-android-build-330)
+The private ARM64 tester also uses build 330. All 75 shelves are enabled. The Retroid received an in-place update and the existing read-only Nextcloud share serves the verified APK. [Tester checks](releases/v0.9.0-beta.2-checks.md#private-arm64-tester-android-build-330) · [Watch the 66-second tour recorded on Retroid Pocket Classic](../screenshots/releases/v0.9.0-beta.2/retroid-pocket-classic-tour.mp4)
 
 ## 0.9.0 Beta 1 (2026-12-01)
 

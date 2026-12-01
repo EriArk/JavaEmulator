@@ -16,6 +16,8 @@ combined builds; released experimental features are explicitly identified.
 
 **Private tester.** Updated the 75-platform ARM64 tester to build 330 on Retroid and on the existing Nextcloud share. [Installation and download checks](docs/releases/v0.9.0-beta.2-checks.md#private-arm64-tester-android-build-330)
 
+**Video.** The Retroid Pocket Classic tour scrolls through the 75-platform tester library, shows the Letcool history card and game controls, and ends with a pour in Root Bear using the Playdate touch crank. [Watch the video](screenshots/releases/v0.9.0-beta.2/retroid-pocket-classic-tour.mp4)
+
 ## 2026-12-01 - 0.9.0 Beta 1
 
 **Released.** Renumbered the platform release to 0.9.0 Beta 1 (Android code 327) and withdrew the brief 0.8.0 Beta 2 listing. The public ARM64 library contains 27 platforms, and the ARMv7 build supports Java ME and Mophun. The separate ARM64 tester was delivered through Nextcloud. [Downloads](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.1) · [Verification](docs/releases/v0.9.0-beta.1-checks.md)
