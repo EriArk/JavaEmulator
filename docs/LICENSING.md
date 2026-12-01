@@ -232,7 +232,7 @@ The optional private module uses the BSD-3-Clause SnowFishEmu core with an Abyss
 
 ## Mythroad / Sky-Mobi MRP
 
-The private ARM64 module uses the standalone MIT-licensed [SkyEngine core](https://github.com/open-skyengine/skyengine-v2/tree/d91245b4c2743dbe539908d4912067f64377b62f). Its notice accompanies the adapter. The binary dependency inventory and separate rights to the upstream UC2 fonts require review before public distribution. Original games and optional plug-ins are supplied at import. [Private build inputs](../engines/mythroad/README.md)
+The private build uses the standalone MIT-licensed [SkyEngine core](https://github.com/open-skyengine/skyengine-v2/tree/d91245b4c2743dbe539908d4912067f64377b62f). Its notice accompanies the adapter. The binary dependency inventory and separate rights to the upstream UC2 fonts require review before public distribution. Original games and optional plug-ins are supplied at import. [Private build inputs](../engines/mythroad/README.md)
 
 ## Coolbar / CBE
 
@@ -251,3 +251,12 @@ The optional private ARM64 module builds [LavaXEmu](https://github.com/AloysHF/L
 ## Letcool N350JP / SPMP8000
 
 The private ARM64 adapter builds the pinned BSD-3-Clause SPMP8000Emu source with local patches. Its notice is packaged in the optional module. The original game and optional firmware instrument bank are user inputs. The shelf illustration was generated using the handheld as a reference. See the [source and build recipe](../engines/spmp8000/README.md).
+
+### Revised public Beta 2 (build 329)
+
+Mythroad uses a source build of the pinned SkyEngine FFI, the locked dependency
+sources and two generated GNU Unifont tables. Newton uses source-built Einstein
+and SDL, an original Android support layer, and a reduced ROM extension. The
+APK carries the component notices and photo attribution. The two build recipes
+and the release source supplement identify the exact sources and modifications.
+[Mythroad](../engines/mythroad/README.md) · [Newton](../engines/newton/README.md)

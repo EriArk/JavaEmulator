@@ -14,3 +14,18 @@ engines/mythroad/build-native.sh /path/to/skyengine-v1.2.2-arm64-v8a.apk /path/t
 ```
 
 The script verifies the upstream APK hash and extracts its standalone engine and two guest fonts. The original Flutter application is not installed. The SkyEngine source is MIT licensed. The upstream binary dependencies and bitmap font rights still need a public distribution review. This build path serves the private combined installation. [Retroid verification](../../docs/checks/2026-11-30-mythroad.md)
+
+## Public ARM64 build
+
+Build 329 uses the pinned SkyEngine sources and locked Rust crates. Set
+`ANDROID_NDK_HOME` to NDK r28c and install the Rust `aarch64-linux-android`
+target. From the repository root run:
+
+```sh
+bash engines/mythroad/build-public-core.sh /path/to/skyengine build/mythroad-public
+python3 engines/mythroad/build-fonts.py /path/to/unifont-15.1.05.tar.gz build/mythroad-public/assets/mythroad
+```
+
+The two Unicode tables use GNU Unifont glyphs. Compile-time registry sources and
+their notices accompany the release. The ready-to-use build inputs include the
+native libraries, converted fonts and Cargo dependency notices.

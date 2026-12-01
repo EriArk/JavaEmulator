@@ -4,3 +4,14 @@ android {
     compileSdk 34
     defaultConfig { minSdk 29 }
 }
+
+if (gradle.ext.has('releaseHandhelds')) {
+    android.sourceSets.main.jniLibs.srcDir rootProject.file('build/newton-public/jni')
+    def stickers = tasks.register('preparePublicNewtonSticker', Sync) {
+        from(rootProject.file('design-concepts/platform-stickers/newton.webp'))
+        rename { 'sticker_newton.webp' }
+        into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+    }
+    android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+    tasks.named('preBuild').configure { dependsOn stickers }
+}

@@ -58,7 +58,7 @@ android {
         if (armv7) ndk { abiFilters 'armeabi-v7a' }
         minSdk MIN_SDK
         targetSdk TARGET_SDK
-        versionCode 328
+        versionCode 329
         versionName "0.9.0-beta.2"
         resValue 'string', 'app_name', rootProject.name
         // Legacy build flag retained for old test/source consumers. All builds are adaptive.
@@ -426,7 +426,7 @@ if (providers.gradleProperty('platformRelease').orNull == 'true') {
     ['PLAYDATE_PROBE', 'TIZEN_PROBE', 'LAVAX_PROBE', 'JSKY_PROBE', 'MAKECODE_PROBE',
      'DOJA_PROBE', 'EZPLUS_PROBE', 'HIPTOP_PROBE', 'EXEN_PROBE', 'SPMP8000_PROBE',
      'THUMBY_COLOR_PROBE', 'PEWPEW_PROBE', 'PICOPAD_PROBE', 'BREW_PROBE',
-     'SNOWFISH_PROBE', 'COOLBAR_PROBE', 'BLACKBERRY_PROBE', 'PSION_PROBE', 'SAILFISH_PROBE'].each { field ->
+     'SNOWFISH_PROBE', 'COOLBAR_PROBE', 'BLACKBERRY_PROBE', 'PSION_PROBE', 'SAILFISH_PROBE', 'NEWTON_PROBE', 'MYTHROAD_PROBE'].each { field ->
         android.defaultConfig.buildConfigField 'boolean', field, 'true'
     }
     android.defaultConfig.manifestPlaceholders.enableDojaDescriptor = 'true'
@@ -683,7 +683,7 @@ if (findProject(':zodiac-probe') != null) {
     android.sourceSets.debug.jniLibs.srcDir rootProject.file('build/zodiac/jni')
     android.sourceSets.debug.res.srcDir rootProject.file('build/zodiac/res')
 }
-if (findProject(':newton-probe') != null) {
+if (findProject(':newton-probe') != null && !gradle.ext.has('releaseHandhelds')) {
     dependencies.add('debugImplementation', project(':newton-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'NEWTON_PROBE', 'true'
     android.sourceSets.debug.java.srcDir rootProject.file('engines/newton/host')
@@ -764,7 +764,7 @@ if (findProject(':snowfish-probe') != null) {
     android.sourceSets.debug.java.srcDir rootProject.file('engines/snowfish/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'SNOWFISH_PROBE', 'true'
 }
-if (findProject(':mythroad-probe') != null) {
+if (findProject(':mythroad-probe') != null && !gradle.ext.has('releaseHandhelds')) {
     dependencies.add('debugImplementation', project(':mythroad-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/mythroad/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'MYTHROAD_PROBE', 'true'

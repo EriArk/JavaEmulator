@@ -1,6 +1,6 @@
 # Public ARM64 platform audit, December 1, 2026
 
-Beta 1 exposed 27 of the 75 shelves. This review follows the inputs to the Android build, including the libraries loaded at runtime, artwork, fonts and guest images. The Beta 2 selection adds 20 shelves. The two ARMv7 shelves are Java ME and Mophun. Shelf numbers below are the stable IDs used by the library.
+Beta 1 exposed 27 of the 75 shelves. This review follows the inputs to the Android build, including the libraries loaded at runtime, artwork, fonts and guest images. Beta 2 build 328 added 20 shelves. Build 329 adds Apple Newton and Mythroad, for 49 of 75. The two ARMv7 shelves are Java ME and Mophun. Shelf numbers below are the stable IDs used by the library.
 
 ## Added to public ARM64
 
@@ -18,8 +18,10 @@ Beta 1 exposed 27 of the 75 shelves. This review follows the inputs to the Andro
 | 68 Danger Hiptop / Sidekick | AbyssME package importer, WebView player, keyboard, controls and art. The separate provisioned SDK/runtime pack is absent from the APK. | System pack and compatible game. [Preparation](../../engines/hiptop/README.md) |
 | 70 SnowFish, 72 Coolbar, 74 Letcool / SPMP8000 | BSD cores and their Android adapters. The release includes the locked Android dependency sources and notices. SnowFish and Coolbar carry the GNU Unifont 15.1.05 terms. Coolbar was built from source to identify its exact libraries, including MPL-licensed Symphonia. Letcool uses the software synthesizer without the firmware tone bank. | Games and any companion data. The Letcool tone bank is optional. |
 | 73 In-Fusio ExEn | Handyplay's AGPLv3 ExEn VM, GPLv3 host, corresponding Zig sources and Android modifications. No MRE or Unicorn library is linked by this build. | Original simulator executable for its framework/font and an EXN game. |
+| 48 Apple Newton | Source-built Einstein and SDL, an AbyssME Android support library and rebuilt REx without NewtTest or NTHelp. | Newton OS ROM and PKG application. |
+| 71 Mythroad | Source-built SkyEngine with locked crates and GNU Unifont bitmap tables. | MRP game and any plug-ins. |
 
-## Remaining 28 shelves
+## Remaining 26 shelves
 
 These are the obstacles in the **current Android packages**. A missing corresponding-source bundle is a release engineering task. It does not by itself imply that the upstream project requires individual permission.
 
@@ -28,7 +30,6 @@ These are the obstacles in the **current Android packages**. A missing correspon
 | 9 GamePark GP32 | The core metadata names BSD/MIT but does not identify the grant for the original GP32/ARM implementation. The linked source scope is the question in [GP32emu #5](https://github.com/gameblabla/gp32emu/issues/5). |
 | 15 GameKing, 28 Hartung Game Master, 29 Epoch Game Pocket Computer, 37 Microvision, 38 Brick Game, 41 Tiger LCD, 42 Tiger R-Zone, 43 Tiger Game.com, 52 V.Smile Pocket, 53 Leapster | All ten link the same libretro/MAME binary to the GPLv3 JNI frontend. MAMEdev states GPLv2-or-later for its project. The pinned fork's COPYING specifies version 2 and the libretro-specific frontend has no separate later-version notice. Resolve that frontend's grant or separate the emulator process and its license-compatible frontend. Tiger LCD also needs a replacement for the unlicensed cabinet photograph. [Pinned COPYING](https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/COPYING) · [MAMEdev](https://www.mamedev.org/legal.html) · [libretro/MAME #585](https://github.com/libretro/mame/issues/585) |
 | 17 MediaTek MRE, 22 Pocket PC, 23 Gizmondo | The MRE VM, Pocket PC native runtime and Gizmondo ARM CPU fork each link Unicorn/QEMU. The pre-2012 physical-memory implementation lacks the later-version grant needed for these combinations. [Source-level review and upstream question](2026-11-22-license-remediation.md) |
-| 48 Apple Newton | The SDL Einstein library embeds an REx with prebuilt NewtTest11i.pkg and NTHelp10.PKG. Obtain their terms or rebuild the REx without them. The user-supplied Newton OS ROM is already external. [REx package list](https://github.com/pguyot/Einstein/blob/ad5f2ff40b6ce4e3a7d631789a61bae3c8016d18/Drivers/Einstein.rex.src) |
 | 49 Tapwave Zodiac | The child executable itself statically links the GPLv3-only Android glue and the Unicorn ARM/M68K build. The existing process boundary separates the app from this executable but leaves those two parts linked. [Build and exact pins](../../engines/zodiac/native/build.sh) |
 | 56 GP2X | Its APK ships Alpine's QEMU and its shared-library closure, a modified Linux kernel and an armel Debian BusyBox. The matched package sources, distro patches and notices must accompany this assembled binary set. [Build inputs](../../engines/gp2x/README.md) |
 | 57 GP2X Wiz, 58 Caanoo | In addition to the GP2X host, Wiz packages an SDK/firmware overlay with an ARM loader, SDL and codecs. Caanoo stages shared libraries from GPH firmware 1.6.1. Map each overlay library to redistributable sources or move these overlays to the system-file importer. [Overlay staging](../../engines/gp2x/wiz-libs.py) |
@@ -39,6 +40,5 @@ These are the obstacles in the **current Android packages**. A missing correspon
 | 66 Windows Phone 7 | WPR includes prebuilt Android SDL/FFmpeg and other native libraries used by the .NET/FNA runner. Match those binaries to source and codec build configurations before publishing. [Runner and pins](../../engines/winphone/README.md) |
 | 67 Samsung bada | The VectorVita host is MIT. The assembled Termux Python, Unicorn, Capstone and native dependencies in runtime.zip need the matched sources and notices for that exact distribution. The separately evaluated Badanaut permission is unrelated to this build. [Staging inventory](../../engines/bada/stage-runtime.py) |
 | 69 Pimoroni PicoSystem | The DERP core revision lacks an identified project-wide redistribution grant. Its Pico SDK headers have their own notice. [Source assessment](2026-11-30-picosystem.md) |
-| 71 Mythroad | The build copies gb12.uc2 and gb16.uc2 from SkyEngine's system archive. The core's MIT license does not establish the font grants. Replace the fonts or import them from the user, and account for the native dependencies of libskyengine.so. [Actual extraction](../../engines/mythroad/build-native.sh) |
 
 The 75-shelf tester, including its private runtime inputs, remains a separate build. Public release checks exercise the packaged selection; the individual games and physical-control evidence remain dated in the platform reports.

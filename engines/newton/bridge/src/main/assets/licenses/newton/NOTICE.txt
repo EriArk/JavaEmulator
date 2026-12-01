@@ -1,0 +1,10 @@
+Einstein by Paul Guyot and contributors, revision ad5f2ff40b6ce4e3a7d631789a61bae3c8016d18.
+The selected emulator and driver sources retain their original notices.
+The Android port replaces the desktop K support library, builds a reduced
+Einstein REx, and omits the optional NE2000 installer. See the accompanying
+source release for the Android support code, modifications and build instructions.
+SDL 3.2.16 by Sam Lantinga and contributors is distributed under the zlib license.
+The MessagePad illustration adapts a photograph by Rama & Musée Bolo,
+licensed under CC BY-SA 2.0 France. The cropped illustration has the same license.
+https://commons.wikimedia.org/wiki/File:Apple_Newton-IMG_0454-cropped.jpg
+https://creativecommons.org/licenses/by-sa/2.0/fr/

@@ -1,0 +1,5 @@
+SkyEngine d91245b4 by msojocs is provided under the MIT License.
+The UC2 bitmaps are AbyssME conversions of GNU Unifont 15.1.05 glyphs,
+including WenQuanYi CJK glyphs and Hangul syllables. See Unifont.txt and
+Unifont-OFL.txt for the authors' terms. The conversion script and font
+sources are in the release materials. The device illustration depicts the K-Touch E329.

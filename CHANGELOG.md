@@ -12,7 +12,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-01 - 0.9.0 Beta 2
 
-**Released.** Expanded public ARM64 support from 27 to 47 platforms. Psion includes the EPOC32 player, Sailfish OS runs local web RPMs, and Tamagotchi uses a separate bridge. ARMv7 retains Java ME and Mophun. Both APKs use version code 328. [Edition contents](docs/releases/v0.9.0-beta.2.md) · [Upgrade and package checks](docs/releases/v0.9.0-beta.2-checks.md)
+**Released.** Expanded public ARM64 support from 27 to 47 platforms in build 328. Build 329 adds Mythroad and Apple Newton, bringing the public ARM64 total to 49. Psion includes the EPOC32 player, Sailfish OS runs local web RPMs, and Tamagotchi uses a separate bridge. ARMv7 retains Java ME and Mophun. The revised APKs use version code 329. [Edition contents](docs/releases/v0.9.0-beta.2.md) · [Upgrade and package checks](docs/releases/v0.9.0-beta.2-checks.md)
 
 ## 2026-12-01 - 0.9.0 Beta 1
 

@@ -1,12 +1,13 @@
 plugins { id 'com.android.library' }
+def runtime = rootProject.file(gradle.ext.has('releaseHandhelds') ? 'build/mythroad-public' : 'build/mythroad')
 android {
     namespace 'io.github.eriark.abyssme.mythroad.bridge'
     compileSdk 34
     defaultConfig { minSdk 29 }
-    sourceSets.main.assets.srcDir rootProject.file('build/mythroad/assets')
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/mythroad/jniLibs')
+    sourceSets.main.assets.srcDir new File(runtime, 'assets')
+    sourceSets.main.jniLibs.srcDir new File(runtime, 'jniLibs')
 }
-if (!rootProject.file('build/mythroad/jniLibs/arm64-v8a/libabyssmythroad.so').isFile())
+if (!new File(runtime, 'jniLibs/arm64-v8a/libabyssmythroad.so').isFile())
     throw new GradleException('Build the pinned Mythroad frontend first (engines/mythroad/README.md)')
 
 def stickers = tasks.register('prepareMythroadStickers', Sync) {

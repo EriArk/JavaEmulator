@@ -23,7 +23,7 @@ It began as an independent [J2ME Loader](https://github.com/nikita36078/J2ME-Loa
 > [!IMPORTANT]
 > **What's available right now — December 1, 2026**
 >
-> **Public release:** **AbyssME 0.9.0 Beta 2** runs on Android 10 and newer. The ARM64 download includes **47 platforms**. The ARMv7 download includes **Java ME and Mophun**.
+> **Public release:** **AbyssME 0.9.0 Beta 2** runs on Android 10 and newer. The ARM64 download includes **49 platforms**. The ARMv7 download includes **Java ME and Mophun**.
 >
 > **Development builds:** **75 platform shelves** are available in the combined ARM64 tester build. The status log records the level of compatibility verified for each shelf. Integration and short gameplay checks are not a promise of complete game compatibility.
 >
@@ -75,7 +75,7 @@ The archive's experimental platform count describes **library entries in develop
 
 ### Handhelds and pocket computers
 
-The public ARM64 edition has 47 platforms. The table below describes the first 32 in the development catalogue. See the [public release inventory](docs/releases/v0.9.0-beta.2.md) for the full download selection and the supported Psion and Sailfish runtimes.
+The public ARM64 edition has 49 platforms. The table below describes the first 32 in the development catalogue. See the [public release inventory](docs/releases/v0.9.0-beta.2.md) for the full download selection and the supported Psion and Sailfish runtimes.
 
 | Part of the archive | Platform shelves |
 | --- | --- |
@@ -115,7 +115,7 @@ The currently downloadable release is **AbyssME 0.9.0 Beta 2**. It needs **Andro
 
 | Download | Android architecture | Included engines |
 | --- | --- | --- |
-| **[ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.2/AbyssME-0.9.0-beta.2.apk)** | 64-bit ARM | 47 platforms, including Java ME, Mophun, Symbian and N-Gage |
+| **[ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.2/AbyssME-0.9.0-beta.2.apk)** | 64-bit ARM | 49 platforms, including Java ME, Mophun, Symbian and N-Gage |
 | **[ARMv7 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.2/AbyssME-0.9.0-beta.2-armv7.apk)** | 32-bit ARM | Java ME and Mophun only |
 
 Choose ARM64 when supported. ARMv7 does not run on every ARM64-only device. Both official APKs share the package ID `io.github.eriark.abyssme` and can update a compatible installation.

@@ -1,0 +1,59 @@
+--- a/Emulator/Network/TNetworkManager.h
++++ b/Emulator/Network/TNetworkManager.h
+@@ -235,6 +235,7 @@
+ 
+ 	/// Highest number of file descriptor in select call
+ 	int mSelectNFDS { 0 };
++	bool mStopSelect { false };
+ 
+ 	/// Set of file descriptors for select call
+ 	fd_set mSelectSet;
+--- a/Emulator/Network/TNetworkManager.cpp
++++ b/Emulator/Network/TNetworkManager.cpp
+@@ -76,8 +76,12 @@
+ // -------------------------------------------------------------------------- //
+ TNetworkManager::~TNetworkManager()
+ {
++	mSelectMutex->Lock();
++	mStopSelect = true;
++	mSelectCondVar->Signal();
++	mSelectMutex->Unlock();
++	delete mThread;
+ 	delete mSelectMutex;
+-	delete mThread;
+ 	delete mSelectCondVar;
+ }
+ 
+@@ -353,17 +357,21 @@
+ {
+ 	mSelectMutex->Lock();
+ 	mSelectCondVar->Signal(); // Synchronization with constructor.
+-	while (true)
+-	{
+-		mSelectCondVar->Wait(mSelectMutex);
+-
+-		int nbReady = select(mSelectNFDS, &mSelectSet, NULL, NULL, NULL);
+-		if (nbReady > 0)
+-		{
+-			IsReadyToRead(&mSelectSet);
+-		} else if (nbReady < 0)
+-		{
+-			break;
++	while (!mStopSelect)
++	{
++		if (!mSelectNFDS) {
++			mSelectCondVar->Wait(mSelectMutex);
++			continue;
++		}
++		fd_set pending = mSelectSet;
++		int count = mSelectNFDS;
++		mSelectMutex->Unlock();
++		timeval timeout { 0, 100000 };
++		int ready = select(count, &pending, nullptr, nullptr, &timeout);
++		mSelectMutex->Lock();
++		if (ready && !mStopSelect) {
++			mSelectNFDS = 0;
++			if (ready > 0) IsReadyToRead(&pending);
+ 		}
+ 	}
+ 	mSelectMutex->Unlock();
