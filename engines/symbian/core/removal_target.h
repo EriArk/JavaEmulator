@@ -25,6 +25,15 @@ bool remove_concrete_target(const std::u16string &path, bool cleanup,
         // The core already removes an executable's private tree. Never pass
         // patterns or directory records to delete_entry, which can recurse.
         if (cleanup && owns_private(path)) return false;
+        if (cleanup && wildcard == path.npos) {
+            // A literal FILENULL directory is a cleanup hint, not evidence
+            // that its contents were installed by this package. Leave it in
+            // place, even if empty. Concrete file records are planned separately.
+            const auto first = path.substr(3, path.find(u'\\', 3) - 3);
+            if (first != u"sys" && first != u"system" && first != u"private"
+                    && first != u"resource" && path.substr(3) != u"data\\")
+                return false;
+        }
         throw std::runtime_error(wildcard != path.npos
             ? "Wildcard does not identify a package-owned file"
             : "Directory does not identify a package-owned file");

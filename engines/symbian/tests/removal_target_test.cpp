@@ -21,6 +21,13 @@ int main() {
     assert(!target(u"z:\\resource\\rom.rsc", false));
     assert(!target(u"e:\\private\\a0015ed7\\*.sav", true));
     assert(!target(u"e:\\private\\a0015ed7\\", true));
+    assert(!target(u"e:\\dirkdagger\\", true));
+    assert(!target(u"c:\\data\\another game\\", true));
+    assert(target(u"e:\\dirkdagger\\level.dat", false));
+    rejects(u"e:\\dirkdagger\\", false);
+    rejects(u"e:\\dirk*\\", true);
+    rejects(u"e:\\sys\\bin\\", true);
+    rejects(u"e:\\private\\12345678\\", true);
     rejects(u"", false);
     rejects(u"e:\\private\\a0015ed7\\*.sav", false);
     rejects(u"e:\\private\\a0015ed70\\*.sav", true);

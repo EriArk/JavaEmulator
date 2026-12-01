@@ -76,12 +76,18 @@ plan inspect(JNIEnv *env, jlong uid, const std::string &runtime) {
     auto contained = [&](const std::u16string &guest) {
         const auto raw = io->get_raw_path(guest);
         require(raw.has_value(), "A package drive is unavailable");
-        const auto resolved = fs::weakly_canonical(common::ucs2_to_utf8(*raw));
-        const auto drives = fs::canonical(root / "data" / "drives");
-        const auto relative = resolved.lexically_relative(drives);
+        const auto host = fs::absolute(common::ucs2_to_utf8(*raw)).lexically_normal();
+        const auto drives = root / "data" / "drives";
+        const auto relative = host.lexically_relative(drives);
         require(!relative.empty() && *relative.begin() != ".." && !relative.is_absolute(),
             "A package path points outside this phone. Removal was blocked");
-        return resolved;
+        auto current = root;
+        for (const auto &part : host.lexically_relative(root)) {
+            current /= part;
+            require(!fs::is_symlink(fs::symlink_status(current)),
+                "A package path crosses a symbolic link. Removal was blocked");
+        }
+        return fs::weakly_canonical(host);
     };
     // Only an installed executable can establish ownership of a private tree.
     // Validate each of these targets in the main pass before executing the plan.
@@ -108,7 +114,16 @@ plan inspect(JNIEnv *env, jlong uid, const std::string &runtime) {
                         for (const auto &dir : owned_private)
                             if (target.compare(0, dir.size(), dir) == 0) return true;
                         return false;
-                    })) continue;
+                    })) {
+                if (cleanup && !path.empty() && path[0] != u'z' && path.back() == u'\\'
+                        && path.find_first_of(u"*?") == path.npos) {
+                    // Check the directory itself without following a trailing slash.
+                    const auto dir = contained(path.substr(0, path.size() - 1));
+                    require(!fs::exists(dir) || fs::is_directory(dir),
+                        "Directory marker refers to a regular file");
+                }
+                continue;
+            }
         } catch (const std::runtime_error &e) {
             throw std::runtime_error(std::string(e.what()) + " (SIS operation "
                 + std::to_string(file.operation) + ", target "

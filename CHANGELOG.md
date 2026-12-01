@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-01 - Symbian package removal
+
+**Public source, unreleased.** Symbian games such as Dirk Dagger can be uninstalled when their SIS cleanup records name a game folder. AbyssME preserves the folder and unrelated files. Verified removal and reinstall on an isolated Nokia 5320 profile on Retroid. [Verification](docs/PROJECT_STATUS.md#symbian-package-removal-updated-2026-12-01)
+
 ## 2026-12-01 - 0.9.0 Beta 2
 
 **Released.** Expanded public ARM64 support from 27 to 47 platforms in build 328. Build 329 adds Mythroad and Apple Newton, bringing the public ARM64 total to 49. Build 330 adds GVM / GNEX as the 50th platform. Import a Kingston K-PEX 100 v2.12 ROM and SGS games from the shelf. Psion includes the EPOC32 player, Sailfish OS runs local web RPMs, and Tamagotchi uses a separate bridge. ARMv7 retains Java ME and Mophun. The revised APKs use version code 330. [Edition contents](docs/releases/v0.9.0-beta.2.md) · [Upgrade and package checks](docs/releases/v0.9.0-beta.2-checks.md)
@@ -324,7 +328,7 @@ Added a selectable true-black dark palette and matching light palette. Verified 
 
 ## 2026-11-27 - Symbian SIS uninstall compatibility
 
-**Unreleased source.** Fixed uninstall rejection for supported cleanup records and added specific diagnostics for unresolved paths. Verified Xump removal and reinstall on a copied Nokia N95 system on Retroid. [Device checks and limits](docs/PROJECT_STATUS.md#symbian-package-removal-2026-11-27-local-source).
+**Unreleased source.** Fixed uninstall rejection for supported cleanup records and added specific diagnostics for unresolved paths. Verified Xump removal and reinstall on a copied Nokia N95 system on Retroid. [Device checks and limits](docs/PROJECT_STATUS.md#symbian-package-removal-updated-2026-12-01).
 
 ## 2026-11-22 - Retroid owner test library
 
