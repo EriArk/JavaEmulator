@@ -1237,7 +1237,7 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
                                 } finally { Files.deleteIfExists(png.toPath()); }
                             }
                         }, originalScreen);
-                        setContentView(ru.playsoftware.j2meloader.ui.GameArea.wrap(sessionUi.root)); hideBars();
+                        setContentView(ru.playsoftware.j2meloader.input.GameChrome.wrapSession(sessionUi.root)); hideBars();
                     } catch (IOException error) { failRunningLaunch(uid, sessionTitle, error); }
                 });
             } catch (Exception error) {

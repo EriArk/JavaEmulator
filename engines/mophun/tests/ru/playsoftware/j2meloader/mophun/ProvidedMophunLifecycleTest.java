@@ -49,10 +49,14 @@ public class ProvidedMophunLifecycleTest {
         try {
             init.invoke(null, root.getAbsolutePath());
             String id = MophunStore.install(context, root, Uri.fromFile(source)).getPath();
-            if ("true".equals(InstrumentationRegistry.getArguments().getString("mophunLegacyKeypad"))) {
+            boolean legacy = "true".equals(InstrumentationRegistry.getArguments().getString("mophunLegacyKeypad"));
+            boolean dock = "true".equals(InstrumentationRegistry.getArguments().getString("mophunDockBar"));
+            if (legacy || dock) {
                 File dir = new File(Config.getConfigsDir(), id); dir.mkdirs();
                 ru.playsoftware.j2meloader.config.ProfileModel profile = new ru.playsoftware.j2meloader.config.ProfileModel(dir);
-                ru.playsoftware.j2meloader.input.LegacyKeypadEditor.select(profile);
+                if (legacy) ru.playsoftware.j2meloader.input.LegacyKeypadEditor.select(profile);
+                profile.compactGameBar = profile.dockGameBar = dock;
+                if (dock) profile.orientation = 3;
                 profile.touchVisibility = 1;
                 assertTrue(ru.playsoftware.j2meloader.config.ProfilesManager.saveConfig(profile));
             }

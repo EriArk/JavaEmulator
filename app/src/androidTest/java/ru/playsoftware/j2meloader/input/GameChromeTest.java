@@ -49,6 +49,59 @@ public class GameChromeTest {
         try { view.dispatchTouchEvent(event); } finally { event.recycle(); }
     }
 
+    @Test public void dockReservesASeparateTouchRegionAndOverlayRestoresGameSize() {
+        main(() -> {
+            setup();
+            GameChrome.SessionColumn column = new GameChrome.SessionColumn(root);
+            int[] clicks = new int[2];
+            camera.setOnClickListener(v -> clicks[0]++);
+            menu.setOnClickListener(v -> clicks[1]++);
+            TouchDeck deck = new TouchDeck(profile, 1, new TouchDeck.Sink() {
+                public void press(int code) {}
+                public void release(int code) {}
+                public void repeat(int code) {}
+                public void feedback() {}
+                public void invalidate() {}
+            });
+            chrome.bindKeypad(deck, () -> deck.layout(root.getWidth(), root.getHeight()));
+            profile.compactGameBar = true;
+            for (int[] size : new int[][]{{600, 900}, {900, 600}}) {
+                profile.dockGameBar = true;
+                chrome.update(true, true, true);
+                measure(column, size);
+                android.widget.LinearLayout strip = (android.widget.LinearLayout) column.getChildAt(0);
+                assertEquals(size[0], strip.getWidth());
+                assertEquals(strip.getBottom(), root.getTop());
+                assertEquals(size[1] - strip.getHeight(), game.getHeight());
+                presses = 0;
+                event(column, MotionEvent.ACTION_DOWN, 2, 2);
+                event(column, MotionEvent.ACTION_UP, 2, 2);
+                assertEquals(0, presses);
+                event(column, MotionEvent.ACTION_DOWN, 2, root.getTop() + 8);
+                event(column, MotionEvent.ACTION_UP, 2, root.getTop() + 8);
+                assertEquals(1, presses);
+                strip.getChildAt(0).performClick(); assertTrue(deck.compactKeypadOpen());
+                strip.getChildAt(0).performClick(); assertFalse(deck.compactKeypadOpen());
+                strip.getChildAt(1).performClick(); strip.getChildAt(2).performClick();
+                chrome.update(false, false, false);
+                measure(column, size);
+                assertEquals(strip.getBottom(), root.getTop());
+                profile.dockGameBar = false;
+                chrome.update(true, true, true);
+                measure(column, size);
+                assertEquals(0, root.getTop());
+                assertEquals(size[1], game.getHeight());
+            }
+            assertArrayEquals(new int[]{2, 2}, clicks);
+        });
+    }
+
+    private static void measure(View view, int[] size) {
+        view.measure(View.MeasureSpec.makeMeasureSpec(size[0], View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(size[1], View.MeasureSpec.EXACTLY));
+        view.layout(0, 0, size[0], size[1]);
+    }
+
     @Test public void normalGameTouchesDoNotRevealChromeOrResizeGame() {
         main(() -> {
             setup();

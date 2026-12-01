@@ -119,6 +119,14 @@ public final class GameSettingsPages {
                     clamp(draft.playdateCrankStick, 3), i -> draft.playdateCrankStick = i);
     }
 
+    static void toolbarChoice(GameMenuDialog menu, ProfileModel draft) {
+        int placement = draft.compactGameBar ? (draft.dockGameBar ? 2 : 1) : 0;
+        menu.choice(menu.text(R.string.compact_game_bar), menu.labels(R.array.compact_game_bar_modes), placement, index -> {
+            draft.compactGameBar = index != 0;
+            draft.dockGameBar = index == 2;
+        });
+    }
+
     public void controls() {
         menu.page(menu.text(R.string.game_controls));
         profileAction(this::controls);
@@ -128,7 +136,7 @@ public final class GameSettingsPages {
         menu.choice(menu.text(R.string.game_touch_visibility), menu.labels(R.array.game_touch_visibility_modes), draft.getTouchVisibility(),
                 i -> draft.touchVisibility = i);
         if (!BuildConfig.HANDHELD_MODE && (javaGame || host.supportsCompactBar()))
-            menu.toggle(menu.text(R.string.compact_game_bar), draft.compactGameBar, enabled -> draft.compactGameBar = enabled);
+            toolbarChoice(menu, draft);
         if (javaGame && BuildConfig.ASHA_PROBE)
             menu.toggle(menu.text(R.string.game_nokia_gesture_keys), draft.nokiaGestureKeys, value -> draft.nokiaGestureKeys = value);
         menu.action(menu.text(R.string.game_controller_mapping), R.drawable.ic_action_keyboard, () -> host.mapping(draft, this::controls));

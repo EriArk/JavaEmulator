@@ -93,6 +93,8 @@ public class ProvidedJavaSweepTest {
                     base.touchTheme = Integer.parseInt(args.getString("javaTouchPalette", "1"));
                     base.touchLayout = Integer.parseInt(args.getString("javaTouchLayout", "3"));
                     base.compactGameBar = base.touchLayout == ru.playsoftware.j2meloader.input.TouchDeck.SPLIT;
+                    base.dockGameBar = Boolean.parseBoolean(args.getString("javaDockBar", "false"));
+                    if (args.containsKey("javaRenderer")) profile.graphicsMode = Integer.parseInt(args.getString("javaRenderer"));
                     profile.orientation = Integer.parseInt(args.getString("javaOrientation", "2"));
                 }
                 SharedProfiles.Entry entry = SharedProfiles.create(catalog, id, SharedProfiles.values(base));
@@ -151,6 +153,7 @@ public class ProvidedJavaSweepTest {
                 }
                 if (args.containsKey("javaButtonStyle")) {
                     ProfileModel recovered = ProfilesManager.loadConfig(new File(restored.root, "configs/" + restored.id));
+                    assertEquals(profile.dockGameBar, recovered.dockGameBar);
                     assertEquals(profile.minimalTouchStyle, recovered.minimalTouchStyle);
                     assertEquals(profile.touchTheme, recovered.touchTheme);
                     assertEquals(profile.touchLayout, recovered.touchLayout);

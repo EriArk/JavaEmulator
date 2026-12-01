@@ -67,6 +67,8 @@ frame-rate limits, emulation speed and CPU budgets remain per game.
 
 ## Control contents and upgrade preservation
 
+Under **Controls → Compact game toolbar**, Java ME, Mophun and Symbian support **Off**, **Overlay** and **Dock above game**. The dock gives the keypad, screenshot and game menu a separate row. Older profiles with the toolbar enabled use Overlay. You can also set the placement in the global or a named controls profile.
+
 In **Controls → Edit touch layout → Style**, choose **Default** or **Minimal** under **Button style**. Minimal draws the key legends directly on the control surface or game image. It gives the optional compact toolbar a common background for its icons. The theme selector controls the light or dark palette separately. Named control profiles and the global default also have this style choice. The original Legacy keypad uses its own appearance settings.
 
 In **Controls → Edit touch layout → Position → Individual button**, choose a button or tap it in the preview. Drag it or use the arrows to move it, adjust its width and height independently, or turn off **Show button**. The selector includes hidden buttons so you can bring them back. Position and dimensions are separate for portrait and landscape. Platform controls keep their own labels, input actions and specialized gestures such as the Playdate crank. The existing Style, Mapping and Extra tabs still apply.

@@ -179,7 +179,7 @@ public final class SharedProfileDialog {
                     draft.minimalTouchStyle ? 1 : 0, i -> draft.minimalTouchStyle = i == 1);
             menu.choice("On-screen buttons",menu.labels(R.array.game_touch_visibility_modes),draft.getTouchVisibility(),i->draft.touchVisibility=i);
             if (!ru.playsoftware.j2meloader.BuildConfig.HANDHELD_MODE)
-                menu.toggle(menu.text(R.string.compact_game_bar), draft.compactGameBar, enabled -> draft.compactGameBar = enabled);
+                GameSettingsPages.toolbarChoice(menu, draft);
             menu.toggle("Tactile feedback",draft.vkFeedback,v->draft.vkFeedback=v);
         }
         action("Save shared settings",()->confirm("Save shared settings?","Applies to "+affected(e==null?null:e.id)+" linked games the next time they open. Game overrides are retained.",()->{

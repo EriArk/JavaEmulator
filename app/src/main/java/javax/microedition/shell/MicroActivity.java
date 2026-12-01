@@ -197,8 +197,7 @@ public class MicroActivity extends AppCompatActivity {
 		ContextHolder.setCurrentActivity(this);
 
 		binding = ActivityMicroBinding.inflate(getLayoutInflater());
-		View view = binding.getRoot();
-		setContentView(ru.playsoftware.j2meloader.ui.GameArea.wrap(view));
+		setContentView(ru.playsoftware.j2meloader.input.GameChrome.wrapSession(binding.midletFrame));
 		if (BuildConfig.ASHA_PROBE) keyboardViewport = new KeyboardViewport(this);
 		setSupportActionBar(binding.toolbar);
 

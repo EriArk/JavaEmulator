@@ -1,3 +1,8 @@
 <resources>
     <string name="compact_game_bar">Compact game toolbar</string>
+    <string-array name="compact_game_bar_modes">
+        <item>Off</item>
+        <item>Overlay</item>
+        <item>Dock above game</item>
+    </string-array>
 </resources>

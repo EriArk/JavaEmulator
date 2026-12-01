@@ -26,6 +26,19 @@ public final class GameChrome {
     private ImageButton keypadButton, cameraButton, optionsButton;
     private TouchDeck deck;
 
+    /** Keep the renderer and every input layer in the same, physically smaller game view. */
+    static final class SessionColumn extends LinearLayout {
+        SessionColumn(FrameLayout game) {
+            super(game.getContext());
+            setOrientation(VERTICAL);
+            addView(game, new LinearLayout.LayoutParams(-1, 0, 1));
+        }
+    }
+
+    public static View wrapSession(FrameLayout game) {
+        return ru.playsoftware.j2meloader.ui.GameArea.wrap(new SessionColumn(game));
+    }
+
     public void bindKeypad(TouchDeck touchDeck, Runnable resize) {
         deck = touchDeck;
         deck.attachCompactBar();
@@ -58,9 +71,11 @@ public final class GameChrome {
         if (bar == null) return;
         android.content.Context palette = TouchAppearance.palette(root.getContext(), profile);
         int color = ru.playsoftware.j2meloader.ui.AppPalette.color(palette, R.color.text_primary);
-        bar.setBackgroundColor(profile.minimalTouchStyle
+        bar.setBackgroundColor(profile.minimalTouchStyle || profile.dockGameBar
                 ? ru.playsoftware.j2meloader.ui.AppPalette.color(palette, R.color.touch_surface)
                 : android.graphics.Color.TRANSPARENT);
+        optionsButton.setImageResource(profile.compactGameBar && profile.dockGameBar
+                ? R.drawable.ic_library_ellipsis_vertical : R.drawable.ic_baseline_tune_24);
         for (ImageButton button : new ImageButton[]{keypadButton, cameraButton, optionsButton}) {
             button.setBackground(profile.minimalTouchStyle
                     ? TouchAppearance.minimalToolbarFeedback(color)
@@ -148,7 +163,10 @@ public final class GameChrome {
         positionHandle();
         boolean compact = deck != null && deck.compactMode();
         if (bar != null) {
-            visible(bar, compact && available && !previewVisible());
+            boolean docked = compact && profile.dockGameBar && root.getParent() instanceof SessionColumn;
+            placeBar(docked);
+            boolean show = compact && available && (docked || !previewVisible());
+            bar.setVisibility(show ? View.VISIBLE : docked ? View.INVISIBLE : View.GONE);
             visible(keypadButton, !profile.usesSharedKeypad() && profile.getTouchVisibility() != DeviceControls.OFF);
             visible(cameraButton, screenshotEnabled);
             cameraButton.setEnabled(screenshot.isEnabled());
@@ -192,8 +210,33 @@ public final class GameChrome {
         return false;
     }
 
-    private void positionHandle() {
-        if (root.getWidth() == 0 || root.getHeight() == 0) return;
+    private void placeBar(boolean docked) {
+        if (docked) {
+            SessionColumn column = (SessionColumn) root.getParent();
+            if (bar.getParent() == root) {
+                root.removeView(bar);
+                bar.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+                bar.setClickable(true);
+                column.addView(bar, 0, new LinearLayout.LayoutParams(-1, dp(48)));
+            }
+            android.graphics.RectF safe = safeBounds(column);
+            int top = Math.round(safe.top);
+            bar.setPadding(Math.round(safe.left), top, Math.max(0, column.getWidth() - Math.round(safe.right)), 0);
+            android.view.ViewGroup.LayoutParams params = bar.getLayoutParams();
+            if (params.height != top + dp(48)) {
+                params.height = top + dp(48);
+                bar.setLayoutParams(params);
+            }
+        } else if (bar.getParent() != root) {
+            ((SessionColumn) bar.getParent()).removeView(bar);
+            bar.setPadding(0, 0, 0, 0);
+            bar.setClickable(false);
+            root.addView(bar, new FrameLayout.LayoutParams(-2, dp(48), Gravity.TOP | Gravity.RIGHT));
+            positionHandle();
+        }
+    }
+
+    private static android.graphics.RectF safeBounds(View root) {
         android.graphics.RectF safe = new android.graphics.RectF(root.getPaddingLeft(), root.getPaddingTop(),
                 root.getWidth() - root.getPaddingRight(), root.getHeight() - root.getPaddingBottom());
         androidx.core.view.WindowInsetsCompat insets = androidx.core.view.ViewCompat.getRootWindowInsets(root);
@@ -208,7 +251,13 @@ public final class GameChrome {
             safe.bottom = Math.min(safe.bottom, root.getRootView().getHeight() - edges.bottom - origin[1]);
         }
         safe.right = Math.max(safe.left, safe.right); safe.bottom = Math.max(safe.top, safe.bottom);
-        if (bar != null && profile.compactGameBar) {
+        return safe;
+    }
+
+    private void positionHandle() {
+        if (root.getWidth() == 0 || root.getHeight() == 0) return;
+        android.graphics.RectF safe = safeBounds(root);
+        if (bar != null && bar.getParent() == root && profile.compactGameBar) {
             FrameLayout.LayoutParams barParams = (FrameLayout.LayoutParams) bar.getLayoutParams();
             int right = Math.max(0, Math.round(root.getWidth() - root.getPaddingRight() - safe.right));
             int top = Math.max(0, Math.round(safe.top - root.getPaddingTop()));

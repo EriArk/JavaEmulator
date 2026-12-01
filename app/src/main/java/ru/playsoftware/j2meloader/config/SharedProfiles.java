@@ -18,10 +18,10 @@ public final class SharedProfiles {
     private static final String[] LCD_FIELDS = {"ScreenEffect", "ScreenEffectIntensity", "ScreenshotWithEffect"};
     public static final String[] FIELDS = {"touchLayout", "touchKeypadOverlay", "touchSize", "touchTheme",
             "touchOpacity", "touchPortraitReach", "touchLandscapeReach", "touchPlacements",
-            "touchGamepadMappings", "extraTouchButtons", "TouchVisibility", "VirtualKeyboardFeedback", "platformTouchMappings", "compactGameBar", "splitDpadLeft", "legacyKeypad", "buttonGeometry", "forcePhoneKeypad", "minimalTouchStyle"};
+            "touchGamepadMappings", "extraTouchButtons", "TouchVisibility", "VirtualKeyboardFeedback", "platformTouchMappings", "compactGameBar", "splitDpadLeft", "legacyKeypad", "buttonGeometry", "forcePhoneKeypad", "minimalTouchStyle", "dockGameBar"};
     public static final String[] LABELS = {"Touch layout", "Keypad placement", "Button size", "Button theme",
             "Button opacity", "Portrait reach", "Landscape reach", "Control positions",
-            "Touch key mappings", "Extra buttons", "On-screen buttons", "Tactile feedback", "Platform button mappings", "Compact game toolbar", "D-pad on the left", "Shared Legacy keypad", "Individual button geometry", "Use phone buttons", "Button style"};
+            "Touch key mappings", "Extra buttons", "On-screen buttons", "Tactile feedback", "Platform button mappings", "Compact game toolbar", "D-pad on the left", "Shared Legacy keypad", "Individual button geometry", "Use phone buttons", "Button style", "Dock game toolbar"};
     public static final Store CONTROLS = new Store(false, FILE, FIELDS, LABELS);
     public static final Store GRAPHICS = new Store(true, GRAPHICS_FILE,
             new String[]{"ScreenScaleType", "ScreenScaleRatio", "ScreenGravity", "ScreenRotation", "Orientation",

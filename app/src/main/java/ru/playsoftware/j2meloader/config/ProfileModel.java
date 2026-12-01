@@ -254,6 +254,8 @@ public class ProfileModel {
 	public int touchOpacity = 100;
 	@SerializedName("compactGameBar")
 	public boolean compactGameBar;
+    @SerializedName("dockGameBar")
+    public boolean dockGameBar;
 	@SerializedName("gameHandleVisible")
 	public boolean gameHandleVisible = true;
 	@SerializedName("gameShortcutOpacity")
