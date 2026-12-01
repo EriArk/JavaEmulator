@@ -18,9 +18,9 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## 0.9.0 Beta 2 (2026-12-01)
 
-The [published ARM64 release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.2) includes 50 of the 75 tester platforms, an increase of 23 over Beta 1. Build 329 added Mythroad and Apple Newton. Build 330 adds GVM / GNEX with user-installed Kingston firmware. ARMv7 includes Java ME and Mophun. The [audit](checks/2026-12-01-public-platform-audit.md) identifies the component and remaining work for each of the other 25 platforms. See the [release notes](releases/v0.9.0-beta.2.md) and [verification record](releases/v0.9.0-beta.2-checks.md).
+The [published ARM64 release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.2) includes 50 of the 75 tester platforms, an increase of 23 over Beta 1. Build 329 added Mythroad and Apple Newton. Build 330 adds GVM / GNEX with user-installed Kingston firmware. Build 331 fixes Bejeweled Twist loading on Zeebo and Dirk Dagger removal on Symbian. ARMv7 includes Java ME and Mophun. The [audit](checks/2026-12-01-public-platform-audit.md) identifies the component and remaining work for each of the other 25 platforms. See the [release notes](releases/v0.9.0-beta.2.md) and [verification record](releases/v0.9.0-beta.2-checks.md).
 
-The private ARM64 tester also uses build 330. All 75 shelves are enabled. The Retroid received an in-place update and the existing read-only Nextcloud share serves the verified APK. [Tester checks](releases/v0.9.0-beta.2-checks.md#private-arm64-tester-android-build-330) · [Watch the 66-second tour recorded on Retroid Pocket Classic](../screenshots/releases/v0.9.0-beta.2/retroid-pocket-classic-tour.mp4)
+The private ARM64 tester also uses build 331. All 75 shelves are enabled. The Retroid received an in-place update and the existing read-only Nextcloud share serves the verified APK. [Tester checks](releases/v0.9.0-beta.2-checks.md#public-and-private-build-331) · [Watch the 66-second tour recorded on Retroid Pocket Classic](../screenshots/releases/v0.9.0-beta.2/retroid-pocket-classic-tour.mp4)
 
 ## 0.9.0 Beta 1 (2026-12-01)
 
@@ -138,7 +138,7 @@ Shelf 56 imports original GP2X game archives without a BIOS. Retroguru’s Xump 
 
 Shelf 55 imports console games with their companion files. Galaxy on Fire reached playable flight with Android audio, the numbered Zeebo touch deck and injected controller input. A flight checkpoint restored after an in-place update, and a library backup restored in isolation. [Device results](checks/2026-11-29-zeebo.md)
 
-On December 1 the updated console bridge passed the Bejeweled Twist loading regression on Retroid. Classic mode accepted gamepad input, played audio and restored the board after a cold start. Galaxy on Fire restored its flight checkpoint. The correction is in public source and the local Retroid tester, pending public APK release. [Issue #154 device check](checks/2026-11-29-zeebo.md#bejeweled-twist-loading-regression-december-1)
+On December 1 the updated console bridge passed the Bejeweled Twist loading regression on Retroid. Classic mode accepted gamepad input, played audio and restored the board after a cold start. Galaxy on Fire restored its flight checkpoint. The public ARM64 APK and private tester include the correction in Beta 2 build 331. [Issue #154 device check](checks/2026-11-29-zeebo.md#bejeweled-twist-loading-regression-december-1)
 
 ## Qualcomm BREW phones (2026-11-29, private combined ARM64 build)
 
@@ -300,7 +300,7 @@ On a Retroid Pocket Classic, a copy of the Nokia N95 (RM-320) phone with Xump re
 
 On December 1, build 330 reproduced the reporter's exact operation 8 refusal for `e:\dirkdagger\` with Dirk Dagger 0.1.0 (UID `0x20010929`) on a disposable Nokia 5320d-1 (RM-409, firmware 04.13) running on Retroid Pocket Classic. The pinned core defines operation 8 as FILENULL and passes those records to its file deletion routine. The revised ARM64 library keeps literal game directory markers out of the deletion plan and checks concrete targets for symbolic links.
 
-The native uninstall completed, removed the package registry entry and dropped Dirk Dagger from the enumerated library. Frozen Bubble remained listed. All 333 surviving files inventoried on E: and in the C: SIS registry matched their original hashes, including a user save inside the marked directory. Reinstall restored both library entries and all game files. A conflicting regular file at the marked path blocked preflight and left all 381 inventoried files intact. These are native integration checks on an isolated phone, using the release APK's Java code and the rebuilt library. The fix is in public source pending an APK release. The reporter's precise SIS and firmware revisions are unknown. Local logs and hash inventories: `build/checks/dirk135/`. [Report and device confirmation](https://github.com/EriArk/JavaEmulator/issues/135#issuecomment-7310724443).
+The native uninstall completed, removed the package registry entry and dropped Dirk Dagger from the enumerated library. Frozen Bubble remained listed. All 333 surviving files inventoried on E: and in the C: SIS registry matched their original hashes, including a user save inside the marked directory. Reinstall restored both library entries and all game files. A conflicting regular file at the marked path blocked preflight and left all 381 inventoried files intact. These are native integration checks on an isolated phone, using the release APK's Java code and the rebuilt library. The fix shipped in Beta 2 build 331 on public ARM64 and in the private tester. The reporter's precise SIS and firmware revisions are unknown. Local logs and hash inventories: `build/checks/dirk135/`. [Report and device confirmation](https://github.com/EriArk/JavaEmulator/issues/135#issuecomment-7310724443).
 
 ## Retroid owner game library (2026-11-22)
 

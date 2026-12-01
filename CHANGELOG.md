@@ -12,17 +12,17 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-01 - Zeebo 2D display updates
 
-**Public source, unreleased.** Bejeweled Twist passes the PopCap loading screen and enters Classic mode. Verified gem rotation, sound and a cold checkpoint restore on Retroid. [Device check](docs/checks/2026-11-29-zeebo.md#bejeweled-twist-loading-regression-december-1)
+**Released in Beta 2 build 331 (ARM64).** Bejeweled Twist passes the PopCap loading screen and enters Classic mode. Verified gem rotation, sound and a cold checkpoint restore on Retroid. [Device check](docs/checks/2026-11-29-zeebo.md#bejeweled-twist-loading-regression-december-1)
 
 ## 2026-12-01 - Symbian package removal
 
-**Public source, unreleased.** Symbian games such as Dirk Dagger can be uninstalled when their SIS cleanup records name a game folder. AbyssME preserves the folder and unrelated files. Verified removal and reinstall on an isolated Nokia 5320 profile on Retroid. [Verification](docs/PROJECT_STATUS.md#symbian-package-removal-updated-2026-12-01)
+**Released in Beta 2 build 331 (ARM64).** Symbian games such as Dirk Dagger can be uninstalled when their SIS cleanup records name a game folder. AbyssME preserves the folder and unrelated files. Verified removal and reinstall on an isolated Nokia 5320 profile on Retroid. [Verification](docs/PROJECT_STATUS.md#symbian-package-removal-updated-2026-12-01)
 
 ## 2026-12-01 - 0.9.0 Beta 2
 
-**Released.** Expanded public ARM64 support from 27 to 47 platforms in build 328. Build 329 adds Mythroad and Apple Newton, bringing the public ARM64 total to 49. Build 330 adds GVM / GNEX as the 50th platform. Import a Kingston K-PEX 100 v2.12 ROM and SGS games from the shelf. Psion includes the EPOC32 player, Sailfish OS runs local web RPMs, and Tamagotchi uses a separate bridge. ARMv7 retains Java ME and Mophun. The revised APKs use version code 330. [Edition contents](docs/releases/v0.9.0-beta.2.md) · [Upgrade and package checks](docs/releases/v0.9.0-beta.2-checks.md)
+**Released.** Expanded public ARM64 support from 27 to 47 platforms in build 328. Build 329 adds Mythroad and Apple Newton, bringing the public ARM64 total to 49. Build 330 adds GVM / GNEX as the 50th platform. Import a Kingston K-PEX 100 v2.12 ROM and SGS games from the shelf. Psion includes the EPOC32 player, Sailfish OS runs local web RPMs, and Tamagotchi uses a separate bridge. ARMv7 retains Java ME and Mophun. Both revised public APKs use version code 331. [Edition contents](docs/releases/v0.9.0-beta.2.md) · [Upgrade and package checks](docs/releases/v0.9.0-beta.2-checks.md)
 
-**Private tester.** Updated the 75-platform ARM64 tester to build 330 on Retroid and on the existing Nextcloud share. [Installation and download checks](docs/releases/v0.9.0-beta.2-checks.md#private-arm64-tester-android-build-330)
+**Private tester.** Updated the 75-platform ARM64 tester to build 331 on Retroid and on the existing Nextcloud share. [Installation and download checks](docs/releases/v0.9.0-beta.2-checks.md#public-and-private-build-331)
 
 **Video.** The Retroid Pocket Classic tour scrolls through the 75-platform tester library, shows the Letcool history card and game controls, and ends with a pour in Root Bear using the Playdate touch crank. [Watch the video](screenshots/releases/v0.9.0-beta.2/retroid-pocket-classic-tour.mp4)
 
