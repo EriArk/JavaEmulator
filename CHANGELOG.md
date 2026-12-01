@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-01 - Minimal on-screen controls in Beta 2 build 334
+
+**Released on ARM64 and ARMv7.** Minimal shows the legends of idle buttons on the game image or keypad surface. The compact toolbar uses three unframed icons. Choose the style per game or in a control profile, with either light or dark colors. [Portrait comparison](screenshots/releases/v0.9.0-beta.2/minimal-keypad-portrait.png) · [Build and device checks](docs/releases/v0.9.0-beta.2-checks.md#public-and-private-build-334)
+
 ## 2026-12-01 - Reusable keypads and individual platform buttons in Beta 2 build 333
 
 **Released on ARM64 and ARMv7.** Save the original Java Legacy keypad as a named control profile. Compatible phones can reuse the key anchors, dimensions, visibility and appearance. The platform control editor can move, resize, hide and restore individual buttons in portrait or landscape, including the Playdate crank. The 75-platform tester is available through its existing share. [Using the editor](docs/SHARED_PROFILES.md#control-contents-and-upgrade-preservation) · [Build and device checks](docs/releases/v0.9.0-beta.2-checks.md#public-and-private-build-333)
