@@ -26,6 +26,31 @@ public class PlatformControlsTest {
         public void feedback() {}
         public void invalidate() {}
     }
+    @Test public void individualGeometryMovesResizesHidesAndRestoresPlatformButtons() {
+        for (String engine : new String[]{"playdate", "gp32", "tamagotchi", "wipi", "palm", "psion"}) {
+            ProfileModel p = new ProfileModel();
+            p.platformControls = PlatformControls.forEngine(engine);
+            Events events = new Events();
+            TouchDeck deck = new TouchDeck(p, 1, events);
+            for (int[] size : new int[][]{{360,640},{640,360}}) {
+                deck.layout(size[0],size[1]);
+                TouchDeck.Key key = deck.getKeys().stream().filter(k -> engine.equals("playdate")
+                        ? k.id.equals("dial") : k.codes.length == 1).findFirst().get();
+                String id = key.id; float oldWidth = key.bounds.width(), oldX = key.bounds.centerX();
+                ButtonGeometry g = deck.geometry(id);
+                g.width = .65f; g.height = 1.2f; g.x = oldX < size[0]/2 ? .15f : -.15f;
+                deck.layout(size[0], size[1]);
+                TouchDeck.Key moved = deck.getKeys().stream().filter(k -> k.id.equals(id)).findFirst().get();
+                assertEquals(oldWidth * .65f, moved.bounds.width(), .1f);
+                assertNotEquals(oldX, moved.bounds.centerX(), .1f);
+                assertTrue(deck.down(0, moved.bounds.centerX(), moved.bounds.centerY())); deck.up(0);
+                g.hidden = true; deck.layout(size[0], size[1]);
+                assertFalse(deck.getKeys().stream().anyMatch(k -> k.id.equals(id)));
+                assertTrue(deck.editableKeys().stream().anyMatch(k -> k.id.equals(id)));
+                deck.resetGeometry(id); assertTrue(deck.getKeys().stream().anyMatch(k -> k.id.equals(id)));
+            }
+        }
+    }
     @Test public void nativeButtonsAreReachableInBothOrientationsAndReleaseOnCancel() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
             for (String engine : Arrays.asList("dingoo","gp32","piece","supervision","megaduck","gamate","gameking","arduboy","gamebuino","pokitto","hartung","epoch","microvision","microvision-sprblock","brick","tamagotchi","gamewatch","gamewatch-ball","tigerlcd","rzone","gamecom","playdate","pewpew","picopad","thumby","thumby_color","espboy",

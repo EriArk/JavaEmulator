@@ -97,7 +97,7 @@ public final class MophunGameActivity extends Activity {
             profile = ProfilesManager.loadConfig(configDir);
             if (profile == null) profile = new ProfileModel(configDir);
             ru.playsoftware.j2meloader.config.SettingsTrial.claim(profile);
-            if (profile.touchLayout == null || (profile.touchLayout != TouchDeck.GAMEPAD && profile.touchLayout != TouchDeck.SPLIT)) profile.touchLayout = TouchDeck.PHONE;
+            if (profile.touchLayout == null || (profile.touchLayout != TouchDeck.GAMEPAD && profile.touchLayout != TouchDeck.SPLIT && !profile.usesSharedKeypad())) profile.touchLayout = TouchDeck.PHONE;
             applyOrientation();
             profile.ensureKeyMappingProfiles();
             mappings = KeyMapper.resolveMappings(profile.getActiveKeyMappings());
@@ -124,6 +124,7 @@ public final class MophunGameActivity extends Activity {
                         () -> frameView.invalidate(), () -> frameView.performClick(),
                         () -> ru.playsoftware.j2meloader.input.TouchFeedback.perform(frameView, profile.vkFeedback));
                 touch.deck.setTheme(this);
+                touch.deck.attachKeypadHost(frameView, this::showMenu);
                 ImageButton menuButton = new ImageButton(this);
                 menuButton.setId(R.id.game_menu_button);
                 menuButton.setImageResource(R.drawable.ic_baseline_tune_24);

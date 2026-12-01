@@ -13,6 +13,27 @@ import wolphun.Screen;
 import static org.junit.Assert.*;
 
 public class MophunTouchTest {
+    @Test public void sharedLegacyKeypadReachesGuestAndKeepsSecondFingerHeld() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Screen screen = new Screen(101,80,1);
+            ProfileModel p = profile(0);
+            ru.playsoftware.j2meloader.input.LegacyKeypadEditor.select(p);
+            java.util.Arrays.fill(p.legacyKeypad.visible, false);
+            p.legacyKeypad.visible[4] = true; p.legacyKeypad.origins[4] = -1;
+            p.legacyKeypad.modes[4] = javax.microedition.lcdui.keyboard.RectSnap.INT_NORTHWEST;
+            NativeTouchControls controls = new NativeTouchControls(p,1,8,new MophunInput(() -> screen).newSource(),
+                    () -> {}, () -> {}, () -> {});
+            controls.deck.attachKeypadHost(new android.view.View(InstrumentationRegistry.getInstrumentation().getTargetContext()), () -> {});
+            for (int[] size : new int[][]{{360,640},{640,360}}) {
+                controls.layout(size[0],size[1]);
+                assertTrue(controls.deck.down(0, 10, 10)); assertTrue(screen.keypadPressed('5'));
+                assertTrue(controls.deck.down(1, 10, 10)); controls.deck.up(0); assertTrue(screen.keypadPressed('5'));
+                controls.deck.up(1); assertFalse(screen.keypadPressed('5'));
+                assertFalse(controls.deck.down(0, size[0]-1, size[1]-1));
+                controls.cancel();
+            }
+        });
+    }
     @Test public void remappedGamepadReachesNativeKeypadAndButtonMask() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
             Screen screen = new Screen(101,80,1);

@@ -223,6 +223,12 @@ public class ProfileModel {
 
 	@SerializedName("touchLayout")
 	public Integer touchLayout;
+    @SerializedName("legacyKeypad")
+    public javax.microedition.lcdui.keyboard.LegacyLayout legacyKeypad;
+
+    public boolean usesSharedKeypad() {
+        return touchLayout != null && touchLayout == ru.playsoftware.j2meloader.input.TouchDeck.SHARED_LEGACY && legacyKeypad != null;
+    }
     @SerializedName("PewStandalone")
     public boolean pewStandalone;
     @SerializedName("PlaydateCrankStick")
@@ -257,6 +263,9 @@ public class ProfileModel {
 	public float touchPortraitReach;
 	@SerializedName("touchLandscapeReach")
 	public float touchLandscapeReach;
+	@SerializedName("buttonGeometry")
+    public java.util.HashMap<String, ru.playsoftware.j2meloader.input.ButtonGeometry> buttonGeometry;
+
 	@SerializedName("touchPlacements")
 	public java.util.HashMap<String, ru.playsoftware.j2meloader.input.TouchPlacement> touchPlacements;
 	@SerializedName("touchGamepadMappings")

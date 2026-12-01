@@ -174,6 +174,11 @@ public class VirtualKeyboard implements Overlay, Runnable {
 	private final RectF virtualScreen = new RectF();
 
 	private Canvas target;
+    private final boolean detached;
+    private final ru.playsoftware.j2meloader.input.ControllerInput.Sink nativeKeys;
+    private final Runnable nativeMenu;
+    private LegacyLayout applied, original;
+    private boolean readFailed;
 	private View overlayView;
 	private boolean obscuresVirtualScreen;
 	private boolean visible = true;
@@ -201,6 +206,15 @@ public class VirtualKeyboard implements Overlay, Runnable {
 	private int layoutVariant;
 
 	public VirtualKeyboard(ProfileModel settings) {
+        this(settings, false, null, null);
+    }
+
+    /** A detached instance edits a draft or drives a native keypad without writing a game's layout file. */
+    public VirtualKeyboard(ProfileModel settings, boolean detached,
+            ru.playsoftware.j2meloader.input.ControllerInput.Sink nativeKeys, Runnable nativeMenu) {
+        this.detached = detached;
+        this.nativeKeys = nativeKeys;
+        this.nativeMenu = nativeMenu;
 		this.settings = settings;
 		this.saveFile = new File(settings.dir + Config.MIDLET_KEY_LAYOUT_FILE);
 		if (settings.touchLayout == null) settings.touchLayout = saveFile.exists() ? 2 : 0;
@@ -244,28 +258,35 @@ public class VirtualKeyboard implements Overlay, Runnable {
 		keypad[KEY_FIRE] = new VirtualKey(Canvas.KEY_FIRE, "F");
 		keypad[KEY_MENU] = new MenuKey();
 
-		layoutVariant = readLayoutType();
+		layoutVariant = detached && settings.usesSharedKeypad() ? settings.legacyKeypad.variant : saveFile.isFile() ? readLayoutType() : -1;
 
 		if (layoutVariant == -1) {
+            readFailed = saveFile.exists();
 			layoutVariant = settings.vkType;
 			if (layoutVariant == TYPE_CUSTOM) {
 				layoutVariant = TYPE_NUM_ARR;
 			}
 		}
 		resetLayout(layoutVariant);
-		if (layoutVariant == TYPE_CUSTOM) {
+		if (layoutVariant == TYPE_CUSTOM && !(detached && settings.usesSharedKeypad())) {
 			try {
 				readLayout();
+                if (!geometryValid()) throw new IOException("Invalid Legacy keypad geometry");
 			} catch (IOException e) {
 				e.printStackTrace();
 				resetLayout(TYPE_NUM_ARR);
 				layoutVariant = TYPE_NUM_ARR;
-				saveLayout();
+				readFailed = true;
 			}
 		}
-		HandlerThread thread = new HandlerThread("MidletVirtualKeyboard");
-		thread.start();
-		handler = new Handler(thread.getLooper());
+		if (detached) {
+            handler = new Handler(android.os.Looper.getMainLooper());
+        } else {
+            HandlerThread thread = new HandlerThread("MidletVirtualKeyboard");
+            thread.start();
+            handler = new Handler(thread.getLooper());
+        }
+        syncSharedLayout();
 	}
 
 	public void onLayoutChanged(int variant) {
@@ -534,6 +555,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 	}
 
 	private void saveLayout() {
+        if (detached || settings.usesSharedKeypad()) return;
 		try (RandomAccessFile raf = new RandomAccessFile(saveFile, "rw")) {
 			int variant = layoutVariant;
 			if (variant != TYPE_CUSTOM && raf.length() > 16) {
@@ -655,6 +677,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 				}
 			}
 		} catch (FileNotFoundException e) {
+			readFailed = true;
 			Log.w(TAG, "readLayoutType() threw an FileNotFoundException: " + e.getMessage());
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -704,6 +727,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 					case LAYOUT_SCALES:
 						count = dis.readInt();
 						if (version >= 3) {
+                            if (count < 0 || count > keyScales.length) throw new IOException("Invalid Legacy scale count");
 							for (int i = 0; i < count; i++) {
 								keyScales[i] = dis.readFloat();
 							}
@@ -725,7 +749,52 @@ public class VirtualKeyboard implements Overlay, Runnable {
 		}
 	}
 
-	public String[] getKeyNames() {
+	public LegacyLayout snapshot() {
+        if (readFailed && applied == null) throw new IllegalArgumentException("Could not read this Legacy keypad");
+        return captureLayout();
+    }
+
+    private LegacyLayout captureLayout() {
+        LegacyLayout copy = new LegacyLayout();
+        copy.variant = layoutVariant;
+        copy.alpha = applied == null ? settings.vkAlpha : applied.alpha;
+        copy.shape = applied == null ? settings.vkButtonShape : applied.shape;
+        copy.forceOpacity = applied == null ? settings.vkForceOpacity : applied.forceOpacity;
+        copy.hideDelay = applied == null ? settings.vkHideDelay : applied.hideDelay;
+        copy.foreground = applied == null ? settings.vkFgColor : applied.foreground;
+        copy.background = applied == null ? settings.vkBgColor : applied.background;
+        copy.selectedForeground = applied == null ? settings.vkFgColorSelected : applied.selectedForeground;
+        copy.selectedBackground = applied == null ? settings.vkBgColorSelected : applied.selectedBackground;
+        copy.outline = applied == null ? settings.vkOutlineColor : applied.outline;
+        copy.scales = keyScales.clone();
+        for (int i = 0; i < keypad.length; i++) {
+            VirtualKey key = keypad[i];
+            copy.origins[i] = key.snapOrigin; copy.modes[i] = key.snapMode;
+            copy.dx[i] = key.snapOffset.x; copy.dy[i] = key.snapOffset.y;
+            copy.visible[i] = key.visible;
+        }
+        if (!copy.valid()) throw new IllegalArgumentException("Could not read this Legacy keypad");
+        return copy;
+    }
+
+    private void syncSharedLayout() {
+        LegacyLayout next = settings.usesSharedKeypad() ? settings.legacyKeypad : null;
+        if (next == applied) return;
+        if (next != null && !next.valid()) return;
+        if (applied == null && !detached) original = captureLayout();
+        applied = next;
+        LegacyLayout layout = next == null ? original : next;
+        if (layout == null) return;
+        layoutVariant = layout.variant;
+        System.arraycopy(layout.scales, 0, keyScales, 0, keyScales.length);
+        for (int i = 0; i < keypad.length; i++) {
+            setSnap(i, layout.origins[i], layout.modes[i], layout.visible[i]);
+            keypad[i].snapOffset.set(layout.dx[i], layout.dy[i]);
+        }
+        visible = true;
+    }
+
+    public String[] getKeyNames() {
 		String[] names = new String[KEYBOARD_SIZE];
 		for (int i = 0; i < KEYBOARD_SIZE; i++) {
 			names[i] = keypad[i].label;
@@ -820,18 +889,19 @@ public class VirtualKeyboard implements Overlay, Runnable {
 				key.opaque = true;
 			}
 		}
-		boolean opaque = !obscuresVirtualScreen || settings.vkForceOpacity;
+		boolean opaque = !obscuresVirtualScreen || (applied == null ? settings.vkForceOpacity : applied.forceOpacity);
 		for (VirtualKey key : keypad) {
 			key.opaque &= opaque;
 		}
 	}
 
 	public boolean isPhone() {
+		syncSharedLayout();
 		return controlsEnabled && !hasTouchDeck() && (layoutVariant == TYPE_PHONE || layoutVariant == TYPE_PHONE_ARROWS);
 	}
 
 	public ru.playsoftware.j2meloader.input.TouchDeck getTouchDeck() { return touchDeck; }
-	public boolean hasTouchDeck() { return touchDeck.compactMode() || settings.touchLayout != null && settings.touchLayout != 2; }
+	public boolean hasTouchDeck() { return !detached && (!settings.usesSharedKeypad() || settings.platformControls != null && !settings.platformControls.phoneKeypad()) && (touchDeck.compactMode() || settings.touchLayout != null && settings.touchLayout != 2); }
 
 	public RectF getGameArea(float width, float height) { return touchDeck.gameArea(width, height); }
 
@@ -886,6 +956,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 
 	@Override
 	public void resize(RectF screen, float left, float top, float right, float bottom) {
+		syncSharedLayout();
 		this.screen = screen;
 		virtualScreen.set(left, top, right, bottom);
 		if (hasTouchDeck()) {
@@ -907,7 +978,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 		}
 		snapKeys();
 		overlayView.postInvalidate();
-		int delay = settings.vkHideDelay;
+		int delay = applied == null ? settings.vkHideDelay : applied.hideDelay;
 		if (delay > 0 && obscuresVirtualScreen && layoutEditMode == LAYOUT_EOF) {
 			for (VirtualKey key : associatedKeys) {
 				if (key != null) {
@@ -946,7 +1017,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 		if (hasTouchDeck()) { touchDeck.draw(g.getCanvas()); return; }
 		if (visible) {
 			for (VirtualKey key : keypad) {
-				if (key.visible) {
+				if (key.visible && supported(key)) {
 					key.paint(g);
 				}
 			}
@@ -963,12 +1034,12 @@ public class VirtualKeyboard implements Overlay, Runnable {
 					return false;
 				}
 				for (VirtualKey key : keypad) {
-					if (key.contains(x, y)) {
+					if (key.contains(x, y) && supported(key)) {
 						vibrate();
-						associatedKeys[pointer] = key;
-						key.onDown();
+						if (!Arrays.asList(associatedKeys).contains(key)) key.onDown();
+                        associatedKeys[pointer] = key;
 						overlayView.postInvalidate();
-						break;
+                        return nativeKeys != null || settings.usesSharedKeypad();
 					}
 				}
 				break;
@@ -1021,7 +1092,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 					pointerPressed(pointer, x, y);
 				} else if (!aKey.contains(x, y)) {
 					associatedKeys[pointer] = null;
-					aKey.onUp();
+					if (!Arrays.asList(associatedKeys).contains(aKey)) aKey.onUp();
 					overlayView.postInvalidate();
 					pointerPressed(pointer, x, y);
 				}
@@ -1072,7 +1143,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 						}
 					}
 				}
-				keyScales[index] = scale;
+				keyScales[index] = Math.max(.05f, scale);
 				resizeKeyGroup(this.editedIndex);
 				snapKeys();
 				overlayView.postInvalidate();
@@ -1092,10 +1163,10 @@ public class VirtualKeyboard implements Overlay, Runnable {
 			VirtualKey key = associatedKeys[pointer];
 			if (key != null) {
 				associatedKeys[pointer] = null;
-				key.onUp();
+                if (!Arrays.asList(associatedKeys).contains(key)) key.onUp();
 				overlayView.postInvalidate();
 			}
-		} else if (layoutEditMode == LAYOUT_KEYS) {
+		} else if (layoutEditMode == LAYOUT_KEYS && editedIndex >= 0) {
 			for (int key = 0; key < keypad.length; key++) {
 				VirtualKey vKey = keypad[key];
 				if (vKey.snapOrigin == editedIndex) {
@@ -1126,7 +1197,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 
 	@Override
 	public void show() {
-		if (settings.vkHideDelay > 0 && obscuresVirtualScreen) {
+		if ((applied == null ? settings.vkHideDelay : applied.hideDelay) > 0 && obscuresVirtualScreen) {
 			handler.removeCallbacks(this);
 			if (!visible) {
 				visible = true;
@@ -1138,8 +1209,10 @@ public class VirtualKeyboard implements Overlay, Runnable {
 	@Override
 	public void hide() {
 		if (hasTouchDeck()) return;
-		long delay = settings.vkHideDelay;
+		long delay = applied == null ? settings.vkHideDelay : applied.hideDelay;
 		if (delay > 0 && obscuresVirtualScreen && layoutEditMode == LAYOUT_EOF) {
+            for (VirtualKey key : associatedKeys) if (key != null) return;
+            handler.removeCallbacks(this);
 			handler.postDelayed(this, delay);
 		}
 	}
@@ -1152,11 +1225,11 @@ public class VirtualKeyboard implements Overlay, Runnable {
 			if (associatedKeys[i] != null) pressed.add(associatedKeys[i]);
 			associatedKeys[i] = null;
 		}
-		if (target != null && layoutEditMode == LAYOUT_EOF) for (VirtualKey key : pressed) {
+		if ((target != null || nativeKeys != null) && layoutEditMode == LAYOUT_EOF) for (VirtualKey key : pressed) {
 			// Cancellation releases guest input, but must not activate the legacy menu key.
 			if (key instanceof MenuKey) continue;
-			target.postKeyReleased(key.keyCode);
-			if (key instanceof DualKey) target.postKeyReleased(((DualKey) key).secondKeyCode);
+			emitReleased(key.keyCode);
+			if (key instanceof DualKey) emitReleased(((DualKey) key).secondKeyCode);
 		}
 		for (VirtualKey key : keypad) {
 			key.selected = false;
@@ -1201,7 +1274,54 @@ public class VirtualKeyboard implements Overlay, Runnable {
 		return false;
 	}
 
-	private void vibrate() {
+    private final android.util.SparseIntArray heldCodes = new android.util.SparseIntArray();
+    private void emitPressed(int code) {
+        int held = heldCodes.get(code);
+        heldCodes.put(code, held + 1);
+        if (held > 0) return;
+        if (nativeKeys != null) nativeKeys.press(code);
+        else if (target != null) target.postKeyPressed(code);
+    }
+    private void emitReleased(int code) {
+        int held = heldCodes.get(code);
+        if (held > 1) { heldCodes.put(code, held - 1); return; }
+        heldCodes.delete(code);
+        if (nativeKeys != null) nativeKeys.release(code);
+        else if (target != null) target.postKeyReleased(code);
+    }
+    private void emitRepeated(int code) {
+        if (nativeKeys != null) nativeKeys.repeat(code);
+        else if (target != null) target.postKeyRepeated(code);
+    }
+	public boolean containsKey(float x, float y) {
+        if (!controlsEnabled) return false;
+        for (VirtualKey key : keypad) if (supported(key) && key.contains(x, y)) return true;
+        return false;
+    }
+
+    private boolean supported(VirtualKey key) {
+        if (nativeKeys != null && settings.platformControls != null && !(key instanceof MenuKey))
+            return settings.platformControls.hasKey(key.keyCode)
+                    && (!(key instanceof DualKey) || settings.platformControls.hasKey(((DualKey) key).secondKeyCode));
+        return nativeKeys == null || (key.keyCode != SE_KEY_SPECIAL_GAMING_A && key.keyCode != SE_KEY_SPECIAL_GAMING_B);
+    }
+
+    public void detach() {
+        cancel();
+        handler.removeCallbacks(this);
+    }
+
+    private boolean geometryValid() {
+        try { captureLayout(); return true; }
+        catch (IllegalArgumentException invalid) { return false; }
+    }
+
+    public boolean belongsTo(ProfileModel profile) {
+        return profile.dir != null && profile.dir.equals(settings.dir)
+                && !settings.usesSharedKeypad() && !hasTouchDeck();
+    }
+
+    private void vibrate() {
 		ru.playsoftware.j2meloader.input.TouchFeedback.perform(overlayView, settings.vkFeedback);
 	}
 
@@ -1294,18 +1414,18 @@ public class VirtualKeyboard implements Overlay, Runnable {
 			int bgColor;
 			int fgColor;
 			if (selected) {
-				bgColor = settings.vkBgColorSelected;
-				fgColor = settings.vkFgColorSelected;
+				bgColor = applied == null ? settings.vkBgColorSelected : applied.selectedBackground;
+				fgColor = applied == null ? settings.vkFgColorSelected : applied.selectedForeground;
 			} else {
-				bgColor = settings.vkBgColor;
-				fgColor = settings.vkFgColor;
+				bgColor = applied == null ? settings.vkBgColor : applied.background;
+				fgColor = applied == null ? settings.vkFgColor : applied.foreground;
 			}
-			int alpha = (opaque || layoutEditMode != LAYOUT_EOF ? 0xFF : settings.vkAlpha) << 24;
+			int alpha = (opaque || layoutEditMode != LAYOUT_EOF ? 0xFF : applied == null ? settings.vkAlpha : applied.alpha) << 24;
 			g.setFillColor(alpha | bgColor);
 			g.setTextColor(alpha | fgColor);
-			g.setDrawColor(alpha | settings.vkOutlineColor);
+			g.setDrawColor(alpha | (applied == null ? settings.vkOutlineColor : applied.outline));
 
-			switch (settings.vkButtonShape) {
+			switch (applied == null ? settings.vkButtonShape : applied.shape) {
 				case ROUND_RECT_SHAPE:
 					g.fillRoundRect(rect, corners, corners);
 					g.drawRoundRect(rect, corners, corners);
@@ -1333,7 +1453,7 @@ public class VirtualKeyboard implements Overlay, Runnable {
 
 		@Override
 		public void run() {
-			if (target == null) {
+			if (target == null && nativeKeys == null) {
 				selected = false;
 				repeatCount = 0;
 				return;
@@ -1347,19 +1467,19 @@ public class VirtualKeyboard implements Overlay, Runnable {
 
 		public void onRepeat() {
 			handler.postDelayed(this, repeatCount > 6 ? 80 : REPEAT_INTERVALS[repeatCount++]);
-			target.postKeyRepeated(keyCode);
+			emitRepeated(keyCode);
 		}
 
 		protected void onDown() {
 			selected = true;
-			target.postKeyPressed(keyCode);
+			emitPressed(keyCode);
 			handler.postDelayed(this, 400);
 		}
 
 		public void onUp() {
 			selected = false;
 			handler.removeCallbacks(this);
-			target.postKeyReleased(keyCode);
+			emitReleased(keyCode);
 		}
 	}
 
@@ -1378,19 +1498,19 @@ public class VirtualKeyboard implements Overlay, Runnable {
 		@Override
 		protected void onDown() {
 			super.onDown();
-			target.postKeyPressed(secondKeyCode);
+			emitPressed(secondKeyCode);
 		}
 
 		@Override
 		public void onUp() {
 			super.onUp();
-			target.postKeyReleased(secondKeyCode);
+			emitReleased(secondKeyCode);
 		}
 
 		@Override
 		public void onRepeat() {
 			super.onRepeat();
-			target.postKeyRepeated(secondKeyCode);
+			emitRepeated(secondKeyCode);
 		}
 
 		@Override
@@ -1416,7 +1536,8 @@ public class VirtualKeyboard implements Overlay, Runnable {
 			if (selected) {
 				selected = false;
 				handler.removeCallbacks(this);
-				MicroActivity activity = ContextHolder.getActivity();
+				if (nativeMenu != null) { nativeMenu.run(); return; }
+                MicroActivity activity = ContextHolder.getActivity();
 				if (activity != null) {
 					activity.openOptionsMenu();
 				}
@@ -1426,7 +1547,8 @@ public class VirtualKeyboard implements Overlay, Runnable {
 		@Override
 		public void run() {
 			selected = false;
-			MicroActivity activity = ContextHolder.getActivity();
+			if (nativeMenu != null) { nativeMenu.run(); return; }
+                MicroActivity activity = ContextHolder.getActivity();
 			if (activity != null) {
 				activity.runOnUiThread(activity::showExitConfirmation);
 			}

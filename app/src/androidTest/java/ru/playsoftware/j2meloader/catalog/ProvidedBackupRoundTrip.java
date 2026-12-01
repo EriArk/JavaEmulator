@@ -36,6 +36,13 @@ public final class ProvidedBackupRoundTrip {
         File snapshot = new File(work, "source");
         for (String dir : new String[]{"converted", "configs", "data"})
             copy(new File(source, dir + "/" + id), new File(snapshot, dir + "/" + id));
+        // Reproduce shared-profile resolution when exporting the isolated game.
+        for (String catalog : new String[]{ru.playsoftware.j2meloader.config.SharedProfiles.FILE,
+                ru.playsoftware.j2meloader.config.SharedProfiles.GRAPHICS_FILE,
+                ru.playsoftware.j2meloader.config.SharedProfiles.PHYSICAL_FILE}) {
+            File file = new File(source, catalog);
+            if (file.isFile()) Files.copy(file.toPath(), new File(snapshot, catalog).toPath());
+        }
         Map<String, String> saves = hashes(new File(snapshot, "data/" + id));
         if (requireSaves) assertFalse("Game must generate real save files before backup", saves.isEmpty());
         AtomicBoolean cancelled = new AtomicBoolean();

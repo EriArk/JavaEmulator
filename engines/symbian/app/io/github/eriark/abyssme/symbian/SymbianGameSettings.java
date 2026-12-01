@@ -41,7 +41,7 @@ final class SymbianGameSettings {
             profile.activeKeyMappingProfile = 0;
         }
         profile.ensureKeyMappingProfiles();
-        if (profile.touchLayout == null || (profile.touchLayout != TouchDeck.GAMEPAD && profile.touchLayout != TouchDeck.SPLIT))
+        if (profile.touchLayout == null || (profile.touchLayout != TouchDeck.GAMEPAD && profile.touchLayout != TouchDeck.SPLIT && !profile.usesSharedKeypad()))
             profile.touchLayout = TouchDeck.PHONE;
         return profile;
     }

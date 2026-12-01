@@ -139,10 +139,17 @@ public final class GameSettingsPages {
         if (!BuildConfig.HANDHELD_MODE) {
             if (javaGame) menu.action(menu.getContext().getString(R.string.game_shortcut_appearance), R.drawable.ic_baseline_tune_24,
                     () -> gameShortcuts(this::controls));
-            int layout = draft.touchLayout == null ? 0 : clamp(draft.touchLayout, 4);
+            int layout = draft.touchLayout == null ? 0 : draft.touchLayout;
             String[] layouts = javaGame ? menu.labels(R.array.game_touch_layouts) : ru.playsoftware.j2meloader.input.PlatformControls.layoutNames(draft, menu.labels(R.array.game_native_touch_layouts));
-            menu.choice(menu.text(R.string.game_touch_layout), layouts, javaGame && draft.platformControls == null ? layout : ru.playsoftware.j2meloader.input.PlatformControls.layoutChoice(draft), i -> {
-                if (javaGame && draft.platformControls == null) draft.touchLayout = i;
+            boolean phone = draft.platformControls == null || draft.platformControls.phoneKeypad();
+            int sharedIndex = layouts.length;
+            if (phone) {
+                layouts = java.util.Arrays.copyOf(layouts, sharedIndex + 1);
+                layouts[sharedIndex] = "Shared Legacy keypad";
+            }
+            menu.choice(menu.text(R.string.game_touch_layout), layouts, phone && draft.usesSharedKeypad() ? sharedIndex : javaGame && draft.platformControls == null ? layout : ru.playsoftware.j2meloader.input.PlatformControls.layoutChoice(draft), i -> {
+                if (phone && i == sharedIndex) ru.playsoftware.j2meloader.input.LegacyKeypadEditor.select(draft);
+                else if (javaGame && draft.platformControls == null) draft.touchLayout = i;
                 else ru.playsoftware.j2meloader.input.PlatformControls.selectLayout(draft, i);
                 controls();
             });
@@ -151,7 +158,14 @@ public final class GameSettingsPages {
                     draft.touchKeypadOverlay ? 1 : 0, i -> { draft.touchKeypadOverlay = i == 1; controls(); });
             if (layout == TouchDeck.SPLIT)
                 menu.toggle(menu.text(R.string.split_dpad_left), draft.splitDpadLeft, enabled -> draft.splitDpadLeft = enabled);
-            if (layout == 2) {
+            if (draft.usesSharedKeypad() && phone) {
+                menu.action("Edit shared Legacy keypad", R.drawable.ic_action_keyboard, () ->
+                        new ru.playsoftware.j2meloader.input.LegacyKeypadEditor(menu.getContext(), draft, this::controls).show());
+                if (!javaGame) menu.message("Only supported keypad actions are shown. Sony Ericsson A/B are available in Java ME.");
+                controlsFooter(); return;
+            }
+            if (draft.usesSharedKeypad()) menu.message("This platform uses its own editable buttons. The shared phone keypad is retained in the profile.");
+            if (layout == 2 && javaGame) {
                 if (!live || legacyActive) menu.action(menu.text(R.string.game_legacy_editor), R.drawable.ic_action_keyboard, host::legacyControls);
                 controlsFooter(); return;
             }

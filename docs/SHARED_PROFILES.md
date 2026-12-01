@@ -67,11 +67,11 @@ frame-rate limits, emulation speed and CPU budgets remain per game.
 
 ## Control contents and upgrade preservation
 
-Control profiles cover modern Phone/Gamepad layouts, keypad placement, button
-size/theme/opacity, portrait/landscape reach and positions, touch key mappings,
-extra buttons, visibility and tactile feedback. Released builds through Beta 9 retain per-game physical-controller editors;
-the local-source extension above adds shared physical mappings. Legacy keypad
-files remain per game.
+In **Controls → Edit touch layout → Position → Individual button**, choose a button or tap it in the preview. Drag it or use the arrows to move it, adjust its width and height independently, or turn off **Show button**. The selector includes hidden buttons so you can bring them back. Position and dimensions are separate for portrait and landscape. Platform controls keep their own labels, input actions and specialized gestures such as the Playdate crank. The existing Style, Mapping and Extra tabs still apply.
+
+For a Java game using its original Legacy keypad, open **Control profiles → Save Legacy keypad as profile**. This copies all key anchors and offsets, visibility, six pairs of group dimensions and the keypad appearance. The original per-game file stays in place. Select the named base in another game. If the game has a local layout override, choose **Use keypad from base profile**, then use Try / Keep. Edit the named copy from **Manage shared profiles → Edit profile → Edit shared Legacy keypad**. Moving a key and resizing a group use the original editor's snap and drag gestures.
+
+Java ME, Mophun, Symbian and keypad-based handheld hosts can use the copied keypad. Buttons are filtered by the host's available actions. The Sony Ericsson A/B gaming keys are Java-specific. Devices with their own button sets use the editable platform layout; their profiles retain the phone keypad for linked phone games. Shared controls include individual button geometry alongside visibility, mappings, extra buttons and feedback. Graphics and physical bindings have separate catalogs.
 
 The first migration splits Beta 6's combined named profiles and global defaults:
 LCD values move to graphics, while touch values remain in controls. Existing LCD

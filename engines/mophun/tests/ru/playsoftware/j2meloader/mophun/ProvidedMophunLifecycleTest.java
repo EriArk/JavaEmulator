@@ -49,6 +49,13 @@ public class ProvidedMophunLifecycleTest {
         try {
             init.invoke(null, root.getAbsolutePath());
             String id = MophunStore.install(context, root, Uri.fromFile(source)).getPath();
+            if ("true".equals(InstrumentationRegistry.getArguments().getString("mophunLegacyKeypad"))) {
+                File dir = new File(Config.getConfigsDir(), id); dir.mkdirs();
+                ru.playsoftware.j2meloader.config.ProfileModel profile = new ru.playsoftware.j2meloader.config.ProfileModel(dir);
+                ru.playsoftware.j2meloader.input.LegacyKeypadEditor.select(profile);
+                profile.touchVisibility = 1;
+                assertTrue(ru.playsoftware.j2meloader.config.ProfilesManager.saveConfig(profile));
+            }
             Intent intent = new Intent(context, MophunGameActivity.class).putExtra("id", id);
             try (ActivityScenario<MophunGameActivity> scenario = ActivityScenario.launch(intent)) {
                 MophunSession session = session(scenario);

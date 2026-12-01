@@ -419,6 +419,7 @@ final class SymbianSessionUi {
                 public void invalidate() { DeckView.this.invalidate(); }
             });
             deck.setTheme(activity);
+            deck.attachKeypadHost(this, SymbianSessionUi.this::showMenu);
         }
         void layoutDeck(int w,int h) { cancel(); if (!BuildConfig.HANDHELD_MODE) deck.layout(w,h); }
         void cancel() { touch.cancel(); deck.cancel(); }

@@ -17,6 +17,46 @@ public class SharedProfilesTest {
     private void remove(File f)throws Exception{File[] a=f.listFiles();if(a!=null)for(File c:a)remove(c);assertTrue(f.delete());}
     private ProfileModel game(String name)throws Exception{File d=new File(root,"configs/"+name);assertTrue(d.mkdirs());ProfileModel p=new ProfileModel(d);assertEquals(root,SharedProfiles.root(p)); if(SharedProfiles.read(root).defaults.has("touchTheme"))assertEquals("Constructor must resolve global default; overrides="+p.sharedOverrides,SharedProfiles.read(root).defaults.get("touchTheme").getAsInt(),p.touchTheme);assertTrue(ProfilesManager.saveConfig(p));return p;}
     private SharedProfiles.Catalog catalog(int filter)throws Exception{SharedProfiles.Catalog c=new SharedProfiles.Catalog();c.defaults.addProperty("touchTheme",filter);SharedProfiles.write(root,c);return c;}
+    @Test public void namedLegacyLayoutCopiesOriginalBinaryAndTravelsWithBothGames() throws Exception {
+        SharedProfiles.Catalog catalog = catalog(0);
+        ProfileModel first = game("first"), second = game("second");
+        File layout = new File(first.dir, Config.MIDLET_KEY_LAYOUT_FILE);
+        try (DataOutputStream out = new DataOutputStream(new FileOutputStream(layout))) {
+            out.writeInt(0x564B4C00); out.writeInt(3);
+            out.writeInt(3); out.writeInt(1); out.writeByte(0);
+            out.writeInt(0); out.writeInt(25); out.writeInt(1);
+            out.writeInt(31 * (31 + '5')); out.writeBoolean(false);
+            out.writeInt(-1); out.writeInt(javax.microedition.lcdui.keyboard.RectSnap.INT_NORTHWEST);
+            out.writeFloat(19); out.writeFloat(24);
+            out.writeInt(1); out.writeInt(12); out.writeInt(2); out.writeFloat(1.2f); out.writeFloat(.8f);
+            out.writeInt(-1); out.writeInt(0);
+        }
+        byte[] original = Files.readAllBytes(layout.toPath());
+        first.touchLayout = 2; first.vkAlpha = 177;
+        ProfileModel copy = ProfilesManager.copy(first);
+        copy.legacyKeypad = ru.playsoftware.j2meloader.input.LegacyKeypadEditor.capture(first);
+        copy.touchLayout = 4;
+        SharedProfiles.Entry entry = SharedProfiles.create(catalog, "Portable keypad", SharedProfiles.values(copy));
+        SharedProfiles.write(root, catalog);
+        for (ProfileModel game : new ProfileModel[]{first, second}) {
+            SharedProfiles.assign(game, entry.id, catalog); SharedProfiles.clear(game, null, catalog);
+            assertTrue(ProfilesManager.saveConfig(game));
+            ProfileModel loaded = ProfilesManager.loadConfig(game.dir);
+            assertTrue(loaded.usesSharedKeypad()); assertEquals(177, loaded.legacyKeypad.alpha);
+            assertFalse(loaded.legacyKeypad.visible[4]); assertEquals(19f, loaded.legacyKeypad.dx[4], 0);
+            assertEquals(.8f, loaded.legacyKeypad.scales[1], 0);
+            ProfilesManager.beginPreview(loaded); loaded.legacyKeypad.alpha = 27;
+            ProfilesManager.undoPreview(loaded); assertEquals(177, loaded.legacyKeypad.alpha);
+        }
+        File destination = new File(root, "restored"); assertTrue(destination.mkdir());
+        ProfileModel imported = new Gson().fromJson(new String(
+                SharedProfiles.portableConfig(new File(second.dir, "config.json")), StandardCharsets.UTF_8), ProfileModel.class);
+        SharedProfiles.importPortable(imported, destination);
+        ProfileModel restored = SharedProfiles.CONTROLS.editor(SharedProfiles.read(destination), imported.sharedProfileId);
+        assertEquals(24f, restored.legacyKeypad.dy[4], 0);
+        assertArrayEquals(original, Files.readAllBytes(layout.toPath()));
+    }
+
     @Test public void splitKeypadHandednessSurvivesLinkedProfileReload() throws Exception {
         SharedProfiles.Catalog catalog = new SharedProfiles.Catalog();
         ProfileModel layout = new ProfileModel();

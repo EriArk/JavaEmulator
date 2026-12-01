@@ -143,7 +143,7 @@ public final class GameChrome {
         boolean compact = deck != null && deck.compactMode();
         if (bar != null) {
             visible(bar, compact && available && !previewVisible());
-            visible(keypadButton, profile.getTouchVisibility() != DeviceControls.OFF);
+            visible(keypadButton, !profile.usesSharedKeypad() && profile.getTouchVisibility() != DeviceControls.OFF);
             visible(cameraButton, screenshotEnabled);
             cameraButton.setEnabled(screenshot.isEnabled());
             int label = deck.compactKeypadOpen() ? R.string.nokia_close_keypad : R.string.nokia_open_keypad;

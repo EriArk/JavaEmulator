@@ -18,10 +18,10 @@ public final class SharedProfiles {
     private static final String[] LCD_FIELDS = {"ScreenEffect", "ScreenEffectIntensity", "ScreenshotWithEffect"};
     public static final String[] FIELDS = {"touchLayout", "touchKeypadOverlay", "touchSize", "touchTheme",
             "touchOpacity", "touchPortraitReach", "touchLandscapeReach", "touchPlacements",
-            "touchGamepadMappings", "extraTouchButtons", "TouchVisibility", "VirtualKeyboardFeedback", "platformTouchMappings", "compactGameBar", "splitDpadLeft"};
+            "touchGamepadMappings", "extraTouchButtons", "TouchVisibility", "VirtualKeyboardFeedback", "platformTouchMappings", "compactGameBar", "splitDpadLeft", "legacyKeypad", "buttonGeometry", "forcePhoneKeypad"};
     public static final String[] LABELS = {"Touch layout", "Keypad placement", "Button size", "Button theme",
             "Button opacity", "Portrait reach", "Landscape reach", "Control positions",
-            "Touch key mappings", "Extra buttons", "On-screen buttons", "Tactile feedback", "Platform button mappings", "Compact game toolbar", "D-pad on the left"};
+            "Touch key mappings", "Extra buttons", "On-screen buttons", "Tactile feedback", "Platform button mappings", "Compact game toolbar", "D-pad on the left", "Shared Legacy keypad", "Individual button geometry", "Use phone buttons"};
     public static final Store CONTROLS = new Store(false, FILE, FIELDS, LABELS);
     public static final Store GRAPHICS = new Store(true, GRAPHICS_FILE,
             new String[]{"ScreenScaleType", "ScreenScaleRatio", "ScreenGravity", "ScreenRotation", "Orientation",
@@ -131,13 +131,16 @@ public final class SharedProfiles {
                                 throw new IOException("Invalid physical mapping preset");
                     }
                 }
-                if(p.touchLayout!=null && (p.touchLayout<0 || p.touchLayout>1 && p.touchLayout!=TouchDeck.SPLIT))throw new IOException("Choose a shared touch layout. Legacy layouts are saved per game.");
+                if (p.legacyKeypad != null && !p.legacyKeypad.valid()) throw new IOException("Invalid shared Legacy keypad");
+                if(p.touchLayout!=null && (p.touchLayout<0 || p.touchLayout>1 && p.touchLayout!=TouchDeck.SPLIT && p.touchLayout!=TouchDeck.SHARED_LEGACY))throw new IOException("Choose a shared touch layout. Legacy layouts are saved per game.");
                 if(p.extraTouchButtons!=null){
                     if(p.extraTouchButtons.size()>ru.playsoftware.j2meloader.input.ExtraTouchButton.LIMIT)throw new IOException("Too many extra buttons");
                     HashSet<String> ids=new HashSet<>();
                     for(ru.playsoftware.j2meloader.input.ExtraTouchButton b:p.extraTouchButtons)
                         if(b==null || !b.valid() || !ids.add(b.id))throw new IOException("Invalid extra button");
                 }
+                if(p.buttonGeometry != null) for (ru.playsoftware.j2meloader.input.ButtonGeometry b : p.buttonGeometry.values())
+                    if (b == null || !b.valid()) throw new IOException("Invalid button geometry");
                 if(p.touchPlacements!=null && p.touchPlacements.size()>32)throw new IOException("Too many placements");
             }catch(RuntimeException e){throw new IOException("Invalid profile values",e);}
         }

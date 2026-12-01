@@ -2,6 +2,8 @@
 package ru.playsoftware.j2meloader.config;
 
 import ru.playsoftware.j2meloader.input.TouchDeck;
+import ru.playsoftware.j2meloader.input.PlatformControls;
+import ru.playsoftware.j2meloader.input.LegacyKeypadEditor;
 
 import android.content.Context;
 import android.widget.EditText;
@@ -70,9 +72,23 @@ public final class SharedProfileDialog {
         action("Global default",()->edit(null));
         for(SharedProfiles.Entry e:catalog.profiles)action(e.name,()->details(e));
         action("+ New profile",()->name("New profile","",n->{store.create(catalog,n,new com.google.gson.JsonObject());if(save())home();}));
-        if(game!=null)action("Create from this game's settings",()->name("New profile","",n->{store.create(catalog,n,store.values(game));if(save())home();}));
+        if(game!=null)createFromGame(this::home);
         action("Assign profiles to games",this::bulk);
         menu.setBackAction(game==null?menu::dismiss:this::game);
+    }
+    private void createFromGame(Runnable back) {
+        boolean raw = store == SharedProfiles.CONTROLS && (Objects.equals(game.touchLayout, TouchDeck.LEGACY)
+                || game.touchLayout == null && game.dir != null && new File(game.dir, Config.MIDLET_KEY_LAYOUT_FILE).isFile());
+        action(raw ? "Save Legacy keypad as profile" : "Create from this game's settings", () -> name("New profile", "", n -> {
+            ProfileModel source = ProfilesManager.copy(game);
+            if (raw) {
+                source.legacyKeypad = LegacyKeypadEditor.capture(source);
+                source.touchLayout = TouchDeck.SHARED_LEGACY;
+            }
+            SharedProfiles.Entry entry = store.create(catalog, n, store.values(source));
+            try { store.write(root, catalog); } catch (Exception error) { catalog.profiles.remove(entry); throw error; }
+            back.run();
+        }));
     }
     private void game(){
         menu.page(store.title()+" for this game");
@@ -84,6 +100,15 @@ public final class SharedProfileDialog {
             for(SharedProfiles.Entry e:catalog.profiles)menu.selectionAction(e.name,e.id.equals(store.profileId(game)),()->{store.assign(game,e.id,catalog);game();});
             menu.message("Selecting a base keeps existing game overrides. Clear an override below to inherit that setting.");menu.setBackAction(this::game);
         });
+        if (store == SharedProfiles.CONTROLS) createFromGame(this::game);
+        if (store == SharedProfiles.CONTROLS && store.editor(catalog, store.profileId(game)).usesSharedKeypad()
+                && (store.overrides(game).has("touchLayout") || store.overrides(game).has("legacyKeypad"))) {
+            action("Use keypad from base profile", () -> {
+                store.clear(game, "touchLayout", catalog);
+                store.clear(game, "legacyKeypad", catalog);
+                game();
+            });
+        }
         action("Manage shared profiles",this::home);
         action("Reset all game overrides",()->confirm("Reset overrides?",store.title()+" will inherit the selected base. Other categories and saves are unchanged.",()->{store.clear(game,null,catalog);game();}));
         for(int i=0;i<store.FIELDS.length;i++){
@@ -132,14 +157,24 @@ public final class SharedProfileDialog {
             action("Edit physical buttons / sticks",()->menu.editPhysicalMapping(draft,()->edit(e,draft)));
         }
         else {
-            String[] layouts = menu.labels(R.array.game_native_touch_layouts);
-            if (draft.platformControls != null) layouts[0] = "Platform buttons";
-            int selected = draft.touchLayout == null ? 0 : draft.touchLayout == TouchDeck.SPLIT ? 2 : draft.touchLayout == TouchDeck.GAMEPAD ? 1 : 0;
-            menu.choice(menu.text(R.string.game_touch_layout), layouts, selected,
-                    i -> { draft.touchLayout = i == 2 ? TouchDeck.SPLIT : i; edit(e, draft); });
-            if (selected == 2)
+            String[] standard = PlatformControls.layoutNames(draft, menu.labels(R.array.game_native_touch_layouts));
+            String[] layouts = Arrays.copyOf(standard, standard.length + 1);
+            int shared = standard.length;
+            layouts[shared] = "Shared Legacy keypad";
+            int selected = draft.usesSharedKeypad() ? shared : PlatformControls.layoutChoice(draft);
+            menu.choice(menu.text(R.string.game_touch_layout), layouts, selected, i -> {
+                if (i == shared) LegacyKeypadEditor.select(draft);
+                else PlatformControls.selectLayout(draft, i);
+                edit(e, draft);
+            });
+            if (Objects.equals(draft.touchLayout, TouchDeck.SPLIT))
                 menu.toggle(menu.text(R.string.split_dpad_left), draft.splitDpadLeft, enabled -> draft.splitDpadLeft = enabled);
-            action("Edit touch layout / extra buttons",()->menu.editTouchLayout(draft,()->edit(e,draft)));
+            if (selected == shared) {
+                action("Edit shared Legacy keypad", () -> new LegacyKeypadEditor(context, draft, () -> edit(e,draft)).show());
+                menu.message("Phone-style platforms use supported keypad actions. Other platforms use their own editable buttons.");
+            }
+            if (selected != shared || draft.platformControls != null && !draft.platformControls.phoneKeypad())
+                action("Edit touch layout / extra buttons",()->menu.editTouchLayout(draft,()->edit(e,draft)));
             menu.choice("On-screen buttons",menu.labels(R.array.game_touch_visibility_modes),draft.getTouchVisibility(),i->draft.touchVisibility=i);
             if (!ru.playsoftware.j2meloader.BuildConfig.HANDHELD_MODE)
                 menu.toggle(menu.text(R.string.compact_game_bar), draft.compactGameBar, enabled -> draft.compactGameBar = enabled);

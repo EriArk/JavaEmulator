@@ -52,6 +52,7 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
                 ViewConfiguration.get(host).getScaledTouchSlop(), keys, this::invalidate, this::stageTap,
                 () -> TouchFeedback.perform(this, profile.vkFeedback));
         touch.deck.setTheme(host);
+        touch.deck.attachKeypadHost(this, host::openMenu);
         touch.deck.setDial(host.crankDial());
     }
     void layoutControls(boolean connected) {

@@ -84,6 +84,10 @@ public class ProvidedJavaSweepTest {
                     b.portrait.y = b.landscape.y = .18f;
                     base.extraTouchButtons.add(b);
                 }
+                if ("true".equals(args.getString("javaLegacyKeypad"))) {
+                    ru.playsoftware.j2meloader.input.LegacyKeypadEditor.select(base);
+                    base.legacyKeypad.alpha = 200;
+                }
                 SharedProfiles.Entry entry = SharedProfiles.create(catalog, id, SharedProfiles.values(base));
                 SharedProfiles.write(catalogFile.getParentFile(), catalog);
                 SharedProfiles.assign(profile, entry.id, catalog); SharedProfiles.clear(profile, null, catalog);
@@ -118,6 +122,9 @@ public class ProvidedJavaSweepTest {
                     assertNotNull(linked); linked.values.addProperty("touchOpacity", 65);
                     SharedProfiles.write(catalogFile.getParentFile(), catalog);
                     ProfileModel reloaded = ProfilesManager.loadConfig(profileDir);
+                    if ("true".equals(args.getString("javaLegacyKeypad"))) {
+                        assertTrue(reloaded.usesSharedKeypad()); assertEquals(200, reloaded.legacyKeypad.alpha);
+                    }
                     assertEquals(65, reloaded.touchOpacity);
                     assertEquals(110, reloaded.touchSize);
                     assertEquals(2, reloaded.extraTouchButtons.size());
@@ -128,7 +135,11 @@ public class ProvidedJavaSweepTest {
                 ru.playsoftware.j2meloader.catalog.ProvidedBackupRoundTrip.Restored restored =
                         ru.playsoftware.j2meloader.catalog.ProvidedBackupRoundTrip.restore(context,
                                 new File(Config.getEmulatorDir()), item, backupWork,
-                                new File(output, "backup.json"), true);
+                                new File(output, "backup.json"), !"true".equals(args.getString("javaLegacyKeypad")));
+                if ("true".equals(args.getString("javaLegacyKeypad"))) {
+                    ProfileModel recovered = ProfilesManager.loadConfig(new File(restored.root, "configs/" + restored.id));
+                    assertTrue(recovered.usesSharedKeypad()); assertEquals(200, recovered.legacyKeypad.alpha);
+                }
                 // The game process resolves saves from Config's normal root. Replace only this
                 // invocation's UUID fixture with the restored payload, never another library row.
                 for (String dir : new String[]{"converted", "configs", "data"}) {

@@ -153,7 +153,7 @@ public abstract class HandheldActivity extends Activity {
         screen.invalidate();
     }
 
-    private void openMenu() {
+    void openMenu() {
         if (!started || failed || menu != null || isFinishing()) return;
         menu = new GameMenuDialog(this, getTitle().toString());
         menu.useEdgePanel();
