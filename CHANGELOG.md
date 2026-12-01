@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-01 - Library migration and hidden keypad in Beta 2 build 332
+
+**Released on ARM64 and ARMv7.** Import J2ME Loader 1.9.1 backup ZIPs with games, RMS saves and compatible settings from Library transfer. The default Java ME Fit profile centers the picture, and disabling the virtual keypad frees its space and touch targets. Java display settings now expose picture position for existing profiles. The 75-platform tester is available through its existing share. [Verification and Retroid screenshots](docs/releases/v0.9.0-beta.2-checks.md#public-and-private-build-332)
+
 ## 2026-12-01 - Zeebo 2D display updates
 
 **Released in Beta 2 build 331 (ARM64).** Bejeweled Twist passes the PopCap loading screen and enters Classic mode. Verified gem rotation, sound and a cold checkpoint restore on Retroid. [Device check](docs/checks/2026-11-29-zeebo.md#bejeweled-twist-loading-regression-december-1)
@@ -20,7 +24,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-01 - 0.9.0 Beta 2
 
-**Released.** Expanded public ARM64 support from 27 to 47 platforms in build 328. Build 329 adds Mythroad and Apple Newton, bringing the public ARM64 total to 49. Build 330 adds GVM / GNEX as the 50th platform. Import a Kingston K-PEX 100 v2.12 ROM and SGS games from the shelf. Psion includes the EPOC32 player, Sailfish OS runs local web RPMs, and Tamagotchi uses a separate bridge. ARMv7 retains Java ME and Mophun. Both revised public APKs use version code 331. [Edition contents](docs/releases/v0.9.0-beta.2.md) · [Upgrade and package checks](docs/releases/v0.9.0-beta.2-checks.md)
+**Released.** Expanded public ARM64 support from 27 to 47 platforms in build 328. Build 329 adds Mythroad and Apple Newton, bringing the public ARM64 total to 49. Build 330 adds GVM / GNEX as the 50th platform. Import a Kingston K-PEX 100 v2.12 ROM and SGS games from the shelf. Psion includes the EPOC32 player, Sailfish OS runs local web RPMs, and Tamagotchi uses a separate bridge. ARMv7 retains Java ME and Mophun. The December 1 refreshes are recorded above. [Edition contents](docs/releases/v0.9.0-beta.2.md) · [Upgrade and package checks](docs/releases/v0.9.0-beta.2-checks.md)
 
 **Private tester.** Updated the 75-platform ARM64 tester to build 331 on Retroid and on the existing Nextcloud share. [Installation and download checks](docs/releases/v0.9.0-beta.2-checks.md#public-and-private-build-331)
 
