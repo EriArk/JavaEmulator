@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## Early iPhone OS compatibility (2026-12-02, unreleased)
 
-The Android ARM64 engine implements the missing APIs reported in #128, #130–134 and #140. The private Retroid build ran the guest regression fixture, reached the first levels in Aeon Racer, Dinosaur Slayer and Pac-Man Remix, recorded Pac-Man audio and opened the Practice instructions in Ernie Els Golf 2008. [Per-game results and remaining blockers](checks/2026-12-02-iphone-compatibility.md)
+The Android ARM64 engine implements the missing APIs reported in #128, #130–134 and #140. The private Retroid build ran the guest regression fixture, reached the first levels in Aeon Racer, Dinosaur Slayer and Pac-Man Remix, recorded Pac-Man audio and started the 3D course tutorial in Ernie Els Golf 2008. [Per-game results and remaining blockers](checks/2026-12-02-iphone-compatibility.md)
 
 ## Removable library cards (2026-12-02, unreleased)
 
