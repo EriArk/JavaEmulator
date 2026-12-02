@@ -15,6 +15,8 @@ The amended [#135](https://github.com/EriArk/JavaEmulator/issues/135) identifies
 
 ## N-Gage 2.0 removal preflight
 
+This initial comparison predates the [guest uninstall implementation and subsequent device checks](2026-12-02-ngage-platform-uninstall.md).
+
 The library discovers a platform game from its C: or E: game data, package registry and E32 executable with matching UID. The SIS uninstaller previously looked up an ordinary app registration first. An empty result produced the same error for a real platform installation and an unknown UID.
 
 Ran the stock build 335 ARM64 tester core and the modified native core through the APK's JNI entry points on a USB Retroid Pocket Classic, on a disposable copy of the installed RM-320 N95 profile. Stock listed the platform game (UID 536915939) and immediately returned “This game is no longer registered on this phone” for that same UID. The modified core uses the launcher's executable identification and distinguishes these results before generating a SIS removal plan.

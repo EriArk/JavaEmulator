@@ -19,6 +19,7 @@ final class GameRemoval {
     static final class Plan {
         final long uid, owner;
         final int index;
+        final boolean platform;
         final String[] rows;
         final Set<Long> affected = new LinkedHashSet<>();
         Plan(long uid, String[] rows) throws IOException {
@@ -26,12 +27,14 @@ final class GameRemoval {
             try {
                 if(this.rows.length<8 || this.rows.length>20000) throw new IllegalArgumentException();
                 for(String value:this.rows) if(value==null || value.length()>2048) throw new IllegalArgumentException();
-                owner=identity(this.rows[0]); index=Integer.parseInt(this.rows[1]);
+                owner=identity(this.rows[0]);
+                platform=this.rows[1].startsWith("ngage2/");
+                index=Integer.parseInt(platform ? this.rows[1].substring(7) : this.rows[1]);
                 if(index<0) throw new IllegalArgumentException();
                 int count=Integer.parseInt(this.rows[4]);
                 if(count<1 || count>2048 || 5+count*2>=this.rows.length) throw new IllegalArgumentException();
                 for(int i=5;i<5+count*2;i+=2) if(!affected.add(identity(this.rows[i]))) throw new IllegalArgumentException();
-                if(!affected.contains(uid)) throw new IllegalArgumentException();
+                if(!affected.contains(uid) || (platform && (owner!=uid || count!=1))) throw new IllegalArgumentException();
             } catch(RuntimeException error) { throw new SystemFailure(SystemFailure.Code.REMOVAL_PLAN,error); }
         }
         String description(String phone) {
@@ -65,31 +68,50 @@ final class GameRemoval {
         }
         return plan;
     }
-    void remove(Plan confirmed) throws Exception {
+    private Plan begin(Plan confirmed) throws Exception {
         Plan current=inspect(confirmed.uid);
         if(!Arrays.equals(current.rows,confirmed.rows)) throw new SystemFailure(SystemFailure.Code.PACKAGE_CHANGED);
         String[] before=pending()?strings(read().getJSONArray("before")):backend.apps();
         if(!apps(before).containsAll(current.affected)) throw new SystemFailure(SystemFailure.Code.LIBRARY_CHANGED);
         if(!pending()) write(new JSONObject().put("version",1).put("uid",current.uid)
                 .put("plan",new JSONArray(Arrays.asList(current.rows))).put("before",new JSONArray(Arrays.asList(before))));
+        return current;
+    }
+    void beginPlatform(Plan confirmed) throws Exception {
+        if(!confirmed.platform) throw new SystemFailure(SystemFailure.Code.PACKAGE_CHANGED);
+        begin(confirmed);
+    }
+    void remove(Plan confirmed) throws Exception {
+        if(confirmed.platform) throw new SystemFailure(SystemFailure.Code.PACKAGE_CHANGED);
+        Plan current=begin(confirmed);
         backend.remove(current.uid,current.owner,current.index);
         backend.reload();
         if(!recover()) throw new SystemFailure(SystemFailure.Code.REMOVAL_INCOMPLETE);
     }
     /** Reconcile an interrupted operation only when every intended app is absent and all others remain. */
-    boolean recover() throws Exception {
-        if(!pending()) return false;
+    boolean recover() throws Exception { return recoverUid()!=0; }
+    long recoverUid() throws Exception {
+        if(!pending()) return 0;
         JSONObject saved=read(); Plan plan=plan(saved);
         Set<Long> expected=apps(strings(saved.getJSONArray("before")));
         String[] fresh=backend.apps(); Set<Long> actual=apps(fresh);
-        for(long uid:plan.affected) if(actual.contains(uid)) return false;
-        if(!backend.complete(plan)) return false;
+        for(long uid:plan.affected) if(actual.contains(uid)) {
+            // Leaving the guest confirmation or losing the Android process before
+            // deletion must not lock the phone. Recheck the original inventory.
+            if(plan.platform && actual.containsAll(expected)
+                    && Arrays.equals(plan.rows,backend.inspect(plan.uid))) clear();
+            return 0;
+        }
+        if(!backend.complete(plan)) return 0;
         expected.removeAll(plan.affected);
         if(!actual.containsAll(expected)) throw new SystemFailure(SystemFailure.Code.OTHER_APPS_MISSING);
         backend.publish(fresh,plan.affected);
+        clear();
+        return plan.uid;
+    }
+    private void clear() throws IOException {
         journal.delete();
         if(pending()) throw new SystemFailure(SystemFailure.Code.RECOVERY_NOT_CLEARED);
-        return true;
     }
     private Plan plan(JSONObject saved) throws Exception {
         if(saved.getInt("version")!=1) throw new SystemFailure(SystemFailure.Code.RECOVERY_UNSUPPORTED);

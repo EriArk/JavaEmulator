@@ -169,4 +169,7 @@
   <string name="native_type_ngage2">N-Gage 2.0-Spiel</string>
   <string name="native_system_import_counts">Hinzugefügt: %1$d / Bereits verfügbar: %2$d</string>
   <string name="native_system_import_errors">Hinzugefügt: %1$d / Bereits verfügbar: %2$d\nNicht importiert:\n%3$s</string>
+  <string name="ngage_open_my_games">N-Gage öffnen</string>
+  <string name="ngage_removal_instructions">Öffne auf %2$s „My Games“, markiere %1$s und wähle „Options → Delete Game“. Prüfe vor dem Bestätigen den Titel. Das Spiel und seine Spielstände werden gelöscht. Du kannst dieses Telefon vorher sichern. Kehre anschließend zu AbyssME zurück.</string>
+  <string name="ngage_game_kept">Das ausgewählte Spiel ist weiterhin installiert.</string>
 </resources>

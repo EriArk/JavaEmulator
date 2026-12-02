@@ -28,7 +28,7 @@ public class GameRemovalTest {
         public boolean complete(GameRemoval.Plan p) { return complete; }
         public void publish(String[] values,Set<Long> affected) throws IOException {
             if(publishFail)throw new IOException("Disk full");
-            assertEquals(new HashSet<>(Arrays.asList(10L,11L)),affected); publishes++;
+            assertEquals(plan[1].startsWith("ngage2/") ? Collections.singleton(10L) : new HashSet<>(Arrays.asList(10L,11L)),affected); publishes++;
         }
     }
     @Before public void setup() throws Exception {
@@ -36,6 +36,29 @@ public class GameRemovalTest {
         backend=new Fake(); removal=new GameRemoval(root,PHONE,backend);
     }
     @After public void cleanup() throws Exception { PhoneBackupTest.remove(root); }
+    @Test public void leavingGuestWithoutDeletingClearsJournalOnReopen() throws Exception {
+        backend.plan=new String[]{"10","ngage2/0","Game","1","1","10","Game","c:\\game.exe"};
+        removal.beginPlatform(removal.inspect(10));
+        assertTrue(removal.pending());
+        assertEquals(0,backend.removals);
+        assertFalse(new GameRemoval(root,PHONE,backend).recover());
+        assertFalse(removal.pending());
+        assertEquals(0,backend.publishes);
+    }
+    @Test public void guestDeletionPublishesOnlyAfterInventoryAndNeighborsPass() throws Exception {
+        backend.plan=new String[]{"10","ngage2/0","Game","1","1","10","Game","c:\\game.exe"};
+        removal.beginPlatform(removal.inspect(10));
+        backend.apps=new String[]{"20","Other","Symbian"};
+        backend.complete=false;
+        assertFalse(removal.recover());
+        backend.complete=true;
+        try { removal.recover(); fail(); } catch(IOException expected) { }
+        backend.apps=new String[]{"11","Second","Symbian","20","Other","Symbian"};
+        assertEquals(10L,new GameRemoval(root,PHONE,backend).recoverUid());
+        assertFalse(removal.pending());
+        assertEquals(1,backend.publishes);
+        assertEquals(0,backend.removals);
+    }
     @Test public void previewIsReadOnlyAndSuccessRemovesWholePackageOnly() throws Exception {
         GameRemoval.Plan plan=removal.inspect(10); assertEquals(0,backend.removals); assertFalse(removal.pending());
         assertTrue(plan.description("N95 / RM-320").contains("Second"));

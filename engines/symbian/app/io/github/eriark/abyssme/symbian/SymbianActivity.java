@@ -63,6 +63,7 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
     private Runnable afterTask;
     private boolean hasPendingImport;
     private boolean installingInGuest;
+    private SystemFileCatalog.Entry removingInGuest;
     private boolean directLaunch;
     private SymbianLibraryIndex libraryIndex;
     private SymbianSessionUi sessionUi;
@@ -153,14 +154,15 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
             String selectedSystem = getIntent().getStringExtra(SymbianLibraryIndex.SYSTEM_EXTRA);
             if (selectedSystem != null) {
                 SystemFileCatalog.Entry entry = catalog.read(selectedSystem);
-                openSystem(entry,getIntent().getBooleanExtra(SymbianLibraryIndex.REMOVE_EXTRA,false));
+                long recovered=openSystem(entry,getIntent().getBooleanExtra(SymbianLibraryIndex.REMOVE_EXTRA,false));
                 if(getIntent().getBooleanExtra(SymbianLibraryIndex.REMOVE_EXTRA,false)) {
                     long uid=getIntent().getLongExtra(SymbianLibraryIndex.UID_EXTRA,0);
                     // Remove the launch request before showing any dialog or handling an error.
                     getIntent().removeExtra(SymbianLibraryIndex.REMOVE_EXTRA);
                     getIntent().removeExtra(SymbianLibraryIndex.UID_EXTRA);
                     directLaunch=false;
-                    reviewRemoval(entry,uid);
+                    if(uid!=0 && uid==recovered) showRemovalComplete(entry);
+                    else reviewRemoval(entry,uid);
                     return;
                 }
                 if (getIntent().hasExtra(SymbianLibraryIndex.UID_EXTRA)) {
@@ -729,7 +731,7 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
     private void openSystem(SystemFileCatalog.Entry entry) throws Exception {
         openSystem(entry,false);
     }
-    private void openSystem(SystemFileCatalog.Entry entry,boolean removalReview) throws Exception {
+    private long openSystem(SystemFileCatalog.Entry entry,boolean removalReview) throws Exception {
         checkImportOpen();
         Emulator.stopSession();
         runtimeRoot = catalog.runtime(entry);
@@ -738,9 +740,10 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
         catalog.activate(entry);
         PhoneScreenOptions.record(io.github.eriark.abyssme.storage.StoragePaths.phones(SymbianActivity.this), entry.id, Emulator.guestScreenOptions());
         GameRemoval removal=removal(entry);
-        removal.recover();
+        long recovered=removal.recoverUid();
         if(removal.pending() && !removalReview)
             throw new IOException(getString(R.string.native_pending_removal));
+        return recovered;
     }
     private GameRemoval removal(SystemFileCatalog.Entry entry) throws IOException {
         String runtime=catalog.runtime(entry).getAbsolutePath();
@@ -763,20 +766,32 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
         afterTask=() -> {
             GameMenuDialog menu=dialog(getString(R.string.native_removal_title));
             menu.confirmationPage(getString(R.string.native_removal_title));
-            menu.message(SystemTransferText.removal(this,plan,entry.label()+" ["+entry.id.substring(0,8)+"]"));
+            String phone=entry.label()+" ["+entry.id.substring(0,8)+"]";
+            menu.message(plan.platform ? getString(R.string.ngage_removal_instructions,plan.rows[2],phone)
+                    : SystemTransferText.removal(this,plan,phone));
             menu.setBackAction(() -> { menu.dismiss(); finish(); });
             menu.action(getString(R.string.system_cancel),0,() -> { menu.dismiss(); finish(); });
             menu.action(getString(R.string.native_backup_this_phone),android.R.drawable.ic_menu_save,() -> { menu.dismiss(); requestPhoneBackup(entry); });
-            menu.action(getString(R.string.native_uninstall),android.R.drawable.ic_menu_delete,() -> {
+            menu.action(getString(plan.platform ? R.string.ngage_open_my_games : R.string.native_uninstall),android.R.drawable.ic_menu_delete,() -> {
                 menu.dismiss(); task(getString(R.string.native_uninstalling),() -> {
                     if(running) throw new IOException(getString(R.string.native_close_before_removal));
                     openSystem(entry,true);
+                    if(plan.platform) {
+                        removal(entry).beginPlatform(plan);
+                        removingInGuest=entry;
+                        afterTask=() -> play(GameInstallFlow.PLATFORM_UID);
+                        return;
+                    }
                     removal(entry).remove(plan);
-                    refresh(getString(R.string.native_uninstalled_from,entry.displayName()));
-                    afterTask=() -> notice(getString(R.string.native_uninstalled), getString(R.string.native_uninstalled_body,entry.displayName()),getString(R.string.system_library),this::finish,getString(R.string.system_close));
+                    showRemovalComplete(entry);
                 });
             });
         };
+    }
+    private void showRemovalComplete(SystemFileCatalog.Entry entry) throws IOException {
+        refresh(getString(R.string.native_uninstalled_from,entry.displayName()));
+        afterTask=() -> notice(getString(R.string.native_uninstalled),getString(R.string.native_uninstalled_body,entry.displayName()),
+                getString(R.string.system_library),this::finish,getString(R.string.system_close));
     }
     private void checkImportOpen() throws java.io.InterruptedIOException {
         if (closing) throw new java.io.InterruptedIOException(getString(R.string.native_import_paused));
@@ -1351,6 +1366,20 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
             if (log.isFile()) Files.copy(log.toPath(), new File(runtimeRoot, "last-session.log").toPath(),
                     java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             Emulator.prepare(runtimeRoot.getAbsolutePath());
+            if(removingInGuest != null) {
+                SystemFileCatalog.Entry entry=removingInGuest;
+                removingInGuest=null;
+                GameRemoval operation=removal(entry);
+                boolean removed=operation.recover();
+                if(operation.pending()) throw new SystemFailure(SystemFailure.Code.REMOVAL_INCOMPLETE);
+                if(removed) showRemovalComplete(entry);
+                else {
+                    refresh(null);
+                    afterTask=() -> notice(getString(R.string.native_removal_title),getString(R.string.ngage_game_kept),
+                            getString(R.string.system_library),this::finish,getString(R.string.system_close));
+                }
+                return;
+            }
             refresh(Emulator.lastGuestExit == null ? null : getString(R.string.native_game_stopped,Emulator.lastGuestExit));
             if (directLaunch) {
                 directLaunch = false;

@@ -35,6 +35,7 @@ bool owns(const package::object &pkg, apa_app_registry &app) {
     return false;
 }
 struct plan {
+    bool platform = false;
     package::object *owner = nullptr;
     std::vector<std::string> rows;
     std::set<std::u16string> files;
@@ -51,12 +52,83 @@ plan inspect(JNIEnv *env, jlong uid, const std::string &runtime) {
     auto *apps = kernel->get_by_name<applist_server>(get_app_list_server_name_by_epocver(kernel->get_epoc_version()));
     require(uid != 0x20007b39, "System and platform applications cannot be removed here");
     auto *packages = sys->get_packages(); require(packages, "Package registry is unavailable");
-    if (abyssme::has_ngage_game_data(*io, uid)) {
-        for (const auto &[key, pkg] : *packages) {
-            if (pkg.uid == uid && !abyssme::ngage_game_executable(*io, pkg).empty())
-                throw std::runtime_error("This game is installed through N-Gage 2.0. AbyssME cannot uninstall it from the library yet");
+    auto contained = [&](const std::u16string &guest) {
+        const auto raw = io->get_raw_path(guest);
+        require(raw.has_value(), "A package drive is unavailable");
+        const auto host = fs::absolute(common::ucs2_to_utf8(*raw)).lexically_normal();
+        const auto drives = root / "data" / "drives";
+        const auto relative = host.lexically_relative(drives);
+        require(!relative.empty() && *relative.begin() != ".." && !relative.is_absolute(),
+            "A package path points outside this phone. Removal was blocked");
+        auto current = root;
+        for (const auto &part : host.lexically_relative(root)) {
+            current /= part;
+            require(!fs::is_symlink(fs::symlink_status(current)),
+                "A package path crosses a symbolic link. Removal was blocked");
         }
-        throw std::runtime_error("N-Gage 2.0 data exists for this game ID, but its installation could not be verified. Nothing was removed");
+        return fs::weakly_canonical(host);
+    };
+    if (abyssme::has_ngage_game_data(*io, uid)) {
+        plan guest;
+        for (auto &[key, pkg] : *packages) {
+            if (pkg.uid != uid) continue;
+            require(!guest.owner, "Multiple packages have this game ID");
+            guest.owner = &pkg;
+        }
+        require(guest.owner && !abyssme::ngage_game_executable(*io, *guest.owner).empty(),
+            "N-Gage 2.0 data exists for this game ID, but its installation could not be verified. Nothing was removed");
+        auto &pkg = *guest.owner;
+        require(!pkg.in_rom && pkg.embedded_packages.empty(),
+            "This platform game is protected or includes another package");
+        require(apps && apps->get_registration(0x20007b39), "The N-Gage 2.0 application is unavailable on this phone");
+
+        // The guest owns the purchase and achievement databases. Only the guest
+        // may perform this operation. The host inventory is for verification.
+        guest.platform = true;
+        std::set<fs::path> installed;
+        for (const auto &file : pkg.file_descriptions) {
+            if (file.operation != static_cast<int>(loader::ss_op::install)
+                    && file.operation != static_cast<int>(loader::ss_op::undefined)) continue;
+            const auto path = fold(file.target);
+            if (!abyssme::remove_concrete_target(path, false, package::is_valid_target_path,
+                    [](const auto &) { return false; })) continue;
+            const auto host = contained(path);
+            if (!io->exist(path)) continue; // Consumed platform import resources.
+            require(fs::is_regular_file(host), "Invalid installed platform game file");
+            installed.insert(host);
+            guest.files.insert(path);
+        }
+        for (const auto &[key, other] : *packages) {
+            if (&pkg == &other) continue;
+            for (const auto &file : other.file_descriptions) {
+                const auto path = fold(file.target);
+                if (path.empty() || !io->exist(path)) continue;
+                const auto raw = io->get_raw_path(path);
+                require(!raw || !installed.count(fs::weakly_canonical(common::ucs2_to_utf8(*raw))),
+                    "Another installed package shares a game file");
+            }
+        }
+        const auto title = common::ucs2_to_utf8(pkg.package_name);
+        guest.rows = {std::to_string(uid), "ngage2/" + std::to_string(pkg.index), title,
+            std::to_string(pkg.version.major) + "." + std::to_string(pkg.version.minor) + "." + std::to_string(pkg.version.build),
+            "1", std::to_string(uid), title};
+        for (const auto &path : guest.files) guest.rows.push_back(common::ucs2_to_utf8(path));
+        char hex_uid[9];
+        snprintf(hex_uid,sizeof(hex_uid),"%08x",pkg.uid);
+        for (const auto drive : {u'c', u'e'}) {
+            const auto prefix=std::u16string(1,drive) + u":\\private\\";
+            const auto marker=prefix + u"20007b39\\game" + common::utf8_to_ucs2(std::to_string(uid));
+            for (const auto &dir : {marker, prefix + common::utf8_to_ucs2(hex_uid)}) {
+                const auto host=contained(dir);
+                if (fs::exists(host)) {
+                    require(fs::is_directory(host),"The game data path is not a directory");
+                    for (const auto &item : fs::recursive_directory_iterator(host))
+                        require(!item.is_symlink(),"Game data crosses a symbolic link");
+                }
+                guest.rows.push_back(common::ucs2_to_utf8(dir));
+            }
+        }
+        return guest;
     }
     require(apps, "Application registry is unavailable");
     auto *app = apps->get_registration(static_cast<std::uint32_t>(uid));
@@ -85,22 +157,6 @@ plan inspect(JNIEnv *env, jlong uid, const std::string &runtime) {
     require(!pkg.file_descriptions.empty(), "The package has no reliable file inventory");
     std::set<epoc::uid> sids;
     std::set<fs::path> host_files;
-    auto contained = [&](const std::u16string &guest) {
-        const auto raw = io->get_raw_path(guest);
-        require(raw.has_value(), "A package drive is unavailable");
-        const auto host = fs::absolute(common::ucs2_to_utf8(*raw)).lexically_normal();
-        const auto drives = root / "data" / "drives";
-        const auto relative = host.lexically_relative(drives);
-        require(!relative.empty() && *relative.begin() != ".." && !relative.is_absolute(),
-            "A package path points outside this phone. Removal was blocked");
-        auto current = root;
-        for (const auto &part : host.lexically_relative(root)) {
-            current /= part;
-            require(!fs::is_symlink(fs::symlink_status(current)),
-                "A package path crosses a symbolic link. Removal was blocked");
-        }
-        return fs::weakly_canonical(host);
-    };
     // Only an installed executable can establish ownership of a private tree.
     // Validate each of these targets in the main pass before executing the plan.
     std::set<std::u16string> owned_private;
@@ -243,7 +299,7 @@ Java_com_github_eka2l1_emu_Emulator_removalComplete(JNIEnv *env, jclass, jobject
         require(fs::canonical(text(env,runtime)) == fs::canonical(fs::current_path()), "The selected phone has changed");
         const int size=env->GetArrayLength(rows); require(size>=8 && size<=20000, "Invalid uninstall record");
         auto value=[&](int i) { auto item=static_cast<jstring>(env->GetObjectArrayElement(rows,i)); auto s=text(env,item); env->DeleteLocalRef(item); return s; };
-        const auto owner=std::stoul(value(0)); const auto index=std::stoi(value(1)); const auto count=std::stoi(value(4));
+        const auto owner=std::stoul(value(0)); const auto field=value(1); const auto index=std::stoi(field.rfind("ngage2/",0)==0 ? field.substr(7) : field); const auto count=std::stoi(value(4));
         require(count>0 && count<=2048 && 5+count*2<size, "Invalid uninstall inventory");
         if(state->symsys->get_packages()->package(owner,index)) return false;
         for(int i=5+count*2;i<size;i++) if(state->symsys->get_io_system()->exist(common::utf8_to_ucs2(value(i)))) return false;
@@ -265,6 +321,7 @@ extern "C" JNIEXPORT void JNICALL
 Java_com_github_eka2l1_emu_Emulator_uninstallGame(JNIEnv *env, jclass, jlong uid, jlong owner, jint index, jstring runtime) {
     try {
         auto result = inspect(env, uid, text(env, runtime));
+        require(!result.platform, "Open the N-Gage application to uninstall this title");
         require(result.owner->uid == owner && result.owner->index == index, "Package ownership changed. Review removal again");
         auto *sys = state->symsys.get();
         auto approved = *result.owner;

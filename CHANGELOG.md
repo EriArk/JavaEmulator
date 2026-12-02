@@ -10,9 +10,9 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
-## 2026-12-02 - N-Gage 2.0 uninstall diagnostics
+## 2026-12-02 - Uninstall N-Gage 2.0 games from a virtual phone
 
-**Unreleased source.** Selecting an installed platform game now explains that AbyssME cannot uninstall it from the library yet. Incomplete installations and unknown IDs have separate messages. Ordinary SIS games retain their uninstall preview. [Retroid comparison and issue review](docs/checks/2026-12-02-platform-bug-triage.md)
+**Unreleased.** Open the game's removal action to review the selected phone, then confirm deletion in the N-Gage manager. AbyssME checks that the package and its files disappeared and the other games remain before refreshing the library. The installer also resolves the legacy achievement metadata path against the active phone during reinstall. [5320 and N95 device checks](docs/checks/2026-12-02-ngage-platform-uninstall.md)
 
 ## 2026-12-01 - Docked game toolbar and new launcher icon in Beta 2 build 335
 

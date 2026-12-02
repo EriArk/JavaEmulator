@@ -16,9 +16,9 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## N-Gage 2.0 uninstall diagnostics (2026-12-02, unreleased source)
+## N-Gage 2.0 uninstall (2026-12-02, unreleased)
 
-The library now recognizes an installed N-Gage 2.0 game during uninstall inspection even when the virtual phone has no standalone application registration for it. A stock/candidate comparison on a copied N95 on Retroid reproduced the misleading error and verified the new diagnosis. Platform-managed uninstall and the exact Brothers in Arms case on Nokia 5320 remain open. [Bug queue and device results](checks/2026-12-02-platform-bug-triage.md)
+The game's removal review opens the N-Gage manager on the selected phone. After the guest deletes the title, AbyssME verifies removal before updating its shelf. Age of Empires III and Asphalt 3 were exercised on disposable phones on Retroid, including Nokia 5320. The exact Brothers in Arms report still needs verification. The private Retroid build includes the change. [Workflow and device results](checks/2026-12-02-ngage-platform-uninstall.md) · [Bug queue](checks/2026-12-02-platform-bug-triage.md)
 
 ## 0.9.0 Beta 2 (2026-12-01)
 

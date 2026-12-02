@@ -26,11 +26,12 @@ public final class NgageRemovalProbe {
         Method inspect = emulator.getMethod("inspectRemoval", long.class, String.class);
         try {
             String[] plan = (String[]) inspect.invoke(null, uid, args[2]);
-            if (!expected.equals("sis") || plan.length < 8) throw new AssertionError("Unexpected plan for " + uid);
+            if (plan.length < 8 || !(expected.equals("sis") || expected.equals("platform"))
+                    || plan[1].startsWith("ngage2/") != expected.equals("platform"))
+                throw new AssertionError("Unexpected plan for " + uid);
         } catch (InvocationTargetException error) {
             String diagnostic;
             switch (expected) {
-                case "platform": diagnostic = "installed through N-Gage 2.0"; break;
                 case "marker-only": diagnostic = "its installation could not be verified"; break;
                 case "package-only": diagnostic = "its game registration could not be verified"; break;
                 case "missing": diagnostic = "No matching installation was found"; break;

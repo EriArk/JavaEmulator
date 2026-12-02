@@ -413,7 +413,10 @@ void abyss_prepare_ngage_metadata(io_system *io, const std::u16string &guest_pat
     if (!method) { env->ExceptionClear(); return; }
     std::string runtime;
     if (!common::get_current_directory(runtime)) return;
-    const auto path = env->NewStringUTF(common::ucs2_to_utf8(*raw).c_str());
+    // The VFS may return a path relative to the native phone directory.
+    // Android's Java file APIs can resolve it against a different working directory.
+    const auto metadata = (std::filesystem::path(runtime) / common::ucs2_to_utf8(*raw)).lexically_normal();
+    const auto path = env->NewStringUTF(metadata.c_str());
     const auto backup = env->NewStringUTF((runtime + "/compatibility-backups").c_str());
     env->CallStaticVoidMethod(cls, method, path, backup);
     env->DeleteLocalRef(path);

@@ -166,4 +166,7 @@
     <string name="native_type_ngage2">N-Gage 2.0 游戏</string>
     <string name="native_system_import_counts">已添加：%1$d / 已有：%2$d</string>
     <string name="native_system_import_errors">已添加：%1$d / 已有：%2$d\n未导入：\n%3$s</string>
+  <string name="ngage_open_my_games">打开 N-Gage</string>
+  <string name="ngage_removal_instructions">在 %2$s 上打开 My Games，选中 %1$s，然后选择 Options → Delete Game。确认前请核对游戏名称。游戏及其存档将被删除。你可以先备份这部手机。完成后返回 AbyssME。</string>
+  <string name="ngage_game_kept">所选游戏仍已安装。</string>
 </resources>
