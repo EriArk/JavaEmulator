@@ -7,6 +7,7 @@ public final class Emulator {
     static { System.loadLibrary("abysssymbian"); }
     public interface Host {
         void exited();
+        default void openNgageAfterFailure() { exited(); }
         void question(String text, String yes, String no);
         void input(String text, int maxLength);
         void closeInput();
@@ -15,6 +16,7 @@ public final class Emulator {
     public static volatile String lastGuestExit;
     public static void guestExited(String reason) { lastGuestExit = reason; exitInstance(); }
     public static ClassLoader getAppClassLoader() { return Emulator.class.getClassLoader(); }
+    public static void ngageGameFailed() { Host h = host; if (h != null) h.openNgageAfterFailure(); }
     public static void exitInstance() { Host h = host; if (h != null) h.exited(); }
     public static void showQuestionDialog(String text, String yes, String no) {
         Host h = host;

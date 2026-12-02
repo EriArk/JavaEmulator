@@ -537,7 +537,13 @@ Java_com_github_eka2l1_emu_Emulator_launchGame(JNIEnv *, jclass, jint uid) {
     if (!reg) return false;
     eka2l1::epoc::apa::command_line command;
     command.launch_cmd_ = eka2l1::epoc::apa::command_create;
-    const bool started = apps->launch_app(*reg, command, nullptr, [](eka2l1::kernel::process *process) {
+    // A platform-only game may leave its display worker alive after its main
+    // thread exits with an error. In that case the process exit never arrives.
+    const bool platform_game = reg == &package_reg && apps->get_registration(0x20007b39);
+    auto recovering = std::make_shared<bool>(false);
+    eka2l1::kernel::uid main_thread = 0;
+    const bool started = apps->launch_app(*reg, command, &main_thread, [recovering](eka2l1::kernel::process *process) {
+        if (*recovering) return;
         const auto reason = eka2l1::common::ucs2_to_utf8(process->get_exit_category()) + " (" + std::to_string(process->get_exit_reason()) + ")";
         __android_log_print(ANDROID_LOG_INFO, "AbyssSymbian", "Guest exit: %s", reason.c_str());
         if (eka2l1::log::spd_logger) eka2l1::log::spd_logger->flush();
@@ -548,6 +554,20 @@ Java_com_github_eka2l1_emu_Emulator_launchGame(JNIEnv *, jclass, jint uid) {
         env->CallStaticVoidMethod(cls, method, text);
         env->DeleteLocalRef(text);
     });
+    if (started && platform_game) {
+        kernel->register_thread_kill_callback([main_thread, recovering](eka2l1::kernel::thread *thread,
+                const std::string &category, std::int32_t reason) {
+            if (thread->unique_id() != main_thread || reason == 0 || *recovering
+                    || thread->owning_process()->get_thread_count() <= 1) return;
+            *recovering = true;
+            __android_log_print(ANDROID_LOG_WARN, "AbyssSymbian",
+                    "N-Gage game main thread exited: %s (%d)", category.c_str(), reason);
+            auto *env = eka2l1::common::jni::environment();
+            auto cls = eka2l1::common::jni::find_class("com/github/eka2l1/emu/Emulator");
+            auto method = env->GetStaticMethodID(cls, "ngageGameFailed", "()V");
+            env->CallStaticVoidMethod(cls, method);
+        });
+    }
     return started;
 }
 

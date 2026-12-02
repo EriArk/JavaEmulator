@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-02 - Recover a failed N-Gage 2.0 launch
+
+**Unreleased.** AbyssME opens the Nokia launcher if a platform game’s main thread fails while its display worker is still alive. The launcher is also available from the game’s library actions. [N95 and LCD checks](docs/checks/2026-12-02-ngage-cold-launch.md)
+
 ## 2026-12-02 - Ghost Recon 2 startup verification
 
 **Verification of build 335.** The previously reported black screen did not recur with the original SE 128×160 JAR on either the private Retroid build or the published APK. [Cold launches and Mission 1](docs/checks/2026-12-02-ghost-recon-startup.md)

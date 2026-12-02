@@ -101,6 +101,8 @@
   <string name="native_no_card">This system has no memory card</string>
   <string name="native_staged_changed">The staged game package has changed</string>
   <string name="native_close_running_removal">Close the running Symbian game before uninstalling. No game was stopped or removed</string>
+  <string name="ngage_game_failed_open_launcher">The game stopped. Select it in the N-Gage launcher to play.</string>
+  <string name="library_open_platform_launcher">Open %1$s launcher</string>
   <string name="native_game_not_installed">This game is no longer installed on its selected phone</string>
   <string name="native_install_failed">Installation failed (%1$d). Your game import has been kept.</string>
   <plurals name="native_components_count">

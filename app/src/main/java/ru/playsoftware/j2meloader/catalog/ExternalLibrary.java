@@ -101,6 +101,7 @@ public final class ExternalLibrary {
         public String archiveTitle() { return importedTitle; }
         public int platformId() { return getAuthor() != null && getAuthor().toLowerCase(Locale.ROOT).contains("n-gage") ? 4 : 3; }
         public abstract void launch(Activity activity, boolean systemSettings);
+        public android.content.Intent platformLauncher(Context context) { return null; }
         public void removePackage() throws IOException { throw new IOException("Use the system uninstall screen"); }
         public abstract void favorite();
         public abstract void rename(String title) throws java.io.IOException;

@@ -80,6 +80,12 @@ public final class SymbianLauncherLibrary implements ExternalLibrary.Provider {
             PhoneLibraryTitles.rename(files, entry.system, entry.uid, title);
             setTitle(title.trim());
         }
+        @Override public Intent platformLauncher(Context context) {
+            if (!"N-Gage 2.0".equals(entry.platform)) return null;
+            return new Intent(context, SymbianActivity.class)
+                    .putExtra(SymbianLibraryIndex.SYSTEM_EXTRA, entry.system)
+                    .putExtra(SymbianActivity.OPEN_NGAGE_LAUNCHER, true);
+        }
         @Override public void launch(Activity activity, boolean settings) {
             Intent intent = new Intent(activity, SymbianActivity.class).putExtra(SymbianLibraryIndex.SYSTEM_EXTRA, entry.system);
             if (!settings) {

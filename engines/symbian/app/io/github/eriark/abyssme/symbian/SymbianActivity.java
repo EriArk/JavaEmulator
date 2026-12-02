@@ -47,6 +47,7 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
     private AlertDialog inputDialog;
     private GameMenuDialog systemChoice;
     private String[] devices = new String[0];
+    static final String OPEN_NGAGE_LAUNCHER = "symbian.openNgageLauncher";
     private String[] apps = new String[0];
     private SystemFileCatalog catalog;
     private File runtimeRoot;
@@ -163,6 +164,16 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
                     directLaunch=false;
                     if(uid!=0 && uid==recovered) showRemovalComplete(entry);
                     else reviewRemoval(entry,uid);
+                    return;
+                }
+                if (getIntent().getBooleanExtra(OPEN_NGAGE_LAUNCHER, false)) {
+                    refresh(getString(R.string.native_starting_game));
+                    String launcher = Integer.toString(GameInstallFlow.PLATFORM_UID);
+                    boolean installed = false;
+                    for (int i = 0; i + 1 < apps.length; i += 2) installed |= launcher.equals(apps[i]);
+                    if (!installed) throw new IOException(getString(R.string.system_ngage2_needed_body));
+                    directLaunch = true;
+                    afterTask = () -> play(GameInstallFlow.PLATFORM_UID);
                     return;
                 }
                 if (getIntent().hasExtra(SymbianLibraryIndex.UID_EXTRA)) {
@@ -1448,6 +1459,18 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
             ekaTransfer=null; ekaQueue=null;
         });
         super.onDestroy();
+    }
+    @Override public void openNgageAfterFailure() {
+        long generation = sessionGeneration;
+        runOnUiThread(() -> {
+            if (closing || !running || returnRequested || generation != sessionGeneration) return;
+            Runnable recover = () -> {
+                if (closing || !running || generation != sessionGeneration) return;
+                Toast.makeText(this, R.string.ngage_game_failed_open_launcher, Toast.LENGTH_LONG).show();
+                restartGame(GameInstallFlow.PLATFORM_UID);
+            };
+            if (busy) afterTask = recover; else recover.run();
+        });
     }
     @Override public void exited() {
         long generation = sessionGeneration;

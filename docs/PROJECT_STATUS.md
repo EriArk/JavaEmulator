@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## N-Gage 2.0 launch recovery (2026-12-02, unreleased)
+
+A failed direct launch can leave a display worker running after the game has stopped. The private Retroid build can reopen the Nokia launcher on the same virtual phone. Asphalt 3 reached a race after LCD preset changes. The reporter’s exact game remains unidentified. [N95 device check](checks/2026-12-02-ngage-cold-launch.md)
+
 ## Java ME Ghost Recon 2 startup (2026-12-02)
 
 The reported 128×160 edition reached its sound prompt on 12 cold Retroid launches and six launches of the public build on a phone emulator. Mission 1 responded to directional input on Retroid. [Device checks](checks/2026-12-02-ghost-recon-startup.md)

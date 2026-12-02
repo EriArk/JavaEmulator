@@ -1350,8 +1350,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     private void populateGameActions(GameMenuDialog dialog, AppItem item) {
         dialog.page(getString(R.string.library_actions));
         dialog.primaryAction(getString(R.string.library_play), android.R.drawable.ic_media_play, () -> { dialog.dismiss(); startApp(item, false); });
-        if (!(item instanceof ExternalLibrary.Item))
+        if (item instanceof ExternalLibrary.Item) {
+            Intent launcher = ((ExternalLibrary.Item) item).platformLauncher(requireContext());
+            if (launcher != null) dialog.action(getString(R.string.library_open_platform_launcher, item.getAuthor()),
+                    android.R.drawable.ic_media_play, () -> { dialog.dismiss(); startActivity(launcher); });
+        } else {
             ru.playsoftware.j2meloader.multiplayer.PlayTogether.action(dialog, item.getPathExt(), this::startActivity);
+        }
         if (!(item instanceof ExternalLibrary.Item) || ((ExternalLibrary.Item) item).supportsGameSettings()) {
             dialog.action(getString(R.string.game_display), R.drawable.ic_quick_size, () -> showCardSettings(dialog, item, false));
             dialog.action(getString(R.string.game_controls), R.drawable.ic_action_keyboard, () -> showCardSettings(dialog, item, true));
