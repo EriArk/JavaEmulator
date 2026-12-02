@@ -40,6 +40,10 @@
 - (void)setStatusBarHidden:(BOOL)hidden;
 - (void)setStatusBarOrientation:(NSInteger)orientation;
 @end
+@interface UIView (Autoresizing)
+- (void)setAutoresizingMask:(NSUInteger)mask;
+- (void)setAutoresizesSubviews:(BOOL)enabled;
+@end
 @interface UIImageView (Frames)
 - (void)setAnimationImages:(NSArray *)images;
 - (void)setAnimationDuration:(double)duration;
@@ -249,6 +253,90 @@ static void waveStream(void) {
     for (unsigned i = 0; i < sizeof(wave); ++i) CHECK(!parse(stream, 1, wave + i, 0));
     CHECK(received == 4 && ready == 1 && !close(stream));
 }
+static void bitmapAndLocale(void) {
+    void *(*deviceRGB)(void) = dlsym(RTLD_DEFAULT, "CGColorSpaceCreateDeviceRGB");
+    CGContextRef (*context)(void *, size_t, size_t, size_t, size_t, void *, unsigned) =
+        dlsym(RTLD_DEFAULT, "CGBitmapContextCreate");
+    CGImageRef (*snapshot)(CGContextRef) = dlsym(RTLD_DEFAULT, "CGBitmapContextCreateImage");
+    CGDataProviderRef (*provider)(CGImageRef) = dlsym(RTLD_DEFAULT, "CGImageGetDataProvider");
+    void (*releaseImage)(CGImageRef) = dlsym(RTLD_DEFAULT, "CGImageRelease");
+    void (*releaseContext)(CGContextRef) = dlsym(RTLD_DEFAULT, "CGContextRelease");
+    void (*releaseColor)(void *) = dlsym(RTLD_DEFAULT, "CGColorSpaceRelease");
+    unsigned char bgra[] = {1,2,3,128,7,7,7,7,4,5,6,255,7,7,7,7};
+    unsigned char rgba[] = {3,2,1,128,6,5,4,255};
+    void *rgb = deviceRGB();
+    CGContextRef c = context(bgra, 1, 2, 8, 8, rgb, 0x2002);
+    CHECK(c);
+    CGImageRef image = snapshot(c);
+    CHECK(image);
+    bgra[2] = 0;
+    CFDataRef bytes = CGDataProviderCopyData(provider(image));
+    CHECK(CFDataGetLength(bytes) == sizeof(rgba) && !memcmp(CFDataGetBytePtr(bytes), rgba, sizeof(rgba)));
+    CFRelease(bytes); releaseImage(image); releaseContext(c);
+    unsigned char row[12] = {0};
+    c = context(row, 3, 1, 8, sizeof(row), rgb, 0x2002);
+    CHECK(c);
+    void (*save)(CGContextRef) = dlsym(RTLD_DEFAULT, "CGContextSaveGState");
+    void (*restore)(CGContextRef) = dlsym(RTLD_DEFAULT, "CGContextRestoreGState");
+    void (*translate)(CGContextRef, float, float) = dlsym(RTLD_DEFAULT, "CGContextTranslateCTM");
+    void (*clip)(CGContextRef, CGRect) = dlsym(RTLD_DEFAULT, "CGContextClipToRect");
+    void (*fill)(CGContextRef, CGRect) = dlsym(RTLD_DEFAULT, "CGContextFillRect");
+    void (*color)(CGContextRef, float, float, float, float) = dlsym(RTLD_DEFAULT, "CGContextSetRGBFillColor");
+    CGRect pixel = {{0, 0}, {1, 1}}, all = {{0, 0}, {3, 1}};
+    save(c);
+    translate(c, 1, 0);
+    clip(c, pixel);
+    translate(c, -1, 0);
+    color(c, 1, 0, 0, 1);
+    fill(c, all);
+    CHECK(row[3] == 0 && row[6] == 255 && row[7] == 255 && row[11] == 0);
+    restore(c);
+    color(c, 0, 1, 0, 1);
+    fill(c, all);
+    CHECK(row[1] == 255 && row[5] == 255 && row[9] == 255);
+    releaseContext(c); releaseColor(rgb);
+    id (*canonical)(void *, id) = dlsym(RTLD_DEFAULT, "CFLocaleCreateCanonicalLocaleIdentifierFromString");
+    id locale = canonical(NULL, @"EN-us");
+    CHECK([locale isEqualToString:@"en_US"]);
+    [locale release];
+}
+
+// Guest layouts from CoreAudioTypes.h and AudioQueue.h for the ARM32 ABI.
+typedef struct {
+    double sampleRate;
+    uint32_t id, flags, bytesPerPacket, framesPerPacket, bytesPerFrame, channels, bits, reserved;
+} QueueFormat;
+typedef struct { uint32_t capacity; void *data; uint32_t used; } QueueBuffer;
+typedef struct { double sample; unsigned char other[48]; uint32_t flags, reserved; } QueueTime;
+static void queueCallback(void *context, void *queue, QueueBuffer *buffer) {}
+
+static void queueTimes(void) {
+    int (*create)(const QueueFormat *, __typeof__(&queueCallback), void *, void *, void *, unsigned, void **) =
+        dlsym(RTLD_DEFAULT, "AudioQueueNewOutput");
+    int (*allocate)(void *, unsigned, QueueBuffer **) = dlsym(RTLD_DEFAULT, "AudioQueueAllocateBuffer");
+    int (*append)(void *, QueueBuffer *, unsigned, void *) = dlsym(RTLD_DEFAULT, "AudioQueueEnqueueBuffer");
+    int (*timed)(void *, QueueBuffer *, unsigned, void *, unsigned, unsigned, unsigned, void *, void *, QueueTime *) =
+        dlsym(RTLD_DEFAULT, "AudioQueueEnqueueBufferWithParameters");
+    int (*reset)(void *) = dlsym(RTLD_DEFAULT, "AudioQueueReset");
+    int (*dispose)(void *, bool) = dlsym(RTLD_DEFAULT, "AudioQueueDispose");
+    QueueFormat format = {22050, 'lpcm', 12, 4, 1, 4, 2, 16, 0};
+    QueueBuffer *a, *b;
+    void *queue;
+    QueueTime time;
+    CHECK(create && allocate && append && timed && reset && dispose);
+    CHECK(!create(&format, queueCallback, NULL, NULL, NULL, 0, &queue));
+    CHECK(!allocate(queue, 80, &a) && !allocate(queue, 40, &b));
+    a->used = 32; b->used = 20;
+    CHECK(!append(queue, a, 0, NULL));
+    memset(&time, 0xff, sizeof(time));
+    CHECK(!timed(queue, b, 0, NULL, 0, 0, 0, NULL, NULL, &time));
+    CHECK(time.sample == 8 && time.flags == 1 && !time.reserved);
+    CHECK(!reset(queue));
+    CHECK(!timed(queue, b, 0, NULL, 0, 0, 0, NULL, NULL, &time));
+    CHECK(time.sample == 0 && time.flags == 1);
+    CHECK(!dispose(queue, true));
+}
+
 static void ui(void) {
     UIApplication *app = [UIApplication new];
     [app setStatusBarHidden:NO];
@@ -263,6 +351,16 @@ static void ui(void) {
     bar = [app statusBarFrame];
     CHECK(bar.size.width == 0 && bar.size.height == 0);
     [app setStatusBarOrientation:1];
+    UIView *parent = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 480)];
+    UIView *child = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 480)];
+    [child setAutoresizingMask:18];
+    [parent addSubview:child];
+    [parent setFrame:CGRectMake(0, 0, 480, 320)];
+    CHECK([child frame].size.width == 480 && [child frame].size.height == 320);
+    [parent setAutoresizesSubviews:NO];
+    [parent setBounds:CGRectMake(0, 0, 100, 100)];
+    CHECK([child frame].size.width == 480);
+    [child release]; [parent release];
     UIImageView *view = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 8, 8)];
     UIImage *a = [UIImage imageNamed:@"frame.png"];
     UIImage *b = [UIImage imageNamed:@"other.png"];
@@ -296,6 +394,10 @@ int main(void) {
     NSLog(@"PASS location");
     strings(); NSLog(@"PASS strings");
     providers(); NSLog(@"PASS provider");
+    bitmapAndLocale();
+    extern const double kCFAbsoluteTimeIntervalSince1970;
+    CHECK(kCFAbsoluteTimeIntervalSince1970 == 978307200.0);
+    NSLog(@"PASS bitmap, clipping, locale and epoch");
     NSFileManager *files = [NSFileManager defaultManager];
     NSDictionary *attributes = [files attributesOfItemAtPath:[[NSBundle mainBundle] bundlePath] error:NULL];
     CHECK([(NSString *)[attributes objectForKey:@"NSFileType"] isEqualToString:@"NSFileTypeDirectory"]);
@@ -324,7 +426,7 @@ int main(void) {
     CHECK(input && fgetc(input) == 250 && fclose(input) == 0);
     arm11Load();
     synchronization(); NSLog(@"PASS synchronization and IMP");
-    audio(); waveStream(); NSLog(@"PASS audio");
+    audio(); waveStream(); queueTimes(); NSLog(@"PASS audio");
     ui(); NSLog(@"PASS UIKit");
     [pool drain];
     NSLog(@"ABYSS COMPATIBILITY PASS");

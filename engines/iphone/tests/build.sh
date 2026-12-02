@@ -9,7 +9,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 app="$work/Payload/Compatibility.app"
 mkdir -p "$app"
-clang -target armv7-apple-ios3.0 -marm -fno-stack-protector -nodefaultlibs -Wl,-U,___CFConstantStringClassReference \
+clang -target armv7-apple-ios3.0 -marm -fno-stack-protector -nodefaultlibs -Wl,-U,___CFConstantStringClassReference,-U,_kCFAbsoluteTimeIntervalSince1970 \
     -B"$sdk/usr/bin" --sysroot="$sdk" -I"$src/tests/TestApp_source" \
     "$here/compatibility.m" -lSystem -lobjc -framework Foundation -framework UIKit \
     -framework CoreLocation -framework CoreFoundation -framework CoreGraphics \

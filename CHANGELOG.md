@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-02 - Adventures of Veronica Wright on early iPhone OS
+
+**Unreleased.** Fixed audio-buffer timestamps, locale and time initialization, bitmap drawing and landscape view resizing used by the Adobe AIR game. On Retroid, New Game opened the intro, touch advanced to the farmhouse and the kitchen scale opened its puzzle. [Device check](docs/checks/2026-12-02-veronica.md)
+
 ## 2026-12-02 - Early iPhone OS game startup
 
 **Unreleased.** Fixed Core Location availability queries, borrowed audio-file handles, Objective-C method lookup, guest synchronization, status bar geometry, direct image providers, UTF-16 string construction and image-view animation. Added PCM WAV streaming and native OpenGL ES matrix palette support where the Android GPU exposes it. Checked eight supplied IPAs and a regression app on Retroid. [Results by game](docs/checks/2026-12-02-iphone-compatibility.md)

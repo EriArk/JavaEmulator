@@ -20,6 +20,8 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 The Android ARM64 engine implements the missing APIs reported in #128, #130–134 and #140. The private Retroid build ran the guest regression fixture, reached the first levels in Aeon Racer, Dinosaur Slayer and Pac-Man Remix, recorded Pac-Man audio and started the 3D course tutorial in Ernie Els Golf 2008. [Per-game results and remaining blockers](checks/2026-12-02-iphone-compatibility.md)
 
+A follow-up private build runs Adventures of Veronica Wright 3.0.1 through its intro to the farmhouse scale puzzle. Landscape layout, touch navigation and Android playback capture were checked on Retroid. [Build and device evidence](checks/2026-12-02-veronica.md)
+
 ## Removable library cards (2026-12-02, unreleased)
 
 Each registered card can keep a separate catalogue, saves and virtual phones. Swapping cards can reopen the mounted library automatically. The original library remains available when separate card storage was set up. [Setup and verification](checks/2026-12-02-card-swap.md)

@@ -446,6 +446,182 @@ index 0000000..a06c987
 +    export_c_func!(AudioFileStreamGetProperty(_, _, _, _)),
 +    export_c_func!(AudioFileStreamClose(_)),
 +];
+diff --git a/src/frameworks/audio_toolbox/audio_queue.rs b/src/frameworks/audio_toolbox/audio_queue.rs
+index 2ddaee3..14e2208 100644
+--- a/src/frameworks/audio_toolbox/audio_queue.rs
++++ b/src/frameworks/audio_toolbox/audio_queue.rs
+@@ -31,6 +31,7 @@ use crate::mem::{
+ use crate::objc::msg;
+ use crate::Environment;
+ use std::collections::{HashMap, VecDeque};
++use std::time::Instant;
+ 
+ #[derive(Default)]
+ pub struct State {
+@@ -66,6 +67,10 @@ struct AudioQueueHostObject {
+     /// the nth item in this queue must also be the nth item in the OpenAL
+     /// queue, though the OpenAL queue may be shorter.
+     buffer_queue: VecDeque<AudioQueueBufferRef>,
++    // FIFO tail and playback clock, in sample frames since the last reset.
++    next_sample: u64,
++    resumed_at: Option<Instant>,
++    paused_sample: u64,
+     is_running: AudioQueueIsRunning,
+     al_source: Option<ALuint>,
+     al_unused_buffers: Vec<ALuint>,
+@@ -74,6 +79,14 @@ struct AudioQueueHostObject {
+     is_running_handler: bool,
+ }
+ 
++impl AudioQueueHostObject {
++    fn playback_sample(&self) -> u64 {
++        let elapsed = self.resumed_at.map_or(0.0, |t| t.elapsed().as_secs_f64());
++        self.paused_sample
++            .saturating_add((elapsed * self.format.sample_rate) as u64)
++    }
++}
++
+ /// Track whether the audio queue is meant to be running, in order to handle
+ /// OpenAL stop events caused by running out of data:
+ /// - If it's running, the OpenAL source can be restarted.
+@@ -184,6 +197,9 @@ pub fn AudioQueueNewOutput(
+         volume: 1.0,
+         buffers: Vec::new(),
+         buffer_queue: VecDeque::new(),
++        next_sample: 0,
++        resumed_at: None,
++        paused_sample: 0,
+         is_running: AudioQueueIsRunning::Stopped,
+         al_source: None,
+         al_unused_buffers: Vec::new(),
+@@ -327,23 +343,24 @@ fn AudioQueueEnqueueBufferWithParameters(
+     env: &mut Environment,
+     in_aq: AudioQueueRef,
+     in_buffer: AudioQueueBufferRef,
+-    in_num_packet_descs: u32,
+-    in_packet_descs: MutVoidPtr,
++    _in_num_packet_descs: u32,
++    _in_packet_descs: MutVoidPtr,
+     in_trim_frames_at_start: u32,
+     in_trim_frames_at_end: u32,
+     in_num_param_values: u32,
+-    in_param_values: MutVoidPtr,
++    _in_param_values: MutVoidPtr,
+     in_start_time: ConstPtr<AudioTimeStamp>,
+     out_actual_start_time: MutPtr<AudioTimeStamp>,
+ ) -> OSStatus {
+-    // TODO
+-    assert_eq!(in_trim_frames_at_start, 0);
+-    assert_eq!(in_trim_frames_at_end, 0);
+-    assert_eq!(in_num_param_values, 0);
+-    assert!(in_param_values.is_null());
+-    assert!(in_start_time.is_null());
+-    assert!(out_actual_start_time.is_null());
+-    AudioQueueEnqueueBuffer(env, in_aq, in_buffer, in_num_packet_descs, in_packet_descs)
++    // The renderer plays immediate buffers in FIFO order.
++    if in_trim_frames_at_start != 0
++        || in_trim_frames_at_end != 0
++        || in_num_param_values != 0
++        || !in_start_time.is_null()
++    {
++        return crate::frameworks::carbon_core::paramErr;
++    }
++    enqueue_buffer(env, in_aq, in_buffer, out_actual_start_time)
+ }
+ 
+ pub fn AudioQueueEnqueueBuffer(
+@@ -352,6 +369,15 @@ pub fn AudioQueueEnqueueBuffer(
+     in_buffer: AudioQueueBufferRef,
+     _in_num_packet_descs: u32,
+     _in_packet_descs: MutVoidPtr,
++) -> OSStatus {
++    enqueue_buffer(env, in_aq, in_buffer, Ptr::null())
++}
++
++fn enqueue_buffer(
++    env: &mut Environment,
++    in_aq: AudioQueueRef,
++    in_buffer: AudioQueueBufferRef,
++    out_start: MutPtr<AudioTimeStamp>,
+ ) -> OSStatus {
+     return_if_null!(in_aq);
+ 
+@@ -368,6 +394,32 @@ pub fn AudioQueueEnqueueBuffer(
+         return kAudioQueueErr_InvalidBuffer;
+     }
+ 
++    let format = &host_object.format;
++    let bytes = env.mem.read(in_buffer).audio_data_byte_size;
++    let frames = match format.format_id {
++        kAudioFormatLinearPCM => bytes.checked_div(format.bytes_per_frame).map(u64::from),
++        kAudioFormatAppleIMA4 => format
++            .channels_per_frame
++            .checked_mul(34)
++            .and_then(|packet| bytes.checked_div(packet))
++            .map(|packets| u64::from(packets) * 64),
++        _ => None,
++    };
++    let start = host_object.next_sample.max(host_object.playback_sample());
++    if !out_start.is_null() {
++        if frames.is_none() {
++            return crate::frameworks::carbon_core::paramErr;
++        }
++        env.mem.write(
++            out_start,
++            AudioTimeStamp {
++                sample_time: start as f64,
++                flags: 1, // kAudioTimeStampSampleTimeValid
++                ..Default::default()
++            },
++        );
++    }
++    host_object.next_sample = start.saturating_add(frames.unwrap_or(0));
+     host_object.buffer_queue.push_back(in_buffer);
+     log_dbg!("New buffer enqueued: {:?}", in_buffer);
+ 
+@@ -944,6 +996,7 @@ pub fn AudioQueueStart(
+ 
+     let host_object = state.audio_queues.get_mut(&in_aq).unwrap();
+ 
++    host_object.resumed_at.get_or_insert_with(Instant::now);
+     host_object.is_running = AudioQueueIsRunning::Running;
+ 
+     if is_supported_audio_format(&host_object.format) {
+@@ -969,6 +1022,8 @@ pub fn AudioQueuePause(env: &mut Environment, in_aq: AudioQueueRef) -> OSStatus
+         State::get_with_context(&mut env.framework_state, &mut env.openal_manager);
+ 
+     let host_object = state.audio_queues.get_mut(&in_aq).unwrap();
++    host_object.paused_sample = host_object.playback_sample();
++    host_object.resumed_at = None;
+     // FIXME: is this correct? is it notifiable?
+     host_object.is_running = AudioQueueIsRunning::Stopped;
+     if let Some(al_source) = host_object.al_source {
+@@ -984,11 +1039,12 @@ fn finish_stopping_audio_queue(env: &mut Environment, in_aq: AudioQueueRef) {
+     // of an asynchronous stop, where the audio queue stopping is triggered by
+     // the OpenAL queue stopping.
+     AudioQueueReset(env, in_aq);
+-    State::get(&mut env.framework_state)
++    let queue = State::get(&mut env.framework_state)
+         .audio_queues
+         .get_mut(&in_aq)
+-        .unwrap()
+-        .is_running = AudioQueueIsRunning::Stopped;
++        .unwrap();
++    queue.is_running = AudioQueueIsRunning::Stopped;
++    queue.resumed_at = None;
+     notify_aq_is_running(env, in_aq);
+ }
+ 
+@@ -1056,6 +1112,9 @@ fn AudioQueueReset(env: &mut Environment, in_aq: AudioQueueRef) -> OSStatus {
+     }
+ 
+     host_object.buffer_queue.clear();
++    host_object.next_sample = 0;
++    host_object.paused_sample = 0;
++    host_object.resumed_at = host_object.resumed_at.map(|_| Instant::now());
+ 
+     0 // success
+ }
 diff --git a/src/frameworks/audio_toolbox/extended_audio_file.rs b/src/frameworks/audio_toolbox/extended_audio_file.rs
 index f973abf..787bfea 100644
 --- a/src/frameworks/audio_toolbox/extended_audio_file.rs
@@ -784,6 +960,101 @@ index f973abf..787bfea 100644
      export_c_func!(ExtAudioFileOpenURL(_, _)),
      export_c_func!(ExtAudioFileGetProperty(_, _, _, _)),
      export_c_func!(ExtAudioFileSetProperty(_, _, _, _)),
+diff --git a/src/frameworks/core_animation/ca_layer.rs b/src/frameworks/core_animation/ca_layer.rs
+index b58cb8c..2a397e8 100644
+--- a/src/frameworks/core_animation/ca_layer.rs
++++ b/src/frameworks/core_animation/ca_layer.rs
+@@ -15,7 +15,9 @@ use crate::frameworks::core_graphics::cg_bitmap_context::{
+     CGBitmapContextCreate, CGBitmapContextGetHeight, CGBitmapContextGetWidth,
+ };
+ use crate::frameworks::core_graphics::cg_color::{CGColorHostObject, CGColorRef};
+-use crate::frameworks::core_graphics::cg_color_space::CGColorSpaceCreateDeviceRGB;
++use crate::frameworks::core_graphics::cg_color_space::{
++    CGColorSpaceCreateDeviceRGB, CGColorSpaceRelease,
++};
+ use crate::frameworks::core_graphics::cg_context::{
+     CGContextClearRect, CGContextRef, CGContextRelease, CGContextTranslateCTM,
+ };
+@@ -452,6 +454,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+     let int_width = size.width.round() as GuestUSize;
+     let int_height = size.height.round() as GuestUSize;
+ 
++    if int_width == 0 || int_height == 0 { return; }
+     let need_new_context = cg_context.is_none_or(|existing|
+             CGBitmapContextGetWidth(env, existing) != int_width ||
+             CGBitmapContextGetHeight(env, existing) != int_height
+@@ -475,6 +478,11 @@ pub const CLASSES: ClassExports = objc_classes! {
+             color_space,
+             kCGImageByteOrder32Big | kCGImageAlphaPremultipliedLast
+         );
++        CGColorSpaceRelease(env, color_space);
++        if cg_context.is_null() {
++            env.objc.borrow_mut::<CALayerHostObject>(this).cg_context = None;
++            return;
++        }
+         env.objc.borrow_mut::<CALayerHostObject>(this).cg_context = Some(cg_context);
+         cg_context
+     } else {
+diff --git a/src/frameworks/core_audio_types.rs b/src/frameworks/core_audio_types.rs
+index bef2329..0844b88 100644
+--- a/src/frameworks/core_audio_types.rs
++++ b/src/frameworks/core_audio_types.rs
+@@ -134,6 +134,7 @@ impl AudioStreamBasicDescription {
+     }
+ }
+ 
++#[derive(Default)]
+ #[repr(C, packed)]
+ pub struct SMPTETime {
+     pub subframes: i16,
+@@ -148,6 +149,7 @@ pub struct SMPTETime {
+ }
+ unsafe impl SafeRead for SMPTETime {}
+ 
++#[derive(Default)]
+ #[repr(C, packed)]
+ pub struct AudioTimeStamp {
+     pub sample_time: f64,
+diff --git a/src/frameworks/core_foundation.rs b/src/frameworks/core_foundation.rs
+index 205be44..c8805bc 100644
+--- a/src/frameworks/core_foundation.rs
++++ b/src/frameworks/core_foundation.rs
+@@ -46,6 +46,7 @@ pub const DYLIB: crate::dyld::HostDylib = crate::dyld::HostDylib {
+         cf_bundle::CONSTANTS,
+         cf_dictionary::CONSTANTS,
+         cf_locale::CONSTANTS,
++        time::CONSTANTS,
+         cf_number::CONSTANTS,
+         cf_preferences::CONSTANTS,
+         cf_run_loop::CONSTANTS,
+diff --git a/src/frameworks/core_foundation/cf_locale.rs b/src/frameworks/core_foundation/cf_locale.rs
+index f5b8eb7..e256c93 100644
+--- a/src/frameworks/core_foundation/cf_locale.rs
++++ b/src/frameworks/core_foundation/cf_locale.rs
+@@ -10,7 +10,7 @@ use super::cf_array::CFArrayRef;
+ use super::cf_string::CFStringRef;
+ use super::CFTypeRef;
+ use crate::dyld::{export_c_func, ConstantExports, FunctionExports, HostConstant};
+-use crate::frameworks::foundation::NSUInteger;
++
+ use crate::objc::{id, msg, msg_class};
+ use crate::Environment;
+ 
+@@ -64,11 +64,9 @@ fn CFLocaleCreateCanonicalLocaleIdentifierFromString(
+     locale_identifier: CFStringRef,
+ ) -> CFLocaleIdentifier {
+     assert!(allocator == kCFAllocatorDefault || env.mem.read(allocator).is_system_default()); // unimplemented
+-    let len: NSUInteger = msg![env; locale_identifier length];
+-    // TODO: support arbitrary locale identification strings
+-    assert_eq!(len, 2);
+-    let ns_string: id = msg_class![env; NSString alloc];
+-    msg![env; ns_string initWithString:locale_identifier]
++    let result: id =
++        msg_class![env; NSLocale canonicalLocaleIdentifierFromString:locale_identifier];
++    crate::objc::retain(env, result)
+ }
+ 
+ fn CFLocaleGetSystem(env: &mut Environment) -> CFLocaleRef {
 diff --git a/src/frameworks/core_foundation/cf_run_loop.rs b/src/frameworks/core_foundation/cf_run_loop.rs
 index f73f171..dd1707d 100644
 --- a/src/frameworks/core_foundation/cf_run_loop.rs
@@ -971,9 +1242,18 @@ index d763aea..d48a81c 100644
      export_c_func!(CFStringGetCString(_, _, _, _)),
      export_c_func!(CFStringGetBytes(_, _, _, _, _, _, _, _)),
 diff --git a/src/frameworks/core_foundation/time.rs b/src/frameworks/core_foundation/time.rs
-index 1378dd8..8a9a8ad 100644
+index 1378dd8..4a5248e 100644
 --- a/src/frameworks/core_foundation/time.rs
 +++ b/src/frameworks/core_foundation/time.rs
+@@ -5,7 +5,7 @@
+  */
+ //! Time things including `CFAbsoluteTime`.
+ 
+-use crate::dyld::{export_c_func, FunctionExports};
++use crate::dyld::{export_c_func, ConstantExports, FunctionExports, HostConstant};
+ use crate::frameworks::core_foundation::CFTypeRef;
+ use crate::frameworks::foundation::NSTimeInterval;
+ use crate::libc::time::{time_t, timestamp_to_calendar_date};
 @@ -41,7 +41,7 @@ impl_GuestRet_for_large_struct!(CFGregorianDate);
  
  /// Absolute time is measured in seconds relative to the absolute reference date
@@ -983,6 +1263,341 @@ index 1378dd8..8a9a8ad 100644
      SystemTime::now()
          .duration_since(apple_epoch())
          .unwrap()
+@@ -83,6 +83,16 @@ fn CFAbsoluteTimeGetDayOfWeek(env: &mut Environment, at: CFAbsoluteTime, tz: CFT
+     CFAbsoluteTimeGetGregorianDate(env, at, tz).day.into()
+ }
+ 
++pub const CONSTANTS: ConstantExports = &[(
++    "_kCFAbsoluteTimeIntervalSince1970",
++    HostConstant::Custom(|env| {
++        env.mem
++            .alloc_and_write(SECS_FROM_UNIX_TO_APPLE_EPOCHS as f64)
++            .cast()
++            .cast_const()
++    }),
++)];
++
+ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(CFAbsoluteTimeGetCurrent()),
+     export_c_func!(CFTimeZoneCopySystem()),
+diff --git a/src/frameworks/core_graphics/cg_bitmap_context.rs b/src/frameworks/core_graphics/cg_bitmap_context.rs
+index 118e7f6..cb06e01 100644
+--- a/src/frameworks/core_graphics/cg_bitmap_context.rs
++++ b/src/frameworks/core_graphics/cg_bitmap_context.rs
+@@ -36,6 +36,7 @@ pub(super) struct CGBitmapContextData {
+     bits_per_component: GuestUSize,
+     bytes_per_row: GuestUSize,
+     color_space: &'static str,
++    little_endian: bool,
+     alpha_info: CGImageAlphaInfo,
+ }
+ 
+@@ -49,28 +50,38 @@ pub fn CGBitmapContextCreate(
+     color_space: CGColorSpaceRef,
+     bitmap_info: u32,
+ ) -> CGContextRef {
+-    assert!(bits_per_component == 8); // TODO: support other bit depths
+-
++    if bits_per_component != 8 || width == 0 || height == 0 || color_space.is_null() {
++        return Ptr::null();
++    }
+     let color_space = env.objc.borrow::<CGColorSpaceHostObject>(color_space).name;
+-
+     let component_count = match color_space {
+-        kCGColorSpaceGenericRGB => components_for_rgb(bitmap_info).unwrap(),
+-        kCGColorSpaceGenericGray => components_for_gray(bitmap_info).unwrap(),
+-        _ => unimplemented!("support other color spaces"),
++        kCGColorSpaceGenericRGB => components_for_rgb(bitmap_info),
++        kCGColorSpaceGenericGray => components_for_gray(bitmap_info),
++        _ => Err(()),
+     };
+-
+-    let (data, data_is_owned, bytes_per_row) = if data.is_null() {
+-        let bytes_per_row = if bytes_per_row == 0 {
+-            width.checked_mul(component_count).unwrap()
+-        } else {
+-            bytes_per_row
+-        };
+-        let total_size = bytes_per_row.checked_mul(height).unwrap();
+-        let data = env.mem.alloc(total_size);
+-        (data, true, bytes_per_row)
++    let Ok(components) = component_count else {
++        return Ptr::null();
++    };
++    let Some(min_stride) = width.checked_mul(components) else {
++        return Ptr::null();
++    };
++    let bytes_per_row = if bytes_per_row == 0 && data.is_null() {
++        min_stride
++    } else {
++        bytes_per_row
++    };
++    let Some(total_size) = bytes_per_row.checked_mul(height) else {
++        return Ptr::null();
++    };
++    let little_endian = bitmap_info & kCGBitmapByteOrderMask == cg_image::kCGImageByteOrder32Little;
++    if bytes_per_row < min_stride || (little_endian && components != 4) {
++        return Ptr::null();
++    }
++    let data_is_owned = data.is_null();
++    let data = if data_is_owned {
++        env.mem.alloc(total_size)
+     } else {
+-        assert!(bytes_per_row != 0);
+-        (data, false, bytes_per_row)
++        data
+     };
+ 
+     let host_object = CGContextHostObject {
+@@ -82,6 +93,7 @@ pub fn CGBitmapContextCreate(
+             bits_per_component,
+             bytes_per_row,
+             color_space,
++            little_endian,
+             alpha_info: bitmap_info & kCGBitmapAlphaInfoMask,
+         }),
+         // TODO: is this the correct default?
+@@ -91,6 +103,7 @@ pub fn CGBitmapContextCreate(
+         transform: CGAffineTransformIdentity,
+         blend_mode: kCGBlendModeNormal,
+         text_transform: None,
++        clips: Vec::new(),
+         state_stack: Vec::new(),
+     };
+     let isa = env
+@@ -125,26 +138,33 @@ fn CGBitmapContextGetBytesPerRow(env: &mut Environment, context: CGContextRef) -
+ }
+ 
+ pub fn CGBitmapContextCreateImage(env: &mut Environment, context: CGContextRef) -> CGImageRef {
+-    // TODO: Image::from_pixel_vec() should not exist, and this function should
+-    // support any bitmap format.
+     let host_obj = env.objc.borrow::<CGContextHostObject>(context);
+     let CGContextSubclass::CGBitmapContext(bitmap_data) = host_obj.subclass;
+-    assert!(
+-        bitmap_data.bits_per_component == 8
+-            && bitmap_data.bytes_per_row == bitmap_data.width * 4
+-            && bitmap_data.color_space == kCGColorSpaceGenericRGB
+-            && matches!(
+-                bitmap_data.alpha_info,
+-                kCGImageAlphaNoneSkipLast | kCGImageAlphaPremultipliedLast
+-            )
++    let bytes = env.mem.bytes_at(
++        bitmap_data.data.cast(),
++        bitmap_data.bytes_per_row * bitmap_data.height,
+     );
+-    let pixels = env
+-        .mem
+-        .bytes_at(
+-            bitmap_data.data.cast(),
+-            bitmap_data.bytes_per_row * bitmap_data.height,
+-        )
+-        .to_vec();
++    let stride = bitmap_data.bytes_per_row as usize;
++    let bpp = bytes_per_pixel(&bitmap_data) as usize;
++    let (r, g, b, alpha) = pixel_offsets(&bitmap_data);
++    let mut pixels =
++        Vec::with_capacity(bitmap_data.width as usize * bitmap_data.height as usize * 4);
++    for row in bytes.chunks_exact(stride) {
++        for p in row[..bitmap_data.width as usize * bpp].chunks_exact(bpp) {
++            let a = alpha.map_or(255, |i| p[i]);
++            let mut rgb = [p[r], p[g], p[b]];
++            match bitmap_data.alpha_info {
++                kCGImageAlphaOnly => rgb = [0; 3],
++                kCGImageAlphaFirst | kCGImageAlphaLast => {
++                    for component in &mut rgb {
++                        *component = ((u16::from(*component) * u16::from(a) + 127) / 255) as u8;
++                    }
++                }
++                _ => (),
++            }
++            pixels.extend_from_slice(&[rgb[0], rgb[1], rgb[2], a]);
++        }
++    }
+     cg_image::from_image(
+         env,
+         Image::from_pixel_vec(pixels, (bitmap_data.width, bitmap_data.height)),
+@@ -153,7 +173,10 @@ pub fn CGBitmapContextCreateImage(env: &mut Environment, context: CGContextRef)
+ 
+ fn components_for_rgb(bitmap_info: CGBitmapInfo) -> Result<GuestUSize, ()> {
+     let byte_order = bitmap_info & kCGBitmapByteOrderMask;
+-    if byte_order != kCGImageByteOrderDefault && byte_order != kCGImageByteOrder32Big {
++    if !matches!(
++        byte_order,
++        kCGImageByteOrderDefault | kCGImageByteOrder32Big | cg_image::kCGImageByteOrder32Little
++    ) {
+         return Err(()); // TODO: handle other byte orders
+     }
+ 
+@@ -285,7 +308,7 @@ fn blend_premultiplied(
+ 
+ /// per component offsets (r, g, b, a)
+ fn pixel_offsets(data: &CGBitmapContextData) -> (usize, usize, usize, Option<usize>) {
+-    match data.color_space {
++    let (r, g, b, a) = match data.color_space {
+         kCGColorSpaceGenericRGB => {
+             match data.alpha_info {
+                 kCGImageAlphaNone => (0, 1, 2, None),
+@@ -311,6 +334,11 @@ fn pixel_offsets(data: &CGBitmapContextData) -> (usize, usize, usize, Option<usi
+             }
+         }
+         _ => unimplemented!(),
++    };
++    if data.little_endian {
++        (3 - r, 3 - g, 3 - b, a.map(|i| 3 - i))
++    } else {
++        (r, g, b, a)
+     }
+ }
+ 
+@@ -414,6 +442,7 @@ pub struct CGBitmapContextDrawer<'a> {
+     rgb_fill_color: (CGFloat, CGFloat, CGFloat, CGFloat),
+     blend_mode: CGBlendMode,
+     transform: CGAffineTransform,
++    clips: Vec<(CGAffineTransform, CGRect)>,
+     pixels: &'a mut [u8],
+ }
+ impl CGBitmapContextDrawer<'_> {
+@@ -427,6 +456,7 @@ impl CGBitmapContextDrawer<'_> {
+             rgb_fill_color,
+             transform,
+             blend_mode,
++            ref clips,
+             ..
+         } = objc.borrow(context);
+ 
+@@ -437,6 +467,7 @@ impl CGBitmapContextDrawer<'_> {
+             rgb_fill_color,
+             blend_mode,
+             transform,
++            clips: clips.clone(),
+             pixels,
+         }
+     }
+@@ -473,6 +504,19 @@ impl CGBitmapContextDrawer<'_> {
+         color: (CGFloat, CGFloat, CGFloat, CGFloat),
+         blend: bool,
+     ) {
++        for (inverse, rect) in &self.clips {
++            let p = inverse.apply_to_point(CGPoint {
++                x: coords.0 as f32 + 0.5,
++                y: coords.1 as f32 + 0.5,
++            });
++            if !((p.x - rect.origin.x) / rect.size.width >= 0.0
++                && (p.x - rect.origin.x) / rect.size.width < 1.0
++                && (p.y - rect.origin.y) / rect.size.height >= 0.0
++                && (p.y - rect.origin.y) / rect.size.height < 1.0)
++            {
++                return;
++            }
++        }
+         put_pixel(
+             &self.bitmap_info,
+             self.pixels,
+@@ -547,11 +591,13 @@ fn test_iter_transformed_pixels() {
+                 bits_per_component: 8,
+                 bytes_per_row: 3 * width,
+                 color_space: "kCGColorSpaceGenericRGB",
++                little_endian: false,
+                 alpha_info: 0,
+             },
+             rgb_fill_color: (0.0, 0.0, 0.0, 0.0),
+             blend_mode: kCGBlendModeNormal,
+             transform,
++            clips: Vec::new(),
+             pixels: &mut [],
+         }
+     }
+diff --git a/src/frameworks/core_graphics/cg_context.rs b/src/frameworks/core_graphics/cg_context.rs
+index 897e267..36a65ee 100644
+--- a/src/frameworks/core_graphics/cg_context.rs
++++ b/src/frameworks/core_graphics/cg_context.rs
+@@ -6,15 +6,12 @@
+ //! `CGContext.h`
+ 
+ use super::cg_affine_transform::{CGAffineTransform, CGAffineTransformIdentity};
+-use super::cg_bitmap_context::{
+-    CGBitmapContextDrawer, CGBitmapContextGetHeight, CGBitmapContextGetWidth,
+-};
++use super::cg_bitmap_context::CGBitmapContextDrawer;
+ use super::cg_color::CGColorRef;
+ use super::cg_color_space::{
+     kCGColorSpaceModelMonochrome, kCGColorSpaceModelRGB, CGColorSpaceGetModel, CGColorSpaceRef,
+ };
+ use super::cg_font::{CGFontHostObject, CGFontRef, CGFontRelease, CGFontRetain, CGGlyph};
+-use super::cg_geometry::CGPointZero;
+ use super::cg_image::CGImageRef;
+ use super::{cg_bitmap_context, cg_color, CGFloat, CGPoint, CGRect, CGSize};
+ use crate::dyld::{export_c_func, FunctionExports};
+@@ -71,6 +68,7 @@ type ContextState = (
+     CGFontRef,                            // font
+     CGFloat,                              // font size
+     CGBlendMode,                          // blend mode
++    usize,                                // count of intersected clips
+ );
+ 
+ pub(super) struct CGContextHostObject {
+@@ -83,6 +81,7 @@ pub(super) struct CGContextHostObject {
+     pub(super) blend_mode: CGBlendMode,
+     /// Text transform.
+     pub(super) text_transform: Option<CGAffineTransform>,
++    pub(super) clips: Vec<(CGAffineTransform, CGRect)>,
+     pub(super) state_stack: Vec<ContextState>,
+ }
+ impl HostObject for CGContextHostObject {}
+@@ -208,20 +207,17 @@ pub fn CGContextClearRect(env: &mut Environment, context: CGContextRef, rect: CG
+     cg_bitmap_context::fill_rect(env, context, rect, /* clear: */ true);
+ }
+ 
++// All supported contexts draw synchronously into their guest bitmap.
++fn CGContextFlush(_env: &mut Environment, _context: CGContextRef) {}
++
+ fn CGContextClipToRect(env: &mut Environment, context: CGContextRef, rect: CGRect) {
+-    if rect.origin == CGPointZero
+-        && rect.size.height == CGBitmapContextGetHeight(env, context) as f32
+-        && rect.size.width == CGBitmapContextGetWidth(env, context) as f32
+-    {
+-        assert!(env
+-            .objc
+-            .borrow_mut::<CGContextHostObject>(context)
+-            .transform
+-            .is_identity());
+-        // All good, clipping is not needed!
+-        return;
++    let ctx = env.objc.borrow_mut::<CGContextHostObject>(context);
++    let t = ctx.transform;
++    let mut rect = rect;
++    if t.a * t.d == t.b * t.c {
++        rect.size.width = 0.0;
+     }
+-    todo!();
++    ctx.clips.push((t.invert(), rect));
+ }
+ 
+ pub fn CGContextConcatCTM(
+@@ -276,6 +272,7 @@ fn CGContextSaveGState(env: &mut Environment, context: CGContextRef) {
+         host_obj.font,
+         host_obj.font_size,
+         host_obj.blend_mode,
++        host_obj.clips.len(),
+     ));
+     CGFontRetain(env, env.objc.borrow::<CGContextHostObject>(context).font);
+ }
+@@ -294,6 +291,7 @@ fn CGContextRestoreGState(env: &mut Environment, context: CGContextRef) {
+     host_obj.font = state.2;
+     host_obj.font_size = state.3;
+     host_obj.blend_mode = state.4;
++    host_obj.clips.truncate(state.5);
+ }
+ 
+ fn CGContextSetInterpolationQuality(
+@@ -441,6 +439,7 @@ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(CGContextSetShadowWithColor(_, _, _, _)),
+     export_c_func!(CGContextFillRect(_, _)),
+     export_c_func!(CGContextClearRect(_, _)),
++    export_c_func!(CGContextFlush(_)),
+     export_c_func!(CGContextClipToRect(_, _)),
+     export_c_func!(CGContextConcatCTM(_, _)),
+     export_c_func!(CGContextGetCTM(_)),
 diff --git a/src/frameworks/core_graphics/cg_data_provider.rs b/src/frameworks/core_graphics/cg_data_provider.rs
 index e6fedca..b2e9ed5 100644
 --- a/src/frameworks/core_graphics/cg_data_provider.rs
@@ -1436,6 +2051,65 @@ index badfe8d..7e81c66 100644
  
      let file_type_key = get_static_str(env, NSFileType);
      // TODO: other types
+diff --git a/src/frameworks/foundation/ns_locale.rs b/src/frameworks/foundation/ns_locale.rs
+index d2074c2..a4591b1 100644
+--- a/src/frameworks/foundation/ns_locale.rs
++++ b/src/frameworks/foundation/ns_locale.rs
+@@ -27,7 +27,7 @@ pub const CONSTANTS: ConstantExports = &[
+     ),
+     (
+         "_NSLocaleLanguageCode",
+-        HostConstant::NSString(NSLocaleIdentifier),
++        HostConstant::NSString(NSLocaleLanguageCode),
+     ),
+     (
+         "_NSLocaleIdentifier",
+@@ -79,6 +79,31 @@ fn get_preferred_countries(env: &mut Environment) -> Vec<String> {
+     }
+ }
+ 
++// Canonical spelling for common iPhone language, script and region identifiers.
++fn canonical_identifier(input: &str) -> String {
++    let (tag, options) = input.split_once('@').unwrap_or((input, ""));
++    let mut parts = tag.split(['-', '_']);
++    let mut name = parts.next().unwrap_or("").to_ascii_lowercase();
++    let mut suffix = false;
++    for part in parts {
++        if !suffix && part.len() == 4 && part.bytes().all(|b| b.is_ascii_alphabetic()) {
++            name.push('-');
++            let mut script = part.to_ascii_lowercase();
++            script[..1].make_ascii_uppercase();
++            name.push_str(&script);
++        } else {
++            suffix = true;
++            name.push('_');
++            name.push_str(&part.to_ascii_uppercase());
++        }
++    }
++    if !options.is_empty() {
++        name.push('@');
++        name.push_str(options);
++    }
++    name
++}
++
+ struct NSLocaleHostObject {
+     /// `NSString *`
+     country_code: id,
+@@ -117,6 +142,13 @@ pub const CLASSES: ClassExports = objc_classes! {
+     }
+ }
+ 
+++ (id)canonicalLocaleIdentifierFromString:(id)string {
++    if string == nil { return nil; }
++    let input = ns_string::to_rust_string(env, string);
++    let result = ns_string::from_rust_string(env, canonical_identifier(&input));
++    autorelease(env, result)
++}
++
+ + (id)currentLocale {
+     if let Some(locale) = State::get(env).current_locale {
+         locale
 diff --git a/src/frameworks/foundation/ns_object.rs b/src/frameworks/foundation/ns_object.rs
 index 6e160fa..58e7c82 100644
 --- a/src/frameworks/foundation/ns_object.rs
@@ -1967,10 +2641,95 @@ index 840d763..81f8648 100644
      bounds
  }
 diff --git a/src/frameworks/uikit/ui_view.rs b/src/frameworks/uikit/ui_view.rs
-index b4dc3af..56e48d0 100644
+index b4dc3af..0700b43 100644
 --- a/src/frameworks/uikit/ui_view.rs
 +++ b/src/frameworks/uikit/ui_view.rs
-@@ -195,6 +195,21 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -87,6 +87,8 @@ pub(super) struct UIViewHostObject {
+     clears_context_before_drawing: bool,
+     user_interaction_enabled: bool,
+     multiple_touch_enabled: bool,
++    autoresizes_subviews: bool,
++    autoresizing_mask: NSUInteger,
+ }
+ impl HostObject for UIViewHostObject {}
+ impl Default for UIViewHostObject {
+@@ -102,10 +104,75 @@ impl Default for UIViewHostObject {
+             clears_context_before_drawing: true,
+             user_interaction_enabled: true,
+             multiple_touch_enabled: false,
++            autoresizes_subviews: true,
++            autoresizing_mask: 0,
+         }
+     }
+ }
+ 
++// Each flexible margin or dimension receives its share of the parent's size change.
++fn resize_axis(origin: f32, length: f32, parent: f32, delta: f32, mask: NSUInteger) -> (f32, f32) {
++    let segments = [origin, length, parent - origin - length];
++    let flexible = mask & 7;
++    let count = flexible.count_ones();
++    if count == 0 || delta == 0.0 {
++        return (origin, length);
++    }
++    let total: f32 = segments
++        .iter()
++        .enumerate()
++        .filter(|(i, _)| flexible & (1 << i) != 0)
++        .map(|(_, v)| v.max(0.0))
++        .sum();
++    let share = |i: usize| {
++        if flexible & (1 << i) == 0 {
++            0.0
++        } else if total == 0.0 {
++            delta / count as f32
++        } else {
++            delta * segments[i].max(0.0) / total
++        }
++    };
++    (origin + share(0), (length + share(1)).max(0.0))
++}
++
++fn resize_subviews(env: &mut Environment, view: id, old: CGRect, new: CGRect) {
++    let parent = env.objc.borrow::<UIViewHostObject>(view);
++    if old.size == new.size || !parent.autoresizes_subviews {
++        return;
++    }
++    for child in parent.subviews.clone() {
++        let mask = env.objc.borrow::<UIViewHostObject>(child).autoresizing_mask;
++        if mask == 0 {
++            continue;
++        }
++        let mut frame: CGRect = msg![env; child frame];
++        let (x, w) = resize_axis(
++            frame.origin.x - old.origin.x,
++            frame.size.width,
++            old.size.width,
++            new.size.width - old.size.width,
++            mask,
++        );
++        let (y, h) = resize_axis(
++            frame.origin.y - old.origin.y,
++            frame.size.height,
++            old.size.height,
++            new.size.height - old.size.height,
++            mask >> 3,
++        );
++        frame.origin = CGPoint {
++            x: x + old.origin.x,
++            y: y + old.origin.y,
++        };
++        frame.size = CGSize {
++            width: w,
++            height: h,
++        };
++        () = msg![env; child setFrame:frame];
++    }
++}
++
+ #[derive(Default)]
+ struct UIViewAnimationDelegateHostObject {
+     animation_id: id, // NSString*
+@@ -195,6 +262,21 @@ pub const CLASSES: ClassExports = objc_classes! {
      () = msg_class![env; CATransaction setAnimationTimingFunction:timing_function];
  }
  
@@ -1992,6 +2751,68 @@ index b4dc3af..56e48d0 100644
  + (())setAnimationRepeatAutoreverses:(bool)repeat_autoreverses {
      log_dbg!("[UIView setAnimationRepeatAutoreverses:{:?}]", repeat_autoreverses);
      let value: id = msg_class![env; NSNumber numberWithBool:repeat_autoreverses];
+@@ -367,6 +449,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+     let key_ns_string = get_static_str(env, "UIMultipleTouchEnabled");
+     let multi_touch_enabled: bool = msg![env; coder decodeBoolForKey:key_ns_string];
+ 
++    let key_ns_string = get_static_str(env, "UIAutoresizingMask");
++    let resizing: NSInteger = msg![env; coder decodeIntegerForKey:key_ns_string];
++    env.objc.borrow_mut::<UIViewHostObject>(this).autoresizing_mask = resizing as NSUInteger;
++
+     let key_ns_string = get_static_str(env, "UISubviews");
+     let subviews: id = msg![env; coder decodeObjectForKey:key_ns_string];
+     let subview_count: NSUInteger = msg![env; subviews count];
+@@ -625,6 +711,8 @@ pub const CLASSES: ClassExports = objc_classes! {
+         clears_context_before_drawing: _,
+         user_interaction_enabled: _,
+         multiple_touch_enabled: _,
++        autoresizes_subviews: _,
++        autoresizing_mask: _,
+     } = std::mem::take(env.objc.borrow_mut(this));
+ 
+     release(env, layer);
+@@ -724,7 +812,9 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ - (())setBounds:(CGRect)bounds {
+     let layer = env.objc.borrow::<UIViewHostObject>(this).layer;
+-    msg![env; layer setBounds:bounds]
++    let old_bounds: CGRect = msg![env; layer bounds];
++    () = msg![env; layer setBounds:bounds];
++    resize_subviews(env, this, old_bounds, bounds);
+ }
+ - (CGPoint)center {
+     // FIXME: what happens if [layer anchorPoint] isn't (0.5, 0.5)?
+@@ -741,7 +831,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ - (())setFrame:(CGRect)frame {
+     let layer = env.objc.borrow::<UIViewHostObject>(this).layer;
+-    msg![env; layer setFrame:frame]
++    let old_bounds: CGRect = msg![env; layer bounds];
++    () = msg![env; layer setFrame:frame];
++    let new_bounds: CGRect = msg![env; layer bounds];
++    resize_subviews(env, this, old_bounds, new_bounds);
+ }
+ - (CGAffineTransform)transform {
+     let layer = env.objc.borrow::<UIViewHostObject>(this).layer;
+@@ -893,10 +986,16 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ 
+ - (())setAutoresizingMask:(NSUInteger)mask {
+-    todo_objc_setter!(this, mask);
++    env.objc.borrow_mut::<UIViewHostObject>(this).autoresizing_mask = mask;
++}
++- (NSUInteger)autoresizingMask {
++    env.objc.borrow::<UIViewHostObject>(this).autoresizing_mask
+ }
+ - (())setAutoresizesSubviews:(bool)enabled {
+-    todo_objc_setter!(this, enabled);
++    env.objc.borrow_mut::<UIViewHostObject>(this).autoresizes_subviews = enabled;
++}
++- (bool)autoresizesSubviews {
++    env.objc.borrow::<UIViewHostObject>(this).autoresizes_subviews
+ }
+ 
+ - (CGSize)sizeThatFits:(CGSize)size {
 diff --git a/src/frameworks/uikit/ui_view/ui_image_view.rs b/src/frameworks/uikit/ui_view/ui_image_view.rs
 index c6fd293..18c944b 100644
 --- a/src/frameworks/uikit/ui_view/ui_image_view.rs
