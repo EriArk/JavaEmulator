@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-02 - Early iPhone OS landscape games and offline startup
+
+**Unreleased.** Fixed landscape selection for games that specify it in a view controller, delayed selector dispatch and several Foundation and Core Animation calls used during Unity startup. Duck Hunt Crazy reached Round 1 on Retroid and responded to taps. The original Potty Racers 1.8 passed its startup crash and reached its promotional screen. ARM64-only IPAs now explain the 32-bit executable requirement. [Per-game checks](docs/checks/2026-12-02-iphone-batch.md)
+
 ## 2026-12-02 - Adventures of Veronica Wright on early iPhone OS
 
 **Unreleased.** Fixed audio-buffer timestamps, locale and time initialization, bitmap drawing and landscape view resizing used by the Adobe AIR game. On Retroid, New Game opened the intro, touch advanced to the farmhouse and the kitchen scale opened its puzzle. [Device check](docs/checks/2026-12-02-veronica.md)

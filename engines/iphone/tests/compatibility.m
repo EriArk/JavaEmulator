@@ -18,6 +18,7 @@
 @end
 @interface NSString (Compatibility)
 - (const char *)UTF8String;
+- (NSInteger)compare:(NSString *)other options:(NSUInteger)options;
 - (id)initWithCharactersNoCopy:(uint16_t *)text length:(NSUInteger)len freeWhenDone:(BOOL)own;
 - (NSUInteger)length;
 - (uint16_t)characterAtIndex:(NSUInteger)index;
@@ -35,10 +36,22 @@
 @end
 @implementation Child
 @end
+@interface NSScanner : NSObject
++ (instancetype)scannerWithString:(NSString *)string;
+- (NSUInteger)scanLocation;
+- (BOOL)scanHexInt:(unsigned *)result;
+@end
+@interface NSNumber (OrientationValue)
+- (int)intValue;
+@end
 @interface UIApplication (Bar)
+- (NSInteger)statusBarOrientation;
 - (CGRect)statusBarFrame;
 - (void)setStatusBarHidden:(BOOL)hidden;
 - (void)setStatusBarOrientation:(NSInteger)orientation;
+@end
+@interface UIViewController : NSObject
+- (NSInteger)interfaceOrientation;
 @end
 @interface UIView (Autoresizing)
 - (void)setAutoresizingMask:(NSUInteger)mask;
@@ -56,6 +69,7 @@
 @interface UIImage (Resource)
 + (UIImage *)imageNamed:(NSString *)name;
 - (CGImageRef)CGImage;
+- (void)drawAtPoint:(CGPoint)point;
 @end
 @interface CALayer (FrameContents)
 - (id)contents;
@@ -337,12 +351,244 @@ static void queueTimes(void) {
     CHECK(!dispose(queue, true));
 }
 
+static unsigned orientationEvents;
+@interface RotationProbe : NSObject
+- (void)changed:(NSNotification *)notification;
+@end
+@implementation RotationProbe
+- (void)changed:(NSNotification *)notification {
+    BOOL before = orientationEvents == 0;
+    CHECK([[notification name] isEqualToString:before ? @"UIApplicationWillChangeStatusBarOrientationNotification" : @"UIApplicationDidChangeStatusBarOrientationNotification"]);
+    CHECK([(UIApplication *)[notification object] statusBarOrientation] == (before ? 1 : 3));
+    NSNumber *value = [[notification userInfo] objectForKey:@"UIApplicationStatusBarOrientationUserInfoKey"];
+    CHECK([value intValue] == (before ? 3 : 1));
+    ++orientationEvents;
+}
+@end
+
+@interface NSOperation : NSObject
+- (void)cancel;
+- (BOOL)isFinished;
+- (void)addObserver:(id)observer forKeyPath:(NSString *)key options:(NSUInteger)options context:(void *)context;
+- (void)removeObserver:(id)observer forKeyPath:(NSString *)key;
+@end
+@interface NSOperationQueue : NSObject
+- (void)setSuspended:(BOOL)value;
+- (void)addOperation:(NSOperation *)op;
+- (NSUInteger)operationCount;
+@end
+static volatile int completedOps;
+@interface CountOp : NSOperation
+@end
+@implementation CountOp
+- (void)main { ++completedOps; }
+@end
+
+extern NSString * const NSKeyValueChangeKindKey;
+extern NSString * const NSKeyValueChangeNewKey;
+static unsigned observed;
+@interface FinishProbe : NSObject
+@end
+@implementation FinishProbe
+- (void)observeValueForKeyPath:(NSString *)key ofObject:(NSOperation *)op change:(NSDictionary *)change context:(void *)context {
+    CHECK(context == &observed && [key isEqualToString:@"isFinished"]);
+    NSNumber *old = [change objectForKey:@"old"], *value = [change objectForKey:NSKeyValueChangeNewKey];
+    CHECK([[change objectForKey:NSKeyValueChangeKindKey] intValue] == 1);
+    if (observed == 0) CHECK(!old && value && ![value intValue] && ![op isFinished]);
+    if (observed == 1) CHECK(old && !value && [[change objectForKey:@"notificationIsPrior"] intValue] && ![op isFinished]);
+    if (observed == 2) CHECK(old && ![old intValue] && [value intValue] && [op isFinished]);
+    ++observed;
+}
+@end
+
+static void operations(void) {
+    NSOperationQueue *queue = [NSOperationQueue new];
+    CountOp *first = [CountOp new], *cancelled = [CountOp new];
+    FinishProbe *probe = [FinishProbe new];
+    [first addObserver:probe forKeyPath:@"isFinished" options:15 context:&observed];
+    [queue setSuspended:YES];
+    [queue addOperation:first]; [queue addOperation:cancelled]; [cancelled cancel];
+    CHECK([queue operationCount] == 2 && completedOps == 0);
+    [queue setSuspended:NO];
+    for (int i = 0; [queue operationCount] && i < 200; ++i) usleep(10000);
+    CHECK([queue operationCount] == 0 && [first isFinished] && [cancelled isFinished] && completedOps == 1);
+    CHECK(observed == 3);
+    [first removeObserver:probe forKeyPath:@"isFinished"];
+    [probe release]; [first release]; [cancelled release]; [queue release];
+}
+static void hexScanner(void) {
+    unsigned value = 7;
+    NSScanner *scanner = [NSScanner scannerWithString:@"  0x1Fe!"];
+    CHECK([scanner scanHexInt:&value] && value == 510 && [scanner scanLocation] == 7);
+    CHECK(![scanner scanHexInt:&value] && value == 510 && [scanner scanLocation] == 7);
+    scanner = [NSScanner scannerWithString:@"fffffffff"];
+    CHECK([scanner scanHexInt:&value] && value == 0xffffffff && [scanner scanLocation] == 9);
+    scanner = [NSScanner scannerWithString:@"  aB"];
+    CHECK([scanner scanHexInt:NULL] && [scanner scanLocation] == 4);
+    CHECK(![scanner scanHexInt:NULL]);
+}
+
+@interface UIView (LayoutRequests)
+- (void)setNeedsLayout;
+- (void)layoutIfNeeded;
+- (void)performSelector:(SEL)sel withObject:(id)object afterDelay:(double)delay;
+@end
+static unsigned layouts, delayed;
+@interface LayoutProbe : UIView
+@end
+@implementation LayoutProbe
+- (void)layoutSubviews { ++layouts; }
+- (void)finished { ++delayed; }
+@end
+
+@interface CAGradientLayer : CALayer
+- (void)setColors:(NSArray *)colors;
+- (void)displayIfNeeded;
+@end
+@interface NSURLRequest : NSObject
++ (id)requestWithURL:(NSURL *)url;
+@end
+@interface NSURLResponse : NSObject
+- (NSURL *)URL;
+- (long long)expectedContentLength;
+@end
+@interface NSURLConnection : NSObject
++ (NSData *)sendSynchronousRequest:(id)request returningResponse:(NSURLResponse **)response error:(id *)error;
+@end
+@interface NSData (LocalResource)
+- (NSUInteger)length;
+@end
+static void localRequests(void) {
+    NSString *path = [[NSBundle mainBundle] pathForResource:@"sample" ofType:@"wav"];
+    NSURL *url = [NSURL fileURLWithPath:path];
+    NSURLResponse *response = nil;
+    id error = nil;
+    NSData *data = [NSURLConnection sendSynchronousRequest:[NSURLRequest requestWithURL:url]
+                                          returningResponse:&response error:&error];
+    CHECK(data && [data length] == 50 && [response URL] == url && !error);
+    CHECK([response expectedContentLength] == [data length]);
+    url = [NSURL fileURLWithPath:@"/missing-fixture.wav"];
+    data = [NSURLConnection sendSynchronousRequest:[NSURLRequest requestWithURL:url]
+                                 returningResponse:&response error:&error];
+    CHECK(!data && !response && error);
+}
+
+static void gradientAndLayout(void) {
+    LayoutProbe *view = [[LayoutProbe alloc] initWithFrame:CGRectMake(0, 0, 1, 1)];
+    [view layoutIfNeeded];
+    unsigned initial = layouts;
+    [view setNeedsLayout];
+    [view setNeedsLayout];
+    [view layoutIfNeeded];
+    [view performSelector:@selector(finished) withObject:view afterDelay:0.0];
+    [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.1]];
+    CHECK(layouts == initial + 1 && delayed == 1);
+    [view release];
+
+    CAGradientLayer *layer = [CAGradientLayer new];
+    [layer setBounds:CGRectMake(0, 0, 2, 2)];
+    CGColorRef red = CGColorCreateGenericRGB(1, 0, 0, 1);
+    CGColorRef blue = CGColorCreateGenericRGB(0, 0, 1, 1);
+    [layer setColors:[NSArray arrayWithObjects:(id)red, (id)blue, nil]];
+    [(id)red release]; [(id)blue release];
+    [layer displayIfNeeded];
+    CGImageRef image = (CGImageRef)[layer contents];
+    CHECK(image && CGImageGetHeight(image) == 2);
+    CFDataRef data = CGDataProviderCopyData(CGImageGetDataProvider(image));
+    const unsigned char *px = CFDataGetBytePtr(data);
+    size_t stride = CGImageGetWidth(image) * 4;
+    CHECK(px[0] > px[2] && px[stride] < px[stride + 2] && px[3] == 255);
+    CFRelease(data);
+    [layer release];
+}
+
+@interface CALayer (AnimationProbe)
+- (void)addAnimation:(id)animation forKey:(NSString *)key;
+@end
+@interface CABasicAnimation (ProbeValues)
+- (NSString *)keyPath;
+- (NSNumber *)fromValue;
+@end
+@interface NSNumber (ProbeFloat)
+- (float)floatValue;
+@end
+@interface UIView (AnimationBlocks)
++ (void)beginAnimations:(NSString *)name context:(void *)context;
++ (void)setAnimationDuration:(double)seconds;
++ (void)setAnimationBeginsFromCurrentState:(BOOL)value;
++ (void)commitAnimations;
+- (void)setAlpha:(float)value;
+@end
+static float lastFrom;
+@interface CaptureLayer : CALayer
+@end
+@implementation CaptureLayer
+- (void)addAnimation:(CABasicAnimation *)animation forKey:(NSString *)key {
+    if ([[animation keyPath] isEqualToString:@"opacity"]) lastFrom = [[animation fromValue] floatValue];
+    [super addAnimation:animation forKey:key];
+}
+@end
+@interface CaptureView : UIView
+@end
+@implementation CaptureView
++ (Class)layerClass { return [CaptureLayer class]; }
+@end
+static void retargetAnimation(void) {
+    UIView *view = [[CaptureView alloc] initWithFrame:CGRectMake(0,0,8,8)];
+    [UIView beginAnimations:nil context:NULL];
+    [UIView setAnimationDuration:5];
+    [view setAlpha:0.25];
+    [UIView commitAnimations];
+    CHECK(lastFrom == 1);
+    [UIView beginAnimations:nil context:NULL];
+    [UIView setAnimationBeginsFromCurrentState:YES];
+    [view setAlpha:0.75];
+    [UIView commitAnimations];
+    CHECK(lastFrom > 0.95);
+    [view release];
+}
+
+static void imageContexts(void) {
+    void (*begin)(CGSize) = dlsym(RTLD_DEFAULT, "UIGraphicsBeginImageContext");
+    void (*end)(void) = dlsym(RTLD_DEFAULT, "UIGraphicsEndImageContext");
+    CGContextRef (*current)(void) = dlsym(RTLD_DEFAULT, "UIGraphicsGetCurrentContext");
+    UIImage *(*snapshot)(void) = dlsym(RTLD_DEFAULT, "UIGraphicsGetImageFromCurrentImageContext");
+    CHECK(begin && end && current && snapshot);
+    CGSize size = {1, 2};
+    begin(size);
+    CGContextRef outer = current();
+    CHECK(outer);
+    [[UIImage imageNamed:@"frame.png"] drawAtPoint:(CGPoint){0,0}];
+    [[UIImage imageNamed:@"other.png"] drawAtPoint:(CGPoint){0,1}];
+    UIImage *source = snapshot();
+    begin(size);
+    CHECK(current() && current() != outer);
+    [source drawAtPoint:(CGPoint){0,0}];
+    CFDataRef data = CGDataProviderCopyData(CGImageGetDataProvider([snapshot() CGImage]));
+    const unsigned char expected[] = {255,0,0,255,0,255,0,255};
+    CHECK(CFDataGetLength(data) == sizeof(expected) && !memcmp(CFDataGetBytePtr(data), expected, sizeof(expected)));
+    CFRelease(data);
+    end(); CHECK(current() == outer);
+    end(); CHECK(!current());
+}
+
 static void ui(void) {
     UIApplication *app = [UIApplication new];
     [app setStatusBarHidden:NO];
     CGRect bar = [app statusBarFrame];
     CHECK(bar.size.width == 320 && bar.size.height == 20 && bar.origin.y == 0);
+    NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
+    RotationProbe *probe = [RotationProbe new];
+    [center addObserver:probe selector:@selector(changed:) name:@"UIApplicationWillChangeStatusBarOrientationNotification" object:app];
+    [center addObserver:probe selector:@selector(changed:) name:@"UIApplicationDidChangeStatusBarOrientationNotification" object:app];
     [app setStatusBarOrientation:3];
+    [app setStatusBarOrientation:3];
+    CHECK(orientationEvents == 2);
+    UIViewController *controller = [UIViewController new];
+    CHECK([controller interfaceOrientation] == 3);
+    [controller release];
+    [center removeObserver:probe];
+    [probe release];
     bar = [app statusBarFrame];
     CHECK(bar.size.width == 20 && bar.size.height == 480);
     CGRect available = [[UIScreen mainScreen] applicationFrame];
@@ -392,7 +638,9 @@ int main(void) {
     CHECK(![CLLocationManager locationServicesEnabled] && ![manager locationServicesEnabled]);
     [manager release];
     NSLog(@"PASS location");
-    strings(); NSLog(@"PASS strings");
+    CHECK([@"aBc" compare:@"Abc" options:3] == 0);
+    operations(); NSLog(@"PASS operations");
+    strings(); hexScanner(); NSLog(@"PASS strings and hex scanner");
     providers(); NSLog(@"PASS provider");
     bitmapAndLocale();
     extern const double kCFAbsoluteTimeIntervalSince1970;
@@ -427,6 +675,14 @@ int main(void) {
     arm11Load();
     synchronization(); NSLog(@"PASS synchronization and IMP");
     audio(); waveStream(); queueTimes(); NSLog(@"PASS audio");
+    char legacy[32];
+    const char *bsdFormat = "%D/%U";
+    CHECK(snprintf(legacy, sizeof(legacy), bsdFormat, -42L, 4294967295UL) == 14);
+    CHECK(strcmp(legacy, "-42/4294967295") == 0);
+    localRequests(); NSLog(@"PASS local requests");
+    gradientAndLayout(); NSLog(@"PASS gradient and layout");
+    retargetAnimation(); NSLog(@"PASS animation retargeting");
+    imageContexts(); NSLog(@"PASS image context coordinates and nesting");
     ui(); NSLog(@"PASS UIKit");
     [pool drain];
     NSLog(@"ABYSS COMPATIBILITY PASS");

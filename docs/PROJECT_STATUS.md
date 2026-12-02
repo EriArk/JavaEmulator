@@ -22,6 +22,8 @@ The Android ARM64 engine implements the missing APIs reported in #128, #130–13
 
 A follow-up private build runs Adventures of Veronica Wright 3.0.1 through its intro to the farmhouse scale puzzle. Landscape layout, touch navigation and Android playback capture were checked on Retroid. [Build and device evidence](checks/2026-12-02-veronica.md)
 
+Duck Hunt Crazy 1.6 reaches Round 1 with its full landscape menu, touch firing and audio on Retroid. The original Potty Racers 1.8 now opens its offline promotional carousel. The transition to gameplay remains unresolved. [Compatibility matrix and private build](checks/2026-12-02-iphone-batch.md)
+
 ## Removable library cards (2026-12-02, unreleased)
 
 Each registered card can keep a separate catalogue, saves and virtual phones. Swapping cards can reopen the mounted library automatically. The original library remains available when separate card storage was set up. [Setup and verification](checks/2026-12-02-card-swap.md)

@@ -13,11 +13,11 @@ The [guest program](../../engines/iphone/tests/compatibility.m) runs from an imp
 | #128 | Aeon Racer 1.1.0 | Passed the Modern Alchemists splash. Selected level 1 and reached the ship and score display. |
 | #130 | Pac-Man Remix 1.0.3 | Cold-launched repeatedly, selected the controls and started a new game. Entered maze 1-1 from the map and scored 10 with the touchscreen controls. A 20.83-second capture of Android playback during startup and menus measured −19.0 dB mean. |
 | #131 | Adventures of Veronica Wright 3.0.1 | The first build stopped when AIR requested an audio-buffer start time. The [follow-up build](2026-12-02-veronica.md) reached the farmhouse and opened the scale puzzle. |
-| Additional check | Duck Hunt Crazy 1.6 | Reached the Start/Shop menu. Tapping Start showed the game's promotional screen. |
+| #131 (comment) | Duck Hunt Crazy 1.6 | Initially reached the promotional screen. The [follow-up check](2026-12-02-iphone-batch.md) reached Round 1 with touch and audio. |
 | #131 | Angry Birds Space 2.2.13 | The executable is ARM64-only and the bundle specifies iOS 13.0 and OpenGL ES 2. The reported early build's once path cannot run from this IPA. |
 | #132 | Dinosaur Slayer 1.0 | Selected New Game and reached Stage 1 with the castle and health display. |
 | #133 | Ernie Els Golf 2008 1.0.1 | Passed the loading screen. Opened Practice, created a player and reached Reception and the Trophy Room, then started the tutorial on its rendered 3D course. Saving the player exercised the signed-character write that previously stopped in fputc. |
-| #140 | Potty Racers 1.8 | The original game, bundle ID `com.mtvn.pottyracer`, reached Unity initialization and hit a guest null-memory access. The reported sequel has a different bundle ID. |
+| #140 | Potty Racers 1.8 | The original game, bundle ID `com.mtvn.pottyracer`, reached Unity initialization and hit a guest null-memory access. The reported sequel has a different bundle ID. See the [subsequent Unity startup check](2026-12-02-iphone-batch.md). |
 
 Anna's Dress Up (#131), Fast & Furious Adrenaline (#134) and Potty Racers 2 (#140) remain without title-level acceptance. Their specific API calls are covered by the guest program. No playthrough or speaker listening test was performed.
 

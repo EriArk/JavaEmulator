@@ -1,3 +1,19 @@
+diff --git a/src/bundle.rs b/src/bundle.rs
+index 617fa50..2663850 100644
+--- a/src/bundle.rs
++++ b/src/bundle.rs
+@@ -249,6 +249,11 @@ impl Bundle {
+             .map(|v| v.as_string().unwrap())
+     }
+ 
++    pub fn declares_interface_orientation(&self) -> bool {
++        self.plist.contains_key("UIInterfaceOrientation")
++            || self.plist.contains_key("UISupportedInterfaceOrientations")
++    }
++
+     pub fn supported_interface_orientations(&self) -> Vec<&str> {
+         // UIInterfaceOrientation (iPhone OS 2.0) is a single string
+         // (or a comma separated list of strings).
 diff --git a/src/cpu/dynarmic_wrapper/lib.cpp b/src/cpu/dynarmic_wrapper/lib.cpp
 index 022d87c..17ef29c 100644
 --- a/src/cpu/dynarmic_wrapper/lib.cpp
@@ -91,6 +107,18 @@ index 131c45d..82edabe 100644
                          }
                      }
                      ThreadBlock::Joining(joinee_thread, ptr) => {
+diff --git a/src/frameworks.rs b/src/frameworks.rs
+index 30c70c0..feefd2a 100644
+--- a/src/frameworks.rs
++++ b/src/frameworks.rs
+@@ -58,6 +58,7 @@ pub struct State {
+ /// Container for thread local state of various child modules
+ #[derive(Default)]
+ pub struct ThreadLocalState {
++    ui_graphics: uikit::ui_graphics::State,
+     foundation: foundation::ThreadLocalState,
+     core_animation: core_animation::ThreadLocalState,
+ }
 diff --git a/src/frameworks/audio_toolbox.rs b/src/frameworks/audio_toolbox.rs
 index d3d95db..c73ed1d 100644
 --- a/src/frameworks/audio_toolbox.rs
@@ -960,8 +988,269 @@ index f973abf..787bfea 100644
      export_c_func!(ExtAudioFileOpenURL(_, _)),
      export_c_func!(ExtAudioFileGetProperty(_, _, _, _)),
      export_c_func!(ExtAudioFileSetProperty(_, _, _, _)),
+diff --git a/src/frameworks/core_animation.rs b/src/frameworks/core_animation.rs
+index 2e9b52a..b8049d2 100644
+--- a/src/frameworks/core_animation.rs
++++ b/src/frameworks/core_animation.rs
+@@ -11,6 +11,7 @@
+ pub mod ca_animation;
+ pub mod ca_display_link;
+ pub mod ca_eagl_layer;
++pub mod ca_gradient_layer;
+ pub mod ca_layer;
+ pub mod ca_media_timing_function;
+ pub mod ca_transaction;
+@@ -35,6 +36,7 @@ pub const DYLIB: crate::dyld::HostDylib = crate::dyld::HostDylib {
+         ca_animation::CLASSES,
+         ca_display_link::CLASSES,
+         ca_eagl_layer::CLASSES,
++        ca_gradient_layer::CLASSES,
+         ca_layer::CLASSES,
+         ca_media_timing_function::CLASSES,
+         ca_transaction::CLASSES,
+diff --git a/src/frameworks/core_animation/animation.rs b/src/frameworks/core_animation/animation.rs
+index 98437cc..cfa29a7 100644
+--- a/src/frameworks/core_animation/animation.rs
++++ b/src/frameworks/core_animation/animation.rs
+@@ -32,10 +32,19 @@ use crate::Environment;
+ 
+ #[derive(Default)]
+ pub struct State {
++    sample_only: bool,
+     started_animations: Vec<id>,
+     finished_animations: Vec<(id, id, bool, bool, Option<String>)>,
+ }
+ impl State {
++    pub(super) fn sample(env: &mut Environment, layer: id) -> CALayerHostObject {
++        Self {
++            sample_only: true,
++            ..Default::default()
++        }
++        .create_presentation_layer(env, layer)
++    }
++
+     pub fn create_presentation_layer(
+         &mut self,
+         env: &mut Environment,
+@@ -61,6 +70,11 @@ impl State {
+             Iterator::chain(named_animations.iter(), anonymous_animations.iter())
+         {
+             let animation = *animation;
++            if super::ca_animation::was_interrupted(env, animation) {
++                self.finished_animations
++                    .push((layer, animation, false, true, key.clone()));
++                continue;
++            }
+ 
+             let fill_mode: CAMediaTimingFillMode = msg![env; animation fillMode];
+             let fill_mode = to_rust_string(env, fill_mode);
+@@ -71,7 +85,7 @@ impl State {
+             let start_time = get_animation_start_time(env, animation);
+ 
+             if current_time >= begin_time {
+-                if start_time.is_none() {
++                if start_time.is_none() && !self.sample_only {
+                     // Animation started but isn't marked as such
+                     start_time.replace(current_time);
+                     self.started_animations.push(animation);
+@@ -80,7 +94,7 @@ impl State {
+                 continue;
+             }
+ 
+-            let effective_begin_time = start_time.unwrap_or(begin_time);
++            let effective_begin_time = start_time.unwrap_or(current_time.max(begin_time));
+ 
+             if let Some(key) = key {
+                 log_dbg!(
+diff --git a/src/frameworks/core_animation/ca_animation.rs b/src/frameworks/core_animation/ca_animation.rs
+index 832d3aa..2a0a087 100644
+--- a/src/frameworks/core_animation/ca_animation.rs
++++ b/src/frameworks/core_animation/ca_animation.rs
+@@ -72,6 +72,7 @@ struct CAAnimationHostObject {
+     duration: CFTimeInterval,
+     fill_mode: &'static str,
+     started_at: Option<CFTimeInterval>,
++    interrupted: bool,
+ }
+ impl HostObject for CAAnimationHostObject {}
+ impl Default for CAAnimationHostObject {
+@@ -86,6 +87,7 @@ impl Default for CAAnimationHostObject {
+             duration: Default::default(),
+             fill_mode: kCAFillModeRemoved,
+             started_at: None,
++            interrupted: false,
+         }
+     }
+ }
+@@ -265,8 +267,9 @@ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ - (())setFromValue:(id)value {
+     log_dbg!("[(CABasicAnimation*){:?} setFromValue:{:?}]", this, value);
+-    env.objc.borrow_mut::<CABasicAnimationHostObject>(this).from_value = value;
+     retain(env, value);
++    let old = std::mem::replace(&mut env.objc.borrow_mut::<CABasicAnimationHostObject>(this).from_value, value);
++    release(env, old);
+ }
+ - (id)fromValue {
+     env.objc.borrow::<CABasicAnimationHostObject>(this).from_value
+@@ -329,3 +332,14 @@ pub fn get_animation_start_time(
+         .borrow_mut::<CAAnimationHostObject>(animation)
+         .started_at
+ }
++
++pub(super) fn was_interrupted(env: &Environment, animation: id) -> bool {
++    env.objc
++        .borrow::<CAAnimationHostObject>(animation)
++        .interrupted
++}
++pub(super) fn interrupt(env: &mut Environment, animation: id) {
++    env.objc
++        .borrow_mut::<CAAnimationHostObject>(animation)
++        .interrupted = true;
++}
+diff --git a/src/frameworks/core_animation/ca_gradient_layer.rs b/src/frameworks/core_animation/ca_gradient_layer.rs
+new file mode 100644
+index 0000000..de8a72a
+--- /dev/null
++++ b/src/frameworks/core_animation/ca_gradient_layer.rs
+@@ -0,0 +1,135 @@
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
++ */
++//! Axial gradient layers used by early UIKit applications.
++use super::ca_layer::CALayerHostObject;
++use crate::frameworks::core_graphics::{cg_color, cg_image, CGPoint, CGSize};
++use crate::image::Image;
++use crate::objc::{id, msg, nil, objc_classes, release, ClassExports};
++use crate::Environment;
++
++#[derive(Clone)]
++pub(super) struct Gradient {
++    pub colors: id,
++    pub locations: id,
++    start: CGPoint,
++    end: CGPoint,
++}
++
++impl Default for Gradient {
++    fn default() -> Self {
++        Self {
++            colors: nil,
++            locations: nil,
++            start: CGPoint { x: 0.5, y: 0.0 },
++            end: CGPoint { x: 0.5, y: 1.0 },
++        }
++    }
++}
++
++fn contents(env: &mut Environment, gradient: Gradient, size: CGSize) -> id {
++    let count: u32 = msg![env; (gradient.colors) count];
++    let loc_count: u32 = msg![env; (gradient.locations) count];
++    if count == 0 || size.width <= 0.0 || size.height <= 0.0 {
++        return nil;
++    }
++    let mut stops = Vec::new();
++    for i in 0..count {
++        let color: id = msg![env; (gradient.colors) objectAtIndex:i];
++        let (r, g, b, a) = cg_color::to_rgba(&env.objc, color);
++        let t = if count == loc_count {
++            let location: id = msg![env; (gradient.locations) objectAtIndex:i];
++            msg![env; location floatValue]
++        } else {
++            i as f32 / (count - 1).max(1) as f32
++        };
++        stops.push((t, [r * a, g * a, b * a, a]));
++    }
++    // The compositor scales layer contents. Sample just one row/column
++    // along constant axes and avoid oversized backing textures.
++    let scale = (1024.0 / size.width.max(size.height)).min(1.0);
++    let dx = (gradient.end.x - gradient.start.x) * size.width;
++    let dy = (gradient.end.y - gradient.start.y) * size.height;
++    let width = if dx == 0.0 {
++        1
++    } else {
++        (size.width * scale).ceil() as u32
++    };
++    let height = if dy == 0.0 {
++        1
++    } else {
++        (size.height * scale).ceil() as u32
++    };
++    let len2 = dx * dx + dy * dy;
++    let mut pixels = Vec::with_capacity(width as usize * height as usize * 4);
++    for y in 0..height {
++        for x in 0..width {
++            let u = ((x as f32 + 0.5) / width as f32 - gradient.start.x) * size.width;
++            let v = ((y as f32 + 0.5) / height as f32 - gradient.start.y) * size.height;
++            let t = if len2 == 0.0 {
++                0.0
++            } else {
++                (u * dx + v * dy) / len2
++            };
++            let next = stops.partition_point(|&(position, _)| position <= t);
++            let (a, left) = stops[next.saturating_sub(1)];
++            let (b, right) = stops[next.min(stops.len() - 1)];
++            let f = if b > a {
++                ((t - a) / (b - a)).clamp(0.0, 1.0)
++            } else {
++                0.0
++            };
++            for k in 0..4 {
++                pixels.push(((left[k] + (right[k] - left[k]) * f) * 255.0).round() as u8);
++            }
++        }
++    }
++    cg_image::from_image(env, Image::from_pixel_vec(pixels, (width, height)))
++}
++
++pub const CLASSES: ClassExports = objc_classes! {
++(env, this, _cmd);
++@implementation CAGradientLayer: CALayer
++- (id)init {
++    let layer = env.objc.borrow_mut::<CALayerHostObject>(this);
++    layer.gradient = Some(Gradient::default());
++    layer.needs_display_on_bounds_change = true;
++    this
++}
++- (id)colors { env.objc.borrow::<CALayerHostObject>(this).gradient.as_ref().unwrap().colors }
++- (())setColors:(id)colors {
++    let copy: id = msg![env; colors copy];
++    let old = std::mem::replace(&mut env.objc.borrow_mut::<CALayerHostObject>(this).gradient.as_mut().unwrap().colors, copy);
++    release(env,old);
++    () = msg![env; this setNeedsDisplay];
++}
++- (id)locations { env.objc.borrow::<CALayerHostObject>(this).gradient.as_ref().unwrap().locations }
++- (())setLocations:(id)locations {
++    let copy: id = msg![env; locations copy];
++    let old = std::mem::replace(&mut env.objc.borrow_mut::<CALayerHostObject>(this).gradient.as_mut().unwrap().locations, copy);
++    release(env,old);
++    () = msg![env; this setNeedsDisplay];
++}
++- (CGPoint)startPoint { env.objc.borrow::<CALayerHostObject>(this).gradient.as_ref().unwrap().start }
++- (())setStartPoint:(CGPoint)point {
++    env.objc.borrow_mut::<CALayerHostObject>(this).gradient.as_mut().unwrap().start = point;
++    () = msg![env; this setNeedsDisplay];
++}
++- (CGPoint)endPoint { env.objc.borrow::<CALayerHostObject>(this).gradient.as_ref().unwrap().end }
++- (())setEndPoint:(CGPoint)point {
++    env.objc.borrow_mut::<CALayerHostObject>(this).gradient.as_mut().unwrap().end = point;
++    () = msg![env; this setNeedsDisplay];
++}
++- (())displayIfNeeded {
++    let layer = env.objc.borrow_mut::<CALayerHostObject>(this);
++    if !std::mem::take(&mut layer.needs_display) { return; }
++    let gradient = layer.gradient.clone().unwrap();
++    let size = layer.bounds.size;
++    let image = contents(env, gradient, size);
++    () = msg![env; this setContents:image];
++    release(env,image);
++}
++@end
++};
 diff --git a/src/frameworks/core_animation/ca_layer.rs b/src/frameworks/core_animation/ca_layer.rs
-index b58cb8c..2a397e8 100644
+index b58cb8c..a4a2dee 100644
 --- a/src/frameworks/core_animation/ca_layer.rs
 +++ b/src/frameworks/core_animation/ca_layer.rs
 @@ -15,7 +15,9 @@ use crate::frameworks::core_graphics::cg_bitmap_context::{
@@ -975,7 +1264,50 @@ index b58cb8c..2a397e8 100644
  use crate::frameworks::core_graphics::cg_context::{
      CGContextClearRect, CGContextRef, CGContextRelease, CGContextTranslateCTM,
  };
-@@ -452,6 +454,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -47,6 +49,7 @@ pub(super) struct CALayerHostObject {
+     pub(super) hidden: bool,
+     pub(super) opaque: bool,
+     pub(super) opacity: f32,
++    pub(super) gradient: Option<super::ca_gradient_layer::Gradient>,
+     pub(super) background_color: Option<CGColorHostObject>,
+     pub(super) corner_radius: CGFloat,
+     pub(super) needs_display: bool,
+@@ -125,6 +128,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+         hidden: false,
+         opaque: false,
+         opacity: 1.0,
++        gradient: None,
+         background_color: None, // transparency
+         corner_radius: 0.0,
+         needs_display: false,
+@@ -157,6 +161,11 @@ pub const CLASSES: ClassExports = objc_classes! {
+     } = env.objc.borrow_mut(this);
+     let sublayers = std::mem::take(sublayers);
+ 
++    if let Some(gradient) = env.objc.borrow_mut::<CALayerHostObject>(this).gradient.take() {
++        release(env, gradient.colors);
++        release(env, gradient.locations);
++    }
++
+     if drawable_properties != nil {
+         release(env, drawable_properties);
+     }
+@@ -188,7 +197,13 @@ pub const CLASSES: ClassExports = objc_classes! {
+ - (id)superlayer {
+     env.objc.borrow::<CALayerHostObject>(this).superlayer
+ }
+-// TODO: sublayers accessors
++- (id)sublayers {
++    let layers = env.objc.borrow::<CALayerHostObject>(this).sublayers.clone();
++    if layers.is_empty() { return nil; }
++    for &layer in &layers { retain(env, layer); }
++    let array = crate::frameworks::foundation::ns_array::from_vec(env, layers);
++    autorelease(env, array)
++}
+ 
+ - (())addSublayer:(id)layer {
+     if env.objc.borrow::<CALayerHostObject>(layer).superlayer == this {
+@@ -452,6 +467,7 @@ pub const CLASSES: ClassExports = objc_classes! {
      let int_width = size.width.round() as GuestUSize;
      let int_height = size.height.round() as GuestUSize;
  
@@ -983,7 +1315,7 @@ index b58cb8c..2a397e8 100644
      let need_new_context = cg_context.is_none_or(|existing|
              CGBitmapContextGetWidth(env, existing) != int_width ||
              CGBitmapContextGetHeight(env, existing) != int_height
-@@ -475,6 +478,11 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -475,6 +491,11 @@ pub const CLASSES: ClassExports = objc_classes! {
              color_space,
              kCGImageByteOrder32Big | kCGImageAlphaPremultipliedLast
          );
@@ -995,6 +1327,62 @@ index b58cb8c..2a397e8 100644
          env.objc.borrow_mut::<CALayerHostObject>(this).cg_context = Some(cg_context);
          cg_context
      } else {
+@@ -689,6 +710,55 @@ fn transform_for_conversion(env: &mut Environment, this: id, other: id) -> CGAff
+     other_to_this
+ }
+ 
++/// Retarget a running implicit animation from the value currently on screen.
++pub(crate) fn begin_from_current(env: &mut Environment, layer: id, next: id) {
++    let active = env
++        .objc
++        .borrow::<CALayerHostObject>(layer)
++        .anonymous_animations
++        .clone();
++    if active.is_empty() {
++        return;
++    }
++    let next_key: id = msg![env; next keyPath];
++    let mut replaced = Vec::new();
++    for animation in active {
++        if super::ca_animation::was_interrupted(env, animation) {
++            continue;
++        }
++        let key: id = msg![env; animation keyPath];
++        let matches: bool = msg![env; next_key isEqualToString:key];
++        if matches {
++            replaced.push(animation);
++        }
++    }
++    if replaced.is_empty() {
++        return;
++    }
++    let shown = super::animation::State::sample(env, layer);
++    let value: id = match to_rust_string(env, next_key).as_ref() {
++        "bounds" => msg_class![env; NSValue valueWithCGRect:(shown.bounds)],
++        "position" => msg_class![env; NSValue valueWithCGPoint:(shown.position)],
++        "anchorPoint" => msg_class![env; NSValue valueWithCGPoint:(shown.anchor_point)],
++        "hidden" => msg_class![env; NSNumber numberWithBool:(shown.hidden)],
++        "opacity" => msg_class![env; NSNumber numberWithFloat:(shown.opacity)],
++        "cornerRadius" => msg_class![env; NSNumber numberWithFloat:(shown.corner_radius)],
++        "backgroundColor" => {
++            let Some(c) = shown.background_color else {
++                return;
++            };
++            let color =
++                crate::frameworks::core_graphics::cg_color::from_rgba(env, (c.r, c.g, c.b, c.a));
++            autorelease(env, color)
++        }
++        _ => return,
++    };
++    () = msg![env; next setFromValue:value];
++    for animation in replaced {
++        super::ca_animation::interrupt(env, animation);
++    }
++}
++
+ fn add_default_implied_basic_animation(
+     env: &mut Environment,
+     layer: id,
 diff --git a/src/frameworks/core_audio_types.rs b/src/frameworks/core_audio_types.rs
 index bef2329..0844b88 100644
 --- a/src/frameworks/core_audio_types.rs
@@ -1508,7 +1896,7 @@ index 118e7f6..cb06e01 100644
          }
      }
 diff --git a/src/frameworks/core_graphics/cg_context.rs b/src/frameworks/core_graphics/cg_context.rs
-index 897e267..36a65ee 100644
+index 897e267..2b7511a 100644
 --- a/src/frameworks/core_graphics/cg_context.rs
 +++ b/src/frameworks/core_graphics/cg_context.rs
 @@ -6,15 +6,12 @@
@@ -1574,7 +1962,16 @@ index 897e267..36a65ee 100644
  }
  
  pub fn CGContextConcatCTM(
-@@ -276,6 +272,7 @@ fn CGContextSaveGState(env: &mut Environment, context: CGContextRef) {
+@@ -268,7 +264,7 @@ pub fn CGContextDrawImage(
+     cg_bitmap_context::draw_image(env, context, rect, image);
+ }
+ 
+-fn CGContextSaveGState(env: &mut Environment, context: CGContextRef) {
++pub fn CGContextSaveGState(env: &mut Environment, context: CGContextRef) {
+     let host_obj = env.objc.borrow_mut::<CGContextHostObject>(context);
+     host_obj.state_stack.push((
+         host_obj.rgb_fill_color,
+@@ -276,11 +272,12 @@ fn CGContextSaveGState(env: &mut Environment, context: CGContextRef) {
          host_obj.font,
          host_obj.font_size,
          host_obj.blend_mode,
@@ -1582,6 +1979,12 @@ index 897e267..36a65ee 100644
      ));
      CGFontRetain(env, env.objc.borrow::<CGContextHostObject>(context).font);
  }
+ 
+-fn CGContextRestoreGState(env: &mut Environment, context: CGContextRef) {
++pub fn CGContextRestoreGState(env: &mut Environment, context: CGContextRef) {
+     // We need to release _old_ font, there are 2 cases:
+     // - font hasn't been set between save/restore -> this release corresponds
+     // the font retain from save
 @@ -294,6 +291,7 @@ fn CGContextRestoreGState(env: &mut Environment, context: CGContextRef) {
      host_obj.font = state.2;
      host_obj.font_size = state.3;
@@ -1872,6 +2275,34 @@ index 88a48f0..af5313f 100644
  - (())setDelegate:(id)_delegate {
      // TODO
  }
+diff --git a/src/frameworks/foundation.rs b/src/frameworks/foundation.rs
+index 441c507..6077e66 100644
+--- a/src/frameworks/foundation.rs
++++ b/src/frameworks/foundation.rs
+@@ -44,6 +44,7 @@ pub mod ns_notification_center;
+ pub mod ns_null;
+ pub mod ns_objc_runtime;
+ pub mod ns_object;
++pub mod ns_operation;
+ pub mod ns_process_info;
+ pub mod ns_property_list_serialization;
+ pub mod ns_run_loop;
+@@ -90,6 +91,7 @@ pub const DYLIB: crate::dyld::HostDylib = crate::dyld::HostDylib {
+         ns_null::CLASSES,
+         ns_method_signature::CLASSES,
+         ns_object::CLASSES,
++        ns_operation::CLASSES,
+         ns_process_info::CLASSES,
+         ns_property_list_serialization::CLASSES,
+         ns_run_loop::CLASSES,
+@@ -112,6 +114,7 @@ pub const DYLIB: crate::dyld::HostDylib = crate::dyld::HostDylib {
+         ns_file_manager::CONSTANTS,
+         ns_keyed_unarchiver::CONSTANTS,
+         ns_locale::CONSTANTS,
++        ns_operation::CONSTANTS,
+         ns_run_loop::CONSTANTS,
+     ],
+     function_exports: &[
 diff --git a/src/frameworks/foundation/ns_dictionary.rs b/src/frameworks/foundation/ns_dictionary.rs
 index 7e49445..4531a67 100644
 --- a/src/frameworks/foundation/ns_dictionary.rs
@@ -2111,7 +2542,7 @@ index d2074c2..a4591b1 100644
      if let Some(locale) = State::get(env).current_locale {
          locale
 diff --git a/src/frameworks/foundation/ns_object.rs b/src/frameworks/foundation/ns_object.rs
-index 6e160fa..58e7c82 100644
+index 6e160fa..ba24126 100644
 --- a/src/frameworks/foundation/ns_object.rs
 +++ b/src/frameworks/foundation/ns_object.rs
 @@ -85,6 +85,10 @@ pub const CLASSES: ClassExports = objc_classes! {
@@ -2144,6 +2575,274 @@ index 6e160fa..58e7c82 100644
  - (bool)respondsToSelector:(SEL)selector {
      env.objc.object_has_method(&env.mem, this, selector)
  }
+@@ -286,7 +302,6 @@ forUndefinedKey:(id)key { // NSString*
+         if sel.as_str(&env.mem).ends_with(':') {
+             () = msg_send(env, (this, sel, arg));
+         } else {
+-            assert!(arg.is_null());
+             () = msg_send(env, (this, sel));
+         }
+         return;
+@@ -324,7 +339,6 @@ forUndefinedKey:(id)key { // NSString*
+             if sel.as_str(&env.mem).ends_with(':') {
+                 () = msg_send(env, (this, sel, arg));
+             } else {
+-                assert!(arg.is_null());
+                 () = msg_send(env, (this, sel));
+             }
+             return;
+diff --git a/src/frameworks/foundation/ns_operation.rs b/src/frameworks/foundation/ns_operation.rs
+new file mode 100644
+index 0000000..b18f595
+--- /dev/null
++++ b/src/frameworks/foundation/ns_operation.rs
+@@ -0,0 +1,246 @@
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
++ */
++//! Synchronous NSOperations scheduled on emulated Foundation worker threads.
++use super::{
++    ns_string::{get_static_str, to_rust_string},
++    NSInteger, NSUInteger,
++};
++use crate::dyld::{ConstantExports, HostConstant};
++use crate::mem::MutVoidPtr;
++use crate::objc::{
++    id, msg, msg_class, nil, objc_classes, release, retain, ClassExports, HostObject, NSZonePtr,
++};
++use crate::Environment;
++use std::collections::VecDeque;
++
++pub const CONSTANTS: ConstantExports = &[
++    ("_NSKeyValueChangeKindKey", HostConstant::NSString("kind")),
++    ("_NSKeyValueChangeOldKey", HostConstant::NSString("old")),
++    ("_NSKeyValueChangeNewKey", HostConstant::NSString("new")),
++    (
++        "_NSKeyValueChangeNotificationIsPriorKey",
++        HostConstant::NSString("notificationIsPrior"),
++    ),
++];
++
++#[derive(Default)]
++struct Operation {
++    observers: Vec<Observer>,
++    cancelled: bool,
++    executing: bool,
++    finished: bool,
++}
++impl HostObject for Operation {}
++
++#[derive(Copy, Clone, PartialEq)]
++enum Property {
++    Finished,
++    Executing,
++    Cancelled,
++}
++
++impl Property {
++    fn from_key(key: &str) -> Option<Self> {
++        match key {
++            "isFinished" => Some(Self::Finished),
++            "isExecuting" => Some(Self::Executing),
++            "isCancelled" => Some(Self::Cancelled),
++            _ => None,
++        }
++    }
++    fn name(self) -> &'static str {
++        match self {
++            Self::Finished => "isFinished",
++            Self::Executing => "isExecuting",
++            Self::Cancelled => "isCancelled",
++        }
++    }
++    fn field(self, state: &mut Operation) -> &mut bool {
++        match self {
++            Self::Finished => &mut state.finished,
++            Self::Executing => &mut state.executing,
++            Self::Cancelled => &mut state.cancelled,
++        }
++    }
++}
++
++#[derive(Copy, Clone, PartialEq)]
++struct Observer {
++    target: id, // KVO registrations are non-retaining.
++    key: Property,
++    options: NSUInteger,
++    context: MutVoidPtr,
++}
++
++fn notify(
++    env: &mut Environment,
++    op: id,
++    observer: Observer,
++    old: Option<bool>,
++    new: Option<bool>,
++    prior: bool,
++) {
++    let change: id = msg_class![env; NSMutableDictionary dictionary];
++    let kind: id = msg_class![env; NSNumber numberWithInt:1i32];
++    let key = get_static_str(env, "kind");
++    () = msg![env; change setObject:kind forKey:key];
++    for (key, value) in [
++        ("old", old.filter(|_| observer.options & 2 != 0)),
++        ("new", new.filter(|_| observer.options & 1 != 0)),
++        ("notificationIsPrior", prior.then_some(true)),
++    ] {
++        if let Some(value) = value {
++            let key = get_static_str(env, key);
++            let number: id = msg_class![env; NSNumber numberWithBool:value];
++            () = msg![env; change setObject:number forKey:key];
++        }
++    }
++    let path = get_static_str(env, observer.key.name());
++    () = msg![env; (observer.target) observeValueForKeyPath:path ofObject:op change:change context:(observer.context)];
++}
++
++fn transition(env: &mut Environment, op: id, key: Property, new: bool) {
++    let state = env.objc.borrow_mut::<Operation>(op);
++    let old = *key.field(state);
++    if old == new {
++        return;
++    }
++    let observers: Vec<_> = state
++        .observers
++        .iter()
++        .filter(|o| o.key == key)
++        .copied()
++        .collect();
++    for o in &observers {
++        retain(env, o.target);
++    }
++    for &o in &observers {
++        if o.options & 8 != 0 && env.objc.borrow::<Operation>(op).observers.contains(&o) {
++            notify(env, op, o, Some(old), None, true);
++        }
++    }
++    *key.field(env.objc.borrow_mut::<Operation>(op)) = new;
++    for o in observers {
++        if env.objc.borrow::<Operation>(op).observers.contains(&o) {
++            notify(env, op, o, Some(old), Some(new), false);
++        }
++        release(env, o.target);
++    }
++}
++
++struct Queue {
++    pending: VecDeque<id>,
++    running: Vec<id>,
++    suspended: bool,
++    limit: NSInteger,
++}
++impl HostObject for Queue {}
++
++fn schedule(env: &mut Environment, queue: id) {
++    loop {
++        let state = env.objc.borrow_mut::<Queue>(queue);
++        let capacity = if state.limit == -1 { 1 } else { state.limit };
++        if state.suspended || state.running.len() >= capacity as usize {
++            break;
++        }
++        let Some(op) = state.pending.pop_front() else {
++            break;
++        };
++        state.running.push(op);
++        let sel = env
++            .objc
++            .register_host_selector("_touchHLE_execute:".into(), &mut env.mem);
++        () = msg_class![env; NSThread detachNewThreadSelector:sel toTarget:queue withObject:op];
++    }
++}
++
++pub const CLASSES: ClassExports = objc_classes! {
++(env, this, _cmd);
++@implementation NSOperation: NSObject
+++ (id)allocWithZone:(NSZonePtr)_zone {
++    env.objc.alloc_object(this, Box::<Operation>::default(), &mut env.mem)
++}
++- (())addObserver:(id)target forKeyPath:(id)path options:(NSUInteger)options context:(MutVoidPtr)context {
++    let Some(key) = Property::from_key(&to_rust_string(env, path)) else {
++        log!("Unsupported NSOperation observation key: {}", to_rust_string(env,path));
++        return;
++    };
++    let observer = Observer { target, key, options, context };
++    let op = env.objc.borrow_mut::<Operation>(this);
++    op.observers.push(observer);
++    if options & 4 != 0 {
++        let value = *key.field(op);
++        notify(env,this,observer,None,Some(value),false);
++    }
++}
++- (())removeObserver:(id)target forKeyPath:(id)path {
++    if let Some(key) = Property::from_key(&to_rust_string(env,path)) {
++        env.objc.borrow_mut::<Operation>(this).observers.retain(|o| o.target != target || o.key != key);
++    }
++}
++- (())cancel { transition(env,this,Property::Cancelled,true); }
++- (bool)isCancelled { env.objc.borrow::<Operation>(this).cancelled }
++- (bool)isExecuting { env.objc.borrow::<Operation>(this).executing }
++- (bool)isFinished { env.objc.borrow::<Operation>(this).finished }
++- (bool)isConcurrent { false }
++- (())main {}
++- (())start {
++    let state = env.objc.borrow_mut::<Operation>(this);
++    if state.finished || state.executing { return; }
++    if !state.cancelled {
++        transition(env,this,Property::Executing,true);
++        () = msg![env; this main];
++    }
++    transition(env,this,Property::Executing,false);
++    transition(env,this,Property::Finished,true);
++}
++@end
++@implementation NSOperationQueue: NSObject
+++ (id)allocWithZone:(NSZonePtr)_zone {
++    env.objc.alloc_object(this, Box::new(Queue { pending: VecDeque::new(), running: Vec::new(), suspended: false, limit: -1 }), &mut env.mem)
++}
++- (NSInteger)maxConcurrentOperationCount { env.objc.borrow::<Queue>(this).limit }
++- (())setMaxConcurrentOperationCount:(NSInteger)n {
++    if n > 0 || n == -1 {
++        env.objc.borrow_mut::<Queue>(this).limit = n;
++        schedule(env, this);
++    }
++}
++- (bool)isSuspended { env.objc.borrow::<Queue>(this).suspended }
++- (())setSuspended:(bool)suspended {
++    env.objc.borrow_mut::<Queue>(this).suspended = suspended;
++    schedule(env, this);
++}
++- (NSUInteger)operationCount {
++    let queue = env.objc.borrow::<Queue>(this);
++    (queue.running.len() + queue.pending.len()) as NSUInteger
++}
++- (())addOperation:(id)op {
++    if op == nil { return; }
++    retain(env, op);
++    env.objc.borrow_mut::<Queue>(this).pending.push_back(op);
++    schedule(env, this);
++}
++- (())cancelAllOperations {
++    let queue = env.objc.borrow::<Queue>(this);
++    let ops: Vec<_> = queue.pending.iter().chain(&queue.running).copied().collect();
++    for &op in &ops { retain(env, op); }
++    for op in ops { () = msg![env; op cancel]; release(env, op); }
++}
++- (())_touchHLE_execute:(id)op {
++    let pool: id = msg_class![env; NSAutoreleasePool new];
++    () = msg![env; op start];
++    env.objc.borrow_mut::<Queue>(this).running.retain(|&other| other != op);
++    release(env, op);
++    schedule(env, this);
++    () = msg![env; pool drain];
++}
++- (())dealloc {
++    for op in std::mem::take(&mut env.objc.borrow_mut::<Queue>(this).pending) { release(env, op); }
++    env.objc.dealloc_object(this, &mut env.mem);
++}
++@end
++};
 diff --git a/src/frameworks/foundation/ns_process_info.rs b/src/frameworks/foundation/ns_process_info.rs
 index c95dbd1..d4a9b3a 100644
 --- a/src/frameworks/foundation/ns_process_info.rs
@@ -2180,7 +2879,7 @@ index c95dbd1..d4a9b3a 100644
      // This function probably just needs to return a unique value
      // Testing on macOS appears CFBundleName is used
 diff --git a/src/frameworks/foundation/ns_run_loop.rs b/src/frameworks/foundation/ns_run_loop.rs
-index f473e09..7d76d7c 100644
+index f473e09..55cf4cc 100644
 --- a/src/frameworks/foundation/ns_run_loop.rs
 +++ b/src/frameworks/foundation/ns_run_loop.rs
 @@ -58,7 +58,7 @@ struct NSRunLoopHostObject {
@@ -2288,6 +2987,59 @@ index f473e09..7d76d7c 100644
          // Retain the timers in case a timer cancels another timer
          // (which releases it)
          for timer in timers_tmp.iter() {
+@@ -418,7 +427,6 @@ pub fn run_run_loop(
+                     if selector.as_str(&env.mem).ends_with(':') {
+                         () = msg_send(env, (target, selector, argument));
+                     } else {
+-                        assert!(argument.is_null());
+                         () = msg_send(env, (target, selector));
+                     }
+ 
+diff --git a/src/frameworks/foundation/ns_scanner.rs b/src/frameworks/foundation/ns_scanner.rs
+index e0d2487..f957b5c 100644
+--- a/src/frameworks/foundation/ns_scanner.rs
++++ b/src/frameworks/foundation/ns_scanner.rs
+@@ -149,17 +149,30 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ 
+ - (bool)scanHexInt:(MutPtr<u32>)result {
+-    assert!(!result.is_null());
++    let original = env.objc.borrow::<NSScannerHostObject>(this).pos;
+     skip_characters(env, this);
+-
+-    let NSScannerHostObject { to_be_skipped: _set, string, len, pos } = env.objc.borrow::<NSScannerHostObject>(this).clone();
+-    assert!(pos < len);
+-    let susbstring: id = msg![env; string substringFromIndex:pos];
+-    let tmp = to_rust_string(env, susbstring);
+-    assert!(!tmp.starts_with("0x") && !tmp.starts_with("0X"));
+-    assert!(!tmp.chars().next().unwrap().is_ascii_hexdigit()); // TODO
+-    env.mem.write(result, 0);
+-    false
++    let &NSScannerHostObject { string, len, pos, .. } = env.objc.borrow(this);
++    let unit = |env: &mut Environment, i: NSUInteger| -> u16 {
++        msg![env; string characterAtIndex:i]
++    };
++    let mut start = pos;
++    if len - pos >= 2 && unit(env, pos) == 0x30 && matches!(unit(env, pos + 1), 0x58 | 0x78) {
++        start += 2;
++    }
++    let mut end = start;
++    let mut value = 0u32;
++    while end < len {
++        let Some(digit) = char::from_u32(unit(env, end) as u32).and_then(|c| c.to_digit(16)) else { break };
++        value = value.saturating_mul(16).saturating_add(digit);
++        end += 1;
++    }
++    if end == start {
++        env.objc.borrow_mut::<NSScannerHostObject>(this).pos = original;
++        return false;
++    }
++    env.objc.borrow_mut::<NSScannerHostObject>(this).pos = end;
++    if !result.is_null() { env.mem.write(result, value); }
++    true
+ }
+ 
+ - (bool)scanUpToString:(id)stop_string // NSString *
 diff --git a/src/frameworks/foundation/ns_set.rs b/src/frameworks/foundation/ns_set.rs
 index e85efe8..3460618 100644
 --- a/src/frameworks/foundation/ns_set.rs
@@ -2319,7 +3071,7 @@ index e85efe8..3460618 100644
  
  @end
 diff --git a/src/frameworks/foundation/ns_string.rs b/src/frameworks/foundation/ns_string.rs
-index 1955f2b..87e5c7c 100644
+index 1955f2b..7d25357 100644
 --- a/src/frameworks/foundation/ns_string.rs
 +++ b/src/frameworks/foundation/ns_string.rs
 @@ -488,6 +488,13 @@ pub const CLASSES: ClassExports = objc_classes! {
@@ -2336,7 +3088,58 @@ index 1955f2b..87e5c7c 100644
      if C_STRING_FRIENDLY_ENCODINGS.contains(&encoding) {
          let string = to_rust_string(env, this);
          assert!(string.as_bytes().iter().all(|byte| byte.is_ascii())); // TODO
-@@ -1387,11 +1394,24 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -647,35 +654,25 @@ pub const CLASSES: ClassExports = objc_classes! {
+     let mut a_iter = env.objc.borrow::<StringHostObject>(this).iter_code_units().peekable();
+     let mut b_iter = env.objc.borrow::<StringHostObject>(other).iter_code_units().peekable();
+ 
+-    // By default, no mask is a literal search
+-    let mask = if mask == 0 {
+-        NSLiteralSearch
+-    } else {
+-        mask
+-    };
+-
+-    // TODO: OR'ing of compare options
+-    match mask {
++    // Literal comparison consumes the unnormalised source. Case folding can
++    // still be requested independently, including for supplementary scalars.
++    match mask & !NSLiteralSearch {
+         NSCaseInsensitiveSearch => {
+-            loop {
+-                let a_next = a_iter.next();
+-                let b_next = b_iter.next();
+-                let (Some(a_unit), Some(b_unit)) = (a_next, b_next) else {
+-                    return from_rust_ordering(a_next.cmp(&b_next));
+-                };
+-                let (Some(a_c), Some(b_c)) = (char::from_u32(a_unit as u32), char::from_u32(b_unit as u32)) else {
+-                    panic!("Invalid chars in the strings!");
+-                };
+-
+-                let insensitive_order = a_c.to_lowercase().cmp(b_c.to_lowercase());
+-                if insensitive_order != std::cmp::Ordering::Equal {
+-                    return from_rust_ordering(insensitive_order);
++            fn lowercase(units: impl Iterator<Item = u16>) -> Vec<u16> {
++                let mut result = Vec::new();
++                for scalar in char::decode_utf16(units) {
++                    match scalar {
++                        Ok(c) => for lower in c.to_lowercase() {
++                            result.extend_from_slice(lower.encode_utf16(&mut [0; 2]));
++                        },
++                        Err(err) => result.push(err.unpaired_surrogate()),
++                    }
+                 }
++                result
+             }
++            from_rust_ordering(lowercase(a_iter).cmp(&lowercase(b_iter)))
+         },
+-        NSLiteralSearch => {
+-            from_rust_ordering(a_iter.cmp(b_iter))
+-        },
++        0 => from_rust_ordering(a_iter.cmp(b_iter)),
+         NSNumericSearch => {
+             loop {
+                 let a_next = a_iter.next();
+@@ -1387,11 +1384,24 @@ pub const CLASSES: ClassExports = objc_classes! {
  }
  
  - (id)initWithCharacters:(ConstPtr<unichar>)characters length:(NSUInteger)len {
@@ -2366,7 +3169,7 @@ index 1955f2b..87e5c7c 100644
  }
  
  - (id)initWithString:(id)string { // NSString *
-@@ -2026,6 +2046,31 @@ pub fn get_bytes_buffer_inner(
+@@ -2026,6 +2036,31 @@ pub fn get_bytes_buffer_inner(
      encoding: NSStringEncoding,
      include_null_terminator: bool,
  ) -> bool {
@@ -2418,6 +3221,183 @@ index 68fc992..da2747d 100644
  /// For use by `CADisplayLink`
  pub fn set_time_interval(env: &mut Environment, timer: id, interval: NSTimeInterval) {
      let host_object = env.objc.borrow_mut::<NSTimerHostObject>(timer);
+diff --git a/src/frameworks/foundation/ns_url.rs b/src/frameworks/foundation/ns_url.rs
+index 9111ce3..157b1e9 100644
+--- a/src/frameworks/foundation/ns_url.rs
++++ b/src/frameworks/foundation/ns_url.rs
+@@ -129,7 +129,14 @@ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ - (id)path {
+     match *env.objc.borrow(this) {
+-        NSURLHostObject::FileURL { ns_string, .. } => ns_string,
++        NSURLHostObject::FileURL { ns_string, ref working_directory } => {
++            let working_directory = working_directory.clone();
++            let path = to_rust_string(env, ns_string);
++            if path.starts_with('/') { return ns_string; }
++            let absolute = working_directory.join(path.as_ref());
++            let path = from_rust_string(env, absolute.as_str().to_owned());
++            autorelease(env, path)
++        },
+         NSURLHostObject::OtherURL { ns_string } => {
+             // TODO: Support full URLs, not only ones that are just a path.
+             // FIXME: This should do unescaping.
+diff --git a/src/frameworks/foundation/ns_url_connection.rs b/src/frameworks/foundation/ns_url_connection.rs
+index 38b2594..cda69fa 100644
+--- a/src/frameworks/foundation/ns_url_connection.rs
++++ b/src/frameworks/foundation/ns_url_connection.rs
+@@ -5,10 +5,13 @@
+  */
+ //! `NSURLConnection`.
+ 
+-use super::{ns_string, NSInteger};
++use super::{ns_string, NSInteger, NSUInteger};
+ use crate::environment::Environment;
+ use crate::mem::MutPtr;
+-use crate::objc::{autorelease, id, msg, msg_class, nil, objc_classes, release, ClassExports};
++use crate::objc::{
++    autorelease, id, msg, msg_class, nil, objc_classes, release, retain, ClassExports, HostObject,
++    NSZonePtr,
++};
+ use std::borrow::Cow;
+ 
+ const NSURLErrorDomain: &str = "NSURLErrorDomain";
+@@ -17,6 +20,12 @@ const NSURLErrorDomain: &str = "NSURLErrorDomain";
+ type NSURLErrorCode = NSInteger;
+ const NSURLErrorNotConnectedToInternet: NSURLErrorCode = -1009;
+ 
++struct Response {
++    url: id,
++    length: i64,
++}
++impl HostObject for Response {}
++
+ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ (env, this, _cmd);
+@@ -26,25 +35,30 @@ pub const CLASSES: ClassExports = objc_classes! {
+ + (id)sendSynchronousRequest:(id)request // NSURLRequest *
+            returningResponse:(MutPtr<id>)response // NSURLResponse **
+                        error:(MutPtr<id>)out_error { // NSError **
+-    log!(
+-        "TODO: [NSURLConnection sendSynchronousRequest:{:?} ('{}') response:{:?} error:{:?}] -> nil",
+-        request,
+-        url_string_from_request(env, request),
+-        response,
+-        out_error,
+-    );
++    let url: id = msg![env; request URL];
++    let local: bool = msg![env; url isFileURL];
++    let data: id = if local { msg_class![env; NSData dataWithContentsOfURL:url] } else { nil };
+     if !response.is_null() {
+-        env.mem.write(response, nil);
++        let result = if data != nil {
++            let length: NSUInteger = msg![env; data length];
++            let result: id = msg_class![env; NSURLResponse alloc];
++            let state = env.objc.borrow_mut::<Response>(result);
++            state.url = url;
++            state.length = i64::from(length);
++            retain(env, url);
++            autorelease(env, result)
++        } else { nil };
++        env.mem.write(response, result);
+     }
+     if !out_error.is_null() {
+-        let domain = ns_string::get_static_str(env, NSURLErrorDomain);
+-        let error = msg_class![env; NSError alloc];
+-        // TODO: fill userInfo
+-        let error = msg![env; error initWithDomain:domain code:NSURLErrorNotConnectedToInternet userInfo:nil];
+-        autorelease(env, error);
++        let error = if data == nil {
++            let domain = ns_string::get_static_str(env, NSURLErrorDomain);
++            let code = if local { -1100 } else { NSURLErrorNotConnectedToInternet };
++            msg_class![env; NSError errorWithDomain:domain code:code userInfo:nil]
++        } else { nil };
+         env.mem.write(out_error, error);
+     }
+-    nil
++    data
+ }
+ 
+ + (id)connectionWithRequest:(id)request // NSURLRequest *
+@@ -76,6 +90,21 @@ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ @end
+ 
++@implementation NSURLResponse: NSObject
+++ (id)allocWithZone:(NSZonePtr)_zone {
++    env.objc.alloc_object(this, Box::new(Response { url: nil, length: -1 }), &mut env.mem)
++}
++- (id)URL { env.objc.borrow::<Response>(this).url }
++- (i64)expectedContentLength { env.objc.borrow::<Response>(this).length }
++- (id)MIMEType { nil }
++- (id)textEncodingName { nil }
++- (())dealloc {
++    let url = env.objc.borrow::<Response>(this).url;
++    release(env, url);
++    env.objc.dealloc_object(this, &mut env.mem)
++}
++@end
++
+ };
+ 
+ fn url_string_from_request(env: &mut Environment, request: id) -> Cow<'static, str> {
+diff --git a/src/frameworks/foundation/ns_url_request.rs b/src/frameworks/foundation/ns_url_request.rs
+index 6ca37d2..e2679ec 100644
+--- a/src/frameworks/foundation/ns_url_request.rs
++++ b/src/frameworks/foundation/ns_url_request.rs
+@@ -72,6 +72,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+         cachePolicy:(NSURLRequestCachePolicy)cache_policy
+     timeoutInterval:(NSTimeInterval)timeout_interval {
+     if url == nil {
++        release(env, this);
+         return nil;
+     }
+     let url_desc: id = msg![env; url description];
+@@ -84,7 +85,8 @@ pub const CLASSES: ClassExports = objc_classes! {
+     );
+ 
+     // Preserving old behaviour
+-    if !env.options.network_access {
++    let local: bool = msg![env; url isFileURL];
++    if !local && !env.options.network_access {
+         log_dbg!(
+             "Network access is disabled, [(NSURLRequest *){:?} initWithURL:{} cachePolicy:{} timeoutInterval:{}] -> nil",
+             this,
+@@ -105,33 +107,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ 
+ - (id)initWithURL:(id)url {
+-    if url == nil {
+-        return nil;
+-    }
+-    let url_desc: id = msg![env; url description];
+-        log_dbg!(
+-        "[(NSURLRequest *){:?} initWithURL:{}]",
+-        this,
+-        to_rust_string(env, url_desc)
+-    );
+-
+-    // Preserving old behaviour
+-    if !env.options.network_access {
+-        log_dbg!(
+-            "Network access is disabled, [(NSURLRequest *){:?} initWithURL:{}] -> nil",
+-            this,
+-            to_rust_string(env, url_desc)
+-        );
+-        release(env, this);
+-        return nil;
+-    }
+-
+-    let url_copy = msg![env; url copy];
+-    env.objc.borrow_mut::<NSURLRequestHostObject>(this).url = url_copy;
+-    env.objc.borrow_mut::<NSURLRequestHostObject>(this).cache_policy = NSURLRequestUseProtocolCachePolicy;
+-    env.objc.borrow_mut::<NSURLRequestHostObject>(this).timeout_interval = 60.0;
+-
+-    this
++    msg![env; this initWithURL:url cachePolicy:NSURLRequestUseProtocolCachePolicy timeoutInterval:60.0]
+ }
+ 
+ - (id)URL {
 diff --git a/src/frameworks/opengles/eagl.rs b/src/frameworks/opengles/eagl.rs
 index 32a0b5c..21878e6 100644
 --- a/src/frameworks/opengles/eagl.rs
@@ -2567,8 +3547,20 @@ index 9c86ac4..5979753 100644
      export_c_func!(glColorPointer(_, _, _, _)),
      export_c_func!(glNormalPointer(_, _, _)),
      export_c_func!(glTexCoordPointer(_, _, _, _)),
+diff --git a/src/frameworks/uikit.rs b/src/frameworks/uikit.rs
+index c8e6773..56a6302 100644
+--- a/src/frameworks/uikit.rs
++++ b/src/frameworks/uikit.rs
+@@ -90,7 +90,6 @@ pub struct State {
+     ui_color: ui_color::State,
+     ui_device: ui_device::State,
+     ui_font: ui_font::State,
+-    ui_graphics: ui_graphics::State,
+     ui_image: ui_image::State,
+     ui_screen: ui_screen::State,
+     ui_touch: ui_touch::State,
 diff --git a/src/frameworks/uikit/ui_application.rs b/src/frameworks/uikit/ui_application.rs
-index 51a41f7..ff149a0 100644
+index 51a41f7..fdb12f8 100644
 --- a/src/frameworks/uikit/ui_application.rs
 +++ b/src/frameworks/uikit/ui_application.rs
 @@ -7,6 +7,8 @@
@@ -2580,7 +3572,7 @@ index 51a41f7..ff149a0 100644
  use crate::frameworks::foundation::ns_string::{from_rust_string, get_static_str};
  use crate::frameworks::foundation::{ns_array, ns_string, NSInteger, NSUInteger};
  use crate::mem::MutPtr;
-@@ -47,6 +49,24 @@ type UIRemoteNotificationType = NSUInteger;
+@@ -47,6 +49,38 @@ type UIRemoteNotificationType = NSUInteger;
  type UIStatusBarAnimation = NSInteger;
  type UIStatusBarStyle = NSInteger;
  
@@ -2602,10 +3594,24 @@ index 51a41f7..ff149a0 100644
 +    }
 +}
 +
++fn post_status_bar_orientation(
++    env: &mut Environment,
++    app: id,
++    notification: &'static str,
++    orientation: UIInterfaceOrientation,
++) {
++    let center: id = msg_class![env; NSNotificationCenter defaultCenter];
++    let name = get_static_str(env, notification);
++    let key = get_static_str(env, UIApplicationStatusBarOrientationUserInfoKey);
++    let value: id = msg_class![env; NSNumber numberWithInt:orientation];
++    let info: id = msg_class![env; NSDictionary dictionaryWithObject:value forKey:key];
++    let _: () = msg![env; center postNotificationName:name object:app userInfo:info];
++}
++
  pub const CLASSES: ClassExports = objc_classes! {
  
  (env, this, _cmd);
-@@ -93,6 +113,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -93,6 +127,10 @@ pub const CLASSES: ClassExports = objc_classes! {
      }
  }
  
@@ -2616,6 +3622,230 @@ index 51a41f7..ff149a0 100644
  - (bool)isStatusBarHidden {
      env.framework_state.uikit.ui_application.status_bar_hidden
  }
+@@ -128,17 +166,19 @@ pub const CLASSES: ClassExports = objc_classes! {
+     }
+ }
+ - (())setStatusBarOrientation:(UIInterfaceOrientation)orientation {
+-    let prev_orientation = env.window().current_rotation();
+-    env.on_parent_stack_in_coroutine(|window, _| {window.rotate_device(match orientation {
++    let previous: UIInterfaceOrientation = msg![env; this statusBarOrientation];
++    if previous == orientation { return; }
++    let target = match orientation {
+         UIDeviceOrientationPortrait => DeviceOrientation::Portrait,
+         UIDeviceOrientationPortraitUpsideDown => DeviceOrientation::PortraitUpsideDown,
+         UIDeviceOrientationLandscapeLeft => DeviceOrientation::LandscapeLeft,
+         UIDeviceOrientationLandscapeRight => DeviceOrientation::LandscapeRight,
+         _ => unimplemented!("Orientation {} not handled yet", orientation),
+-    })});
+-    if prev_orientation != env.window().current_rotation() {
+-        generate_device_orientation_notification(env);
+-    }
++    };
++    post_status_bar_orientation(env, this, UIApplicationWillChangeStatusBarOrientationNotification, orientation);
++    env.on_parent_stack_in_coroutine(|window, _| window.rotate_device(target));
++    post_status_bar_orientation(env, this, UIApplicationDidChangeStatusBarOrientationNotification, previous);
++    generate_device_orientation_notification(env);
+ }
+ - (())setStatusBarOrientation:(UIInterfaceOrientation)orientation
+                      animated:(bool)_animated {
+@@ -503,7 +543,26 @@ const UIApplicationDidReceiveMemoryWarningNotification: &str =
+ 
+ /// `UIApplicationLaunchOptionsKey` and `NSNotificationName` values.
+ /// (Both types are strings)
++const UIApplicationWillChangeStatusBarOrientationNotification: &str =
++    "UIApplicationWillChangeStatusBarOrientationNotification";
++const UIApplicationDidChangeStatusBarOrientationNotification: &str =
++    "UIApplicationDidChangeStatusBarOrientationNotification";
++const UIApplicationStatusBarOrientationUserInfoKey: &str =
++    "UIApplicationStatusBarOrientationUserInfoKey";
++
+ pub const CONSTANTS: ConstantExports = &[
++    (
++        "_UIApplicationWillChangeStatusBarOrientationNotification",
++        HostConstant::NSString(UIApplicationWillChangeStatusBarOrientationNotification),
++    ),
++    (
++        "_UIApplicationDidChangeStatusBarOrientationNotification",
++        HostConstant::NSString(UIApplicationDidChangeStatusBarOrientationNotification),
++    ),
++    (
++        "_UIApplicationStatusBarOrientationUserInfoKey",
++        HostConstant::NSString(UIApplicationStatusBarOrientationUserInfoKey),
++    ),
+     (
+         "_UIApplicationDidFinishLaunchingNotification",
+         HostConstant::NSString(UIApplicationDidFinishLaunchingNotification),
+diff --git a/src/frameworks/uikit/ui_graphics.rs b/src/frameworks/uikit/ui_graphics.rs
+index e212463..c532820 100644
+--- a/src/frameworks/uikit/ui_graphics.rs
++++ b/src/frameworks/uikit/ui_graphics.rs
+@@ -6,41 +6,98 @@
+ //! `UIGraphics.h`
+ 
+ use crate::dyld::{export_c_func, FunctionExports};
+-use crate::frameworks::core_graphics::cg_context::{
+-    CGContextRef, CGContextRelease, CGContextRetain,
++use crate::frameworks::core_graphics::{
++    cg_bitmap_context::{CGBitmapContextCreate, CGBitmapContextCreateImage},
++    cg_color_space::{CGColorSpaceCreateDeviceRGB, CGColorSpaceRelease},
++    cg_context::{
++        CGContextRef, CGContextRelease, CGContextRetain, CGContextScaleCTM, CGContextTranslateCTM,
++    },
++    cg_image::{kCGImageAlphaPremultipliedLast, kCGImageByteOrder32Big, CGImageRelease},
++    CGSize,
+ };
+-use crate::objc::nil;
++use crate::mem::Ptr;
++use crate::objc::{id, msg_class, nil};
+ use crate::Environment;
+ 
+ #[derive(Default)]
+-pub(super) struct State {
+-    pub(super) context_stack: Vec<CGContextRef>,
++pub(crate) struct State {
++    stack: Vec<(CGContextRef, bool)>,
+ }
+ 
+ pub fn UIGraphicsPushContext(env: &mut Environment, context: CGContextRef) {
+     CGContextRetain(env, context);
+-    env.framework_state
+-        .uikit
++    env.get_tl_framework_state()
+         .ui_graphics
+-        .context_stack
+-        .push(context);
++        .stack
++        .push((context, false));
+ }
+ pub fn UIGraphicsPopContext(env: &mut Environment) {
+-    let context = env.framework_state.uikit.ui_graphics.context_stack.pop();
+-    CGContextRelease(env, context.unwrap());
++    if let Some((ctx, _)) = env.get_tl_framework_state().ui_graphics.stack.pop() {
++        CGContextRelease(env, ctx);
++    }
+ }
+ pub fn UIGraphicsGetCurrentContext(env: &mut Environment) -> CGContextRef {
+-    env.framework_state
+-        .uikit
++    env.get_tl_framework_state()
+         .ui_graphics
+-        .context_stack
++        .stack
+         .last()
+-        .copied()
+-        .unwrap_or(nil)
++        .map_or(nil, |&(ctx, _)| ctx)
++}
++pub(super) fn is_image_context(env: &mut Environment) -> bool {
++    env.get_tl_framework_state()
++        .ui_graphics
++        .stack
++        .last()
++        .is_some_and(|&(_, image)| image)
++}
++fn UIGraphicsBeginImageContext(env: &mut Environment, size: CGSize) {
++    let w = size.width.ceil() as u32;
++    let h = size.height.ceil() as u32;
++    let space = CGColorSpaceCreateDeviceRGB(env);
++    let ctx = CGBitmapContextCreate(
++        env,
++        Ptr::null(),
++        w,
++        h,
++        8,
++        0,
++        space,
++        kCGImageAlphaPremultipliedLast | kCGImageByteOrder32Big,
++    );
++    CGColorSpaceRelease(env, space);
++    if ctx != nil {
++        CGContextTranslateCTM(env, ctx, 0.0, h as f32);
++        CGContextScaleCTM(env, ctx, 1.0, -1.0);
++    }
++    env.get_tl_framework_state()
++        .ui_graphics
++        .stack
++        .push((ctx, true));
++}
++fn UIGraphicsGetImageFromCurrentImageContext(env: &mut Environment) -> id {
++    if !is_image_context(env) {
++        return nil;
++    }
++    let ctx = UIGraphicsGetCurrentContext(env);
++    if ctx == nil {
++        return nil;
++    }
++    let cg_image = CGBitmapContextCreateImage(env, ctx);
++    let image = msg_class![env; UIImage imageWithCGImage:cg_image];
++    CGImageRelease(env, cg_image);
++    image
++}
++fn UIGraphicsEndImageContext(env: &mut Environment) {
++    if is_image_context(env) {
++        UIGraphicsPopContext(env);
++    }
+ }
+ 
+ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(UIGraphicsPushContext(_)),
+     export_c_func!(UIGraphicsPopContext()),
+     export_c_func!(UIGraphicsGetCurrentContext()),
++    export_c_func!(UIGraphicsBeginImageContext(_)),
++    export_c_func!(UIGraphicsGetImageFromCurrentImageContext()),
++    export_c_func!(UIGraphicsEndImageContext()),
+ ];
+diff --git a/src/frameworks/uikit/ui_image.rs b/src/frameworks/uikit/ui_image.rs
+index 147068c..bd41a48 100644
+--- a/src/frameworks/uikit/ui_image.rs
++++ b/src/frameworks/uikit/ui_image.rs
+@@ -44,6 +44,29 @@ struct UIImageHostObject {
+ }
+ impl HostObject for UIImageHostObject {}
+ 
++fn draw_image(
++    env: &mut Environment,
++    context: crate::frameworks::core_graphics::cg_context::CGContextRef,
++    rect: CGRect,
++    image: CGImageRef,
++) {
++    use crate::frameworks::core_graphics::cg_context::{
++        CGContextRestoreGState, CGContextSaveGState, CGContextScaleCTM, CGContextTranslateCTM,
++    };
++    if context == nil {
++        return;
++    }
++    if super::ui_graphics::is_image_context(env) {
++        CGContextSaveGState(env, context);
++        CGContextTranslateCTM(env, context, 0.0, rect.origin.y * 2.0 + rect.size.height);
++        CGContextScaleCTM(env, context, 1.0, -1.0);
++        CGContextDrawImage(env, context, rect, image);
++        CGContextRestoreGState(env, context);
++    } else {
++        CGContextDrawImage(env, context, rect, image);
++    }
++}
++
+ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ (env, this, _cmd);
+@@ -175,7 +198,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+ - (())drawInRect:(CGRect)rect {
+     let context = UIGraphicsGetCurrentContext(env);
+     let image = env.objc.borrow::<UIImageHostObject>(this).cg_image;
+-    CGContextDrawImage(env, context, rect, image);
++    draw_image(env, context, rect, image);
+ }
+ 
+ - (())drawAtPoint:(CGPoint)point {
+@@ -192,7 +215,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+             height: CGImageGetHeight(env, image) as CGFloat,
+         }
+     };
+-    CGContextDrawImage(env, context, rect, image);
++    draw_image(env, context, rect, image);
+ }
+ 
+ @end
 diff --git a/src/frameworks/uikit/ui_screen.rs b/src/frameworks/uikit/ui_screen.rs
 index 840d763..81f8648 100644
 --- a/src/frameworks/uikit/ui_screen.rs
@@ -2641,22 +3871,24 @@ index 840d763..81f8648 100644
      bounds
  }
 diff --git a/src/frameworks/uikit/ui_view.rs b/src/frameworks/uikit/ui_view.rs
-index b4dc3af..0700b43 100644
+index b4dc3af..8a3b0c3 100644
 --- a/src/frameworks/uikit/ui_view.rs
 +++ b/src/frameworks/uikit/ui_view.rs
-@@ -87,6 +87,8 @@ pub(super) struct UIViewHostObject {
+@@ -87,6 +87,9 @@ pub(super) struct UIViewHostObject {
      clears_context_before_drawing: bool,
      user_interaction_enabled: bool,
      multiple_touch_enabled: bool,
++    needs_layout: bool,
 +    autoresizes_subviews: bool,
 +    autoresizing_mask: NSUInteger,
  }
  impl HostObject for UIViewHostObject {}
  impl Default for UIViewHostObject {
-@@ -102,10 +104,75 @@ impl Default for UIViewHostObject {
+@@ -102,10 +105,76 @@ impl Default for UIViewHostObject {
              clears_context_before_drawing: true,
              user_interaction_enabled: true,
              multiple_touch_enabled: false,
++            needs_layout: false,
 +            autoresizes_subviews: true,
 +            autoresizing_mask: 0,
          }
@@ -2729,7 +3961,7 @@ index b4dc3af..0700b43 100644
  #[derive(Default)]
  struct UIViewAnimationDelegateHostObject {
      animation_id: id, // NSString*
-@@ -195,6 +262,21 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -195,6 +264,27 @@ pub const CLASSES: ClassExports = objc_classes! {
      () = msg_class![env; CATransaction setAnimationTimingFunction:timing_function];
  }
  
@@ -2748,10 +3980,30 @@ index b4dc3af..0700b43 100644
 +    ca_transaction::ThreadLocalState::add_animation(env, layer, animation);
 +}
 +
+++ (())setAnimationBeginsFromCurrentState:(bool)enabled {
++    let key = get_static_str(env, "_touchHLE_beginsFromCurrentState");
++    let value: id = msg_class![env; NSNumber numberWithBool:enabled];
++    () = msg_class![env; CATransaction setValue:value forKey:key];
++}
++
  + (())setAnimationRepeatAutoreverses:(bool)repeat_autoreverses {
      log_dbg!("[UIView setAnimationRepeatAutoreverses:{:?}]", repeat_autoreverses);
      let value: id = msg_class![env; NSNumber numberWithBool:repeat_autoreverses];
-@@ -367,6 +449,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -288,7 +378,13 @@ pub const CLASSES: ClassExports = objc_classes! {
+         let delay: id = msg_class![env; CATransaction valueForKey:(get_static_str(env, touchHLE_kCATransactionAnimationDelay))];
+         let repeat_count: id = msg_class![env; CATransaction valueForKey:(get_static_str(env, touchHLE_kCATransactionAnimationRepeatCount))];
+         let repeat_autoreverses: id = msg_class![env; CATransaction valueForKey:(get_static_str(env, touchHLE_kCATransactionAnimationRepeatAutoreverses))];
++        let key = get_static_str(env, "_touchHLE_beginsFromCurrentState");
++        let flag: id = msg_class![env; CATransaction valueForKey:key];
++        let begin_from_current: bool = msg![env; flag boolValue];
+         for (layer, animation) in animations {
++            if begin_from_current {
++                crate::frameworks::core_animation::ca_layer::begin_from_current(env,layer,animation);
++            }
+             log_dbg!("[UIView commitAnimations] adding animation {:?} to layer {:?}", animation, layer);
+             () = msg![env; animation setDelegate:animation_delegate];
+             if delay != nil {
+@@ -367,6 +463,10 @@ pub const CLASSES: ClassExports = objc_classes! {
      let key_ns_string = get_static_str(env, "UIMultipleTouchEnabled");
      let multi_touch_enabled: bool = msg![env; coder decodeBoolForKey:key_ns_string];
  
@@ -2762,16 +4014,37 @@ index b4dc3af..0700b43 100644
      let key_ns_string = get_static_str(env, "UISubviews");
      let subviews: id = msg![env; coder decodeObjectForKey:key_ns_string];
      let subview_count: NSUInteger = msg![env; subviews count];
-@@ -625,6 +711,8 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -443,6 +543,19 @@ pub const CLASSES: ClassExports = objc_classes! {
+     log!("TODO: ignoring setExclusiveTouch:{} for view {:?}", exclusive, this);
+ }
+ 
++- (())setNeedsLayout {
++    if std::mem::replace(&mut env.objc.borrow_mut::<UIViewHostObject>(this).needs_layout, true) { return; }
++    let sel = env.objc.register_host_selector("_touchHLE_layoutIfNeeded:".into(), &mut env.mem);
++    () = msg![env; this performSelector:sel withObject:nil afterDelay:0.0f64];
++}
++- (())_touchHLE_layoutIfNeeded:(id)_unused {
++    () = msg![env; this layoutIfNeeded];
++}
++- (())layoutIfNeeded {
++    if std::mem::take(&mut env.objc.borrow_mut::<UIViewHostObject>(this).needs_layout) {
++        () = msg![env; this layoutSubviews];
++    }
++}
+ - (())layoutSubviews {
+     // On iOS 5.1 and earlier, the default implementation of this method does
+     // nothing.
+@@ -625,6 +738,9 @@ pub const CLASSES: ClassExports = objc_classes! {
          clears_context_before_drawing: _,
          user_interaction_enabled: _,
          multiple_touch_enabled: _,
++        needs_layout: _,
 +        autoresizes_subviews: _,
 +        autoresizing_mask: _,
      } = std::mem::take(env.objc.borrow_mut(this));
  
      release(env, layer);
-@@ -724,7 +812,9 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -724,7 +840,9 @@ pub const CLASSES: ClassExports = objc_classes! {
  }
  - (())setBounds:(CGRect)bounds {
      let layer = env.objc.borrow::<UIViewHostObject>(this).layer;
@@ -2782,7 +4055,7 @@ index b4dc3af..0700b43 100644
  }
  - (CGPoint)center {
      // FIXME: what happens if [layer anchorPoint] isn't (0.5, 0.5)?
-@@ -741,7 +831,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -741,7 +859,10 @@ pub const CLASSES: ClassExports = objc_classes! {
  }
  - (())setFrame:(CGRect)frame {
      let layer = env.objc.borrow::<UIViewHostObject>(this).layer;
@@ -2794,7 +4067,7 @@ index b4dc3af..0700b43 100644
  }
  - (CGAffineTransform)transform {
      let layer = env.objc.borrow::<UIViewHostObject>(this).layer;
-@@ -893,10 +986,16 @@ pub const CLASSES: ClassExports = objc_classes! {
+@@ -893,10 +1014,16 @@ pub const CLASSES: ClassExports = objc_classes! {
  }
  
  - (())setAutoresizingMask:(NSUInteger)mask {
@@ -2969,6 +4242,57 @@ index c6fd293..18c944b 100644
  }
  
  @end
+diff --git a/src/frameworks/uikit/ui_view/ui_window.rs b/src/frameworks/uikit/ui_view/ui_window.rs
+index 1998df4..956986a 100644
+--- a/src/frameworks/uikit/ui_view/ui_window.rs
++++ b/src/frameworks/uikit/ui_view/ui_window.rs
+@@ -16,7 +16,7 @@ use crate::frameworks::core_graphics::{CGPoint, CGRect};
+ use crate::frameworks::foundation::ns_string;
+ use crate::frameworks::uikit::ui_application::{
+     UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight,
+-    UIInterfaceOrientationPortraitUpsideDown,
++    UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown,
+ };
+ use crate::frameworks::uikit::ui_device::{
+     UIDeviceOrientationLandscapeLeft, UIDeviceOrientationLandscapeRight,
+@@ -183,6 +183,21 @@ pub const CLASSES: ClassExports = objc_classes! {
+     //        three places (user/default options, setStatusBarOrientation: etc,
+     //        Info.plist UIInterfaceOrientation etc). It's not clear if these
+     //        are really equivalent and should all trigger autorotation.
++    let supports = |env: &mut crate::Environment, orientation: i32| -> bool {
++        msg![env; vc shouldAutorotateToInterfaceOrientation:orientation]
++    };
++    // Early apps can specify landscape exclusively through their controller.
++    if env.window().current_rotation() == crate::window::DeviceOrientation::Portrait &&
++        !env.bundle.declares_interface_orientation() &&
++        !supports(env, UIInterfaceOrientationPortrait) {
++        for orientation in [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationPortraitUpsideDown] {
++            if supports(env, orientation) {
++                let app: id = msg_class![env; UIApplication sharedApplication];
++                () = msg![env; app setStatusBarOrientation:orientation];
++                break;
++            }
++        }
++    }
+     if let Some(orientation) = match env.window.as_ref().unwrap().current_rotation() {
+         crate::window::DeviceOrientation::PortraitUpsideDown => Some(UIDeviceOrientationPortraitUpsideDown),
+         crate::window::DeviceOrientation::LandscapeLeft => Some(UIDeviceOrientationLandscapeLeft),
+diff --git a/src/frameworks/uikit/ui_view_controller.rs b/src/frameworks/uikit/ui_view_controller.rs
+index d0a73bc..9943dc9 100644
+--- a/src/frameworks/uikit/ui_view_controller.rs
++++ b/src/frameworks/uikit/ui_view_controller.rs
+@@ -198,6 +198,11 @@ pub const CLASSES: ClassExports = objc_classes! {
+     log!("TODO: [(UIViewController*){:?} dismissMoviePlayerViewControllerAnimated]", this); // TODO
+ }
+ 
++- (UIInterfaceOrientation)interfaceOrientation {
++    let application: id = msg_class![env; UIApplication sharedApplication];
++    msg![env; application statusBarOrientation]
++}
++
+ - (bool)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interface_orientation {
+     interface_orientation == UIInterfaceOrientationPortrait
+ }
 diff --git a/src/fs.rs b/src/fs.rs
 index f4f00d1..a7a7846 100644
 --- a/src/fs.rs
@@ -3416,6 +4740,25 @@ index f36b5eb..27b745a 100644
  }
  
  // From man page,
+diff --git a/src/libc/stdio/printf.rs b/src/libc/stdio/printf.rs
+index 951dfb3..6d8a5b2 100644
+--- a/src/libc/stdio/printf.rs
++++ b/src/libc/stdio/printf.rs
+@@ -151,7 +151,13 @@ pub fn printf_inner<const NS_LOG: bool, F: Fn(&Mem, GuestUSize) -> u8>(
+             _ => None,
+         };
+ 
+-        let specifier = get_format_char(&env.mem, format_char_idx);
++        // Darwin accepts the BSD aliases for signed and unsigned long.
++        // On this ARM32 ABI both occupy the same argument word as int.
++        let specifier = match get_format_char(&env.mem, format_char_idx) {
++            b'D' => b'd',
++            b'U' => b'u',
++            spec => spec,
++        };
+         format_char_idx += 1;
+ 
+         if !ALL_SPECIFIERS.contains(&specifier) {
 diff --git a/src/libc/sys/mman.rs b/src/libc/sys/mman.rs
 index cad41f5..dc7a161 100644
 --- a/src/libc/sys/mman.rs
@@ -3531,7 +4874,7 @@ index 6466a17..41f23cf 100644
 +    export_c_func!(getfsstat(_, _, _)),
 +];
 diff --git a/src/mach_o.rs b/src/mach_o.rs
-index 767219a..cc66f75 100644
+index 767219a..e46a9f8 100644
 --- a/src/mach_o.rs
 +++ b/src/mach_o.rs
 @@ -59,6 +59,7 @@ pub struct MachO {
@@ -3542,7 +4885,37 @@ index 767219a..cc66f75 100644
      /// Section name.
      pub name: String,
      /// Section address in memory.
-@@ -671,6 +672,7 @@ impl MachO {
+@@ -279,7 +280,7 @@ impl MachO {
+                 return if let Some(subslice) = best_subslice {
+                     MachO::load_from_bytes(subslice, into_mem, name, slide_to_address)
+                 } else {
+-                    Err("No supported architecture in the fat binary")
++                    Err("This executable has no 32-bit ARM slice. Early iPhone OS requires an ARM32 build of the app.")
+                 };
+             }
+             OFile::ArFile { .. } | OFile::SymDef { .. } => {
+@@ -287,6 +288,9 @@ impl MachO {
+             }
+         };
+ 
++        if header.is_64bit() {
++            return Err("This executable is 64-bit. Early iPhone OS requires a 32-bit ARM build of the app.");
++        }
+         if header.cputype != mach_object::CPU_TYPE_ARM {
+             return Err("Executable is not for an ARM CPU!");
+         }
+@@ -301,9 +305,7 @@ impl MachO {
+             return Err("Executable is not little-endian!");
+         }
+         let is_64bit = header.is_64bit();
+-        if is_64bit {
+-            return Err("Executable is not 32-bit!");
+-        }
++
+         // TODO: Check cpusubtype (should be some flavour of ARMv6/ARMv7)
+ 
+         let split_segs = (header.flags & mach_object::MH_SPLIT_SEGS) != 0;
+@@ -671,6 +673,7 @@ impl MachO {
                  });
  
                  Section {
