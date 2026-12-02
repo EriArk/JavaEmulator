@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-01.** Verification dates are recorded per section.
+**Last updated: 2026-12-02.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## N-Gage 2.0 uninstall diagnostics (2026-12-02, unreleased source)
+
+The library now recognizes an installed N-Gage 2.0 game during uninstall inspection even when the virtual phone has no standalone application registration for it. A stock/candidate comparison on a copied N95 on Retroid reproduced the misleading error and verified the new diagnosis. Platform-managed uninstall and the exact Brothers in Arms case on Nokia 5320 remain open. [Bug queue and device results](checks/2026-12-02-platform-bug-triage.md)
 
 ## 0.9.0 Beta 2 (2026-12-01)
 

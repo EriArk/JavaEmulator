@@ -16,6 +16,7 @@
 #include <stdexcept>
 #include <thread>
 #include "card_identity.h"
+#include "ngage_library.h"
 #include "removal_target.h"
 
 extern std::unique_ptr<eka2l1::android::emulator> state;
@@ -48,17 +49,28 @@ plan inspect(JNIEnv *env, jlong uid, const std::string &runtime) {
     auto *sys = state->symsys.get(); auto *io = sys->get_io_system();
     auto *kernel = sys->get_kernel_system();
     auto *apps = kernel->get_by_name<applist_server>(get_app_list_server_name_by_epocver(kernel->get_epoc_version()));
-    auto *app = apps ? apps->get_registration(static_cast<std::uint32_t>(uid)) : nullptr;
-    require(app, "This game is no longer registered on this phone");
-    require(uid != 0x20007b39 && !app->caps.is_hidden, "System and platform applications cannot be removed here");
+    require(uid != 0x20007b39, "System and platform applications cannot be removed here");
+    auto *packages = sys->get_packages(); require(packages, "Package registry is unavailable");
+    if (abyssme::has_ngage_game_data(*io, uid)) {
+        for (const auto &[key, pkg] : *packages) {
+            if (pkg.uid == uid && !abyssme::ngage_game_executable(*io, pkg).empty())
+                throw std::runtime_error("This game is installed through N-Gage 2.0. AbyssME cannot uninstall it from the library yet");
+        }
+        throw std::runtime_error("N-Gage 2.0 data exists for this game ID, but its installation could not be verified. Nothing was removed");
+    }
+    require(apps, "Application registry is unavailable");
+    auto *app = apps->get_registration(static_cast<std::uint32_t>(uid));
+    if (!app) {
+        for (const auto &[key, pkg] : *packages)
+            if (pkg.uid == uid)
+                throw std::runtime_error("A package with this ID exists on the selected phone, but its game registration could not be verified. Nothing was removed");
+        throw std::runtime_error("No matching installation was found on the selected phone. Refresh its game list");
+    }
+    require(!app->caps.is_hidden, "System and platform applications cannot be removed here");
     apa_app_registry card;
     const bool card_game = (sys->get_ngage_game_info_mounted(card) && card.mandatory_info.uid == uid)
         || abyssme::is_card_executable(app->mandatory_info.app_path.to_std_string(nullptr),
             [&](const auto &path) { return io->exist(path); });
-    const auto game_dir = u"\\private\\20007b39\\game" + common::utf8_to_ucs2(std::to_string(uid));
-    require(!io->exist(u"C:" + game_dir) && !io->exist(u"E:" + game_dir),
-        "N-Gage 2.0 games must be managed by their platform. Nothing was removed");
-    auto *packages = sys->get_packages(); require(packages, "Package registry is unavailable");
     plan result;
     for (auto &[key, pkg] : *packages) if (owns(pkg, *app)) {
         require(!result.owner, "More than one package owns this game. Removal is not supported safely");

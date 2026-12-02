@@ -38,6 +38,7 @@
 #include <fstream>
 #include <yaml-cpp/yaml.h>
 #include "card_identity.h"
+#include "ngage_library.h"
 #include "frame_rate.h"
 #include "emulation_speed.h"
 #include "display_geometry.h"
@@ -453,20 +454,8 @@ static std::vector<ngage_library_app> ngage_library_apps() {
     auto *sys = state->symsys.get();
     auto *io = sys->get_io_system();
     for (const auto &[key, package] : *sys->get_packages()) {
-        const auto game_dir = u"\\private\\20007b39\\game" + eka2l1::common::utf8_to_ucs2(std::to_string(package.uid));
-        if (!io->exist(u"C:" + game_dir) && !io->exist(u"E:" + game_dir)) continue;
-        std::u16string executable;
-        for (const auto &file : package.file_descriptions) {
-            const auto path = eka2l1::common::lowercase_ucs2_string(file.target);
-            if (!eka2l1::package::is_valid_target_path(file.target) || path.size() < 5
-                || (path[0] != u'c' && path[0] != u'e') || eka2l1::path_extension(path) != u".exe") continue;
-            auto input = io->open_file(file.target, READ_MODE | BIN_MODE);
-            std::uint32_t header[3]{};
-            if (!input || input->read_file(0, header, 1, sizeof(header)) != sizeof(header)
-                || header[0] != 0x1000007a || header[2] != package.uid) continue;
-            if (!executable.empty() && executable != file.target) { executable.clear(); break; }
-            executable = file.target;
-        }
+        if (!abyssme::has_ngage_game_data(*io, package.uid)) continue;
+        auto executable = abyssme::ngage_game_executable(*io, package);
         if (!executable.empty()) result.push_back({package.uid, executable, eka2l1::common::ucs2_to_utf8(package.package_name)});
     }
     return result;
@@ -612,9 +601,7 @@ Java_com_github_eka2l1_emu_Emulator_getLibraryApps(JNIEnv *env, jclass) {
             const bool is_card = (has_card && card.mandatory_info.uid == uid)
                 || abyssme::is_card_executable(reg.mandatory_info.app_path.to_std_string(nullptr),
                     [&](const auto &path) { return sys->get_io_system()->exist(path); });
-            const auto game_dir = u"\\private\\20007b39\\game" + eka2l1::common::utf8_to_ucs2(std::to_string(uid));
-            const bool ngage2 = sys->get_io_system()->exist(u"C:" + game_dir)
-                || sys->get_io_system()->exist(u"E:" + game_dir);
+            const bool ngage2 = abyssme::has_ngage_game_data(*sys->get_io_system(), uid);
             const auto path = reg.rsc_path;
             const bool writable = path.size() > 1 && path[1] == u':'
                 && (path[0] == u'C' || path[0] == u'c' || path[0] == u'E' || path[0] == u'e');
