@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## N-Gage 2.0 uninstall (2026-12-02, unreleased)
 
-The game's removal review opens the N-Gage manager on the selected phone. After the guest deletes the title, AbyssME verifies removal before updating its shelf. Age of Empires III and Asphalt 3 were exercised on disposable phones on Retroid, including Nokia 5320. The exact Brothers in Arms report still needs verification. The private Retroid build includes the change. [Workflow and device results](checks/2026-12-02-ngage-platform-uninstall.md) · [Bug queue](checks/2026-12-02-platform-bug-triage.md)
+The game's removal review opens the N-Gage manager on the selected phone. After the guest deletes the title, AbyssME verifies removal before updating its shelf. Age of Empires III and Asphalt 3 were exercised on disposable phones on Retroid, including Nokia 5320. Brothers in Arms 1.2.3 reproduced the reported error with the old core on the 5320. The private build then removed the game and its saves, kept Age of Empires III playable and accepted the same Brothers in Arms package again. The private Retroid build includes the change. [Workflow and device results](checks/2026-12-02-ngage-platform-uninstall.md) · [Bug queue](checks/2026-12-02-platform-bug-triage.md)
 
 ## 0.9.0 Beta 2 (2026-12-01)
 

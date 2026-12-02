@@ -12,7 +12,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-02 - Uninstall N-Gage 2.0 games from a virtual phone
 
-**Unreleased.** Open the game's removal action to review the selected phone, then confirm deletion in the N-Gage manager. AbyssME checks that the package and its files disappeared and the other games remain before refreshing the library. The installer also resolves the legacy achievement metadata path against the active phone during reinstall. [5320 and N95 device checks](docs/checks/2026-12-02-ngage-platform-uninstall.md)
+**Unreleased.** Open the game's removal action to review the selected phone, then confirm deletion in the N-Gage manager. AbyssME checks that the package and its files disappeared and the other games remain before refreshing the library. The installer also resolves the legacy achievement metadata path against the active phone during reinstall. Brothers in Arms 1.2.3 passed removal and reinstall on the Nokia 5320 with another game installed. [5320 and N95 device checks](docs/checks/2026-12-02-ngage-platform-uninstall.md)
 
 ## 2026-12-01 - Docked game toolbar and new launcher icon in Beta 2 build 335
 
