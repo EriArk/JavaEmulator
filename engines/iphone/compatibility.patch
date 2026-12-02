@@ -1,0 +1,2812 @@
+diff --git a/src/cpu/dynarmic_wrapper/lib.cpp b/src/cpu/dynarmic_wrapper/lib.cpp
+index 022d87c..17ef29c 100644
+--- a/src/cpu/dynarmic_wrapper/lib.cpp
++++ b/src/cpu/dynarmic_wrapper/lib.cpp
+@@ -5,6 +5,9 @@
+  */
+ #include <cstdint>
+ #include <cstdio>
++#ifdef __ANDROID__
++#include <android/log.h>
++#endif
+ 
+ #include "dynarmic/interface/A32/a32.h"
+ #include "dynarmic/interface/A32/config.h"
+@@ -154,9 +157,13 @@ private:
+     } else if (exception == Dynarmic::A32::Exception::Breakpoint) {
+       cpu->HaltExecution(HaltReasonBreakpoint);
+     } else {
+-      std::fprintf(stderr, "ExceptionRaised: unexpected exception %u at %x\n",
+-                   unsigned(exception), pc);
+-      abort();
++#ifdef __ANDROID__
++      __android_log_print(ANDROID_LOG_ERROR, "touchHLE", "ARM exception %u at 0x%x (CPSR 0x%x)",
++                          unsigned(exception), pc, cpu->Cpsr());
++#else
++      std::fprintf(stderr, "ARM exception %u at 0x%x\n", unsigned(exception), pc);
++#endif
++      cpu->HaltExecution(HaltReasonUndefinedInstruction);
+     }
+   }
+   void AddTicks(std::uint64_t ticks) override {
+diff --git a/src/environment.rs b/src/environment.rs
+index 131c45d..82edabe 100644
+--- a/src/environment.rs
++++ b/src/environment.rs
+@@ -522,6 +522,7 @@ impl Environment {
+         });
+ 
+         let main_thread_init_routine = Coroutine::new(move |yielder, mut env: Environment| {
++            crate::frameworks::foundation::ns_process_info::set_arguments(&mut env, &app_args);
+             let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                 env.with_yielder(yielder, move |env| {
+                     echo!("CPU emulation begins now.");
+@@ -1777,6 +1778,21 @@ impl Environment {
+                             .get_mut(&cond)
+                             .unwrap();
+                         let mutex = host_cond.curr_mutex.unwrap();
++                        if let Some(deadline) =
++                            deadline.filter(|_| host_cond.waiting.contains(&thread_id))
++                        {
++                            let now = SystemTime::now()
++                                .duration_since(SystemTime::UNIX_EPOCH)
++                                .unwrap();
++                            if deadline <= now {
++                                host_cond.waiting.retain(|&id| id != thread_id);
++                                host_cond.timed_out.insert(thread_id);
++                                host_cond.waking.push_back(thread_id);
++                            } else if let Some(wake) = Instant::now().checked_add(deadline - now) {
++                                next_awakening =
++                                    Some(next_awakening.map_or(wake, |other| other.min(wake)));
++                            }
++                        }
+                         if host_cond
+                             .waking
+                             .front()
+@@ -1788,27 +1804,6 @@ impl Environment {
+                             self.threads[thread_id].blocked_by = ThreadBlock::NotBlocked;
+                             self.relock_unblocked_mutex_for_thread(thread_id, mutex);
+                             return thread_id;
+-                        } else if let Some(deadline) = deadline {
+-                            let time = SystemTime::now()
+-                                .duration_since(SystemTime::UNIX_EPOCH)
+-                                .unwrap();
+-                            if deadline <= time {
+-                                log_dbg!(
+-                                    "Thread {} is timed out on cond var {:?}.",
+-                                    thread_id,
+-                                    cond
+-                                );
+-                                assert!(!host_cond.timed_out.contains(&thread_id));
+-                                host_cond.timed_out.insert(thread_id);
+-
+-                                assert!(host_cond.waking.is_empty());
+-                                host_cond.waiting.retain(|&t| t != thread_id);
+-
+-                                assert!(!self.mutex_state.mutex_is_locked(mutex));
+-                                self.threads[thread_id].blocked_by = ThreadBlock::NotBlocked;
+-                                self.relock_unblocked_mutex_for_thread(thread_id, mutex);
+-                                return thread_id;
+-                            }
+                         }
+                     }
+                     ThreadBlock::Joining(joinee_thread, ptr) => {
+diff --git a/src/frameworks/audio_toolbox.rs b/src/frameworks/audio_toolbox.rs
+index d3d95db..c73ed1d 100644
+--- a/src/frameworks/audio_toolbox.rs
++++ b/src/frameworks/audio_toolbox.rs
+@@ -25,6 +25,7 @@ macro_rules! return_if_null {
+ 
+ pub mod audio_components;
+ pub mod audio_file;
++mod audio_file_stream;
+ pub mod audio_queue;
+ pub mod audio_services;
+ pub mod audio_session;
+@@ -39,6 +40,7 @@ pub const DYLIB: crate::dyld::HostDylib = crate::dyld::HostDylib {
+     function_exports: &[
+         audio_components::FUNCTIONS,
+         audio_file::FUNCTIONS,
++        audio_file_stream::FUNCTIONS,
+         audio_queue::FUNCTIONS,
+         audio_services::FUNCTIONS,
+         audio_session::FUNCTIONS,
+@@ -50,6 +52,7 @@ pub const DYLIB: crate::dyld::HostDylib = crate::dyld::HostDylib {
+ #[derive(Default)]
+ pub struct State {
+     audio_file: audio_file::State,
++    streams: audio_file_stream::State,
+     audio_queue: audio_queue::State,
+     audio_services: audio_services::State,
+     audio_components: audio_components::State,
+diff --git a/src/frameworks/audio_toolbox/audio_file.rs b/src/frameworks/audio_toolbox/audio_file.rs
+index 8734135..56ccf7d 100644
+--- a/src/frameworks/audio_toolbox/audio_file.rs
++++ b/src/frameworks/audio_toolbox/audio_file.rs
+@@ -459,18 +459,6 @@ pub fn AudioFileClose(env: &mut Environment, in_audio_file: AudioFileID) -> OSSt
+     0 // success
+ }
+ 
+-fn AudioFileStreamOpen(
+-    _env: &mut Environment,
+-    _in_client_data: MutVoidPtr,
+-    _in_property_listener_proc: MutVoidPtr,
+-    _in_packets_proc: MutVoidPtr,
+-    _in_file_type_hint: AudioFileTypeID,
+-    _out_audio_file_stream: MutVoidPtr,
+-) -> OSStatus {
+-    log!("TODO: AudioFileStreamOpen(), returning kAudioFileUnspecifiedError!");
+-    kAudioFileUnspecifiedError
+-}
+-
+ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(AudioFileOpenURL(_, _, _, _)),
+     export_c_func!(AudioFileGetPropertyInfo(_, _, _, _)),
+@@ -480,7 +468,6 @@ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(AudioFileReadPacketData(_, _, _, _, _, _, _)),
+     export_c_func!(AudioFileOpenWithCallbacks(_, _, _, _, _, _, _)),
+     export_c_func!(AudioFileClose(_)),
+-    export_c_func!(AudioFileStreamOpen(_, _, _, _, _)),
+ ];
+ 
+ /// Helper function. Used by `AudioFileOpenWithCallbacks()` function and
+diff --git a/src/frameworks/audio_toolbox/audio_file_stream.rs b/src/frameworks/audio_toolbox/audio_file_stream.rs
+new file mode 100644
+index 0000000..a06c987
+--- /dev/null
++++ b/src/frameworks/audio_toolbox/audio_file_stream.rs
+@@ -0,0 +1,290 @@
++// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
++//! Incremental RIFF/WAVE PCM input for Audio File Stream Services.
++
++use crate::abi::{CallFromHost, GuestFunction};
++use crate::dyld::{export_c_func, FunctionExports};
++use crate::frameworks::carbon_core::{paramErr, OSStatus};
++use crate::frameworks::core_audio_types::*;
++use crate::mem::{guest_size_of, ConstVoidPtr, MutPtr, MutVoidPtr};
++use crate::Environment;
++use std::collections::HashMap;
++
++const FORMAT: u32 = fourcc(b"dfmt");
++const READY: u32 = fourcc(b"redy");
++const MAX_PACKET: u32 = fourcc(b"psze");
++const UNSUPPORTED: OSStatus = fourcc(b"typ?") as _;
++const INVALID: OSStatus = fourcc(b"dta?") as _;
++
++#[derive(Default)]
++pub(super) struct State(HashMap<MutVoidPtr, Stream>);
++
++struct Stream {
++    client: MutVoidPtr,
++    listener: GuestFunction,
++    packets: GuestFunction,
++    pending: Vec<u8>,
++    riff: bool,
++    format: Option<AudioStreamBasicDescription>,
++    remaining: Option<u32>,
++}
++
++fn AudioFileStreamOpen(
++    env: &mut Environment,
++    client: MutVoidPtr,
++    listener: GuestFunction,
++    packets: GuestFunction,
++    hint: u32,
++    out: MutPtr<MutVoidPtr>,
++) -> OSStatus {
++    if out.is_null() {
++        return paramErr;
++    }
++    env.mem.write(out, MutVoidPtr::null());
++    if listener.to_ptr().is_null() || packets.to_ptr().is_null() {
++        return paramErr;
++    }
++    if hint != 0 && hint != fourcc(b"WAVE") {
++        return UNSUPPORTED;
++    }
++    let handle = env.mem.alloc(1);
++    env.framework_state.audio_toolbox.streams.0.insert(
++        handle,
++        Stream {
++            client,
++            listener,
++            packets,
++            pending: Vec::new(),
++            riff: false,
++            format: None,
++            remaining: None,
++        },
++    );
++    env.mem.write(out, handle);
++    0
++}
++
++fn pcm_format(bytes: &[u8]) -> Result<AudioStreamBasicDescription, OSStatus> {
++    if bytes.len() < 16 {
++        return Err(INVALID);
++    }
++    let u16at = |i| u16::from_le_bytes([bytes[i], bytes[i + 1]]) as u32;
++    let kind = u16at(0);
++    let channels = u16at(2);
++    let rate = u32::from_le_bytes(bytes[4..8].try_into().unwrap());
++    let frame = u16at(12);
++    let bits = u16at(14);
++    if kind != 1 || !matches!(bits, 8 | 16 | 24 | 32) {
++        return Err(UNSUPPORTED);
++    }
++    if channels == 0 || rate == 0 || frame != channels * (bits / 8) {
++        return Err(INVALID);
++    }
++    Ok(AudioStreamBasicDescription {
++        sample_rate: f64::from(rate),
++        format_id: kAudioFormatLinearPCM,
++        format_flags: kAudioFormatFlagIsPacked
++            | if bits > 8 {
++                kAudioFormatFlagIsSignedInteger
++            } else {
++                0
++            },
++        bytes_per_frame: frame,
++        bytes_per_packet: frame,
++        frames_per_packet: 1,
++        channels_per_frame: channels,
++        bits_per_channel: bits,
++        _reserved: 0,
++    })
++}
++
++impl Stream {
++    fn parse_header(&mut self) -> Result<bool, OSStatus> {
++        if !self.riff {
++            if self.pending.len() < 12 {
++                return Ok(false);
++            }
++            if &self.pending[..4] != b"RIFF" || &self.pending[8..12] != b"WAVE" {
++                return Err(UNSUPPORTED);
++            }
++            self.pending.drain(..12);
++            self.riff = true;
++        }
++        while self.pending.len() >= 8 {
++            let size = u32::from_le_bytes(self.pending[4..8].try_into().unwrap());
++            if &self.pending[..4] == b"data" {
++                if self.format.is_none() {
++                    return Err(INVALID);
++                }
++                self.pending.drain(..8);
++                self.remaining = Some(size);
++                return Ok(true);
++            }
++            let end = 8 + size as usize;
++            let padded = end + (size as usize & 1);
++            if self.pending.len() < padded {
++                break;
++            }
++            if &self.pending[..4] == b"fmt " {
++                self.format = Some(pcm_format(&self.pending[8..end])?);
++            }
++            self.pending.drain(..padded);
++        }
++        Ok(false)
++    }
++}
++
++fn AudioFileStreamParseBytes(
++    env: &mut Environment,
++    handle: MutVoidPtr,
++    len: u32,
++    data: ConstVoidPtr,
++    _flags: u32,
++) -> OSStatus {
++    let Some(s) = env.framework_state.audio_toolbox.streams.0.get_mut(&handle) else {
++        return paramErr;
++    };
++    if len == 0 {
++        return 0;
++    }
++    if data.is_null() {
++        return paramErr;
++    }
++    if s.remaining == Some(0) {
++        return 0;
++    }
++    s.pending
++        .extend_from_slice(env.mem.bytes_at(data.cast(), len));
++    if s.remaining.is_none() {
++        match s.parse_header() {
++            Err(err) => return err,
++            Ok(false) => return 0,
++            Ok(true) => {}
++        }
++        let (listener, client) = (s.listener, s.client);
++        let flags = env.mem.alloc_and_write(0u32);
++        for property in [FORMAT, MAX_PACKET, READY] {
++            if !env
++                .framework_state
++                .audio_toolbox
++                .streams
++                .0
++                .contains_key(&handle)
++            {
++                break;
++            }
++            env.mem.write(flags, 0);
++            () = listener.call_from_host(env, (client, handle, property, flags));
++        }
++        env.mem.free(flags.cast());
++    }
++    let Some(s) = env.framework_state.audio_toolbox.streams.0.get_mut(&handle) else {
++        return 0;
++    };
++    let remaining = s.remaining.unwrap();
++    let frame = s.format.unwrap().bytes_per_packet;
++    let frames = (s.pending.len().min(remaining as usize) as u32) / frame;
++    let size = frames * frame;
++    if size != 0 {
++        let buffer = env.mem.alloc(size);
++        env.mem
++            .bytes_at_mut(buffer.cast(), size)
++            .copy_from_slice(&s.pending[..size as usize]);
++        s.pending.drain(..size as usize);
++        s.remaining = Some(remaining - size);
++        let (packets, client) = (s.packets, s.client);
++        () = packets.call_from_host(env, (client, size, frames, buffer, ConstVoidPtr::null()));
++        env.mem.free(buffer);
++    }
++    0
++}
++
++fn property_size(property: u32) -> Result<u32, OSStatus> {
++    match property {
++        FORMAT => Ok(guest_size_of::<AudioStreamBasicDescription>()),
++        READY | MAX_PACKET => Ok(4),
++        _ => Err(fourcc(b"pty?") as _),
++    }
++}
++fn AudioFileStreamGetPropertyInfo(
++    env: &mut Environment,
++    handle: MutVoidPtr,
++    property: u32,
++    out_size: MutPtr<u32>,
++    writable: MutPtr<u8>,
++) -> OSStatus {
++    if !env
++        .framework_state
++        .audio_toolbox
++        .streams
++        .0
++        .contains_key(&handle)
++    {
++        return paramErr;
++    }
++    let size = match property_size(property) {
++        Ok(size) => size,
++        Err(err) => return err,
++    };
++    if !out_size.is_null() {
++        env.mem.write(out_size, size);
++    }
++    if !writable.is_null() {
++        env.mem.write(writable, 0);
++    }
++    0
++}
++fn AudioFileStreamGetProperty(
++    env: &mut Environment,
++    handle: MutVoidPtr,
++    property: u32,
++    io_size: MutPtr<u32>,
++    out: MutVoidPtr,
++) -> OSStatus {
++    let Some(s) = env.framework_state.audio_toolbox.streams.0.get(&handle) else {
++        return paramErr;
++    };
++    if io_size.is_null() || out.is_null() {
++        return paramErr;
++    }
++    let size = match property_size(property) {
++        Ok(size) => size,
++        Err(err) => return err,
++    };
++    if env.mem.read(io_size) < size {
++        return fourcc(b"!siz") as _;
++    }
++    if property == READY {
++        env.mem.write(out.cast(), u32::from(s.remaining.is_some()));
++    } else if let Some(format) = s.format {
++        if property == FORMAT {
++            env.mem.write(out.cast(), format);
++        } else {
++            env.mem.write(out.cast(), format.bytes_per_packet);
++        }
++    } else {
++        return fourcc(b"more") as _;
++    }
++    env.mem.write(io_size, size);
++    0
++}
++fn AudioFileStreamClose(env: &mut Environment, handle: MutVoidPtr) -> OSStatus {
++    if env
++        .framework_state
++        .audio_toolbox
++        .streams
++        .0
++        .remove(&handle)
++        .is_none()
++    {
++        return paramErr;
++    }
++    env.mem.free(handle);
++    0
++}
++pub const FUNCTIONS: FunctionExports = &[
++    export_c_func!(AudioFileStreamOpen(_, _, _, _, _)),
++    export_c_func!(AudioFileStreamParseBytes(_, _, _, _)),
++    export_c_func!(AudioFileStreamGetPropertyInfo(_, _, _, _)),
++    export_c_func!(AudioFileStreamGetProperty(_, _, _, _)),
++    export_c_func!(AudioFileStreamClose(_)),
++];
+diff --git a/src/frameworks/audio_toolbox/extended_audio_file.rs b/src/frameworks/audio_toolbox/extended_audio_file.rs
+index f973abf..787bfea 100644
+--- a/src/frameworks/audio_toolbox/extended_audio_file.rs
++++ b/src/frameworks/audio_toolbox/extended_audio_file.rs
+@@ -17,13 +17,13 @@ use super::audio_file::{
+ use super::audio_queue::is_supported_audio_format;
+ use super::audio_unit::AudioBufferList;
+ use crate::dyld::{export_c_func, FunctionExports};
+-use crate::frameworks::carbon_core::{eofErr, OSStatus};
++use crate::frameworks::carbon_core::{eofErr, paramErr, OSStatus};
+ use crate::frameworks::core_audio_types::{
+-    debug_fourcc, fourcc, kAudioFormatLinearPCM, AudioStreamBasicDescription,
++    fourcc, kAudioFormatLinearPCM, AudioStreamBasicDescription,
+ };
+ use crate::frameworks::core_foundation::cf_url::CFURLRef;
+ use crate::frameworks::foundation::ns_url::to_rust_path;
+-use crate::mem::{guest_size_of, ConstPtr, ConstVoidPtr, MutPtr, MutVoidPtr, SafeRead};
++use crate::mem::{guest_size_of, ConstVoidPtr, MutPtr, MutVoidPtr, SafeRead};
+ use crate::Environment;
+ use std::collections::HashMap;
+ 
+@@ -39,6 +39,7 @@ impl State {
+ 
+ pub struct ExtAudioFileHostObject {
+     guest_audio_file: AudioFileID,
++    owns_file: bool,
+     client_data_format: Option<AudioStreamBasicDescription>,
+     current_bytes_read: i64,
+ }
+@@ -62,6 +63,7 @@ fn ExtAudioFileOpenURL(
+     out_ext_audio_file: MutPtr<ExtAudioFileRef>,
+ ) -> OSStatus {
+     return_if_null!(in_url);
++    return_if_null!(out_ext_audio_file);
+ 
+     let path = to_rust_path(env, in_url);
+     log_dbg!(
+@@ -86,7 +88,40 @@ fn ExtAudioFileOpenURL(
+         return res;
+     }
+ 
++    wrap_audio_file(env, guest_audio_file, true, out_ext_audio_file)
++}
++
++fn ExtAudioFileWrapAudioFileID(
++    env: &mut Environment,
++    file: AudioFileID,
++    for_writing: bool,
++    out: MutPtr<ExtAudioFileRef>,
++) -> OSStatus {
++    return_if_null!(out);
++    env.mem.write(out, ExtAudioFileRef::null());
++    if !env
++        .framework_state
++        .audio_toolbox
++        .audio_file
++        .audio_files
++        .contains_key(&file)
++    {
++        return paramErr;
++    }
++    if for_writing {
++        return -61; // wrPermErr
++    }
++    wrap_audio_file(env, file, false, out)
++}
++
++fn wrap_audio_file(
++    env: &mut Environment,
++    guest_audio_file: AudioFileID,
++    owns_file: bool,
++    out_ext_audio_file: MutPtr<ExtAudioFileRef>,
++) -> OSStatus {
+     let host_object = ExtAudioFileHostObject {
++        owns_file,
+         guest_audio_file,
+         client_data_format: None,
+         current_bytes_read: 0,
+@@ -111,32 +146,44 @@ fn ExtAudioFileGetProperty(
+ ) -> OSStatus {
+     return_if_null!(in_ext_audio_file);
+ 
+-    let audio_file_property_id = match in_property_id {
+-        kExtAudioFileProperty_FileDataFormat => kAudioFilePropertyDataFormat,
+-        _ => unimplemented!(
+-            "Unimplemented property ID: {}",
+-            debug_fourcc(in_property_id)
+-        ),
+-    };
+-
+-    let required_size = property_size(audio_file_property_id);
+-    if env.mem.read(io_property_data_size) != required_size {
+-        log!("Warning: ExtAudioFileGetProperty() failed");
+-        return kAudioFileBadPropertySizeError;
+-    }
+-
+-    let host_object = env
+-        .framework_state
+-        .audio_toolbox
++    return_if_null!(io_property_data_size);
++    return_if_null!(out_property_data);
++    let state = &env.framework_state.audio_toolbox;
++    let Some(wrapper) = state
+         .extended_audio_file
+         .extended_audio_files
+         .get(&in_ext_audio_file)
+-        .unwrap();
+-
++    else {
++        return paramErr;
++    };
++    if !state
++        .audio_file
++        .audio_files
++        .contains_key(&wrapper.guest_audio_file)
++    {
++        return paramErr;
++    }
++    let size = property_size(kAudioFilePropertyDataFormat);
++    if env.mem.read(io_property_data_size) < size {
++        return kAudioFileBadPropertySizeError;
++    }
++    match in_property_id {
++        kExtAudioFileProperty_ClientDataFormat => {
++            if let Some(format) = wrapper.client_data_format {
++                env.mem.write(out_property_data.cast(), format);
++                env.mem.write(io_property_data_size, size);
++                return 0;
++            }
++        }
++        kExtAudioFileProperty_FileDataFormat => {}
++        _ => return -66561, // kExtAudioFileError_InvalidProperty
++    }
++    let file = wrapper.guest_audio_file;
++    env.mem.write(io_property_data_size, size);
+     AudioFileGetProperty(
+         env,
+-        host_object.guest_audio_file,
+-        audio_file_property_id,
++        file,
++        kAudioFilePropertyDataFormat,
+         io_property_data_size,
+         out_property_data,
+     )
+@@ -151,49 +198,36 @@ fn ExtAudioFileSetProperty(
+ ) -> OSStatus {
+     return_if_null!(in_ext_audio_file);
+ 
+-    assert_eq!(in_property_id, kExtAudioFileProperty_ClientDataFormat);
+-    assert_eq!(
+-        in_property_data_size,
+-        guest_size_of::<AudioStreamBasicDescription>()
+-    );
+-
+-    let audio_desc_ptr: ConstPtr<AudioStreamBasicDescription> = in_property_data.cast();
+-    let client_audio_desc = env.mem.read(audio_desc_ptr);
+-    log_dbg!("ExtAudioFileSetProperty {:?}", client_audio_desc);
+-    let format_id = client_audio_desc.format_id;
+-    assert_eq!(format_id, kAudioFormatLinearPCM);
+-    assert!(is_supported_audio_format(&client_audio_desc));
+-
+-    let host_object = env
+-        .framework_state
+-        .audio_toolbox
++    return_if_null!(in_property_data);
++    if in_property_id != kExtAudioFileProperty_ClientDataFormat {
++        return -66561; // kExtAudioFileError_InvalidProperty
++    }
++    if in_property_data_size != guest_size_of::<AudioStreamBasicDescription>() {
++        return kAudioFileBadPropertySizeError;
++    }
++    let client = env
++        .mem
++        .read(in_property_data.cast::<AudioStreamBasicDescription>());
++    let state = &mut env.framework_state.audio_toolbox;
++    let Some(wrapper) = state
+         .extended_audio_file
+         .extended_audio_files
+         .get_mut(&in_ext_audio_file)
+-        .unwrap();
+-    assert!(host_object.client_data_format.is_none());
+-    host_object.client_data_format = Some(client_audio_desc);
+-
+-    let host_object = env
+-        .framework_state
+-        .audio_toolbox
+-        .extended_audio_file
+-        .extended_audio_files
+-        .get(&in_ext_audio_file)
+-        .unwrap();
+-    let other_host_object = env
+-        .framework_state
+-        .audio_toolbox
+-        .audio_file
+-        .audio_files
+-        .get(&host_object.guest_audio_file)
+-        .unwrap();
+-    let audio_desc = AudioStreamBasicDescription::from_audio_description(
+-        other_host_object.audio_file.audio_description(),
+-    );
+-    // TODO: support audio format conversions
+-    assert_eq!(audio_desc, client_audio_desc);
+-
++    else {
++        return paramErr;
++    };
++    let Some(file) = state.audio_file.audio_files.get(&wrapper.guest_audio_file) else {
++        return paramErr;
++    };
++    let source =
++        AudioStreamBasicDescription::from_audio_description(file.audio_file.audio_description());
++    if client.format_id != kAudioFormatLinearPCM {
++        return -66563; // kExtAudioFileError_NonPCMClientFormat
++    }
++    if client != source || !is_supported_audio_format(&client) {
++        return -66566; // kExtAudioFileError_InvalidDataFormat
++    }
++    wrapper.client_data_format = Some(client);
+     0 // success
+ }
+ 
+@@ -205,24 +239,54 @@ fn ExtAudioFileRead(
+ ) -> OSStatus {
+     return_if_null!(in_ext_audio_file);
+ 
++    return_if_null!(io_number_frames);
++    return_if_null!(io_data);
+     let mut audio_buffer_list = env.mem.read(io_data);
+     let num_buffers = audio_buffer_list.number_buffers;
+-    assert_eq!(num_buffers, 1);
++    if num_buffers != 1 {
++        return paramErr;
++    }
+ 
+-    let host_object = env
++    let Some(host_object) = env
+         .framework_state
+         .audio_toolbox
+         .extended_audio_file
+         .extended_audio_files
+         .get(&in_ext_audio_file)
+-        .unwrap();
+-
+-    audio_buffer_list.buffers[0].number_channels =
+-        host_object.client_data_format.unwrap().channels_per_frame;
+-
+-    let number_frames = env.mem.read(io_number_frames);
+-    let bytes_per_frame = host_object.client_data_format.unwrap().bytes_per_frame;
+-    let number_of_bytes = number_frames.checked_mul(bytes_per_frame).unwrap();
++    else {
++        return paramErr;
++    };
++    let Some(file) = env
++        .framework_state
++        .audio_toolbox
++        .audio_file
++        .audio_files
++        .get(&host_object.guest_audio_file)
++    else {
++        return paramErr;
++    };
++    let format = host_object.client_data_format.unwrap_or_else(|| {
++        AudioStreamBasicDescription::from_audio_description(file.audio_file.audio_description())
++    });
++    if format.format_id != kAudioFormatLinearPCM || format.bytes_per_frame == 0 {
++        return -66566; // kExtAudioFileError_InvalidDataFormat
++    }
++    audio_buffer_list.buffers[0].number_channels = format.channels_per_frame;
++    let bytes_per_frame = format.bytes_per_frame;
++    let Some(number_of_bytes) = env.mem.read(io_number_frames).checked_mul(bytes_per_frame) else {
++        return paramErr;
++    };
++    if number_of_bytes > audio_buffer_list.buffers[0].data_byte_size {
++        return paramErr;
++    }
++    if number_of_bytes == 0 {
++        audio_buffer_list.buffers[0].data_byte_size = 0;
++        env.mem.write(io_data, audio_buffer_list);
++        return 0;
++    }
++    if audio_buffer_list.buffers[0].data.is_null() {
++        return paramErr;
++    }
+     let number_of_bytes_ptr = env.mem.alloc_and_write(number_of_bytes);
+     let res = AudioFileReadBytes(
+         env,
+@@ -234,11 +298,7 @@ fn ExtAudioFileRead(
+     );
+     let number_of_bytes_read = env.mem.read(number_of_bytes_ptr);
+     env.mem.free(number_of_bytes_ptr.cast());
+-    if res != 0 {
+-        if res == eofErr {
+-            env.mem.write(io_number_frames, 0);
+-            return 0;
+-        }
++    if res != 0 && res != eofErr {
+         log!(
+             "ExtAudioFileRead({:?}, {:?}, {:?}) failed, error: {:?}",
+             in_ext_audio_file,
+@@ -271,30 +331,21 @@ fn ExtAudioFileRead(
+ fn ExtAudioFileDispose(env: &mut Environment, in_ext_audio_file: ExtAudioFileRef) -> OSStatus {
+     return_if_null!(in_ext_audio_file);
+ 
+-    let host_object = env
+-        .framework_state
+-        .audio_toolbox
+-        .extended_audio_file
+-        .extended_audio_files
+-        .get(&in_ext_audio_file)
+-        .unwrap();
+-
+-    let res = AudioFileClose(env, host_object.guest_audio_file);
+-    assert_eq!(res, 0); // success
+-
+-    let _host_object = env
+-        .framework_state
+-        .audio_toolbox
+-        .extended_audio_file
++    let Some(wrapper) = State::get(&mut env.framework_state)
+         .extended_audio_files
+         .remove(&in_ext_audio_file)
+-        .unwrap();
++    else {
++        return paramErr;
++    };
+     env.mem.free(in_ext_audio_file.cast());
+-
++    if wrapper.owns_file {
++        return AudioFileClose(env, wrapper.guest_audio_file);
++    }
+     0 // success
+ }
+ 
+ pub const FUNCTIONS: FunctionExports = &[
++    export_c_func!(ExtAudioFileWrapAudioFileID(_, _, _)),
+     export_c_func!(ExtAudioFileOpenURL(_, _)),
+     export_c_func!(ExtAudioFileGetProperty(_, _, _, _)),
+     export_c_func!(ExtAudioFileSetProperty(_, _, _, _)),
+diff --git a/src/frameworks/core_foundation/cf_run_loop.rs b/src/frameworks/core_foundation/cf_run_loop.rs
+index f73f171..dd1707d 100644
+--- a/src/frameworks/core_foundation/cf_run_loop.rs
++++ b/src/frameworks/core_foundation/cf_run_loop.rs
+@@ -10,7 +10,7 @@
+ 
+ use crate::dyld::{export_c_func, ConstantExports, FunctionExports, HostConstant};
+ use crate::frameworks::core_foundation::time::CFTimeInterval;
+-use crate::frameworks::foundation::ns_run_loop::run_run_loop_single_iteration;
++use crate::frameworks::foundation::ns_run_loop::run_in_mode;
+ use crate::frameworks::foundation::ns_string;
+ use crate::objc::{id, msg, msg_class};
+ use crate::Environment;
+@@ -32,20 +32,15 @@ fn CFRunLoopRunInMode(
+     seconds: CFTimeInterval,
+     _return_something: bool,
+ ) -> i32 {
+-    let default_mode = ns_string::get_static_str(env, kCFRunLoopDefaultMode);
+-    let common_modes = ns_string::get_static_str(env, kCFRunLoopCommonModes);
+-    // TODO: handle other modes
+-    assert!(
+-        msg![env; mode isEqualToString:default_mode]
+-            || msg![env; mode isEqualToString:common_modes]
+-    );
+-    let current_run_loop = CFRunLoopGetCurrent(env);
+-    if seconds == 0.0 {
+-        run_run_loop_single_iteration(env, current_run_loop);
++    let mode = ns_string::to_rust_string(env, mode).into_owned();
++    let current = CFRunLoopGetCurrent(env);
++    let deadline = if seconds > 0.0 {
++        let date: id = msg_class![env; NSDate dateWithTimeIntervalSinceNow:seconds];
++        Some(msg![env; date timeIntervalSince1970])
+     } else {
+-        let limit_date: id = msg_class![env; NSDate dateWithTimeIntervalSinceNow:seconds];
+-        () = msg![env; current_run_loop runUntilDate:limit_date];
+-    }
++        None
++    };
++    run_in_mode(env, current, deadline.is_none(), deadline, &mode);
+     1 // kCFRunLoopRunFinished
+ }
+ 
+diff --git a/src/frameworks/core_foundation/cf_run_loop_timer.rs b/src/frameworks/core_foundation/cf_run_loop_timer.rs
+index 95e83e7..3f266bc 100644
+--- a/src/frameworks/core_foundation/cf_run_loop_timer.rs
++++ b/src/frameworks/core_foundation/cf_run_loop_timer.rs
+@@ -39,7 +39,7 @@ unsafe impl SafeRead for CFRunLoopTimerContext {}
+ fn CFRunLoopTimerCreate(
+     env: &mut Environment,
+     allocator: CFAllocatorRef,
+-    _fire_date: CFAbsoluteTime, // TODO
++    fire_date: CFAbsoluteTime,
+     interval: CFTimeInterval,
+     flags: CFOptionFlags,
+     order: CFIndex,
+@@ -74,11 +74,14 @@ fn CFRunLoopTimerCreate(
+     let selector = env.objc.lookup_selector("timerFireMethod:").unwrap();
+ 
+     let repeats = interval > 0.0;
+-    msg_class![env; NSTimer timerWithTimeInterval:interval
++    let timer: id = msg_class![env; NSTimer timerWithTimeInterval:interval
+                                            target:target
+                                          selector:selector
+                                          userInfo:nil
+-                                          repeats:repeats]
++                                          repeats:repeats];
++    CFRunLoopTimerSetNextFireDate(env, timer, fire_date);
++    crate::objc::release(env, target);
++    crate::objc::retain(env, timer)
+ }
+ 
+ fn CFRunLoopAddTimer(
+@@ -96,6 +99,15 @@ fn CFRunLoopAddTimer(
+     () = msg![env; run_loop addTimer:timer forMode:mode];
+ }
+ 
++fn CFRunLoopTimerSetNextFireDate(
++    env: &mut Environment,
++    timer: CFRunLoopTimerRef,
++    date: CFAbsoluteTime,
++) {
++    let delay = date - super::time::CFAbsoluteTimeGetCurrent(env);
++    crate::frameworks::foundation::ns_timer::set_next_fire(env, timer, delay);
++}
++
+ fn CFRunLoopTimerInvalidate(env: &mut Environment, timer: CFRunLoopTimerRef) {
+     () = msg![env; timer invalidate];
+ }
+@@ -103,6 +115,7 @@ fn CFRunLoopTimerInvalidate(env: &mut Environment, timer: CFRunLoopTimerRef) {
+ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(CFRunLoopTimerCreate(_, _, _, _, _, _, _)),
+     export_c_func!(CFRunLoopAddTimer(_, _, _)),
++    export_c_func!(CFRunLoopTimerSetNextFireDate(_, _)),
+     export_c_func!(CFRunLoopTimerInvalidate(_)),
+ ];
+ 
+diff --git a/src/frameworks/core_foundation/cf_string.rs b/src/frameworks/core_foundation/cf_string.rs
+index d763aea..d48a81c 100644
+--- a/src/frameworks/core_foundation/cf_string.rs
++++ b/src/frameworks/core_foundation/cf_string.rs
+@@ -66,6 +66,43 @@ fn CFStringAppendFormat(
+     msg![env; string appendString:to_append]
+ }
+ 
++fn CFStringGetSystemEncoding(_env: &mut Environment) -> CFStringEncoding {
++    kCFStringEncodingMacRoman
++}
++
++// Windows code pages for the CF encodings used by this runtime.
++const CODE_PAGES: &[(CFStringEncoding, u32)] = &[
++    (kCFStringEncodingMacRoman, 10000),
++    (kCFStringEncodingASCII, 20127),
++    (kCFStringEncodingISOLatin1, 28591),
++    (kCFStringEncodingUTF8, 65001),
++    (kCFStringEncodingUTF16LE, 1200),
++    (kCFStringEncodingUTF16BE, 1201),
++    (0x0500, 1252), // kCFStringEncodingWindowsLatin1
++];
++
++fn CFStringConvertEncodingToWindowsCodepage(
++    _env: &mut Environment,
++    encoding: CFStringEncoding,
++) -> u32 {
++    let encoding = if encoding == kCFStringEncodingUTF16 {
++        kCFStringEncodingUTF16LE
++    } else {
++        encoding
++    };
++    CODE_PAGES
++        .iter()
++        .find(|(cf, _)| *cf == encoding)
++        .map_or(u32::MAX, |&(_, win)| win)
++}
++
++fn CFStringConvertWindowsCodepageToEncoding(_env: &mut Environment, page: u32) -> CFStringEncoding {
++    CODE_PAGES
++        .iter()
++        .find(|(_, win)| *win == page)
++        .map_or(u32::MAX, |&(cf, _)| cf)
++}
++
+ pub fn CFStringConvertEncodingToNSStringEncoding(
+     _env: &mut Environment,
+     encoding: CFStringEncoding,
+@@ -276,6 +313,23 @@ fn CFStringGetCharactersPtr(_env: &mut Environment, _the_string: CFStringRef) ->
+     ConstPtr::null()
+ }
+ 
++fn CFStringGetMaximumSizeForEncoding(
++    _env: &mut Environment,
++    length: CFIndex,
++    encoding: CFStringEncoding,
++) -> CFIndex {
++    if length < 0 {
++        return -1;
++    }
++    let worst_case = match encoding {
++        kCFStringEncodingASCII | kCFStringEncodingISOLatin1 | kCFStringEncodingMacRoman => 1,
++        kCFStringEncodingUTF16 | kCFStringEncodingUTF16BE | kCFStringEncodingUTF16LE => 2,
++        kCFStringEncodingUTF8 => 3,
++        _ => return -1,
++    };
++    length.checked_mul(worst_case).unwrap_or(-1)
++}
++
+ fn CFStringGetCStringPtr(
+     env: &mut Environment,
+     the_string: CFStringRef,
+@@ -445,6 +499,9 @@ fn CFStringNormalize(
+ }
+ 
+ pub const FUNCTIONS: FunctionExports = &[
++    export_c_func!(CFStringGetSystemEncoding()),
++    export_c_func!(CFStringConvertEncodingToWindowsCodepage(_)),
++    export_c_func!(CFStringConvertWindowsCodepageToEncoding(_)),
+     export_c_func!(CFStringAppend(_, _)),
+     export_c_func!(CFStringAppendCString(_, _, _)),
+     export_c_func!(CFStringAppendFormat(_, _, _, _)),
+@@ -465,6 +522,7 @@ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(CFStringGetCharacterAtIndex(_, _)),
+     export_c_func!(CFStringGetCharacters(_, _, _)),
+     export_c_func!(CFStringGetCharactersPtr(_)),
++    export_c_func!(CFStringGetMaximumSizeForEncoding(_, _)),
+     export_c_func!(CFStringGetCStringPtr(_, _)),
+     export_c_func!(CFStringGetCString(_, _, _, _)),
+     export_c_func!(CFStringGetBytes(_, _, _, _, _, _, _, _)),
+diff --git a/src/frameworks/core_foundation/time.rs b/src/frameworks/core_foundation/time.rs
+index 1378dd8..8a9a8ad 100644
+--- a/src/frameworks/core_foundation/time.rs
++++ b/src/frameworks/core_foundation/time.rs
+@@ -41,7 +41,7 @@ impl_GuestRet_for_large_struct!(CFGregorianDate);
+ 
+ /// Absolute time is measured in seconds relative to the absolute reference date
+ /// of Jan 1 2001 00:00:00 GMT.
+-fn CFAbsoluteTimeGetCurrent(_env: &mut Environment) -> CFAbsoluteTime {
++pub(super) fn CFAbsoluteTimeGetCurrent(_env: &mut Environment) -> CFAbsoluteTime {
+     SystemTime::now()
+         .duration_since(apple_epoch())
+         .unwrap()
+diff --git a/src/frameworks/core_graphics/cg_data_provider.rs b/src/frameworks/core_graphics/cg_data_provider.rs
+index e6fedca..b2e9ed5 100644
+--- a/src/frameworks/core_graphics/cg_data_provider.rs
++++ b/src/frameworks/core_graphics/cg_data_provider.rs
+@@ -20,6 +20,7 @@ use crate::frameworks::foundation::NSUInteger;
+ use crate::mem::{ConstPtr, ConstVoidPtr, GuestUSize, MutPtr, MutVoidPtr, SafeRead};
+ use crate::objc::{id, msg, msg_class, objc_classes, ClassExports, HostObject};
+ use crate::Environment;
++use std::borrow::Cow;
+ 
+ pub type CGDataProviderRef = CFTypeRef;
+ 
+@@ -45,11 +46,23 @@ struct CGDataProviderSequentialCallbacks {
+ }
+ unsafe impl SafeRead for CGDataProviderSequentialCallbacks {}
+ 
+-// A CGDataProvider is supposed to be a collection of callbacks used for
+-// accessing data, but at least for now, we instead only support some specific
+-// use-cases.
++#[repr(C, packed)]
++#[derive(Clone, Copy)]
++struct DirectCallbacks {
++    version: u32,
++    get_pointer: GuestFunction,
++    release_pointer: GuestFunction,
++    read_at: GuestFunction,
++    release_info: GuestFunction,
++}
++unsafe impl SafeRead for DirectCallbacks {}
+ 
+ enum CGDataProviderHostObject {
++    Direct {
++        info: MutVoidPtr,
++        callbacks: DirectCallbacks,
++        size: GuestUSize,
++    },
+     DataWithSize {
+         data: ConstVoidPtr,
+         size: GuestUSize,
+@@ -75,6 +88,12 @@ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ - (())dealloc {
+     match *env.objc.borrow(this) {
++        CGDataProviderHostObject::Direct { info, callbacks, .. } => {
++            let release_info = callbacks.release_info;
++            if !release_info.to_ptr().is_null() {
++                () = release_info.call_from_host(env, (info,));
++            }
++        }
+         CGDataProviderHostObject::DataWithSize {
+             info,
+             data,
+@@ -115,6 +134,39 @@ pub fn CGDataProviderRetain(env: &mut Environment, c: CGDataProviderRef) -> CGDa
+     }
+ }
+ 
++fn CGDataProviderCreateDirect(
++    env: &mut Environment,
++    info: MutVoidPtr,
++    length: i64,
++    callbacks: ConstPtr<DirectCallbacks>,
++) -> CGDataProviderRef {
++    // CFData consumers take a signed 32-bit CFIndex in this guest.
++    if callbacks.is_null() || !(0..=i32::MAX as i64).contains(&length) {
++        return CGDataProviderRef::null();
++    }
++    let callbacks = env.mem.read(callbacks);
++    let DirectCallbacks {
++        get_pointer,
++        read_at,
++        ..
++    } = callbacks;
++    if callbacks.version != 0 || (get_pointer.to_ptr().is_null() && read_at.to_ptr().is_null()) {
++        return CGDataProviderRef::null();
++    }
++    let class = env
++        .objc
++        .get_known_class("_touchHLE_CGDataProvider", &mut env.mem);
++    env.objc.alloc_object(
++        class,
++        Box::new(CGDataProviderHostObject::Direct {
++            info,
++            callbacks,
++            size: length as u32,
++        }),
++        &mut env.mem,
++    )
++}
++
+ fn CGDataProviderCreateSequential(
+     env: &mut Environment,
+     info: MutVoidPtr,
+@@ -201,25 +253,88 @@ pub(super) fn from_cg_image(env: &mut Environment, cg_image: CGImageRef) -> CGDa
+     )
+ }
+ 
++// Some games populate their framebuffer only after creating the provider.
++fn direct_bytes(
++    env: &mut Environment,
++    info: MutVoidPtr,
++    callbacks: DirectCallbacks,
++    size: u32,
++) -> Vec<u8> {
++    let DirectCallbacks {
++        get_pointer,
++        release_pointer,
++        read_at,
++        ..
++    } = callbacks;
++    if size == 0 {
++        return Vec::new();
++    }
++    if !get_pointer.to_ptr().is_null() {
++        let ptr: ConstVoidPtr = get_pointer.call_from_host(env, (info,));
++        if !ptr.is_null() {
++            let bytes = env.mem.bytes_at(ptr.cast(), size).to_vec();
++            if !release_pointer.to_ptr().is_null() {
++                () = release_pointer.call_from_host(env, (info, ptr));
++            }
++            return bytes;
++        }
++    }
++    let mut bytes = Vec::new();
++    if !read_at.to_ptr().is_null() {
++        let chunk = env.mem.alloc(size.min(65536));
++        let mut offset = 0;
++        while offset < size {
++            let count = (size - offset).min(65536);
++            let n: u32 = read_at.call_from_host(env, (info, chunk, i64::from(offset), count));
++            if n == 0 || n > count {
++                break;
++            }
++            bytes.extend_from_slice(env.mem.bytes_at(chunk.cast(), n));
++            offset += n;
++        }
++        env.mem.free(chunk);
++    }
++    bytes
++}
++
+ /// Generic interface for host code.
+-pub(super) fn borrow_bytes(env: &mut Environment, provider: CGDataProviderRef) -> &[u8] {
++pub(super) fn borrow_bytes(env: &mut Environment, provider: CGDataProviderRef) -> Cow<'_, [u8]> {
+     match *env.objc.borrow(provider) {
++        CGDataProviderHostObject::Direct {
++            info,
++            callbacks,
++            size,
++        } => Cow::Owned(direct_bytes(env, info, callbacks, size)),
+         CGDataProviderHostObject::DataWithSize { data, size, .. } => {
+-            env.mem.bytes_at(data.cast(), size)
++            Cow::Borrowed(env.mem.bytes_at(data.cast(), size))
+         }
+         CGDataProviderHostObject::CGImage(cg_image) => {
+-            cg_image::borrow_image(&env.objc, cg_image).pixels()
++            Cow::Borrowed(cg_image::borrow_image(&env.objc, cg_image).pixels())
+         }
+         CGDataProviderHostObject::CFData(cf_data) => {
+             let data = CFDataGetBytePtr(env, cf_data);
+             let size = CFDataGetLength(env, cf_data);
+-            env.mem.bytes_at(data, size.try_into().unwrap())
++            Cow::Borrowed(env.mem.bytes_at(data, size.try_into().unwrap()))
+         }
+     }
+ }
+ 
+ fn CGDataProviderCopyData(env: &mut Environment, provider: CGDataProviderRef) -> CFDataRef {
+     match *env.objc.borrow(provider) {
++        CGDataProviderHostObject::Direct {
++            info,
++            callbacks,
++            size,
++        } => {
++            let bytes = direct_bytes(env, info, callbacks, size);
++            let len = bytes.len() as u32;
++            let data = env.mem.alloc(len.max(1));
++            env.mem
++                .bytes_at_mut(data.cast(), len)
++                .copy_from_slice(&bytes);
++            let result: id = msg_class![env; NSData alloc];
++            msg![env; result initWithBytesNoCopy:data length:len]
++        }
+         CGDataProviderHostObject::DataWithSize { data, size, .. } => CFDataCreate(
+             env,
+             kCFAllocatorDefault,
+@@ -287,6 +402,7 @@ fn CGDataProviderCreateWithCFData(env: &mut Environment, data: CFDataRef) -> CGD
+ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(CGDataProviderRetain(_)),
+     export_c_func!(CGDataProviderRelease(_)),
++    export_c_func!(CGDataProviderCreateDirect(_, _, _)),
+     export_c_func!(CGDataProviderCreateSequential(_, _)),
+     export_c_func!(CGDataProviderCreateWithData(_, _, _, _)),
+     export_c_func!(CGDataProviderCopyData(_)),
+diff --git a/src/frameworks/core_graphics/cg_font.rs b/src/frameworks/core_graphics/cg_font.rs
+index 1786134..60ad772 100644
+--- a/src/frameworks/core_graphics/cg_font.rs
++++ b/src/frameworks/core_graphics/cg_font.rs
+@@ -40,7 +40,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ fn CGFontCreateWithDataProvider(env: &mut Environment, provider: CGDataProviderRef) -> CGFontRef {
+     let bytes = cg_data_provider::borrow_bytes(env, provider);
+-    let font = Font::from_vec(bytes.to_vec());
++    let font = Font::from_vec(bytes.into_owned());
+     let host_obj = Box::new(CGFontHostObject { font });
+     let class = env.objc.get_known_class("_touchHLE_CGFont", &mut env.mem);
+     env.objc.alloc_object(class, host_obj, &mut env.mem)
+diff --git a/src/frameworks/core_graphics/cg_image.rs b/src/frameworks/core_graphics/cg_image.rs
+index a6b936a..ab2ff1b 100644
+--- a/src/frameworks/core_graphics/cg_image.rs
++++ b/src/frameworks/core_graphics/cg_image.rs
+@@ -127,16 +127,22 @@ fn CGImageCreate(
+     assert_eq!(bits_per_pixel, 32);
+     assert_eq!(width as u64 * 4, bytes_per_row as u64);
+ 
+-    let mut pixels = cg_data_provider::borrow_bytes(env, provider).to_vec();
++    let mut pixels = cg_data_provider::borrow_bytes(env, provider).into_owned();
+     assert_eq!(pixels.len() as u64, width as u64 * height as u64 * 4);
+ 
+     let byte_order = bitmap_info & kCGBitmapByteOrderMask;
+     let alpha_info = bitmap_info & kCGBitmapAlphaInfoMask;
+     assert_eq!(alpha_info | byte_order, bitmap_info); // TODO
+     match byte_order {
+-        kCGImageByteOrderDefault | kCGImageByteOrder32Big => {
+-            assert_eq!(alpha_info, kCGImageAlphaPremultipliedLast); // TODO
+-        }
++        kCGImageByteOrderDefault | kCGImageByteOrder32Big => match alpha_info {
++            kCGImageAlphaPremultipliedLast => {}
++            kCGImageAlphaNone | kCGImageAlphaNoneSkipLast => {
++                for pixel in pixels.chunks_exact_mut(4) {
++                    pixel[3] = 255;
++                }
++            }
++            _ => return nil,
++        },
+         kCGImageByteOrder32Little => {
+             // TODO: fix CGImageGetAlphaInfo()
+             assert_eq!(alpha_info, kCGImageAlphaNoneSkipFirst); // TODO
+@@ -179,7 +185,7 @@ fn CGImageCreateWithPNGDataProvider(
+     assert!(decode.is_null()); // TODO
+ 
+     let bytes = cg_data_provider::borrow_bytes(env, source);
+-    let Ok(image) = Image::from_bytes(bytes) else {
++    let Ok(image) = Image::from_bytes(&bytes) else {
+         // Docs don't say what happens on failure, but this would make sense.
+         return nil;
+     };
+@@ -197,7 +203,7 @@ fn CGImageCreateWithJPEGDataProvider(
+     assert!(decode.is_null());
+ 
+     let bytes = cg_data_provider::borrow_bytes(env, source);
+-    let Ok(image) = Image::from_bytes(bytes) else {
++    let Ok(image) = Image::from_bytes(&bytes) else {
+         // Docs don't say what happens on failure, but this would make sense.
+         return nil;
+     };
+diff --git a/src/frameworks/core_location.rs b/src/frameworks/core_location.rs
+index 88a48f0..af5313f 100644
+--- a/src/frameworks/core_location.rs
++++ b/src/frameworks/core_location.rs
+@@ -34,10 +34,14 @@ const CLASSES: ClassExports = objc_classes! {
+ 
+ @implementation CLLocationManager: NSObject
+ 
+++ (bool)locationServicesEnabled { false }
++
+ + (bool)headingAvailable {
+     false
+ }
+ 
++- (bool)locationServicesEnabled { false }
++
+ - (())setDelegate:(id)_delegate {
+     // TODO
+ }
+diff --git a/src/frameworks/foundation/ns_dictionary.rs b/src/frameworks/foundation/ns_dictionary.rs
+index 7e49445..4531a67 100644
+--- a/src/frameworks/foundation/ns_dictionary.rs
++++ b/src/frameworks/foundation/ns_dictionary.rs
+@@ -381,6 +381,8 @@ pub const CLASSES: ClassExports = objc_classes! {
+ // For the time being, that will always be _touchHLE_NSDictionary.
+ @implementation NSDictionary: NSObject
+ 
++
++
+ + (id)allocWithZone:(NSZonePtr)zone {
+     // NSDictionary might be subclassed by something which needs allocWithZone:
+     // to have the normal behaviour. Unimplemented: call superclass alloc then.
+@@ -432,6 +434,18 @@ pub const CLASSES: ClassExports = objc_classes! {
+     autorelease(env, new_dict)
+ }
+ 
++- (id)objectsForKeys:(id)keys notFoundMarker:(id)marker {
++    let count: NSUInteger = msg![env; keys count];
++    let mut objects = Vec::with_capacity(count as usize);
++    for i in 0..count {
++        let key: id = msg![env; keys objectAtIndex:i];
++        let value: id = msg![env; this objectForKey:key];
++        objects.push(retain(env, if value == nil { marker } else { value }));
++    }
++    let array = super::ns_array::from_vec(env, objects);
++    autorelease(env, array)
++}
++
+ - (id)init {
+     todo!("TODO: Implement [dictionary init] for custom subclasses")
+ }
+diff --git a/src/frameworks/foundation/ns_file_manager.rs b/src/frameworks/foundation/ns_file_manager.rs
+index badfe8d..7e81c66 100644
+--- a/src/frameworks/foundation/ns_file_manager.rs
++++ b/src/frameworks/foundation/ns_file_manager.rs
+@@ -21,6 +21,7 @@ const NSApplicationDirectory: NSSearchPathDirectory = 1;
+ const NSLibraryDirectory: NSSearchPathDirectory = 5;
+ const NSDocumentDirectory: NSSearchPathDirectory = 9;
+ const NSCachesDirectory: NSSearchPathDirectory = 13;
++const NSApplicationSupportDirectory: NSSearchPathDirectory = 14;
+ 
+ type NSSearchPathDomainMask = NSUInteger;
+ const NSUserDomainMask: NSSearchPathDomainMask = 1;
+@@ -33,6 +34,42 @@ pub const NSFileTypeDirectory: &str = "NSFileTypeDirectory";
+ pub const NSFileTypeRegular: &str = "NSFileTypeRegular";
+ 
+ pub const CONSTANTS: ConstantExports = &[
++    (
++        "_NSFileCreationDate",
++        HostConstant::NSString("NSFileCreationDate"),
++    ),
++    (
++        "_NSFileGroupOwnerAccountID",
++        HostConstant::NSString("NSFileGroupOwnerAccountID"),
++    ),
++    (
++        "_NSFileGroupOwnerAccountName",
++        HostConstant::NSString("NSFileGroupOwnerAccountName"),
++    ),
++    (
++        "_NSFileHFSCreatorCode",
++        HostConstant::NSString("NSFileHFSCreatorCode"),
++    ),
++    (
++        "_NSFileOwnerAccountID",
++        HostConstant::NSString("NSFileOwnerAccountID"),
++    ),
++    (
++        "_NSFileOwnerAccountName",
++        HostConstant::NSString("NSFileOwnerAccountName"),
++    ),
++    (
++        "_NSFilePosixPermissions",
++        HostConstant::NSString("NSFilePosixPermissions"),
++    ),
++    (
++        "_NSFileSystemSize",
++        HostConstant::NSString("NSFileSystemSize"),
++    ),
++    (
++        "_NSFileTypeSymbolicLink",
++        HostConstant::NSString("NSFileTypeSymbolicLink"),
++    ),
+     (
+         "_NSFileModificationDate",
+         HostConstant::NSString(NSFileModificationDate),
+@@ -59,22 +96,22 @@ fn NSSearchPathForDirectoriesInDomains(
+     domain_mask: NSSearchPathDomainMask,
+     expand_tilde: bool,
+ ) -> id {
+-    // TODO: other cases not implemented
+-    assert!(domain_mask == NSUserDomainMask);
+-    assert!(expand_tilde);
+-
++    let home = if expand_tilde {
++        env.fs.home_directory()
++    } else {
++        GuestPath::new("~")
++    };
+     let dir = match directory {
+-        NSApplicationDirectory => {
+-            // This might not actually be correct. I haven't bothered to
+-            // test it because I can't think of a good reason an iPhone OS app
+-            // would have to request this;
+-            // Wolfenstein 3D requests it but never uses it.
+-            GuestPath::new(crate::fs::APPLICATIONS).to_owned()
+-        }
+-        NSDocumentDirectory => env.fs.home_directory().join("Documents"),
+-        NSLibraryDirectory => env.fs.home_directory().join("Library"),
+-        NSCachesDirectory => env.fs.home_directory().join("Library").join("Caches"),
+-        _ => todo!("NSSearchPathDirectory {}", directory),
++        _ if domain_mask & NSUserDomainMask == 0 => None,
++        NSApplicationDirectory => Some(GuestPath::new(crate::fs::APPLICATIONS).to_owned()),
++        NSDocumentDirectory => Some(home.join("Documents")),
++        NSLibraryDirectory => Some(home.join("Library")),
++        NSCachesDirectory => Some(home.join("Library").join("Caches")),
++        NSApplicationSupportDirectory => Some(home.join("Library").join("Application Support")),
++        _ => None,
++    };
++    let Some(dir) = dir else {
++        return msg_class![env; NSArray array];
+     };
+     let dir = ns_string::from_rust_string(env, String::from(dir));
+     let dir_list = ns_array::from_vec(env, vec![dir]);
+@@ -380,6 +417,20 @@ pub const CLASSES: ClassExports = objc_classes! {
+     msg![env; path UTF8String]
+ }
+ 
++- (bool)changeFileAttributes:(id)attributes atPath:(id)path {
++    let path = ns_string::to_rust_string(env, path);
++    let path = GuestPath::new(&path);
++    if !env.fs.exists(path) { return false; }
++    let count: NSUInteger = msg![env; attributes count];
++    if count == 0 { return true; }
++    let key = get_static_str(env, NSFileModificationDate);
++    let date: id = msg![env; attributes objectForKey:key];
++    // Do not change host ownership or report success for unsupported attributes.
++    if count != 1 || date == nil { return false; }
++    let seconds: f64 = msg![env; date timeIntervalSince1970];
++    env.fs.set_modified(path, seconds).is_ok()
++}
++
+ - (id)fileAttributesAtPath:(id)path // NSString *
+               traverseLink:(bool)traverse {
+     // TODO: other attributes
+@@ -456,21 +507,18 @@ fn file_attributes_common(env: &mut Environment, guest_path: &GuestPath) -> id {
+     }
+ 
+     // TODO: support more attributes
+-    let unix_timestamp: f64 = env.fs.modified(guest_path).unwrap() as f64;
+-    let unix_ref_date: id = msg_class![env; NSDate dateWithTimeIntervalSince1970:0f64];
+-    let unix_date: id =
+-        msg_class![env; NSDate dateWithTimeInterval:unix_timestamp sinceDate:unix_ref_date];
+-
+-    let size = env.fs.size(guest_path).unwrap();
+-    let size_num: id = msg_class![env; NSNumber numberWithUnsignedLongLong:size];
+-
+     let dict = msg_class![env; NSMutableDictionary new];
+-
+-    let modif_date_key = get_static_str(env, NSFileModificationDate);
+-    () = msg![env; dict setObject:unix_date forKey:modif_date_key];
+-
+-    let size_key = get_static_str(env, NSFileSize);
+-    () = msg![env; dict setObject:size_num forKey:size_key];
++    if let Ok(seconds) = env.fs.modified(guest_path) {
++        let timestamp = seconds as f64;
++        let date: id = msg_class![env; NSDate dateWithTimeIntervalSince1970:timestamp];
++        let key = get_static_str(env, NSFileModificationDate);
++        () = msg![env; dict setObject:date forKey:key];
++    }
++    if let Ok(size) = env.fs.size(guest_path) {
++        let number: id = msg_class![env; NSNumber numberWithUnsignedLongLong:size];
++        let key = get_static_str(env, NSFileSize);
++        () = msg![env; dict setObject:number forKey:key];
++    }
+ 
+     let file_type_key = get_static_str(env, NSFileType);
+     // TODO: other types
+diff --git a/src/frameworks/foundation/ns_object.rs b/src/frameworks/foundation/ns_object.rs
+index 6e160fa..58e7c82 100644
+--- a/src/frameworks/foundation/ns_object.rs
++++ b/src/frameworks/foundation/ns_object.rs
+@@ -85,6 +85,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+     msg![env; this description]
+ }
+ 
+++ (crate::objc::IMP)instanceMethodForSelector:(SEL)selector {
++    crate::objc::class_getMethodImplementation(env, this, selector)
++}
++
+ + (id)instanceMethodSignatureForSelector:(SEL)sel {
+     // TODO: support `host` method signatures
+     let sig = *env.objc.class_get_method_signature(this, sel).unwrap();
+@@ -248,6 +252,18 @@ forUndefinedKey:(id)key { // NSString*
+     log_once!("TODO: NSObject didChangeValueForKey:");
+ }
+ 
++- (id)methodSignatureForSelector:(SEL)selector {
++    let Some(&types) = env.objc.object_get_method_signature(&env.mem, this, selector) else {
++        return nil;
++    };
++    msg_class![env; NSMethodSignature signatureWithObjCTypes:types]
++}
++
++- (crate::objc::IMP)methodForSelector:(SEL)selector {
++    let class = ObjC::read_isa(this, &env.mem);
++    crate::objc::class_getMethodImplementation(env, class, selector)
++}
++
+ - (bool)respondsToSelector:(SEL)selector {
+     env.objc.object_has_method(&env.mem, this, selector)
+ }
+diff --git a/src/frameworks/foundation/ns_process_info.rs b/src/frameworks/foundation/ns_process_info.rs
+index c95dbd1..d4a9b3a 100644
+--- a/src/frameworks/foundation/ns_process_info.rs
++++ b/src/frameworks/foundation/ns_process_info.rs
+@@ -16,6 +16,14 @@ use std::time::Instant;
+ pub struct State {
+     /// `NSProcessInfo*`
+     process_info: Option<id>,
++    argv: Vec<String>,
++    arguments: Option<id>,
++}
++
++pub fn set_arguments(env: &mut Environment, args: &[String]) {
++    let mut argv = vec![env.bundle.executable_path().as_str().to_owned()];
++    argv.extend_from_slice(args);
++    env.framework_state.foundation.ns_process_info.argv = argv;
+ }
+ 
+ fn assert_process_info_singleton(env: &mut Environment, this: id) {
+@@ -55,6 +63,15 @@ pub const CLASSES: ClassExports = objc_classes! {
+     PHYSICAL_MEMORY.into()
+ }
+ 
++- (id)arguments {
++    if let Some(array) = env.framework_state.foundation.ns_process_info.arguments { return array; }
++    let argv = std::mem::take(&mut env.framework_state.foundation.ns_process_info.argv);
++    let strings = argv.into_iter().map(|s| ns_string::from_rust_string(env, s)).collect();
++    let array = super::ns_array::from_vec(env, strings);
++    env.framework_state.foundation.ns_process_info.arguments = Some(array);
++    array
++}
++
+ - (id)processName {
+     // This function probably just needs to return a unique value
+     // Testing on macOS appears CFBundleName is used
+diff --git a/src/frameworks/foundation/ns_run_loop.rs b/src/frameworks/foundation/ns_run_loop.rs
+index f473e09..7d76d7c 100644
+--- a/src/frameworks/foundation/ns_run_loop.rs
++++ b/src/frameworks/foundation/ns_run_loop.rs
+@@ -58,7 +58,7 @@ struct NSRunLoopHostObject {
+     selector_objects: VecDeque<ObjectSelectorSource>,
+     /// Strong references to `NSTimer*` in no particular order. Timers are owned
+     /// by the run loop. The timer must remove itself when invalidated.
+-    timers: Vec<id>,
++    timers: Vec<(id, Vec<String>)>,
+ }
+ impl HostObject for NSRunLoopHostObject {}
+ 
+@@ -99,23 +99,15 @@ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ - (())addTimer:(id)timer // NSTimer*
+        forMode:(NSRunLoopMode)mode {
+-    let default_mode = ns_string::get_static_str(env, NSDefaultRunLoopMode);
+-    let common_modes = ns_string::get_static_str(env, NSRunLoopCommonModes);
+-    // TODO: handle other modes
+-    assert!(msg![env; mode isEqualToString:default_mode] || msg![env; mode isEqualToString:common_modes]);
+-
+-    log_dbg!(
+-        "Adding timer {:?} to run loop {:?} with mode {:?}",
+-        timer,
+-        this,
+-        ns_string::to_rust_string(env, mode),
+-    );
+-
++    if mode == nil || timer == nil { return; }
++    let mode = ns_string::to_rust_string(env, mode).into_owned();
++    let timers = &mut env.objc.borrow_mut::<NSRunLoopHostObject>(this).timers;
++    if let Some((_, modes)) = timers.iter_mut().find(|(ptr, _)| *ptr == timer) {
++        if !modes.contains(&mode) { modes.push(mode); }
++        return;
++    }
++    timers.push((timer, vec![mode]));
+     retain(env, timer);
+-
+-    let host_object = env.objc.borrow_mut::<NSRunLoopHostObject>(this);
+-    assert!(!host_object.timers.contains(&timer)); // TODO: what do we do here?
+-    host_object.timers.push(timer);
+     ns_timer::set_run_loop(env, timer, this);
+ }
+ 
+@@ -182,18 +174,8 @@ pub(super) fn remove_timer(env: &mut Environment, run_loop: id, timer: id) {
+     log_dbg!("Removing timer {:?} from run loop {:?}", timer, run_loop,);
+     let NSRunLoopHostObject { timers, .. } = env.objc.borrow_mut(run_loop);
+ 
+-    let mut i = 0;
+-    let mut release_count = 0;
+-    while i < timers.len() {
+-        if timers[i] == timer {
+-            timers.swap_remove(i);
+-            release_count += 1;
+-        } else {
+-            i += 1;
+-        }
+-    }
+-    assert!(release_count == 1); // TODO?
+-    for _ in 0..release_count {
++    if let Some(i) = timers.iter().position(|(ptr, _)| *ptr == timer) {
++        timers.swap_remove(i);
+         release(env, timer);
+     }
+ }
+@@ -306,6 +288,22 @@ pub fn run_run_loop(
+     run_loop: id,
+     single_iteration: bool,
+     unix_time_limit: Option<f64>,
++) {
++    run_in_mode(
++        env,
++        run_loop,
++        single_iteration,
++        unix_time_limit,
++        NSDefaultRunLoopMode,
++    )
++}
++
++pub(crate) fn run_in_mode(
++    env: &mut Environment,
++    run_loop: id,
++    single_iteration: bool,
++    unix_time_limit: Option<f64>,
++    mode: &str,
+ ) {
+     if single_iteration {
+         log_dbg!(
+@@ -355,7 +353,18 @@ pub fn run_run_loop(
+         }
+ 
+         assert!(timers_tmp.is_empty());
+-        timers_tmp.extend_from_slice(&env.objc.borrow::<NSRunLoopHostObject>(run_loop).timers);
++        let common = matches!(
++            mode,
++            NSDefaultRunLoopMode | NSRunLoopCommonModes | "UITrackingRunLoopMode"
++        );
++        for (timer, modes) in &env.objc.borrow::<NSRunLoopHostObject>(run_loop).timers {
++            if modes
++                .iter()
++                .any(|m| m == mode || (common && m == NSRunLoopCommonModes))
++            {
++                timers_tmp.push(*timer);
++            }
++        }
+         // Retain the timers in case a timer cancels another timer
+         // (which releases it)
+         for timer in timers_tmp.iter() {
+diff --git a/src/frameworks/foundation/ns_set.rs b/src/frameworks/foundation/ns_set.rs
+index e85efe8..3460618 100644
+--- a/src/frameworks/foundation/ns_set.rs
++++ b/src/frameworks/foundation/ns_set.rs
+@@ -67,6 +67,12 @@ pub const CLASSES: ClassExports = objc_classes! {
+     autorelease(env, new)
+ }
+ 
++- (id)mutableCopyWithZone:(NSZonePtr)zone {
++    let copy: id = msg_class![env; NSMutableSet allocWithZone:zone];
++    let array: id = msg![env; this allObjects];
++    msg![env; copy initWithArray:array]
++}
++
+ // NSCopying implementation
+ - (id)copyWithZone:(NSZonePtr)_zone {
+     retain(env, this)
+@@ -116,8 +122,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ 
+ // NSCopying implementation
+-- (id)copyWithZone:(NSZonePtr)_zone {
+-    todo!(); // TODO: this should produce an immutable copy
++- (id)copyWithZone:(NSZonePtr)zone {
++    let copy: id = msg_class![env; NSSet allocWithZone:zone];
++    let array: id = msg![env; this allObjects];
++    msg![env; copy initWithArray:array]
+ }
+ 
+ @end
+diff --git a/src/frameworks/foundation/ns_string.rs b/src/frameworks/foundation/ns_string.rs
+index 1955f2b..87e5c7c 100644
+--- a/src/frameworks/foundation/ns_string.rs
++++ b/src/frameworks/foundation/ns_string.rs
+@@ -488,6 +488,13 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ 
+ - (NSUInteger)lengthOfBytesUsingEncoding:(NSStringEncoding)encoding {
++    if matches!(encoding, NSUTF16StringEncoding | NSUTF16LittleEndianStringEncoding | NSUTF16BigEndianStringEncoding) {
++        let units: NSUInteger = msg![env; this length];
++        return units.saturating_mul(2);
++    }
++    if encoding == NSUTF8StringEncoding {
++        return to_rust_string(env, this).len() as NSUInteger;
++    }
+     if C_STRING_FRIENDLY_ENCODINGS.contains(&encoding) {
+         let string = to_rust_string(env, this);
+         assert!(string.as_bytes().iter().all(|byte| byte.is_ascii())); // TODO
+@@ -1387,11 +1394,24 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ 
+ - (id)initWithCharacters:(ConstPtr<unichar>)characters length:(NSUInteger)len {
+-    assert!(!characters.is_null());
+-    let num_bytes = len * 2;
+-    msg![env; this initWithBytes:(characters.cast::<u8>())
+-                          length:num_bytes
+-                        encoding:NSUTF16StringEncoding]
++    if len != 0 && characters.is_null() {
++        release(env, this);
++        return nil;
++    }
++    let units = (0..len).map(|i| env.mem.read(characters + i)).collect();
++    *env.objc.borrow_mut(this) = StringHostObject::Utf16(units);
++    this
++}
++
++- (id)initWithCharactersNoCopy:(MutPtr<unichar>)characters
++                        length:(NSUInteger)len
++                  freeWhenDone:(bool)free_when_done {
++    let result = msg![env; this initWithCharacters:(characters.cast_const()) length:len];
++    // The immutable host representation has taken a copy of every code unit.
++    if free_when_done && !characters.is_null() {
++        env.mem.free(characters.cast());
++    }
++    result
+ }
+ 
+ - (id)initWithString:(id)string { // NSString *
+@@ -2026,6 +2046,31 @@ pub fn get_bytes_buffer_inner(
+     encoding: NSStringEncoding,
+     include_null_terminator: bool,
+ ) -> bool {
++    if matches!(
++        encoding,
++        NSUTF16StringEncoding | NSUTF16LittleEndianStringEncoding | NSUTF16BigEndianStringEncoding
++    ) {
++        let length: NSUInteger = msg![env; str length];
++        let required = 2 * (u64::from(length) + u64::from(include_null_terminator));
++        if required > u64::from(buffer_size) || buffer.is_null() {
++            return false;
++        }
++        let mut bytes = Vec::with_capacity(required as usize);
++        for_each_code_unit(env, str, |_, unit| {
++            bytes.extend_from_slice(&if encoding == NSUTF16BigEndianStringEncoding {
++                unit.to_be_bytes()
++            } else {
++                unit.to_le_bytes()
++            })
++        });
++        if include_null_terminator {
++            bytes.extend_from_slice(&[0, 0]);
++        }
++        env.mem
++            .bytes_at_mut(buffer, required as u32)
++            .copy_from_slice(&bytes);
++        return true;
++    }
+     // TODO: other encodings
+     assert!(
+         encoding == NSUTF8StringEncoding
+diff --git a/src/frameworks/foundation/ns_timer.rs b/src/frameworks/foundation/ns_timer.rs
+index 68fc992..da2747d 100644
+--- a/src/frameworks/foundation/ns_timer.rs
++++ b/src/frameworks/foundation/ns_timer.rs
+@@ -159,6 +159,15 @@ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ };
+ 
++pub(crate) fn set_next_fire(env: &mut Environment, timer: id, delay: f64) {
++    let state = env.objc.borrow_mut::<NSTimerHostObject>(timer);
++    if state.due_by.is_some() {
++        let now = crate::guest_clock::now();
++        let delay = Duration::from_secs_f64(delay.clamp(0.0, 1.0e12));
++        state.due_by = now.checked_add(delay);
++    }
++}
++
+ /// For use by `CADisplayLink`
+ pub fn set_time_interval(env: &mut Environment, timer: id, interval: NSTimeInterval) {
+     let host_object = env.objc.borrow_mut::<NSTimerHostObject>(timer);
+diff --git a/src/frameworks/opengles/eagl.rs b/src/frameworks/opengles/eagl.rs
+index 32a0b5c..21878e6 100644
+--- a/src/frameworks/opengles/eagl.rs
++++ b/src/frameworks/opengles/eagl.rs
+@@ -66,6 +66,7 @@ pub(super) struct EAGLContextHostObject {
+     renderbuffer_drawable_bindings: Rc<RefCell<HashMap<GLuint, id>>>,
+     fps_counter: Option<FpsCounter>,
+     next_frame_due: Option<Instant>,
++    pub invalid_palette_call: bool,
+     pub mapped_buffers: HashMap<GLuint, (MutPtr<GLvoid>, *mut GLvoid)>,
+ }
+ impl HostObject for EAGLContextHostObject {}
+@@ -82,6 +83,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+         renderbuffer_drawable_bindings: Rc::new(RefCell::new(HashMap::new())),
+         fps_counter: None,
+         next_frame_due: None,
++        invalid_palette_call: false,
+         mapped_buffers: HashMap::new(),
+     });
+     env.objc.alloc_object(this, host_object, &mut env.mem)
+diff --git a/src/frameworks/opengles/gles_guest.rs b/src/frameworks/opengles/gles_guest.rs
+index 9c86ac4..5979753 100644
+--- a/src/frameworks/opengles/gles_guest.rs
++++ b/src/frameworks/opengles/gles_guest.rs
+@@ -139,6 +139,21 @@ fn panic_on_gl_errors(gles: &mut dyn GLES) {
+ // Generic state manipulation
+ fn glGetError(env: &mut Environment) -> GLenum {
+     let ignore_gl_errors = env.options.ignore_gl_errors;
++    if let Some(ctx) = *env
++        .framework_state
++        .opengles
++        .current_ctx_for_thread(env.current_thread)
++    {
++        if std::mem::take(
++            &mut env
++                .objc
++                .borrow_mut::<EAGLContextHostObject>(ctx)
++                .invalid_palette_call,
++        ) && !ignore_gl_errors
++        {
++            return gles11::INVALID_OPERATION;
++        }
++    }
+     with_ctx_and_mem(env, |gles, _mem| {
+         let err = unsafe { gles.GetError() };
+         if err != 0 {
+@@ -267,7 +282,7 @@ fn glGetString(env: &mut Environment, name: GLenum) -> ConstPtr<GLubyte> {
+     let res = if let Some(&str) = env.framework_state.opengles.strings_cache.get(&name) {
+         str
+     } else {
+-        let new_str = with_ctx_and_mem(env, |_gles, mem| {
++        let new_str = with_ctx_and_mem(env, |gles, mem| {
+             // Those values are extracted from the iPod touch 2nd gen, iOS 4.2.1
+             let s: &[u8] = match name {
+                 gles11::VENDOR => {
+@@ -280,10 +295,15 @@ fn glGetString(env: &mut Environment, name: GLenum) -> ConstPtr<GLubyte> {
+                     b"OpenGL ES-CM 1.1 (76)"
+                 }
+                 gles11::EXTENSIONS => {
+-                    b"GL_APPLE_framebuffer_multisample GL_APPLE_texture_max_level GL_EXT_discard_framebuffer GL_EXT_texture_filter_anisotropic GL_EXT_texture_lod_bias GL_IMG_read_format GL_IMG_texture_compression_pvrtc GL_IMG_texture_format_BGRA8888 GL_OES_blend_subtract GL_OES_compressed_paletted_texture GL_OES_depth24 GL_OES_draw_texture GL_OES_framebuffer_object GL_OES_mapbuffer GL_OES_matrix_palette GL_OES_point_size_array GL_OES_point_sprite GL_OES_read_format GL_OES_rgb8_rgba8 GL_OES_texture_mirrored_repeat GL_OES_vertex_array_object "
++                    b"GL_APPLE_framebuffer_multisample GL_APPLE_texture_max_level GL_EXT_discard_framebuffer GL_EXT_texture_filter_anisotropic GL_EXT_texture_lod_bias GL_IMG_read_format GL_IMG_texture_compression_pvrtc GL_IMG_texture_format_BGRA8888 GL_OES_blend_subtract GL_OES_compressed_paletted_texture GL_OES_depth24 GL_OES_draw_texture GL_OES_framebuffer_object GL_OES_mapbuffer GL_OES_point_size_array GL_OES_point_sprite GL_OES_read_format GL_OES_rgb8_rgba8 GL_OES_texture_mirrored_repeat GL_OES_vertex_array_object "
+                 }
+                 _ => unreachable!(),
+             };
++            if name == gles11::EXTENSIONS && gles.native_matrix_palette() {
++                return mem
++                    .alloc_and_write_cstr(&[s, b"GL_OES_matrix_palette "].concat())
++                    .cast_const();
++            }
+             mem.alloc_and_write_cstr(s).cast_const()
+         });
+         env.framework_state
+@@ -668,6 +688,65 @@ unsafe fn translate_pointer_or_offset_to_guest(
+     }
+ }
+ 
++fn with_matrix_palette(env: &mut Environment, call: impl FnOnce(&mut dyn GLES, &mut Mem)) {
++    let Some(ctx) = *env
++        .framework_state
++        .opengles
++        .current_ctx_for_thread(env.current_thread)
++    else {
++        return;
++    };
++    let supported = with_ctx_and_mem(env, |gles, mem| {
++        if !gles.native_matrix_palette() {
++            return false;
++        }
++        call(gles, mem);
++        true
++    });
++    if !supported {
++        env.objc
++            .borrow_mut::<EAGLContextHostObject>(ctx)
++            .invalid_palette_call = true;
++    }
++}
++
++fn glCurrentPaletteMatrixOES(env: &mut Environment, index: GLuint) {
++    with_matrix_palette(env, |_, _| unsafe {
++        gles11::CurrentPaletteMatrixOES(index);
++    });
++}
++fn glLoadPaletteFromModelViewMatrixOES(env: &mut Environment) {
++    with_matrix_palette(env, |_, _| unsafe {
++        gles11::LoadPaletteFromModelViewMatrixOES();
++    });
++}
++fn glMatrixIndexPointerOES(
++    env: &mut Environment,
++    size: GLint,
++    type_: GLenum,
++    stride: GLsizei,
++    pointer: ConstVoidPtr,
++) {
++    with_matrix_palette(env, |gles, mem| unsafe {
++        let pointer =
++            translate_pointer_or_offset_to_host(gles, mem, pointer, gles11::ARRAY_BUFFER_BINDING);
++        gles11::MatrixIndexPointerOES(size, type_, stride, pointer);
++    });
++}
++fn glWeightPointerOES(
++    env: &mut Environment,
++    size: GLint,
++    type_: GLenum,
++    stride: GLsizei,
++    pointer: ConstVoidPtr,
++) {
++    with_matrix_palette(env, |gles, mem| unsafe {
++        let pointer =
++            translate_pointer_or_offset_to_host(gles, mem, pointer, gles11::ARRAY_BUFFER_BINDING);
++        gles11::WeightPointerOES(size, type_, stride, pointer);
++    });
++}
++
+ fn glColorPointer(
+     env: &mut Environment,
+     size: GLint,
+@@ -1555,6 +1634,10 @@ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(glNormal3f(_, _, _)),
+     export_c_func!(glNormal3x(_, _, _)),
+     // Pointers
++    export_c_func!(glCurrentPaletteMatrixOES(_)),
++    export_c_func!(glLoadPaletteFromModelViewMatrixOES()),
++    export_c_func!(glMatrixIndexPointerOES(_, _, _, _)),
++    export_c_func!(glWeightPointerOES(_, _, _, _)),
+     export_c_func!(glColorPointer(_, _, _, _)),
+     export_c_func!(glNormalPointer(_, _, _)),
+     export_c_func!(glTexCoordPointer(_, _, _, _)),
+diff --git a/src/frameworks/uikit/ui_application.rs b/src/frameworks/uikit/ui_application.rs
+index 51a41f7..ff149a0 100644
+--- a/src/frameworks/uikit/ui_application.rs
++++ b/src/frameworks/uikit/ui_application.rs
+@@ -7,6 +7,8 @@
+ 
+ use super::ui_device::*;
+ use crate::dyld::{export_c_func, ConstantExports, FunctionExports, HostConstant};
++use crate::frameworks::core_graphics::cg_geometry::CGRectZero;
++use crate::frameworks::core_graphics::{CGPoint, CGRect, CGSize};
+ use crate::frameworks::foundation::ns_string::{from_rust_string, get_static_str};
+ use crate::frameworks::foundation::{ns_array, ns_string, NSInteger, NSUInteger};
+ use crate::mem::MutPtr;
+@@ -47,6 +49,24 @@ type UIRemoteNotificationType = NSUInteger;
+ type UIStatusBarAnimation = NSInteger;
+ type UIStatusBarStyle = NSInteger;
+ 
++pub(super) fn status_bar_frame(env: &mut Environment) -> CGRect {
++    if env.framework_state.uikit.ui_application.status_bar_hidden {
++        return CGRectZero;
++    }
++    let (w, h) = env.window().device_family().portrait_size();
++    let (w, h) = (w as f32, h as f32);
++    let (x, y, width, height) = match env.window().current_rotation() {
++        DeviceOrientation::Portrait => (0.0, 0.0, w, 20.0),
++        DeviceOrientation::PortraitUpsideDown => (0.0, h - 20.0, w, 20.0),
++        DeviceOrientation::LandscapeLeft => (0.0, 0.0, 20.0, h),
++        DeviceOrientation::LandscapeRight => (w - 20.0, 0.0, 20.0, h),
++    };
++    CGRect {
++        origin: CGPoint { x, y },
++        size: CGSize { width, height },
++    }
++}
++
+ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ (env, this, _cmd);
+@@ -93,6 +113,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+     }
+ }
+ 
++- (CGRect)statusBarFrame {
++    status_bar_frame(env)
++}
++
+ - (bool)isStatusBarHidden {
+     env.framework_state.uikit.ui_application.status_bar_hidden
+ }
+diff --git a/src/frameworks/uikit/ui_screen.rs b/src/frameworks/uikit/ui_screen.rs
+index 840d763..81f8648 100644
+--- a/src/frameworks/uikit/ui_screen.rs
++++ b/src/frameworks/uikit/ui_screen.rs
+@@ -59,12 +59,14 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ 
+ - (CGRect)applicationFrame {
+-    // FIXME: Does this change depending on the status bar orientation?
+     let mut bounds: CGRect = msg![env; this bounds];
+-    const STATUS_BAR_HEIGHT: f32 = 20.0;
+-    if !env.framework_state.uikit.ui_application.status_bar_hidden {
+-        bounds.origin.y += STATUS_BAR_HEIGHT;
+-        bounds.size.height -= STATUS_BAR_HEIGHT;
++    let bar = super::ui_application::status_bar_frame(env);
++    if bar.size.width == bounds.size.width {
++        if bar.origin.y == 0.0 { bounds.origin.y += bar.size.height; }
++        bounds.size.height -= bar.size.height;
++    } else if bar.size.height == bounds.size.height {
++        if bar.origin.x == 0.0 { bounds.origin.x += bar.size.width; }
++        bounds.size.width -= bar.size.width;
+     }
+     bounds
+ }
+diff --git a/src/frameworks/uikit/ui_view.rs b/src/frameworks/uikit/ui_view.rs
+index b4dc3af..56e48d0 100644
+--- a/src/frameworks/uikit/ui_view.rs
++++ b/src/frameworks/uikit/ui_view.rs
+@@ -195,6 +195,21 @@ pub const CLASSES: ClassExports = objc_classes! {
+     () = msg_class![env; CATransaction setAnimationTimingFunction:timing_function];
+ }
+ 
+++ (())setAnimationTransition:(NSInteger)transition forView:(id)view cache:(bool)_cache {
++    if transition == 0 || view == nil { return; }
++    // The early compositor supports opacity transitions. Reveal the updated
++    // view over the duration and timing curve selected by the UIView block.
++    let layer: id = msg![env; view layer];
++    let alpha: f32 = msg![env; layer opacity];
++    let start: id = msg_class![env; NSNumber numberWithFloat:0.0f32];
++    let end: id = msg_class![env; NSNumber numberWithFloat:alpha];
++    let key = get_static_str(env, "opacity");
++    let animation: id = msg_class![env; CABasicAnimation animationWithKeyPath:key];
++    () = msg![env; animation setFromValue:start];
++    () = msg![env; animation setToValue:end];
++    ca_transaction::ThreadLocalState::add_animation(env, layer, animation);
++}
++
+ + (())setAnimationRepeatAutoreverses:(bool)repeat_autoreverses {
+     log_dbg!("[UIView setAnimationRepeatAutoreverses:{:?}]", repeat_autoreverses);
+     let value: id = msg_class![env; NSNumber numberWithBool:repeat_autoreverses];
+diff --git a/src/frameworks/uikit/ui_view/ui_image_view.rs b/src/frameworks/uikit/ui_view/ui_image_view.rs
+index c6fd293..18c944b 100644
+--- a/src/frameworks/uikit/ui_view/ui_image_view.rs
++++ b/src/frameworks/uikit/ui_view/ui_image_view.rs
+@@ -8,10 +8,10 @@
+ use crate::frameworks::core_graphics::cg_image::CGImageRef;
+ use crate::frameworks::core_graphics::{CGPoint, CGRect, CGSize};
+ use crate::frameworks::foundation::ns_string::get_static_str;
+-use crate::frameworks::foundation::NSTimeInterval;
++use crate::frameworks::foundation::{NSInteger, NSTimeInterval, NSUInteger};
+ use crate::objc::{
+-    id, impl_HostObject_with_superclass, msg, msg_super, objc_classes, release, retain,
+-    todo_objc_setter, ClassExports, NSZonePtr,
++    id, impl_HostObject_with_superclass, msg, msg_class, msg_super, nil, objc_classes, release,
++    retain, ClassExports, HostObject, NSZonePtr,
+ };
+ 
+ #[derive(Default)]
+@@ -19,9 +19,27 @@ struct UIImageViewHostObject {
+     superclass: super::UIViewHostObject,
+     /// `UIImage*`
+     image: id,
++    frames: id,
++    duration: NSTimeInterval,
++    repeat_count: NSInteger,
++    timer: id,
++    frame: NSUInteger,
++    cycles: NSUInteger,
+ }
+ impl_HostObject_with_superclass!(UIImageViewHostObject);
+ 
++#[derive(Default)]
++struct AnimationTarget {
++    view: id,
++}
++impl HostObject for AnimationTarget {}
++
++fn display(env: &mut crate::Environment, view: id, image: id) {
++    let layer: id = msg![env; view layer];
++    let contents: CGImageRef = msg![env; image CGImage];
++    () = msg![env; layer setContents:contents];
++}
++
+ pub const CLASSES: ClassExports = objc_classes! {
+ 
+ (env, this, _cmd);
+@@ -42,10 +60,9 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+ 
+ - (())dealloc {
+-    let &UIImageViewHostObject {
+-        superclass: _,
+-        image,
+-    } = env.objc.borrow(this);
++    let &UIImageViewHostObject { image, frames, timer, .. } = env.objc.borrow(this);
++    if timer != nil { () = msg![env; timer invalidate]; }
++    release(env, frames);
+     release(env, image);
+     msg_super![env; this dealloc]
+ }
+@@ -86,28 +103,83 @@ pub const CLASSES: ClassExports = objc_classes! {
+     retain(env, new_image);
+     release(env, old_image);
+ 
+-    let layer: id = msg![env; this layer];
+-    let cg_image: CGImageRef = msg![env; new_image CGImage];
+-    () = msg![env; layer setContents:cg_image];
++    if env.objc.borrow::<UIImageViewHostObject>(this).timer == nil {
++        display(env, this, new_image);
++    }
+ }
+ 
+-- (())setAnimationImages:(id)images { // NSArray<UIImage *>*
+-    todo_objc_setter!(this, images);
+-    // TODO: Use all images in the array instead of just the first one
+-    let first_image: id = msg![env; images objectAtIndex:0u32];
+-    () = msg![env; this setImage:first_image];
++- (id)animationImages { env.objc.borrow::<UIImageViewHostObject>(this).frames }
++
++- (())setAnimationImages:(id)images {
++    let frames: id = msg![env; images copy];
++    () = msg![env; this stopAnimating];
++    let old = std::mem::replace(&mut env.objc.borrow_mut::<UIImageViewHostObject>(this).frames, frames);
++    release(env, old);
+ }
+ 
++- (NSTimeInterval)animationDuration { env.objc.borrow::<UIImageViewHostObject>(this).duration }
+ - (())setAnimationDuration:(NSTimeInterval)duration {
+-    todo_objc_setter!(this, duration);
++    let state = env.objc.borrow_mut::<UIImageViewHostObject>(this);
++    state.duration = duration.max(0.0);
++    if state.timer != nil { () = msg![env; this startAnimating]; }
+ }
++- (NSInteger)animationRepeatCount { env.objc.borrow::<UIImageViewHostObject>(this).repeat_count }
++- (())setAnimationRepeatCount:(NSInteger)count {
++    env.objc.borrow_mut::<UIImageViewHostObject>(this).repeat_count = count.max(0);
++}
++- (bool)isAnimating { env.objc.borrow::<UIImageViewHostObject>(this).timer != nil }
+ 
+ - (())startAnimating {
+-    log!("TODO: [(UIImageView*) {:?} startAnimating]", this);
++    () = msg![env; this stopAnimating];
++    let &UIImageViewHostObject { frames, duration, .. } = env.objc.borrow(this);
++    let count: NSUInteger = msg![env; frames count];
++    if count == 0 { return; }
++    let interval = if duration > 0.0 { duration / f64::from(count) } else { 1.0 / 30.0 };
++    let first = msg![env; frames objectAtIndex:0u32];
++    display(env, this, first);
++    // NSTimer retains its target. A weak proxy lets a running view be deallocated.
++    let class = env.objc.get_known_class("_AbyssImageTimerTarget", &mut env.mem);
++    let target = env.objc.alloc_object(class, Box::new(AnimationTarget { view: this }), &mut env.mem);
++    let selector = env.objc.lookup_selector("_abyssAdvance:").unwrap();
++    let timer = msg_class![env; NSTimer scheduledTimerWithTimeInterval:interval target:target
++                        selector:selector userInfo:nil repeats:true];
++    release(env, target);
++    let state = env.objc.borrow_mut::<UIImageViewHostObject>(this);
++    state.timer = timer;
++    state.frame = 0;
++    state.cycles = 0;
+ }
+-
+ - (())stopAnimating {
+-    log!("TODO: [(UIImageView*) {:?} stopAnimating]", this);
++    let state = env.objc.borrow_mut::<UIImageViewHostObject>(this);
++    let timer = std::mem::replace(&mut state.timer, nil);
++    let image = state.image;
++    if timer != nil {
++        () = msg![env; timer invalidate];
++        display(env, this, image);
++    }
++}
++
++@end
++
++@implementation _AbyssImageTimerTarget: NSObject
++- (())_abyssAdvance:(id)timer {
++    let view = env.objc.borrow::<AnimationTarget>(this).view;
++    let frames = env.objc.borrow::<UIImageViewHostObject>(view).frames;
++    let count: NSUInteger = msg![env; frames count];
++    let state = env.objc.borrow_mut::<UIImageViewHostObject>(view);
++    if state.timer != timer { return; }
++    state.frame += 1;
++    if state.frame >= count {
++        state.frame = 0;
++        state.cycles = state.cycles.saturating_add(1);
++        if state.repeat_count > 0 && state.cycles >= state.repeat_count as u32 {
++            () = msg![env; view stopAnimating];
++            return;
++        }
++    }
++    let index = state.frame;
++    let image = msg![env; frames objectAtIndex:index];
++    display(env, view, image);
+ }
+ 
+ @end
+diff --git a/src/fs.rs b/src/fs.rs
+index f4f00d1..a7a7846 100644
+--- a/src/fs.rs
++++ b/src/fs.rs
+@@ -826,53 +826,72 @@ impl Fs {
+     }
+ 
+     pub fn modified(&self, path: &GuestPath) -> Result<i64, ()> {
+-        // TODO: error handling
+-        let node = self.lookup_node(path).ok_or(())?;
+-        match node {
+-            FsNode::File { location, .. } => match location {
+-                // Note: the returned time is consistent with 'Date' and 'Time'
+-                // of files inside IPA archive as reported by 7-zip.
+-                // But it can be few hours off in comparison with modification
+-                // time reported by NSFileModificationDate for app bundle files
+-                // and changes if system timezone changes and apps gets
+-                // re-installed!
+-                // This shouldn't be a big problem as we're always assuming
+-                // GMT in the codebase right now.
+-                // TODO: double check that when we support different timezones
+-                FileLocation::IpaFileRef(ipa_file_ref) => {
+-                    Ok(ipa_file_ref.get_last_modified().into())
+-                }
+-                FileLocation::Path(path) => {
+-                    // TODO: account for the current timezone, here it's in GMT
+-                    fs::metadata(path)
+-                        .and_then(|m| m.modified())
+-                        .map(|t| {
+-                            t.duration_since(UNIX_EPOCH)
+-                                .unwrap()
+-                                .as_secs()
+-                                .try_into()
+-                                .unwrap()
+-                        })
+-                        .map_err(|_| ())
+-                }
+-                _ => unimplemented!(),
+-            },
+-            _ => unimplemented!(),
++        let path = match self.lookup_node(path).ok_or(())? {
++            FsNode::File {
++                location: FileLocation::IpaFileRef(entry),
++                ..
++            } => {
++                return Ok(entry.get_last_modified().into());
++            }
++            FsNode::File {
++                location: FileLocation::Path(path),
++                ..
++            }
++            | FsNode::Directory {
++                writeable: Some(path),
++                ..
++            } => path,
++            _ => return Err(()),
++        };
++        let time = fs::metadata(path)
++            .and_then(|m| m.modified())
++            .map_err(|_| ())?;
++        match time.duration_since(UNIX_EPOCH) {
++            Ok(elapsed) => elapsed.as_secs().try_into().map_err(|_| ()),
++            Err(before) => Ok(-(before.duration().as_secs() as i64)
++                - i64::from(before.duration().subsec_nanos() != 0)),
++        }
++    }
++
++    pub fn set_modified(&self, path: &GuestPath, seconds: f64) -> Result<(), ()> {
++        let host = match self.lookup_node(path) {
++            Some(FsNode::File {
++                location: FileLocation::Path(path),
++                writeable: true,
++            })
++            | Some(FsNode::Directory {
++                writeable: Some(path),
++                ..
++            }) => path,
++            _ => return Err(()),
++        };
++        let offset = std::time::Duration::try_from_secs_f64(seconds.abs()).map_err(|_| ())?;
++        let time = if seconds.is_sign_negative() {
++            UNIX_EPOCH.checked_sub(offset)
++        } else {
++            UNIX_EPOCH.checked_add(offset)
+         }
++        .ok_or(())?;
++        File::open(host)
++            .and_then(|f| f.set_modified(time))
++            .map_err(|_| ())
+     }
+ 
+     pub fn size(&self, path: &GuestPath) -> Result<u64, ()> {
+-        // TODO: error handling
+-        let node = self.lookup_node(path).ok_or(())?;
+-        match node {
+-            FsNode::File { location, .. } => match location {
+-                FileLocation::IpaFileRef(ipa_file_ref) => Ok(ipa_file_ref.get_size()),
+-                FileLocation::Path(path) => {
+-                    fs::metadata(path).map(|meta| meta.len()).map_err(|_| ())
+-                }
+-                _ => unimplemented!(),
+-            },
+-            _ => unimplemented!(),
++        match self.lookup_node(path).ok_or(())? {
++            FsNode::File {
++                location: FileLocation::IpaFileRef(entry),
++                ..
++            } => Ok(entry.get_size()),
++            FsNode::File {
++                location: FileLocation::Path(path),
++                ..
++            }
++            | FsNode::Directory {
++                writeable: Some(path),
++                ..
++            } => fs::metadata(path).map(|meta| meta.len()).map_err(|_| ()),
++            _ => Err(()),
+         }
+     }
+ 
+diff --git a/src/gles/gles1_native.rs b/src/gles/gles1_native.rs
+index 8b0fd9d..3fa92da 100644
+--- a/src/gles/gles1_native.rs
++++ b/src/gles/gles1_native.rs
+@@ -24,6 +24,19 @@ use std::marker::PhantomData;
+ pub struct GLES1NativeContext {
+     gl_ctx: GLContext,
+     is_loaded: bool,
++    matrix_palette: bool,
++}
++unsafe fn matrix_palette_available() -> bool {
++    let names = gles11::GetString(gles11::EXTENSIONS);
++    !names.is_null()
++        && CStr::from_ptr(names.cast())
++            .to_bytes()
++            .split(|&c| c == b' ')
++            .any(|name| name == b"GL_OES_matrix_palette")
++        && gles11::CurrentPaletteMatrixOES::is_loaded()
++        && gles11::LoadPaletteFromModelViewMatrixOES::is_loaded()
++        && gles11::MatrixIndexPointerOES::is_loaded()
++        && gles11::WeightPointerOES::is_loaded()
+ }
+ impl GLESContext for GLES1NativeContext {
+     fn description() -> &'static str {
+@@ -34,6 +47,7 @@ impl GLESContext for GLES1NativeContext {
+         Ok(Self {
+             gl_ctx: window.create_gl_context(GLVersion::GLES11)?,
+             is_loaded: false,
++            matrix_palette: false,
+         })
+     }
+ 
+@@ -43,6 +57,7 @@ impl GLESContext for GLES1NativeContext {
+     ) -> Box<dyn GLES + 'gl_ctx> {
+         if self.gl_ctx.is_current() && self.is_loaded {
+             return Box::new(GLES1Native {
++                matrix_palette: self.matrix_palette,
+                 _gl_lifetime: PhantomData,
+             });
+         }
+@@ -51,8 +66,10 @@ impl GLESContext for GLES1NativeContext {
+             window.make_gl_context_current(&self.gl_ctx);
+         }
+         gles11::load_with(|s| window.gl_get_proc_address(s));
++        self.matrix_palette = unsafe { matrix_palette_available() };
+         self.is_loaded = true;
+         Box::new(GLES1Native {
++            matrix_palette: self.matrix_palette,
+             _gl_lifetime: PhantomData,
+         })
+     }
+@@ -64,24 +81,31 @@ impl GLESContext for GLES1NativeContext {
+     ) -> Box<dyn GLES + 'gl_ctx> {
+         if self.gl_ctx.is_current() && self.is_loaded {
+             return Box::new(GLES1Native {
++                matrix_palette: self.matrix_palette,
+                 _gl_lifetime: PhantomData,
+             });
+         }
+ 
+         make_current_fn(&self.gl_ctx);
+         gles11::load_with(loader_fn);
++        self.matrix_palette = unsafe { matrix_palette_available() };
+         self.is_loaded = true;
+         Box::new(GLES1Native {
++            matrix_palette: self.matrix_palette,
+             _gl_lifetime: PhantomData,
+         })
+     }
+ }
+ 
+ pub struct GLES1Native<'gl_ctx> {
++    matrix_palette: bool,
+     _gl_lifetime: PhantomData<&'gl_ctx ()>,
+ }
+ 
+ impl GLES for GLES1Native<'_> {
++    fn native_matrix_palette(&self) -> bool {
++        self.matrix_palette
++    }
+     unsafe fn driver_description(&self) -> String {
+         let version = CStr::from_ptr(gles11::GetString(gles11::VERSION) as *const _);
+         let vendor = CStr::from_ptr(gles11::GetString(gles11::VENDOR) as *const _);
+diff --git a/src/gles/gles_generic.rs b/src/gles/gles_generic.rs
+index a0dd181..09135eb 100644
+--- a/src/gles/gles_generic.rs
++++ b/src/gles/gles_generic.rs
+@@ -71,6 +71,10 @@ pub trait GLESContext {
+ #[allow(clippy::upper_case_acronyms)]
+ #[allow(clippy::too_many_arguments)] // not our fault :(
+ pub trait GLES {
++    /// True when this context exposes all four native OES matrix palette calls.
++    fn native_matrix_palette(&self) -> bool {
++        false
++    }
+     /// Get some string describing the underlying driver. For OpenGL this is
+     /// `GL_VENDOR`, `GL_RENDERER` and `GL_VERSION`.
+     unsafe fn driver_description(&self) -> String;
+diff --git a/src/libc/libkern/os_atomic.rs b/src/libc/libkern/os_atomic.rs
+index afd87a0..e390af0 100644
+--- a/src/libc/libkern/os_atomic.rs
++++ b/src/libc/libkern/os_atomic.rs
+@@ -82,6 +82,20 @@ fn OSAtomicCompareAndSwapPtrBarrier(
+     }
+ }
+ 
++fn OSSpinLockTry(env: &mut Environment, lock: MutPtr<i32>) -> bool {
++    OSAtomicCompareAndSwap32Barrier(env, 0, 1, lock)
++}
++
++fn OSSpinLockLock(env: &mut Environment, lock: MutPtr<i32>) {
++    while !OSSpinLockTry(env, lock) {
++        env.yield_thread(crate::environment::ThreadBlock::NotBlocked);
++    }
++}
++
++fn OSSpinLockUnlock(env: &mut Environment, lock: MutPtr<i32>) {
++    env.mem.write(lock, 0);
++}
++
+ fn OSMemoryBarrier(_env: &mut Environment) {
+     // no-op
+ }
+@@ -94,5 +108,8 @@ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(OSAtomicCompareAndSwap32Barrier(_, _, _)),
+     export_c_func!(OSAtomicCompareAndSwapPtr(_, _, _)),
+     export_c_func!(OSAtomicCompareAndSwapPtrBarrier(_, _, _)),
++    export_c_func!(OSSpinLockLock(_)),
++    export_c_func!(OSSpinLockTry(_)),
++    export_c_func!(OSSpinLockUnlock(_)),
+     export_c_func!(OSMemoryBarrier()),
+ ];
+diff --git a/src/libc/mach_o.rs b/src/libc/mach_o.rs
+index 4d345e8..3ec86e9 100644
+--- a/src/libc/mach_o.rs
++++ b/src/libc/mach_o.rs
+@@ -6,7 +6,7 @@
+ //! `Mach-O` related functions.
+ 
+ use crate::dyld::{export_c_func, FunctionExports};
+-use crate::mem::{GuestUSize, MutPtr};
++use crate::mem::{ConstPtr, GuestUSize, MutPtr};
+ use crate::Environment;
+ 
+ fn _NSGetExecutablePath(env: &mut Environment, buf: MutPtr<u8>, buf_size: MutPtr<u32>) -> i32 {
+@@ -24,6 +24,25 @@ fn _NSGetExecutablePath(env: &mut Environment, buf: MutPtr<u8>, buf_size: MutPtr
+     0
+ }
+ 
++fn getsectdata(
++    env: &mut Environment,
++    segment: ConstPtr<u8>,
++    section: ConstPtr<u8>,
++    size: MutPtr<u32>,
++) -> ConstPtr<u8> {
++    let segment = env.mem.cstr_at(segment);
++    let section = env.mem.cstr_at(section);
++    let (address, length) = env.bins[0]
++        .sections
++        .iter()
++        .find(|s| s.segment_name.as_bytes() == segment && s.name.as_bytes() == section)
++        .map_or((0, 0), |s| (s.addr, s.size));
++    if !size.is_null() {
++        env.mem.write(size, length);
++    }
++    ConstPtr::from_bits(address)
++}
++
+ fn get_end(env: &mut Environment) -> u32 {
+     // Assume app binary is the first.
+     // From https://www.manpagez.com/man/3/get_end/
+@@ -52,6 +71,7 @@ fn get_etext(env: &mut Environment) -> u32 {
+ 
+ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(_NSGetExecutablePath(_, _)),
++    export_c_func!(getsectdata(_, _, _)),
+     export_c_func!(get_end()),
+     export_c_func!(get_etext()),
+ ];
+diff --git a/src/libc/pthread/cond.rs b/src/libc/pthread/cond.rs
+index 9a775af..ab311a8 100644
+--- a/src/libc/pthread/cond.rs
++++ b/src/libc/pthread/cond.rs
+@@ -105,9 +105,41 @@ fn pthread_cond_timedwait(
+     mutex: MutPtr<pthread_mutex_t>,
+     abs_time: ConstPtr<timespec>,
+ ) -> i32 {
+-    let time = env.mem.read(abs_time);
+-    let deadline = Duration::from_secs(time.tv_sec.try_into().unwrap())
+-        + Duration::from_nanos(time.tv_nsec.try_into().unwrap());
++    timed_wait(env, cond, mutex, abs_time, false)
++}
++
++fn pthread_cond_timedwait_relative_np(
++    env: &mut Environment,
++    cond: MutPtr<pthread_cond_t>,
++    mutex: MutPtr<pthread_mutex_t>,
++    interval: ConstPtr<timespec>,
++) -> i32 {
++    timed_wait(env, cond, mutex, interval, true)
++}
++
++fn timed_wait(
++    env: &mut Environment,
++    cond: MutPtr<pthread_cond_t>,
++    mutex: MutPtr<pthread_mutex_t>,
++    time: ConstPtr<timespec>,
++    relative: bool,
++) -> i32 {
++    if time.is_null() {
++        return EINVAL;
++    }
++    let time = env.mem.read(time);
++    let nanos = time.tv_nsec;
++    if time.tv_sec < 0 || !(0..1_000_000_000).contains(&nanos) {
++        return EINVAL;
++    }
++    let mut deadline = Duration::new(time.tv_sec as u64, nanos as u32);
++    if relative {
++        // The scheduler compares condition deadlines against Unix wall time.
++        let now = std::time::SystemTime::now()
++            .duration_since(std::time::UNIX_EPOCH)
++            .unwrap();
++        deadline += now;
++    }
+ 
+     match check_or_register_cond(env, cond) {
+         Ok(_) => {}
+@@ -265,6 +297,7 @@ pub const FUNCTIONS: FunctionExports = &[
+     export_c_func!(pthread_cond_init(_, _)),
+     export_c_func!(pthread_cond_wait(_, _)),
+     export_c_func!(pthread_cond_timedwait(_, _, _)),
++    export_c_func!(pthread_cond_timedwait_relative_np(_, _, _)),
+     export_c_func!(pthread_cond_signal(_)),
+     export_c_func!(pthread_cond_broadcast(_)),
+     export_c_func!(pthread_cond_destroy(_)),
+diff --git a/src/libc/pthread/once.rs b/src/libc/pthread/once.rs
+index 9871192..10fc154 100644
+--- a/src/libc/pthread/once.rs
++++ b/src/libc/pthread/once.rs
+@@ -56,4 +56,23 @@ fn pthread_once(
+     0 // success. TODO: return an error on failure?
+ }
+ 
+-pub const FUNCTIONS: FunctionExports = &[export_c_func!(pthread_once(_, _))];
++fn dispatch_once(env: &mut Environment, token: MutPtr<i32>, block: crate::mem::ConstVoidPtr) {
++    // libdispatch uses all bits set for its inline completed fast path.
++    loop {
++        match env.mem.read(token) {
++            -1 => return,
++            0 => break,
++            _ => env.yield_thread(crate::environment::ThreadBlock::NotBlocked),
++        }
++    }
++    env.mem.write(token, 1);
++    // Darwin block literal: isa, flags, reserved, invoke (four 32-bit words).
++    let invoke: GuestFunction = env.mem.read(block.cast::<GuestFunction>() + 3);
++    () = invoke.call_from_host(env, (block,));
++    env.mem.write(token, -1);
++}
++
++pub const FUNCTIONS: FunctionExports = &[
++    export_c_func!(pthread_once(_, _)),
++    export_c_func!(dispatch_once(_, _)),
++];
+diff --git a/src/libc/setjmp.rs b/src/libc/setjmp.rs
+index 7b2b62e..aa8550b 100644
+--- a/src/libc/setjmp.rs
++++ b/src/libc/setjmp.rs
+@@ -10,7 +10,7 @@
+ //! functions.
+ 
+ use crate::abi::GuestFunction;
+-use crate::dyld::{export_c_func, FunctionExports};
++use crate::dyld::{export_c_func, export_c_func_aliased, FunctionExports};
+ use crate::mem::{MutPtr, SafeRead};
+ use crate::{abi, Environment};
+ 
+@@ -75,7 +75,7 @@ fn longjmp(env: &mut Environment, jmp_buf: MutPtr<JmpBuf>, status: u32) {
+         panic!("longjmp across host stack frames, current {cur_stack:?}, other {other_stack:?}");
+     }
+     let regs = env.cpu.regs_mut();
+-    regs[0] = status;
++    regs[0] = if status == 0 { 1 } else { status };
+     regs[4] = buf.r4;
+     regs[5] = buf.r5;
+     regs[6] = buf.r6;
+@@ -89,4 +89,10 @@ fn longjmp(env: &mut Environment, jmp_buf: MutPtr<JmpBuf>, status: u32) {
+         .branch(GuestFunction::from_addr_with_thumb_bit(buf.lr));
+ }
+ 
+-pub const FUNCTIONS: FunctionExports = &[export_c_func!(setjmp(_)), export_c_func!(longjmp(_, _))];
++pub const FUNCTIONS: FunctionExports = &[
++    export_c_func!(setjmp(_)),
++    export_c_func!(longjmp(_, _)),
++    // The existing register-only implementation does not change the signal mask.
++    export_c_func_aliased!("_setjmp", setjmp(_)),
++    export_c_func_aliased!("_longjmp", longjmp(_, _)),
++];
+diff --git a/src/libc/stdio.rs b/src/libc/stdio.rs
+index f36b5eb..27b745a 100644
+--- a/src/libc/stdio.rs
++++ b/src/libc/stdio.rs
+@@ -329,15 +329,15 @@ fn fputs(env: &mut Environment, str: ConstPtr<u8>, stream: MutPtr<FILE>) -> i32
+ }
+ 
+ fn fputc(env: &mut Environment, c: i32, stream: MutPtr<FILE>) -> i32 {
+-    // TODO: handle errno properly
+-    set_errno(env, 0);
+-
+-    let ptr: MutPtr<u8> = env.mem.alloc_and_write(c.try_into().unwrap());
+-    let res = fwrite(env, ptr.cast_const().cast(), 1, 1, stream)
+-        .try_into()
+-        .unwrap();
++    let byte = c as u8;
++    let ptr = env.mem.alloc_and_write(byte);
++    let written = fwrite(env, ptr.cast_const().cast(), 1, 1, stream);
+     env.mem.free(ptr.cast());
+-    res
++    if written == 1 {
++        i32::from(byte)
++    } else {
++        EOF
++    }
+ }
+ 
+ // From man page,
+diff --git a/src/libc/sys/mman.rs b/src/libc/sys/mman.rs
+index cad41f5..dc7a161 100644
+--- a/src/libc/sys/mman.rs
++++ b/src/libc/sys/mman.rs
+@@ -50,6 +50,31 @@ fn mmap(
+         offset
+     );
+ 
++    // On Darwin the high byte may be a VM allocation tag (VM_MAKE_TAG).
++    if flags & MAP_ANON != 0 && fd != -1 && (fd as u32 & 0x00ff_ffff) != 0 {
++        set_errno(env, EINVAL);
++        return MutVoidPtr::from_bits(u32::MAX);
++    }
++    if len == 0 || (flags & MAP_FIXED != 0 && addr.to_bits() & PAGE_SIZE_ALIGN_MASK != 0) {
++        set_errno(env, EINVAL);
++        return MutVoidPtr::from_bits(u32::MAX);
++    }
++    if flags & (MAP_FIXED | MAP_ANON) == (MAP_FIXED | MAP_ANON) {
++        let start = u64::from(addr.to_bits());
++        if env
++            .libc_state
++            .mman
++            .mmap_allocations
++            .iter()
++            .any(|(base, size)| {
++                start >= u64::from(base.to_bits())
++                    && start + u64::from(len) <= u64::from(base.to_bits()) + u64::from(*size)
++            })
++        {
++            env.mem.bytes_at_mut(addr.cast(), len).fill(0);
++            return addr;
++        }
++    }
+     assert_eq!(offset, 0);
+     let ptr = if addr.is_null() {
+         env.mem.vm_alloc(None, len).unwrap()
+@@ -60,15 +85,17 @@ fn mmap(
+                 log!("Warning: mmap could not allocate at hint {addr:?}, allocated at {ptr:?}",);
+                 ptr
+             }
+-            result => result.unwrap(),
++            Ok(ptr) => ptr,
++            Err(_) => {
++                set_errno(env, 12); // ENOMEM
++                return MutVoidPtr::from_bits(u32::MAX);
++            }
+         }
+     };
+ 
+     assert!(ptr.to_bits() & PAGE_SIZE_ALIGN_MASK == 0);
+ 
+-    if (flags & MAP_ANON) != 0 {
+-        assert_eq!(fd, -1);
+-    } else {
++    if (flags & MAP_ANON) == 0 {
+         let new_offset = posix_io::lseek(env, fd, offset, SEEK_SET);
+         assert_eq!(new_offset, offset);
+ 
+diff --git a/src/libc/sys/mount.rs b/src/libc/sys/mount.rs
+index 6466a17..41f23cf 100644
+--- a/src/libc/sys/mount.rs
++++ b/src/libc/sys/mount.rs
+@@ -8,7 +8,7 @@
+ use crate::dyld::{export_c_func, FunctionExports};
+ use crate::fs::GuestPath;
+ use crate::libc::dirent::MAXPATHLEN;
+-use crate::libc::errno::{set_errno, EBADF, ENOENT};
++use crate::libc::errno::{set_errno, EBADF, EINVAL, ENOENT};
+ use crate::libc::posix_io::stat::uid_t;
+ use crate::libc::posix_io::{FileDescriptor, STDERR_FILENO, STDIN_FILENO, STDOUT_FILENO};
+ use crate::mem::{ConstPtr, MutPtr, SafeRead};
+@@ -76,14 +76,7 @@ fn fake_statfs() -> statfs {
+ 
+ /// Internal helper for `statfs`, not a part of the API.
+ pub fn statfs_inner(env: &mut Environment, path: ConstPtr<u8>) -> Result<statfs, i32> {
+-    // FIXME does directory matter?
+-    assert!(env
+-        .mem
+-        .cstr_at_utf8(path)
+-        .is_ok_and(|path| path.starts_with(env.fs.home_directory().join("Documents").as_str())));
+-
+-    // TODO: Handle additional errors
+-    let path = env.mem.cstr_at_utf8(path).unwrap();
++    let path = env.mem.cstr_at_utf8(path).map_err(|_| EINVAL)?;
+     if !env.fs.exists(GuestPath::new(path)) {
+         return Err(ENOENT);
+     }
+@@ -131,5 +124,24 @@ fn fstatfs(env: &mut Environment, fd: FileDescriptor, buf: MutPtr<statfs>) -> i3
+     result
+ }
+ 
+-pub const FUNCTIONS: FunctionExports =
+-    &[export_c_func!(statfs(_, _)), export_c_func!(fstatfs(_, _))];
++// The guest VFS exposes one root volume. Use the same fields as statfs.
++fn getfsstat(env: &mut Environment, buf: MutPtr<statfs>, length: i32, _flags: i32) -> i32 {
++    if length < 0 {
++        set_errno(env, EINVAL);
++        return -1;
++    }
++    if buf.is_null() {
++        return 1;
++    }
++    if length < std::mem::size_of::<statfs>() as i32 {
++        return 0;
++    }
++    env.mem.write(buf, fake_statfs());
++    1
++}
++
++pub const FUNCTIONS: FunctionExports = &[
++    export_c_func!(statfs(_, _)),
++    export_c_func!(fstatfs(_, _)),
++    export_c_func!(getfsstat(_, _, _)),
++];
+diff --git a/src/mach_o.rs b/src/mach_o.rs
+index 767219a..cc66f75 100644
+--- a/src/mach_o.rs
++++ b/src/mach_o.rs
+@@ -59,6 +59,7 @@ pub struct MachO {
+ 
+ #[derive(Debug)]
+ pub struct Section {
++    pub segment_name: String,
+     /// Section name.
+     pub name: String,
+     /// Section address in memory.
+@@ -671,6 +672,7 @@ impl MachO {
+                 });
+ 
+                 Section {
++                    segment_name: section.segname.clone(),
+                     name,
+                     addr,
+                     size,
+diff --git a/src/objc.rs b/src/objc.rs
+index 065cd62..b622cde 100644
+--- a/src/objc.rs
++++ b/src/objc.rs
+@@ -31,6 +31,7 @@ mod properties;
+ mod selectors;
+ mod synchronization;
+ 
++pub(crate) use classes::class_getMethodImplementation;
+ pub use classes::{objc_classes, Class, ClassExports, ClassTemplate};
+ pub use messages::{
+     autorelease, msg, msg_class, msg_send, msg_send_no_initialize, msg_send_no_type_checking,
+@@ -46,8 +47,8 @@ pub use selectors::{selector, SEL};
+ use crate::mem::ConstVoidPtr;
+ use crate::Environment;
+ use classes::{
+-    class_getInstanceSize, class_getMethodImplementation, class_getProperty, class_getSuperclass,
+-    class_replaceMethod, objc_getClass, ClassHostObject, FakeClass, UnimplementedClass,
++    class_getInstanceSize, class_getProperty, class_getSuperclass, class_replaceMethod,
++    objc_getClass, ClassHostObject, FakeClass, UnimplementedClass,
+ };
+ pub(crate) use messages::objc_msgSend;
+ use messages::{objc_msgSendSuper2, objc_msgSend_stret, MsgSendSignature, MsgSendSuperSignature};
+@@ -65,6 +66,7 @@ pub type NSZonePtr = crate::mem::MutVoidPtr;
+ 
+ /// Main type holding Objective-C runtime state.
+ pub struct ObjC {
++    host_imp_stubs: HashMap<usize, crate::abi::GuestFunction>,
+     /// Known selectors (interned method name strings).
+     selectors: HashMap<String, SEL>,
+ 
+@@ -93,6 +95,7 @@ pub struct ObjC {
+ impl ObjC {
+     pub fn new() -> ObjC {
+         ObjC {
++            host_imp_stubs: HashMap::new(),
+             selectors: HashMap::new(),
+             objects: HashMap::new(),
+             classes: HashMap::new(),
+diff --git a/src/objc/classes.rs b/src/objc/classes.rs
+index 5b1f047..afe27b4 100644
+--- a/src/objc/classes.rs
++++ b/src/objc/classes.rs
+@@ -1094,7 +1094,7 @@ pub(super) fn class_replaceMethod(
+     existing
+ }
+ 
+-pub(super) fn class_getMethodImplementation(env: &mut Environment, cls: Class, name: SEL) -> IMP {
++pub(crate) fn class_getMethodImplementation(env: &mut Environment, cls: Class, name: SEL) -> IMP {
+     if cls == nil {
+         return IMP::guest_null();
+     }
+@@ -1105,10 +1105,24 @@ pub(super) fn class_getMethodImplementation(env: &mut Environment, cls: Class, n
+             ref methods,
+             ..
+         } = env.objc.borrow(class);
+-        if methods.contains_key(&name) {
+-            let method = methods.get(&name).unwrap().clone();
+-            assert!(matches!(method, IMP::Guest(_))); // TODO
+-            return method;
++        if let Some(method) = methods.get(&name) {
++            return match *method {
++                IMP::Guest(function) => IMP::Guest(function),
++                IMP::Host(function) => {
++                    let key = function as *const dyn crate::objc::HostIMP as *const () as usize;
++                    let stub = env.objc.host_imp_stubs.entry(key).or_insert_with(|| {
++                        let stub = env.dyld.create_guest_function(
++                            &mut env.mem,
++                            "Objective-C IMP",
++                            function,
++                        );
++                        env.cpu
++                            .invalidate_cache_range(stub.addr_without_thumb_bit(), 8);
++                        stub
++                    });
++                    IMP::Guest(*stub)
++                }
++            };
+         } else if next == nil {
+             // TODO: currently this returns NULL for unimplemented host methods
+             return IMP::guest_null();

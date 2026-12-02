@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-02 - Early iPhone OS game startup
+
+**Unreleased.** Fixed Core Location availability queries, borrowed audio-file handles, Objective-C method lookup, guest synchronization, status bar geometry, direct image providers, UTF-16 string construction and image-view animation. Added PCM WAV streaming and native OpenGL ES matrix palette support where the Android GPU exposes it. Checked eight supplied IPAs and a regression app on Retroid. [Results by game](docs/checks/2026-12-02-iphone-compatibility.md)
+
 ## 2026-12-02 - Swap removable game libraries
 
 **Unreleased.** A removable card can hold its own library alongside the original one. Swapping registered cards at the library screen reopens the inserted card's games, saves and virtual phones. [Card setup and checks](docs/checks/2026-12-02-card-swap.md)

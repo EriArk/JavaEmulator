@@ -1,0 +1,17 @@
+diff --git a/src/dynarmic/frontend/A32/translate/impl/load_store.cpp b/src/dynarmic/frontend/A32/translate/impl/load_store.cpp
+index 7ef8b7e..3547255 100644
+--- a/src/dynarmic/frontend/A32/translate/impl/load_store.cpp
++++ b/src/dynarmic/frontend/A32/translate/impl/load_store.cpp
+@@ -94,6 +94,12 @@ bool TranslatorVisitor::arm_LDR_imm(Cond cond, bool P, bool U, bool W, Reg n, Re
+     }
+ 
+     ASSERT_MSG(!(!P && W), "T form of instruction unimplemented");
++    // Some ARM11-era binaries use LDR Rd, [Rd], #0 as a plain load.
++    // Give this constrained-unpredictable form a defined result: retain
++    // the loaded word and suppress the redundant base writeback.
++    if (!P && !W && n == t && imm12.ZeroExtend() == 0) {
++        P = true;
++    }
+     if ((!P || W) && n == t) {
+         return UnpredictableInstruction();
+     }
