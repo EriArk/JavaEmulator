@@ -58,8 +58,8 @@ android {
         if (armv7) ndk { abiFilters 'armeabi-v7a' }
         minSdk MIN_SDK
         targetSdk TARGET_SDK
-        versionCode 335
-        versionName "0.9.0-beta.2"
+        versionCode 336
+        versionName "0.9.0-beta.3"
         resValue 'string', 'app_name', rootProject.name
         // Legacy build flag retained for old test/source consumers. All builds are adaptive.
         buildConfigField 'boolean', 'HANDHELD_MODE', 'false'

@@ -5,11 +5,11 @@ not one of the old experimental APKs in this directory.
 
 ## Current published beta
 
-[AbyssME 0.9.0 Beta 1](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.1)
-provides two adaptive APKs for phones and handhelds, both Android 10+ / code 327:
+[AbyssME 0.9.0 Beta 3](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.3)
+provides two adaptive APKs for phones and handhelds, both Android 10+ / code 336:
 
-- `AbyssME-0.9.0-beta.1.apk`: ARM64, 27 platforms.
-- `AbyssME-0.9.0-beta.1-armv7.apk`: 32-bit ARM Android, Java/Mophun only.
+- `AbyssME-0.9.0-beta.3.apk`: ARM64, 50 platforms.
+- `AbyssME-0.9.0-beta.3-armv7.apk`: 32-bit ARM Android, Java/Mophun only.
 - Both include global physical-controller profiles, independent graphics/touch profiles,
   right-stick mapping and general Mophun audio/timing improvements. About identifies
   the distribution. Choose ARM64 when supported; older low-memory ARM32 device
@@ -20,8 +20,8 @@ provides two adaptive APKs for phones and handhelds, both Android 10+ / code 327
 - Use the in-app migration workflow for the separate old Phone app. Keep that
   app installed until saves are checked. Older release files remain historical.
 
-Use the [SHA-256 list](../docs/releases/v0.9.0-beta.1/SHA256SUMS.txt) to verify downloads.
-See the [release notes](../docs/releases/v0.9.0-beta.1.md) and
+Use the [SHA-256 list](../docs/releases/v0.9.0-beta.3/SHA256SUMS.txt) to verify downloads.
+See the [release notes](../docs/releases/v0.9.0-beta.3.md) and
 [current limitations](../README.md#known-limitations).
 
 ## Historical files
