@@ -45,6 +45,7 @@ import ru.playsoftware.j2meloader.util.Constants;
 public class EmulatorApplication extends Application {
 	@Override public void onCreate() {
 		super.onCreate();
+        ru.playsoftware.j2meloader.storage.CardMonitor.install(this);
 		ru.playsoftware.j2meloader.util.AppLanguage.initialize(this);
         ru.playsoftware.j2meloader.ui.MenuLayout.install(this);
 	}

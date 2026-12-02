@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Removable library cards (2026-12-02, unreleased)
+
+Each registered card can keep a separate catalogue, saves and virtual phones. Swapping cards can reopen the mounted library automatically. The original library remains available when separate card storage was set up. [Setup and verification](checks/2026-12-02-card-swap.md)
+
 ## Library storage locations (2026-12-02, unreleased)
 
 Settings offers file-manager-visible library folders and hides removable destinations that fail the actual file operations needed by game engines. The private Retroid build passed round trips on both internal storage and microSD. Custom folders require verified filesystem access in addition to Android's directory grant. [Checks and limits](checks/2026-12-02-library-destinations.md)

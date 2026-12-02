@@ -114,4 +114,50 @@ public class LibraryMoveTest {
   assertFalse(LibraryDestination.probe(new File(sd,"not a directory")));
   try { new LibraryMove(context).plan(primary,true,""); fail(); } catch(IOException expected) {}
  }
+
+ private JSONObject preparedCard(String id, String save) throws Exception {
+  File volume = new File(base,id);
+  File root = new File(volume,"AbyssME-Card");
+  put(root,"library/data/game/save",save);
+  put(root,"phones/symbian/save",id);
+  put(root,".verified","1");
+  return new JSONObject().put("root",root.getPath()).put("volume",volume.getPath()).put("cardId",id);
+ }
+
+ @Test public void swapKeepsIndependentSavesAndOriginalLibrary() throws Exception {
+  LibraryMove move = new LibraryMove(context);
+  JSONObject a = preparedCard("card-A","first"), b = preparedCard("card-B","second");
+  move.switchLibrary(()->{},current->a);
+  assertNull(CardLibraries.replacement(context,StoragePaths.read(StoragePaths.pointer(context))));
+  File slotA = new File(a.getString("volume")), slotB = new File(b.getString("volume"));
+  File absentA = new File(base,"ejected-A"), absentB = new File(base,"ejected-B");
+  assertTrue(slotA.renameTo(absentA));
+  assertFalse(StoragePaths.available(context));
+  assertNull(CardLibraries.replacement(context,StoragePaths.read(StoragePaths.pointer(context))));
+  move.switchLibrary(()->{},current->b); // Register B once while A is absent.
+  assertEquals("second",new String(Files.readAllBytes(new File(StoragePaths.library(context),"data/game/save").toPath())));
+  assertTrue(slotB.renameTo(absentB)); assertTrue(absentA.renameTo(slotA));
+  move.switchLibrary(()->{},current->CardLibraries.replacement(context,current));
+  assertEquals("first",new String(Files.readAllBytes(new File(StoragePaths.library(context),"data/game/save").toPath())));
+  assertEquals("card-A",new String(Files.readAllBytes(new File(StoragePaths.phones(context),"symbian/save").toPath())));
+  move.switchLibrary(()->{},current->current.getJSONObject("home"));
+  assertEquals(primary,StoragePaths.library(context));
+  assertTrue(new File(primary,"data/java/save").isFile());
+  assertTrue(StoragePaths.read(StoragePaths.pointer(context)).getJSONObject("cards").has("card-B"));
+ }
+ @Test public void disappearingCardAndMigrationJournalKeepPreviousSelection() throws Exception {
+  LibraryMove move = new LibraryMove(context);
+  JSONObject card = preparedCard("card-A","progress");
+  File dir = new File(card.getString("volume"));
+  try {
+   move.switchLibrary(()->{ if (!dir.renameTo(new File(base,"ejected"))) throw new IOException(); }, current->card);
+   fail();
+  } catch (IOException expected) {}
+  assertEquals(primary,StoragePaths.library(context));
+  StoragePaths.write(StoragePaths.journal(context),move.plan(sd));
+  try { move.switchLibrary(()->fail("Stopped writers during migration"), current->card); fail(); }
+  catch (IOException expected) {}
+  assertTrue(StoragePaths.moving(context));
+  assertEquals(primary,StoragePaths.library(context));
+ }
 }

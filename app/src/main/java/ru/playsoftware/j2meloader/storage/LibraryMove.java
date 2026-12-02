@@ -60,6 +60,31 @@ public final class LibraryMove {
         }
     }
     public interface StopWriters { void stop() throws Exception; }
+    void rememberMountedCard() throws Exception {
+        exclusive(() -> {
+            JSONObject record = StoragePaths.read(StoragePaths.pointer(context));
+            if (record.has("cardId") || !record.has("root") || StoragePaths.moving(context)) return;
+            String id = CardLibraries.id(context,new File(record.getString("root")));
+            if (id != null && StoragePaths.available(context,record))
+                StoragePaths.write(StoragePaths.pointer(context),record.put("cardId",id));
+        });
+    }
+    interface Selection { JSONObject get(JSONObject current) throws Exception; }
+    void switchLibrary(StopWriters stop, Selection selection) throws Exception {
+        exclusive(() -> {
+            if (StoragePaths.moving(context)) throw new IOException("Finish the library move first.");
+            JSONObject current = StoragePaths.read(StoragePaths.pointer(context));
+            JSONObject target = selection.get(current);
+            if (!StoragePaths.available(context,target)) throw new IOException("The library is no longer available.");
+            stop.stop();
+            if (!StoragePaths.available(context,target)) throw new IOException("The library was disconnected.");
+            if (!current.optString("root").equals(target.optString("root"))) {
+                String oldId = current.optString("cardId",null);
+                if (oldId == null && current.has("root")) oldId = CardLibraries.id(context,new File(current.getString("root")));
+                StoragePaths.write(StoragePaths.pointer(context),CardLibraries.select(current,target,oldId));
+            }
+        });
+    }
     public void beginQuiescent(JSONObject plan,StopWriters stop,Status status) throws Exception {
         exclusive(()->{
             if(StoragePaths.moving(context))throw new IOException("An earlier move needs recovery");
@@ -115,7 +140,8 @@ public final class LibraryMove {
             JSONObject previous=StoragePaths.read(StoragePaths.pointer(context));
             JSONArray aliases=previous.optJSONArray("previousLibraries");if(aliases==null)aliases=new JSONArray();
             aliases.put(StoragePaths.library(context).getPath());
-            StoragePaths.write(StoragePaths.pointer(context),new JSONObject().put("root",root).put("volume",volume.getPath()).put("tree",plan.optString("tree")).put("previousLibraries",aliases));
+            JSONObject destination = new JSONObject().put("root",root).put("volume",volume.getPath()).put("tree",plan.optString("tree")).put("previousLibraries",aliases);
+            StoragePaths.write(StoragePaths.pointer(context),CardLibraries.afterMove(previous,destination,CardLibraries.id(context,volume)));
         }
         StoragePaths.requireAvailable(context);
         status.update("Move verified. Removing old copies…");

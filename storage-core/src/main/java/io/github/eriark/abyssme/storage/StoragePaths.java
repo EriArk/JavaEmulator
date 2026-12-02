@@ -58,7 +58,12 @@ public final class StoragePaths {
     }
     public static boolean available(Context c) {
         try {
-            JSONObject p=read(pointer(c)); String root=p.optString("root");
+            return available(c, read(pointer(c)));
+        } catch(RuntimeException e) { return false; }
+    }
+    public static boolean available(Context c, JSONObject p) {
+        try {
+            String root=p.optString("root");
             File primary = root.isEmpty() ? c.getExternalFilesDir(null) : null;
             return root.isEmpty() ? primary != null && primary.isDirectory() && primary.canWrite() :
                 hasTreeAccess(c,p) && new File(root,".verified").isFile() && new File(root,"library").isDirectory()

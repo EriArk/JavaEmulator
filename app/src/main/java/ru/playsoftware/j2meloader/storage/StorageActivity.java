@@ -19,10 +19,20 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
     private Thread worker;
     private int generation;
     private boolean locations;
-    private String pickerVolume, restoreTree;
+    private String pickerVolume, restoreTree, ejectedVolume;
+    private boolean waiting, opening, started, quiescing, quiesced;
+    private int retries;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable retryMount = () -> { if (started && waiting && locations) showLocations(); };
     private static final int PICK = 160, RW = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
     private final BroadcastReceiver media = new BroadcastReceiver() {
-        @Override public void onReceive(Context context, Intent intent) { if (locations) showLocations(); }
+        @Override public void onReceive(Context context, Intent intent) {
+            if (Intent.ACTION_MEDIA_MOUNTED.equals(intent.getAction())) {
+                if (intent.getData() != null && java.util.Objects.equals(ejectedVolume,intent.getData().getPath())) ejectedVolume = null;
+                retries = 6;
+            }
+            if (locations && !opening) showLocations();
+        }
     };
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -30,7 +40,18 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
             pickerVolume = state.getString("pickerVolume");
             restoreTree = state.getString("restoreTree");
         }
+        waiting = getIntent().getBooleanExtra(CardMonitor.WAIT,false);
+        ejectedVolume = getIntent().getStringExtra(CardMonitor.EJECTED);
         locations = true;
+    }
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent.getBooleanExtra(CardMonitor.WAIT,false) && !opening && worker == null) {
+            waiting = true;
+            ejectedVolume = intent.getStringExtra(CardMonitor.EJECTED);
+            if (started) showLocations();
+        }
     }
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
@@ -39,17 +60,15 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
     }
     @Override protected void onStart() {
         super.onStart();
-        IntentFilter filter = new IntentFilter();
-        for (String action : new String[]{Intent.ACTION_MEDIA_MOUNTED,Intent.ACTION_MEDIA_EJECT,Intent.ACTION_MEDIA_UNMOUNTED,Intent.ACTION_MEDIA_REMOVED,Intent.ACTION_MEDIA_BAD_REMOVAL})
-            filter.addAction(action);
-        filter.addDataScheme("file");
-        registerReceiver(media,filter);
+        started = true;
+        registerReceiver(media,CardMonitor.events());
+        retries = 6;
         if (locations) showLocations();
     }
-    @Override protected void onStop() { unregisterReceiver(media); super.onStop(); }
+    @Override protected void onStop() { started = false; ejectedVolume = null; handler.removeCallbacks(retryMount); unregisterReceiver(media); super.onStop(); }
     public static boolean guard(Activity activity) {
         if(StoragePaths.available(activity)&&!StoragePaths.moving(activity))return false;
-        activity.startActivity(new Intent(activity,StorageActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        activity.startActivity(new Intent(activity,StorageActivity.class).putExtra(CardMonitor.WAIT,true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         activity.finish();return true;
     }
     private void page(String title) {
@@ -70,13 +89,55 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
             button("Keep original location",()->work(()->{new LibraryMove(this).cancelUncommitted();}));
             return;
         }
-        if(!StoragePaths.available(this)) {
-            offerRestore(StoragePaths.read(StoragePaths.pointer(this)));
-            text("The selected library storage is unavailable. Reconnect the selected storage or restore folder access, then retry. Your library and virtual phones are kept in their original location.");
-            button("Retry",this::showLocations);return;
+        if (waiting && !quiesced) {
+            text("Waiting for library storage…");
+            if (!quiescing) {
+                quiescing = true;
+                new Thread(() -> {
+                    try {
+                        stopOtherProcesses();
+                        runOnUiThread(() -> {
+                            quiescing = false;
+                            quiesced = true;
+                            if (started && !isDestroyed()) showLocations();
+                        });
+                    } catch (IOException e) {
+                        runOnUiThread(() -> { quiescing = false; failure(e); });
+                    }
+                },"Close disconnected library").start();
+            }
+            return;
+        }
+        JSONObject currentSelection = StoragePaths.read(StoragePaths.pointer(this));
+        boolean present = StoragePaths.available(this,currentSelection);
+        if (ejectedVolume != null && retries <= 3 && present &&
+                Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState(new File(ejectedVolume))))
+            ejectedVolume = null;
+        if (waiting && ejectedVolume == null && present) {
+            switchTo(current -> current);
+            return;
+        }
+        if (!present || (waiting && ejectedVolume != null)) {
+            waiting = true;
+            JSONObject other = CardLibraries.replacement(this,currentSelection);
+            if (other != null) { switchTo(current -> {
+                JSONObject found = CardLibraries.replacement(this,current);
+                if (found == null) throw new IOException("The replacement card is no longer available.");
+                return found;
+            }); return; }
+            offerRestore(currentSelection);
+            text("Waiting for your library. Insert its card or another registered library card to reopen automatically.");
+            if (!StoragePaths.hasTreeAccess(this,currentSelection)) text("Restore access to the selected folder to continue.");
+            addHome(currentSelection);
+            addCardChoices(currentSelection);
+            button("Retry",() -> { ejectedVolume = null; showLocations(); });
+            handler.removeCallbacks(retryMount);
+            if (retries-- > 0) handler.postDelayed(retryMount,600);
+            return;
         }
         text("Current library: "+StoragePaths.library(this)+"\nVirtual phones: "+StoragePaths.phones(this));
         text("Moves installed games, saves, profiles and all virtual phones. Android app-specific storage is removed when you uninstall AbyssME. Keep a separate backup. Folders added for scanning remain in their original locations.");
+        addHome(currentSelection);
         int token = generation;
         TextView checking = text("Checking available storage…");
         new Thread(() -> {
@@ -84,7 +145,8 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
             StorageManager sm = getSystemService(StorageManager.class);
             String current = StoragePaths.read(StoragePaths.pointer(this)).optString("volume",StoragePaths.primary(this).getPath());
             for (boolean shared : new boolean[]{false,true}) {
-                File[] dirs = shared ? getExternalMediaDirs() : getExternalFilesDirs(null);
+                Context probe = createConfigurationContext(getResources().getConfiguration());
+                File[] dirs = shared ? probe.getExternalMediaDirs() : probe.getExternalFilesDirs(null);
                 for (File dir : dirs) {
                     if (!LibraryDestination.usable(dir)) continue;
                     StorageVolume volume = sm.getStorageVolume(dir);
@@ -96,6 +158,8 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
                         if (current.equals(dir.getPath())) text(label + " (current)");
                         else button(label,() -> estimate(dir,shared,""));
                     });
+                    if (shared && volume.isRemovable() && volume.getUuid() != null)
+                        entries.add(() -> cardButton(dir,volume,currentSelection));
                     if (shared && volume.createOpenDocumentTreeIntent().resolveActivity(getPackageManager()) != null) {
                         // Android 10 exposes no StorageVolume.getDirectory(). Its app media
                         // directory is Android/media/<package> below the public mount.
@@ -124,6 +188,64 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
                 button("Back to library",this::openLibrary);
             });
         },"Storage destinations").start();
+    }
+    private void addHome(JSONObject record) {
+        JSONObject home = record.optJSONObject("home");
+        if (home != null && StoragePaths.available(this,home))
+            button("Open original library",() -> switchTo(current -> current.getJSONObject("home")));
+    }
+    private void addCardChoices(JSONObject record) {
+        int token = generation;
+        new Thread(() -> {
+            StorageManager manager = getSystemService(StorageManager.class);
+            boolean anotherMounted = false;
+            for (StorageVolume volume : manager.getStorageVolumes()) {
+                if (volume.isRemovable() && Environment.MEDIA_MOUNTED.equals(volume.getState()) &&
+                        volume.getUuid() != null && !volume.getUuid().equals(record.optString("cardId"))) anotherMounted = true;
+            }
+            if (!anotherMounted) return;
+            // Android holds a ContextImpl lock while vold prepares media directories.
+            // Keep that lock independent of the activity's internal journal reads.
+            Context probe = createConfigurationContext(getResources().getConfiguration());
+            for (File dir : probe.getExternalMediaDirs()) {
+                if (dir == null) continue;
+                StorageVolume volume = manager.getStorageVolume(dir);
+                if (volume == null || !volume.isRemovable() || volume.getUuid() == null || !LibraryDestination.usable(dir)) continue;
+                runOnUiThread(() -> { if (token == generation && !isDestroyed()) cardButton(dir,volume,record); });
+            }
+        },"Check library cards").start();
+    }
+    private void cardButton(File dir,StorageVolume volume,JSONObject record) {
+        String id = volume.getUuid();
+        if (id.equals(record.optString("cardId")) || id.equals(activeVolumeId(record))) return;
+        JSONObject known = CardLibraries.registered(record,id);
+        if (known != null && !StoragePaths.available(this,known)) { offerRestore(known); return; }
+        button((known == null ? "Set up separate library · " : "Open card library · ") + volume.getDescription(this),() -> {
+            if (known != null) { switchTo(current -> current.getJSONObject("cards").getJSONObject(id)); return; }
+            page("Use a separate card library?");
+            text("This card keeps its own games, saves and virtual phones. You can swap registered cards at the library screen. Exit your game before removing a card to finish saving.");
+            button("Use this card",() -> switchTo(current -> CardLibraries.openOrCreate(this,dir,id)));
+            button("Cancel",this::showLocations);
+        });
+    }
+    private String activeVolumeId(JSONObject record) {
+        return record.has("root") ? CardLibraries.id(this,new File(record.optString("root"))) : null;
+    }
+    private void switchTo(LibraryMove.Selection target) {
+        if (opening) return;
+        opening = true;
+        handler.removeCallbacks(retryMount);
+        page("Opening library");
+        text("Loading games from the selected storage…");
+        worker = new Thread(() -> {
+            try {
+                new LibraryMove(this).switchLibrary(this::stopOtherProcesses,target);
+                runOnUiThread(() -> { opening = false; waiting = false; openLibrary(); });
+            } catch (Exception e) {
+                runOnUiThread(() -> { opening = false; destinationFailure(e); });
+            } finally { worker = null; }
+        },"Open card library");
+        worker.start();
     }
     private void pick(Intent intent) {
         try { startActivityForResult(intent.addFlags(RW | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION),PICK); }

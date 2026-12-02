@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-02 - Swap removable game libraries
+
+**Unreleased.** A removable card can hold its own library alongside the original one. Swapping registered cards at the library screen reopens the inserted card's games, saves and virtual phones. [Card setup and checks](docs/checks/2026-12-02-card-swap.md)
+
 ## 2026-12-02 - File-manager-visible library folders
 
 **Unreleased.** Library storage settings offer shared folders on writable internal storage and removable cards. AbyssME checks each destination before offering it and preserves the current library when its card is missing. [Storage and migration checks](docs/checks/2026-12-02-library-destinations.md)
