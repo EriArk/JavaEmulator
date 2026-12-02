@@ -49,11 +49,19 @@ public final class StoragePaths {
         if("file".equals(uri.getScheme()))return android.net.Uri.fromFile(new File(resolve(c,uri.getPath())));
         return uri.getScheme()==null?android.net.Uri.parse(resolve(c,uri.toString())):uri;
     }
+    public static boolean hasTreeAccess(Context c, JSONObject record) {
+        String selected = record.optString("tree");
+        if (selected.isEmpty()) return true;
+        for (android.content.UriPermission grant : c.getContentResolver().getPersistedUriPermissions())
+            if (grant.getUri().toString().equals(selected) && grant.isReadPermission() && grant.isWritePermission()) return true;
+        return false;
+    }
     public static boolean available(Context c) {
         try {
             JSONObject p=read(pointer(c)); String root=p.optString("root");
-            return root.isEmpty() ? library(c).isDirectory() :
-                new File(root,".verified").isFile() && new File(root,"library").isDirectory()
+            File primary = root.isEmpty() ? c.getExternalFilesDir(null) : null;
+            return root.isEmpty() ? primary != null && primary.isDirectory() && primary.canWrite() :
+                hasTreeAccess(c,p) && new File(root,".verified").isFile() && new File(root,"library").isDirectory()
                 && new File(root,"phones").isDirectory() && new File(root).canWrite();
         } catch(RuntimeException e) { return false; }
     }

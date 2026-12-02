@@ -19,7 +19,7 @@ The amended [#135](https://github.com/EriArk/JavaEmulator/issues/135) identifies
 
 [Custom library folder, #160](https://github.com/EriArk/JavaEmulator/issues/160) requests a library visible to ordinary file managers on shared internal storage or a removable SD card. The maintainer clarification covers Android 10 and later. The existing location screen lists app-specific directories from `getExternalFilesDirs(null)`. Both the active library and virtual phones resolve to filesystem paths, and the move journal copies, verifies and cleans up using those paths.
 
-The USB Retroid Pocket Classic reported API 34 and a mounted public removable volume on December 2. The first implementation check is to exercise a dedicated folder on each volume through the system picker, reopen it after restart, and verify a game save and a virtual phone can use it. No library was moved during triage.
+The USB Retroid Pocket Classic reported API 34 and a mounted public removable volume on December 2. The first implementation check is to exercise a dedicated folder on each volume through the system picker, reopen it after restart, and verify a game save and a virtual phone can use it. No library was moved during triage. The subsequent [implementation and device checks](2026-12-02-library-destinations.md) cover the new storage choices.
 
 ## N-Gage 2.0 removal preflight
 

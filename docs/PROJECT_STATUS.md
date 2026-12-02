@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Library storage locations (2026-12-02, unreleased)
+
+Settings offers file-manager-visible library folders and hides removable destinations that fail the actual file operations needed by game engines. The private Retroid build passed round trips on both internal storage and microSD. Custom folders require verified filesystem access in addition to Android's directory grant. [Checks and limits](checks/2026-12-02-library-destinations.md)
+
 ## N-Gage 2.0 launch recovery (2026-12-02, unreleased)
 
 A failed direct launch can leave a display worker running after the game has stopped. The private Retroid build can reopen the Nokia launcher on the same virtual phone. Asphalt 3 reached a race after LCD preset changes. The reporter’s exact game remains unidentified. [N95 device check](checks/2026-12-02-ngage-cold-launch.md)

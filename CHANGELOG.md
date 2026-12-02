@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-02 - File-manager-visible library folders
+
+**Unreleased.** Library storage settings offer shared folders on writable internal storage and removable cards. AbyssME checks each destination before offering it and preserves the current library when its card is missing. [Storage and migration checks](docs/checks/2026-12-02-library-destinations.md)
+
 ## 2026-12-02 - Recover a failed N-Gage 2.0 launch
 
 **Unreleased.** AbyssME opens the Nokia launcher if a platform game’s main thread fails while its display worker is still alive. The launcher is also available from the game’s library actions. [N95 and LCD checks](docs/checks/2026-12-02-ngage-cold-launch.md)

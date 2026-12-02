@@ -66,4 +66,52 @@ public class LibraryMoveTest {
   Files.write(StoragePaths.pointer(context).toPath(),"broken".getBytes());assertFalse(StoragePaths.available(context));
   try{StoragePaths.library(context);fail();}catch(IllegalStateException expected){}
  }
+
+ @Test public void sharedMediaDirectoriesReopenSavesAndPhones() throws Exception {
+  Context device = InstrumentationRegistry.getInstrumentation().getTargetContext();
+  int count = 0;
+  for (File media : device.getExternalMediaDirs()) {
+   if (!LibraryDestination.usable(media)) continue;
+   File folder = new File(media,"storage-test-" + System.nanoTime());
+   assertTrue(folder.mkdir());
+   try {
+    put(folder,"personal.txt","keep");
+    LibraryMove move = new LibraryMove(context);
+    move.beginQuiescent(move.plan(folder,true,""),()->{},s->{});
+    assertTrue(StoragePaths.available(context));
+    assertEquals("progress",new String(Files.readAllBytes(new File(StoragePaths.library(context),"data/java/save").toPath())));
+    assertEquals("phone1",new String(Files.readAllBytes(new File(StoragePaths.phones(context),"symbian-systems/phone1/runtime/data/drives/c/save").toPath())));
+    put(StoragePaths.library(context),"data/java/save","second save");
+    move.begin(move.plan(primary),s->{});
+    assertEquals("second save",new String(Files.readAllBytes(new File(StoragePaths.library(context),"data/java/save").toPath())));
+    put(StoragePaths.library(context),"data/java/save","progress");
+    assertEquals("keep",new String(Files.readAllBytes(new File(folder,"personal.txt").toPath())));
+    android.os.Bundle result = new android.os.Bundle();
+    result.putString("stream","\nShared round trip: " + media + "\n");
+    InstrumentationRegistry.getInstrumentation().sendStatus(0,result);
+    count++;
+   } finally { VerifiedTree.discard(folder); }
+  }
+  assertTrue(count > 0);
+ }
+ @Test public void sharedRecoveryPreservesUserFiles() throws Exception {
+  LibraryMove move = new LibraryMove(context);
+  JSONObject plan = move.plan(sd,true,"");
+  StoragePaths.write(StoragePaths.journal(context),plan);
+  File attempt = new File(plan.getString("root"));
+  put(attempt,"library/data/java/save","user edit");
+  put(attempt,"library/unrelated.txt","keep");
+  move.cancelUncommitted();
+  assertTrue(new File(attempt,"library/unrelated.txt").isFile());
+  assertEquals("user edit",new String(Files.readAllBytes(new File(attempt,"library/data/java/save").toPath())));
+  assertFalse(StoragePaths.moving(context));
+  assertTrue(StoragePaths.available(context));
+ }
+ @Test public void unwritableOrMissingDestinationIsNotOffered() throws Exception {
+  assertFalse(LibraryDestination.usable(null));
+  assertFalse(LibraryDestination.probe(new File(sd,"unmounted")));
+  put(sd,"not a directory","keep");
+  assertFalse(LibraryDestination.probe(new File(sd,"not a directory")));
+  try { new LibraryMove(context).plan(primary,true,""); fail(); } catch(IOException expected) {}
+ }
 }

@@ -20,9 +20,21 @@ public final class LibraryMove {
         }
     }
     public JSONObject plan(File volume) throws Exception {
+        return plan(volume, false, "");
+    }
+    public JSONObject plan(File volume, boolean shared, String tree) throws Exception {
         StoragePaths.requireAvailable(context);
+        if (!LibraryDestination.probe(volume)) throw new IOException("The destination is no longer writable.");
         if(StoragePaths.library(context).equals(context.getFilesDir()))throw new IOException("Primary storage is unavailable. Reconnect it and retry.");
-        File target=new File(volume,".abyss-storage/"+UUID.randomUUID());
+        if (shared) volume = volume.getCanonicalFile();
+        File target=new File(volume,(shared ? "AbyssME-" : ".abyss-storage/")+UUID.randomUUID());
+        if (shared) {
+            File canonical = volume.getCanonicalFile();
+            for (File managed : new File[]{StoragePaths.library(context), StoragePaths.phones(context),context.getFilesDir()}) {
+                if (canonical.toPath().startsWith(managed.getCanonicalFile().toPath()))
+                    throw new IOException("Choose a folder outside the active library and virtual phones.");
+            }
+        }
         JSONArray rows=new JSONArray();
         add(rows,StoragePaths.library(context),new File(target,"library"));
         File phones=StoragePaths.phones(context);
@@ -31,7 +43,7 @@ public final class LibraryMove {
             rows.put(new JSONObject().put("from",f.getPath()).put("to",new File(target,"phones/"+f.getName()).getPath()));
         long total=0;for(int i=0;i<rows.length();i++)total=Math.addExact(total,VerifiedTree.size(new File(rows.getJSONObject(i).getString("from"))));
         long required=requiredSpace(rows,volume);
-        return new JSONObject().put("root",target.getPath()).put("volume",volume.getPath()).put("rows",rows).put("bytes",total).put("requiredBytes",required);
+        return new JSONObject().put("root",target.getPath()).put("volume",volume.getPath()).put("shared",shared).put("tree",tree).put("rows",rows).put("bytes",total).put("requiredBytes",required);
     }
     private long requiredSpace(JSONArray rows,File volume) throws Exception {
         long block=new android.os.StatFs(volume.getPath()).getBlockSizeLong(),total=32L*1024*1024;
@@ -53,7 +65,7 @@ public final class LibraryMove {
             if(StoragePaths.moving(context))throw new IOException("An earlier move needs recovery");
             StoragePaths.write(StoragePaths.journal(context),plan);
             stop.stop();
-            JSONObject fresh=plan(new File(plan.getString("volume")));
+            JSONObject fresh=plan(new File(plan.getString("volume")),plan.optBoolean("shared"),plan.optString("tree"));
             StoragePaths.write(StoragePaths.journal(context),fresh);
             runLocked(fresh,status);
         });
@@ -72,7 +84,13 @@ public final class LibraryMove {
         JSONArray rows=plan.getJSONArray("rows");
         if(!committed) {
             if(!volume.isDirectory()||!volume.canWrite())throw new IOException("Destination storage is unavailable. Reinsert the SD card or keep the old location.");
-            if(target.exists())VerifiedTree.discard(target);
+            if (!StoragePaths.hasTreeAccess(context,plan)) throw new IOException("Access to the destination folder has been revoked. Restore access before retrying.");
+            if(target.exists()) {
+                if (plan.optBoolean("shared")) {
+                    cleanSharedAttempt(plan);
+                    if (target.exists()) throw new IOException("The unfinished folder contains modified or incomplete files. Rename it to preserve them and retry: " + target);
+                } else VerifiedTree.discard(target);
+            }
             long total=0;for(int i=0;i<rows.length();i++)total=Math.addExact(total,VerifiedTree.size(new File(rows.getJSONObject(i).getString("from"))));
             long required=requiredSpace(rows,volume);
             if(volume.getUsableSpace()<required)throw new IOException("Not enough free space. Required: "+required/1048576+" MiB");
@@ -97,7 +115,7 @@ public final class LibraryMove {
             JSONObject previous=StoragePaths.read(StoragePaths.pointer(context));
             JSONArray aliases=previous.optJSONArray("previousLibraries");if(aliases==null)aliases=new JSONArray();
             aliases.put(StoragePaths.library(context).getPath());
-            StoragePaths.write(StoragePaths.pointer(context),new JSONObject().put("root",root).put("volume",volume.getPath()).put("previousLibraries",aliases));
+            StoragePaths.write(StoragePaths.pointer(context),new JSONObject().put("root",root).put("volume",volume.getPath()).put("tree",plan.optString("tree")).put("previousLibraries",aliases));
         }
         StoragePaths.requireAvailable(context);
         status.update("Move verified. Removing old copies…");
@@ -110,12 +128,42 @@ public final class LibraryMove {
         }
         new android.util.AtomicFile(StoragePaths.journal(context)).delete();
     }
+    // Shared folders can be edited in a file manager during recovery. Only remove
+    // identical copies of journalled source files and empty directories.
+    private static void cleanSharedAttempt(JSONObject plan) throws Exception {
+        File root = new File(plan.getString("root"));
+        if (!root.getAbsoluteFile().equals(root.getCanonicalFile())) throw new IOException("Destination path changed.");
+        JSONArray rows = plan.getJSONArray("rows");
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject row = rows.getJSONObject(i);
+            removeIdentical(new File(row.getString("from")), new File(row.getString("to")));
+        }
+        for (File dir : new File[]{new File(root,"library"), new File(root,"phones"),root})
+            if (dir.isDirectory() && !java.nio.file.Files.isSymbolicLink(dir.toPath())) dir.delete();
+    }
+    private static void removeIdentical(File original, File copy) throws IOException {
+        if (!copy.exists() || !copy.getAbsoluteFile().equals(copy.getCanonicalFile())) return;
+        if (original.isDirectory() && copy.isDirectory()) {
+            File[] entries = original.listFiles();
+            if (entries == null) return;
+            for (File entry : entries) removeIdentical(entry,new File(copy,entry.getName()));
+        } else if (original.isFile() && copy.isFile()) {
+            try { VerifiedTree.verify(original,copy); }
+            catch (InterruptedIOException cancelled) { throw cancelled; }
+            catch (IOException different) { return; }
+        } else return;
+        copy.delete();
+    }
     public void cancelUncommitted() throws Exception {exclusive(this::cancelLocked);}
     private void cancelLocked() throws Exception {
         JSONObject j=StoragePaths.read(StoragePaths.journal(context));if(j.length()==0)return;
         if(j.getString("root").equals(StoragePaths.read(StoragePaths.pointer(context)).optString("root")))
             throw new IOException("The move is already verified. Reinsert its destination and finish cleanup.");
-        File target=new File(j.getString("root"));if(target.exists())VerifiedTree.discard(target);
+        File target=new File(j.getString("root"));
+        if(target.exists()) {
+            if (j.optBoolean("shared")) cleanSharedAttempt(j);
+            else VerifiedTree.discard(target);
+        }
         new android.util.AtomicFile(StoragePaths.journal(context)).delete();
     }
 }
