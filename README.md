@@ -75,7 +75,7 @@ The archive's experimental platform count describes **library entries in develop
 
 ### Handhelds and pocket computers
 
-The public ARM64 edition has 50 platforms. The table below describes the first 32 in the development catalogue. See the [public release inventory](docs/releases/v0.9.0-beta.3.md) for the full download selection and the supported Psion and Sailfish runtimes.
+The public ARM64 edition has 50 platforms. The table below describes the first 32 in the development catalogue. See the [public platform inventory](docs/releases/v0.9.0-beta.2.md) for the full download selection and the supported Psion and Sailfish runtimes.
 
 | Part of the archive | Platform shelves |
 | --- | --- |

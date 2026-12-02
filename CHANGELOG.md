@@ -10,29 +10,33 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-02 - 0.9.0 Beta 3
+
+**Released, build 336.** Early iPhone OS games gain startup, audio, drawing and landscape touch fixes. N-Gage 2.0 can verify game removal and recover from a failed launch. Both Android editions support independent libraries on writable microSD cards. The 75-platform tester is available through its existing Nextcloud link. [Release notes](releases/v0.9.0-beta.3.md) · [Verification](releases/v0.9.0-beta.3-checks.md)
+
 ## 2026-12-02 - Early iPhone OS landscape games and offline startup
 
-**Unreleased.** Fixed landscape selection for games that specify it in a view controller, delayed selector dispatch and several Foundation and Core Animation calls used during Unity startup. Duck Hunt Crazy reached Round 1 on Retroid and responded to taps. The original Potty Racers 1.8 passed its startup crash and reached its promotional screen. ARM64-only IPAs now explain the 32-bit executable requirement. [Per-game checks](docs/checks/2026-12-02-iphone-batch.md)
+**Shipped in Beta 3.** Fixed landscape selection for games that specify it in a view controller, delayed selector dispatch and several Foundation and Core Animation calls used during Unity startup. Duck Hunt Crazy reached Round 1 on Retroid and responded to taps. The original Potty Racers 1.8 passed its startup crash and reached its promotional screen. ARM64-only IPAs now explain the 32-bit executable requirement. [Per-game checks](docs/checks/2026-12-02-iphone-batch.md)
 
 ## 2026-12-02 - Adventures of Veronica Wright on early iPhone OS
 
-**Unreleased.** Fixed audio-buffer timestamps, locale and time initialization, bitmap drawing and landscape view resizing used by the Adobe AIR game. On Retroid, New Game opened the intro, touch advanced to the farmhouse and the kitchen scale opened its puzzle. [Device check](docs/checks/2026-12-02-veronica.md)
+**Shipped in Beta 3.** Fixed audio-buffer timestamps, locale and time initialization, bitmap drawing and landscape view resizing used by the Adobe AIR game. On Retroid, New Game opened the intro, touch advanced to the farmhouse and the kitchen scale opened its puzzle. [Device check](docs/checks/2026-12-02-veronica.md)
 
 ## 2026-12-02 - Early iPhone OS game startup
 
-**Unreleased.** Fixed Core Location availability queries, borrowed audio-file handles, Objective-C method lookup, guest synchronization, status bar geometry, direct image providers, UTF-16 string construction and image-view animation. Added PCM WAV streaming and native OpenGL ES matrix palette support where the Android GPU exposes it. Checked eight supplied IPAs and a regression app on Retroid. [Results by game](docs/checks/2026-12-02-iphone-compatibility.md)
+**Shipped in Beta 3.** Fixed Core Location availability queries, borrowed audio-file handles, Objective-C method lookup, guest synchronization, status bar geometry, direct image providers, UTF-16 string construction and image-view animation. Added PCM WAV streaming and native OpenGL ES matrix palette support where the Android GPU exposes it. Checked eight supplied IPAs and a regression app on Retroid. [Results by game](docs/checks/2026-12-02-iphone-compatibility.md)
 
 ## 2026-12-02 - Swap removable game libraries
 
-**Unreleased.** A removable card can hold its own library alongside the original one. Swapping registered cards at the library screen reopens the inserted card's games, saves and virtual phones. [Card setup and checks](docs/checks/2026-12-02-card-swap.md)
+**Shipped in Beta 3.** A removable card can hold its own library alongside the original one. Swapping registered cards at the library screen reopens the inserted card's games, saves and virtual phones. [Card setup and checks](docs/checks/2026-12-02-card-swap.md)
 
 ## 2026-12-02 - File-manager-visible library folders
 
-**Unreleased.** Library storage settings offer shared folders on writable internal storage and removable cards. AbyssME checks each destination before offering it and preserves the current library when its card is missing. [Storage and migration checks](docs/checks/2026-12-02-library-destinations.md)
+**Shipped in Beta 3.** Library storage settings offer shared folders on writable internal storage and removable cards. AbyssME checks each destination before offering it and preserves the current library when its card is missing. [Storage and migration checks](docs/checks/2026-12-02-library-destinations.md)
 
 ## 2026-12-02 - Recover a failed N-Gage 2.0 launch
 
-**Unreleased.** AbyssME opens the Nokia launcher if a platform game’s main thread fails while its display worker is still alive. The launcher is also available from the game’s library actions. [N95 and LCD checks](docs/checks/2026-12-02-ngage-cold-launch.md)
+**Shipped in Beta 3.** AbyssME opens the Nokia launcher if a platform game’s main thread fails while its display worker is still alive. The launcher is also available from the game’s library actions. [N95 and LCD checks](docs/checks/2026-12-02-ngage-cold-launch.md)
 
 ## 2026-12-02 - Ghost Recon 2 startup verification
 
@@ -40,7 +44,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-02 - Uninstall N-Gage 2.0 games from a virtual phone
 
-**Unreleased.** Open the game's removal action to review the selected phone, then confirm deletion in the N-Gage manager. AbyssME checks that the package and its files disappeared and the other games remain before refreshing the library. The installer also resolves the legacy achievement metadata path against the active phone during reinstall. Brothers in Arms 1.2.3 passed removal and reinstall on the Nokia 5320 with another game installed. [5320 and N95 device checks](docs/checks/2026-12-02-ngage-platform-uninstall.md)
+**Shipped in Beta 3.** Open the game's removal action to review the selected phone, then confirm deletion in the N-Gage manager. AbyssME checks that the package and its files disappeared and the other games remain before refreshing the library. The installer also resolves the legacy achievement metadata path against the active phone during reinstall. Brothers in Arms 1.2.3 passed removal and reinstall on the Nokia 5320 with another game installed. [5320 and N95 device checks](docs/checks/2026-12-02-ngage-platform-uninstall.md)
 
 ## 2026-12-01 - Docked game toolbar and new launcher icon in Beta 2 build 335
 

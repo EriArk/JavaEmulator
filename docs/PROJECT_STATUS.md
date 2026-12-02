@@ -16,7 +16,11 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## Early iPhone OS compatibility (2026-12-02, unreleased)
+## 0.9.0 Beta 3 (2026-12-02)
+
+Build 336 ships on Android 10 and newer. Public ARM64 includes 50 platforms, with fixes to the early iPhone OS runtime and N-Gage 2.0. Public ARMv7 includes Java ME and Mophun. Both editions support writable shared storage and separate libraries on registered microSD cards. The 75-platform tester uses the existing Retroid application ID and the same read-only Nextcloud share. [Public release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.3) · [Build and distribution checks](releases/v0.9.0-beta.3-checks.md)
+
+## Early iPhone OS compatibility (2026-12-02, Beta 3)
 
 The Android ARM64 engine implements the missing APIs reported in #128, #130–134 and #140. The private Retroid build ran the guest regression fixture, reached the first levels in Aeon Racer, Dinosaur Slayer and Pac-Man Remix, recorded Pac-Man audio and started the 3D course tutorial in Ernie Els Golf 2008. [Per-game results and remaining blockers](checks/2026-12-02-iphone-compatibility.md)
 
@@ -24,15 +28,15 @@ A follow-up private build runs Adventures of Veronica Wright 3.0.1 through its i
 
 Duck Hunt Crazy 1.6 reaches Round 1 with its full landscape menu, touch firing and audio on Retroid. The original Potty Racers 1.8 now opens its offline promotional carousel. The transition to gameplay remains unresolved. [Compatibility matrix and private build](checks/2026-12-02-iphone-batch.md)
 
-## Removable library cards (2026-12-02, unreleased)
+## Removable library cards (2026-12-02, Beta 3)
 
 Each registered card can keep a separate catalogue, saves and virtual phones. Swapping cards can reopen the mounted library automatically. The original library remains available when separate card storage was set up. [Setup and verification](checks/2026-12-02-card-swap.md)
 
-## Library storage locations (2026-12-02, unreleased)
+## Library storage locations (2026-12-02, Beta 3)
 
 Settings offers file-manager-visible library folders and hides removable destinations that fail the actual file operations needed by game engines. The private Retroid build passed round trips on both internal storage and microSD. Custom folders require verified filesystem access in addition to Android's directory grant. [Checks and limits](checks/2026-12-02-library-destinations.md)
 
-## N-Gage 2.0 launch recovery (2026-12-02, unreleased)
+## N-Gage 2.0 launch recovery (2026-12-02, Beta 3)
 
 A failed direct launch can leave a display worker running after the game has stopped. The private Retroid build can reopen the Nokia launcher on the same virtual phone. Asphalt 3 reached a race after LCD preset changes. The reporter’s exact game remains unidentified. [N95 device check](checks/2026-12-02-ngage-cold-launch.md)
 
@@ -40,7 +44,7 @@ A failed direct launch can leave a display worker running after the game has sto
 
 The reported 128×160 edition reached its sound prompt on 12 cold Retroid launches and six launches of the public build on a phone emulator. Mission 1 responded to directional input on Retroid. [Device checks](checks/2026-12-02-ghost-recon-startup.md)
 
-## N-Gage 2.0 uninstall (2026-12-02, unreleased)
+## N-Gage 2.0 uninstall (2026-12-02, Beta 3)
 
 The game's removal review opens the N-Gage manager on the selected phone. After the guest deletes the title, AbyssME verifies removal before updating its shelf. Age of Empires III and Asphalt 3 were exercised on disposable phones on Retroid, including Nokia 5320. Brothers in Arms 1.2.3 reproduced the reported error with the old core on the 5320. The private build then removed the game and its saves, kept Age of Empires III playable and accepted the same Brothers in Arms package again. The private Retroid build includes the change. [Workflow and device results](checks/2026-12-02-ngage-platform-uninstall.md) · [Bug queue](checks/2026-12-02-platform-bug-triage.md)
 

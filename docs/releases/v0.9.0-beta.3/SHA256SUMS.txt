@@ -1,0 +1,4 @@
+1d02207054f223fb02e39e98e79f0166f0c6910b1b32bd16cd7052f00a795ad7  AbyssME-0.9.0-beta.3-app-source.zip
+dea736ac5f2347d0ed6ad382e9ebe4efc3721f88255f290ab9185fef97eea861  AbyssME-0.9.0-beta.3-armv7.apk
+e2af1bfa148b7caa755de383487e79190628ab6a58686930a299d9793b60b963  AbyssME-0.9.0-beta.3-iphone-core.zip
+bccbabeaa9169de5597edf180d527b6c422ad28f777c02a6d20d593a90a86f76  AbyssME-0.9.0-beta.3.apk
