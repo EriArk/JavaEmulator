@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-02 - Ghost Recon 2 startup verification
+
+**Verification of build 335.** The previously reported black screen did not recur with the original SE 128×160 JAR on either the private Retroid build or the published APK. [Cold launches and Mission 1](docs/checks/2026-12-02-ghost-recon-startup.md)
+
 ## 2026-12-02 - Uninstall N-Gage 2.0 games from a virtual phone
 
 **Unreleased.** Open the game's removal action to review the selected phone, then confirm deletion in the N-Gage manager. AbyssME checks that the package and its files disappeared and the other games remain before refreshing the library. The installer also resolves the legacy achievement metadata path against the active phone during reinstall. Brothers in Arms 1.2.3 passed removal and reinstall on the Nokia 5320 with another game installed. [5320 and N95 device checks](docs/checks/2026-12-02-ngage-platform-uninstall.md)
