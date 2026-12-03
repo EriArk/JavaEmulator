@@ -6,3 +6,7 @@ Palm III launcher photograph by Museo8bits (attributed by Wikimedia Commons),
 adapted for the platform grid. CC BY-SA 2.5.
 https://commons.wikimedia.org/wiki/File:Palm_III_24.jpg
 https://creativecommons.org/licenses/by-sa/2.5/
+
+The native Tungsten control panel is rendered from the silkscreen and te2
+hard-button artwork in the same pinned CloudpilotEmu source. The legacy Palm
+host renders the skin selected by its embedded CloudpilotEmu build.

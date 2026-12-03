@@ -119,6 +119,13 @@ public final class PalmGameActivity extends HandheldActivity {
                     if (kind.equals("ROM")) PalmLibrary.select(PalmGameActivity.this, "ROM", id);
                     width = w;
                     height = h;
+                    try (InputStream in = getAssets().open("palm/tungsten-controls.png")) {
+                        panelArt = BitmapFactory.decodeStream(in);
+                    }
+                    // uARM models have a printed writing area only in square display modes.
+                    silkHeight = w == h ? w * 3 / 8 : 0;
+                    buttonHeight = w * 3 / 16;
+                    fiveWay = true;
                     initialized = true;
                     Log.i("NativePalm", "Native uARM ready " + w + "x" + h);
                     sessionStarted(title);
@@ -204,13 +211,18 @@ public final class PalmGameActivity extends HandheldActivity {
                         .setPositiveButton("Exit without saving",(d,w)->{finish();}).show();
             });
         }
-        @JavascriptInterface public void ready(int w,int h) {
+        @JavascriptInterface public void ready(int w,int h,int silk,int buttons,boolean dpad,String artwork) {
             if(w<=0 || h<=0 || w>1024 || h>1024) { error("Invalid Palm screen size");return; }
             runOnUiThread(()->{
                 if(closed || isFinishing() || initialized)return;
                 try {
                     if(kind.equals("ROM")) PalmLibrary.select(PalmGameActivity.this,"ROM",id);
                     synchronized(PalmGameActivity.this) { width=w; height=h; pixels=new int[w*h]; }
+                    byte[] image = android.util.Base64.decode(artwork, android.util.Base64.DEFAULT);
+                    panelArt = BitmapFactory.decodeByteArray(image, 0, image.length);
+                    silkHeight = silk;
+                    buttonHeight = buttons;
+                    fiveWay = dpad;
                     initialized=true;
                     ((ViewGroup)web.getParent()).removeView(web);
                     sessionStarted(title);
@@ -253,6 +265,36 @@ public final class PalmGameActivity extends HandheldActivity {
             }
         }
     }
+    private Bitmap panelArt;
+    private int silkHeight, buttonHeight;
+    private boolean fiveWay;
+    private PalmPanel panel;
+
+    @Override protected View sessionLayout(FrameLayout game) {
+        panel = new PalmPanel(this, panelArt, width, height, silkHeight, buttonHeight, fiveWay,
+                machine != null && silkHeight == 0);
+        panel.setVisibility(getSharedPreferences("palm-controls", MODE_PRIVATE)
+                .getBoolean("devicePanel", true) ? View.VISIBLE : View.GONE);
+        return panel.layoutWith(game);
+    }
+
+    @Override protected boolean hasDevicePanel() {
+        return panel != null && panel.getVisibility() == View.VISIBLE;
+    }
+
+    void panelPen(int x, int y, boolean down) {
+        if (machine != null) machine.command('T', down ? x : -1, y);
+        else js(down ? "emu.emulationService.handlePointerMove("+x+","+y+",true)"
+                : "emu.emulationService.handlePointerUp()");
+    }
+
+    void panelKey(int id, boolean down) {
+        if (machine != null) machine.command('K', NATIVE_KEYS[id], down ? 1 : 0);
+        else js("key("+id+","+down+")");
+    }
+
+    void openKeyboard(boolean numbers) { keyboard().open(numbers); }
+
     private PalmKeyboard keyboard;
 
     private PalmKeyboard keyboard() {
@@ -270,9 +312,15 @@ public final class PalmGameActivity extends HandheldActivity {
 
     private void js(String code) { if(web!=null && !closed)web.evaluateJavascript(code,null); }
     @Override protected void more(GameMenuDialog menu) {
+        menu.toggle("Palm control panel", hasDevicePanel(), shown -> {
+            panel.release();
+            panel.setVisibility(shown ? View.VISIBLE : View.GONE);
+            getSharedPreferences("palm-controls", MODE_PRIVATE).edit().putBoolean("devicePanel", shown).apply();
+            refreshTouchControls();
+        });
         menu.action("Palm keyboard", android.R.drawable.ic_menu_edit, () -> {
             menu.dismiss();
-            keyboard().open();
+            openKeyboard(false);
         });
         if (!kind.equals("ROM")) menu.action("Open installed game", android.R.drawable.ic_media_play, () -> {
             menu.dismiss();
@@ -300,6 +348,7 @@ public final class PalmGameActivity extends HandheldActivity {
         else js("emu.setSpeed("+percent+"/100)");
     }
     @Override protected void pauseCore(boolean paused) {
+        if (paused && panel != null) panel.release();
         if (machine != null) machine.command('P', paused ? 1 : 0, 0);
         else {
             speaker.pause(paused);

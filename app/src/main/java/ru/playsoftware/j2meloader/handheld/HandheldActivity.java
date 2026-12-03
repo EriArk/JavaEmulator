@@ -56,6 +56,9 @@ public abstract class HandheldActivity extends Activity {
     protected abstract int height();
     protected abstract boolean exited();
     protected View guestSurface() { return null; }
+    protected View sessionLayout(FrameLayout game) { return game; }
+    protected boolean hasDevicePanel() { return false; }
+    protected void refreshTouchControls() { screen.layoutControls(devices.connected()); }
     protected boolean directTouchFirst() { return false; }
     protected boolean multiTouch() { return false; }
     protected void guestTouch(int id, int action, float x, float y) {}
@@ -119,7 +122,7 @@ public abstract class HandheldActivity extends Activity {
         preview = new SettingsPreviewBar(this, this::keep, this::undo);
         preview.attachTo(root);
         devices = new DeviceControls(this, this::releaseKeys, () -> screen.layoutControls(devices.connected()), this::openMenu);
-        setContentView(GameArea.wrap(root));
+        setContentView(GameArea.wrap(sessionLayout(root)));
         applySettings();
         syncPause();
     }

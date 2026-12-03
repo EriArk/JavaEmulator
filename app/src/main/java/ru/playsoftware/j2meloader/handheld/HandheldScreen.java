@@ -57,7 +57,7 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     }
     void layoutControls(boolean connected) {
         boolean automatic = profile.getTouchVisibility() == 0 && profile.controlMode == 0;
-        touch.deck.setEnabled(!(host.directTouchFirst() && automatic) && DeviceControls.showTouch(profile, connected));
+        touch.deck.setEnabled(!host.hasDevicePanel() && !(host.directTouchFirst() && automatic) && DeviceControls.showTouch(profile, connected));
         touch.layout(getWidth(), getHeight());
         invalidate();
     }

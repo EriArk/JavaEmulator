@@ -31,9 +31,13 @@ final class PalmKeyboard extends View {
         content.addView(this, 1, 1);
     }
 
-    void open() {
+    private boolean numeric;
+
+    void open(boolean numbers) {
+        numeric = numbers;
         pendingShow = true;
         requestFocus();
+        getContext().getSystemService(InputMethodManager.class).restartInput(this);
         post(this::showWhenFocused);
     }
 
@@ -81,7 +85,8 @@ final class PalmKeyboard extends View {
     @Override public boolean onCheckIsTextEditor() { return true; }
 
     @Override public InputConnection onCreateInputConnection(EditorInfo info) {
-        info.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE;
+        info.inputType = numeric ? InputType.TYPE_CLASS_NUMBER
+                : InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE;
         info.imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_ACTION_NONE;
         return new BaseInputConnection(this, true) {
             @Override public boolean commitText(CharSequence text, int position) {

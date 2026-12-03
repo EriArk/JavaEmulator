@@ -30,7 +30,7 @@ async function installGame() {
 }
 function key(id, down) {
     // Palm Calendar, Contacts, To Do, Notes and page keys on the common input deck.
-    const mapping = {8:0, 0:1, 9:2, 1:3, 4:4, 5:5};
+    const mapping = {8:0, 0:1, 9:2, 1:3, 4:4, 5:5, 6:14, 7:15, 3:16};
     if (id in mapping) {
         if (down) emu.buttonDown(mapping[id]); else emu.buttonUp(mapping[id]);
     }
@@ -80,7 +80,21 @@ async function boot() {
         service.pwmUpdateEvent().addHandler(({frequency,dutyCycle}) => PalmHost.tone(frequency,dutyCycle));
     } else await emu.initializeAudio();
     await emu.resume();
-    PalmHost.ready(canvas.width, canvas.height);
+    const display = emu.canvasDisplayService;
+    const silkHeight = service.dimensions.silkscreenHeight;
+    const buttonsHeight = Math.round(canvas.width * 3 / 16);
+    const panel = document.createElement('canvas');
+    panel.width = 480;
+    const scale = panel.width / canvas.width;
+    const silkPixels = Math.round(silkHeight * scale);
+    const keyPixels = Math.round(buttonsHeight * scale);
+    panel.height = silkPixels + keyPixels;
+    const ctx = panel.getContext('2d');
+    if (silkPixels) ctx.drawImage(await display.silkscreenImage()(panel.width, silkPixels),
+        0, 0, panel.width, silkPixels);
+    ctx.drawImage(await display.buttonsImage()(panel.width, keyPixels), 0, silkPixels, panel.width, keyPixels);
+    PalmHost.ready(canvas.width, canvas.height, silkHeight, buttonsHeight, emu.enableDpad(),
+        panel.toDataURL('image/png').split(',')[1]);
     if (settings.count && settings.checkpoint !== 'state') {
         // A fresh ROM may still be in digitizer setup. The menu can reopen the
         // installed app after setup; a prepared device session launches directly.
