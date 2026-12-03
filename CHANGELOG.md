@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - Symbian screen mode guidance
+
+**Unreleased.** The Symbian display panel now directs players to Original if the game is cropped and to Picture size for scaling. On Retroid, forcing Landscape clipped the cannon in Frozen Bubble and the bottom controls in 3D Minigolf. [Guest modes and gameplay checks](docs/checks/2026-12-03-symbian-gameplay-geometry.md)
+
 ## 2026-12-03 - Java ME touch-game profile checks
 
 Verified the existing automatic screen selection on Retroid with Phineas y Ferb (240 × 400) and Wonder Zoo (640 × 360). Repeating the check kept a different saved resolution for each game. The optional device test now checks both the initial choice and persistence. [Results](docs/checks/2026-10-15-source-hints.md#december-3-touch-game-checks)
