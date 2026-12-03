@@ -12,7 +12,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-03 - 0.9.0 Beta 4
 
-Build 337 packages the Palm game panel and keyboard, Mega Man Rush Marine fixes for BREW and BlackBerry Storm, Symbian screen and Xump fixes, Java ME canvas detection and Letcool xrick and TGEmu support. Public ARM64 includes 50 shelves. Public ARMv7 includes Java ME and Mophun. The entries below record their original development checks. [Release notes](docs/releases/v0.9.0-beta.4.md)
+**Released.** Build 337 packages the Palm game panel and keyboard, Mega Man Rush Marine fixes for BREW and BlackBerry Storm, Symbian screen and Xump fixes, Java ME canvas detection and Letcool xrick and TGEmu support. Public ARM64 includes 50 shelves. Public ARMv7 includes Java ME and Mophun. The entries below record their original development checks. [Release notes](docs/releases/v0.9.0-beta.4.md)
 
 ## 2026-12-03 - Palm game buttons
 

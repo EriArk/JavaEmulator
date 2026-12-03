@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## 0.9.0 Beta 4 (2026-12-03)
 
-Build 337 includes the December 3 Palm OS, BlackBerry, BREW, Symbian, Java ME and Letcool changes described below. Public ARM64 includes 50 platforms and public ARMv7 includes Java ME and Mophun. [Release notes and game checks](releases/v0.9.0-beta.4.md)
+Build 337 includes the December 3 Palm OS, BlackBerry, BREW, Symbian, Java ME and Letcool changes described below. Public ARM64 includes 50 platforms and public ARMv7 includes Java ME and Mophun. The 75-platform tester updated in place on Retroid and is available on the existing Nextcloud share. [Release notes and game checks](releases/v0.9.0-beta.4.md) · [Build and distribution verification](releases/v0.9.0-beta.4-checks.md)
 
 ## 0.9.0 Beta 3 (2026-12-02)
 
@@ -58,7 +58,7 @@ Xump for Symbian now starts on the N95 from the publisher’s original SISX. On 
 
 Phineas y Ferb and Wonder Zoo accepted touch input on the Retroid at their automatically selected resolutions. Rechecking both editions retained their manually selected sizes in isolated profiles. This verification used the existing private build. [Edition details and test results](checks/2026-10-15-source-hints.md#december-3-touch-game-checks)
 
-## Treasure Towers (2026-12-03, unreleased)
+## Treasure Towers (2026-12-03, Beta 4)
 
 A fresh W810 import selects 176 × 220 from the game’s packed artwork. The in-game Screen mode controls the direction of movement independently of Android orientation. The NumPad touch mapping worked in both orientations on Retroid. Existing per-game settings are preserved. [Test and player instructions](checks/2026-10-28-touch-gamepad-mapping.md#december-3-treasure-towers)
 
