@@ -638,6 +638,58 @@
           "article": "翻开步步高 A 系列电子词典，里面是单色液晶屏和字母键盘。查词时用来输入文字的键盘，也能用来玩游戏：方向键移动光标，回车键落子。原生 GAM 游戏中既有中国象棋、五子棋，也有益智和冒险作品。游戏文件自带程序和图像，字库和操作系统则由词典提供。"
         }
       }
+    },
+    {
+      "id": "wqx",
+      "device": "Wenquxing NC1020",
+      "year": "2002",
+      "maker": "Golden Global View",
+      "country": "CN",
+      "image": "design-concepts/platform-stickers/wqx.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://ad4.sina.com.cn/ads/ggv/ggv-0330index.htm",
+        "https://github.com/Wang-Yue/NC1020",
+        "https://github.com/AloysHF/WQXEmu/tree/285211bb4fe1e9a23e16c49d06151012c7de7628"
+      ],
+      "specs": {
+        "display": "160 × 80 px",
+        "media": "NOR flash"
+      },
+      "copy": {
+        "en": {
+          "headline": "Ten games behind a dictionary key",
+          "article": "Wenquxing’s NC1020 opened like a pocket notebook. Above the blue number keys was a monochrome screen wide enough to show a calendar beside the clock. Pressing the games key brought up ten choices, including a virtual pet, a maze and Chinese sliding blocks. A second menu opened programs stored in flash memory. Among them was Golden Heroes, a role-playing game that began by asking the player to choose a face and enter a name on the letter keys."
+        },
+        "ru": {
+          "headline": "Десять игр под одной клавишей",
+          "article": "Wenquxing NC1020 раскрывался как записная книжка. Над синими цифровыми клавишами помещался монохромный экран, на котором рядом с часами умещался календарь. Клавиша игр открывала десять пунктов, среди них виртуальный питомец, лабиринт и головоломка с передвижными блоками. В другом меню жили программы из флеш-памяти. Ролевая игра «Легенда золотых героев» предлагала выбрать лицо персонажа и набрать имя на буквенной клавиатуре."
+        },
+        "fr": {
+          "headline": "Dix jeux sous une touche",
+          "article": "Le dictionnaire Wenquxing NC1020 s’ouvrait comme un carnet. Au-dessus des touches numériques bleues, son écran monochrome affichait côte à côte une horloge et un calendrier. Une touche donnait accès à dix jeux, dont un animal virtuel, un labyrinthe et un casse-tête à blocs coulissants. Un autre menu ouvrait les logiciels en mémoire flash. Dans Golden Heroes, on choisissait un visage avant de saisir le nom du personnage au clavier."
+        },
+        "de": {
+          "headline": "Zehn Spiele auf Tastendruck",
+          "article": "Das Wenquxing NC1020 ließ sich wie ein Notizbuch aufklappen. Auf dem einfarbigen Bildschirm über den blauen Zifferntasten standen Uhr und Kalender nebeneinander. Die Spieletaste öffnete eine Liste mit zehn Einträgen, darunter ein virtuelles Haustier, ein Labyrinth und ein Schiebepuzzle. Ein zweites Menü führte zu Programmen im Flashspeicher. Im Rollenspiel Golden Heroes wählte man ein Gesicht aus und tippte den Namen der Figur ein."
+        },
+        "es": {
+          "headline": "Diez juegos bajo una tecla",
+          "article": "El diccionario Wenquxing NC1020 se abría como una libreta. Sobre las teclas numéricas azules, la pantalla monocroma mostraba el reloj junto al calendario. Una tecla abría una lista de diez juegos, entre ellos una mascota virtual, un laberinto y un rompecabezas de bloques deslizantes. Otro menú daba acceso a programas en la memoria flash. En Golden Heroes se elegía el rostro del personaje y se escribía su nombre con el teclado."
+        },
+        "pt-BR": {
+          "headline": "Dez jogos em uma tecla",
+          "article": "O dicionário Wenquxing NC1020 abria como um caderno de bolso. Acima das teclas numéricas azuis, a tela monocromática mostrava o relógio ao lado do calendário. Uma tecla abria dez jogos, entre eles um bicho virtual, um labirinto e um quebra-cabeça de blocos deslizantes. Outro menu reunia os programas da memória flash. No RPG Golden Heroes, o jogador escolhia um rosto e digitava o nome do personagem no teclado de letras."
+        },
+        "ja": {
+          "headline": "ひとつのキーから十種類の遊びへ",
+          "article": "文曲星NC1020のふたを開くと、青い数字キーの上のモノクロ画面に時計とカレンダーが並ぶ。ゲーム用のキーを押すと、電子ペット、迷路、箱を滑らせるパズルなど十種類の遊びを選べた。フラッシュメモリーのプログラムには別のメニューから入る。ロールプレイングゲーム「黄金英雄壇説」では、まず主人公の顔を選び、文字キーで名前を入力した。"
+        },
+        "zh-CN": {
+          "headline": "一键打开十种游戏",
+          "article": "文曲星 NC1020 像一本小记事簿，翻盖后，蓝色数字键上方的单色屏幕能同时显示时钟和月历。进入游戏菜单，可以从电子宠物、迷宫、华容道等十项中选择。另一个菜单通往闪存里的应用程序。在《黄金英雄坛说》中，玩家先挑选人物的面孔，再用字母键输入名字。"
+        }
+      }
     }
   ]
 }

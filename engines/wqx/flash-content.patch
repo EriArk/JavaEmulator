@@ -1,0 +1,82 @@
+diff --git a/crates/wqxemu-libretro/src/lib.rs b/crates/wqxemu-libretro/src/lib.rs
+index b117334..8bf1941 100644
+--- a/crates/wqxemu-libretro/src/lib.rs
++++ b/crates/wqxemu-libretro/src/lib.rs
+@@ -778,13 +778,23 @@ pub extern "C" fn retro_set_controller_port_device(_port: u32, _device: u32) {
+ /// Content is optional and never used: firmware comes from the system
+ /// directory. `retro_load_game(NULL)` is valid and boots the machine.
+ #[no_mangle]
+-pub extern "C" fn retro_load_game(_info: *const RetroGameInfo) -> bool {
++pub extern "C" fn retro_load_game(info: *const RetroGameInfo) -> bool {
+     guard(false, || unsafe {
+         if !request_pixel_format() {
+             return false;
+         }
+
+-        let (model, files) = match resolve_firmware() {
++        let (model, files) = match (|| -> anyhow::Result<_> {
++            if let Some(path) = info.as_ref().and_then(|g| g.path.as_ref().map(|_| CStr::from_ptr(g.path))) {
++                let flash = Path::new(path.to_str()?);
++                if flash.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("fls")) {
++                    let root = firmware_root().context("missing system directory")?;
++                    return Ok((MachineModel::Nc1020, RomFiles::new(
++                        Some(root.join("obj_lu.bin")), Some(flash.to_owned()), None, None)));
++                }
++            }
++            resolve_firmware()
++        })() {
+             Ok(firmware) => firmware,
+             Err(error) => {
+                 report_error(&format!("Failed to load firmware: {error}"));
+@@ -957,8 +967,12 @@ pub extern "C" fn retro_serialize(data: *mut c_void, size: usize) -> bool {
+             None => return false,
+         };
+
+-        let state = emu.save_state();
+-        let bytes = match state.serialize() {
++        let payload = if emu.model() == MachineModel::Nc1020 {
++            emu.save_persistent_state()
++        } else {
++            emu.save_state().serialize()
++        };
++        let bytes = match payload {
+             Ok(b) => b,
+             Err(e) => {
+                 log::error!("Failed to serialize: {}", e);
+@@ -996,15 +1010,13 @@ pub extern "C" fn retro_unserialize(data: *const c_void, size: usize) -> bool {
+             log::error!("Invalid save state envelope");
+             return false;
+         };
+-        let state = match wqxemu_core::save::SaveState::deserialize(payload) {
+-            Ok(s) => s,
+-            Err(e) => {
+-                log::error!("Failed to deserialize: {}", e);
+-                return false;
+-            }
++        let result = if emu.model() == MachineModel::Nc1020 {
++            emu.load_persistent_state(payload)
++        } else {
++            wqxemu_core::save::SaveState::deserialize(payload)
++                .and_then(|state| emu.load_state(&state))
+         };
+-
+-        if let Err(e) = emu.load_state(&state) {
++        if let Err(e) = result {
+             log::error!("Failed to load state: {}", e);
+             return false;
+         }
+@@ -1019,7 +1031,13 @@ pub extern "C" fn retro_unserialize(data: *const c_void, size: usize) -> bool {
+ /// Get save state size
+ #[no_mangle]
+ pub extern "C" fn retro_serialize_size() -> usize {
+-    guard(SERIALIZATION_BUFFER_SIZE, || SERIALIZATION_BUFFER_SIZE)
++    guard(SERIALIZATION_BUFFER_SIZE, || unsafe {
++        if EMULATOR.as_ref().is_some_and(|emu| emu.model() == MachineModel::Nc1020) {
++            2 * SERIALIZATION_BUFFER_SIZE
++        } else {
++            SERIALIZATION_BUFFER_SIZE
++        }
++    })
+ }
+
+ /// Get memory data

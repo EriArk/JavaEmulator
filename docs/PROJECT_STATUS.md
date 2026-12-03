@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-03.** Verification dates are recorded per section.
+**Last updated: 2026-12-04.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## Wenquxing NC1020 (2026-12-04)
+
+The private combined Retroid build has 77 shelves. Native flash images open the dictionary with their installed applications. The player supplies the shared ROM once. Golden Heroes reached its playable map. [Game and device checks](checks/2026-12-04-wqx.md) · [Remaining 16 platforms](PLATFORM_ISSUES.md)
 
 ## BBK A-Series (2026-12-03)
 

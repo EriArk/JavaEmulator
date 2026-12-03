@@ -244,6 +244,10 @@ The private ARM64 module builds the [Handyplay VM at 460b1493](https://github.co
 
 [ExEn Reloaded](https://github.com/zdiemer/exen-reloaded) was tested as a separate executable and is outside the APK. The [upstream request](https://github.com/zdiemer/exen-reloaded/issues/54) asks about permission to integrate that backend.
 
+## Wenquxing NC1020
+
+The optional private ARM64 module builds [WQXEmu](https://github.com/AloysHF/WQXEmu/tree/285211bb4fe1e9a23e16c49d06151012c7de7628) under GPL-3.0-or-later. The source patches, dependency lock and Android host are in the [build directory](../engines/wqx/README.md). The APK includes the upstream notice and generated dependency notices. Players supply the NC1020 ROM and flash image separately.
+
 ## LavaX
 
 The optional private ARM64 module builds [LavaXEmu](https://github.com/AloysHF/LavaXEmu/tree/14d4295101c68be1db6abd7188d4c9aa02b15885) from pinned GPL-2.0-or-later source, using GPLv3 with the Android host. The upstream reference VM image is omitted. The build creates replacement glyph tables from GNU Unifont and Fusion Pixel. The module includes their notices, the upstream keyboard/icon notice and license texts for the resolved Rust dependencies. Games are user inputs. [Build inputs and notices](../engines/lavax/README.md)

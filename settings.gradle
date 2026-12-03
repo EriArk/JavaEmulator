@@ -225,6 +225,10 @@ if (providers.gradleProperty('mythroadProbe').orNull == 'true') {
     include ':mythroad-probe'
     project(':mythroad-probe').projectDir = file('engines/mythroad/bridge')
 }
+if (providers.gradleProperty('wqxProbe').orNull == 'true') {
+    include ':wqx-probe'
+    project(':wqx-probe').projectDir = file('engines/wqx/bridge')
+}
 if (providers.gradleProperty('bbkProbe').orNull == 'true') {
     include ':bbk-probe'
     project(':bbk-probe').projectDir = file('engines/bbk/bridge')

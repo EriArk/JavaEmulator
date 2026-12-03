@@ -79,6 +79,7 @@ android {
         buildConfigField 'boolean', 'MYTHROAD_PROBE', 'false'
         buildConfigField 'boolean', 'COOLBAR_PROBE', 'false'
         buildConfigField 'boolean', 'LAVAX_PROBE', 'false'
+        buildConfigField 'boolean', 'WQX_PROBE', 'false'
         buildConfigField 'boolean', 'BBK_PROBE', 'false'
         buildConfigField 'boolean', 'SPMP8000_PROBE', 'false'
         buildConfigField 'boolean', 'EXEN_PROBE', 'false'
@@ -769,6 +770,11 @@ if (findProject(':mythroad-probe') != null && !gradle.ext.has('releaseHandhelds'
     dependencies.add('debugImplementation', project(':mythroad-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/mythroad/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'MYTHROAD_PROBE', 'true'
+}
+if (findProject(':wqx-probe') != null) {
+    dependencies.add('debugImplementation', project(':wqx-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/wqx/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'WQX_PROBE', 'true'
 }
 if (findProject(':bbk-probe') != null) {
     dependencies.add('debugImplementation', project(':bbk-probe'))

@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-03**. This is not a claim that all
+local/private build records through **2026-12-04**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -9,6 +9,10 @@ Labels: **Public source** means implemented on `main` but unreleased unless
 stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
+
+## 2026-12-04 - Wenquxing NC1020
+
+**Unreleased, private Retroid build.** Added an NC1020 library for native flash images, a shared firmware picker, keyboard, gamepad controls, full-machine checkpoints and an illustrated platform history. Golden Heroes now reaches the world map after character creation. [Checks and coverage](docs/checks/2026-12-04-wqx.md)
 
 ## 2026-12-03 - BBK native dictionary games
 
