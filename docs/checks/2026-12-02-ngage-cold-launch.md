@@ -17,3 +17,15 @@ AbyssME now observes the actual primary thread returned when starting a platform
 - This check covers one game edition. The reporter did not supply the affected title, build or device. The original LCD complaint remains open. No public APK or Nextcloud asset was replaced.
 
 [Issue #48](https://github.com/EriArk/JavaEmulator/issues/48)
+
+## December 3 cold launches on N95
+
+Tested the existing private combined ARM64 APK on a Retroid Pocket Classic over USB. Its SHA-256 was `bde660115b3dfbf6b3a19f29d066a96d4f8fc89b8b05fe2aa1628a8d4c12172c`. Before each library cold launch, AbyssME was force-stopped and the absence of its Symbian process was checked. Gamepad events were injected over USB.
+
+| Game | Launch and live preset checks |
+| --- | --- |
+| Frozen Bubble, portrait 240 × 320, Symbian | Opened its library card on the existing N95 RM-320. With Soft kept, entered level 1 and fired a bubble. Kept Classic and fired again. Previewed Original and used Undo, then fired with Classic still visible. Kept Original, resumed and fired again. [Board after Undo and a shot](../../screenshots/development/2026-12-03-n95-lcd/undo-shot.png) |
+| Age of Empires III, N-Gage 2.0 trial 1.5.2 | Installed the [trial](2026-12-02-ngage-platform-uninstall.md) through the Nokia launcher on a disposable copy of the N95. After a force-stop, opened the installed game's AbyssME card and selected Try Game. Soft → Keep → Resume advanced from the title to Play. Classic → Keep → Resume opened Campaign. Original → Undo retained Classic (saved effect 2) and the game loaded the first Malta mission. Original → Keep → Resume restored effect 0. Input advanced the briefing to the wood-gathering objective and the Town Center controls. [First mission in Classic](../../screenshots/development/2026-12-03-n95-lcd/aoe-classic-game.png) · [Town Center in Original](../../screenshots/development/2026-12-03-n95-lcd/aoe-original-map.png) |
+| Xump, Symbian | Two fresh processes, one started by the fixture and one from the library, failed before the first preset change. Both logged a read at `0xC9263000` in the Xump thread and the guest reported `KERN-EXEC 3`. This startup failure is reproducible separately from the LCD report. |
+
+After testing, the original N95 was active with its three indexed games. The disposable phone, its library entries and the temporary instrumentation package were removed. The two playable games did not reproduce the freeze. The title and firmware used in the original report are still unknown.
