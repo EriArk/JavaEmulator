@@ -17,3 +17,15 @@ The SDL host presents a guest surface. The common handheld UI composites its fra
 The staging tool compares the guest libraries, fonts, notices and source manifests in the upstream APK with all 28 entries in the pinned Git directories. For the GNU guest libraries, run `bash engines/iphone/prepare-guest-sources.sh /path/to/release-sources` to produce the Apple source archives and checksums identified by touchHLE. The Android host, modified touchHLE/SDL code and other native dependencies still belong in the corresponding-source package for the final APK.
 
 To build the guest compatibility check, run `sh tests/build.sh /path/to/touchHLE /path/to/common-3.0.sdk /tmp/Compatibility.ipa` from this directory and import the IPA. The guest writes a pass or a failing source line to its touchHLE log. [Android ARM64 check](../../docs/checks/2026-12-02-iphone-compatibility.md)
+
+## Community compatibility leads (2026-12-03)
+
+AbyssME Beta 4 uses the v0.3.0 base and local patches listed above. The following are source-level leads from the community for future game reports. None were incorporated into Beta 4.
+
+| Suggested project | What to compare |
+| --- | --- |
+| [HyperHLE](https://github.com/HyperHLE/HyperHLE/tree/e8fd37b5937391d018bce2855a88f5ba95abe5cf) and [HyperHLE-Reborn](https://github.com/KlugKlugTG/HyperHLE-Reborn/commit/4e8066db3ac735d9e4edd2ebf0c7b7829e6b0a82) | HyperHLE directs readers to Reborn. Its Green Lantern work includes diagnostic frames. Compare the actual rendering changes against the same edition of the game. |
+| [XaView fork](https://github.com/XaViewDnK/touchHLE-XaView-fork/commit/cd1afa989730696fbcc98f1f78b770616457faa1) | The inspected revision changes CADisplayLink. Compare callback timing against the AbyssME guest animation test when investigating a timing report. |
+| [RadekHLE ARM64 derivative](https://github.com/KlugKlugTG/RadekHLE-arm64/commit/71e3c4bdf8b5545443b6917bd80cefedcd81d196) | The suggested RadekParek/RadekHLE URL returned HTTP 404. This separate accessible derivative documents an ARM64 Android build. Its build script alone establishes no game compatibility improvement. |
+| [UFtouchHLE, now PomeHLE](https://github.com/shawnw67/PomeHLE/commit/e0f923a63562886b993346b789759f2c15da4546) | The Red Alert music fix touches AudioFile and AudioQueue, which AbyssME also patches. Compare the audio format and test decoded samples before adopting the change. |
+| [MoleWorld 5.5.0 offline](https://github.com/moleworld-dev/MoleWorld-5.5.0-touchHLE-offline/tree/2d910e3da1182d254b56c64b6f53c36edc0ab0b3) | Title-specific offline restoration and input handling. Keep game-specific behaviour scoped to the matching title. |
