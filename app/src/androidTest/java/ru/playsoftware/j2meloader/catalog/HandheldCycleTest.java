@@ -60,6 +60,57 @@ public class HandheldCycleTest {
         verifyInstalledArchive(59, "gnex", "game.sgs");
     }
 
+    @Test public void zaurusSparseDriveRoundTrip() throws Exception {
+        File fixture = new File(work,"fixture");
+        String card = "zaurus/packages/" + String.join("", Collections.nCopies(64,"a"));
+        File machine = new File(fixture,card + "/machine");
+        Files.createDirectories(machine.toPath());
+        Files.write(new File(machine.getParentFile(),"card.properties").toPath(), "title=Disk check".getBytes("UTF-8"));
+        long size = 4095737856L;
+        try (RandomAccessFile raw = new RandomAccessFile(new File(machine,"microdrive.img"),"rw")) {
+            raw.setLength(size);
+            raw.writeInt(0x12345678);
+            raw.seek(size-4);
+            raw.writeInt(0x456789ab);
+        }
+        File backup = new File(work,"backup.zip");
+        LibraryArchive archive = new LibraryArchive(cancel);
+        try (OutputStream out = new FileOutputStream(backup)) {
+            assertEquals(1,archive.write(fixture,Collections.emptyList(),out));
+        }
+        assertTrue(backup.length() < 65536);
+        File dest = new File(work,"restored");
+        try (InputStream in = new FileInputStream(backup)) {
+            File stage = archive.unpack(in,work);
+            HandheldBackup.list(stage).get(0).restore(dest,cancel);
+        }
+        File output = new File(work,"disk");
+        ZaurusDiskBackup.decode(new File(dest,card + "/machine/" + ZaurusDiskBackup.PORTABLE),output);
+        try (RandomAccessFile raw = new RandomAccessFile(output,"r")) {
+            assertEquals(size,raw.length());
+            assertEquals(0x12345678,raw.readInt());
+            raw.seek(size/2);
+            assertEquals(0,raw.readInt());
+            raw.seek(size-4);
+            assertEquals(0x456789ab,raw.readInt());
+        }
+    }
+
+    @Test public void zaurusPackagesFirmwareAndBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.ZAURUS_PROBE);
+        File dir = new File(files,"zaurus");
+        Assume.assumeTrue(new File(dir,"same.zip").isFile());
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(78);
+        for (String name : new String[]{"same_0.3.0_arm.ipk","same.zip","ztappy_0.9.1_arm.ipk"}) {
+            Uri uri = Uri.fromFile(new File(dir,name));
+            assertEquals(Collections.singleton(78),HandheldFormat.detect(c,uri,name));
+            provider.install(c,uri);
+        }
+        for (String name : new String[]{"SYSTC300.DBK","xlfag.tar.gz"})
+            provider.installSystemFile(c,Uri.fromFile(new File(dir,name)),null);
+        verifyInstalledArchive(78,"zaurus","game.ipk");
+    }
+
     @Test public void wenquxingFlashFirmwareAndBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.WQX_PROBE);
         File dir = new File(files, "wqx");

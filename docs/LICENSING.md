@@ -2,6 +2,10 @@
 
 The [December 1 release audit](checks/2026-12-01-public-platform-audit.md) maps the public 0.9.0 Beta 2 package and the outstanding distribution work. Historical private-build notes below refer to their original configurations.
 
+## Sharp Zaurus development module
+
+The private SL-C3000 build uses Frond v0.21.0. Its license and component notices are copied into the APK under `assets/licenses/zaurus/`. The build uses the official binary and matching headers. The public build configuration excludes this module. Players provide the NAND, HDD1 archive and game packages. [Build inputs](../engines/zaurus/README.md) · [Upstream licensing](https://github.com/roge-rm/frond/tree/v0.21.0/licences)
+
 ## Current Source
 
 The combined AbyssME application uses **GPL-3.0-only**, with the complete text

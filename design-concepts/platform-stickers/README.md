@@ -108,6 +108,7 @@ The built-in ImageGen tool produced [the transparent sticker](picosystem.webp) w
 
 | [#145](https://github.com/EriArk/JavaEmulator/issues/145) | [BBK A-Series](bbk.webp) | [BBK 4988 product photograph](https://detail.zol.com.cn/electronic_dictionary/index179888.shtml) | Original ImageGen illustration of the closed silver and charcoal 4988 dictionary. |
 | [#145](https://github.com/EriArk/JavaEmulator/issues/145) | [Wenquxing NC1020](wqx.webp) | [NC1020 hardware reference](https://github.com/AloysHF/WQXEmu/blob/285211bb4fe1e9a23e16c49d06151012c7de7628/res/NC1020.png) | Original ImageGen illustration of the open NC1020. |
+| Sharp Zaurus | [SL-C3000](zaurus.webp) | [TRIsoft SL-C3000](https://www.trisoft.de/pics/slc3000_4.jpg) | Generated illustration based on the open silver handheld. |
 
 The BBK 4988 illustration used this prompt with the linked product photograph:
 

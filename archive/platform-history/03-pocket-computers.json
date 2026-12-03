@@ -690,6 +690,58 @@
           "article": "文曲星 NC1020 像一本小记事簿，翻盖后，蓝色数字键上方的单色屏幕能同时显示时钟和月历。进入游戏菜单，可以从电子宠物、迷宫、华容道等十项中选择。另一个菜单通往闪存里的应用程序。在《黄金英雄坛说》中，玩家先挑选人物的面孔，再用字母键输入名字。"
         }
       }
+    },
+    {
+      "id": "zaurus",
+      "device": "Sharp Zaurus SL-C3000",
+      "year": "2004",
+      "maker": "Sharp",
+      "country": "JP",
+      "image": "design-concepts/platform-stickers/zaurus.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.trisoft.de/en_slc3000.htm",
+        "https://www.trisoft.de/en_c3000howto.htm",
+        "https://github.com/roge-rm/frond/tree/v0.21.0"
+      ],
+      "specs": {
+        "display": "640 × 480 px",
+        "media": "4 GB Microdrive"
+      },
+      "copy": {
+        "en": {
+          "headline": "A desktop that fit in two hands",
+          "article": "Open the SL-C3000 and a miniature keyboard sits under a wide screen. Turn the screen around, fold it flat and the same machine becomes a stylus-operated tablet. Sharp put a four-gigabyte Microdrive inside. Its Linux desktop, Qtopia, could launch games from little IPK packages. In Same, two taps on a group of coloured stones clear it and let the columns tumble together."
+        },
+        "ru": {
+          "headline": "Компьютер для двух ладоней",
+          "article": "У SL-C3000 под широким экраном пряталась миниатюрная клавиатура. Если развернуть экран и сложить корпус, получался планшет со стилусом. Внутри помещался четырёхгигабайтный диск Microdrive. Игры для рабочего стола Qtopia распространялись в пакетах IPK. В Same двумя касаниями можно убрать группу одноцветных камней и посмотреть, как сдвинутся столбцы."
+        },
+        "fr": {
+          "headline": "Un bureau au creux des mains",
+          "article": "Sous l’écran du SL-C3000 se cache un clavier miniature. On peut retourner l’écran et le rabattre pour jouer au stylet. Le Microdrive de quatre gigaoctets accueille Linux et le bureau Qtopia. Dans Same, deux pressions du stylet font disparaître un groupe de pierres de la même couleur."
+        },
+        "de": {
+          "headline": "Ein Schreibtisch für zwei Hände",
+          "article": "Unter dem drehbaren Bildschirm des SL-C3000 liegt eine kleine Tastatur. Zugeklappt lässt sich das Gerät mit dem Stift bedienen. Ein vier Gigabyte großes Microdrive speichert das Linux-System mit der Oberfläche Qtopia. In Same verschwinden gleichfarbige Steine nach zweimaligem Antippen."
+        },
+        "es": {
+          "headline": "Un escritorio entre las manos",
+          "article": "Bajo la pantalla giratoria del SL-C3000 hay un pequeño teclado. Al plegarla hacia fuera se puede jugar con el lápiz. Un Microdrive de cuatro gigabytes aloja Linux y el escritorio Qtopia. En Same, dos toques eliminan un grupo de piedras del mismo color."
+        },
+        "pt-BR": {
+          "headline": "Um computador nas mãos",
+          "article": "Sob a tela giratória do SL-C3000 há um pequeno teclado. Ao dobrar a tela para fora, dá para jogar com a caneta. Um Microdrive de quatro gigabytes abriga o Linux e a interface Qtopia. Em Same, dois toques eliminam um grupo de pedras da mesma cor."
+        },
+        "ja": {
+          "headline": "手のひらサイズのデスクトップ",
+          "article": "SL-C3000の画面を開くと小さなキーボードが現れる。画面を回して折りたためば、ペンで遊べるタブレットになる。4GBのマイクロドライブを内蔵し、Linux上でQtopiaが動く。Sameでは同じ色の石の集まりをペンで二度タップすると、石が消えて列が詰まる。"
+        },
+        "zh-CN": {
+          "headline": "捧在手里的桌面",
+          "article": "打开 SL-C3000，宽屏下方是一副迷你键盘。把屏幕转过来折平，就能用触笔玩游戏。机身里装有四吉字节的微型硬盘，运行 Linux 和 Qtopia 桌面。在 Same 中，用笔点两下就能消除相连的同色石块。"
+        }
+      }
     }
   ]
 }

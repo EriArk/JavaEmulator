@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - Sharp Zaurus SL-C3000
+
+**Unreleased, private Retroid build.** Added native Qtopia game import, a firmware picker, stylus and controller input and per-game resume. Library backups store the occupied areas of the 4 GB Microdrive. Same and zTappy ran on Retroid. [Checks and screenshots](docs/checks/2026-12-04-zaurus.md)
+
 ## 2026-12-04 - TI-Nspire CX runtime check
 
 **Local experiment.** Prepared a CX flash image from the official update and ran a serial diagnostic on Retroid with the Android ARM64 Firebird interpreter. Five native game files are ready for the Boot1-dependent gameplay check. [Evidence](docs/checks/2026-12-04-nspire.md)

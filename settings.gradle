@@ -229,6 +229,10 @@ if (providers.gradleProperty('wqxProbe').orNull == 'true') {
     include ':wqx-probe'
     project(':wqx-probe').projectDir = file('engines/wqx/bridge')
 }
+if (providers.gradleProperty('zaurusProbe').orNull == 'true') {
+    include ':zaurus-probe'
+    project(':zaurus-probe').projectDir = file('engines/zaurus/bridge')
+}
 if (providers.gradleProperty('bbkProbe').orNull == 'true') {
     include ':bbk-probe'
     project(':bbk-probe').projectDir = file('engines/bbk/bridge')

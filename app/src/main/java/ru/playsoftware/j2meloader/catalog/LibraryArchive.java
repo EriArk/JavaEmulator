@@ -130,6 +130,22 @@ public final class LibraryArchive {
         if (path.startsWith("converted/") && !Arrays.asList("res.jar", "converted.dex.conf",
                 AdditionalGames.MANIFEST, "game.mpn", SourceHints.FILE).contains(file.getName())
                 && !Arrays.asList(ru.playsoftware.j2meloader.applist.GameArtwork.FILES).contains(file.getName())) return;
+        if (path.matches("zaurus/packages/[0-9a-f]{64}/machine/microdrive\\.img")) {
+            File compact = File.createTempFile("zaurus-backup-", ".tmp");
+            long modified = file.lastModified();
+            try {
+                ZaurusDiskBackup.encode(file, compact);
+                if (file.lastModified() != modified) throw new IOException("Zaurus disk changed during backup");
+                packFile(compact, path.substring(0,path.lastIndexOf('/') + 1) + ZaurusDiskBackup.PORTABLE, zip, hashes);
+            } finally { compact.delete(); }
+            return;
+        }
+        if (file.getName().equals(ZaurusDiskBackup.PORTABLE) && new File(file.getParentFile(),"microdrive.img").isFile()
+                && path.startsWith("zaurus/packages/")) return;
+        packFile(file, path, zip, hashes);
+    }
+
+    private void packFile(File file, String path, ZipOutputStream zip, JsonObject hashes) throws IOException {
         if (++files > MAX_FILES) throw LibraryTransferFailure.of(R.string.library_transfer_import_limit,"Too many backup files");
         long length = file.length(), modified = file.lastModified(), written = 0;
         java.security.MessageDigest digest = digest();

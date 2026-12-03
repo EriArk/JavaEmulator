@@ -616,6 +616,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 41: return R.string.platform_files_tiger;
             case 49: return R.string.platform_files_zodiac;
             case 48: return R.string.platform_files_newton;
+            case 78: return R.string.platform_files_zaurus;
             case 77: return R.string.platform_files_wqx;
             case 76: return R.string.platform_files_bbk;
             case 74: return R.string.platform_files_spmp8000;
@@ -714,7 +715,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         } else if (!platformHome && platform == 76) {
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); pickBbkFirmware(); });
-        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73 || platform == 74 || platform == 77)) {
+        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73 || platform == 74 || platform == 77 || platform == 78)) {
             int selectedPlatform = platform;
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); pickHandheldFiles(selectedPlatform, true, null); });
@@ -1749,6 +1750,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 78 ? getString(R.string.platform_files_zaurus)
                 : platform == 77 ? getString(R.string.platform_files_wqx)
                 : platform == 76 ? getString(R.string.platform_files_bbk)
                 : platform == 75 ? getString(R.string.platform_files_lavax)

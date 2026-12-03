@@ -79,6 +79,7 @@ android {
         buildConfigField 'boolean', 'MYTHROAD_PROBE', 'false'
         buildConfigField 'boolean', 'COOLBAR_PROBE', 'false'
         buildConfigField 'boolean', 'LAVAX_PROBE', 'false'
+        buildConfigField 'boolean', 'ZAURUS_PROBE', 'false'
         buildConfigField 'boolean', 'WQX_PROBE', 'false'
         buildConfigField 'boolean', 'BBK_PROBE', 'false'
         buildConfigField 'boolean', 'SPMP8000_PROBE', 'false'
@@ -775,6 +776,11 @@ if (findProject(':wqx-probe') != null) {
     dependencies.add('debugImplementation', project(':wqx-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/wqx/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'WQX_PROBE', 'true'
+}
+if (findProject(':zaurus-probe') != null) {
+    dependencies.add('debugImplementation', project(':zaurus-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/zaurus/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'ZAURUS_PROBE', 'true'
 }
 if (findProject(':bbk-probe') != null) {
     dependencies.add('debugImplementation', project(':bbk-probe'))

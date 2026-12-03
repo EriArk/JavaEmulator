@@ -41,6 +41,8 @@ public final class PlatformControls {
     }
     private static Button[] row(Button... buttons) { return buttons; }
 
+    private static final PlatformControls ZAURUS = new PlatformControls("zaurus", true,
+            row(b(KEY_FIRE,"OK"), b(KEY_SOFT_RIGHT,"Cancel")), row(b(KEY_SOFT_LEFT,"Menu"), b('5',"Space")));
     private static final PlatformControls WQX = new PlatformControls("wqx", true,
             row(b(KEY_FIRE,"Enter"), b(KEY_SOFT_RIGHT,"Esc")), row(b('9',"Games"), b('7',"Apps")),
             row(b(KEY_SOFT_LEFT,"F1"), b('5',"F4")), row(b('*',"PgUp"), b('#',"PgDn")));
@@ -252,6 +254,7 @@ public final class PlatformControls {
             case "gp2x": return GP2X;
             case "zeebo": return ZEEBO;
             case "brew": case "mre": case "kaios": return KEYPAD;
+            case "zaurus": return ZAURUS;
             case "wqx": return WQX;
             case "bbk": return BBK;
             case "lavax": return LAVA;

@@ -4,7 +4,7 @@
 
 Short, readable historical portraits for AbyssME's platform gallery. The style is deliberately restrained: **one device image, one headline, one compact paragraph, and a few facts** — closer to a *Gran Turismo 7* vehicle description than an encyclopedia page.
 
-**2026-12-04 inventory.** The NC1020 brings the gallery to 76 exhibits in eight languages (608 localized articles).
+**2026-12-04 inventory.** The NC1020 and Sharp Zaurus bring the gallery to 77 exhibits in eight languages (616 localized articles).
 
 **2026-12-03 inventory.** BBK A-Series brings the gallery to 75 exhibits in eight languages (600 localized articles).
 
@@ -16,7 +16,7 @@ Short, readable historical portraits for AbyssME's platform gallery. The style i
 | --- | --- | ---: |
 | [01-public.json](01-public.json) | Java ME, Mophun, Symbian/S60, N-Gage | 4 |
 | [02-phone-runtimes.json](02-phone-runtimes.json) | WIPI/SKVM, MRE, Flash Lite, webOS, Firefox OS, KaiOS, J-SKY, DoJa / i-mode, Tizen Mobile, Star, EZplus, Qualcomm BREW, BlackBerry OS, Siemens / BenQ-Siemens, Windows Phone 7, Samsung bada, Danger Hiptop, SnowFish / STEP, Mythroad / Sky-Mobi MRP, Coolbar / CBE, In-Fusio ExEn | 21 |
-| [03-pocket-computers.json](03-pocket-computers.json) | Palm OS, Pocket PC, early iPhone OS, Atari Portfolio, Psion, Newton, Zodiac, Nokia Communicator, Maemo 5, MeeGo Harmattan, Sailfish OS, BBK A-Series, Wenquxing NC1020 | 13 |
+| [03-pocket-computers.json](03-pocket-computers.json) | Palm OS, Pocket PC, early iPhone OS, Atari Portfolio, Psion, Newton, Zodiac, Nokia Communicator, Maemo 5, MeeGo Harmattan, Sailfish OS, BBK A-Series, Wenquxing NC1020, Sharp Zaurus | 14 |
 | [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, P/ECE, GP32, Supervision, Mega Duck, GP2X, Wiz, Caanoo, GVM / GNEX, Letcool N350JP | 11 |
 | [05-handhelds-b.json](05-handhelds-b.json) | Cybiko, Gamate, GameKing, Gizmondo, Hartung, Epoch, Microvision, Brick Game, Tamagotchi, Game & Watch, Tiger LCD, R-Zone, Game.com, Playdate, V.Smile, Leapster, Zeebo | 17 |
 | [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy, Gamebuino, Pokitto, Thumby, Thumby Color, ESPboy, MakeCode Arcade, PewPew, PicoPad, Pimoroni PicoSystem | 10 |
