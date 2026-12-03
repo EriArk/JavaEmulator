@@ -15,10 +15,11 @@ if [[ ! -e "$core/.git" ]]; then
     git -C "$core" checkout --quiet --detach FETCH_HEAD
 fi
 [[ $(git -C "$core" rev-parse HEAD) == "$revision" ]]
-patch="$engine/patches/compatible-bitmaps.patch"
-if ! git -C "$core" apply --reverse --check "$patch" 2>/dev/null; then
-    git -C "$core" apply "$patch"
-fi
+for patch in "$engine/patches/compatible-bitmaps.patch" "$engine/patches/handset-bitmap-start.patch"; do
+    if ! git -C "$core" apply --reverse --check "$patch" 2>/dev/null; then
+        git -C "$core" apply "$patch"
+    fi
+done
 toolchain="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64"
 export CC_aarch64_linux_android="$toolchain/bin/aarch64-linux-android29-clang"
 export CXX_aarch64_linux_android="$toolchain/bin/aarch64-linux-android29-clang++"

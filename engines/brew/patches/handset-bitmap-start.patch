@@ -1,0 +1,56 @@
+--- a/src/session.rs
++++ b/src/session.rs
+@@ -583,7 +583,7 @@
+         midi_policy: crate::audio::MidiBackend,
+     ) -> Result<Self, StartError> {
+         Self::start_inner_with_storage_geometry_policy(path, portas, serial, placa, contexto,
+-            z_wheel, storage, instalados, midi_policy, None)
++            z_wheel, storage, instalados, midi_policy, None, false)
+     }
+ 
+     /// Caminho experimental de aparelho: geometria explícita e saves sempre no overlay.
+@@ -593,16 +593,26 @@
+         storage: &StoragePaths,
+         contexto: Option<std::sync::Arc<glow::Context>>,
+     ) -> Result<Self, StartError> {
++        Self::start_handset_with_bitmap_background(path, geometry, storage, contexto, false)
++    }
++
++    pub fn start_handset_with_bitmap_background(
++        path: &Path,
++        geometry: crate::handset::types::DisplayGeometry,
++        storage: &StoragePaths,
++        contexto: Option<std::sync::Arc<glow::Context>>,
++        black_compatible_bitmaps: bool,
++    ) -> Result<Self, StartError> {
+         Self::start_inner_with_storage_geometry_policy(path, None, None, contexto.is_some(),
+             contexto, crate::config::ZWheel::default(), storage, &[],
+-            crate::audio::MidiBackend::Auto, Some(geometry))
++            crate::audio::MidiBackend::Auto, Some(geometry), black_compatible_bitmaps)
+     }
+ 
+     /// Instala o catálogo antes de START; a lista não é descoberta durante o quadro.
+     pub fn start_handset_with_storage_installed(path:&Path,geometry:crate::handset::types::DisplayGeometry,
+         storage:&StoragePaths,contexto:Option<std::sync::Arc<glow::Context>>,installed:&[(u32,String)])->Result<Self,StartError>{
+         Self::start_inner_with_storage_geometry_policy(path,None,None,contexto.is_some(),contexto,
+-            crate::config::ZWheel::default(),storage,installed,crate::audio::MidiBackend::Auto,Some(geometry))
++            crate::config::ZWheel::default(),storage,installed,crate::audio::MidiBackend::Auto,Some(geometry),false)
+     }
+     fn start_inner_with_storage_geometry_policy(
+         path: &Path,
+@@ -615,6 +625,7 @@
+         instalados: &[(u32, String)],
+         midi_policy: crate::audio::MidiBackend,
+         geometry: Option<crate::handset::types::DisplayGeometry>,
++        black_compatible_bitmaps: bool,
+     ) -> Result<Self, StartError> {
+         // Caminho escolhido no frontend, antes de extrair: é ele que identifica o conteúdo.
+         let conteudo = path;
+@@ -680,6 +691,7 @@
+                 .map_err(|error| StartError::NotLoadable(error.to_string()))?,
+             None => Machine::new_with_storage_policy(cpu, module, root, storage, save_root, midi_policy),
+         };
++        machine.black_compatible_bitmaps = black_compatible_bitmaps;
+         let handset_identity = geometry.map(|_| {
+             use sha2::{Digest,Sha256};
+             // Vazio registra ausência real de MIF. Só perfis de executável

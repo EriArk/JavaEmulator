@@ -59,19 +59,28 @@ pub extern "system" fn Java_io_github_eriark_abyssme_brew_BrewCore_open(
             .map_err(|e| e.to_string())?
         } else {
             let package = launch::read(&path).map_err(|e| e.to_string())?;
-            let geometry = display::automatic(&package.module_sha256, &path).geometry;
-            let mut session = Session::start_handset_with_storage(&path, geometry, &storage, None)
-                .map_err(|e| e.to_string())?;
-            // This module composes its opaque maze in a blank compatible bitmap.
+            // Rush Marine's two handset editions use different artwork and both
+            // draw transparent PNGs onto sprite sheets keyed to black.
+            let rush_marine_size = match package.module_sha256.as_str() {
+                "682fdc7608fdc9846a95119e9ede4ce3d33227384b6e59908deb713d17496302" => Some((176, 220)), // 1.0.7
+                "e6335ec88581199227aeaba40412bd53c61ed4c80f95b07c02d575b36c156840" => Some((128, 160)), // 1.1.11
+                _ => None,
+            };
+            let mut geometry = display::automatic(&package.module_sha256, &path).geometry;
+            if let Some((width, height)) = rush_marine_size {
+                geometry.width = width;
+                geometry.height = height;
+            }
+            // Pac-Man also needs a black initial buffer for its opaque maze.
             let black = match background {
                 1 => true,
                 2 => false,
-                _ => package.module_sha256.eq_ignore_ascii_case(
+                _ => rush_marine_size.is_some() || package.module_sha256.eq_ignore_ascii_case(
                     "326b120e0af36ab50824159b3ad301bbe3b10e564730dfaa08ceaef4edec46a7",
                 ),
             };
-            session.set_black_compatible_bitmaps(black);
-            session
+            Session::start_handset_with_bitmap_background(&path, geometry, &storage, None, black)
+                .map_err(|e| e.to_string())?
         };
         let width = session.screen().width() as usize;
         let height = session.screen().height() as usize;
