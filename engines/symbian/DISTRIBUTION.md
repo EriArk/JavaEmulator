@@ -25,6 +25,7 @@ dependencies; their presence does not mean that they are linked into the APK.
 - Guest patch DLLs/maps come from EKA2L1's `src/patch`, with matching GPL source
   and SDK build scripts. They are replacement shims, not a bundled phone ROM.
   The desktop Symbian SDK/toolchain is not redistributed by this project.
+  The two SCDV screen drivers have a separate [source revision and rebuild notes](scdv/README.md).
 - Only guest DLLs/maps, compatibility YAML and base GLES shaders are copied from
   upstream generated assets. Lua scripts, optional upscale shaders, font copies,
   Git metadata, build files and original SF2/HSB banks are excluded from APKs.

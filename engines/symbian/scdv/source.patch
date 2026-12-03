@@ -1,0 +1,179 @@
+--- a/src/patch/scdv/src/drawdvc24.cpp
++++ b/src/patch/scdv/src/drawdvc24.cpp
+@@ -46,13 +46,7 @@
+     if (aX + aLength > LongWidth())
+         PanicAtTheEndOfTheWorld();
+
+-    TUint8 *pixelStart = GetPixelStartAddress(aX, aY);
+-    TInt iterator = 0;
+-
+-    while (iterator < aLength) {
+-        Mem::Copy(reinterpret_cast<TUint8 *>(aBuffer) + iterator * 3, pixelStart, 3);
+-        pixelStart += 3;
+-    }
++    Mem::Copy(aBuffer, GetPixelStartAddress(aX, aY), aLength * 3);
+ }
+
+ void CFbsTwentyfourBitDrawDevice::WriteRgbToAddress(TUint8 *aAddress, TUint8 aRed, TUint8 aGreen, TUint8 aBlue, CGraphicsContext::TDrawMode aDrawMode) {
+--- a/src/patch/scdv/src/drawdvc32.cpp
++++ b/src/patch/scdv/src/drawdvc32.cpp
+@@ -49,13 +49,7 @@
+     if (aX + aLength > LongWidth())
+         PanicAtTheEndOfTheWorld();
+
+-    TUint8 *pixelStart = GetPixelStartAddress(aX, aY);
+-    TInt iterator = 0;
+-
+-    while (iterator < aLength) {
+-        Mem::Copy(reinterpret_cast<TUint8 *>(aBuffer) + iterator * 4, pixelStart, 4);
+-        pixelStart += 4;
+-    }
++    Mem::Copy(aBuffer, GetPixelStartAddress(aX, aY), aLength * 4);
+ }
+
+ // Write functions
+@@ -101,6 +95,16 @@
+     aAddress[3] = (~aAddress[3]) & aAlpha;
+ }
+
++static inline void BlendColor24(TUint32 *aColorWord, TUint32 aColor24, TUint32 aAlpha) {
++    TUint32 rb = (*aColorWord & 0xFF00FF);
++    TUint32 g = (*aColorWord & 0x00FF00);
++
++    rb += ((aColor24 & 0xff00ff) - rb) * aAlpha >> 8;
++    g += ((aColor24 & 0x00ff00) - g) * aAlpha >> 8;
++
++    *aColorWord = (*aColorWord & 0xFF000000) | (rb & 0xff00ff) | (g & 0xff00) | 0x01000000;
++}
++
+ static void WriteRgb32ToAddressBlend(TUint8 *aAddress, TUint8 aRed, TUint8 aGreen, TUint8 aBlue, TUint8 aAlpha) {
+     // NOTE (pent0): Some games gives zero alpha, because alpha blending was not documented before.
+     // So if we see a zero alpha, we should only write RGB. This is a hack.
+@@ -109,17 +113,7 @@
+         return;
+     }
+
+-    TUint32 *colorWord = reinterpret_cast<TUint32 *>(aAddress);
+-    TUint32 color24 = aBlue | (aGreen << 8) | (aRed << 16);
+-
+-    TUint32 rb = (*colorWord & 0xFF00FF);
+-    TUint32 g = (*colorWord & 0x00FF00);
+-
+-    rb += ((color24 & 0xff00ff) - rb) * aAlpha >> 8;
+-    g += ((color24 & 0x00ff00) - g) * aAlpha >> 8;
+-
+-    *colorWord &= ~0xFFFFFF;
+-    *colorWord |= ((rb & 0xff00ff) | (g & 0xff00)) | (0x01000000);
++    BlendColor24(reinterpret_cast<TUint32 *>(aAddress), aBlue | (aGreen << 8) | (aRed << 16), aAlpha);
+ }
+
+ static void WriteRgb32ToAddressUNIMPL(TUint8 *aAddress, TUint8 aRed, TUint8 aGreen, TUint8 aBlue, TUint8 aAlpha) {
+@@ -245,6 +239,31 @@
+     if (aX + aLength > LongWidth())
+         PanicAtTheEndOfTheWorld();
+
++    // Blits come through here for every pixel, so the common modes skip the per-pixel call.
++    // Both loops produce exactly what writeFunc would.
++    if (writeFunc == WriteRgb32ToAddressAlpha) {
++        Mem::Copy(pixelAddress, aBuffer, aLength * 4);
++        return;
++    }
++
++    if (writeFunc == WriteRgb32ToAddressBlend) {
++        TUint32 *pixelWord = reinterpret_cast<TUint32 *>(pixelAddress);
++        const TUint32 *bufferEnd = aBuffer + aLength;
++
++        for (const TUint32 *source = aBuffer; source < bufferEnd; source++, pixelWord++) {
++            const TUint32 color = *source;
++            const TUint32 alpha = color >> 24;
++
++            if (alpha == 255 || alpha == 0) {
++                *pixelWord = color | 0xFF000000;
++            } else {
++                BlendColor24(pixelWord, ((color >> 16) & 0xFF) | (color & 0xFF00) | ((color & 0xFF) << 16), alpha);
++            }
++        }
++
++        return;
++    }
++
+     for (TInt x = aX; x < aX + aLength; x++) {
+         // Try to reduce if calls pls
+         writeFunc(pixelAddress, buffer8[0], buffer8[1], buffer8[2], buffer8[3]);
+--- a/src/patch/scdv/src/drawdvcb.cpp
++++ b/src/patch/scdv/src/drawdvcb.cpp
+@@ -31,13 +31,7 @@
+     if (aX + aLength > LongWidth())
+         PanicAtTheEndOfTheWorld();
+
+-    TUint8 *pixelStart = GetPixelStartAddress(aX, aY);
+-    TInt iterator = 0;
+-
+-    while (iterator < aLength) {
+-        Mem::Copy(reinterpret_cast<TUint8 *>(aBuffer) + iterator * iByteCount, pixelStart, 2);
+-        pixelStart += iByteCount;
+-    }
++    Mem::Copy(aBuffer, GetPixelStartAddress(aX, aY), aLength * iByteCount);
+ }
+
+ void CFbsDrawDeviceByteBuffer::WriteRgb(TInt aX, TInt aY, TRgb aColor, CGraphicsContext::TDrawMode aDrawMode) {
+--- a/src/patch/scdv/src/drawdvcscr.cpp
++++ b/src/patch/scdv/src/drawdvcscr.cpp
+@@ -79,16 +79,21 @@
+         return 1 | 2 | 4 | 8;                                                     \
+     }                                                                             \
+     TBool name::SetDeviceOrientation(TUint aOrientation) {                        \
+-        TOrientation orientation;                                                 \
+-        switch (aOrientation) {                                                   \
+-        case 1: orientation = EOrientationNormal; break;                          \
+-        case 2: orientation = EOrientationRotate90; break;                        \
+-        case 4: orientation = EOrientationRotate180; break;                       \
+-        case 8: orientation = EOrientationRotate270; break;                       \
+-        default: return EFalse;                                                   \
++        if ((aOrientation != 1) && (aOrientation != 2) && (aOrientation != 4)     \
++            && (aOrientation != 8)) {                                             \
++            return EFalse;                                                        \
+         }                                                                         \
+-        if (!base::SetOrientation(orientation)) {                                 \
+-            return EFalse;                                                       \
++        /* The surface itself turns: size and rows follow the rotated */          \
++        /* framebuffer rather than a software-rotated graphics orientation. */    \
++        if (IsFlippedOrientation(aOrientation)                                    \
++            != IsFlippedOrientation(iDeviceOrientation)) {                        \
++            base::SetSize(TSize(iSize.iHeight, iSize.iWidth));                    \
++            const TInt dataStride = ScreenDeviceDataStride(iScreenNumber,         \
++                iDisplayMode, iSize);                                             \
++            if (dataStride != -1) {                                               \
++                iScanLineWords = dataStride >> 2;                                 \
++                iLongWidth = dataStride >> 2;                                     \
++            }                                                                     \
+         }                                                                         \
+         iDeviceOrientation = aOrientation;                                        \
+         return ETrue;                                                             \
+--- a/src/patch/scdv/src/drawdvcscr.h
++++ b/src/patch/scdv/src/drawdvcscr.h
+@@ -26,6 +26,13 @@
+ #include "drawdvc16.h"
+ #include "drawdvc32.h"
+
++// Returns -1 when the device should pack its rows itself.
++TInt ScreenDeviceDataStride(const TUint32 aScreenNo, const TDisplayMode aMode, const TSize &aSize);
++
++inline TBool IsFlippedOrientation(const TUint aDeviceOrientation) {
++    return (aDeviceOrientation & (2 | 8)) != 0;
++}
++
+ #define SCRDVC_DECL()                                                     \
+     TUint32 iScreenNumber;                                                \
+     TUint iDeviceOrientation;                                             \
+--- a/src/patch/scdv/src/instantiate.cpp
++++ b/src/patch/scdv/src/instantiate.cpp
+@@ -105,7 +105,7 @@
+
+ // Only 32-bit framebuffer rows are ever padded, and the narrower devices reject a stride
+ // that is not a multiple of their pixel group, so leave those to work out their own.
+-static TInt ScreenDeviceDataStride(const TUint32 aScreenNo, const TDisplayMode aMode, const TSize &aSize) {
++TInt ScreenDeviceDataStride(const TUint32 aScreenNo, const TDisplayMode aMode, const TSize &aSize) {
+     switch (aMode) {
+     case EColor16MUAlter:
+     case EColor16MAAlter:

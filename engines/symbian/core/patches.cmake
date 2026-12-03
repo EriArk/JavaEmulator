@@ -594,3 +594,5 @@ abyss_replace_once(io_patched [=[            // Iterates through key capture req
             }
 ]=] "")
 abyss_patch_source(epocservs "src/window/io.cpp" "${io_original}" "${io_patched}")
+
+include("${CMAKE_CURRENT_LIST_DIR}/zda.cmake")

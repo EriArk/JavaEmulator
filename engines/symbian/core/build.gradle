@@ -55,6 +55,10 @@ android {
         dependsOn "externalNativeBuild${variant}"
         from(new File(upstream, 'src/emu/android/app/src/main/assets')) {
             include 'patch/*.dll', 'patch/*.map', 'patch/*.inf', 'compat/*.yml', 'resources/*.vert', 'resources/*.frag'
+            exclude 'patch/scdv_general.dll', 'patch/scdv_v81a.dll'
+        }
+        from('../scdv') {
+            include 'patch/scdv_general.dll', 'patch/scdv_v81a.dll'
         }
         into layout.buildDirectory.dir("curated-assets/${variant.toLowerCase()}")
     }

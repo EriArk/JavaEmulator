@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - Xump for Symbian startup
+
+**Unreleased, tested on Retroid.** Updated guest screen drivers correct a scanline read past the end of the N95 framebuffer. The Symbian engine can now read a game’s named resources directly from its ZDA archives. Xump started from its original SISX and accepted directional input in level 1. [Device check and remaining audio limitation](docs/checks/2026-12-03-symbian-xump.md)
+
 ## 2026-12-03 - N95 cold launch and LCD verification
 
 **Verified on the private Retroid build.** Frozen Bubble and the Age of Empires III N-Gage trial continued accepting game input after LCD Soft, LCD Classic, Undo and a return to Original. Xump for Symbian failed during startup in two separate processes. [Game editions, screenshots and fault details](docs/checks/2026-12-02-ngage-cold-launch.md#december-3-cold-launches-on-n95)

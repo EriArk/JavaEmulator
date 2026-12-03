@@ -28,7 +28,9 @@ The private Retroid build selects the native handset resolution and sprite backg
 
 The private Retroid build now gives Avkon applications the selected firmware layout. On the Nokia N95, the landscape edition of Frozen Bubble shows both edges of the board and 3D Minigolf shows the entire first hole with both softkeys at 320 × 240. On the Nokia 5800, Fruitaholic accepted touch input and opened its board at 640 × 360. The portrait edition of Frozen Bubble still needs Original for its complete playfield. [Guest windows, screenshots and restart checks](checks/2026-12-03-symbian-gameplay-geometry.md#fix-and-device-verification)
 
-On the N95, Frozen Bubble accepted shots after both LCD preset changes, and the Age of Empires III N-Gage trial reached its first mission after a cold launch from the library. Xump for Symbian hit a repeatable guest fault during startup. The original title from #48 remains unidentified. [Cold launches and LCD checks](checks/2026-12-02-ngage-cold-launch.md#december-3-cold-launches-on-n95)
+On the N95, Frozen Bubble accepted shots after both LCD preset changes, and the Age of Empires III N-Gage trial reached its first mission after a cold launch from the library. The original title from #48 remains unidentified. [Cold launches and LCD checks](checks/2026-12-02-ngage-cold-launch.md#december-3-cold-launches-on-n95)
+
+Xump for Symbian now starts on the N95 from the publisher’s original SISX. On Retroid the character moved across the first board and fell when steered off the path. The tested edition remains silent. [Startup fixes, screenshot and sound findings](checks/2026-12-03-symbian-xump.md)
 
 ## Java ME touch-game profiles (2026-12-03)
 

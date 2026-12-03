@@ -6,7 +6,9 @@ import android.database.Cursor;
 import android.provider.OpenableColumns;
 import java.io.*;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.zip.ZipEntry;
@@ -53,6 +55,22 @@ public final class SymbianFiles {
         if (entries != null && entries.length > 0) {
             if (!target.isDirectory() && !target.mkdirs()) throw new SystemFailure(SystemFailure.Code.IMPORT_CANNOT_CREATE_ENGINE_DIRECTORY);
             for (String child : entries) copyAssets(context, asset + "/" + child, new File(target, child));
+        } else if (asset.equals("patch/scdv_general.dll") || asset.equals("patch/scdv_v81a.dll")) {
+            // These small guest drivers are supplied by the APK on every phone.
+            byte[] driver;
+            try (InputStream input = context.getAssets().open(asset)) {
+                driver = org.apache.commons.io.IOUtils.toByteArray(input);
+            }
+            if (target.isFile() && target.length() == driver.length
+                    && Arrays.equals(driver, Files.readAllBytes(target.toPath()))) return;
+            File pending = File.createTempFile("scdv-", ".pending", target.getParentFile());
+            try {
+                Files.write(pending.toPath(), driver);
+                Files.move(pending.toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE,
+                        StandardCopyOption.REPLACE_EXISTING);
+            } finally {
+                Files.deleteIfExists(pending.toPath());
+            }
         } else if (!target.exists()) {
             try (InputStream input = context.getAssets().open(asset)) {
                 Files.copy(input, target.toPath());
