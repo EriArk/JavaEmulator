@@ -148,6 +148,22 @@ class CodTests(unittest.TestCase):
         self.assertEqual(target["image"].getpixel((2, 2)), (0, 0, 255))
         self.assertEqual(target["image"].getpixel((3, 1)), (0, 0, 255))
 
+    def test_cleanup_handler_rethrows_original_guest_object_and_location(self):
+        from types import SimpleNamespace
+        from midp_host import GuestException, Instance
+        from run_cod import Runtime
+
+        # aload_0, athrow, then a catch-all handler with another athrow.
+        code = bytes([0x3F, 0xBC, 0xBC])
+        method = SimpleNamespace(owner="Screen", name="paint", end=len(code), parameters=1)
+        guest = SimpleNamespace(code=code, methods={0: method},
+                                handlers=lambda method, pc: [(None, 2)] if pc == 1 else [])
+        error = Instance("java.lang.ArrayIndexOutOfBoundsException", {"message": "3"})
+        with self.assertRaises(GuestException) as caught:
+            Runtime([], 1, 1).execute(guest, 0, [error])
+        self.assertIs(caught.exception.value, error)
+        self.assertEqual(caught.exception.__notes__, ["Screen.paint at 0x0001", "Screen.paint at 0x0002"])
+
     def test_long_division_uses_java_rounding_and_overflow(self):
         from types import SimpleNamespace
         from run_cod import Runtime

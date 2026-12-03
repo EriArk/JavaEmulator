@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - BlackBerry error reporting
+
+**Unreleased, private Retroid build.** BlackBerry COD error messages now identify the original guest routine even after a cleanup handler rethrows the error. Verified Fang Island gameplay on Retroid. [Compatibility check](docs/checks/2026-11-29-blackberry.md#fang-island-and-guest-exception-reporting)
+
 ## 2026-12-03 - Palm OS control panel
 
 **Unreleased, private Retroid build.** The optional panel below the Palm display brings back the printed Graffiti area, application buttons and hardware navigation for the emulated model. Tap **abc** or **123** for keyboard entry. [Device checks](docs/checks/2026-11-21-palm.md#palm-control-panel)

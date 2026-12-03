@@ -36,6 +36,8 @@ The submitted BREW 1.0.7 ZIP with an opaque manifest reached the sea stage on Re
 
 The Storm version now exits cleanly to the library. An assisted host check restored the first completion flag and stage map after restart. The BREW handset build retained its game-written progress file on Retroid. An extended Storm host run also reported a repaint exception. [Storm exit and progress](checks/2026-11-29-blackberry.md#rush-marine-exit-and-progress) · [BREW cold launch](checks/2026-11-29-brew.md#rush-marine-progress-after-a-cold-launch)
 
+On Retroid the original Storm COD entered Fang Island. The intermittent index 3 failure remains open. The private build now reports the original guest routine when a cleanup handler rethrows an exception. [Fang Island checks](checks/2026-11-29-blackberry.md#fang-island-and-guest-exception-reporting)
+
 ## Symbian guest screen checks (2026-12-03)
 
 The private Retroid build now gives Avkon applications the selected firmware layout. On the Nokia N95, the landscape edition of Frozen Bubble shows both edges of the board and 3D Minigolf shows the entire first hole with both softkeys at 320 × 240. On the Nokia 5800, Fruitaholic accepted touch input and opened its board at 640 × 360. On the first tee in 3D Minigolf, both modes show the same course landmarks with a different shape. [First-tee comparison](checks/2026-12-03-symbian-gameplay-geometry.md#3d-minigolf-camera-comparison)

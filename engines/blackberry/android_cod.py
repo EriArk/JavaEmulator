@@ -11,7 +11,7 @@ from pathlib import Path
 
 from cod_runtime import Module, word
 from inspect_cod import inspect, modules_in
-from midp_host import SessionEnded
+from midp_host import GuestException, SessionEnded
 from run_cod import Runtime, start_application
 
 
@@ -110,6 +110,12 @@ def play(path, database, width, height, device):
             vm.callback(vm.threads.pop(0), "run")
     except SessionEnded:
         pass
+    except GuestException as exc:
+        # Chaquopy forwards the message to the Android error dialog.
+        sites = getattr(exc, "__notes__", ())
+        if sites:
+            raise RuntimeError(f"{exc} in {sites[0]}") from exc
+        raise
     finally:
         if hasattr(vm, "stores"):
             vm.stores.db.close()

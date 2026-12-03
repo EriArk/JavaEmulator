@@ -37,9 +37,15 @@ def transform_region(source, x, y, width, height, transform):
 
 
 class GuestException(Exception):
-    def __init__(self, name, message=""):
-        super().__init__(message or name)
-        self.value = Instance(name, {"message": message})
+    def __init__(self, throwable, message=""):
+        if isinstance(throwable, Instance):
+            self.value = throwable
+        else:
+            self.value = Instance(throwable, {"message": message})
+        detail = self.value.fields.get("message")
+        super().__init__(f"{self.value.name}: {detail}" if detail else self.value.name)
+        for site in getattr(self.value, "throw_sites", ()):
+            self.add_note(site)
 
     def matches(self, caught):
         parents = {

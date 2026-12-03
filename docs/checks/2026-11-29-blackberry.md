@@ -64,3 +64,11 @@ The Storm game calls its own save routine before `java.lang.System.exit(1)`. The
 In an isolated host test of the submitted 3.0.0 COD, the harness advanced the running game to its stage-exit animation. The guest then set the first completion flag, wrote its 42-byte RMS record through its exit routine and requested shutdown. A fresh interpreter loaded the flag. A cold run with that progress opened the stage map from Start. The harness did not edit the record or flag. [Stage selection after restart](../../screenshots/development/2026-12-03-rush-marine-progress/storm-stage-select.png)
 
 A separate automated play session with ordinary input stopped after about 7,500 presentations with a guest exception reporting index 3 during repaint. Shorter runs through the stage map did not reproduce the exception. An uninterrupted first-stage clear on device remains unverified. Eight interpreter tests passed.
+
+### Fang Island and guest exception reporting
+
+The last saved frame before the intermittent index 3 failure shows the Fang Island introduction. Selected Fang Island on Retroid using the submitted COD, the existing 480 × 320 library profile and a temporary copy of the game's own stage-unlocked save. The submarine entered gameplay and enemies appeared. Restored the owner's original RMS database and compared its SHA-256. [Fang Island on Retroid](../../screenshots/development/2026-12-03-rush-marine-progress/storm-fang-island.png)
+
+Host checks also entered Fang Island from a cold launch and from Pandora's Coast in the same process. A sweep rendered the introduction at 1,120 game-clock positions. A separate automated play session passed 13,000 frames without the original exception. These checks have not isolated the cause of that intermittent failure.
+
+The COD interpreter now preserves the guest throwable object and its original bytecode location through catch-all cleanup handlers. The Android failure message includes the guest exception type and the first routine and offset when available. Nine interpreter tests passed, including a rethrow from a simulated cleanup handler.

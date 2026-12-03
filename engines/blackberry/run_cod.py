@@ -396,9 +396,7 @@ class Runtime(MidpHost):
                 elif op == 0xBC:
                     value = stack.pop()
                     if isinstance(value, Instance):
-                        raise GuestException(
-                            value.name, value.fields.get("message", "")
-                        )
+                        raise GuestException(value)
                     raise GuestException("java.lang.NullPointerException")
                 elif op in (0xCA, 0xCB):
                     # Guest calls execute serially on this VM.
@@ -695,13 +693,16 @@ class Runtime(MidpHost):
                 else:
                     raise NotImplementedError(f"RIM opcode 0x{op:02x}")
             except GuestException as exc:
+                site = f"{method.owner}.{method.name} at 0x{pc:04x}"
+                exc.add_note(site)
                 for caught, handler in mod.handlers(method, pc):
                     if exc.matches(caught):
+                        if not hasattr(exc.value, "throw_sites"):
+                            exc.value.throw_sites = tuple(exc.__notes__)
                         stack[:] = [exc.value]
                         pc = handler
                         break
                 else:
-                    exc.add_note(f"{method.owner}.{method.name} at 0x{pc:04x}")
                     raise
             except (NotImplementedError, KeyError, ValueError, IndexError) as exc:
                 exc.add_note(f"{method.owner}.{method.name} at 0x{pc:04x}")
