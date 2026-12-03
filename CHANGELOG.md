@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - TI-Nspire CX runtime check
+
+**Local experiment.** Prepared a CX flash image from the official update and ran a serial diagnostic on Retroid with the Android ARM64 Firebird interpreter. Five native game files are ready for the Boot1-dependent gameplay check. [Evidence](docs/checks/2026-12-04-nspire.md)
+
 ## 2026-12-04 - Wenquxing NC1020
 
 **Unreleased, private Retroid build.** Added an NC1020 library for native flash images, a shared firmware picker, keyboard, gamepad controls, full-machine checkpoints and an illustrated platform history. Golden Heroes now reaches the world map after character creation. [Checks and coverage](docs/checks/2026-12-04-wqx.md)

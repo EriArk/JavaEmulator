@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## TI-Nspire CX (2026-12-04)
+
+Firebird ran an ARM diagnostic on Retroid. The first-generation CX system update, Boot2, writable flash and five native game files are ready for private testing. The Boot1 reset ROM is still needed for OS boot and game verification. The private build has 77 of 93 planned shelves. [Evidence and inputs](checks/2026-12-04-nspire.md)
+
 ## Wenquxing NC1020 (2026-12-04)
 
 The private combined Retroid build has 77 shelves. Native flash images open the dictionary with their installed applications. The player supplies the shared ROM once. Golden Heroes reached its playable map. [Game and device checks](checks/2026-12-04-wqx.md) · [Remaining 16 platforms](PLATFORM_ISSUES.md)
