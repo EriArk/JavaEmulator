@@ -11,7 +11,7 @@ from cod_runtime import Module, word
 from inspect_cod import identifier, modules_in
 from rms import RecordStores
 from rim_ui import RimUi
-from midp_host import FrameReady, GuestException, Instance, Long, MidpHost, VOID
+from midp_host import FrameReady, GuestException, Instance, Long, MidpHost, SessionEnded, VOID
 
 
 class Runtime(MidpHost):
@@ -834,19 +834,24 @@ def main():
         for frame, key in args.key
         for delta, callback in ((0, "keyPressed"), (1, "keyReleased"))
     )
-    start_application(vm, args.data)
-    if args.frame:
-        try:
+    try:
+        start_application(vm, args.data)
+        if args.frame:
             while vm.threads:
                 target = vm.threads.pop(0)
-                vm.execute(
-                    vm.owners[target.name], vm.find(target.name, "run").entry, [target]
-                )
-        except FrameReady:
+                vm.execute(vm.owners[target.name], vm.find(target.name, "run").entry, [target])
+    except FrameReady:
+        if args.frame:
             vm.buffer.save(args.frame)
             print(f"Guest presented frame {vm.presents} at {vm.width} × {vm.height}")
-        else:
-            raise ValueError("Guest threads returned without presenting a frame")
+        return
+    except SessionEnded:
+        pass
+    finally:
+        if hasattr(vm, "stores"):
+            vm.stores.db.close()
+    if args.frame:
+        raise ValueError("Guest exited without presenting the requested frame")
 
 
 if __name__ == "__main__":

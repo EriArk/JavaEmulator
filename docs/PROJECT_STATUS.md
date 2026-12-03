@@ -30,6 +30,8 @@ The private Retroid build selects the native handset resolution and sprite backg
 
 The submitted BREW 1.0.7 ZIP with an opaque manifest reached the sea stage on Retroid. Reporting the emulated handset’s normal audio mode enables the original game music. The BlackBerry Storm 3.0.0 ZIP now runs its native touchscreen UI, introduction and playable Pandora’s Coast stage on Retroid with recorded audio. [BREW package and device results](checks/2026-11-29-brew.md#rush-marine-handset-audio-mode) · [BlackBerry gameplay and capture](checks/2026-11-29-blackberry.md#native-storm-gameplay)
 
+The Storm version now exits cleanly to the library. An assisted host check restored the first completion flag and stage map after restart. The BREW handset build retained its game-written progress file on Retroid. An extended Storm host run also reported a repaint exception. [Storm exit and progress](checks/2026-11-29-blackberry.md#rush-marine-exit-and-progress) · [BREW cold launch](checks/2026-11-29-brew.md#rush-marine-progress-after-a-cold-launch)
+
 ## Symbian guest screen checks (2026-12-03)
 
 The private Retroid build now gives Avkon applications the selected firmware layout. On the Nokia N95, the landscape edition of Frozen Bubble shows both edges of the board and 3D Minigolf shows the entire first hole with both softkeys at 320 × 240. On the Nokia 5800, Fruitaholic accepted touch input and opened its board at 640 × 360. On the first tee in 3D Minigolf, both modes show the same course landmarks with a different shape. [First-tee comparison](checks/2026-12-03-symbian-gameplay-geometry.md#3d-minigolf-camera-comparison)

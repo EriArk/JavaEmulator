@@ -67,7 +67,7 @@ class Long(int):
 
 
 class SessionEnded(Exception):
-    """The Android activity closed the session."""
+    """The application or its host ended the emulated session."""
 
 
 class FrameReady(Exception):
@@ -471,6 +471,8 @@ class MidpHost(ABC):
                 "microedition.profiles": "MIDP-2.0",
                 "microedition.configuration": "CLDC-1.1",
             }.get(args[0])
+        if owner == "java.lang.System" and name == "exit":
+            raise SessionEnded()
         if (simple, name) == ("System", "currentTimeMillis"):
             return Long(int(time.time() * 1000) + self.elapsed_sleep)
         if (

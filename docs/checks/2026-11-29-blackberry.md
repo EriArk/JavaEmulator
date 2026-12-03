@@ -56,3 +56,11 @@ On the Retroid Pocket Classic, the original 3.0.0 ZIP launched from its existing
 Injected touches selected sound, started the game and advanced the dialogue. The moving level showed Mega Man, enemies, mines, clouds and terrain. A host run of the same COD held left and right in sequence and moved the character across the playfield. The host also issued the game's native fire-button touch. Android playback capture over the introduction and opening stage measured −36.6 dBFS mean and −18.4 dBFS peak over 70 seconds. The guest created, prefetched and started three original MMAPI players during the host replay. The check covers the opening stage. [Retroid screenshot](../../screenshots/development/2026-12-03-marine-native/blackberry-pandoras-coast.png)
 
 The same interpreter presented Arkanoid DX's first frame at 352 × 416. Eight host tests passed, including native rotation/touch coordinates and clipped bitmap transparency. No game code or assets were patched. [Combined build and BREW sound verification](2026-11-29-brew.md#rush-marine-handset-audio-mode)
+
+### Rush Marine exit and progress
+
+The Storm game calls its own save routine before `java.lang.System.exit(1)`. The host now ends the guest session on that call. On Retroid, tapping **Exit** and confirming **Yes** returned to the AbyssME library. The private APK includes the Palm keyboard update. The in-place install preserved the 4,657 inventoried library paths and 187 sampled save/data hashes. APK SHA-256: `4fb28a1571c860b074af088920615d7a784eb190bc985a9222a81f4065a45b55`.
+
+In an isolated host test of the submitted 3.0.0 COD, the harness advanced the running game to its stage-exit animation. The guest then set the first completion flag, wrote its 42-byte RMS record through its exit routine and requested shutdown. A fresh interpreter loaded the flag. A cold run with that progress opened the stage map from Start. The harness did not edit the record or flag. [Stage selection after restart](../../screenshots/development/2026-12-03-rush-marine-progress/storm-stage-select.png)
+
+A separate automated play session with ordinary input stopped after about 7,500 presentations with a guest exception reporting index 3 during repaint. Shorter runs through the stage map did not reproduce the exception. An uninterrupted first-stage clear on device remains unverified. Eight interpreter tests passed.

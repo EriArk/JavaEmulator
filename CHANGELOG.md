@@ -16,6 +16,8 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-03 - Mega Man Rush Marine on BlackBerry Storm and BREW
 
+**Unreleased, private Retroid build.** Confirming Exit in the Storm edition now returns to the library after the game saves. [Exit and cold-load checks](docs/checks/2026-11-29-blackberry.md#rush-marine-exit-and-progress)
+
 **Unreleased, private Retroid build.** The original BlackBerry Storm edition now reaches Pandora's Coast with touch input, native graphics and game audio. The BREW handset supplies the normal audio mode requested by the LG edition, enabling its original soundtrack. [BlackBerry gameplay](docs/checks/2026-11-29-blackberry.md#native-storm-gameplay) · [BREW audio check](docs/checks/2026-11-29-brew.md#rush-marine-handset-audio-mode)
 
 ## 2026-12-03 - Rush Marine package compatibility and 3D Minigolf camera check
