@@ -60,7 +60,9 @@ def metadata(path):
         ),
         re.I,
     )
-    width, height = map(int, match.groups()) if match else (480, 320)
+    native_touch = any("net.rim.device.api.ui.TouchEvent" in names
+                       for data in parts.values() for names in inspect(data)["class_imports"].values())
+    width, height = map(int, match.groups()) if match else (480, 360 if native_touch else 320)
     return json.dumps(
         {
             "id": identity.hexdigest(),
@@ -99,7 +101,7 @@ def play(path, database, width, height, device):
     vm.device = device
     try:
         start_application(vm, database)
-        if not vm.threads:
+        if not vm.threads and vm.rim is None:
             raise NotImplementedError("This application has no supported game thread")
         icon = vm.manifest.get("MIDlet-Icon", "").strip().lstrip("/")
         if icon in vm.resources:

@@ -10,6 +10,7 @@ import operator
 from cod_runtime import Module, word
 from inspect_cod import identifier, modules_in
 from rms import RecordStores
+from rim_ui import RimUi
 from midp_host import FrameReady, GuestException, Instance, Long, MidpHost, VOID
 
 
@@ -19,6 +20,8 @@ class Runtime(MidpHost):
         self.owners = {name: m for m in modules for name in m.classes}
         self.static = {}
         self.initialized = set()
+        self.call_sites = {}
+        self.rim = None
         self.instructions = 0
         self.last_presentation = 0
         self.last_frame_instruction = 0
@@ -96,45 +99,52 @@ class Runtime(MidpHost):
         symbol = mod.relocations.get(pc + 1)
         target = None
         tail = op in (12, 13)
-        if symbol:
-            owner, name = symbol
-            if owner in self.owners:
-                signature = mod.prototypes.get(pc + 1)
-                if self.owners[owner] is mod:
-                    target = self.find(owner, name, signature)
-                else:
-                    other = self.owners[owner]
-                    params = mod.types(signature[0])
-                    result = (
-                        mod.types(signature[1]) if signature[1] is not None else None
-                    )
-                    matches = [
-                        m
-                        for m in other.methods.values()
-                        if m.owner == owner
-                        and m.name == name
-                        and other.types(m.prototype) == params
-                        and (result is None or other.types(m.result) == result)
-                    ]
-                    if len(matches) != 1:
-                        raise ValueError(
-                            f"Cannot resolve sibling call {owner}.{name} {params}"
-                        )
-                    target = matches[0]
-            if target:
-                count = target.parameters
-            elif tail:
-                count = len(locals_)
-            else:
-                count = len(mod.types(mod.prototypes[pc + 1][0]))
+        site = (mod, pc)
+        if site in self.call_sites:
+            owner, name, target, count = self.call_sites[site]
         else:
-            cross = op in (4, 6, 8, 13)
-            other = self.modules[mod.imports[code[pc + 1]]] if cross else mod
-            address_at = pc + 1 + int(cross or op == 7) + int(op == 8)
-            target = other.methods[word(code, address_at)]
-            owner, name, count = target.owner, target.name, target.parameters
+            if symbol:
+                owner, name = symbol
+                if owner in self.owners:
+                    signature = mod.prototypes.get(pc + 1)
+                    params = mod.types(signature[0])
+                    result_type = mod.types(signature[1]) if signature[1] is not None else None
+                    for cls in self.ancestors(owner):
+                        other = self.owners[cls]
+                        matches = [m for m in other.methods.values()
+                                   if m.owner == cls and m.name == name
+                                   and (other.types(m.prototype) == params or
+                                        (cls != owner and other.types(m.prototype) == ((0, cls),) + params[1:]))
+                                   and (result_type is None or other.types(m.result) == result_type)]
+                        if len(matches) == 1:
+                            owner, target = cls, matches[0]
+                            break
+                    else:
+                        module, index = other.parents[cls]
+                        start, end = struct.unpack_from("<2H", other.data, 18)
+                        offset = start + index * 8
+                        if offset >= end or word(other.data, offset) != module:
+                            raise ValueError(f"Cannot resolve inherited call {owner}.{name}")
+                        owner = other.qualified_name(offset + 2)
+                if target:
+                    count = len(self.owners[owner].types(target.prototype))
+                else:
+                    count = len(mod.types(mod.prototypes[pc + 1][0]))
+            else:
+                cross = op in (4, 6, 8, 13)
+                other = self.modules[mod.imports[code[pc + 1]]] if cross else mod
+                address_at = pc + 1 + int(cross or op == 7) + int(op == 8)
+                target = other.methods[word(code, address_at)]
+                owner, name = target.owner, target.name
+                count = len(other.types(target.prototype))
+            self.call_sites[site] = owner, name, target, count
         if tail:
-            args = locals_[:count]
+            args = []
+            slot = 0
+            for _ in range(count):
+                value = locals_[slot]
+                args.append(value)
+                slot += 2 if isinstance(value, Long) else 1
         else:
             if count > len(stack):
                 raise ValueError("Operand stack underflow on invoke")
@@ -180,10 +190,14 @@ class Runtime(MidpHost):
     def execute(self, mod, entry, args):
         code = mod.code
         method = mod.methods[entry]
-        if len(args) != method.parameters:
+        locals_ = []
+        for value in args:
+            locals_.append(value)
+            if isinstance(value, Long):
+                locals_.append(None)
+        if len(locals_) != method.parameters:
             raise ValueError(f"Incorrect argument count for {method}")
         # Local variables are initialised by bytecode before being read.
-        locals_ = list(args)
         stack = []
         pc = entry
         while pc < method.end:
@@ -386,25 +400,43 @@ class Runtime(MidpHost):
                             value.name, value.fields.get("message", "")
                         )
                     raise GuestException("java.lang.NullPointerException")
+                elif op in (0xCA, 0xCB):
+                    # Guest calls execute serially on this VM.
+                    if stack.pop() is None:
+                        raise GuestException("java.lang.NullPointerException")
+                    pc += 1
                 elif op == 0xCD:
                     stack.pop()
                     pc += 1
                 elif 0x69 <= op <= 0x70:
                     cross = op in (0x6A, 0x6C, 0x6E, 0x70)
-                    other = self.modules[mod.imports[code[pc + 1]]] if cross else mod
-                    key = (other.name, word(code, pc + 2 + cross))
-                    self.initialize(other.classes[code[pc + 1 + cross]])
+                    symbol = mod.relocations.get(pc + 1)
+                    if symbol:
+                        declared, field = symbol
+                        for owner in self.ancestors(declared):
+                            other = self.owners[owner]
+                            if field in other.static_fields[owner]:
+                                key = (other.name, other.static_fields[owner][field])
+                                break
+                        else:
+                            raise NotImplementedError(f"Static field {declared}.{field}")
+                    else:
+                        other = self.modules[mod.imports[code[pc + 1]]] if cross else mod
+                        owner = other.classes[code[pc + 1 + cross]]
+                        key = (other.name, word(code, pc + 2 + cross))
+                    self.initialize(owner)
                     if op <= 0x6C:
                         self.static[key] = stack.pop()
                     else:
                         value = self.static.get(key, 0)
                         stack.append(Long(value) if op in (0x6F, 0x70) else value)
                     pc += 4 + cross
-                elif op in (0x67, 0x63, 0x5F):
+                elif op in (0x67, 0x63, 0x65, 0x5F, 0x61):
                     slot = mod.relocations.get(pc + 1, code[pc + 1])
-                    if op in (0x67, 0x63):
+                    if op in (0x67, 0x63, 0x65):
                         target = locals_[0] if op == 0x67 else stack.pop()
-                        stack.append(target.fields.get(slot, 0))
+                        value = target.fields.get(slot, 0)
+                        stack.append(Long(value) if op == 0x65 else value)
                     else:
                         value = stack.pop()
                         stack.pop().fields[slot] = value
@@ -669,6 +701,7 @@ class Runtime(MidpHost):
                         pc = handler
                         break
                 else:
+                    exc.add_note(f"{method.owner}.{method.name} at 0x{pc:04x}")
                     raise
             except (NotImplementedError, KeyError, ValueError, IndexError) as exc:
                 exc.add_note(f"{method.owner}.{method.name} at 0x{pc:04x}")
@@ -714,6 +747,15 @@ def start_application(vm, database):
             if target and owner in target.classes:
                 vm.stores = RecordStores(database, module.name)
                 vm.manifest = {}
+                vm.rim = RimUi(vm)
+                for provider in vm.owners:
+                    if provider.endswith("RIMResources"):
+                        vm.initialize(provider)
+                for table in vm.static.values():
+                    if isinstance(table, Instance) and table.name == "java.util.Hashtable":
+                        vm.resources.update({key: value for key, value in table.fields.items()
+                                             if isinstance(value, (bytes, bytearray))})
+                join_resource_chunks(vm.resources)
                 vm.initialize(owner)
                 return vm.execute(target, vm.find(owner, "main").entry, [[]])
     return start_midlet(vm, database)

@@ -106,6 +106,48 @@ class CodTests(unittest.TestCase):
                 merge(main, other)
             self.assertEqual(main.read_bytes(), saved)
 
+    def test_native_touch_uses_inverse_of_presented_rotation(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from PIL import Image
+        from rim_ui import RimUi
+
+        for host_height in (320, 360):
+            with self.subTest(host_height=host_height):
+                vm = SimpleNamespace(width=480, height=host_height,
+                                     modules={"main": SimpleNamespace(touch_screen=True)},
+                                     buffer=Image.new("RGB", (480, host_height)),
+                                     has_callback=lambda *args: True, callback=Mock(),
+                                     present_frame=Mock())
+                ui = RimUi(vm)
+                ui.screen = object()
+                ui.surface.putpixel((359, 0), (10, 20, 30))
+                ui.call("net.rim.device.api.ui.UiApplication", "repaint", [])
+                self.assertEqual(vm.buffer.getpixel(ui.origin), (10, 20, 30))
+                for kind in (3, 4, 5):
+                    ui.input(kind, *ui.origin)
+                touches = [call.args[2].fields for call in vm.callback.call_args_list
+                           if call.args[1] == "touchEvent"]
+                self.assertEqual([t["event"] for t in touches], [13569, 13573, 13571, 13574, 13570])
+                self.assertTrue(all((t["x"], t["y"]) == (359, 0) for t in touches))
+
+    def test_native_bitmap_blit_respects_clip_and_transparency(self):
+        from PIL import Image
+        from rim_ui import RimUi
+        from midp_host import Instance
+        from run_cod import Runtime
+
+        ui = RimUi(Runtime([], 4, 4))
+        source = Image.new("RGBA", (3, 2), "red")
+        source.putpixel((1, 1), (100, 100, 100, 0))
+        target = {"image": Image.new("RGB", (4, 4), "blue")}
+        ui.draw(target, "pushContext", [1, 1, 2, 2, 1, 1])
+        ui.draw(target, "drawBitmap", [0, 0, 3, 2, Instance("Bitmap", {"image": source}), 0, 0])
+        ui.draw(target, "popContext", [])
+        self.assertEqual(target["image"].getpixel((1, 1)), (255, 0, 0))
+        self.assertEqual(target["image"].getpixel((2, 2)), (0, 0, 255))
+        self.assertEqual(target["image"].getpixel((3, 1)), (0, 0, 255))
+
     def test_long_division_uses_java_rounding_and_overflow(self):
         from types import SimpleNamespace
         from run_cod import Runtime

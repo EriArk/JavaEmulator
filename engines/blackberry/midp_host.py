@@ -50,6 +50,7 @@ class GuestException(Exception):
             "javax.microedition.rms.RecordStoreNotFoundException": "javax.microedition.rms.RecordStoreException",
             "javax.microedition.rms.InvalidRecordIDException": "javax.microedition.rms.RecordStoreException",
             "javax.microedition.rms.RecordStoreException": "java.lang.Exception",
+            "java.io.EOFException": "java.io.IOException",
             "java.io.IOException": "java.lang.Exception",
             "java.lang.Exception": "java.lang.Throwable",
         }
@@ -119,6 +120,10 @@ class MidpHost(ABC):
         self.input_frame = -1
 
     def system_call(self, owner, name, args, parameter_types):
+        if getattr(self, "rim", None) and owner.startswith("net.rim."):
+            result = self.rim.call(owner, name, args)
+            if result is not NotImplemented:
+                return result
         if owner == "java.lang.String" and name == "<init>":
             obj, *values = args
             if not values:
@@ -182,6 +187,9 @@ class MidpHost(ABC):
             if simple == "Thread":
                 args[0].fields["target"] = args[1]
             return VOID
+        if simple == "String" and name == "toCharArray":
+            data = args[0].encode("utf-16be", "surrogatepass")
+            return [c for c, in struct.iter_unpack(">H", data)]
         if simple == "MIDlet" and name == "getAppProperty":
             return self.manifest.get(args[1])
         if owner == "net.rim.device.api.system.DeviceInfo" and name == "getDeviceName":
@@ -633,12 +641,10 @@ class MidpHost(ABC):
             return VOID
         if simple in ("Canvas", "GameCanvas") and name in ("getWidth", "getHeight"):
             return self.width if name == "getWidth" else self.height
-        if owner == "net.rim.device.api.ui.UiApplication" and name == "<init>":
-            raise NotImplementedError("This game requires the native BlackBerry UI (UiApplication)")
         raise NotImplementedError(f"host method {owner}.{name}")
 
     def poll_input(self):
-        if self.canvas is None or self.input_frame == self.presents:
+        if (self.canvas is None and not getattr(self, "rim", None)) or self.input_frame == self.presents:
             return
         self.input_frame = self.presents
         events = iter(self.device.takeEvents())
@@ -651,6 +657,9 @@ class MidpHost(ABC):
             "pointerReleased",
         )
         for kind, x, y in zip(events, events, events):
+            if getattr(self, "rim", None):
+                self.rim.input(kind, x, y)
+                continue
             if kind in (1, 2):
                 self.held_keys.add(x)
                 if x in GAME_ACTIONS:
@@ -676,7 +685,7 @@ class MidpHost(ABC):
         obj = args[0]
         if name == "<init>":
             if owner.startswith("Data"):
-                stream = args[1].fields["stream"]
+                stream = args[1].fields["stream"] if args[1] is not None else None
             elif owner == "ByteArrayOutputStream":
                 stream = BytesIO()
             elif owner == "ByteArrayInputStream":
@@ -685,7 +694,11 @@ class MidpHost(ABC):
                 raise NotImplementedError(f"{owner}.{name}")
             obj.fields["stream"] = stream
             return VOID
+        if obj is None:
+            raise GuestException("java.lang.NullPointerException")
         stream = obj.fields["stream"]
+        if stream is None and name != "close":
+            raise GuestException("java.lang.NullPointerException")
         if name in ("skip", "skipBytes", "available"):
             available = len(stream.getbuffer()) - stream.tell()
             if name == "available":
@@ -705,7 +718,10 @@ class MidpHost(ABC):
                 "readUnsignedByte": "B",
                 "readBoolean": "?",
             }[name]
-            return int(struct.unpack(fmt, stream.read(struct.calcsize(fmt)))[0])
+            raw = stream.read(struct.calcsize(fmt))
+            if len(raw) != struct.calcsize(fmt):
+                raise GuestException("java.io.EOFException")
+            return int(struct.unpack(fmt, raw)[0])
         if name == "close":
             # Underlying memory streams remain readable after close in Java.
             return VOID

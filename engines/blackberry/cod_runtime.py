@@ -40,12 +40,16 @@ class Module:
         info = inspect(blob)
         self.name = info["name"]
         self.entries = info["entries"]
+        self.touch_screen = any("net.rim.device.api.ui.TouchEvent" in names
+                                for names in info["class_imports"].values())
         self.imports = [self.name, *info["imports"]]
         size, data_size = struct.unpack_from("<2H", blob, 38)
         self.code = blob[44 : 44 + size]
         data = self.data = blob[44 + size : 44 + size + data_size]
         self.classes = []
         self.parents = {}
+        self.static_fields = {}
+        self.type_descriptors = {}
         self.virtuals = {}
         self.methods = {}
         self.clinit = {}
@@ -55,6 +59,11 @@ class Module:
             pos = word(data, 52 + 2 * index)
             owner = self.qualified_name(pos)
             self.classes.append(owner)
+            static_start, static_end = struct.unpack_from("<2H", data, pos + 32)
+            self.static_fields[owner] = {
+                identifier(data, word(data, off)): word(data, off + 4)
+                for off in range(pos + static_start, pos + static_end, 6)
+            }
             self.parents[owner] = tuple(data[pos + 4 : pos + 6])
             first_virtual, first_nonvirtual = word(data, pos + 24), word(data, pos + 26)
             self.virtuals[owner] = [
@@ -131,6 +140,8 @@ class Module:
                 offset += 8
 
     def types(self, offset):
+        if offset in self.type_descriptors:
+            return self.type_descriptors[offset]
         data = self.data
         first = data[offset]
         size = first >> 4
@@ -173,7 +184,8 @@ class Module:
             first = data[cursor]
             cursor += 1
             copies = 1 + (first >> 4)
-        return tuple(result)
+        self.type_descriptors[offset] = tuple(result)
+        return self.type_descriptors[offset]
 
     def qualified_name(self, offset):
         package, name = struct.unpack_from("<2H", self.data, offset)

@@ -24,7 +24,7 @@ Build 336 ships on Android 10 and newer. Public ARM64 includes 50 platforms, wit
 
 The private Retroid build selects the native handset resolution and sprite background for Rush Marine 1.0.7 and 1.1.11. Both editions reached the first playable stage. [Rendering and update checks](checks/2026-11-29-brew.md#december-3-mega-man-rush-marine)
 
-The submitted BREW 1.0.7 ZIP with an opaque manifest also reached the sea stage on Retroid. The BlackBerry Storm ZIP now imports all 23 COD modules. That edition stops in native BlackBerry UI initialization before displaying a frame. [BREW package and device results](checks/2026-11-29-brew.md#submitted-rush-marine-zip-with-an-opaque-mif) · [BlackBerry import and startup](checks/2026-11-29-blackberry.md#mega-man-rush-marine-for-blackberry-storm-2026-12-03)
+The submitted BREW 1.0.7 ZIP with an opaque manifest reached the sea stage on Retroid. Reporting the emulated handset’s normal audio mode enables the original game music. The BlackBerry Storm 3.0.0 ZIP now runs its native touchscreen UI, introduction and playable Pandora’s Coast stage on Retroid with recorded audio. [BREW package and device results](checks/2026-11-29-brew.md#rush-marine-handset-audio-mode) · [BlackBerry gameplay and capture](checks/2026-11-29-blackberry.md#native-storm-gameplay)
 
 ## Symbian guest screen checks (2026-12-03)
 

@@ -1,0 +1,31 @@
+--- a/src/machine/shell.rs
++++ b/src/machine/shell.rs
+@@ -4,6 +4,7 @@
+
+ // AEEDeviceItems.h: AEEFSFreeSpace descreve a flash interna com dois uint64.
+ const DEVICEITEM_FSSPACE_ROOT: u32 = 65;
++const DEVICEITEM_MANNER_MODE: u32 = 24;
+
+ impl<C: CpuBackend> Machine<C> {
+     /// AEEShell.h: consulta de grupo/privilegio do applet, sem criar a classe.
+@@ -604,10 +605,19 @@
+         // baixa o catálogo.
+         if self.serial.is_some() {
+             let como = match item {
+-                DEVICEITEM_IMEI | DEVICEITEM_FSSPACE_ROOT => "atendido",
++                DEVICEITEM_IMEI | DEVICEITEM_MANNER_MODE | DEVICEITEM_FSSPACE_ROOT => "atendido",
+                 _ => "não atendido",
+             };
+             self.registra_serial(format!("<aparelho item {item} -> {como}>"));
++        }
++        // AEEDeviceItems.h specifies a uint32. The virtual handset uses normal audio.
++        if item == DEVICEITEM_MANNER_MODE {
++            let capacity = self.cpu.read_u32(size)?;
++            self.cpu.write_u32(size, 4)?;
++            if buffer != 0 && capacity >= 4 {
++                self.cpu.write_u32(buffer, 0)?;
++            }
++            return Ok(SUCCESS);
+         }
+         if item == DEVICEITEM_FSSPACE_ROOT {
+             let capacity = self.cpu.read_u32(size)?;
