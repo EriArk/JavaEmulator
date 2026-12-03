@@ -58,6 +58,10 @@ public class ProvidedJavaSweepTest {
             assertTrue(new File(game, Config.MIDLET_DEX_FILE).isFile());
             ProfileModel profile = new ProfileModel(profileDir);
             CompatibilityProfileTester.run(context, game, profile, (p, message) -> {});
+            String expectedScreen = args.getString("javaExpectedScreen");
+            if (expectedScreen != null) {
+                assertEquals("Fresh canvas", expectedScreen, profile.screenWidth + "x" + profile.screenHeight);
+            }
             if (args.containsKey("javaWidth")) {
                 profile.screenWidth = Integer.parseInt(args.getString("javaWidth"));
                 profile.screenHeight = Integer.parseInt(args.getString("javaHeight"));
@@ -112,6 +116,18 @@ public class ProvidedJavaSweepTest {
                 profile.graphicsMode=1;profile.shader=null;
             }
             assertTrue(ProfilesManager.saveConfig(profile));
+            if (expectedScreen != null) {
+                ProfileModel saved = ProfilesManager.loadConfig(profileDir);
+                assertNotNull(saved);
+                CompatibilityProfileTester.run(context, game, saved, (p, message) -> {});
+                ProfileModel checked = ProfilesManager.loadConfig(profileDir);
+                assertNotNull(checked);
+                assertEquals("Detected canvas after recheck", expectedScreen,
+                        checked.detectedScreenWidth + "x" + checked.detectedScreenHeight);
+                assertEquals("Saved width after recheck", profile.screenWidth, checked.screenWidth);
+                assertEquals("Saved height after recheck", profile.screenHeight, checked.screenHeight);
+                profile = checked;
+            }
             Bundle status = new Bundle(); status.putString("stream", name + " size=" + profile.screenWidth + "x" + profile.screenHeight
                     + " profile=" + profile.compatibilityProfile + " reasons=" + profile.compatibilityReasons + "\n"); i.sendStatus(0, status);
             context.startActivity(new Intent(context, MicroActivity.class).setData(Uri.parse(game.getPath()))

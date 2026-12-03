@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - Java ME touch-game profile checks
+
+Verified the existing automatic screen selection on Retroid with Phineas y Ferb (240 × 400) and Wonder Zoo (640 × 360). Repeating the check kept a different saved resolution for each game. The optional device test now checks both the initial choice and persistence. [Results](docs/checks/2026-10-15-source-hints.md#december-3-touch-game-checks)
+
 ## 2026-12-03 - Treasure Towers canvas and controls
 
 **Unreleased.** Fresh imports of the Sony Ericsson W810 edition now select the 176 × 220 canvas automatically. On Retroid, the virtual Gamepad steered the first level with the game set to Portrait, in both Android orientations. [Reproduction and settings](docs/checks/2026-10-28-touch-gamepad-mapping.md#december-3-treasure-towers)

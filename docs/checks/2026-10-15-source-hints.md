@@ -100,3 +100,18 @@ Exact SHA-256 identities:
 2d43a3663c70e427f8b62933d61b99d04bd5752d98d10413e310e006dd60fb7e  america_s_army_128x160.jar
 5261720212a0dec348acb427310304824d69bab0918bfc7996eaab6270700769  TPredator 176x220 (1).jar
 ```
+
+## December 3 touch-game checks
+
+Two original Java ME games from the owner's archive were imported into the existing 75-platform private build on a USB Retroid Pocket Classic. Android touch events were injected into the visible game area.
+
+| Game | Evidence used on fresh import | Observed touch response | Saved manual canvas after recheck |
+| --- | --- | --- | --- |
+| Phineas y Ferb | The manifest declares LG TargetLCD 240 × 400. The filename says 240 × 320. AbyssME selected 240 × 400 and Generic MIDP. | Selected English, opened Controls from Help and started the first level. Holding the screen moved the character past the fence and the torch. | 240 × 320. The detected size remained 240 × 400. |
+| Wonder Zoo 1.1.2 | The source filename specifies 640 × 360. The fresh canvas used that size. The profile suggestion was Nokia S40. | Opened the zoo, paused, resumed and collected coins from the zebra habitat. The balance increased from 250 to 284 and the tutorial advanced to the apple tree. | 320 × 240. The detected size remained 640 × 360. |
+
+The fixture hashes (SHA-256) were `060e46a1f2d4ba66978142712fb5c79754359d45dc8d357937d7d24b7edc9c01` for Phineas and `1bb0838c1ed429730ba55212c7e63d83ef464a8ab498b128c4854a906cad445e` for Wonder Zoo.
+
+To repeat the persistence check with the existing ProvidedJavaSweepTest, supply the expected fresh dimensions via `javaExpectedScreen` (for example `240x400`) and the desired manual dimensions via `javaWidth` and `javaHeight`. The test saves the manual choice, reloads the profile, runs production compatibility setup again, reads the result from disk and launches the game using the rechecked profile. Both runs passed, along with all 40 CompatibilityProfileTest cases. The installed library profiles were identical before and after the isolated checks. The temporary instrumentation package was removed.
+
+The checks cover these two editions and the observed interactions. The original target handset of Wonder Zoo was not independently identified. Only the test harness and documentation changed.

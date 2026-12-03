@@ -20,6 +20,10 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 Build 336 ships on Android 10 and newer. Public ARM64 includes 50 platforms, with fixes to the early iPhone OS runtime and N-Gage 2.0. Public ARMv7 includes Java ME and Mophun. Both editions support writable shared storage and separate libraries on registered microSD cards. The 75-platform tester uses the existing Retroid application ID and the same read-only Nextcloud share. [Public release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.3) · [Build and distribution checks](releases/v0.9.0-beta.3-checks.md)
 
+## Java ME touch-game profiles (2026-12-03)
+
+Phineas y Ferb and Wonder Zoo accepted touch input on the Retroid at their automatically selected resolutions. Rechecking both editions retained their manually selected sizes in isolated profiles. This verification used the existing private build. [Edition details and test results](checks/2026-10-15-source-hints.md#december-3-touch-game-checks)
+
 ## Treasure Towers (2026-12-03, unreleased)
 
 A fresh W810 import selects 176 × 220 from the game’s packed artwork. The in-game Screen mode controls the direction of movement independently of Android orientation. The NumPad touch mapping worked in both orientations on Retroid. Existing per-game settings are preserved. [Test and player instructions](checks/2026-10-28-touch-gamepad-mapping.md#december-3-treasure-towers)
