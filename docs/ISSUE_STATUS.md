@@ -4,7 +4,7 @@
 
 Closed 19 issues. The completed work covers orientation and small-screen layouts (#3, #17, #31, #107, #108), input and appearance (#9, #28, #42, #53, #54, #55, #138), ARMv7 distribution (#29), the N-Gage installer (#47), and library storage (#106, #160). Remaining device-specific observations can come from players. Beacon was tested on Retroid and ES-DE was reported working by users (#7). The maintainer identified a damaged game file in #52. The GP2X Wiz request in #153 duplicates #88.
 
-The next compatibility target is [Letcool xrick startup](https://github.com/EriArk/JavaEmulator/issues/143). [December 3 comparison](checks/2026-11-30-spmp8000.md#december-3-reproduction).
+Letcool xrick now reaches the first cavern on Retroid. The remaining [Letcool compatibility task](https://github.com/EriArk/JavaEmulator/issues/143) includes TGEmu r163 startup. [December 3 checks](checks/2026-11-30-spmp8000.md#december-3-fix-and-android-gameplay).
 
 **#29 updated 2026-11-13:** Beta 5 publishes both signed APKs; see the
 [release report](releases/v0.7.0-beta.5-checks.md). Broader issue review below

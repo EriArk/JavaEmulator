@@ -63,7 +63,9 @@ public final class SpmpActivity extends HandheldActivity {
     @Override protected void pauseCore(boolean paused) { SpmpCore.pause(paused); }
     @Override protected void stopCore() { SpmpCore.stop(); }
     @Override protected boolean frame(int[] pixels) { return SpmpCore.frame(pixels); }
-    @Override protected int width() { return 320; }
-    @Override protected int height() { return 240; }
+    private int geometry = (320 << 16) | 240;
+    @Override protected int framebufferGeometry() { return geometry = SpmpCore.geometry(); }
+    @Override protected int width() { return geometry >>> 16; }
+    @Override protected int height() { return geometry & 65535; }
     @Override protected boolean exited() { return SpmpCore.exited(); }
 }

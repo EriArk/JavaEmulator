@@ -10,9 +10,9 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
-## 2026-12-03 - Letcool homebrew startup check
+## 2026-12-03 - Letcool xrick homebrew
 
-Reproduced the original xrick file-open failure on Retroid with its game data present. GoBang produced video and audio under the same standalone core. [Results](docs/checks/2026-11-30-spmp8000.md#december-3-reproduction)
+**Unreleased, tested on Retroid.** The original xrick port opens its game data, displays the first level at 640 × 400, plays sound and restores a saved game after restart. [Device and regression results](docs/checks/2026-11-30-spmp8000.md#december-3-fix-and-android-gameplay)
 
 ## 2026-12-02 - 0.9.0 Beta 3
 

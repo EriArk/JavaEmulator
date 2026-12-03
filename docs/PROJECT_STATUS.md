@@ -72,9 +72,9 @@ The Wenquxing LavaX game shelf imports LAV programs, PAC packages and game ZIPs 
 
 ## Letcool N350JP (2026-11-30, private ARM64 integration)
 
-On December 3 the original xrick homebrew reproduced its startup failure with the data ZIP installed. GoBang produced picture and audio on the same Retroid core. [Comparison and next step](checks/2026-11-30-spmp8000.md#december-3-reproduction)
+The Letcool shelf imports native NGame BINs and single-game ZIPs, reads embedded game art and supports an optional instrument bank. GoBang accepted moves, played sound and restored its board after a new core process started on Retroid. This was the first shelf from the Rdx expansion, alongside 73 shelves from the original 84. [Original integration](checks/2026-11-30-spmp8000.md)
 
-The Letcool shelf imports native NGame BINs and single-game ZIPs, reads embedded game art and supports an optional instrument bank. GoBang accepted moves, played sound and restored its board after a new core process started on Retroid. The xrick port still stops during file access. This is the first shelf from the Rdx expansion, alongside 73 shelves from the original 84. [Retroid results](checks/2026-11-30-spmp8000.md)
+**December 3, unreleased fix.** The original xrick ZIP reaches the first cavern on the private Retroid build with sound, gamepad input, 640 × 400 video and checkpoint restore after restart. TGEmu remains open. [Device and regression results](checks/2026-11-30-spmp8000.md#december-3-fix-and-android-gameplay)
 
 ## Samsung bada native package recognition (2026-11-30, private combined ARM64 build)
 

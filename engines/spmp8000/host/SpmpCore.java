@@ -8,6 +8,7 @@ final class SpmpCore {
     static synchronized native boolean checkpoint(String directory, boolean save);
     static native void speed(int percent);
     static native void pause(boolean paused);
+    static native int geometry();
     static native boolean frame(int[] pixels);
     static native boolean exited();
     static native void button(int id, boolean down);

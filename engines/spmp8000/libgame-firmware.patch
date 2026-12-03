@@ -1,0 +1,353 @@
+diff --git a/crates/spmp8000emu-core/src/api/ecos.rs b/crates/spmp8000emu-core/src/api/ecos.rs
+new file mode 100644
+index 0000000..80bb0d6
+--- /dev/null
++++ b/crates/spmp8000emu-core/src/api/ecos.rs
+@@ -0,0 +1,212 @@
++// eCos services used by libgame homebrew. File descriptors live in guest
++// firmware RAM so checkpointing preserves their modes and underlying handles.
++use super::{FileHandle, NGameApi};
++use crate::memory::Memory;
++use std::fs::{File, OpenOptions};
++use std::io::{ErrorKind, Read, Seek, SeekFrom, Write};
++
++const ERRNO: u32 = crate::memory::FUNC_TABLE_BASE - 0x2000;
++const DESCRIPTORS: u32 = ERRNO + 4;
++const FD_LIMIT: u32 = 64;
++const READ: u32 = 1;
++const WRITE: u32 = 2;
++const CREATE: u32 = 8;
++const EXCLUSIVE: u32 = 16;
++const TRUNCATE: u32 = 64;
++const APPEND: u32 = 128;
++
++fn errno(error: std::io::Error) -> u32 {
++    match error.kind() {
++        ErrorKind::NotFound => 2,
++        ErrorKind::PermissionDenied => 1,
++        ErrorKind::AlreadyExists => 17,
++        ErrorKind::InvalidInput => 22,
++        _ => 5,
++    }
++}
++
++impl NGameApi {
++    pub(super) fn ecos_call(&mut self, svc: u32, memory: &mut Memory) {
++        if svc == 0x57 {
++            memory.set_register(0, u32::MAX);
++            let _ = memory.write_u32(ERRNO, 38);
++            return;
++        }
++        if svc == 0x51 {
++            memory.set_register(0, ERRNO);
++            return;
++        }
++        if svc == 0x58 {
++            let ticks = self.elapsed_instructions / (u64::from(self.cpu_frequency) / 100).max(1);
++            memory.set_register(0, ticks as u32);
++            memory.set_register(1, (ticks >> 32) as u32);
++            return;
++        }
++        let result = self.ecos_file(svc, memory);
++        let _ = memory.write_u32(ERRNO, result.as_ref().err().copied().unwrap_or(0));
++        memory.set_register(0, result.unwrap_or(u32::MAX));
++    }
++
++    fn ecos_file(&mut self, svc: u32, memory: &mut Memory) -> Result<u32, u32> {
++        let fd = memory.get_register(0);
++        let arg = memory.get_register(1);
++        let count = memory.get_register(2);
++        if svc == 0x50 {
++            let path = memory.read_string(fd, 512).map_err(|_| 22u32)?;
++            let name = path.strip_prefix("/fat20a2/hda2/GAME/").unwrap_or(&path);
++            let host = self.resolve_host_path(name).ok_or(1u32)?;
++            let slot = (3..FD_LIMIT)
++                .find(|i| memory.read_u32(DESCRIPTORS + i * 8).ok() == Some(0))
++                .ok_or(24u32)?;
++            let file = OpenOptions::new()
++                .read(arg & READ != 0)
++                .write(arg & WRITE != 0)
++                .create(arg & CREATE != 0)
++                .create_new(arg & (CREATE | EXCLUSIVE) == CREATE | EXCLUSIVE)
++                .truncate(arg & TRUNCATE != 0)
++                .open(&host)
++                .map_err(errno)?;
++            let meta = file.metadata().map_err(errno)?;
++            if !meta.is_file() {
++                return Err(21);
++            }
++            let id = self.allocate_fd();
++            memory
++                .write_u32(DESCRIPTORS + slot * 8, id as u32)
++                .map_err(|_| 5u32)?;
++            memory
++                .write_u32(DESCRIPTORS + slot * 8 + 4, arg)
++                .map_err(|_| 5u32)?;
++            self.open_files.insert(
++                id,
++                FileHandle {
++                    host_path: host.to_string_lossy().into_owned(),
++                    position: 0,
++                    size: meta.len(),
++                    is_writable: arg & WRITE != 0,
++                },
++            );
++            return Ok(slot);
++        }
++        if !(3..FD_LIMIT).contains(&fd) {
++            return Err(9);
++        }
++        let slot = DESCRIPTORS + fd * 8;
++        let id = memory.read_u32(slot).map_err(|_| 9u32)? as i32;
++        let flags = memory.read_u32(slot + 4).map_err(|_| 9u32)?;
++        let file = self.open_files.get_mut(&id).ok_or(9u32)?;
++        match svc {
++            0x52 | 0x53 => {
++                let writing = svc == 0x53;
++                if (writing && (!file.is_writable || flags & WRITE == 0))
++                    || (!writing && flags & READ == 0)
++                {
++                    return Err(9);
++                }
++                // Short transfers are valid; cap scratch space independently of the guest count.
++                let len = count.min(64 * 1024) as usize;
++                if arg.checked_add(len as u32).is_none() {
++                    return Err(22);
++                }
++                let mut host = if writing {
++                    OpenOptions::new()
++                        .write(true)
++                        .append(flags & APPEND != 0)
++                        .open(&file.host_path)
++                } else {
++                    File::open(&file.host_path)
++                }
++                .map_err(errno)?;
++                host.seek(SeekFrom::Start(file.position)).map_err(errno)?;
++                let size = if writing {
++                    let bytes = memory.read_block(arg, len).map_err(|_| 22u32)?;
++                    host.write(&bytes).map_err(errno)?
++                } else {
++                    let mut bytes = vec![0; len];
++                    let size = host.read(&mut bytes).map_err(errno)?;
++                    memory.write_block(arg, &bytes[..size]).map_err(|_| 22u32)?;
++                    size
++                };
++                file.position = host.stream_position().map_err(errno)?;
++                if writing {
++                    file.size = file.size.max(file.position);
++                }
++                Ok(size as u32)
++            }
++            0x54 => {
++                self.open_files.remove(&id);
++                memory.write_u32(slot, 0).map_err(|_| 5u32)?;
++                Ok(0)
++            }
++            0x55 => {
++                let base = match count {
++                    0 => 0,
++                    1 => file.position,
++                    2 => file.size,
++                    _ => return Err(22),
++                };
++                let pos = base
++                    .checked_add_signed(i64::from(arg as i32))
++                    .filter(|p| *p <= i32::MAX as u64)
++                    .ok_or(22u32)?;
++                file.position = pos;
++                Ok(pos as u32)
++            }
++            0x56 => {
++                let mut stat = [0u8; 32];
++                stat[..4].copy_from_slice(&8u32.to_le_bytes()); // regular file
++                stat[10..12].copy_from_slice(&1u16.to_le_bytes());
++                stat[16..20].copy_from_slice(&(file.size as u32).to_le_bytes());
++                arg.checked_add(stat.len() as u32).ok_or(22u32)?;
++                memory.write_block(arg, &stat).map_err(|_| 22u32)?;
++                Ok(0)
++            }
++            _ => Err(38),
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::memory::Permission;
++
++    #[test]
++    fn guest_file_round_trip_and_descriptor_modes() {
++        let dir = std::env::temp_dir().join(format!("spmp-ecos-test-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        let mut api = NGameApi::new();
++        api.game_dir = dir.to_string_lossy().into_owned();
++        let mut memory = Memory::new();
++        memory
++            .map_region(ERRNO, 0x2000, Permission::ALL, "test")
++            .unwrap();
++        let name = ERRNO + 0x400;
++        let data = name + 128;
++        memory
++            .write_block(name, b"/fat20a2/hda2/GAME/sample.bin\0")
++            .unwrap();
++        memory.write_block(data, b"abcd").unwrap();
++        let mut call = |service, a, b, c| {
++            memory.set_register(0, a);
++            memory.set_register(1, b);
++            memory.set_register(2, c);
++            api.ecos_call(service, &mut memory);
++            (memory.get_register(0), memory.read_u32(ERRNO).unwrap())
++        };
++        let (fd, status) = call(0x50, name, WRITE | CREATE | TRUNCATE, 0);
++        assert_eq!(status, 0);
++        assert_eq!(call(0x53, fd, data, 4), (4, 0));
++        assert_eq!(call(0x55, fd, 0, 0), (0, 0));
++        assert_eq!(call(0x52, fd, data, 4), (u32::MAX, 9));
++        assert_eq!(call(0x54, fd, 0, 0), (0, 0));
++        assert_eq!(call(0x50, name, READ, 0), (fd, 0));
++        assert_eq!(call(0x55, fd, (-2i32) as u32, 2), (2, 0));
++        assert_eq!(call(0x52, fd, data, 8), (2, 0));
++        assert_eq!(call(0x56, fd, data + 32, 0), (0, 0));
++        assert_eq!(memory.read_block(data, 2).unwrap(), b"cd");
++        assert_eq!(memory.read_u32(data + 48).unwrap(), 4);
++        std::fs::remove_file(dir.join("sample.bin")).unwrap();
++        std::fs::remove_dir(dir).unwrap();
++    }
++}
+diff --git a/crates/spmp8000emu-core/src/api/mod.rs b/crates/spmp8000emu-core/src/api/mod.rs
+index 22758da..6d7f11e 100644
+--- a/crates/spmp8000emu-core/src/api/mod.rs
++++ b/crates/spmp8000emu-core/src/api/mod.rs
+@@ -9,6 +9,7 @@ pub mod emu_graph;
+ pub mod emu_key;
+ pub mod emu_sound;
+ pub mod native_ge;
++mod ecos;
+
+ use crate::audio_resource::AudioCommand;
+ use crate::memory::Memory;
+@@ -293,6 +294,8 @@ impl NGameApi {
+             0x42 => self.emu_if_fs_file_cur_pos(memory),
+             0x43 => self.emu_if_fs_file_close(memory),
+
++            0x50..=0x58 => self.ecos_call(svc_num, memory),
++
+             0x1000..=0x2000 => {
+                 log::debug!(
+                     "Default native function at table offset 0x{:03X}: r0=0x{:08X} r1=0x{:08X} r2=0x{:08X} r3=0x{:08X}",
+diff --git a/crates/spmp8000emu-core/src/function_table.rs b/crates/spmp8000emu-core/src/function_table.rs
+index 7dec91f..4c9daaa 100644
+--- a/crates/spmp8000emu-core/src/function_table.rs
++++ b/crates/spmp8000emu-core/src/function_table.rs
+@@ -229,10 +229,79 @@ impl FunctionTable {
+             trampoline_index += 1;
+         }
+
++        Self::install_libgame_services(memory, emuif_base)?;
+         log::info!("Function table initialized at 0x{:08X}", FUNC_TABLE_BASE);
+         Ok(())
+     }
+
++    /// libgame locates emuIf by the diagnostic entry at offset 0x70 and
++    /// locates lower-level eCos calls by inspecting the ARM BL targets of
++    /// firmware wrappers. Keep the ordinary service ABI at each public entry.
++    fn install_libgame_services(memory: &mut Memory, emuif: u32) -> Result<()> {
++        const TABLE: u32 = FUNC_TABLE_BASE - 0x100;
++        const WRAPPERS: u32 = FUNC_TABLE_BASE - 0x800;
++        const SERVICES: u32 = FUNC_TABLE_BASE - 0x900;
++        let diag = memory.read_u32(FUNC_TABLE_BASE + NativeFuncIndex::DiagPrintf as u32)?;
++        for offset in (0..=0x70).step_by(4) {
++            let ptr = memory.read_u32(emuif + offset)?;
++            memory.write_u32(
++                TABLE + offset,
++                if ptr == 0 { SERVICES + 7 * 16 } else { ptr },
++            )?;
++        }
++        memory.write_u32(TABLE + 0x70, diag)?;
++        let service = |number: u32| SERVICES + (number - 0x50) * 16;
++        let branch_link =
++            |from: u32, to: u32| 0xeb000000 | (to.wrapping_sub(from + 8) >> 2 & 0xffffff);
++        for number in 0x50..=0x58 {
++            memory.write_u32(service(number), 0xef000000 | number)?;
++            memory.write_u32(service(number) + 4, 0xe12fff1e)?;
++        }
++        memory.write_u32(
++            service(0x50) + 8,
++            branch_link(service(0x50) + 8, service(0x51)),
++        )?;
++        // A second branch delimits open's errno lookup during SDK discovery.
++        memory.write_u32(
++            service(0x50) + 12,
++            branch_link(service(0x50) + 12, service(0x57)),
++        )?;
++        let entries: &[(u32, u32, &[u32])] = &[
++            (FUNC_TABLE_BASE + 0x13c, 0x1f, &[0x50, 0x56]),
++            (FUNC_TABLE_BASE + 0x140, 0x20, &[0x52]),
++            (FUNC_TABLE_BASE + 0x144, 0x21, &[0x53]),
++            (TABLE + 0x50, 0x43, &[0x54]),
++            (TABLE + 0x4c, 0x42, &[0x55]),
++            (TABLE + 0x38, 0x3d, &[0x56]),
++            (TABLE + 0x2c, 0x3a, &[0x58]),
++        ];
++        for (i, &(entry, svc, targets)) in entries.iter().enumerate() {
++            let address = WRAPPERS + i as u32 * 16;
++            Self::write_svc_trampoline(memory, entry, address, svc)?;
++            for (i, &target) in targets.iter().enumerate() {
++                let from = address + 8 + i as u32 * 4;
++                memory.write_u32(from, branch_link(from, service(target)))?;
++            }
++        }
++        // Register the emuIf table and the writable application callbacks
++        // with the loader. Homebrew installs its shutdown callback here.
++        let registration = WRAPPERS + 0x100;
++        for (i, word) in [
++            0xe59f0008,
++            0xe59f1008,
++            0xe3a0260a,
++            0xe12fff1e,
++            TABLE,
++            WRAPPERS + 0x140,
++        ]
++        .iter()
++        .enumerate()
++        {
++            memory.write_u32(registration + 4 * i as u32, *word)?;
++        }
++        Ok(())
++    }
++
+     fn write_svc_trampoline(
+         memory: &mut Memory,
+         entry_addr: u32,
+@@ -279,8 +348,8 @@ mod tests {
+         let mut memory = Memory::new();
+         memory
+             .map_region(
+-                FUNC_TABLE_BASE,
+-                FUNC_TABLE_SIZE,
++                FUNC_TABLE_BASE - 0x2000,
++                FUNC_TABLE_SIZE + 0x2000,
+                 Permission::ALL,
+                 "func_table",
+             )
+@@ -289,6 +358,18 @@ mod tests {
+         let ft = FunctionTable::new();
+         ft.setup_in_memory(&mut memory).unwrap();
+
++        // Follow the two ARM branch targets that libgame uses to discover
++        // open and fstat, just as a guest inspecting NativeGE_fsOpen does.
++        let wrapper = memory.read_u32(FUNC_TABLE_BASE + 0x13c).unwrap();
++        for (offset, service) in [(8, 0x50), (12, 0x56)] {
++            let pc = wrapper + offset;
++            let instruction = memory.read_u32(pc).unwrap();
++            assert_eq!(instruction >> 24, 0xeb);
++            let delta = ((instruction << 8) as i32) >> 6;
++            let target = (pc + 8).wrapping_add_signed(delta);
++            assert_eq!(memory.read_u32(target).unwrap(), 0xef000000 | service);
++        }
++
+         // Verify the table entry points to an SVC trampoline.
+         let ptr = memory
+             .read_u32(FUNC_TABLE_BASE + NativeFuncIndex::DiagPrintf as u32)
