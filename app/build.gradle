@@ -79,6 +79,7 @@ android {
         buildConfigField 'boolean', 'MYTHROAD_PROBE', 'false'
         buildConfigField 'boolean', 'COOLBAR_PROBE', 'false'
         buildConfigField 'boolean', 'LAVAX_PROBE', 'false'
+        buildConfigField 'boolean', 'BBK_PROBE', 'false'
         buildConfigField 'boolean', 'SPMP8000_PROBE', 'false'
         buildConfigField 'boolean', 'EXEN_PROBE', 'false'
         buildConfigField 'boolean', 'SNOWFISH_PROBE', 'false'
@@ -769,6 +770,12 @@ if (findProject(':mythroad-probe') != null && !gradle.ext.has('releaseHandhelds'
     android.sourceSets.debug.java.srcDir rootProject.file('engines/mythroad/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'MYTHROAD_PROBE', 'true'
 }
+if (findProject(':bbk-probe') != null) {
+    dependencies.add('debugImplementation', project(':bbk-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/bbk/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'BBK_PROBE', 'true'
+}
+
 if (findProject(':lavax-probe') != null) {
     dependencies.add('debugImplementation', project(':lavax-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/lavax/host')

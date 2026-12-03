@@ -97,7 +97,10 @@ public final class HandheldFormat {
         if (BuildConfig.GAMEKING_PROBE && (s.endsWith(".gm") || s.endsWith(".u1"))) return 28;
         if (BuildConfig.GAMEKING_PROBE && s.endsWith(".gk")) return 15;
         if (BuildConfig.NOKIAGEOS_PROBE && s.endsWith(".geo")) return 62;
-        if (BuildConfig.GAMATE_PROBE && s.endsWith(".gam")) return 14;
+        if (s.endsWith(".gam")) {
+            if (BuildConfig.GAMATE_PROBE) return 14;
+            if (BuildConfig.BBK_PROBE) return 76;
+        }
         if (BuildConfig.FLASH_PROBE && s.endsWith(".swf")) return 13;
         if (s.endsWith(".exn")) return BuildConfig.EXEN_PROBE ? 73 : 0;
         if (s.endsWith(".cbe")) return BuildConfig.COOLBAR_PROBE ? 72 : 0;
@@ -113,7 +116,7 @@ public final class HandheldFormat {
     private static boolean binaryFile(String name) {
         return name.endsWith(".bin") || ((BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE) && name.endsWith(".rom"));
     }
-    static boolean enabled() { return BuildConfig.LAVAX_PROBE || BuildConfig.SPMP8000_PROBE || BuildConfig.EXEN_PROBE || BuildConfig.COOLBAR_PROBE || BuildConfig.MYTHROAD_PROBE || BuildConfig.SNOWFISH_PROBE || BuildConfig.PICOSYSTEM_PROBE || BuildConfig.HIPTOP_PROBE || BuildConfig.BADA_PROBE || BuildConfig.NOKIAGEOS_PROBE || BuildConfig.PMB887X_PROBE || BuildConfig.BLACKBERRY_PROBE || BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
+    static boolean enabled() { return BuildConfig.BBK_PROBE || BuildConfig.LAVAX_PROBE || BuildConfig.SPMP8000_PROBE || BuildConfig.EXEN_PROBE || BuildConfig.COOLBAR_PROBE || BuildConfig.MYTHROAD_PROBE || BuildConfig.SNOWFISH_PROBE || BuildConfig.PICOSYSTEM_PROBE || BuildConfig.HIPTOP_PROBE || BuildConfig.BADA_PROBE || BuildConfig.NOKIAGEOS_PROBE || BuildConfig.PMB887X_PROBE || BuildConfig.BLACKBERRY_PROBE || BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
     static boolean candidate(String name) {
         String s=name.toLowerCase(Locale.ROOT);
         return enabled() && (BuildConfig.BADA_PROBE && s.endsWith(".oap") || BuildConfig.HIPTOP_PROBE && s.endsWith(".jar") || BuildConfig.LINUX_PHONE_PROBE && s.endsWith(".deb") || (BuildConfig.BADA_PROBE || BuildConfig.BREW_PROBE) && s.endsWith(".rar") || platform(s)!=0 || BuildConfig.PSION_PROBE && s.endsWith(".sis") || BuildConfig.MAKECODE_PROBE && s.endsWith(".png") || s.endsWith(".zip") || binaryFile(s) || s.endsWith(".exe"));
@@ -296,6 +299,12 @@ public final class HandheldFormat {
                         }
                         if (e.isDirectory()) continue;
                         int id=platform(p);
+                        if (BuildConfig.BBK_PROBE && p.endsWith(".gam")) {
+                            try (InputStream in = zip.getInputStream(e)) {
+                                if (BbkPackage.matches(in)) id = 76;
+                                else if (id == 76) continue;
+                            }
+                        }
                         if (id==48) {
                             try (InputStream in=zip.getInputStream(e)) { if (!NewtonPackage.signature(in)) continue; }
                         }
@@ -372,6 +381,11 @@ public final class HandheldFormat {
         } else if (platform == 69) {
             try (InputStream in = c.getContentResolver().openInputStream(uri)) {
                 if (PicoSystemUf2.matches(in, -1)) result.add(69);
+            }
+        } else if (BuildConfig.BBK_PROBE && s.endsWith(".gam")) {
+            try (InputStream in = c.getContentResolver().openInputStream(uri)) {
+                if (in != null && BbkPackage.matches(in)) result.add(76);
+                else if (BuildConfig.GAMATE_PROBE) result.add(14);
             }
         } else if (platform == 75) {
             try (InputStream in = c.getContentResolver().openInputStream(uri)) {

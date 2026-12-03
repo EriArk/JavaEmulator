@@ -586,6 +586,58 @@
           "article": "诺基亚放弃 MeeGo 后，一些开发者决定继续探索独立的移动操作系统。芬兰公司 Jolla 由此诞生，并在 2013 年推出首款搭载 Sailfish OS 的手机。手势操作、Linux 和 Qt 工具延续了 Maemo 的传统。除了兼容安卓应用，Sailfish 还发展出自己的原生软件文化。即使无法与大型应用商店比肩，这个生态仍然靠一群热心的开发者和用户延续了下来。"
         }
       }
+    },
+    {
+      "id": "bbk",
+      "device": "BBK A-Series",
+      "year": "2000s",
+      "maker": "BBK",
+      "country": "CN",
+      "image": "design-concepts/platform-stickers/bbk.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/ThisBoringWorld/gam4980",
+        "https://github.com/AloysHF/BBKEmu/blob/f478c3d829059ef6d3c27c812da4abf5826abe1b/docs/GAME-COMPATIBILITY.md",
+        "https://detail.zol.com.cn/electronic_dictionary/index179888.shtml"
+      ],
+      "specs": {
+        "display": "159 × 96 px",
+        "media": "GAM"
+      },
+      "copy": {
+        "en": {
+          "headline": "A dictionary with a game shelf",
+          "article": "Open the lid of a BBK A-series dictionary and the first things you see are a small monochrome screen and rows of letter keys. Those keys also served a second purpose. Games written for the machine turned Enter and the cursor keys into controls for puzzles, board games and adventures. The native GAM catalogue includes Chinese chess and Five in a Row. A program brought its own code and artwork, while the dictionary supplied its operating system and font."
+        },
+        "ru": {
+          "headline": "Словарь, на котором играли",
+          "article": "Под крышкой электронного словаря BBK находились монохромный экран и клавиатура для ввода слов. В игре те же стрелки передвигали курсор, а Enter подтверждала ход. Для этой серии выпускали китайские шахматы, «Пять в ряд», головоломки и приключения. Программы в формате GAM содержали код и рисунки, а шрифт и операционную систему предоставлял сам словарь."
+        },
+        "fr": {
+          "headline": "Un dictionnaire pour jouer",
+          "article": "Sous le couvercle du dictionnaire BBK se trouvaient un petit écran monochrome et un clavier alphabétique. Dans les jeux, les flèches déplaçaient le curseur et la touche Entrée validait un coup. Le catalogue GAM proposait des échecs chinois, du gomoku et des aventures. Chaque jeu apportait son code et ses images. Le dictionnaire fournissait la police de caractères et le système."
+        },
+        "de": {
+          "headline": "Ein Wörterbuch zum Spielen",
+          "article": "Unter dem Deckel des BBK-Wörterbuchs lagen ein kleines monochromes Display und eine Buchstabentastatur. Beim Spielen bewegten die Pfeiltasten den Cursor, die Eingabetaste bestätigte den Zug. Zum GAM-Katalog gehörten chinesisches Schach, Fünf in einer Reihe und Abenteuerspiele. Die Spiele lieferten Programmcode und Grafiken. Schrift und Betriebssystem stammten aus dem Wörterbuch."
+        },
+        "es": {
+          "headline": "Un diccionario para jugar",
+          "article": "Al abrir el diccionario BBK aparecían una pequeña pantalla monocroma y un teclado de letras. En los juegos, las flechas movían el cursor y la tecla de entrada confirmaba la jugada. El catálogo GAM incluía ajedrez chino, cinco en raya y aventuras. Cada juego llevaba su propio código y sus gráficos. El diccionario aportaba la tipografía y el sistema operativo."
+        },
+        "pt-BR": {
+          "headline": "Um dicionário para jogar",
+          "article": "Sob a tampa do dicionário BBK havia uma pequena tela monocromática e um teclado de letras. Nos jogos, as setas moviam o cursor e a tecla Enter confirmava a jogada. O catálogo GAM incluía xadrez chinês, cinco em linha e aventuras. Os jogos traziam seu próprio código e suas imagens, enquanto o dicionário fornecia a fonte e o sistema operacional."
+        },
+        "ja": {
+          "headline": "辞書を開いて対局",
+          "article": "BBKの電子辞書を開くと、小さなモノクロ画面と文字入力用のキーボードが現れる。ゲームでは矢印キーでカーソルを動かし、Enterキーで指し手を決めた。専用のGAM形式にはシャンチーや五目並べ、冒険ゲームもある。プログラムと絵はゲームに収録され、書体と基本ソフトは辞書本体のものを使った。"
+        },
+        "zh-CN": {
+          "headline": "翻开词典也能下棋",
+          "article": "翻开步步高 A 系列电子词典，里面是单色液晶屏和字母键盘。查词时用来输入文字的键盘，也能用来玩游戏：方向键移动光标，回车键落子。原生 GAM 游戏中既有中国象棋、五子棋，也有益智和冒险作品。游戏文件自带程序和图像，字库和操作系统则由词典提供。"
+        }
+      }
     }
   ]
 }

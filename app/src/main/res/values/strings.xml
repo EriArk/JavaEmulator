@@ -347,6 +347,7 @@
         <item>Action right</item><item>Action bottom</item>
     </string-array>
     <string name="platform_files_hiptop">Install the Hiptop system pack (.zip) containing the simulator runtime and handset SDK link maps.</string>
+    <string name="platform_files_bbk">Install the 8.BIN font and E.BIN operating system for your BBK model. Add a GAM game or a ZIP containing one game.</string>
     <string name="platform_files_lavax">Add a LAV program, a playable PAC package, or a ZIP containing the program and its companion folders. No firmware is required.</string>
     <string name="platform_files_spmp8000">Add a native NGame1.0 BIN or a ZIP containing one game and its data. Original MIDI instruments (tonelib.bin) are optional.</string>
     <string name="platform_files_exen">Install gensimu.exe from the ExEn V2 simulator. The original eeprom.dat is optional.</string>

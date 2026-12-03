@@ -105,3 +105,9 @@ The roadmap includes multiple hardware families within single issues. WonderSwan
 The built-in ImageGen tool produced [the transparent sticker](picosystem.webp) with the Pimoroni product photograph as its reference.
 
 > Create one original realistic die-cut game-library sticker illustration of the Pimoroni PicoSystem based on the supplied product photo. Show only the complete small slim landscape handheld, slightly tilted, pale D-pad on the left, square LCD in the middle with original simple pixel scenery, four pale round buttons in a diamond to the right, brushed brass, white and black abstract geometric faceplate. Thin pale contour, transparent outside, no cord, background, caption or other objects.
+
+| [#145](https://github.com/EriArk/JavaEmulator/issues/145) | [BBK A-Series](bbk.webp) | [BBK 4988 product photograph](https://detail.zol.com.cn/electronic_dictionary/index179888.shtml) | Original ImageGen illustration of the closed silver and charcoal 4988 dictionary. |
+
+The BBK 4988 illustration used this prompt with the linked product photograph:
+
+> Create a realistic isolated game-library sticker of the closed BBK 4988 pocket electronic dictionary in the reference. Preserve the physical details of this specific model: wide landscape rounded silver-edged clamshell, the visible silver and dark hinge, metallic charcoal front lid with asymmetric black geometric lines and the small lower-center maker mark. Slight three-quarter top view revealing the shallow thickness, entire device visible, natural metal highlights, fine light die-cut contour. Transparent outside, no captions, backdrop, shadow field, cables or other objects.

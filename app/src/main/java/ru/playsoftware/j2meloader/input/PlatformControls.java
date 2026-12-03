@@ -41,6 +41,9 @@ public final class PlatformControls {
     }
     private static Button[] row(Button... buttons) { return buttons; }
 
+    private static final PlatformControls BBK = new PlatformControls("bbk", true,
+            row(b(KEY_FIRE,"Enter"), b(KEY_SOFT_RIGHT,"Exit")),
+            row(b('*',"PgUp"), b('#',"PgDn")), row(b(KEY_SOFT_LEFT,"R")));
     private static final PlatformControls LAVA = new PlatformControls("lavax", false,
             row(b(KEY_FIRE,"Enter"), b(KEY_SOFT_RIGHT,"Esc")), row(b(KEY_SOFT_LEFT,"B"), b(32,"Space")),
             row(b(280,"PgUp"), b(281,"PgDn")), row(b('a',"A"), b('n',"N"), b('m',"M")));
@@ -246,6 +249,7 @@ public final class PlatformControls {
             case "gp2x": return GP2X;
             case "zeebo": return ZEEBO;
             case "brew": case "mre": case "kaios": return KEYPAD;
+            case "bbk": return BBK;
             case "lavax": return LAVA;
             case "spmp8000": return SPMP;
             case "piece": case "supervision": case "megaduck": case "gamate": case "gameking": case "hartung": return TWO_BUTTON;

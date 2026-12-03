@@ -616,6 +616,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 41: return R.string.platform_files_tiger;
             case 49: return R.string.platform_files_zodiac;
             case 48: return R.string.platform_files_newton;
+            case 76: return R.string.platform_files_bbk;
             case 74: return R.string.platform_files_spmp8000;
             case 73: return R.string.platform_files_exen;
             case 71: return R.string.platform_files_mythroad;
@@ -653,6 +654,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             dialog.dismiss();
             if (id == 44) openPlaydateCompanion();
             else if (id == 3 || id == 4) openSymbianSystemFiles();
+            else if (id == 76) pickBbkFirmware();
             else if (id == 12) {
                 GameMenuDialog models = libraryDialog("Cybiko");
                 models.action("Classic (v1)", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "classic"); });
@@ -660,6 +662,16 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             } else pickHandheldFiles(id, true, null);
         }).setEnabled(hint != R.string.platform_no_system);
         dialog.message(getString(hint));
+    }
+
+    private void pickBbkFirmware() {
+        GameMenuDialog models = libraryDialog("BBK firmware");
+        for (String model : new String[]{"a4980", "a4988"}) {
+            models.action(model.toUpperCase(java.util.Locale.ROOT), 0, () -> {
+                models.dismiss();
+                pickHandheldFiles(76, true, model);
+            });
+        }
     }
 
     private void openPlaydateCompanion() {
@@ -698,6 +710,9 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		if (!platformHome && platform == 44) {
             dialog.action("Playdate companion", R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); openPlaydateCompanion(); });
+        } else if (!platformHome && platform == 76) {
+            dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
+                    () -> { dialog.dismiss(); pickBbkFirmware(); });
         } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73 || platform == 74)) {
             int selectedPlatform = platform;
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
@@ -1733,6 +1748,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 76 ? getString(R.string.platform_files_bbk)
                 : platform == 75 ? getString(R.string.platform_files_lavax)
                 : platform == 74 ? getString(R.string.platform_files_spmp8000)
                 : platform == 73 ? "Add an ExEn game (.exn) or a game ZIP. Install gensimu.exe under System files."

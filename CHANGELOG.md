@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - BBK native dictionary games
+
+**Unreleased, private Retroid build.** Added the BBK A-Series library, firmware picker for A4980 and A4988, GAM and ZIP import, model-specific checkpoints and a localized device history. The guest sound path is incomplete. [Verification](docs/checks/2026-12-03-bbk-wqx.md)
+
 ## 2026-12-03 - 0.9.0 Beta 4
 
 **Released.** Build 337 packages the Palm game panel and keyboard, Mega Man Rush Marine fixes for BREW and BlackBerry Storm, Symbian screen and Xump fixes, Java ME canvas detection and Letcool xrick and TGEmu support. Public ARM64 includes 50 shelves. Public ARMv7 includes Java ME and Mophun. The entries below record their original development checks. [Release notes](docs/releases/v0.9.0-beta.4.md)

@@ -34,7 +34,7 @@ if (providers.gradleProperty('platformRelease').orNull == 'true') {
     }
     gradle.ext.releaseHandhelds = ['wipi', 'dingoo', 'piece', 'supervision', 'megaduck',
             'cybiko', 'flash', 'gamate', 'palm', 'webos', 'b2g', 'portfolio', 'iphone',
-            'arduboy', 'gamebuino', 'pokitto', 'thumby', 'espboy', 'playdate', 'tizen', 'lavax',
+            'arduboy', 'gamebuino', 'pokitto', 'thumby', 'espboy', 'playdate', 'tizen', 'lavax', 'bbk',
             'jsky', 'makecode', 'gamewatch', 'hiptop', 'exen', 'spmp8000', 'picopad', 'brew', 'tamagotchi',
             'snowfish', 'coolbar', 'blackberry', 'psion', 'sailfish', 'mythroad', 'newton', 'gnex']
     gradle.ext.releaseHandhelds.each { name ->
@@ -224,6 +224,10 @@ if (providers.gradleProperty('snowfishProbe').orNull == 'true') {
 if (providers.gradleProperty('mythroadProbe').orNull == 'true') {
     include ':mythroad-probe'
     project(':mythroad-probe').projectDir = file('engines/mythroad/bridge')
+}
+if (providers.gradleProperty('bbkProbe').orNull == 'true') {
+    include ':bbk-probe'
+    project(':bbk-probe').projectDir = file('engines/bbk/bridge')
 }
 if (providers.gradleProperty('lavaxProbe').orNull == 'true') {
     include ':lavax-probe'

@@ -1,0 +1,20 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.bbk.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.jniLibs.srcDir rootProject.file('build/bbk/jniLibs')
+    sourceSets.main.assets.srcDir rootProject.file('build/bbk/assets')
+}
+if (!rootProject.file('build/bbk/jniLibs/arm64-v8a/libabyssbbk.so').isFile())
+    throw new GradleException('Build the pinned Bbk frontend first (engines/bbk/README.md)')
+
+def stickers = tasks.register('prepareBbkStickers', Sync) {
+    from(rootProject.file('design-concepts/platform-stickers')) {
+        include 'bbk.webp'
+        rename { name -> "sticker_" + name }
+    }
+    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+tasks.named('preBuild').configure { dependsOn stickers }

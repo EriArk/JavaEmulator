@@ -1,0 +1,15 @@
+diff --git a/crates/bbkemu-libretro/src/lib.rs b/crates/bbkemu-libretro/src/lib.rs
+index 5348d1b..6dc5efc 100644
+--- a/crates/bbkemu-libretro/src/lib.rs
++++ b/crates/bbkemu-libretro/src/lib.rs
+@@ -19,8 +19,8 @@ const RETRO_ENVIRONMENT_SET_PIXEL_FORMAT: u32 = 10;
+ const RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS: u32 = 11;
+ const RETRO_ENVIRONMENT_SET_KEYBOARD_CALLBACK: u32 = 12;
+ const RETRO_ENVIRONMENT_SET_VARIABLES: u32 = 16;
+-const RETRO_ENVIRONMENT_GET_VARIABLE: u32 = 17;
+-const RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE: u32 = 18;
++const RETRO_ENVIRONMENT_GET_VARIABLE: u32 = 15;
++const RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE: u32 = 17;
+ #[cfg(not(target_os = "emscripten"))]
+ const RETRO_ENVIRONMENT_GET_LOG_INTERFACE: u32 = 27;
+ const RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY: u32 = 31;

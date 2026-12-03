@@ -4,6 +4,8 @@
 
 Short, readable historical portraits for AbyssME's platform gallery. The style is deliberately restrained: **one device image, one headline, one compact paragraph, and a few facts** — closer to a *Gran Turismo 7* vehicle description than an encyclopedia page.
 
+**2026-12-03 inventory.** BBK A-Series brings the gallery to 75 exhibits in eight languages (600 localized articles).
+
 **2026-12-01 inventory.** The gallery contains 74 exhibits in eight languages (592 localized articles). The original 32 retain their historical copy. The [canonical manuscript](EDITORIAL_REPLACEMENTS_2026-11-29.md) and [editorial addendum](EDITORIAL_AUDIT_AND_EXPANSION_2026-11-30.md) supply the new narratives. LavaX awaits confirmation of the runtime’s historical provenance. See the [baseline historical review](HISTORICAL_REVIEW.md).
 
 ## The collection
