@@ -4,7 +4,9 @@ The Palm OS tile opens the normal AbyssME library. Start by importing and openin
 
 Import a PRC directly or put a game's PRC and companion PDBs together in a ZIP. For archives containing multiple applications, the launcher offers their Palm database names. Native Android handles display settings, virtual and physical controls, stylus coordinates and the DragonBall speaker. A native ARM64 uARM process runs supported Palm OS 5 machines. It streams guest frames and stereo PCM to the Android activity and accepts stylus, mapped keys and speed changes from the shared controls. An older Palm OS machine such as the m515 uses the bundled CloudpilotEmu WebView runtime. Both paths work offline.
 
-The Palm control panel places printed shortcuts, the Graffiti area and application keys directly below the LCD. The m515 has a two-way rocker and the Tungsten E2 has a five-way navigator. Tap **abc** or **123** to open the corresponding Android keyboard. Turn off **Game menu → More → Palm control panel** to use the standard configurable AbyssME controls.
+Opening a game shows a bottom panel with the model’s navigation keys, four numbered application buttons and a keyboard shortcut. Games can assign the four hardware buttons themselves. **Game menu → More → Game buttons** switches between this layout and the original panel for that title. Opening a device ROM uses the original panel by default.
+
+The original Palm control panel places printed shortcuts, the Graffiti area and application keys directly below the LCD. The m515 has a two-way rocker and the Tungsten E2 has a five-way navigator. Tap **abc** or **123** to open the corresponding Android keyboard. Turn off **Game menu → More → Palm control panel** to use the standard configurable AbyssME controls.
 
 Tap a Palm text field and type with a physical keyboard, or open **Game menu → More → Palm keyboard** to use the Android keyboard. Committed text, Backspace and Enter go to the focused Palm field. Text uses the Western Palm character set. Gamepad buttons still use the controller profile.
 

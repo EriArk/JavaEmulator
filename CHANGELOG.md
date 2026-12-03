@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - Palm game buttons
+
+**Unreleased, private Retroid build.** Installed Palm games open with numbered buttons, model-specific navigation and a keyboard shortcut within thumb reach. The original Graffiti panel remains selectable per title and opens by default for device ROMs. [Space Trader and Bejeweled checks](docs/checks/2026-11-21-palm.md#palm-game-buttons)
+
 ## 2026-12-03 - BlackBerry error reporting
 
 **Unreleased, private Retroid build.** BlackBerry COD error messages now identify the original guest routine even after a cleanup handler rethrows the error. Verified Fang Island gameplay on Retroid. [Compatibility check](docs/checks/2026-11-29-blackberry.md#fang-island-and-guest-exception-reporting)

@@ -273,6 +273,8 @@ public final class PalmGameActivity extends HandheldActivity {
     @Override protected View sessionLayout(FrameLayout game) {
         panel = new PalmPanel(this, panelArt, width, height, silkHeight, buttonHeight, fiveWay,
                 machine != null && silkHeight == 0);
+        panel.setGameMode(getSharedPreferences("palm-controls", MODE_PRIVATE)
+                .getBoolean("gameKeys." + id, !kind.equals("ROM")));
         panel.setVisibility(getSharedPreferences("palm-controls", MODE_PRIVATE)
                 .getBoolean("devicePanel", true) ? View.VISIBLE : View.GONE);
         return panel.layoutWith(game);
@@ -317,6 +319,10 @@ public final class PalmGameActivity extends HandheldActivity {
             panel.setVisibility(shown ? View.VISIBLE : View.GONE);
             getSharedPreferences("palm-controls", MODE_PRIVATE).edit().putBoolean("devicePanel", shown).apply();
             refreshTouchControls();
+        });
+        menu.toggle("Game buttons", panel.isGameMode(), enabled -> {
+            panel.setGameMode(enabled);
+            getSharedPreferences("palm-controls", MODE_PRIVATE).edit().putBoolean("gameKeys." + id, enabled).apply();
         });
         menu.action("Palm keyboard", android.R.drawable.ic_menu_edit, () -> {
             menu.dismiss();

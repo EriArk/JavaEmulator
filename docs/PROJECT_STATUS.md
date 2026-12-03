@@ -24,6 +24,8 @@ Build 336 ships on Android 10 and newer. Public ARM64 includes 50 platforms, wit
 
 The private Retroid build includes a switchable Palm panel with working Graffiti input on the m515, keyboard shortcuts and model-specific navigation. Verified scrolling on both the m515 and Tungsten E2. [Device checks and screenshots](checks/2026-11-21-palm.md#palm-control-panel)
 
+Games now default to a bottom panel with four numbered application buttons, navigation and keyboard access. Verified its portrait layout on Space Trader and Bejeweled. [Portrait checks and screenshots](checks/2026-11-21-palm.md#palm-game-buttons)
+
 ## Palm OS keyboard input (2026-12-03)
 
 The private Retroid build accepts Android keyboard input in Palm OS fields. Verified Memo Pad on the m515 and the Owner field on the Tungsten E2 with the on-screen IME and injected hardware key events. [Input checks](checks/2026-11-21-palm.md#android-keyboard-input)
