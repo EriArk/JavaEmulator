@@ -94,7 +94,7 @@ add_library(core STATIC
     ${PALM_SOURCE_DIR}/src/uarm/uarm/cp15mmu.cpp
     ${PALM_SOURCE_DIR}/src/uarm/uarm/cp15mpu.cpp
     ${PALM_SOURCE_DIR}/src/uarm/uarm/memcpy.cpp
-    ${PALM_SOURCE_DIR}/src/uarm/uarm/syscall_dispatch.cpp
+    keyboard_syscall.cpp
     ${PALM_SOURCE_DIR}/src/uarm/uarm/db_installer.cpp
     ${PALM_SOURCE_DIR}/src/uarm/uarm/audio_queue.cpp
     ${PALM_SOURCE_DIR}/src/uarm/uarm/db_list.cpp

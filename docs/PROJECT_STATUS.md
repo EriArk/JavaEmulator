@@ -20,6 +20,10 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 Build 336 ships on Android 10 and newer. Public ARM64 includes 50 platforms, with fixes to the early iPhone OS runtime and N-Gage 2.0. Public ARMv7 includes Java ME and Mophun. Both editions support writable shared storage and separate libraries on registered microSD cards. The 75-platform tester uses the existing Retroid application ID and the same read-only Nextcloud share. [Public release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.3) · [Build and distribution checks](releases/v0.9.0-beta.3-checks.md)
 
+## Palm OS keyboard input (2026-12-03)
+
+The private Retroid build accepts Android keyboard input in Palm OS fields. Verified Memo Pad on the m515 and the Owner field on the Tungsten E2 with the on-screen IME and injected hardware key events. [Input checks](checks/2026-11-21-palm.md#android-keyboard-input)
+
 ## Mega Man Rush Marine on BREW and BlackBerry (2026-12-03)
 
 The private Retroid build selects the native handset resolution and sprite background for Rush Marine 1.0.7 and 1.1.11. Both editions reached the first playable stage. [Rendering and update checks](checks/2026-11-29-brew.md#december-3-mega-man-rush-marine)

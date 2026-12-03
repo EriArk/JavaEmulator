@@ -110,6 +110,9 @@ public final class PalmGameActivity extends HandheldActivity {
                 launchKey.isEmpty() ? "-1" : launchKey.substring(2)));
         if (media.containsKey("db0")) args.add(media.get("db0").getPath());
         machine = new NativePalm(state, new NativePalm.Listener() {
+            public void notice(String message) {
+                Toast.makeText(PalmGameActivity.this, message, Toast.LENGTH_SHORT).show();
+            }
             public void ready(int w, int h) {
                 if (closed || isFinishing()) return;
                 try {
@@ -250,8 +253,27 @@ public final class PalmGameActivity extends HandheldActivity {
             }
         }
     }
+    private PalmKeyboard keyboard;
+
+    private PalmKeyboard keyboard() {
+        if (keyboard == null) keyboard = new PalmKeyboard(this, code -> {
+            if (machine != null) machine.command('C', code, 0);
+            else js("emu.emulationService.handleKeyDown(" + code + ")");
+        });
+        return keyboard;
+    }
+
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        if (initialized && hasWindowFocus() && !closed && keyboard().hardware(event)) return true;
+        return super.dispatchKeyEvent(event);
+    }
+
     private void js(String code) { if(web!=null && !closed)web.evaluateJavascript(code,null); }
     @Override protected void more(GameMenuDialog menu) {
+        menu.action("Palm keyboard", android.R.drawable.ic_menu_edit, () -> {
+            menu.dismiss();
+            keyboard().open();
+        });
         if (!kind.equals("ROM")) menu.action("Open installed game", android.R.drawable.ic_media_play, () -> {
             menu.dismiss();
             if (machine != null) machine.command('I', 0, 0);

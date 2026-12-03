@@ -3,6 +3,7 @@
 #include <cerrno>
 #include <cstdio>
 #include <cstring>
+#include <deque>
 #include <fstream>
 #include <poll.h>
 #include <stdexcept>
@@ -21,6 +22,9 @@
 #include "soc_PXA.h"
 #include "soc_pv.h"
 #include "system_state.h"
+#include "syscall_dispatch.h"
+
+bool enqueuePalmCharacter(SyscallDispatch* dispatch, uint16_t character);
 
 using Bytes = std::vector<uint8_t>;
 using Error = std::runtime_error;
@@ -133,6 +137,7 @@ static void run(int argc, char** argv) {
     const int selected = std::stoi(argv[5]);
     bool pendingInstall = argc > 6 && std::string(argv[4]) != "resume";
     bool paused = true, lcd = true;
+    std::deque<uint16_t> characters;
     uint64_t next = 0;
     while (true) {
         auto now = timestampUsec();
@@ -140,6 +145,19 @@ static void run(int argc, char** argv) {
             if (pendingInstall && systemStateIsUiInitialized(soc->GetSystemState())) {
                 install(*soc, argc - 6, argv + 6, selected);
                 pendingInstall = false;
+                now = timestampUsec();
+            }
+            if (!characters.empty() && systemStateIsUiInitialized(soc->GetSystemState())) {
+                auto dispatch = soc->GetSyscallDispatch();
+                if (syscallDispatchPrepare(dispatch)) {
+                    // A full Palm event queue is drained by the next guest timeslice.
+                    while (!characters.empty() && enqueuePalmCharacter(dispatch, characters.front()))
+                        characters.pop_front();
+                } else {
+                    const std::string message = "Palm OS is not ready for keyboard input";
+                    event('N', message.data(), message.size());
+                    characters.clear();
+                }
                 now = timestampUsec();
             }
             loop.Cycle(now);
@@ -173,6 +191,7 @@ static void run(int argc, char** argv) {
         switch (cmd[0]) {
             case 'P': paused = cmd[1]; if (paused) event('P'); else next = 0; break;
             case 'T': if (cmd[1] < 0) soc->PenUp(); else soc->PenDown(cmd[1], cmd[2]); break;
+            case 'C': characters.push_back(static_cast<uint16_t>(cmd[1])); break;
             case 'K': if (cmd[2]) soc->KeyDown(static_cast<KeyId>(cmd[1])); else soc->KeyUp(static_cast<KeyId>(cmd[1])); break;
             case 'V': loop.SetCyclesPerSecondLimit(static_cast<uint32_t>(std::max(1, cmd[1])) * 1000000u); break;
             case 'I': pendingInstall = true; break;

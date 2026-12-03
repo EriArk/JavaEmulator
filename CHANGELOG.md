@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - Palm OS keyboard input
+
+**Unreleased, private Retroid build.** Focus a Palm field to type with a hardware keyboard, or choose **More → Palm keyboard** to open the Android IME. Both Cloudpilot and native uARM deliver text to the guest application. [Device checks](docs/checks/2026-11-21-palm.md#android-keyboard-input)
+
 ## 2026-12-03 - Mega Man Rush Marine on BlackBerry Storm and BREW
 
 **Unreleased, private Retroid build.** The original BlackBerry Storm edition now reaches Pandora's Coast with touch input, native graphics and game audio. The BREW handset supplies the normal audio mode requested by the LG edition, enabling its original soundtrack. [BlackBerry gameplay](docs/checks/2026-11-29-blackberry.md#native-storm-gameplay) · [BREW audio check](docs/checks/2026-11-29-brew.md#rush-marine-handset-audio-mode)

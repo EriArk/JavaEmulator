@@ -26,6 +26,7 @@ final class NativePalm implements AutoCloseable {
         void legacy();
         void saved(String error);
         void failed(String error);
+        default void notice(String message) {}
         default void finished() {}
     }
 
@@ -136,6 +137,12 @@ final class NativePalm implements AutoCloseable {
                             }
                         }
                         break;
+                    case 'N': {
+                        byte[] message = new byte[size];
+                        in.readFully(message);
+                        post(() -> listener.notice(new String(message, java.nio.charset.StandardCharsets.UTF_8)));
+                        break;
+                    }
                     case 'P':
                         if (track != null) { track.pause(); track.flush(); }
                         break;
