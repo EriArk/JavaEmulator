@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - Rush Marine package compatibility and 3D Minigolf camera check
+
+**Unreleased, tested on Retroid.** Mega Man Rush Marine can launch from the submitted BREW package with an opaque manifest. The BlackBerry importer can recover a complete set of COD modules whose ZIP offsets are wrong. Rush Marine for BlackBerry Storm still requires native RIM UI support. On the Nokia N95, 3D Minigolf shows the same first tee in both screen modes with different proportions. [BREW](docs/checks/2026-11-29-brew.md#submitted-rush-marine-zip-with-an-opaque-mif) · [BlackBerry](docs/checks/2026-11-29-blackberry.md#mega-man-rush-marine-for-blackberry-storm-2026-12-03) · [N95 screenshots](docs/checks/2026-12-03-symbian-gameplay-geometry.md#3d-minigolf-camera-comparison)
+
 ## 2026-12-03 - Xump for Symbian startup
 
 **Unreleased, tested on Retroid.** Updated guest screen drivers correct a scanline read past the end of the N95 framebuffer. The Symbian engine can now read a game’s named resources directly from its ZDA archives. Xump started from its original SISX and accepted directional input in level 1. [Device check and remaining audio limitation](docs/checks/2026-12-03-symbian-xump.md)

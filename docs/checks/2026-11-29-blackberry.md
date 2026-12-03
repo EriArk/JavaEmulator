@@ -42,3 +42,9 @@ The combined private ARM64 APK was updated in place on the USB-connected Retroid
 The standalone Arkanoid run also completed 1,500 guest presentations after testing signed long division and remainder. Five host regressions passed, including Java arithmetic overflow. The platform history validator checked 60 cards in eight languages.
 
 The final installed APK has SHA-256 `0a5405c0157530419b8e11b6d4e9faca78dfeb8280edbe3a07d4bb88c7dcbcf0`. The opt-in APK uses the existing local incremental development build cache. Public release builds and distributed APKs were not updated.
+
+## Mega Man Rush Marine for BlackBerry Storm (2026-12-03)
+
+The submitted ZIP contains an ALX describing version 3.0.0 and a nested COD with 23 sibling modules. The central directory offsets in that COD are all 2,581,416 bytes ahead of the actual local headers. All 23 local filenames, payload sizes and CRCs match the central directory. The importer now checks these values when it encounters invalid offsets and accepts the original ZIP. The regression test also checks that a mismatched CRC is rejected.
+
+Retroid imported the original ZIP and entered the game's own Application.main. This edition constructs a native RIM UiApplication. The runtime reported the missing UI service before the first game frame. Play, input and audio are still unverified for the BlackBerry edition. A host regression run of the Arkanoid DX MIDlet presented its first guest frame at 352 × 416. Six interpreter/import tests passed. [Private APK and device update checks](2026-11-29-brew.md#submitted-rush-marine-zip-with-an-opaque-mif)

@@ -1,0 +1,17 @@
+--- a/src/handset/opaque_mif.rs
++++ b/src/handset/opaque_mif.rs
+@@ -15,2 +15,9 @@
+ const IDENTITIES: &[Identity] = &[
++    // Rush Marine 1.0.7 (LG AX8600), confirmed against the same MOD and BAR
++    // shipped with a readable manifest.
++    Identity {
++        module: "682fdc7608fdc9846a95119e9ede4ce3d33227384b6e59908deb713d17496302",
++        mif: "229a45ff35dfd4898de2d00ac3530a88b9ff0178e462bc3d965d53e813c5af12",
++        class: 0x01091f5d, dependencies: &[],
++    },
+     // asphalt3
+@@ -197,3 +204,3 @@
+         }
+-        assert_eq!(pairs.len(),24);
++        assert_eq!(pairs.len(),25);
+     }

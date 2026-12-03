@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
+import io
 import struct
+import zipfile
 import tempfile
 import unittest
 from pathlib import Path
 
-from inspect_cod import MAGIC, inspect
+from inspect_cod import MAGIC, inspect, modules_in
 from rms import RecordStores
 
 
@@ -18,6 +20,26 @@ class CodTests(unittest.TestCase):
         header[:4] = MAGIC
         struct.pack_into("<4H", header, 36, 80, 0, len(section), 0)
         self.assertEqual(inspect(header + section)["name"], "Suite-1")
+
+    def test_nested_cod_with_parent_relative_offsets(self):
+        inner = io.BytesIO()
+        payloads = [MAGIC + b"first", MAGIC + b"second"]
+        with zipfile.ZipFile(inner, "w") as archive:
+            for index, payload in enumerate(payloads):
+                archive.writestr(f"game-{index}.cod", payload)
+        bad_offsets = bytearray(inner.getvalue())
+        start = bad_offsets.index(b"PK\x01\x02")
+        second = bad_offsets.index(b"PK\x01\x02", start + 4)
+        for at in (start, second):
+            offset = struct.unpack_from("<I", bad_offsets, at + 42)[0]
+            struct.pack_into("<I", bad_offsets, at + 42, offset + 4096)
+        outer = io.BytesIO()
+        with zipfile.ZipFile(outer, "w") as archive:
+            archive.writestr("bundle.cod", bad_offsets)
+        self.assertEqual(list(modules_in("game.zip", outer.getvalue())), payloads)
+        bad_offsets[second + 16] ^= 1  # directory CRC disagrees with the local member
+        with self.assertRaisesRegex(ValueError, "differ from the ZIP directory"):
+            list(modules_in("bundle.cod", bad_offsets))
 
     def test_suite_records_survive_reopen(self):
         with tempfile.TemporaryDirectory() as temp:

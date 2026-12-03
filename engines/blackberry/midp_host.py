@@ -633,6 +633,8 @@ class MidpHost(ABC):
             return VOID
         if simple in ("Canvas", "GameCanvas") and name in ("getWidth", "getHeight"):
             return self.width if name == "getWidth" else self.height
+        if owner == "net.rim.device.api.ui.UiApplication" and name == "<init>":
+            raise NotImplementedError("This game requires the native BlackBerry UI (UiApplication)")
         raise NotImplementedError(f"host method {owner}.{name}")
 
     def poll_input(self):

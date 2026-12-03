@@ -103,9 +103,22 @@ def modules_in(name, raw, recover=False):
         return
     if zipfile.is_zipfile(io.BytesIO(raw)):
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-            for member in archive.infolist():
-                if member.filename.lower().endswith(".cod"):
-                    yield from modules_in(member.filename, archive.read(member))
+            members = [m for m in archive.infolist() if m.filename.lower().endswith(".cod")]
+            if members and raw.startswith(b"PK\x03\x04") and any(
+                raw[m.header_offset:m.header_offset + 4] != b"PK\x03\x04" for m in members
+            ):
+                # Some sibling bundles retained offsets from a larger parent ZIP.
+                # Accept the local records only if the entire COD inventory agrees.
+                records = list(recover_members(raw))
+                declared = sorted((m.filename, m.file_size, m.CRC) for m in members)
+                actual = sorted((n, len(b), zlib.crc32(b)) for n, b in records)
+                if actual != declared:
+                    raise ValueError("COD local records differ from the ZIP directory")
+                for child, data in records:
+                    yield from modules_in(child, data, recover)
+            else:
+                for member in members:
+                    yield from modules_in(member.filename, archive.read(member), recover)
     elif recover and raw.startswith(b"PK\x03\x04"):
         for child, data in recover_members(raw):
             yield from modules_in(child, data)

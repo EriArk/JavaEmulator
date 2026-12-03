@@ -15,7 +15,7 @@ if [[ ! -e "$core/.git" ]]; then
     git -C "$core" checkout --quiet --detach FETCH_HEAD
 fi
 [[ $(git -C "$core" rev-parse HEAD) == "$revision" ]]
-for patch in "$engine/patches/compatible-bitmaps.patch" "$engine/patches/handset-bitmap-start.patch"; do
+for patch in "$engine/patches/compatible-bitmaps.patch" "$engine/patches/handset-bitmap-start.patch" "$engine/patches/rush-marine-manifest.patch"; do
     if ! git -C "$core" apply --reverse --check "$patch" 2>/dev/null; then
         git -C "$core" apply "$patch"
     fi

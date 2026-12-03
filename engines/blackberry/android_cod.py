@@ -12,7 +12,7 @@ from pathlib import Path
 from cod_runtime import Module, word
 from inspect_cod import inspect, modules_in
 from midp_host import SessionEnded
-from run_cod import Runtime, start_midlet
+from run_cod import Runtime, start_application
 
 
 def read_suite(path):
@@ -98,9 +98,9 @@ def play(path, database, width, height, device):
     vm = Runtime([Module(b) for b in read_suite(path).values()], width, height)
     vm.device = device
     try:
-        start_midlet(vm, database)
+        start_application(vm, database)
         if not vm.threads:
-            raise NotImplementedError("This MIDlet has no supported game thread")
+            raise NotImplementedError("This application has no supported game thread")
         icon = vm.manifest.get("MIDlet-Icon", "").strip().lstrip("/")
         if icon in vm.resources:
             device.icon(bytes(vm.resources[icon]))

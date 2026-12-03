@@ -702,6 +702,23 @@ def join_resource_chunks(resources):
         resources[base] = joined
 
 
+def start_application(vm, database):
+    for module in vm.modules.values():
+        for entry in module.entries:
+            if entry["method"] != "main":
+                continue
+            owner = ".".join(filter(None, (entry["package"], entry["type"])))
+            if owner == "javax.microedition.midlet.MIDletMain":
+                return start_midlet(vm, database)
+            target = vm.modules.get(entry["module"])
+            if target and owner in target.classes:
+                vm.stores = RecordStores(database, module.name)
+                vm.manifest = {}
+                vm.initialize(owner)
+                return vm.execute(target, vm.find(owner, "main").entry, [[]])
+    return start_midlet(vm, database)
+
+
 def start_midlet(vm, database):
     providers = [name for name in vm.owners if name.endswith("RIMResources")]
     if len(providers) != 1:
@@ -775,7 +792,7 @@ def main():
         for frame, key in args.key
         for delta, callback in ((0, "keyPressed"), (1, "keyReleased"))
     )
-    start_midlet(vm, args.data)
+    start_application(vm, args.data)
     if args.frame:
         try:
             while vm.threads:

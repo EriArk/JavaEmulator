@@ -31,3 +31,11 @@ The fix initializes the preferred orientation to Alternate when the selected fir
 The 320 × 240 and 240 × 320 Frozen Bubble packages have SHA-256 digests `be1f19675fb6dfb600f416e617792f82d274a1b0be694561a882a3931cc7a4eb` and `6c85b6cfaa4652223409ea2a271585c6d0f397306081087fa6123ab6feb0d6ff`. Both use the same application UID. Each run installed just one edition into a fresh copy of the N95. The N95 restart test cycled through Original, Portrait, Landscape and Original and verified all original virtual-phone files by hash. Input in these tests came from automated guest keys and touch events.
 
 The native changes were built on the maintainer server and installed in place in the private combined Retroid APK (SHA-256 `bde660115b3dfbf6b3a19f29d066a96d4f8fc89b8b05fe2aa1628a8d4c12172c`). Local evidence is under `build/checks/2026-12-03-window50/`, including `before-after.jpg`, the focused-window assertions and the restart log. The public APK was not updated.
+
+### 3D Minigolf camera comparison
+
+On the Retroid, two fresh copies of the same N95 RM-320 phone started hole 1 from the same SIS (UID 536875631). Each received the same four guest softkey presses. Neither run moved the camera or took a shot. The image pairs below are guest captures reduced to the reported pixel sizes, Original 240 × 320 on the left and Landscape 320 × 240 on the right.
+
+![First tee with the camera stationary in Original and Landscape](../../screenshots/development/2026-12-03-marine-golf/minigolf-first-tee.png)
+
+Both views show the same tee, path edges and surrounding rocks. At 54% of frame height the grey tee spans approximately x = 65–180 of 240 in Original and x = 84–240 of 320 in Landscape, about 49% of the width in each. The outer bounds of the fairway at 16% height similarly run from about 37% to 64% of either width. Landscape makes the course look wider and shorter. It shows no additional area of the course at this starting position. This comparison did not determine a projection angle or test other games.

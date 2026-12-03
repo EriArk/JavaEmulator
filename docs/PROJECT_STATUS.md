@@ -20,13 +20,17 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 Build 336 ships on Android 10 and newer. Public ARM64 includes 50 platforms, with fixes to the early iPhone OS runtime and N-Gage 2.0. Public ARMv7 includes Java ME and Mophun. Both editions support writable shared storage and separate libraries on registered microSD cards. The 75-platform tester uses the existing Retroid application ID and the same read-only Nextcloud share. [Public release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.3) · [Build and distribution checks](releases/v0.9.0-beta.3-checks.md)
 
-## Mega Man Rush Marine on BREW (2026-12-03)
+## Mega Man Rush Marine on BREW and BlackBerry (2026-12-03)
 
 The private Retroid build selects the native handset resolution and sprite background for Rush Marine 1.0.7 and 1.1.11. Both editions reached the first playable stage. [Rendering and update checks](checks/2026-11-29-brew.md#december-3-mega-man-rush-marine)
 
+The submitted BREW 1.0.7 ZIP with an opaque manifest also reached the sea stage on Retroid. The BlackBerry Storm ZIP now imports all 23 COD modules. That edition stops in native BlackBerry UI initialization before displaying a frame. [BREW package and device results](checks/2026-11-29-brew.md#submitted-rush-marine-zip-with-an-opaque-mif) · [BlackBerry import and startup](checks/2026-11-29-blackberry.md#mega-man-rush-marine-for-blackberry-storm-2026-12-03)
+
 ## Symbian guest screen checks (2026-12-03)
 
-The private Retroid build now gives Avkon applications the selected firmware layout. On the Nokia N95, the landscape edition of Frozen Bubble shows both edges of the board and 3D Minigolf shows the entire first hole with both softkeys at 320 × 240. On the Nokia 5800, Fruitaholic accepted touch input and opened its board at 640 × 360. The portrait edition of Frozen Bubble still needs Original for its complete playfield. [Guest windows, screenshots and restart checks](checks/2026-12-03-symbian-gameplay-geometry.md#fix-and-device-verification)
+The private Retroid build now gives Avkon applications the selected firmware layout. On the Nokia N95, the landscape edition of Frozen Bubble shows both edges of the board and 3D Minigolf shows the entire first hole with both softkeys at 320 × 240. On the Nokia 5800, Fruitaholic accepted touch input and opened its board at 640 × 360. On the first tee in 3D Minigolf, both modes show the same course landmarks with a different shape. [First-tee comparison](checks/2026-12-03-symbian-gameplay-geometry.md#3d-minigolf-camera-comparison)
+
+The portrait edition of Frozen Bubble still needs Original for its complete playfield. [Guest windows, screenshots and restart checks](checks/2026-12-03-symbian-gameplay-geometry.md#fix-and-device-verification)
 
 On the N95, Frozen Bubble accepted shots after both LCD preset changes, and the Age of Empires III N-Gage trial reached its first mission after a cold launch from the library. The original title from #48 remains unidentified. [Cold launches and LCD checks](checks/2026-12-02-ngage-cold-launch.md#december-3-cold-launches-on-n95)
 

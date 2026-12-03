@@ -39,6 +39,7 @@ class Module:
     def __init__(self, blob):
         info = inspect(blob)
         self.name = info["name"]
+        self.entries = info["entries"]
         self.imports = [self.name, *info["imports"]]
         size, data_size = struct.unpack_from("<2H", blob, 38)
         self.code = blob[44 : 44 + size]
