@@ -20,6 +20,10 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 Build 336 ships on Android 10 and newer. Public ARM64 includes 50 platforms, with fixes to the early iPhone OS runtime and N-Gage 2.0. Public ARMv7 includes Java ME and Mophun. Both editions support writable shared storage and separate libraries on registered microSD cards. The 75-platform tester uses the existing Retroid application ID and the same read-only Nextcloud share. [Public release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.3) · [Build and distribution checks](releases/v0.9.0-beta.3-checks.md)
 
+## Treasure Towers (2026-12-03, unreleased)
+
+A fresh W810 import selects 176 × 220 from the game’s packed artwork. The in-game Screen mode controls the direction of movement independently of Android orientation. The NumPad touch mapping worked in both orientations on Retroid. Existing per-game settings are preserved. [Test and player instructions](checks/2026-10-28-touch-gamepad-mapping.md#december-3-treasure-towers)
+
 ## Early iPhone OS compatibility (2026-12-02, Beta 3)
 
 The Android ARM64 engine implements the missing APIs reported in #128, #130–134 and #140. The private Retroid build ran the guest regression fixture, reached the first levels in Aeon Racer, Dinosaur Slayer and Pac-Man Remix, recorded Pac-Man audio and started the 3D course tutorial in Ernie Els Golf 2008. [Per-game results and remaining blockers](checks/2026-12-02-iphone-compatibility.md)

@@ -9,6 +9,8 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -370,6 +372,31 @@ public class CompatibilityProfileTest {
         assertEquals("Generic MIDP", model.compatibilityProfile);
         assertEquals("low", model.compatibilityConfidence);
         assertTrue(model.compatibilityReasons.contains("publisher name"));
+    }
+
+    @Test public void treasureTowersReadsEditionFromPackedArt() throws Exception {
+        manifest("MIDlet-Vendor: Sony Ericsson\nMIDlet-GameTheme: TREASURE_TOWERS\n");
+        for (int height : new int[]{220, 320}) {
+            Bitmap bitmap = Bitmap.createBitmap(height, height, Bitmap.Config.ARGB_8888);
+            ByteArrayOutputStream png = new ByteArrayOutputStream();
+            assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, png));
+            bitmap.recycle();
+            try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(new File(root, Config.MIDLET_RES_FILE)))) {
+                zip.putNextEntry(new ZipEntry("images.bin"));
+                DataOutputStream out = new DataOutputStream(zip);
+                out.writeShort(3);
+                out.write(new byte[3]);
+                out.writeShort(png.size() + 4);
+                out.writeShort(png.size());
+                png.writeTo(out);
+                out.writeShort(0);
+            }
+            ProfileModel model = run();
+            assertEquals(height == 220 ? 176 : 240, model.screenWidth);
+            assertEquals(height, model.detectedScreenHeight);
+        }
+        manifest("MIDlet-Vendor: Sony Ericsson\n");
+        assertEquals(0, run().detectedScreenHeight);
     }
 
     @Test public void unusualBackgroundDoesNotBecomeScreenSize() throws Exception {

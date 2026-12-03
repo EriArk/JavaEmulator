@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - Treasure Towers canvas and controls
+
+**Unreleased.** Fresh imports of the Sony Ericsson W810 edition now select the 176 × 220 canvas automatically. On Retroid, the virtual Gamepad steered the first level with the game set to Portrait, in both Android orientations. [Reproduction and settings](docs/checks/2026-10-28-touch-gamepad-mapping.md#december-3-treasure-towers)
+
 ## 2026-12-03 - Letcool TGEmu
 
 **Unreleased, tested on Retroid.** TGEmu r163 can now browse PC Engine cartridges, launch the SHMUP homebrew and resume it from an AbyssME checkpoint. [Device and audio checks](docs/checks/2026-11-30-spmp8000.md#december-3-tgemu-r163)

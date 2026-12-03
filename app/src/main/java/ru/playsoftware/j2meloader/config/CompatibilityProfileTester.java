@@ -9,6 +9,7 @@ package ru.playsoftware.j2meloader.config;
 import android.content.Context;
 import android.graphics.BitmapFactory;
 
+import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -220,6 +221,7 @@ final class CompatibilityProfileTester {
 			return;
 		}
 		try (ZipFile zip = new ZipFile(resJar)) {
+			readTreasureTowersDisplay(zip, probe);
 			ArrayList<ZipEntry> images = new ArrayList<>();
 			Enumeration<? extends ZipEntry> entries = zip.entries();
 			int count = 0;
@@ -248,6 +250,30 @@ final class CompatibilityProfileTester {
 		} catch (Exception ignored) {
 		}
 		checkCancelled();
+	}
+
+	// This MIDlet picks its canvas size from the second image slot in images.bin.
+	private static void readTreasureTowersDisplay(ZipFile zip, Probe probe) {
+		if (!"TREASURE_TOWERS".equals(probe.attrs.get("MIDlet-GameTheme"))
+				|| !"sony ericsson".equals(probe.publisher)) return;
+		ZipEntry entry = zip.getEntry("images.bin");
+		if (entry == null) return;
+		try (DataInputStream input = new DataInputStream(zip.getInputStream(entry))) {
+			int firstSlot = input.readUnsignedShort();
+			if (input.skipBytes(firstSlot) != firstSlot) return;
+			int secondSlot = input.readUnsignedShort();
+			int pngLength = input.readUnsignedShort();
+			if (pngLength < 33 || pngLength + 2 > secondSlot
+					|| input.readLong() != 0x89504E470D0A1A0AL
+					|| input.readInt() != 13 || input.readInt() != 0x49484452) return;
+			int width = input.readInt();
+			int height = input.readInt();
+			if (width != height) return;
+			if (height == 220) rememberScreenCandidate(probe, 176, 220, 900);
+			if (height == 320) rememberScreenCandidate(probe, 240, 320, 900);
+		} catch (IOException ignored) {
+			// Other resource hints still apply to missing or incomplete image packs.
+		}
 	}
 
 	private static String readDexHints(File appDir) {
@@ -593,6 +619,7 @@ final class CompatibilityProfileTester {
 		ArrayList<String> reasons = new ArrayList<>();
 		if (probe.screenWidth > 0 && probe.screenHeight > 0) {
 			reasons.add((probe.screenScore >= 1000 ? "declared screen "
+					: probe.screenScore == 900 ? "packed game artwork selects "
 					: probe.screenScore >= 600 ? "game metadata suggests "
 					: probe.screenScore == 550 ? "source filename suggests " : "resources suggest ")
 					+ probe.screenWidth + "x" + probe.screenHeight);
