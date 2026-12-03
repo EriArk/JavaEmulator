@@ -31,6 +31,9 @@
 #include <services/fbs/fbs.h>
 #include <services/fbs/bitmap.h>
 #include <services/window/screen.h>
+#include <services/window/classes/wingroup.h>
+#include <services/window/classes/winuser.h>
+#include <vector>
 #include <cmath>
 #include <utils/system.h>
 #include <utils/locale.h>
@@ -193,10 +196,28 @@ Java_com_github_eka2l1_emu_Emulator_guestScreenInfo(JNIEnv *env, jclass) {
     if (!screen_lock.owns_lock()) return nullptr;
     const auto panel = screen->size();
     const auto mode = screen->current_mode().size;
-    jint info[] = {panel.x, panel.y, mode.x, mode.y,
-        static_cast<jint>(screen->screen_buffer_byte_width()), screen->total_screen_mode()};
-    auto result = env->NewIntArray(6);
-    if (result) env->SetIntArrayRegion(result, 0, 6, info);
+    auto *group = screen->focus;
+    auto *owner = group ? group->uid_owner_change_process : nullptr;
+    std::vector<jint> info{panel.x, panel.y, mode.x, mode.y,
+        static_cast<jint>(screen->screen_buffer_byte_width()), screen->total_screen_mode(),
+        owner ? static_cast<jint>(owner->get_uid()) : 0};
+
+    struct window_bounds : eka2l1::epoc::window_tree_walker {
+        std::vector<jint> &data;
+        explicit window_bounds(std::vector<jint> &data) : data(data) {}
+        bool do_it(eka2l1::epoc::window *window) override {
+            if (window->type == eka2l1::epoc::window_kind::client) {
+                const auto &rect = static_cast<eka2l1::epoc::canvas_base *>(window)->abs_rect;
+                data.insert(data.end(), {static_cast<jint>(window->flags),
+                    rect.top.x, rect.top.y, rect.size.x, rect.size.y});
+            }
+            return false;
+        }
+    } bounds(info);
+    if (group) group->walk_tree(&bounds, eka2l1::epoc::window_tree_walk_style::bonjour_children);
+    const auto count = static_cast<jsize>(info.size());
+    auto result = env->NewIntArray(count);
+    if (result) env->SetIntArrayRegion(result, 0, count, info.data());
     return result;
 }
 

@@ -371,9 +371,26 @@ abyss_patch_source(epocservs "src/fs/files.cpp" "${fs_original}" "${fs_patched}"
 unset(fs_original)
 unset(fs_patched)
 
+# Align the Avkon default application layout with the requested phone mode at startup.
+get_target_property(screen_source_dir epocservs SOURCE_DIR)
+file(READ "${screen_source_dir}/src/ui/cap/sgc.cpp" sgc_original)
+set(sgc_patched "${sgc_original}")
+abyss_replace_once(sgc_patched "#include <services/window/screen.h>"
+    "#include <services/window/screen.h>\n#include \"guest_screen.h\"")
+abyss_replace_once(sgc_patched "        // Add initial callback\n        epoc::screen *screens = winserv_->get_screens();"
+    [=[        // Add initial callback
+        epoc::screen *screens = winserv_->get_screens();
+        if (screens && abyss::guest_screen::applied.load()
+                && abyss::guest_screen::uses_alternate_layout(screens->scr_config.hardware_states,
+                    screens->current_mode().mode_number)) {
+            orientation_prop_->set_int(UIK_ORIENTATION_ALTERNATE);
+        }]=])
+abyss_patch_source(epocservs "src/ui/cap/sgc.cpp" "${sgc_original}" "${sgc_patched}")
+unset(sgc_original)
+unset(sgc_patched)
+
 # HAL/SCDV expose the current logical mode. Do not rotate its presented pixels
 # again based on the physical panel. Keep upstream read-back handling separate.
-get_target_property(screen_source_dir epocservs SOURCE_DIR)
 file(READ "${screen_source_dir}/src/window/screen.cpp" screen_original)
 set(screen_patched "${screen_original}")
 abyss_replace_once(screen_patched "#include <services/window/screen.h>"

@@ -12,6 +12,16 @@ inline std::atomic<bool> applied{false};
 inline std::atomic<int> available{1};
 inline bool valid(int preset) { return preset >= 0 && preset <= 2; }
 
+// Avkon chooses the application layout from the hardware state's normal/alternate
+// pair. Its mode numbers come from wsini and can differ from vector indices.
+template <typename HardwareStates>
+bool uses_alternate_layout(const HardwareStates &states, int selected_mode_number) {
+    const auto state = std::find_if(states.begin(), states.end(),
+        [](const auto &entry) { return entry.state_number == 0; });
+    return state != states.end() && state->mode_normal != selected_mode_number
+        && state->mode_alternative == selected_mode_number;
+}
+
 template <typename Screen>
 bool supports(const Screen &screen, int preset) {
     if (!valid(preset) || preset == 0 || screen.screen_number != 0 || screen.modes.empty()) return false;

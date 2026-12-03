@@ -76,7 +76,7 @@ public final class Emulator {
     public static void prepareGame(String directory, int screenPreset) throws java.io.IOException {
         prepareSensorLooper(); prepareGameNative(directory, screenPreset);
     }
-    /** Physical panel, active mode, framebuffer pitch and mode count; never host-scaled pixels. */
+    /** Panel w/h, mode w/h, pitch, mode count, focused UID, then (flags, x, y, w, h) per client window in guest pixels. */
     public static native int[] guestScreenInfo();
     public static native int guestScreenOptions();
     public static native String[] portablePhoneSettings(String directory) throws java.io.IOException;

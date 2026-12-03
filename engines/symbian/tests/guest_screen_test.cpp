@@ -6,6 +6,13 @@ struct Size { int x, y; };
 struct Mode { Size size; int rotation; int id; };
 struct Screen { int screen_number; std::vector<Mode> modes; };
 int main() {
+    struct HardwareState { int state_number, mode_normal, mode_alternative; };
+    const std::vector<HardwareState> states{{1, 7, 3}, {0, 3, 7}};
+    assert(abyss::guest_screen::uses_alternate_layout(states, 7));
+    assert(!abyss::guest_screen::uses_alternate_layout(states, 3));
+    assert(!abyss::guest_screen::uses_alternate_layout(states, 2));
+    assert(!abyss::guest_screen::uses_alternate_layout(std::vector<HardwareState>{{0,7,7}}, 7));
+    assert(!abyss::guest_screen::uses_alternate_layout(std::vector<HardwareState>{}, 7));
     Screen original{0, {{{176,208},0,1},{{208,176},90,2},{{176,208},180,3}}};
     auto screen = original;
     assert(abyss::guest_screen::options(screen) == 7);

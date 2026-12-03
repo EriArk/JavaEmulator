@@ -124,7 +124,15 @@ public final class ProvidedGameSweepTest {
                 else throw new IllegalArgumentException(action);
                 SystemClock.sleep(1500); capture(output, "step-" + (++step));
             }
-            report("screen=" + Arrays.toString(Emulator.guestScreenInfo()) + " exit=" + Emulator.lastGuestExit);
+            int[] screen = Emulator.guestScreenInfo();
+            for (int attempt = 0; screen == null && attempt < 50; attempt++) {
+                SystemClock.sleep(20);
+                screen = Emulator.guestScreenInfo();
+            }
+            report("screen=" + Arrays.toString(screen) + " exit=" + Emulator.lastGuestExit);
+            if (args.containsKey("sweepWindow")) {
+                assertFocusedWindow(screen, uid, args.getString("sweepWindow"));
+            }
             SystemClock.sleep(3000); capture(output, "final");
             android.graphics.Bitmap hostFrame = i.getUiAutomation().takeScreenshot();
             assertNotNull(hostFrame);
@@ -139,6 +147,19 @@ public final class ProvidedGameSweepTest {
             i.waitForIdleSync(); Emulator.stopSession(); PhoneBackupTest.remove(root);
         }
     }
+    private static void assertFocusedWindow(int[] screen, long uid, String expected) {
+        assertNotNull("Guest screen snapshot unavailable", screen);
+        assertTrue("Incomplete guest window snapshot", screen.length >= 7 && (screen.length - 7) % 5 == 0);
+        assertEquals("Focused guest", uid, Integer.toUnsignedLong(screen[6]));
+        assertEquals("Guest screen mode", expected, screen[2] + "x" + screen[3]);
+        for (int i = 7; i < screen.length; i += 5) {
+            int activeAndVisible = (1 << 1) | (1 << 2);
+            if ((screen[i] & activeAndVisible) == activeAndVisible && screen[i + 1] == 0 && screen[i + 2] == 0
+                    && screen[i + 3] == screen[2] && screen[i + 4] == screen[3]) return;
+        }
+        fail("No active, visible full-screen client window of size " + expected);
+    }
+
     private void capture(File folder, String name) {
         assertTrue(Emulator.saveScreenshotTo(new File(folder, name + ".png").getAbsolutePath()));
         report("capture=" + name + " exit=" + Emulator.lastGuestExit);

@@ -26,7 +26,7 @@ The private Retroid build selects the native handset resolution and sprite backg
 
 ## Symbian guest screen checks (2026-12-03)
 
-On the Retroid, Frozen Bubble and 3D Minigolf both ran at a guest-reported 320 × 240 on a copied N95. Their playfields still occupied only the left 240 pixels, with the bottom of the portrait scene cut off. Original restored the complete first hole in 3D Minigolf. The display settings hint now explains how to recover a clipped game. The wording is in source only. [Same-scene comparison and limits](checks/2026-12-03-symbian-gameplay-geometry.md)
+The private Retroid build now gives Avkon applications the selected firmware layout. On the Nokia N95, the landscape edition of Frozen Bubble shows both edges of the board and 3D Minigolf shows the entire first hole with both softkeys at 320 × 240. On the Nokia 5800, Fruitaholic accepted touch input and opened its board at 640 × 360. The portrait edition of Frozen Bubble still needs Original for its complete playfield. [Guest windows, screenshots and restart checks](checks/2026-12-03-symbian-gameplay-geometry.md#fix-and-device-verification)
 
 ## Java ME touch-game profiles (2026-12-03)
 

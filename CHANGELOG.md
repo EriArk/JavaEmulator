@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - Symbian landscape application layout
+
+**Unreleased, tested on Retroid.** Selecting a phone's alternate screen mode also selects its Avkon layout. This restores the right edge of Frozen Bubble's landscape edition and both bottom softkeys in 3D Minigolf on the N95. Fruitaholic opens its playable touch board at 640 × 360 on the Nokia 5800. [Device checks and fixed-resolution editions](docs/checks/2026-12-03-symbian-gameplay-geometry.md#fix-and-device-verification)
+
 ## 2026-12-03 - Mega Man Rush Marine sprite transparency
 
 **Unreleased.** The BREW editions for LG AX8600 and CDM2030 now open at their handset sizes and draw the logo, characters and clouds over the scene without magenta boxes. The bitmap background choice takes effect before the game creates its startup graphics. [Retroid checks](docs/checks/2026-11-29-brew.md#december-3-mega-man-rush-marine)
