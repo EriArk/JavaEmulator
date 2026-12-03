@@ -1,5 +1,11 @@
 # Issue Status and Remaining Work
 
+## December 3 triage after 0.9.0 Beta 3
+
+Closed 19 issues. The completed work covers orientation and small-screen layouts (#3, #17, #31, #107, #108), input and appearance (#9, #28, #42, #53, #54, #55, #138), ARMv7 distribution (#29), the N-Gage installer (#47), and library storage (#106, #160). Remaining device-specific observations can come from players. Beacon was tested on Retroid and ES-DE was reported working by users (#7). The maintainer identified a damaged game file in #52. The GP2X Wiz request in #153 duplicates #88.
+
+The next compatibility target is [Letcool xrick startup](https://github.com/EriArk/JavaEmulator/issues/143). [December 3 comparison](checks/2026-11-30-spmp8000.md#december-3-reproduction).
+
 **#29 updated 2026-11-13:** Beta 5 publishes both signed APKs; see the
 [release report](releases/v0.7.0-beta.5-checks.md). Broader issue review below
 retains its November 10 scope.

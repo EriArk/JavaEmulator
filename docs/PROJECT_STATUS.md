@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-02.** Verification dates are recorded per section.
+**Last updated: 2026-12-03.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -71,6 +71,8 @@ The combined build has 75 shelves and 74 offline exhibits in eight languages. Lo
 The Wenquxing LavaX game shelf imports LAV programs, PAC packages and game ZIPs with resources. Tetris, BomberMan, Strategy One and Ninja were exercised on the Retroid. The runtime includes per-game file storage, checkpoints and a synthesized guest beep. The private launcher now has 75 shelves. The [owner’s EN/RU history](../archive/platform-history/EDITORIAL_AUDIT_AND_EXPANSION_2026-11-30.md#2-lavax--lavax) is available. Gallery publication awaits historical verification of the runtime’s origin, developer and chronology. [Device results](checks/2026-11-30-lavax.md)
 
 ## Letcool N350JP (2026-11-30, private ARM64 integration)
+
+On December 3 the original xrick homebrew reproduced its startup failure with the data ZIP installed. GoBang produced picture and audio on the same Retroid core. [Comparison and next step](checks/2026-11-30-spmp8000.md#december-3-reproduction)
 
 The Letcool shelf imports native NGame BINs and single-game ZIPs, reads embedded game art and supports an optional instrument bank. GoBang accepted moves, played sound and restored its board after a new core process started on Retroid. The xrick port still stops during file access. This is the first shelf from the Rdx expansion, alongside 73 shelves from the original 84. [Retroid results](checks/2026-11-30-spmp8000.md)
 
