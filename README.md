@@ -23,7 +23,7 @@ It began as an independent [J2ME Loader](https://github.com/nikita36078/J2ME-Loa
 > [!IMPORTANT]
 > **What's available right now — December 1, 2026**
 >
-> **Public release:** **AbyssME 0.9.0 Beta 3** runs on Android 10 and newer. The ARM64 download includes **50 platforms**. The ARMv7 download includes **Java ME and Mophun**.
+> **Public release:** **AbyssME 0.9.0 Beta 4** runs on Android 10 and newer. The ARM64 download includes **50 platforms**. The ARMv7 download includes **Java ME and Mophun**.
 >
 > **Development builds:** **75 platform shelves** are available in the combined ARM64 tester build. The status log records the level of compatibility verified for each shelf. Integration and short gameplay checks are not a promise of complete game compatibility.
 >
@@ -111,12 +111,12 @@ For the full picture, including original GameKing, Gamate, GP32, Cybiko, MRE, we
 
 ## Take a game out of the archive
 
-The currently downloadable release is **AbyssME 0.9.0 Beta 3**. It needs **Android 10 or newer**; touch works without a controller.
+The currently downloadable release is **AbyssME 0.9.0 Beta 4**. It needs **Android 10 or newer**; touch works without a controller.
 
 | Download | Android architecture | Included engines |
 | --- | --- | --- |
-| **[ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.3/AbyssME-0.9.0-beta.3.apk)** | 64-bit ARM | 50 platforms, including Java ME, Mophun, Symbian and N-Gage |
-| **[ARMv7 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.3/AbyssME-0.9.0-beta.3-armv7.apk)** | 32-bit ARM | Java ME and Mophun only |
+| **[ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.4/AbyssME-0.9.0-beta.4.apk)** | 64-bit ARM | 50 platforms, including Java ME, Mophun, Symbian and N-Gage |
+| **[ARMv7 APK](https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.4/AbyssME-0.9.0-beta.4-armv7.apk)** | 32-bit ARM | Java ME and Mophun only |
 
 Choose ARM64 when supported. ARMv7 does not run on every ARM64-only device. Both official APKs share the package ID `io.github.eriark.abyssme` and can update a compatible installation.
 
@@ -129,7 +129,7 @@ Choose ARM64 when supported. ARMv7 does not run on every ARM64-only device. Both
 
 **Upgrading or moving from another app?** Back up your games and saves first. The former separate AbyssME Phone package (`io.github.eriark.abyssme.phone`) uses a [migration flow](docs/LIBRARY_TRANSFER.md); don't uninstall it until you've checked the transfer. J2ME Loader has its own import workflow.
 
-For the history of public builds, see the [changelog](CHANGELOG.md) and [0.9.0 Beta 3 notes](docs/releases/v0.9.0-beta.3.md).
+For the history of public builds, see the [changelog](CHANGELOG.md) and [0.9.0 Beta 4 notes](docs/releases/v0.9.0-beta.4.md).
 
 ## Some worlds can be shared
 

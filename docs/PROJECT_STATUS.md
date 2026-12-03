@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## 0.9.0 Beta 4 (2026-12-03)
+
+Build 337 includes the December 3 Palm OS, BlackBerry, BREW, Symbian, Java ME and Letcool changes described below. Public ARM64 includes 50 platforms and public ARMv7 includes Java ME and Mophun. [Release notes and game checks](releases/v0.9.0-beta.4.md)
+
 ## 0.9.0 Beta 3 (2026-12-02)
 
 Build 336 ships on Android 10 and newer. Public ARM64 includes 50 platforms, with fixes to the early iPhone OS runtime and N-Gage 2.0. Public ARMv7 includes Java ME and Mophun. Both editions support writable shared storage and separate libraries on registered microSD cards. The 75-platform tester uses the existing Retroid application ID and the same read-only Nextcloud share. [Public release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.3) · [Build and distribution checks](releases/v0.9.0-beta.3-checks.md)

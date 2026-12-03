@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - 0.9.0 Beta 4
+
+Build 337 packages the Palm game panel and keyboard, Mega Man Rush Marine fixes for BREW and BlackBerry Storm, Symbian screen and Xump fixes, Java ME canvas detection and Letcool xrick and TGEmu support. Public ARM64 includes 50 shelves. Public ARMv7 includes Java ME and Mophun. The entries below record their original development checks. [Release notes](docs/releases/v0.9.0-beta.4.md)
+
 ## 2026-12-03 - Palm game buttons
 
 **Unreleased, private Retroid build.** Installed Palm games open with numbered buttons, model-specific navigation and a keyboard shortcut within thumb reach. The original Graffiti panel remains selectable per title and opens by default for device ROMs. [Space Trader and Bejeweled checks](docs/checks/2026-11-21-palm.md#palm-game-buttons)
