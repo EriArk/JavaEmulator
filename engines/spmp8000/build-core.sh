@@ -15,6 +15,7 @@ git -C "$stage" apply "$patch_dir/optional-system-tones.patch"
 git -C "$stage" apply "$patch_dir/arm-indirect-calls.patch"
 git -C "$stage" apply "$patch_dir/guest-files.patch"
 git -C "$stage" apply "$patch_dir/libgame-firmware.patch"
+git -C "$stage" apply "$patch_dir/libgame-display-directory.patch"
 export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang"
 export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-"$stage/target"}
 cargo build --manifest-path "$stage/Cargo.toml" --locked --release \

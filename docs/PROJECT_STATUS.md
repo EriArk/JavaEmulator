@@ -74,7 +74,9 @@ The Wenquxing LavaX game shelf imports LAV programs, PAC packages and game ZIPs 
 
 The Letcool shelf imports native NGame BINs and single-game ZIPs, reads embedded game art and supports an optional instrument bank. GoBang accepted moves, played sound and restored its board after a new core process started on Retroid. This was the first shelf from the Rdx expansion, alongside 73 shelves from the original 84. [Original integration](checks/2026-11-30-spmp8000.md)
 
-**December 3, unreleased fix.** The original xrick ZIP reaches the first cavern on the private Retroid build with sound, gamepad input, 640 × 400 video and checkpoint restore after restart. TGEmu remains open. [Device and regression results](checks/2026-11-30-spmp8000.md#december-3-fix-and-android-gameplay)
+**December 3, unreleased fix.** The original xrick ZIP reaches the first cavern on the private Retroid build with sound, gamepad input, 640 × 400 video and checkpoint restore after restart. [Device and regression results](checks/2026-11-30-spmp8000.md#december-3-fix-and-android-gameplay)
+
+TGEmu r163 now opens its cartridge browser on the private Retroid build. SHMUP reaches gameplay and restores after a cold launch. [TGEmu results](checks/2026-11-30-spmp8000.md#december-3-tgemu-r163)
 
 ## Samsung bada native package recognition (2026-11-30, private combined ARM64 build)
 

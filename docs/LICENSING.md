@@ -250,7 +250,7 @@ The optional private ARM64 module builds [LavaXEmu](https://github.com/AloysHF/L
 
 ## Letcool N350JP / SPMP8000
 
-The private ARM64 adapter builds the pinned BSD-3-Clause SPMP8000Emu source with local patches. Its notice is packaged in the optional module. The original game and optional firmware instrument bank are user inputs. The shelf illustration was generated using the handheld as a reference. See the [source and build recipe](../engines/spmp8000/README.md).
+The private ARM64 adapter builds the pinned BSD-3-Clause SPMP8000Emu source with local patches. Its notice is packaged in the optional module. The fallback ASCII glyphs use Daniel Hepper’s public-domain [font8x8 basic table](https://github.com/dhepper/font8x8/blob/master/font8x8_basic.h), credited in the source patch. Games and the optional firmware instrument bank are user inputs. The shelf illustration was generated using the handheld as a reference. See the [source and build recipe](../engines/spmp8000/README.md).
 
 ### Revised public Beta 2 (build 329)
 

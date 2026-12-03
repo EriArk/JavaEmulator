@@ -1,0 +1,887 @@
+diff --git a/crates/spmp8000emu-core/src/api/ecos.rs b/crates/spmp8000emu-core/src/api/ecos.rs
+index 80bb0d6..d379267 100644
+--- a/crates/spmp8000emu-core/src/api/ecos.rs
++++ b/crates/spmp8000emu-core/src/api/ecos.rs
+@@ -7,6 +7,10 @@ use std::io::{ErrorKind, Read, Seek, SeekFrom, Write};
+
+ const ERRNO: u32 = crate::memory::FUNC_TABLE_BASE - 0x2000;
+ const DESCRIPTORS: u32 = ERRNO + 4;
++const CWD: u32 = ERRNO + 0x240;
++const DIRENT: u32 = ERRNO + 0x480;
++const DIRECTORY: u32 = 1 << 24;
++const BUILTIN_FONT: u32 = 1 << 25;
+ const FD_LIMIT: u32 = 64;
+ const READ: u32 = 1;
+ const WRITE: u32 = 2;
+@@ -44,46 +48,147 @@ impl NGameApi {
+         }
+         let result = self.ecos_file(svc, memory);
+         let _ = memory.write_u32(ERRNO, result.as_ref().err().copied().unwrap_or(0));
+-        memory.set_register(0, result.unwrap_or(u32::MAX));
++        let value = result.unwrap_or_else(|error| match svc {
++            0x70 | 0x71 | 0x74 => 0, // pointer-returning directory calls
++            0x72 => error,           // readdir_r returns the error number
++            _ => u32::MAX,
++        });
++        memory.set_register(0, value);
++    }
++
++    fn guest_path(&self, memory: &Memory, address: u32) -> Result<std::path::PathBuf, u32> {
++        use std::path::{Path, PathBuf};
++        let name = memory.read_string(address, 512).map_err(|_| 22u32)?;
++        if name.is_empty() {
++            return Err(2);
++        }
++        const MOUNT: &str = "/fat20a2/hda2/GAME";
++        let path = if name == MOUNT {
++            PathBuf::new()
++        } else if let Some(relative) = name.strip_prefix("/fat20a2/hda2/GAME/") {
++            PathBuf::from(relative)
++        } else if name.starts_with('/') {
++            PathBuf::from(name.trim_start_matches('/'))
++        } else {
++            PathBuf::from(memory.read_string(CWD, 256).map_err(|_| 22u32)?).join(name)
++        };
++        let mut relative = PathBuf::new();
++        for part in path.components() {
++            use std::path::Component;
++            match part {
++                Component::Normal(name) => relative.push(name),
++                Component::CurDir => (),
++                Component::ParentDir if relative.pop() => (),
++                _ => return Err(1),
++            }
++        }
++        if relative == Path::new("") {
++            return Ok(PathBuf::from(&self.game_dir));
++        }
++        self.resolve_host_path(relative.to_str().ok_or(22u32)?)
++            .ok_or(1)
++    }
++
++    fn guest_string(memory: &mut Memory, addr: u32, size: u32, value: &str) -> Result<u32, u32> {
++        let len = value.len() as u32;
++        if len >= size || addr.checked_add(len).is_none() {
++            return Err(34);
++        }
++        memory
++            .write_block(addr, value.as_bytes())
++            .and_then(|_| memory.write_u8(addr + len, 0))
++            .map_err(|_| 22u32)?;
++        Ok(addr)
++    }
++
++    fn file_stat(
++        memory: &mut Memory,
++        address: u32,
++        directory: bool,
++        size: u64,
++    ) -> Result<u32, u32> {
++        let mut stat = [0u8; 32];
++        stat[..4].copy_from_slice(&(if directory { 1u32 } else { 8u32 }).to_le_bytes());
++        stat[10..12].copy_from_slice(&1u16.to_le_bytes());
++        stat[16..20].copy_from_slice(&(size as u32).to_le_bytes());
++        address.checked_add(31).ok_or(22u32)?;
++        memory.write_block(address, &stat).map_err(|_| 22u32)?;
++        Ok(0)
+     }
+
+     fn ecos_file(&mut self, svc: u32, memory: &mut Memory) -> Result<u32, u32> {
+         let fd = memory.get_register(0);
+         let arg = memory.get_register(1);
+         let count = memory.get_register(2);
+-        if svc == 0x50 {
+-            let path = memory.read_string(fd, 512).map_err(|_| 22u32)?;
+-            let name = path.strip_prefix("/fat20a2/hda2/GAME/").unwrap_or(&path);
+-            let host = self.resolve_host_path(name).ok_or(1u32)?;
++        if svc == 0x74 {
++            let cwd = memory.read_string(CWD, 256).map_err(|_| 22u32)?;
++            let path = if cwd.is_empty() {
++                "/hda2/GAME".to_owned()
++            } else {
++                format!("/hda2/GAME/{cwd}")
++            };
++            return Self::guest_string(memory, fd, arg, &path);
++        }
++        if matches!(svc, 0x50 | 0x70 | 0x73 | 0x75) {
++            let host = self.guest_path(memory, fd)?;
++            let relative = host.strip_prefix(&self.game_dir).map_err(|_| 1u32)?;
++            let font = super::firmware_font::FontFile::find(relative).filter(|_| !host.exists());
++            if svc == 0x73 {
++                if let Some(font) = font {
++                    return Self::file_stat(memory, arg, false, font.size() as u64);
++                }
++                let meta = host.metadata().map_err(errno)?;
++                return Self::file_stat(memory, arg, meta.is_dir(), meta.len());
++            }
++            if svc == 0x75 {
++                if !host.is_dir() {
++                    return Err(20);
++                }
++                Self::guest_string(memory, CWD, 256, relative.to_str().ok_or(22u32)?)?;
++                return Ok(0);
++            }
+             let slot = (3..FD_LIMIT)
+                 .find(|i| memory.read_u32(DESCRIPTORS + i * 8).ok() == Some(0))
+                 .ok_or(24u32)?;
+-            let file = OpenOptions::new()
+-                .read(arg & READ != 0)
+-                .write(arg & WRITE != 0)
+-                .create(arg & CREATE != 0)
+-                .create_new(arg & (CREATE | EXCLUSIVE) == CREATE | EXCLUSIVE)
+-                .truncate(arg & TRUNCATE != 0)
+-                .open(&host)
+-                .map_err(errno)?;
+-            let meta = file.metadata().map_err(errno)?;
+-            if !meta.is_file() {
+-                return Err(21);
+-            }
++            let (flags, size) = if svc == 0x70 {
++                if !host.is_dir() {
++                    return Err(20);
++                }
++                (DIRECTORY, 0)
++            } else if let Some(font) = font {
++                if arg & (WRITE | TRUNCATE | CREATE) != 0 {
++                    return Err(30);
++                }
++                (BUILTIN_FONT | READ, font.size() as u64)
++            } else {
++                let file = OpenOptions::new()
++                    .read(arg & READ != 0)
++                    .write(arg & WRITE != 0)
++                    .create(arg & CREATE != 0)
++                    .create_new(arg & (CREATE | EXCLUSIVE) == CREATE | EXCLUSIVE)
++                    .truncate(arg & TRUNCATE != 0)
++                    .open(&host)
++                    .map_err(errno)?;
++                let meta = file.metadata().map_err(errno)?;
++                if !meta.is_file() {
++                    return Err(21);
++                }
++                (arg & 0xffff, meta.len())
++            };
+             let id = self.allocate_fd();
+             memory
+                 .write_u32(DESCRIPTORS + slot * 8, id as u32)
+                 .map_err(|_| 5u32)?;
+             memory
+-                .write_u32(DESCRIPTORS + slot * 8 + 4, arg)
++                .write_u32(DESCRIPTORS + slot * 8 + 4, flags)
+                 .map_err(|_| 5u32)?;
+             self.open_files.insert(
+                 id,
+                 FileHandle {
+                     host_path: host.to_string_lossy().into_owned(),
+                     position: 0,
+-                    size: meta.len(),
+-                    is_writable: arg & WRITE != 0,
++                    size,
++                    is_writable: flags & WRITE != 0,
+                 },
+             );
+             return Ok(slot);
+@@ -96,6 +201,48 @@ impl NGameApi {
+         let flags = memory.read_u32(slot + 4).map_err(|_| 9u32)?;
+         let file = self.open_files.get_mut(&id).ok_or(9u32)?;
+         match svc {
++            0x71 | 0x72 => {
++                if flags & DIRECTORY == 0 {
++                    return Err(9);
++                }
++                let directory = std::path::Path::new(&file.host_path);
++                let names = match self.directory_entries.entry(id) {
++                    std::collections::hash_map::Entry::Occupied(entry) => entry.into_mut(),
++                    std::collections::hash_map::Entry::Vacant(entry) => {
++                        let mut names = Vec::new();
++                        if directory != std::path::Path::new(&self.game_dir) {
++                            names.push("..".to_owned());
++                        }
++                        for entry in std::fs::read_dir(directory).map_err(errno)? {
++                            let entry = entry.map_err(errno)?;
++                            if entry.file_type().map_err(errno)?.is_symlink() {
++                                continue;
++                            }
++                            if let Ok(name) = entry.file_name().into_string() {
++                                if name.len() <= 256 {
++                                    names.push(name);
++                                }
++                            }
++                        }
++                        names.sort_unstable();
++                        entry.insert(names)
++                    }
++                };
++                let target = if svc == 0x71 { DIRENT } else { arg };
++                let result = if let Some(name) = names.get(file.position as usize) {
++                    Self::guest_string(memory, target, 257, name)?;
++                    file.position += 1;
++                    target
++                } else {
++                    0
++                };
++                if svc == 0x71 {
++                    Ok(result)
++                } else {
++                    memory.write_u32(count, result).map_err(|_| 22u32)?;
++                    Ok(0)
++                }
++            }
+             0x52 | 0x53 => {
+                 let writing = svc == 0x53;
+                 if (writing && (!file.is_writable || flags & WRITE == 0))
+@@ -108,6 +255,19 @@ impl NGameApi {
+                 if arg.checked_add(len as u32).is_none() {
+                     return Err(22);
+                 }
++                if flags & BUILTIN_FONT != 0 {
++                    let relative = std::path::Path::new(&file.host_path)
++                        .strip_prefix(&self.game_dir)
++                        .map_err(|_| 1u32)?;
++                    let font = super::firmware_font::FontFile::find(relative).ok_or(9u32)?;
++                    let size = len.min(file.size.saturating_sub(file.position) as usize);
++                    let bytes: Vec<u8> = (0..size)
++                        .map(|i| font.byte(file.position as usize + i))
++                        .collect();
++                    memory.write_block(arg, &bytes).map_err(|_| 22u32)?;
++                    file.position += size as u64;
++                    return Ok(size as u32);
++                }
+                 let mut host = if writing {
+                     OpenOptions::new()
+                         .write(true)
+@@ -135,6 +295,7 @@ impl NGameApi {
+             }
+             0x54 => {
+                 self.open_files.remove(&id);
++                self.directory_entries.remove(&id);
+                 memory.write_u32(slot, 0).map_err(|_| 5u32)?;
+                 Ok(0)
+             }
+@@ -152,15 +313,7 @@ impl NGameApi {
+                 file.position = pos;
+                 Ok(pos as u32)
+             }
+-            0x56 => {
+-                let mut stat = [0u8; 32];
+-                stat[..4].copy_from_slice(&8u32.to_le_bytes()); // regular file
+-                stat[10..12].copy_from_slice(&1u16.to_le_bytes());
+-                stat[16..20].copy_from_slice(&(file.size as u32).to_le_bytes());
+-                arg.checked_add(stat.len() as u32).ok_or(22u32)?;
+-                memory.write_block(arg, &stat).map_err(|_| 22u32)?;
+-                Ok(0)
+-            }
++            0x56 => Self::file_stat(memory, arg, flags & DIRECTORY != 0, file.size),
+             _ => Err(38),
+         }
+     }
+@@ -209,4 +362,62 @@ mod tests {
+         std::fs::remove_file(dir.join("sample.bin")).unwrap();
+         std::fs::remove_dir(dir).unwrap();
+     }
++    #[test]
++    fn browse_nested_game_directory_and_read_fallback_font() {
++        let root = std::env::temp_dir().join(format!("spmp-dir-test-{}", std::process::id()));
++        std::fs::create_dir_all(root.join("games")).unwrap();
++        std::fs::write(root.join("games/demo.pce"), b"ROM").unwrap();
++        let mut api = NGameApi::new();
++        api.game_dir = root.to_string_lossy().into_owned();
++        let mut memory = Memory::new();
++        memory
++            .map_region(ERRNO, 0x2000, Permission::ALL, "firmware")
++            .unwrap();
++        let name = ERRNO + 0x800;
++        let buf = name + 0x80;
++        fn call(
++            api: &mut NGameApi,
++            memory: &mut Memory,
++            svc: u32,
++            r0: u32,
++            r1: u32,
++            r2: u32,
++        ) -> u32 {
++            memory.set_register(0, r0);
++            memory.set_register(1, r1);
++            memory.set_register(2, r2);
++            api.ecos_call(svc, memory);
++            memory.get_register(0)
++        }
++        memory.write_block(name, b"../outside\0").unwrap();
++        assert_eq!(call(&mut api, &mut memory, 0x70, name, 0, 0), 0);
++        memory.write_block(name, b"games\0").unwrap();
++        assert_eq!(call(&mut api, &mut memory, 0x75, name, 0, 0), 0);
++        assert_eq!(call(&mut api, &mut memory, 0x74, buf, 64, 0), buf);
++        assert_eq!(memory.read_string(buf, 64).unwrap(), "/hda2/GAME/games");
++        memory.write_block(name, b".\0").unwrap();
++        let dir = call(&mut api, &mut memory, 0x70, name, 0, 0);
++        assert!(dir >= 3);
++        for expected in ["..", "demo.pce"] {
++            assert_eq!(call(&mut api, &mut memory, 0x71, dir, 0, 0), DIRENT);
++            assert_eq!(memory.read_string(DIRENT, 257).unwrap(), expected);
++        }
++        assert_eq!(call(&mut api, &mut memory, 0x71, dir, 0, 0), 0);
++        assert_eq!(call(&mut api, &mut memory, 0x54, dir, 0, 0), 0);
++        memory
++            .write_block(name, b"/Rom/mw/fonts/CHINESE/ASC16\0")
++            .unwrap();
++        let fd = call(&mut api, &mut memory, 0x50, name, READ, 0);
++        assert!(fd >= 3 && fd < FD_LIMIT);
++        call(&mut api, &mut memory, 0x55, fd, u32::from(b'A') * 16, 0);
++        assert_eq!(call(&mut api, &mut memory, 0x52, fd, buf, 16), 16);
++        assert!(memory
++            .read_block(buf, 16)
++            .unwrap()
++            .iter()
++            .any(|&row| row != 0));
++        std::fs::remove_file(root.join("games/demo.pce")).unwrap();
++        std::fs::remove_dir(root.join("games")).unwrap();
++        std::fs::remove_dir(root).unwrap();
++    }
+ }
+diff --git a/crates/spmp8000emu-core/src/api/emu_graph.rs b/crates/spmp8000emu-core/src/api/emu_graph.rs
+index 88c6bfb..d7cc7ff 100644
+--- a/crates/spmp8000emu-core/src/api/emu_graph.rs
++++ b/crates/spmp8000emu-core/src/api/emu_graph.rs
+@@ -22,9 +22,36 @@ pub struct EmuGraphParams {
+ }
+
+ impl NGameApi {
++    pub(super) fn display_device(&mut self, svc: u32, memory: &mut Memory) {
++        use crate::function_table::{DISPLAY_FORMAT, DISPLAY_FRONT, DISPLAY_SHADOW};
++        let arg = memory.get_register(0);
++        let front = memory.read_u32(DISPLAY_FRONT).unwrap_or(0);
++        let shadow = memory.read_u32(DISPLAY_SHADOW).unwrap_or(0);
++        let value = match svc {
++            0x60 => memory.write_u32(DISPLAY_FORMAT, arg).map(|_| 0),
++            0x61 => memory.read_u32(DISPLAY_FORMAT),
++            0x62 => Ok(320),
++            0x63 => Ok(240),
++            0x64 => Ok(shadow),
++            0x65 => memory.write_u32(DISPLAY_FRONT, arg).map(|_| 0),
++            0x66 => memory
++                .write_u32(DISPLAY_FRONT, shadow)
++                .and_then(|_| memory.write_u32(DISPLAY_SHADOW, front))
++                .map(|_| 0),
++            0x67 if shadow.checked_add(320 * 240 * 2).is_some() => {
++                memory.write_block(shadow, &[0; 320 * 240 * 2]).map(|_| 0)
++            }
++            0x68 => memory.write_u32(DISPLAY_SHADOW, arg).map(|_| 0),
++            0x69 => Ok(front),
++            _ => Ok(u32::MAX),
++        };
++        memory.set_register(0, value.unwrap_or(u32::MAX));
++    }
++
+     /// emuIfGraphInit - Initialize graphics subsystem
+     pub fn emu_if_graph_init(&mut self, memory: &mut Memory) {
+         let params_addr = memory.get_register(crate::memory::REG_R0);
++        let _ = memory.write_u32(crate::function_table::VIEW_PARAMS, params_addr);
+
+         // Read parameters from memory
+         let pixels = memory.read_u32(params_addr).unwrap_or(0);
+@@ -57,6 +84,7 @@ impl NGameApi {
+     /// emuIfGraphChgView - Change graphics settings
+     pub fn emu_if_graph_chg_view(&mut self, memory: &mut Memory) {
+         let params_addr = memory.get_register(crate::memory::REG_R0);
++        let _ = memory.write_u32(crate::function_table::VIEW_PARAMS, params_addr);
+
+         if params_addr != 0 {
+             let pixels = memory.read_u32(params_addr).unwrap_or(0);
+diff --git a/crates/spmp8000emu-core/src/api/firmware_font.rs b/crates/spmp8000emu-core/src/api/firmware_font.rs
+new file mode 100644
+index 0000000..6bd1a46
+--- /dev/null
++++ b/crates/spmp8000emu-core/src/api/firmware_font.rs
+@@ -0,0 +1,165 @@
++// Printable characters from Daniel Hepper's public-domain font8x8_basic,
++// based on the IBM VGA / Marcel Sondaar public-domain glyphs.
++// https://github.com/dhepper/font8x8/blob/master/font8x8_basic.h
++const GLYPHS: [[u8; 8]; 95] = [
++    [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
++    [0x18, 0x3C, 0x3C, 0x18, 0x18, 0x00, 0x18, 0x00],
++    [0x36, 0x36, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
++    [0x36, 0x36, 0x7F, 0x36, 0x7F, 0x36, 0x36, 0x00],
++    [0x0C, 0x3E, 0x03, 0x1E, 0x30, 0x1F, 0x0C, 0x00],
++    [0x00, 0x63, 0x33, 0x18, 0x0C, 0x66, 0x63, 0x00],
++    [0x1C, 0x36, 0x1C, 0x6E, 0x3B, 0x33, 0x6E, 0x00],
++    [0x06, 0x06, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00],
++    [0x18, 0x0C, 0x06, 0x06, 0x06, 0x0C, 0x18, 0x00],
++    [0x06, 0x0C, 0x18, 0x18, 0x18, 0x0C, 0x06, 0x00],
++    [0x00, 0x66, 0x3C, 0xFF, 0x3C, 0x66, 0x00, 0x00],
++    [0x00, 0x0C, 0x0C, 0x3F, 0x0C, 0x0C, 0x00, 0x00],
++    [0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x0C, 0x06],
++    [0x00, 0x00, 0x00, 0x3F, 0x00, 0x00, 0x00, 0x00],
++    [0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x0C, 0x00],
++    [0x60, 0x30, 0x18, 0x0C, 0x06, 0x03, 0x01, 0x00],
++    [0x3E, 0x63, 0x73, 0x7B, 0x6F, 0x67, 0x3E, 0x00],
++    [0x0C, 0x0E, 0x0C, 0x0C, 0x0C, 0x0C, 0x3F, 0x00],
++    [0x1E, 0x33, 0x30, 0x1C, 0x06, 0x33, 0x3F, 0x00],
++    [0x1E, 0x33, 0x30, 0x1C, 0x30, 0x33, 0x1E, 0x00],
++    [0x38, 0x3C, 0x36, 0x33, 0x7F, 0x30, 0x78, 0x00],
++    [0x3F, 0x03, 0x1F, 0x30, 0x30, 0x33, 0x1E, 0x00],
++    [0x1C, 0x06, 0x03, 0x1F, 0x33, 0x33, 0x1E, 0x00],
++    [0x3F, 0x33, 0x30, 0x18, 0x0C, 0x0C, 0x0C, 0x00],
++    [0x1E, 0x33, 0x33, 0x1E, 0x33, 0x33, 0x1E, 0x00],
++    [0x1E, 0x33, 0x33, 0x3E, 0x30, 0x18, 0x0E, 0x00],
++    [0x00, 0x0C, 0x0C, 0x00, 0x00, 0x0C, 0x0C, 0x00],
++    [0x00, 0x0C, 0x0C, 0x00, 0x00, 0x0C, 0x0C, 0x06],
++    [0x18, 0x0C, 0x06, 0x03, 0x06, 0x0C, 0x18, 0x00],
++    [0x00, 0x00, 0x3F, 0x00, 0x00, 0x3F, 0x00, 0x00],
++    [0x06, 0x0C, 0x18, 0x30, 0x18, 0x0C, 0x06, 0x00],
++    [0x1E, 0x33, 0x30, 0x18, 0x0C, 0x00, 0x0C, 0x00],
++    [0x3E, 0x63, 0x7B, 0x7B, 0x7B, 0x03, 0x1E, 0x00],
++    [0x0C, 0x1E, 0x33, 0x33, 0x3F, 0x33, 0x33, 0x00],
++    [0x3F, 0x66, 0x66, 0x3E, 0x66, 0x66, 0x3F, 0x00],
++    [0x3C, 0x66, 0x03, 0x03, 0x03, 0x66, 0x3C, 0x00],
++    [0x1F, 0x36, 0x66, 0x66, 0x66, 0x36, 0x1F, 0x00],
++    [0x7F, 0x46, 0x16, 0x1E, 0x16, 0x46, 0x7F, 0x00],
++    [0x7F, 0x46, 0x16, 0x1E, 0x16, 0x06, 0x0F, 0x00],
++    [0x3C, 0x66, 0x03, 0x03, 0x73, 0x66, 0x7C, 0x00],
++    [0x33, 0x33, 0x33, 0x3F, 0x33, 0x33, 0x33, 0x00],
++    [0x1E, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x1E, 0x00],
++    [0x78, 0x30, 0x30, 0x30, 0x33, 0x33, 0x1E, 0x00],
++    [0x67, 0x66, 0x36, 0x1E, 0x36, 0x66, 0x67, 0x00],
++    [0x0F, 0x06, 0x06, 0x06, 0x46, 0x66, 0x7F, 0x00],
++    [0x63, 0x77, 0x7F, 0x7F, 0x6B, 0x63, 0x63, 0x00],
++    [0x63, 0x67, 0x6F, 0x7B, 0x73, 0x63, 0x63, 0x00],
++    [0x1C, 0x36, 0x63, 0x63, 0x63, 0x36, 0x1C, 0x00],
++    [0x3F, 0x66, 0x66, 0x3E, 0x06, 0x06, 0x0F, 0x00],
++    [0x1E, 0x33, 0x33, 0x33, 0x3B, 0x1E, 0x38, 0x00],
++    [0x3F, 0x66, 0x66, 0x3E, 0x36, 0x66, 0x67, 0x00],
++    [0x1E, 0x33, 0x07, 0x0E, 0x38, 0x33, 0x1E, 0x00],
++    [0x3F, 0x2D, 0x0C, 0x0C, 0x0C, 0x0C, 0x1E, 0x00],
++    [0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x3F, 0x00],
++    [0x33, 0x33, 0x33, 0x33, 0x33, 0x1E, 0x0C, 0x00],
++    [0x63, 0x63, 0x63, 0x6B, 0x7F, 0x77, 0x63, 0x00],
++    [0x63, 0x63, 0x36, 0x1C, 0x1C, 0x36, 0x63, 0x00],
++    [0x33, 0x33, 0x33, 0x1E, 0x0C, 0x0C, 0x1E, 0x00],
++    [0x7F, 0x63, 0x31, 0x18, 0x4C, 0x66, 0x7F, 0x00],
++    [0x1E, 0x06, 0x06, 0x06, 0x06, 0x06, 0x1E, 0x00],
++    [0x03, 0x06, 0x0C, 0x18, 0x30, 0x60, 0x40, 0x00],
++    [0x1E, 0x18, 0x18, 0x18, 0x18, 0x18, 0x1E, 0x00],
++    [0x08, 0x1C, 0x36, 0x63, 0x00, 0x00, 0x00, 0x00],
++    [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF],
++    [0x0C, 0x0C, 0x18, 0x00, 0x00, 0x00, 0x00, 0x00],
++    [0x00, 0x00, 0x1E, 0x30, 0x3E, 0x33, 0x6E, 0x00],
++    [0x07, 0x06, 0x06, 0x3E, 0x66, 0x66, 0x3B, 0x00],
++    [0x00, 0x00, 0x1E, 0x33, 0x03, 0x33, 0x1E, 0x00],
++    [0x38, 0x30, 0x30, 0x3e, 0x33, 0x33, 0x6E, 0x00],
++    [0x00, 0x00, 0x1E, 0x33, 0x3f, 0x03, 0x1E, 0x00],
++    [0x1C, 0x36, 0x06, 0x0f, 0x06, 0x06, 0x0F, 0x00],
++    [0x00, 0x00, 0x6E, 0x33, 0x33, 0x3E, 0x30, 0x1F],
++    [0x07, 0x06, 0x36, 0x6E, 0x66, 0x66, 0x67, 0x00],
++    [0x0C, 0x00, 0x0E, 0x0C, 0x0C, 0x0C, 0x1E, 0x00],
++    [0x30, 0x00, 0x30, 0x30, 0x30, 0x33, 0x33, 0x1E],
++    [0x07, 0x06, 0x66, 0x36, 0x1E, 0x36, 0x67, 0x00],
++    [0x0E, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x1E, 0x00],
++    [0x00, 0x00, 0x33, 0x7F, 0x7F, 0x6B, 0x63, 0x00],
++    [0x00, 0x00, 0x1F, 0x33, 0x33, 0x33, 0x33, 0x00],
++    [0x00, 0x00, 0x1E, 0x33, 0x33, 0x33, 0x1E, 0x00],
++    [0x00, 0x00, 0x3B, 0x66, 0x66, 0x3E, 0x06, 0x0F],
++    [0x00, 0x00, 0x6E, 0x33, 0x33, 0x3E, 0x30, 0x78],
++    [0x00, 0x00, 0x3B, 0x6E, 0x66, 0x06, 0x0F, 0x00],
++    [0x00, 0x00, 0x3E, 0x03, 0x1E, 0x30, 0x1F, 0x00],
++    [0x08, 0x0C, 0x3E, 0x0C, 0x0C, 0x2C, 0x18, 0x00],
++    [0x00, 0x00, 0x33, 0x33, 0x33, 0x33, 0x6E, 0x00],
++    [0x00, 0x00, 0x33, 0x33, 0x33, 0x1E, 0x0C, 0x00],
++    [0x00, 0x00, 0x63, 0x6B, 0x7F, 0x7F, 0x36, 0x00],
++    [0x00, 0x00, 0x63, 0x36, 0x1C, 0x36, 0x63, 0x00],
++    [0x00, 0x00, 0x33, 0x33, 0x33, 0x3E, 0x30, 0x1F],
++    [0x00, 0x00, 0x3F, 0x19, 0x0C, 0x26, 0x3F, 0x00],
++    [0x38, 0x0C, 0x0C, 0x07, 0x0C, 0x0C, 0x38, 0x00],
++    [0x18, 0x18, 0x18, 0x00, 0x18, 0x18, 0x18, 0x00],
++    [0x07, 0x0C, 0x0C, 0x38, 0x0C, 0x0C, 0x07, 0x00],
++    [0x6E, 0x3B, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
++];
++
++pub(super) enum FontFile {
++    Ascii(usize),
++    Widths,
++    Face,
++}
++
++impl FontFile {
++    pub(super) fn find(path: &std::path::Path) -> Option<Self> {
++        match path.to_str()? {
++            "Rom/mw/fonts/CHINESE/ASC12" => Some(Self::Ascii(12)),
++            "Rom/mw/fonts/CHINESE/ASC16" => Some(Self::Ascii(16)),
++            path => {
++                let (name, extension) = path
++                    .strip_prefix("Rom/mw/fonts/SUNPLUS/")?
++                    .rsplit_once('.')?;
++                if !matches!(name, "SONGTI" | "SONGTI-BOLD" | "XINSONG") {
++                    return None;
++                }
++                match extension {
++                    "FONT" => Some(Self::Face),
++                    "WID" => Some(Self::Widths),
++                    _ => None,
++                }
++            }
++        }
++    }
++
++    pub(super) fn size(&self) -> usize {
++        match self {
++            Self::Ascii(height) => 256 * height,
++            Self::Widths => 65536,
++            Self::Face => 40 + 128 * 32,
++        }
++    }
++
++    pub(super) fn byte(&self, offset: usize) -> u8 {
++        match self {
++            Self::Ascii(height) => ascii_row(offset, *height),
++            Self::Widths => {
++                if (32..127).contains(&offset) {
++                    8
++                } else {
++                    0xff
++                }
++            }
++            // libgame reads a 40-byte little-endian header followed by 16 big-endian rows per glyph.
++            Self::Face if offset < 40 => match offset {
++                0x10 => 40,
++                0x24 => 32,
++                _ => 0,
++            },
++            Self::Face if offset % 2 == 0 => ascii_row((offset - 40) / 2, 16),
++            Self::Face => 0,
++        }
++    }
++}
++
++fn ascii_row(offset: usize, height: usize) -> u8 {
++    let character = offset / height;
++    if !(32..127).contains(&character) {
++        return 0;
++    }
++    GLYPHS[character - 32][offset % height * 8 / height].reverse_bits()
++}
+diff --git a/crates/spmp8000emu-core/src/api/mod.rs b/crates/spmp8000emu-core/src/api/mod.rs
+index 6d7f11e..ba8971b 100644
+--- a/crates/spmp8000emu-core/src/api/mod.rs
++++ b/crates/spmp8000emu-core/src/api/mod.rs
+@@ -4,12 +4,13 @@
+ // through the function table. Each API is implemented as a native Rust function
+ // that manipulates the emulator state.
+
++mod ecos;
+ pub mod emu_fs;
+ pub mod emu_graph;
+ pub mod emu_key;
+ pub mod emu_sound;
++mod firmware_font;
+ pub mod native_ge;
+-mod ecos;
+
+ use crate::audio_resource::AudioCommand;
+ use crate::memory::Memory;
+@@ -71,6 +72,8 @@ pub struct NGameApi {
+
+     // File system state
+     pub open_files: HashMap<i32, FileHandle>,
++    #[serde(skip)]
++    directory_entries: HashMap<i32, Vec<String>>,
+     pub next_fd: i32,
+     pub game_dir: String,
+
+@@ -110,6 +113,7 @@ impl NGameApi {
+             key_map: [0; 20],
+
+             open_files: HashMap::new(),
++            directory_entries: HashMap::new(),
+             next_fd: 3, // 0, 1, 2 reserved for stdin/stdout/stderr
+             game_dir: String::from("."),
+
+@@ -180,11 +184,13 @@ impl NGameApi {
+                 .keys()
+                 .any(|fd| *fd < 3 || *fd >= self.next_fd)
+             || self.open_files.values().any(|file| {
+-                std::path::Path::new(&file.host_path)
+-                    .strip_prefix(expected_game_dir)
+-                    .ok()
+-                    .and_then(|p| self.resolve_host_path(p.to_str()?))
+-                    .as_deref() != Some(std::path::Path::new(&file.host_path))
++                (file.host_path != expected_game_dir
++                    && std::path::Path::new(&file.host_path)
++                        .strip_prefix(expected_game_dir)
++                        .ok()
++                        .and_then(|p| self.resolve_host_path(p.to_str()?))
++                        .as_deref()
++                        != Some(std::path::Path::new(&file.host_path)))
+                     || file.host_path.contains('\0')
+                     || file.position > u64::MAX - file.size
+             })
+@@ -221,7 +227,7 @@ impl NGameApi {
+     }
+     /// Handle an SVC call and report whether it presents a complete video frame.
+     pub fn handle_svc(&mut self, svc_num: u32, memory: &mut Memory) -> bool {
+-        let frame_presented = matches!(svc_num, 0x03 | 0x2B | 0x31);
++        let frame_presented = matches!(svc_num, 0x03 | 0x2B | 0x31 | 0x66);
+         match svc_num {
+             // NativeGE functions
+             0x01 => {
+@@ -278,6 +284,7 @@ impl NGameApi {
+
+             // emuIf functions
+             0x30 => self.emu_if_graph_init(memory),
++            0x32 => self.emu_if_graph_chg_view(memory),
+             0x31 => self.emu_if_graph_show(memory),
+             0x33 => self.emu_if_graph_cleanup(memory),
+             0x34 => self.emu_if_sound_init(memory),
+@@ -294,7 +301,8 @@ impl NGameApi {
+             0x42 => self.emu_if_fs_file_cur_pos(memory),
+             0x43 => self.emu_if_fs_file_close(memory),
+
+-            0x50..=0x58 => self.ecos_call(svc_num, memory),
++            0x60..=0x69 => self.display_device(svc_num, memory),
++            0x50..=0x58 | 0x70..=0x75 => self.ecos_call(svc_num, memory),
+
+             0x1000..=0x2000 => {
+                 log::debug!(
+diff --git a/crates/spmp8000emu-core/src/arm_cpu.rs b/crates/spmp8000emu-core/src/arm_cpu.rs
+index d7428c8..933004d 100644
+--- a/crates/spmp8000emu-core/src/arm_cpu.rs
++++ b/crates/spmp8000emu-core/src/arm_cpu.rs
+@@ -661,6 +661,28 @@ impl ArmCpu {
+                 _ => return Err(CpuError::InvalidInstruction(instr)),
+             };
+             self.regs.set(rd, value);
++        } else if op >= 2 {
++            if rd & 1 != 0 || rd >= 14 {
++                return Err(CpuError::InvalidInstruction(instr));
++            }
++            let next = addr.wrapping_add(4);
++            if op == 2 {
++                // LDRD
++                let lo = memory
++                    .read_u32(addr)
++                    .map_err(|e| CpuError::MemoryError(e.to_string()))?;
++                let hi = memory
++                    .read_u32(next)
++                    .map_err(|e| CpuError::MemoryError(e.to_string()))?;
++                self.regs.set(rd, lo);
++                self.regs.set(rd + 1, hi);
++            } else {
++                // STRD
++                memory
++                    .write_u32(addr, self.regs.get(rd))
++                    .and_then(|_| memory.write_u32(next, self.regs.get(rd + 1)))
++                    .map_err(|e| CpuError::MemoryError(e.to_string()))?;
++            }
+         } else if op == 0x1 {
+             let value = self.regs.get(rd) as u16;
+             memory
+@@ -1128,4 +1150,24 @@ mod tests {
+         assert!(cpu.regs.check_condition(0x0));
+         assert!(!cpu.regs.check_condition(0x1));
+     }
++    #[test]
++    fn doubleword_transfer_preserves_both_registers_and_updates_base() {
++        let mut memory = Memory::new();
++        memory
++            .map_region(0x1000, 0x1000, crate::memory::Permission::ALL, "test")
++            .unwrap();
++        let mut cpu = ArmCpu::new().unwrap();
++        cpu.regs.sp = 0x1100;
++        cpu.regs.r0 = 0x12345678;
++        cpu.regs.r1 = 0xabcd9876;
++        cpu.execute_halfword_transfer(0xe1cd01f8, &mut memory)
++            .unwrap(); // STRD r0,r1,[sp,#24]
++        cpu.regs.r2 = 0x1118;
++        cpu.execute_halfword_transfer(0xe0c240d8, &mut memory)
++            .unwrap(); // LDRD r4,r5,[r2],#8
++        assert_eq!(
++            (cpu.regs.r4, cpu.regs.r5, cpu.regs.r2),
++            (0x12345678, 0xabcd9876, 0x1120)
++        );
++    }
+ }
+diff --git a/crates/spmp8000emu-core/src/emulator.rs b/crates/spmp8000emu-core/src/emulator.rs
+index 9cb2e39..af67a48 100644
+--- a/crates/spmp8000emu-core/src/emulator.rs
++++ b/crates/spmp8000emu-core/src/emulator.rs
+@@ -285,7 +285,15 @@ impl Emulator {
+                     self.sync_cpu_registers_to_memory();
+                     let frame_presented = self.api.handle_svc(svc_num, &mut self.memory);
+                     self.sync_memory_registers_to_cpu();
+-                    if frame_presented {
++                    if svc_num == 0x66 {
++                        let address = self
++                            .memory
++                            .read_u32(crate::function_table::DISPLAY_FRONT)
++                            .ok();
++                        self.renderer.set_framebuffer_address(address);
++                        self.renderer.set_dimensions(320, 240);
++                        self.renderer.update_from_memory(&self.memory);
++                    } else if frame_presented && !(svc_num == 0x31 && self.present_emu_view()) {
+                         self.present_frame();
+                     }
+                 }
+@@ -351,6 +359,42 @@ impl Emulator {
+         self.audio.render_frame(&self.memory, streamed_pcm);
+     }
+
++    fn present_emu_view(&mut self) -> bool {
++        let Some(base) = self.api.framebuffer_addr else {
++            return false;
++        };
++        let params = self
++            .memory
++            .read_u32(crate::function_table::VIEW_PARAMS)
++            .unwrap_or(0);
++        if params == 0 || params.checked_add(0x27).is_none() {
++            return false;
++        }
++        let [x, y, width, height] = [0x18, 0x1c, 0x20, 0x24]
++            .map(|offset| self.memory.read_u32(params + offset).unwrap_or(0));
++        let stride = self.api.framebuffer_width;
++        if width == 0
++            || height == 0
++            || stride > 640
++            || self.api.framebuffer_height > 480
++            || x.checked_add(width).is_none_or(|n| n > stride)
++            || y.checked_add(height)
++                .is_none_or(|n| n > self.api.framebuffer_height)
++        {
++            return false;
++        }
++        let Some(address) = base.checked_add(2 * (y * stride + x)) else {
++            return false;
++        };
++        if self.renderer.width != width || self.renderer.height != height {
++            self.renderer.set_dimensions(width, height);
++        }
++        self.renderer.set_framebuffer_address(Some(address));
++        self.renderer
++            .convert_rgb565_to_xrgb8888(&self.memory, address, stride);
++        true
++    }
++
+     fn present_frame(&mut self) {
+         if self.renderer.fb_addr != self.api.framebuffer_addr {
+             self.renderer
+diff --git a/crates/spmp8000emu-core/src/function_table.rs b/crates/spmp8000emu-core/src/function_table.rs
+index 4c9daaa..7bf73c7 100644
+--- a/crates/spmp8000emu-core/src/function_table.rs
++++ b/crates/spmp8000emu-core/src/function_table.rs
+@@ -15,6 +15,13 @@ pub const ENTRY_SIZE: u32 = 4;
+ const TRAMPOLINE_BASE: u32 = FUNC_TABLE_BASE + 0x800;
+ const TRAMPOLINE_SIZE: u32 = 8;
+
++// Writable display-driver data is part of guest RAM and travels with save states.
++pub(crate) const DISPLAY_FRONT: u32 = FUNC_TABLE_BASE - 0x580;
++pub(crate) const DISPLAY_SHADOW: u32 = DISPLAY_FRONT + 4;
++pub(crate) const DISPLAY_FORMAT: u32 = DISPLAY_FRONT + 8;
++
++pub(crate) const VIEW_PARAMS: u32 = DISPLAY_FORMAT + 4;
++
+ /// NGame API function indices (from libgame.c analysis)
+ /// These correspond to the FUNC() macro offsets
+ #[repr(u32)]
+@@ -283,8 +290,61 @@ impl FunctionTable {
+                 memory.write_u32(from, branch_link(from, service(target)))?;
+             }
+         }
+-        // Register the emuIf table and the writable application callbacks
+-        // with the loader. Homebrew installs its shutdown callback here.
++        // The SDK discovers the display-driver table via the literal load
++        // following MCatchInitGraph's first firmware call.
++        let graph = WRAPPERS + 0x80;
++        let display = WRAPPERS + 0x180;
++        Self::write_svc_trampoline(memory, FUNC_TABLE_BASE + 0x38, graph, 6)?;
++        memory.write_u32(graph + 8, branch_link(graph + 8, display + 0x30))?;
++        memory.write_u32(graph + 12, 0xe59f0000)?;
++        memory.write_u32(graph + 20, display)?;
++        for method in 0..10 {
++            Self::write_svc_trampoline(
++                memory,
++                display + method * 4,
++                display + 0x30 + method * 8,
++                0x60 + method,
++            )?;
++        }
++        memory.write_u32(DISPLAY_FRONT, crate::memory::VRAM_BASE + 0xe00000)?;
++        memory.write_u32(DISPLAY_SHADOW, crate::memory::VRAM_BASE + 0xe40000)?;
++        // eCos directory services are identified by their ARM prologues,
++        // internal call targets and filesystem method offsets.
++        let dir = FUNC_TABLE_BASE - 0x1400;
++        let mut veneer = |index: u32, svc: u32, calls: &[u32], method: Option<u32>| -> Result<()> {
++            let pc = dir + index * 0x40;
++            memory.write_u32(pc, 0xe92d4000)?; // push {lr}
++            memory.write_u32(pc + 4, 0xef000000 | svc)?;
++            memory.write_u32(pc + 8, 0xe8bd8000)?; // pop {pc}
++            let mut next = pc + 12;
++            if svc == 0x72 {
++                memory.write_u32(next, 0xe3a02f41)?; // sizeof(eCos dirent)
++                next += 4;
++            }
++            for &target in calls {
++                memory.write_u32(next, branch_link(next, target))?;
++                next += 4;
++            }
++            if let Some(offset) = method {
++                memory.write_u32(next, 0xe590f000 + offset)?;
++            }
++            Ok(())
++        };
++        veneer(0, 0x70, &[service(0x57)], None)?; // opendir calls fd_alloc
++        veneer(1, 0x72, &[service(0x52)], None)?; // readdir_r calls read
++        veneer(2, 0x71, &[dir + 0x40, service(0x51)], None)?;
++        veneer(3, 0x73, &[service(0x51)], Some(0x34))?; // stat
++        veneer(4, 0x74, &[service(0x51)], Some(0x38))?; // getcwd
++        veneer(5, 0x75, &[service(0x51)], Some(0x30))?; // chdir
++        veneer(6, 0x57, &[], None)?;
++        // MCatchPaint calls the cache flush before its next function boundary.
++        let paint = dir + 0x200;
++        Self::write_svc_trampoline(memory, FUNC_TABLE_BASE + 0x10, paint, 3)?;
++        memory.write_u32(paint + 8, branch_link(paint + 8, paint + 24))?;
++        memory.write_u32(paint + 12, 0xe92d4000)?;
++        memory.write_u32(paint + 24, 0xe12fff1e)?; // memory is coherent
++                                                   // Register the emuIf table and the writable application callbacks
++                                                   // with the loader. Homebrew installs its shutdown callback here.
+         let registration = WRAPPERS + 0x100;
+         for (i, word) in [
+             0xe59f0008,
+diff --git a/crates/spmp8000emu-core/src/renderer.rs b/crates/spmp8000emu-core/src/renderer.rs
+index 2a117cb..da2f661 100644
+--- a/crates/spmp8000emu-core/src/renderer.rs
++++ b/crates/spmp8000emu-core/src/renderer.rs
+@@ -46,19 +46,20 @@ impl Renderer {
+     pub fn update_from_memory(&mut self, memory: &Memory) {
+         if let Some(addr) = self.fb_addr {
+             match self.format {
+-                PixelFormat::RGB565 => self.convert_rgb565_to_xrgb8888(memory, addr),
++                PixelFormat::RGB565 => self.convert_rgb565_to_xrgb8888(memory, addr, self.width),
+                 PixelFormat::XRGB8888 => self.copy_xrgb8888(memory, addr),
+             }
+         }
+     }
+
+     /// Convert RGB565 to XRGB8888
+-    fn convert_rgb565_to_xrgb8888(&mut self, memory: &Memory, addr: u32) {
+-        let pixel_count = (self.width * self.height) as usize;
+-
+-        for i in 0..pixel_count {
+-            let offset = (i * 2) as u32;
+-            if let Ok(pixel) = memory.read_u16(addr + offset) {
++    pub(crate) fn convert_rgb565_to_xrgb8888(&mut self, memory: &Memory, addr: u32, stride: u32) {
++        for y in 0..self.height {
++            let row = addr.wrapping_add(y * stride * 2);
++            for x in 0..self.width {
++                let Ok(pixel) = memory.read_u16(row.wrapping_add(x * 2)) else {
++                    continue;
++                };
+                 let r = ((pixel >> 11) & 0x1F) as u8;
+                 let g = ((pixel >> 5) & 0x3F) as u8;
+                 let b = (pixel & 0x1F) as u8;
+@@ -69,7 +70,7 @@ impl Renderer {
+                 let b8 = (b << 3) | (b >> 2);
+
+                 // Little-endian XRGB8888 byte order: [B, G, R, X]
+-                let out_offset = i * 4;
++                let out_offset = ((y * self.width + x) * 4) as usize;
+                 self.framebuffer[out_offset] = b8;
+                 self.framebuffer[out_offset + 1] = g8;
+                 self.framebuffer[out_offset + 2] = r8;

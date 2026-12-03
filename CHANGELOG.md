@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-03 - Letcool TGEmu
+
+**Unreleased, tested on Retroid.** TGEmu r163 can now browse PC Engine cartridges, launch the SHMUP homebrew and resume it from an AbyssME checkpoint. [Device and audio checks](docs/checks/2026-11-30-spmp8000.md#december-3-tgemu-r163)
+
 ## 2026-12-03 - Letcool xrick homebrew
 
 **Unreleased, tested on Retroid.** The original xrick port opens its game data, displays the first level at 640 × 400, plays sound and restores a saved game after restart. [Device and regression results](docs/checks/2026-11-30-spmp8000.md#december-3-fix-and-android-gameplay)

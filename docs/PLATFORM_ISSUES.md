@@ -150,7 +150,7 @@ The Rdx expansion covers games for portable devices that can be played without a
 
 | Candidate | Task | Next gate |
 | --- | --- | --- |
-| Letcool N350JP / SPMP8000 | [#143](https://github.com/EriArk/JavaEmulator/issues/143) | [GoBang on Retroid](checks/2026-11-30-spmp8000.md). Native BIN/ZIP import, board play and cold restore. [xrick runs on the December 3 private build](checks/2026-11-30-spmp8000.md#december-3-fix-and-android-gameplay). TGEmu startup remains open. |
+| Letcool N350JP / SPMP8000 | [#143](https://github.com/EriArk/JavaEmulator/issues/143) | [GoBang on Retroid](checks/2026-11-30-spmp8000.md). Native BIN/ZIP import, board play and cold restore. [xrick runs on the December 3 private build](checks/2026-11-30-spmp8000.md#december-3-fix-and-android-gameplay). [TGEmu r163 runs SHMUP and restores a checkpoint on Retroid](checks/2026-11-30-spmp8000.md#december-3-tgemu-r163). |
 | LavaX | [#144](https://github.com/EriArk/JavaEmulator/issues/144) | [Private ARM64 shelf and game checks](checks/2026-11-30-lavax.md). LAV, PAC and ZIP with resources. |
 | BBK electronic dictionary / Wenquxing (WQX) | [#145](https://github.com/EriArk/JavaEmulator/issues/145) | Two candidate ecosystems; verify independent game catalogs and LavaX overlap |
 | TI-Nspire | [#146](https://github.com/EriArk/JavaEmulator/issues/146) | Firebird GPLv3, Android; confirm games per model |
