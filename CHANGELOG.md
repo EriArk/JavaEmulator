@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - Gamebuino META
+
+**Unreleased, private Retroid build.** Players can import a META game with its SD audio and artwork, use the console’s touch or physical controls, and back up its writable card with the library. Gruniożerca reached a high score on Retroid and Donkey Kong Jr. opened Game A. [Device checks](docs/checks/2026-12-04-gamebuino-meta.md)
+
 ## 2026-12-04 - BlackBerry 10 WebWorks
 
 **Unreleased, private Retroid build.** Added installation of BlackBerry 10 WebWorks BAR games with artwork, local saves, controller-to-touch mappings and shared display settings. Yasminoku resumed a saved move after a cold launch. [Game and device checks](docs/checks/2026-12-04-bb10.md)

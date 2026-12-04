@@ -534,6 +534,58 @@
           "article": "英国厂商 Pimoroni 采用 RP2040 芯片打造了 PicoSystem。方形彩屏、方向键和四枚按键为独立开发者提供了创作小游戏的空间。"
         }
       }
+    },
+    {
+      "id": "gamebuino-meta",
+      "device": "Gamebuino META",
+      "year": "2017",
+      "maker": "Gamebuino",
+      "country": "FR",
+      "image": "design-concepts/platform-stickers/gamebuinometa.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://gamebuino.com/",
+        "https://github.com/Gamebuino/Gamebuino-META"
+      ],
+      "specs": {
+        "display": "160 × 128 TFT",
+        "processor": "ATSAMD21G18A",
+        "media": "microSD"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Цветное поколение Gamebuino",
+          "article": "После успеха монохромной Gamebuino Classic французский проект получил новое воплощение — Gamebuino META. Цветной экран, обновлённое железо и световые эффекты расширили пространство для творчества, но главная идея осталась прежней: человек должен иметь возможность сам написать игру для своей приставки. Библиотека и открытые инструменты сделали освоение программирования частью игровой культуры. META показывает, как маленькая образовательная консоль может развиваться вместе со своим сообществом, не превращаясь в уменьшенную копию больших игровых систем."
+        },
+        "en": {
+          "headline": "Gamebuino's colour generation",
+          "article": "After the monochrome Gamebuino Classic, the French project took a new form with Gamebuino META. A colour display, updated hardware and lighting effects expanded the space for creative experiments, while the central idea remained intact: owners should be able to write games for their own console. Libraries and open development tools made programming part of the play culture. META shows how a small educational handheld can evolve with its community without becoming a miniature imitation of mainstream games hardware."
+        },
+        "es": {
+          "headline": "La generación en color de Gamebuino",
+          "article": "Después de la Gamebuino Classic monocroma, el proyecto francés creó la META. La pantalla en color y las luces ampliaron las posibilidades de juego. Con las bibliotecas abiertas, cualquiera podía estudiar cómo funcionaba un juego y programar otro para su propia consola."
+        },
+        "pt-BR": {
+          "headline": "A geração colorida do Gamebuino",
+          "article": "Depois do Classic monocromático, a equipe francesa levou o Gamebuino às cores. A tela e as luzes deram aos criadores novos recursos para brincar. As ferramentas abertas mantiveram a proposta original de colocar nas mãos de quem joga a possibilidade de programar para o próprio portátil."
+        },
+        "fr": {
+          "headline": "Gamebuino passe à la couleur",
+          "article": "Après la Classic monochrome, le projet français a donné naissance à la META. L’écran couleur et les effets lumineux ont ouvert de nouveaux terrains de jeu. Grâce aux bibliothèques ouvertes, les joueurs pouvaient toujours comprendre le programme et écrire des jeux pour leur propre console."
+        },
+        "de": {
+          "headline": "Die farbige Gamebuino-Generation",
+          "article": "Auf den monochromen Gamebuino Classic folgte in Frankreich der META. Sein Farbdisplay und die Lichteffekte gaben den Spielen neue Ausdrucksmöglichkeiten. Mit offenen Werkzeugen konnten Spieler weiterhin den Programmcode erkunden und eigene Spiele für ihr Gerät schreiben."
+        },
+        "ja": {
+          "headline": "カラーになったGamebuino",
+          "article": "フランスで生まれたモノクロのClassicに続き、METAではカラー画面と光の演出が加わった。遊ぶ人が自分の携帯機で動くゲームを作れるという発想は変わらず、公開されたライブラリを通じて作品の仕組みも学べた。"
+        },
+        "zh-CN": {
+          "headline": "Gamebuino 的彩色一代",
+          "article": "继单色的 Classic 之后，法国团队推出了 META。彩色屏幕和灯光让开发者有了更多表达手段。玩家仍然可以借助开放的工具了解游戏的工作原理，并为自己手中的设备编写游戏。"
+        }
+      }
     }
   ]
 }

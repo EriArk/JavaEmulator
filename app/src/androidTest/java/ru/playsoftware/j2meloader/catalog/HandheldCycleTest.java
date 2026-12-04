@@ -96,6 +96,22 @@ public class HandheldCycleTest {
         }
     }
 
+    @Test public void gamebuinoMetaGameAndSdBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.GAMEBUINOMETA_PROBE);
+        File fixture = new File(files,"gamebuinometa/Gruniozerca.zip");
+        Assume.assumeTrue(fixture.isFile());
+        Uri uri = Uri.fromFile(fixture);
+        assertEquals(Collections.singleton(82), HandheldFormat.detect(c,uri,fixture.getName()));
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(82);
+        String first = provider.install(c,uri).getPath();
+        assertEquals(first,provider.install(c,uri).getPath());
+        assertEquals(1,provider.read(c).stream().filter(item -> first.equals(item.getPath())).count());
+        File card = new File(source,"gamebuinometa/packages/" + new File(first).getName());
+        // The author ships gruniozerca.bin, but the SDK opens gruniozerca-meta/SFX.
+        assertTrue(new File(card,"sd/gruniozerca-meta/SFX").isDirectory());
+        verifyInstalledArchive(82,"gamebuinometa","game.bin");
+    }
+
     @Test public void blackBerry10WebWorksImportAndBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.BB10_PROBE);
         File game = new File(files, "bb10-check/Yasminoku.bar");
@@ -566,7 +582,7 @@ public class HandheldCycleTest {
             if (shelf == 68) try (InputStream input = new FileInputStream(installed)) {
                 hiptopName = input.read() == 'B' ? "game.bndl" : "game.jar";
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 76 || shelf == 77 || filename.endsWith(".bar") || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 76 || shelf == 77 || shelf == 82 || filename.endsWith(".bar") || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)

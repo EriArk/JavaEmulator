@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Gamebuino META (2026-12-04)
+
+The private Retroid build includes **82 of 93 planned platforms, with 11 remaining**. The META shelf imports native games and their SD files. Gruniożerca reached gameplay with touch and controller input, produced audio and wrote a high score. Four more author-distributed games opened on Retroid. [Game checks and screenshots](checks/2026-12-04-gamebuino-meta.md)
+
 ## BlackBerry 10 WebWorks (2026-12-04)
 
-The private Retroid build has **81 of 93 planned platforms, with 12 remaining**. Yasminoku imported from the author’s original BAR, accepted touch input and restored a move across a cold launch. A separate diagnostic exercised controller input, remapping, audio and the frame counter. Native QNX gameplay remains open. [Retroid checks and screenshot](checks/2026-12-04-bb10.md)
+BlackBerry 10 brought the private Retroid build to 81 platforms. Yasminoku imported from the author’s original BAR, accepted touch input and restored a move across a cold launch. A separate diagnostic exercised controller input, remapping, audio and the frame counter. Native QNX gameplay remains open. [Retroid checks and screenshot](checks/2026-12-04-bb10.md)
 
 ## RockIt Twist firmware research (2026-12-04)
 

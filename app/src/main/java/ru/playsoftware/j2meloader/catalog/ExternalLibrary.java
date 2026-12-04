@@ -40,6 +40,7 @@ public final class ExternalLibrary {
             case 44: provider = "io.github.eriark.abyssme.playdate.PlaydateLibrary"; break;
             case 57: provider = "io.github.eriark.abyssme.gp2x.WizLibrary"; break;
             case LinuxPhoneDeb.MAEMO: provider = "io.github.eriark.abyssme.gp2x.LinuxPhoneLibrary"; break;
+            case 82: provider = "io.github.eriark.abyssme.gamebuinometa.MetaLibrary"; break;
             case 81: provider = "io.github.eriark.abyssme.bb10.Bb10Library"; break;
             case 80: provider = "io.github.eriark.abyssme.flash.ExplorerLibrary"; break;
             case 79: provider = "io.github.eriark.abyssme.didj.DidjLibrary"; break;
@@ -145,6 +146,7 @@ public final class ExternalLibrary {
         if (BuildConfig.PEWPEW_PROBE) games.addAll(packageProvider(45).read(context));
         if (BuildConfig.PLAYDATE_PROBE) games.addAll(packageProvider(44).read(context));
         if (BuildConfig.BLACKBERRY_PROBE) games.addAll(packageProvider(60).read(context));
+        if (BuildConfig.GAMEBUINOMETA_PROBE) games.addAll(packageProvider(82).read(context));
         if (BuildConfig.BB10_PROBE) games.addAll(packageProvider(81).read(context));
         if (BuildConfig.EXPLORER_PROBE) games.addAll(packageProvider(80).read(context));
         if (BuildConfig.DIDJ_PROBE) games.addAll(packageProvider(79).read(context));

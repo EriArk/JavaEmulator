@@ -120,7 +120,7 @@ public final class HandheldFormat {
     private static boolean binaryFile(String name) {
         return name.endsWith(".bin") || ((BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE) && name.endsWith(".rom"));
     }
-    static boolean enabled() { return BuildConfig.BB10_PROBE || BuildConfig.EXPLORER_PROBE || BuildConfig.DIDJ_PROBE || BuildConfig.ZAURUS_PROBE || BuildConfig.WQX_PROBE || BuildConfig.BBK_PROBE || BuildConfig.LAVAX_PROBE || BuildConfig.SPMP8000_PROBE || BuildConfig.EXEN_PROBE || BuildConfig.COOLBAR_PROBE || BuildConfig.MYTHROAD_PROBE || BuildConfig.SNOWFISH_PROBE || BuildConfig.PICOSYSTEM_PROBE || BuildConfig.HIPTOP_PROBE || BuildConfig.BADA_PROBE || BuildConfig.NOKIAGEOS_PROBE || BuildConfig.PMB887X_PROBE || BuildConfig.BLACKBERRY_PROBE || BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
+    static boolean enabled() { return BuildConfig.GAMEBUINOMETA_PROBE || BuildConfig.BB10_PROBE || BuildConfig.EXPLORER_PROBE || BuildConfig.DIDJ_PROBE || BuildConfig.ZAURUS_PROBE || BuildConfig.WQX_PROBE || BuildConfig.BBK_PROBE || BuildConfig.LAVAX_PROBE || BuildConfig.SPMP8000_PROBE || BuildConfig.EXEN_PROBE || BuildConfig.COOLBAR_PROBE || BuildConfig.MYTHROAD_PROBE || BuildConfig.SNOWFISH_PROBE || BuildConfig.PICOSYSTEM_PROBE || BuildConfig.HIPTOP_PROBE || BuildConfig.BADA_PROBE || BuildConfig.NOKIAGEOS_PROBE || BuildConfig.PMB887X_PROBE || BuildConfig.BLACKBERRY_PROBE || BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
     static boolean candidate(String name) {
         String s=name.toLowerCase(Locale.ROOT);
         return enabled() && (BuildConfig.EXPLORER_PROBE && s.endsWith(".lfp") || BuildConfig.DIDJ_PROBE && (s.endsWith(".lfp") || DidjPackage.imageName(s)) || BuildConfig.BADA_PROBE && s.endsWith(".oap") || BuildConfig.HIPTOP_PROBE && s.endsWith(".jar") || BuildConfig.LINUX_PHONE_PROBE && s.endsWith(".deb") || (BuildConfig.BADA_PROBE || BuildConfig.BREW_PROBE) && s.endsWith(".rar") || platform(s)!=0 || BuildConfig.PSION_PROBE && s.endsWith(".sis") || BuildConfig.MAKECODE_PROBE && s.endsWith(".png") || s.endsWith(".zip") || binaryFile(s) || s.endsWith(".exe"));
@@ -351,6 +351,11 @@ public final class HandheldFormat {
                             try (InputStream in=zip.getInputStream(e)) { if (!NewtonPackage.signature(in)) continue; }
                         }
                         if (BuildConfig.GAMEKING_PROBE && MicrovisionCatalog.size(e.getSize()) && MicrovisionCatalog.find(c, e.getCrc()) != null) id = 37;
+                        if (BuildConfig.GAMEBUINOMETA_PROBE && p.endsWith(".bin")) {
+                            try (InputStream in = zip.getInputStream(e)) {
+                                if (metaVector(prefix(in,96),e.getSize())) id = 82;
+                            }
+                        }
                         if (id == 69) try (InputStream in = zip.getInputStream(e)) {
                             if (!PicoSystemUf2.matches(in, e.getSize())) continue;
                         }
@@ -545,6 +550,7 @@ public final class HandheldFormat {
         if (BuildConfig.ESPBOY_PROBE && header.length >= 5 && header[0]=='l' && header[1]=='g' && header[2]=='e') return 32;
         if (BuildConfig.GAMEKING_PROBE && (length == 4096 || length < 0) && hartungBootVector(header)) return 28;
         if (BuildConfig.GAMEKING_PROBE && (epochBootRom(header, length) || epochCartridge(header, length))) return 29;
+        if (BuildConfig.GAMEBUINOMETA_PROBE && metaVector(header, length)) return 82;
         if (BuildConfig.POKITTO_PROBE && pokittoVector(header, length)) return 27;
         if (BuildConfig.PALM_PROBE && header.length >= 12) {
             java.nio.ByteBuffer words = java.nio.ByteBuffer.wrap(header);
@@ -614,6 +620,20 @@ public final class HandheldFormat {
         return h.length >= 8 && h[0] == 0x54 && h[1] == (byte) 0xc0 && h[2] == 0 && h[3] == 0
                 && h[4] == 0x54 && h[5] == (byte) 0xc0 && h[6] == 0 && h[7] == 0;
     }
+    /** SAMD21 SRAM, Thumb handlers and application flash following the 16 KiB META bootloader. */
+    public static boolean metaVector(byte[] header, long length) {
+        if (header.length < 96 || length > 0x3c000 || (length >= 0 && length < 96)) return false;
+        java.nio.ByteBuffer words = java.nio.ByteBuffer.wrap(header).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        int sp = words.getInt(), limit = length < 0 ? 0x40000 : 0x4000 + (int)length;
+        if (sp <= 0x20000000 || sp > 0x20008000 || (sp & 3) != 0) return false;
+        for (int i = 1; i <= 15; i++) {
+            int pc = words.getInt();
+            if (pc == 0 && i != 1) continue;
+            if ((pc & 1) == 0 || pc < 0x4001 || (pc & ~1) >= limit) return false;
+        }
+        return true;
+    }
+
     public static boolean pokittoVector(byte[] header, long length) {
         if (header.length < 8 || (length >= 0 && (length < 8 || length > 262144))) return false;
         java.nio.ByteBuffer words = java.nio.ByteBuffer.wrap(header).order(java.nio.ByteOrder.LITTLE_ENDIAN);

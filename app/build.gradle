@@ -79,6 +79,7 @@ android {
         buildConfigField 'boolean', 'MYTHROAD_PROBE', 'false'
         buildConfigField 'boolean', 'COOLBAR_PROBE', 'false'
         buildConfigField 'boolean', 'LAVAX_PROBE', 'false'
+        buildConfigField 'boolean', 'GAMEBUINOMETA_PROBE', 'false'
         buildConfigField 'boolean', 'BB10_PROBE', 'false'
         buildConfigField 'boolean', 'EXPLORER_PROBE', 'false'
         buildConfigField 'boolean', 'DIDJ_PROBE', 'false'
@@ -795,6 +796,11 @@ if (findProject(':bb10-probe') != null) {
     android.sourceSets.debug.java.srcDir rootProject.file('engines/bb10/host')
     android.sourceSets.debug.assets.srcDir rootProject.file('engines/webgames/assets')
     android.buildTypes.debug.buildConfigField 'boolean', 'BB10_PROBE', 'true'
+}
+if (findProject(':gamebuinometa-probe') != null) {
+    dependencies.add('debugImplementation', project(':gamebuinometa-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/gamebuinometa/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'GAMEBUINOMETA_PROBE', 'true'
 }
 if (findProject(':explorer-probe') != null) {
     dependencies.add('debugImplementation', project(':explorer-probe'))

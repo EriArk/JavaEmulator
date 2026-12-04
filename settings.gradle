@@ -241,6 +241,10 @@ if (providers.gradleProperty('bb10Probe').orNull == 'true') {
     include ':bb10-probe'
     project(':bb10-probe').projectDir = file('engines/bb10/bridge')
 }
+if (providers.gradleProperty('gamebuinometaProbe').orNull == 'true') {
+    include ':gamebuinometa-probe'
+    project(':gamebuinometa-probe').projectDir = file('engines/gamebuinometa/bridge')
+}
 if (providers.gradleProperty('explorerProbe').orNull == 'true') {
     if (providers.gradleProperty('flashProbe').orNull != 'true') throw new GradleException('Explorer requires flashProbe')
     include ':explorer-probe'
