@@ -249,6 +249,10 @@ if (providers.gradleProperty('tinyarcadeProbe').orNull == 'true') {
     include ':tinyarcade-probe'
     project(':tinyarcade-probe').projectDir = file('engines/tinyarcade/bridge')
 }
+if (providers.gradleProperty('casioProbe').orNull == 'true') {
+    include ':casio-probe'
+    project(':casio-probe').projectDir = file('engines/casio/bridge')
+}
 if (providers.gradleProperty('explorerProbe').orNull == 'true') {
     if (providers.gradleProperty('flashProbe').orNull != 'true') throw new GradleException('Explorer requires flashProbe')
     include ':explorer-probe'

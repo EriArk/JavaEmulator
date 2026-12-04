@@ -742,6 +742,57 @@
           "article": "打开 SL-C3000，宽屏下方是一副迷你键盘。把屏幕转过来折平，就能用触笔玩游戏。机身里装有四吉字节的微型硬盘，运行 Linux 和 Qtopia 桌面。在 Same 中，用笔点两下就能消除相连的同色石块。"
         }
       }
+    },
+    {
+      "id": "casio-fx9860g",
+      "device": "Casio fx-9860G",
+      "year": "2005",
+      "maker": "Casio",
+      "country": "JP",
+      "image": "design-concepts/platform-stickers/casio.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://support.casio.com/pdf/004/9860G_Addin_install_E.pdf",
+        "https://edu.casio.com/products/graphic/fx9860g2/"
+      ],
+      "specs": {
+        "display": "128 × 64 LCD",
+        "media": ".g1a"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Игры между формулами",
+          "article": "Графические калькуляторы Casio предназначались для учёбы и сложных вычислений, но возможность устанавливать дополнительные программы открыла неожиданную сторону этих устройств. На монохромных экранах семейства fx-9860G независимые разработчики создавали аркады, головоломки и технические эксперименты. Маленькая память и непривычная клавиатура заставляли искать особые игровые решения. Так рядом с математическими инструментами выросла собственная культура программирования, в которой даже калькулятор мог стать полноценной карманной игровой машиной."
+        },
+        "en": {
+          "headline": "Games between the equations",
+          "article": "Casio's graphing calculators were designed for education and complex calculations, but installable programs revealed another side of these devices. On the monochrome screens of the fx-9860G family, independent developers created action games, puzzles and technical experiments. Modest memory and an unconventional keyboard encouraged inventive approaches to game design. A distinctive programming culture grew alongside the mathematical tools, demonstrating how even a calculator could become a pocket gaming machine with a library of its own."
+        },
+        "es": {
+          "headline": "Juegos entre ecuaciones",
+          "article": "En la familia fx-9860G, instalar un programa añadía un icono al menú de la calculadora. Los autores de juegos dibujaban cada escena en 128 por 64 píxeles y daban un nuevo uso a las flechas y las seis teclas de función. Así, un instrumento de clase podía llevar un pequeño catálogo de juegos en el bolsillo."
+        },
+        "pt-BR": {
+          "headline": "Jogos entre equações",
+          "article": "Na família fx-9860G, instalar um programa acrescentava um ícone ao menu da calculadora. Os criadores de jogos desenhavam cada cena em 128 por 64 pixels e davam novos usos às setas e às seis teclas de função. Um instrumento de sala de aula podia guardar um pequeno acervo de jogos no bolso."
+        },
+        "fr": {
+          "headline": "Des jeux entre deux équations",
+          "article": "Sur les fx-9860G, installer un programme ajoutait une icône au menu de la calculatrice. Les auteurs de jeux composaient chaque scène sur 128 pixels par 64 et donnaient de nouveaux rôles aux flèches et aux six touches de fonction. Un outil de classe pouvait ainsi accueillir une petite ludothèque de poche."
+        },
+        "de": {
+          "headline": "Spiele zwischen Gleichungen",
+          "article": "Auf den Rechnern der fx-9860G-Familie erschien nach der Installation eines Programms ein neues Symbol im Menü. Spieleentwickler gestalteten ihre Szenen auf 128 mal 64 Bildpunkten und gaben den Pfeiltasten und sechs Funktionstasten neue Aufgaben. So fand auf dem Schulrechner eine kleine Spielesammlung Platz."
+        },
+        "ja": {
+          "headline": "数式のあいだにゲームを",
+          "article": "fx-9860Gシリーズでは、追加プログラムを入れると電卓のメニューにアイコンが現れた。ゲームの作者たちは横128、縦64ドットの画面に場面を描き、矢印キーと六つのファンクションキーに操作を割り当てた。授業で使う電卓に、自分で選んだゲームも入れて持ち歩けた。"
+        },
+        "zh-CN": {
+          "headline": "方程式之间的游戏",
+          "article": "在 fx-9860G 系列上安装扩展程序后，计算器的菜单就会多出一个图标。游戏作者在横向 128、纵向 64 个像素的屏幕上绘制场景，又为方向键和六个功能键安排了游戏操作。学生可以把自己挑选的小游戏和课堂上的计算工具一起装进口袋。"
+        }
+      }
     }
   ]
 }

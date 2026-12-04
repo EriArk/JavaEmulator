@@ -134,6 +134,36 @@ public class HandheldCycleTest {
         verifyInstalledArchive(84, "flash", "game.swf");
     }
 
+    @Test public void casioAddinsAndBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.CASIO_PROBE);
+        File[] games = new File(files, "casio").listFiles(f -> f.getName().toLowerCase(Locale.ROOT).endsWith(".g1a"));
+        assertNotNull(games);
+        assertTrue(games.length > 0);
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(85);
+        for (File game : games) {
+            Uri uri = Uri.fromFile(game);
+            assertEquals(Collections.singleton(85), HandheldFormat.detect(c, uri, game.getName()));
+            ExternalLibrary.Item card = provider.install(c, uri);
+            assertNotEquals("Default", card.getTitle());
+            assertTrue(new File(card.getArtworkDirectory(), "icon.png").isFile());
+            File bundle = new File(work, "addin.zip");
+            try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(bundle))) {
+                zip.putNextEntry(new ZipEntry("apps/" + game.getName()));
+                Files.copy(game.toPath(), zip);
+            }
+            assertEquals(Collections.singleton(85), HandheldFormat.detect(c, Uri.fromFile(bundle), bundle.getName()));
+            assertEquals(card.getPath(), provider.install(c, Uri.fromFile(bundle)).getPath());
+        }
+        File bundle = new File(files, "casio/LaserLogic.zip");
+        if (bundle.isFile()) {
+            ExternalLibrary.Item card = provider.install(c, Uri.fromFile(bundle));
+            File data = new File(source, "casio/data/" + new File(card.getPath()).getName() + "/fls0/LASER.dat");
+            assertTrue(data.length() > 0);
+            assertEquals(card.getId(), provider.install(c, Uri.fromFile(bundle)).getId());
+        }
+        verifyInstalledArchive(85, "casio", "addin.g1a");
+    }
+
     @Test public void tinyArcadeGameAndSdBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.TINYARCADE_PROBE);
         File fixture = new File(files,"tinyarcade/CutieCritters.zip");
@@ -641,7 +671,7 @@ public class HandheldCycleTest {
             if (shelf == 68) try (InputStream input = new FileInputStream(installed)) {
                 hiptopName = input.read() == 'B' ? "game.bndl" : "game.jar";
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 76 || shelf == 77 || shelf == 82 || shelf == 83 || filename.endsWith(".bar") || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 76 || shelf == 77 || shelf == 82 || shelf == 83 || shelf == 85 || filename.endsWith(".bar") || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)

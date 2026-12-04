@@ -81,6 +81,7 @@ android {
         buildConfigField 'boolean', 'LAVAX_PROBE', 'false'
         buildConfigField 'boolean', 'GAMEBUINOMETA_PROBE', 'false'
         buildConfigField 'boolean', 'TINYARCADE_PROBE', 'false'
+        buildConfigField 'boolean', 'CASIO_PROBE', 'false'
         buildConfigField 'boolean', 'BB10_PROBE', 'false'
         buildConfigField 'boolean', 'EXPLORER_PROBE', 'false'
         buildConfigField 'boolean', 'DIDJ_PROBE', 'false'
@@ -807,6 +808,11 @@ if (findProject(':tinyarcade-probe') != null) {
     dependencies.add('debugImplementation', project(':tinyarcade-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/tinyarcade/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'TINYARCADE_PROBE', 'true'
+}
+if (findProject(':casio-probe') != null) {
+    dependencies.add('debugImplementation', project(':casio-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/casio/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'CASIO_PROBE', 'true'
 }
 if (findProject(':explorer-probe') != null) {
     dependencies.add('debugImplementation', project(':explorer-probe'))

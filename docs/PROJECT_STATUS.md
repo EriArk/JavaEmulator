@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Casio fx-9860G (2026-12-04)
+
+The private ARM64 Retroid build has **85 of 93 planned platforms, with eight remaining**. Its monochrome calculator shelf accepts G1A files. Seven native add-ins reached a game or interactive demo screen. Laser Logic loads its levels from the companion file in a ZIP. Pong displayed the shared FPS overlay and the Tone utility produced a measured 440 Hz signal. The color Prizm profile remains pending. [Games, input, storage and device checks](checks/2026-12-04-casio-fx9860g.md)
+
 ## Adobe Flash (2026-12-04)
 
-The private Retroid build has **84 of 93 planned platforms, with nine remaining**. Adobe Flash shares one offline player and save store with Flash Lite. FlyGuy reached flight with the D-pad. Canabalt reached a rooftop run with audio using the desktop WebGL renderer. [Game checks and screenshots](checks/2026-12-04-adobe-flash.md)
+The Adobe Flash checkpoint brought the private Retroid build to 84 platforms. Adobe Flash shares one offline player and save store with Flash Lite. FlyGuy reached flight with the D-pad. Canabalt reached a rooftop run with audio using the desktop WebGL renderer. [Game checks and screenshots](checks/2026-12-04-adobe-flash.md)
 
 ## Tiny Arcade (2026-12-04)
 

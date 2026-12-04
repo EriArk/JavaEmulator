@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - Casio fx-9860G
+
+**Private ARM64 tester build.** Import monochrome Casio add-ins and their data, use the calculator's function keys or a mapped controller, and back up each game's storage with the library. The new shelf includes game icons and the illustrated platform history. [Retroid verification](docs/checks/2026-12-04-casio-fx9860g.md)
+
 ## 2026-12-04 - Adobe Flash browser games
 
 **Unreleased, private Retroid build.** Added a separate shelf for browser Flash games with arrow keys, WASD, remappable actions and a controller mouse cursor. Players can choose the starting SWF in a ZIP and move a game between Flash shelves by importing it again. Its save and card ID follow it. [FlyGuy, Canabalt and device checks](docs/checks/2026-12-04-adobe-flash.md)
