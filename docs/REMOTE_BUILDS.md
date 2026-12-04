@@ -27,6 +27,38 @@ Output and cache retention is explicit, not an unattended cleanup job.
 
 On the Linux maintainer workstation, the SSH alias for this host is `abyssdeck-server`. The Windows alias is `books-server`. The private Windows Phone .NET build used the existing builder image and the same account-wide build lock. [WP7 build inputs](../engines/winphone/README.md)
 
+## Linux workstation test APKs
+
+Run the full local packaging command with the disk-backed launcher. SDK and
+Gradle compilation still use the server. For a prepared combined tester APK,
+the following command aligns it, signs it with the existing tester key and
+checks the package ID, signing certificate and alignment.
+
+```bash
+bash tools/remote-build/package-tester.sh /path/to/prepared-tester.apk
+```
+
+For other build, download or repack recipes, pass the command and its arguments
+directly. Resolve input paths before invoking the launcher. For example, a
+server transfer can verify the expected digest before promoting the APK.
+
+```bash
+python3 tools/remote-build/test-build.py -- bash -ec '
+    scp "$1" candidate.apk
+    printf "%s  candidate.apk\n" "$2" | sha256sum -c -
+    mv candidate.apk "$ABYSSME_ARTIFACTS/AbyssME-debug.apk"
+' bash "$remote_apk" "$expected_sha256"
+```
+
+Each invocation prints its unique `build/test-runs/` directory on Data.
+The working directory, native temporary directories and Java temporary directory
+belong to that run. Tools can use `ABYSSME_REPO` for project inputs. Write
+screenshots and reports directly into `ABYSSME_EVIDENCE`. The launcher keeps
+them and the combined output log on every exit. It promotes the staged
+`artifacts/` directory on success. Failure, Ctrl+C, HUP and TERM discard the
+run’s scratch files and partial APKs. A different on-disk root can be selected
+with `ABYSSME_BUILD_RUNS`. A RAM-backed destination is rejected.
+
 ## Run from Windows
 
 Use the project's existing verified SSH alias. The default is `books-server`;

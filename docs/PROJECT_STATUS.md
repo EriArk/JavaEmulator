@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Maintainer test builds (2026-12-04)
+
+Linux test APKs use per-run scratch on the Data checkout. An ARMv7 server build and a combined ARM64 tester packaging run retained their APKs and evidence and removed their scratch directories. Failure and cancellation checks also passed. [Cleanup results](checks/2026-12-04-apk-workspaces.md)
+
 ## 0.9.0 Beta 5 (2026-12-04)
 
 Build 338 enables 59 shelves in public ARM64, two in public ARMv7 and 90 in the combined ARM64 tester. Six of 96 roadmap platforms remain. The tester's Windows Phone 7 XNA runtime reached the first mission of 2150 A.D. on Retroid. Native Windows Phone 8 remains a separate compatibility investigation. [Public downloads](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.5) · [Release and distribution checks](releases/v0.9.0-beta.5-checks.md) · [Release scope](releases/v0.9.0-beta.5.md) · [Windows Phone checks](checks/2026-12-04-winphone8.md) · [Coleco cabinet](checks/2026-12-04-coleco.md)

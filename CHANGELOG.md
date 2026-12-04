@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-04 — Test build storage
+
+Linux test packaging now uses a private directory on disk for each run and keeps build logs and screenshots through cancellation. Cleaning up previous test APKs released 9.58 GiB from the workstation’s RAM filesystems. [Verification](docs/checks/2026-12-04-apk-workspaces.md)
+
 ## 2026-12-04 — Game & Watch cabinet restart
 
 Donkey Kong (Coleco) could run once and then fail when opened again from the library. The simulator now releases the previous cabinet’s sprites, decoded artwork and framebuffer on exit or a failed startup. Four successive launches passed on the Retroid Pocket Classic. [Reproduction and verification](docs/checks/2026-12-04-coleco.md#reopening-an-installed-cabinet)

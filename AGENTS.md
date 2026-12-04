@@ -29,6 +29,14 @@ and native compilation caches on the server, and signing keys on the Windows
 machine. Do not silently fall back to a heavy local build if the server is
 unavailable. Remote build success is not device or release acceptance.
 
+On the Linux workstation, run APK preparation, transfer, alignment and signing
+inside `tools/remote-build/test-build.py`. The default run directory is on the
+Data checkout under `build/test-runs`. Stage final APKs in `ABYSSME_ARTIFACTS`
+and write reports and captures to `ABYSSME_EVIDENCE`. Use
+`tools/remote-build/package-tester.sh` for a prepared combined tester APK.
+Historical scripts under `build/checks` which hard-code RAM paths are evidence
+from old runs. Use the current disk-backed workflow for subsequent builds.
+
 Keep one current AbyssME installation on the Retroid Pocket Classic. Update
 the combined test build in place using its existing application ID
 (`io.github.eriark.abyssme.dingoocheck.debug`) and signing key. Remove temporary
