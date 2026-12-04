@@ -81,7 +81,10 @@ public final class PalmGameActivity extends HandheldActivity {
             media.put("state",state);
             media.put("base",new File(new File(data,romId),romId+".session"));
             prepareSession(new File(Config.getConfigsDir(),"palm-"+id));
-            if (launches.size()>1) {
+            if (saved != null && launches.containsKey(saved.getString("palmApp"))) {
+                launchKey = saved.getString("palmApp");
+                startHost();
+            } else if (launches.size()>1) {
                 String[] keys = launches.keySet().toArray(new String[0]);
                 new android.app.AlertDialog.Builder(this).setTitle("Choose a Palm application")
                         .setItems(launches.values().toArray(new String[0]),(d,i)->{launchKey=keys[i];startHost();})
@@ -92,6 +95,59 @@ public final class PalmGameActivity extends HandheldActivity {
             }
         } catch (IOException | RuntimeException e) { fail(e.toString()); }
     }
+    @Override protected void onSaveInstanceState(Bundle saved) {
+        super.onSaveInstanceState(saved);
+        saved.putString("palmApp", launchKey);
+    }
+
+    private File coldBootMarker() { return new File(state.getPath() + ".cold"); }
+
+    private File baseSession() {
+        File base = media.get("base");
+        return base != null && base.isFile() && !coldBootMarker().exists() ? base : null;
+    }
+
+    private void confirmReset(boolean duringStartup) {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Reset Palm OS state?")
+                .setMessage("Restart from the original ROM. Changes and saves inside this Palm session will be erased. Other sessions and imported files are kept.")
+                .setNegativeButton(android.R.string.cancel, (d, w) -> { if (duringStartup) finish(); })
+                .setOnCancelListener(d -> { if (duringStartup) finish(); })
+                .setPositiveButton("Reset and restart", (d, which) -> resetSession()).show();
+    }
+
+    private synchronized void resetSession() {
+        if (savingNative || writing != null) {
+            Toast.makeText(this, "Wait for the current save to finish.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        try {
+            // An application normally inherits the prepared ROM session. Record a cold boot
+            // before removing its snapshot so that a frozen base cannot be restored again.
+            coldBootMarker().createNewFile();
+            closeHost();
+            new AtomicFile(state).delete();
+            if (state.exists() || new File(state.getPath() + ".bak").exists()) {
+                throw new IOException("Could not remove the saved Palm session.");
+            }
+            recreate();
+        } catch (IOException e) {
+            new android.app.AlertDialog.Builder(this).setMessage(e.getMessage())
+                    .setPositiveButton("Close", (d, w) -> finish()).show();
+        }
+    }
+
+    @Override protected void fail(String message) {
+        if (closed || isFinishing() || isDestroyed()) return;
+        if (!initialized && state != null && (state.isFile() || baseSession() != null)) {
+            new android.app.AlertDialog.Builder(this).setTitle("Palm OS could not start")
+                    .setMessage(message)
+                    .setNegativeButton("Close", (d, w) -> finish())
+                    .setNeutralButton("Reset Palm OS state", (d, w) -> confirmReset(true))
+                    .setOnCancelListener(d -> finish()).show();
+        } else super.fail(message);
+    }
+
     private void addApp(String key,String name) { if (!name.isEmpty()) launches.put(key,name); }
     private void startHost() {
         // This activity lives in its own process, alongside other independent WebView users.
@@ -100,13 +156,12 @@ public final class PalmGameActivity extends HandheldActivity {
             media.put("state",state);
         }
         setContentView(new ProgressBar(this));
-        File base = media.get("base");
         boolean resume = state.isFile();
-        File session = resume ? state : base;
+        File session = resume ? state : baseSession();
         File runner = new File(getApplicationInfo().nativeLibraryDir, "libabysspalm_runner.so");
         List<String> args = new ArrayList<>(Arrays.asList(runner.getPath(), media.get("rom").getPath(),
                 media.containsKey("nand") ? media.get("nand").getPath() : "",
-                session.isFile() ? session.getPath() : "", resume ? "resume" : "install",
+                session != null && session.isFile() ? session.getPath() : "", resume ? "resume" : "install",
                 launchKey.isEmpty() ? "-1" : launchKey.substring(2)));
         if (media.containsKey("db0")) args.add(media.get("db0").getPath());
         machine = new NativePalm(state, new NativePalm.Listener() {
@@ -197,7 +252,7 @@ public final class PalmGameActivity extends HandheldActivity {
             JSONObject settings = new JSONObject();
             settings.put("count",archive!=null ? entries.size() : media.containsKey("db0")?1:0);
             settings.put("app",launchKey);
-            settings.put("checkpoint",state.isFile()?"state":media.get("base").isFile()?"base":"");
+            settings.put("checkpoint",state.isFile() ? "state" : baseSession() != null ? "base" : "");
             return settings.toString();
         }
         @JavascriptInterface public void savedAndClosed() {
@@ -334,6 +389,10 @@ public final class PalmGameActivity extends HandheldActivity {
             else js("installGame().catch(problem)");
         });
         menu.action("Save Palm session",android.R.drawable.ic_menu_save,()->{save(false);menu.dismiss();});
+        menu.action("Reset Palm OS state", android.R.drawable.ic_menu_rotate, () -> {
+            menu.dismiss();
+            confirmReset(false);
+        });
         if(state.isFile())menu.action("Load Palm session",android.R.drawable.ic_menu_revert,()->{menu.dismiss();recreate();});
     }
     @Override protected ControllerInput.Sink keys(){return new LibretroKeys(){

@@ -31,3 +31,13 @@ def sticker = tasks.register('prepareBlackBerrySticker', Copy) {
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/sticker/res')
 tasks.named('preBuild').configure { dependsOn sticker, scripts }
+
+// The combined build already packages the same RAR decoder through Bada.
+if (rootProject.findProject(':bada-probe') == null) {
+    def decoder = tasks.register('prepareCodRarDecoder', Sync) {
+        from(rootProject.file('build/bada/jni')) { include '*/libabyssbadarar.so' }
+        into layout.buildDirectory.dir('generated/rar/jni')
+    }
+    android.sourceSets.main.jniLibs.srcDir layout.buildDirectory.dir('generated/rar/jni')
+    tasks.named('preBuild').configure { dependsOn decoder }
+}

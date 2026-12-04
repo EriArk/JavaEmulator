@@ -106,8 +106,7 @@ def play(path, database, width, height, device):
         icon = vm.manifest.get("MIDlet-Icon", "").strip().lstrip("/")
         if icon in vm.resources:
             device.icon(bytes(vm.resources[icon]))
-        while vm.threads:
-            vm.callback(vm.threads.pop(0), "run")
+        vm.run_threads()
     except SessionEnded:
         pass
     except GuestException as exc:
@@ -117,5 +116,8 @@ def play(path, database, width, height, device):
             raise RuntimeError(f"{exc} in {sites[0]}") from exc
         raise
     finally:
+        vm.close_threads()
+        if hasattr(vm, "gles"):
+            vm.gles.close()
         if hasattr(vm, "stores"):
             vm.stores.db.close()

@@ -33,6 +33,13 @@ public final class BlackBerryLibrary extends ManagedGameLibrary {
 
     @Override protected String inspect(Context context, File file, String name, Properties info) throws IOException {
         try {
+            if (name.toLowerCase(java.util.Locale.ROOT).endsWith(".rar")) {
+                if (!ru.playsoftware.j2meloader.catalog.BadaPackage.hasRarDecoder())
+                    throw new IOException("Extract the COD files from the RAR and import them together as a ZIP.");
+                File zip = new File(file.getParentFile(), "siblings.zip");
+                ru.playsoftware.j2meloader.catalog.BadaPackage.unpack(file, zip);
+                java.nio.file.Files.move(zip.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
             engine = runtime(context);
             JSONObject meta = new JSONObject(engine.callAttr("metadata", file.toString()).toString());
             for (String key : new String[]{"title", "width", "height"}) info.setProperty(key, meta.getString(key));

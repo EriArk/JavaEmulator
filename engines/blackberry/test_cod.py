@@ -11,6 +11,87 @@ from rms import RecordStores
 
 
 class CodTests(unittest.TestCase):
+    def test_cod_float_opcodes_preserve_ieee_bits(self):
+        import math
+        from run_cod import real_bits, real_value, real_instruction
+
+        for double in (False, True):
+            stack = [real_bits(1.5, double), real_bits(2.0, double)]
+            real_instruction(int(double), stack)
+            self.assertEqual(real_value(stack.pop(), double), 3.5)
+            stack = [real_bits(1.0, double), real_bits(-0.0, double)]
+            real_instruction(6 + double, stack)
+            self.assertEqual(real_value(stack.pop(), double), -math.inf)
+        stack = [real_bits(math.nan, False)]
+        real_instruction(16, stack)
+        self.assertEqual(stack, [0])
+
+    def test_atc_explicit_alpha_and_clipped_edge(self):
+        from cod_gles import atc_rgba
+        # Pixel 0 uses red endpoint 0 and zero alpha, pixel 1 blue endpoint 3.
+        block = struct.pack("<QHHI", 0xf0, 0x7c00, 0x001f, 3 << 2)
+        self.assertEqual(atc_rgba(block, 2, 1, True), bytes((255,0,0,0,0,0,255,255)))
+        with self.assertRaises(ValueError):
+            atc_rgba(block, 5, 1, True)
+
+    def test_gles_index_bounds_include_stride_and_texture_unit(self):
+        from cod_gles import GameGL
+        gl = GameGL.__new__(GameGL)
+        gl.enabled = {(0x8074, 0), (0x8078, 0x84c1)}
+        gl.arrays = {(0x8074, 0): (bytes(24), 12, 12),
+                     (0x8078, 0x84c1): (bytes(16), 8, 8)}
+        gl.check_draw(1)
+        with self.assertRaises(ValueError):
+            gl.check_draw(2)
+
+    def test_unrolled_matrix_fast_path_matches_guest_rounding_and_aliasing(self):
+        from cod_matrix import BODY, matrix_methods
+        from cod_runtime import Method
+        from midp_host import Instance
+        from run_cod import Runtime, real_bits
+        class Module:
+            code = bytes.fromhex("0e406300584163005967005a") + BODY
+            relocations = {}
+            methods = {0: Method("Matrix", "multiply", 0, len(code), 3, 0, 0)}
+        module = Module()
+        vm = Runtime([], 2, 2)
+        a = [real_bits((i - 7) * 0.177, False) for i in range(16)]
+        b = [real_bits((2 - i) * 713.124, False) for i in range(16)]
+        for alias in (False, True):
+            def run():
+                left = Instance("Matrix", {0: a.copy()})
+                out = left if alias else Instance("Matrix", {0: [0] * 16})
+                vm.execute(module, 0, [out, left, Instance("Matrix", {0: b.copy()})])
+                return out.fields[0]
+            vm.matrices.clear()
+            expected = run()
+            vm.matrices[module, 0] = matrix_methods(module)[0]
+            self.assertEqual(run(), expected)
+
+    def test_wide_field_does_not_overwrite_low_slot(self):
+        from types import SimpleNamespace
+        from midp_host import Instance
+        from run_cod import Runtime
+        # this.low = 1; this.wide = 5; return this.wide
+        code = bytes((0x3f,0x2c,0x5f,0,0x3f,0x24,5,0x60,0,0x1a,0))
+        mod = SimpleNamespace(code=code, relocations={},
+                              methods={0: SimpleNamespace(parameters=1, end=len(code))})
+        obj = Instance("Game")
+        self.assertEqual(Runtime([], 2, 2).execute(mod, 0, [obj]), 5)
+        self.assertEqual(obj.fields, {0: 1, 256: 5})
+
+    def test_cod_tableswitch_default_and_signed_lower_bound(self):
+        from types import SimpleNamespace
+        from run_cod import Runtime
+
+        # low=-2, labels for default, -1 and 0; each target returns its own marker.
+        table = bytes([0x37, 0x2f]) + struct.pack("<Hi3h", 3, -2, 6, 6, 6)
+        code = table + bytes([0x15, 42, 0x15, 12, 0x15, 13])
+        mod = SimpleNamespace(code=code, methods={0: SimpleNamespace(parameters=1, end=len(code))})
+        vm = Runtime([], 2, 2)
+        for selector, expected in ((-128,42), (-2,42), (-1,12), (0,13), (1,42)):
+            self.assertEqual(vm.execute(mod, 0, [selector]), expected)
+
     def test_literal_sibling_filename(self):
         section = bytearray(54)
         section[4] = 1
@@ -105,6 +186,61 @@ class CodTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Different editions"):
                 merge(main, other)
             self.assertEqual(main.read_bytes(), saved)
+
+    def test_sleeping_sensor_worker_returns_control_to_game(self):
+        from run_cod import Runtime
+        vm = Runtime([], 2, 2)
+        vm.guest_clock = lambda: vm.elapsed_sleep
+        events = []
+        def callback(target, method):
+            if target == "game":
+                vm.threads.append("sensor")
+                vm.step_background()
+                events.append("frame")
+                vm.step_background()
+                vm.elapsed_sleep += 25
+                vm.step_background()
+            else:
+                events.append("sample")
+                vm.system_call("java.lang.Thread", "sleep", [25], ())
+                events.append("sample")
+        vm.callback = callback
+        vm.threads.append("game")
+        try:
+            vm.run_threads()
+            self.assertEqual(events, ["sample", "frame", "sample"])
+            self.assertFalse(vm.background)
+        finally:
+            vm.close_threads()
+
+    def test_boxed_hashtable_keys_enumerate_as_guest_objects(self):
+        from midp_host import Instance
+        from run_cod import Runtime
+        vm = Runtime([], 2, 2)
+        table = Instance("java.util.Hashtable")
+        key = Instance("java.lang.Integer", {"value": 17})
+        vm.system_call(table.name, "put", [table, key, "sample"], ())
+        keys = vm.system_call(table.name, "keys", [table], ())
+        self.assertIs(vm.system_call(keys.name, "nextElement", [keys], ()), key)
+        equal_key = Instance(key.name, key.fields.copy())
+        self.assertEqual(vm.system_call(table.name, "remove", [table, equal_key], ()), "sample")
+
+    def test_accelerometer_channel_lifetime(self):
+        from run_cod import Runtime
+        from midp_host import GuestException
+        from unittest.mock import Mock
+        vm = Runtime([], 2, 2)
+        vm.device = Mock()
+        vm.device.accelerationSample.return_value = [200, -100, 980]
+        owner = "net.rim.device.api.system.AccelerometerSensor"
+        channel = vm.system_call(owner, "openRawDataChannel", [None], ())
+        out = [0, 0, 0]
+        vm.system_call(channel.name, "getLastAccelerationData", [channel, out], ())
+        self.assertEqual(out, [200, -100, 980])
+        vm.system_call(channel.name, "close", [channel], ())
+        with self.assertRaises(GuestException):
+            vm.system_call(channel.name, "getLastAccelerationData", [channel, out], ())
+        self.assertEqual([c.args for c in vm.device.useAccelerometer.call_args_list], [(True,), (False,)])
 
     def test_native_touch_uses_inverse_of_presented_rotation(self):
         from types import SimpleNamespace

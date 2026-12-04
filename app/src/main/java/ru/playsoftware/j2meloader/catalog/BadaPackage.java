@@ -73,9 +73,44 @@ public final class BadaPackage {
     private static native boolean hasBadaManifest(String source);
     private static native void convertRar(String source, String target) throws IOException;
 
+    public static boolean hasRarDecoder() {
+        try {
+            System.loadLibrary("abyssbadarar");
+            return true;
+        } catch (UnsatisfiedLinkError unavailable) {
+            return false;
+        }
+    }
+
     public static void unpack(File source, File output) throws IOException {
         System.loadLibrary("abyssbadarar");
         convertRar(source.getPath(), output.getPath());
+    }
+    static boolean containsCod(Context context, Uri uri) throws IOException {
+        File input = null;
+        File zip = File.createTempFile("cod-", ".zip", context.getCacheDir());
+        try {
+            File source;
+            if ("file".equals(uri.getScheme())) source = new File(uri.getPath());
+            else {
+                input = File.createTempFile("cod-", ".rar", context.getCacheDir());
+                try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+                    if (in == null) throw new IOException("Cannot open archive");
+                    Files.copy(in, input.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                }
+                source = input;
+            }
+            // Other platforms also accept RAR files and can have their own decoder.
+            try { unpack(source, zip); }
+            catch (IOException unsupported) { return false; }
+            try (ZipFile files = new ZipFile(zip)) {
+                return files.stream().anyMatch(e -> !e.isDirectory()
+                        && e.getName().toLowerCase(Locale.ROOT).endsWith(".cod"));
+            }
+        } finally {
+            if (input != null) Files.deleteIfExists(input.toPath());
+            Files.deleteIfExists(zip.toPath());
+        }
     }
     static boolean recognizesRar(Context context, Uri uri) throws IOException {
         System.loadLibrary("abyssbadarar");

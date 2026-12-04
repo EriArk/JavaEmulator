@@ -7,9 +7,12 @@ from dataclasses import dataclass, field
 from io import BytesIO
 import struct
 import time
+import threading
+import zlib
 from PIL import Image, ImageDraw, ImageFont
 
 from cod_runtime import word
+from cod_threads import GuestTask
 
 
 @dataclass(eq=False)
@@ -49,6 +52,12 @@ class GuestException(Exception):
 
     def matches(self, caught):
         parents = {
+            "java.lang.NullPointerException": "java.lang.RuntimeException",
+            "java.lang.ClassCastException": "java.lang.RuntimeException",
+            "java.lang.InstantiationException": "java.lang.Exception",
+            "java.lang.IllegalStateException": "java.lang.RuntimeException",
+            "java.lang.IllegalArgumentException": "java.lang.RuntimeException",
+            "java.util.NoSuchElementException": "java.lang.RuntimeException",
             "java.lang.ArithmeticException": "java.lang.RuntimeException",
             "java.lang.ArrayIndexOutOfBoundsException": "java.lang.IndexOutOfBoundsException",
             "java.lang.IndexOutOfBoundsException": "java.lang.RuntimeException",
@@ -109,6 +118,9 @@ class MidpHost(ABC):
         self.display = Instance("javax.microedition.lcdui.Display")
         self.canvas = None
         self.threads = []
+        self.background = []
+        self.current_task = threading.local()
+        self.in_primary = False
         self.calls = Counter()
         self.width, self.height = width, height
         self.buffer = Image.new("RGB", (width, height))
@@ -124,12 +136,132 @@ class MidpHost(ABC):
         self.presentation = presentation
         self.device = None
         self.input_frame = -1
+        self.playing_with_listeners = set()
+        self.media_events = []
 
     def system_call(self, owner, name, args, parameter_types):
         if getattr(self, "rim", None) and owner.startswith("net.rim."):
             result = self.rim.call(owner, name, args)
             if result is not NotImplemented:
                 return result
+        if owner.startswith("javax.microedition.khronos."):
+            from cod_gles import GameGL
+            if not hasattr(self, "gles"):
+                self.gles = GameGL(self)
+            if ".egl." in owner:
+                return self.gles.egl_call(name, args)
+            return self.gles.draw(name, args[1:])
+        if owner == "net.rim.device.api.ui.TouchEvent":
+            member = {"getEvent":"event","getX":"x","getY":"y","getGlobalX":"x","getGlobalY":"y"}.get(name)
+            if member:
+                return args[0].fields[member]
+        if owner == "net.rim.device.api.system.Alert" and name == "startVibrate":
+            if self.device is not None and args[0] > 0:
+                vibrator = self.device.getSystemService("vibrator")
+                if vibrator is not None and vibrator.hasVibrator():
+                    vibrator.vibrate(int(args[0]))
+            return VOID
+        if owner == "net.rim.device.api.system.Backlight" and name in ("setTimeout", "enable"):
+            self.backlight = (name, args[0])
+            return VOID
+        if owner == "java.util.Hashtable" and name in ("keys", "elements"):
+            items = args[0].fields
+            if name == "keys":
+                originals = getattr(args[0], "boxed_keys", {})
+                items = [originals.get(key, key) for key in items]
+            else:
+                items = list(items.values())
+            return Instance("java.util.Enumeration", {"items": items, "pos": 0})
+        if owner == "java.util.Enumeration":
+            fields = args[0].fields
+            pos = fields["pos"]
+            if name == "hasMoreElements":
+                return int(pos < len(fields["items"]))
+            if name == "nextElement":
+                if pos >= len(fields["items"]):
+                    raise GuestException("java.util.NoSuchElementException")
+                fields["pos"] += 1
+                return fields["items"][pos]
+        if owner == "net.rim.device.api.system.CodeModuleGroupManager" and name == "loadAll":
+            # COD sideloads carry no installed module-group descriptor.
+            return []
+        if owner == "java.nio.ByteBuffer" and name == "allocateDirect":
+            size = args[0]
+            if size < 0:
+                raise GuestException("java.lang.IllegalArgumentException")
+            return Instance(owner, {"data": bytearray(size), "offset": 0, "position": 0, "unit": 1})
+        if owner == "net.rim.device.api.lcdui.game.BlackBerryGameCanvas" and name == "getControl":
+            if args[1].endswith("VirtualKeyboardControl"):
+                return Instance("net.rim.device.api.lcdui.control.VirtualKeyboardControl")
+            return None
+        if owner == "net.rim.device.api.lcdui.control.VirtualKeyboardControl" and name == "setKeyboardVisibility":
+            args[0].fields["keyboardVisibility"] = args[1]
+            return VOID
+        if owner == "javax.microedition.lcdui.Display" and name == "setAcceptableScreenDirections":
+            args[0].fields["directions"] = args[1]
+            return VOID
+        if owner == "net.rim.device.api.system.AccelerometerSensor" and name == "openRawDataChannel":
+            if self.device is not None:
+                self.device.useAccelerometer(True)
+            return Instance(owner + "$Channel", {"open": True})
+        if owner == "net.rim.device.api.system.AccelerometerSensor$Channel":
+            channel = args[0].fields
+            if name == "close":
+                if channel["open"] and self.device is not None:
+                    self.device.useAccelerometer(False)
+                channel["open"] = False
+                return VOID
+            if name == "getLastAccelerationData":
+                if not channel["open"]:
+                    raise GuestException("java.lang.IllegalStateException")
+                if not isinstance(args[1], list) or len(args[1]) != 3:
+                    raise GuestException("java.lang.IllegalArgumentException")
+                sample = list(self.device.accelerationSample()) if self.device is not None else [0, 0, 1000]
+                args[1][:] = sample
+                return VOID
+        if owner == "java.lang.Throwable" and name == "printStackTrace":
+            error = GuestException(args[0])
+            print(error, *getattr(error, "__notes__", ()), sep="\n")
+            return VOID
+        if owner == "java.io.PrintStream" and name in ("print", "println"):
+            print(*args[1:], end="\n" if name == "println" else "")
+            return VOID
+        if owner == "net.rim.device.api.system.Application" and name == "getApplication":
+            if not hasattr(self, "midp_application"):
+                self.midp_application = Instance(owner)
+            return self.midp_application
+        if owner == "net.rim.device.api.system.Application" and name == "addKeyListener":
+            args[0].fields["keyListener"] = args[1]
+            return VOID
+        if owner.startswith("java.nio.") and name in ("rewind", "put", "asShortBuffer"):
+            buf = args[0]
+            fields = buf.fields
+            data = fields["data"]
+            unit = fields["unit"]
+            offset = fields["offset"] + fields["position"] * unit
+            if name == "asShortBuffer":
+                return Instance("java.nio.ShortBuffer", {"data": data, "offset": offset, "position": 0, "unit": 2})
+            if name == "rewind":
+                fields["position"] = 0
+                return buf
+            values = args[1]
+            if isinstance(values, int):
+                values = [values]
+            if len(args) == 4:
+                start, count = args[2:]
+                if start < 0 or count < 0 or start + count > len(values):
+                    raise GuestException("java.lang.IndexOutOfBoundsException")
+                values = values[start:start + count]
+            end = offset + len(values) * unit
+            if end > len(data):
+                raise GuestException("java.nio.BufferOverflowException")
+            if unit == 2:
+                raw = b"".join(struct.pack("=H", n & 65535) for n in values)
+            else:
+                raw = bytes(n & 255 for n in values)
+            data[offset:end] = raw
+            fields["position"] += len(values)
+            return buf
         if owner == "java.lang.String" and name == "<init>":
             obj, *values = args
             if not values:
@@ -169,6 +301,10 @@ class MidpHost(ABC):
         ]
         self.calls[(owner, name)] += 1
         simple = owner.rsplit(".", 1)[-1]
+        if owner == "net.rim.device.api.lcdui.game.BlackBerryGameCanvas":
+            simple = "GameCanvas"
+            if name == "<init>":
+                args[0].fields["rimGameCanvas"] = True
         if name == "<init>" and simple in (
             "Hashtable",
             "Random",
@@ -218,6 +354,19 @@ class MidpHost(ABC):
                 return VOID
             if name == "isForeground":
                 return 1
+        if owner == "java.lang.Runtime":
+            if name == "getRuntime":
+                if not hasattr(self, "java_runtime"):
+                    self.java_runtime = Instance(owner)
+                return self.java_runtime
+            if name in ("freeMemory", "totalMemory"):
+                if self.device is not None:
+                    from java import jclass
+                    runtime = jclass("java.lang.Runtime").getRuntime()
+                    return Long(getattr(runtime, name)())
+                import os
+                pages = "SC_AVPHYS_PAGES" if name == "freeMemory" else "SC_PHYS_PAGES"
+                return Long(os.sysconf(pages) * os.sysconf("SC_PAGE_SIZE"))
         if (simple, name) == ("Manager", "createPlayer"):
             stream, mime = args
             if not stream:
@@ -231,6 +380,13 @@ class MidpHost(ABC):
         if simple == "Player":
             player = args[0].fields["player"]
             fields = args[0].fields
+            if name in ("addPlayerListener", "removePlayerListener"):
+                listeners = fields.setdefault("listeners", [])
+                if args[1] is not None and name == "addPlayerListener" and args[1] not in listeners:
+                    listeners.append(args[1])
+                elif name == "removePlayerListener" and args[1] in listeners:
+                    listeners.remove(args[1])
+                return VOID
             if name == "getState":
                 return player.getState() if player is not None else fields["state"]
             if name == "getDuration":
@@ -252,6 +408,8 @@ class MidpHost(ABC):
                     else None
                 )
             if name == "close":
+                self.playing_with_listeners.discard(args[0])
+                self.queue_media_event(args[0], "closed", None)
                 fields["state"] = 0
                 if player is not None:
                     self.device.disposeAudio(player)
@@ -279,6 +437,14 @@ class MidpHost(ABC):
                         "deallocate": min(current, 200),
                     }.get(name, current)
                     result = args[1] if name == "setMediaTime" else None
+                if name in ("start", "stop") and fields.get("listeners"):
+                    time_us = player.getMediaTime() if player is not None else fields["mediaTime"]
+                    self.queue_media_event(args[0], "started" if name == "start" else "stopped",
+                                          Instance("java.lang.Long", {"value": Long(time_us)}))
+                    if name == "start" and player is not None:
+                        self.playing_with_listeners.add(args[0])
+                    else:
+                        self.playing_with_listeners.discard(args[0])
                 return Long(result) if name == "setMediaTime" else VOID
         if (simple, name) == ("VolumeControl", "setLevel"):
             control = args[0].fields["control"]
@@ -287,6 +453,19 @@ class MidpHost(ABC):
                 if control is not None
                 else min(100, max(0, args[1]))
             )
+        if owner == "net.rim.device.api.compress.ZLibInputStream" and name == "<init>":
+            source = args[1].fields["stream"]
+            decoder = zlib.decompressobj(-15 if len(args) > 2 and args[2] else 15)
+            try:
+                data = decoder.decompress(source.read())
+                if not decoder.eof:
+                    raise GuestException("java.io.IOException", "Incomplete compressed stream")
+                if decoder.unused_data:
+                    source.seek(-len(decoder.unused_data), 1)
+            except zlib.error as error:
+                raise GuestException("java.io.IOException", str(error)) from error
+            args[0].fields["stream"] = BytesIO(data)
+            return VOID
         if owner.startswith("java.io."):
             return self.stream_call(simple, name, args)
         if (simple, name) == ("System", "arraycopy"):
@@ -313,6 +492,18 @@ class MidpHost(ABC):
                     else args[0].name
                 },
             )
+        if (simple, name) == ("Class", "newInstance"):
+            target = args[0].fields["type"]
+            module = self.owners.get(target)
+            if module is not None:
+                for constructor in module.methods.values():
+                    if (constructor.owner == target and constructor.name == "<init>"
+                            and len(module.types(constructor.prototype)) == 1):
+                        self.initialize(target)
+                        instance = Instance(target)
+                        self.execute(module, constructor.entry, [instance])
+                        return instance
+            raise GuestException("java.lang.InstantiationException", target)
         if (simple, name) == ("Class", "getResourceAsStream"):
             path = args[1]
             if not path.startswith("/"):
@@ -332,12 +523,34 @@ class MidpHost(ABC):
             return value
         if (simple, name) in (("Math", "max"), ("Math", "min")):
             return max(args) if name == "max" else min(args)
+        if simple == "Math" and name in ("sqrt", "sin", "cos", "tan"):
+            import math
+            from run_cod import real_value, real_bits
+            value = real_value(args[0], True)
+            try:
+                result = getattr(math, name)(value)
+            except ValueError:
+                result = math.nan
+            return real_bits(result, True)
         if (simple, name) == ("Math", "abs"):
             return abs(args[0]) if args[0] != -(1 << 31) else args[0]
-        if (simple, name) == ("Random", "nextInt") and len(args) == 1:
-            seed = (args[0].fields["seed"] * 0x5DEECE66D + 11) & ((1 << 48) - 1)
-            args[0].fields["seed"] = seed
-            return ((seed >> 16) + 0x80000000) % 0x100000000 - 0x80000000
+        if (simple, name) == ("Random", "nextInt"):
+            def bits(count):
+                seed = (args[0].fields["seed"] * 0x5DEECE66D + 11) & ((1 << 48) - 1)
+                args[0].fields["seed"] = seed
+                return seed >> (48 - count)
+            if len(args) == 1:
+                return (bits(32) ^ 0x80000000) - 0x80000000
+            bound = args[1]
+            if bound <= 0:
+                raise GuestException("java.lang.IllegalArgumentException")
+            if bound & (bound - 1) == 0:
+                return (bound * bits(31)) >> 31
+            while True:
+                draw = bits(31)
+                value = draw % bound
+                if draw - value + bound - 1 < (1 << 31):
+                    return value
         if (simple, name) == ("StringBuffer", "append"):
             kind = parameter_types[-1][1]
             value = chr(args[1]) if kind == 3 else str(args[1])
@@ -356,8 +569,35 @@ class MidpHost(ABC):
         if (simple, name) == ("Vector", "addElement"):
             args[0].fields["items"].append(args[1])
             return VOID
+        if (simple, name) == ("Vector", "removeElement"):
+            try:
+                args[0].fields["items"].remove(args[1])
+                return 1
+            except ValueError:
+                return 0
+        if (simple, name) == ("Vector", "contains"):
+            return int(args[1] in args[0].fields["items"])
+        if (simple, name) == ("Vector", "indexOf"):
+            start = args[2] if len(args) > 2 else 0
+            if start < 0:
+                raise GuestException("java.lang.IndexOutOfBoundsException")
+            try:
+                return args[0].fields["items"].index(args[1], start)
+            except ValueError:
+                return -1
         if (simple, name) == ("Vector", "elementAt"):
             return args[0].fields["items"][args[1]]
+        if (simple, name) in (("Float", "intBitsToFloat"), ("Float", "floatToRawIntBits"),
+                              ("Double", "longBitsToDouble"), ("Double", "doubleToRawLongBits")):
+            return args[0]
+        if (simple, name) in (("Float", "floatToIntBits"), ("Double", "doubleToLongBits")):
+            from run_cod import real_value
+            import math
+            if math.isnan(real_value(args[0], simple == "Double")):
+                return Long(0x7ff8000000000000) if simple == "Double" else 0x7fc00000
+            return args[0]
+        if (simple, name) == ("Integer", "toHexString"):
+            return format(args[0] & 0xffffffff, "x")
         if simple in ("Character", "Integer", "Byte"):
             if name == "<init>":
                 args[0].fields["value"] = args[1]
@@ -492,10 +732,14 @@ class MidpHost(ABC):
                 args = [0]
             if args[0] < 0:
                 raise ValueError("Negative Java sleep duration")
-            # Run pending Runnables at the guest's yield point. Remove each job
-            # before dispatch so nested sleeps cannot run the same thread twice.
-            while self.threads:
-                self.callback(self.threads.pop(0), "run")
+            task = getattr(self.current_task, "task", None)
+            if task is not None:
+                task.sleep_until(self.guest_clock() + args[0])
+                return VOID
+            if self.in_primary:
+                self.step_background()
+            else:
+                self.run_threads()
             if self.device is None:
                 self.elapsed_sleep += args[0]
             else:
@@ -519,8 +763,12 @@ class MidpHost(ABC):
             return 1
         if simple in ("GameCanvas", "Canvas"):
             if name == "getGameAction":
+                if args[0].fields.get("rimGameCanvas") and args[1] in (1, 2, 5, 6, 8):
+                    return args[1]
                 return GAME_ACTIONS.get(args[1], 0)
             if name == "getKeyCode":
+                if args[0].fields.get("rimGameCanvas") and args[1] in (1, 2, 5, 6, 8):
+                    return args[1]
                 for key, action in GAME_ACTIONS.items():
                     if action == args[1]:
                         return key
@@ -577,23 +825,50 @@ class MidpHost(ABC):
         if (simple, name) == ("Vector", "removeAllElements"):
             args[0].fields["items"].clear()
             return VOID
+        if (simple, name) == ("Hashtable", "size"):
+            return len(args[0].fields)
         if (simple, name) == ("Hashtable", "clear"):
             args[0].fields.clear()
+            args[0].boxed_keys = {}
             return VOID
-        if (simple, name) == ("Hashtable", "get"):
+        if simple == "Hashtable" and name in ("get", "remove", "containsKey"):
             key = args[1]
             if isinstance(key, Instance) and "value" in key.fields:
                 key = (key.name, key.fields["value"])
+            if name == "containsKey":
+                return int(key in args[0].fields)
+            if name == "remove":
+                getattr(args[0], "boxed_keys", {}).pop(key, None)
+                return args[0].fields.pop(key, None)
             return args[0].fields.get(key)
         if (simple, name) == ("Hashtable", "put"):
             target, key, value = args
             if isinstance(key, Instance) and "value" in key.fields:
                 key = (key.name, key.fields["value"])
+                if not hasattr(target, "boxed_keys"):
+                    target.boxed_keys = {}
+                target.boxed_keys.setdefault(key, args[1])
             previous = target.fields.get(key)
             target.fields[key] = value
             return previous
         if simple == "String":
             text = args[0]
+            if name == "valueOf":
+                rank, kind = parameter_types[0]
+                if (rank, kind) == (1, 3):
+                    start, size = args[1:] if len(args) == 3 else (0, len(text))
+                    if start < 0 or size < 0 or start + size > len(text):
+                        raise GuestException("java.lang.IndexOutOfBoundsException")
+                    return b"".join(struct.pack(">H", x) for x in text[start:start + size]).decode("utf-16be", "surrogatepass")
+                if kind == 1:
+                    return "true" if text else "false"
+                if kind == 3:
+                    return chr(text)
+                if isinstance(text, Instance):
+                    if text.name in self.owners and self.has_callback(text, "toString"):
+                        return self.callback(text, "toString")
+                    return str(text.fields.get("value", f"{text.name}@{id(text) & 0xffffffff:x}"))
+                return "null" if text is None or (isinstance(kind,str) and text == 0) else str(text)
             if name in ("indexOf", "lastIndexOf"):
                 needle = chr(args[1]) if isinstance(args[1], int) else args[1]
                 if name == "indexOf":
@@ -604,6 +879,11 @@ class MidpHost(ABC):
                     else len(text)
                 )
                 return text.rfind(needle, 0, max(0, end))
+            if name == "equalsIgnoreCase":
+                other = args[1]
+                return int(isinstance(other, str) and len(text) == len(other)
+                           and all(a == b or a.upper() == b.upper() or a.lower() == b.lower()
+                                   for a, b in zip(text, other)))
             if name == "compareTo":
                 left = text.encode("utf-16be", "surrogatepass")
                 right = args[1].encode("utf-16be", "surrogatepass")
@@ -647,7 +927,7 @@ class MidpHost(ABC):
             ("System", "gc"),
         ):
             return VOID
-        if simple in ("Canvas", "GameCanvas") and name in ("getWidth", "getHeight"):
+        if simple in ("Displayable", "Canvas", "GameCanvas") and name in ("getWidth", "getHeight"):
             return self.width if name == "getWidth" else self.height
         raise NotImplementedError(f"host method {owner}.{name}")
 
@@ -668,17 +948,74 @@ class MidpHost(ABC):
             if getattr(self, "rim", None):
                 self.rim.input(kind, x, y)
                 continue
+            if kind in (3, 4, 5) and self.has_callback(self.canvas, "touchEvent"):
+                self.touch_canvas(kind, x, y)
+                continue
             if kind in (1, 2):
                 self.held_keys.add(x)
                 if x in GAME_ACTIONS:
                     self.latched_actions |= 1 << GAME_ACTIONS[x]
             elif kind == 0:
                 self.held_keys.discard(x)
+            if kind < 3 and -5 <= x <= -1 and self.canvas.fields.get("rimGameCanvas"):
+                x = GAME_ACTIONS[x]
             method = callbacks[kind]
             if self.has_callback(self.canvas, method):
                 self.callback(self.canvas, method, *([x] if kind < 3 else [x, y]))
 
+    def touch_canvas(self, kind, x, y):
+        for event in {3:(13569,13573), 4:(13571,), 5:(13574,13570)}[kind]:
+            touch = Instance("net.rim.device.api.ui.TouchEvent", {"event":event, "x":x, "y":y})
+            self.callback(self.canvas, "touchEvent", touch)
+
+    def guest_clock(self):
+        return time.monotonic() * 1000 + self.elapsed_sleep
+
+    def run_threads(self):
+        self.in_primary = True
+        try:
+            while self.threads:
+                self.callback(self.threads.pop(0), "run")
+        finally:
+            self.in_primary = False
+
+    def step_background(self):
+        if getattr(self.current_task, "task", None) is not None:
+            return
+        while self.threads:
+            target = self.threads.pop(0)
+            def run(task, target=target):
+                self.current_task.task = task
+                self.callback(target, "run")
+            self.background.append(GuestTask(run))
+        now = self.guest_clock()
+        for task in list(self.background):
+            if task.wake <= now:
+                task.step()
+                if task.finished:
+                    self.background.remove(task)
+
+    def close_threads(self):
+        for task in self.background:
+            task.close()
+        self.background.clear()
+
+    def queue_media_event(self, player, event, value):
+        for listener in player.fields.get("listeners", ()):
+            self.media_events.append((listener, player, event, value))
+
     def present_frame(self):
+        if self.in_primary and (self.threads or self.background):
+            self.step_background()
+        for guest in tuple(self.playing_with_listeners):
+            player = guest.fields["player"]
+            if player.getState() == 300:
+                self.playing_with_listeners.remove(guest)
+                self.queue_media_event(guest, "endOfMedia",
+                                      Instance("java.lang.Long", {"value": Long(player.getMediaTime())}))
+        pending, self.media_events = self.media_events, []
+        for listener, guest, event, value in pending:
+            self.callback(listener, "playerUpdate", guest, event, value)
         self.presents += 1
         if self.device is not None:
             # A busy game can omit Thread.sleep for every frame on a slow device.
@@ -717,12 +1054,14 @@ class MidpHost(ABC):
         if name in (
             "readShort",
             "readUnsignedShort",
+            "readChar",
             "readUnsignedByte",
             "readBoolean",
         ):
             fmt = {
                 "readShort": ">h",
                 "readUnsignedShort": ">H",
+                "readChar": ">H",
                 "readUnsignedByte": "B",
                 "readBoolean": "?",
             }[name]
@@ -730,7 +1069,17 @@ class MidpHost(ABC):
             if len(raw) != struct.calcsize(fmt):
                 raise GuestException("java.io.EOFException")
             return int(struct.unpack(fmt, raw)[0])
-        if name == "close":
+        if name == "readFully":
+            dest = args[1]
+            start, length = args[2:] if len(args) == 4 else (0, len(dest))
+            if start < 0 or length < 0 or start + length > len(dest):
+                raise GuestException("java.lang.IndexOutOfBoundsException")
+            data = stream.read(length)
+            dest[start:start + len(data)] = data
+            if len(data) != length:
+                raise GuestException("java.io.EOFException")
+            return VOID
+        if name in ("flush", "close"):
             # Underlying memory streams remain readable after close in Java.
             return VOID
         if name == "toByteArray":
@@ -749,6 +1098,10 @@ class MidpHost(ABC):
             return chars.encode("utf-16be", "surrogatepass").decode(
                 "utf-16be", "surrogatepass"
             )
+        elif name == "writeBoolean":
+            stream.write(bytes([int(bool(args[1]))]))
+        elif name == "writeChar":
+            stream.write(struct.pack(">H", args[1] & 65535))
         elif name == "writeInt":
             stream.write(struct.pack(">i", args[1]))
         elif name == "writeByte" or (

@@ -50,6 +50,7 @@ class Module:
         self.parents = {}
         self.static_fields = {}
         self.type_descriptors = {}
+        self.siblings = {}
         self.virtuals = {}
         self.methods = {}
         self.clinit = {}
@@ -178,6 +179,8 @@ class Module:
                         ),
                         (self.imports[module], index),
                     )
+                    if isinstance(kind, tuple) and kind[0] in self.siblings:
+                        kind = self.siblings[kind[0]].classes[index]
             result.extend([(rank, kind)] * copies)
             if cursor >= end:
                 break

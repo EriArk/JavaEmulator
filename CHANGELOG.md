@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - Palm OS recovery and BlackBerry racing games
+
+Added a confirmed cold restart for the active Palm OS session, available from the game menu and checkpoint startup errors. Added GLES 1.x rendering, touchscreen game input and cooperative sensor sampling for the original BlackBerry versions of Need for Speed SHIFT. Rechecked Mario Andretti Racing 3D v342 with its BREW renderer. [Game editions, device checks and screenshots](docs/checks/2026-12-04-shift-palm.md)
+
 ## 2026-12-04 - iPod Click Wheel compatibility check
 
 **Local experiment.** Verified startup of the standalone Mini Golf ARM64 port on Retroid and added a read-only check for original game packages. Full gameplay awaits matching media. [Device results and package identification](docs/checks/2026-12-04-ipod-click-wheel.md)

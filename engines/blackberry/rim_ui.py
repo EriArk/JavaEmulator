@@ -57,8 +57,7 @@ class RimUi:
             if name == "getEventLock":
                 return self.application
             if name == "enterEventDispatcher":
-                while vm.threads:
-                    vm.callback(vm.threads.pop(0), "run")
+                vm.run_threads()
                 return VOID
         if cls in ("Screen", "MainScreen", "Field"):
             if name in ("<init>", "onExposed", "onObscured", "onVisibilityChange"):

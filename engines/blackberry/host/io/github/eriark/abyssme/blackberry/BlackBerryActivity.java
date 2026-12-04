@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package io.github.eriark.abyssme.blackberry;
 
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
@@ -22,7 +26,7 @@ import ru.playsoftware.j2meloader.handheld.HandheldActivity;
 import ru.playsoftware.j2meloader.input.ControllerInput;
 import ru.playsoftware.j2meloader.storage.StorageActivity;
 
-public final class BlackBerryActivity extends HandheldActivity {
+public final class BlackBerryActivity extends HandheldActivity implements SensorEventListener {
     private final ArrayDeque<Integer> events = new ArrayDeque<>();
     private final Set<Player> players = new HashSet<>(), suspended = new HashSet<>();
     private File directory;
@@ -31,12 +35,20 @@ public final class BlackBerryActivity extends HandheldActivity {
     private byte[] latest;
     private boolean paused = true, closed, touching;
     private int lastX, lastY;
+    private SensorManager sensors;
+    private Sensor accelerometer;
+    private int accelerometerUsers;
+    private boolean listening;
+    private final int[] acceleration = {0, 0, 1000};
+
     private volatile boolean done;
     private volatile String failure;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         if (StorageActivity.guard(this)) return;
+        sensors = getSystemService(SensorManager.class);
+        accelerometer = sensors == null ? null : sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
         try {
             String id = getIntent().getStringExtra("installed");
             directory = new BlackBerryLibrary().directory(this, id);
@@ -59,6 +71,30 @@ public final class BlackBerryActivity extends HandheldActivity {
             }, "BlackBerry game").start();
         } catch (RuntimeException | IOException e) { fail(e.toString()); }
     }
+
+    public synchronized void useAccelerometer(boolean open) {
+        accelerometerUsers = Math.max(0, accelerometerUsers + (open ? 1 : -1));
+        updateAccelerometer();
+    }
+
+    private void updateAccelerometer() {
+        boolean needed = accelerometerUsers > 0 && !paused && !closed && accelerometer != null;
+        if (needed == listening) return;
+        if (needed) {
+            listening = sensors.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_GAME);
+        } else {
+            sensors.unregisterListener(this);
+            listening = false;
+        }
+    }
+
+    @Override public synchronized void onSensorChanged(SensorEvent event) {
+        for (int i = 0; i < 3; i++) {
+            acceleration[i] = Math.round(event.values[i] * 1000 / SensorManager.GRAVITY_EARTH);
+        }
+    }
+    @Override public void onAccuracyChanged(Sensor sensor, int accuracy) { }
+    public synchronized int[] accelerationSample() { return acceleration.clone(); }
 
     public synchronized void present(byte[] pixels) {
         if (closed || paused) return;
@@ -180,6 +216,7 @@ public final class BlackBerryActivity extends HandheldActivity {
     @Override protected synchronized void pauseCore(boolean pause) {
         if (paused == pause) return;
         paused = pause;
+        updateAccelerometer();
         try {
             if (pause) {
                 for (Player p : players) if (p.getState() == Player.STARTED) { p.stop(); suspended.add(p); }
@@ -190,7 +227,7 @@ public final class BlackBerryActivity extends HandheldActivity {
         } catch (Exception e) { Log.w("BlackBerry", "Audio pause or resume failed", e); }
         notifyAll();
     }
-    @Override protected synchronized void stopCore() { closed = true; notifyAll(); }
+    @Override protected synchronized void stopCore() { closed = true; updateAccelerometer(); notifyAll(); }
     @Override protected synchronized void setSpeed(int percent) { speed = Math.max(1, percent); }
     @Override protected int width() { return width; }
     @Override protected int height() { return height; }

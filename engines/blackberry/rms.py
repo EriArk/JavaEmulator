@@ -6,7 +6,8 @@ import sqlite3
 
 class RecordStores:
     def __init__(self, database, suite):
-        self.db = sqlite3.connect(database)
+        # Guest Runnables take turns with the primary thread.
+        self.db = sqlite3.connect(database, check_same_thread=False)
         self.suite = suite
         self.db.execute("PRAGMA foreign_keys = ON")
         self.db.executescript("""

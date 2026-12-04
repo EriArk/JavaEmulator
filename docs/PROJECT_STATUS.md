@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Palm OS recovery, BlackBerry SHIFT and BREW racing (2026-12-04)
+
+The private ARM64 tester can reset an individual Palm OS session to recover from a frozen or unreadable checkpoint. The BlackBerry interpreter now supports the 3D renderer and accelerometer worker used by both supplied editions of Need for Speed SHIFT. Mario Andretti Racing 3D v342 reached Greenhill on Retroid with the Swerve extension installed. [Verification and availability](checks/2026-12-04-shift-palm.md)
+
 ## iPod Click Wheel (2026-12-04)
 
 The standalone Mini Golf port started on Retroid and diagnosed missing and damaged game data. Gameplay and AbyssME integration await an original matching game package. [Device and host checks](checks/2026-12-04-ipod-click-wheel.md)

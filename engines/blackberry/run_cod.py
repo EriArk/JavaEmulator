@@ -5,22 +5,108 @@ from argparse import ArgumentParser
 from email import message_from_bytes
 from pathlib import Path
 import struct
+import math
 import operator
+import re
 
 from cod_runtime import Module, word
+from cod_matrix import matrix_methods, multiply
 from inspect_cod import identifier, modules_in
 from rms import RecordStores
 from rim_ui import RimUi
 from midp_host import FrameReady, GuestException, Instance, Long, MidpHost, SessionEnded, VOID
 
 
+def real_value(bits, double):
+    size = 8 if double else 4
+    raw = (bits & ((1 << (size * 8)) - 1)).to_bytes(size, "big")
+    return struct.unpack(">d" if double else ">f", raw)[0]
+
+
+def real_bits(value, double):
+    try:
+        raw = struct.pack(">d" if double else ">f", value)
+    except OverflowError:
+        raw = struct.pack(">f", math.copysign(math.inf, value))
+    bits = int.from_bytes(raw, "big", signed=True)
+    return Long(bits) if double else bits
+
+
+def real_instruction(op, stack):
+    # COD shares local and field storage between integer and IEEE bit patterns.
+    if op < 12:
+        double = bool(op & 1)
+        b = real_value(stack.pop(), double)
+        if op >= 10:
+            result = -b
+        else:
+            a = real_value(stack.pop(), double)
+            if op < 2:
+                result = a + b
+            elif op < 4:
+                result = a - b
+            elif op < 6:
+                result = a * b
+            elif op < 8:
+                if b == 0.0:
+                    result = math.nan if a == 0.0 or math.isnan(a) else math.copysign(math.inf, a * math.copysign(1.0, b))
+                else:
+                    result = a / b
+            else:
+                result = math.nan if b == 0.0 or math.isinf(a) else math.fmod(a, b)
+        stack.append(real_bits(result, double))
+    elif op < 16:
+        stack.append(real_bits(stack.pop(), bool(op & 1)))
+    elif op < 22:
+        value = real_value(stack.pop(), op >= 19)
+        if op in (18, 21):
+            stack.append(real_bits(value, op == 18))
+        else:
+            wide = op in (17, 20)
+            limit = 1 << (63 if wide else 31)
+            result = 0 if math.isnan(value) else int(max(-limit, min(limit - 1, value)))
+            stack.append(Long(result) if wide else result)
+    else:
+        b = real_value(stack.pop(), op >= 24)
+        a = real_value(stack.pop(), op >= 24)
+        if math.isnan(a) or math.isnan(b):
+            stack.append(1 if op & 1 else -1)
+        else:
+            stack.append((a > b) - (a < b))
+
+
+# rapc's byte-copy loop: row[i] = source[base + i]. The generic interpreter
+# remains responsible for aliased arrays, invalid bounds and exceptional exits.
+BYTE_COPY = re.compile(rb"([\x37-\x3e])([\x37-\x3e])\x99\x11\x67(.)"
+                       rb"([\x37-\x3e])\xb0\1([\x3f-\x46])\1([\x37-\x3e])"
+                       rb"\x7a\xac\xb2\x78(.)\x01\xa1\xed", re.DOTALL)
+
+
+def byte_copy_loops(module):
+    loops = {}
+    for match in BYTE_COPY.finditer(module.code):
+        index, limit, field, row, src, base, increment = (part[0] for part in match.groups())
+        if increment == index - 0x37:
+            loops[match.start()+2] = (module.relocations.get(match.start()+5, field),
+                                      row-0x37, src-0x3f, base-0x37, increment)
+    return loops
+
+
 class Runtime(MidpHost):
     def __init__(self, modules, width, height, presentation=1):
         self.modules = {m.name: m for m in modules}
+        modules = self.modules.values()
+        for module in modules:
+            module.siblings = self.modules
+            module.type_descriptors.clear()
         self.owners = {name: m for m in modules for name in m.classes}
         self.static = {}
         self.initialized = set()
         self.call_sites = {}
+        self.slot_tables = {}
+        self.callback_cache = {}
+        self.matrices = {(m, entry): slots for m in modules for entry, slots in matrix_methods(m).items()}
+        self.copy_loops = {m: byte_copy_loops(m) for m in modules}
         self.rim = None
         self.instructions = 0
         self.last_presentation = 0
@@ -41,12 +127,49 @@ class Runtime(MidpHost):
                 break
             owner = self.modules[mod.imports[parent_module]].classes[index]
 
-    def callback_method(self, receiver, name):
+    def guest_slot(self, owner, slot):
+        if owner not in self.slot_tables:
+            table = [None, None, None]
+            signatures = {("hashCode", (), ((0, 5),)): 0,
+                          ("equals", ((0, "java.lang.Object"),), ((0, 1),)): 1,
+                          ("toString", (), ((0, "java.lang.String"),)): 2}
+            chain = list(self.ancestors(owner))
+            root = self.owners[chain[-1]]
+            module, idx = root.parents[chain[-1]]
+            start, end = struct.unpack_from("<2H", root.data, 18)
+            if not any(word(root.data, off) == module and root.qualified_name(off + 2) == "java.lang.Object"
+                       for off in range(start + idx * 8, end, 256 * 8)):
+                raise NotImplementedError(f"Unknown system vtable for {chain[-1]}")
+            for cls in reversed(chain):
+                mod = self.owners[cls]
+                for entry in mod.virtuals[cls]:
+                    method = mod.methods[entry]
+                    signature = (method.name, mod.types(method.prototype)[1:], mod.types(method.result))
+                    index = signatures.get(signature)
+                    if index is None:
+                        if method.name:
+                            signatures[signature] = len(table)
+                        table.append((mod, method))
+                    else:
+                        table[index] = (mod, method)
+            self.slot_tables[owner] = table
+        table = self.slot_tables[owner]
+        if slot >= len(table):
+            raise NotImplementedError(f"Unknown virtual slot {slot} in {owner}")
+        return table[slot]
+
+    def callback_method(self, receiver, name, parameters=None):
+        key = (receiver.name, name, parameters)
+        if key in self.callback_cache:
+            return self.callback_cache[key]
         for owner in self.ancestors(receiver.name):
             mod = self.owners[owner]
             for entry in mod.virtuals[owner]:
-                if mod.methods[entry].name == name:
-                    return mod, mod.methods[entry]
+                method = mod.methods[entry]
+                if method.name == name and (parameters is None or mod.types(method.prototype)[1:] == parameters):
+                    self.callback_cache[key] = mod, method
+                    return mod, method
+        self.callback_cache[key] = None
         return None
 
     def has_callback(self, receiver, name):
@@ -190,6 +313,11 @@ class Runtime(MidpHost):
     def execute(self, mod, entry, args):
         code = mod.code
         method = mod.methods[entry]
+        if self.matrices and (slots := self.matrices.get((mod, entry))) is not None:
+            if len(args) == 3 and all(isinstance(arg, Instance) for arg in args):
+                arrays = [obj.fields.get(slot) for obj, slot in zip((args[1], args[2], args[0]), slots)]
+                if multiply(arrays):
+                    return VOID
         locals_ = []
         for value in args:
             locals_.append(value)
@@ -205,13 +333,15 @@ class Runtime(MidpHost):
             if self.last_presentation != self.presents:
                 self.last_presentation = self.presents
                 self.last_frame_instruction = self.instructions
-            if self.instructions - self.last_frame_instruction > 5_000_000:
+            # Software texture conversion can execute millions of bytecodes between GL draws.
+            budget = 50_000_000 if hasattr(self, "gles") else 5_000_000
+            if self.instructions - self.last_frame_instruction > budget:
                 raise RuntimeError(
-                    "Game executed five million instructions without presenting a frame"
+                    f"Game executed {budget:,} instructions without presenting a frame"
                 )
             op = code[pc]
             try:
-                if op in (14, 15, 16, 0xDD, 0x14):
+                if op in (14, 15, 16, 0xDD, 0x12, 0x14, 0xD7):
                     pc += 1
                 elif op == 0x13:
                     pc += 2
@@ -235,7 +365,10 @@ class Runtime(MidpHost):
                     ) % 0x100000000 - 0x80000000
                     pc += 3
                 elif op == 0xA7:
-                    stack.append(len(stack.pop()))
+                    array = stack.pop()
+                    if array is None or array == 0:
+                        raise GuestException("java.lang.NullPointerException")
+                    stack.append(len(array))
                     pc += 1
                 elif op in (0x71, 0x72, 0x73):
                     value = stack.pop()
@@ -382,16 +515,16 @@ class Runtime(MidpHost):
                     return struct.unpack_from(
                         {0x15: "b", 0x16: "<h", 0x17: "<i"}[op], code, pc + 1
                     )[0]
-                elif op in (0x19, 0x1C):
+                elif op in (0x19, 0x1A, 0x1C, 0x1D):
                     return locals_[0].fields.get(
-                        mod.relocations.get(pc + 1, code[pc + 1]), 0
+                        mod.relocations.get(pc + 1, code[pc + 1] + (256 if op in (0x1A, 0x1D) else 0)), 0
                     )
-                elif op == 0x5D:
+                elif op in (0x5D, 0x5E):
                     if pc == entry and method.end == entry + 2:
                         target, value = locals_[:2]
                     else:
                         value, target = stack.pop(), stack.pop()
-                    target.fields[mod.relocations.get(pc + 1, code[pc + 1])] = value
+                    target.fields[mod.relocations.get(pc + 1, code[pc + 1] + (256 if op == 0x5E else 0))] = value
                     return VOID
                 elif op == 0xBC:
                     value = stack.pop()
@@ -411,6 +544,14 @@ class Runtime(MidpHost):
                     symbol = mod.relocations.get(pc + 1)
                     if symbol:
                         declared, field = symbol
+                        if declared == "javax.microedition.khronos.egl.EGL10" and field in ("EGL_DEFAULT_DISPLAY", "EGL_NO_CONTEXT") and op in (0x6D, 0x6E):
+                            stack.append(None)
+                            pc += 4 + cross
+                            continue
+                        if declared == "java.lang.System" and field in ("out", "err") and op in (0x6D, 0x6E):
+                            stack.append(self.static.setdefault((declared, field), Instance("java.io.PrintStream")))
+                            pc += 4 + cross
+                            continue
                         for owner in self.ancestors(declared):
                             other = self.owners[owner]
                             if field in other.static_fields[owner]:
@@ -429,8 +570,10 @@ class Runtime(MidpHost):
                         value = self.static.get(key, 0)
                         stack.append(Long(value) if op in (0x6F, 0x70) else value)
                     pc += 4 + cross
-                elif op in (0x67, 0x63, 0x65, 0x5F, 0x61):
-                    slot = mod.relocations.get(pc + 1, code[pc + 1])
+                elif 0x5F <= op <= 0x68:
+                    wide = not op & 1
+                    slot = mod.relocations.get(pc + 1, code[pc + 1] + (256 if wide else 0))
+                    op -= int(wide)
                     if op in (0x67, 0x63, 0x65):
                         target = locals_[0] if op == 0x67 else stack.pop()
                         value = target.fields.get(slot, 0)
@@ -448,10 +591,10 @@ class Runtime(MidpHost):
                     elif value not in (0, None) and not is_array:
                         raise GuestException("java.lang.ClassCastException")
                     pc += 4 if op in (0xC7, 0xC9) else 3
-                elif op in (0xC1, 0xC2):
+                elif op in (0xBF, 0xC0, 0xC1, 0xC2, 0xC3, 0xC4):
                     expected = (
                         mod.classes[code[pc + 1]]
-                        if op == 0xC1
+                        if op in (0xBF, 0xC1, 0xC3)
                         else self.external_class(mod, pc + 1)
                     )
                     value = stack[-1]
@@ -462,12 +605,22 @@ class Runtime(MidpHost):
                         if isinstance(value, Instance)
                         else None
                     )
-                    if value not in (None, 0) and expected not in (
-                        actual,
-                        "java.lang.Object",
-                    ):
-                        raise NotImplementedError(f"cast {actual} to {expected}")
-                    pc += 2 if op == 0xC1 else 3
+                    display_control = actual == "javax.microedition.lcdui.Display" and expected == "net.rim.device.api.lcdui.control.DirectionControl"
+                    matches = (actual == expected or expected == "java.lang.Object"
+                               or display_control or expected in self.ancestors(actual))
+                    if op in (0xBF, 0xC0):
+                        stack[-1] = int(value not in (None, 0) and matches)
+                    elif op in (0xC3, 0xC4):
+                        operand = pc + (2 if op == 0xC3 else 3)
+                        if value not in (None, 0) and matches:
+                            pc = operand + 2
+                        else:
+                            stack.pop()
+                            pc = operand + struct.unpack_from("<h", code, operand)[0]
+                        continue
+                    elif value not in (None, 0) and not matches:
+                        raise GuestException("java.lang.ClassCastException", f"{actual} to {expected}")
+                    pc += 2 if op in (0xBF, 0xC1) else 3
                 elif op in (0xB8, 0xB9, 0xBA, 0xBB):
                     external = op in (0xB9, 0xBB)
                     owner = (
@@ -479,6 +632,9 @@ class Runtime(MidpHost):
                     if op in (0xB8, 0xB9):
                         stack.append(Instance(owner))
                     pc += 2 + external
+                elif op == 0xD8 and code[pc + 1] < 0x1A:
+                    real_instruction(code[pc + 1], stack)
+                    pc += 2
                 elif op == 0xD8 and code[pc + 1] == 0x1A:
                     count = word(code, pc + 2)
                     offsets = struct.unpack_from(f"<{count}H", code, pc + 4)
@@ -569,6 +725,21 @@ class Runtime(MidpHost):
                     pc += 1
                 elif op in (0x91, 0x92, 0x95, 0x94, 0x97, 0x99, 0x9B, 0x9D):
                     right, left = stack.pop(), stack.pop()
+                    loop = self.copy_loops[mod].get(pc) if op == 0x99 and left < right else None
+                    if loop:
+                        field, row, src, base, index = loop
+                        rows = locals_[0].fields.get(field)
+                        source, start = locals_[src], locals_[base]
+                        if (isinstance(rows, list) and 0 <= locals_[row] < len(rows)
+                                and isinstance(source, (list, bytearray, bytes))):
+                            target = rows[locals_[row]]
+                            if (isinstance(target, (list, bytearray)) and target is not source
+                                    and 0 <= left <= right <= len(target)
+                                    and 0 <= start+left <= start+right <= len(source)):
+                                target[left:right] = bytes(v & 255 for v in source[start+left:start+right])
+                                locals_[index] = right
+                                pc += 18
+                                continue
                     compare = {
                         0x91: operator.eq,
                         0x92: operator.is_,
@@ -604,10 +775,9 @@ class Runtime(MidpHost):
                     if op == 0x2F:
                         low = struct.unpack_from("<i", code, cursor)[0]
                         table = cursor + 4
-                        if not low <= value < low + length:
-                            pc = table + 2 * length
-                            continue
-                        cursor = table + 2 * (value - low)
+                        # The first label is the default. Case labels start at low + 1.
+                        index = value - low
+                        cursor = table + (2 * index if 0 < index < length else 0)
                     else:
                         fmt, width = ("<h", 2) if op == 0xA3 else ("<i", 4)
                         for _ in range(length):
@@ -640,7 +810,29 @@ class Runtime(MidpHost):
                     arguments = stack[-words:]
                     del stack[-words:]
                     receiver = arguments[0]
-                    if slot == 1 and words == 2:
+                    if receiver is None or receiver == 0:
+                        raise GuestException("java.lang.NullPointerException")
+                    guest_target = None
+                    if isinstance(receiver, Instance) and receiver.name in self.owners:
+                        if slot < 3:
+                            object_method = ("hashCode", "equals", "toString")[slot]
+                            params = ((0, "java.lang.Object"),) if slot == 1 else ()
+                            guest_target = self.callback_method(receiver, object_method, params)
+                        else:
+                            guest_target = self.guest_slot(receiver.name, slot)
+                    if guest_target is not None:
+                        defining, target = guest_target
+                        result = self.execute(defining, target.entry, arguments)
+                    elif slot == 0 and words == 1:
+                        if isinstance(receiver, str):
+                            h = 0
+                            raw = receiver.encode("utf-16-be", errors="surrogatepass")
+                            for (unit,) in struct.iter_unpack(">H", raw):
+                                h = (31 * h + unit) & 0xffffffff
+                        else:
+                            h = id(receiver) & 0xffffffff
+                        result = (h ^ 0x80000000) - 0x80000000
+                    elif slot == 1 and words == 2:
                         if (
                             isinstance(receiver, str)
                             or isinstance(receiver, Instance)
@@ -651,6 +843,11 @@ class Runtime(MidpHost):
                             )
                         else:
                             result = int(receiver is arguments[1])
+                    elif slot == 2 and words == 1 and isinstance(receiver, str):
+                        result = receiver
+                    elif slot == 2 and words == 1 and isinstance(receiver, Instance) and receiver.name.endswith(("Exception", "Error")):
+                        message = receiver.fields.get("message")
+                        result = receiver.name + (": " + message if message else "")
                     elif (
                         slot == 2
                         and words == 1
@@ -659,11 +856,14 @@ class Runtime(MidpHost):
                         in ("java.lang.StringBuffer", "java.lang.String")
                     ):
                         result = receiver.fields["text"]
+                    elif slot == 2 and words == 1 and isinstance(receiver, Instance):
+                        result = f"{receiver.name}@{id(receiver) & 0xffffffff:x}"
                     else:
                         raise NotImplementedError(
                             f"Virtual method slot {slot} of {getattr(receiver, 'name', type(receiver).__name__)}"
                         )
-                    stack.append(result)
+                    if result is not VOID:
+                        stack.append(result)
                     pc += 2 if op == 0xDE else 4
                 elif op == 2:
                     offset = word(code, pc + 1)
@@ -679,7 +879,11 @@ class Runtime(MidpHost):
                     receiver = actuals[0]
                     member = identifier(mod.data, name)
                     if receiver.name in self.owners:
-                        result = self.callback(receiver, member, *actuals[1:])
+                        match = self.callback_method(receiver, member, types[1:])
+                        if match is None:
+                            raise NotImplementedError(f"Missing interface method {receiver.name}.{member}{types[1:]}")
+                        defining, target = match
+                        result = self.execute(defining, target.entry, actuals)
                     else:
                         result = self.system_call(receiver.name, member, actuals, types)
                     if result is not VOID:
@@ -704,7 +908,7 @@ class Runtime(MidpHost):
                         break
                 else:
                     raise
-            except (NotImplementedError, KeyError, ValueError, IndexError) as exc:
+            except (NotImplementedError, KeyError, ValueError, IndexError, TypeError) as exc:
                 exc.add_note(f"{method.owner}.{method.name} at 0x{pc:04x}")
                 raise
         raise ValueError("Routine ended without return")
@@ -838,9 +1042,7 @@ def main():
     try:
         start_application(vm, args.data)
         if args.frame:
-            while vm.threads:
-                target = vm.threads.pop(0)
-                vm.execute(vm.owners[target.name], vm.find(target.name, "run").entry, [target])
+            vm.run_threads()
     except FrameReady:
         if args.frame:
             vm.buffer.save(args.frame)
@@ -849,6 +1051,9 @@ def main():
     except SessionEnded:
         pass
     finally:
+        vm.close_threads()
+        if hasattr(vm, "gles"):
+            vm.gles.close()
         if hasattr(vm, "stores"):
             vm.stores.db.close()
     if args.frame:

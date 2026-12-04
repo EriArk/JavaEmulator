@@ -14,6 +14,8 @@
 -keepclassmembers class io.github.eriark.abyssme.blackberry.BlackBerryActivity {
     public boolean waitForGame(int);
     public int[] takeEvents();
+    public void useAccelerometer(boolean);
+    public int[] accelerationSample();
     public void present(byte[]);
     public void icon(byte[]);
     public javax.microedition.media.Player createAudio(byte[],java.lang.String);
