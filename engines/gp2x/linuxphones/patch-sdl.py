@@ -15,6 +15,14 @@ def replace(path, old, new):
 
 replace(video, '#define DUMMYVID_DRIVER_NAME', '#include "sdl-display.inc"\nstatic void phone_events(_THIS) { phone_pump(this->screen); }\n#define DUMMYVID_DRIVER_NAME')
 replace(video, '= DUMMY_PumpEvents;', '= phone_events;')
+# The dummy display has no hardware palette. Give SDL a true-color target so
+# it converts indexed pixels with the current game palette before presentation.
+allocation = 'this->hidden->buffer = SDL_malloc(width * height * (bpp / 8));'
+replace(video, allocation, """/* SDL performs the indexed-to-RGB blit with the active display palette. */
+	if (bpp == 8 && (flags & SDL_HWPALETTE)) {
+		bpp = 16;
+	}
+	""" + allocation)
 replace(video, '/* do nothing. */', 'redraw = 1; phone_present(this->screen);')
 replace(video, '/* do nothing of note. */', 'redraw = 1;')
 replace(video, 'if (this->screen->pixels != NULL)', 'phone_close();\n\tif (this->screen->pixels != NULL)')

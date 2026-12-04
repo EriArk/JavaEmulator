@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## OpenPandora host check (2026-12-04)
+
+The original Raptor PND reached a flight scene with game audio on a Linux PC. A guest SDL change restored the game's 256-color palette. Android integration and device checks remain open. The private launcher has **90 of 96** named roadmap platforms after counting three implemented former candidates in the plan. [Host capture and supplied files](checks/2026-12-04-openpandora.md) · [Roadmap reconciliation](PLATFORM_ISSUES.md)
+
 ## Palm OS recovery, BlackBerry SHIFT and BREW racing (2026-12-04)
 
 The private ARM64 tester can reset an individual Palm OS session to recover from a frozen or unreadable checkpoint. The BlackBerry interpreter now supports the 3D renderer and accelerometer worker used by both supplied editions of Need for Speed SHIFT. Mario Andretti Racing 3D v342 reached Greenhill on Retroid with the Swerve extension installed. [Verification and availability](checks/2026-12-04-shift-palm.md)
@@ -26,7 +30,7 @@ The standalone Mini Golf port started on Retroid and diagnosed missing and damag
 
 ## Microsoft Zune HD (2026-12-04)
 
-The private combined ARM64 tester has **90 of 93 planned platforms, with three remaining**. Shelf 90 imports Zune HD XNA homebrew. XNA Pong runs on the Retroid in landscape, 2048 responds to swipes and Drum Machine produces recorded audio. The tester retains seven Zune packages. During a Pong rally the shared counter displayed 17–18 FPS. [Games, saves, controls and device evidence](checks/2026-12-04-zune.md)
+The private combined ARM64 tester reached **90 platforms**. Shelf 90 imports Zune HD XNA homebrew. XNA Pong runs on the Retroid in landscape, 2048 responds to swipes and Drum Machine produces recorded audio. The tester retains seven Zune packages. During a Pong rally the shared counter displayed 17–18 FPS. [Games, saves, controls and device evidence](checks/2026-12-04-zune.md)
 
 ## TI-Nspire document games (2026-12-04)
 

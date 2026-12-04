@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - OpenPandora Raptor host check
+
+The Linux guest display now converts 8-bit hardware-palette requests through an RGB surface. Raptor reached a flight scene with its original colors and emitted audio on a Linux PC. The change is in the guest build recipe. [Host test, media inventory and integration status](docs/checks/2026-12-04-openpandora.md)
+
 ## 2026-12-04 - DoJa timers and graphics startup
 
 Futari Tennis now serves and animates the ball on Retroid. Zuma Quick for GREE now reaches its own network prompt, where progress depends on the GREE service. Verified in the private combined build. [Game checks](docs/checks/2026-12-04-doja-games.md)
