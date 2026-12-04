@@ -1,0 +1,143 @@
+diff --git a/gwlua/gwlua.c b/gwlua/gwlua.c
+index 50d25a3..5996290 100644
+--- a/gwlua/gwlua.c
++++ b/gwlua/gwlua.c
+@@ -146,13 +146,13 @@ int gwlua_create( gwlua_t* state, gwrom_t* rom )
+   state->layer = 16383;
+   state->tick_ref = LUA_NOREF;
+   
++  rl_sound_init();
+   lua_pushcfunction( state->L, l_create );
+   lua_pushlightuserdata( state->L, (void*)state );
+   
+   if ( l_pcall( state->L, 1, 0 ) )
+   {
+-    lua_close( state->L );
+-    state->L = NULL;
++    gwlua_destroy( state );
+     return -1;
+   }
+   
+@@ -163,8 +163,11 @@ void gwlua_destroy( gwlua_t* state )
+ {
+   if ( state->L )
+   {
++    /* Voices refer to Lua-owned sounds. Image finalizers still use sprites. */
++    rl_sound_done();
+     lua_close( state->L );
+     state->L = NULL;
++    gwlua_release_graphics();
+   }
+ }
+ 
+diff --git a/gwlua/gwlua.h b/gwlua/gwlua.h
+index cbef3cd..3bd25c2 100644
+--- a/gwlua/gwlua.h
++++ b/gwlua/gwlua.h
+@@ -134,6 +134,7 @@ void gwlua_vlog( const char* format, va_list args );
+ /* api */
+ 
+ int  gwlua_create( gwlua_t* state, gwrom_t* rom );
++void gwlua_release_graphics( void );
+ void gwlua_destroy( gwlua_t* state );
+ int  gwlua_reset( gwlua_t* state );
+ 
+diff --git a/gwlua/image.c b/gwlua/image.c
+index b044460..1749576 100644
+--- a/gwlua/image.c
++++ b/gwlua/image.c
+@@ -1,6 +1,8 @@
+ #include <gwlua.h>
+ 
+ #include <stdint.h>
++#include <rl_memory.h>
++#include <rl_backgrnd.h>
+ 
+ #include <lua.h>
+ #include <lauxlib.h>
+@@ -8,6 +10,37 @@
+ 
+ #define get_state( L ) ( ( gwlua_t* )lua_touserdata( L, lua_upvalueindex( 1 ) ) )
+ 
++typedef struct cabinet_resource
++{
++  void* data;
++  struct cabinet_resource* next;
++} cabinet_resource_t;
++
++static cabinet_resource_t* cabinet_resources;
++
++static cabinet_resource_t* reserve_resource( lua_State* L )
++{
++  cabinet_resource_t* entry = gwlua_malloc( sizeof( *entry ) );
++  if ( !entry ) luaL_error( L, "out of memory loading cabinet graphics" );
++  entry->data = NULL;
++  entry->next = cabinet_resources;
++  cabinet_resources = entry;
++  return entry;
++}
++
++void gwlua_release_graphics( void )
++{
++  while ( cabinet_resources )
++  {
++    cabinet_resource_t* entry = cabinet_resources;
++    cabinet_resources = entry->next;
++    rl_free( entry->data );
++    gwlua_free( entry );
++  }
++  rl_sprite_init();
++  rl_backgrnd_destroy();
++}
++
+ static int l_pic_index( lua_State* L )
+ {
+   const char* key = luaL_checkstring( L, 2 );
+@@ -25,7 +58,8 @@ static int l_pic_newindex( lua_State* L )
+   {
+   case 0x7c95915fU: // data
+     data = luaL_checklstring( L, 3, &len );
+-    **self = rl_image_create( data, len );
++    cabinet_resource_t* entry = reserve_resource( L );
++    entry->data = **self = rl_image_create( data, len );
+     
+     if ( !**self )
+     {
+@@ -217,7 +251,8 @@ static int l_new( lua_State* L )
+   gwlua_image_t* self = (gwlua_image_t*)lua_newuserdata( L, sizeof( gwlua_image_t ) );
+   gwlua_t* state;
+ 
+-  self->sprite = rl_sprite_create();
++  cabinet_resource_t* entry = reserve_resource( L );
++  entry->data = self->sprite = rl_sprite_create();
+   
+   if ( !self->sprite )
+   {
+diff --git a/retroluxury/src/rl_backgrnd.c b/retroluxury/src/rl_backgrnd.c
+index 3bc258b..8c78fc5 100644
+--- a/retroluxury/src/rl_backgrnd.c
++++ b/retroluxury/src/rl_backgrnd.c
+@@ -9,10 +9,12 @@ static uint16_t* fb;
+ 
+ int rl_backgrnd_create( int w, int h )
+ {
+-  pixels = (uint16_t*)rl_malloc( ( ( w + RL_BACKGRND_MARGIN ) * h + RL_BACKGRND_MARGIN ) * sizeof( uint16_t ) );
++  uint16_t* next = (uint16_t*)rl_malloc( ( ( w + RL_BACKGRND_MARGIN ) * h + RL_BACKGRND_MARGIN ) * sizeof( uint16_t ) );
+   
+-  if ( pixels )
++  if ( next )
+   {
++    rl_free( pixels );
++    pixels = next;
+     width  = w;
+     height = h;
+     fb     = (uint16_t*)pixels + RL_BACKGRND_MARGIN;
+@@ -26,6 +28,8 @@ int rl_backgrnd_create( int w, int h )
+ void rl_backgrnd_destroy( void )
+ {
+   rl_free( pixels );
++  pixels = fb = NULL;
++  width = height = 0;
+ }
+ 
+ void rl_backgrnd_clear( uint16_t color )

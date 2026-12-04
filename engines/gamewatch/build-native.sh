@@ -12,6 +12,9 @@ fi
 if ! git -C "$src" apply --reverse --check "$here/cabinet-touch.patch" 2>/dev/null; then
     git -C "$src" apply "$here/cabinet-touch.patch"
 fi
+if ! git -C "$src" apply --reverse --check "$here/session-cleanup.patch" 2>/dev/null; then
+    git -C "$src" apply "$here/session-cleanup.patch"
+fi
 # The core embeds its Lua helpers as C headers. Regenerate only the two changed helpers.
 python3 - "$src/gwlua/lua" <<'PYTHON'
 from pathlib import Path

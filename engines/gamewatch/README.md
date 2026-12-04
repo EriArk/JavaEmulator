@@ -8,6 +8,8 @@ The same shelf accepts original Nintendo Ball when the combined build also inclu
 
 ## Maintainer build
 
-Check out the upstream revision linked above into a dedicated writable source directory. With the Android NDK in `ANDROID_NDK_HOME`, run `bash engines/gamewatch/build-native.sh /path/to/gw-libretro` from the project root. The script applies the Android Lua library and cabinet input patches and builds both libraries in `build/gamewatch/jniLibs/arm64-v8a`. Add `-PgamewatchProbe=true` to the private combined debug build. Notices are packaged under `bridge/src/main/assets/licenses`. The APK contains the adapter, core and platform sticker. Supply game files separately.
+Check out the upstream revision linked above into a dedicated writable source directory. With the Android NDK in `ANDROID_NDK_HOME`, run `bash engines/gamewatch/build-native.sh /path/to/gw-libretro` from the project root. The script applies the Android Lua library, cabinet input and session cleanup patches and builds both libraries in `build/gamewatch/jniLibs/arm64-v8a`. Add `-PgamewatchProbe=true` to the private combined debug build. Notices are packaged under `bridge/src/main/assets/licenses`. The APK contains the adapter, core and platform sticker. Supply game files separately.
 
 [Retroid results and screenshots](../../docs/checks/2026-11-28-gamewatch.md).
+
+For a host regression check, compile [warm-cabinet.c](tests/warm-cabinet.c) against the patched host libretro library and its `src/libretro.h`. Pass one or more local MGW paths, optionally prefixing a path with `!` for a cabinet expected to fail during Lua initialization. The driver opens each cabinet three times in one process.

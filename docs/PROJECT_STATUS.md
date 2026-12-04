@@ -22,6 +22,8 @@ Build 338 enables 59 shelves in public ARM64, two in public ARMv7 and 90 in the 
 
 The [portrait gallery recording](../screenshots/releases/v0.9.0-beta.5/platform-library-90.mp4) scrolls through all 90 tester platforms in launcher order, from Java ME to Microsoft Zune HD. It was captured in a 1080 × 1920 portrait layout on the Retroid Pocket Classic with empty platforms visible.
 
+The Game & Watch restart hotfix was checked on the Retroid with four Donkey Kong (Coleco) sessions in the same process. Its original installed cabinet digest was preserved. [Device and host checks](checks/2026-12-04-coleco.md#reopening-an-installed-cabinet)
+
 ## Native Windows Phone 8 (2026-12-04)
 
 On Linux, the original Reaper XAP reached its menu and responded to Start. Bloons TD 5 and reVC entered their XAML startup paths and stopped before presenting a frame. The supplied 2150 A.D. XNA package reached the first mining mission in standalone WPR on a virtual Android phone. Native Windows Phone 8 still awaits Android library integration. [Package checks and engine changes](checks/2026-12-04-winphone8.md)
