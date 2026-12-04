@@ -1,6 +1,9 @@
 *.h linguist-language=C
 *.inl linguist-language=C
 
+# These diffs carry CRLF context from the pinned BREW sources.
+/engines/brew/patches/*.patch -text whitespace=cr-at-eol
+
 # Preserve downloaded fixture bytes so SHA-256 checks survive every checkout.
 test-games/sudoku-j2me/LICENSE -text
 test-games/sudoku-j2me/*.jad -text

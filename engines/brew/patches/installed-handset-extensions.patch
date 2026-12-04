@@ -1,0 +1,34 @@
+--- a/src/library.rs
++++ b/src/library.rs
+@@ -530,7 +530,18 @@
+     };
+     let mut compartilhados = Vec::new();
+     let mut restantes = MAX_SHARED_EXTENSION_ENTRIES;
+-    colhe_modulos_compartilhados(colecao, 3, &mut restantes, &mut compartilhados);
++    // Android keeps each imported archive under brew/packages/<digest>/content.
++    // Search the same library for declared imports, including older installations.
++    let packages = mod_path.ancestors().find_map(|content| {
++        let entry = content.parent()?;
++        let packages = entry.parent()?;
++        let digest = entry.file_name()?.to_str()?;
++        (content.ends_with("content") && packages.ends_with("brew/packages")
++            && digest.len() == 64 && digest.bytes().all(|b| b.is_ascii_hexdigit()))
++            .then_some(packages)
++    });
++    let (collection, depth) = packages.map_or((colecao, 3), |root| (root, 6));
++    colhe_modulos_compartilhados(collection, depth, &mut restantes, &mut compartilhados);
+     compartilhados.sort();
+     let mut classes_registradas: BTreeSet<u32> = extensoes.iter()
+         .flat_map(|(_, classes)| classes.iter().copied()).collect();
+--- a/src/session.rs
++++ b/src/session.rs
+@@ -663,4 +663,9 @@
+         );
+         let extensoes = extensoes_de(path);
++        // This edition exits before its first frame when its required renderer is missing.
++        if geometry.is_some() && module_identity == "bd51e9b12367b3cd2b03154647a8974735d6c47282b788cbb698df955430eb0d"
++            && !extensoes.iter().any(|extension| extension.classes.contains(&0x0102ebda)) {
++            return Err(StartError::NotLoadable("Missing Swerve 3D (0x0102EBDA). Import a BREW package containing the iswerve_2-2-422_565 MOD and its MIF, then reopen the game.".into()));
++        }
+         let module = loader::load_with(&image, &extensoes)
+             .map_err(|e| StartError::NotLoadable(e.to_string()))?;

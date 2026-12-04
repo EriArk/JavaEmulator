@@ -80,7 +80,10 @@ pub extern "system" fn Java_io_github_eriark_abyssme_brew_BrewCore_open(
                 ),
             };
             Session::start_handset_with_bitmap_background(&path, geometry, &storage, None, black)
-                .map_err(|e| e.to_string())?
+                .map_err(|error| match error {
+                    zeebx::session::StartError::NotLoadable(reason) => reason,
+                    other => other.to_string(),
+                })?
         };
         let width = session.screen().width() as usize;
         let height = session.screen().height() as usize;

@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - BREW shared extensions and BlackBerry release startup
+
+**Unreleased.** BREW can find a required renderer in another installed handset package. This fixes the black screen in Mario Andretti Racing 3D v342 when Swerve is installed. BlackBerry games retain the Android callbacks for timing, input, frames, artwork and audio in minified builds. [Game checks](docs/checks/2026-12-04-andretti-blackberry.md)
+
 ## 2026-12-04 - Leapster Explorer
 
 **Unreleased, private Retroid build.** Added Explorer Flash game and factory firmware import, package artwork, the platform history card, stylus and remappable handheld controls. Pet Pad showed gameplay and audio on Retroid. [Device and storage checks](docs/checks/2026-12-04-leapster-explorer.md)

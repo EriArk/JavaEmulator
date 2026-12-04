@@ -10,3 +10,12 @@
 -keep class com.nttdocomo.** { *; }
 -keep class com.docomostar.** { *; }
 -keep class com.kddi.** { *; }
+# Chaquopy calls these activity methods by name from android_cod.py and midp_host.py.
+-keepclassmembers class io.github.eriark.abyssme.blackberry.BlackBerryActivity {
+    public boolean waitForGame(int);
+    public int[] takeEvents();
+    public void present(byte[]);
+    public void icon(byte[]);
+    public javax.microedition.media.Player createAudio(byte[],java.lang.String);
+    public void disposeAudio(javax.microedition.media.Player);
+}

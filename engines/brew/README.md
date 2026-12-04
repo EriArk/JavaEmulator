@@ -4,6 +4,8 @@ The private ARM64 Android shelf uses the handset backend from Brew2Droid 1.1. Th
 
 Use the shelf’s Add games action to select a handset game ZIP or RAR, multiple packages, or a ZIP containing individual game archives. Keep the MOD and its MIF, BAR and other companion files together. Saves follow the extracted game data across reimports. The shared controls include the phone keypad, soft keys, directions, physical mapping and touch zones. The in-game More menu provides a checkpoint and a per-game compatible bitmap background choice. Automatic uses a black initial buffer for Pac-Man and Mega Man Rush Marine 1.0.7 and 1.1.11. Rush Marine also starts at the handset resolution for its edition. The Black and Mask color choices override automatic background selection.
 
+Handset games can use extensions supplied by another installed BREW package. For Mario Andretti Racing 3D v342, import a package containing the Swerve 2.2.422 RGB565 MOD and its MIF, then reopen the game. The importer keeps the extension with its source package.
+
 See the [device checks](../../docs/checks/2026-11-29-brew.md) and [pinned source](https://github.com/samsixx6/Brew2Droid/tree/802895bc841fb133a6aaa7f5ab688f837053f361).
 
 ## Zeebo console
