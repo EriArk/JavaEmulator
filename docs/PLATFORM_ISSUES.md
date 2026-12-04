@@ -4,6 +4,8 @@ GitHub snapshot reviewed on 2026-11-21. There are 51 open platform research or d
 
 **December 4 platform count. The private combined build has 90 of 93 planned shelves, with three remaining.** The original queue accounts for 82 of 84. The six [Rdx issues](https://github.com/EriArk/JavaEmulator/issues/142) cover nine handheld platforms. Letcool, LavaX, BBK, Wenquxing, Sharp Zaurus, LeapFrog Didj, Leapster Explorer and TI-Nspire now have shelves. RockIt Twist remains in the expansion queue. The earlier [editorial inventory](../archive/platform-history/EDITORIAL_REPLACEMENTS_2026-11-29.md#appendix-inventory) also includes provisional candidates outside this count. The [launcher list](../app/src/main/java/ru/playsoftware/j2meloader/applist/LibraryQuery.java) gives each integrated shelf a stable ID.
 
+[iPod Click Wheel (#120)](https://github.com/EriArk/JavaEmulator/issues/120) is waiting for the original Mini Golf media. [Retroid startup, expected files and media checker](checks/2026-12-04-ipod-click-wheel.md).
+
 [Microsoft Zune HD (#121)](https://github.com/EriArk/JavaEmulator/issues/121) runs managed XNA homebrew on a private shelf. [Retroid gameplay, audio, performance and storage checks](checks/2026-12-04-zune.md).
 
 [Motorola MotoEZX (#117)](https://github.com/EriArk/JavaEmulator/issues/117) has a native SDL shelf. The separate [MotoMAGX shelf](checks/2026-12-04-motomagx.md) runs ARM EABI handset games from MGX and PEP packages. [Device evidence and supported package formats](checks/2026-12-04-motoezx.md).

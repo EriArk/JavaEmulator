@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPod Click Wheel (2026-12-04)
+
+The standalone Mini Golf port started on Retroid and diagnosed missing and damaged game data. Gameplay and AbyssME integration await an original matching game package. [Device and host checks](checks/2026-12-04-ipod-click-wheel.md)
+
 ## Microsoft Zune HD (2026-12-04)
 
 The private combined ARM64 tester has **90 of 93 planned platforms, with three remaining**. Shelf 90 imports Zune HD XNA homebrew. XNA Pong runs on the Retroid in landscape, 2048 responds to swipes and Drum Machine produces recorded audio. The tester retains seven Zune packages. During a Pong rally the shared counter displayed 17–18 FPS. [Games, saves, controls and device evidence](checks/2026-12-04-zune.md)

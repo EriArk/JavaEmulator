@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - iPod Click Wheel compatibility check
+
+**Local experiment.** Verified startup of the standalone Mini Golf ARM64 port on Retroid and added a read-only check for original game packages. Full gameplay awaits matching media. [Device results and package identification](docs/checks/2026-12-04-ipod-click-wheel.md)
+
 ## 2026-12-04 - Microsoft Zune HD
 
 Added a Zune HD XNA homebrew library to the private combined Retroid build. It opens CCGame cabinets and single-game ZIPs, supports touch and controller-to-touch mapping, plays XNA sound effects and keeps game storage in normal library backups. Fixed clipped landscape rendering and transparent sprite backgrounds in XNA Pong. [Tested titles, performance and availability](docs/checks/2026-12-04-zune.md).
