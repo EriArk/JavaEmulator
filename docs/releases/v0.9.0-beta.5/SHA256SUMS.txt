@@ -1,0 +1,5 @@
+5caac0c711fc9729bb4e9b3efddcdffab5b31e3b45cc90ed5e1fd336471f3dff  AbyssME-0.9.0-beta.5-app-source.zip
+e4475f34e804c357ed03b97325e5180f5336c142d4d23d102ce21a793d2b77ba  AbyssME-0.9.0-beta.5-armv7.apk
+1556b20ee79ebc74cd2b0f5df1b464eb3acc516fd452d00ca7ef38b5737d02be  AbyssME-0.9.0-beta.5-platform-inputs.zip
+51146443e598dc3e6f39d299d8de5079be41593b9615e7cee5056e1ffbb85a8a  AbyssME-0.9.0-beta.5-platform-sources.zip
+87bb17555ef927b67b9ab2f8b28e600a477f59f32df7f6e5613dab88a38fdeac  AbyssME-0.9.0-beta.5.apk

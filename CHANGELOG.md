@@ -13,7 +13,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-04 — 0.9.0 Beta 5, build 338
 
-Nine new public shelves bring ARM64 to 59. ARMv7 includes Java ME and Mophun. The combined tester enables all 90 integrated shelves. This build includes the Palm OS state reset, carrier Java and phone rotation fixes, BlackBerry RAR import, and Game & Watch cabinet repair on repeat import. The tester also fixes Windows Phone 7 XNA assembly resolution for 2150 A.D. [Public notes](docs/releases/v0.9.0-beta.5.md) · [Windows Phone](docs/checks/2026-12-04-winphone8.md) · [Game & Watch](docs/checks/2026-12-04-coleco.md)
+Nine new public shelves bring ARM64 to 59. ARMv7 includes Java ME and Mophun. The combined tester enables all 90 integrated shelves. This build includes the Palm OS state reset, carrier Java and phone rotation fixes, BlackBerry RAR import, and Game & Watch cabinet repair on repeat import. The tester also fixes Windows Phone 7 XNA assembly resolution for 2150 A.D. [Distribution verification](docs/releases/v0.9.0-beta.5-checks.md) · [Public notes](docs/releases/v0.9.0-beta.5.md) · [Windows Phone](docs/checks/2026-12-04-winphone8.md) · [Game & Watch](docs/checks/2026-12-04-coleco.md)
 
 ## 2026-12-04 - Native Windows Phone 8 game startup
 
