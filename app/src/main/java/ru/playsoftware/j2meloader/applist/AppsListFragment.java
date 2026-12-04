@@ -176,15 +176,34 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         int id = pickerPlatform;
         boolean system = pickingSystemFiles;
         String model = pickerModel;
+        installHandheldFiles(files, id, system, model, new java.util.ArrayList<>(), null, null);
+    }
+
+    private void installHandheldFiles(List<Uri> files, int id, boolean system, String model,
+            List<String> failures, ExternalLibrary.EntrySelection choice, String entry) {
         Context context = requireContext().getApplicationContext();
         android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
         folderExecutor.execute(() -> {
-            List<String> failures = new java.util.ArrayList<>();
-            for (Uri file : files) {
+            for (int index = 0; index < files.size(); index++) {
+                Uri file = files.get(index);
                 try {
                     ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(id);
                     if (system) provider.installSystemFile(context, file, model);
+                    else if (index == 0 && choice != null) provider.installEntry(context, file, entry);
                     else provider.install(context, file);
+                    if (id == 13 || id == 84) ru.playsoftware.j2meloader.catalog.HandheldFormat.remember(context, file, id);
+                } catch (ExternalLibrary.EntrySelection movies) {
+                    List<Uri> remaining = files.subList(index, files.size());
+                    main.post(() -> {
+                        if (!isAdded() || binding == null) return;
+                        GameMenuDialog dialog = libraryDialog(movies.getMessage());
+                        for (String movie : movies.entries) dialog.action(movie, 0, () -> {
+                            dialog.dismiss();
+                            installHandheldFiles(remaining, id, system, model, failures, movies, movie);
+                        });
+                        dialog.setOnCancelListener(ignored -> installHandheldFiles(remaining.subList(1, remaining.size()), id, system, model, failures, null, null));
+                    });
+                    return;
                 } catch (IOException | RuntimeException error) {
                     failures.add(error.getLocalizedMessage() == null ? error.toString() : error.getLocalizedMessage());
                 }
@@ -1752,6 +1771,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 84 ? getString(R.string.library_adobeflash_import_hint)
                 : platform == 83 ? getString(R.string.library_tinyarcade_import_hint)
                 : platform == 82 ? getString(R.string.library_gamebuinometa_import_hint)
                 : platform == 81 ? getString(R.string.library_bb10_import_hint)

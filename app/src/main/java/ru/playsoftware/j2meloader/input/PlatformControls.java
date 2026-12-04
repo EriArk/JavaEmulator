@@ -189,6 +189,10 @@ public final class PlatformControls {
     private static final PlatformControls PALM_CLASSIC = new PlatformControls("palm_classic", true,
             row(b(KEY_FIRE,"App 1"),b(KEY_SOFT_RIGHT,"App 2")),
             row(b(KEY_SOFT_LEFT,"App 3"),b('5',"App 4")));
+    private static final PlatformControls ADOBE_FLASH = new PlatformControls("adobeflash", true,
+            row(b(KEY_FIRE,"Space"), b(KEY_SOFT_LEFT,"Enter"), b(KEY_SOFT_RIGHT,"Click")),
+            row(b('w',"W"), b('a',"A"), b('s',"S"), b('d',"D")),
+            row(b('z',"Z"), b('x',"X"), b('c',"C"), b(KEY_CLEAR,"Esc")), row(b(APP1,"Mouse","Toggle mouse cursor")));
     private static final PlatformControls FLASH = new PlatformControls("flash", false,
             row(b(KEY_FIRE,"Enter"),b(KEY_CLEAR,"⌫","Backspace")),
             row(b(KEY_SOFT_LEFT,"PgUp","Page Up"),b(KEY_SOFT_RIGHT,"PgDn","Page Down")));
@@ -279,6 +283,7 @@ public final class PlatformControls {
             case "pocketpc": return POCKET_PC;
             case "palm": return PALM;
             case "palm-classic": return PALM_CLASSIC;
+            case "adobeflash": return ADOBE_FLASH;
             case "flash": return FLASH;
             case "webos": return WEBOS;
             case "webos-pdk": return WEBOS_PDK;
@@ -355,6 +360,14 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, 32);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, KEY_SOFT_LEFT);
+        }
+        if (platform == ADOBE_FLASH) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, 'x');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, APP1);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, 'z');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, KEY_SOFT_LEFT);
         }
         if (platform == TINY_ARCADE) {

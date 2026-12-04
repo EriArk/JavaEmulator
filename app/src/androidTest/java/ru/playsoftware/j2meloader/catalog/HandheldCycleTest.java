@@ -96,6 +96,44 @@ public class HandheldCycleTest {
         }
     }
 
+    @Test public void desktopFlashImportAndBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.FLASH_PROBE);
+        File dir = new File(files, "adobeflash");
+        File fly = new File(dir, "FlyGuy.swf"), runner = new File(dir, "Canabalt.swf");
+        Assume.assumeTrue(fly.isFile() && runner.isFile());
+        ExternalLibrary.PackageProvider desktop = ExternalLibrary.packageProvider(84);
+        ExternalLibrary.PackageProvider lite = ExternalLibrary.packageProvider(13);
+        Uri game = Uri.fromFile(fly);
+        assertEquals(new HashSet<>(Arrays.asList(13,84)), HandheldFormat.detect(c, game, fly.getName()));
+        ExternalLibrary.Item original = desktop.install(c, game);
+        assertEquals(84, original.platformId());
+        ExternalLibrary.Item moved = lite.install(c, game);
+        assertEquals(13, moved.platformId());
+        assertEquals(original.getId(), moved.getId());
+        assertEquals(original.getPath(), desktop.install(c, game).getPath());
+        assertEquals(84, desktop.install(c, Uri.fromFile(runner)).platformId());
+        assertEquals(1, desktop.read(c).stream().filter(item -> original.getPath().equals(item.getPath())).count());
+        File bundle = new File(work, "several.zip");
+        try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(bundle))) {
+            for (String name : Arrays.asList("assets/level.swf","start.swf")) {
+                zip.putNextEntry(new ZipEntry(name));
+                Files.copy(fly.toPath(), zip);
+            }
+        }
+        Context scratch = isolated(new File(work, "selected"));
+        Uri uri = Uri.fromFile(bundle);
+        try { desktop.install(scratch, uri); fail("Expected starting movie selection"); }
+        catch (ExternalLibrary.EntrySelection choice) {
+            assertEquals(Arrays.asList("assets/level.swf","start.swf"),choice.entries);
+        }
+        ExternalLibrary.Item chosen = desktop.installEntry(scratch, uri, "start.swf");
+        assertEquals(chosen.getId(), desktop.install(scratch, uri).getId());
+        Properties info = new Properties();
+        try (InputStream in = new FileInputStream(new File(chosen.getArtworkDirectory(),"card.properties"))) { info.load(in); }
+        assertEquals("start.swf", info.getProperty("entry"));
+        verifyInstalledArchive(84, "flash", "game.swf");
+    }
+
     @Test public void tinyArcadeGameAndSdBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.TINYARCADE_PROBE);
         File fixture = new File(files,"tinyarcade/CutieCritters.zip");
@@ -558,6 +596,12 @@ public class HandheldCycleTest {
         for (HandheldBackup game : HandheldBackup.list(source)) {
             if (!game.engine.equals(engine)) continue;
             paths.addAll(Arrays.asList(game.card(), game.data(), game.config()));
+            if (shelf == 84) {
+                File dir = new File(source, game.card());
+                File installed = new File(dir, new File(dir, "game.zip").isFile() ? "game.zip" : "game.swf");
+                assertTrue(HandheldFormat.detect(c, Uri.fromFile(installed), installed.getName()).contains(84));
+                continue;
+            }
             if (shelf == 75) {
                 Properties metadata = new Properties();
                 File directory = new File(source, game.card());
@@ -635,8 +679,9 @@ public class HandheldCycleTest {
         Set<Integer> platforms=new HashSet<>();
         Set<Integer> cardIds = new HashSet<>();
         Context isolated=isolated(dest);
-        for (int id : expectedPlatforms()) {
-            if (id == 7) continue; // Dingoo and Gemei share their package provider.
+        Set<Integer> expected = expectedPlatforms();
+        for (int id : expected) {
+            if (id == 7 || (id == 84 && expected.contains(13))) continue; // These shelves share providers.
             for (AppItem item : ExternalLibrary.packageProvider(id).read(isolated)) {
                 platforms.add(((ExternalLibrary.Item)item).platformId());
                 assertTrue("Duplicate library ID for " + item.getTitle(), cardIds.add(item.getId()));
@@ -667,6 +712,11 @@ public class HandheldCycleTest {
                     int edition = card.engine.equals("arduboy") ? 25 : 26;
                     assertTrue(matches.contains(edition));
                     detected.add(edition);
+                } else if (card.engine.equals("flash")) {
+                    Properties props = new Properties();
+                    try (InputStream in = new FileInputStream(new File(dir, "card.properties"))) { props.load(in); }
+                    int shelf = "adobeflash".equals(props.getProperty("controlLayout")) ? 84 : 13;
+                    assertTrue(matches.contains(shelf)); detected.add(shelf);
                 } else detected.addAll(matches);
             }
         }
@@ -975,7 +1025,7 @@ public class HandheldCycleTest {
         return HandheldFormat.detect(c, Uri.fromFile(file), file.getName());
     }
 
-    private Set<Integer> expectedPlatforms() {
+    private Set<Integer> expectedPlatforms() throws IOException {
         Set<Integer> ids = new HashSet<>(Arrays.asList(5, 6, 7, 8, 9));
         if (ru.playsoftware.j2meloader.BuildConfig.SUPERVISION_PROBE &&
                 new File(source, "supervision/packages").isDirectory()) ids.add(10);
@@ -983,7 +1033,8 @@ public class HandheldCycleTest {
                 new File(source, "megaduck/packages").isDirectory()) ids.add(11);
         if (ru.playsoftware.j2meloader.BuildConfig.CYBIKO_PROBE &&
                 new File(source, "cybiko/packages").isDirectory()) ids.add(12);
-        if (ru.playsoftware.j2meloader.BuildConfig.FLASH_PROBE && new File(source,"flash/packages").isDirectory()) ids.add(13);
+        if (ru.playsoftware.j2meloader.BuildConfig.FLASH_PROBE)
+            for (AppItem item : ExternalLibrary.packageProvider(13).read(c)) ids.add(((ExternalLibrary.Item)item).platformId());
         if (ru.playsoftware.j2meloader.BuildConfig.GAMATE_PROBE && new File(source,"gamate/packages").isDirectory()) ids.add(14);
         if (ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE && new File(source,"gameking/packages").isDirectory()) ids.add(15);
         if (ru.playsoftware.j2meloader.BuildConfig.PALM_PROBE && new File(source,"palm/packages").isDirectory()) ids.add(16);

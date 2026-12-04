@@ -358,6 +358,7 @@
     <string name="platform_files_mythroad">Games need no BIOS. Install optional MRP runtime plug-ins here, or include companions in the game ZIP.</string>
     <string name="platform_files_picosystem">Install the 16 KiB Raspberry Pi RP2040 boot ROM (bootrom.bin or a ZIP containing the BIN).</string>
     <string name="library_bb10_import_hint">Add a BlackBerry 10 WebWorks game (.bar). No system files required.</string>
+    <string name="library_adobeflash_import_hint">Add a Flash game (.swf) or a ZIP with its local assets. No firmware is needed.</string>
     <string name="library_tinyarcade_import_hint">Add a Tiny Arcade SD game BIN or its ZIP with artwork and game files.</string>
     <string name="library_gamebuinometa_import_hint">Add a Gamebuino META game BIN, or a ZIP with the game and its SD files.</string>
 </resources>

@@ -13,6 +13,15 @@ import static org.junit.Assert.*;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 
 public class FlashImportTest {
+    @Test public void readsLzmaMovieAndBoundsItsDictionary() throws Exception {
+        byte[] zws = android.util.Base64.decode("WldTDRgAAAAYAAAAXQAAgAAAM///H0TdaQzCZb5fko1UskDL//7JrAA=", android.util.Base64.DEFAULT);
+        SwfMovie movie = SwfMovie.read(new ByteArrayInputStream(zws));
+        assertEquals(160, movie.width);
+        assertEquals(120, movie.height);
+        zws[16] = 127;
+        try { SwfMovie.read(new ByteArrayInputStream(zws)); fail("Expected dictionary limit"); }
+        catch (IOException expected) { assertTrue(expected.getMessage().contains("LZMA")); }
+    }
     @Test public void rejectsTruncatedMovie() throws Exception {
         try { SwfMovie.read(new ByteArrayInputStream(new byte[]{'F','W','S',7,32,0,0,0,0x30})); fail(); }
         catch (EOFException expected) {}

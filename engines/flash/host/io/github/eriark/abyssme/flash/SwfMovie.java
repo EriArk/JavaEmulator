@@ -13,12 +13,12 @@ final class SwfMovie {
     static SwfMovie read(InputStream source) throws IOException {
         DataInputStream header = new DataInputStream(source);
         int type=header.readUnsignedByte();
-        if (header.readUnsignedShort()!=0x5753 || (type!='C' && type!='F'))
-            throw new IOException("Choose an uncompressed or zlib-compressed Flash movie");
+        if (header.readUnsignedShort()!=0x5753 || (type!='C' && type!='F' && type!='Z'))
+            throw new IOException("Choose a Flash SWF movie");
         int version=header.readUnsignedByte();
         long length=Integer.toUnsignedLong(Integer.reverseBytes(header.readInt()));
         if (length<16 || length>MAX_BYTES || version==0) throw new IOException("Invalid SWF header");
-        try (InputStream body=type=='C' ? new InflaterInputStream(header) : header) {
+        try (InputStream body = openBody(header, type)) {
             int first=body.read();
             if (first<0 || (first>>>3)==0) throw new IOException("Missing SWF stage");
             int bits=first>>>3, byteCount=(5+4*bits+7)/8;
@@ -43,5 +43,16 @@ final class SwfMovie {
             double scale=Math.min(1,1024.0/Math.max(w,h));
             return new SwfMovie(Math.max(1,(int)Math.round(w*scale)), Math.max(1,(int)Math.round(h*scale)),version);
         }
+    }
+
+    private static InputStream openBody(DataInputStream input, int type) throws IOException {
+        if (type == 'F') return input;
+        if (type == 'C') return new InflaterInputStream(input);
+        long compressed = Integer.toUnsignedLong(Integer.reverseBytes(input.readInt()));
+        byte properties = input.readByte();
+        long dictionary = Integer.toUnsignedLong(Integer.reverseBytes(input.readInt()));
+        if (compressed == 0 || compressed > MAX_BYTES || dictionary > 32L * 1024 * 1024)
+            throw new IOException("Invalid LZMA movie header");
+        return new org.tukaani.xz.LZMAInputStream(input, -1, properties, (int)dictionary);
     }
 }

@@ -115,6 +115,18 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
         }
     }
     @Override protected void onSizeChanged(int w, int h, int oldW, int oldH) { touch.layout(w, h); }
+    @Override public boolean onHoverEvent(MotionEvent event) {
+        if (!paused && event.isFromSource(android.view.InputDevice.SOURCE_MOUSE)) {
+            Matrix inverse = new Matrix();
+            if (stageToView.invert(inverse)) {
+                float[] point = {event.getX(), event.getY()};
+                inverse.mapPoints(point);
+                if (point[0] >= 0 && point[1] >= 0 && point[0] < W && point[1] < H)
+                    host.guestHover(point[0], point[1]);
+            }
+        }
+        return super.onHoverEvent(event);
+    }
     @Override public boolean onTouchEvent(MotionEvent event) {
         if (paused) return false;
         if (host.multiTouch()) routeFingers(event);

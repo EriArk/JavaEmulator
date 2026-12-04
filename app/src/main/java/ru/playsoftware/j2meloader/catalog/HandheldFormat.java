@@ -19,7 +19,7 @@ public final class HandheldFormat {
     static int remembered(android.content.Context c, Uri uri) {
         return c.getSharedPreferences("web-package-platforms", 0).getInt(SourceIdentity.libraryKey(SourceIdentity.key(uri)), -1);
     }
-    static void remember(android.content.Context c, Uri uri, int platform) {
+    public static void remember(android.content.Context c, Uri uri, int platform) {
         c.getSharedPreferences("web-package-platforms", 0).edit()
                 .putInt(SourceIdentity.libraryKey(SourceIdentity.key(uri)), platform).apply();
     }
@@ -508,6 +508,7 @@ public final class HandheldFormat {
             }
         } else if (platform!=0) result.add(platform);
         if (BuildConfig.GAMEBUINO_PROBE && s.endsWith(".hex")) result.add(26);
+        if (result.contains(13)) result.add(84);
         return result;
     }
     private static boolean cabinet(byte[] header) {

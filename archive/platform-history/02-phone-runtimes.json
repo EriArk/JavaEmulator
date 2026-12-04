@@ -1143,6 +1143,57 @@
           "article": "2013 年推出的 Z10 采用触摸屏和手势操作。基于 QNX 的 BlackBerry 10 支持原生应用，开发者也能通过 WebWorks 封装网页游戏，或移植某些 Android 应用。采用 COD 格式的 Java 游戏属于上一代系统。"
         }
       }
+    },
+    {
+      "id": "adobe-flash",
+      "device": "Adobe Flash Player",
+      "year": "2000s",
+      "maker": "Macromedia / Adobe",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/adobeflash.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.adobe.com/products/flashplayer/end-of-life.html",
+        "https://ruffle.rs/"
+      ],
+      "specs": {
+        "formats": "SWF",
+        "software": "ActionScript"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Эпоха браузерных игр",
+          "article": "В 2000-х Flash превратил веб-браузер в неожиданную игровую платформу. Независимые авторы публиковали небольшие проекты на порталах, обменивались экспериментами и создавали игры, которые можно было открыть почти без установки. Эта свобода породила собственную культуру юмора, головоломок, анимации и необычных механик. После прекращения поддержки Flash Player многие игры оказались недоступны привычным способом. Сохранять Flash — значит помнить эпоху, когда целая игровая индустрия выросла прямо внутри веб-страниц."
+        },
+        "en": {
+          "headline": "The era of browser games",
+          "article": "In the 2000s, Flash turned the web browser into an unexpected gaming platform. Independent creators published small projects on game portals, shared experiments and made games that could be opened with almost no installation. That freedom encouraged a culture of humour, puzzles, animation and unconventional mechanics. When Flash Player reached the end of its life, many titles became inaccessible through familiar means. Preserving Flash recalls an era when an entire creative gaming scene grew inside ordinary web pages."
+        },
+        "es": {
+          "headline": "La era de los juegos de navegador",
+          "article": "En los años 2000, los portales de Flash eran lugares donde se descubrían juegos con un clic. Los autores independientes compartían puzles, bromas y experimentos que a menudo cabían en una sola página. Tras el fin de Flash Player, conservar los archivos y sus recursos permite volver a jugar a parte de ese catálogo."
+        },
+        "pt-BR": {
+          "headline": "A era dos jogos de navegador",
+          "article": "Nos anos 2000, bastava abrir uma página para descobrir um jogo em Flash. Autores independentes publicavam quebra-cabeças, animações e experiências com o mouse e o teclado em portais dedicados. O fim do Flash Player mudou a forma de acessar esses jogos. Preservar os arquivos e seus recursos ajuda a manter viva essa cena."
+        },
+        "fr": {
+          "headline": "L’époque des jeux sur navigateur",
+          "article": "Dans les années 2000, on découvrait souvent un jeu Flash en ouvrant simplement une page web. Les créateurs indépendants partageaient sur des portails leurs jeux de réflexion, animations et expériences à la souris ou au clavier. La fin de Flash Player a changé cet accès. Conserver les fichiers et leurs ressources permet de retrouver une partie de cette scène."
+        },
+        "de": {
+          "headline": "Die Zeit der Browserspiele",
+          "article": "In den 2000er-Jahren genügte oft ein Klick auf einer Webseite, um ein Flash-Spiel zu starten. Unabhängige Entwickler teilten auf Spieleportalen Rätsel, Animationen und ungewöhnliche Experimente mit Maus und Tastatur. Mit dem Ende des Flash Players verschwand dieser einfache Zugang. Die erhaltenen Spieldateien und ihre Begleitdateien machen einen Teil dieser Spielkultur wieder zugänglich."
+        },
+        "ja": {
+          "headline": "ブラウザゲームの時代",
+          "article": "2000年代には、ウェブページを開くだけでFlashゲームを遊べた。個人の作者はゲームポータルでパズルやアニメーションを公開し、マウスやキーボードを使った独特の遊び方を試した。Flash Playerのサポート終了で当時のようなアクセスは難しくなったが、ゲーム本体と素材を保存することで、その文化の一部を再び体験できる。"
+        },
+        "zh-CN": {
+          "headline": "浏览器游戏的年代",
+          "article": "在二十一世纪初，点开网页就能玩到 Flash 游戏。独立作者在游戏门户分享谜题、动画与小实验，也尝试用鼠标和键盘创造特别的玩法。Flash Player 停止支持后，许多游戏无法再通过原来的网页游玩。保存游戏文件及其配套素材，让今天的玩家仍有机会体验那段历史。"
+        }
+      }
     }
   ]
 }

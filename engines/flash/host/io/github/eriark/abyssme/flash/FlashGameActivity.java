@@ -43,14 +43,17 @@ public class FlashGameActivity extends HandheldActivity {
             Files.createDirectories(data.toPath());
             saves=new AtomicFile(new File(data,"shared-objects.json"));
             prepareSession(new File(Config.getConfigsDir(),engine()+"-"+id));
+            if (desktop()) usePlatformControls("adobeflash");
             startDisplay();
             sessionStarted(getIntent().getStringExtra("title"));
         } catch (IOException | RuntimeException e) { stopCore(); fail(e.toString()); }
     }
+    private boolean desktop() { return game != null && "adobeflash".equals(game.info.getProperty("controlLayout")); }
     protected String engine() { return "flash"; }
     protected String displayName() { return "Flash movie"; }
     protected FlashLibrary library() { return new FlashLibrary(); }
     protected void configureMovie(JSONObject config) throws JSONException {
+        config.put("desktop", desktop());
         config.put("url","/game/"+Uri.encode(game.info.getProperty("entry"),"/"));
     }
     protected InputStream openResource(String path) throws IOException {
@@ -73,6 +76,9 @@ public class FlashGameActivity extends HandheldActivity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r) {
                 Uri uri=r.getUrl();
                 try {
+                    if (!origin.equals(uri.getScheme()+"://"+uri.getEncodedAuthority()) && desktop()
+                            && ("https".equals(uri.getScheme()) || "http".equals(uri.getScheme())))
+                        v.post(() -> evaluate("window.externalAsset && externalAsset()"));
                     if (!"GET".equals(r.getMethod()) || !origin.equals(uri.getScheme()+"://"+uri.getEncodedAuthority()))
                         throw new FileNotFoundException();
                     return resource(uri.getPath());
@@ -87,6 +93,8 @@ public class FlashGameActivity extends HandheldActivity {
                     if ("flash-ready".equals(message)) web.post(()->{ setSpeed(speed); pauseCore(paused); });
                     if ("flash-save".equals(message)) store(value);
                     if ("flash-error".equals(message)) failure=value;
+                    if ("flash-external".equals(message) && desktop()) android.widget.Toast.makeText(FlashGameActivity.this,
+                            "This game requested an external resource. Only files in its package are available.", android.widget.Toast.LENGTH_LONG).show();
                     if ("flash-exit".equals(message)) done=true;
                 }
                 result.confirm(""); return true;
@@ -142,6 +150,20 @@ public class FlashGameActivity extends HandheldActivity {
     @Override protected void guestTouch(int id,int action,float x,float y) { fingers.send(web,id,action,x,y); }
     protected void key(int key,boolean down) {
         String code, text;
+        if (desktop()) {
+            if (key == ru.playsoftware.j2meloader.input.PlatformControls.APP1) {
+                evaluate("window.cursorModeKey && cursorModeKey(" + down + ")");
+                return;
+            }
+            if (key == KEY_SOFT_RIGHT) { evaluate("window.cursorClick && cursorClick(" + down + ")"); return; }
+            if (key == KEY_FIRE) { sendKey("Space", " ", down); return; }
+            if (key == KEY_SOFT_LEFT) { sendKey("Enter", "Enter", down); return; }
+            if (key == KEY_CLEAR) { sendKey("Escape", "Escape", down); return; }
+            if (key >= 'a' && key <= 'z') {
+                sendKey("Key" + Character.toUpperCase((char)key), Character.toString((char)key), down);
+                return;
+            }
+        }
         switch (key) {
             case KEY_UP: code=text="ArrowUp"; break;
             case KEY_DOWN: code=text="ArrowDown"; break;
@@ -157,7 +179,39 @@ public class FlashGameActivity extends HandheldActivity {
                 if (key<'0'||key>'9') return;
                 text=Character.toString((char)key); code="Digit"+text;
         }
+        sendKey(code, text, down);
+    }
+    private void sendKey(String code, String text, boolean down) {
         evaluate("window.button && button("+JSONObject.quote(code)+","+JSONObject.quote(text)+","+down+")");
+    }
+    @Override protected void guestHover(float x, float y) {
+        if (desktop()) evaluate("window.mouseAt && mouseAt(" + x + "," + y + ")");
+    }
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        InputDevice device = event.getDevice();
+        if (desktop() && !paused && device != null && device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC && !event.isSystem()
+                && (event.getAction() == KeyEvent.ACTION_DOWN || event.getAction() == KeyEvent.ACTION_UP)) {
+            int code = event.getKeyCode();
+            String key = null, text = null;
+            if (code >= KeyEvent.KEYCODE_A && code <= KeyEvent.KEYCODE_Z) {
+                key = "Key" + (char)('A' + code - KeyEvent.KEYCODE_A);
+                text = Character.toString((char)event.getUnicodeChar());
+            } else if (code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_9) {
+                key = "Digit" + (code - KeyEvent.KEYCODE_0);
+                text = Character.toString((char)event.getUnicodeChar());
+            } else switch (code) {
+                case KeyEvent.KEYCODE_SPACE: key = "Space"; text = " "; break;
+                case KeyEvent.KEYCODE_ENTER: key = text = "Enter"; break;
+                case KeyEvent.KEYCODE_ESCAPE: key = text = "Escape"; break;
+                case KeyEvent.KEYCODE_TAB: key = text = "Tab"; break;
+                case KeyEvent.KEYCODE_DPAD_LEFT: key = text = "ArrowLeft"; break;
+                case KeyEvent.KEYCODE_DPAD_RIGHT: key = text = "ArrowRight"; break;
+                case KeyEvent.KEYCODE_DPAD_UP: key = text = "ArrowUp"; break;
+                case KeyEvent.KEYCODE_DPAD_DOWN: key = text = "ArrowDown"; break;
+            }
+            if (key != null) { sendKey(key, text, event.getAction() == KeyEvent.ACTION_DOWN); return true; }
+        }
+        return super.dispatchKeyEvent(event);
     }
     @Override protected ControllerInput.Sink keys() {
         return new ControllerInput.Sink() {

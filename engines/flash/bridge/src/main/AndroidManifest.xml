@@ -11,6 +11,7 @@
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/x-shockwave-flash" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

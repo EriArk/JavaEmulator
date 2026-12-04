@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Adobe Flash (2026-12-04)
+
+The private Retroid build has **84 of 93 planned platforms, with nine remaining**. Adobe Flash shares one offline player and save store with Flash Lite. FlyGuy reached flight with the D-pad. Canabalt reached a rooftop run with audio using the desktop WebGL renderer. [Game checks and screenshots](checks/2026-12-04-adobe-flash.md)
+
 ## Tiny Arcade (2026-12-04)
 
-The private Retroid build has **83 of 93 planned platforms, with 10 remaining**. CutieCritters and Flappy Birdz reached gameplay. Six original SD games remain installed. The new shelf includes original menu artwork, the cabinet’s two buttons, controller profiles, sound, offline history, a frame counter and writable game cards. [Retroid checks and screenshots](checks/2026-12-04-tinyarcade.md)
+Tiny Arcade brought the private Retroid build to 83 platforms. CutieCritters and Flappy Birdz reached gameplay. Six original SD games remain installed. The new shelf includes original menu artwork, the cabinet’s two buttons, controller profiles, sound, offline history, a frame counter and writable game cards. [Retroid checks and screenshots](checks/2026-12-04-tinyarcade.md)
 
 ## Gamebuino META (2026-12-04)
 

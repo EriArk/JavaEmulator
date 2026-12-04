@@ -77,7 +77,7 @@ public final class HandheldOpenDialog extends DialogFragment {
                         return;
                     }
                     if(ids.size()==1){open(uri,ids.iterator().next());return;}
-                    if ((ids.contains(LinuxPhoneDeb.MAEMO) && ids.contains(LinuxPhoneDeb.HARMATTAN)) || (ids.contains(56) && (ids.contains(57) || ids.contains(58))) || (ids.contains(25) && ids.contains(26)) ||
+                    if ((ids.contains(13) && ids.contains(84)) || (ids.contains(LinuxPhoneDeb.MAEMO) && ids.contains(LinuxPhoneDeb.HARMATTAN)) || (ids.contains(56) && (ids.contains(57) || ids.contains(58))) || (ids.contains(25) && ids.contains(26)) ||
                             (ids.contains(B2gManifest.FIREFOX) && ids.contains(B2gManifest.KAIOS))) {
                         int preferred = requireArguments().getInt("preferred", -1);
                         if (!ids.contains(preferred)) preferred = HandheldFormat.remembered(context, uri);
@@ -93,18 +93,28 @@ public final class HandheldOpenDialog extends DialogFragment {
         AdditionalGames.installLegacy(c,fm,uri,args.getBoolean("play"),args.getBoolean("finish"));
     }
     private void open(Uri uri,int platform) {
+        install(uri, platform, null, null);
+    }
+    private void install(Uri uri, int platform, ExternalLibrary.EntrySelection choice, String entry) {
         if(platform==0){legacy(uri);return;}
         GameMenuDialog dialog=(GameMenuDialog)requireDialog();dialog.page("Installing game");
         Context c=requireContext().getApplicationContext();
-        work=Single.fromCallable(()->ExternalLibrary.packageProvider(platform).install(c,uri))
+        work=Single.fromCallable(()->choice == null ? ExternalLibrary.packageProvider(platform).install(c,uri) : ExternalLibrary.packageProvider(platform).installEntry(c, uri, entry))
                 .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(item->{
-                    if (platform == LinuxPhoneDeb.MAEMO || platform == LinuxPhoneDeb.HARMATTAN || platform == 25 || platform == 26 || platform == B2gManifest.FIREFOX || platform == B2gManifest.KAIOS)
+                    if (platform == 13 || platform == 84 || platform == LinuxPhoneDeb.MAEMO || platform == LinuxPhoneDeb.HARMATTAN || platform == 25 || platform == 26 || platform == B2gManifest.FIREFOX || platform == B2gManifest.KAIOS)
                         HandheldFormat.remember(c, uri, platform);
                     Bundle result=new Bundle();result.putInt("platform",item.platformId());
                     getParentFragmentManager().setFragmentResult("handheld-installed",result);
                     if(requireArguments().getBoolean("play")) item.launch(requireActivity(),false);
                     dismiss();
-                },error->{dialog.page("Could not install game");dialog.message(error.getMessage());dialog.setBackAction(this::dismiss);});
+                },error->{
+                    if (error instanceof ExternalLibrary.EntrySelection) {
+                        ExternalLibrary.EntrySelection movies = (ExternalLibrary.EntrySelection)error;
+                        dialog.page(movies.getMessage());
+                        for (String movie : movies.entries) dialog.action(movie, 0, () -> install(uri, platform, movies, movie));
+                        return;
+                    }
+                    dialog.page("Could not install game");dialog.message(error.getMessage());dialog.setBackAction(this::dismiss);});
     }
     @Override public void onStop(){if(work!=null)work.dispose();super.onStop();}
 }

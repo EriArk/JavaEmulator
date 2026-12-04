@@ -10,7 +10,7 @@ if (!rootProject.file('build/flash/assets/flash/ruffle.js').isFile())
 
 def stickers = tasks.register('prepareFlashStickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
-        include 'flash.webp'
+        include 'flash.webp', 'adobeflash.webp'
         rename { name -> "sticker_" + name }
     }
     into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')

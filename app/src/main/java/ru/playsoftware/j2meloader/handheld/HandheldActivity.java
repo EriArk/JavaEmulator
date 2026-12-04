@@ -69,6 +69,7 @@ public abstract class HandheldActivity extends Activity {
     protected void controllerMotion(ControllerInput input, MotionEvent event, ProfileModel settings) {
         ControllerMotion.update(input, event);
     }
+    protected void guestHover(float x, float y) {}
     protected void gameTap(float x,float y) {}
     protected String error() { return null; }
 

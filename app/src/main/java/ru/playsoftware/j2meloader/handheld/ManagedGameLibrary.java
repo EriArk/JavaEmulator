@@ -50,6 +50,9 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
     }
 
     protected void mergePackage(File stage, File target) throws IOException {}
+    protected void updateImport(Properties existing, Properties info) {
+        if (info.containsKey("controlLayout")) existing.setProperty("controlLayout", info.getProperty("controlLayout"));
+    }
     protected void imported(Context context, String id, Properties info) throws IOException {}
 
     protected File root(Context c) { return new File(StoragePaths.library(c), engine + "/packages"); }
@@ -88,7 +91,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
                 mergePackage(tmp, dir);
                 Properties existing = load(dir);
                 existing.setProperty("source",source);
-                if (info.containsKey("controlLayout")) existing.setProperty("controlLayout", info.getProperty("controlLayout"));
+                updateImport(existing, info);
                 store(dir,existing);
                 for (String art : new String[]{"cover.png", "icon.png"}) {
                     File found = new File(tmp, art);

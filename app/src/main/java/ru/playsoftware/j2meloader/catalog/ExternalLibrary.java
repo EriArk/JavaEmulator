@@ -10,8 +10,19 @@ import ru.playsoftware.j2meloader.applist.AppItem;
 /** Engine-owned entries. They must never enter the Java install/backup database. */
 public final class ExternalLibrary {
     public interface Provider { List<AppItem> read(Context context) throws IOException; }
+    /** The package is valid but the player must choose its starting file. */
+    public static final class EntrySelection extends IOException {
+        public final List<String> entries;
+        public EntrySelection(List<String> entries) {
+            super("Choose the starting movie");
+            this.entries = Collections.unmodifiableList(new ArrayList<>(entries));
+        }
+    }
     public interface PackageProvider extends Provider {
         Item install(Context context, android.net.Uri uri) throws IOException;
+        default Item installEntry(Context context, android.net.Uri uri, String entry) throws IOException {
+            throw new IOException("This package has no selectable entry");
+        }
         default void installSystemFile(Context context, android.net.Uri uri, String model) throws IOException {
             install(context, uri);
         }
@@ -25,6 +36,7 @@ public final class ExternalLibrary {
             case 10: provider = "io.github.eriark.abyssme.supervision.SupervisionLibrary"; break;
             case 11: provider = "io.github.eriark.abyssme.megaduck.MegaDuckLibrary"; break;
             case 12: provider = "io.github.eriark.abyssme.cybiko.CybikoLibrary"; break;
+            case 84: provider = "io.github.eriark.abyssme.flash.FlashLibrary$Desktop"; break;
             case 13: provider = "io.github.eriark.abyssme.flash.FlashLibrary"; break;
             case 14: provider = "io.github.eriark.abyssme.gamate.GamateLibrary"; break;
             case 15: provider = "io.github.eriark.abyssme.gameking.GameKingLibrary"; break;

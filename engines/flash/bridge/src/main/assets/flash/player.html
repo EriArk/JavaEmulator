@@ -26,7 +26,51 @@ function focusMovie() {
     const target = player.shadowRoot?.querySelector("canvas");
     target?.dispatchEvent(new FocusEvent("focusin",{bubbles:true,composed:true}));
 }
+let cursor, mouseMode = false, mouseHeld = false, modeHeld = false, warnedExternal = false;
+let mouseX, mouseY, lastTick = 0;
+const directions = new Set();
+function externalAsset() {
+    if (!warnedExternal) { warnedExternal = true; prompt("flash-external",""); }
+}
+function pointer(type) {
+    const target = player?.shadowRoot?.querySelector("canvas");
+    if (target) target.dispatchEvent(new PointerEvent(type, {bubbles:true, composed:true,
+        pointerType:"mouse", pointerId:1, isPrimary:true, clientX:mouseX, clientY:mouseY,
+        button:type === "pointermove" ? -1 : 0, buttons:mouseHeld ? 1 : 0}));
+}
+function mouseAt(x,y) {
+    mouseX = Math.max(0, Math.min(innerWidth-1, x));
+    mouseY = Math.max(0, Math.min(innerHeight-1, y));
+    if (cursor) cursor.style.transform = "translate(" + mouseX + "px," + mouseY + "px)";
+    pointer("pointermove");
+}
+function cursorClick(down) {
+    if (!player || down === mouseHeld) return;
+    mouseAt(mouseX ?? innerWidth/2, mouseY ?? innerHeight/2);
+    mouseHeld = down;
+    pointer(down ? "pointerdown" : "pointerup");
+}
+function cursorModeKey(down) {
+    if (down && !modeHeld && cursor) {
+        mouseMode = !mouseMode;
+        directions.clear();
+        cursor.hidden = !mouseMode;
+        mouseAt(mouseX ?? innerWidth/2, mouseY ?? innerHeight/2);
+    }
+    modeHeld = down;
+}
+function moveCursor(now) {
+    if (!cursor) return;
+    const step = Math.min(now-lastTick,50) * Math.min(innerWidth,innerHeight) / 750;
+    lastTick = now;
+    if (active && mouseMode && directions.size) {
+        mouseAt(mouseX + step*(directions.has("ArrowRight")-directions.has("ArrowLeft")),
+            mouseY + step*(directions.has("ArrowDown")-directions.has("ArrowUp")));
+    }
+    requestFrame(moveCursor);
+}
 function running(on) {
+    if (!on) { directions.clear(); modeHeld = false; if (mouseHeld) cursorClick(false); }
     active = on;
     if (player && player.ruffle().metadata) {
         if (on) {
@@ -41,6 +85,10 @@ function running(on) {
 }
 function button(code, key, down) {
     if (!player) return;
+    if (mouseMode && code.startsWith("Arrow")) {
+        if (down) directions.add(code); else directions.delete(code);
+        return;
+    }
     focusMovie();
     window.dispatchEvent(new KeyboardEvent(down ? "keydown" : "keyup", {code,key,bubbles:true,cancelable:true}));
 }
@@ -60,7 +108,16 @@ window.RufflePlayer = {config:{
     document.body.appendChild(player);
     const url=new URL(state.url,location.origin);
     const options = {url:url.href,base:new URL(".",url).href};
-    if (state.bootstrap) {
+    if (state.desktop) {
+        // Desktop games such as Canabalt draw their stage into BitmapData.
+        options.preferredRenderer = "wgpu-webgl";
+        cursor = document.createElement("span");
+        cursor.style.cssText = "position:fixed;top:0;left:0;z-index:2;width:9px;height:9px;border-radius:50%;outline:1px solid black;border:2px solid white;pointer-events:none;margin:-6px";
+        cursor.hidden = true;
+        document.body.appendChild(cursor);
+        requestFrame(moveCursor);
+    }
+    if (state.bootstrap || state.desktop) {
         // Explorer titles hit-test the stylus position in their AVM1 mouse-down handlers.
         // A tap at a new position has no preceding hover event on Android.
         window.addEventListener("pointerdown", event => {
@@ -70,6 +127,8 @@ window.RufflePlayer = {config:{
                 pointerId:event.pointerId, pointerType:event.pointerType, isPrimary:event.isPrimary, buttons:0
             }));
         }, true);
+    }
+    if (state.bootstrap) {
         options.parameters = {entry:url.href};
         options.url = new URL(state.bootstrap,location.origin).href;
     }
