@@ -6,6 +6,12 @@
 #undef main
 #include <fcntl.h>
 
+#ifdef ABYSS_TINY_ARCADE
+#define GAME_OFFSET 0x10000
+#else
+#define GAME_OFFSET 0x4000
+#endif
+
 static int card_fd = -1;
 static char flash_path[PATH_MAX];
 static uint8_t flash_saved[FLASH_SIZE];
@@ -46,11 +52,14 @@ bool meta_open(const char *game, const char *saves) {
     if (!slash) return false;
     strcpy(slash + 1, "sd");
     reset_machine();
+#ifdef ABYSS_TINY_ARCADE
+    tiny_reset();
+#endif
 
     FILE *fp = fopen(game, "rb");
     if (!fp) return false;
     memset(flash, 0xff, sizeof(flash));
-    size_t length = fread(flash+0x4000, 1, sizeof(flash)-0x4000, fp);
+    size_t length = fread(flash+GAME_OFFSET, 1, sizeof(flash)-GAME_OFFSET, fp);
     bool valid = length >= 96 && fgetc(fp) == EOF && !ferror(fp);
     fclose(fp);
     if (!valid) return false;

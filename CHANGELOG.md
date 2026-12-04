@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - TinyCircuits Tiny Arcade
+
+**Unreleased, private Retroid build.** Added a Tiny Arcade shelf for original SD game ZIPs and BINs, including game artwork, the joystick and two action buttons, audio and persistent SD cards. CutieCritters accepted touch and controller input. Jumprope read its stored score and wrote a new record file on a disposable card. [Games and verification](docs/checks/2026-12-04-tinyarcade.md)
+
 ## 2026-12-04 - Gamebuino META
 
 **Unreleased, private Retroid build.** Players can import a META game with its SD audio and artwork, use the console’s touch or physical controls, and back up its writable card with the library. Gruniożerca reached a high score on Retroid and Donkey Kong Jr. opened Game A. [Device checks](docs/checks/2026-12-04-gamebuino-meta.md)

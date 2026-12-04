@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Tiny Arcade (2026-12-04)
+
+The private Retroid build has **83 of 93 planned platforms, with 10 remaining**. CutieCritters and Flappy Birdz reached gameplay. Six original SD games remain installed. The new shelf includes original menu artwork, the cabinet’s two buttons, controller profiles, sound, offline history, a frame counter and writable game cards. [Retroid checks and screenshots](checks/2026-12-04-tinyarcade.md)
+
 ## Gamebuino META (2026-12-04)
 
-The private Retroid build includes **82 of 93 planned platforms, with 11 remaining**. The META shelf imports native games and their SD files. Gruniożerca reached gameplay with touch and controller input, produced audio and wrote a high score. Four more author-distributed games opened on Retroid. [Game checks and screenshots](checks/2026-12-04-gamebuino-meta.md)
+Gamebuino META brought the private build to 82 shelves. The META shelf imports native games and their SD files. Gruniożerca reached gameplay with touch and controller input, produced audio and wrote a high score. Four more author-distributed games opened on Retroid. [Game checks and screenshots](checks/2026-12-04-gamebuino-meta.md)
 
 ## BlackBerry 10 WebWorks (2026-12-04)
 

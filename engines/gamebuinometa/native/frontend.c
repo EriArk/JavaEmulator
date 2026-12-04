@@ -5,12 +5,18 @@ extern bool meta_open(const char *, const char *);
 extern bool meta_flush(void);
 extern void meta_close(void);
 extern const uint16_t *meta_frame(uint8_t mask, int16_t *mono);
+#ifdef ABYSS_TINY_ARCADE
+#define JNI_METHOD(name) Java_io_github_eriark_abyssme_tinyarcade_TinyCore_##name
+#define CORE_TAG "AbyssTinyArcade"
+enum { W = 96, H = 64, RATE = 48000 };
+#else
 #define JNI_METHOD(name) Java_io_github_eriark_abyssme_gamebuinometa_MetaCore_##name
 #define CORE_TAG "AbyssGamebuinoMeta"
+enum { W = 160, H = 128, RATE = 48000 };
+#endif
 #define FRONTEND_DIRECT_CORE
 #define FRONTEND_FLASH_IMAGE
 #define FRONTEND_FRAME_PERIOD_NS 16742706LL
-enum { W = 160, H = 128, RATE = 48000 };
 #include "../../handheld/native/frontend.h"
 static bool load_image(const char *path) { return meta_open(path, save_dir); }
 static bool flush_image(void) { return meta_flush(); }

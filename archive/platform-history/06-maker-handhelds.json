@@ -586,6 +586,58 @@
           "article": "继单色的 Classic 之后，法国团队推出了 META。彩色屏幕和灯光让开发者有了更多表达手段。玩家仍然可以借助开放的工具了解游戏的工作原理，并为自己手中的设备编写游戏。"
         }
       }
+    },
+    {
+      "id": "tiny-arcade",
+      "device": "Tiny Arcade",
+      "year": "2016",
+      "maker": "TinyCircuits",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/tinyarcade.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://tinycircuits.com/products/tinyarcade",
+        "https://learn.tinycircuits.com/Kits/Tiny-Arcade-All-Games/"
+      ],
+      "specs": {
+        "display": "96 × 64 OLED",
+        "processor": "ATSAMD21G18A",
+        "media": "microSD"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Аркадный автомат на ладони",
+          "article": "TinyCircuits переосмыслила знакомый силуэт аркадного автомата, уменьшив его до устройства, которое можно поставить на ладонь. Tiny Arcade сохранила характерный корпус, миниатюрный джойстик и экран, но внутри скрывалась программируемая электронная платформа. Независимые авторы создавали для неё собственные игры и делились проектами. Это любопытное возвращение к истории аркад: вместо попытки воспроизвести каждый знаменитый автомат маленький аппарат предлагает придумать новые игры для самого крошечного игрового зала."
+        },
+        "en": {
+          "headline": "An arcade cabinet in your hand",
+          "article": "TinyCircuits reimagined the familiar silhouette of an arcade cabinet as something small enough to sit in a person's palm. Tiny Arcade retained the characteristic cabinet, tiny joystick and display, but concealed a programmable electronics platform inside. Independent creators could make games for it and share their projects. It is an unusual return to arcade history: rather than simply reproducing every famous machine, this miniature cabinet invites people to invent new games for the smallest of arcade halls."
+        },
+        "es": {
+          "headline": "Un salón recreativo en la mano",
+          "article": "TinyCircuits redujo la máquina recreativa a un mueble que cabe en la palma. La palanca y dos botones controlan juegos que los autores podían programar y compartir en una tarjeta microSD."
+        },
+        "pt-BR": {
+          "headline": "Um fliperama na palma da mão",
+          "article": "A TinyCircuits colocou um pequeno joystick, dois botões e uma tela OLED em um gabinete de bolso. Os criadores podiam programar seus jogos e distribuí-los em um cartão microSD."
+        },
+        "fr": {
+          "headline": "Une borne au creux de la main",
+          "article": "TinyCircuits a réduit la borne d’arcade à la taille de la paume. Un joystick et deux boutons permettent de jouer sur un écran OLED. Les auteurs échangeaient leurs jeux sur carte microSD."
+        },
+        "de": {
+          "headline": "Eine Spielhalle für die Hand",
+          "article": "TinyCircuits baute einen Arcade-Automaten im Taschenformat. Ein kleiner Joystick und zwei Tasten bedienen das Spiel auf dem OLED-Bildschirm. Eigene Spiele lassen sich per microSD-Karte weitergeben."
+        },
+        "ja": {
+          "headline": "手のひらサイズのゲームセンター",
+          "article": "TinyCircuits はアーケード筐体を手のひらサイズに縮めました。小さなジョイスティックと二つのボタンで OLED 画面のゲームを操作し、自作ゲームを microSD カードで共有できます。"
+        },
+        "zh-CN": {
+          "headline": "掌心里的街机",
+          "article": "TinyCircuits 把街机缩小到手掌大小。玩家用迷你摇杆和两个按钮操控 OLED 屏幕上的游戏，也可以编写自己的游戏，通过 microSD 卡与朋友分享。"
+        }
+      }
     }
   ]
 }

@@ -198,6 +198,7 @@ public final class PlatformControls {
     private static final PlatformControls WEBOS = new PlatformControls("webos", false,
             row(b(KEY_FIRE,"Enter"),b(KEY_SOFT_LEFT,"Space"),b(KEY_SOFT_RIGHT,"Esc")));
     private static final PlatformControls MAKECODE = new PlatformControls("makecode", true, row(B,A), row(b(KEY_SOFT_LEFT,"Menu")));
+    private static final PlatformControls TINY_ARCADE = new PlatformControls("tinyarcade", true, row(b(KEY_SOFT_RIGHT, "1"), b(KEY_FIRE, "2")));
     private static final PlatformControls META = new PlatformControls("gamebuinometa", true, row(b('9', "Menu"), b('7', "Home")), row(A, B));
     private static final PlatformControls BB10 = new PlatformControls("bb10", false, row(b(KEY_FIRE,"Enter")));
     private static final PlatformControls TIZEN = new PlatformControls("tizen", false,
@@ -282,6 +283,7 @@ public final class PlatformControls {
             case "webos": return WEBOS;
             case "webos-pdk": return WEBOS_PDK;
             case "makecode": return MAKECODE;
+            case "tinyarcade": return TINY_ARCADE;
             case "gamebuinometa": return META;
             case "bb10": return BB10;
             case "tizen": return TIZEN;
@@ -354,6 +356,10 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, 32);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, KEY_SOFT_LEFT);
+        }
+        if (platform == TINY_ARCADE) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
         }
         if (platform == META) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);

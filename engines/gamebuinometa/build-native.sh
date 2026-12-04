@@ -28,6 +28,13 @@ s=s.replace('static int emuTarget = TGT_META;', 'static const int emuTarget = TG
 s=re.sub(r'(?<!int )emuTarget\s*=\s*TGT_\w+;', '(void)0;', s)
 Path(sys.argv[2]).write_text(s)
 PY
+module=gamebuinometa
+board_flags=()
+if [[ ${3:-} == tinyarcade ]]; then
+    module=tinyarcade
+    python3 "$here/../tinyarcade/native/prepare.py" "$tmp/gm0.c"
+    board_flags=(-DABYSS_TINY_ARCADE -I"$here/../tinyarcade/native")
+fi
 cc="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang"
 mkdir -p "$out"
-"$cc" -O3 -fPIC -ffunction-sections -fdata-sections -DEMU_NODE_HEADLESS -I"$tmp" -I"$src" -I"$SDL_HEADERS" -shared -Wl,--gc-sections,-z,defs,-z,max-page-size=16384 -fvisibility=hidden "$here/native/machine.c" "$here/native/frontend.c" -o "$out/libabyssgamebuinometa.so" -laaudio -llog -lm
+"$cc" -O3 -fPIC -ffunction-sections -fdata-sections -DEMU_NODE_HEADLESS "${board_flags[@]}" -I"$tmp" -I"$src" -I"$SDL_HEADERS" -shared -Wl,--gc-sections,-z,defs,-z,max-page-size=16384 -fvisibility=hidden "$here/native/machine.c" "$here/native/frontend.c" -o "$out/libabyss${module}.so" -laaudio -llog -lm
