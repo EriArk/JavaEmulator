@@ -49,6 +49,7 @@ public final class PlatformControls {
             row(b('7',"Home"), b('9',"Pause"), b(KEY_SOFT_LEFT,"Hint"), b('5',"Brightness")));
     private static final PlatformControls ZAURUS = new PlatformControls("zaurus", true,
             row(b(KEY_FIRE,"OK"), b(KEY_SOFT_RIGHT,"Cancel")), row(b(KEY_SOFT_LEFT,"Menu"), b('5',"Space")));
+    private static final PlatformControls ZUNE = new PlatformControls("zune", false, row(b(KEY_CLEAR,"Back"), b(KEY_FIRE,"Select")));
     private static final PlatformControls NSPIRE = new PlatformControls("nspire", true,
             row(b(KEY_FIRE,"Enter"), b(APP1,"Esc"), b(APP2,"Tab")),
             row(b(APP3,"Home"), b(APP4,"Menu"), b(F1,"Doc")),
@@ -294,6 +295,7 @@ public final class PlatformControls {
             case "explorer": return EXPLORER;
             case "didj": return DIDJ;
             case "zaurus": return ZAURUS;
+            case "zune": return ZUNE;
             case "nspire": return NSPIRE;
             case "wqx": return WQX;
             case "bbk": return BBK;
@@ -346,6 +348,10 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '#');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
+        }
+        if (platform == ZUNE) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_CLEAR);
         }
         if (platform == NSPIRE) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);

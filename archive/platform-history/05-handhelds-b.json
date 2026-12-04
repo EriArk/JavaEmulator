@@ -1002,6 +1002,58 @@
           "article": "Leapster Explorer 于 2010 年推出，配有彩色触摸屏和触控笔，屏幕两侧设有游戏按键。在 Pet Pad 里，孩子可以挑选宠物，照料它并和它一起玩。其他游戏也以卡带形式发行。通过 USB 接入电脑后，家庭用户还可以用 LeapFrog Connect 下载更多学习活动。"
         }
       }
+    },
+    {
+      "id": "zune",
+      "device": "Microsoft Zune HD",
+      "year": "2009",
+      "maker": "Microsoft",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/zune.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://wiki.zune.moe/device/",
+        "https://archive.org/details/zune-hd-homebrew-gen-4"
+      ],
+      "specs": {
+        "display": "480 × 272 OLED",
+        "input": "Touch / accelerometer",
+        "software": "XNA Game Studio 3.1"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Игры XNA на Zune",
+          "article": "В 2009 году Microsoft выпустила Zune HD — мультимедийный плеер с сенсорным OLED-экраном и новой аппаратной основой. В отличие от традиционных MP3-плееров, устройство привлекало внимание и как площадка для игр. Технология XNA, знакомая разработчикам по Xbox и Windows, позволяла создавать проекты для семейства Zune. Музыка, видео и небольшие игры соседствовали в одном устройстве. Эта история осталась в тени будущих Windows Phone, хотя Zune сама по себе была отдельным экспериментом в карманном гейминге."
+        },
+        "en": {
+          "headline": "XNA games on Zune",
+          "article": "In 2009, Microsoft released the Zune HD, a multimedia player with a touch-sensitive OLED display and updated hardware. Unlike a conventional MP3 player, the device also attracted interest as a home for games. XNA, familiar to developers working with Xbox and Windows, offered a way to create projects for the Zune family. Music, video and small games shared the same device. Its story was overshadowed by Windows Phone, although Zune represented a separate experiment in pocket entertainment."
+        },
+        "es": {
+          "headline": "Juegos en el reproductor",
+          "article": "El Zune HD de 2009 combinaba música, una pantalla OLED táctil y un acelerómetro. Con XNA Game Studio, los aficionados podían llevar sus juegos al reproductor. Un dedo bastaba para dibujar en Etch-A-Sketch."
+        },
+        "pt-BR": {
+          "headline": "Jogos no bolso",
+          "article": "O Zune HD de 2009 reunia música, uma tela OLED sensível ao toque e um acelerômetro. Com o XNA Game Studio, os fãs criaram jogos para o aparelho. Em Etch-A-Sketch era possível desenhar com a ponta do dedo."
+        },
+        "fr": {
+          "headline": "Jouer sur son baladeur",
+          "article": "Le Zune HD de 2009 réunissait un écran OLED tactile et un accéléromètre dans un baladeur de poche. Les amateurs utilisaient XNA Game Studio pour y installer leurs créations, dont Etch-A-Sketch pour dessiner du bout du doigt."
+        },
+        "de": {
+          "headline": "Spiele auf dem Musikplayer",
+          "article": "Der Zune HD von 2009 hatte einen OLED-Touchscreen und einen Beschleunigungssensor. Mit XNA Game Studio entwickelten Hobbyprogrammierer Spiele für den Musikplayer. In Etch-A-Sketch zeichnete man direkt mit dem Finger."
+        },
+        "ja": {
+          "headline": "音楽プレーヤーで遊ぶ",
+          "article": "2009年のZune HDにはタッチ操作に対応した有機EL画面と加速度センサーが搭載された。愛好家はXNA Game Studioでゲームを作り、音楽プレーヤーに転送した。Etch-A-Sketchでは指先で線を描ける。"
+        },
+        "zh-CN": {
+          "headline": "在音乐播放器上玩游戏",
+          "article": "2009年的Zune HD配有OLED触摸屏和加速度传感器。爱好者用XNA Game Studio为这台播放器编写游戏。在Etch-A-Sketch里，玩家能直接用手指在屏幕上画线。"
+        }
+      }
     }
   ]
 }

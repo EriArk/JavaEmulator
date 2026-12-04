@@ -218,7 +218,7 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     @Override protected void onDraw(Canvas canvas) {
         if (!paused) poll();
         RectF area = touch.gameArea();
-        int rotation = Math.floorMod(profile.screenRotation, 360);
+        int rotation = Math.floorMod(profile.screenRotation + host.nativeDisplayRotation(), 360);
         boolean quarter = rotation % 180 != 0;
         float aw = quarter ? area.height() : area.width(), ah = quarter ? area.width() : area.height();
         boolean integer = profile.screenScaleType == PictureScale.INTEGER;

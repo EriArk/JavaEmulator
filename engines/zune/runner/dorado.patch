@@ -1,0 +1,297 @@
+diff --git a/src/Dorado.Containers/Ccgame/XcabInfo.cs b/src/Dorado.Containers/Ccgame/XcabInfo.cs
+index 0f6e00e..9c55bd6 100644
+--- a/src/Dorado.Containers/Ccgame/XcabInfo.cs
++++ b/src/Dorado.Containers/Ccgame/XcabInfo.cs
+@@ -114,18 +114,7 @@ internal sealed class XcabInfo
+             return primitive;
+         }
+
+-#pragma warning disable SYSLIB0011 // Legacy resource values may be BinaryFormatter-encoded.
+-        try
+-        {
+-            using var ms = new MemoryStream(entry.Data, writable: false);
+-            object? value = new BinaryFormatter().Deserialize(ms);
+-            return value?.ToString();
+-        }
+-        catch (Exception ex) when (ex is System.Runtime.Serialization.SerializationException or IOException)
+-        {
+-            return null;
+-        }
+-#pragma warning restore SYSLIB0011
++        return ResourceBlob.Deserialize(entry.Data) as string;
+     }
+
+     private static bool IsPlausible(string value) =>
+diff --git a/src/Dorado.Containers/Dorado.Containers.csproj b/src/Dorado.Containers/Dorado.Containers.csproj
+index 77f7a2a..2eb52cd 100644
+--- a/src/Dorado.Containers/Dorado.Containers.csproj
++++ b/src/Dorado.Containers/Dorado.Containers.csproj
+@@ -10,4 +10,5 @@
+     <InternalsVisibleTo Include="Dorado.Tests" />
+   </ItemGroup>
+
++  <ItemGroup><PackageReference Include="System.Formats.Nrbf" Version="9.0.10" /></ItemGroup>
+ </Project>
+diff --git a/src/Dorado.Containers/Internal/ResourceBlob.cs b/src/Dorado.Containers/Internal/ResourceBlob.cs
+index 0680108..d99cf84 100644
+--- a/src/Dorado.Containers/Internal/ResourceBlob.cs
++++ b/src/Dorado.Containers/Internal/ResourceBlob.cs
+@@ -60,10 +60,16 @@ internal static class ResourceBlob
+     /// </summary>
+     public static object? Deserialize(ReadOnlySpan<byte> data)
+     {
+-#pragma warning disable SYSLIB0011 // BinaryFormatter is required to read legacy .resources arrays.
+         using var ms = new MemoryStream(data.ToArray(), writable: false);
+-        return new BinaryFormatter().Deserialize(ms);
+-#pragma warning restore SYSLIB0011
++        if (!System.Formats.Nrbf.NrbfDecoder.StartsWithPayloadHeader(ms)) return null;
++        ms.Position = 0;
++        return System.Formats.Nrbf.NrbfDecoder.Decode(ms) switch
++        {
++            System.Formats.Nrbf.ArrayRecord a when a.Rank == 2 => a.GetArray(typeof(string[,])),
++            System.Formats.Nrbf.ArrayRecord a when a.Rank == 1 => a.GetArray(typeof(string[])),
++            System.Formats.Nrbf.PrimitiveTypeRecord<string> s => s.Value,
++            _ => null
++        };
+     }
+
+     /// <summary>Flattens a deserialized value into its string elements.</summary>
+diff --git a/src/Dorado.Platform.Abstractions/Graphics.cs b/src/Dorado.Platform.Abstractions/Graphics.cs
+index dbe57a7..f3aba32 100644
+--- a/src/Dorado.Platform.Abstractions/Graphics.cs
++++ b/src/Dorado.Platform.Abstractions/Graphics.cs
+@@ -1,6 +1,7 @@
+ namespace Dorado.Platform;
+
+ /// <summary>An 8-bit-per-channel colour, stored straight (non-premultiplied).</summary>
++[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, Pack = 1)]
+ public readonly struct Rgba32 : IEquatable<Rgba32>
+ {
+     public Rgba32(byte r, byte g, byte b, byte a)
+diff --git a/src/Dorado.Platform.Abstractions/Input.cs b/src/Dorado.Platform.Abstractions/Input.cs
+index 79e950b..cbf820c 100644
+--- a/src/Dorado.Platform.Abstractions/Input.cs
++++ b/src/Dorado.Platform.Abstractions/Input.cs
+@@ -49,6 +49,10 @@ public sealed class InputSnapshot
+
+     public bool DPadDown { get; init; }
+
++    public float TiltX { get; init; }
++    public float TiltY { get; init; }
++    public float TiltZ { get; init; }
++
+     public float LeftStickX { get; init; }
+
+     public float LeftStickY { get; init; }
+diff --git a/src/Dorado.Platform.Desktop/Software/SoftwareGraphicsBackend.cs b/src/Dorado.Platform.Desktop/Software/SoftwareGraphicsBackend.cs
+index 35958a1..20b953d 100644
+--- a/src/Dorado.Platform.Desktop/Software/SoftwareGraphicsBackend.cs
++++ b/src/Dorado.Platform.Desktop/Software/SoftwareGraphicsBackend.cs
+@@ -25,6 +25,11 @@ public sealed class SoftwareGraphicsBackend : IGraphicsBackend
+     internal SoftwareTexture Backbuffer { get; }
+
+     /// <summary>Frames rendered since construction.</summary>
++    public delegate void SpriteSink(Rgba32[] dst, int width, int height, Rgba32[] src, int stride, int rows, in SpriteDrawRequest request);
++    public SpriteSink? HostBlit { get; set; }
++    public ReadOnlySpan<Rgba32> DisplayPixels => Backbuffer.Pixels;
++    public int DisplayRotation { get; private set; }
++
+     public int FrameCount { get; private set; }
+
+     public ITexture CreateTexture(int width, int height, ReadOnlySpan<byte> rgba, bool premultiplied)
+@@ -64,6 +69,7 @@ public sealed class SoftwareGraphicsBackend : IGraphicsBackend
+         lock (_gate)
+         {
+             SoftwareTexture target = _target ?? Backbuffer;
++            if (_target == null) DisplayRotation = 0;
+             Array.Fill(target.Pixels, color);
+         }
+     }
+@@ -78,7 +84,16 @@ public sealed class SoftwareGraphicsBackend : IGraphicsBackend
+         lock (_gate)
+         {
+             SoftwareTexture target = _target ?? Backbuffer;
+-            Rasterize(target, texture, in request);
++            if (_target == null && texture.Width == Height && texture.Height == Width
++                && (!request.HasSource || (request.SourceX == 0 && request.SourceY == 0
++                    && request.SourceWidth == texture.Width && request.SourceHeight == texture.Height))
++                && MathF.Abs(MathF.Abs(request.Rotation) - MathF.PI / 2) < 0.001f
++                && MathF.Abs(request.ScaleX - 1) < 0.001f && MathF.Abs(request.ScaleY - 1) < 0.001f
++                && MathF.Abs(request.X - Width / 2f) < 1 && MathF.Abs(request.Y - Height / 2f) < 1)
++                DisplayRotation = request.Rotation > 0 ? -90 : 90;
++            if (HostBlit != null)
++                HostBlit(target.Pixels, target.Width, target.Height, texture.Pixels, texture.Width, texture.Height, in request);
++            else Rasterize(target, texture, in request);
+         }
+     }
+
+diff --git a/src/Dorado.Runtime/ZuneAppRunner.cs b/src/Dorado.Runtime/ZuneAppRunner.cs
+index 65584f8..4418b9d 100644
+--- a/src/Dorado.Runtime/ZuneAppRunner.cs
++++ b/src/Dorado.Runtime/ZuneAppRunner.cs
+@@ -199,7 +199,7 @@ public static class ZuneAppRunner
+
+             string relative = file.Path.Replace('\\', Path.DirectorySeparatorChar).TrimStart(Path.DirectorySeparatorChar);
+             string destination = Path.GetFullPath(Path.Combine(directory, relative));
+-            if (!destination.StartsWith(directory, StringComparison.Ordinal))
++            if (!destination.StartsWith(directory + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+             {
+                 continue;
+             }
+diff --git a/src/Dorado.Xna/Audio/SoundEffect.cs b/src/Dorado.Xna/Audio/SoundEffect.cs
+index 170e76d..47bd53e 100644
+--- a/src/Dorado.Xna/Audio/SoundEffect.cs
++++ b/src/Dorado.Xna/Audio/SoundEffect.cs
+@@ -8,6 +8,7 @@ public sealed class SoundEffect : IDisposable
+     internal SoundEffect(byte[] pcm, byte[] container, int formatStart, int formatSize, int durationMs, int loopStart, int loopLength)
+     {
+         Pcm = pcm;
++        Format = container.AsSpan(formatStart, formatSize).ToArray();
+         Duration = TimeSpan.FromMilliseconds(durationMs);
+         LoopStart = loopStart;
+         LoopLength = loopLength;
+@@ -30,6 +31,10 @@ public sealed class SoundEffect : IDisposable
+     public static float SpeedOfSound { get; set; } = 343.5f;
+
+     public byte[] Pcm { get; }
++    public byte[] Format { get; }
++    public static Action<int, SoundEffect, float, float, float, bool>? Playback;
++    public static Action<int, string>? Control;
++    internal static int NextVoice;
+
+     public TimeSpan Duration { get; }
+
+@@ -50,6 +55,7 @@ public sealed class SoundEffect : IDisposable
+     public bool Play(float volume, float pitch, float pan)
+     {
+         ObjectDisposedException.ThrowIf(IsDisposed, this);
++        Playback?.Invoke(Interlocked.Increment(ref NextVoice), this, volume * MasterVolume, pitch, pan, false);
+         return true;
+     }
+
+@@ -68,8 +74,10 @@ public sealed class SoundEffectInstance : IDisposable
+     internal SoundEffectInstance(SoundEffect effect)
+     {
+         Effect = effect;
++        Voice = Interlocked.Increment(ref SoundEffect.NextVoice);
+     }
+
++    private int Voice { get; }
+     public SoundEffect Effect { get; }
+
+     public bool IsDisposed { get; private set; }
+@@ -87,6 +95,7 @@ public sealed class SoundEffectInstance : IDisposable
+     public void Play()
+     {
+         ObjectDisposedException.ThrowIf(IsDisposed, this);
++        SoundEffect.Playback?.Invoke(Voice, Effect, Volume * SoundEffect.MasterVolume, Pitch, Pan, IsLooped);
+         State = SoundState.Playing;
+     }
+
+@@ -95,17 +104,20 @@ public sealed class SoundEffectInstance : IDisposable
+     public void Stop(bool immediate)
+     {
+         ObjectDisposedException.ThrowIf(IsDisposed, this);
++        SoundEffect.Control?.Invoke(Voice, "stop");
+         State = SoundState.Stopped;
+     }
+
+     public void Pause()
+     {
+         ObjectDisposedException.ThrowIf(IsDisposed, this);
++        SoundEffect.Control?.Invoke(Voice, "pause");
+         State = SoundState.Paused;
+     }
+
+     public void Resume()
+     {
++        SoundEffect.Control?.Invoke(Voice, "resume");
+         ObjectDisposedException.ThrowIf(IsDisposed, this);
+         State = SoundState.Playing;
+     }
+@@ -118,7 +130,7 @@ public sealed class SoundEffectInstance : IDisposable
+     {
+     }
+
+-    public void Dispose() => IsDisposed = true;
++    public void Dispose() { SoundEffect.Control?.Invoke(Voice, "stop"); IsDisposed = true; }
+ }
+
+ public enum SoundState
+diff --git a/src/Dorado.Xna/Content/BuiltInReaders.cs b/src/Dorado.Xna/Content/BuiltInReaders.cs
+index 918507e..5b576a5 100644
+--- a/src/Dorado.Xna/Content/BuiltInReaders.cs
++++ b/src/Dorado.Xna/Content/BuiltInReaders.cs
+@@ -408,7 +408,8 @@ internal sealed class Texture2DReader : ContentTypeReader<Texture2D>
+
+         byte[] data = input.ReadBytes(dataSize);
+         byte[] pixels = XnbPixelDecoder.Decode(data, width, height, surfaceFormat, mipCount);
+-        return Texture2D.FromPixels(width, height, pixels, premultiplied: true);
++        // XNA 3 assets keep straight RGB even for transparent texels.
++        return Texture2D.FromPixels(width, height, pixels, premultiplied: input.XnbVersion >= 5);
+     }
+ }
+
+diff --git a/src/Dorado.Xna/Content/ContentReader.cs b/src/Dorado.Xna/Content/ContentReader.cs
+index ca7e956..2c800c6 100644
+--- a/src/Dorado.Xna/Content/ContentReader.cs
++++ b/src/Dorado.Xna/Content/ContentReader.cs
+@@ -71,6 +71,7 @@ public sealed class ContentTypeReaderManager
+ /// <summary>Streams values from an XNB asset; the API apps bind against.</summary>
+ public sealed class ContentReader : BinaryReader
+ {
++    internal byte XnbVersion { get; init; }
+     private readonly IReadOnlyList<ContentTypeReader> _readers;
+     private readonly ContentTypeReaderManager _manager;
+     private readonly ContentManager? _contentManager;
+diff --git a/src/Dorado.Xna/Content/XnbReader.cs b/src/Dorado.Xna/Content/XnbReader.cs
+index 9098527..16a39c8 100644
+--- a/src/Dorado.Xna/Content/XnbReader.cs
++++ b/src/Dorado.Xna/Content/XnbReader.cs
+@@ -45,7 +45,7 @@ internal static class XnbReader
+             readers.Add(ContentTypeReaderManager.Create(name, manager));
+         }
+
+-        var reader = new ContentReader(stream, manager, readers, contentManager) { AssetName = assetName };
++        var reader = new ContentReader(stream, manager, readers, contentManager) { AssetName = assetName, XnbVersion = data[4] };
+         if (primaryIndex == 0)
+         {
+             return null;
+diff --git a/src/Dorado.Xna/Input/Input.cs b/src/Dorado.Xna/Input/Input.cs
+index c05bf04..4b9a41b 100644
+--- a/src/Dorado.Xna/Input/Input.cs
++++ b/src/Dorado.Xna/Input/Input.cs
+@@ -183,8 +183,8 @@ public readonly struct GamePadState
+         DPad = new GamePadDPad(
+             snapshot.DPadUp ? ButtonState.Pressed : ButtonState.Released,
+             snapshot.DPadDown ? ButtonState.Pressed : ButtonState.Released,
+-            ButtonState.Released,
+-            ButtonState.Released);
++            snapshot.LeftStickX < 0f ? ButtonState.Pressed : ButtonState.Released,
++            snapshot.LeftStickX > 0f ? ButtonState.Pressed : ButtonState.Released);
+         ThumbSticks = new GamePadThumbSticks(new Vector2(snapshot.LeftStickX, snapshot.LeftStickY));
+         Triggers = new GamePadTriggers(0f, 0f);
+     }
+@@ -609,7 +609,7 @@ public static class Accelerometer
+     public static AccelerometerState GetState()
+     {
+         InputSnapshot snapshot = PlatformHost.Input.Snapshot(PlatformHost.FrameCount);
+-        return new AccelerometerState(new Vector3(snapshot.LeftStickX, snapshot.LeftStickY, 0f));
++        return new AccelerometerState(new Vector3(snapshot.TiltX + snapshot.LeftStickX, snapshot.TiltY + snapshot.LeftStickY, snapshot.TiltZ));
+     }
+ }
+
+diff --git a/Directory.Build.props b/Directory.Build.props
+index a15130a..91e30c3 100644
+--- a/Directory.Build.props
++++ b/Directory.Build.props
+@@ -8,7 +8,7 @@
+     <InvariantGlobalization>true</InvariantGlobalization>
+     <!-- Reading legacy .NET 2.0 .resources arrays requires BinaryFormatter.
+          Scoped locally; see the pragma in ResourceBlob/XcabInfo and docs/container-formats.md. -->
+-    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+-    <NoWarn>$(NoWarn);SYSLIB0011;SYSLIB0050</NoWarn>
++    <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
++    <NoWarn>$(NoWarn);SYSLIB0011;SYSLIB0050;SYSLIB5005</NoWarn>
+   </PropertyGroup>
+ </Project>

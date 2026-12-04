@@ -638,6 +638,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 80: return R.string.platform_files_explorer;
             case 79: return R.string.platform_files_didj;
             case 78: return R.string.platform_files_zaurus;
+            case 90: return R.string.platform_files_zune;
             case 89: return R.string.platform_files_nspire;
             case 77: return R.string.platform_files_wqx;
             case 76: return R.string.platform_files_bbk;
@@ -1772,6 +1773,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 90 ? getString(R.string.library_zune_import_hint)
                 : platform == 89 ? getString(R.string.library_nspire_import_hint)
                 : platform == 88 ? getString(R.string.library_motomagx_import_hint)
                 : platform == 87 ? getString(R.string.library_motoezx_import_hint)

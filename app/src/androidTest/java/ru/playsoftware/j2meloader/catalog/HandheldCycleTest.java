@@ -707,6 +707,34 @@ public class HandheldCycleTest {
                 .anyMatch(item -> ((ExternalLibrary.Item)item).platformId() == SiemensFlash.SHELF));
     }
 
+    @Test public void zuneHomebrewAndBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.ZUNE_PROBE);
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(90);
+        for (String name : Arrays.asList("XNA Pong", "Etch-A-Sketch")) {
+            File game = new File(files, "zune/" + name + ".ccgame");
+            assertTrue(game.toString(), game.isFile());
+            Uri uri = Uri.fromFile(game);
+            assertEquals(Collections.singleton(90), HandheldFormat.detect(c, uri, game.getName()));
+            AppItem installed = provider.install(c, uri);
+            File zipped = new File(work, "wrapped.zip");
+            try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(zipped))) {
+                zip.putNextEntry(new ZipEntry("Homebrew/" + game.getName()));
+                Files.copy(game.toPath(), zip);
+            }
+            assertEquals(Collections.singleton(90), HandheldFormat.detect(c, Uri.fromFile(zipped), zipped.getName()));
+            assertEquals(installed.getId(), provider.install(c, Uri.fromFile(zipped)).getId());
+        }
+        File damaged = new File(work, "damaged.ccgame");
+        Files.write(damaged.toPath(), new byte[40]);
+        try {
+            provider.install(c, Uri.fromFile(damaged));
+            org.junit.Assert.fail("Accepted an invalid XNA cabinet");
+        } catch (java.io.IOException expected) {
+            assertTrue(expected.getMessage().contains("cabinet"));
+        }
+        verifyInstalledArchive(90, "zune", "game.ccgame");
+    }
+
     private void verifyInstalledArchive(int shelf, String engine, String filename) throws Exception {
         List<AppItem> games = ExternalLibrary.packageProvider(shelf).read(c);
         Assume.assumeFalse("Install a " + engine + " game ZIP first", games.isEmpty());
@@ -761,7 +789,7 @@ public class HandheldCycleTest {
             if (shelf == 68) try (InputStream input = new FileInputStream(installed)) {
                 hiptopName = input.read() == 'B' ? "game.bndl" : "game.jar";
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 89 || shelf == 76 || shelf == 77 || shelf == 82 || shelf == 83 || shelf == 85 || shelf == 86 || shelf == MotoEzxPackage.SHELF || shelf == MotoMagxPackage.SHELF || filename.endsWith(".bar") || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 89 || shelf == 76 || shelf == 77 || shelf == 82 || shelf == 83 || shelf == 85 || shelf == 86 || shelf == MotoEzxPackage.SHELF || shelf == MotoMagxPackage.SHELF || filename.endsWith(".bar") || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ccgame") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)

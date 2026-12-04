@@ -1,0 +1,21 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'io.github.eriark.abyssme.zune.bridge'
+    compileSdk 34
+    defaultConfig { minSdk 29 }
+    sourceSets.main.assets.srcDir rootProject.file('build/zune/assets')
+}
+if (!rootProject.file('build/zune/assets/zune/framework/dotnet.js').isFile())
+    throw new GradleException('Run engines/zune/build.sh before enabling the Zune HD runtime')
+
+def stickers = tasks.register('prepareZuneStickers', Sync) {
+    from(rootProject.file('design-concepts/platform-stickers')) {
+        include 'zune.webp'
+        rename { name -> "sticker_" + name }
+    }
+    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+tasks.named('preBuild').configure { dependsOn stickers }
+
+dependencies { api 'org.nanohttpd:nanohttpd:2.3.1' }

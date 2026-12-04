@@ -88,6 +88,7 @@ android {
         buildConfigField 'boolean', 'EXPLORER_PROBE', 'false'
         buildConfigField 'boolean', 'DIDJ_PROBE', 'false'
         buildConfigField 'boolean', 'ZAURUS_PROBE', 'false'
+        buildConfigField 'boolean', 'ZUNE_PROBE', 'false'
         buildConfigField 'boolean', 'NSPIRE_PROBE', 'false'
         buildConfigField 'boolean', 'WQX_PROBE', 'false'
         buildConfigField 'boolean', 'BBK_PROBE', 'false'
@@ -780,6 +781,11 @@ if (findProject(':mythroad-probe') != null && !gradle.ext.has('releaseHandhelds'
     dependencies.add('debugImplementation', project(':mythroad-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/mythroad/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'MYTHROAD_PROBE', 'true'
+}
+if (findProject(':zune-probe') != null) {
+    dependencies.add('debugImplementation', project(':zune-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/zune/host')
+    android.buildTypes.debug.buildConfigField 'boolean', 'ZUNE_PROBE', 'true'
 }
 if (findProject(':nspire-probe') != null) {
     dependencies.add('debugImplementation', project(':nspire-probe'))

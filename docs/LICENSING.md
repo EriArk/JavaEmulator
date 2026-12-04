@@ -2,6 +2,10 @@
 
 The [December 1 release audit](checks/2026-12-01-public-platform-audit.md) maps the public 0.9.0 Beta 2 package and the outstanding distribution work. Historical private-build notes below refer to their original configurations.
 
+## Zune HD development module
+
+The private Android module runs [Dorado](https://github.com/project-dorado/dorado-emu/tree/8b1fee63b15e7e22c302bf0db0335b36c0efd4c8) under the MIT license, the .NET 8 WebAssembly runtime, Mono.Cecil and System.Formats.Nrbf under MIT terms, and NanoHTTPD 2.3.1 under BSD-3-Clause. The [build procedure](../engines/zune/README.md) packages the runtime notices alongside the [component credits](../engines/zune/bridge/src/main/assets/licenses/zune.txt). The hardware sticker uses Deggle's CC BY 2.0 photograph. Original homebrew cabinets were used as private fixtures. They are obtained separately from the APK.
+
 ## TI-Nspire development module
 
 The private debug module builds the GPLv3 [Firebird interpreter](https://github.com/nspire-emus/firebird/tree/f75e590fd43365654ea2bbe6683f15b54e57abfb) with its public-domain gif-h dependency. The build uses the project's headless frontend and excludes the upstream Qt UI and KDE icons. The module carries a source and license notice. The CX II CAS sticker is adapted from Prezi2's photograph under CC BY-SA 4.0. Boot ROMs, NAND images, TI updates and games are imported by the user. Public APK distribution of this module has not been enabled. [Build recipe](../engines/nspire/README.md) · [Photo attribution](../design-concepts/platform-stickers/README.md)

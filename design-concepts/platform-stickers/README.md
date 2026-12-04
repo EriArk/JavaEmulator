@@ -128,3 +128,5 @@ The Wenquxing NC1020 sticker is an original ImageGen illustration based on the [
 | Motorola MotoMAGX | [Motorola ROKR Z6](motomagx.webp) | [Motorola ROKR Z6](https://commons.wikimedia.org/wiki/File:Motorola_ROKR_Z6.jpg) | Alx 91, CC BY-SA 2.5. Cropped and background removed. |
 
 | TI-Nspire | [CX II CAS sticker](nspire.webp) | [TiNspireCXiiCAS.jpg](https://commons.wikimedia.org/wiki/File:TiNspireCXiiCAS.jpg) | Prezi2, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Background removed, cropped and resized. The derivative uses the same license. |
+
+| Microsoft Zune HD | [Zune HD sticker](zune.webp) | [Zune HD](https://commons.wikimedia.org/wiki/File:Zune_HD.jpg) | Deggle, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Background removed, cropped and resized. |

@@ -225,6 +225,10 @@ if (providers.gradleProperty('mythroadProbe').orNull == 'true') {
     include ':mythroad-probe'
     project(':mythroad-probe').projectDir = file('engines/mythroad/bridge')
 }
+if (providers.gradleProperty('zuneProbe').orNull == 'true') {
+    include ':zune-probe'
+    project(':zune-probe').projectDir = file('engines/zune/bridge')
+}
 if (providers.gradleProperty('nspireProbe').orNull == 'true') {
     include ':nspire-probe'
     project(':nspire-probe').projectDir = file('engines/nspire/bridge')

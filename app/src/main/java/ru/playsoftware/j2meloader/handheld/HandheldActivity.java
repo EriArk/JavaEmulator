@@ -51,6 +51,7 @@ public abstract class HandheldActivity extends Activity {
     protected void configureProfile(ProfileModel profile) {}
     protected void usePlatformControls(String engine) { profile.platformControls = PlatformControls.forEngine(engine); }
     protected int framebufferGeometry() { return 0; } // Packed dimensions for cores that switch LCD modes.
+    protected int nativeDisplayRotation() { return 0; }
     protected abstract int width();
     protected int displayWidth() { return width(); }
     protected abstract int height();
