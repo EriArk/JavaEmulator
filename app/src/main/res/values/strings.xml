@@ -347,6 +347,7 @@
         <item>Action right</item><item>Action bottom</item>
     </string-array>
     <string name="platform_files_hiptop">Install the Hiptop system pack (.zip) containing the simulator runtime and handset SDK link maps.</string>
+    <string name="platform_files_didj">Add the Didj firmware, Brio and Base_lib system LFPs. Add Fonts and the factory Avatar LFP for games with a character picker. You can also import a prepared firmware ZIP. Add games as LFPs, cartridge images (.didj) or ZIPs.</string>
     <string name="platform_files_zaurus">Add the SL-C3000 NAND backup (SYSTC300.DBK) and the complete HDD1 archive (.tar, .tar.gz or .tgz) with its factory seed. Add Qtopia games in IPK or ZIP format.</string>
     <string name="platform_files_wqx">Install the NC1020 system ROM (obj_lu.bin). Add a flash image (.fls) or a ZIP containing one. In the dictionary, use Games for built-in games or Apps for installed programs.</string>
     <string name="platform_files_bbk">Install the 8.BIN font and E.BIN operating system for your BBK model. Add a GAM game or a ZIP containing one game.</string>

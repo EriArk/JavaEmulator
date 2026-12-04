@@ -898,6 +898,58 @@
           "article": "2009 年，巴西 Tectoy 与高通参与开发的 Zeebo 希望让新兴市场的玩家更容易接触家用主机游戏。为了省去光盘和昂贵的实体分销，它借助内置的移动网络连接发行游戏。支撑这台特殊家用主机的，是手机领域熟悉的 BREW 技术。项目虽不长久，却留下了独特的游戏阵容，也展示了移动技术除了改变掌上游戏，还可以怎样改变客厅里的主机。"
         }
       }
+    },
+    {
+      "id": "didj",
+      "device": "LeapFrog Didj",
+      "year": "2008",
+      "maker": "LeapFrog Enterprises",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/didj.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://t7.leapfrog.com/images/d/Didj.pdf",
+        "https://github.com/vs-sr-dev/didjemu/blob/cbc47ea9d3e99a0610e1849ef0bd9f85bbf30565/docs/DIDJ_PLATFORM.md"
+      ],
+      "specs": {
+        "display": "320 × 240 px",
+        "media": "Cartridge",
+        "connectivity": "USB"
+      },
+      "copy": {
+        "en": {
+          "headline": "A school lesson inside a jetpack adventure",
+          "article": "LeapFrog put a directional pad, two action buttons and shoulder buttons around the Didj’s color screen in 2008. The included JetPack Heroes let players steer a flying hero through a side-scrolling world, then stop to answer questions. Cartridges brought other adventures to the same machine. At home, a USB connection to LeapFrog Connect let families choose learning material for supported games and transfer rewards back to the handheld."
+        },
+        "ru": {
+          "headline": "Урок с реактивным ранцем",
+          "article": "В 2008 году LeapFrog выпустила Didj с цветным экраном, крестовиной, двумя кнопками действий и плечевыми кнопками. В комплектной JetPack Heroes игрок вёл героя по уровню и останавливался, чтобы ответить на вопросы. Для других игр служили картриджи. Дома через USB и LeapFrog Connect можно было выбирать учебный материал для совместимых игр и переносить награды на консоль."
+        },
+        "es": {
+          "headline": "Una lección con mochila propulsora",
+          "article": "LeapFrog lanzó la Didj en 2008 con pantalla a color, cruceta y botones laterales. En JetPack Heroes, el juego incluido, los jugadores recorrían un nivel y se detenían a contestar preguntas. Los cartuchos ampliaban el catálogo. Mediante USB y LeapFrog Connect, las familias podían elegir material educativo para los juegos compatibles y transferir recompensas a la consola."
+        },
+        "pt-BR": {
+          "headline": "Uma aula com mochila a jato",
+          "article": "A LeapFrog lançou o Didj em 2008 com tela colorida, direcional e botões de ombro. Em JetPack Heroes, que vinha com o aparelho, o jogador percorria fases e parava para responder a perguntas. Outros jogos vinham em cartuchos. Com uma conexão USB e o LeapFrog Connect, as famílias podiam escolher conteúdo educativo para os jogos compatíveis e transferir recompensas."
+        },
+        "fr": {
+          "headline": "Une leçon en réacteur dorsal",
+          "article": "LeapFrog lance la Didj en 2008 avec un écran couleur, une croix directionnelle et des boutons de tranche. Dans JetPack Heroes, fourni avec la console, on parcourt des niveaux entrecoupés de questions. Les autres jeux se présentent sur cartouche. Une liaison USB avec LeapFrog Connect permet aux familles de choisir des exercices pour les jeux compatibles et de transférer des récompenses."
+        },
+        "de": {
+          "headline": "Eine Schulstunde mit Düsenrucksack",
+          "article": "LeapFrog brachte den Didj 2008 mit Farbdisplay, Steuerkreuz und Schultertasten heraus. Im mitgelieferten JetPack Heroes steuert man eine Figur durch seitlich scrollende Level und beantwortet unterwegs Fragen. Weitere Spiele erschienen auf Steckmodulen. Über USB und LeapFrog Connect konnten Familien Lerninhalte für unterstützte Spiele auswählen und Belohnungen auf das Gerät übertragen."
+        },
+        "ja": {
+          "headline": "ジェットパックで遊びながら学ぶ",
+          "article": "2008年発売のDidjは、カラー画面の両側に方向キーとアクションボタンを備えた学習用携帯ゲーム機。同梱のJetPack Heroesでは横スクロールのステージを進み、途中で問題に答える。追加のゲームはカートリッジで供給された。USBでLeapFrog Connectにつなぐと、対応ソフトの学習内容を選んだり、ごほうびを本体に転送したりできた。"
+        },
+        "zh-CN": {
+          "headline": "背着喷气背包上课",
+          "article": "LeapFrog 于 2008 年推出 Didj，在彩色屏幕两侧安排了方向键和动作键，机身上还有肩键。内置的 JetPack Heroes 让玩家操纵英雄穿过横向卷轴关卡，途中停下来答题。其他游戏通过卡带提供。家庭用户可以用 USB 连接 LeapFrog Connect，为兼容游戏选择学习内容，并把奖励传回掌机。"
+        }
+      }
     }
   ]
 }

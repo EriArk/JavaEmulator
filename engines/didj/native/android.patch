@@ -1,0 +1,354 @@
+diff --git a/src/emu.cpp b/src/emu.cpp
+index a342036..fe706f6 100644
+--- a/src/emu.cpp
++++ b/src/emu.cpp
+@@ -59,7 +59,7 @@ bool Emu::init() {
+         {STACK_BASE, STACK_SIZE}, {THUNK_BASE, THUNK_SIZE}, {KUSER_BASE, KUSER_SIZE},
+     };
+     for (auto &d : defs) {
+-        uint8_t *h = (uint8_t *)_aligned_malloc(d.s, 4096);
++        uint8_t *h = (uint8_t *)aligned_alloc(4096, d.s);
+         memset(h, 0, d.s);
+         if (uc_mem_map_ptr(uc, d.b, d.s, UC_PROT_ALL, h) != UC_ERR_OK) { LOG("map %08x failed\n", d.b); return false; }
+         regions.push_back({d.b, d.s, h});
+diff --git a/src/hle_audio.cpp b/src/hle_audio.cpp
+index bc4a641..32a8ee2 100644
+--- a/src/hle_audio.cpp
++++ b/src/hle_audio.cpp
+@@ -6,7 +6,7 @@
+ //  - CAudioEventMessage { vptr; tEventType type; tAudioID id; tAudioPayload payload; U8 count; }
+ #include "hle.h"
+ #include "vfs.h"
+-#include <SDL.h>
++#include <cstdint>
+ #include <vorbis/vorbisfile.h>
+ #include <fstream>
+ #include <map>
+@@ -29,7 +29,7 @@ struct Voice {
+     gaddr listener = 0;
+ };
+
+-static SDL_AudioDeviceID g_dev;
++static bool g_dev, audioPaused;
+ static std::vector<Voice> g_voices;       // guarded by SDL_LockAudioDevice
+ static int g_master = 100;
+ static uint32_t g_nextId = 1;
+@@ -156,8 +156,8 @@ static std::shared_ptr<Sound> getSound(const std::string &guest) {
+ }
+
+ // ---- mixer (SDL audio thread) -------------------------------------------------------
+-static void mixCallback(void *, Uint8 *stream, int len) {
+-    int frames = len / 4;
++void didjMix(int16_t *out, int frames) {
++    if (!g_dev || audioPaused) return;
+     std::vector<int32_t> acc(frames * 2, 0);
+     for (auto &v : g_voices) {
+         if (v.paused || v.finished || !v.snd) continue;
+@@ -186,20 +186,12 @@ static void mixCallback(void *, Uint8 *stream, int len) {
+             v.pos += step;
+         }
+     }
+-    int16_t *out = (int16_t *)stream;
++
+     for (int i = 0; i < frames * 2; i++) out[i] = (int16_t)std::max(-32768, std::min(32767, acc[i]));
+-    // DIDJ_AUDIO_DUMP=file.raw: append the mixed output (S16 stereo 44.1 kHz) for offline checks
+-    static FILE *dump = getenv("DIDJ_AUDIO_DUMP") ? fopen(getenv("DIDJ_AUDIO_DUMP"), "wb") : nullptr;
+-    if (dump) fwrite(stream, 1, len, dump);
+ }
+
+ bool audio_init() {
+-    SDL_AudioSpec want{}, have{};
+-    want.freq = OUT_RATE; want.format = AUDIO_S16SYS; want.channels = 2; want.samples = 1024;
+-    want.callback = mixCallback;
+-    g_dev = SDL_OpenAudioDevice(nullptr, 0, &want, &have, 0);
+-    if (!g_dev) { LOG("[audio] SDL_OpenAudioDevice: %s\n", SDL_GetError()); return false; }
+-    SDL_PauseAudioDevice(g_dev, 0);
++    g_dev = true;
+     g_traceAudio = getenv("DIDJ_TRACE_AUDIO") != nullptr;
+     return true;
+ }
+@@ -208,12 +200,12 @@ bool audio_init() {
+ void audio_pump(Emu &e) {
+     if (!g_dev) return;
+     std::vector<Voice> done;
+-    SDL_LockAudioDevice(g_dev);
++
+     for (auto it = g_voices.begin(); it != g_voices.end();) {
+         if (it->finished || it->stopped) { done.push_back(*it); it = g_voices.erase(it); }
+         else ++it;
+     }
+-    SDL_UnlockAudioDevice(g_dev);
++
+     static gaddr msg = 0;
+     for (auto &v : done) {
+         if (v.stopped || !(v.flags & 1) || !v.listener) continue;
+@@ -230,9 +222,9 @@ void audio_pump(Emu &e) {
+ }
+
+ template <class F> static void withVoice(uint32_t id, F f) {
+-    SDL_LockAudioDevice(g_dev);
++
+     for (auto &v : g_voices) if (v.id == id) f(v);
+-    SDL_UnlockAudioDevice(g_dev);
++
+ }
+
+ static uint32_t startAudio(Emu &e, gaddr pathObj, int volume, int pan, gaddr listener, uint32_t payload, uint32_t flags) {
+@@ -244,9 +236,9 @@ static uint32_t startAudio(Emu &e, gaddr pathObj, int volume, int pan, gaddr lis
+     Voice v;
+     v.id = g_nextId++;
+     v.snd = snd; v.volume = volume; v.pan = pan; v.listener = listener; v.payload = payload; v.flags = flags;
+-    SDL_LockAudioDevice(g_dev);
++
+     g_voices.push_back(v);
+-    SDL_UnlockAudioDevice(g_dev);
++
+     return v.id;
+ }
+
+@@ -258,9 +250,9 @@ uint32_t audio_play_file(Emu &e, const std::string &guest) {
+     Voice v;
+     v.id = g_nextId++;
+     v.snd = snd;
+-    SDL_LockAudioDevice(g_dev);
++
+     g_voices.push_back(v);
+-    SDL_UnlockAudioDevice(g_dev);
++
+     return v.id;
+ }
+ void audio_stop_id(uint32_t id) { if (id && g_dev) withVoice(id, [](Voice &v) { v.stopped = true; }); }
+@@ -302,15 +294,15 @@ void hle_register_audio(Emu &e) {
+     };
+     T["_ZN8LeapFrog4Brio9CAudioMPI14IsAudioPlayingEv"] = [](Emu &e) {
+         bool playing = false;
+-        SDL_LockAudioDevice(g_dev);
++
+         for (auto &v : g_voices) if (!v.finished && !v.stopped && !v.paused) playing = true;
+-        SDL_UnlockAudioDevice(g_dev);
++
+         e.ret(playing);
+     };
+     T["_ZN8LeapFrog4Brio9CAudioMPI15SetMasterVolumeEh"] = [](Emu &e) { g_master = A(1) & 0xFF; };
+     T["_ZNK8LeapFrog4Brio9CAudioMPI15GetMasterVolumeEv"] = [](Emu &e) { e.ret(g_master); };
+-    T["_ZN8LeapFrog4Brio9CAudioMPI16PauseAudioSystemEv"] = [](Emu &e) { if (g_dev) SDL_PauseAudioDevice(g_dev, 1); e.ret(0); };
+-    T["_ZN8LeapFrog4Brio9CAudioMPI17ResumeAudioSystemEv"] = [](Emu &e) { if (g_dev) SDL_PauseAudioDevice(g_dev, 0); e.ret(0); };
++    T["_ZN8LeapFrog4Brio9CAudioMPI16PauseAudioSystemEv"] = [](Emu &e) { audioPaused = true; e.ret(0); };
++    T["_ZN8LeapFrog4Brio9CAudioMPI17ResumeAudioSystemEv"] = [](Emu &e) { audioPaused = false; e.ret(0); };
+     T["_ZN8LeapFrog4Brio9CAudioMPI17SetPriorityPolicyEm"] = [](Emu &e) { e.ret(0); };
+     // MIDI (Mobileer engine on hardware): not emulated yet; no shipped title here has .mid files
+     T["_ZN8LeapFrog4Brio9CAudioMPI17AcquireMidiPlayerEhPNS0_14IEventListenerEPh"] = [](Emu &e) { if (A(3)) e.w8(A(3), 1); e.ret(0); };
+diff --git a/src/hle_display.cpp b/src/hle_display.cpp
+index c77e826..0e99ecf 100644
+--- a/src/hle_display.cpp
++++ b/src/hle_display.cpp
+@@ -10,8 +10,8 @@
+ //   YUYV422: packed Y0 U Y1 V
+ #include "hle.h"
+ #include "host.h"
+-#include <SDL.h>
+-#include <SDL_opengl.h>
++#include <gl4esinit.h>
++#include <GL/gl.h>
+ #include <algorithm>
+ #include <map>
+
+diff --git a/src/hle_gles.cpp b/src/hle_gles.cpp
+index 754faac..793f3ab 100644
+--- a/src/hle_gles.cpp
++++ b/src/hle_gles.cpp
+@@ -5,8 +5,8 @@
+ //   (desktop GL has no GL_FIXED vertex arrays)
+ #include "hle.h"
+ #include "host.h"
+-#include <SDL.h>
+-#include <SDL_opengl.h>
++#include <gl4esinit.h>
++#include <GL/gl.h>
+ #include <map>
+ #include <array>
+
+@@ -522,8 +522,8 @@ void hle_register_gles(Emu &e) {
+     // glPointParameter* (GL 1.4 entry points on the host): sizes are in pixels -> window scale
+     typedef void (APIENTRY *PointParamF)(GLenum, GLfloat);
+     typedef void (APIENTRY *PointParamFV)(GLenum, const GLfloat *);
+-    static PointParamF pointParamF = (PointParamF)SDL_GL_GetProcAddress("glPointParameterf");
+-    static PointParamFV pointParamFV = (PointParamFV)SDL_GL_GetProcAddress("glPointParameterfv");
++    static PointParamF pointParamF = (PointParamF)gl4es_GetProcAddress("glPointParameterf");
++    static PointParamFV pointParamFV = (PointParamFV)gl4es_GetProcAddress("glPointParameterfv");
+     auto pointParam = [](uint32_t pname, const float *v) {
+         if (pname == 0x8129) { if (pointParamFV) pointParamFV(pname, v); return; } // DISTANCE_ATTENUATION
+         float f = v[0];
+diff --git a/src/host.h b/src/host.h
+index d52fcd8..94cec50 100644
+--- a/src/host.h
++++ b/src/host.h
+@@ -21,4 +21,5 @@ void host_idle(Emu &e);          // TaskSleep/IsVideoPlaying: present 2D layers
+ void host_poll_input(Emu &e);    // window events + buttons
+ void host_keepalive(Emu &e);     // poll input if no frame was presented for a while
+ void host_shutdown();
++void host_finished();
+ bool writePng(const std::string &path, int w, int h, const uint8_t *rgba);
+diff --git a/src/linux.cpp b/src/linux.cpp
+index 7c036eb..e91a07c 100644
+--- a/src/linux.cpp
++++ b/src/linux.cpp
+@@ -7,7 +7,7 @@
+ #include <cstring>
+ #include <filesystem>
+ #include <fcntl.h>
+-#include <io.h>
++#include <unistd.h>
+ #include <sys/stat.h>
+
+ namespace fs = std::filesystem;
+@@ -101,12 +101,12 @@ static void listDir(GFile *f) {
+     }
+ }
+
+-static bool hostStat(const std::string &host, struct _stat64 &st) {
+-    return !host.empty() && _stat64(host.c_str(), &st) == 0;
++static bool hostStat(const std::string &host, struct stat &st) {
++    return !host.empty() && stat(host.c_str(), &st) == 0;
+ }
+
+ // struct stat64, ARM EABI layout (104 bytes)
+-static void writeStat64(Emu &e, gaddr a, const struct _stat64 &st, bool isDir) {
++static void writeStat64(Emu &e, gaddr a, const struct stat &st, bool isDir) {
+     uint8_t b[104] = {0};
+     auto p32 = [&](int o, uint32_t v) { memcpy(b + o, &v, 4); };
+     auto p64 = [&](int o, uint64_t v) { memcpy(b + o, &v, 8); };
+@@ -127,7 +127,7 @@ static void writeStat64(Emu &e, gaddr a, const struct _stat64 &st, bool isDir) {
+ }
+
+ // old struct stat (kernel_stat), ARM: 64 bytes - used by syscalls 106/107/108
+-static void writeStatOld(Emu &e, gaddr a, const struct _stat64 &st, bool isDir) {
++static void writeStatOld(Emu &e, gaddr a, const struct stat &st, bool isDir) {
+     uint8_t b[64] = {0};
+     auto p32 = [&](int o, uint32_t v) { memcpy(b + o, &v, 4); };
+     auto p16 = [&](int o, uint16_t v) { memcpy(b + o, &v, 2); };
+@@ -148,7 +148,7 @@ static void writeStatOld(Emu &e, gaddr a, const struct _stat64 &st, bool isDir)
+ static int32_t doStat(Emu &e, const std::string &guest, gaddr out, bool old = false) {
+     std::string g = g_vfs.normalize(guest);
+     std::string h = g_vfs.resolve(g, false);
+-    struct _stat64 st{};
++    struct stat st{};
+     bool isMountPoint = false;
+     for (auto &m : g_vfs.mounts) if (m.guest == g) isMountPoint = true;
+     if (!hostStat(h, st)) {
+@@ -156,7 +156,7 @@ static int32_t doStat(Emu &e, const std::string &guest, gaddr out, bool old = fa
+         if (old) writeStatOld(e, out, st, true); else writeStat64(e, out, st, true);
+         return 0;
+     }
+-    bool dir = (st.st_mode & _S_IFDIR) != 0;
++    bool dir = (st.st_mode & S_IFDIR) != 0;
+     if (old) writeStatOld(e, out, st, dir); else writeStat64(e, out, st, dir);
+     return 0;
+ }
+@@ -181,12 +181,12 @@ static int32_t sysOpen(Emu &e, const std::string &path, uint32_t flags) {
+         return -ENOENT_;
+     }
+     if ((flags & O_CREAT_) && (flags & O_EXCL_) && fs::exists(h, ec)) return -EEXIST_;
+-    int hf = _O_BINARY;
+-    switch (flags & O_ACCMODE_) { case 0: hf |= _O_RDONLY; break; case 1: hf |= _O_WRONLY; break; default: hf |= _O_RDWR; }
+-    if (flags & O_CREAT_) hf |= _O_CREAT;
+-    if (flags & O_TRUNC_) hf |= _O_TRUNC;
+-    if (flags & O_APPEND_) hf |= _O_APPEND;
+-    int fd = _open(h.c_str(), hf, _S_IREAD | _S_IWRITE);
++    int hf = 0;
++    switch (flags & O_ACCMODE_) { case 0: hf |= O_RDONLY; break; case 1: hf |= O_WRONLY; break; default: hf |= O_RDWR; }
++    if (flags & O_CREAT_) hf |= O_CREAT;
++    if (flags & O_TRUNC_) hf |= O_TRUNC;
++    if (flags & O_APPEND_) hf |= O_APPEND;
++    int fd = open(h.c_str(), hf, S_IRUSR | S_IWUSR);
+     if (fd < 0) return -EACCES_;
+     GFile *f = new GFile; f->hostfd = fd; f->guestPath = g; f->hostPath = h;
+     int r = allocFd(f);
+@@ -203,7 +203,7 @@ static int32_t sysWriteFd(Emu &e, uint32_t fd, gaddr buf, uint32_t len) {
+     }
+     GFile *f = getFd(fd);
+     if (!f || f->isDir) return -EBADF_;
+-    return _write(f->hostfd, tmp.data(), len);
++    return write(f->hostfd, tmp.data(), len);
+ }
+
+ void linux_syscall(Emu &e) {
+@@ -220,7 +220,7 @@ void linux_syscall(Emu &e) {
+         if (a0 == 0) { r = 0; break; }
+         if (!f || f->isDir) { r = -EBADF_; break; }
+         std::vector<char> tmp(a2);
+-        int n = _read(f->hostfd, tmp.data(), a2);
++        int n = read(f->hostfd, tmp.data(), a2);
+         if (n > 0) e.memcpy_to(a1, tmp.data(), n);
+         r = n < 0 ? -EBADF_ : n;
+         break;
+@@ -240,21 +240,21 @@ void linux_syscall(Emu &e) {
+         GFile *f = getFd(a0);
+         if (a0 <= 2) { r = 0; break; }
+         if (!f) { r = -EBADF_; break; }
+-        if (f->hostfd >= 0) _close(f->hostfd);
++        if (f->hostfd >= 0) close(f->hostfd);
+         delete f; g_fds[a0] = nullptr; r = 0;
+         break;
+     }
+     case 19: { // lseek
+         GFile *f = getFd(a0);
+         if (!f || f->isDir) { r = -EBADF_; break; }
+-        r = (int32_t)_lseeki64(f->hostfd, (int32_t)a1, a2);
++        r = (int32_t)lseek(f->hostfd, (int32_t)a1, a2);
+         break;
+     }
+     case 140: { // _llseek(fd, hi, lo, *result, whence)
+         GFile *f = getFd(a0);
+         if (!f || f->isDir) { r = -EBADF_; break; }
+         int64_t off = ((int64_t)a1 << 32) | a2;
+-        int64_t res = _lseeki64(f->hostfd, off, a4);
++        int64_t res = lseek(f->hostfd, off, a4);
+         if (res < 0) { r = -EINVAL_; break; }
+         e.w32(a3, (uint32_t)res); e.w32(a3 + 4, (uint32_t)(res >> 32));
+         r = 0;
+@@ -265,7 +265,7 @@ void linux_syscall(Emu &e) {
+     case 197: case 108: { // fstat64, fstat
+         GFile *f = getFd(a0);
+         if (a0 <= 2) {
+-            struct _stat64 st{};
++            struct stat st{};
+             if (nr == 108) { writeStatOld(e, a1, st, false); e.w16(a1 + 8, 020620); }
+             else { writeStat64(e, a1, st, false); e.w32(a1 + 16, 020620); }
+             r = 0; break;
+@@ -276,7 +276,7 @@ void linux_syscall(Emu &e) {
+     }
+     case 33: { // access
+         std::string g = e.rstr(a0);
+-        struct _stat64 st;
++        struct stat st;
+         r = hostStat(g_vfs.resolve(g, false), st) ? 0 : -ENOENT_;
+         break;
+     }
+@@ -342,10 +342,10 @@ void linux_syscall(Emu &e) {
+         if (!(a3 & MAP_ANON_)) {
+             GFile *f = getFd(a4);
+             if (!f || f->isDir) { r = -EBADF_; break; }
+-            int64_t save = _lseeki64(f->hostfd, 0, SEEK_CUR);
+-            _lseeki64(f->hostfd, (int64_t)a5 * 4096, SEEK_SET);
+-            _read(f->hostfd, e.g2h(addr, a1), a1);
+-            _lseeki64(f->hostfd, save, SEEK_SET);
++            int64_t save = lseek(f->hostfd, 0, SEEK_CUR);
++            lseek(f->hostfd, (int64_t)a5 * 4096, SEEK_SET);
++            read(f->hostfd, e.g2h(addr, a1), a1);
++            lseek(f->hostfd, save, SEEK_SET);
+         }
+         r = (int32_t)addr;
+         break;
+diff --git a/src/main.cpp b/src/main.cpp
+index c583065..028c8b1 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -239,6 +239,7 @@ int main(int argc, char **argv) {
+     LOG("--- HLE calls ---\n");
+     for (auto &t : emu.thunks)
+         if (t.calls) LOG("%8u %s %s\n", t.calls, t.fn ? "   " : "(stub)", t.pretty.c_str());
++    if (emu.exitCode == 0) host_finished();
+     host_shutdown();
+     return emu.exitCode;
+ }

@@ -34,17 +34,23 @@ public class NativeHandheldProcess implements AutoCloseable {
     private final ExecutorService commands = Executors.newSingleThreadExecutor();
     private final Listener listener;
     private final AtomicFile checkpoint;
+    private final boolean realtimeAudio;
     private volatile boolean closed;
     private volatile Process process;
     private int[] latest;
     private boolean dirty;
 
     public NativeHandheldProcess(File state, Listener listener) {
+        realtimeAudio = false;
         checkpoint = new AtomicFile(state);
         this.listener = listener;
     }
 
-    public NativeHandheldProcess(Listener listener) {
+    public NativeHandheldProcess(Listener listener) { this(listener, false); }
+
+    /** Wall-clock mixers already pace their own PCM and must keep the frame pipe draining. */
+    public NativeHandheldProcess(Listener listener, boolean realtimeAudio) {
+        this.realtimeAudio = realtimeAudio;
         this.checkpoint = null;
         this.listener = listener;
     }
@@ -94,6 +100,7 @@ public class NativeHandheldProcess implements AutoCloseable {
         IntBuffer words = null;
         AudioTrack track = null;
         boolean audioAvailable = true;
+        PendingAudio pending = realtimeAudio ? new PendingAudio() : null;
         try {
             while (!closed) {
                 int type = in.read();
@@ -129,7 +136,8 @@ public class NativeHandheldProcess implements AutoCloseable {
                             try {
                                 if (track == null) track = audioTrack();
                                 if (track.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) track.play();
-                                int written = track.write(pcm, 0, size, AudioTrack.WRITE_BLOCKING);
+                                int written = pending == null ? track.write(pcm, 0, size, AudioTrack.WRITE_BLOCKING)
+                                        : pending.write(track, pcm, size);
                                 if (written < 0) throw new IllegalStateException("AudioTrack error " + written);
                             } catch (RuntimeException e) {
                                 audioAvailable = false;
@@ -145,6 +153,7 @@ public class NativeHandheldProcess implements AutoCloseable {
                     }
                     case 'P':
                         if (track != null) { track.pause(); track.flush(); }
+                        if (pending != null) pending.clear();
                         break;
                     case 'S':
                         if (checkpoint == null) throw new IOException("Unexpected machine checkpoint");
@@ -164,6 +173,27 @@ public class NativeHandheldProcess implements AutoCloseable {
             }
         } finally {
             if (track != null) track.release();
+        }
+    }
+
+    private static final class PendingAudio {
+        // Less than 190 ms of stereo PCM. Keep recent audio if Android stalls for longer.
+        private final byte[] data = new byte[32768];
+        private int size;
+
+        void clear() { size = 0; }
+
+        int write(AudioTrack track, byte[] pcm, int count) {
+            int keep = Math.min(size, data.length - count);
+            if (keep != size) System.arraycopy(data, size - keep, data, 0, keep);
+            System.arraycopy(pcm, 0, data, keep, count);
+            size = keep + count;
+            int written = track.write(data, 0, size, AudioTrack.WRITE_NON_BLOCKING);
+            if (written > 0) {
+                size -= written;
+                System.arraycopy(data, written, data, 0, size);
+            }
+            return written;
         }
     }
 

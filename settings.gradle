@@ -233,6 +233,10 @@ if (providers.gradleProperty('zaurusProbe').orNull == 'true') {
     include ':zaurus-probe'
     project(':zaurus-probe').projectDir = file('engines/zaurus/bridge')
 }
+if (providers.gradleProperty('didjProbe').orNull == 'true') {
+    include ':didj-probe'
+    project(':didj-probe').projectDir = file('engines/didj/bridge')
+}
 if (providers.gradleProperty('bbkProbe').orNull == 'true') {
     include ':bbk-probe'
     project(':bbk-probe').projectDir = file('engines/bbk/bridge')

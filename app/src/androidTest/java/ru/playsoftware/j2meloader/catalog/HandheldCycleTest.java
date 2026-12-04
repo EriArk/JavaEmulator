@@ -96,6 +96,25 @@ public class HandheldCycleTest {
         }
     }
 
+    @Test public void didjFirmwareGameAndBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.DIDJ_PROBE);
+        File dir=new File(files,"didj");
+        File game=new File(dir,"POW.lfp");
+        Assume.assumeTrue(game.isFile());
+        ExternalLibrary.PackageProvider provider=ExternalLibrary.packageProvider(79);
+        for (File f:Objects.requireNonNull(dir.listFiles())) {
+            if (!f.getName().startsWith("DIDJ-0x000E")) continue;
+            Uri uri=Uri.fromFile(f);
+            assertFalse(HandheldFormat.detect(c,uri,f.getName()).contains(79));
+            provider.installSystemFile(c,uri,null);
+        }
+        Uri uri=Uri.fromFile(game);
+        assertEquals(Collections.singleton(79),HandheldFormat.detect(c,uri,game.getName()));
+        provider.install(c,uri);
+        provider.install(c,uri);
+        verifyInstalledArchive(79,"didj","game.didj");
+    }
+
     @Test public void zaurusPackagesFirmwareAndBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.ZAURUS_PROBE);
         File dir = new File(files,"zaurus");

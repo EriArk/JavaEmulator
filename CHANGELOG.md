@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - LeapFrog Didj
+
+**Unreleased, private ARM64 build.** Added a Didj shelf with game icons from the original packages, installation of system LFPs, and native game execution. JetPack Heroes reached gameplay on Retroid. The game uses the shared overlay, digital controller mapping and per-game data. [Checks and availability](docs/checks/2026-12-04-didj.md)
+
 ## 2026-12-04 - Sharp Zaurus SL-C3000
 
 **Unreleased, private Retroid build.** Added native Qtopia game import, a firmware picker, stylus and controller input and per-game resume. Library backups store the occupied areas of the 4 GB Microdrive. Same and zTappy ran on Retroid. [Checks and screenshots](docs/checks/2026-12-04-zaurus.md)
