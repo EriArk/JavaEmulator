@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - RockIt Twist firmware research
+
+**Local research.** Verified six system packages and added a reproducible ARM reset probe. The installed game bundle is still needed to test Nom-Nom. [Findings and media layout](docs/checks/2026-12-04-rockit-twist.md)
+
 ## 2026-12-04 - BREW shared extensions and BlackBerry release startup
 
 **Unreleased.** BREW can find a required renderer in another installed handset package. This fixes the black screen in Mario Andretti Racing 3D v342 when Swerve is installed. BlackBerry games retain the Android callbacks for timing, input, frames, artwork and audio in minified builds. [Game checks](docs/checks/2026-12-04-andretti-blackberry.md)
