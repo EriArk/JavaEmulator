@@ -20,8 +20,11 @@ git -C wpr checkout -q --detach FETCH_HEAD
 git -C wpr apply --ignore-space-change "$src/wpr.patch"
 mkdir runner
 cp "$src"/{Probe.csproj,Launch.cs,AndroidManifest.xml} runner/
+dotnet_root=$(dirname "$(readlink -f "$(command -v dotnet)")")
+core_ref=$(find "$dotnet_root/packs/Microsoft.NETCore.App.Ref" -path '*/ref/net8.0/mscorlib.dll' | sort -V | tail -1)
+test -f "$core_ref"
 dotnet publish runner/Probe.csproj -c Release -r android-arm64 -m:1 \
-    -p:SolutionDir="$work/wpr/Src/" -p:RuntimeIdentifiers=android-arm64 \
+    -p:CoreReferenceDir="$(dirname "$core_ref")" -p:SolutionDir="$work/wpr/Src/" -p:RuntimeIdentifiers=android-arm64 \
     -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" \
     -p:RestoreSources=https://api.nuget.org/v3/index.json
 mkdir -p "$(dirname "$output")"

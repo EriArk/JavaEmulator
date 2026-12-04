@@ -89,9 +89,13 @@ public class Open : Activity
                 var references = Directory.CreateTempSubdirectory("xna-ref-");
                 try
                 {
-                    using (var input = typeof(Open).Assembly.GetManifestResourceStream("AbyssME.WinPhone.FNA.dll")!)
-                    using (var output = File.Create(Path.Combine(references.FullName, "FNA.dll")))
+                    foreach (var name in new[] { "FNA.dll", "mscorlib.dll", "System.Runtime.dll" })
+                    {
+                        using var input = typeof(Open).Assembly.GetManifestResourceStream("AbyssME.WinPhone." + name)
+                            ?? throw new InvalidDataException("Missing reference assembly " + name);
+                        using var output = File.Create(Path.Combine(references.FullName, name));
                         input.CopyTo(output);
+                    }
                     new ApplicationPatcher(references.FullName).Patch(staging, _ => { }, CancellationToken.None);
                 }
                 finally { references.Delete(true); }

@@ -16,6 +16,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="$(SolutionDir)ThirdParty/fna/bin/$(Configuration)/net8.0/$(RuntimeIdentifier)/FNA.dll" LogicalName="AbyssME.WinPhone.FNA.dll" />
+    <EmbeddedResource Include="$(CoreReferenceDir)/mscorlib.dll;$(CoreReferenceDir)/System.Runtime.dll" LogicalName="AbyssME.WinPhone.%(Filename)%(Extension)" />
     <ProjectReference Include="$(SolutionDir)Core/WPR/WPR.csproj" />
     <ProjectReference Include="$(SolutionDir)JavaBindings/Org.Libsdl.App/Org.Libsdl.App.csproj" />
     <AndroidNativeLibrary Include="$(SolutionDir)UI/WPR.UI.Android/Libraries/arm64-v8a/lib*.so" Exclude="$(SolutionDir)UI/WPR.UI.Android/Libraries/arm64-v8a/libVkLayer*.so">
