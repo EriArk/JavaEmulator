@@ -638,6 +638,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 80: return R.string.platform_files_explorer;
             case 79: return R.string.platform_files_didj;
             case 78: return R.string.platform_files_zaurus;
+            case 89: return R.string.platform_files_nspire;
             case 77: return R.string.platform_files_wqx;
             case 76: return R.string.platform_files_bbk;
             case 74: return R.string.platform_files_spmp8000;
@@ -736,7 +737,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         } else if (!platformHome && platform == 76) {
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); pickBbkFirmware(); });
-        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73 || platform == 74 || platform == 77 || platform == 78 || platform == 79 || platform == 80)) {
+        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73 || platform == 74 || platform == 77 || platform == 78 || platform == 79 || platform == 80 || platform == 89)) {
             int selectedPlatform = platform;
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); pickHandheldFiles(selectedPlatform, true, null); });
@@ -1771,6 +1772,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 89 ? getString(R.string.library_nspire_import_hint)
                 : platform == 88 ? getString(R.string.library_motomagx_import_hint)
                 : platform == 87 ? getString(R.string.library_motoezx_import_hint)
                 : platform == 86 ? getString(R.string.library_prizm_import_hint)

@@ -350,6 +350,8 @@
     <string name="platform_files_explorer">Add an Explorer game package (.lf2, .lfp or extracted game ZIP). For shared resources, add your Explorer Firmware Base LFP or a ZIP containing LF/Base.</string>
     <string name="platform_files_didj">Add the Didj firmware, Brio and Base_lib system LFPs. Add Fonts and the factory Avatar LFP for games with a character picker. You can also import a prepared firmware ZIP. Add games as LFPs, cartridge images (.didj) or ZIPs.</string>
     <string name="platform_files_zaurus">Add the SL-C3000 NAND backup (SYSTC300.DBK) and the complete HDD1 archive (.tar, .tar.gz or .tgz) with its factory seed. Add Qtopia games in IPK or ZIP format.</string>
+    <string name="library_nspire_import_hint">Choose a TI-Nspire game document (.tns) or a ZIP containing one document.</string>
+    <string name="platform_files_nspire">Install a matching CX-family boot ROM and Firebird NAND flash image. A blank CX II CAS flash also needs its .tcc2 operating system.</string>
     <string name="platform_files_wqx">Install the NC1020 system ROM (obj_lu.bin). Add a flash image (.fls) or a ZIP containing one. In the dictionary, use Games for built-in games or Apps for installed programs.</string>
     <string name="platform_files_bbk">Install the 8.BIN font and E.BIN operating system for your BBK model. Add a GAM game or a ZIP containing one game.</string>
     <string name="platform_files_lavax">Add a LAV program, a playable PAC package, or a ZIP containing the program and its companion folders. No firmware is required.</string>

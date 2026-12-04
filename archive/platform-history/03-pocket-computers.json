@@ -844,6 +844,58 @@
           "article": "卡西欧的 Prizm 系列图形计算器用彩色屏幕区分同一张图上的多条曲线。游戏作者也利用颜色，让角色在背景中更醒目，让玩家更容易辨认棋子。通过安装原生扩展程序，学生可以用计算器的方向键和功能键，在课余时间玩专门为这种小屏幕设计的游戏。"
         }
       }
+    },
+    {
+      "id": "nspire",
+      "device": "TI-Nspire CX II CAS",
+      "year": "2019",
+      "maker": "Texas Instruments",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/nspire.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://education.ti.com/en/products/calculators/graphing-calculators/ti-nspire-cx-ii-cas",
+        "https://www.ticalc.org/pub/nspire/lua/games/"
+      ],
+      "specs": {
+        "display": "320 × 240 px",
+        "input": "Touchpad / keypad",
+        "software": "TI-Nspire documents"
+      },
+      "copy": {
+        "en": {
+          "headline": "A game in a math document",
+          "article": "On a TI-Nspire CX II CAS, a document can hold a graph, an algebra problem or a game. Its color display has room for a board and scores, while a thumb on the touchpad moves between squares. Authors used the built-in Lua environment to fit graphics and controls into an ordinary calculator document. A student could send that file over USB, open My Documents and play using the same keys they used in class."
+        },
+        "ru": {
+          "headline": "Игра в документе по математике",
+          "article": "На TI-Nspire CX II CAS в одном документе мог оказаться график, пример по алгебре или игра. Авторы рисовали поле и считали очки на Lua. Документ передавали по USB, открывали через «Мои документы» и двигали фишки теми же клавишами, которыми решали задачи на уроке."
+        },
+        "es": {
+          "headline": "Un juego entre los apuntes",
+          "article": "En la TI-Nspire CX II CAS un documento podía contener una gráfica o un juego escrito en Lua. Se enviaba por USB y se abría desde Mis documentos. Las mismas teclas de clase servían para mover las fichas en el tablero."
+        },
+        "pt-BR": {
+          "headline": "Um jogo no caderno de matemática",
+          "article": "Na TI-Nspire CX II CAS, um documento podia guardar um gráfico ou um jogo em Lua. O aluno transferia o arquivo por USB, abria a pasta de documentos e movia as peças com as mesmas teclas usadas nas aulas."
+        },
+        "fr": {
+          "headline": "Un jeu dans un devoir de maths",
+          "article": "Sur la TI-Nspire CX II CAS, un document pouvait contenir une courbe ou un jeu écrit en Lua. Une fois le fichier transféré par USB, on ouvrait le dossier des documents et on déplaçait les pièces avec les touches utilisées en classe."
+        },
+        "de": {
+          "headline": "Ein Spiel im Matheheft",
+          "article": "Ein Dokument auf dem TI-Nspire CX II CAS konnte eine Kurve oder ein Lua-Spiel enthalten. Nach der Übertragung per USB öffnete man die Datei im Dokumentenordner. Über das Touchpad und die Tasten des Rechners ließen sich die Spielfiguren bewegen."
+        },
+        "ja": {
+          "headline": "数学の文書で遊ぶ",
+          "article": "TI-Nspire CX II CAS の文書には、グラフのほかに Lua で書かれたゲームも保存できた。USB で転送し、文書一覧から開けば、授業で使うキーとタッチパッドで駒を動かせた。"
+        },
+        "zh-CN": {
+          "headline": "数学文档里的游戏",
+          "article": "在 TI-Nspire CX II CAS 上，一份文档既可以保存函数图像，也可以装下用 Lua 编写的游戏。通过 USB 把它传到计算器，在文档列表里打开，就能用上课时的按键和触控板移动棋子。"
+        }
+      }
     }
   ]
 }

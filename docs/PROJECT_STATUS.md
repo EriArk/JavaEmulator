@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## TI-Nspire document games (2026-12-04)
+
+The private combined ARM64 tester has **89 of 93 planned platforms, with four remaining**. Shelf 89 imports TI-Nspire game documents and supports the CX II CAS calculator with its own OS, per-game NAND, automatic resume, keypad and directional controller mapping. The Retroid ran 2048, Classical Snake, Color Tetris, Minesweeper and Flappy Bird. Nspire Reversi reaches its title and reports an unavailable Lua graphics method when entering player selection. [Game screens, firmware and device checks](checks/2026-12-04-nspire.md#cx-ii-cas-document-games)
+
 ## Motorola MotoMAGX (2026-12-04)
 
-The private ARM64 tester has **88 of 93 planned platforms, with five remaining**. The MotoMAGX shelf imports MGX and PEP games, extracts their icons and uses each title's handset key bindings when supplied. [Packages, device checks and limits](checks/2026-12-04-motomagx.md).
+The preceding private ARM64 tester had **88 of 93 planned platforms**. The MotoMAGX shelf imports MGX and PEP games, extracts their icons and uses each title's handset key bindings when supplied. [Packages, device checks and limits](checks/2026-12-04-motomagx.md).
 
 ## Motorola MotoEZX (2026-12-04)
 
@@ -68,9 +72,9 @@ The Didj build brought the private Retroid catalog to 79 platforms. JetPack Hero
 
 The SL-C3000 shelf installs native Qtopia games, shares imported system files across the library, and saves each game’s RAM, NAND and disk. Same and zTappy reached interactive game boards. [Device checks](checks/2026-12-04-zaurus.md) · [Platform queue](PLATFORM_ISSUES.md)
 
-## TI-Nspire CX (2026-12-04)
+## First-generation TI-Nspire CX probe (2026-12-04)
 
-Firebird ran an ARM diagnostic on Retroid. The first-generation CX system update, Boot2, writable flash and five native game files are ready for private testing. The Boot1 reset ROM is still needed for OS boot and game verification. [Evidence and inputs](checks/2026-12-04-nspire.md)
+Firebird ran an ARM diagnostic on Retroid. The first-generation CX system update, Boot2, writable flash and five native game files are ready for private testing. The first-generation Boot1 reset ROM is still needed to verify those native games. [Evidence and inputs](checks/2026-12-04-nspire.md)
 
 ## Wenquxing NC1020 (2026-12-04)
 

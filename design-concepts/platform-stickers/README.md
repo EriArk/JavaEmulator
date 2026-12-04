@@ -126,3 +126,5 @@ The Wenquxing NC1020 sticker is an original ImageGen illustration based on the [
 | Casio Prizm / fx-CG | [Sticker](prizm.webp) | [Front of the Casio fx-CG50](https://commons.wikimedia.org/wiki/File:Casio_fx-CG50_Front.jpg) | Quinticdot, CC BY 4.0. Cropped and background removed. |
 | Motorola MotoEZX | [Sticker](motoezx.webp) | [Motorola ROKR E6 with stylus](https://commons.wikimedia.org/wiki/File:Motorola_ROKR_E6.png) | AnVuong1222004, CC BY-SA 4.0. Resized and padded. The sticker retains the same license. |
 | Motorola MotoMAGX | [Motorola ROKR Z6](motomagx.webp) | [Motorola ROKR Z6](https://commons.wikimedia.org/wiki/File:Motorola_ROKR_Z6.jpg) | Alx 91, CC BY-SA 2.5. Cropped and background removed. |
+
+| TI-Nspire | [CX II CAS sticker](nspire.webp) | [TiNspireCXiiCAS.jpg](https://commons.wikimedia.org/wiki/File:TiNspireCXiiCAS.jpg) | Prezi2, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Background removed, cropped and resized. The derivative uses the same license. |

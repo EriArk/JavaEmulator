@@ -1,0 +1,8 @@
+TI-Nspire emulator: Firebird, by the Firebird contributors. GNU General Public
+License version 3. See assets/licenses/GPL-3.0.txt for the license text.
+Source: https://github.com/nspire-emus/firebird/tree/f75e590fd43365654ea2bbe6683f15b54e57abfb
+gif-h is public domain. The Android integration and LCD callback are available
+in engines/nspire in https://github.com/EriArk/JavaEmulator.
+TI-Nspire CX II CAS photograph by Prezi2, cropped, masked and resized.
+https://commons.wikimedia.org/wiki/File:TiNspireCXiiCAS.jpg
+Photo and derivative: https://creativecommons.org/licenses/by-sa/4.0/

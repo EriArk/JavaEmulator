@@ -49,6 +49,12 @@ public final class PlatformControls {
             row(b('7',"Home"), b('9',"Pause"), b(KEY_SOFT_LEFT,"Hint"), b('5',"Brightness")));
     private static final PlatformControls ZAURUS = new PlatformControls("zaurus", true,
             row(b(KEY_FIRE,"OK"), b(KEY_SOFT_RIGHT,"Cancel")), row(b(KEY_SOFT_LEFT,"Menu"), b('5',"Space")));
+    private static final PlatformControls NSPIRE = new PlatformControls("nspire", true,
+            row(b(KEY_FIRE,"Enter"), b(APP1,"Esc"), b(APP2,"Tab")),
+            row(b(APP3,"Home"), b(APP4,"Menu"), b(F1,"Doc")),
+            row(b(F2,"Ctrl"), b(DELETE,"Del"), b(32,"Space")),
+            row(b('7',"7"), b('8',"8"), b('9',"9")), row(b('4',"4"), b('5',"5"), b('6',"6")),
+            row(b('1',"1"), b('2',"2"), b('3',"3")), row(b('0',"0")));
     private static final PlatformControls WQX = new PlatformControls("wqx", true,
             row(b(KEY_FIRE,"Enter"), b(KEY_SOFT_RIGHT,"Esc")), row(b('9',"Games"), b('7',"Apps")),
             row(b(KEY_SOFT_LEFT,"F1"), b('5',"F4")), row(b('*',"PgUp"), b('#',"PgDn")));
@@ -288,6 +294,7 @@ public final class PlatformControls {
             case "explorer": return EXPLORER;
             case "didj": return DIDJ;
             case "zaurus": return ZAURUS;
+            case "nspire": return NSPIRE;
             case "wqx": return WQX;
             case "bbk": return BBK;
             case "lavax": return LAVA;
@@ -339,6 +346,15 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '#');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
+        }
+        if (platform == NSPIRE) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, APP1);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, APP2);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, APP4);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, APP3);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, F2);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, F1);
         }
         if (platform == MOTOMAGX) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);

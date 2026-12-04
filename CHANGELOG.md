@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - TI-Nspire
+
+**Private ARM64 tester build.** Added a TI-Nspire library for calculator game documents. Import a TNS or single-document ZIP alongside a matching boot ROM and NAND image. The CX II CAS receives the game through its normal USB document service. Its keypad works with touch and remappable controllers, and reopening a game restores its own calculator session. [Retroid checks](docs/checks/2026-12-04-nspire.md#cx-ii-cas-document-games)
+
 ## 2026-12-04 - Motorola MotoMAGX
 
 **Private ARM64 tester build.** Added a MotoMAGX library for native Motorola keypad games. MGX, PEP and wrapped packages retain their artwork. Games can use their original SDL button assignments, virtual handset keys and remappable controllers. [Retroid checks](docs/checks/2026-12-04-motomagx.md).

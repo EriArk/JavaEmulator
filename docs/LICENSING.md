@@ -2,6 +2,10 @@
 
 The [December 1 release audit](checks/2026-12-01-public-platform-audit.md) maps the public 0.9.0 Beta 2 package and the outstanding distribution work. Historical private-build notes below refer to their original configurations.
 
+## TI-Nspire development module
+
+The private debug module builds the GPLv3 [Firebird interpreter](https://github.com/nspire-emus/firebird/tree/f75e590fd43365654ea2bbe6683f15b54e57abfb) with its public-domain gif-h dependency. The build uses the project's headless frontend and excludes the upstream Qt UI and KDE icons. The module carries a source and license notice. The CX II CAS sticker is adapted from Prezi2's photograph under CC BY-SA 4.0. Boot ROMs, NAND images, TI updates and games are imported by the user. Public APK distribution of this module has not been enabled. [Build recipe](../engines/nspire/README.md) · [Photo attribution](../design-concepts/platform-stickers/README.md)
+
 ## Motorola MotoMAGX development module
 
 The private ARM64 guest reuses the Linux handset runtime and SDL 1.2.15. The [guest staging script](../engines/gp2x/motomagx/stage.py) lists the community binaries taken from the MotoFan zLibs distribution, including libjpeg, FreeType, libmad, libmodplug and SDL extensions. Binary-to-source correspondence and redistribution preparation remain open. The repository contains the new launcher, import code and compatibility helpers. Game packages and the combined guest image stay in private test storage. The cropped [ROKR Z6 photograph](https://commons.wikimedia.org/wiki/File:Motorola_ROKR_Z6.jpg) by Alx 91 retains its [CC BY-SA 2.5 license](https://creativecommons.org/licenses/by-sa/2.5/).
