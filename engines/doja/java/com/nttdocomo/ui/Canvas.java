@@ -28,6 +28,8 @@ public abstract class Canvas extends Frame {
         if (direct == null) direct = new Graphics(buffer.getGraphics(),this::repaint,drawing);
         else direct.setTarget(buffer.getGraphics());
         callback = new Graphics(buffer.getGraphics(),null,null);
+        direct.owner = this;
+        callback.owner = this;
     }
     public Graphics getGraphics() {
         drawing.lock();

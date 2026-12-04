@@ -322,6 +322,8 @@ The EZplus shelf imports KJX packages and uses the shared controls and game sett
 
 ## DoJa shooters and Star i-appli on Retroid (2026-11-29, private combined build)
 
+The December 4 private build runs Futari Tennis through a serve and opens Zuma Quick for GREE through its connection prompt. A playable Zuma round still requires a working game service. [Results and screenshots](checks/2026-12-04-doja-games.md)
+
 The supplied yaku, thshot and tohoSINMA JAM/JAR pairs reached gameplay on the DoJa shelf with captured Android audio. Their checks cover new 2D drawing operations, textured primitives and sampled effects. Shelf 50 separately runs the publisher's Star FullApp edition of Treasure Getter with shared controls, platform history and isolated scratchpad storage. MiniApps and broader Star compatibility remain open. [Device evidence](checks/2026-11-29-i-appli.md)
 
 ## Tapwave Zodiac on Retroid (2026-11-29, private combined build)

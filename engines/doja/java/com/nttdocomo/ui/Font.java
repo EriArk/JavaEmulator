@@ -15,5 +15,7 @@ public final class Font {
     }
     public static Font getDefaultFont() { return new Font(javax.microedition.lcdui.Font.getDefaultFont()); }
     public int getHeight() { return base.getHeight(); }
+    public int getAscent() { return base.getBaselinePosition(); }
+    public int stringWidth(String text) { return base.stringWidth(text); }
     public int getWidth(String s) { return base.stringWidth(s); }
 }

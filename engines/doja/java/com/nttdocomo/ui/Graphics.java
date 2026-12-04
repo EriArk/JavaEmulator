@@ -1,7 +1,38 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.nttdocomo.ui;
 
-public final class Graphics extends com.nttdocomo.ui.graphics3d.PolygonRenderer {
+import com.mascotcapsule.micro3d.v3.Effect3D;
+import com.mascotcapsule.micro3d.v3.FigureLayout;
+import com.nttdocomo.opt.ui.j3d.PrimitiveArray;
+import com.nttdocomo.opt.ui.j3d.Texture;
+
+public final class Graphics extends com.nttdocomo.ui.graphics3d.PolygonRenderer implements com.nttdocomo.opt.ui.j3d.Graphics3D {
+    private final FigureLayout layout = new FigureLayout();
+    private final Effect3D effect = new Effect3D();
+    private final com.mascotcapsule.micro3d.v3.Graphics3D renderer = new com.mascotcapsule.micro3d.v3.Graphics3D();
+    private android.graphics.Rect clip3D;
+    private Texture texture;
+    public void setClipRect3D(int x, int y, int w, int h) { clip3D = new android.graphics.Rect(x,y,x+w,y+h); }
+    public void setScreenCenter(int x, int y) { layout.setCenter(x, y); }
+    public void setScreenView(int w, int h) { layout.setParallelSize(w, h); }
+    public void enableSemiTransparent(boolean enable) { effect.setSemiTransparentEnabled(enable); }
+    public void setPrimitiveTextureArray(Texture value) { texture = value; }
+    public void setPrimitiveTexture(int index) {
+        if (index != 0) throw new IndexOutOfBoundsException("No texture at " + index);
+    }
+    public void renderPrimitives(PrimitiveArray primitives, int attributes) {
+        int x = g.getClipX(), y = g.getClipY(), w = g.getClipWidth(), h = g.getClipHeight();
+        try {
+            if (clip3D != null) g.clipRect(clip3D.left, clip3D.top, clip3D.width(), clip3D.height());
+            renderer.bind(g);
+            try {
+                primitives.render(renderer, texture, layout, effect, attributes);
+                renderer.flush();
+            } finally { renderer.release(g); }
+        } finally { g.setClip(x,y,w,h); }
+    }
+    public void flush() { /* Each primitive batch is presented before returning to 2D drawing. */ }
+
     @Override
     protected android.graphics.Canvas renderTarget() { return g.getCanvas(); }
 
@@ -46,10 +77,50 @@ public final class Graphics extends com.nttdocomo.ui.graphics3d.PolygonRenderer 
                 0x008000,0x008080,0x800000,0x800080,0x808000,0xc0c0c0};
         return 0xff000000 | colors[i];
     }
+    Frame owner;
+    public void clearRect(int x, int y, int width, int height) {
+        int color = g.getColor();
+        g.setColorAlpha(owner == null ? 0xffffffff : owner.background);
+        g.fillRect(x, y, width, height);
+        g.setColorAlpha(color);
+    }
+    private boolean colorPictographs;
+    public void setPictoColorEnabled(boolean enabled) { colorPictographs = enabled; }
+    public void drawImage(Image image, int[] affine) {
+        android.graphics.Matrix matrix = new android.graphics.Matrix();
+        matrix.setValues(new float[]{affine[0]/4096f, affine[1]/4096f, affine[2]/4096f,
+                affine[3]/4096f, affine[4]/4096f, affine[5]/4096f, 0, 0, 1});
+        android.graphics.Canvas canvas = g.getCanvas();
+        int save = canvas.save();
+        try { canvas.concat(matrix); drawImage(image, 0, 0); }
+        finally { canvas.restoreToCount(save); }
+    }
     public void fillRect(int x,int y,int w,int h) { g.fillRect(x,y,w,h); }
     public void drawRect(int x,int y,int w,int h) { g.drawRect(x,y,w,h); }
     public void drawLine(int x,int y,int x2,int y2) { g.drawLine(x,y,x2,y2); }
-    public void drawString(String text,int x,int y) { g.drawString(text,x,y,g.BASELINE | g.LEFT); }
+    public void drawString(String text,int x,int y) {
+        if (colorPictographs || !containsPictograph(text)) {
+            g.drawString(text,x,y,g.BASELINE | g.LEFT);
+            return;
+        }
+        // Tint the glyph mask in monochrome mode, including Android colour-font glyphs.
+        android.graphics.Paint ink = new android.graphics.Paint();
+        ink.setColorFilter(new android.graphics.PorterDuffColorFilter(g.getColor(),
+                android.graphics.PorterDuff.Mode.SRC_IN));
+        android.graphics.Canvas canvas = g.getCanvas();
+        int layer = canvas.saveLayer(null, ink);
+        try { g.drawString(text,x,y,g.BASELINE | g.LEFT); }
+        finally { canvas.restoreToCount(layer); }
+    }
+    private static boolean containsPictograph(String text) {
+        for (int i = 0; i < text.length();) {
+            int cp = text.codePointAt(i);
+            if (Character.getType(cp) == Character.PRIVATE_USE || (cp >= 0x1f000 && cp <= 0x1faff))
+                return true;
+            i += Character.charCount(cp);
+        }
+        return false;
+    }
     public void drawImage(Image image,int x,int y) { drawImage(image,x,y,0,0,image.getWidth(),image.getHeight()); }
     public void drawImage(Image image,int x,int y,int sx,int sy,int w,int h) {
         if (image.getAlpha() == 255) {

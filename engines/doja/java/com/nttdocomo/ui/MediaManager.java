@@ -20,11 +20,21 @@ public final class MediaManager {
         public void dispose() { unuse(); }
     }
     public static MediaImage getImage(String name) {
+        return image(name, null);
+    }
+    public static MediaImage getImage(byte[] bytes) {
+        return image(null, bytes.clone());
+    }
+    private static MediaImage image(String name, byte[] bytes) {
         return new MediaImage() {
             private Image image;
             public void use() throws ConnectionException {
                 if (image != null) return;
                 try {
+                    if (bytes != null) {
+                        image = new Image(javax.microedition.lcdui.Image.createImage(bytes, 0, bytes.length));
+                        return;
+                    }
                     String path = name.startsWith("resource://") ? name.substring(11) : name;
                     image = new Image(javax.microedition.lcdui.Image.createImage(path));
                 } catch (IOException e) { throw new ConnectionException(1, e.getMessage()); }

@@ -5,6 +5,8 @@ import javax.microedition.lcdui.Font;
 
 public class Frame {
     private final String[] labels = {"", ""};
+    int background = 0xffffffff;
+    public void setBackground(int color) { background = color; }
     final Surface surface = new Surface();
     public final int getWidth() { return surface.getWidth(); }
     public final int getHeight() { return surface.getHeight(); }

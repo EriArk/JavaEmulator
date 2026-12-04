@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - DoJa timers and graphics startup
+
+Futari Tennis now serves and animates the ball on Retroid. Zuma Quick for GREE now reaches its own network prompt, where progress depends on the GREE service. Verified in the private combined build. [Game checks](docs/checks/2026-12-04-doja-games.md)
+
 ## 2026-12-04 - Early iPhone OS rotation
 
 The Android host now resizes the game picture and touch area when an iPhone app changes orientation at runtime. Duck Hunt Crazy 1.6 fills the available width in either Android orientation with the default fit setting. Verified in the private Retroid build. [Before and after](docs/checks/2026-12-04-iphone-rotation.md)
