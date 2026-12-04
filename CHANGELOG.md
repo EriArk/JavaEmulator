@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-04**. This is not a claim that all
+local/private build records through **2026-12-05**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-05 — ExEn audio in Beta 5
+
+The ARM64 release and combined tester handle ExEn melody duration and tempo changes, retry interrupted audio output and play at a higher default level. Previous save states remain readable. [Game checks and compatibility limits](docs/checks/2026-12-05-exen-audio.md)
 
 ## 2026-12-04 — Test build storage
 

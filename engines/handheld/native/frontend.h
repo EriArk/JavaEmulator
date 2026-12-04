@@ -98,15 +98,22 @@ static void video(const void *data, unsigned w, unsigned h, size_t pitch) {
 }
 
 static bool start_audio(void) {
-    AAudioStreamBuilder *builder = NULL;
-    if (AAudio_createStreamBuilder(&builder) != AAUDIO_OK) return false;
-    AAudioStreamBuilder_setSampleRate(builder, RATE);
-    AAudioStreamBuilder_setChannelCount(builder, 2);
-    AAudioStreamBuilder_setFormat(builder, AAUDIO_FORMAT_PCM_I16);
-    AAudioStreamBuilder_setUsage(builder, AAUDIO_USAGE_GAME);
-    aaudio_result_t result = AAudioStreamBuilder_openStream(builder, &audio);
-    AAudioStreamBuilder_delete(builder);
-    if (result == AAUDIO_OK && AAudioStream_requestStart(audio) == AAUDIO_OK) return true;
+    aaudio_result_t result = AAUDIO_OK;
+    if (!audio) {
+        AAudioStreamBuilder *builder = NULL;
+        result = AAudio_createStreamBuilder(&builder);
+        if (result == AAUDIO_OK) {
+            AAudioStreamBuilder_setSampleRate(builder, RATE);
+            AAudioStreamBuilder_setChannelCount(builder, 2);
+            AAudioStreamBuilder_setFormat(builder, AAUDIO_FORMAT_PCM_I16);
+            AAudioStreamBuilder_setUsage(builder, AAUDIO_USAGE_GAME);
+            result = AAudioStreamBuilder_openStream(builder, &audio);
+            AAudioStreamBuilder_delete(builder);
+        }
+    }
+    if (result == AAUDIO_OK) result = AAudioStream_requestStart(audio);
+    if (result == AAUDIO_OK) return true;
+    __android_log_print(ANDROID_LOG_WARN, CORE_TAG, "Audio start: %s", AAudio_convertResultToText(result));
     if (audio) AAudioStream_close(audio);
     audio = NULL;
     return false;
@@ -126,7 +133,11 @@ static size_t pcm(const int16_t *samples, size_t frames) {
         }
         int written = AAudioStream_write(audio, converted, n, 30000000);
         if (written <= 0) {
-            if (written == AAUDIO_ERROR_DISCONNECTED) { AAudioStream_close(audio); audio = NULL; start_audio(); }
+            if (written < 0 && written != AAUDIO_ERROR_TIMEOUT) {
+                __android_log_print(ANDROID_LOG_WARN, CORE_TAG, "Audio write: %s", AAudio_convertResultToText(written));
+                AAudioStream_close(audio);
+                audio = NULL;
+            }
             break;
         }
         i += written;
@@ -181,6 +192,7 @@ static void *loop(void *arg) {
     (void)arg;
     int64_t deadline = now();
     bool playing = false;
+    int64_t retry_audio_at = 0;
 #ifdef FRONTEND_FLASH_IMAGE
     int64_t next_flush = deadline + 2000000000LL;
 #endif
@@ -188,14 +200,15 @@ static void *loop(void *arg) {
         if (atomic_load(&paused)) {
             if (playing && audio) { AAudioStream_requestPause(audio); AAudioStream_requestFlush(audio); }
             playing = false;
+            retry_audio_at = 0;
             memset(minimum_ticks, 0, sizeof(minimum_ticks));
             nanosleep(&(struct timespec){0, 5000000}, NULL);
             deadline = now();
             continue;
         }
-        if (!playing) {
-            if (audio) AAudioStream_requestStart(audio); else start_audio();
-            playing = true;
+        if ((!playing || !audio) && now() >= retry_audio_at) {
+            playing = start_audio();
+            retry_audio_at = now() + 1000000000LL;
         }
         pthread_mutex_lock(&core_lock);
 #ifdef FRONTEND_DIRECT_CORE

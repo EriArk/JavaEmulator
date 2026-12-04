@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include <limits.h>
+#include <sys/system_properties.h>
 #include <math.h>
 #include <zlib.h>
 #include <stdint.h>
@@ -29,54 +30,22 @@ extern const uint32_t *exen_lcd(unsigned *,unsigned *);
 extern size_t exen_capacity(void), exen_save(uint8_t *,size_t);
 
 enum { MAX_STATE = 64 << 20, BLOCK = RATE / 60 };
-typedef struct {
-    uint8_t events[8192];
-    uint32_t length, offset, samples, phase, increment, balance, volume;
-} Voice;
-static Voice voice;
+#include "melody.h"
 static struct { uint32_t elapsed60, previous; } clock_state;
 static const char *identity;
-static bool loaded;
+static bool loaded, trace_melodies;
 
-void exen_silence(void) { memset(&voice,0,sizeof voice); }
-void exen_melody(const uint8_t *bytes,size_t length) {
-    exen_silence();
-    voice.length = length < sizeof voice.events ? length : sizeof voice.events;
-    memcpy(voice.events,bytes,voice.length);
-    voice.balance = 128;
-    voice.volume = 5200;
-}
-static void next_note(void) {
-    static const unsigned durations[] = {192,128,96,64,48,32,24,16,12,8,6,4,3,2};
-    while (voice.offset + 2 <= voice.length) {
-        unsigned op = voice.events[voice.offset++], arg = voice.events[voice.offset++];
-        unsigned duration = durations[arg % 14];
-        switch (op) {
-            case 0: voice.offset = voice.length; return;
-            case 130: voice.offset = voice.length; return;
-            case 132: voice.volume = arg * 41; continue;
-            case 133: voice.balance = arg; continue;
-        }
-        if (op >= 128) continue;
-        voice.samples = (uint64_t)duration * 15 * RATE / 1000;
-        voice.increment = (uint32_t)(440.0 * exp2(((int)op - 69) / 12.0) * 4294967296.0 / RATE);
-        return;
+void exen_melody(const uint8_t *bytes, size_t length) {
+    if (trace_melodies) {
+        __android_log_print(ANDROID_LOG_INFO, CORE_TAG, "playMelody bytes=%zu first=%02x %02x",
+                length, length ? bytes[0] : 0, length > 1 ? bytes[1] : 0);
     }
+    load_melody(bytes, length);
 }
 static void render_audio(void) {
-    int16_t samples[BLOCK*2];
-    for (int i=0;i<BLOCK;i++) {
-        if (!voice.samples) next_note();
-        int v = 0;
-        if (voice.samples) {
-            voice.samples--;
-            voice.phase += voice.increment;
-            v = (voice.phase >> 31) ? (int)voice.volume : -(int)voice.volume;
-        }
-        samples[2*i] = voice.balance > 128 ? 0 : v;
-        samples[2*i+1] = voice.balance < 128 ? 0 : v;
-    }
-    pcm(samples,BLOCK);
+    int16_t samples[BLOCK * 2];
+    synthesize(samples, BLOCK);
+    pcm(samples, BLOCK);
 }
 static bool write_atomic(const char *file,const char *tmp,const void *data,size_t len) {
     FILE *f = fopen(tmp,"wb");
@@ -98,6 +67,10 @@ static bool open_game(const char *path,const char *dir) {
     if (chdir(dir)) return false;
     identity=strrchr(dir,'/');
     if (!identity || strlen(++identity)!=64) return false;
+    char trace[PROP_VALUE_MAX] = {0};
+    __system_property_get("log.tag.AbyssExEn", trace);
+    trace_melodies = !strcmp(trace, "DEBUG") || !strcmp(trace, "D");
+    if (trace_melodies) __android_log_print(ANDROID_LOG_INFO, CORE_TAG, "Tracing game melody calls");
     clock_state.elapsed60=clock_state.previous=0;
     exen_silence();
     return loaded=exen_open(path);
@@ -140,10 +113,10 @@ JNIEXPORT jint JNICALL JNI_METHOD(geometry)(JNIEnv *env,jclass cls) { return ato
 typedef struct {
     char magic[8], game[64];
     uint32_t display, length, elapsed60, previous;
-    Voice sound;
 } Header;
 static bool checkpoint(bool save) {
     Header h={0};
+    const size_t fields = sizeof(Voice) - offsetof(Voice, length);
     bool ok=false;
     const char *path="slot.exnstate", *tmp="slot.exnstate.tmp";
     if (save) {
@@ -151,12 +124,14 @@ static bool checkpoint(bool save) {
         if (!capacity || capacity>MAX_STATE) return false;
         uint8_t *data=malloc(capacity);
         if (!data) return false;
-        memcpy(h.magic,"EXEN-H01",8); memcpy(h.game,identity,64);
+        memcpy(h.magic,"EXEN-H02",8); memcpy(h.game,identity,64);
         h.display=atomic_load(&geometry); h.length=exen_save(data,capacity);
-        h.elapsed60=clock_state.elapsed60; h.previous=clock_state.previous; h.sound=voice;
+        h.elapsed60=clock_state.elapsed60; h.previous=clock_state.previous;
         gzFile f=gzopen(tmp,"wb1");
         if (f) {
-            ok=h.length && gzwrite(f,&h,sizeof h)==sizeof h && gzwrite(f,data,h.length)==(int)h.length;
+            ok=h.length && gzwrite(f,&h,sizeof h)==sizeof h && gzwrite(f,&voice.length,fields)==(int)fields
+                && gzwrite(f,voice.events,voice.length)==(int)voice.length
+                && gzwrite(f,data,h.length)==(int)h.length;
             if (gzclose(f)!=Z_OK) ok=false;
             ok=ok && !rename(tmp,path);
         }
@@ -165,10 +140,24 @@ static bool checkpoint(bool save) {
     } else {
         gzFile f=gzopen(path,"rb");
         if (!f) return false;
-        if (gzread(f,&h,sizeof h)==sizeof h && !memcmp(h.magic,"EXEN-H01",8) && !memcmp(h.game,identity,64)
+        Voice sound = {0};
+        bool header_ok = gzread(f,&h,sizeof h)==sizeof h;
+        bool legacy = header_ok && !memcmp(h.magic,"EXEN-H01",8);
+        bool sound_ok = false;
+        if (legacy) {
+            // H01 stored 8192 event bytes and the seven fields preceding tempo_ms.
+            size_t old_fields = offsetof(Voice, tempo_ms) - offsetof(Voice, length);
+            sound.tempo_ms = 15;
+            sound_ok = gzread(f,sound.events,8192)==8192 &&
+                gzread(f,&sound.length,old_fields)==(int)old_fields && sound.length<=8192;
+        } else if (header_ok && !memcmp(h.magic,"EXEN-H02",8)) {
+            sound_ok = gzread(f,&sound.length,fields)==(int)fields && sound.length<=UINT16_MAX &&
+                gzread(f,sound.events,sound.length)==(int)sound.length;
+        }
+        if (sound_ok && sound.tempo_ms > 0 && sound.tempo_ms <= 1875 && !memcmp(h.game,identity,64)
                 && h.display==(unsigned)atomic_load(&geometry) && h.length>2048 && h.length<=MAX_STATE
-                && h.sound.length<=sizeof h.sound.events && h.sound.offset<=h.sound.length
-                && h.sound.balance <= 255 && h.sound.volume <= 10455 && h.elapsed60<=60000*60) {
+                && sound.length<=UINT16_MAX && sound.offset<=sound.length
+                && sound.balance <= 255 && sound.volume <= 10455 && h.elapsed60<=60000*60) {
             uint8_t *data=malloc(h.length);
             uint8_t end;
             ok=data && gzread(f,data,h.length)==(int)h.length && gzread(f,&end,1)==0 && gzeof(f)
@@ -176,7 +165,7 @@ static bool checkpoint(bool save) {
             free(data);
         }
         gzclose(f);
-        if (ok) { voice=h.sound; clock_state.elapsed60=h.elapsed60; clock_state.previous=h.previous; present(); }
+        if (ok) { voice=sound; clock_state.elapsed60=h.elapsed60; clock_state.previous=h.previous; present(); }
     }
     return ok;
 }

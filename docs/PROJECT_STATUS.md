@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-04.** Verification dates are recorded per section.
+**Last updated: 2026-12-05.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## ExEn audio (2026-12-05)
+
+The Beta 5 ARM64 hotfix corrects interrupted melodies, retries audio output after errors and raises ExEn’s output by 6 dB. Crazy Cobra and Nightmare Buster produced audio on Retroid and in the signed public build on an Android phone emulator. The tested Banjo-Kazooie edition issued no melody calls during the check. [Games, measurements and save checks](checks/2026-12-05-exen-audio.md)
 
 ## Maintainer test builds (2026-12-04)
 
