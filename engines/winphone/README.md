@@ -17,3 +17,19 @@ Stage the aligned output at `build/wp7/assets/wp7/engine.apk` in the combined ch
 ## Source and distribution
 
 The original adapter is GPL-3.0-only. The patch modifies WPR ([MIT notice](runner/WPR-LICENSE.txt)) and its FNA fork ([Microsoft Public License](runner/FNA-LICENSE.txt)). The referenced source revision also includes prebuilt Android native libraries and third-party bindings. Public binary distribution requires a component-by-component source and notice review. Games, build products and signing material are separate from this adapter.
+
+## Native Windows Phone 8 host check
+
+The [native overlay](native/wpr-wp8.patch) targets the ARM WinRT runner in [Hcode91/WPR-droid](https://github.com/Hcode91/WPR-droid/tree/4846306b7d056069f80064dd55fbfd5fae587ff9). The Linux probe uses .NET 8 and Unicorn. Its build is independent of the WP7 Android payload. The upstream MIT notice is in [runner/WPR-LICENSE.txt](runner/WPR-LICENSE.txt).
+
+From the repository root, run the following with a game package and two new output directories. The unpacker also accepts native XAPs and APPXs. For a bundle it selects the ARM application by manifest and preserves each resource package separately.
+
+```sh
+engines/winphone/native/build-probe.sh /scratch/wp8-runner
+entry=$(python3 engines/winphone/native/unpack.py game.appxbundle /scratch/wp8-game) || exit 1
+WPR_SCREENSHOT=/scratch/frame.png:100 WPR_WATCHDOG=120 dotnet \
+  /scratch/wp8-runner/Tools/Wp8/Wp8Probe/bin/Release/net8.0/WPR.Wp8Probe.dll \
+  "$entry" 15000000000
+```
+
+For recorded touch input set `WPR_TAPS='120,1160,60;240,1080,710'`. Each entry gives the presentation number and the touch coordinates in the captured frame. The game's presentation count, screenshot and audio submissions appear under execution. The probe also exercises synthetic callbacks after the guest run. See the [original package checks](../../docs/checks/2026-12-04-winphone8.md).

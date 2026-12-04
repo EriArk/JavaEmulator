@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Native Windows Phone 8 (2026-12-04)
+
+On Linux, the original Reaper XAP reached its menu and responded to Start. Bloons TD 5 and reVC entered their XAML startup paths and stopped before presenting a frame. The supplied 2150 A.D. XNA package reached the first mining mission in standalone WPR on a virtual Android phone. Native Windows Phone 8 still awaits Android library integration. [Package checks and engine changes](checks/2026-12-04-winphone8.md)
+
 ## OpenPandora host check (2026-12-04)
 
 The original Raptor PND reached a flight scene with game audio on a Linux PC. A guest SDL change restored the game's 256-color palette. Android integration and device checks remain open. The private launcher has **90 of 96** named roadmap platforms after counting three implemented former candidates in the plan. [Host capture and supplied files](checks/2026-12-04-openpandora.md) · [Roadmap reconciliation](PLATFORM_ISSUES.md)

@@ -1,0 +1,646 @@
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/CrtRuntime.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/CrtRuntime.cs
+index 471842b..44b5a8b 100644
+--- a/Src/Engine/WPR.Engine.Wp8Native/Runtime/CrtRuntime.cs
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/CrtRuntime.cs
+@@ -1845,6 +1845,17 @@ namespace WPR.Wp8Native
+ 
+                 Return(handle);
+             };
++            // The Win32 and CRT entry points share their six ARM arguments.
++            _handlers["CreateThread"] = () =>
++            {
++                if (Arg(2) == 0)
++                {
++                    Files.LastError = 87;
++                    Return(0);
++                    return;
++                }
++                _handlers["_beginthreadex"]();
++            };
+         }
+ 
+         /// <summary>
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/GuestThreads.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/GuestThreads.cs
+index 72ab65e..bb91d36 100644
+--- a/Src/Engine/WPR.Engine.Wp8Native/Runtime/GuestThreads.cs
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/GuestThreads.cs
+@@ -205,7 +205,11 @@ namespace WPR.Wp8Native
+             return true;
+         }
+ 
+-        private void OnThreadExit() => FinishCurrentThread(_cpu.RegRead(Arm.UC_ARM_REG_R0));
++        private void OnThreadExit()
++        {
++            long exitCode = _cpu.RegRead(Arm.UC_ARM_REG_R0);
++            _stubs.ReleaseThreadFiber(() => FinishCurrentThread(exitCode));
++        }
+ 
+         /// <summary>
+         /// Ends the current thread with <paramref name="exitCode"/> and hands the CPU on; stops the run
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/HStringHeap.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/HStringHeap.cs
+index 596178d..f057cb2 100644
+--- a/Src/Engine/WPR.Engine.Wp8Native/Runtime/HStringHeap.cs
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/HStringHeap.cs
+@@ -6,10 +6,8 @@ namespace WPR.Wp8Native
+     /// Allocates and reads WinRT strings inside emulated memory.
+     /// </summary>
+     /// <remarks>
+-    /// An HSTRING is an opaque handle, so its representation is ours to choose. A pointer
+-    /// to <c>[length:UINT32][UTF-16 chars, null terminated]</c> lets
+-    /// <c>WindowsGetStringRawBuffer</c> hand back an interior pointer without copying,
+-    /// which is what callers expect of it.
++    /// ARM Windows SDK clients may read the flags, length and character pointer directly.
++    /// Both owned strings and stack-backed references use the guest ABI header.
+     ///
+     /// Both the import stubs and the WinRT objects need to make strings - a property
+     /// getter returning a path is doing exactly what <c>WindowsCreateString</c> does - so
+@@ -26,7 +24,7 @@ namespace WPR.Wp8Native
+         /// The image will pass back things that are not strings at all - a discovery object
+         /// standing in for an unimplemented property gets handed over as though it were one.
+         /// Reading a length out of that yields its vtable pointer, a nonsense length that
+-        /// turns the next copy or scan loop into a hang. Anything not issued here is
++        /// turns the next copy or scan loop into a hang. Anything that is neither owned nor a valid reference is
+         /// treated as the empty string instead.
+         /// </remarks>
+         private readonly HashSet<long> _issued = new();
+@@ -43,42 +41,77 @@ namespace WPR.Wp8Native
+         public long Create(byte[] utf16)
+         {
+             int lengthInChars = utf16.Length / 2;
+-            long handle = _emulator.AllocateHeap(4 + utf16.Length + 2);
++            long handle = _emulator.AllocateHeap(checked(24 + utf16.Length + 2));
+             if (handle == 0)
+             {
+                 return 0;
+             }
+ 
+-            _emulator.WriteUInt32(handle, (uint)lengthInChars);
++            _emulator.WriteUInt32(handle, 0);
++            _emulator.WriteUInt32(handle + 4, (uint)lengthInChars);
++            _emulator.WriteUInt32(handle + 16, (uint)(handle + 24));
++            _emulator.WriteUInt32(handle + 20, 1);
+             if (utf16.Length > 0)
+             {
+-                _emulator.WriteMemory(handle + 4, utf16);
++                _emulator.WriteMemory(handle + 24, utf16);
+             }
+ 
+-            _emulator.WriteMemory(handle + 4 + utf16.Length, [0, 0]);
++            _emulator.WriteMemory(handle + 24 + utf16.Length, [0, 0]);
+             _issued.Add(handle);
+             return handle;
+         }
+ 
+-        public bool IsKnown(long handle) => _issued.Contains(handle);
+-
+-        public byte[] Read(long handle)
++        // C++/WinRT may construct an HSTRING reference directly on the ARM stack.
++        // Its 32-bit header contains flags, length, two reserved words and a UTF-16 pointer.
++        private bool TryBuffer(long handle, out long buffer, out uint length)
+         {
+-            if (!_issued.Contains(handle))
++            buffer = 0;
++            length = 0;
++            if (_issued.Contains(handle))
+             {
+-                return [];
++                length = _emulator.ReadUInt32(handle + 4);
++                buffer = handle + 24;
++                return length <= SaneLengthLimit;
+             }
++            if (handle == 0 || (handle & 3) != 0 || handle > uint.MaxValue - 19 ||
++                _emulator.ReadUInt32(handle, 0) != 1) return false;
++            uint count = _emulator.ReadUInt32(handle + 4, uint.MaxValue);
++            long chars = _emulator.ReadUInt32(handle + 16, 0);
++            long end = chars + 2L * count;
++            if (chars == 0 || (chars & 1) != 0 || count > SaneLengthLimit || end + 2 > 1L << 32)
++                return false;
++            for (long at = chars; at < end + 2;)
++            {
++                var region = _emulator.QueryRegion(at);
++                if (region.State != ArmEmulator.MemCommit || region.Protect == ArmEmulator.PageNoAccess ||
++                    region.Base + region.Size <= at) return false;
++                at = region.Base + region.Size;
++            }
++            Span<byte> terminator = stackalloc byte[2];
++            try { _emulator.ReadMemory(end, terminator); }
++            catch (CpuMemoryException) { return false; }
++            if (terminator[0] != 0 || terminator[1] != 0) return false;
++            buffer = chars;
++            length = count;
++            return true;
++        }
+ 
+-            int lengthInChars = (int)_emulator.ReadUInt32(handle);
+-            return lengthInChars is <= 0 or > SaneLengthLimit
+-                ? []
+-                : _emulator.ReadMemory(handle + 4, lengthInChars * 2);
++        public bool IsKnown(long handle) => TryBuffer(handle, out _, out _);
++
++        public long Duplicate(long handle) =>
++            handle == 0 || _issued.Contains(handle) ? handle :
++            TryBuffer(handle, out _, out _) ? Create(Read(handle)) : 0;
++
++        public byte[] Read(long handle)
++        {
++            return TryBuffer(handle, out long buffer, out uint length) && length > 0
++                ? _emulator.ReadMemory(buffer, checked((int)length * 2)) : [];
+         }
+ 
+         public string ReadText(long handle) => Encoding.Unicode.GetString(Read(handle));
+ 
+         /// <summary>Number of UTF-16 code units in a handle, zero for anything unrecognised.</summary>
+-        public uint LengthOf(long handle) => _issued.Contains(handle) ? _emulator.ReadUInt32(handle) : 0;
++        public uint LengthOf(long handle) => TryBuffer(handle, out _, out uint length) ? length : 0;
+ 
+         /// <summary>
+         /// Pointer to the characters of a handle. A null or unrecognised handle still owes
+@@ -86,9 +119,9 @@ namespace WPR.Wp8Native
+         /// </summary>
+         public long BufferOf(long handle)
+         {
+-            if (_issued.Contains(handle))
++            if (TryBuffer(handle, out long buffer, out _))
+             {
+-                return handle + 4;
++                return buffer;
+             }
+ 
+             if (_empty == 0)
+@@ -96,7 +129,7 @@ namespace WPR.Wp8Native
+                 _empty = Create([]);
+             }
+ 
+-            return _empty + 4;
++            return _empty + 24;
+         }
+     }
+ }
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/HostStubs.FiberStorage.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/HostStubs.FiberStorage.cs
+new file mode 100644
+index 0000000..a962d0b
+--- /dev/null
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/HostStubs.FiberStorage.cs
+@@ -0,0 +1,86 @@
++namespace WPR.Wp8Native
++{
++    public sealed partial class HostStubs
++    {
++        // Each cooperative guest thread runs its primary fiber. The WP8 runtime has 128 FLS slots.
++        private sealed record FiberSlot(long Destructor, Dictionary<int, long> Values);
++        private readonly HashSet<int> _releasingFiberSlots = new();
++        private readonly Dictionary<int, FiberSlot> _fiberSlots = new();
++
++        private void RegisterFiberStorage()
++        {
++            _handlers["FlsAlloc"] = () =>
++            {
++                for (int i = 0; i < 128; i++)
++                {
++                    if (!_releasingFiberSlots.Contains(i) && _fiberSlots.TryAdd(i, new FiberSlot(Arg(0), new())))
++                    {
++                        Return(i);
++                        return;
++                    }
++                }
++                Files.LastError = 8;
++                Return(uint.MaxValue);
++            };
++            _handlers["FlsSetValue"] = () =>
++            {
++                if (!LookupFiberSlot(out var slot)) return;
++                slot.Values[_emulator.CurrentThreadId] = Arg(1);
++                Return(1);
++            };
++            _handlers["FlsGetValue"] = () =>
++            {
++                if (!LookupFiberSlot(out var slot)) return;
++                Files.LastError = 0;
++                Return(slot.Values.GetValueOrDefault(_emulator.CurrentThreadId));
++            };
++            _handlers["FlsFree"] = () =>
++            {
++                if (!LookupFiberSlot(out var slot)) return;
++                int index = (int)Arg(0);
++                _fiberSlots.Remove(index);
++                _releasingFiberSlots.Add(index);
++                long caller = _emulator.ReturnAddress;
++                var cleanup = new Queue<(long, long)>();
++                if (slot.Destructor != 0)
++                    foreach (long value in slot.Values.Values)
++                        if (value != 0) cleanup.Enqueue((slot.Destructor, value));
++                RunFiberCleanup(cleanup, () =>
++                {
++                    _releasingFiberSlots.Remove(index);
++                    Return(1);
++                    _emulator.ContinueAt(caller);
++                });
++            };
++            _emulator.GuestThreadAbandoned += thread =>
++            {
++                foreach (var slot in _fiberSlots.Values) slot.Values.Remove(thread);
++            };
++        }
++
++        private bool LookupFiberSlot(out FiberSlot slot)
++        {
++            if (_fiberSlots.TryGetValue((int)Arg(0), out slot!)) return true;
++            Files.LastError = 87;
++            Return(0);
++            return false;
++        }
++
++        internal void ReleaseThreadFiber(Action done)
++        {
++            var cleanup = new Queue<(long, long)>();
++            foreach (var slot in _fiberSlots.Values)
++                if (slot.Values.Remove(_emulator.CurrentThreadId, out long value) && value != 0 && slot.Destructor != 0)
++                    cleanup.Enqueue((slot.Destructor, value));
++            RunFiberCleanup(cleanup, done);
++        }
++
++        private void RunFiberCleanup(Queue<(long Destructor, long Value)> cleanup, Action done)
++        {
++            if (cleanup.TryDequeue(out var next))
++                _emulator.CallEmulated("FLS destructor", next.Destructor, [next.Value], () => RunFiberCleanup(cleanup, done));
++            else
++                done();
++        }
++    }
++}
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/HostStubs.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/HostStubs.cs
+index 23de993..ef7cc88 100644
+--- a/Src/Engine/WPR.Engine.Wp8Native/Runtime/HostStubs.cs
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/HostStubs.cs
+@@ -440,8 +440,8 @@ namespace WPR.Wp8Native
+                 ["WindowsCreateStringReference"] = () => CreateHString(Arg(0), (int)Arg(1), Arg(3)),
+                 ["WindowsDeleteString"] = () => Return(0),   // immutable and never freed
+ 
+-                // Sharing the original is safe for the same reason.
+-                ["WindowsDuplicateString"] = () => WriteOutPointer(Arg(1), Arg(0)),
++                // A reference can point into a guest stack frame; its duplicate must own the text.
++                ["WindowsDuplicateString"] = () => WriteOutPointer(Arg(1), _strings.Duplicate(Arg(0))),
+ 
+                 ["WindowsGetStringLen"] = () => Return(_strings.LengthOf(Arg(0))),
+ 
+@@ -533,6 +533,7 @@ namespace WPR.Wp8Native
+             };
+             HashSet<string> beforeFiles = [.. _handlers.Keys];
+             Files.RegisterInto(_handlers);
++            RegisterFiberStorage();
+             // Every file call is timed: on a phone the local folder is on shared storage, where one
+             // open costs about a millisecond, and a title's periodic save is felt as a stall.
+             foreach (string name in _handlers.Keys.Where(k => !beforeFiles.Contains(k)).ToList())
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/ModuleLoader.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/ModuleLoader.cs
+index 6bcbc83..4bd8aaa 100644
+--- a/Src/Engine/WPR.Engine.Wp8Native/Runtime/ModuleLoader.cs
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/ModuleLoader.cs
+@@ -1198,7 +1198,8 @@ namespace WPR.Wp8Native
+             }
+             if (path is null || IsSystemDll(name))
+             {
+-                if (allowSystem && _systemModules.ContainsKey(name))
++                if (allowSystem && (_systemModules.ContainsKey(name) ||
++                    (!hasPath && name.Equals("combase.dll", StringComparison.OrdinalIgnoreCase))))
+                 {
+                     finish(SystemModuleHandle(name), 0);
+                     return;
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/ModuleLoaderImports.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/ModuleLoaderImports.cs
+index 8adccb2..f79f438 100644
+--- a/Src/Engine/WPR.Engine.Wp8Native/Runtime/ModuleLoaderImports.cs
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/ModuleLoaderImports.cs
+@@ -106,6 +106,16 @@ namespace WPR.Wp8Native
+             _handlers["GetModuleHandleW"] = () => ReturnModuleHandle(Arg(0) == 0 ? null : _emulator.ReadUtf16String(Arg(0), 520));
+             _handlers["GetModuleHandleA"] = () => ReturnModuleHandle(Arg(0) == 0 ? null : _frame.ReadNarrowString(Arg(0), 520));
+ 
++            _handlers["RtlPcToFileHeader"] = () =>
++            {
++                long handle = _emulator.ModuleHandleByAddress(Arg(0));
++                if (Arg(1) != 0)
++                {
++                    _emulator.WriteUInt32(Arg(1), (uint)handle);
++                }
++                Return(handle);
++            };
++
+             // BOOL GetModuleHandleExW(DWORD flags, LPCWSTR nameOrAddress, HMODULE* out): as
+             // GetModuleHandle, adding a reference unless UNCHANGED_REFCOUNT, pinning with PIN, and
+             // looking up by an address inside the module with FROM_ADDRESS. PIN together with
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/VccorlibLibrary.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/VccorlibLibrary.cs
+index fb28328..98c2136 100644
+--- a/Src/Engine/WPR.Engine.Wp8Native/Runtime/VccorlibLibrary.cs
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/VccorlibLibrary.cs
+@@ -18,6 +18,81 @@ namespace WPR.Wp8Native
+     /// </remarks>
+     public sealed partial class HostStubs
+     {
++        private long _weakControlTable;
++
++        // vccorlib120 passes the weak-reference field offset first and the object size second.
++        // Guest AddRef/Release code accesses the ARM control block directly.
++        private void AllocateCountedObject()
++        {
++            long offset = Arg(0), size = Arg(1);
++            if (offset + 4 > size || (offset & 3) != 0)
++            {
++                Return(0);
++                return;
++            }
++
++            long instance = AllocateZeroedBlock(size);
++            long control = instance == 0 ? 0 : AllocateZeroedBlock(20);
++            if (control == 0)
++            {
++                if (instance != 0) _emulator.FreeHeap(instance);
++                Return(0);
++                return;
++            }
++            if (_weakControlTable == 0)
++            {
++                (string Name, Action Call)[] slots = [
++                    ("QueryInterface", () =>
++                    {
++                        long self = Arg(0), output = Arg(2);
++                        Guid iid = _emulator.ReadGuid(Arg(1));
++                        bool supports = iid == new Guid("00000000-0000-0000-c000-000000000046") ||
++                                        iid == new Guid("00000037-0000-0000-c000-000000000046");
++                        if (output == 0) { Return(0x80004003); return; }
++                        WriteOut(output, supports ? self : 0);
++                        if (supports) WriteOut(self + 4, _emulator.ReadUInt32(self + 4) + 1);
++                        Return(supports ? 0 : 0x80004002);
++                    }),
++                    ("AddRef", () =>
++                    {
++                        uint count = _emulator.ReadUInt32(Arg(0) + 4) + 1;
++                        WriteOut(Arg(0) + 4, count);
++                        Return(count);
++                    }),
++                    ("Release", () =>
++                    {
++                        long self = Arg(0);
++                        uint count = _emulator.ReadUInt32(self + 4) - 1;
++                        if (count == 0) _emulator.FreeHeap(self);
++                        else WriteOut(self + 4, count);
++                        Return(count);
++                    }),
++                    ("Resolve", () =>
++                    {
++                        long self = Arg(0), result = Arg(2);
++                        if (result == 0) { Return(0x80004003); return; }
++                        WriteOut(result, 0);
++                        long target = _emulator.ReadUInt32(self + 12);
++                        if (target == 0 || (int)_emulator.ReadUInt32(self + 8) <= 0) { Return(0); return; }
++                        long caller = _emulator.ReturnAddress;
++                        CallMethod("IWeakReference target QueryInterface", target, 0, [Arg(1), result],
++                            () => _emulator.ContinueAt(caller));
++                    })];
++                _weakControlTable = _emulator.AllocateHeap(slots.Length * 4);
++                for (int i = 0; i < slots.Length; i++)
++                {
++                    long method = _emulator.RegisterVtableMethod("IWeakReference::" + slots[i].Name, slots[i].Call);
++                    WriteOut(_weakControlTable + i * 4, ArmEmulator.ThumbEntry(method));
++                }
++            }
++            WriteOut(control, _weakControlTable);
++            WriteOut(control + 4, 1);
++            WriteOut(control + 8, 1);
++            WriteOut(control + 12, instance);
++            WriteOut(instance + offset, control);
++            Return(instance);
++        }
++
+         private const string Pl = "@Platform@@";
+ 
+         /// <summary>Size of a Platform::Exception on ARM, as the images allocate it.</summary>
+@@ -88,6 +163,18 @@ namespace WPR.Wp8Native
+                 Return(SOk);
+             });
+ 
++            Add($"?Allocate@Heap@Details{Pl}SAPAXII@Z", AllocateCountedObject);
++            Add($"?ReleaseTarget@ControlBlock@Details{Pl}AAAXXZ", () =>
++            {
++                long target = _emulator.ReadUInt32(Arg(0) + 12);
++                WriteOut(Arg(0) + 12, 0);
++                if (target != 0 && _emulator.ReadUInt32(Arg(0)) == _weakControlTable)
++                {
++                    _emulator.FreeHeap(target);
++                }
++                Return(0);
++            });
++
+             // The four base constructors: vccorlib's each install their own vtable at this+0 and
+             // return this; the derived class's constructor replaces it straight after.
+             foreach ((string ctor, string runtimeClass) in new[]
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/WinRtAppModel.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/WinRtAppModel.cs
+index add577c..b51005e 100644
+--- a/Src/Engine/WPR.Engine.Wp8Native/Runtime/WinRtAppModel.cs
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/WinRtAppModel.cs
+@@ -27,6 +27,7 @@ namespace WPR.Wp8Native
+             private void RegisterAppModel()
+             {
+                 RegisterCoreApplication();
++                RegisterXamlApplication();
+             }
+ 
+             private void RegisterSystem()
+@@ -37,6 +38,7 @@ namespace WPR.Wp8Native
+                 RegisterAudioRouting();
+                 RegisterNetwork();
+                 RegisterGlobalization();
++                RegisterDeviceInformation();
+             }
+ 
+             // -----------------------------------------------------------------------------------
+@@ -45,6 +47,26 @@ namespace WPR.Wp8Native
+ 
+             private readonly List<long> _exitingHandlers = new();
+ 
++            private void RegisterDeviceInformation()
++            {
++                const string ns = "Windows.Security.ExchangeActiveSyncProvisioning.";
++                const string name = ns + "EasClientDeviceInformation";
++                var device = Class(name, [
++                    I(Manual(ns + "IEasClientDeviceInformation", new Guid("54dfd981-1968-4ca3-b958-e595d16505eb"),
++                        ["get_Id() : Guid", "get_OperatingSystem() : String", "get_FriendlyName() : String",
++                         "get_SystemManufacturer() : String", "get_SystemProductName() : String", "get_SystemSku() : String"]),
++                        ("get_OperatingSystem", c => c.RetStr("Windows Phone")),
++                        ("get_FriendlyName", c => c.RetStr("AbyssME")),
++                        ("get_SystemManufacturer", c => c.RetStr("")),
++                        ("get_SystemProductName", c => c.RetStr("AbyssME")),
++                        ("get_SystemSku", c => c.RetStr(""))),
++                    I(Manual(ns + "IEasClientDeviceInformation2", new Guid("ffb35923-bb26-4d6a-81bc-165aee0ad754"),
++                        ["get_SystemHardwareVersion() : String", "get_SystemFirmwareVersion() : String"]),
++                        ("get_SystemHardwareVersion", c => c.RetStr("")),
++                        ("get_SystemFirmwareVersion", c => c.RetStr("")))]);
++                Factory(name, I(ActivationFactory, ("ActivateInstance", c => c.RetObj(New(device, null).Primary))));
++            }
++
+             private void RegisterCoreApplication()
+             {
+                 long properties = 0;
+diff --git a/Src/Engine/WPR.Engine.Wp8Native/Runtime/WinRtXamlApplication.cs b/Src/Engine/WPR.Engine.Wp8Native/Runtime/WinRtXamlApplication.cs
+new file mode 100644
+index 0000000..4369ff4
+--- /dev/null
++++ b/Src/Engine/WPR.Engine.Wp8Native/Runtime/WinRtXamlApplication.cs
+@@ -0,0 +1,110 @@
++namespace WPR.Wp8Native
++{
++    public sealed partial class WinRtRuntime
++    {
++        private sealed partial class SystemClasses
++        {
++            private void RegisterXamlApplication()
++            {
++                const string name = "Windows.UI.Xaml.Application";
++                var parameters = Class("Windows.UI.Xaml.ApplicationInitializationCallbackParams", [
++                    I(Manual("Windows.UI.Xaml.IApplicationInitializationCallbackParams",
++                        new Guid("751b792e-5772-4488-8b87-f547faa64474"), []))]);
++                int requestedTheme = 0;
++                var exceptions = new Dictionary<long, long>();
++                var application = Class(name, [
++                    I(Manual("Windows.UI.Xaml.IApplication", new Guid("74b861a1-7487-46a9-9a6e-c78b512726c5"), [
++                        "get_Resources() : Object", "put_Resources(Object) : Void", "get_DebugSettings() : Object",
++                        "get_RequestedTheme() : Int32", "put_RequestedTheme(Int32) : Void",
++                        "add_UnhandledException(Object) : Int64", "remove_UnhandledException(Int64) : Void",
++                        "add_Suspending(Object) : Int64", "remove_Suspending(Int64) : Void",
++                        "add_Resuming(Object) : Int64", "remove_Resuming(Int64) : Void", "Exit() : Void"]),
++                        ("get_RequestedTheme", c => c.RetI32(requestedTheme)),
++                        ("put_RequestedTheme", c => { requestedTheme = (int)c.P(0); c.Ok(); }),
++                        ("add_UnhandledException", _ => _rt.AddLifecycleHandler(exceptions)()),
++                        ("remove_UnhandledException", _ => _rt.RemoveLifecycleHandler(exceptions)()),
++                        ("add_Suspending", _ => _rt.AddLifecycleHandler(_rt._suspendingHandlers)()),
++                        ("remove_Suspending", _ => _rt.RemoveLifecycleHandler(_rt._suspendingHandlers)()),
++                        ("add_Resuming", _ => _rt.AddLifecycleHandler(_rt._resumingHandlers)()),
++                        ("remove_Resuming", _ => _rt.RemoveLifecycleHandler(_rt._resumingHandlers)()))]);
++                long current = 0;
++                long outer = 0;
++                long overridesIid = _e.AllocateHeap(16);
++                _e.WriteMemory(overridesIid, new Guid("25f99ff7-9347-459a-9fac-b2d0e11c1a0f").ToByteArray());
++                Factory(name,
++                    I(Manual("Windows.UI.Xaml.IApplicationStatics", new Guid("06499997-f7b4-45fe-b763-7577d1d3cb4a"),
++                        ["get_Current() : Object", "Start(Object) : Void", "LoadComponent(Object, Object) : Void",
++                         "LoadComponentWithResourceLocation(Object, Object, Int32) : Void"]),
++                        ("get_Current", c => c.RetObj(current)),
++                        ("Start", c =>
++                        {
++                            long callback = c.P(0);
++                            long vtable = _e.ReadUInt32(callback, 0);
++                            long invoke = vtable == 0 ? 0 : _e.ReadUInt32(vtable + 12, 0);
++                            if (invoke == 0 || !_e.IsExecutableCode(invoke))
++                            {
++                                c.Fail(E_INVALIDARG);
++                                return;
++                            }
++
++                            long caller = _e.ReturnAddress;
++                            _e.CallEmulated("XAML initialization delegate", invoke, [callback, New(parameters, null).Primary], () =>
++                            {
++                                if (unchecked((int)_rt.Arg(0)) < 0 || outer == 0)
++                                {
++                                    _e.ContinueAt(caller);
++                                    return;
++                                }
++                                long result = _e.AllocateHeap(4);
++                                long query = _e.ReadUInt32(_e.ReadUInt32(outer));
++                                _e.CallEmulated("XAML query application overrides", query, [outer, overridesIid, result], () =>
++                                {
++                                    long overrides = _e.ReadUInt32(result);
++                                    if (unchecked((int)_rt.Arg(0)) < 0 || overrides == 0)
++                                    {
++                                        _e.ContinueAt(caller);
++                                        return;
++                                    }
++                                    long table = _e.ReadUInt32(overrides);
++                                    _e.CallEmulated("XAML OnLaunched", _e.ReadUInt32(table + 7 * 4),
++                                        [overrides, _rt.CreateLaunchActivatedEventArgs()], () =>
++                                    {
++                                        long hr = _rt.Arg(0);
++                                        _e.CallEmulated("XAML release overrides", _e.ReadUInt32(table + 8), [overrides], () =>
++                                        {
++                                            _rt.Return(hr);
++                                            _e.ContinueAt(caller);
++                                        });
++                                    });
++                                });
++                            });
++                        })),
++                    I(Manual("Windows.UI.Xaml.IApplicationFactory", new Guid("93bbe361-be5a-4ee3-b4a3-95118dc97a89"),
++                        ["CreateInstance(Object, Object) : Object"]),
++                        ("CreateInstance", c =>
++                        {
++                            if (!_rt.IsWritable(c.P(1), 4) || !_rt.IsWritable(c.ResultPointer, 4))
++                            {
++                                c.Fail(E_POINTER);
++                                return;
++                            }
++                            var inner = New(application, null);
++                            _e.WriteUInt32(c.P(1), (uint)inner.Primary);
++                            current = inner.Primary;
++                            outer = c.P(0);
++                            c.RetObj(current);
++                            if (outer != 0)
++                            {
++                                long caller = _e.ReturnAddress;
++                                long addRef = _e.ReadUInt32(_e.ReadUInt32(outer) + 4);
++                                _e.CallEmulated("XAML retain application", addRef, [outer], () =>
++                                {
++                                    _rt.Return(S_OK);
++                                    _e.ContinueAt(caller);
++                                });
++                            }
++                        })));
++            }
++        }
++    }
++}
+diff --git a/Tools/Wp8/Wp8Probe/Program.cs b/Tools/Wp8/Wp8Probe/Program.cs
+index 3ed9c26..92f3271 100644
+--- a/Tools/Wp8/Wp8Probe/Program.cs
++++ b/Tools/Wp8/Wp8Probe/Program.cs
+@@ -58,6 +58,11 @@ foreach (IGrouping<string, ImportedFunction> group in image.Imports
+ Console.WriteLine($"  {"TOTAL",-45} {image.Imports.Count,4} functions across " +
+                   $"{image.Imports.Select(i => i.Dll).Distinct(StringComparer.OrdinalIgnoreCase).Count()} DLLs");
+ 
++if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WPR_TAPS")))
++{
++    Environment.SetEnvironmentVariable("WPR_TAP", "0");
++}
++
+ ArmEmulator emulator;
+ try
+ {
+@@ -161,6 +166,33 @@ if (Environment.GetEnvironmentVariable("WPR_SCREENSHOT") is { Length: > 0 } shot
+     }
+ }
+ 
++// Optional recorded touches use the same pixel coordinates as a captured game frame.
++if (Environment.GetEnvironmentVariable("WPR_TAPS") is { Length: > 0 } taps)
++{
++    var events = new List<(int Frame, float X, float Y)>();
++    foreach (string step in taps.Split(';'))
++    {
++        string[] fields = step.Split(',');
++        if (fields.Length != 3 || !int.TryParse(fields[0], out int frame) || frame < 1 ||
++            !int.TryParse(fields[1], out int x) || !int.TryParse(fields[2], out int y))
++        {
++            Console.Error.WriteLine("WPR_TAPS expects frame,x,y steps separated by semicolons");
++            return 2;
++        }
++        events.Add((frame, x, y));
++    }
++    _ = Task.Run(async () =>
++    {
++        foreach (var step in events.OrderBy(s => s.Frame))
++        {
++            while (emulator.Direct3D.PresentCount < step.Frame)
++                await Task.Delay(4);
++            emulator.WinRt.InjectPointer(WinRtRuntime.PointerKind.Pressed, step.X, step.Y);
++            emulator.WinRt.InjectPointer(WinRtRuntime.PointerKind.Released, step.X, step.Y);
++        }
++    });
++}
++
+ Stopwatch clock = Stopwatch.StartNew();
+ Stopwatch runClock = Stopwatch.StartNew();
+ // WPR_WATCHDOG=<seconds>: halt the CPU from another thread after that long, so a run stuck

@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - Native Windows Phone 8 game startup
+
+**Public source, Linux host probe.** Added a reproducible ARM game check for native XAP, APPX and ARM application bundles. Reaper reached its story through a touch on Start. Runtime changes also advanced two Windows Phone 8.1 XAML games. [Results by package and Android availability](docs/checks/2026-12-04-winphone8.md)
+
 ## 2026-12-04 - OpenPandora Raptor host check
 
 The Linux guest display now converts 8-bit hardware-palette requests through an RGB surface. Raptor reached a flight scene with its original colors and emitted audio on a Linux PC. The change is in the guest build recipe. [Host test, media inventory and integration status](docs/checks/2026-12-04-openpandora.md)
