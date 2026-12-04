@@ -150,6 +150,8 @@ A follow-up private build runs Adventures of Veronica Wright 3.0.1 through its i
 
 Duck Hunt Crazy 1.6 reaches Round 1 with its full landscape menu, touch firing and audio on Retroid. The original Potty Racers 1.8 now opens its offline promotional carousel. The transition to gameplay remains unresolved. [Compatibility matrix and private build](checks/2026-12-02-iphone-batch.md)
 
+The December 4 private build follows runtime iPhone orientation requests even when the IPA omits orientation metadata. Duck Hunt Crazy kept the full menu and working touch input across Android rotations. [Retroid measurements and screenshots](checks/2026-12-04-iphone-rotation.md)
+
 ## Removable library cards (2026-12-02, Beta 3)
 
 Each registered card can keep a separate catalogue, saves and virtual phones. Swapping cards can reopen the mounted library automatically. The original library remains available when separate card storage was set up. [Setup and verification](checks/2026-12-02-card-swap.md)

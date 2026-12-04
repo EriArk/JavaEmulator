@@ -29,7 +29,7 @@ public final class IphoneActivity extends SDLActivity {
     private int[] completedFrame;
     private boolean copying, hasFrame;
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private boolean landscape, ready, closing;
+    private boolean ready, closing;
     private int width = 320, height = 480;
     private float x, y;
     private boolean left, right, up, down, pressed, cursor;
@@ -50,8 +50,7 @@ public final class IphoneActivity extends SDLActivity {
             File data = new File(StoragePaths.library(this),"iphone/data/" + id);
             Files.createDirectories(data.toPath());
             nativeSetenv("ABYSSME_IPHONE_DATA", data.getAbsolutePath());
-            landscape = meta.getProperty("orientation","").contains("Landscape");
-            if (landscape) { width = 480; height = 320; }
+            if (meta.getProperty("orientation","").contains("Landscape")) { width = 480; height = 320; }
             x = width / 2f; y = height / 2f;
             completedFrame = new int[width * height];
             capture = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
@@ -68,7 +67,28 @@ public final class IphoneActivity extends SDLActivity {
     }
     @Override protected View guestSurface() { return mLayout; }
     @Override public void setOrientationBis(int w,int h,boolean resizable,String hint) {
-        // SDL renders into the guest surface; the shared game area owns Android orientation.
+        // SDL's hint follows UIKit even when the IPA has no orientation metadata.
+        // Only resize the guest surface. Android rotation belongs to the game profile.
+        boolean landscape = hint != null && hint.contains("Landscape");
+        boolean portrait = hint != null && hint.contains("Portrait");
+        if (landscape == portrait) return;
+        ui.post(() -> {
+            if (!ready || closing || landscape == (width > height)) return;
+            int newWidth = landscape ? 480 : 320, newHeight = landscape ? 320 : 480;
+            x = x * newWidth / width;
+            y = y * newHeight / height;
+            width = newWidth;
+            height = newHeight;
+            hasFrame = false;
+            capture = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            android.view.ViewGroup.LayoutParams layout = mLayout.getLayoutParams();
+            layout.width = width;
+            layout.height = height;
+            mLayout.setLayoutParams(layout);
+        });
+    }
+    @Override protected int framebufferGeometry() {
+        return (width << 16) | height;
     }
     @Override protected int width() { return width; }
     @Override protected int height() { return height; }
@@ -115,11 +135,13 @@ public final class IphoneActivity extends SDLActivity {
     }
     @Override protected boolean frame(int[] pixels) {
         moveCursor();
-        if (!copying && surface.getHolder().getSurface().isValid()) {
+        if (!copying && surface.getWidth() == width && surface.getHeight() == height
+                && surface.getHolder().getSurface().isValid()) {
             copying = true;
-            PixelCopy.request(surface, capture, status -> {
+            Bitmap target = capture;
+            PixelCopy.request(surface, target, status -> {
                 copying = false;
-                if (status == PixelCopy.SUCCESS && !closing) {
+                if (status == PixelCopy.SUCCESS && target == capture && !closing) {
                     capture.getPixels(completedFrame, 0, width, 0, 0, width, height);
                     hasFrame = true;
                 }
