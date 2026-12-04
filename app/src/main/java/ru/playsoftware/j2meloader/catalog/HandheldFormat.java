@@ -72,6 +72,7 @@ public final class HandheldFormat {
         if (BuildConfig.BLACKBERRY_PROBE && s.endsWith(".cod")) return 60;
         if (BuildConfig.GNEX_PROBE && s.endsWith(".sgs")) return 59;
         if (BuildConfig.GP2X_PROBE && s.endsWith(".gpe")) return 56;
+        if (BuildConfig.MOTOEZX_PROBE && s.endsWith(".mpkg")) return MotoEzxPackage.SHELF;
         if (BuildConfig.NEWTON_PROBE && s.endsWith(".pkg")) return 48;
         if (BuildConfig.PSION_SIBO && SiboPackage.executable(s)) return 47;
         if (BuildConfig.ARDUBOY_PROBE && (s.endsWith(".hex") || s.endsWith(".arduboy"))) return 25;
@@ -171,6 +172,12 @@ public final class HandheldFormat {
         Set<Integer> result=new LinkedHashSet<>();
         String s=name.toLowerCase(Locale.ROOT);
         int platform=platform(s);
+        if (BuildConfig.MOTOEZX_PROBE && MotoEzxPackage.extension(s)) {
+            try (InputStream in = c.getContentResolver().openInputStream(uri)) {
+                if (MotoEzxPackage.matches(in)) return Collections.singleton(MotoEzxPackage.SHELF);
+            }
+            if (s.endsWith(".mpkg")) return Collections.emptySet();
+        }
         if (BuildConfig.DIDJ_PROBE && DidjPackage.imageName(s)) {
             try (android.content.res.AssetFileDescriptor fd=c.getContentResolver().openAssetFileDescriptor(uri,"r")) {
                 if (fd!=null) try (FileInputStream in=fd.createInputStream()) {
@@ -274,6 +281,7 @@ public final class HandheldFormat {
                 if (BuildConfig.PSION_SIBO && SiboPackage.archive(f)) return Collections.singleton(47);
                 if (BuildConfig.GAMEKING_PROBE && GameComMedia.recognizes(f)) return Collections.singleton(GameComMedia.SHELF);
                 try (ZipFile zip=new ZipFile(f,StandardCharsets.ISO_8859_1)) {
+                    if (BuildConfig.MOTOEZX_PROBE && MotoEzxPackage.wrapped(zip) != null) return Collections.singleton(MotoEzxPackage.SHELF);
                     if (BuildConfig.EXPLORER_PROBE && ExplorerMedia.find(zip) != null) return Collections.singleton(80);
                     if (BuildConfig.DIDJ_PROBE) {
                         if (DidjPackage.containsGame(zip)) return Collections.singleton(79);

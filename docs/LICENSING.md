@@ -2,6 +2,10 @@
 
 The [December 1 release audit](checks/2026-12-01-public-platform-audit.md) maps the public 0.9.0 Beta 2 package and the outstanding distribution work. Historical private-build notes below refer to their original configurations.
 
+## Motorola MotoEZX development module
+
+The private ARM64 build uses the existing QEMU host and a separately configured Linux 6.1.193 guest (GPL-2.0-only). New importer and bridge code is GPL-3.0-only. The guest stages binary libraries from the legacy ARM GNU toolchain and community SDL game environment. A public build requires reviewing the matching sources, notices and distribution terms for these binaries. Handset firmware, original Motorola Qt libraries and game packages are outside the APK. The cropped ROKR E6 photograph of AnVuong1222004 retains CC BY-SA 4.0. [Build inputs](../engines/gp2x/motoezx/README.md) · [Image attribution](../engines/gp2x/bridge/src/main/assets/licenses/MotoEZX.txt)
+
 ## Leapster Explorer development module
 
 The private build reuses the project's Ruffle distribution and notices. The Explorer importer, firmware reader and AVM1 system-service bootstrap are AbyssME code under GPL-3.0-only. Factory resources use the [Anarres lzo-core 1.0.6 decoder](https://repo.maven.apache.org/maven2/org/anarres/lzo/lzo-core/1.0.6/) under GPL-3.0. The APK includes the dependency notice. Players supply firmware and applications. The device illustration has an entry in the [sticker catalog](../design-concepts/platform-stickers/README.md).

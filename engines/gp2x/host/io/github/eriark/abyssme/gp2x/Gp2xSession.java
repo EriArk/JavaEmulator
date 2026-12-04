@@ -50,15 +50,17 @@ final class Gp2xSession {
         phone = LinuxPhoneLibrary.handset(machine);
         terminal = "sailfish".equals(machine);
         width = phone ? LinuxPhoneLibrary.panelWidth(machine) : 320;
-        height = phone ? 480 : 240;
+        boolean ezx = "motoezx".equals(machine);
+        boolean virt = phone && !ezx;
+        height = ezx ? 320 : phone ? 480 : 240;
         latest = new int[width * height];
         run = createRun(c.getCacheDir());
         try {
             Properties libs = GuestBoot.libraries(c,run);
             File dir = new File(c.getApplicationInfo().nativeLibraryDir);
             boolean fb = "wiz".equals(machine) || "caanoo".equals(machine);
-            GuestBoot.asset(c,phone ? "phone-kernel" : "kernel",new File(run,"kernel"));
-            if (!phone) GuestBoot.asset(c,"board.dtb",new File(run,"board.dtb"));
+            GuestBoot.asset(c,ezx ? "motoezx-kernel" : virt ? "phone-kernel" : "kernel",new File(run,"kernel"));
+            if (!virt) GuestBoot.asset(c,"board.dtb",new File(run,"board.dtb"));
             GuestBoot.initrd(c,game,meta,new File(run,"ramdisk"));
             Files.createDirectories(data.toPath());
             File card = new File(data,"sd.qcow2");
@@ -73,12 +75,12 @@ final class Gp2xSession {
             List<String> args = new ArrayList<>(Arrays.asList(
                     new File(dir,"libgp2x_launch.so").toString(), new File(dir,libs.getProperty("ld-musl-aarch64.so.1")).toString(),
                     "--library-path",run.toString(),new File(dir,libs.getProperty("qemu-system-arm")).toString(),
-                    "-M",phone ? "virt,highmem=off" : "versatilepb","-cpu",phone ? "cortex-a15" : "arm926","-m","256M","-display","none","-audio","none",
+                    "-M",virt ? "virt,highmem=off" : "versatilepb","-cpu",ezx ? "pxa270" : virt ? "cortex-a15" : "arm926","-m","256M","-display","none","-audio","none",
                     "-nic","none","-no-reboot","-monitor","none","-serial","file:guest.log","-kernel","kernel",
                     "-initrd","ramdisk","-append","console=ttyAMA0 rdinit=/init panic=-1" + (fb ? " video=vfb:320x240-16" : ""),
                     "-drive","if=none,id=card,file=sd,format=qcow2","-device","virtio-blk-pci,drive=card",
                     "-device","virtio-serial-pci"));
-            if (!phone) Collections.addAll(args,"-dtb","board.dtb");
+            if (!virt) Collections.addAll(args,"-dtb","board.dtb");
             for (String port : new String[]{"display","audio"}) {
                 Collections.addAll(args,"-chardev","socket,id="+port+",path="+port+",server=on,wait=off",
                         "-device","virtserialport,chardev="+port+",name="+port);

@@ -1,0 +1,5 @@
+--- a/arch/arm/mm/proc-xscale.S
++++ b/arch/arm/mm/proc-xscale.S
+@@ -179 +179 @@
+-	mcr	p14, 0, r0, c7, c0, 0		@ Go to IDLE
++	mcr	p15, 0, r0, c7, c0, 4		@ QEMU system-register wait for interrupt

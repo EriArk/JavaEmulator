@@ -27,7 +27,8 @@ static void phone_present(SDL_Surface *screen) {
     if (!rgb || rgb->w != screen->w || rgb->h != screen->h) {
         SDL_FreeSurface(rgb);
         rgb = SDL_CreateRGBSurface(0, screen->w, screen->h, 16, 0xf800, 0x07e0, 0x001f, 0);
-        if (!panel) panel = SDL_CreateRGBSurface(0, SDL_atoi(SDL_getenv("ABYSS_WIDTH")), 480, 16, 0xf800, 0x07e0, 0x001f, 0);
+        if (!panel) panel = SDL_CreateRGBSurface(0, SDL_atoi(SDL_getenv("ABYSS_WIDTH")),
+                SDL_getenv("ABYSS_HEIGHT") ? SDL_atoi(SDL_getenv("ABYSS_HEIGHT")) : 480, 16, 0xf800, 0x07e0, 0x001f, 0);
         if (!rgb || !panel) return;
         SDL_FillRect(panel, NULL, 0);
         viewport.w = panel->w;

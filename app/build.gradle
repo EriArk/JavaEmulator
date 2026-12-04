@@ -68,6 +68,7 @@ android {
         manifestPlaceholders.enableDojaDescriptor = 'false'
         buildConfigField 'boolean', 'DOJA_PROBE', 'false'
         buildConfigField 'boolean', 'EZPLUS_PROBE', 'false'
+        buildConfigField 'boolean', 'MOTOEZX_PROBE', 'false'
         buildConfigField 'boolean', 'GP2X_PROBE', 'false'
         buildConfigField 'boolean', 'WIZ_PROBE', 'false'
         buildConfigField 'boolean', 'PMB887X_PROBE', 'false'
@@ -866,6 +867,7 @@ if (findProject(':gp2x-probe') != null) {
     dependencies.add('debugImplementation', project(':gp2x-probe'))
     if (rootProject.file('build/gp2x/assets/gp2x/sailfish.img').isFile())
         dependencies.add('debugImplementation', 'com.github.luben:zstd-jni:1.5.7-6@aar')
+    android.buildTypes.debug.buildConfigField 'boolean', 'MOTOEZX_PROBE', ['motoezx.img', 'motoezx-kernel'].every { rootProject.file("build/gp2x/motoezx-assets/gp2x/$it").isFile() }.toString()
     android.buildTypes.debug.buildConfigField 'boolean', 'GP2X_PROBE', 'true'
     android.buildTypes.debug.buildConfigField 'boolean', 'WIZ_PROBE', rootProject.file('build/gp2x/assets/gp2x/wiz.img').isFile().toString()
     android.buildTypes.debug.buildConfigField 'boolean', 'SAILFISH_PROBE', ['phone-kernel','phones.img','sailfish.img'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }.toString()

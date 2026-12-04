@@ -1,0 +1,42 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: GPL-3.0-only
+set -eu
+trap 'result=$?; if [ "$result" != 0 ]; then echo "Handset launch failed (status $result)"; sync; reboot -f; fi' EXIT
+export PATH=/bin
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+mkdir -p /save /rom /game
+mount -t ext4 -o sync /dev/vda /save
+mkdir -p /save/upper /save/work
+unzip -oq /source.zip -d /rom
+test ! -f /carddata.zip || unzip -oq /carddata.zip -d /rom
+entry=$(cat /entry)
+chmod +x "/rom/$entry"
+mount -t overlay overlay -o lowerdir=/rom,upperdir=/save/upper,workdir=/save/work /game
+program="/game/$entry"
+cd "$(dirname "$program")"
+export HOME="$PWD" LD_LIBRARY_PATH="/lib:$PWD/lib:$PWD/libs:$PWD"
+export ABYSS_WIDTH=240 ABYSS_HEIGHT=320 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=disk
+if [ -f /carddata.zip ]; then
+    mkdir -p /mmc/mmca1
+    ln -s /game/games /mmc/mmca1/games
+    data="/game/games/data/$(basename "$program" .ezx)"
+    if [ -d "$data" ]; then cd "$data"; fi
+fi
+for port in /sys/class/virtio-ports/*; do
+    case "$(cat "$port/name")" in
+        display) export ABYSS_DISPLAY="/dev/${port##*/}";;
+        audio) export SDL_DISKAUDIOFILE="/dev/${port##*/}";;
+    esac
+done
+if "$program" 2>/tmp/ezx-stderr; then
+    sync
+else
+    result=$?
+    detail=$(tail -c 384 /tmp/ezx-stderr | tail -n 1)
+    echo "Handset launch failed (status $result) ${detail}"
+    sync
+fi
+reboot -f

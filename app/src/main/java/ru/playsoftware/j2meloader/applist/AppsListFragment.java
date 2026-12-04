@@ -1771,6 +1771,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
 				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+                : platform == 87 ? getString(R.string.library_motoezx_import_hint)
                 : platform == 86 ? getString(R.string.library_prizm_import_hint)
                 : platform == 85 ? getString(R.string.library_casio_import_hint)
                 : platform == 84 ? getString(R.string.library_adobeflash_import_hint)

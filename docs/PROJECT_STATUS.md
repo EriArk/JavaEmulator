@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Motorola MotoEZX (2026-12-04)
+
+The private ARM64 Retroid build has **87 of 93 planned platforms, with six remaining**. The new shelf imports native Motorola games from MPKG, PKG and ZIP, reads their original icons, and supports the stylus and remappable handset controls. [Game checks and limitations](checks/2026-12-04-motoezx.md)
+
 ## Casio Prizm / fx-CG (2026-12-04)
 
-The private ARM64 Retroid build has **86 of 93 planned platforms, with seven remaining**. Five original color add-ins reached a board, puzzle or level selector. The new shelf imports G3A files and companion data, extracts color icons and keeps calculator saves per game. [Retroid results and screenshots](checks/2026-12-04-casio-prizm.md)
+The Prizm checkpoint brought the private ARM64 Retroid build to 86 platforms. Five original color add-ins reached a board, puzzle or level selector. The new shelf imports G3A files and companion data, extracts color icons and keeps calculator saves per game. [Retroid results and screenshots](checks/2026-12-04-casio-prizm.md)
 
 ## Casio fx-9860G (2026-12-04)
 

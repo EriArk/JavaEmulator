@@ -104,6 +104,9 @@ public final class PlatformControls {
                 row(b('y',"Y"), b('n',"N"), b('?',"?")),
                 row(b(APP1,"KP Enter"), b('z',"Z"), b('x',"X")));
     }
+    private static final PlatformControls MOTOEZX = new PlatformControls("motoezx", true,
+            row(b(32,"Call"), b(KEY_FIRE,"OK"), b(KEY_SOFT_RIGHT,"End")),
+            row(b('-', "−"), b('+', "+"), b(19,"Camera")));
     private static final PlatformControls MAEMO = linuxPhone("maemo"), HARMATTAN = linuxPhone("meego");
     private static final PlatformControls SAILFISH = new PlatformControls("sailfish", false,
             row(b(KEY_FIRE,"Enter"), b(KEY_SOFT_RIGHT,"Esc"), b(32,"Space")),
@@ -238,6 +241,7 @@ public final class PlatformControls {
             case "thumby": return THUMBY;
             case "zodiac": return ZODIAC;
             case "newton": return NEWTON;
+            case "motoezx": return MOTOEZX;
             case "maemo": return MAEMO;
             case "sailfish": return SAILFISH;
             case "meego": return HARMATTAN;
@@ -328,6 +332,14 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '#');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
+        }
+        if (platform == MOTOEZX) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, 32);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, 19);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, '-');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '+');
         }
         if (platform == MAEMO || platform == HARMATTAN || platform == SAILFISH || platform == WEBOS_PDK) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, platform == MAEMO ? APP1 : KEY_FIRE);

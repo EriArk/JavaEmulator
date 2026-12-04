@@ -26,7 +26,10 @@ final class GuestBoot {
             pad(out,initial);
             String machine = meta.getProperty("machine");
             boolean phone = LinuxPhoneLibrary.handset(machine);
-            if (phone) {
+            boolean ezx = "motoezx".equals(machine);
+            if (ezx) {
+                try (InputStream in = c.getAssets().open("gp2x/motoezx.img")) { pad(out,copy(in,out)); }
+            } else if (phone) {
                 try (InputStream in = c.getAssets().open("gp2x/phones.img")) { pad(out,copy(in,out)); }
                 byte[] width = Integer.toString(LinuxPhoneLibrary.panelWidth(machine)).getBytes(StandardCharsets.US_ASCII);
                 entry(out,"panel",width.length,new ByteArrayInputStream(width),4);
@@ -49,7 +52,13 @@ final class GuestBoot {
                     try (InputStream in = new FileInputStream(cpio)) { entry(out,"package.cpio",cpio.length(),in,1); }
                 } finally { Files.deleteIfExists(cpio.toPath()); }
             } else try (InputStream in = new FileInputStream(game)) {
-                entry(out,"webos".equals(machine) ? "source.ipk" : phone ? "source.deb" : Boolean.parseBoolean(meta.getProperty("archive")) ? "source.zip" : "source.gpe",game.length(),in,1);
+                entry(out,ezx ? "source.zip" : "webos".equals(machine) ? "source.ipk" : phone ? "source.deb" : Boolean.parseBoolean(meta.getProperty("archive")) ? "source.zip" : "source.gpe",game.length(),in,1);
+            }
+            if (ezx) {
+                File data = new File(game.getParentFile(),"carddata.zip");
+                if (data.isFile()) try (InputStream in = new FileInputStream(data)) {
+                    entry(out,"carddata.zip",data.length(),in,6);
+                }
             }
             byte[] entryName = (meta.getProperty("entry")+"\n").getBytes(StandardCharsets.UTF_8);
             entry(out,"entry",entryName.length,new ByteArrayInputStream(entryName),2);

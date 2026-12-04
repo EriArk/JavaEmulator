@@ -1194,6 +1194,58 @@
           "article": "在二十一世纪初，点开网页就能玩到 Flash 游戏。独立作者在游戏门户分享谜题、动画与小实验，也尝试用鼠标和键盘创造特别的玩法。Flash Player 停止支持后，许多游戏无法再通过原来的网页游玩。保存游戏文件及其配套素材，让今天的玩家仍有机会体验那段历史。"
         }
       }
+    },
+    {
+      "id": "motoezx",
+      "device": "Motorola MotoEZX",
+      "year": "2003",
+      "maker": "Motorola",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/motoezx.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://www.openembedded.org/wiki/MotorolaEzx",
+        "https://www.mvista.com/en/about_press/detail/motorola-phones-run-montavista-linux",
+        "https://github.com/EXL/2048/tree/master/2048-EZX"
+      ],
+      "specs": {
+        "display": "240 × 320 touchscreen",
+        "media": "MPKG / PKG"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Сенсорные Linux-телефоны Motorola",
+          "article": "Ещё до распространения Android Motorola экспериментировала с телефонами на Linux. Аппараты семейства EZX, среди которых были A780 и E680, сочетали мобильную связь, сенсорное управление и программную среду, неожиданно близкую любителям обычных компьютеров. Вокруг этих телефонов сложилось сообщество, распространявшее нативные приложения и игры, включая проекты на SDL. EZX сохранила особую страницу истории, в которой Linux-телефон был не привычным смартфоном, а своеобразным карманным компьютером для экспериментов."
+        },
+        "en": {
+          "headline": "Motorola's touchscreen Linux phones",
+          "article": "Before Android became widespread, Motorola was already experimenting with Linux phones. Devices from the EZX family, including the A780 and E680, combined cellular communication, touch interaction and an environment surprisingly familiar to computer enthusiasts. A community grew around these handsets, distributing native applications and games, including SDL-based projects. EZX belongs to an unusual chapter of mobile history, when a Linux phone was less a familiar modern smartphone than a miniature computer inviting experimentation."
+        },
+        "es": {
+          "headline": "Un teléfono Linux con lápiz",
+          "article": "Antes de Android, el A780 y el E680 de Motorola ya ofrecían Linux en un teléfono con pantalla táctil. El lápiz y las teclas permitían jugar de dos maneras. La comunidad compartía paquetes con programas nativos y adaptaba juegos de SDL a las pequeñas pantallas de estos teléfonos."
+        },
+        "pt-BR": {
+          "headline": "Um telefone Linux com caneta",
+          "article": "Antes do Android, o A780 e o E680 da Motorola já levavam o Linux a telefones com tela sensível ao toque. A caneta e as teclas ofereciam duas maneiras de jogar. A comunidade distribuía programas nativos e adaptava jogos que usavam SDL para as pequenas telas desses aparelhos."
+        },
+        "fr": {
+          "headline": "Linux au bout du stylet",
+          "article": "Avant Android, Motorola proposait déjà Linux sur les téléphones tactiles A780 et E680. Le stylet et les touches offraient deux manières de jouer. Une communauté échangeait des logiciels natifs et adaptait des jeux utilisant SDL au petit écran de ces téléphones."
+        },
+        "de": {
+          "headline": "Ein Linux-Telefon mit Stift",
+          "article": "Schon vor Android brachte Motorola mit dem A780 und dem E680 Linux auf Telefone mit Touchscreen. Stift und Tasten boten verschiedene Möglichkeiten zum Spielen. Eine Gemeinschaft verteilte native Programme und passte SDL-Spiele an die kleinen Bildschirme der Geräte an."
+        },
+        "ja": {
+          "headline": "ペンで遊べるLinux携帯",
+          "article": "Androidが広まる前から、モトローラのA780やE680ではLinuxが動いていた。小さな画面をペンで操作し、本体のボタンもゲームに使えた。愛好家たちは専用のアプリをパッケージで配布し、SDLを使ったゲームを携帯電話向けに移植した。"
+        },
+        "zh-CN": {
+          "headline": "可以用手写笔玩游戏的 Linux 手机",
+          "article": "在 Android 普及之前，摩托罗拉的 A780 和 E680 就已经能在触屏手机上运行 Linux。手写笔和实体按键为游戏提供了两种操作方式。爱好者把原生程序打包分享，也把使用 SDL 的游戏移植到这些小屏幕手机上。"
+        }
+      }
     }
   ]
 }

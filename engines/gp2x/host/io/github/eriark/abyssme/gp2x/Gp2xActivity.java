@@ -25,7 +25,7 @@ public final class Gp2xActivity extends HandheldActivity {
     private Gp2xSession session;
     private int mask;
     private boolean caanoo, touchscreen, phone, terminal;
-    private boolean pdk;
+    private boolean pdk, ezx;
     private boolean paused;
     private ProgressBar bootProgress;
     private int panelWidth = 320;
@@ -36,6 +36,7 @@ public final class Gp2xActivity extends HandheldActivity {
         super.onCreate(state);
         if (StorageActivity.guard(this)) return;
         String requested = getIntent().getStringExtra("artworkEngine");
+        ezx = "motoezx".equals(requested);
         caanoo = "caanoo".equals(requested);
         terminal = "sailfish".equals(requested);
         pdk = "webos".equals(requested);
@@ -43,7 +44,7 @@ public final class Gp2xActivity extends HandheldActivity {
         if (phone) panelWidth = LinuxPhoneLibrary.panelWidth(requested);
         touchscreen = phone || caanoo || "wiz".equals(requested);
         String engine = touchscreen ? requested : "gp2x";
-        machineName = pdk ? "Palm webOS" : terminal ? "Sailfish OS" : phone ? ("maemo".equals(engine) ? "Maemo 5" : "MeeGo Harmattan") : caanoo ? "Caanoo" : touchscreen ? "GP2X Wiz" : "GP2X";
+        machineName = ezx ? "Motorola MotoEZX" : pdk ? "Palm webOS" : terminal ? "Sailfish OS" : phone ? ("maemo".equals(engine) ? "Maemo 5" : "MeeGo Harmattan") : caanoo ? "Caanoo" : touchscreen ? "GP2X Wiz" : "GP2X";
         FrameLayout loading=new FrameLayout(this);
         ProgressBar spinner=new ProgressBar(this);
         spinner.setContentDescription("Starting " + machineName);
@@ -51,7 +52,7 @@ public final class Gp2xActivity extends HandheldActivity {
         setContentView(loading);
         String id=getIntent().getStringExtra("installed");
         try {
-            Gp2xLibrary library=pdk ? new Gp2xLibrary("webos") : terminal ? new SailfishLibrary() : phone ? ("maemo".equals(engine) ? new LinuxPhoneLibrary() : new LinuxPhoneLibrary.Harmattan()) : caanoo ? new CaanooLibrary() : touchscreen ? new WizLibrary() : new Gp2xLibrary();
+            Gp2xLibrary library=ezx ? new MotoEzxLibrary() : pdk ? new Gp2xLibrary("webos") : terminal ? new SailfishLibrary() : phone ? ("maemo".equals(engine) ? new LinuxPhoneLibrary() : new LinuxPhoneLibrary.Harmattan()) : caanoo ? new CaanooLibrary() : touchscreen ? new WizLibrary() : new Gp2xLibrary();
             File dir=library.installed(this,id);
             Properties meta=library.metadata(dir);
             meta.setProperty("machine", engine);
@@ -68,7 +69,7 @@ public final class Gp2xActivity extends HandheldActivity {
             }
             new Thread(()->{
                 try {
-                    Gp2xSession started=new Gp2xSession(this,new File(dir,pdk ? "game.ipk" : "card.pkg"),meta,saves);
+                    Gp2xSession started=new Gp2xSession(this,new File(dir,ezx ? "payload.zip" : pdk ? "game.ipk" : "card.pkg"),meta,saves);
                     runOnUiThread(()->{
                         if (isDestroyed() || isFinishing()) { started.close(); return; }
                         session=started;
@@ -104,7 +105,7 @@ public final class Gp2xActivity extends HandheldActivity {
     }
     @Override protected void resetStick() { if (caanoo && session != null) session.axes(0, 0); }
     @Override protected int width() { return panelWidth; }
-    @Override protected int height() { return phone ? 480 : 240; }
+    @Override protected int height() { return ezx ? 320 : phone ? 480 : 240; }
     @Override protected int artworkWarmupFrames() { return phone ? 2 : 300; }
     @Override protected boolean supportsFastForward() { return false; }
     @Override protected void setSpeed(int speed) {}

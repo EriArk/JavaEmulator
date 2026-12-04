@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - Motorola MotoEZX
+
+**Private ARM64 tester build.** Import native Motorola EZX SDL games with their packaged artwork. Games have per-title storage, save states, touch input, a handset button layout and controller profiles. [Retroid results](docs/checks/2026-12-04-motoezx.md)
+
 ## 2026-12-04 - Casio Prizm / fx-CG
 
 **Private ARM64 tester build.** Color calculator games have their own shelf with original menu icons. Open a G3A or a ZIP containing a game and its data. Each game has separate saves, touch controls and a controller profile. [Device checks](docs/checks/2026-12-04-casio-prizm.md)
