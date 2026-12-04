@@ -136,3 +136,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 Device photograph: Thirdechelon, https://commons.wikimedia.org/wiki/File:Casio_9860GII.jpg
 Cropped and isolated for the platform sticker, CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+
+Prizm device photograph: Quinticdot, https://commons.wikimedia.org/wiki/File:Casio_fx-CG50_Front.jpg
+Cropped and isolated for the platform sticker, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

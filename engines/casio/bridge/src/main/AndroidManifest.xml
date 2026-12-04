@@ -20,6 +20,8 @@
                 <data android:scheme="content" />
                 <data android:host="*" />
                 <data android:pathSuffix=".g1a" android:pathPattern=".*.g1a" />
+                <data android:pathSuffix=".g3a" android:pathPattern=".*.g3a" />
+                <data android:pathSuffix=".G3A" android:pathPattern=".*.G3A" />
                 <data android:pathSuffix=".G1A" android:pathPattern=".*.G1A" />
             </intent-filter>
             <intent-filter>
@@ -31,6 +33,8 @@
                 <data android:host="*" />
                 <data android:mimeType="*/*" />
                 <data android:pathSuffix=".g1a" android:pathPattern=".*.g1a" />
+                <data android:pathSuffix=".g3a" android:pathPattern=".*.g3a" />
+                <data android:pathSuffix=".G3A" android:pathPattern=".*.G3A" />
                 <data android:pathSuffix=".G1A" android:pathPattern=".*.G1A" />
             </intent-filter>
         </activity>

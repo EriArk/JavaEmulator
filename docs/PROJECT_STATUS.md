@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Casio Prizm / fx-CG (2026-12-04)
+
+The private ARM64 Retroid build has **86 of 93 planned platforms, with seven remaining**. Five original color add-ins reached a board, puzzle or level selector. The new shelf imports G3A files and companion data, extracts color icons and keeps calculator saves per game. [Retroid results and screenshots](checks/2026-12-04-casio-prizm.md)
+
 ## Casio fx-9860G (2026-12-04)
 
-The private ARM64 Retroid build has **85 of 93 planned platforms, with eight remaining**. Its monochrome calculator shelf accepts G1A files. Seven native add-ins reached a game or interactive demo screen. Laser Logic loads its levels from the companion file in a ZIP. Pong displayed the shared FPS overlay and the Tone utility produced a measured 440 Hz signal. The color Prizm profile remains pending. [Games, input, storage and device checks](checks/2026-12-04-casio-fx9860g.md)
+The monochrome Casio checkpoint brought the private ARM64 Retroid build to 85 platforms. Its monochrome calculator shelf accepts G1A files. Seven native add-ins reached a game or interactive demo screen. Laser Logic loads its levels from the companion file in a ZIP. Pong displayed the shared FPS overlay and the Tone utility produced a measured 440 Hz signal. [Games, input, storage and device checks](checks/2026-12-04-casio-fx9860g.md)
 
 ## Adobe Flash (2026-12-04)
 

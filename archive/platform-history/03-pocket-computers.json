@@ -793,6 +793,57 @@
           "article": "在 fx-9860G 系列上安装扩展程序后，计算器的菜单就会多出一个图标。游戏作者在横向 128、纵向 64 个像素的屏幕上绘制场景，又为方向键和六个功能键安排了游戏操作。学生可以把自己挑选的小游戏和课堂上的计算工具一起装进口袋。"
         }
       }
+    },
+    {
+      "id": "casio-prizm",
+      "device": "Casio Prizm / fx-CG",
+      "year": "2017",
+      "maker": "Casio",
+      "country": "JP",
+      "image": "design-concepts/platform-stickers/prizm.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://edu.casio.com/products/graphic/fxcg50/",
+        "https://github.com/joserodpt/emuCasioCalc"
+      ],
+      "specs": {
+        "display": "396 × 224 LCD",
+        "media": ".g3a"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Цветные игры на калькуляторе",
+          "article": "С появлением цветных графических калькуляторов Casio семейства Prizm привычный мир функций и графиков получил новое измерение. Энтузиасты быстро увидели в этом возможность создавать более выразительные игры: цвет позволял различать персонажей, окружение и эффекты без увеличения физического размера устройства. Собственные нативные дополнения стали частью культуры программирования калькуляторов. Эта маленькая игровая сцена интересна тем, что выросла не вокруг коммерческой приставки, а вокруг инструмента, созданного прежде всего для изучения математики."
+        },
+        "en": {
+          "headline": "Colour games on a calculator",
+          "article": "With Casio's colour graphing calculators of the Prizm family, the familiar world of functions and graphs gained another dimension. Enthusiasts saw an opportunity to make more expressive games: colour could distinguish characters, environments and effects without enlarging the device itself. Native add-ins became part of the calculator programming culture. This small gaming scene is particularly interesting because it grew not around a commercial games console, but around an instrument designed primarily for learning mathematics."
+        },
+        "es": {
+          "headline": "Juegos en la pantalla de una calculadora",
+          "article": "La familia Prizm llevó el color a las calculadoras gráficas de Casio. La misma pantalla que distinguía varias curvas permitía reconocer las fichas de un puzle o seguir un personaje por un escenario. Con los programas nativos, sus autores pudieron aprovechar la pantalla y las teclas de función para inventar juegos de bolsillo."
+        },
+        "pt-BR": {
+          "headline": "Jogos na tela da calculadora",
+          "article": "A família Prizm trouxe as cores para as calculadoras gráficas da Casio. A tela que diferenciava curvas em um gráfico também ajudava a distinguir peças de um quebra-cabeça e a seguir personagens. Autores independentes usaram os programas nativos e as teclas de função para transformar a calculadora em uma pequena máquina de jogos."
+        },
+        "fr": {
+          "headline": "Des jeux en couleur sur la calculatrice",
+          "article": "La famille Prizm a apporté la couleur aux calculatrices graphiques de Casio. Le même écran qui distinguait plusieurs courbes permettait de suivre un personnage ou de reconnaître les pièces d’un puzzle. Les développeurs ont utilisé les programmes natifs et les touches de fonction pour composer des jeux adaptés à cet instrument de classe."
+        },
+        "de": {
+          "headline": "Farbe auf dem Taschenrechner",
+          "article": "Mit der Prizm-Familie erhielten die Grafikrechner von Casio ein Farbdisplay. Farben trennten nun nicht nur die Kurven eines Diagramms. Spieleautoren konnten damit Figuren vom Hintergrund abheben oder Spielsteine kennzeichnen. Native Zusatzprogramme nutzten die Funktionstasten und machten den Schulrechner zu einem kleinen Spielgerät."
+        },
+        "ja": {
+          "headline": "グラフ電卓で遊ぶカラーゲーム",
+          "article": "カシオのグラフ電卓Prizmシリーズは、複数の曲線を色で区別できた。ゲームの作者は同じ画面を使い、背景の中で動くキャラクターや、色の違うパズルの駒を描いた。ネイティブの追加プログラムを入れると、教室で使う電卓のファンクションキーでそれらのゲームを操作できた。"
+        },
+        "zh-CN": {
+          "headline": "图形计算器上的彩色游戏",
+          "article": "卡西欧的 Prizm 系列图形计算器用彩色屏幕区分同一张图上的多条曲线。游戏作者也利用颜色，让角色在背景中更醒目，让玩家更容易辨认棋子。通过安装原生扩展程序，学生可以用计算器的方向键和功能键，在课余时间玩专门为这种小屏幕设计的游戏。"
+        }
+      }
     }
   ]
 }

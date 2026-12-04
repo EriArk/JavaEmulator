@@ -10,7 +10,7 @@ if (!rootProject.file('build/casio/jniLibs/arm64-v8a/libabysscasio.so').isFile()
 
 def stickers = tasks.register('prepareCasioStickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
-        include 'casio.webp'
+        include 'casio.webp', 'prizm.webp'
         rename { name -> "sticker_" + name }
     }
     into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')

@@ -208,6 +208,7 @@ public final class PlatformControls {
             row(b('7',"7"), b('8',"8"), b('9',"9"), b(KEY_SOFT_LEFT,"Menu")),
             row(b('4',"4"), b('5',"5"), b('6',"6"), b(KEY_SOFT_RIGHT,"Exit")),
             row(b('1',"1"), b('2',"2"), b('3',"3"), b('0',"0")), row(b(KEY_FIRE,"EXE")));
+    private static final PlatformControls PRIZM = new PlatformControls("prizm", true, CASIO.rows);
     private static final PlatformControls TINY_ARCADE = new PlatformControls("tinyarcade", true, row(b(KEY_SOFT_RIGHT, "1"), b(KEY_FIRE, "2")));
     private static final PlatformControls META = new PlatformControls("gamebuinometa", true, row(b('9', "Menu"), b('7', "Home")), row(A, B));
     private static final PlatformControls BB10 = new PlatformControls("bb10", false, row(b(KEY_FIRE,"Enter")));
@@ -295,6 +296,7 @@ public final class PlatformControls {
             case "webos-pdk": return WEBOS_PDK;
             case "makecode": return MAKECODE;
             case "casio": return CASIO;
+            case "prizm": return PRIZM;
             case "tinyarcade": return TINY_ARCADE;
             case "gamebuinometa": return META;
             case "bb10": return BB10;
@@ -377,7 +379,7 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, 'z');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, KEY_SOFT_LEFT);
         }
-        if (platform == CASIO) {
+        if (platform == CASIO || platform == PRIZM) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, KEY_CLEAR);

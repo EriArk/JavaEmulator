@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - Casio Prizm / fx-CG
+
+**Private ARM64 tester build.** Color calculator games have their own shelf with original menu icons. Open a G3A or a ZIP containing a game and its data. Each game has separate saves, touch controls and a controller profile. [Device checks](docs/checks/2026-12-04-casio-prizm.md)
+
 ## 2026-12-04 - Casio fx-9860G
 
 **Private ARM64 tester build.** Import monochrome Casio add-ins and their data, use the calculator's function keys or a mapped controller, and back up each game's storage with the library. The new shelf includes game icons and the illustrated platform history. [Retroid verification](docs/checks/2026-12-04-casio-fx9860g.md)

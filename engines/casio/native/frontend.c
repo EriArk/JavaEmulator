@@ -19,20 +19,22 @@ static unsigned tap_slices[256];
 static atomic_bool running, paused;
 static atomic_int speed;
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
-static uint32_t pixels[MONO_WIDTH * MONO_HEIGHT];
+static uint32_t pixels[PANEL_WIDTH * PANEL_HEIGHT];
+static int frame_size;
 static int queue[64], head, count;
 static int64_t pressed_at[64];
 static char *storage;
 
 void platform_present(const uint16_t *frame, int w, int h)
 {
-    if (w != MONO_WIDTH || h != MONO_HEIGHT) return;
+    if (w <= 0 || h <= 0 || w > PANEL_WIDTH || h > PANEL_HEIGHT) return;
     pthread_mutex_lock(&lock);
     for (int i = 0; i < w*h; i++) {
         int c = frame[i];
         pixels[i] = 0xff000000u | ((c >> 11) * 255 / 31 << 16) |
             (((c >> 5) & 63) * 255 / 63 << 8) | ((c & 31) * 255 / 31);
     }
+    frame_size = w * h;
     dirty = true;
     pthread_mutex_unlock(&lock);
 }
@@ -170,7 +172,7 @@ JNIEXPORT void JNICALL JNI(stop)(JNIEnv *env, jclass cls)
     started = false;
 }
 
-JNIEXPORT jboolean JNICALL JNI(start)(JNIEnv *env,jclass cls,jstring path,jstring saves)
+JNIEXPORT jboolean JNICALL JNI(start)(JNIEnv *env,jclass cls,jstring path,jstring saves,jboolean color)
 {
     JNI(stop)(env, cls);
     const char *file = (*env)->GetStringUTFChars(env, path, NULL);
@@ -183,7 +185,7 @@ JNIEXPORT jboolean JNICALL JNI(start)(JNIEnv *env,jclass cls,jstring path,jstrin
     storage = dir ? strdup(dir) : NULL;
     if (dir) (*env)->ReleaseStringUTFChars(env, saves, dir);
     memset(&machine, 0, sizeof machine);
-    ok = storage && addin.info.g1a && emu_init(&machine, MODEL_FX9860G2) && g3a_map(&machine, &addin);
+    ok = storage && addin.info.g1a == !color && emu_init(&machine, addin.info.model) && g3a_map(&machine, &addin);
     g3a_close(&addin);
     if (ok) {
         machine.data_dir = storage;
@@ -240,9 +242,9 @@ JNIEXPORT jboolean JNICALL JNI(exited)(JNIEnv *env,jclass cls) { return !running
 JNIEXPORT jboolean JNICALL JNI(frame)(JNIEnv *env,jclass cls,jintArray dst)
 {
     pthread_mutex_lock(&lock);
-    bool ready = dirty;
+    bool ready = dirty && frame_size == (*env)->GetArrayLength(env, dst);
     if (ready) {
-        (*env)->SetIntArrayRegion(env, dst, 0, MONO_WIDTH * MONO_HEIGHT, (const jint *)pixels);
+        (*env)->SetIntArrayRegion(env, dst, 0, frame_size, (const jint *)pixels);
         dirty = false;
     }
     pthread_mutex_unlock(&lock);

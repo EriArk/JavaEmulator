@@ -52,6 +52,7 @@ public final class ExternalLibrary {
             case 44: provider = "io.github.eriark.abyssme.playdate.PlaydateLibrary"; break;
             case 57: provider = "io.github.eriark.abyssme.gp2x.WizLibrary"; break;
             case LinuxPhoneDeb.MAEMO: provider = "io.github.eriark.abyssme.gp2x.LinuxPhoneLibrary"; break;
+            case 86: provider = "io.github.eriark.abyssme.casio.CasioLibrary$Prizm"; break;
             case 85: provider = "io.github.eriark.abyssme.casio.CasioLibrary"; break;
             case 83: provider = "io.github.eriark.abyssme.tinyarcade.TinyLibrary"; break;
             case 82: provider = "io.github.eriark.abyssme.gamebuinometa.MetaLibrary"; break;
@@ -160,7 +161,10 @@ public final class ExternalLibrary {
         if (BuildConfig.PEWPEW_PROBE) games.addAll(packageProvider(45).read(context));
         if (BuildConfig.PLAYDATE_PROBE) games.addAll(packageProvider(44).read(context));
         if (BuildConfig.BLACKBERRY_PROBE) games.addAll(packageProvider(60).read(context));
-        if (BuildConfig.CASIO_PROBE) games.addAll(packageProvider(85).read(context));
+        if (BuildConfig.CASIO_PROBE) {
+            games.addAll(packageProvider(85).read(context));
+            games.addAll(packageProvider(86).read(context));
+        }
         if (BuildConfig.TINYARCADE_PROBE) games.addAll(packageProvider(83).read(context));
         if (BuildConfig.GAMEBUINOMETA_PROBE) games.addAll(packageProvider(82).read(context));
         if (BuildConfig.BB10_PROBE) games.addAll(packageProvider(81).read(context));

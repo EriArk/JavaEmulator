@@ -12,6 +12,7 @@ import ru.playsoftware.j2meloader.input.ControllerInput;
 import ru.playsoftware.j2meloader.storage.StorageActivity;
 
 public final class CasioActivity extends HandheldActivity {
+    private boolean color;
     @Override protected int artworkWarmupFrames() { return 20; }
 
     @Override public void onCreate(Bundle state) {
@@ -19,11 +20,13 @@ public final class CasioActivity extends HandheldActivity {
         if (StorageActivity.guard(this)) return;
         try {
             String id = getIntent().getStringExtra("installed");
-            File game = new CasioLibrary().installed(this,id);
-            File saves = new File(StoragePaths.library(this),"casio/data/" + id);
+            color = "prizm".equals(getIntent().getStringExtra("artworkEngine"));
+            CasioLibrary library = color ? new CasioLibrary.Prizm() : new CasioLibrary();
+            File game = library.installed(this,id);
+            File saves = new File(StoragePaths.library(this),library.storageName + "/data/" + id);
             Files.createDirectories(saves.toPath());
-            prepareSession(new File(Config.getConfigsDir(),"casio-" + id));
-            if (!CasioCore.start(game.getPath(),saves.getPath())) throw new IOException("Could not start the calculator add-in.");
+            prepareSession(new File(Config.getConfigsDir(),library.storageName + "-" + id));
+            if (!CasioCore.start(game.getPath(),saves.getPath(),color)) throw new IOException("Could not start the calculator add-in.");
             sessionStarted(getIntent().getStringExtra("title"));
         } catch (IOException | LinkageError e) { fail(e.toString()); }
     }
@@ -67,7 +70,7 @@ public final class CasioActivity extends HandheldActivity {
     @Override protected void pauseCore(boolean paused) { CasioCore.pause(paused); }
     @Override protected void stopCore() { CasioCore.stop(); }
     @Override protected boolean frame(int[] pixels) { return CasioCore.frame(pixels); }
-    @Override protected int width() { return 128; }
-    @Override protected int height() { return 64; }
+    @Override protected int width() { return color ? 396 : 128; }
+    @Override protected int height() { return color ? 224 : 64; }
     @Override protected boolean exited() { return CasioCore.exited(); }
 }

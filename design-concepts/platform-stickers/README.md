@@ -123,3 +123,4 @@ The Wenquxing NC1020 sticker is an original ImageGen illustration based on the [
 | [#139](https://github.com/EriArk/JavaEmulator/issues/139) | [Adobe Flash](adobeflash.webp) | [Flash Player](https://www.adobe.com/products/flashplayer/end-of-life.html) | Original browser-window illustration |
 
 | Casio fx-9860G | [Sticker](casio.webp) | [Casio fx-9860GII photograph](https://commons.wikimedia.org/wiki/File:Casio_9860GII.jpg) | Thirdechelon, CC BY-SA 3.0. Cropped and background removed. The sticker retains the same license. |
+| Casio Prizm / fx-CG | [Sticker](prizm.webp) | [Front of the Casio fx-CG50](https://commons.wikimedia.org/wiki/File:Casio_fx-CG50_Front.jpg) | Quinticdot, CC BY 4.0. Cropped and background removed. |

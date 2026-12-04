@@ -65,6 +65,7 @@ public final class HandheldFormat {
     static int platform(String name) {
         String s=name.toLowerCase(Locale.ROOT);
         if (BuildConfig.LAVAX_PROBE && LavaPackage.extension(s)) return 75;
+        if (BuildConfig.CASIO_PROBE && s.endsWith(".g3a")) return 86;
         if (BuildConfig.CASIO_PROBE && s.endsWith(".g1a")) return 85;
         if (BuildConfig.PICOSYSTEM_PROBE && s.endsWith(".uf2")) return 69;
         if (BuildConfig.HIPTOP_PROBE && s.endsWith(".bndl")) return 68;
