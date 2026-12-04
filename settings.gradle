@@ -36,7 +36,8 @@ if (providers.gradleProperty('platformRelease').orNull == 'true') {
             'cybiko', 'flash', 'gamate', 'palm', 'webos', 'b2g', 'portfolio', 'iphone',
             'arduboy', 'gamebuino', 'pokitto', 'thumby', 'espboy', 'playdate', 'tizen', 'lavax', 'bbk',
             'jsky', 'makecode', 'gamewatch', 'hiptop', 'exen', 'spmp8000', 'picopad', 'brew', 'tamagotchi',
-            'snowfish', 'coolbar', 'blackberry', 'psion', 'sailfish', 'mythroad', 'newton', 'gnex']
+            'snowfish', 'coolbar', 'blackberry', 'psion', 'sailfish', 'mythroad', 'newton', 'gnex',
+            'wqx', 'explorer', 'bb10', 'casio', 'nspire', 'zune']
     gradle.ext.releaseHandhelds.each { name ->
         include ":$name-probe"
         project(":$name-probe").projectDir = file("engines/$name/bridge")

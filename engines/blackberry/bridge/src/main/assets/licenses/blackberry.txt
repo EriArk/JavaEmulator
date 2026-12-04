@@ -11,3 +11,7 @@ Android Python host: Chaquopy 16.1.0, CPython 3.12 and Pillow 11.0.0.
 https://github.com/chaquo/chaquopy
 https://www.python.org/downloads/
 https://github.com/python-pillow/Pillow/tree/11.0.0
+
+RAR import uses the AbyssME archive helper in engines/bada/rar_index.c and
+the same libarchive and unarr builds as the BREW importer. Their license
+texts are included in assets/licenses/brew.

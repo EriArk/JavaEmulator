@@ -34,6 +34,10 @@ tasks.named('preBuild').configure { dependsOn sticker, scripts }
 
 // The combined build already packages the same RAR decoder through Bada.
 if (rootProject.findProject(':bada-probe') == null) {
+    def rarLibrary = rootProject.file('build/bada/jni/arm64-v8a/libabyssbadarar.so')
+    if (providers.gradleProperty('platformRelease').orNull == 'true' && !rarLibrary.isFile()) {
+        throw new GradleException('Stage the ARM64 BlackBerry RAR decoder from the platform input bundle')
+    }
     def decoder = tasks.register('prepareCodRarDecoder', Sync) {
         from(rootProject.file('build/bada/jni')) { include '*/libabyssbadarar.so' }
         into layout.buildDirectory.dir('generated/rar/jni')

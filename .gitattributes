@@ -66,3 +66,12 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers/newton.webp -export-ignore
 
 /design-concepts/platform-stickers/gnex.webp -export-ignore
+/design-concepts/platform-stickers/bbk.webp -export-ignore
+/design-concepts/platform-stickers/wqx.webp -export-ignore
+/design-concepts/platform-stickers/casio.webp -export-ignore
+/design-concepts/platform-stickers/prizm.webp -export-ignore
+/design-concepts/platform-stickers/adobeflash.webp -export-ignore
+/design-concepts/platform-stickers/nspire.webp -export-ignore
+/design-concepts/platform-stickers/bb10.webp -export-ignore
+/design-concepts/platform-stickers/explorer.webp -export-ignore
+/design-concepts/platform-stickers/zune.webp -export-ignore

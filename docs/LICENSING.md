@@ -296,3 +296,7 @@ and SDL, an original Android support layer, and a reduced ROM extension. The
 APK carries the component notices and photo attribution. The two build recipes
 and the release source supplement identify the exact sources and modifications.
 [Mythroad](../engines/mythroad/README.md) · [Newton](../engines/newton/README.md)
+
+## December 4 public ARM64 additions
+
+The Beta 5 source release selects BBKEmu and WQXEmu (GPL-3.0-or-later), Firebird (GPLv3), emuCasioCalc (MIT with separate font notices), Dorado (.NET and XNA runtime notices), the existing Ruffle player, and original BlackBerry WebWorks and Explorer adapters. The matching native source supplement includes the Rust dependency archives, Firebird and gif-h, calculator sources and fonts, and the added Maven sources. The Android source ZIP contains the integrations, patches and build recipes. Firmware, dictionaries and commercial games are user imports. The [release notes](releases/v0.9.0-beta.5.md) describe supported formats.

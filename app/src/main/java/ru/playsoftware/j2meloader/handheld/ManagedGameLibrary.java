@@ -49,6 +49,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         }
     }
 
+    protected boolean refreshContentOnImport(Properties info) { return false; }
     protected void mergePackage(File stage, File target) throws IOException {}
     protected void updateImport(Properties existing, Properties info) {
         if (info.containsKey("controlLayout")) existing.setProperty("controlLayout", info.getProperty("controlLayout"));
@@ -87,7 +88,10 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
             info.setProperty("source",source);
             File dir = new File(root, id);
             File game = new File(dir, filename(info));
-            if (game.isFile()) {
+            boolean refresh = refreshContentOnImport(info) && new File(dir, "card.properties").isFile();
+            if (game.isFile() || refresh) {
+                if (refresh) Files.move(content.toPath(), game.toPath(),
+                        StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
                 mergePackage(tmp, dir);
                 Properties existing = load(dir);
                 existing.setProperty("source",source);

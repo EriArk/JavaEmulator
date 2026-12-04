@@ -68,6 +68,7 @@ public final class WatchLibrary extends ManagedGameLibrary {
         WatchArtwork.inspect(file,file.getParentFile());
         return SourceIdentity.sha256(file);
     }
+    @Override protected boolean refreshContentOnImport(Properties info) { return !isBall(info); }
     File installed(Context c,String id) throws IOException {
         if (id==null || !id.matches("[a-f0-9]{64}")) throw new IOException("Invalid simulator ID");
         File file=new File(new File(root(c),id),"game.mgw");
