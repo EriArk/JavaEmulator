@@ -15,8 +15,8 @@ public class LinuxPhoneLibrary extends Gp2xLibrary {
     public static final class Harmattan extends LinuxPhoneLibrary {
         public Harmattan() { super(true); }
     }
-    static boolean handset(String engine) { return "motoezx".equals(engine) || "webos".equals(engine) || "sailfish".equals(engine) || "maemo".equals(engine) || "meego".equals(engine); }
-    static int panelWidth(String engine) { return "motoezx".equals(engine) ? 240 : "webos".equals(engine) ? 640 : "meego".equals(engine) ? 854 : 800; }
+    static boolean handset(String engine) { return "motomagx".equals(engine) || "motoezx".equals(engine) || "webos".equals(engine) || "sailfish".equals(engine) || "maemo".equals(engine) || "meego".equals(engine); }
+    static int panelWidth(String engine) { return "motomagx".equals(engine) ? 320 : "motoezx".equals(engine) ? 240 : "webos".equals(engine) ? 640 : "meego".equals(engine) ? 854 : 800; }
     @Override protected int platformId(Properties info) { return n9 ? LinuxPhoneDeb.HARMATTAN : LinuxPhoneDeb.MAEMO; }
     @Override protected String platformName(Properties info) { return n9 ? "MeeGo Harmattan" : "Maemo 5"; }
     @Override protected String variant(Properties info) { return n9 ? "N9" : "N900"; }

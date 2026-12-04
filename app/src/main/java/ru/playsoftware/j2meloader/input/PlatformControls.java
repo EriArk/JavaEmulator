@@ -104,6 +104,12 @@ public final class PlatformControls {
                 row(b('y',"Y"), b('n',"N"), b('?',"?")),
                 row(b(APP1,"KP Enter"), b('z',"Z"), b('x',"X")));
     }
+    private static final PlatformControls MOTOMAGX = new PlatformControls("motomagx", true,
+            row(b(KEY_SOFT_LEFT,"Soft L"), b(KEY_FIRE,"OK"), b(KEY_SOFT_RIGHT,"Soft R")),
+            row(b(APP1,"Call"), b(32,"Side"), b(27,"End")),
+            row(b('+',"Vol +"), b('-',"Vol −"), b(8,"C")),
+            row(b('1',"1"), b('2',"2"), b('3',"3")), row(b('4',"4"), b('5',"5"), b('6',"6")),
+            row(b('7',"7"), b('8',"8"), b('9',"9")), row(b('*',"*"), b('0',"0"), b('#',"#")));
     private static final PlatformControls MOTOEZX = new PlatformControls("motoezx", true,
             row(b(32,"Call"), b(KEY_FIRE,"OK"), b(KEY_SOFT_RIGHT,"End")),
             row(b('-', "−"), b('+', "+"), b(19,"Camera")));
@@ -241,6 +247,7 @@ public final class PlatformControls {
             case "thumby": return THUMBY;
             case "zodiac": return ZODIAC;
             case "newton": return NEWTON;
+            case "motomagx": return MOTOMAGX;
             case "motoezx": return MOTOEZX;
             case "maemo": return MAEMO;
             case "sailfish": return SAILFISH;
@@ -332,6 +339,14 @@ public final class PlatformControls {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '#');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
+        }
+        if (platform == MOTOMAGX) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, 27);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, 32);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_Y, APP1);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, KEY_SOFT_LEFT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, KEY_SOFT_RIGHT);
         }
         if (platform == MOTOEZX) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);

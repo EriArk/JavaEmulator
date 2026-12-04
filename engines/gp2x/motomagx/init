@@ -1,0 +1,47 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: GPL-3.0-only
+set -eu
+trap 'code=$?; if [ "$code" != 0 ]; then echo "Handset launch failed (status $code)"; sync; reboot -f; fi' EXIT
+export PATH=/bin
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+for module in /modules/*.ko; do insmod "$module"; done
+mkdir -p /save /rom /game
+mount -t ext4 -o sync /dev/vda /save
+mkdir -p /save/upper /save/work
+unzip -oq /source.zip -d /rom
+entry=$(cat /entry)
+/bin/magx-threads "/rom/$entry"
+chmod +x "/rom/$entry"
+mount -t overlay overlay -o lowerdir=/rom,upperdir=/save/upper,workdir=/save/work /game
+program="/game/$entry"
+cd "$(dirname "$program")"
+export HOME="$PWD" LD_LIBRARY_PATH="/lib:$PWD/lib:$PWD/libs"
+export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=disk ABYSS_WIDTH=320 ABYSS_HEIGHT=240
+for port in /sys/class/virtio-ports/*; do
+    case "$(cat "$port/name")" in
+        display) export ABYSS_DISPLAY="/dev/${port##*/}";;
+        audio) export SDL_DISKAUDIOFILE="/dev/${port##*/}";;
+    esac
+done
+mkdir -p /mmc/mmca1 /ezxlocal/download/mystuff
+mkdir -p /mmc/mmca1/mpkgbox /mmc/mmca1/.Programs
+name=$(basename "$program")
+for root in /mmc/mmca1/mpkgbox /mmc/mmca1/.Programs; do ln -s "$PWD" "$root/$name"; done
+ln -s "$PWD" /mmc/mmca1/games
+ln -s "$PWD" /ezxlocal/download/mystuff/games
+if [ -d .data ]; then export DATA_DIR="$PWD/.data"; else export DATA_DIR="$PWD/data"; fi
+# Some launchers select a data directory using the SDL port's -d option.
+set --
+if [ -d .data ] && grep -Eq -- '[[:space:]]-d[[:space:]]+["]?(\$DATA_DIR|\$\{DATA_DIR\})' ./*.sh 2>/dev/null; then
+    set -- -d "$DATA_DIR"
+fi
+if LD_PRELOAD=/lib/libmagxcard.so "$program" "$@" 2>/tmp/magx-errors; then sync; else
+    code=$?
+    tail -c 2048 /tmp/magx-errors
+    echo "Handset launch failed (status $code) $(tail -c 384 /tmp/magx-errors | tail -n 1)"
+    sync
+fi
+reboot -f

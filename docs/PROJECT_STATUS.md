@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Motorola MotoMAGX (2026-12-04)
+
+The private ARM64 tester has **88 of 93 planned platforms, with five remaining**. The MotoMAGX shelf imports MGX and PEP games, extracts their icons and uses each title's handset key bindings when supplied. [Packages, device checks and limits](checks/2026-12-04-motomagx.md).
+
 ## Motorola MotoEZX (2026-12-04)
 
-The private ARM64 Retroid build has **87 of 93 planned platforms, with six remaining**. The new shelf imports native Motorola games from MPKG, PKG and ZIP, reads their original icons, and supports the stylus and remappable handset controls. [Game checks and limitations](checks/2026-12-04-motoezx.md)
+The preceding private ARM64 Retroid build had **87 of 93 planned platforms, with six remaining**. The new shelf imports native Motorola games from MPKG, PKG and ZIP, reads their original icons, and supports the stylus and remappable handset controls. [Game checks and limitations](checks/2026-12-04-motoezx.md)
 
 ## Casio Prizm / fx-CG (2026-12-04)
 

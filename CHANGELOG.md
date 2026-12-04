@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - Motorola MotoMAGX
+
+**Private ARM64 tester build.** Added a MotoMAGX library for native Motorola keypad games. MGX, PEP and wrapped packages retain their artwork. Games can use their original SDL button assignments, virtual handset keys and remappable controllers. [Retroid checks](docs/checks/2026-12-04-motomagx.md).
+
 ## 2026-12-04 - Motorola MotoEZX
 
 **Private ARM64 tester build.** Import native Motorola EZX SDL games with their packaged artwork. Games have per-title storage, save states, touch input, a handset button layout and controller profiles. [Retroid results](docs/checks/2026-12-04-motoezx.md)

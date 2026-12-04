@@ -1246,6 +1246,57 @@
           "article": "在 Android 普及之前，摩托罗拉的 A780 和 E680 就已经能在触屏手机上运行 Linux。手写笔和实体按键为游戏提供了两种操作方式。爱好者把原生程序打包分享，也把使用 SDL 的游戏移植到这些小屏幕手机上。"
         }
       }
+    },
+    {
+      "id": "motomagx",
+      "device": "Motorola MotoMAGX",
+      "year": "2007",
+      "maker": "Motorola",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/motomagx.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://forum.motofan.ru/index.php?showtopic=170514",
+        "https://github.com/EXL/NXEngine/releases/tag/v1.0.0.4-Rev4"
+      ],
+      "specs": {
+        "display": "240 × 320",
+        "media": "MGX / PEP"
+      },
+      "copy": {
+        "ru": {
+          "headline": "Linux в кнопочном телефоне",
+          "article": "В конце 2000-х Motorola продолжила эксперименты с мобильным Linux в семействе MotoMAGX. В отличие от ранних сенсорных аппаратов EZX, многие телефоны нового поколения сохранили облик привычной кнопочной модели. Энтузиасты исследовали возможности системы, создавали пакеты нативных программ и переносили игры. За внешней простотой телефонов скрывался целый мир независимого программного обеспечения. MotoMAGX интересна не как ещё один Java-телефон, а как наследница необычной традиции открывать возможности закрытого потребительского устройства."
+        },
+        "en": {
+          "headline": "Linux on a keypad phone",
+          "article": "In the late 2000s, Motorola continued its mobile Linux experiments with the MotoMAGX family. Unlike the earlier touch-oriented EZX devices, several of the newer handsets retained the appearance of conventional keypad phones. Enthusiasts explored the system, packaged native software and brought games to it. Behind the familiar exterior was a surprising world of independent development. MotoMAGX is interesting not simply as another Java phone, but as a continuation of the tradition of unlocking possibilities in a closed consumer device."
+        },
+        "es": {
+          "headline": "Linux bajo el teclado",
+          "article": "El Motorola ROKR Z6 escondía un sistema Linux bajo su teclado deslizante. La comunidad portó juegos como Kobo Deluxe y Cave Story y los distribuyó en paquetes para estos teléfonos."
+        },
+        "pt-BR": {
+          "headline": "Linux no teclado deslizante",
+          "article": "Por trás do teclado deslizante do Motorola ROKR Z6 havia um sistema Linux. A comunidade adaptou jogos como Kobo Deluxe e Cave Story para os aparelhos da família MotoMAGX."
+        },
+        "fr": {
+          "headline": "Linux sous le clavier",
+          "article": "Le clavier coulissant du Motorola ROKR Z6 cachait un système Linux. Des passionnés ont adapté Kobo Deluxe et Cave Story pour ces téléphones et ont partagé leurs jeux sous forme de paquets."
+        },
+        "de": {
+          "headline": "Linux unter der Tastatur",
+          "article": "Unter der Schiebetastatur des Motorola ROKR Z6 steckte ein Linux-System. Fans portierten Spiele wie Kobo Deluxe und Cave Story und verteilten sie als installierbare Pakete."
+        },
+        "ja": {
+          "headline": "スライド式携帯で遊ぶ Linux",
+          "article": "Motorola ROKR Z6 はスライド式のテンキーを備えた Linux 携帯だった。愛好家たちは Kobo Deluxe や『洞窟物語』を移植し、端末にインストールできるパッケージで配布した。"
+        },
+        "zh-CN": {
+          "headline": "滑盖键盘下的 Linux",
+          "article": "摩托罗拉 ROKR Z6 的滑盖键盘下运行着 Linux 系统。爱好者把 Kobo Deluxe 和《洞窟物语》等游戏移植到这类手机上，并制成可安装的软件包。"
+        }
+      }
     }
   ]
 }

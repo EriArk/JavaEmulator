@@ -72,6 +72,7 @@ public final class HandheldFormat {
         if (BuildConfig.BLACKBERRY_PROBE && s.endsWith(".cod")) return 60;
         if (BuildConfig.GNEX_PROBE && s.endsWith(".sgs")) return 59;
         if (BuildConfig.GP2X_PROBE && s.endsWith(".gpe")) return 56;
+        if (BuildConfig.MOTOMAGX_PROBE && MotoMagxPackage.extension(s)) return MotoMagxPackage.SHELF;
         if (BuildConfig.MOTOEZX_PROBE && s.endsWith(".mpkg")) return MotoEzxPackage.SHELF;
         if (BuildConfig.NEWTON_PROBE && s.endsWith(".pkg")) return 48;
         if (BuildConfig.PSION_SIBO && SiboPackage.executable(s)) return 47;
@@ -281,6 +282,7 @@ public final class HandheldFormat {
                 if (BuildConfig.PSION_SIBO && SiboPackage.archive(f)) return Collections.singleton(47);
                 if (BuildConfig.GAMEKING_PROBE && GameComMedia.recognizes(f)) return Collections.singleton(GameComMedia.SHELF);
                 try (ZipFile zip=new ZipFile(f,StandardCharsets.ISO_8859_1)) {
+                    if (BuildConfig.MOTOMAGX_PROBE && MotoMagxPackage.wrapped(zip) != null) return Collections.singleton(MotoMagxPackage.SHELF);
                     if (BuildConfig.MOTOEZX_PROBE && MotoEzxPackage.wrapped(zip) != null) return Collections.singleton(MotoEzxPackage.SHELF);
                     if (BuildConfig.EXPLORER_PROBE && ExplorerMedia.find(zip) != null) return Collections.singleton(80);
                     if (BuildConfig.DIDJ_PROBE) {

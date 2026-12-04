@@ -134,6 +134,29 @@ public class HandheldCycleTest {
         verifyInstalledArchive(84, "flash", "game.swf");
     }
 
+    @Test public void motoMagxPackageAndBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.MOTOMAGX_PROBE);
+        int shelf = MotoMagxPackage.SHELF;
+        File[] games = new File(files, "motomagx").listFiles(f -> MotoMagxPackage.extension(f.getName()));
+        assertNotNull(games);
+        assertTrue(games.length > 0);
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(shelf);
+        for (File game : games) {
+            Uri uri = Uri.fromFile(game);
+            assertEquals(Collections.singleton(shelf), HandheldFormat.detect(c, uri, game.getName()));
+            ExternalLibrary.Item card = provider.install(c, uri);
+            assertTrue(new File(card.getArtworkDirectory(), "icon.png").length() > 0);
+            File wrapper = new File(work,"game.zip");
+            try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(wrapper))) {
+                zip.putNextEntry(new ZipEntry("downloads/" + game.getName()));
+                Files.copy(game.toPath(), zip);
+            }
+            assertEquals(Collections.singleton(shelf), HandheldFormat.detect(c,Uri.fromFile(wrapper),"game.zip"));
+            assertEquals(card.getPath(),provider.install(c,Uri.fromFile(wrapper)).getPath());
+        }
+        verifyInstalledArchive(shelf,"motomagx","game.mgx");
+    }
+
     @Test public void motoEzxPackageAndBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.MOTOEZX_PROBE);
         int shelf = MotoEzxPackage.SHELF;
@@ -715,7 +738,7 @@ public class HandheldCycleTest {
             if (shelf == 68) try (InputStream input = new FileInputStream(installed)) {
                 hiptopName = input.read() == 'B' ? "game.bndl" : "game.jar";
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 76 || shelf == 77 || shelf == 82 || shelf == 83 || shelf == 85 || shelf == 86 || shelf == MotoEzxPackage.SHELF || filename.endsWith(".bar") || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 76 || shelf == 77 || shelf == 82 || shelf == 83 || shelf == 85 || shelf == 86 || shelf == MotoEzxPackage.SHELF || shelf == MotoMagxPackage.SHELF || filename.endsWith(".bar") || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)

@@ -1,0 +1,7 @@
+Motorola MotoMAGX (private combined build)
+AbyssME importer, guest launcher and ARM compatibility helper: GPL-3.0-only.
+The handset uses the shared Linux/QEMU guest, SDL 1.2 and community ARM codec
+libraries. Private runtime staging and provenance are documented in docs/LICENSING.md.
+Motorola ROKR Z6 photograph by Alx 91, cropped and isolated, CC BY-SA 2.5.
+https://commons.wikimedia.org/wiki/File:Motorola_ROKR_Z6.jpg
+https://creativecommons.org/licenses/by-sa/2.5/

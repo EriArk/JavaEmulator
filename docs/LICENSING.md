@@ -2,6 +2,10 @@
 
 The [December 1 release audit](checks/2026-12-01-public-platform-audit.md) maps the public 0.9.0 Beta 2 package and the outstanding distribution work. Historical private-build notes below refer to their original configurations.
 
+## Motorola MotoMAGX development module
+
+The private ARM64 guest reuses the Linux handset runtime and SDL 1.2.15. The [guest staging script](../engines/gp2x/motomagx/stage.py) lists the community binaries taken from the MotoFan zLibs distribution, including libjpeg, FreeType, libmad, libmodplug and SDL extensions. Binary-to-source correspondence and redistribution preparation remain open. The repository contains the new launcher, import code and compatibility helpers. Game packages and the combined guest image stay in private test storage. The cropped [ROKR Z6 photograph](https://commons.wikimedia.org/wiki/File:Motorola_ROKR_Z6.jpg) by Alx 91 retains its [CC BY-SA 2.5 license](https://creativecommons.org/licenses/by-sa/2.5/).
+
 ## Motorola MotoEZX development module
 
 The private ARM64 build uses the existing QEMU host and a separately configured Linux 6.1.193 guest (GPL-2.0-only). New importer and bridge code is GPL-3.0-only. The guest stages binary libraries from the legacy ARM GNU toolchain and community SDL game environment. A public build requires reviewing the matching sources, notices and distribution terms for these binaries. Handset firmware, original Motorola Qt libraries and game packages are outside the APK. The cropped ROKR E6 photograph of AnVuong1222004 retains CC BY-SA 4.0. [Build inputs](../engines/gp2x/motoezx/README.md) · [Image attribution](../engines/gp2x/bridge/src/main/assets/licenses/MotoEZX.txt)

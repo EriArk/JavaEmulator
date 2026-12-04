@@ -52,7 +52,7 @@ final class Gp2xSession {
         width = phone ? LinuxPhoneLibrary.panelWidth(machine) : 320;
         boolean ezx = "motoezx".equals(machine);
         boolean virt = phone && !ezx;
-        height = ezx ? 320 : phone ? 480 : 240;
+        height = "motomagx".equals(machine) ? 240 : ezx ? 320 : phone ? 480 : 240;
         latest = new int[width * height];
         run = createRun(c.getCacheDir());
         try {
