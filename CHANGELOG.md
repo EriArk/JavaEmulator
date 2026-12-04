@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - Leapster Explorer
+
+**Unreleased, private Retroid build.** Added Explorer Flash game and factory firmware import, package artwork, the platform history card, stylus and remappable handheld controls. Pet Pad showed gameplay and audio on Retroid. [Device and storage checks](docs/checks/2026-12-04-leapster-explorer.md)
+
 ## 2026-12-04 - LeapFrog Didj
 
 **Unreleased, private ARM64 build.** Added a Didj shelf with game icons from the original packages, installation of system LFPs, and native game execution. JetPack Heroes reached gameplay on Retroid. The game uses the shared overlay, digital controller mapping and per-game data. [Checks and availability](docs/checks/2026-12-04-didj.md)

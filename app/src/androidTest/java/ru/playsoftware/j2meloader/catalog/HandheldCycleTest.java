@@ -96,6 +96,24 @@ public class HandheldCycleTest {
         }
     }
 
+    @Test public void explorerApplicationResourcesAndBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.EXPLORER_PROBE);
+        File dir = new File(files,"explorer");
+        File game = new File(dir,"PetPad.lf2");
+        Assume.assumeTrue(game.isFile());
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(80);
+        File system = new File(dir,"Firmware-Base.lfp");
+        provider.installSystemFile(c,Uri.fromFile(system),null);
+        assertFalse(HandheldFormat.detect(c,Uri.fromFile(system),system.getName()).contains(80));
+        for (File src : new File[]{game, new File(dir,"PetPad.zip")}) {
+            Uri uri = Uri.fromFile(src);
+            assertEquals(Collections.singleton(80),HandheldFormat.detect(c,uri,src.getName()));
+            provider.install(c,uri);
+        }
+        assertEquals(1,provider.read(c).stream().filter(g -> "Pet Pad".equals(g.getTitle())).count());
+        verifyInstalledArchive(80,"explorer","game.zip");
+    }
+
     @Test public void didjFirmwareGameAndBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.DIDJ_PROBE);
         File dir=new File(files,"didj");

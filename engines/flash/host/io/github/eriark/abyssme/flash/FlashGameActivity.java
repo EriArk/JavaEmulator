@@ -19,8 +19,8 @@ import ru.playsoftware.j2meloader.input.ControllerInput;
 import ru.playsoftware.j2meloader.storage.StorageActivity;
 import static javax.microedition.lcdui.Canvas.*;
 
-public final class FlashGameActivity extends HandheldActivity {
-    private FlashLibrary.Installed game;
+public class FlashGameActivity extends HandheldActivity {
+    protected FlashLibrary.Installed game;
     private String origin, failure;
     private int width, height;
     private boolean done, stopped, paused;
@@ -35,21 +35,31 @@ public final class FlashGameActivity extends HandheldActivity {
         if (StorageActivity.guard(this)) return;
         try {
             String id=getIntent().getStringExtra("installed");
-            game=new FlashLibrary().installed(this,id);
+            game=library().installed(this,id);
             width=Integer.parseInt(game.info.getProperty("width"));
             height=Integer.parseInt(game.info.getProperty("height"));
             origin="https://"+id.substring(0,32)+"."+id.substring(32)+".invalid";
-            File data=new File(StoragePaths.library(this),"flash/data/"+id);
+            File data=new File(StoragePaths.library(this),engine()+"/data/"+id);
             Files.createDirectories(data.toPath());
             saves=new AtomicFile(new File(data,"shared-objects.json"));
-            prepareSession(new File(Config.getConfigsDir(),"flash-"+id));
+            prepareSession(new File(Config.getConfigsDir(),engine()+"-"+id));
             startDisplay();
             sessionStarted(getIntent().getStringExtra("title"));
         } catch (IOException | RuntimeException e) { stopCore(); fail(e.toString()); }
     }
+    protected String engine() { return "flash"; }
+    protected String displayName() { return "Flash movie"; }
+    protected FlashLibrary library() { return new FlashLibrary(); }
+    protected void configureMovie(JSONObject config) throws JSONException {
+        config.put("url","/game/"+Uri.encode(game.info.getProperty("entry"),"/"));
+    }
+    protected InputStream openResource(String path) throws IOException {
+        if (path != null && path.startsWith("/game/")) return game.open(path.substring(6));
+        throw new FileNotFoundException();
+    }
     private void startDisplay() throws IOException {
-        if (!webInitialized) { WebView.setDataDirectorySuffix("flash"); webInitialized=true; }
-        display = new HandheldWebDisplay(this, "Flash movie", width, height);
+        if (!webInitialized) { WebView.setDataDirectorySuffix(engine()); webInitialized=true; }
+        display = new HandheldWebDisplay(this, displayName(), width, height);
         web = display.web;
         WebSettings settings=web.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -93,15 +103,15 @@ public final class FlashGameActivity extends HandheldActivity {
             JSONObject config=new JSONObject(), storage=new JSONObject();
             if (saves.getBaseFile().isFile()) storage=new JSONObject(new String(saves.readFully(),StandardCharsets.UTF_8));
             config.put("saves",storage);
-            config.put("url","/game/"+Uri.encode(game.info.getProperty("entry"),"/"));
+            configureMovie(config);
             data=new ByteArrayInputStream(config.toString().getBytes(StandardCharsets.UTF_8)); mime="application/json";
         } else if (path!=null && path.startsWith("/engine/") && path.substring(8).matches("[A-Za-z0-9_.-]+")) {
             String name=path.substring(8);
             if (!name.equals("ruffle.js") && !name.endsWith(".wasm")) throw new FileNotFoundException();
             data=getAssets().open("flash/"+name); mime=name.endsWith(".wasm") ? "application/wasm" : "text/javascript";
-        } else if (path!=null && path.startsWith("/game/")) {
-            data=game.open(path.substring(6)); mime="application/octet-stream";
-        } else throw new FileNotFoundException();
+        } else {
+            data=openResource(path); mime="application/octet-stream";
+        }
         return new WebResourceResponse(mime,null,200,"OK",Collections.singletonMap("Cache-Control","no-store"),data);
     }
     private void store(String json) {
@@ -114,7 +124,7 @@ public final class FlashGameActivity extends HandheldActivity {
             failure="Cannot save Flash shared objects";
         }
     }
-    private void evaluate(String js) { if (web!=null && !stopped) web.evaluateJavascript(js,null); }
+    protected void evaluate(String js) { if (web!=null && !stopped) web.evaluateJavascript(js,null); }
     @Override protected void setSpeed(int percent) { speed=percent; evaluate("if(typeof speed!=='undefined')speed="+percent+"/100"); }
     @Override protected void pauseCore(boolean paused) { this.paused=paused; evaluate("window.running && running("+!paused+")"); }
     @Override protected void stopCore() {
@@ -130,7 +140,7 @@ public final class FlashGameActivity extends HandheldActivity {
             new ru.playsoftware.j2meloader.handheld.GuestTouchEvents();
     @Override protected boolean multiTouch() { return true; }
     @Override protected void guestTouch(int id,int action,float x,float y) { fingers.send(web,id,action,x,y); }
-    private void key(int key,boolean down) {
+    protected void key(int key,boolean down) {
         String code, text;
         switch (key) {
             case KEY_UP: code=text="ArrowUp"; break;

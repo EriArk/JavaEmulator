@@ -237,6 +237,11 @@ if (providers.gradleProperty('didjProbe').orNull == 'true') {
     include ':didj-probe'
     project(':didj-probe').projectDir = file('engines/didj/bridge')
 }
+if (providers.gradleProperty('explorerProbe').orNull == 'true') {
+    if (providers.gradleProperty('flashProbe').orNull != 'true') throw new GradleException('Explorer requires flashProbe')
+    include ':explorer-probe'
+    project(':explorer-probe').projectDir = file('engines/explorer/bridge')
+}
 if (providers.gradleProperty('bbkProbe').orNull == 'true') {
     include ':bbk-probe'
     project(':bbk-probe').projectDir = file('engines/bbk/bridge')

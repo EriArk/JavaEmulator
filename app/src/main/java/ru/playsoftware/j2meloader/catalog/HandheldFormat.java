@@ -87,6 +87,7 @@ public final class HandheldFormat {
         if (BuildConfig.WP7_PROBE && s.endsWith(".xap")) return 66;
         if (BuildConfig.SAILFISH_PROBE && s.endsWith(".rpm")) return SailfishRpm.SHELF;
         if (BuildConfig.TIZEN_PROBE && s.endsWith(".wgt")) return TizenWidget.SHELF;
+        if (BuildConfig.EXPLORER_PROBE && s.endsWith(".lf2")) return 80;
         if (BuildConfig.DIDJ_PROBE && s.endsWith(".didj")) return 79;
         if ((BuildConfig.WEBOS_PROBE || BuildConfig.ZAURUS_PROBE) && s.endsWith(".ipk")) return BuildConfig.WEBOS_PROBE ? 18 : 78;
         if (BuildConfig.MRE_PROBE && s.endsWith(".vxp")) return 17;
@@ -118,10 +119,10 @@ public final class HandheldFormat {
     private static boolean binaryFile(String name) {
         return name.endsWith(".bin") || ((BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE) && name.endsWith(".rom"));
     }
-    static boolean enabled() { return BuildConfig.DIDJ_PROBE || BuildConfig.ZAURUS_PROBE || BuildConfig.WQX_PROBE || BuildConfig.BBK_PROBE || BuildConfig.LAVAX_PROBE || BuildConfig.SPMP8000_PROBE || BuildConfig.EXEN_PROBE || BuildConfig.COOLBAR_PROBE || BuildConfig.MYTHROAD_PROBE || BuildConfig.SNOWFISH_PROBE || BuildConfig.PICOSYSTEM_PROBE || BuildConfig.HIPTOP_PROBE || BuildConfig.BADA_PROBE || BuildConfig.NOKIAGEOS_PROBE || BuildConfig.PMB887X_PROBE || BuildConfig.BLACKBERRY_PROBE || BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
+    static boolean enabled() { return BuildConfig.EXPLORER_PROBE || BuildConfig.DIDJ_PROBE || BuildConfig.ZAURUS_PROBE || BuildConfig.WQX_PROBE || BuildConfig.BBK_PROBE || BuildConfig.LAVAX_PROBE || BuildConfig.SPMP8000_PROBE || BuildConfig.EXEN_PROBE || BuildConfig.COOLBAR_PROBE || BuildConfig.MYTHROAD_PROBE || BuildConfig.SNOWFISH_PROBE || BuildConfig.PICOSYSTEM_PROBE || BuildConfig.HIPTOP_PROBE || BuildConfig.BADA_PROBE || BuildConfig.NOKIAGEOS_PROBE || BuildConfig.PMB887X_PROBE || BuildConfig.BLACKBERRY_PROBE || BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
     static boolean candidate(String name) {
         String s=name.toLowerCase(Locale.ROOT);
-        return enabled() && (BuildConfig.DIDJ_PROBE && (s.endsWith(".lfp") || DidjPackage.imageName(s)) || BuildConfig.BADA_PROBE && s.endsWith(".oap") || BuildConfig.HIPTOP_PROBE && s.endsWith(".jar") || BuildConfig.LINUX_PHONE_PROBE && s.endsWith(".deb") || (BuildConfig.BADA_PROBE || BuildConfig.BREW_PROBE) && s.endsWith(".rar") || platform(s)!=0 || BuildConfig.PSION_PROBE && s.endsWith(".sis") || BuildConfig.MAKECODE_PROBE && s.endsWith(".png") || s.endsWith(".zip") || binaryFile(s) || s.endsWith(".exe"));
+        return enabled() && (BuildConfig.EXPLORER_PROBE && s.endsWith(".lfp") || BuildConfig.DIDJ_PROBE && (s.endsWith(".lfp") || DidjPackage.imageName(s)) || BuildConfig.BADA_PROBE && s.endsWith(".oap") || BuildConfig.HIPTOP_PROBE && s.endsWith(".jar") || BuildConfig.LINUX_PHONE_PROBE && s.endsWith(".deb") || (BuildConfig.BADA_PROBE || BuildConfig.BREW_PROBE) && s.endsWith(".rar") || platform(s)!=0 || BuildConfig.PSION_PROBE && s.endsWith(".sis") || BuildConfig.MAKECODE_PROBE && s.endsWith(".png") || s.endsWith(".zip") || binaryFile(s) || s.endsWith(".exe"));
     }
     private static boolean picoFile(Context c, Uri uri) throws IOException {
         try (InputStream in = c.getContentResolver().openInputStream(uri)) {
@@ -173,6 +174,12 @@ public final class HandheldFormat {
                     if (DidjFat.game(in.getChannel())) return Collections.singleton(79);
                 }
             } catch (IOException ignored) { /* Other supported binary formats use this route too. */ }
+        }
+        if (BuildConfig.EXPLORER_PROBE && (s.endsWith(".lf2") || s.endsWith(".lfp"))) {
+            try (InputStream in = c.getContentResolver().openInputStream(uri)) {
+                if (in != null && ExplorerMedia.matches(in)) return Collections.singleton(80);
+            }
+            if (s.endsWith(".lf2")) return Collections.emptySet();
         }
         if (BuildConfig.DIDJ_PROBE && s.endsWith(".lfp")) {
             try (InputStream in = c.getContentResolver().openInputStream(uri)) {
@@ -264,6 +271,7 @@ public final class HandheldFormat {
                 if (BuildConfig.PSION_SIBO && SiboPackage.archive(f)) return Collections.singleton(47);
                 if (BuildConfig.GAMEKING_PROBE && GameComMedia.recognizes(f)) return Collections.singleton(GameComMedia.SHELF);
                 try (ZipFile zip=new ZipFile(f,StandardCharsets.ISO_8859_1)) {
+                    if (BuildConfig.EXPLORER_PROBE && ExplorerMedia.find(zip) != null) return Collections.singleton(80);
                     if (BuildConfig.DIDJ_PROBE) {
                         if (DidjPackage.containsGame(zip)) return Collections.singleton(79);
                         java.nio.file.Path image=DidjPackage.wrappedCartridge(zip,c.getCacheDir().toPath());

@@ -59,7 +59,21 @@ window.RufflePlayer = {config:{
     player = window.RufflePlayer.newest().createPlayer();
     document.body.appendChild(player);
     const url=new URL(state.url,location.origin);
-    await player.ruffle().load({url:url.href,base:new URL(".",url).href});
+    const options = {url:url.href,base:new URL(".",url).href};
+    if (state.bootstrap) {
+        // Explorer titles hit-test the stylus position in their AVM1 mouse-down handlers.
+        // A tap at a new position has no preceding hover event on Android.
+        window.addEventListener("pointerdown", event => {
+            if (event.pointerType !== "touch") return;
+            event.composedPath()[0].dispatchEvent(new PointerEvent("pointermove", {
+                bubbles:true, composed:true, clientX:event.clientX, clientY:event.clientY,
+                pointerId:event.pointerId, pointerType:event.pointerType, isPrimary:event.isPrimary, buttons:0
+            }));
+        }, true);
+        options.parameters = {entry:url.href};
+        options.url = new URL(state.bootstrap,location.origin).href;
+    }
+    await player.ruffle().load(options);
     player.focus();
     player.ruffle().addFSCommandHandler(command => {
         if (command.toLowerCase()==="quit") { prompt("flash-exit",""); return true; }

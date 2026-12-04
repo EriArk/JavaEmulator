@@ -950,6 +950,58 @@
           "article": "LeapFrog 于 2008 年推出 Didj，在彩色屏幕两侧安排了方向键和动作键，机身上还有肩键。内置的 JetPack Heroes 让玩家操纵英雄穿过横向卷轴关卡，途中停下来答题。其他游戏通过卡带提供。家庭用户可以用 USB 连接 LeapFrog Connect，为兼容游戏选择学习内容，并把奖励传回掌机。"
         }
       }
+    },
+    {
+      "id": "explorer",
+      "device": "Leapster Explorer",
+      "year": "2010",
+      "maker": "LeapFrog Enterprises",
+      "country": "US",
+      "image": "design-concepts/platform-stickers/explorer.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://t7.leapfrog.com/images/p/parent-guide-leapster-explorer-hw_39100.pdf",
+        "https://leapfrog.happyfox.com/kb/article/217-2292/"
+      ],
+      "specs": {
+        "display": "320 × 240 px",
+        "media": "Cartridge",
+        "connectivity": "USB"
+      },
+      "copy": {
+        "en": {
+          "headline": "A pet behind the touchscreen",
+          "article": "The Leapster Explorer arrived in 2010 with a stylus and game controls on either side of its color screen. In Pet Pad, children could choose a pet, care for it and play together. Games also came on cartridges. Connecting the handheld to a computer by USB gave families access to more activities through LeapFrog Connect. Up to three players could keep their own profiles on one handheld."
+        },
+        "ru": {
+          "headline": "Питомец под кончиком стилуса",
+          "article": "У Leapster Explorer 2010 года по бокам цветного экрана расположены игровые кнопки, а для самого экрана предусмотрен стилус. В Pet Pad можно выбрать питомца, ухаживать за ним и играть вместе. Другие игры выходили на картриджах. Подключив консоль к компьютеру по USB, семья могла загрузить дополнительные занятия через LeapFrog Connect."
+        },
+        "fr": {
+          "headline": "Un animal au bout du stylet",
+          "article": "Sortie en 2010, la Leapster Explorer associe un écran tactile couleur à des boutons de jeu. Dans Pet Pad, les enfants choisissaient un animal, en prenaient soin et jouaient avec lui. La console acceptait aussi des cartouches. Un câble USB la reliait à un ordinateur pour télécharger des activités avec LeapFrog Connect."
+        },
+        "es": {
+          "headline": "Una mascota al alcance del lápiz",
+          "article": "La Leapster Explorer llegó en 2010 con pantalla táctil en color y botones de juego a ambos lados. En Pet Pad se podía elegir una mascota, cuidarla y jugar con ella. También había juegos en cartucho. Una conexión USB permitía descargar más actividades desde el ordenador mediante LeapFrog Connect."
+        },
+        "de": {
+          "headline": "Ein Haustier für den Stift",
+          "article": "Der Leapster Explorer erschien 2010 mit einem farbigen Touchscreen, einem Stift und Spieltasten an den Seiten. In Pet Pad konnten Kinder ein Tier auswählen, pflegen und mit ihm spielen. Weitere Spiele gab es auf Steckmodulen. Über USB ließ sich das Gerät mit einem Computer verbinden, um mit LeapFrog Connect zusätzliche Inhalte zu laden."
+        },
+        "pt-BR": {
+          "headline": "Um bichinho na ponta da caneta",
+          "article": "O Leapster Explorer chegou em 2010 com tela colorida sensível ao toque, caneta e botões de jogo dos dois lados. Em Pet Pad, as crianças podiam escolher um animal, cuidar dele e brincar. Também havia jogos em cartuchos. Pelo cabo USB, a família podia baixar outras atividades no computador com o LeapFrog Connect."
+        },
+        "ja": {
+          "headline": "ペン先で育てるペット",
+          "article": "2010年に登場したLeapster Explorerは、カラータッチスクリーンと専用ペン、画面の両側にゲーム用ボタンを備えた携帯機。Pet Padでは好きなペットを選び、世話をしたり一緒に遊んだりできた。ゲームはカートリッジでも発売され、USBでパソコンにつなぐとLeapFrog Connectから追加の教材を入手できた。"
+        },
+        "zh-CN": {
+          "headline": "用触控笔照料宠物",
+          "article": "Leapster Explorer 于 2010 年推出，配有彩色触摸屏和触控笔，屏幕两侧设有游戏按键。在 Pet Pad 里，孩子可以挑选宠物，照料它并和它一起玩。其他游戏也以卡带形式发行。通过 USB 接入电脑后，家庭用户还可以用 LeapFrog Connect 下载更多学习活动。"
+        }
+      }
     }
   ]
 }

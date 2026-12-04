@@ -41,6 +41,9 @@ public final class PlatformControls {
     }
     private static Button[] row(Button... buttons) { return buttons; }
 
+    private static final PlatformControls EXPLORER = new PlatformControls("explorer", true,
+            row(b(KEY_FIRE,"A"), b(KEY_SOFT_RIGHT,"B"), b('*',"L"), b('#',"R")),
+            row(b('7',"Home"), b('9',"Pause"), b(KEY_SOFT_LEFT,"Hint")));
     private static final PlatformControls DIDJ = new PlatformControls("didj", true,
             row(b(KEY_FIRE,"A"), b(KEY_SOFT_RIGHT,"B"), b('*',"L"), b('#',"R")),
             row(b('7',"Home"), b('9',"Pause"), b(KEY_SOFT_LEFT,"Hint"), b('5',"Brightness")));
@@ -257,6 +260,7 @@ public final class PlatformControls {
             case "gp2x": return GP2X;
             case "zeebo": return ZEEBO;
             case "brew": case "mre": case "kaios": return KEYPAD;
+            case "explorer": return EXPLORER;
             case "didj": return DIDJ;
             case "zaurus": return ZAURUS;
             case "wqx": return WQX;
@@ -296,6 +300,15 @@ public final class PlatformControls {
     }
     public static android.util.SparseIntArray resolveMappings(PlatformControls platform, android.util.SparseIntArray overrides) {
         android.util.SparseIntArray map = javax.microedition.lcdui.keyboard.KeyMapper.resolveMappings(overrides);
+        if (platform == EXPLORER) {
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_X, KEY_SOFT_LEFT);
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L1, '*');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R1, '#');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
+        }
         if (platform == MAEMO || platform == HARMATTAN || platform == SAILFISH || platform == WEBOS_PDK) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, platform == MAEMO ? APP1 : KEY_FIRE);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);

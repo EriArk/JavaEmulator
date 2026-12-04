@@ -2,6 +2,10 @@
 
 The [December 1 release audit](checks/2026-12-01-public-platform-audit.md) maps the public 0.9.0 Beta 2 package and the outstanding distribution work. Historical private-build notes below refer to their original configurations.
 
+## Leapster Explorer development module
+
+The private build reuses the project's Ruffle distribution and notices. The Explorer importer, firmware reader and AVM1 system-service bootstrap are AbyssME code under GPL-3.0-only. Factory resources use the [Anarres lzo-core 1.0.6 decoder](https://repo.maven.apache.org/maven2/org/anarres/lzo/lzo-core/1.0.6/) under GPL-3.0. The APK includes the dependency notice. Players supply firmware and applications. The device illustration has an entry in the [sticker catalog](../design-concepts/platform-stickers/README.md).
+
 ## LeapFrog Didj development module
 
 The private ARM64 process uses didjemu (MIT), gl4es (MIT), the Xiph Ogg, Vorbis and Theora decoders, and the same Unicorn revision used by the private MRE build. The native build copies each component's notices to the APK. Unicorn includes GPLv2 and separately licensed code. The private build uses player-supplied firmware and cartridge contents. A public distribution review is outstanding. [Build sources and pins](../engines/didj/build-native.sh)

@@ -110,6 +110,7 @@ The built-in ImageGen tool produced [the transparent sticker](picosystem.webp) w
 | [#145](https://github.com/EriArk/JavaEmulator/issues/145) | [Wenquxing NC1020](wqx.webp) | [NC1020 hardware reference](https://github.com/AloysHF/WQXEmu/blob/285211bb4fe1e9a23e16c49d06151012c7de7628/res/NC1020.png) | Original ImageGen illustration of the open NC1020. |
 | Sharp Zaurus | [SL-C3000](zaurus.webp) | [TRIsoft SL-C3000](https://www.trisoft.de/pics/slc3000_4.jpg) | Generated illustration based on the open silver handheld. |
 | [#148](https://github.com/EriArk/JavaEmulator/issues/148) | [LeapFrog Didj](didj.webp) | [LeapFrog Didj photograph](https://commons.wikimedia.org/wiki/File:LeapFrog_Didj.jpg) | Illustration adapted with ImageGen from Nilloch’s photograph, CC BY-SA 4.0. |
+| [#148](https://github.com/EriArk/JavaEmulator/issues/148) | [Leapster Explorer](explorer.webp) | [LeapFrog parent guide](https://t7.leapfrog.com/images/p/parent-guide-leapster-explorer-hw_39100.pdf) | Original device illustration generated with ImageGen. |
 
 The BBK 4988 illustration used this prompt with the linked product photograph:
 

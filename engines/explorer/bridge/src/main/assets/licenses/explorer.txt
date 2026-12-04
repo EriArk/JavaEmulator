@@ -1,0 +1,6 @@
+Leapster Explorer uses the shared Flash player's Ruffle distribution and its notices.
+The Explorer support code and guest bootstrap are licensed under GPL-3.0-only.
+Factory filesystem decompression uses lzo-core 1.0.6 from the Anarres LZO project (GPL-3.0).
+Source: https://github.com/shevek/lzo-java
+Artifact: https://repo.maven.apache.org/maven2/org/anarres/lzo/lzo-core/1.0.6/
+See assets/licenses/GPL-3.0.txt for the license text.

@@ -10,8 +10,9 @@ import java.util.zip.*;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 import ru.playsoftware.j2meloader.handheld.ManagedGameLibrary;
 
-public final class FlashLibrary extends ManagedGameLibrary {
-    public FlashLibrary() { super("flash",FlashGameActivity.class); }
+public class FlashLibrary extends ManagedGameLibrary {
+    public FlashLibrary() { this("flash", FlashGameActivity.class); }
+    protected FlashLibrary(String engine, Class<? extends android.app.Activity> activity) { super(engine, activity); }
     private static String stem(String path) {
         String name=new File(path).getName();
         int dot=name.lastIndexOf('.');
