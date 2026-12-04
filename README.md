@@ -35,7 +35,7 @@ Don't start with a list of emulator cores. Start with the devices themselves.
 
 AbyssME's platform gallery is made of illustrated phones, handhelds and pocket computers. Select one and its game shelf opens. When using a controller, the device in focus lights up. By default, the gallery shows platforms that already have games; choose **Show platforms without games** to discover the empty shelves and add games or required system files. Or skip the gallery and return directly to the last library tab.
 
-[Watch the 65-second portrait tour of the 75-platform tester library](screenshots/releases/v0.9.0-beta.1/platform-library.mp4).
+[Watch the portrait tour of all 90 platforms in the Beta 5 tester](screenshots/releases/v0.9.0-beta.5/platform-library-90.mp4).
 
 **A glimpse of the archive — private development build, not the public download:**
 

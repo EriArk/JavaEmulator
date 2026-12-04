@@ -20,6 +20,8 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 Build 338 enables 59 shelves in public ARM64, two in public ARMv7 and 90 in the combined ARM64 tester. Six of 96 roadmap platforms remain. The tester's Windows Phone 7 XNA runtime reached the first mission of 2150 A.D. on Retroid. Native Windows Phone 8 remains a separate compatibility investigation. [Public downloads](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.5) · [Release and distribution checks](releases/v0.9.0-beta.5-checks.md) · [Release scope](releases/v0.9.0-beta.5.md) · [Windows Phone checks](checks/2026-12-04-winphone8.md) · [Coleco cabinet](checks/2026-12-04-coleco.md)
 
+The [portrait gallery recording](../screenshots/releases/v0.9.0-beta.5/platform-library-90.mp4) scrolls through all 90 tester platforms in launcher order, from Java ME to Microsoft Zune HD. It was captured in a 1080 × 1920 portrait layout on the Retroid Pocket Classic with empty platforms visible.
+
 ## Native Windows Phone 8 (2026-12-04)
 
 On Linux, the original Reaper XAP reached its menu and responded to Start. Bloons TD 5 and reVC entered their XAML startup paths and stopped before presenting a frame. The supplied 2150 A.D. XNA package reached the first mining mission in standalone WPR on a virtual Android phone. Native Windows Phone 8 still awaits Android library integration. [Package checks and engine changes](checks/2026-12-04-winphone8.md)
