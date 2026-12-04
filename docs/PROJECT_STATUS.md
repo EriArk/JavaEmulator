@@ -16,9 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## BlackBerry 10 WebWorks (2026-12-04)
+
+The private Retroid build has **81 of 93 planned platforms, with 12 remaining**. Yasminoku imported from the author’s original BAR, accepted touch input and restored a move across a cold launch. A separate diagnostic exercised controller input, remapping, audio and the frame counter. Native QNX gameplay remains open. [Retroid checks and screenshot](checks/2026-12-04-bb10.md)
+
 ## RockIt Twist firmware research (2026-12-04)
 
-The six US firmware packages passed integrity checks. An independent host probe exercised four original ARM reset vectors. Gameplay needs the installed game bundle. The private catalog remains at 80 of 93 platforms. [Checks and required files](checks/2026-12-04-rockit-twist.md)
+The six US firmware packages passed integrity checks. An independent host probe exercised four original ARM reset vectors. Gameplay needs the installed game bundle. [Checks and required files](checks/2026-12-04-rockit-twist.md)
 
 ## BREW and BlackBerry startup fixes (2026-12-04)
 
@@ -26,7 +30,7 @@ Mario Andretti Racing 3D v342 reaches Quick Race on the updated Retroid tester w
 
 ## Leapster Explorer (2026-12-04)
 
-The private ARM64 Retroid build has **80 of 93 planned platforms, with 13 remaining**. The original Explorer runs the bundled Pet Pad through the shared Flash runtime, with touch, controller mappings, persistent game data and a factory firmware importer. [Retroid checks](checks/2026-12-04-leapster-explorer.md) · [Platform queue](PLATFORM_ISSUES.md)
+Explorer brought the private ARM64 Retroid build to 80 platforms. The original Explorer runs the bundled Pet Pad through the shared Flash runtime, with touch, controller mappings, persistent game data and a factory firmware importer. [Retroid checks](checks/2026-12-04-leapster-explorer.md) · [Platform queue](PLATFORM_ISSUES.md)
 
 ## LeapFrog Didj (2026-12-04)
 
@@ -194,7 +198,7 @@ The Windows Phone 7 shelf brings the combined build to **66 of the 84 planned sy
 
 ## BlackBerry 10 feasibility (2026-11-30, standalone checks)
 
-BlackBerry 10 remains pending. OpenTyrian requires an unavailable QNX ARM loader. X2048’s original web board reached score 12 on Retroid with a small Cascades message adapter. [Platform count](PLATFORM_ISSUES.md) · [BB10 checks and capture](checks/2026-11-30-bb10.md)
+The original native-game probe preceded the [WebWorks integration](checks/2026-12-04-bb10.md). OpenTyrian requires an unavailable QNX ARM loader. X2048’s original web board reached score 12 on Retroid with a small Cascades message adapter. [Platform count](PLATFORM_ISSUES.md) · [BB10 checks and capture](checks/2026-11-30-bb10.md)
 
 ## Tizen Mobile native package check (2026-11-30, isolated Retroid guest)
 

@@ -1092,6 +1092,57 @@
           "article": "世纪之交，法国公司 In-Fusio 向运营商推出了专为手机游戏设计的 ExEn。用户可以在兼容的手机上下载游戏、关卡和角色，随后离线游玩。在屏幕很小、移动网络缓慢的年代，ExEn 与手机 Java 并行发展，留下了一批如今已很难找到的作品。"
         }
       }
+    },
+    {
+      "id": "bb10",
+      "device": "BlackBerry Z10",
+      "year": "2013",
+      "maker": "BlackBerry",
+      "country": "CA",
+      "image": "design-concepts/platform-stickers/bb10.webp",
+      "imageAttribution": "design-concepts/platform-stickers/README.md",
+      "sources": [
+        "https://github.com/blackberry/BB10-WebWorks-Framework",
+        "https://github.com/blackberry/BB10-WebWorks-Samples"
+      ],
+      "specs": {
+        "display": "768 × 1280",
+        "input": "Touch"
+      },
+      "copy": {
+        "ru": {
+          "headline": "BlackBerry переходит на QNX",
+          "article": "В 2013 году BlackBerry попыталась заново изобрести собственный смартфон. Вместо привычной Java-системы появилась BlackBerry 10 на основе QNX, а Z10 сделал ставку на сенсорный экран и жесты. Разработчикам предложили новую нативную среду, рядом с которой существовал слой совместимости с Android-приложениями. Прежний мир COD-игр и новое поколение программ оказались двумя разными эпохами под одним брендом. BlackBerry 10 стала одной из последних крупных попыток изменить сложившийся порядок рынка смартфонов."
+        },
+        "en": {
+          "headline": "BlackBerry moves to QNX",
+          "article": "In 2013, BlackBerry attempted to reinvent its smartphone. The familiar Java-based system gave way to BlackBerry 10, built on QNX, while the Z10 embraced touch and gesture navigation. Developers received a new native environment alongside a compatibility layer for Android applications. The old world of COD games and the new generation of software were two distinct eras under the same brand. BlackBerry 10 became one of the final major attempts to challenge the established smartphone market."
+        },
+        "es": {
+          "headline": "BlackBerry adopta QNX",
+          "article": "En 2013, el Z10 dio protagonismo a la pantalla táctil y a los gestos. BlackBerry 10 se basaba en QNX. Los desarrolladores podían crear aplicaciones nativas, empaquetar juegos web con WebWorks y adaptar ciertas aplicaciones de Android. Los antiguos juegos Java en formato COD pertenecían a la generación anterior."
+        },
+        "pt-BR": {
+          "headline": "BlackBerry adota o QNX",
+          "article": "Em 2013, o Z10 trouxe uma tela sensível ao toque e navegação por gestos. O BlackBerry 10 usava o QNX. Os desenvolvedores podiam escrever aplicativos nativos, empacotar jogos de navegador com WebWorks e adaptar alguns aplicativos Android. Os jogos Java em COD pertenciam à geração anterior."
+        },
+        "fr": {
+          "headline": "BlackBerry passe à QNX",
+          "article": "En 2013, le Z10 mise sur un écran tactile et sur les gestes. BlackBerry 10 repose sur QNX. Les développeurs peuvent écrire des applications natives, distribuer des jeux web avec WebWorks et adapter certaines applications Android. Les jeux Java au format COD appartiennent à la génération précédente."
+        },
+        "de": {
+          "headline": "BlackBerry wechselt zu QNX",
+          "article": "2013 setzte das Z10 auf einen Touchscreen mit Gestensteuerung. BlackBerry 10 basierte auf QNX. Entwickler konnten native Anwendungen schreiben, Webspiele mit WebWorks verpacken und bestimmte Android-Apps portieren. Die Java-Spiele im COD-Format gehörten zur vorherigen Generation."
+        },
+        "ja": {
+          "headline": "QNX に移行した BlackBerry",
+          "article": "2013 年に登場した Z10 は、タッチスクリーン上のジェスチャーで操作する端末だった。BlackBerry 10 は QNX を採用し、ネイティブアプリに加えて WebWorks でパッケージ化したウェブゲームや一部の Android アプリにも対応した。COD 形式の Java ゲームは旧世代のものだった。"
+        },
+        "zh-CN": {
+          "headline": "BlackBerry 转向 QNX",
+          "article": "2013 年推出的 Z10 采用触摸屏和手势操作。基于 QNX 的 BlackBerry 10 支持原生应用，开发者也能通过 WebWorks 封装网页游戏，或移植某些 Android 应用。采用 COD 格式的 Java 游戏属于上一代系统。"
+        }
+      }
     }
   ]
 }

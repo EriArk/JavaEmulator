@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+## 2026-12-04 - BlackBerry 10 WebWorks
+
+**Unreleased, private Retroid build.** Added installation of BlackBerry 10 WebWorks BAR games with artwork, local saves, controller-to-touch mappings and shared display settings. Yasminoku resumed a saved move after a cold launch. [Game and device checks](docs/checks/2026-12-04-bb10.md)
+
 ## 2026-12-04 - RockIt Twist firmware research
 
 **Local research.** Verified six system packages and added a reproducible ARM reset probe. The installed game bundle is still needed to test Nom-Nom. [Findings and media layout](docs/checks/2026-12-04-rockit-twist.md)

@@ -79,6 +79,7 @@ android {
         buildConfigField 'boolean', 'MYTHROAD_PROBE', 'false'
         buildConfigField 'boolean', 'COOLBAR_PROBE', 'false'
         buildConfigField 'boolean', 'LAVAX_PROBE', 'false'
+        buildConfigField 'boolean', 'BB10_PROBE', 'false'
         buildConfigField 'boolean', 'EXPLORER_PROBE', 'false'
         buildConfigField 'boolean', 'DIDJ_PROBE', 'false'
         buildConfigField 'boolean', 'ZAURUS_PROBE', 'false'
@@ -788,6 +789,12 @@ if (findProject(':didj-probe') != null) {
     dependencies.add('debugImplementation', project(':didj-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/didj/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'DIDJ_PROBE', 'true'
+}
+if (findProject(':bb10-probe') != null) {
+    dependencies.add('debugImplementation', project(':bb10-probe'))
+    android.sourceSets.debug.java.srcDir rootProject.file('engines/bb10/host')
+    android.sourceSets.debug.assets.srcDir rootProject.file('engines/webgames/assets')
+    android.buildTypes.debug.buildConfigField 'boolean', 'BB10_PROBE', 'true'
 }
 if (findProject(':explorer-probe') != null) {
     dependencies.add('debugImplementation', project(':explorer-probe'))

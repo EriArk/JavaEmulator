@@ -96,6 +96,19 @@ public class HandheldCycleTest {
         }
     }
 
+    @Test public void blackBerry10WebWorksImportAndBackup() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.BB10_PROBE);
+        File game = new File(files, "bb10-check/Yasminoku.bar");
+        Assume.assumeTrue(game.isFile());
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(81);
+        Uri uri = Uri.fromFile(game);
+        assertEquals(Collections.singleton(81), HandheldFormat.detect(c, uri, game.getName()));
+        String first = provider.install(c, uri).getPath();
+        assertEquals(first, provider.install(c, uri).getPath());
+        assertEquals(1, provider.read(c).stream().filter(item -> first.equals(item.getPath())).count());
+        verifyInstalledArchive(81, "bb10", "game.bar");
+    }
+
     @Test public void explorerApplicationResourcesAndBackup() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.EXPLORER_PROBE);
         File dir = new File(files,"explorer");
@@ -553,7 +566,7 @@ public class HandheldCycleTest {
             if (shelf == 68) try (InputStream input = new FileInputStream(installed)) {
                 hiptopName = input.read() == 'B' ? "game.bndl" : "game.jar";
             }
-            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 76 || shelf == 77 || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
+            Set<Integer> detected = HandheldFormat.detect(c, Uri.fromFile(installed), hiptopName != null ? hiptopName : shelf == SailfishRpm.SHELF ? "game.rpm" : (shelf == LinuxPhoneDeb.MAEMO || shelf == LinuxPhoneDeb.HARMATTAN) ? "game.deb" : (shelf == 76 || shelf == 77 || filename.endsWith(".bar") || filename.endsWith(".exn") || filename.endsWith(".mrp") || filename.endsWith(".uf2") || filename.endsWith(".xap") || filename.endsWith(".ipk") || filename.endsWith(".cod") || filename.endsWith(".sgs") || shelf == SiemensFlash.SHELF) ? filename : "game.zip");
             assertTrue(detected.toString(), detected.contains(shelf));
         }
         for (String path : paths)
