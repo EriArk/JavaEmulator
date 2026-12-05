@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-05 — ExEn compatibility in Beta 5
+
+**Released** in the refreshed public ARM64 and combined tester APKs. Pikubi 2 Rainbow Attack now opens its playable first level with visible platforms and tutorial lettering. The VM preserves 16-bit array values, decodes packed resource arrays and tracks indexed palette changes. [Reproduction and device checks](docs/checks/2026-12-05-exen-pikubi.md)
+
 ## 2026-12-05 — ExEn audio in Beta 5
 
 The ARM64 release and combined tester handle ExEn melody duration and tempo changes, retry interrupted audio output and play at a higher default level. Previous save states remain readable. [Game checks and compatibility limits](docs/checks/2026-12-05-exen-audio.md)

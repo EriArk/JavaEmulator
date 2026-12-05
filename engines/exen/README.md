@@ -14,3 +14,10 @@ The optional ARM64 debug module runs ExEn gamelets on the [Handyplay VM](https:/
 Use Zig 0.15.2 and the Linux Android NDK (verified with 28.2.13676358). Check out Handyplay at `460b149302e9a52523bc314a37efabbee9f3d666`, set `ANDROID_NDK_HOME` and run `bash engines/exen/build-native.sh /path/to/Handyplay` in the build environment. The script prepares the patched VM, the ARM64 JNI library and its license under `build/exen`. Enable it with `-PexenProbe=true` in the combined debug build. The build takes no game or simulator image as input.
 
 The VM modifications and Zig adapter are AGPL-3.0-only. The Android library and frontend are GPL-3.0-only. See [licensing](../../docs/LICENSING.md#in-fusio-exen) and [device checks](../../docs/checks/2026-11-30-exen.md). ExEn Reloaded was evaluated separately.
+
+For the short-array, indexed-image and resource regressions, run the following with a patched Handyplay tree and Zig 0.15.2. Set `engine` to the absolute AbyssME `engines/exen` directory and `core` to the patched `exen-core` directory. Use an empty session directory with a locally supplied SDK simulator at `../../system/gensimu.exe`. The resource test generates its own EXN.
+
+```sh
+zig test -O ReleaseSafe --dep core --dep natives -Mroot="$engine/tests/compatibility.zig" \
+  -Mcore="$core/core/exen.zig" --dep core -Mnatives="$core/natives/mod.zig"
+```

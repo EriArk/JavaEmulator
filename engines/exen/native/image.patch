@@ -1,0 +1,537 @@
+--- a/exen-core/core/vm/opcodes/array.zig
++++ b/exen-core/core/vm/opcodes/array.zig
+@@ -89,7 +89,7 @@
+         // 1-D NEWARRAY. Element width per `1 << ((tag>>2) & 3)`.
+         const elem_shift: u32 = (type_tag >> 2) & 3;
+         if (elem_shift <= 1 and len > 0) {
+-            if (vm.heap.allocator.alloc(u8, len)) |buf| {
++            if (vm.heap.allocator.alloc(u8, @as(usize, len) * (if (type_tag & 0xff == 0x15) @as(usize,2) else 1))) |buf| {
+                 @memset(buf, 0);
+                 inst.bytes = buf;
+             } else |_| {}
+@@ -142,15 +142,10 @@
+     const handle = try vm.heap.alloc(0);
+     const inst = vm.heap.get(handle) orelse return Error.NullPointer;
+     inst.fields[0] = safe_len;
+-    // Mirror low-byte storage into `.bytes` for byte/char/short arrays: 1 byte
+-    // per element (`elem_shift <= 1`). SALOAD/CALOAD/BALOAD and ARRSTORE all
+-    // read/write at this 1-byte stride, so byte/char/short arrays stay in sync.
+-    // (A 2-byte short-stride was tried for canonical exactness but reverted —
+-    // it desynced arrays that AoE etc. also touch at 1-byte stride, garbling
+-    // layouts. Corpus short values fit in a byte.)
++    // ExEn short arrays use two little-endian bytes per element.
+     const elem_shift: u32 = (type_tag >> 2) & 3;
+     if (elem_shift <= 1 and safe_len > 0) {
+-        const buf = vm.heap.allocator.alloc(u8, safe_len) catch null;
++        const buf = vm.heap.allocator.alloc(u8, @as(usize, safe_len) * (if (type_tag & 0xff == 0x15) @as(usize,2) else 1)) catch null;
+         if (buf) |b| {
+             @memset(b, 0);
+             inst.bytes = b;
+@@ -267,20 +262,6 @@
+     try frame.push(v);
+ }
+ 
+-/// SALOAD (opcode 0x35, canonical sub_40FA40) — load one short element,
+-/// sign-extended 16→32. Canonical reads `*(__int16 *)(v1 + 20 + 2*v2)`, i.e.
+-/// a signed 2-byte little-endian value at element offset `2*idx`.
+-///
+-/// Storage: 1 byte per element in `.bytes` (byte/char/short share this;
+-/// so we read 2 bytes LE from `.bytes[2*idx]` and sign-extend. Char-compatible
+-/// a 2-byte-stride model was reverted — see the note in the body).
+-/// they never legitimately reach SALOAD, but if they do we read the packed
+-/// byte rather than mis-striding. `.ints`/`fields` remain as last-resort
+-/// fallbacks for arrays that were populated through another path.
+-///
+-/// (This opcode was originally bound to opIaload, whose `fields[1+idx]`
+-/// fallback returns 0 past index 62 — the "BanjoKazooie enemies draw as 0×0"
+-/// bug. It then read `.bytes` 1-byte unsigned, which truncated true shorts.)
+ pub fn opSaload(vm: *Vm, frame: *Frame, _: u8) Error!void {
+     const idx = try frame.pop();
+     const ref = try frame.pop();
+@@ -294,10 +275,12 @@
+         try frame.push(0);
+         return;
+     };
+-    // 1 byte per element (byte/char/short share this). A 2-byte-stride model
+-    // was reverted: AoE & others read the same short arrays at 1-byte stride
+-    // via CALOAD/ARRSTORE, so widening only SALOAD/SASTORE garbled layouts.
+     if (inst.bytes) |b| {
++        if (idx < inst.fields[0] and b.len / 2 == inst.fields[0]) {
++            const value = std.mem.readInt(i16, b[2 * @as(usize,idx)..][0..2], .little);
++            try frame.push(@bitCast(@as(i32,value)));
++            return;
++        }
+         if (idx < b.len) {
+             try frame.push(@as(u32, b[idx]));
+             return;
+@@ -314,12 +297,6 @@
+     try frame.push(v);
+ }
+ 
+-/// SASTORE (opcode 0x56, canonical sub_40FB44) — store the low 16 bits of the
+-/// value into a short element: `*(_WORD *)(v1 + 20 + 2*v3) = (u16)value`.
+-/// Distinct from opArrStore (byte/int width): a short array carries
+-/// 1 byte per element at `idx` (matches SALOAD/CALOAD/ARRSTORE; a 2-byte
+-/// stride was tried and reverted because it desynced arrays other opcodes
+-/// the ASCII text path is untouched.
+ pub fn opSastore(vm: *Vm, frame: *Frame, _: u8) Error!void {
+     const v = try frame.pop();
+     const idx = try frame.pop();
+@@ -330,7 +307,9 @@
+     }
+     const inst = vm.heap.get(ref) orelse return;
+     if (inst.bytes) |b| {
+-        if (idx < b.len) b[idx] = @truncate(v);
++        if (idx < inst.fields[0] and b.len / 2 == inst.fields[0]) {
++            std.mem.writeInt(u16, b[2 * @as(usize,idx)..][0..2], @truncate(v), .little);
++        } else if (idx < b.len) b[idx] = @truncate(v);
+     }
+     if (inst.ints) |ix| {
+         if (idx < ix.len) ix[idx] = v;
+--- a/exen-core/natives/exen/AnimBitmap.zig
++++ b/exen-core/natives/exen/AnimBitmap.zig
+@@ -288,6 +288,7 @@
+     const nb_frame = inst.field_map.get(FIELD_FRAME_COUNT) orelse 0;
+     if (image_h == 0 or nb_frame == 0) return 0;
+     const src_inst = vm.heap.get(image_h) orelse return 0;
++    @import("Image.zig").refreshPalette(vm, src_inst);
+     if (src_inst.pixels == null) _h.doTransformToSystemPalette(vm, image_h);
+     if (src_inst.pixels == null) return 0;
+     if (src_inst.pix_w == 0 or src_inst.pix_h == 0) return 0;
+--- a/exen-core/natives/exen/Graphics.zig
++++ b/exen-core/natives/exen/Graphics.zig
+@@ -122,6 +122,8 @@
+ 
+     // Lazy palette decode (canonical sub_426785 + transformToSystemPalette).
+     if (inst.pixels == null) _h.doTransformToSystemPalette(vm, image);
++    @import("Image.zig").refreshPalette(vm, inst);
++    @import("Image.zig").refreshPalette(vm, inst);
+     const src_px = inst.pixels orelse return 0;
+ 
+     // Canonical transparency: the source image's palette index that
+--- a/exen-core/natives/exen/Image.zig
++++ b/exen-core/natives/exen/Image.zig
+@@ -32,131 +32,50 @@
+ const FIELD_BW_BUFFER: u32 = 0xa6f1230d;       // alias: palette byte[] (image_imgT)
+ const FIELD_IMG_PALETTE_REF: u32 = 0xfd9580df; // Palette object reference (slot 5)
+ 
+-// ── [15] Image.updateNativePaletteFromJavaPalette — sub_426235 ──────────────
+-// Canonical body (reference/ref:25787):
+-//
+-//   __int16 __cdecl sub_426235(int a1, int a2) {     // a2 = `this`
+-//     if (!a2) return 0;
+-//     v5 = *(_DWORD *)(a2 + 40);                     // this.palette ref (slot ~10)
+-//     if (!v5) return 0;
+-//     v4 = v5 + 20;                                  // palette obj data area
+-//     v3 = *(_DWORD *)(a2 + 44);                     // image internal descriptor
+-//     v6 = *(_DWORD *)(v3 + 28);                     // palette bytes byte[]
+-//     if (v6) {
+-//       v7 = *(unsigned __int16 *)(v6 + 18);         // byte[] length
+-//       *(_DWORD *)(v4 + 68) = v6 + 20;              // device.palette_ptr = byte[] payload
+-//       *(_DWORD *)(v4 + 72) = v7;                   // device.palette_count
+-//       *(_DWORD *)(v4 + 76) = v3 + 24;              // device.palette_marker
+-//       (*(void (__cdecl **)(int, int))(v4 + 48))(v4, 64); // vtable[12](dev, 64) — palette-changed
+-//     } else {
+-//       *(_DWORD *)(v4 + 68) = 0;                    // clear device palette
+-//       *(_DWORD *)(v4 + 72) = 0;
+-//       *(_DWORD *)(v4 + 76) = 0;
+-//       if (*(_DWORD *)(v4 + 44) != 32)
+-//         (*(void (__cdecl **)(int, int))(v4 + 48))(v4, 16); // vtable[12](dev, 16) — palette-cleared
+-//     }
+-//     return 0;
+-//   }
+-//
+-// The canonical caches the palette ptr/count/marker into a device buffer and
+-// fires a vtable callback. In our architecture the renderer reads the palette
+-// lazily on each pixel via `paletteByteAtIndex` walking the same field chain
+-// (Image.image_imgT byte[] or Image.palette → Palette.bytes), so the device-
+-// side cache is unnecessary — every draw sees the freshest palette by
+-// construction.
+-//
+-// Our port therefore:
+-//   1. Mirrors the canonical's null-checks (this == 0 / palette source == 0)
+-//   2. Validates the palette chain exists (cheap heap lookups)
+-//   3. Returns 0 — matches canonical contract regardless of branch
+-//
+-// Side effects (palette synced to renderer) are implicit. Performance
+-// trade-off: per-pixel chain walk vs canonical's cached pointer — accepted
+-// for simplicity until profiling shows it's hot.
++// Keep the decoded ARGB table on the image. The standard heap snapshot already
++// owns and serializes both this word array and the per-pixel palette indices.
++fn guestColors(vm: *Vm, img: *interp.Instance) ?[]u32 {
++    const palette = vm.heap.get(img.field_map.get(FIELD_IMG_PALETTE_REF) orelse return null) orelse return null;
++    const table = vm.heap.get(palette.field_map.get(0x18221e93) orelse return null) orelse return null;
++    return table.ints;
++}
++
+ fn updateNativePaletteFromJavaPalette(vm: *Vm, args: bridge.ArgFrame) i16 {
+-    const this = args.this();
+-    if (this == 0) return 0;
+-    const inst = vm.heap.get(this) orelse return 0;
+-
+-    // Two paths exist on the Image for palette storage. Either being
+-    // non-null counts as "palette source present" for canonical's branch.
+-    const palette_obj_h = inst.field_map.get(FIELD_IMG_PALETTE_REF) orelse 0;
+-    const palette_bytes_h = inst.field_map.get(FIELD_BW_BUFFER) orelse 0;
+-
+-    if (palette_obj_h == 0 and palette_bytes_h == 0) {
+-        // Canonical's else-branch: clear device palette + maybe fire
+-        // palette-cleared callback. Our renderer's paletteByteAtIndex
+-        // falls back to "0" for any out-of-range read, so the "cleared"
+-        // state is already represented.
+-        return 0;
++    const img = vm.heap.get(args.this()) orelse return 0;
++    refreshPalette(vm, img);
++    return 0;
++}
++
++// Games can change entries in an attached Palette between draws. The index
++// raster stays unchanged. Rebuild its color raster only when entries change.
++pub fn refreshPalette(vm: *Vm, img: *interp.Instance) void {
++    if (img.is_render_target) return;
++    const cache = img.ints orelse return;
++    const colors = guestColors(vm, img) orelse return;
++    const indices = img.pixel_indices orelse return;
++    const pixels = img.pixels_owned orelse return;
++    const count = @min(cache.len, colors.len);
++    if (indices.len != pixels.len or std.mem.eql(u32, cache[0..count], colors[0..count])) return;
++    @memcpy(cache[0..count], colors[0..count]);
++    for (pixels, indices) |*pixel, idx| {
++        if (idx >= count) continue;
++        const rgb = colors[idx];
++        pixel.* = (pixel.* & 0xff000000) | (rgb & 0xff00) | ((rgb & 255) << 16) | ((rgb >> 16) & 255);
+     }
+-
+-    // Canonical's if-branch: device gets a palette-changed callback.
+-    // We don't have a device callback to fire, but we touch the heap
+-    // entries to surface any stale-handle bugs at trace time.
+-    if (palette_obj_h != 0) _ = vm.heap.get(palette_obj_h);
+-    if (palette_bytes_h != 0) _ = vm.heap.get(palette_bytes_h);
+-    return 0;
+-}
+-
+-// ── [16] Image.getNativePaletteSize — sub_426302 ────────────────────────────
+-// Canonical body (reference/ref:25823):
+-//   __int16 __cdecl sub_426302(_DWORD *a1, int a2) {  // a2 = this
+-//     if (a2) {
+-//       v3 = *(_DWORD *)(a2 + 40);          // this.palette_obj
+-//       if (v3) *a1 = *(_DWORD *)(v3 + 92); // return palette_obj.size (slot at +92)
+-//       else    *a1 = 0;
+-//       return 1;
+-//     }
+-//     *a1 = 0; return 1;
+-//   }
+-//
+-// Returns the number of entries in the native palette table. For our
+-// 8-bpp Manuf.* devices that's always 256. The canonical reads the
+-// count from a slot on the Palette object (offset +92, presumably
+-// populated by `updateNativePaletteFromJavaPalette` from the byte[]
+-// length); we just return 256 directly since the depth is fixed.
+-//
+-// Was previously bound to `height` due to positional-pairing drift.
+-// The real Image.getHeight() is a bytecode method on method_table
+-// row 23 (no native_idx); the gamelet uses INVOKEVIRTUAL on that.
++}
++
+ fn getNativePaletteSize(vm: *Vm, args: bridge.ArgFrame) i16 {
+-    const this = args.this();
+-    args.setReturn(0);
+-    if (this == 0) return 1;
+-    const inst = vm.heap.get(this) orelse return 1;
+-    if ((inst.field_map.get(FIELD_IMG_PALETTE_REF) orelse 0) == 0 and
+-        (inst.field_map.get(FIELD_BW_BUFFER) orelse 0) == 0) return 1;
+-    args.setReturn(256);
+-    return 1;
+-}
+-
+-// ── [17] Image.updateJavaPaletteFromNativePalette — sub_426357 ──────────────
+-// Canonical body (reference/ref:25844): the INVERSE of idx 15.
+-//   if (!this) return 0;
+-//   v6 = this.palette_obj;          if (!v6) return 0;
+-//   v5 = palette_obj.data_area;
+-//   v4 = this.descriptor;            v7 = descriptor.palette_bytes;
+-//   for (i = 0; i < length; ++i)
+-//     palette_bytes[i] = palette_obj.cached_palette[i];   // copy native → Java
+-//   free(palette_obj.cached_buf);
+-//   palette_obj.cached_buf  = new_buf;
+-//   palette_obj.cached_size = length;
+-//   palette_obj.cached_mark = marker;
+-//   return 0;
+-//
+-// Pulls the device's native palette back into the Java-side byte[].
+-// Canonical does this when the gamelet wants to read its own palette
+-// (e.g. for save-state serialization). In our model the Java byte[]
+-// IS the source of truth — the renderer reads from it lazily. The
+-// canonical's native-side cache doesn't exist for us, so there's
+-// nothing to copy back: the byte[] is already up-to-date. No-op
+-// return 0, matching canonical contract.
+-//
+-// Was previously bound to `depth` due to positional-pairing drift.
+-// The real Image.depth getter is a bytecode method (method_table
+-// row outside the native range).
+-fn updateJavaPaletteFromNativePalette(_: *Vm, _: bridge.ArgFrame) i16 {
++    const img = vm.heap.get(args.this());
++    args.setReturn(if (img) |i| if (i.ints) |colors| @intCast(colors.len) else 0 else 0);
++    return 1;
++}
++
++fn updateJavaPaletteFromNativePalette(vm: *Vm, args: bridge.ArgFrame) i16 {
++    const img = vm.heap.get(args.this()) orelse return 0;
++    const source = img.ints orelse return 0;
++    const dest = guestColors(vm, img) orelse return 0;
++    const count = @min(source.len, dest.len);
++    @memcpy(dest[0..count], source[0..count]);
+     return 0;
+ }
+ 
+@@ -255,39 +174,54 @@
+ // these payloads the mode byte is effectively unused by canonical's PNG
+ // path. Dropping it is safe for the current corpus.
+ fn transformBitmapFromResExed(vm: *Vm, args: bridge.ArgFrame) i16 {
+-    const image_handle = args.this();
+-    const res_handle = args.handle(1);
+-    // args[2] = mode — canonical auto-detects via PNG signature, unused
+     const raw = vm.exn_raw orelse return 0;
+-    const res = _h.loadResource(vm, res_handle) orelse return 0;
+-    const image_inst = vm.heap.get(image_handle) orelse return 0;
+-
+-    // Free any old decoded raster / index buffers owned by this Image.
+-    // Both are vm.allocator-owned (like pixels_owned) — free them the same
+-    // way so per-frame re-decodes don't leak within the VM arena.
+-    if (image_inst.pixels_owned) |p| vm.allocator.free(p);
+-    if (image_inst.pixel_indices) |p| vm.allocator.free(p);
+-    image_inst.pixels = null;
+-    image_inst.pixels_owned = null;
+-    image_inst.pixel_indices = null;
+-
+-    var img_state = core.exn.imageInit(image_inst.pix_w, image_inst.pix_h, 0);
+-    const ok = core.exn.decodeImageFromResource(&img_state, res, raw, vm.allocator) catch false;
+-    if (ok and img_state.pixels != null) {
+-        image_inst.pixels = img_state.pixels.?;
+-        image_inst.pixels_owned = img_state.pixels.?;
+-        img_state.pixels = null;
+-        // Retain the source palette-index buffer so index-based transparency
+-        // (setTransparentColor / setPaletteAlpha) can skip the transparent
+-        // index on this PNG-decoded image — see Graphics.drawImage /
+-        // AnimBitmap.draw.
+-        if (img_state.indices) |ix| {
+-            image_inst.pixel_indices = ix;
+-            img_state.indices = null;
++    const res = _h.loadResource(vm, args.handle(1)) orelse return 0;
++    const end = @as(usize, res.base) + res.length;
++    if (res.position < res.length and end <= raw.len)
++        importBitmap(vm, args.this(), raw[@as(usize, res.base) + res.position .. end], args.getU32(2) != 0);
++    return 0;
++}
++
++fn importBitmap(vm: *Vm, image_handle: u32, data: []const u8, keep: bool) void {
++    const img = vm.heap.get(image_handle) orelse return;
++    const allocator = vm.allocator;
++    var colors: ?[]u32 = null;
++    var decoded: core.png.Decoded = undefined;
++    if (std.mem.startsWith(u8, data, "\x89PNG\r\n\x1a\n")) {
++        const info = core.png.parsePng(data, 0) catch return;
++        decoded = core.png.decodePngToAbgr(allocator, data, 0) catch return;
++        if (keep) {
++            const rgb = info.palette.?;
++            colors = allocator.alloc(u32, @min(256, rgb.len / 3)) catch null;
++            if (colors) |table| for (table, 0..) |*c, i| {
++                c.* = 0xff000000 | (@as(u32, rgb[3*i]) << 16) | (@as(u32, rgb[3*i+1]) << 8) | rgb[3*i+2];
++            };
+         }
++    } else {
++        const w: usize = img.pix_w;
++        const h: usize = img.pix_h;
++        const stride = (w+7)/8;
++        if (w == 0 or h == 0 or stride > data.len / h) return;
++        const pixels = allocator.alloc(u32, w*h) catch return;
++        const indices = allocator.alloc(u8, pixels.len) catch { allocator.free(pixels); return; };
++        for (indices, pixels, 0..) |*idx, *pixel, i| {
++            const x = i % w;
++            idx.* = (data[i / w * stride + x / 8] >> @intCast(7 - x % 8)) & 1;
++            pixel.* = if (idx.* == 0) 0xff000000 else 0xffffffff;
++        }
++        decoded = .{ .width=img.pix_w, .height=img.pix_h, .pixels=pixels, .indices=indices };
++        if (keep) colors = allocator.dupe(u32, &.{0, 0xffffffff}) catch null;
+     }
+-    img_state.deinit(vm.allocator);
+-    return 0;
++    if (img.pixels_owned) |old| allocator.free(old);
++    if (img.pixel_indices) |old| allocator.free(old);
++    if (img.ints) |old| allocator.free(old);
++    img.pixels = decoded.pixels;
++    img.pixels_owned = decoded.pixels;
++    img.pixel_indices = decoded.indices;
++    img.ints = colors;
++    img.pix_w = decoded.width;
++    img.pix_h = decoded.height;
++    img.is_render_target = false;
+ }
+ 
+ // ── Image transparency quartet (idx 18..21) — canonical port ───────────────
+@@ -424,9 +358,7 @@
+ //   otherwise                     → 8
+ // (Returns 0 if input isn't a recognizable PNG — caller treats as "use 8".)
+ fn pngBitDepth(bytes: []const u8, mode: u8) u32 {
+-    if (bytes.len < 8 + 8 + 13) return 0; // 8-byte sig + chunk hdr + IHDR
+-    // PNG signature: 89 50 4E 47 0D 0A 1A 0A
+-    if (bytes[0] != 0x89 or bytes[1] != 0x50 or bytes[2] != 0x4E or bytes[3] != 0x47) return 0;
++    if (!std.mem.startsWith(u8, bytes, "\x89PNG\r\n\x1a\n")) return 4;
+     var pos: usize = 8;
+     while (pos + 8 <= bytes.len) {
+         const chunk_len: usize =
+@@ -495,91 +427,8 @@
+     const this = args.this();
+     const payload_handle = args.handle(1);
+     // args[2] = mode — canonical's `mode` discriminates depth/codec — our PNG decoder auto-detects
+-    const image_inst = vm.heap.get(this) orelse return 0;
+-    const payload_inst = vm.heap.get(payload_handle) orelse return 0;
+-    const payload = payload_inst.bytes orelse return 0;
+-    if (payload.len == 0) return 0;
+-
+-    if (image_inst.pixels_owned) |p| vm.allocator.free(p);
+-    image_inst.pixels = null;
+-    image_inst.pixels_owned = null;
+-
+-    // Path 1 — PNG payload (auto-detected by signature): decode straight to
+-    // ABGR pixels, like the sprite/resource path.
+-    var img_state = core.exn.imageInit(image_inst.pix_w, image_inst.pix_h, 0);
+-    const ok = core.exn.decodeImageFromBytes(&img_state, payload, vm.allocator) catch false;
+-    if (ok and img_state.pixels != null) {
+-        image_inst.pixels = img_state.pixels.?;
+-        image_inst.pixels_owned = img_state.pixels.?;
+-        image_inst.pix_w = img_state.width;
+-        image_inst.pix_h = img_state.height;
+-        image_inst.field_map.put(FIELD_WIDTH, img_state.width) catch {};
+-        image_inst.field_map.put(FIELD_HEIGHT, img_state.height) catch {};
+-        img_state.pixels = null;
+-        img_state.deinit(vm.allocator);
+-        return 0;
+-    }
+-    img_state.deinit(vm.allocator);
+-
+-    // Path 2 — raw ExEn codec bitstream (NOT PNG-wrapped). This is how
+-    // bitmap FONTS are supplied (e.g. Pikubi2's 840×8 glyph atlas, an
+-    // 8-bit indexed image compressed with codec 1). Canonical sub_4266A1 →
+-    // sub_418D0A decodes the payload into the image's indexed buffer, then
+-    // the palette (loaded via updateNativePaletteFromJavaPalette) + the
+-    // transparent index (setPaletteAlpha) turn it into visible glyphs.
+-    //
+-    // The codec is selected by the high nibble of byte 0 — identical to the
+-    // PNG-IDAT dispatch in png.decodePngToAbgr. We decode to indexed bytes,
+-    // stash them in the pixel-buffer object, and clear `pixels` so the next
+-    // drawImage runs doTransformToSystemPalette over them. Without this the
+-    // atlas stayed all-zero and every glyph drew nothing → no on-screen text.
+-    const codec_id: u8 = payload[0] >> 4;
+-    const decoded: []u8 = switch (codec_id) {
+-        1 => core.codec.decodeCodec1(vm.heap.allocator, payload) catch return 0,
+-        2 => core.codec.decodeCodec2(vm.heap.allocator, payload) catch return 0,
+-        3 => core.codec.decodeCodec3(vm.heap.allocator, payload) catch return 0,
+-        4 => core.codec.decodeCodec4(vm.heap.allocator, payload) catch return 0,
+-        else => return 0, // codec 5 (LZSS) lives in png.zig; no font uses it
+-    };
+-    const total: usize = @as(usize, image_inst.pix_w) * @as(usize, image_inst.pix_h);
+-
+-    // The codec output is either one index byte per pixel (`decoded.len ==
+-    // total`), or — for 1-bit monochrome bitmap FONTS — a packed bitmap
+-    // (`decoded.len * 8 ≈ total`, i.e. codec header `a == width * 1bpp`).
+-    // The packed stream is row-major, MSB-first: pixel i is bit i of the
+-    // stream. Expand to one index per pixel (0 = bg/transparent, 1 = glyph)
+-    // so the palette + setPaletteAlpha path renders real glyphs instead of
+-    // garbage / an all-zero atlas.
+-    var indexed: []u8 = decoded;
+-    if (total > 0 and decoded.len < total and decoded.len * 8 >= total) {
+-        const exp = vm.heap.allocator.alloc(u8, total) catch {
+-            vm.heap.allocator.free(decoded);
+-            return 0;
+-        };
+-        var i: usize = 0;
+-        while (i < total) : (i += 1) {
+-            const byte = decoded[i >> 3];
+-            exp[i] = (byte >> @intCast(7 - (i & 7))) & 1;
+-        }
+-        vm.heap.allocator.free(decoded);
+-        indexed = exp;
+-    }
+-    const pbuf_h = image_inst.field_map.get(FIELD_PIXEL_BUFFER) orelse {
+-        vm.heap.allocator.free(indexed);
+-        return 0;
+-    };
+-    const pbuf = vm.heap.get(pbuf_h) orelse {
+-        vm.heap.allocator.free(indexed);
+-        return 0;
+-    };
+-    if (pbuf.bytes) |old| if (vm.heap.freeable(@intFromPtr(old.ptr), old.len)) vm.heap.allocator.free(old);
+-    pbuf.bytes = indexed;
+-    pbuf.fields[0] = @intCast(indexed.len);
+-    // Not a composited render target — let the palette decode run.
+-    image_inst.is_render_target = false;
+-    if (image_inst.pixel_indices) |pi| if (vm.heap.freeable(@intFromPtr(pi.ptr), pi.len)) vm.heap.allocator.free(pi);
+-    image_inst.pixel_indices = null;
+-    image_inst.pixels = null;
++    const payload = vm.heap.get(payload_handle) orelse return 0;
++    if (payload.bytes) |data| importBitmap(vm, this, data, args.getU32(2) != 0);
+     return 0;
+ }
+ 
+--- a/exen-core/natives/exen/PlayField.zig
++++ b/exen-core/natives/exen/PlayField.zig
+@@ -233,6 +233,8 @@
+     if (charset_h == 0) return 0;
+     const charset_img = vm.heap.get(charset_h) orelse return 0;
+     if (charset_img.pixels == null) _h.doTransformToSystemPalette(vm, charset_h);
++    @import("Image.zig").refreshPalette(vm, charset_img);
++    @import("Image.zig").refreshPalette(vm, charset_img);
+     const src_px = charset_img.pixels orelse return 0;
+     const src_w_u32 = charset_img.pix_w;
+     if (src_w_u32 == 0) return 0;
+--- a/exen-core/natives/exen/Resource.zig
++++ b/exen-core/natives/exen/Resource.zig
+@@ -38,7 +38,8 @@
+ }
+ 
+ fn readByteOp(st: *core.exn.ResourceState, raw: []const u8) ?u32 {
+-    return @as(u32, st.readByte(raw) orelse return null);
++    const byte: i8 = @bitCast(st.readByte(raw) orelse return null);
++    return @bitCast(@as(i32, byte));
+ }
+ /// readShort (idx 33, sub_428C79): the canonical reads 2 bytes into a
+ /// SIGNED `__int16` and assigns it to a DWORD (`*(_DWORD*)a1 = Buffer`),
+@@ -226,9 +227,34 @@
+     args.setReturn(0);
+     const raw = vm.exn_raw orelse return 1;
+     var st = _h.loadResource(vm, this) orelse return 1;
+-    const n = @min(n_raw, st.remaining());
+-    const bytes = vm.allocator.alloc(u8, n) catch return 1;
+-    _ = st.readBytes(raw, bytes);
++    if (n_raw == 0 or n_raw > 65535 or st.remaining() == 0) return 1;
++    const start = @as(usize, st.base) + st.position;
++    const end = @as(usize, st.base) + st.length;
++    if (end > raw.len) return 1;
++    const input = raw[start..end];
++    const resource = vm.heap.get(this) orelse return 1;
++    const id = resource.field_map.get(_h.FIELD_RES_ID) orelse return 1;
++    const bytes = if (core.resourceFlag(id) == 0x81) blk: {
++        if (input.len < 9) return 1;
++        const kind = input[0] >> 4;
++        const header = core.codec.unpackHeader36(input);
++        const size = if (kind == 5 and input.len >= 13)
++            std.mem.readInt(u24, input[9..12], .little)
++        else ((@as(u64, header.a) + 7) / 8) * header.b;
++        if (size != n_raw) return 1;
++        break :blk switch (kind) {
++            1 => core.codec.decodeCodec1(vm.allocator, input),
++            2 => core.codec.decodeCodec2(vm.allocator, input),
++            3 => core.codec.decodeCodec3(vm.allocator, input),
++            4 => core.codec.decodeCodec4(vm.allocator, input),
++            5 => core.png.decodeCodec5(vm.allocator, input),
++            else => return 1,
++        } catch return 1;
++    } else blk: {
++        if (n_raw > input.len) return 1;
++        break :blk vm.allocator.dupe(u8, input[0..n_raw]) catch return 1;
++    };
++    st.position += n_raw;
+     _h.storeResource(vm, this, st);
+     const new_handle = vm.heap.alloc(0) catch {
+         vm.allocator.free(bytes);

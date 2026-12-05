@@ -14,6 +14,7 @@ test "$(git -c safe.directory='*' -C "$src" rev-parse HEAD)" = 460b149302e9a5252
 test "$("$zig" version)" = 0.15.2
 git -c safe.directory='*' -C "$src" archive HEAD exen-core | tar -x -C "$work"
 patch -s --batch --fuzz=0 -d "$work" -p1 < "$module/native/android.patch"
+patch -s --batch --fuzz=0 -d "$work" -p1 < "$module/native/image.patch"
 cp "$module/native/SpriteList.zig" "$work/exen-core/natives/exen/"
 cat >"$work/libc.txt" <<LIBC
 include_dir=$tc/sysroot/usr/include
