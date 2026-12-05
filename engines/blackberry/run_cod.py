@@ -92,6 +92,57 @@ def byte_copy_loops(module):
     return loops
 
 
+# rapc loops which widen signed bytes into shorts and copy shorts into an
+# integer vertex buffer. Recognize the back edge, induction variable and all
+# operand slots so the same code works for unrelated applications.
+WIDEN_BYTES = re.compile(rb"([\x37-\x3e])([\x3f-\x46])\xa7\x99\x0d"
+                         rb"\2\1([\x3f-\x46])\1\xac\x72\xb4\x78(.)\x01\xa1\xf0", re.DOTALL)
+COPY_SHORTS = re.compile(rb"([\x37-\x3e])([\x37-\x3e])\x99\x0f\x67(.)"
+                         rb"\1([\x3f-\x46])\1([\x37-\x3e])\x7c\xad\xb5\x78(.)\x01\xa1\xef", re.DOTALL)
+
+
+def vertex_copy_loops(module):
+    loops = {}
+    for match in WIDEN_BYTES.finditer(module.code):
+        idx, dst, src, step = (part[0] for part in match.groups())
+        if step == idx - 0x37 and len({step, dst - 0x3f, src - 0x3f}) == 3:
+            loops[match.start() + 3] = (step, src - 0x3f, dst - 0x3f, None, None)
+    for match in COPY_SHORTS.finditer(module.code):
+        idx, limit, field, src, start, step = (part[0] for part in match.groups())
+        if step == idx - 0x37 and step not in (0, src - 0x3f, start - 0x37, limit - 0x37):
+            slot = module.relocations.get(match.start() + 5, field)
+            loops[match.start() + 2] = (step, src - 0x3f, slot, start - 0x37, limit - 0x37)
+    return loops
+
+
+def copy_vertex_range(loop, locals_, left, right):
+    index, src, dst, start, limit = loop
+    if locals_[index] != left or left < 0:
+        return 0
+    source = locals_[src]
+    if not isinstance(source, (list, bytes, bytearray)):
+        return 0
+    if start is None:
+        target = locals_[dst]
+        if type(target) is not list or right != len(target) or right > len(source) or source is target:
+            return 0
+        target[left:right] = [((v + 128) & 255) - 128 for v in source[left:right]]
+        advance = 14
+    else:
+        if not isinstance(locals_[0], Instance) or locals_[limit] != right:
+            return 0
+        target = locals_[0].fields.get(dst)
+        first = left - locals_[start]
+        last = right - locals_[start]
+        if (type(target) is not list or source is target or right > len(target)
+                or not 0 <= first < last <= len(source)):
+            return 0
+        target[left:right] = source[first:last]
+        advance = 16
+    locals_[index] = right
+    return advance
+
+
 class Runtime(MidpHost):
     def __init__(self, modules, width, height, presentation=1):
         self.modules = {m.name: m for m in modules}
@@ -106,11 +157,13 @@ class Runtime(MidpHost):
         self.slot_tables = {}
         self.callback_cache = {}
         self.matrices = {(m, entry): slots for m in modules for entry, slots in matrix_methods(m).items()}
+        self.vertex_loops = {m: vertex_copy_loops(m) for m in modules}
         self.copy_loops = {m: byte_copy_loops(m) for m in modules}
         self.rim = None
         self.instructions = 0
-        self.last_presentation = 0
         self.last_frame_instruction = 0
+        self.frame_deadline = 5_000_000
+        self.interface_calls = {}
         super().__init__(width, height, presentation)
 
     def ancestors(self, owner):
@@ -310,6 +363,14 @@ class Runtime(MidpHost):
             stack.append(result)
         return result
 
+    def present_frame(self):
+        super().present_frame()
+        self.last_frame_instruction = self.instructions
+        self.frame_deadline = self.instructions + self.frame_budget()
+
+    def frame_budget(self):
+        return 50_000_000 if hasattr(self, "gles") else 5_000_000
+
     def execute(self, mod, entry, args):
         code = mod.code
         method = mod.methods[entry]
@@ -330,18 +391,23 @@ class Runtime(MidpHost):
         pc = entry
         while pc < method.end:
             self.instructions += 1
-            if self.last_presentation != self.presents:
-                self.last_presentation = self.presents
-                self.last_frame_instruction = self.instructions
-            # Software texture conversion can execute millions of bytecodes between GL draws.
-            budget = 50_000_000 if hasattr(self, "gles") else 5_000_000
-            if self.instructions - self.last_frame_instruction > budget:
-                raise RuntimeError(
-                    f"Game executed {budget:,} instructions without presenting a frame"
-                )
+            if self.instructions > self.frame_deadline:
+                budget = self.frame_budget()
+                self.frame_deadline = self.last_frame_instruction + budget
+                if self.instructions > self.frame_deadline:
+                    raise RuntimeError(f"Game executed {budget:,} instructions without presenting a frame")
             op = code[pc]
             try:
-                if op in (14, 15, 16, 0xDD, 0x12, 0x14, 0xD7):
+                if 0x37 <= op <= 0x46:
+                    stack.append(locals_[(op - 0x37) % 8])
+                    pc += 1
+                elif 0x4D <= op <= 0x5C:
+                    slot = (op - 0x4D) % 8
+                    if slot >= len(locals_):
+                        locals_.extend([None] * (slot + 1 - len(locals_)))
+                    locals_[slot] = stack.pop()
+                    pc += 1
+                elif op in (14, 15, 16, 0xDD, 0x12, 0x14, 0xD7):
                     pc += 1
                 elif op == 0x13:
                     pc += 2
@@ -350,7 +416,7 @@ class Runtime(MidpHost):
                 elif op in (0x18, 0x1B, 0x1E):
                     return stack.pop()
                 elif op in (0x22, 0x23, 0x2C):
-                    stack.append({0x22: None, 0x23: 0, 0x2C: 1}[op])
+                    stack.append(None if op == 0x22 else int(op == 0x2C))
                     pc += 1
                 elif op in (0x24, 0x25, 0x26, 0x27):
                     fmt = {0x24: "b", 0x25: "h", 0x26: "i", 0x27: "q"}[op]
@@ -471,17 +537,10 @@ class Runtime(MidpHost):
                     pc += 2
                 elif op in (0x47, 0x49, 0x4B):
                     slot = code[pc + 1]
-                    locals_.extend([None] * (slot + 1 - len(locals_)))
+                    if slot >= len(locals_):
+                        locals_.extend([None] * (slot + 1 - len(locals_)))
                     locals_[slot] = stack.pop()
                     pc += 2
-                elif 0x37 <= op <= 0x46:
-                    stack.append(locals_[(op - 0x37) % 8])
-                    pc += 1
-                elif 0x4D <= op <= 0x5C:
-                    slot = (op - 0x4D) % 8
-                    locals_.extend([None] * (slot + 1 - len(locals_)))
-                    locals_[slot] = stack.pop()
-                    pc += 1
                 elif 0xD0 <= op <= 0xD4:
                     top_words, below_words = ((2, 0), (1, 1), (1, 2), (2, 1), (2, 2))[
                         op - 0xD0
@@ -740,6 +799,11 @@ class Runtime(MidpHost):
                                 locals_[index] = right
                                 pc += 18
                                 continue
+                    if op == 0x99 and left < right and (vertex := self.vertex_loops[mod].get(pc)):
+                        advance = copy_vertex_range(vertex, locals_, left, right)
+                        if advance:
+                            pc += advance
+                            continue
                     compare = {
                         0x91: operator.eq,
                         0x92: operator.is_,
@@ -866,18 +930,20 @@ class Runtime(MidpHost):
                         stack.append(result)
                     pc += 2 if op == 0xDE else 4
                 elif op == 2:
-                    offset = word(code, pc + 1)
-                    _, _, name, prototype, _ = struct.unpack_from(
-                        "<BBHHH", mod.data, offset
-                    )
-                    types = mod.types(prototype)
+                    site = (mod, pc)
+                    descriptor = self.interface_calls.get(site)
+                    if descriptor is None:
+                        offset = word(code, pc + 1)
+                        name, prototype = struct.unpack_from("<HH", mod.data, offset + 2)
+                        descriptor = identifier(mod.data, name), mod.types(prototype)
+                        self.interface_calls[site] = descriptor
+                    member, types = descriptor
                     count = len(types)
                     if not 0 < count <= len(stack):
                         raise ValueError("Invalid interface call stack")
                     actuals = stack[-count:]
                     del stack[-count:]
                     receiver = actuals[0]
-                    member = identifier(mod.data, name)
                     if receiver.name in self.owners:
                         match = self.callback_method(receiver, member, types[1:])
                         if match is None:

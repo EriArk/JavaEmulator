@@ -59,9 +59,9 @@ public final class HandheldOpenDialog extends DialogFragment {
                         }
                     }
                     if (selected == 31 && ru.playsoftware.j2meloader.BuildConfig.THUMBY_COLOR_PROBE
-                            && ids.isEmpty() && HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT).endsWith(".zip")) {
-                        open(uri, 31);
-                        return;
+                            && ids.isEmpty()) {
+                        String file = HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT);
+                        if (file.endsWith(".zip") || file.endsWith(".uf2")) { open(uri, 31); return; }
                     }
                     if (ids.isEmpty() && ru.playsoftware.j2meloader.BuildConfig.THUMBY_PROBE
                             && requireArguments().getInt("preferred", -1) == 30

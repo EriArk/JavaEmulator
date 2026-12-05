@@ -68,6 +68,58 @@ class CodTests(unittest.TestCase):
             vm.matrices[module, 0] = matrix_methods(module)[0]
             self.assertEqual(run(), expected)
 
+    def test_widening_loop_matches_signed_bytes_and_falls_back_for_short_source(self):
+        from cod_runtime import Method
+        from midp_host import GuestException
+        from run_cod import Runtime, vertex_copy_loops
+
+        class Module:
+            # target[i] = (short)(byte)source[i], returning the final i
+            code = bytes.fromhex("23 4f 39 40 a7 99 0d 40 39 3f 39 ac 72 b4 "
+                                 "78 02 01 a1 f0 39 18")
+            relocations = {}
+            methods = {0: Method("Game", "copy", 0, len(code), 2, 0, 0)}
+            def handlers(self, method, pc):
+                return ()
+
+        module = Module()
+        vm = Runtime([], 2, 2)
+        vm.copy_loops[module] = {}
+        for fast in (False, True):
+            vm.vertex_loops[module] = vertex_copy_loops(module) if fast else {}
+            target = [0] * 4
+            self.assertEqual(vm.execute(module, 0, [bytes([127, 128, 255, 0]), target]), 4)
+            self.assertEqual(target, [127, -128, -1, 0])
+            with self.assertRaises(GuestException):
+                vm.execute(module, 0, [bytes([23]), target])
+            self.assertEqual(target[0], 23)
+
+    def test_vertex_copy_respects_offset_relocated_field_and_overlap(self):
+        from cod_runtime import Method
+        from midp_host import Instance
+        from run_cod import Runtime, vertex_copy_loops
+
+        class Module:
+            # this.buffer[i] = source[i-start] for start <= i < end
+            code = bytes.fromhex("39 51 3b 3a 99 0f 67 07 3b 40 3b 39 7c ad b5 "
+                                 "78 04 01 a1 ef 3b 18")
+            relocations = {7: 24}
+            methods = {0: Method("Game", "set", 0, len(code), 4, 0, 0)}
+
+        module = Module()
+        vm = Runtime([], 2, 2)
+        vm.copy_loops[module] = {}
+        for fast in (False, True):
+            loops = vertex_copy_loops(module)
+            self.assertIn(4, loops)
+            vm.vertex_loops[module] = loops if fast else {}
+            obj = Instance("Game", {24: [0, 0, 0, 0]})
+            self.assertEqual(vm.execute(module, 0, [obj, [-32768, 32767], 1, 3]), 3)
+            self.assertEqual(obj.fields[24], [0, -32768, 32767, 0])
+            obj.fields[24] = [2, 3, 4, 5]
+            vm.execute(module, 0, [obj, obj.fields[24], 1, 4])
+            self.assertEqual(obj.fields[24], [2, 2, 2, 2])
+
     def test_wide_field_does_not_overwrite_low_slot(self):
         from types import SimpleNamespace
         from midp_host import Instance

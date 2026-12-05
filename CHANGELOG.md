@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-05 — BlackBerry 3D performance and Formula 1 imports
+
+**Refreshed Beta 5 ARM64 and combined tester.** Need for Speed SHIFT spends less time interpreting COD instructions for 3D geometry. ESPboy and Thumby Color imports explain which game format to choose when given native board firmware. The author's Gamebuino META edition of Formula 1 reached the race on Retroid. [Device measurements, downloads and firmware checks](docs/checks/2026-12-05-formula-shift.md)
+
 ## 2026-12-05 — Flash performance and WebGL recovery
 
 **Released** in the refreshed public ARM64 and combined tester APKs. Flash copies the Android surface directly into a bitmap, runs the gamepad cursor only while moving and shows display FPS alongside the authored SWF rate. A failed wgpu shader can reopen the desktop movie with direct WebGL. [Measurements and compatibility checks](docs/checks/2026-12-05-flash-performance.md)

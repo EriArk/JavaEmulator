@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## BlackBerry 3D performance and native Formula 1 files (2026-12-05)
+
+The refreshed Beta 5 public ARM64 and combined tester accelerate common BlackBerry COD operations used by Need for Speed SHIFT. The ESPboy and Thumby Color libraries explain their supported game formats when importing board firmware. The Gamebuino META edition runs on Retroid in the combined tester. Native Formula 1 firmware reached the racing display on separate desktop hardware probes. [Compared scenes, firmware formats and availability](checks/2026-12-05-formula-shift.md)
+
 ## Flash presentation (2026-12-05)
 
 The refreshed Beta 5 public ARM64 and combined tester APKs reduce frame-copy time on Retroid, label presented and authored FPS separately, and retry desktop Flash on a second GL backend after a wgpu panic. [Compared games, devices and timings](checks/2026-12-05-flash-performance.md)

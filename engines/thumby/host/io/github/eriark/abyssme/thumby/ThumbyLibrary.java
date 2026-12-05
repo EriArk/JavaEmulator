@@ -30,6 +30,9 @@ public class ThumbyLibrary extends ManagedGameLibrary {
     }
 
     @Override protected String inspect(Context c, File file, String name, Properties info) throws IOException {
+        if (color && !circuitEntry && name.toLowerCase(Locale.ROOT).endsWith(".uf2")) {
+            throw new IOException("This is board firmware. For Thumby Color, choose a MicroPython game (.py or ZIP).");
+        }
         if (name.toLowerCase(Locale.ROOT).endsWith(".py")) {
             File packed = new File(file.getParentFile(), "script.zip");
             try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(packed))) {

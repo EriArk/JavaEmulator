@@ -29,15 +29,15 @@ public final class EspboyLibrary extends ManagedGameLibrary {
                 List<ZipEntry> games = packed.isEmpty() ? raw : packed;
                 if (games.size()!=1) throw new IOException("Choose one ESPboy LGE game");
                 ZipEntry e=games.get(0);
-                checkSize(e.getSize());
-                try (InputStream in=zip.getInputStream(e); DataInputStream data=new DataInputStream(in)) {
-                    input=new byte[(int)e.getSize()]; data.readFully(input);
+                try (InputStream in = zip.getInputStream(e)) {
+                    input = readGame(in, e.getSize());
                 }
                 name=e.getName().substring(e.getName().lastIndexOf('/')+1);
             }
         } else {
-            checkSize(file.length());
-            input=Files.readAllBytes(file.toPath());
+            try (InputStream in = Files.newInputStream(file.toPath())) {
+                input = readGame(in, file.length());
+            }
         }
         boolean header = LgeProgram.hasHeader(input);
         LgeProgram game=new LgeProgram(input, header || name.toLowerCase(Locale.ROOT).endsWith(".lge"));
@@ -77,8 +77,25 @@ public final class EspboyLibrary extends ManagedGameLibrary {
         Files.move(packed.toPath(),current.toPath(),java.nio.file.StandardCopyOption.ATOMIC_MOVE,
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
-    private static void checkSize(long size) throws IOException {
-        if(size<=0 || size>3L*LgeProgram.MEMORY+255) throw new IOException("Invalid LGE program size");
+    private static byte[] readGame(InputStream in, long size) throws IOException {
+        DataInputStream stream = new DataInputStream(in);
+        if (size > LgeProgram.MEMORY) {
+            byte[] header = new byte[16];
+            stream.readFully(header);
+            if ((header[0] & 255) == 0xe9 && (header[1] & 255) >= 1 && (header[1] & 255) <= 16
+                    && header[7] == 0x40 && (header[6] == 0x10 || header[6] == 0x20)
+                    && (header[11] == 0x40 || header[11] == 0x3f)) {
+                throw new IOException("This is ESP8266 board firmware. For ESPboy, choose a Little Game Engine game (.lge or raw LGE .bin).");
+            }
+            if (size > 3L * LgeProgram.MEMORY + 255) throw new IOException("Invalid LGE program size");
+            byte[] data = Arrays.copyOf(header, (int)size);
+            stream.readFully(data, header.length, data.length - header.length);
+            return data;
+        }
+        if (size <= 0) throw new IOException("Invalid LGE program size");
+        byte[] data = new byte[(int)size];
+        stream.readFully(data);
+        return data;
     }
     @Override protected String filename(Properties p) { return "program.bin"; }
     @Override protected String platformName(Properties p) { return "ESPboy"; }
