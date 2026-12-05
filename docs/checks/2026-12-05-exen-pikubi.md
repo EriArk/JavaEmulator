@@ -24,6 +24,10 @@ The generic fixtures exercise short values above index 63, signed loads, neighbo
 
 The additional local game inputs were Pikubi (`883a11fc983cb99677bd1201591094af4a4bd93effe0967e4ba2566ed21b58c6`), Crazy Cobra (`1b99017473850da0c36a1b6fa07ec0974d6f6b57932f3d272273cfbbe6e495bb`) and Nightmare Buster / Flynn (`e1656e04a8b75811248f9ec9a7917c3829811aa70cba9218765fd732350c6428`). The in-place Retroid install preserved the pre-update library card list and the checked save hashes. Device inputs were sent through Android; coverage stops at the sampled scenes.
 
+A Crazy Cobra checkpoint from the earlier Beta 5 loaded on Retroid and the game accepted another direction. The signed phone build produced nonzero PCM for Crazy Cobra during input (absolute 16-bit peak 309), Nightmare Buster (313) and the first Pikubi (312). The main Pikubi 2 check was silent on the sampled tutorial, consistent with the reference trace. All three generic VM fixtures passed on the uninstrumented patched core.
+
+The GitHub and Nextcloud downloads were fetched after replacement and matched the hashes below. The website’s unified download still redirects to the same GitHub ARM64 asset.
+
 | Beta 5 artifact | SHA-256 before | SHA-256 after |
 | --- | --- | --- |
 | Signed public ARM64 | `2e4cb427519b797b4071683fda287f31d9ddece9590a9df2c1cdf8a367240f33` | `b1d471b487152dd74b39e9dd1cee572bc34609bd84dc7fc8d03cdb5a10ea7d40` |
