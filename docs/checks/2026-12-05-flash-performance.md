@@ -30,3 +30,10 @@ The Android 11 phone emulator uses WebView 83 and SwiftShader. On the original p
 A 24 FPS Flash Lite diagnostic flushed a SharedObject every 24 guest frames. On Retroid the writes arrived about one second apart. The save file contained 384 guest frames while the movie was still active. After a cold launch its saved launch count advanced from 1 to 2. The tight/padded pixel and Flash import instrumentation suite passed all four tests. FlyGuy and Canabalt opened on the shared host, and Leapster Explorer reached the Pet Pad title screen.
 
 The comparison APKs and game binaries are private test inputs. The reporter's exact SWF hashes, handset and scenes remain unknown.
+
+
+## Distribution check
+
+The signed public Beta 5 APK upgraded the existing installation on the Android 11 phone emulator. Both games logged the original wgpu failure and reopened using direct WebGL. Mario displayed the scrolling cloud scene and Sierra reached its title sequence. The combined tester upgraded the existing Retroid installation in place. Its World 1-1 sample rendered about 60 frames per second as Mario moved, and its Sierra shooting tutorial measured 23.98. The Retroid speaker remained muted.
+
+Both existing download URLs were streamed back and hashed after replacement. Public ARM64 SHA-256 is `4532139faefaba88eecb81fec887c527e98ad8f7f59a2845c35ac8f463197434`. Combined tester SHA-256 is `2512ed86954899c78b43d8204fc7bebb7faa9d7b72773aa31f0a8034650e4043`. The public release also includes the updated app source and checksum list.

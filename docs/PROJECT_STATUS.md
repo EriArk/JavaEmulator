@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## Flash presentation (2026-12-05)
 
-The ARM64 hotfix candidate reduces frame-copy time on Retroid, labels presented and authored FPS separately, and retries desktop Flash on a second GL backend after a wgpu panic. [Compared games, devices and timings](checks/2026-12-05-flash-performance.md)
+The refreshed Beta 5 public ARM64 and combined tester APKs reduce frame-copy time on Retroid, label presented and authored FPS separately, and retry desktop Flash on a second GL backend after a wgpu panic. [Compared games, devices and timings](checks/2026-12-05-flash-performance.md)
 
 ## ExEn compatibility (2026-12-05)
 

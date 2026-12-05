@@ -13,7 +13,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-05 — Flash performance and WebGL recovery
 
-**Public source.** Flash copies the Android surface directly into a bitmap, runs the gamepad cursor only while moving and shows display FPS alongside the authored SWF rate. A failed wgpu shader can reopen the desktop movie with direct WebGL. [Measurements and compatibility checks](docs/checks/2026-12-05-flash-performance.md)
+**Released** in the refreshed public ARM64 and combined tester APKs. Flash copies the Android surface directly into a bitmap, runs the gamepad cursor only while moving and shows display FPS alongside the authored SWF rate. A failed wgpu shader can reopen the desktop movie with direct WebGL. [Measurements and compatibility checks](docs/checks/2026-12-05-flash-performance.md)
 
 ## 2026-12-05 — ExEn compatibility in Beta 5
 
