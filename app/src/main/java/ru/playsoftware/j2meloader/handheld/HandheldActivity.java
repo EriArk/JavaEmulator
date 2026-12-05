@@ -45,6 +45,8 @@ public abstract class HandheldActivity extends Activity {
     protected boolean canSaveOnExit() { return false; }
     protected void saveAndExit() { finish(); }
     protected abstract boolean frame(int[] pixels);
+    protected HandheldWebDisplay webFrameSource() { return null; }
+    protected void setMovieRate(String rate) { if (fpsHud != null) fpsHud.setMovieRate(rate); }
     protected long presentedFrames() { return screen.presentationSerial(); }
     protected int artworkWarmupFrames() { return 240; }
     protected boolean artworkReady() { return true; }

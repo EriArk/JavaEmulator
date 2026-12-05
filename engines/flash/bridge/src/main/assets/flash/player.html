@@ -6,7 +6,7 @@
 let player, active = true, speed = 1, previous, virtualTime;
 let savedStorage;
 function syncStorage() {
-    if (savedStorage === undefined) return;
+    if (savedStorage === undefined || (savedStorage === "{}" && localStorage.length === 0)) return;
     const current = JSON.stringify(localStorage);
     if (current !== savedStorage) {
         prompt("flash-save",current);
@@ -27,7 +27,7 @@ function focusMovie() {
     target?.dispatchEvent(new FocusEvent("focusin",{bubbles:true,composed:true}));
 }
 let cursor, mouseMode = false, mouseHeld = false, modeHeld = false, warnedExternal = false;
-let mouseX, mouseY, lastTick = 0;
+let mouseX, mouseY, lastTick, cursorFrame;
 const directions = new Set();
 function externalAsset() {
     if (!warnedExternal) { warnedExternal = true; prompt("flash-external",""); }
@@ -54,24 +54,34 @@ function cursorModeKey(down) {
     if (down && !modeHeld && cursor) {
         mouseMode = !mouseMode;
         directions.clear();
+        scheduleCursor();
         cursor.hidden = !mouseMode;
         mouseAt(mouseX ?? innerWidth/2, mouseY ?? innerHeight/2);
     }
     modeHeld = down;
 }
-function moveCursor(now) {
-    if (!cursor) return;
-    const step = Math.min(now-lastTick,50) * Math.min(innerWidth,innerHeight) / 750;
-    lastTick = now;
+function scheduleCursor() {
     if (active && mouseMode && directions.size) {
-        mouseAt(mouseX + step*(directions.has("ArrowRight")-directions.has("ArrowLeft")),
-            mouseY + step*(directions.has("ArrowDown")-directions.has("ArrowUp")));
+        if (cursorFrame === undefined) {
+            lastTick = performance.now();
+            cursorFrame = requestFrame(moveCursor);
+        }
+    } else if (cursorFrame !== undefined) {
+        cancelAnimationFrame(cursorFrame);
+        cursorFrame = undefined;
     }
-    requestFrame(moveCursor);
+}
+function moveCursor(now) {
+    const step = Math.max(0, Math.min(now-lastTick,50)) * Math.min(innerWidth,innerHeight) / 750;
+    lastTick = now;
+    mouseAt(mouseX + step*(directions.has("ArrowRight")-directions.has("ArrowLeft")),
+        mouseY + step*(directions.has("ArrowDown")-directions.has("ArrowUp")));
+    cursorFrame = requestFrame(moveCursor);
 }
 function running(on) {
     if (!on) { directions.clear(); modeHeld = false; if (mouseHeld) cursorClick(false); }
     active = on;
+    scheduleCursor();
     if (player && player.ruffle().metadata) {
         if (on) {
             player.ruffle().resume();
@@ -87,6 +97,7 @@ function button(code, key, down) {
     if (!player) return;
     if (mouseMode && code.startsWith("Arrow")) {
         if (down) directions.add(code); else directions.delete(code);
+        scheduleCursor();
         return;
     }
     focusMovie();
@@ -103,6 +114,7 @@ window.RufflePlayer = {config:{
     localStorage.clear();
     for (const [key,value] of Object.entries(state.saves)) localStorage.setItem(key,value);
     savedStorage = JSON.stringify(localStorage);
+    // WASM can write named Storage properties directly as well as using setItem.
     window.setInterval(syncStorage, 250);
     player = window.RufflePlayer.newest().createPlayer();
     document.body.appendChild(player);
@@ -110,12 +122,11 @@ window.RufflePlayer = {config:{
     const options = {url:url.href,base:new URL(".",url).href};
     if (state.desktop) {
         // Desktop games such as Canabalt draw their stage into BitmapData.
-        options.preferredRenderer = "wgpu-webgl";
+        options.preferredRenderer = state.directWebGL ? "webgl" : "wgpu-webgl";
         cursor = document.createElement("span");
         cursor.style.cssText = "position:fixed;top:0;left:0;z-index:2;width:9px;height:9px;border-radius:50%;outline:1px solid black;border:2px solid white;pointer-events:none;margin:-6px";
         cursor.hidden = true;
         document.body.appendChild(cursor);
-        requestFrame(moveCursor);
     }
     if (state.bootstrap || state.desktop) {
         // Explorer titles hit-test the stylus position in their AVM1 mouse-down handlers.
@@ -139,6 +150,6 @@ window.RufflePlayer = {config:{
         return false;
     });
     running(active);
-    prompt("flash-ready","");
+    prompt("flash-ready", String(player.ruffle().metadata?.frameRate ?? ""));
 })().catch(error => prompt("flash-error",String(error)));
 </script></body></html>

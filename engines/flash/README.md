@@ -6,6 +6,8 @@ Open **Flash Lite → Add** and select a raw SWF or a ZIP. Uncompressed, zlib-co
 
 Arrows and OK map to direction and Enter. The phone's left and right soft keys map to Page Up and Page Down. Tap the stage for games with pointer targets. Open the game menu to change graphics, the keypad or physical mappings. Games using Flash SharedObject storage keep their saves in the normal handheld backup. Flash Lite device commands and compatibility vary by title. The private Retroid tests cover early AVM1 phone games.
 
+When Show FPS is enabled, the display rate counts frames acquired by Android. The SWF number alongside it is the movie's original target. Desktop games start with the wgpu WebGL backend. A driver shader panic triggers one reload using direct WebGL with the same movie and save origin. [Android rendering checks](../../docs/checks/2026-12-05-flash-performance.md)
+
 ## Build
 
 Run `python3 engines/flash/prepare.py` from the repository root, then add `-PflashProbe=true` to the Android debug build. The preparation script validates the Ruffle 0.8.0 npm package's SHA-512 digest and writes the player and its licenses under the ignored build directory. The Ruffle WebAssembly files, games and Android WebView are supplied separately from the integration source.

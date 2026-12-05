@@ -27,6 +27,7 @@ import java.util.function.LongSupplier;
 public final class FpsCounter extends TextView implements Runnable {
     private final LongSupplier frames;
     private String suffix = " FPS";
+    private String movieRate;
     private long previousFrames, previousTime;
 
     public FpsCounter(FrameLayout root, LongSupplier frames) {
@@ -69,10 +70,18 @@ public final class FpsCounter extends TextView implements Runnable {
         if (enabled && isAttachedToWindow()) begin();
     }
 
+    public void setMovieRate(String rate) {
+        movieRate = rate;
+    }
+
+    private String unit() {
+        return movieRate == null ? suffix : " display FPS · SWF " + movieRate;
+    }
+
     private void begin() {
         previousFrames = frames.getAsLong();
         previousTime = SystemClock.elapsedRealtime();
-        setText("…" + suffix);
+        setText("…" + unit());
         postDelayed(this, 1000);
     }
 
@@ -80,8 +89,8 @@ public final class FpsCounter extends TextView implements Runnable {
         long now = SystemClock.elapsedRealtime(), count = frames.getAsLong();
         long delta = count - previousFrames;
         if (delta >= 0 && now > previousTime)
-            setText(Math.round(delta * 1000.0 / (now - previousTime)) + suffix);
-        else setText("…" + suffix);
+            setText(Math.round(delta * 1000.0 / (now - previousTime)) + unit());
+        else setText("…" + unit());
         previousTime = now;
         previousFrames = count;
         postDelayed(this, 1000);

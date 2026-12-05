@@ -27,6 +27,7 @@ public class FlashGameActivity extends HandheldActivity {
     private int speed=100;
     private HandheldWebDisplay display;
     private WebView web;
+    private boolean directWebGL;
     private AtomicFile saves;
     private static boolean webInitialized;
 
@@ -54,6 +55,7 @@ public class FlashGameActivity extends HandheldActivity {
     protected FlashLibrary library() { return new FlashLibrary(); }
     protected void configureMovie(JSONObject config) throws JSONException {
         config.put("desktop", desktop());
+        config.put("directWebGL", directWebGL);
         config.put("url","/game/"+Uri.encode(game.info.getProperty("entry"),"/"));
     }
     protected InputStream openResource(String path) throws IOException {
@@ -88,9 +90,27 @@ public class FlashGameActivity extends HandheldActivity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onConsoleMessage(ConsoleMessage entry) {
+                String message = entry.message();
+                // A wgpu shader validation panic poisons the WASM instance. Reload
+                // its page once with the direct GL backend and the same save data.
+                if (!directWebGL && !stopped && desktop()
+                        && entry.sourceId() != null && entry.sourceId().startsWith(origin + "/engine/")
+                        && message.contains("panicked at") && message.contains("/wgpu")) {
+                    directWebGL = true;
+                    web.post(() -> {
+                        if (!stopped && web != null) { failure = null; web.reload(); }
+                    });
+                }
+                return super.onConsoleMessage(entry);
+            }
             @Override public boolean onJsPrompt(WebView v,String url,String message,String value,JsPromptResult result) {
                 if ((origin+"/player").equals(url)) {
-                    if ("flash-ready".equals(message)) web.post(()->{ setSpeed(speed); pauseCore(paused); });
+                    if ("flash-ready".equals(message)) web.post(() -> {
+                        if (value != null && value.matches("[0-9]{1,3}(\\.[0-9]{1,8})?")) setMovieRate(value);
+                        setSpeed(speed);
+                        pauseCore(paused);
+                    });
                     if ("flash-save".equals(message)) store(value);
                     if ("flash-error".equals(message)) failure=value;
                     if ("flash-external".equals(message) && desktop()) android.widget.Toast.makeText(FlashGameActivity.this,
@@ -139,6 +159,7 @@ public class FlashGameActivity extends HandheldActivity {
         stopped=true;
         if (display != null) { display.close(); display = null; web = null; }
     }
+    @Override protected HandheldWebDisplay webFrameSource() { return display; }
     @Override protected boolean frame(int[] pixels) { return display != null && display.frame(pixels); }
     @Override protected int width() { return width; }
     @Override protected int height() { return height; }

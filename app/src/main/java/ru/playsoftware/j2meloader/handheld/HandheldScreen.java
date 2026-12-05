@@ -18,6 +18,7 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     private final NativeTouchControls touch;
     private Bitmap bitmap;
     private int[] pixels;
+    private boolean pixelsStale;
     private final RectF dest = new RectF();
     private final Paint paint = new Paint();
     private final LcdEffect lcd = new LcdEffect();
@@ -169,7 +170,8 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     public long presentationSerial() { return serial; }
     public synchronized boolean copyPresented(int[] out, long[] stamp, long previous) {
         if (serial == 0 || serial == previous || out.length < pixels.length) return false;
-        System.arraycopy(pixels, 0, out, 0, pixels.length);
+        if (pixelsStale) bitmap.getPixels(out, 0, W, 0, 0, W, H);
+        else System.arraycopy(pixels, 0, out, 0, pixels.length);
         stamp[0] = serial;
         stamp[1] = nanos;
         return true;
@@ -177,6 +179,10 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     private boolean hasPreviewContent() {
         // A busy image can have a unique top-left pixel. Compare against the dominant
         // colour instead so a blank or nearly blank framebuffer is the only rejection.
+        if (pixelsStale) {
+            bitmap.getPixels(pixels, 0, W, 0, 0, W, H);
+            pixelsStale = false;
+        }
         int candidate=0, votes=0;
         for (int i=0;i<pixels.length;i+=7) {
             if (votes==0) candidate=pixels[i];
@@ -194,8 +200,10 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
             bitmap = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
             pixels = new int[W * H];
         }
-        if (host.frame(pixels)) {
-            bitmap.setPixels(pixels, 0, W, 0, 0, W, H);
+        HandheldWebDisplay web = host.webFrameSource();
+        if (web != null ? web.frame(bitmap) : host.frame(pixels)) {
+            pixelsStale = web != null;
+            if (!pixelsStale) bitmap.setPixels(pixels, 0, W, 0, 0, W, H);
             nanos = System.nanoTime();
             serial++;
             if (preview != null && serial >= nextPreviewFrame && host.artworkReady()) {

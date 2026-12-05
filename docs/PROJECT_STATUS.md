@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Flash presentation (2026-12-05)
+
+The ARM64 hotfix candidate reduces frame-copy time on Retroid, labels presented and authored FPS separately, and retries desktop Flash on a second GL backend after a wgpu panic. [Compared games, devices and timings](checks/2026-12-05-flash-performance.md)
+
 ## ExEn compatibility (2026-12-05)
 
 Pikubi 2 Rainbow Attack reaches interactive gameplay in the refreshed Beta 5 ARM64 release and combined tester. The Retroid resumed the level after a cold state load. [Device checks and screenshots](checks/2026-12-05-exen-pikubi.md)
