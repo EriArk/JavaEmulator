@@ -66,6 +66,12 @@ async function attachSaves(mcu, sectors) {
     }
     const original = mcu.onBreak;
     mcu.onBreak = code => {
+        // The editor requests a display update with the same trap as our boot ROM's erase.
+        if (code === 31 && mcu.PC >= 0x4000) {
+            drawFrame();
+            mcu.PC = mcu.LR & ~1;
+            return;
+        }
         const start = mcu.registers[0], count = mcu.registers[code === 31 ? 1 : 2];
         if (code === 31) {
             if (start % sectorSize || count % sectorSize || start + count > mcu.flash.length)
@@ -109,7 +115,7 @@ board.onScreenAddr = value => {
     else { address = value - 0x20000000; gray = false; }
 };
 board.onBrightness = value => { brightness = Math.min(1, Math.max(0, value / 127)); };
-board.gpio[2].addListener(() => {
+function drawFrame() {
     if (address < 0) return;
     for (let y = 0; y < 40; y++) for (let x = 0; x < 72; x++) {
         const index = address + (y >> 3)*72 + x, mask = 1 << (y & 7);
@@ -121,7 +127,8 @@ board.gpio[2].addListener(() => {
     }
     screen.putImageData(frame,0,0);
     if (firstFrame) { firstFrame = false; prompt('thumby-frame',''); }
-});
+}
+board.gpio[2].addListener(drawFrame);
 const pins = [3,4,5,6,24,27];
 window.thumbyKey = (pin,down) => { if (pins.includes(pin)) board.gpio[pin].setInputValue(!down); };
 function run() {

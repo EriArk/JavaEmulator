@@ -28,7 +28,10 @@ tasks.named('preBuild').configure { dependsOn stickers }
 def runtime = tasks.register('prepareThumbyAssets', Sync) {
     from(rootProject.file('build/thumby/assets')) {
         include 'licenses/thumby-*.txt', 'thumby/rp2040/**', 'thumby/lib/**', 'thumby/lib.json',
-                'thumby/littlefs.js', 'thumby/littlefs.wasm'
+                'thumby/littlefs.js', 'thumby/littlefs.wasm', 'thumby/firmware/micropython.uf2'
+    }
+    if (publicPlatforms) {
+        from(rootProject.file('build/rp2040-boot/assets')) { include 'rp2040/thumby.rom', 'rp2040/guest-source.zip' }
     }
     into layout.buildDirectory.dir('generated/offlineRuntime')
 }
@@ -36,6 +39,13 @@ android.sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/offli
 tasks.named('preBuild').configure { dependsOn runtime }
 tasks.named('preBuild').configure {
     doFirst {
+        if (publicPlatforms && ['thumby.rom', 'guest-source.zip'].any {
+            !rootProject.file("build/rp2040-boot/assets/rp2040/$it").isFile()
+        }) throw new GradleException('Stage the RP2040 guest with engines/rp2040-boot/stage.py first')
+        if (['thumby/firmware/micropython.uf2', 'licenses/thumby-firmware.txt'].any {
+            !rootProject.file("build/thumby/assets/$it").isFile()
+        })
+            throw new GradleException('Build the guest firmware with engines/thumby/firmware/build.sh first')
         if (!rootProject.file('build/thumby/assets/licenses/thumby-littlefs.txt').isFile())
             throw new GradleException('Prepare the Thumby runtime with prepare.py and build-littlefs.sh first')
     }

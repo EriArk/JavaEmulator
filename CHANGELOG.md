@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Original Thumby runs after game import
+
+**Public source and local combined ARM64 tester.** Added a source-built MicroPython guest alongside the boot ROM. Existing custom firmware and saves remain supported. Verified gameplay and a saved score after restart on Retroid. [Device captures and build details](docs/checks/2026-12-10-thumby-firmware.md)
+
 ## 2026-12-10 — RP2040 boot ROM for PicoSystem and original Thumby
 
 **Public source and local combined ARM64 tester.** PicoSystem accepts game UF2s directly. Original Thumby needs the editor’s MicroPython UF2 and uses its own flash-write interface. Both platforms start with the bundled guest boot ROM when no override is present. [Device tests, build and scope](docs/checks/2026-12-10-rp2040.md)

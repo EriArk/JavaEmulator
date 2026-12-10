@@ -28,7 +28,7 @@ key	platform	provisioning	dependency	evidence
 27	Pokitto	none	Pokitto game firmware provides application; emulator boots game directly	engines/pokitto/README.md
 28	Hartung Game Master	manual	Game Master 4 KiB d78c11agf_e19.u1 or gmaster.zip	engines/gameking/README.md
 29	Epoch Game Pocket Computer	manual	Epoch egpcboot.bin (gamepock.zip)	engines/gameking/README.md
-30	Thumby	manual	Source-built RP2040 guest boot ROM included. Original editor emulator-firmware.uf2 still required; optional bootrom.bin override	engines/thumby/README.md
+30	Thumby	bundled	Source-built RP2040 boot ROM and MicroPython emulator firmware. Optional bootrom.bin and emulator-firmware.uf2 overrides	engines/thumby/README.md
 31	Thumby Color	bundled	Python runtime built from Tiny Game Engine/MicroPython. Native RP2350 in tester uses a replacement boot ROM	engines/thumby/color/README.md
 32	ESPboy	conditional	LGE VM needs no ROM; native ESP8266 BIN needs 64 KiB silicon ROM and optional board core	engines/boards/README.md
 33	J-SKY	none	J-SKY Java APIs and carrier package loader	engines/jsky/README.md

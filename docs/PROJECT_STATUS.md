@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## RP2040 boot ROM (2026-12-10)
 
-PicoSystem and original Thumby have source-built guest boot ROMs in the local combined tester. Custom ROMs take priority. PicoSystem boots the game UF2 directly. Original Thumby still needs the editor’s MicroPython UF2. [Retroid acceptance and guest source](checks/2026-12-10-rp2040.md)
+PicoSystem and original Thumby have source-built guest boot ROMs in the local combined tester. Custom ROMs take priority. PicoSystem boots the game UF2 directly. Original Thumby now also includes source-built MicroPython. Alien Invasion and Donut Clicker ran on Retroid without either system-file override. [Firmware and save checks](checks/2026-12-10-thumby-firmware.md) [Retroid acceptance and guest source](checks/2026-12-10-rp2040.md)
 
 ## Platform system files (2026-12-10)
 

@@ -1,0 +1,89 @@
+diff --git a/examples/usercmodule/emulator/emulatormodule.c b/examples/usercmodule/emulator/emulatormodule.c
+index 778e2c3..c9cf9c1 100644
+--- a/examples/usercmodule/emulator/emulatormodule.c
++++ b/examples/usercmodule/emulator/emulatormodule.c
+@@ -1,53 +1,56 @@
+ // Include MicroPython API.
+ #include "py/runtime.h"
+
+
+-void __noinline screen_breakpoint(uint32_t r0) {
+-    asm("bkpt 28");
++static void __attribute__((noinline, noclone)) screen_breakpoint(uint32_t r0) {
++    register uint32_t arg asm("r0") = r0;
++    asm volatile ("bkpt 28" : : "r"(arg));
+ }
+
+
+-void __noinline audio_breakpoint(uint32_t r0) {
+-    asm("bkpt 29");
++static void __attribute__((noinline, noclone)) audio_breakpoint(uint32_t r0) {
++    register uint32_t arg asm("r0") = r0;
++    asm volatile ("bkpt 29" : : "r"(arg));
+ }
+
+
+-void __noinline brightness_breakpoint(uint32_t r0) {
+-    asm("bkpt 30");
++static void __attribute__((noinline, noclone)) brightness_breakpoint(uint32_t r0) {
++    register uint32_t arg asm("r0") = r0;
++    asm volatile ("bkpt 30" : : "r"(arg));
+ }
+
+
+-void __noinline update_breakpoint() {
++static void __attribute__((noinline, noclone)) update_breakpoint() {
+     asm("bkpt 31");
+ }
+
+
+ STATIC mp_obj_t emulator_screen_breakpoint(mp_obj_t buffer_addr16_obj) {
+     screen_breakpoint(mp_obj_get_int(buffer_addr16_obj));
+-    return 0;
++    return mp_const_none;
+ }
+ STATIC MP_DEFINE_CONST_FUN_OBJ_1(emulator_screen_breakpoint_obj, emulator_screen_breakpoint);
+
+
+ STATIC mp_obj_t emulator_audio_breakpoint(mp_obj_t freq16_obj) {
+     audio_breakpoint(mp_obj_get_int(freq16_obj));
+-    return 0;
++    return mp_const_none;
+ }
+ STATIC MP_DEFINE_CONST_FUN_OBJ_1(emulator_audio_breakpoint_obj, emulator_audio_breakpoint);
+
+
+ STATIC mp_obj_t emulator_brightness_breakpoint(mp_obj_t brightness8_obj) {
+     brightness_breakpoint(mp_obj_get_int(brightness8_obj));
+-    return 0;
++    return mp_const_none;
+ }
+ STATIC MP_DEFINE_CONST_FUN_OBJ_1(emulator_brightness_breakpoint_obj, emulator_brightness_breakpoint);
+
+
+ STATIC mp_obj_t emulator_update_breakpoint() {
+     update_breakpoint();
+-    return 0;
++    return mp_const_none;
+ }
+ STATIC MP_DEFINE_CONST_FUN_OBJ_0(emulator_update_breakpoint_obj, emulator_update_breakpoint);
+
+
+ // Define all properties of the module.
+diff --git a/ports/rp2/CMakeLists.txt b/ports/rp2/CMakeLists.txt
+index 6755d57..457064a 100644
+--- a/ports/rp2/CMakeLists.txt
++++ b/ports/rp2/CMakeLists.txt
+@@ -367,10 +367,12 @@ endif()
+ #  defs to move them into RAM.
+ if (PICO_ON_DEVICE AND NOT PICO_NO_FLASH AND NOT PICO_COPY_TO_RAM)
+     pico_set_linker_script(${MICROPY_TARGET} ${CMAKE_CURRENT_LIST_DIR}/memmap_mp.ld)
+ endif()
+
++pico_set_float_implementation(${MICROPY_TARGET} compiler)
++pico_set_double_implementation(${MICROPY_TARGET} compiler)
+ pico_add_extra_outputs(${MICROPY_TARGET})
+
+ add_custom_command(TARGET ${MICROPY_TARGET}
+     POST_BUILD
+     COMMAND arm-none-eabi-size --format=berkeley ${PROJECT_BINARY_DIR}/${MICROPY_TARGET}.elf
