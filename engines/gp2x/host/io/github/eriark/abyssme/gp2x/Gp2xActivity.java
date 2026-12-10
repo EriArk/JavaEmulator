@@ -58,6 +58,7 @@ public final class Gp2xActivity extends HandheldActivity {
             File dir=library.installed(this,id);
             Properties meta=library.metadata(dir);
             meta.setProperty("machine", engine);
+            if (terminal && "qt".equals(meta.getProperty("runtime"))) terminal = false;
             if (magx) magxKeys = meta;
             prepareSession(new File(Config.getConfigsDir(),engine+"-"+id));
             if (pdk) usePlatformControls("webos-pdk");

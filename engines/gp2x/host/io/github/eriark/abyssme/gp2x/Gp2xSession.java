@@ -48,7 +48,8 @@ final class Gp2xSession {
     Gp2xSession(Context c, File game, Properties meta, File data) throws IOException {
         String machine = meta.getProperty("machine");
         phone = LinuxPhoneLibrary.handset(machine);
-        terminal = "sailfish".equals(machine);
+        boolean qt = "sailfish".equals(machine) && "qt".equals(meta.getProperty("runtime"));
+        terminal = "sailfish".equals(machine) && !qt;
         width = phone ? LinuxPhoneLibrary.panelWidth(machine) : 320;
         boolean ezx = "motoezx".equals(machine);
         boolean virt = phone && !ezx;
@@ -75,7 +76,7 @@ final class Gp2xSession {
             List<String> args = new ArrayList<>(Arrays.asList(
                     new File(dir,"libgp2x_launch.so").toString(), new File(dir,libs.getProperty("ld-musl-aarch64.so.1")).toString(),
                     "--library-path",run.toString(),new File(dir,libs.getProperty("qemu-system-arm")).toString(),
-                    "-M",virt ? "virt,highmem=off" : "versatilepb","-cpu",ezx ? "pxa270" : virt ? "cortex-a15" : "arm926","-m","256M","-display","none","-audio","none",
+                    "-M",virt ? "virt,highmem=off" : "versatilepb","-cpu",ezx ? "pxa270" : virt ? "cortex-a15" : "arm926","-m",qt ? "512M" : "256M","-display","none","-audio","none",
                     "-nic","none","-no-reboot","-monitor","none","-serial","file:guest.log","-kernel","kernel",
                     "-initrd","ramdisk","-append","console=ttyAMA0 rdinit=/init panic=-1" + (fb ? " video=vfb:320x240-16" : ""),
                     "-drive","if=none,id=card,file=sd,format=qcow2","-device","virtio-blk-pci,drive=card",

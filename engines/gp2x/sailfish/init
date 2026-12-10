@@ -28,11 +28,15 @@ mkdir -p /etc /tmp
 test -f /etc/passwd || printf 'root:x:0:0:nemo:/home/nemo:/bin/sh\nnemo:x:1000:100:nemo:/home/nemo:/bin/sh\n' >/etc/passwd
 echo 1 >/proc/sys/dev/tty/legacy_tiocsti
 for port in /sys/class/virtio-ports/*; do
-    if [ "$(cat "$port/name")" = display ]; then /terminal "/dev/${port##*/}" & fi
+    if [ ! -f /qt-display ] && [ "$(cat "$port/name")" = display ]; then /terminal "/dev/${port##*/}" & fi
 done
 set --
 while IFS= read -r arg; do set -- "$@" "$arg"; done < /entry
 cd "$HOME"
-setsid -c "$@" </dev/tty1 >/dev/tty1 2>&1
+if [ -f /qt-display ]; then
+    /qt/start "$@" </dev/null >/dev/console 2>&1
+else
+    setsid -c "$@" </dev/tty1 >/dev/tty1 2>&1
+fi
 sync
 reboot -f

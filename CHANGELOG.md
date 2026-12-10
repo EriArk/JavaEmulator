@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Sailfish OS native Qt Quick gameplay
+
+**Public source and local ARM64 tester.** Galaxy Attack HD now launches from its original RPM. The optional offline Qt guest connects the game's display, touch controls and sound to AbyssME. Confirmed level one, error recovery and both previously supported Sailfish launch paths on Retroid. [Verification](docs/checks/2026-12-10-sailfish-qt.md)
+
 ## 2026-12-10 — PicoPad CircuitPython games
 
 **Public source and local ARM64 tester.** DinoRun and Pixel Snake now run from their original ZIPs. The fast-forward menu command now survives window focus returning to the handheld game. Verified controls, normal and double-speed DinoRun, game audio and Pixel Snake scoring and restart on Retroid. [Checks and screenshots](docs/checks/2026-12-10-picopad-circuitpython.md)

@@ -17,7 +17,12 @@ public final class SailfishLibrary extends Gp2xLibrary {
         return !ru.playsoftware.j2meloader.BuildConfig.GP2X_PROBE || "web".equals(p.getProperty("runtime")) ? SailfishWebActivity.class.getName() : super.activityName(p);
     }
     @Override protected String inspect(Context c, File file, String name, Properties info) throws IOException {
-        new SailfishRpm(file).install(file.getParentFile(),info);
+        boolean nativeQt = false;
+        if (ru.playsoftware.j2meloader.BuildConfig.GP2X_PROBE) {
+            try (InputStream ignored = c.getAssets().open("gp2x/sailfish-qt.img")) { nativeQt = true; }
+            catch (FileNotFoundException missing) { /* Optional guest component. */ }
+        }
+        new SailfishRpm(file).install(file.getParentFile(), info, nativeQt);
         if (!ru.playsoftware.j2meloader.BuildConfig.GP2X_PROBE && !"web".equals(info.getProperty("runtime"))) {
             throw new IOException("This RPM needs the native Sailfish guest. This edition runs local web games.");
         }

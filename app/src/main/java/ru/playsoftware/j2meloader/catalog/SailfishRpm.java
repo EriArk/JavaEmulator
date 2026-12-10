@@ -20,6 +20,7 @@ public final class SailfishRpm {
     public final String arch;
     public final Properties desktop = new Properties();
     private static final Pattern QT_QUICK = Pattern.compile("(?m)^\\s*import[ \\t]+QtQuick(?:[.\\s]|$)");
+    private final Set<String> armPrograms = new HashSet<>();
     private final Map<String,String> qml = new HashMap<>();
     private final Set<String> paths = new HashSet<>();
     private final Map<String,byte[]> icons = new LinkedHashMap<>();
@@ -104,6 +105,12 @@ public final class SailfishRpm {
                     continue;
                 }
                 if (!paths.add(name)) throw new IOException("Duplicate RPM resource");
+                if ((name.startsWith("usr/bin/") || name.startsWith("usr/games/")) && size >= 52) {
+                    byte[] h = bytes(in, 52);
+                    if (h[0] == 127 && h[1] == 'E' && h[2] == 'L' && h[3] == 'F' &&
+                            h[4] == 1 && h[5] == 1 && (h[16] == 2 || h[16] == 3) &&
+                            h[17] == 0 && h[18] == 40 && h[19] == 0) armPrograms.add("/" + name);
+                }
                 if (size > 512*1024) continue;
                 if (name.startsWith("usr/share/applications/") && name.endsWith(".desktop") && desktop.isEmpty()) {
                     String text = new String(bytes(in,size),StandardCharsets.UTF_8);
@@ -131,6 +138,10 @@ public final class SailfishRpm {
     }
 
     public void install(File dir, Properties info) throws IOException {
+        install(dir, info, false);
+    }
+
+    public void install(File dir, Properties info, boolean nativeQt) throws IOException {
         inspect();
         String exec = desktop.getProperty("Exec","");
         String title = desktop.getProperty("Name","");
@@ -170,9 +181,24 @@ public final class SailfishRpm {
                 }
             }
         }
+        boolean quick = false, portraitRotated = false;
         for (Map.Entry<String, String> component : qml.entrySet()) {
-            if (component.getKey().startsWith(prefix) && QT_QUICK.matcher(component.getValue()).find())
+            if (!component.getKey().startsWith(prefix)) continue;
+            String source = component.getValue();
+            quick |= QT_QUICK.matcher(source).find();
+            portraitRotated |= source.matches("(?s).*contentOrientation\\s*:\\s*Qt\\.LandscapeOrientation\\b.*")
+                    && source.matches("(?s).*rotation\\s*:\\s*90\\b.*");
+        }
+        if (quick) {
+            String args = LinuxPhoneDeb.arguments(exec, desktop);
+            String command = args.split("\n", 2)[0];
+            String program = command.contains("/") ? command : "/usr/bin/" + command;
+            if (!nativeQt || !"armv7hl".equals(arch) || !armPrograms.contains(program))
                 throw new IOException("This game requires the native Sailfish Qt Quick runtime: " + title);
+            info.setProperty("entry", program + args.substring(command.length()));
+            info.setProperty("runtime", "qt");
+            info.setProperty("qtDisplay", portraitRotated ? "portrait-rotated" : "landscape");
+            return;
         }
         throw new IOException("This Sailfish launcher needs native graphics or services not available in this build: " + exec);
     }

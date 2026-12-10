@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Sailfish OS native Qt Quick games (2026-12-10)
+
+The local combined ARM64 tester runs the original Galaxy Attack HD RPM through level one with touch and game audio. NetHack and 2048 were rechecked on Retroid. The public APK and the downloadable tester have not been updated for this change. [Device checks and screenshot](checks/2026-12-10-sailfish-qt.md)
+
 ## PicoPad CircuitPython games (2026-12-10)
 
 Shelf 46 runs DinoRun (Stage/ugame) and Pixel Snake (displayio/asyncio) in the local combined ARM64 tester. Both reporter ZIPs were matched to upstream and played on Retroid. Portable Stage games can be assigned to PicoPad at import. The source update is unreleased. [Runtime scope, checks and screenshots](checks/2026-12-10-picopad-circuitpython.md)

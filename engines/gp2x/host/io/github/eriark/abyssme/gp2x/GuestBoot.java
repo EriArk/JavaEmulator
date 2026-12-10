@@ -48,6 +48,11 @@ final class GuestBoot {
             }
             if ("sailfish".equals(machine)) {
                 try (InputStream in = c.getAssets().open("gp2x/sailfish.img")) { pad(out,copy(in,out)); }
+                if ("qt".equals(meta.getProperty("runtime"))) {
+                    try (InputStream in = c.getAssets().open("gp2x/sailfish-qt.img")) { pad(out,copy(in,out)); }
+                    byte[] mode = meta.getProperty("qtDisplay", "landscape").getBytes(StandardCharsets.US_ASCII);
+                    entry(out, "qt-display", mode.length, new ByteArrayInputStream(mode), 7);
+                }
                 File cpio = File.createTempFile("rpm-", ".cpio", target.getParentFile());
                 try {
                     new ru.playsoftware.j2meloader.catalog.SailfishRpm(game).unpackPayload(cpio);
