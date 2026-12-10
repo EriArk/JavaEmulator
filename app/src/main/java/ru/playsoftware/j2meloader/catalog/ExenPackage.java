@@ -27,6 +27,9 @@ public final class ExenPackage {
                 if (offset < lower || offset > (size < 0 ? MAX_BYTES : size) - 8) return null;
                 lower = offset;
             }
+            // Some document providers have no length. Consume the resource flags
+            // as well as the offsets before recognizing the file.
+            in.readFully(new byte[count]);
             return new String(header, 16, end - 16, StandardCharsets.ISO_8859_1);
         } catch (EOFException truncated) { return null; }
     }

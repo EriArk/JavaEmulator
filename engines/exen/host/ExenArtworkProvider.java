@@ -7,15 +7,41 @@ import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
 import android.util.Log;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import ru.playsoftware.j2meloader.applist.GameArtwork;
 
 /** Optional cabinet art runs independently of both the library and the playing game. */
 public final class ExenArtworkProvider extends ContentProvider {
+    private static final long DECODE_TIMEOUT_MS = 3000;
+    private final Handler deadlines = new Handler(Looper.getMainLooper());
+
+    // Calls arrive from the library on Binder threads. The main looper stays free
+    // to stop this dedicated process even if its native decoder stops returning.
+    private int[] decode(File game, String id) {
+        AtomicBoolean pending = new AtomicBoolean(true);
+        Runnable timeout = () -> {
+            if (pending.getAndSet(false)) {
+                Log.w("ExenArtwork", "Timed out decoding icon for " + id);
+                Process.killProcess(Process.myPid());
+            }
+        };
+        deadlines.postDelayed(timeout, DECODE_TIMEOUT_MS);
+        try {
+            return ExenCore.icon(game.getPath());
+        } finally {
+            pending.set(false);
+            deadlines.removeCallbacks(timeout);
+        }
+    }
+
     @Override public boolean onCreate() { return true; }
 
     @Override public Bundle call(String method, String id, Bundle extras) {
@@ -23,7 +49,7 @@ public final class ExenArtworkProvider extends ContentProvider {
             throw new IllegalArgumentException("Invalid ExEn artwork request");
         try {
             File game = new ExenLibrary().installed(getContext(), id);
-            int[] pixels = ExenCore.icon(game.getPath());
+            int[] pixels = decode(game, id);
             if (pixels == null) return Bundle.EMPTY;
             if (pixels.length < 2 || pixels[0] <= 0 || pixels[0] > 512 || pixels[1] <= 0
                     || pixels[1] > 512 || pixels.length != 2 + pixels[0] * pixels[1])

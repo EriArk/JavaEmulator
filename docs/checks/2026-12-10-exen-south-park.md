@@ -1,0 +1,19 @@
+# South Park on ExEn
+
+On 10 December 2026, the reporter's South Park gamelet reached Kenny Cow Dodge in both ARM64 build configurations. The bugs and the original Retroid capture are documented in the [first compatibility check](2026-12-10-compatibility.md). [Issue #177](https://github.com/EriArk/JavaEmulator/issues/177)
+
+| Build | Verification |
+| --- | --- |
+| Public configuration, release optimization, temporary QA signature | Installed on a clean Android 11 x86-64 phone emulator with ARM translation. Imported the original EXN, opened the episode and played it with Android key events. A cold start from a ZIP containing the same EXN reopened the game. The installed card had a decoded icon. Crazy Cobra launched in the same installation. |
+| Combined tester, existing Retroid Pocket Classic installation | Updated in place. The existing game offered Continue. Opened Kenny Cow Dodge, used the keypad, saved a 33,456-byte slot, stopped the app, launched it again and loaded the slot from the game menu. The game returned to the running level. |
+| Library recovery on Retroid | An instrumentation test used a disposable card and an unavailable artwork provider. The card remained readable and subsequent catalogue reads kept the recorded attempt. Terminating the dedicated worker disconnected its Binder client. Reimporting the card allowed a new worker to run on the next catalogue read. |
+| Cross-game VM regressions | South Park, Crazy Cobra, Nightmare Buster and Pikuby 2 each produced changing frames over 580 host VM steps. Each saved and restored the same framebuffer. Five Zig compatibility tests passed. The host icon adapter respected output capacity on these four fixtures and Pikubi, including capacities too small for an icon. |
+| Audio | Android playback capture on the phone emulator recorded 693,794 nonzero samples out of 705,600 during South Park startup and menu navigation. The game requested an 88-byte melody and shorter effects. The emulator logged audio-output reconnections. Continuous audio and a complete playthrough remain unverified. The Retroid speaker stayed muted. |
+
+[Retroid immediately after loading the slot](../../screenshots/checks/exen-south-park/retroid-restored.jpg)
+
+The launch failure was in the VM's SMS tariff query. The game expected a String and invoked a method on it. The earlier fix supplies the configured tariff as a guest String and checks the operand count for static calls. Artwork is a separate import path. Native icon decoding runs in its own process with bounded dimensions and a scratch allocator. A three-second deadline now stops that process if its decoder stalls. The library keeps the game and can retry artwork on explicit reimport. The package reader also checks that the full resource flags table is present when Android cannot report the input length. A JVM regression covers a valid directory, a truncated table and a backwards offset.
+
+The input was ExEn V2, internal class `SouthPark.GameTopLevel`, 130,816 bytes, SHA-256 `58cbeffbd405b2464ff530761273a4fa142067bbb955a4e7efad0bbc49828aa6`. The tested display was 132 × 176. The original handset is unknown. The simulator executable had SHA-256 `4a07fa5ee8961497c8e323e077867fdfd0ff7ce7001797bfe8dcb2ce9f3d2189`. The core uses Handyplay revision `460b149302e9a52523bc314a37efabbee9f3d666` with the AbyssME patches.
+
+The combined tester APK had SHA-256 `50dda507c074250a5c7d77fa2830b7e5740e0979c32c1fdbb58b2ccab64fb3a3`. The QA-signed public configuration had SHA-256 `621a6154f56e1882176563d9b11f82f9c9569465aedc15951eee60930a417505`. All 8,019 pre-existing Retroid library paths and the hashes of 11 sampled saves survived. The additional library file was the South Park slot. These checks used local candidates. The public download and the shared tester were not updated.

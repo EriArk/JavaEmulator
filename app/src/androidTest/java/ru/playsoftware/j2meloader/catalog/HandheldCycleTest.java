@@ -426,6 +426,69 @@ public class HandheldCycleTest {
         verifyInstalledArchive(74, "spmp8000", "content/game.bin");
     }
 
+    private int exenArtworkPid() {
+        android.app.ActivityManager am = c.getSystemService(android.app.ActivityManager.class);
+        for (android.app.ActivityManager.RunningAppProcessInfo proc : am.getRunningAppProcesses()) {
+            if ((c.getPackageName() + ":exen_artwork").equals(proc.processName)) return proc.pid;
+        }
+        return 0;
+    }
+
+    @Test public void exenArtworkWorkerCanRestartWithoutLosingACard() throws Exception {
+        Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.EXEN_PROBE);
+        ExternalLibrary.PackageProvider library = ExternalLibrary.packageProvider(73);
+        // Ordinary empty resource directory, unique to this test installation.
+        java.nio.ByteBuffer bytes = java.nio.ByteBuffer.allocate(80).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        bytes.putInt(0x4558454e).put(20, (byte)'A').putInt(56, 60);
+        bytes.putLong(64, UUID.randomUUID().getLeastSignificantBits());
+        File fixture = new File(work, "art-worker.exn");
+        Files.write(fixture.toPath(), bytes.array());
+        Uri uri = Uri.fromFile(fixture);
+        String id = SourceIdentity.sha256(fixture);
+        File card = new File(source, "exen/packages/" + id);
+        File marker = new File(card, "package-art-v2");
+
+        Context unavailable = new android.content.ContextWrapper(c) {
+            @Override public String getPackageName() { return "missing.exen.provider"; }
+        };
+        assertFalse(card.exists());
+        try {
+            library.install(unavailable, uri);
+            assertTrue(marker.isFile());
+            assertEquals(id, SourceIdentity.sha256(new File(card, "game.exn")));
+            assertTrue(marker.setLastModified(1000000L));
+            long firstAttempt = marker.lastModified();
+            library.read(c);
+            assertEquals(firstAttempt, marker.lastModified());
+
+            String authority = c.getPackageName() + ".exen.artwork";
+            int pid;
+            try (android.content.ContentProviderClient client =
+                         c.getContentResolver().acquireUnstableContentProviderClient(authority)) {
+                assertNotNull(client);
+                client.call("extract", id, null);
+                pid = exenArtworkPid();
+                assertTrue(pid > 0 && pid != android.os.Process.myPid());
+                android.os.Process.killProcess(pid);
+                boolean disconnected = false;
+                for (int i = 0; i < 30 && !disconnected; i++) {
+                    try { client.call("extract", id, null); android.os.SystemClock.sleep(20); }
+                    catch (android.os.DeadObjectException expected) { disconnected = true; }
+                }
+                assertTrue(disconnected);
+            }
+            library.install(c, uri);
+            assertFalse(marker.exists());
+            library.read(c);
+            int replacementPid = exenArtworkPid();
+            assertTrue(replacementPid > 0 && replacementPid != pid);
+            assertTrue(marker.isFile());
+            assertEquals(id, SourceIdentity.sha256(new File(card, "game.exn")));
+        } finally {
+            LibraryArchive.remove(card);
+        }
+    }
+
     @Test public void exenImportAndRestore() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.EXEN_PROBE);
         File dir = new File(files, "exen");

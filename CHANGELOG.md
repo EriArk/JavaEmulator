@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — South Park and ExEn library recovery
+
+**Public source.** Verified South Park gameplay in both ARM64 configurations and cold save-state loading on Retroid. Added a deadline for native icon decoding and validated the complete resource flags table during EXN recognition. [Verification](docs/checks/2026-12-10-exen-south-park.md)
+
 ## 2026-12-10 — Library artwork replacement and restore
 
 **Public source and local ARM64 tester.** Shelf-qualified card IDs and targeted refresh keep artwork on the selected game. Resetting a Mophun icon preserves the automatic cover, and duplicate import reconciles saved artwork with the catalog. Gallery, Grid and List now decode only the artwork needed for the visible card. [Retroid checks](docs/checks/2026-12-10-library-artwork.md)
