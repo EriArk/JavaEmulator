@@ -224,6 +224,61 @@ public class LibraryImporterTest {
 		};
 	}
 
+	@Test public void mophunBackupRestoresIndependentArtworkAndGameData() throws Exception {
+		org.junit.Assume.assumeTrue(AdditionalGames.get(context) != null);
+		File payload = new File(source, "sample.mpn");
+		Files.write(payload.toPath(), new byte[]{12, 3, 4, 5});
+		String hash = SourceIdentity.sha256(payload);
+		String id = "mophun-" + hash;
+		File dir = new File(source, "converted/" + id);
+		assertTrue(dir.mkdirs());
+		Files.copy(payload.toPath(), new File(dir,"game.mpn").toPath());
+		write(dir, AdditionalGames.MANIFEST, new org.json.JSONObject().put("engine","mophun")
+				.put("version",1).put("sha256",hash).put("title","Artwork fixture").toString());
+		write(dir,"user-icon.png","chosen icon");
+		write(dir,"user-cover.png","chosen cover");
+		write(source,"data/"+id+"/progress.sav","stage 3");
+		AppItem original = AdditionalGames.get(context).readInstalled(dir);
+		LibraryArchive archive = new LibraryArchive(cancel);
+		java.io.ByteArrayOutputStream backup = new java.io.ByteArrayOutputStream();
+		assertEquals(1, archive.write(source, java.util.Collections.singletonList(original), backup));
+		File stage = archive.unpack(new java.io.ByteArrayInputStream(backup.toByteArray()), context.getCacheDir());
+		try {
+			LibraryImporter.Entry entry = importer.scanBackup(stage).entries.get(0);
+			assertNull(entry.problem);
+			importer.importEntry(entry);
+			AppItem restored = catalog.byPath(id);
+			assertEquals(id + "/user-icon.png", restored.getImagePath());
+			assertEquals(id + "/user-cover.png", restored.getCoverPath());
+			for (String name : new String[]{"user-icon.png","user-cover.png","game.mpn"}) {
+				assertArrayEquals(Files.readAllBytes(new File(dir,name).toPath()),
+						Files.readAllBytes(new File(destination,"converted/"+id+"/"+name).toPath()));
+			}
+			assertArrayEquals(Files.readAllBytes(new File(source,"data/"+id+"/progress.sav").toPath()),
+					Files.readAllBytes(new File(destination,"data/"+id+"/progress.sav").toPath()));
+		} finally { ru.playsoftware.j2meloader.util.FileUtils.deleteDirectory(stage); }
+	}
+
+	@Test public void managedBackupRestoresCoverAndIconAlongsideGeneratedArt() throws Exception {
+		String id = String.format(java.util.Locale.ROOT,"%064x",17);
+		String card = "spmp8000/packages/" + id + "/";
+		write(source,card+"card.properties","title=Fixture\n");
+		for (String name : new String[]{"user-icon.png","user-cover.png","preview.png","content/game.bin"})
+			write(source,card+name,name);
+		LibraryArchive archive = new LibraryArchive(cancel);
+		java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
+		assertEquals(1,archive.write(source,java.util.Collections.emptyList(),output));
+		File unpacked = archive.unpack(new java.io.ByteArrayInputStream(output.toByteArray()),context.getCacheDir());
+		try {
+			LibraryImporter.Entry entry = importer.scanBackup(unpacked).entries.get(0);
+			assertNull(entry.problem);
+			importer.importEntry(entry);
+			for (String name : new String[]{"user-icon.png","user-cover.png","preview.png","content/game.bin"})
+				assertArrayEquals(Files.readAllBytes(new File(source,card+name).toPath()),
+						Files.readAllBytes(new File(destination,card+name).toPath()));
+		} finally { ru.playsoftware.j2meloader.util.FileUtils.deleteDirectory(unpacked); }
+	}
+
 	@Test public void customArtworkSurvivesBackupAndImport() throws Exception {
 		File game = new File(source, "converted/old-folder");
 		for (String name : new String[]{"user-icon.png", "user-cover.png", "artwork-v1"})

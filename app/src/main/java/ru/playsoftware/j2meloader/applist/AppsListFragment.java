@@ -1098,12 +1098,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		Context context = requireContext().getApplicationContext();
 		folderExecutor.execute(() -> {
 			try (InputStream input = context.getContentResolver().openInputStream(uri)) {
+				if (input == null) throw new IOException("Unable to open image");
+				byte[] image = GameArtwork.prepareUserImage(input);
 				AppItem target = findArtworkTarget(context, targetId, platform, path, location);
 				File directory = artworkDirectory(target);
-				if (input == null) throw new IOException("Unable to open image");
-				GameArtwork.saveUserImage(directory, icon, input);
+				GameArtwork.storeUserImage(directory, icon, image);
 				artworkChanged(target, directory);
-			} catch (IOException | SecurityException e) {
+			} catch (IOException | SecurityException | IllegalStateException e) {
 				showArtworkError(context, e);
 			}
 		});
@@ -1122,6 +1123,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		} else {
 			AppItem item = appRepository.get(id);
 			if (item != null && "ready".equals(item.getPreparationState()) && path.equals(item.getPath())
+					&& artworkDirectory(item).isDirectory()
 					&& location.equals(artworkDirectory(item).getAbsolutePath())) return item;
 		}
 		throw new IOException("Game is no longer available");
@@ -1136,7 +1138,19 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void artworkChanged(AppItem target, File directory) throws IOException {
 		if (target instanceof ExternalLibrary.Item) {
-			new android.os.Handler(android.os.Looper.getMainLooper()).post(this::reloadExternalLibrary);
+			new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+				if (binding == null) return;
+				for (int i = 0; i < externalItems.size(); i++) {
+					AppItem card = externalItems.get(i);
+					if (artworkPlatform(card) == artworkPlatform(target) && card.getPath().equals(target.getPath())
+							&& directory.equals(((ExternalLibrary.Item) card).getArtworkDirectory())) {
+						externalItems = new java.util.ArrayList<>(externalItems);
+						externalItems.set(i, target);
+						publishLibrary();
+						break;
+					}
+				}
+			});
 		} else {
 			GameArtwork.applyPaths(target, directory);
 			if (!appRepository.updateArtwork(target)) throw new IOException("Game is no longer available");
@@ -1184,17 +1198,25 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void refreshArtwork(AppItem target, String reset) {
 		Context context = requireContext().getApplicationContext();
+		String location;
+		try {
+			location = artworkDirectory(target).getAbsolutePath();
+		} catch (IOException e) {
+			showArtworkError(context, e);
+			return;
+		}
 		folderExecutor.execute(() -> {
 			try {
 				AppItem current = findArtworkTarget(context, target.getId(), artworkPlatform(target),
-						target.getPath(), artworkDirectory(target).getAbsolutePath());
+						target.getPath(), location);
 				File directory = artworkDirectory(current);
 				if (current instanceof ExternalLibrary.Item) {
 					if (reset != null) java.nio.file.Files.deleteIfExists(new File(directory, reset).toPath());
 					artworkChanged(current, directory);
 					return;
 				}
-				if (GameArtwork.USER_ICON.equals(reset) && !new File(directory, GameArtwork.AUTO_MARKER).exists()
+				if (GameArtwork.USER_ICON.equals(reset) && new File(directory, Config.MIDLET_RES_FILE).isFile()
+						&& !new File(directory, GameArtwork.AUTO_MARKER).exists()
 						&& !new File(directory, GameArtwork.USER_COVER).exists()) {
 					File cover = new File(directory, "cover.png");
 					if (cover.isFile()) java.nio.file.Files.copy(cover.toPath(),
@@ -1203,7 +1225,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				if (new File(directory, Config.MIDLET_RES_FILE).isFile()) GameArtwork.refresh(directory);
 				if (reset != null) java.nio.file.Files.deleteIfExists(new File(directory, reset).toPath());
 				artworkChanged(current, directory);
-			} catch (IOException e) { showArtworkError(context, e); }
+			} catch (IOException | IllegalStateException | SecurityException e) { showArtworkError(context, e); }
 		});
 	}
 

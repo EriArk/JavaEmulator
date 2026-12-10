@@ -85,6 +85,27 @@ public class MophunCatalogTest {
         assertEquals(recovered.getPath() + "/icon.png", recovered.getImagePath());
         assertEquals(recovered.getPath() + "/user-cover.png", recovered.getCoverPath());
     }
+    @Test public void realReimportPreservesCustomImagesInIsolatedLibrary() throws Exception {
+        String installed = InstrumentationRegistry.getArguments().getString("mophunFixture");
+        org.junit.Assume.assumeNotNull(installed);
+        File input = new File(installed,"game.mpn");
+        assertTrue(input.isFile());
+        android.content.Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        Uri uri = Uri.fromFile(input);
+        AppItem item = MophunStore.install(context,root,uri);
+        File dir = MophunStore.directory(root,item.getPath());
+        for (String name : new String[]{"user-icon.png","user-cover.png"})
+            Files.write(new File(dir,name).toPath(), name.getBytes("UTF-8"));
+        AppItem duplicate = MophunStore.install(context,root,uri);
+        assertEquals(item.getId(),duplicate.getId());
+        assertEquals(item.getPath()+"/user-icon.png",db.appItemDao().get(item.getId()).getImagePath());
+        assertEquals(item.getPath()+"/user-cover.png",duplicate.getCoverPath());
+        AppItem recovered = MophunStore.read(dir);
+        assertEquals(item.getPath()+"/user-cover.png",recovered.getCoverPath());
+        assertEquals(item.getPath()+"/user-icon.png",recovered.getImagePath());
+        for (String name : new String[]{"user-icon.png","user-cover.png"})
+            assertArrayEquals(name.getBytes("UTF-8"),Files.readAllBytes(new File(dir,name).toPath()));
+    }
     @Test public void duplicateImportKeepsInstalledIdentityAndNeverTouchesSaves() throws Exception {
         AppItem ready = installed(); ready.setPlayCount(17); ready.setCoverPath("cover.png");
         ready.setId((int) db.appItemDao().insertImported(ready));

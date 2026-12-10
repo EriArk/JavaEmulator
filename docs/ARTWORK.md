@@ -42,9 +42,9 @@ and [signed-release checks and captures](releases/v0.3.0-beta.4-checks.md).
 
 ## Change or refresh artwork
 
-Open a game's actions (X / long press), then **Artwork**:
+Open a game’s actions with X or a long press. Choose **More → Edit card → Artwork**.
 
-- **Icon / Cover > Choose image** opens Android's image picker.
+- **Icon → Choose image** changes the picture in Grid and List. **Cover → Choose image** changes the picture in Gallery. Both open Android’s image picker.
 - **Icon / Cover > Use automatic** removes that custom image and uses automatic art.
 - **Refresh automatic art** rescans the installed Java resources without
   reinstalling the game. Its confirmation replaces old legacy art but keeps

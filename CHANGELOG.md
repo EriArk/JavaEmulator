@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Library artwork replacement and restore
+
+**Public source and local ARM64 tester.** Shelf-qualified card IDs and targeted refresh keep artwork on the selected game. Resetting a Mophun icon preserves the automatic cover, and duplicate import reconciles saved artwork with the catalog. Gallery, Grid and List now decode only the artwork needed for the visible card. [Retroid checks](docs/checks/2026-12-10-library-artwork.md)
+
 ## 2026-12-10 — Sailfish OS native Qt Quick gameplay
 
 **Public source and local ARM64 tester.** Galaxy Attack HD now launches from its original RPM. The optional offline Qt guest connects the game's display, touch controls and sound to AbyssME. Confirmed level one, error recovery and both previously supported Sailfish launch paths on Retroid. [Verification](docs/checks/2026-12-10-sailfish-qt.md)

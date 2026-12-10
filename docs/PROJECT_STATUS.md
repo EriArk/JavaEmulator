@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Library artwork (2026-12-10)
+
+Custom covers and icons were verified in the local combined ARM64 tester on Mophun and Letcool. A system-picked Boulder Dash cover survived a cold launch. The release and shared tester downloads predate this change. [Checks, backup results and screenshot](checks/2026-12-10-library-artwork.md)
+
 ## Sailfish OS native Qt Quick games (2026-12-10)
 
 The local combined ARM64 tester runs the original Galaxy Attack HD RPM through level one with touch and game audio. NetHack and 2048 were rechecked on Retroid. The public APK and the downloadable tester have not been updated for this change. [Device checks and screenshot](checks/2026-12-10-sailfish-qt.md)

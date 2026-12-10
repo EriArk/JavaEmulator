@@ -151,6 +151,14 @@ public final class GameArtwork {
     }
 
     public static void saveUserImage(File directory, boolean icon, InputStream input) throws IOException {
+        storeUserImage(directory, icon, prepareUserImage(input));
+    }
+
+    static void storeUserImage(File directory, boolean icon, byte[] image) throws IOException {
+        write(new File(directory, icon ? USER_ICON : USER_COVER), image);
+    }
+
+    static byte[] prepareUserImage(InputStream input) throws IOException {
         byte[] bytes = read(input);
         BitmapFactory.Options bounds = new BitmapFactory.Options();
         bounds.inJustDecodeBounds = true;
@@ -159,7 +167,6 @@ public final class GameArtwork {
         if (width <= 0 || height <= 0 || (long) width * height > 100_000_000L)
             throw new IOException("Invalid artwork dimensions");
         int edge = Math.max(width, height);
-        File target = new File(directory, icon ? USER_ICON : USER_COVER);
         Bitmap decoded = ImageDecoder.decodeBitmap(ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes)),
                 (decoder, info, source) -> {
                     decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
@@ -170,17 +177,21 @@ public final class GameArtwork {
                     }
                 });
         try {
-            if (edge <= 1024 && "image/png".equals(bounds.outMimeType)) write(target, bytes);
-            else writeBitmap(target, decoded);
+            if (edge <= 1024 && "image/png".equals(bounds.outMimeType)) return bytes;
+            return encodePng(decoded);
         } finally {
             decoded.recycle();
         }
     }
 
     public static void writeBitmap(File file, Bitmap image) throws IOException {
+        write(file, encodePng(image));
+    }
+
+    private static byte[] encodePng(Bitmap image) throws IOException {
         ByteArrayOutputStream encoded = new ByteArrayOutputStream();
         if (!image.compress(Bitmap.CompressFormat.PNG, 100, encoded)) throw new IOException("Cannot encode artwork");
-        write(file, encoded.toByteArray());
+        return encoded.toByteArray();
     }
 
     private static void write(File file, byte[] bytes) throws IOException {

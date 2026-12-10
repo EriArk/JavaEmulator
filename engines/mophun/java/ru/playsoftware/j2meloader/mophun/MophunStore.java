@@ -115,7 +115,9 @@ public final class MophunStore {
                 try (AppDatabase db = AppDatabase.open(context, root.getAbsolutePath())) {
                     AppItem existing = db.appItemDao().getByPath(destination.getName());
                     if (existing != null) {
-                        read(destination);
+                        AppItem recovered = read(destination);
+                        existing.setImagePath(recovered.getImagePath());
+                        existing.setCoverPath(recovered.getCoverPath());
                         saveCatalog(db, existing, source, archiveEntry, single);
                         return existing;
                     }

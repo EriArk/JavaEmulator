@@ -18,7 +18,7 @@
 package ru.playsoftware.j2meloader.applist;
 
 import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
+import android.graphics.drawable.BitmapDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ru.playsoftware.j2meloader.R;
+import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 import ru.playsoftware.j2meloader.databinding.ListRowJarBinding;
 
 public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHolder> {
@@ -112,7 +113,12 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 		setHasStableIds(true);
 	}
 
-	@Override public long getItemId(int position) { return filteredList.get(position).getId(); }
+	@Override public long getItemId(int position) {
+		AppItem item = filteredList.get(position);
+		int platform = item instanceof ExternalLibrary.Item ? ((ExternalLibrary.Item) item).platformId() : 0;
+		return ((long) platform << 32) | Integer.toUnsignedLong(item.getId());
+	}
+
 
 	@Override
 	public int getItemCount() {
@@ -205,9 +211,13 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 
 		private void bind(AppItem item, int displayMode, int availableHeight, boolean compact, LibraryLayout layout, Listener listener) {
 			applyMode(displayMode, availableHeight, compact, layout);
-			Bitmap icon = IconArtUtils.loadLargeIcon(item.getImagePathExt(), iconBitmapSize(displayMode));
-			Drawable cover = Drawable.createFromPath(item.getCoverPathExt());
-			if (displayMode == MODE_GALLERY && cover != null) {
+			int coverEdge = dp(layout == null ? 216 : Math.max(layout.artWidth, layout.artHeight));
+			Bitmap coverImage = displayMode == MODE_GALLERY
+					? IconArtUtils.decodeForDisplay(item.getCoverPathExt(), coverEdge) : null;
+			Bitmap icon = coverImage == null
+					? IconArtUtils.loadLargeIcon(item.getImagePathExt(), iconBitmapSize(displayMode)) : null;
+			if (coverImage != null) {
+				BitmapDrawable cover = new BitmapDrawable(binding.getRoot().getResources(), coverImage);
 				cover.setFilterBitmap(false);
 				binding.cover.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
 				binding.cover.setVisibility(View.VISIBLE);
@@ -221,7 +231,9 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 				binding.cover.setImageDrawable(null);
 				binding.cover.setVisibility(View.GONE);
 			}
-			if (icon != null) {
+			if (displayMode == MODE_GALLERY) {
+				binding.icon.setImageDrawable(null);
+			} else if (icon != null) {
 				binding.icon.setImageBitmap(icon);
 			} else {
 				binding.icon.setImageBitmap(IconArtUtils.createFallback(item.getTitle(),

@@ -35,11 +35,27 @@ public final class IconArtUtils {
 				? android.widget.ImageView.ScaleType.FIT_CENTER : android.widget.ImageView.ScaleType.CENTER_CROP;
 	}
 
+	static Bitmap decodeForDisplay(String path, int targetSizePx) {
+		if (path == null || targetSizePx < 1) return null;
+		BitmapFactory.Options options = new BitmapFactory.Options();
+		options.inJustDecodeBounds = true;
+		BitmapFactory.decodeFile(path, options);
+		int edge = Math.max(options.outWidth, options.outHeight);
+		if (edge < 1) return null;
+		options.inSampleSize = 1;
+		while (edge / 2 >= targetSizePx) {
+			options.inSampleSize *= 2;
+			edge /= 2;
+		}
+		options.inJustDecodeBounds = false;
+		return BitmapFactory.decodeFile(path, options);
+	}
+
 	public static Bitmap loadLargeIcon(String path, int targetSizePx) {
 		if (path == null || targetSizePx <= 0) {
 			return null;
 		}
-		Bitmap source = BitmapFactory.decodeFile(path);
+		Bitmap source = decodeForDisplay(path, targetSizePx);
 		if (source == null) {
 			return null;
 		}

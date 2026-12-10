@@ -692,7 +692,7 @@ public final class MophunGameActivity extends Activity {
                             writePng(new File(gameDir, "icon.png"), icon);
                         }
                         ru.playsoftware.j2meloader.applist.GameArtwork.applyPaths(item, gameDir);
-                        db.appItemDao().update(item);
+                        db.appItemDao().updateArtwork(item.getId(), item.getPath(), item.getImagePath(), item.getCoverPath());
                     }
                 }
             } catch (Exception failure) { android.util.Log.w("Mophun", "Artwork capture", failure); }
