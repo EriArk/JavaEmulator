@@ -1,0 +1,111 @@
+# Columns: stable shelf ID, registry name, optional showcase label (tab-separated).
+
+[Mobile phone & browser runtimes]
+1	Java ME
+2	Mophun
+5	WIPI / SKVM
+13	Flash Lite
+33	J-SKY
+34	DoJa / i-mode
+50	Star i-appli
+51	KDDI EZplus
+54	Qualcomm BREW
+59	GVM / GNEX
+70	SnowFish / STEP
+71	Mythroad / Sky-Mobi MRP
+72	Coolbar / CBE
+73	In-Fusio ExEn
+84	Adobe Flash	Adobe Flash (browser games)
+17	MediaTek MRE
+
+[Smartphones & mobile operating systems]
+3	Symbian
+4	N-Gage	N-Gage / N-Gage 2.0
+18	Palm webOS
+19	Firefox OS
+20	KaiOS
+24	iPhone OS	Early iPhone OS
+35	Tizen Mobile	Tizen Mobile (web games)
+60	BlackBerry OS	BlackBerry OS (classic Java)
+65	Sailfish OS	Sailfish OS (local web games)
+68	Danger Hiptop / Sidekick
+81	BlackBerry 10	BlackBerry 10 (WebWorks)
+61	Siemens / BenQ-Siemens
+63	Maemo 5
+64	MeeGo Harmattan
+66	Windows Phone 7	Windows Phone 7 (XNA)
+67	Samsung bada	Samsung bada (Marmalade)
+87	Motorola MotoEZX
+88	Motorola MotoMAGX
+
+[Pocket computers & PDAs]
+16	Palm OS
+21	Atari Portfolio
+47	Psion
+48	Apple Newton
+22	Pocket PC
+49	Tapwave Zodiac
+62	Nokia Communicator
+78	Sharp Zaurus
+
+[Electronic dictionaries & calculators]
+75	LavaX
+76	BBK A-Series
+77	Wenquxing NC1020
+85	Casio fx-9860G
+86	Casio Prizm / fx-CG
+89	TI-Nspire
+
+[Portable media players]
+90	Microsoft Zune HD	Microsoft Zune HD (XNA homebrew)
+
+[Cartridge, multimedia & open handhelds]
+6	Dingoo A320
+7	Gemei A330
+8	Aquaplus P/ECE
+10	Watara Supervision
+11	Mega Duck
+12	Cybiko
+14	Gamate
+44	Playdate
+74	Letcool / SPMP8000
+9	GamePark GP32
+15	GameKing
+23	Gizmondo
+28	Hartung Game Master
+29	Epoch Game Pocket Computer
+43	Tiger Game.com
+56	GP2X
+57	GP2X Wiz
+58	Caanoo
+
+[Early electronic games & LCD handhelds]
+39	Tamagotchi
+40	Game & Watch
+37	Microvision
+38	Brick Game
+41	Tiger LCD
+42	Tiger R-Zone
+
+[Educational handhelds]
+80	Leapster Explorer
+52	V.Smile Pocket
+53	Leapster
+79	LeapFrog Didj
+
+[Maker & programmable handhelds]
+25	Arduboy / FX
+26	Gamebuino Classic
+27	Pokitto
+30	Thumby
+31	Thumby Color
+32	ESPboy
+36	MakeCode Arcade
+45	PewPew / Lite
+46	PicoPad / picogame
+69	Pimoroni PicoSystem
+82	Gamebuino META
+83	Tiny Arcade
+
+[Mobile-derived console exception]
+55	Zeebo

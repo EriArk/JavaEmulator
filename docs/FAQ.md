@@ -2,11 +2,11 @@
 
 *Java ME • Mophun • Symbian • N-Gage • Android phones & gaming handhelds*
 
-**Guide for the current public release: AbyssME 0.8.0 Beta 1 (Android 10+, ARM64 or ARMv7). Download guidance reviewed November 22, 2026; earlier game/transfer checks retain their recorded dates.** AbyssME is still in beta. Not every game, phone firmware or network combination will work yet.
+**This guide covers setup for the original phone platforms on Android 10 and newer.** See the [release summary and downloads](../README.md#download) for the current ARM64 and ARMv7 editions. AbyssME is still in beta. Not every game, phone firmware or network combination will work yet.
 
 **New here?** Start with [What files do I need?](#what-files-do-i-need), then follow the section for your platform. **Having trouble with buttons?** Jump to [Touchscreen controls](#7-touchscreen-controls) or [Physical controllers](#8-physical-controllers). If you're stuck, the [Troubleshooting](#12-troubleshooting) section tells you what to check.
 
-On ARM64, open the platform gallery and turn on **Show platforms without games** to discover all 24 systems. Select an empty shelf to see which firmware it needs or to add games. The 32-bit edition includes Java ME and Mophun. [Complete platform list](releases/v0.8.0-beta.1.md).
+On ARM64, open the platform gallery and turn on **Show platforms without games** to see the platforms included in your installed edition. Select an empty shelf to see which firmware it needs or to add games. The 32-bit edition includes Java ME and Mophun. [Complete platform catalogue by edition](../README.md#platform-catalogue).
 
 ## 1. Getting started
 
@@ -21,11 +21,11 @@ It is an independent J2ME Loader fork and uses an integrated Symbian/N-Gage engi
 - **Project page:** https://abysstail.art/en/projects/abyssme
 - **Official APK and release notes:** https://github.com/EriArk/JavaEmulator/releases
 - **Questions, game reports and help:** https://github.com/EriArk/JavaEmulator/issues
-- The previous Discord invitation expired; a replacement is pending.
+- [Join the AbyssME Discord](https://discord.gg/Xn5nhTVWc) for tester access and community support.
 
-Download the latest **signed APK** from an official link. Choose `AbyssME-0.8.0-beta.1.apk` for ARM64, or `AbyssME-0.8.0-beta.1-armv7.apk` for 32-bit ARM Android. Android may ask you to allow installation from your browser or file manager.
+Download the latest **signed APK** from an official link. Choose the standard APK for ARM64 or the file ending in `-armv7.apk` for 32-bit ARM Android. Android may ask you to allow installation from your browser or file manager.
 
-**Requirements:** Android 10 or newer. The **ARM64** APK includes all four platforms; the **ARMv7** APK requires 32-bit ARM Android support and includes only Java ME/Mophun. Prefer ARM64 when supported. The app adapts to touchscreens and gaming handhelds. A controller is optional.
+**Requirements:** Android 10 or newer. All four phone platforms covered in this guide are available in the **ARM64** APK. The **ARMv7** APK requires 32-bit ARM Android support and includes Java ME and Mophun. Prefer ARM64 when supported. The app adapts to touchscreens and gaming handhelds. A controller is optional.
 
 ### Are any games or phone system files included?
 
@@ -370,7 +370,7 @@ Old mobile titles frequently use different manufacturer APIs, screen sizes, inpu
 
 ## 13. How to report a problem (please do!)
 
-The fastest way to help is to post in **[AbyssME Discord](https://discord.gg/xBN9DXt8Q)** or open an issue on **[GitHub](https://github.com/EriArk/JavaEmulator/issues)** with:
+The fastest way to help is to post in **[AbyssME Discord](https://discord.gg/Xn5nhTVWc)** or open an issue on **[GitHub](https://github.com/EriArk/JavaEmulator/issues)** with:
 
 - **Game:** complete title, platform and **exact edition/version/resolution** if known. **Game actions → Game information** can show Java's version and vendor.
 - **Device:** Android version, model and whether it's a phone or gaming handheld.
@@ -388,7 +388,7 @@ Even if the problem seems tiny, **please tell us**. Fixing one specific game oft
 
 - **AbyssME website:** https://abysstail.art/en/projects/abyssme
 - **APK, release notes and matching source:** https://github.com/EriArk/JavaEmulator/releases
-- **Discord:** https://discord.gg/xBN9DXt8Q
+- **Discord:** https://discord.gg/Xn5nhTVWc
 - **GitHub issues:** https://github.com/EriArk/JavaEmulator/issues
 - **EKA2L1 phone-system background:** https://eka2l1.github.io/quickstart/basic/installdevice/
 

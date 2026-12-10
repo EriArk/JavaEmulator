@@ -43,6 +43,25 @@ source sets; stale compiler outputs must not survive into a release.
    the pinned additional native sources. Resolve missing-source entries; do not
    confuse a POM's declared license with a completed source inventory.
 
+## README platform catalogue
+
+Run the offline check from the repository root during release preparation:
+
+```sh
+python3 tools/platform_catalogue.py
+python3 tools/test_platform_catalogue.py
+```
+
+The [published inventory](catalogue/published.json) records the two public editions at their verified source revision. The [tester gates](catalogue/tester.properties) come from the combined build. Shelf numbers index the launcher registry, starting at 1. Assign each enabled shelf a category and registry name in [shelves.tsv](catalogue/shelves.tsv). An optional third column preserves the showcase label. A new tester shelf requires a reviewed catalogue entry before it appears in the README.
+
+Check the generated app `BuildConfig.java` files from the signed release builds and the combined tester. Keep the pinned public revision available in the local Git history. For Beta 5 the recorded revision is [19e93d54](https://github.com/EriArk/JavaEmulator/tree/19e93d54d904be007ab065448e3eda3b46b88485). Its public ARM64 build used `platformRelease` and `symbianRelease`; its ARMv7 build used `armv7`.
+
+```sh
+python3 tools/platform_catalogue.py --release-configs ARM64/BuildConfig.java ARMv7/BuildConfig.java --tester-config combined/BuildConfig.java
+```
+
+Keep the catalogue pointed at the live downloads during candidate testing. When a release is published, record its tag, source revision, display version and verified shelf IDs for each ABI. Run the check with its build configs, regenerate with `--write`, then review the diff. The generator edits only the release summary and catalogue markers. It flags an outdated authored download row or release-notes link for manual review. Keep tester access through Discord.
+
 ## Publish
 
 For combined builds, use `-PsymbianRelease=true` for every build, inventory

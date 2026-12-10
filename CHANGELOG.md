@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Platform catalogue and download guidance
+
+**Documentation.** The README now checks the published and tester catalogues separately during manual release preparation. The setup FAQ points to current downloads, the platform list and the community Discord. [Catalogue maintenance](docs/RELEASING.md#readme-platform-catalogue)
+
 ## 2026-12-10 — Two optional virtual joysticks
 
 **Public source and local combined ARM64 tester.** The Gamepad layout now offers a circular movement stick and an optional second stick. Each has eight configurable directions and a separate dead zone. Players can reuse their setup across games through touch profiles. [Controls, screenshots and device checks](docs/checks/2026-12-10-virtual-sticks.md)

@@ -12,7 +12,7 @@ Explore the illustrated device gallery, import your own games and play using a t
 | Public ARM64 | Combined ARM64 tester | Development roadmap |
 | :---: | :---: | :---: |
 | **59 platforms** | **90 platforms** | **96 planned platforms** |
-| 0.9.0 Beta 5 | Experimental development build | Six integrations remain |
+| 0.9.0 Beta 5 | Experimental development build | 6 remaining |
 <!-- release-summary:end -->
 
 Android 10 or newer. A separate 32-bit ARMv7 edition supports Java ME and Mophun. AbyssME is still in beta; platform integration does not imply compatibility with every game.
