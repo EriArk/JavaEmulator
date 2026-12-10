@@ -242,6 +242,10 @@ public final class PlatformControls {
                 row(b('7',"7"),b('8',"8"),b('9',"9")), row(b('*',"*"),b('0',"0"),b('#',"#")), special);
     }
     private static final PlatformControls WIPI = phone("wipi", true), GNEX = phone("gnex", true), BLACKBERRY = phone("blackberry", true), PMB = phone("pmb887x", true), KEYPAD = phone("keypad", false);
+    public int analogSticks() {
+        if (this == ZEEBO) return 2;
+        return this == CAANOO || this == ZODIAC ? 1 : 0;
+    }
     public boolean hasKey(int code) { return find(code) != null; }
     public boolean phoneKeypad() { return this == WIPI || this == BLACKBERRY || this == PMB || this == GNEX || this == KEYPAD; }
 

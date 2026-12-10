@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Two optional virtual joysticks
+
+**Public source and local combined ARM64 tester.** The Gamepad layout now offers a circular movement stick and an optional second stick. Each has eight configurable directions and a separate dead zone. Players can reuse their setup across games through touch profiles. [Controls, screenshots and device checks](docs/checks/2026-12-10-virtual-sticks.md)
+
 ## 2026-12-10 — Android home-screen game shortcuts
 
 **Public source and local combined ARM64 tester.** Installed games across the library can request a pinned Android shortcut through **Game actions → More → Add shortcut**. A shortcut opens the matching installed edition with its usual game settings. [Retroid verification](docs/checks/2026-12-10-game-shortcuts.md)

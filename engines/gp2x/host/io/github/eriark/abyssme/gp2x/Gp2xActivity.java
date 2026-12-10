@@ -105,9 +105,9 @@ public final class Gp2xActivity extends HandheldActivity {
             analog = overrides.indexOfKey(ControllerInput.STICK_UP - i) < 0;
         ControllerMotion.Sticks sticks = ControllerMotion.sticks(event);
         ControllerMotion.updateButtons(input, event, sticks, analog, false);
-        if (session != null) session.axes(analog ? sticks.leftX : 0, analog ? sticks.leftY : 0);
+        physicalAxes(analog ? sticks.leftX : 0, analog ? sticks.leftY : 0, 0, 0);
     }
-    @Override protected void resetStick() { if (caanoo && session != null) session.axes(0, 0); }
+    @Override protected void guestAxes(float lx, float ly, float rx, float ry) { if (caanoo && session != null) session.axes(lx, ly); }
     @Override protected int width() { return panelWidth; }
     @Override protected int height() { return magx ? 240 : ezx ? 320 : phone ? 480 : 240; }
     @Override protected int artworkWarmupFrames() { return phone ? 2 : 300; }

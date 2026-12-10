@@ -264,12 +264,15 @@ public final class ZodiacActivity extends HandheldActivity {
         ControllerMotion.Sticks sticks = ControllerMotion.sticks(event);
         int horizontal = sticks.leftX < 0 ? ControllerInput.STICK_LEFT : ControllerInput.STICK_RIGHT;
         int vertical = sticks.leftY < 0 ? ControllerInput.STICK_UP : ControllerInput.STICK_DOWN;
-        command('J',
+        physicalAxes(
             input.mapsTo(horizontal, sticks.leftX < 0 ? KEY_LEFT : KEY_RIGHT)
-                ? Math.round(sticks.leftX * 32767)
+                ? sticks.leftX
                 : 0,
-            input.mapsTo(vertical, sticks.leftY < 0 ? KEY_UP : KEY_DOWN) ? Math.round(sticks.leftY * 32767)
-                                                                         : 0);
+            input.mapsTo(vertical, sticks.leftY < 0 ? KEY_UP : KEY_DOWN) ? sticks.leftY
+                                                                         : 0, 0, 0);
+    }
+    @Override protected void guestAxes(float lx, float ly, float rx, float ry) {
+        command('J', Math.round(lx * 32767), Math.round(ly * 32767));
     }
     private void command(char c, int a, int b) {
         if (machine != null)

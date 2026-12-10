@@ -80,6 +80,40 @@ public class SharedProfilesTest {
         assertTrue(game.minimalTouchStyle);
     }
 
+    @Test public void dualStickProfileSurvivesPreviewAndPortableRestore() throws Exception {
+        SharedProfiles.Catalog catalog = new SharedProfiles.Catalog();
+        ProfileModel layout = new ProfileModel();
+        layout.touchLeftStick = true;
+        layout.touchRightStick = true;
+        layout.touchLeftDeadZone = 15;
+        layout.touchRightDeadZone = 45;
+        layout.touchGamepadMappings = new java.util.HashMap<>();
+        layout.touchGamepadMappings.put("stick2/up", (int) '2');
+        SharedProfiles.Entry entry = SharedProfiles.create(catalog, "Twin sticks", SharedProfiles.CONTROLS.values(layout));
+        SharedProfiles.write(root, catalog);
+        ProfileModel game = game("racing");
+        assertFalse(game.touchLeftStick);
+        assertFalse(game.touchRightStick);
+        SharedProfiles.assign(game, entry.id, catalog);
+        assertTrue(ProfilesManager.saveConfig(game));
+        game = ProfilesManager.loadConfig(game.dir);
+        ProfilesManager.beginPreview(game);
+        game.touchRightStick = false;
+        ProfilesManager.undoPreview(game);
+        assertTrue(game.touchRightStick);
+        byte[] portable = SharedProfiles.portableConfig(new File(game.dir, "config.json"));
+        ProfileModel imported = new Gson().fromJson(new String(portable, StandardCharsets.UTF_8), ProfileModel.class);
+        File destination = new File(root, "restored");
+        assertTrue(destination.mkdir());
+        SharedProfiles.importPortable(imported, destination);
+        ProfileModel restored = SharedProfiles.CONTROLS.editor(SharedProfiles.read(destination), imported.sharedProfileId);
+        assertTrue(restored.touchLeftStick);
+        assertTrue(restored.touchRightStick);
+        assertEquals(15, restored.touchLeftDeadZone);
+        assertEquals(45, restored.touchRightDeadZone);
+        assertEquals(Integer.valueOf('2'), restored.touchGamepadMappings.get("stick2/up"));
+    }
+
     @Test public void splitKeypadHandednessSurvivesLinkedProfileReload() throws Exception {
         SharedProfiles.Catalog catalog = new SharedProfiles.Catalog();
         ProfileModel layout = new ProfileModel();

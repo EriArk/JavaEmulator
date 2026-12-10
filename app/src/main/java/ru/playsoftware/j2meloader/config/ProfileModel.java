@@ -243,6 +243,11 @@ public class ProfileModel {
 
     @SerializedName("splitDpadLeft")
     public boolean splitDpadLeft;
+    @SerializedName("touchLeftStick") public boolean touchLeftStick;
+    @SerializedName("touchRightStick") public boolean touchRightStick;
+    @SerializedName("touchGamepadOverlay") public boolean touchGamepadOverlay;
+    @SerializedName("touchLeftDeadZone") public int touchLeftDeadZone = 24;
+    @SerializedName("touchRightDeadZone") public int touchRightDeadZone = 24;
 	@SerializedName("touchSize")
 	public int touchSize;
     @SerializedName("minimalTouchStyle")

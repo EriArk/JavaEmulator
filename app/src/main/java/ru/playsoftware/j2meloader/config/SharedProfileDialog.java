@@ -167,6 +167,8 @@ public final class SharedProfileDialog {
                 else PlatformControls.selectLayout(draft, i);
                 edit(e, draft);
             });
+            if (Objects.equals(draft.touchLayout, TouchDeck.GAMEPAD))
+                GameSettingsPages.stickChoices(menu, draft, () -> edit(e, draft));
             if (Objects.equals(draft.touchLayout, TouchDeck.SPLIT))
                 menu.toggle(menu.text(R.string.split_dpad_left), draft.splitDpadLeft, enabled -> draft.splitDpadLeft = enabled);
             if (selected == shared) {

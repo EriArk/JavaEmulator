@@ -68,6 +68,9 @@ public abstract class HandheldActivity extends Activity {
     protected boolean usesStylus() { return false; }
     protected void stylus(float x, float y, boolean down) {}
     protected TouchDeck.Dial crankDial() { return null; }
+    final VirtualAxes axes = new VirtualAxes(this::guestAxes);
+    protected void guestAxes(float lx, float ly, float rx, float ry) {}
+    protected final void physicalAxes(float lx, float ly, float rx, float ry) { axes.physical(lx, ly, rx, ry); }
     protected void resetStick() {}
     protected void controllerMotion(ControllerInput input, MotionEvent event, ProfileModel settings) {
         ControllerMotion.update(input, event);
@@ -101,7 +104,21 @@ public abstract class HandheldActivity extends Activity {
         setup();
     }
     private void setup() {
-        ControllerInput.Sink keys = keys();
+        ControllerInput.Sink guest = keys();
+        ControllerInput.Sink keys = new ControllerInput.Sink() {
+            private final SparseIntArray counts = new SparseIntArray();
+            public void press(int code) {
+                int count = counts.get(code);
+                counts.put(code, count + 1);
+                if (count == 0) guest.press(code);
+            }
+            public void release(int code) {
+                int count = counts.get(code);
+                if (count > 1) counts.put(code, count - 1);
+                else if (count == 1) { counts.delete(code); guest.release(code); }
+            }
+            public void repeat(int code) { guest.repeat(code); }
+        };
         physical = new ControllerInput(code -> mappings.get(code, 0), keys);
         root = new FrameLayout(this);
         screen = new HandheldScreen(this, profile, keys);
@@ -225,6 +242,8 @@ public abstract class HandheldActivity extends Activity {
                 .setPositiveButton("Close", (d, w) -> finish()).setOnCancelListener(d -> finish()).show();
     }
     private void releaseKeys() {
+        if (profile != null && profile.platformControls != null && profile.platformControls.analogSticks() > 0 && started)
+            physicalAxes(0, 0, 0, 0);
         resetStick();
         if (screen != null) screen.release();
         if (physical != null) physical.clear();

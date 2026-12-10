@@ -16,7 +16,7 @@ public final class ZeeboActivity extends BrewActivity {
         boolean right = !mappedStick(mappings, ControllerInput.RIGHT_STICK_UP);
         ControllerMotion.Sticks sticks = ControllerMotion.sticks(event);
         ControllerMotion.updateButtons(input, event, sticks, left, right);
-        BrewCore.axes(left ? sticks.leftX : 0, left ? sticks.leftY : 0,
+        physicalAxes(left ? sticks.leftX : 0, left ? sticks.leftY : 0,
                 right ? sticks.rightX : 0, right ? sticks.rightY : 0);
     }
 
@@ -26,7 +26,7 @@ public final class ZeeboActivity extends BrewActivity {
         return false;
     }
 
-    @Override protected void resetStick() { BrewCore.axes(0, 0, 0, 0); }
+    @Override protected void guestAxes(float lx, float ly, float rx, float ry) { BrewCore.axes(lx, ly, rx, ry); }
     @Override protected void send(int key, boolean down) {
         int button;
         switch (key) {

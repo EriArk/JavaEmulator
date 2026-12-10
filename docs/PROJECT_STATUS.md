@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Gamepad virtual joysticks (2026-12-10)
+
+The shared Gamepad layout supports a D-pad or left joystick, plus an optional right joystick. Existing games start with their previous layout. The local combined tester was exercised in Real Football and V-Rally 2 on Retroid. [Availability, native axis support and checks](checks/2026-12-10-virtual-sticks.md)
+
 ## Android home-screen game shortcuts (2026-12-10)
 
 The source and local combined tester support game shortcuts on Android launchers with pin support. Hold an installed game, choose **More → Add shortcut**, then confirm in the launcher. [Tested titles and availability](checks/2026-12-10-game-shortcuts.md)

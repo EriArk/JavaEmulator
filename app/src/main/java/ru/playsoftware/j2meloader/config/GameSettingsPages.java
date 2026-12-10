@@ -42,6 +42,14 @@ public final class GameSettingsPages {
         draft.ensureKeyMappingProfiles();
     }
 
+    static void stickChoices(GameMenuDialog menu, ProfileModel draft, Runnable refresh) {
+        menu.choice("Direction control", new String[]{"D-pad", "Circular joystick"}, draft.touchLeftStick ? 1 : 0,
+                i -> { draft.touchLeftStick = i == 1; refresh.run(); });
+        menu.toggle("Right virtual joystick", draft.touchRightStick, enabled -> draft.touchRightStick = enabled);
+        menu.choice(menu.text(R.string.game_keypad_placement), menu.labels(R.array.game_keypad_placements),
+                draft.touchGamepadOverlay ? 1 : 0, i -> draft.touchGamepadOverlay = i == 1);
+    }
+
     public void home() {
         if (homeAction != null) { homeAction.run(); return; }
         if (live) { host.back(); return; }
@@ -162,6 +170,7 @@ public final class GameSettingsPages {
                 controls();
             });
             menu.toggle(menu.text(R.string.game_feedback), draft.vkFeedback, value -> draft.vkFeedback = value);
+            if (layout == TouchDeck.GAMEPAD) stickChoices(menu, draft, this::controls);
             if (layout == 0 || layout == TouchDeck.SPLIT) menu.choice(menu.text(R.string.game_keypad_placement), menu.labels(R.array.game_keypad_placements),
                     draft.touchKeypadOverlay ? 1 : 0, i -> { draft.touchKeypadOverlay = i == 1; controls(); });
             if (layout == TouchDeck.SPLIT)

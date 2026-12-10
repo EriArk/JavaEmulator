@@ -116,6 +116,11 @@ public final class TouchLayoutEditor extends Dialog {
         ProfileModel copy = ProfilesManager.copy(from);
         to.touchLayout = copy.touchLayout; to.touchSize = copy.touchSize;
         to.splitDpadLeft = copy.splitDpadLeft;
+        to.touchLeftStick = copy.touchLeftStick;
+        to.touchRightStick = copy.touchRightStick;
+        to.touchGamepadOverlay = copy.touchGamepadOverlay;
+        to.touchLeftDeadZone = copy.touchLeftDeadZone;
+        to.touchRightDeadZone = copy.touchRightDeadZone;
         to.touchKeypadOverlay = copy.touchKeypadOverlay; to.forcePhoneKeypad = copy.forcePhoneKeypad;
         to.minimalTouchStyle = copy.minimalTouchStyle;
         to.touchTheme = copy.touchTheme; to.touchOpacity = copy.touchOpacity;
@@ -210,6 +215,16 @@ public final class TouchLayoutEditor extends Dialog {
         choice(getContext().getString(R.string.controls_layout), PlatformControls.layoutNames(draft, getContext().getResources().getStringArray(R.array.game_native_touch_layouts)), PlatformControls.layoutChoice(draft), i -> {
             PlatformControls.selectLayout(draft,i); selected=0; preview.rebuild(); buildControls();
         });
+        if (java.util.Objects.equals(draft.touchLayout, TouchDeck.GAMEPAD)) {
+            choice("Direction control", new String[]{"D-pad", "Circular joystick"}, draft.touchLeftStick ? 1 : 0,
+                    i -> { draft.touchLeftStick = i == 1; preview.rebuild(); buildControls(); });
+            choice("Right virtual joystick", new String[]{"Off", "On"}, draft.touchRightStick ? 1 : 0,
+                    i -> { draft.touchRightStick = i == 1; preview.rebuild(); buildControls(); });
+            if (draft.touchLeftStick) stickDeadZone(false);
+            if (draft.touchRightStick) stickDeadZone(true);
+            choice(getContext().getString(R.string.game_keypad_placement), getContext().getResources().getStringArray(R.array.game_keypad_placements),
+                    draft.touchGamepadOverlay ? 1 : 0, i -> { draft.touchGamepadOverlay = i == 1; preview.rebuild(); });
+        }
         if (draft.touchLayout == null || draft.touchLayout == TouchDeck.PHONE || draft.touchLayout == TouchDeck.SPLIT)
             choice(getContext().getString(R.string.game_keypad_placement), getContext().getResources().getStringArray(R.array.game_keypad_placements), draft.touchKeypadOverlay ? 1 : 0,
                     i -> { draft.touchKeypadOverlay = i == 1; preview.rebuild(); buildControls(); });
@@ -318,6 +333,26 @@ public final class TouchLayoutEditor extends Dialog {
         controls.addView(label("Drag a button in the preview. Position and size are separate for each orientation. Up to 12 extra buttons; the top edge stays available for the game menu.",14));
     }
 
+    private void stickDeadZone(boolean right) {
+        String id = right ? "stick:right/analog" : "stick:left/analog";
+        if (draft.platformControls != null && draft.platformControls.analogSticks() > (right ? 1 : 0)) {
+            boolean analog = draft.touchGamepadMappings != null && Integer.valueOf(1).equals(draft.touchGamepadMappings.get(id));
+            choice(right ? "Right stick output" : "Left stick output", new String[]{"Mapped keys", "Native axes"}, analog ? 1 : 0, i -> {
+                if (draft.touchGamepadMappings == null) draft.touchGamepadMappings = new java.util.HashMap<>();
+                if (i == 1) draft.touchGamepadMappings.put(id, 1); else draft.touchGamepadMappings.remove(id);
+                preview.rebuild();
+            });
+        }
+        String name = right ? "Right dead zone" : "Left dead zone";
+        int value = Math.max(10, Math.min(50, right ? draft.touchRightDeadZone : draft.touchLeftDeadZone));
+        TextView caption = label(name + " · " + value + "%", 14);
+        controls.addView(caption);
+        slider(name, 40, value - 10, n -> {
+            if (right) draft.touchRightDeadZone = n + 10; else draft.touchLeftDeadZone = n + 10;
+            caption.setText(name + " · " + (n + 10) + "%");
+        });
+    }
+
     private void platformMapping() {
         PlatformControls platform = draft.platformControls;
         java.util.List<PlatformControls.Button> buttons = platform.buttons();
@@ -355,10 +390,20 @@ public final class TouchLayoutEditor extends Dialog {
         choice(getContext().getString(R.string.touch_mapping_template),
                 getContext().getResources().getStringArray(R.array.touch_mapping_templates), preset, i -> {
                     if (i == 2) return;
-                    draft.touchGamepadMappings = TouchMappings.template(i == 1);
+                    java.util.HashMap<String, Integer> next = TouchMappings.template(i == 1);
+                    if (draft.touchGamepadMappings != null)
+                        draft.touchGamepadMappings.forEach((id, code) -> { if (id.startsWith("stick2/") || id.endsWith("/analog")) next.put(id, code); });
+                    draft.touchGamepadMappings = next;
                     preview.rebuild(); buildControls();
                 });
         String[] names = getContext().getResources().getStringArray(R.array.touch_mapping_buttons);
+        if (draft.touchRightStick) {
+            int count = names.length;
+            names = java.util.Arrays.copyOf(names, TouchMappings.IDS.length);
+            for (int i = count; i < names.length; i++)
+                names[i] = "Right stick · " + TouchMappings.IDS[i].substring("stick2/".length()).replace('_', ' ');
+        }
+        if (TouchMappings.index(selectedButton) < 0 || TouchMappings.index(selectedButton) >= names.length) selectedButton = "up";
         String[] assignments = new String[names.length];
         for (int i = 0; i < names.length; i++) assignments[i] = names[i] + " : " + assignment(TouchMappings.IDS[i]);
         choice(getContext().getString(R.string.touch_mapping_button), assignments, TouchMappings.index(selectedButton),
@@ -366,14 +411,23 @@ public final class TouchLayoutEditor extends Dialog {
         // Keep the digit keys in the familiar telephone order below the navigation pad.
         int[][] rows = {{-6,-1,-7}, {-3,-5,-4}, {-2}, {49,50,51}, {52,53,54}, {55,56,57}, {42,48,35}};
         Integer assigned = draft.touchGamepadMappings == null ? null : draft.touchGamepadMappings.get(selectedButton);
+        extraAction("Unbound", () -> setMapping(ControllerInput.UNBOUND));
+        if (draft.platformControls != null) {
+            java.util.List<PlatformControls.Button> buttons = draft.platformControls.buttons();
+            String[] options = new String[buttons.size() + 1];
+            options[0] = "Choose…";
+            int current = 0;
+            for (int i = 0; i < buttons.size(); i++) {
+                PlatformControls.Button b = buttons.get(i);
+                options[i + 1] = b.name;
+                if (assigned != null && b.code == assigned) current = i + 1;
+            }
+            choice("Platform action", options, current, i -> { if (i > 0) setMapping(buttons.get(i - 1).code); });
+        }
         for (int[] rowCodes : rows) {
             LinearLayout row = new LinearLayout(getContext()); row.setGravity(Gravity.CENTER);
             for (int code : rowCodes) {
-                TextView key = mappingButton(TouchMappings.glyph(code), assigned != null && assigned == code, () -> {
-                    if (draft.touchGamepadMappings == null) draft.touchGamepadMappings = new java.util.HashMap<>();
-                    draft.touchGamepadMappings.put(selectedButton, code);
-                    preview.rebuild(); buildControls();
-                });
+                TextView key = mappingButton(TouchMappings.glyph(code), assigned != null && assigned == code, () -> setMapping(code));
                 key.setContentDescription(TouchMappings.glyph(code) + " (" + code + ")");
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(48), 1);
                 params.setMargins(dp(2), 0, dp(2), 0); row.addView(key, params);
@@ -391,12 +445,20 @@ public final class TouchLayoutEditor extends Dialog {
             controls.addView(row);
         }
     }
+    private void setMapping(int code) {
+        if (draft.touchGamepadMappings == null) draft.touchGamepadMappings = new java.util.HashMap<>();
+        draft.touchGamepadMappings.put(selectedButton, code);
+        preview.rebuild(); buildControls();
+    }
     private String assignment(String id) {
-        int[] codes = TouchMappings.resolve(draft.touchGamepadMappings, id);
+        int[] codes = TouchMappings.resolve(draft.touchGamepadMappings, id, code -> TouchMappings.validCode(code)
+                || draft.platformControls != null && draft.platformControls.hasKey(code));
+        if (codes.length == 0) return "Unbound";
         StringBuilder text = new StringBuilder();
         for (int code : codes) {
             if (text.length() > 0) text.append(" + ");
-            text.append(TouchMappings.glyph(code)).append(" (").append(code).append(")");
+            PlatformControls.Button button = draft.platformControls == null ? null : draft.platformControls.find(code);
+            text.append(button != null ? button.face : TouchMappings.glyph(code)).append(" (").append(code).append(")");
         }
         return text.toString();
     }
