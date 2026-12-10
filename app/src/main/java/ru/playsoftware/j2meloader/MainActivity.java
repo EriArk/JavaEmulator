@@ -29,6 +29,7 @@ import androidx.preference.PreferenceManager;
 import java.io.File;
 
 import ru.playsoftware.j2meloader.applist.AppsListFragment;
+import ru.playsoftware.j2meloader.applist.GameShortcuts;
 import ru.playsoftware.j2meloader.base.BaseActivity;
 import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.util.FileUtils;
@@ -47,12 +48,13 @@ public class MainActivity extends BaseActivity {
         if (ru.playsoftware.j2meloader.storage.StorageActivity.guard(this)) return;
 		setContentView(R.layout.activity_main);
 		FileUtils.initWorkDir(new File(Config.getEmulatorDir()));
-		if (savedInstanceState == null) {
-			Intent intent = getIntent();
-			Uri uri = null;
-			if ((intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
-				uri = intent.getData();
-			}
+        Intent intent = getIntent();
+        boolean fromHistory = (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
+        boolean shortcut = GameShortcuts.requested(this, intent);
+        if (shortcut && (fromHistory || (savedInstanceState != null && !savedInstanceState.getBoolean("pendingShortcut"))))
+            setIntent(new Intent());
+        if (savedInstanceState == null) {
+            Uri uri = fromHistory || shortcut ? null : intent.getData();
 			AppsListFragment fragment = AppsListFragment.newInstance(uri);
 			getSupportFragmentManager().beginTransaction()
 					.replace(R.id.container, fragment).commit();
@@ -64,6 +66,11 @@ public class MainActivity extends BaseActivity {
 		}
 		setVolumeControlStream(AudioManager.STREAM_MUSIC);
 	}
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putBoolean("pendingShortcut", GameShortcuts.requested(this, getIntent()));
+    }
 
     @Override protected void onResume() {
         super.onResume();
@@ -133,6 +140,7 @@ public class MainActivity extends BaseActivity {
 		super.onNewIntent(intent);
 		setIntent(intent);
         if (ru.playsoftware.j2meloader.storage.StorageActivity.guard(this)) return;
+		if (GameShortcuts.requested(this, intent)) return;
 		Uri uri = intent.getData();
 		if (uri != null) {
 			ru.playsoftware.j2meloader.catalog.AdditionalGames.install(this, getSupportFragmentManager(), uri, true, true);

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Android home-screen game shortcuts (2026-12-10)
+
+The source and local combined tester support game shortcuts on Android launchers with pin support. Hold an installed game, choose **More → Add shortcut**, then confirm in the launcher. [Tested titles and availability](checks/2026-12-10-game-shortcuts.md)
+
 ## Adobe Flash gameplay speed (2026-12-10)
 
 The local combined tester reached the authored frame rates during World 1-1 in Super Mario Bros. Crossover (60 FPS) and shooting practice in Sierra 7 (24 FPS) on Retroid. The December 5 optimization is already in Beta 5. [Measurements, limits and screenshots](checks/2026-12-05-flash-performance.md#december-10-gameplay-recheck)

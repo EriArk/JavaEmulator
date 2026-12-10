@@ -26,17 +26,12 @@ import static ru.playsoftware.j2meloader.util.Constants.PREF_APP_SORT;
 import static ru.playsoftware.j2meloader.util.Constants.PREF_LAST_PATH;
 
 import android.app.Activity;
-import android.app.ActivityManager;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.database.sqlite.SQLiteDiskIOException;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -67,9 +62,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.PopupMenu;
 import androidx.appcompat.widget.SearchView;
-import androidx.core.content.pm.ShortcutInfoCompat;
 import androidx.core.content.pm.ShortcutManagerCompat;
-import androidx.core.graphics.drawable.IconCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -1137,6 +1130,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	}
 
 	private void artworkChanged(AppItem target, File directory) throws IOException {
+        Context context = requireContext().getApplicationContext();
 		if (target instanceof ExternalLibrary.Item) {
 			new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
 				if (binding == null) return;
@@ -1155,6 +1149,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 			GameArtwork.applyPaths(target, directory);
 			if (!appRepository.updateArtwork(target)) throw new IOException("Game is no longer available");
 		}
+        GameShortcuts.refresh(context, target);
 	}
 
 	private void showArtworkMenu(AppItem item) {
@@ -1279,6 +1274,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 							item.setTitle(title);
 							appRepository.update(item);
 						}
+                        GameShortcuts.refresh(requireContext(), item);
 						dialog.dismiss();
 					}
 		});
@@ -1293,8 +1289,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		dialog.action(getString(R.string.game_cancel), android.R.drawable.ic_menu_close_clear_cancel, dialog::dismiss);
 		dialog.action(getString(R.string.library_delete), android.R.drawable.ic_menu_delete, () -> {
 			dialog.dismiss();
+			String shortcut = GameShortcuts.id(requireContext(), item, LibraryQuery.platform(item));
 			AppUtils.deleteApp(item);
 			appRepository.delete(item);
+            GameShortcuts.deleted(requireContext(), shortcut);
 		});
 	}
 
@@ -1317,6 +1315,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		updateDetail(item);
 		rememberSelection(item);
 		saveLibraryLocation();
+        playInstalled(item, showSettings);
+    }
+
+    private void playInstalled(AppItem item, boolean showSettings) {
         if (item instanceof ExternalLibrary.Item) {
             ((ExternalLibrary.Item) item).launch(requireActivity(), showSettings);
             return;
@@ -1474,6 +1476,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         dialog.setBackAction(() -> populateGameActions(dialog, appItem));
         dialog.action(getString(R.string.library_edit_card), android.R.drawable.ic_menu_edit, () -> populateEditCard(dialog, appItem,
                 () -> populateGameMore(dialog, appItem)));
+        if (ShortcutManagerCompat.isRequestPinShortcutSupported(requireContext())
+                && GameShortcuts.launchable(requireContext(), appItem, LibraryQuery.platform(appItem))) {
+            dialog.action(getString(R.string.action_context_shortcut), 0, () -> {
+                dialog.dismiss();
+                ShortcutManagerCompat.requestPinShortcut(requireContext(), GameShortcuts.info(requireContext(), appItem), null);
+            });
+        }
         if (appItem instanceof ExternalLibrary.Item) {
             ExternalLibrary.Item item = (ExternalLibrary.Item) appItem;
             if (item.platformId() >= 5) {
@@ -1481,7 +1490,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                     dialog.confirmationPage(getString(R.string.library_delete_question));
                     dialog.message(item.getTitle());
                     dialog.action(getString(R.string.library_delete), android.R.drawable.ic_menu_delete, () -> {
-                        try { item.removePackage(); dialog.dismiss(); reloadExternalLibrary(); }
+                        try {
+                            String key = GameShortcuts.id(requireContext(), item, item.platformId());
+                            item.removePackage();
+                            GameShortcuts.deleted(requireContext(), key);
+                            dialog.dismiss(); reloadExternalLibrary();
+                        }
                         catch (IOException error) { dialog.message(error.getMessage()); }
                     });
                     dialog.setBackAction(() -> populateGameMore(dialog, item));
@@ -1504,23 +1518,18 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         PopupMenu popup = new PopupMenu(requireContext(), binding.libraryMenu);
 		popup.inflate(R.menu.context_main);
 		Menu menu = popup.getMenu();
-		if (!ShortcutManagerCompat.isRequestPinShortcutSupported(requireContext())) {
-			menu.findItem(R.id.action_context_shortcut).setVisible(false);
-		}
+		menu.removeItem(R.id.action_context_shortcut);
 		if (!new File(appItem.getPathExt() + Config.MIDLET_RES_FILE).exists()) {
 			menu.findItem(R.id.action_context_reinstall).setVisible(false);
 			menu.findItem(R.id.action_context_artwork).setVisible(false);
 		}
 		if (ru.playsoftware.j2meloader.catalog.AdditionalGames.isManaged(new File(appItem.getPathExt()))) {
-			menu.findItem(R.id.action_context_shortcut).setVisible(false);
 			menu.findItem(R.id.action_context_artwork).setVisible(true);
 		}
 		PopupMenu.OnMenuItemClickListener action = item -> {
 			int itemId = item.getItemId();
 			if (itemId == R.id.action_context_information) {
                 showGameInformation(appItem);
-			} else if (itemId == R.id.action_context_shortcut) {
-				requestAddShortcut(appItem);
 			} else if (itemId == R.id.action_context_rename) {
 				showEditCard(appItem);
 			} else if (itemId == R.id.action_context_settings) {
@@ -1612,43 +1621,36 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         if (controls) pages.controls(); else if (external != null) external.displaySettings(pages); else pages.display();
     }
 
-	private void requestAddShortcut(AppItem appItem) {
-		FragmentActivity activity = requireActivity();
-		Bitmap bitmap = AppUtils.getIconBitmap(appItem);
-		IconCompat icon;
-		if (bitmap == null) {
-			icon = IconCompat.createWithResource(activity, R.mipmap.ic_launcher);
-		} else {
-			int width = bitmap.getWidth();
-			int height = bitmap.getHeight();
-			ActivityManager am = (ActivityManager) activity.getSystemService(Context.ACTIVITY_SERVICE);
-			int iconSize = am.getLauncherLargeIconSize();
-			Rect src;
-			if (width > height) {
-				int left = (width - height) / 2;
-				src = new Rect(left, 0, left + height, height);
-			} else if (width < height) {
-				int top = (height - width) / 2;
-				src = new Rect(0, top, width, top + width);
-			} else {
-				src = null;
-			}
-			Bitmap scaled = Bitmap.createBitmap(iconSize, iconSize, Bitmap.Config.ARGB_8888);
-			Canvas canvas = new Canvas(scaled);
-			canvas.drawBitmap(bitmap, src, new RectF(0, 0, iconSize, iconSize), null);
-			icon = IconCompat.createWithBitmap(scaled);
-		}
-		String title = appItem.getTitle();
-		Intent launchIntent = new Intent(Intent.ACTION_DEFAULT, Uri.parse(appItem.getPathExt()),
-				activity, ConfigActivity.class);
-		launchIntent.putExtra(KEY_MIDLET_NAME, title);
-		ShortcutInfoCompat shortcut = new ShortcutInfoCompat.Builder(activity, title)
-				.setIntent(launchIntent)
-				.setShortLabel(title)
-				.setIcon(icon)
-				.build();
-		ShortcutManagerCompat.requestPinShortcut(activity, shortcut, null);
-	}
+    private void openPinnedGame() {
+        Activity activity = requireActivity();
+        Intent request = activity.getIntent();
+        if (!GameShortcuts.requested(activity, request)) return;
+        String key = request.getStringExtra(GameShortcuts.EXTRA);
+        int shelf = GameShortcuts.shelf(key);
+        Context context = activity.getApplicationContext();
+        folderExecutor.execute(() -> {
+            AppItem found = null;
+            if (shelf != 0 && LibraryNavigation.available(shelf)) {
+                try {
+                    List<AppItem> items = key.startsWith("game-e")
+                            ? ExternalLibrary.readPlatform(context, shelf) : appRepository.getAll().blockingFirst();
+                    found = GameShortcuts.find(context, key, items);
+                } catch (IOException | RuntimeException e) {
+                    android.util.Log.w("GameShortcuts", "Cannot read installed library", e);
+                }
+            }
+            AppItem target = found;
+            activity.runOnUiThread(() -> {
+                if (!isResumed() || activity.getIntent() != request) return;
+                activity.setIntent(new Intent());
+                if (target == null) {
+                    Toast.makeText(activity, getString(R.string.err_missing_app, ""), Toast.LENGTH_LONG).show();
+                    return;
+                }
+                playInstalled(target, false);
+            });
+        });
+    }
 
 	@Override
 	public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
@@ -1729,6 +1731,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	@Override public void onResume() {
 		super.onResume();
+        openPinnedGame();
 		if (platformHome && !launcherEnabled()) enterPlatform(platform);
 		updateLibraryControls();
 		reloadExternalLibrary();
@@ -1795,7 +1798,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 			if (sort < 0) order = order.reversed();
 			items.sort(order.thenComparing(byTitle).thenComparing(AppItem::getPath));
 		}
-		if (binding != null && databaseLoaded && externalLoaded) binding.platformGrid.setGames(items);
+		if (binding != null && databaseLoaded && externalLoaded) {
+            binding.platformGrid.setGames(items);
+            GameShortcuts.restore(requireContext(), items);
+        }
 		adapter.setItems(items);
 	}
 

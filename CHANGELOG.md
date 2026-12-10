@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Android home-screen game shortcuts
+
+**Public source and local combined ARM64 tester.** Installed games across the library can request a pinned Android shortcut through **Game actions → More → Add shortcut**. A shortcut opens the matching installed edition with its usual game settings. [Retroid verification](docs/checks/2026-12-10-game-shortcuts.md)
+
 ## 2026-12-10 — Flash gameplay verification
 
 **Retroid verification.** Confirmed World 1-1 movement and shooting-range input at the original movies’ frame rates on the current combined tester. Added a reusable ten-second WebGL frame-pacing check. [Device results](docs/checks/2026-12-05-flash-performance.md#december-10-gameplay-recheck)
