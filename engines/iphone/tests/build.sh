@@ -1,10 +1,12 @@
 #!/bin/sh
-# Usage: sh build.sh TOUCHHLE_CHECKOUT COMMON_SDK OUTPUT_IPA
+# Usage: sh build.sh TOUCHHLE_CHECKOUT COMMON_SDK OUTPUT_IPA [touch]
 set -eu
 src=$(realpath "$1")
 sdk=$(realpath "$2")
 out=$(realpath -m "$3")
 here=$(dirname "$(realpath "$0")")
+fixture=${4:-compatibility}
+case "$fixture" in compatibility|touch) ;; *) exit 2 ;; esac
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 app="$work/Payload/Compatibility.app"
@@ -15,15 +17,15 @@ clang -target armv7-apple-ios3.0 -marm -fno-stack-protector -nodefaultlibs \
     '-Wl,-U,_OBJC_CLASS_$_NSOperation,-U,_OBJC_METACLASS_$_NSOperation,-U,_OBJC_CLASS_$_NSOperationQueue' \
     '-Wl,-U,_OBJC_CLASS_$_CAGradientLayer,-U,_OBJC_CLASS_$_NSURLConnection,-U,_OBJC_CLASS_$_NSURLRequest' \
     -B"$sdk/usr/bin" --sysroot="$sdk" -I"$src/tests/TestApp_source" \
-    "$here/compatibility.m" -lSystem -lobjc -framework Foundation -framework UIKit \
+    "$here/$fixture.m" -lSystem -lobjc -framework Foundation -framework UIKit \
     -framework QuartzCore -framework CoreLocation -framework CoreFoundation -framework CoreGraphics \
     -o "$app/Compatibility"
-python3 - "$app" "$out" <<'PY'
+python3 - "$app" "$out" "$fixture" <<'PY'
 import pathlib, plistlib, struct, sys, wave, zipfile, zlib
 app = pathlib.Path(sys.argv[1])
 (app / "Info.plist").write_bytes(plistlib.dumps(dict(
     CFBundleExecutable="Compatibility", CFBundleName="Compatibility",
-    CFBundleIdentifier="art.abysstail.runtimecheck", CFBundleVersion="1",
+    CFBundleIdentifier="art.abysstail.runtimecheck" + (".touch" if sys.argv[3] == "touch" else ""), CFBundleVersion="1",
     CFBundlePackageType="APPL", MinimumOSVersion="3.0")))
 with wave.open(str(app / "sample.wav"), "wb") as wav:
     wav.setparams((1, 2, 22050, 0, "NONE", ""))

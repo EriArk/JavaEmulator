@@ -47,6 +47,14 @@ public final class SymbianTouchTest {
         assertEquals(9,Collections.frequency(actions,SymbianTouch.DOWN));
         assertEquals(9,Collections.frequency(actions,SymbianTouch.UP));
     }
+    @Test public void releaseUsesFinalCoordinatesEvenWithoutAMoveEvent() {
+        List<String> events = new ArrayList<>();
+        SymbianTouch touch = new SymbianTouch((x,y,z,a,p) -> events.add(x+","+y+","+z+","+a));
+        assertTrue(touch.down(3,30,40,1,new RectF(10,10,100,100)));
+        touch.up(3,80,120);
+        touch.cancel();
+        assertEquals(Arrays.asList("30,40,100,0","80,99,0,2"),events);
+    }
     @Test public void viewportIsFrozenForTheGesture() {
         List<Integer> xs = new ArrayList<>();
         SymbianTouch touch = new SymbianTouch((x,y,z,a,p) -> xs.add(x));

@@ -573,7 +573,13 @@ public final class TouchDeck {
         return null;
     }
     public synchronized boolean down(int pointer, float x, float y) {
-        if (legacy != null) { legacy.show(); return legacy.pointerPressed(pointer, x, y); }
+        if (legacy != null) {
+            boolean hit = legacy.containsKey(x, y);
+            legacy.show();
+            if (!hit || !legacy.pointerPressed(pointer, x, y)) return false;
+            pointers.put(pointer, null);
+            return true;
+        }
         Key key = at(x,y);
         if (key == null) return false;
         int side = stickSide(key);
@@ -602,7 +608,7 @@ public final class TouchDeck {
         sink.invalidate(); return true;
     }
     public synchronized boolean move(int pointer, float x, float y) {
-        if (legacy != null) return legacy.pointerDragged(pointer, x, y);
+        if (legacy != null) return pointers.containsKey(pointer) && legacy.pointerDragged(pointer, x, y);
         if (pointer == dialPointer) { sampleDial(x,y); return true; }
         if (!pointers.containsKey(pointer)) return false;
         Key old = pointers.get(pointer), next = at(x,y);
@@ -620,7 +626,13 @@ public final class TouchDeck {
         return true;
     }
     public synchronized boolean up(int pointer) {
-        if (legacy != null) { legacy.pointerReleased(pointer, 0, 0); legacy.hide(); return true; }
+        if (legacy != null) {
+            boolean owned = pointers.containsKey(pointer);
+            pointers.remove(pointer);
+            if (owned) legacy.pointerReleased(pointer, 0, 0);
+            legacy.hide();
+            return owned;
+        }
         if (!pointers.containsKey(pointer)) return false;
         if (pointer == dialPointer) { dialPointer = -1; gesture.reset(); }
         for (int side = 0; side < sticks.length; side++) if (sticks[side].pointer == pointer) releaseStick(side);

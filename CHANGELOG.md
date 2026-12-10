@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Touch gestures on early iPhone OS and Symbian
+
+**Public source and local combined ARM64 tester.** Early iPhone OS now reports double and triple taps. Symbian games receive the position where a finger lifts, and a hidden legacy keypad lets the game receive the first touch. Fixed an offline socket crash that prevented UNO Free from opening its table. [Retroid results and remaining UNO limitation](docs/checks/2026-12-11-iphone-symbian-touch.md)
+
 ## 2026-12-11 — Gamate graphics and timing services
 
 **Public source and local combined ARM64 tester.** Brick Blaster now runs after cartridge import with the built-in BIOS. Existing homebrew checkpoints remain compatible. [Retroid gameplay and verification](docs/checks/2026-12-11-gamate.md)

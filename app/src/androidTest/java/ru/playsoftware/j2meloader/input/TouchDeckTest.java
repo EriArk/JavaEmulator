@@ -103,6 +103,42 @@ public class TouchDeckTest {
             public void invalidate() { }
         });
     }
+    @Test public void hiddenLegacyKeysLeaveTheWholeGestureWithTheGame() {
+        android.app.Instrumentation runner = InstrumentationRegistry.getInstrumentation();
+        ArrayList<String> events = new ArrayList<>();
+        TouchDeck[] active = new TouchDeck[1];
+        android.graphics.Point key = new android.graphics.Point(-1, -1);
+        runner.runOnMainSync(() -> {
+            ProfileModel profile = new ProfileModel();
+            LegacyKeypadEditor.select(profile);
+            profile.legacyKeypad.hideDelay = 50;
+            TouchDeck deck = active[0] = create(profile, events);
+            deck.attachKeypadHost(new android.view.View(runner.getTargetContext()), () -> {});
+            deck.layout(640, 360);
+            for (int y = 4; key.x < 0 && y < 360; y += 8) {
+                for (int x = 4; x < 640; x += 8) {
+                    if (deck.containsKey(x, y)) { key.set(x, y); break; }
+                }
+            }
+            assertTrue("Expected a visible legacy key", key.x >= 0);
+            deck.up(0);
+        });
+        android.os.SystemClock.sleep(120);
+        runner.runOnMainSync(() -> {
+            TouchDeck deck = active[0];
+            try {
+                assertFalse(deck.containsKey(key.x, key.y));
+                assertFalse(deck.down(1, key.x, key.y));
+                assertTrue("Tap reveals the keypad", deck.containsKey(key.x, key.y));
+                assertFalse(deck.move(1, key.x, key.y));
+                assertFalse(deck.up(1));
+                assertTrue(events.isEmpty());
+                assertTrue(deck.down(2, key.x, key.y));
+                assertTrue(deck.up(2));
+            } finally { deck.cancel(); }
+        });
+    }
+
     @Test public void splitKeypadKeepsAllKeysAndIndependentTouchHolds() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
             ProfileModel profile = new ProfileModel();

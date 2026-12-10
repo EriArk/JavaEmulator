@@ -1295,6 +1295,8 @@ public class VirtualKeyboard implements Overlay, Runnable {
     }
 	public boolean containsKey(float x, float y) {
         if (!controlsEnabled) return false;
+        if (hasTouchDeck()) return touchDeck.containsKey(x, y);
+        if (!visible) return false;
         for (VirtualKey key : keypad) if (supported(key) && key.contains(x, y)) return true;
         return false;
     }

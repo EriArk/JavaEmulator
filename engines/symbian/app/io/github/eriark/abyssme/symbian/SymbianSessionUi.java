@@ -440,6 +440,12 @@ final class SymbianSessionUi {
             if (point[0] < 0 || point[1] < 0 || point[0] >= surface.getWidth() || point[1] >= surface.getHeight()) return;
             touch.down(id,point[0],point[1],event.getPressure(index),touchBounds());
         }
+        private void up(MotionEvent event, int index) {
+            int id = event.getPointerId(index);
+            point(event, index);
+            touch.up(id, point[0], point[1]);
+            deck.up(id);
+        }
         @Override protected void onDraw(Canvas canvas) {
             if (lcdGeometry != null && lcdGeometry.length == 6) {
                 int save = canvas.save();
@@ -456,7 +462,7 @@ final class SymbianSessionUi {
         }
         @Override public boolean onTouchEvent(MotionEvent event) {
             if (closed || !visible || !focused || menu != null || mapper != null) { cancel(); return true; }
-            int index = event.getActionIndex(), id = event.getPointerId(index);
+            int index = event.getActionIndex();
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
                     cancelScreen(); down(event,index); break;
@@ -468,8 +474,8 @@ final class SymbianSessionUi {
                         touch.move(event.getPointerId(i),point[0],point[1],event.getPressure(i));
                     }
                     break;
-                case MotionEvent.ACTION_POINTER_UP: touch.up(id); deck.up(id); break;
-                case MotionEvent.ACTION_UP: touch.up(id); deck.up(id); cancelScreen(); break;
+                case MotionEvent.ACTION_POINTER_UP: up(event, index); break;
+                case MotionEvent.ACTION_UP: up(event, index); cancelScreen(); break;
                 case MotionEvent.ACTION_CANCEL: cancelScreen(); break;
             }
             return true;

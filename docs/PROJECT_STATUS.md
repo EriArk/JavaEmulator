@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone OS and Symbian touch (2026-12-11)
+
+The local Retroid tester recognizes repeated UIKit taps, preserves the endpoint of Symbian gestures, and sends taps over auto-hidden keypad buttons to the game. UNO Free accepted 20/20 name-editor taps and reached its table; dealing remains unverified. Fruitaholic reached gameplay on a Nokia 5800. The N95 LCD report [#48](https://github.com/EriArk/JavaEmulator/issues/48) was closed after the reported preset freeze could not be reproduced. [Games, timings and regression checks](checks/2026-12-11-iphone-symbian-touch.md)
+
 ## Gamate cartridge services (2026-12-11)
 
 Brick Blaster runs with the built-in BIOS in the local combined tester. On Retroid, the first round accepted input and the score increased to 2. Other cartridges can still request a factory BIOS for additional services. [Gameplay, audio and save checks](checks/2026-12-11-gamate.md)
@@ -1248,7 +1252,7 @@ Resume / Soft / Classic / Original; N95/Asphalt startup failures prevented a
 passing equivalent check and remain separate from LCD acceptance.
 21 focused Android tests, 3 Snakes UI/export scenarios and native ARM64 checks
 pass on Retroid. The old build also passes the Snakes preset scenario: the
-community's exact N95/N-Gage 2.0 freeze is not reproduced and #48 remains open.
+community's exact N95/N-Gage 2.0 freeze is not reproduced and #48 was still open at this checkpoint.
 Only the separate Debug app was updated; the public APK below is unchanged.
 [Verification and limits](checks/2026-11-01-native-lcd-preview.md).
 

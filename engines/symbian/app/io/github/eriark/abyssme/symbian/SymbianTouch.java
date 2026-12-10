@@ -34,6 +34,12 @@ final class SymbianTouch {
         Finger finger = fingers.get(id);
         if (finger != null) send(finger, x, y, pressure, MOVE);
     }
+    void up(int id, float x, float y) {
+        Finger finger = fingers.get(id);
+        if (finger == null) return;
+        send(finger, x, y, 0, UP);
+        fingers.remove(id);
+    }
     void up(int id) {
         Finger finger = fingers.get(id);
         if (finger == null) return;
@@ -48,6 +54,6 @@ final class SymbianTouch {
         int py = Math.max((int) Math.ceil(finger.bounds.top), Math.min((int) Math.ceil(finger.bounds.bottom) - 1, (int) y));
         if (action == MOVE && px == finger.x && py == finger.y) return;
         finger.x = px; finger.y = py;
-        sink.touch(px, py, Math.max(1, Math.min(100, Math.round(pressure * 100))), action, finger.slot);
+        sink.touch(px, py, action == UP ? 0 : Math.max(1, Math.min(100, Math.round(pressure * 100))), action, finger.slot);
     }
 }

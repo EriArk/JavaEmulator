@@ -5004,3 +5004,229 @@ index 5b1f047..afe27b4 100644
          } else if next == nil {
              // TODO: currently this returns NULL for unimplemented host methods
              return IMP::guest_null();
+--- a/src/libc/posix_io.rs
++++ b/src/libc/posix_io.rs
+@@ -36,7 +36,7 @@
+     }
+ 
+     pub(crate) fn is_fd_open(&mut self, fd: FileDescriptor) -> bool {
+-        self.files.get(fd_to_file_idx(fd)).is_some()
++        fd >= NORMAL_FILENO_BASE && self.file_for_fd(fd).is_some()
+     }
+ }
+ 
+--- a/src/libc/sys/socket.rs
++++ b/src/libc/sys/socket.rs
+@@ -179,8 +179,13 @@
+ }
+ 
+ fn ioctl(env: &mut Environment, fd: i32, request: u32, _args: DotDotDot) -> i32 {
+-    assert!(is_socket(env, fd));
+-    log!("TODO: ioctl({} (socket), {:#x?}, ...) => -1", fd, request);
++    // An offline guest can call FIONBIO on the -1 returned by socket().
++    if fd < 0 || (fd >= 3 && !env.libc_state.posix_io.is_fd_open(fd)) {
++        set_errno(env, EBADF);
++        return -1;
++    }
++    log_dbg!("Unsupported ioctl({fd}, {request:#x}, ...)");
++    set_errno(env, 25); // Darwin ENOTTY
+     -1
+ }
+ 
+@@ -463,15 +468,18 @@
+     }
+ 
+     if n_fds == 0 {
+-        // Apparently, this is a portable way of using select() as usleep()
+-        // https://stackoverflow.com/questions/3125645/why-use-select-instead-of-sleep
+-        // ¯\_(ツ)_/¯
+-        assert!(read_fds.is_null());
+-        assert!(write_fds.is_null());
+-        assert!(error_fds.is_null());
++        // nfds is exclusive. With no monitored descriptors the set pointers
++        // may still be supplied, but there are no bits to read or write.
++        if timeout.is_null() {
++            loop { env.sleep(Duration::from_secs(3600)); }
++        }
+         let timeval = env.mem.read(timeout);
+-        let duration = Duration::from_secs(timeval.tv_sec.try_into().unwrap())
+-            + Duration::from_micros(timeval.tv_usec.try_into().unwrap());
++        let usec = timeval.tv_usec;
++        if timeval.tv_sec < 0 || !(0..1_000_000).contains(&usec) {
++            set_errno(env, EINVAL);
++            return -1;
++        }
++        let duration = Duration::new(timeval.tv_sec as u64, timeval.tv_usec as u32 * 1000);
+         log_dbg!("select() used as sleep for {:?}", duration);
+         env.sleep(duration);
+         return 0;
+@@ -725,7 +733,7 @@
+     'outer: for (i, bits) in fds_bits.iter_mut().enumerate() {
+         for bit_index in 0..32i32 {
+             let fd: FileDescriptor = (i as i32) * 32 + bit_index;
+-            if fd > n_fds {
++            if fd >= n_fds {
+                 break 'outer;
+             }
+             if (*bits & (1 << bit_index)) != 0 && process_bit(env, fd, bits, bit_index) {
+@@ -846,7 +854,11 @@
+         return -1;
+     }
+ 
+-    let type_ = State::get(env).sockets.get(&socket).unwrap().type_;
++    let Some(socket_object) = State::get(env).sockets.get(&socket) else {
++        set_errno(env, EBADF);
++        return -1;
++    };
++    let type_ = socket_object.type_;
+     assert!(type_ == SOCK_STREAM || type_ == SOCK_DGRAM);
+ 
+     assert_eq!(flags, 0); // TODO
+@@ -938,7 +950,11 @@
+     // TODO: handle errno properly
+     set_errno(env, 0);
+ 
+-    let type_ = State::get(env).sockets.get(&socket).unwrap().type_;
++    let Some(socket_object) = State::get(env).sockets.get(&socket) else {
++        set_errno(env, EBADF);
++        return -1;
++    };
++    let type_ = socket_object.type_;
+     assert!(type_ == SOCK_STREAM);
+ 
+     assert_eq!(flags, 0); // TODO
+@@ -990,7 +1006,11 @@
+     // TODO: handle errno properly
+     set_errno(env, 0);
+ 
+-    let type_ = State::get(env).sockets.get(&socket).unwrap().type_;
++    let Some(socket_object) = State::get(env).sockets.get(&socket) else {
++        set_errno(env, EBADF);
++        return -1;
++    };
++    let type_ = socket_object.type_;
+     assert!(type_ == SOCK_DGRAM);
+ 
+     assert_eq!(flags, 0); // TODO
+--- a/src/frameworks/uikit/ui_touch.rs
++++ b/src/frameworks/uikit/ui_touch.rs
+@@ -27,6 +27,22 @@
+ #[derive(Default)]
+ pub struct State {
+     current_touches: HashMap<FingerId, id>,
++    previous_taps: HashMap<FingerId, CompletedTap>,
++}
++
++struct CompletedTap {
++    view: id,
++    origin: CGPoint,
++    ended_at: NSTimeInterval,
++    count: NSUInteger,
++}
++
++pub(super) fn forget_view(env: &mut Environment, view: id) {
++    env.framework_state.uikit.ui_touch.previous_taps.retain(|_, tap| tap.view != view);
++}
++
++fn near(a: CGPoint, b: CGPoint, radius: f32) -> bool {
++    (a.x - b.x).hypot(a.y - b.y) <= radius
+ }
+ 
+ pub(super) struct UITouchHostObject {
+@@ -40,6 +56,11 @@
+     /// Relative to the screen
+     previous_location: CGPoint,
+     timestamp: NSTimeInterval,
++    began_at: NSTimeInterval,
++    origin: CGPoint,
++    dragged: bool,
++    tap_count: NSUInteger,
++    previous_tap: Option<CompletedTap>,
+     phase: UITouchPhase,
+ }
+ impl HostObject for UITouchHostObject {}
+@@ -57,6 +78,11 @@
+         location: CGPoint { x: 0.0, y: 0.0 },
+         previous_location: CGPoint { x: 0.0, y: 0.0 },
+         timestamp: 0.0,
++        began_at: 0.0,
++        origin: CGPoint { x: 0.0, y: 0.0 },
++        dragged: false,
++        tap_count: 0,
++        previous_tap: None,
+         phase: UITouchPhaseBegan,
+     });
+     env.objc.alloc_object(this, host_object, &mut env.mem)
+@@ -97,7 +123,7 @@
+ }
+ 
+ - (NSUInteger)tapCount {
+-    1 // TODO: support double-taps etc
++    env.objc.borrow::<UITouchHostObject>(this).tap_count
+ }
+ 
+ - (UITouchPhase)phase {
+@@ -162,11 +188,19 @@
+         //       hit testing?
+ 
+         let new_touch: id = msg_class![env; UITouch alloc];
++        let history = &mut env.framework_state.uikit.ui_touch.previous_taps;
++        history.retain(|_, tap| (0.0..=0.35).contains(&(timestamp - tap.ended_at)));
++        let previous_tap = history.remove(&finger_id);
+         *env.objc.borrow_mut(new_touch) = UITouchHostObject {
+             view: nil,
+             window: nil,
+             location,
+             previous_location: location,
++            began_at: timestamp,
++            origin: location,
++            dragged: false,
++            tap_count: 1,
++            previous_tap,
+             timestamp,
+             phase: UITouchPhaseBegan,
+         };
+@@ -297,6 +331,11 @@
+         retain(env, window);
+         {
+             let new_touch = env.objc.borrow_mut::<UITouchHostObject>(touch);
++            if let Some(tap) = new_touch.previous_tap.take() {
++                if tap.view == view && near(tap.origin, location, 22.0) {
++                    new_touch.tap_count = tap.count.saturating_add(1);
++                }
++            }
+             new_touch.view = view;
+             new_touch.window = window;
+         }
+@@ -361,6 +400,7 @@
+         host_object.location = location;
+         host_object.timestamp = timestamp;
+         assert_eq!(host_object.phase, UITouchPhaseStationary);
++        host_object.dragged |= !near(host_object.origin, location, 10.0);
+         host_object.phase = UITouchPhaseMoved;
+ 
+         let _: () = msg![env; touches addObject:touch];
+@@ -457,6 +497,13 @@
+         host_object.timestamp = timestamp;
+         assert_eq!(host_object.phase, UITouchPhaseStationary);
+         host_object.phase = UITouchPhaseEnded;
++        if view != nil && !host_object.dragged && near(host_object.origin, location, 10.0)
++            && (0.0..=0.5).contains(&(timestamp - host_object.began_at))
++        {
++            env.framework_state.uikit.ui_touch.previous_taps.insert(finger_id, CompletedTap {
++                view, origin: host_object.origin, ended_at: timestamp, count: host_object.tap_count,
++            });
++        }
+ 
+         let _: () = msg![env; touches addObject:touch];
+ 
+--- a/src/frameworks/uikit/ui_view.rs
++++ b/src/frameworks/uikit/ui_view.rs
+@@ -729,6 +729,7 @@
+ }
+ 
+ - (())dealloc {
++    super::ui_touch::forget_view(env, this);
+     let UIViewHostObject {
+         layer,
+         superview,
