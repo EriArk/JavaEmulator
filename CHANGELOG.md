@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — J-SKY Kitty Tennis
+
+**Public source and local ARM64 candidates.** Kitty Tennis now starts and plays a match with JOCL handset input, sprite graphics and SMAF phrase tracks. [Retroid capture and sound checks](docs/checks/2026-12-10-jsky-kitty.md)
+
 ## 2026-12-10 — Zune HD games and Notes
 
 **Public source and local combined tester.** Alien Blasting responds to repeated taps. Retro Racing displays readable instructions and starts with two fingers. Notes v1.2 loads its keyboard and supports creating, saving and reopening notes. [Retroid checks](docs/checks/2026-12-10-zune.md)

@@ -118,7 +118,7 @@ private:
     // atrWaveMode: the audio-track sequence reuses the handyphone grammar with
     // the note nibble carrying a WAVE NUMBER; notes become WaveOn triggers.
     void decodeHandyPhone_(const uint8_t* p, size_t n, int base, double tbDms, double tbGms,
-                           bool atrWaveMode = false);
+                           bool atrWaveMode = false, bool phrase = false);
     void decodeMobile_(const uint8_t* p, size_t n, int base, double tbDms, double tbGms);
 
     // resolve a channel's current patch (voice table hit or gm fallback).

@@ -278,7 +278,8 @@ void MaPlayer::decodeTrack_(const TrackChunk& t, int base) {
             chans_[(base + i) & 127].rhythm = ((t.channelStatus[i] & 0x03) == 3);
     }
     if (t.formatType == 0x00) {
-        decodeHandyPhone_(t.sequenceData.data(), t.sequenceData.size(), base, tbD, tbG);
+        if (t.phraseTickMs) tbD = tbG = t.phraseTickMs;
+        decodeHandyPhone_(t.sequenceData.data(), t.sequenceData.size(), base, tbD, tbG, false, t.phraseTickMs != 0);
     } else if (t.formatType == 0x01) {
         // huffman-compressed mobile body.
         auto inflated = smafHuffmanInflate(t.sequenceData.data(), t.sequenceData.size());
@@ -291,22 +292,32 @@ void MaPlayer::decodeTrack_(const TrackChunk& t, int base) {
 
 // ── handyphone standard event stream ────────────────────────────────────────
 void MaPlayer::decodeHandyPhone_(const uint8_t* p, size_t n, int base, double tbDms, double tbGms,
-                                 bool atrWaveMode) {
+                                 bool atrWaveMode, bool phrase) {
+    uint8_t velocity[4] = {127, 127, 127, 127};
     const uint8_t* end = p + n;
     double curMs = 0.0;
     auto msToSample = [&](double ms) { return uint64_t(ms * rate_ / 1000.0); };
     int guard = 0;
     while (p < end && guard++ < 2000000 && events_.size() < kMaxEvents) {
-        uint32_t dur = readVarHps(p, end);
+        auto readTime = [&]() -> uint32_t {
+            if (!phrase) return readVarHps(p, end);
+            if (p == end) return 0;
+            uint8_t first = *p++;
+            if (first < 128 || p == end) return first & 127;
+            return ((uint32_t(first & 127) + 1) << 7) + *p++;
+        };
+        uint32_t dur = readTime();
         curMs += dur * tbDms;
         if (p >= end) break;
         uint8_t e1 = *p++;
         if (e1 == 0xFF) {
             if (p >= end) break;
             uint8_t e2 = *p++;
+            if (phrase && e2 >= 0x10 && e2 <= 0x1f) continue; // guest cue
             if (e2 == 0x00) continue;                 // NOP
             if (e2 == 0xF0) {                         // exclusive (voice)
-                uint32_t len = readVarHps(p, end);
+                if (p == end) break;
+                uint32_t len = phrase ? *p++ : readVarHps(p, end);
                 if (len > size_t(end - p)) break;
                 size_t plen = len; if (plen && p[plen-1]==0xF7) --plen;
                 ParsedVoice v = parseVoiceExclusive(p, plen);
@@ -316,12 +327,22 @@ void MaPlayer::decodeHandyPhone_(const uint8_t* p, size_t n, int base, double tb
             }
             // 0x2F/0x51/0x58 style meta: read a length byte + skip.
             if (p >= end) break;
-            uint8_t l = *p++; p += l; if (p > end) p = end;
+            uint8_t l = *p++;
+            if (l > size_t(end - p)) break;
+            p += l;
             continue;
         }
         if (e1 == 0x00) {
             if (p >= end) break;
             uint8_t e2 = *p++;
+            const int kind = e2 & 63;
+            if (phrase && ((kind & 15) == 0 || (kind & 15) == 15) && kind < 0x30) {
+                if (p == end) break;
+                int value = *p++ & 127;
+                if (kind == 0) events_.push_back({msToSample(curMs), Ev::PitchBend,
+                        uint16_t(base + (e2 >> 6)), int16_t((value - 64) * 128), 0});
+                continue;
+            }
             if (e2 == 0x00) {                         // extended / EOS
                 if (p >= end) break;
                 uint8_t e3 = *p++;
@@ -347,7 +368,11 @@ void MaPlayer::decodeHandyPhone_(const uint8_t* p, size_t n, int base, double tb
                         events_.push_back({s, Ev::Modulation, uint16_t(ch), int16_t(1000 + semis), 1 /*octave marker*/});
                     } break;
                     case 0x4: events_.push_back({s, Ev::PitchBend, uint16_t(ch), int16_t((int(v) - 64) * 128), 0}); break;
-                    case 0x7: events_.push_back({s, Ev::Volume, uint16_t(ch), int16_t(v & 0x7f), 0}); break;
+                    case 0x6:
+                        if (phrase && v < 128) velocity[e2 >> 6] = v;
+                        break;
+                    case 0x7: if (phrase) break;
+                        events_.push_back({s, Ev::Volume, uint16_t(ch), int16_t(v & 0x7f), 0}); break;
                     case 0xA: events_.push_back({s, Ev::Pan, uint16_t(ch), int16_t(v & 0x7f), 0}); break;
                     case 0xB: events_.push_back({s, Ev::Expression, uint16_t(ch), int16_t(v & 0x7f), 0}); break;
                     default: break;                    // consume + ignore
@@ -373,7 +398,7 @@ void MaPlayer::decodeHandyPhone_(const uint8_t* p, size_t n, int base, double tb
         int ch = base + ((e1 >> 6) & 3);
         int octave = (e1 >> 4) & 3;
         int note = e1 & 0x0f;
-        uint32_t gate = readVarHps(p, end);
+        uint32_t gate = readTime();
         if (gate == 0) continue;                       // spec: skip zero-gate
         if (atrWaveMode) {
             // ATR sequence: the note nibble IS the wave number; the wave plays
@@ -390,7 +415,7 @@ void MaPlayer::decodeHandyPhone_(const uint8_t* p, size_t n, int base, double tb
         int midi = note + octave * 12 + 36;
         uint64_t on = msToSample(curMs);
         uint64_t off = on + msToSample(gate * tbGms);
-        events_.push_back({on,  Ev::NoteOn,  uint16_t(ch), int16_t(midi), 127});
+        events_.push_back({on,  Ev::NoteOn,  uint16_t(ch), int16_t(midi), velocity[e1 >> 6]});
         events_.push_back({off, Ev::NoteOff, uint16_t(ch), int16_t(midi), 0});
     }
 }

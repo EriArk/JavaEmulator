@@ -53,6 +53,7 @@ struct WaveData {
 // ── one MTR*/ATR* track ─────────────────────────────────────────────────────
 struct TrackChunk {
     int  trackNumber   = 0;         // 4th byte of the chunk id
+    int phraseTickMs = 0;           // MMMG/SEQU uses literal milliseconds
     bool isAudioTrack  = false;     // ATR* (pcm-only track) vs MTR* (score)
     int  formatType    = -1;        // 0x00/0x01/0x02 (see banner)
     int  sequenceType  = 0;         // 0x00 stream / 0x01 sub-sequence
@@ -103,6 +104,7 @@ private:
     void parseCnti_(const uint8_t* p, size_t n);
     void parseOpda_(const uint8_t* p, size_t n);
     void parseScoreTrack_(const uint8_t* p, size_t n, int trackNo);
+    void parsePhrase_(const uint8_t* p, size_t n);
     void parseAudioTrack_(const uint8_t* p, size_t n, int trackNo);
     void parseWaves_(const uint8_t* p, size_t n, TrackChunk& t);
     std::string decodeText_(const uint8_t* p, size_t n) const;

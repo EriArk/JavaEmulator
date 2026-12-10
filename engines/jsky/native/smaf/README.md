@@ -12,6 +12,8 @@ JNI imposes a 4 MiB encoded-input limit, 32 outer score/audio tracks, and a fixe
 44100 Hz stereo output timeline with a two-second release tail. Scores whose
 upstream timeline exceeds ten minutes are rejected.
 
+The AbyssME phrase extension in smaf_file and ma_player reads J-PHONE MMMG chunks, their literal tick duration, nested EXVO setup and SEQU note/control streams.
+
 Supported engine paths: HandyPhone and Mobile Standard score tracks (including
 Huffman sequences), custom FM voices and embedded sampled voices. Preset timbres
 use the engine's ROM-free approximations. MA-7 streaming, MFi and some bulk wave

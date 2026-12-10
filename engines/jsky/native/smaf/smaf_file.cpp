@@ -224,6 +224,36 @@ void SmafFile::parseScoreTrack_(const uint8_t* p, size_t n, int trackNo) {
     tracks.push_back(std::move(t));
 }
 
+void SmafFile::parsePhrase_(const uint8_t* p, size_t n) {
+    if (n < 2 || p[0] != 1 || p[1] == 0) return;
+    TrackChunk track;
+    track.formatType = 0;
+    track.phraseTickMs = p[1];
+    for (size_t pos = 2; n - pos >= 8;) {
+        const uint8_t* id = p + pos;
+        size_t len = be32(id + 4);
+        pos += 8;
+        if (len > n - pos) return;
+        if (std::memcmp(id, "SEQU", 4) == 0) {
+            if (!track.sequenceData.empty()) return;
+            track.sequenceData.assign(p + pos, p + pos + len);
+        } else if (std::memcmp(id, "VOIC", 4) == 0) {
+            const size_t end = pos + len;
+            for (size_t voice = pos; end - voice >= 8;) {
+                const uint8_t* tag = p + voice;
+                size_t size = be32(tag + 4);
+                voice += 8;
+                if (size > end - voice) return;
+                if (std::memcmp(tag, "EXVO", 4) == 0)
+                    track.setupData.insert(track.setupData.end(), p + voice, p + voice + size);
+                voice += size;
+            }
+        }
+        pos += len;
+    }
+    if (!track.sequenceData.empty()) tracks.push_back(std::move(track));
+}
+
 void SmafFile::parseAudioTrack_(const uint8_t* p, size_t n, int trackNo) {
     if (n < 4) return;
     TrackChunk t;
@@ -271,6 +301,7 @@ bool SmafFile::parse(const uint8_t* d, size_t n) {
 
         if      (id3(c, "CNT")) parseCnti_(d + body, sz);
         else if (id3(c, "OPD")) parseOpda_(d + body, sz);
+        else if (std::memcmp(c, "MMMG", 4) == 0) parsePhrase_(d + body, sz);
         else if (id3(c, "MTR")) parseScoreTrack_(d + body, sz, c[3]);
         else if (id3(c, "ATR")) parseAudioTrack_(d + body, sz, c[3]);
         // MTSU/MTSP at top-level, MMMD-nested vendor chunks, etc. -> skipped.
