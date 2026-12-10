@@ -19,7 +19,9 @@ The script verifies the upstream APK hash and extracts its standalone engine and
 
 Build 329 uses the pinned SkyEngine sources and locked Rust crates. Set
 `ANDROID_NDK_HOME` to NDK r28c and install the Rust `aarch64-linux-android`
-target. From the repository root run:
+target. Use a dedicated SkyEngine source checkout. The build script applies the
+AbyssME heap and text compatibility patch there before compiling. Use this source
+build for current public and tester APKs. From the repository root run:
 
 ```sh
 bash engines/mythroad/build-public-core.sh /path/to/skyengine build/mythroad-public

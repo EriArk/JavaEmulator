@@ -8,6 +8,11 @@ ndk=${ANDROID_NDK_HOME:?Set Android NDK r28c}
 clang=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang
 export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$clang"
 cd "$src"
+fix="$here/handset-compat.patch"
+if ! patch --batch -p1 -R --dry-run -f < "$fix" >/dev/null 2>&1; then
+    patch --batch -p1 --dry-run -f < "$fix"
+    patch --batch -p1 -f < "$fix"
+fi
 cargo build --locked --release --target aarch64-linux-android -p skyengine-ffi
 libs=$out/jniLibs/arm64-v8a
 mkdir -p "$libs"

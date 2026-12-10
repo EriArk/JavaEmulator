@@ -1,0 +1,145 @@
+--- a/crates/skyengine-core/src/arm/ext.rs
++++ b/crates/skyengine-core/src/arm/ext.rs
+@@ -669,6 +669,7 @@
+
+ #[derive(Clone, Debug)]
+ struct GuestHeapSnapshot {
++    released_wrapper: Option<u32>,
+     base: u32,
+     span: u32,
+     head: u32,
+--- a/crates/skyengine-core/src/arm/ext/heap.rs
++++ b/crates/skyengine-core/src/arm/ext/heap.rs
+@@ -1339,6 +1339,10 @@
+             })?;
+             self.clear_freed_ram_package(address, tracked_len as usize)?;
+         }
++        // Some handset destructors clear the first payload word just after free.
++        // Remember only a tracked size-prefixed allocation with the matching extent.
++        let was_wrapper = tracked_len == Some(block_len)
++            && self.memory.read_u32(address)?.checked_add(4) == Some(block_len);
+         let allow_contained_free = self.nested_guest_heaps.contains_key(&address.0);
+         self.return_guest_heap_range(
+             address,
+@@ -1347,6 +1351,9 @@
+             (blocks, terminator, recovered_len),
+             allow_contained_free,
+         )?;
++        if was_wrapper && let Some(snapshot) = &mut self.guest_heap_snapshot {
++            snapshot.released_wrapper = address.0.checked_sub(heap.base);
++        }
+         self.guest_allocations.remove(&address.0);
+         self.guest_allocation_owners.remove(&address.0);
+         self.guest_allocation_views
+@@ -1727,7 +1734,21 @@
+             }
+             let address = GuestAddr(heap.base.wrapping_add(offset));
+             let next = self.memory.read_u32(address)?;
+-            let len = self.memory.read_u32(address.checked_add(4)?)?;
++            let mut len = self.memory.read_u32(address.checked_add(4)?)?;
++            if len == 0 && let Some(snapshot) = &self.guest_heap_snapshot
++                && snapshot.released_wrapper == Some(offset)
++                && (heap.base, heap.span, heap.head, heap.free_left)
++                    == (snapshot.base, snapshot.span, snapshot.head, snapshot.free_left)
++                && snapshot.blocks.starts_with(&blocks)
++                && let Some(block) = snapshot.blocks.get(blocks.len())
++                && block.offset == offset
++                && next == snapshot.blocks.get(blocks.len() + 1)
++                    .map_or(snapshot.terminator, |successor| successor.offset)
++            {
++                // The payload starts at base+4, now the free header's length.
++                // Use only the extent recorded at release. Validate successors normally.
++                len = block.len;
++            }
+             if next == 0 && len == 0 {
+                 // A legacy allocator can zero a withdrawn payload header without
+                 // advancing the head. Preserve successors that still match our snapshot.
+@@ -2039,6 +2060,7 @@
+         self.memory.write_u32(heap.head_variable, head)?;
+         self.memory.write_u32(heap.free_left_variable, free_left)?;
+         self.guest_heap_snapshot = Some(GuestHeapSnapshot {
++            released_wrapper: None,
+             base: heap.base,
+             span: heap.span,
+             head,
+--- a/crates/skyengine-core/src/arm/ext/tests/state.rs
++++ b/crates/skyengine-core/src/arm/ext/tests/state.rs
+@@ -4284,6 +4284,23 @@
+ }
+
+ #[test]
++fn clearing_a_released_wrappers_payload_preserves_the_free_extent() {
++    let mut runtime =
++        ExtRuntime::new(240, 320, b"test.mrp", b"start.mr", DEFAULT_HEAP_LEN as u32).unwrap();
++    load_test_module(&mut runtime);
++    let wrapper = runtime.allocate_guest_block_for_module(16, 0).unwrap().unwrap();
++    let guard = runtime.allocate_guest_block_for_module(16, 0).unwrap().unwrap();
++    runtime.memory.write_u32(wrapper, 12).unwrap();
++    runtime.free_guest_block_for_module(wrapper, 16, 0).unwrap();
++    let heap = runtime.guest_heap_state().unwrap();
++    let expected = runtime.read_free_blocks(heap).unwrap();
++    runtime.memory.write_u32(wrapper.checked_add(4).unwrap(), 0).unwrap();
++    assert_eq!(runtime.read_free_blocks(heap).unwrap(), expected);
++    assert_eq!(runtime.allocate_guest_block_for_module(16, 0).unwrap(), Some(wrapper));
++    assert_eq!(runtime.tracked_guest_allocation_len(guard), Some(16));
++}
++
++#[test]
+ fn compact_output_view_preserves_its_owned_backing_allocation() {
+     let mut runtime =
+         ExtRuntime::new(240, 320, b"test.mrp", b"start.mr", DEFAULT_HEAP_LEN as u32).unwrap();
+--- a/crates/skyengine-core/src/arm/ext/dispatch.rs
++++ b/crates/skyengine-core/src/arm/ext/dispatch.rs
+@@ -1034,12 +1034,10 @@
+             123 => {
+                 let stack = GuestAddr(cpu.register(13));
+                 let is_unicode = self.memory.read_u32(stack.checked_add(8)?)?;
+-                let font = self.memory.read_u32(stack.checked_add(12)?)?;
+-                if font > 2 {
+-                    return Err(Error::Abi(format!(
+-                        "unsupported text drawing font {font} called by module {module}"
+-                    )));
+-                }
++                // Handset callers also use non-enum font hints. The bitmap
++                // provider uses its device font when a size is unavailable.
++                let requested = self.memory.read_u32(stack.checked_add(12)?)? as u16;
++                let font = if requested <= 2 { u32::from(requested) } else { 1 };
+                 let text_address = GuestAddr(cpu.register(0));
+                 let text = if text_address.0 == 0 {
+                     Vec::new()
+--- a/crates/skyengine-core/src/arm/ext/tests/services.rs
++++ b/crates/skyengine-core/src/arm/ext/tests/services.rs
+@@ -2519,11 +2519,11 @@
+ }
+
+ #[test]
+-fn text_drawing_rejects_invalid_font_arguments() {
++fn text_drawing_uses_the_handset_font_for_an_unknown_size_hint() {
+     let mut runtime =
+         ExtRuntime::new(8, 8, b"test.mrp", b"start.mr", DEFAULT_HEAP_LEN as u32).unwrap();
+     let text = runtime.allocate(4, 2).unwrap();
+-    runtime.memory.write(text, &[0, b'A', 0, 0]).unwrap();
++    runtime.memory.write(text, &[0, b'%', 0, 0]).unwrap();
+     let stack = runtime.allocate(16, 4).unwrap();
+     let mut cpu = ArmCpu::new();
+     cpu.set_register(0, text.0);
+@@ -2535,13 +2535,12 @@
+         .unwrap();
+     runtime
+         .memory
+-        .write_u32(stack.checked_add(12).unwrap(), 3)
+-        .unwrap();
+-    assert!(matches!(
+-        runtime.dispatch(123, 0, &mut cpu, &mut StubServices),
+-        Err(Error::Abi(message))
+-            if message == "unsupported text drawing font 3 called by module 0"
+-    ));
++        .write_u32(stack.checked_add(12).unwrap(), 20)
++        .unwrap();
++    cpu.set_register(3, 255);
++    runtime.dispatch(123, 0, &mut cpu, &mut StubServices).unwrap();
++    assert_eq!(cpu.register(0), 0);
++    assert_eq!(runtime.memory.read_u16(runtime.screen_address(0, 0, 8).unwrap()).unwrap(), 0xf800);
+ }
+
+ #[test]

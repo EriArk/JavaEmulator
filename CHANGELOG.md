@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Mythroad Adventure Island
+
+**Public source and local ARM64 tester.** Fixed Adventure Island's startup allocation fault and a second fault drawing menu text. Verified the first level, controller input, music and relaunch on Retroid. [Checks and screenshot](docs/checks/2026-12-10-mythroad-adventure-island.md)
+
 ## 2026-12-10 — J-SKY Kitty Tennis
 
 **Public source and local ARM64 candidates.** Kitty Tennis now starts and plays a match with JOCL handset input, sprite graphics and SMAF phrase tracks. [Retroid capture and sound checks](docs/checks/2026-12-10-jsky-kitty.md)
