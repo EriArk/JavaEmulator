@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Adobe Flash gameplay speed (2026-12-10)
+
+The local combined tester reached the authored frame rates during World 1-1 in Super Mario Bros. Crossover (60 FPS) and shooting practice in Sierra 7 (24 FPS) on Retroid. The December 5 optimization is already in Beta 5. [Measurements, limits and screenshots](checks/2026-12-05-flash-performance.md#december-10-gameplay-recheck)
+
 ## ESPboy and Thumby Color native Formula 1 (2026-12-10)
 
 The local combined ARM64 tester can import the original ESPboy BIN and Thumby Color UF2 on their existing shelves. ESPboy requires a player-supplied silicon ROM. Native board compatibility is experimental. [Retroid checks, audio and flash persistence](checks/2026-12-10-native-boards.md)

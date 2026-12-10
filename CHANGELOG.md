@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Flash gameplay verification
+
+**Retroid verification.** Confirmed World 1-1 movement and shooting-range input at the original movies’ frame rates on the current combined tester. Added a reusable ten-second WebGL frame-pacing check. [Device results](docs/checks/2026-12-05-flash-performance.md#december-10-gameplay-recheck)
+
 ## 2026-12-10 — Native Formula 1 on ESPboy and Thumby Color
 
 **Public source and local combined ARM64 tester.** Added offline ESP8266 and RP2350 board runtimes, native firmware import and per-game flash storage. The existing LGE and Python game paths passed regression tests. [Device checks and limits](docs/checks/2026-12-10-native-boards.md)

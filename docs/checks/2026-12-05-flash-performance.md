@@ -37,3 +37,18 @@ The comparison APKs and game binaries are private test inputs. The reporter's ex
 The signed public Beta 5 APK upgraded the existing installation on the Android 11 phone emulator. Both games logged the original wgpu failure and reopened using direct WebGL. Mario displayed the scrolling cloud scene and Sierra reached its title sequence. The combined tester upgraded the existing Retroid installation in place. Its World 1-1 sample rendered about 60 frames per second as Mario moved, and its Sierra shooting tutorial measured 23.98. The Retroid speaker remained muted.
 
 Both existing download URLs were streamed back and hashed after replacement. Public ARM64 SHA-256 is `4532139faefaba88eecb81fec887c527e98ad8f7f59a2845c35ac8f463197434`. Combined tester SHA-256 is `2512ed86954899c78b43d8204fc7bebb7faa9d7b72773aa31f0a8034650e4043`. The public release also includes the updated app source and checksum list.
+
+## December 10 gameplay recheck
+
+The current local combined tester (APK SHA-256 `69b1c10feaa02619fa94bce30025994c3fa9b54d3bf095685768fcc25f816d00`) ran both SWFs identified above on a physical Retroid Pocket Classic, Android 14, WebView 113.0.5672.136. The runtime reported stable Ruffle 0.8.0 and wgpu-webgl. Game speed was set to 100%. The speaker stayed muted.
+
+| Active gameplay | SWF target | Browser callbacks/s | Browser frames with WebGL draws/s | 95th-percentile gap between draws |
+| --- | ---: | ---: | ---: | ---: |
+| Super Mario Bros. Crossover, World 1-1, after dismissing the instructions | 60 | 60.05 | 60.05 | 20.8 ms |
+| Sierra 7, tutorial range, firing at targets | 24 | 60.10 | 24.20 | 52.2 ms |
+
+Each row uses the whole ten-second wall-clock window, including idle time. The [measurement script](../../engines/flash/tests/measure-frame-pacing.js) runs in the debug player page's DevTools console. It groups WebGL clears by host frame, so redraws during input can contribute to the count. Android presentation and guest timeline updates are separate measurements. Mario moved across the stage and its timer went from 341 to 315. Sierra aimed and fired at the tutorial targets. The slower Sierra publisher intro remains visible before the interactive scene.
+
+![World 1-1 and the Sierra 7 shooting range on Retroid](../../screenshots/development/2026-12-10-flash/gameplay.jpg)
+
+The performance fix was shipped on December 5. This recheck required no player or APK change. The reporter's exact handset, SWF hashes and scenes remain unknown. The earlier phone check used an Android emulator.
