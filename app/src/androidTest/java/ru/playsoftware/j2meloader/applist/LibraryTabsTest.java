@@ -189,22 +189,10 @@ public class LibraryTabsTest {
     }
 
     private int lastVisiblePlatform() {
-        return ru.playsoftware.j2meloader.BuildConfig.ESPBOY_PROBE ? 32 : ru.playsoftware.j2meloader.BuildConfig.THUMBY_COLOR_PROBE ? 31 : ru.playsoftware.j2meloader.BuildConfig.THUMBY_PROBE ? 30 : ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE ? 29 : ru.playsoftware.j2meloader.BuildConfig.POKITTO_PROBE ? 27 : ru.playsoftware.j2meloader.BuildConfig.GAMEBUINO_PROBE ? 26 : ru.playsoftware.j2meloader.BuildConfig.ARDUBOY_PROBE ? 25 : ru.playsoftware.j2meloader.BuildConfig.IPHONE_PROBE ? 24 : ru.playsoftware.j2meloader.BuildConfig.GIZMONDO_PROBE ? 23 : ru.playsoftware.j2meloader.BuildConfig.POCKETPC_PROBE ? 22 : ru.playsoftware.j2meloader.BuildConfig.PORTFOLIO_PROBE ? 21
-                : ru.playsoftware.j2meloader.BuildConfig.B2G_PROBE ? 20
-                : ru.playsoftware.j2meloader.BuildConfig.WEBOS_PROBE ? 18
-                : ru.playsoftware.j2meloader.BuildConfig.MRE_PROBE ? 17
-                : ru.playsoftware.j2meloader.BuildConfig.PALM_PROBE ? 16
-                : ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE ? 15
-                : ru.playsoftware.j2meloader.BuildConfig.GAMATE_PROBE ? 14
-                : ru.playsoftware.j2meloader.BuildConfig.FLASH_PROBE ? 13
-                : ru.playsoftware.j2meloader.BuildConfig.CYBIKO_PROBE ? 12
-                : ru.playsoftware.j2meloader.BuildConfig.MEGADUCK_PROBE ? 11
-                : ru.playsoftware.j2meloader.BuildConfig.SUPERVISION_PROBE ? 10
-                : ru.playsoftware.j2meloader.BuildConfig.GP32_PROBE ? 9
-                : ru.playsoftware.j2meloader.BuildConfig.PIECE_PROBE ? 8
-                : ru.playsoftware.j2meloader.BuildConfig.DINGOO_PROBE ? 7
-                : ru.playsoftware.j2meloader.BuildConfig.WIPI_PROBE ? 5
-                : ru.playsoftware.j2meloader.BuildConfig.SYMBIAN_EXPERIMENT ? 4 : 2;
+        for (int id = LibraryQuery.PLATFORMS.length - 1; id > 0; id--) {
+            if (LibraryNavigation.available(id)) return id;
+        }
+        throw new AssertionError("No visible platform");
     }
 
     private AppItem nativeItem(String id, String platform) {
@@ -240,36 +228,11 @@ public class LibraryTabsTest {
                 awaitCount(scenario, 12);
                 scenario.onActivity(a -> {
                     LinearLayout tabs = a.findViewById(R.id.library_platform_tabs);
-                    int visible = 0;
-                    for (int i = 0; i < tabs.getChildCount(); i++) {
-                        if (tabs.getChildAt(i).getVisibility() == View.VISIBLE) visible++;
+                    assertEquals(LibraryQuery.PLATFORMS.length - 1, tabs.getChildCount());
+                    for (int id = 1; id < LibraryQuery.PLATFORMS.length; id++) {
+                        assertEquals(LibraryQuery.PLATFORMS[id], LibraryNavigation.available(id),
+                                tabs.getChildAt(id - 1).getVisibility() == View.VISIBLE);
                     }
-                    assertEquals(2 + (ru.playsoftware.j2meloader.BuildConfig.SYMBIAN_EXPERIMENT ? 2 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.WIPI_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.DINGOO_PROBE ? 2 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.PIECE_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.GP32_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.SUPERVISION_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.MEGADUCK_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.CYBIKO_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.FLASH_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.GAMATE_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.PALM_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.MRE_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.WEBOS_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.B2G_PROBE ? 2 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.PORTFOLIO_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.POCKETPC_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.GIZMONDO_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE ? 2 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.ESPBOY_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.THUMBY_COLOR_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.THUMBY_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.POKITTO_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.GAMEBUINO_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.ARDUBOY_PROBE ? 1 : 0)
-                            + (ru.playsoftware.j2meloader.BuildConfig.IPHONE_PROBE ? 1 : 0), visible);
                     assertTrue(a.findViewById(R.id.platform_java).isSelected());
                     a.findViewById(R.id.view_mode_list).performClick();
                     a.findViewById(R.id.library_search_toggle).performClick();
@@ -322,9 +285,8 @@ public class LibraryTabsTest {
                     assertTrue(a.findViewById(R.id.platform_java).isSelected());
                     a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BUTTON_L2));
                     a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BUTTON_L2));
-                    int lastTab = lastVisiblePlatform() == 32 ? R.id.platform_espboy : lastVisiblePlatform() == 31 ? R.id.platform_thumby_color : lastVisiblePlatform() == 30 ? R.id.platform_thumby : lastVisiblePlatform() == 29 ? R.id.platform_epoch : lastVisiblePlatform() == 27 ? R.id.platform_pokitto : lastVisiblePlatform() == 26 ? R.id.platform_gamebuino : lastVisiblePlatform() == 25 ? R.id.platform_arduboy : lastVisiblePlatform() == 24 ? R.id.platform_iphone : lastVisiblePlatform() == 23 ? R.id.platform_gizmondo : lastVisiblePlatform() == 22 ? R.id.platform_pocketpc : lastVisiblePlatform() == 21 ? R.id.platform_portfolio : lastVisiblePlatform() == 20 ? R.id.platform_kaios : lastVisiblePlatform() == 18 ? R.id.platform_webos : lastVisiblePlatform() == 17 ? R.id.platform_mre : lastVisiblePlatform() == 16 ? R.id.platform_palm : lastVisiblePlatform() == 15 ? R.id.platform_gameking : lastVisiblePlatform() == 14 ? R.id.platform_gamate : lastVisiblePlatform() == 13 ? R.id.platform_flash : lastVisiblePlatform() == 12 ? R.id.platform_cybiko : lastVisiblePlatform() == 11 ? R.id.platform_megaduck : lastVisiblePlatform() == 10 ? R.id.platform_supervision : lastVisiblePlatform() == 9 ? R.id.platform_gp32 : lastVisiblePlatform() == 8 ? R.id.platform_piece : lastVisiblePlatform() == 7 ? R.id.platform_gemei : lastVisiblePlatform() == 5 ? R.id.platform_wipi
-                            : lastVisiblePlatform() == 4 ? R.id.platform_ngage : R.id.platform_mophun;
-                    assertTrue(a.findViewById(lastTab).isSelected());
+                    LinearLayout tabs = a.findViewById(R.id.library_platform_tabs);
+                    assertTrue(tabs.getChildAt(lastVisiblePlatform() - 1).isSelected());
                     a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BUTTON_L2));
                     a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BUTTON_R2));
                     a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BUTTON_R2));

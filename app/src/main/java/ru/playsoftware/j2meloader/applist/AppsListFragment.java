@@ -637,7 +637,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 80: return R.string.platform_files_explorer;
             case 79: return R.string.platform_files_didj;
             case 78: return R.string.platform_files_zaurus;
-            case 90: return R.string.platform_files_zune;
+            case 47: return R.string.platform_files_psion;
+            case 32: return R.string.platform_files_espboy;
             case 89: return R.string.platform_files_nspire;
             case 77: return R.string.platform_files_wqx;
             case 76: return R.string.platform_files_bbk;
@@ -674,6 +675,16 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                         () -> { source.dismiss(); openFolderLauncher.launch(null); });
             }
         });
+        addSystemInstaller(dialog, id);
+        dialog.message(getString(hint));
+    }
+
+    private static boolean hasSystemInstaller(int id) {
+        // Psion chooses the machine before requesting its ROM inside the player.
+        return id != 47 && systemFilesHint(id) != R.string.platform_no_system;
+    }
+
+    private void addSystemInstaller(GameMenuDialog dialog, int id) {
         dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder, () -> {
             dialog.dismiss();
             if (id == 44) openPlaydateCompanion();
@@ -683,9 +694,21 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 GameMenuDialog models = libraryDialog("Cybiko");
                 models.action("Classic (v1)", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "classic"); });
                 models.action("Xtreme", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "xtreme"); });
+            } else if (id == 8) {
+                GameMenuDialog source = libraryDialog("P/ECE system files");
+                source.message(getString(R.string.platform_files_piece));
+                source.action(getString(R.string.system_add_files), R.drawable.ic_setting_folder,
+                        () -> { source.dismiss(); pickHandheldFiles(id, true, null); });
+                source.action("Get the 1.20 updater from Aquaplus", 0, () -> {
+                    source.dismiss();
+                    Intent publisher = new Intent(Intent.ACTION_VIEW, Uri.parse("https://aquaplus.jp/piece/dl/index.html"));
+                    try { startActivity(publisher); }
+                    catch (android.content.ActivityNotFoundException e) {
+                        Toast.makeText(requireContext(), publisher.getDataString(), Toast.LENGTH_LONG).show();
+                    }
+                });
             } else pickHandheldFiles(id, true, null);
-        }).setEnabled(id == 32 || hint != R.string.platform_no_system);
-        dialog.message(id == 32 ? "ESP8266 silicon ROM (64 KiB) for native BIN games. LGE games run directly." : getString(hint));
+        }).setEnabled(hasSystemInstaller(id));
     }
 
     private void pickBbkFirmware() {
@@ -731,22 +754,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		if (!platformHome) dialog.action(getString(R.string.library_collection), R.drawable.ic_list, () -> {
 			dialog.dismiss(); showCategoryMenu();
 		});
-		if (!platformHome && platform == 44) {
-            dialog.action("Playdate companion", R.drawable.ic_setting_folder,
-                    () -> { dialog.dismiss(); openPlaydateCompanion(); });
-        } else if (!platformHome && platform == 76) {
-            dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
-                    () -> { dialog.dismiss(); pickBbkFirmware(); });
-        } else if (!platformHome && (platform == 30 || platform == 32 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73 || platform == 74 || platform == 77 || platform == 78 || platform == 79 || platform == 80 || platform == 89)) {
-            int selectedPlatform = platform;
-            dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
-                    () -> { dialog.dismiss(); pickHandheldFiles(selectedPlatform, true, null); });
-        } else if (BuildConfig.SYMBIAN_EXPERIMENT) {
-			dialog.action(getString(R.string.settings_system_files), R.drawable.ic_baseline_tune_24, () -> {
-				dialog.dismiss();
-				openSymbianSystemFiles();
-			});
-		}
+        if (!platformHome && hasSystemInstaller(platform)) {
+            addSystemInstaller(dialog, platform);
+        } else if ((platformHome || platform == 0) && BuildConfig.SYMBIAN_EXPERIMENT) {
+            dialog.action(getString(R.string.settings_system_files), R.drawable.ic_setting_folder,
+                    () -> { dialog.dismiss(); openSymbianSystemFiles(); });
+        }
 		if (!platformHome) addGameViewActions(dialog);
 		dialog.action(getString(R.string.library_add_game), R.drawable.ic_add_white, () -> { dialog.dismiss(); openLastDirectory(); });
 		dialog.action(getString(R.string.library_add_folder), R.drawable.ic_setting_folder, () -> { dialog.dismiss(); openFolderLauncher.launch(null); });

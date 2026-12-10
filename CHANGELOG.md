@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — System-file installation and Gamate cartridge boot
+
+**Public source and local combined ARM64 tester.** Populated libraries now offer their own system-file setup. P/ECE links to Aquaplus’s updater. Gamate homebrew can boot directly, and cartridges that reach an unavailable factory service prompt for the original BIOS. [Retroid results and remaining work](docs/checks/2026-12-10-system-resources.md)
+
 ## 2026-12-10 — ExEn audio through the first Banjo-Kazooie mission
 
 **Compatibility testing.** Added a host regression with external game files. Banjo-Kazooie T01.00.09 reached its first reward with zero melody requests. Two control games produced measurable PCM in the same mixer. [Results and reproduction](docs/checks/2026-12-05-exen-audio.md#december-10-mission-and-edition-check)

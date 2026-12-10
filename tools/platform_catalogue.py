@@ -1,5 +1,6 @@
 """Check the README against the published inventory and the working tester registry."""
 import argparse
+import csv
 import difflib
 import json
 import re
@@ -104,6 +105,32 @@ def categories(text, labels, enabled):
     return groups
 
 
+def check_resources(path, labels, tester, planned, roadmap):
+    methods = {"none", "bundled", "manual", "conditional", "companion", "unresolved"}
+    seen = set()
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        if rows.fieldnames != ["key", "platform", "provisioning", "dependency", "evidence"]:
+            raise ValueError("Invalid system resource inventory columns")
+        for row in rows:
+            key = row["key"]
+            if None in row or not all(row.values()) or key in seen or row["provisioning"] not in methods:
+                raise ValueError(f"Invalid system resource row: {key}")
+            if key.isdecimal():
+                i = int(key)
+                if i not in tester or row["platform"] != labels[i]:
+                    raise ValueError(f"Stale system resource shelf: {key}")
+            elif (key != "planned-" + row["platform"].casefold().replace(" ", "-")
+                  or row["platform"].casefold() not in roadmap.casefold()):
+                raise ValueError(f"Unknown planned platform: {key}")
+            if not (ROOT / row["evidence"]).is_file():
+                raise ValueError(f"Missing resource evidence: {row['evidence']}")
+            seen.add(key)
+    check_ids({str(i) for i in tester}, {key for key in seen if key.isdecimal()}, "System resource shelves")
+    if len(seen) != planned:
+        raise ValueError(f"System resource inventory has {len(seen)} rows, expected {planned}")
+
+
 def replace_section(text, name, lines):
     start, end = (f"<!-- {name}:{side} -->" for side in ("start", "end"))
     if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
@@ -168,6 +195,7 @@ def run(args):
     groups = categories((data / "shelves.tsv").read_text(encoding="utf-8"), labels, tester)
     roadmap = (ROOT / "docs/PLATFORM_ISSUES.md").read_text(encoding="utf-8")
     planned = int(match(r'\bof (\d+) planned shelves\b', roadmap, "roadmap total"))
+    check_resources(data / "system-resources.tsv", labels, tester, planned, roadmap)
     readme = ROOT / "README.md"
     text = readme.read_bytes().decode("utf-8")
     updated = render(text, groups, published, tester, planned)

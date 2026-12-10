@@ -4,7 +4,7 @@ The optional ARM64 debug build runs the MIT-licensed [piece-emu libretro core](h
 
 ## Import and play
 
-1. Use **Add game** to import a complete flash image (`.pfi`), Aquaplus’s `update120.exe`, or its extracted `all.bin`. AbyssME reads the updater as an archive and prepares the flash image on the device. The supplied 1.20 updater includes both capacities and selects the 2 MiB image. The image gets its own library card and becomes the base for subsequent game imports. Reimport a different base to select it.
+1. Choose **Install system files** to pick a local file or visit Aquaplus’s download page for the 1.20 updater. You can also use **Add game** to import a complete flash image (`.pfi`), Aquaplus’s `update120.exe`, or its extracted `all.bin`. AbyssME reads the updater as an archive and prepares the flash image on the device. The supplied 1.20 updater includes both capacities and selects the 2 MiB image. The image gets its own library card and becomes the base for subsequent game imports. Reimport a different base to select it.
 2. Add a standalone `.pex` or a game ZIP containing a single `.pfs` file list and the files it references. The importer adds the application and its listed resources to a private copy of the base image. Retain the original PFFS filenames. Choose a base with sufficient free sectors and without conflicting files.
 3. Open the new card and select the application in the P/ECE system menu. Each card keeps its own display settings, controller mapping and writable flash. When the guest writes a score or other data, the host atomically saves the changed image while playing and on pause or exit. A cold launch starts the guest OS with that flash. The core has no instant save states.
 

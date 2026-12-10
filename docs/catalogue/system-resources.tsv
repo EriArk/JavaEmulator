@@ -1,0 +1,97 @@
+key	platform	provisioning	dependency	evidence
+1	Java ME	none	CLDC/MIDP handset APIs supplied by the Java ME runtime	README.md
+2	Mophun	none	MPN interpreter and phone APIs	engines/mophun/README.md
+3	Symbian	manual	S60 generation and model matched EKA2L1 phone ROM + RPKG or prepared dump	engines/symbian/README.md
+4	N-Gage	manual	N-Gage/QD dump for originals; S60 3rd edition dump and N-Gage 2.0 installer for later packages	engines/symbian/README.md
+5	WIPI / SKVM	none	Dedicated WIPI/SKVM runtime for supported carrier packages	engines/wipi/README.md
+6	Dingoo A320	none	A320 MIPS APP via DingooEmu 0.3.0	engines/dingoo/README.md
+7	Gemei A330	none	A330 ARM CCDL via DingooEmu 0.3.0	engines/dingoo/README.md
+8	Aquaplus P/ECE	manual	Aquaplus PieceSystem 1.20 updater or all.bin or compatible PFI. Publisher download page offered in app; mirror permission unverified	engines/piece/README.md
+9	GamePark GP32	conditional	Plain FXE boots directly; encrypted SMC and firmware boot need a GP32 BIOS	engines/gp32/README.md
+10	Watara Supervision	none	Supervision cartridge; selected Potator code and vrEmu6502	engines/supervision/README.md
+11	Mega Duck	none	Mega Duck cartridge runtime	engines/megaduck/README.md
+12	Cybiko	manual	Classic v1 boot 1.1.12 + CyOS 1.2.46 or Xtreme boot 1.5.0 + CyOS 1.5.08 tested; game minimum OS applies	engines/cybiko/README.md
+13	Flash Lite	none	Embedded Flash Lite player for supported SWFs	engines/flash/README.md
+14	Gamate	conditional	gamate.cartridge-boot v1 embedded offline; factory service calls need a user BIT or UMC 4096-byte ROM at gamate/system/boot.rom	engines/gamate/README.md
+15	GameKing	manual	GM-218 gm218.bin or color GM-220 gm220.bin according to cartridge	engines/gameking/README.md
+16	Palm OS	manual	Palm OS ROM per model; Tungsten E2 NOR and NAND pair	engines/palm/README.md
+17	MediaTek MRE	none	MAUI VXP phone APIs in Handyplay	engines/mre/README.md
+18	Palm webOS	conditional	Mojo/Enyo uses WebView; native SDL PDK games in tester use ARM Linux guest and libraries	engines/webos/README.md
+19	Firefox OS	none	Packaged Firefox OS web runtime on Android WebView	engines/b2g/README.md
+20	KaiOS	none	KaiOS packaged web apps on Android WebView	engines/b2g/README.md
+21	Atari Portfolio	manual	DIP-DOS two 128 KiB banks, 32 KiB LCD character ROM, 1472-byte HD61830 generator	engines/portfolio/README.md
+22	Pocket PC	none	Supported Pocket PC executables via PocketHLE	engines/pocketpc/README.md
+23	Gizmondo	none	Supported Gizmondo executables via PocketHLE Reborn	engines/gizmondo/README.md
+24	iPhone OS	none	touchHLE guest frameworks for supported early iPhone software	engines/iphone/README.md
+25	Arduboy / FX	bundled	Ardens v0.25.12 with Cathy3K bootloader; no external BIOS for FX or classic	engines/arduboy/README.md
+26	Gamebuino Classic	none	ATmega328P game runtime; Classic game image	engines/gamebuino/README.md
+27	Pokitto	none	Pokitto game firmware provides application; emulator boots game directly	engines/pokitto/README.md
+28	Hartung Game Master	manual	Game Master 4 KiB d78c11agf_e19.u1 or gmaster.zip	engines/gameking/README.md
+29	Epoch Game Pocket Computer	manual	Epoch egpcboot.bin (gamepock.zip)	engines/gameking/README.md
+30	Thumby	manual	RP2040 16 KiB bootrom.bin and emulator-firmware.uf2 from editor 5b3710cc100a; audit floating point and embedded firmware assets independently	engines/thumby/README.md
+31	Thumby Color	bundled	Python runtime built from Tiny Game Engine/MicroPython. Native RP2350 in tester uses a replacement boot ROM	engines/thumby/color/README.md
+32	ESPboy	conditional	LGE VM needs no ROM; native ESP8266 BIN needs 64 KiB silicon ROM and optional board core	engines/boards/README.md
+33	J-SKY	none	J-SKY Java APIs and carrier package loader	engines/jsky/README.md
+34	DoJa / i-mode	none	DoJa Java compatibility APIs for JAR/JAM	engines/doja/README.md
+35	Tizen Mobile	conditional	Supported web WGT games use WebView; native TPK is outside released shelf	engines/tizen/README.md
+36	MakeCode Arcade	bundled	Pinned PXT 13.1.29, Arcade 4.1.32 and common packages 14.1.7	engines/makecode/README.md
+37	Microvision	none	Microvision MCU program belongs to the game	docs/checks/2026-11-28-microvision.md
+38	Brick Game	none	Matched self-contained Brick Game program and supported hardware description	docs/checks/2026-11-28-brick-game.md
+39	Tamagotchi	none	User-supplied P1/P2 pet program; no additional system ROM	docs/checks/2026-11-28-tamagotchi.md
+40	Game & Watch	none	MGW cabinet carries artwork, code and sounds; separate MAME machine set in tester	engines/gamewatch/README.md
+41	Tiger LCD	conditional	Game ROM set; optional printed background archive with bg.jpg and default.lay for Batman	engines/gameking/README.md
+42	Tiger R-Zone	none	Matching R-Zone game set and its display data	engines/gameking/README.md
+43	Tiger Game.com	manual	Game.com internal.bin 4 KiB and external.bin 256 KiB	engines/gameking/README.md
+44	Playdate	companion	CrankLab ARM64 v0.3.0-beta.1 signed companion. Open official release and install through Android	engines/playdate/README.md
+45	PewPew / Lite	bundled	Shared Python runtime with PewPew API and Lite/10 display modes	engines/pewpew/README.md
+46	PicoPad / picogame	bundled	picogame playground r026 VM; exact JS/WASM SHA-256 and board helper pins in engine record; verify provenance per VM update	engines/picopad/README.md
+47	Psion	conditional	SIBO OPL tester interpreter; EPOC32 native requires machine-specific ROM (Series 5/5mx/7), chosen in player	engines/psion/README.md
+48	Apple Newton	manual	MessagePad 2000/2100 8 MiB Newton OS ROM; source-built REx alongside Einstein	engines/newton/README.md
+49	Tapwave Zodiac	conditional	Tapwave system databases from optional ROM/updater 1.1; title-dependent HLE	engines/zodiac/README.md
+50	Star i-appli	none	Star i-appli FullApp APIs, shared DoJa host	engines/doja/README.md
+51	KDDI EZplus	none	EZplus Java APIs, KJX import	docs/checks/2026-11-29-ezplus.md
+52	V.Smile Pocket	manual	V.Smile Pocket BIOS v1.00, 1.02 or 1.03; one matching BIN or ZIP	engines/gameking/README.md
+53	Leapster	manual	Leapster or Leapster 2 firmware set; 155-10072-a.bin or 152-12659_m9.bin depending on model	engines/gameking/README.md
+54	Qualcomm BREW	none	Brew2Droid runtime and codecs; game-specific modules remain with package	engines/brew/README.md
+55	Zeebo	none	Zeebo uses Brew2Droid and per-game resources	engines/brew/README.md
+56	GP2X	bundled	Custom GP2X F100 ARM guest Linux 6.1.193 + BusyBox; additional dynamic GP2X libraries remain unresolved by SONAME	engines/gp2x/README.md
+57	GP2X Wiz	unresolved	Wiz 1.2.6 firmware/SDK 10.02 overlay in tester; match loader, SDL, image, music and tslib libraries with source	engines/gp2x/README.md
+58	Caanoo	unresolved	Caanoo 1.6.1 ARM EABI shared-library closure extracted for tester; per-library source and grants outstanding	engines/gp2x/README.md
+59	GVM / GNEX	manual	Kingston K-PEX 100 v2.12 firmware; optional Swerve 2.1 module for 3D	engines/gnex/README.md
+60	BlackBerry OS	none	CPython, Pillow and COD interpreter; sibling modules come with game	engines/blackberry/README.md
+61	Siemens / BenQ-Siemens	manual	V_Klay fullflash with matching CFI/OTP/EFA as needed; embedded fork boot ROM and DSP tables require separate grant review	engines/pmb887x/README.md
+62	Nokia Communicator	manual	9000i or 9110 GEOS SDK target with LOADER.EXE, NET.INI and SYSTEM; DOS host and driver versions matter	engines/nokiageos/README.md
+63	Maemo 5	bundled	N900 ARM Linux guest, SDL and armel library closure; pinned Debian package list	engines/gp2x/linuxphones/README.md
+64	MeeGo Harmattan	bundled	N9 ARM Linux guest and MeeGo-compatible native library overlay	engines/gp2x/linuxphones/README.md
+65	Sailfish OS	conditional	Local SilicaWebView web games; native terminal/Qt guest in tester uses separate hard-float rootfs and fonts	engines/gp2x/sailfish/README.md
+66	Windows Phone 7	bundled	WP7 XNA runner, FNA/.NET, SDL and codecs; release source correspondence outstanding	engines/winphone/README.md
+67	Samsung bada	bundled	Marmalade S3E runner; separate native OSP experiment. Inspect Termux dependency/source closure	engines/bada/README.md
+68	Danger Hiptop / Sidekick	manual	Danger SDK system pack with simulator target, classes, runtime and matching LINK 1.3 maps for handset games	engines/hiptop/README.md
+69	Pimoroni PicoSystem	manual	16 KiB RP2040 boot ROM BIN; review floating-point routines independently of DERP core license	engines/picosystem/README.md
+70	SnowFish / STEP	bundled	SFA/TFA runtime and GNU Unifont; companion data can be game-specific	engines/snowfish/README.md
+71	Mythroad / Sky-Mobi MRP	conditional	Built-in MRP runtime; optional matching plug-ins imported by user	engines/mythroad/README.md
+72	Coolbar / CBE	bundled	CBE runtime and Unifont with pinned native dependencies	engines/coolbar/README.md
+73	In-Fusio ExEn	manual	ExEn V2 gensimu.exe (405504 B) for framework/font; optional 2048 B eeprom.dat; hash in engine record	engines/exen/README.md
+74	Letcool / SPMP8000	conditional	Built-in synthesizer; optional tonelib.bin from original firmware	engines/spmp8000/README.md
+75	LavaX	none	LavaX LAV or PAC with its game resources	engines/lavax/README.md
+76	BBK A-Series	manual	Matching A4980/A4988 8.BIN font and E.BIN OS	engines/bbk/README.md
+77	Wenquxing NC1020	manual	NC1020 obj_lu.bin system ROM and FLS flash image	engines/wqx/README.md
+78	Sharp Zaurus	manual	SL-C3000 SYSTC300.DBK NAND and complete HDD1 archive with factory seed	engines/zaurus/README.md
+79	LeapFrog Didj	manual	Firmware, Brio, Base_lib LFPs; Fonts/Avatar required for relevant game paths	engines/didj/README.md
+80	Leapster Explorer	conditional	Explorer shared Firmware Base LFP or LF/Base ZIP when game uses shared resources	engines/explorer/README.md
+81	BlackBerry 10	none	WebWorks BAR on embedded web host; native Cascades outside current coverage	docs/checks/2026-12-04-bb10.md
+82	Gamebuino META	none	SAMD21 game and its SD files; gm0 aggregate CC BY-NC-SA distribution issue separate	engines/gamebuinometa/README.md
+83	Tiny Arcade	none	TinyScreen+ host and SD game program	engines/tinyarcade/README.md
+84	Adobe Flash	none	Embedded desktop Flash runtime; SWF and its game resources	engines/flash/README.md
+85	Casio fx-9860G	bundled	fx-9860GII SH3/SH4 OS HLE fonts Spleen and Unifont; no OS image	engines/casio/README.md
+86	Casio Prizm / fx-CG	bundled	fx-CG10/20/50 color OS HLE fonts Spleen and Unifont; no OS image	engines/casio/README.md
+87	Motorola MotoEZX	bundled	E680 OABI Linux guest, rebuilt SDL 1.2.15 and toolchain/game-env libraries; exact input hashes in recipe	engines/gp2x/motoezx/README.md
+88	Motorola MotoMAGX	bundled	MotoMAGX ARM Linux guest and EABI libraries; verify library-by-library source correspondence	docs/checks/2026-12-04-motomagx.md
+89	TI-Nspire	manual	Matching CX-family boot ROM and Firebird NAND, optional CX II CAS .tcc2 for blank flash	engines/nspire/README.md
+90	Microsoft Zune HD	bundled	Dorado XNA homebrew runtime and .NET WASM; no Zune firmware	engines/zune/README.md
+planned-ipod-click-wheel	iPod Click Wheel	unresolved	Click-wheel game runtime; exact title/executable and model needed for boot acceptance	docs/checks/2026-12-04-ipod-click-wheel.md
+planned-rockit-twist	RockIt Twist	unresolved	Boot, console and system LFPs plus per-title runtime; no approved system bundle	docs/checks/2026-12-04-rockit-twist.md
+planned-playstation-mobile	PlayStation Mobile	unresolved	PSM runtime/SDK dependencies and permitted replacement to establish	docs/PLATFORM_ISSUES.md
+planned-native-windows-phone-8	native Windows Phone 8	unresolved	ARM native APPX WinRT ABI and Direct3D; distinct from WP7 XNA host	docs/checks/2026-12-04-winphone8.md
+planned-openpandora	OpenPandora	unresolved	ARM Linux guest, SDL and title-dependent libraries; host probe only	docs/checks/2026-12-04-openpandora.md
+planned-motorola-p2k	Motorola P2K	unresolved	ElfPack handset ABI/model and compatible firmware/runtime; deferred	docs/checks/2026-11-29-p2k.md

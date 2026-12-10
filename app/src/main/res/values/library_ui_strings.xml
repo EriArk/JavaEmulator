@@ -120,9 +120,11 @@
     <string name="platform_files_piece">System updater (.exe), kernel (all.bin), or a base flash image (.pfi).</string>
     <string name="platform_files_gp32">GP32 BIOS (.bin or ZIP) for encrypted cards and firmware boot. FXE games can boot directly.</string>
     <string name="platform_files_cybiko">Boot ROM and CyOS flash image for the same Classic or Xtreme model. Individual files or a ZIP.</string>
-    <string name="platform_files_gamate">A 4 KiB Gamate BIOS (BIT or UMC), raw or zipped.</string>
+    <string name="platform_files_gamate">Cartridges can use the built-in loader. Games that call factory services need a 4 KiB BIT or UMC BIOS (.bin or ZIP).</string>
     <string name="platform_files_gameking">GM-218 BIOS (gm218.bin) for GameKing or GM-220 BIOS (gm220.bin) for GameKing 3. ZIP files are supported.</string>
     <string name="platform_files_palm">A compatible Palm OS ROM. Tungsten E2 needs its matching NOR and NAND images.</string>
+    <string name="platform_files_psion">Choose the matching machine ROM when opening an EPOC32 game. Series 3 OPL runs without firmware in builds that include the OPL runtime.</string>
+    <string name="platform_files_espboy">Native BIN games need a 64 KiB ESP8266 silicon ROM. LGE games run directly.</string>
     <string name="platform_files_portfolio">Portfolio system and font ROMs: c101782-007.u4, c101781-007.u3, c101783-001a-01.u3 and hd61830.bin.</string>
     <string name="platform_files_hartung">Game Master BIOS (d78c11agf_e19.u1 or gmaster.zip).</string>
     <string name="platform_files_epoch">Game Pocket Computer BIOS (egpcboot.bin or gamepock.zip).</string>

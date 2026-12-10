@@ -4,6 +4,7 @@
  * See the component notices in bridge/src/main/assets/licenses.
  */
 #include "machine.h"
+#include <errno.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -25,8 +26,12 @@ typedef struct {
     bool serial_ready, unlocked, serial_failed;
 } Machine;
 static Machine m;
+static const uint8_t cartridge_boot[4096] = {
+#include "../boot/cartridge.inc"
+};
 static uint8_t bios[4096], *cart;
 static size_t cart_size;
+static bool builtin_boot;
 static uint32_t identity;
 static uint8_t joystick;
 /* Presentation state, measured from the first cartridge opcode fetch. */
@@ -48,10 +53,17 @@ void gamate_close(void) {
 bool gamate_open(const char *path, const char *boot) {
     gamate_close();
     FILE *f = fopen(boot, "rb");
+    builtin_boot = f == NULL;
+    if (f) {
+        bool ok = fread(bios, 1, sizeof(bios), f) == sizeof(bios) && fgetc(f) == EOF && !ferror(f);
+        fclose(f);
+        if (!ok) return false;
+    } else {
+        if (errno != ENOENT) return false;
+        memcpy(bios, cartridge_boot, sizeof(bios));
+    }
+    f = fopen(path, "rb");
     if (!f) return false;
-    bool ok = fread(bios, 1, sizeof(bios), f) == sizeof(bios) && fgetc(f) == EOF && !ferror(f);
-    fclose(f);
-    if (!ok || !(f = fopen(path, "rb"))) return false;
     long n = fseek(f, 0, SEEK_END) == 0 ? ftell(f) : -1;
     if (n >= 16384 && n <= 256 * 16384 && n % 16384 == 0 && fseek(f, 0, SEEK_SET) == 0) {
         cart = malloc(n);
@@ -183,6 +195,10 @@ size_t gamate_run(uint8_t keys, uint32_t *pixels, int16_t *audio) {
         else m.pins &= ~M6502_IRQ;
         m.pins = m6502_tick(&m.cpu,m.pins);
         uint16_t a = M6502_GET_ADDR(m.pins);
+        /* The bootstrap contains no BRK instructions. An opcode fetch from
+         * its empty ROM space means the cart needs a factory BIOS routine. */
+        if (builtin_boot && (m.pins & M6502_SYNC) && a >= 0xe000 && bios[a & 4095] == 0)
+            return 0;
         if (!cartridge_frames && (m.pins & M6502_SYNC) && a >= 0x6000 && a < 0xe000) cartridge_frames = 1;
         if (m.pins & M6502_RW) {
             uint8_t value = read_bus(a);

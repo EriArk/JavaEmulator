@@ -23,14 +23,12 @@ public final class GamateGameActivity extends HandheldActivity {
             saves = new File(StoragePaths.library(this),"gamate/data/" + id);
             Files.createDirectories(saves.toPath());
             prepareSession(new File(Config.getConfigsDir(),"gamate-" + id));
-            File bios = GamateLibrary.systemBios(this);
             if (game.length() == 4096) {
                 GamateLibrary.selectBios(this, game);
                 android.widget.Toast.makeText(this, "Gamate BIOS selected", android.widget.Toast.LENGTH_SHORT).show();
                 finish();
                 return;
             }
-            if (!bios.isFile()) throw new IOException("Import the 4 KiB Gamate BIOS (.bin or gamate.zip) from the Gamate tab, then open this game again.");
             if (!GamateCore.start(game.getPath(),saves.getPath())) throw new IOException("Could not start the Gamate cartridge.");
             sessionStarted(getIntent().getStringExtra("title"));
         } catch (IOException | LinkageError e) { fail(e.toString()); }
@@ -68,5 +66,8 @@ public final class GamateGameActivity extends HandheldActivity {
     @Override protected int width() { return 160; }
     @Override protected int height() { return 150; }
     @Override protected boolean artworkReady() { return GamateCore.artworkReady(); }
+    @Override protected String error() {
+        return GamateCore.needsBios() ? "This cartridge uses factory BIOS services. Import a 4 KiB BIT or UMC BIOS from the Gamate library, then reopen the game." : null;
+    }
     @Override protected boolean exited() { return GamateCore.exited(); }
 }

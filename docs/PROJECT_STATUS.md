@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Platform system files (2026-12-10)
+
+System-file setup now opens the selected platform’s installer from populated libraries. On Retroid, the local combined tester used the built-in Gamate bootstrap for XGomoku and X-T-Rex. Brick Blaster requires the optional factory BIOS. The inventory covers 90 shelves and six planned systems. [Inventory and verification](checks/2026-12-10-system-resources.md)
+
 ## Published and tester platform catalogue (2026-12-10)
 
 The README catalogue is checked against published shelf IDs and current tester availability. Replayed the Beta 5 build configs at the tagged revision and checked the combined tester configuration. Public ARM64 has 59 shelves, ARMv7 has two, and the combined tester adds 31 to the ARM64 set. [Inputs and verification commands](RELEASING.md#readme-platform-catalogue)
