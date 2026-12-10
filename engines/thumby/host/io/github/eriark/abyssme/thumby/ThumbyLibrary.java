@@ -30,8 +30,35 @@ public class ThumbyLibrary extends ManagedGameLibrary {
     }
 
     @Override protected String inspect(Context c, File file, String name, Properties info) throws IOException {
+        if (color && !circuitEntry && name.toLowerCase(Locale.ROOT).endsWith(".zip")) {
+            File unpacked = new File(file.getParentFile(), "native.uf2");
+            try (ZipFile archive = new ZipFile(file)) {
+                ZipEntry firmware = null;
+                boolean script = false;
+                for (ZipEntry entry : Collections.list(archive.entries())) {
+                    String member = entry.getName().toLowerCase(Locale.ROOT);
+                    if (entry.isDirectory() || member.startsWith("__macosx/")) continue;
+                    if (member.endsWith(".py")) script = true;
+                    if (member.endsWith(".uf2")) {
+                        if (firmware != null) { firmware = null; break; }
+                        firmware = entry;
+                    }
+                }
+                if (firmware != null && !script) {
+                    try (InputStream in = new BufferedInputStream(archive.getInputStream(firmware))) {
+                        BoardFirmware.checkColor(in);
+                    }
+                    try (InputStream in = archive.getInputStream(firmware)) { Files.copy(in, unpacked.toPath()); }
+                    name = new File(firmware.getName()).getName();
+                }
+            }
+            if (unpacked.isFile()) Files.move(unpacked.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        }
         if (color && !circuitEntry && name.toLowerCase(Locale.ROOT).endsWith(".uf2")) {
-            throw new IOException("This is board firmware. For Thumby Color, choose a MicroPython game (.py or ZIP).");
+            try (InputStream in = new BufferedInputStream(new FileInputStream(file))) { BoardFirmware.checkColor(in); }
+            info.setProperty("board", "rp2350");
+            info.setProperty("title", name.substring(0, name.length() - 4));
+            return SourceIdentity.sha256(file);
         }
         if (name.toLowerCase(Locale.ROOT).endsWith(".py")) {
             File packed = new File(file.getParentFile(), "script.zip");
@@ -86,9 +113,9 @@ public class ThumbyLibrary extends ManagedGameLibrary {
         } catch (IOException | RuntimeException e) { android.util.Log.d("Thumby", "Arcade preview unavailable", e); }
         finally { movie.delete(); }
     }
-    @Override protected String filename(Properties p) { return "game.zip"; }
+    @Override protected String filename(Properties p) { return p.containsKey("board") ? "firmware.uf2" : "game.zip"; }
     @Override protected int platformId(Properties p) { return color ? 31 : 30; }
     @Override protected String platformName(Properties p) { return color ? "Thumby Color" : "Thumby"; }
-    @Override protected String variant(Properties p) { return "MicroPython"; }
+    @Override protected String variant(Properties p) { return p.containsKey("board") ? "RP2350 firmware (experimental)" : "MicroPython"; }
     @Override protected int firstCardId() { return color ? -1070000000 : -1080000000; }
 }

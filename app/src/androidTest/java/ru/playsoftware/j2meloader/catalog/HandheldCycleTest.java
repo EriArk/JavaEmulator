@@ -1061,6 +1061,37 @@ public class HandheldCycleTest {
         assertNotEquals(identity, provider.install(sandbox, Uri.fromFile(game)).getPath());
     }
 
+    @Test public void nativeBoardFirmwareImportsAndKeepsItsIdentity() throws Exception {
+        File dir = new File(files, "nativeboards");
+        File esp = new File(dir, "ESPboy_Formula1.bin"), color = new File(dir, "ThumbyColor_Formula1.uf2");
+        Assume.assumeTrue(esp.isFile() && color.isFile());
+        Context sandbox = isolated(new File(work, "boards"));
+        for (File game : Arrays.asList(esp, color)) {
+            int shelf = game.equals(esp) ? 32 : 31;
+            Uri uri = Uri.fromFile(game);
+            assertEquals(Collections.singleton(shelf), HandheldFormat.detect(c, uri, game.getName()));
+            ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(shelf);
+            String id = SourceIdentity.sha256(game);
+            String card = provider.install(sandbox, uri).getPath();
+            assertTrue(card.endsWith("/" + id));
+            assertEquals(card, provider.install(sandbox, uri).getPath());
+        }
+        byte[] bad = Files.readAllBytes(esp.toPath());
+        Arrays.fill(bad, 12, 16, (byte) 0xff);
+        assertThrows(IOException.class, () -> BoardFirmware.checkEsp(bad));
+        byte[] uf2 = Files.readAllBytes(color.toPath());
+        assertThrows(IOException.class, () -> BoardFirmware.checkColor(new ByteArrayInputStream(uf2, 0, uf2.length - 512)));
+        uf2[512 + 28] = 0x56;
+        assertThrows(IOException.class, () -> BoardFirmware.checkColor(new ByteArrayInputStream(uf2)));
+        // Optional maintainer device run installs these exact fixtures through the actual providers.
+        if ("true".equals(InstrumentationRegistry.getArguments().getString("installBoardFixtures"))) {
+            ExternalLibrary.PackageProvider board = ExternalLibrary.packageProvider(32);
+            board.installSystemFile(c, Uri.fromFile(new File(dir, "silicon.rom")), null);
+            board.install(c, Uri.fromFile(esp));
+            ExternalLibrary.packageProvider(31).install(c, Uri.fromFile(color));
+        }
+    }
+
     @Test public void espboyPackedAndRawGamesShareAProgramAndPreserveIcon() throws Exception {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.ESPBOY_PROBE);
         Context sandbox = isolated(new File(work, "espboy-library"));

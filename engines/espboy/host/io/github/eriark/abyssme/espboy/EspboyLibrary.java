@@ -5,6 +5,10 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import java.io.*;
 import java.nio.file.Files;
+import android.net.Uri;
+import android.util.AtomicFile;
+import io.github.eriark.abyssme.storage.StoragePaths;
+import ru.playsoftware.j2meloader.catalog.BoardFirmware;
 import java.util.*;
 import java.util.zip.*;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
@@ -27,7 +31,7 @@ public final class EspboyLibrary extends ManagedGameLibrary {
                     else if (path.endsWith(".bin")) raw.add(e);
                 }
                 List<ZipEntry> games = packed.isEmpty() ? raw : packed;
-                if (games.size()!=1) throw new IOException("Choose one ESPboy LGE game");
+                if (games.size()!=1) throw new IOException("Choose one ESPboy BIN or LGE game");
                 ZipEntry e=games.get(0);
                 try (InputStream in = zip.getInputStream(e)) {
                     input = readGame(in, e.getSize());
@@ -38,6 +42,13 @@ public final class EspboyLibrary extends ManagedGameLibrary {
             try (InputStream in = Files.newInputStream(file.toPath())) {
                 input = readGame(in, file.length());
             }
+        }
+        if (BoardFirmware.espHeader(input)) {
+            BoardFirmware.checkEsp(input);
+            Files.write(file.toPath(), input);
+            info.setProperty("board", "esp8266");
+            info.setProperty("title", name.replaceFirst("(?i)\\.bin$", ""));
+            return SourceIdentity.sha256(file);
         }
         boolean header = LgeProgram.hasHeader(input);
         LgeProgram game=new LgeProgram(input, header || name.toLowerCase(Locale.ROOT).endsWith(".lge"));
@@ -79,27 +90,38 @@ public final class EspboyLibrary extends ManagedGameLibrary {
     }
     private static byte[] readGame(InputStream in, long size) throws IOException {
         DataInputStream stream = new DataInputStream(in);
-        if (size > LgeProgram.MEMORY) {
-            byte[] header = new byte[16];
-            stream.readFully(header);
-            if ((header[0] & 255) == 0xe9 && (header[1] & 255) >= 1 && (header[1] & 255) <= 16
-                    && header[7] == 0x40 && (header[6] == 0x10 || header[6] == 0x20)
-                    && (header[11] == 0x40 || header[11] == 0x3f)) {
-                throw new IOException("This is ESP8266 board firmware. For ESPboy, choose a Little Game Engine game (.lge or raw LGE .bin).");
-            }
-            if (size > 3L * LgeProgram.MEMORY + 255) throw new IOException("Invalid LGE program size");
-            byte[] data = Arrays.copyOf(header, (int)size);
-            stream.readFully(data, header.length, data.length - header.length);
-            return data;
-        }
-        if (size <= 0) throw new IOException("Invalid LGE program size");
+        if (size <= 0 || size > BoardFirmware.ESP_LIMIT) throw new IOException("Invalid ESPboy image size");
         byte[] data = new byte[(int)size];
         stream.readFully(data);
         return data;
     }
+    static File siliconRom(Context context) {
+        return new File(StoragePaths.library(context), "espboy/system/esp8266.rom");
+    }
+
+    @Override public void installSystemFile(Context context, Uri uri, String model) throws IOException {
+        byte[] rom = new byte[65536];
+        try (InputStream source = context.getContentResolver().openInputStream(uri)) {
+            if (source == null) throw new IOException("Cannot open ESP8266 ROM");
+            new DataInputStream(source).readFully(rom);
+            if (source.read() != -1) throw new IOException("Choose the 64 KiB ESP8266 silicon ROM");
+        }
+        try {
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(rom);
+            if (!new java.math.BigInteger(1, digest).toString(16).equals(
+                    "32f199bf10da9a08c6c4e1b556b29c7606656b8a6d04e4f17d5afa74e5d98c68"))
+                throw new IOException("Unrecognized ESP8266 silicon ROM");
+        } catch (java.security.NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }
+        File target = siliconRom(context);
+        Files.createDirectories(target.getParentFile().toPath());
+        AtomicFile image = new AtomicFile(target);
+        FileOutputStream out = image.startWrite();
+        try { out.write(rom); image.finishWrite(out); }
+        catch (IOException e) { image.failWrite(out); throw e; }
+    }
     @Override protected String filename(Properties p) { return "program.bin"; }
     @Override protected String platformName(Properties p) { return "ESPboy"; }
     @Override protected int platformId(Properties p) { return 32; }
-    @Override protected String variant(Properties p) { return "Little Game Engine"; }
+    @Override protected String variant(Properties p) { return p.containsKey("board") ? "ESP8266 firmware (experimental)" : "Little Game Engine"; }
     @Override protected int firstCardId() { return -1060000000; }
 }

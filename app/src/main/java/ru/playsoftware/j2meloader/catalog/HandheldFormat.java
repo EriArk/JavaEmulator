@@ -67,7 +67,10 @@ public final class HandheldFormat {
         if (BuildConfig.LAVAX_PROBE && LavaPackage.extension(s)) return 75;
         if (BuildConfig.CASIO_PROBE && s.endsWith(".g3a")) return 86;
         if (BuildConfig.CASIO_PROBE && s.endsWith(".g1a")) return 85;
-        if (BuildConfig.PICOSYSTEM_PROBE && s.endsWith(".uf2")) return 69;
+        if (s.endsWith(".uf2")) {
+            if (BuildConfig.PICOSYSTEM_PROBE) return 69;
+            if (BuildConfig.THUMBY_COLOR_PROBE) return 31;
+        }
         if (BuildConfig.HIPTOP_PROBE && s.endsWith(".bndl")) return 68;
         if (BuildConfig.BLACKBERRY_PROBE && s.endsWith(".cod")) return 60;
         if (BuildConfig.GNEX_PROBE && s.endsWith(".sgs")) return 59;
@@ -178,7 +181,18 @@ public final class HandheldFormat {
     static Set<Integer> detect(Context c, Uri uri, String name, Set<Integer> suggestions) throws IOException {
         Set<Integer> result=new LinkedHashSet<>();
         String s=name.toLowerCase(Locale.ROOT);
+        if ((BuildConfig.THUMBY_COLOR_PROBE && s.endsWith(".uf2"))
+                || (BuildConfig.ESPBOY_PROBE && s.endsWith(".bin"))) {
+            try (InputStream in = c.getContentResolver().openInputStream(uri)) {
+                if (in != null) {
+                    byte[] header = prefix(in, 32);
+                    if (s.endsWith(".uf2") && BoardFirmware.colorHeader(header)) return Collections.singleton(31);
+                    if (s.endsWith(".bin") && BoardFirmware.espHeader(header)) return Collections.singleton(32);
+                }
+            }
+        }
         int platform=platform(s);
+        if (s.endsWith(".uf2") && platform == 31) return Collections.emptySet();
         if (BuildConfig.MOTOEZX_PROBE && MotoEzxPackage.extension(s)) {
             try (InputStream in = c.getContentResolver().openInputStream(uri)) {
                 if (MotoEzxPackage.matches(in)) return Collections.singleton(MotoEzxPackage.SHELF);
@@ -383,6 +397,12 @@ public final class HandheldFormat {
                                 if (shelf != 0) id = shelf;
                             }
                         }
+                        if (BuildConfig.THUMBY_COLOR_PROBE && p.endsWith(".uf2")) {
+                            try (InputStream in = zip.getInputStream(e)) {
+                                if (BoardFirmware.colorHeader(prefix(in, 32))) id = 31;
+                                else if (id == 31) continue;
+                            }
+                        }
                         if (id == 69) try (InputStream in = zip.getInputStream(e)) {
                             if (!PicoSystemUf2.matches(in, e.getSize())) continue;
                         }
@@ -577,6 +597,7 @@ public final class HandheldFormat {
     }
     private static int cartridgeOrFirmware(InputStream in, byte[] header, long length) throws IOException {
         if (BuildConfig.SPMP8000_PROBE && SpmpPackage.matches(header, length)) return 74;
+        if (BuildConfig.ESPBOY_PROBE && BoardFirmware.espHeader(header)) return 32;
         if (BuildConfig.ESPBOY_PROBE && header.length >= 5 && header[0]=='l' && header[1]=='g' && header[2]=='e') return 32;
         if (BuildConfig.GAMEKING_PROBE && (length == 4096 || length < 0) && hartungBootVector(header)) return 28;
         if (BuildConfig.GAMEKING_PROBE && (epochBootRom(header, length) || epochCartridge(header, length))) return 29;

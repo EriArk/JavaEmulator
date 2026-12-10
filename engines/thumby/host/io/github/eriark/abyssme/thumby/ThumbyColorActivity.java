@@ -10,11 +10,11 @@ import java.util.*;
 import java.util.zip.*;
 import org.json.*;
 import ru.playsoftware.j2meloader.catalog.ThumbyPackage;
-import ru.playsoftware.j2meloader.handheld.PackagedWebActivity;
+import ru.playsoftware.j2meloader.handheld.BoardWebActivity;
 import ru.playsoftware.j2meloader.input.GameMenuDialog;
 import static javax.microedition.lcdui.Canvas.*;
 
-public class ThumbyColorActivity extends PackagedWebActivity {
+public class ThumbyColorActivity extends BoardWebActivity {
     private ZipFile zip;
     private final List<ZipEntry> files = new ArrayList<>();
     private byte[] manifest;
@@ -35,6 +35,7 @@ public class ThumbyColorActivity extends PackagedWebActivity {
         File card = new File(root, "packages/" + id);
         Properties info = new Properties();
         try (InputStream in = new FileInputStream(new File(card, "card.properties"))) { info.load(in); }
+        if ("rp2350".equals(info.getProperty("board"))) return startBoard(new File(card, "firmware.uf2"), null);
         zip = new ZipFile(new File(card, "game.zip"));
         ThumbyPackage game = ThumbyPackage.read(zip, true, info.getProperty("directory", "main"), engine().equals("pewpew") || engine().equals("picopad"));
         files.addAll(game.files.values());
@@ -45,6 +46,7 @@ public class ThumbyColorActivity extends PackagedWebActivity {
     }
 
     @Override protected InputStream openResource(String path) throws IOException {
+        if (boardRunning()) return boardResource(path);
         if (path.equals("/game.json")) return new ByteArrayInputStream(manifest);
         if (path.equals("/saved.json")) {
             try { return save.openRead(); }
@@ -73,7 +75,7 @@ public class ThumbyColorActivity extends PackagedWebActivity {
                 case "color-save-end":
                     if (pending == null) throw new IOException("Missing save transaction");
                     save.finishWrite(pending); pending = null; break;
-                default: return false;
+                default: return super.gamePrompt(message, value, result);
             }
             result.confirm("ok");
         } catch (IOException e) {
@@ -84,6 +86,7 @@ public class ThumbyColorActivity extends PackagedWebActivity {
         return true;
     }
     @Override protected void key(int code, boolean down) {
+        if (boardRunning()) { boardKey(code, down); return; }
         int mask;
         switch (code) {
             case KEY_FIRE: mask = 1; break;

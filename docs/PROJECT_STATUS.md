@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ESPboy and Thumby Color native Formula 1 (2026-12-10)
+
+The local combined ARM64 tester can import the original ESPboy BIN and Thumby Color UF2 on their existing shelves. ESPboy requires a player-supplied silicon ROM. Native board compatibility is experimental. [Retroid checks, audio and flash persistence](checks/2026-12-10-native-boards.md)
+
 ## ExEn South Park (2026-12-10)
 
 South Park reaches Kenny Cow Dodge in the public ARM64 configuration on a phone emulator and in the combined tester on Retroid. A saved level resumed after a cold launch on Retroid. A stalled icon decoder now has a three-second deadline. These changes are in source and local candidates. [Device, audio and recovery checks](checks/2026-12-10-exen-south-park.md)

@@ -1,0 +1,90 @@
+--- a/src/cpu.c
++++ b/src/cpu.c
+@@ -1732,8 +1732,8 @@
+     memset(spinlocks, 0, sizeof(spinlocks));
+     memset(shared_ram, 0, sizeof(shared_ram));
+
+-    /* Reset Core 1 bootrom launch state machine */
+-    core1_bootrom.waiting_for_launch = 0;
++    /* The powered-on secondary core waits in the ROM launch protocol. */
++    core1_bootrom.waiting_for_launch = 1;
+     core1_bootrom.launch_count = 0;
+
+     /* Initialize dispatch table if needed */
+--- a/src/spi.c
++++ b/src/spi.c
+@@ -209,7 +209,14 @@
+     }
+ }
+
++#include "gpio.h"
++#include "panel.h"
+ void spi_write32(int spi_num, uint32_t offset, uint32_t val) {
++    if (spi_num == 0 && offset == SPI_SSPDR) {
++        int dc = (gpio_state.gpio_out >> 16) & 1;
++        if ((spi_state[0].cr0 & 15) >= 8) panel_byte(dc, val >> 8);
++        panel_byte(dc, val);
++    }
+     spi_state_t *s = &spi_state[spi_num];
+
+     switch (offset) {
+--- a/include/emulator.h
++++ b/include/emulator.h
+@@ -32,7 +32,7 @@
+ #define FLASH_SIZE_4MB  (4 * 1024 * 1024)    /* RP2350: 4 MB XIP flash (Pico 2 default) */
+ #define FLASH_SIZE_16MB (16 * 1024 * 1024)   /* RP2350: 16 MB max */
+ #define FLASH_SIZE_MAX  FLASH_SIZE_16MB      /* Max static allocation */
+-#define FLASH_SIZE      FLASH_SIZE_2MB       /* Default (RP2040 compat) */
++#define FLASH_SIZE      FLASH_SIZE_16MB      /* Thumby Color physical XIP extent */
+ #define RAM_BASE        0x20000000
+ #define RAM_SIZE        (264 * 1024)         /* 264 KB on-chip SRAM */
+ #define RAM_TOP         (RAM_BASE + RAM_SIZE)
+--- a/src/membus.c
++++ b/src/membus.c
+@@ -1046,7 +1046,20 @@
+     return status;
+ }
+
++/* RP2350 SIO doorbells are banked per core. OUT addresses the peer, IN the caller. */
++static uint8_t board_doorbells[2];
++static int board_doorbell_address(uint32_t addr) {
++    return membus_rp2350_mode && addr >= SIO_BASE + 0x180 && addr <= SIO_BASE + 0x18c;
++}
++
+ static void sio_write32(uint32_t offset, uint32_t val) {
++    if (board_doorbell_address(SIO_BASE + offset)) {
++        int target = sio_current_core() ^ (offset < 0x188);
++        if (offset & 4) board_doorbells[target] &= ~(uint8_t)val;
++        else board_doorbells[target] |= (uint8_t)val;
++        if (board_doorbells[target]) nvic_bit_set(nvic_states[target].pending, 26);
++        return;
++    }
+     /* GPIO offsets in SIO space - delegate to gpio module.
+      * NOTE: 0x10-0x2C are OUT/OUT_SET/OUT_CLR/OUT_XOR and OE aliases;
+      * they must reach gpio_write32, not fall into the switch below
+@@ -1094,6 +1107,8 @@
+ }
+
+ static uint32_t sio_read32(uint32_t offset) {
++    if (board_doorbell_address(SIO_BASE + offset))
++        return board_doorbells[sio_current_core() ^ (offset < 0x188)];
+     int core_id = sio_current_core();
+     uint32_t val = 0;
+
+@@ -1279,7 +1294,7 @@
+     }
+
+     /* SIO core-local registers */
+-    if (addr >= SIO_BASE && addr < SIO_BASE + 0x100) {
++    if ((addr >= SIO_BASE && addr < SIO_BASE + 0x100) || board_doorbell_address(addr)) {
+         sio_write32(addr - SIO_BASE, val);
+         return;
+     }
+@@ -1914,6 +1929,6 @@
+     }
+
+     /* SIO core-local registers */
+-    if (addr >= SIO_BASE && addr < SIO_BASE + 0x100) {
++    if ((addr >= SIO_BASE && addr < SIO_BASE + 0x100) || board_doorbell_address(addr)) {
+         return sio_read32(addr - SIO_BASE);
+     }

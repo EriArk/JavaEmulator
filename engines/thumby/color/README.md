@@ -6,6 +6,8 @@ The worker presents a 128 × 128 RGB565 framebuffer, polls nine digital inputs, 
 
 Game writes under the installed game directory and the engine's save directory are kept in an atomic per-game file under `thumby_color/data`. The shared library backup includes these changes. The original game package remains available for reimport.
 
+The same shelf can also launch native RP2350 Cortex-M33 UF2 images through a separate board runtime. [Native firmware setup](../../boards/README.md)
+
 ## Building the private host
 
 Prepare the [original Thumby resources](../README.md) and activate Emscripten 3.1.68. The script checks out the pinned MicroPython fork and engine submodules. Pass dedicated source and staging directories as optional arguments. Generated runtime files, Android builds and arcade games stay outside Git.

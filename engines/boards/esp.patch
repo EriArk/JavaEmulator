@@ -1,0 +1,21 @@
+--- a/src/esp8266/esp8266_wifi_dma.cpp
++++ b/src/esp8266/esp8266_wifi_dma.cpp
+@@ -1,3 +1,4 @@
++#include <cstdio>
+ #include "esp8266/esp8266_wifi_dma.h"
+ #include "esp8266/esp8266_wdev.h"
+ #include "esp/esp_state.h"
+--- a/src/esp/esp_machine.h
++++ b/src/esp/esp_machine.h
+@@ -67,6 +67,11 @@
+     u64 instructions() const { return cpu_instructions()+rom_calls_; }
+     u64 rom_calls() const { return rom_calls_; }
+     u64 elapsed_us() const;
++    void advance_board_us(unsigned us) {
++        u64 cycles = (u64)us * cpu_mhz_;
++        clock_skipped_cycles_ += cycles;
++        advance_clocked_cores(cycles);
++    }
+     bool set_xtal_frequency(unsigned mhz);
+     unsigned xtal_frequency() const { return xtal_mhz_; }
+     bool set_psram_size(unsigned bytes);

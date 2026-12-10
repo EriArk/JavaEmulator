@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Native Formula 1 on ESPboy and Thumby Color
+
+**Public source and local combined ARM64 tester.** Added offline ESP8266 and RP2350 board runtimes, native firmware import and per-game flash storage. The existing LGE and Python game paths passed regression tests. [Device checks and limits](docs/checks/2026-12-10-native-boards.md)
+
 ## 2026-12-10 — South Park and ExEn library recovery
 
 **Public source.** Verified South Park gameplay in both ARM64 configurations and cold save-state loading on Retroid. Added a deadline for native icon decoding and validated the complete resource flags table during EXN recognition. [Verification](docs/checks/2026-12-10-exen-south-park.md)

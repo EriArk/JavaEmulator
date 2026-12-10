@@ -4,6 +4,8 @@ The optional Android host runs the LGE virtual machine, its 128 × 128 indexed d
 
 The game ID is the SHA-256 of the decoded bytecode. Raw, packed and ZIP copies share settings and guest EEPROM progress. The stored cartridge retains an LGE header for recognition when copied out of the library. The 24 × 16 header icon supplies library artwork. The standard Android game menu provides display settings, remapping, touch layouts and controller profiles. The physical ACT and ESC buttons correspond to LGE A and B. LFT and RGT provide Select and Start. Guest EEPROM writes use the shared per-game atomic storage bridge and travel with the library backup.
 
+The same shelf can also launch an ESP8266 Arduino BIN with the optional native board runtime and a locally installed 64 KiB silicon ROM. [Native firmware setup](../boards/README.md)
+
 ## Private build
 
 Stage the SDK's VM, bitmap font and sound implementation at the pinned revision before enabling the debug host. The staging script copies the SDK license into the APK. The device game catalog is a separate test input.

@@ -691,8 +691,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 models.action("Classic (v1)", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "classic"); });
                 models.action("Xtreme", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "xtreme"); });
             } else pickHandheldFiles(id, true, null);
-        }).setEnabled(hint != R.string.platform_no_system);
-        dialog.message(getString(hint));
+        }).setEnabled(id == 32 || hint != R.string.platform_no_system);
+        dialog.message(id == 32 ? "ESP8266 silicon ROM (64 KiB) for native BIN games. LGE games run directly." : getString(hint));
     }
 
     private void pickBbkFirmware() {
@@ -744,7 +744,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         } else if (!platformHome && platform == 76) {
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); pickBbkFirmware(); });
-        } else if (!platformHome && (platform == 30 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73 || platform == 74 || platform == 77 || platform == 78 || platform == 79 || platform == 80 || platform == 89)) {
+        } else if (!platformHome && (platform == 30 || platform == 32 || platform == 41 || platform == 43 || platform == 52 || platform == 53 || platform == 59 || platform == 62 || platform == 68 || platform == 69 || platform == 71 || platform == 73 || platform == 74 || platform == 77 || platform == 78 || platform == 79 || platform == 80 || platform == 89)) {
             int selectedPlatform = platform;
             dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
                     () -> { dialog.dismiss(); pickHandheldFiles(selectedPlatform, true, null); });
@@ -1883,8 +1883,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 37 ? getString(R.string.library_microvision_import_hint)
 				: platform == 36 ? getString(R.string.library_makecode_import_hint)
 				: platform == 35 ? getString(R.string.library_tizen_import_hint)
-				: platform == 32 ? getString(R.string.library_espboy_import_hint)
-				: platform == 31 ? getString(R.string.library_thumby_color_import_hint)
+				: platform == 32 ? getString(R.string.library_espboy_import_hint) + " Native ESP8266 BIN support is experimental."
+				: platform == 31 ? getString(R.string.library_thumby_color_import_hint) + " Native RP2350 M33 UF2 support is experimental."
 				: platform == 28 ? getString(R.string.library_hartung_import_hint)
 				: platform == 29 ? getString(R.string.library_epoch_import_hint)
 				: platform == 24 ? getString(R.string.library_iphone_import_hint)
