@@ -135,6 +135,7 @@ export fn exen_icon(path: [*:0]const u8, out: [*]u32, capacity: usize) usize {
             defer a.free(scratch);
             var mem = std.heap.FixedBufferAllocator.init(scratch);
             const image = exen.png.decodePngToAbgr(mem.allocator(), chunk, off) catch continue;
+            if (image.pixels.len != w * h) continue;
             out[0] = @intCast(w);
             out[1] = @intCast(h);
             for (image.pixels, 0..) |c, j| out[j + 2] = (c & 0xff00ff00) | ((c & 255) << 16) | ((c >> 16) & 255);

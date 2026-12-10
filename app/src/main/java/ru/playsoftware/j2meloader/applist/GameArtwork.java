@@ -3,6 +3,7 @@ package ru.playsoftware.j2meloader.applist;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.ImageDecoder;
 import android.util.AtomicFile;
 
 import java.io.ByteArrayOutputStream;
@@ -154,12 +155,26 @@ public final class GameArtwork {
         BitmapFactory.Options bounds = new BitmapFactory.Options();
         bounds.inJustDecodeBounds = true;
         BitmapFactory.decodeByteArray(bytes, 0, bytes.length, bounds);
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0
-                || (long) bounds.outWidth * bounds.outHeight > MAX_PIXELS) throw new IOException("Invalid image");
-        Bitmap decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
-        if (decoded == null) throw new IOException("Invalid image");
-        decoded.recycle();
-        write(new File(directory, icon ? USER_ICON : USER_COVER), bytes);
+        int width = bounds.outWidth, height = bounds.outHeight;
+        if (width <= 0 || height <= 0 || (long) width * height > 100_000_000L)
+            throw new IOException("Invalid artwork dimensions");
+        int edge = Math.max(width, height);
+        File target = new File(directory, icon ? USER_ICON : USER_COVER);
+        Bitmap decoded = ImageDecoder.decodeBitmap(ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes)),
+                (decoder, info, source) -> {
+                    decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
+                    if (edge > 1024) {
+                        int w = info.getSize().getWidth(), h = info.getSize().getHeight();
+                        decoder.setTargetSize(Math.max(1, Math.round(w * (1024f / edge))),
+                                Math.max(1, Math.round(h * (1024f / edge))));
+                    }
+                });
+        try {
+            if (edge <= 1024 && "image/png".equals(bounds.outMimeType)) write(target, bytes);
+            else writeBitmap(target, decoded);
+        } finally {
+            decoded.recycle();
+        }
     }
 
     public static void writeBitmap(File file, Bitmap image) throws IOException {

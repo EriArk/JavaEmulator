@@ -1,5 +1,6 @@
 package io.github.eriark.abyssme.symbian;
 
+import ru.playsoftware.j2meloader.ui.MenuLayout;
 import android.app.Application;
 import android.app.Dialog;
 import android.content.*;
@@ -82,7 +83,7 @@ public final class SymbianImportDialog extends DialogFragment implements Additio
             try {
                 File staged = model.transfer();
                 try {
-                    context.startActivity(new Intent(context, SymbianActivity.class)
+                    context.startActivity(MenuLayout.systemFilesIntent(context)
                             .putExtra("symbian.importFile", staged.getName())
                             .putExtra("symbian.importName", SymbianFiles.name(context, uri)));
                 } catch (RuntimeException error) { Files.deleteIfExists(staged.toPath()); throw error; }

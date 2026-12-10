@@ -5,6 +5,7 @@
 
 package ru.playsoftware.j2meloader.settings;
 
+import ru.playsoftware.j2meloader.ui.MenuLayout;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -107,7 +108,11 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 			Preference systems = new Preference(requireContext()); systems.setKey("pref_system_files");
 			systems.setTitle(R.string.settings_system_files); systems.setSummary(R.string.settings_system_files_summary);
 			systems.setIcon(R.drawable.ic_setting_folder); systems.setLayoutResource(R.layout.preference_compact);
-			systems.setOrder(0); systems.setIntent(new Intent().setClassName(requireContext(), "io.github.eriark.abyssme.symbian.SymbianActivity"));
+			systems.setOrder(0);
+			systems.setOnPreferenceClickListener(preference -> {
+				startActivity(MenuLayout.systemFilesIntent(requireContext()));
+				return true;
+			});
 			getPreferenceScreen().addPreference(systems);
 		}
 		androidx.preference.SwitchPreferenceCompat screenshot = findPreference(

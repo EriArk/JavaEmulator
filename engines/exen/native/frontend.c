@@ -184,6 +184,8 @@ JNIEXPORT jintArray JNICALL JNI_METHOD(icon)(JNIEnv *env,jclass cls,jstring file
     uint32_t *buf=malloc(cap*sizeof(*buf));
     size_t n=buf ? exen_icon(path,buf,cap) : 0;
     (*env)->ReleaseStringUTFChars(env,file,path);
+    if (n < 2 || n > cap || !buf[0] || buf[0] > 512 || !buf[1] || buf[1] > 512
+            || n != 2 + (size_t)buf[0] * buf[1]) n = 0;
     jintArray result=n ? (*env)->NewIntArray(env,n) : NULL;
     if (result) (*env)->SetIntArrayRegion(env,result,0,n,(const jint *)buf);
     free(buf);

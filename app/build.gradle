@@ -435,6 +435,7 @@ dependencies {
 dependencies { implementation project(':storage-core') }
 
 if (providers.gradleProperty('platformRelease').orNull == 'true') {
+    android.sourceSets.main.res.srcDir file('src/platformRelease/res')
     android.variantFilter { variant -> variant.ignore = variant.flavors*.name != ['fdroid'] }
     ['PLAYDATE_PROBE', 'TIZEN_PROBE', 'LAVAX_PROBE', 'JSKY_PROBE', 'MAKECODE_PROBE',
      'DOJA_PROBE', 'EZPLUS_PROBE', 'HIPTOP_PROBE', 'EXEN_PROBE', 'SPMP8000_PROBE',

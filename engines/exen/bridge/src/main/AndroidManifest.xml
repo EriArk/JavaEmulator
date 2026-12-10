@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
+        <provider android:name="io.github.eriark.abyssme.exen.ExenArtworkProvider"
+            android:authorities="${applicationId}.exen.artwork"
+            android:exported="false" android:process=":exen_artwork" />
         <activity android:name="io.github.eriark.abyssme.exen.ExenActivity"
             android:exported="false" android:process=":exen"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>

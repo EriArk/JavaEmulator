@@ -19,7 +19,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import ru.playsoftware.j2meloader.input.GameMenuDialog;
 import ru.playsoftware.j2meloader.R;
-import ru.playsoftware.j2meloader.BuildConfig;
 
 /** Opt-in environment/session prototype. It does not expose arbitrary host paths. */
 public final class SymbianActivity extends Activity implements Emulator.Host, InputManager.InputDeviceListener,
@@ -82,7 +81,6 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
         super.onCreate(saved);
         if (ru.playsoftware.j2meloader.storage.StorageActivity.guard(this)) return;
         ru.playsoftware.j2meloader.ui.AppPalette.apply(this);
-        if (!BuildConfig.HANDHELD_MODE) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
         catalog = new SystemFileCatalog(this);
         if (saved != null) backupSystem = saved.getString("backupSystem");
         libraryIndex = new SymbianLibraryIndex(this);
@@ -260,7 +258,7 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
         page.addView(progressBar,new LinearLayout.LayoutParams(-1,dp(4)));
         if (directLaunch) {
             action(page, getString(R.string.system_library), this::finish);
-            setContentView(page); ru.playsoftware.j2meloader.ui.MenuLayout.apply(this, page); hideBars();
+            setContentView(page); ru.playsoftware.j2meloader.ui.MenuLayout.applySystemFiles(this, page); hideBars();
             return;
         }
         ScrollView scroll = new ScrollView(this);
@@ -288,7 +286,7 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
             }
         });
         action(page, getString(R.string.system_library), this::finish);
-        setContentView(page); ru.playsoftware.j2meloader.ui.MenuLayout.apply(this, page);
+        setContentView(page); ru.playsoftware.j2meloader.ui.MenuLayout.applySystemFiles(this, page);
         hideBars();
     }
     private void savedComponents() {
@@ -855,7 +853,7 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
         });
         status=view.status; progressBar=view.progress;
         archiveView=view;
-        setContentView(view); ru.playsoftware.j2meloader.ui.MenuLayout.apply(this, view); hideBars();
+        setContentView(view); ru.playsoftware.j2meloader.ui.MenuLayout.applySystemFiles(this, view); hideBars();
     }
     private void archiveItem(ArchiveBatch.Item item,boolean started) {
         GameMenuDialog menu=dialog(item.label());
@@ -1425,7 +1423,7 @@ public final class SymbianActivity extends Activity implements Emulator.Host, In
         resumed = true;
         if (!running) {
             android.view.ViewGroup content = findViewById(android.R.id.content);
-            ru.playsoftware.j2meloader.ui.MenuLayout.apply(this, content.getChildAt(0));
+            ru.playsoftware.j2meloader.ui.MenuLayout.applySystemFiles(this, content.getChildAt(0));
         }
         onAppLanguageChanged();
         if (running && attached && !menuOpen && !closing) Emulator.pauseSession(false);

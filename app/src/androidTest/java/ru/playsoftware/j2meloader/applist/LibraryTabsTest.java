@@ -52,6 +52,15 @@ public class LibraryTabsTest {
         } finally { p.edit().clear().commit(); }
     }
 
+    @Test public void everyEnabledShelfHasReadableArt() {
+        for (int id = 1; id < LibraryQuery.PLATFORMS.length; id++) {
+            if (!LibraryNavigation.available(id)) continue;
+            int drawable = PlatformGridView.stickerResource(context, id);
+            assertNotEquals(LibraryQuery.PLATFORMS[id], 0, drawable);
+            assertNotNull(context.getDrawable(drawable));
+        }
+    }
+
     @Test public void platformHomePrecedesLibraryAndCanBeDisabled() {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         try (LibraryPreferencesSnapshot snapshot = new LibraryPreferencesSnapshot(context)) {

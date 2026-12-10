@@ -19,6 +19,7 @@ public final class SailfishRpm {
     private final int offset;
     public final String arch;
     public final Properties desktop = new Properties();
+    private static final Pattern QT_QUICK = Pattern.compile("(?m)^\\s*import[ \\t]+QtQuick(?:[.\\s]|$)");
     private final Map<String,String> qml = new HashMap<>();
     private final Set<String> paths = new HashSet<>();
     private final Map<String,byte[]> icons = new LinkedHashMap<>();
@@ -41,10 +42,15 @@ public final class SailfishRpm {
         int count = in.readInt(), size = in.readInt();
         if (count < 0 || count > 65536 || size < 0 || size > MAX_HEADER)
             throw new IOException("Invalid RPM header length");
+        long endOfHeader = in.getFilePointer() + 16L * count + size;
+        if (endOfHeader > in.length()) throw new EOFException("Truncated RPM header");
+        if (!main) {
+            in.seek(endOfHeader);
+            return "";
+        }
         byte[] index = new byte[count*16], store = new byte[size];
         in.readFully(index);
         in.readFully(store);
-        if (!main) return "";
         ByteBuffer tags = ByteBuffer.wrap(index);
         while (tags.hasRemaining()) {
             int tag = tags.getInt(), type = tags.getInt(), start = tags.getInt(), items = tags.getInt();
@@ -67,7 +73,7 @@ public final class SailfishRpm {
             input.reset();
             if (new String(magic,StandardCharsets.US_ASCII).startsWith("07070")) return input;
             return new CompressorStreamFactory(false,65536).createCompressorInputStream(input);
-        } catch (CompressorException | IOException e) {
+        } catch (CompressorException | IOException | LinkageError e) {
             stream.close();
             throw new IOException("Unsupported RPM payload compression", e);
         }
@@ -163,6 +169,10 @@ public final class SailfishRpm {
                     }
                 }
             }
+        }
+        for (Map.Entry<String, String> component : qml.entrySet()) {
+            if (component.getKey().startsWith(prefix) && QT_QUICK.matcher(component.getValue()).find())
+                throw new IOException("This game requires the native Sailfish Qt Quick runtime: " + title);
         }
         throw new IOException("This Sailfish launcher needs native graphics or services not available in this build: " + exec);
     }

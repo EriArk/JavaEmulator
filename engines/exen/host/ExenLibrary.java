@@ -3,13 +3,13 @@ package io.github.eriark.abyssme.exen;
 
 import android.content.Context;
 import android.net.Uri;
-import android.graphics.Bitmap;
+import android.content.ContentProviderClient;
+import android.os.RemoteException;
 import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.zip.*;
-import ru.playsoftware.j2meloader.applist.GameArtwork;
 import ru.playsoftware.j2meloader.catalog.ExenPackage;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 import ru.playsoftware.j2meloader.config.ProfileModel;
@@ -39,14 +39,23 @@ public final class ExenLibrary extends CartridgeLibrary {
             info.setProperty("format", variant(info));
         }
     }
-    @Override protected void extractInstalledArt(File game, File directory) throws IOException {
-        File out = new File(directory,"icon.png");
-        if (out.isFile() || game.length() > ExenPackage.MAX_BYTES) return;
-        int[] icon = ExenCore.icon(game.getPath());
-        if (icon == null) return;
-        Bitmap bitmap = Bitmap.createBitmap(icon, 2, icon[0], icon[0], icon[1], Bitmap.Config.ARGB_8888);
-        try { GameArtwork.writeBitmap(out, bitmap); } finally { bitmap.recycle(); }
+    @Override protected void extractInstalledArt(Context context, File game, File directory) {
+        if (new File(directory, "icon.png").isFile() || game.length() > ExenPackage.MAX_BYTES) return;
+        String authority = context.getPackageName() + ".exen.artwork";
+        try (ContentProviderClient client = context.getContentResolver().acquireUnstableContentProviderClient(authority)) {
+            if (client != null) client.call("extract", directory.getName(), null);
+        } catch (RemoteException | RuntimeException error) {
+            // A failed optional decode must not crash or repeatedly restart the library.
+            android.util.Log.w("ExenArtwork", "Icon worker failed for " + directory.getName(), error);
+        }
     }
+
+    @Override protected void imported(Context context, String id, Properties info) throws IOException {
+        File directory = new File(root(context), id);
+        if (!new File(directory, "icon.png").isFile())
+            Files.deleteIfExists(new File(directory, packageArtMarker()).toPath());
+    }
+
     @Override public void installSystemFile(Context c, Uri uri, String model) throws IOException {
         Path dir = new File(StoragePaths.library(c), "exen/system").toPath();
         Files.createDirectories(dir);

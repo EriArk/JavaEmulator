@@ -86,6 +86,15 @@ public class GameArtworkTest {
         assertFalse(new File(dir, "icon.png").exists()); assertFalse(new File(dir, "cover.png").exists());
         assertTrue(new File(dir, GameArtwork.USER_COVER).exists());
     }
+    @Test public void cameraSizedCoverIsSampledAndKeepsAspectRatio() throws Exception {
+        GameArtwork.saveUserImage(dir, false, new ByteArrayInputStream(png(4000, 3000)));
+        Bitmap image = android.graphics.BitmapFactory.decodeFile(new File(dir, GameArtwork.USER_COVER).getPath());
+        assertNotNull(image);
+        try {
+            assertEquals(1024, image.getWidth());
+            assertEquals(768, image.getHeight());
+        } finally { image.recycle(); }
+    }
     @Test public void invalidPickedImageDoesNotReplaceExistingImage() throws Exception {
         byte[] original = png(32, 32);
         GameArtwork.saveUserImage(dir, false, new ByteArrayInputStream(original));

@@ -153,6 +153,11 @@ public class AppRepository implements SharedPreferences.OnSharedPreferenceChange
 		}
 	}
 
+	public synchronized boolean updateArtwork(AppItem item) {
+		return !closed && appItemDao != null && appItemDao.updateArtwork(item.getId(), item.getPath(),
+				item.getImagePath(), item.getCoverPath()) == 1;
+	}
+
 	public synchronized void update(AppItem item) {
 		if (closed) return;
 		AppItemDao dao = appItemDao;

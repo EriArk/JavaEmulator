@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-05.** Verification dates are recorded per section.
+**Last updated: 2026-12-10.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## ExEn and library compatibility (2026-12-10)
+
+South Park reaches Kenny Cow Dodge on the combined Retroid tester. The source also fixes artwork selection across platforms and System Files orientation. The public ARM64 candidate contains all 59 expected shelf images. Galaxy Attack HD now identifies its native Sailfish Qt Quick requirement during import. These changes are awaiting distribution. [Build and device checks](checks/2026-12-10-compatibility.md)
 
 ## BlackBerry 3D performance and native Formula 1 files (2026-12-05)
 

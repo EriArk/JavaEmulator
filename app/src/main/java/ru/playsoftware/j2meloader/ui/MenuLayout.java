@@ -27,6 +27,21 @@ public final class MenuLayout {
         return "portrait".equals(value)?ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT:
             "landscape".equals(value)?ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE:fallback;
     }
+    public static Intent systemFilesIntent(Context context) {
+        String mode = PreferenceManager.getDefaultSharedPreferences(context).getString(ORIENTATION, "auto");
+        return new Intent().setClassName(context, "io.github.eriark.abyssme.symbian.SymbianActivity")
+                .putExtra(ORIENTATION, mode);
+    }
+
+    public static void applySystemFiles(Activity activity, View content) {
+        // The caller owns the menu preferences. The native host runs in a separate process.
+        int fallback = BuildConfig.HANDHELD_MODE ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                : ActivityInfo.SCREEN_ORIENTATION_BEHIND;
+        int requested = orientation(activity.getIntent().getStringExtra(ORIENTATION), fallback);
+        if (activity.getRequestedOrientation() != requested) activity.setRequestedOrientation(requested);
+        if (content != null) attach(content);
+    }
+
     public static void apply(Activity a) {
         apply(a, a.findViewById(android.R.id.content));
     }

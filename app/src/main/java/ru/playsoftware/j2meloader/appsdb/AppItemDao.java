@@ -63,6 +63,9 @@ public interface AppItemDao {
 	@Update
 	void update(AppItem item);
 
+	@Query("UPDATE apps SET imagePath = :icon, coverPath = :cover WHERE id = :id AND path = :path")
+	int updateArtwork(int id, String path, String icon, String cover);
+
 	@Delete
 	void delete(AppItem item);
 

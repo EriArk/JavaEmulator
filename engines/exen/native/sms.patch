@@ -1,0 +1,80 @@
+--- a/exen-core/core/exen.zig
++++ b/exen-core/core/exen.zig
+@@ -576,6 +576,19 @@
+ /// SMS send result pending delivery to the gamelet (drained in tick(),
+ /// like g_keypress_pending). There is no SMS server in this environment,
+ /// so the default fallback reports every send as successful.
++pub fn smsTariff(slot: u32) u32 {
++    const State = vm_state.VmState;
++    if (slot >= State.thread_slot_count) return 0;
++    const offset = State.off_thread_slots + slot * State.thread_slot_stride + 24;
++    return std.mem.readInt(u32, g_vm.bytes[offset..][0..4], .little);
++}
++
++pub fn smsCurrency() []const u8 {
++    const start = vm_state.VmState.off_currency_euro;
++    const field = g_vm.bytes[start..][0..40];
++    return field[0 .. std.mem.indexOfAny(u8, field, "\x00\xff") orelse field.len];
++}
++
+ pub var g_sms_result_pending: bool = false;
+ pub var g_sms_result_success: bool = true;
+ 
+--- a/exen-core/natives/exen/Sms.zig
++++ b/exen-core/natives/exen/Sms.zig
+@@ -434,16 +434,27 @@
+ /// `natives/mod.zig::native_names` for logs/tools; idxs in range but
+ /// absent here AND in `entries` render as "Class.?N". When porting one
+ /// of these, move the row into `entries` with its handler.
+-pub const stub_names = .{
+-    // ⚠ behavioral name (no strings-region name for hash 0xb2ba469c).
+-    // Canonical sub_429E0A: formats the per-slot 16.16 tariff
+-    // (dword_45FE8C[7*slot+106]) via sub_422E57 as "X.YY ", appends the
+-    // currency label at VMstate+360 ("Euro(s)"), allocates a String and
+-    // returns it (push 1). Used by the shared vendor persistence class
+-    // (method 0xd045f3c1 in Spyro/Crash) to build the "(0.31 Euro(s))\n"
+-    // premium-SMS price-disclosure line.
+-    .{ 100, "getPrice" },           // sub_429E0A
+-};
++// The guest calls String methods on this result during initialization.
++fn getPrice(vm: *Vm, args: bridge.ArgFrame) i16 {
++    const receiver = vm.heap.get(args.this());
++    args.setReturn(0);
++    const sms = receiver orelse return 1;
++    const slot = sms.field_map.get(0xd0425580) orelse 0; // Sms.m_type
++    const price = core.smsTariff(slot);
++    const cents = ((price & 0xffff) * 100) >> 16;
++    const text = std.fmt.allocPrint(vm.allocator, "{d}.{d:0>2} {s}", .{
++        price >> 16, cents, core.smsCurrency(),
++    }) catch return 1;
++    const string_handle = vm.heap.alloc(0x7772dde3) catch {
++        vm.allocator.free(text);
++        return 1;
++    };
++    const result = vm.heap.get(string_handle).?;
++    result.bytes = text;
++    result.fields[0] = @intCast(text.len);
++    args.setReturn(string_handle);
++    return 1;
++}
+ 
+ pub const entries = .{
+     .{ 89, "deleteSms",         deleteSms },
+@@ -457,6 +468,7 @@
+     .{ 97, "getIdBlock",        getIdBlock },
+     .{ 98, "getLengthBlock",    getLengthBlock },
+     .{ 99, "skipBits",          skipBits },
++    .{ 100, "getPrice",         getPrice },
+ };
+ 
+ pub const handle = bridge.canonical(entries);
+--- a/exen-core/core/vm/opcodes/invoke.zig
++++ b/exen-core/core/vm/opcodes/invoke.zig
+@@ -152,6 +152,7 @@
+     // Build args slice from operand stack.
+     var pop_buf: [32]u32 = undefined;
+     if (arg_count > pop_buf.len) return Error.StackOverflow;
++    if (frame.sp < frame.locals_count + @as(u32, arg_count)) return Error.StackUnderflow;
+     for (0..arg_count) |i| pop_buf[i] = frame.slab[frame.sp - arg_count + i];
+     frame.sp -= arg_count;
+ 

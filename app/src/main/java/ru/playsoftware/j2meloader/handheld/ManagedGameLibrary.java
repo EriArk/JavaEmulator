@@ -36,13 +36,17 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
 
     protected void extractInstalledArt(File game, File directory) throws IOException {}
 
+    protected void extractInstalledArt(Context context, File game, File directory) throws IOException {
+        extractInstalledArt(game, directory);
+    }
+
     protected String packageArtMarker() { return "package-art-v2"; }
 
-    private void backfillArt(File directory, File game) {
+    private void backfillArt(Context context, File directory, File game) {
         File done = new File(directory, packageArtMarker());
         if (done.isFile()) return;
         try {
-            extractInstalledArt(game, directory);
+            extractInstalledArt(context, game, directory);
             done.createNewFile();
         } catch (IOException | RuntimeException e) {
             android.util.Log.w("ManagedGameLibrary", "Cannot read package artwork", e);
@@ -110,7 +114,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
             store(tmp, info);
             if (!tmp.renameTo(dir) && !game.isFile()) throw new IOException("Cannot install game");
             imported(context, id, info);
-            backfillArt(dir, game);
+            backfillArt(context, dir, game);
             return new Card(dir,load(dir),stableId(context,id));
         } finally {
             if (tmp.exists()) removeTree(tmp);
@@ -144,7 +148,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
                 Properties info = load(dir);
                 File game = new File(dir, filename(info));
                 if (game.isFile()) {
-                    backfillArt(dir, game);
+                    backfillArt(c, dir, game);
                     games.add(new Card(dir, info, stableId(c,dir.getName())));
                 }
             } catch (IOException | IllegalArgumentException e) {

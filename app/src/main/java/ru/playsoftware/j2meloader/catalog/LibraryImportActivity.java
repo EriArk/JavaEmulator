@@ -1,5 +1,6 @@
 package ru.playsoftware.j2meloader.catalog;
 
+import ru.playsoftware.j2meloader.ui.MenuLayout;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.net.Uri;
@@ -116,10 +117,10 @@ public class LibraryImportActivity extends CompactSettingsActivity {
         choices.addView(button(getString(R.string.transfer_move_phone), android.R.drawable.ic_menu_revert, this::showPhoneMigration), actionParams());
         if (ru.playsoftware.j2meloader.BuildConfig.SYMBIAN_EXPERIMENT) {
             choices.addView(button(getString(R.string.eka_transfer_title), R.drawable.ic_setting_folder, () ->
-                    startActivity(new Intent().setClassName(this,"io.github.eriark.abyssme.symbian.SymbianActivity")
+                    startActivity(MenuLayout.systemFilesIntent(this)
                             .putExtra("symbian.ekaTransfer",true))), actionParams());
             choices.addView(button(getString(R.string.transfer_native_backups), android.R.drawable.ic_menu_save, () ->
-                    startActivity(new Intent().setClassName(this,"io.github.eriark.abyssme.symbian.SymbianActivity")
+                    startActivity(MenuLayout.systemFilesIntent(this)
                             .putExtra("symbian.backups",true))), actionParams());
         }
         home.addView(choices); root.addView(home, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -167,8 +168,7 @@ public class LibraryImportActivity extends CompactSettingsActivity {
         if (ru.playsoftware.j2meloader.BuildConfig.SYMBIAN_EXPERIMENT) {
             dialog.message(getString(R.string.transfer_native_help));
             dialog.action(getString(R.string.transfer_native_backups), android.R.drawable.ic_menu_save, () -> {
-                dialog.dismiss(); startActivity(new Intent().setClassName(this,
-                        "io.github.eriark.abyssme.symbian.SymbianActivity").putExtra("symbian.backups", true));
+                dialog.dismiss(); startActivity(MenuLayout.systemFilesIntent(this).putExtra("symbian.backups", true));
             });
         }
     }

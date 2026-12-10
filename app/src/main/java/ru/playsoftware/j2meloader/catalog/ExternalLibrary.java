@@ -236,10 +236,15 @@ public final class ExternalLibrary {
         if (BuildConfig.PALM_PROBE) games.addAll(packageProvider(16).read(context));
         if (BuildConfig.GP32_PROBE) games.addAll(packageProvider(9).read(context));
         if (!BuildConfig.SYMBIAN_EXPERIMENT) return games;
+        games.addAll(readPlatform(context, 3));
+        return games;
+    }
+
+    public static List<AppItem> readPlatform(Context context, int platform) throws IOException {
+        if (platform != 3 && platform != 4) return packageProvider(platform).read(context);
         try {
-            games.addAll(Class.forName("io.github.eriark.abyssme.symbian.SymbianLauncherLibrary")
-                    .asSubclass(Provider.class).getDeclaredConstructor().newInstance().read(context));
-            return games;
+            return Class.forName("io.github.eriark.abyssme.symbian.SymbianLauncherLibrary")
+                    .asSubclass(Provider.class).getDeclaredConstructor().newInstance().read(context);
         } catch (ReflectiveOperationException error) { throw new IOException("Cannot read Symbian library", error); }
     }
 }

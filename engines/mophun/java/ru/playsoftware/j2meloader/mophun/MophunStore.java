@@ -70,8 +70,7 @@ public final class MophunStore {
         item.setSourceHash(meta.optString("sha256"));
         item.setSourceKey("mophun:" + item.getSourceHash());
         item.setSourceUri(meta.optString("sourceUri", null));
-        if (new File(directory, "icon.png").isFile()) item.setImagePathExt("icon.png");
-        if (new File(directory, "cover.png").isFile()) item.setCoverPathExt("cover.png");
+        ru.playsoftware.j2meloader.applist.GameArtwork.applyPaths(item, directory);
         return item;
     }
 

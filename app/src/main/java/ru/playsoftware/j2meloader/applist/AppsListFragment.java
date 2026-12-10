@@ -18,6 +18,7 @@
 
 package ru.playsoftware.j2meloader.applist;
 
+import ru.playsoftware.j2meloader.ui.MenuLayout;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 import static ru.playsoftware.j2meloader.util.Constants.KEY_APP_URI;
 import static ru.playsoftware.j2meloader.util.Constants.KEY_MIDLET_NAME;
@@ -123,7 +124,9 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	private AppsListAdapter adapter;
 	private Disposable searchViewDisposable;
 	private AppItem selectedItem;
-	private int artworkTargetId = -1;
+	private int artworkTargetId;
+	private int artworkPlatform;
+	private String artworkPath, artworkLocation;
 	private boolean pickingIcon;
 	private int category = AppsListAdapter.CATEGORY_LIBRARY;
 	private int platform;
@@ -257,7 +260,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             pickingSystemFiles = savedInstanceState.getBoolean("pickingSystemFiles");
             pickerModel = savedInstanceState.getString("pickerModel");
             pendingLauncherLink = savedInstanceState.getString("launcherLink");
-			artworkTargetId = savedInstanceState.getInt("artworkTargetId", -1);
+			artworkTargetId = savedInstanceState.getInt("artworkTargetId");
+			artworkPlatform = savedInstanceState.getInt("artworkPlatform");
+			artworkPath = savedInstanceState.getString("artworkPath");
+			artworkLocation = savedInstanceState.getString("artworkLocation");
 			pickingIcon = savedInstanceState.getBoolean("pickingIcon");
 			searchExpanded = savedInstanceState.getBoolean("searchExpanded");
 			restoredSearch = savedInstanceState.getString("searchQuery", "");
@@ -705,7 +711,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     }
 
     private void openSymbianSystemFiles() {
-        startActivity(new Intent().setClassName(requireContext(), "io.github.eriark.abyssme.symbian.SymbianActivity"));
+        startActivity(MenuLayout.systemFilesIntent(requireContext()));
     }
 
     private void enterPlatform(int id) {
@@ -1073,15 +1079,26 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		});
 	}
 
+	private void selectArtworkTarget(AppItem item, boolean icon) throws IOException {
+		artworkLocation = artworkDirectory(item).getAbsolutePath();
+		artworkTargetId = item.getId();
+		artworkPlatform = artworkPlatform(item);
+		artworkPath = item.getPath();
+		pickingIcon = icon;
+	}
+
 	private void onArtworkPicked(Uri uri) {
 		int targetId = artworkTargetId;
 		boolean icon = pickingIcon;
-		artworkTargetId = -1;
-		if (uri == null || targetId == -1) return;
+		int platform = artworkPlatform;
+		String path = artworkPath, location = artworkLocation;
+		artworkPath = null;
+		artworkLocation = null;
+		if (uri == null || path == null || location == null) return;
 		Context context = requireContext().getApplicationContext();
 		folderExecutor.execute(() -> {
 			try (InputStream input = context.getContentResolver().openInputStream(uri)) {
-				AppItem target = findArtworkTarget(context, targetId);
+				AppItem target = findArtworkTarget(context, targetId, platform, path, location);
 				File directory = artworkDirectory(target);
 				if (input == null) throw new IOException("Unable to open image");
 				GameArtwork.saveUserImage(directory, icon, input);
@@ -1092,12 +1109,20 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		});
 	}
 
-	private AppItem findArtworkTarget(Context context, int id) throws IOException {
-		if (id < -1) {
-			for (AppItem item : ExternalLibrary.read(context)) if (item.getId() == id) return item;
+	private int artworkPlatform(AppItem item) {
+		return item instanceof ExternalLibrary.Item ? ((ExternalLibrary.Item) item).platformId() : 0;
+	}
+
+	private AppItem findArtworkTarget(Context context, int id, int platform, String path, String location) throws IOException {
+		if (platform != 0) {
+			for (AppItem item : ExternalLibrary.readPlatform(context, platform)) {
+				if (artworkPlatform(item) == platform && path.equals(item.getPath())
+						&& location.equals(artworkDirectory(item).getAbsolutePath())) return item;
+			}
 		} else {
 			AppItem item = appRepository.get(id);
-			if (item != null && "ready".equals(item.getPreparationState())) return item;
+			if (item != null && "ready".equals(item.getPreparationState()) && path.equals(item.getPath())
+					&& location.equals(artworkDirectory(item).getAbsolutePath())) return item;
 		}
 		throw new IOException("Game is no longer available");
 	}
@@ -1109,12 +1134,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		return directory;
 	}
 
-	private void artworkChanged(AppItem target, File directory) {
+	private void artworkChanged(AppItem target, File directory) throws IOException {
 		if (target instanceof ExternalLibrary.Item) {
 			new android.os.Handler(android.os.Looper.getMainLooper()).post(this::reloadExternalLibrary);
 		} else {
 			GameArtwork.applyPaths(target, directory);
-			appRepository.update(target);
+			if (!appRepository.updateArtwork(target)) throw new IOException("Game is no longer available");
 		}
 	}
 
@@ -1131,7 +1156,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				dialog.page(icon ? getString(R.string.library_icon) : getString(R.string.library_cover));
 				dialog.setBackAction(() -> populateArtworkMenu(dialog, item));
 				dialog.action(getString(R.string.library_choose_image), android.R.drawable.ic_menu_gallery, () -> {
-					dialog.dismiss(); artworkTargetId = item.getId(); pickingIcon = icon;
+					dialog.dismiss();
+					try {
+						selectArtworkTarget(item, icon);
+					} catch (IOException error) {
+						showArtworkError(requireContext(), error);
+						return;
+					}
 					artworkLauncher.launch("image/*");
 				});
 				dialog.action(getString(R.string.library_use_automatic), android.R.drawable.ic_menu_revert, () -> {
@@ -1155,7 +1186,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		Context context = requireContext().getApplicationContext();
 		folderExecutor.execute(() -> {
 			try {
-				AppItem current = findArtworkTarget(context, target.getId());
+				AppItem current = findArtworkTarget(context, target.getId(), artworkPlatform(target),
+						target.getPath(), artworkDirectory(target).getAbsolutePath());
 				File directory = artworkDirectory(current);
 				if (current instanceof ExternalLibrary.Item) {
 					if (reset != null) java.nio.file.Files.deleteIfExists(new File(directory, reset).toPath());
@@ -1194,6 +1226,9 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             state.putString("platformSearch", binding.platformGrid.query());
         state.putString("launcherLink", pendingLauncherLink);
 		state.putInt("artworkTargetId", artworkTargetId);
+		state.putInt("artworkPlatform", artworkPlatform);
+		state.putString("artworkPath", artworkPath);
+		state.putString("artworkLocation", artworkLocation);
 		state.putBoolean("pickingIcon", pickingIcon);
 		state.putBoolean("searchExpanded", searchExpanded);
 		state.putString("searchQuery", binding == null ? restoredSearch : binding.librarySearch.getText().toString());

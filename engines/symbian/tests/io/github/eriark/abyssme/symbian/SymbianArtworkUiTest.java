@@ -32,11 +32,8 @@ public final class SymbianArtworkUiTest {
         try { Method method=AppsListFragment.class.getDeclaredMethod(name,types); method.setAccessible(true); method.invoke(f,args); }
         catch(ReflectiveOperationException e) { throw new AssertionError(e); }
     }
-    private void pending(AppsListFragment f,int id,boolean icon) {
-        try {
-            Field target=AppsListFragment.class.getDeclaredField("artworkTargetId"); target.setAccessible(true); target.setInt(f,id);
-            Field type=AppsListFragment.class.getDeclaredField("pickingIcon"); type.setAccessible(true); type.setBoolean(f,icon);
-        } catch(ReflectiveOperationException e) { throw new AssertionError(e); }
+    private void pending(AppsListFragment f,AppItem item,boolean icon) {
+        call(f,"selectArtworkTarget",new Class[]{AppItem.class,boolean.class},item,icon);
     }
     private AccessibilityNodeInfo find(AccessibilityNodeInfo node,String text) {
         if(node==null) return null;
@@ -84,21 +81,21 @@ public final class SymbianArtworkUiTest {
             assertNotNull(find(ui.getRootInActiveWindow(),"Use automatic"));
             click("Back"); click("Close");
             // Deliver the picker callback after recreation; no dependency on a vendor picker UI.
-            scenario.onActivity(a->pending(fragment(a),item.getId(),false));
+            scenario.onActivity(a->pending(fragment(a),item,false));
             scenario.recreate();
             scenario.onActivity(a->call(fragment(a),"onArtworkPicked",new Class[]{Uri.class},Uri.fromFile(image)));
             waitImage(cover,chosen);
             scenario.recreate();
             AppItem reloaded=new SymbianLauncherLibrary().read(context).stream().filter(e->e.getId()==item.getId()).findFirst().get();
             assertEquals(cover.getAbsolutePath(),reloaded.getCoverPathExt());
-            scenario.onActivity(a->{pending(fragment(a),item.getId(),true); call(fragment(a),"onArtworkPicked",new Class[]{Uri.class},Uri.fromFile(image));});
+            scenario.onActivity(a->{pending(fragment(a),item,true); call(fragment(a),"onArtworkPicked",new Class[]{Uri.class},Uri.fromFile(image));});
             waitImage(icon,chosen);
             scenario.onActivity(a->call(fragment(a),"showActions",new Class[]{View.class,AppItem.class},a.getWindow().getDecorView(),item));
             click("Edit card"); click("Artwork"); click("Cover"); click("Use automatic"); waitImage(cover,null);
             assertArrayEquals(chosen,Files.readAllBytes(icon.toPath()));
             scenario.onActivity(a->call(fragment(a),"showActions",new Class[]{View.class,AppItem.class},a.getWindow().getDecorView(),item));
             click("Edit card"); click("Artwork"); click("Icon"); click("Use automatic"); waitImage(icon,null);
-            scenario.onActivity(a->{pending(fragment(a),item.getId(),false); call(fragment(a),"onArtworkPicked",new Class[]{Uri.class},(Object)null);});
+            scenario.onActivity(a->{pending(fragment(a),item,false); call(fragment(a),"onArtworkPicked",new Class[]{Uri.class},(Object)null);});
             assertFalse(cover.exists());
         } finally {
             if(oldIcon==null) Files.deleteIfExists(icon.toPath()); else GameArtwork.saveUserImage(directory,true,new ByteArrayInputStream(oldIcon));

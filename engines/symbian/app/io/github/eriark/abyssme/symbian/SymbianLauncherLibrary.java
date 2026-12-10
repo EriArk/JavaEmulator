@@ -1,5 +1,6 @@
 package io.github.eriark.abyssme.symbian;
 
+import ru.playsoftware.j2meloader.ui.MenuLayout;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -65,7 +66,7 @@ public final class SymbianLauncherLibrary implements ExternalLibrary.Provider {
             pages.nativePhoneDisplay(PhoneScreenOptions.read(files, entry.system));
         }
         @Override public void uninstall(Activity activity) {
-            activity.startActivity(new Intent(activity,SymbianActivity.class)
+            activity.startActivity(MenuLayout.systemFilesIntent(activity)
                     .putExtra(SymbianLibraryIndex.SYSTEM_EXTRA,entry.system)
                     .putExtra(SymbianLibraryIndex.UID_EXTRA,entry.uid)
                     .putExtra(SymbianLibraryIndex.REMOVE_EXTRA,true));
@@ -82,12 +83,12 @@ public final class SymbianLauncherLibrary implements ExternalLibrary.Provider {
         }
         @Override public Intent platformLauncher(Context context) {
             if (!"N-Gage 2.0".equals(entry.platform)) return null;
-            return new Intent(context, SymbianActivity.class)
+            return MenuLayout.systemFilesIntent(context)
                     .putExtra(SymbianLibraryIndex.SYSTEM_EXTRA, entry.system)
                     .putExtra(SymbianActivity.OPEN_NGAGE_LAUNCHER, true);
         }
         @Override public void launch(Activity activity, boolean settings) {
-            Intent intent = new Intent(activity, SymbianActivity.class).putExtra(SymbianLibraryIndex.SYSTEM_EXTRA, entry.system);
+            Intent intent = MenuLayout.systemFilesIntent(activity).putExtra(SymbianLibraryIndex.SYSTEM_EXTRA, entry.system);
             if (!settings) {
                 intent.putExtra(SymbianLibraryIndex.UID_EXTRA, entry.uid);
                 setLastPlayedAt(System.currentTimeMillis()); setPlayCount(getPlayCount() + 1);

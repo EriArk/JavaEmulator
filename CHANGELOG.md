@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-05**. This is not a claim that all
+local/private build records through **2026-12-10**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-10 — ExEn South Park, library artwork and System Files
+
+**Public source and local test candidates.** South Park starts on ExEn. Changing a card image now targets the selected game across shelves that share numeric IDs. Mophun remembers custom art. System Files follows the menu orientation. The public ARM64 candidate restores the Newton, BlackBerry 10 and Mythroad stickers. The Sailfish importer explains why Galaxy Attack HD needs native Qt Quick. [Verification and remaining limits](docs/checks/2026-12-10-compatibility.md)
 
 ## 2026-12-05 — BlackBerry 3D performance and Formula 1 imports
 

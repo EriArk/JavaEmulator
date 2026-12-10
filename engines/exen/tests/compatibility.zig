@@ -108,3 +108,32 @@ test "packed Resource.readBytes returns decoded data, signed scalars and the cor
     try check.expectEqualSlices(u8, "test", vm.heap.get(out).?.bytes.?);
     try check.expectEqual(@as(u32, 4), vm.heap.get(res).?.field_map.get(0xd042ab2b).?);
 }
+
+test "a static call with too few operands reports a guest stack error" {
+    const a = check.allocator;
+    var registry = core.class_registry.Registry.init(a);
+    defer registry.deinit();
+    var vm = try Vm.init(a, a, &registry, 32);
+    defer vm.deinit(a);
+    const ops = comptime core.opcodes.buildOpTable();
+    var words: [4]u32 = undefined;
+    var f = frame(&words, &.{ 2, 0, 0, 0, 0, 0, 1, 0, 0, 0 });
+    try check.expectError(error.StackUnderflow, ops[0xf2](&vm, &f, 0xf2));
+}
+
+test "SMS tariff query returns a guest String for each configured slot" {
+    const a = check.allocator;
+    try core.boot(std.heap.page_allocator, "display.ini");
+    defer core.shutdown();
+    var registry = core.class_registry.Registry.init(a);
+    defer registry.deinit();
+    var vm = try Vm.init(a, a, &registry, 32);
+    defer vm.deinit(a);
+    const sms = try vm.heap.alloc(0x6bddc5b7);
+    for ([_]u32{ 0, 3, 100 }, [_][]const u8{ "0.00 EURO_", "0.30 EURO_", "0.00 EURO_" }) |slot, expected| {
+        try vm.heap.get(sms).?.field_map.put(0xd0425580, slot);
+        const text = try call(&vm, 100, &.{sms});
+        try check.expectEqual(@as(u32, 0x7772dde3), vm.heap.get(text).?.class_hash);
+        try check.expectEqualStrings(expected, vm.heap.get(text).?.bytes.?);
+    }
+}
