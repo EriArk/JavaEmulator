@@ -54,14 +54,23 @@ final class InfoContent {
         android.view.View text=scroll.getChildAt(0); scroll.removeView(text);
         LinearLayout column=new LinearLayout(context); column.setOrientation(LinearLayout.VERTICAL);
         column.addView(text,new LinearLayout.LayoutParams(-1,-2));
-        Button website=new Button(context); website.setText(R.string.product_website);
-        website.setAllCaps(false);
-        website.setOnClickListener(v -> ProductLinks.open(context,ProductLinks.WEBSITE));
-        int padding=Math.round(20*context.getResources().getDisplayMetrics().density);
-        website.setMinHeight(Math.round(48*context.getResources().getDisplayMetrics().density));
-        LinearLayout.LayoutParams button=new LinearLayout.LayoutParams(-1,-2);
-        button.setMargins(padding,0,padding,padding);
-        column.addView(website,button); scroll.addView(column);
+        addLink(column, R.string.product_website, ProductLinks.WEBSITE);
+        addLink(column, R.string.product_discord, ProductLinks.DISCORD);
+        scroll.addView(column);
         return scroll;
+    }
+
+    private static void addLink(LinearLayout column, int label, String url) {
+        Context context = column.getContext();
+        Button link = new Button(context);
+        link.setText(label);
+        link.setAllCaps(false);
+        link.setOnClickListener(v -> ProductLinks.open(context, url));
+        float density = context.getResources().getDisplayMetrics().density;
+        link.setMinHeight(Math.round(48 * density));
+        int padding = Math.round(20 * density);
+        LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(-1, -2);
+        layout.setMargins(padding, 0, padding, padding);
+        column.addView(link, layout);
     }
 }

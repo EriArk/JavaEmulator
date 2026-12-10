@@ -15,6 +15,7 @@ import ru.playsoftware.j2meloader.R;
 /** Official destinations, opened externally without dismissing the current app screen. */
 final class ProductLinks {
     static final String WEBSITE = "https://abysstail.art/en/projects/abyssme";
+    static final String DISCORD = "https://abysstail.art/discord";
     private ProductLinks() { }
 
     static boolean tryOpen(Context context, String url) {

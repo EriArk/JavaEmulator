@@ -40,6 +40,8 @@ public class InfoContentTest {
         assertEquals("https://abysstail.art/en/projects/abyssme",launched[0].getDataString());
         assertTrue(launched[0].hasCategory(android.content.Intent.CATEGORY_BROWSABLE));
         assertEquals(0,launched[0].getFlags() & android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        assertTrue(ProductLinks.tryOpen(recording,ProductLinks.DISCORD));
+        assertEquals("https://abysstail.art/discord",launched[0].getDataString());
         for(boolean blocked:new boolean[]{false,true}) {
             Context unavailable=new android.content.ContextWrapper(base) {
                 @Override public void startActivity(android.content.Intent intent) {
@@ -118,6 +120,9 @@ public class InfoContentTest {
                     assertEquals(context.getString(R.string.product_website),website.getText().toString());
                     assertTrue(website.isFocusable()); assertTrue(website.isClickable());
                     assertTrue(website.getHeight()>=Math.round(48*density));
+                    android.widget.Button discord=(android.widget.Button)column.getChildAt(2);
+                    assertEquals(context.getString(R.string.product_discord),discord.getText().toString());
+                    assertTrue(discord.isFocusable() && discord.isClickable());
                     assertTrue(text.getMeasuredWidth()<=w);
                     for(int line=0;line<text.getLayout().getLineCount();line++)assertEquals(0,text.getLayout().getEllipsisCount(line));
                     if(font==2&&!about){assertTrue(text.getHeight()>h);scroll.scrollTo(0,text.getHeight());assertTrue(scroll.getScrollY()>0);scroll.scrollTo(0,0);}

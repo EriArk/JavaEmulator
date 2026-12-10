@@ -21,7 +21,7 @@ It is an independent J2ME Loader fork and uses an integrated Symbian/N-Gage engi
 - **Project page:** https://abysstail.art/en/projects/abyssme
 - **Official APK and release notes:** https://github.com/EriArk/JavaEmulator/releases
 - **Questions, game reports and help:** https://github.com/EriArk/JavaEmulator/issues
-- [Join the AbyssME Discord](https://discord.gg/Xn5nhTVWc) for tester access and community support.
+- [Join the AbyssME Discord](https://abysstail.art/discord) for tester access and community support.
 
 Download the latest **signed APK** from an official link. Choose the standard APK for ARM64 or the file ending in `-armv7.apk` for 32-bit ARM Android. Android may ask you to allow installation from your browser or file manager.
 
@@ -370,7 +370,7 @@ Old mobile titles frequently use different manufacturer APIs, screen sizes, inpu
 
 ## 13. How to report a problem (please do!)
 
-The fastest way to help is to post in **[AbyssME Discord](https://discord.gg/Xn5nhTVWc)** or open an issue on **[GitHub](https://github.com/EriArk/JavaEmulator/issues)** with:
+The fastest way to help is to post in **[AbyssME Discord](https://abysstail.art/discord)** or open an issue on **[GitHub](https://github.com/EriArk/JavaEmulator/issues)** with:
 
 - **Game:** complete title, platform and **exact edition/version/resolution** if known. **Game actions → Game information** can show Java's version and vendor.
 - **Device:** Android version, model and whether it's a phone or gaming handheld.
@@ -388,7 +388,7 @@ Even if the problem seems tiny, **please tell us**. Fixing one specific game oft
 
 - **AbyssME website:** https://abysstail.art/en/projects/abyssme
 - **APK, release notes and matching source:** https://github.com/EriArk/JavaEmulator/releases
-- **Discord:** https://discord.gg/Xn5nhTVWc
+- **Discord:** https://abysstail.art/discord
 - **GitHub issues:** https://github.com/EriArk/JavaEmulator/issues
 - **EKA2L1 phone-system background:** https://eka2l1.github.io/quickstart/basic/installdevice/
 
