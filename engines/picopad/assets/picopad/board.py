@@ -23,8 +23,14 @@ def _frame_tick(clock):
     bridge.present()
     return dt
 def _frame_sleep(seconds):
-    bridge.present()
-    _paced_sleep(seconds)
+    import sys
+    from pico_time import sleep_until
+    display = sys.modules.get("displayio")
+    if display:
+        display.service()
+    elif "stage" not in sys.modules:
+        bridge.present()
+    sleep_until(bridge.clock() + seconds * 1000)
 picogame_clock._ms = bridge.millis
 picogame_clock._sleep = _paced_sleep
 picogame_clock.Clock.tick = _frame_tick

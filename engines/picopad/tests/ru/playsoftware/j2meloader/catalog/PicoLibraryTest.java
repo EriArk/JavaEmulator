@@ -44,6 +44,38 @@ public class PicoLibraryTest {
             }
         } finally { LibraryArchive.remove(dir.toFile()); }
     }
+    @Test public void circuitPythonFormatsPreserveAssetsAndSuggestPortableStage() throws Exception {
+        Context c = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        Path dir = Files.createTempDirectory(c.getCacheDir().toPath(), "pico-circuit");
+        String stage = "import stage, ugame";
+        Set<Integer> suggestions = new LinkedHashSet<>();
+        try {
+            Path script = dir.resolve("code.py");
+            Files.write(script, stage.getBytes("UTF-8"));
+            assertTrue(HandheldFormat.detect(c, Uri.fromFile(script.toFile()), "code.py", suggestions).isEmpty());
+            assertEquals(Collections.singleton(46), suggestions);
+            Files.write(script, (stage + "\nimport pew").getBytes("UTF-8"));
+            assertEquals(Collections.singleton(45), HandheldFormat.detect(c, Uri.fromFile(script.toFile()), "code.py"));
+            Files.write(script, "import displayio, board\npin = board.SW_UP".getBytes("UTF-8"));
+            assertEquals(Collections.singleton(46), HandheldFormat.detect(c, Uri.fromFile(script.toFile()), "code.py"));
+            File zipFile = dir.resolve("Dino.zip").toFile();
+            try (ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zipFile))) {
+                entry(out, "Dino/code.py", stage);
+                entry(out, "Dino/lib/helper.py", "import picogame");
+                entry(out, "Dino/tiles.bmp", "BM");
+                entry(out, "Dino/jump.wav", "RIFF");
+            }
+            suggestions.clear();
+            assertTrue(HandheldFormat.detect(c, Uri.fromFile(zipFile), zipFile.getName(), suggestions).isEmpty());
+            assertEquals(Collections.singleton(46), suggestions);
+            try (ZipFile zip = new ZipFile(zipFile)) {
+                ThumbyPackage game = ThumbyPackage.read(zip, true, "Dino", true);
+                assertEquals("code.py", game.main);
+                assertTrue(game.files.keySet().containsAll(Arrays.asList("lib/helper.py", "tiles.bmp", "jump.wav")));
+            }
+            assertNotEquals(46, HandheldFormat.platform("picopad.uf2"));
+        } finally { LibraryArchive.remove(dir.toFile()); }
+    }
     @Test public void guestFilesAndPackageSurviveBackup() throws Exception {
         String id=InstrumentationRegistry.getArguments().getString("picoProbeId");
         assumeNotNull(id);

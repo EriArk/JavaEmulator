@@ -18,6 +18,8 @@ public final class PicoLibrary extends ThumbyLibrary {
         String id = super.inspect(context, file, name, info);
         try (ZipFile zip = new ZipFile(file)) {
             ThumbyPackage game = ThumbyPackage.read(zip, true, info.getProperty("directory"), true);
+            String variant = ThumbyPackage.picoVariant(zip.getInputStream(game.files.get(game.main)));
+            if (variant != null) info.setProperty("runtime", variant);
             String icon = "icon.bmp";
             ZipEntry metadata = game.files.get("metadata.json");
             if (metadata != null && metadata.getSize() <= 65536) {
@@ -50,6 +52,6 @@ public final class PicoLibrary extends ThumbyLibrary {
     }
     @Override protected int platformId(Properties p) { return 46; }
     @Override protected String platformName(Properties p) { return "PicoPad / picogame"; }
-    @Override protected String variant(Properties p) { return "picogame Python"; }
+    @Override protected String variant(Properties p) { return p.getProperty("runtime", "picogame Python"); }
     @Override protected int firstCardId() { return -930000000; }
 }

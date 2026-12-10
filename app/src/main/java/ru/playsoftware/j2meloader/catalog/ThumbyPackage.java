@@ -18,8 +18,53 @@ public final class ThumbyPackage {
             "(?m)^\\s*(?:from\\s+pew\\s+import|import\\s+(?:[\\w.]+\\s*,\\s*)*pew\\b)");
     private static final java.util.regex.Pattern PICO_IMPORT = java.util.regex.Pattern.compile(
             "(?m)^\\s*(?:from\\s+picogame(?:_\\w+)?\\s+import|import\\s+(?:[\\w.]+\\s*,\\s*)*picogame(?:_\\w+)?\\b)");
-    static boolean picoScript(InputStream in) throws IOException { return script(in, PICO_IMPORT); }
-    static boolean picoArchive(ZipFile zip) throws IOException { return archiveImports(zip, PICO_IMPORT); }
+    static final String STAGE_VARIANT = "CircuitPython Stage";
+
+    public static String picoVariant(InputStream in) throws IOException {
+        boolean stage = false, ugame = false, switches = false, display = false, otherBoard = false;
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.split("#", 2)[0].trim();
+                if (PICO_IMPORT.matcher(line).find()) return "picogame Python";
+                otherBoard |= imports(line, "pew") || imports(line, "thumby") || COLOR_IMPORT.matcher(line).find();
+                stage |= imports(line, "stage");
+                ugame |= imports(line, "ugame");
+                switches |= line.contains("board.SW_");
+                display |= imports(line, "displayio") || line.contains("board.DISPLAY");
+            }
+        }
+        if (switches && display) return "CircuitPython displayio";
+        if (stage && ugame && !otherBoard) return STAGE_VARIANT;
+        return null;
+    }
+
+    private static boolean imports(String line, String module) {
+        if (line.startsWith("from " + module + " import ")) return true;
+        if (!line.startsWith("import ")) return false;
+        for (String item : line.substring(7).split(",")) {
+            String name = item.trim();
+            if (name.equals(module) || name.startsWith(module + " as ")) return true;
+        }
+        return false;
+    }
+
+    static String picoArchive(ZipFile zip) throws IOException {
+        ThumbyPackage game;
+        try { game = read(zip, true, "main", true); }
+        catch (IllegalArgumentException invalid) { return null; }
+        String candidate = null;
+        for (Map.Entry<String, ZipEntry> file : game.files.entrySet()) {
+            String name = file.getKey();
+            if (!name.endsWith(".py") || name.startsWith("lib/")) continue;
+            String variant = picoVariant(zip.getInputStream(file.getValue()));
+            if (variant != null) {
+                if (!STAGE_VARIANT.equals(variant)) return variant;
+                candidate = variant;
+            }
+        }
+        return candidate;
+    }
     public static boolean pewScript(InputStream in) throws IOException { return script(in, PEW_IMPORT); }
     public static boolean colorScript(InputStream in) throws IOException { return script(in, COLOR_IMPORT); }
     private static boolean script(InputStream in, java.util.regex.Pattern pattern) throws IOException {

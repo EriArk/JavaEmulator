@@ -228,12 +228,15 @@ public abstract class HandheldActivity extends Activity {
         resetStick();
         if (screen != null) screen.release();
         if (physical != null) physical.clear();
-        if (fast != null) fast.cancel();
+        if (fast != null) fast.stop();
     }
     private void syncPause() {
         if (!started || screen == null) return;
         boolean paused = failed || !resumed || !hasWindowFocus() || menu != null || isFinishing();
-        if (paused) releaseKeys();
+        if (paused) {
+            releaseKeys();
+            if (fast != null && (!resumed || failed || isFinishing())) fast.cancel();
+        }
         pauseCore(paused);
         screen.paused = paused;
         fpsHud.active(profile.showFps && !paused, profile.frameInterpolation);
@@ -261,6 +264,7 @@ public abstract class HandheldActivity extends Activity {
     private void closeSession() {
         if (activeSession != this) return;
         activeSession = null;
+        if (fast != null) fast.cancel();
         if (fpsHud != null) fpsHud.active(false);
         if (screen != null) screen.paused = true;
         releaseKeys();

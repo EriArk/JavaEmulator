@@ -15,8 +15,14 @@
         window.pewStandalone = standalone => worker.postMessage({standalone});
         window.pewStandalone(board === "standalone");
     }
+    let waveAudio, waveSource, waveGeneration = 0;
+    function stopWave() {
+        waveGeneration++;
+        if (waveSource) waveSource.stop();
+        waveSource = null;
+    }
     let active = true, next = 0, first = true;
-    const fail = message => { worker.terminate(); audio?.close(); prompt('abyss-webos-error',String(message)); };
+    const fail = message => { worker.terminate(); audio?.close(); waveAudio?.close(); prompt('abyss-webos-error',String(message)); };
     worker.onerror = e => fail(e.message);
     worker.onmessage = ({data}) => {
         if (data.frame) {
@@ -32,6 +38,20 @@
             if (pico) prompt("pico-presented","");
             else if (board) prompt("pew-presented","");
             if (first) { first=false; prompt('color-frame',''); }
+        } else if (pico && data.stopWave) {
+            stopWave();
+        } else if (pico && active && data.wave) {
+            stopWave();
+            const generation = waveGeneration;
+            waveAudio ??= new AudioContext();
+            waveAudio.resume();
+            waveAudio.decodeAudioData(data.wave.buffer).then(buffer => {
+                if (!active || generation !== waveGeneration) return;
+                waveSource = waveAudio.createBufferSource();
+                waveSource.buffer = buffer;
+                waveSource.connect(waveAudio.destination);
+                waveSource.start();
+            }).catch(fail);
         } else if (pico && active && data.sfx) {
             prompt('picopad-sfx',data.sfx);
         } else if (pico && active && data.beep) {
@@ -59,8 +79,8 @@
         else if (data.exit) prompt('color-exit','');
     };
     window.colorKey = (mask,down) => worker.postMessage({mask,down});
-    document.addEventListener('mojo-deactivate', () => { active=false; worker.postMessage({active}); audio?.suspend(); next=0; });
-    document.addEventListener('mojo-activate', () => { active=true; worker.postMessage({active}); audio?.resume(); });
+    document.addEventListener('mojo-deactivate', () => { active=false; worker.postMessage({active}); audio?.suspend(); waveAudio?.suspend(); next=0; });
+    document.addEventListener('mojo-activate', () => { active=true; worker.postMessage({active}); audio?.resume(); waveAudio?.resume(); });
     const previousSpeed = window.abyssWebSpeed;
     window.abyssWebSpeed = percent => { previousSpeed(percent); worker.postMessage({speed:percent/100}); };
     audio?.resume();

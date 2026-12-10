@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — PicoPad CircuitPython games
+
+**Public source and local ARM64 tester.** DinoRun and Pixel Snake now run from their original ZIPs. The fast-forward menu command now survives window focus returning to the handheld game. Verified controls, normal and double-speed DinoRun, game audio and Pixel Snake scoring and restart on Retroid. [Checks and screenshots](docs/checks/2026-12-10-picopad-circuitpython.md)
+
 ## 2026-12-10 — Mythroad Adventure Island
 
 **Public source and local ARM64 tester.** Fixed Adventure Island's startup allocation fault and a second fault drawing menu text. Verified the first level, controller input, music and relaunch on Retroid. [Checks and screenshot](docs/checks/2026-12-10-mythroad-adventure-island.md)

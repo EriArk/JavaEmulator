@@ -131,9 +131,9 @@ public final class HandheldFormat {
         String s=name.toLowerCase(Locale.ROOT);
         return enabled() && (BuildConfig.EXPLORER_PROBE && s.endsWith(".lfp") || BuildConfig.DIDJ_PROBE && (s.endsWith(".lfp") || DidjPackage.imageName(s)) || BuildConfig.BADA_PROBE && s.endsWith(".oap") || BuildConfig.HIPTOP_PROBE && s.endsWith(".jar") || BuildConfig.LINUX_PHONE_PROBE && s.endsWith(".deb") || (BuildConfig.BADA_PROBE || BuildConfig.BREW_PROBE || BuildConfig.BLACKBERRY_PROBE) && s.endsWith(".rar") || platform(s)!=0 || BuildConfig.PSION_PROBE && s.endsWith(".sis") || BuildConfig.MAKECODE_PROBE && s.endsWith(".png") || s.endsWith(".zip") || binaryFile(s) || s.endsWith(".exe"));
     }
-    private static boolean picoFile(Context c, Uri uri) throws IOException {
+    private static String picoFile(Context c, Uri uri) throws IOException {
         try (InputStream in = c.getContentResolver().openInputStream(uri)) {
-            return in != null && ThumbyPackage.picoScript(in);
+            return in == null ? null : ThumbyPackage.picoVariant(in);
         }
     }
     private static boolean pewFile(Context c, Uri uri) throws IOException {
@@ -172,6 +172,10 @@ public final class HandheldFormat {
     }
 
     static Set<Integer> detect(Context c, Uri uri, String name) throws IOException {
+        return detect(c, uri, name, new LinkedHashSet<>());
+    }
+
+    static Set<Integer> detect(Context c, Uri uri, String name, Set<Integer> suggestions) throws IOException {
         Set<Integer> result=new LinkedHashSet<>();
         String s=name.toLowerCase(Locale.ROOT);
         int platform=platform(s);
@@ -339,10 +343,15 @@ public final class HandheldFormat {
                         B2gManifest web = B2gManifest.read(zip);
                         if (web != null) return web.platforms;
                     }
-                    if (BuildConfig.PICOPAD_PROBE && ThumbyPackage.picoArchive(zip)) return Collections.singleton(46);
+                    String pico = BuildConfig.PICOPAD_PROBE ? ThumbyPackage.picoArchive(zip) : null;
+                    if (pico != null && !ThumbyPackage.STAGE_VARIANT.equals(pico)) return Collections.singleton(46);
                     if (BuildConfig.PEWPEW_PROBE && ThumbyPackage.pewArchive(zip)) return Collections.singleton(45);
                     if (BuildConfig.THUMBY_COLOR_PROBE && ThumbyPackage.colorArchive(zip)) return Collections.singleton(31);
                     if (BuildConfig.THUMBY_PROBE && ThumbyPackage.recognizes(zip)) return Collections.singleton(30);
+                    if (ThumbyPackage.STAGE_VARIANT.equals(pico)) {
+                        suggestions.add(46);
+                        return Collections.emptySet();
+                    }
                     boolean arduboyBundle = BuildConfig.ARDUBOY_PROBE && arduboyBundle(zip);
                     Set<String> paths=new HashSet<>(); boolean legacy=false, jar=false, ceProgram=false, gizmondoCard=false;
                     for (Enumeration<? extends ZipEntry> it=zip.entries();it.hasMoreElements();) {
@@ -470,14 +479,16 @@ public final class HandheldFormat {
             }
         } else if (platform == 39) {
             result.add(39);
-        } else if (platform == 30 && BuildConfig.PICOPAD_PROBE && picoFile(c, uri)) {
-            result.add(46);
-        } else if (platform == 30 && BuildConfig.PEWPEW_PROBE && pewFile(c, uri)) {
-            result.add(45);
-        } else if (platform == 30 && BuildConfig.THUMBY_COLOR_PROBE) {
-            try (InputStream in = c.getContentResolver().openInputStream(uri)) {
-                result.add(in != null && ThumbyPackage.colorScript(in) ? 31 : 30);
-            }
+        } else if (platform == 30) {
+            String pico = BuildConfig.PICOPAD_PROBE ? picoFile(c, uri) : null;
+            if (ThumbyPackage.STAGE_VARIANT.equals(pico)) suggestions.add(46);
+            else if (pico != null) result.add(46);
+            else if (BuildConfig.PEWPEW_PROBE && pewFile(c, uri)) result.add(45);
+            else if (BuildConfig.THUMBY_COLOR_PROBE) {
+                try (InputStream in = c.getContentResolver().openInputStream(uri)) {
+                    result.add(in != null && ThumbyPackage.colorScript(in) ? 31 : 30);
+                }
+            } else result.add(30);
         } else if (platform==6 || platform==12 || platform==70 || platform==22 || binaryFile(s) || s.endsWith(".exe")) {
             try (InputStream in=c.getContentResolver().openInputStream(uri)) {
                 if(in==null)throw new IOException("Could not open "+name);

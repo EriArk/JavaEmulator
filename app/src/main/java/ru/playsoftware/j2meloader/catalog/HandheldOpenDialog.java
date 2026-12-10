@@ -27,10 +27,18 @@ public final class HandheldOpenDialog extends DialogFragment {
         Context context=requireContext().getApplicationContext();
         Uri uri=requireArguments().getParcelable("uri");
         dialog.page("Reading game file");
-        work=Single.fromCallable(()->HandheldFormat.detect(context,uri,HandheldFormat.name(context,uri)))
+        java.util.Set<Integer> suggestions = new java.util.LinkedHashSet<>();
+        work=Single.fromCallable(()->HandheldFormat.detect(context,uri,HandheldFormat.name(context,uri), suggestions))
                 .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ids->{
                     int selected = requireArguments().getInt("preferred", -1);
+                    if (ids.isEmpty() && !suggestions.isEmpty()) {
+                        if (suggestions.contains(selected)) { open(uri, selected); return; }
+                        dialog.page("Choose platform");
+                        for (int id : suggestions) dialog.action(LibraryQuery.PLATFORMS[id], 0, () -> open(uri, id));
+                        dialog.setBackAction(this::dismiss);
+                        return;
+                    }
                     if (((selected == 45 && ru.playsoftware.j2meloader.BuildConfig.PEWPEW_PROBE)
                             || (selected == 46 && ru.playsoftware.j2meloader.BuildConfig.PICOPAD_PROBE)) && (ids.isEmpty() || ids.equals(java.util.Collections.singleton(30)))) {
                         String file = HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT);
