@@ -32,7 +32,7 @@ static const uint8_t cartridge_boot[4096] = {
 static uint8_t bios[4096], *cart;
 static size_t cart_size;
 static bool builtin_boot;
-static uint32_t identity;
+static uint32_t identity, previous_boot_identity;
 static uint8_t joystick;
 /* Presentation state, measured from the first cartridge opcode fetch. */
 static unsigned cartridge_frames;
@@ -78,6 +78,8 @@ bool gamate_open(const char *path, const char *boot) {
     m.scroll_y = 10;
     m.pins = m6502_init(&m.cpu, &(m6502_desc_t){0});
     ay38910_init(&m.psg, &(ay38910_desc_t){.tick_hz=1108250, .sound_hz=GAMATE_RATE, .magnitude=0.30f});
+    /* The previous bootstrap has the same machine-state layout and reset/IRQ code addresses. */
+    previous_boot_identity = hash(cart, cart_size, 0x9b1c6541u);
     identity = hash(cart, cart_size, hash(bios, sizeof(bios), 2166136261u));
     return true;
 }
@@ -151,6 +153,8 @@ static void write_bus(uint16_t a, uint8_t v) {
     }
 }
 
+#include "services.inc"
+
 static void draw(uint32_t *pixels) {
     static const uint32_t palette[] = {0x6ba64a,0x437a63,0x255955,0x12424c};
     for (int y = 0; y < GAMATE_HEIGHT; y++) {
@@ -199,6 +203,8 @@ size_t gamate_run(uint8_t keys, uint32_t *pixels, int16_t *audio) {
          * its empty ROM space means the cart needs a factory BIOS routine. */
         if (builtin_boot && (m.pins & M6502_SYNC) && a >= 0xe000 && bios[a & 4095] == 0)
             return 0;
+        if (builtin_boot && (m.pins & M6502_SYNC) && a >= 0xe000 && (a & 4095) <= 0x033
+                && bios[a & 4095] == 0x60) cartridge_service(a & 4095);
         if (!cartridge_frames && (m.pins & M6502_SYNC) && a >= 0x6000 && a < 0xe000) cartridge_frames = 1;
         if (m.pins & M6502_RW) {
             uint8_t value = read_bus(a);
@@ -234,7 +240,8 @@ bool gamate_state(void *data, size_t size, bool save) {
         Machine *s = &state->machine;
         if (!isfinite(s->audio_dc[0]) || !isfinite(s->audio_dc[1])
             || fabsf(s->audio_dc[0]) > 1 || fabsf(s->audio_dc[1]) > 1
-            || state->version != 1 || state->game != identity || state->checksum != hash(s,sizeof(m),identity)
+            || state->version != 1 || (state->game != identity && !(builtin_boot && state->game == previous_boot_identity))
+            || state->checksum != hash(s,sizeof(m),state->game)
             || s->plane > 1 || s->vaddr >= 8192 || s->cpu.IR >= 2048 || s->serial_bit > 8
             || s->serial_position > 15 || (!s->serial_ready && !s->serial_failed && s->serial_position >= 15)
             || (s->serial_ready && s->serial_bit >= 8) || s->psg.env_shape_cycle > 15

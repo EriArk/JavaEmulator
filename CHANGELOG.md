@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-10**. This is not a claim that all
+local/private build records through **2026-12-11**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-11 — Gamate graphics and timing services
+
+**Public source and local combined ARM64 tester.** Brick Blaster now runs after cartridge import with the built-in BIOS. Existing homebrew checkpoints remain compatible. [Retroid gameplay and verification](docs/checks/2026-12-11-gamate.md)
 
 ## 2026-12-10 — Original Thumby runs after game import
 

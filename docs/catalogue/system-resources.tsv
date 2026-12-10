@@ -12,7 +12,7 @@ key	platform	provisioning	dependency	evidence
 11	Mega Duck	none	Mega Duck cartridge runtime	engines/megaduck/README.md
 12	Cybiko	manual	Classic v1 boot 1.1.12 + CyOS 1.2.46 or Xtreme boot 1.5.0 + CyOS 1.5.08 tested; game minimum OS applies	engines/cybiko/README.md
 13	Flash Lite	none	Embedded Flash Lite player for supported SWFs	engines/flash/README.md
-14	Gamate	conditional	gamate.cartridge-boot v1 embedded offline; factory service calls need a user BIT or UMC 4096-byte ROM at gamate/system/boot.rom	engines/gamate/README.md
+14	Gamate	conditional	Built-in BIOS includes cartridge graphics and timing services used by Brick Blaster. Unimplemented entries require a user BIT or UMC 4096-byte ROM at gamate/system/boot.rom	engines/gamate/README.md
 15	GameKing	manual	GM-218 gm218.bin or color GM-220 gm220.bin according to cartridge	engines/gameking/README.md
 16	Palm OS	manual	Palm OS ROM per model; Tungsten E2 NOR and NAND pair	engines/palm/README.md
 17	MediaTek MRE	none	MAUI VXP phone APIs in Handyplay	engines/mre/README.md
