@@ -6,7 +6,7 @@
 
 Explore the illustrated device gallery, import your own games and play using a touchscreen or a controller. Each platform has its own software, hardware characteristics and history; the library brings them together without erasing their differences.
 
-[**Download AbyssME**](https://abysstail.art/en/projects/abyssme) · [**GitHub releases**](https://github.com/EriArk/JavaEmulator/releases) · [**Discord**](https://discord.gg/Xn5nhTVWc) · [**Report an issue**](https://github.com/EriArk/JavaEmulator/issues)
+[**Download AbyssME**](https://abysstail.art/en/projects/abyssme) · [**GitHub releases**](https://github.com/EriArk/JavaEmulator/releases) · [**Discord**](https://abysstail.art/discord) · [**Report an issue**](https://github.com/EriArk/JavaEmulator/issues)
 
 <!-- release-summary:start -->
 | Public ARM64 | Combined ARM64 tester | Development roadmap |
@@ -36,7 +36,7 @@ Get official signed APKs from the [AbyssTail project page](https://abysstail.art
 | Public ARMv7 | Java ME and Mophun | Android 10+, 32-bit ARM support |
 | Combined tester | 90, including the experimental platforms listed below | Android 10+, 64-bit ARM |
 
-For the combined tester and feedback, join the [AbyssME Discord](https://discord.gg/Xn5nhTVWc). Tester availability is separate from the public release: several engines still need compatibility, stability or redistribution work before wider release.
+For the combined tester and feedback, join the [AbyssME Discord](https://abysstail.art/discord). Tester availability is separate from the public release: several engines still need compatibility, stability or redistribution work before wider release.
 
 **Bring your own games and system files.** AbyssME does not bundle commercial games, proprietary firmware, BIOS or ROM images. Some platforms require additional matching system files.
 
@@ -151,7 +151,7 @@ The current focus is expanding the archive while systematically improving the co
 
 If you encounter a problem, please tell us the title, platform and exact game edition if known, what happened and how to reproduce it. Screenshots and short recordings help. Do not post commercial game files or proprietary system images in public issues.
 
-[**Join Discord**](https://discord.gg/Xn5nhTVWc) · [**Report bugs and request platforms**](https://github.com/EriArk/JavaEmulator/issues) · [**Contributing**](CONTRIBUTING.md)
+[**Join Discord**](https://abysstail.art/discord) · [**Report bugs and request platforms**](https://github.com/EriArk/JavaEmulator/issues) · [**Contributing**](CONTRIBUTING.md)
 
 For developers, the ordinary debug build includes Java ME and Mophun:
 

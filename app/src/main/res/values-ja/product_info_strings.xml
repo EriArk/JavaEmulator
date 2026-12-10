@@ -15,6 +15,7 @@
     <string name="game_info_unreadable">プラットフォーム: %1$s\nバージョン: 不明\nインストール済みのゲーム情報を読み取れませんでした。</string>
     <string name="game_info_missing">情報なし</string>
     <string name="product_website">AbyssTail ウェブサイト</string>
+    <string name="product_discord">Discord に参加</string>
     <string name="product_link_unavailable">リンクを開けません</string>
     <string name="product_link_help">このアドレスを開けるアプリがありません。コピーして後で開くことができます。\n\n%1$s</string>
     <string name="product_copy_link">リンクをコピー</string>

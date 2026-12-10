@@ -15,6 +15,7 @@
     <string name="game_info_unreadable">Платформа: %1$s\nВерсия: недоступна\nНе удалось прочитать сведения об установленной игре.</string>
     <string name="game_info_missing">Не указано</string>
     <string name="product_website">Сайт AbyssTail</string>
+    <string name="product_discord">Присоединиться к Discord</string>
     <string name="product_link_unavailable">Не удалось открыть ссылку</string>
     <string name="product_link_help">Нет приложения для открытия этого адреса. Можно скопировать его и открыть позже.\n\n%1$s</string>
     <string name="product_copy_link">Копировать ссылку</string>
