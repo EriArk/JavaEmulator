@@ -2,7 +2,15 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stddef.h>
-extern bool pico_open(const char *, const char *);
+#include <jni.h>
+extern bool pico_open(const char *, const char *, const uint8_t *);
+static bool open_with_boot(JNIEnv *env, const char *game, const char *dir, jbyteArray image) {
+    uint8_t boot[16384];
+    if (!image || (*env)->GetArrayLength(env, image) != sizeof(boot)) return false;
+    (*env)->GetByteArrayRegion(env, image, 0, sizeof(boot), (jbyte *)boot);
+    return !(*env)->ExceptionCheck(env) && pico_open(game, dir, boot);
+}
+#define FRONTEND_IMAGE_WITH_BOOT open_with_boot
 extern bool pico_flush(void);
 extern void pico_close(void);
 extern const uint32_t *pico_step(int);
@@ -14,7 +22,6 @@ extern const uint32_t *pico_step(int);
 #define FRONTEND_FRAME_PERIOD_NS 16000000LL
 enum { W = 240, H = 240, RATE = 48000 };
 #include "../../handheld/native/frontend.h"
-static bool load_image(const char *path) { return pico_open(path, save_dir); }
 static bool flush_image(void) { return pico_flush(); }
 static void release_image(void) { pico_close(); }
 void pico_pcm(const int16_t *data, size_t frames) { pcm(data, frames); }

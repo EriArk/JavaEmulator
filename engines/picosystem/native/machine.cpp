@@ -77,10 +77,9 @@ void queueAudio(const int16_t *mono, unsigned n) {
 void updateScreenSettings() {}
 void picoWindowCompleted() { if (session) session->presented = true; }
 
-extern "C" bool pico_open(const char *game, const char *dir) {
+extern "C" bool pico_open(const char *game, const char *dir, const uint8_t *boot) {
     auto s = std::make_unique<Session>();
-    std::ifstream boot(std::string(dir) + "/../../system/bootrom.bin", std::ios::binary);
-    if (!boot.read(reinterpret_cast<char *>(s->boot.data()), s->boot.size()) || boot.peek()!=EOF) return false;
+    memcpy(s->boot.data(), boot, s->boot.size());
     memset(s->flash, 0xff, flashSize);
     if (!picosystem::loadFirmware(game, s->flash)) return false;
     s->original.assign(s->flash, s->flash + flashSize);

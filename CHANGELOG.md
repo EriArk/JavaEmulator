@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — RP2040 boot ROM for PicoSystem and original Thumby
+
+**Public source and local combined ARM64 tester.** PicoSystem accepts game UF2s directly. Original Thumby needs the editor’s MicroPython UF2 and uses its own flash-write interface. Both platforms start with the bundled guest boot ROM when no override is present. [Device tests, build and scope](docs/checks/2026-12-10-rp2040.md)
+
 ## 2026-12-10 — System-file installation and Gamate cartridge boot
 
 **Public source and local combined ARM64 tester.** Populated libraries now offer their own system-file setup. P/ECE links to Aquaplus’s updater. Gamate homebrew can boot directly, and cartridges that reach an unavailable factory service prompt for the original BIOS. [Retroid results and remaining work](docs/checks/2026-12-10-system-resources.md)

@@ -8,11 +8,11 @@ The host rebuilds the initial flash deterministically and restores the sectors w
 
 ## System files
 
-Open the Thumby library menu and select **Install system files**. Select `bootrom.bin` and `emulator-firmware.uf2` from the [original editor snapshot](https://github.com/TinyCircuits/TinyCircuits-Thumby-Code-Editor/tree/5b3710cc100a). Empty platforms offer the same installer from their launcher tile. The files live under `thumby/system` and travel with the existing library backup. Thumby Color uses its own runtime.
+Open the Thumby library menu and select **Install system files**. Install `emulator-firmware.uf2`. The included RP2040 guest supplies the boot ROM. You may also import a custom `bootrom.bin` from the [original editor snapshot](https://github.com/TinyCircuits/TinyCircuits-Thumby-Code-Editor/tree/5b3710cc100a). Empty platforms offer the same installer from their launcher tile. The files live under `thumby/system` and travel with the existing library backup. Thumby Color uses its own runtime.
 
 ## Private build
 
-Use the [TinyCircuits editor snapshot](https://github.com/TinyCircuits/TinyCircuits-Thumby-Code-Editor/tree/5b3710cc100a). From the AbyssME root, stage its runtime and enable the debug module in the existing combined build.
+Use the [TinyCircuits editor snapshot](https://github.com/TinyCircuits/TinyCircuits-Thumby-Code-Editor/tree/5b3710cc100a). Stage the [RP2040 guest and its source archive](../rp2040-boot/README.md). From the AbyssME root, stage the editor runtime and enable the debug module in the existing combined build.
 
 ```sh
 git clone https://github.com/littlefs-project/littlefs /path/to/littlefs

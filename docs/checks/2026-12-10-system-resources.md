@@ -25,3 +25,5 @@ For each homebrew game, reopening the cartridge and restoring its checkpoint rep
 P/ECE's system-files action opens the publisher's download page or the local importer. The examined PieceSystem 1.20 updater was 1,089,378 bytes with SHA-256 `ef75353156686a66b2c2690656a84d2ce80d4b49e563ac5c283727931252aa3e`. Distribution still goes through the publisher. [Aquaplus downloads](https://aquaplus.jp/piece/dl/index.html)
 
 Original Thumby and PicoSystem still require a suitable RP2040 boot ROM for native firmware. Upstream excludes two math assembly files from its top-level BSD grant. Their separate terms and matching source need review before shipping a particular image. [RP2040 license](https://github.com/raspberrypi/pico-bootrom-rp2040/blob/master/LICENSE.TXT) · [Qfplib author’s distribution](https://www.quinapalus.com/qfplib-m0-full.html)
+
+The [subsequent RP2040 check](2026-12-10-rp2040.md) replaced the manual boot ROM requirement in the local tester.

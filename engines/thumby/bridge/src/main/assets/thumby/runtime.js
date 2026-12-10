@@ -66,9 +66,16 @@ async function attachSaves(mcu, sectors) {
     }
     const original = mcu.onBreak;
     mcu.onBreak = code => {
-        const start = mcu.registers[0], count = mcu.registers[2];
-        original(code);
-        if (code !== 27 || start < offset || !count) return;
+        const start = mcu.registers[0], count = mcu.registers[code === 31 ? 1 : 2];
+        if (code === 31) {
+            if (start % sectorSize || count % sectorSize || start + count > mcu.flash.length)
+                throw Error('Invalid flash erase range');
+            mcu.flash.fill(255, start, start + count);
+            mcu.PC = mcu.LR & ~1;
+        } else {
+            original(code);
+        }
+        if ((code !== 27 && code !== 31) || start < offset || !count) return;
         for (let sector = Math.floor((start-offset)/sectorSize); sector <= Math.floor((start+count-1-offset)/sectorSize); sector++) {
             const addr = offset + sector*sectorSize;
             const encoded = btoa(String.fromCharCode(...mcu.flash.subarray(addr,addr+sectorSize)));

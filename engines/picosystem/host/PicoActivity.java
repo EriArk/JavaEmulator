@@ -19,11 +19,15 @@ public final class PicoActivity extends HandheldActivity {
         try {
             String id = getIntent().getStringExtra("installed");
             File game = new PicoLibrary().installed(this,id);
-            if (!PicoLibrary.boot(this).isFile()) throw new IOException("Install the RP2040 boot ROM from the PicoSystem platform menu.");
+            byte[] boot = new byte[16384];
+            try (DataInputStream in = new DataInputStream(ru.playsoftware.j2meloader.catalog.Rp2040Boot.open(this, PicoLibrary.boot(this), "guest.rom"))) {
+                in.readFully(boot);
+                if (in.read() != -1) throw new IOException("Expected a 16 KiB RP2040 boot ROM.");
+            }
             File saves = new File(StoragePaths.library(this),"picosystem/data/" + id);
             Files.createDirectories(saves.toPath());
             prepareSession(new File(Config.getConfigsDir(),"picosystem-" + id));
-            if (!PicoCore.start(game.getPath(),saves.getPath())) throw new IOException("Could not start the PicoSystem game.");
+            if (!PicoCore.start(game.getPath(),saves.getPath(),boot)) throw new IOException("Could not start the PicoSystem game.");
             sessionStarted(getIntent().getStringExtra("title"));
         } catch (IOException | LinkageError e) { fail(e.toString()); }
     }

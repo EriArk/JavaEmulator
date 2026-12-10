@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## RP2040 boot ROM (2026-12-10)
+
+PicoSystem and original Thumby have source-built guest boot ROMs in the local combined tester. Custom ROMs take priority. PicoSystem boots the game UF2 directly. Original Thumby still needs the editor’s MicroPython UF2. [Retroid acceptance and guest source](checks/2026-12-10-rp2040.md)
+
 ## Platform system files (2026-12-10)
 
 System-file setup now opens the selected platform’s installer from populated libraries. On Retroid, the local combined tester used the built-in Gamate bootstrap for XGomoku and X-T-Rex. Brick Blaster requires the optional factory BIOS. The inventory covers 90 shelves and six planned systems. [Inventory and verification](checks/2026-12-10-system-resources.md)
@@ -316,7 +320,7 @@ The SnowFish build reached **70 of 84** shelves from the pre-expansion plan. Sno
 
 ## Pimoroni PicoSystem (2026-11-30, private combined ARM64 build)
 
-PicoSystem imports UF2 and single-game ZIPs and uses a separately installed RP2040 boot ROM. Invader restored its high score and produced Android audio, Match 3 reached the board and PiKart reached its first race. PiKart remains slow. [In-app tests and captures](checks/2026-11-30-picosystem.md#private-android-shelf)
+PicoSystem imports UF2 and single-game ZIPs. The December 10 local tester includes a guest boot ROM and also accepts a separately installed override. Invader restored its high score and produced Android audio, Match 3 reached the board and PiKart reached its first race. PiKart remains slow. [In-app tests and captures](checks/2026-11-30-picosystem.md#private-android-shelf)
 
 ## TTPCom WGE (2026-11-30, historical research)
 

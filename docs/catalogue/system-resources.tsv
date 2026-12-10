@@ -28,7 +28,7 @@ key	platform	provisioning	dependency	evidence
 27	Pokitto	none	Pokitto game firmware provides application; emulator boots game directly	engines/pokitto/README.md
 28	Hartung Game Master	manual	Game Master 4 KiB d78c11agf_e19.u1 or gmaster.zip	engines/gameking/README.md
 29	Epoch Game Pocket Computer	manual	Epoch egpcboot.bin (gamepock.zip)	engines/gameking/README.md
-30	Thumby	manual	RP2040 16 KiB bootrom.bin and emulator-firmware.uf2 from editor 5b3710cc100a; audit floating point and embedded firmware assets independently	engines/thumby/README.md
+30	Thumby	manual	Source-built RP2040 guest boot ROM included. Original editor emulator-firmware.uf2 still required; optional bootrom.bin override	engines/thumby/README.md
 31	Thumby Color	bundled	Python runtime built from Tiny Game Engine/MicroPython. Native RP2350 in tester uses a replacement boot ROM	engines/thumby/color/README.md
 32	ESPboy	conditional	LGE VM needs no ROM; native ESP8266 BIN needs 64 KiB silicon ROM and optional board core	engines/boards/README.md
 33	J-SKY	none	J-SKY Java APIs and carrier package loader	engines/jsky/README.md
@@ -67,7 +67,7 @@ key	platform	provisioning	dependency	evidence
 66	Windows Phone 7	bundled	WP7 XNA runner, FNA/.NET, SDL and codecs; release source correspondence outstanding	engines/winphone/README.md
 67	Samsung bada	bundled	Marmalade S3E runner; separate native OSP experiment. Inspect Termux dependency/source closure	engines/bada/README.md
 68	Danger Hiptop / Sidekick	manual	Danger SDK system pack with simulator target, classes, runtime and matching LINK 1.3 maps for handset games	engines/hiptop/README.md
-69	Pimoroni PicoSystem	manual	16 KiB RP2040 boot ROM BIN; review floating-point routines independently of DERP core license	engines/picosystem/README.md
+69	Pimoroni PicoSystem	bundled	Source-built 16 KiB RP2040 guest boots validated UF2 games. Optional user ROM override; DERP core remains tester-only	engines/picosystem/README.md
 70	SnowFish / STEP	bundled	SFA/TFA runtime and GNU Unifont; companion data can be game-specific	engines/snowfish/README.md
 71	Mythroad / Sky-Mobi MRP	conditional	Built-in MRP runtime; optional matching plug-ins imported by user	engines/mythroad/README.md
 72	Coolbar / CBE	bundled	CBE runtime and Unifont with pinned native dependencies	engines/coolbar/README.md

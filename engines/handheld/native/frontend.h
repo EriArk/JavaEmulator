@@ -43,7 +43,9 @@ static unsigned char minimum_ticks[16];
 static AAudioStream *audio;
 
 #ifdef FRONTEND_FLASH_IMAGE
+#ifndef FRONTEND_IMAGE_WITH_BOOT
 static bool load_image(const char *path);
+#endif
 static bool flush_image(void);
 static void release_image(void);
 #endif
@@ -258,7 +260,11 @@ static bool load_rom(const char *path) {
 }
 #endif
 
-JNIEXPORT jboolean JNICALL JNI_METHOD(start)(JNIEnv *env, jclass cls, jstring game, jstring saves) {
+JNIEXPORT jboolean JNICALL JNI_METHOD(start)(JNIEnv *env, jclass cls, jstring game, jstring saves
+#ifdef FRONTEND_IMAGE_WITH_BOOT
+        , jbyteArray boot
+#endif
+) {
     if (running) return JNI_FALSE;
 #ifndef FRONTEND_DIRECT_CORE
     if (retro_api_version() != 1) return JNI_FALSE;
@@ -284,7 +290,9 @@ JNIEXPORT jboolean JNICALL JNI_METHOD(start)(JNIEnv *env, jclass cls, jstring ga
     retro_set_input_poll(poll); retro_set_input_state(input);
     retro_init();
 #endif
-#ifdef FRONTEND_FLASH_IMAGE
+#ifdef FRONTEND_IMAGE_WITH_BOOT
+    bool loaded = FRONTEND_IMAGE_WITH_BOOT(env, path, save_dir, boot);
+#elif defined(FRONTEND_FLASH_IMAGE)
     bool loaded = load_image(path);
 #elif defined(FRONTEND_OPEN_CARTRIDGE)
     bool loaded = FRONTEND_OPEN_CARTRIDGE(path, save_dir);

@@ -769,6 +769,18 @@ if (findProject(':gnex-probe') != null && !gradle.ext.has('releaseHandhelds')) {
     android.buildTypes.debug.buildConfigField 'boolean', 'GNEX_PROBE', 'true'
     android.sourceSets.debug.java.srcDir rootProject.file('engines/gnex/host')
 }
+if (findProject(':picosystem-probe') != null || findProject(':thumby-probe') != null) {
+    def guestAssets = rootProject.file('build/rp2040-boot/assets')
+    android.sourceSets.debug.assets.srcDir guestAssets
+    tasks.matching { it.name == 'preFdroidDebugBuild' || it.name == 'preGoogleDebugBuild' }.configureEach {
+        doFirst {
+            for (name in ['guest.rom', 'thumby.rom', 'guest-source.zip']) {
+                if (!new File(guestAssets, 'rp2040/' + name).isFile())
+                    throw new GradleException('Stage the RP2040 guest with engines/rp2040-boot/stage.py')
+            }
+        }
+    }
+}
 if (findProject(':picosystem-probe') != null) {
     dependencies.add('debugImplementation', project(':picosystem-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/picosystem/host')

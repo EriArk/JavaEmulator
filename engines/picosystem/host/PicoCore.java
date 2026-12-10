@@ -3,7 +3,7 @@ package io.github.eriark.abyssme.picosystem;
 
 final class PicoCore {
     static { System.loadLibrary("abysspicosystem"); }
-    static synchronized native boolean start(String file, String saves);
+    static synchronized native boolean start(String file, String saves, byte[] boot);
     static synchronized native void stop();
     static native void speed(int percent);
     static native void pause(boolean paused);
