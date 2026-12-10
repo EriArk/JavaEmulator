@@ -25,6 +25,8 @@ internal sealed partial class Program : IInputSource
 
     [JSImport("input", "handheld")]
     private static partial int Input(int slot);
+    [JSImport("poll", "handheld")]
+    private static partial void Poll();
     [JSImport("present", "handheld")]
     private static partial void Present(int pointer, int width, int height, int rotation);
     [JSImport("sound", "handheld")]
@@ -39,7 +41,7 @@ internal sealed partial class Program : IInputSource
         for (int i = 0; i < 2; i++)
         {
             int slot = 1 + i * 3, phase = Input(slot);
-            if (phase != 0) touches.Add(new TouchPoint(i + 1, Input(slot + 1), Input(slot + 2), (TouchState)phase, 1));
+            if (phase != 0) touches.Add(new TouchPoint(Input(11 + i), Input(slot + 1), Input(slot + 2), (TouchState)phase, 1));
         }
         return new InputSnapshot {
             TiltX = Input(8) / 1000f, TiltY = Input(9) / 1000f, TiltZ = Input(10) / 1000f,
@@ -54,6 +56,12 @@ internal sealed partial class Program : IInputSource
     public static unsafe void Play(byte[] cabinet)
     {
         var package = CcgameReader.Read(cabinet);
+        PlatformHost.BeforeUpdate = () => {
+            Poll();
+            int percent = Input(13);
+            PlatformHost.BatteryPercent = percent < 0 ? null : percent;
+            PlatformHost.BatteryCharging = Input(14) != 0;
+        };
         PlatformHost.StorageRoot = "/saves";
         Microsoft.Xna.Framework.Audio.SoundEffect.Playback = (v, e, gain, pitch, pan, loop) =>
             Sound(v, e.Format, e.Pcm, gain, pitch, pan, loop);

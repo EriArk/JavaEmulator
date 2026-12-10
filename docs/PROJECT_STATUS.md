@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Zune HD touch, text and Notes (2026-12-10)
+
+The combined Retroid tester accepts repeated shots in Alien Blasting, displays the Retro Racing menu with proper glyph spacing and opens saved notes in Notes v1.2. These changes are awaiting distribution. [Game captures and verification](checks/2026-12-10-zune.md)
+
 ## ExEn and library compatibility (2026-12-10)
 
 South Park reaches Kenny Cow Dodge on the combined Retroid tester. The source also fixes artwork selection across platforms and System Files orientation. The public ARM64 candidate contains all 59 expected shelf images. Galaxy Attack HD now identifies its native Sailfish Qt Quick requirement during import. These changes are awaiting distribution. [Build and device checks](checks/2026-12-10-compatibility.md)

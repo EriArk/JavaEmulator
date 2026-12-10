@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package io.github.eriark.abyssme.zune;
 
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.res.AssetManager;
+import android.os.BatteryManager;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import fi.iki.elonen.NanoHTTPD;
@@ -9,18 +13,20 @@ import java.io.*;
 import java.util.*;
 
 final class ZuneServer extends NanoHTTPD {
+    private final Context context;
     private final AssetManager assets;
     private final File game, save;
     private final String prefix = "/" + UUID.randomUUID() + "/";
-    private final int[] state = new int[12];
-    private final int[] ids = {-1, -1};
-    private final boolean[] tapped = new boolean[2];
-    volatile boolean paused;
+    private final int[] state = new int[15];
+    private final ZuneTouches touches = new ZuneTouches();
+    private volatile boolean paused;
     volatile int speed = 100;
     private long deadline;
-    ZuneServer(AssetManager assets, File game, File save) {
+    private long nextBatteryRead;
+    ZuneServer(Context context, File game, File save) {
         super("127.0.0.1", 0);
-        this.assets = assets;
+        this.context = context.getApplicationContext();
+        this.assets = this.context.getAssets();
         this.game = game;
         this.save = save;
     }
@@ -33,19 +39,25 @@ final class ZuneServer extends NanoHTTPD {
         state[8] = Math.round(x * 1000); state[9] = Math.round(y * 1000); state[10] = Math.round(z * 1000);
     }
     synchronized void touch(int id, int action, float x, float y) {
-        int finger = ids[0] == id ? 0 : ids[1] == id ? 1 : -1;
-        if (finger < 0 && action == MotionEvent.ACTION_DOWN) {
-            finger = ids[0] == -1 ? 0 : ids[1] == -1 ? 1 : -1;
-            if (finger >= 0) ids[finger] = id;
-        }
-        if (finger < 0) return;
-        int slot = 1 + 3 * finger;
-        state[slot+1] = Math.round(x); state[slot+2] = Math.round(y);
-        if (action == MotionEvent.ACTION_DOWN) state[slot] = 2;
-        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
-            if (state[slot] == 2) tapped[finger] = true;
-            else state[slot] = 1;
-        }
+        if (paused) return;
+        if (action == MotionEvent.ACTION_CANCEL) touches.cancel();
+        else if (action == MotionEvent.ACTION_DOWN) touches.down(id, Math.round(x), Math.round(y));
+        else if (action == MotionEvent.ACTION_UP) touches.up(id, Math.round(x), Math.round(y));
+        else if (action == MotionEvent.ACTION_MOVE) touches.move(id, Math.round(x), Math.round(y));
+    }
+    synchronized void pause(boolean value) {
+        if (value && !paused) touches.cancel();
+        paused = value;
+    }
+    private void sampleBattery(long now) {
+        if (now < nextBatteryRead) return;
+        nextBatteryRead = now + 30_000_000_000L;
+        Intent info = context.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        int level = info == null ? -1 : info.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+        int scale = info == null ? -1 : info.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+        int status = info == null ? -1 : info.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
+        state[13] = level < 0 || scale <= 0 ? -1 : Math.min(100, Math.round(level * 100f / scale));
+        state[14] = status == BatteryManager.BATTERY_STATUS_CHARGING ? 1 : 0;
     }
     private String poll() {
         long now = SystemClock.elapsedRealtimeNanos();
@@ -55,14 +67,10 @@ final class ZuneServer extends NanoHTTPD {
         else if (wait > 0) SystemClock.sleep(wait / 1000000L);
         deadline = Math.max(SystemClock.elapsedRealtimeNanos(), deadline) + period;
         synchronized (this) {
+            sampleBattery(now);
             state[7] = paused ? 1 : 0;
-            String result = Arrays.toString(state);
-            if (!paused) for (int i=0; i<2; i++) {
-                int slot=1+i*3;
-                if (state[slot] == 1) { state[slot]=0; ids[i]=-1; }
-                else if (state[slot] == 2) { state[slot]=tapped[i] ? 1 : 3; tapped[i]=false; }
-            }
-            return result;
+            if (!paused) touches.snapshot(state);
+            return Arrays.toString(state);
         }
     }
     @Override public Response serve(IHTTPSession request) {

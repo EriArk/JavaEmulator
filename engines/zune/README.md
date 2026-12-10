@@ -11,3 +11,8 @@ Each game runs in its own worker with an in-memory filesystem. A session-local H
 Use the maintainer build server with .NET SDK 8.0.428, its matching `wasm-tools` workload, Git and rsync. Run `bash engines/zune/build.sh /path/to/zune-build` from the source checkout. It produces the WebAssembly runtime under `build/zune/assets`. Enable `-PzuneProbe=true` on the combined debug build. The Android wrapper uses the system WebView, Web Audio and the shared handheld display. User game files stay outside the checkout.
 
 [Android checks and supported scope](../../docs/checks/2026-12-04-zune.md)
+
+
+## Compatibility checks
+
+Run `node --test engines/zune/tests/blit.test.mjs` for the pixel compositor. Compile `host/ZuneTouches.java` and `tests/ZuneTouchesTest.java` together with javac and run `io.github.eriark.abyssme.zune.ZuneTouchesTest` for the touch sequence checks. Run `dotnet run --project engines/zune/tests/managed -p:DoradoSource=/absolute/path/to/patched/dorado` for the XNA compatibility checks. [December 10 device results](../../docs/checks/2026-12-10-zune.md)

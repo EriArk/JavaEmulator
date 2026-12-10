@@ -45,16 +45,18 @@ self.onmessage = async () => {
             if (req.status !== 200) throw Error('Game session closed');
             state = JSON.parse(req.responseText);
         }
-        poll();
         runtime.setModuleImports('handheld', {
             blit: blitter(runtime.Module),
-            input: index => state[index],
+            input: index => state[index] || 0,
+            poll() {
+                poll();
+                if (state[7]) save();
+                while (state[7]) poll();
+                if (performance.now() - lastSave >= 500) save();
+            },
             present(pointer, width, height, rotation) {
                 const rgba = runtime.Module.HEAPU8.slice(pointer >>> 0, (pointer >>> 0) + width * height * 4);
                 self.postMessage({width, height, rotation, pixels: rgba.buffer}, [rgba.buffer]);
-                poll();
-                if (performance.now() - lastSave >= 500 || state[7]) save();
-                while (state[7]) poll();
             },
             sound(id, format, pcm, volume, pitch, pan, loop) {
                 self.postMessage({sound: {id, format, pcm, volume, pitch, pan, loop}});

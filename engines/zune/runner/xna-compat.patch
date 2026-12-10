@@ -1,0 +1,412 @@
+--- a/src/Dorado.Platform.Abstractions/PlatformHost.cs
++++ b/src/Dorado.Platform.Abstractions/PlatformHost.cs
+@@ -55,7 +55,23 @@
+ 
+     public static void RequestExit() => _exitRequested = true;
+ 
+-    public static void ResetExit() => _exitRequested = false;
++    public static void ResetExit()
++    {
++        _exitRequested = false;
++        detachedJobs.Clear();
++    }
+ 
+-    public static void OnFrame(long frame) => FrameCount = frame + 1;
++    private static readonly Queue<ThreadStart> detachedJobs = new();
++    public static void QueueDetachedJob(ThreadStart job) => detachedJobs.Enqueue(job);
++
++    public static float? BatteryPercent { get; set; }
++    public static bool BatteryCharging { get; set; }
++    public static Action? BeforeUpdate { get; set; }
++
++    public static void OnFrame(long frame)
++    {
++        FrameCount = frame + 1;
++        BeforeUpdate?.Invoke();
++        for (int remaining = detachedJobs.Count; remaining > 0; remaining--) detachedJobs.Dequeue()();
++    }
+ }
+--- /dev/null
++++ b/src/Dorado.Runtime/BrowserJobs.cs
+@@ -0,0 +1,71 @@
++using Mono.Cecil;
++using Mono.Cecil.Cil;
++using Dorado.Platform;
++
++namespace Dorado.Runtime;
++
++/// <summary>Adapt a detached ThreadStart to the single-threaded browser game loop.</summary>
++internal static class BrowserJobs
++{
++    internal static byte[] Adapt(byte[] assembly)
++    {
++        using var input = new MemoryStream(assembly, writable: false);
++        using var module = ModuleDefinition.ReadModule(input);
++        if (!module.GetTypeReferences().Any(t => t.FullName == "System.Threading.Thread")) return assembly;
++        MethodReference? enqueue = null;
++        foreach (TypeDefinition type in module.GetTypes())
++        foreach (var method in type.Methods.Where(m => m.HasBody))
++        {
++            var body = method.Body;
++            foreach (var create in body.Instructions)
++            {
++                if (create.OpCode != OpCodes.Newobj || create.Operand is not MethodReference ctor ||
++                    ctor.DeclaringType.FullName != "System.Threading.Thread" || ctor.Parameters.Count != 1 ||
++                    ctor.Parameters[0].ParameterType.FullName != "System.Threading.ThreadStart") continue;
++                var next = create.Next;
++                if (next == null) continue;
++                var start = next;
++                int local = LocalIndex(next, true);
++                if (local >= 0)
++                {
++                    if (next.Next == null || LocalIndex(next.Next, false) != local ||
++                        body.Instructions.Count(i => LocalIndex(i, true) == local || LocalIndex(i, false) == local ||
++                            (i.Operand is VariableDefinition v && v.Index == local)) != 2) continue;
++                    start = next.Next.Next;
++                }
++                if (start == null || (start.OpCode != OpCodes.Callvirt && start.OpCode != OpCodes.Call) || start.Operand is not MethodReference call ||
++                    call.FullName != "System.Void System.Threading.Thread::Start()") continue;
++
++                // Only a direct, non-escaping new Thread(callback).Start() expression. A branch or
++                // exception boundary entering the sequence would no longer have the same stack.
++                var tail = new HashSet<Instruction>();
++                for (var i = create.Next; i != start.Next; i = i.Next) tail.Add(i);
++                if (body.Instructions.Any(i => i.Operand is Instruction one && tail.Contains(one) ||
++                        i.Operand is Instruction[] many && many.Any(tail.Contains)) ||
++                    body.ExceptionHandlers.Any(h => tail.Contains(h.TryStart) || tail.Contains(h.TryEnd) ||
++                        tail.Contains(h.HandlerStart) || tail.Contains(h.HandlerEnd) || tail.Contains(h.FilterStart))) continue;
++                for (var i = create; i != start; i = i.Next) { i.OpCode = OpCodes.Nop; i.Operand = null; }
++                enqueue ??= module.ImportReference(typeof(PlatformHost).GetMethod(nameof(PlatformHost.QueueDetachedJob))!);
++                start.OpCode = OpCodes.Call;
++                start.Operand = enqueue;
++            }
++        }
++        if (enqueue == null) return assembly;
++        using var output = new MemoryStream();
++        module.Write(output);
++        return output.ToArray();
++    }
++
++    private static int LocalIndex(Instruction i, bool store)
++    {
++        return (store, i.OpCode.Code) switch
++        {
++            (true, Code.Stloc_0) or (false, Code.Ldloc_0) => 0,
++            (true, Code.Stloc_1) or (false, Code.Ldloc_1) => 1,
++            (true, Code.Stloc_2) or (false, Code.Ldloc_2) => 2,
++            (true, Code.Stloc_3) or (false, Code.Ldloc_3) => 3,
++            (true, Code.Stloc or Code.Stloc_S) or (false, Code.Ldloc or Code.Ldloc_S) => ((VariableDefinition)i.Operand).Index,
++            _ => -1
++        };
++    }
++}
+--- a/src/Dorado.Runtime/ZuneLoadContext.cs
++++ b/src/Dorado.Runtime/ZuneLoadContext.cs
+@@ -83,6 +83,7 @@
+     public Assembly LoadAppAssembly(string path)
+     {
+         byte[] bytes = File.ReadAllBytes(path);
++        if (OperatingSystem.IsBrowser()) bytes = BrowserJobs.Adapt(bytes);
+         CorFlags.TryClear32BitRequired(bytes);
+         using var stream = new MemoryStream(bytes, writable: false);
+         return LoadFromStream(stream);
+--- a/src/Dorado.Xna/Content/ContentManager.cs
++++ b/src/Dorado.Xna/Content/ContentManager.cs
+@@ -84,23 +84,17 @@
+ 
+     private T ReadXnbAsset<T>(string assetName)
+     {
+-        string? path = ResolvePathOrNull(assetName);
+-        if (path is null)
+-        {
+-            if (typeof(T) == typeof(Texture2D))
+-            {
+-                string? image = ResolveImagePath(assetName);
+-                if (image is not null)
+-                {
+-                    return (T)(object)ZuneImageLoader.Load(image);
+-                }
+-            }
+-
+-            throw new FileNotFoundException($"Content asset '{assetName}' was not found.", assetName);
+-        }
+-
+-        byte[] data = File.ReadAllBytes(path);
+-        object? value = XnbReader.Read(data, this, assetName);
++        Stream stream;
++        try { stream = OpenStream(assetName); }
++        catch (FileNotFoundException) when (typeof(T) == typeof(Texture2D))
++        {
++            string? image = ResolveImagePath(assetName);
++            if (image is null) throw;
++            return (T)(object)ZuneImageLoader.Load(image);
++        }
++        using var data = new MemoryStream();
++        using (stream) stream.CopyTo(data);
++        object? value = XnbReader.Read(data.ToArray(), this, assetName);
+         if (value is T typed)
+         {
+             return typed;
+--- /dev/null
++++ b/src/Dorado.Xna/Content/ResourceContentManager.cs
+@@ -0,0 +1,38 @@
++using System.Resources;
++
++namespace Microsoft.Xna.Framework.Content;
++
++public class ResourceContentManager : ContentManager
++{
++    private readonly ResourceManager resources;
++    private readonly Dictionary<string, object> loaded = new(StringComparer.OrdinalIgnoreCase);
++
++    public ResourceContentManager(IServiceProvider services, ResourceManager resourceManager)
++        : base(services) => resources = resourceManager ?? throw new ArgumentNullException(nameof(resourceManager));
++
++    protected override Stream OpenStream(string assetName)
++    {
++        if (resources.GetObject(assetName) is byte[] bytes) return new MemoryStream(bytes, writable: false);
++        throw new ContentLoadException($"Resource '{assetName}' is missing or is not XNB byte data.");
++    }
++
++    public override T Load<T>(string assetName)
++    {
++        if (loaded.TryGetValue(assetName, out object? value) && value is T existing) return existing;
++        T asset = base.Load<T>(assetName);
++        if (asset is not null) loaded[assetName] = asset;
++        return asset;
++    }
++
++    public override void Unload()
++    {
++        foreach (var asset in loaded.Values.OfType<IDisposable>()) asset.Dispose();
++        loaded.Clear();
++    }
++
++    protected override void Dispose(bool disposing)
++    {
++        if (disposing) Unload();
++        base.Dispose(disposing);
++    }
++}
+--- a/src/Dorado.Xna/Graphics/SpriteBatch.cs
++++ b/src/Dorado.Xna/Graphics/SpriteBatch.cs
+@@ -200,6 +200,10 @@
+             return;
+         }
+ 
++        bool flipX = (effects & SpriteEffects.FlipHorizontally) != 0;
++        bool flipY = (effects & SpriteEffects.FlipVertically) != 0;
++        Vector2 size = flipX || flipY ? spriteFont.MeasureString(text) : Vector2.Zero;
++        bool first = true;
+         float x = 0f;
+         float y = 0f;
+         foreach (char character in text)
+@@ -207,6 +211,7 @@
+             if (character == '\n')
+             {
+                 x = 0f;
++                first = true;
+                 y += spriteFont.LineSpacing;
+                 continue;
+             }
+@@ -223,19 +228,14 @@
+             }
+ 
+             Rectangle glyph = spriteFont.Glyphs[index];
+-            Vector3 kerning = spriteFont.Kerning[index];
+-            var offset = new Vector2(x + kerning.X, y + kerning.Y);
+-            Draw(
+-                spriteFont.Texture,
+-                position + offset,
+-                glyph,
+-                color,
+-                rotation,
+-                origin,
+-                scale,
+-                effects,
+-                layerDepth);
+-            x += kerning.Z + spriteFont.Spacing;
++            Rectangle crop = spriteFont.Cropping[index];
++            float gx = spriteFont.PlaceGlyph(index, ref x, first) + crop.X;
++            float gy = y + crop.Y;
++            first = false;
++            if (flipX) gx = size.X - gx - glyph.Width;
++            if (flipY) gy = size.Y - gy - glyph.Height;
++            Draw(spriteFont.Texture, position, glyph, color, rotation,
++                new Vector2(origin.X - gx, origin.Y - gy), scale, effects, layerDepth);
+         }
+     }
+ 
+--- a/src/Dorado.Xna/Graphics/SpriteFont.cs
++++ b/src/Dorado.Xna/Graphics/SpriteFont.cs
+@@ -68,10 +68,13 @@
+         return Measure(builder.ToString().AsSpan());
+     }
+ 
+-    internal float GetGlyphWidth(char character)
++    internal float PlaceGlyph(int index, ref float pen, bool first)
+     {
+-        int index = FindGlyph(character);
+-        return index < 0 ? 0f : _kerning[index].Z;
++        Vector3 bearing = _kerning[index];
++        pen += first ? MathF.Max(bearing.X, 0f) : Spacing + bearing.X;
++        float start = pen;
++        pen += bearing.Y + bearing.Z;
++        return start;
+     }
+ 
+     internal int FindGlyph(char character)
+@@ -87,32 +90,28 @@
+ 
+     private Vector2 Measure(ReadOnlySpan<char> text)
+     {
+-        float lineWidth = 0f;
+-        float maxWidth = 0f;
+-        int lineCount = 1;
+-        foreach (char character in text)
++        if (text.IsEmpty) return Vector2.Zero;
++        float pen = 0, width = 0, y = 0, height = LineSpacing;
++        bool first = true;
++        foreach (char ch in text)
+         {
+-            if (character == '\n')
++            if (ch == '\r') continue;
++            if (ch == '\n')
+             {
+-                maxWidth = MathF.Max(maxWidth, lineWidth);
+-                lineWidth = 0f;
+-                lineCount++;
++                pen = 0;
++                first = true;
++                y += LineSpacing;
++                height = LineSpacing;
+                 continue;
+             }
+-
+-            if (character == '\r')
+-            {
+-                continue;
+-            }
+-
+-            int index = FindGlyph(character);
+-            if (index >= 0)
+-            {
+-                lineWidth += _kerning[index].Z + Spacing;
+-            }
++            int index = FindGlyph(ch);
++            if (index < 0) continue;
++            float start = PlaceGlyph(index, ref pen, first);
++            Vector3 bearing = _kerning[index];
++            width = MathF.Max(width, start + bearing.Y + MathF.Max(0, bearing.Z));
++            height = MathF.Max(height, _cropping[index].Height);
++            first = false;
+         }
+-
+-        maxWidth = MathF.Max(maxWidth, lineWidth);
+-        return new Vector2(maxWidth, lineCount * LineSpacing);
++        return new Vector2(width, y + height);
+     }
+ }
+--- a/src/Dorado.Xna/Input/Input.cs
++++ b/src/Dorado.Xna/Input/Input.cs
+@@ -469,42 +469,36 @@
+     public const int DisplayWidth = 480;
+     public const int DisplayHeight = 272;
+ 
+-    private static readonly Dictionary<int, Vector2> PreviousPositions = new();
++    private static readonly Dictionary<int, TouchLocation> history = new();
++    private static long lastFrame = -1;
++    private static IInputSource? source;
++    private static TouchCollection current;
+ 
+     public static TouchPanelCapabilities GetCapabilities() => new();
+ 
+     public static TouchCollection GetState()
+     {
+-        InputSnapshot snapshot = PlatformHost.Input.Snapshot(PlatformHost.FrameCount);
++        long frame = PlatformHost.FrameCount;
++        if (source == PlatformHost.Input && frame == lastFrame) return current;
++        if (source != PlatformHost.Input || frame < lastFrame) history.Clear();
++        source = PlatformHost.Input;
++        lastFrame = frame;
++        InputSnapshot snapshot = source.Snapshot(frame);
+         var locations = new TouchLocation[snapshot.Touches.Count];
+-        var present = new HashSet<int>();
+-
+-        for (int i = 0; i < snapshot.Touches.Count; i++)
++        for (int i = 0; i < locations.Length; i++)
+         {
+             TouchPoint point = snapshot.Touches[i];
+             var position = new Vector2(point.X, point.Y);
+             var state = (TouchLocationState)point.State;
+-
+-            // XNA keeps per-id history: the previous location is the same position on
+-            // a fresh press, otherwise the position reported on the previous frame.
+-            Vector2 previous = PreviousPositions.TryGetValue(point.Id, out Vector2 stored) && state != TouchLocationState.Pressed
+-                ? stored
+-                : position;
+-
+-            locations[i] = new TouchLocation(point.Id, state, position, previous, point.Pressure);
+-            PreviousPositions[point.Id] = position;
+-            present.Add(point.Id);
+-        }
+-
+-        if (PreviousPositions.Count > present.Count)
+-        {
+-            foreach (int stale in PreviousPositions.Keys.Where(id => !present.Contains(id)).ToArray())
+-            {
+-                PreviousPositions.Remove(stale);
+-            }
+-        }
+-
+-        return new TouchCollection(locations);
++            history.TryGetValue(point.Id, out TouchLocation previous);
++            if (state == TouchLocationState.Pressed) previous = default;
++            locations[i] = new TouchLocation(point.Id, state, position, point.Pressure,
++                previous.State, previous.Position, previous.Pressure);
++        }
++        history.Clear();
++        foreach (var location in locations)
++            if (location.State != TouchLocationState.Released) history[location.Id] = location;
++        return current = new TouchCollection(locations);
+     }
+ }
+ 
+@@ -600,7 +594,7 @@
+     {
+         previousLocation = new TouchLocation(
+             Id, PreviousState, _previous, PreviousPressure, PreviousState, _previous, PreviousPressure);
+-        return State != TouchLocationState.Pressed;
++        return PreviousState != TouchLocationState.Invalid;
+     }
+ }
+ 
+--- /dev/null
++++ b/src/Dorado.Xna/PowerStatus.cs
+@@ -0,0 +1,26 @@
++using Dorado.Platform;
++
++namespace Microsoft.Xna.Framework;
++
++[Flags]
++public enum BatteryChargeStatus
++{
++    High = 1, Low = 2, Critical = 4, Charging = 8, NoSystemBattery = 128, Unknown = 255
++}
++
++public static class PowerStatus
++{
++    public static float? BatteryLifePercent => PlatformHost.BatteryPercent;
++
++    public static BatteryChargeStatus BatteryChargeStatus
++    {
++        get
++        {
++            float? level = BatteryLifePercent;
++            if (!level.HasValue) return BatteryChargeStatus.Unknown;
++            BatteryChargeStatus status = level <= 5 ? BatteryChargeStatus.Critical
++                : level <= 33 ? BatteryChargeStatus.Low : level >= 66 ? BatteryChargeStatus.High : 0;
++            return PlatformHost.BatteryCharging ? status | BatteryChargeStatus.Charging : status;
++        }
++    }
++}

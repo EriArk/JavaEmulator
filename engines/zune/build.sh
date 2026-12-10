@@ -16,6 +16,9 @@ git -C "$work/dorado" rev-parse HEAD | grep -qx 8b1fee63b15e7e22c302bf0db0335b36
 if ! git -C "$work/dorado" apply --reverse --check "$src/runner/dorado.patch" 2>/dev/null; then
     git -C "$work/dorado" apply "$src/runner/dorado.patch"
 fi
+if ! git -C "$work/dorado" apply --reverse --check "$src/runner/xna-compat.patch" 2>/dev/null; then
+    git -C "$work/dorado" apply "$src/runner/xna-compat.patch"
+fi
 mkdir -p "$work/runner"
 cp "$src"/runner/{GameHost.csproj,Program.cs,worker.mjs,blit.mjs} "$work/runner/"
 dotnet publish "$work/runner/GameHost.csproj" -c Release -p:WasmBuildNative=false -m:2

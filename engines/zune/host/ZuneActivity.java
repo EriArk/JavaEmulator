@@ -36,7 +36,7 @@ public final class ZuneActivity extends HandheldActivity implements SensorEventL
             AtomicFile saved=new AtomicFile(new File(folder,"storage.json"));
             try (InputStream ignored=saved.openRead()) {} catch (FileNotFoundException ignored) {}
             prepareSession(new File(Config.getConfigsDir(),"zune-"+id));
-            server=new ZuneServer(getAssets(),game,saved.getBaseFile());
+            server=new ZuneServer(this,game,saved.getBaseFile());
             server.start();
             if (!initialized) { WebView.setDataDirectorySuffix("zune"); initialized=true; }
             display=new HandheldWebDisplay(this,"Zune HD",width(),height());
@@ -110,7 +110,7 @@ public final class ZuneActivity extends HandheldActivity implements SensorEventL
     @Override protected int height() { return 480; }
     @Override protected void setSpeed(int value) { if (server!=null) server.speed=value; }
     @Override protected void pauseCore(boolean value) {
-        if (server!=null) server.paused=value;
+        if (server!=null) server.pause(value);
         if (display!=null) display.web.evaluateJavascript("window.pauseAudio?.("+value+")",null);
     }
     @Override protected String error() { return failure; }

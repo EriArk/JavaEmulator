@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — Zune HD games and Notes
+
+**Public source and local combined tester.** Alien Blasting responds to repeated taps. Retro Racing displays readable instructions and starts with two fingers. Notes v1.2 loads its keyboard and supports creating, saving and reopening notes. [Retroid checks](docs/checks/2026-12-10-zune.md)
+
 ## 2026-12-10 — ExEn South Park, library artwork and System Files
 
 **Public source and local test candidates.** South Park starts on ExEn. Changing a card image now targets the selected game across shelves that share numeric IDs. Mophun remembers custom art. System Files follows the menu orientation. The public ARM64 candidate restores the Newton, BlackBerry 10 and Mythroad stickers. The Sailfish importer explains why Galaxy Attack HD needs native Qt Quick. [Verification and remaining limits](docs/checks/2026-12-10-compatibility.md)
