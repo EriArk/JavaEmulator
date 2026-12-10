@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-10 — ExEn audio through the first Banjo-Kazooie mission
+
+**Compatibility testing.** Added a host regression with external game files. Banjo-Kazooie T01.00.09 reached its first reward with zero melody requests. Two control games produced measurable PCM in the same mixer. [Results and reproduction](docs/checks/2026-12-05-exen-audio.md#december-10-mission-and-edition-check)
+
 ## 2026-12-10 — Platform catalogue and download guidance
 
 **Documentation.** The README now checks the published and tester catalogues separately during manual release preparation. The setup FAQ points to current downloads, the platform list and the community Discord. [Catalogue maintenance](docs/RELEASING.md#readme-platform-catalogue)

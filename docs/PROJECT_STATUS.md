@@ -82,7 +82,7 @@ Pikubi 2 Rainbow Attack reaches interactive gameplay in the refreshed Beta 5 ARM
 
 ## ExEn audio (2026-12-05)
 
-The Beta 5 ARM64 hotfix corrects interrupted melodies, retries audio output after errors and raises ExEn’s output by 6 dB. Crazy Cobra and Nightmare Buster produced audio on Retroid and in the signed public build on an Android phone emulator. The tested Banjo-Kazooie edition issued no melody calls during the check. [Games, measurements and save checks](checks/2026-12-05-exen-audio.md)
+The Beta 5 ARM64 hotfix corrects interrupted melodies, retries audio output after errors and raises ExEn’s output by 6 dB. Crazy Cobra and Nightmare Buster produced audio on Retroid and in the signed public build on an Android phone emulator. On December 10 the verified Banjo-Kazooie T01.00.09 edition reached its first mission reward without requesting a melody in 1,200 host VM ticks. The three reported copies still lack identifying hashes. [Games, measurements and save checks](checks/2026-12-05-exen-audio.md)
 
 ## Maintainer test builds (2026-12-04)
 
