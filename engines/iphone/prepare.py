@@ -42,6 +42,7 @@ with zipfile.ZipFile(args.release_zip) as release:
         for name in apk.namelist():
             if name.startswith("assets/touchHLE") and not name.endswith("/"):
                 apk.extract(name, out)
+    shutil.copy2(args.source / "touchHLE_default_options.txt", out / "assets")
     notices = out / "assets/licenses/iphone"
     notices.mkdir(exist_ok=True, parents=True)
     copying = next(n for n in release.namelist() if n.endswith("COPYING.txt"))

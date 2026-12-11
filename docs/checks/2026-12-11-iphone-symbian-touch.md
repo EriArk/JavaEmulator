@@ -32,3 +32,20 @@ On the same Retroid running Android 14, input was injected through its touchscre
 * One exploratory instrumented run aborted in OpenSL audio stream destruction during shutdown. The subsequent isolated entry and gesture runs completed. This teardown failure was not counted as a missed tap.
 
 The expanded guest probe logs the coordinates and identity of every moved, pressed or released contact. The local raw traces and in-game screenshots are in `build/checks/20261211-touch-rate/`.
+
+## UNO Free rapid-entry fix
+
+UNO Free's `CTouchScreen::TouchEnded` marks a pending release. The first subsequent `CTouchScreen::Update` marks it for cleanup; the second calls `ClearTouchData`. A new press inside that interval can be lost even when UIKit delivers it. Guest-frame traces from the name editor showed a release and the following press in the same presentation interval or only one interval apart. Spacing the two by a single frame still lost letters.
+
+The local combined tester enables frame-sampled input through the bundled profile for `com.gameloft.UNOFree`. A press and release can each be observed by the guest, with the two required updates between a release and the next press by that finger. Other bundles keep normal dispatch. First presses do not wait for a frame. Touch events retain FIFO order; slow or paused rendering and a prolonged burst cannot impose indefinite waits.
+
+| Retroid check | Result |
+| --- | --- |
+| UNO Free 1.0.5, six distinct keys at 10 taps/s, 70 ms down / 30 ms up | Baseline entered Q or QERTY. One-frame spacing entered Q. The two-update profile entered QWERTY in both traced runs and all six repeat runs with the shipped default and the original user settings (36/36 letters). |
+| Six-key bursts at 15 and 20 taps/s, 40% hold | Each burst entered QWERTY. Sustained typing at 20 taps/s was not measured. |
+| UNO icon picker | A finger swipe scrolled the available icons. |
+| UIKit probe with the ordinary profile | The guest received all 40 press/release pairs at 20 taps/s. A drag and two simultaneous moving contacts retained their coordinates and identities. Releasing the first finger allowed the second to continue. An injected controller A press generated one guest press and release. |
+| Duck Hunt Crazy 1.6, ordinary profile | Entered Round 1 and fired one shot. Ammunition changed from 13 to 12. |
+| Overlay and host rotation | Opened the menu while holding a guest contact; after resuming the guest received a release and accepted a fresh tap. A center tap reached the center of the guest in both host orientations. Restored the Retroid's original free rotation setting. |
+
+The test used the existing ARM64 tester installation with USB-injected input and muted media. The guest patch was checked against the pinned revision after the arguments patch. Build SHA-256: `687327b648a3604e09cf12e25f51562c05023c7b4df6df8e30886db661b35a66`. The public release and shared tester APK were not republished. Logs, traces and screenshots: `build/checks/20261211-uno-frames/`. This repair addresses touchscreen responsiveness; the separate UNO dealing issue remains unverified.

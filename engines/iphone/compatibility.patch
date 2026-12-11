@@ -5230,3 +5230,195 @@ index 5b1f047..afe27b4 100644
      let UIViewHostObject {
          layer,
          superview,
+--- a/src/options.rs
++++ b/src/options.rs
+@@ -54,6 +54,8 @@
+     pub preferred_languages: Option<Vec<String>>,
+     pub headless: bool,
+     pub print_fps: bool,
++    pub frame_sampled_touch: bool,
++    pub trace_touch_frames: bool,
+     pub fps_limit: Option<f64>,
+     pub force_composition: bool,
+     pub network_access: bool,
+@@ -87,6 +89,8 @@
+             preferred_languages: None,
+             headless: false,
+             print_fps: false,
++            frame_sampled_touch: false,
++            trace_touch_frames: false,
+             fps_limit: Some(60.0), // Original iPhone is 60Hz and uses v-sync,
+             force_composition: false,
+             network_access: false,
+@@ -242,6 +246,12 @@
+             }
+         } else if arg == "--force-composition" {
+             self.force_composition = true;
++        } else if arg == "--frame-sampled-touch" {
++            self.frame_sampled_touch = true;
++        } else if arg == "--no-frame-sampled-touch" {
++            self.frame_sampled_touch = false;
++        } else if arg == "--trace-touch-frames" {
++            self.trace_touch_frames = true;
+         } else if arg == "--allow-network-access" {
+             self.network_access = true;
+         } else if arg == "--no-error-popup" {
+--- a/src/window.rs
++++ b/src/window.rs
+@@ -215,7 +215,10 @@
+     video_ctx: sdl2::VideoSubsystem,
+     window: sdl2::video::Window,
+     event_pump: sdl2::EventPump,
+-    event_queue: VecDeque<Event>,
++    event_queue: VecDeque<(Instant, Event)>,
++    presented_frame: u64,
++    last_present: Option<Instant>,
++    contact_cooldown: HashMap<FingerId, u8>,
+     last_polled: Instant,
+     /// Separate queue for extremely high-priority events (e.g. app about to
+     /// terminate).
+@@ -369,6 +372,9 @@
+             window,
+             event_pump,
+             event_queue: VecDeque::new(),
++            presented_frame: 0,
++            last_present: None,
++            contact_cooldown: HashMap::new(),
+             last_polled: Instant::now() - Duration::from_secs(1),
+             high_priority_event: None,
+             enable_event_polling: true,
+@@ -542,7 +548,7 @@
+                 _ => {}
+             }
+ 
+-            self.event_queue.push_back(match event {
++            let queued_event = match event {
+                 E::Quit { .. } => Event::Quit,
+                 E::MouseButtonDown {
+                     x,
+@@ -844,37 +850,70 @@
+                     Event::TextInput(TextInputEvent::Text(text))
+                 }
+                 _ => continue,
+-            })
++            };
++            self.event_queue.push_back((now, queued_event));
+         }
+ 
+         if controller_updated {
+             let (new_x, new_y, pressed, pressed_changed, moved) =
+                 self.update_virtual_cursor(options);
+-            self.event_queue
+-                .push_back(match (pressed, pressed_changed, moved) {
+-                    (true, true, _) => {
+-                        let coords = transform_input_coords(self, (new_x, new_y), false);
+-                        Event::TouchesDown(HashMap::from([(FingerId::VirtualCursor, coords)]))
+-                    }
+-                    (false, true, _) => {
+-                        let coords = transform_input_coords(self, (new_x, new_y), false);
+-                        Event::TouchesUp(HashMap::from([(FingerId::VirtualCursor, coords)]))
+-                    }
+-                    (true, _, true) => {
+-                        let coords = transform_input_coords(self, (new_x, new_y), false);
+-                        Event::TouchesMove(HashMap::from([(FingerId::VirtualCursor, coords)]))
+-                    }
+-                    _ => return,
+-                });
++            let queued_event = match (pressed, pressed_changed, moved) {
++                (true, true, _) => {
++                    let coords = transform_input_coords(self, (new_x, new_y), false);
++                    Event::TouchesDown(HashMap::from([(FingerId::VirtualCursor, coords)]))
++                }
++                (false, true, _) => {
++                    let coords = transform_input_coords(self, (new_x, new_y), false);
++                    Event::TouchesUp(HashMap::from([(FingerId::VirtualCursor, coords)]))
++                }
++                (true, _, true) => {
++                    let coords = transform_input_coords(self, (new_x, new_y), false);
++                    Event::TouchesMove(HashMap::from([(FingerId::VirtualCursor, coords)]))
++                }
++                _ => return,
++            };
++            self.event_queue.push_back((now, queued_event));
+         }
+     }
+ 
+     /// Pop an event from the queue (in FIFO order, except for high priority
+     /// events)
+-    pub fn pop_event(&mut self) -> Option<Event> {
+-        self.high_priority_event
+-            .take()
+-            .or_else(|| self.event_queue.pop_front())
++    pub fn pop_event(&mut self, frame_sampled: bool, trace: bool) -> Option<Event> {
++        if let Some(event) = self.high_priority_event.take() {
++            return Some(event);
++        }
++        let (queued_at, event) = self.event_queue.front()?;
++        if let Event::TouchesDown(points) | Event::TouchesUp(points) = event {
++            if frame_sampled {
++                // The game samples the pressed state once, then takes two game
++                // updates to clear the released state. Only pace the same contact.
++                // Drain overdue input if rendering stalls or the player outpaces
++                // the guest, so that a sustained burst cannot build a long backlog.
++                let rendering = self.last_present.is_some_and(|t| t.elapsed() < Duration::from_millis(100));
++                if rendering && queued_at.elapsed() < Duration::from_millis(250)
++                    && points.keys().any(|id| self.contact_cooldown.contains_key(id))
++                {
++                    return None;
++                }
++                let frames = if matches!(event, Event::TouchesUp(_)) { 2 } else { 1 };
++                for id in points.keys() {
++                    self.contact_cooldown.insert(*id, frames);
++                }
++            }
++            if trace {
++                log!("Touch delivery: frame={} {:?}", self.presented_frame, event);
++            }
++        }
++        self.event_queue.pop_front().map(|(_, event)| event)
++    }
++
++    pub fn guest_presented(&mut self) {
++        self.presented_frame = self.presented_frame.wrapping_add(1);
++        self.last_present = Some(Instant::now());
++        self.contact_cooldown.retain(|_, frames| {
++            *frames -= 1;
++            *frames != 0
++        });
+     }
+ 
+     fn controller_added(&mut self, joystick_idx: u32) {
+--- a/src/frameworks/opengles/eagl.rs
++++ b/src/frameworks/opengles/eagl.rs
+@@ -355,6 +355,9 @@
+         present_pixels(env, drawable, pixels_vec, width, height);
+     }
+ 
++    if env.options.frame_sampled_touch || env.options.trace_touch_frames {
++        env.window_mut().guest_presented();
++    }
+     if let Some(sleep_for) = sleep_for {
+         env.sleep(sleep_for);
+     }
+--- a/src/frameworks/uikit.rs
++++ b/src/frameworks/uikit.rs
+@@ -106,7 +106,9 @@
+     use crate::window::TextInputEvent;
+ 
+     // NSRunLoop will never call this function in headless mode.
+-    while let Some(event) = env.window_mut().pop_event() {
++    let sampled = env.options.frame_sampled_touch;
++    let trace = env.options.trace_touch_frames;
++    while let Some(event) = env.window_mut().pop_event(sampled, trace) {
+         match event {
+             Event::Quit => {
+                 echo!("User requested quit, exiting.");
+--- a/touchHLE_default_options.txt
++++ b/touchHLE_default_options.txt
+@@ -243,3 +243,6 @@
+ com.ea.nfshp.inc: --force-composition
+ com.ea.nfshp.ipad.bv: --force-composition
+ com.ea.nfshp.ipad.inc: --force-composition
++
++# Games that poll contact state once per displayed frame.
++com.gameloft.UNOFree: --frame-sampled-touch

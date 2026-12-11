@@ -2,6 +2,12 @@
 
 The optional debug module imports an IPA into a managed library card. It runs its ARM executable inside the combined app using touchHLE and SDL2. No system firmware is required. Compatibility depends on the game's CPU, frameworks and device requirements. The guest sandbox is under `iphone/data/<card SHA-256>`.
 
+## Frame-sampled input
+
+UNO Free samples button state from its game loop and takes two updates to clear a release. Its bundled profile enables `--frame-sampled-touch`. It delivers the first press immediately, then gives the game an update with the finger down and two updates after release before the next press by that contact. Moves and independent contacts keep their input order. Overdue events drain without waiting for a frame when rendering stalls or input outpaces the game.
+
+For a comparison run, use `--no-frame-sampled-touch` on the game's line in its sandbox's `touchHLE_options.txt`. The optional `--trace-touch-frames` logs the presentation number and coordinates at dispatch. Other bundles use standard UIKit dispatch by default.
+
 ## Preparing the module
 
 Use an external checkout of [touchHLE v0.3.0](https://github.com/touchHLE/touchHLE/releases/tag/v0.3.0) at `8eb3418b3343bc1e3d1a330b55cb1d708a015721` with its recursive submodules. Use the Android AArch64 ZIP from that release. The patches in this directory target that revision and its pinned SDL and Dynarmic submodules. Keep the checkout, generated assets, game files and native libraries outside source control.
