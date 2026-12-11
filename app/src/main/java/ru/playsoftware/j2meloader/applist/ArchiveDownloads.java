@@ -24,27 +24,28 @@ import ru.playsoftware.j2meloader.R;
 
 /** Process-owned transfers. Persist user intent; the signed feed supplies the actual download URL. */
 final class ArchiveDownloads {
+    enum Kind { GAME, UPDATE, EXHIBIT }
     enum State { QUEUED, RUNNING, WAITING, PAUSED, FAILED, READY, REMOVING }
     static final class Item {
         final String key, digest, name, title;
         final long size;
-        final boolean update;
+        final Kind kind;
         volatile State state;
         volatile String error;
         volatile long done;
         int generation;
 
-        Item(boolean update, String digest, String name, String title, long size, State state) {
-            this.update = update;
+        Item(Kind kind, String digest, String name, String title, long size, State state) {
+            this.kind = kind;
             this.digest = digest;
             this.name = name;
             this.title = title;
             this.size = size;
             this.state = state;
-            key = (update ? "update:" : "game:") + digest;
+            key = (kind.name().toLowerCase(java.util.Locale.ROOT) + ":") + digest;
         }
         File folder(Context app) {
-            return new File(app.getFilesDir(), "archive/" + (update ? "updates/" : "packages/") + digest);
+            return new File(app.getFilesDir(), "archive/" + (kind == Kind.UPDATE ? "updates/" : kind == Kind.EXHIBIT ? "museum/" : "packages/") + digest);
         }
         File file(Context app) { return new File(folder(app), name); }
         File partial(Context app) { return new File(folder(app), name + ".part"); }
@@ -95,7 +96,8 @@ final class ArchiveDownloads {
                 JSONObject row = saved.getJSONObject(i);
                 String hash = row.getString("hash"), name = row.getString("file");
                 if (!hash.matches("[a-f0-9]{64}") || !name.matches("[a-zA-Z0-9_-][a-zA-Z0-9_.-]*")) continue;
-                Item item = new Item(row.getBoolean("update"), hash, name, row.getString("title"),
+                Item item = new Item(row.has("kind") ? Kind.valueOf(row.getString("kind")) :
+                        row.optBoolean("update") ? Kind.UPDATE : Kind.GAME, hash, name, row.getString("title"),
                         row.getLong("size"), State.valueOf(row.getString("state")));
                 item.error = row.optString("error");
                 item.done = item.partial(app).length();
@@ -116,7 +118,7 @@ final class ArchiveDownloads {
         JSONArray rows = new JSONArray();
         try {
             for (Item item : items.values()) rows.put(new JSONObject().put("hash", item.digest)
-                    .put("file", item.name).put("title", item.title).put("update", item.update)
+                    .put("file", item.name).put("title", item.title).put("kind", item.kind.name())
                     .put("size", item.size).put("state", item.state.name()).put("error", item.error));
         } catch (JSONException e) { throw new IllegalStateException(e); }
         store.edit().putString("items", rows.toString()).apply();
@@ -126,16 +128,17 @@ final class ArchiveDownloads {
     synchronized List<Item> list() { return new ArrayList<>(items.values()); }
     synchronized Item find(String key) { return items.get(key); }
 
-    synchronized Item enqueue(JSONObject record, boolean update) {
+    synchronized Item enqueue(JSONObject record, Kind kind) {
         String hash = record.optString("sha256");
-        Item item = items.get((update ? "update:" : "game:") + hash);
+        Item item = items.get((kind.name().toLowerCase(java.util.Locale.ROOT) + ":") + hash);
         if (item == null) {
-            item = new Item(update, hash, update ? "update.apk" : record.optString("file"),
-                    update ? "AbyssME " + record.optString("version") : record.optString("title"),
+            item = new Item(kind, hash, kind == Kind.UPDATE ? "update.apk" : kind == Kind.EXHIBIT ? MuseumNote.FILE : record.optString("file"),
+                    kind == Kind.UPDATE ? "AbyssME " + record.optString("version") : record.optString("title"),
                     record.optLong("size"), State.QUEUED);
             items.put(item.key, item);
         } else if (item.state != State.PAUSED && item.state != State.FAILED
-                && !(item.state == State.READY && !item.file(app).isFile())) return item;
+                && !(item.state == State.READY && (!item.file(app).isFile()
+                || kind == Kind.EXHIBIT && !MuseumNote.installed(app, record)))) return item;
         schedule(item);
         return item;
     }
@@ -202,11 +205,11 @@ final class ArchiveDownloads {
         try {
             ArchiveCatalogue catalogue = new ArchiveCatalogue(app);
             JSONObject record = record(catalogue, item);
-            if (record == null || (item.update && (!"fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR)
+            if (record == null || (item.kind == Kind.UPDATE && (!"fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR)
                     || !ArchiveUpdates.matches(app, record)
                     || record.optLong("versionCode") <= app.getPackageManager().getPackageInfo(app.getPackageName(), 0).getLongVersionCode())))
                 throw new IOException(app.getString(R.string.download_unavailable));
-            boolean remote = item.update || !catalogue.bundled(record);
+            boolean remote = item.kind != Kind.GAME || !catalogue.bundled(record);
             needsNetwork = remote;
             long[] nextCheck = {0};
             ArchiveTransfer.Progress progress = (done, total) -> {
@@ -225,10 +228,14 @@ final class ArchiveDownloads {
                     return true;
                 }
             };
-            if (item.update) ArchiveTransfer.fetch(item.folder(app), item.name, record, progress);
+            if (item.kind != Kind.GAME) {
+                File file = ArchiveTransfer.fetch(item.folder(app), item.name, record, progress);
+                if (item.kind == Kind.EXHIBIT) MuseumNote.read(file, record.getString("id"));
+            }
             else catalogue.prepare(app, record, progress);
             synchronized (this) {
                 if (item.generation != attempt) return;
+                if (item.kind == Kind.EXHIBIT) MuseumNote.activate(app, record);
                 item.done = item.size;
                 item.state = State.READY;
                 persist();
@@ -251,8 +258,8 @@ final class ArchiveDownloads {
         }
     }
     static JSONObject record(ArchiveCatalogue catalogue, Item item) {
-        for (JSONObject record : item.update ? catalogue.updates : catalogue.games)
-            if (record.optString("sha256").equals(item.digest) && (item.update || item.name.equals(record.optString("file")))) return record;
+        for (JSONObject record : item.kind == Kind.UPDATE ? catalogue.updates : item.kind == Kind.EXHIBIT ? catalogue.museum : catalogue.games)
+            if (record.optString("sha256").equals(item.digest) && (item.kind != Kind.GAME || item.name.equals(record.optString("file")))) return record;
         return null;
     }
 }

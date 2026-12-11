@@ -16,6 +16,7 @@ import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 final class ArchiveCatalogue {
     final List<JSONObject> exhibits = new ArrayList<>();
     final List<JSONObject> systems = new ArrayList<>();
+    final List<JSONObject> museum = new ArrayList<>();
     final List<JSONObject> updates = new ArrayList<>();
     final List<JSONObject> games = new ArrayList<>();
     final List<String[]> resources = new ArrayList<>();
@@ -34,6 +35,7 @@ final class ArchiveCatalogue {
         revision = current.getLong("version");
         load(games, current.getJSONArray("games"));
         if (current.has("systemResources")) load(systems, current.getJSONArray("systemResources"));
+        if (current.has("museum")) load(museum, current.getJSONArray("museum"));
         if (current.has("updates")) load(updates, current.getJSONArray("updates"));
         try (BufferedReader reader = reader(context, "archive/system-resources.tsv")) {
             reader.readLine();

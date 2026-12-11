@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 4,
+  "version": 5,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -89,6 +89,15 @@
       "source": "https://github.com/EriArk/JavaEmulator/tree/eef4c641/engines/rp2040-boot",
       "size": 16384,
       "sha256": "424025ac8f22c269e77ce60465360df5fa4ae728a2bc49711232c68fd380d750"
+    }
+  ],
+  "museum": [
+    {
+      "id": "playdate",
+      "title": "Playdate",
+      "size": 2925,
+      "sha256": "fc7383630ae5f81d69d89f9cf01e7e15c3ac3956e9e37c9f17014eab374f1ca0",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56dfeb0b2a7ff0b923ae95f99a3e7955b5eb8c8b/archive/museum/playdate/crank.json"
     }
   ]
 }

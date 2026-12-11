@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Download individual Museum exhibit notes
+
+**Unreleased client, live signed catalogue.** Archive and Museum offer exhibit notes through the shared download queue. Read the downloaded note offline alongside the bundled history. The first note covers Playdate’s crank in Root Bear in eight languages. [Retroid check](docs/checks/2026-12-11-archive-museum.md#downloadable-exhibit-notes)
+
 ## 2026-12-11 — Resume games and updates from Archive downloads
 
 **Unreleased source and local tester.** Archive → Downloads shows games and app updates together. Transfers continue while browsing the library. Pause a download and resume it after reopening AbyssME. Removing a download keeps the installed game. [Retroid checks](docs/checks/2026-12-11-archive-museum.md#shared-download-queue-on-retroid)

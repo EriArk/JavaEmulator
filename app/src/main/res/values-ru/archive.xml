@@ -74,4 +74,5 @@
     <string name="download_ready">Готово</string>
     <string name="download_unavailable">Этот файл больше недоступен для этой сборки.</string>
     <string name="download_remove">Удалить загрузку</string>
+    <string name="museum_read_note">Прочитать заметку</string>
 </resources>

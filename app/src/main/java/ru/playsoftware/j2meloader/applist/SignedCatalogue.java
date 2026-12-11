@@ -65,6 +65,20 @@ final class SignedCatalogue {
                         throw new IOException("Invalid HTTPS address");
                 }
             }
+            JSONArray museum = document.optJSONArray("museum");
+            if (document.has("museum") && museum == null) throw new IOException("Invalid exhibit list");
+            Set<String> exhibitIds = new HashSet<>();
+            for (int i = 0; museum != null && i < museum.length(); i++) {
+                JSONObject exhibit = museum.getJSONObject(i);
+                String id = exhibit.getString("id");
+                URI address = URI.create(exhibit.getString("url"));
+                if (!exhibitIds.add(id) || !id.matches("[a-z0-9]+(?:-[a-z0-9]+)*")
+                        || exhibit.getString("title").trim().isEmpty()
+                        || exhibit.getLong("size") < 1 || exhibit.getLong("size") > MuseumNote.LIMIT
+                        || !exhibit.getString("sha256").matches("[0-9a-f]{64}")
+                        || !"https".equals(address.getScheme()) || address.getHost() == null || address.getUserInfo() != null)
+                    throw new IOException("Invalid exhibit update");
+            }
             JSONArray resources = document.optJSONArray("systemResources");
             if (document.has("systemResources") && resources == null) throw new IOException("Invalid system resources");
             Set<String> resourceIds = new HashSet<>();

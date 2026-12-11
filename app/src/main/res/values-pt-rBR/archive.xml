@@ -74,4 +74,5 @@
     <string name="download_ready">Pronto</string>
     <string name="download_unavailable">Este arquivo não está mais disponível para esta versão.</string>
     <string name="download_remove">Remover download</string>
+    <string name="museum_read_note">Ler a nota</string>
 </resources>

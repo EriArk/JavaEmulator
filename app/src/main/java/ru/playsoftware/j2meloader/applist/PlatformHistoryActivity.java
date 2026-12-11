@@ -161,6 +161,19 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         article.setLineSpacing(dp(2), 1f);
         article.setPadding(0, 0, 0, dp(14));
         story.addView(article);
+        String note = MuseumNote.localized(this, card.getString("id"), lang);
+        if (note != null) {
+            TextView addition = text(note, 17, R.color.text_primary, Typeface.DEFAULT);
+            addition.setLineSpacing(dp(2), 1f);
+            addition.setPadding(0, dp(8), 0, dp(14));
+            story.addView(addition);
+            if (getIntent().getBooleanExtra("focusNote", false)) addition.post(() -> {
+                android.graphics.Rect bounds = new android.graphics.Rect();
+                addition.getDrawingRect(bounds);
+                scroll.offsetDescendantRectToMyCoords(addition, bounds);
+                scroll.scrollTo(0, bounds.top);
+            });
+        }
         rule(story);
         if (getIntent().getBooleanExtra("museumGames", false)) {
             story.addView(action(getString(R.string.archive_games), () -> startActivity(

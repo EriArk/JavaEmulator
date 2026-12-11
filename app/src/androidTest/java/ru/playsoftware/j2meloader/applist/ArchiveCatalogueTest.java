@@ -64,6 +64,17 @@ public class ArchiveCatalogueTest {
             rejected(() -> catalogue.prepare(isolated, unsafe));
         } finally { erase(dir); }
     }
+    @Test public void museumNoteChecksExhibitAndLocalizedText() throws Exception {
+        File file = File.createTempFile("museum", ".json", app.getCacheDir());
+        try {
+            Files.write(file.toPath(), "{\"id\":\"playdate\",\"notes\":{\"en\":\"Crank\",\"ru\":\"Ручка\"}}".getBytes("UTF-8"));
+            assertEquals("Ручка", MuseumNote.read(file, "playdate").getString("ru"));
+            rejected(() -> MuseumNote.read(file, "palm-os"));
+            Files.write(file.toPath(), "{\"id\":\"playdate\",\"notes\":{\"en\":\"\"}}".getBytes("UTF-8"));
+            rejected(() -> MuseumNote.read(file, "playdate"));
+        } finally { Files.deleteIfExists(file.toPath()); }
+    }
+
     private static byte[] sign(KeyPair pair, JSONObject doc) throws Exception {
         byte[] key = pair.getPublic().getEncoded();
         byte[] payload = doc.toString().getBytes("UTF-8");

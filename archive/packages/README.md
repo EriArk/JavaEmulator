@@ -13,6 +13,10 @@ The Android client loads the signed baseline without a network connection. The l
 
 The envelope fields are key (SHA-256 of the DER-encoded SubjectPublicKeyInfo), payload (base64 of the exact JSON bytes) and signature (base64 RSA PKCS#1 v1.5/SHA-256 over those bytes). Schema 1 uses a monotonically increasing version. The client rejects rollback, conflicting equal revisions and unknown signing keys. Failed refreshes retain the previously accepted file, with a bundled fallback if the local cache becomes unreadable. Removing an item from discovery leaves installed copies and saves alone.
 
+## Museum text updates
+
+Each optional `museum` entry identifies one bundled exhibit by shelf ID and supplies its title, HTTPS artifact URL, size and SHA-256. Publish the article at an immutable URL before adding its digest to the next signed revision. The article is a UTF-8 JSON object with the matching `id` and a `notes` map of locale to plain text. English is the fallback. Each file is limited to 256 KiB. Include only changed or new material for that exhibit. A revised article replaces the previous note after verification, with the built-in history always available.
+
 ## Serving a catalogue
 
 The existing archive service serves GET /v1/packages/catalogue when ARCHIVE_SIGNED_CATALOGUE points to a readable envelope. Replace the reviewed file atomically, then verify its bytes over the intended HTTPS route. Keep the signing key off the web server. This route is independent of the on-demand metadata POST /v1/card and has no AI or account dependency.

@@ -74,4 +74,5 @@
     <string name="download_ready">準備完了</string>
     <string name="download_unavailable">このバージョンでは利用できなくなりました。</string>
     <string name="download_remove">ダウンロードを削除</string>
+    <string name="museum_read_note">解説を読む</string>
 </resources>

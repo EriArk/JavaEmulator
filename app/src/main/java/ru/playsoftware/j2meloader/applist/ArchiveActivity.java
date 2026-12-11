@@ -37,6 +37,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     };
     private static final int[] TOUR_NAMES = {R.string.museum_japan, R.string.museum_pda, R.string.museum_calc};
     private static final String UPDATES = "updates";
+    private static final String MATERIALS = "museum-downloads";
     private static final String DOWNLOADS = "downloads";
     private ArchiveDownloads downloads;
     private final Runnable downloadObserver = this::downloadsChanged;
@@ -115,6 +116,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         bar.addView(back, dp(48), dp(48));
         int title = MUSEUM.equals(page) ? R.string.abyss_museum : EXHIBITS.equals(page) ? R.string.museum_timeline :
                 SYSTEM.equals(page) ? R.string.settings_system_files : GAMES.equals(page) ? R.string.archive_games : R.string.abyss_archive;
+        if (MATERIALS.equals(page)) title = R.string.archive_museum_content;
         if (DOWNLOADS.equals(page)) title = R.string.archive_downloads;
         if (UPDATES.equals(page)) title = R.string.archive_updates;
         if (TOURS.equals(page)) title = R.string.museum_tours;
@@ -130,7 +132,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             library.setOnClickListener(v -> finish());
             bar.addView(library);
         }
-        if (GAMES.equals(page) || UPDATES.equals(page)) {
+        if (GAMES.equals(page) || UPDATES.equals(page) || MATERIALS.equals(page)) {
             Button queue = new Button(this);
             queue.setText(R.string.archive_downloads);
             queue.setOnClickListener(v -> openDownloads());
@@ -236,16 +238,43 @@ public final class ArchiveActivity extends AppCompatActivity {
             link(R.string.museum_timeline, EXHIBITS, android.R.drawable.ic_menu_recent_history);
             link(R.string.museum_tours, TOURS, android.R.drawable.ic_menu_directions);
             link(R.string.museum_regions, REGIONS, android.R.drawable.ic_menu_mapmode);
+            link(R.string.archive_museum_content, MATERIALS, android.R.drawable.stat_sys_download);
             link(R.string.museum_journal, JOURNAL, android.R.drawable.ic_menu_agenda);
             if (!catalogue.exhibits.isEmpty()) add(getString(R.string.museum_random), "", android.R.drawable.ic_menu_compass, () ->
                     openExhibit(catalogue.exhibits.get(new Random().nextInt(catalogue.exhibits.size()))));
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
             link(R.string.abyss_archive, ARCHIVE, android.R.drawable.ic_menu_save);
+        } else if (MATERIALS.equals(page)) {
+            add(getString(R.string.archive_check_now), getString(R.string.archive_revision, catalogue.revision),
+                    android.R.drawable.ic_popup_sync, this::refresh);
+            List<JSONObject> pending = new ArrayList<>();
+            for (JSONObject record : catalogue.museum)
+                if (ArchiveCatalogue.shelf(record.optString("id")) > 0 && !MuseumNote.installed(this, record)) pending.add(record);
+            if (pending.size() > 1) add(getString(R.string.archive_download), String.valueOf(pending.size()),
+                    android.R.drawable.stat_sys_download, () -> {
+                        for (JSONObject record : pending) downloads.enqueue(record, ArchiveDownloads.Kind.EXHIBIT);
+                        openDownloads();
+                    });
+            for (JSONObject record : catalogue.museum) {
+                int shelf = ArchiveCatalogue.shelf(record.optString("id"));
+                if (shelf == 0) continue;
+                boolean available = MuseumNote.installed(this, record);
+                String action = getString(available ? R.string.museum_read_note : R.string.archive_download);
+                add(record.optString("title"), action + " · " + android.text.format.Formatter.formatFileSize(this,
+                        record.optLong("size")), art(shelf), () -> {
+                    if (MuseumNote.installed(this, record)) openNote(record);
+                    else {
+                        downloads.enqueue(record, ArchiveDownloads.Kind.EXHIBIT);
+                        openDownloads();
+                    }
+                });
+            }
         } else if (DOWNLOADS.equals(page)) {
             empty.setText(R.string.download_empty);
             for (ArchiveDownloads.Item item : downloads.list()) {
                 JSONObject record = ArchiveDownloads.record(catalogue, item);
-                int icon = item.update || record == null ? R.mipmap.ic_launcher : art(record.optInt("platform"));
+                int icon = record == null || item.kind == ArchiveDownloads.Kind.UPDATE ? R.mipmap.ic_launcher :
+                        art(item.kind == ArchiveDownloads.Kind.EXHIBIT ? ArchiveCatalogue.shelf(record.optString("id")) : record.optInt("platform"));
                 add(item.title, downloadStatus(item), icon, () -> downloadDialog(item));
             }
         } else if (UPDATES.equals(page)) {
@@ -325,7 +354,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         } else {
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
             link(R.string.settings_system_files, SYSTEM, android.R.drawable.ic_menu_manage);
-            link(R.string.archive_museum_content, EXHIBITS, android.R.drawable.ic_menu_gallery);
+            link(R.string.archive_museum_content, MATERIALS, android.R.drawable.ic_menu_gallery);
             if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
                 link(R.string.archive_updates, UPDATES, android.R.drawable.stat_sys_download);
             link(R.string.archive_downloads, DOWNLOADS, android.R.drawable.stat_sys_download);
@@ -350,18 +379,24 @@ public final class ArchiveActivity extends AppCompatActivity {
         return getSharedPreferences("museum-journal", MODE_PRIVATE).contains(id);
     }
 
-    private void openExhibit(JSONObject exhibit) {
+    private void openNote(JSONObject record) {
+        openExhibit(record, true);
+    }
+
+    private void openExhibit(JSONObject exhibit) { openExhibit(exhibit, false); }
+
+    private void openExhibit(JSONObject exhibit, boolean focusNote) {
         String id = exhibit.optString("id");
         int shelf = ArchiveCatalogue.shelf(id);
         getSharedPreferences("museum-journal", MODE_PRIVATE).edit().putLong(id, System.currentTimeMillis()).apply();
         startActivity(new Intent(this, PlatformHistoryActivity.class)
-                .putExtra("shelf", shelf).putExtra("art", art(shelf)).putExtra("museumGames",
+                .putExtra("shelf", shelf).putExtra("art", art(shelf)).putExtra("focusNote", focusNote).putExtra("museumGames",
                         catalogue.games.stream().anyMatch(g -> g.optInt("platform") == shelf)));
     }
 
     @Override protected void onResume() {
         super.onResume();
-        if (TOUR.equals(page) || TOURS.equals(page) || JOURNAL.equals(page)) render();
+        if (TOUR.equals(page) || TOURS.equals(page) || JOURNAL.equals(page) || MATERIALS.equals(page)) render();
     }
 
     private String resourceStatus(String policy) {
@@ -479,7 +514,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     }
 
     private void enqueue(JSONObject record, boolean update) {
-        ArchiveDownloads.Item item = downloads.enqueue(record, update);
+        ArchiveDownloads.Item item = downloads.enqueue(record, update ? ArchiveDownloads.Kind.UPDATE : ArchiveDownloads.Kind.GAME);
         if (!DOWNLOADS.equals(page) && item.state != ArchiveDownloads.State.READY && (update || !catalogue.bundled(record))) {
             awaitingDownload = null;
             startActivity(intent(this, DOWNLOADS).putExtra("queuedInstall", item.key));
@@ -522,13 +557,15 @@ public final class ArchiveActivity extends AppCompatActivity {
             case READY:
                 JSONObject record = ArchiveDownloads.record(catalogue, item);
                 if (record == null) break;
-                if (item.update) {
+                if (item.kind == ArchiveDownloads.Kind.UPDATE) {
                     if (record.optLong("versionCode") > ru.playsoftware.j2meloader.BuildConfig.VERSION_CODE
                             && "fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
                         dialog.setPositiveButton(R.string.install, (d,w) -> {
                             requestedUpdate = item.digest;
                             continueUpdateInstall();
                         });
+                } else if (item.kind == ArchiveDownloads.Kind.EXHIBIT) {
+                    dialog.setPositiveButton(R.string.museum_read_note, (d,w) -> openNote(record));
                 } else if (installed != null && external != null && LibraryNavigation.available(record.optInt("platform"))) {
                     dialog.setPositiveButton(ownedGame(record) == null ? R.string.install : R.string.play, (d,w) -> gameAction(record));
                 }
@@ -539,7 +576,7 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void downloadsChanged() {
         if (!foreground || catalogue == null || isFinishing() || isDestroyed()) return;
-        if (DOWNLOADS.equals(page)) render();
+        if (DOWNLOADS.equals(page) || MATERIALS.equals(page)) render();
         if (awaitingDownload == null || getSupportFragmentManager().isStateSaved()) return;
         ArchiveDownloads.Item item = downloads.find(awaitingDownload);
         if (item == null || item.state == ArchiveDownloads.State.REMOVING || item.state == ArchiveDownloads.State.PAUSED) {
@@ -548,7 +585,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             awaitingDownload = null;
             fail(new IOException(item.error));
         } else if (item.state == ArchiveDownloads.State.READY && !preparing) {
-            if (item.update) {
+            if (item.kind == ArchiveDownloads.Kind.UPDATE) {
                 awaitingDownload = null;
                 requestedUpdate = item.digest;
                 continueUpdateInstall();

@@ -38,8 +38,14 @@ In a temporary Android user, the queue showed bundled Sudoku J2ME ready alongsid
 
 The queue runs while the app process is alive. After Android stops the process, opening Archive restores pending transfers. Explicitly paused downloads wait for Resume.
 
+## Downloadable exhibit notes
+
+Catalogue revision 5 adds a separately downloadable Playdate note in eight languages. A note is identified by the shelf and signed file digest. Revising it leaves the previous note readable until the replacement finishes. The installed history, illustrations and game saves are separate. Current scope is additional exhibit text for existing shelves.
+
+On the Retroid Classic the **Museum content** page downloaded the 2,925-byte Playdate note through the shared queue. Its on-device digest matched the signed manifest. After disabling Wi-Fi and force-stopping AbyssME, **Read exhibit note** opened the Root Bear text. Wi-Fi was restored. The owner’s eleven sampled save files matched their hashes before the in-place tester upgrade. [Offline reading on Retroid](../../screenshots/development/2026-12-11-archive/playdate-note-offline.png)
+
 ## Scope of the release gate
 
-The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The approved Modern designs, guide, fuller content and signed exhibit deltas still need implementation and device acceptance.
+The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The approved Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.
 
-Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. The shared download queue covers games and public app updates. Private channel delivery and downloadable museum updates remain outstanding. Do not release or close the three issues on the strength of these checks alone.
+Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. The shared download queue covers games, public app updates and exhibit notes. Private channel delivery remains outstanding. Do not release or close the three issues on the strength of these checks alone.
