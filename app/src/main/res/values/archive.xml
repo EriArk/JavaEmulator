@@ -86,4 +86,5 @@
     <string name="archive_recommended">Recommended</string>
     <string name="modern_home">Home</string>
     <string name="museum_continue_reading">Continue reading</string>
+    <string name="museum_return_home">Return to Museum</string>
 </resources>

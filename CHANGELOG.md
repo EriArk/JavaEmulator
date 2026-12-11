@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Return to Museum from the final tour stop
+
+**Unreleased source and local Retroid tester.** Readers can finish a guided tour on its last stop and return directly to the Museum home. The same home selection is restored whether the reader entered through the featured banner or the tour directory. [Retroid checks](docs/checks/2026-12-11-archive-museum.md#leaving-a-guided-tour)
+
 ## 2026-12-11 — Authored Museum tours and swipeable covers
 
 **Unreleased source and local Retroid tester.** Modern Museum now opens 36 illustrated offline routes with 216 authored stops across six sections. Swipe through six randomly selected covers on the Museum home, or browse by theme. Return from an exhibit or continue reading after restarting. The English and Russian manuscripts ship verbatim. [Artwork](screenshots/development/2026-12-11-archive/guided-tour-covers.webp) · [Device checks](docs/checks/2026-12-11-archive-museum.md#authored-guided-tours)

@@ -118,6 +118,10 @@ On Retroid Pocket Classic, the Museum home showed six distinct cover illustratio
 
 [Retroid screenshots](../../screenshots/development/2026-12-11-archive/guided-tours-retroid.webp) · [All 36 covers](../../screenshots/development/2026-12-11-archive/guided-tour-covers.webp) · [Generation briefs](../../design-concepts/museum/tour-covers.md)
 
+## Leaving a guided tour
+
+On Retroid Pocket Classic, opened “When games became pocket-sized” through the group directory, advanced from stop five to six and tapped **Return to Museum**. The original featured selection returned. In a tour opened from the featured banner, ordinary Back from stop six returned to the itinerary. Reopened the last stop, focused **Return to Museum** with directional input and pressed A. A single Back from Museum then returned to the library. Eleven sampled save hashes matched across the tester update.
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The deeper Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.

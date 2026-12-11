@@ -28,6 +28,11 @@ function renderMuseum(m) {
       a.textContent = dir === 'previous' ? '‹ '+m[dir] : m[dir]+' ›';
       nav.append(a);
     }
+    if (m.returnLabel) {
+      const exit = destination('return-museum');
+      exit.textContent = m.returnLabel;
+      nav.append(exit);
+    }
     story.append(nav);
   } else {
     for (const tour of m.covers) {

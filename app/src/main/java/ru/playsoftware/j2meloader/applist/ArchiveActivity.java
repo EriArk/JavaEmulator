@@ -46,6 +46,8 @@ public final class ArchiveActivity extends AppCompatActivity {
     private final Runnable downloadObserver = this::downloadsChanged;
     private String awaitingDownload;
     private static final int INSTALL_PERMISSION = 2;
+    private static final int TOUR_CHILD = 3;
+    private static final int RETURN_TO_MUSEUM = RESULT_FIRST_USER;
     private boolean waitingForPermission;
     private boolean foreground;
     private String requestedUpdate;
@@ -547,14 +549,20 @@ public final class ArchiveActivity extends AppCompatActivity {
         int seen = 0;
         for (int i = 0; i < stops.length(); i++)
             if (journal.getBoolean(stops.getJSONObject(i).getString("id"), false)) seen++;
-        gallery.route(id, () -> startActivity(intent(this, TOUR).putExtra("routeId", id)));
+        gallery.route(id, () -> startActivityForResult(intent(this, TOUR).putExtra("routeId", id), TOUR_CHILD));
         return new JSONObject().put("id", id).put("title", guidedTours.title(tour))
                 .put("cover", gallery.image(guidedTours.cover(this, id))).put("seen", seen).put("count", stops.length());
     }
 
     private void readStop(String tourId, String stopId, boolean replace) {
-        startActivity(intent(this, TOUR).putExtra("routeId", tourId).putExtra("stopId", stopId));
-        if (replace) finish();
+        Intent reader = intent(this, TOUR).putExtra("routeId", tourId).putExtra("stopId", stopId);
+        if (replace) {
+            // Keep the itinerary as the result recipient when paging between stops.
+            startActivity(reader.addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT));
+            finish();
+        } else {
+            startActivityForResult(reader, TOUR_CHILD);
+        }
     }
 
     private void populateTours() throws JSONException {
@@ -583,7 +591,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 JSONObject card = tourCard(route);
                 if (group == null) {
                     card.put("id", id).put("title", guidedTours.title(section)).remove("seen");
-                    gallery.route(id, () -> startActivity(intent(this, TOURS).putExtra("groupId", id)));
+                    gallery.route(id, () -> startActivityForResult(intent(this, TOURS).putExtra("groupId", id), TOUR_CHILD));
                     cards.put(card);
                     break;
                 }
@@ -636,6 +644,13 @@ public final class ArchiveActivity extends AppCompatActivity {
             }
         }
         model.put("devices", links);
+        if (i == stops.length() - 1) {
+            model.put("returnLabel", getString(R.string.museum_return_home));
+            gallery.route("return-museum", () -> {
+                setResult(RETURN_TO_MUSEUM);
+                finish();
+            });
+        }
         for (int step : new int[]{-1, 1}) {
             int n = i + step;
             if (n < 0 || n >= stops.length()) continue;
@@ -687,7 +702,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         nav.put(galleryItem(HALLS, R.string.museum_halls).put("icon","temple"));
         nav.put(galleryItem(EXHIBITS, R.string.museum_timeline).put("icon","clock"));
         nav.put(galleryItem(TOURS, R.string.museum_tours).put("icon","book"));
-        for (String dest : new String[]{HALLS, EXHIBITS, TOURS}) gallery.route(dest, () -> startActivity(intent(this, dest)));
+        for (String dest : new String[]{HALLS, EXHIBITS}) gallery.route(dest, () -> startActivity(intent(this, dest)));
+        gallery.route(TOURS, () -> startActivityForResult(intent(this, TOURS), TOUR_CHILD));
         for (Row row : rows) {
             if (row == rows.get(0) && data.has("feature")) continue;
             if (row.title.equals(getString(R.string.museum_halls)) || row.title.equals(getString(R.string.museum_timeline))
@@ -1158,6 +1174,13 @@ public final class ArchiveActivity extends AppCompatActivity {
     }
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == TOUR_CHILD && result == RETURN_TO_MUSEUM) {
+            if (!MUSEUM.equals(page)) {
+                setResult(RETURN_TO_MUSEUM);
+                finish();
+            }
+            return;
+        }
         if (request == INSTALL_PERMISSION && waitingForPermission) {
             waitingForPermission = false;
             if (!getPackageManager().canRequestPackageInstalls()) {
