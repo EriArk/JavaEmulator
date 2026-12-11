@@ -46,4 +46,19 @@
     <string name="resource_using_mixed">ご自身のファイルと内蔵ファームウェアを使用中です。</string>
     <string name="resource_choose_replacement">正常な %1$s を選択してください。</string>
     <string name="resource_choose_file">ファイルを選択</string>
+    <string name="archive_check_now">今すぐ確認</string>
+    <string name="archive_installed_version">インストール済み · %1$s</string>
+    <string name="archive_checked_at">最終確認 · %1$s</string>
+    <string name="archive_check_failed">確認できませんでした。保存済みのカタログを表示しています。</string>
+    <string name="museum_featured">今月の展示</string>
+    <string name="museum_halls">展示室</string>
+    <string name="museum_hall_phones">携帯電話</string>
+    <string name="museum_hall_smartphones">スマートフォン</string>
+    <string name="museum_hall_pocket">ポケットコンピューターとPDA</string>
+    <string name="museum_hall_calculators">電卓と電子辞書</string>
+    <string name="museum_hall_consoles">ゲーム機</string>
+    <string name="museum_hall_lcd">液晶ゲームと電子玩具</string>
+    <string name="museum_hall_education">携帯学習機</string>
+    <string name="museum_hall_makers">インディー・自作機器</string>
+    <string name="museum_hall_media">メディアプレーヤーと実行環境</string>
 </resources>

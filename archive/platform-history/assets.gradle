@@ -3,9 +3,10 @@
 def records = rootProject.fileTree('archive/platform-history') { include '0*.json' }
 def vocabulary = rootProject.file('archive/platform-history/localization.json')
 def attributions = rootProject.file('design-concepts/platform-stickers/README.md')
+def halls = rootProject.file('archive/platform-history/halls.json')
 def assetRoot = layout.buildDirectory.dir('generated/platformHistory/assets')
 def prepareHistory = tasks.register('preparePlatformHistory') {
-    inputs.files(records, vocabulary, attributions)
+    inputs.files(records, vocabulary, attributions, halls)
     outputs.dir(assetRoot)
     doLast {
         def folder = new File(assetRoot.get().asFile, 'platform-history')
@@ -15,6 +16,12 @@ def prepareHistory = tasks.register('preparePlatformHistory') {
         def rows = attributions.readLines('UTF-8').findAll { it.startsWith('|') }
         def json = new groovy.json.JsonSlurper()
         def exhibits = []
+        def hallByExhibit = [:]
+        json.parse(halls, 'UTF-8').each { hall, members ->
+            members.each { id ->
+                if (hallByExhibit.put(id, hall) != null) throw new GradleException("Duplicate hall assignment: " + id)
+            }
+        }
         records.each { group ->
             json.parse(group, 'UTF-8').cards.each { card ->
                 def image = new File(card.image).name
@@ -28,10 +35,13 @@ def prepareHistory = tasks.register('preparePlatformHistory') {
                 def target = new File(folder, card.id + '.json')
                 if (target.exists()) throw new GradleException("Duplicate platform history id: " + card.id)
                 def date = (card.year =~ /[12]\d{3}/)
-                exhibits << [sortYear: date.find() ? date.group().toInteger() : Integer.MAX_VALUE, id: card.id, device: card.device, year: card.year, maker: card.maker, country: card.country, art: image.substring(0, image.lastIndexOf('.'))]
+                def hall = hallByExhibit.remove(card.id)
+                if (!hall) throw new GradleException("Missing museum hall: " + card.id)
+                exhibits << [hall: hall, sortYear: date.find() ? date.group().toInteger() : Integer.MAX_VALUE, id: card.id, device: card.device, year: card.year, maker: card.maker, country: card.country, art: image.substring(0, image.lastIndexOf('.'))]
                 target.setText(groovy.json.JsonOutput.toJson(card), 'UTF-8')
             }
         }
+        if (hallByExhibit) throw new GradleException("Unknown exhibits in halls: " + hallByExhibit.keySet())
         new File(folder, 'exhibits.json').setText(groovy.json.JsonOutput.toJson(exhibits.sort { it.id }), 'UTF-8')
     }
 }

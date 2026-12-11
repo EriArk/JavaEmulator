@@ -10,6 +10,8 @@ Short, readable historical portraits for AbyssME's platform gallery. The style i
 
 **2026-12-01 inventory.** The gallery contains 74 exhibits in eight languages (592 localized articles). The original 32 retain their historical copy. The [canonical manuscript](EDITORIAL_REPLACEMENTS_2026-11-29.md) and [editorial addendum](EDITORIAL_AUDIT_AND_EXPANSION_2026-11-30.md) supply the new narratives. LavaX awaits confirmation of the runtime’s historical provenance. See the [baseline historical review](HISTORICAL_REVIEW.md).
 
+Museum halls are curated in [halls.json](halls.json). Each exhibit ID belongs to one hall. The asset build checks for duplicates, missing entries and unknown IDs. Hall membership changes how visitors browse the collection and does not change platform IDs or available engines.
+
 ## The collection
 
 | File | Covered platforms | Cards |

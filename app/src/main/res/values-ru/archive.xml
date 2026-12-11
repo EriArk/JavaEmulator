@@ -46,4 +46,19 @@
     <string name="resource_using_mixed">Используются ваши файлы и встроенная прошивка.</string>
     <string name="resource_choose_replacement">Выберите рабочую копию %1$s.</string>
     <string name="resource_choose_file">Выбрать файл</string>
+    <string name="archive_check_now">Проверить</string>
+    <string name="archive_installed_version">Установлено · %1$s</string>
+    <string name="archive_checked_at">Проверено · %1$s</string>
+    <string name="archive_check_failed">Проверка не удалась. Открыт сохранённый каталог.</string>
+    <string name="museum_featured">Экспонат месяца</string>
+    <string name="museum_halls">Залы музея</string>
+    <string name="museum_hall_phones">Мобильные телефоны</string>
+    <string name="museum_hall_smartphones">Смартфоны</string>
+    <string name="museum_hall_pocket">Карманные компьютеры и КПК</string>
+    <string name="museum_hall_calculators">Калькуляторы и словари</string>
+    <string name="museum_hall_consoles">Игровые консоли</string>
+    <string name="museum_hall_lcd">ЖК-игры и электронные игрушки</string>
+    <string name="museum_hall_education">Обучающие портативки</string>
+    <string name="museum_hall_makers">Независимые и самодельные устройства</string>
+    <string name="museum_hall_media">Медиаплееры и среды выполнения</string>
 </resources>

@@ -1,0 +1,109 @@
+{
+  "phones": [
+    "java-me",
+    "mophun",
+    "wipi-skvm",
+    "mre",
+    "flash-lite",
+    "kaios",
+    "jsky",
+    "doja",
+    "star",
+    "ezplus",
+    "brew",
+    "pmb887x",
+    "snowfish",
+    "mrp",
+    "coolbar",
+    "exen",
+    "gnex"
+  ],
+  "smartphones": [
+    "symbian",
+    "n-gage",
+    "palm-webos",
+    "firefox-os",
+    "tizen",
+    "blackberry",
+    "wp7",
+    "bada",
+    "danger",
+    "bb10",
+    "motoezx",
+    "motomagx",
+    "iphone-os",
+    "nokiageos",
+    "maemo",
+    "meego",
+    "sailfish"
+  ],
+  "pocket": [
+    "palm-os",
+    "pocket-pc",
+    "atari-portfolio",
+    "psion3",
+    "newton",
+    "zodiac",
+    "zaurus",
+    "cybiko"
+  ],
+  "calculators": [
+    "bbk",
+    "wqx",
+    "casio-fx9860g",
+    "casio-prizm",
+    "nspire"
+  ],
+  "consoles": [
+    "dingoo-a320",
+    "gemei-a330",
+    "gp32",
+    "supervision",
+    "mega-duck",
+    "gp2x",
+    "wiz",
+    "caanoo",
+    "spmp8000",
+    "gamate",
+    "gameking",
+    "gizmondo",
+    "hartung",
+    "epoch",
+    "microvision",
+    "gamecom",
+    "zeebo"
+  ],
+  "lcd": [
+    "brick",
+    "tamagotchi",
+    "gamewatch",
+    "tigerlcd",
+    "rzone"
+  ],
+  "education": [
+    "vsmile",
+    "leapster",
+    "didj",
+    "explorer"
+  ],
+  "makers": [
+    "piece",
+    "playdate",
+    "arduboy",
+    "gamebuino",
+    "pokitto",
+    "thumby",
+    "thumby-color",
+    "espboy",
+    "makecode",
+    "pewpew",
+    "picopad",
+    "picosystem",
+    "gamebuino-meta",
+    "tiny-arcade"
+  ],
+  "media": [
+    "adobe-flash",
+    "zune"
+  ]
+}

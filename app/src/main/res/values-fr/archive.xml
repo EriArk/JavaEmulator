@@ -46,4 +46,19 @@
     <string name="resource_using_mixed">Vos fichiers et le micrologiciel intégré sont utilisés.</string>
     <string name="resource_choose_replacement">Choisissez une copie valide de %1$s.</string>
     <string name="resource_choose_file">Choisir un fichier</string>
+    <string name="archive_check_now">Vérifier</string>
+    <string name="archive_installed_version">Version installée · %1$s</string>
+    <string name="archive_checked_at">Dernière vérification · %1$s</string>
+    <string name="archive_check_failed">Vérification impossible. Le catalogue enregistré reste disponible.</string>
+    <string name="museum_featured">Objet du mois</string>
+    <string name="museum_halls">Salles du musée</string>
+    <string name="museum_hall_phones">Téléphones mobiles</string>
+    <string name="museum_hall_smartphones">Smartphones</string>
+    <string name="museum_hall_pocket">Ordinateurs de poche et assistants personnels</string>
+    <string name="museum_hall_calculators">Calculatrices et dictionnaires</string>
+    <string name="museum_hall_consoles">Consoles de jeux</string>
+    <string name="museum_hall_lcd">Jeux LCD et électroniques</string>
+    <string name="museum_hall_education">Consoles éducatives</string>
+    <string name="museum_hall_makers">Appareils indépendants et à fabriquer</string>
+    <string name="museum_hall_media">Lecteurs multimédias et environnements logiciels</string>
 </resources>

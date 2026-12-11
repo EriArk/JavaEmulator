@@ -46,4 +46,19 @@
     <string name="resource_using_mixed">Deine Dateien und die mitgelieferte Firmware werden verwendet.</string>
     <string name="resource_choose_replacement">Wähle eine funktionierende Kopie von %1$s.</string>
     <string name="resource_choose_file">Datei wählen</string>
+    <string name="archive_check_now">Jetzt prüfen</string>
+    <string name="archive_installed_version">Installiert · %1$s</string>
+    <string name="archive_checked_at">Zuletzt geprüft · %1$s</string>
+    <string name="archive_check_failed">Prüfung fehlgeschlagen. Der gespeicherte Katalog wird angezeigt.</string>
+    <string name="museum_featured">Exponat des Monats</string>
+    <string name="museum_halls">Museumssäle</string>
+    <string name="museum_hall_phones">Mobiltelefone</string>
+    <string name="museum_hall_smartphones">Smartphones</string>
+    <string name="museum_hall_pocket">Taschencomputer und PDAs</string>
+    <string name="museum_hall_calculators">Taschenrechner und Wörterbücher</string>
+    <string name="museum_hall_consoles">Spielkonsolen</string>
+    <string name="museum_hall_lcd">LCD- und Elektronikspiele</string>
+    <string name="museum_hall_education">Tragbare Lerncomputer</string>
+    <string name="museum_hall_makers">Unabhängige Geräte und Eigenbauten</string>
+    <string name="museum_hall_media">Medienspieler und Laufzeitumgebungen</string>
 </resources>

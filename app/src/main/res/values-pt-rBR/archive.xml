@@ -46,4 +46,19 @@
     <string name="resource_using_mixed">Seus arquivos e o firmware integrado estão em uso.</string>
     <string name="resource_choose_replacement">Escolha uma cópia válida de %1$s.</string>
     <string name="resource_choose_file">Escolher arquivo</string>
+    <string name="archive_check_now">Verificar</string>
+    <string name="archive_installed_version">Instalada · %1$s</string>
+    <string name="archive_checked_at">Última verificação · %1$s</string>
+    <string name="archive_check_failed">Não foi possível verificar. Exibindo o catálogo salvo.</string>
+    <string name="museum_featured">Destaque do mês</string>
+    <string name="museum_halls">Salas do museu</string>
+    <string name="museum_hall_phones">Celulares</string>
+    <string name="museum_hall_smartphones">Smartphones</string>
+    <string name="museum_hall_pocket">Computadores de bolso e PDAs</string>
+    <string name="museum_hall_calculators">Calculadoras e dicionários</string>
+    <string name="museum_hall_consoles">Consoles de jogos</string>
+    <string name="museum_hall_lcd">Jogos de LCD e eletrônicos</string>
+    <string name="museum_hall_education">Portáteis educativos</string>
+    <string name="museum_hall_makers">Dispositivos independentes e artesanais</string>
+    <string name="museum_hall_media">Reprodutores e ambientes multimídia</string>
 </resources>

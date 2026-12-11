@@ -39,13 +39,30 @@ public final class ArchiveActivity extends AppCompatActivity {
     private static final String UPDATES = "updates";
     private volatile boolean paused;
     private boolean tester;
+    private TextView updateStatus;
+    private Button checkUpdates;
+    private boolean checkFailed;
     private int tour;
-    private String region;
+    private String region, hall;
+    private static final String HALLS = "halls";
+    private static final Map<String, Integer> HALL_NAMES = new LinkedHashMap<>();
+    static {
+        HALL_NAMES.put("phones", R.string.museum_hall_phones);
+        HALL_NAMES.put("smartphones", R.string.museum_hall_smartphones);
+        HALL_NAMES.put("pocket", R.string.museum_hall_pocket);
+        HALL_NAMES.put("calculators", R.string.museum_hall_calculators);
+        HALL_NAMES.put("consoles", R.string.museum_hall_consoles);
+        HALL_NAMES.put("lcd", R.string.museum_hall_lcd);
+        HALL_NAMES.put("education", R.string.museum_hall_education);
+        HALL_NAMES.put("makers", R.string.museum_hall_makers);
+        HALL_NAMES.put("media", R.string.museum_hall_media);
+    }
     private TextView empty;
     private AppRepository repository;
     private ArchiveCatalogue catalogue;
     private List<AppItem> installed;
     private List<AppItem> external;
+    private final Map<String, AppItem> ownedGames = new HashMap<>();
     private final List<Row> rows = new ArrayList<>();
     private ListView list;
     private SearchView search;
@@ -70,6 +87,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         page = getIntent().getStringExtra("page");
         tour = getIntent().getIntExtra("tour", 0);
         if (tour < 0 || tour >= ROUTES.length) tour = 0;
+        hall = getIntent().getStringExtra("hall");
         region = getIntent().getStringExtra("region");
         tester = getPreferences(MODE_PRIVATE).getBoolean("testerUpdates", getPackageName().endsWith(".dingoocheck.debug"));
         shelfFilter = getIntent().getIntExtra("shelf", 0);
@@ -90,6 +108,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (TOURS.equals(page)) title = R.string.museum_tours;
         if (TOUR.equals(page)) title = TOUR_NAMES[tour];
         if (REGIONS.equals(page)) title = R.string.museum_regions;
+        if (HALLS.equals(page)) title = R.string.museum_halls;
+        if (EXHIBITS.equals(page) && HALL_NAMES.containsKey(hall)) title = HALL_NAMES.get(hall);
         if (JOURNAL.equals(page)) title = R.string.museum_journal;
         bar.addView(label(getString(title), 22, true), new LinearLayout.LayoutParams(0, -2, 1));
         if (MUSEUM.equals(page)) {
@@ -105,6 +125,18 @@ public final class ArchiveActivity extends AppCompatActivity {
         search.setVisibility(GAMES.equals(page) || SYSTEM.equals(page) || EXHIBITS.equals(page) ? View.VISIBLE : View.GONE);
         root.addView(search);
         if (UPDATES.equals(page)) {
+            LinearLayout summary = new LinearLayout(this);
+            summary.setPadding(dp(12), dp(4), dp(12), 0);
+            summary.setGravity(Gravity.CENTER_VERTICAL);
+            updateStatus = label("", 15, false);
+            updateStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            summary.addView(updateStatus, new LinearLayout.LayoutParams(0, -2, 1));
+            checkUpdates = new Button(this);
+            checkUpdates.setText(R.string.archive_check_now);
+            checkUpdates.setEnabled(false);
+            checkUpdates.setOnClickListener(v -> refresh());
+            summary.addView(checkUpdates);
+            root.addView(summary);
             LinearLayout options = new LinearLayout(this);
             Spinner channel = new Spinner(this);
             channel.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
@@ -154,7 +186,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         });
         if (GAMES.equals(page)) {
             repository = new ViewModelProvider(this).get(AppListModel.class).getAppRepository();
-            repository.observeApps(this, items -> { installed = items; render(); });
+            repository.observeApps(this, items -> { installed = items; indexGames(); render(); });
             repository.observeErrors(this, this::fail);
             getSupportFragmentManager().setFragmentResultListener("handheld-installed", this, (key, result) -> readExternal());
         }
@@ -186,6 +218,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             Calendar today = Calendar.getInstance();
             int month = today.get(Calendar.YEAR) * 12 + today.get(Calendar.MONTH);
             if (!catalogue.exhibits.isEmpty()) exhibit(catalogue.exhibits.get(month % catalogue.exhibits.size()));
+            link(R.string.museum_halls, HALLS, android.R.drawable.ic_menu_gallery);
             link(R.string.museum_timeline, EXHIBITS, android.R.drawable.ic_menu_recent_history);
             link(R.string.museum_tours, TOURS, android.R.drawable.ic_menu_directions);
             link(R.string.museum_regions, REGIONS, android.R.drawable.ic_menu_mapmode);
@@ -195,6 +228,13 @@ public final class ArchiveActivity extends AppCompatActivity {
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
             link(R.string.abyss_archive, ARCHIVE, android.R.drawable.ic_menu_save);
         } else if (UPDATES.equals(page)) {
+            checkUpdates.setEnabled(!preparing);
+            long last = getPreferences(MODE_PRIVATE).getLong("lastCatalogueCheck", 0);
+            String version = getString(R.string.archive_installed_version, ru.playsoftware.j2meloader.BuildConfig.VERSION_NAME);
+            String checked = last == 0 ? "" : getString(R.string.archive_checked_at,
+                    java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(new Date(last)));
+            updateStatus.setText(version + (checkFailed ? "\n" + getString(R.string.archive_check_failed) :
+                    checked.isEmpty() ? "" : "\n" + checked));
             try {
                 long current = getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode();
                 for (JSONObject update : catalogue.updates) {
@@ -217,6 +257,16 @@ public final class ArchiveActivity extends AppCompatActivity {
         } else if (TOUR.equals(page)) {
             for (String id : ROUTES[tour]) for (JSONObject record : catalogue.exhibits)
                 if (id.equals(record.optString("id"))) exhibit(record);
+        } else if (HALLS.equals(page)) {
+            for (Map.Entry<String, Integer> entry : HALL_NAMES.entrySet()) {
+                String id = entry.getKey();
+                for (JSONObject record : catalogue.exhibits) {
+                    if (!id.equals(record.optString("hall"))) continue;
+                    add(getString(entry.getValue()), "", art(ArchiveCatalogue.shelf(record.optString("id"))),
+                            () -> startActivity(intent(this, EXHIBITS).putExtra("hall", id)));
+                    break;
+                }
+            }
         } else if (REGIONS.equals(page)) {
             Set<String> countries = new TreeSet<>((a,b) -> {
                 int c = java.text.Collator.getInstance().compare(catalogue.countries.optString(a), catalogue.countries.optString(b));
@@ -229,6 +279,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             List<JSONObject> exhibits = new ArrayList<>(catalogue.exhibits);
             exhibits.sort(Comparator.comparingInt((JSONObject e) -> e.optInt("sortYear", Integer.MAX_VALUE)).thenComparing(e -> e.optString("device")));
             for (JSONObject record : exhibits) {
+                if (hall != null && !hall.equals(record.optString("hall"))) continue;
                 if (region != null && !region.equals(record.optString("country"))) continue;
                 if (!JOURNAL.equals(page) || visited(record.optString("id"))) exhibit(record);
             }
@@ -244,8 +295,11 @@ public final class ArchiveActivity extends AppCompatActivity {
                 int shelf = game.optInt("platform");
                 if (shelf <= 0 || shelf >= LibraryQuery.PLATFORMS.length) continue;
                 if (shelfFilter != 0 && shelf != shelfFilter) continue;
-                add(game.optString("title"), LibraryQuery.PLATFORMS[shelf] + " · " + game.optString("author") + " · " + game.optString("version"),
-                        art(shelf), () -> showGame(game));
+                String action = !LibraryNavigation.available(shelf) ? getString(R.string.archive_engine_unavailable) :
+                        installed == null || external == null ? "" : getString(ownedGame(game) == null ? R.string.install : R.string.play);
+                String title = game.optString("title"), platform = LibraryQuery.PLATFORMS[shelf];
+                if (matchesQuery(title + " " + platform + " " + game.optString("author") + " " + game.optString("version") + " " + action))
+                    rows.add(new Row(title, platform + (action.isEmpty() ? "" : " · " + action), art(shelf), () -> showGame(game)));
             }
         } else {
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
@@ -420,14 +474,25 @@ public final class ArchiveActivity extends AppCompatActivity {
             try {
                 boolean changed = catalogue.feed.refresh();
                 ArchiveCatalogue updated = new ArchiveCatalogue(this);
+                getPreferences(MODE_PRIVATE).edit().putLong("lastCatalogueCheck", System.currentTimeMillis()).apply();
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
+                    checkFailed = false;
                     catalogue = updated;
                     preparing = false;
                     render();
                     Toast.makeText(this, changed ? R.string.archive_refreshed : R.string.archive_current, Toast.LENGTH_SHORT).show();
                 });
-            } catch (Exception e) { runOnUiThread(() -> { preparing = false; render(); fail(e); }); }
+            } catch (Exception e) {
+                android.util.Log.w("Archive", "Catalogue check failed", e);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    preparing = false;
+                    checkFailed = true;
+                    render();
+                    if (!UPDATES.equals(page)) Toast.makeText(this, R.string.archive_check_failed, Toast.LENGTH_LONG).show();
+                });
+            }
         });
     }
 
@@ -444,10 +509,25 @@ public final class ArchiveActivity extends AppCompatActivity {
             try {
                 for (int shelf : platforms) items.addAll(ExternalLibrary.packageProvider(shelf).read(this));
                 runOnUiThread(() -> {
-                    if (!isFinishing() && !isDestroyed()) { external = items; render(); }
+                    if (!isFinishing() && !isDestroyed()) { external = items; indexGames(); render(); }
                 });
             } catch (Exception e) { runOnUiThread(() -> fail(e)); }
         });
+    }
+
+    private void indexGames() {
+        ownedGames.clear();
+        if (installed == null || external == null) return;
+        for (List<AppItem> source : Arrays.asList(installed, external)) for (AppItem item : source) {
+            String hash = item.getSourceHash();
+            if (hash == null || hash.isEmpty()) continue;
+            int shelf = LibraryQuery.platform(item);
+            if (GameShortcuts.launchable(this, item, shelf)) ownedGames.putIfAbsent(shelf + "/" + hash, item);
+        }
+    }
+
+    private AppItem ownedGame(JSONObject game) {
+        return ownedGames.get(game.optInt("platform") + "/" + game.optString("sha256"));
     }
 
     private void showGame(JSONObject game) {
@@ -456,14 +536,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             new AlertDialog.Builder(this).setMessage(R.string.archive_engine_unavailable).setPositiveButton(android.R.string.ok,null).show();
             return;
         }
-        AppItem existing = null;
-        List<AppItem> records = new ArrayList<>(installed);
-        records.addAll(external);
-        for (AppItem item : records) {
-            if (game.optString("sha256").equals(item.getSourceHash()) && LibraryQuery.platform(item) == game.optInt("platform")
-                    && GameShortcuts.launchable(this, item, game.optInt("platform"))) { existing = item; break; }
-        }
-        final AppItem owned = existing;
+        AppItem owned = ownedGame(game);
         new AlertDialog.Builder(this).setTitle(game.optString("title"))
                 .setMessage(LibraryQuery.PLATFORMS[game.optInt("platform")] + " · " + game.optString("version")
                         + "\n" + game.optString("author") + " · " + game.optString("license") + " · "
@@ -559,35 +632,42 @@ public final class ArchiveActivity extends AppCompatActivity {
         final Runnable open;
         Row(String t, String d, int a, Runnable r) { title=t; detail=d; art=a; open=r; }
     }
+    private boolean matchesQuery(String text) {
+        return text.toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT));
+    }
     private void add(String title, String detail, int art, Runnable open) {
-        if ((title + " " + detail).toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT)))
+        if (matchesQuery(title + " " + detail))
             rows.add(new Row(title, detail, art, open));
     }
     private final class RowAdapter extends BaseAdapter {
         public int getCount() { return rows.size(); }
         public Row getItem(int i) { return rows.get(i); }
         public long getItemId(int i) { return i; }
+        public int getViewTypeCount() { return 2; }
+        public int getItemViewType(int i) { return i == 0 && MUSEUM.equals(page) && !catalogue.exhibits.isEmpty() ? 1 : 0; }
         public View getView(int index, View recycled, ViewGroup parent) {
             LinearLayout row = (LinearLayout) recycled;
+            boolean featured = getItemViewType(index) == 1;
             if (row == null) {
                 row = new LinearLayout(ArchiveActivity.this);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setPadding(dp(8), dp(6), dp(8), dp(6));
                 ImageView image = new ImageView(ArchiveActivity.this);
                 image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                row.addView(image, dp(64), dp(56));
+                row.addView(image, dp(featured ? 108 : 64), dp(featured ? 100 : 56));
                 LinearLayout copy = new LinearLayout(ArchiveActivity.this);
                 copy.setOrientation(LinearLayout.VERTICAL);
                 copy.setPadding(dp(14), 0, 0, 0);
-                copy.addView(label("", 17, true));
+                if (featured) copy.addView(label(getString(R.string.museum_featured), 14, false));
+                copy.addView(label("", featured ? 21 : 17, true));
                 copy.addView(label("", 14, false));
                 row.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
             }
             Row item = getItem(index);
             ((ImageView) row.getChildAt(0)).setImageResource(item.art);
             LinearLayout copy = (LinearLayout) row.getChildAt(1);
-            ((TextView) copy.getChildAt(0)).setText(item.title);
-            TextView detail = (TextView) copy.getChildAt(1);
+            ((TextView) copy.getChildAt(featured ? 1 : 0)).setText(item.title);
+            TextView detail = (TextView) copy.getChildAt(featured ? 2 : 1);
             detail.setText(item.detail);
             detail.setVisibility(item.detail.isEmpty() ? View.GONE : View.VISIBLE);
             return row;

@@ -47,4 +47,19 @@
     <string name="resource_using_mixed">Your files and the built-in firmware are in use.</string>
     <string name="resource_choose_replacement">Choose a working copy of %1$s.</string>
     <string name="resource_choose_file">Choose file</string>
+    <string name="archive_check_now">Check now</string>
+    <string name="archive_installed_version">Installed · %1$s</string>
+    <string name="archive_checked_at">Last checked · %1$s</string>
+    <string name="archive_check_failed">Could not check. Showing the saved catalogue.</string>
+    <string name="museum_featured">Exhibit of the month</string>
+    <string name="museum_halls">Museum halls</string>
+    <string name="museum_hall_phones">Mobile phones</string>
+    <string name="museum_hall_smartphones">Smartphones</string>
+    <string name="museum_hall_pocket">Pocket computers and PDAs</string>
+    <string name="museum_hall_calculators">Calculators and dictionaries</string>
+    <string name="museum_hall_consoles">Game consoles</string>
+    <string name="museum_hall_lcd">LCD and electronic games</string>
+    <string name="museum_hall_education">Learning handhelds</string>
+    <string name="museum_hall_makers">Independent and maker devices</string>
+    <string name="museum_hall_media">Media players and runtimes</string>
 </resources>

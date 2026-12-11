@@ -46,4 +46,19 @@
     <string name="resource_using_mixed">正在使用你提供的文件和内置固件。</string>
     <string name="resource_choose_replacement">请选择有效的 %1$s 文件。</string>
     <string name="resource_choose_file">选择文件</string>
+    <string name="archive_check_now">立即检查</string>
+    <string name="archive_installed_version">已安装 · %1$s</string>
+    <string name="archive_checked_at">上次检查 · %1$s</string>
+    <string name="archive_check_failed">检查失败，正在显示已保存的目录。</string>
+    <string name="museum_featured">本月展品</string>
+    <string name="museum_halls">博物馆展厅</string>
+    <string name="museum_hall_phones">功能手机</string>
+    <string name="museum_hall_smartphones">智能手机</string>
+    <string name="museum_hall_pocket">掌上电脑与个人数字助理</string>
+    <string name="museum_hall_calculators">计算器与电子词典</string>
+    <string name="museum_hall_consoles">游戏机</string>
+    <string name="museum_hall_lcd">液晶游戏与电子玩具</string>
+    <string name="museum_hall_education">便携学习机</string>
+    <string name="museum_hall_makers">独立开发与创客设备</string>
+    <string name="museum_hall_media">媒体播放器与运行环境</string>
 </resources>

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Museum halls and Archive updates
+
+**Unreleased app changes and live catalogue service.** Browse 89 exhibits in nine offline halls. Archive game rows show whether to install or play. The updates page shows the installed version, checks the signed online catalogue on demand and reports when the last check succeeded. [Checks and availability](docs/checks/2026-12-11-archive-museum.md)
+
 ## 2026-12-11 — Offline Museum, package installs and firmware status
 
 **Unreleased source and local combined ARM64 tester.** Archive now installs two licensed games through the library. Museum opens the same installed records and introduces offline device browsing, three themed routes and a local visit journal. Original Thumby and PicoSystem show which firmware is in use, with file checks and sources in a secondary view. [Retroid verification and outstanding work](docs/checks/2026-12-11-archive-museum.md)

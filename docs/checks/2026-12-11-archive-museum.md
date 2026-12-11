@@ -16,8 +16,16 @@ The owner profile contains two custom Thumby files and a custom PicoSystem boot 
 
 On the physical Retroid, the short Thumby card showed **Your firmware is in use**. File details opened the technical report and Change opened the existing Android system-file picker. Cancelling left all three override hashes and eleven sampled saves unchanged. The original owner-library paths were present apart from twelve temporary audio cache files. The final local tester SHA-256 was `2c4e87555f9c2f3198f9ca7695385abf20428a602711745a66d2f60562cf68d7`. Five Android instrumentation tests and thirteen host archive-service tests passed. [Retroid capture](../../screenshots/development/2026-12-11-archive/thumby-firmware.png)
 
+## Museum navigation and the live update check
+
+The physical Retroid was updated in place under its existing tester ID. The APK index contains 89 exhibits assigned to nine halls. From Museum → Museum halls → Pocket computers and PDAs, the Psion Series 3 history opened with Wi-Fi disabled. In the owner library, Archive → Games showed **Play** for Sudoku J2ME and **Install** for Pocket Lights. Eleven sampled save files had the same hashes before and after the update. Wi-Fi was restored after testing.
+
+The public HTTPS catalogue now serves signed revision 4, byte-identical to the reviewed repository envelope (SHA-256 `cb2bbceedd67a3e466d9993166fd0c0a0af942e7b275239e0f70c2abec39ed77`). On Retroid, **Check now** displayed the time of the successful check. With Wi-Fi disabled, a repeat check displayed a short failure message and retained the catalogue. This tested discovery and offline fallback. No new APK was distributed by the feed or installed through the Android updater. The service passed its 13 host tests.
+
+[Halls](../../screenshots/development/2026-12-11-archive/museum-halls.png) · [Games](../../screenshots/development/2026-12-11-archive/archive-games.png) · [Updates](../../screenshots/development/2026-12-11-archive/app-updates.png)
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The approved Modern designs, guide, fuller content and signed exhibit deltas still need implementation and device acceptance.
 
-Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. A completed in-app upgrade through Android's installer, private channel delivery, full persistent cross-category download management and production catalogue hosting are still outstanding. Do not release or close the three issues on the strength of these checks alone.
+Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. A completed in-app upgrade through Android's installer, private channel delivery and full persistent cross-category download management are still outstanding. Do not release or close the three issues on the strength of these checks alone.
