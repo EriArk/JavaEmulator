@@ -1,0 +1,8 @@
+{
+  "name": "Pocket Lights",
+  "id": "/pocket-lights",
+  "start_url": "/index.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "b2g_features": {"version": "1.0.0", "developer": {"name": "AbyssME contributors"}}
+}

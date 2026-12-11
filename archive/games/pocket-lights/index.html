@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Lights</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; background: #151126; color: #f2edf9; font: 15px sans-serif }
+h1,p { margin: 0; text-align: center }
+h1 { font-size: 1.4em }
+#board { width: min(88vw, 62vh); display: grid; grid-template-columns: repeat(4,1fr); gap: 4px }
+button { color: white; font-size: 1.2em; font-weight: bold; border: 2px solid #726884; background: #332d46; border-radius: 5px }
+#board button { height: min(20vw,14vh) }
+button[aria-pressed=true] { background: #ffd36a; color: #272038; border-color: #fff0bf }
+button.current { outline: 2px solid #72edff; outline-offset: -4px }
+#advance { margin: 4px; padding: 5px 16px }
+</style>
+<h1>Pocket Lights</h1>
+<p id="score"></p>
+<div id="board" aria-label="Lights"></div>
+<p id="help">Switch off every light.<br>Each switch flips its neighbors.</p>
+<button id="advance" hidden>Next puzzle</button>
+<script src="game.js"></script>
+</html>
