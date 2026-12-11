@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Resume games and updates from Archive downloads
+
+**Unreleased source and local tester.** Archive → Downloads shows games and app updates together. Transfers continue while browsing the library. Pause a download and resume it after reopening AbyssME. Removing a download keeps the installed game. [Retroid checks](docs/checks/2026-12-11-archive-museum.md#shared-download-queue-on-retroid)
+
 ## 2026-12-11 — Continue an Archive update after Android settings
 
 **Unreleased source and local tester.** Archive continues installation after Android grants permission. Returning without permission keeps the verified APK available for later installation, including offline. Verified the public ARMv7 upgrade and a Java ME saved position on Retroid. [Device evidence](docs/checks/2026-12-11-archive-museum.md#in-app-upgrade-on-retroid)

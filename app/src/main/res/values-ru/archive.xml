@@ -64,4 +64,14 @@
     <string name="archive_resume">Продолжить загрузку</string>
     <string name="archive_install_later">Обновление сохранено. Его можно установить позже.</string>
     <string name="archive_download_again">Файл обновления повреждён или загружен не полностью. Скачайте его ещё раз.</string>
+    <string name="archive_downloads">Загрузки</string>
+    <string name="download_empty">Загрузок пока нет.</string>
+    <string name="download_queued">В очереди</string>
+    <string name="download_active">Загружается</string>
+    <string name="download_waiting">Ожидание подходящей сети</string>
+    <string name="download_paused">На паузе</string>
+    <string name="download_failed">Не удалось скачать</string>
+    <string name="download_ready">Готово</string>
+    <string name="download_unavailable">Этот файл больше недоступен для этой сборки.</string>
+    <string name="download_remove">Удалить загрузку</string>
 </resources>

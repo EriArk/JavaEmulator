@@ -32,8 +32,14 @@ With Wi-Fi off, tapping **Install**, enabling installation from AbyssME in Andro
 
 [Android confirmation](../../screenshots/development/2026-12-11-archive/android-update-confirmation.png) · [Restored game](../../screenshots/development/2026-12-11-archive/restored-square.png)
 
+## Shared download queue on Retroid
+
+In a temporary Android user, the queue showed bundled Sudoku J2ME ready alongside the official ARMv7 update waiting for Wi-Fi. After reconnecting, the update was paused and AbyssME was force-stopped. Reopening Archive restored the paused transfer with 201,052 bytes on disk. After Resume, returning to the library let the transfer finish. The resulting 12,921,956-byte APK matched the signed catalogue digest `e4475f34e804c357ed03b97325e5180f5336c142d4d23d102ce21a793d2b77ba`. Removing the Sudoku download left the game in the library. [Queue after reopening AbyssME](../../screenshots/development/2026-12-11-archive/downloads-paused.png)
+
+The queue runs while the app process is alive. After Android stops the process, opening Archive restores pending transfers. Explicitly paused downloads wait for Resume.
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The approved Modern designs, guide, fuller content and signed exhibit deltas still need implementation and device acceptance.
 
-Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. Private channel delivery and full persistent cross-category download management are still outstanding. Do not release or close the three issues on the strength of these checks alone.
+Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. The shared download queue covers games and public app updates. Private channel delivery and downloadable museum updates remain outstanding. Do not release or close the three issues on the strength of these checks alone.

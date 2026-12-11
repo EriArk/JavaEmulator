@@ -64,4 +64,14 @@
     <string name="archive_resume">继续下载</string>
     <string name="archive_install_later">更新已保存，可稍后安装。</string>
     <string name="archive_download_again">更新文件不完整或已损坏。请重新下载。</string>
+    <string name="archive_downloads">下载</string>
+    <string name="download_empty">暂无下载。</string>
+    <string name="download_queued">已加入队列</string>
+    <string name="download_active">下载中</string>
+    <string name="download_waiting">正在等待可用网络</string>
+    <string name="download_paused">已暂停</string>
+    <string name="download_failed">下载失败</string>
+    <string name="download_ready">已就绪</string>
+    <string name="download_unavailable">此版本已无法使用该文件。</string>
+    <string name="download_remove">移除下载</string>
 </resources>

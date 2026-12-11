@@ -64,4 +64,14 @@
     <string name="archive_resume">ダウンロードを再開</string>
     <string name="archive_install_later">更新ファイルを保存しました。後でインストールできます。</string>
     <string name="archive_download_again">更新ファイルが不完全か破損しています。もう一度ダウンロードしてください。</string>
+    <string name="archive_downloads">ダウンロード</string>
+    <string name="download_empty">ダウンロードはありません。</string>
+    <string name="download_queued">待機中</string>
+    <string name="download_active">ダウンロード中</string>
+    <string name="download_waiting">利用可能なネットワークを待機中</string>
+    <string name="download_paused">一時停止中</string>
+    <string name="download_failed">ダウンロード失敗</string>
+    <string name="download_ready">準備完了</string>
+    <string name="download_unavailable">このバージョンでは利用できなくなりました。</string>
+    <string name="download_remove">ダウンロードを削除</string>
 </resources>

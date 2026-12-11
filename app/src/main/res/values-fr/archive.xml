@@ -64,4 +64,14 @@
     <string name="archive_resume">Reprendre le téléchargement</string>
     <string name="archive_install_later">Mise à jour enregistrée pour une installation ultérieure.</string>
     <string name="archive_download_again">Le fichier est incomplet ou endommagé. Téléchargez-le à nouveau.</string>
+    <string name="archive_downloads">Téléchargements</string>
+    <string name="download_empty">Aucun téléchargement.</string>
+    <string name="download_queued">En attente</string>
+    <string name="download_active">Téléchargement en cours</string>
+    <string name="download_waiting">En attente d’un réseau adapté</string>
+    <string name="download_paused">En pause</string>
+    <string name="download_failed">Échec du téléchargement</string>
+    <string name="download_ready">Prêt</string>
+    <string name="download_unavailable">Ce fichier n’est plus disponible pour cette version.</string>
+    <string name="download_remove">Supprimer le téléchargement</string>
 </resources>

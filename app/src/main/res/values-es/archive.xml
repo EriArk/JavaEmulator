@@ -64,4 +64,14 @@
     <string name="archive_resume">Reanudar descarga</string>
     <string name="archive_install_later">Actualización guardada. Puedes instalarla más tarde.</string>
     <string name="archive_download_again">El archivo está incompleto o dañado. Descárgalo de nuevo.</string>
+    <string name="archive_downloads">Descargas</string>
+    <string name="download_empty">Aún no hay descargas.</string>
+    <string name="download_queued">En cola</string>
+    <string name="download_active">Descargando</string>
+    <string name="download_waiting">Esperando una red adecuada</string>
+    <string name="download_paused">En pausa</string>
+    <string name="download_failed">Error de descarga</string>
+    <string name="download_ready">Listo</string>
+    <string name="download_unavailable">Este archivo ya no está disponible para esta versión.</string>
+    <string name="download_remove">Eliminar descarga</string>
 </resources>

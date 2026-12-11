@@ -37,7 +37,10 @@ public final class ArchiveActivity extends AppCompatActivity {
     };
     private static final int[] TOUR_NAMES = {R.string.museum_japan, R.string.museum_pda, R.string.museum_calc};
     private static final String UPDATES = "updates";
-    private volatile boolean paused;
+    private static final String DOWNLOADS = "downloads";
+    private ArchiveDownloads downloads;
+    private final Runnable downloadObserver = this::downloadsChanged;
+    private String awaitingDownload;
     private static final int INSTALL_PERMISSION = 2;
     private boolean waitingForPermission;
     private boolean foreground;
@@ -45,6 +48,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     private Intent verifiedInstaller;
     private boolean checkingInstaller;
     private boolean tester;
+    private CheckBox networkSetting;
     private TextView updateStatus;
     private Button checkUpdates;
     private boolean checkFailed;
@@ -78,7 +82,6 @@ public final class ArchiveActivity extends AppCompatActivity {
     private String page, query = "";
     private boolean preparing;
     private int shelfFilter;
-    private String pendingGame;
     private File prepared;
     private JSONObject pendingRecord;
 
@@ -90,6 +93,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         super.onCreate(saved);
         if (ru.playsoftware.j2meloader.storage.StorageActivity.guard(this)) return;
         AppPalette.apply(this);
+        downloads = ArchiveDownloads.get(this, getPreferences(MODE_PRIVATE));
+        if (saved == null) awaitingDownload = getIntent().getStringExtra("queuedInstall");
         page = getIntent().getStringExtra("page");
         tour = getIntent().getIntExtra("tour", 0);
         if (tour < 0 || tour >= ROUTES.length) tour = 0;
@@ -110,6 +115,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         bar.addView(back, dp(48), dp(48));
         int title = MUSEUM.equals(page) ? R.string.abyss_museum : EXHIBITS.equals(page) ? R.string.museum_timeline :
                 SYSTEM.equals(page) ? R.string.settings_system_files : GAMES.equals(page) ? R.string.archive_games : R.string.abyss_archive;
+        if (DOWNLOADS.equals(page)) title = R.string.archive_downloads;
         if (UPDATES.equals(page)) title = R.string.archive_updates;
         if (TOURS.equals(page)) title = R.string.museum_tours;
         if (TOUR.equals(page)) title = TOUR_NAMES[tour];
@@ -123,6 +129,12 @@ public final class ArchiveActivity extends AppCompatActivity {
             library.setText(R.string.system_library);
             library.setOnClickListener(v -> finish());
             bar.addView(library);
+        }
+        if (GAMES.equals(page) || UPDATES.equals(page)) {
+            Button queue = new Button(this);
+            queue.setText(R.string.archive_downloads);
+            queue.setOnClickListener(v -> openDownloads());
+            bar.addView(queue);
         }
         root.addView(bar);
         search = new SearchView(this);
@@ -157,13 +169,10 @@ public final class ArchiveActivity extends AppCompatActivity {
                 }
             });
             options.addView(channel);
-            CheckBox wifi = new CheckBox(this);
-            wifi.setText(R.string.archive_unmetered);
-            wifi.setChecked(getPreferences(MODE_PRIVATE).getBoolean("unmetered", true));
-            wifi.setOnCheckedChangeListener((button, checked) -> getPreferences(MODE_PRIVATE).edit().putBoolean("unmetered", checked).apply());
-            options.addView(wifi);
+            addNetworkSetting(options);
             root.addView(options);
         }
+        if (DOWNLOADS.equals(page)) addNetworkSetting(root);
         busy = new ProgressBar(this);
         root.addView(busy, new LinearLayout.LayoutParams(-1, dp(36)));
         list = new ListView(this);
@@ -180,7 +189,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
         if (saved != null) {
-            pendingGame = saved.getString("pendingGame");
+            awaitingDownload = saved.getString("awaitingDownload");
             requestedUpdate = saved.getString("requestedUpdate");
             waitingForPermission = saved.getBoolean("waitingForPermission");
             query = saved.getString("search", "");
@@ -192,7 +201,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             public boolean onQueryTextSubmit(String s) { list.requestFocus(); return true; }
             public boolean onQueryTextChange(String s) { query = s; render(); return true; }
         });
-        if (GAMES.equals(page)) {
+        if (GAMES.equals(page) || DOWNLOADS.equals(page)) {
             repository = new ViewModelProvider(this).get(AppListModel.class).getAppRepository();
             repository.observeApps(this, items -> { installed = items; indexGames(); render(); });
             repository.observeErrors(this, this::fail);
@@ -205,13 +214,9 @@ public final class ArchiveActivity extends AppCompatActivity {
                     if (isDestroyed() || isFinishing()) return;
                     catalogue = data;
                     continueUpdateInstall();
-                    if (GAMES.equals(page)) readExternal();
+                    if (GAMES.equals(page) || DOWNLOADS.equals(page)) readExternal();
                     render();
-                    if (pendingGame != null) {
-                        for (JSONObject game : data.games) {
-                            if (pendingGame.equals(game.optString("id"))) { prepare(game); break; }
-                        }
-                    }
+                    downloadsChanged();
                     if (saved != null) list.setSelectionFromTop(saved.getInt("row"), saved.getInt("top"));
                 });
             } catch (Exception e) { runOnUiThread(() -> fail(e)); }
@@ -236,6 +241,13 @@ public final class ArchiveActivity extends AppCompatActivity {
                     openExhibit(catalogue.exhibits.get(new Random().nextInt(catalogue.exhibits.size()))));
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
             link(R.string.abyss_archive, ARCHIVE, android.R.drawable.ic_menu_save);
+        } else if (DOWNLOADS.equals(page)) {
+            empty.setText(R.string.download_empty);
+            for (ArchiveDownloads.Item item : downloads.list()) {
+                JSONObject record = ArchiveDownloads.record(catalogue, item);
+                int icon = item.update || record == null ? R.mipmap.ic_launcher : art(record.optInt("platform"));
+                add(item.title, downloadStatus(item), icon, () -> downloadDialog(item));
+            }
         } else if (UPDATES.equals(page)) {
             checkUpdates.setEnabled(!preparing && requestedUpdate == null);
             long last = getPreferences(MODE_PRIVATE).getLong("lastCatalogueCheck", 0);
@@ -316,6 +328,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             link(R.string.archive_museum_content, EXHIBITS, android.R.drawable.ic_menu_gallery);
             if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
                 link(R.string.archive_updates, UPDATES, android.R.drawable.stat_sys_download);
+            link(R.string.archive_downloads, DOWNLOADS, android.R.drawable.stat_sys_download);
             add(getString(R.string.archive_refresh), getString(R.string.archive_revision, catalogue.revision),
                     android.R.drawable.ic_popup_sync, this::refresh);
         }
@@ -444,46 +457,107 @@ public final class ArchiveActivity extends AppCompatActivity {
                             if (downloaded) {
                                 requestedUpdate = update.optString("sha256");
                                 continueUpdateInstall();
-                            } else fetchUpdate(update);
+                            } else enqueue(update, true);
                         }).show();
     }
 
-    private void fetchUpdate(JSONObject update) {
-        File folder = updateFolder(update);
-        if (getPreferences(MODE_PRIVATE).getBoolean("unmetered", true)
-                && getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered()) {
-            Toast.makeText(this, R.string.archive_need_wifi, Toast.LENGTH_LONG).show();
+    private void addNetworkSetting(LinearLayout parent) {
+        CheckBox wifi = new CheckBox(this);
+        wifi.setText(R.string.archive_unmetered);
+        wifi.setChecked(getPreferences(MODE_PRIVATE).getBoolean("unmetered", true));
+        wifi.setOnCheckedChangeListener((button, checked) -> {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("unmetered", checked).apply();
+            downloads.networkChanged();
+        });
+        parent.addView(wifi);
+        networkSetting = wifi;
+    }
+
+    private void openDownloads() {
+        awaitingDownload = null;
+        startActivity(intent(this, DOWNLOADS));
+    }
+
+    private void enqueue(JSONObject record, boolean update) {
+        ArchiveDownloads.Item item = downloads.enqueue(record, update);
+        if (!DOWNLOADS.equals(page) && item.state != ArchiveDownloads.State.READY && (update || !catalogue.bundled(record))) {
+            awaitingDownload = null;
+            startActivity(intent(this, DOWNLOADS).putExtra("queuedInstall", item.key));
             return;
         }
-        paused = false;
-        preparing = true;
-        render();
-        ProgressBar progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        progress.setMax(100);
-        AlertDialog transfer = new AlertDialog.Builder(this).setTitle(update.optString("version")).setView(progress)
-                .setNegativeButton(R.string.archive_pause, (d,w) -> paused = true).create();
-        transfer.setOnCancelListener(d -> paused = true);
-        transfer.show();
-        worker.execute(() -> {
-            try {
-                int[] shown = {-1};
-                File file = ArchiveTransfer.fetch(folder, "update.apk", update, (done,total) -> {
-                    int percent = (int)(100.0 * done / total);
-                    if (shown[0] != percent) { shown[0] = percent; runOnUiThread(() -> progress.setProgress(percent)); }
-                    return !paused;
-                });
-                Intent installer = ArchiveUpdates.installer(this, update, file);
-                runOnUiThread(() -> {
-                    if (paused || isFinishing() || isDestroyed()) return;
-                    verifiedInstaller = installer;
-                    requestedUpdate = update.optString("sha256");
-                    continueUpdateInstall();
-                });
-            } catch (java.util.concurrent.CancellationException ignored) {
-                // The next explicit download resumes the checksum-addressed partial file.
-            } catch (Exception e) { runOnUiThread(() -> fail(e)); }
-            finally { runOnUiThread(() -> { if (!isDestroyed()) { transfer.dismiss(); preparing = false; render(); } }); }
-        });
+        awaitingDownload = item.key;
+        downloadsChanged();
+    }
+
+    private String downloadStatus(ArchiveDownloads.Item item) {
+        int label;
+        switch (item.state) {
+            case RUNNING: label = R.string.download_active; break;
+            case WAITING: label = R.string.download_waiting; break;
+            case PAUSED: label = R.string.download_paused; break;
+            case FAILED: label = R.string.download_failed; break;
+            case READY: label = R.string.download_ready; break;
+            case REMOVING: label = R.string.system_remove; break;
+            default: label = R.string.download_queued;
+        }
+        String size = android.text.format.Formatter.formatShortFileSize(this, item.size);
+        if (item.done > 0 && item.done < item.size) size =
+                android.text.format.Formatter.formatShortFileSize(this, item.done) + " / " + size;
+        return getString(label) + " · " + size;
+    }
+
+    private void downloadDialog(ArchiveDownloads.Item item) {
+        String status = downloadStatus(item);
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle(item.title)
+                .setMessage(item.state == ArchiveDownloads.State.FAILED && item.error != null ? status + "\n" + item.error : status)
+                .setNegativeButton(android.R.string.cancel, null);
+        if (item.state != ArchiveDownloads.State.REMOVING)
+            dialog.setNeutralButton(R.string.download_remove, (d,w) -> downloads.remove(item));
+        switch (item.state) {
+            case QUEUED: case WAITING: case RUNNING:
+                dialog.setPositiveButton(R.string.archive_pause, (d,w) -> downloads.pause(item)); break;
+            case PAUSED: case FAILED:
+                dialog.setPositiveButton(item.state == ArchiveDownloads.State.FAILED ? R.string.system_retry : R.string.native_resume,
+                        (d,w) -> downloads.resume(item)); break;
+            case READY:
+                JSONObject record = ArchiveDownloads.record(catalogue, item);
+                if (record == null) break;
+                if (item.update) {
+                    if (record.optLong("versionCode") > ru.playsoftware.j2meloader.BuildConfig.VERSION_CODE
+                            && "fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
+                        dialog.setPositiveButton(R.string.install, (d,w) -> {
+                            requestedUpdate = item.digest;
+                            continueUpdateInstall();
+                        });
+                } else if (installed != null && external != null && LibraryNavigation.available(record.optInt("platform"))) {
+                    dialog.setPositiveButton(ownedGame(record) == null ? R.string.install : R.string.play, (d,w) -> gameAction(record));
+                }
+                break;
+        }
+        dialog.show();
+    }
+
+    private void downloadsChanged() {
+        if (!foreground || catalogue == null || isFinishing() || isDestroyed()) return;
+        if (DOWNLOADS.equals(page)) render();
+        if (awaitingDownload == null || getSupportFragmentManager().isStateSaved()) return;
+        ArchiveDownloads.Item item = downloads.find(awaitingDownload);
+        if (item == null || item.state == ArchiveDownloads.State.REMOVING || item.state == ArchiveDownloads.State.PAUSED) {
+            awaitingDownload = null;
+        } else if (item.state == ArchiveDownloads.State.FAILED) {
+            awaitingDownload = null;
+            fail(new IOException(item.error));
+        } else if (item.state == ArchiveDownloads.State.READY && !preparing) {
+            if (item.update) {
+                awaitingDownload = null;
+                requestedUpdate = item.digest;
+                continueUpdateInstall();
+            } else {
+                JSONObject game = ArchiveDownloads.record(catalogue, item);
+                if (game == null) { awaitingDownload = null; fail(new IOException(getString(R.string.download_unavailable))); }
+                else verifyGame(game, item);
+            }
+        }
     }
 
     /** Only the digest survives Android settings or activity recreation. Resolve it against the signed feed again. */
@@ -626,23 +700,32 @@ public final class ArchiveActivity extends AppCompatActivity {
                                 .setPositiveButton(android.R.string.ok, null).show();
                     } catch (Exception e) { fail(e); }
                 }).setPositiveButton(owned == null ? R.string.install : R.string.play, (d,w) -> {
-                    if (owned == null) prepare(game);
-                    else if (owned instanceof ExternalLibrary.Item) ((ExternalLibrary.Item) owned).launch(this, false);
-                    else {
-                        repository.recordLaunch(owned);
-                        Config.startApp(this, owned.getTitle(), owned.getPathExt(), false);
-                    }
+                    gameAction(game);
                 }).show();
     }
 
-    private void prepare(JSONObject game) {
-        pendingGame = game.optString("id");
+    private void gameAction(JSONObject game) {
+        AppItem owned = ownedGame(game);
+        if (owned == null) enqueue(game, false);
+        else if (owned instanceof ExternalLibrary.Item) ((ExternalLibrary.Item) owned).launch(this, false);
+        else {
+            repository.recordLaunch(owned);
+            Config.startApp(this, owned.getTitle(), owned.getPathExt(), false);
+        }
+    }
+
+    private void verifyGame(JSONObject game, ArchiveDownloads.Item item) {
         pendingRecord = game;
         preparing = true;
         render();
         worker.execute(() -> {
             try {
-                File file = catalogue.prepare(this, game);
+                File file = item.file(this);
+                if (!file.isFile() || file.length() != item.size ||
+                        !item.digest.equals(ru.playsoftware.j2meloader.catalog.SourceIdentity.sha256(file))) {
+                    downloads.invalidate(item);
+                    throw new IOException(getString(R.string.archive_download_again));
+                }
                 runOnUiThread(() -> {
                     preparing = false;
                     if (isFinishing() || isDestroyed()) return;
@@ -650,19 +733,23 @@ public final class ArchiveActivity extends AppCompatActivity {
                     prepared = file;
                     handOffPrepared();
                 });
-            } catch (Exception e) { runOnUiThread(() -> { pendingGame = null; preparing = false; render(); fail(e); }); }
+            } catch (Exception e) { runOnUiThread(() -> { awaitingDownload = null; preparing = false; render(); fail(e); }); }
         });
     }
 
     @Override protected void onPostResume() {
         super.onPostResume();
         foreground = true;
+        if (networkSetting != null) networkSetting.setChecked(getPreferences(MODE_PRIVATE).getBoolean("unmetered", true));
+        if (downloads != null) downloads.observe(downloadObserver);
         continueUpdateInstall();
         handOffPrepared();
+        downloadsChanged();
     }
 
     @Override protected void onPause() {
         foreground = false;
+        if (downloads != null) downloads.detach(downloadObserver);
         super.onPause();
     }
 
@@ -671,7 +758,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 .isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return;
         File file = prepared;
         prepared = null;
-        pendingGame = null;
+        awaitingDownload = null;
         AdditionalGames.install(this, getSupportFragmentManager(), Uri.fromFile(file), false, false, pendingRecord.optInt("platform"));
     }
 
@@ -698,7 +785,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         super.onSaveInstanceState(out);
         if (list != null) {
             out.putString("search", query);
-            out.putString("pendingGame", pendingGame);
+            out.putString("awaitingDownload", awaitingDownload);
             out.putString("requestedUpdate", requestedUpdate);
             out.putBoolean("waitingForPermission", waitingForPermission);
             out.putInt("row", list.getFirstVisiblePosition());
@@ -706,7 +793,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             out.putInt("top", first == null ? 0 : first.getTop());
         }
     }
-    @Override protected void onDestroy() { paused = true; worker.shutdownNow(); super.onDestroy(); }
+    @Override protected void onDestroy() { worker.shutdownNow(); super.onDestroy(); }
     private void fail(Throwable e) {
         if (isDestroyed() || isFinishing()) return;
         busy.setVisibility(View.GONE);

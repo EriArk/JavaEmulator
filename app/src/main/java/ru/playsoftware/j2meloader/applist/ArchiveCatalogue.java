@@ -68,6 +68,20 @@ final class ArchiveCatalogue {
     }
 
     File prepare(Context context, JSONObject game) throws IOException, JSONException {
+        return prepare(context, game, (done,total) -> true);
+    }
+
+    boolean bundled(JSONObject game) {
+        JSONArray baseline = feed.baseline.optJSONArray("games");
+        for (int i = 0; i < baseline.length(); i++) {
+            JSONObject original = baseline.optJSONObject(i);
+            if (game.optString("id").equals(original.optString("id")) && game.optString("file").equals(original.optString("file"))
+                    && game.optString("sha256").equals(original.optString("sha256"))) return true;
+        }
+        return false;
+    }
+
+    File prepare(Context context, JSONObject game, ArchiveTransfer.Progress progress) throws IOException, JSONException {
         String hash = game.getString("sha256"), id = game.getString("id"), name = game.getString("file");
         if (!hash.matches("[0-9a-f]{64}") || !id.matches("[a-z0-9]+(?:[.-][a-z0-9]+)*")
                 || !name.matches("[a-zA-Z0-9_-][a-zA-Z0-9_.-]*")) throw new IOException("Invalid package identity");
@@ -79,19 +93,13 @@ final class ArchiveCatalogue {
         File partial = File.createTempFile("install-", ".part", dir);
         try {
             // A downloaded revision can reuse a bundled artifact only by exact digest.
-            boolean bundled = false;
-            JSONArray baseline = feed.baseline.getJSONArray("games");
-            for (int i = 0; i < baseline.length(); i++) {
-                JSONObject original = baseline.getJSONObject(i);
-                if (id.equals(original.getString("id")) && name.equals(original.getString("file"))
-                        && hash.equals(original.getString("sha256"))) { bundled = true; break; }
-            }
-            if (!bundled) return ArchiveTransfer.fetch(dir, name, game, (done,total) -> true);
+            if (!bundled(game)) return ArchiveTransfer.fetch(dir, name, game, progress);
             try (InputStream input = context.getAssets().open("archive/" + id + "/" + name);
                  FileOutputStream output = new FileOutputStream(partial)) {
                 byte[] buffer = new byte[8192];
                 long total = 0;
                 for (int n; (n = input.read(buffer)) != -1;) {
+                    if (!progress.received(total, size)) throw new java.util.concurrent.CancellationException();
                     total += n;
                     if (total > size) throw new IOException("Invalid package size");
                     output.write(buffer, 0, n);

@@ -28,6 +28,7 @@ final class ArchiveTransfer {
             if (guard == null) throw new IOException("Another transfer is in progress");
             if (target.isFile() && target.length() == size && hash.equals(SourceIdentity.sha256(target))) return target;
             if (partial.length() > size) Files.delete(partial.toPath());
+            if (partial.length() < size && !progress.received(partial.length(), size)) throw new CancellationException();
             if (partial.length() < size) transfer(new URL(record.optString("url")), partial, size, progress);
             if (partial.length() != size || !hash.equals(SourceIdentity.sha256(partial))) {
                 Files.deleteIfExists(partial.toPath());
@@ -46,6 +47,7 @@ final class ArchiveTransfer {
             if (status == 200) start = 0;
             else if (status != 206 || !("bytes " + start + "-" + (size - 1) + "/" + size).equals(request.getHeaderField("Content-Range")))
                 throw new IOException("Server returned an invalid download range");
+            if (start > 0) android.util.Log.d("ArchiveTransfer", "Server resumed at byte " + start);
             long remaining = size - start;
             if (request.getContentLengthLong() >= 0 && request.getContentLengthLong() != remaining)
                 throw new IOException("Unexpected download length");

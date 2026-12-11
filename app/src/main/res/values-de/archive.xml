@@ -64,4 +64,14 @@
     <string name="archive_resume">Download fortsetzen</string>
     <string name="archive_install_later">Update gespeichert. Du kannst es später installieren.</string>
     <string name="archive_download_again">Die Update-Datei ist unvollständig oder beschädigt. Lade sie erneut herunter.</string>
+    <string name="archive_downloads">Downloads</string>
+    <string name="download_empty">Noch keine Downloads.</string>
+    <string name="download_queued">In Warteschlange</string>
+    <string name="download_active">Wird geladen</string>
+    <string name="download_waiting">Warten auf passendes Netzwerk</string>
+    <string name="download_paused">Pausiert</string>
+    <string name="download_failed">Download fehlgeschlagen</string>
+    <string name="download_ready">Bereit</string>
+    <string name="download_unavailable">Diese Datei ist für diese Version nicht mehr verfügbar.</string>
+    <string name="download_remove">Download entfernen</string>
 </resources>
