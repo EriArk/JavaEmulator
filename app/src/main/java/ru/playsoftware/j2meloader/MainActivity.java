@@ -67,6 +67,17 @@ public class MainActivity extends BaseActivity {
 		setVolumeControlStream(AudioManager.STREAM_MUSIC);
 	}
 
+    private boolean modernMenu;
+    private final ru.playsoftware.j2meloader.ui.EdgeBackGesture edgeBack = new ru.playsoftware.j2meloader.ui.EdgeBackGesture();
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        android.view.MotionEvent cancel = modernMenu ? edgeBack.cancelIfBack(event, getWindow().getDecorView()) : null;
+        if (cancel == null) return super.dispatchTouchEvent(event);
+        super.dispatchTouchEvent(cancel);
+        cancel.recycle();
+        getOnBackPressedDispatcher().onBackPressed();
+        return true;
+    }
+
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putBoolean("pendingShortcut", GameShortcuts.requested(this, getIntent()));
@@ -74,6 +85,7 @@ public class MainActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        modernMenu = "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(this));
         ru.playsoftware.j2meloader.storage.StorageActivity.guard(this);
     }
 

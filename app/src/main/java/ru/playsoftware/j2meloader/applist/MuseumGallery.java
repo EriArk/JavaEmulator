@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.applist;
+
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.KeyEvent;
+import android.webkit.*;
+import androidx.core.graphics.ColorUtils;
+import org.json.JSONException;
+import org.json.JSONObject;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import ru.playsoftware.j2meloader.R;
+import ru.playsoftware.j2meloader.input.DeviceControls;
+import ru.playsoftware.j2meloader.ui.AppPalette;
+
+/** Bundled museum presentation. Navigation stays in the Android activity stack. */
+final class MuseumGallery extends WebView {
+    private static final String ORIGIN = "https://appassets.androidplatform.net";
+    private static final String HOME = ORIGIN + "/museum.html";
+    private final Map<String,Runnable> routes = new HashMap<>();
+    private final Set<Integer> images = java.util.Collections.newSetFromMap(new ConcurrentHashMap<>());
+    private String selection;
+    private boolean loaded, pad;
+    private JSONObject model;
+
+    MuseumGallery(Context context, Bundle state) {
+        super(context);
+        selection = state == null ? "" : state.getString("galleryFocus", "");
+        pad = state == null ? DeviceControls.connected(context) : state.getBoolean("galleryPad");
+        setBackgroundColor(AppPalette.color(context, R.color.background));
+        getSettings().setJavaScriptEnabled(true);
+        getSettings().setAllowFileAccess(false);
+        getSettings().setAllowContentAccess(false);
+        getSettings().setBlockNetworkLoads(true);
+        getSettings().setTextZoom(Math.round(100 * getResources().getConfiguration().fontScale));
+        setWebViewClient(new WebViewClient() {
+            @Override public WebResourceResponse shouldInterceptRequest(WebView web, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                if (local(uri)) {
+                    switch (uri.getPath()) {
+                        case "/museum.html": return raw(R.raw.museum_home_page, "text/html");
+                        case "/museum.css": return raw(R.raw.museum_home_style, "text/css");
+                        case "/museum.js": return raw(R.raw.museum_home_script, "application/javascript");
+                    }
+                    if (uri.getPath().startsWith("/art/")) {
+                        try {
+                            int id = Integer.parseInt(uri.getLastPathSegment());
+                            if (images.contains(id)) {
+                                TypedValue file = new TypedValue();
+                                getResources().getValue(id, file, true);
+                                String mime = java.net.URLConnection.guessContentTypeFromName(file.string.toString());
+                                return raw(id, mime == null ? "image/webp" : mime);
+                            }
+                        } catch (NumberFormatException ignored) { }
+                    }
+                }
+                return new WebResourceResponse("text/plain", "UTF-8", 404, "Not found", null, null);
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView web, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                if (request.isForMainFrame() && local(uri) && uri.getPath().startsWith("/open/")) {
+                    Runnable action = routes.get(uri.getLastPathSegment());
+                    if (action != null) {
+                        selection = uri.getQueryParameter("focus");
+                        action.run();
+                    }
+                }
+                return true;
+            }
+            @Override public void onPageFinished(WebView web, String url) {
+                if (HOME.equals(url)) { loaded = true; display(); }
+            }
+        });
+        loadUrl(HOME);
+    }
+    private boolean local(Uri uri) {
+        return "https".equals(uri.getScheme()) && "appassets.androidplatform.net".equals(uri.getAuthority()) && uri.getPath() != null;
+    }
+    private WebResourceResponse raw(int id, String type) {
+        return new WebResourceResponse(type, type.startsWith("image/") ? null : "UTF-8", getResources().openRawResource(id));
+    }
+    int image(int id) { if (id != 0) images.add(id); return id; }
+    void route(String name, Runnable action) { routes.put(name, action); }
+    private static String css(int color) { return String.format(Locale.ROOT,"#%06x",color & 0xffffff); }
+    void show(JSONObject data) throws JSONException {
+        Context c = getContext();
+        int bg = AppPalette.color(c, R.color.background);
+        boolean dark = ColorUtils.calculateLuminance(bg) < .4;
+        String palette = AppPalette.selected(c);
+        boolean signature = "classic".equals(palette) || "amoled".equals(palette);
+        int accent = signature ? (dark ? 0xffd3b2ff : 0xff684190) : AppPalette.color(c, R.color.accent);
+        data.put("dark", dark).put("bg", css("classic".equals(palette) && dark ? 0xff15111e : bg))
+                .put("surface", css(ColorUtils.blendARGB(AppPalette.color(c,R.color.config_card),accent,.14f)))
+                .put("accent", css(accent)).put("on-accent", ColorUtils.calculateLuminance(accent) > .32 ? "#17111e" : "#ffffff")
+                .put("ink", css(AppPalette.color(c,R.color.text_primary))).put("dim", css(AppPalette.color(c,R.color.text_secondary)))
+                .put("lang",getResources().getConfiguration().getLocales().get(0).toLanguageTag())
+                .put("controller",pad).put("focus", selection);
+        model = data;
+        display();
+    }
+    private void display() {
+        if (loaded && model != null) {
+            evaluateJavascript("renderMuseum(" + model.toString() + ")", null);
+            requestFocus();
+        }
+    }
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) pad = false;
+        return super.dispatchTouchEvent(e);
+    }
+    boolean navigationKey(KeyEvent event) {
+        String action;
+        switch (event.getKeyCode()) {
+            case KeyEvent.KEYCODE_DPAD_LEFT: action = "left"; break;
+            case KeyEvent.KEYCODE_DPAD_RIGHT: action = "right"; break;
+            case KeyEvent.KEYCODE_DPAD_UP: action = "up"; break;
+            case KeyEvent.KEYCODE_DPAD_DOWN: action = "down"; break;
+            case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: action = "open"; break;
+            default: return false;
+        }
+        boolean open = "open".equals(action);
+        if (loaded && model != null && (open ? event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()
+                : event.getAction() == KeyEvent.ACTION_DOWN)) {
+            pad = true;
+            evaluateJavascript("museumKey('" + action + "')", null);
+        }
+        return true;
+    }
+    void save(Bundle state) { state.putString("galleryFocus",selection); state.putBoolean("galleryPad",pad); }
+}

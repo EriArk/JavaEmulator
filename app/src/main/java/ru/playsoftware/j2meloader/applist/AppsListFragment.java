@@ -1130,7 +1130,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         binding.libraryScreen.setVisibility(platformHome ? View.GONE : View.VISIBLE);
         binding.libraryPlatformScroll.setVisibility(platformHome ? View.GONE : View.VISIBLE);
         boolean parentAvailable = launcherEnabled() && requireActivity().getIntent().getData() == null;
-        binding.platformUp.setVisibility(!platformHome && parentAvailable ? View.VISIBLE : View.GONE);
+        binding.platformUp.setVisibility(!modern && !platformHome && parentAvailable ? View.VISIBLE : View.GONE);
         binding.launcherTitle.setText(platformHome && !home ? getString(R.string.platform_launcher) : getString(R.string.platform_library_brand));
         binding.launcherTitle.setVisibility(shortScreen && !platformHome ? View.GONE : View.VISIBLE);
 		compactLibrary = LibraryLayout.compact(width, height, fontScale);

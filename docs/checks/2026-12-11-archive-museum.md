@@ -70,6 +70,14 @@ On the physical Retroid the same local tester installation displayed the Japanes
 
 [Phone-sized Library](../../screenshots/development/2026-12-11-archive/reference-phone-library.png) · [Phone-sized Museum](../../screenshots/development/2026-12-11-archive/reference-phone-museum.png) · [Phone-sized Archive](../../screenshots/development/2026-12-11-archive/reference-phone-archive.png)
 
+## Offline HTML Museum
+
+Modern Museum serves its packaged HTML, CSS, JavaScript and existing device illustrations locally. The gallery presents the tour above the halls in portrait and beside them on the Retroid. The exhibition, monthly exhibit, halls and discovery links come from the same local data and lead to the existing Android screens. The gamepad cursor follows the geometry of the visible layout. Modern library shelves, Archive pages and device history accept an inward edge swipe. Classic retains its native presentation.
+
+[Handheld gallery](../../screenshots/development/2026-12-11-archive/css-museum-retroid.png) · [Phone-sized gallery](../../screenshots/development/2026-12-11-archive/css-museum-phone.png)
+
+The combined tester was upgraded in place on Retroid Pocket Classic. With Wi-Fi off, injected Android D-pad and A events opened Mobile phones and the NEC N503i exhibit. The search keyboard stayed closed. B returned to the selected NEC row. An inward edge swipe returned to the highlighted Mobile phones tile and A reopened that hall. A vertical swipe scrolled the gallery; an edge swipe returned to Library. The comparison covered eleven saved-file hashes. The controller events were sent with ADB. The portrait capture used an 800 × 1600 viewport on the Retroid. With the illustrated guide switched off, the same tour opened from the handset artwork. Switching to Classic opened the native Museum list with its original back control. Public and shared tester downloads were not updated.
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The deeper Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.

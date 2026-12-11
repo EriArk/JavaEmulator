@@ -48,6 +48,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
 
     private static final int MATCH = -1, WRAP = -2;
     private static final Pattern CREDIT_LINK = Pattern.compile("\\[([^\\]]+)\\]\\((https?://[^)]+)\\)");
+    private boolean modern;
     private ScrollView scroll;
     private String openPanel;
     private JSONObject card, labels;
@@ -55,6 +56,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         AppPalette.apply(this);
+        modern = "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(this));
         int art = getIntent().getIntExtra("art", 0);
         int shelf = getIntent().getIntExtra("shelf", 0);
         String cardId = cardId(shelf);
@@ -113,7 +115,8 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         close.setContentDescription(getString(androidx.appcompat.R.string.abc_action_bar_up_description));
         selectable(close);
         close.setOnClickListener(v -> finish());
-        bar.addView(close, dp(48), dp(48));
+        if (!modern) bar.addView(close, dp(48), dp(48));
+        else bar.setMinimumHeight(dp(44));
         bar.addView(text(getString(R.string.platform_history), 15, R.color.text_primary, Typeface.DEFAULT_BOLD));
         TextView platform = text(LibraryQuery.PLATFORMS[getIntent().getIntExtra("shelf", 0)], 14, R.color.text_secondary, Typeface.DEFAULT);
         platform.setGravity(Gravity.END);
@@ -313,6 +316,16 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             }
         }
         return super.dispatchKeyEvent(event);
+    }
+
+    private final ru.playsoftware.j2meloader.ui.EdgeBackGesture edgeBack = new ru.playsoftware.j2meloader.ui.EdgeBackGesture();
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        android.view.MotionEvent cancel = modern ? edgeBack.cancelIfBack(event, getWindow().getDecorView()) : null;
+        if (cancel == null) return super.dispatchTouchEvent(event);
+        super.dispatchTouchEvent(cancel);
+        cancel.recycle();
+        getOnBackPressedDispatcher().onBackPressed();
+        return true;
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {

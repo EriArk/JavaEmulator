@@ -185,34 +185,6 @@ final class ModernHome extends ScrollView {
         }
         content.addView(bar);
     }
-    void exhibition(boolean guide, Runnable action) {
-        FrameLayout banner = new FrameLayout(getContext());
-        banner.setBackground(shape(0xff342b49, accent(), 1));
-        banner.setClipToOutline(true);
-        ImageView art = image(guide ? R.drawable.museum_japanese_exhibition : R.drawable.museum_japanese_handsets, null);
-        art.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        banner.addView(art, -1, -1);
-        LinearLayout copy = new LinearLayout(getContext());
-        copy.setOrientation(LinearLayout.VERTICAL);
-        copy.setGravity(Gravity.BOTTOM);
-        copy.setPadding(dp(14), dp(24), dp(14), dp(10));
-        copy.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0x00190f27, 0xd91e142f, 0xff20152f}));
-        String title = getContext().getString(R.string.museum_japan);
-        TextView tag = text(getContext().getString(R.string.museum_tours), 12, true);
-        tag.setTextColor(0xffeddaff); copy.addView(tag);
-        TextView heading = text(title, 22, true); heading.setTextColor(Color.WHITE);
-        copy.addView(heading);
-        banner.addView(copy, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
-        GradientDrawable outline = shape(Color.TRANSPARENT, accent(), 3);
-        StateListDrawable focus = new StateListDrawable();
-        focus.addState(new int[]{android.R.attr.state_focused}, outline);
-        focus.addState(new int[]{android.R.attr.state_pressed}, shape(0x33765caf, accent(), 2));
-        banner.setForeground(focus);
-        banner.setContentDescription(title); banner.setFocusable(true); banner.setOnClickListener(v -> action.run());
-        int height = getResources().getConfiguration().screenWidthDp > getResources().getConfiguration().screenHeightDp ? 146 : 202;
-        content.addView(banner, -1, Math.max(dp(height), Math.round(heading.getLineHeight()*3 + tag.getLineHeight())));
-    }
     void entry(String title, String detail, int art, int tint, Runnable action) {
         column = 0;
         LinearLayout link = new LinearLayout(getContext());

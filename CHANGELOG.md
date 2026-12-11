@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Offline Museum gallery with controller navigation
+
+**Unreleased source and local Retroid tester.** Modern Museum opens an illustrated gallery with a portrait and a side-by-side handheld layout. Use the D-pad to select an exhibit, A to open it, and B or an inward edge swipe to return. Modern Library shelves, Museum and Archive pages support back navigation without the upper-left arrow. [Screenshots and scope](docs/checks/2026-12-11-archive-museum.md#offline-html-museum)
+
 ## 2026-12-11 — Illustrated Museum exhibition and Modern Archive
 
 **Unreleased source and local Retroid tester.** The Modern homes have a joined Library/Museum switch and bottom navigation. The illustrated Japanese mobile games tour leads to three device exhibits. Appearance can hide the guide while keeping the tour available. Archive groups games, system files, Museum material and app updates, with shortcuts to downloads and installed catalogue games. [Retroid screenshots and checks](docs/checks/2026-12-11-archive-museum.md#modern-exhibition-and-archive)
