@@ -8,3 +8,6 @@ pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim)}@m
 
 #credits{margin-block:1rem}#source:not([hidden]){color:var(--accent);background:none;padding-inline:0;text-decoration:underline;overflow-wrap:anywhere}
 [hidden]{display:none!important}
+
+#platform{padding:0;background:none;border-radius:3px}
+#platform[href]{color:var(--accent);text-underline-offset:.2em;text-decoration:underline}

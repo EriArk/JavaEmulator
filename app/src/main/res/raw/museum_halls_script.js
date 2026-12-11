@@ -15,11 +15,16 @@ function renderMuseum(m) {
   $('empty').hidden = m.cards.length !== 0;
   $('empty').textContent = m.empty;
   const cards = $('cards');
+  cards.classList.toggle('timeline', !!m.timeline);
   cards.replaceChildren();
   for (const model of m.cards) {
     const card = destination(model.id), art = el('div'), text = el('div');
     art.className = 'display'; text.className = 'caption';
-    if (m.index) {
+    if (m.timeline) {
+      art.append(picture(model.deviceArt));
+      text.append(el('strong',model.title),el('small',model.device));
+      card.setAttribute('aria-label',model.title+' · '+model.device+' · '+model.count.toLocaleString(m.lang));
+    } else if (m.index) {
       for (const id of model.art) art.append(picture(id));
       text.append(el('strong',model.title),el('span',model.count.toLocaleString(m.lang)));
     } else {

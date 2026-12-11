@@ -155,9 +155,35 @@ public final class PlatformGridView extends LinearLayout {
                 ? R.color.accent : populated[id] ? R.color.text_primary : R.color.text_secondary));
     }
 
+    private int collectionCategory;
+    int collectionCategory() { return collectionCategory; }
+
+    void openCollection(int category) {
+        collectionCategory = category;
+        search.setHint(R.string.search);
+        scroll.setVisibility(GONE);
+        search.setVisibility(VISIBLE);
+        refresh();
+    }
+
+    void focusCollection() {
+        if (!matches.isEmpty()) {
+            results.setSelection(0);
+            results.requestFocus();
+        } else search.requestFocus();
+    }
+
+    boolean openSelectedResult() {
+        if (!isSearching() || !results.hasFocus() || results.getSelectedItemPosition() < 0) return false;
+        play.accept(matches.getItem(results.getSelectedItemPosition()));
+        return true;
+    }
+
     boolean isSearching() { return search.getVisibility() == VISIBLE; }
 
     void setSearching(boolean enabled) {
+        collectionCategory = AppsListAdapter.CATEGORY_LIBRARY;
+        search.setHint(R.string.search_all_games);
         scroll.setVisibility(enabled ? GONE : VISIBLE);
         search.setVisibility(enabled ? VISIBLE : GONE);
         if (enabled) {
@@ -174,8 +200,9 @@ public final class PlatformGridView extends LinearLayout {
 
     String query() { return search.getText().toString(); }
 
-    void restoreSearch(String query) {
-        setSearching(true);
+    void restoreSearch(String query, int category) {
+        if (category == AppsListAdapter.CATEGORY_LIBRARY) setSearching(true);
+        else openCollection(category);
         search.setText(query);
         search.setSelection(search.length());
     }
@@ -188,10 +215,11 @@ public final class PlatformGridView extends LinearLayout {
         if (!isSearching()) return;
         matches.setNotifyOnChange(false);
         matches.clear();
-        matches.addAll(LibraryQuery.select(games, 0, 0, search.getText().toString()));
+        matches.addAll(LibraryQuery.select(games, collectionCategory, 0, search.getText().toString()));
         matches.notifyDataSetChanged();
         results.setVisibility(matches.isEmpty() ? GONE : VISIBLE);
-        empty.setText(R.string.platform_search_empty);
+        empty.setText(collectionCategory == AppsListAdapter.CATEGORY_FAVORITES && search.length() == 0
+                ? R.string.library_no_favorites : R.string.platform_search_empty);
         empty.setVisibility(matches.isEmpty() ? VISIBLE : GONE);
     }
 

@@ -50,6 +50,7 @@ document.addEventListener('click', event => {
 let deck = [], slide = 0, scrollTimer;
 function currentSlide() { return $('slides').children[slide]; }
 function shiftSlide(delta) {
+  if (!deck.length) return;
   const next = (slide + delta + deck.length) % deck.length;
   showSlide(next, true);
 }

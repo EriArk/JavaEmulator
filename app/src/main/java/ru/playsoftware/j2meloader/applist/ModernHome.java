@@ -23,17 +23,43 @@ final class ModernHome extends ScrollView {
         TileRow(Context context) { super(context); }
     }
     private TileRow row;
+    private LinearLayout shelfStrip;
+    void startShelfStrip() {
+        HorizontalScrollView scroll = new HorizontalScrollView(getContext());
+        scroll.setHorizontalScrollBarEnabled(false);
+        scroll.setFocusable(false);
+        shelfStrip = new LinearLayout(getContext());
+        scroll.addView(shelfStrip);
+        content.addView(scroll);
+    }
+    void endShelfStrip() { shelfStrip = null; }
+    void toolbarAction(View view) {
+        interactive(view, shape(android.graphics.Color.TRANSPARENT, 0, 0), accent());
+    }
+
+    void shelfTab(View tab) {
+        StateListDrawable rest = new StateListDrawable();
+        rest.addState(new int[]{android.R.attr.state_selected}, shape(mix(color(R.color.config_card), accent(), .18f), 0, 0));
+        rest.addState(new int[0], shape(Color.TRANSPARENT, 0, 0));
+        interactive(tab, rest, accent());
+    }
+
     private int column;
     private int columns;
     ModernHome(Context context) {
         super(context);
+        int bg = color(R.color.background);
+        if (!"amoled".equals(AppPalette.selected(context)) && !"none".equals(AppPalette.lighting(context))) {
+            setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    new int[]{mix(bg, accent(), .15f), mix(bg, accent(), .055f), bg}));
+        }
         setFillViewport(true);
         setFocusable(false);
         int width = getResources().getConfiguration().screenWidthDp;
         columns = columnsFor(width);
         content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(8), 0, dp(8), dp(12));
+        content.setPadding(dp(12), dp(6), dp(12), dp(16));
         addView(content);
     }
 
@@ -112,7 +138,7 @@ final class ModernHome extends ScrollView {
     private void card(View view, int tone, float strength) {
         int base = color(R.color.config_card);
         interactive(view, surface(mix(base, tone, strength), mix(base, tone, .10f),
-                mix(base, tone, .5f)), tone);
+                mix(base, tone, .16f)), tone);
     }
     private TextView text(String value, int sp, boolean bold) {
         TextView label = new TextView(getContext());
@@ -125,21 +151,24 @@ final class ModernHome extends ScrollView {
         bar.setPadding(dp(8), dp(2), dp(8), dp(2));
         int base = color(R.color.config_card);
         LinearLayout track = new LinearLayout(getContext());
-        track.setBackground(shape(mix(base, accent(), .10f), mix(base, accent(), .42f), 1));
+        track.setBackground(shape(mix(base, accent(), .045f), 0, 0));
         track.setPadding(dp(3), dp(3), dp(3), dp(3));
         bar.addView(track, -1, -2);
         for (int i = 0; i < 2; i++) {
             boolean active = (i == 1) == museum;
             LinearLayout tab = new LinearLayout(getContext());
             tab.setGravity(Gravity.CENTER);
-            int ink = active ? (ColorUtils.calculateLuminance(accent()) > .3 ? Color.BLACK : Color.WHITE)
-                    : color(R.color.text_primary);
+            int ink = active ? accent() : color(R.color.text_secondary);
             String name = getContext().getString(i == 0 ? R.string.system_library : R.string.abyss_museum);
             ImageView icon = image(i == 0 ? R.drawable.ic_modern_pad : R.drawable.ic_modern_museum, null);
             icon.setColorFilter(ink); tab.addView(icon, dp(21), dp(21));
             TextView caption = text(name, 14, active);
             caption.setPadding(dp(6), 0, 0, 0); caption.setTextColor(ink); tab.addView(caption);
-            if (active) tab.setBackground(shape(accent(), accent(), 1));
+            if (ru.playsoftware.j2meloader.input.DeviceControls.connected(getContext())) {
+                TextView key = text(i == 0 ? "L2" : "R2", 11, true);
+                key.setTextColor(ink); key.setPadding(dp(6), 0, 0, 0); tab.addView(key);
+            }
+            if (active) tab.setBackground(shape(mix(base, accent(), .18f), 0, 0));
             else {
                 interactive(tab, shape(Color.TRANSPARENT, Color.TRANSPARENT, 0), accent());
                 tab.setOnClickListener(v -> change.run());
@@ -151,8 +180,7 @@ final class ModernHome extends ScrollView {
     }
     LinearLayout navigation() {
         LinearLayout bar = new LinearLayout(getContext());
-        int base = color(R.color.config_card);
-        bar.setBackground(shape(mix(base, accent(), .07f), mix(base, accent(), .32f), 1));
+        bar.setBackgroundColor(mix(color(R.color.background), accent(), .055f));
         bar.setPadding(dp(3), dp(2), dp(3), dp(2));
         return bar;
     }
@@ -160,19 +188,34 @@ final class ModernHome extends ScrollView {
         LinearLayout tab = new LinearLayout(getContext());
         tab.setOrientation(LinearLayout.VERTICAL);
         tab.setGravity(Gravity.CENTER);
-        int ink = current ? accent() : color(R.color.text_primary);
+        int ink = color(R.color.text_primary);
         ImageView icon = image(glyph, null);
         icon.setColorFilter(ink);
         tab.addView(icon, dp(18), dp(18));
         TextView caption = text(getContext().getString(label), 12, current);
         caption.setGravity(Gravity.CENTER); caption.setTextColor(ink);
         tab.addView(caption, -1, -2);
-        tab.setMinimumHeight(dp(44)); tab.setSelected(current);
+        tab.setMinimumHeight(dp(44)); tab.setTag(label);
         tab.setContentDescription(caption.getText()); tab.setFocusable(true);
-        if (current) card(tab, accent(), .27f);
-        else interactive(tab, shape(Color.TRANSPARENT, Color.TRANSPARENT, 0), accent());
+        shelfTab(tab);
+        styleDestination(tab, current);
         tab.setOnClickListener(v -> open.run());
         bar.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
+    }
+    private void styleDestination(LinearLayout tab, boolean active) {
+        tab.setSelected(active);
+        int ink = active ? accent() : color(R.color.text_primary);
+        ((ImageView) tab.getChildAt(0)).setColorFilter(ink);
+        TextView label = (TextView) tab.getChildAt(1);
+        label.setTextColor(ink);
+        label.setTypeface(Typeface.DEFAULT, active ? Typeface.BOLD : Typeface.NORMAL);
+    }
+    void selectDestination(LinearLayout bar, int label) {
+        for (int i = 0; i < bar.getChildCount(); i++) {
+            LinearLayout tab = (LinearLayout) bar.getChildAt(i);
+            boolean active = Integer.valueOf(label).equals(tab.getTag());
+            if (tab.isSelected() != active) styleDestination(tab, active);
+        }
     }
     void clear() { content.removeAllViews(); column = 0; }
     void section(int title, Runnable all) {
@@ -185,6 +228,7 @@ final class ModernHome extends ScrollView {
             Button see = new Button(getContext(), null, android.R.attr.borderlessButtonStyle);
             see.setAllCaps(false); see.setText(R.string.library_all_generations); see.setTextColor(accent());
             see.setContentDescription(getContext().getString(title) + " · " + see.getText());
+            toolbarAction(see);
             see.setOnClickListener(v -> all.run()); bar.addView(see);
         }
         content.addView(bar);
@@ -220,12 +264,14 @@ final class ModernHome extends ScrollView {
         return tile(title, art, bitmap, accent(), false, action);
     }
     View tile(String title, int art, Bitmap bitmap, int tone, boolean cover, Runnable action) {
-        if (column == 0) {
+        if (shelfStrip == null && column == 0) {
             content.addView(newRow());
         }
         LinearLayout tile = new LinearLayout(getContext());
         tile.setOrientation(LinearLayout.VERTICAL); tile.setGravity(Gravity.CENTER);
-        tile.setPadding(dp(5), dp(5), dp(5), dp(5)); card(tile, tone, cover ? .11f : .27f);
+        tile.setPadding(dp(5), dp(5), dp(5), dp(5));
+        if (shelfStrip != null) interactive(tile, shape(Color.TRANSPARENT, 0, 0), tone);
+        else card(tile, tone, .08f);
         ImageView illustration = image(art, bitmap);
         tile.addView(illustration, -1, dp(cover ? 76 : 58));
         TextView caption = text(title, 14, true);
@@ -233,6 +279,11 @@ final class ModernHome extends ScrollView {
         caption.setEllipsize(TextUtils.TruncateAt.END); tile.addView(caption, -1, -2);
         tile.setContentDescription(title); tile.setFocusable(true); tile.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+        if (shelfStrip != null) {
+            int width = Math.max(dp(86), Math.min(dp(142), getResources().getDisplayMetrics().widthPixels / 4));
+            shelfStrip.addView(tile, new LinearLayout.LayoutParams(width, -2));
+            return tile;
+        }
         lp.setMargins(dp(2), dp(2), dp(2), dp(2)); row.addView(tile, lp);
         column = (column + 1) % columns;
         return tile;

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Modern Library and Museum controller navigation
+
+**Unreleased source and local combined tester.** L2 opens Library and R2 opens Museum. On the Museum home the D-pad leaves the featured tour, while the bumpers page through tours. The opening card restores the illustrated Japanese phones. The timeline connects illustrated decades to their devices. A catalogue game edition can open its associated Museum exhibit and return to Play. Library ranks the quick platform strip by launches, opens favorites across shelves and links directly to the shared Archive. Recent games open from the home screen and the full recent list. [Device checks and captures](docs/checks/2026-12-11-modern-navigation.md)
+
 ## 2026-12-11 — Signed Beta 6 release candidates
 
 **Local candidates, version code 339.** Prepared the signed public ARM64 and ARMv7 builds, plus the separate 90-platform combined tester. The final ARM64 candidate updated Beta 5 on Retroid. Eleven device tests passed on the combined build. The Beta 5 downloads remain live until publication. [Candidate notes and checks](docs/releases/v0.9.0-beta.6.md)

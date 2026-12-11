@@ -2,6 +2,11 @@
 function renderMuseum(m) {
   applyMuseumTheme(m);
   for(const key of ['title','platform','author','notice','action']) $(key).textContent=m[key];
+  const platform = $('platform');
+  if (m.device) {
+    platform.href = 'open/device?focus=platform';
+    platform.textContent = m.platform === m.device ? m.platform : m.platform+' · '+m.device;
+  } else platform.removeAttribute('href');
   $('metadata').textContent=[m.version,m.size,m.license].join(' · ');
   $('description').textContent=m.description || '';
   $('art').src='art/'+m.art;
@@ -19,5 +24,6 @@ function renderMuseum(m) {
     $('license').setAttribute('aria-expanded',String(!$('credits').hidden));
     if(!$('credits').hidden) $('credits').scrollIntoView({block:'nearest'});
   };
-  if(m.controller && !document.activeElement.matches('a[href]')) selectItem(document.querySelector('a[href]'));
+  if(m.controller && !document.activeElement.matches('a[href]'))
+    selectItem($(m.focus)?.matches('a[href]') ? $(m.focus) : ($('action').matches('[href]') ? $('action') : $('license')));
 }

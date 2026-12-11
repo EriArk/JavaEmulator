@@ -9,6 +9,7 @@ function picture(id) {
 }
 function applyMuseumTheme(m) {
   document.documentElement.dataset.lighting = m.lighting;
+  document.documentElement.dataset.oled = String(!!m.oled);
   document.documentElement.lang = m.lang;
   document.documentElement.style.colorScheme = m.dark ? 'dark' : 'light';
   for (const key of ['bg','surface','ink','dim','accent','on-accent'])
@@ -16,6 +17,8 @@ function applyMuseumTheme(m) {
 }
 function selectItem(node) {
   node.focus({preventScroll:true});
+  if (node.parentElement?.classList.contains('timeline'))
+    node.scrollIntoView({block:'nearest',inline:'nearest'});
   if (node.closest('footer')) return;
   const rect = node.getBoundingClientRect(), bottom = (document.querySelector('footer')?.getBoundingClientRect().top ?? innerHeight);
   if (rect.top < 4) window.scrollBy(0, rect.top - 8);
@@ -25,10 +28,6 @@ function museumKey(key) {
   document.body.classList.add('pad');
   const current = document.activeElement.closest('a');
   if (!current) { const first = document.querySelector('.hero[tabindex="0"]') || document.querySelector('a[href]'); if (first) selectItem(first); return; }
-  if (current.classList.contains('hero') && (key === 'left' || key === 'right')) {
-    shiftSlide(key === 'left' ? -1 : 1);
-    return;
-  }
   if (key === 'open') { current.click(); return; }
   const horizontal = key === 'left' || key === 'right';
   const sign = key === 'left' || key === 'up' ? -1 : 1;
@@ -37,14 +36,19 @@ function museumKey(key) {
   const center = r => ({x:r.left+r.width/2, y:r.top+r.height/2});
   const from = center(origin);
   const footerTop = (document.querySelector('footer')?.getBoundingClientRect().top ?? innerHeight);
-  let best = null, score = Infinity;
+  const inDock = !!current.closest('footer');
+  let best = null, score = Infinity, dock = null, dockDistance = Infinity;
   for (const a of document.querySelectorAll('a[href]')) {
     if (a === current || a.tabIndex < 0) continue;
     const r = a.getBoundingClientRect(), to = center(r);
     if (!r.width || !r.height) continue;
-    if (current.closest('footer') && !a.closest('footer') && (horizontal || r.top >= footerTop)) continue;
-    if (!current.closest('footer') && a.closest('footer') && !horizontal &&
-        sign > 0 && window.scrollY + innerHeight < document.documentElement.scrollHeight - 2) continue;
+    const targetDock = !!a.closest('footer');
+    if (inDock && !targetDock && (key !== 'up' || r.top >= footerTop || r.bottom <= 0)) continue;
+    if (!inDock && targetDock) {
+      const gap = Math.abs(to.x - from.x);
+      if (key === 'down' && gap < dockDistance) { dock = a; dockDistance = gap; }
+      continue;
+    }
     const advance = (to[axis] - from[axis]) * sign;
     if (advance < 2) continue;
     const overlap = horizontal ? Math.min(origin.bottom,r.bottom)-Math.max(origin.top,r.top)
@@ -52,7 +56,9 @@ function museumKey(key) {
     const distance = advance + Math.abs(to[cross]-from[cross])*.55 + (overlap <= 0 ? 10000 : 0);
     if (distance < score) { score = distance; best = a; }
   }
-  if (best) selectItem(best);
+  if (current.classList.contains('hero') && horizontal && score >= 10000)
+    best = key === 'left' ? $('library') : document.querySelector('#halls a');
+  if (best || dock) selectItem(best || dock);
 }
 document.addEventListener('pointerdown', () => document.body.classList.remove('pad'), {passive:true});
 

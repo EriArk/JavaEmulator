@@ -134,7 +134,7 @@ public class MainActivity extends BaseActivity {
 	private void stepLibraryPlatform(int step) {
 		androidx.fragment.app.Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.container);
 		if (step != 0 && fragment instanceof AppsListFragment && fragment.getView() != null)
-			((AppsListFragment) fragment).stepPlatform(step);
+			((AppsListFragment) fragment).handleLibraryTrigger(step);
 	}
 	@Override public boolean dispatchGenericMotionEvent(android.view.MotionEvent event) {
 		if ((event.getSource() & android.view.InputDevice.SOURCE_JOYSTICK) == android.view.InputDevice.SOURCE_JOYSTICK
@@ -147,10 +147,22 @@ public class MainActivity extends BaseActivity {
 		return super.dispatchGenericMotionEvent(event);
 	}
 
+    @Override protected void onResumeFragments() {
+        super.onResumeFragments();
+        if (SHOW_MUSEUM.equals(getIntent().getAction())) {
+            getIntent().setAction(Intent.ACTION_MAIN);
+            androidx.fragment.app.Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.container);
+            if (fragment instanceof AppsListFragment) ((AppsListFragment) fragment).openModernMuseum();
+        }
+    }
+
+    public static final String SHOW_MUSEUM = "io.github.eriark.abyssme.SHOW_MUSEUM";
+
 	@Override
 	protected void onNewIntent(Intent intent) {
 		super.onNewIntent(intent);
 		setIntent(intent);
+        if (SHOW_MUSEUM.equals(intent.getAction())) return;
         if (ru.playsoftware.j2meloader.storage.StorageActivity.guard(this)) return;
 		if (GameShortcuts.requested(this, intent)) return;
 		Uri uri = intent.getData();

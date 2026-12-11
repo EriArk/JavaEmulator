@@ -341,6 +341,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
 
     @Override public void onWindowFocusChanged(boolean focused) {
         super.onWindowFocusChanged(focused);
+        if (!focused) modeKeys.reset();
         if (focused && DeviceControls.connected(this)) {
             WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
             bars.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
@@ -348,7 +349,15 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         }
     }
 
+    private final MuseumModeKeys modeKeys = new MuseumModeKeys(this);
+
+    @Override public boolean dispatchGenericMotionEvent(android.view.MotionEvent event) {
+        if (modern) modeKeys.motion(event, false);
+        return super.dispatchGenericMotionEvent(event);
+    }
+
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        if (modern && modeKeys.key(event, false)) return true;
         int key = event.getKeyCode();
         if (key == KeyEvent.KEYCODE_BUTTON_B) {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) finish();

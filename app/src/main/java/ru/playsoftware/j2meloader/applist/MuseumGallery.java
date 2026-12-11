@@ -121,7 +121,7 @@ final class MuseumGallery extends WebView {
         String palette = AppPalette.selected(c);
         boolean signature = "classic".equals(palette) || "amoled".equals(palette);
         int accent = signature && ru.playsoftware.j2meloader.util.AppearanceContext.accent(c).isEmpty() ? (dark ? 0xffd3b2ff : 0xff684190) : AppPalette.color(c, R.color.accent);
-        data.put("lighting", AppPalette.lighting(c)).put("dark", dark).put("bg", css("classic".equals(palette) && dark ? 0xff15111e : bg))
+        data.put("lighting", AppPalette.lighting(c)).put("dark", dark).put("oled", "amoled".equals(palette)).put("bg", css("classic".equals(palette) && dark ? 0xff15111e : bg))
                 .put("surface", css(ColorUtils.blendARGB(AppPalette.color(c,R.color.config_card),accent,.14f)))
                 .put("accent", css(accent)).put("on-accent", css(AppPalette.onAccent(accent)))
                 .put("ink", css(AppPalette.color(c,R.color.text_primary))).put("dim", css(AppPalette.color(c,R.color.text_secondary)))

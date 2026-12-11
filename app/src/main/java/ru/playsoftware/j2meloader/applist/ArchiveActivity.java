@@ -541,7 +541,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         else if (decade != null) title = decade;
         else if (hall != null && HALL_NAMES.containsKey(hall)) title = getString(HALL_NAMES.get(hall));
         else title = getString(timeline ? R.string.museum_timeline : R.string.museum_halls);
-        JSONObject model = new JSONObject().put("index", index).put("title", title)
+        JSONObject model = new JSONObject().put("index", index).put("timeline", timeline).put("title", title)
                 .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back))
                 .put("search", getString(R.string.search)).put("clear", getString(R.string.controls_clear))
                 .put("query", query).put("focusResults", focusResults).put("editing", search.hasFocus()).put("empty", getString(R.string.museum_no_match));
@@ -572,7 +572,13 @@ public final class ArchiveActivity extends AppCompatActivity {
                     if (image != 0) images.put(gallery.image(image));
                     if (images.length() == 3) break;
                 }
-                cards.put(new JSONObject().put("id", key).put("title", name).put("art", images).put("count", group.size()));
+                JSONObject card = new JSONObject().put("id", key).put("title", name).put("art", images).put("count", group.size());
+                if (timeline) {
+                    JSONObject first = group.get(0);
+                    card.put("device", first.getString("device"))
+                            .put("deviceArt", gallery.image(art(ArchiveCatalogue.shelf(first.getString("id")))));
+                }
+                cards.put(card);
                 gallery.route(key, () -> startActivity(intent(this, EXHIBITS).putExtra(filter, id)));
             }
         } else {
@@ -610,7 +616,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (journal.getBoolean(stops.getJSONObject(i).getString("id"), false)) seen++;
         gallery.route(id, () -> startActivityForResult(intent(this, TOUR).putExtra("routeId", id), TOUR_CHILD));
         return new JSONObject().put("id", id).put("title", guidedTours.title(tour))
-                .put("cover", gallery.image(guidedTours.cover(this, id))).put("seen", seen).put("count", stops.length());
+                .put("cover", gallery.image("tour-07".equals(id) ? (showGuide() ? R.drawable.museum_japanese_exhibition : R.drawable.museum_japanese_handsets) : guidedTours.cover(this, id))).put("seen", seen).put("count", stops.length());
     }
 
     private void readStop(String tourId, String stopId, boolean replace) {
@@ -738,7 +744,10 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void featuredTours(JSONObject model) throws JSONException {
         List<JSONObject> choices = new ArrayList<>(guidedTours.tours.values());
+        JSONObject japanesePhones = guidedTours.tours.get("tour-07");
+        choices.remove(japanesePhones);
         Collections.shuffle(choices, new Random(featureSeed));
+        choices.add(0, japanesePhones);
         JSONArray slides = new JSONArray();
         for (JSONObject tour : choices.subList(0, Math.min(6, choices.size()))) {
             JSONObject card = tourCard(tour);
@@ -782,13 +791,15 @@ public final class ArchiveActivity extends AppCompatActivity {
         org.json.JSONArray more = new org.json.JSONArray(), nav = new org.json.JSONArray();
         nav.put(galleryItem("home", R.string.modern_home).put("icon","home"));
         nav.put(galleryItem(HALLS, R.string.museum_halls).put("icon","temple"));
-        nav.put(galleryItem(EXHIBITS, R.string.museum_timeline).put("icon","clock"));
+
         nav.put(galleryItem(TOURS, R.string.museum_tours).put("icon","book"));
+        nav.put(galleryItem(ARCHIVE, R.string.abyss_archive).put("icon","archive"));
+        gallery.route(ARCHIVE, () -> startActivityForResult(intent(this, ARCHIVE), 1));
         for (String dest : new String[]{HALLS, EXHIBITS}) gallery.route(dest, () -> startActivity(intent(this, dest)));
         gallery.route(TOURS, () -> startActivityForResult(intent(this, TOURS), TOUR_CHILD));
         for (Row row : rows) {
             if (row == rows.get(0) && data.has("feature")) continue;
-            if (row.title.equals(getString(R.string.museum_halls)) || row.title.equals(getString(R.string.museum_timeline))
+            if (row.title.equals(getString(R.string.museum_halls)) || row.title.equals(getString(R.string.abyss_archive))
                     || row.title.equals(getString(R.string.museum_tours))) continue;
             String key = "more-" + more.length();
             gallery.route(key, row.open);
@@ -1227,6 +1238,14 @@ public final class ArchiveActivity extends AppCompatActivity {
                     .put("action", getString(!available ? R.string.archive_engine_unavailable :
                             ownedGame(game) == null ? R.string.install : R.string.play))
                     .put("licenseLabel", getString(R.string.archive_license));
+            String exhibitId = PlatformHistoryActivity.cardId(shelf);
+            for (JSONObject record : catalogue.exhibits) {
+                if (record.optString("id").equals(exhibitId)) {
+                    model.put("device", record.getString("device"));
+                    gallery.route("device", () -> openExhibit(record));
+                    break;
+                }
+            }
             JSONObject prose = game.optJSONObject("description");
             if (prose != null) model.put("description", prose.optString(PlatformHistoryActivity.language(this,prose),prose.optString("en")));
             Uri source = Uri.parse(game.optString("source"));
@@ -1388,7 +1407,27 @@ public final class ArchiveActivity extends AppCompatActivity {
         worker.shutdownNow();
         super.onDestroy();
     }
+    private final MuseumModeKeys modeKeys = new MuseumModeKeys(this);
+
+    @Override public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        if (!focus) modeKeys.reset();
+    }
+
+    @Override public boolean dispatchGenericMotionEvent(android.view.MotionEvent event) {
+        if (modern) modeKeys.motion(event, MUSEUM.equals(page));
+        return super.dispatchGenericMotionEvent(event);
+    }
+
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        int button = event.getKeyCode();
+        if (modern && modeKeys.key(event, MUSEUM.equals(page))) return true;
+        if (gallery != null && MUSEUM.equals(page) &&
+                (button == KeyEvent.KEYCODE_BUTTON_L1 || button == KeyEvent.KEYCODE_BUTTON_R1)) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0)
+                gallery.evaluateJavascript(button == KeyEvent.KEYCODE_BUTTON_L1 ? "shiftSlide(-1)" : "shiftSlide(1)", null);
+            return true;
+        }
         if (hallBrowser && search.hasFocus()) {
             int key = event.getKeyCode();
             if (key == KeyEvent.KEYCODE_BUTTON_B || key == KeyEvent.KEYCODE_BUTTON_A || key == KeyEvent.KEYCODE_ENTER
