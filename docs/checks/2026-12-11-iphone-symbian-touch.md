@@ -20,3 +20,15 @@ To build the guest probe, run `sh engines/iphone/tests/build.sh TOUCHHLE_CHECKOU
 * All 8,068 pre-existing external app file paths were still present after the update and the 11 sampled save hashes matched. The temporary instrumentation APK was removed.
 
 Local captures, before/after guest logs and device test reports are under `build/checks/20261211-touch/`. Final tester APK SHA-256: `8b6d915a65c537f1e9ad3b9a7cf209504bda1099fa7df6d57f21a37f2544cce5`.
+
+
+## Touch rate, short slides and simultaneous contacts
+
+On the same Retroid running Android 14, input was injected through its touchscreen event device. Each burst used a fixed cadence with a contact held for 40% of each period unless specified. This exercises Android dispatch and the guest, but bypasses the panel's physical sensing. No sensitivity or timing settings were changed.
+
+* In a guest UIKit view, 40 taps each at 5, 10, 15 and 20 taps/s yielded 160 began/ended pairs in order. In a slow slide the first 2 physical-coordinate pixels moved the guest by one point at this scale. All eight steps arrived. Two simultaneous contacts kept separate identifiers and paths throughout the stroke; the second continued moving after the first lifted.
+* On UNO Free 1.0.5's actual keyboard, the six-key sequence QWERTY was complete at 5 and 8 taps/s in the repeated runs. At 10 taps/s with a 40 ms hold, results varied between QERTY and QWERTY. Holding each key for 70 ms at the same rate left only Q in both trials. With the input stream established before the first touch, the 5, 8, 10 and 15 taps/s runs with a 40% hold entered the full word. At 10 taps/s with a 70% hold, only Q appeared. At 20 taps/s with a 40% hold, the result was QTY. The icon picker responded to a swipe. The UIKit results alone do not establish that a game processes every touch. Whether the losses originate in the guest game loop or in the timing of guest callbacks remains open.
+* In the Nokia 5800 Calculator, separate clean entries produced `123456` at 5, 10 and 15 taps/s. At 20 taps/s two independent runs displayed `1456` and `13456`. Sliding from 1 across to 3 canceled the calculator key; it did not type the intervening keys. Holding 1 and 3 with two contacts and lifting them separately entered only 1. This does not establish two-finger support for other Symbian programs.
+* One exploratory instrumented run aborted in OpenSL audio stream destruction during shutdown. The subsequent isolated entry and gesture runs completed. This teardown failure was not counted as a missed tap.
+
+The expanded guest probe logs the coordinates and identity of every moved, pressed or released contact. The local raw traces and in-game screenshots are in `build/checks/20261211-touch-rate/`.

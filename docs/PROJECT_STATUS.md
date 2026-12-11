@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## iPhone OS and Symbian touch (2026-12-11)
 
-The local Retroid tester recognizes repeated UIKit taps, preserves the endpoint of Symbian gestures, and sends taps over auto-hidden keypad buttons to the game. UNO Free accepted 20/20 name-editor taps and reached its table; dealing remains unverified. Fruitaholic reached gameplay on a Nokia 5800. The N95 LCD report [#48](https://github.com/EriArk/JavaEmulator/issues/48) was closed after the reported preset freeze could not be reproduced. [Games, timings and regression checks](checks/2026-12-11-iphone-symbian-touch.md)
+The local Retroid tester recognizes repeated UIKit taps, preserves the endpoint of Symbian gestures, and sends taps over auto-hidden keypad buttons to the game. UNO Free accepted 20/20 spaced name-editor taps and reached its table. Fast key entry still loses letters under some timings, and dealing remains unverified. Fruitaholic reached gameplay on a Nokia 5800. The N95 LCD report [#48](https://github.com/EriArk/JavaEmulator/issues/48) was closed after the reported preset freeze could not be reproduced. [Games, timings and regression checks](checks/2026-12-11-iphone-symbian-touch.md)
 
 ## Gamate cartridge services (2026-12-11)
 
