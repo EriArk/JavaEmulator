@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Signed Beta 6 release candidates
+
+**Local candidates, version code 339.** Prepared the signed public ARM64 and ARMv7 builds, plus the separate 90-platform combined tester. The final ARM64 candidate updated Beta 5 on Retroid. Eleven device tests passed on the combined build. The Beta 5 downloads remain live until publication. [Candidate notes and checks](docs/releases/v0.9.0-beta.6.md)
+
 ## 2026-12-11 — Museum collection, Archive editions and menu audio
 
 **Unreleased source and local combined tester.** The Museum includes the LavaX exhibit, the owner's revised histories, regional and decade browsing, seven credited device photographs and an optional guide. Appearance has custom accents, lighting levels and independent menu music and effects. The Archive shows game edition details and recognizes installed Thumby scripts by their original digest. Its signed baseline adds Donut Clicker. Game editions have original game artwork and source links. Guided tours include eight languages and sources for each stop. Daily update checks are optional. [Device checks and screenshots](docs/checks/2026-12-11-release-preparation.md)
