@@ -301,6 +301,7 @@ android {
 }
 
 apply from: rootProject.file('archive/platform-history/assets.gradle')
+apply from: rootProject.file('archive/packages/assets.gradle')
 
 if (symbianEnabled) {
     if (symbianExperiment || symbianReleaseCheck) {

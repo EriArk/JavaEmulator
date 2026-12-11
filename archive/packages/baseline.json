@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "version": 4,
+  "games": [
+    {
+      "id": "netpress.sudoku-j2me",
+      "platform": 1,
+      "version": "0.1",
+      "title": "Sudoku J2ME",
+      "author": "John Woodell",
+      "license": "MIT",
+      "source": "https://github.com/woodie/Sudoku-J2ME/tree/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68",
+      "url": "https://raw.githubusercontent.com/woodie/Sudoku-J2ME/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68/dist/SudokuJ2ME-0.1.jar",
+      "file": "SudokuJ2ME-0.1.jar",
+      "size": 40166,
+      "sha256": "642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e",
+      "notice": "MIT License\n\nCopyright (c) 2019 John Woodell\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    {
+      "id": "abyssme.pocket-lights",
+      "platform": 20,
+      "version": "1.0.0",
+      "title": "Pocket Lights",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/0c4cc04d1ab9c6a86cbdb0a585f2c2886a782dc8/archive/games/pocket-lights",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/0c4cc04d1ab9c6a86cbdb0a585f2c2886a782dc8/archive/games/pocket-lights/pocket-lights-1.0.0.zip",
+      "file": "pocket-lights-1.0.0.zip",
+      "size": 5762,
+      "sha256": "9a59c0ee09d8ce7f3a031477a6a85045ab1196316a1fb06713d7c9d7072f2885",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  ],
+  "updates": [
+    {
+      "package": "io.github.eriark.abyssme",
+      "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
+      "abi": "arm64-v8a",
+      "minSdk": 29,
+      "versionCode": 338,
+      "version": "0.9.0-beta.5",
+      "channel": "public",
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.5/AbyssME-0.9.0-beta.5.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.5",
+      "size": 146016100,
+      "sha256": "068b2f5e650e29f3459b73ba6d3e479d2d3647216a7f49a436c0520e62bd4dfe"
+    },
+    {
+      "package": "io.github.eriark.abyssme",
+      "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
+      "abi": "armeabi-v7a",
+      "minSdk": 29,
+      "versionCode": 338,
+      "version": "0.9.0-beta.5",
+      "channel": "public",
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.5/AbyssME-0.9.0-beta.5-armv7.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.5",
+      "size": 12921956,
+      "sha256": "e4475f34e804c357ed03b97325e5180f5336c142d4d23d102ce21a793d2b77ba"
+    }
+  ],
+  "systemResources": [
+    {
+      "id": "thumby.rp2040-boot",
+      "platform": 30,
+      "asset": "rp2040/thumby.rom",
+      "override": "thumby/system/bootrom.bin",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/eef4c641/engines/rp2040-boot",
+      "size": 16384,
+      "sha256": "895ffd29a3b659d1b6cc9be907df7a2402239f092870b34f07e9ea45af43ba89"
+    },
+    {
+      "id": "thumby.micropython",
+      "platform": 30,
+      "asset": "thumby/firmware/micropython.uf2",
+      "override": "thumby/system/emulator-firmware.uf2",
+      "license": "MicroPython MIT and bundled component notices",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/eef4c641/engines/thumby",
+      "size": 648192,
+      "sha256": "357d9dcfd7534d978e3e0702e0ff7be70d149b3c50f855f8dff76eea04bfbbec"
+    },
+    {
+      "id": "picosystem.rp2040-boot",
+      "platform": 69,
+      "asset": "rp2040/guest.rom",
+      "override": "picosystem/system/bootrom.bin",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/eef4c641/engines/rp2040-boot",
+      "size": 16384,
+      "sha256": "424025ac8f22c269e77ce60465360df5fa4ae728a2bc49711232c68fd380d750"
+    }
+  ]
+}

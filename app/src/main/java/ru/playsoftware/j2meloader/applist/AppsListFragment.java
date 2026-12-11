@@ -294,6 +294,11 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             preferences.edit().putBoolean("libraryShowEmptyPlatforms", checked).apply();
             binding.platformGrid.setShowEmpty(checked);
         });
+        binding.launcherTitle.setOnClickListener(v -> openMuseum());
+        binding.launcherTitle.setContentDescription(getString(R.string.abyss_museum));
+        binding.launcherTitle.setFocusable(true);
+        if (savedInstanceState == null && appUri == null && Intent.ACTION_MAIN.equals(entry.getAction())
+                && preferences.getBoolean("museumMode", false)) openMuseum();
         binding.platformGrid.bind(this::enterPlatform, this::showEmptyPlatform, item -> {
             enterPlatform(LibraryQuery.platform(item));
             startApp(item, false);
@@ -617,7 +622,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         });
     }
 
-    private static int systemFilesHint(int id) {
+    static int systemFilesHint(int id) {
         switch (id) {
             case 3: return R.string.platform_files_symbian;
             case 4: return R.string.platform_files_ngage;
@@ -679,14 +684,33 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         dialog.message(getString(hint));
     }
 
-    private static boolean hasSystemInstaller(int id) {
+    static boolean hasSystemInstaller(int id) {
         // Psion chooses the machine before requesting its ROM inside the player.
         return id != 47 && systemFilesHint(id) != R.string.platform_no_system;
     }
 
+    private void openMuseum() {
+        preferences.edit().putBoolean("museumMode", true).apply();
+        archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.MUSEUM));
+    }
+
+    private final ActivityResultLauncher<Intent> archiveLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                preferences.edit().putBoolean("museumMode", false).apply();
+                Intent data = result.getData();
+                if (result.getResultCode() != android.app.Activity.RESULT_OK || data == null) return;
+                int shelf = data.getIntExtra("systemShelf", 0);
+                if (LibraryNavigation.available(shelf) && hasSystemInstaller(shelf)) openSystemInstaller(shelf);
+            });
+
     private void addSystemInstaller(GameMenuDialog dialog, int id) {
         dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder, () -> {
             dialog.dismiss();
+            openSystemInstaller(id);
+        }).setEnabled(hasSystemInstaller(id));
+    }
+
+    private void openSystemInstaller(int id) {
             if (id == 44) openPlaydateCompanion();
             else if (id == 3 || id == 4) openSymbianSystemFiles();
             else if (id == 76) pickBbkFirmware();
@@ -708,7 +732,6 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                     }
                 });
             } else pickHandheldFiles(id, true, null);
-        }).setEnabled(hasSystemInstaller(id));
     }
 
     private void pickBbkFirmware() {
@@ -746,6 +769,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void populateLibraryMenu(GameMenuDialog dialog) {
 		dialog.page(getString(R.string.library_menu_title));
+        dialog.action(getString(R.string.abyss_museum), android.R.drawable.ic_menu_gallery, () -> {
+            dialog.dismiss(); openMuseum();
+        });
+        dialog.action(getString(R.string.abyss_archive), android.R.drawable.ic_menu_save, () -> {
+            dialog.dismiss(); archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.ARCHIVE));
+        });
 		List<AppItem> all = new java.util.ArrayList<>(databaseItems);
 		all.addAll(externalItems);
 		AppItem last = LibraryQuery.lastPlayed(all);

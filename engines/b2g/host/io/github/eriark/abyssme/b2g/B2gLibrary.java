@@ -39,6 +39,10 @@ public abstract class B2gLibrary extends ManagedGameLibrary {
         }
         return SourceIdentity.sha256(file);
     }
+    @Override protected String archiveDigest(File dir, Properties info) {
+        // Every B2G release has keyed its game.zip directory by the original package SHA-256.
+        return dir.getName();
+    }
     @Override protected String filename(Properties p) { return "game.zip"; }
     @Override protected int platformId(Properties p) { return kai ? B2gManifest.KAIOS : B2gManifest.FIREFOX; }
     @Override protected String platformName(Properties p) { return kai ? "KaiOS" : "Firefox OS"; }

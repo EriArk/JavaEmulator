@@ -157,6 +157,9 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         }
         return games;
     }
+    /** Return the fingerprint of the actual imported artifact only when the provider retains it. */
+    protected String archiveDigest(File directory, Properties properties) { return properties.getProperty("archiveSha256"); }
+
     private int stableId(Context c, String hash) {
         synchronized (ManagedGameLibrary.class) {
             android.content.SharedPreferences ids = c.getSharedPreferences(engine + "-card-ids", Context.MODE_PRIVATE);
@@ -177,7 +180,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
             controls = p.getProperty("controlLayout", engine);
             importedTitle = p.getProperty("importedTitle", getTitle());
             platform = ManagedGameLibrary.this.platformId(p);
-            this.dir=dir; setId(id); setSourceKey(p.getProperty("source"));
+            this.dir=dir; setSourceHash(archiveDigest(dir, p)); setId(id); setSourceKey(p.getProperty("source"));
             setLastPlayedAt(Long.parseLong(p.getProperty("last","0")));
             setPlayCount(Integer.parseInt(p.getProperty("count","0")));
             setFavorite(Boolean.parseBoolean(p.getProperty("favorite","false")));

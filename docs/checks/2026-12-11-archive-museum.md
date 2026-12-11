@@ -1,0 +1,23 @@
+# Archive, Museum and firmware checks, December 11
+
+**Availability.** Unreleased source and a local combined ARM64 build on Retroid Pocket Classic. These checks cover parts of [#183](https://github.com/EriArk/JavaEmulator/issues/183), [#184](https://github.com/EriArk/JavaEmulator/issues/184) and [#185](https://github.com/EriArk/JavaEmulator/issues/185). The published Beta 5 and the Nextcloud tester were not replaced.
+
+## Offline installs and game progress
+
+- With Wi-Fi disabled in an empty temporary Android user, installed the bundled Sudoku J2ME 0.1 through Archive → Games. Its normal Java installer finished and the puzzle board opened. After a cold start, Museum offered **Play** for the same game. Sudoku chooses a random new puzzle and deletes its Moves record on startup in its own source.
+- Installed the original Pocket Lights KaiOS ZIP from Archive. Its KaiOS shelf showed one game. Played a move from Library, updated AbyssME in place, then launched Pocket Lights from Museum with Wi-Fi still disabled. The board and move count matched. This exposed and fixed an earlier error where the Archive looked only in the Java database and overlooked the existing engine-owned installation.
+- Both games use their ordinary library importer and engine. Archive package signatures authenticate catalogue data and file hashes. Android's system installation UI is reserved for updating AbyssME itself. The test profiles were removed and Wi-Fi restored.
+
+## Firmware status
+
+The compact status card reports the bundled firmware, the user's firmware, a mixture of the two or a file needing attention. File details provides the individual checks and sources. Original Thumby and PicoSystem validate custom RP2040 ROMs using their import format rules. The Thumby flash check also reads UF2 block headers. A structurally valid override can be a different version from the bundled firmware.
+
+The owner profile contains two custom Thumby files and a custom PicoSystem boot ROM. The inspection is read-only. Android instrumentation used an isolated directory to exercise verified bundled images, missing overrides, valid and damaged overrides, a missing bundled asset and rejection of an out-of-library path. The test compared damaged input bytes after inspection. Separately, the installer checks rejected an altered or incorrectly signed manifest, stale and conflicting revisions, bad partial responses and a game package with an invalid filename. A partial HTTPS transfer resumed at the exact previous offset in a controlled-response test.
+
+On the physical Retroid, the short Thumby card showed **Your firmware is in use**. File details opened the technical report and Change opened the existing Android system-file picker. Cancelling left all three override hashes and eleven sampled saves unchanged. The original owner-library paths were present apart from twelve temporary audio cache files. The final local tester SHA-256 was `2c4e87555f9c2f3198f9ca7695385abf20428a602711745a66d2f60562cf68d7`. Five Android instrumentation tests and thirteen host archive-service tests passed. [Retroid capture](../../screenshots/development/2026-12-11-archive/thumby-firmware.png)
+
+## Scope of the release gate
+
+The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The approved Modern designs, guide, fuller content and signed exhibit deltas still need implementation and device acceptance.
+
+Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. A completed in-app upgrade through Android's installer, private channel delivery, full persistent cross-category download management and production catalogue hosting are still outstanding. Do not release or close the three issues on the strength of these checks alone.

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Archive, Museum and system files (2026-12-11)
+
+The unreleased source and local Retroid tester can install games from the shared Archive and open them in Museum. Pocket Lights kept its move after an in-place update. The Archive checks three bundled firmware assets for original Thumby and PicoSystem and distinguishes user overrides. The full product targets in #183–185 remain open. [Checks, availability and release gate](checks/2026-12-11-archive-museum.md)
+
 ## iPhone OS and Symbian touch (2026-12-11)
 
 The local Retroid tester recognizes repeated UIKit taps, preserves the endpoint of Symbian gestures, and sends taps over auto-hidden keypad buttons to the game. UNO Free now accepts rapid name entry with its frame-sampled touch profile. Six 10 taps/s runs entered all 36 letters on Retroid, including 30 ms gaps between presses. UNO Free also deals seven cards offline. On Retroid, dragging a green two onto a green eight left six cards in hand and the next player played a green five. [Quick Play verification](checks/2026-12-11-uno-quick-play.md) Fruitaholic reached gameplay on a Nokia 5800. The N95 LCD report [#48](https://github.com/EriArk/JavaEmulator/issues/48) was closed after the reported preset freeze could not be reproduced. [Games, timings and regression checks](checks/2026-12-11-iphone-symbian-touch.md)

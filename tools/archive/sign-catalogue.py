@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Sign a reviewed AbyssME catalogue with an offline RSA key. Does not publish it."""
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+from urllib.parse import urlparse
+
+
+def encode(data):
+    return base64.b64encode(data).decode('ascii')
+
+
+def check_catalogue(catalogue):
+    if catalogue.get("schemaVersion") != 1 or type(catalogue.get("version")) is not int or catalogue["version"] < 1:
+        raise ValueError("Unsupported catalogue schema or revision")
+    seen = set()
+    for game in catalogue['games']:
+        package = game['id']
+        if package in seen or not re.fullmatch(r'[a-z0-9]+(?:[.-][a-z0-9]+)*', package):
+            raise ValueError(f'Invalid or duplicate package {package}')
+        seen.add(package)
+        for field in ['version', 'author', 'license', 'notice', 'title']:
+            if not isinstance(game[field], str) or not game[field].strip():
+                raise ValueError(f'Missing {field} for {package}')
+        for field in ['url', 'source']:
+            check_https(game[field])
+        if (type(game['size']) is not int or game['size'] <= 0 or
+                not re.fullmatch(r'[0-9a-f]{64}', game['sha256']) or
+                not re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9_.-]*', game['file']) or
+                type(game['platform']) is not int or game['platform'] < 1):
+            raise ValueError(f'Invalid artifact in {package}')
+
+
+    resource_ids = set()
+    for system in catalogue.get('systemResources', []):
+        name = system['id']
+        if name in resource_ids or not re.fullmatch(r'[a-z0-9]+(?:[.-][a-z0-9]+)*', name):
+            raise ValueError(f'Invalid resource ID {name}')
+        resource_ids.add(name)
+        if (not system['license'].strip() or type(system['platform']) is not int or system['platform'] < 1
+                or type(system['size']) is not int or system['size'] < 1
+                or not re.fullmatch(r'[0-9a-f]{64}', system['sha256'])):
+            raise ValueError(f'Invalid system resource {name}')
+        for field in ('asset', 'override'):
+            if not re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(?:/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)+', system[field]):
+                raise ValueError(f'Invalid {field} in {name}')
+        check_https(system['source'])
+    variants = set()
+    for update in catalogue.get('updates', []):
+        variant = tuple(update[k] for k in ('channel', 'package', 'abi', 'versionCode'))
+        if (variant in variants or update['channel'] not in ('public', 'tester')
+                or update['abi'] not in ('arm64-v8a', 'armeabi-v7a')
+                or not re.fullmatch(r'[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+', update['package'])
+                or not all(re.fullmatch(r'[0-9a-f]{64}', update[k]) for k in ('sha256', 'certificate'))
+                or not all(type(update[k]) is int and update[k] > 0 for k in ('minSdk', 'versionCode', 'size'))
+                or not update['version'].strip()):
+            raise ValueError(f'Invalid update {variant}')
+        variants.add(variant)
+        check_https(update['url'])
+        check_https(update['notes'])
+
+
+def check_https(value):
+    address = urlparse(value)
+    if address.scheme != 'https' or not address.hostname or address.username is not None or address.password is not None:
+        raise ValueError('Expected an HTTPS address without credentials')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('catalogue', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--key', type=Path, required=True)
+    args = parser.parse_args()
+    raw = args.catalogue.read_bytes()
+    check_catalogue(json.loads(raw))
+    public = subprocess.check_output(['openssl', 'pkey', '-in', args.key, '-pubout', '-outform', 'DER'])
+    signature = subprocess.check_output(['openssl', 'dgst', '-sha256', '-sign', args.key], input=raw)
+    envelope = dict(key=hashlib.sha256(public).hexdigest(), payload=encode(raw), signature=encode(signature))
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=args.output.parent, delete=False, mode='w') as out:
+            tmp = out.name
+            json.dump(envelope, out, separators=(',', ':'))
+            out.write('\n')
+        os.replace(tmp, args.output)
+    finally:
+        if tmp:
+            Path(tmp).unlink(missing_ok=True)
+
+
+if __name__ == '__main__':
+    main()

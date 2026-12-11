@@ -1,0 +1,179 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.applist;
+
+import android.content.Context;
+import android.content.ContextWrapper;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.json.JSONObject;
+import org.junit.Test;
+import java.io.*;
+import java.nio.file.Files;
+import java.security.*;
+import java.util.Base64;
+import ru.playsoftware.j2meloader.catalog.SourceIdentity;
+import static org.junit.Assert.*;
+
+public class ArchiveCatalogueTest {
+    private final Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
+
+    private static void rejected(Attempt call) throws Exception {
+        try { call.run(); fail("Expected rejection"); }
+        catch (IOException expected) { assertNotNull(expected.getMessage()); }
+    }
+    private interface Attempt { void run() throws Exception; }
+
+    @Test public void verifiesPinnedEnvelopeAndDetectsCorruption() throws Exception {
+        try (InputStream k = app.getAssets().open("archive/catalogue-key.der");
+             InputStream e = app.getAssets().open("archive/catalogue.signed.json")) {
+            byte[] key = SignedCatalogue.read(k, 8192);
+            byte[] original = SignedCatalogue.read(e, SignedCatalogue.LIMIT);
+            JSONObject doc = SignedCatalogue.verify(original, key);
+            assertEquals(1, doc.getInt("schemaVersion"));
+            JSONObject envelope = new JSONObject(new String(original, "UTF-8"));
+            envelope.put("payload", Base64.getEncoder().encodeToString("{}".getBytes("UTF-8")));
+            rejected(() -> SignedCatalogue.verify(envelope.toString().getBytes("UTF-8"), key));
+            byte[] badKey = key.clone();
+            badKey[badKey.length-1] ^= 1;
+            rejected(() -> SignedCatalogue.verify(original, badKey));
+            rejected(() -> SignedCatalogue.read(new ByteArrayInputStream(original), original.length - 1));
+        }
+    }
+
+    @Test public void offlineArtifactRepairAndFallbackUseIsolatedStorage() throws Exception {
+        File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "catalogue-test").toFile();
+        Context isolated = new ContextWrapper(app) {
+            @Override public File getFilesDir() { return dir; }
+        };
+        try {
+            ArchiveCatalogue catalogue = new ArchiveCatalogue(isolated);
+            JSONObject game = catalogue.games.get(0);
+            File file = catalogue.prepare(isolated, game);
+            assertEquals(game.getString("sha256"), SourceIdentity.sha256(file));
+            long oldTime = file.lastModified();
+            assertEquals(file, catalogue.prepare(isolated, game));
+            assertEquals(oldTime, file.lastModified());
+            Files.write(file.toPath(), new byte[]{42});
+            assertEquals(file, catalogue.prepare(isolated, game));
+            assertEquals(game.getString("sha256"), SourceIdentity.sha256(file));
+            assertEquals(1, file.getParentFile().list().length);
+            File cache = new File(dir, "archive-catalogue-v1.json");
+            Files.write(cache.toPath(), new byte[]{0,1,2});
+            assertEquals(catalogue.revision, new ArchiveCatalogue(isolated).revision);
+            rejected(() -> catalogue.feed.accept(new byte[]{0,1,2}));
+            JSONObject unsafe = new JSONObject(game.toString()).put("file", "../escape.jar");
+            rejected(() -> catalogue.prepare(isolated, unsafe));
+        } finally { erase(dir); }
+    }
+    private static byte[] sign(KeyPair pair, JSONObject doc) throws Exception {
+        byte[] key = pair.getPublic().getEncoded();
+        byte[] payload = doc.toString().getBytes("UTF-8");
+        Signature signer = Signature.getInstance("SHA256withRSA");
+        signer.initSign(pair.getPrivate());
+        signer.update(payload);
+        StringBuilder fingerprint = new StringBuilder();
+        for (byte b : MessageDigest.getInstance("SHA-256").digest(key))
+            fingerprint.append(String.format(java.util.Locale.ROOT, "%02x", b));
+        return new JSONObject().put("key", fingerprint.toString())
+                .put("payload", Base64.getEncoder().encodeToString(payload))
+                .put("signature", Base64.getEncoder().encodeToString(signer.sign())).toString().getBytes("UTF-8");
+    }
+
+    @Test public void olderConflictingAndMalformedSignedRevisionsDoNotDisplaceCachedData() throws Exception {
+        KeyPairGenerator gen = KeyPairGenerator.getInstance("RSA");
+        gen.initialize(2048);
+        KeyPair key = gen.generateKeyPair();
+        JSONObject doc = new JSONObject().put("schemaVersion", 1).put("version", 1).put("games", new org.json.JSONArray());
+        byte[] baseline = sign(key, doc);
+        File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "release-feed").toFile();
+        try {
+            File cache = new File(dir, "feed");
+            ArchiveFeed feed = new ArchiveFeed(cache, key.getPublic().getEncoded(), baseline);
+            byte[] update = sign(key, doc.put("version", 2));
+            assertTrue(feed.accept(update));
+            assertFalse(feed.accept(update));
+            rejected(() -> feed.accept(baseline));
+            rejected(() -> feed.accept(sign(key, doc.put("extra", "conflict"))));
+            rejected(() -> feed.accept(sign(key, doc.put("version", 3).put("updates", new org.json.JSONArray().put(new JSONObject())))));
+            assertEquals(2, new ArchiveFeed(cache, key.getPublic().getEncoded(), baseline).current().getInt("version"));
+        } finally { erase(dir); }
+    }
+
+    @Test public void interruptedTransferResumesOnlyAtExactRange() throws Exception {
+        File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "partial").toFile();
+        File part = new File(dir, "download.part");
+        byte[] bytes = new byte[180000];
+        new java.util.Random(31).nextBytes(bytes);
+        boolean[] invalid = {false};
+        java.net.URL url = new java.net.URL(null, "https://fixture.invalid/file", new java.net.URLStreamHandler() {
+            protected java.net.URLConnection openConnection(java.net.URL u) {
+                return new javax.net.ssl.HttpsURLConnection(u) {
+                    private int offset() {
+                        String range = getRequestProperty("Range");
+                        return range == null ? 0 : Integer.parseInt(range.substring(6, range.length() - 1));
+                    }
+                    public int getResponseCode() { return offset() > 0 ? 206 : 200; }
+                    public long getContentLengthLong() { return bytes.length - offset(); }
+                    public String getHeaderField(String field) {
+                        return "bytes " + (invalid[0] ? 0 : offset()) + "-" + (bytes.length - 1) + "/" + bytes.length;
+                    }
+                    public InputStream getInputStream() { return new ByteArrayInputStream(bytes, offset(), bytes.length - offset()); }
+                    public String getCipherSuite() { return "test"; }
+                    public java.security.cert.Certificate[] getLocalCertificates() { return null; }
+                    public java.security.cert.Certificate[] getServerCertificates() { return null; }
+                    public void connect() {}
+                    public void disconnect() {}
+                    public boolean usingProxy() { return false; }
+                };
+            }
+        });
+        try {
+            try { ArchiveTransfer.transfer(url, part, bytes.length, (done,total) -> done == 0); fail(); }
+            catch (java.util.concurrent.CancellationException expected) { assertTrue(part.length() > 0 && part.length() < bytes.length); }
+            long partialSize = part.length();
+            invalid[0] = true;
+            rejected(() -> ArchiveTransfer.transfer(url, part, bytes.length, (done,total) -> true));
+            assertEquals(partialSize, part.length());
+            invalid[0] = false;
+            ArchiveTransfer.transfer(url, part, bytes.length, (done,total) -> true);
+            assertArrayEquals(bytes, Files.readAllBytes(part.toPath()));
+        } finally { erase(dir); }
+    }
+
+    @Test public void firmwareInspectionKeepsCustomFilesAndSeparatesTheirFormatFromTheBundledHash() throws Exception {
+        File library = Files.createTempDirectory(app.getCacheDir().toPath(), "firmware-inspection").toFile();
+        try {
+            ArchiveCatalogue catalogue = new ArchiveCatalogue(app);
+            int checked = 0;
+            for (JSONObject resource : catalogue.systems) {
+                if (!LibraryNavigation.available(resource.getInt("platform"))) continue;
+                ArchiveSystemFile bundled = ArchiveSystemFile.inspect(app.getAssets(), library, resource);
+                assertTrue(resource.toString(), bundled.bundled);
+                assertEquals(ArchiveSystemFile.Override.ABSENT, bundled.override);
+                File custom = new File(library, resource.getString("override"));
+                Files.createDirectories(custom.getParentFile().toPath());
+                try (InputStream in = app.getAssets().open(resource.getString("asset"))) {
+                    Files.copy(in, custom.toPath());
+                }
+                assertEquals(ArchiveSystemFile.Override.VALID_FORMAT, ArchiveSystemFile.inspect(app.getAssets(), library, resource).override);
+                byte[] damaged = {0,1,2,3};
+                Files.write(custom.toPath(), damaged);
+                ArchiveSystemFile result = ArchiveSystemFile.inspect(app.getAssets(), library, resource);
+                assertTrue(result.bundled);
+                assertEquals(ArchiveSystemFile.Override.INVALID_FORMAT, result.override);
+                assertArrayEquals(damaged, Files.readAllBytes(custom.toPath()));
+                JSONObject missing = new JSONObject(resource.toString()).put("asset", "absent/test.bin");
+                assertFalse(ArchiveSystemFile.inspect(app.getAssets(), library, missing).bundled);
+                JSONObject escape = new JSONObject(resource.toString()).put("override", "../outside");
+                rejected(() -> ArchiveSystemFile.inspect(app.getAssets(), library, escape));
+                checked++;
+            }
+            if (ru.playsoftware.j2meloader.BuildConfig.THUMBY_PROBE) assertTrue(checked >= 2);
+        } finally { erase(library); }
+    }
+
+    private static void erase(File file) {
+        File[] children = file.listFiles();
+        if (children != null) for (File child : children) erase(child);
+        assertTrue(file.delete());
+    }
+}

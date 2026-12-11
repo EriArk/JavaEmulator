@@ -1,0 +1,596 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.applist;
+
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.*;
+import android.widget.*;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+import org.json.JSONObject;
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import ru.playsoftware.j2meloader.R;
+import ru.playsoftware.j2meloader.appsdb.AppRepository;
+import ru.playsoftware.j2meloader.config.Config;
+import ru.playsoftware.j2meloader.catalog.AdditionalGames;
+import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
+import ru.playsoftware.j2meloader.ui.AppPalette;
+
+/** Offline browsing surfaces share the library's actual game records and import pipeline. */
+public final class ArchiveActivity extends AppCompatActivity {
+    static final String MUSEUM = "museum", ARCHIVE = "archive";
+    private static final String EXHIBITS = "exhibits", GAMES = "games", SYSTEM = "system";
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private static final String TOURS = "tours", TOUR = "tour", JOURNAL = "journal", REGIONS = "regions";
+    private static final String[][] ROUTES = {
+            {"jsky", "doja", "ezplus"},
+            {"atari-portfolio", "newton", "palm-os", "pocket-pc", "zodiac"},
+            {"casio-fx9860g", "nspire", "casio-prizm"}
+    };
+    private static final int[] TOUR_NAMES = {R.string.museum_japan, R.string.museum_pda, R.string.museum_calc};
+    private static final String UPDATES = "updates";
+    private volatile boolean paused;
+    private boolean tester;
+    private int tour;
+    private String region;
+    private TextView empty;
+    private AppRepository repository;
+    private ArchiveCatalogue catalogue;
+    private List<AppItem> installed;
+    private List<AppItem> external;
+    private final List<Row> rows = new ArrayList<>();
+    private ListView list;
+    private SearchView search;
+    private RowAdapter adapter;
+    private LinearLayout root;
+    private ProgressBar busy;
+    private String page, query = "";
+    private boolean preparing;
+    private int shelfFilter;
+    private String pendingGame;
+    private File prepared;
+    private JSONObject pendingRecord;
+
+    static Intent intent(Context c, String page) {
+        return new Intent(c, ArchiveActivity.class).putExtra("page", page);
+    }
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        if (ru.playsoftware.j2meloader.storage.StorageActivity.guard(this)) return;
+        AppPalette.apply(this);
+        page = getIntent().getStringExtra("page");
+        tour = getIntent().getIntExtra("tour", 0);
+        if (tour < 0 || tour >= ROUTES.length) tour = 0;
+        region = getIntent().getStringExtra("region");
+        tester = getPreferences(MODE_PRIVATE).getBoolean("testerUpdates", getPackageName().endsWith(".dingoocheck.debug"));
+        shelfFilter = getIntent().getIntExtra("shelf", 0);
+        root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(color(R.color.background));
+        LinearLayout bar = new LinearLayout(this);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        ImageButton back = new ImageButton(this);
+        back.setImageResource(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
+        back.setColorFilter(color(R.color.text_primary));
+        back.setContentDescription(getString(androidx.appcompat.R.string.abc_action_bar_up_description));
+        back.setOnClickListener(v -> finish());
+        bar.addView(back, dp(48), dp(48));
+        int title = MUSEUM.equals(page) ? R.string.abyss_museum : EXHIBITS.equals(page) ? R.string.museum_timeline :
+                SYSTEM.equals(page) ? R.string.settings_system_files : GAMES.equals(page) ? R.string.archive_games : R.string.abyss_archive;
+        if (UPDATES.equals(page)) title = R.string.archive_updates;
+        if (TOURS.equals(page)) title = R.string.museum_tours;
+        if (TOUR.equals(page)) title = TOUR_NAMES[tour];
+        if (REGIONS.equals(page)) title = R.string.museum_regions;
+        if (JOURNAL.equals(page)) title = R.string.museum_journal;
+        bar.addView(label(getString(title), 22, true), new LinearLayout.LayoutParams(0, -2, 1));
+        if (MUSEUM.equals(page)) {
+            Button library = new Button(this);
+            library.setText(R.string.system_library);
+            library.setOnClickListener(v -> finish());
+            bar.addView(library);
+        }
+        root.addView(bar);
+        search = new SearchView(this);
+        search.setQueryHint(getString(R.string.search));
+        search.setIconifiedByDefault(false);
+        search.setVisibility(GAMES.equals(page) || SYSTEM.equals(page) || EXHIBITS.equals(page) ? View.VISIBLE : View.GONE);
+        root.addView(search);
+        if (UPDATES.equals(page)) {
+            LinearLayout options = new LinearLayout(this);
+            Spinner channel = new Spinner(this);
+            channel.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
+                    new String[]{getString(R.string.archive_public), getString(R.string.archive_tester)}));
+            channel.setSelection(tester ? 1 : 0);
+            channel.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                public void onNothingSelected(AdapterView<?> parent) {}
+                public void onItemSelected(AdapterView<?> parent, View v, int position, long id) {
+                    tester = position == 1;
+                    getPreferences(MODE_PRIVATE).edit().putBoolean("testerUpdates", tester).apply();
+                    render();
+                }
+            });
+            options.addView(channel);
+            CheckBox wifi = new CheckBox(this);
+            wifi.setText(R.string.archive_unmetered);
+            wifi.setChecked(getPreferences(MODE_PRIVATE).getBoolean("unmetered", true));
+            wifi.setOnCheckedChangeListener((button, checked) -> getPreferences(MODE_PRIVATE).edit().putBoolean("unmetered", checked).apply());
+            options.addView(wifi);
+            root.addView(options);
+        }
+        busy = new ProgressBar(this);
+        root.addView(busy, new LinearLayout.LayoutParams(-1, dp(36)));
+        list = new ListView(this);
+        list.setId(R.id.archive_items);
+        list.setPadding(dp(8), 0, dp(8), dp(8));
+        list.setDividerHeight(dp(1));
+        adapter = new RowAdapter();
+        list.setAdapter(adapter);
+        list.setOnItemClickListener((parent, view, position, id) -> rows.get(position).open.run());
+        empty = label(getString(JOURNAL.equals(page) ? R.string.museum_journal_empty : R.string.museum_no_match), 16, false);
+        empty.setPadding(dp(16), dp(12), dp(16), 0);
+        empty.setVisibility(View.GONE);
+        root.addView(empty);
+        root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
+        setContentView(root);
+        if (saved != null) {
+            pendingGame = saved.getString("pendingGame");
+            query = saved.getString("search", "");
+            search.setQuery(query, false);
+        }
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        list.requestFocus();
+        search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            public boolean onQueryTextSubmit(String s) { list.requestFocus(); return true; }
+            public boolean onQueryTextChange(String s) { query = s; render(); return true; }
+        });
+        if (GAMES.equals(page)) {
+            repository = new ViewModelProvider(this).get(AppListModel.class).getAppRepository();
+            repository.observeApps(this, items -> { installed = items; render(); });
+            repository.observeErrors(this, this::fail);
+            getSupportFragmentManager().setFragmentResultListener("handheld-installed", this, (key, result) -> readExternal());
+        }
+        worker.execute(() -> {
+            try {
+                ArchiveCatalogue data = new ArchiveCatalogue(this);
+                runOnUiThread(() -> {
+                    if (isDestroyed() || isFinishing()) return;
+                    catalogue = data;
+                    if (GAMES.equals(page)) readExternal();
+                    render();
+                    if (pendingGame != null) {
+                        for (JSONObject game : data.games) {
+                            if (pendingGame.equals(game.optString("id"))) { prepare(game); break; }
+                        }
+                    }
+                    if (saved != null) list.setSelectionFromTop(saved.getInt("row"), saved.getInt("top"));
+                });
+            } catch (Exception e) { runOnUiThread(() -> fail(e)); }
+        });
+    }
+
+    private void render() {
+        if (catalogue == null) return;
+        busy.setVisibility(preparing || (GAMES.equals(page) && (installed == null || external == null)) ? View.VISIBLE : View.GONE);
+        rows.clear();
+        if (MUSEUM.equals(page)) {
+            // Rotate among the full editorial catalogue offline. Keep one exhibit for the whole month.
+            Calendar today = Calendar.getInstance();
+            int month = today.get(Calendar.YEAR) * 12 + today.get(Calendar.MONTH);
+            if (!catalogue.exhibits.isEmpty()) exhibit(catalogue.exhibits.get(month % catalogue.exhibits.size()));
+            link(R.string.museum_timeline, EXHIBITS, android.R.drawable.ic_menu_recent_history);
+            link(R.string.museum_tours, TOURS, android.R.drawable.ic_menu_directions);
+            link(R.string.museum_regions, REGIONS, android.R.drawable.ic_menu_mapmode);
+            link(R.string.museum_journal, JOURNAL, android.R.drawable.ic_menu_agenda);
+            if (!catalogue.exhibits.isEmpty()) add(getString(R.string.museum_random), "", android.R.drawable.ic_menu_compass, () ->
+                    openExhibit(catalogue.exhibits.get(new Random().nextInt(catalogue.exhibits.size()))));
+            link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
+            link(R.string.abyss_archive, ARCHIVE, android.R.drawable.ic_menu_save);
+        } else if (UPDATES.equals(page)) {
+            try {
+                long current = getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode();
+                for (JSONObject update : catalogue.updates) {
+                    if (!(tester ? "tester" : "public").equals(update.optString("channel"))
+                            || update.optLong("versionCode") <= current || !ArchiveUpdates.matches(this, update)) continue;
+                    add(update.optString("version"), update.optString("abi") + " · "
+                            + android.text.format.Formatter.formatFileSize(this, update.optLong("size")), android.R.drawable.stat_sys_download,
+                            () -> updateDialog(update));
+                }
+                empty.setText(R.string.archive_no_update);
+            } catch (android.content.pm.PackageManager.NameNotFoundException e) { fail(e); }
+        } else if (TOURS.equals(page)) {
+            for (int i = 0; i < ROUTES.length; i++) {
+                final int route = i;
+                int seen = 0;
+                for (String id : ROUTES[i]) if (visited(id)) seen++;
+                add(getString(TOUR_NAMES[i]), seen + " / " + ROUTES[i].length, art(ArchiveCatalogue.shelf(ROUTES[i][0])),
+                        () -> startActivity(intent(this, TOUR).putExtra("tour", route)));
+            }
+        } else if (TOUR.equals(page)) {
+            for (String id : ROUTES[tour]) for (JSONObject record : catalogue.exhibits)
+                if (id.equals(record.optString("id"))) exhibit(record);
+        } else if (REGIONS.equals(page)) {
+            Set<String> countries = new TreeSet<>((a,b) -> {
+                int c = java.text.Collator.getInstance().compare(catalogue.countries.optString(a), catalogue.countries.optString(b));
+                return c == 0 ? a.compareTo(b) : c;
+            });
+            for (JSONObject record : catalogue.exhibits) countries.add(record.optString("country"));
+            for (String country : countries) add(catalogue.countries.optString(country, country), "",
+                    android.R.drawable.ic_menu_mapmode, () -> startActivity(intent(this, EXHIBITS).putExtra("region", country)));
+        } else if (EXHIBITS.equals(page) || JOURNAL.equals(page)) {
+            List<JSONObject> exhibits = new ArrayList<>(catalogue.exhibits);
+            exhibits.sort(Comparator.comparingInt((JSONObject e) -> e.optInt("sortYear", Integer.MAX_VALUE)).thenComparing(e -> e.optString("device")));
+            for (JSONObject record : exhibits) {
+                if (region != null && !region.equals(record.optString("country"))) continue;
+                if (!JOURNAL.equals(page) || visited(record.optString("id"))) exhibit(record);
+            }
+        } else if (SYSTEM.equals(page)) {
+            for (String[] resource : catalogue.resources) {
+                int shelf = android.text.TextUtils.isDigitsOnly(resource[0]) ? Integer.parseInt(resource[0]) : 0;
+                boolean available = LibraryNavigation.available(shelf);
+                add(resource[1], available ? resourceStatus(resource[2]) : getString(R.string.archive_engine_unavailable),
+                        art(shelf), () -> showResource(resource, shelf, available));
+            }
+        } else if (GAMES.equals(page)) {
+            for (JSONObject game : catalogue.games) {
+                int shelf = game.optInt("platform");
+                if (shelf <= 0 || shelf >= LibraryQuery.PLATFORMS.length) continue;
+                if (shelfFilter != 0 && shelf != shelfFilter) continue;
+                add(game.optString("title"), LibraryQuery.PLATFORMS[shelf] + " · " + game.optString("author") + " · " + game.optString("version"),
+                        art(shelf), () -> showGame(game));
+            }
+        } else {
+            link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
+            link(R.string.settings_system_files, SYSTEM, android.R.drawable.ic_menu_manage);
+            link(R.string.archive_museum_content, EXHIBITS, android.R.drawable.ic_menu_gallery);
+            if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
+                link(R.string.archive_updates, UPDATES, android.R.drawable.stat_sys_download);
+            add(getString(R.string.archive_refresh), getString(R.string.archive_revision, catalogue.revision),
+                    android.R.drawable.ic_popup_sync, this::refresh);
+        }
+        empty.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
+        adapter.notifyDataSetChanged();
+    }
+
+    private void exhibit(JSONObject exhibit) {
+        int shelf = ArchiveCatalogue.shelf(exhibit.optString("id"));
+        if (shelf == 0) return;
+        String year = exhibit.optString("year");
+        String line = catalogue.periods.optString(year, year) + " · " + exhibit.optString("maker")
+                + " · " + catalogue.countries.optString(exhibit.optString("country")) + " · " + LibraryQuery.PLATFORMS[shelf];
+        if (TOUR.equals(page) && visited(exhibit.optString("id"))) line += " · " + getString(R.string.museum_visited);
+        add(exhibit.optString("device"), line, art(shelf), () -> openExhibit(exhibit));
+    }
+
+    private boolean visited(String id) {
+        return getSharedPreferences("museum-journal", MODE_PRIVATE).contains(id);
+    }
+
+    private void openExhibit(JSONObject exhibit) {
+        String id = exhibit.optString("id");
+        int shelf = ArchiveCatalogue.shelf(id);
+        getSharedPreferences("museum-journal", MODE_PRIVATE).edit().putLong(id, System.currentTimeMillis()).apply();
+        startActivity(new Intent(this, PlatformHistoryActivity.class)
+                .putExtra("shelf", shelf).putExtra("art", art(shelf)).putExtra("museumGames",
+                        catalogue.games.stream().anyMatch(g -> g.optInt("platform") == shelf)));
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (TOUR.equals(page) || TOURS.equals(page) || JOURNAL.equals(page)) render();
+    }
+
+    private String resourceStatus(String policy) {
+        switch (policy) {
+            case "none": return getString(R.string.platform_no_system);
+            case "bundled": return getString(R.string.resource_bundled);
+            case "manual": return getString(R.string.resource_manual);
+            case "conditional": return getString(R.string.resource_conditional);
+            case "companion": return getString(R.string.resource_companion);
+            default: return getString(R.string.resource_unresolved);
+        }
+    }
+
+    private void showResource(String[] resource, int shelf, boolean available) {
+        if (preparing) return;
+        preparing = true;
+        render();
+        worker.execute(() -> {
+            try {
+                List<ArchiveSystemFile> inspected = new ArrayList<>();
+                StringBuilder detail = new StringBuilder(resource[3]);
+                for (JSONObject descriptor : catalogue.systems) {
+                    if (descriptor.getInt("platform") != shelf) continue;
+                    ArchiveSystemFile status = ArchiveSystemFile.inspect(getAssets(),
+                            io.github.eriark.abyssme.storage.StoragePaths.library(this), descriptor);
+                    inspected.add(status);
+                    detail.append("\n\n").append(status.filename).append("\n")
+                            .append(getString(status.bundled ? R.string.resource_verified : R.string.resource_unavailable));
+                    switch (status.override) {
+                        case ABSENT: break;
+                        case PRESENT: detail.append("\n").append(getString(R.string.resource_override)); break;
+                        case VALID_FORMAT: detail.append("\n").append(getString(R.string.resource_override_valid)); break;
+                        case INVALID_FORMAT: detail.append("\n").append(getString(R.string.resource_override_invalid)); break;
+                        case UNREADABLE: detail.append("\n").append(getString(R.string.resource_override_unreadable)); break;
+                    }
+                    detail.append("\n").append(descriptor.getString("license")).append("\n").append(descriptor.getString("source"));
+                }
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    preparing = false;
+                    render();
+                    resourceDialog(resource, shelf, available, inspected, detail.toString());
+                });
+            } catch (Exception e) { runOnUiThread(() -> { preparing = false; render(); fail(e); }); }
+        });
+    }
+
+    private void resourceDialog(String[] resource, int shelf, boolean available,
+                                List<ArchiveSystemFile> inspected, String detail) {
+        ArchiveSystemFile.Selection selection = ArchiveSystemFile.selection(inspected);
+        String message;
+        int action = R.string.change;
+        if (!available) message = getString(R.string.archive_engine_unavailable);
+        else if (selection.problem != null) {
+            message = getString(R.string.resource_choose_replacement, selection.problem.filename);
+            action = R.string.resource_choose_file;
+        } else if (selection.summary != 0) {
+            message = getString(selection.summary);
+        } else {
+            int hint = AppsListFragment.systemFilesHint(shelf);
+            boolean manual = "manual".equals(resource[2]) || "companion".equals(resource[2]);
+            message = manual && hint != R.string.platform_no_system ? getString(hint) : resourceStatus(resource[2]);
+            if (manual) action = R.string.resource_choose_file;
+        }
+        AlertDialog.Builder card = new AlertDialog.Builder(this).setTitle(resource[1]).setMessage(message)
+                .setPositiveButton(R.string.close, null)
+                .setNeutralButton(R.string.native_queue_details, (d,w) -> new AlertDialog.Builder(this)
+                        .setTitle(resource[1]).setMessage(detail).setPositiveButton(R.string.close, null).show());
+        if (available && AppsListFragment.hasSystemInstaller(shelf)) {
+            card.setNegativeButton(action, (d,w) -> {
+                setResult(RESULT_OK, new Intent().putExtra("systemShelf", shelf));
+                finish();
+            });
+        }
+        card.show();
+    }
+
+    private void updateDialog(JSONObject update) {
+        if (preparing) return;
+        new AlertDialog.Builder(this).setTitle(update.optString("version"))
+                .setMessage(update.optString("abi") + " · " + android.text.format.Formatter.formatFileSize(this, update.optLong("size")))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setNeutralButton(R.string.archive_notes, (d,w) -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(update.optString("notes")))))
+                .setPositiveButton(R.string.archive_download, (d,w) -> fetchUpdate(update)).show();
+    }
+
+    private void fetchUpdate(JSONObject update) {
+        File folder = new File(getFilesDir(), "archive/updates/" + update.optString("sha256"));
+        File apk = new File(folder, "update.apk");
+        if (!apk.isFile() && getPreferences(MODE_PRIVATE).getBoolean("unmetered", true)
+                && getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered()) {
+            Toast.makeText(this, R.string.archive_need_wifi, Toast.LENGTH_LONG).show();
+            return;
+        }
+        paused = false;
+        preparing = true;
+        render();
+        ProgressBar progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(100);
+        AlertDialog transfer = new AlertDialog.Builder(this).setTitle(update.optString("version")).setView(progress)
+                .setNegativeButton(R.string.archive_pause, (d,w) -> paused = true).create();
+        transfer.setOnCancelListener(d -> paused = true);
+        transfer.show();
+        worker.execute(() -> {
+            try {
+                int[] shown = {-1};
+                File file = ArchiveTransfer.fetch(folder, "update.apk", update, (done,total) -> {
+                    int percent = (int)(100.0 * done / total);
+                    if (shown[0] != percent) { shown[0] = percent; runOnUiThread(() -> progress.setProgress(percent)); }
+                    return !paused;
+                });
+                Intent installer = ArchiveUpdates.installer(this, update, file);
+                runOnUiThread(() -> {
+                    if (paused || isFinishing() || isDestroyed()) return;
+                    if (getPackageManager().canRequestPackageInstalls()) startActivity(installer);
+                    else new AlertDialog.Builder(this).setMessage(R.string.archive_install_permission)
+                            .setPositiveButton(android.R.string.ok, (d,w) -> startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))))
+                            .setNegativeButton(android.R.string.cancel,null).show();
+                });
+            } catch (java.util.concurrent.CancellationException ignored) {
+                // The next explicit download resumes the checksum-addressed partial file.
+            } catch (Exception e) { runOnUiThread(() -> fail(e)); }
+            finally { runOnUiThread(() -> { if (!isDestroyed()) { transfer.dismiss(); preparing = false; render(); } }); }
+        });
+    }
+
+    private void refresh() {
+        if (preparing) return;
+        preparing = true;
+        render();
+        worker.execute(() -> {
+            try {
+                boolean changed = catalogue.feed.refresh();
+                ArchiveCatalogue updated = new ArchiveCatalogue(this);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    catalogue = updated;
+                    preparing = false;
+                    render();
+                    Toast.makeText(this, changed ? R.string.archive_refreshed : R.string.archive_current, Toast.LENGTH_SHORT).show();
+                });
+            } catch (Exception e) { runOnUiThread(() -> { preparing = false; render(); fail(e); }); }
+        });
+    }
+
+    private void readExternal() {
+        if (catalogue == null) return;
+        external = null;
+        Set<Integer> platforms = new HashSet<>();
+        for (JSONObject game : catalogue.games) {
+            int shelf = game.optInt("platform");
+            if (shelf > 2 && LibraryNavigation.available(shelf)) platforms.add(shelf);
+        }
+        worker.execute(() -> {
+            List<AppItem> items = new ArrayList<>();
+            try {
+                for (int shelf : platforms) items.addAll(ExternalLibrary.packageProvider(shelf).read(this));
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) { external = items; render(); }
+                });
+            } catch (Exception e) { runOnUiThread(() -> fail(e)); }
+        });
+    }
+
+    private void showGame(JSONObject game) {
+        if (installed == null || external == null || preparing) return;
+        if (!LibraryNavigation.available(game.optInt("platform"))) {
+            new AlertDialog.Builder(this).setMessage(R.string.archive_engine_unavailable).setPositiveButton(android.R.string.ok,null).show();
+            return;
+        }
+        AppItem existing = null;
+        List<AppItem> records = new ArrayList<>(installed);
+        records.addAll(external);
+        for (AppItem item : records) {
+            if (game.optString("sha256").equals(item.getSourceHash()) && LibraryQuery.platform(item) == game.optInt("platform")
+                    && GameShortcuts.launchable(this, item, game.optInt("platform"))) { existing = item; break; }
+        }
+        final AppItem owned = existing;
+        new AlertDialog.Builder(this).setTitle(game.optString("title"))
+                .setMessage(LibraryQuery.PLATFORMS[game.optInt("platform")] + " · " + game.optString("version")
+                        + "\n" + game.optString("author") + " · " + game.optString("license") + " · "
+                        + android.text.format.Formatter.formatShortFileSize(this, game.optLong("size")))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setNeutralButton(R.string.archive_license, (d,w) -> {
+                    try {
+                        String license = game.getString("notice");
+                        new AlertDialog.Builder(this).setTitle(game.optString("license")).setMessage(license + "\n" + game.optString("source"))
+                                .setPositiveButton(android.R.string.ok, null).show();
+                    } catch (Exception e) { fail(e); }
+                }).setPositiveButton(owned == null ? R.string.install : R.string.play, (d,w) -> {
+                    if (owned == null) prepare(game);
+                    else if (owned instanceof ExternalLibrary.Item) ((ExternalLibrary.Item) owned).launch(this, false);
+                    else {
+                        repository.recordLaunch(owned);
+                        Config.startApp(this, owned.getTitle(), owned.getPathExt(), false);
+                    }
+                }).show();
+    }
+
+    private void prepare(JSONObject game) {
+        pendingGame = game.optString("id");
+        pendingRecord = game;
+        preparing = true;
+        render();
+        worker.execute(() -> {
+            try {
+                File file = catalogue.prepare(this, game);
+                runOnUiThread(() -> {
+                    preparing = false;
+                    if (isFinishing() || isDestroyed()) return;
+                    render();
+                    prepared = file;
+                    handOffPrepared();
+                });
+            } catch (Exception e) { runOnUiThread(() -> { pendingGame = null; preparing = false; render(); fail(e); }); }
+        });
+    }
+
+    @Override protected void onPostResume() {
+        super.onPostResume();
+        handOffPrepared();
+    }
+
+    private void handOffPrepared() {
+        if (prepared == null || getSupportFragmentManager().isStateSaved() || !getLifecycle().getCurrentState()
+                .isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return;
+        File file = prepared;
+        prepared = null;
+        pendingGame = null;
+        AdditionalGames.install(this, getSupportFragmentManager(), Uri.fromFile(file), false, false, pendingRecord.optInt("platform"));
+    }
+
+    private void link(int name, String page, int art) {
+        add(getString(name), "", art, () -> startActivityForResult(intent(this, page), 1));
+    }
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request == 1 && result == RESULT_OK && data != null && data.hasExtra("systemShelf")) {
+            setResult(result, data);
+            finish();
+        }
+    }
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (list != null) {
+            out.putString("search", query);
+            out.putString("pendingGame", pendingGame);
+            out.putInt("row", list.getFirstVisiblePosition());
+            View first = list.getChildAt(0);
+            out.putInt("top", first == null ? 0 : first.getTop());
+        }
+    }
+    @Override protected void onDestroy() { paused = true; worker.shutdownNow(); super.onDestroy(); }
+    private void fail(Throwable e) {
+        if (isDestroyed() || isFinishing()) return;
+        busy.setVisibility(View.GONE);
+        new AlertDialog.Builder(this).setTitle(R.string.error).setMessage(e.getLocalizedMessage()).setPositiveButton(android.R.string.ok, null).show();
+    }
+    private int art(int shelf) { return shelf <= 0 ? 0 : PlatformGridView.stickerResource(this, shelf); }
+    private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
+    private int color(int id) { return AppPalette.color(this, id); }
+    private TextView label(String value, int sp, boolean bold) {
+        TextView view = new TextView(this);
+        view.setText(value); view.setTextSize(sp); view.setTextColor(color(bold ? R.color.text_primary : R.color.text_secondary));
+        if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        return view;
+    }
+    private static final class Row {
+        final String title, detail;
+        final int art;
+        final Runnable open;
+        Row(String t, String d, int a, Runnable r) { title=t; detail=d; art=a; open=r; }
+    }
+    private void add(String title, String detail, int art, Runnable open) {
+        if ((title + " " + detail).toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT)))
+            rows.add(new Row(title, detail, art, open));
+    }
+    private final class RowAdapter extends BaseAdapter {
+        public int getCount() { return rows.size(); }
+        public Row getItem(int i) { return rows.get(i); }
+        public long getItemId(int i) { return i; }
+        public View getView(int index, View recycled, ViewGroup parent) {
+            LinearLayout row = (LinearLayout) recycled;
+            if (row == null) {
+                row = new LinearLayout(ArchiveActivity.this);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(dp(8), dp(6), dp(8), dp(6));
+                ImageView image = new ImageView(ArchiveActivity.this);
+                image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                row.addView(image, dp(64), dp(56));
+                LinearLayout copy = new LinearLayout(ArchiveActivity.this);
+                copy.setOrientation(LinearLayout.VERTICAL);
+                copy.setPadding(dp(14), 0, 0, 0);
+                copy.addView(label("", 17, true));
+                copy.addView(label("", 14, false));
+                row.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
+            }
+            Row item = getItem(index);
+            ((ImageView) row.getChildAt(0)).setImageResource(item.art);
+            LinearLayout copy = (LinearLayout) row.getChildAt(1);
+            ((TextView) copy.getChildAt(0)).setText(item.title);
+            TextView detail = (TextView) copy.getChildAt(1);
+            detail.setText(item.detail);
+            detail.setVisibility(item.detail.isEmpty() ? View.GONE : View.VISIBLE);
+            return row;
+        }
+    }
+}

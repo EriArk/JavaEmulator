@@ -1,0 +1,18 @@
+# AbyssME package catalogue
+
+The Android client loads the signed baseline without a network connection. The local Museum, Archive and game library use the same edition and engine-owned installations. Handheld catalogue fingerprints must describe the original package bytes. An engine directory name is only usable for that purpose if the importer defines it as the package SHA-256.
+
+## Reviewing a revision
+
+1. Identify the exact version, binary and asset grants. Record the author, license notice and a pinned official source. For an original game, retain its complete build inputs and license alongside the package. Check compatibility, dependencies and data retention on an installed game.
+2. Edit baseline.json and increment the integer revision, including for removals. Game IDs persist across editions. The games array contains the shelf, title, version, author, license, notice, HTTPS source and artifact addresses, filename, byte size and SHA-256. The packaged baseline games are listed in assets.gradle.
+3. Validate any systemResources against engine code and an actual APK. These entries describe engine-owned defaults and the path of a user override relative to the active library. The Archive checks the bundled bytes and validates original Thumby and PicoSystem overrides with the same format rules as the system picker. The first screen explains which firmware is in use or names the file needing attention. File details shows the individual checks, license and provenance. It does not copy firmware over the override.
+4. For an updates entry, inspect the exact published APK using apksigner verify --print-certs and aapt dump badging. Record channel, application ID, version code, display version, ABI, minimum SDK, signer certificate SHA-256, size, artifact digest, official HTTPS address and release notes. Keep private tester URLs out of the public baseline. Ordinary game packages cannot invoke the Android package installer.
+5. Run tools/archive/sign-catalogue.py with the reviewed baseline, output envelope and --key pointing to the maintainer's separate catalogue key. The private PEM stays outside the repository and the build host. Keep a protected backup. Only the public DER and signed JSON are committed. A key change requires a trusted client update with an explicit migration before publishing revisions signed solely by the new key.
+6. The Android build verifies the payload against the exact baseline bytes, its RSA/SHA-256 signature and the packaged game checksums. Run the catalogue instrumentation and the game archive service tests. Publishing is separate from signing and building.
+
+The envelope fields are key (SHA-256 of the DER-encoded SubjectPublicKeyInfo), payload (base64 of the exact JSON bytes) and signature (base64 RSA PKCS#1 v1.5/SHA-256 over those bytes). Schema 1 uses a monotonically increasing version. The client rejects rollback, conflicting equal revisions and unknown signing keys. Failed refreshes retain the previously accepted file, with a bundled fallback if the local cache becomes unreadable. Removing an item from discovery leaves installed copies and saves alone.
+
+## Serving a catalogue
+
+The existing archive service serves GET /v1/packages/catalogue when ARCHIVE_SIGNED_CATALOGUE points to a readable envelope. Replace the reviewed file atomically, then verify its bytes over the intended HTTPS route. Keep the signing key off the web server. This route is independent of the on-demand metadata POST /v1/card and has no AI or account dependency.

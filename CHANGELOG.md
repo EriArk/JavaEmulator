@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Offline Museum, package installs and firmware status
+
+**Unreleased source and local combined ARM64 tester.** Archive now installs two licensed games through the library. Museum opens the same installed records and introduces offline device browsing, three themed routes and a local visit journal. Original Thumby and PicoSystem show which firmware is in use, with file checks and sources in a secondary view. [Retroid verification and outstanding work](docs/checks/2026-12-11-archive-museum.md)
+
 ## 2026-12-11 — UNO Free deals cards offline on early iPhone OS
 
 **Public source and local combined ARM64 tester.** Single-player games can now exchange TCP messages between clients and listeners in the same emulated device with internet access disabled. UNO Free 1.0.5 dealt a seven-card hand in Quick Play and accepted a drag to the discard pile on Retroid. [Device test and scope](docs/checks/2026-12-11-uno-quick-play.md)

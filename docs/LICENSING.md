@@ -302,3 +302,7 @@ and the release source supplement identify the exact sources and modifications.
 ## December 4 public ARM64 additions
 
 The Beta 5 source release selects BBKEmu and WQXEmu (GPL-3.0-or-later), Firebird (GPLv3), emuCasioCalc (MIT with separate font notices), Dorado (.NET and XNA runtime notices), the existing Ruffle player, and original BlackBerry WebWorks and Explorer adapters. The matching native source supplement includes the Rust dependency archives, Firebird and gif-h, calculator sources and fonts, and the added Maven sources. The Android source ZIP contains the integrations, patches and build recipes. Firmware, dictionaries and commercial games are user imports. The [release notes](releases/v0.9.0-beta.5.md) describe supported formats.
+
+## Unreleased Archive game packages
+
+The offline catalogue contains the unmodified [Sudoku J2ME 0.1 JAR and its original MIT notice](../test-games/sudoku-j2me/README.md). [Pocket Lights](../archive/games/pocket-lights) is original MIT-licensed KaiOS homebrew. Its ZIP contains its source and notice and can be rebuilt with the accompanying Python script. The catalogue records each exact artifact digest and license text. The signed firmware inventory describes assets already reviewed for their respective engines. An inventory record grants no new rights to redistribute an engine, firmware or user override. [Package review and signing](../archive/packages/README.md)

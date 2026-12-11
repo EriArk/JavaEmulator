@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: GPL-3.0-only
+def catalogue = rootProject.file('archive/packages/baseline.json')
+def resourceInventory = rootProject.file('docs/catalogue/system-resources.tsv')
+def gameDir = rootProject.file('test-games/sudoku-j2me')
+def assetRoot = layout.buildDirectory.dir('generated/packageCatalogue/assets')
+def prepareCatalogue = tasks.register('preparePackageCatalogue', Sync) {
+    into(assetRoot)
+    inputs.file(catalogue)
+    from(rootProject.files('archive/packages/catalogue-key.der', 'archive/packages/catalogue.signed.json')) { into 'archive' }
+    from(resourceInventory) { into 'archive' }
+    from(gameDir) {
+        include 'SudokuJ2ME-0.1.jar', 'LICENSE'
+        into 'archive/netpress.sudoku-j2me'
+    }
+    from(rootProject.file('archive/games/pocket-lights')) {
+        include 'pocket-lights-1.0.0.zip', 'LICENSE'
+        into 'archive/abyssme.pocket-lights'
+    }
+    doLast {
+        def baseline = new groovy.json.JsonSlurper().parse(catalogue)
+        def assets = new File(destinationDir, 'archive')
+        def envelope = new groovy.json.JsonSlurper().parse(new File(assets, 'catalogue.signed.json'))
+        def payload = envelope.payload.decodeBase64()
+        def keyBytes = new File(assets, 'catalogue-key.der').bytes
+        def digest = java.security.MessageDigest.getInstance('SHA-256').digest(keyBytes).encodeHex().toString()
+        def key = java.security.KeyFactory.getInstance('RSA').generatePublic(new java.security.spec.X509EncodedKeySpec(keyBytes))
+        def verifier = java.security.Signature.getInstance('SHA256withRSA')
+        verifier.initVerify(key)
+        verifier.update(payload)
+        if (digest != envelope.key || !java.util.Arrays.equals(payload, catalogue.bytes) || !verifier.verify(envelope.signature.decodeBase64()))
+            throw new GradleException("The signed archive does not match the reviewed baseline")
+        baseline.games.each { game ->
+            def binary = new File(destinationDir, "archive/${game.id}/${game.file}")
+            def gameDigest = java.security.MessageDigest.getInstance('SHA-256').digest(binary.bytes).encodeHex().toString()
+            if (binary.length() != game.size || gameDigest != game.sha256) throw new GradleException("Invalid archive package: " + game.id)
+        }
+    }
+}
+android.sourceSets.main.assets.srcDir(assetRoot)
+tasks.named('preBuild').configure { dependsOn(prepareCatalogue) }

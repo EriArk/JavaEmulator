@@ -14,6 +14,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
@@ -46,6 +47,10 @@
         tools:targetApi="r"
         tools:ignore="RtlEnabled">
         <activity android:name=".ui.GameAreaActivity" android:theme="@style/AppTheme.NoActionBar" android:exported="false" />
+        <provider android:name=".applist.UpdateFileProvider" android:authorities="${applicationId}.archiveUpdates" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/archive_update_paths" />
+        </provider>
+        <activity android:name=".applist.ArchiveActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
         <activity android:name=".applist.PlatformHistoryActivity" android:exported="false" android:theme="@style/AppTheme.NoActionBar" />
         <activity android:name=".storage.StorageActivity" android:launchMode="singleTask" android:exported="false" android:process=":storage" android:taskAffinity="${applicationId}.storage" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
         <activity

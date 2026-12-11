@@ -32,7 +32,7 @@ public final class PicoLibrary extends CartridgeLibrary {
     private static byte[] bootImage(InputStream in) throws IOException {
         byte[] b = new byte[16384];
         new DataInputStream(in).readFully(b);
-        if (in.read() != -1 || b[16] != 'M' || b[17] != 'u' || b[18] != 1)
+        if (in.read() != -1 || !ru.playsoftware.j2meloader.catalog.Rp2040SystemImage.isBootRom(b.length, b))
             return null;
         return b;
     }

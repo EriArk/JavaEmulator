@@ -75,3 +75,12 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers/bb10.webp -export-ignore
 /design-concepts/platform-stickers/explorer.webp -export-ignore
 /design-concepts/platform-stickers/zune.webp -export-ignore
+
+# Signatures and reproducible game archives depend on byte-exact inputs.
+/archive/packages/baseline.json text eol=lf
+/archive/packages/catalogue-key.der binary
+/archive/games/pocket-lights/*.js text eol=lf
+/archive/games/pocket-lights/*.html text eol=lf
+/archive/games/pocket-lights/*.webmanifest text eol=lf
+/archive/games/pocket-lights/LICENSE text eol=lf
+/archive/games/pocket-lights/*.zip binary

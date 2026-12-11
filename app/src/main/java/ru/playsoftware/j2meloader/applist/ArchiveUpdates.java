@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.applist;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Process;
+import androidx.core.content.FileProvider;
+import org.json.JSONObject;
+import java.io.File;
+import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Enumeration;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
+import ru.playsoftware.j2meloader.catalog.SourceIdentity;
+
+final class ArchiveUpdates {
+    private ArchiveUpdates() {}
+
+    static boolean matches(Context context, JSONObject update) throws PackageManager.NameNotFoundException {
+        PackageInfo current = context.getPackageManager().getPackageInfo(context.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
+        String[] abis = Process.is64Bit() ? Build.SUPPORTED_64_BIT_ABIS : Build.SUPPORTED_32_BIT_ABIS;
+        return current.packageName.equals(update.optString("package"))
+                && signedBy(current, update.optString("certificate"))
+                && Build.VERSION.SDK_INT >= update.optInt("minSdk", Integer.MAX_VALUE)
+                && java.util.Arrays.asList(abis).contains(update.optString("abi"));
+    }
+
+    private static boolean signedBy(PackageInfo info, String expected) {
+        if (info.signingInfo == null || info.signingInfo.hasMultipleSigners()) return false;
+        android.content.pm.Signature[] signers = info.signingInfo.getApkContentsSigners();
+        if (signers == null || signers.length != 1) return false;
+        try {
+            byte[] hash = MessageDigest.getInstance("SHA-256").digest(signers[0].toByteArray());
+            StringBuilder out = new StringBuilder(64);
+            for (byte b : hash) out.append(String.format(Locale.ROOT, "%02x", b));
+            return expected.equals(out.toString());
+        } catch (NoSuchAlgorithmException e) { throw new AssertionError(e); }
+    }
+
+    static Intent installer(Context context, JSONObject update, File file) throws IOException, PackageManager.NameNotFoundException {
+        PackageManager pm = context.getPackageManager();
+        PackageInfo current = pm.getPackageInfo(context.getPackageName(), 0);
+        if (!matches(context, update) || update.optLong("versionCode") <= current.getLongVersionCode())
+            throw new IOException("This update is incompatible with the installed edition");
+        if (file.length() != update.optLong("size") || !SourceIdentity.sha256(file).equals(update.optString("sha256")))
+            throw new IOException("The APK does not match its signed catalogue entry");
+        PackageInfo candidate = pm.getPackageArchiveInfo(file.getAbsolutePath(), PackageManager.GET_SIGNING_CERTIFICATES);
+        if (candidate == null || !current.packageName.equals(candidate.packageName)
+                || !signedBy(candidate, update.optString("certificate"))
+                || candidate.getLongVersionCode() != update.optLong("versionCode")
+                || candidate.applicationInfo == null || candidate.applicationInfo.minSdkVersion > Build.VERSION.SDK_INT)
+            throw new IOException("Invalid APK package, version or signer");
+        Set<String> abis = new HashSet<>();
+        try (ZipFile zip = new ZipFile(file)) {
+            Enumeration<? extends ZipEntry> entries = zip.entries();
+            while (entries.hasMoreElements()) {
+                String name = entries.nextElement().getName();
+                if (name.startsWith("lib/") && name.endsWith(".so")) {
+                    String[] parts = name.split("/");
+                    if (parts.length == 3) abis.add(parts[1]);
+                }
+            }
+        }
+        if (!abis.contains(update.optString("abi"))) throw new IOException("APK lacks the selected CPU architecture");
+        android.net.Uri uri = FileProvider.getUriForFile(context, context.getPackageName() + ".archiveUpdates", file);
+        return new Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    }
+}

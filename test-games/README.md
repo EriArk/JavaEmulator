@@ -1,7 +1,7 @@
 # Test fixtures
 
-These are separately licensed development fixtures, not games bundled with the
-AbyssME APK. Start with [Sudoku J2ME 0.1](sudoku-j2me/README.md), an unmodified
+These development fixtures have independent licenses. The unreleased Archive
+bundles the Sudoku JAR and its MIT notice. The source snapshot remains here. Start with [Sudoku J2ME 0.1](sudoku-j2me/README.md), an unmodified
 MIT-licensed example with its JAR, JAD, source snapshot and copyright notice.
 
 Every new fixture must include an authoritative source, applicable license or

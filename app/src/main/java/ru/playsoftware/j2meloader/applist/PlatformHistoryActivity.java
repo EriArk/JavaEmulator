@@ -58,11 +58,11 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         int art = getIntent().getIntExtra("art", 0);
         int shelf = getIntent().getIntExtra("shelf", 0);
         String cardId = cardId(shelf);
-        if (art == 0 || cardId == null) { finish(); return; }
+        if (cardId == null) { finish(); return; }
         try {
             card = read(cardId);
             JSONObject glossary = read("localization");
-            String language = language(glossary.getJSONObject("labels"));
+            String language = language(this, glossary.getJSONObject("labels"));
             labels = glossary.getJSONObject("labels").getJSONObject(language);
             setContentView(layout(art, glossary, language));
             if (state != null) {
@@ -89,8 +89,8 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         }
     }
 
-    private String language(JSONObject available) {
-        Locale locale = getResources().getConfiguration().getLocales().get(0);
+    static String language(android.content.Context context, JSONObject available) {
+        Locale locale = context.getResources().getConfiguration().getLocales().get(0);
         if (available.has(locale.toLanguageTag())) return locale.toLanguageTag();
         String lang = locale.getLanguage();
         if ("pt".equals(lang)) return "pt-BR";
@@ -150,7 +150,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         device.setScaleType(ImageView.ScaleType.FIT_CENTER);
         device.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         device.setPadding(dp(4), dp(10), dp(4), dp(12));
-        figure.addView(device, MATCH, dp(spread ? 165 : 149));
+        if (art != 0) figure.addView(device, MATCH, dp(spread ? 165 : 149));
         if (!spread) rule(figure);
 
         JSONObject copy = card.getJSONObject("copy").getJSONObject(lang);
@@ -162,6 +162,10 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         article.setPadding(0, 0, 0, dp(14));
         story.addView(article);
         rule(story);
+        if (getIntent().getBooleanExtra("museumGames", false)) {
+            story.addView(action(getString(R.string.archive_games), () -> startActivity(
+                    ArchiveActivity.intent(this, "games").putExtra("shelf", getIntent().getIntExtra("shelf", 0)))));
+        }
         JSONObject specs = card.getJSONObject("specs");
         JSONObject values = glossary.getJSONObject("specValues").getJSONObject(lang);
         // Use two columns on small displays so long translated values can wrap.

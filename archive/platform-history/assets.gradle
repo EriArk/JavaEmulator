@@ -14,6 +14,7 @@ def prepareHistory = tasks.register('preparePlatformHistory') {
         new File(folder, 'localization.json').bytes = vocabulary.bytes
         def rows = attributions.readLines('UTF-8').findAll { it.startsWith('|') }
         def json = new groovy.json.JsonSlurper()
+        def exhibits = []
         records.each { group ->
             json.parse(group, 'UTF-8').cards.each { card ->
                 def image = new File(card.image).name
@@ -26,9 +27,12 @@ def prepareHistory = tasks.register('preparePlatformHistory') {
                 card.credit = columns[4].trim()
                 def target = new File(folder, card.id + '.json')
                 if (target.exists()) throw new GradleException("Duplicate platform history id: " + card.id)
+                def date = (card.year =~ /[12]\d{3}/)
+                exhibits << [sortYear: date.find() ? date.group().toInteger() : Integer.MAX_VALUE, id: card.id, device: card.device, year: card.year, maker: card.maker, country: card.country, art: image.substring(0, image.lastIndexOf('.'))]
                 target.setText(groovy.json.JsonOutput.toJson(card), 'UTF-8')
             }
         }
+        new File(folder, 'exhibits.json').setText(groovy.json.JsonOutput.toJson(exhibits.sort { it.id }), 'UTF-8')
     }
 }
 android.sourceSets.main.assets.srcDir(assetRoot)

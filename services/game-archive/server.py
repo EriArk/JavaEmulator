@@ -193,6 +193,25 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def do_GET(self):
+        if self.path != "/v1/packages/catalogue":
+            return self.reply(404, {})
+        catalogue = os.getenv("ARCHIVE_SIGNED_CATALOGUE")
+        if not catalogue:
+            return self.reply(503, {"status": "unconfigured"})
+        try:
+            with open(catalogue, "rb") as source:
+                raw = source.read(4 * 1024 * 1024 + 1)
+        except OSError:
+            return self.reply(503, {"status": "unavailable"})
+        if len(raw) > 4 * 1024 * 1024:
+            return self.reply(503, {"status": "invalid"})
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
     def do_POST(self):
         if self.path != "/v1/card": return self.reply(404,{})
         if self.headers.get("X-Forwarded-Proto", "https").lower() != "https":
