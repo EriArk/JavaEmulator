@@ -294,11 +294,6 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             preferences.edit().putBoolean("libraryShowEmptyPlatforms", checked).apply();
             binding.platformGrid.setShowEmpty(checked);
         });
-        binding.launcherTitle.setOnClickListener(v -> openMuseum());
-        binding.launcherTitle.setContentDescription(getString(R.string.abyss_museum));
-        binding.launcherTitle.setFocusable(true);
-        if (savedInstanceState == null && appUri == null && Intent.ACTION_MAIN.equals(entry.getAction())
-                && preferences.getBoolean("museumMode", false)) openMuseum();
         binding.platformGrid.bind(this::enterPlatform, this::showEmptyPlatform, item -> {
             enterPlatform(LibraryQuery.platform(item));
             startApp(item, false);
@@ -689,14 +684,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         return id != 47 && systemFilesHint(id) != R.string.platform_no_system;
     }
 
-    private void openMuseum() {
-        preferences.edit().putBoolean("museumMode", true).apply();
-        archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.MUSEUM));
-    }
-
     private final ActivityResultLauncher<Intent> archiveLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), result -> {
-                preferences.edit().putBoolean("museumMode", false).apply();
                 Intent data = result.getData();
                 if (result.getResultCode() != android.app.Activity.RESULT_OK || data == null) return;
                 int shelf = data.getIntExtra("systemShelf", 0);
@@ -769,12 +758,6 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void populateLibraryMenu(GameMenuDialog dialog) {
 		dialog.page(getString(R.string.library_menu_title));
-        dialog.action(getString(R.string.abyss_museum), android.R.drawable.ic_menu_gallery, () -> {
-            dialog.dismiss(); openMuseum();
-        });
-        dialog.action(getString(R.string.abyss_archive), android.R.drawable.ic_menu_save, () -> {
-            dialog.dismiss(); archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.ARCHIVE));
-        });
 		List<AppItem> all = new java.util.ArrayList<>(databaseItems);
 		all.addAll(externalItems);
 		AppItem last = LibraryQuery.lastPlayed(all);
@@ -811,6 +794,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		dialog.action(getString(R.string.settings_title), R.drawable.ic_baseline_tune_24, () -> {
 			dialog.dismiss(); startActivity(new Intent(requireActivity(), SettingsActivity.class));
 		});
+        dialog.action(getString(R.string.abyss_museum), android.R.drawable.ic_menu_gallery, () -> {
+            dialog.dismiss(); archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.MUSEUM));
+        });
+        dialog.action(getString(R.string.abyss_archive), android.R.drawable.ic_menu_save, () -> {
+            dialog.dismiss(); archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.ARCHIVE));
+        });
 	}
 
 	private void addGameViewActions(GameMenuDialog dialog) {

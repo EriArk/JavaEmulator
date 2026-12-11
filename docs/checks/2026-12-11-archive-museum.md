@@ -44,6 +44,10 @@ Catalogue revision 5 adds a separately downloadable Playdate note in eight langu
 
 On the Retroid Classic the **Museum content** page downloaded the 2,925-byte Playdate note through the shared queue. Its on-device digest matched the signed manifest. After disabling Wi-Fi and force-stopping AbyssME, **Read exhibit note** opened the Root Bear text. Wi-Fi was restored. The owner’s eleven sampled save files matched their hashes before the in-place tester upgrade. [Offline reading on Retroid](../../screenshots/development/2026-12-11-archive/playdate-note-offline.png)
 
+## Classic library navigation
+
+The Museum and shared Archive can be opened explicitly from the Classic menu, after its original actions. The Classic title has its original role. Before the in-place update on Retroid, tapping the title opened Museum and set the old museumMode preference to true. With that preference retained, cold-launching the updated tester opened the platform library. Tapping the title left it there. The menu opened on its original actions, and scrolling revealed Museum and Archive. Eleven sampled save hashes matched before and after the update. This covers Classic navigation; the Modern Library/Museum selector is a separate deliverable.
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The approved Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.

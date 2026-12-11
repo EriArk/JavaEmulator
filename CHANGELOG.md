@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Restore Classic library navigation
+
+**Unreleased source and local Retroid tester.** Classic opens the library on a normal launcher start. Its title and original menu actions retain their familiar behavior. Museum and Archive are explicit destinations at the end of the menu. [Device check](docs/checks/2026-12-11-archive-museum.md#classic-library-navigation)
+
 ## 2026-12-11 — Download individual Museum exhibit notes
 
 **Unreleased client, live signed catalogue.** Archive and Museum offer exhibit notes through the shared download queue. Read the downloaded note offline alongside the bundled history. The first note covers Playdate’s crank in Root Bear in eight languages. [Retroid check](docs/checks/2026-12-11-archive-museum.md#downloadable-exhibit-notes)
