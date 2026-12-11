@@ -12,11 +12,18 @@
 <symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8m-3-2v11h-5v-6h-4v6H5V9"/></symbol>
 </svg>
 <main>
-<header><svg class="mark" aria-hidden="true"><use href="#temple"/></svg><h1>AbyssME <span id="museum"></span></h1></header>
+<header>
+  <svg class="mark" aria-hidden="true"><use href="#temple"/></svg>
+  <h1>AbyssME <span id="museum"></span></h1>
+  <div class="hints">
+    <span><kbd>A</kbd> <span id="openHint"></span></span>
+    <span><kbd>B</kbd> <span id="backHint"></span></span>
+  </div>
+</header>
 <nav class="switch"><a id="library" data-route="library"><svg><use href="#pad"/></svg><span></span></a><span class="current" aria-current="page"><svg><use href="#temple"/></svg><span id="mode"></span></span></nav>
 <div class="gallery"><a class="hero" id="hero" data-route="tour"><img alt=""><div class="hero-copy"><small></small><strong></strong></div><b aria-hidden="true">›</b></a>
 <section><div class="heading"><h2 id="hallsTitle"></h2><a id="allHalls" data-route="halls"></a></div><div class="halls" id="halls"></div></section></div>
 <section id="feature"></section><section><h2 id="exploreTitle"></h2><div id="explore" class="links"></div></section>
 </main>
-<footer><nav id="dock"></nav><div class="hints"><kbd>A</kbd><span id="openHint"></span><kbd>B</kbd><span id="backHint"></span></div></footer>
+<footer><nav id="dock"></nav></footer>
 </body></html>
