@@ -1,0 +1,21 @@
+main{max-width:1100px;padding-bottom:18px}
+[hidden]{display:none!important}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,11rem),1fr));gap:clamp(8px,1.6vw,16px)}
+#cards>a{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;min-width:0;border:1px solid var(--line);background:var(--surface)}
+.display{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(65px,16vh,125px);padding:6px 9px;background:radial-gradient(ellipse at 50% 115%,#9672a56b,transparent 80%);border-bottom:1px solid var(--line)}
+.display img{width:75%;height:98%;object-fit:contain;min-width:0;filter:drop-shadow(0 3px 2px #0006)}
+.display small{position:absolute;left:5px;bottom:4px;padding:2px 5px;background:var(--bg);color:var(--ink);border-radius:4px;font-size:.67rem}
+.caption{padding:8px 10px;overflow-wrap:anywhere;line-height:1.17}.caption strong{display:block;font-size:.98rem}.caption small{display:block;margin-top:4px;color:var(--dim);font-size:.76rem}
+.hall-index .display{gap:2px;padding-inline:9px;background:radial-gradient(ellipse at center bottom,#aa81ce88,transparent 95%)}
+.hall-index #cards>a:nth-child(3n+2) .display{background:radial-gradient(ellipse at center bottom,#669cae88,transparent 95%)}
+.hall-index #cards>a:nth-child(3n) .display{background:radial-gradient(ellipse at center bottom,#a88b6688,transparent 95%)}
+.hall-index .display img{width:0;flex:1;max-width:48%;height:86%}
+.hall-index .caption{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.caption span{flex:none;white-space:nowrap;font-size:.8rem;color:var(--accent);font-variant-numeric:tabular-nums}
+#tools{display:flex;align-items:center;gap:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+#tools a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:3px 8px;border-radius:6px;color:var(--dim);font-size:.85rem;overflow-wrap:anywhere}
+#clear{margin-inline-start:auto}#empty{color:var(--dim)}
+.hall-index #cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:410px){#cards,.hall-index #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:270px){#cards,.hall-index #cards{grid-template-columns:1fr}}
+@media(min-aspect-ratio:6/5) and (max-height:460px){.hall-index .display{height:clamp(40px,13vh,64px)}}

@@ -78,7 +78,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     private ListView list;
     private ModernHome archiveHome;
     private MuseumGallery gallery;
-    private boolean modern, initialListFocus;
+    private boolean modern, initialListFocus, hallBrowser;
     private ArchiveCatalogue displayedMuseum;
     private SearchView search;
     private RowAdapter adapter;
@@ -156,12 +156,16 @@ public final class ArchiveActivity extends AppCompatActivity {
         }
         if (modernMuseum || (modern && (TOURS.equals(page) || TOUR.equals(page)))) {
             gallery = new MuseumGallery(this, saved, modernMuseum ? MuseumGallery.Page.HOME : MuseumGallery.Page.TOURS);
+        } else if (modern && (HALLS.equals(page) || (EXHIBITS.equals(page) && HALL_NAMES.containsKey(hall)))) {
+            hallBrowser = true;
+            gallery = new MuseumGallery(this, saved, MuseumGallery.Page.HALLS);
         } else root.addView(bar);
         search = new SearchView(this);
         search.setQueryHint(getString(R.string.search));
         search.setIconifiedByDefault(false);
         if (modern) search.setImeOptions(search.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         search.setVisibility(GAMES.equals(page) || SYSTEM.equals(page) || EXHIBITS.equals(page) ? View.VISIBLE : View.GONE);
+        if (hallBrowser) search.setVisibility(View.GONE);
         root.addView(search);
         if (UPDATES.equals(page)) {
             LinearLayout summary = new LinearLayout(this);
@@ -243,7 +247,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
         if (!modern) list.requestFocus();
         search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            public boolean onQueryTextSubmit(String s) { list.requestFocus(); return true; }
+            public boolean onQueryTextSubmit(String s) {
+                if (hallBrowser) closeHallSearch(true); else list.requestFocus();
+                return true;
+            }
             public boolean onQueryTextChange(String s) { query = s; render(); return true; }
         });
         if (GAMES.equals(page) || DOWNLOADS.equals(page)) {
@@ -272,6 +279,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (catalogue == null) return;
         busy.setVisibility(preparing || checkingInstaller || (GAMES.equals(page) && (installed == null || external == null)) ? View.VISIBLE : View.GONE);
         rows.clear();
+        if (hallBrowser) {
+            try { renderHallBrowser(false); } catch (org.json.JSONException e) { fail(e); }
+            return;
+        }
         if (MUSEUM.equals(page)) {
             // Rotate among the full editorial catalogue offline. Keep one exhibit for the whole month.
             Calendar today = Calendar.getInstance();
@@ -373,9 +384,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             for (String country : countries) add(catalogue.countries.optString(country, country), "",
                     android.R.drawable.ic_menu_mapmode, () -> startActivity(intent(this, EXHIBITS).putExtra("region", country)));
         } else if (EXHIBITS.equals(page) || JOURNAL.equals(page)) {
-            List<JSONObject> exhibits = new ArrayList<>(catalogue.exhibits);
-            exhibits.sort(Comparator.comparingInt((JSONObject e) -> e.optInt("sortYear", Integer.MAX_VALUE)).thenComparing(e -> e.optString("device")));
-            for (JSONObject record : exhibits) {
+            for (JSONObject record : chronologicalExhibits()) {
                 if (hall != null && !hall.equals(record.optString("hall"))) continue;
                 if (region != null && !region.equals(record.optString("country"))) continue;
                 if (!JOURNAL.equals(page) || visited(record.optString("id"))) exhibit(record);
@@ -449,6 +458,76 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private JSONObject galleryItem(String id, int title) throws org.json.JSONException {
         return new JSONObject().put("id", id).put("title", getString(title));
+    }
+
+    private List<JSONObject> chronologicalExhibits() {
+        List<JSONObject> exhibits = new ArrayList<>(catalogue.exhibits);
+        exhibits.sort(Comparator.comparingInt((JSONObject e) -> e.optInt("sortYear", Integer.MAX_VALUE)).thenComparing(e -> e.optString("device")));
+        return exhibits;
+    }
+
+    private void openHallSearch() {
+        search.setVisibility(View.VISIBLE);
+        search.requestFocus();
+        android.view.inputmethod.InputMethodManager ime = getSystemService(android.view.inputmethod.InputMethodManager.class);
+        if (ime != null && search.findFocus() != null) ime.showSoftInput(search.findFocus(), android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    private void closeHallSearch(boolean focusResults) {
+        android.view.inputmethod.InputMethodManager ime = getSystemService(android.view.inputmethod.InputMethodManager.class);
+        if (ime != null) ime.hideSoftInputFromWindow(search.getWindowToken(), 0);
+        search.clearFocus();
+        search.setVisibility(View.GONE);
+        gallery.requestFocus();
+        try { renderHallBrowser(focusResults); } catch (org.json.JSONException e) { fail(e); }
+    }
+
+    private void renderHallBrowser(boolean focusResults) throws org.json.JSONException {
+        boolean index = HALLS.equals(page);
+        JSONObject model = new JSONObject().put("index", index).put("title", getString(index ? R.string.museum_halls : HALL_NAMES.get(hall)))
+                .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back))
+                .put("search", getString(R.string.search)).put("clear", getString(R.string.controls_clear))
+                .put("query", query).put("focusResults", focusResults).put("editing", search.hasFocus()).put("empty", getString(R.string.museum_no_match));
+        org.json.JSONArray cards = new org.json.JSONArray();
+        if (index) {
+            for (Map.Entry<String,Integer> entry : HALL_NAMES.entrySet()) {
+                String id = entry.getKey(), key = "hall-" + id;
+                int count = 0;
+                org.json.JSONArray art = new org.json.JSONArray();
+                for (JSONObject record : catalogue.exhibits) {
+                    if (!id.equals(record.optString("hall"))) continue;
+                    count++;
+                    if (art.length() < 3) {
+                        int image = art(ArchiveCatalogue.shelf(record.optString("id")));
+                        if (image != 0) art.put(gallery.image(image));
+                    }
+                }
+                if (count == 0) continue;
+                cards.put(galleryItem(key, entry.getValue()).put("art", art).put("count", count));
+                gallery.route(key, () -> startActivity(intent(this, EXHIBITS).putExtra("hall", id)));
+            }
+        } else {
+            gallery.route("search", this::openHallSearch);
+            gallery.route("clear", () -> { search.setQuery("", false); closeHallSearch(true); });
+            for (JSONObject record : chronologicalExhibits()) {
+                if (!hall.equals(record.optString("hall"))) continue;
+                String id = record.optString("id"), key = "device-" + id, name = record.optString("device");
+                int shelf = ArchiveCatalogue.shelf(id);
+                if (shelf == 0) continue;
+                String year = catalogue.periods.optString(record.optString("year"), record.optString("year"));
+                String detail = record.optString("maker") + " · " + catalogue.countries.optString(record.optString("country"))
+                        + " · " + LibraryQuery.PLATFORMS[shelf];
+                if (matchesQuery(name + " " + year + " · " + detail)) {
+                    cards.put(new JSONObject().put("id", key).put("title", name).put("year", year)
+                            .put("detail", detail).put("art", gallery.image(art(shelf))));
+                    gallery.route(key, () -> {
+                        if (search.getVisibility() == View.VISIBLE) closeHallSearch(false);
+                        openExhibit(record);
+                    });
+                }
+            }
+        }
+        gallery.show(model.put("cards", cards));
     }
 
     private int japaneseCover() {
@@ -1034,6 +1113,15 @@ public final class ArchiveActivity extends AppCompatActivity {
         super.onDestroy();
     }
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        if (hallBrowser && search.hasFocus()) {
+            int key = event.getKeyCode();
+            if (key == KeyEvent.KEYCODE_BUTTON_B || key == KeyEvent.KEYCODE_BUTTON_A || key == KeyEvent.KEYCODE_ENTER
+                    || key == KeyEvent.KEYCODE_NUMPAD_ENTER || key == KeyEvent.KEYCODE_DPAD_CENTER) {
+                if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) closeHallSearch(key != KeyEvent.KEYCODE_BUTTON_B);
+                return true;
+            }
+            return super.dispatchKeyEvent(event);
+        }
         if (modern && event.getKeyCode() == KeyEvent.KEYCODE_BUTTON_B) {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) getOnBackPressedDispatcher().onBackPressed();
             return true;

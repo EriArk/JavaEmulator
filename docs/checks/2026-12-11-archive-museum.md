@@ -102,6 +102,14 @@ The combined tester was updated in place on Retroid. With 16:9, 4:3, square and 
 
 [Tour selector and itinerary on Retroid](../../screenshots/development/2026-12-11-archive/modern-guided-tours.webp)
 
+## Museum halls and device shelves
+
+Modern Museum uses the same nine halls and 89 exhibit records as Classic. The hall directory shows up to three illustrations from each collection and its size. Device cards retain the model, date, maker, country and platform. Search uses the original catalogue metadata, keeps the query while an exhibit is open and offers a clear action for an empty result.
+
+[Hall directory and smartphone exhibits on Retroid](../../screenshots/development/2026-12-11-archive/modern-museum-halls.webp)
+
+On the Retroid, filtering 17 smartphone exhibits to Nokia N-Gage kept its card width within 0.01 CSS pixels in portrait, 16:9, 4:3 and square layouts. The illustration used aspect-preserving scaling in all four. The controller opened the exhibit and Back restored the query and selection. All 91 platform-history JSON files in the tester matched the previous package byte for byte, including 712 localized articles. [Single N-Gage search result](../../screenshots/development/2026-12-11-archive/hall-search-n-gage.webp)
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The deeper Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.

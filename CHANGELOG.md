@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Browse Museum halls by device
+
+**Unreleased source and local Retroid tester.** Each Modern Museum hall shows device illustrations and its exhibit count. Open a hall to browse its exhibits in date order, filter the collection, or read the original device history. [Screenshots and device checks](docs/checks/2026-12-11-archive-museum.md#museum-halls-and-device-shelves)
+
 ## 2026-12-11 — Illustrated tour selection and itineraries
 
 **Unreleased source and local Retroid tester.** Modern Museum shows the three guided tours with themed covers and visit counts. Each tour opens its ordered list of exhibits. The organizer and calculator covers pair new editorial backgrounds with the credited device illustrations. [Device checks and screenshots](docs/checks/2026-12-11-archive-museum.md#tour-selection-and-itineraries)

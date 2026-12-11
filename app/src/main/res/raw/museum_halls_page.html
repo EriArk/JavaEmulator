@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="museum.css"><link rel="stylesheet" href="halls.css">
+<script defer src="navigation.js"></script><script defer src="halls.js"></script></head>
+<body><main><header>
+<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-6 9 6H3Zm2 11h14M7 12v5m5-5v5m5-5v5"/></svg>
+<h1 id="title"></h1><div class="hints"><span><kbd>A</kbd><span id="open"></span></span><span><kbd>B</kbd><span id="back"></span></span></div></header>
+<div id="tools" hidden><a id="search" href="open/search?focus=search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span></span></a><a id="clear" href="open/clear?focus=search" hidden></a></div>
+<div id="cards"></div><p id="empty" role="status" hidden></p></main></body></html>

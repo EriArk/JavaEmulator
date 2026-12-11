@@ -50,3 +50,22 @@ function museumKey(key) {
   if (best) selectItem(best);
 }
 document.addEventListener('pointerdown', () => document.body.classList.remove('pad'), {passive:true});
+
+let returnTarget;
+function restoreMuseumFocus() {
+  const target = document.getElementById(returnTarget);
+  if (target && document.body.classList.contains('pad') && !document.hidden) selectItem(target);
+}
+window.addEventListener('focus', () => requestAnimationFrame(restoreMuseumFocus));
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) requestAnimationFrame(restoreMuseumFocus);
+});
+document.addEventListener('click', event => {
+  const card = event.target.closest('a');
+  if (card) returnTarget = card.id;
+});
+function destination(id) {
+  const a = link(id, id);
+  a.href = 'open/'+encodeURIComponent(id)+'?focus='+encodeURIComponent(id);
+  return a;
+}

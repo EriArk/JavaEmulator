@@ -1,22 +1,4 @@
 'use strict';
-let returnTarget;
-function restoreTourFocus() {
-  const target = document.getElementById(returnTarget);
-  if (target && document.body.classList.contains('pad') && !document.hidden) selectItem(target);
-}
-window.addEventListener('focus', () => requestAnimationFrame(restoreTourFocus));
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) requestAnimationFrame(restoreTourFocus);
-});
-document.addEventListener('click', event => {
-  const card = event.target.closest('a');
-  if (card) returnTarget = card.id;
-});
-function destination(id) {
-  const a = link(id, id);
-  a.href = 'open/'+encodeURIComponent(id)+'?focus='+encodeURIComponent(id);
-  return a;
-}
 function renderMuseum(m) {
   const previous = document.activeElement.id;
   returnTarget = m.focus || previous || returnTarget;

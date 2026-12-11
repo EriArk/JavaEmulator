@@ -6,6 +6,8 @@ Short, readable historical portraits for AbyssME's platform gallery. The style i
 
 Layout changes use the authored headline and article in full in the selected language. The exhibit view reads the same record as the quick history card. Revise editorial copy only as a separate, explicitly requested edit.
 
+Keep device illustrations at their original aspect ratio. Filtering a shelf should preserve its column widths even for a single result. Check portrait, landscape, 4:3 and square layouts.
+
 **2026-12-04 inventory.** The NC1020 and Sharp Zaurus bring the gallery to 77 exhibits in eight languages (616 localized articles).
 
 **2026-12-03 inventory.** BBK A-Series brings the gallery to 75 exhibits in eight languages (600 localized articles).

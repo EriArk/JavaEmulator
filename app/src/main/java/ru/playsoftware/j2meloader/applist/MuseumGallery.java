@@ -30,7 +30,7 @@ final class MuseumGallery extends WebView {
     private JSONObject model;
 
     enum Page {
-        HOME("/museum.html"), EXHIBIT("/exhibit.html"), TOURS("/tours.html");
+        HOME("/museum.html"), EXHIBIT("/exhibit.html"), TOURS("/tours.html"), HALLS("/halls.html");
         final String path;
         Page(String path) { this.path = path; }
     }
@@ -54,6 +54,9 @@ final class MuseumGallery extends WebView {
                         case "/exhibit.html": return raw(R.raw.museum_exhibit_page, "text/html");
                         case "/exhibit.css": return raw(R.raw.museum_exhibit_style, "text/css");
                         case "/exhibit.js": return raw(R.raw.museum_exhibit_script, "application/javascript");
+                        case "/halls.html": return raw(R.raw.museum_halls_page, "text/html");
+                        case "/halls.js": return raw(R.raw.museum_halls_script, "application/javascript");
+                        case "/halls.css": return raw(R.raw.museum_halls_style, "text/css");
                         case "/navigation.js": return raw(R.raw.museum_navigation, "application/javascript");
                         case "/tours.html": return raw(R.raw.museum_tours_page, "text/html");
                         case "/tours.css": return raw(R.raw.museum_tours_style, "text/css");
@@ -121,7 +124,7 @@ final class MuseumGallery extends WebView {
     private void display() {
         if (loaded && model != null) {
             evaluateJavascript("renderMuseum(" + model.toString() + ")", null);
-            requestFocus();
+            if (!model.optBoolean("editing")) requestFocus();
         }
     }
     @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
