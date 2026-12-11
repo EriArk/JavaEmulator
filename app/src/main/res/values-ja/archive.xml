@@ -75,4 +75,6 @@
     <string name="download_unavailable">このバージョンでは利用できなくなりました。</string>
     <string name="download_remove">ダウンロードを削除</string>
     <string name="museum_read_note">解説を読む</string>
+    <string name="interface_appearance">外観</string>
+    <string name="interface_layout">画面レイアウト</string>
 </resources>

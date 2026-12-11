@@ -75,4 +75,6 @@
     <string name="download_unavailable">Este arquivo não está mais disponível para esta versão.</string>
     <string name="download_remove">Remover download</string>
     <string name="museum_read_note">Ler a nota</string>
+    <string name="interface_appearance">Aparência</string>
+    <string name="interface_layout">Interface</string>
 </resources>

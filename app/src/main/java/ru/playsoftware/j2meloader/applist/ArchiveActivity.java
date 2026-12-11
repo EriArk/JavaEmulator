@@ -76,6 +76,8 @@ public final class ArchiveActivity extends AppCompatActivity {
     private final Map<String, AppItem> ownedGames = new HashMap<>();
     private final List<Row> rows = new ArrayList<>();
     private ListView list;
+    private ModernHome museumHome;
+    private ArchiveCatalogue displayedMuseum;
     private SearchView search;
     private RowAdapter adapter;
     private LinearLayout root;
@@ -126,7 +128,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (EXHIBITS.equals(page) && HALL_NAMES.containsKey(hall)) title = HALL_NAMES.get(hall);
         if (JOURNAL.equals(page)) title = R.string.museum_journal;
         bar.addView(label(getString(title), 22, true), new LinearLayout.LayoutParams(0, -2, 1));
-        if (MUSEUM.equals(page)) {
+        boolean modernMuseum = MUSEUM.equals(page) && "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(this));
+        if (MUSEUM.equals(page) && !modernMuseum) {
             Button library = new Button(this);
             library.setText(R.string.system_library);
             library.setOnClickListener(v -> finish());
@@ -139,6 +142,10 @@ public final class ArchiveActivity extends AppCompatActivity {
             bar.addView(queue);
         }
         root.addView(bar);
+        if (modernMuseum) {
+            museumHome = new ModernHome(this);
+            root.addView(museumHome.selector(true, this::finish));
+        }
         search = new SearchView(this);
         search.setQueryHint(getString(R.string.search));
         search.setIconifiedByDefault(false);
@@ -189,6 +196,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         empty.setVisibility(View.GONE);
         root.addView(empty);
         root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
+        if (museumHome != null) {
+            list.setVisibility(View.GONE);
+            root.addView(museumHome, new LinearLayout.LayoutParams(-1, 0, 1));
+        }
         setContentView(root);
         if (saved != null) {
             awaitingDownload = saved.getString("awaitingDownload");
@@ -244,6 +255,28 @@ public final class ArchiveActivity extends AppCompatActivity {
                     openExhibit(catalogue.exhibits.get(new Random().nextInt(catalogue.exhibits.size()))));
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
             link(R.string.abyss_archive, ARCHIVE, android.R.drawable.ic_menu_save);
+            if (museumHome != null && displayedMuseum != catalogue) {
+                displayedMuseum = catalogue;
+                museumHome.clear();
+                if (!catalogue.exhibits.isEmpty()) {
+                    Row feature = rows.get(0);
+                    museumHome.feature(feature.title, feature.detail, feature.art, feature.open);
+                }
+                museumHome.section(R.string.museum_halls, () -> startActivity(intent(this, HALLS)));
+                for (Map.Entry<String,Integer> hall : HALL_NAMES.entrySet()) {
+                    for (JSONObject exhibit : catalogue.exhibits) {
+                        if (!hall.getKey().equals(exhibit.optString("hall"))) continue;
+                        museumHome.tile(getString(hall.getValue()), art(ArchiveCatalogue.shelf(exhibit.optString("id"))),
+                                null, () -> startActivity(intent(this, EXHIBITS).putExtra("hall", hall.getKey())));
+                        break;
+                    }
+                }
+                museumHome.section(R.string.abyss_museum, null);
+                for (Row row : rows) {
+                    if (row == rows.get(0) && !catalogue.exhibits.isEmpty() || row.title.equals(getString(R.string.museum_halls))) continue;
+                    museumHome.tile(row.title, row.art, null, row.open);
+                }
+            }
         } else if (MATERIALS.equals(page)) {
             add(getString(R.string.archive_check_now), getString(R.string.archive_revision, catalogue.revision),
                     android.R.drawable.ic_popup_sync, this::refresh);

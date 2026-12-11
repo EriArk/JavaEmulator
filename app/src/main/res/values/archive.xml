@@ -76,4 +76,8 @@
     <string name="download_unavailable">This item is no longer available for this build.</string>
     <string name="download_remove">Remove download</string>
     <string name="museum_read_note">Read exhibit note</string>
+    <string name="interface_appearance">Appearance</string>
+    <string name="interface_layout">Interface layout</string>
+    <string-array name="interface_layout_names" translatable="false"><item>Classic</item><item>Modern</item></string-array>
+    <string-array name="interface_layout_values" translatable="false"><item>classic</item><item>modern</item></string-array>
 </resources>

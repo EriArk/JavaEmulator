@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Choose Classic or Modern in Appearance
+
+**Unreleased source and local Retroid tester.** Modern introduces a paired Library and Museum home. Browse installed platforms and recent games, or open the featured exhibit and illustrated halls. Existing installations keep Classic on upgrade. Both layouts share the same game library and launcher settings. [Device checks and screenshots](docs/checks/2026-12-11-archive-museum.md#modern-home-and-layout-choice)
+
 ## 2026-12-11 — Restore Classic library navigation
 
 **Unreleased source and local Retroid tester.** Classic opens the library on a normal launcher start. Its title and original menu actions retain their familiar behavior. Museum and Archive are explicit destinations at the end of the menu. [Device check](docs/checks/2026-12-11-archive-museum.md#classic-library-navigation)

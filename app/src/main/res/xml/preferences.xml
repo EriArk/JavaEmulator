@@ -2,18 +2,20 @@
 <androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto" android:title="@string/settings_title">
 
-    <Preference android:key="pref_palette" android:title="@string/settings_visual_style"
-        android:icon="@drawable/ic_setting_theme" />
+    <PreferenceScreen android:key="layout" android:title="@string/interface_appearance"
+        android:icon="@drawable/ic_setting_theme">
+        <ListPreference android:key="pref_interface_layout" android:title="@string/interface_layout"
+            android:entries="@array/interface_layout_names" android:entryValues="@array/interface_layout_values"
+            app:useSimpleSummaryProvider="true" />
 
-    <Preference android:key="pref_language" android:title="@string/settings_language"
-        android:icon="@drawable/ic_baseline_tune_24" />
+        <Preference android:key="pref_palette" android:title="@string/settings_visual_style"
+            android:icon="@drawable/ic_setting_theme" />
 
-    <ListPreference android:key="pref_theme" android:title="@string/settings_brightness"
-        android:icon="@drawable/ic_setting_theme" android:defaultValue="system"
-        android:entries="@array/appearance_entries" android:entryValues="@array/appearance_values"
-        app:useSimpleSummaryProvider="true" />
+        <ListPreference android:key="pref_theme" android:title="@string/settings_brightness"
+            android:icon="@drawable/ic_setting_theme" android:defaultValue="system"
+            android:entries="@array/appearance_entries" android:entryValues="@array/appearance_values"
+            app:useSimpleSummaryProvider="true" />
 
-    <PreferenceScreen android:key="layout" android:title="@string/settings_layout_title" android:icon="@drawable/ic_baseline_tune_24">
         <SwitchPreferenceCompat android:key="pref_platform_launcher" android:defaultValue="true"
             android:title="@string/platform_show_startup" android:summary="@string/platform_startup_summary" />
         <Preference android:key="game_area_portrait" android:title="@string/settings_game_area_portrait_title" android:summary="Adjust the size and position of the playable area" />
@@ -25,6 +27,9 @@
             android:defaultValue="0" android:max="480" app:showSeekBarValue="true" app:updatesContinuously="true" />
         <Preference android:key="pref_reset_menu_margin" android:title="@string/settings_reset_menu_margin_title" />
     </PreferenceScreen>
+
+    <Preference android:key="pref_language" android:title="@string/settings_language"
+        android:icon="@drawable/ic_baseline_tune_24" />
 
     <PreferenceScreen android:key="library" android:title="@string/settings_library" android:icon="@drawable/ic_setting_folder">
         <Preference android:key="pref_library_storage" android:title="@string/settings_library_storage_title" android:summary="Move games, saves and virtual phones to internal storage or SD card" android:icon="@drawable/ic_setting_folder" />

@@ -48,8 +48,16 @@ On the Retroid Classic the **Museum content** page downloaded the 2,925-byte Pla
 
 The Museum and shared Archive can be opened explicitly from the Classic menu, after its original actions. The Classic title has its original role. Before the in-place update on Retroid, tapping the title opened Museum and set the old museumMode preference to true. With that preference retained, cold-launching the updated tester opened the platform library. Tapping the title left it there. The menu opened on its original actions, and scrolling revealed Museum and Archive. Eleven sampled save hashes matched before and after the update. This covers Classic navigation; the Modern Library/Museum selector is a separate deliverable.
 
+## Modern home and layout choice
+
+Settings → Appearance stores the layout separately from palette and brightness. An installation first opened after an in-place package update starts in Classic unless a layout was already selected. A fresh installation first opened before updating starts in Modern. The platform startup and empty-platform options retain their original meanings. Modern uses the existing game inventory, recent play records, device artwork, installers and exhibit data.
+
+On the Retroid Classic, the combined tester was updated in place. The upgrade initially selected Classic. Switched to Modern in Appearance, opened the Mophun shelf, switched to Museum and returned to Mophun with Boulder Dash selected. Switching back to Classic from settings kept the same shelf, selection and AMOLED palette. A cold launcher start while last in Modern Museum reopened Museum. The final tester was left on the Modern Library home. Eleven sampled saves matched before and after. [Modern Library](../../screenshots/development/2026-12-11-archive/modern-library.png) · [Modern Museum](../../screenshots/development/2026-12-11-archive/modern-museum.png)
+
+This check covers the two landing screens. The Museum guide, deeper Modern exhibit and Archive designs, and independent accent and lighting controls are still open.
+
 ## Scope of the release gate
 
-The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The approved Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.
+The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The deeper Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.
 
 Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. The shared download queue covers games, public app updates and exhibit notes. Private channel delivery remains outstanding. Do not release or close the three issues on the strength of these checks alone.

@@ -38,7 +38,10 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
 	@Override
 	public void onCreatePreferences(Bundle bundle, String rootKey) {
-		setPreferencesFromResource(R.xml.preferences, rootKey);
+        String selectedLayout = ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(requireContext());
+        setPreferencesFromResource(R.xml.preferences, rootKey);
+        androidx.preference.ListPreference interfaceLayout = findPreference(ru.playsoftware.j2meloader.ui.InterfaceLayout.KEY);
+        if (interfaceLayout != null) interfaceLayout.setValue(selectedLayout);
 		styleRows(getPreferenceScreen());
         for (String key : new String[]{ru.playsoftware.j2meloader.ui.MenuLayout.ORIENTATION, ru.playsoftware.j2meloader.ui.MenuLayout.MARGIN}) {
             Preference layout = findPreference(key);
