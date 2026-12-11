@@ -26,3 +26,17 @@ main{max-width:1050px;padding-bottom:18px}
  .itinerary #content{display:block}
  #stops{margin-top:5px}
 }
+[hidden]{display:none!important}
+#reader{max-width:42rem;margin:clamp(12px,3vh,32px) auto;padding:clamp(12px,3vw,28px);border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0}
+#reader>small{font-variant-numeric:tabular-nums;color:var(--accent)}
+#reader h2{margin:.5em 0;font-size:clamp(1.25rem,3vw,1.75rem)}
+#reader p{font-size:1.05rem;line-height:1.48;margin:.6em 0 1em}
+.device-links{display:flex;gap:6px;flex-wrap:wrap}
+.device-links a,#reader nav a{display:flex;align-items:center;gap:6px;min-height:44px;padding:.3em .55em;border-radius:6px;color:var(--accent)}
+.device-links img{width:3em;height:2.7em;object-fit:contain}
+#reader nav{display:flex;justify-content:space-between;gap:12px;margin-top:10px;border-top:1px solid var(--line)}
+#next{margin-inline-start:auto;text-align:end}
+#stops a[aria-current]{background:var(--surface);border-inline-start:3px solid var(--accent)}
+#stops span{margin-inline-start:auto;color:var(--accent)}
+
+#resume{padding:10px 12px;color:var(--accent);border-top:1px solid var(--line);font-weight:600}

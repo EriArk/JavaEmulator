@@ -23,7 +23,11 @@ function selectItem(node) {
 function museumKey(key) {
   document.body.classList.add('pad');
   const current = document.activeElement.closest('a');
-  if (!current) { const first = $('hero') || document.querySelector('a[href]'); if (first) selectItem(first); return; }
+  if (!current) { const first = document.querySelector('.hero[tabindex="0"]') || document.querySelector('a[href]'); if (first) selectItem(first); return; }
+  if (current.classList.contains('hero') && (key === 'left' || key === 'right')) {
+    shiftSlide(key === 'left' ? -1 : 1);
+    return;
+  }
   if (key === 'open') { current.click(); return; }
   const horizontal = key === 'left' || key === 'right';
   const sign = key === 'left' || key === 'up' ? -1 : 1;
@@ -34,7 +38,7 @@ function museumKey(key) {
   const footerTop = (document.querySelector('footer')?.getBoundingClientRect().top ?? innerHeight);
   let best = null, score = Infinity;
   for (const a of document.querySelectorAll('a[href]')) {
-    if (a === current) continue;
+    if (a === current || a.tabIndex < 0) continue;
     const r = a.getBoundingClientRect(), to = center(r);
     if (!r.width || !r.height) continue;
     if (current.closest('footer') && !a.closest('footer') && (horizontal || r.top >= footerTop)) continue;

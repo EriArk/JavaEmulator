@@ -82,4 +82,5 @@
     <string name="archive_system_description">Firmware und Laufzeitdateien</string>
     <string name="archive_recommended">Empfehlungen</string>
     <string name="modern_home">Start</string>
+    <string name="museum_continue_reading">Weiterlesen</string>
 </resources>

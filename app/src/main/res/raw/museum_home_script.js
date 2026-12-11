@@ -14,9 +14,7 @@ function renderMuseum(m) {
   document.title = 'AbyssME · ' + m.museum;
   for (const id of ['museum','mode','exploreTitle']) $(id).textContent = m.museum;
   $('library').querySelector('span').textContent = m.library;
-  $('hero').querySelector('img').src = 'art/' + m.banner;
-  $('hero').querySelector('small').textContent = m.tours;
-  $('hero').querySelector('strong').textContent = m.japan;
+  renderSlides(m);
   $('hallsTitle').textContent = m.hallsTitle; $('allHalls').textContent = m.all;
   for (const hall of m.halls) {
     const a = link(hall.id, hall.id); a.className = 'hall';
@@ -36,10 +34,56 @@ function renderMuseum(m) {
   }
   $('openHint').textContent = m.open; $('backHint').textContent = m.back;
   document.body.classList.toggle('pad', m.controller);
-  if (m.controller || m.focus) selectItem($(m.focus) || $('hero'));
+  if (m.controller || m.focus) selectItem($(m.focus) || currentSlide());
   dockObserver.observe(document.querySelector('footer'));
 }
 document.addEventListener('click', event => {
   const a = event.target.closest('a');
-  if (a && a.dataset.route === 'home') { event.preventDefault(); selectItem($('hero')); window.scrollTo(0,0); }
+  if (a && a.dataset.route === 'home') { event.preventDefault(); selectItem(currentSlide()); window.scrollTo(0,0); }
 });
+
+let deck = [], slide = 0, scrollTimer;
+function currentSlide() { return $('slides').children[slide]; }
+function shiftSlide(delta) {
+  const next = (slide + delta + deck.length) % deck.length;
+  showSlide(next, true);
+}
+function showSlide(index, move) {
+  const track = $('slides'), hadFocus = track.contains(document.activeElement);
+  const changed = slide !== index;
+  slide = index;
+  for (let i = 0; i < track.children.length; i++) {
+    track.children[i].tabIndex = i === slide ? 0 : -1;
+    track.children[i].setAttribute('aria-hidden', String(i !== slide));
+  }
+  if (move) track.scrollLeft = index * track.clientWidth;
+  $('slidePosition').textContent = (index + 1) + ' / ' + deck.length;
+  $('prevSlide').setAttribute('aria-label','‹ '+deck[(index+deck.length-1)%deck.length].title);
+  $('nextSlide').setAttribute('aria-label',deck[(index+1)%deck.length].title+' ›');
+  if (hadFocus) currentSlide().focus({preventScroll:true});
+  if (changed) location.href = 'open/feature-'+deck[index].id+'?focus='+currentSlide().id;
+}
+function renderSlides(m) {
+  deck = m.slides;
+  const track = $('slides');
+  track.replaceChildren();
+  for (const item of deck) {
+    const a = link('hero-'+item.id,item.id);
+    a.className = 'hero';
+    const copy = el('div'); copy.className = 'hero-copy';
+    copy.append(el('small',m.tours),el('strong',item.title));
+    a.append(picture(item.cover),copy); track.append(a);
+  }
+  slide = Math.max(0, deck.findIndex(t => t.id === m.featuredId));
+  showSlide(slide,true);
+  $('prevSlide').onclick = () => shiftSlide(-1);
+  $('nextSlide').onclick = () => shiftSlide(1);
+}
+$('slides').addEventListener('scroll', () => {
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => {
+    const track = $('slides');
+    if (track.clientWidth && deck.length) showSlide(Math.min(deck.length-1,Math.max(0,Math.round(track.scrollLeft / track.clientWidth))),false);
+  }, 90);
+},{passive:true});
+new ResizeObserver(() => { if (deck.length) $('slides').scrollLeft = slide * $('slides').clientWidth; }).observe($('slides'));

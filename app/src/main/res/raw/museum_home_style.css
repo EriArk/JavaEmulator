@@ -75,3 +75,11 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
 }
 @media(max-width:315px){.halls{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{width:100%}}
 @media(prefers-reduced-motion:no-preference){.hall img{transition:transform .15s}.hall:focus img{transform:scale(1.065)}}
+.featured{position:relative;min-width:0}
+#slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:15px;overscroll-behavior-x:contain}
+#slides::-webkit-scrollbar{display:none}
+#slides .hero{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+#slides .hero:focus-visible,body.pad #slides .hero:focus{outline-offset:-3px}
+.hero-copy{right:12px}
+.pager{position:absolute;z-index:2;right:6px;top:6px;display:flex;align-items:center;color:white;background:#17101dd9;border-radius:2em;font-size:.75rem;font-variant-numeric:tabular-nums}
+.pager button{color:inherit;background:none;border:0;min-width:40px;min-height:40px;font:1.35rem/1 system-ui;cursor:pointer}

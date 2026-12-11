@@ -3,6 +3,7 @@ package ru.playsoftware.j2meloader.applist;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
@@ -12,6 +13,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import org.json.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONException;
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
@@ -53,6 +56,9 @@ public final class ArchiveActivity extends AppCompatActivity {
     private TextView updateStatus;
     private Button checkUpdates;
     private boolean checkFailed;
+    private GuidedTours guidedTours;
+    private long featureSeed;
+    private String featuredTour;
     private int tour;
     private String region, hall;
     private static final String HALLS = "halls";
@@ -100,6 +106,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         AppPalette.apply(this);
         downloads = ArchiveDownloads.get(this, getPreferences(MODE_PRIVATE));
         if (saved == null) awaitingDownload = getIntent().getStringExtra("queuedInstall");
+        featureSeed = saved == null ? new Random().nextLong() : saved.getLong("featureSeed");
+        featuredTour = saved == null ? "" : saved.getString("featuredTour", "");
         page = getIntent().getStringExtra("page");
         tour = getIntent().getIntExtra("tour", 0);
         if (tour < 0 || tour >= ROUTES.length) tour = 0;
@@ -262,8 +270,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         worker.execute(() -> {
             try {
                 ArchiveCatalogue data = new ArchiveCatalogue(this);
+                GuidedTours routes = modern && (MUSEUM.equals(page) || TOURS.equals(page) || TOUR.equals(page)) ? new GuidedTours(this) : null;
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
+                    guidedTours = routes;
                     catalogue = data;
                     continueUpdateInstall();
                     if (GAMES.equals(page) || DOWNLOADS.equals(page)) readExternal();
@@ -279,6 +289,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (catalogue == null) return;
         busy.setVisibility(preparing || checkingInstaller || (GAMES.equals(page) && (installed == null || external == null)) ? View.VISIBLE : View.GONE);
         rows.clear();
+        if (gallery != null && (TOURS.equals(page) || TOUR.equals(page))) {
+            try { populateTours(); } catch (org.json.JSONException e) { fail(e); }
+            return;
+        }
         if (hallBrowser) {
             try { renderHallBrowser(false); } catch (org.json.JSONException e) { fail(e); }
             return;
@@ -444,10 +458,6 @@ public final class ArchiveActivity extends AppCompatActivity {
                         R.drawable.ic_modern_update, 0xff739ddd, this::refresh);
             }
         }
-        if (gallery != null && (TOURS.equals(page) || TOUR.equals(page))) {
-            try { populateTours(); }
-            catch (org.json.JSONException e) { fail(e); }
-        }
         empty.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
         adapter.notifyDataSetChanged();
         if (initialListFocus && !rows.isEmpty() && list.getVisibility() == View.VISIBLE) {
@@ -530,55 +540,133 @@ public final class ArchiveActivity extends AppCompatActivity {
         gallery.show(model.put("cards", cards));
     }
 
-    private int japaneseCover() {
-        boolean guide = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this).getBoolean("pref_museum_guide", true);
-        return guide ? R.drawable.museum_japanese_exhibition : R.drawable.museum_japanese_handsets;
+    private JSONObject tourCard(JSONObject tour) throws JSONException {
+        String id = tour.getString("id");
+        JSONArray stops = tour.getJSONArray("stops");
+        SharedPreferences journal = getSharedPreferences("museum-tours", MODE_PRIVATE);
+        int seen = 0;
+        for (int i = 0; i < stops.length(); i++)
+            if (journal.getBoolean(stops.getJSONObject(i).getString("id"), false)) seen++;
+        gallery.route(id, () -> startActivity(intent(this, TOUR).putExtra("routeId", id)));
+        return new JSONObject().put("id", id).put("title", guidedTours.title(tour))
+                .put("cover", gallery.image(guidedTours.cover(this, id))).put("seen", seen).put("count", stops.length());
     }
 
-    private void populateTours() throws org.json.JSONException {
-        boolean index = TOURS.equals(page);
-        JSONObject model = new JSONObject().put("index", index)
-                .put("title", getString(R.string.museum_tours)).put("visited", getString(R.string.museum_visited))
+    private void readStop(String tourId, String stopId, boolean replace) {
+        startActivity(intent(this, TOUR).putExtra("routeId", tourId).putExtra("stopId", stopId));
+        if (replace) finish();
+    }
+
+    private void populateTours() throws JSONException {
+        String groupId = getIntent().getStringExtra("groupId");
+        JSONObject group = guidedTours.groups.get(groupId);
+        JSONObject tour = guidedTours.tours.get(getIntent().getStringExtra("routeId"));
+        JSONObject model = new JSONObject().put("visited", getString(R.string.museum_visited))
                 .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back));
-        org.json.JSONArray covers = new org.json.JSONArray(), stops = new org.json.JSONArray();
-        for (int i = 0; i < ROUTES.length; i++) {
-            if (!index && i != tour) continue;
-            int cover = i == 0 ? japaneseCover() : i == 1 ? R.drawable.museum_tour_organizers : R.drawable.museum_tour_calculators;
-            org.json.JSONArray devices = new org.json.JSONArray();
-            int seen = 0;
-            for (String id : ROUTES[i]) {
-                if (visited(id)) seen++;
-                if (i > 0 && devices.length() < (i == 1 ? 2 : 3)) devices.put(gallery.image(art(ArchiveCatalogue.shelf(id))));
-            }
-            String key = "tour-" + i;
-            covers.put(galleryItem(key, TOUR_NAMES[i]).put("cover", gallery.image(cover)).put("devices", devices)
-                    .put("seen", seen).put("count", ROUTES[i].length));
-            if (index) {
-                final int route = i;
-                gallery.route(key, () -> startActivity(intent(this, TOUR).putExtra("tour", route)));
+        JSONArray cards = new JSONArray(), rows = new JSONArray();
+        model.put("covers", cards).put("stops", rows);
+        if (tour == null) {
+            tourDirectory(group, groupId, model, cards);
+        } else {
+            tourItinerary(tour, model, cards, rows);
+        }
+        gallery.show(model);
+    }
+
+    private void tourDirectory(JSONObject group, String groupId, JSONObject model, JSONArray cards) throws JSONException {
+        model.put("title", group == null ? getString(R.string.museum_tours) : guidedTours.title(group));
+        for (JSONObject section : guidedTours.groups.values()) {
+            String id = section.getString("id");
+            if (group != null && !id.equals(groupId)) continue;
+            for (JSONObject route : guidedTours.tours.values()) {
+                if (!id.equals(route.getString("group"))) continue;
+                JSONObject card = tourCard(route);
+                if (group == null) {
+                    card.put("id", id).put("title", guidedTours.title(section)).remove("seen");
+                    gallery.route(id, () -> startActivity(intent(this, TOURS).putExtra("groupId", id)));
+                    cards.put(card);
+                    break;
+                }
+                cards.put(card);
             }
         }
-        if (!index) {
-            for (int i = 0; i < rows.size(); i++) {
-                Row row = rows.get(i);
-                String key = "stop-" + i;
-                stops.put(new JSONObject().put("id", key).put("title", row.title).put("detail", row.detail)
-                        .put("art", gallery.image(row.art)));
-                gallery.route(key, row.open);
+    }
+
+    private void tourItinerary(JSONObject tour, JSONObject model, JSONArray cards, JSONArray rows) throws JSONException {
+        String id = tour.getString("id");
+        String selected = getIntent().getStringExtra("stopId");
+        SharedPreferences journal = getSharedPreferences("museum-tours", MODE_PRIVATE);
+        JSONArray stops = tour.getJSONArray("stops");
+        model.put("title", guidedTours.title(tour)).put("itinerary", true);
+        JSONObject card = tourCard(tour);
+        cards.put(card);
+        for (int i = 0; i < stops.length(); i++) {
+            JSONObject stop = stops.getJSONObject(i);
+            String key = stop.getString("id");
+            JSONObject copy = guidedTours.narration(stop);
+            JSONArray exhibits = stop.getJSONArray("exhibits");
+            if (key.equals(selected)) {
+                renderTourStop(model, stops, i, id, copy, exhibits);
+                journal.edit().putBoolean(key, true).putString("last-" + id, key).apply();
+                break;
+            }
+            JSONObject row = new JSONObject().put("id", key).put("title", copy.getString("title"))
+                    .put("number", i + 1).put("seen", journal.getBoolean(key, false))
+                    .put("art", gallery.image(art(ArchiveCatalogue.shelf(exhibits.getString(0)))));
+            rows.put(row);
+            gallery.route(key, () -> readStop(id, key, false));
+        }
+        model.put("last", journal.getString("last-" + id, ""))
+                .put("resume", getString(R.string.museum_continue_reading));
+    }
+
+    private void renderTourStop(JSONObject model, JSONArray stops, int i, String id,
+                                JSONObject copy, JSONArray exhibits) throws JSONException {
+        model.put("reading", true).put("heading", copy.getString("title"))
+                .put("narration", copy.getString("narration")).put("position", (i+1) + " / " + stops.length());
+        JSONArray links = new JSONArray();
+        for (int j = 0; j < exhibits.length(); j++) {
+            String ref = exhibits.getString(j);
+            for (JSONObject exhibit : catalogue.exhibits) if (ref.equals(exhibit.optString("id"))) {
+                String target = "device-" + ref;
+                links.put(new JSONObject().put("id", target).put("title", exhibit.getString("device"))
+                        .put("art", gallery.image(art(ArchiveCatalogue.shelf(ref)))));
+                gallery.route(target, () -> openExhibit(exhibit));
+                break;
             }
         }
-        gallery.show(model.put("covers", covers).put("stops", stops));
+        model.put("devices", links);
+        for (int step : new int[]{-1, 1}) {
+            int n = i + step;
+            if (n < 0 || n >= stops.length()) continue;
+            JSONObject adjacent = stops.getJSONObject(n);
+            String dest = adjacent.getString("id"), direction = step == 1 ? "next" : "previous";
+            model.put(direction, guidedTours.narration(adjacent).getString("title"));
+            gallery.route(direction, () -> readStop(id, dest, true));
+        }
+    }
+
+    private void featuredTours(JSONObject model) throws JSONException {
+        List<JSONObject> choices = new ArrayList<>(guidedTours.tours.values());
+        Collections.shuffle(choices, new Random(featureSeed));
+        JSONArray slides = new JSONArray();
+        for (JSONObject tour : choices.subList(0, Math.min(6, choices.size()))) {
+            JSONObject card = tourCard(tour);
+            String id = card.getString("id");
+            gallery.route("feature-" + id, () -> featuredTour = id);
+            slides.put(card);
+        }
+        model.put("slides", slides).put("featuredId", featuredTour);
     }
 
     private void populateGallery() throws org.json.JSONException {
         JSONObject data = new JSONObject().put("museum", getString(R.string.abyss_museum))
                 .put("library", getString(R.string.system_library)).put("tours", getString(R.string.museum_tours))
-                .put("japan", getString(R.string.museum_japan)).put("hallsTitle", getString(R.string.museum_halls))
+                .put("hallsTitle", getString(R.string.museum_halls))
                 .put("all", getString(R.string.library_all_generations)).put("month", getString(R.string.museum_featured))
-                .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back))
-                .put("banner", gallery.image(japaneseCover()));
+                .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back));
+        featuredTours(data);
         gallery.route("library", this::finish);
-        gallery.route(TOUR, () -> startActivity(intent(this, TOUR).putExtra("tour", 0)));
         org.json.JSONArray halls = new org.json.JSONArray();
         for (Map.Entry<String,Integer> hall : HALL_NAMES.entrySet()) {
             for (JSONObject exhibit : catalogue.exhibits) {
@@ -1096,6 +1184,8 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        out.putLong("featureSeed", featureSeed);
+        out.putString("featuredTour", featuredTour);
         if (gallery != null) gallery.save(out);
         if (list != null) {
             out.putString("search", query);

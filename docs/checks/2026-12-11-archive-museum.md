@@ -110,6 +110,14 @@ Modern Museum uses the same nine halls and 89 exhibit records as Classic. The ha
 
 On the Retroid, filtering 17 smartphone exhibits to Nokia N-Gage kept its card width within 0.01 CSS pixels in portrait, 16:9, 4:3 and square layouts. The illustration used aspect-preserving scaling in all four. The controller opened the exhibit and Back restored the query and selection. All 91 platform-history JSON files in the tester matched the previous package byte for byte, including 712 localized articles. [Single N-Gage search result](../../screenshots/development/2026-12-11-archive/hall-search-n-gage.webp)
 
+## Authored guided tours
+
+The complete offline catalogue supersedes the three-route prototype on the Modern screens. All 36 covers were checked in the locally installed combined ARM64 APK. Its bundled catalogue is byte-identical to the editorial source, with English and Russian narration verified against the six manuscripts. Other interface languages currently read the English narration. The editorial gameplay invitations and the six additional narrative translations are pending.
+
+On Retroid Pocket Classic, the Museum home showed six distinct cover illustrations, retained its selection on Back, and accepted a horizontal touch swipe and D-pad paging. Opening the focused cover led to its own itinerary. The same deck fitted portrait, landscape, 4:3 and square display overrides. Opening Microvision from the first authored stop and returning restored the reader. After advancing and a cold start, Continue reading reopened the Game & Watch stop. Eleven sampled game saves matched across the in-place update.
+
+[Retroid screenshots](../../screenshots/development/2026-12-11-archive/guided-tours-retroid.webp) · [All 36 covers](../../screenshots/development/2026-12-11-archive/guided-tour-covers.webp) · [Generation briefs](../../design-concepts/museum/tour-covers.md)
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The deeper Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.

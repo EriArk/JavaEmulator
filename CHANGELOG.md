@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Authored Museum tours and swipeable covers
+
+**Unreleased source and local Retroid tester.** Modern Museum now opens 36 illustrated offline routes with 216 authored stops across six sections. Swipe through six randomly selected covers on the Museum home, or browse by theme. Return from an exhibit or continue reading after restarting. The English and Russian manuscripts ship verbatim. [Artwork](screenshots/development/2026-12-11-archive/guided-tour-covers.webp) · [Device checks](docs/checks/2026-12-11-archive-museum.md#authored-guided-tours)
+
 ## 2026-12-11 — Browse Museum halls by device
 
 **Unreleased source and local Retroid tester.** Each Modern Museum hall shows device illustrations and its exhibit count. Open a hall to browse its exhibits in date order, filter the collection, or read the original device history. [Screenshots and device checks](docs/checks/2026-12-11-archive-museum.md#museum-halls-and-device-shelves)

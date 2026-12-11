@@ -6,12 +6,14 @@ def attributions = rootProject.file('design-concepts/platform-stickers/README.md
 def halls = rootProject.file('archive/platform-history/halls.json')
 def assetRoot = layout.buildDirectory.dir('generated/platformHistory/assets')
 def prepareHistory = tasks.register('preparePlatformHistory') {
-    inputs.files(records, vocabulary, attributions, halls)
+    def tours = rootProject.file('archive/guided-tours/catalog.json')
+    inputs.files(records, vocabulary, attributions, halls, tours)
     outputs.dir(assetRoot)
     doLast {
         def folder = new File(assetRoot.get().asFile, 'platform-history')
         project.delete(folder)
         folder.mkdirs()
+        project.copy { from tours; into new File(assetRoot.get().asFile, 'guided-tours') }
         new File(folder, 'localization.json').bytes = vocabulary.bytes
         def rows = attributions.readLines('UTF-8').findAll { it.startsWith('|') }
         def json = new groovy.json.JsonSlurper()
