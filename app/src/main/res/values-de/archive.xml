@@ -61,4 +61,7 @@
     <string name="museum_hall_education">Tragbare Lerncomputer</string>
     <string name="museum_hall_makers">Unabhängige Geräte und Eigenbauten</string>
     <string name="museum_hall_media">Medienspieler und Laufzeitumgebungen</string>
+    <string name="archive_resume">Download fortsetzen</string>
+    <string name="archive_install_later">Update gespeichert. Du kannst es später installieren.</string>
+    <string name="archive_download_again">Die Update-Datei ist unvollständig oder beschädigt. Lade sie erneut herunter.</string>
 </resources>

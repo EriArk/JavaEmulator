@@ -50,8 +50,10 @@ final class ArchiveUpdates {
         PackageInfo current = pm.getPackageInfo(context.getPackageName(), 0);
         if (!matches(context, update) || update.optLong("versionCode") <= current.getLongVersionCode())
             throw new IOException("This update is incompatible with the installed edition");
-        if (file.length() != update.optLong("size") || !SourceIdentity.sha256(file).equals(update.optString("sha256")))
-            throw new IOException("The APK does not match its signed catalogue entry");
+        if (file.length() != update.optLong("size") || !SourceIdentity.sha256(file).equals(update.optString("sha256"))) {
+            java.nio.file.Files.deleteIfExists(file.toPath());
+            throw new IOException(context.getString(ru.playsoftware.j2meloader.R.string.archive_download_again));
+        }
         PackageInfo candidate = pm.getPackageArchiveInfo(file.getAbsolutePath(), PackageManager.GET_SIGNING_CERTIFICATES);
         if (candidate == null || !current.packageName.equals(candidate.packageName)
                 || !signedBy(candidate, update.optString("certificate"))

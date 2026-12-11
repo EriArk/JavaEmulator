@@ -61,4 +61,7 @@
     <string name="museum_hall_education">Обучающие портативки</string>
     <string name="museum_hall_makers">Независимые и самодельные устройства</string>
     <string name="museum_hall_media">Медиаплееры и среды выполнения</string>
+    <string name="archive_resume">Продолжить загрузку</string>
+    <string name="archive_install_later">Обновление сохранено. Его можно установить позже.</string>
+    <string name="archive_download_again">Файл обновления повреждён или загружен не полностью. Скачайте его ещё раз.</string>
 </resources>

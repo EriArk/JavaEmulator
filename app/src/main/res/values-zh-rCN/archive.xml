@@ -61,4 +61,7 @@
     <string name="museum_hall_education">便携学习机</string>
     <string name="museum_hall_makers">独立开发与创客设备</string>
     <string name="museum_hall_media">媒体播放器与运行环境</string>
+    <string name="archive_resume">继续下载</string>
+    <string name="archive_install_later">更新已保存，可稍后安装。</string>
+    <string name="archive_download_again">更新文件不完整或已损坏。请重新下载。</string>
 </resources>

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Continue an Archive update after Android settings
+
+**Unreleased source and local tester.** Archive continues installation after Android grants permission. Returning without permission keeps the verified APK available for later installation, including offline. Verified the public ARMv7 upgrade and a Java ME saved position on Retroid. [Device evidence](docs/checks/2026-12-11-archive-museum.md#in-app-upgrade-on-retroid)
+
 ## 2026-12-11 — Museum halls and Archive updates
 
 **Unreleased app changes and live catalogue service.** Browse 89 exhibits in nine offline halls. Archive game rows show whether to install or play. The updates page shows the installed version, checks the signed online catalogue on demand and reports when the last check succeeded. [Checks and availability](docs/checks/2026-12-11-archive-museum.md)

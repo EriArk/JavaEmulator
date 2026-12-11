@@ -61,4 +61,7 @@
     <string name="museum_hall_education">Consolas educativas</string>
     <string name="museum_hall_makers">Dispositivos independientes y de creación propia</string>
     <string name="museum_hall_media">Reproductores y entornos multimedia</string>
+    <string name="archive_resume">Reanudar descarga</string>
+    <string name="archive_install_later">Actualización guardada. Puedes instalarla más tarde.</string>
+    <string name="archive_download_again">El archivo está incompleto o dañado. Descárgalo de nuevo.</string>
 </resources>

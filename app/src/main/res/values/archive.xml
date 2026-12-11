@@ -62,4 +62,7 @@
     <string name="museum_hall_education">Learning handhelds</string>
     <string name="museum_hall_makers">Independent and maker devices</string>
     <string name="museum_hall_media">Media players and runtimes</string>
+    <string name="archive_resume">Resume download</string>
+    <string name="archive_install_later">Update saved. You can install it later.</string>
+    <string name="archive_download_again">The update file is incomplete or damaged. Download it again.</string>
 </resources>

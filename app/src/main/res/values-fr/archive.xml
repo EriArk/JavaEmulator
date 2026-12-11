@@ -61,4 +61,7 @@
     <string name="museum_hall_education">Consoles éducatives</string>
     <string name="museum_hall_makers">Appareils indépendants et à fabriquer</string>
     <string name="museum_hall_media">Lecteurs multimédias et environnements logiciels</string>
+    <string name="archive_resume">Reprendre le téléchargement</string>
+    <string name="archive_install_later">Mise à jour enregistrée pour une installation ultérieure.</string>
+    <string name="archive_download_again">Le fichier est incomplet ou endommagé. Téléchargez-le à nouveau.</string>
 </resources>

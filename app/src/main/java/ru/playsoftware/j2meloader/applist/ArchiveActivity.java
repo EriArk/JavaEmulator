@@ -38,6 +38,12 @@ public final class ArchiveActivity extends AppCompatActivity {
     private static final int[] TOUR_NAMES = {R.string.museum_japan, R.string.museum_pda, R.string.museum_calc};
     private static final String UPDATES = "updates";
     private volatile boolean paused;
+    private static final int INSTALL_PERMISSION = 2;
+    private boolean waitingForPermission;
+    private boolean foreground;
+    private String requestedUpdate;
+    private Intent verifiedInstaller;
+    private boolean checkingInstaller;
     private boolean tester;
     private TextView updateStatus;
     private Button checkUpdates;
@@ -175,6 +181,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         setContentView(root);
         if (saved != null) {
             pendingGame = saved.getString("pendingGame");
+            requestedUpdate = saved.getString("requestedUpdate");
+            waitingForPermission = saved.getBoolean("waitingForPermission");
             query = saved.getString("search", "");
             search.setQuery(query, false);
         }
@@ -196,6 +204,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
                     catalogue = data;
+                    continueUpdateInstall();
                     if (GAMES.equals(page)) readExternal();
                     render();
                     if (pendingGame != null) {
@@ -211,7 +220,7 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void render() {
         if (catalogue == null) return;
-        busy.setVisibility(preparing || (GAMES.equals(page) && (installed == null || external == null)) ? View.VISIBLE : View.GONE);
+        busy.setVisibility(preparing || checkingInstaller || (GAMES.equals(page) && (installed == null || external == null)) ? View.VISIBLE : View.GONE);
         rows.clear();
         if (MUSEUM.equals(page)) {
             // Rotate among the full editorial catalogue offline. Keep one exhibit for the whole month.
@@ -228,7 +237,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
             link(R.string.abyss_archive, ARCHIVE, android.R.drawable.ic_menu_save);
         } else if (UPDATES.equals(page)) {
-            checkUpdates.setEnabled(!preparing);
+            checkUpdates.setEnabled(!preparing && requestedUpdate == null);
             long last = getPreferences(MODE_PRIVATE).getLong("lastCatalogueCheck", 0);
             String version = getString(R.string.archive_installed_version, ru.playsoftware.j2meloader.BuildConfig.VERSION_NAME);
             String checked = last == 0 ? "" : getString(R.string.archive_checked_at,
@@ -417,19 +426,31 @@ public final class ArchiveActivity extends AppCompatActivity {
         card.show();
     }
 
+    private File updateFolder(JSONObject update) {
+        return new File(getFilesDir(), "archive/updates/" + update.optString("sha256"));
+    }
+
     private void updateDialog(JSONObject update) {
-        if (preparing) return;
+        if (preparing || requestedUpdate != null) return;
+        File folder = updateFolder(update);
+        boolean downloaded = new File(folder, "update.apk").isFile();
+        boolean partial = new File(folder, "update.apk.part").length() > 0;
         new AlertDialog.Builder(this).setTitle(update.optString("version"))
                 .setMessage(update.optString("abi") + " · " + android.text.format.Formatter.formatFileSize(this, update.optLong("size")))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setNeutralButton(R.string.archive_notes, (d,w) -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(update.optString("notes")))))
-                .setPositiveButton(R.string.archive_download, (d,w) -> fetchUpdate(update)).show();
+                .setPositiveButton(downloaded ? R.string.install : partial ? R.string.archive_resume : R.string.archive_download,
+                        (d,w) -> {
+                            if (downloaded) {
+                                requestedUpdate = update.optString("sha256");
+                                continueUpdateInstall();
+                            } else fetchUpdate(update);
+                        }).show();
     }
 
     private void fetchUpdate(JSONObject update) {
-        File folder = new File(getFilesDir(), "archive/updates/" + update.optString("sha256"));
-        File apk = new File(folder, "update.apk");
-        if (!apk.isFile() && getPreferences(MODE_PRIVATE).getBoolean("unmetered", true)
+        File folder = updateFolder(update);
+        if (getPreferences(MODE_PRIVATE).getBoolean("unmetered", true)
                 && getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered()) {
             Toast.makeText(this, R.string.archive_need_wifi, Toast.LENGTH_LONG).show();
             return;
@@ -454,15 +475,71 @@ public final class ArchiveActivity extends AppCompatActivity {
                 Intent installer = ArchiveUpdates.installer(this, update, file);
                 runOnUiThread(() -> {
                     if (paused || isFinishing() || isDestroyed()) return;
-                    if (getPackageManager().canRequestPackageInstalls()) startActivity(installer);
-                    else new AlertDialog.Builder(this).setMessage(R.string.archive_install_permission)
-                            .setPositiveButton(android.R.string.ok, (d,w) -> startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))))
-                            .setNegativeButton(android.R.string.cancel,null).show();
+                    verifiedInstaller = installer;
+                    requestedUpdate = update.optString("sha256");
+                    continueUpdateInstall();
                 });
             } catch (java.util.concurrent.CancellationException ignored) {
                 // The next explicit download resumes the checksum-addressed partial file.
             } catch (Exception e) { runOnUiThread(() -> fail(e)); }
             finally { runOnUiThread(() -> { if (!isDestroyed()) { transfer.dismiss(); preparing = false; render(); } }); }
+        });
+    }
+
+    /** Only the digest survives Android settings or activity recreation. Resolve it against the signed feed again. */
+    private void continueUpdateInstall() {
+        if (!foreground || catalogue == null || requestedUpdate == null || waitingForPermission
+                || checkingInstaller || isFinishing() || isDestroyed()) return;
+        if (verifiedInstaller != null) {
+            Intent installer = verifiedInstaller;
+            verifiedInstaller = null;
+            try {
+                if (getPackageManager().canRequestPackageInstalls()) {
+                    requestedUpdate = null;
+                    startActivity(installer);
+                } else {
+                    waitingForPermission = true;
+                    Toast.makeText(this, R.string.archive_install_permission, Toast.LENGTH_LONG).show();
+                    startActivityForResult(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:" + getPackageName())), INSTALL_PERMISSION);
+                }
+            } catch (android.content.ActivityNotFoundException | SecurityException e) {
+                waitingForPermission = false;
+                requestedUpdate = null;
+                fail(e);
+            }
+            return;
+        }
+        String digest = requestedUpdate;
+        checkingInstaller = true;
+        render();
+        worker.execute(() -> {
+            try {
+                org.json.JSONArray updates = catalogue.feed.current().getJSONArray("updates");
+                JSONObject record = null;
+                for (int i = 0; i < updates.length(); i++) {
+                    JSONObject candidate = updates.getJSONObject(i);
+                    if (digest.equals(candidate.optString("sha256"))) { record = candidate; break; }
+                }
+                if (record == null) throw new IOException(getString(R.string.archive_no_update));
+                File file = new File(updateFolder(record), "update.apk");
+                Intent installer = ArchiveUpdates.installer(this, record, file);
+                runOnUiThread(() -> {
+                    if (isDestroyed() || isFinishing()) return;
+                    checkingInstaller = false;
+                    verifiedInstaller = installer;
+                    render();
+                    continueUpdateInstall();
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    if (isDestroyed() || isFinishing()) return;
+                    checkingInstaller = false;
+                    requestedUpdate = null;
+                    render();
+                    fail(e);
+                });
+            }
         });
     }
 
@@ -579,7 +656,14 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     @Override protected void onPostResume() {
         super.onPostResume();
+        foreground = true;
+        continueUpdateInstall();
         handOffPrepared();
+    }
+
+    @Override protected void onPause() {
+        foreground = false;
+        super.onPause();
     }
 
     private void handOffPrepared() {
@@ -596,6 +680,15 @@ public final class ArchiveActivity extends AppCompatActivity {
     }
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == INSTALL_PERMISSION && waitingForPermission) {
+            waitingForPermission = false;
+            if (!getPackageManager().canRequestPackageInstalls()) {
+                requestedUpdate = null;
+                Toast.makeText(this, R.string.archive_install_later, Toast.LENGTH_SHORT).show();
+            }
+            render();
+            continueUpdateInstall();
+        }
         if (request == 1 && result == RESULT_OK && data != null && data.hasExtra("systemShelf")) {
             setResult(result, data);
             finish();
@@ -606,6 +699,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (list != null) {
             out.putString("search", query);
             out.putString("pendingGame", pendingGame);
+            out.putString("requestedUpdate", requestedUpdate);
+            out.putBoolean("waitingForPermission", waitingForPermission);
             out.putInt("row", list.getFirstVisiblePosition());
             View first = list.getChildAt(0);
             out.putInt("top", first == null ? 0 : first.getTop());

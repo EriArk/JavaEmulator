@@ -61,4 +61,7 @@
     <string name="museum_hall_education">携帯学習機</string>
     <string name="museum_hall_makers">インディー・自作機器</string>
     <string name="museum_hall_media">メディアプレーヤーと実行環境</string>
+    <string name="archive_resume">ダウンロードを再開</string>
+    <string name="archive_install_later">更新ファイルを保存しました。後でインストールできます。</string>
+    <string name="archive_download_again">更新ファイルが不完全か破損しています。もう一度ダウンロードしてください。</string>
 </resources>

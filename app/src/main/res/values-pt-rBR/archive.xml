@@ -61,4 +61,7 @@
     <string name="museum_hall_education">Portáteis educativos</string>
     <string name="museum_hall_makers">Dispositivos independentes e artesanais</string>
     <string name="museum_hall_media">Reprodutores e ambientes multimídia</string>
+    <string name="archive_resume">Retomar download</string>
+    <string name="archive_install_later">Atualização salva para instalar depois.</string>
+    <string name="archive_download_again">O arquivo está incompleto ou danificado. Baixe novamente.</string>
 </resources>

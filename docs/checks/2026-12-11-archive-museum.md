@@ -24,8 +24,16 @@ The public HTTPS catalogue now serves signed revision 4, byte-identical to the r
 
 [Halls](../../screenshots/development/2026-12-11-archive/museum-halls.png) · [Games](../../screenshots/development/2026-12-11-archive/archive-games.png) · [Updates](../../screenshots/development/2026-12-11-archive/app-updates.png)
 
+## In-app upgrade on Retroid
+
+A temporary Android user started with an ARMv7 rehearsal build (public package ID and signing certificate, version code 337). A local Java ME test game, Grid Walk, wrote square 4 to its RMS record store after three Right presses. Archive offered the official 12.92 MB ARMv7 Beta 5 APK from the signed catalogue. Android settings opened after the download. Returning without granting permission left **Install** available on the saved update.
+
+With Wi-Fi off, tapping **Install**, enabling installation from AbyssME in Android settings and returning opened Android’s update confirmation automatically. After confirmation, Package Manager reported version code 338. Opening Grid Walk from the updated library restored square 4. The rehearsal package and temporary user were removed. Wi-Fi was restored and the owner’s combined tester updated in place; eleven sampled owner saves matched their original hashes. This exercised a real public-channel APK and Android installer. Private-channel distribution and ARM64 installer acceptance remain outstanding.
+
+[Android confirmation](../../screenshots/development/2026-12-11-archive/android-update-confirmation.png) · [Restored game](../../screenshots/development/2026-12-11-archive/restored-square.png)
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The approved Modern designs, guide, fuller content and signed exhibit deltas still need implementation and device acceptance.
 
-Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. A completed in-app upgrade through Android's installer, private channel delivery and full persistent cross-category download management are still outstanding. Do not release or close the three issues on the strength of these checks alone.
+Both **published Beta 5 APKs** were examined for hash, signing certificate, package name, version code, minimum SDK and ABI before recording them in the signed catalogue. App update discovery/verification code is present for the sideload flavor. Private channel delivery and full persistent cross-category download management are still outstanding. Do not release or close the three issues on the strength of these checks alone.
