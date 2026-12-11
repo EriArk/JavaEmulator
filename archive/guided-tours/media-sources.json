@@ -1,0 +1,2205 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "note": "Stop media resolves by stable exhibit ID. Existing images are already in the repository; external source photographs are selected by URL and rights status, not present as newly imported binary files. Keep rights-cleared locally packaged media offline; do not auto-download unreviewed references.",
+  "exhibits": {
+    "adobe-flash": {
+      "device": "Adobe Flash Player",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "adobe-flash"
+      },
+      "historicalSources": [
+        "https://www.adobe.com/products/flashplayer/end-of-life.html",
+        "https://ruffle.rs/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/adobeflash.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://www.adobe.com/products/flashplayer/end-of-life.html",
+          "creditAndTerms": "Original browser-window illustration",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "gameplayScreenshots": [
+        {
+          "path": "screenshots/development/2026-12-04-adobe-flash/canabalt.png",
+          "caption": "AbyssME development capture: Canabalt",
+          "evidence": "docs/checks/2026-12-04-adobe-flash.md",
+          "status": "existing repository capture; separate review before offline redistribution; never imply original-hardware footage"
+        }
+      ]
+    },
+    "arduboy": {
+      "device": "Arduboy / Arduboy FX",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "arduboy"
+      },
+      "historicalSources": [
+        "https://www.arduboy.com/blog/the-arduboy-history"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/arduboy.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Arduboy_transparent.png",
+          "creditAndTerms": "Drummyfish · CC0 1.0",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "atari-portfolio": {
+      "device": "Atari Portfolio",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "atari-portfolio"
+      },
+      "historicalSources": [
+        "https://www.homecomputermuseum.nl/en/collectie/atari/atari-portfolio/",
+        "https://www.atari-history.com/computers/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/portfolio.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Atari_Portfolio_Pocket_PC_-_1.jpg",
+          "creditAndTerms": "Felix Winkelnkemper · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "bada": {
+      "device": "Samsung Wave S8500",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "bada"
+      },
+      "historicalSources": [
+        "https://www.samsungmobilepress.com/articles/samsung-delivers-brilliant-new-smart-phone-experience-with-launch-of-samsung-wave",
+        "https://www.samsungmobilepress.com/articles/new-samsung-wave-family-smartphones-make-social-networking-and-apps-easy"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/bada.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Samsung_s8500.JPG",
+          "creditAndTerms": "Thomashangman · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "bb10": {
+      "device": "BlackBerry Z10",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "bb10"
+      },
+      "historicalSources": [
+        "https://github.com/blackberry/BB10-WebWorks-Framework",
+        "https://github.com/blackberry/BB10-WebWorks-Samples"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/bb10.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:BlackBerry_Z10.jpg",
+          "creditAndTerms": "Enrique Dans · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "bbk": {
+      "device": "BBK A-Series",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "bbk"
+      },
+      "historicalSources": [
+        "https://github.com/ThisBoringWorld/gam4980",
+        "https://github.com/AloysHF/BBKEmu/blob/f478c3d829059ef6d3c27c812da4abf5826abe1b/docs/GAME-COMPATIBILITY.md",
+        "https://detail.zol.com.cn/electronic_dictionary/index179888.shtml"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/bbk.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://detail.zol.com.cn/electronic_dictionary/index179888.shtml",
+          "creditAndTerms": "Original ImageGen illustration of the closed silver and charcoal 4988 dictionary.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "blackberry": {
+      "device": "BlackBerry Bold 9700",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "blackberry"
+      },
+      "historicalSources": [
+        "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000062/pr102109.htm",
+        "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000021/pr040109.htm"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/blackberry.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Blackberry_bold_9700.jpg",
+          "creditAndTerms": "Kpjas · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "gameplayScreenshots": [
+        {
+          "path": "screenshots/development/2026-12-04-shift-palm/shift-os7-race.jpg",
+          "caption": "AbyssME development capture: Need for Speed SHIFT, BlackBerry OS",
+          "evidence": "docs/checks/2026-12-04-shift-palm.md",
+          "status": "existing repository capture; separate review before offline redistribution; never imply original-hardware footage"
+        }
+      ]
+    },
+    "brew": {
+      "device": "HTC Smart",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "brew"
+      },
+      "historicalSources": [
+        "https://www.qualcomm.com/news/onq/2010/02/2009-was-year-smartphone-what-can-we-expect-moving-forward",
+        "https://www.qualcomm.com/news/releases/2010/01/market-launch-brew-mobile-platform-open-operating-system-be-accompanied"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/brew.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:HTC_Smart_01.jpg",
+          "creditAndTerms": "El Carlos · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "brick": {
+      "device": "E-23 Plus Mark II",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "brick"
+      },
+      "historicalSources": [
+        "https://github.com/mamedev/mame/blob/74875f30a743b98d01efeeae0c760b515f4d954b/src/mame/handheld/hh_ht11xx.cpp",
+        "https://github.com/azya52/BrickEmuPy/blob/07fca03ac50ce39e13190de4f058ed65d5b6af22/assets/E23PlusMarkII96in1.brick"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/brick-e23.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://github.com/azya52/BrickEmuPy/blob/07fca03ac50ce39e13190de4f058ed65d5b6af22/assets/E23PlusMarkII96in1.svg",
+          "creditAndTerms": "azya52 / BrickEmuPy · CC0-1.0 · Reduced LCD opacity",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "caanoo": {
+      "device": "Caanoo",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "caanoo"
+      },
+      "historicalSources": [
+        "https://www.gerwiki.de/_media/caanoo_usermanual_v.1.0_eng.pdf",
+        "https://www.retroguru.com/xump/",
+        "https://ris.utwente.nl/ws/portalfiles/portal/253066749/Zaggl_2020_The_dynamics_of_openness_and_the_ro.pdf"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/caanoo.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:CAANOO.jpg",
+          "creditAndTerms": "Elvis untot · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "casio-fx9860g": {
+      "device": "Casio fx-9860G",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "casio-fx9860g"
+      },
+      "historicalSources": [
+        "https://support.casio.com/pdf/004/9860G_Addin_install_E.pdf",
+        "https://edu.casio.com/products/graphic/fx9860g2/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/casio.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Casio_9860GII.jpg",
+          "creditAndTerms": "Thirdechelon, CC BY-SA 3.0. Cropped and background removed. The sticker retains the same license.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "casio-prizm": {
+      "device": "Casio Prizm / fx-CG",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "casio-prizm"
+      },
+      "historicalSources": [
+        "https://edu.casio.com/products/graphic/fxcg50/",
+        "https://github.com/joserodpt/emuCasioCalc"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/prizm.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Casio_fx-CG50_Front.jpg",
+          "creditAndTerms": "Quinticdot, CC BY 4.0. Cropped and background removed.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "coolbar": {
+      "device": "Coolbar / CBE",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "coolbar"
+      },
+      "historicalSources": [
+        "https://docs.libretro.com/library/coolbaremu/",
+        "https://gddhy.net/2021/jiu-ji-bo-wu-guan-ni-cai-i9/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/coolbar.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://gddhy.net/2021/jiu-ji-bo-wu-guan-ni-cai-i9/",
+          "creditAndTerms": "Original generated illustration of the black and silver touch handset.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "cybiko": {
+      "device": "Cybiko Classic",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "cybiko"
+      },
+      "historicalSources": [
+        "https://artsandculture.google.com/asset/electronic-toy-cybiko-cybiko-inc/mQE1DEDqIvmXmw?hl=en",
+        "https://en.wikipedia.org/wiki/Cybiko"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/cybiko.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Cybiko.jpg",
+          "creditAndTerms": "Der Sascha · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "danger": {
+      "device": "T-Mobile Sidekick II",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "danger"
+      },
+      "historicalSources": [
+        "https://github.com/mondain/hiptop/tree/e5a0f2b617b266eb9faacf10c36c6db93f7d5d70/sdk/examples",
+        "https://github.com/EriArk/JavaEmulator/issues/80"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/danger.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:SidekickII.jpg",
+          "creditAndTerms": "Mediaguru at English Wikipedia · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "didj": {
+      "device": "LeapFrog Didj",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "didj"
+      },
+      "historicalSources": [
+        "https://t7.leapfrog.com/images/d/Didj.pdf",
+        "https://github.com/vs-sr-dev/didjemu/blob/cbc47ea9d3e99a0610e1849ef0bd9f85bbf30565/docs/DIDJ_PLATFORM.md"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/didj.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:LeapFrog_Didj.jpg",
+          "creditAndTerms": "Illustration adapted with ImageGen from Nilloch’s photograph, CC BY-SA 4.0.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "dingoo-a320": {
+      "device": "Dingoo A320",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "dingoo-a320"
+      },
+      "historicalSources": [
+        "https://en.wikipedia.org/wiki/Dingoo_A320",
+        "https://github.com/AloysHF/DingooEmu"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/dingoo.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Dingoo_A320_White.jpg",
+          "creditAndTerms": "User:NZeemin · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "doja": {
+      "device": "NEC N503i",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "doja"
+      },
+      "historicalSources": [
+        "https://www.docomo.ne.jp/english/binary/pdf/service/developer/make/content/iappli/technical_data/doja/jguideforDoJa3_0_E.pdf",
+        "https://github.com/hectormoralespiloni/DoJa-1942",
+        "https://www.docomo.ne.jp/english/binary/pdf/corporate/technology/rd/technical_journal/bn/vol10_4/vol10_4_051en.pdf"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/doja.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:N503i.jpg",
+          "creditAndTerms": "Ocdp · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "preferredPhoto": {
+        "file": "N503i.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:N503i.jpg",
+        "author": "Ocdp",
+        "license": "CC0-1.0",
+        "subject": "NTT DoCoMo NEC N503i",
+        "rightsPageChecked": "2026-12-11",
+        "status": "rights checked on source page; binary not yet imported"
+      }
+    },
+    "epoch": {
+      "device": "Epoch Game Pocket Computer",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "epoch"
+      },
+      "historicalSources": [
+        "https://miniarcade.com/epoch/pgc.php",
+        "https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=gamepock"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/epoch.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Epoch-Game-Pocket-Computer-FL.jpg",
+          "creditAndTerms": "Evan-Amos · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "espboy": {
+      "device": "ESPboy (Little Game Engine)",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "espboy"
+      },
+      "historicalSources": [
+        "https://certification.oshwa.org/ru000001.html",
+        "https://community.espboy.com/t/espboy-description-and-discussion/20",
+        "https://www.espboy.com/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/espboy.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://github.com/ESPboy-edu/ESPboy_EBT_Tracker/blob/88ee4c03215066a0a0f4bcbc2c75406eff0a6b91/ESPboy2_EBT_Tracker_look.png",
+          "creditAndTerms": "Cropped to the acrylic housing. The source project identifies its license as WTFPL.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "exen": {
+      "device": "In-Fusio ExEn",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "exen"
+      },
+      "historicalSources": [
+        "https://github.com/zdiemer/exen-reloaded",
+        "https://github.com/mohamedahmed166e/my-mre-emulator"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/exen.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Sagem_myx-6.JPG",
+          "creditAndTerms": "User:Thelb4 · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "explorer": {
+      "device": "Leapster Explorer",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "explorer"
+      },
+      "historicalSources": [
+        "https://t7.leapfrog.com/images/p/parent-guide-leapster-explorer-hw_39100.pdf",
+        "https://leapfrog.happyfox.com/kb/article/217-2292/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/explorer.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://t7.leapfrog.com/images/p/parent-guide-leapster-explorer-hw_39100.pdf",
+          "creditAndTerms": "Original device illustration generated with ImageGen.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "ezplus": {
+      "device": "Casio A3012CA",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "ezplus"
+      },
+      "historicalSources": [
+        "https://www.kddi.com/english/corporate/news_release/archive/2001/0625/",
+        "https://www.kddi.com/english/corporate/news_release/archive/2002/0311/index2.html"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/ezplus.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Au_A3012CA.jpg",
+          "creditAndTerms": "machiro · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "firefox-os": {
+      "device": "ZTE Open",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "firefox-os"
+      },
+      "historicalSources": [
+        "https://blog.mozilla.org/en/mozilla/mozilla-and-partners-prepare-to-launch-first-firefox-os-smartphones/",
+        "https://blog.mozilla.org/press/2013/02/firefox-os-expansion/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/firefox.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:ZTE_Open_mobile_phone_with_home_screen_of_Firefox_OS_v1.0.0B02.png",
+          "creditAndTerms": "Bakkedal · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "gamate": {
+      "device": "Bit Corporation Gamate",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "gamate"
+      },
+      "historicalSources": [
+        "https://www.computinghistory.org.uk/det/47352/Bitcorp-Gamate/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gamate.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Gamate.jpg",
+          "creditAndTerms": "Miguel Durán · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "gamebuino": {
+      "device": "Gamebuino Classic",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "gamebuino"
+      },
+      "historicalSources": [
+        "https://gamebuino.com/gamebuino-classic",
+        "https://github.com/Gamebuino/Gamebuino-Classic"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gamebuino.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://shop.gamebuino.com/en/consoles/8-gamebuino-console-3770023699013.html",
+          "creditAndTerms": "Generated transparent illustration, front view with the original controls and housing.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "gamebuino-meta": {
+      "device": "Gamebuino META",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "gamebuino-meta"
+      },
+      "historicalSources": [
+        "https://gamebuino.com/",
+        "https://github.com/Gamebuino/Gamebuino-META"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gamebuinometa.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://github.com/aoneill01/gamebuino-emulator/blob/9631729a59f630973f0752a61010dab9104ad4c8/dist/console2.png",
+          "creditAndTerms": "Andy O’Neill · MIT",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "gamecom": {
+      "device": "Game.com",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "gamecom"
+      },
+      "historicalSources": [
+        "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/tiger/gamecom.cpp",
+        "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg",
+        "https://obsoletemedia.org/game-com/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gamecom.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg",
+          "creditAndTerms": "Evan-Amos · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "preferredPhoto": {
+        "file": "Tiger-Game-Com-FL.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg",
+        "author": "Evan-Amos",
+        "license": "Public domain (author dedication)",
+        "subject": "Tiger Game.com front",
+        "rightsPageChecked": "2026-12-11",
+        "status": "rights checked on source page; binary not yet imported"
+      }
+    },
+    "gameking": {
+      "device": "TimeTop GameKing",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "gameking"
+      },
+      "historicalSources": [
+        "https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=gameking",
+        "https://github.com/mamedev/mame/blob/master/src/mame/handheld/gameking.cpp"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gameking.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Gameking_I.jpg",
+          "creditAndTerms": "Sickertus (talk) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "gamewatch": {
+      "device": "Game & Watch Donkey Kong II",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "gamewatch"
+      },
+      "historicalSources": [
+        "https://commons.wikimedia.org/wiki/File:Nintendo_Game_%26_Watch_-_Donkey_Kong_II.jpg",
+        "https://github.com/libretro/gw-libretro/blob/91d599b951e7bfe7e040347f58667cba20074adc/games/dkong2/main.lua",
+        "https://nintendogameandwatch.com/about/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gamewatch.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nintendo_Game_%26_Watch_-_Donkey_Kong_II.jpg",
+          "creditAndTerms": "Nintendo Corporation, Limited (costruttore/ produttore/ progettista), Miyamoto Shigeru (designer) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "preferredPhoto": {
+        "file": "Game&watch-donkey-kong-2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Game%26watch-donkey-kong-2.jpg",
+        "author": "Evan-Amos",
+        "license": "Public domain (author dedication)",
+        "subject": "Donkey Kong II dual-screen handheld",
+        "rightsPageChecked": "2026-12-11",
+        "status": "rights checked on source page; binary not yet imported"
+      },
+      "gameplayScreenshots": [
+        {
+          "path": "screenshots/development/2026-12-04-gamewatch/donkey-kong-retroid.jpg",
+          "caption": "AbyssME development capture: Coleco Donkey Kong tabletop; NOT Nintendo Donkey Kong II",
+          "evidence": "docs/checks/2026-12-04-coleco.md",
+          "status": "existing repository capture; separate review before offline redistribution; never imply original-hardware footage"
+        }
+      ]
+    },
+    "gemei-a330": {
+      "device": "Gemei A330",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "gemei-a330"
+      },
+      "historicalSources": [
+        "https://minexew.github.io/2023/05/24/ga330emu.html",
+        "https://github.com/AloysHF/DingooEmu"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gemei.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://handheldsarena.com/devices/gemei/a330/",
+          "creditAndTerms": "Original illustration from model reference; re-lit and isolated.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "gizmondo": {
+      "device": "Tiger Telematics Gizmondo",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "gizmondo"
+      },
+      "historicalSources": [
+        "https://www.sec.gov/Archives/edgar/data/1065581/000126967805000204/tiger10q033105.txt",
+        "https://www.sec.gov/Archives/edgar/data/1065581/000126967805000239/tiger10q093005.txt",
+        "https://www.gamespress.com/pl/Gizmondo-Launch-Brings-Londons-West-End-to-a-Standstill"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gizmondo.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Gizmondo.jpg",
+          "creditAndTerms": "Evan-Amos · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "gnex": {
+      "device": "GVM / GNEX",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "gnex"
+      },
+      "historicalSources": [
+        "https://github.com/kosooyoul/gnex-push-stone",
+        "https://github.com/ALEXGREENCH/KPEX100-Reunion/blob/main/doc/gvm-gnex-lineage.md",
+        "https://game.donga.com/22554/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gnex.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://m.bunjang.co.kr/products/445396097",
+          "creditAndTerms": "Original illustration from model reference; re-lit and isolated.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "gp2x": {
+      "device": "GP2X F100",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "gp2x"
+      },
+      "historicalSources": [
+        "https://www.cl.cam.ac.uk/~mr10/GP2X.html",
+        "https://www.gp2x.dev/",
+        "https://www.retroguru.com/xump/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gp2x.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:GP2X_01.JPG",
+          "creditAndTerms": "Kozuch · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "gp32": {
+      "device": "GamePark GP32",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "gp32"
+      },
+      "historicalSources": [
+        "https://gamesdb.launchbox-app.com/platforms/details/135-gamepark-gp32",
+        "https://github.com/gameblabla/gp32emu"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/gp32.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Gp32.jpg",
+          "creditAndTerms": "Original uploader was Taras at en.wikipedia · [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "hartung": {
+      "device": "Hartung Game Master",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "hartung"
+      },
+      "historicalSources": [
+        "https://en.wikipedia.org/wiki/Game_Master_%28console%29",
+        "https://www.vgdb.co/platforms/hartung-game-master",
+        "https://www.rfgeneration.com/PHP/gethwinfo.php?ID=E-096-H-00011-A"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/hartung.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Game-master-console-image.png",
+          "creditAndTerms": "Achitchcock · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "iphone-os": {
+      "device": "Apple iPhone (first generation)",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "iphone-os"
+      },
+      "historicalSources": [
+        "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+        "https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/iphone.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Original_iPhone_docked.jpg",
+          "creditAndTerms": "Andrew from London, UK · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "java-me": {
+      "device": "Nokia 6230",
+      "historyRecord": {
+        "path": "archive/platform-history/01-public.json",
+        "id": "java-me"
+      },
+      "historicalSources": [
+        "https://www.globenewswire.com/news-release/2003/10/28/1846253/0/en/Nokia-6230-classic-design-and-advanced-functionality-for-mobile-professionals.html",
+        "https://museumofeveryth.ing/mobilephones/nokia-6230-2003/"
+      ],
+      "illustration": {
+        "path": "app/src/main/res/drawable-nodpi/sticker_java.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nokia_6230_Black.jpg",
+          "creditAndTerms": "Xjanp70 at Czech Wikipedia · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "preferredPhoto": {
+        "file": "Nokia 6230 Black.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Nokia_6230_Black.jpg",
+        "author": "Xjanp70 at Czech Wikipedia",
+        "license": "Public domain (author dedication)",
+        "subject": "Nokia 6230",
+        "rightsPageChecked": "2026-12-11",
+        "status": "rights checked on source page; binary not yet imported"
+      }
+    },
+    "jsky": {
+      "device": "Sharp J-SH51",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "jsky"
+      },
+      "historicalSources": [
+        "https://www.itmedia.co.jp/mobile/0203/08/n_j1.html",
+        "https://www.itmedia.co.jp/mobile/0204/12/n_jjava_3.html"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/jsky.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:J-SH51.JPG",
+          "creditAndTerms": "ひおお · [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "kaios": {
+      "device": "Nokia 8110 4G",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "kaios"
+      },
+      "historicalSources": [
+        "https://www.hmd.com/en_int/nokia-8110-4g"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/kaios.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nokia_8110_4G.png",
+          "creditAndTerms": "Amanz · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "leapster": {
+      "device": "LeapFrog Leapster",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "leapster"
+      },
+      "historicalSources": [
+        "https://github.com/mamedev/mame/blob/b3e964c2f12e78b6ab250a69f21bca74beec4f3a/src/mame/leapfrog/leapster.cpp",
+        "https://commons.wikimedia.org/wiki/File:LeapFrog_Leapster-0593.jpg",
+        "https://www.sec.gov/Archives/edgar/data/1138951/000119312504018516/dex991.htm",
+        "https://artsandculture.google.com/asset/electronic-game-leapster-leapfrog-enterprises-inc/xAHRlnuCZZmF2A?hl=en"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/leapster.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:LeapFrog_Leapster-0593.jpg",
+          "creditAndTerms": "Raimond Spekking · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "maemo": {
+      "device": "Nokia N900",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "maemo"
+      },
+      "historicalSources": [
+        "https://wiki.maemo.org/Nokia_N900",
+        "https://sailfishos.org/info/",
+        "https://github.com/EriArk/JavaEmulator/issues/78"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/maemo.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nokia_N900,_type_RX-51-7969.jpg",
+          "creditAndTerms": "Raimond Spekking · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "makecode": {
+      "device": "Adafruit PyBadge",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "makecode"
+      },
+      "historicalSources": [
+        "https://www.adafruit.com/product/4200",
+        "https://arcade.makecode.com/hardware/adding"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/makecode.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://github.com/microsoft/pxt-arcade/blob/d33d588c5969b2d378dfbd071a603c3f067e2b13/docs/static/hardware/pybadge.jpg",
+          "creditAndTerms": "Adafruit hardware, MakeCode Arcade reference. ImageGen cutout of the front of the board.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "meego": {
+      "device": "Nokia N9",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "meego"
+      },
+      "historicalSources": [
+        "https://wiki.maemo.org/Nokia_N9",
+        "https://sailfishos.org/info/",
+        "https://github.com/EriArk/JavaEmulator/issues/78"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/meego.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nokia_N9.jpg",
+          "creditAndTerms": "Animist · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "mega-duck": {
+      "device": "Mega Duck / Cougar Boy",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "mega-duck"
+      },
+      "historicalSources": [
+        "https://www.ithistory.org/hardware/mega-duck",
+        "https://en.wikipedia.org/wiki/Mega_Duck"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/megaduck.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Mega-Duck-Handheld-FL.jpg",
+          "creditAndTerms": "Evan-Amos · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "microvision": {
+      "device": "Milton Bradley Microvision",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "microvision"
+      },
+      "historicalSources": [
+        "https://github.com/mamedev/mame/blob/master/src/mame/miltonbradley/microvision.cpp",
+        "https://github.com/mamedev/mame/blob/master/hash/microvision.xml",
+        "https://www.computinghistory.org.uk/det/60105/Microvision/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/microvision.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Milton-Bradley-Microvision-Handheld-FL.jpg",
+          "creditAndTerms": "Evan-Amos · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "preferredPhoto": {
+        "file": "MicroVision handheld console.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:MicroVision_handheld_console.jpg",
+        "author": "Studio Alijn",
+        "license": "CC0-1.0",
+        "subject": "Console with Duel and BlockBuster cartridges",
+        "rightsPageChecked": "2026-12-11",
+        "status": "rights checked on source page; binary not yet imported"
+      }
+    },
+    "mophun": {
+      "device": "Sony Ericsson T610",
+      "historyRecord": {
+        "path": "archive/platform-history/01-public.json",
+        "id": "mophun"
+      },
+      "historicalSources": [
+        "https://www.mobilephonemuseum.com/phone-detail/sony-ericsson-t610",
+        "https://www.ericsson.com/en/about-us/history/products/the-telephones/sony-ericsson-t610-from-2003"
+      ],
+      "illustration": {
+        "path": "app/src/main/res/drawable-nodpi/sticker_mophun.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:SonyEricsson_T610_AluminumHaze_front.jpg",
+          "creditAndTerms": "Episteme · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "mre": {
+      "device": "Nokia 215 (representative handset)",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "mre"
+      },
+      "historicalSources": [
+        "https://news.microsoft.com/source/2015/01/05/meet-the-new-nokia-215-microsofts-most-affordable-internet-ready-phone/",
+        "https://github.com/gtrxAC/peanut.vxp"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/mre.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nokia215front_3530.jpg",
+          "creditAndTerms": "Túrelio · [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "mrp": {
+      "device": "Mythroad / Sky-Mobi MRP",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "mrp"
+      },
+      "historicalSources": [
+        "https://www.sec.gov/Archives/edgar/data/1500252/000095012311028529/h04940exv99w1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1500252/000095012311007604/h04820exv99w1.htm"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/mrp.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://www.36kr.com/p/2318699829314183",
+          "creditAndTerms": "Original illustration from model reference; re-lit and isolated.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "n-gage": {
+      "device": "Nokia N-Gage",
+      "historyRecord": {
+        "path": "archive/platform-history/01-public.json",
+        "id": "n-gage"
+      },
+      "historicalSources": [
+        "https://wakkatobakka.github.io/ngage-archive/history/index.html",
+        "https://www.rcrwireless.com/20040414/archived-articles/nokia-releases-n-gage-qd"
+      ],
+      "illustration": {
+        "path": "app/src/main/res/drawable-nodpi/sticker_ngage.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nokia-NGage-LL.png",
+          "creditAndTerms": "Evan-Amos · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "preferredPhoto": {
+        "file": "Nokia-NGage-LL.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Nokia-NGage-LL.jpg",
+        "author": "Evan-Amos",
+        "license": "Public domain (author dedication)",
+        "subject": "Original Nokia N-Gage",
+        "rightsPageChecked": "2026-12-11",
+        "status": "rights checked on source page; binary not yet imported"
+      }
+    },
+    "newton": {
+      "device": "Newton MessagePad",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "newton"
+      },
+      "historicalSources": [
+        "https://www.si.edu/object/apple-newton-messagepad-model-h1000%3Anmah_552319",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co409514/apple-newton-messagepad-with-case"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/newton.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Apple_Newton-IMG_0454-cropped.jpg",
+          "creditAndTerms": "Rama & Musée Bolo · [CC BY-SA 2.0 fr](https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "nokiageos": {
+      "device": "Nokia 9000 Communicator",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "nokiageos"
+      },
+      "historicalSources": [
+        "https://bluewaysw.github.io/pcgeos/Devices/Nokia9000/ngrabbag.html",
+        "https://www.mgroeber.de/nokia.html",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8439032/nokia-9000-communicator-mobile-phone",
+        "https://ithistory.org/hardware/nokia-9000-communicator"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/n9000.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nokia_Communicator_9000_Opened_01.jpg",
+          "creditAndTerms": "textlad · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "nspire": {
+      "device": "TI-Nspire CX II CAS",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "nspire"
+      },
+      "historicalSources": [
+        "https://education.ti.com/en/products/calculators/graphing-calculators/ti-nspire-cx-ii-cas",
+        "https://www.ticalc.org/pub/nspire/lua/games/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/nspire.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:TiNspireCXiiCAS.jpg",
+          "creditAndTerms": "Prezi2, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Background removed, cropped and resized. The derivative uses the same license.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "gameplayScreenshots": [
+        {
+          "path": "screenshots/development/2026-12-04-nspire/tetris.png",
+          "caption": "AbyssME development capture: colour Tetris",
+          "evidence": "docs/checks/2026-12-04-nspire.md",
+          "status": "existing repository capture; separate review before offline redistribution; never imply original-hardware footage"
+        }
+      ]
+    },
+    "palm-os": {
+      "device": "Palm III",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "palm-os"
+      },
+      "historicalSources": [
+        "https://www.homecomputermuseum.nl/en/collectie/3com/3com-palm-iii/",
+        "https://arstechnica.com/gadgets/2024/04/palm-os-and-the-devices-that-ran-it-an-ars-retrospective/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/palm.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Palm_III_24.jpg",
+          "creditAndTerms": "No machine-readable author provided. Museo8bits assumed (based on copyright claims). · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "palm-webos": {
+      "device": "Palm Pre",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "palm-webos"
+      },
+      "historicalSources": [
+        "https://www.palminfocenter.com/news/9666/palm-announces-the-palm-webos/",
+        "https://www.eetimes.com/palms-pre-and-webos/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/webos.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Palm_Pre.jpg",
+          "creditAndTerms": "James Whatley · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "pewpew": {
+      "device": "PewPew Lite FeatherWing",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "pewpew"
+      },
+      "historicalSources": [
+        "https://pewpew.readthedocs.io/en/latest/pewpewlite/hardware.html",
+        "https://pewpew.readthedocs.io/en/latest/pewpew10/hardware.html",
+        "https://github.com/pypewpew/game-snake",
+        "https://certification.oshwa.org/ch000013.html"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/pewpew.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://github.com/pypewpew/pewpew/blob/4d3036f74d92f02ab050f89cbdd8bfb1aba347e3/docs/pewpewlite/pew.svg",
+          "creditAndTerms": "Radomir Dopieralski · CC BY-SA 4.0 · resized from the hardware illustration",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "picopad": {
+      "device": "PicoPad",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "picopad"
+      },
+      "historicalSources": [
+        "https://github.com/Pajenicko/Picopad",
+        "https://github.com/MakerClassCZ/picogame"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/picopad.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "private"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://github.com/Pajenicko/Picopad/blob/main/hardware/images/picopad.jpg",
+          "creditAndTerms": "Manufacturer photograph of the RP2040 board, private build.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "picosystem": {
+      "device": "Pimoroni PicoSystem",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "picosystem"
+      },
+      "historicalSources": [
+        "https://github.com/pimoroni/picosystem",
+        "https://shop.pimoroni.com/products/picosystem"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/picosystem.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://shop.pimoroni.com/products/picosystem",
+          "creditAndTerms": "AbyssME illustration generated with ImageGen from the product reference.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "piece": {
+      "device": "Aquaplus P/ECE",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "piece"
+      },
+      "historicalSources": [
+        "https://aquaplus.jp/piece/spec.html",
+        "https://docs.libretro.com/library/piece/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/piece.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Piece_PME-001.jpg",
+          "creditAndTerms": "Noische · [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "playdate": {
+      "device": "Playdate",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "playdate"
+      },
+      "historicalSources": [
+        "https://play.date/",
+        "https://sdk.play.date/inside-playdate/",
+        "https://panic.com/blog/playdate/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/playdate.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Playdate_front-view.png",
+          "creditAndTerms": "Louiemantia · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "pmb887x": {
+      "device": "Siemens S65",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "pmb887x"
+      },
+      "historicalSources": [
+        "https://github.com/siemens-mobile-hacks/pmb887x-emu",
+        "https://mobile.softpedia.com/phones/Siemens/Siemens-CX70.shtml"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/pmb.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Siemens_S65_AF.jpg",
+          "creditAndTerms": "Afrank99 · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "pocket-pc": {
+      "device": "HP iPAQ h4150",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "pocket-pc"
+      },
+      "historicalSources": [
+        "https://www.golem.de/0310/28031.html",
+        "https://www.itmedia.co.jp/mobile/articles/0401/29/news061.html"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/pocketpc.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:HP_iPAQ_h4150,_front_view.png",
+          "creditAndTerms": "Yuri Litvinenko · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "pokitto": {
+      "device": "Pokitto",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "pokitto"
+      },
+      "historicalSources": [
+        "https://www.pokitto.com/",
+        "https://makerfaire.com/maker/entry/pokitto-a-diy-game-console-60070/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/pokitto.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Pokitto_transparent.png",
+          "creditAndTerms": "Drummyfish · CC0 1.0",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "psion3": {
+      "device": "Psion Series 3",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "psion3"
+      },
+      "historicalSources": [
+        "https://collection.sciencemuseumgroup.org.uk/objects/co410080/psion-series-3-1991",
+        "https://www.computinghistory.org.uk/det/57141/Psion-Series-3/",
+        "https://www.davros.org/psion/psionics/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/psion3.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Psion_Series_3a.jpg",
+          "creditAndTerms": "User Puffball on en.wikipedia · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "rzone": {
+      "device": "R-Zone HeadGear",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "rzone"
+      },
+      "historicalSources": [
+        "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/rzone.cpp",
+        "https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/rzone.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg",
+          "creditAndTerms": "Evan-Amos · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "sailfish": {
+      "device": "Jolla Phone",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "sailfish"
+      },
+      "historicalSources": [
+        "https://sailfishos.org/info/",
+        "https://blog.jolla.com/happy-birthday-jolla-phone/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/sailfish.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Jolla_phone_white_top_right_02.jpg",
+          "creditAndTerms": "Erik Lundin · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "snowfish": {
+      "device": "SnowFish / STEP",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "snowfish"
+      },
+      "historicalSources": [
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=2465635&stockid=002231",
+        "https://jingyan.baidu.com/article/e73e26c0ce691624adb6a7dc.html"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/snowfish.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://github.com/AloysHF/SnowFishEmu/blob/5c6a3c8948d5687fd217300320e125909866059d/res/logo.png",
+          "creditAndTerms": "Upstream emulator logo, trimmed and scaled for the private build. The handset is an illustration.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "spmp8000": {
+      "device": "Letcool N350JP",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "spmp8000"
+      },
+      "historicalSources": [
+        "https://archive.org/details/LetCoolN350JPpreloadedgames",
+        "https://archive.org/details/SP3052",
+        "https://handheldsarena.com/devices/letcool/n350jp/",
+        "https://github.com/EriArk/JavaEmulator/issues/143"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/spmp8000.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://github.com/AloysHF/SPMP8000Emu/blob/cca775bd98e820a42d8d917cd062414d79a58b76/docs/devices/N350JP.jpg",
+          "creditAndTerms": "Generated illustration for the private shelf",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "star": {
+      "device": "Fujitsu F-01A",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "star"
+      },
+      "historicalSources": [
+        "https://info.archives.global.fujitsu/jp/news/2008/11/5-1.html",
+        "https://book.mynavi.jp/files/user/support/pc/star/",
+        "https://www.docomo.ne.jp/english/binary/pdf/corporate/technology/rd/technical_journal/bn/vol10_4/vol10_4_051en.pdf"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/star.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:F-01A.jpg",
+          "creditAndTerms": "本人撮影 · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "supervision": {
+      "device": "Watara Supervision",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "supervision"
+      },
+      "historicalSources": [
+        "https://en.wikipedia.org/wiki/Watara_Supervision"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/supervision.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Watara-Supervision-Tilted.jpg",
+          "creditAndTerms": "Evan-Amos · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "symbian": {
+      "device": "Nokia 6600",
+      "historyRecord": {
+        "path": "archive/platform-history/01-public.json",
+        "id": "symbian"
+      },
+      "historicalSources": [
+        "https://museumofeveryth.ing/mobilephones/nokia-6600-2003/",
+        "https://www.nokiamuseum.net/nokia-6600---2003"
+      ],
+      "illustration": {
+        "path": "app/src/main/res/drawable-nodpi/sticker_symbian.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nokia_6600_transparent.png",
+          "creditAndTerms": "Drummyfish · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "tamagotchi": {
+      "device": "Tamagotchi P1 / P2",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "tamagotchi"
+      },
+      "historicalSources": [
+        "https://github.com/jcrona/tamalib/tree/ce304d55f9a73c60232ce3f552e7983db3fa399c",
+        "https://tamagotchi-official.com/us/series/original/",
+        "https://tamagotchi-official.com/jp/history/",
+        "https://www.bandainamco.co.jp/en/ir/library/2026_feature_07.html"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/tamagotchi.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Tamagotchi_0124_ubt.jpeg",
+          "creditAndTerms": "Tomasz Sienicki [user: tsca, mail: tomasz.sienicki at gmail.com] · [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "thumby": {
+      "device": "Original Thumby",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "thumby"
+      },
+      "historicalSources": [
+        "https://tinycircuits.com/products/thumby",
+        "https://www.indiegogo.com/en/projects/tinycircuits/thumby-the-tiny-playable-keychain"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/thumby.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Teal_Thumby_Front.png",
+          "creditAndTerms": "Mbrickn · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · Cropped to the device housing",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "thumby-color": {
+      "device": "Thumby Color",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "thumby-color"
+      },
+      "historicalSources": [
+        "https://tinycircuits.com/products/thumby-color",
+        "https://tinycircuits.com/blogs/news/thumby-color-kickstarter-is-here"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/thumby_color.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://tinycircuits.com/products/thumby-color",
+          "creditAndTerms": "Generated device illustration based on the manufacturer’s photograph",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "tigerlcd": {
+      "device": "Batman: The Animated Series",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "tigerlcd"
+      },
+      "historicalSources": [
+        "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/hh_sm510.cpp#L11224-L11305",
+        "https://handheldempire.com/game.jsp?game=1673",
+        "https://code198x.com/vault/companies/tiger-electronics/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/tigerlcd.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "private"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://adb.arcadeitalia.net/media/mame.current/cabinets/tbatmana.png",
+          "creditAndTerms": "Arcade Database / progetto-SNAPS cabinet photograph. Private test artwork, public redistribution unconfirmed.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "tiny-arcade": {
+      "device": "Tiny Arcade",
+      "historyRecord": {
+        "path": "archive/platform-history/06-maker-handhelds.json",
+        "id": "tiny-arcade"
+      },
+      "historicalSources": [
+        "https://tinycircuits.com/products/tinyarcade",
+        "https://learn.tinycircuits.com/Kits/Tiny-Arcade-All-Games/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/tinyarcade.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://tinycircuits.com/products/tinyarcade",
+          "creditAndTerms": "Generated device illustration",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "tizen": {
+      "device": "Samsung Z1",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "tizen"
+      },
+      "historicalSources": [
+        "https://api.samsungmobilepress.com/press-releases/samsung-unveils-the-samsung-z1-the-first-tizen-powered-smartphone-for-indian-consumers",
+        "https://github.com/TizenTeam/tizen2048",
+        "https://github.com/vikramdattu/PacMan",
+        "https://news.samsung.com/global/samsung-z1-makes-strong-statement-in-indian-market"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/tizen.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Samsung_Z1.png",
+          "creditAndTerms": "AnVuong1222004 (11) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "vsmile": {
+      "device": "VTech V.Smile Cyber Pocket",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "vsmile"
+      },
+      "historicalSources": [
+        "https://www.vtech.com/en/press_release/2008/vtech-launches-2008-product-line-with-focus-on-high-tech-creativity-and-motion-activated-play/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/vsmile.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:V.Smile_Cyber_Pocket_WP_20221020_09_59_00_Pro.jpg",
+          "creditAndTerms": "Miguel Durán, Museo8bits · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "wipi-skvm": {
+      "device": "Samsung Anycall Yuna's Haptic (representative)",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "wipi-skvm"
+      },
+      "historicalSources": [
+        "https://www.yna.co.kr/view/AKR20090522178300017",
+        "https://www.yna.co.kr/view/AKR20080704182300003"
+      ],
+      "illustration": {
+        "path": "app/src/main/res/drawable-nodpi/sticker_wipi.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Anycall_Yuna%27s_Haptic.jpg",
+          "creditAndTerms": "Ha98574 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "wiz": {
+      "device": "GP2X Wiz",
+      "historyRecord": {
+        "path": "archive/platform-history/04-handhelds-a.json",
+        "id": "wiz"
+      },
+      "historicalSources": [
+        "https://www.gp2x.dev/",
+        "https://www.fumi2kick.com/gp2xwiz/",
+        "https://www.retroguru.com/xump/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/wiz.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Gp2xwiz.jpg",
+          "creditAndTerms": "vxv · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "wp7": {
+      "device": "Nokia Lumia 800",
+      "historyRecord": {
+        "path": "archive/platform-history/02-phone-runtimes.json",
+        "id": "wp7"
+      },
+      "historicalSources": [
+        "https://news.microsoft.com/source/2010/08/16/with-xbox-live-and-a-blockbuster-title-lineup-windows-phone-7-marks-a-new-era-in-mobile-gaming/",
+        "https://blogs.windows.com/devices/2011/10/26/nokia-lumia-800-preview/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/wp7.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Nokia_Lumia_800_front.jpg",
+          "creditAndTerms": "Petar Milošević · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "wqx": {
+      "device": "Wenquxing NC1020",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "wqx"
+      },
+      "historicalSources": [
+        "https://ad4.sina.com.cn/ads/ggv/ggv-0330index.htm",
+        "https://github.com/Wang-Yue/NC1020",
+        "https://github.com/AloysHF/WQXEmu/tree/285211bb4fe1e9a23e16c49d06151012c7de7628"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/wqx.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://github.com/AloysHF/WQXEmu/blob/285211bb4fe1e9a23e16c49d06151012c7de7628/res/NC1020.png",
+          "creditAndTerms": "Original ImageGen illustration of the open NC1020.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "gameplayScreenshots": [
+        {
+          "path": "screenshots/development/2026-12-04-wqx/golden-heroes.png",
+          "caption": "AbyssME development capture: Golden Heroes",
+          "evidence": "docs/checks/2026-12-04-wqx.md",
+          "status": "existing repository capture; separate review before offline redistribution; never imply original-hardware footage"
+        }
+      ]
+    },
+    "zaurus": {
+      "device": "Sharp Zaurus SL-C3000",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "zaurus"
+      },
+      "historicalSources": [
+        "https://www.trisoft.de/en_slc3000.htm",
+        "https://www.trisoft.de/en_c3000howto.htm",
+        "https://github.com/roge-rm/frond/tree/v0.21.0"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/zaurus.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://www.trisoft.de/pics/slc3000_4.jpg",
+          "creditAndTerms": "Generated illustration based on the open silver handheld.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "zeebo": {
+      "device": "Zeebo",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "zeebo"
+      },
+      "historicalSources": [
+        "https://www.qsound.com/library/2009/spotlights/Zeebo_Apr2009.pdf",
+        "https://commons.wikimedia.org/wiki/File:Zeebo-Real_Console.jpg",
+        "https://www.gamedeveloper.com/game-platforms/interview-making-plans-for-zeebo",
+        "https://gamesbeat.com/zeebo-ships-game-consoles-to-stores-in-brazil/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/zeebo.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Zeebo-Real_Console.jpg",
+          "creditAndTerms": "CrazySpy (talk) · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    },
+    "zodiac": {
+      "device": "Zodiac",
+      "historyRecord": {
+        "path": "archive/platform-history/03-pocket-computers.json",
+        "id": "zodiac"
+      },
+      "historicalSources": [
+        "https://www.khronos.org/assets/uploads/news/articles/TechWatch_03-28-05.pdf",
+        "https://www.pocketdimension.com/",
+        "https://www.gamespot.com/articles/tapwave-terminates-zodiac/1100-6129949/",
+        "https://www.palminfocenter.com/news/5898/more-on-the-tapwave-zodiac/"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/zodiac.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Tapwave-Zodiac2-FL.jpg",
+          "creditAndTerms": "Evan-Amos · Public domain",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ],
+      "preferredPhoto": {
+        "file": "Tapwave-Zodiac2-FL.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Tapwave-Zodiac2-FL.jpg",
+        "author": "Evan-Amos",
+        "license": "Public domain (author dedication)",
+        "subject": "Tapwave Zodiac 2 front",
+        "rightsPageChecked": "2026-12-11",
+        "status": "rights checked on source page; binary not yet imported"
+      }
+    },
+    "zune": {
+      "device": "Microsoft Zune HD",
+      "historyRecord": {
+        "path": "archive/platform-history/05-handhelds-b.json",
+        "id": "zune"
+      },
+      "historicalSources": [
+        "https://wiki.zune.moe/device/",
+        "https://archive.org/details/zune-hd-homebrew-gen-4"
+      ],
+      "illustration": {
+        "path": "design-concepts/platform-stickers/zune.webp",
+        "kind": "existing reference-based illustration; not a photograph",
+        "credits": "design-concepts/platform-stickers/README.md",
+        "availability": "repository path from history record"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Zune_HD.jpg",
+          "creditAndTerms": "Deggle, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Background removed, cropped and resized.",
+          "status": "reference selected from repository sticker credits; recheck original rights before copying"
+        }
+      ]
+    }
+  }
+}
