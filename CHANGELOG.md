@@ -13,7 +13,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-11 — Museum collection, Archive editions and menu audio
 
-**Unreleased source and local combined tester.** The Museum includes the LavaX exhibit, the owner's revised histories, regional and decade browsing, seven credited device photographs and an optional guide. Appearance has custom accents, lighting levels and independent menu music and effects. The Archive shows game edition details and recognizes installed Thumby scripts by their original digest. Its signed baseline adds Donut Clicker. [Device checks and screenshots](docs/checks/2026-12-11-release-preparation.md)
+**Unreleased source and local combined tester.** The Museum includes the LavaX exhibit, the owner's revised histories, regional and decade browsing, seven credited device photographs and an optional guide. Appearance has custom accents, lighting levels and independent menu music and effects. The Archive shows game edition details and recognizes installed Thumby scripts by their original digest. Its signed baseline adds Donut Clicker. Game editions have original game artwork and source links. Guided tours include eight languages and sources for each stop. Daily update checks are optional. [Device checks and screenshots](docs/checks/2026-12-11-release-preparation.md)
 
 ## 2026-12-11 — Return to Museum from the final tour stop
 

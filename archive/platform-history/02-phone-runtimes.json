@@ -353,27 +353,27 @@
         },
         "es": {
           "headline": "Sprites de recreativa en un teléfono",
-          "article": "Cuando J-PHONE introdujo su propio servicio Java en 2001, ofrecía a los desarrolladores funciones dedicadas de sprite y gráficos en lugar de depender únicamente del Java móvil estándar. El Sharp J-SH51 de 2002 pertenecía a la siguiente generación de estos dispositivos, con una pantalla de color y comunicación por paquete. El soporte de J-PHONE para sprite gráficos atraía a los juegos de estilo arcade, mientras que su trabajo inicial con MascotCapsule llevaba personajes tridimensionales a pantallas pequeñas. Un teléfono móvil comenzaba a parecerse a un pequeño armario de arcade."
+          "article": "En 2001, J-PHONE estrenó un servicio Java con funciones propias para dibujar gráficos y mover sprites. Los programadores podían ir más allá de lo que ofrecía Java móvil de serie. El Sharp J-SH51, de 2002, ya tenía pantalla en color y comunicación por paquetes. Los sprites atrajeron juegos de estilo recreativo, y los primeros trabajos con MascotCapsule llevaron personajes tridimensionales a esas pantallas diminutas. El teléfono empezaba a parecerse a una recreativa de bolsillo."
         },
         "pt-BR": {
           "headline": "Sprites de fliperama no celular",
-          "article": "Quando J-PHONE introduziu seu próprio serviço Java em 2001, ele deu aos desenvolvedores funções dedicadas de sprite e gráficos ao invés de depender apenas do Java móbil padrão. O Sharp J-SH51 de 2002 pertenceu à próxima geração destes handsets, com uma tela colorida e comunicação packet. O suporte de J-PHONE para sprite graphics atraiu jogos arcade-style, enquanto seu trabalho inicial com MascotCapsule trouxe caracteres tridimensional para displays tiny. Um telefone celular estava começando a se parecer com um gabinete miniatura arcade."
+          "article": "Em 2001, a J-PHONE lançou um serviço Java com funções próprias para desenhar gráficos e movimentar sprites. Os desenvolvedores podiam ir além dos recursos do Java móvel padrão. O Sharp J-SH51, de 2002, já trazia tela colorida e comunicação por pacotes. Os sprites atraíram jogos no estilo dos fliperamas. Com as primeiras experiências da J-PHONE com o MascotCapsule, personagens tridimensionais chegaram à telinha. O celular começava a lembrar um fliperama em miniatura."
         },
         "fr": {
           "headline": "Des sprites d’arcade sur téléphone",
-          "article": "Lorsque J-PHONE a introduit son propre service Java en 2001, il a offert aux développeurs des fonctions de sprite et de graphisme dédiées au lieu de s'appuyer uniquement sur le Java mobile standard. Le Sharp J-SH51 de 2002 appartenait à la prochaine génération de ces portables, avec un écran couleur et une communication par packet. Le support de J-PHONE pour les graphismes sprite a attiré les jeux d'arcade, tandis que ses premiers travaux avec MascotCapsule ont apporté des personnages tridimensionnels à de petits écrans. Un téléphone mobile commençait à ressembler à un cabinet miniature d'arcade."
+          "article": "En 2001, J-PHONE a lancé son propre service Java. Des fonctions graphiques dédiées, notamment pour les sprites, permettaient d’aller au-delà du Java mobile standard. Le Sharp J-SH51 de 2002 appartenait à la génération suivante, avec écran couleur et transmission par paquets. Les sprites ont attiré les jeux de type arcade. Les premiers travaux de J-PHONE avec MascotCapsule ont même amené des personnages en trois dimensions sur ces petits écrans. Le téléphone commençait à ressembler à une borne d’arcade miniature."
         },
         "de": {
           "headline": "Arcade-Sprites auf dem Handy",
-          "article": "Als J-PHONE im Jahr 2001 seinen eigenen Java Service einführte, bot es Entwicklern dedizierte Sprite und Grafikfunktionen anstatt sich nur auf Standard Java zu verlassen. Der Sharp J-SH51 von 2002 gehörte zur nächsten Generation dieser Handsets, mit einem Farbbildschirm und Paketkommunikation. J-PHONEs Unterstützung für Sprite Grafik faszinierte Arcade-Stil Spiele, während seine frühe Arbeit mit MascotCapsule dreidimensionale Zeichen in kleine Displays brachte. Ein Mobiltelefon begann zu einem Miniatur Arcade Cabinet zu ähneln."
+          "article": "Als J-PHONE 2001 seinen Java-Dienst einführte, konnten Entwickler neben den üblichen Funktionen von mobilem Java auch eigene Grafik- und Sprite-Funktionen des Anbieters nutzen. Das Sharp J-SH51 von 2002 gehörte bereits zur nächsten Generation mit Farbdisplay und paketbasierter Datenübertragung. Die Sprites machten das Telefon für Arcade-Spiele interessant. Aus der frühen Arbeit mit MascotCapsule kamen sogar dreidimensionale Figuren auf die kleinen Bildschirme. Das Handy begann, einem winzigen Spielautomaten zu ähneln."
         },
         "ja": {
           "headline": "携帯電話でアーケードのスプライトを",
-          "article": "2001年にJ-PHONEが自身のJavaサービスを導入すると、開発者に標準モバイルJavaに頼らず、スプリットやグラフィック機能を提供するようになった。 2002年のシャープJ-SH51はカラースクリーンとパケット通信を搭載したハンドセットの次世代にあたる。 J-PHONEのスプリットグラフィック支援はアーケードゲームを引き付け、初期のMascotCapsuleは三次元キャラクターを小さなディスプレイに持ち込み、携帯電話はミニアークデカールのようなものになり始めた。"
+          "article": "2001年にJ-PHONEが始めたJavaサービスでは、標準的な携帯向けJavaに加え、スプライトや描画の専用機能が使えた。2002年のシャープ製J-SH51は、カラー画面とパケット通信を備えた次世代の端末だった。スプライト機能はアーケード風のゲームを呼び込み、MascotCapsuleの早期採用で小さな画面に立体的なキャラクターも登場した。携帯電話が、手のひらサイズのゲーム筐体に近づいていた。"
         },
         "zh-CN": {
           "headline": "手机上的街机精灵",
-          "article": "当J-PHONE在2001年推出自己的Java服务时,它为开发者提供了专用的Sprite和图形功能,而不仅仅依赖于标准的Java。 Sharp J-SH51在2002年属于下一代的手机,具有彩色屏幕和通信通讯。 J-PHONE对Sprite图形的支持吸引了街机类游戏,而早期的MascotCapsule工作则将三维图像带到小显示屏上。 手机开始成为一个小型街机盒子。"
+          "article": "2001 年，J-PHONE 推出了自己的 Java 服务。开发者除了标准移动 Java 的功能，还能调用专门的精灵和绘图函数。2002 年的夏普 J-SH51 属于下一代机型，配有彩屏，支持分组通信。精灵绘图吸引了街机风格的游戏，而 J-PHONE 对 MascotCapsule 的早期应用，让立体角色也登上了小小的屏幕。手机开始有了迷你街机的模样。"
         }
       }
     },
@@ -407,27 +407,27 @@
         },
         "de": {
           "headline": "Final Fantasy auf dem Ziffernblock",
-          "article": "In 2001 fügte NTT DoCoMo downloadbare i-appli Programme zu seinem i-mode Service hinzu. Die frühesten DoJa Spiele hatten sehr wenig Platz für Code, so dass die Entwickler eigene Grafiken und kompakte Interfaces für die Telefon-Tastatur erstellten. Als Hardware und Service besser wurden, brachte japanische Publisher immer ambitionierte Spiele auf das Format. In 2004 sogar Dragon Quest und Final Fantasy waren auf kompatible FOMA Handys erscheinen, geben Spielern eine andere Möglichkeit, bekannte Konsolen Welten wieder zu besuchen."
+          "article": "2001 ergänzte NTT DoCoMo seinen i-mode-Dienst um herunterladbare i-appli-Programme. Bei den ersten DoJa-Spielen war der Platz für Programmcode knapp. Die Entwickler zeichneten ihre Grafiken selbst und entwarfen kompakte Oberflächen für die Handytastatur. Mit leistungsfähigeren Geräten und einem ausgebauten Dienst brachten japanische Verlage immer aufwendigere Spiele heraus. 2004 erschienen sogar Dragon Quest und Final Fantasy für kompatible FOMA-Telefone. Bekannte Konsolenwelten ließen sich nun auch auf dem Handy besuchen."
         },
         "es": {
           "headline": "Final Fantasy con el teclado numérico",
-          "article": "En 2001, NTT DoCoMo añadió programas descargables i-appli a su servicio i-mode. Los primeros juegos DoJa tenían muy poco espacio para código, por lo que los desarrolladores crearon sus propios gráficos y diseñaron interfaces compactas para el teclado del teléfono. A medida que el hardware y el servicio se hicieron más capaces, los editores japoneses trajeron juegos cada vez más ambiciosos al formato. Para 2004, incluso Dragon Quest y Final Fantasy aparecían en teléfonos compatibles FOMA, dando a los jugadores otra manera de volver a los mundos familiares de las consolas."
+          "article": "En 2001, NTT DoCoMo incorporó los programas descargables i-appli a su servicio i-mode. Los primeros juegos DoJa dejaban poquísimo espacio para el código. Sus autores dibujaban sus propios gráficos e ideaban interfaces compactas para el teclado. A medida que mejoraban los teléfonos y el servicio, las editoras japonesas llevaron al formato juegos más ambiciosos. En 2004 ya se podía volver a los mundos de Dragon Quest y Final Fantasy desde un teléfono FOMA compatible."
         },
         "fr": {
           "headline": "Final Fantasy au clavier numérique",
-          "article": "En 2001, NTT DoCoMo a ajouté des programmes i-appli téléchargeables à son service i-mode. Les premiers jeux DoJa avaient très peu d'espace pour le code, donc les développeurs ont dessiné leurs propres graphismes et conçu des interfaces compactes pour le clavier du téléphone. Comme le matériel et le service devenaient plus capables, les éditeurs japonais ont apporté des jeux de plus en plus ambitieux au format. En 2004, même Dragon Quest et Final Fantasy apparaissaient sur les téléphones compatibles FOMA, offrant aux joueurs un autre moyen de revisiter les mondes familiers des consoles."
+          "article": "En 2001, NTT DoCoMo a ajouté les programmes i-appli téléchargeables à son service i-mode. Les premiers jeux DoJa disposaient de très peu de place pour le code. Les équipes dessinaient leurs graphismes et inventaient des interfaces compactes pour le clavier du téléphone. À mesure que les appareils et le service progressaient, les éditeurs japonais proposaient des jeux plus ambitieux. Dès 2004, les téléphones FOMA compatibles permettaient de retrouver les mondes bien connus de Dragon Quest et de Final Fantasy."
         },
         "pt-BR": {
           "headline": "Final Fantasy no teclado numérico",
-          "article": "Em 2001, NTT DoCoMo adicionou programas i-appli para download para seu serviço i-mode. Os primeiros jogos DoJa tinham muito pouco espaço para código, então os desenvolvedores criaram seus próprios gráficos e interfaces compactos para o teclado do telefone. Como hardware e serviço se tornar mais capaz, editores japoneses trouxeram cada vez mais jogos ambiciosos para o formato. Em 2004, mesmo Dragon Quest e Final Fantasy estavam aparecendo em telefones FOMA compatíveis, dando aos jogadores uma outra maneira de revisit familiar console worlds."
+          "article": "Em 2001, a NTT DoCoMo passou a oferecer programas i-appli para download no serviço i-mode. Nos primeiros jogos DoJa, sobrava pouquíssimo espaço para o código. Os desenvolvedores desenhavam seus próprios gráficos e criavam interfaces compactas para o teclado do celular. Conforme os aparelhos e o serviço evoluíram, as editoras japonesas trouxeram jogos cada vez mais ambiciosos. Em 2004, quem tinha um celular FOMA compatível já podia revisitar os mundos de Dragon Quest e Final Fantasy."
         },
         "ja": {
           "headline": "数字キーで遊ぶファイナルファンタジー",
-          "article": "2001年、NTT DoCoMoはiモードサービスにダウンロード可能なiアプリを追加した。初期のDoJaゲームはコードスペースが少なく、開発者は自身のグラフィックを作り、携帯キーパッド用のコンパクトなインターフェースを設計した。ハードウェアとサービスが向上するにつれて日本の出版社はより野心的なゲームをフォーマットに持ち込み、2004年にはドラゴンクエストやファイナルファンタジーもFOMA対応携帯電話に登場し、プレイヤーにコンソール世界を再訪させた。"
+          "article": "2001年、NTTドコモはiモードでプログラムをダウンロードできるiアプリを始めた。初期のDoJaゲームはコードに使える容量がごく少なく、開発者はグラフィックを自分で描き、テンキーで操作できる小さな画面を工夫した。端末とサービスの進化につれ、国内のメーカーはより意欲的な作品を送り出した。2004年には対応するFOMA端末で『ドラゴンクエスト』や『ファイナルファンタジー』が登場し、家庭用ゲーム機で親しんだ世界を携帯でも訪ねられるようになった。"
         },
         "zh-CN": {
           "headline": "用数字键玩《最终幻想》",
-          "article": "2001年,NTT DoCoMo在其i-mode服务中加入了可下载的i-appli程序。 早期的DoJa游戏的代码空间非常小,因此开发人员为手机键盘设计自己的图形和简易界面。 随着硬件和服务变得更强大,日本发行商将越来越雄心的游戏带到这个格式. 到2004年,甚至 Dragon Quest 和 Final Fantasy 也出现在FOMA手机上,给玩家提供另一种方式重新回到熟悉的游戏世界。"
+          "article": "2001 年，NTT DoCoMo 为 i-mode 服务加入了可下载的 i-appli 程序。早期 DoJa 游戏留给代码的空间很少，开发者得自己绘制图形，为手机键盘设计紧凑的操作界面。随着硬件和服务的进步，日本厂商开始推出更有野心的作品。到了 2004 年，兼容的 FOMA 手机上甚至出现了《勇者斗恶龙》和《最终幻想》，玩家又多了一种重访熟悉主机世界的方式。"
         }
       }
     },
@@ -512,19 +512,19 @@
         },
         "es": {
           "headline": "Cuando i-appli se conectó a la red",
-          "article": "Para 2008, el servicio i-appli de NTT DoCoMo había superado el diseño de su perfil original DoJa. Su sucesor, Star, retuvo la base antigua mientras introducía nuevas capacidades de aplicación, incluyendo funciones online e integración con Flash. Handsets como Fujitsu F-01A aparecieron durante esta transición. Para los desarrolladores de juegos, el cambio significaba más que gráficos más grandes o procesadores más rápidos: el teléfono podía participar en experiencias conectadas más ricas, extendiendo una cultura japonesa de juegos móviles móviles que había comenzado años antes del App Store."
+          "article": "Para 2008, el servicio i-appli de NTT DoCoMo había superado el diseño de su perfil DoJa original. Su sucesor, Star, mantuvo la base antigua mientras introducía nuevas capacidades de aplicación, incluyendo funciones en línea e integración con Flash. Los teléfonos como el F-01A de Fujitsu aparecieron durante esta transición. Para los desarrolladores de juegos, el cambio significaba más que gráficos más grandes o procesadores más rápidos: el teléfono podía participar en experiencias conectadas más ricas, extendiendo una cultura japonesa de juegos móviles que había comenzado años antes de la App Store."
         },
         "pt-BR": {
           "headline": "Quando o i-appli entrou na rede",
-          "article": "Em 2008, o serviço de i-appli da NTT DoCoMo tinha superado o design do seu perfil original DoJa. Seu sucessor, Star, manteve a base antiga enquanto introduzia novas capacidades de aplicações, incluindo funções online e integração com Flash. Handsets como Fujitsu F-01A aparecer durante esta transição. Para os desenvolvedores de jogos, a mudança significava mais do que gráficos maiores ou processadores mais rápidos: o telefone podia participar em experiências conectadas mais ricas, expandindo uma cultura japonesa de jogos móbil que tinha começado anos antes da App Store."
+          "article": "Em 2008, o serviço i-appli da NTT DoCoMo havia superado o design de seu perfil original DoJa. Seu sucessor, Star, manteve a base mais antiga, introduzindo novos recursos de aplicativos, incluindo funções on-line e integração com o Flash. Telefones como o Fujitsu F-01A apareceram durante essa transição. Para os desenvolvedores de jogos, a mudança significava mais do que gráficos maiores ou processadores mais rápidos: o telefone podia participar de experiências conectadas mais ricas, estendendo uma cultura japonesa de jogos móveis que havia começado anos antes da App Store."
         },
         "fr": {
           "headline": "Quand i-appli est passé en ligne",
-          "article": "En 2008, le service i-appli de NTT DoCoMo avait dépassé la conception de son profil DoJa original. Son successeur, Star, a conservé l'ancienne base tout en introduisant de nouvelles fonctionnalités d'application, y compris les fonctions en ligne et l'intégration avec Flash. Les téléphones portables tels que Fujitsu F-01A ont apparu pendant cette transition. Pour les développeurs de jeux, le changement signifiait plus que des graphismes plus grands ou des processeurs plus rapides: le téléphone pouvait participer à des expériences connectées plus riches, élargissant une culture japonaise du jeu mobile mobile qui avait commencé des années avant l'App Store."
+          "article": "En 2008, le service i-appli de NTT DoCoMo avait dépassé la conception de son profil DoJa original. Son successeur, Star, a conservé l'ancienne base tout en introduisant de nouvelles capacités d'application, y compris des fonctions en ligne et l'intégration avec Flash. Des téléphones tels que le F-01A de Fujitsu sont apparus au cours de cette transition. Pour les développeurs de jeux, le changement signifiait plus que des graphismes plus grands ou des processeurs plus rapides : le téléphone pouvait participer à des expériences connectées plus riches, prolongeant une culture de jeu mobile japonaise qui avait commencé des années avant l'App Store."
         },
         "de": {
           "headline": "Als i-appli online ging",
-          "article": "Bis 2008 hatte der i-appli Service von NTT DoCoMo das Design seines ursprünglichen DoJa Profils überschritten. Sein Nachfolger, Star, behielt die ältere Grundlage bei und führte neue Anwendungsmöglichkeiten ein, darunter Online-Funktionen und Integration mit Flash. Handys wie Fujitsus F-01A erschienen während dieser Übergangsphase. Für Spielentwickler bedeutete der Wandel mehr als größere Grafiken oder schnellere Prozessoren: Das Telefon konnte an reicher verbundenen Erlebnissen teilnehmen und eine japanische mobile Gaming-Kultur erweitern, die Jahre vor dem App Store begonnen hatte."
+          "article": "Bis 2008 war der i-appli-Service von NTT DoCoMo aus dem Design seines ursprünglichen DoJa-Profils gewachsen. Sein Nachfolger, Star, behielt die ältere Grundlage bei und führte neue Anwendungsmöglichkeiten ein, darunter Online-Funktionen und die Integration mit Flash. Handys wie Fujitsus F-01A erschienen während dieses Übergangs. Für Spieleentwickler bedeutete der Wandel mehr als größere Grafiken oder schnellere Prozessoren: Das Telefon konnte an reichhaltigeren vernetzten Erlebnissen teilnehmen und eine japanische mobile Gaming-Kultur erweitern, die Jahre vor dem App Store begonnen hatte."
         },
         "ja": {
           "headline": "iアプリがネットにつながった頃",
@@ -532,7 +532,7 @@
         },
         "zh-CN": {
           "headline": "当 i-appli 连上网络",
-          "article": "到2008年,NTT DoCoMo的i-appli服务已经超过了DoJa的设计。 其继任者Star保留了旧的基础,同时引入了新的应用功能,包括在线功能和Flash整合。 在此过渡期出现了富士通F-01A等手机。 对游戏开发者来说,这一变化不仅意味着更大的图形或更快的处理器:手机可以参与更丰富的连接体验,延伸日本移动游戏文化,这在App Store之前就开始了。"
+          "article": "到2008年,NTT DoCoMo的i-appli服务已经超越了原来的DoJa配置文件的设计,其继任者Star保留了旧的基础,同时引入了新的应用程序功能,包括在线功能和Flash集成。 富士通F-01A等手机在这一过渡期出现。 对于游戏开发者来说,这种变化不仅意味着更大的图形或更快的处理器:手机可以参与更丰富的互联体验,延伸了日本移动游戏文化,这种文化在App Store之前就已经开始了。"
         }
       }
     },
@@ -564,27 +564,27 @@
         },
         "es": {
           "headline": "Antes de que au adoptara BREW",
-          "article": "KDDI lanzó EZplus para su red japonesa au en 2001. Su implementación Java añadió características específicas del operador al entorno móvil estándar, un juego escrito para otro operador japonés no podía simplemente ser asumido para trabajar aquí. Casio's A3012CA fue uno de los teléfonos móviles de ese período. La era Java en au fue relativamente breve: KDDI se mudó hacia Qualcomm BREW en los años siguientes. Los juegos EZplus pertenecen a la parte anterior, menos conocida, de la historia de los juegos de la red."
+          "article": "KDDI lanzó EZplus para su red au japonesa en 2001. Su implementación de Java añadió características específicas del operador al entorno móvil estándar; un juego escrito para otro operador japonés no se podía simplemente suponer que funcionara aquí. Casio A3012CA estaba entre los teléfonos de ese período. La era de Java en au fue relativamente breve: KDDI se movió hacia Qualcomm BREW en los años siguientes. Los juegos EZplus pertenecen a la parte anterior, menos familiar de la historia de los juegos de la red."
         },
         "pt-BR": {
           "headline": "Antes de a au adotar o BREW",
-          "article": "KDDI lançou EZplus para sua rede japonesa au em 2001. Sua implementação Java adicionou características carrier-specific para o ambiente móbil padrão; um jogo escrito para outro operador japonês não podia simplesmente ser assumido para trabalhar aqui. Casio's A3012CA estava entre os handsets desse período. A era Java on au foi relativamente breve: KDDI moveu-se para Qualcomm BREW nos anos seguintes. Os jogos EZplus pertencem à parte mais antiga, menos familiar da história de jogos da rede."
+          "article": "A KDDI lançou o EZplus para sua rede au japonesa em 2001. Sua implementação Java adicionou recursos específicos da operadora para o ambiente móvel padrão; um jogo escrito para outro operador japonês não poderia simplesmente ser assumido para funcionar aqui. O A3012CA da Casio estava entre os telefones daquele período. A era Java na au foi relativamente breve: a KDDI mudou-se para Qualcomm BREW nos anos seguintes. Os jogos EZplus pertencem à parte anterior, menos familiar da história de jogos da rede."
         },
         "fr": {
           "headline": "Avant le passage d’au à BREW",
-          "article": "KDDI a lancé EZplus pour son réseau japonais au en 2001. Sa mise en œuvre Java a ajouté des fonctionnalités spécifiques aux opérateurs à l'environnement mobile standard; un jeu écrit pour un autre opérateur japonais ne pouvait pas simplement être supposé pour travailler ici. Casio A3012CA était parmi les téléphones portables de cette période. L'ère Java on au a été relativement courte: KDDI s'est déplacé vers Qualcomm BREW dans les années suivantes. Les jeux EZplus appartiennent à la partie antérieure, moins connue, de l'histoire du jeu du réseau."
+          "article": "KDDI a lancé EZplus pour son réseau japonais au en 2001. Son implémentation Java a ajouté des fonctionnalités spécifiques à l'opérateur à l'environnement mobile standard; un jeu écrit pour un autre opérateur japonais ne pouvait pas simplement être supposé fonctionner ici. Casio A3012CA était parmi les téléphones portables de cette période. L'ère Java sur au était relativement courte: KDDI a déménagé vers Qualcomm BREW dans les années suivantes. Les jeux EZplus appartiennent à la partie antérieure, moins connue de l'histoire du jeu du réseau."
         },
         "de": {
           "headline": "Bevor au auf BREW umstieg",
-          "article": "KDDI startete EZplus für sein japanische au Netzwerk im Jahr 2001. Seine Java-Implementierung fügte Carrier-spezifische Funktionen zu der standard mobile Umgebung hinzu; ein Spiel, das für einen anderen japanischen Operator geschrieben wurde, konnte nicht einfach angenommen werden, hier zu arbeiten. Casio's A3012CA war unter den Handsets dieser Zeit. Die Java-Ära auf au war relativ kurz: KDDI wechselte in den folgenden Jahren zu Qualcomm BREW. EZplus Spiele gehören zu dem früheren, weniger bekannten Teil der Gaming-Geschichte des Netzes."
+          "article": "KDDI startete EZplus für sein japanische Au-Netz im Jahr 2001. Seine Java-Implementierung fügte Carrier-spezifische Funktionen zu der Standard-mobilen Umgebung hinzu; ein Spiel, das für einen anderen japanischen Betreiber geschrieben wurde, konnte nicht einfach davon ausgegangen werden, dass es hier funktioniert. Casios A3012CA gehörte zu den Handys dieser Zeit. Die Java-Ära auf au war relativ kurz: KDDI wechselte in den folgenden Jahren zu Qualcomm BREW. EZplus-Spiele gehören zum früheren, weniger bekannten Teil der Spielgeschichte des Netzwerks."
         },
         "ja": {
           "headline": "auがBREWに移行する前",
-          "article": "2001年、KDDIは日本のauネットワーク向けにEZplusを発売した。Java実装によって携帯環境に特化した機能が追加され、日本のオペレータが作ったゲームは単にここで動くとは思えない。カシオのA3012CAがその時代のハンドセットの一つだった。Javaのau上の時代は比較的短く、KDDIは後年クアルコムBREWへ移行し、EZplusゲームはネットワークゲーム史の古い、未知の部分に属する。"
+          "article": "KDDIは2001年に日本のauネットワーク向けにEZplusをリリースした。そのJava実装は携帯電話会社特有の機能を標準的なモバイル環境に追加した。他の日本のオペレータ向けに書かれたゲームはここで動作するとは思えなかった。カシオのA3012CAはその時代のハンドセットの一つでした。au上のJava時代は比較的短かった。KDDIはその後の数年間でQualcomm BREWに移行した。EZplusゲームはネットワークのゲーム歴史の初期の、知られていない部分に属します。"
         },
         "zh-CN": {
           "headline": "au 改用 BREW 之前",
-          "article": "KDDI在2001年为其日本au网络推出EZplus游戏,其Java实现为标准移动环境添加了运营商特定的功能;一个游戏为另一日本运营商编写的游戏不能简单地假定在这里工作。 Casio A3012CA是其中一款手机。 Java时代在au相对短暂:KDDI在随后几年转向Qualcom BREW。 EZplus游戏属于早期,不熟悉部分的网络游戏历史."
+          "article": "2001年,KDDI在日本au网络上推出了EZplus,它的Java实现为标准移动环境增加了运营商特定的功能,为另一家日本运营商开发的游戏不能简单地假设在这里运行。 Casio的A3012CA是这一时期的手机之一。 au上的Java时代相对较短,KDDI随后几年转向Qualcomm BREW。 EZplus游戏属于早期的,不太熟悉的部分网络游戏历史。"
         }
       }
     },
@@ -922,15 +922,15 @@
         },
         "es": {
           "headline": "Un motor detrás del teclado",
-          "article": "Shanghai SnowFish introdujo su plataforma multimedia STEP en el uso comercial en 2008. Fue destinada a un mercado en el que los teléfonos baratos utilizaban una variedad de procesadores y firmware, pero sus propietarios todavía querían juegos descargables. Los paquetes STEP supervivientes contienen su propio programa y arte, a veces acompañados por archivos adicionales de recursos. Conservan una forma de software móvil chino que no era ni Java ordinario ni una aplicación móvil moderna. El mismo teclado familiar ocultaba un mundo tecnológico muy diferente."
+          "article": "Shanghai SnowFish puso su plataforma multimedia STEP en uso comercial en 2008. Estaba destinada a un mercado donde los teléfonos baratos utilizaban una variedad de procesadores y firmware, pero sus propietarios todavía querían juegos descargables. Los paquetes STEP supervivientes contienen su propio programa y arte, a veces acompañados de archivos de recursos adicionales. Conservan una forma de software móvil chino que no era ni Java ordinario ni una aplicación moderna para teléfonos inteligentes. El mismo teclado familiar ocultaba un mundo técnico muy diferente."
         },
         "pt-BR": {
           "headline": "Um motor por trás do teclado",
-          "article": "Shanghai SnowFish introduziu sua plataforma multimídia STEP em uso comercial em 2008. Ela foi destinada a um mercado onde telefones baratos usavam uma variedade de processadores e firmware, mas seus proprietários ainda queriam jogos para baixar. Os pacotes STEP sobreviventes contêm seu próprio programa e arte, às vezes acompanhados por arquivos de recursos adicionais. Eles preservam uma forma de software móbil chinês que não era nem Java normal nem um aplicativo moderno de smartphone. O mesmo teclado familiar concomitou um mundo tecnológico muito diferente."
+          "article": "Shanghai SnowFish trouxe sua plataforma multimídia STEP para uso comercial em 2008. Ela foi destinada a um mercado onde telefones baratos usavam uma variedade de processadores e firmware, mas seus proprietários ainda queriam jogos para download. Os pacotes STEP sobreviventes contêm seu próprio programa e arte, às vezes acompanhados por arquivos de recursos adicionais. Eles preservam uma forma de software móvel chinês que não era nem Java comum nem um aplicativo moderno de smartphone. O mesmo teclado familiar escondia um mundo técnico muito diferente."
         },
         "fr": {
           "headline": "Un moteur derrière le clavier",
-          "article": "Shanghai SnowFish a introduit sa plateforme multimédia STEP dans l'utilisation commerciale en 2008. Elle était destinée à un marché où les téléphones bon marché utilisaient une variété de processeurs et de firmware, mais leurs propriétaires voulaient toujours des jeux téléchargeables. Les paquets STEP survivants contiennent leur propre programme et artwork, parfois accompagnés de fichiers de ressources supplémentaires. Ils conservent une forme de logiciel mobile chinois qui n'était ni Java ordinaire ni une application smartphone moderne. Le même clavier familier a couvert un monde technique très différent."
+          "article": "Shanghai SnowFish a commercialisé sa plateforme multimédia STEP en 2008. Elle était destinée à un marché où les téléphones bon marché utilisaient une variété de processeurs et de firmware, mais où leurs propriétaires voulaient toujours des jeux téléchargeables. Les paquets STEP survivants contiennent leurs propres programmes et illustrations, parfois accompagnés de fichiers de ressources supplémentaires. Ils préservent une forme de logiciel mobile chinois qui n'était ni Java ordinaire ni une application de smartphone moderne. Le même clavier familier cachait un monde technique très différent."
         },
         "de": {
           "headline": "Eine Engine hinter der Tastatur",
@@ -938,11 +938,11 @@
         },
         "ja": {
           "headline": "キーの裏側のゲームエンジン",
-          "article": "2008年、上海のSnowFishはSTEPマルチメディアプラットフォームを商用化した。STEPは低価格の携帯電話が様々なプロセッサとファームウェアを使用し、持ち主がゲームをダウンロードしたいという市場に向けられた。生き残ったSTEPパッケージは自身のプログラムとアートワークを含み、時には追加のリソースファイルを伴う。Javaやスマートフォンアプリとは異なる中国のモバイルソフトウェア形式を保持している。同じキーパッドで異なる技術世界を表現した。"
+          "article": "Shanghai SnowFish は 2008 年に STEP マルチメディアプラットフォームを商用化しました。安価な携帯電話が様々なプロセッサとファームウェアを使用する市場に向けられましたが、持ち主はまだダウンロード可能なゲームを求めていました。生き残った STEP パッケージは独自のプログラムとアートワークを含み、時には追加のリソースファイルを伴います。通常の Java でも現代のスマートフォンアプリケーションでもない中国のモバイルソフトウェアの形を保持しています。同じ親しみやすいキーボードは非常に異なる技術世界を隠しています。"
         },
         "zh-CN": {
           "headline": "键盘背后的游戏引擎",
-          "article": "2008年,上海 SnowFish将STEP多媒体平台投入商业使用。 STEP多媒体平台是针对低价手机使用多种处理器和固件的市场而设计的,但用户仍然希望下载游戏。 现存的STEP包含自己的程序和艺术作品,有时还附带额外的资源文件。 它们保留了一种中国移动软件形式,既不是普通Java,也不是现代手机应用程序,同样的键盘隐藏了一个截然不同的技术世界。"
+          "article": "2008年,上海雪鱼公司推出了STEP多媒体平台,其目标市场是低成本手机使用各种处理器和固件,但用户仍然希望下载游戏。 现存的STEP软件包包含了自己的程序和艺术作品,有时还附带了额外的资源文件。 它们保留了一种中国移动软件的形式,既不是普通的Java,也不是现代智能手机应用程序,同样熟悉的键盘隐藏着一个非常不同的技术世界。"
         }
       }
     },
@@ -975,27 +975,27 @@
         },
         "es": {
           "headline": "La tienda de aplicaciones china anterior al smartphone",
-          "article": "Sky-Mobi lanzó Maopao en 2006, trabajando con fabricantes de dispositivos móviles para colocar su tienda de aplicaciones en teléfonos baratos. Los propietarios podían descargar juegos sin comprar un teléfono móvil. El catálogo abarcaba desde juegos de cartas hasta el juego de rol Leyenda del Cielo y el Espada, y Maopao desarrolló sus propios juegos sociales y moneda virtual. Para marzo de 2011 la compañía reportó más de cinco billones de descargas acumulativas de aplicaciones y otros contenidos. Esta fue una distribución digital móvil en una escala rara vez asociada con los teléfonos táctiles."
+          "article": "Sky-Mobi lanzó Maopao en 2006, trabajando con fabricantes de teléfonos para poner su tienda de aplicaciones en teléfonos baratos. Los propietarios podían descargar juegos sin comprar un teléfono inteligente. El catálogo abarcaba desde juegos de cartas hasta el juego de rol Legend of Sky y Swordsman, y Maopao desarrolló sus propios juegos sociales y moneda virtual. En marzo de 2011, la compañía informó más de cinco mil millones de descargas acumuladas de aplicaciones y otros contenidos. Esta fue una distribución digital móvil a una escala rara vez asociada con teléfonos con teclado."
         },
         "pt-BR": {
           "headline": "A loja de aplicativos chinesa antes dos smartphones",
-          "article": "Sky-Mobi lançou Maopao em 2006, trabalhando com fabricantes de dispositivos móbiles para colocar sua loja de aplicativos em telefones baratos. Os proprietários podiam baixar jogos sem comprar um smartphone. O catálogo variava desde jogos de cartas até o roleplaying Legend of Sky and Swordsman, e Maopao desenvolveu seus próprios jogos sociais e moeda virtual virtual. Em março de 2011 a empresa relatou mais de cinco bil de downloads cumulative downloads de aplicações e outros content. Esta foi distribuição digital móbil em uma escala rara associada com keypad phones."
+          "article": "A Sky-Mobi lançou o Maopao em 2006, trabalhando com fabricantes de celulares para colocar sua loja de aplicativos em telefones baratos. Os proprietários podiam baixar jogos sem comprar um smartphone. O catálogo variava de jogos de cartas ao RPG Legend of Sky e Swordsman, e o Maopaos desenvolveu seus próprios jogos sociais e moeda virtual. Em março de 2011, a empresa relatou mais de cinco bilhões de downloads cumulativos de aplicativos e outros conteúdos."
         },
         "fr": {
           "headline": "Une boutique d’applications chinoise avant le smartphone",
-          "article": "Sky-Mobi a lancé Maopao en 2006, travaillant avec les fabricants de téléphones portables pour mettre son magasin d'applications sur des téléphones peu coûteux. Les propriétaires pouvaient télécharger des jeux sans acheter un smartphone. Le catalogue allait des jeux de cartes au jeu de rôle Legend of Sky and Swordsman, et Maopao a développé ses propres jeux sociaux et monnaie virtuelle virtuelle. En mars 2011, l'entreprise a rapporté plus de cinq milliards de téléchargements cumulés d'applications et d'autres contenus. Il s'agissait d'une distribution numérique mobile à une échelle rarement associée aux téléphones tactile."
+          "article": "Sky-Mobi a lancé Maopao en 2006, en travaillant avec les fabricants de téléphones portables pour mettre son magasin d'applications sur les téléphones peu coûteux. Les propriétaires pouvaient télécharger des jeux sans acheter un smartphone. Le catalogue allait des jeux de cartes aux jeux de rôle Legend of Sky et Swordsman, et Maopao a développé ses propres jeux sociaux et monnaie virtuelle. En mars 2011, la société a déclaré plus de cinq milliards de téléchargements cumulés d’applications et d’autres contenus."
         },
         "de": {
           "headline": "Chinas App-Store vor dem Smartphone",
-          "article": "Sky-Mobi startete Maopao im Jahr 2006 und arbeitete mit Handset-Herstellern zusammen, um seinen App Store auf günstige Smartphones zu bringen. Besitzer konnten Spiele herunterladen, ohne ein Smartphone zu kaufen. Der Katalog reichte von Kartenspielen bis zum Rollenspiel Legend of Sky and Swordsman, und Maopao entwickelte eigene soziale Spiele und virtuelle Währung. Im März 2011 meldete das Unternehmen mehr als fünf Milliarden kumulative Downloads von Anwendungen und anderen Inhalten. Dies war mobile digitale Verteilung in einem Umfang, der selten mit Keypad-Telefonen verbunden ist."
+          "article": "Sky-Mobi startete Maopao im Jahr 2006 und arbeitete mit Handy-Herstellern zusammen, um seinen Anwendungs-Store auf günstigen Telefonen zu platzieren. Besitzer konnten Spiele herunterladen, ohne ein Smartphone zu kaufen. Der Katalog reichte von Kartenspielen bis zu den Rollenspielen Legend of Sky und Swordsman, und Maopao entwickelte eigene soziale Spiele und virtuelle Währung. Bis März 2011 berichtete das Unternehmen über mehr als fünf Milliarden kumulative Downloads von Anwendungen und anderen Inhalten. Dies war eine mobile digitale Verteilung in einem Umfang, der selten mit Tastaturtelefonen in Verbindung gebracht wird."
         },
         "ja": {
           "headline": "スマートフォン以前の中国のアプリストア",
-          "article": "2006年、スマートフォンメーカーと協力して安価な携帯電話にアプリストアを設置したスマイモビがスマパオを立ち上げた。スマパオは携帯電話を買うことなくゲームをダウンロードできるサービスで、カードゲームからロールプレイゲームまで幅広いカタログを提供し、マオパオは自身のソーシャルゲームや仮想通貨を開発した。2011年3月には5億以上のアプリや他のコンテンツの累積ダウンロード数を記録し、キーパッド端末とほとんど関係ない規模のモバイルディジタル配信であった。"
+          "article": "Sky-Mobiは2006年にスマートフォンメーカーと協力して安価な携帯電話にアプリケーションストアを設置するMaopaoを立ち上げた。スマートフォンを買わずにゲームをダウンロードできる。カタログはカードゲームからロールプレイングゲーム『Legend of Sky』や『Swordsman』まで幅広く、Maopaoは独自のソーシャルゲームや仮想通貨を開発した。2011年3月にはアプリケションやその他のコンテンツの累計ダウンロード数が50億を超えた。これはキーボード電話とほとんど関係のない規模のモバイルデジタル配信であった。"
         },
         "zh-CN": {
           "headline": "智能手机之前的中国应用商店",
-          "article": "Sky-Mobi在2006年推出Maopao,与手机制造商合作将应用商店放在低成本手机上。 用户无需购买手机就可以下载游戏。 Maopao开发了自己的社交游戏和虚拟货币。 截至2011年3月,Maopao报告了超过50亿的累计下载应用程序和其他内容,这是移动数字分销的规模,并不常见于键盘电话。"
+          "article": "Sky-Mobi于2006年推出了Maopao,与手机制造商合作,将其应用商店放在低成本手机上。 拥有者可以在不购买智能手机的情况下下载游戏,游戏目录从纸牌游戏到角色扮演游戏《天空传奇 》 ( Legend of Sky)和《剑士 》 ( Swordsman ) , Maopao还开发了自己的社交游戏和虚拟货币。 截至2011年3月,该公司报告了超过50亿的应用程序和其他内容累计下载量,这是移动数字发行的规模,很少与键盘手机相关联。"
         }
       }
     },
@@ -1026,27 +1026,27 @@
         },
         "fr": {
           "headline": "Un jeu dans un fichier CBE",
-          "article": "Un téléphone portable chinois n’exécutait pas nécessairement des jeux Java, même s’il semblait presque identique à un autre vendu ailleurs. Les applications Coolbar utilisaient des packages CBE, qui pouvaient contenir du code ARM ainsi que des maps, des graphismes, des scripts et des sons. Certains jeux étaient conçus autour de touches physiques, tandis que d’autres attendaient l’entrée tactile. Les packages différaient même dans les services firmware et les tailles d’écran qu’ils abordaient. Leurs contenus survivants racontent une histoire particulièrement technique de la conception de jeux mobiles adaptés à un marché de handset remarquablement fragmenté."
+          "article": "Les applications Coolbar utilisaient des paquets CBE, qui pouvaient contenir du code ARM ainsi que des cartes, des illustrations, des scripts et du son. Certains jeux étaient conçus autour de touches physiques, tandis que d’autres prévoyaient une entrée tactile. Les paquets différaient même dans les services de firmware et les tailles d’écran qu’ils abordaient. Leur contenu survivant raconte une histoire particulièrement technique de la conception de jeux mobiles adaptés à un marché des téléphones portables remarquablement fragmenté."
         },
         "de": {
           "headline": "Ein Spiel in einer CBE-Datei",
-          "article": "Ein chinesisches Handy lief nicht unbedingt Java-Spiele, auch wenn es fast identisch mit einem verkauften Handy aussah. Coolbar Anwendungen nutzten CBE Pakete, die ARM Code zusammen mit Map, Artwork, scripts und Sound enthalten konnten. Einige Spiele wurden um physikalische Tasten konzipiert, während andere Touch input erwarteten. Die Pakete unterschieden sich sogar in Firmware Services und Bildschirmgrößen, die sie adressierten. Ihre überlebenden Inhalte erzählen eine besonders technische Geschichte von mobile game design adapted to a remarkably fragmented handset market. Ihre überlebenden Inhalte erzählen eine besonders technische Geschichte von mobile game design adapted to a remarkably fragmented handset market."
+          "article": "Auf einem chinesischen Feature-Phone mussten nicht unbedingt Java-Spiele laufen, auch wenn es fast identisch mit einem anderswo verkauften Gerät aussah. Coolbar-Anwendungen verwendeten CBE-Pakete, die ARM-Code neben Karten, Grafiken, Skripts und Sound enthalten konnten. Einige Spiele wurden um physische Tasten herum entworfen, während andere Touch-Eingabe erwarteten. Die Pakete unterschieden sich sogar in den Firmware-Diensten und Bildschirmgrößen, die sie adressierten. Ihre überlebenden Inhalte erzählen eine besonders technische Geschichte des mobilen Spieledesigns, das an einen bemerkenswert fragmentierten Handymarkt angepasst wurde."
         },
         "pt-BR": {
           "headline": "Um jogo em um arquivo CBE",
-          "article": "Um telefone chinês não executava necessariamente jogos Java, mesmo quando parecia quase idêntico a um vendido em outro lugar. Os aplicativos Coolbar usavam pacotes CBE, que podiam conter código ARM junto com mapas, arte, scripts e som. Alguns jogos foram projetados em torno de teclas físicas, enquanto outros esperavam touch input. Os pacotes diferiram até mesmo nos serviços firmware e tamanhos de tela que abordaram. Seus conteúdos sobreviventes contam uma história particularmente técnica do design de jogos móbil adaptado a um mercado de handset extremamente fragmentado."
+          "article": "Um celular chinês não executava necessariamente jogos Java, mesmo quando parecia quase idêntico a um vendido em outro lugar. Os aplicativos da Coolbar usavam pacotes CBE, que podiam conter código ARM ao lado de mapas, arte, scripts e som. Alguns jogos eram projetados em torno de teclas físicas, enquanto outros esperavam entrada de toque. Os pacotes diferiam até mesmo nos serviços de firmware e tamanhos de tela que abordavam. Seus conteúdos sobreviventes contam uma história particularmente técnica de design de jogos móveis adaptados a um mercado de telefones celulares notavelmente fragmentado."
         },
         "es": {
           "headline": "Un juego en un archivo CBE",
-          "article": "Un teléfono móvil chino no ejecutaba necesariamente juegos Java, incluso cuando parecía casi idéntico a uno vendido en otro lugar. Las aplicaciones Coolbar utilizaban paquetes CBE, que podían contener código ARM junto con mapas, arte, scripts y sonido. Algunos juegos fueron diseñados alrededor de teclas físicas, mientras que otros esperaban la entrada táctil. Los paquetes difirieron incluso en los servicios de firmware y tamaños de pantalla que abordaron. Sus contenidos sobrevivientes cuentan una historia particularmente técnica del diseño de juegos móviles adaptados a un mercado de handset muy fragmentado."
+          "article": "Las aplicaciones Coolbar utilizaban paquetes CBE, que podían contener código ARM junto con mapas, ilustraciones, guiones y sonido. Algunos juegos estaban diseñados en torno a teclas físicas, mientras que otros esperaban entrada táctil. Los paquetes diferían incluso en los servicios de firmware y tamaños de pantalla que abordaban. Sus contenidos supervivientes cuentan una historia particularmente técnica del diseño de juegos móviles adaptados a un mercado de teléfonos móviles notablemente fragmentado."
         },
         "ja": {
           "headline": "CBEに収めたゲーム",
-          "article": "中国の携帯電話は必ずしもJavaゲームを動かさなかったが、中国の携帯電話はJavaゲームを必要としなかった。 クールバーアプリケーションはCBEパッケージを使用していた。 CBEパッケージはマップ、アートワーク、スクリプト、音声と共にARMコードを保持できる。 一部のゲームはキーボードやタッチ操作を中心に設計されていた。 パッケージはファームウェアサービスや画面サイズで異なっていた。 その残存内容はハンドセット市場に適応したモバイルゲームデザインの特殊技術的な物語を語っている。"
+          "article": "中国の特徴的な携帯電話は必ずしもJavaゲームを実行する必要はありませんでした。他の場所で販売されているものとほとんど同じように見えたとしても。Coolbarアプリケーションは、ARMコード、マップ、アートワーク、スクリプト、音声とともにCBEパッケージを使用しました。いくつかのゲームは物理キーを中心に設計され、他のゲームはタッチ入力を期待しました。パッケージはファームウェアサービスとスクリーンサイズにも異なります。その生き残ったコンテンツは、非常に分裂したハンドセット市場に適応したモバイルゲームデザインの特に技術的な物語を語ります。"
         },
         "zh-CN": {
           "headline": "装进 CBE 文件的游戏",
-          "article": "中国的手机不一定能运行Java游戏,即使它看起来与其他地方销售的手机完全相似。 Coolbar应用使用CBE包,其中可以包含ARM代码以及地图、艺术作品、脚本和声音。 有些游戏是围绕键盘设计的,而有些则需要触摸输入。 这些包甚至在硬件服务和屏幕尺寸上也有差异。 他们的存活内容讲述了一个特别技术性的故事,即移动游戏设计适应了一个非常分裂的手机市场。"
+          "article": "中国的特色手机并不一定运行Java游戏,即使它看起来与其他地方销售的游戏几乎完全相同。 Coolbar应用程序使用CBE软件包,这些软件包可以包含ARM代码以及地图、艺术作品、脚本和声音。 有些游戏是围绕物理键盘设计的,而有些游戏则需要触摸输入。 这些软件包甚至在固件服务和屏幕尺寸上也有所不同。"
         }
       }
     },
@@ -1078,27 +1078,27 @@
         },
         "fr": {
           "headline": "Crash Bandicoot sur téléphone",
-          "article": "L'entreprise française In-Fusio a construit ExEn dans des portables compatibles afin que les joueurs puissent télécharger des jeux et les exécuter localement. Le GD67 de Panasonic est arrivé en Europe en 2002 avec la deuxième génération du moteur. Cette même année, Kaolink a adapté Crash Bandicoot en un petit jeu de plateforme à deux dimensions pour ExEn. Les studios ont ensuite apporté Lara Croft, Worms et d'autres personnages familiers au format. Ce sont des interprétations mobiles personnalisées, plutôt que simplement des jeux console pressés sans changement sur un petit écran."
+          "article": "La société française In-Fusio a intégré ExEn dans des téléphones portables compatibles afin que les joueurs puissent télécharger des jeux et les exécuter localement. La GD67 de Panasonic est arrivée en Europe en 2002 avec la deuxième génération du moteur. La même année, Kaolink a adapté Crash Bandicoot en un petit jeu de plateforme en deux dimensions pour ExEn. Les studios ont ensuite apporté Lara Croft, Worms et d'autres personnages familiers au format."
         },
         "es": {
           "headline": "Crash Bandicoot en el móvil",
-          "article": "La empresa francesa In-Fusio construyó ExEn en dispositivos móviles compatibles para que los jugadores pudieran descargar juegos y ejecutarlos localmente. El GD67 de Panasonic llegó a Europa en 2002 con la segunda generación del motor. Ese mismo año, Kaolink adaptó Crash Bandicoot en un pequeño juego de plataforma de dos dimensiones para ExEn. Estudios posteriores trajeron Lara Croft, Worms y otros personajes conocidos al formato. Estas fueron interpretaciones móviles personalizadas, en lugar de simplemente juegos de consola presionados sin cambios en una pequeña pantalla."
+          "article": "La compañía francesa In-Fusio incorporó ExEn en teléfonos compatibles para que los jugadores pudieran descargar juegos y ejecutarlos localmente. La GD67 de Panasonic llegó a Europa en 2002 con la segunda generación del motor. Ese mismo año, Kaolink adaptó Crash Bandicoot en un pequeño juego de plataformas bidimensional para ExEn. Los estudios más tarde trajeron a Lara Croft, Worms y otros personajes conocidos al formato. Estas fueron interpretaciones móviles a medida, en lugar de simplemente juegos de consola apretados sin cambios en una pequeña pantalla."
         },
         "pt-BR": {
           "headline": "Crash Bandicoot no celular",
-          "article": "O GD67 da Panasonic chegou na Europa em 2002 com a segunda geração do motor. Nesse mesmo ano, Kaolink adaptou Crash Bandicoot em um pequeno jogo de plataforma bidimensional para ExEn. Studios posteriormente trouxe Lara Croft, Worms e outros personages familiares para o formato. Estas foram interpretações móbil bespoke mobile interpretations, rather than simply console games squeed unchanged on a small screen. Estes foram interpretações móbil bespoke mobile interpretations, rather than simply console games squeed unchanged on a small screen."
+          "article": "O GD67 da Panasonic chegou à Europa em 2002 com a segunda geração do motor. Nesse mesmo ano, a Kaolink adaptou Crash Bandicoot em um pequeno jogo de plataforma bidimensional para o ExEn. Estudos mais tarde trouxeram Lara Croft, Worms e outros personagens familiares para o formato. Essas foram interpretações móveis sob medida, ao invés de simplesmente jogos de console pressionados sem alterações em uma tela minúscula."
         },
         "de": {
           "headline": "Crash Bandicoot auf dem Handy",
-          "article": "Das französische Unternehmen In-Fusio entwickelte ExEn für Handhelds, damit Spieler Spiele herunterladen und lokal ausführen konnten. Panasonics GD67 kam 2002 mit der zweiten Generation des Engines in Europa. Im selben Jahr adaptierte Kaolink Crash Bandicoot zu einem kleinen zweidimensionalen Plattformspiel für ExEn. Studios brachten später Lara Croft, Worms und andere bekannte Charaktere in das Format ein. Dies waren maßgeschneiderte mobile Interpretationen, anstatt einfach Konsolenspiele, die unverändert auf einen kleinen Bildschirm gepresst wurden."
+          "article": "Das französische Unternehmen In-Fusio baute ExEn in kompatible Handys ein, damit Spieler Spiele herunterladen und lokal ausführen konnten. Panasonics GD67 kam 2002 mit der zweiten Generation der Engine in Europa an. Im selben Jahr adaptierte Kaolink Crash Bandicoot zu einem kleinen zweidimensionalen Plattformspiel für ExEn. Studios brachten später Lara Croft, Worms und andere bekannte Charaktere in das Format. Dies waren maßgeschneiderte mobile Interpretationen, anstatt einfach Konsolenspiele, die unverändert auf einen winzigen Bildschirm gedrückt wurden."
         },
         "ja": {
           "headline": "携帯電話で遊ぶクラッシュ・バンディクー",
-          "article": "フランスのIn-Fusio社がExEnをハンドセットに組み込み、プレイヤーはゲームをダウンロードして自宅で遊ぶことができた。 パナソニックのGD67は2002年にエンジンの第2世代と共にヨーロッパに到着した。 同年、KaolinkはCrash BandicootをExEn用の小型二次元プラットフォームゲームに変換し、スタジオはLara Croft、Wormsなどのキャラクターをフォーマットに加えた。これらは小さなスクリーン上に無変更に押し込まれた単なるコンソールゲームではなく、モバイルゲームのベースのモバイルアプリケーションであった。"
+          "article": "フランスの In-Fusio 社は ExEn を互換ハンドセットに組み込み、プレイヤーがゲームをダウンロードしてローカルで実行できるようにした。 パナソニックの GD67 は 2002 年にエンジンの第二世代と共にヨーロッパに到着した。 同じ年に Kaolink は Crash Bandicoot を ExEn 用の小さな二次元プラットフォームゲームに変換した。 スタジオは後に Lara Croft、Worms などの知られざるキャラクターをフォーマットに加えた。これらは小さなスクリーンに変更なしに圧縮されたコンソールゲームではなく、モバイルに特化した解釈であった。"
         },
         "zh-CN": {
           "headline": "手机上的《古惑狼》",
-          "article": "法国公司 In-Fusio 将 ExEn 嵌入到可兼容手机中,玩家可以下载游戏并在本地运行游戏。 Panasonic 的 GD67 在2002年以第二代引擎进入欧洲市场。 同一年,Kaolink 将 Crash Bandicoot 改编成一个小型二维平台游戏,用于 ExEn。 工作室后来将 Lara Croft, Worms 和其他熟悉的角色加入了这个格式。 这些是专门为移动设备设计的解释,而不是简单的控制台游戏压在一个小屏幕上。"
+          "article": "法国 In-Fusio 公司将 ExEn 嵌入到兼容手机中,玩家可以下载游戏并在本地运行。 2002 年,松下的 GD67 在欧洲推出了第二代引擎。 同年,Kaolink 将 Crash Bandicoot 改编成 ExEn 的小型二维平台游戏,后来,工作室将 Lara Croft、Worms 和其他熟悉的角色引入了 ExEn 格式。"
         }
       }
     },
@@ -1130,27 +1130,27 @@
         },
         "es": {
           "headline": "Una BlackBerry sin teclado",
-          "article": "El BlackBerry Z10 llegó en 2013 con un nuevo sistema operativo basado en QNX y una pantalla táctil de gestos en lugar del teclado físico habitual de la compañía. Su catálogo incluía títulos como Asphalt 7 y N.O.V.A. 3, que mostraban lo lejos que el gaming BlackBerry había ido más allá de las pequeñas aplicaciones Java de los modelos anteriores. Los desarrolladores podían apuntar directamente a BlackBerry 10, y el sistema también ofrecía un entorno compatible con Android. Para una marca asociada con correo electrónico empresarial, fue un cambio dramático de dirección."
+          "article": "El BlackBerry Z10 llegó en 2013 con un nuevo sistema operativo basado en QNX y una pantalla táctil controlada por gestos en lugar del conocido teclado físico de la compañía. Su catálogo incluía títulos como Asphalt 7 y N.O.V.A. 3, que mostraban hasta qué punto los juegos de BlackBerry habían ido más allá de las pequeñas aplicaciones Java de los modelos anteriores. Los desarrolladores podían apuntar directamente a BlackBerry 10, y el sistema también ofrecía un entorno de compatibilidad con Android. Para una marca asociada con el correo electrónico empresarial, fue un cambio dramático de dirección."
         },
         "pt-BR": {
           "headline": "Um BlackBerry sem teclado",
-          "article": "O BlackBerry Z10 chegou em 2013 com um novo sistema operacional baseado em QNX e um touchscreen gestual em vez do teclado físico da empresa. Seu catálogo incluía títulos como Asphalt 7 e N.O.V.A. 3, que mostrava o quanto o BlackBerry gaming tinha avançado além dos pequenos aplicativos Java dos modelos anteriores. Desenvolvedores podiam direcionar BlackBerry 10 diretamente, e o sistema também ofereceu um ambiente de compatibilidade Android. Para uma marca associada com email de negócios, foi uma mudança dramática de rumo."
+          "article": "O BlackBerry Z10 chegou em 2013 com um novo sistema operacional baseado em QNX e uma tela sensível ao toque controlada por gestos em vez do teclado físico familiar da empresa. Seu catálogo incluía títulos como Asphalt 7 e N.O.V.A. 3, que mostrou o quanto os jogos da BlackBerry haviam avançado além dos pequenos aplicativos Java dos modelos anteriores. Os desenvolvedores podiam direcionar o BlackBerry 10 diretamente, e o sistema também oferecia um ambiente de compatibilidade com o Android. Para uma marca associada ao e-mail empresarial, foi uma mudança dramática de direção."
         },
         "fr": {
           "headline": "Un BlackBerry sans clavier",
-          "article": "Le BlackBerry Z10 est arrivé en 2013 avec un nouveau système d'exploitation basé sur QNX et un écran tactile gestuel au lieu du clavier physique habituel de la société. Son catalogue comprenait des titres tels que Asphalt 7 et N.O.V.A. 3, ce qui montrait à quel point le gaming BlackBerry était passé au-delà des petites applications Java des modèles précédents. Les développeurs pouvaient cibler BlackBerry 10 directement, et le système offrait également un environnement compatible Android. Pour une marque associée aux e-mails professionnels, il s'agissait d'un changement radical de direction."
+          "article": "Le BlackBerry Z10 est arrivé en 2013 avec un nouveau système d'exploitation basé sur QNX et un écran tactile gestuel au lieu du clavier physique familier de l'entreprise. Son catalogue comprenait des titres tels que Asphalt 7 et N.O.V.A. 3, ce qui montrait à quel point le gaming BlackBerry avait dépassé les petites applications Java des modèles précédents. Les développeurs pouvaient cibler directement BlackBerry 10, et le système offrait également un environnement de compatibilité Android. Pour une marque associée à la messagerie professionnelle, c'était un changement de direction spectaculaire."
         },
         "de": {
           "headline": "Ein BlackBerry ohne Tastatur",
-          "article": "Das BlackBerry Z10 kam 2013 mit einem neuen QNX-basierte Betriebssystem und einem Touchscreen, der anstelle des traditionellen physikalischen Keyboards von BlackBerry einen Touchscreen ersetzt. Sein Katalog umfasste Titel wie Asphalt 7 und N.O.V.A. 3, die zeigten, wie weit BlackBerry Gaming über die Java-Anwendungen der frühere Modelle hinaus gegangen ist. Entwickler konnten direkt BlackBerry 10 ansprechen, und das System bot auch eine Android-Kompatibilität Umgebung. Für eine Marke, die mit Business Email verbunden war, war es ein dramatischer Richtungswechsel."
+          "article": "Das BlackBerry Z10 kam 2013 mit einem neuen QNX-basierten Betriebssystem und einem gestgesteuerten Touchscreen anstelle der gewohnten physischen Tastatur des Unternehmens auf den Markt. Sein Katalog enthielt Titel wie Asphalt 7 und N.O.V.A. 3, die zeigten, wie weit BlackBerry Gaming über die kleinen Java-Anwendungen früherer Modelle hinausgegangen war. Entwickler konnten direkt auf BlackBerry 10 abzielen, und das System bot auch eine Android-kompatible Umgebung. Für eine Marke, die mit geschäftlichen E-Mails verbunden ist, war dies ein dramatischer Richtungswechsel."
         },
         "ja": {
           "headline": "キーボードのないBlackBerry",
-          "article": "BlackBerry Z10は2013年にQNXベースの新オペレーティングシステムを搭載し、従来のキーボードの代わりにジェスチャー駆動タッチスクリーンを搭載したBlackBerry Z10が登場した。 カタログにはAsphalt 7やN.O.V.A. 3などのタイトルが掲載されており、BlackBerryのゲームは小型Javaアプリケーションを超えたものとなった。 開発者はBlackBerry 10を直接ターゲットにできるようになり、Android対応環境も提供された。 ビジネスメールに関わるブランドにとっては劇的な方向転換だった。"
+          "article": "2013年に登場したBlackBerry Z10は、QNXベースの新しいオペレーティングシステムと、従来の物理キーボードに代わるジェスチャー駆動タッチスクリーンを搭載し、Asphalt 7やN.O.V.A. 3などのタイトルがカタログに含まれており、BlackBerryゲームが以前のモデルの小さなJavaアプリケーションを超えたことを示している。開発者はBlackBerry 10を直接ターゲットにすることができ、システムはAndroid互換環境も提供している。ビジネスメールに関連するブランドにとって、これは劇的な方向転換であった。"
         },
         "zh-CN": {
           "headline": "没有键盘的 BlackBerry",
-          "article": "BlackBerry Z10在2013年推出,它采用了新的QNX操作系统和触控屏幕,取代了公司传统的键盘键盘。 其产品目录中包括Asphalt 7和N.O.V.A. 3等游戏,显示了BlackBerry游戏已经超越了Java应用程序。 开发人员可以直接针对BlackBerry 10开发游戏,并且该系统还提供Android兼容环境。 对于一个与商业电子邮件相关的品牌来说,这是一个重大的转变。"
+          "article": "2013年,BlackBerry Z10推出了基于QNX的新操作系统和手势驱动触摸屏,取代了公司熟悉的物理键盘。 其产品目录包括Asphalt 7和N.O.V.A. 3等游戏,显示了BlackBerry游戏已经超越了早期型号的小型Java应用程序。 开发者可以直接针对BlackBerry 10,系统还提供了Android兼容环境。 对于一个与商业电子邮件相关的品牌来说,这是一个巨大的方向转变。"
         }
       }
     },
@@ -1234,27 +1234,27 @@
         },
         "es": {
           "headline": "Linux a punta de lápiz",
-          "article": "Motorola comenzó a vender smartphones Linux en 2003, antes de que Android existiera como sistema operativo para consumidores. La familia EZX incluía dispositivos touch orientados como el A780 y E680, y los entusiastas exploraron formas de ejecutar software fuera del catálogo original del fabricante. Los proyectos SDL nativos podían aprovechar la pantalla y los controles. Incluso años después, los desarrolladores todavía estaban apuntando a EZX con puertos como el motor Cave Story NXEngine, prolongando la vida de estos ordenadores Linux de bolsillo poco comunes."
+          "article": "Motorola comenzó a vender teléfonos inteligentes Linux en 2003, antes de que Android existiera como sistema operativo para consumidores. La familia EZX incluía dispositivos orientados al tacto como el A780 y el E680, y los entusiastas exploraron formas de ejecutar software fuera del catálogo original del fabricante. Los proyectos nativos de SDL podían aprovechar la pantalla y los controles. Incluso años después, los desarrolladores todavía estaban apuntando a EZX con ports como el motor Cave Story NXEngine, prolongando la vida de estos inusuales ordenadores de bolsillo Linux."
         },
         "pt-BR": {
           "headline": "Linux na ponta da caneta",
-          "article": "Motorola começou a vender smartphones Linux em 2003, antes do Android existir como um sistema operacional para consumidores. A família EZX incluía dispositivos touch-oriented como o A780 e E680, e entusiastas exploraram maneiras de executar software fora do catálogo original da fabricante. Projetos SDL nativos podiam aproveitar o display e controles. Mesmo anos depois, desenvolvedores ainda estavam direcionando EZX com ports como o motor Cave Story NXEngine NXEngine, prolongando a vida destes computadores Linux incomuns."
+          "article": "A Motorola começou a vender smartphones Linux em 2003, antes do Android existir como um sistema operacional de consumo. A família EZX incluía dispositivos orientados para o toque, como o A780 e o E680, e entusiastas exploraram maneiras de executar software fora do catálogo original do fabricante. Projetos nativos da SDL poderiam aproveitar a tela e os controles. Mesmo anos depois, os desenvolvedores ainda estavam visando o EZX com portas como o mecanismo Cave Story NXEngine, prolongando a vida desses computadores Linux de bolso incomuns."
         },
         "fr": {
           "headline": "Linux au stylet",
-          "article": "Motorola a commencé à vendre des smartphones Linux en 2003, avant Android comme système d'exploitation. La famille EZX comprenait des appareils touch-orientés tels que l'A780 et l'E680, et les passionnés ont exploré des façons de lancer des logiciels en dehors du catalogue original du fabricant. Les projets SDL natifs pouvaient profiter de l'affichage et des commandes. Même des années plus tard, les développeurs ciblent encore EZX avec des ports tels que le moteur Cave Story NXEngine, prolongeant la vie de ces ordinateurs Linux ordinaires."
+          "article": "Motorola a commencé à vendre des smartphones Linux en 2003, avant qu'Android n'existe en tant que système d'exploitation grand public. La famille EZX comprenait des appareils tactiles tels que l'A780 et l'E680, et les passionnés ont exploré des moyens d'exécuter des logiciels en dehors du catalogue original du fabricant. Les projets SDL natifs pouvaient tirer parti de l'affichage et des commandes. Même des années plus tard, les développeurs ciblent toujours EZX avec des portages tels que le moteur Cave Story NXEngine, prolongeant la vie de ces ordinateurs Linux de poche inhabituels."
         },
         "de": {
           "headline": "Linux unter dem Eingabestift",
-          "article": "Motorola begann Linux Smartphones zu verkaufen in 2003, bevor Android als Betriebssystem existierte. Die EZX Familie umfasste Touch-orientierte Geräte wie A780 und E680, und Enthusiasten erforschten Wege, Software außerhalb des Originalkatalogs des Herstellers auszuführen. Native SDL Projekte konnten die Displays und Kontrollen nutzen. Auch Jahre später, zielten Entwickler immer noch auf EZX mit Ports wie dem Cave Story engine NXEngine, um die Lebensdauer dieser ungewöhnlichen Linux Computer zu verlängern."
+          "article": "Motorola begann 2003 mit dem Verkauf von Linux-Smartphones, bevor Android als Verbraucherbetriebssystem existierte. Die EZX-Familie umfasste touchorientierte Geräte wie das A780 und das E680, und Enthusiasten erforschten Möglichkeiten, Software außerhalb des ursprünglichen Katalogs des Herstellers auszuführen. Native SDL-Projekte konnten das Display und die Bedienelemente nutzen. Selbst Jahre später zielten Entwickler immer noch auf EZX mit Portierungen wie der Cave Story-Engine NXEngine ab, um die Lebensdauer dieser ungewöhnlichen Linux-Taschencomputer zu verlängern."
         },
         "ja": {
           "headline": "スタイラスで操るLinux",
-          "article": "Motorolaは2003年にLinuxスマートフォンを発売し始めた。EZXファミリーにはA780やE680といったタッチ型デバイスが含まれており、エンジニアはメーカーのオリジナルカタログ以外のソフトウェアを開発する方法を探求していた。Native SDLプロジェクトはディスプレイとコントロールを利用できる。その後も開発者はEZXをキャベストストーリーエンジンNXEngineなどのポートなどでターゲットにしている。"
+          "article": "Androidが消費者向けのオペレーティングシステムとして存在する前の2003年にモトローラはLinuxスマートフォンを販売し始めた。EZXファミリーにはA780やE680のようなタッチ指向デバイスが含まれており、エンジニアはメーカーのオリジナルカタログ以外のソフトウェアを実行する方法を探求した。ネイティブのSDLプロジェクトはディスプレイとコントロールを利用できた。数年後にも、開発者はまだEZXを標的として、Cave StoryエンジンNXEngineのようなポートを提供し、これらの珍しいポケットLinuxコンピュータの寿命を延ばした。"
         },
         "zh-CN": {
           "headline": "笔尖下的 Linux",
-          "article": "Motorola在2003年开始销售Linux智能手机,在Android作为消费者操作系统之前。 EZX家族包括触控设备,如A780和E680,并且爱好者探索了如何运行软件在厂商原始目录之外的方式。 Native SDL项目可以利用显示和控制. 即使在几年后,开发者仍然针对EZX与端口,如 Cave Story engine NXEngine,延长这些不寻常的 Linux计算机的寿命."
+          "article": "在 Android 作为消费者操作系统存在之前,摩托罗拉在 2003 年开始销售 Linux 智能手机。 EZX 系列包括 A780 和 E680 等面向触摸的设备,爱好者们探索了在制造商原始目录之外运行软件的方法。 本地 SDL 项目可以利用显示和控制功能。 即使在几年后,开发者仍然针对 EZX 进行移植,例如 Cave Story 引擎 NXEngine,从而延长了这些不寻常的袖珍 Linux 计算机的使用寿命。"
         }
       }
     },
@@ -1286,15 +1286,15 @@
         },
         "es": {
           "headline": "Cave Story en un ROKR",
-          "article": "Los teléfonos MotoMAGX de Motorola llevaron Linux a una generación de dispositivos con teclado, incluyendo el ROKR Z6 y E8. Sus diseños orientados a la música no sugerían un ordenador de juego abierto, pero los entusiastas encontraron maneras de ejecutar software nativo. Los ports de la comunidad incluían NXEngine, una recreación del motor Cave Story adaptado a los controles y pantallas MotoMAGX. El mismo teléfono que sirvió como reproductor de música podía convertirse en el escenario para una aventura de plataforma desarrollada independientemente."
+          "article": "Los teléfonos MotoMAGX de Motorola llevaron Linux a una generación de teléfonos de teclado de aspecto familiar, incluyendo el ROKR Z6 y E8. Sus diseños orientados a la música no sugerían un ordenador de juego abierto, sin embargo, los entusiastas encontraron maneras de ejecutar software nativo. Los ports de la comunidad incluyeron NXEngine, una recreación del motor Cave Story adaptado a los controles y pantallas MotoMAGX. El mismo teléfono que sirvió como reproductor de música podría convertirse en el escenario para una aventura de plataforma desarrollada de forma independiente."
         },
         "pt-BR": {
           "headline": "Cave Story em um ROKR",
-          "article": "Os telefones MotoMAGX da Motorola levaram o Linux para uma geração de handsets keypad familiares, incluindo o ROKR Z6 e E8. Seus designs orientados para música não sugeriam um computador de jogos aberto, mas entusiastas encontraram maneiras de executar software nativo. Community ports incluí NXEngine, uma recreação do motor Cave Story adaptado para MotoMAGX controles e displays. O mesmo telefone que serviu como um reprodutor de música poderia tornar-se o ambiente para uma aventura de plataforma independentemente desenvolvida."
+          "article": "Os telefones MotoMAGX da Motorola trouxeram o Linux para uma geração de aparelhos de teclado de aparência familiar, incluindo o ROKR Z6 e o E8. Seus designs orientados para música não sugeriam um computador de jogos aberto, mas os entusiastas encontraram maneiras de executar software nativo. Os ports da comunidade incluíram o NXEngine, uma recriação do motor Cave Story adaptado aos controles e telas do MotoMAGX. O mesmo telefone que servia como reprodutor de música poderia se tornar o cenário para uma aventura de plataforma desenvolvida de forma independente."
         },
         "fr": {
           "headline": "Cave Story sur un ROKR",
-          "article": "Les téléphones MotoMAGX de Motorola ont introduit Linux dans une génération de portables avec clavier, y compris les ROKR Z6 et E8. Leurs conceptions orientées vers la musique ne suggéraient pas un ordinateur de jeu ouvert, mais les amateurs ont trouvé des moyens d'exécuter des logiciels natifs. Les ports communautaires incluaient NXEngine, une reproduction du moteur Cave Story adaptée aux commandes et affichages MotoMAGX. Le même téléphone qui servait de lecteur de musique pouvait devenir le cadre d'une plateforme d'aventure développée indépendamment."
+          "article": "Les téléphones MotoMAGX de Motorola ont apporté Linux dans une génération de téléphones à clavier familiers, y compris les ROKR Z6 et E8. Leur conception orientée vers la musique ne suggérait pas un ordinateur de jeu ouvert, mais les passionnés ont trouvé des moyens d'exécuter des logiciels natifs. Les ports communautaires incluaient NXEngine, une reconstitution du moteur Cave Story adaptée aux commandes et aux affichages MotoMAGX. Le même téléphone qui servait de lecteur de musique pouvait devenir le cadre d'une aventure de plateforme développée indépendamment."
         },
         "de": {
           "headline": "Cave Story auf dem ROKR",
@@ -1302,11 +1302,11 @@
         },
         "ja": {
           "headline": "ROKRで遊ぶ『洞窟物語』",
-          "article": "モトローラのMotoMAGXは、ROKR Z6やE8などのキーパッドハンドセットにLinuxを搭載した。 音楽に向けたデザインはオープンゲームコンピュータを提案しなかったが、エンジニアはナチュラルソフトウェアを開発する方法を見つけた。 コミュニティポートにはNXEngineが含まれていた。 NXEngineはMotoMAGXのコントロールとディスプレイに適合したCave Storyエンジンの再現であり、音楽プレイヤーとして同じ携帯電話が独自開発のプラットフォームアドベンチャーの設定になった。"
+          "article": "モトローラの MotoMAGX 携帯電話は ROKR Z6 と E8 を含む親しみやすいキーパッドハンドセットの世代に Linux を持ち込んだ。 音楽向けのデザインはオープンゲームコンピュータを示唆しなかったが、エンジニアはネイティブソフトウェアを動かす方法を見つけた。 コミュニティポートは NXEngine を含み、 Cave Story エンジンの再現で MotoMAGX コントロールとディスプレイに適合した。 同じ携帯電话が音楽プレーヤーとして機能し、独自に開発したプラットフォームアドベンチャーの設定となった。"
         },
         "zh-CN": {
           "headline": "ROKR 上的《洞窟物语》",
-          "article": "Motorola的MotoMAGX手机将Linux带入到一代熟悉的键盘手套,包括ROKR Z6和E8。 他们的音乐导向的设计并不提出一个开放游戏电脑,但爱好者找到了运行本地软件的方法。 社区端口包括NXEngine,一个Cave Story引擎的复制版,适合MotoMAGX控制和显示。 同一手机作为音乐播放器可以成为独立开发平台冒险的设置。"
+          "article": "摩托罗拉的 MotoMAGX 手机将 Linux 带入了一代看起来熟悉的键盘手机,包括 ROKR Z6 和 E8。 它们的音乐导向设计并不意味着开放式游戏电脑,但爱好者找到了运行原生软件的方法。 社区移植包括 NXEngine,它是 Cave Story 引擎的重现,适用于 MotoMAGX的控制和显示。"
         }
       }
     }

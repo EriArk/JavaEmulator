@@ -8,11 +8,16 @@ function renderMuseum(m) {
   $('license').textContent=m.licenseLabel;
   if(m.ready) $('action').href='open/game-action?focus=action';
   else $('action').removeAttribute('href');
+  $('source').hidden = !m.source;
+  if (m.source) {
+    $('source').textContent = m.source;
+    $('source').href = 'open/source?focus=source';
+  }
   $('license').onclick=e=>{
     e.preventDefault();
-    $('notice').hidden=!$('notice').hidden;
-    $('license').setAttribute('aria-expanded',String(!$('notice').hidden));
-    if(!$('notice').hidden) $('notice').scrollIntoView({block:'nearest'});
+    $('credits').hidden=!$('credits').hidden;
+    $('license').setAttribute('aria-expanded',String(!$('credits').hidden));
+    if(!$('credits').hidden) $('credits').scrollIntoView({block:'nearest'});
   };
   if(m.controller && !document.activeElement.matches('a[href]')) selectItem(document.querySelector('a[href]'));
 }

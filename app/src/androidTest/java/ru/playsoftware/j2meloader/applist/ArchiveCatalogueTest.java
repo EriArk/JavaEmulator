@@ -75,6 +75,31 @@ public class ArchiveCatalogueTest {
         } finally { Files.deleteIfExists(file.toPath()); }
     }
 
+    @Test public void optedInDailyChecksFollowTheDownloadNetworkPreference() {
+        android.content.SharedPreferences test = app.getSharedPreferences("archive-schedule-test", Context.MODE_PRIVATE);
+        android.app.job.JobScheduler scheduler = app.getSystemService(android.app.job.JobScheduler.class);
+        try {
+            test.edit().putBoolean("dailyCatalogue", true).putBoolean("unmetered", true).commit();
+            ArchiveSyncJob.configure(app, test);
+            android.app.job.JobInfo job = scheduler.getPendingJob(ArchiveSyncJob.ID);
+            assertNotNull(job);
+            assertTrue(job.isPeriodic());
+            assertTrue(job.isPersisted());
+            assertEquals(java.util.concurrent.TimeUnit.DAYS.toMillis(1), job.getIntervalMillis());
+            assertTrue(job.getRequiredNetwork().hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED));
+            test.edit().putBoolean("unmetered", false).commit();
+            ArchiveSyncJob.configure(app, test);
+            assertFalse(scheduler.getPendingJob(ArchiveSyncJob.ID).getRequiredNetwork()
+                    .hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED));
+            test.edit().putBoolean("dailyCatalogue", false).commit();
+            ArchiveSyncJob.configure(app, test);
+            assertNull(scheduler.getPendingJob(ArchiveSyncJob.ID));
+        } finally {
+            app.deleteSharedPreferences("archive-schedule-test");
+            ArchiveSyncJob.configure(app, ArchiveSyncJob.preferences(app));
+        }
+    }
+
     @Test public void privateRevisionsRemainIndependentAndRejectPublicOffers() throws Exception {
         File directory = Files.createTempDirectory(app.getCacheDir().toPath(), "tester-catalogue").toFile();
         try {

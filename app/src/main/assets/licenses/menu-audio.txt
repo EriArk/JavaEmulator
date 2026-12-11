@@ -9,7 +9,7 @@ Licensed under CC0 1.0 Universal. The original looping FLAC was encoded as
 Interface Sounds 1.0 by Kenney (2020)
 https://kenney.nl/assets/interface-sounds
 click_001, confirmation_001, back_001 and error_001 (Ogg Vorbis)
-Licensed under CC0 1.0 Universal. Files renamed for Android resources.
+Licensed under CC0 1.0 Universal. AbyssME adjusted the relative levels and applied short edge fades.
 
 CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
 Legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

@@ -24,6 +24,11 @@ function renderMuseum(m) {
       a.append(picture(device.art), el('span', device.title)); devices.append(a);
     }
     story.append(devices);
+    if (m.sourcesLabel) {
+      const sources = destination('sources');
+      sources.textContent = m.sourcesLabel;
+      story.append(sources);
+    }
     const nav = el('nav');
     for (const dir of ['previous','next']) {
       if (!m[dir]) continue;

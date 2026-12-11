@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.applist;
+
+import android.app.job.JobInfo;
+import android.app.job.JobParameters;
+import android.app.job.JobScheduler;
+import android.app.job.JobService;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import java.io.IOException;
+import java.net.URL;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+
+/** Checks signed offers without downloading games, updates or individual museum articles. */
+public final class ArchiveSyncJob extends JobService {
+    static final int ID = 0x415243;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private JobParameters running;
+    private Future<?> task;
+
+    static void configure(Context context, SharedPreferences prefs) {
+        JobScheduler scheduler = context.getSystemService(JobScheduler.class);
+        if (!prefs.getBoolean("dailyCatalogue", false)) {
+            scheduler.cancel(ID);
+            return;
+        }
+        int network = prefs.getBoolean("unmetered", true)
+                ? JobInfo.NETWORK_TYPE_UNMETERED : JobInfo.NETWORK_TYPE_ANY;
+        JobInfo job = new JobInfo.Builder(ID, new ComponentName(context, ArchiveSyncJob.class))
+                .setRequiredNetworkType(network).setPersisted(true)
+                .setPeriodic(TimeUnit.DAYS.toMillis(1)).build();
+        scheduler.schedule(job);
+    }
+
+    // Activity.getPreferences uses getLocalClassName. The public and tester app IDs
+    // differ from the Java namespace, so the on-disk name can be fully qualified.
+    static SharedPreferences preferences(Context context) {
+        String name = new ComponentName(context, ArchiveActivity.class).getShortClassName();
+        return context.getSharedPreferences(name.startsWith(".") ? name.substring(1) : name, MODE_PRIVATE);
+    }
+
+    @Override public boolean onStartJob(JobParameters params) {
+        SharedPreferences prefs = preferences(this);
+        if (!prefs.getBoolean("dailyCatalogue", false)) return false;
+        running = params;
+        task = worker.submit(() -> {
+            try {
+                new ArchiveFeed(this).refresh();
+                prefs.edit().putLong("lastCatalogueCheck", System.currentTimeMillis()).apply();
+            } catch (IOException e) { Log.i("Archive", "Scheduled public catalogue check unavailable"); }
+            String endpoint = prefs.getString("testerFeedUrl", "");
+            if (!Thread.currentThread().isInterrupted() && getPackageName().endsWith(".dingoocheck.debug")
+                    && prefs.getBoolean("testerUpdates", true) && !endpoint.isEmpty()) {
+                try {
+                    ArchiveFeed.tester(this).refresh(new URL(endpoint));
+                    prefs.edit().putLong("lastTesterCheck", System.currentTimeMillis()).apply();
+                } catch (IOException e) { Log.i("Archive", "Scheduled tester catalogue check unavailable"); }
+            }
+            main.post(() -> {
+                if (running == params) {
+                    running = null;
+                    task = null;
+                    jobFinished(params, false);
+                }
+            });
+        });
+        return true;
+    }
+
+    @Override public boolean onStopJob(JobParameters params) {
+        if (running == params) {
+            running = null;
+            if (task != null) task.cancel(true);
+            task = null;
+        }
+        return false;
+    }
+
+    @Override public void onDestroy() {
+        running = null;
+        worker.shutdownNow();
+        super.onDestroy();
+    }
+}

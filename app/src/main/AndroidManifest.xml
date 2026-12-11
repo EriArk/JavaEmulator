@@ -14,6 +14,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
@@ -175,6 +176,8 @@
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode|locale|layoutDirection"
             android:process=":midlet" />
         <activity android:name=".catalog.LibraryImportActivity" android:exported="false" />
+        <service android:name=".applist.ArchiveSyncJob"
+            android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE" />
         <service android:name=".multiplayer.GameNetworkService" android:exported="false" />
         <activity android:name=".multiplayer.LobbyDirectoryActivity" android:exported="false" />
         <activity android:name=".multiplayer.LobbyRoomActivity" android:exported="true">

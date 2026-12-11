@@ -34,6 +34,10 @@ Editorial prompts are invitations, not declarations of compatibility or redistri
 
 When returning from any playable stop, restore the exact stop and focus. Store stable progress keys and keep the journal separate from game saves. Mascot can be disabled without losing narration. Reuse the existing UI, accessibility, layouts, controller navigation, localization and signed offline content pipeline from #184/#183. The tours must be part of the actual offline bundled baseline, not remote web pages or an AI service.
 
+## Translation assets
+
+The English and Russian manuscripts are the editorial source. Files in `translations/` provide the six additional editions, keyed by the same stable group, tour and stop IDs. Android packages all eight editions offline. The asset task checks every title and stop field against the manuscript and includes the source links for each stop. Update the matching translations when a stop changes.
+
 ## Editorial checks and remaining verification
 
 - Catalogue generation checked 36 unique tours / 216 stops with Russian and English text and all referenced exhibit IDs against the six actual platform-history JSON groups. Revalidate against the current registry during integration.

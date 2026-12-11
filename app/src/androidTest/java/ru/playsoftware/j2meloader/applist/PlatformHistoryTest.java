@@ -22,6 +22,12 @@ import static org.junit.Assert.*;
 public class PlatformHistoryTest {
     @Test public void availableTilesOpenTheirBundledDeviceHistory() throws Exception {
         Instrumentation inst = InstrumentationRegistry.getInstrumentation();
+        // This test drives the Classic platform grid and inspects native TextViews.
+        android.content.SharedPreferences prefs = androidx.preference.PreferenceManager
+                .getDefaultSharedPreferences(inst.getTargetContext());
+        String layoutKey = ru.playsoftware.j2meloader.ui.InterfaceLayout.KEY;
+        String previousLayout = prefs.getString(layoutKey, null);
+        prefs.edit().putString(layoutKey, "classic").commit();
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
             for (int shelf = 1; shelf < LibraryQuery.PLATFORMS.length; shelf++) {
                 if (!LibraryNavigation.available(shelf)) continue;
@@ -62,6 +68,33 @@ public class PlatformHistoryTest {
                 } finally { inst.runOnMainSync(card::finish); }
                 inst.waitForIdleSync();
             }
+        } finally {
+            prefs.edit().putString(layoutKey, previousLayout).commit();
+        }
+    }
+
+    @Test public void toursOpenTheSelectedLanguageWithTheirSourcesOffline() throws Exception {
+        android.content.Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        for (String language : new String[]{"en", "ru", "es", "pt-BR", "fr", "de", "ja", "zh-CN"}) {
+            android.content.res.Configuration config = new android.content.res.Configuration(
+                    app.getResources().getConfiguration());
+            config.setLocale(java.util.Locale.forLanguageTag(language));
+            GuidedTours book = new GuidedTours(app.createConfigurationContext(config));
+            assertEquals(36, book.tours.size());
+            int count = 0;
+            for (JSONObject tour : book.tours.values()) {
+                assertEquals(tour.getJSONObject("title").getString(language), book.title(tour));
+                org.json.JSONArray stops = tour.getJSONArray("stops");
+                for (int i = 0; i < stops.length(); i++) {
+                    JSONObject stop = stops.getJSONObject(i);
+                    assertEquals(stop.getJSONObject("copy").getJSONObject(language).getString("narration"),
+                            book.narration(stop).getString("narration"));
+                    if (stop.getJSONArray("exhibits").length() > 0)
+                        assertTrue(stop.getString("id"), stop.getJSONArray("sources").length() > 0);
+                    count++;
+                }
+            }
+            assertEquals(216, count);
         }
     }
 

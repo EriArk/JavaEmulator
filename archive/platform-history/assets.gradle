@@ -36,9 +36,11 @@ def prepareHistory = tasks.register('preparePlatformHistory') {
             }
             catalog.locales << language
         }
+        if (catalog.locales.toSet() != catalog.targetLocales.toSet())
+            throw new GradleException("Missing guided tour locales: " + (catalog.targetLocales - catalog.locales))
         def tourAssets = new File(assetRoot.get().asFile, 'guided-tours')
         tourAssets.mkdirs()
-        new File(tourAssets, 'catalog.json').setText(groovy.json.JsonOutput.toJson(catalog), 'UTF-8')
+        def exhibitSources = [:]
         new File(folder, 'localization.json').bytes = vocabulary.bytes
         def rows = attributions.readLines('UTF-8').findAll { it.startsWith('|') }
         def photoIndex = json.parse(new File(photos, 'credits.json'), 'UTF-8').photos.collectEntries { [(it.id): it] }
@@ -54,6 +56,7 @@ def prepareHistory = tasks.register('preparePlatformHistory') {
         }
         records.each { group ->
             json.parse(group, 'UTF-8').cards.each { card ->
+                exhibitSources[card.id] = card.sources
                 def image = new File(card.image).name
                 def row = rows.find { it.contains("/" + image + ")") || it.contains("(" + image + ")") }
                 if (!row) throw new GradleException("Missing illustration credit for " + image)
@@ -80,6 +83,19 @@ def prepareHistory = tasks.register('preparePlatformHistory') {
                 target.setText(groovy.json.JsonOutput.toJson(card), 'UTF-8')
             }
         }
+        catalog.tours.each { route ->
+            def extra = route.stops.collectMany { stop ->
+                (stop.editorialNotes ?: []).findAll { it.startsWith('**Additional source') }
+                    .collectMany { line -> (line =~ /https?:\/\/[^\s<>]+/).findAll() }
+            }
+            route.stops.each { stop ->
+                stop.sources = (stop.exhibits.collectMany { id ->
+                    if (exhibitSources[id] == null) throw new GradleException("Unknown tour exhibit: " + id)
+                    exhibitSources[id]
+                } + extra).unique()
+            }
+        }
+        new File(tourAssets, 'catalog.json').setText(groovy.json.JsonOutput.toJson(catalog), 'UTF-8')
         if (photoIndex) throw new GradleException("Unknown photo subjects: " + photoIndex.keySet())
         if (hallByExhibit) throw new GradleException("Unknown exhibits in halls: " + hallByExhibit.keySet())
         new File(folder, 'exhibits.json').setText(groovy.json.JsonOutput.toJson(exhibits.sort { it.id }), 'UTF-8')

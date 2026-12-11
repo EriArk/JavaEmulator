@@ -5,3 +5,6 @@ p,h1{margin:.35rem 0}#platform,#metadata{color:var(--dim)}h1{font-size:clamp(1.6
 a{display:inline-block;padding:.6rem 1rem;border-radius:2rem;background:var(--surface);color:var(--ink);text-decoration:none}
 #action[href]{background:var(--accent);color:var(--on-accent)}a:focus-visible,.pad a:focus{outline:3px solid var(--accent);outline-offset:3px}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim)}@media(min-aspect-ratio:6/5) and (min-width:450px){main{grid-template-columns:minmax(7rem,1fr) 2fr}}
+
+#credits{margin-block:1rem}#source:not([hidden]){color:var(--accent);background:none;padding-inline:0;text-decoration:underline;overflow-wrap:anywhere}
+[hidden]{display:none!important}

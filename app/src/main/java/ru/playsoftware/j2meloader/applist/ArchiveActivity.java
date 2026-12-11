@@ -214,8 +214,20 @@ public final class ArchiveActivity extends AppCompatActivity {
                 feed.setOnClickListener(v -> testerFeedDialog());
                 options.addView(feed);
             }
-            addNetworkSetting(options);
             root.addView(options);
+            LinearLayout checks = new LinearLayout(this);
+            if (getResources().getConfiguration().screenWidthDp < 480) checks.setOrientation(LinearLayout.VERTICAL);
+            addNetworkSetting(checks);
+            CheckBox daily = new CheckBox(this);
+            daily.setText(R.string.archive_daily_check);
+            daily.setChecked(getPreferences(MODE_PRIVATE).getBoolean("dailyCatalogue", false));
+            daily.setOnCheckedChangeListener((button, enabled) -> {
+                SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+                prefs.edit().putBoolean("dailyCatalogue", enabled).apply();
+                ArchiveSyncJob.configure(this, prefs);
+            });
+            checks.addView(daily);
+            root.addView(checks);
         }
         if (DOWNLOADS.equals(page)) addNetworkSetting(root);
         busy = new ProgressBar(this);
@@ -471,8 +483,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                     if (!LibraryNavigation.available(shelf)) continue;
                     if (shown++ == 0) archiveHome.section(R.string.archive_recommended, () -> startActivity(intent(this, GAMES)));
                     String name = game.optString("title");
-                    archiveHome.tile(name, art(shelf), null, () -> startActivity(intent(this, GAMES)
-                            .putExtra("shelf", shelf).putExtra("gameTitle", name)));
+                    archiveHome.tile(name, gameArtwork(game, shelf), null, () -> showGame(game));
                     if (shown == 3) break;
                 }
                 archiveHome.entry(getString(R.string.archive_refresh), getString(R.string.archive_revision, catalogue.revision),
@@ -697,6 +708,17 @@ public final class ArchiveActivity extends AppCompatActivity {
             }
         }
         model.put("devices", links);
+        JSONArray sources = stops.getJSONObject(i).optJSONArray("sources");
+        if (sources != null && sources.length() > 0) {
+            model.put("sourcesLabel", catalogue.sourcesLabel);
+            gallery.route("sources", () -> {
+                String[] urls = new String[sources.length()];
+                for (int n = 0; n < urls.length; n++) urls[n] = sources.optString(n);
+                new AlertDialog.Builder(this).setTitle(catalogue.sourcesLabel)
+                        .setItems(urls, (dialog, index) -> openWebSource(Uri.parse(urls[index])))
+                        .setNegativeButton(android.R.string.cancel, null).show();
+            });
+        }
         if (i == stops.length() - 1) {
             model.put("returnLabel", getString(R.string.museum_return_home));
             gallery.route("return-museum", () -> {
@@ -913,6 +935,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         wifi.setOnCheckedChangeListener((button, checked) -> {
             getPreferences(MODE_PRIVATE).edit().putBoolean("unmetered", checked).apply();
             downloads.networkChanged();
+            ArchiveSyncJob.configure(this, getPreferences(MODE_PRIVATE));
         });
         parent.addView(wifi);
         networkSetting = wifi;
@@ -1174,7 +1197,19 @@ public final class ArchiveActivity extends AppCompatActivity {
     }
 
     private int gameArtwork(JSONObject game, int shelf) {
-        return "netpress.sudoku-j2me".equals(game.optString("id")) ? R.drawable.archive_sudoku : art(shelf);
+        switch (game.optString("id")) {
+            case "netpress.sudoku-j2me": return R.drawable.archive_sudoku;
+            case "abyssme.pocket-lights": return R.drawable.archive_pocket_lights;
+            case "beepydev.donut-clicker": return R.drawable.archive_donut;
+            default: return art(shelf);
+        }
+    }
+
+    private void openWebSource(Uri source) {
+        if (!("https".equals(source.getScheme()) || "http".equals(source.getScheme()))
+                || source.getHost() == null || source.getUserInfo() != null) return;
+        try { startActivity(new Intent(Intent.ACTION_VIEW, source)); }
+        catch (android.content.ActivityNotFoundException e) { fail(e); }
     }
 
     private void renderEdition() throws JSONException {
@@ -1194,6 +1229,11 @@ public final class ArchiveActivity extends AppCompatActivity {
                     .put("licenseLabel", getString(R.string.archive_license));
             JSONObject prose = game.optJSONObject("description");
             if (prose != null) model.put("description", prose.optString(PlatformHistoryActivity.language(this,prose),prose.optString("en")));
+            Uri source = Uri.parse(game.optString("source"));
+            if ("https".equals(source.getScheme()) && source.getHost() != null && source.getUserInfo() == null) {
+                model.put("source", source.getHost());
+                gallery.route("source", () -> openWebSource(source));
+            }
             gallery.route("game-action", () -> {
                 if (foreground && !preparing && installed != null && external != null && available) gameAction(game);
             });

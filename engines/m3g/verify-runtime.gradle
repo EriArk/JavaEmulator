@@ -60,8 +60,15 @@ tasks.register('verifyProductionApks') {
                         }
                     }
                 }
+                // The offline Archive includes the reviewed, redistributable Sudoku MIDlet.
+                def sudoku = rootProject.file('test-games/sudoku-j2me/SudokuJ2ME-0.1.jar')
+                def sudokuPath = 'assets/archive/netpress.sudoku-j2me/' + sudoku.name
+                def packagedSudoku = zip.getEntry(sudokuPath)
+                if (!packagedSudoku || !zip.getInputStream(packagedSudoku).withCloseable {
+                    java.util.Arrays.equals(it.bytes, sudoku.bytes)
+                }) throw new GradleException("Missing or mismatched offline Archive game: $sudokuPath")
                 zip.entries().each { entry ->
-                    if (entry.name.endsWith('/libjavam3g.so') || entry.name ==~ /(?i).+\.(mpn|jar|jad)$/) {
+                    if (entry.name != sudokuPath && (entry.name.endsWith('/libjavam3g.so') || entry.name ==~ /(?i).+\.(mpn|jar|jad)$/)) {
                         throw new GradleException("Unwanted runtime payload: ${entry.name}")
                     }
                     if (entry.name ==~ /classes[0-9]*\.dex/) {
@@ -74,7 +81,18 @@ tasks.register('verifyProductionApks') {
                      'assets/licenses/GeneralUser-GS.txt', 'assets/licenses/symbian/00-eka2l1.txt'].each {
                         if (zip.getEntry(it) == null) throw new GradleException("Missing Symbian release payload: $it")
                     }
+                    // Our source-built RP2040 guests have signed Archive hashes and corresponding sources.
+                    def baseline = new groovy.json.JsonSlurper().parse(rootProject.file('archive/packages/baseline.json'))
+                    def rp2040 = baseline.systemResources.findAll {
+                        it.id in ['thumby.rp2040-boot', 'picosystem.rp2040-boot']
+                    }.collectEntries { [('assets/' + it.asset): it.sha256] }
                     zip.entries().each { entry ->
+                        if (rp2040.containsKey(entry.name)) {
+                            def hash = zip.getInputStream(entry).withCloseable { it.bytes.digest('SHA-256') }
+                            if (hash != rp2040[entry.name] || !zip.getEntry('assets/rp2040/guest-source.zip'))
+                                throw new GradleException("Unverified RP2040 guest or missing sources: " + entry.name)
+                            return
+                        }
                         if (entry.name ==~ /(?i).+\.(sis|sisx|n-gage|rom|rpkg|hsb)$/ ||
                                 entry.name.contains('/.git') || entry.name.startsWith('assets/scripts/') ||
                                 entry.name == 'assets/resources/defaultbank.sf2') {

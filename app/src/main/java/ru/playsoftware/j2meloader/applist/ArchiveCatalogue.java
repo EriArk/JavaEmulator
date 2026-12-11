@@ -21,12 +21,14 @@ final class ArchiveCatalogue {
     final List<JSONObject> games = new ArrayList<>();
     final List<String[]> resources = new ArrayList<>();
     final JSONObject countries, periods;
+    final String sourcesLabel;
     final ArchiveFeed feed;
     final long revision;
 
     ArchiveCatalogue(Context context) throws IOException, JSONException {
         JSONObject glossary = new JSONObject(text(context, "platform-history/localization.json"));
         String language = PlatformHistoryActivity.language(context, glossary.getJSONObject("countries"));
+        sourcesLabel = glossary.getJSONObject("labels").getJSONObject(language).getString("sources");
         countries = glossary.getJSONObject("countries").getJSONObject(language);
         periods = glossary.getJSONObject("periods").getJSONObject(language);
         load(exhibits, new JSONArray(text(context, "platform-history/exhibits.json")));

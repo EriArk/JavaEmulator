@@ -95,4 +95,5 @@
     <string name="museum_guide_label">ミュージアムガイド</string>
     <string name="museum_guide_hint">展示室では機種の系統別に、年表では年代別に探せます。ツアーを選ぶと物語を読めます。途中で閉じても読んだ位置は保存されます。</string>
     <string name="archive_tester_feed">テスター用カタログ</string>
+    <string name="archive_daily_check">毎日確認</string>
 </resources>

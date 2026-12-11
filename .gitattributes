@@ -84,3 +84,4 @@ test-games/sudoku-j2me/*.zip -text
 /archive/games/pocket-lights/*.webmanifest text eol=lf
 /archive/games/pocket-lights/LICENSE text eol=lf
 /archive/games/pocket-lights/*.zip binary
+/archive/games/donut-clicker/DonutClicker.py -text

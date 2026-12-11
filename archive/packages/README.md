@@ -20,3 +20,11 @@ Each optional `museum` entry identifies one bundled exhibit by shelf ID and supp
 ## Serving a catalogue
 
 The existing archive service serves GET /v1/packages/catalogue when ARCHIVE_SIGNED_CATALOGUE points to a readable envelope. Replace the reviewed file atomically, then verify its bytes over the intended HTTPS route. Keep the signing key off the web server. This route is independent of the on-demand metadata POST /v1/card and has no AI or account dependency.
+
+## Private updates and scheduled checks
+
+A combined tester can enter the HTTPS address of a separately signed tester catalogue under App updates. Use the same signature format and pinned key, an independent increasing version, an empty games list, and update entries with the tester channel, its actual package ID and certificate. The public catalogue contains no private distribution addresses. The client verifies the selected APK again before opening Android's update confirmation.
+
+Check daily opts in to Android's periodic scheduler. It refreshes signed metadata using the download network preference. Private installations also check their configured tester channel when selected. Installing an offered app update still requires an explicit action.
+
+The edition cards use artwork from the exact games where available: the Sudoku J2ME icon, a Pocket Lights board capture and Donut Clicker's original 32 × 32 sprite. The edition's license panel links to its upstream source. The Donut Clicker thumbnail is distributed under the game's CC BY-SA 4.0 license.

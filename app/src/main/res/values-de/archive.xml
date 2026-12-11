@@ -95,4 +95,5 @@
     <string name="museum_guide_label">Museumsführung</string>
     <string name="museum_guide_hint">Erkunde die Geräte nach Familie oder Jahrzehnt oder wähle einen Rundgang zum Lesen. Deine Leseposition bleibt beim Verlassen gespeichert.</string>
     <string name="archive_tester_feed">Testkatalog</string>
+    <string name="archive_daily_check">Täglich prüfen</string>
 </resources>

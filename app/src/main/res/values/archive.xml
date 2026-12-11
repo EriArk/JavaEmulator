@@ -99,4 +99,5 @@
     <string name="museum_guide_label">Meet your museum guide</string>
     <string name="museum_guide_hint">Browse the halls by device family, follow the timeline, or choose a tour to read. Your reading position is saved when you leave.</string>
     <string name="archive_tester_feed">Tester feed</string>
+    <string name="archive_daily_check">Check daily</string>
 </resources>
