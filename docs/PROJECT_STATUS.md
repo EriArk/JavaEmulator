@@ -20,7 +20,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 Version code 339 is signed locally. Public ARM64 offers 59 platform shelves, ARMv7 offers Java ME and Mophun, and the private combined tester offers 90. The signed ARM64 update and the combined tester were exercised on Retroid. The download links continue to serve the public Beta 5. [Candidate notes](releases/v0.9.0-beta.6.md) · [Verification](checks/2026-12-11-release-preparation.md#signed-beta-6-candidates)
 
-The Modern navigation revision below postdates the signed public candidates. The updated combined tester is installed locally on Retroid. Its illustrated timeline leads from a decade to a device. The platform link on a catalogue edition opens the associated exhibit. [Controller paths and captures](checks/2026-12-11-modern-navigation.md)
+The Modern navigation revision below postdates the signed public candidates. The updated combined tester is installed locally on Retroid. Its illustrated timeline leads from a decade to a device. The platform link on a catalogue edition opens the associated exhibit. The three bundled game editions each have two offline gallery images in Modern. [Edition galleries](checks/2026-12-11-edition-galleries.md) [Controller paths and captures](checks/2026-12-11-modern-navigation.md)
 
 ## Archive, Museum and system files (2026-12-11)
 

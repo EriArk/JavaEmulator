@@ -86,6 +86,10 @@ public final class ArchiveActivity extends AppCompatActivity {
     private ListView list;
     private ModernHome archiveHome;
     private MuseumGallery gallery;
+    private int editionFrame = -1;
+    private final androidx.activity.OnBackPressedCallback closeFrame = new androidx.activity.OnBackPressedCallback(false) {
+        @Override public void handleOnBackPressed() { selectEditionFrame(-1); }
+    };
     private boolean modern, initialListFocus, hallBrowser;
     private ArchiveCatalogue displayedMuseum;
     private SearchView search;
@@ -168,6 +172,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         }
         if (modern && edition != null) {
             gallery = new MuseumGallery(this, saved, MuseumGallery.Page.EDITION);
+            if (saved != null) editionFrame = saved.getInt("editionFrame", -1);
+            getOnBackPressedDispatcher().addCallback(this, closeFrame);
         } else if (modernMuseum || (modern && (TOURS.equals(page) || TOUR.equals(page)))) {
             gallery = new MuseumGallery(this, saved, modernMuseum ? MuseumGallery.Page.HOME : MuseumGallery.Page.TOURS);
         } else if (modern && (HALLS.equals(page) || REGIONS.equals(page) || EXHIBITS.equals(page))) {
@@ -1223,6 +1229,12 @@ public final class ArchiveActivity extends AppCompatActivity {
         catch (android.content.ActivityNotFoundException e) { fail(e); }
     }
 
+    private void selectEditionFrame(int index) {
+        editionFrame = index;
+        closeFrame.setEnabled(index >= 0);
+        gallery.evaluateJavascript("showFrame(" + index + ")", null);
+    }
+
     private void renderEdition() throws JSONException {
         for (JSONObject game : catalogue.games) {
             if (!edition.equals(game.optString("id"))) continue;
@@ -1238,6 +1250,16 @@ public final class ArchiveActivity extends AppCompatActivity {
                     .put("action", getString(!available ? R.string.archive_engine_unavailable :
                             ownedGame(game) == null ? R.string.install : R.string.play))
                     .put("licenseLabel", getString(R.string.archive_license));
+            JSONArray frames = gallery.editionFrames(game.optString("sha256"));
+            if (editionFrame >= frames.length()) editionFrame = -1;
+            closeFrame.setEnabled(editionFrame >= 0);
+            model.put("frames", frames).put("frame", editionFrame)
+                    .put("galleryLabel", getString(R.string.library_gallery)).put("close", getString(R.string.close));
+            for (int i = 0; i < frames.length(); i++) {
+                final int index = i;
+                gallery.route("frame-" + i, () -> selectEditionFrame(index));
+            }
+            gallery.route("close-frame", () -> selectEditionFrame(-1));
             String exhibitId = PlatformHistoryActivity.cardId(shelf);
             for (JSONObject record : catalogue.exhibits) {
                 if (record.optString("id").equals(exhibitId)) {
@@ -1392,6 +1414,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         out.putLong("featureSeed", featureSeed);
         out.putString("featuredTour", featuredTour);
         if (gallery != null) gallery.save(out);
+        if (edition != null) out.putInt("editionFrame", editionFrame);
         if (list != null) {
             out.putString("search", query);
             out.putString("awaitingDownload", awaitingDownload);

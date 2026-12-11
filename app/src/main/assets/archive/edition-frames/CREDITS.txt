@@ -1,0 +1,16 @@
+AbyssME Archive edition galleries
+
+Sudoku J2ME 0.1 — John Woodell, copyright 2019, MIT.
+Original photographs docs/main.jpg and docs/menu.jpg, reproduced unchanged from
+https://github.com/woodie/Sudoku-J2ME/tree/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68/docs
+The MIT notice is included in archive/netpress.sudoku-j2me/LICENSE.
+
+Pocket Lights 1.0.0 — AbyssME contributors, copyright 2026, MIT.
+Browser captures of the released KaiOS package, before and after solving puzzle one.
+The MIT notice is included in archive/abyssme.pocket-lights/LICENSE.
+
+Donut Clicker 2.5 — Taco_pwr (BeepyDev), CC BY-SA 4.0.
+Gameplay and shop captured on Retroid in AbyssME. The captures were cropped to
+the game area and reduced to the original 72 × 40 monochrome resolution.
+The captures are distributed under https://creativecommons.org/licenses/by-sa/4.0/
+Game source: https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/DonutClicker

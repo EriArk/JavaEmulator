@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Game edition galleries
+
+**Unreleased source and local combined tester.** Modern Archive game cards show offline image galleries for Sudoku J2ME 0.1, Pocket Lights 1.0.0 and Donut Clicker 2.5. Each thumbnail opens an enlarged view with touch and controller paging. The game package digest identifies its gallery. [Frames and device checks](docs/checks/2026-12-11-edition-galleries.md)
+
 ## 2026-12-11 — Modern Library and Museum controller navigation
 
 **Unreleased source and local combined tester.** L2 opens Library and R2 opens Museum. On the Museum home the D-pad leaves the featured tour, while the bumpers page through tours. The opening card restores the illustrated Japanese phones. The timeline connects illustrated decades to their devices. A catalogue game edition can open its associated Museum exhibit and return to Play. Library ranks the quick platform strip by launches, opens favorites across shelves and links directly to the shared Archive. Recent games open from the home screen and the full recent list. [Device checks and captures](docs/checks/2026-12-11-modern-navigation.md)

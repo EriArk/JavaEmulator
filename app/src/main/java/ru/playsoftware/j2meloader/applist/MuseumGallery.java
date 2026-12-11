@@ -73,6 +73,13 @@ final class MuseumGallery extends WebView {
                             return new WebResourceResponse("image/jpeg", null, getResources().getAssets().open(uri.getPath().substring(1)));
                         } catch (java.io.IOException ignored) { }
                     }
+                    if (screen == Page.EDITION && uri.getPath().matches("/archive/edition-frames/[a-f0-9]{64}/[0-9]+\\.(png|jpg)")) {
+                        String asset = uri.getPath().substring(1);
+                        try {
+                            return new WebResourceResponse(asset.endsWith(".png") ? "image/png" : "image/jpeg",
+                                    null, getResources().getAssets().open(asset));
+                        } catch (java.io.IOException ignored) { }
+                    }
                     if (uri.getPath().startsWith("/art/")) {
                         try {
                             int id = Integer.parseInt(uri.getLastPathSegment());
@@ -112,6 +119,19 @@ final class MuseumGallery extends WebView {
         return new WebResourceResponse(type, type.startsWith("image/") ? null : "UTF-8", getResources().openRawResource(id));
     }
     int image(int id) { if (id != 0) images.add(id); return id; }
+    org.json.JSONArray editionFrames(String digest) {
+        org.json.JSONArray frames = new org.json.JSONArray();
+        if (!digest.matches("[a-f0-9]{64}")) return frames;
+        String directory = "archive/edition-frames/" + digest;
+        try {
+            String[] names = getResources().getAssets().list(directory);
+            if (names != null) {
+                java.util.Arrays.sort(names);
+                for (String name : names) if (name.matches("[0-9]+\\.(png|jpg)")) frames.put(directory + "/" + name);
+            }
+        } catch (java.io.IOException ignored) { }
+        return frames;
+    }
     void route(String name, Runnable action) { routes.put(name, action); }
     private static String css(int color) { return String.format(Locale.ROOT,"#%06x",color & 0xffffff); }
     void show(JSONObject data) throws JSONException {
@@ -154,7 +174,8 @@ final class MuseumGallery extends WebView {
         if (loaded && model != null && (open ? event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()
                 : event.getAction() == KeyEvent.ACTION_DOWN)) {
             pad = true;
-            evaluateJavascript("museumKey('" + action + "')", null);
+            String handler = page.endsWith(Page.EDITION.path) ? "editionKey" : "museumKey";
+            evaluateJavascript(handler + "('" + action + "')", null);
         }
         return true;
     }
