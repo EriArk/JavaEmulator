@@ -222,7 +222,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
     }
 
     private void showExhibit(int art, int shelf, JSONObject glossary, String lang, Bundle state) throws JSONException {
-        exhibit = new MuseumGallery(this, state, true);
+        exhibit = new MuseumGallery(this, state, MuseumGallery.Page.EXHIBIT);
         setContentView(exhibit);
         JSONObject copy = card.getJSONObject("copy").getJSONObject(lang);
         String article = copy.getString("article");

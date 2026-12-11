@@ -154,8 +154,9 @@ public final class ArchiveActivity extends AppCompatActivity {
             queue.setOnClickListener(v -> openDownloads());
             bar.addView(queue);
         }
-        if (!modernMuseum) root.addView(bar);
-        else gallery = new MuseumGallery(this, saved);
+        if (modernMuseum || (modern && (TOURS.equals(page) || TOUR.equals(page)))) {
+            gallery = new MuseumGallery(this, saved, modernMuseum ? MuseumGallery.Page.HOME : MuseumGallery.Page.TOURS);
+        } else root.addView(bar);
         search = new SearchView(this);
         search.setQueryHint(getString(R.string.search));
         search.setIconifiedByDefault(false);
@@ -434,6 +435,10 @@ public final class ArchiveActivity extends AppCompatActivity {
                         R.drawable.ic_modern_update, 0xff739ddd, this::refresh);
             }
         }
+        if (gallery != null && (TOURS.equals(page) || TOUR.equals(page))) {
+            try { populateTours(); }
+            catch (org.json.JSONException e) { fail(e); }
+        }
         empty.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
         adapter.notifyDataSetChanged();
         if (initialListFocus && !rows.isEmpty() && list.getVisibility() == View.VISIBLE) {
@@ -446,14 +451,53 @@ public final class ArchiveActivity extends AppCompatActivity {
         return new JSONObject().put("id", id).put("title", getString(title));
     }
 
-    private void populateGallery() throws org.json.JSONException {
+    private int japaneseCover() {
         boolean guide = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this).getBoolean("pref_museum_guide", true);
+        return guide ? R.drawable.museum_japanese_exhibition : R.drawable.museum_japanese_handsets;
+    }
+
+    private void populateTours() throws org.json.JSONException {
+        boolean index = TOURS.equals(page);
+        JSONObject model = new JSONObject().put("index", index)
+                .put("title", getString(R.string.museum_tours)).put("visited", getString(R.string.museum_visited))
+                .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back));
+        org.json.JSONArray covers = new org.json.JSONArray(), stops = new org.json.JSONArray();
+        for (int i = 0; i < ROUTES.length; i++) {
+            if (!index && i != tour) continue;
+            int cover = i == 0 ? japaneseCover() : i == 1 ? R.drawable.museum_tour_organizers : R.drawable.museum_tour_calculators;
+            org.json.JSONArray devices = new org.json.JSONArray();
+            int seen = 0;
+            for (String id : ROUTES[i]) {
+                if (visited(id)) seen++;
+                if (i > 0 && devices.length() < (i == 1 ? 2 : 3)) devices.put(gallery.image(art(ArchiveCatalogue.shelf(id))));
+            }
+            String key = "tour-" + i;
+            covers.put(galleryItem(key, TOUR_NAMES[i]).put("cover", gallery.image(cover)).put("devices", devices)
+                    .put("seen", seen).put("count", ROUTES[i].length));
+            if (index) {
+                final int route = i;
+                gallery.route(key, () -> startActivity(intent(this, TOUR).putExtra("tour", route)));
+            }
+        }
+        if (!index) {
+            for (int i = 0; i < rows.size(); i++) {
+                Row row = rows.get(i);
+                String key = "stop-" + i;
+                stops.put(new JSONObject().put("id", key).put("title", row.title).put("detail", row.detail)
+                        .put("art", gallery.image(row.art)));
+                gallery.route(key, row.open);
+            }
+        }
+        gallery.show(model.put("covers", covers).put("stops", stops));
+    }
+
+    private void populateGallery() throws org.json.JSONException {
         JSONObject data = new JSONObject().put("museum", getString(R.string.abyss_museum))
                 .put("library", getString(R.string.system_library)).put("tours", getString(R.string.museum_tours))
                 .put("japan", getString(R.string.museum_japan)).put("hallsTitle", getString(R.string.museum_halls))
                 .put("all", getString(R.string.library_all_generations)).put("month", getString(R.string.museum_featured))
                 .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back))
-                .put("banner", gallery.image(guide ? R.drawable.museum_japanese_exhibition : R.drawable.museum_japanese_handsets));
+                .put("banner", gallery.image(japaneseCover()));
         gallery.route("library", this::finish);
         gallery.route(TOUR, () -> startActivity(intent(this, TOUR).putExtra("tour", 0)));
         org.json.JSONArray halls = new org.json.JSONArray();

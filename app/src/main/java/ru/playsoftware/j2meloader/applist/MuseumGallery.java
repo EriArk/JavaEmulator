@@ -29,12 +29,15 @@ final class MuseumGallery extends WebView {
     private boolean loaded, pad;
     private JSONObject model;
 
-    MuseumGallery(Context context, Bundle state) {
-        this(context, state, false);
+    enum Page {
+        HOME("/museum.html"), EXHIBIT("/exhibit.html"), TOURS("/tours.html");
+        final String path;
+        Page(String path) { this.path = path; }
     }
-    MuseumGallery(Context context, Bundle state, boolean exhibit) {
+
+    MuseumGallery(Context context, Bundle state, Page screen) {
         super(context);
-        page = ORIGIN + (exhibit ? "/exhibit.html" : "/museum.html");
+        page = ORIGIN + screen.path;
         selection = state == null ? "" : state.getString("galleryFocus", "");
         pad = state == null ? DeviceControls.connected(context) : state.getBoolean("galleryPad");
         setBackgroundColor(AppPalette.color(context, R.color.background));
@@ -51,6 +54,10 @@ final class MuseumGallery extends WebView {
                         case "/exhibit.html": return raw(R.raw.museum_exhibit_page, "text/html");
                         case "/exhibit.css": return raw(R.raw.museum_exhibit_style, "text/css");
                         case "/exhibit.js": return raw(R.raw.museum_exhibit_script, "application/javascript");
+                        case "/navigation.js": return raw(R.raw.museum_navigation, "application/javascript");
+                        case "/tours.html": return raw(R.raw.museum_tours_page, "text/html");
+                        case "/tours.css": return raw(R.raw.museum_tours_style, "text/css");
+                        case "/tours.js": return raw(R.raw.museum_tours_script, "application/javascript");
                         case "/museum.html": return raw(R.raw.museum_home_page, "text/html");
                         case "/museum.css": return raw(R.raw.museum_home_style, "text/css");
                         case "/museum.js": return raw(R.raw.museum_home_script, "application/javascript");

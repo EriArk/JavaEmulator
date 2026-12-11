@@ -94,6 +94,14 @@ The 89 packaged device records were byte-identical to the preceding tester, incl
 
 [N-Gage exhibit on four screen shapes](../../screenshots/development/2026-12-11-archive/device-exhibit-formats.webp) · [Guided tour cover briefs](../../design-concepts/museum/tour-covers.md)
 
+## Tour selection and itineraries
+
+The Modern tour selector and itinerary use the existing local stops, names and visit journal. The selector adapts from stacked covers to a row of three in landscape. Opening a stop leads to its ordinary exhibit. Narration will come from the owner separately. [Cover artwork and credits](../../design-concepts/museum/tour-covers.md)
+
+The combined tester was updated in place on Retroid. With 16:9, 4:3, square and portrait display overrides all three cover illustrations loaded within the viewport. ADB controller events opened the organizer route, selected the Newton MessagePad and returned to the same stop. The visit indicator updated. The calculator route also opened and an edge swipe returned to the chooser. The packaged platform-history JSON matched the preceding tester byte for byte, including 712 localized articles. The original display size was restored and eleven sampled saves matched.
+
+[Tour selector and itinerary on Retroid](../../screenshots/development/2026-12-11-archive/modern-guided-tours.webp)
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The deeper Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.
