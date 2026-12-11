@@ -11,9 +11,13 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — UNO Free deals cards offline on early iPhone OS
+
+**Public source and local combined ARM64 tester.** Single-player games can now exchange TCP messages between clients and listeners in the same emulated device with internet access disabled. UNO Free 1.0.5 dealt a seven-card hand in Quick Play and accepted a drag to the discard pile on Retroid. [Device test and scope](docs/checks/2026-12-11-uno-quick-play.md)
+
 ## 2026-12-11 — Touch gestures on early iPhone OS and Symbian
 
-**Public source and local combined ARM64 tester.** Early iPhone OS now reports double and triple taps. Symbian games receive the position where a finger lifts, and a hidden legacy keypad lets the game receive the first touch. Fixed an offline socket crash that prevented UNO Free from opening its table. UNO Free now also preserves rapid key entry by allowing the guest time to clear a release before the next press. [Retroid results and remaining UNO limitation](docs/checks/2026-12-11-iphone-symbian-touch.md)
+**Public source and local combined ARM64 tester.** Early iPhone OS now reports double and triple taps. Symbian games receive the position where a finger lifts, and a hidden legacy keypad lets the game receive the first touch. Fixed an offline socket crash that prevented UNO Free from opening its table. UNO Free now also preserves rapid key entry by allowing the guest time to clear a release before the next press. [Retroid touch results](docs/checks/2026-12-11-iphone-symbian-touch.md)
 
 ## 2026-12-11 — Gamate graphics and timing services
 

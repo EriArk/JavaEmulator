@@ -5017,23 +5017,194 @@ index 5b1f047..afe27b4 100644
  
 --- a/src/libc/sys/socket.rs
 +++ b/src/libc/sys/socket.rs
-@@ -179,8 +179,13 @@
+@@ -38,6 +38,8 @@
+ use std::net::{SocketAddr, SocketAddrV4, TcpListener, TcpStream, UdpSocket};
+ use std::time::Duration;
+ 
++mod loopback;
++
+ pub const AF_INET: i32 = 2;
+ pub const SOCK_STREAM: i32 = 1;
+ pub const SOCK_DGRAM: i32 = 2;
+@@ -132,6 +134,7 @@
+ 
+ #[derive(Default)]
+ pub struct State {
++    local: loopback::Network,
+     sockets: HashMap<i32, SocketHostObject>,
+ }
+ impl State {
+@@ -148,6 +151,14 @@
+     set_errno(env, 0);
+ 
+     if !env.options.network_access {
++        if domain == AF_INET && type_ == SOCK_STREAM && (protocol == 0 || protocol == IPPROTO_TCP) {
++            let fd = find_or_create_socket(env);
++            State::get_mut(env)
++                .local
++                .sockets
++                .insert(fd, Default::default());
++            return fd;
++        }
+         log_dbg!(
+             "Network access is disabled, socket({}, {}, {}) => -1",
+             domain,
+@@ -178,9 +189,78 @@
+     fd
  }
  
- fn ioctl(env: &mut Environment, fd: i32, request: u32, _args: DotDotDot) -> i32 {
+-fn ioctl(env: &mut Environment, fd: i32, request: u32, _args: DotDotDot) -> i32 {
 -    assert!(is_socket(env, fd));
 -    log!("TODO: ioctl({} (socket), {:#x?}, ...) => -1", fd, request);
++fn local_result(env: &mut Environment, result: Result<i32, i32>) -> i32 {
++    result.unwrap_or_else(|err| {
++        set_errno(env, err);
++        -1
++    })
++}
++
++fn local_addr(
++    env: &Environment,
++    address: ConstPtr<sockaddr>,
++    len: socklen_t,
++) -> Result<SocketAddrV4, i32> {
++    if address.is_null() || len < guest_size_of::<sockaddr>() {
++        return Err(EINVAL);
++    }
++    let addr = env.mem.read(address);
++    if addr.sa_family != AF_INET as u8 {
++        return Err(47);
++    } // EAFNOSUPPORT
++    Ok(SocketAddrV4::new(
++        [
++            addr.sa_data[2],
++            addr.sa_data[3],
++            addr.sa_data[4],
++            addr.sa_data[5],
++        ]
++        .into(),
++        u16::from_be_bytes([addr.sa_data[0], addr.sa_data[1]]),
++    ))
++}
++
++fn store_local_addr(
++    env: &mut Environment,
++    address: MutPtr<sockaddr>,
++    len: MutPtr<socklen_t>,
++    value: SocketAddrV4,
++) {
++    let full = guest_size_of::<sockaddr>();
++    let count = env.mem.read(len).min(full);
++    let value = sockaddr::from_ipv4_parts(value.ip().octets(), value.port());
++    let mut bytes = [0; 16];
++    bytes[0] = value.sa_len;
++    bytes[1] = value.sa_family;
++    bytes[2..].copy_from_slice(&value.sa_data);
++    env.mem
++        .bytes_at_mut(address.cast(), count)
++        .copy_from_slice(&bytes[..count as usize]);
++    env.mem.write(len, full);
++}
++
++fn ioctl(env: &mut Environment, fd: i32, request: u32, args: DotDotDot) -> i32 {
 +    // An offline guest can call FIONBIO on the -1 returned by socket().
 +    if fd < 0 || (fd >= 3 && !env.libc_state.posix_io.is_fd_open(fd)) {
 +        set_errno(env, EBADF);
 +        return -1;
++    }
++    if request == 0x8004667e && State::get(env).local.sockets.contains_key(&fd) {
++        let arg: ConstPtr<i32> = args.start().next(env);
++        if arg.is_null() {
++            return local_result(env, Err(14));
++        } // EFAULT
++        let enabled = env.mem.read(arg) != 0;
++        State::get_mut(env)
++            .local
++            .sockets
++            .get_mut(&fd)
++            .unwrap()
++            .nonblocking = enabled;
++        return 0;
 +    }
 +    log_dbg!("Unsupported ioctl({fd}, {request:#x}, ...)");
 +    set_errno(env, 25); // Darwin ENOTTY
      -1
  }
  
-@@ -463,15 +468,18 @@
+@@ -247,6 +327,18 @@
+         return -1;
+     }
+ 
++    if State::get(env).local.sockets.contains_key(&socket) {
++        // Reuse is implicit when an offline listener closes. No kernel SIGPIPE is generated.
++        return if level == SOL_SOCKET
++            && matches!(option_name, SO_REUSEADDR | 0x1022)
++            && option_len == 4
++            && !option_value.is_null()
++        {
++            0
++        } else {
++            local_result(env, Err(42))
++        };
++    }
+     let Some(sock) = State::get(env).sockets.get(&socket) else {
+         set_errno(env, EBADF);
+         return -1;
+@@ -282,6 +374,14 @@
+     // TODO: handle errno properly
+     set_errno(env, 0);
+ 
++    if let Some(endpoint) = State::get(env).local.sockets.get(&socket) {
++        let addr = endpoint.address();
++        if address.is_null() || address_len.is_null() {
++            return local_result(env, Err(14));
++        }
++        store_local_addr(env, address, address_len, addr);
++        return 0;
++    }
+     let Some(socket_host_object) = State::get(env).sockets.get(&socket) else {
+         set_errno(env, EBADF);
+         return -1;
+@@ -316,6 +416,11 @@
+     // TODO: handle errno properly
+     set_errno(env, 0);
+ 
++    if State::get(env).local.sockets.contains_key(&socket) {
++        let result = local_addr(env, address, address_len)
++            .and_then(|addr| State::get_mut(env).local.bind(socket, addr));
++        return local_result(env, result);
++    }
+     let Some(socket_host_object) = State::get(env).sockets.get(&socket) else {
+         set_errno(env, EBADF);
+         return -1;
+@@ -384,6 +489,10 @@
+     // TODO: handle errno properly
+     set_errno(env, 0);
+ 
++    if State::get(env).local.sockets.contains_key(&socket) {
++        let result = State::get_mut(env).local.listen(socket, backlog);
++        return local_result(env, result);
++    }
+     let Some(socket_host_object) = State::get(env).sockets.get(&socket) else {
+         set_errno(env, EBADF);
+         return -1;
+@@ -408,6 +517,15 @@
+     // TODO: handle errno properly
+     set_errno(env, 0);
+ 
++    if State::get(env).local.sockets.contains_key(&socket) {
++        let result = local_addr(env, address, address_len)
++            .and_then(|addr| State::get_mut(env).local.connect(socket, addr));
++        // A nonblocking Darwin TCP connect completes through writable select and SO_ERROR.
++        if result.is_ok() && State::get(env).local.sockets[&socket].nonblocking {
++            return local_result(env, Err(36)); // EINPROGRESS
++        }
++        return local_result(env, result);
++    }
+     let Some(socket_host_object) = State::get(env).sockets.get(&socket) else {
+         set_errno(env, EBADF);
+         return -1;
+@@ -463,18 +581,78 @@
      }
  
      if n_fds == 0 {
@@ -5046,7 +5217,9 @@ index 5b1f047..afe27b4 100644
 +        // nfds is exclusive. With no monitored descriptors the set pointers
 +        // may still be supplied, but there are no bits to read or write.
 +        if timeout.is_null() {
-+            loop { env.sleep(Duration::from_secs(3600)); }
++            loop {
++                env.sleep(Duration::from_secs(3600));
++            }
 +        }
          let timeval = env.mem.read(timeout);
 -        let duration = Duration::from_secs(timeval.tv_sec.try_into().unwrap())
@@ -5060,7 +5233,65 @@ index 5b1f047..afe27b4 100644
          log_dbg!("select() used as sleep for {:?}", duration);
          env.sleep(duration);
          return 0;
-@@ -725,7 +733,7 @@
++    }
++
++    if !env.options.network_access {
++        let deadline = if timeout.is_null() {
++            None
++        } else {
++            let t = env.mem.read(timeout);
++            let us = t.tv_usec;
++            if t.tv_sec < 0 || !(0..1_000_000).contains(&us) {
++                return local_result(env, Err(EINVAL));
++            }
++            Some(std::time::Instant::now() + Duration::new(t.tv_sec as u64, us as u32 * 1000))
++        };
++        let sets = [read_fds, write_fds, error_fds];
++        let original = sets.map(|ptr| {
++            if ptr.is_null() {
++                None
++            } else {
++                Some(env.mem.read(ptr).fds_bits)
++            }
++        });
++        loop {
++            let mut ready = [[0i32; 32]; 3];
++            let mut count = 0;
++            for (kind, set) in original.iter().enumerate() {
++                let Some(words) = set else { continue };
++                for (j, &word) in words.iter().take((n_fds as usize).div_ceil(32)).enumerate() {
++                    let mut bits = word as u32;
++                    while bits != 0 {
++                        let bit = bits.trailing_zeros();
++                        bits &= bits - 1;
++                        let fd = (j as i32) * 32 + bit as i32;
++                        if fd >= n_fds {
++                            break;
++                        }
++                        let Some(socket) = State::get(env).local.sockets.get(&fd) else {
++                            return local_result(env, Err(EBADF));
++                        };
++                        if (kind == 0 && socket.readable()) || (kind == 1 && socket.writable()) {
++                            ready[kind][j] |= 1 << bit;
++                            count += 1;
++                        }
++                    }
++                }
++            }
++            if count > 0 || deadline.is_some_and(|until| std::time::Instant::now() >= until) {
++                for (ptr, words) in sets.into_iter().zip(ready) {
++                    if !ptr.is_null() {
++                        env.mem.write(ptr, fd_set { fds_bits: words });
++                    }
++                }
++                return count;
++            }
++            env.sleep(Duration::from_millis(1));
++        }
+     }
+ 
+     let should_block = if !timeout.is_null() {
+@@ -725,7 +903,7 @@
      'outer: for (i, bits) in fds_bits.iter_mut().enumerate() {
          for bit_index in 0..32i32 {
              let fd: FileDescriptor = (i as i32) * 32 + bit_index;
@@ -5069,7 +5300,61 @@ index 5b1f047..afe27b4 100644
                  break 'outer;
              }
              if (*bits & (1 << bit_index)) != 0 && process_bit(env, fd, bits, bit_index) {
-@@ -846,7 +854,11 @@
+@@ -746,6 +924,30 @@
+     // TODO: handle errno properly
+     set_errno(env, 0);
+ 
++    if State::get(env).local.sockets.contains_key(&socket) {
++        if !address.is_null() && address_len.is_null() {
++            return local_result(env, Err(14));
++        }
++        loop {
++            let Some(listener) = State::get_mut(env).local.sockets.get_mut(&socket) else {
++                return local_result(env, Err(EBADF));
++            };
++            match listener.accept() {
++                Ok((client, peer)) => {
++                    if !address.is_null() {
++                        store_local_addr(env, address, address_len, peer);
++                    }
++                    let fd = find_or_create_socket(env);
++                    State::get_mut(env).local.sockets.insert(fd, client);
++                    return fd;
++                }
++                Err(loopback::EAGAIN) if !listener.nonblocking => {
++                    env.sleep(Duration::from_millis(1))
++                }
++                Err(err) => return local_result(env, Err(err)),
++            }
++        }
++    }
+     let Some(socket_host_object) = State::get(env).sockets.get(&socket) else {
+         set_errno(env, EBADF);
+         return -1;
+@@ -837,6 +1039,22 @@
+         address_len
+     );
+ 
++    if State::get(env).local.sockets.contains_key(&socket) {
++        if flags != 0 {
++            return local_result(env, Err(45));
++        }
++        loop {
++            let Some(endpoint) = env.libc_state.socket.local.sockets.get(&socket) else {
++                return local_result(env, Err(EBADF));
++            };
++            match endpoint.read(env.mem.bytes_at_mut(buffer.cast(), length)) {
++                Err(loopback::EAGAIN) if !endpoint.nonblocking => {
++                    env.sleep(Duration::from_millis(1))
++                }
++                result => return local_result(env, result),
++            }
++        }
++    }
+     if !State::get(env).sockets.contains_key(&socket) {
+         set_errno(env, EBADF);
+         log!(
+@@ -846,7 +1064,11 @@
          return -1;
      }
  
@@ -5082,11 +5367,27 @@ index 5b1f047..afe27b4 100644
      assert!(type_ == SOCK_STREAM || type_ == SOCK_DGRAM);
  
      assert_eq!(flags, 0); // TODO
-@@ -938,7 +950,11 @@
+@@ -938,7 +1160,27 @@
      // TODO: handle errno properly
      set_errno(env, 0);
  
 -    let type_ = State::get(env).sockets.get(&socket).unwrap().type_;
++    if State::get(env).local.sockets.contains_key(&socket) {
++        if flags != 0 {
++            return local_result(env, Err(45));
++        }
++        loop {
++            let Some(endpoint) = env.libc_state.socket.local.sockets.get(&socket) else {
++                return local_result(env, Err(EBADF));
++            };
++            match endpoint.write(env.mem.bytes_at(buffer.cast(), length)) {
++                Err(loopback::EAGAIN) if !endpoint.nonblocking => {
++                    env.sleep(Duration::from_millis(1))
++                }
++                result => return local_result(env, result),
++            }
++        }
++    }
 +    let Some(socket_object) = State::get(env).sockets.get(&socket) else {
 +        set_errno(env, EBADF);
 +        return -1;
@@ -5095,7 +5396,7 @@ index 5b1f047..afe27b4 100644
      assert!(type_ == SOCK_STREAM);
  
      assert_eq!(flags, 0); // TODO
-@@ -990,7 +1006,11 @@
+@@ -990,7 +1232,11 @@
      // TODO: handle errno properly
      set_errno(env, 0);
  
@@ -5108,6 +5409,288 @@ index 5b1f047..afe27b4 100644
      assert!(type_ == SOCK_DGRAM);
  
      assert_eq!(flags, 0); // TODO
+@@ -1104,5 +1350,8 @@
+ 
+ /// A helper to close a socket, not a part of API
+ pub fn close_socket(env: &mut Environment, socket: i32) -> bool {
++    if State::get_mut(env).local.sockets.remove(&socket).is_some() {
++        return false;
++    }
+     State::get_mut(env).sockets.remove(&socket).is_none()
+ }
+--- /dev/null
++++ b/src/libc/sys/socket/loopback.rs
+@@ -0,0 +1,270 @@
++//! IPv4 stream transport scoped to one offline guest. No host sockets are opened.
++use std::cell::RefCell;
++use std::collections::{HashMap, VecDeque};
++use std::net::{Ipv4Addr, SocketAddrV4};
++use std::rc::{Rc, Weak};
++
++const EINVAL: i32 = 22;
++pub(super) const EAGAIN: i32 = 35;
++const EADDRINUSE: i32 = 48;
++const EADDRNOTAVAIL: i32 = 49;
++const ENETUNREACH: i32 = 51;
++const EISCONN: i32 = 56;
++const ENOTCONN: i32 = 57;
++const ECONNREFUSED: i32 = 61;
++const EPIPE: i32 = 32;
++const BUFFER_SIZE: usize = 64 * 1024;
++type Address = SocketAddrV4;
++type Bytes = RefCell<VecDeque<u8>>;
++
++#[derive(Default)]
++pub(super) struct Network {
++    pub(super) sockets: HashMap<i32, Socket>,
++}
++
++#[derive(Default)]
++pub(super) struct Socket {
++    local: Option<Address>,
++    kind: Kind,
++    pub(super) nonblocking: bool,
++}
++
++#[derive(Default)]
++enum Kind {
++    #[default]
++    Idle,
++    Listener {
++        backlog: usize,
++        pending: VecDeque<Socket>,
++    },
++    Stream {
++        peer: Address,
++        incoming: Rc<Bytes>,
++        outgoing: Weak<Bytes>,
++    },
++}
++
++impl Network {
++    fn available(&self, addr: Address) -> bool {
++        !self.sockets.values().filter_map(|s| s.local).any(|a| {
++            a.port() == addr.port()
++                && (a.ip() == addr.ip() || a.ip().is_unspecified() || addr.ip().is_unspecified())
++        })
++    }
++
++    fn assign(&self, mut addr: Address) -> Result<Address, i32> {
++        if !addr.ip().is_loopback() && !addr.ip().is_unspecified() {
++            return Err(EADDRNOTAVAIL);
++        }
++        if addr.port() == 0 {
++            for port in 49152..=65535 {
++                addr.set_port(port);
++                if self.available(addr) {
++                    return Ok(addr);
++                }
++            }
++        } else if self.available(addr) {
++            return Ok(addr);
++        }
++        Err(EADDRINUSE)
++    }
++
++    pub(super) fn bind(&mut self, fd: i32, addr: Address) -> Result<i32, i32> {
++        if self.sockets[&fd].local.is_some() {
++            return Err(EINVAL);
++        }
++        let local = self.assign(addr)?;
++        self.sockets.get_mut(&fd).unwrap().local = Some(local);
++        Ok(0)
++    }
++
++    pub(super) fn listen(&mut self, fd: i32, backlog: i32) -> Result<i32, i32> {
++        if self.sockets[&fd].local.is_none() {
++            self.bind(fd, Address::new(Ipv4Addr::UNSPECIFIED, 0))?;
++        }
++        let backlog = backlog.clamp(1, 128) as usize;
++        let socket = self.sockets.get_mut(&fd).unwrap();
++        match &mut socket.kind {
++            Kind::Idle => {
++                socket.kind = Kind::Listener {
++                    backlog,
++                    pending: VecDeque::new(),
++                }
++            }
++            Kind::Listener { backlog: old, .. } => *old = backlog,
++            Kind::Stream { .. } => return Err(EISCONN),
++        }
++        Ok(0)
++    }
++
++    pub(super) fn connect(&mut self, fd: i32, dest: Address) -> Result<i32, i32> {
++        if !dest.ip().is_loopback() {
++            return Err(ENETUNREACH);
++        }
++        let client = &self.sockets[&fd];
++        if !matches!(client.kind, Kind::Idle) {
++            return Err(EISCONN);
++        }
++        let mut local = match client.local {
++            Some(addr) => addr,
++            None => self.assign(Address::new(Ipv4Addr::LOCALHOST, 0))?,
++        };
++        if local.ip().is_unspecified() {
++            local.set_ip(Ipv4Addr::LOCALHOST);
++        }
++        let server = self
++            .sockets
++            .values_mut()
++            .find(|s| {
++                matches!(s.kind, Kind::Listener { .. })
++                    && s.local.is_some_and(|a| {
++                        a.port() == dest.port() && (a.ip().is_unspecified() || a.ip() == dest.ip())
++                    })
++            })
++            .ok_or(ECONNREFUSED)?;
++        let Kind::Listener { backlog, pending } = &mut server.kind else {
++            unreachable!()
++        };
++        if pending.len() >= *backlog {
++            return Err(ECONNREFUSED);
++        }
++        let rx = Rc::<Bytes>::default();
++        let tx = Rc::<Bytes>::default();
++        pending.push_back(Socket {
++            local: Some(dest),
++            nonblocking: server.nonblocking,
++            kind: Kind::Stream {
++                peer: local,
++                incoming: tx.clone(),
++                outgoing: Rc::downgrade(&rx),
++            },
++        });
++        let client = self.sockets.get_mut(&fd).unwrap();
++        client.local = Some(local);
++        client.kind = Kind::Stream {
++            peer: dest,
++            incoming: rx,
++            outgoing: Rc::downgrade(&tx),
++        };
++        Ok(0)
++    }
++}
++
++impl Socket {
++    pub(super) fn address(&self) -> Address {
++        self.local.unwrap_or(Address::new(Ipv4Addr::UNSPECIFIED, 0))
++    }
++
++    pub(super) fn accept(&mut self) -> Result<(Socket, Address), i32> {
++        let Kind::Listener { pending, .. } = &mut self.kind else {
++            return Err(EINVAL);
++        };
++        let socket = pending.pop_front().ok_or(EAGAIN)?;
++        let Kind::Stream { peer, .. } = socket.kind else {
++            unreachable!()
++        };
++        Ok((socket, peer))
++    }
++
++    pub(super) fn readable(&self) -> bool {
++        match &self.kind {
++            Kind::Listener { pending, .. } => !pending.is_empty(),
++            Kind::Stream {
++                incoming, outgoing, ..
++            } => !incoming.borrow().is_empty() || outgoing.strong_count() == 0,
++            Kind::Idle => false,
++        }
++    }
++
++    pub(super) fn writable(&self) -> bool {
++        matches!(&self.kind, Kind::Stream { outgoing, .. } if outgoing.upgrade().is_none_or(|q| q.borrow().len() < BUFFER_SIZE))
++    }
++
++    pub(super) fn read(&self, buf: &mut [u8]) -> Result<i32, i32> {
++        let Kind::Stream {
++            incoming, outgoing, ..
++        } = &self.kind
++        else {
++            return Err(ENOTCONN);
++        };
++        let mut queue = incoming.borrow_mut();
++        if !buf.is_empty() && queue.is_empty() && outgoing.strong_count() > 0 {
++            return Err(EAGAIN);
++        }
++        let count = buf.len().min(queue.len());
++        for (dst, src) in buf.iter_mut().zip(queue.drain(..count)) {
++            *dst = src;
++        }
++        Ok(count as i32)
++    }
++
++    pub(super) fn write(&self, buf: &[u8]) -> Result<i32, i32> {
++        let Kind::Stream { outgoing, .. } = &self.kind else {
++            return Err(ENOTCONN);
++        };
++        let queue = outgoing.upgrade().ok_or(EPIPE)?;
++        let mut queue = queue.borrow_mut();
++        let count = buf.len().min(BUFFER_SIZE - queue.len());
++        if count == 0 && !buf.is_empty() {
++            return Err(EAGAIN);
++        }
++        queue.extend(&buf[..count]);
++        Ok(count as i32)
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn address(port: u16) -> Address {
++        Address::new(Ipv4Addr::LOCALHOST, port)
++    }
++
++    #[test]
++    fn local_client_can_write_before_accept_and_receive_reply() {
++        let mut net = Network::default();
++        net.sockets.insert(3, Socket::default());
++        net.sockets.insert(4, Socket::default());
++        net.bind(3, Address::new(Ipv4Addr::UNSPECIFIED, 8111))
++            .unwrap();
++        net.listen(3, 2).unwrap();
++        net.connect(4, address(8111)).unwrap();
++        let client_addr = net.sockets[&4].address();
++        assert!(net.sockets[&3].readable());
++        net.sockets[&4].write(b"deal").unwrap();
++        let (server, peer) = net.sockets.get_mut(&3).unwrap().accept().unwrap();
++        assert_eq!(peer, client_addr);
++        assert!(!net.sockets[&3].readable());
++        let mut buf = [0; 4];
++        assert_eq!(server.read(&mut buf), Ok(4));
++        assert_eq!(&buf, b"deal");
++        assert_eq!(server.read(&mut buf), Err(EAGAIN));
++        server.write(b"hand").unwrap();
++        drop(server);
++        assert_eq!(net.sockets[&4].read(&mut buf), Ok(4));
++        assert_eq!(&buf, b"hand");
++        assert_eq!(net.sockets[&4].read(&mut buf), Ok(0));
++        assert_eq!(net.sockets[&4].write(b"x"), Err(EPIPE));
++    }
++
++    #[test]
++    fn only_this_guests_listeners_are_reachable() {
++        let mut net = Network::default();
++        net.sockets.insert(3, Socket::default());
++        net.sockets.insert(4, Socket::default());
++        net.bind(3, address(8111)).unwrap();
++        assert_eq!(net.bind(4, address(8111)), Err(EADDRINUSE));
++        assert_eq!(net.connect(4, address(8111)), Err(ECONNREFUSED));
++        net.listen(3, 1).unwrap();
++        assert_eq!(
++            net.connect(4, Address::new(Ipv4Addr::new(192, 0, 2, 1), 8111)),
++            Err(ENETUNREACH)
++        );
++        let mut other = Network::default();
++        other.sockets.insert(3, Socket::default());
++        assert_eq!(other.connect(3, address(8111)), Err(ECONNREFUSED));
++        net.sockets.remove(&3);
++        assert_eq!(net.connect(4, address(8111)), Err(ECONNREFUSED));
++    }
++}
 --- a/src/frameworks/uikit/ui_touch.rs
 +++ b/src/frameworks/uikit/ui_touch.rs
 @@ -27,6 +27,22 @@
