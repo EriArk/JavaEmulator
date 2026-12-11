@@ -56,6 +56,20 @@ On the Retroid Classic, the combined tester was updated in place. The upgrade in
 
 This check covers the two landing screens. The Museum guide, deeper Modern exhibit and Archive designs, and independent accent and lighting controls are still open.
 
+## Modern exhibition and Archive
+
+The visual target is the [approved five-screen board](../../design-concepts/abyssme-museum-approved-reference.webp) in #184. The new Library, Museum and Archive homes use native Android views, the active app palette and the existing library, catalogue, queue and tour routes. A shared segmented switch and grouped bottom destinations are accessible by touch and Android focus. The Japanese mobile games banner opens Sharp J-SH51, NEC N503i and Casio A3012CA. The separate rotating exhibit remains below the halls. The Archive recommends actual packages from the available catalogue. Its Installed filter is scoped to games from that catalogue.
+
+The guide illustration belongs to the modern exhibition header. Turning it off retains the phones and tour. The monthly exhibit, game records and hall stickers come from the existing catalogue. The artwork is editorial illustration and is not a historical photograph. Image generation used the approved board as reference:
+
+> Use only the small featured illustration in the second phone on the attached AbyssME design board as your exact art direction. Produce its clean stand-alone wide banner art, without lettering, labels, frame, UI or typography. Landscape 2.4:1. Match the approved friendly anime museum guide on right: lavender bob, violet over-ear headphones, dark vest over light sleeves. On the left, four early Japanese candybar and clamshell feature phones against pink cherry blossoms and muted periwinkle sky. Crisp hand-inked editorial illustration, warm pink and violet colors. Keep the phones and character face in middle half vertically for responsive cropping. Text will be typeset in the app.
+
+[Illustration](../../app/src/main/res/drawable-nodpi/museum_japanese_exhibition.webp) · [Library](../../screenshots/development/2026-12-11-archive/reference-library.png) · [Museum](../../screenshots/development/2026-12-11-archive/reference-museum.png) · [Archive](../../screenshots/development/2026-12-11-archive/reference-archive.png)
+
+On the physical Retroid the same local tester installation displayed the Japanese games tour with the guide enabled and disabled. Both paths opened the three device exhibits. Archive opened Downloads and its Installed list, which showed the owner’s Sudoku J2ME with Play. The owner’s eleven sampled saves matched before and after the upgrade. The portable layout was also exercised by changing the Android window from 1240 to 800 pixels wide at 320 dpi. The Library changed from six columns to three. These portrait captures use a phone-sized viewport on Retroid. Physical phone acceptance, the full exhibit layout, contextual guide narration, accent and lighting controls remain open. The owner’s original display size and menu orientation were restored.
+
+[Phone-sized Library](../../screenshots/development/2026-12-11-archive/reference-phone-library.png) · [Phone-sized Museum](../../screenshots/development/2026-12-11-archive/reference-phone-museum.png) · [Phone-sized Archive](../../screenshots/development/2026-12-11-archive/reference-phone-archive.png)
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The deeper Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.

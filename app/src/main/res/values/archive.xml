@@ -80,4 +80,9 @@
     <string name="interface_layout">Interface layout</string>
     <string-array name="interface_layout_names" translatable="false"><item>Classic</item><item>Modern</item></string-array>
     <string-array name="interface_layout_values" translatable="false"><item>classic</item><item>modern</item></string-array>
+    <string name="museum_show_guide">Show the illustrated museum guide</string>
+    <string name="archive_game_files">Homebrew and demo games</string>
+    <string name="archive_system_description">Firmware and runtime files</string>
+    <string name="archive_recommended">Recommended</string>
+    <string name="modern_home">Home</string>
 </resources>

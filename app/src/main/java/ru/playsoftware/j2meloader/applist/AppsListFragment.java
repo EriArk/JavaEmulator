@@ -138,6 +138,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	private boolean platformHome;
     private ModernHome modernHome;
     private View modeSelector;
+    private LinearLayout homeNavigation;
     private boolean modern, allPlatforms;
     private List<AppItem> homeGames = java.util.Collections.emptyList();
     private final ActivityResultLauncher<Intent> museumLauncher = registerForActivityResult(
@@ -159,6 +160,16 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             LinearLayout root = binding.getRoot();
             root.addView(modeSelector, 1, new LinearLayout.LayoutParams(-1, -2));
             root.addView(modernHome, 2, new LinearLayout.LayoutParams(-1, 0, 1));
+            homeNavigation = modernHome.navigation();
+            modernHome.destination(homeNavigation, R.string.modern_home, R.drawable.ic_modern_home, true,
+                    () -> modernHome.smoothScrollTo(0, 0));
+            modernHome.destination(homeNavigation, R.string.platform_launcher, R.drawable.ic_library_layout_grid, false, this::openAllPlatforms);
+            modernHome.destination(homeNavigation, R.string.archive_games, R.drawable.ic_modern_pad, false, () -> enterPlatform(platform));
+            modernHome.destination(homeNavigation, R.string.library_collection, R.drawable.ic_setting_folder, false, () -> {
+                enterPlatform(platform);
+                showCategoryMenu();
+            });
+            root.addView(homeNavigation, new LinearLayout.LayoutParams(-1, -2));
             fillHome();
         }
         if (modeSelector != null) modeSelector.setVisibility(modern ? View.VISIBLE : View.GONE);
@@ -168,16 +179,18 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         return modern && platformHome && !allPlatforms && !binding.platformGrid.isSearching();
     }
 
+    private void openAllPlatforms() {
+        allPlatforms = true;
+        updateResponsiveToolbar();
+        focusPlatformHome();
+    }
+
     private void fillHome() {
         if (modernHome == null || !modern) return;
         View focused = modernHome.findFocus();
         CharSequence previous = focused == null ? null : focused.getContentDescription();
         modernHome.clear();
-        modernHome.section(R.string.platform_launcher, () -> {
-            allPlatforms = true;
-            updateResponsiveToolbar();
-            focusPlatformHome();
-        });
+        modernHome.section(R.string.platform_launcher, this::openAllPlatforms);
         java.util.Set<Integer> shelves = new java.util.TreeSet<>();
         List<AppItem> recent = new java.util.ArrayList<>();
         for (AppItem game : homeGames) {
@@ -209,7 +222,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             int shelf = LibraryQuery.platform(item);
             android.graphics.Bitmap cover = IconArtUtils.decodeForDisplay(item.getCoverPathExt(), dp(120));
             if (cover == null) cover = IconArtUtils.loadLargeIcon(item.getImagePathExt(), dp(86));
-            modernHome.tile(item.getTitle(), PlatformGridView.stickerResource(requireContext(), shelf), cover, () -> {
+            modernHome.tile(item.getTitle(), PlatformGridView.stickerResource(requireContext(), shelf), cover, 0xff9080b1, true, () -> {
                 enterPlatform(shelf);
                 startApp(item, false);
             });
@@ -1111,6 +1124,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		}
 		boolean home = onModernHome();
         if (modernHome != null) modernHome.setVisibility(home ? View.VISIBLE : View.GONE);
+        if (homeNavigation != null) homeNavigation.setVisibility(home ? View.VISIBLE : View.GONE);
         binding.platformGrid.setVisibility(platformHome && !home ? View.VISIBLE : View.GONE);
         binding.platformShowEmpty.setVisibility(platformHome && !home && !binding.platformGrid.isSearching() ? View.VISIBLE : View.GONE);
         binding.libraryScreen.setVisibility(platformHome ? View.GONE : View.VISIBLE);
@@ -2131,6 +2145,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		pendingGameFocus = -1;
 		modernHome = null;
         modeSelector = null;
+        homeNavigation = null;
         super.onDestroyView();
 		binding = null;
 	}

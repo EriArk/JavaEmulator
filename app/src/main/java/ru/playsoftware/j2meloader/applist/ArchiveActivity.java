@@ -76,7 +76,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     private final Map<String, AppItem> ownedGames = new HashMap<>();
     private final List<Row> rows = new ArrayList<>();
     private ListView list;
-    private ModernHome museumHome;
+    private ModernHome museumHome, archiveHome;
     private ArchiveCatalogue displayedMuseum;
     private SearchView search;
     private RowAdapter adapter;
@@ -118,6 +118,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         bar.addView(back, dp(48), dp(48));
         int title = MUSEUM.equals(page) ? R.string.abyss_museum : EXHIBITS.equals(page) ? R.string.museum_timeline :
                 SYSTEM.equals(page) ? R.string.settings_system_files : GAMES.equals(page) ? R.string.archive_games : R.string.abyss_archive;
+        if (GAMES.equals(page) && getIntent().getBooleanExtra("ownedOnly", false)) title = R.string.native_notice_installed;
         if (MATERIALS.equals(page)) title = R.string.archive_museum_content;
         if (DOWNLOADS.equals(page)) title = R.string.archive_downloads;
         if (UPDATES.equals(page)) title = R.string.archive_updates;
@@ -128,7 +129,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (EXHIBITS.equals(page) && HALL_NAMES.containsKey(hall)) title = HALL_NAMES.get(hall);
         if (JOURNAL.equals(page)) title = R.string.museum_journal;
         bar.addView(label(getString(title), 22, true), new LinearLayout.LayoutParams(0, -2, 1));
-        boolean modernMuseum = MUSEUM.equals(page) && "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(this));
+        boolean modern = "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(this));
+        boolean modernMuseum = modern && MUSEUM.equals(page);
         if (MUSEUM.equals(page) && !modernMuseum) {
             Button library = new Button(this);
             library.setText(R.string.system_library);
@@ -200,7 +202,35 @@ public final class ArchiveActivity extends AppCompatActivity {
             list.setVisibility(View.GONE);
             root.addView(museumHome, new LinearLayout.LayoutParams(-1, 0, 1));
         }
+        if (ARCHIVE.equals(page) && modern) {
+            archiveHome = new ModernHome(this);
+            list.setVisibility(View.GONE);
+            root.addView(archiveHome, new LinearLayout.LayoutParams(-1, 0, 1));
+        }
+        ModernHome home = museumHome != null ? museumHome : archiveHome;
+        if (home != null) {
+            LinearLayout nav = home.navigation();
+            home.destination(nav, museumHome != null ? R.string.modern_home : R.string.abyss_archive,
+                    museumHome != null ? R.drawable.ic_modern_home : R.drawable.ic_library_layout_grid, true,
+                    () -> home.smoothScrollTo(0, 0));
+            if (museumHome != null) {
+                home.destination(nav, R.string.museum_halls, R.drawable.ic_modern_museum, false, () -> startActivity(intent(this, HALLS)));
+                home.destination(nav, R.string.museum_timeline, android.R.drawable.ic_menu_recent_history, false, () -> startActivity(intent(this, EXHIBITS)));
+                home.destination(nav, R.string.museum_tours, android.R.drawable.ic_menu_compass, false, () -> startActivity(intent(this, TOURS)));
+            } else {
+                home.destination(nav, R.string.archive_downloads, android.R.drawable.stat_sys_download, false, this::openDownloads);
+                home.destination(nav, R.string.native_notice_installed, R.drawable.ic_check, false,
+                        () -> startActivity(intent(this, GAMES).putExtra("ownedOnly", true)));
+                if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
+                    home.destination(nav, R.string.archive_updates, R.drawable.ic_modern_update, false, () -> startActivity(intent(this, UPDATES)));
+            }
+            root.addView(nav, -1, -2);
+        }
         setContentView(root);
+        if (saved == null && GAMES.equals(page) && getIntent().hasExtra("gameTitle")) {
+            query = getIntent().getStringExtra("gameTitle");
+            search.setQuery(query, false);
+        }
         if (saved != null) {
             awaitingDownload = saved.getString("awaitingDownload");
             requestedUpdate = saved.getString("requestedUpdate");
@@ -258,18 +288,24 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (museumHome != null && displayedMuseum != catalogue) {
                 displayedMuseum = catalogue;
                 museumHome.clear();
-                if (!catalogue.exhibits.isEmpty()) {
-                    Row feature = rows.get(0);
-                    museumHome.feature(feature.title, feature.detail, feature.art, feature.open);
-                }
+                boolean guide = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+                        .getBoolean("pref_museum_guide", true);
+                museumHome.exhibition(guide, () -> startActivity(intent(this, TOUR).putExtra("tour", 0)));
                 museumHome.section(R.string.museum_halls, () -> startActivity(intent(this, HALLS)));
+                int[] colors = {0xffb57de6, 0xff7d94db, 0xff5daea9, 0xff9294d9, 0xffd49b72, 0xffa978af};
+                int hallIndex = 0;
                 for (Map.Entry<String,Integer> hall : HALL_NAMES.entrySet()) {
                     for (JSONObject exhibit : catalogue.exhibits) {
                         if (!hall.getKey().equals(exhibit.optString("hall"))) continue;
                         museumHome.tile(getString(hall.getValue()), art(ArchiveCatalogue.shelf(exhibit.optString("id"))),
-                                null, () -> startActivity(intent(this, EXHIBITS).putExtra("hall", hall.getKey())));
+                                null, colors[hallIndex++ % colors.length], false, () -> startActivity(intent(this, EXHIBITS).putExtra("hall", hall.getKey())));
                         break;
                     }
+                }
+                if (!catalogue.exhibits.isEmpty()) {
+                    museumHome.section(R.string.museum_featured, null);
+                    Row feature = rows.get(0);
+                    museumHome.entry(feature.title, feature.detail, feature.art, 0, feature.open);
                 }
                 museumHome.section(R.string.abyss_museum, null);
                 for (Row row : rows) {
@@ -378,6 +414,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 int shelf = game.optInt("platform");
                 if (shelf <= 0 || shelf >= LibraryQuery.PLATFORMS.length) continue;
                 if (shelfFilter != 0 && shelf != shelfFilter) continue;
+                if (getIntent().getBooleanExtra("ownedOnly", false) && ownedGame(game) == null) continue;
                 String action = !LibraryNavigation.available(shelf) ? getString(R.string.archive_engine_unavailable) :
                         installed == null || external == null ? "" : getString(ownedGame(game) == null ? R.string.install : R.string.play);
                 String title = game.optString("title"), platform = LibraryQuery.PLATFORMS[shelf];
@@ -393,6 +430,31 @@ public final class ArchiveActivity extends AppCompatActivity {
             link(R.string.archive_downloads, DOWNLOADS, android.R.drawable.stat_sys_download);
             add(getString(R.string.archive_refresh), getString(R.string.archive_revision, catalogue.revision),
                     android.R.drawable.ic_popup_sync, this::refresh);
+            if (archiveHome != null && displayedMuseum != catalogue) {
+                displayedMuseum = catalogue;
+                archiveHome.clear();
+                archiveHome.entry(getString(R.string.archive_games), getString(R.string.archive_game_files),
+                        R.drawable.ic_modern_pad, 0xffac7ae0, () -> startActivityForResult(intent(this, GAMES), 1));
+                archiveHome.entry(getString(R.string.settings_system_files), getString(R.string.archive_system_description),
+                        R.drawable.ic_modern_chip, 0xff80ab66, () -> startActivityForResult(intent(this, SYSTEM), 1));
+                archiveHome.entry(getString(R.string.archive_museum_content), getString(R.string.museum_read_note),
+                        R.drawable.ic_modern_museum, 0xffc99955, () -> startActivityForResult(intent(this, MATERIALS), 1));
+                if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
+                    archiveHome.entry(getString(R.string.archive_updates), ru.playsoftware.j2meloader.BuildConfig.VERSION_NAME,
+                            R.drawable.ic_modern_update, 0xff739ddd, () -> startActivityForResult(intent(this, UPDATES), 1));
+                int shown = 0;
+                for (JSONObject game : catalogue.games) {
+                    int shelf = game.optInt("platform");
+                    if (!LibraryNavigation.available(shelf)) continue;
+                    if (shown++ == 0) archiveHome.section(R.string.archive_recommended, () -> startActivity(intent(this, GAMES)));
+                    String name = game.optString("title");
+                    archiveHome.tile(name, art(shelf), null, () -> startActivity(intent(this, GAMES)
+                            .putExtra("shelf", shelf).putExtra("gameTitle", name)));
+                    if (shown == 3) break;
+                }
+                archiveHome.entry(getString(R.string.archive_refresh), getString(R.string.archive_revision, catalogue.revision),
+                        R.drawable.ic_modern_update, 0xff739ddd, this::refresh);
+            }
         }
         empty.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
         adapter.notifyDataSetChanged();

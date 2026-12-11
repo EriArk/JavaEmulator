@@ -77,4 +77,9 @@
     <string name="museum_read_note">Leer la nota</string>
     <string name="interface_appearance">Apariencia</string>
     <string name="interface_layout">Interfaz</string>
+    <string name="museum_show_guide">Mostrar la guía ilustrada del museo</string>
+    <string name="archive_game_files">Juegos caseros y demos</string>
+    <string name="archive_system_description">Firmware y archivos de ejecución</string>
+    <string name="archive_recommended">Recomendados</string>
+    <string name="modern_home">Inicio</string>
 </resources>

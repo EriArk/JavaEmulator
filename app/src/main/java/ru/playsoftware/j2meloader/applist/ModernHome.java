@@ -3,6 +3,8 @@ package ru.playsoftware.j2meloader.applist;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
@@ -17,26 +19,67 @@ import ru.playsoftware.j2meloader.ui.AppPalette;
 /** Scrollable home sections shared by the Library and Museum. */
 final class ModernHome extends ScrollView {
     private final LinearLayout content;
-    private LinearLayout row;
+    private static final class TileRow extends LinearLayout {
+        TileRow(Context context) { super(context); }
+    }
+    private TileRow row;
     private int column;
-    private final int columns;
+    private int columns;
     ModernHome(Context context) {
         super(context);
         setFillViewport(true);
         setFocusable(false);
         int width = getResources().getConfiguration().screenWidthDp;
-        float readableWidth = width / getResources().getConfiguration().fontScale;
-        columns = readableWidth >= 600 ? 6 : readableWidth >= 318 ? 3 : 2;
+        columns = columnsFor(width);
         content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(8), 0, dp(8), dp(12));
         addView(content);
     }
 
+    private int columnsFor(float widthDp) {
+        float width = widthDp / getResources().getConfiguration().fontScale;
+        return width >= 600 ? 6 : width >= 318 ? 3 : 2;
+    }
+    @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
+        if (w > 0) post(this::resizeGrid);
+    }
+    private void resizeGrid() {
+        int next = columnsFor(getWidth() / getResources().getDisplayMetrics().density);
+        if (getWidth() == 0 || next == columns) return;
+        columns = next;
+        View focused = findFocus();
+        for (int i = 0; i < content.getChildCount();) {
+            if (!(content.getChildAt(i) instanceof TileRow)) { i++; continue; }
+            java.util.ArrayList<View> tiles = new java.util.ArrayList<>();
+            while (content.getChildAt(i) instanceof TileRow) {
+                TileRow old = (TileRow) content.getChildAt(i);
+                while (old.getChildCount() > 0) {
+                    tiles.add(old.getChildAt(0));
+                    old.removeViewAt(0);
+                }
+                content.removeViewAt(i);
+            }
+            column = 0;
+            for (View tile : tiles) {
+                if (column == 0) content.addView(newRow(), i++);
+                row.addView(tile);
+                column = (column + 1) % columns;
+            }
+        }
+        if (focused != null && focused.isAttachedToWindow()) focused.requestFocus();
+    }
+    private TileRow newRow() {
+        row = new TileRow(getContext());
+        row.setWeightSum(columns);
+        return row;
+    }
     private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
     private int color(int id) { return AppPalette.color(getContext(), id); }
     private int accent() {
-        if (!"classic".equals(AppPalette.selected(getContext()))) return color(R.color.accent);
+        String palette = AppPalette.selected(getContext());
+        if (!"classic".equals(palette) && !"amoled".equals(palette)) return color(R.color.accent);
         return ColorUtils.calculateLuminance(color(R.color.background)) < .4 ? 0xffc6acff : 0xff604293;
     }
     private GradientDrawable shape(int fill, int border, int width) {
@@ -44,16 +87,28 @@ final class ModernHome extends ScrollView {
         shape.setCornerRadius(dp(12)); shape.setColor(fill); shape.setStroke(dp(width), border);
         return shape;
     }
-    private void style(View v, boolean selected) {
-        int accent = accent();
-        int base = color(R.color.config_card);
-        int fill = ColorUtils.blendARGB(base, accent, selected ? .25f : .08f);
+    private static int mix(int base, int tint, float ratio) {
+        return ColorUtils.blendARGB(base, tint, ratio);
+    }
+    private GradientDrawable surface(int top, int bottom, int border) {
+        GradientDrawable d = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{top, bottom});
+        d.setCornerRadius(dp(10));
+        d.setStroke(dp(1), border);
+        return d;
+    }
+    private void interactive(View view, Drawable normal, int tone) {
+        int focus = mix(color(R.color.config_card), tone, .42f);
         StateListDrawable states = new StateListDrawable();
         for (int state : new int[]{android.R.attr.state_focused, android.R.attr.state_pressed})
-            states.addState(new int[]{state}, shape(ColorUtils.blendARGB(base, accent, .32f), accent, 2));
-        states.addState(new int[0], shape(fill, selected ? accent : ColorUtils.blendARGB(base, accent, .35f), 1));
-        v.setBackground(states);
-        v.setDefaultFocusHighlightEnabled(false);
+            states.addState(new int[]{state}, shape(focus, accent(), 2));
+        states.addState(new int[0], normal);
+        view.setBackground(states);
+        view.setDefaultFocusHighlightEnabled(false);
+    }
+    private void card(View view, int tone, float strength) {
+        int base = color(R.color.config_card);
+        interactive(view, surface(mix(base, tone, strength), mix(base, tone, .10f),
+                mix(base, tone, .5f)), tone);
     }
     private TextView text(String value, int sp, boolean bold) {
         TextView label = new TextView(getContext());
@@ -64,19 +119,56 @@ final class ModernHome extends ScrollView {
     LinearLayout selector(boolean museum, Runnable change) {
         LinearLayout bar = new LinearLayout(getContext());
         bar.setPadding(dp(8), dp(2), dp(8), dp(2));
+        int base = color(R.color.config_card);
+        LinearLayout track = new LinearLayout(getContext());
+        track.setBackground(shape(mix(base, accent(), .10f), mix(base, accent(), .42f), 1));
+        track.setPadding(dp(3), dp(3), dp(3), dp(3));
+        bar.addView(track, -1, -2);
         for (int i = 0; i < 2; i++) {
             boolean active = (i == 1) == museum;
-            Button tab = new Button(getContext());
-            tab.setMinWidth(0); tab.setMinimumWidth(0); tab.setAllCaps(false);
-            tab.setText(i == 0 ? R.string.system_library : R.string.abyss_museum);
-            tab.setTextColor(color(R.color.text_primary)); tab.setSelected(active);
-            tab.setTextSize(15); tab.setPadding(dp(4), 0, dp(4), 0);
-            style(tab, active);
-            if (!active) tab.setOnClickListener(v -> change.run());
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
-            lp.setMargins(dp(2), 0, dp(2), 0); bar.addView(tab, lp);
+            LinearLayout tab = new LinearLayout(getContext());
+            tab.setGravity(Gravity.CENTER);
+            int ink = active ? (ColorUtils.calculateLuminance(accent()) > .3 ? Color.BLACK : Color.WHITE)
+                    : color(R.color.text_primary);
+            String name = getContext().getString(i == 0 ? R.string.system_library : R.string.abyss_museum);
+            ImageView icon = image(i == 0 ? R.drawable.ic_modern_pad : R.drawable.ic_modern_museum, null);
+            icon.setColorFilter(ink); tab.addView(icon, dp(21), dp(21));
+            TextView caption = text(name, 14, active);
+            caption.setPadding(dp(6), 0, 0, 0); caption.setTextColor(ink); tab.addView(caption);
+            if (active) tab.setBackground(shape(accent(), accent(), 1));
+            else {
+                interactive(tab, shape(Color.TRANSPARENT, Color.TRANSPARENT, 0), accent());
+                tab.setOnClickListener(v -> change.run());
+            }
+            tab.setMinimumHeight(dp(40)); tab.setSelected(active); tab.setContentDescription(name);
+            track.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
         }
         return bar;
+    }
+    LinearLayout navigation() {
+        LinearLayout bar = new LinearLayout(getContext());
+        int base = color(R.color.config_card);
+        bar.setBackground(shape(mix(base, accent(), .07f), mix(base, accent(), .32f), 1));
+        bar.setPadding(dp(3), dp(2), dp(3), dp(2));
+        return bar;
+    }
+    void destination(LinearLayout bar, int label, int glyph, boolean current, Runnable open) {
+        LinearLayout tab = new LinearLayout(getContext());
+        tab.setOrientation(LinearLayout.VERTICAL);
+        tab.setGravity(Gravity.CENTER);
+        int ink = current ? accent() : color(R.color.text_primary);
+        ImageView icon = image(glyph, null);
+        icon.setColorFilter(ink);
+        tab.addView(icon, dp(18), dp(18));
+        TextView caption = text(getContext().getString(label), 12, current);
+        caption.setGravity(Gravity.CENTER); caption.setTextColor(ink);
+        tab.addView(caption, -1, -2);
+        tab.setMinimumHeight(dp(44)); tab.setSelected(current);
+        tab.setContentDescription(caption.getText()); tab.setFocusable(true);
+        if (current) card(tab, accent(), .27f);
+        else interactive(tab, shape(Color.TRANSPARENT, Color.TRANSPARENT, 0), accent());
+        tab.setOnClickListener(v -> open.run());
+        bar.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
     }
     void clear() { content.removeAllViews(); column = 0; }
     void section(int title, Runnable all) {
@@ -93,20 +185,53 @@ final class ModernHome extends ScrollView {
         }
         content.addView(bar);
     }
-    void feature(String title, String detail, int art, Runnable action) {
-        LinearLayout tile = new LinearLayout(getContext());
-        tile.setGravity(Gravity.CENTER_VERTICAL);
-        tile.setPadding(dp(10), dp(10), dp(14), dp(10));
-        style(tile, true);
-        ImageView img = image(art, null);
-        tile.addView(img, dp(106), dp(100));
+    void exhibition(boolean guide, Runnable action) {
+        FrameLayout banner = new FrameLayout(getContext());
+        banner.setBackground(shape(0xff342b49, accent(), 1));
+        banner.setClipToOutline(true);
+        ImageView art = image(guide ? R.drawable.museum_japanese_exhibition : R.drawable.museum_japanese_handsets, null);
+        art.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        banner.addView(art, -1, -1);
         LinearLayout copy = new LinearLayout(getContext());
         copy.setOrientation(LinearLayout.VERTICAL);
-        copy.addView(text(getContext().getString(R.string.museum_featured), 13, true));
-        copy.addView(text(title, 22, true));
-        copy.addView(text(detail, 14, false));
-        tile.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
-        tile.setFocusable(true); tile.setOnClickListener(v -> action.run()); content.addView(tile);
+        copy.setGravity(Gravity.BOTTOM);
+        copy.setPadding(dp(14), dp(24), dp(14), dp(10));
+        copy.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0x00190f27, 0xd91e142f, 0xff20152f}));
+        String title = getContext().getString(R.string.museum_japan);
+        TextView tag = text(getContext().getString(R.string.museum_tours), 12, true);
+        tag.setTextColor(0xffeddaff); copy.addView(tag);
+        TextView heading = text(title, 22, true); heading.setTextColor(Color.WHITE);
+        copy.addView(heading);
+        banner.addView(copy, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        GradientDrawable outline = shape(Color.TRANSPARENT, accent(), 3);
+        StateListDrawable focus = new StateListDrawable();
+        focus.addState(new int[]{android.R.attr.state_focused}, outline);
+        focus.addState(new int[]{android.R.attr.state_pressed}, shape(0x33765caf, accent(), 2));
+        banner.setForeground(focus);
+        banner.setContentDescription(title); banner.setFocusable(true); banner.setOnClickListener(v -> action.run());
+        int height = getResources().getConfiguration().screenWidthDp > getResources().getConfiguration().screenHeightDp ? 146 : 202;
+        content.addView(banner, -1, Math.max(dp(height), Math.round(heading.getLineHeight()*3 + tag.getLineHeight())));
+    }
+    void entry(String title, String detail, int art, int tint, Runnable action) {
+        column = 0;
+        LinearLayout link = new LinearLayout(getContext());
+        link.setGravity(Gravity.CENTER_VERTICAL);
+        card(link, accent(), .16f);
+        link.setPadding(dp(12), dp(7), dp(10), dp(7)); link.setMinimumHeight(dp(50));
+        ImageView symbol = image(art, null);
+        if (tint != 0) symbol.setColorFilter(tint);
+        link.addView(symbol, dp(31), dp(31));
+        LinearLayout copy = new LinearLayout(getContext());
+        copy.setPadding(dp(10), 0, dp(6), 0); copy.setOrientation(LinearLayout.VERTICAL);
+        copy.addView(text(title, 15, true));
+        if (!detail.isEmpty()) copy.addView(text(detail, 12, false));
+        link.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView arrow = text("›", 23, false);
+        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO); link.addView(arrow);
+        link.setFocusable(true); link.setOnClickListener(v -> action.run());
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.setMargins(0, dp(2), 0, dp(2)); content.addView(link, lp);
     }
     private ImageView image(int art, Bitmap bitmap) {
         ImageView view = new ImageView(getContext());
@@ -116,16 +241,19 @@ final class ModernHome extends ScrollView {
         return view;
     }
     View tile(String title, int art, Bitmap bitmap, Runnable action) {
+        return tile(title, art, bitmap, accent(), false, action);
+    }
+    View tile(String title, int art, Bitmap bitmap, int tone, boolean cover, Runnable action) {
         if (column == 0) {
-            row = new LinearLayout(getContext()); content.addView(row);
-            row.setWeightSum(columns);
+            content.addView(newRow());
         }
         LinearLayout tile = new LinearLayout(getContext());
         tile.setOrientation(LinearLayout.VERTICAL); tile.setGravity(Gravity.CENTER);
-        tile.setPadding(dp(5), dp(5), dp(5), dp(5)); style(tile, false);
-        tile.addView(image(art, bitmap), -1, dp(52));
+        tile.setPadding(dp(5), dp(5), dp(5), dp(5)); card(tile, tone, cover ? .11f : .27f);
+        ImageView illustration = image(art, bitmap);
+        tile.addView(illustration, -1, dp(cover ? 76 : 58));
         TextView caption = text(title, 14, true);
-        caption.setGravity(Gravity.CENTER); caption.setMaxLines(2); caption.setMinLines(2);
+        caption.setGravity(cover ? Gravity.START : Gravity.CENTER); caption.setMaxLines(2); caption.setMinLines(2);
         caption.setEllipsize(TextUtils.TruncateAt.END); tile.addView(caption, -1, -2);
         tile.setContentDescription(title); tile.setFocusable(true); tile.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);

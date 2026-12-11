@@ -8,6 +8,9 @@
             android:entries="@array/interface_layout_names" android:entryValues="@array/interface_layout_values"
             app:useSimpleSummaryProvider="true" />
 
+        <SwitchPreferenceCompat android:key="pref_museum_guide" android:defaultValue="true"
+            android:title="@string/museum_show_guide" />
+
         <Preference android:key="pref_palette" android:title="@string/settings_visual_style"
             android:icon="@drawable/ic_setting_theme" />
 

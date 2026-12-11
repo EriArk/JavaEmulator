@@ -77,4 +77,9 @@
     <string name="museum_read_note">Прочитать заметку</string>
     <string name="interface_appearance">Оформление</string>
     <string name="interface_layout">Интерфейс</string>
+    <string name="museum_show_guide">Показывать иллюстрацию с гидом</string>
+    <string name="archive_game_files">Любительские игры и демоверсии</string>
+    <string name="archive_system_description">Прошивки и файлы среды выполнения</string>
+    <string name="archive_recommended">Рекомендуем</string>
+    <string name="modern_home">Главная</string>
 </resources>

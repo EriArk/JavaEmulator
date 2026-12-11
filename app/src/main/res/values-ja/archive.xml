@@ -77,4 +77,9 @@
     <string name="museum_read_note">解説を読む</string>
     <string name="interface_appearance">外観</string>
     <string name="interface_layout">画面レイアウト</string>
+    <string name="museum_show_guide">ミュージアムガイドのイラストを表示</string>
+    <string name="archive_game_files">自作ゲームと体験版</string>
+    <string name="archive_system_description">ファームウェアとランタイム</string>
+    <string name="archive_recommended">おすすめ</string>
+    <string name="modern_home">ホーム</string>
 </resources>

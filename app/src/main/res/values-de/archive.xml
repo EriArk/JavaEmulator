@@ -77,4 +77,9 @@
     <string name="museum_read_note">Museumsnotiz lesen</string>
     <string name="interface_appearance">Darstellung</string>
     <string name="interface_layout">Oberfläche</string>
+    <string name="museum_show_guide">Illustrierte Museumsführerin anzeigen</string>
+    <string name="archive_game_files">Homebrew-Spiele und Demos</string>
+    <string name="archive_system_description">Firmware und Laufzeitdateien</string>
+    <string name="archive_recommended">Empfehlungen</string>
+    <string name="modern_home">Start</string>
 </resources>

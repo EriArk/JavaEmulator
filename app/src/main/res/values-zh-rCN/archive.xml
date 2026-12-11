@@ -77,4 +77,9 @@
     <string name="museum_read_note">阅读展品说明</string>
     <string name="interface_appearance">外观</string>
     <string name="interface_layout">界面布局</string>
+    <string name="museum_show_guide">显示博物馆向导插画</string>
+    <string name="archive_game_files">自制游戏和试玩版</string>
+    <string name="archive_system_description">固件和运行库文件</string>
+    <string name="archive_recommended">推荐</string>
+    <string name="modern_home">首页</string>
 </resources>

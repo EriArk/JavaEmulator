@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Illustrated Museum exhibition and Modern Archive
+
+**Unreleased source and local Retroid tester.** The Modern homes have a joined Library/Museum switch and bottom navigation. The illustrated Japanese mobile games tour leads to three device exhibits. Appearance can hide the guide while keeping the tour available. Archive groups games, system files, Museum material and app updates, with shortcuts to downloads and installed catalogue games. [Retroid screenshots and checks](docs/checks/2026-12-11-archive-museum.md#modern-exhibition-and-archive)
+
 ## 2026-12-11 — Choose Classic or Modern in Appearance
 
 **Unreleased source and local Retroid tester.** Modern introduces a paired Library and Museum home. Browse installed platforms and recent games, or open the featured exhibit and illustrated halls. Existing installations keep Classic on upgrade. Both layouts share the same game library and launcher settings. [Device checks and screenshots](docs/checks/2026-12-11-archive-museum.md#modern-home-and-layout-choice)
