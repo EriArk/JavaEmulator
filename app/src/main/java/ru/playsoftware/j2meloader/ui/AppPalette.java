@@ -34,7 +34,23 @@ public final class AppPalette {
         wrapper.getTheme().applyStyle(style(value), true);
         return wrapper;
     }
+    public static int onAccent(int color) {
+        return androidx.core.graphics.ColorUtils.calculateContrast(0xff000000, color) >
+                androidx.core.graphics.ColorUtils.calculateContrast(0xffffffff, color) ? 0xff000000 : 0xffffffff;
+    }
+    public static String lighting(Context c) {
+        return androidx.preference.PreferenceManager.getDefaultSharedPreferences(c).getString("pref_lighting","subtle");
+    }
     public static int color(Context context, int resource) {
+        if (resource == R.color.accent || resource == R.color.on_accent) {
+            String custom = ru.playsoftware.j2meloader.util.AppearanceContext.accent(context);
+            if (custom != null && custom.length() == 7 && custom.startsWith("#")) {
+                try {
+                    int color = android.graphics.Color.parseColor(custom);
+                    return resource == R.color.accent ? color : onAccent(color);
+                } catch (IllegalArgumentException ignored) { }
+            }
+        }
         int attr = 0;
         if (resource == R.color.primary) attr = R.attr.abyss_primary;
         if (resource == R.color.primary_dark) attr = R.attr.abyss_primary_dark;

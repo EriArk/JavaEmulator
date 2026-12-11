@@ -34,7 +34,7 @@ for(const [id,record] of Object.entries(manifest.exhibits)){
   const authorToken=p.author==='Xjanp70 at Czech Wikipedia'?'xjanp70':p.author.toLowerCase();
   if(!normalizedArtist.includes(authorToken))throw new Error('Author mismatch, review manually: '+p.file);
   const url=info.thumburl||info.url;
-  if(new URL(url).hostname!=='upload.wikimedia.org')throw new Error('Unexpected image host');
+  if(!['upload.wikimedia.org','thumb.wikimedia.org'].includes(new URL(url).hostname))throw new Error('Unexpected image host');
   const r=await checkedFetch(url);
   const bytes=Buffer.from(await r.arrayBuffer());
   const mime=r.headers.get('content-type')||'';

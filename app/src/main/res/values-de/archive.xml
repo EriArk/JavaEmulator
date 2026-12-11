@@ -84,4 +84,15 @@
     <string name="modern_home">Start</string>
     <string name="museum_continue_reading">Weiterlesen</string>
     <string name="museum_return_home">Zurück zum Museum</string>
+    <string name="menu_music">Menümusik</string>
+    <string name="menu_music_volume">Musiklautstärke</string>
+    <string name="menu_effects">Menügeräusche</string>
+    <string name="menu_effects_volume">Effektlautstärke</string>
+    <string name="appearance_accent">Akzentfarbe</string>
+    <string name="appearance_lighting">Beleuchtung</string>
+    <string name="appearance_reset">Zurücksetzen</string>
+    <string-array name="appearance_lighting_names"><item>Aus</item><item>Dezent</item><item>Kräftig</item></string-array>
+    <string name="museum_guide_label">Museumsführung</string>
+    <string name="museum_guide_hint">Erkunde die Geräte nach Familie oder Jahrzehnt oder wähle einen Rundgang zum Lesen. Deine Leseposition bleibt beim Verlassen gespeichert.</string>
+    <string name="archive_tester_feed">Testkatalog</string>
 </resources>

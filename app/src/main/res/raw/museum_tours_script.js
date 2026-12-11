@@ -14,6 +14,9 @@ function renderMuseum(m) {
   document.body.classList.toggle('pad', m.controller);
   if (m.reading) {
     const story = $('reader');
+    if (m.guide) {
+      const guide = picture(m.guide); guide.className = 'reader-guide'; story.append(guide);
+    }
     story.append(el('small', m.position), el('h2', m.heading), el('p', m.narration));
     const devices = el('div'); devices.className = 'device-links';
     for (const device of m.devices) {

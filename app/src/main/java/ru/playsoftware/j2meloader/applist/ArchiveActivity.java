@@ -62,7 +62,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     private long featureSeed;
     private String featuredTour;
     private int tour;
-    private String region, hall;
+    private String region, hall, decade, edition;
     private static final String HALLS = "halls";
     private static final Map<String, Integer> HALL_NAMES = new LinkedHashMap<>();
     static {
@@ -115,7 +115,9 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (tour < 0 || tour >= ROUTES.length) tour = 0;
         hall = getIntent().getStringExtra("hall");
         region = getIntent().getStringExtra("region");
+        decade = getIntent().getStringExtra("decade");
         tester = getPreferences(MODE_PRIVATE).getBoolean("testerUpdates", getPackageName().endsWith(".dingoocheck.debug"));
+        edition = GAMES.equals(page) ? getIntent().getStringExtra("edition") : null;
         shelfFilter = getIntent().getIntExtra("shelf", 0);
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -164,9 +166,11 @@ public final class ArchiveActivity extends AppCompatActivity {
             queue.setOnClickListener(v -> openDownloads());
             bar.addView(queue);
         }
-        if (modernMuseum || (modern && (TOURS.equals(page) || TOUR.equals(page)))) {
+        if (modern && edition != null) {
+            gallery = new MuseumGallery(this, saved, MuseumGallery.Page.EDITION);
+        } else if (modernMuseum || (modern && (TOURS.equals(page) || TOUR.equals(page)))) {
             gallery = new MuseumGallery(this, saved, modernMuseum ? MuseumGallery.Page.HOME : MuseumGallery.Page.TOURS);
-        } else if (modern && (HALLS.equals(page) || (EXHIBITS.equals(page) && HALL_NAMES.containsKey(hall)))) {
+        } else if (modern && (HALLS.equals(page) || REGIONS.equals(page) || EXHIBITS.equals(page))) {
             hallBrowser = true;
             gallery = new MuseumGallery(this, saved, MuseumGallery.Page.HALLS);
         } else root.addView(bar);
@@ -175,7 +179,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         search.setIconifiedByDefault(false);
         if (modern) search.setImeOptions(search.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         search.setVisibility(GAMES.equals(page) || SYSTEM.equals(page) || EXHIBITS.equals(page) ? View.VISIBLE : View.GONE);
-        if (hallBrowser) search.setVisibility(View.GONE);
+        if (hallBrowser || edition != null) search.setVisibility(View.GONE);
         root.addView(search);
         if (UPDATES.equals(page)) {
             LinearLayout summary = new LinearLayout(this);
@@ -204,6 +208,12 @@ public final class ArchiveActivity extends AppCompatActivity {
                 }
             });
             options.addView(channel);
+            if (getPackageName().endsWith(".dingoocheck.debug")) {
+                Button feed = new Button(this);
+                feed.setText(R.string.archive_tester_feed);
+                feed.setOnClickListener(v -> testerFeedDialog());
+                options.addView(feed);
+            }
             addNetworkSetting(options);
             root.addView(options);
         }
@@ -213,7 +223,12 @@ public final class ArchiveActivity extends AppCompatActivity {
         list = new ListView(this);
         list.setId(R.id.archive_items);
         list.setPadding(dp(8), 0, dp(8), dp(8));
-        list.setDividerHeight(dp(1));
+        if (modern) {
+            list.setDivider(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+            list.setDrawSelectorOnTop(true);
+            list.setPadding(dp(12), dp(4), dp(12), dp(8));
+        }
+        list.setDividerHeight(dp(modern ? 6 : 1));
         adapter = new RowAdapter();
         list.setAdapter(adapter);
         list.setOnItemClickListener((parent, view, position, id) -> rows.get(position).open.run());
@@ -291,6 +306,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (catalogue == null) return;
         busy.setVisibility(preparing || checkingInstaller || (GAMES.equals(page) && (installed == null || external == null)) ? View.VISIBLE : View.GONE);
         rows.clear();
+        if (gallery != null && edition != null) {
+            try { renderEdition(); } catch (JSONException e) { fail(e); }
+            return;
+        }
         if (gallery != null && (TOURS.equals(page) || TOUR.equals(page))) {
             try { populateTours(); } catch (org.json.JSONException e) { fail(e); }
             return;
@@ -353,7 +372,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             }
         } else if (UPDATES.equals(page)) {
             checkUpdates.setEnabled(!preparing && requestedUpdate == null);
-            long last = getPreferences(MODE_PRIVATE).getLong("lastCatalogueCheck", 0);
+            long last = getPreferences(MODE_PRIVATE).getLong(tester ? "lastTesterCheck" : "lastCatalogueCheck", 0);
             String version = getString(R.string.archive_installed_version, ru.playsoftware.j2meloader.BuildConfig.VERSION_NAME);
             String checked = last == 0 ? "" : getString(R.string.archive_checked_at,
                     java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(new Date(last)));
@@ -423,7 +442,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                         installed == null || external == null ? "" : getString(ownedGame(game) == null ? R.string.install : R.string.play);
                 String title = game.optString("title"), platform = LibraryQuery.PLATFORMS[shelf];
                 if (matchesQuery(title + " " + platform + " " + game.optString("author") + " " + game.optString("version") + " " + action))
-                    rows.add(new Row(title, platform + (action.isEmpty() ? "" : " · " + action), art(shelf), () -> showGame(game)));
+                    rows.add(new Row(title, platform + (action.isEmpty() ? "" : " · " + action), gameArtwork(game, shelf), () -> showGame(game)));
             }
         } else {
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
@@ -494,35 +513,64 @@ public final class ArchiveActivity extends AppCompatActivity {
         try { renderHallBrowser(focusResults); } catch (org.json.JSONException e) { fail(e); }
     }
 
+    private String exhibitDecade(JSONObject record) {
+        int year = record.optInt("sortYear", Integer.MAX_VALUE);
+        if (year == Integer.MAX_VALUE) return catalogue.periods.optString(record.optString("year"), record.optString("year"));
+        int start = year - year % 10;
+        return start + "–" + (start + 9);
+    }
+
     private void renderHallBrowser(boolean focusResults) throws org.json.JSONException {
-        boolean index = HALLS.equals(page);
-        JSONObject model = new JSONObject().put("index", index).put("title", getString(index ? R.string.museum_halls : HALL_NAMES.get(hall)))
+        boolean countries = REGIONS.equals(page);
+        boolean timeline = EXHIBITS.equals(page) && hall == null && region == null && decade == null;
+        boolean index = HALLS.equals(page) || countries || timeline;
+        String title;
+        if (countries) title = getString(R.string.museum_regions);
+        else if (region != null) title = catalogue.countries.optString(region, region);
+        else if (decade != null) title = decade;
+        else if (hall != null && HALL_NAMES.containsKey(hall)) title = getString(HALL_NAMES.get(hall));
+        else title = getString(timeline ? R.string.museum_timeline : R.string.museum_halls);
+        JSONObject model = new JSONObject().put("index", index).put("title", title)
                 .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back))
                 .put("search", getString(R.string.search)).put("clear", getString(R.string.controls_clear))
                 .put("query", query).put("focusResults", focusResults).put("editing", search.hasFocus()).put("empty", getString(R.string.museum_no_match));
         org.json.JSONArray cards = new org.json.JSONArray();
         if (index) {
-            for (Map.Entry<String,Integer> entry : HALL_NAMES.entrySet()) {
-                String id = entry.getKey(), key = "hall-" + id;
-                int count = 0;
-                org.json.JSONArray art = new org.json.JSONArray();
-                for (JSONObject record : catalogue.exhibits) {
-                    if (!id.equals(record.optString("hall"))) continue;
-                    count++;
-                    if (art.length() < 3) {
-                        int image = art(ArchiveCatalogue.shelf(record.optString("id")));
-                        if (image != 0) art.put(gallery.image(image));
-                    }
+            Map<String,List<JSONObject>> groups = new LinkedHashMap<>();
+            if (HALLS.equals(page)) {
+                for (String id : HALL_NAMES.keySet()) groups.put(id, new ArrayList<>());
+            }
+            for (JSONObject record : chronologicalExhibits()) {
+                String group = countries ? record.optString("country") : timeline ? exhibitDecade(record) : record.optString("hall");
+                groups.computeIfAbsent(group, ignored -> new ArrayList<>()).add(record);
+            }
+            List<String> keys = new ArrayList<>(groups.keySet());
+            if (countries) {
+                java.text.Collator collator = java.text.Collator.getInstance(getResources().getConfiguration().getLocales().get(0));
+                keys.sort((left, right) -> collator.compare(catalogue.countries.optString(left), catalogue.countries.optString(right)));
+            }
+            String filter = countries ? "region" : timeline ? "decade" : "hall";
+            for (String id : keys) {
+                List<JSONObject> group = groups.get(id);
+                if (group.isEmpty()) continue;
+                String key = filter + "-" + id;
+                String name = countries ? catalogue.countries.optString(id, id) : timeline ? id : getString(HALL_NAMES.get(id));
+                JSONArray images = new JSONArray();
+                for (JSONObject record : group) {
+                    int image = art(ArchiveCatalogue.shelf(record.optString("id")));
+                    if (image != 0) images.put(gallery.image(image));
+                    if (images.length() == 3) break;
                 }
-                if (count == 0) continue;
-                cards.put(galleryItem(key, entry.getValue()).put("art", art).put("count", count));
-                gallery.route(key, () -> startActivity(intent(this, EXHIBITS).putExtra("hall", id)));
+                cards.put(new JSONObject().put("id", key).put("title", name).put("art", images).put("count", group.size()));
+                gallery.route(key, () -> startActivity(intent(this, EXHIBITS).putExtra(filter, id)));
             }
         } else {
             gallery.route("search", this::openHallSearch);
             gallery.route("clear", () -> { search.setQuery("", false); closeHallSearch(true); });
             for (JSONObject record : chronologicalExhibits()) {
-                if (!hall.equals(record.optString("hall"))) continue;
+                if (hall != null && !hall.equals(record.optString("hall"))) continue;
+                if (region != null && !region.equals(record.optString("country"))) continue;
+                if (decade != null && !decade.equals(exhibitDecade(record))) continue;
                 String id = record.optString("id"), key = "device-" + id, name = record.optString("device");
                 int shelf = ArchiveCatalogue.shelf(id);
                 if (shelf == 0) continue;
@@ -628,8 +676,13 @@ public final class ArchiveActivity extends AppCompatActivity {
                 .put("resume", getString(R.string.museum_continue_reading));
     }
 
+    private boolean showGuide() {
+        return androidx.preference.PreferenceManager.getDefaultSharedPreferences(this).getBoolean("pref_museum_guide", true);
+    }
+
     private void renderTourStop(JSONObject model, JSONArray stops, int i, String id,
                                 JSONObject copy, JSONArray exhibits) throws JSONException {
+        if (showGuide()) model.put("guide", gallery.image(R.drawable.museum_reader_guide));
         model.put("reading", true).put("heading", copy.getString("title"))
                 .put("narration", copy.getString("narration")).put("position", (i+1) + " / " + stops.length());
         JSONArray links = new JSONArray();
@@ -680,6 +733,13 @@ public final class ArchiveActivity extends AppCompatActivity {
                 .put("hallsTitle", getString(R.string.museum_halls))
                 .put("all", getString(R.string.library_all_generations)).put("month", getString(R.string.museum_featured))
                 .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back));
+        if (showGuide()) {
+            data.put("guide", gallery.image(R.drawable.museum_reader_guide))
+                    .put("guideLabel", getString(R.string.museum_guide_label))
+                    .put("guideHint", getString(R.string.museum_guide_hint));
+            gallery.route("guide", () -> new AlertDialog.Builder(this).setTitle(R.string.museum_guide_label)
+                    .setMessage(R.string.museum_guide_hint).setPositiveButton(android.R.string.ok,null).show());
+        }
         featuredTours(data);
         gallery.route("library", this::finish);
         org.json.JSONArray halls = new org.json.JSONArray();
@@ -1004,15 +1064,44 @@ public final class ArchiveActivity extends AppCompatActivity {
         });
     }
 
+    private void testerFeedDialog() {
+        EditText address = new EditText(this);
+        address.setSingleLine(true);
+        address.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        address.setHint("https://…");
+        address.setText(getPreferences(MODE_PRIVATE).getString("testerFeedUrl",""));
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.archive_tester_feed)
+                .setView(address).setNegativeButton(android.R.string.cancel,null)
+                .setPositiveButton(android.R.string.ok,null).create();
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String value = address.getText().toString().trim();
+            if (!value.isEmpty()) {
+                try {
+                    java.net.URI url = java.net.URI.create(value);
+                    if (!"https".equals(url.getScheme()) || url.getHost() == null || url.getUserInfo() != null)
+                        throw new IllegalArgumentException();
+                } catch (IllegalArgumentException invalid) { address.setError("https://…"); return; }
+            }
+            getPreferences(MODE_PRIVATE).edit().putString("testerFeedUrl",value).apply();
+            dialog.dismiss(); render();
+        });
+    }
+
     private void refresh() {
         if (preparing) return;
         preparing = true;
         render();
+        boolean privateCheck = tester && UPDATES.equals(page) && getPackageName().endsWith(".dingoocheck.debug");
+        String endpoint = getPreferences(MODE_PRIVATE).getString("testerFeedUrl","");
+        if (privateCheck && endpoint.isEmpty()) {
+            preparing = false; render(); testerFeedDialog(); return;
+        }
         worker.execute(() -> {
             try {
-                boolean changed = catalogue.feed.refresh();
+                boolean changed = privateCheck ? ArchiveFeed.tester(this).refresh(new java.net.URL(endpoint)) : catalogue.feed.refresh();
                 ArchiveCatalogue updated = new ArchiveCatalogue(this);
-                getPreferences(MODE_PRIVATE).edit().putLong("lastCatalogueCheck", System.currentTimeMillis()).apply();
+                getPreferences(MODE_PRIVATE).edit().putLong(privateCheck ? "lastTesterCheck" : "lastCatalogueCheck", System.currentTimeMillis()).apply();
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     checkFailed = false;
@@ -1084,7 +1173,41 @@ public final class ArchiveActivity extends AppCompatActivity {
         return ownedGames.get(game.optInt("platform") + "/" + game.optString("sha256"));
     }
 
+    private int gameArtwork(JSONObject game, int shelf) {
+        return "netpress.sudoku-j2me".equals(game.optString("id")) ? R.drawable.archive_sudoku : art(shelf);
+    }
+
+    private void renderEdition() throws JSONException {
+        for (JSONObject game : catalogue.games) {
+            if (!edition.equals(game.optString("id"))) continue;
+            int shelf = game.getInt("platform");
+            boolean available = LibraryNavigation.available(shelf);
+            boolean ready = installed != null && external != null && !preparing && available;
+            JSONObject model = new JSONObject().put("title", game.getString("title"))
+                    .put("platform", LibraryQuery.PLATFORMS[shelf]).put("version", game.getString("version"))
+                    .put("author", game.getString("author")).put("license", game.getString("license"))
+                    .put("art", gallery.image(gameArtwork(game, shelf))).put("notice", game.getString("notice"))
+                    .put("size", android.text.format.Formatter.formatShortFileSize(this, game.getLong("size")))
+                    .put("ready", ready).put("available", available)
+                    .put("action", getString(!available ? R.string.archive_engine_unavailable :
+                            ownedGame(game) == null ? R.string.install : R.string.play))
+                    .put("licenseLabel", getString(R.string.archive_license));
+            JSONObject prose = game.optJSONObject("description");
+            if (prose != null) model.put("description", prose.optString(PlatformHistoryActivity.language(this,prose),prose.optString("en")));
+            gallery.route("game-action", () -> {
+                if (foreground && !preparing && installed != null && external != null && available) gameAction(game);
+            });
+            gallery.show(model);
+            return;
+        }
+        finish();
+    }
+
     private void showGame(JSONObject game) {
+        if (modern) {
+            startActivity(intent(this, GAMES).putExtra("edition", game.optString("id")));
+            return;
+        }
         if (installed == null || external == null || preparing) return;
         if (!LibraryNavigation.available(game.optInt("platform"))) {
             new AlertDialog.Builder(this).setMessage(R.string.archive_engine_unavailable).setPositiveButton(android.R.string.ok,null).show();
@@ -1249,6 +1372,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     private void fail(Throwable e) {
         if (isDestroyed() || isFinishing()) return;
         busy.setVisibility(View.GONE);
+        ru.playsoftware.j2meloader.ui.MenuAudio.play(R.raw.menu_error);
         new AlertDialog.Builder(this).setTitle(R.string.error).setMessage(e.getLocalizedMessage()).setPositiveButton(android.R.string.ok, null).show();
     }
     private int art(int shelf) { return shelf <= 0 ? 0 : PlatformGridView.stickerResource(this, shelf); }
@@ -1285,7 +1409,17 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (row == null) {
                 row = new LinearLayout(ArchiveActivity.this);
                 row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setPadding(dp(8), dp(6), dp(8), dp(6));
+                row.setPadding(dp(modern ? 12 : 8), dp(6), dp(modern ? 12 : 8), dp(6));
+                if (modern) {
+                    int accent = ModernHome.accent(ArchiveActivity.this);
+                    int card = color(R.color.config_card);
+                    android.graphics.drawable.GradientDrawable surface = new android.graphics.drawable.GradientDrawable();
+                    surface.setCornerRadius(dp(12));
+                    surface.setColor(androidx.core.graphics.ColorUtils.blendARGB(card, accent, .09f));
+                    surface.setStroke(dp(1), androidx.core.graphics.ColorUtils.blendARGB(card, accent, .36f));
+                    row.setBackground(surface);
+                    row.setClipToOutline(true);
+                }
                 ImageView image = new ImageView(ArchiveActivity.this);
                 image.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 row.addView(image, dp(featured ? 108 : 64), dp(featured ? 100 : 56));

@@ -78,9 +78,13 @@ final class ModernHome extends ScrollView {
     private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
     private int color(int id) { return AppPalette.color(getContext(), id); }
     private int accent() {
-        String palette = AppPalette.selected(getContext());
-        if (!"classic".equals(palette) && !"amoled".equals(palette)) return color(R.color.accent);
-        return ColorUtils.calculateLuminance(color(R.color.background)) < .4 ? 0xffc6acff : 0xff604293;
+        return accent(getContext());
+    }
+    static int accent(Context context) {
+        String palette = AppPalette.selected(context);
+        if (!ru.playsoftware.j2meloader.util.AppearanceContext.accent(context).isEmpty() ||
+                (!"classic".equals(palette) && !"amoled".equals(palette))) return AppPalette.color(context, R.color.accent);
+        return ColorUtils.calculateLuminance(AppPalette.color(context, R.color.background)) < .4 ? 0xffc6acff : 0xff604293;
     }
     private GradientDrawable shape(int fill, int border, int width) {
         GradientDrawable shape = new GradientDrawable();

@@ -8,6 +8,8 @@ Layout changes use the authored headline and article in full in the selected lan
 
 Keep device illustrations at their original aspect ratio. Filtering a shelf should preserve its column widths even for a single result. Check portrait, landscape, 4:3 and square layouts.
 
+**2026-12-11 inventory.** All 90 tester shelves have historical exhibits in eight languages (720 articles). The current public ARM64 distribution includes 59 platforms.
+
 **2026-12-04 inventory.** The NC1020 and Sharp Zaurus bring the gallery to 77 exhibits in eight languages (616 localized articles).
 
 **2026-12-03 inventory.** BBK A-Series brings the gallery to 75 exhibits in eight languages (600 localized articles).
@@ -20,12 +22,12 @@ Museum halls are curated in [halls.json](halls.json). Each exhibit ID belongs to
 
 | File | Covered platforms | Cards |
 | --- | --- | ---: |
-| [01-public.json](01-public.json) | Java ME, Mophun, Symbian/S60, N-Gage | 4 |
-| [02-phone-runtimes.json](02-phone-runtimes.json) | WIPI/SKVM, MRE, Flash Lite, webOS, Firefox OS, KaiOS, J-SKY, DoJa / i-mode, Tizen Mobile, Star, EZplus, Qualcomm BREW, BlackBerry OS, Siemens / BenQ-Siemens, Windows Phone 7, Samsung bada, Danger Hiptop, SnowFish / STEP, Mythroad / Sky-Mobi MRP, Coolbar / CBE, In-Fusio ExEn | 21 |
-| [03-pocket-computers.json](03-pocket-computers.json) | Palm OS, Pocket PC, early iPhone OS, Atari Portfolio, Psion, Newton, Zodiac, Nokia Communicator, Maemo 5, MeeGo Harmattan, Sailfish OS, BBK A-Series, Wenquxing NC1020, Sharp Zaurus | 14 |
-| [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, P/ECE, GP32, Supervision, Mega Duck, GP2X, Wiz, Caanoo, GVM / GNEX, Letcool N350JP | 11 |
-| [05-handhelds-b.json](05-handhelds-b.json) | Cybiko, Gamate, GameKing, Gizmondo, Hartung, Epoch, Microvision, Brick Game, Tamagotchi, Game & Watch, Tiger LCD, R-Zone, Game.com, Playdate, V.Smile, Leapster, Zeebo | 17 |
-| [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy, Gamebuino, Pokitto, Thumby, Thumby Color, ESPboy, MakeCode Arcade, PewPew, PicoPad, Pimoroni PicoSystem | 10 |
+| [01-public.json](01-public.json) | Nokia 6230, Sony Ericsson T610, Nokia 6600, Nokia N-Gage | 4 |
+| [02-phone-runtimes.json](02-phone-runtimes.json) | Samsung Anycall Yuna's Haptic (representative), Nokia 215 (representative handset), Nokia 6300, Palm Pre, ZTE Open, Nokia 8110 4G, Sharp J-SH51, NEC N503i, Samsung Z1, Fujitsu F-01A, Casio A3012CA, HTC Smart, BlackBerry Bold 9700, Siemens S65, Nokia Lumia 800, Samsung Wave S8500, T-Mobile Sidekick II, SnowFish / STEP, Mythroad / Sky-Mobi MRP, Coolbar / CBE, In-Fusio ExEn, BlackBerry Z10, Adobe Flash Player, Motorola MotoEZX, Motorola MotoMAGX | 25 |
+| [03-pocket-computers.json](03-pocket-computers.json) | Palm III, HP iPAQ h4150, Apple iPhone (first generation), Atari Portfolio, Psion Series 3, Newton MessagePad, Zodiac, Nokia 9000 Communicator, Nokia N900, Nokia N9, Jolla Phone, BBK A-Series, Wenquxing NC1020, Sharp Zaurus SL-C3000, Casio fx-9860G, Casio fx-CG50 (Prizm family), TI-Nspire CX II CAS, Wenquxing NC3000 | 18 |
+| [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, Aquaplus P/ECE, GamePark GP32, Watara Supervision, Mega Duck / Cougar Boy, GP2X F100, GP2X Wiz, Caanoo, GVM / GNEX, Letcool N350JP | 11 |
+| [05-handhelds-b.json](05-handhelds-b.json) | Cybiko Classic, Bit Corporation Gamate, TimeTop GameKing, Tiger Telematics Gizmondo, Hartung Game Master, Epoch Game Pocket Computer, Milton Bradley Microvision, E-23 Plus Mark II, Tamagotchi P1 / P2, Game & Watch Donkey Kong II, Batman: The Animated Series, R-Zone HeadGear, Game.com, Playdate, VTech V.Smile Cyber Pocket, LeapFrog Leapster, Zeebo, LeapFrog Didj, Leapster Explorer, Microsoft Zune HD | 20 |
+| [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy / Arduboy FX, Gamebuino Classic, Pokitto, Original Thumby, Thumby Color, ESPboy (Little Game Engine), Adafruit PyBadge, PewPew Lite FeatherWing, PicoPad, Pimoroni PicoSystem, Gamebuino META, Tiny Arcade | 12 |
 | [localization.json](localization.json) | UI labels, country names, translated specifications and date-period labels | — |
 
 The remaining planned platforms can use **the same format** once their exact representative devices and source materials are settled. Nokia Asha/Series 40 is intentionally represented by the existing Java ME shelf rather than counted as an extra platform.

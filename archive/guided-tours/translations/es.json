@@ -1,0 +1,912 @@
+{
+  "titles": {
+    "01-through-time": "A través del tiempo",
+    "02-geography": "Geografía del juego",
+    "03-alternative-futures": "Futuros que podrían haber sido",
+    "04-game-engineering": "Ingeniería de juegos",
+    "05-pocket-culture": "La cultura de los juegos de bolsillo",
+    "06-games-against-the-odds": "Juegos contra las probabilidades",
+    "tour-01": "Cuando los juegos se volvieron de bolsillo",
+    "tour-02": "Un mundo sin píxeles",
+    "tour-03": "El nacimiento de los juegos móviles",
+    "tour-04": "Una computadora que cabe en un bolsillo",
+    "tour-05": "Los últimos años del teclado",
+    "tour-06": "El camino hacia el teléfono moderno",
+    "tour-07": "El Japón que perdimos",
+    "tour-08": "El camino coreano",
+    "tour-09": "Los mundos de bolsillo de China",
+    "tour-10": "Los experimentos europeos",
+    "tour-11": "El sueño americano de bolsillo",
+    "tour-12": "Juegos para un mercado diferente",
+    "tour-13": "¿Un teléfono o una consola de juegos?",
+    "tour-14": "Los desafíos de Game Boy",
+    "tour-15": "Demasiada ambición",
+    "tour-16": "Las guerras de los sistemas operativos móviles",
+    "tour-17": "Libertad en un bolsillo",
+    "tour-18": "Más que música",
+    "tour-19": "Menos píxeles, más imaginación",
+    "tour-20": "La magia de unos pocos kilobytes",
+    "tour-21": "Una tercera dimensión en tu bolsillo",
+    "tour-22": "El arte de los controles torpes",
+    "tour-23": "Juegos que sonaban diferentes",
+    "tour-24": "Un juego, diez dispositivos",
+    "tour-25": "Antes de las tiendas de aplicaciones",
+    "tour-26": "¿Vamos a jugar a través de Bluetooth?",
+    "tour-27": "Grandes aventuras en pequeñas pantallas",
+    "tour-28": "Solo cinco minutos",
+    "tour-29": "Una mascota de bolsillo",
+    "tour-30": "Mundos digitales perdidos",
+    "tour-31": "No dejes que el profesor se entere",
+    "tour-32": "Aventuras dentro de un diccionario",
+    "tour-33": "Aprender a través del juego",
+    "tour-34": "Crea tu propia consola",
+    "tour-35": "Los mundos de juego más pequeños",
+    "tour-36": "Las viejas reglas ya no se aplican"
+  },
+  "stops": {
+    "01-01": {
+      "title": "Un juguete con juegos reemplazables",
+      "narration": "En 1979, Microvision ofreció una respuesta inusual a una simple pregunta: ¿por qué comprar otro juguete electrónico para cada juego? Cada panel de juego intercambiable incluso contenía su propio procesador. La pequeña pantalla de 16 × 16 pertenecía a la unidad compartida."
+    },
+    "01-02": {
+      "title": "Un juego y un reloj",
+      "narration": "Un año más tarde, Nintendo comenzó a lanzar Game & Watch. En lugar de una máquina universal, ofrecía un objeto delgado con una escena pre-dibujada, que cabían en un bolsillo y siempre estaba listo para un juego rápido."
+    },
+    "01-03": {
+      "title": "Devolución de cartuchos",
+      "narration": "En 1984, la empresa japonesa Epoch lanzó el Game Pocket Computer, una pantalla de matriz de puntos que podía dibujar imágenes cambiantes y los cartuchos podían cambiar las reglas del juego. El Game Boy todavía estaba a cinco años de distancia."
+    },
+    "01-04": {
+      "title": "Un nuevo estante en la tienda",
+      "narration": "Tras el éxito del Game Boy, otros fabricantes vieron espacio para sus propias consolas portátiles con cartucho. Gamate de Taiwán fue una alternativa, que tenía una biblioteca separada en lugar de compatibilidad con los juegos de Nintendo."
+    },
+    "01-05": {
+      "title": "Una versión diferente de una forma familiar",
+      "narration": "Supervision tiene una silueta familiar, pero sus propios cartuchos y pantalla.Compárelo con Gamate: una disposición familiar de botones no implica capacidades idénticas. Los compradores eligieron un mundo de juego completo, no solo una caja."
+    },
+    "01-06": {
+      "title": "El bolsillo vuelve a ser un laboratorio",
+      "narration": "Décadas más tarde, Playdate volvió a convertir una pequeña pantalla monocroma y controles poco convencionales en la base de un sistema de videojuegos. La historia de las consolas portátiles no es solo una carrera por el poder, a veces las limitaciones son la razón misma de la existencia de un dispositivo."
+    },
+    "02-01": {
+      "title": "La imagen ya está en la pantalla",
+      "narration": "Observe la silueta inmóvil de un personaje. En un juego LCD segmentado, se fabrican formas individuales en la pantalla, la electrónica activa piezas seleccionadas y nuestras mentes las conectan en movimiento."
+    },
+    "02-02": {
+      "title": "Sets y actores",
+      "narration": "Tiger convirtió personajes conocidos de películas y videojuegos en pequeños juguetes electrónicos, un fondo impreso podía sugerir un mundo entero, aunque los personajes en movimiento consistían en una selección limitada de segmentos."
+    },
+    "02-03": {
+      "title": "Una pantalla ante tus ojos",
+      "narration": "R-Zone trajo imágenes segmentadas a un sistema de visualización roja delante del ojo, su apariencia futurista prometía una experiencia inusual, pero la idea subyacente seguía relacionada con los simples juguetes LCD."
+    },
+    "02-04": {
+      "title": "Una cuadrícula en lugar de dibujos",
+      "narration": "En Brick Game, las celdas que se repiten forman formas que pueden ser reorganizadas por el software. Una etiqueta que promete docenas o cientos de juegos a menudo describe variaciones en un conjunto más pequeño de mecánicas."
+    },
+    "02-05": {
+      "title": "Pocos estados, una personalidad",
+      "narration": "Tamagotchi muestra lo expresiva que puede ser una pequeña pantalla. Los jugadores leen el estado de una mascota a partir de simples imágenes e iconos, y mucho de lo que importa sucede entre visitas al dispositivo."
+    },
+    "02-06": {
+      "title": "El límite entre imagen y mundo",
+      "narration": "Microvisión permite a un juego construir imágenes a partir de puntos en lugar de siluetas predeterminadas. Ninguno de los dos tipos de pantalla mejora automáticamente un juego, pero compararlos revela diferentes formas de convertir las limitaciones en reglas."
+    },
+    "03-01": {
+      "title": "Un teléfono como descanso para jugar",
+      "narration": "Los juegos incorporados hacían que el teléfono fuera algo que disfrutar mientras se esperaba un autobús o una llamada, sin necesidad de llevar un segundo objeto. Un juego incorporado, sin embargo, por lo general permanecía igual hasta que se reemplazaba el teléfono."
+    },
+    "03-02": {
+      "title": "Un nuevo juego sin un nuevo teléfono",
+      "narration": "Java ME hizo posible descargar pequeñas aplicaciones construidas sobre una base común en todos los dispositivos móviles. En la práctica, las pantallas, los teclados y las API disponibles todavía difieren, de ahí las muchas ediciones del mismo juego."
+    },
+    "03-03": {
+      "title": "Un camino diferente",
+      "narration": "El T610 de Sony Ericsson nos recuerda que Java no era la única opción, Mophun ofrecía su propio entorno y catálogo de juegos. Dos teléfonos aparentemente similares podían no entender los juegos del otro."
+    },
+    "03-04": {
+      "title": "Juegos como servicios de red",
+      "narration": "El i-appli de Japón y el BREW en otros mercados muestran lo estrechamente vinculados que estaban los juegos a los operadores y al software de los móviles: la elección de la red podía dar forma al catálogo disponible tanto como la elección del modelo."
+    },
+    "03-05": {
+      "title": "Software más ambicioso",
+      "narration": "Los smartphones Symbian ofrecieron a los desarrolladores otra vía: software para un sistema operativo móvil completo, ya que los juegos podían usar los recursos del teléfono de manera diferente a las pequeñas aplicaciones Java."
+    },
+    "03-06": {
+      "title": "El catálogo toma el protagonismo",
+      "narration": "En julio de 2008, la App Store comenzó a distribuir aplicaciones nativas para iPhone y iPod touch. Apple reportó diez millones de descargas en los primeros tres días, la instalación de software se había convertido en una característica central del dispositivo en sí."
+    },
+    "04-01": {
+      "title": "Un escritorio pequeño",
+      "narration": "Atari Portfolio llevó la idea de una computadora compatible con DOS en una caja plegable. Un teclado, pantalla de texto y software de productividad viajaban con su propietario.Los juegos se convirtieron en un uso secundario natural."
+    },
+    "04-02": {
+      "title": "Una computadora que puedes programar",
+      "narration": "El Psion Series 3 tenía su propio lenguaje OPL, por lo que los propietarios podían escribir programas en lugar de simplemente instalar los de otra persona. Para los juegos, esto significaba pequeñas comunidades de autores que compartían archivos."
+    },
+    "04-03": {
+      "title": "Escribir en lugar de escribir",
+      "narration": "Apple Newton ofrecía una forma diferente de interactuar con una máquina: un lápiz óptico y entrada de escritura a mano. Los juegos también ganaron una nueva superficie para la interacción.Imagina un rompecabezas que nunca necesita teclas de flecha."
+    },
+    "04-04": {
+      "title": "Un bolsillo, muchos programas",
+      "narration": "Palm hizo que el organizador fuera compacto y sencillo de usar todos los días. A esto le siguió una amplia gama de pequeñas aplicaciones de terceros, los pequeños juegos de rompecabezas encajaban particularmente bien en ese entorno."
+    },
+    "04-05": {
+      "title": "Color y un ordenador familiar",
+      "narration": "Pocket PC trajo una interfaz relacionada con Windows, pantallas a color y software más capaz en el bolsillo.Los juegos podían ser más complejos, pero una pantalla pequeña y un lápiz óptico requerían sus propios diseños."
+    },
+    "04-06": {
+      "title": "Una computadora de bolsillo se convierte en un teléfono",
+      "narration": "Nokia Communicator combinó un teléfono con una computadora plegable, mientras que el linaje de Psion y EPOC llevó a Symbian por otro camino. El teléfono inteligente surgió de varias tradiciones intersectadas en lugar de una sola idea."
+    },
+    "05-01": {
+      "title": "El pulgar conoce el camino",
+      "narration": "En un teléfono con teclado, las direcciones, los números y las acciones se podían encontrar al tacto, sin que un dedo tuviera que cubrir la pantalla del juego. A cambio, los desarrolladores tenían pocos botones y combinaciones incómodas entre los modelos."
+    },
+    "05-02": {
+      "title": "Color sin toque",
+      "narration": "Los teléfonos japoneses ya tenían pantallas a color expresivas y sus propias capacidades de juego. Un teclado físico coexistía felizmente con gráficos atractivos. El tacto no era una condición necesaria para el progreso."
+    },
+    "05-03": {
+      "title": "Las llaves no se daban por vencidas",
+      "narration": "A finales de la década de 2000, la compañía japonesa Star extendió i-appli más allá de DoJa, lo que ocurrió en el contexto de la llegada de los smartphones modernos. El factor de forma más antiguo todavía tenía su propia cultura de software."
+    },
+    "05-04": {
+      "title": "Un teclado para otro propósito",
+      "narration": "BlackBerry se construyó principalmente en torno a la comunicación, pero sus amplios controles de teclado y navegación también podían servir para los juegos. Los controles de los juegos tuvieron que adaptarse a un dispositivo no concebido como una consola."
+    },
+    "05-05": {
+      "title": "Entre dos épocas",
+      "narration": "Symbian existía en muchos dispositivos, incluyendo modelos con teclado y pantalla táctil. La transición no ocurrió de la noche a la mañana, incluso dentro de un sistema operativo, los enfoques para el diseño de juegos cambiaron."
+    },
+    "05-06": {
+      "title": "Las llaves permanecieron",
+      "narration": "KaiOS y dispositivos como el Nokia 8110 4G nos recuerdan que los teléfonos con teclado no desaparecieron con la era de Java: el acceso a Internet y las aplicaciones web asequibles pueden coexistir con las teclas físicas."
+    },
+    "06-01": {
+      "title": "Un smartphone antes del smartphone familiar",
+      "narration": "Nokia 6600 ahora se ve como un teléfono de teclado ordinario, pero en su interior había un sistema operativo capaz de instalar software nativo. Un teléfono inteligente no se definía solo por el tamaño de su pantalla."
+    },
+    "06-02": {
+      "title": "Aplicaciones antes que tiendas de aplicaciones",
+      "narration": "Los usuarios de Palm ya estaban acostumbrados a elegir software adicional e instalarlo desde un ordenador, para muchos era un mundo cotidiano de software de bolsillo. El ecosistema moderno heredó el deseo familiar de extender un dispositivo."
+    },
+    "06-03": {
+      "title": "La tradición del escritorio",
+      "narration": "Windows Mobile continuó los hábitos de Pocket PC: programas, archivos, menús y un lápiz óptico, y fue una ruta hacia juegos móviles complejos mucho antes de que las tiendas de pantalla táctil se convirtieran en dominantes."
+    },
+    "06-04": {
+      "title": "La comunicación primero",
+      "narration": "BlackBerry demostró la importancia de los servicios y la comunicación conveniente, los juegos vivieron junto con el correo electrónico, los teclados y un entorno de software distinto. App World llegó en 2009 a medida que el mercado estaba cambiando."
+    },
+    "06-05": {
+      "title": "La superficie se convierte en un controlador",
+      "narration": "El primer iPhone se presentó en 2007; su tienda de aplicaciones nativas llegó en 2108. Una gran superficie táctil y un acelerómetro se convirtieron en parte del diseño del juego, los controles ya no se limitaban a un conjunto predeterminado de teclas."
+    },
+    "06-06": {
+      "title": "El futuro podría haber sido diferente",
+      "narration": "Palm Pre ofrecía multitarea basada en tarjetas y tecnologías web para aplicaciones. Nos recuerda que el smartphone moderno no fue el resultado inevitable de una idea ganadora. Varios proyectos exploraron diferentes respuestas."
+    },
+    "07-01": {
+      "title": "Internet en el bolsillo",
+      "narration": "Antes de la era de los teléfonos inteligentes, el i-mode japonés ya conectaba los teléfonos a un mundo de servicios. En 2001, i-appli añadió aplicaciones Java descargables y surgió un mercado de juegos que muchos propietarios de teléfonos en el extranjero rara vez veían."
+    },
+    "07-02": {
+      "title": "Java familiar, reglas desconocidas",
+      "narration": "DoJa proporcionó sus propias interfaces para gráficos, sonido y datos, por lo que la palabra Java en un teléfono no garantizaba que un MIDlet europeo funcionara. El lenguaje de programación importaba, pero también el perfil."
+    },
+    "07-03": {
+      "title": "Su propia red, sus propios juegos",
+      "narration": "J-PHONE desarrolló J-SKY y su propia variedad de aplicaciones Java. En los coloridos teléfonos Sharp, los autores podían usar características gráficas distintivas.Cambiar de operador a veces significaba entrar en otro mundo de software."
+    },
+    "07-04": {
+      "title": "Un tercer camino",
+      "narration": "KDDI introdujo EZplus para los suscriptores au en 2001. Diferentes bibliotecas y sistemas de entrega existían lado a lado en lugar de una tienda japonesa. Para un investigador, el operador, la generación y el formato de juego en particular son importantes."
+    },
+    "07-05": {
+      "title": "Una floración tardía",
+      "narration": "Star llevó i-appli hacia adelante a finales de la década de 2000, extendiendo Java japonés.La era de los teléfonos inteligentes estaba comenzando, pero los teléfonos con teclado aquí seguían siendo una plataforma distinta para juegos ambiciosos."
+    },
+    "07-06": {
+      "title": "Más allá de los transportistas",
+      "narration": "La historia de Japón se extiende más allá de los teléfonos: Aquaplus P/ECE ofreció un sistema de bolsillo programable, mientras que el Sharp Zaurus basado en Linux ofreció otra vía para el software de entusiastas. Juntos muestran la variedad de la experimentación local."
+    },
+    "08-01": {
+      "title": "Una base común para diferentes teléfonos",
+      "narration": "Corea del Sur desarrolló WIPI como una plataforma nacional de software para teléfonos móviles, en un intento de reducir la dependencia de las aplicaciones de teléfonos y operadores particulares, aunque la compatibilidad práctica todavía exigía atención."
+    },
+    "08-02": {
+      "title": "Otra tradición coreana",
+      "narration": "GVM y GNEX pertenecen a las tecnologías de juegos coreanas con su propio enfoque para hacer software. Estos formatos no pueden ser simplemente equiparados con el estándar Java ME. Sus rastros sobrevivientes ayudan a reconstruir el juego local más allá de los catálogos globales."
+    },
+    "08-03": {
+      "title": "El cartucho da paso a la tarjeta de memoria",
+      "narration": "El GP32 de GamePark apareció como una consola portátil de juegos independiente. Ejecutar software desde tarjetas de memoria atrajo a los autores de homebrew, y el dispositivo despertó interés mucho más allá de su mercado local."
+    },
+    "08-04": {
+      "title": "Linux va de paseo",
+      "narration": "GP2X desarrolló la idea de una plataforma accesible para software creado de forma independiente utilizando Linux. Juegos, multimedia y proyectos entusiastas podían compartir una tarjeta de memoria.La comunidad ayudó al dispositivo a desarrollar una vida propia."
+    },
+    "08-05": {
+      "title": "Más pequeño, pero con un pasado",
+      "narration": "GP2X Wiz continuó la línea de portátiles abiertos en un nuevo caso. El software anterior no se volvió automáticamente compatible simplemente debido a la ascendencia compartida, los autores portaron proyectos para tener en cuenta el hardware cambiado."
+    },
+    "08-06": {
+      "title": "Un legado comunitario",
+      "narration": "Comparar los tres dispositivos revela algo importante: la historia de una consola abierta no consiste solo en las ventas, sino en juegos independientes, ports y documentación, por lo que no es de extrañar que se haya convertido en una de las consolas más vendidas de todos los tiempos."
+    },
+    "09-01": {
+      "title": "Una tienda dentro de un teléfono asequible",
+      "narration": "Sky-Mobi desarrolló un servicio móvil con aplicaciones MRP para teléfonos de mercado masivo, por lo que un teléfono de aspecto simple podía contener su propio catálogo de entretenimiento, en gran parte desconocido fuera del mercado chino."
+    },
+    "09-02": {
+      "title": "Un formato como rompecabezas histórico",
+      "narration": "SnowFish y Coolbar dejaron huellas distintas en los archivos de software y la documentación, y no deberían fusionarse solo porque ambos son oscuros. Cada juego necesita una conexión a su formato original y un dispositivo confirmado."
+    },
+    "09-03": {
+      "title": "Una lección se convierte en un juego",
+      "narration": "Los diccionarios electrónicos de BBK fueron diseñados principalmente para el estudio, pero un entorno programable y una pantalla permitieron otros usos. Para un propietario, el diccionario podría convertirse en el dispositivo de juego más accesible."
+    },
+    "09-04": {
+      "title": "Aventuras bajo la tapa de un diccionario",
+      "narration": "Wenquxing desarrolló un mundo de juegos propio, incluyendo juegos de rol. Golden Heroes muestra que un caso inesperado no implica una historia primitiva. La historia del software es tan importante como la historia del dispositivo."
+    },
+    "09-05": {
+      "title": "Multimedia y juegos en una tarjeta",
+      "narration": "El Dingoo A320 ofrecía juegos, reproducción multimedia y software adicional. Los entusiastas se interesaron por los juegos nativos y los emuladores por igual.En este museo también valoramos su biblioteca de software original en sus propios términos."
+    },
+    "09-06": {
+      "title": "Casos similares, mundos diferentes",
+      "narration": "El Gemei A330 y los dispositivos de la familia SPMP8000 nos recuerdan lo difícil que es juzgar la compatibilidad a partir de una fotografía. Una pequeña consola de mano puede ocultar una arquitectura y un formato de juego completamente diferentes, esas diferencias hacen que la investigación sea interesante."
+    },
+    "10-01": {
+      "title": "La tradición británica de computación de bolsillo",
+      "narration": "Psion combinó un ordenador de bolsillo, un teclado y una programación accesible para los propietarios, y su linaje EPOC se convirtió más tarde en la base de Symbian. La historia de los juegos móviles en Europa comienza con algo más que teléfonos."
+    },
+    "10-02": {
+      "title": "Un entorno de juego en un teléfono ordinario",
+      "narration": "Dispositivos como el T610 de Sony Ericsson fueron testigos de una era en la que los fabricantes y las plataformas independientes buscaban sus propios métodos de entregar juegos, y Mophun de Suecia era una alternativa especializada a Java."
+    },
+    "10-03": {
+      "title": "Un experimento francés",
+      "narration": "In-Fusio creó ExEn como una tecnología de juego móvil distinta, incluso cuando un título coincidía con una versión en otro teléfono, su implementación podía ser muy diferente. La preservación necesita ediciones particulares, no solo nombres."
+    },
+    "10-04": {
+      "title": "Mirando dentro de Siemens",
+      "narration": "Los teléfonos con teclado Siemens recuerdan una época en la que el firmware y el hardware propietarios ayudaban a definir la experiencia de juego, y la preservación de estos teléfonos nos permite estudiar no solo los archivos Java, sino también su entorno original."
+    },
+    "10-05": {
+      "title": "La respuesta de Finlandia a los portátiles",
+      "narration": "Nokia intentó convertir un teléfono inteligente en un sistema de juego especializado con controles físicos, tarjetas de memoria y funciones de red, N-Gage se convirtió en un ejemplo particularmente vívido de comunicación móvil y videojuegos."
+    },
+    "10-06": {
+      "title": "Un legado que abarca países",
+      "narration": "Symbian conectó las tradiciones de la informática de bolsillo con teléfonos de diferentes fabricantes. La historia muestra por qué la contribución de Europa no puede reducirse a una sola empresa: las tecnologías viajaron entre dispositivos, países y generaciones."
+    },
+    "11-01": {
+      "title": "Un asistente en lugar de una computadora",
+      "narration": "Newton fue el intento de Apple de repensar la interacción con una máquina digital. La escritura a mano y un lápiz óptico acercaron al usuario a la pantalla, y los juegos ganaron nuevas formas de seleccionar, dibujar y resolver problemas."
+    },
+    "11-02": {
+      "title": "Menos funciones, más uso diario",
+      "narration": "Palm se hizo reconocible por su simple organizador y software de terceros. Un juego de bolsillo podía convertirse en parte de la rutina diaria del propietario, pequeños programas independientes florecían junto a aplicaciones serias."
+    },
+    "11-03": {
+      "title": "Siempre conectado a Internet",
+      "narration": "Hiptop, también conocido como Sidekick, convirtió la mensajería móvil y los servicios de red en el centro del dispositivo. Su pantalla giratoria y teclado definieron su carácter. Los juegos vivían en su propio entorno de aplicaciones."
+    },
+    "11-04": {
+      "title": "El transportista como escaparate",
+      "narration": "Qualcomm BREW ofreció otra forma de crear y distribuir software móvil, incluyendo aplicaciones de código nativo. El acceso a los clientes a menudo era a través del operador, lo que dio forma a los catálogos que los jugadores podían ver."
+    },
+    "11-05": {
+      "title": "Palma con un personaje de juego",
+      "narration": "Tapwave Zodiac convirtió la conocida plataforma Palm OS en un dispositivo con controles de juego, donde la productividad y el entretenimiento coexistían. No todas las PDA pretendían parecer herramientas de oficina."
+    },
+    "11-06": {
+      "title": "Un reproductor multimedia puede jugar también",
+      "narration": "Microsoft Zune HD ganó capacidades de juego a través de XNA, para los entusiastas era otra pantalla en la que hacer juegos. Más allá de esta ruta, recuerde el BlackBerry de Canadá como una historia separada de Norteamérica."
+    },
+    "12-01": {
+      "title": "Precio como parte del diseño",
+      "narration": "No todos los compradores podían justificar una consola popular y costosa, por lo que Supervision intentó ofrecer una alternativa con sus propios juegos y hardware. Los compromisos en la pantalla, la caja y el catálogo formaban parte de su propuesta de mercado."
+    },
+    "12-02": {
+      "title": "Diferentes nombres para una familia",
+      "narration": "Mega Duck apareció como Cougar Boy en otro mercado. La marca y la apariencia podían cambiar mientras los sistemas permanecían relacionados. Un museo debe distinguir los nombres regionales de las arquitecturas independientes."
+    },
+    "12-03": {
+      "title": "Más que líderes mundiales",
+      "narration": "Gamate de Bit Corporation recuerda a los fabricantes que crearon sus propios catálogos más allá de las marcas más grandes; el pequeño número de copias que sobreviven hoy en día no hace que la experiencia de sus propietarios sea menos real."
+    },
+    "12-04": {
+      "title": "Jugando con lo que ya tienes",
+      "narration": "Para el propietario de un teléfono de mercado masivo asequible, una consola separada no era esencial. Las aplicaciones MRP ofrecían entretenimiento en un dispositivo ya comprado, esta era otra forma de hacer que los juegos fueran accesibles."
+    },
+    "12-05": {
+      "title": "Una nueva vida para el simple teléfono",
+      "narration": "MediaTek MRE representaba un entorno de aplicación distinto en los teléfonos compatibles, lo que demuestra que los dispositivos de teclado asequibles conservaban sus propias posibilidades de software incluso cuando los teléfonos inteligentes modernos se extendían."
+    },
+    "12-06": {
+      "title": "Tecnología móvil por la televisión",
+      "narration": "Zeebo llegó a Brasil y México como una consola doméstica con entrega digital a través de redes móviles. Su relación con BREW explica la excepción en la colección de bolsillo de AbyssME.La tecnología móvil sirvió como otra forma de acceso."
+    },
+    "13-01": {
+      "title": "Una base para un experimento",
+      "narration": "Antes de N-Gage, Nokia ya tenía un entorno para el software nativo de teléfonos inteligentes, Symbian permitió que los juegos se instalaran por separado del firmware. La pregunta que quedaba era cómo convertir un teléfono en un dispositivo construido alrededor de los juegos."
+    },
+    "13-02": {
+      "title": "Una tarjeta de memoria en lugar de una descarga casual",
+      "narration": "En 2003, el primer N-Gage llegó con controles de juego y juegos comerciales en MMC. Un sistema móvil familiar tomó el carácter de una consola y los desarrolladores pudieron apuntar a una configuración de hardware más definida."
+    },
+    "13-03": {
+      "title": "Fijación del caso",
+      "narration": "N-Gage QD revisó la ergonomía, incluyendo el acceso a la tarjeta de memoria. La comodidad en una máquina de bolsillo puede ser más importante que otra mejora técnica."
+    },
+    "13-04": {
+      "title": "Una segunda generación sin un caso",
+      "narration": "Más tarde Nokia revivió el nombre N-Gage como un servicio de juegos para teléfonos inteligentes compatibles, ya no era necesario tener una consola dedicada. El nombre se mantuvo, pero la entrega y el hardware de destino cambiaron."
+    },
+    "13-05": {
+      "title": "Una consola de otro ordenador de bolsillo",
+      "narration": "Tapwave eligió Palm OS en lugar de un sistema operativo de teléfono y también añadió controles de juego dedicados.Dos compañías estaban haciendo una pregunta similar: ¿podría un sistema operativo existente convertirse en la base de una consola especializada?"
+    },
+    "13-06": {
+      "title": "Ningún caso ganó",
+      "narration": "El teléfono moderno se convirtió en una plataforma de juegos de mercado masivo sin botones físicos obligatorios o una carcasa dedicada.N-Gage es importante más allá de su experimento comercial: exploró la intersección de software móvil, catálogos de juegos y comunicación desde el principio."
+    },
+    "14-01": {
+      "title": "Una biblioteca propia",
+      "narration": "A principios de la década de 1990, Gamate buscó un lugar entre las populares consolas portátiles de cartucho, con sus propios juegos y pantalla. Incluso el parecido visual no podía ahorrar a los compradores el riesgo de elegir un pequeño catálogo."
+    },
+    "14-02": {
+      "title": "Una forma familiar, un precio diferente",
+      "narration": "Supervision ofrecía una alternativa asequible con cartuchos intercambiables. Su fabricante también experimentó con el diseño de la caja, una idea original que podía coexistir con compensaciones visibles en la calidad de la pantalla y la selección de juegos."
+    },
+    "14-03": {
+      "title": "Un dispositivo con dos nombres",
+      "narration": "Mega Duck, también conocido como Cougar Boy, ilustra el papel de la marca regional. Un sistema relacionado podría venderse bajo otro nombre. La preservación de juegos debe tener en cuenta las familias de hardware en lugar de solo las palabras en las cajas."
+    },
+    "14-04": {
+      "title": "Otro mundo de bolsillo",
+      "narration": "El Game Master de Hartung tenía su propio pequeño catálogo y apareció bajo diferentes marcas, fue otro intento de encontrar un lugar en un mercado joven. La rareza hace que la investigación sea más difícil hoy en día, no menos valiosa."
+    },
+    "14-05": {
+      "title": "La estética de la simplicidad extrema",
+      "narration": "GameKing apareció en una década más tarde, pero mantuvo gráficos monocromáticos simples y juegos intercambiables. Su pantalla alentó a los autores a transmitir la acción en algunas formas grandes, es un lenguaje visual distinto, no solo un Game Boy más pequeño."
+    },
+    "14-06": {
+      "title": "La historia comenzó antes del líder",
+      "narration": "Volvemos a Epoch en 1984. La idea de una consola portátil con juegos intercambiables existía mucho antes del famoso éxito de Nintendo, el mercado siempre contenía más posibilidades de las que la memoria popular conserva."
+    },
+    "15-01": {
+      "title": "Toque antes de que estuviera de moda",
+      "narration": "Tiger Game.com combinó juegos intercambiables y pantalla táctil en 1997, lo que no garantizaba automáticamente un manejo cómodo o gráficos atractivos. La tecnología todavía tenía que convertirse en una experiencia de juego convincente."
+    },
+    "15-02": {
+      "title": "Un nombre famoso a una nueva escala",
+      "narration": "El catálogo de Game.com incluía franquicias de juegos conocidos, pero su adaptación a una pantalla monocromática y hardware limitado cambió su carácter. Una licencia de juego famosa no puede reemplazar el diseño adecuado para el dispositivo."
+    },
+    "15-03": {
+      "title": "Entre dos estantes",
+      "narration": "El Zodiac combinaba Palm OS, controles de juegos y capacidades multimedia, y podría atraer a un propietario de una PDA o a un comprador de un dispositivo de mano. La versatilidad, sin embargo, complica la pregunta de por qué alguien necesita exactamente el dispositivo."
+    },
+    "15-04": {
+      "title": "Juegos, comunicación y ubicación",
+      "narration": "El objetivo de Gizmondo era combinar un sistema de juegos con multimedia, comunicación móvil y GPS. A mediados de los años 2000, esto parecía una posible dirección para los dispositivos portátiles, pero el éxito dependía de más que una lista de características."
+    },
+    "15-05": {
+      "title": "Lo que queda después de la empresa",
+      "narration": "Cuando el negocio de una plataforma colapsa, sus dispositivos no dejan de ser historia. Juegos, cajas, demostraciones y documentación nos hablan de las intenciones de los desarrolladores, un archivo nos permite ver el dispositivo más allá de sus promesas publicitarias."
+    },
+    "15-06": {
+      "title": "El éxito no se mide solo por la novedad",
+      "narration": "Compara Game.com, Zodiac, Gizmondo y N-Gage. Cada uno tenía capacidades distintivas, pero un mercado de juegos también necesita un catálogo, conveniencia, soporte para desarrolladores y un precio inteligible. Una invención y un ecosistema sostenible son logros diferentes."
+    },
+    "16-01": {
+      "title": "Tarjetas en lugar de ventanas",
+      "narration": "Palm Pre con webOS ofrecía un cambio de aplicaciones basado en tarjetas y un entorno de desarrollo orientado a la web, era una visión independiente del teléfono inteligente en lugar de un intento de copiar todas las decisiones rivales."
+    },
+    "16-02": {
+      "title": "Rompiendo con el pasado",
+      "narration": "BlackBerry 10 marcó el paso del entorno clásico BlackBerry Java a un nuevo sistema, WebWorks, que era una forma de crear aplicaciones. Una marca compartida no implica compatibilidad con todo el catálogo anterior."
+    },
+    "16-03": {
+      "title": "Apostar en un sistema independiente",
+      "narration": "Samsung Wave llegó con bada, la propia plataforma de teléfonos inteligentes de Samsung, ofreciendo a los desarrolladores otro conjunto de herramientas y canal de distribución. Cada mercado adicional representaba una oportunidad y trabajo adicional."
+    },
+    "16-04": {
+      "title": "El poder de las tecnologías web",
+      "narration": "Tizen y Firefox OS usaron tecnologías web en aplicaciones móviles de diferentes maneras. Un juego web puede ser portátil en principio, pero APIs y dispositivos específicos siguen siendo importantes. La tecnología compartida no eliminó todas las diferencias."
+    },
+    "16-05": {
+      "title": "Linux en el bolsillo",
+      "narration": "Nokia N900, N9 y Jolla representan proyectos relacionados pero distintos, que llevaron adelante ideas de Linux e interfaces móviles independientes. Sus transiciones son más interesantes que tratar cada dispositivo como un sistema operativo."
+    },
+    "16-06": {
+      "title": "Un escaparate diferente para juegos",
+      "narration": "Windows Phone 7 enlazó los juegos móviles con XNA y Xbox Live, lo que dio a los desarrolladores y jugadores puntos de referencia familiares, pero requirió su propio ecosistema. La competencia de los sistemas operativos implica no solo interfaces, sino la vida a largo plazo de las aplicaciones."
+    },
+    "17-01": {
+      "title": "Programas en almacenamiento extraíble",
+      "narration": "GP32 es interesante por más que sus juegos comerciales, las tarjetas de memoria se convirtieron en una forma de circular software independiente, los propietarios podían descubrir nuevos juegos sin esperar a otro cartucho producido por la fábrica."
+    },
+    "17-02": {
+      "title": "Linux como invitación",
+      "narration": "GP2X usaba Linux y permitía a los entusiastas crear su propio software. La documentación, las herramientas y la experiencia compartida se convirtieron en parte de su cultura de juego."
+    },
+    "17-03": {
+      "title": "Portar en lugar de copiar",
+      "narration": "El paso a Wiz cambió las capacidades del hardware y los entornos de software, muchos proyectos ganaron compilaciones separadas. El código abierto ayudó a la portabilidad, pero no hizo que las diferentes máquinas fueran idénticas."
+    },
+    "17-04": {
+      "title": "Una nueva generación, autores conocidos",
+      "narration": "Caanoo heredó parte de la comunidad abierta de dispositivos portátiles, los autores podían volver a ideas anteriores y adaptarlas para un nuevo dispositivo. Comparar los puertos revela los cambios tan claramente como una tabla de especificaciones."
+    },
+    "17-05": {
+      "title": "La libertad viene en diferentes formas",
+      "narration": "El Dingoo A320 tenía tanto un entorno de software nativo como proyectos Linux de terceros, esta distinción es importante: la libertad de instalar otro entorno no significa que todos los juegos originales fueron escritos para Linux."
+    },
+    "17-06": {
+      "title": "Donde se encuentran PDAs y dispositivos de mano",
+      "narration": "Lo que conecta a los sistemas portátiles abiertos no es el hardware idéntico, sino la capacidad del propietario de participar en la vida del dispositivo, lo que hace que sea más fácil para los desarrolladores de software independientes desarrollar aplicaciones para dispositivos móviles."
+    },
+    "18-01": {
+      "title": "Ya hay una pantalla en el bolsillo",
+      "narration": "Un reproductor multimedia portátil está hecho para música y video, pero su procesador y pantalla también pueden servir para juegos, Zune HD muestra cómo los límites entre la electrónica de consumo se estaban volviendo fluidos."
+    },
+    "18-02": {
+      "title": "Touch en lugar de joystick",
+      "narration": "Zune HD carecía de un conjunto tradicional de botones de juego, los creadores tuvieron que construir la interacción alrededor de la pantalla táctil y los sensores disponibles. Un buen juego comenzó con la comprensión del dispositivo real."
+    },
+    "18-03": {
+      "title": "Un pequeño mundo XNA",
+      "narration": "XNA hizo posible crear juegos para los reproductores multimedia de Microsoft, aunque las funciones disponibles variaban según el dispositivo. Los proyectos independientes son especialmente interesantes huellas de una comunidad, no todos los juegos llegaron a través de un catálogo oficial."
+    },
+    "18-04": {
+      "title": "Una herramienta familiar, un dispositivo diferente",
+      "narration": "XNA también se utilizó en Windows Phone 7. Cambiar el dispositivo de destino introdujo nuevos requisitos de entrada, visualización y servicio. El nombre de la tecnología por sí solo no prometía la portabilidad de un archivo terminado."
+    },
+    "18-05": {
+      "title": "Cuando la música y los juegos se encontraron en la tienda",
+      "narration": "El iPod touch y el iPhone ganaron una App Store compartida. Los juegos anteriores para iPods con rueda de clic, sin embargo, pertenecían a una tradición de hardware diferente: los reproductores multimedia no constituían una única plataforma de juegos."
+    },
+    "18-06": {
+      "title": "Un dispositivo no está definido por una función",
+      "narration": "Playdate fue construido específicamente para juegos, pero ayuda a explicar los reproductores multimedia: un método de entrada o entrega inusual puede inspirar un nuevo juego.El propósito previsto de un dispositivo y su uso creativo no siempre coinciden."
+    },
+    "19-01": {
+      "title": "256 puntos para un mundo entero",
+      "narration": "La pantalla de Microvision tiene solo 16 × 16 puntos, una cuadrícula que no puede mostrar un paisaje detallado, pero puede mostrar una pelota, un obstáculo y la dirección. Un jugador necesita una señal legible, no una fotografía de un evento."
+    },
+    "19-02": {
+      "title": "Las formas importan más que los detalles",
+      "narration": "GameKing muestra cómo una silueta grande y contrastada puede reemplazar los detalles abundantes. Si el jugador tiene que distinguir instantáneamente al héroe del enemigo, un píxel extra a veces puede interponerse en el camino.Esta lección de claridad visual también se aplica a las pantallas grandes."
+    },
+    "19-03": {
+      "title": "Ocho por ocho",
+      "narration": "En PewPew, un campo de juego encaja dentro de una matriz de 8 × 8. Un punto iluminado ocupa una parte significativa del mundo. Una serpiente o un laberinto se lee como un sistema de reglas en lugar de una ilustración elaborada."
+    },
+    "19-04": {
+      "title": "Un bolsillo dentro de un bolsillo",
+      "narration": "El Thumby original tiene una pantalla monocroma de 72 × 40 y botones en miniatura. Un autor tiene poco espacio incluso para las etiquetas, el movimiento legible y los bucles de juego cortos se vuelven particularmente importantes."
+    },
+    "19-05": {
+      "title": "Un artista con un color",
+      "narration": "Arduboy da a los autores más espacio, manteniendo una estética monocroma. La animación, el espacio negativo y la colocación de objetos pueden transmitir la atmósfera, una paleta restringida se convierte en un estilo deliberado."
+    },
+    "19-06": {
+      "title": "El color no es obligatorio",
+      "narration": "Playdate utiliza una pantalla monocroma nítida en la era de los potentes dispositivos de color. Aquí la restricción es elegida en lugar de ser impuesta por el pasado. Los gráficos del juego comunican información y emoción, no solo un número de colores."
+    },
+    "20-01": {
+      "title": "Un programa dentro del cartucho",
+      "narration": "En Microvision cada módulo de juego contenía su elemento computacional y programa. La memoria limitada dio forma al número de reglas y estados, el autor tuvo que pensar en lo que se podía reutilizar."
+    },
+    "20-02": {
+      "title": "La descarga también cuesta recursos",
+      "narration": "Un pequeño archivo JAR importaba más que la memoria del teléfono. En una era de conexiones lentas, el tamaño afectaba el tiempo de descarga y a veces el costo.Un conjunto bien empaquetado de gráficos podía servir a docenas de escenas."
+    },
+    "20-03": {
+      "title": "Reglas en lugar de enormes activos",
+      "narration": "En Psion los juegos se podían construir en torno a texto, números y pequeños gráficos; describir una habitación en palabras o construir un laberinto a partir de elementos simples costaba menos almacenamiento que mantener una imagen única de cada lugar."
+    },
+    "20-04": {
+      "title": "Un motor, muchas variantes",
+      "narration": "Brick Game ilustra cómo una pantalla y unas pocas reglas pueden producir muchos modos. Cambiar la velocidad, las formas o las condiciones de pérdida puede hacer que un juego se sienta diferente, lo que ahorra complejidad y memoria."
+    },
+    "20-05": {
+      "title": "Contando cada byte",
+      "narration": "En los pequeños microcontroladores de Arduboy, el tamaño del programa y la memoria de trabajo importan. Los gráficos se pueden almacenar de forma compacta y las acciones recurrentes se describen mediante funciones compartidas."
+    },
+    "20-06": {
+      "title": "¿Cuánto juego necesita una persona?",
+      "narration": "En PewPew se puede generar una pequeña escena a partir de unas pocas coordenadas y reglas. Pregúntate qué es lo que crea disfrute: el tamaño del archivo o la forma en que las acciones cambian un mundo? La historia de los pequeños juegos ayuda a separar esas cosas."
+    },
+    "21-01": {
+      "title": "Profundidad sin un ordenador grande",
+      "narration": "Los juegos para móviles representaban la perspectiva mucho antes de los potentes smartphones: carreteras, objetos encogiéndose y gráficos preparados podían crear una sensación de profundidad. No todas las impresiones tridimensionales implican una geometría 3D completa."
+    },
+    "21-02": {
+      "title": "Geometría en una pantalla pequeña",
+      "narration": "Java ME ganó interfaces opcionales para gráficos 3D, incluyendo JSR-184. El soporte dependía del modelo del teléfono, una versión de un juego podría necesitar modelos más simples o un enfoque de renderizado diferente."
+    },
+    "21-03": {
+      "title": "Más cerca de las capacidades del dispositivo",
+      "narration": "BREW permitió aplicaciones de código nativo para teléfonos compatibles, lo que proporcionó una ruta diferente a las capacidades gráficas. Las características disponibles todavía dependían del entorno de hardware y software en particular."
+    },
+    "21-04": {
+      "title": "Expectativas de la consola",
+      "narration": "N-Gage trajo algunos géneros familiares de consola a un teléfono móvil. Las escenas tridimensionales debían seguir siendo legibles en una pequeña pantalla vertical.La escala mundial y la comodidad de control debían reconciliarse."
+    },
+    "21-05": {
+      "title": "Un mercado, muchas configuraciones",
+      "narration": "Los dispositivos Symbian llegaron en diferentes generaciones con diferentes capacidades gráficas, por lo que una etiqueta “3D” no describe el rendimiento o la compatibilidad. Importa el modelo al que se dirigía un autor de juegos."
+    },
+    "21-06": {
+      "title": "Control de profundidad a través del tacto",
+      "narration": "Los primeros iPhone combinaban gráficos acelerados con una pantalla táctil y sensores. Los desarrolladores reconsideraron cómo moverse por un mundo tridimensional sin un gamepad tradicional, y la potencia de cálculo era solo la mitad del desafío."
+    },
+    "22-01": {
+      "title": "Teclas 2, 4, 6, 8",
+      "narration": "Un teclado numérico se convirtió en un controlador de juego improvisado. Algunos autores usaron cuatro direcciones alrededor de las cinco teclas; otros confiaron en un joystick separado. Las acciones claramente elegidas importaban más que las combinaciones elaboradas."
+    },
+    "22-02": {
+      "title": "Un teclado completo en tus manos",
+      "narration": "Un Psion plegable proporcionaba muchas teclas, pero no estaban dispuestas como los botones de un gamepad, lo que beneficiaba a las aventuras de texto, no siempre de acción rápida. La forma de un dispositivo sugiere géneros adecuados."
+    },
+    "22-03": {
+      "title": "Señalar directamente a un objeto",
+      "narration": "Un lápiz óptico permite a los jugadores elegir un objeto donde está, sin mover el cursor a través de toda la escena, lo que es adecuado para los puzles e interfaces. Dibujar en una pantalla mientras se sostiene el dispositivo también es una habilidad separada."
+    },
+    "22-04": {
+      "title": "Un juego diseñado para la precisión",
+      "narration": "En Palm, los elementos pequeños se pueden seleccionar con la punta del lápiz. Un buen diseño tiene en cuenta el tamaño del objetivo, los menús y la duración de la sesión, comparándolo con un juego en el que la única opción es dar un paso a través de una cuadrícula."
+    },
+    "22-05": {
+      "title": "Volviendo a los botones de juego",
+      "narration": "N-Gage añadió controles físicos dedicados a un teléfono, pero esto no hizo que todos los juegos fueran una experiencia de consola familiar: la pantalla vertical y las dimensiones de la caja permanecieron. La ergonomía requiere que todas las piezas trabajen juntas."
+    },
+    "22-06": {
+      "title": "Girar en lugar de presionar",
+      "narration": "La manivela de Playdate no es para la carga rutinaria y no reemplaza cada botón, es una entrada analógica distinta. Un autor puede inventar una acción que simplemente no existía en un teclado numérico."
+    },
+    "23-01": {
+      "title": "Una señal como regla",
+      "narration": "En los primeros juguetes electrónicos, un breve sonido podía anunciar un evento, incluso si el jugador no había mirado la pantalla. Una señal significaba un error, otra una acción, y la retroalimentación de audio no requería una orquesta."
+    },
+    "23-02": {
+      "title": "Reconociendo a un héroe en unas pocas notas",
+      "narration": "Los sonidos de los pequeños juegos LCD eran a menudo muy simples, el ritmo y la repetición ayudaban a señalar el peligro o el éxito. Los jugadores asociaban breves pistas con lo que estaba sucediendo, dándole significado."
+    },
+    "23-03": {
+      "title": "Una melodía como un conjunto de instrucciones",
+      "narration": "En muchos teléfonos, MIDI era una forma conveniente de almacenar música sin grandes grabaciones. Su sonido dependía del sintetizador en un modelo en particular. La misma melodía podía tener un timbre diferente en dos teléfonos."
+    },
+    "23-04": {
+      "title": "Su propia forma de reproducir el sonido",
+      "narration": "Los entornos especializados de juegos móviles suministraban sus propias interfaces de audio, y un autor tenía que tener en cuenta la memoria disponible y los sonidos simultáneos. Un formato común no garantizaba un sonido común."
+    },
+    "23-05": {
+      "title": "De las pistas a un paisaje sonoro",
+      "narration": "Los teléfonos inteligentes más capaces permitieron audio más elaborado y clips grabados. Un altavoz del teléfono todavía difiere de los altavoces de casa.El diseño de sonido de un juego necesitaba permanecer inteligible."
+    },
+    "23-06": {
+      "title": "Una restricción se convierte en un estilo",
+      "narration": "En Arduboy, el sonido electrónico simple es parte de la estética, los autores utilizan la duración, el tono y las secuencias de tonos como herramientas expresivas. La nueva tecnología no tiene que abandonar un lenguaje musical más antiguo."
+    },
+    "24-01": {
+      "title": "Un lenguaje común, diferentes pantallas",
+      "narration": "Java ME prometió portabilidad, pero los teléfonos difirieron en tamaño de pantalla, memoria y APIs opcionales. Los editores hicieron compilaciones separadas, a veces cambiando los gráficos y niveles. El nombre de un juego no identifica su versión exacta."
+    },
+    "24-02": {
+      "title": "Un perfil diferente",
+      "narration": "El DoJa de Japón también utilizaba Java, pero sus interfaces de software difieren de los MIDP normales. Portar significaba trabajar con código y comportamientos específicos de la red; cambiar perfiles era más que cambiar el nombre de un archivo."
+    },
+    "24-03": {
+      "title": "Un tiempo de ejecución diferente",
+      "narration": "BREW ofrecía otra forma de crear juegos móviles: un título con la misma historia o nombre podía tener una implementación independiente para otro runtime. A veces, lo que quedaba del original era principalmente la idea."
+    },
+    "24-04": {
+      "title": "Contabilidad de los botones reales",
+      "narration": "El BlackBerry clásico tenía un teclado y controles de navegación distintivos. La adaptación de la interfaz cambió la forma en que se jugaba un juego, incluso si sus gráficos seguían siendo familiares."
+    },
+    "24-05": {
+      "title": "Un nombre no hace que las plataformas sean idénticas",
+      "narration": "La era de los cartuchos de N-Gage y el posterior servicio N-Gade tenían diferentes modelos de distribución y requisitos de sistema. Conservar la edición exacta es importante incluso dentro de una misma marca, esto se aplica a las partidas guardadas, los archivos y el contenido del juego."
+    },
+    "24-06": {
+      "title": "Un código fuente, varios recorridos",
+      "narration": "En los portátiles abiertos, los puertos se pueden rastrear a través de fuentes y compilaciones separadas. Xump, por ejemplo, tiene puertos para múltiples dispositivos, y la comparación revela dónde los desarrolladores adaptaron los controles o los gráficos para una nueva máquina."
+    },
+    "25-01": {
+      "title": "Buscar un programa en un ordenador",
+      "narration": "Los propietarios de PDA descubrieron programas en sitios web, en catálogos y a través de comunidades, y luego se transfirió un archivo a la PDA, por ejemplo, mediante sincronización. Encontrar un juego e instalarlo eran actividades separadas."
+    },
+    "25-02": {
+      "title": "Un anuncio con un número corto",
+      "narration": "En la era de los teléfonos con teclado, los anuncios invitaban a los clientes a enviar un SMS o visitar un enlace WAP para obtener un juego. Las condiciones variaban según el país y el operador."
+    },
+    "25-03": {
+      "title": "El escaparate del transportista",
+      "narration": "Los servicios telefónicos conectados i-mode con cómodo descubrimiento de contenido a través de la red de operadores. Para i-appli de Japón, las páginas de distribución desaparecidas son tan importantes como los juegos, explican cómo los jugadores encontraron algo nuevo."
+    },
+    "25-04": {
+      "title": "Acceso al catálogo",
+      "narration": "En el ecosistema BREW, los operadores participaron en la entrega y venta de software. La disponibilidad de los juegos podía depender de las suscripciones, los modelos de teléfonos y las regiones, el historial de una aplicación se extiende más allá del código ejecutado por el teléfono."
+    },
+    "25-05": {
+      "title": "Juegos compartidos por sus autores",
+      "narration": "En GP32 y otros portátiles abiertos, los sitios web de la comunidad se convirtieron en una alternativa a las tiendas oficiales, los autores publicaron compilaciones y los jugadores las transfirieron a tarjetas de memoria. Un proyecto pequeño podía encontrar una audiencia sin un editor importante."
+    },
+    "25-06": {
+      "title": "Instalación en un lugar familiar",
+      "narration": "La App Store de 2008 unió el descubrimiento de aplicaciones, descargas y actualizaciones. No fue el primer catálogo digital de juegos, pero hizo que el enfoque fuera especialmente visible.La comodidad también aumentó la dependencia de una tienda central."
+    },
+    "26-01": {
+      "title": "Enviar un archivo a través del aire",
+      "narration": "Los puertos infrarrojos ayudaban a los propietarios de algunos PDAs a intercambiar archivos pequeños, los dispositivos debían estar cerca y orientados correctamente. La comunicación era casi tan visible como entregar un cartucho a alguien."
+    },
+    "26-02": {
+      "title": "Un dispositivo encuentra a sus vecinos",
+      "narration": "Cybiko se construyó en torno a la comunicación con otros propietarios por radio. Presentó el juego y la mensajería como partes de un entorno social de bolsillo.No había necesidad de permanecer junto a un ordenador en casa."
+    },
+    "26-03": {
+      "title": "Dos teléfonos, un juego",
+      "narration": "Algunos juegos de Java ME usaban Bluetooth para el multijugador local, los jugadores necesitaban teléfonos compatibles y versiones del juego. Las conexiones directas permitían jugar cerca sin depender constantemente de un servidor de Internet."
+    },
+    "26-04": {
+      "title": "Una consola que también es un teléfono",
+      "narration": "Lo que importaba no era solo la tecnología de radio, sino las reglas por las que los jugadores interactuaban entre sí, ya que el N-Gage era capaz de transmitir señales inalámbricas locales."
+    },
+    "26-05": {
+      "title": "Competición a distancia",
+      "narration": "Los servicios de red de N-Gage añadieron otra escala de interacción, incluyendo funciones competitivas; una conexión local y un servicio central son cosas diferentes: la desaparición de este último puede eliminar parte de la funcionalidad de un juego."
+    },
+    "26-06": {
+      "title": "Por qué preservar un juego no es suficiente",
+      "narration": "Sidekick y otros dispositivos conectados nos recuerdan que parte de la experiencia existe fuera de un archivo de programa. Conservar un juego todavía puede dejar su comunidad o servidor perdido.Documentar el comportamiento de red ayuda a mantener una comprensión de cómo funcionó."
+    },
+    "27-01": {
+      "title": "Un mundo hecho de pequeños cuadrados",
+      "narration": "Un RPG de bolsillo puede construir una aldea a partir de fichas repetidas y una aventura a partir de conversaciones cortas y batallas. Los recursos limitados no impiden una sensación de viaje, el jugador completa el mundo en su imaginación."
+    },
+    "27-02": {
+      "title": "Aventuras en la agenda de un teléfono",
+      "narration": "Las plataformas japonesas atrajeron a editores de series de juegos establecidas y a nuevos creadores. Una aventura puede ser un juego móvil independiente, una adaptación o parte de un servicio, pero estas diferentes formas no deben confundirse."
+    },
+    "27-03": {
+      "title": "Héroes de un diccionario electrónico",
+      "narration": "Wenquxing NC1020 es un hogar especialmente inesperado para los juegos de rol. Golden Heroes demuestra que un género no tiene que vivir en una consola dedicada.El diálogo y las acciones basadas en turnos funcionan bien en una pantalla modesta."
+    },
+    "27-04": {
+      "title": "Una aventura junto a un libro de texto",
+      "narration": "Los diccionarios BBK también adquirieron software y juegos propios, un pequeño dispositivo llevado para el estudio ganó espacio para la imaginación. La historia de estos proyectos a menudo sobrevive a través de archivos de entusiastas."
+    },
+    "27-05": {
+      "title": "Un RPG toma una forma similar a una consola",
+      "narration": "En N-Gage, algunos autores usaron gráficos más elaborados y campañas más largas. Una pantalla pequeña todavía requería menús legibles y objetivos claros. El tamaño de un mundo de juego no tiene que coincidir con el tamaño de su dispositivo."
+    },
+    "27-06": {
+      "title": "Lo que permanece sin cambios",
+      "narration": "Symbian permitió aplicaciones nativas más elaboradas. La esencia de una aventura de bolsillo sigue siendo la misma: los jugadores toman decisiones, vuelven a una historia y poco a poco descubren un mundo, el progreso no se mide solo en píxeles."
+    },
+    "28-01": {
+      "title": "Empezar sin preparación",
+      "narration": "En Game & Watch, el juego es a menudo evidente desde las primeras acciones, no hay máquina para conectar o larga configuración para completar. Un juego de bolsillo debe respetar el poco tiempo que una persona tiene."
+    },
+    "28-02": {
+      "title": "Volviendo una hora después",
+      "narration": "Para una mascota virtual, una breve visita puede ser más importante que una larga sesión de juego. Un jugador comprueba su condición, la cuida y regresa a otras actividades. Los descansos se convierten en parte del juego en sí."
+    },
+    "28-03": {
+      "title": "El autobús ya está llegando",
+      "narration": "El teléfono se utilizaba a menudo cuando el tiempo libre aparecía inesperadamente. Los objetivos claros y los intentos rápidos hacían que los juegos fueran agradables en esas circunstancias."
+    },
+    "28-04": {
+      "title": "Abrir un solo puzzle",
+      "narration": "Un organizador de bolsillo ya se sentaba junto a los horarios y notas. Un rompecabezas podría llenar unos minutos entre tareas.Un juego que es fácil de interrumpir y reanudar no requiere toda una noche."
+    },
+    "28-05": {
+      "title": "Jugar directamente en un navegador",
+      "narration": "Browser Flash también ayudó a circular juegos con bucles cortos y reintentos inmediatos, no era una cultura exclusivamente móvil, pero sus principios resonaban con el juego de bolsillo. Canabalt es un buen ejemplo de una acción simple con consecuencias inmediatas."
+    },
+    "28-06": {
+      "title": "Un juego tiene su propio ritmo",
+      "narration": "En Playdate, los autores pueden crear experimentos breves o aventuras más largas. No todos los juegos portátiles tienen que ser cortos, lo importante es que su ritmo se ajuste a la forma en que el propietario usa el dispositivo."
+    },
+    "29-01": {
+      "title": "Subir en lugar de ganar",
+      "narration": "Tamagotchi apareció en Japón en 1996. En lugar de derrotar a un oponente, el jugador recibía una criatura para cuidar. El objeto en sí se convirtió en un recordatorio del personaje que vive dentro de él."
+    },
+    "29-02": {
+      "title": "El tiempo pasa sin el jugador",
+      "narration": "La condición de una mascota cambia mientras su dueño está ocupado con otras cosas. El juego se extiende más allá de la sesión de juego. Esperar, regresar y cuidar se vuelven tan importantes como presionar un botón."
+    },
+    "29-03": {
+      "title": "Unos pocos píxeles, mucho carácter",
+      "narration": "Una pequeña pantalla deja poco espacio para expresiones y animaciones elaboradas, pero una secuencia de estados y reacciones ayuda al jugador a percibir a un personaje como un individuo. La expresión proviene del comportamiento."
+    },
+    "29-04": {
+      "title": "Cuando el objetivo cambia",
+      "narration": "En un típico juego de Game & Watch, el jugador persigue una puntuación y evita errores. Una mascota virtual también utiliza señales simples, pero le da a las acciones un significado diferente: un diseño mide los resultados; el otro invita al cuidado."
+    },
+    "29-05": {
+      "title": "La mascota se mueve en un teléfono",
+      "narration": "Las mascotas virtuales aparecieron más tarde en los juegos móviles descargables. Un teléfono ya estaba cerca de su propietario durante la mayor parte del día, pero el software dentro de un dispositivo de uso general se siente diferente a un objeto dedicado con un propósito."
+    },
+    "29-06": {
+      "title": "Por qué regresamos",
+      "narration": "Un juguete ordinario espera a ser recogido, Tamagotchi nos invita a imaginar que ha continuado viviendo. Esa relación entre jugador y dispositivo de bolsillo fue una invención tan significativa como una nueva pantalla o procesador."
+    },
+    "30-01": {
+      "title": "Cuando el escaparate desaparece",
+      "narration": "Las plataformas de los operadores suelen vincular los juegos a una red, un sitio web y una generación de teléfonos móviles en particular. Un cierre del servicio puede dejar pocos rastros de lo que se ofreció a los jugadores, los catálogos y los anuncios se convierten en evidencia histórica."
+    },
+    "30-02": {
+      "title": "Un archivo no es todavía el juego completo",
+      "narration": "Las aplicaciones móviles nativas pueden depender de un dispositivo e infraestructura de distribución. Incluso un archivo recuperado no siempre se puede abrir simplemente, la versión, el entorno y la información de distribución original también necesitan preservarse."
+    },
+    "30-03": {
+      "title": "Un nombre sobrevive a un servicio",
+      "narration": "El N-Gage posterior existió como un servicio en lugar de un dispositivo, y su cierre cambió el acceso al catálogo y las características de la red. La historia de ambas eras requiere distinguir entre los juegos en medios y los juegos distribuidos a través de un servicio."
+    },
+    "30-04": {
+      "title": "Cuando la forma de ejecutar un juego desaparece",
+      "narration": "Adobe finalizó el soporte de Flash Player a finales de 2020, por lo que muchos juegos antiguos se separaron de su forma familiar de ejecutarse. Los proyectos de compatibilidad ayudan a que las obras sean visibles de nuevo, pero no pueden reemplazar el permiso del titular de los derechos."
+    },
+    "30-05": {
+      "title": "Un nombre sin documentación",
+      "narration": "En formatos móviles oscuros, un nombre de archivo puede ser la primera pista sobreviviente. No todas las conjeturas sobre los orígenes de un juego son correctas, un buen museo deja una pregunta abierta hasta que aparezca suficiente evidencia."
+    },
+    "30-06": {
+      "title": "La preservación como trabajo compartido",
+      "narration": "El código fuente, las licencias de los autores, las compilaciones originales, las instrucciones y los recuerdos de los propietarios se complementan entre sí. Los portátiles abiertos hacen especialmente visible el papel de la comunidad en la prolongación de la vida del software."
+    },
+    "31-01": {
+      "title": "Una máquina para las matemáticas",
+      "narration": "Una calculadora gráfica puede dibujar líneas, calcular coordenadas y almacenar programas. Para un autor de juegos, estas ya son herramientas útiles.La idea de poner un pequeño mundo de juego en un instrumento educativo casi se sugiere a sí misma."
+    },
+    "31-02": {
+      "title": "La programación se convierte en un hobby",
+      "narration": "Los usuarios de la Casio fx-9860G podían instalar programas adicionales y crear los suyos propios. Un editor de gráficos o un laberinto requieren algunas de las mismas habilidades que trabajar con coordenadas."
+    },
+    "31-03": {
+      "title": "Color entre las ecuaciones",
+      "narration": "La familia Prizm añadió gráficos en color a la idea familiar de calculadora gráfica, el color ayudó a distinguir objetos y crear escenas más expresivas. Los controles siguieron siendo los de una calculadora en lugar de una consola de juegos."
+    },
+    "31-04": {
+      "title": "Un documento que contiene un juego",
+      "narration": "TI-Nspire soporta documentos y elementos programables. Algunos autores crean juegos dentro del formato de documento usando Lua. Un archivo puede parecer parte de un entorno educativo mientras que contiene un proyecto de juego genuino."
+    },
+    "31-05": {
+      "title": "Un programa como algo propio",
+      "narration": "Psion también permitió a los propietarios crear juegos en un dispositivo que no estaba diseñado principalmente para ellos. Aquí podemos ver una cultura compartida de programación de bolsillo, alguien que antes solo jugaba podía convertirse en autor."
+    },
+    "31-06": {
+      "title": "De un hobby privado a un proyecto de aprendizaje",
+      "narration": "MakeCode Arcade utiliza abiertamente la creación de juegos para enseñar programación. Lo que una vez fue un uso inesperado de una calculadora se convierte en una actividad educativa por derecho propio.La lección es la curiosidad sobre un dispositivo, no evadir las reglas de la escuela."
+    },
+    "32-01": {
+      "title": "Algo ya en la mochila",
+      "narration": "Un diccionario electrónico ayuda a encontrar palabras, almacenar material de aprendizaje y trabajar con una pequeña pantalla. Tiene un procesador y teclas. Para un autor de software, es una base viable para una pequeñas máquinas de juegos."
+    },
+    "32-02": {
+      "title": "Mecánica familiar en un caso inesperado",
+      "narration": "Wenquxing podía albergar puzles y aventuras de rol. Para sus creadores, una modesta pantalla no era una razón para abandonar un género, sino una condición de diseño. Los mundos se pueden construir a partir de texto, cuadrículas e imágenes pequeñas."
+    },
+    "32-03": {
+      "title": "Héroes de oro",
+      "narration": "Golden Heroes es un ejemplo de un juego de rol de esta cultura. Interfaz, diálogo y acciones por turnos forman una aventura donde un forastero podría esperar solo traducción de palabras.Trate de ver el dispositivo como un sistema de juego."
+    },
+    "32-04": {
+      "title": "No hay un diccionario universal",
+      "narration": "Diferentes modelos y familias de diccionarios electrónicos utilizaban diferentes entornos de ejecución. Los juegos BBK y Wenquxing no pueden considerarse intercambiables, ya que el formato y la generación de hardware son tan importantes como el título en la pantalla."
+    },
+    "32-05": {
+      "title": "Un archivo a veces comienza con una pregunta",
+      "narration": "La documentación de algunos entornos, incluidos los asociados con el nombre LavaX, es incompleta. Un solo archivo recuperado no es suficiente para inventar el origen de una tecnología, un honesto \"aún no conocido\" ayuda a los futuros investigadores más que una hermosa leyenda."
+    },
+    "32-06": {
+      "title": "Los juegos no pertenecen solo a las consolas",
+      "narration": "Un propietario de un diccionario podría crear o descubrir un juego sin comprar otro dispositivo, lo que es especialmente valioso para un museo: la cultura de los juegos de bolsillo se desarrolla donde la gente tiene acceso a objetos programables, no solo donde el mercado de consolas lo espera."
+    },
+    "33-01": {
+      "title": "El juego como parte del aprendizaje",
+      "narration": "Leapster ofreció a los niños un dispositivo portátil donde el aprendizaje y el entretenimiento coexistían. El tacto con un lápiz permite responder directamente en la pantalla.El contenido educativo se convirtió en parte de las acciones del jugador."
+    },
+    "33-02": {
+      "title": "Un personaje familiar explica una regla",
+      "narration": "VTech V.Smile utiliza juegos y personajes para introducir a los niños en las tareas de aprendizaje, y las versiones portátiles llevan esa experiencia a la movilidad. La claridad de la interfaz es especialmente importante aquí: un niño debe entender la tarea sin la asistencia continua de un adulto."
+    },
+    "33-03": {
+      "title": "Aprender dentro de una aventura",
+      "narration": "LeapFrog Didj se dirigió a los niños interesados en géneros de juegos más familiares. Las tareas de aprendizaje podrían incorporarse a la progresión, lo que plantea una interesante pregunta sobre el equilibrio entre el juego y el contenido educativo."
+    },
+    "33-04": {
+      "title": "Continuando la tradición",
+      "narration": "Leapster Explorer desarrolló la idea de un dispositivo electrónico de aprendizaje con su propio catálogo de juegos. Al igual que con las consolas ordinarias, las ediciones específicas y las diferencias entre generaciones son importantes."
+    },
+    "33-05": {
+      "title": "Crear las reglas usted mismo",
+      "narration": "MakeCode Arcade ofrece el aprendizaje no solo dentro de un juego terminado, sino a través de la creación de uno. Bloques, código y retroalimentación inmediata conectan acciones con causas.Un jugador puede convertirse en el autor de una regla."
+    },
+    "33-06": {
+      "title": "Comprender una máquina a través de un pequeño juego",
+      "narration": "PewPew hace posible ver un programa como simples pasos: leer la entrada, cambiar el estado e iluminar los puntos correctos. Un pequeño dispositivo hace esa conexión visible. Los juegos pueden enseñar no solo un tema, sino cómo funcionan los juegos mismos."
+    },
+    "34-01": {
+      "title": "Una consola que puedes entender",
+      "narration": "Gamebuino Classic permitió a los entusiastas crear pequeños juegos en un microcontrolador accesible. El dispositivo y las herramientas de desarrollo formaban un kit creativo accesible.Lo que importaba no era solo cuántos juegos existían, sino la capacidad de hacer el siguiente."
+    },
+    "34-02": {
+      "title": "Juegos como catálogo compartido de autores",
+      "narration": "Arduboy combina hardware compacto, una pantalla monocroma y una comunidad activa de creadores. Los juegos independientes son centrales para la plataforma, los desarrolladores no tienen que esperar a la decisión de un editor tradicional."
+    },
+    "34-03": {
+      "title": "Apertura del caso y posibilidades",
+      "narration": "Pokitto está destinado a los entusiastas que experimentan con los juegos y el propio dispositivo. Una pantalla a color y la extensibilidad sugieren nuevas ideas.En esta cultura, la documentación y las herramientas son miembros de pleno derecho del mundo de los juegos."
+    },
+    "34-04": {
+      "title": "Hardware como proyecto",
+      "narration": "ESPboy demuestra un enfoque en el que un dispositivo de bolsillo puede ser la base de un proyecto de electrónica personal. Los entornos de juego, incluyendo Little Game Engine, dan a los autores sus propias herramientas.No todos los programas ESPboy pertenecen a un formato."
+    },
+    "34-05": {
+      "title": "Un entorno, muchos tableros",
+      "narration": "MakeCode Arcade soporta múltiples dispositivos físicos, lo que difiere de una plataforma construida alrededor de una sola caja. Un juego se crea para un entorno de software y una placa en particular le da forma física."
+    },
+    "34-06": {
+      "title": "El próximo autor eres tú",
+      "narration": "PicoPad, PicoSystem y Gamebuino META ofrecen diferentes combinaciones de herramientas, pantallas y microcontroladores. Incluso los procesadores relacionados no hacen que sus bibliotecas sean idénticas. La importante calidad compartida es una invitación a crear, no solo a consumir."
+    },
+    "35-01": {
+      "title": "Un gabinete de arcade del tamaño de un juguete",
+      "narration": "Tiny Arcade convierte la forma de un armario de arcade en un objeto en miniatura, tanto la pantalla como los controles se reducen. Un autor tiene que decidir cómo un juego sigue siendo reconocible a esa escala."
+    },
+    "35-02": {
+      "title": "Una consola en un llavero",
+      "narration": "El Thumby original tiene una pantalla de 72 × 40, un pequeño panel direccional y dos botones de acción. Es un objeto programable en lugar de una simple réplica decorativa de la consola.Su tamaño establece un desafío creativo."
+    },
+    "35-03": {
+      "title": "Un juego sin palabras innecesarias",
+      "narration": "Cuando el texto ocupa gran parte de la pantalla, los autores buscan símbolos simples y acciones directas. Un juego pequeño hace visible la claridad de sus reglas, la complejidad puede venir del comportamiento más que del número de elementos de la interfaz."
+    },
+    "35-04": {
+      "title": "El color cambia las condiciones",
+      "narration": "Thumby Color continúa la idea de una consola programable en miniatura, pero utiliza hardware diferente y su propio entorno de juego. El color ofrece nuevas formas de distinguir objetos, esta es una nueva generación, no solo cambiar el color en un programa antiguo."
+    },
+    "35-05": {
+      "title": "Incluso menos espacio",
+      "narration": "La pantalla de PewPew consta de solo 8 × 8 puntos de luz, por lo que los juegos pueden existir aquí sin casi ningún recurso gráfico. Una buena mecánica sobrevive a esa escala cuando los jugadores pueden ver las consecuencias de cada acción."
+    },
+    "35-06": {
+      "title": "El tamaño no es contenido",
+      "narration": "Arduboy ofrece un poco más de espacio que estos dispositivos en miniatura, pero también tiene una cultura independiente de juegos pequeños. Compara no el número de píxeles, sino lo diferente que se sienten los juegos, eso es lo que distingue una plataforma de juego de una demostración técnica."
+    },
+    "36-01": {
+      "title": "Un intento de cambiar la pantalla en sí",
+      "narration": "R-Zone propuso poner una imagen ante el ojo sin convertirse en un moderno sistema de realidad virtual completa, recuerda experimentos audaces y a veces imperfectos. La novedad se vuelve útil solo si produce un juego interesante."
+    },
+    "36-02": {
+      "title": "Jugando junto a otros dueños",
+      "narration": "Cybiko conectó el juego de bolsillo con la comunicación y la búsqueda de dispositivos cercanos. Se planteó una pregunta inusual: ¿qué pasaría si la presencia de otras personas se convirtiera en parte del espacio de juego?"
+    },
+    "36-03": {
+      "title": "Cruzar el límite entre dispositivos",
+      "narration": "N-Gage intentó combinar una consola de videojuegos y un teléfono, y más tarde convirtió el nombre de la consola en un servicio. Estos fueron dos experimentos diferentes con el límite de la plataforma, tal vez el acceso a los juegos importa más que una pieza uniforme de hardware."
+    },
+    "36-04": {
+      "title": "La biela como parte del diseño",
+      "narration": "Playdate introdujo una entrada analógica inusual: una manivela que se puede girar a diferentes velocidades y en cualquier dirección. Invita a la mecánica construida en torno al movimiento en lugar de simplemente poner acciones antiguas en un botón nuevo."
+    },
+    "36-05": {
+      "title": "Los juegos como una serie de descubrimientos",
+      "narration": "La primera temporada de Playdate se construyó en torno a la llegada gradual de juegos, anticipar el siguiente trabajo se convirtió en parte del conocimiento del dispositivo. La distribución del software puede ser una decisión creativa."
+    },
+    "36-06": {
+      "title": "La historia continúa",
+      "narration": "Los dispositivos independientes modernos permiten a los autores experimentar con las reglas, el hardware y la forma en que se hacen los juegos, sin tener que imitar la forma de la consola más exitosa. La historia de los juegos de bolsillo no ha terminado: cualquiera puede crear el próximo mundo de juego inusual."
+    }
+  }
+}

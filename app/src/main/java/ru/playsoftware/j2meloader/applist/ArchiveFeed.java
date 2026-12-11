@@ -32,6 +32,21 @@ final class ArchiveFeed {
         baseline = SignedCatalogue.verify(authenticatedBaseline, publicKey);
     }
 
+    /** Private distribution has its own revision sequence and cannot replace the public catalogue. */
+    static ArchiveFeed tester(Context context) throws IOException {
+        byte[] key;
+        try (InputStream in = context.getAssets().open("archive/catalogue-key.der")) {
+            key = SignedCatalogue.read(in, 8192);
+        }
+        return new ArchiveFeed(new File(context.getFilesDir(),"archive-tester-updates-v1.json"), key);
+    }
+
+    ArchiveFeed(File file, byte[] key) {
+        cache = new AtomicFile(file);
+        publicKey = key;
+        baseline = new JSONObject();
+    }
+
     JSONObject current() {
         synchronized (ArchiveFeed.class) {
             try (InputStream in = cache.openRead()) {
@@ -46,6 +61,10 @@ final class ArchiveFeed {
 
     boolean refresh() throws IOException {
         URL url = URI.create(BuildConfig.GAME_ARCHIVE_URL).resolve("/v1/packages/catalogue").toURL();
+        return refresh(url);
+    }
+
+    boolean refresh(URL url) throws IOException {
         byte[] raw;
         try (InputStream in = download(url)) { raw = SignedCatalogue.read(in, SignedCatalogue.LIMIT); }
         return accept(raw);
@@ -53,6 +72,15 @@ final class ArchiveFeed {
 
     boolean accept(byte[] raw) throws IOException {
         JSONObject next = SignedCatalogue.verify(raw, publicKey);
+        if (baseline.length() == 0) {
+            org.json.JSONArray offers = next.optJSONArray("updates");
+            if (offers == null) throw new IOException("Missing tester update list");
+            for (int i = 0; i < offers.length(); i++) {
+                JSONObject offer = offers.optJSONObject(i);
+                if (offer == null || !"tester".equals(offer.optString("channel")))
+                    throw new IOException("Wrong update channel");
+            }
+        }
         synchronized (ArchiveFeed.class) {
             JSONObject old = current();
             long version = next.optLong("version");

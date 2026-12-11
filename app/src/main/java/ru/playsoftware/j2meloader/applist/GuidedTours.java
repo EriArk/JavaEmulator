@@ -19,7 +19,8 @@ final class GuidedTours {
         JSONObject catalog = new JSONObject(ArchiveCatalogue.text(context, "guided-tours/catalog.json"));
         groups = byId(catalog.getJSONArray("groups"));
         tours = byId(catalog.getJSONArray("tours"));
-        language = context.getResources().getConfiguration().getLocales().get(0).getLanguage();
+        language = PlatformHistoryActivity.language(context, catalog.getJSONArray("groups")
+                .getJSONObject(0).getJSONObject("title"));
     }
 
     private static Map<String,JSONObject> byId(JSONArray items) throws JSONException {

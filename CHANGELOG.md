@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Museum collection, Archive editions and menu audio
+
+**Unreleased source and local combined tester.** The Museum includes the LavaX exhibit, the owner's revised histories, regional and decade browsing, seven credited device photographs and an optional guide. Appearance has custom accents, lighting levels and independent menu music and effects. The Archive shows game edition details and recognizes installed Thumby scripts by their original digest. Its signed baseline adds Donut Clicker. [Device checks and screenshots](docs/checks/2026-12-11-release-preparation.md)
+
 ## 2026-12-11 — Return to Museum from the final tour stop
 
 **Unreleased source and local Retroid tester.** Readers can finish a guided tour on its last stop and return directly to the Museum home. The same home selection is restored whether the reader entered through the featured banner or the tour directory. [Retroid checks](docs/checks/2026-12-11-archive-museum.md#leaving-a-guided-tour)

@@ -1013,7 +1013,9 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://wiki.zune.moe/device/",
-        "https://archive.org/details/zune-hd-homebrew-gen-4"
+        "https://archive.org/details/zune-hd-homebrew-gen-4",
+        "https://www.gamespot.com/articles/zune-hd-getting-3d-gaming-in-09/1100-6227679/",
+        "https://www.shacknews.com/article/61220/zune-hd-update-brings-six"
       ],
       "specs": {
         "display": "480 × 272 OLED",
@@ -1022,36 +1024,36 @@
       },
       "copy": {
         "ru": {
-          "headline": "Игры XNA на Zune",
-          "article": "В 2009 году Microsoft выпустила Zune HD — мультимедийный плеер с сенсорным OLED-экраном и новой аппаратной основой. В отличие от традиционных MP3-плееров, устройство привлекало внимание и как площадка для игр. Технология XNA, знакомая разработчикам по Xbox и Windows, позволяла создавать проекты для семейства Zune. Музыка, видео и небольшие игры соседствовали в одном устройстве. Эта история осталась в тени будущих Windows Phone, хотя Zune сама по себе была отдельным экспериментом в карманном гейминге."
+          "headline": "Музыкальный плеер с гоночной трассой",
+          "article": "В 2009 году Microsoft выпустила Zune HD с сенсорным OLED-экраном и графикой NVIDIA Tegra. Уже в ноябре в его магазине появились бесплатные игры, включая Project Gotham Racing: Ferrari Edition и Audiosurf Tilt. Последняя превращала композицию из музыкальной коллекции владельца в трассу, по которой нужно было двигаться, наклоняя плеер. Вместе с независимыми проектами на XNA эти игры открывали любопытную возможность: сама музыка, ради которой человек купил устройство, могла стать материалом для игры."
         },
         "en": {
-          "headline": "XNA games on Zune",
-          "article": "In 2009, Microsoft released the Zune HD, a multimedia player with a touch-sensitive OLED display and updated hardware. Unlike a conventional MP3 player, the device also attracted interest as a home for games. XNA, familiar to developers working with Xbox and Windows, offered a way to create projects for the Zune family. Music, video and small games shared the same device. Its story was overshadowed by Windows Phone, although Zune represented a separate experiment in pocket entertainment."
+          "headline": "A music player with a race track",
+          "article": "Microsoft released the Zune HD in 2009 with an OLED touchscreen and NVIDIA Tegra graphics. That November, free games appeared in its marketplace, including Project Gotham Racing: Ferrari Edition and Audiosurf Tilt. The latter transformed a song from the player's own music collection into a course navigated by tilting the device. Alongside the independent projects made with XNA, these releases revealed a curious possibility: the music player itself could supply the material for the game."
         },
         "es": {
-          "headline": "Juegos en el reproductor",
-          "article": "El Zune HD de 2009 combinaba música, una pantalla OLED táctil y un acelerómetro. Con XNA Game Studio, los aficionados podían llevar sus juegos al reproductor. Un dedo bastaba para dibujar en Etch-A-Sketch."
+          "headline": "Un reproductor de música con pista de carreras",
+          "article": "Microsoft lanzó el Zune HD en 2009 con una pantalla táctil OLED y NVIDIA Tegra. En noviembre aparecieron juegos gratuitos en su mercado, incluyendo Project Gotham Racing: Ferrari Edition y Audiosurf Tilt. El último transformaba una canción de la propia colección musical del jugador en un recorrido navegado por inclinar el dispositivo. Junto a los proyectos independientes hechos con XNA, estos lanzamientos revelaron una posibilidad curiosa: el reproductor de música mismo podría suministrar el material para el juego."
         },
         "pt-BR": {
-          "headline": "Jogos no bolso",
-          "article": "O Zune HD de 2009 reunia música, uma tela OLED sensível ao toque e um acelerômetro. Com o XNA Game Studio, os fãs criaram jogos para o aparelho. Em Etch-A-Sketch era possível desenhar com a ponta do dedo."
+          "headline": "Um tocador de música com pista de corrida",
+          "article": "A Microsoft lançou o Zune HD em 2009 com um touchscreen OLED e NVIDIA Tegra. Em novembro, jogos gratuitos apareceram em seu marketplace, incluindo Project Gotham Racing: Ferrari Edition e Audiosurf Tilt. Este último transformava uma música da coleção de músicas do jogador em um curso navegado por inclinar o dispositivo. Ao lado dos projetos independentes feitos com XNA, estes lançamentos revelaram uma possibilidade curiosa: o próprio reprodutor de música poderia fornecer o material para o jogo."
         },
         "fr": {
-          "headline": "Jouer sur son baladeur",
-          "article": "Le Zune HD de 2009 réunissait un écran OLED tactile et un accéléromètre dans un baladeur de poche. Les amateurs utilisaient XNA Game Studio pour y installer leurs créations, dont Etch-A-Sketch pour dessiner du bout du doigt."
+          "headline": "Un baladeur avec un circuit de course",
+          "article": "Microsoft a sorti le Zune HD en 2009 avec un écran tactile OLED et des graphiques NVIDIA Tegra. En novembre, des jeux gratuits ont été lancés sur son marketplace, dont Project Gotham Racing: Ferrari Edition et Audiosurf Tilt. Ce dernier transformait une chanson de la collection musicale du joueur en un parcours navigué en inclinant l'appareil. Parallèlement aux projets indépendants réalisés avec XNA, ces sorties ont révélé une possibilité curieuse: le lecteur de musique lui-même pouvait fournir le matériel pour le jeu."
         },
         "de": {
-          "headline": "Spiele auf dem Musikplayer",
-          "article": "Der Zune HD von 2009 hatte einen OLED-Touchscreen und einen Beschleunigungssensor. Mit XNA Game Studio entwickelten Hobbyprogrammierer Spiele für den Musikplayer. In Etch-A-Sketch zeichnete man direkt mit dem Finger."
+          "headline": "Ein Musikplayer mit Rennstrecke",
+          "article": "Microsoft veröffentlichte den Zune HD im Jahr 2009 mit einem OLED-Touchscreen und NVIDIA Tegra Grafik. Im November erschienen kostenlose Spiele wie Project Gotham Racing: Ferrari Edition und Audiosurf Tilt, die ein Lied aus der Musiksammlung des Spielers in eine Fahrt umwandelten, die durch das Drehen des Gerätes navigiert wurde. Neben den unabhängigen Projekten, die mit XNA gemacht wurden, offenbarten diese Releases eine interessante Möglichkeit: der Musikplayer selbst konnte das Material für das Spiel liefern. Der Zune HD wurde von Microsoft entwickelt, um den Zune HD zu erweitern und zu verbessern."
         },
         "ja": {
-          "headline": "音楽プレーヤーで遊ぶ",
-          "article": "2009年のZune HDにはタッチ操作に対応した有機EL画面と加速度センサーが搭載された。愛好家はXNA Game Studioでゲームを作り、音楽プレーヤーに転送した。Etch-A-Sketchでは指先で線を描ける。"
+          "headline": "レースコースを備えた音楽プレーヤー",
+          "article": "Microsoftは2009年にOLEDタッチスクリーンとNVIDIA Tegraグラフィックスを搭載したZune HDをリリースした。11月にはProject Gotham Racing: Ferrari EditionやAudiosurf Tiltなどのフリーゲームがリリースされた。Project Gotham Racing: Ferrari Editionはプレイヤー自身の音楽コレクションから曲を選択し、デバイスを回転させることでナビゲーションを行う。XNAによる独立プロジェクトに加え、これらのリリースは音楽プレイヤー自身がゲームの素材を提供できるという可能性を明らかにした。"
         },
         "zh-CN": {
-          "headline": "在音乐播放器上玩游戏",
-          "article": "2009年的Zune HD配有OLED触摸屏和加速度传感器。爱好者用XNA Game Studio为这台播放器编写游戏。在Etch-A-Sketch里，玩家能直接用手指在屏幕上画线。"
+          "headline": "音乐播放器里的赛道",
+          "article": "Microsoft在2009年发布了Zune HD,配备OLED触摸屏和NVIDIA Tegra图形处理器。 同年11月,免费游戏Project Gotham Racing: Ferrari Edition 和Audiosurf Tilt 出现在其市场上。 后者将玩家自己的音乐收藏中的歌曲转换成通过移动设备进行导航的路线。 除了XNA独立项目之外,这些发布还揭示了一个奇妙的可能性:音乐播放器本身可以为游戏提供材料。"
         }
       }
     }

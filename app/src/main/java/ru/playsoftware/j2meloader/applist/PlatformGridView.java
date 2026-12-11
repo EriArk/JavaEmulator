@@ -291,7 +291,9 @@ public final class PlatformGridView extends LinearLayout {
 
         void highlight(boolean focused) {
             highlighted = focused;
-            if (focused && mask == null && getDrawable() instanceof BitmapDrawable) {
+            String lighting = AppPalette.lighting(getContext());
+            glow.setAlpha("none".equals(lighting) ? 0 : "expressive".equals(lighting) ? 255 : 165);
+            if (focused && glow.getAlpha() > 0 && mask == null && getDrawable() instanceof BitmapDrawable) {
                 Bitmap source = ((BitmapDrawable) getDrawable()).getBitmap();
                 Paint blur = new Paint(Paint.ANTI_ALIAS_FLAG);
                 float radius = Math.max(source.getWidth(), source.getHeight()) * 0.035f;

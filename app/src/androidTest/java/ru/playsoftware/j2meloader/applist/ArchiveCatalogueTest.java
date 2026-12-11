@@ -75,6 +75,26 @@ public class ArchiveCatalogueTest {
         } finally { Files.deleteIfExists(file.toPath()); }
     }
 
+    @Test public void privateRevisionsRemainIndependentAndRejectPublicOffers() throws Exception {
+        File directory = Files.createTempDirectory(app.getCacheDir().toPath(), "tester-catalogue").toFile();
+        try {
+            KeyPairGenerator gen = KeyPairGenerator.getInstance("RSA"); gen.initialize(2048);
+            KeyPair key = gen.generateKeyPair();
+            File path = new File(directory, "offers");
+            ArchiveFeed feed = new ArchiveFeed(path,key.getPublic().getEncoded());
+            JSONObject doc = new JSONObject().put("version",1).put("schemaVersion",1)
+                    .put("games",new org.json.JSONArray()).put("updates",new org.json.JSONArray());
+            assertTrue(feed.accept(sign(key,doc)));
+            JSONObject original = new ArchiveCatalogue(app).feed.baseline.getJSONArray("updates").getJSONObject(0);
+            doc.put("version",2).getJSONArray("updates").put(new JSONObject(original.toString()));
+            rejected(() -> feed.accept(sign(key,doc)));
+            assertEquals(1,feed.current().getLong("version"));
+            doc.getJSONArray("updates").getJSONObject(0).put("channel","tester");
+            assertTrue(feed.accept(sign(key,doc)));
+            assertFalse(new ArchiveFeed(path,key.getPublic().getEncoded()).accept(sign(key,doc)));
+        } finally { for (File child : directory.listFiles()) child.delete(); directory.delete(); }
+    }
+
     private static byte[] sign(KeyPair pair, JSONObject doc) throws Exception {
         byte[] key = pair.getPublic().getEncoded();
         byte[] payload = doc.toString().getBytes("UTF-8");

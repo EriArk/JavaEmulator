@@ -11,6 +11,11 @@ function renderMuseum(m) {
   for (const id of ['halls','feature','explore','dock']) $(id).textContent = '';
   $('feature').hidden = !m.feature;
   applyMuseumTheme(m);
+  $('guide').hidden = !m.guide;
+  if (m.guide) {
+    $('guidePortrait').src = 'art/' + m.guide;
+    $('guideName').textContent = m.guideLabel;
+  }
   document.title = 'AbyssME · ' + m.museum;
   for (const id of ['museum','mode','exploreTitle']) $(id).textContent = m.museum;
   $('library').querySelector('span').textContent = m.library;

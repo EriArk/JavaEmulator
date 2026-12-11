@@ -84,4 +84,15 @@
     <string name="modern_home">ホーム</string>
     <string name="museum_continue_reading">続きを読む</string>
     <string name="museum_return_home">博物館に戻る</string>
+    <string name="menu_music">メニューの音楽</string>
+    <string name="menu_music_volume">音楽の音量</string>
+    <string name="menu_effects">メニューの効果音</string>
+    <string name="menu_effects_volume">効果音の音量</string>
+    <string name="appearance_accent">アクセントカラー</string>
+    <string name="appearance_lighting">光の演出</string>
+    <string name="appearance_reset">リセット</string>
+    <string-array name="appearance_lighting_names"><item>なし</item><item>控えめ</item><item>鮮やか</item></string-array>
+    <string name="museum_guide_label">ミュージアムガイド</string>
+    <string name="museum_guide_hint">展示室では機種の系統別に、年表では年代別に探せます。ツアーを選ぶと物語を読めます。途中で閉じても読んだ位置は保存されます。</string>
+    <string name="archive_tester_feed">テスター用カタログ</string>
 </resources>

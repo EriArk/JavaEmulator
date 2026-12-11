@@ -84,4 +84,15 @@
     <string name="modern_home">首页</string>
     <string name="museum_continue_reading">继续阅读</string>
     <string name="museum_return_home">返回博物馆</string>
+    <string name="menu_music">菜单音乐</string>
+    <string name="menu_music_volume">音乐音量</string>
+    <string name="menu_effects">菜单音效</string>
+    <string name="menu_effects_volume">音效音量</string>
+    <string name="appearance_accent">强调色</string>
+    <string name="appearance_lighting">光效</string>
+    <string name="appearance_reset">重置</string>
+    <string-array name="appearance_lighting_names"><item>关闭</item><item>柔和</item><item>鲜明</item></string-array>
+    <string name="museum_guide_label">博物馆向导</string>
+    <string name="museum_guide_hint">在展厅按设备类别浏览，在时间线上按年代查找，或选择导览阅读故事。离开时会保存阅读进度。</string>
+    <string name="archive_tester_feed">测试版更新源</string>
 </resources>

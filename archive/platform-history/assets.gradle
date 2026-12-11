@@ -7,16 +7,44 @@ def halls = rootProject.file('archive/platform-history/halls.json')
 def assetRoot = layout.buildDirectory.dir('generated/platformHistory/assets')
 def prepareHistory = tasks.register('preparePlatformHistory') {
     def tours = rootProject.file('archive/guided-tours/catalog.json')
-    inputs.files(records, vocabulary, attributions, halls, tours)
+    def photos = rootProject.file('archive/guided-tours/photos')
+    def translations = rootProject.fileTree('archive/guided-tours/translations') { include '*.json' }
+    inputs.files(records, vocabulary, attributions, halls, tours, photos, translations)
     outputs.dir(assetRoot)
     doLast {
         def folder = new File(assetRoot.get().asFile, 'platform-history')
         project.delete(folder)
         folder.mkdirs()
-        project.copy { from tours; into new File(assetRoot.get().asFile, 'guided-tours') }
+        def json = new groovy.json.JsonSlurper()
+        def catalog = json.parse(tours, 'UTF-8')
+        def named = (catalog.groups + catalog.tours).collectEntries { [(it.id): it.title] }
+        def stops = catalog.tours.collectMany { it.stops }.collectEntries { [(it.id): it.copy] }
+        translations.each { file ->
+            def language = file.name - '.json'
+            def book = json.parse(file, 'UTF-8')
+            if (!catalog.targetLocales.contains(language) || catalog.locales.contains(language) ||
+                    named.keySet() != book.titles.keySet() || stops.keySet() != book.stops.keySet())
+                throw new GradleException("Invalid tour translation: " + file.name)
+            book.titles.each { id, title ->
+                if (!(title instanceof String) || !title.trim()) throw new GradleException("Empty title: " + id)
+                named[id][language] = title
+            }
+            book.stops.each { id, text ->
+                if (text.keySet() != stops[id].en.keySet() || !text.values().every { it instanceof String && it.trim() })
+                    throw new GradleException("Incomplete tour stop: " + id)
+                stops[id][language] = text
+            }
+            catalog.locales << language
+        }
+        def tourAssets = new File(assetRoot.get().asFile, 'guided-tours')
+        tourAssets.mkdirs()
+        new File(tourAssets, 'catalog.json').setText(groovy.json.JsonOutput.toJson(catalog), 'UTF-8')
         new File(folder, 'localization.json').bytes = vocabulary.bytes
         def rows = attributions.readLines('UTF-8').findAll { it.startsWith('|') }
-        def json = new groovy.json.JsonSlurper()
+        def photoIndex = json.parse(new File(photos, 'credits.json'), 'UTF-8').photos.collectEntries { [(it.id): it] }
+        def gallery = new File(assetRoot.get().asFile, 'museum-photos')
+        project.delete(gallery)
+        gallery.mkdirs()
         def exhibits = []
         def hallByExhibit = [:]
         json.parse(halls, 'UTF-8').each { hall, members ->
@@ -34,6 +62,15 @@ def prepareHistory = tasks.register('preparePlatformHistory') {
                 if (!source.find()) throw new GradleException("Missing illustration reference for " + image)
                 card.creditSource = source.group(1)
                 card.credit = columns[4].trim()
+                def photo = photoIndex.remove(card.id)
+                if (photo) {
+                    def sourcePhoto = new File(photos, card.id + '.jpg')
+                    def bytes = sourcePhoto.bytes
+                    def digest = java.security.MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+                    if (digest != photo.sha256) throw new GradleException("Photo checksum mismatch for " + card.id)
+                    new File(gallery, sourcePhoto.name).bytes = bytes
+                    card.photo = [file: sourcePhoto.name, author: photo.author, license: photo.license, source: photo.sourcePage]
+                }
                 def target = new File(folder, card.id + '.json')
                 if (target.exists()) throw new GradleException("Duplicate platform history id: " + card.id)
                 def date = (card.year =~ /[12]\d{3}/)
@@ -43,6 +80,7 @@ def prepareHistory = tasks.register('preparePlatformHistory') {
                 target.setText(groovy.json.JsonOutput.toJson(card), 'UTF-8')
             }
         }
+        if (photoIndex) throw new GradleException("Unknown photo subjects: " + photoIndex.keySet())
         if (hallByExhibit) throw new GradleException("Unknown exhibits in halls: " + hallByExhibit.keySet())
         new File(folder, 'exhibits.json').setText(groovy.json.JsonOutput.toJson(exhibits.sort { it.id }), 'UTF-8')
     }

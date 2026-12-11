@@ -84,4 +84,15 @@
     <string name="modern_home">Главная</string>
     <string name="museum_continue_reading">Продолжить чтение</string>
     <string name="museum_return_home">Вернуться в музей</string>
+    <string name="menu_music">Музыка в меню</string>
+    <string name="menu_music_volume">Громкость музыки</string>
+    <string name="menu_effects">Звуки меню</string>
+    <string name="menu_effects_volume">Громкость звуков меню</string>
+    <string name="appearance_accent">Цвет акцента</string>
+    <string name="appearance_lighting">Подсветка</string>
+    <string name="appearance_reset">Сбросить</string>
+    <string-array name="appearance_lighting_names"><item>Выкл.</item><item>Мягкая</item><item>Яркая</item></string-array>
+    <string name="museum_guide_label">Музейный гид</string>
+    <string name="museum_guide_hint">В залах устройства собраны по семействам. На шкале времени их можно найти по десятилетию. Выбери экскурсию, чтобы почитать её историю. Место чтения сохранится при выходе.</string>
+    <string name="archive_tester_feed">Каталог тестовых обновлений</string>
 </resources>

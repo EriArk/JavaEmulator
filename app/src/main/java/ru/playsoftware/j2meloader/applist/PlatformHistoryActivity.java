@@ -42,7 +42,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             "dingoo-a320", "gemei-a330", "piece", "gp32", "supervision", "mega-duck", "cybiko", "flash-lite",
             "gamate", "gameking", "palm-os", "mre", "palm-webos", "firefox-os", "kaios", "atari-portfolio",
             "pocket-pc", "gizmondo", "iphone-os", "arduboy", "gamebuino", "pokitto", "hartung", "epoch",
-            "thumby", "thumby-color", "espboy", "jsky", "doja", "tizen", "makecode", "microvision", "brick", "tamagotchi", "gamewatch", "tigerlcd", "rzone", "gamecom", "playdate", "pewpew", "picopad", "psion3", "newton", "zodiac", "star", "ezplus", "vsmile", "leapster", "brew", "zeebo", "gp2x", "wiz", "caanoo", "gnex", "blackberry", "pmb887x", "nokiageos", "maemo", "meego", "sailfish", "wp7", "bada", "danger", "picosystem", "snowfish", "mrp", "coolbar", "exen", "spmp8000", null, "bbk", "wqx", "zaurus", "didj", "explorer", "bb10", "gamebuino-meta", "tiny-arcade", "adobe-flash", "casio-fx9860g", "casio-prizm", "motoezx", "motomagx", "nspire", "zune"};
+            "thumby", "thumby-color", "espboy", "jsky", "doja", "tizen", "makecode", "microvision", "brick", "tamagotchi", "gamewatch", "tigerlcd", "rzone", "gamecom", "playdate", "pewpew", "picopad", "psion3", "newton", "zodiac", "star", "ezplus", "vsmile", "leapster", "brew", "zeebo", "gp2x", "wiz", "caanoo", "gnex", "blackberry", "pmb887x", "nokiageos", "maemo", "meego", "sailfish", "wp7", "bada", "danger", "picosystem", "snowfish", "mrp", "coolbar", "exen", "spmp8000", "lavax", "bbk", "wqx", "zaurus", "didj", "explorer", "bb10", "gamebuino-meta", "tiny-arcade", "adobe-flash", "casio-fx9860g", "casio-prizm", "motoezx", "motomagx", "nspire", "zune"};
 
     static String cardId(int shelf) { return shelf > 0 && shelf < CARD_IDS.length ? CARD_IDS[shelf] : null; }
 
@@ -229,10 +229,12 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         String note = MuseumNote.localized(this, card.getString("id"), lang);
         boolean openNote = getIntent().getBooleanExtra("focusNote", false) && note != null;
         section = state == null ? (openNote ? "history" : "overview") : state.getString("section", "overview");
+        JSONObject photo = card.optJSONObject("photo");
+        if (photo != null) exhibit.route("photo-source", () -> openLink(photo.optString("source")));
         JSONObject data = new JSONObject().put("device", card.getString("device")).put("art", exhibit.image(art))
                 .put("year", glossary.getJSONObject("periods").getJSONObject(lang).optString(card.getString("year"), card.getString("year")))
                 .put("maker", card.getString("maker")).put("country", glossary.getJSONObject("countries").getJSONObject(lang).getString(card.getString("country")))
-                .put("headline", copy.getString("headline"))
+                .put("photo", card.optJSONObject("photo")).put("headline", copy.getString("headline"))
                 .put("article", article).put("note", note).put("openNote", openNote && state == null)
                 .put("exhibit", getString(R.string.museum_exhibit)).put("overview", getString(R.string.museum_overview))
                 .put("gallery", getString(R.string.view_mode_gallery)).put("history", getString(R.string.platform_history))

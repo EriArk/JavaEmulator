@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "photos": [
+    {
+      "id": "doja",
+      "path": "photos/doja.jpg",
+      "subject": "NTT DoCoMo NEC N503i",
+      "author": "Ocdp",
+      "license": "CC0-1.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:N503i.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/a/a4/N503i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "downloadedFile": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/N503i.jpg/960px-N503i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "commonsOriginalSha1": "417f0be9bca729dce6a72ec74c5aa69e193ca833",
+      "sha256": "d7d7458281205bcdd27c1611f3f06b09e953119bfd4771fbb8e82bccd5cc6654",
+      "sourceMetadata": {
+        "license": "CC0",
+        "usage": "Creative Commons Zero, Public Domain Dedication",
+        "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Ocdp\" title=\"User:Ocdp\">Ocdp</a>",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "modifications": "Wikimedia resized derivative, no further edits"
+    },
+    {
+      "id": "gamecom",
+      "path": "photos/gamecom.jpg",
+      "subject": "Tiger Game.com front",
+      "author": "Evan-Amos",
+      "license": "Public domain (author dedication)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/a/af/Tiger-Game-Com-FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "downloadedFile": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Tiger-Game-Com-FL.jpg/960px-Tiger-Game-Com-FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "commonsOriginalSha1": "f814620c642e9e6e2bfb5a065c8bf9900fe2e3e1",
+      "sha256": "ada94442cd74cfb40f4099411d38941576ac38c66e6e7105342704e9f6045cf2",
+      "sourceMetadata": {
+        "license": "Public domain",
+        "usage": "Public domain",
+        "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Evan-Amos\" title=\"User:Evan-Amos\">Evan-Amos</a>",
+        "licenseUrl": null
+      },
+      "modifications": "Wikimedia resized derivative, no further edits"
+    },
+    {
+      "id": "gamewatch",
+      "path": "photos/gamewatch.jpg",
+      "subject": "Donkey Kong II dual-screen handheld",
+      "author": "Evan-Amos",
+      "license": "Public domain (author dedication)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Game%26watch-donkey-kong-2.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/9/95/Game%26watch-donkey-kong-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "downloadedFile": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Game%26watch-donkey-kong-2.jpg/960px-Game%26watch-donkey-kong-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "commonsOriginalSha1": "7856b8520b4fcff2a191ec7d878e6c19c98e6427",
+      "sha256": "542d238b25522ef78b4cdde92219c1c9c905d639a620f51a901d64be4c242075",
+      "sourceMetadata": {
+        "license": "Public domain",
+        "usage": "Public domain",
+        "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Evan-Amos\" title=\"User:Evan-Amos\">Evan-Amos</a>",
+        "licenseUrl": null
+      },
+      "modifications": "Wikimedia resized derivative, no further edits"
+    },
+    {
+      "id": "java-me",
+      "path": "photos/java-me.jpg",
+      "subject": "Nokia 6230",
+      "author": "Xjanp70 at Czech Wikipedia",
+      "license": "Public domain (author dedication)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Nokia_6230_Black.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/6/63/Nokia_6230_Black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "downloadedFile": "https://upload.wikimedia.org/wikipedia/commons/6/63/Nokia_6230_Black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "commonsOriginalSha1": "9711d9eb88506563148835fdab236a412e17cba6",
+      "sha256": "7aca79403d37216b43a6e8048677c70c2528be2bfbba47b7992c1d5636093016",
+      "sourceMetadata": {
+        "license": "Public domain",
+        "usage": "Public domain",
+        "artist": "<a href=\"https://en.wikipedia.org/wiki/cs:User:Xjanp70\" class=\"extiw\" title=\"w:cs:User:Xjanp70\">Xjanp70</a> at <a href=\"https://en.wikipedia.org/wiki/cs:\" class=\"extiw\" title=\"w:cs:\">Czech Wikipedia</a>",
+        "licenseUrl": null
+      },
+      "modifications": "Wikimedia resized derivative, no further edits"
+    },
+    {
+      "id": "microvision",
+      "path": "photos/microvision.jpg",
+      "subject": "Console with Duel and BlockBuster cartridges",
+      "author": "Studio Alijn",
+      "license": "CC0-1.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:MicroVision_handheld_console.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/4/4f/MicroVision_handheld_console.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "downloadedFile": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/MicroVision_handheld_console.jpg/960px-MicroVision_handheld_console.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "commonsOriginalSha1": "52d91ebaa5eaddbe9f5e6aead7422a073ed54344",
+      "sha256": "27909cf9427d11901365c7e033d85c43c4b28bdb1e58a455cdf18f7ed9071586",
+      "sourceMetadata": {
+        "license": "CC0",
+        "usage": "Creative Commons Zero, Public Domain Dedication",
+        "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/94006243@N08\">Studio Alijn</a>",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "modifications": "Wikimedia resized derivative, no further edits"
+    },
+    {
+      "id": "n-gage",
+      "path": "photos/n-gage.jpg",
+      "subject": "Original Nokia N-Gage",
+      "author": "Evan-Amos",
+      "license": "Public domain (author dedication)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Nokia-NGage-LL.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/1/11/Nokia-NGage-LL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "downloadedFile": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Nokia-NGage-LL.jpg/960px-Nokia-NGage-LL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "commonsOriginalSha1": "a12ec38fee1e4538ca323972b24a59eb78b9cad6",
+      "sha256": "a5990ed21686916c42e94fa6481b6d0e80a83f97a0ad9883d1b53e1eb20cbd6f",
+      "sourceMetadata": {
+        "license": "Public domain",
+        "usage": "Public domain",
+        "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Evan-Amos\" title=\"User:Evan-Amos\">Evan-Amos</a>",
+        "licenseUrl": null
+      },
+      "modifications": "Wikimedia resized derivative, no further edits"
+    },
+    {
+      "id": "zodiac",
+      "path": "photos/zodiac.jpg",
+      "subject": "Tapwave Zodiac 2 front",
+      "author": "Evan-Amos",
+      "license": "Public domain (author dedication)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tapwave-Zodiac2-FL.jpg",
+      "originalFile": "https://upload.wikimedia.org/wikipedia/commons/7/75/Tapwave-Zodiac2-FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "downloadedFile": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tapwave-Zodiac2-FL.jpg/960px-Tapwave-Zodiac2-FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "commonsOriginalSha1": "e296761d6a0a9b188429fd25f7996150ab52075e",
+      "sha256": "3e80e5b85b8644a44d62e28a87e35c4adf9ae3c5a4c99fe0330ed1bd2e3eca56",
+      "sourceMetadata": {
+        "license": "Public domain",
+        "usage": "Public domain",
+        "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Evan-Amos\" title=\"User:Evan-Amos\">Evan-Amos</a>",
+        "licenseUrl": null
+      },
+      "modifications": "Wikimedia resized derivative, no further edits"
+    }
+  ]
+}

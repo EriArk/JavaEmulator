@@ -20,3 +20,7 @@ footer a#games{color:var(--on-accent);background:var(--accent);border-radius:12p
  .identity{padding:2px 0}.portrait:not(.enlarged) img{height:clamp(135px,56vh,340px)}
 }
 @media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){.portrait:not(.enlarged) img{height:clamp(110px,30vh,200px)}}
+
+#archivePhoto{margin:0 0 1rem}#photoImage{width:100%;height:auto;max-height:48vh;object-fit:contain}#archivePhoto figcaption{text-align:center}
+
+[data-lighting=none] .portrait:before{opacity:0}[data-lighting=expressive] .portrait:before{opacity:.65}

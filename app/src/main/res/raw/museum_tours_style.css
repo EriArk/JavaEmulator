@@ -40,3 +40,5 @@ main{max-width:1050px;padding-bottom:18px}
 #stops span{margin-inline-start:auto;color:var(--accent)}
 
 #resume{padding:10px 12px;color:var(--accent);border-top:1px solid var(--line);font-weight:600}
+
+.reader-guide{width:clamp(45px,12vw,76px);height:auto;float:inline-end;margin-inline-start:.7rem;object-fit:contain}

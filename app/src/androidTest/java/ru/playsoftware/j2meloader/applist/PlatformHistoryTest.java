@@ -33,12 +33,8 @@ public class PlatformHistoryTest {
                     grid.setShowEmpty(true);
                     View tile = grid.findViewWithTag(id);
                     assertNotNull(LibraryQuery.PLATFORMS[id], tile);
-                    if (id == 75) { // LavaX awaits historical provenance before publication.
-                        assertNull(PlatformHistoryActivity.cardId(id));
-                        assertFalse(tile.isLongClickable());
-                    } else assertTrue(LibraryQuery.PLATFORMS[id], tile.performLongClick());
+                    assertTrue(LibraryQuery.PLATFORMS[id], tile.performLongClick());
                 });
-                if (id == 75) continue;
                 Activity card = resumed(inst, PlatformHistoryActivity.class);
                 assertNotNull(LibraryQuery.PLATFORMS[id], card);
                 try {

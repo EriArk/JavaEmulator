@@ -18,6 +18,7 @@ function openSection(section) {
   if (document.body.classList.contains('pad')) byId(section).focus({preventScroll:true});
 }
 function renderMuseum(m) {
+  document.documentElement.dataset.lighting = m.lighting;
   document.documentElement.lang = m.lang;
   document.documentElement.style.colorScheme = m.dark ? 'dark' : 'light';
   for (const key of ['bg','surface','ink','dim','accent','on-accent'])
@@ -34,6 +35,12 @@ function renderMuseum(m) {
   for (const img of [byId('deviceImage'),byId('fullImage')]) {
     img.parentElement.hidden = !m.art;
     if (m.art) { img.src = 'art/'+m.art; img.alt = m.device; }
+  }
+  byId('archivePhoto').hidden = !m.photo;
+  if (m.photo) {
+    byId('photoImage').src = 'museum-photos/' + m.photo.file;
+    byId('photoImage').alt = m.device;
+    byId('photoSource').textContent = m.photo.author + ' · ' + m.photo.license;
   }
   byId('facts').replaceChildren();
   for (const [name,value] of m.facts) {
@@ -71,8 +78,10 @@ function museumKey(key) {
   const down = key === 'down', before = scrollY;
   window.scrollBy(0,(down?1:-1)*Math.max(50,innerHeight*.45));
   if (Math.abs(scrollY-before)>1) return;
-  const citation = document.querySelector('article:not([hidden]) .citation');
-  if (citation && focused !== citation) citation.focus();
+  const citations = [...document.querySelectorAll('article:not([hidden]) .citation')].filter(a=>a.offsetWidth);
+  const i = citations.indexOf(focused);
+  const next = i < 0 ? (down ? citations[0] : null) : citations[i + (down ? 1 : -1)];
+  if (next) next.focus();
   else current.focus({preventScroll:true});
 }
 new ResizeObserver(entries => document.documentElement.style.setProperty('--dock-height',entries[0].target.offsetHeight+'px')).observe(document.querySelector('footer'));

@@ -1,0 +1,15 @@
+AbyssME menu audio
+
+Exploration Theme by Cleyton Kauffman
+https://opengameart.org/content/exploration-theme
+Author: https://soundcloud.com/cleytonkauffman
+Licensed under CC0 1.0 Universal. The original looping FLAC was encoded as
+44.1 kHz Ogg Vorbis. The music is optional and bundled for offline listening.
+
+Interface Sounds 1.0 by Kenney (2020)
+https://kenney.nl/assets/interface-sounds
+click_001, confirmation_001, back_001 and error_001 (Ogg Vorbis)
+Licensed under CC0 1.0 Universal. Files renamed for Android resources.
+
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+Legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

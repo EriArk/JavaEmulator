@@ -56,15 +56,28 @@ public final class SourceIdentity {
 					digest.update(buffer, 0, read);
 				}
 			}
-			StringBuilder result = new StringBuilder(64);
-			for (byte value : digest.digest()) {
-				result.append(String.format("%02x", value & 0xff));
-			}
-			return result.toString();
+			return hex(digest.digest());
 		} catch (NoSuchAlgorithmException impossible) {
 			throw new AssertionError(impossible);
 		}
 	}
+
+    /** Fingerprint bytes on the way into staging, before a provider normalizes its package. */
+    public static String copyAndHash(java.io.InputStream input, File destination) throws IOException {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            java.nio.file.Files.copy(new java.security.DigestInputStream(input, digest), destination.toPath());
+            return hex(digest.digest());
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new AssertionError(impossible);
+        }
+    }
+
+    private static String hex(byte[] bytes) {
+        StringBuilder result = new StringBuilder(bytes.length * 2);
+        for (byte b : bytes) result.append(Character.forDigit((b & 255) >>> 4,16)).append(Character.forDigit(b & 15,16));
+        return result.toString();
+    }
 
 	public static String shortId(String value) {
 		try {

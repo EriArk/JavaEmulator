@@ -8,6 +8,7 @@ function picture(id) {
   const img = el('img'); img.alt = ''; if (id) img.src = 'art/' + id; return img;
 }
 function applyMuseumTheme(m) {
+  document.documentElement.dataset.lighting = m.lighting;
   document.documentElement.lang = m.lang;
   document.documentElement.style.colorScheme = m.dark ? 'dark' : 'light';
   for (const key of ['bg','surface','ink','dim','accent','on-accent'])

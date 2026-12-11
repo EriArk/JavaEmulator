@@ -231,7 +231,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://tinycircuits.com/products/thumby-color",
-        "https://tinycircuits.com/blogs/news/thumby-color-kickstarter-is-here"
+        "https://tinycircuits.com/blogs/news/thumby-color-kickstarter-is-here",
+        "https://thumby-color.backerkit.com/hosted_preorders/project_updates"
       ],
       "specs": {
         "display": "128 × 128 color TFT",
@@ -240,36 +241,36 @@
       },
       "copy": {
         "en": {
-          "headline": "A tiny screen learns new colors",
-          "article": "Thumby Color returned to TinyCircuits' keychain-console idea with a color display, a faster RP2350 processor and more controls. Its 2024 crowdfunding campaign promised a surprisingly capable little game engine while keeping the delight of a miniature device. Games are made to be shared and modified, rather than locked away. It proves that a modern maker console can celebrate nostalgia without merely copying old hardware."
+          "headline": "More than a handful of pixels",
+          "article": "TinyCircuits returned to its miniature-console idea in 2024 with Thumby Color. The new hardware used an RP2350 processor, a 128-by-128 color display and shoulder buttons, leaving considerably more room for game design than its monochrome predecessor. Its Python game engine included sprites and two-dimensional physics, while a compatibility layer retained access to older Thumby projects. The first units shipped in late 2024, turning a tiny programmable keychain's successor into a surprisingly capable pocket game system."
         },
         "es": {
-          "headline": "La pantallita descubre el color",
-          "article": "Thumby Color retomó la idea de la consola-llavero de TinyCircuits con pantalla en color, procesador RP2350 más rápido y nuevos botones. Su campaña de 2024 prometía un motor de juegos sorprendentemente capaz sin perder el encanto de lo diminuto. Los juegos se crean para compartirlos y modificarlos. Demuestra que una consola moderna de creadores puede celebrar la nostalgia sin limitarse a copiar hardware antiguo."
+          "headline": "Más que un puñado de píxeles",
+          "article": "En 2024, TinyCircuits retomó la idea de una consola diminuta con Thumby Color. El procesador RP2350, la pantalla en color de 128 × 128 píxeles y los botones superiores daban más margen a los diseñadores que su antecesora monocroma. Su motor de juegos en Python incluía sprites y física en dos dimensiones. Una capa de compatibilidad permitía seguir usando proyectos del primer Thumby. Las primeras unidades se enviaron a finales de 2024: el sucesor de aquel llavero programable ya era toda una consola de bolsillo."
         },
         "pt-BR": {
-          "headline": "A telinha ganha cores",
-          "article": "O Thumby Color retomou a ideia do console de chaveiro da TinyCircuits com tela colorida, processador RP2350 mais rápido e mais botões. Sua campanha de 2024 apresentou um motor de jogos surpreendentemente poderoso sem perder o encanto da miniatura. Os jogos são feitos para compartilhar e modificar. É a prova de que um console moderno de criadores pode celebrar a nostalgia sem apenas copiar hardware antigo."
+          "headline": "Mais que um punhado de pixels",
+          "article": "TinyCircuits retornou à sua ideia de console miniatura em 2024 com Thumby Color. O novo hardware usava um processador RP2350, uma tela colorida de 128-by-128 e botões, deixando muito mais espaço para design de jogos do que seu predecessor monochrome. Seu motor Python incluía sprites e física bidimensional, enquanto uma camada de compatibility reteve acesso a projetos Thumby mais antigos. As primeiras unidades foram enviadas no final de 2024, transformando um pequeno sucessor de keychain programable keychain em um sistema de jogo de pocket capaz."
         },
         "ru": {
-          "headline": "Крошечный экран обретает цвета",
-          "article": "Thumby Color продолжила идею приставки-брелока TinyCircuits, но получила цветной дисплей, более быстрый процессор RP2350 и дополнительные кнопки. Кампания 2024 года обещала неожиданно мощный игровой движок, сохраняя очарование миниатюрного устройства. Игры здесь рассчитаны на обмен и модификацию, а не на закрытый магазин. Thumby Color показывает, что современная авторская портативка может любить ретро, не копируя старое железо."
+          "headline": "Больше, чем горстка пикселей",
+          "article": "В 2024 году TinyCircuits вернулась к идее миниатюрной приставки с Thumby Color. Новый аппарат получил процессор RP2350, цветной экран 128 на 128 пикселей и плечевые кнопки, открыв разработчикам больше возможностей, чем монохромный предшественник. Игровой движок на Python поддерживал спрайты и двумерную физику, а слой совместимости сохранял доступ к старым проектам Thumby. Первые экземпляры отправили покупателям в конце 2024 года: программируемый брелок обзавёлся гораздо более мощным наследником."
         },
         "fr": {
-          "headline": "Le minuscule écran prend des couleurs",
-          "article": "La Thumby Color reprend l'idée de la console-porte-clés de TinyCircuits avec écran couleur, processeur RP2350 plus rapide et davantage de touches. Sa campagne de 2024 présente un moteur de jeu étonnamment riche sans perdre le charme de la miniature. Les jeux sont faits pour être partagés et modifiés. Une console de créateurs moderne peut ainsi célébrer la nostalgie sans seulement imiter de vieux appareils."
+          "headline": "Bien plus qu’une poignée de pixels",
+          "article": "TinyCircuits a repris son idée de console miniature en 2024 avec Thumby Color. Le nouveau matériel utilisait un processeur RP2350, un écran couleur 128-by-128 et des boutons d'appui, laissant beaucoup plus de place pour la conception de jeux que son prédécesseur monochrome. Son moteur de jeu Python incluait des sprites et une physique bidimensionnelle, tandis qu'une couche de compatibilité conservait l'accès aux anciens projets Thumby. Les premières unités ont été livrées à la fin de 2024, transformant un petit successeur programmable du porte-clés en un système de jeu de poche étonnamment capable."
         },
         "de": {
-          "headline": "Ein Winzling entdeckt die Farben",
-          "article": "Thumby Color führte TinyCircuits' Schlüsselbund-Konsole mit Farbdisplay, schnellerem RP2350-Prozessor und mehr Tasten weiter. Die Crowdfunding-Kampagne von 2024 versprach eine erstaunlich vielseitige Spiele-Engine, ohne den Charme des Miniaturformats zu verlieren. Spiele sollten geteilt und verändert werden können. Das zeigt, wie ein moderner Maker-Handheld Nostalgie feiern kann, ohne alte Geräte bloß zu kopieren."
+          "headline": "Mehr als eine Handvoll Pixel",
+          "article": "TinyCircuits kehrte im Jahr 2024 mit Thumby Color zu seiner Mini-Konsolen-Idee zurück. Die neue Hardware verwendete einen RP2350-Prozessor, ein 128-by-128 Farbdisplay und Tasten, die deutlich mehr Spielraum für Gamedesign als sein monochromes Vorgänger ließen. Seine Python-Game Engine beinhaltete Sprites und zweidimensionale Physik, während eine Kompatibilitätsschicht den Zugriff auf ältere Thumby-Projekte behielt. Die ersten Einheiten wurden Ende 2024 ausgeliefert, was einen kleinen programmierbaren Keychain-Nachfolger in ein überraschend leistungsfähiges Pocket Game System verwandelte."
         },
         "ja": {
-          "headline": "小さな画面に色が付いた",
-          "article": "Thumby ColorはTinyCircuitsのキーホルダー型ゲーム機を、カラー画面、高速なRP2350、追加ボタンで進化させた。2024年のクラウドファンディングでは、極小サイズの魅力を保ちながら本格的なゲームエンジンを掲げた。作品は共有や改造を前提としている。昔の機械をただ再現するのではなく、懐かしさを新しい創作へつなぐ現代の小さな携帯機だ。"
+          "headline": "ほんの数ピクセルに広がる世界",
+          "article": "TinyCircuitsは2024年にThumby Colorを発売した。 これはRP2350プロセッサー、128×128のカラーディスプレイ、ボタンを搭載した新型ハードウェアで、モノクロ前作よりゲームデザインの余地が大きくなった。 Pythonゲームエンジンにはスプリットと二次元物理学が含まれており、Thumbyのプロジェクトを継承した互換性層が残されている。 初期ユニットは2024年末に出荷され、小さなプログラマブルキーチェーンの後継機をポケットゲームシステムに変えた。"
         },
         "zh-CN": {
-          "headline": "微型屏幕有了颜色",
-          "article": "Thumby Color 延续 TinyCircuits 的钥匙扣游戏机理念，加入彩色屏幕、更快的 RP2350 处理器和更多按键。2024 年的众筹提出了一个令人惊讶的丰富游戏引擎，同时保留微型设备的可爱。游戏鼓励分享和修改，而非被封闭起来。它证明现代创客掌机可以致敬怀旧，却不必只是复制旧硬件。"
+          "headline": "不止寥寥几个像素",
+          "article": "TinyCircuits在2024年重新回到小型游戏机的概念,推出Thumby Color。 新硬件采用RP2350处理器,128x128彩色显示屏和触控按钮,比单色前代更有空间设计游戏。 Python游戏引擎包含了两维物理和二维物理,同时一个兼容层保留了Thumby项目的旧版本。 第一个单元在2024年末交货,将小型可编程钥匙链的继承者转变成一个非常强大的游戏系统。"
         }
       }
     },
@@ -397,36 +398,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Games on 64 LEDs",
-          "article": "PewPew is a family of small devices designed to introduce people to programming and electronics. Instead of a conventional display, the PewPew Lite uses a matrix of just sixty-four LEDs. Those constraints invite developers to reconsider even the simplest game ideas: a character, obstacle or objective might occupy a single point of light. The limitations become part of the design itself. PewPew demonstrates that learning to create games does not require complex hardware, only room to imagine."
+          "headline": "A whole game in 64 lights",
+          "article": "PewPew approached handheld gaming from the direction of electronics education. Its Lite FeatherWing used an eight-by-eight LED matrix, with no separate pixels available for scores, detailed characters or scenery. In a game of Snake, the moving line and the food each had to be expressed using these few lights. Python-based tools allowed learners to see how simple rules became visible movement. The project turned a small hardware exercise into a playable lesson in game logic."
         },
         "ru": {
-          "headline": "Игры на 64 светодиодах",
-          "article": "PewPew — семейство маленьких устройств, созданных для знакомства с программированием и электроникой. Вместо привычного дисплея PewPew Lite использует матрицу из шестидесяти четырёх светодиодов. В таких условиях разработчику приходится переосмысливать даже простейшие игровые идеи: персонаж, препятствие или цель могут занимать одну светящуюся точку. Здесь ограничения становятся частью замысла. PewPew напоминает, что научиться создавать игры можно и без сложного железа, если устройство оставляет достаточно пространства для воображения."
+          "headline": "Целая игра на 64 светодиодах",
+          "article": "PewPew пришла к портативным играм со стороны обучения электронике. В Lite FeatherWing использовалась матрица восемь на восемь светодиодов: отдельных пикселей для подробных персонажей, декораций или счёта попросту не хватало. В игре Snake и движущуюся змейку, и её еду нужно было изобразить этими немногими огоньками. Инструменты на Python помогали начинающим увидеть, как простые правила превращаются в движение на экране. Небольшое электронное упражнение становилось наглядным уроком игровой логики."
         },
         "es": {
-          "headline": "Juegos en 64 LED",
-          "article": "PewPew es una familia de pequeños dispositivos diseñados para introducir a las personas en la programación y la electrónica. En lugar de una pantalla convencional, el PewPew Lite utiliza una matriz de sólo sesenta y cuatro LED. Esas limitaciones invitan a los desarrolladores a reconsiderar incluso las ideas de juego más simples: un personaje, obstáculo u objetivo puede ocupar un único punto de luz. Las limitaciones pasan a formar parte del diseño mismo. PewPew demuestra que aprender a crear juegos no requiere hardware complejo, sólo espacio para imaginar."
+          "headline": "Un juego entero en 64 luces",
+          "article": "PewPew enfocó el juego portátil desde la dirección de la educación electrónica. Su Lite FeatherWing utilizó una matriz led de ocho por ocho, sin pixels separados disponibles para puntuaciones, personajes detallados o escenario. En un juego de Snake, la línea móvil y el alimento cada uno tenía que ser expresado utilizando estas pocas luces. Python-based herramientas permitieron a los estudiantes ver cómo las reglas simples se convirtieron en movimiento visible. El proyecto convirtió un pequeño ejercicio de hardware en una lección jugable en la lógica del juego."
         },
         "pt-BR": {
-          "headline": "Jogos em 64 LEDs",
-          "article": "PewPew é uma família de pequenos dispositivos projetados para apresentar programação e eletrônica às pessoas. Em vez de um display convencional, o PewPew Lite usa uma matriz de apenas sessenta e quatro LEDs. Essas restrições convidam os desenvolvedores a reconsiderar até mesmo as ideias de jogo mais simples: um personagem, obstáculo ou objetivo pode ocupar um único ponto de luz. As limitações passam a fazer parte do próprio design. PewPew demonstra que aprender a criar jogos não requer hardware complexo, apenas espaço para imaginar."
+          "headline": "Um jogo inteiro em 64 luzes",
+          "article": "PewPew abordou o handheld gaming da direção de educação eletrônica. Seu Lite FeatherWing usou uma matriz LED de 8 por 8, sem pixels separados disponíveis para pontuações, personagens detalhados ou cenografia. Em um jogo de Snake, a linha de movimento e a comida cada tinha que ser expresso usando estas poucas luzes. Python-based tools permitiu aos alunos ver como as regras simples se transformaram em movimento visível. O projeto transformou um pequeno exercício de hardware em uma lição playable em jogo logic."
         },
         "fr": {
-          "headline": "Jeux sur 64 LED",
-          "article": "PewPew est une famille de petits appareils conçus pour initier les gens à la programmation et à l'électronique. Au lieu d'un écran conventionnel, le PewPew Lite utilise une matrice de seulement soixante-quatre LED. Ces contraintes invitent les développeurs à reconsidérer même les idées de jeu les plus simples : un personnage, un obstacle ou un objectif peut occuper un seul point lumineux. Les limitations font partie de la conception elle-même. PewPew démontre qu'apprendre à créer des jeux ne nécessite pas de matériel complexe, mais seulement de la place pour imaginer."
+          "headline": "Tout un jeu en 64 lumières",
+          "article": "PewPew aborde le jeu portable par l’apprentissage de l’électronique. Sa Lite FeatherWing utilisait une matrice de huit LED sur huit. Aucun pixel de plus pour afficher le score, détailler un personnage ou dessiner le décor : dans Snake, le serpent et sa nourriture devaient partager ces quelques lumières. Avec des outils fondés sur Python, les élèves pouvaient voir les règles qu’ils écrivaient se traduire en mouvement. Un petit exercice de montage devenait une leçon de logique à laquelle on pouvait jouer."
         },
         "de": {
-          "headline": "Spiele auf 64 LEDs",
-          "article": "PewPew ist eine Familie kleiner Geräte, die Menschen in die Programmierung und Elektronik einführen sollen. Anstelle eines herkömmlichen Displays verwendet das PewPew Lite eine Matrix aus nur vierundsechzig LEDs. Diese Einschränkungen verleiten Entwickler dazu, selbst die einfachsten Spielideen zu überdenken: Ein Charakter, ein Hindernis oder ein Ziel könnte einen einzelnen Lichtpunkt einnehmen. Die Einschränkungen werden Teil des Designs selbst. PewPew zeigt, dass das Erlernen des Erstellens von Spielen keine komplexe Hardware erfordert, sondern nur Raum für Vorstellungskraft."
+          "headline": "Ein ganzes Spiel in 64 Lichtern",
+          "article": "PewPew näherte sich Handheld-Gaming von der Richtung der Elektronik-Erziehung an. Sein Lite FeatherWing verwendete eine 8-by-8 LED-Matrix, ohne separate Pixel für Scores, detaillierte Charaktere oder Scenery. In einem Spiel von Snake musste die Bewegungslinie und die Nahrung mit diesen wenigen Lichtern ausgedrückt werden. Python-basierte Tools ermöglichten den Lernenden zu sehen, wie einfache Regeln in sichtbare Bewegung umgewandelt werden. Das Projekt verwandelte eine kleine Hardware-Übung in eine spielbare Lektion in Spiellogik."
         },
         "ja": {
-          "headline": "64個のLEDを使ったゲーム",
-          "article": "PewPew は、人々にプログラミングとエレクトロニクスを紹介するために設計された小型デバイス ファミリです。 PewPew Lite は、従来のディスプレイの代わりに、わずか 64 個の LED のマトリクスを使用します。これらの制約により、開発者は最も単純なゲームのアイデアでさえ再考するよう求められます。つまり、キャラクター、障害物、または目標が単一の光点を占める可能性があります。制限は設計自体の一部になります。 PewPew は、ゲームの作成を学ぶには複雑​​なハードウェアは必要なく、想像する余地だけが必要であることを示しています。"
+          "headline": "64個の光でひとつのゲーム",
+          "article": "PewPewはエレクトロニクス教育の方向からハンドヘルドゲームを取り入れ、Lite FeatherWingは8×8 LEDマトリックスを使用し、スコア、詳細キャラクターやシーンに分けられたピクセルがない。Snakeのゲームでは、動きや食べ物を表現するにはこれらの光を使う必要があった。 Pythonをベースとしたツールは学習者に簡単なルールが視覚的動作に変化する様子を見せ、小さなハードウェア演習をゲームロジックの遊べるレッスンに変えた。"
         },
         "zh-CN": {
-          "headline": "64 个灯点上的游戏",
-          "article": "PewPew 是一个为编程和电子技术入门设计的小型设备家族。PewPew Lite 用 64 个 LED 排成的点阵代替了传统屏幕。这让开发者连最简单的游戏想法也要重新琢磨：角色、障碍物或目标都可能只占一个光点。限制本身成了设计的一部分。PewPew 表明，学习制作游戏无需复杂的硬件，只要还留有想象的空间。"
+          "headline": "64 盏灯里的完整游戏",
+          "article": "PewPew从电子教育的角度对手持式游戏进行了研究。 它的 Lite FeatherWing 使用一个8x8 LED矩阵,没有单独的像素可用于评分,详细的字符或场景。 在Snake游戏中,移动线和食物都必须通过这几个灯光来表达。 Python基础工具让学习者看到简单的规则如何变成视觉运动。 该项目将小硬件练习转变为游戏逻辑的可玩课程。"
         }
       }
     },
@@ -450,36 +451,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Python games on the RP2040",
-          "article": "PicoPad appeared in the Czech Republic in 2023, another example of how an inexpensive microcontroller can become the heart of a gaming handheld. A colour screen and familiar buttons turn its RP2040 board into a compact place for experimentation. The picogame library lets creators write Python games and transfer them to the device together with their artwork. In projects like this, the pleasure lies not only in the finished games, but also in understanding and changing them."
+          "headline": "A Pico with game controls",
+          "article": "The Czech PicoPad project gave the inexpensive RP2040 microcontroller a color display, a directional pad and four action buttons. Instead of imposing a single development environment, the open hardware attracted projects written in C, Arduino tools and Python. Its expansion connector also exposed signals for external sensors and electronics. A learner could start with a small game and then build an accessory that changed how the console behaved, using the same device for both software and hardware experiments."
         },
         "ru": {
-          "headline": "Игры на Python и RP2040",
-          "article": "PicoPad появился в Чехии в 2023 году как ещё один пример того, что портативку можно создать вокруг недорогого микроконтроллера. Цветной дисплей и обычные игровые кнопки превращают плату на RP2040 в небольшую площадку для экспериментов. Библиотека picogame позволяет писать игры на Python и переносить их на устройство вместе с графикой. В таких проектах важен не только готовый каталог: сама возможность понять, изменить и дополнить программу становится частью удовольствия."
+          "headline": "Raspberry Pi Pico с игровыми кнопками",
+          "article": "Чешский проект PicoPad снабдил недорогой микроконтроллер RP2040 цветным экраном, крестовиной и четырьмя игровыми кнопками. Открытое устройство не ограничивалось одной средой разработки: для него появились проекты на C, Arduino и Python. Разъём расширения позволял подключать внешние датчики и другую электронику. Можно было начать с небольшой игры, а затем собрать собственное дополнение, меняющее поведение консоли, используя один аппарат для программных и аппаратных экспериментов."
         },
         "es": {
-          "headline": "Juegos de Python en el RP2040",
-          "article": "PicoPad apareció en la República Checa en 2023, otro ejemplo de cómo un microcontrolador económico puede convertirse en el corazón de una computadora de mano para juegos. Una pantalla a color y botones familiares convierten su placa RP2040 en un lugar compacto para la experimentación. La biblioteca picogame permite a los creadores escribir juegos en Python y transferirlos al dispositivo junto con su obra de arte. En proyectos como éste, el placer no sólo reside en los juegos terminados, sino también en comprenderlos y modificarlos."
+          "headline": "Una Pico con mandos de juego",
+          "article": "El proyecto checo PicoPad dio al microcontrolador RP2040 una pantalla de color, un mando direccional y cuatro botones de acción. En lugar de imponer un entorno de desarrollo único, el hardware abierto atraía proyectos escritos en C, Arduino y Python. Su conector de expansión también exponía señales para sensores externos y electrónica. Un estudiante podía comenzar con un pequeño juego y luego construir un accesorio que cambiaba el comportamiento de la consola, utilizando el mismo dispositivo para experimentos de software y hardware."
         },
         "pt-BR": {
-          "headline": "Jogos Python no RP2040",
-          "article": "O PicoPad apareceu na República Tcheca em 2023, outro exemplo de como um microcontrolador barato pode se tornar o coração de um portátil para jogos. Uma tela colorida e botões familiares transformam sua placa RP2040 em um local compacto para experimentação. A biblioteca picogame permite que os criadores escrevam jogos em Python e os transfiram para o dispositivo junto com sua arte. Em projetos como este, o prazer não está apenas nos jogos finalizados, mas também em compreendê-los e alterá-los."
+          "headline": "Um Pico com controles de jogo",
+          "article": "O projeto checo PicoPad deu ao microcontrolador RP2040 uma tela colorida, um paddle direcional e quatro botões de ação. Em vez de impor um ambiente de desenvolvimento único, o hardware aberto atraiu projetos escritos em C, Arduino tools e Python. Seu conector de expansão também expou sinais para sensores externos e eletrônica. Um learner poderia começar com um pequeno jogo e então construir um accessory que mudou como o console se comporta, usando o mesmo dispositivo para software e hardware experimentos."
         },
         "de": {
-          "headline": "Python-Spiele auf dem RP2040",
-          "article": "PicoPad erschien 2023 in der Tschechischen Republik, ein weiteres Beispiel dafür, wie ein kostengünstiger Mikrocontroller zum Herzstück eines Gaming-Handhelds werden kann. Ein Farbbildschirm und bekannte Tasten machen das RP2040-Board zu einem kompakten Ort zum Experimentieren. Mit der Picogame-Bibliothek können Entwickler Python-Spiele schreiben und diese zusammen mit ihren Kunstwerken auf das Gerät übertragen. Bei Projekten wie diesem liegt die Freude nicht nur in den fertigen Spielen, sondern auch darin, diese zu verstehen und zu verändern."
+          "headline": "Ein Pico mit Spielsteuerung",
+          "article": "Das PicoPad-Projekt in Tschechien gab dem preisgünstigen Mikrocontroller RP2040 eine Farbanzeige, einen Steuerungspad und vier Action-Tasten. Anstatt eine einzige Entwicklungsumgebung aufzuerlegen, zog die offene Hardware Projekte an, die in C, Arduino Tools und Python geschrieben wurden. Sein Expansion Connector zeigte auch Signale für externe Sensoren und Elektronik. Ein Lerner konnte mit einem kleinen Spiel beginnen und dann ein Accessoire bauen, das das Verhalten der Konsole veränderte, indem er dasselbe Gerät für Software- und Hardware-Experimente verwendete."
         },
         "fr": {
-          "headline": "Jeux Python sur le RP2040",
-          "article": "PicoPad est apparu en République tchèque en 2023, un autre exemple de la façon dont un microcontrôleur bon marché peut devenir le cœur d'un ordinateur de poche de jeu. Un écran couleur et des boutons familiers transforment sa carte RP2040 en un lieu compact d'expérimentation. La bibliothèque picogame permet aux créateurs d'écrire des jeux Python et de les transférer sur l'appareil avec leurs illustrations. Dans des projets comme celui-ci, le plaisir ne réside pas seulement dans les jeux terminés, mais aussi dans leur compréhension et leur modification."
+          "headline": "Un Pico avec des commandes de jeu",
+          "article": "Le projet tchèque PicoPad a doté le microcontrôleur bon marché RP2040 d’un écran couleur, d’une croix directionnelle et de quatre boutons d’action. Ce matériel ouvert a accueilli des projets en C, en Python ou réalisés avec les outils Arduino. Un connecteur d’extension donnait également accès aux signaux nécessaires aux capteurs et aux circuits externes. Sur un même appareil, on pouvait commencer par écrire un petit jeu, puis construire un accessoire qui changeait le comportement de la console."
         },
         "ja": {
-          "headline": "RP2040 上の Python ゲーム",
-          "article": "PicoPad は 2023 年にチェコ共和国で登場しました。これは、安価なマイクロコントローラーがどのようにゲーム用ハンドヘルドの心臓部になり得るかを示すもう 1 つの例です。カラー画面と使い慣れたボタンにより、RP2040 ボードが実験用のコンパクトな場所に変わります。 picogame ライブラリを使用すると、クリエイターは Python ゲームを作成し、アートワークとともにデバイスに転送できます。このようなプロジェクトでは、完成したゲームだけでなく、それを理解し、変更することにも喜びがあります。"
+          "headline": "ゲーム操作ボタンを備えたPico",
+          "article": "チェコのPicoPadプロジェクトは、低価格のRP2040マイクロコントローラにカラーディスプレイ、指令パッド、4つのアクションボタンを付けた。 単一の開発環境ではなく、オープンハードウェアはC、ArduinoとPythonで書かれたプロジェクトを引き付け、その拡張コンタクタは外部センサーや電子機器の信号を露出させる。 学習者は小さなゲームから始め、ソフトウェアとハードウェアの実験に同じ装置を使ってコンソールの振る舞いを変えるアッセイを作ることができた。"
         },
         "zh-CN": {
-          "headline": "在 RP2040 上用 Python 做游戏",
-          "article": "PicoPad 于 2023 年在捷克问世，是廉价微控制器成为游戏掌机核心的又一个例子。一块彩屏和一组熟悉的按键，让采用 RP2040 的电路板变成了小巧的实验场。借助 picogame 库，创作者可以用 Python 编写游戏，把程序连同画面素材一起传到设备上。这样的项目带来的乐趣，既来自玩到的游戏，也来自亲手弄懂它、改变它的过程。"
+          "headline": "带游戏按键的 Pico",
+          "article": "捷克的PicoPad项目为低成本的RP2040微控制器提供了一个颜色显示屏、一个指向板和四个动作按钮。 相对于单一开发环境,开放硬件吸引了用C、Arduino工具和 Python编写的项目。 它的扩展连接器还为外部传感器和电子设备提供信号。 学习者可以从小游戏开始,然后制作一个改变控制器行为的附件,使用同一设备进行软件和硬件试验。"
         }
       }
     },
@@ -493,7 +494,8 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://github.com/pimoroni/picosystem",
-        "https://shop.pimoroni.com/products/picosystem"
+        "https://shop.pimoroni.com/products/picosystem",
+        "https://wholesale.pimoroni.com/products/picosystem"
       ],
       "specs": {
         "display": "240 × 240 IPS",
@@ -502,50 +504,52 @@
       },
       "copy": {
         "en": {
-          "headline": "A handheld for game developers",
-          "article": "The arrival of the inexpensive RP2040 microcontroller inspired a variety of unusual electronics projects. Britain's Pimoroni turned it into PicoSystem, a compact gaming handheld intended for original programs and developers' experiments. A square colour display and simple controls create constraints that make a game's design especially visible. PicoSystem belongs to the modern culture of small independent consoles, where a device is interesting not only for the games it plays, but for what its owners can create themselves."
+          "headline": "Racing on a square screen",
+          "article": "Pimoroni's PicoSystem arrived in 2021, enclosing a Raspberry Pi RP2040 microcontroller and a square color display in a small aluminum case. Its built-in tools addressed sprites, sound and input without demanding a conventional console development kit. The community produced very different games for the same hardware: Rainbow Ascent turned jumping into a vertical challenge, while Super Blit Kart recreated the look of classic Mode 7 racing. Both fitted within the modest memory of a microcontroller."
         },
         "es": {
-          "headline": "Una consola para crear juegos",
-          "article": "Pimoroni creó PicoSystem alrededor del RP2040. Su pantalla cuadrada, la cruceta y cuatro botones ofrecen un punto de partida para pequeños juegos independientes."
+          "headline": "Carreras en una pantalla cuadrada",
+          "article": "El PicoSystem de Pimoroni llegó en 2021, incorporando un microcontrolador Raspberry Pi RP2040 y una pantalla de color cuadrado en una pequeña caja de aluminio. Sus herramientas integradas abordaban sprites, sonido y entrada sin requerir un kit de desarrollo convencional de consola. La comunidad produjo juegos muy diferentes para el mismo hardware: Rainbow Ascent convirtió el salto en un desafío vertical, mientras que Super Blit Kart recreó la apariencia del clásico Mode 7 racing. Ambos cabían dentro de la memoria modesta de un microcontrolador."
         },
         "pt-BR": {
-          "headline": "Um portátil para criar jogos",
-          "article": "A Pimoroni criou o PicoSystem em torno do RP2040. A tela quadrada, o direcional e os quatro botões servem de ponto de partida para jogos independentes."
+          "headline": "Corridas em uma tela quadrada",
+          "article": "O PicoSystem de Pimoroni chegou em 2021, contendo um microcontrolador Raspberry Pi RP2040 e uma tela colorida em uma pequena caixa de alumínio. Suas ferramentas incorporadas abordavam sprites, som e entrada sem exigir um kit de desenvolvimento de console convencional. A comunidade produziu jogos muito diferentes para o mesmo hardware: Rainbow Ascent transformou saltar em um desafío vertical, enquanto Super Blit Kart recriou a aparência do clássico Mode 7 racing racing. Ambos se encaixam dentro da memória modesta de um microcontroller."
         },
         "ru": {
-          "headline": "Портативка для разработчиков игр",
-          "article": "Появление недорогого микроконтроллера RP2040 вдохновило множество необычных электронных проектов. Британская Pimoroni превратила его в PicoSystem — компактную игровую портативку, рассчитанную на собственные программы и эксперименты разработчиков. Цветной квадратный экран и простое управление задают условия, в которых особенно заметна изобретательность автора игры. PicoSystem принадлежит к современной культуре маленьких независимых приставок: здесь устройство интересно не только тем, во что на нём можно играть, но и тем, что можно создать самостоятельно."
+          "headline": "Гонки на квадратном экране",
+          "article": "В 2021 году Pimoroni поместила микроконтроллер Raspberry Pi RP2040 и квадратный цветной экран в небольшой алюминиевый корпус PicoSystem. Инструменты разработки позволяли работать со спрайтами, звуком и управлением без традиционного консольного SDK. Для одного и того же устройства появлялись совсем разные игры: Rainbow Ascent превращала прыжки в вертикальное испытание, а Super Blit Kart воспроизводила знакомую стилистику гонок с Mode 7. Обе умещались в скромной памяти микроконтроллера."
         },
         "fr": {
-          "headline": "Une console pour créer des jeux",
-          "article": "Pimoroni a conçu la PicoSystem autour du RP2040. Son écran carré, sa croix directionnelle et ses quatre boutons invitent à créer de petits jeux indépendants."
+          "headline": "Des courses sur un écran carré",
+          "article": "Le PicoSystem de Pimoroni est arrivé en 2021, englobant un microcontrôleur Raspberry Pi RP2040 et un écran couleur dans un petit boîtier en aluminium. Ses outils intégrés traitaient les sprites, le son et l'entrée sans nécessiter un kit de développement conventionnel de console. La communauté a produit des jeux très différents pour le même matériel: Rainbow Ascent a transformé le saut en un défi vertical, tandis que Super Blit Kart a recréé le look classique de Mode 7 racing. Tous deux ont été intégrés dans la mémoire modeste d'un microcontrôleur."
         },
         "de": {
-          "headline": "Ein Handheld zum Spieleentwickeln",
-          "article": "Pimoroni entwickelte das PicoSystem mit dem RP2040. Das quadratische Display, das Steuerkreuz und vier Tasten bilden die Grundlage für kleine, selbst entwickelte Spiele."
+          "headline": "Rennen auf einem quadratischen Display",
+          "article": "Pimoronis PicoSystem kam 2021 auf den Markt und beinhaltete einen Raspberry Pi RP2040 Mikrocontroller und ein Quadrat-Farbdisplay in einem kleinen Aluminiumgehäuse. Seine integrierten Werkzeuge adressierten Sprites, Sound und Input, ohne ein traditionelles Konsolen-Entwicklungskit zu benötigen. Die Community produzierte sehr unterschiedliche Spiele für dieselbe Hardware: Rainbow Ascent verwandelte Springen in eine vertikale Herausforderung, während Super Blit Kart das Aussehen des klassischen Mode 7 Rennens wiederherstellte. Beide passen in den kleinen Speicher eines Mikrocontrollers."
         },
         "ja": {
-          "headline": "ゲームを作るための携帯機",
-          "article": "Pimoroni は RP2040 を使って PicoSystem を開発した。正方形の画面と十字キー、4 つのボタンを使い、自作ゲームを楽しめる。"
+          "headline": "正方形の画面でレース",
+          "article": "PimoroniのPicoSystemは2021年に発売され、Raspberry Pi RP2040マイクロコントローラと四角ディスプレイを小型アルミケースに収めた。 コンソール開発キットを必要としない内蔵ツールでスプリット、サウンド、インプットを処理できる。 同じハードウェアで同じゲームを作り出したコミュニティは、Rainbow Ascentがジャンプを垂直挑戦に変えたり、Super Blit Kartがクラシックモード7レーシングのようなモード7レーシングを再現したりした。"
         },
         "zh-CN": {
-          "headline": "为游戏开发者打造的掌机",
-          "article": "英国厂商 Pimoroni 采用 RP2040 芯片打造了 PicoSystem。方形彩屏、方向键和四枚按键为独立开发者提供了创作小游戏的空间。"
+          "headline": "方形屏幕上的赛车",
+          "article": "Pimoroni的PicoSystem于2021年推出,它包含一个Raspberry Pi RP2040微控制器和一个四角色显示屏,并且在一个小型铝制箱中装载了一个Raspberry Pi RP2040微控制器和一个四角色显示屏。 它的内置工具可以处理声音、声音和输入,而不需要传统的开发工具。 社区为同一硬件制作了非常不同的游戏:Rainbow Ascent将跳跃变成垂直挑战,Super Blit Kart重新创造了Mode 7赛车的经典模式,两者都在微控制器的小容量内。"
         }
       }
     },
     {
       "id": "gamebuino-meta",
       "device": "Gamebuino META",
-      "year": "2017",
+      "year": "2010s",
       "maker": "Gamebuino",
       "country": "FR",
       "image": "design-concepts/platform-stickers/gamebuinometa.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://gamebuino.com/",
-        "https://github.com/Gamebuino/Gamebuino-META"
+        "https://github.com/Gamebuino/Gamebuino-META",
+        "https://gamebuino.com/press",
+        "https://www.kickstarter.com/projects/rodot/gamebuino-meta"
       ],
       "specs": {
         "display": "160 × 128 TFT",
@@ -554,36 +558,36 @@
       },
       "copy": {
         "ru": {
-          "headline": "Цветное поколение Gamebuino",
-          "article": "После успеха монохромной Gamebuino Classic французский проект получил новое воплощение — Gamebuino META. Цветной экран, обновлённое железо и световые эффекты расширили пространство для творчества, но главная идея осталась прежней: человек должен иметь возможность сам написать игру для своей приставки. Библиотека и открытые инструменты сделали освоение программирования частью игровой культуры. META показывает, как маленькая образовательная консоль может развиваться вместе со своим сообществом, не превращаясь в уменьшенную копию больших игровых систем."
+          "headline": "Приставка с собственной подсветкой",
+          "article": "Вторая Gamebuino обрела форму во Франции во время краудфандинговой кампании конца 2017 года. META заменила монохромный экран Classic цветным и получила световые эффекты, сохранив ориентацию на любителей электроники. Команда Орельена Родота оставила доступ к выводам микроконтроллера, чтобы расширять приставку с помощью привычных плат и библиотек Arduino. На microSD могли соседствовать игры и эксперименты, в которых консоль управляла совершенно другими электронными изобретениями."
         },
         "en": {
-          "headline": "Gamebuino's colour generation",
-          "article": "After the monochrome Gamebuino Classic, the French project took a new form with Gamebuino META. A colour display, updated hardware and lighting effects expanded the space for creative experiments, while the central idea remained intact: owners should be able to write games for their own console. Libraries and open development tools made programming part of the play culture. META shows how a small educational handheld can evolve with its community without becoming a miniature imitation of mainstream games hardware."
+          "headline": "The console that lights up the room",
+          "article": "The second Gamebuino took shape in France with a crowdfunding campaign in late 2017. META replaced the Classic's monochrome display with color and added lighting effects, but retained its maker-oriented approach. Aurélien Rodot's team exposed the microcontroller's connections so that familiar Arduino shields and libraries could extend the machine. Games could live on a microSD card, alongside experiments that used the console as the controller for entirely different electronic inventions."
         },
         "es": {
-          "headline": "La generación en color de Gamebuino",
-          "article": "Después de la Gamebuino Classic monocroma, el proyecto francés creó la META. La pantalla en color y las luces ampliaron las posibilidades de juego. Con las bibliotecas abiertas, cualquiera podía estudiar cómo funcionaba un juego y programar otro para su propia consola."
+          "headline": "La consola que ilumina la habitación",
+          "article": "El segundo Gamebuino se formó en Francia con una campaña de crowdfunding a finales de 2017. META reemplazó la pantalla monocromática del Classic con colores y añadió efectos de iluminación, pero mantuvo su enfoque orientado al fabricante. El equipo de Aurélien Rodot expuso las conexiones del microcontrolador para que los Arduino tradicionales y bibliotecas pudieran ampliar la máquina. Los juegos podían vivir en una tarjeta microSD, junto con experimentos que utilizaban la consola como controlador para inventos electrónicos completamente diferentes."
         },
         "pt-BR": {
-          "headline": "A geração colorida do Gamebuino",
-          "article": "Depois do Classic monocromático, a equipe francesa levou o Gamebuino às cores. A tela e as luzes deram aos criadores novos recursos para brincar. As ferramentas abertas mantiveram a proposta original de colocar nas mãos de quem joga a possibilidade de programar para o próprio portátil."
+          "headline": "O console que ilumina o quarto",
+          "article": "O segundo Gamebuino surgiu na França com uma campanha de crowdfunding no final de 2017. META substituiu a tela monocromática do Classic com cores e acrescentou efeitos de iluminação, mas manteve sua abordagem orientada para o fabricante. A equipe de Aurélien Rodot expuse as conexões do microcontroller para que Arduinos e bibliotecas familiares pudessem expandir a máquina. Jogos podiam viver em um carto microSD, junto com experimentos que usavam o console como controlador para inventos eletrônicos completamente diferentes."
         },
         "fr": {
-          "headline": "Gamebuino passe à la couleur",
-          "article": "Après la Classic monochrome, le projet français a donné naissance à la META. L’écran couleur et les effets lumineux ont ouvert de nouveaux terrains de jeu. Grâce aux bibliothèques ouvertes, les joueurs pouvaient toujours comprendre le programme et écrire des jeux pour leur propre console."
+          "headline": "La console qui éclaire la pièce",
+          "article": "Le deuxième Gamebuino a pris forme en France avec une campagne de crowdfunding à la fin 2017. META a remplacé l'écran monochrome du Classic par des couleurs et des effets lumineux, mais a conservé son approche axée sur le fabricant. L'équipe d'Aurelien Rodot a exposé les connexions du microcontrôleur afin que les Arduinos et bibliothèques familières puissent étendre la machine. Les jeux pouvaient vivre sur une carte microSD, ainsi que des expériences utilisant la console comme contrôleur pour des inventions électroniques complètement différentes."
         },
         "de": {
-          "headline": "Die farbige Gamebuino-Generation",
-          "article": "Auf den monochromen Gamebuino Classic folgte in Frankreich der META. Sein Farbdisplay und die Lichteffekte gaben den Spielen neue Ausdrucksmöglichkeiten. Mit offenen Werkzeugen konnten Spieler weiterhin den Programmcode erkunden und eigene Spiele für ihr Gerät schreiben."
+          "headline": "Die Konsole, die das Zimmer erhellt",
+          "article": "Das zweite Gamebuino entstand in Frankreich mit einer Crowdfunding-Kampagne Ende 2017. META ersetzte das monochrome Display des Classic durch Farben und fügte Lichteffekte hinzu, aber behielt seinen Maker-orientierten Ansatz bei. Aurélien Rodots Team öffnete die Verbindungen des Mikrocontrollers, so dass Arduino-Schild und Bibliotheken die Maschine erweitern konnten. Spiele konnten auf einer microSD-Karte leben, zusammen mit Experimenten, die die Konsole als Controller für ganz andere elektronische Erfindungen verwendeten. Spiele konnten auf einer microSD-Karte leben, zusammen mit Experimenten, die die Konsole als Controller für ganz andere elektronische Erfindungen verwendeten."
         },
         "ja": {
-          "headline": "カラーになったGamebuino",
-          "article": "フランスで生まれたモノクロのClassicに続き、METAではカラー画面と光の演出が加わった。遊ぶ人が自分の携帯機で動くゲームを作れるという発想は変わらず、公開されたライブラリを通じて作品の仕組みも学べた。"
+          "headline": "部屋を照らすゲーム機",
+          "article": "フランスで生まれた2代目Gamebuinoは、2017年末のクラウドファンディングで姿を現した。METAはClassicのモノクロ画面をカラー化し、照明効果も加えたが、作る人のための設計は受け継いだ。Aurélien Rodotのチームはマイコンの端子を外部から使えるようにし、Arduinoのシールドやライブラリで機能を拡張できるようにした。microSDカードにはゲームのほか、本体を電子工作のコントローラーとして使う実験用プログラムも入れられた。"
         },
         "zh-CN": {
-          "headline": "Gamebuino 的彩色一代",
-          "article": "继单色的 Classic 之后，法国团队推出了 META。彩色屏幕和灯光让开发者有了更多表达手段。玩家仍然可以借助开放的工具了解游戏的工作原理，并为自己手中的设备编写游戏。"
+          "headline": "照亮房间的游戏机",
+          "article": "第二个Gamebuino在法国通过2017年末的一项募资活动形成了。 META将Classic的单色显示屏替换为彩色显示屏,并增加了光效,但保留了其制造者导向的方针。 Aurélien Rodot的团队展示了微控制器的连接,以便Arduino和库可以扩展机器。 游戏可以存储在microSD卡上,同时还有使用游戏机作为控制器的实验,用于完全不同的电子发明。"
         }
       }
     },

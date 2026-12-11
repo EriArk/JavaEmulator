@@ -8,9 +8,22 @@
             android:entries="@array/interface_layout_names" android:entryValues="@array/interface_layout_values"
             app:useSimpleSummaryProvider="true" />
 
+        <SwitchPreferenceCompat android:key="menu_music" android:defaultValue="false"
+            android:title="@string/menu_music" />
+        <SeekBarPreference android:key="menu_music_volume" android:dependency="menu_music" android:defaultValue="25"
+            android:max="100" app:showSeekBarValue="true" android:title="@string/menu_music_volume" />
+
+        <SwitchPreferenceCompat android:key="menu_effects" android:defaultValue="false"
+            android:title="@string/menu_effects" />
+        <SeekBarPreference android:key="menu_effects_volume" android:dependency="menu_effects" android:defaultValue="35"
+            android:max="100" app:showSeekBarValue="true" android:title="@string/menu_effects_volume" />
+
         <SwitchPreferenceCompat android:key="pref_museum_guide" android:defaultValue="true"
             android:title="@string/museum_show_guide" />
 
+        <Preference android:key="pref_accent_hex" android:title="@string/appearance_accent" />
+        <ListPreference android:key="pref_lighting" android:title="@string/appearance_lighting" android:defaultValue="subtle"
+            android:entries="@array/appearance_lighting_names" android:entryValues="@array/appearance_lighting_values" app:useSimpleSummaryProvider="true" />
         <Preference android:key="pref_palette" android:title="@string/settings_visual_style"
             android:icon="@drawable/ic_setting_theme" />
 

@@ -37,6 +37,10 @@ final class ArchiveCatalogue {
         if (current.has("systemResources")) load(systems, current.getJSONArray("systemResources"));
         if (current.has("museum")) load(museum, current.getJSONArray("museum"));
         if (current.has("updates")) load(updates, current.getJSONArray("updates"));
+        if (context.getPackageName().endsWith(".dingoocheck.debug")) {
+            JSONArray offers = ArchiveFeed.tester(context).current().optJSONArray("updates");
+            if (offers != null) load(updates, offers);
+        }
         try (BufferedReader reader = reader(context, "archive/system-resources.tsv")) {
             reader.readLine();
             for (String line; (line = reader.readLine()) != null;) {

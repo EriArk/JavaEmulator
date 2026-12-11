@@ -15,6 +15,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.*;
 import ru.playsoftware.j2meloader.applist.*;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
+import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 import ru.playsoftware.j2meloader.config.*;
 
 /** Shared storage, artwork and card actions for file-based handheld packages. */
@@ -82,7 +83,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         File tmp = Files.createTempDirectory(root.toPath(), ".import-").toFile();
         try {
             File content = new File(tmp,"import");
-            Files.copy(in, content.toPath());
+            String sourceHash = SourceIdentity.copyAndHash(in, content);
             Properties info = new Properties();
             if (name.toLowerCase(Locale.ROOT).endsWith(".zip")) {
                 try { GameArtwork.extractArchive(content, tmp, null, false); }
@@ -90,6 +91,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
             }
             String id = inspect(context, content, name, info);
             info.setProperty("source",source);
+            info.setProperty("archiveSha256",sourceHash);
             File dir = new File(root, id);
             File game = new File(dir, filename(info));
             boolean refresh = refreshContentOnImport(info) && new File(dir, "card.properties").isFile();
@@ -99,6 +101,10 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
                 mergePackage(tmp, dir);
                 Properties existing = load(dir);
                 existing.setProperty("source",source);
+                if (refresh || (!sourceHash.equals(existing.getProperty("archiveSha256"))
+                        && game.length() == content.length() && SourceIdentity.sha256(game).equals(SourceIdentity.sha256(content)))) {
+                    existing.setProperty("archiveSha256",sourceHash);
+                }
                 updateImport(existing, info);
                 store(dir,existing);
                 for (String art : new String[]{"cover.png", "icon.png"}) {

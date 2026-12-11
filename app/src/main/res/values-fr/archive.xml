@@ -84,4 +84,15 @@
     <string name="modern_home">Accueil</string>
     <string name="museum_continue_reading">Reprendre la lecture</string>
     <string name="museum_return_home">Retour au musée</string>
+    <string name="menu_music">Musique du menu</string>
+    <string name="menu_music_volume">Volume de la musique</string>
+    <string name="menu_effects">Sons du menu</string>
+    <string name="menu_effects_volume">Volume des effets</string>
+    <string name="appearance_accent">Couleur d’accent</string>
+    <string name="appearance_lighting">Éclairage</string>
+    <string name="appearance_reset">Réinitialiser</string>
+    <string-array name="appearance_lighting_names"><item>Aucun</item><item>Discret</item><item>Intense</item></string-array>
+    <string name="museum_guide_label">Guide du musée</string>
+    <string name="museum_guide_hint">Explorez les appareils par famille ou par décennie, ou choisissez une visite à lire. Votre progression est conservée à la sortie.</string>
+    <string name="archive_tester_feed">Catalogue de test</string>
 </resources>

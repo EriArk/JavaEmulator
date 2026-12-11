@@ -40,6 +40,10 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 	public void onCreatePreferences(Bundle bundle, String rootKey) {
         String selectedLayout = ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(requireContext());
         setPreferencesFromResource(R.xml.preferences, rootKey);
+        Preference accent = findPreference("pref_accent_hex");
+        if (accent != null) accent.setOnPreferenceClickListener(item -> {
+            ru.playsoftware.j2meloader.ui.AccentDialog.show(requireActivity()); return true;
+        });
         androidx.preference.ListPreference interfaceLayout = findPreference(ru.playsoftware.j2meloader.ui.InterfaceLayout.KEY);
         if (interfaceLayout != null) interfaceLayout.setValue(selectedLayout);
 		styleRows(getPreferenceScreen());

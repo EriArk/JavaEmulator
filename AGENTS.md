@@ -52,3 +52,10 @@ remain visible after updating the installed app.
 For every new platform, wire and verify the shared Show FPS overlay as part of the platform lifecycle checks in `docs/PLATFORM_ISSUES.md`.
 
 Verify each change as part of the same implementation task. Prioritize checks that exercise the changed user workflow.
+
+For each interface change, compare the affected screen with its approved design
+reference when available. Inspect rendered screens in the same pass, including
+a narrow phone, square handheld and landscape layout when geometry changes.
+Check artwork proportions, text wrapping, spacing, contrast and controller
+focus. Exercise the main action by touch and controller where supported, and
+correct visible defects before recording the result.

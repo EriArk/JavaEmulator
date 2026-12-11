@@ -87,4 +87,16 @@
     <string name="modern_home">Home</string>
     <string name="museum_continue_reading">Continue reading</string>
     <string name="museum_return_home">Return to Museum</string>
+    <string name="menu_music">Menu music</string>
+    <string name="menu_music_volume">Music volume</string>
+    <string name="menu_effects">Menu sound effects</string>
+    <string name="menu_effects_volume">Sound effects volume</string>
+    <string name="appearance_accent">Accent color</string>
+    <string name="appearance_lighting">Lighting</string>
+    <string name="appearance_reset">Reset</string>
+    <string-array name="appearance_lighting_names"><item>Off</item><item>Subtle</item><item>Expressive</item></string-array>
+    <string-array name="appearance_lighting_values" translatable="false"><item>none</item><item>subtle</item><item>expressive</item></string-array>
+    <string name="museum_guide_label">Meet your museum guide</string>
+    <string name="museum_guide_hint">Browse the halls by device family, follow the timeline, or choose a tour to read. Your reading position is saved when you leave.</string>
+    <string name="archive_tester_feed">Tester feed</string>
 </resources>

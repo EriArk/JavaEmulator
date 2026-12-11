@@ -30,7 +30,7 @@ final class MuseumGallery extends WebView {
     private JSONObject model;
 
     enum Page {
-        HOME("/museum.html"), EXHIBIT("/exhibit.html"), TOURS("/tours.html"), HALLS("/halls.html");
+        HOME("/museum.html"), EXHIBIT("/exhibit.html"), TOURS("/tours.html"), EDITION("/edition.html"), HALLS("/halls.html");
         final String path;
         Page(String path) { this.path = path; }
     }
@@ -54,6 +54,9 @@ final class MuseumGallery extends WebView {
                         case "/exhibit.html": return raw(R.raw.museum_exhibit_page, "text/html");
                         case "/exhibit.css": return raw(R.raw.museum_exhibit_style, "text/css");
                         case "/exhibit.js": return raw(R.raw.museum_exhibit_script, "application/javascript");
+                        case "/edition.html": return raw(R.raw.archive_edition_page, "text/html");
+                        case "/edition.js": return raw(R.raw.archive_edition_script, "application/javascript");
+                        case "/edition.css": return raw(R.raw.archive_edition_style, "text/css");
                         case "/halls.html": return raw(R.raw.museum_halls_page, "text/html");
                         case "/halls.js": return raw(R.raw.museum_halls_script, "application/javascript");
                         case "/halls.css": return raw(R.raw.museum_halls_style, "text/css");
@@ -64,6 +67,11 @@ final class MuseumGallery extends WebView {
                         case "/museum.html": return raw(R.raw.museum_home_page, "text/html");
                         case "/museum.css": return raw(R.raw.museum_home_style, "text/css");
                         case "/museum.js": return raw(R.raw.museum_home_script, "application/javascript");
+                    }
+                    if (screen == Page.EXHIBIT && uri.getPath().matches("/museum-photos/[a-z0-9-]+\\.jpg")) {
+                        try {
+                            return new WebResourceResponse("image/jpeg", null, getResources().getAssets().open(uri.getPath().substring(1)));
+                        } catch (java.io.IOException ignored) { }
                     }
                     if (uri.getPath().startsWith("/art/")) {
                         try {
@@ -84,6 +92,7 @@ final class MuseumGallery extends WebView {
                 if (request.isForMainFrame() && local(uri) && uri.getPath().startsWith("/open/")) {
                     Runnable action = routes.get(uri.getLastPathSegment());
                     if (action != null) {
+                        if (!pad) ru.playsoftware.j2meloader.ui.MenuAudio.play(R.raw.menu_open);
                         selection = uri.getQueryParameter("focus");
                         action.run();
                     }
@@ -111,10 +120,10 @@ final class MuseumGallery extends WebView {
         boolean dark = ColorUtils.calculateLuminance(bg) < .4;
         String palette = AppPalette.selected(c);
         boolean signature = "classic".equals(palette) || "amoled".equals(palette);
-        int accent = signature ? (dark ? 0xffd3b2ff : 0xff684190) : AppPalette.color(c, R.color.accent);
-        data.put("dark", dark).put("bg", css("classic".equals(palette) && dark ? 0xff15111e : bg))
+        int accent = signature && ru.playsoftware.j2meloader.util.AppearanceContext.accent(c).isEmpty() ? (dark ? 0xffd3b2ff : 0xff684190) : AppPalette.color(c, R.color.accent);
+        data.put("lighting", AppPalette.lighting(c)).put("dark", dark).put("bg", css("classic".equals(palette) && dark ? 0xff15111e : bg))
                 .put("surface", css(ColorUtils.blendARGB(AppPalette.color(c,R.color.config_card),accent,.14f)))
-                .put("accent", css(accent)).put("on-accent", ColorUtils.calculateLuminance(accent) > .32 ? "#17111e" : "#ffffff")
+                .put("accent", css(accent)).put("on-accent", css(AppPalette.onAccent(accent)))
                 .put("ink", css(AppPalette.color(c,R.color.text_primary))).put("dim", css(AppPalette.color(c,R.color.text_secondary)))
                 .put("lang",getResources().getConfiguration().getLocales().get(0).toLanguageTag())
                 .put("controller",pad).put("focus", selection);

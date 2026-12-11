@@ -48,6 +48,7 @@ public class EmulatorApplication extends Application {
         ru.playsoftware.j2meloader.storage.CardMonitor.install(this);
 		ru.playsoftware.j2meloader.util.AppLanguage.initialize(this);
         ru.playsoftware.j2meloader.ui.MenuLayout.install(this);
+        ru.playsoftware.j2meloader.ui.MenuAudio.install(this);
 	}
 
 	@Override public void onConfigurationChanged(android.content.res.Configuration configuration) {

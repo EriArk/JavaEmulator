@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 5,
+  "version": 6,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -14,7 +14,17 @@
       "file": "SudokuJ2ME-0.1.jar",
       "size": 40166,
       "sha256": "642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e",
-      "notice": "MIT License\n\nCopyright (c) 2019 John Woodell\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+      "notice": "MIT License\n\nCopyright (c) 2019 John Woodell\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Fill the nine-by-nine grid so each digit appears once in every row, column and box.",
+        "ru": "Заполни поле 9 × 9 так, чтобы в каждой строке, столбце и малом квадрате каждая цифра встречалась один раз.",
+        "es": "Completa la cuadrícula de 9 × 9 sin repetir cifras en ninguna fila, columna o bloque.",
+        "pt-BR": "Preencha a grade 9 × 9 sem repetir números nas linhas, colunas ou blocos.",
+        "fr": "Complétez la grille de 9 × 9 sans répéter de chiffre dans une ligne, une colonne ou un bloc.",
+        "de": "Fülle das 9×9-Gitter so aus, dass jede Ziffer in jeder Zeile, Spalte und jedem Block nur einmal vorkommt.",
+        "ja": "9×9のマスを埋め、各行・列・ブロックに同じ数字が重ならないようにします。",
+        "zh-CN": "填满九宫格，每行、每列和每个小方块里的数字都不能重复。"
+      }
     },
     {
       "id": "abyssme.pocket-lights",
@@ -28,7 +38,41 @@
       "file": "pocket-lights-1.0.0.zip",
       "size": 5762,
       "sha256": "9a59c0ee09d8ce7f3a031477a6a85045ab1196316a1fb06713d7c9d7072f2885",
-      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Switch off all sixteen lights. Each press flips a light and its immediate neighbours.",
+        "ru": "Погаси все шестнадцать огней. Нажатие переключает выбранный огонь и его соседей по вертикали и горизонтали.",
+        "es": "Apaga las dieciséis luces. Cada pulsación cambia una luz y sus vecinas inmediatas.",
+        "pt-BR": "Apague as dezesseis luzes. Cada toque inverte uma luz e as vizinhas na horizontal e na vertical.",
+        "fr": "Éteignez les seize lumières. Chaque pression inverse une lumière et ses voisines directes.",
+        "de": "Schalte alle sechzehn Lichter aus. Jeder Druck schaltet ein Licht und seine direkten Nachbarn um.",
+        "ja": "16個のライトをすべて消します。押すとそのライトと上下左右のライトが切り替わります。",
+        "zh-CN": "熄灭全部十六盏灯。每按一次，就会切换这盏灯及其上下左右相邻灯的状态。"
+      }
+    },
+    {
+      "id": "beepydev.donut-clicker",
+      "title": "Donut Clicker",
+      "version": "2.5",
+      "author": "Taco_pwr (BeepyDev)",
+      "platform": 30,
+      "license": "CC BY-SA 4.0",
+      "source": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/DonutClicker",
+      "url": "https://raw.githubusercontent.com/TinyCircuits/TinyCircuits-Thumby-Games/486613e834e8199e6b304f57479585b231adf49e/DonutClicker/DonutClicker.py",
+      "file": "DonutClicker.py",
+      "size": 8174,
+      "sha256": "d3e57fac64e4f7af450d1d2a3940089c1a50643e4162b4557511d605a8027fc4",
+      "notice": "Donut Clicker 2.5 by Taco_pwr#9591 (BeepyDev)\nCreative Commons Attribution-ShareAlike 4.0 International\nhttps://creativecommons.org/licenses/by-sa/4.0/\nhttps://creativecommons.org/licenses/by-sa/4.0/legalcode\nUnmodified source game, including its embedded graphics.\nhttps://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/DonutClicker\n",
+      "description": {
+        "en": "Click to collect donuts. Spend them on stronger clicks or let upgrades earn donuts every second.",
+        "ru": "Нажимай, чтобы собирать пончики. Трать их на улучшения, которые дают больше пончиков за клик или приносят их каждую секунду.",
+        "es": "Pulsa para conseguir rosquillas. Compra mejoras para ganar más por pulsación o producirlas cada segundo.",
+        "pt-BR": "Clique para ganhar rosquinhas. Compre melhorias para ganhar mais por clique ou produzir rosquinhas a cada segundo.",
+        "fr": "Cliquez pour gagner des donuts. Dépensez-les pour en obtenir davantage par clic ou en produire à chaque seconde.",
+        "de": "Sammle Donuts per Klick. Gib sie für mehr Donuts pro Klick aus oder lass sie mit Upgrades jede Sekunde wachsen.",
+        "ja": "クリックしてドーナツを集めます。強化に使うと、クリックで得る量を増やしたり、毎秒自動でドーナツを獲得したりできます。",
+        "zh-CN": "点击收集甜甜圈，再用它们升级，让每次点击收获更多，或每秒自动获得甜甜圈。"
+      }
     }
   ],
   "updates": [

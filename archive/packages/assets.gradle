@@ -16,6 +16,10 @@ def prepareCatalogue = tasks.register('preparePackageCatalogue', Sync) {
         include 'pocket-lights-1.0.0.zip', 'LICENSE'
         into 'archive/abyssme.pocket-lights'
     }
+    from(rootProject.file('archive/games/donut-clicker')) {
+        include 'DonutClicker.py', 'LICENSE'
+        into 'archive/beepydev.donut-clicker'
+    }
     doLast {
         def baseline = new groovy.json.JsonSlurper().parse(catalogue)
         def assets = new File(destinationDir, 'archive')
