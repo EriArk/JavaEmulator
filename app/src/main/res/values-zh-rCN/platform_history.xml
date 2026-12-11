@@ -2,4 +2,6 @@
 <resources>
     <string name="platform_history">平台历史</string>
     <string name="platform_history_shortcut">平台历史 · 长按或按 X</string>
+    <string name="museum_exhibit">展品</string>
+    <string name="museum_overview">概览</string>
 </resources>

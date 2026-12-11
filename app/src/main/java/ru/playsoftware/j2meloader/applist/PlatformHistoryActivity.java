@@ -50,6 +50,8 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
     private static final Pattern CREDIT_LINK = Pattern.compile("\\[([^\\]]+)\\]\\((https?://[^)]+)\\)");
     private boolean modern;
     private ScrollView scroll;
+    private MuseumGallery exhibit;
+    private String section;
     private String openPanel;
     private JSONObject card, labels;
 
@@ -66,9 +68,13 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             JSONObject glossary = read("localization");
             String language = language(this, glossary.getJSONObject("labels"));
             labels = glossary.getJSONObject("labels").getJSONObject(language);
-            setContentView(layout(art, glossary, language));
+            if (modern && getIntent().getBooleanExtra("fullExhibit", false)) {
+                showExhibit(art, shelf, glossary, language, state);
+            } else {
+                setContentView(layout(art, glossary, language));
+            }
             if (state != null) {
-                scroll.post(() -> scroll.scrollTo(0, state.getInt("scroll")));
+                if (scroll != null) scroll.post(() -> scroll.scrollTo(0, state.getInt("scroll")));
                 String panel = state.getString("panel");
                 if ("sources".equals(panel)) showSources();
                 if ("credit".equals(panel)) showCredit();
@@ -178,6 +184,10 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             });
         }
         rule(story);
+        if (modern) {
+            story.addView(action(getString(R.string.museum_exhibit), () -> startActivity(
+                    new Intent(getIntent()).putExtra("fullExhibit", true))));
+        }
         if (getIntent().getBooleanExtra("museumGames", false)) {
             story.addView(action(getString(R.string.archive_games), () -> startActivity(
                     ArchiveActivity.intent(this, "games").putExtra("shelf", getIntent().getIntExtra("shelf", 0)))));
@@ -209,6 +219,44 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         rule(root);
         root.addView(links);
         return root;
+    }
+
+    private void showExhibit(int art, int shelf, JSONObject glossary, String lang, Bundle state) throws JSONException {
+        exhibit = new MuseumGallery(this, state, true);
+        setContentView(exhibit);
+        JSONObject copy = card.getJSONObject("copy").getJSONObject(lang);
+        String article = copy.getString("article");
+        String note = MuseumNote.localized(this, card.getString("id"), lang);
+        boolean openNote = getIntent().getBooleanExtra("focusNote", false) && note != null;
+        section = state == null ? (openNote ? "history" : "overview") : state.getString("section", "overview");
+        JSONObject data = new JSONObject().put("device", card.getString("device")).put("art", exhibit.image(art))
+                .put("year", glossary.getJSONObject("periods").getJSONObject(lang).optString(card.getString("year"), card.getString("year")))
+                .put("maker", card.getString("maker")).put("country", glossary.getJSONObject("countries").getJSONObject(lang).getString(card.getString("country")))
+                .put("headline", copy.getString("headline"))
+                .put("article", article).put("note", note).put("openNote", openNote && state == null)
+                .put("exhibit", getString(R.string.museum_exhibit)).put("overview", getString(R.string.museum_overview))
+                .put("gallery", getString(R.string.view_mode_gallery)).put("history", getString(R.string.platform_history))
+                .put("games", getString(R.string.archive_games)).put("hasGames", LibraryNavigation.available(shelf) || getIntent().getBooleanExtra("museumGames", false))
+                .put("sources", labels.getString("sources")).put("credit", labels.getString("imageCredit"))
+                .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back)).put("section", section);
+        JSONArray facts = new JSONArray();
+        JSONObject specs = card.getJSONObject("specs"), values = glossary.getJSONObject("specValues").getJSONObject(lang);
+        for (Iterator<String> keys = specs.keys(); keys.hasNext();) {
+            String key = keys.next(), value = specs.getString(key);
+            facts.put(new JSONArray().put(labels.getString(key)).put(values.optString(value, value)));
+        }
+        data.put("facts", facts);
+        for (String tab : new String[]{"overview", "history", "gallery"}) {
+            exhibit.route(tab, () -> {
+                section = tab;
+                exhibit.evaluateJavascript("openSection('" + tab + "')", null);
+            });
+        }
+        exhibit.route("sources", this::showSources);
+        exhibit.route("credit", this::showCredit);
+        exhibit.route("games", () -> startActivity(ArchiveActivity.intent(this, "games")
+                .putExtra("shelf", shelf).putExtra("fromExhibit", true)));
+        exhibit.show(data);
     }
 
     private LinearLayout column() {
@@ -304,6 +352,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) finish();
             return true;
         }
+        if (exhibit != null && exhibit.navigationKey(event)) return true;
         if (key == KeyEvent.KEYCODE_BUTTON_A && getCurrentFocus() != null && getCurrentFocus().isClickable()) {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) getCurrentFocus().performClick();
             return true;
@@ -328,8 +377,18 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         return true;
     }
 
+    @Override protected void onDestroy() {
+        if (exhibit != null) {
+            android.view.ViewGroup parent = (android.view.ViewGroup) exhibit.getParent();
+            if (parent != null) parent.removeView(exhibit);
+            exhibit.destroy();
+        }
+        super.onDestroy();
+    }
+
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
+        if (exhibit != null) { exhibit.save(state); state.putString("section", section); }
         if (scroll != null) state.putInt("scroll", scroll.getScrollY());
         state.putString("panel", openPanel);
     }

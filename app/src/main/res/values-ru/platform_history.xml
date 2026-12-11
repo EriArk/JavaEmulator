@@ -2,4 +2,6 @@
 <resources>
     <string name="platform_history">История платформы</string>
     <string name="platform_history_shortcut">История платформы · Удерживайте или нажмите X</string>
+    <string name="museum_exhibit">Экспонат</string>
+    <string name="museum_overview">Обзор</string>
 </resources>

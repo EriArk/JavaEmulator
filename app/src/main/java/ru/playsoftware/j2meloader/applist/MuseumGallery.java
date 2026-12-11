@@ -22,7 +22,7 @@ import ru.playsoftware.j2meloader.ui.AppPalette;
 /** Bundled museum presentation. Navigation stays in the Android activity stack. */
 final class MuseumGallery extends WebView {
     private static final String ORIGIN = "https://appassets.androidplatform.net";
-    private static final String HOME = ORIGIN + "/museum.html";
+    private final String page;
     private final Map<String,Runnable> routes = new HashMap<>();
     private final Set<Integer> images = java.util.Collections.newSetFromMap(new ConcurrentHashMap<>());
     private String selection;
@@ -30,7 +30,11 @@ final class MuseumGallery extends WebView {
     private JSONObject model;
 
     MuseumGallery(Context context, Bundle state) {
+        this(context, state, false);
+    }
+    MuseumGallery(Context context, Bundle state, boolean exhibit) {
         super(context);
+        page = ORIGIN + (exhibit ? "/exhibit.html" : "/museum.html");
         selection = state == null ? "" : state.getString("galleryFocus", "");
         pad = state == null ? DeviceControls.connected(context) : state.getBoolean("galleryPad");
         setBackgroundColor(AppPalette.color(context, R.color.background));
@@ -44,6 +48,9 @@ final class MuseumGallery extends WebView {
                 Uri uri = request.getUrl();
                 if (local(uri)) {
                     switch (uri.getPath()) {
+                        case "/exhibit.html": return raw(R.raw.museum_exhibit_page, "text/html");
+                        case "/exhibit.css": return raw(R.raw.museum_exhibit_style, "text/css");
+                        case "/exhibit.js": return raw(R.raw.museum_exhibit_script, "application/javascript");
                         case "/museum.html": return raw(R.raw.museum_home_page, "text/html");
                         case "/museum.css": return raw(R.raw.museum_home_style, "text/css");
                         case "/museum.js": return raw(R.raw.museum_home_script, "application/javascript");
@@ -74,10 +81,10 @@ final class MuseumGallery extends WebView {
                 return true;
             }
             @Override public void onPageFinished(WebView web, String url) {
-                if (HOME.equals(url)) { loaded = true; display(); }
+                if (page.equals(url)) { loaded = true; display(); }
             }
         });
-        loadUrl(HOME);
+        loadUrl(page);
     }
     private boolean local(Uri uri) {
         return "https".equals(uri.getScheme()) && "appassets.androidplatform.net".equals(uri.getAuthority()) && uri.getPath() != null;

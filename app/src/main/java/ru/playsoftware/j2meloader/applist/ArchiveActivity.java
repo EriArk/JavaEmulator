@@ -387,6 +387,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                         art(shelf), () -> showResource(resource, shelf, available));
             }
         } else if (GAMES.equals(page)) {
+            if (getIntent().getBooleanExtra("fromExhibit", false)) addExhibitGames();
             for (JSONObject game : catalogue.games) {
                 int shelf = game.optInt("platform");
                 if (shelf <= 0 || shelf >= LibraryQuery.PLATFORMS.length) continue;
@@ -512,7 +513,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         int shelf = ArchiveCatalogue.shelf(id);
         getSharedPreferences("museum-journal", MODE_PRIVATE).edit().putLong(id, System.currentTimeMillis()).apply();
         startActivity(new Intent(this, PlatformHistoryActivity.class)
-                .putExtra("shelf", shelf).putExtra("art", art(shelf)).putExtra("focusNote", focusNote).putExtra("museumGames",
+                .putExtra("shelf", shelf).putExtra("art", art(shelf)).putExtra("fullExhibit", true).putExtra("focusNote", focusNote).putExtra("museumGames",
                         catalogue.games.stream().anyMatch(g -> g.optInt("platform") == shelf)));
     }
 
@@ -806,10 +807,26 @@ public final class ArchiveActivity extends AppCompatActivity {
         });
     }
 
+    private void addExhibitGames() {
+        empty.setText(query.isEmpty() ? R.string.library_no_games : R.string.museum_no_match);
+        if (installed == null || external == null) return;
+        Set<AppItem> catalogued = new HashSet<>();
+        for (JSONObject game : catalogue.games) catalogued.add(ownedGame(game));
+        for (List<AppItem> items : Arrays.asList(installed, external)) for (AppItem item : items) {
+            if (LibraryQuery.platform(item) == shelfFilter && !catalogued.contains(item)
+                    && GameShortcuts.launchable(this, item, shelfFilter)) {
+                add(item.getTitle(), LibraryQuery.PLATFORMS[shelfFilter] + " · " + getString(R.string.play),
+                        art(shelfFilter), () -> playOwned(item));
+            }
+        }
+    }
+
     private void readExternal() {
         if (catalogue == null) return;
         external = null;
         Set<Integer> platforms = new HashSet<>();
+        if (getIntent().getBooleanExtra("fromExhibit", false) && shelfFilter > 2 && LibraryNavigation.available(shelfFilter))
+            platforms.add(shelfFilter);
         for (JSONObject game : catalogue.games) {
             int shelf = game.optInt("platform");
             if (shelf > 2 && LibraryNavigation.available(shelf)) platforms.add(shelf);
@@ -817,7 +834,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         worker.execute(() -> {
             List<AppItem> items = new ArrayList<>();
             try {
-                for (int shelf : platforms) items.addAll(ExternalLibrary.packageProvider(shelf).read(this));
+                for (int shelf : platforms) items.addAll(ExternalLibrary.readPlatform(this, shelf));
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) { external = items; indexGames(); render(); }
                 });
@@ -866,7 +883,11 @@ public final class ArchiveActivity extends AppCompatActivity {
     private void gameAction(JSONObject game) {
         AppItem owned = ownedGame(game);
         if (owned == null) enqueue(game, false);
-        else if (owned instanceof ExternalLibrary.Item) ((ExternalLibrary.Item) owned).launch(this, false);
+        else playOwned(owned);
+    }
+
+    private void playOwned(AppItem owned) {
+        if (owned instanceof ExternalLibrary.Item) ((ExternalLibrary.Item) owned).launch(this, false);
         else {
             repository.recordLaunch(owned);
             Config.startApp(this, owned.getTitle(), owned.getPathExt(), false);

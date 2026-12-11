@@ -2,4 +2,6 @@
 <resources>
     <string name="platform_history">プラットフォームの歴史</string>
     <string name="platform_history_shortcut">プラットフォームの歴史 · 長押しまたは X</string>
+    <string name="museum_exhibit">展示</string>
+    <string name="museum_overview">概要</string>
 </resources>

@@ -1,0 +1,79 @@
+'use strict';
+const byId = id => document.getElementById(id);
+const tabs = ['overview','history','gallery'];
+const symbols = {
+  overview:'M3 9 12 4 21 9H3Zm2 11h14M7 12v5m5-5v5m5-5v5',
+  history:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14',
+  gallery:'M3 4h18v16H3z M4 17l5-6 4 4 3-3 5 5 M16 8h.1',
+  games:'M8 6h8c3 0 4 2 5 8 1 5-2 6-5 2l-1-1H9l-1 1c-3 4-6 3-5-2 1-6 2-8 5-8Z M6 11h5m-2.5-2.5v5m7.5-3h.1m2 2h.1'
+};
+function openSection(section) {
+  for (const id of tabs) {
+    byId(id+'Pane').hidden = id !== section;
+    const tab = byId(id);
+    if (!tab) continue;
+    if (id === section) tab.setAttribute('aria-current','page'); else tab.removeAttribute('aria-current');
+  }
+  window.scrollTo(0,0);
+  if (document.body.classList.contains('pad')) byId(section).focus({preventScroll:true});
+}
+function renderMuseum(m) {
+  document.documentElement.lang = m.lang;
+  document.documentElement.style.colorScheme = m.dark ? 'dark' : 'light';
+  for (const key of ['bg','surface','ink','dim','accent','on-accent'])
+    document.documentElement.style.setProperty('--'+key,m[key]);
+  document.title = m.device;
+  for (const id of ['exhibit','device','headline','article','open','back','sources','credit'])
+    byId(id).textContent = m[id];
+  byId('intro').textContent = m.article;
+  byId('historyDevice').textContent = byId('galleryDevice').textContent = m.device;
+  byId('historyHeadline').textContent = m.headline;
+  byId('metadata').textContent = [m.year,m.maker,m.country].filter(Boolean).join(' · ');
+  byId('note').hidden = !m.note;
+  byId('note').textContent = m.note || '';
+  for (const img of [byId('deviceImage'),byId('fullImage')]) {
+    img.parentElement.hidden = !m.art;
+    if (m.art) { img.src = 'art/'+m.art; img.alt = m.device; }
+  }
+  byId('facts').replaceChildren();
+  for (const [name,value] of m.facts) {
+    const group = document.createElement('div'), term = document.createElement('dt'), desc = document.createElement('dd');
+    term.textContent = name; desc.textContent = value;
+    group.append(term,desc); byId('facts').append(group);
+  }
+  const nav = byId('sections');
+  nav.replaceChildren();
+  for (const id of [...tabs,'games']) {
+    if ((id === 'games' && !m.hasGames) || (id === 'gallery' && !m.art)) continue;
+    const a = document.createElement('a'), caption = document.createElement('span');
+    a.id = id; a.href = 'open/'+id+'?focus='+id; caption.textContent = m[id];
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns,'svg'), path = document.createElementNS(ns,'path');
+    svg.setAttribute('aria-hidden','true'); svg.setAttribute('viewBox','0 0 24 24');
+    path.setAttribute('d',symbols[id]); svg.append(path); a.append(svg,caption); nav.append(a);
+  }
+  document.body.classList.toggle('pad',m.controller);
+  openSection(byId(m.section) ? m.section : 'overview');
+  if (m.controller && m.focus && byId(m.focus)?.offsetWidth) byId(m.focus).focus({preventScroll:true});
+  if (m.openNote) byId('note').scrollIntoView({block:'center'});
+}
+function museumKey(key) {
+  document.body.classList.add('pad');
+  const nav = [...byId('sections').children], active = document.activeElement;
+  const current = document.querySelector('[aria-current="page"]');
+  if (!active.matches('a')) { current.focus({preventScroll:true}); if (key === 'open') return; }
+  const focused = document.activeElement;
+  if (key === 'open') { focused.click(); return; }
+  if (key === 'left' || key === 'right') {
+    const index = nav.indexOf(focused);
+    nav[index < 0 ? nav.indexOf(current) : Math.max(0,Math.min(nav.length-1,index+(key==='left'?-1:1)))].focus({preventScroll:true});
+    return;
+  }
+  const down = key === 'down', before = scrollY;
+  window.scrollBy(0,(down?1:-1)*Math.max(50,innerHeight*.45));
+  if (Math.abs(scrollY-before)>1) return;
+  const citation = document.querySelector('article:not([hidden]) .citation');
+  if (citation && focused !== citation) citation.focus();
+  else current.focus({preventScroll:true});
+}
+new ResizeObserver(entries => document.documentElement.style.setProperty('--dock-height',entries[0].target.offsetHeight+'px')).observe(document.querySelector('footer'));
+document.addEventListener('pointerdown',()=>document.body.classList.remove('pad'),{passive:true});

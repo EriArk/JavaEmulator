@@ -86,6 +86,14 @@ The three captures below use Android display-size overrides on the same Retroid 
 
 [Compare 16:9, 4:3 and 1:1 on Retroid](../../screenshots/development/2026-12-11-archive/museum-screen-formats.webp)
 
+## Illustrated device exhibits
+
+The Modern Museum opens the full device exhibit directly. The Library keeps its quick history card and links to the exhibit. Overview displays the complete authored headline and article, the illustration, maker, origin, date and specifications. History also includes the sources and any installed exhibit note. Gallery enlarges the credited device illustration. Games lists launchable local titles and available Archive records for that shelf, using the existing game actions. The Classic history view remains available.
+
+The 89 packaged device records were byte-identical to the preceding tester, including 712 localized articles. On Retroid, the rendered English headlines and full articles for Nokia N-Gage and NEC N503i matched the editorial source on both Overview and History. The N-Gage shelf showed two installed games; returning restored focus to Games. The NEC exhibit opened from the Japanese tour and displayed its source dialog. The portrait, 16:9, 4:3 and square captures use display overrides on the same Retroid. The original resolution was restored and eleven sampled saves kept their hashes.
+
+[N-Gage exhibit on four screen shapes](../../screenshots/development/2026-12-11-archive/device-exhibit-formats.webp) · [Guided tour cover briefs](../../design-concepts/museum/tour-covers.md)
+
 ## Scope of the release gate
 
 The offline catalogue contains two games, and the firmware integrity entries cover three assets. The registry has policy rows for 90 integrated shelves and six planned systems. This is not full firmware provenance and model validation for every shelf. The local exhibit index has 89 authored histories in eight languages. The three curated device lists and visit journal are available. The deeper Modern designs, guide, fuller content and updates to other museum assets still need implementation and device acceptance.

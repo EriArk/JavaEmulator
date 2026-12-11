@@ -1,0 +1,22 @@
+main{max-width:970px;padding-bottom:calc(var(--dock-height) + 14px)}
+article[hidden],figure[hidden],a[hidden]{display:none}
+.portrait{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;margin:0;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.portrait:before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 38% 35%,var(--accent),transparent 72%);opacity:.32}
+.portrait:after{content:'';position:absolute;z-index:-1;inset:-35%;transform:rotate(-14deg);background:repeating-linear-gradient(90deg,transparent 0 43px,var(--line) 43px 44px),repeating-linear-gradient(0deg,transparent 0 43px,var(--line) 43px 44px);opacity:.36}
+.portrait img{width:95%;height:clamp(140px,30vh,300px);padding:10px;object-fit:contain;filter:drop-shadow(0 6px 5px #0005)}
+.identity{padding-top:12px}article h2{font-size:clamp(1.55rem,4.6vw,2.25rem);line-height:1.04;letter-spacing:-.04em;margin:0}
+article h3{margin:12px 0 5px;font-size:1.07rem;line-height:1.25}article p{margin:0;line-height:1.48;white-space:pre-line}
+#metadata{color:var(--accent);margin-top:6px;font-size:.85rem;font-weight:600}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(90px,100%),1fr));gap:10px;margin:14px 0 0;padding:10px 0;border-block:1px solid var(--line)}
+dt{font-size:.77rem;color:var(--dim)}dd{margin:2px 0 0;font-weight:650;font-size:.91rem}article{overflow-wrap:anywhere}
+#historyPane{max-width:64ch;margin:auto}#article,#note{margin:12px 0}#note{border-inline-start:2px solid var(--accent);padding-inline-start:12px}
+.enlarged img{height:clamp(160px,58vh,550px)}#galleryDevice{margin-top:12px}
+.citation{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+footer a,footer a:first-child{flex:1;max-width:175px;background:transparent;color:var(--dim);min-width:0;padding:3px;overflow-wrap:anywhere}
+footer a[aria-current=page]{background:var(--surface);color:var(--accent)}
+footer a#games{color:var(--on-accent);background:var(--accent);border-radius:12px}
+@media(min-aspect-ratio:6/5) and (min-width:420px){
+ #overviewPane:not([hidden]){display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(12px,3vw,28px);align-items:start}
+ .identity{padding:2px 0}.portrait:not(.enlarged) img{height:clamp(135px,56vh,340px)}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){.portrait:not(.enlarged) img{height:clamp(110px,30vh,200px)}}

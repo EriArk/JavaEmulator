@@ -2,4 +2,6 @@
 <resources>
     <string name="platform_history">História da plataforma</string>
     <string name="platform_history_shortcut">História da plataforma · Mantenha pressionado ou aperte X</string>
+    <string name="museum_exhibit">Peça do museu</string>
+    <string name="museum_overview">Visão geral</string>
 </resources>

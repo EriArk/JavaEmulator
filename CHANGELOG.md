@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-11 — Illustrated device exhibits
+
+**Unreleased source and local Retroid tester.** Modern Museum opens a device exhibit with its original full article, hardware facts, credited illustration and linked games. The Library quick history also opens the exhibit. The game list includes installed titles for that shelf alongside matching Archive entries. [Screenshots and checks](docs/checks/2026-12-11-archive-museum.md#illustrated-device-exhibits)
+
 ## 2026-12-11 — Offline Museum gallery with controller navigation
 
 **Unreleased source and local Retroid tester.** Modern Museum opens an illustrated gallery with a portrait and a side-by-side handheld layout. Use the D-pad to select an exhibit, A to open it, and B or an inward edge swipe to return. Controller hints sit to the right of the Museum title. The gallery adapts its banner and hall tiles to wide, 4:3 and square screens. Modern Library shelves, Museum and Archive pages support back navigation without the upper-left arrow. [Screenshots and scope](docs/checks/2026-12-11-archive-museum.md#offline-html-museum)
