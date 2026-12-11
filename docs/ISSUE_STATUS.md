@@ -2,7 +2,7 @@
 
 ## December 11 touch and LCD triage
 
-Closed [#48](https://github.com/EriArk/JavaEmulator/issues/48) as not planned. The reported freeze after switching LCD presets could not be reproduced. The separate cold-start observation is recorded in the November checkpoint. [#179](https://github.com/EriArk/JavaEmulator/issues/179) remains open for the original UNO Free responsiveness report. [Retroid results](checks/2026-12-11-iphone-symbian-touch.md)
+Closed [#48](https://github.com/EriArk/JavaEmulator/issues/48) as not planned. The reported freeze after switching LCD presets could not be reproduced. The separate cold-start observation is recorded in the November checkpoint. Closed [#179](https://github.com/EriArk/JavaEmulator/issues/179) after rapid name entry passed on Retroid with the UNO Free touch profile. The fix is in source and the locally installed tester. [Retroid results](checks/2026-12-11-iphone-symbian-touch.md)
 
 ## December 3 triage after 0.9.0 Beta 3
 
