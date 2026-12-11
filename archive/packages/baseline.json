@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 6,
+  "version": 8,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -81,26 +81,26 @@
       "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
       "abi": "arm64-v8a",
       "minSdk": 29,
-      "versionCode": 338,
-      "version": "0.9.0-beta.5",
+      "versionCode": 339,
+      "version": "0.9.0-beta.6",
       "channel": "public",
-      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.5/AbyssME-0.9.0-beta.5.apk",
-      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.5",
-      "size": 146016100,
-      "sha256": "068b2f5e650e29f3459b73ba6d3e479d2d3647216a7f49a436c0520e62bd4dfe"
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.6/AbyssME-0.9.0-beta.6.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.6",
+      "size": 157408563,
+      "sha256": "be3827e7b2f33427c1699537339651325985ed1e13f2251353382f1f3976c7fd"
     },
     {
       "package": "io.github.eriark.abyssme",
       "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
       "abi": "armeabi-v7a",
       "minSdk": 29,
-      "versionCode": 338,
-      "version": "0.9.0-beta.5",
+      "versionCode": 339,
+      "version": "0.9.0-beta.6",
       "channel": "public",
-      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.5/AbyssME-0.9.0-beta.5-armv7.apk",
-      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.5",
-      "size": 12921956,
-      "sha256": "e4475f34e804c357ed03b97325e5180f5336c142d4d23d102ce21a793d2b77ba"
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.6/AbyssME-0.9.0-beta.6-armv7.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.6",
+      "size": 23703017,
+      "sha256": "c39c8488a9c40cbbd24c239d9a6643f0bf22cba4431456b3b5529c367c67839c"
     }
   ],
   "systemResources": [

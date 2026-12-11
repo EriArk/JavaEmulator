@@ -5,24 +5,9 @@ not one of the old experimental APKs in this directory.
 
 ## Current published beta
 
-[AbyssME 0.9.0 Beta 3](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.3)
-provides two adaptive APKs for phones and handhelds, both Android 10+ / code 336:
+[AbyssME 0.9.0 Beta 6](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.6) ships two signed APKs for Android 10 and newer (build 339). ARM64 offers 59 platforms. The ARMv7 edition offers Java ME and Mophun. Install over the matching public Beta 5 to retain the library and saves. Beta 6 adds a signed update check under Archive → App updates.
 
-- `AbyssME-0.9.0-beta.3.apk`: ARM64, 50 platforms.
-- `AbyssME-0.9.0-beta.3-armv7.apk`: 32-bit ARM Android, Java/Mophun only.
-- Both include global physical-controller profiles, independent graphics/touch profiles,
-  right-stick mapping and general Mophun audio/timing improvements. About identifies
-  the distribution. Choose ARM64 when supported; older low-memory ARM32 device
-  coverage remains limited.
-- Games and firmware are not bundled. These alternate APKs update the same
-  official app; do not uninstall to switch. Existing saves remain stored, while
-  Symbian entries are unavailable in ARMv7. Keep a backup before switching.
-- Use the in-app migration workflow for the separate old Phone app. Keep that
-  app installed until saves are checked. Older release files remain historical.
-
-Use the [SHA-256 list](../docs/releases/v0.9.0-beta.3/SHA256SUMS.txt) to verify downloads.
-See the [release notes](../docs/releases/v0.9.0-beta.3.md) and
-[current limitations](../README.md#known-limitations).
+[Release notes](../docs/releases/v0.9.0-beta.6.md) · [SHA-256 checksums](../docs/releases/v0.9.0-beta.6/SHA256SUMS)
 
 ## Historical files
 

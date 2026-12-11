@@ -12,7 +12,7 @@ Explore the illustrated device gallery, import your own games and play using a t
 | Public ARM64 | Combined ARM64 tester | Development roadmap |
 | :---: | :---: | :---: |
 | **59 platforms** | **90 platforms** | **96 planned platforms** |
-| 0.9.0 Beta 5 | Experimental development build | 6 remaining |
+| 0.9.0 Beta 6 | Experimental development build | 6 remaining |
 <!-- release-summary:end -->
 
 Android 10 or newer. A separate 32-bit ARMv7 edition supports Java ME and Mophun. AbyssME is still in beta; platform integration does not imply compatibility with every game.
@@ -40,7 +40,7 @@ For the combined tester and feedback, join the [AbyssME Discord](https://abyssta
 
 **Bring your own games and system files.** AbyssME does not bundle commercial games, proprietary firmware, BIOS or ROM images. Some platforms require additional matching system files.
 
-[Release notes](docs/releases/v0.9.0-beta.5.md) · [Current status and testing evidence](docs/PROJECT_STATUS.md) · [Changelog](CHANGELOG.md)
+[Release notes](docs/releases/v0.9.0-beta.6.md) · [Current status and testing evidence](docs/PROJECT_STATUS.md) · [Changelog](CHANGELOG.md)
 
 ## Explore the museum
 
@@ -159,7 +159,7 @@ For developers, the ordinary debug build includes Java ME and Mophun:
 ./gradlew :app:assembleFdroidDebug
 ```
 
-The combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. See the [current release build instructions](docs/releases/v0.9.0-beta.5.md#build-materials), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation](engines/symbian/DISTRIBUTION.md). A local probe or a compiled module is not equivalent to a released engine.
+The combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. See the [current release build instructions](docs/releases/v0.9.0-beta.6.md#build-materials), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation](engines/symbian/DISTRIBUTION.md). A local probe or a compiled module is not equivalent to a released engine.
 
 ## Credits and licensing
 

@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-11.** Verification dates are recorded per section.
+**Last updated: 2026-12-12.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -16,11 +16,9 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## Beta 6 candidate (2026-12-11)
+## Published Beta 6 (2026-12-12)
 
-Version code 339 is signed locally. Public ARM64 offers 59 platform shelves, ARMv7 offers Java ME and Mophun, and the private combined tester offers 90. The signed ARM64 update and the combined tester were exercised on Retroid. The download links continue to serve the public Beta 5. [Candidate notes](releases/v0.9.0-beta.6.md) · [Verification](checks/2026-12-11-release-preparation.md#signed-beta-6-candidates)
-
-The Modern navigation revision below postdates the signed public candidates. The updated combined tester is installed locally on Retroid. Its illustrated timeline leads from a decade to a device. The platform link on a catalogue edition opens the associated exhibit. The three bundled game editions each have two offline gallery images in Modern. [Edition galleries](checks/2026-12-11-edition-galleries.md) [Controller paths and captures](checks/2026-12-11-modern-navigation.md)
+The [public Beta 6 release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.6) ships build 339 from revision `386b18ab`. The ARM64 APK has 59 playable shelves and ARMv7 has Java ME and Mophun. The separately shared ARM64 tester has 90 shelves. Both public variants and the tester include the revised Modern controller navigation, illustrated timeline and offline screenshot galleries. On Retroid each public variant updated its corresponding Beta 5 package and started. [Distribution and update checks](checks/2026-12-12-beta6.md) · [Release notes](releases/v0.9.0-beta.6.md) · [Edition galleries](checks/2026-12-11-edition-galleries.md) · [Controller navigation](checks/2026-12-11-modern-navigation.md)
 
 ## Archive, Museum and system files (2026-12-11)
 
