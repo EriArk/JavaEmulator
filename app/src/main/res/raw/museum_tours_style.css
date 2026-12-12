@@ -25,13 +25,7 @@ main{max-width:1050px;padding-bottom:18px}
  .itinerary .tour{max-width:clamp(250px,45vh,480px);margin:auto}
 }
 [hidden]{display:none!important}
-#reader{max-width:42rem;margin:clamp(12px,3vh,32px) auto;padding:clamp(12px,3vw,28px);border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0}
-#reader>small{font-variant-numeric:tabular-nums;color:var(--accent)}
-#reader h2{margin:.5em 0;font-size:clamp(1.25rem,3vw,1.75rem)}
-#reader p{font-size:1.05rem;line-height:1.48;margin:.6em 0 1em}
-.device-links{display:flex;gap:6px;flex-wrap:wrap}
-.device-links a,#reader nav a{display:flex;align-items:center;gap:6px;min-height:44px;padding:.3em .55em;border-radius:6px;color:var(--accent)}
-.device-links img{width:3em;height:2.7em;object-fit:contain}
+#reader nav a{display:flex;align-items:center;gap:6px;min-height:44px;padding:.3em .55em;border-radius:6px;color:var(--accent)}
 #reader nav{display:flex;justify-content:space-between;gap:12px;margin-top:10px;border-top:1px solid var(--line)}
 #next{margin-inline-start:auto;text-align:end}
 #stops a[aria-current]{background:var(--surface);border-inline-start:3px solid var(--accent)}
@@ -39,32 +33,32 @@ main{max-width:1050px;padding-bottom:18px}
 
 #resume{padding:10px 12px;color:var(--accent);border-top:1px solid var(--line);font-weight:600}
 
-.reader-guide{width:clamp(45px,12vw,76px);height:auto;float:inline-end;margin-inline-start:.7rem;object-fit:contain}
 
 #reader #sources{display:inline-block;padding:.6rem 0;color:var(--accent);text-decoration:underline}
 
-/* Tour 07 · From morning to evening in Japan */
-.japan{--petal:#ffab99;--wash:rgba(255,144,122,.13)}
-.japan.light-print{--petal:#a83421}
-.japan header{margin-bottom:14px}
-.japan .mark,.japan #resume,.japan .progress span{color:var(--petal)}
-.japan h1{font-size:clamp(1rem,3.5vw,1.22rem);line-height:1.12}
-.japan #covers .tour{border:none;background:var(--wash);border-radius:16px}
-.japan .caption{display:none}
-.japan .progress{margin:12px 15px}
-.japan .meter b{background:var(--petal)}
-.japan #resume{display:block;padding:12px 15px}
-.japan #stops a{position:relative;gap:10px;border:none;border-radius:12px;padding:6px 8px;min-height:clamp(52px,10vh,68px)}
-.japan #stops a[aria-current]{background:var(--wash)}
-.japan #stops img{width:42px;height:46px}
-.japan #stops strong{line-height:1.18;font-weight:580;font-size:.98rem}
-.japan #stops i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;border:1px solid var(--dim);color:var(--dim);font:600 .79rem system-ui}
-.japan #stops .visited i{border-color:var(--petal);color:var(--petal)}
-.japan #stops a[aria-current] i{color:var(--bg);background:var(--petal);border:none}
-.japan #stops li:not(:last-child) a:after{content:"";position:absolute;top:calc(50% + 12px);left:19px;height:calc(100% - 24px);width:2px;background:var(--line)}
-.japan #stops li:not(:last-child) a.visited:after{background:var(--petal)}
-.japan #reader{display:grid;grid-template-columns:minmax(0, .93fr) minmax(0,1.07fr);gap:clamp(16px,3vw,32px);max-width:none;background:none;border:0;padding:0;margin:0}
+/* Route map and exhibit reader */
+.itinerary{--petal:#ffab99;--wash:rgba(255,144,122,.13)}
+.itinerary.light-print{--petal:#a83421}
+.itinerary header{margin-bottom:14px}
+.itinerary .mark,.itinerary #resume,.itinerary .progress span{color:var(--petal)}
+.itinerary h1{font-size:clamp(1rem,3.5vw,1.22rem);line-height:1.12}
+.itinerary #covers .tour{border:none;background:var(--wash);border-radius:16px}
+.itinerary .caption{display:none}
+.itinerary .progress{margin:12px 15px}
+.itinerary .meter b{background:var(--petal)}
+.itinerary #resume{display:block;padding:12px 15px}
+.itinerary #stops a{position:relative;gap:10px;border:none;border-radius:12px;padding:6px 8px;min-height:clamp(52px,10vh,68px)}
+.itinerary #stops a[aria-current]{background:var(--wash)}
+.itinerary #stops img{width:42px;height:46px}
+.itinerary #stops strong{line-height:1.18;font-weight:580;font-size:.98rem}
+.itinerary #stops i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;border:1px solid var(--dim);color:var(--dim);font:600 .79rem system-ui}
+.itinerary #stops .visited i{border-color:var(--petal);color:var(--petal)}
+.itinerary #stops a[aria-current] i{color:var(--bg);background:var(--petal);border:none}
+.itinerary #stops li:not(:last-child) a:after{content:"";position:absolute;top:calc(50% + 12px);left:19px;height:calc(100% - 24px);width:2px;background:var(--line)}
+.itinerary #stops li:not(:last-child) a.visited:after{background:var(--petal)}
+.itinerary #reader{display:grid;grid-template-columns:minmax(0, .93fr) minmax(0,1.07fr);gap:clamp(16px,3vw,32px);max-width:none;background:none;border:0;padding:0;margin:0}
 .showcase{
+ --display-height:clamp(205px,53vh,395px);
  --sky:#ffe2cc;--horizon:#fff3d9;--sun:#ee5340;--far:#c99487;--town:#99566b;--tower:#ae3234;
  display:flex;position:relative;isolation:isolate;align-self:start;border-radius:17px;background:#27243e;
 }
@@ -75,73 +69,84 @@ main{max-width:1050px;padding-bottom:18px}
 .showcase[data-step="6"]{--sky:#15295a;--horizon:#7970aa;--sun:#ffe5b0;--far:#564374;--town:#393564;--tower:#ff9577}
 .showcase .skyline{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;stroke:none}
 .showcase a{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;border-radius:inherit}
-.showcase a img{width:100%;height:clamp(205px,53vh,395px);object-fit:contain;padding:14px 6% 10px;filter:drop-shadow(2px 8px 7px #24112760)}
-.showcase .host{position:absolute;bottom:44px;right:0;width:42%;max-height:55%;object-fit:contain;object-position:bottom;pointer-events:none}
+.showcase a img{width:100%;height:var(--display-height);object-fit:contain;padding:14px 6% 10px;filter:drop-shadow(2px 8px 7px #24112760)}
+.guide-stage{position:absolute;inset:0 0 auto;height:var(--display-height);pointer-events:none}
+.showcase .host{position:absolute;bottom:0;right:0;width:42%;max-height:55%;object-fit:contain;object-position:bottom;pointer-events:none}
 .showcase.guided a:only-of-type img{padding-right:25%}
-.showcase:is([data-step="3"],[data-step="6"]) .host{right:auto;left:0}
-.showcase[data-step="3"].guided a img{padding-right:6%;padding-left:25%}
+.showcase.left .host{right:auto;left:0}
+.showcase.left.guided a:only-of-type img{padding-right:6%;padding-left:25%}
 .showcase a span{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:44px;color:white;background:#201a30;padding:8px 12px;border-radius:0 0 16px 16px;font-size:.93rem;line-height:1.12;font-weight:600;overflow-wrap:anywhere;flex:1}
 .showcase a span:after{content:'↗';font-weight:400;color:#ffbaa8}
-.showcase[data-step="6"] a img{padding:12px 4px 18px;align-self:center;width:96%}
-.showcase[data-step="6"].guided a img{padding-bottom:clamp(88px,19vh,134px)}
-.showcase[data-step="6"] .host{width:31%;left:34.5%;bottom:55px}
+.showcase a:not(:only-of-type) img{padding:12px 4px 18px;align-self:center;width:96%}
+.showcase.guided a:not(:only-of-type) img{padding-bottom:calc(var(--display-height) * .39)}
+.showcase:not([data-count="1"]) .host{width:31%;left:34.5%;max-height:41%}
 .showcase a:not(:only-of-type) span{border-radius:0 0 0 16px;font-size:.83rem;padding:7px 8px;min-height:55px}
-.showcase a+a:not(:only-of-type) span{border-radius:0 0 16px 0;border-left:1px solid #ffffff42}
-.japan .copy{min-width:0;align-self:center}
+.showcase a+a:not(:only-of-type) span{border-radius:0;border-left:1px solid #ffffff42}
+.showcase a+a:last-of-type:not(:only-of-type) span{border-bottom-right-radius:16px}
+/* Keep three names readable even in a 180px-wide exhibit panel. */
+.showcase[data-count="3"]{flex-direction:column;padding-top:calc(var(--display-height) * .41)}
+.showcase[data-count="3"] .guide-stage{height:calc(var(--display-height) * .41)}
+.showcase[data-count="3"] .host{left:auto;right:2%;width:43%;max-height:95%}
+.showcase[data-count="3"] a{flex-direction:row;align-items:center;border-radius:0;background:#201a30e8;border-top:1px solid #fff3}
+.showcase[data-count="3"] a:last-of-type{border-radius:0 0 16px 16px}
+.showcase[data-count="3"] a:not(:only-of-type) img{width:38%;height:clamp(60px,14vh,86px);padding:5px}
+.showcase[data-count="3"] a:not(:only-of-type) span{border:none;border-radius:10px;background:none;padding:5px;min-width:0;margin-right:3px}
+.showcase[data-count="3"] a:focus span{color:#ffcfbc}
+.itinerary .copy{min-width:0;align-self:center}
 .track{display:flex;gap:5px;align-items:center;color:var(--petal);font-size:.82rem;font-weight:650;font-variant-numeric:tabular-nums}
 .track span{margin-right:6px}
 .track b,.track i{height:3px;flex:1;border-radius:6px;background:var(--line)}
 .track b{background:currentColor}
-.japan #reader h2{font-size:clamp(1.4rem,3.8vw,2.1rem);line-height:1.08;letter-spacing:-.03em;margin:.52em 0 .38em;overflow-wrap:anywhere}
-.japan #reader p{font-size:clamp(.98rem,2.45vw,1.16rem);line-height:1.46;margin:0}
-.japan #reader nav{align-items:stretch;gap:10px;padding-top:7px;margin-top:16px;flex-wrap:wrap}
-.japan #reader nav a{font-size:.88rem;padding:4px 0;flex:1 1 105px;line-height:1.2;overflow-wrap:anywhere;color:var(--petal)}
-.japan #reader #previous{color:var(--dim)}
-.japan #reader #next{flex-direction:row-reverse}
-.japan #reader #next:before{content:'›';font-size:1.7em}
-.japan #reader #previous:before{content:'‹';font-size:1.7em}
-.japan #reader kbd{display:none}
-.japan.pad #reader kbd{display:block;font:600 .75rem system-ui;border:1px solid currentColor;padding:2px 4px;border-radius:5px}
-.japan.pad #reader :is(#next,#previous):before{display:none}
-.japan #return-museum{text-align:end;justify-content:end}
-.japan.pad .showcase a:focus,.japan .showcase a:focus-visible{outline:none}
-.japan.pad .showcase a:focus span,.japan .showcase a:focus-visible span{box-shadow:inset 0 0 0 2px var(--accent);background:#332448}
-.japan #reader kbd{flex:none;white-space:nowrap}
+.itinerary #reader h2{font-size:clamp(1.4rem,3.8vw,2.1rem);line-height:1.08;letter-spacing:-.03em;margin:.52em 0 .38em;overflow-wrap:anywhere}
+.itinerary #reader p{font-size:clamp(.98rem,2.45vw,1.16rem);line-height:1.46;margin:0}
+.itinerary #reader nav{align-items:stretch;gap:10px;padding-top:7px;margin-top:16px;flex-wrap:wrap}
+.itinerary #reader nav a{font-size:.88rem;padding:4px 0;flex:1 1 105px;line-height:1.2;overflow-wrap:anywhere;color:var(--petal)}
+.itinerary #reader #previous{color:var(--dim)}
+.itinerary #reader #next{flex-direction:row-reverse}
+.itinerary #reader #next:before{content:'›';font-size:1.7em}
+.itinerary #reader #previous:before{content:'‹';font-size:1.7em}
+.itinerary #reader kbd{display:none}
+.itinerary.pad #reader kbd{display:block;font:600 .75rem system-ui;border:1px solid currentColor;padding:2px 4px;border-radius:5px}
+.itinerary.pad #reader :is(#next,#previous):before{display:none}
+.itinerary #return-museum{text-align:end;justify-content:end}
+.itinerary.pad .showcase a:focus,.itinerary .showcase a:focus-visible{outline:none}
+.itinerary.pad .showcase a:focus span,.itinerary .showcase a:focus-visible span{box-shadow:inset 0 0 0 2px var(--accent);background:#332448}
+.itinerary #reader kbd{flex:none;white-space:nowrap}
 @media(min-width:440px) and (min-aspect-ratio:4/5){
- .japan main{display:flex;flex-direction:column;min-height:100vh}
- .japan #reader,.japan #content{margin-block:auto;align-items:center}
+ .itinerary main{display:flex;flex-direction:column;min-height:100vh}
+ .itinerary #reader,.itinerary #content{margin-block:auto;align-items:center}
  .showcase{align-self:center}
- .showcase a img{height:clamp(195px,58vh,380px)}
- .japan.itinerary #content{display:grid;align-items:center}
- .japan.itinerary .tour{max-width:none}
- .japan #stops{margin:0}
+ .showcase{--display-height:clamp(195px,58vh,380px)}
+ .itinerary #content{display:grid;align-items:center}
+ .itinerary .tour{max-width:none}
+ .itinerary #stops{margin:0}
 }
 @media(max-width:439px),(max-aspect-ratio:4/5){
- .japan.itinerary #content{display:block}
- .japan #reader{grid-template-columns:minmax(0,1fr)}
- .showcase a img{height:clamp(196px,67vw,315px)}
- .japan #stops{margin-top:12px}
- .japan #stops a{min-height:50px;padding-block:3px}
- .japan #stops img{height:43px}
- .japan .tour{max-width:355px;margin:auto}
- .japan .hints{max-width:33%}
- .japan #reader h2{font-size:1.65rem}
- .japan #reader p{font-size:1.05rem}
+ .itinerary #content{display:block}
+ .itinerary #reader{grid-template-columns:minmax(0,1fr)}
+ .showcase{--display-height:clamp(196px,67vw,315px)}
+ .itinerary #stops{margin-top:12px}
+ .itinerary #stops a{min-height:50px;padding-block:3px}
+ .itinerary #stops img{height:43px}
+ .itinerary .tour{max-width:355px;margin:auto}
+ .itinerary .hints{max-width:33%}
+ .itinerary #reader h2{font-size:1.65rem}
+ .itinerary #reader p{font-size:1.05rem}
 }
 @media(min-aspect-ratio:4/5) and (min-width:440px) and (max-width:550px), (min-aspect-ratio:4/5) and (max-height:420px){
- .japan main{padding:8px 12px}
- .japan header{margin-bottom:9px}
- .japan #reader{gap:12px;grid-template-columns:minmax(0,40%) minmax(0,1fr)}
- .japan #reader h2{font-size:1.21rem;margin:.42em 0}
- .japan #reader p{font-size:.92rem;line-height:1.35}
- .japan #reader nav{margin-top:8px;padding-top:2px;gap:7px}
- .japan #reader nav a{font-size:.79rem}
- .japan #stops a{min-height:48px;gap:5px;padding:2px 3px}
- .japan #stops strong{font-size:.89rem}
- .japan #stops li:not(:last-child) a:after{left:14px}
- .japan #stops img{width:31px;height:39px}
- .japan .hints{max-width:32%}
- .japan .showcase a:not(:only-of-type) span{font-size:.75rem;padding:5px}
+ .itinerary main{padding:8px 12px}
+ .itinerary header{margin-bottom:9px}
+ .itinerary #reader{gap:12px;grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+ .itinerary #reader h2{font-size:1.21rem;margin:.42em 0}
+ .itinerary #reader p{font-size:.92rem;line-height:1.35}
+ .itinerary #reader nav{margin-top:8px;padding-top:2px;gap:7px}
+ .itinerary #reader nav a{font-size:.79rem}
+ .itinerary #stops a{min-height:48px;gap:5px;padding:2px 3px}
+ .itinerary #stops strong{font-size:.89rem}
+ .itinerary #stops li:not(:last-child) a:after{left:14px}
+ .itinerary #stops img{width:31px;height:39px}
+ .itinerary .hints{max-width:32%}
+ .itinerary .showcase a:not(:only-of-type) span{font-size:.75rem;padding:5px}
 }
 @media(prefers-reduced-motion:no-preference){
  .showcase .host{animation:arrive .32s ease-out}

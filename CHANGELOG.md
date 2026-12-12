@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Illustrated routes throughout the Modern Museum
+
+**Unreleased source and local Retroid tester.** All 36 tours now use the illustrated reader from the [Japan pilot](docs/checks/2026-12-12-japan.md). The 35 new panoramas range from Seoul at sunrise to a circuit board workshop. Each of the 216 stops keeps its original text. Devices open individually, including on pages with two or three exhibits. [Screenshots and checks](docs/checks/2026-12-12-tours.md).
+
 ## 2026-12-12 — Museum showcase pilot
 
 **Unreleased.** The Japan tour has a connected itinerary and six illustrated stops. Open a device directly from the scene or move through the original stories with a swipe or L1/R1. Other tours retain their existing reader. [Preview and checks](docs/checks/2026-12-12-japan.md).

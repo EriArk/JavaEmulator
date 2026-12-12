@@ -698,7 +698,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         SharedPreferences journal = getSharedPreferences("museum-tours", MODE_PRIVATE);
         JSONArray stops = tour.getJSONArray("stops");
         model.put("title", guidedTours.title(tour)).put("itinerary", true)
-                .put("showcase", "tour-07".equals(id));
+                .put("scene", id);
         JSONObject card = tourCard(tour);
         cards.put(card);
         for (int i = 0; i < stops.length(); i++) {
@@ -728,14 +728,12 @@ public final class ArchiveActivity extends AppCompatActivity {
     private void renderTourStop(JSONObject model, JSONArray stops, int i, String id,
                                 JSONObject copy, JSONArray exhibits) throws JSONException {
         if (showGuide()) {
-            int guide = R.drawable.museum_reader_guide;
-            if (model.optBoolean("showcase")) {
-                int[] poses = {R.drawable.museum_guide_point_left, R.drawable.museum_guide_read,
-                        R.drawable.museum_guide_welcome, R.drawable.museum_guide_think,
-                        R.drawable.museum_guide_delighted, R.drawable.museum_guide_point_right};
-                if (i < poses.length) guide = poses[i];
-            }
-            model.put("guide", gallery.image(guide));
+            int[] poses = {R.drawable.museum_guide_point_left, R.drawable.museum_guide_read,
+                    R.drawable.museum_guide_welcome, R.drawable.museum_guide_think,
+                    R.drawable.museum_guide_delighted, R.drawable.museum_guide_point_right};
+            int pose = poses[i % poses.length];
+            model.put("guide", gallery.image(pose))
+                    .put("guideLeft", pose == R.drawable.museum_guide_welcome || pose == R.drawable.museum_guide_point_right);
         }
         model.put("step", i + 1).put("total", stops.length());
         model.put("reading", true).put("heading", copy.getString("title"))
@@ -1502,7 +1500,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int button = event.getKeyCode();
         if (modern && modeKeys.key(event, MUSEUM.equals(page))) return true;
-        if (gallery != null && TOUR.equals(page) && "tour-07".equals(getIntent().getStringExtra("routeId"))
+        if (gallery != null && TOUR.equals(page)
                 && getIntent().hasExtra("stopId") &&
                 (button == KeyEvent.KEYCODE_BUTTON_L1 || button == KeyEvent.KEYCODE_BUTTON_R1)) {
             if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0)

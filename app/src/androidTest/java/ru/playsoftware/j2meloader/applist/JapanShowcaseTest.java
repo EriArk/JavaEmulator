@@ -21,20 +21,30 @@ public class JapanShowcaseTest {
     private final Instrumentation runner = InstrumentationRegistry.getInstrumentation();
     private final Context app = runner.getTargetContext();
 
-    // Capture the pilot route without advancing the owner's journal.
+    // Capture selected route stops without advancing the owner's journal.
     @Test public void japanShowcase() throws Exception {
         org.junit.Assume.assumeTrue(app.getPackageName().endsWith(".dingoocheck.debug")
                 && InstrumentationRegistry.getArguments().getString("japanProof") != null);
         SharedPreferences journal = app.getSharedPreferences("museum-tours", Context.MODE_PRIVATE);
         SharedPreferences.Editor restore = journal.edit();
-        String last = "last-tour-07";
-        restore.putString(last, journal.getString(last, null));
+        java.util.Set<String> restoreKeys = new java.util.HashSet<>();
+        GuidedTours catalogue = new GuidedTours(app);
+        String samples = InstrumentationRegistry.getArguments().getString("samples",
+                "07-00,07-01,07-02,07-03,07-04,07-05,07-06");
         try {
-            for (int step = 0; step <= 6; step++) {
-                Intent intent = ArchiveActivity.intent(app, "tour").putExtra("routeId", "tour-07")
+            for (String stop : samples.split(",")) {
+                String route = "tour-" + stop.substring(0, 2);
+                String last = "last-" + route;
+                if (!restoreKeys.contains(last)) {
+                    restore.putString(last, journal.getString(last, null));
+                    restoreKeys.add(last);
+                }
+                int step = Integer.parseInt(stop.substring(3));
+                org.json.JSONArray stops = catalogue.tours.get(route).getJSONArray("stops");
+                Intent intent = ArchiveActivity.intent(app, "tour").putExtra("routeId", route)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 if (step > 0) {
-                    String stop = "07-0" + step;
+                    assertEquals(stop, stops.getJSONObject(step - 1).getString("id"));
                     if (!journal.contains(stop)) restore.remove(stop);
                     else restore.putBoolean(stop, journal.getBoolean(stop, false));
                     intent.putExtra("stopId", stop);
@@ -43,9 +53,10 @@ public class JapanShowcaseTest {
                 try {
                     WebView web = gallery(host.getWindow().getDecorView());
                     assertNotNull(web);
-                    String ready = "document.body.classList.contains('japan') && "
-                            + (step == 0 ? "document.querySelectorAll('#stops a').length===6"
-                            : "document.querySelectorAll('.showcase a').length===" + (step == 6 ? 2 : 1))
+                    String ready = "document.body.classList.contains('itinerary') && "
+                            + (step == 0 ? "document.querySelectorAll('#stops a').length===" + stops.length()
+                            : "document.querySelector('.skyline') && document.querySelectorAll('.showcase a').length==="
+                                    + stops.getJSONObject(step - 1).getJSONArray("exhibits").length())
                             + " && [...document.images].every(i=>i.complete && i.naturalWidth>0)"
                             + " && document.documentElement.scrollWidth<=innerWidth+1";
                     ArrayBlockingQueue<String> result = new ArrayBlockingQueue<>(1);
@@ -56,10 +67,10 @@ public class JapanShowcaseTest {
                         done = "true".equals(result.poll(2,TimeUnit.SECONDS));
                         if (!done) SystemClock.sleep(100);
                     } while (!done && SystemClock.uptimeMillis() < until);
-                    assertTrue("Japan step " + step, done);
+                    assertTrue(stop, done);
                     SystemClock.sleep(500);
                     Bitmap shot = runner.getUiAutomation().takeScreenshot();
-                    try (FileOutputStream out = app.openFileOutput("japan-" + step + ".png", Context.MODE_PRIVATE)) {
+                    try (FileOutputStream out = app.openFileOutput("tour-" + stop + ".png", Context.MODE_PRIVATE)) {
                         assertTrue(shot.compress(Bitmap.CompressFormat.PNG, 100, out));
                     } finally { shot.recycle(); }
                 } finally { runner.runOnMainSync(host::finish); runner.waitForIdleSync(); }

@@ -78,6 +78,7 @@ final class MuseumGallery extends WebView {
                         case "/navigation.js": return raw(R.raw.museum_navigation, "application/javascript");
                         case "/tours.html": return raw(R.raw.museum_tours_page, "text/html");
                         case "/tours.css": return raw(R.raw.museum_tours_style, "text/css");
+                        case "/scenes.js": return raw(R.raw.museum_scenes, "application/javascript");
                         case "/tours.js": return raw(R.raw.museum_tours_script, "application/javascript");
                         case "/museum.html": return raw(R.raw.museum_home_page, "text/html");
                         case "/museum.css": return raw(R.raw.museum_home_style, "text/css");
