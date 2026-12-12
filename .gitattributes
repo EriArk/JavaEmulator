@@ -90,3 +90,5 @@ test-games/sudoku-j2me/*.zip -text
 /archive/games/*/*.zip binary
 /archive/games/*/Source/* text eol=lf
 /archive/games/*/LICENSE text eol=lf
+/archive/games/*/*.uf2 binary
+/archive/games/*/*.mkcd-arcade binary
