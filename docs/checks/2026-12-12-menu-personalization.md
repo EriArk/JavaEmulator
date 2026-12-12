@@ -74,3 +74,15 @@ In a game that supports **Controls → Controller touch zones**, choose **D-pad 
 The left column shows the earlier profile and pixel dialogs. The right column shows the revised palette, spacing and action buttons.
 
 ![Profile assignment and pixel entry before and after](../../screenshots/development/2026-12-12-menu/prompts.webp)
+
+### Retroid game follow-up
+
+On December 12 the same local tester ran two installed games. USB commands injected HAT events through the Retroid controller input device. No one pressed physical buttons by hand.
+
+- **2048 for Tizen.** In the touch zone preview, left, down, right and up moved the board once each. The score went from 24 to 28. In a second run, the board stayed unchanged while the pad turned from up through up-left to left. The game then made one left move. Its input handler reads the displacement at touch end. This confirms a continuous swipe, with no duplicate keyboard moves. A game with a persistent analog joystick still needs a separate check.
+- **Pac-Man Remix 1.0.3 for iPhone.** The center and radius survived saving and reopening the game menu. Neither simulated directions nor direct injected swipes produced reliable movement in Flick mode. Unbinding restored all four original targets. In Arrow Keys mode the same controller moved Pac-Man and scored 40 in maze 1-1. This result only covers the separate direction targets.
+- The original Tizen board and both AbyssME profiles matched their pre-test files byte for byte after restoration. Local captures and comparison logs are in `build/checks/dpad-live`. No release or tester download changed.
+
+From left to right, the board is shown before input, while holding up, up-left and left, and after release.
+
+![Four identical boards followed by one move to the left](../../screenshots/development/2026-12-12-menu/held-turn.webp)
