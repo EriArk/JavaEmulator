@@ -107,6 +107,6 @@ function renderMuseum(m) {
     if(!$('credits').hidden) $('credits').scrollIntoView({block:'nearest'});
   };
   renderFrames(m);
-  if(!viewer.open && m.controller && !document.activeElement.matches('a[href]'))
+  if(!viewer.open && m.controller && (m.ready || !m.available) && !document.activeElement.matches('a[href]'))
     selectItem($(m.focus)?.matches('a[href]') ? $(m.focus) : ($('action').matches('[href]') ? $('action') : $('license')));
 }

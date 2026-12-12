@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Museum and Archive games on demand
+
+**Public source and local combined tester.** Games download when selected. Signed catalogue updates can add titles, translations, thumbnails and verified galleries for existing engines without replacing the APK. Returning from Downloads now refreshes Play on handheld game pages and in the list. Added Memory and Space Destroyer for MakeCode Arcade, DockPush and SwitchRail for Gamebuino META, BatBay and GemTrail for Tiny Arcade, and InkTide and OrbitStop for PicoSystem. [Retroid delivery checks](docs/checks/2026-12-12-archive-on-demand.md).
+
 ## 2026-12-12 — Ten more games for five Museum exhibits
 
 **Public source and local tester.** Play SkyDrop and StepTower on Arduboy, LampGrid and MoonVault on Gamebuino Classic, PrismPass and PetalPairs on Pokitto, and TideLock and SunDial with the Playdate crank through CrankLab. PicoPad includes PicoRacer and Pico Wing by Maker Class. Each game has two captures and a description in eight languages. Older PicoPad installs now match the signed ZIP by content. PicoPad and Thumby Color declare UTF-8 for their loading screens. [Retroid checks and limits](docs/checks/2026-12-12-portable-arcade.md).

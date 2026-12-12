@@ -853,6 +853,13 @@ public final class ArchiveActivity extends AppCompatActivity {
                         catalogue.games.stream().anyMatch(g -> g.optInt("platform") == shelf)));
     }
 
+    @Override protected void onRestart() {
+        super.onRestart();
+        // The Downloads activity can install a handheld game while its edition and list
+        // are stopped. Only the activity hosting the installer gets the fragment result.
+        if (GAMES.equals(page) || DOWNLOADS.equals(page)) readExternal();
+    }
+
     @Override protected void onResume() {
         super.onResume();
         if (TOUR.equals(page) || TOURS.equals(page) || JOURNAL.equals(page) || MATERIALS.equals(page)) render();
