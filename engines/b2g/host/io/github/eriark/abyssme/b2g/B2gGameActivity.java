@@ -19,7 +19,10 @@ public final class B2gGameActivity extends PackagedWebActivity {
     @Override protected boolean phoneKeys() { return true; }
     @Override protected int[][] sizes() { return screens; }
     @Override protected String extraScript() {
-        return "<script src=\"/.abyss/phone.js\" data-legacy=\"" + !manifest.modern + "\"></script>";
+        // Chromium spatial navigation can outline the game framebuffer on the first
+        // D-pad event. Leave controls and explicitly focusable canvases alone.
+        return "<style>body>canvas:only-of-type:focus:not([tabindex]){outline:none}</style>"
+                + "<script src=\"/.abyss/phone.js\" data-legacy=\"" + !manifest.modern + "\"></script>";
     }
     @Override protected String extraPolicy() {
         return "; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'none'; base-uri 'self'"

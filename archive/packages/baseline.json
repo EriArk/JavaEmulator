@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 8,
+  "version": 9,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -73,6 +73,103 @@
         "ja": "クリックしてドーナツを集めます。強化に使うと、クリックで得る量を増やしたり、毎秒自動でドーナツを獲得したりできます。",
         "zh-CN": "点击收集甜甜圈，再用它们升级，让每次点击收获更多，或每秒自动获得甜甜圈。"
       }
+    },
+    {
+      "id": "agneay.retro-snake",
+      "platform": 1,
+      "version": "1.0.0",
+      "title": "Retro Snake",
+      "author": "Agneay B Nair and the J2ME Game Archive contributors",
+      "license": "MIT",
+      "source": "https://github.com/agneay/j2me-100-games/tree/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/001-retro-snake",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/retro-snake/RetroSnake.jar",
+      "file": "RetroSnake.jar",
+      "size": 17756,
+      "sha256": "74ba3b5cdca1e269b2f421dd34e342dd302cf0dce51c6692c8fd8402062d2cd0",
+      "notice": "MIT License\n\nCopyright (c) 2026 Agneay B Nair and the J2ME Game Archive contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Chase apples with the D-pad. Each bite makes your tail longer and the next turn tighter.",
+        "ru": "Собирай яблоки крестовиной. Хвост растёт с каждым укусом, и свернуть становится всё труднее.",
+        "de": "Jage mit dem Steuerkreuz Äpfel. Mit jedem Bissen wächst dein Schwanz und die Kurven werden enger.",
+        "es": "Persigue manzanas con la cruceta. Cada bocado alarga tu cola y te deja menos espacio para girar.",
+        "fr": "Attrape les pommes avec la croix directionnelle. Ta queue grandit et les virages se resserrent.",
+        "pt-BR": "Use o direcional para pegar maçãs. A cada mordida a cauda cresce e sobra menos espaço para virar.",
+        "ja": "十字キーでリンゴを追おう。食べるたびにしっぽが伸び、曲がるのが難しくなる。",
+        "zh-CN": "用方向键追逐苹果。每吃一口，尾巴就会变长，转弯也更难。"
+      }
+    },
+    {
+      "id": "agneay.lost-keep",
+      "platform": 1,
+      "version": "1.0.0",
+      "title": "Lost Keep",
+      "author": "Agneay B Nair and the J2ME Game Archive contributors",
+      "license": "MIT",
+      "source": "https://github.com/agneay/j2me-100-games/tree/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/047-lost-keep",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/lost-keep/LostKeep.jar",
+      "file": "LostKeep.jar",
+      "size": 20851,
+      "sha256": "7207b75603386ffd39ec77afb55a32209ec4e9f4466f998d8d22a6046bedbc10",
+      "notice": "MIT License\n\nCopyright (c) 2026 Agneay B Nair and the J2ME Game Archive contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Search a ruined keep for clues and restore the tower gem. Choose actions from a menu, no typing required.",
+        "ru": "Ищи подсказки в развалинах крепости и верни самоцвет в башню. Все действия выбираются из меню.",
+        "de": "Durchsuche eine Burgruine und bring den Edelstein zum Turm zurück. Wähle Aktionen im Menü.",
+        "es": "Busca pistas en las ruinas y devuelve la gema a la torre. Elige las acciones en el menú.",
+        "fr": "Fouille les ruines et rapporte la gemme à la tour. Choisis tes actions dans le menu.",
+        "pt-BR": "Procure pistas nas ruínas e devolva a gema à torre. Escolha as ações pelo menu.",
+        "ja": "砦の廃墟で手がかりを探し、塔の宝石を取り戻そう。操作はメニューから選べる。",
+        "zh-CN": "在城堡废墟中寻找线索，找回塔上的宝石。从菜单选择行动，无需打字。"
+      }
+    },
+    {
+      "id": "abyssme.beacon-run",
+      "platform": 20,
+      "version": "1.0.0",
+      "title": "Beacon Run",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/beacon-run",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/beacon-run/beacon-run-1.0.0.zip",
+      "file": "beacon-run-1.0.0.zip",
+      "size": 6193,
+      "sha256": "37cbe391ee267eea1f4d2fa6c89ec8bc80cdd1d0eddb733871c795a7f659e4ea",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Steer a night boat through green lights. Use 4 and 6 to change lanes and 5 to start or pause.",
+        "ru": "Проведи катер между зелёными огнями. Меняй полосу кнопками 4 и 6, нажми 5 для старта или паузы.",
+        "de": "Steuere das Boot nachts zwischen grünen Lichtern hindurch. Spurwechsel mit 4 und 6, Start und Pause mit 5.",
+        "es": "Pilota la lancha entre luces verdes. Cambia de carril con 4 y 6. Pulsa 5 para empezar o pausar.",
+        "fr": "Passe entre les feux verts de nuit. Change de voie avec 4 et 6. Appuie sur 5 pour démarrer ou faire une pause.",
+        "pt-BR": "Passe com a lancha entre as luzes verdes. Use 4 e 6 para mudar de faixa e 5 para iniciar ou pausar.",
+        "ja": "夜の海で緑の灯りの間を抜けよう。4と6で進路を変え、5で開始・一時停止。",
+        "zh-CN": "驾驶快艇穿过夜色中的绿灯。按4和6换道，按5开始或暂停。"
+      }
+    },
+    {
+      "id": "tinycircuits.annelid",
+      "platform": 30,
+      "version": "2021-09-09",
+      "title": "Tiny Annelid",
+      "author": "Mason Watmough / TinyCircuits",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/Annelid",
+      "url": "https://raw.githubusercontent.com/TinyCircuits/TinyCircuits-Thumby-Games/486613e834e8199e6b304f57479585b231adf49e/Annelid/Annelid.py",
+      "file": "Annelid.py",
+      "size": 4727,
+      "sha256": "32c5b1e8fdca7620c1446ebb2353436d825efb1f6bb814af83595885738e0224",
+      "notice": "Tiny Annelid by Mason Watmough for TinyCircuits. Unmodified MicroPython source including graphics and sounds. GPL version 3 or later.\nhttps://www.gnu.org/licenses/gpl-3.0.html\nhttps://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/Annelid",
+      "description": {
+        "en": "Press A or B and steer toward the blinking food. The worm speeds up as the seconds tick by.",
+        "ru": "Нажми A или B и веди червячка к мигающей еде. С каждой секундой он ползёт всё быстрее.",
+        "de": "Drücke A oder B und steuere zum blinkenden Futter. Der Wurm wird immer schneller.",
+        "es": "Pulsa A o B y avanza hacia la comida parpadeante. El gusano se mueve cada vez más rápido.",
+        "fr": "Appuie sur A ou B et rejoins la nourriture qui clignote. Le ver accélère au fil des secondes.",
+        "pt-BR": "Pressione A ou B e siga até a comida que pisca. A minhoca fica cada vez mais rápida.",
+        "ja": "AかBを押して点滅するエサを目指そう。時間とともにミミズの動きが速くなる。",
+        "zh-CN": "按A或B开始，操控小虫寻找闪烁的食物。小虫会越来越快。"
+      },
+      "delivery": "remote"
     }
   ],
   "updates": [

@@ -83,7 +83,9 @@ final class ArchiveCatalogue {
         JSONArray baseline = feed.baseline.optJSONArray("games");
         for (int i = 0; i < baseline.length(); i++) {
             JSONObject original = baseline.optJSONObject(i);
-            if (game.optString("id").equals(original.optString("id")) && game.optString("file").equals(original.optString("file"))
+            if (!"remote".equals(original.optString("delivery"))
+                    && game.optString("id").equals(original.optString("id"))
+                    && game.optString("file").equals(original.optString("file"))
                     && game.optString("sha256").equals(original.optString("sha256"))) return true;
         }
         return false;

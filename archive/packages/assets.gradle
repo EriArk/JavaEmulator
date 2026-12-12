@@ -8,17 +8,16 @@ def prepareCatalogue = tasks.register('preparePackageCatalogue', Sync) {
     inputs.file(catalogue)
     from(rootProject.files('archive/packages/catalogue-key.der', 'archive/packages/catalogue.signed.json')) { into 'archive' }
     from(resourceInventory) { into 'archive' }
-    from(gameDir) {
-        include 'SudokuJ2ME-0.1.jar', 'LICENSE'
-        into 'archive/netpress.sudoku-j2me'
-    }
-    from(rootProject.file('archive/games/pocket-lights')) {
-        include 'pocket-lights-1.0.0.zip', 'LICENSE'
-        into 'archive/abyssme.pocket-lights'
-    }
-    from(rootProject.file('archive/games/donut-clicker')) {
-        include 'DonutClicker.py', 'LICENSE'
-        into 'archive/beepydev.donut-clicker'
+    def reviewed = new groovy.json.JsonSlurper().parse(catalogue)
+    reviewed.games.each { game ->
+        def folder = game.id == 'netpress.sudoku-j2me' ? gameDir :
+                rootProject.file("archive/games/${game.id.tokenize('.').last()}")
+        inputs.file(new File(folder, game.file))
+        from(folder) {
+            include 'LICENSE'
+            if (game.delivery != 'remote') include game.file
+            into "archive/${game.id}"
+        }
     }
     doLast {
         def baseline = new groovy.json.JsonSlurper().parse(catalogue)
@@ -35,6 +34,12 @@ def prepareCatalogue = tasks.register('preparePackageCatalogue', Sync) {
             throw new GradleException("The signed archive does not match the reviewed baseline")
         baseline.games.each { game ->
             def binary = new File(destinationDir, "archive/${game.id}/${game.file}")
+            if (!new File(binary.parentFile, 'LICENSE').isFile())
+                throw new GradleException("Missing license: " + game.id)
+            if (game.delivery == 'remote') {
+                if (binary.exists()) throw new GradleException("Remote package was bundled: " + game.id)
+                binary = rootProject.file("archive/games/${game.id.tokenize('.').last()}/${game.file}")
+            }
             def gameDigest = java.security.MessageDigest.getInstance('SHA-256').digest(binary.bytes).encodeHex().toString()
             if (binary.length() != game.size || gameDigest != game.sha256) throw new GradleException("Invalid archive package: " + game.id)
         }

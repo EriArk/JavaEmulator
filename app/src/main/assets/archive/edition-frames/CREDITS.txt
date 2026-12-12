@@ -14,3 +14,14 @@ Gameplay and shop captured on Retroid in AbyssME. The captures were cropped to
 the game area and reduced to the original 72 × 40 monochrome resolution.
 The captures are distributed under https://creativecommons.org/licenses/by-sa/4.0/
 Game source: https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/DonutClicker
+
+Captured on Retroid Pocket Classic, 2026-12-12. Game areas only.
+The catalogue packages include the corresponding notice in archive/<id>/LICENSE.
+Source revisions and package provenance are in archive/games/EDITION_SOURCES.md.
+
+Retro Snake and Lost Keep 1.0.0 — Agneay B Nair and the J2ME Game Archive contributors,
+copyright 2026, MIT. agneay.retro-snake and agneay.lost-keep. Original JAR icons.
+Tiny Annelid — Mason Watmough for TinyCircuits, GPL-3.0-or-later.
+tinycircuits.annelid. Thumbnail enlarged from the title screen.
+Beacon Run 1.0.0 — AbyssME contributors, copyright 2026, MIT.
+abyssme.beacon-run. Thumbnail cropped from the running game.

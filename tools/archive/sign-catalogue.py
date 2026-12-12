@@ -25,6 +25,8 @@ def check_catalogue(catalogue):
         if package in seen or not re.fullmatch(r'[a-z0-9]+(?:[.-][a-z0-9]+)*', package):
             raise ValueError(f'Invalid or duplicate package {package}')
         seen.add(package)
+        if game.get('delivery', 'bundled') not in ('bundled', 'remote'):
+            raise ValueError(f'Invalid delivery mode for {package}')
         for field in ['version', 'author', 'license', 'notice', 'title']:
             if not isinstance(game[field], str) or not game[field].strip():
                 raise ValueError(f'Missing {field} for {package}')

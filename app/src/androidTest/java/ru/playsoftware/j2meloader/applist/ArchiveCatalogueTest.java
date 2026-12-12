@@ -39,6 +39,39 @@ public class ArchiveCatalogueTest {
         }
     }
 
+    @Test public void signedMuseumEditionsMatchDeliveryAndGalleries() throws Exception {
+        ArchiveCatalogue catalogue = new ArchiveCatalogue(app);
+        org.json.JSONArray games = catalogue.feed.baseline.getJSONArray("games");
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (int i = 0; i < games.length(); i++) {
+            JSONObject game = games.getJSONObject(i);
+            String id = game.getString("id"), hash = game.getString("sha256");
+            assertTrue(id, ids.add(id));
+            String folder = "archive/" + id + "/";
+            assertFalse(id, ArchiveCatalogue.text(app, folder + "LICENSE").trim().isEmpty());
+            String[] frames = app.getAssets().list("archive/edition-frames/" + hash);
+            assertTrue(id, frames != null && frames.length >= 2);
+            boolean bundled = !"remote".equals(game.optString("delivery"));
+            assertEquals(id, bundled, catalogue.bundled(game));
+            String name = folder + game.getString("file");
+            if (bundled) {
+                try (InputStream input = app.getAssets().open(name)) {
+                    byte[] bytes = SignedCatalogue.read(input, game.getInt("size"));
+                    assertEquals(id, game.getInt("size"), bytes.length);
+                    byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
+                    assertEquals(id, hash, String.format("%064x", new java.math.BigInteger(1, digest)));
+                }
+                assertFalse(catalogue.bundled(new JSONObject(game.toString()).put("sha256", "different")));
+            } else {
+                assertTrue(id, game.getString("url").startsWith("https://"));
+                try (InputStream ignored = app.getAssets().open(name)) { fail(id); }
+                catch (FileNotFoundException expected) { /* installed on demand */ }
+            }
+        }
+        assertTrue(ids.containsAll(java.util.Arrays.asList("agneay.retro-snake", "agneay.lost-keep",
+                "tinycircuits.annelid", "abyssme.beacon-run")));
+    }
+
     @Test public void offlineArtifactRepairAndFallbackUseIsolatedStorage() throws Exception {
         File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "catalogue-test").toFile();
         Context isolated = new ContextWrapper(app) {

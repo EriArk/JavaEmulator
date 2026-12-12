@@ -1,0 +1,1995 @@
+{
+  "publicReference": "v0.9.0-beta.6",
+  "revision": 9,
+  "baselineSha256": "ec8e3d4be48fcdedb02a2585373ecc6ba329e65e5aaea5984b47d9247dfca8ca",
+  "platforms": [
+    {
+      "key": "1",
+      "exhibit": "java-me",
+      "name": "Java ME",
+      "arm64": true,
+      "armv7": true,
+      "tester": true,
+      "titles": 3,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "netpress.sudoku-j2me",
+          "title": "Sudoku J2ME",
+          "author": "John Woodell",
+          "version": "0.1",
+          "license": "MIT",
+          "source": "https://github.com/woodie/Sudoku-J2ME/tree/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68",
+          "url": "https://raw.githubusercontent.com/woodie/Sudoku-J2ME/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68/dist/SudokuJ2ME-0.1.jar",
+          "file": "SudokuJ2ME-0.1.jar",
+          "size": 40166,
+          "sha256": "642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e",
+          "evidence": "docs/checks/2026-12-11-edition-galleries.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e/01.jpg",
+            "app/src/main/assets/archive/edition-frames/642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e/02.jpg"
+          ],
+          "grant": "test-games/sudoku-j2me/LICENSE",
+          "delivery": "bundled"
+        },
+        {
+          "id": "agneay.retro-snake",
+          "title": "Retro Snake",
+          "author": "Agneay B Nair and the J2ME Game Archive contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/agneay/j2me-100-games/tree/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/001-retro-snake",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/retro-snake/RetroSnake.jar",
+          "file": "RetroSnake.jar",
+          "size": 17756,
+          "sha256": "74ba3b5cdca1e269b2f421dd34e342dd302cf0dce51c6692c8fd8402062d2cd0",
+          "evidence": "docs/checks/2026-12-12-museum-games.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/74ba3b5cdca1e269b2f421dd34e342dd302cf0dce51c6692c8fd8402062d2cd0/01.png",
+            "app/src/main/assets/archive/edition-frames/74ba3b5cdca1e269b2f421dd34e342dd302cf0dce51c6692c8fd8402062d2cd0/02.png"
+          ],
+          "grant": "archive/games/retro-snake/LICENSE",
+          "delivery": "bundled"
+        },
+        {
+          "id": "agneay.lost-keep",
+          "title": "Lost Keep",
+          "author": "Agneay B Nair and the J2ME Game Archive contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/agneay/j2me-100-games/tree/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/047-lost-keep",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/lost-keep/LostKeep.jar",
+          "file": "LostKeep.jar",
+          "size": 20851,
+          "sha256": "7207b75603386ffd39ec77afb55a32209ec4e9f4466f998d8d22a6046bedbc10",
+          "evidence": "docs/checks/2026-12-12-museum-games.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/7207b75603386ffd39ec77afb55a32209ec4e9f4466f998d8d22a6046bedbc10/01.png",
+            "app/src/main/assets/archive/edition-frames/7207b75603386ffd39ec77afb55a32209ec4e9f4466f998d8d22a6046bedbc10/02.png"
+          ],
+          "grant": "archive/games/lost-keep/LICENSE",
+          "delivery": "bundled"
+        }
+      ],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L22",
+      "unresolved": [],
+      "system": "none",
+      "dependency": "CLDC/MIDP handset APIs supplied by the Java ME runtime",
+      "nextAction": "Keep the original MIDP builds and MIT notices. Check any further titles separately."
+    },
+    {
+      "key": "2",
+      "exhibit": "mophun",
+      "name": "Mophun",
+      "arm64": true,
+      "armv7": true,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L23",
+      "unresolved": [
+        "D: [MoRePhun homebrew development](https://github.com/Luca1991/MoRePhun)",
+        "N: Maze Courier / Paddle Rally"
+      ],
+      "system": "none",
+      "dependency": "MPN interpreter and phone APIs",
+      "nextAction": "Ask JaGoTu/Tuxality or other homebrew authors for their game source and redistribution grant; build native VMGP examples if no games can be cleared. [Engine](../../engines/mophun/README.md)."
+    },
+    {
+      "key": "3",
+      "exhibit": "symbian",
+      "name": "Symbian",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L43",
+      "unresolved": [
+        "C: [Frozen Bubble (S60)](https://allaboutsymbian.com/features/item/S60_The_wonderful_world_of_unofficial_N-Gage_games.php)",
+        "C: [Sqrxz S60](https://www.retroguru.com/sqrxz/)"
+      ],
+      "system": "manual",
+      "dependency": "S60 generation and model matched EKA2L1 phone ROM + RPKG or prepared dump",
+      "nextAction": "Trace native SIS/SISX to upstream, source and assets. GPL source alone does not cover every port's contents. Check S60v1/v3/v5 variants; firmware remains separately user-provided where required."
+    },
+    {
+      "key": "4",
+      "exhibit": "n-gage",
+      "name": "N-Gage",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L44",
+      "unresolved": [
+        "C: Snakes ([historical author lead](https://allaboutsymbian.com/features/item/S60_The_wonderful_world_of_unofficial_N-Gage_games.php))",
+        "N: original first-generation / 2.0-native games"
+      ],
+      "system": "manual",
+      "dependency": "N-Gage/QD dump for originals; S60 3rd edition dump and N-Gage 2.0 installer for later packages",
+      "nextAction": "Snakes is a permission lead, not redistribution clearance; distinguish original N-Gage edition from S60 port. Native 2.0 package and legal runtime needed; do not label ordinary SIS or JAR as N-Gage 2.0. [Engine](../../engines/symbian/README.md)."
+    },
+    {
+      "key": "5",
+      "exhibit": "wipi-skvm",
+      "name": "WIPI / SKVM",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L24",
+      "unresolved": [
+        "L: [Heart Catch](https://github.com/RedMola/WIPI-Enhanced)",
+        "L: [SKVM Slider](../../engines/wipi/fixtures/skvm/build.py)"
+      ],
+      "system": "none",
+      "dependency": "Dedicated WIPI/SKVM runtime for supported carrier packages",
+      "nextAction": "Heart Catch is upstream's own demo; verify demo asset grant separately from MIT emulator. Build KTF Clet and SKT variants, not generic MIDlets. [WIPI engine](../../engines/wipi/README.md)."
+    },
+    {
+      "key": "6",
+      "exhibit": "dingoo-a320",
+      "name": "Dingoo A320",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L96",
+      "unresolved": [
+        "C: [Digger native rev.6](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/dingoo-digger/digger_rev6_dingoo.zip)",
+        "C: [Sqrxz OpenDingux](https://www.retroguru.com/sqrxz/)"
+      ],
+      "system": "none",
+      "dependency": "A320 MIPS APP via DingooEmu 0.3.0",
+      "nextAction": "Digger tested; distinguish native MIPS APP and Dingux Linux engine support. Verify original source/assets and port rights. [Report](../../docs/checks/2026-11-20-dingoo-gemei.md)."
+    },
+    {
+      "key": "7",
+      "exhibit": "gemei-a330",
+      "name": "Gemei A330",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L97",
+      "unresolved": [
+        "C: [7 Days Salvation](https://github.com/minexew/Soft3D-RE/tree/master/Releases/Gemei%20A330)",
+        "D: [MP4SDK](https://code.google.com/archive/p/mp4sdk/downloads)",
+        "N: original C3S/CC game"
+      ],
+      "system": "none",
+      "dependency": "A330 ARM CCDL via DingooEmu 0.3.0",
+      "nextAction": "Reverse-engineered source and preserved commercial build are not permission. Do not release 7 Days without grant. Native original game or open port with cleared data. [Test](../../docs/checks/2026-11-20-dingoo-gemei.md)."
+    },
+    {
+      "key": "8",
+      "exhibit": "piece",
+      "name": "Aquaplus P/ECE",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L98",
+      "unresolved": [
+        "C: [P.K.O.](https://github.com/zurachu/pko/releases/tag/v1.11)",
+        "N: original PEX puzzle"
+      ],
+      "system": "manual",
+      "dependency": "Aquaplus PieceSystem 1.20 updater or all.bin or compatible PFI. Publisher download page offered in app; mirror permission unverified",
+      "nextAction": "Author release tested; check DAT, SAV, drum archive and PEX license. Seek further native authors. [Device check](../../docs/checks/2026-11-20-piece.md)."
+    },
+    {
+      "key": "9",
+      "exhibit": "gp32",
+      "name": "GamePark GP32",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L105",
+      "unresolved": [
+        "C: [Sqrxz](https://www.retroguru.com/sqrxz/)",
+        "C: Crazy Jack ([device lead](../../docs/checks/2026-11-20-gp32.md))"
+      ],
+      "system": "conditional",
+      "dependency": "Plain FXE boots directly; encrypted SMC and firmware boot need a GP32 BIOS",
+      "nextAction": "Check GP32 FXE exact license, developer grant and complete gameplay; not retail dumps. Seek licensed homebrew if Crazy Jack unavailable."
+    },
+    {
+      "key": "10",
+      "exhibit": "supervision",
+      "name": "Watara Supervision",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L99",
+      "unresolved": [
+        "C: [Jurl: Supervision Edition](https://tonsomo.itch.io/jurl-supervision-edition)",
+        "N: original native SV paddle or puzzle"
+      ],
+      "system": "none",
+      "dependency": "Supervision cartridge; selected Potator code and vrEmu6502",
+      "nextAction": "Author-distributed game tested, obtain redistribution grant. No commercial cartridge dumps. [Evidence](../../docs/checks/2026-11-20-supervision.md)."
+    },
+    {
+      "key": "11",
+      "exhibit": "mega-duck",
+      "name": "Mega Duck",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L100",
+      "unresolved": [
+        "C: [Black Castle](https://github.com/untoxa/BlackCastle)",
+        "C: [Max Pirate Mega Duck port](https://github.com/bbbbbr/MaxPirate_megaduck/tree/megaduck/build/duck)"
+      ],
+      "system": "none",
+      "dependency": "Mega Duck cartridge runtime",
+      "nextAction": "[Homebrew showcase](https://bbbbbr.github.io/megaduck-gallery/) lists more. Check port + original licenses and genuine native Duck build, not patched commercial GB ROM."
+    },
+    {
+      "key": "12",
+      "exhibit": "cybiko",
+      "name": "Cybiko",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L101",
+      "unresolved": [
+        "C: Maze Dweller",
+        "C: Snake Battle ([DevCybiko provenance](../../docs/checks/2026-11-20-cybiko.md))",
+        "D: [DevCybiko project](https://github.com/devcybiko/DevCybikoSoftware)"
+      ],
+      "system": "manual",
+      "dependency": "Classic v1 boot 1.1.12 + CyOS 1.2.46 or Xtreme boot 1.5.0 + CyOS 1.5.08 tested; game minimum OS applies",
+      "nextAction": "Identify source authors and actual license. Classic and Xtreme editions need separate compatibility evidence. New CyOS games if rights missing."
+    },
+    {
+      "key": "13",
+      "exhibit": "flash-lite",
+      "name": "Flash Lite",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L25",
+      "unresolved": [
+        "C: Balloonatroid ([device evidence](../../docs/checks/2026-12-04-adobe-flash.md))",
+        "N: Pocket Paddle / Star Collector"
+      ],
+      "system": "none",
+      "dependency": "Embedded Flash Lite player for supported SWFs",
+      "nextAction": "Ask original author for exact SWF + asset rights. New games must target supported Flash Lite/AVM1 profile, not desktop AS3. [Engine](../../engines/flash/README.md)."
+    },
+    {
+      "key": "14",
+      "exhibit": "gamate",
+      "name": "Gamate",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L102",
+      "unresolved": [
+        "D: [Gamate engine](../../engines/gamate/README.md)",
+        "N: original Maze Chips / Paddle Duel"
+      ],
+      "system": "conditional",
+      "dependency": "Built-in BIOS includes cartridge graphics and timing services used by Brick Blaster. Unimplemented entries require a user BIT or UMC 4096-byte ROM at gamate/system/boot.rom",
+      "nextAction": "Brick Blaster/XGomoku/X-T-Rex are tests, not redistribution grants; build original cartridge and use lawful bootstrap. [Recent test](../../docs/checks/2026-12-11-gamate.md)."
+    },
+    {
+      "key": "15",
+      "exhibit": "gameking",
+      "name": "GameKing",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L106",
+      "unresolved": [
+        "D: [GameKing format/engine](../../engines/gameking/README.md)",
+        "N: native LCD-style Maze / Star Catch"
+      ],
+      "system": "manual",
+      "dependency": "GM-218 gm218.bin or color GM-220 gm220.bin according to cartridge",
+      "nextAction": "Original GameKing games and ROMs require rights. Create lawful cartridge examples for supported hardware variant; [test](../../docs/checks/2026-11-21-gameking.md)."
+    },
+    {
+      "key": "16",
+      "exhibit": "palm-os",
+      "name": "Palm OS",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L66",
+      "unresolved": [
+        "L: [Space Trader](https://palmdb.net/app/space-trader) ([original developer](https://www.spronck.net/))",
+        "L: [Vexed](https://vexed.sourceforge.net/)"
+      ],
+      "system": "manual",
+      "dependency": "Palm OS ROM per model; Tungsten E2 NOR and NAND pair",
+      "nextAction": "GPL-source candidates, verify PRC/data and retain corresponding sources. [Other open-source projects](https://palm.wiki/dev)."
+    },
+    {
+      "key": "17",
+      "exhibit": "mre",
+      "name": "MediaTek MRE",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L37",
+      "unresolved": [
+        "C: [Flappy Bird VXP](https://github.com/ysdragon/flappybird.vxp/releases/tag/v1.0)",
+        "N: Keypad Blocks"
+      ],
+      "system": "none",
+      "dependency": "MAUI VXP phone APIs in Handyplay",
+      "nextAction": "Confirm the port and all graphics rights; replace derivative assets if not cleared. [MRE SDK lead](https://github.com/raspiduino/mre-sdk), [test](../../docs/checks/2026-11-21-mre.md)."
+    },
+    {
+      "key": "18",
+      "exhibit": "palm-webos",
+      "name": "Palm webOS",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L45",
+      "unresolved": [
+        "C: [Far Out Fowl](https://github.com/TerMeister/far-out-fowl)",
+        "C: [Wordsel](https://github.com/codepoet80/webos-wordsel)"
+      ],
+      "system": "conditional",
+      "dependency": "Mojo/Enyo uses WebView; native SDL PDK games in tester use ARM Linux guest and libraries",
+      "nextAction": "Mojo and Enyo 1 IPKs. Author repositories and [gameplay checks](../../docs/checks/2026-11-21-webos.md). Verify exact grant and dependencies."
+    },
+    {
+      "key": "19",
+      "exhibit": "firefox-os",
+      "name": "Firefox OS",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L46",
+      "unresolved": [
+        "C: [Canada Goose](https://github.com/CMDann/canada-goose-firefoxos)",
+        "C: [2048^0=1](https://github.com/anik123/2048-0-1---FirefoxOS-App---Javascript---CSS-)"
+      ],
+      "system": "none",
+      "dependency": "Packaged Firefox OS web runtime on Android WebView",
+      "nextAction": "Both previously launched; verify licenses/assets. [Device report](../../docs/checks/2026-11-21-b2g.md)."
+    },
+    {
+      "key": "20",
+      "exhibit": "kaios",
+      "name": "KaiOS",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.pocket-lights",
+          "title": "Pocket Lights",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/0c4cc04d1ab9c6a86cbdb0a585f2c2886a782dc8/archive/games/pocket-lights",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/0c4cc04d1ab9c6a86cbdb0a585f2c2886a782dc8/archive/games/pocket-lights/pocket-lights-1.0.0.zip",
+          "file": "pocket-lights-1.0.0.zip",
+          "size": 5762,
+          "sha256": "9a59c0ee09d8ce7f3a031477a6a85045ab1196316a1fb06713d7c9d7072f2885",
+          "evidence": "docs/checks/2026-12-11-edition-galleries.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/9a59c0ee09d8ce7f3a031477a6a85045ab1196316a1fb06713d7c9d7072f2885/01.png",
+            "app/src/main/assets/archive/edition-frames/9a59c0ee09d8ce7f3a031477a6a85045ab1196316a1fb06713d7c9d7072f2885/02.png"
+          ],
+          "grant": "archive/games/pocket-lights/LICENSE",
+          "delivery": "bundled"
+        },
+        {
+          "id": "abyssme.beacon-run",
+          "title": "Beacon Run",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/beacon-run",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/beacon-run/beacon-run-1.0.0.zip",
+          "file": "beacon-run-1.0.0.zip",
+          "size": 6193,
+          "sha256": "37cbe391ee267eea1f4d2fa6c89ec8bc80cdd1d0eddb733871c795a7f659e4ea",
+          "evidence": "docs/checks/2026-12-12-museum-games.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/37cbe391ee267eea1f4d2fa6c89ec8bc80cdd1d0eddb733871c795a7f659e4ea/01.png",
+            "app/src/main/assets/archive/edition-frames/37cbe391ee267eea1f4d2fa6c89ec8bc80cdd1d0eddb733871c795a7f659e4ea/02.png"
+          ],
+          "grant": "archive/games/beacon-run/LICENSE",
+          "delivery": "bundled"
+        }
+      ],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L47",
+      "unresolved": [
+        "C: [Falling Numbers](https://github.com/W4IT-Dev/Falling-Numbers)",
+        "C: [Frogr](https://github.com/Tombarr/kaios-frogger/releases/tag/v1.0.1)"
+      ],
+      "system": "none",
+      "dependency": "KaiOS packaged web apps on Android WebView",
+      "nextAction": "Verify graphics and fonts for Frogr, and ad SDK, music and font permissions for Falling Numbers."
+    },
+    {
+      "key": "21",
+      "exhibit": "atari-portfolio",
+      "name": "Atari Portfolio",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L67",
+      "unresolved": [
+        "C: Adventure (adv.zip)",
+        "C: CrashB (crashb.zip) ([historical catalogue with source indications](https://www.idealine.info/portfolio/library/pages/tx-games.html))"
+      ],
+      "system": "manual",
+      "dependency": "DIP-DOS two 128 KiB banks, 32 KiB LCD character ROM, 1472-byte HD61830 generator",
+      "nextAction": "Obtain actual source license/author grant; use original 240×64 DOS games. [Device results](../../docs/checks/2026-11-21-portfolio.md)."
+    },
+    {
+      "key": "22",
+      "exhibit": "pocket-pc",
+      "name": "Pocket PC",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L70",
+      "unresolved": [
+        "C: [ScummVM](https://www.scummvm.org/downloads/) with explicitly freely distributable adventure data ([freeware games](https://www.scummvm.org/games/))",
+        "C: Pocket City ([Palm/handheld source lead](https://palmopensource.com/palmdb.php?category=33))"
+      ],
+      "system": "none",
+      "dependency": "Supported Pocket PC executables via PocketHLE",
+      "nextAction": "Verify real Windows CE/ARM builds, game data license (not just engine) and correct version; otherwise build a Windows CE-native port. [Backend](../../engines/pocketpc/README.md)."
+    },
+    {
+      "key": "23",
+      "exhibit": "gizmondo",
+      "name": "Gizmondo",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L107",
+      "unresolved": [
+        "D: [Gizmondo engine](../../engines/gizmondo/README.md)",
+        "N: licensed WinCE port of an original maze / tile game"
+      ],
+      "system": "none",
+      "dependency": "Supported Gizmondo executables via PocketHLE Reborn",
+      "nextAction": "Retail Carmageddon beta not legally cleared. Verify native Gizmondo loader/SDL/controls, no ordinary Pocket PC package counted by assumption. [Test](../../docs/checks/2026-11-21-gizmondo.md)."
+    },
+    {
+      "key": "24",
+      "exhibit": "iphone-os",
+      "name": "iPhone OS",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L48",
+      "unresolved": [
+        "C: [Touch & Go](https://touchhle.org/app-archive/)",
+        "N: original tilt maze / touch puzzle"
+      ],
+      "system": "none",
+      "dependency": "touchHLE guest frameworks for supported early iPhone software",
+      "nextAction": "touchHLE received written permission for its own archive. Request permission for AbyssME automated delivery or hosting; LITE is not a second distinct game. Use [open 3.0 SDK](https://github.com/touchHLE/common-3.0-sdk) for original ARMv6 code; do not distribute decrypted store packages."
+    },
+    {
+      "key": "25",
+      "exhibit": "arduboy",
+      "name": "Arduboy / FX",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L139",
+      "unresolved": [
+        "C: ArduGolf",
+        "C: Dazzle Dash ([source/package leads](https://github.com/tiberiusbrown/Ardens/tree/e811cc6be72c/bench), [tests](../../docs/checks/2026-11-21-arduboy.md))"
+      ],
+      "system": "bundled",
+      "dependency": "Ardens v0.25.12 with Cathy3K bootloader; no external BIOS for FX or classic",
+      "nextAction": "Locate author repositories/grants, not just benchmark copies. Include one FX package if lawful, with companion flash."
+    },
+    {
+      "key": "26",
+      "exhibit": "gamebuino",
+      "name": "Gamebuino Classic",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L140",
+      "unresolved": [
+        "C: Bomber",
+        "C: BlocksBuino ([catalogue](https://github.com/joyrider3774/gamebuino_classic_games_compiled))"
+      ],
+      "system": "none",
+      "dependency": "ATmega328P game runtime; Classic game image",
+      "nextAction": "Check per-game sources and licenses; compiled catalogue license is not per-game clearance. [Classic test](../../docs/checks/2026-11-22-gamebuino.md)."
+    },
+    {
+      "key": "27",
+      "exhibit": "pokitto",
+      "name": "Pokitto",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L141",
+      "unresolved": [
+        "C: [MicroCity](https://github.com/jhhoward/MicroCity-Pokitto)",
+        "C: Galaxy Fighter ([source leads](../../docs/checks/2026-11-21-maker-handhelds.md))"
+      ],
+      "system": "none",
+      "dependency": "Pokitto game firmware provides application; emulator boots game directly",
+      "nextAction": "Original author projects; verify assets and binary/POP license. [Test](../../docs/checks/2026-11-22-pokitto.md)."
+    },
+    {
+      "key": "28",
+      "exhibit": "hartung",
+      "name": "Hartung Game Master",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L108",
+      "unresolved": [
+        "D: [Hardware/core test](../../docs/checks/2026-11-22-hartung.md)",
+        "N: 64×64 native Maze / Paddle"
+      ],
+      "system": "manual",
+      "dependency": "Game Master 4 KiB d78c11agf_e19.u1 or gmaster.zip",
+      "nextAction": "No cleared cartridge found. Create clean guest code for the supported hardware; no retail ROM extracts."
+    },
+    {
+      "key": "29",
+      "exhibit": "epoch",
+      "name": "Epoch Game Pocket Computer",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L109",
+      "unresolved": [
+        "C: [1st Pokekon Demo](https://www.chrismcovell.com/GamePokekon/pokedemo.html)",
+        "N: original pocket maze game"
+      ],
+      "system": "manual",
+      "dependency": "Epoch egpcboot.bin (gamepock.zip)",
+      "nextAction": "Demo includes source and ROM, request permission if not licensed; music editor alone is not a second game. [Evidence](../../docs/checks/2026-11-22-epoch.md)."
+    },
+    {
+      "key": "30",
+      "exhibit": "thumby",
+      "name": "Thumby",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "beepydev.donut-clicker",
+          "title": "Donut Clicker",
+          "author": "Taco_pwr (BeepyDev)",
+          "version": "2.5",
+          "license": "CC BY-SA 4.0",
+          "source": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/DonutClicker",
+          "url": "https://raw.githubusercontent.com/TinyCircuits/TinyCircuits-Thumby-Games/486613e834e8199e6b304f57479585b231adf49e/DonutClicker/DonutClicker.py",
+          "file": "DonutClicker.py",
+          "size": 8174,
+          "sha256": "d3e57fac64e4f7af450d1d2a3940089c1a50643e4162b4557511d605a8027fc4",
+          "evidence": "docs/checks/2026-12-11-edition-galleries.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/d3e57fac64e4f7af450d1d2a3940089c1a50643e4162b4557511d605a8027fc4/01.png",
+            "app/src/main/assets/archive/edition-frames/d3e57fac64e4f7af450d1d2a3940089c1a50643e4162b4557511d605a8027fc4/02.png"
+          ],
+          "grant": "archive/games/donut-clicker/LICENSE",
+          "delivery": "bundled"
+        },
+        {
+          "id": "tinycircuits.annelid",
+          "title": "Tiny Annelid",
+          "author": "Mason Watmough / TinyCircuits",
+          "version": "2021-09-09",
+          "license": "GPL-3.0-or-later",
+          "source": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/Annelid",
+          "url": "https://raw.githubusercontent.com/TinyCircuits/TinyCircuits-Thumby-Games/486613e834e8199e6b304f57479585b231adf49e/Annelid/Annelid.py",
+          "file": "Annelid.py",
+          "size": 4727,
+          "sha256": "32c5b1e8fdca7620c1446ebb2353436d825efb1f6bb814af83595885738e0224",
+          "evidence": "docs/checks/2026-12-12-museum-games.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/32c5b1e8fdca7620c1446ebb2353436d825efb1f6bb814af83595885738e0224/01.png",
+            "app/src/main/assets/archive/edition-frames/32c5b1e8fdca7620c1446ebb2353436d825efb1f6bb814af83595885738e0224/02.png"
+          ],
+          "grant": "archive/games/annelid/LICENSE",
+          "delivery": "remote"
+        }
+      ],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L142",
+      "unresolved": [
+        "C: AlienInvasion ([official catalogue](https://github.com/TinyCircuits/TinyCircuits-Thumby-Games))"
+      ],
+      "system": "bundled",
+      "dependency": "Source-built RP2040 boot ROM and MicroPython emulator firmware. Optional bootrom.bin and emulator-firmware.uf2 overrides",
+      "nextAction": "Check the AlienInvasion script and art separately. Annelid needs an initial download."
+    },
+    {
+      "key": "31",
+      "exhibit": "thumby-color",
+      "name": "Thumby Color",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L143",
+      "unresolved": [
+        "C: FroggyRoad",
+        "C: BustAThumb ([author catalogue leads](../../docs/checks/2026-11-21-maker-handhelds.md), [device test](../../docs/checks/2026-11-22-thumby-color.md))"
+      ],
+      "system": "bundled",
+      "dependency": "Python runtime built from Tiny Game Engine/MicroPython. Native RP2350 in tester uses a replacement boot ROM",
+      "nextAction": "Check distinct Color game licenses and exact UF2 or native game format. Original Thumby scripts are not interchangeable."
+    },
+    {
+      "key": "32",
+      "exhibit": "espboy",
+      "name": "ESPboy",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L144",
+      "unresolved": [
+        "C: NinjaEscape",
+        "C: FourInaRow ([SDK](https://github.com/corax89/game_engine_for_esp8266_with_compiler), [catalogue/source leads](../../docs/checks/2026-11-21-maker-handhelds.md))"
+      ],
+      "system": "conditional",
+      "dependency": "LGE VM needs no ROM; native ESP8266 BIN needs 64 KiB silicon ROM and optional board core",
+      "nextAction": "Check game assets and licenses independent of BSD SDK; prefer LGE games with no proprietary silicon ROM requirement. [Tests](../../docs/checks/2026-11-22-espboy.md)."
+    },
+    {
+      "key": "33",
+      "exhibit": "jsky",
+      "name": "J-SKY",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L26",
+      "unresolved": [
+        "C: [Sample2Db sprite racing game](https://www.itmedia.co.jp/mobile/0204/12/n_jjava_3.html)",
+        "C: Kitty Tennis ([test](../../docs/checks/2026-12-10-jsky-kitty.md))"
+      ],
+      "system": "none",
+      "dependency": "J-SKY Java APIs and carrier package loader",
+      "nextAction": "Publisher/author rights required for examples and game. Rebuild an original second J-PHONE game if needed. Retain JAD/JAR and carrier APIs."
+    },
+    {
+      "key": "34",
+      "exhibit": "doja",
+      "name": "DoJa / i-mode",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L27",
+      "unresolved": [
+        "C: [1942 Clone for i-mode](https://github.com/hectormoralespiloni/DoJa-1942)",
+        "C: Treasure Getter ([publisher reference](../../engines/doja/README.md))"
+      ],
+      "system": "none",
+      "dependency": "DoJa Java compatibility APIs for JAR/JAM",
+      "nextAction": "Check original graphics, name and music; prefer clean original shooter if third-party assets cannot be cleared. JAM/JAR and scratchpad."
+    },
+    {
+      "key": "35",
+      "exhibit": "tizen",
+      "name": "Tizen Mobile",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L49",
+      "unresolved": [
+        "C: [Tizen 2048](https://github.com/TizenTeam/tizen2048/tree/ad1179bad10cbf47133e175031241ea10256257e)",
+        "C: PacMan ([tested engine](../../engines/tizen/README.md))"
+      ],
+      "system": "conditional",
+      "dependency": "Supported web WGT games use WebView; native TPK is outside released shelf",
+      "nextAction": "Check game-specific code/art grant, use original art for a different second game if PacMan cannot clear. Tizen WGT, not native TPK."
+    },
+    {
+      "key": "36",
+      "exhibit": "makecode",
+      "name": "MakeCode Arcade",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L145",
+      "unresolved": [
+        "L: [Space Destroyer](https://github.com/microsoft/pxt-arcade/blob/0642e6159d3f/docs/blocks-games/space-destroyer.md)",
+        "L: [Memory](https://github.com/microsoft/pxt-arcade/blob/d33d588c5969b2d378dfbd071a603c3f067e2b13/docs/blocks-games/memory.md)"
+      ],
+      "system": "bundled",
+      "dependency": "Pinned PXT 13.1.29, Arcade 4.1.32 and common packages 14.1.7",
+      "nextAction": "MIT upstream examples; check all assets/dependencies and build native accepted PNG/source package. [Tests](../../engines/makecode/README.md)."
+    },
+    {
+      "key": "37",
+      "exhibit": "microvision",
+      "name": "Microvision",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L121",
+      "unresolved": [
+        "D: [MAME cartridge metadata](https://github.com/mamedev/mame/blob/master/hash/microvision.xml)",
+        "N: original 16×16 Paddle / Maze"
+      ],
+      "system": "none",
+      "dependency": "Microvision MCU program belongs to the game",
+      "nextAction": "CC0 applies to software-list metadata, not cartridges. Build actual TMS1100/8021-compatible game if toolchain permits; [test](../../docs/checks/2026-11-28-microvision.md)."
+    },
+    {
+      "key": "38",
+      "exhibit": "brick",
+      "name": "Brick Game",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L122",
+      "unresolved": [
+        "D: [E-23 Plus Mark II hardware check](../../docs/checks/2026-11-28-brick-game.md)",
+        "N: original LCD block / racing gameplay"
+      ],
+      "system": "none",
+      "dependency": "Matched self-contained Brick Game program and supported hardware description",
+      "nextAction": "Some variants are fixed-function: determine whether the backend accepts replaceable programs. If not, a separately authored interactive simulator is explicitly labeled, not a fake importable ROM."
+    },
+    {
+      "key": "39",
+      "exhibit": "tamagotchi",
+      "name": "Tamagotchi",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L119",
+      "unresolved": [
+        "D: [P1/P2 test and supported firmware](../../docs/checks/2026-11-28-tamagotchi.md)",
+        "N: original virtual pet / care challenge"
+      ],
+      "system": "none",
+      "dependency": "User-supplied P1/P2 pet program; no additional system ROM",
+      "nextAction": "No cleared compatible cartridge/ROM identified. New guest software needs genuine supported MCU/format and independently created graphics; do not reskin a Bandai ROM."
+    },
+    {
+      "key": "40",
+      "exhibit": "gamewatch",
+      "name": "Game & Watch",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L120",
+      "unresolved": [
+        "D: [MGW simulator and hardware paths](../../engines/gamewatch/README.md)",
+        "N: original dual-screen Catch / single-screen River Crossing"
+      ],
+      "system": "none",
+      "dependency": "MGW cabinet carries artwork, code and sounds; separate MAME machine set in tester",
+      "nextAction": "Seek original MGW-compatible homebrew and full art/audio grant. MADrigal simulator permission and game/character art rights are separate; no original Nintendo ROMs without permission. [Test](../../docs/checks/2026-11-28-gamewatch.md)."
+    },
+    {
+      "key": "41",
+      "exhibit": "tigerlcd",
+      "name": "Tiger LCD",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L123",
+      "unresolved": [
+        "D: [Tiger LCD hardware check](../../docs/checks/2026-11-28-tiger-lcd.md)",
+        "N: original segment-display Catch / Timing"
+      ],
+      "system": "conditional",
+      "dependency": "Game ROM set; optional printed background archive with bg.jpg and default.lay for Batman",
+      "nextAction": "Original licensed MCU code and segment art are needed; existing Batman test is not clearance. If fixed-function, only distinct, honestly labeled interactive exhibits."
+    },
+    {
+      "key": "42",
+      "exhibit": "rzone",
+      "name": "Tiger R-Zone",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L124",
+      "unresolved": [
+        "D: [R-Zone hardware check](../../docs/checks/2026-11-28-rzone.md)",
+        "N: original monochrome action / timing game"
+      ],
+      "system": "none",
+      "dependency": "Matching R-Zone game set and its display data",
+      "nextAction": "Verify native cartridge toolchain and display segment art. Commercial Toshinden is historical only. If no feasible native package, record real blocker."
+    },
+    {
+      "key": "43",
+      "exhibit": "gamecom",
+      "name": "Tiger Game.com",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L110",
+      "unresolved": [
+        "C: [Tetris_GameCOM](https://github.com/Tpot-SSL/Tetris_GameCOM)",
+        "D: [GameComHDK](https://github.com/Tpot-SSL/GameComHDK)",
+        "N: original touch maze"
+      ],
+      "system": "manual",
+      "dependency": "Game.com internal.bin 4 KiB and external.bin 256 KiB",
+      "nextAction": "Homebrew development project may not be complete; verify license/assets and playable build, use clean original tile design rather than unlicensed Tetris branding. No commercial cartridges."
+    },
+    {
+      "key": "44",
+      "exhibit": "playdate",
+      "name": "Playdate",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L103",
+      "unresolved": [
+        "C: [Root Bear developer/exhibit lead](../museum/playdate/crank.json)",
+        "C: [Celeste Classic port](https://github.com/hteumeuleu/celeste)",
+        "C: original games from [plAIdate](https://plaidate.github.io/)"
+      ],
+      "system": "companion",
+      "dependency": "CrankLab ARM64 v0.3.0-beta.1 signed companion. Open official release and install through Android",
+      "nextAction": "Celeste port CC BY-NC-SA and upstream original license unclear: explicit commercial/redistribution clearance required before inclusion. Seek independently licensed crank-native games. [Tests](../../docs/checks/2026-11-28-playdate.md)."
+    },
+    {
+      "key": "45",
+      "exhibit": "pewpew",
+      "name": "PewPew / Lite",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L146",
+      "unresolved": [
+        "C: [Snake](https://github.com/pypewpew/game-snake)",
+        "C: Othello / Frog ([author organization](https://github.com/pypewpew))"
+      ],
+      "system": "bundled",
+      "dependency": "Shared Python runtime with PewPew API and Lite/10 display modes",
+      "nextAction": "Per-game code/media grant; original 8×8 display. [Tests](../../docs/checks/2026-11-29-pewpew.md)."
+    },
+    {
+      "key": "46",
+      "exhibit": "picopad",
+      "name": "PicoPad / picogame",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L147",
+      "unresolved": [
+        "L: PicoRacer / PicoWing ([MIT picogame source](https://github.com/MakerClassCZ/picogame/tree/11c4a657f649))",
+        "C: DinoRun / Pixel Snake ([author tree](https://github.com/Pajenicko/Picopad))"
+      ],
+      "system": "bundled",
+      "dependency": "picogame playground r026 VM; exact JS/WASM SHA-256 and board helper pins in engine record; verify provenance per VM update",
+      "nextAction": "Check each source and asset grant. [CircuitPython tests](../../docs/checks/2026-12-10-picopad-circuitpython.md). Prefer two genres and demonstrate both runtime paths."
+    },
+    {
+      "key": "47",
+      "exhibit": "psion3",
+      "name": "Psion",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L68",
+      "unresolved": [
+        "C: Solitaire",
+        "C: Minesweeper 1.2 ([tested packages](../../docs/checks/2026-11-29-psion.md))",
+        "C: 4Play ([Series 5 evidence](../../docs/checks/2026-11-29-psion5.md))"
+      ],
+      "system": "conditional",
+      "dependency": "SIBO OPL tester interpreter; EPOC32 native requires machine-specific ROM (Series 5/5mx/7), chosen in player",
+      "nextAction": "Find exact author releases/rights via [Psion Software Index](https://software.psion.community/). Cover SIBO and EPOC32 independently; original OPL games if needed."
+    },
+    {
+      "key": "48",
+      "exhibit": "newton",
+      "name": "Apple Newton",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L69",
+      "unresolved": [
+        "C: [Attaxx 1.0](https://www.unna.org/unna/games/Attaxx1.0/)",
+        "N: NewtonScript stylus puzzle"
+      ],
+      "system": "manual",
+      "dependency": "MessagePad 2000/2100 8 MiB Newton OS ROM; source-built REx alongside Einstein",
+      "nextAction": "Author describes Attaxx as freeware, not proven redistribution. [NewtonScript tools](https://newtonscript.org/), [device report](../../docs/checks/2026-11-29-newton.md). No ROM distribution."
+    },
+    {
+      "key": "49",
+      "exhibit": "zodiac",
+      "name": "Tapwave Zodiac",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L71",
+      "unresolved": [
+        "C: Spout",
+        "C: Thruster ([port author](https://www.pocketdimension.com/))"
+      ],
+      "system": "conditional",
+      "dependency": "Tapwave system databases from optional ROM/updater 1.1; title-dependent HLE",
+      "nextAction": "Both native ports in [device check](../../docs/checks/2026-11-29-zodiac.md). Verify original game/port/assets and dedicated Zodiac API."
+    },
+    {
+      "key": "50",
+      "exhibit": "star",
+      "name": "Star i-appli",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L28",
+      "unresolved": [
+        "D: [DoJa/STAR provenance and runtime distinction](https://wakkatobakka.github.io/doja-archive/about/index.html)",
+        "N: Star Courier / Tile Switch"
+      ],
+      "system": "none",
+      "dependency": "Star i-appli FullApp APIs, shared DoJa host",
+      "nextAction": "Find original STAR developer examples with a grant. Do not assume DoJa games or the historical archive are licensed for redistribution. [Adapter](../../engines/doja/README.md)."
+    },
+    {
+      "key": "51",
+      "exhibit": "ezplus",
+      "name": "KDDI EZplus",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L29",
+      "unresolved": [
+        "C: NS-SHAFT",
+        "C: NS-TOWER ([both on-device](../../docs/checks/2026-11-29-ezplus.md))"
+      ],
+      "system": "none",
+      "dependency": "EZplus Java APIs, KJX import",
+      "nextAction": "Contact original authors for KJX/JAR editions and rights; alternative Booby Reversi Mobile from the same report. Freeware does not imply permission."
+    },
+    {
+      "key": "52",
+      "exhibit": "vsmile",
+      "name": "V.Smile Pocket",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L131",
+      "unresolved": [
+        "D: [V.Smile homebrew community](https://www.vsmilehomebrew.com/free-downloads/)",
+        "N: original Shape Match / Color Trail"
+      ],
+      "system": "manual",
+      "dependency": "V.Smile Pocket BIOS v1.00, 1.02 or 1.03; one matching BIN or ZIP",
+      "nextAction": "Technical/contact lead only, not a license for listed VTech ROMs. Build clean cartridge if feasible. [Device check](../../docs/checks/2026-11-29-vsmile.md)."
+    },
+    {
+      "key": "53",
+      "exhibit": "leapster",
+      "name": "Leapster",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L132",
+      "unresolved": [
+        "D: [ARC cartridge/firmware investigation](../../docs/checks/2026-11-29-leapster.md)",
+        "N: original Number Match / Maze"
+      ],
+      "system": "manual",
+      "dependency": "Leapster or Leapster 2 firmware set; 155-10072-a.bin or 152-12659_m9.bin depending on model",
+      "nextAction": "Need genuine supported ARC cartridge format; Leapster Explorer Linux packages are not interchangeable. No legal game builds identified."
+    },
+    {
+      "key": "54",
+      "exhibit": "brew",
+      "name": "Qualcomm BREW",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L30",
+      "unresolved": [
+        "L: [2048-BREW](https://github.com/EXL/BrewApps)",
+        "L: [Spout](https://github.com/EXL/BrewApps/releases)"
+      ],
+      "system": "none",
+      "dependency": "Brew2Droid runtime and codecs; game-specific modules remain with package",
+      "nextAction": "Author's source and ready ELF builds; check exact game subfolder licenses, all dependencies and target AEE/MIF/MOD/ELF format."
+    },
+    {
+      "key": "55",
+      "exhibit": "zeebo",
+      "name": "Zeebo",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L156",
+      "unresolved": [
+        "D: [Zeebo test and BREW context](../../docs/checks/2026-11-29-zeebo.md)",
+        "N: original Zeebo-native puzzle / controller arcade game"
+      ],
+      "system": "none",
+      "dependency": "Zeebo uses Brew2Droid and per-game resources",
+      "nextAction": "Seek rights from original developers or build native Zeebo guest packages. Generic Qualcomm BREW ELF is not automatically a Zeebo title. No commercial Zeebo downloads."
+    },
+    {
+      "key": "56",
+      "exhibit": "gp2x",
+      "name": "GP2X",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L111",
+      "unresolved": [
+        "C: [Xump](https://www.retroguru.com/xump/)",
+        "C: another native homebrew from [Retroguru](https://www.retroguru.com/)"
+      ],
+      "system": "bundled",
+      "dependency": "Custom GP2X F100 ARM guest Linux 6.1.193 + BusyBox; additional dynamic GP2X libraries remain unresolved by SONAME",
+      "nextAction": "Xump tested on original GP2X package. Check second specific GP2X build and author grants; do not use Wiz binary. [Report](../../docs/checks/2026-11-29-gp2x.md)."
+    },
+    {
+      "key": "57",
+      "exhibit": "wiz",
+      "name": "GP2X Wiz",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L112",
+      "unresolved": [
+        "C: [Xump](https://www.retroguru.com/xump/)",
+        "C: [The Cheap Game Show: Car](https://www.fumi2kick.com/gp2xwiz/)"
+      ],
+      "system": "unresolved",
+      "dependency": "Wiz 1.2.6 firmware/SDK 10.02 overlay in tester; match loader, SDL, image, music and tslib libraries with source",
+      "nextAction": "Both original releases tested. Obtain game-specific license/permission. [Evidence](../../docs/checks/2026-11-29-wiz.md)."
+    },
+    {
+      "key": "58",
+      "exhibit": "caanoo",
+      "name": "Caanoo",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L113",
+      "unresolved": [
+        "C: [Xump](https://www.retroguru.com/xump/)",
+        "C: [Sqrxz](https://www.retroguru.com/sqrxz/)"
+      ],
+      "system": "unresolved",
+      "dependency": "Caanoo 1.6.1 ARM EABI shared-library closure extracted for tester; per-library source and grants outstanding",
+      "nextAction": "Correct Caanoo builds; check grant and bundled libs. [Xump evidence](../../docs/checks/2026-11-29-caanoo.md)."
+    },
+    {
+      "key": "59",
+      "exhibit": "gnex",
+      "name": "GVM / GNEX",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L31",
+      "unresolved": [
+        "C: [Push Stone](https://github.com/kosooyoul/gnex-push-stone)",
+        "C: [AHYANET 10155](https://github.com/kosooyoul/gnex-dating-simulation-game)"
+      ],
+      "system": "manual",
+      "dependency": "Kingston K-PEX 100 v2.12 firmware; optional Swerve 2.1 module for 3D",
+      "nextAction": "Author repositories, [Retroid evidence](../../docs/checks/2026-11-29-gnex.md); obtain grants if no license. Check a separate GVM v2 game for old models."
+    },
+    {
+      "key": "60",
+      "exhibit": "blackberry",
+      "name": "BlackBerry OS",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L50",
+      "unresolved": [
+        "D: [BlackBerry adapter](../../engines/blackberry/README.md)",
+        "N: BlackBerry-native Trackball Maze / Keypad Tiles"
+      ],
+      "system": "none",
+      "dependency": "CPython, Pillow and COD interpreter; sibling modules come with game",
+      "nextAction": "Seek author COD/ALX/JAD games, or build clean native BlackBerry Java examples. Generic MIDP games do not prove the COD route. Do not use commercial test games."
+    },
+    {
+      "key": "61",
+      "exhibit": "pmb887x",
+      "name": "Siemens / BenQ-Siemens",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L54",
+      "unresolved": [
+        "D: [PMB887x development](https://github.com/Azq2/pmb887x-dev)",
+        "N: Tiny Road / Mini Maze"
+      ],
+      "system": "manual",
+      "dependency": "V_Klay fullflash with matching CFI/OTP/EFA as needed; embedded fork boot ROM and DSP tables require separate grant review",
+      "nextAction": "Native ELF/handset model coverage required. Built-in Siemens Rally/Bowling are historical only, not downloadable. [Device evidence](../../docs/checks/2026-11-29-siemens.md)."
+    },
+    {
+      "key": "62",
+      "exhibit": "nokiageos",
+      "name": "Nokia Communicator",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L72",
+      "unresolved": [
+        "C: SAME",
+        "C: Geo Raycast ([author's Nokia page](https://www.mgroeber.de/nokia.html))"
+      ],
+      "system": "manual",
+      "dependency": "9000i or 9110 GEOS SDK target with LOADER.EXE, NET.INI and SYSTEM; DOS host and driver versions matter",
+      "nextAction": "Both tested on 9000/9110. Request rights if not explicit. Geo Raycast is a demo; supplement with original GEOS game if necessary. [Evidence](../../docs/checks/2026-11-30-communicator.md)."
+    },
+    {
+      "key": "63",
+      "exhibit": "maemo",
+      "name": "Maemo 5",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L55",
+      "unresolved": [
+        "C: [Alien Blaster](https://maemo.plan9.de/apt-mirror/mirror/repository.maemo.org/extras/pool/fremantle-1.3/free/a/alienblaster/alienblaster_0.1-2_armel.deb)",
+        "C: Numpty Physics (seek Fremantle package via [Maemo community](https://maemo.org/))"
+      ],
+      "system": "bundled",
+      "dependency": "N900 ARM Linux guest, SDL and armel library closure; pinned Debian package list",
+      "nextAction": "Verify upstream source/assets and original armel DEB. [Alien Blaster tested](../../docs/checks/2026-11-30-linux-phones.md)."
+    },
+    {
+      "key": "64",
+      "exhibit": "meego",
+      "name": "MeeGo Harmattan",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L56",
+      "unresolved": [
+        "C: [A Quest Too Far](https://openrepos.net/content/rzr/questtoofar)",
+        "D: other N9 games in [OpenRepos](https://openrepos.net/)"
+      ],
+      "system": "bundled",
+      "dependency": "N9 ARM Linux guest and MeeGo-compatible native library overlay",
+      "nextAction": "Find a second native SDL/Qt title with ARM package/source and permission; if none, port an original licensed game to Harmattan. [Test](../../docs/checks/2026-11-30-linux-phones.md)."
+    },
+    {
+      "key": "65",
+      "exhibit": "sailfish",
+      "name": "Sailfish OS",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L51",
+      "unresolved": [
+        "L: [NetHack](https://sailfishos-chum.github.io/pkgs/index-category-games.html)",
+        "L: [2048](https://openrepos.net/content/gscrul3z/2048)"
+      ],
+      "system": "conditional",
+      "dependency": "Local SilicaWebView web games; native terminal/Qt guest in tester uses separate hard-float rootfs and fonts",
+      "nextAction": "Report records NetHack GPL and MIT respectively, with original RPM tests. [Exact packages](../../docs/checks/2026-11-30-sailfish.md). Check native and web routes separately; Galaxy Attack HD is a further lead."
+    },
+    {
+      "key": "66",
+      "exhibit": "wp7",
+      "name": "Windows Phone 7",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L57",
+      "unresolved": [
+        "C: [Astro Flare](https://github.com/JoeMarsh/Astro-Flare-Rampage)",
+        "L: [Platformer XNA sample](https://github.com/SimonDarksideJ/XNAGameStudio/wiki/Platformer)",
+        "C: [Solitaire](https://github.com/microsoft/solitaire-wp)"
+      ],
+      "system": "bundled",
+      "dependency": "WP7 XNA runner, FNA/.NET, SDL and codecs; release source correspondence outstanding",
+      "nextAction": "Platformer page explicitly specifies Ms-PL for source/assets; pin and build XAP. Astro Flare tested; check music/art. [Report](../../docs/checks/2026-11-30-winphone.md)."
+    },
+    {
+      "key": "67",
+      "exhibit": "bada",
+      "name": "Samsung bada",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L58",
+      "unresolved": [
+        "D: [bada/Marmalade adapter](../../engines/bada/README.md)",
+        "N: native Marmalade Maze / Paddle"
+      ],
+      "system": "bundled",
+      "dependency": "Marmalade S3E runner; separate native OSP experiment. Inspect Termux dependency/source closure",
+      "nextAction": "Seek original Marmalade ARM source plus redistribution rights for built package and SDK runtime, not commercial Need for Speed payloads. [Scope](../../docs/checks/2026-11-30-bada.md)."
+    },
+    {
+      "key": "68",
+      "exhibit": "danger",
+      "name": "Danger Hiptop / Sidekick",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L52",
+      "unresolved": [
+        "C: LED Football",
+        "C: Predictoball ([SDK example provenance](../../docs/checks/2026-11-30-hiptop.md))"
+      ],
+      "system": "manual",
+      "dependency": "Danger SDK system pack with simulator target, classes, runtime and matching LINK 1.3 maps for handset games",
+      "nextAction": "Check Danger sample-specific license, assets and required runtime. Do not redistribute proprietary SDK; Predictoball is a toy rather than a full game, so add a distinct original trackball game if necessary."
+    },
+    {
+      "key": "69",
+      "exhibit": "picosystem",
+      "name": "Pimoroni PicoSystem",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L148",
+      "unresolved": [
+        "C: [Snake / Invader](https://github.com/pimoroni/picosystem/tree/main/examples)",
+        "C: PiKart ([author provenance](../../docs/checks/2026-11-30-picosystem.md))"
+      ],
+      "system": "bundled",
+      "dependency": "Source-built 16 KiB RP2040 guest boots validated UF2 games. Optional user ROM override; DERP core remains tester-only",
+      "nextAction": "Inspect example/SDK assets and build exact UF2. Confirm guest resource licensing and source; [boot ROM evidence](../../docs/checks/2026-12-10-rp2040.md)."
+    },
+    {
+      "key": "70",
+      "exhibit": "snowfish",
+      "name": "SnowFish / STEP",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L32",
+      "unresolved": [
+        "D: [SnowFishEmu](https://github.com/AloysHF/SnowFishEmu)",
+        "N: Snow Maze / Step Runner"
+      ],
+      "system": "bundled",
+      "dependency": "SFA/TFA runtime and GNU Unifont; companion data can be game-specific",
+      "nextAction": "Use SFA/TFA ABI and the upstream minimal handler only as a technical reference. No cleared games identified; see [game provenance](../../docs/checks/2026-11-30-snowfish.md)."
+    },
+    {
+      "key": "71",
+      "exhibit": "mrp",
+      "name": "Mythroad / Sky-Mobi MRP",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L33",
+      "unresolved": [
+        "D: [SkyEngine v2](https://github.com/open-skyengine/skyengine-v2)",
+        "N: Tile Merge / Pocket Rally"
+      ],
+      "system": "conditional",
+      "dependency": "Built-in MRP runtime; optional matching plug-ins imported by user",
+      "nextAction": "Seek author-source MRP games and actual redistribution grants; native MRP, not Android or J2ME. [Engine](../../engines/mythroad/README.md)."
+    },
+    {
+      "key": "72",
+      "exhibit": "coolbar",
+      "name": "Coolbar / CBE",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L34",
+      "unresolved": [
+        "D: [CoolbarEmu](https://github.com/AloysHF/CoolbarEmu)",
+        "N: Mole Tap / Gem Lines"
+      ],
+      "system": "bundled",
+      "dependency": "CBE runtime and Unifont with pinned native dependencies",
+      "nextAction": "The tested CBE Doodle Jump and Whac-a-Mole have no cleared rights here; use original art/code or obtain author grant. [Device results](../../docs/checks/2026-11-30-coolbar.md)."
+    },
+    {
+      "key": "73",
+      "exhibit": "exen",
+      "name": "In-Fusio ExEn",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L35",
+      "unresolved": [
+        "D: [ExEn Reloaded](https://github.com/zdiemer/exen-reloaded)",
+        "N: Coil Maze / Tiny Racers"
+      ],
+      "system": "manual",
+      "dependency": "ExEn V2 gensimu.exe (405504 B) for framework/font; optional 2048 B eeprom.dat; hash in engine record",
+      "nextAction": "Crazy Cobra and South Park are compatibility references, not authorized downloads. Investigate clean ExEn SDK/bytecode production; [test](../../docs/checks/2026-11-30-exen.md)."
+    },
+    {
+      "key": "74",
+      "exhibit": "spmp8000",
+      "name": "Letcool / SPMP8000",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L104",
+      "unresolved": [
+        "C: xrick r15 ([port provenance](../../docs/checks/2026-11-30-spmp8000.md))",
+        "N: clean NativeGE puzzle"
+      ],
+      "system": "conditional",
+      "dependency": "Built-in synthesizer; optional tonelib.bin from original firmware",
+      "nextAction": "xrick currently has launch issues and possible proprietary Rick Dangerous data; no upload until both resolved. GoBang/other stock games require permission. Native CC/NGame package."
+    },
+    {
+      "key": "75",
+      "exhibit": "lavax",
+      "name": "LavaX",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L79",
+      "unresolved": [
+        "D: [LavaX collection provenance](../../docs/checks/2026-11-30-lavax.md)",
+        "N: Dictionary Maze / Falling Tiles"
+      ],
+      "system": "none",
+      "dependency": "LavaX LAV or PAC with its game resources",
+      "nextAction": "Historical Tetris 1.3 and Strategy One are test leads only; contact developers or build clean LAV/PAC games. No archive blanket license."
+    },
+    {
+      "key": "76",
+      "exhibit": "bbk",
+      "name": "BBK A-Series",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L80",
+      "unresolved": [
+        "D: [BBK engine and device formats](../../engines/bbk/README.md)",
+        "N: Word Grid / Logic Paths"
+      ],
+      "system": "manual",
+      "dependency": "Matching A4980/A4988 8.BIN font and E.BIN OS",
+      "nextAction": "Find original author grants or create clean native dictionary games; do not use full ROM/game collections."
+    },
+    {
+      "key": "77",
+      "exhibit": "wqx",
+      "name": "Wenquxing NC1020",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L81",
+      "unresolved": [
+        "D: [NC1020 format/test](../../docs/checks/2026-12-04-wqx.md)",
+        "N: Pocket Labyrinth / Number Trail"
+      ],
+      "system": "manual",
+      "dependency": "NC1020 obj_lu.bin system ROM and FLS flash image",
+      "nextAction": "Golden Heroes is a historical title inside a flash image, not a clearance. Isolate clean original apps into lawful standalone flash; no proprietary dictionary firmware."
+    },
+    {
+      "key": "78",
+      "exhibit": "zaurus",
+      "name": "Sharp Zaurus",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L73",
+      "unresolved": [
+        "D: [Zaurus User Group feed](https://www.zaurususergroup.org/feed/)",
+        "C: [ScummVM](https://www.scummvm.org/downloads/) with separately licensed game data"
+      ],
+      "system": "manual",
+      "dependency": "SL-C3000 SYSTC300.DBK NAND and complete HDD1 archive with factory seed",
+      "nextAction": "Select two compatible original ARM Qtopia/IPK games; seek upstream builds and sources, not stock firmware. [Checked feeds and runtime](../../docs/checks/2026-12-04-zaurus.md)."
+    },
+    {
+      "key": "79",
+      "exhibit": "didj",
+      "name": "LeapFrog Didj",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L133",
+      "unresolved": [
+        "D: [Didj engine and package scope](../../engines/didj/README.md)",
+        "N: original spelling game / arithmetic runner"
+      ],
+      "system": "manual",
+      "dependency": "Firmware, Brio, Base_lib LFPs; Fonts/Avatar required for relevant game paths",
+      "nextAction": "Verify native Didj package and loader. Linux/SDL homebrew only if the specific backend can run it; do not count Explorer packages. [Test](../../docs/checks/2026-12-04-didj.md)."
+    },
+    {
+      "key": "80",
+      "exhibit": "explorer",
+      "name": "Leapster Explorer",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L130",
+      "unresolved": [
+        "D: [Linux/SDL development notes](https://github.com/tinyclub/elinux/blob/master/en/dev_portals/Hardware_Hacking/Leapster_Explorer/Leapster_Explorer.md)",
+        "N: original Number Trail / Word Match"
+      ],
+      "system": "conditional",
+      "dependency": "Explorer shared Firmware Base LFP or LF/Base ZIP when game uses shared resources",
+      "nextAction": "Build actual supported Explorer package, verify compatibility with its loader; no proprietary cartridge or system assets. [Device check](../../docs/checks/2026-12-04-leapster-explorer.md)."
+    },
+    {
+      "key": "81",
+      "exhibit": "bb10",
+      "name": "BlackBerry 10",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L53",
+      "unresolved": [
+        "C: [Yasminoku](https://github.com/jalbam/yasminoku)",
+        "N: a WebWorks-native Tile Merge or Maze"
+      ],
+      "system": "none",
+      "dependency": "WebWorks BAR on embedded web host; native Cascades outside current coverage",
+      "nextAction": "Verified BAR path in [BB10 check](../../docs/checks/2026-12-04-bb10.md). Do not select native Cascades/OpenTyrian BAR until supported; repackage only from licensed source."
+    },
+    {
+      "key": "82",
+      "exhibit": "gamebuino-meta",
+      "name": "Gamebuino META",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L149",
+      "unresolved": [
+        "C: [Gruniożerca META](https://github.com/arhneu/gruniozerca-meta)",
+        "C: [EnGarde](https://github.com/ItsInsajd/EnGarde)"
+      ],
+      "system": "none",
+      "dependency": "SAMD21 game and its SD files; gm0 aggregate CC BY-NC-SA distribution issue separate",
+      "nextAction": "Check code, art and media rights. Avoid Nintendo-derived titles; engine distribution remains a separate gate. [Test](../../docs/checks/2026-12-04-gamebuino-meta.md)."
+    },
+    {
+      "key": "83",
+      "exhibit": "tiny-arcade",
+      "name": "Tiny Arcade",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L150",
+      "unresolved": [
+        "C: CutieCritters",
+        "C: ColorMonster ([official SD catalogue](https://github.com/TinyCircuits/TinyCircuits-Tiny-Arcade-Games/tree/04ff85be1019dfe594d9ad67858d06cdb01158ef/Tiny-Arcade-All-Games))"
+      ],
+      "system": "none",
+      "dependency": "TinyScreen+ host and SD game program",
+      "nextAction": "Verify per-game grants, native BIN, companion assets and menu TSV. [Test](../../docs/checks/2026-12-04-tinyarcade.md)."
+    },
+    {
+      "key": "84",
+      "exhibit": "adobe-flash",
+      "name": "Adobe Flash",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L36",
+      "unresolved": [
+        "C: [Mode](https://flixel.org/)",
+        "C: [Canabalt](https://adamatomic.com/canabalt/)"
+      ],
+      "system": "none",
+      "dependency": "Embedded desktop Flash runtime; SWF and its game resources",
+      "nextAction": "Flixel's license is not a license for all games. Obtain game-specific code/art/music grant. [FlyGuy test](../../docs/checks/2026-12-04-adobe-flash.md) is a further permission lead."
+    },
+    {
+      "key": "85",
+      "exhibit": "casio-fx9860g",
+      "name": "Casio fx-9860G",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L82",
+      "unresolved": [
+        "C: [Pong](https://github.com/itisrazza/casio-pong/releases/tag/v1.0)",
+        "C: [Laser Logic](https://www.planet-casio.com/Fr/programmes/programme4299-1-laser-logic-calamari-jeux-reflexion.html)"
+      ],
+      "system": "bundled",
+      "dependency": "fx-9860GII SH3/SH4 OS HLE fonts Spleen and Unifont; no OS image",
+      "nextAction": "G1A and level data; verify license including data. [Original packages tested](../../docs/checks/2026-12-04-casio-fx9860g.md)."
+    },
+    {
+      "key": "86",
+      "exhibit": "casio-prizm",
+      "name": "Casio Prizm / fx-CG",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L83",
+      "unresolved": [
+        "C: [Snake](https://www.cemetech.net/downloads/files/x885/download)",
+        "C: [Laser Logic](https://www.planet-casio.com/Fr/programmes/programme4299-1-laser-logic-calamari-jeux-reflexion.html)"
+      ],
+      "system": "bundled",
+      "dependency": "fx-CG10/20/50 color OS HLE fonts Spleen and Unifont; no OS image",
+      "nextAction": "Distinct G3A builds with author grants. Use different second game if Laser Logic is selected on monochrome too. [Evidence](../../docs/checks/2026-12-04-casio-prizm.md)."
+    },
+    {
+      "key": "87",
+      "exhibit": "motoezx",
+      "name": "Motorola MotoEZX",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L59",
+      "unresolved": [
+        "C: [Color Lines](https://github.com/Limows/SDL-ColorLines/releases/tag/v1.5)",
+        "C: [Magic Sushi](https://github.com/EXL/Magic-Sushi/releases/tag/v1.0.0)"
+      ],
+      "system": "bundled",
+      "dependency": "E680 OABI Linux guest, rebuilt SDL 1.2.15 and toolchain/game-env libraries; exact input hashes in recipe",
+      "nextAction": "Both exercised in original OABI packages. Check original source, media and bundled libraries. [Test](../../docs/checks/2026-12-04-motoezx.md)."
+    },
+    {
+      "key": "88",
+      "exhibit": "motomagx",
+      "name": "Motorola MotoMAGX",
+      "arm64": false,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L60",
+      "unresolved": [
+        "L: Kobo Deluxe",
+        "L: LBreakout2 ([original MGX/PEP provenance](../../docs/checks/2026-12-04-motomagx.md))",
+        "C: [Sqrxz](https://www.retroguru.com/sqrxz/)"
+      ],
+      "system": "bundled",
+      "dependency": "MotoMAGX ARM Linux guest and EABI libraries; verify library-by-library source correspondence",
+      "nextAction": "Trace exact native port licenses and assets; do not count OpenJazz without a freely distributable game data set. ARM EABI."
+    },
+    {
+      "key": "89",
+      "exhibit": "nspire",
+      "name": "TI-Nspire",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L84",
+      "unresolved": [
+        "C: ActionSnake",
+        "C: Pong 1.2.1 ([Lua game author index](https://www.ticalc.org/pub/nspire/lua/games/date.html))",
+        "C: [2048](https://github.com/GraxCode/2048-nspire/releases/tag/1.2)"
+      ],
+      "system": "manual",
+      "dependency": "Matching CX-family boot ROM and Firebird NAND, optional CX II CAS .tcc2 for blank flash",
+      "nextAction": "Prioritize supported TNS Lua docs; native Ndless PRG is a separate dependency and compatibility gate. [Device report](../../docs/checks/2026-12-04-nspire.md)."
+    },
+    {
+      "key": "90",
+      "exhibit": "zune",
+      "name": "Microsoft Zune HD",
+      "arm64": true,
+      "armv7": false,
+      "tester": true,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L90",
+      "unresolved": [
+        "C: Alien Blasting",
+        "C: Retro Racing ([exact homebrew provenance](../../docs/checks/2026-12-04-zune.md), [later fixes](../../docs/checks/2026-12-10-zune.md))"
+      ],
+      "system": "bundled",
+      "dependency": "Dorado XNA homebrew runtime and .NET WASM; no Zune firmware",
+      "nextAction": "Locate original XNA 3.1 homebrew authors and obtain explicit CAB rights; do not assume preserved collection is cleared. Alternatively port licensed XNA examples to Zune HD with original art."
+    },
+    {
+      "key": "planned-ipod-click-wheel",
+      "exhibit": null,
+      "name": "iPod Click Wheel",
+      "arm64": false,
+      "armv7": false,
+      "tester": false,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L162",
+      "unresolved": [
+        "D: [Click Wheel engine/media issue #120](https://github.com/EriArk/JavaEmulator/issues/120)",
+        "N: compatible original click-wheel game if toolchain established"
+      ],
+      "system": "unresolved",
+      "dependency": "Click-wheel game runtime; exact title/executable and model needed for boot acceptance",
+      "nextAction": "No cleared original-format games identified. Rockbox and iPodLinux games are different runtimes; do not use as substitutes. [Research](../../docs/checks/2026-12-04-ipod-click-wheel.md)."
+    },
+    {
+      "key": "planned-rockit-twist",
+      "exhibit": null,
+      "name": "RockIt Twist",
+      "arm64": false,
+      "armv7": false,
+      "tester": false,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L163",
+      "unresolved": [
+        "D: [Media and engine research](../../docs/checks/2026-12-04-rockit-twist.md)",
+        "N: original rhythm / color-match game if supported"
+      ],
+      "system": "unresolved",
+      "dependency": "Boot, console and system LFPs plus per-title runtime; no approved system bundle",
+      "nextAction": "No cleared native packages. Contact LeapFrog for permission or create independently authored native software once the engine format is understood."
+    },
+    {
+      "key": "planned-playstation-mobile",
+      "exhibit": null,
+      "name": "PlayStation Mobile",
+      "arm64": false,
+      "armv7": false,
+      "tester": false,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L164",
+      "unresolved": [
+        "D: [PSM runtime issue #119](https://github.com/EriArk/JavaEmulator/issues/119)",
+        "N: licensed managed PSM puzzle / arcade port"
+      ],
+      "system": "unresolved",
+      "dependency": "PSM runtime/SDK dependencies and permitted replacement to establish",
+      "nextAction": "Locate actual PSM SDK-era game source and grants; do not use PSP/Vita native ROMs. Audit runtime and package signing requirements. No public package before integrated playback."
+    },
+    {
+      "key": "planned-native-windows-phone-8",
+      "exhibit": null,
+      "name": "Windows Phone 8 native",
+      "arm64": false,
+      "armv7": false,
+      "tester": false,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L165",
+      "unresolved": [
+        "D: [Native WP8 check](../../docs/checks/2026-12-04-winphone8.md)",
+        "N: native ARM Direct3D puzzle / original runner"
+      ],
+      "system": "unresolved",
+      "dependency": "ARM native APPX WinRT ABI and Direct3D; distinct from WP7 XNA host",
+      "nextAction": "Build from legitimately licensed native source, not WP7 XNA or reVC with proprietary GTA data. No cleared playable package identified."
+    },
+    {
+      "key": "planned-openpandora",
+      "exhibit": null,
+      "name": "OpenPandora",
+      "arm64": false,
+      "armv7": false,
+      "tester": false,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L166",
+      "unresolved": [
+        "C: [Sqrxz](https://www.retroguru.com/sqrxz/)",
+        "D: [Retroguru](https://www.retroguru.com/) for another Pandora-native PND"
+      ],
+      "system": "unresolved",
+      "dependency": "ARM Linux guest, SDL and title-dependent libraries; host probe only",
+      "nextAction": "Port author lists Pandora; verify distribution grants and exact PND, select second title. [Integration issue #126](https://github.com/EriArk/JavaEmulator/issues/126), [test](../../docs/checks/2026-12-04-openpandora.md)."
+    },
+    {
+      "key": "planned-motorola-p2k",
+      "exhibit": null,
+      "name": "Motorola P2K",
+      "arm64": false,
+      "armv7": false,
+      "tester": false,
+      "titles": 0,
+      "needed": 2,
+      "editions": [],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L167",
+      "unresolved": [
+        "D: [P2K platform research](../../docs/checks/2026-11-29-p2k.md)",
+        "N: original native ELF puzzle / arcade game"
+      ],
+      "system": "unresolved",
+      "dependency": "ElfPack handset ABI/model and compatible firmware/runtime; deferred",
+      "nextAction": "Find actual P2K native game source or write a clean game against the supported loader. Not Java ME or MotoMAGX; wait for integration and verify exact model."
+    }
+  ],
+  "arm64": {
+    "shelves": 59,
+    "atLeastTwo": 3,
+    "editions": 7,
+    "needed": 112
+  },
+  "armv7": {
+    "shelves": 2,
+    "atLeastTwo": 1,
+    "editions": 3,
+    "needed": 2
+  },
+  "tester": {
+    "shelves": 90,
+    "atLeastTwo": 3,
+    "editions": 7,
+    "needed": 174
+  },
+  "roadmap": {
+    "shelves": 96,
+    "atLeastTwo": 3,
+    "editions": 7,
+    "needed": 186
+  }
+}

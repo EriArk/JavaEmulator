@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Four more playable Museum editions
+
+**Public source and local tester.** Install Retro Snake and Lost Keep from Nokia 6230, Beacon Run from Nokia 8110 4G and Tiny Annelid from Original Thumby. Each has a credited gallery and descriptions in eight languages. The signed catalogue can offer an on-demand download alongside bundled games. The shared handheld screen keeps focus when switching from touch to directional input so the first direction reaches the game. See [Retroid checks and coverage limits](docs/checks/2026-12-12-museum-games.md).
+
 ## 2026-12-12 — Continue playing, settings search and exhibit game actions
 
 **Unreleased source and local Retroid tester.** Reopen the latest game from Modern Home. Supported sessions add a game-only thumbnail and elapsed time. Search translated settings and preview music or button sounds before saving. Modern menus gain short focus and page transitions, themed alerts and clearer touch-zone labels. Exhibit Games now lists installed games and signed Archive editions directly, with separate details and action targets. [Checks and remaining work](docs/checks/2026-12-12-menu-personalization.md#continue-playing-and-exhibit-games)

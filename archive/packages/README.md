@@ -2,10 +2,18 @@
 
 The Android client loads the signed baseline without a network connection. The local Museum, Archive and game library use the same edition and engine-owned installations. Handheld catalogue fingerprints must describe the original package bytes. An engine directory name is only usable for that purpose if the importer defines it as the package SHA-256.
 
+## Playable Museum coverage
+
+The [candidate list](MUSEUM_GAME_CANDIDATES.md) records rights and engineering work in progress. The [generated inventory](museum-coverage.json) matches signed games to stable shelf and exhibit IDs. Its build flags refer to the platform registry. They do not indicate that a particular public APK has received these editions. The deficit is computed per shelf so an extra game for Java ME cannot fill a missing slot elsewhere.
+
+Keep each package and its LICENSE under `archive/games/<last ID component>/` (the original Sudoku JAR remains in `test-games/sudoku-j2me/`). By default the APK contains both. A signed entry with `"delivery": "remote"` ships its license and gallery while the Archive downloads the verified package on demand. The build still requires the reviewed bytes and checks their digest. Changing this flag needs a new client baseline to change APK contents. An online feed cannot make an unbundled file appear in an installed APK.
+
+Update candidate statuses, capture two frames per package and add device evidence. Run `python3 tools/archive/museum-coverage.py --write` and review the diff. Run the same command without `--write` to detect drift.
+
 ## Reviewing a revision
 
 1. Identify the exact version, binary and asset grants. Record the author, license notice and a pinned official source. For an original game, retain its complete build inputs and license alongside the package. Check compatibility, dependencies and data retention on an installed game.
-2. Edit baseline.json and increment the integer revision, including for removals. Game IDs persist across editions. The games array contains the shelf, title, version, author, license, notice, HTTPS source and artifact addresses, filename, byte size and SHA-256. The packaged baseline games are listed in assets.gradle.
+2. Edit baseline.json and increment the integer revision, including for removals. Game IDs persist across editions. The games array contains the shelf, title, version, author, license, notice, HTTPS source and artifact addresses, filename, byte size and SHA-256. The asset preparation task reads package names and delivery modes from this file.
 3. Validate any systemResources against engine code and an actual APK. These entries describe engine-owned defaults and the path of a user override relative to the active library. The Archive checks the bundled bytes and validates original Thumby and PicoSystem overrides with the same format rules as the system picker. The first screen explains which firmware is in use or names the file needing attention. File details shows the individual checks, license and provenance. It does not copy firmware over the override.
 4. For an updates entry, inspect the exact published APK using apksigner verify --print-certs and aapt dump badging. Record channel, application ID, version code, display version, ABI, minimum SDK, signer certificate SHA-256, size, artifact digest, official HTTPS address and release notes. Read each asset's download URL from the published release and fetch that exact URL before signing the catalogue. GitHub draft assets can have temporary untagged URLs. Keep private tester URLs out of the public baseline. Ordinary game packages cannot invoke the Android package installer.
 5. Run tools/archive/sign-catalogue.py with the reviewed baseline, output envelope and --key pointing to the maintainer's separate catalogue key. The private PEM stays outside the repository and the build host. Keep a protected backup. Only the public DER and signed JSON are committed. A key change requires a trusted client update with an explicit migration before publishing revisions signed solely by the new key.
@@ -27,4 +35,4 @@ A combined tester can enter the HTTPS address of a separately signed tester cata
 
 Check daily opts in to Android's periodic scheduler. It refreshes signed metadata using the download network preference. Private installations also check their configured tester channel when selected. Installing an offered app update still requires an explicit action.
 
-The edition cards use artwork from the exact games where available: the Sudoku J2ME icon, a Pocket Lights board capture and Donut Clicker's original 32 × 32 sprite. The edition's license panel links to its upstream source. The Donut Clicker thumbnail is distributed under the game's CC BY-SA 4.0 license.
+The edition cards use artwork from the exact games where available: the Sudoku J2ME icon, a Pocket Lights board capture, Donut Clicker's original 32 × 32 sprite, the original Retro Snake and Lost Keep icons and crops of the Tiny Annelid and Beacon Run screens. The edition's license panel links to its upstream source. The Donut Clicker thumbnail is distributed under the game's CC BY-SA 4.0 license.

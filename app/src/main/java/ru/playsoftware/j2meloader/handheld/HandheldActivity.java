@@ -126,7 +126,12 @@ public abstract class HandheldActivity extends Activity {
             physical.touchZones(new ControllerZones(() -> profile.controllerTouchZones, screen));
         View surface = guestSurface();
         if (surface != null) root.addView(surface, new FrameLayout.LayoutParams(width(), height()));
+        // Keep focus on gameplay when Android leaves touch mode. Otherwise the
+        // first direction can be consumed to focus the floating menu button.
+        screen.setFocusableInTouchMode(true);
+        screen.setDefaultFocusHighlightEnabled(false);
         root.addView(screen);
+        screen.requestFocus();
         ImageButton button = new ImageButton(this);
         button.setId(R.id.game_menu_button);
         button.setImageResource(R.drawable.ic_baseline_tune_24);

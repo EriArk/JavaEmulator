@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Playable Museum catalogue (2026-12-12)
+
+Unreleased source and local combined ARM64 tester. [Revision 9 evidence](checks/2026-12-12-museum-games.md) records four new game installs from exhibits on Retroid. Java ME now has Sudoku J2ME, Retro Snake and Lost Keep. KaiOS has Pocket Lights and Beacon Run. Original Thumby has Donut Clicker and Tiny Annelid. The latter downloads on first install. The [coverage inventory](../archive/packages/museum-coverage.json) tracks editions, rights, screenshots and leads for 96 platforms. Three of 90 integrated platforms meet the two-game target. Issue #187 remains open. No production feed or public release was changed.
+
 ## Library, settings and exhibit games (2026-12-12)
 
 Unreleased source and a local ARM64 tester. Modern Home can reopen the latest game and show a private thumbnail and measured foreground time from participating Java ME and shared handheld sessions. Settings now searches localized titles and choice labels. Modern audio choices support preview before saving. The Modern exhibit Games tab combines signed editions with installed titles and keeps separate controls for details and play or download. Catalogue expansion and direct tour edition links remain open in #187. [Scope and Retroid checks](checks/2026-12-12-menu-personalization.md#continue-playing-and-exhibit-games)
