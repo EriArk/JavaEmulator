@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## Menu personalization (2026-12-12)
 
-Unreleased source and the local Retroid tester include a new Modern settings grid, six menu backgrounds plus a solid color, four music tracks and four interface sound sets. Backgrounds follow the active color palette. [Device checks and captures](checks/2026-12-12-menu-personalization.md)
+Unreleased source and the local Retroid tester include a new Modern settings grid, six menu backgrounds plus a solid color, four music tracks and four interface sound sets. Backgrounds follow the active color palette. Appearance offers a live sample and a shared 0–100 intensity control. Library, Archive and Museum layouts adapt to handheld and phone widths. The global profile picker is localized, though parts of the detailed editors still use English. [Device checks and captures](checks/2026-12-12-menu-personalization.md)
 
 ## Published Beta 6 (2026-12-12)
 

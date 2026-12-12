@@ -1,4 +1,15 @@
 <resources>
+    <string name="archive_updates_tab">Atualizações</string>
+    <string name="shared_profiles_loading">Carregando perfis…</string>
+    <string name="shared_profiles_wait">Aguarde…</string>
+    <string name="shared_profiles_default">Padrão global</string>
+    <string name="shared_profiles_assign">Atribuir perfis aos jogos</string>
+    <string name="shared_profiles_help">Escolha o padrão ou crie um perfil para esta categoria. As alterações entram em vigor na próxima inicialização. As configurações de cada jogo têm prioridade.</string>
+    <string name="menu_background_intensity">Intensidade do fundo</string>
+    <string name="museum_open_action">Abrir</string>
+    <string name="platform_launcher">Plataformas</string>
+    <string name="search_all_games">Pesquisar em todos os jogos</string>
+    <string name="platform_search_empty">Nenhum jogo encontrado</string>
     <string name="menu_background">Fundo do menu</string>
     <string name="menu_audio">Áudio do menu</string>
     <string name="music_track">Faixa de música</string>

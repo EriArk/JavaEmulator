@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_title">設定</string>
-    <string name="settings_visual_style">外観</string>
-    <string name="settings_brightness">明るさ</string>
+    <string name="settings_visual_style">カラーパレット</string>
+    <string name="settings_brightness">テーマモード</string>
     <string name="settings_library">ライブラリ</string>
     <string name="settings_game_folders">ゲームフォルダー</string>
     <string name="settings_library_transfer">ライブラリの移行</string>

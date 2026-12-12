@@ -264,7 +264,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             root.addView(gallery, new LinearLayout.LayoutParams(-1, 0, 1));
         }
         if (ARCHIVE.equals(page) && modern) {
-            archiveHome = new ModernHome(this);
+            archiveHome = new ModernHome(this, 3);
             list.setVisibility(View.GONE);
             root.addView(archiveHome, new LinearLayout.LayoutParams(-1, 0, 1));
         }
@@ -276,7 +276,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             archiveHome.destination(nav, R.string.native_notice_installed, R.drawable.ic_check, false,
                     () -> startActivity(intent(this, GAMES).putExtra("ownedOnly", true)));
             if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
-                archiveHome.destination(nav, R.string.archive_updates, R.drawable.ic_modern_update, false, () -> startActivity(intent(this, UPDATES)));
+                archiveHome.destination(nav, R.string.archive_updates_tab, R.drawable.ic_modern_update, false, () -> startActivity(intent(this, UPDATES)));
             root.addView(nav, -1, -2);
         }
         setContentView(root);
@@ -556,7 +556,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         else if (hall != null && HALL_NAMES.containsKey(hall)) title = getString(HALL_NAMES.get(hall));
         else title = getString(timeline ? R.string.museum_timeline : R.string.museum_halls);
         JSONObject model = new JSONObject().put("index", index).put("timeline", timeline).put("title", title)
-                .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back))
+                .put("open", getString(R.string.museum_open_action)).put("back", getString(R.string.menu_back))
                 .put("search", getString(R.string.search)).put("clear", getString(R.string.controls_clear))
                 .put("query", query).put("focusResults", focusResults).put("editing", search.hasFocus()).put("empty", getString(R.string.museum_no_match));
         org.json.JSONArray cards = new org.json.JSONArray();
@@ -649,7 +649,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         JSONObject group = guidedTours.groups.get(groupId);
         JSONObject tour = guidedTours.tours.get(getIntent().getStringExtra("routeId"));
         JSONObject model = new JSONObject().put("visited", getString(R.string.museum_visited))
-                .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back));
+                .put("open", getString(R.string.museum_open_action)).put("back", getString(R.string.menu_back));
         JSONArray cards = new JSONArray(), rows = new JSONArray();
         model.put("covers", cards).put("stops", rows);
         if (tour == null) {
@@ -777,7 +777,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 .put("library", getString(R.string.system_library)).put("tours", getString(R.string.museum_tours))
                 .put("hallsTitle", getString(R.string.museum_halls))
                 .put("all", getString(R.string.library_all_generations)).put("month", getString(R.string.museum_featured))
-                .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back));
+                .put("open", getString(R.string.museum_open_action)).put("back", getString(R.string.menu_back));
         if (showGuide()) {
             data.put("guide", gallery.image(R.drawable.museum_reader_guide))
                     .put("guideLabel", getString(R.string.museum_guide_label))

@@ -243,7 +243,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
                 .put("gallery", getString(R.string.view_mode_gallery)).put("history", getString(R.string.platform_history))
                 .put("games", getString(R.string.archive_games)).put("hasGames", LibraryNavigation.available(shelf) || getIntent().getBooleanExtra("museumGames", false))
                 .put("sources", labels.getString("sources")).put("credit", labels.getString("imageCredit"))
-                .put("open", getString(R.string.social_open)).put("back", getString(R.string.menu_back)).put("section", section);
+                .put("open", getString(R.string.museum_open_action)).put("back", getString(R.string.menu_back)).put("section", section);
         JSONArray facts = new JSONArray();
         JSONObject specs = card.getJSONObject("specs"), values = glossary.getJSONObject("specValues").getJSONObject(lang);
         for (Iterator<String> keys = specs.keys(); keys.hasNext();) {

@@ -21,3 +21,16 @@ The [audio notice](../../app/src/main/assets/licenses/menu-audio.txt) credits th
 | Pixel Coast | 76.8 s | −27.3 dBFS |
 
 The [instrumentation test](../../app/src/androidTest/java/ru/playsoftware/j2meloader/ui/MenuAudioTest.java) exercised live track changes, four sample IDs per set, independent channel lifetimes, activity pause/resume and zero volume. The Retroid media stream stayed muted. Audible playback through its speaker was not evaluated.
+
+## Intensity and layout review
+
+The Modern Appearance screen uses the same drawable for the preview and the page background. One saved level applies to all six patterns. At 50 the original opacity is preserved. Zero shows only the palette color and stops scheduling Rain frames. Solid color hides the slider and retains its last value.
+
+The Library strip uses its measured width. Archive recommendations have a three-column limit, and the bottom bar uses a shorter Updates label. On short landscape screens Museum hall stickers sit above their names. The Museum action now uses its own Open label, independent of lobby visibility. The global profile picker no longer repeats the profile category. Some detailed editors still contain English text.
+
+- Checked the Russian UI against the [Museum reference](../../design-concepts/abyssme-museum-approved-reference.webp) on a Retroid Pocket Classic, including narrow portrait, square and landscape Android display overrides. The overrides were removed after the checks.
+- USB-injected touch and controller events exercised the slider, background selection and Archive navigation. With the page opened by touch, D-pad presses moved the slider from 50 to 55 to 60 without losing focus. Reopening retained 60 and two left presses returned it to 50. Solid color hid the slider without stripping the row backgrounds. Eleven save digests matched across the in-place tester update.
+- [MenuBackdropTest](../../app/src/androidTest/java/ru/playsoftware/j2meloader/ui/MenuBackdropTest.java) compared rendered pixels for all seven choices at zero, midpoint and maximum with AMOLED and Ocean. Checked resource coverage in all eight app locales. Only Russian was visually reviewed in this pass.
+- These are development captures of the private combined tester. They do not document a published update.
+
+[Intensity and sample](../../screenshots/development/2026-12-12-menu/intensity.webp) · [Navigation](../../screenshots/development/2026-12-12-menu/navigation.webp) · [Display formats](../../screenshots/development/2026-12-12-menu/formats.webp)

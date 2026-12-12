@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_title">设置</string>
-    <string name="settings_visual_style">视觉风格</string>
-    <string name="settings_brightness">亮度</string>
+    <string name="settings_visual_style">调色板</string>
+    <string name="settings_brightness">主题模式</string>
     <string name="settings_library">游戏库</string>
     <string name="settings_game_folders">游戏文件夹</string>
     <string name="settings_library_transfer">游戏库迁移</string>

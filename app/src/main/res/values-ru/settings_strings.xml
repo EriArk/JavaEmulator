@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_title">Настройки</string>
-    <string name="settings_visual_style">Оформление</string>
-    <string name="settings_brightness">Яркость</string>
+    <string name="settings_visual_style">Цветовая палитра</string>
+    <string name="settings_brightness">Режим темы</string>
     <string name="settings_library">Библиотека</string>
     <string name="settings_game_folders">Папки с играми</string>
     <string name="settings_library_transfer">Перенос библиотеки</string>

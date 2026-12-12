@@ -32,7 +32,9 @@ public final class SharedProfileDialog {
     private SharedProfileDialog(Context context, ProfileModel game, Runnable done, SharedProfiles.Store store) {
         this.store=store;
         this.context=context;this.game=game;this.done=done;root=SharedProfiles.root(game);
-        menu=new GameMenuDialog(context,store.title());menu.useEdgePanel();
+        int section = store == SharedProfiles.GRAPHICS ? R.string.profile_video
+                : store == SharedProfiles.PHYSICAL ? R.string.profile_pad : R.string.profile_touch;
+        menu=new GameMenuDialog(context,context.getString(section));menu.useEdgePanel();
         menu.setOnDismissListener(d->{if(done!=null)done.run();});
     }
     public static GameMenuDialog show(Context c,ProfileModel game,Runnable done){
@@ -41,7 +43,7 @@ public final class SharedProfileDialog {
     public static GameMenuDialog show(Context c,ProfileModel game,Runnable done,SharedProfiles.Store store){
         SharedProfileDialog ui=new SharedProfileDialog(c,game,done,store);
         ui.menu.show();
-        ui.run("Loading profiles…",()->{ui.catalog=store.read(ui.root);ui.refreshGames();},()->{
+        ui.run(c.getString(R.string.shared_profiles_loading),()->{ui.catalog=store.read(ui.root);ui.refreshGames();},()->{
             if(game!=null)store.capture(game);
             if(game==null)ui.home();else ui.game();
         });
@@ -49,13 +51,13 @@ public final class SharedProfileDialog {
     }
     private interface Work { void run() throws Exception; }
     private void run(String label,Work work,Runnable next){
-        if(busy)return;busy=true;menu.page(label);menu.message("Please wait…");
+        if(busy)return;busy=true;menu.page(label);menu.message(context.getString(R.string.shared_profiles_wait));
         new Thread(()->{
             Exception failure=null;try{work.run();}catch(Exception e){failure=e;}
             Exception result=failure;
             new android.os.Handler(android.os.Looper.getMainLooper()).post(()->{
                 busy=false;if(!menu.isShowing())return;
-                if(result==null)next.run();else {menu.page("Profiles");error(result);menu.setBackAction(menu::dismiss);}
+                if(result==null)next.run();else {menu.page(context.getString(R.string.settings_profiles));error(result);menu.setBackAction(menu::dismiss);}
             });
         },"shared-profiles").start();
     }
@@ -67,19 +69,19 @@ public final class SharedProfileDialog {
     private void error(Exception e){menu.message("Could not save profiles: "+e.getMessage());}
     private boolean save(){try{store.write(root,catalog);return true;}catch(Exception e){error(e);return false;}}
     private void home(){
-        menu.page(store.title()+" / Global defaults");
-        menu.message("Choose global defaults or named profiles for this category. Graphics, touch controls and physical mappings are assigned independently. Game overrides take priority. Shared changes take effect the next time you open a game.");
-        action("Global default",()->edit(null));
+        menu.page(context.getString(R.string.settings_profiles));
+        menu.message(context.getString(R.string.shared_profiles_help));
+        action(context.getString(R.string.shared_profiles_default),()->edit(null));
         for(SharedProfiles.Entry e:catalog.profiles)action(e.name,()->details(e));
-        action("+ New profile",()->name("New profile","",n->{store.create(catalog,n,new com.google.gson.JsonObject());if(save())home();}));
+        action(context.getString(R.string.add_profile_description),()->name(context.getString(R.string.add_profile_description),"",n->{store.create(catalog,n,new com.google.gson.JsonObject());if(save())home();}));
         if(game!=null)createFromGame(this::home);
-        action("Assign profiles to games",this::bulk);
+        action(context.getString(R.string.shared_profiles_assign),this::bulk);
         menu.setBackAction(game==null?menu::dismiss:this::game);
     }
     private void createFromGame(Runnable back) {
         boolean raw = store == SharedProfiles.CONTROLS && (Objects.equals(game.touchLayout, TouchDeck.LEGACY)
                 || game.touchLayout == null && game.dir != null && new File(game.dir, Config.MIDLET_KEY_LAYOUT_FILE).isFile());
-        action(raw ? "Save Legacy keypad as profile" : "Create from this game's settings", () -> name("New profile", "", n -> {
+        action(raw ? "Save Legacy keypad as profile" : "Create from this game's settings", () -> name(context.getString(R.string.add_profile_description), "", n -> {
             ProfileModel source = ProfilesManager.copy(game);
             if (raw) {
                 source.legacyKeypad = LegacyKeypadEditor.capture(source);
@@ -93,10 +95,10 @@ public final class SharedProfileDialog {
     private void game(){
         menu.page(store.title()+" for this game");
         SharedProfiles.Entry selected=store.find(catalog,store.profileId(game));
-        menu.message("Base: "+(selected==null?"Global default":selected.name)+". Changes here are a draft; use the game's Try / Keep flow to confirm.");
+        menu.message("Base: "+(selected==null?context.getString(R.string.shared_profiles_default):selected.name)+". Changes here are a draft; use the game's Try / Keep flow to confirm.");
         action("Choose base profile",()->{
             menu.page("Choose base profile");
-            menu.selectionAction("Global default",store.profileId(game)==null,()->{store.assign(game,null,catalog);game();});
+            menu.selectionAction(context.getString(R.string.shared_profiles_default),store.profileId(game)==null,()->{store.assign(game,null,catalog);game();});
             for(SharedProfiles.Entry e:catalog.profiles)menu.selectionAction(e.name,e.id.equals(store.profileId(game)),()->{store.assign(game,e.id,catalog);game();});
             menu.message("Selecting a base keeps existing game overrides. Clear an override below to inherit that setting.");menu.setBackAction(this::game);
         });
@@ -143,7 +145,7 @@ public final class SharedProfileDialog {
     private void edit(SharedProfiles.Entry e){edit(e,store.editor(catalog,e==null?null:e.id));}
     private void edit(SharedProfiles.Entry e,ProfileModel draft){
         if (game != null) draft.platformControls = game.platformControls;
-        menu.page(e==null?"Global default":e.name);
+        menu.page(e==null?context.getString(R.string.shared_profiles_default):e.name);
         menu.message("Editing shared settings. "+affected(e==null?null:e.id)+" linked games; game overrides take priority. Other profile categories remain independent.");
         if (!store.graphics && game == null) {
             draft.platformControls = ru.playsoftware.j2meloader.input.PlatformControls.forEngine(ENGINES[platformChoice]);
@@ -241,7 +243,7 @@ public final class SharedProfileDialog {
         for(File dir:games)menu.toggle(gameLabel(dir),pending.contains(dir.getAbsolutePath()),yes->{if(yes)pending.add(dir.getAbsolutePath());else pending.remove(dir.getAbsolutePath());});
         action("Choose profile for selection",()->{
             menu.page("Choose profile for "+pending.size()+" games");
-            action("Global default",()->bulkConfirm(null));
+            action(context.getString(R.string.shared_profiles_default),()->bulkConfirm(null));
             for(SharedProfiles.Entry e:catalog.profiles)action(e.name,()->bulkConfirm(e.id));
             menu.setBackAction(this::bulk);
         });menu.setBackAction(this::home);

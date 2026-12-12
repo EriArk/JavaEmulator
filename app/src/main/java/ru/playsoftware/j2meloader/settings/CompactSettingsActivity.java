@@ -72,6 +72,13 @@ public abstract class CompactSettingsActivity extends BaseActivity {
     }
     private void focusInitialAction() {
         if (!initialFocus || !ru.playsoftware.j2meloader.input.DeviceControls.connected(this) || screenContent == null || !screenContent.hasWindowFocus()) return;
+        // Entering a page by touch may defer initial focus until the next layout.
+        // Do not take focus back from a control the user already reached with the D-pad.
+        View focused = screenContent.findFocus();
+        if (focused != null && focused != screenContent && focused.isClickable()) {
+            initialFocus = false;
+            return;
+        }
         for (View view : screenContent.getFocusables(View.FOCUS_FORWARD)) {
             if (view.isShown() && view.isEnabled() && view.isClickable() && view.isLaidOut()) {
                 view.requestFocusFromTouch(); initialFocus = false; break;

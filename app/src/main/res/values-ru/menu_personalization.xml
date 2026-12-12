@@ -1,4 +1,15 @@
 <resources>
+    <string name="archive_updates_tab">Обновления</string>
+    <string name="shared_profiles_loading">Загрузка профилей…</string>
+    <string name="shared_profiles_wait">Подождите…</string>
+    <string name="shared_profiles_default">По умолчанию</string>
+    <string name="shared_profiles_assign">Назначить профили играм</string>
+    <string name="shared_profiles_help">Выберите настройки по умолчанию или создайте профиль для этой категории. Изменения вступят в силу при следующем запуске. Настройки самой игры имеют приоритет.</string>
+    <string name="menu_background_intensity">Интенсивность фона</string>
+    <string name="museum_open_action">Открыть</string>
+    <string name="platform_launcher">Платформы</string>
+    <string name="search_all_games">Поиск по всем играм</string>
+    <string name="platform_search_empty">Игры не найдены</string>
     <string name="menu_background">Фон меню</string>
     <string name="menu_audio">Звук меню</string>
     <string name="music_track">Мелодия</string>

@@ -1,4 +1,15 @@
 <resources>
+    <string name="archive_updates_tab">更新</string>
+    <string name="shared_profiles_loading">プロファイルを読み込み中…</string>
+    <string name="shared_profiles_wait">お待ちください…</string>
+    <string name="shared_profiles_default">既定の設定</string>
+    <string name="shared_profiles_assign">ゲームにプロファイルを割り当てる</string>
+    <string name="shared_profiles_help">このカテゴリの既定の設定を選ぶか、プロファイルを作成します。変更は次回の起動時に反映されます。ゲームごとの設定が優先されます。</string>
+    <string name="menu_background_intensity">背景の濃さ</string>
+    <string name="museum_open_action">開く</string>
+    <string name="platform_launcher">プラットフォーム</string>
+    <string name="search_all_games">すべてのゲームを検索</string>
+    <string name="platform_search_empty">該当するゲームはありません</string>
     <string name="menu_background">メニュー背景</string>
     <string name="menu_audio">メニュー音声</string>
     <string name="music_track">曲の選択</string>

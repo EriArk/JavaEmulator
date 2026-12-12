@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_title">Settings</string>
-    <string name="settings_visual_style">Visual style</string>
-    <string name="settings_brightness">Brightness</string>
+    <string name="settings_visual_style">Color palette</string>
+    <string name="settings_brightness">Theme mode</string>
     <string name="settings_library">Library</string>
     <string name="settings_game_folders">Game folders</string>
     <string name="settings_library_transfer">Library transfer</string>

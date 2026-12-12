@@ -15,6 +15,9 @@
         <ListPreference android:key="pref_menu_background" android:title="@string/menu_background" android:defaultValue="space"
             android:entries="@array/pref_menu_background_names" android:entryValues="@array/pref_menu_background_values"
             app:useSimpleSummaryProvider="true" />
+        <SeekBarPreference android:key="pref_menu_background_intensity" android:title="@string/menu_background_intensity"
+            android:defaultValue="50" android:max="100" app:seekBarIncrement="5"
+            app:showSeekBarValue="true" app:updatesContinuously="true" />
         <Preference android:key="pref_accent_hex" android:title="@string/appearance_accent" />
         <ListPreference android:key="pref_lighting" android:title="@string/appearance_lighting" android:defaultValue="subtle"
             android:entries="@array/appearance_lighting_names" android:entryValues="@array/appearance_lighting_values" app:useSimpleSummaryProvider="true" />

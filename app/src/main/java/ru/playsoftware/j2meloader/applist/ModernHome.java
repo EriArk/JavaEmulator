@@ -25,7 +25,18 @@ final class ModernHome extends ScrollView {
     private TileRow row;
     private LinearLayout shelfStrip;
     void startShelfStrip() {
-        HorizontalScrollView scroll = new HorizontalScrollView(getContext());
+        HorizontalScrollView scroll = new HorizontalScrollView(getContext()) {
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                // Measure the visible strip, including after a rotation or a split-screen resize.
+                LinearLayout strip = (LinearLayout) getChildAt(0);
+                int available = MeasureSpec.getSize(widthSpec);
+                int slots = Math.max(2, Math.min(6, available / dp(106)));
+                int width = Math.max(dp(86), Math.min(dp(160), available / slots));
+                for (int i = 0; i < strip.getChildCount(); i++)
+                    strip.getChildAt(i).getLayoutParams().width = width;
+                super.onMeasure(widthSpec, heightSpec);
+            }
+        };
         scroll.setHorizontalScrollBarEnabled(false);
         scroll.setFocusable(false);
         shelfStrip = new LinearLayout(getContext());
@@ -46,8 +57,13 @@ final class ModernHome extends ScrollView {
 
     private int column;
     private int columns;
+    private final int maxColumns;
     ModernHome(Context context) {
+        this(context, 6);
+    }
+    ModernHome(Context context, int maxColumns) {
         super(context);
+        this.maxColumns = maxColumns;
         setFillViewport(true);
         setFocusable(false);
         int width = getResources().getConfiguration().screenWidthDp;
@@ -60,7 +76,7 @@ final class ModernHome extends ScrollView {
 
     private int columnsFor(float widthDp) {
         float width = widthDp / getResources().getConfiguration().fontScale;
-        return width >= 600 ? 6 : width >= 318 ? 3 : 2;
+        return Math.min(maxColumns, width >= 600 ? 6 : width >= 318 ? 3 : 2);
     }
     @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
@@ -189,13 +205,14 @@ final class ModernHome extends ScrollView {
         tab.addView(icon, dp(18), dp(18));
         TextView caption = text(getContext().getString(label), 12, current);
         caption.setGravity(Gravity.CENTER); caption.setTextColor(ink);
+        caption.setMaxLines(2); caption.setEllipsize(TextUtils.TruncateAt.END);
         tab.addView(caption, -1, -2);
         tab.setMinimumHeight(dp(44)); tab.setTag(label);
         tab.setContentDescription(caption.getText()); tab.setFocusable(true);
         shelfTab(tab);
         styleDestination(tab, current);
         tab.setOnClickListener(v -> open.run());
-        bar.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
+        bar.addView(tab, new LinearLayout.LayoutParams(0, -1, 1));
     }
     private void styleDestination(LinearLayout tab, boolean active) {
         tab.setSelected(active);
@@ -217,7 +234,7 @@ final class ModernHome extends ScrollView {
         column = 0;
         LinearLayout bar = new LinearLayout(getContext());
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(3), dp(6), dp(3), dp(4));
+        bar.setPadding(dp(3), dp(3), dp(3), dp(2));
         bar.addView(text(getContext().getString(title), 17, true), new LinearLayout.LayoutParams(0, -2, 1));
         if (all != null) {
             Button see = new Button(getContext(), null, android.R.attr.borderlessButtonStyle);
@@ -270,14 +287,15 @@ final class ModernHome extends ScrollView {
         else card(tile, tone, .08f);
         ImageView illustration = image(art, bitmap);
         tile.addView(illustration, -1, dp(cover ? 76 : 58));
-        TextView caption = text(title, 14, true);
-        caption.setGravity(cover ? Gravity.START : Gravity.CENTER); caption.setMaxLines(2); caption.setMinLines(2);
+        // Give compact covers a natural break in long mixed-case game names.
+        String label = cover ? title.replaceAll("(?<=[a-z])(?=[A-Z])", "\u200b") : title;
+        TextView caption = text(label, cover ? 13 : 14, true);
+        caption.setGravity(cover ? Gravity.START : Gravity.CENTER); caption.setMaxLines(2); caption.setMinLines(shelfStrip == null ? 2 : 1);
         caption.setEllipsize(TextUtils.TruncateAt.END); tile.addView(caption, -1, -2);
         tile.setContentDescription(title); tile.setFocusable(true); tile.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
         if (shelfStrip != null) {
-            int width = Math.max(dp(86), Math.min(dp(142), getResources().getDisplayMetrics().widthPixels / 4));
-            shelfStrip.addView(tile, new LinearLayout.LayoutParams(width, -2));
+            shelfStrip.addView(tile, new LinearLayout.LayoutParams(dp(106), -2));
             return tile;
         }
         lp.setMargins(dp(2), dp(2), dp(2), dp(2)); row.addView(tile, lp);

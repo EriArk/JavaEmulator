@@ -1,4 +1,15 @@
 <resources>
+    <string name="archive_updates_tab">Updates</string>
+    <string name="shared_profiles_loading">Profile werden geladen…</string>
+    <string name="shared_profiles_wait">Bitte warten…</string>
+    <string name="shared_profiles_default">Standard</string>
+    <string name="shared_profiles_assign">Spielen Profile zuweisen</string>
+    <string name="shared_profiles_help">Wähle die Standardeinstellungen oder erstelle ein Profil für diese Kategorie. Änderungen gelten ab dem nächsten Start. Einstellungen einzelner Spiele haben Vorrang.</string>
+    <string name="menu_background_intensity">Hintergrundstärke</string>
+    <string name="museum_open_action">Öffnen</string>
+    <string name="platform_launcher">Plattformen</string>
+    <string name="search_all_games">Alle Spiele durchsuchen</string>
+    <string name="platform_search_empty">Keine passenden Spiele</string>
     <string name="menu_background">Menühintergrund</string>
     <string name="menu_audio">Menüton</string>
     <string name="music_track">Musiktitel</string>

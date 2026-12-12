@@ -49,12 +49,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 	public void onCreatePreferences(Bundle bundle, String rootKey) {
         String selectedLayout = ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(requireContext());
         setPreferencesFromResource(R.xml.preferences, rootKey);
-        Preference background = findPreference(MenuBackdrop.KEY);
-        if (background != null) background.setOnPreferenceChangeListener((pref, value) -> {
-            SettingsActivity activity = (SettingsActivity) requireActivity();
-            activity.screenContent.post(activity::refreshBackdrop);
-            return true;
-        });
+        configureBackdrop();
         Preference accent = findPreference("pref_accent_hex");
         if (accent != null) accent.setOnPreferenceClickListener(item -> {
             ru.playsoftware.j2meloader.ui.AccentDialog.show(requireActivity()); return true;
@@ -186,12 +181,47 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         });
     }
 
+    private void configureBackdrop() {
+        androidx.preference.ListPreference background = findPreference(MenuBackdrop.KEY);
+        Preference strength = findPreference(MenuBackdrop.INTENSITY);
+        if (background == null || strength == null) return;
+        background.setVisible(modern());
+        if (modern()) background.setWidgetLayoutResource(R.layout.preference_backdrop_sample);
+        strength.setVisible(modern() && !"solid".equals(background.getValue()));
+        background.setOnPreferenceChangeListener((pref, value) -> {
+            strength.setVisible(!"solid".equals(value));
+            SettingsActivity activity = (SettingsActivity) requireActivity();
+            // ListPreference persists its new value after the listener returns.
+            activity.screenContent.post(() -> {
+                activity.refreshBackdrop();
+                View sample = activity.findViewById(R.id.backdrop_sample);
+                if (sample != null) MenuBackdrop.apply(sample);
+            });
+            return true;
+        });
+        strength.setOnPreferenceChangeListener((pref, value) -> {
+            SettingsActivity activity = (SettingsActivity) requireActivity();
+            previewStrength((View) activity.screenContent.getParent(), (int) value);
+            previewStrength(activity.findViewById(R.id.backdrop_sample), (int) value);
+            return true;
+        });
+    }
+
+    private static void previewStrength(View view, int value) {
+        if (view != null && view.getBackground() instanceof MenuBackdrop)
+            ((MenuBackdrop) view.getBackground()).setIntensity(value);
+    }
+
 	private void styleRows(androidx.preference.PreferenceGroup group) {
 		for (int i = 0; i < group.getPreferenceCount(); i++) {
 			Preference preference = group.getPreference(i);
 			if (!(preference instanceof androidx.preference.SeekBarPreference)) preference.setLayoutResource(R.layout.preference_compact);
 			preference.setIconSpaceReserved(!modern());
-            if (modern() && getPreferenceScreen().getKey() != null) preference.setIcon(null);
+            // Load lazy XML icons before clearing them, otherwise Preference keeps the resource ID.
+            if (modern() && getPreferenceScreen().getKey() != null
+                    && !"profiles".equals(getPreferenceScreen().getKey()) && preference.getIcon() != null) {
+                preference.setIcon(null);
+            }
 			if (preference instanceof androidx.preference.PreferenceGroup) styleRows((androidx.preference.PreferenceGroup) preference);
 		}
 	}
@@ -241,11 +271,17 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 }
             });
         }
-        list.addOnChildAttachStateChangeListener(new androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener() {
-            @Override public void onChildViewAttachedToWindow(android.view.View child) { styleRow(child); }
-            @Override public void onChildViewDetachedFromWindow(android.view.View child) { }
-        });
-        for (int i = 0; i < list.getChildCount(); i++) styleRow(list.getChildAt(i));
+    }
+
+    @Override protected RecyclerView.Adapter<?> onCreateAdapter(androidx.preference.PreferenceScreen screen) {
+        // AndroidX restores the original row background on every bind. A visibility
+        // change (e.g. Solid color) can rebind visible rows without detaching them.
+        return new androidx.preference.PreferenceGroupAdapter(screen) {
+            @Override public void onBindViewHolder(androidx.preference.PreferenceViewHolder holder, int position) {
+                super.onBindViewHolder(holder, position);
+                styleRow(holder.itemView);
+            }
+        };
     }
 
     private boolean modern() {
@@ -278,6 +314,16 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         surface.addState(new int[]{android.R.attr.state_focused}, rowSurface(true));
         surface.addState(new int[0], rowSurface(false));
         child.setBackground(surface);
+        View sample = child.findViewById(R.id.backdrop_sample);
+        if (sample != null) {
+            sample.setOutlineProvider(new android.view.ViewOutlineProvider() {
+                @Override public void getOutline(View v, android.graphics.Outline outline) {
+                    outline.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(9));
+                }
+            });
+            sample.setClipToOutline(true);
+            MenuBackdrop.apply(sample);
+        }
         if (getPreferenceScreen().getKey() == null) {
             View frame = child.findViewById(R.id.icon_frame);
             GradientDrawable disc = new GradientDrawable();
