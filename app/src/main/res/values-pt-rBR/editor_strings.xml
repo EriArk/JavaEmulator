@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_save_and_exit">Salvar e sair</string>
+    <string name="game_button_style">Estilo dos botões</string>
+    <string-array name="game_button_styles"><item>Padrão</item><item>Minimalista</item></string-array>
+    <string name="controller_touch_zones">Zonas de toque do controle</string>
+    <string name="zone_button_hint">Toque na tela do jogo para posicionar o botão. Segure o botão para manter o toque.</string>
+    <string name="zone_stick_hint">Toque para definir o centro do analógico ou arraste a partir do centro para ajustar o raio. Voltar ao centro encerra o toque.</string>
+    <string name="zone_remove">Desvincular</string>
+    <string name="zone_game_screen">Tela do jogo para posicionar zonas de toque</string>
+    <string name="zone_frame_unavailable">É preciso ter uma imagem do jogo. Retome o jogo e tente novamente.</string>
+    <string name="edit_extra">Extras</string>
+    <string name="edit_direction">Controle de direção</string>
+    <string name="edit_round">Analógico circular</string>
+    <string name="edit_virtual_right">Analógico virtual direito</string>
+    <string name="edit_off">Desligado</string>
+    <string name="edit_on">Ligado</string>
+    <string name="edit_target">Ajustar</string>
+    <string name="edit_group">Grupo de botões</string>
+    <string name="edit_single">Botão individual</string>
+    <string name="edit_needs_pad">Escolha o layout de controle para adicionar botões.</string>
+    <string name="edit_add">Adicionar botão</string>
+    <string name="edit_extra_button">Botão extra</string>
+    <string name="edit_key">Tecla</string>
+    <string name="edit_label">Rótulo · %1$s</string>
+    <string name="edit_label_hint">Deixe em branco para usar o nome da tecla</string>
+    <string name="edit_remove">Remover botão</string>
+    <string name="edit_drag">Arraste os botões na prévia. Cada orientação tem posições e tamanhos próprios. Adicione até %1$d botões. O topo fica reservado para o menu.</string>
+    <string name="edit_output">Saída · %1$s</string>
+    <string name="edit_mapped">Teclas mapeadas</string>
+    <string name="edit_axes">Eixos nativos</string>
+    <string name="edit_dead">Zona morta · %1$s</string>
+    <string name="edit_screen_button">Botão na tela</string>
+    <string name="edit_sends">Ação</string>
+    <string name="edit_action">Ação da plataforma</string>
+    <string name="edit_show">Mostrar botão</string>
+    <string name="edit_move">Mover teclas</string>
+    <string name="edit_resize">Tamanho dos grupos</string>
+    <string name="edit_visible">Teclas visíveis</string>
+    <string name="edit_platform">Plataforma</string>
+    <string name="edit_platform_buttons">Botões da plataforma</string>
+    <string name="edit_buttons_only">Só botões</string>
+    <string name="edit_crank">Controle da manivela</string>
+    <string name="edit_legacy">Teclado clássico compartilhado</string>
+    <string name="edit_legacy_help">Apenas as teclas compatíveis são exibidas. As teclas A/B da Sony Ericsson estão disponíveis no Java ME.</string>
+    <string name="edit_own_keys">Esta plataforma usa botões próprios. O teclado do telefone fica salvo no perfil.</string>
+    <string name="edit_linked">Jogos vinculados: %1$d. As configurações do jogo têm prioridade. As outras categorias são independentes.</string>
+    <string name="edit_save">Salvar configurações compartilhadas</string>
+    <string name="edit_save_help">Jogos vinculados: %1$d. As alterações valem na próxima inicialização. Os ajustes individuais serão mantidos.</string>
+    <string name="edit_matrix">Matriz de LED</string>
+    <string name="edit_matrix_color">PewPew Lite · quatro cores</string>
+    <string name="edit_matrix_red">PewPew 10 · vermelho</string>
+    <string name="game_nokia_gesture_keys">Gestos Nokia: deslize com o direcional, pressione ou segure OK</string>
+    <string-array name="compact_game_bar_modes">
+        <item>Desativada</item>
+        <item>Sobreposta</item>
+        <item>Acima do jogo</item>
+    </string-array>
+    <string name="edit_phone">Teclado do telefone</string>
+    <string name="edit_two">Portátil de dois botões</string>
+    <string name="edit_palm_nav">Palm · cinco direções</string>
+    <string name="edit_palm_page">Palm · teclas de página</string>
+    <string name="editor_choose_zip">Escolher jogos em ZIP</string>
+    <string name="editor_choose_pdx">Escolher pasta .pdx</string>
+    <string name="editor_piece_update">Baixar a atualização 1.20 da Aquaplus</string>
+    <string name="editor_graphics">Perfis gráficos</string>
+    <string name="editor_touch">Perfis de toque</string>
+    <string name="editor_pad">Perfis de controle</string>
+    <string name="editor_base">Perfil base</string>
+    <string name="editor_own">Só neste jogo</string>
+    <string name="editor_keep">Os ajustes do jogo são mantidos. Selecione um para restaurar o valor do perfil.</string>
+    <string name="editor_reset">Redefinir ajustes do jogo</string>
+    <string name="editor_reset_help">Usar os valores do perfil nesta categoria? As outras categorias e os jogos salvos serão mantidos.</string>
+    <string name="editor_inherit">Usar o valor do perfil?</string>
+    <string name="editor_inherited">O jogo usa o valor do perfil. Você pode alterá-lo nos ajustes do jogo.</string>
+    <string name="editor_from_game">Criar perfil com os ajustes do jogo</string>
+    <string name="editor_from_pad">Usar teclado do perfil base</string>
+    <string name="editor_color">Cor de fundo</string>
+    <string name="editor_hex">Digite seis dígitos hexadecimais.</string>
+</resources>

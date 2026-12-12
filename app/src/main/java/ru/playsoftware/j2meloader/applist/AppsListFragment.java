@@ -605,9 +605,9 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             return;
         }
         if (platform == 44) {
-            GameMenuDialog dialog = libraryDialog("Add Playdate games");
-            dialog.action("Choose game ZIPs", R.drawable.ic_add_white, () -> { dialog.dismiss(); pickHandheldFiles(44,false,null); });
-            dialog.action("Choose a .pdx folder", R.drawable.ic_setting_folder, () -> { dialog.dismiss(); playdateFolderPicker.launch(null); });
+            GameMenuDialog dialog = libraryDialog(getString(R.string.library_add_game) + " · Playdate");
+            dialog.action(getString(R.string.editor_choose_zip), R.drawable.ic_add_white, () -> { dialog.dismiss(); pickHandheldFiles(44,false,null); });
+            dialog.action(getString(R.string.editor_choose_pdx), R.drawable.ic_setting_folder, () -> { dialog.dismiss(); playdateFolderPicker.launch(null); });
             return;
         }
         if (platform >= 5 && platform != ru.playsoftware.j2meloader.catalog.JskyPackages.SHELF && platform != ru.playsoftware.j2meloader.catalog.DojaPackages.SHELF && platform != ru.playsoftware.j2meloader.catalog.DojaPackages.STAR_SHELF && platform != ru.playsoftware.j2meloader.catalog.EzplusPackages.SHELF) {
@@ -859,11 +859,11 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 models.action("Classic (v1)", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "classic"); });
                 models.action("Xtreme", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "xtreme"); });
             } else if (id == 8) {
-                GameMenuDialog source = libraryDialog("P/ECE system files");
+                GameMenuDialog source = libraryDialog(getString(R.string.system_files_title) + " · P/ECE");
                 source.message(getString(R.string.platform_files_piece));
                 source.action(getString(R.string.system_add_files), R.drawable.ic_setting_folder,
                         () -> { source.dismiss(); pickHandheldFiles(id, true, null); });
-                source.action("Get the 1.20 updater from Aquaplus", 0, () -> {
+                source.action(getString(R.string.editor_piece_update), 0, () -> {
                     source.dismiss();
                     Intent publisher = new Intent(Intent.ACTION_VIEW, Uri.parse("https://aquaplus.jp/piece/dl/index.html"));
                     try { startActivity(publisher); }
@@ -875,7 +875,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     }
 
     private void pickBbkFirmware() {
-        GameMenuDialog models = libraryDialog("BBK firmware");
+        GameMenuDialog models = libraryDialog(getString(R.string.system_files_title) + " · BBK");
         for (String model : new String[]{"a4980", "a4988"}) {
             models.action(model.toUpperCase(java.util.Locale.ROOT), 0, () -> {
                 models.dismiss();

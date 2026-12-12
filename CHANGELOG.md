@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Controls and game installation in eight languages
+
+**Unreleased source and local Retroid tester.** The touch layout editor keeps the selected tab in view and gives long captions a separate line. In-game profile actions, button styles, stick directions and controller touch zones use the app language. The installer separates each game filename from its folder in multi-game ZIPs. [Multilingual layouts and checks](docs/checks/2026-12-12-menu-personalization.md#localized-controls-and-installer)
+
 ## 2026-12-12 — Adjustable backgrounds and Modern menu refinements
 
 **Unreleased source and local Retroid tester.** Appearance now previews the selected pattern and adjusts its strength from 0 to 100. The default of 50 keeps the previous appearance. Resizing the Library recalculates the platform strip, Archive recommendations share the available row, and short landscape Museum screens give hall names more room. The main profile picker and navigation labels use localized text. [Checks and captures](docs/checks/2026-12-12-menu-personalization.md#intensity-and-layout-review)

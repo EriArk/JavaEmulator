@@ -28,7 +28,24 @@ public final class SharedProfileDialog {
     private boolean busy;
     private int platformChoice;
     private static final String[] ENGINES = {"", "dingoo", "gp32", "piece", "gizmondo", "cybiko", "palm", "palm-classic", "portfolio", "pocketpc", "flash", "webos", "webos-pdk", "firefox", "wipi", "kaios", "iphone", "arduboy", "gamebuino", "pokitto", "epoch", "thumby", "thumby_color", "espboy", "tizen", "makecode", "microvision", "brick", "tamagotchi", "gamewatch", "tigerlcd", "rzone", "brew", "zeebo", "gp2x", "wiz", "caanoo", "gnex", "blackberry", "pmb887x", "nokiageos", "maemo", "meego", "sailfish", "wp7", "bada", "hiptop", "picosystem", "snowfish", "mythroad", "coolbar", "exen", "lavax", "spmp8000", "leapster", "vsmile", "gamecom", "playdate", "pewpew", "picopad", "psion", "newton", "zodiac", "bbk", "wqx", "zaurus", "didj", "explorer", "bb10", "gamebuinometa", "tinyarcade", "adobeflash", "casio", "prizm", "motoezx", "motomagx", "nspire", "zune"};
-    private static final String[] BUTTON_SETS = {"Phone keypad", "Dingoo", "GP32", "Two-button handheld", "Gizmondo", "Cybiko", "Palm five-way", "Palm page buttons", "Atari Portfolio", "Pocket PC", "Flash", "webOS", "webOS PDK", "Firefox OS", "WIPI / SKVM", "KaiOS / MRE", "iPhone OS", "Arduboy / FX", "Gamebuino Classic", "Pokitto", "Epoch Game Pocket Computer", "Thumby", "Thumby Color", "ESPboy", "Tizen Mobile", "MakeCode Arcade", "Microvision", "Brick Game", "Tamagotchi", "Game & Watch", "Tiger LCD", "Tiger R-Zone", "Qualcomm BREW", "Zeebo", "GP2X", "GP2X Wiz", "Caanoo", "GVM / GNEX", "BlackBerry OS", "Siemens keypad", "Nokia Communicator", "Maemo keyboard", "Harmattan controls", "Sailfish controls", "Windows Phone touch", "Samsung bada touch", "Danger Hiptop", "PicoSystem", "SnowFish / STEP", "Mythroad / Sky-Mobi MRP", "Coolbar / CBE", "In-Fusio ExEn", "LavaX", "Letcool / SPMP8000", "Leapster", "V.Smile Pocket", "Tiger Game.com", "Playdate", "PewPew / Lite", "PicoPad", "Psion", "Apple Newton", "Tapwave Zodiac", "BBK A-Series", "Wenquxing NC1020", "Sharp Zaurus", "LeapFrog Didj", "Leapster Explorer", "BlackBerry 10", "Gamebuino META", "Tiny Arcade", "Adobe Flash", "Casio fx-9860G", "Casio Prizm / fx-CG", "Motorola MotoEZX", "Motorola MotoMAGX", "TI-Nspire", "Microsoft Zune HD"};
+    private String[] buttonSets() {
+        return new String[]{menu.text(R.string.edit_phone), "Dingoo", "GP32", menu.text(R.string.edit_two), "Gizmondo",
+                "Cybiko", menu.text(R.string.edit_palm_nav), menu.text(R.string.edit_palm_page), "Atari Portfolio", "Pocket PC",
+                "Flash", "webOS", "webOS PDK", "Firefox OS", "WIPI / SKVM",
+                "KaiOS / MRE", "iPhone OS", "Arduboy / FX", "Gamebuino Classic", "Pokitto",
+                "Epoch Game Pocket Computer", "Thumby", "Thumby Color", "ESPboy", "Tizen Mobile",
+                "MakeCode Arcade", "Microvision", "Brick Game", "Tamagotchi", "Game & Watch",
+                "Tiger LCD", "Tiger R-Zone", "Qualcomm BREW", "Zeebo", "GP2X",
+                "GP2X Wiz", "Caanoo", "GVM / GNEX", "BlackBerry OS", "Siemens",
+                "Nokia Communicator", "Maemo", "Harmattan", "Sailfish", "Windows Phone",
+                "Samsung bada", "Danger Hiptop", "PicoSystem", "SnowFish / STEP", "Mythroad / Sky-Mobi MRP",
+                "Coolbar / CBE", "In-Fusio ExEn", "LavaX", "Letcool / SPMP8000", "Leapster",
+                "V.Smile Pocket", "Tiger Game.com", "Playdate", "PewPew / Lite", "PicoPad",
+                "Psion", "Apple Newton", "Tapwave Zodiac", "BBK A-Series", "Wenquxing NC1020",
+                "Sharp Zaurus", "LeapFrog Didj", "Leapster Explorer", "BlackBerry 10", "Gamebuino META",
+                "Tiny Arcade", "Adobe Flash", "Casio fx-9860G", "Casio Prizm / fx-CG", "Motorola MotoEZX",
+                "Motorola MotoMAGX", "TI-Nspire", "Microsoft Zune HD"};
+    }
     private SharedProfileDialog(Context context, ProfileModel game, Runnable done, SharedProfiles.Store store) {
         this.store=store;
         this.context=context;this.game=game;this.done=done;root=SharedProfiles.root(game);
@@ -81,7 +98,7 @@ public final class SharedProfileDialog {
     private void createFromGame(Runnable back) {
         boolean raw = store == SharedProfiles.CONTROLS && (Objects.equals(game.touchLayout, TouchDeck.LEGACY)
                 || game.touchLayout == null && game.dir != null && new File(game.dir, Config.MIDLET_KEY_LAYOUT_FILE).isFile());
-        action(raw ? "Save Legacy keypad as profile" : "Create from this game's settings", () -> name(context.getString(R.string.add_profile_description), "", n -> {
+        action(raw ? menu.text(R.string.save_profile) + " · Legacy" : menu.text(R.string.editor_from_game), () -> name(context.getString(R.string.add_profile_description), "", n -> {
             ProfileModel source = ProfilesManager.copy(game);
             if (raw) {
                 source.legacyKeypad = LegacyKeypadEditor.capture(source);
@@ -92,33 +109,93 @@ public final class SharedProfileDialog {
             back.run();
         }));
     }
+    static int titleFor(SharedProfiles.Store store) {
+        return store.graphics ? R.string.editor_graphics : store.physical ? R.string.editor_pad : R.string.editor_touch;
+    }
+
+    private String fieldLabel(int index) {
+        switch (store.FIELDS[index]) {
+            case "touchLayout": return menu.text(R.string.game_touch_layout);
+            case "touchKeypadOverlay": return menu.text(R.string.game_keypad_placement);
+            case "touchSize": return menu.text(R.string.game_button_size);
+            case "touchTheme": return menu.text(R.string.game_button_theme);
+            case "touchOpacity": return menu.text(R.string.touch_button_opacity);
+            case "touchPortraitReach": return menu.text(R.string.game_portrait_position);
+            case "touchLandscapeReach": return menu.text(R.string.game_landscape_position);
+            case "touchPlacements": return menu.text(R.string.controls_position);
+            case "touchGamepadMappings": return menu.text(R.string.touch_mapping_tab);
+            case "extraTouchButtons": return menu.text(R.string.edit_extra_button);
+            case "TouchVisibility": return menu.text(R.string.game_touch_visibility);
+            case "VirtualKeyboardFeedback": return menu.text(R.string.game_feedback);
+            case "platformTouchMappings": return menu.text(R.string.edit_platform_buttons);
+            case "compactGameBar": return menu.text(R.string.compact_game_bar);
+            case "splitDpadLeft": return menu.text(R.string.split_dpad_left);
+            case "touchLeftStick": return menu.text(R.string.edit_round);
+            case "touchRightStick": return menu.text(R.string.edit_virtual_right);
+            case "touchGamepadOverlay": return menu.text(R.string.profile_pad) + " · " + menu.text(R.string.controls_position);
+            case "touchLeftDeadZone": return menu.text(R.string.edit_dead, menu.text(R.string.controls_left_stick));
+            case "touchRightDeadZone": return menu.text(R.string.edit_dead, menu.text(R.string.controls_right_stick));
+            case "legacyKeypad": return menu.text(R.string.edit_legacy);
+            case "buttonGeometry": return menu.text(R.string.edit_single) + " · " + menu.text(R.string.controls_position);
+            case "forcePhoneKeypad": return menu.text(R.string.edit_phone);
+            case "minimalTouchStyle": return menu.text(R.string.game_button_style);
+            case "dockGameBar": return menu.text(R.string.compact_game_bar) + " · " + menu.text(R.string.controls_position);
+            case "ScreenScaleType": return menu.text(R.string.game_picture_size);
+            case "ScreenScaleRatio": return menu.text(R.string.quick_settings_scale);
+            case "ScreenGravity": return menu.text(R.string.pref_screen_gravity);
+            case "ScreenRotation": return menu.text(R.string.game_rotation);
+            case "Orientation": return menu.text(R.string.game_orientation);
+            case "ScreenBackgroundColor": return menu.text(R.string.editor_color);
+            case "ScreenFilter": return menu.text(R.string.game_smoothing);
+            case "RetroShader": return menu.text(R.string.game_image_preset);
+            case "FsrUpscaling": return menu.text(R.string.game_fsr);
+            case "FsrSharpness": return menu.text(R.string.game_sharpness);
+            case "FrameInterpolation": return menu.text(R.string.game_interpolation);
+            case "ScreenEffect": return menu.text(R.string.game_screen_effect);
+            case "ScreenEffectIntensity": return menu.text(R.string.game_effect_intensity);
+            case "ScreenshotWithEffect": return menu.text(R.string.game_screenshot_image);
+            case "MophunCaptureEnhanced": return "Mophun · " + menu.text(R.string.game_capture_image);
+            case "KeyMappings": return menu.text(R.string.game_controller_mapping);
+            case "PlaydateCrankStick": return menu.text(R.string.edit_crank);
+            default: return store.LABELS[index];
+        }
+    }
+
     private void game(){
-        menu.page(store.title()+" for this game");
+        menu.page(menu.text(titleFor(store)));
         SharedProfiles.Entry selected=store.find(catalog,store.profileId(game));
-        menu.message("Base: "+(selected==null?context.getString(R.string.shared_profiles_default):selected.name)+". Changes here are a draft; use the game's Try / Keep flow to confirm.");
-        action("Choose base profile",()->{
-            menu.page("Choose base profile");
+        String base = selected == null ? menu.text(R.string.shared_profiles_default) : selected.name;
+        menu.message(menu.text(R.string.game_try_changes) + " → " + menu.text(R.string.game_keep_changes));
+        action(menu.text(R.string.editor_base) + " · " + base, () -> {
+            menu.page(menu.text(R.string.editor_base));
             menu.selectionAction(context.getString(R.string.shared_profiles_default),store.profileId(game)==null,()->{store.assign(game,null,catalog);game();});
             for(SharedProfiles.Entry e:catalog.profiles)menu.selectionAction(e.name,e.id.equals(store.profileId(game)),()->{store.assign(game,e.id,catalog);game();});
-            menu.message("Selecting a base keeps existing game overrides. Clear an override below to inherit that setting.");menu.setBackAction(this::game);
+            menu.message(menu.text(R.string.editor_keep));menu.setBackAction(this::game);
         });
         if (store == SharedProfiles.CONTROLS) createFromGame(this::game);
         if (store == SharedProfiles.CONTROLS && store.editor(catalog, store.profileId(game)).usesSharedKeypad()
                 && (store.overrides(game).has("touchLayout") || store.overrides(game).has("legacyKeypad"))) {
-            action("Use keypad from base profile", () -> {
+            action(menu.text(R.string.editor_from_pad), () -> {
                 store.clear(game, "touchLayout", catalog);
                 store.clear(game, "legacyKeypad", catalog);
                 game();
             });
         }
-        action("Manage shared profiles",this::home);
-        action("Reset all game overrides",()->confirm("Reset overrides?",store.title()+" will inherit the selected base. Other categories and saves are unchanged.",()->{store.clear(game,null,catalog);game();}));
+        action(menu.text(R.string.settings_profiles),this::home);
+        action(menu.text(R.string.editor_reset), () -> confirm(menu.text(R.string.editor_reset),
+                menu.text(R.string.editor_reset_help), () -> { store.clear(game, null, catalog); game(); }));
         for(int i=0;i<store.FIELDS.length;i++){
             if (store.physical && (i == 1 || i == 2 || i == 3 && game.platformControls != ru.playsoftware.j2meloader.input.PlatformControls.forEngine("playdate"))) continue;
-            String key=store.FIELDS[i],label=store.LABELS[i];
-            action(label+" · "+store.source(game,key,catalog),()->{
-                if(store.overrides(game).has(key))confirm("Use inherited setting?",label+" will use the currently assigned profile or Global default.",()->{store.clear(game,key,catalog);game();});
-                else menu.message(label+" is inherited. Editing it in the game's controls/display panel creates a game override.");
+            String key = store.FIELDS[i], label = fieldLabel(i);
+            boolean overridden = store.overrides(game) != null && store.overrides(game).has(key);
+            String source = overridden ? menu.text(R.string.editor_own)
+                    : selected != null && selected.values.has(key) ? selected.name : menu.text(R.string.shared_profiles_default);
+            action(label + " · " + source, () -> {
+                if (overridden) confirm(label, menu.text(R.string.editor_inherit), () -> {
+                    store.clear(game, key, catalog);
+                    game();
+                });
+                else menu.message(label + " · " + menu.text(R.string.editor_inherited));
             });
         }
         menu.setBackAction(menu::dismiss);
@@ -146,23 +223,23 @@ public final class SharedProfileDialog {
     private void edit(SharedProfiles.Entry e,ProfileModel draft){
         if (game != null) draft.platformControls = game.platformControls;
         menu.page(e==null?context.getString(R.string.shared_profiles_default):e.name);
-        menu.message("Editing shared settings. "+affected(e==null?null:e.id)+" linked games; game overrides take priority. Other profile categories remain independent.");
+        menu.message(menu.text(R.string.edit_linked, affected(e == null ? null : e.id)));
         if (!store.graphics && game == null) {
             draft.platformControls = ru.playsoftware.j2meloader.input.PlatformControls.forEngine(ENGINES[platformChoice]);
-            menu.choice("Platform button labels", BUTTON_SETS, platformChoice, i -> {
+            menu.choice(menu.text(R.string.edit_platform_buttons), buttonSets(), platformChoice, i -> {
                 platformChoice = i; edit(e, draft);
             });
         }
         if(store.graphics) graphicsEditor(e,draft);
         else if(store.physical) {
             GameSettingsPages.crankStickChoice(menu, draft);
-            action("Edit physical buttons / sticks",()->menu.editPhysicalMapping(draft,()->edit(e,draft)));
+            action(menu.text(R.string.game_controller_mapping),()->menu.editPhysicalMapping(draft,()->edit(e,draft)));
         }
         else {
-            String[] standard = PlatformControls.layoutNames(draft, menu.labels(R.array.game_native_touch_layouts));
+            String[] standard = PlatformControls.layoutNames(draft, menu.getContext());
             String[] layouts = Arrays.copyOf(standard, standard.length + 1);
             int shared = standard.length;
-            layouts[shared] = "Shared Legacy keypad";
+            layouts[shared] = menu.text(R.string.edit_legacy);
             int selected = draft.usesSharedKeypad() ? shared : PlatformControls.layoutChoice(draft);
             menu.choice(menu.text(R.string.game_touch_layout), layouts, selected, i -> {
                 if (i == shared) LegacyKeypadEditor.select(draft);
@@ -174,26 +251,27 @@ public final class SharedProfileDialog {
             if (Objects.equals(draft.touchLayout, TouchDeck.SPLIT))
                 menu.toggle(menu.text(R.string.split_dpad_left), draft.splitDpadLeft, enabled -> draft.splitDpadLeft = enabled);
             if (selected == shared) {
-                action("Edit shared Legacy keypad", () -> new LegacyKeypadEditor(context, draft, () -> edit(e,draft)).show());
-                menu.message("Phone-style platforms use supported keypad actions. Other platforms use their own editable buttons.");
+                action(menu.text(R.string.game_legacy_editor), () -> new LegacyKeypadEditor(context, draft, () -> edit(e,draft)).show());
+                menu.message(menu.text(R.string.edit_legacy_help));
             }
             if (selected != shared || draft.platformControls != null && !draft.platformControls.phoneKeypad())
-                action("Edit touch layout / extra buttons",()->menu.editTouchLayout(draft,()->edit(e,draft)));
+                action(menu.text(R.string.game_touch_editor),()->menu.editTouchLayout(draft,()->edit(e,draft)));
             menu.choice(menu.text(R.string.game_button_style), menu.labels(R.array.game_button_styles),
                     draft.minimalTouchStyle ? 1 : 0, i -> draft.minimalTouchStyle = i == 1);
-            menu.choice("On-screen buttons",menu.labels(R.array.game_touch_visibility_modes),draft.getTouchVisibility(),i->draft.touchVisibility=i);
+            menu.choice(menu.text(R.string.game_touch_visibility),menu.labels(R.array.game_touch_visibility_modes),draft.getTouchVisibility(),i->draft.touchVisibility=i);
             if (!ru.playsoftware.j2meloader.BuildConfig.HANDHELD_MODE)
                 GameSettingsPages.toolbarChoice(menu, draft);
-            menu.toggle("Tactile feedback",draft.vkFeedback,v->draft.vkFeedback=v);
+            menu.toggle(menu.text(R.string.game_feedback),draft.vkFeedback,v->draft.vkFeedback=v);
         }
-        action("Save shared settings",()->confirm("Save shared settings?","Applies to "+affected(e==null?null:e.id)+" linked games the next time they open. Game overrides are retained.",()->{
+        action(menu.text(R.string.edit_save), () -> confirm(menu.text(R.string.edit_save),
+                menu.text(R.string.edit_save_help, affected(e == null ? null : e.id)), () -> {
             if(e==null)catalog.defaults=store.values(draft);else e.values=store.values(draft);
             if(save()){if(game!=null)store.assign(game,store.profileId(game),catalog);home();}
         }));
         menu.setBackAction(this::home);
     }
     private void graphicsEditor(SharedProfiles.Entry e,ProfileModel draft) {
-        menu.choice("Image preset",ImagePresets.names(true),ImagePresets.selected(draft,true),i->{
+        menu.choice(menu.text(R.string.game_image_preset),ImagePresets.names(true),ImagePresets.selected(draft,true),i->{
             if(i==ImagePresets.CUSTOM)draft.retroShader=0;else ImagePresets.apply(draft,i,true);
             edit(e,draft);
         });
@@ -202,25 +280,25 @@ public final class SharedProfileDialog {
             menu.message("xBRZ, CRT, FSR and interpolation require the Java GPU renderer or Mophun. Scale percentage, position and background color apply to Java. Symbian uses size, rotation and LCD options; integer scaling falls back to Fit. Renderer and phone resolution remain per game.");
             menu.setBackAction(()->edit(e,draft));
         });
-        menu.choice("Picture size",menu.labels(R.array.game_picture_sizes),Math.max(0,Math.min(3,draft.screenScaleType)),i->draft.screenScaleType=i);
-        menu.percentage("Scale",Math.max(10,Math.min(100,draft.screenScaleRatio)),10,i->draft.screenScaleRatio=i);
-        menu.choice("Picture position",menu.labels(R.array.pref_screen_gravity_entries),Math.max(0,Math.min(4,draft.screenGravity)),i->draft.screenGravity=i);
-        menu.choice("Picture rotation",menu.labels(R.array.game_rotations),Math.floorMod(draft.screenRotation/90,4),i->draft.screenRotation=i*90);
-        menu.choice("Orientation",menu.labels(R.array.game_orientations),Math.max(0,Math.min(2,draft.orientation-1)),i->draft.orientation=i+1);
-        action("Background color · "+String.format(java.util.Locale.ROOT,"#%06X",draft.screenBackgroundColor & 0xFFFFFF),()->
-                name("Background color (RRGGBB)",String.format(java.util.Locale.ROOT,"%06X",draft.screenBackgroundColor & 0xFFFFFF),value->{
+        menu.choice(menu.text(R.string.game_picture_size),menu.labels(R.array.game_picture_sizes),Math.max(0,Math.min(3,draft.screenScaleType)),i->draft.screenScaleType=i);
+        menu.percentage(menu.text(R.string.quick_settings_scale),Math.max(10,Math.min(100,draft.screenScaleRatio)),10,i->draft.screenScaleRatio=i);
+        menu.choice(menu.text(R.string.pref_screen_gravity),menu.labels(R.array.pref_screen_gravity_entries),Math.max(0,Math.min(4,draft.screenGravity)),i->draft.screenGravity=i);
+        menu.choice(menu.text(R.string.game_rotation),menu.labels(R.array.game_rotations),Math.floorMod(draft.screenRotation/90,4),i->draft.screenRotation=i*90);
+        menu.choice(menu.text(R.string.game_orientation),menu.labels(R.array.game_orientations),Math.max(0,Math.min(2,draft.orientation-1)),i->draft.orientation=i+1);
+        action(menu.text(R.string.editor_color) + " · " + String.format(java.util.Locale.ROOT,"#%06X",draft.screenBackgroundColor & 0xFFFFFF),()->
+                name(menu.text(R.string.editor_color) + " (RRGGBB)",String.format(java.util.Locale.ROOT,"%06X",draft.screenBackgroundColor & 0xFFFFFF),value->{
                     String hex=value.trim().replaceFirst("^#","");
-                    if(!hex.matches("[0-9a-fA-F]{6}"))throw new IllegalArgumentException("Enter six hexadecimal digits.");
+                    if(!hex.matches("[0-9a-fA-F]{6}"))throw new IllegalArgumentException(menu.text(R.string.editor_hex));
                     draft.screenBackgroundColor=Integer.parseInt(hex,16);edit(e,draft);
                 }));
         if(draft.getRetroShader()==0) {
-            menu.toggle("Smoothing",draft.screenFilter,v->draft.screenFilter=v);
-            menu.toggle("FSR upscaling",draft.fsrUpscaling,v->draft.fsrUpscaling=v);
-            menu.percentage("FSR sharpness",Math.max(0,Math.min(100,draft.fsrSharpness)),0,i->draft.fsrSharpness=i);
-            menu.toggle("Frame interpolation",draft.frameInterpolation,v->draft.frameInterpolation=v);
+            menu.toggle(menu.text(R.string.game_smoothing),draft.screenFilter,v->draft.screenFilter=v);
+            menu.toggle(menu.text(R.string.game_fsr),draft.fsrUpscaling,v->draft.fsrUpscaling=v);
+            menu.percentage(menu.text(R.string.game_sharpness),Math.max(0,Math.min(100,draft.fsrSharpness)),0,i->draft.fsrSharpness=i);
+            menu.toggle(menu.text(R.string.game_interpolation),draft.frameInterpolation,v->draft.frameInterpolation=v);
             GameSettingsPages.screenEffectChoice(menu,draft);
         } else menu.message("Retro shaders use their own filtering; FSR, interpolation and LCD filters are inactive.");
-        menu.choice("Mophun capture image",menu.labels(R.array.game_capture_modes),draft.mophunCaptureEnhanced?0:1,i->draft.mophunCaptureEnhanced=i==0);
+        menu.choice("Mophun · " + menu.text(R.string.game_capture_image),menu.labels(R.array.game_capture_modes),draft.mophunCaptureEnhanced?0:1,i->draft.mophunCaptureEnhanced=i==0);
     }
     private List<File> configs(){return prepared;}
     private int affected(String id){return usages.getOrDefault(id,0);}
@@ -238,7 +316,7 @@ public final class SharedProfileDialog {
         return title+" · "+phone+" ("+id.substring(0,Math.min(8,id.length()))+")";
     }
     private void bulk(){
-        List<File> games=configs();menu.page("Assign profiles to games");
+        List<File> games=configs();menu.page(menu.text(R.string.shared_profiles_assign));
         menu.message("Select prepared games. Assignment keeps game overrides; resetting them is a separate explicit choice.");
         for(File dir:games)menu.toggle(gameLabel(dir),pending.contains(dir.getAbsolutePath()),yes->{if(yes)pending.add(dir.getAbsolutePath());else pending.remove(dir.getAbsolutePath());});
         action("Choose profile for selection",()->{
@@ -261,11 +339,11 @@ public final class SharedProfileDialog {
             }refreshGames();},this::home);
         }));menu.setBackAction(this::bulk);
     }
-    private void confirm(String title,String body,Runnable action){new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(context).setTitle(title).setMessage(body).setPositiveButton("Confirm",(d,w)->action.run()).setNegativeButton("Cancel",null).show();}
+    private void confirm(String title,String body,Runnable action){new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(context).setTitle(title).setMessage(body).setPositiveButton(android.R.string.ok,(d,w)->action.run()).setNegativeButton(menu.text(R.string.game_cancel),null).show();}
     private interface NameAction{void run(String value)throws Exception;}
     private void name(String title,String initial,NameAction action){
         EditText input=new EditText(context);input.setSingleLine(true);input.setText(initial);input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(64)});
-        AlertDialog dialog=new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(context).setTitle(title).setView(input).setPositiveButton("Save",null).setNegativeButton("Cancel",null).create();
+        AlertDialog dialog=new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(context).setTitle(title).setView(input).setPositiveButton(menu.text(R.string.library_save),null).setNegativeButton(menu.text(R.string.game_cancel),null).create();
         dialog.setOnShowListener(d->dialog.getButton(-1).setOnClickListener(v->{try{action.run(input.getText().toString());dialog.dismiss();}catch(Exception ex){input.setError(ex.getMessage());}}));dialog.show();
     }
 }

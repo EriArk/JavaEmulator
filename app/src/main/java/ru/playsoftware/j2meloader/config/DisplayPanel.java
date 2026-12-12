@@ -59,7 +59,7 @@ public final class DisplayPanel {
         menu.previewDecisions(() -> {
             if (preview.keep()) back.run(); else menu.message(menu.text(R.string.game_save_settings_failed));
         }, () -> { undoQuietly(); back.run(); });
-        menu.action(nativePhone ? "Graphics profiles / Advanced" : "Graphics profiles", R.drawable.ic_baseline_tune_24, () -> {
+        menu.action(menu.text(R.string.editor_graphics) + (nativePhone ? " / " + menu.text(R.string.game_advanced) : ""), R.drawable.ic_baseline_tune_24, () -> {
             undoQuietly();
             // Native geometry needs the host's full Try flow; paused LCD previews never call the guest.
             if(nativePhone){ advanced.run(); return; }

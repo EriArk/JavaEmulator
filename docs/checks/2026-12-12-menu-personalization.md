@@ -34,3 +34,13 @@ The Library strip uses its measured width. Archive recommendations have a three-
 - These are development captures of the private combined tester. They do not document a published update.
 
 [Intensity and sample](../../screenshots/development/2026-12-12-menu/intensity.webp) · [Navigation](../../screenshots/development/2026-12-12-menu/navigation.webp) · [Display formats](../../screenshots/development/2026-12-12-menu/formats.webp)
+
+## Localized controls and installer
+
+Unreleased implementation, verified with a local combined ARM64 build on Retroid Pocket Classic. [Editor and installer captures](../../screenshots/development/2026-12-12-menu/controls.webp) · [Profile and controller captures](../../screenshots/development/2026-12-12-menu/profiles.webp)
+
+- [LocalizedMenuTest](../../app/src/androidTest/java/ru/playsoftware/j2meloader/input/LocalizedMenuTest.java) opened the actual touch editor using English, Spanish, Brazilian Portuguese, Russian, French, German, Japanese and Simplified Chinese contexts. The 320 × 480 dp case used 125% text. The other two windows were 440 × 440 and 560 × 300 dp. All 24 combinations showed the whole selected tab after changing pages. These are test windows on one device. The locale overrides did not change the user's language.
+- In the Russian interface, USB-injected touch opened the layout editor, gamepad events selected Extra, and a tap selected Style. Back returned without saving a draft.
+- The device run passed 61 tests across LocalizedMenuTest, GameMenuLayoutTest, InstallerDialogTest, ControllerMapperTest, SharedProfileUiTest, SharedProfilesTest, PhysicalProfilesTest and GraphicsProfilesTest. The ZIP fixture used twelve identically named JAR entries in different folders. Back preserved the original archive. Profile checks used temporary games and exercised assignment, graphics selection and the right-stick mapping. The installed library stayed visible and eleven sampled game data files matched their pre-update hashes.
+- A focused resource comparison found entries for 309 translatable strings and arrays referenced by the menu, display and controls editors, shared profiles and installer in all seven non-English locales. The full [localization audit](../../tools/LocalizationAudit.java) still fails its completeness check. It reports 818 missing resource/locale pairs across the app, with zero array or format errors. Some platform import hints, advanced profile management, graphics explanations and other screens still use English. Resource presence does not establish translation quality.
+- No public APK, shared tester download or release metadata changed.

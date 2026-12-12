@@ -195,7 +195,8 @@ public class InstallerDialog extends DialogFragment {
 		if (mDialog == null || mDialog.getWindow() == null) return;
 		android.util.DisplayMetrics metrics = getResources().getDisplayMetrics();
 		mDialog.getWindow().setLayout(Math.min(dp(480), metrics.widthPixels - dp(24)),
-				Math.min(dp(360), metrics.heightPixels - dp(48)));
+				Math.min(dp(binding != null && binding.installerArchiveChoices.isShown()
+						&& binding.installerArchiveChoices.getChildCount() >= 4 ? 560 : 360), metrics.heightPixels - dp(48)));
 		if (ru.playsoftware.j2meloader.input.DeviceControls.connected(requireContext())) {
 			androidx.core.view.WindowInsetsControllerCompat bars = androidx.core.view.WindowCompat
 					.getInsetsController(mDialog.getWindow(), mDialog.getWindow().getDecorView());
@@ -424,6 +425,27 @@ public class InstallerDialog extends DialogFragment {
 				.observeOn(AndroidSchedulers.mainThread()).subscribe(this::onProgress, this::onError));
 	}
 
+	private Button choiceButton() {
+		Button button = new Button(requireContext());
+		button.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(requireContext(), R.color.text_primary));
+		button.setTextSize(15);
+		button.setAllCaps(false);
+		if ("modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(requireContext()))) {
+			ru.playsoftware.j2meloader.ui.ConsoleSurface.apply(button, ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.ROW);
+		} else {
+			button.setBackgroundResource(R.drawable.bg_quick_setting_button);
+			button.setBackgroundTintList(null);
+		}
+		button.setMinHeight(dp(48));
+		button.setMinimumHeight(dp(48));
+		button.setPadding(dp(12), dp(8), dp(12), dp(8));
+		button.setGravity(android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL);
+		LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+		params.bottomMargin = dp(6);
+		button.setLayoutParams(params);
+		return button;
+	}
+
 	private void showArchiveChoices() {
 		binding.installerTitle.setText(getString(R.string.installer_choose_game));
 		hideProgress();
@@ -435,21 +457,22 @@ public class InstallerDialog extends DialogFragment {
 		choices.removeAllViews();
 		choices.setVisibility(View.VISIBLE);
 		for (String entry : installer.getArchiveEntries()) {
-			Button button = new Button(requireContext());
-			button.setText(entry);
-			button.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(requireContext(), R.color.text_primary));
-			button.setTextSize(15);
-			button.setAllCaps(false);
-			button.setBackgroundResource(R.drawable.bg_quick_setting_button);
-			button.setBackgroundTintList(null);
-			button.setMinHeight(dp(48)); button.setMinimumHeight(dp(48));
-			button.setPadding(dp(12), dp(8), dp(12), dp(8));
-			button.setGravity(android.view.Gravity.CENTER_VERTICAL);
-			LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-			params.bottomMargin = dp(6);
-			button.setLayoutParams(params);
+			Button button = choiceButton();
+			int slash = Math.max(entry.lastIndexOf('/'), entry.lastIndexOf('\\'));
+			String name = entry.substring(slash + 1);
+			android.text.SpannableStringBuilder label = new android.text.SpannableStringBuilder(name);
+			label.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+					0, name.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+			if (slash >= 0) {
+				label.append('\n').append(entry, 0, slash + 1);
+				label.setSpan(new android.text.style.RelativeSizeSpan(0.85f),
+						name.length() + 1, label.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+			}
+			button.setText(label);
+			button.setContentDescription(entry);
 			button.setOnClickListener(v -> {
 				choices.setVisibility(View.GONE);
+				updateWindow();
 				hideButtons();
 				showProgress();
 				Disposable disposable = installer.selectArchiveEntry(entry)
@@ -460,6 +483,7 @@ public class InstallerDialog extends DialogFragment {
 			});
 			choices.addView(button);
 		}
+		updateWindow();
 	}
 
 	private void showExistingChoices() {
@@ -469,24 +493,21 @@ public class InstallerDialog extends DialogFragment {
 		LinearLayout choices=binding.installerArchiveChoices;
 		choices.removeAllViews(); choices.setVisibility(View.VISIBLE);
 		for(AppItem app:installer.getExistingChoices()) {
-			Button button=new Button(requireContext());
+			Button button = choiceButton();
 			button.setText(getString(R.string.installer_use_copy, app.getTitle(), app.getVersion(), app.getPath()));
-			button.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(requireContext(), R.color.text_primary));
-			button.setTextSize(15); button.setAllCaps(false);
-			button.setBackgroundResource(R.drawable.bg_quick_setting_button); button.setBackgroundTintList(null);
-			button.setMinHeight(dp(48)); button.setMinimumHeight(dp(48));
-			button.setPadding(dp(12),dp(8),dp(12),dp(8)); button.setGravity(android.view.Gravity.CENTER_VERTICAL);
-			LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2); params.bottomMargin=dp(6);
-			choices.addView(button,params);
+			choices.addView(button);
 			button.setOnClickListener(v -> resolveExisting(installer.useExisting(app.getId())));
 		}
+		updateWindow();
 		btnOk.setText(getString(R.string.installer_separate));
 		btnOk.setOnClickListener(v -> resolveExisting(installer.installSeparately()));
 		showButtons();
 	}
 
 	private void resolveExisting(Single<Integer> result) {
-		binding.installerArchiveChoices.setVisibility(View.GONE); hideButtons(); showProgress();
+		binding.installerArchiveChoices.setVisibility(View.GONE);
+		updateWindow();
+		hideButtons(); showProgress();
 		compositeDisposable.add(result.subscribeOn(Schedulers.computation())
 				.observeOn(AndroidSchedulers.mainThread()).subscribe(this::onProgress,this::onError));
 	}

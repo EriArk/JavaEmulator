@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_save_and_exit">Speichern und beenden</string>
+    <string name="game_button_style">Tastenstil</string>
+    <string-array name="game_button_styles"><item>Standard</item><item>Minimalistisch</item></string-array>
+    <string name="controller_touch_zones">Touchzonen für Controller</string>
+    <string name="zone_button_hint">Tippe auf das Spielbild, um die Taste zu platzieren. Halte die Taste für eine längere Berührung gedrückt.</string>
+    <string name="zone_stick_hint">Tippe für die Stickmitte oder ziehe von dort aus, um den Radius festzulegen. In der Mitte endet die Berührung.</string>
+    <string name="zone_remove">Lösen</string>
+    <string name="zone_game_screen">Spielbild zum Platzieren der Touchzonen</string>
+    <string name="zone_frame_unavailable">Es fehlt ein Spielbild. Setze das Spiel fort und versuche es erneut.</string>
+    <string name="edit_extra">Extras</string>
+    <string name="edit_direction">Richtungssteuerung</string>
+    <string name="edit_round">Runder Joystick</string>
+    <string name="edit_virtual_right">Rechter virtueller Stick</string>
+    <string name="edit_off">Aus</string>
+    <string name="edit_on">Ein</string>
+    <string name="edit_target">Anpassen</string>
+    <string name="edit_group">Tastengruppe</string>
+    <string name="edit_single">Einzelne Taste</string>
+    <string name="edit_needs_pad">Wähle das Gamepad-Layout, um Tasten hinzuzufügen.</string>
+    <string name="edit_add">Taste hinzufügen</string>
+    <string name="edit_extra_button">Zusatztaste</string>
+    <string name="edit_key">Taste</string>
+    <string name="edit_label">Beschriftung · %1$s</string>
+    <string name="edit_label_hint">Leer lassen für den Tastennamen</string>
+    <string name="edit_remove">Taste entfernen</string>
+    <string name="edit_drag">Ziehe Tasten in der Vorschau. Position und Größe gelten pro Ausrichtung. Bis zu %1$d Zusatztasten sind möglich. Der obere Rand bleibt für das Spielmenü frei.</string>
+    <string name="edit_output">Ausgabe · %1$s</string>
+    <string name="edit_mapped">Zugewiesene Tasten</string>
+    <string name="edit_axes">Native Achsen</string>
+    <string name="edit_dead">Totzone · %1$s</string>
+    <string name="edit_screen_button">Bildschirmtaste</string>
+    <string name="edit_sends">Belegung</string>
+    <string name="edit_action">Plattformaktion</string>
+    <string name="edit_show">Taste anzeigen</string>
+    <string name="edit_move">Verschieben</string>
+    <string name="edit_resize">Gruppengröße</string>
+    <string name="edit_visible">Sichtbare Tasten</string>
+    <string name="edit_platform">Plattform</string>
+    <string name="edit_platform_buttons">Plattformtasten</string>
+    <string name="edit_buttons_only">Nur Tasten</string>
+    <string name="edit_crank">Kurbelsteuerung</string>
+    <string name="edit_legacy">Gemeinsame klassische Tastatur</string>
+    <string name="edit_legacy_help">Nur unterstützte Tasten werden angezeigt. Sony Ericsson A/B gibt es in Java ME.</string>
+    <string name="edit_own_keys">Diese Plattform verwendet eigene Tasten. Die Telefontastatur bleibt im Profil.</string>
+    <string name="edit_linked">Verknüpfte Spiele: %1$d. Spieleinstellungen haben Vorrang. Andere Kategorien sind unabhängig.</string>
+    <string name="edit_save">Gemeinsame Einstellungen speichern</string>
+    <string name="edit_save_help">Verknüpfte Spiele: %1$d. Änderungen gelten ab dem nächsten Start. Individuelle Einstellungen bleiben erhalten.</string>
+    <string name="edit_matrix">LED-Matrix</string>
+    <string name="edit_matrix_color">PewPew Lite · vier Farben</string>
+    <string name="edit_matrix_red">PewPew 10 · rot</string>
+    <string name="game_nokia_gesture_keys">Nokia-Gesten: Wischen per Steuerkreuz, OK drücken oder halten</string>
+    <string-array name="compact_game_bar_modes">
+        <item>Aus</item>
+        <item>Über dem Spiel einblenden</item>
+        <item>Oberhalb des Spiels</item>
+    </string-array>
+    <string name="edit_phone">Telefontastatur</string>
+    <string name="edit_two">Handheld mit zwei Tasten</string>
+    <string name="edit_palm_nav">Palm · 5-Wege-Taste</string>
+    <string name="edit_palm_page">Palm · Blättertasten</string>
+    <string name="editor_choose_zip">Spiele-ZIPs auswählen</string>
+    <string name="editor_choose_pdx">.pdx-Ordner auswählen</string>
+    <string name="editor_piece_update">Update 1.20 bei Aquaplus herunterladen</string>
+    <string name="editor_graphics">Grafikprofile</string>
+    <string name="editor_touch">Touchprofile</string>
+    <string name="editor_pad">Controllerprofile</string>
+    <string name="editor_base">Basisprofil</string>
+    <string name="editor_own">Spielspezifisch</string>
+    <string name="editor_keep">Individuelle Spieleinstellungen bleiben erhalten. Wähle eine Einstellung, um den Profilwert wiederherzustellen.</string>
+    <string name="editor_reset">Spieleinstellungen zurücksetzen</string>
+    <string name="editor_reset_help">Profilwerte für diese Kategorie übernehmen? Andere Kategorien und Spielstände bleiben erhalten.</string>
+    <string name="editor_inherit">Profilwert übernehmen?</string>
+    <string name="editor_inherited">Der Profilwert gilt. Du kannst ihn in den Spieleinstellungen ändern.</string>
+    <string name="editor_from_game">Profil aus Spieleinstellungen erstellen</string>
+    <string name="editor_from_pad">Tastenfeld des Basisprofils verwenden</string>
+    <string name="editor_color">Hintergrundfarbe</string>
+    <string name="editor_hex">Sechs Hexadezimalziffern eingeben.</string>
+</resources>

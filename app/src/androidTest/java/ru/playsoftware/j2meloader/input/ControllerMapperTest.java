@@ -174,6 +174,9 @@ public class ControllerMapperTest {
         Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
         Activity activity = instrumentation.startActivitySync(new Intent(context(), MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        String fire = activity.getString(R.string.controls_phone_key, activity.getString(R.string.controls_fire));
+        String five = activity.getString(R.string.controls_phone_key, "5");
+        String two = activity.getString(R.string.controls_phone_key, "2");
         ControllerMapperView[] host = new ControllerMapperView[1];
         AtomicInteger saved = new AtomicInteger();
         try {
@@ -196,26 +199,26 @@ public class ControllerMapperTest {
                 find(editor, "A").requestFocusFromTouch();
                 editor.handleKey(new KeyEvent(KeyEvent.ACTION_DOWN, 96));
                 int[] path;
-                if (find(editor, "Phone key OK / Fire") == null) {
-                    assertEquals("Phone key 5", editor.findFocus().getContentDescription());
+                if (find(editor, fire) == null) {
+                    assertEquals(five, editor.findFocus().getContentDescription());
                     path = new int[]{19};
                 } else {
-                    assertEquals("Phone key OK / Fire", editor.findFocus().getContentDescription());
+                    assertEquals(fire, editor.findFocus().getContentDescription());
                     int[] firePosition = new int[2], digitPosition = new int[2];
-                    find(editor,"Phone key OK / Fire").getLocationOnScreen(firePosition);
-                    find(editor,"Phone key 2").getLocationOnScreen(digitPosition);
+                    find(editor,fire).getLocationOnScreen(firePosition);
+                    find(editor,two).getLocationOnScreen(digitPosition);
                     path = digitPosition[0] > firePosition[0] + 20
                             ? new int[]{19,22,22,22} : new int[]{20,20};
                 }
                 for (int direction : path) editor.handleKey(new KeyEvent(KeyEvent.ACTION_DOWN,direction));
-                assertEquals("Phone key 2", editor.findFocus().getContentDescription());
+                assertEquals(two, editor.findFocus().getContentDescription());
                 editor.handleKey(new KeyEvent(KeyEvent.ACTION_DOWN, 96));
                 editor.handleKey(new KeyEvent(KeyEvent.ACTION_DOWN, 97));
                 assertEquals("A", editor.findFocus().getContentDescription());
             });
             tap(instrumentation, host[0], "B");
-            tap(instrumentation, host[0], "Phone key 7");
-            instrumentation.runOnMainSync(() -> findText(host[0], context().getString(R.string.mapper_save)).performClick());
+            tap(instrumentation, host[0], activity.getString(R.string.controls_phone_key, "7"));
+            instrumentation.runOnMainSync(() -> findText(host[0], activity.getString(R.string.mapper_save)).performClick());
             assertEquals(1, saved.get());
         } finally { instrumentation.runOnMainSync(activity::finish); }
     }

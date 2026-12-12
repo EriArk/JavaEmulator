@@ -10,7 +10,6 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
-import android.widget.ArrayAdapter;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -64,7 +63,8 @@ public final class TouchLayoutEditor extends Dialog {
         LinearLayout header = new LinearLayout(getContext()); header.setGravity(Gravity.CENTER_VERTICAL);
         icon(header, getContext().getString(R.string.game_cancel), androidx.appcompat.R.drawable.abc_ic_ab_back_material, this::dismiss);
         TextView title = label(handleMode ? getContext().getString(R.string.game_handle_editor) : getContext().getString(R.string.game_touch_layout), 18); title.setTypeface(null, android.graphics.Typeface.BOLD);
-        title.setSingleLine(true); title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        title.setPadding(dp(8), dp(4), dp(6), dp(4));
+        title.setMaxLines(2); title.setTextSize(16); title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         reset = icon(header, getContext().getString(R.string.controls_reset_layout), R.drawable.ic_restore, () -> {
             if (handleMode) {
@@ -94,9 +94,16 @@ public final class TouchLayoutEditor extends Dialog {
             if (handleMode) copyHandle(draft, target); else copyLayout(draft, target);
             dismiss(); done.run();
         });
-        root.addView(header, new LinearLayout.LayoutParams(-1, dp(48)));
+        root.addView(header, new LinearLayout.LayoutParams(-1, -2));
         tabs = new LinearLayout(getContext());
-        if (!handleMode) root.addView(tabs, new LinearLayout.LayoutParams(-1,dp(48)));
+        if (!handleMode) {
+            android.widget.HorizontalScrollView strip = new android.widget.HorizontalScrollView(getContext());
+            strip.setFillViewport(true);
+            strip.setFocusable(false);
+            strip.setHorizontalScrollBarEnabled(false);
+            strip.addView(tabs);
+            root.addView(strip, new LinearLayout.LayoutParams(-1, dp(48)));
+        }
         body = new LinearLayout(getContext()); body.setOrientation(LinearLayout.VERTICAL);
         preview = new Preview(getContext()); body.addView(preview, new LinearLayout.LayoutParams(-1, 0, 2));
         settings = new ScrollView(getContext()); controls = new LinearLayout(getContext());
@@ -107,10 +114,13 @@ public final class TouchLayoutEditor extends Dialog {
     }
     private void arrange(boolean side) {
         body.setOrientation(side ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        preview.setLayoutParams(new LinearLayout.LayoutParams(side ? 0 : -1, side ? -1 : 0, side ? 1 : 2));
         float font=Math.max(1,getContext().getResources().getConfiguration().fontScale);
+        // Leave room for the preview selector and first action even with larger captions.
+        int height = body.getHeight();
+        int options = Math.min(height / 2, Math.max(height / 3, Math.round(dp(142) * font)));
+        preview.setLayoutParams(new LinearLayout.LayoutParams(side ? 0 : -1, side ? -1 : 0, 1));
         int panel=Math.min(Math.round(dp(280)*font),Math.max(Math.round(dp(192)*font),body.getWidth()/2));
-        settings.setLayoutParams(new LinearLayout.LayoutParams(side ? panel : -1, side ? -1 : 0, side ? 0 : 1));
+        settings.setLayoutParams(new LinearLayout.LayoutParams(side ? panel : -1, side ? -1 : options));
     }
     public static void copyLayout(ProfileModel from, ProfileModel to) {
         ProfileModel copy = ProfilesManager.copy(from);
@@ -197,28 +207,46 @@ public final class TouchLayoutEditor extends Dialog {
             addMoveButtons();
             return;
         }
+        boolean tabFocused = tabs.hasFocus();
         tabs.removeAllViews();
         String resetLabel = getContext().getString(tab == 3 ? R.string.touch_mapping_reset : R.string.touch_positions_reset);
         reset.setContentDescription(resetLabel); reset.setTooltipText(resetLabel);
-        String[] names = {getContext().getString(R.string.controls_layout), getContext().getString(R.string.controls_position), getContext().getString(R.string.controls_style), getContext().getString(R.string.touch_mapping_tab), "Extra"};
+        String[] names = {getContext().getString(R.string.controls_layout), getContext().getString(R.string.controls_position), getContext().getString(R.string.controls_style), getContext().getString(R.string.touch_mapping_tab), getContext().getString(R.string.edit_extra)};
         for (int i=0;i<names.length;i++) {
             final int index=i;
             TextView button=label(names[i],14); button.setGravity(Gravity.CENTER);
-            button.setSingleLine(true); button.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            button.setSingleLine(true);
+            button.setMinWidth(dp(56));
+            button.setPadding(dp(12), 0, dp(12), 0);
             ru.playsoftware.j2meloader.ui.ConsoleSurface.apply(button, ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.TAB);
             button.setSelected(tab==i);
             button.setFocusable(true); button.setClickable(true); button.setContentDescription(getContext().getString(R.string.controls_tab, names[i]));
-            button.setOnClickListener(v->{tab=index; settings.scrollTo(0,0); buildControls(); preview.invalidate();});
-            tabs.addView(button,new LinearLayout.LayoutParams(0,dp(48),1));
+            button.setOnClickListener(v -> {
+                if (tab == index) return;
+                tab = index;
+                settings.scrollTo(0, 0);
+                buildControls();
+                preview.invalidate();
+            });
+            tabs.addView(button, new LinearLayout.LayoutParams(-2, dp(48), 1));
+            if (tab == i) androidx.core.view.OneShotPreDrawListener.add(button, () -> {
+                if (button.getParent() != tabs) return;
+                if (tabFocused) button.requestFocus();
+                android.widget.HorizontalScrollView strip = (android.widget.HorizontalScrollView) tabs.getParent();
+                int x = strip.getScrollX();
+                if (button.getLeft() < x) strip.scrollTo(button.getLeft(), 0);
+                else if (button.getRight() > x + strip.getWidth())
+                    strip.scrollTo(button.getRight() - strip.getWidth(), 0);
+            });
         }
         if (tab == 0) {
-        choice(getContext().getString(R.string.controls_layout), PlatformControls.layoutNames(draft, getContext().getResources().getStringArray(R.array.game_native_touch_layouts)), PlatformControls.layoutChoice(draft), i -> {
+        choice(getContext().getString(R.string.controls_layout), PlatformControls.layoutNames(draft, getContext()), PlatformControls.layoutChoice(draft), i -> {
             PlatformControls.selectLayout(draft,i); selected=0; preview.rebuild(); buildControls();
         });
         if (java.util.Objects.equals(draft.touchLayout, TouchDeck.GAMEPAD)) {
-            choice("Direction control", new String[]{"D-pad", "Circular joystick"}, draft.touchLeftStick ? 1 : 0,
+            choice(getContext().getString(R.string.edit_direction), new String[]{getContext().getString(R.string.controls_dpad), getContext().getString(R.string.edit_round)}, draft.touchLeftStick ? 1 : 0,
                     i -> { draft.touchLeftStick = i == 1; preview.rebuild(); buildControls(); });
-            choice("Right virtual joystick", new String[]{"Off", "On"}, draft.touchRightStick ? 1 : 0,
+            choice(getContext().getString(R.string.edit_virtual_right), new String[]{getContext().getString(R.string.edit_off), getContext().getString(R.string.edit_on)}, draft.touchRightStick ? 1 : 0,
                     i -> { draft.touchRightStick = i == 1; preview.rebuild(); buildControls(); });
             if (draft.touchLeftStick) stickDeadZone(false);
             if (draft.touchRightStick) stickDeadZone(true);
@@ -235,7 +263,7 @@ public final class TouchLayoutEditor extends Dialog {
             draft.touchSize=i; preview.rebuild(); updateScale();
         });
         } else if (tab == 1) {
-        choice("Adjust", new String[]{"Control block", "Individual button"}, individual ? 1 : 0,
+        choice(getContext().getString(R.string.edit_target), new String[]{getContext().getString(R.string.edit_group), getContext().getString(R.string.edit_single)}, individual ? 1 : 0,
                 i -> { individual = i == 1; buildControls(); preview.invalidate(); });
         if (individual) { individualControls(); return; }
         String[] blocks = getContext().getResources().getStringArray(preview.deck.groupCount() == 1
@@ -271,11 +299,11 @@ public final class TouchLayoutEditor extends Dialog {
     }
     private void buildExtra() {
         if (!preview.deck.platformLayout() && (draft.touchLayout == null || draft.touchLayout != TouchDeck.GAMEPAD)) {
-            controls.addView(label("Extra buttons are available with the Gamepad layout.",14)); return;
+            controls.addView(label(getContext().getString(R.string.edit_needs_pad),14)); return;
         }
         choice(getContext().getString(R.string.controls_preview), getContext().getResources().getStringArray(R.array.controls_preview_orientations), landscape ? 1 : 0,
                 i -> { landscape = i == 1; preview.rebuild(); buildControls(); });
-        extraAction("+ Add button", () -> {
+        extraAction(getContext().getString(R.string.edit_add), () -> {
             if (draft.extraTouchButtons == null) draft.extraTouchButtons = new java.util.ArrayList<>();
             if (draft.extraTouchButtons.size() >= ExtraTouchButton.LIMIT) return;
             ExtraTouchButton b = new ExtraTouchButton(); int n = draft.extraTouchButtons.size();
@@ -290,12 +318,17 @@ public final class TouchLayoutEditor extends Dialog {
         String[] names = new String[list.size()]; int selectedIndex = 0;
         for (int i=0;i<list.size();i++) { names[i]=(i+1)+" · "+list.get(i).title(); if (("extra:"+list.get(i).id).equals(selectedExtra)) selectedIndex=i; }
         selectedExtra = "extra:"+list.get(selectedIndex).id;
-        choice("Extra button",names,selectedIndex,i->{selectedExtra="extra:"+list.get(i).id; buildControls(); preview.invalidate();});
+        choice(getContext().getString(R.string.edit_extra_button),names,selectedIndex,i->{selectedExtra="extra:"+list.get(i).id; buildControls(); preview.invalidate();});
         ExtraTouchButton b = preview.deck.extra(selectedExtra);
         if (b == null) return;
         int[] codes={-1,-2,-3,-4,-5,-6,-7,48,49,50,51,52,53,54,55,56,57,42,35};
         String[] labels=new String[codes.length]; int ci=0;
-        for(int i=0;i<codes.length;i++){labels[i]=i<7?new String[]{"Up","Down","Left","Right","OK / Fire","Left soft key","Right soft key"}[i]:TouchMappings.glyph(codes[i]);if(codes[i]==b.code)ci=i;}
+        int[] keyNames = {R.string.controls_up, R.string.controls_down, R.string.controls_left,
+                R.string.controls_right, R.string.controls_fire, R.string.controls_soft_left, R.string.controls_soft_right};
+        for (int i = 0; i < codes.length; i++) {
+            labels[i] = i < keyNames.length ? getContext().getString(keyNames[i]) : TouchMappings.glyph(codes[i]);
+            if (codes[i] == b.code) ci = i;
+        }
         if (preview.deck.platformLayout()) {
             java.util.List<PlatformControls.Button> buttons = draft.platformControls.buttons();
             String[] namesForKeys = new String[buttons.size()];
@@ -310,40 +343,41 @@ public final class TouchLayoutEditor extends Dialog {
                 namesForKeys = java.util.Arrays.copyOf(namesForKeys, selectedKey + 1);
                 namesForKeys[selectedKey] = b.title();
             }
-            choice("Key",namesForKeys,selectedKey,i -> {
+            choice(getContext().getString(R.string.edit_key),namesForKeys,selectedKey,i -> {
                 if (i < buttons.size()) b.code = buttons.get(i).code;
                 preview.rebuild(); buildControls();
             });
-        } else choice("Key",labels,ci,i->{b.code=codes[i];preview.rebuild();});
-        extraAction("Label: "+b.title(),()->{
+        } else choice(getContext().getString(R.string.edit_key),labels,ci,i->{b.code=codes[i];preview.rebuild();});
+        extraAction(getContext().getString(R.string.edit_label, b.title()),()->{
             android.widget.EditText input=new android.widget.EditText(getContext());input.setSingleLine(true);
             input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(8)});
             input.setText(b.label);
-            new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(getContext()).setTitle("Button label (blank = key name)").setView(input)
-                    .setPositiveButton("Save",(d,w)->{b.label=input.getText().toString();preview.rebuild();buildControls();})
-                    .setNegativeButton("Cancel",null).show();
+            new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(getContext()).setTitle(getContext().getString(R.string.edit_label_hint)).setView(input)
+                    .setPositiveButton(getContext().getString(R.string.library_save),(d,w)->{b.label=input.getText().toString();preview.rebuild();buildControls();})
+                    .setNegativeButton(getContext().getString(R.string.game_cancel),null).show();
         });
-        controls.addView(label("Button size (70–120%)",14));
-        slider("Extra button size",50,Math.round(b.position(landscape).scale()*100)-70,
+        controls.addView(label(getContext().getString(R.string.game_button_size) + " (70–120%)",14));
+        slider(getContext().getString(R.string.game_button_size),50,Math.round(b.position(landscape).scale()*100)-70,
                 v->{b.position(landscape).scale=(v+70)/100f;preview.rebuild();});
-        controls.addView(label("Opacity (20–100%)",14));
-        slider("Extra button opacity",80,Math.max(0,Math.min(80,b.opacity-20)),v->{b.opacity=v+20;preview.rebuild();});
+        controls.addView(label(getContext().getString(R.string.menu_opacity) + " (20–100%)",14));
+        slider(getContext().getString(R.string.menu_opacity),80,Math.max(0,Math.min(80,b.opacity-20)),v->{b.opacity=v+20;preview.rebuild();});
         addMoveButtons();
-        extraAction("Remove button",()->{list.remove(b);selectedExtra=null;preview.rebuild();buildControls();});
-        controls.addView(label("Drag a button in the preview. Position and size are separate for each orientation. Up to 12 extra buttons; the top edge stays available for the game menu.",14));
+        extraAction(getContext().getString(R.string.edit_remove),()->{list.remove(b);selectedExtra=null;preview.rebuild();buildControls();});
+        controls.addView(label(getContext().getString(R.string.edit_drag, ExtraTouchButton.LIMIT),14));
     }
 
     private void stickDeadZone(boolean right) {
+        String stickName = getContext().getString(right ? R.string.controls_right_stick : R.string.controls_left_stick);
         String id = right ? "stick:right/analog" : "stick:left/analog";
         if (draft.platformControls != null && draft.platformControls.analogSticks() > (right ? 1 : 0)) {
             boolean analog = draft.touchGamepadMappings != null && Integer.valueOf(1).equals(draft.touchGamepadMappings.get(id));
-            choice(right ? "Right stick output" : "Left stick output", new String[]{"Mapped keys", "Native axes"}, analog ? 1 : 0, i -> {
+            choice(getContext().getString(R.string.edit_output, stickName), new String[]{getContext().getString(R.string.edit_mapped), getContext().getString(R.string.edit_axes)}, analog ? 1 : 0, i -> {
                 if (draft.touchGamepadMappings == null) draft.touchGamepadMappings = new java.util.HashMap<>();
                 if (i == 1) draft.touchGamepadMappings.put(id, 1); else draft.touchGamepadMappings.remove(id);
                 preview.rebuild();
             });
         }
-        String name = right ? "Right dead zone" : "Left dead zone";
+        String name = getContext().getString(R.string.edit_dead, stickName);
         int value = Math.max(10, Math.min(50, right ? draft.touchRightDeadZone : draft.touchLeftDeadZone));
         TextView caption = label(name + " · " + value + "%", 14);
         controls.addView(caption);
@@ -364,14 +398,14 @@ public final class TouchLayoutEditor extends Dialog {
         }
         int source = buttons.get(selected).code;
         selectedButton = platform.prefix + source;
-        choice("On-screen button", names, selected, i -> {
+        choice(getContext().getString(R.string.edit_screen_button), names, selected, i -> {
             selectedButton = platform.prefix + buttons.get(i).code;
             buildControls(); preview.invalidate();
         });
         int target = platform.touchTarget(draft, source);
         int index = 0;
         while (buttons.get(index).code != target) index++;
-        choice("Sends", names, index, i -> {
+        choice(getContext().getString(R.string.edit_sends), names, index, i -> {
             if (draft.platformTouchMappings == null) draft.platformTouchMappings = new java.util.HashMap<>();
             if (buttons.get(i).code == source) draft.platformTouchMappings.remove(selectedButton);
             else draft.platformTouchMappings.put(selectedButton, buttons.get(i).code);
@@ -381,7 +415,7 @@ public final class TouchLayoutEditor extends Dialog {
     private void buildMapping() {
         if (preview.deck.platformLayout()) { platformMapping(); return; }
         if (draft.touchLayout == null || draft.touchLayout != TouchDeck.GAMEPAD) {
-            choice(getContext().getString(R.string.controls_layout), PlatformControls.layoutNames(draft, getContext().getResources().getStringArray(R.array.game_native_touch_layouts)), PlatformControls.layoutChoice(draft),
+            choice(getContext().getString(R.string.controls_layout), PlatformControls.layoutNames(draft, getContext()), PlatformControls.layoutChoice(draft),
                     i -> { PlatformControls.selectLayout(draft,i); preview.rebuild(); buildControls(); });
             return;
         }
@@ -400,8 +434,9 @@ public final class TouchLayoutEditor extends Dialog {
         if (draft.touchRightStick) {
             int count = names.length;
             names = java.util.Arrays.copyOf(names, TouchMappings.IDS.length);
+            String[] directions = getContext().getResources().getStringArray(R.array.controls_directions);
             for (int i = count; i < names.length; i++)
-                names[i] = "Right stick · " + TouchMappings.IDS[i].substring("stick2/".length()).replace('_', ' ');
+                names[i] = getContext().getString(R.string.controls_right_stick_direction, directions[i - count]);
         }
         if (TouchMappings.index(selectedButton) < 0 || TouchMappings.index(selectedButton) >= names.length) selectedButton = "up";
         String[] assignments = new String[names.length];
@@ -411,18 +446,18 @@ public final class TouchLayoutEditor extends Dialog {
         // Keep the digit keys in the familiar telephone order below the navigation pad.
         int[][] rows = {{-6,-1,-7}, {-3,-5,-4}, {-2}, {49,50,51}, {52,53,54}, {55,56,57}, {42,48,35}};
         Integer assigned = draft.touchGamepadMappings == null ? null : draft.touchGamepadMappings.get(selectedButton);
-        extraAction("Unbound", () -> setMapping(ControllerInput.UNBOUND));
+        extraAction(getContext().getString(R.string.mapper_unbound), () -> setMapping(ControllerInput.UNBOUND));
         if (draft.platformControls != null) {
             java.util.List<PlatformControls.Button> buttons = draft.platformControls.buttons();
             String[] options = new String[buttons.size() + 1];
-            options[0] = "Choose…";
+            options[0] = getContext().getString(R.string.choose);
             int current = 0;
             for (int i = 0; i < buttons.size(); i++) {
                 PlatformControls.Button b = buttons.get(i);
                 options[i + 1] = b.name;
                 if (assigned != null && b.code == assigned) current = i + 1;
             }
-            choice("Platform action", options, current, i -> { if (i > 0) setMapping(buttons.get(i - 1).code); });
+            choice(getContext().getString(R.string.edit_action), options, current, i -> { if (i > 0) setMapping(buttons.get(i - 1).code); });
         }
         for (int[] rowCodes : rows) {
             LinearLayout row = new LinearLayout(getContext()); row.setGravity(Gravity.CENTER);
@@ -453,7 +488,7 @@ public final class TouchLayoutEditor extends Dialog {
     private String assignment(String id) {
         int[] codes = TouchMappings.resolve(draft.touchGamepadMappings, id, code -> TouchMappings.validCode(code)
                 || draft.platformControls != null && draft.platformControls.hasKey(code));
-        if (codes.length == 0) return "Unbound";
+        if (codes.length == 0) return getContext().getString(R.string.mapper_unbound);
         StringBuilder text = new StringBuilder();
         for (int code : codes) {
             if (text.length() > 0) text.append(" + ");
@@ -489,10 +524,10 @@ public final class TouchLayoutEditor extends Dialog {
             if (keys.get(i).id.equals(geometryKey)) index = i;
         }
         geometryKey = keys.get(index).id;
-        choice("Button", labels, index, i -> { geometryKey = keys.get(i).id; buildControls(); preview.invalidate(); });
+        choice(getContext().getString(R.string.touch_mapping_button), labels, index, i -> { geometryKey = keys.get(i).id; buildControls(); preview.invalidate(); });
         ButtonGeometry g = preview.deck.geometry(geometryKey);
         for (boolean horizontal : new boolean[]{true, false}) {
-            String name = horizontal ? "Width" : "Height";
+            String name = horizontal ? getContext().getString(R.string.PREF_WIDTH) : getContext().getString(R.string.PREF_HEIGHT);
             int value = Math.round((horizontal ? g.width : g.height) * 100);
             TextView caption = label(name + " · " + value + "%", 14);
             controls.addView(caption);
@@ -502,7 +537,7 @@ public final class TouchLayoutEditor extends Dialog {
             });
         }
         android.widget.CheckBox shown = new android.widget.CheckBox(getContext());
-        shown.setText("Show button"); shown.setChecked(!g.hidden);
+        shown.setText(getContext().getString(R.string.edit_show)); shown.setChecked(!g.hidden);
         shown.setOnCheckedChangeListener((v, yes) -> { g.hidden = !yes; preview.rebuild(); });
         controls.addView(shown);
         addMoveButtons();
@@ -533,20 +568,33 @@ public final class TouchLayoutEditor extends Dialog {
         }); return bar;
     }
     private void choice(String name,String[] values,int selected,java.util.function.IntConsumer change) {
-        LinearLayout row=new LinearLayout(getContext()); row.setGravity(Gravity.CENTER_VERTICAL);
-        row.addView(label(name,14),new LinearLayout.LayoutParams(0,-2,1));
-        Spinner spinner=new Spinner(getContext()); spinner.setContentDescription(name);
-        ArrayAdapter<String> adapter=new ArrayAdapter<String>(getContext(),android.R.layout.simple_spinner_dropdown_item,values) {
-            private View item(int index) {
-                TextView text=label(getItem(index),14); text.setMaxLines(2); text.setGravity(Gravity.CENTER_VERTICAL);
-                text.setMinHeight(dp(48)); text.setPadding(dp(6),dp(4),dp(6),dp(4));
-                text.setTextColor(color(R.color.accent)); text.setBackgroundColor(color(R.color.phone_panel_alt));
-                return text;
+        LinearLayout row = new LinearLayout(getContext()) {
+            @Override protected void onMeasure(int w, int h) {
+                TextView caption = (TextView) getChildAt(0);
+                int available = MeasureSpec.getSize(w);
+                boolean stack = available < dp(284) * getResources().getConfiguration().fontScale
+                        || caption.getPaint().measureText(name) + dp(10) > available / 2.4f;
+                int direction = stack ? VERTICAL : HORIZONTAL;
+                if (getOrientation() != direction) {
+                    setOrientation(direction);
+                    for (int i = 0; i < 2; i++) {
+                        LayoutParams lp = (LayoutParams) getChildAt(i).getLayoutParams();
+                        lp.width = stack ? LayoutParams.MATCH_PARENT : 0;
+                        lp.weight = stack ? 0 : i == 0 ? 1 : 1.4f;
+                    }
+                }
+                super.onMeasure(w, h);
             }
-            @Override public View getView(int p,View v,android.view.ViewGroup parent) { return item(p); }
-            @Override public View getDropDownView(int p,View v,android.view.ViewGroup parent) { return item(p); }
         };
-        spinner.setAdapter(adapter); spinner.setSelection(selected); int[] current={selected};
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView caption = label(name, 14);
+        caption.setPadding(0, dp(6), dp(6), dp(4));
+        row.addView(caption,new LinearLayout.LayoutParams(0,-2,1));
+        Spinner spinner=new Spinner(getContext()); spinner.setContentDescription(name);
+        GameMenuDialog.styleChoices(spinner, values, true);
+        caption.setOnClickListener(v -> spinner.performClick());
+        caption.setFocusable(false);
+        spinner.setSelection(selected); int[] current={selected};
         spinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             public void onNothingSelected(android.widget.AdapterView<?> p) { }
             public void onItemSelected(android.widget.AdapterView<?> p,View v,int index,long id) {

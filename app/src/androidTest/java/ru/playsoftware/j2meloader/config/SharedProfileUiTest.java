@@ -2,6 +2,7 @@
 package ru.playsoftware.j2meloader.config;
 
 import android.content.Context;
+import ru.playsoftware.j2meloader.R;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -32,6 +33,37 @@ public class SharedProfileUiTest {
     private void waitFor(String text){
         for(int i=0;i<100;i++){boolean[] found={false};main(()->found[0]=find(menu.getWindow().getDecorView(),text)!=null);if(found[0])return;android.os.SystemClock.sleep(50);}fail(text);
     }
+    private void chooseBase(String name) {
+        String action = menu.text(R.string.editor_base) + " · " + menu.text(R.string.shared_profiles_default);
+        waitFor(action);
+        press(action);
+        press(name);
+    }
+
+    private void confirm() {
+        android.app.UiAutomation ui = InstrumentationRegistry.getInstrumentation().getUiAutomation();
+        android.accessibilityservice.AccessibilityServiceInfo info = ui.getServiceInfo();
+        int previous = info.flags;
+        try {
+            info.flags |= android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
+            ui.setServiceInfo(info);
+            for (int i = 0; i < 60; i++) {
+                android.view.accessibility.AccessibilityNodeInfo window = ui.getRootInActiveWindow();
+                if (window != null) {
+                    for (android.view.accessibility.AccessibilityNodeInfo button :
+                            window.findAccessibilityNodeInfosByViewId("android:id/button1")) {
+                        if (button.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)) return;
+                    }
+                }
+                android.os.SystemClock.sleep(50);
+            }
+            fail("Confirmation button did not appear");
+        } finally {
+            info.flags = previous;
+            ui.setServiceInfo(info);
+        }
+    }
+
     private void capture(String name)throws Exception{
         android.os.SystemClock.sleep(250);android.graphics.Bitmap bitmap=InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();assertNotNull(bitmap);
         Context c=ApplicationProvider.getApplicationContext();File folder=new File(c.getFilesDir(),"profile-ui-captures");folder.mkdirs();
@@ -47,18 +79,14 @@ public class SharedProfileUiTest {
         ProfileModel game=new ProfileModel(one);game.touchTheme=0;assertTrue(ProfilesManager.saveConfig(game));assertTrue(ProfilesManager.saveConfig(new ProfileModel(two)));
         try(ActivityScenario<SettingsActivity> scenario=ActivityScenario.launch(SettingsActivity.class)){
             scenario.onActivity(activity->menu=SharedProfileDialog.show(activity,game,null));
-            waitFor("Choose base profile");press("Choose base profile");press("Standard Gamepad");
+            chooseBase("Standard Gamepad");
             assertEquals(pad.id,game.sharedProfileId);assertEquals(2,game.touchTheme);capture("game-profile");
-            press("Manage shared profiles");capture("profile-manager");press("Assign profiles to games");
+            press(menu.text(R.string.settings_profiles));capture("profile-manager");press(menu.text(R.string.shared_profiles_assign));
             press("First game");press("Second game");press("Choose profile for selection");press("Standard Gamepad");
             press("Also reset control game overrides");press("Apply to selected games");android.os.SystemClock.sleep(250);
             capture("bulk-confirmation");
-            android.view.accessibility.AccessibilityNodeInfo window=InstrumentationRegistry.getInstrumentation().getUiAutomation().getRootInActiveWindow();
-            boolean confirmed=false;
-            for(android.view.accessibility.AccessibilityNodeInfo node:window.findAccessibilityNodeInfosByText("Confirm"))
-                if("Confirm".equalsIgnoreCase(node.getText()==null?"":node.getText().toString()))confirmed=node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
-            assertTrue(confirmed);
-            waitFor("+ New profile");
+            confirm();
+            waitFor(menu.text(R.string.add_profile_description));
             assertEquals(pad.id,ProfilesManager.loadConfig(one).sharedProfileId);assertEquals(pad.id,ProfilesManager.loadConfig(two).sharedProfileId);
             assertEquals(Integer.valueOf(1),ProfilesManager.loadConfig(two).touchLayout);
             press("Standard Gamepad");press("Edit profile");capture("shared-editor");
@@ -78,17 +106,14 @@ public class SharedProfileUiTest {
         File dir=new File(root,"configs/Game");assertTrue(dir.mkdirs());ProfileModel game=new ProfileModel(dir);game.sharedProfileId="independent-pad";game.touchSize=2;assertTrue(ProfilesManager.saveConfig(game));
         try(ActivityScenario<SettingsActivity> scenario=ActivityScenario.launch(SettingsActivity.class)){
             scenario.onActivity(activity->menu=SharedProfileDialog.show(activity,game,null,SharedProfiles.GRAPHICS));
-            waitFor("Choose base profile");press("Choose base profile");press("My image");assertEquals(image.id,game.graphicsProfileId);assertEquals(2,game.retroShader);assertEquals("independent-pad",game.sharedProfileId);assertEquals(2,game.touchSize);
-            press("Manage shared profiles");press("My image");press("Edit profile");
+            chooseBase("My image");assertEquals(image.id,game.graphicsProfileId);assertEquals(2,game.retroShader);assertEquals("independent-pad",game.sharedProfileId);assertEquals(2,game.touchSize);
+            press(menu.text(R.string.settings_profiles));press("My image");press("Edit profile");
             main(()->{
-                View rootView=menu.getWindow().getDecorView();assertNotNull(find(rootView,"Image preset"));assertNull(find(rootView,"Touch layout"));
-                View label=find(rootView,"Image preset");android.widget.Spinner choice=spinner((View)label.getParent());assertNotNull(choice);choice.setSelection(3);
+                View rootView=menu.getWindow().getDecorView();assertNotNull(find(rootView,menu.text(R.string.game_image_preset)));assertNull(find(rootView,menu.text(R.string.game_touch_layout)));
+                View label=find(rootView,menu.text(R.string.game_image_preset));android.widget.Spinner choice=spinner((View)label.getParent());assertNotNull(choice);choice.setSelection(3);
             });
-            android.os.SystemClock.sleep(250);capture("graphics-editor");press("Save shared settings");android.os.SystemClock.sleep(250);
-            android.view.accessibility.AccessibilityNodeInfo window=InstrumentationRegistry.getInstrumentation().getUiAutomation().getRootInActiveWindow();boolean confirmed=false;
-            for(android.view.accessibility.AccessibilityNodeInfo node:window.findAccessibilityNodeInfosByText("Confirm"))
-                if("Confirm".equalsIgnoreCase(node.getText()==null?"":node.getText().toString()))confirmed=node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
-            assertTrue(confirmed);waitFor("+ New profile");assertEquals(1,SharedProfiles.GRAPHICS.read(root).profiles.get(0).values.get("RetroShader").getAsInt());
+            android.os.SystemClock.sleep(250);capture("graphics-editor");press(menu.text(R.string.edit_save));android.os.SystemClock.sleep(250);
+            confirm();waitFor(menu.text(R.string.add_profile_description));assertEquals(1,SharedProfiles.GRAPHICS.read(root).profiles.get(0).values.get("RetroShader").getAsInt());
             assertEquals("independent-pad",game.sharedProfileId);assertEquals(2,game.touchSize);
         }finally{main(()->{if(menu!=null)menu.dismiss();});remove(root);}
     }
@@ -100,23 +125,20 @@ public class SharedProfileUiTest {
         File dir=new File(root,"configs/Game");assertTrue(dir.mkdirs());ProfileModel game=new ProfileModel(dir);game.sharedProfileId="touch-profile";game.graphicsProfileId="image-profile";assertTrue(ProfilesManager.saveConfig(game));
         try(ActivityScenario<SettingsActivity> scenario=ActivityScenario.launch(SettingsActivity.class)){
             scenario.onActivity(activity->menu=SharedProfileDialog.show(activity,game,null,SharedProfiles.PHYSICAL));
-            waitFor("Choose base profile");press("Choose base profile");press("My controller");assertEquals(entry.id,game.physicalProfileId);
-            press("Manage shared profiles");press("My controller");press("Edit profile");capture("physical-profile-editor");
-            press("Edit physical buttons / sticks");
+            chooseBase("My controller");assertEquals(entry.id,game.physicalProfileId);
+            press(menu.text(R.string.settings_profiles));press("My controller");press("Edit profile");capture("physical-profile-editor");
+            press(menu.text(R.string.game_controller_mapping));
             java.lang.reflect.Field editor=GameMenuDialog.class.getDeclaredField("editor");editor.setAccessible(true);
             android.app.Dialog dialog=(android.app.Dialog)editor.get(menu);assertNotNull(dialog);
             main(()->{
-                View rootView=dialog.getWindow().getDecorView();View sticks=find(rootView,"Sticks");assertNotNull(sticks);sticks.performClick();
-                View up=described(rootView,"Right stick Up");assertNotNull(up);up.performClick();
-                View five=described(rootView,"Phone key 5");assertNotNull(five);five.performClick();
+                View rootView=dialog.getWindow().getDecorView();View sticks=find(rootView,menu.text(R.string.controls_sticks));assertNotNull(sticks);sticks.performClick();
+                View up=described(rootView,menu.text(R.string.controls_right_stick_direction, menu.labels(R.array.controls_directions)[0]));assertNotNull(up);up.performClick();
+                View five=described(rootView,menu.text(R.string.controls_phone_key, "5"));assertNotNull(five);five.performClick();
             });
             capture("physical-button-mapper");
-            main(()->{View save=find(dialog.getWindow().getDecorView(),"Use mapping");assertNotNull(save);save.performClick();});
-            press("Save shared settings");android.os.SystemClock.sleep(250);
-            android.view.accessibility.AccessibilityNodeInfo window=InstrumentationRegistry.getInstrumentation().getUiAutomation().getRootInActiveWindow();boolean confirmed=false;
-            for(android.view.accessibility.AccessibilityNodeInfo node:window.findAccessibilityNodeInfosByText("Confirm"))
-                if("Confirm".equalsIgnoreCase(node.getText()==null?"":node.getText().toString()))confirmed=node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
-            assertTrue(confirmed);waitFor("+ New profile");
+            main(()->{View save=find(dialog.getWindow().getDecorView(),menu.text(R.string.controls_use_mapping));assertNotNull(save);save.performClick();});
+            press(menu.text(R.string.edit_save));android.os.SystemClock.sleep(250);
+            confirm();waitFor(menu.text(R.string.add_profile_description));
             assertTrue(SharedProfiles.PHYSICAL.read(root).profiles.get(0).values.has("KeyMappingProfiles"));
             ProfileModel loaded=SharedProfiles.PHYSICAL.editor(SharedProfiles.PHYSICAL.read(root),entry.id);
             assertEquals(53,loaded.getActiveKeyMappings().get(-1021));

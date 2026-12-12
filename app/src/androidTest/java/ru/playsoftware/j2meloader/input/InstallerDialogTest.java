@@ -41,11 +41,17 @@ public class InstallerDialogTest {
         try {
             withDialog(source, (i, dialog) -> {
                 await(i, dialog, R.id.installer_archive_choices);
+                LocalizedMenuTest.waitForFrame(i, dialog.requireDialog().getWindow().getDecorView());
                 i.runOnMainSync(() -> {
                     LinearLayout choices = dialog.requireDialog().findViewById(R.id.installer_archive_choices);
                     assertEquals(LinearLayout.VERTICAL, choices.getOrientation());
                     assertEquals(12, choices.getChildCount());
-                    assertTrue(((Button) choices.getChildAt(0)).getText().toString().contains("/"));
+                    LocalizedMenuTest.capture(dialog.requireDialog().getWindow().getDecorView(), "archive");
+                    Button first = (Button) choices.getChildAt(0);
+                    String path = first.getContentDescription().toString();
+                    assertTrue(path.endsWith("/A long game filename.jar"));
+                    assertEquals("A long game filename.jar\n" + path.substring(0, path.lastIndexOf('/') + 1),
+                            first.getText().toString());
                     assertTrue(dialog.requireDialog().findViewById(R.id.button_close).isShown());
                     key(dialog, KeyEvent.KEYCODE_BUTTON_B);
                 });
@@ -62,7 +68,7 @@ public class InstallerDialogTest {
             withDialog(source, (i, dialog) -> {
                 await(i, dialog, R.id.button_close);
                 i.runOnMainSync(() -> {
-                    assertEquals("Installation failed", ((TextView) dialog.requireDialog()
+                    assertEquals(dialog.getString(R.string.installer_failed), ((TextView) dialog.requireDialog()
                             .findViewById(R.id.installer_title)).getText().toString());
                     assertTrue(((TextView) dialog.requireDialog().findViewById(R.id.installer_message)).length() > 0);
                     assertFalse(dialog.requireDialog().findViewById(R.id.button_install).isShown());
@@ -94,7 +100,7 @@ public class InstallerDialogTest {
                     key(dialog, KeyEvent.KEYCODE_BUTTON_B);
                     assertTrue(dialog.requireDialog().isShowing());
                     invoke(dialog, "onProgress", Integer.class, 4);
-                    assertEquals("Choose JAR", ((Button) dialog.requireDialog()
+                    assertEquals(dialog.getString(R.string.installer_choose_jar), ((Button) dialog.requireDialog()
                             .findViewById(R.id.button_install)).getText().toString());
                     assertFalse(dialog.requireDialog().findViewById(R.id.button_start).isShown());
                 });

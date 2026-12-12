@@ -16,8 +16,12 @@ public final class TouchZoneEditor {
     private TouchZoneEditor() {}
     private static final int[] SOURCES = {96,97,99,100,102,103,104,105,106,107,108,109,
             19,20,21,22, ControllerZones.LEFT_STICK, ControllerZones.RIGHT_STICK};
-    private static final String[] LABELS = {"A","B","X","Y","L1","R1","L2","R2","L3","R3","Start","Select",
-            "D-pad ↑","D-pad ↓","D-pad ←","D-pad →","Left stick","Right stick"};
+    private static String[] labels(Context context) {
+        String pad = context.getString(R.string.controls_dpad);
+        return new String[]{"A","B","X","Y","L1","R1","L2","R2","L3","R3","Start","Select",
+            pad + " ↑", pad + " ↓", pad + " ←", pad + " →",
+                context.getString(R.string.controls_left_stick), context.getString(R.string.controls_right_stick)};
+    }
 
     public static void show(Context context, ProfileModel draft, Bitmap frame) {
         show(context, draft, frame, () -> {});
@@ -35,12 +39,12 @@ public final class TouchZoneEditor {
         int pad = Math.round(8 * context.getResources().getDisplayMetrics().density);
         body.setPadding(pad, pad, pad, pad);
         Spinner source = new Spinner(context);
-        ArrayAdapter<String> choices = new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, LABELS);
+        ArrayAdapter<String> choices = new ArrayAdapter<>(context, android.R.layout.simple_spinner_dropdown_item, labels(context));
         source.setAdapter(choices);
         LinearLayout row = new LinearLayout(context);
         row.addView(source, new LinearLayout.LayoutParams(0,-2,1));
         Button remove = new Button(context);
-        remove.setText(R.string.zone_remove);
+        remove.setText(R.string.zone_remove); remove.setAllCaps(false);
         row.addView(remove);
         body.addView(row);
         TextView hint = new TextView(context);
@@ -75,6 +79,7 @@ public final class TouchZoneEditor {
 
     private static final class Board extends View {
         final Bitmap frame;
+        final String[] sourceLabels;
         final Map<Integer,float[]> bindings;
         final RectF area = new RectF();
         final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -83,7 +88,7 @@ public final class TouchZoneEditor {
         float anchorX, anchorY;
         boolean tracking;
         Board(Context context, Bitmap frame, Map<Integer,float[]> bindings) {
-            super(context); this.frame = frame; this.bindings = bindings;
+            super(context); sourceLabels = labels(context); this.frame = frame; this.bindings = bindings;
             setContentDescription(context.getString(R.string.zone_game_screen));
             setBackgroundColor(Color.BLACK);
         }
@@ -112,8 +117,8 @@ public final class TouchZoneEditor {
             canvas.drawCircle(x,y,7*dp,paint);
             paint.setStyle(Paint.Style.FILL); paint.setTextSize(14*dp);
             paint.setShadowLayer(3*dp,0,0,Color.BLACK);
-            float labelX = Math.max(area.left,Math.min(x+8*dp, area.right-paint.measureText(LABELS[index])));
-            canvas.drawText(LABELS[index],labelX,Math.max(area.top+15*dp,y-5*dp),paint);
+            float labelX = Math.max(area.left,Math.min(x+8*dp, area.right-paint.measureText(sourceLabels[index])));
+            canvas.drawText(sourceLabels[index],labelX,Math.max(area.top+15*dp,y-5*dp),paint);
             paint.clearShadowLayer();
         }
         @Override public boolean onTouchEvent(MotionEvent e) {

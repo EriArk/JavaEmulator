@@ -90,7 +90,7 @@ public final class GameMenuDialog extends Dialog {
             }
         };
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        mapper[0] = new ControllerMapperView(getContext(), "Shared physical mapping",
+        mapper[0] = new ControllerMapperView(getContext(), text(R.string.game_controller_mapping),
                 draft.keyMappingProfiles, draft.activeKeyMappingProfile, new ControllerMapperView.Listener() {
             public void save(java.util.ArrayList<ru.playsoftware.j2meloader.config.ProfileModel.KeyMappingProfile> profiles, int active) {
                 draft.keyMappingProfiles = profiles; draft.setActiveKeyMappingProfile(active);
@@ -225,6 +225,8 @@ public final class GameMenuDialog extends Dialog {
         titles.setOrientation(LinearLayout.VERTICAL);
         heading = new TextView(getContext());
         heading.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)); heading.setTextSize(18);
+        heading.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        heading.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NORMAL);
         titles.addView(heading);
         subtitle = new TextView(getContext());
         subtitle.setText(game); subtitle.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_secondary)); subtitle.setTextSize(13);
@@ -497,7 +499,8 @@ public final class GameMenuDialog extends Dialog {
     private Button action(String label, int icon, Runnable run, boolean primary) {
         Button button = new Button(getContext());
         button.setText(label); button.setTextSize(15); button.setAllCaps(false);
-        button.setGravity(Gravity.CENTER_VERTICAL);
+        button.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        button.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NORMAL);
         button.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_primary));
         button.setBackgroundResource(R.drawable.bg_quick_setting_button);
         button.setBackgroundTintList(null);
@@ -545,6 +548,43 @@ public final class GameMenuDialog extends Dialog {
             restoreScroll = 0;
         }
     }
+    static void styleChoices(android.widget.Spinner spinner, String[] options, boolean edgePanel) {
+        Context context = spinner.getContext();
+        float density = context.getResources().getDisplayMetrics().density;
+        spinner.setForeground(context.getDrawable(R.drawable.bg_settings_focus));
+        spinner.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ru.playsoftware.j2meloader.ui.AppPalette.color(context, ru.playsoftware.j2meloader.R.color.accent)));
+        if (edgePanel) {
+            spinner.setBackgroundTintList(null);
+            spinner.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(context,
+                    ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.KEY));
+            spinner.setForeground(null);
+            spinner.setDefaultFocusHighlightEnabled(false);
+            spinner.setPadding(Math.round(4 * density), Math.round(2 * density), Math.round(4 * density), Math.round(4 * density));
+        }
+        android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<String>(
+                context,android.R.layout.simple_spinner_item,options) {
+            private View label(int position, boolean dropdown) {
+                TextView text = new TextView(context);
+                text.setText(getItem(position)); text.setTextSize(15); text.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(context, ru.playsoftware.j2meloader.R.color.accent));
+                if (!edgePanel || dropdown) text.setBackgroundColor(ru.playsoftware.j2meloader.ui.AppPalette.color(context,
+                        edgePanel ? R.color.background : R.color.phone_panel_alt));
+                text.setGravity(Gravity.CENTER_VERTICAL);
+                text.setPadding(Math.round(12 * density),Math.round(6 * density),Math.round(12 * density),Math.round(6 * density)); text.setMinHeight(Math.round(48 * density));
+                if (edgePanel && !dropdown) {
+                    android.graphics.drawable.Drawable arrow = context.getDrawable(R.drawable.ic_arrow_down).mutate();
+                    arrow.setTint(ru.playsoftware.j2meloader.ui.AppPalette.color(context, R.color.accent));
+                    arrow.setBounds(0, 0, Math.round(20 * density), Math.round(20 * density));
+                    text.setCompoundDrawablesRelative(null, null, arrow, null);
+                    text.setCompoundDrawablePadding(Math.round(4 * density));
+                }
+                return text;
+            }
+            @Override public View getView(int p,View v,android.view.ViewGroup parent) { return label(p, false); }
+            @Override public View getDropDownView(int p,View v,android.view.ViewGroup parent) { return label(p, true); }
+        };
+        spinner.setAdapter(adapter);
+    }
+
     public void choice(String label, String[] options, int selected, java.util.function.IntConsumer change) {
         LinearLayout row = new LinearLayout(getContext()) {
             @Override protected void onMeasure(int widthSpec, int heightSpec) {
@@ -584,39 +624,9 @@ public final class GameMenuDialog extends Dialog {
         row.addView(name, stacked ? new LinearLayout.LayoutParams(-1, -2) : new LinearLayout.LayoutParams(0,-2,1));
         name.setGravity(Gravity.CENTER_VERTICAL);
         android.widget.Spinner spinner = new android.widget.Spinner(getContext());
-        spinner.setForeground(getContext().getDrawable(R.drawable.bg_settings_focus));
-        spinner.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)));
         spinner.setContentDescription(label);
-        if (edgePanel) {
-            spinner.setBackgroundTintList(null);
-            spinner.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(getContext(),
-                    ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.KEY));
-            spinner.setForeground(null);
-            spinner.setDefaultFocusHighlightEnabled(false);
-            spinner.setPadding(dp(4), dp(2), dp(4), dp(4));
-        }
-        android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<String>(
-                getContext(),android.R.layout.simple_spinner_item,options) {
-            private View label(int position, boolean dropdown) {
-                TextView text = new TextView(getContext());
-                text.setText(getItem(position)); text.setTextSize(15); text.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent));
-                if (!edgePanel || dropdown) text.setBackgroundColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(),
-                        edgePanel ? R.color.background : R.color.phone_panel_alt));
-                text.setGravity(Gravity.CENTER_VERTICAL);
-                text.setPadding(dp(12),dp(6),dp(12),dp(6)); text.setMinHeight(dp(48));
-                if (edgePanel && !dropdown) {
-                    android.graphics.drawable.Drawable arrow = getContext().getDrawable(R.drawable.ic_arrow_down).mutate();
-                    arrow.setTint(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), R.color.accent));
-                    arrow.setBounds(0, 0, dp(20), dp(20));
-                    text.setCompoundDrawablesRelative(null, null, arrow, null);
-                    text.setCompoundDrawablePadding(dp(4));
-                }
-                return text;
-            }
-            @Override public View getView(int p,View v,android.view.ViewGroup parent) { return label(p, false); }
-            @Override public View getDropDownView(int p,View v,android.view.ViewGroup parent) { return label(p, true); }
-        };
-        spinner.setAdapter(adapter); spinner.setSelection(selected);
+        styleChoices(spinner, options, edgePanel);
+        spinner.setSelection(selected);
         name.setOnClickListener(v -> spinner.performClick());
         name.setFocusable(false);
         int[] current = {selected};

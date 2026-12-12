@@ -55,16 +55,16 @@ public final class LegacyKeypadEditor extends Dialog {
         root.setOrientation(LinearLayout.VERTICAL);
         LinearLayout toolbar = new LinearLayout(c);
         root.addView(toolbar);
-        Button tools = button(toolbar, "Move keys", () -> {});
-        tools.setOnClickListener(v -> new MenuAlertBuilder(c).setTitle("Edit Legacy keypad")
-                .setItems(new String[]{"Move keys", "Resize groups", "Visible keys", "Opacity"}, (d, i) -> {
+        Button tools = button(toolbar, getContext().getString(R.string.edit_move), () -> {});
+        tools.setOnClickListener(v -> new MenuAlertBuilder(c).setTitle(getContext().getString(R.string.game_legacy_editor))
+                .setItems(new String[]{getContext().getString(R.string.edit_move), getContext().getString(R.string.edit_resize), getContext().getString(R.string.edit_visible), getContext().getString(R.string.menu_opacity)}, (d, i) -> {
                     if (i < 2) {
                         keyboard.setLayoutEditMode(i == 0 ? VirtualKeyboard.LAYOUT_KEYS : VirtualKeyboard.LAYOUT_SCALES);
-                        tools.setText(i == 0 ? "Move keys" : "Resize groups");
+                        tools.setText(i == 0 ? getContext().getString(R.string.edit_move) : getContext().getString(R.string.edit_resize));
                     } else if (i == 2) visibility(); else opacity();
                 }).show());
-        button(toolbar, "Cancel", this::dismiss);
-        button(toolbar, "Use layout", () -> {
+        button(toolbar, getContext().getString(R.string.game_cancel), this::dismiss);
+        button(toolbar, getContext().getString(R.string.controls_use_layout), () -> {
             target.legacyKeypad = keyboard.snapshot();
             target.touchLayout = TouchDeck.SHARED_LEGACY;
             dismiss(); done.run();
@@ -88,7 +88,7 @@ public final class LegacyKeypadEditor extends Dialog {
             }
             @Override public boolean performClick() { super.performClick(); return true; }
         };
-        preview.setContentDescription("Legacy keypad preview");
+        preview.setContentDescription(getContext().getString(R.string.controls_touch_preview));
         root.addView(preview, new LinearLayout.LayoutParams(-1, 0, 1));
         keyboard.setView(preview);
         keyboard.setLayoutEditMode(VirtualKeyboard.LAYOUT_KEYS);
@@ -96,25 +96,31 @@ public final class LegacyKeypadEditor extends Dialog {
     }
     private Button button(LinearLayout row, String label, Runnable click) {
         Button button = new Button(getContext());
-        button.setText(label); button.setAllCaps(false); button.setOnClickListener(v -> click.run());
+        button.setText(label); button.setAllCaps(false);
+        button.setTextSize(14);
+        button.setMinWidth(0); button.setMinimumWidth(0);
+        int pad = Math.round(6 * getContext().getResources().getDisplayMetrics().density);
+        button.setPadding(pad, pad, pad, pad);
+        button.setMinHeight(8 * pad);
+        button.setOnClickListener(v -> click.run());
         row.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
         return button;
     }
     private void visibility() {
         boolean[] hidden = keyboard.getKeysVisibility(), shown = new boolean[hidden.length];
         for (int i = 0; i < hidden.length; i++) shown[i] = !hidden[i];
-        new MenuAlertBuilder(getContext()).setTitle("Visible keys")
+        new MenuAlertBuilder(getContext()).setTitle(getContext().getString(R.string.edit_visible))
                 .setMultiChoiceItems(keyboard.getKeyNames(), shown, (d, i, yes) -> hidden[i] = !yes)
-                .setPositiveButton("Apply", (d, w) -> keyboard.setKeysVisibility(hidden))
-                .setNegativeButton("Cancel", null).show();
+                .setPositiveButton(getContext().getString(R.string.controls_use_layout), (d, w) -> keyboard.setKeysVisibility(hidden))
+                .setNegativeButton(getContext().getString(R.string.game_cancel), null).show();
     }
     private void opacity() {
         SeekBar alpha = new SeekBar(getContext());
         alpha.setMax(255); alpha.setProgress(draft.legacyKeypad.alpha);
-        new MenuAlertBuilder(getContext()).setTitle("Overlay button opacity").setView(alpha)
-                .setPositiveButton("Apply", (d, w) -> {
+        new MenuAlertBuilder(getContext()).setTitle(getContext().getString(R.string.menu_opacity)).setView(alpha)
+                .setPositiveButton(getContext().getString(R.string.controls_use_layout), (d, w) -> {
                     draft.legacyKeypad.alpha = alpha.getProgress(); getWindow().getDecorView().invalidate();
-                }).setNegativeButton("Cancel", null).show();
+                }).setNegativeButton(getContext().getString(R.string.game_cancel), null).show();
     }
     @Override public void show() { super.show(); getWindow().setLayout(-1, -1); }
     @Override public void dismiss() { keyboard.detach(); super.dismiss(); }

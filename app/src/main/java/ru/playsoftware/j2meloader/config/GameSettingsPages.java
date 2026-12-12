@@ -43,9 +43,9 @@ public final class GameSettingsPages {
     }
 
     static void stickChoices(GameMenuDialog menu, ProfileModel draft, Runnable refresh) {
-        menu.choice("Direction control", new String[]{"D-pad", "Circular joystick"}, draft.touchLeftStick ? 1 : 0,
+        menu.choice(menu.text(R.string.edit_direction), new String[]{menu.text(R.string.controls_dpad), menu.text(R.string.edit_round)}, draft.touchLeftStick ? 1 : 0,
                 i -> { draft.touchLeftStick = i == 1; refresh.run(); });
-        menu.toggle("Right virtual joystick", draft.touchRightStick, enabled -> draft.touchRightStick = enabled);
+        menu.toggle(menu.text(R.string.edit_virtual_right), draft.touchRightStick, enabled -> draft.touchRightStick = enabled);
         menu.choice(menu.text(R.string.game_keypad_placement), menu.labels(R.array.game_keypad_placements),
                 draft.touchGamepadOverlay ? 1 : 0, i -> draft.touchGamepadOverlay = i == 1);
     }
@@ -64,7 +64,7 @@ public final class GameSettingsPages {
         menu.page(menu.text(R.string.game_display));
         profileAction(this::display, SharedProfiles.GRAPHICS);
         if (draft.platformControls == ru.playsoftware.j2meloader.input.PlatformControls.forEngine("pewpew"))
-            menu.choice("LED matrix", new String[]{"PewPew Lite · four colors", "PewPew 10 · red"}, draft.pewStandalone ? 1 : 0,
+            menu.choice(menu.text(R.string.edit_matrix), new String[]{menu.text(R.string.edit_matrix_color), menu.text(R.string.edit_matrix_red)}, draft.pewStandalone ? 1 : 0,
                     i -> draft.pewStandalone = i == 1);
         frameRateChoice();
         if (speedAvailable()) speedChoice(menu, draft);
@@ -123,7 +123,7 @@ public final class GameSettingsPages {
 
     static void crankStickChoice(GameMenuDialog menu, ProfileModel draft) {
         if (draft.platformControls == ru.playsoftware.j2meloader.input.PlatformControls.forEngine("playdate"))
-            menu.choice("Crank stick", new String[]{"Right stick", "Left stick", "Buttons only"},
+            menu.choice(menu.text(R.string.edit_crank), new String[]{menu.text(R.string.controls_right_stick), menu.text(R.string.controls_left_stick), menu.text(R.string.edit_buttons_only)},
                     clamp(draft.playdateCrankStick, 3), i -> draft.playdateCrankStick = i);
     }
 
@@ -156,12 +156,12 @@ public final class GameSettingsPages {
             if (javaGame) menu.action(menu.getContext().getString(R.string.game_shortcut_appearance), R.drawable.ic_baseline_tune_24,
                     () -> gameShortcuts(this::controls));
             int layout = draft.touchLayout == null ? 0 : draft.touchLayout;
-            String[] layouts = javaGame ? menu.labels(R.array.game_touch_layouts) : ru.playsoftware.j2meloader.input.PlatformControls.layoutNames(draft, menu.labels(R.array.game_native_touch_layouts));
+            String[] layouts = javaGame ? menu.labels(R.array.game_touch_layouts) : ru.playsoftware.j2meloader.input.PlatformControls.layoutNames(draft, menu.getContext());
             boolean phone = draft.platformControls == null || draft.platformControls.phoneKeypad();
             int sharedIndex = layouts.length;
             if (phone) {
                 layouts = java.util.Arrays.copyOf(layouts, sharedIndex + 1);
-                layouts[sharedIndex] = "Shared Legacy keypad";
+                layouts[sharedIndex] = menu.text(R.string.edit_legacy);
             }
             menu.choice(menu.text(R.string.game_touch_layout), layouts, phone && draft.usesSharedKeypad() ? sharedIndex : javaGame && draft.platformControls == null ? layout : ru.playsoftware.j2meloader.input.PlatformControls.layoutChoice(draft), i -> {
                 if (phone && i == sharedIndex) ru.playsoftware.j2meloader.input.LegacyKeypadEditor.select(draft);
@@ -176,12 +176,12 @@ public final class GameSettingsPages {
             if (layout == TouchDeck.SPLIT)
                 menu.toggle(menu.text(R.string.split_dpad_left), draft.splitDpadLeft, enabled -> draft.splitDpadLeft = enabled);
             if (draft.usesSharedKeypad() && phone) {
-                menu.action("Edit shared Legacy keypad", R.drawable.ic_action_keyboard, () ->
+                menu.action(menu.text(R.string.game_legacy_editor), R.drawable.ic_action_keyboard, () ->
                         new ru.playsoftware.j2meloader.input.LegacyKeypadEditor(menu.getContext(), draft, this::controls).show());
-                if (!javaGame) menu.message("Only supported keypad actions are shown. Sony Ericsson A/B are available in Java ME.");
+                if (!javaGame) menu.message(menu.text(R.string.edit_legacy_help));
                 controlsFooter(); return;
             }
-            if (draft.usesSharedKeypad()) menu.message("This platform uses its own editable buttons. The shared phone keypad is retained in the profile.");
+            if (draft.usesSharedKeypad()) menu.message(menu.text(R.string.edit_own_keys));
             if (layout == 2 && javaGame) {
                 if (!live || legacyActive) menu.action(menu.text(R.string.game_legacy_editor), R.drawable.ic_action_keyboard, host::legacyControls);
                 controlsFooter(); return;
@@ -205,7 +205,7 @@ public final class GameSettingsPages {
         profileAction(back, SharedProfiles.CONTROLS);
     }
     private void profileAction(Runnable back, SharedProfiles.Store store) {
-        menu.action(store.title(), R.drawable.ic_baseline_tune_24, () ->
+        menu.action(menu.text(SharedProfileDialog.titleFor(store)), R.drawable.ic_baseline_tune_24, () ->
                 SharedProfileDialog.show(menu.getContext(), draft, back, store));
     }
 

@@ -251,12 +251,14 @@ public final class ControllerMapperView extends LinearLayout {
         footer.addView(undo, new LayoutParams(dp(40), dp(44)));
         Button cancel = button(context.getString(android.R.string.cancel));
         cancel.setOnClickListener(v -> listener.cancel());
-        footer.addView(cancel, new LayoutParams(0, dp(44), 0.8f));
+        footer.addView(cancel, new LayoutParams(0, -2, 0.8f));
         Button save = button(context.getString(R.string.mapper_save));
         saveAction = save;
         save.setTextColor(AMBER);
         save.setOnClickListener(v -> { setListening(false); listener.save(profiles, active); });
-        LayoutParams saveParams = new LayoutParams(0, dp(44), 1.3f);
+        save.setMinHeight(dp(48));
+        cancel.setMinHeight(dp(48));
+        LayoutParams saveParams = new LayoutParams(0, -2, 1.3f);
         saveParams.setMargins(dp(6), 0, 0, 0);
         footer.addView(save, saveParams);
         addView(footer);
@@ -294,10 +296,10 @@ public final class ControllerMapperView extends LinearLayout {
             @Override public View getDropDownView(int position, View convertView, ViewGroup parent) { return label(position); }
             private View label(int position) {
                 TextView label = text(getItem(position), 13, TEXT);
-                label.setSingleLine(true);
+                label.setMaxLines(2);
                 label.setEllipsize(TextUtils.TruncateAt.END);
                 label.setGravity(Gravity.CENTER_VERTICAL);
-                label.setPadding(dp(12), 0, dp(12), 0);
+                label.setPadding(dp(6), 0, dp(6), 0);
                 label.setBackground(states(PANEL));
                 label.setLayoutParams(new ViewGroup.LayoutParams(LayoutParams.MATCH_PARENT, dp(44)));
                 return label;
@@ -448,8 +450,8 @@ public final class ControllerMapperView extends LinearLayout {
         navigationTab.setSelected(navigationPage);
         LinearLayout navigation = phone, digits = phone;
         if (platform != null) {
-            keypadTab.setText("Keypad");
-            navigationTab.setText("Platform");
+            keypadTab.setText(getContext().getString(R.string.controls_keypad));
+            navigationTab.setText(getContext().getString(R.string.edit_platform));
             phoneTabs.setVisibility(VISIBLE);
         }
         if (platform != null && navigationPage) {
@@ -737,7 +739,7 @@ public final class ControllerMapperView extends LinearLayout {
         if (platform == null) return;
         this.platform = platform;
         navigationPage = true;
-        phoneHeading.setText("Platform buttons");
+        phoneHeading.setText(getContext().getString(R.string.edit_platform_buttons));
         rebuildPhone();
     }
     public void setSaveLabel(String label) { saveAction.setText(label); }

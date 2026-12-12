@@ -561,9 +561,10 @@ public final class PlatformControls {
         }
         return null;
     }
-    public static String[] layoutNames(ProfileModel p, String[] original) {
+    public static String[] layoutNames(ProfileModel p, android.content.Context context) {
+        String[] original = context.getResources().getStringArray(ru.playsoftware.j2meloader.R.array.game_native_touch_layouts);
         if (p.platformControls == null) return original;
-        return new String[]{"Platform buttons", original[1], original[0], original[2]};
+        return new String[]{context.getString(ru.playsoftware.j2meloader.R.string.edit_platform_buttons), original[1], original[0], original[2]};
     }
     public static int layoutChoice(ProfileModel p) {
         if (p.touchLayout != null && p.touchLayout == TouchDeck.GAMEPAD) return 1;

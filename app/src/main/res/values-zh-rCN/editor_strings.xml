@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_save_and_exit">保存并退出</string>
+    <string name="game_button_style">按钮样式</string>
+    <string-array name="game_button_styles"><item>默认</item><item>简约</item></string-array>
+    <string name="controller_touch_zones">手柄触控区域</string>
+    <string name="zone_button_hint">点按游戏画面设置按钮位置。按住按钮可保持触摸。</string>
+    <string name="zone_stick_hint">点按设置摇杆中心，从中心拖动可调整半径。摇杆回中时结束触摸。</string>
+    <string name="zone_remove">解绑</string>
+    <string name="zone_game_screen">用于放置触控区域的游戏画面</string>
+    <string name="zone_frame_unavailable">需要游戏画面。请恢复游戏后重试。</string>
+    <string name="edit_extra">附加</string>
+    <string name="edit_direction">方向控制</string>
+    <string name="edit_round">圆形摇杆</string>
+    <string name="edit_virtual_right">右虚拟摇杆</string>
+    <string name="edit_off">关</string>
+    <string name="edit_on">开</string>
+    <string name="edit_target">调整对象</string>
+    <string name="edit_group">按钮组</string>
+    <string name="edit_single">单个按钮</string>
+    <string name="edit_needs_pad">选择手柄布局即可添加按钮。</string>
+    <string name="edit_add">添加按钮</string>
+    <string name="edit_extra_button">附加按钮</string>
+    <string name="edit_key">按键</string>
+    <string name="edit_label">标签 · %1$s</string>
+    <string name="edit_label_hint">留空以使用按键名称</string>
+    <string name="edit_remove">移除按钮</string>
+    <string name="edit_drag">拖动预览中的按钮。不同屏幕方向分别保存位置和大小。最多添加 %1$d 个按钮，顶部留给游戏菜单。</string>
+    <string name="edit_output">%1$s输出</string>
+    <string name="edit_mapped">映射按键</string>
+    <string name="edit_axes">原生轴</string>
+    <string name="edit_dead">%1$s死区</string>
+    <string name="edit_screen_button">屏幕按钮</string>
+    <string name="edit_sends">发送</string>
+    <string name="edit_action">平台操作</string>
+    <string name="edit_show">显示按钮</string>
+    <string name="edit_move">移动按键</string>
+    <string name="edit_resize">调整组大小</string>
+    <string name="edit_visible">可见按键</string>
+    <string name="edit_platform">平台</string>
+    <string name="edit_platform_buttons">平台按钮</string>
+    <string name="edit_buttons_only">仅按钮</string>
+    <string name="edit_crank">曲柄控制</string>
+    <string name="edit_legacy">共享经典键盘</string>
+    <string name="edit_legacy_help">仅显示支持的按键。Java ME 支持索尼爱立信 A/B 键。</string>
+    <string name="edit_own_keys">该平台使用自己的按钮，手机键盘仍保存在配置中。</string>
+    <string name="edit_linked">关联游戏：%1$d。游戏设置优先，其他配置类别相互独立。</string>
+    <string name="edit_save">保存共享设置</string>
+    <string name="edit_save_help">关联游戏：%1$d。更改将在下次启动时生效，并保留单独的游戏设置。</string>
+    <string name="edit_matrix">LED 点阵</string>
+    <string name="edit_matrix_color">PewPew Lite · 四色</string>
+    <string name="edit_matrix_red">PewPew 10 · 红色</string>
+    <string name="game_nokia_gesture_keys">诺基亚手势：方向键滑动，按下或长按 OK</string>
+    <string-array name="compact_game_bar_modes">
+        <item>关闭</item>
+        <item>悬浮在游戏上</item>
+        <item>固定在游戏上方</item>
+    </string-array>
+    <string name="edit_phone">手机键盘</string>
+    <string name="edit_two">双键掌机</string>
+    <string name="edit_palm_nav">Palm 五向键</string>
+    <string name="edit_palm_page">Palm 翻页键</string>
+    <string name="editor_choose_zip">选择游戏 ZIP 压缩包</string>
+    <string name="editor_choose_pdx">选择 .pdx 文件夹</string>
+    <string name="editor_piece_update">从 Aquaplus 下载 1.20 更新程序</string>
+    <string name="editor_graphics">图形配置</string>
+    <string name="editor_touch">触控配置</string>
+    <string name="editor_pad">手柄配置</string>
+    <string name="editor_base">基础配置</string>
+    <string name="editor_own">游戏专属</string>
+    <string name="editor_keep">切换配置时保留游戏专属设置。选择某项可恢复配置中的值。</string>
+    <string name="editor_reset">重置游戏专属设置</string>
+    <string name="editor_reset_help">将此类别恢复为配置中的值？其他类别和存档不受影响。</string>
+    <string name="editor_inherit">使用配置中的值？</string>
+    <string name="editor_inherited">此项沿用配置中的值，可在游戏设置中单独更改。</string>
+    <string name="editor_from_game">从游戏设置创建配置</string>
+    <string name="editor_from_pad">使用基础配置的键盘</string>
+    <string name="editor_color">背景颜色</string>
+    <string name="editor_hex">请输入六位十六进制数。</string>
+</resources>

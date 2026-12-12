@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_save_and_exit">保存して終了</string>
+    <string name="game_button_style">ボタンのスタイル</string>
+    <string-array name="game_button_styles"><item>標準</item><item>シンプル</item></string-array>
+    <string name="controller_touch_zones">コントローラーのタッチ領域</string>
+    <string name="zone_button_hint">画面をタップしてボタンの位置を指定します。ボタンを押している間はタッチが続きます。</string>
+    <string name="zone_stick_hint">タップでスティックの中心を設定し、中心からドラッグして半径を調整します。中心に戻すとタッチが終了します。</string>
+    <string name="zone_remove">解除</string>
+    <string name="zone_game_screen">タッチ領域を配置するゲーム画面</string>
+    <string name="zone_frame_unavailable">ゲーム画面が必要です。ゲームを再開してからもう一度お試しください。</string>
+    <string name="edit_extra">追加</string>
+    <string name="edit_direction">方向操作</string>
+    <string name="edit_round">円形スティック</string>
+    <string name="edit_virtual_right">右仮想スティック</string>
+    <string name="edit_off">オフ</string>
+    <string name="edit_on">オン</string>
+    <string name="edit_target">調整対象</string>
+    <string name="edit_group">ボタングループ</string>
+    <string name="edit_single">個別のボタン</string>
+    <string name="edit_needs_pad">ボタンを追加するにはゲームパッド配列を選んでください。</string>
+    <string name="edit_add">ボタンを追加</string>
+    <string name="edit_extra_button">追加ボタン</string>
+    <string name="edit_key">キー</string>
+    <string name="edit_label">ラベル · %1$s</string>
+    <string name="edit_label_hint">空欄の場合はキー名を表示</string>
+    <string name="edit_remove">ボタンを削除</string>
+    <string name="edit_drag">プレビューでボタンをドラッグします。位置とサイズは画面の向きごとに保存されます。最大%1$d個まで追加できます。上端はゲームメニュー用です。</string>
+    <string name="edit_output">%1$sの出力</string>
+    <string name="edit_mapped">割り当てたキー</string>
+    <string name="edit_axes">ネイティブ軸</string>
+    <string name="edit_dead">%1$sのデッドゾーン</string>
+    <string name="edit_screen_button">画面ボタン</string>
+    <string name="edit_sends">出力先</string>
+    <string name="edit_action">プラットフォームの操作</string>
+    <string name="edit_show">ボタンを表示</string>
+    <string name="edit_move">キーを移動</string>
+    <string name="edit_resize">グループのサイズ</string>
+    <string name="edit_visible">表示するキー</string>
+    <string name="edit_platform">プラットフォーム</string>
+    <string name="edit_platform_buttons">プラットフォームのボタン</string>
+    <string name="edit_buttons_only">ボタンのみ</string>
+    <string name="edit_crank">クランク操作</string>
+    <string name="edit_legacy">共通のクラシックキー配列</string>
+    <string name="edit_legacy_help">対応するキーのみ表示します。Sony Ericsson の A/B キーは Java ME で使用できます。</string>
+    <string name="edit_own_keys">この機種では専用ボタンを使います。電話のキー配列はプロファイルに残ります。</string>
+    <string name="edit_linked">関連するゲーム：%1$d。ゲームごとの設定が優先されます。他のカテゴリには影響しません。</string>
+    <string name="edit_save">共通設定を保存</string>
+    <string name="edit_save_help">関連するゲーム：%1$d。次回起動時に変更を適用し、ゲームごとの設定は保持します。</string>
+    <string name="edit_matrix">LED マトリックス</string>
+    <string name="edit_matrix_color">PewPew Lite · 4色</string>
+    <string name="edit_matrix_red">PewPew 10 · 赤</string>
+    <string name="game_nokia_gesture_keys">Nokia ジェスチャー：方向キーでフリック、OK でタップまたは長押し</string>
+    <string-array name="compact_game_bar_modes">
+        <item>オフ</item>
+        <item>ゲームに重ねる</item>
+        <item>ゲームの上に固定</item>
+    </string-array>
+    <string name="edit_phone">電話のキーパッド</string>
+    <string name="edit_two">2ボタンの携帯ゲーム機</string>
+    <string name="edit_palm_nav">Palm 5方向キー</string>
+    <string name="edit_palm_page">Palm ページキー</string>
+    <string name="editor_choose_zip">ゲームの ZIP を選択</string>
+    <string name="editor_choose_pdx">.pdx フォルダーを選択</string>
+    <string name="editor_piece_update">Aquaplus から更新版 1.20 を入手</string>
+    <string name="editor_graphics">グラフィックプロファイル</string>
+    <string name="editor_touch">タッチ操作プロファイル</string>
+    <string name="editor_pad">コントローラープロファイル</string>
+    <string name="editor_base">基本プロファイル</string>
+    <string name="editor_own">このゲーム専用</string>
+    <string name="editor_keep">ゲーム固有の設定は維持されます。項目を選ぶとプロファイルの値に戻せます。</string>
+    <string name="editor_reset">ゲーム固有の設定をリセット</string>
+    <string name="editor_reset_help">このカテゴリをプロファイルの設定に戻しますか？他のカテゴリやセーブデータは変更されません。</string>
+    <string name="editor_inherit">プロファイルの値を使いますか？</string>
+    <string name="editor_inherited">プロファイルの値を使用中です。ゲームの設定で個別に変更できます。</string>
+    <string name="editor_from_game">ゲームの設定からプロファイルを作成</string>
+    <string name="editor_from_pad">基本プロファイルのキー配列を使う</string>
+    <string name="editor_color">背景色</string>
+    <string name="editor_hex">16進数で6桁入力してください。</string>
+</resources>

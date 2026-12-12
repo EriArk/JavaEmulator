@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_save_and_exit">Сохранить и выйти</string>
+    <string name="game_button_style">Стиль кнопок</string>
+    <string-array name="game_button_styles"><item>Обычный</item><item>Минималистичный</item></string-array>
+    <string name="edit_extra">Дополнительно</string>
+    <string name="edit_direction">Управление движением</string>
+    <string name="edit_round">Круглый джойстик</string>
+    <string name="edit_virtual_right">Правый виртуальный стик</string>
+    <string name="edit_off">Выкл.</string>
+    <string name="edit_on">Вкл.</string>
+    <string name="edit_target">Настроить</string>
+    <string name="edit_group">Блок кнопок</string>
+    <string name="edit_single">Отдельная кнопка</string>
+    <string name="edit_needs_pad">Чтобы добавить кнопки, выберите раскладку «Геймпад».</string>
+    <string name="edit_add">Добавить кнопку</string>
+    <string name="edit_extra_button">Дополнительная кнопка</string>
+    <string name="edit_key">Клавиша</string>
+    <string name="edit_label">Надпись · %1$s</string>
+    <string name="edit_label_hint">Оставьте поле пустым для названия клавиши</string>
+    <string name="edit_remove">Удалить кнопку</string>
+    <string name="edit_drag">Перетаскивайте кнопки на макете. Для каждой ориентации сохраняются свои размеры и позиции. Можно добавить до %1$d кнопок. Верхний край занят меню игры.</string>
+    <string name="edit_output">Вывод · %1$s</string>
+    <string name="edit_mapped">Назначенные клавиши</string>
+    <string name="edit_axes">Аналоговые оси</string>
+    <string name="edit_dead">Мёртвая зона · %1$s</string>
+    <string name="edit_screen_button">Экранная кнопка</string>
+    <string name="edit_sends">Действие</string>
+    <string name="edit_action">Действие платформы</string>
+    <string name="edit_show">Показывать кнопку</string>
+    <string name="edit_move">Двигать клавиши</string>
+    <string name="edit_resize">Размер групп</string>
+    <string name="edit_visible">Видимые клавиши</string>
+    <string name="edit_platform">Платформа</string>
+    <string name="edit_platform_buttons">Кнопки платформы</string>
+    <string name="edit_buttons_only">Только кнопки</string>
+    <string name="edit_crank">Управление рукояткой</string>
+    <string name="edit_legacy">Общая классическая клавиатура</string>
+    <string name="edit_legacy_help">Показаны поддерживаемые клавиши. Клавиши Sony Ericsson A/B доступны в Java ME.</string>
+    <string name="edit_own_keys">У платформы свои кнопки. Телефонная клавиатура останется в профиле.</string>
+    <string name="edit_linked">Связано игр: %1$d. Настройки игры имеют приоритет. Другие категории профилей независимы.</string>
+    <string name="edit_save">Сохранить общие настройки</string>
+    <string name="edit_save_help">Связано игр: %1$d. Изменения применятся при следующем запуске. Индивидуальные настройки сохранятся.</string>
+    <string name="edit_matrix">Светодиодная матрица</string>
+    <string name="edit_matrix_color">PewPew Lite · четыре цвета</string>
+    <string name="edit_matrix_red">PewPew 10 · красный</string>
+    <string name="game_nokia_gesture_keys">Жесты Nokia: смахивание крестовиной, нажатие и удержание OK</string>
+    <string-array name="compact_game_bar_modes">
+        <item>Выкл.</item>
+        <item>Поверх игры</item>
+        <item>Над игрой</item>
+    </string-array>
+    <string name="edit_phone">Телефонная клавиатура</string>
+    <string name="edit_two">Портативка с двумя кнопками</string>
+    <string name="edit_palm_nav">Palm · навигация</string>
+    <string name="edit_palm_page">Palm · листание</string>
+    <string name="editor_choose_zip">Выбрать ZIP с играми</string>
+    <string name="editor_choose_pdx">Выбрать папку .pdx</string>
+    <string name="editor_piece_update">Скачать обновление 1.20 с сайта Aquaplus</string>
+    <string name="editor_graphics">Профили графики</string>
+    <string name="editor_touch">Профили сенсорного управления</string>
+    <string name="editor_pad">Профили геймпада</string>
+    <string name="editor_base">Базовый профиль</string>
+    <string name="editor_own">Для этой игры</string>
+    <string name="editor_keep">При выборе профиля сохраняются настройки игры. Выберите настройку, чтобы вернуть значение из профиля.</string>
+    <string name="editor_reset">Сбросить настройки этой игры</string>
+    <string name="editor_reset_help">Применить значения из профиля к этой категории? Остальные категории и сохранения не изменятся.</string>
+    <string name="editor_inherit">Взять значение из профиля?</string>
+    <string name="editor_inherited">Используется значение профиля. Его можно изменить в настройках игры.</string>
+    <string name="editor_from_game">Создать профиль из настроек игры</string>
+    <string name="editor_from_pad">Взять клавиатуру из базового профиля</string>
+    <string name="editor_color">Цвет фона</string>
+    <string name="editor_hex">Введите шесть шестнадцатеричных цифр.</string>
+</resources>
