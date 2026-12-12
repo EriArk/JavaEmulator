@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>@TITLE@</title>
+<style>
+*{margin:0;touch-action:none;user-select:none}
+body{background:#091322;display:flex;align-items:center;justify-content:center;height:100vh}
+canvas{width:min(100vw,80vh);height:auto}
+</style>
+<canvas width="640" height="800"></canvas>
+<script>
+'use strict';
+const screenEl=document.querySelector('canvas'), g=screenEl.getContext('2d');
+g.scale(2,2);
+const gold='#ffcb5a',mint='#50ecc5',pink='#ff678b',sky='#65afff',ice='#e3f2ff',navy='#142b46';
+let cursor=12, score=0, end='', hint='', theme=mint;
+function rect(x,y,w,h,c,r=5){
+  g.beginPath();g.fillStyle=c;
+  if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);
+  g.fill();
+}
+function dot(x,y,r,c){g.beginPath();g.fillStyle=c;g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function text(t,x,y,c,size=18,align='center'){
+  g.textAlign=align;g.font='bold '+size+'px sans-serif';g.fillStyle=c;g.fillText(t,x,y);
+}
+const X=i=>40+i%5*60,Y=i=>86+Math.floor(i/5)*60;
+function step(i,dx,dy){
+  let x=i%5+dx,y=Math.floor(i/5)+dy;
+  return x<0||x>=5||y<0||y>=5?i:x+y*5;
+}
+function each(paint){for(let i=0;i<25;i++)paint(i,X(i),Y(i))}
+function render(){
+  rect(0,0,320,400,'#091322',0);
+  rect(12,17,5,22,theme);
+  text(document.title,25,36,ice,23,'left');text(score,305,36,theme,21,'right');
+  each((i,x,y)=>rect(x-28,y-28,56,56,i===cursor?theme:navy,9));
+  rect(X(cursor)-25,Y(cursor)-25,50,50,'#203754',7);
+  draw();
+  text(end||hint,160,381,end?gold:ice,15);
+}
+function act(dx,dy,tile){
+  if(end){if(tile!=null){end='';reset()}}
+  else move(dx,dy,tile);
+  render();
+}
+document.addEventListener('keydown',e=>{
+  const d={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]}[e.keyCode];
+  if(d){e.preventDefault();act(...d,null)}
+  if([13,32,90].includes(e.keyCode)&&!e.repeat)act(0,0,cursor);
+});
+function tap(e){
+  e.preventDefault();
+  const b=screenEl.getBoundingClientRect(),p=e.touches?e.touches[0]:e;
+  let x=Math.floor(((p.clientX-b.left)*320/b.width-10)/60),y=Math.floor(((p.clientY-b.top)*400/b.height-56)/60);
+  if(end||y>=5){act(0,0,cursor);return}
+  if(x>=0&&x<5&&y>=0)act(0,0,x+y*5);
+}
+screenEl.addEventListener('touchstart',tap,{passive:false});
+screenEl.addEventListener('mousedown',tap);
+function aim(tile){
+  const dx=tile%5-cursor%5,dy=Math.floor(tile/5)-Math.floor(cursor/5);
+  return Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)];
+}
+</script>
+<script src="game.js"></script>
+<script>reset();render()</script>

@@ -92,3 +92,13 @@ test-games/sudoku-j2me/*.zip -text
 /archive/games/*/LICENSE text eol=lf
 /archive/games/*/*.uf2 binary
 /archive/games/*/*.mkcd-arcade binary
+/archive/games/*/*.ipk binary
+/archive/games/*/*.wgt binary
+/archive/games/*/*.bar binary
+/archive/games/*/*.jar binary
+/archive/games/*/*.inc text eol=lf
+/archive/games/*/game.js text eol=lf
+/archive/games/microkit/pocket.html text eol=lf
+/archive/games/pew-*/*.py -text
+/archive/games/coral-shift/main.py text eol=lf
+/archive/games/firefly/main.py text eol=lf
