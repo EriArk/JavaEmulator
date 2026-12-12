@@ -770,13 +770,8 @@ public final class ArchiveActivity extends AppCompatActivity {
     }
 
     private void featuredTours(JSONObject model) throws JSONException {
-        List<JSONObject> choices = new ArrayList<>(guidedTours.tours.values());
-        JSONObject japanesePhones = guidedTours.tours.get("tour-07");
-        choices.remove(japanesePhones);
-        Collections.shuffle(choices, new Random(featureSeed));
-        choices.add(0, japanesePhones);
         JSONArray slides = new JSONArray();
-        for (JSONObject tour : choices.subList(0, Math.min(6, choices.size()))) {
+        for (JSONObject tour : guidedTours.featured(featureSeed)) {
             JSONObject card = tourCard(tour);
             String id = card.getString("id");
             gallery.route("feature-" + id, () -> featuredTour = id);

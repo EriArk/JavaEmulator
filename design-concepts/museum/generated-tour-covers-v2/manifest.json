@@ -308,8 +308,8 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "point_left",
-        "width": 236
+        "pose": "read",
+        "width": 304
       }
     },
     {
@@ -343,8 +343,8 @@
       ],
       "overlay": {
         "edge": "left",
-        "pose": "think",
-        "width": 214
+        "pose": "welcome",
+        "width": 320
       }
     },
     {
@@ -379,7 +379,7 @@
       "overlay": {
         "edge": "right",
         "pose": "point_left",
-        "width": 248
+        "width": 344
       }
     },
     {
@@ -413,8 +413,8 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "read",
-        "width": 278
+        "pose": "think",
+        "width": 336
       }
     },
     {
@@ -449,7 +449,7 @@
       "overlay": {
         "edge": "left",
         "pose": "point_right",
-        "width": 215
+        "width": 304
       }
     },
     {
@@ -483,8 +483,8 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "point_left",
-        "width": 228
+        "pose": "delighted",
+        "width": 312
       }
     },
     {
@@ -519,7 +519,7 @@
       "overlay": {
         "edge": "right",
         "pose": "point_left",
-        "width": 268
+        "width": 360
       }
     },
     {
@@ -554,7 +554,7 @@
       "overlay": {
         "edge": "right",
         "pose": "delighted",
-        "width": 278
+        "width": 336
       }
     },
     {
@@ -589,7 +589,7 @@
       "overlay": {
         "edge": "left",
         "pose": "welcome",
-        "width": 278
+        "width": 336
       }
     },
     {
@@ -624,7 +624,7 @@
       "overlay": {
         "edge": "right",
         "pose": "think",
-        "width": 278
+        "width": 360
       }
     },
     {
@@ -659,7 +659,7 @@
       "overlay": {
         "edge": "right",
         "pose": "read",
-        "width": 278
+        "width": 360
       }
     },
     {
@@ -694,7 +694,7 @@
       "overlay": {
         "edge": "left",
         "pose": "point_right",
-        "width": 271
+        "width": 360
       }
     },
     {
@@ -729,7 +729,7 @@
       "overlay": {
         "edge": "right",
         "pose": "think",
-        "width": 248
+        "width": 344
       }
     },
     {
@@ -770,43 +770,43 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "point_left",
-        "width": 278
+        "pose": "delighted",
+        "width": 360
       }
     },
     {
       "id": "tour-15",
       "file": "museum_tour_15.webp",
       "group": "03-alternative-futures",
-      "sha256": "0a5f6ccdbe00f7c1b929e73800e7b64702a5dc1a6b69052dd637bae52a985299",
+      "sha256": "8276a5e05404b1bc4b4147006d3a098cb8fd48c96adaebe5fd6c58a83e59b764",
       "accent": "#8f3b50",
       "objects": [
         [
           "gamecom",
-          263,
-          204,
-          426,
+          322,
+          171,
+          410,
           -12
         ],
         [
           "zodiac",
-          599,
-          274,
-          431,
+          717,
+          269,
+          404,
           9
         ],
         [
           "gizmondo",
-          343,
-          467,
-          444,
+          514,
+          471,
+          437,
           -4
         ]
       ],
       "overlay": {
-        "edge": "right",
-        "pose": "delighted",
-        "width": 214
+        "edge": "left",
+        "pose": "welcome",
+        "width": 360
       }
     },
     {
@@ -840,8 +840,8 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "point_left",
-        "width": 278
+        "pose": "read",
+        "width": 344
       }
     },
     {
@@ -876,7 +876,7 @@
       "overlay": {
         "edge": "left",
         "pose": "point_right",
-        "width": 278
+        "width": 360
       }
     },
     {
@@ -903,8 +903,8 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "delighted",
-        "width": 229
+        "pose": "point_left",
+        "width": 336
       }
     },
     {
@@ -938,8 +938,8 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "think",
-        "width": 261
+        "pose": "delighted",
+        "width": 336
       }
     },
     {
@@ -966,8 +966,8 @@
       ],
       "overlay": {
         "edge": "left",
-        "pose": "read",
-        "width": 278
+        "pose": "welcome",
+        "width": 360
       }
     },
     {
@@ -1002,7 +1002,7 @@
       "overlay": {
         "edge": "right",
         "pose": "think",
-        "width": 278
+        "width": 336
       }
     },
     {
@@ -1037,7 +1037,7 @@
       "overlay": {
         "edge": "left",
         "pose": "point_right",
-        "width": 272
+        "width": 360
       }
     },
     {
@@ -1071,8 +1071,8 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "delighted",
-        "width": 278
+        "pose": "read",
+        "width": 336
       }
     },
     {
@@ -1107,7 +1107,7 @@
       "overlay": {
         "edge": "right",
         "pose": "point_left",
-        "width": 211
+        "width": 304
       }
     },
     {
@@ -1141,8 +1141,8 @@
       ],
       "overlay": {
         "edge": "left",
-        "pose": "read",
-        "width": 257
+        "pose": "welcome",
+        "width": 360
       }
     },
     {
@@ -1170,7 +1170,7 @@
       "overlay": {
         "edge": "right",
         "pose": "point_left",
-        "width": 272
+        "width": 360
       }
     },
     {
@@ -1197,8 +1197,8 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "read",
-        "width": 227
+        "pose": "think",
+        "width": 304
       }
     },
     {
@@ -1233,7 +1233,7 @@
       "overlay": {
         "edge": "right",
         "pose": "delighted",
-        "width": 268
+        "width": 352
       }
     },
     {
@@ -1253,8 +1253,8 @@
       ],
       "overlay": {
         "edge": "left",
-        "pose": "delighted",
-        "width": 278
+        "pose": "point_right",
+        "width": 360
       }
     },
     {
@@ -1289,42 +1289,42 @@
       "overlay": {
         "edge": "right",
         "pose": "read",
-        "width": 278
+        "width": 360
       }
     },
     {
       "id": "tour-31",
       "file": "museum_tour_31.webp",
       "group": "06-games-against-the-odds",
-      "sha256": "4696fb7af0940b4ffc4fbe024e74dd9044323b88ac6823a8dd91cd088756e540",
+      "sha256": "68ec9e61274a56f00527db804146e6fe830c92a4a8324eb965633e8ebe7093fb",
       "accent": "#387b79",
       "objects": [
         [
           "casio",
-          145,
-          316,
-          415,
+          345,
+          302,
+          398,
           -6
         ],
         [
           "prizm",
-          392,
+          581,
           314,
           456,
           0
         ],
         [
           "nspire",
-          636,
+          821,
           309,
           414,
           6
         ]
       ],
       "overlay": {
-        "edge": "right",
-        "pose": "think",
-        "width": 230
+        "edge": "left",
+        "pose": "point_right",
+        "width": 352
       }
     },
     {
@@ -1351,8 +1351,8 @@
       ],
       "overlay": {
         "edge": "left",
-        "pose": "point_right",
-        "width": 278
+        "pose": "welcome",
+        "width": 360
       }
     },
     {
@@ -1387,7 +1387,7 @@
       "overlay": {
         "edge": "right",
         "pose": "point_left",
-        "width": 272
+        "width": 360
       }
     },
     {
@@ -1422,7 +1422,7 @@
       "overlay": {
         "edge": "left",
         "pose": "think",
-        "width": 238
+        "width": 336
       }
     },
     {
@@ -1457,7 +1457,7 @@
       "overlay": {
         "edge": "right",
         "pose": "delighted",
-        "width": 265
+        "width": 336
       }
     },
     {
@@ -1498,8 +1498,8 @@
       ],
       "overlay": {
         "edge": "right",
-        "pose": "think",
-        "width": 278
+        "pose": "read",
+        "width": 352
       }
     }
   ]

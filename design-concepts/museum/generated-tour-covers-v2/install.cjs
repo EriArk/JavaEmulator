@@ -20,14 +20,20 @@ async function install(){
   assert.equal(new Set(covers.map(i=>i.sha256)).size,36)
   const ids=json('archive/guided-tours/catalog.json').tours.map(t=>t.id)
   assert.deepEqual(covers.map(c=>c.id),ids)
-  for(const {id,overlay,...item} of covers){
+  const groups=new Map()
+  for(const {id,group,overlay,...item} of covers){
+    if(!groups.has(group)) groups.set(group,[])
+    groups.get(group).push(overlay.pose)
     assert.equal(item.file,'museum_'+id.replace('-','_')+'.webp')
     assert(sprites.some(s=>s.id===overlay.pose))
-    assert(overlay.width>=200 && overlay.width<=278)
+    assert(overlay.width>=296 && overlay.width<=360)
     assert(!overlay.pose.startsWith('point_') || overlay.pose!=='point_'+overlay.edge)
     await verify(proofs,item,960,640)
     layout[id]=overlay
   }
+  const rows=[...groups.values()]
+  assert.equal(new Set(rows.map(row=>row[0])).size,6)
+  for(const row of rows) assert.equal(new Set(row).size,row.length)
   for(const sprite of sprites) await verify(poses,sprite,512,512)
   assert.equal(assets.size,42)
   assets.set(slots,Buffer.from(JSON.stringify(layout,null,2)+'\n'))

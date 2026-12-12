@@ -43,6 +43,23 @@ async function device(key) {
   }
   return cache.get(key)
 }
+// Measure the sprite itself. Empty corners need not shrink the guide.
+// Limit incidental edge overlap to less than 1% of each device silhouette.
+async function guideWidth(pose,side,objects) {
+  const sprite=await loadImage('design-concepts/museum/mascot-poses/museum_guide_'+pose+'.webp')
+  const layer=createCanvas(960,640).getContext('2d')
+  for(let size=360;size>=296;size-=8){
+    layer.clearRect(0,0,960,640)
+    layer.drawImage(sprite,side==='L'?0:960-size,640-size,size,size)
+    const pixels=layer.getImageData(0,0,960,640).data
+    if(objects.every(indices=>{
+      let overlap=0
+      for(const i of indices) if(pixels[i]>80) overlap++
+      return overlap < indices.length*.009
+    })) return size
+  }
+  throw Error('Reposition the devices to make room for '+pose)
+}
 async function print() {
   const paper=await loadImage(out+'/paper.png')
   assert.equal(layouts.length,36);assert.equal(tours.length,36)
@@ -62,7 +79,9 @@ async function print() {
     ctx.drawImage(paper,0,0,960,640)
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1
     const art=createCanvas(960,640), a=art.getContext('2d')
+    const silhouettes=[]
     for(const [key,x,y,length,angle] of objects){
+      a.clearRect(0,0,960,640)
       const img=await device(key), scale=length/Math.max(img.width,img.height)
       const w=img.width*scale,h=img.height*scale
       for(const surface of [ctx,a]){
@@ -72,16 +91,12 @@ async function print() {
         }
         surface.drawImage(img,-w/2,-h/2,w,h);surface.restore()
       }
+      const mask=a.getImageData(0,0,960,640).data, indices=[]
+      for(let p=3;p<mask.length;p+=4) if(mask[p]>80) indices.push(p)
+      assert(indices.length,key)
+      silhouettes.push(indices)
     }
-    // A square anchored to the bottom corner may grow only into clear paper.
-    const mask=a.getImageData(0,0,960,640).data
-    let size=278,margin=640
-    for(let p=3;p<mask.length;p+=4)if(mask[p]>20){
-      const x=(p>>2)%960,y=Math.floor((p>>2)/960)
-      margin=Math.min(margin,x,y,959-x,639-y)
-      size=Math.min(size,Math.max(side==='L'?x:959-x,639-y)-12)
-    }
-    if(margin<12 || size<200) console.warn(id,'margin',margin,'safe',size)
+    const size=await guideWidth(pose,side,silhouettes)
     const overlay={edge:side==='L'?'left':'right',pose,width:size}
     const data=ctx.canvas.toBuffer('image/webp',90)
     fs.writeFileSync(out+'/'+file,data)

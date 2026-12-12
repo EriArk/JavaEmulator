@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## Modern Museum tour artwork (2026-12-12)
 
-[All 36 tour covers](../design-concepts/museum/generated-tour-covers-v2/contact-sheet.webp) now use credited device illustrations. The existing guide switch controls six separate owner-supplied poses on the carousel and tour cards. Titles, progress and the reader are independent of the artwork. [Artwork sources](../design-concepts/museum/tour-covers.md) · [Retroid checks and screenshots](checks/2026-12-12-tour-covers.md). Public source and local combined tester only. No public APK or server catalogue change.
+[All 36 tour covers](../design-concepts/museum/generated-tour-covers-v2/contact-sheet.webp) now use credited device illustrations. The existing guide switch controls six separate owner-supplied poses on the carousel and tour cards. The larger guide uses each pose once per group and avoids consecutive repeats in the carousel. Titles, progress and the reader are independent of the artwork. [Artwork sources](../design-concepts/museum/tour-covers.md) · [Retroid checks and screenshots](checks/2026-12-12-tour-covers.md). Public source and local combined tester only. No public APK or server catalogue change.
 
 ## Playable Museum catalogue (2026-12-12)
 

@@ -18,9 +18,10 @@ function tourArt(item) {
     const guide = picture(item.pose);
     guide.className = 'tour-guide';
     guide.style[item.edge] = '0';
-    guide.style.width = (item.width / 960 * 100) + '%';
+    guide.style.width = item.pose === item.fallback ? '20%' : (item.width / 960 * 100) + '%';
     guide.onerror = () => {
       guide.onerror = () => guide.remove();
+      guide.style.width = '20%';
       guide.src = 'art/' + item.fallback;
     };
     print.append(guide);

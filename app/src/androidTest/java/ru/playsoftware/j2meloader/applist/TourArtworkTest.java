@@ -17,6 +17,7 @@ import org.json.JSONObject;
 import org.junit.Test;
 import java.io.FileOutputStream;
 import java.util.HashSet;
+import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import static org.junit.Assert.*;
@@ -42,6 +43,24 @@ public class TourArtworkTest {
         }
         assertEquals(36, prints.size());
         assertEquals(6, poses.size());
+
+        HashSet<String> featured = new HashSet<>();
+        for (int seed = 0; seed < 256; seed++) {
+            List<JSONObject> slides = tours.featured(seed);
+            assertEquals(6, slides.size());
+            assertEquals("tour-07", slides.get(0).getString("id"));
+            assertEquals(6, new HashSet<>(slides).size());
+            for (int i = 0; i < slides.size(); i++) {
+                String id = slides.get(i).getString("id");
+                featured.add(id);
+                for (int step = 1; step <= 2; step++) {
+                    String next = slides.get((i + step) % slides.size()).getString("id");
+                    assertNotEquals(tours.coverLayout.getJSONObject(id).getString("pose"),
+                            tours.coverLayout.getJSONObject(next).getString("pose"));
+                }
+            }
+        }
+        assertEquals(tours.tours.keySet(), featured);
     }
 
     private void checkBounds(int id, int w, int h) {
