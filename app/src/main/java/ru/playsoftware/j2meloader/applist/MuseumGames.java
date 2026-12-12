@@ -76,7 +76,7 @@ final class MuseumGames implements DefaultLifecycleObserver {
             List<AppItem> games = new ArrayList<>();
             try {
                 ArchiveCatalogue data = new ArchiveCatalogue(host);
-                if (shelf > 2 && LibraryNavigation.available(shelf)) games.addAll(ExternalLibrary.readPlatform(host, shelf));
+                if (LibraryNavigation.usesExternalLibrary(shelf)) games.addAll(ExternalLibrary.readPlatform(host, shelf));
                 host.runOnUiThread(() -> {
                     if (host.isDestroyed()) return;
                     catalogue = data;

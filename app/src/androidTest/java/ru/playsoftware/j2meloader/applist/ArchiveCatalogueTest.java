@@ -22,6 +22,13 @@ public class ArchiveCatalogueTest {
     }
     private interface Attempt { void run() throws Exception; }
 
+    @Test public void carrierGamesUseTheInstalledAppRepository() {
+        for (int id : new int[]{1, 2, 33, 34, 50, 51})
+            assertFalse("repository shelf " + id, LibraryNavigation.usesExternalLibrary(id));
+        for (int id : new int[]{3, 18, 19, 31, 35, 45, 81})
+            assertEquals("engine shelf " + id, LibraryNavigation.available(id), LibraryNavigation.usesExternalLibrary(id));
+    }
+
     // Manual maintainer check. A signed release candidate can be tested before server promotion.
     @Test public void verifyStagedCatalogueOnTester() throws Exception {
         String url = InstrumentationRegistry.getArguments().getString("stagedCatalogue");

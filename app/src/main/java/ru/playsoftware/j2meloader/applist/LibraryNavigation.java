@@ -2,6 +2,9 @@ package ru.playsoftware.j2meloader.applist;
 
 import android.content.SharedPreferences;
 import ru.playsoftware.j2meloader.BuildConfig;
+import ru.playsoftware.j2meloader.catalog.DojaPackages;
+import ru.playsoftware.j2meloader.catalog.EzplusPackages;
+import ru.playsoftware.j2meloader.catalog.JskyPackages;
 
 /** Versioned library preferences. Never rewrites game identities or engine settings. */
 final class LibraryNavigation {
@@ -20,6 +23,12 @@ final class LibraryNavigation {
         }
     }
     static int platform(int value) { return value >= 1 && value < LibraryQuery.PLATFORMS.length ? value : 1; }
+    /** Java carrier shelves share the app repository even though their IDs follow handhelds. */
+    static boolean usesExternalLibrary(int id) {
+        return id > 2 && id != JskyPackages.SHELF && id != EzplusPackages.SHELF
+                && id != DojaPackages.SHELF && id != DojaPackages.STAR_SHELF && available(id);
+    }
+
     static boolean available(int id) {
         return id == 1 || id == 2 || ((id == 3 || id == 4) && BuildConfig.SYMBIAN_EXPERIMENT)
                 || (id == 5 && BuildConfig.WIPI_PROBE) || ((id == 6 || id == 7) && BuildConfig.DINGOO_PROBE)

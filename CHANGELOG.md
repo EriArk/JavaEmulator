@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Twenty more games for ten Museum platforms
+
+**Public source and local combined tester.** Added two games each for PewPew / Lite, Thumby Color, Palm webOS, Firefox OS, BlackBerry 10, Tizen Mobile, J-SKY, Star i-appli, DoJa and KDDI EZplus. Fixed a lookup error that could hide Play and Install across the Archive when Japanese carrier games were listed. The Museum also recognises installed copies of those games. [Game list and startup checks](docs/checks/2026-12-12-ten-shelves.md). Revision 13 is staged only.
+
 ## 2026-12-12 — Museum and Archive games on demand
 
 **Public source and local combined tester.** Games download when selected. Signed catalogue updates can add titles, translations, thumbnails and verified galleries for existing engines without replacing the APK. Returning from Downloads now refreshes Play on handheld game pages and in the list. Added Memory and Space Destroyer for MakeCode Arcade, DockPush and SwitchRail for Gamebuino META, BatBay and GemTrail for Tiny Arcade, and InkTide and OrbitStop for PicoSystem. [Retroid delivery checks](docs/checks/2026-12-12-archive-on-demand.md).

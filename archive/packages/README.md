@@ -4,6 +4,8 @@ The Android client loads the signed baseline without a network connection. The l
 
 ## Playable Museum coverage
 
+**Revision 13 compatibility.** Before promoting a catalogue with J-SKY, Star i-appli, DoJa or KDDI EZplus games, make sure recipients have the shared app repository lookup fix. Older clients can lose Play and Install across the Archive when they try to index these games as external handhelds. Keep a compatible catalogue available to them.
+
 The [candidate list](MUSEUM_GAME_CANDIDATES.md) records rights and engineering work in progress. The [generated inventory](museum-coverage.json) matches signed games to stable shelf and exhibit IDs. Its build flags refer to the platform registry. They do not indicate that a particular public APK has received these editions. The deficit is computed per shelf so an extra game for Java ME cannot fill a missing slot elsewhere.
 
 Keep each package and its LICENSE under `archive/games/<last ID component>/` (the original Sudoku JAR remains in `test-games/sudoku-j2me/`). Set `"delivery": "remote"` on every game. The APK carries the signed baseline and notices. Gradle checks the package digests and excludes the games. The Archive downloads a package only when requested. Existing library entries remain playable independently of catalogue updates.

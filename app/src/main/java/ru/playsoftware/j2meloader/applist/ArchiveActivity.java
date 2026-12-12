@@ -1198,11 +1198,11 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (catalogue == null) return;
         external = null;
         Set<Integer> platforms = new HashSet<>();
-        if (getIntent().getBooleanExtra("fromExhibit", false) && shelfFilter > 2 && LibraryNavigation.available(shelfFilter))
+        if (getIntent().getBooleanExtra("fromExhibit", false) && LibraryNavigation.usesExternalLibrary(shelfFilter))
             platforms.add(shelfFilter);
         for (JSONObject game : catalogue.games) {
             int shelf = game.optInt("platform");
-            if (shelf > 2 && LibraryNavigation.available(shelf)) platforms.add(shelf);
+            if (LibraryNavigation.usesExternalLibrary(shelf)) platforms.add(shelf);
         }
         worker.execute(() -> {
             List<AppItem> items = new ArrayList<>();
