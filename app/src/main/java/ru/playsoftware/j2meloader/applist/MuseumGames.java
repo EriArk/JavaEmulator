@@ -166,7 +166,7 @@ final class MuseumGames implements DefaultLifecycleObserver {
             else if (game != null) transfer(key, game);
         });
         rows.put(new JSONObject().put("id",id).put("title",title).put("detail",detail)
-                .put("icon",game == null).put("art",view.image(art)).put("label",label).put("enabled",enabled));
+                .put("cover",view.cover(game)).put("icon",game == null).put("art",view.image(art)).put("label",label).put("enabled",enabled));
     }
 
     private void play(String key) {

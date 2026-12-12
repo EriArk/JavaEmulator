@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 10,
+  "version": 12,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -24,7 +24,8 @@
         "de": "Fülle das 9×9-Gitter so aus, dass jede Ziffer in jeder Zeile, Spalte und jedem Block nur einmal vorkommt.",
         "ja": "9×9のマスを埋め、各行・列・ブロックに同じ数字が重ならないようにします。",
         "zh-CN": "填满九宫格，每行、每列和每个小方块里的数字都不能重复。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "abyssme.pocket-lights",
@@ -48,7 +49,8 @@
         "de": "Schalte alle sechzehn Lichter aus. Jeder Druck schaltet ein Licht und seine direkten Nachbarn um.",
         "ja": "16個のライトをすべて消します。押すとそのライトと上下左右のライトが切り替わります。",
         "zh-CN": "熄灭全部十六盏灯。每按一次，就会切换这盏灯及其上下左右相邻灯的状态。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "beepydev.donut-clicker",
@@ -72,7 +74,8 @@
         "de": "Sammle Donuts per Klick. Gib sie für mehr Donuts pro Klick aus oder lass sie mit Upgrades jede Sekunde wachsen.",
         "ja": "クリックしてドーナツを集めます。強化に使うと、クリックで得る量を増やしたり、毎秒自動でドーナツを獲得したりできます。",
         "zh-CN": "点击收集甜甜圈，再用它们升级，让每次点击收获更多，或每秒自动获得甜甜圈。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "agneay.retro-snake",
@@ -96,7 +99,8 @@
         "pt-BR": "Use o direcional para pegar maçãs. A cada mordida a cauda cresce e sobra menos espaço para virar.",
         "ja": "十字キーでリンゴを追おう。食べるたびにしっぽが伸び、曲がるのが難しくなる。",
         "zh-CN": "用方向键追逐苹果。每吃一口，尾巴就会变长，转弯也更难。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "agneay.lost-keep",
@@ -120,7 +124,8 @@
         "pt-BR": "Procure pistas nas ruínas e devolva a gema à torre. Escolha as ações pelo menu.",
         "ja": "砦の廃墟で手がかりを探し、塔の宝石を取り戻そう。操作はメニューから選べる。",
         "zh-CN": "在城堡废墟中寻找线索，找回塔上的宝石。从菜单选择行动，无需打字。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "abyssme.beacon-run",
@@ -144,7 +149,8 @@
         "pt-BR": "Passe com a lancha entre as luzes verdes. Use 4 e 6 para mudar de faixa e 5 para iniciar ou pausar.",
         "ja": "夜の海で緑の灯りの間を抜けよう。4と6で進路を変え、5で開始・一時停止。",
         "zh-CN": "驾驶快艇穿过夜色中的绿灯。按4和6换道，按5开始或暂停。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "tinycircuits.annelid",
@@ -193,7 +199,8 @@
         "pt-BR": "Mova a cesta para os lados. Pegue estrelas e evite quadrados.",
         "ja": "左右にかごを動かして星を集めよう。四角はよけてね。",
         "zh-CN": "左右移动篮子，接住星星，避开方块。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "abyssme.step-tower",
@@ -217,7 +224,8 @@
         "pt-BR": "Aperte A para soltar cada andar. As pontas que sobrarem vão cair.",
         "ja": "Aでフロアを落とそう。はみ出した部分は崩れるよ。",
         "zh-CN": "按 A 放下楼层，超出塔身的部分会掉落。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "abyssme.lamp-grid",
@@ -241,7 +249,8 @@
         "pt-BR": "Apague todas as luzes. A alterna as luzes em cruz e B reinicia a fase.",
         "ja": "すべての明かりを消そう。Aで十字に切り替え、Bでやり直し。",
         "zh-CN": "熄灭所有灯。按 A 切换十字范围内的灯，按 B 重置。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "abyssme.moon-vault",
@@ -265,7 +274,8 @@
         "pt-BR": "Aperte A para começar e pular as pedras. Depois de seis saltos o ritmo aumenta.",
         "ja": "Aでスタートして岩を飛び越えよう。6回跳ぶと加速するよ。",
         "zh-CN": "按 A 开始并跳过岩石。六次跳跃后速度会加快。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "abyssme.prism-pass",
@@ -289,7 +299,8 @@
         "pt-BR": "Aperte A e voe para cima e para baixo pelos portais de neon.",
         "ja": "Aで出発。上下に動いてネオンのゲートを抜けよう。",
         "zh-CN": "按 A 起飞，上下移动穿过霓虹门。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "abyssme.petal-pairs",
@@ -313,7 +324,8 @@
         "pt-BR": "Ache seis pares pelas cores e pontos. Escolha no direcional e vire com A.",
         "ja": "色と点の数で6組のペアを探そう。十字キーで選び、Aでめくる。",
         "zh-CN": "按颜色和点阵找出六对卡片。用方向键选择，按 A 翻牌。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "abyssme.tide-lock",
@@ -337,7 +349,8 @@
         "pt-BR": "Zarpe com A e gire a manivela para passar a âncora pelos vãos.",
         "ja": "Aで出航。クランクでいかりの高さを調整して隙間を通そう。",
         "zh-CN": "按 A 启航，转动摇柄让船锚穿过缺口。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "abyssme.sun-dial",
@@ -361,7 +374,8 @@
         "pt-BR": "Gire a manivela para alinhar o ponteiro ao arco. Confirme três direções com A.",
         "ja": "クランクで針を弧に合わせ、Aで3回方角を決めよう。",
         "zh-CN": "转动摇柄将指针对准圆弧，按 A 确认三个方向。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "makerclass.picoracer",
@@ -385,7 +399,8 @@
         "pt-BR": "Corra cinco voltas contra seu fantasma. Acelere com B e freie com A.",
         "ja": "自分のゴーストと5周勝負。Bで加速、Aでブレーキ。",
         "zh-CN": "和自己的幽灵车比五圈。按住 B 加速，按 A 刹车。"
-      }
+      },
+      "delivery": "remote"
     },
     {
       "id": "makerclass.picowing",
@@ -409,7 +424,312 @@
         "pt-BR": "Desvie dos aviões e segure A para manter a sequência.",
         "ja": "飛行機をよけながらAを長押ししてコンボをつなごう。",
         "zh-CN": "躲开来袭的飞机，按住 A 延续连击。"
-      }
+      },
+      "delivery": "remote"
+    },
+    {
+      "id": "microsoft.memory",
+      "platform": 36,
+      "version": "d33d588c5969",
+      "title": "Memory",
+      "author": "Microsoft",
+      "license": "MIT",
+      "source": "https://github.com/microsoft/pxt-arcade/blob/d33d588c5969b2d378dfbd071a603c3f067e2b13/docs/blocks-games/memory.md",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/memory/Memory.mkcd-arcade",
+      "file": "Memory.mkcd-arcade",
+      "size": 1844,
+      "sha256": "2f98e151492d45097721464acd5d3985ad9c3497347228a8448a8f1e1e434b2e",
+      "notice": "    MIT License\n\n    Copyright (c) Microsoft Corporation. All rights reserved.\n\n    Permission is hereby granted, free of charge, to any person obtaining a copy\n    of this software and associated documentation files (the \"Software\"), to deal\n    in the Software without restriction, including without limitation the rights\n    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n    copies of the Software, and to permit persons to whom the Software is\n    furnished to do so, subject to the following conditions:\n\n    The above copyright notice and this permission notice shall be included in all\n    copies or substantial portions of the Software.\n\n    THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n    SOFTWARE\n",
+      "description": {
+        "en": "Repeat the sequence with the D-pad and A.",
+        "ru": "Повтори последовательность крестовиной и кнопкой A.",
+        "de": "Wiederhole die Folge mit Steuerkreuz und A.",
+        "es": "Repite la secuencia con la cruceta y A.",
+        "fr": "Reproduis la séquence avec la croix et A.",
+        "pt-BR": "Repita a sequência com o direcional e A.",
+        "ja": "十字キーとAで順番を再現しよう。",
+        "zh-CN": "用方向键和 A 重复顺序。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAABgBAMAAAAnVGd6AAAALVBMVEX/////k8QAAAD/ISFcQGz/gTX/9gmkg58knKOH8v/lzcQAP62RRj143FKOLsTFFartAAAClklEQVRYw+3Yv2taQRwA8GuTyclzCUgp9JLypHYQjmx20QeRJFPDtVAydPGEt0VaH6hTprPp6OKWQKJy46NQ4aYagx3e1sUh+RfyN/R77yktpSTehYKU9wU9FL8f7ocnfr8I/YpHxDSiNLqG1gsUldcKdsA63S6U6QEM1AJIpwGgAFAYLAFEqUZQmdosQQNlCkgBEJtN1MCDT+GhAP4tjAHIQcZJf04iAVYOqFkCOSGO9ejU7YCcK0QXBN+3BDpur9ctEdLgdkt40dlRalQijvfYswJynZbfah0T5z25KFkBYiRORCAHfc6YFTAMVF4FTd6osrdWe3CiNHDOPc7rNkBeKXgEcrfGLY5BH2NA8gEhu1JyPrAC4thqyn7NagmLcF3XN85fueucAAmQAAmQAAmQAAnwfwNR8bG1w1hURLyc3IxNAf3kMlZlHwAKJ9fFsREQVy9XDIRDQvbDyWdaNALi6uVjtcr0P3gAylUjYF58+DADDYSUUkaNAM+5eE3IVO9BOwaoCbCoXq5BaH+3ABbVy48Q4pXNDObFR2V2M5u5AFxC/qHJDM4bEdBWe1/2poQUAdg2OYVF9TKdhOE+bOImrOFgbAAsqpdQn2MIb9CraFgaMIh/CMT10wY+y9gBbQx7QJ6lsnGDS8xbDMsCDr789hTyJZJIN7hyFSG6BoBzhJ9gANIplEJ13SGo9HomwNG8taabfaewhGGnpdTIAMBZibGEbyQ6jZp8oqP8ry0DoM8H/u0tIQzypR9toRgJAyDb51zCDN41YQ0ZQj4NocRXJkvA2QiQtRiQJ4EZkOUYb8DUPd5EKQB0thFA/Cz3zgjhnmQZ/Tog+b9/8I6fdQnX+Q2/tytzx12AU3h+f1dnla/zkvETDba0QvvIgVAAAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/memory/frames/01.png",
+          "size": 1049,
+          "sha256": "b6c3c682f145eb5548881302c457dc49d6c74de5116c795e09729c79c904ca28"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/memory/frames/02.png",
+          "size": 886,
+          "sha256": "25b932ba3c0c3ab390ad6d35249570115acf9806475674e884b4e61217d83461"
+        }
+      ]
+    },
+    {
+      "id": "microsoft.space-destroyer",
+      "platform": 36,
+      "version": "0642e6159d3f",
+      "title": "Space Destroyer",
+      "author": "Microsoft",
+      "license": "MIT",
+      "source": "https://github.com/microsoft/pxt-arcade/blob/0642e6159d3fdb652fb1465a0aff73c5b8188578/docs/blocks-games/space-destroyer.md",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/space-destroyer/SpaceDestroyer.zip",
+      "file": "SpaceDestroyer.zip",
+      "size": 909,
+      "sha256": "4be7c519f606141b9d5cd18fe36be31cfd2bc155924a7244d33f0007350a47f4",
+      "notice": "    MIT License\n\n    Copyright (c) Microsoft Corporation. All rights reserved.\n\n    Permission is hereby granted, free of charge, to any person obtaining a copy\n    of this software and associated documentation files (the \"Software\"), to deal\n    in the Software without restriction, including without limitation the rights\n    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n    copies of the Software, and to permit persons to whom the Software is\n    furnished to do so, subject to the following conditions:\n\n    The above copyright notice and this permission notice shall be included in all\n    copies or substantial portions of the Software.\n\n    THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n    SOFTWARE\n",
+      "description": {
+        "en": "Dodge asteroids and press A to fire.",
+        "ru": "Уклоняйся от астероидов и стреляй кнопкой A.",
+        "de": "Weiche Asteroiden aus und schieße mit A.",
+        "es": "Esquiva asteroides y dispara con A.",
+        "fr": "Évite les astéroïdes et tire avec A.",
+        "pt-BR": "Desvie dos asteroides e atire com A.",
+        "ja": "小惑星をよけてAで撃とう。",
+        "zh-CN": "躲开小行星，按 A 射击。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAABgBAMAAAAnVGd6AAAAMFBMVEX/////k8QAAAAcICT/ISFcQGz/gTXy9feHi44+R02OLsSkg58AP60knKPlzcSRRj0Gaf+xAAABY0lEQVRYw+3XMWrDMBQGYDUkB2hPYB5ocVIy+AKmCK8F47fYdMvetffoDQxe5E4FL85m8BF6gR4hdE+VDE0gboj0E1qD3mBN7+N/kg2WEIe6IcuKooiEUFMxi5XIprEbMFNJnKmVWZQ98LIHlAGUWU6AuwtHUDtEZMpxBNNpkNgg9pv4ugeAU9jVOWByEXB7VE4JXJquBEg2jwAAag0maGUKAfNwXbn0/wCS2twBCA4j6KLE9oDZpf9fvUgeOKpgct0EAQAMRbMBAgECcILB8oAHPPArIHWJASG1GJBTgQFFKzFgTjb/KkOnUDcgYFUe8IAHPDBaQHYY0HOfIgB3OTEAcEpc9Qjwvqh0BQB6XTMjI0jdnl4ubYA3zTktAKDSpDsJALKgsHkCACrK+/oDAWTdpIQAQzf80X3O9oD8HD2A78HDXydYogm+nkGAtxiwVMkGAaRJsNwAAPNWrR5BIDkPfAPgDVciTe2vkgAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/space-destroyer/frames/01.png",
+          "size": 702,
+          "sha256": "7dec1e0268566db34575b3d0221e4684188d45b852d78fc42426a2e37f98927e"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/space-destroyer/frames/02.png",
+          "size": 802,
+          "sha256": "98d4f3de38702ebb331d96558b88457961942113be9017a4a17ec2988d0574c0"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.dock-push",
+      "platform": 82,
+      "version": "1.0.0",
+      "title": "DockPush",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push/DockPush.bin",
+      "file": "DockPush.bin",
+      "size": 1342,
+      "sha256": "6050bfa9de4add5604f788cd0eb45a199338b1c5ccced2bdecd0f70b617d6dd4",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Push the crate onto the green square. B resets the level.",
+        "ru": "Толкни ящик на зелёную клетку. B начинает уровень заново.",
+        "de": "Schiebe die Kiste aufs grüne Feld. B startet den Level neu.",
+        "es": "Empuja la caja hasta la casilla verde. B reinicia el nivel.",
+        "fr": "Pousse la caisse sur la case verte. B relance le niveau.",
+        "pt-BR": "Empurre a caixa até a casa verde. B reinicia a fase.",
+        "ja": "箱を緑のマスに押そう。Bでやり直し。",
+        "zh-CN": "把箱子推到绿格，按 B 重试。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAABmBAMAAADxDYRnAAAAGFBMVEUAIEHm4sUgQEEA4gAA4sXmwgCkAEFBYUEaTQFQAAABIUlEQVRYw+2YbQqDMAyGoydobiCD/R/sCruCu8G8wq6/JunsUp2I9QvNixDS1semrSIvwAFUIACivxyC49zHIuZA3Q4wuQlp3EwAJzf4cQJIcgL4tgTAbR0Agp4BRgCsAwglAOXSvg4g3QWnc9mFtpzuLphMogurKiWGACpU/WMMYAADKMAqb+OddZtewijAg3Qpr7VXB8BhcQAiEqBpmlceoH5uBQhrkA+YvAZzAbY7B7ozAQwd5e3VX8KblfFFMoABzgdY6G1UYe8/GAYwwD4AJtNRJL4Z+WNisLXeGfll5GZyXrSGnPbVZgEESxC+Fp/T1iBbhRDtO7IH/8wAU8DvDHBECVMBwc3Ebgk4rgSeRFxE4IdCYtAOLWIuwHR6fQBb/6MjETV+mgAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push/frames/01.png",
+          "size": 363,
+          "sha256": "a7ed391e6f4bbef053d46a3f70d4963a011648a8063ed6fa93338fb9af36b926"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push/frames/02.png",
+          "size": 354,
+          "sha256": "eb05579e79388a21b17ce3d30b8496372d5317beb40bc2c0c845c98b4b2ecce9"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.switch-rail",
+      "platform": 82,
+      "version": "1.0.0",
+      "title": "SwitchRail",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail/SwitchRail.bin",
+      "file": "SwitchRail.bin",
+      "size": 1060,
+      "sha256": "8f92ee7a82226706a6f678a6426878a50c05a74ed1d0e46d9a3eb5c92239f2a5",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Press A to start. Switch tracks with up and down.",
+        "ru": "Нажми A и меняй путь стрелками вверх и вниз.",
+        "de": "Mit A starten, mit hoch und runter das Gleis wechseln.",
+        "es": "Pulsa A para empezar. Cambia de vía con arriba y abajo.",
+        "fr": "Appuie sur A puis change de voie avec haut et bas.",
+        "pt-BR": "Aperte A e mude de trilho com cima e baixo.",
+        "ja": "Aで開始。上下で線路を切り替えよう。",
+        "zh-CN": "按 A 开始，用上下键切换轨道。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAABmBAMAAADxDYRnAAAAFVBMVEUAIEHm4sXmAEEgIEFBYYPm4gAA4sUY0Pn4AAABBElEQVRYw+2XXQ6CMAyAO73AegND9N2ExAMY4g1418R4/yPYbqDgJgFLxo/9spBsjA+6btMBrAGDaCwCcrFUDCA3owWw4OoBvu94AiokMP4BrjsBiww3RATVvcYXYFOA9RfwW1IIqG9bMDQEseCdhXrUGwKu+5C+Z0FRImyyLNstSpAfq8s2B3epBEE71fJYf7Gg+OR8KMt90Ru5IAyBBEnHQAWxeUACWRpThyBejTMUKMoyccvz9PBcO5dtx34gEbh96UIP3xDx3n8ra/+0SQSvEFggGoPpBZOlcbx5wIjmwa8CcQiKslam/5O1vGNfsMXoqe0vBWEaB57axAI9tSnKTHgCsVJbgQwW89QAAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail/frames/01.png",
+          "size": 347,
+          "sha256": "5f94b90ab2de86252fad9e8a9c2324746919f89d7c9e9ca5b83445bacb86af50"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail/frames/02.png",
+          "size": 395,
+          "sha256": "32a13529eab7290c6450d9312c082dd94a6640eb4e75acf8ae3bd70b9815ad8d"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.bat-bay",
+      "platform": 83,
+      "version": "1.0.0",
+      "title": "BatBay",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay/BatBay.bin",
+      "file": "BatBay.bin",
+      "size": 836,
+      "sha256": "d591ec0ad1fa773644b33b9f2b97ea7d407ed3d390ae6786dcd291ac3c8010ab",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Serve with A and keep the ball in play.",
+        "ru": "Подавай кнопкой A и отбивай мяч.",
+        "de": "Schlage mit A auf und halte den Ball im Spiel.",
+        "es": "Saca con A y mantén la pelota en juego.",
+        "fr": "Sers avec A et renvoie la balle.",
+        "pt-BR": "Saque com A e mantenha a bola em jogo.",
+        "ja": "Aでサーブしてボールを打ち返そう。",
+        "zh-CN": "按 A 发球，别让球落下。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABABAMAAAAXGm89AAAAElBMVEUAJFL///9B/////wD/AFJB2v9xv5BrAAAAjUlEQVRIx+2UwQ2AIAxFIS7wu4ITmLiAB1dw/1X0g6IXkB4wmPSRtE3gUXrBufZ4OHg5s88fEx4K1YFDzCUhbXrejzu/C48OdQJOAWUhzdCcUclHz1Ixk2klS039gWAYRgZ+hgJBjMdXG+oCACVGcJFyB0mCugNDRYcoXDMAsTYMQ8kwdyeo2BLdCH9jBxovN4oHnFK9AAAAAElFTkSuQmCC",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay/frames/01.png",
+          "size": 228,
+          "sha256": "2cde3add592ead63a1908ae6bc8dcf6db527aff4c50e0624043fd857a2fa7d40"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay/frames/02.png",
+          "size": 192,
+          "sha256": "9bd301337a1fc16fee0c0131df194e4274a7e8cda2d78927ce7ff2eee38c561f"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.gem-trail",
+      "platform": 83,
+      "version": "1.0.0",
+      "title": "GemTrail",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail/GemTrail.bin",
+      "file": "GemTrail.bin",
+      "size": 1182,
+      "sha256": "698707df349c1ca1c0b25c84b17703c0a7c76d75702bb6e2e94e72ace865ae3c",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Collect 12 gems without crossing your own trail.",
+        "ru": "Собери 12 кристаллов, не пересекая свой след.",
+        "de": "Sammle 12 Edelsteine, ohne deine Spur zu kreuzen.",
+        "es": "Recoge 12 gemas sin cruzar tu rastro.",
+        "fr": "Ramasse 12 gemmes sans croiser ta trace.",
+        "pt-BR": "Pegue 12 joias sem cruzar o próprio rastro.",
+        "ja": "自分の軌跡を避けて宝石を12個集めよう。",
+        "zh-CN": "收集 12 颗宝石，别碰到自己的轨迹。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAABABAMAAAAXGm89AAAAD1BMVEUAJFL///8gSKT//wBqAFIanRlHAAABD0lEQVRIx81WAQ6DMAikP4BkD1j0B/ML/v9NA9pma1daSWYVYzeFEw4aPQCvBeIj6C8C8moFEhIqQA7iPxjYeLUAyKaAIDkUwM8/BgAp6XiGxCECUrYeh/NtWZan54yA7TUOTjEKWLdtCMgxkwBuDq4uTZpDo1aLG1jdsLp3AcDN4U5z6O2nLx/0OtLyTQS4OcydAxGhPYdG7Y99R4sLtLpjASR2AsDNwd2lye+l1n6q7kHdhd5OvQDg5nC399Kg9uE3ru5O+RW9BODm8L85+E1FX5SVoAoRk+xD9mH0FkJQwzDJS7nGiFP1q/ei/wMIIlc1U5FB1pyhBhQZsnTNGSDUGdITsmjNFSfAb4az7Q0sYRXTEvDIfAAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail/frames/01.png",
+          "size": 355,
+          "sha256": "a449a860f9540494a44ab8e79155d83bd0d229491ca219fef3bf853eb71e585e"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail/frames/02.png",
+          "size": 380,
+          "sha256": "dd04db27b59d61d6777be41fa33b6ad2f4ab65b6faa52cc4c9debea397fdcea1"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.ink-tide",
+      "platform": 69,
+      "version": "1.0.0",
+      "title": "InkTide",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide/InkTide.uf2",
+      "file": "InkTide.uf2",
+      "size": 3584,
+      "sha256": "36b0f307570da606680061831d4b3c93bdefbd3bbb113c12d7919c17c955bad0",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Pick a colour with left or right. Press A to flood from the top left.",
+        "ru": "Выбирай цвет стрелками влево и вправо. A заливает поле из левого верхнего угла.",
+        "de": "Wähle mit links oder rechts eine Farbe. A färbt von links oben aus.",
+        "es": "Elige color con izquierda o derecha. A rellena desde arriba a la izquierda.",
+        "fr": "Choisis la couleur avec gauche ou droite. A colore depuis le coin supérieur gauche.",
+        "pt-BR": "Escolha a cor com esquerda ou direita. A preenche a partir do canto superior esquerdo.",
+        "ja": "左右で色を選び、Aで左上から塗り広げよう。",
+        "zh-CN": "左右选色，按 A 从左上角开始填色。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACABAMAAAAxEHz4AAAAFVBMVEUAIkTu7swA7szuAMwA7gBmiETuzADyWdsXAAABW0lEQVRo3u2ZTXKDMAyF5f6tpZ6gzQkywxVygG6yz4r7H6HSUyFugBYQzLQZPQ8e20SfFNtKzEB0DxIRLigk1wG/0NkdQMKEz3cA0pZdRUjod/NVgCJFhoA+2G+A0a9QVH8RsGQOwoB6Egf7wI0DG2kp4I4kUADwelC9W3V4bFSojlY1TyeV9611SkACdgSEt/K4x7Pp2aoHi+0N9xOQgGlAWJUHOIfbj2u/ijABCdgRENZLq7qc+7ypkmleBAlIwCaAsNwDTihVBPB4G1ECEjANCMtzARGgefsz7/etahOQgB0BYY0nDzyi6SeWHx77EpCATQBhVclTPTc2vfPqfyMBCZgGpHoV6bQWMGjMVOM6FqyhqvjC6tISta4LYUHHD3oJSMAmO7G3i+bCfxfjTSCTsBafErZh7TLPsLe3kMVsGOqGlGdDcwDyFUEFYACsBCNYAnCHa+ZghT4B4McF6u6TOeAAAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide/frames/01.png",
+          "size": 474,
+          "sha256": "8ac11fcb06abdd8c784927f62b809191850b68349039e44f3c2b7256b20ec9df"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide/frames/02.png",
+          "size": 480,
+          "sha256": "9249b6891989147494cb3504763f2597573d745066e27c01b7bc3feda8da5dd0"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.orbit-stop",
+      "platform": 69,
+      "version": "1.0.0",
+      "title": "OrbitStop",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop/OrbitStop.uf2",
+      "file": "OrbitStop.uf2",
+      "size": 3584,
+      "sha256": "dffaa7351735a171f0937cf920a266251ff4fa86ee8f9a21f33357df968a3645",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Press A when the marker reaches the green arc.",
+        "ru": "Жми A, когда метка окажется на зелёной дуге.",
+        "de": "Drücke A, sobald die Marke im grünen Bogen liegt.",
+        "es": "Pulsa A cuando la marca llegue al arco verde.",
+        "fr": "Appuie sur A quand le repère atteint l’arc vert.",
+        "pt-BR": "Aperte A quando o marcador atingir o arco verde.",
+        "ja": "目印が緑の弧に重なったらAを押そう。",
+        "zh-CN": "当标记到达绿色弧线时按 A。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACABAMAAAAxEHz4AAAAD1BMVEUAIkTu7swiRIgA7gDuAMy0N96VAAABN0lEQVRo3u2YbQ6CMAxAV/UA7Q2MJzDxAv7g/meyHwjDRPdFZJA+ErIReKlzRdsQDgAQUOADCW0CNvxJfAsAIAMBZBIC6jwhwOgWFkgEo4BUkIzgQzBHwCeNIPW5FwLiB2QNpggoLVisQavAcZLcmOsuBSd5MBZMF1ywR8HXC/0KUls3ubVd4AKnA265KX9+MHcX/EMwDMNzPF9s3L/gg++CTFywR04lb3zdSscWAGo9K5UsWU1rk2yBFMFa0/NQymyp7KlEQDQL3hEUCeIIsCYCFbzXgGPIWgPHMfr6dZY+E+ketvkim3IEaHk8ZQCnFhQJpBmGcQSlgoDNEciBUL0Gzd/CNgJnLbYvPF2wmgBIaRDoGGoEBujfjVhQ2Ao7lKCyIemCNQTTubL1NSdTc+/Mm2+Ok8sL3+iLWsIaJg8AAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop/frames/01.png",
+          "size": 458,
+          "sha256": "0fd5ecfec3e560fb11fd8bd4bc6588b74c06b19d679131345a0b493b84a28794"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop/frames/02.png",
+          "size": 460,
+          "sha256": "b9db3d7a0b6004e732654b4c313f8eea2756ae686a991018c256e533d8809996"
+        }
+      ]
     }
   ],
   "updates": [

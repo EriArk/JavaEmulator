@@ -6,7 +6,11 @@ The Android client loads the signed baseline without a network connection. The l
 
 The [candidate list](MUSEUM_GAME_CANDIDATES.md) records rights and engineering work in progress. The [generated inventory](museum-coverage.json) matches signed games to stable shelf and exhibit IDs. Its build flags refer to the platform registry. They do not indicate that a particular public APK has received these editions. The deficit is computed per shelf so an extra game for Java ME cannot fill a missing slot elsewhere.
 
-Keep each package and its LICENSE under `archive/games/<last ID component>/` (the original Sudoku JAR remains in `test-games/sudoku-j2me/`). By default the APK contains both. A signed entry with `"delivery": "remote"` ships its license and gallery while the Archive downloads the verified package on demand. The build still requires the reviewed bytes and checks their digest. Changing this flag needs a new client baseline to change APK contents. An online feed cannot make an unbundled file appear in an installed APK.
+Keep each package and its LICENSE under `archive/games/<last ID component>/` (the original Sudoku JAR remains in `test-games/sudoku-j2me/`). Set `"delivery": "remote"` on every game. The APK carries the signed baseline and notices. Gradle checks the package digests and excludes the games. The Archive downloads a package only when requested. Existing library entries remain playable independently of catalogue updates.
+
+For new entries, commit the reviewed package and two to eight numbered game captures under its `frames/` folder. Run `python3 tools/archive/edition-media.py <directory-name> <full-commit-id>` and merge the resulting thumbnail and frame records into the game object. The signed thumbnail is available offline. The edition page loads the full captures over HTTPS and verifies size and SHA-256 before displaying them. Earlier galleries use the existing APK assets. Keep the signed envelope within 4 MiB.
+
+For engines and formats the client already supports, new games and their media can reach the Archive and Museum together without rebuilding Android. Publish the pinned files first, then serve a newer signed catalogue as described below. Committing a catalogue alone does not deploy it. Refresh in the Archive or enable the optional daily check.
 
 Update candidate statuses, capture two frames per package and add device evidence. Run `python3 tools/archive/museum-coverage.py --write` and review the diff. Run the same command without `--write` to detect drift.
 

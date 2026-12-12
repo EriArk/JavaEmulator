@@ -15,7 +15,7 @@ def prepareCatalogue = tasks.register('preparePackageCatalogue', Sync) {
         inputs.file(new File(folder, game.file))
         from(folder) {
             include 'LICENSE'
-            if (game.delivery != 'remote') include game.file
+            if (game.delivery != 'remote') throw new GradleException('Museum games must download on demand')
             into "archive/${game.id}"
         }
     }
@@ -33,13 +33,14 @@ def prepareCatalogue = tasks.register('preparePackageCatalogue', Sync) {
         if (digest != envelope.key || !java.util.Arrays.equals(payload, catalogue.bytes) || !verifier.verify(envelope.signature.decodeBase64()))
             throw new GradleException("The signed archive does not match the reviewed baseline")
         baseline.games.each { game ->
-            def binary = new File(destinationDir, "archive/${game.id}/${game.file}")
-            if (!new File(binary.parentFile, 'LICENSE').isFile())
+            def folder = game.id == 'netpress.sudoku-j2me' ? gameDir :
+                    rootProject.file("archive/games/${game.id.tokenize('.').last()}")
+            def binary = new File(folder, game.file)
+            def edition = new File(assets, game.id)
+            if (!new File(edition, 'LICENSE').isFile())
                 throw new GradleException("Missing license: " + game.id)
-            if (game.delivery == 'remote') {
-                if (binary.exists()) throw new GradleException("Remote package was bundled: " + game.id)
-                binary = rootProject.file("archive/games/${game.id.tokenize('.').last()}/${game.file}")
-            }
+            if (new File(edition, game.file).exists())
+                throw new GradleException("Remote package was bundled: " + game.id)
             def gameDigest = java.security.MessageDigest.getInstance('SHA-256').digest(binary.bytes).encodeHex().toString()
             if (binary.length() != game.size || gameDigest != game.sha256) throw new GradleException("Invalid archive package: " + game.id)
         }

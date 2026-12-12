@@ -466,7 +466,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                         installed == null || external == null ? "" : getString(ownedGame(game) == null ? R.string.install : R.string.play);
                 String title = game.optString("title"), platform = LibraryQuery.PLATFORMS[shelf];
                 if (matchesQuery(title + " " + platform + " " + game.optString("author") + " " + game.optString("version") + " " + action))
-                    rows.add(new Row(title, platform + (action.isEmpty() ? "" : " · " + action), gameArtwork(this, game, shelf), () -> showGame(game)));
+                    rows.add(new Row(title, platform + (action.isEmpty() ? "" : " · " + action), gameArtwork(this, game, shelf), () -> showGame(game), game));
             }
         } else {
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
@@ -495,7 +495,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                     if (!LibraryNavigation.available(shelf)) continue;
                     if (shown++ == 0) archiveHome.section(R.string.archive_recommended, () -> startActivity(intent(this, GAMES)));
                     String name = game.optString("title");
-                    archiveHome.tile(name, gameArtwork(this, game, shelf), null, () -> showGame(game));
+                    archiveHome.tile(name, gameArtwork(this, game, shelf), EditionMedia.thumbnail(game), () -> showGame(game));
                     if (shown == 3) break;
                 }
                 archiveHome.entry(getString(R.string.archive_refresh), getString(R.string.archive_revision, catalogue.revision),
@@ -1268,13 +1268,13 @@ public final class ArchiveActivity extends AppCompatActivity {
             JSONObject model = new JSONObject().put("title", game.getString("title"))
                     .put("platform", LibraryQuery.PLATFORMS[shelf]).put("version", game.getString("version"))
                     .put("author", game.getString("author")).put("license", game.getString("license"))
-                    .put("art", gallery.image(gameArtwork(this, game, shelf))).put("notice", game.getString("notice"))
+                    .put("cover", gallery.cover(game)).put("art", gallery.image(gameArtwork(this, game, shelf))).put("notice", game.getString("notice"))
                     .put("size", android.text.format.Formatter.formatShortFileSize(this, game.getLong("size")))
                     .put("ready", ready).put("available", available)
                     .put("action", getString(!available ? R.string.archive_engine_unavailable :
                             ownedGame(game) == null ? R.string.install : R.string.play))
                     .put("licenseLabel", getString(R.string.archive_license));
-            JSONArray frames = gallery.editionFrames(game.optString("sha256"));
+            JSONArray frames = gallery.editionFrames(game);
             if (editionFrame >= frames.length()) editionFrame = -1;
             closeFrame.setEnabled(editionFrame >= 0);
             model.put("frames", frames).put("frame", editionFrame)
@@ -1523,7 +1523,9 @@ public final class ArchiveActivity extends AppCompatActivity {
         final String title, detail;
         final int art;
         final Runnable open;
-        Row(String t, String d, int a, Runnable r) { title=t; detail=d; art=a; open=r; }
+        final JSONObject game;
+        Row(String t, String d, int a, Runnable r) { this(t,d,a,r,null); }
+        Row(String t, String d, int a, Runnable r, JSONObject g) { title=t; detail=d; art=a; open=r; game=g; }
     }
     private boolean matchesQuery(String text) {
         return text.toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT));
@@ -1567,7 +1569,10 @@ public final class ArchiveActivity extends AppCompatActivity {
                 row.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
             }
             Row item = getItem(index);
-            ((ImageView) row.getChildAt(0)).setImageResource(item.art);
+            ImageView illustration = (ImageView) row.getChildAt(0);
+            android.graphics.Bitmap cover = EditionMedia.thumbnail(item.game);
+            if (cover != null) illustration.setImageBitmap(cover);
+            else illustration.setImageResource(item.art);
             LinearLayout copy = (LinearLayout) row.getChildAt(1);
             ((TextView) copy.getChildAt(featured ? 1 : 0)).setText(item.title);
             TextView detail = (TextView) copy.getChildAt(featured ? 2 : 1);

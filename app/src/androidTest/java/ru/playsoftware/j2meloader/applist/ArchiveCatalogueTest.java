@@ -22,6 +22,32 @@ public class ArchiveCatalogueTest {
     }
     private interface Attempt { void run() throws Exception; }
 
+    // Manual maintainer check. A signed release candidate can be tested before server promotion.
+    @Test public void verifyStagedCatalogueOnTester() throws Exception {
+        String url = InstrumentationRegistry.getArguments().getString("stagedCatalogue");
+        org.junit.Assume.assumeTrue(url != null && app.getPackageName().endsWith(".dingoocheck.debug"));
+        ArchiveFeed feed = new ArchiveFeed(app);
+        long before = feed.current().getLong("version");
+        feed.refresh(new java.net.URL(url));
+        ArchiveCatalogue after = new ArchiveCatalogue(app);
+        assertTrue(after.revision >= before);
+        assertTrue(after.revision > feed.baseline.getLong("version"));
+        assertTrue(after.games.size() > feed.baseline.getJSONArray("games").length());
+        int added = 0;
+        for (JSONObject game : after.games) {
+            if (!game.has("frames")) continue;
+            assertFalse(after.bundled(game));
+            assertNotNull(EditionMedia.thumbnail(game));
+            org.json.JSONArray frames = game.getJSONArray("frames");
+            for (int i = 0; i < frames.length(); i++) {
+                JSONObject frame = frames.getJSONObject(i);
+                assertEquals(frame.getInt("size"), EditionMedia.fetch(app, frame).length);
+            }
+            added++;
+        }
+        assertTrue(added > 0);
+    }
+
     @Test public void verifiesPinnedEnvelopeAndDetectsCorruption() throws Exception {
         try (InputStream k = app.getAssets().open("archive/catalogue-key.der");
              InputStream e = app.getAssets().open("archive/catalogue.signed.json")) {
@@ -65,30 +91,23 @@ public class ArchiveCatalogueTest {
             assertTrue(id, ids.add(id));
             String folder = "archive/" + id + "/";
             assertFalse(id, ArchiveCatalogue.text(app, folder + "LICENSE").trim().isEmpty());
-            String[] frames = app.getAssets().list("archive/edition-frames/" + hash);
-            assertTrue(id, frames != null && frames.length >= 2);
-            boolean bundled = !"remote".equals(game.optString("delivery"));
-            assertEquals(id, bundled, catalogue.bundled(game));
-            String name = folder + game.getString("file");
-            if (bundled) {
-                try (InputStream input = app.getAssets().open(name)) {
-                    byte[] bytes = SignedCatalogue.read(input, game.getInt("size"));
-                    assertEquals(id, game.getInt("size"), bytes.length);
-                    byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
-                    assertEquals(id, hash, String.format("%064x", new java.math.BigInteger(1, digest)));
-                }
-                assertFalse(catalogue.bundled(new JSONObject(game.toString()).put("sha256", "different")));
+            if (game.has("frames")) {
+                assertTrue(id, game.getJSONArray("frames").length() >= 2);
+                assertNotNull(id, EditionMedia.thumbnail(game));
             } else {
-                assertTrue(id, game.getString("url").startsWith("https://"));
-                try (InputStream ignored = app.getAssets().open(name)) { fail(id); }
-                catch (FileNotFoundException expected) { /* installed on demand */ }
+                String[] frames = app.getAssets().list("archive/edition-frames/" + hash);
+                assertTrue(id, frames != null && frames.length >= 2);
             }
+            assertFalse(id, catalogue.bundled(game));
+            assertTrue(id, game.getString("url").startsWith("https://"));
+            try (InputStream ignored = app.getAssets().open(folder + game.getString("file"))) { fail(id); }
+            catch (FileNotFoundException expected) { /* installed on demand */ }
         }
         assertTrue(ids.containsAll(java.util.Arrays.asList("agneay.retro-snake", "agneay.lost-keep",
                 "tinycircuits.annelid", "abyssme.beacon-run")));
     }
 
-    @Test public void offlineArtifactRepairAndFallbackUseIsolatedStorage() throws Exception {
+    @Test public void cachedDownloadAndFallbackUseIsolatedStorage() throws Exception {
         File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "catalogue-test").toFile();
         Context isolated = new ContextWrapper(app) {
             @Override public File getFilesDir() { return dir; }
@@ -96,15 +115,23 @@ public class ArchiveCatalogueTest {
         try {
             ArchiveCatalogue catalogue = new ArchiveCatalogue(isolated);
             JSONObject game = catalogue.games.get(0);
-            File file = catalogue.prepare(isolated, game);
+            byte[] sample = "offline package".getBytes("UTF-8");
+            String hash = String.format("%064x", new java.math.BigInteger(1,
+                    MessageDigest.getInstance("SHA-256").digest(sample)));
+            game = new JSONObject(game.toString()).put("sha256",hash).put("size",sample.length);
+            File file = new File(dir,"archive/packages/" + hash + "/" + game.getString("file"));
+            Files.createDirectories(file.getParentFile().toPath());
+            Files.write(file.toPath(), sample);
+            assertEquals(file, catalogue.prepare(isolated, game));
             assertEquals(game.getString("sha256"), SourceIdentity.sha256(file));
             long oldTime = file.lastModified();
             assertEquals(file, catalogue.prepare(isolated, game));
             assertEquals(oldTime, file.lastModified());
             Files.write(file.toPath(), new byte[]{42});
-            assertEquals(file, catalogue.prepare(isolated, game));
-            assertEquals(game.getString("sha256"), SourceIdentity.sha256(file));
-            assertEquals(1, file.getParentFile().list().length);
+            try {
+                catalogue.prepare(isolated, game, (done, total) -> false);
+                fail("corrupted cached package was accepted");
+            } catch (java.util.concurrent.CancellationException expected) { /* download requested */ }
             File cache = new File(dir, "archive-catalogue-v1.json");
             Files.write(cache.toPath(), new byte[]{0,1,2});
             assertEquals(catalogue.revision, new ArchiveCatalogue(isolated).revision);

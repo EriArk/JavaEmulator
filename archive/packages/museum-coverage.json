@@ -1,7 +1,7 @@
 {
   "publicReference": "v0.9.0-beta.6",
-  "revision": 10,
-  "baselineSha256": "4f1d35377d30ca216ac5a14ea08b3f25926a813d91381012bf6f50312fafa611",
+  "revision": 12,
+  "baselineSha256": "b9db3d7a0b6004e732654b4c313f8eea2756ae686a991018c256e533d8809996",
   "platforms": [
     {
       "key": "1",
@@ -30,7 +30,7 @@
             "app/src/main/assets/archive/edition-frames/642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e/02.jpg"
           ],
           "grant": "test-games/sudoku-j2me/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         },
         {
           "id": "agneay.retro-snake",
@@ -49,7 +49,7 @@
             "app/src/main/assets/archive/edition-frames/74ba3b5cdca1e269b2f421dd34e342dd302cf0dce51c6692c8fd8402062d2cd0/02.png"
           ],
           "grant": "archive/games/retro-snake/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         },
         {
           "id": "agneay.lost-keep",
@@ -68,7 +68,7 @@
             "app/src/main/assets/archive/edition-frames/7207b75603386ffd39ec77afb55a32209ec4e9f4466f998d8d22a6046bedbc10/02.png"
           ],
           "grant": "archive/games/lost-keep/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         }
       ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L22",
@@ -448,7 +448,7 @@
             "app/src/main/assets/archive/edition-frames/9a59c0ee09d8ce7f3a031477a6a85045ab1196316a1fb06713d7c9d7072f2885/02.png"
           ],
           "grant": "archive/games/pocket-lights/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         },
         {
           "id": "abyssme.beacon-run",
@@ -467,7 +467,7 @@
             "app/src/main/assets/archive/edition-frames/37cbe391ee267eea1f4d2fa6c89ec8bc80cdd1d0eddb733871c795a7f659e4ea/02.png"
           ],
           "grant": "archive/games/beacon-run/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         }
       ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L47",
@@ -582,7 +582,7 @@
             "app/src/main/assets/archive/edition-frames/546a9d4bb42ec1d6090afa59eac6fe7126a72848d8fe3feef954b60f6a4379d5/02.png"
           ],
           "grant": "archive/games/sky-drop/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         },
         {
           "id": "abyssme.step-tower",
@@ -601,7 +601,7 @@
             "app/src/main/assets/archive/edition-frames/6e22054c0b5d153af943c6b72bcb4618ff5c825c8787e4a939c8ce2d94282867/02.png"
           ],
           "grant": "archive/games/step-tower/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         }
       ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L139",
@@ -640,7 +640,7 @@
             "app/src/main/assets/archive/edition-frames/ffc3f60b9e332e4e9bd6f064e0df4ce318de3530b1cac421385cfe79e0fa4c23/02.png"
           ],
           "grant": "archive/games/lamp-grid/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         },
         {
           "id": "abyssme.moon-vault",
@@ -659,7 +659,7 @@
             "app/src/main/assets/archive/edition-frames/fc3fb80caa3aef0a9f6735112181bdc7eb2d50684d120d48e3a1e65c924d5ea6/02.png"
           ],
           "grant": "archive/games/moon-vault/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         }
       ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L140",
@@ -698,7 +698,7 @@
             "app/src/main/assets/archive/edition-frames/3cab9d18e596e609916f98d199d06f29871afaf9b1a25f4c8ff5f5d00fbdb1a8/02.png"
           ],
           "grant": "archive/games/prism-pass/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         },
         {
           "id": "abyssme.petal-pairs",
@@ -717,7 +717,7 @@
             "app/src/main/assets/archive/edition-frames/c4f73698a5823666222977098ae96f09addd6a43ce56c04ee6c2d093d524429a/02.png"
           ],
           "grant": "archive/games/petal-pairs/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         }
       ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L141",
@@ -794,7 +794,7 @@
             "app/src/main/assets/archive/edition-frames/d3e57fac64e4f7af450d1d2a3940089c1a50643e4162b4557511d605a8027fc4/02.png"
           ],
           "grant": "archive/games/donut-clicker/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         },
         {
           "id": "tinycircuits.annelid",
@@ -926,17 +926,53 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L145",
-      "unresolved": [
-        "L: [Space Destroyer](https://github.com/microsoft/pxt-arcade/blob/0642e6159d3f/docs/blocks-games/space-destroyer.md)",
-        "L: [Memory](https://github.com/microsoft/pxt-arcade/blob/d33d588c5969b2d378dfbd071a603c3f067e2b13/docs/blocks-games/memory.md)"
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "microsoft.memory",
+          "title": "Memory",
+          "author": "Microsoft",
+          "version": "d33d588c5969",
+          "license": "MIT",
+          "source": "https://github.com/microsoft/pxt-arcade/blob/d33d588c5969b2d378dfbd071a603c3f067e2b13/docs/blocks-games/memory.md",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/memory/Memory.mkcd-arcade",
+          "file": "Memory.mkcd-arcade",
+          "size": 1844,
+          "sha256": "2f98e151492d45097721464acd5d3985ad9c3497347228a8448a8f1e1e434b2e",
+          "evidence": "docs/checks/2026-12-12-archive-on-demand.md",
+          "screenshots": [
+            "archive/games/memory/frames/01.png",
+            "archive/games/memory/frames/02.png"
+          ],
+          "grant": "archive/games/memory/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "microsoft.space-destroyer",
+          "title": "Space Destroyer",
+          "author": "Microsoft",
+          "version": "0642e6159d3f",
+          "license": "MIT",
+          "source": "https://github.com/microsoft/pxt-arcade/blob/0642e6159d3fdb652fb1465a0aff73c5b8188578/docs/blocks-games/space-destroyer.md",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/space-destroyer/SpaceDestroyer.zip",
+          "file": "SpaceDestroyer.zip",
+          "size": 909,
+          "sha256": "4be7c519f606141b9d5cd18fe36be31cfd2bc155924a7244d33f0007350a47f4",
+          "evidence": "docs/checks/2026-12-12-archive-on-demand.md",
+          "screenshots": [
+            "archive/games/space-destroyer/frames/01.png",
+            "archive/games/space-destroyer/frames/02.png"
+          ],
+          "grant": "archive/games/space-destroyer/LICENSE",
+          "delivery": "remote"
+        }
       ],
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L145",
+      "unresolved": [],
       "system": "bundled",
       "dependency": "Pinned PXT 13.1.29, Arcade 4.1.32 and common packages 14.1.7",
-      "nextAction": "MIT upstream examples; check all assets/dependencies and build native accepted PNG/source package. [Tests](../../engines/makecode/README.md)."
+      "nextAction": "MIT MakeCode source projects with built-in device dependency. [Tests](../../engines/makecode/README.md)."
     },
     {
       "key": "37",
@@ -1099,7 +1135,7 @@
             "app/src/main/assets/archive/edition-frames/8bc06c714242530dd977b3d9f5ed53620c1e1114fabb68b176ba4fc4f42645d4/02.png"
           ],
           "grant": "archive/games/tide-lock/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         },
         {
           "id": "abyssme.sun-dial",
@@ -1118,7 +1154,7 @@
             "app/src/main/assets/archive/edition-frames/ef9d440cca3b1b2fe3a3b0ec3ba4c239984f3b02d71136e400b2afef3086cfcd/02.png"
           ],
           "grant": "archive/games/sun-dial/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         }
       ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L103",
@@ -1177,7 +1213,7 @@
             "app/src/main/assets/archive/edition-frames/3dc84c43089127e92b04094b6c94c48aed282ce5291b425483e04c0d4f9cc93f/02.png"
           ],
           "grant": "archive/games/picoracer/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         },
         {
           "id": "makerclass.picowing",
@@ -1196,7 +1232,7 @@
             "app/src/main/assets/archive/edition-frames/e03ce021f68c3051f4fedf444dcdbfad5a809c3ce113019319e18eb5fbb27d73/02.png"
           ],
           "grant": "archive/games/picowing/LICENSE",
-          "delivery": "bundled"
+          "delivery": "remote"
         }
       ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L147",
@@ -1634,9 +1670,48 @@
       "arm64": false,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.ink-tide",
+          "title": "InkTide",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide/InkTide.uf2",
+          "file": "InkTide.uf2",
+          "size": 3584,
+          "sha256": "36b0f307570da606680061831d4b3c93bdefbd3bbb113c12d7919c17c955bad0",
+          "evidence": "docs/checks/2026-12-12-archive-on-demand.md",
+          "screenshots": [
+            "archive/games/ink-tide/frames/01.png",
+            "archive/games/ink-tide/frames/02.png"
+          ],
+          "grant": "archive/games/ink-tide/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.orbit-stop",
+          "title": "OrbitStop",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop/OrbitStop.uf2",
+          "file": "OrbitStop.uf2",
+          "size": 3584,
+          "sha256": "dffaa7351735a171f0937cf920a266251ff4fa86ee8f9a21f33357df968a3645",
+          "evidence": "docs/checks/2026-12-12-archive-on-demand.md",
+          "screenshots": [
+            "archive/games/orbit-stop/frames/01.png",
+            "archive/games/orbit-stop/frames/02.png"
+          ],
+          "grant": "archive/games/orbit-stop/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L148",
       "unresolved": [
         "C: [Snake / Invader](https://github.com/pimoroni/picosystem/tree/main/examples)",
@@ -1881,9 +1956,48 @@
       "arm64": false,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.dock-push",
+          "title": "DockPush",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push/DockPush.bin",
+          "file": "DockPush.bin",
+          "size": 1342,
+          "sha256": "6050bfa9de4add5604f788cd0eb45a199338b1c5ccced2bdecd0f70b617d6dd4",
+          "evidence": "docs/checks/2026-12-12-archive-on-demand.md",
+          "screenshots": [
+            "archive/games/dock-push/frames/01.png",
+            "archive/games/dock-push/frames/02.png"
+          ],
+          "grant": "archive/games/dock-push/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.switch-rail",
+          "title": "SwitchRail",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail/SwitchRail.bin",
+          "file": "SwitchRail.bin",
+          "size": 1060,
+          "sha256": "8f92ee7a82226706a6f678a6426878a50c05a74ed1d0e46d9a3eb5c92239f2a5",
+          "evidence": "docs/checks/2026-12-12-archive-on-demand.md",
+          "screenshots": [
+            "archive/games/switch-rail/frames/01.png",
+            "archive/games/switch-rail/frames/02.png"
+          ],
+          "grant": "archive/games/switch-rail/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L149",
       "unresolved": [
         "C: [Gruniożerca META](https://github.com/arhneu/gruniozerca-meta)",
@@ -1900,9 +2014,48 @@
       "arm64": false,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.bat-bay",
+          "title": "BatBay",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay/BatBay.bin",
+          "file": "BatBay.bin",
+          "size": 836,
+          "sha256": "d591ec0ad1fa773644b33b9f2b97ea7d407ed3d390ae6786dcd291ac3c8010ab",
+          "evidence": "docs/checks/2026-12-12-archive-on-demand.md",
+          "screenshots": [
+            "archive/games/bat-bay/frames/01.png",
+            "archive/games/bat-bay/frames/02.png"
+          ],
+          "grant": "archive/games/bat-bay/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.gem-trail",
+          "title": "GemTrail",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail/GemTrail.bin",
+          "file": "GemTrail.bin",
+          "size": 1182,
+          "sha256": "698707df349c1ca1c0b25c84b17703c0a7c76d75702bb6e2e94e72ace865ae3c",
+          "evidence": "docs/checks/2026-12-12-archive-on-demand.md",
+          "screenshots": [
+            "archive/games/gem-trail/frames/01.png",
+            "archive/games/gem-trail/frames/02.png"
+          ],
+          "grant": "archive/games/gem-trail/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L150",
       "unresolved": [
         "C: CutieCritters",
@@ -2164,9 +2317,9 @@
   ],
   "arm64": {
     "shelves": 59,
-    "atLeastTwo": 8,
-    "editions": 17,
-    "needed": 102
+    "atLeastTwo": 9,
+    "editions": 19,
+    "needed": 100
   },
   "armv7": {
     "shelves": 2,
@@ -2176,14 +2329,14 @@
   },
   "tester": {
     "shelves": 90,
-    "atLeastTwo": 8,
-    "editions": 17,
-    "needed": 164
+    "atLeastTwo": 12,
+    "editions": 25,
+    "needed": 156
   },
   "roadmap": {
     "shelves": 96,
-    "atLeastTwo": 8,
-    "editions": 17,
-    "needed": 176
+    "atLeastTwo": 12,
+    "editions": 25,
+    "needed": 168
   }
 }

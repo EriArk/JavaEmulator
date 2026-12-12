@@ -26,6 +26,8 @@ final class MuseumGallery extends WebView {
     private final Map<String,Runnable> routes = new HashMap<>();
     private final Set<Integer> images = java.util.Collections.newSetFromMap(new ConcurrentHashMap<>());
     private final Map<String,AppItem> gameIcons = new ConcurrentHashMap<>();
+    private final Map<String,JSONObject> frameSources = new ConcurrentHashMap<>();
+    private final Map<String,byte[]> covers = new ConcurrentHashMap<>();
     private String selection;
     private boolean loaded, pad;
     private JSONObject model;
@@ -51,6 +53,18 @@ final class MuseumGallery extends WebView {
             @Override public WebResourceResponse shouldInterceptRequest(WebView web, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (local(uri)) {
+                    byte[] cover = covers.get(uri.getPath());
+                    if (cover != null)
+                        return new WebResourceResponse("image/png", null, new java.io.ByteArrayInputStream(cover));
+                    JSONObject frame = frameSources.get(uri.getPath());
+                    if (frame != null) {
+                        try {
+                            byte[] bytes = EditionMedia.fetch(getContext(), frame);
+                            return new WebResourceResponse("image/png", null, new java.io.ByteArrayInputStream(bytes));
+                        } catch (java.io.IOException | java.util.concurrent.CancellationException unavailable) {
+                            return new WebResourceResponse("text/plain", "UTF-8", 503, "Unavailable", null, null);
+                        }
+                    }
                     switch (uri.getPath()) {
                         case "/exhibit.html": return raw(R.raw.museum_exhibit_page, "text/html");
                         case "/exhibit.css": return raw(R.raw.museum_exhibit_style, "text/css");
@@ -134,9 +148,26 @@ final class MuseumGallery extends WebView {
         return new WebResourceResponse(type, type.startsWith("image/") ? null : "UTF-8", getResources().openRawResource(id));
     }
     int image(int id) { if (id != 0) images.add(id); return id; }
-    org.json.JSONArray editionFrames(String digest) {
+    String cover(JSONObject game) {
+        if (game == null || !game.has("thumbnail")) return null;
+        String path = "cover/" + game.optString("sha256");
+        covers.put("/" + path, java.util.Base64.getDecoder().decode(game.optString("thumbnail")));
+        return path;
+    }
+    org.json.JSONArray editionFrames(JSONObject game) {
+        String digest = game.optString("sha256");
         org.json.JSONArray frames = new org.json.JSONArray();
         if (!digest.matches("[a-f0-9]{64}")) return frames;
+        org.json.JSONArray remote = game.optJSONArray("frames");
+        if (remote != null) {
+            for (int i = 0; i < remote.length(); i++) {
+                JSONObject record = remote.optJSONObject(i);
+                String src = "frame/" + record.optString("sha256");
+                frameSources.put("/" + src, record);
+                frames.put(src);
+            }
+            return frames;
+        }
         String directory = "archive/edition-frames/" + digest;
         try {
             String[] names = getResources().getAssets().list(directory);

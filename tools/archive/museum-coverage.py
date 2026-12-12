@@ -18,6 +18,9 @@ INDEX = DIR / 'museum-coverage.json'
 LANGUAGES = {'en', 'ru', 'es', 'de', 'pt-BR', 'ja', 'fr', 'zh-CN'}
 PLANNED = {'native Windows Phone 8': 'Windows Phone 8 native'}
 REPORTS = {
+    '2026-12-12-archive-on-demand': (
+        'microsoft.memory', 'microsoft.space-destroyer', 'abyssme.dock-push', 'abyssme.switch-rail',
+        'abyssme.bat-bay', 'abyssme.gem-trail', 'abyssme.ink-tide', 'abyssme.orbit-stop'),
     '2026-12-11-edition-galleries': ('netpress.sudoku-j2me', 'beepydev.donut-clicker', 'abyssme.pocket-lights'),
     '2026-12-12-museum-games': ('agneay.retro-snake', 'agneay.lost-keep', 'abyssme.beacon-run', 'tinycircuits.annelid'),
     '2026-12-12-portable-arcade': (
@@ -61,8 +64,18 @@ def coverage():
         if shelf not in tester or set(game['description']) != LANGUAGES:
             raise ValueError('Invalid game shelf or languages ' + game['id'])
         path = ROOT / 'app/src/main/assets/archive/edition-frames' / game['sha256']
+        if game.get('delivery') != 'remote':
+            raise ValueError('Unexpected bundled game ' + game['id'])
+        if 'frames' in game:
+            path = DIR.parent / 'games' / game['id'].split('.')[-1] / 'frames'
         frames = sorted(str(f.relative_to(ROOT)) for f in path.glob('[0-9]*.*')
                         if f.suffix in {'.jpg', '.png'} and f.stat().st_size)
+        if 'frames' in game:
+            for frame, record in zip(frames, game['frames'], strict=True):
+                raw = (ROOT / frame).read_bytes()
+                if (len(raw) != record['size'] or hashlib.sha256(raw).hexdigest() != record['sha256']
+                        or not record['url'].endswith('/' + frame)):
+                    raise ValueError('Mismatched gallery frame ' + frame)
         if len(frames) < 2:
             raise ValueError('Missing edition capture ' + game['id'])
         if game['id'] != 'netpress.sudoku-j2me':

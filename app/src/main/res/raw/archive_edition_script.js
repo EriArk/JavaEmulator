@@ -15,7 +15,12 @@ function renderFrames(m) {
     frames.forEach((src, index) => {
       const a = destination('frame-' + index);
       a.setAttribute('aria-label', m.galleryLabel + ' · ' + (index + 1) + ' / ' + frames.length);
-      const img = el('img'); img.alt = ''; img.src = src;
+      const img = el('img'); img.alt = '';
+      img.onerror = () => {
+        a.hidden = true;
+        if (![...thumbs.children].some(link => !link.hidden)) $('gallery').hidden = true;
+      };
+      img.src = src;
       a.append(img); thumbs.append(a);
     });
   }
@@ -86,7 +91,7 @@ function renderMuseum(m) {
   } else platform.removeAttribute('href');
   $('metadata').textContent=[m.version,m.size,m.license].join(' · ');
   $('description').textContent=m.description || '';
-  $('art').src='art/'+m.art;
+  $('art').src=m.cover || 'art/'+m.art;
   $('license').textContent=m.licenseLabel;
   if(m.ready) $('action').href='open/game-action?focus=action';
   else $('action').removeAttribute('href');

@@ -112,7 +112,7 @@ function renderGames(rows, status) {
       if (game.icon) {
         art.addEventListener('error',()=>{ art.src = 'art/'+game.art; },{once:true});
         art.src = 'icon/'+game.id;
-      } else art.src = 'art/'+game.art;
+      } else art.src = game.cover || 'art/'+game.art;
       title.append(document.createElement('strong'),document.createElement('small'));
       link.append(art,title); entry.append(link,action);
     }

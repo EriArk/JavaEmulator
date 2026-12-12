@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
 import subprocess
 import tempfile
 from urllib.parse import urlparse
@@ -25,8 +26,24 @@ def check_catalogue(catalogue):
         if package in seen or not re.fullmatch(r'[a-z0-9]+(?:[.-][a-z0-9]+)*', package):
             raise ValueError(f'Invalid or duplicate package {package}')
         seen.add(package)
-        if game.get('delivery', 'bundled') not in ('bundled', 'remote'):
+        if game.get('delivery') != 'remote':
             raise ValueError(f'Invalid delivery mode for {package}')
+        if 'thumbnail' in game:
+            thumbnail = game['thumbnail']
+            raw = base64.b64decode(thumbnail, validate=True)
+            if (len(thumbnail) > 16384 or len(raw) < 24 or
+                    not raw.startswith(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR') or
+                    not all(0 < n <= 192 for n in struct.unpack('>II', raw[16:24]))):
+                raise ValueError(f'Invalid thumbnail for {package}')
+        if 'frames' in game:
+            frames = game['frames']
+            if not isinstance(frames, list) or not 2 <= len(frames) <= 8 or 'thumbnail' not in game:
+                raise ValueError(f'Invalid gallery for {package}')
+            for frame in frames:
+                check_https(frame['url'])
+                if (type(frame['size']) is not int or not 0 < frame['size'] <= 1048576
+                        or not re.fullmatch(r'[0-9a-f]{64}', frame['sha256'])):
+                    raise ValueError(f'Invalid gallery frame for {package}')
         for field in ['version', 'author', 'license', 'notice', 'title']:
             if not isinstance(game[field], str) or not game[field].strip():
                 raise ValueError(f'Missing {field} for {package}')
@@ -101,6 +118,8 @@ def main():
             tmp = out.name
             json.dump(envelope, out, separators=(',', ':'))
             out.write('\n')
+        if Path(tmp).stat().st_size > 4 * 1024 * 1024:
+            raise ValueError('Signed envelope exceeds Android catalogue limit')
         os.replace(tmp, args.output)
     finally:
         if tmp:
