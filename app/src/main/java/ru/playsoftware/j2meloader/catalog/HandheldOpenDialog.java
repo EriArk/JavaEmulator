@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package ru.playsoftware.j2meloader.catalog;
 
+import ru.playsoftware.j2meloader.R;
 import android.app.Dialog;
 import android.content.Context;
 import android.net.Uri;
@@ -20,13 +21,13 @@ public final class HandheldOpenDialog extends DialogFragment {
         Bundle args=new Bundle(); args.putParcelable("uri",uri); args.putInt("preferred",preferred); args.putBoolean("play",play); args.putBoolean("finish",finish);
         HandheldOpenDialog fragment=new HandheldOpenDialog();fragment.setArguments(args);return fragment;
     }
-    @Override public Dialog onCreateDialog(Bundle state) { return new GameMenuDialog(requireContext(),"Open game"); }
+    @Override public Dialog onCreateDialog(Bundle state) { return new GameMenuDialog(requireContext(),getString(R.string.setup_open_file)); }
     @Override public void onStart() {
         super.onStart();
         GameMenuDialog dialog=(GameMenuDialog)requireDialog();
         Context context=requireContext().getApplicationContext();
         Uri uri=requireArguments().getParcelable("uri");
-        dialog.page("Reading game file");
+        dialog.page(getString(R.string.setup_read_file));
         java.util.Set<Integer> suggestions = new java.util.LinkedHashSet<>();
         work=Single.fromCallable(()->HandheldFormat.detect(context,uri,HandheldFormat.name(context,uri), suggestions))
                 .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
@@ -34,7 +35,7 @@ public final class HandheldOpenDialog extends DialogFragment {
                     int selected = requireArguments().getInt("preferred", -1);
                     if (ids.isEmpty() && !suggestions.isEmpty()) {
                         if (suggestions.contains(selected)) { open(uri, selected); return; }
-                        dialog.page("Choose platform");
+                        dialog.page(getString(R.string.setup_choose_target));
                         for (int id : suggestions) dialog.action(LibraryQuery.PLATFORMS[id], 0, () -> open(uri, id));
                         dialog.setBackAction(this::dismiss);
                         return;
@@ -91,8 +92,8 @@ public final class HandheldOpenDialog extends DialogFragment {
                         if (!ids.contains(preferred)) preferred = HandheldFormat.remembered(context, uri);
                         if (ids.contains(preferred)) { open(uri, preferred); return; }
                     }
-                    dialog.page("Choose platform");
-                    for(int id:ids)dialog.action(id==0?"Java ME, Mophun or Symbian":LibraryQuery.PLATFORMS[id],0,()->open(uri,id));
+                    dialog.page(getString(R.string.setup_choose_target));
+                    for(int id:ids)dialog.action(id==0?getString(R.string.setup_legacy_targets):LibraryQuery.PLATFORMS[id],0,()->open(uri,id));
                 }, error->legacy(uri));
     }
     private void legacy(Uri uri) {
@@ -105,7 +106,7 @@ public final class HandheldOpenDialog extends DialogFragment {
     }
     private void install(Uri uri, int platform, ExternalLibrary.EntrySelection choice, String entry) {
         if(platform==0){legacy(uri);return;}
-        GameMenuDialog dialog=(GameMenuDialog)requireDialog();dialog.page("Installing game");
+        GameMenuDialog dialog=(GameMenuDialog)requireDialog();dialog.page(getString(R.string.setup_installing));
         Context c=requireContext().getApplicationContext();
         work=Single.fromCallable(()->choice == null ? ExternalLibrary.packageProvider(platform).install(c,uri) : ExternalLibrary.packageProvider(platform).installEntry(c, uri, entry))
                 .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(item->{
@@ -122,7 +123,7 @@ public final class HandheldOpenDialog extends DialogFragment {
                         for (String movie : movies.entries) dialog.action(movie, 0, () -> install(uri, platform, movies, movie));
                         return;
                     }
-                    dialog.page("Could not install game");dialog.message(error.getMessage());dialog.setBackAction(this::dismiss);});
+                    dialog.page(getString(R.string.setup_install_error));dialog.message(error.getMessage());dialog.setBackAction(this::dismiss);});
     }
     @Override public void onStop(){if(work!=null)work.dispose();super.onStop();}
 }

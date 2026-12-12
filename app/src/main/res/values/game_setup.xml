@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_open_file">Open game</string>
+    <string name="setup_read_file">Reading game file</string>
+    <string name="setup_choose_target">Choose platform</string>
+    <string name="setup_legacy_targets">Java ME, Mophun or Symbian</string>
+    <string name="setup_installing">Installing game</string>
+    <string name="setup_install_error">Could not install game</string>
+    <string name="setup_wipi_test">Open WIPI test package</string>
+    <string name="setup_web_size">%1$s screen size</string>
+    <string name="setup_web_restart">%1$s screen size (restarts game)</string>
+    <string name="setup_web_error">Cannot save game screen size</string>
+    <string name="setup_area_draw">Draw</string>
+    <string name="setup_area_pixels">Pixels</string>
+    <string name="setup_area_corners">Drag between two corners of the visible screen</string>
+    <string name="setup_area_error">Could not save game area</string>
+    <string name="setup_area_x">X from left</string>
+    <string name="setup_area_y">Y from top</string>
+    <string name="setup_area_title">Game area in pixels</string>
+    <string name="setup_area_range">Enter %1$d to %2$d</string>
+    <string name="setup_area_drag">Drag the game area or its edges</string>
+    <string name="setup_area_resize">Drag edges to resize or drag inside to move</string>
+    <string name="setup_area_stats">X %1$d\u0020\u0020 Y %2$d\u0020\u0020\u0020\u0020 %3$d × %4$d px</string>
+</resources>

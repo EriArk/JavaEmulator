@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manage_apply">Aplicar a los juegos seleccionados</string>
+    <string name="manage_ask">¿Aplicar el perfil?</string>
+    <string name="manage_assigning">Asignando perfiles…</string>
+    <string name="manage_bulk_help">Elige los juegos. Se conservan los ajustes individuales salvo que decidas restablecerlos.</string>
+    <string name="manage_choose">Elegir perfil para la selección</string>
+    <string name="manage_confirm">Confirmar asignación</string>
+    <string name="manage_copy">%1$s (copia)</string>
+    <string name="manage_count">Juegos seleccionados: %1$d</string>
+    <string name="manage_delete">Eliminar perfil</string>
+    <string name="manage_delete_body">Juegos vinculados: %1$d. Usarán el perfil global predeterminado. Se conservarán los ajustes individuales y las partidas.</string>
+    <string name="manage_delete_prompt">¿Eliminar «%1$s»?</string>
+    <string name="manage_deleting">Eliminando perfil…</string>
+    <string name="manage_edit">Editar perfil</string>
+    <string name="manage_length">Usa entre 1 y 64 caracteres.</string>
+    <string name="manage_rename">Cambiar nombre del perfil</string>
+    <string name="manage_reset">Restablecer ajustes individuales · %1$s</string>
+    <string name="manage_retain">Conservar ajustes individuales</string>
+    <string name="manage_save_error">No se pudieron guardar los perfiles</string>
+    <string name="manage_scope">Solo cambia esta categoría. Se conservan las partidas y los ajustes de compatibilidad.</string>
+    <string name="manage_shader">Los sombreadores retro usan su propio filtrado. Se desactivan FSR, interpolación y filtros LCD.</string>
+    <string name="manage_support">Opciones gráficas por motor</string>
+    <string name="manage_support_body">xBRZ, CRT, FSR y la interpolación requieren el renderizador GPU de Java o Mophun. La escala porcentual, la posición y el color de fondo se aplican a Java. Symbian admite tamaño, rotación y LCD. En lugar de escala entera se ajusta a la pantalla. El renderizador y la resolución del teléfono se eligen por juego.</string>
+    <string name="manage_taken">Ese nombre ya existe.</string>
+    <string name="manage_unavailable">Ajustes de juego no disponibles</string>
+    <string name="manage_update_error">No se pudo actualizar %1$s</string>
+</resources>

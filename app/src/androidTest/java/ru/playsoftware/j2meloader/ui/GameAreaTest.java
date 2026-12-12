@@ -2,6 +2,7 @@
 package ru.playsoftware.j2meloader.ui;
 
 import android.content.Context;
+import ru.playsoftware.j2meloader.R;
 import android.content.Intent;
 import android.graphics.Rect;
 import android.view.MotionEvent;
@@ -31,6 +32,12 @@ public class GameAreaTest {
         MotionEvent e = MotionEvent.obtain(1, 2, type, x, y, 0);
         try {v.dispatchTouchEvent(e);} finally {e.recycle();}
     }
+    @Test public void unmeasuredDraftAfterRotationUsesFullWindow() {
+        assertEquals(new Rect(0, 0, 720, 1450), GameArea.bounds(new int[6], 720, 1450));
+        assertEquals(new Rect(0, 0, 720, 1450),
+                GameArea.bounds(new int[]{1450, 720, 0, 0, 0, 0}, 720, 1450));
+    }
+
     @Test public void drawSaveReopenAndResetPortrait() throws Exception {
         Context c = InstrumentationRegistry.getInstrumentation().getTargetContext();
         assertTrue(c.getPackageName().endsWith(".debug"));
@@ -43,11 +50,11 @@ public class GameAreaTest {
                     FrameLayout root = (FrameLayout)content.getChildAt(0);
                     View preview = root.getChildAt(0);
                     assertTrue(preview.getHeight()>340);
-                    button(root,"Draw").performClick();
+                    button(root,a.getString(R.string.setup_area_draw)).performClick();
                     touch(preview, MotionEvent.ACTION_DOWN,31,71);
                     touch(preview, MotionEvent.ACTION_MOVE,283,331);
                     touch(preview, MotionEvent.ACTION_UP,283,331);
-                    button(root,"Save").performClick();
+                    button(root,a.getString(R.string.save)).performClick();
                     int[] data = GameArea.read(c,true);
                     assertArrayEquals(new int[]{preview.getWidth(),preview.getHeight(),31,71,283,331},data);
                     assertEquals(new Rect(62,142,566,662),GameArea.bounds(data,data[0]*2,data[1]*2));
@@ -56,21 +63,21 @@ public class GameAreaTest {
             try (ActivityScenario<GameAreaActivity> scenario = ActivityScenario.launch(intent)) {
                 scenario.onActivity(a -> {
                     View root = a.findViewById(android.R.id.content);
-                    button(root,"Pixels").performClick();
+                    button(root,a.getString(R.string.setup_area_pixels)).performClick();
                     View dialog = null;
                     for (View window : android.view.inspector.WindowInspector.getGlobalWindowViews()) {
-                        if (button(window, "Preview") != null) dialog = window;
+                        if (button(window, a.getString(R.string.controls_preview)) != null) dialog = window;
                     }
                     assertNotNull(dialog);
                     java.util.ArrayList<View> fields = new java.util.ArrayList<>();
-                    for (String name : new String[]{"X from left","Y from top","Width","Height"}) {
+                    for (String name : new String[]{a.getString(R.string.setup_area_x),a.getString(R.string.setup_area_y),a.getString(R.string.PREF_WIDTH),a.getString(R.string.PREF_HEIGHT)}) {
                         dialog.findViewsWithText(fields,name,View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
                     }
                     assertEquals(4,fields.size());
                     int[] values = {37,59,241,319};
                     for (int i=0;i<4;i++) ((android.widget.EditText)fields.get(i)).setText(String.valueOf(values[i]));
-                    button(dialog,"Preview").performClick();
-                    button(root,"Save").performClick();
+                    button(dialog,a.getString(R.string.controls_preview)).performClick();
+                    button(root,a.getString(R.string.save)).performClick();
                     int[] data = GameArea.read(c,true);
                     assertEquals(new Rect(37,59,278,378),GameArea.bounds(data,data[0],data[1]));
                 });
@@ -78,8 +85,8 @@ public class GameAreaTest {
             try (ActivityScenario<GameAreaActivity> scenario = ActivityScenario.launch(intent)) {
                 scenario.onActivity(a -> {
                     View root = a.findViewById(android.R.id.content);
-                    button(root,"Reset").performClick();
-                    button(root,"Save").performClick();
+                    button(root,a.getString(R.string.reset)).performClick();
+                    button(root,a.getString(R.string.save)).performClick();
                     int[] data = GameArea.read(c,true);
                     assertEquals(new Rect(0,0,640,480),GameArea.bounds(data,640,480));
                 });

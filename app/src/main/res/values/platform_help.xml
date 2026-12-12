@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_bada_import_hint">Add a Samsung bada Marmalade game (.zip, .oap or .rar). No firmware is needed.</string>
+    <string name="library_cbe_import_hint">Add a CBE game or a ZIP with its resources. Games run offline without a BIOS.</string>
+    <string name="library_exen_import_hint">Add an ExEn game (.exn) or a game ZIP. Install gensimu.exe under System files.</string>
+    <string name="library_hiptop_import_hint">Add a Danger handset bundle (.bndl) or simulator game (.jar).</string>
+    <string name="library_maemo_import_hint">Add a Maemo 5 game package (.deb).</string>
+    <string name="library_meego_import_hint">Add a MeeGo Harmattan game package (.deb).</string>
+    <string name="library_mrp_import_hint">Add an MRP game or a ZIP containing the game. No BIOS is required.</string>
+    <string name="library_picosystem_import_hint">Add a PicoSystem game (.uf2) or a ZIP containing one game.</string>
+    <string name="library_sailfish_import_hint">Add a Sailfish OS game package (.rpm).</string>
+    <string name="library_snowfish_import_hint">Add a SnowFish APP, or a ZIP with the game and its companion files. No BIOS is required.</string>
+    <string name="library_wp7_import_hint">Add a Windows Phone XNA game (.xap).</string>
+</resources>

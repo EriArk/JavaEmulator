@@ -82,14 +82,14 @@ public class SharedProfileUiTest {
             chooseBase("Standard Gamepad");
             assertEquals(pad.id,game.sharedProfileId);assertEquals(2,game.touchTheme);capture("game-profile");
             press(menu.text(R.string.settings_profiles));capture("profile-manager");press(menu.text(R.string.shared_profiles_assign));
-            press("First game");press("Second game");press("Choose profile for selection");press("Standard Gamepad");
-            press("Also reset control game overrides");press("Apply to selected games");android.os.SystemClock.sleep(250);
+            press("First game");press("Second game");press(menu.text(R.string.manage_choose));press("Standard Gamepad");
+            press(menu.text(R.string.manage_reset, menu.text(R.string.profile_touch)));press(menu.text(R.string.manage_apply));android.os.SystemClock.sleep(250);
             capture("bulk-confirmation");
             confirm();
             waitFor(menu.text(R.string.add_profile_description));
             assertEquals(pad.id,ProfilesManager.loadConfig(one).sharedProfileId);assertEquals(pad.id,ProfilesManager.loadConfig(two).sharedProfileId);
             assertEquals(Integer.valueOf(1),ProfilesManager.loadConfig(two).touchLayout);
-            press("Standard Gamepad");press("Edit profile");capture("shared-editor");
+            press("Standard Gamepad");press(menu.text(R.string.manage_edit));capture("shared-editor");
         }finally{main(()->{if(menu!=null)menu.dismiss();});remove(root);}
     }
     private android.widget.Spinner spinner(View view) {
@@ -107,7 +107,7 @@ public class SharedProfileUiTest {
         try(ActivityScenario<SettingsActivity> scenario=ActivityScenario.launch(SettingsActivity.class)){
             scenario.onActivity(activity->menu=SharedProfileDialog.show(activity,game,null,SharedProfiles.GRAPHICS));
             chooseBase("My image");assertEquals(image.id,game.graphicsProfileId);assertEquals(2,game.retroShader);assertEquals("independent-pad",game.sharedProfileId);assertEquals(2,game.touchSize);
-            press(menu.text(R.string.settings_profiles));press("My image");press("Edit profile");
+            press(menu.text(R.string.settings_profiles));press("My image");press(menu.text(R.string.manage_edit));
             main(()->{
                 View rootView=menu.getWindow().getDecorView();assertNotNull(find(rootView,menu.text(R.string.game_image_preset)));assertNull(find(rootView,menu.text(R.string.game_touch_layout)));
                 View label=find(rootView,menu.text(R.string.game_image_preset));android.widget.Spinner choice=spinner((View)label.getParent());assertNotNull(choice);choice.setSelection(3);
@@ -126,7 +126,7 @@ public class SharedProfileUiTest {
         try(ActivityScenario<SettingsActivity> scenario=ActivityScenario.launch(SettingsActivity.class)){
             scenario.onActivity(activity->menu=SharedProfileDialog.show(activity,game,null,SharedProfiles.PHYSICAL));
             chooseBase("My controller");assertEquals(entry.id,game.physicalProfileId);
-            press(menu.text(R.string.settings_profiles));press("My controller");press("Edit profile");capture("physical-profile-editor");
+            press(menu.text(R.string.settings_profiles));press("My controller");press(menu.text(R.string.manage_edit));capture("physical-profile-editor");
             press(menu.text(R.string.game_controller_mapping));
             java.lang.reflect.Field editor=GameMenuDialog.class.getDeclaredField("editor");editor.setAccessible(true);
             android.app.Dialog dialog=(android.app.Dialog)editor.get(menu);assertNotNull(dialog);

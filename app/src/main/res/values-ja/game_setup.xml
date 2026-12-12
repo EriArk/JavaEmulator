@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_open_file">ゲームを開く</string>
+    <string name="setup_read_file">ゲームファイルを読み込み中</string>
+    <string name="setup_choose_target">プラットフォームを選択</string>
+    <string name="setup_legacy_targets">Java ME、Mophun または Symbian</string>
+    <string name="setup_installing">ゲームをインストール中</string>
+    <string name="setup_install_error">ゲームをインストールできませんでした</string>
+    <string name="setup_wipi_test">WIPI テストパッケージを開く</string>
+    <string name="setup_web_size">%1$s の画面サイズ</string>
+    <string name="setup_web_restart">%1$s の画面サイズ（ゲームを再起動します）</string>
+    <string name="setup_web_error">画面サイズを保存できませんでした</string>
+    <string name="setup_area_draw">範囲指定</string>
+    <string name="setup_area_pixels">ピクセル</string>
+    <string name="setup_area_corners">表示領域の隅から対角の隅までドラッグしてください</string>
+    <string name="setup_area_error">ゲーム領域を保存できませんでした</string>
+    <string name="setup_area_x">左端からの X 座標</string>
+    <string name="setup_area_y">上端からの Y 座標</string>
+    <string name="setup_area_title">ゲーム領域（ピクセル）</string>
+    <string name="setup_area_range">%1$d～%2$d の値を入力してください</string>
+    <string name="setup_area_drag">ゲーム領域または端をドラッグ</string>
+    <string name="setup_area_resize">端をドラッグしてサイズ変更、内側をドラッグして移動</string>
+    <string name="setup_area_stats">X %1$d\u0020\u0020 Y %2$d\u0020\u0020\u0020\u0020 %3$d × %4$d px</string>
+</resources>

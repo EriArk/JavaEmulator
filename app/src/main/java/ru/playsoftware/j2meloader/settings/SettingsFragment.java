@@ -95,7 +95,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             Intent probe = new Intent("io.github.eriark.abyssme.WIPI_PROBE").setPackage(requireContext().getPackageName());
             if (probe.resolveActivity(requireContext().getPackageManager()) != null) {
                 Preference launch = new Preference(requireContext());
-                launch.setTitle("Open WIPI test package");
+                launch.setTitle(R.string.setup_wipi_test);
                 launch.setLayoutResource(R.layout.preference_compact);
                 launch.setIntent(probe);
                 getPreferenceScreen().addPreference(launch);

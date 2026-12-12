@@ -83,7 +83,7 @@ public final class SharedProfileDialog {
         for(File dir:prepared){ProfileModel p=ProfilesManager.loadConfig(dir);if(p!=null)usages.put(store.profileId(p),usages.getOrDefault(store.profileId(p),0)+1);}
     }
     private void action(String label,Runnable action){menu.action(label,R.drawable.ic_baseline_tune_24,action);}
-    private void error(Exception e){menu.message("Could not save profiles: "+e.getMessage());}
+    private void error(Exception e){menu.message(menu.text(R.string.manage_save_error) + "\n" + e.getMessage());}
     private boolean save(){try{store.write(root,catalog);return true;}catch(Exception e){error(e);return false;}}
     private void home(){
         menu.page(context.getString(R.string.settings_profiles));
@@ -98,7 +98,7 @@ public final class SharedProfileDialog {
     private void createFromGame(Runnable back) {
         boolean raw = store == SharedProfiles.CONTROLS && (Objects.equals(game.touchLayout, TouchDeck.LEGACY)
                 || game.touchLayout == null && game.dir != null && new File(game.dir, Config.MIDLET_KEY_LAYOUT_FILE).isFile());
-        action(raw ? menu.text(R.string.save_profile) + " · Legacy" : menu.text(R.string.editor_from_game), () -> name(context.getString(R.string.add_profile_description), "", n -> {
+        action(raw ? menu.text(R.string.save_profile) + " · " + menu.text(R.string.game_legacy_controls) : menu.text(R.string.editor_from_game), () -> name(context.getString(R.string.add_profile_description), "", n -> {
             ProfileModel source = ProfilesManager.copy(game);
             if (raw) {
                 source.legacyKeypad = LegacyKeypadEditor.capture(source);
@@ -201,19 +201,20 @@ public final class SharedProfileDialog {
         menu.setBackAction(menu::dismiss);
     }
     private void details(SharedProfiles.Entry e){
-        menu.page(e.name);action("Edit profile",()->edit(e));
-        action("Rename",()->name("Rename profile",e.name,n->{
-            if(n.trim().isEmpty()||n.trim().length()>64)throw new IllegalArgumentException("Use 1–64 characters.");
-            for(SharedProfiles.Entry other:catalog.profiles)if(other!=e && other.name.equalsIgnoreCase(n.trim()))throw new IllegalArgumentException("Name already used.");
+        menu.page(e.name);action(menu.text(R.string.manage_edit),()->edit(e));
+        action(menu.text(R.string.action_context_rename),()->name(menu.text(R.string.manage_rename),e.name,n->{
+            if(n.trim().isEmpty()||n.trim().length()>64)throw new IllegalArgumentException(menu.text(R.string.manage_length));
+            for(SharedProfiles.Entry other:catalog.profiles)if(other!=e && other.name.equalsIgnoreCase(n.trim()))throw new IllegalArgumentException(menu.text(R.string.manage_taken));
             e.name=n.trim();if(save())details(e);
         }));
-        action("Duplicate",()->name("Duplicate profile",e.name+" copy",n->{store.create(catalog,n,e.values);if(save())home();}));
+        action(menu.text(R.string.mapper_duplicate),()->name(menu.text(R.string.mapper_duplicate),menu.text(R.string.manage_copy, e.name),n->{store.create(catalog,n,e.values);if(save())home();}));
         int count=affected(e.id);
-        action("Delete profile",()->confirm("Delete "+e.name+"?",count+" games use this profile. They will fall back to Global default; game overrides and saves remain.",()->{
+        action(menu.text(R.string.manage_delete),()->confirm(menu.text(R.string.manage_delete_prompt, e.name),
+                menu.text(R.string.manage_delete_body, count), () -> {
             // Clear references before removing the definition; an interrupted operation leaves a valid base.
-            run("Deleting profile…",()->{for(File dir:configs()){
+            run(menu.text(R.string.manage_deleting),()->{for(File dir:configs()){
                 ProfileModel p=ProfilesManager.loadConfig(dir);
-                if(p!=null && e.id.equals(store.profileId(p))){store.assign(p,null,catalog);if(!ProfilesManager.saveConfig(p))throw new java.io.IOException("Could not update "+dir.getName());}
+                if(p!=null && e.id.equals(store.profileId(p))){store.assign(p,null,catalog);if(!ProfilesManager.saveConfig(p))throw new java.io.IOException(menu.text(R.string.manage_update_error, dir.getName()));}
             }
             catalog.profiles.remove(e);store.write(root,catalog);refreshGames();
             },()->{if(game!=null && e.id.equals(store.profileId(game)))store.assign(game,null,catalog);home();});
@@ -275,9 +276,9 @@ public final class SharedProfileDialog {
             if(i==ImagePresets.CUSTOM)draft.retroShader=0;else ImagePresets.apply(draft,i,true);
             edit(e,draft);
         });
-        action("Supported settings by engine",()->{
-            menu.page("Graphics support");
-            menu.message("xBRZ, CRT, FSR and interpolation require the Java GPU renderer or Mophun. Scale percentage, position and background color apply to Java. Symbian uses size, rotation and LCD options; integer scaling falls back to Fit. Renderer and phone resolution remain per game.");
+        action(menu.text(R.string.manage_support),()->{
+            menu.page(menu.text(R.string.manage_support));
+            menu.message(menu.text(R.string.manage_support_body));
             menu.setBackAction(()->edit(e,draft));
         });
         menu.choice(menu.text(R.string.game_picture_size),menu.labels(R.array.game_picture_sizes),Math.max(0,Math.min(3,draft.screenScaleType)),i->draft.screenScaleType=i);
@@ -297,7 +298,7 @@ public final class SharedProfileDialog {
             menu.percentage(menu.text(R.string.game_sharpness),Math.max(0,Math.min(100,draft.fsrSharpness)),0,i->draft.fsrSharpness=i);
             menu.toggle(menu.text(R.string.game_interpolation),draft.frameInterpolation,v->draft.frameInterpolation=v);
             GameSettingsPages.screenEffectChoice(menu,draft);
-        } else menu.message("Retro shaders use their own filtering; FSR, interpolation and LCD filters are inactive.");
+        } else menu.message(menu.text(R.string.manage_shader));
         menu.choice("Mophun · " + menu.text(R.string.game_capture_image),menu.labels(R.array.game_capture_modes),draft.mophunCaptureEnhanced?0:1,i->draft.mophunCaptureEnhanced=i==0);
     }
     private List<File> configs(){return prepared;}
@@ -317,10 +318,10 @@ public final class SharedProfileDialog {
     }
     private void bulk(){
         List<File> games=configs();menu.page(menu.text(R.string.shared_profiles_assign));
-        menu.message("Select prepared games. Assignment keeps game overrides; resetting them is a separate explicit choice.");
+        menu.message(menu.text(R.string.manage_bulk_help));
         for(File dir:games)menu.toggle(gameLabel(dir),pending.contains(dir.getAbsolutePath()),yes->{if(yes)pending.add(dir.getAbsolutePath());else pending.remove(dir.getAbsolutePath());});
-        action("Choose profile for selection",()->{
-            menu.page("Choose profile for "+pending.size()+" games");
+        action(menu.text(R.string.manage_choose),()->{
+            menu.page(menu.text(R.string.manage_count, pending.size()));
             action(context.getString(R.string.shared_profiles_default),()->bulkConfirm(null));
             for(SharedProfiles.Entry e:catalog.profiles)action(e.name,()->bulkConfirm(e.id));
             menu.setBackAction(this::bulk);
@@ -328,14 +329,20 @@ public final class SharedProfileDialog {
     }
     private void bulkConfirm(String id){
         boolean[] reset={false};
-        menu.page("Confirm assignment");menu.message(pending.size()+" selected games. Only this profile category changes. Saves and compatibility settings are unchanged.");
-        menu.toggle("Also reset "+(store.physical?"physical mapping":store.graphics?"graphics":"control")+" game overrides",false,v->reset[0]=v);
-        action("Apply to selected games",()->confirm("Apply profile?",pending.size()+" games"+(reset[0]?"; clear their "+(store.physical?"physical mapping":store.graphics?"graphics":"control")+" overrides.":"; keep their overrides."),()->{
+        String count = menu.text(R.string.manage_count, pending.size());
+        String category = menu.text(store.physical ? R.string.profile_pad
+                : store.graphics ? R.string.profile_video : R.string.profile_touch);
+        String resetLabel = menu.text(R.string.manage_reset, category);
+        menu.page(menu.text(R.string.manage_confirm));
+        menu.message(count + "\n" + menu.text(R.string.manage_scope));
+        menu.toggle(resetLabel, false, value -> reset[0] = value);
+        action(menu.text(R.string.manage_apply), () -> confirm(menu.text(R.string.manage_ask),
+                count + "\n" + (reset[0] ? resetLabel : menu.text(R.string.manage_retain)), () -> {
             // Retain failed/unprocessed games for a deliberate retry.
-            run("Assigning profiles…",()->{for(String path:new ArrayList<>(pending)){
-                ProfileModel p=ProfilesManager.loadConfig(new File(path));if(p==null)throw new java.io.IOException("Unavailable game settings");
+            run(menu.text(R.string.manage_assigning),()->{for(String path:new ArrayList<>(pending)){
+                ProfileModel p=ProfilesManager.loadConfig(new File(path));if(p==null)throw new java.io.IOException(menu.text(R.string.manage_unavailable));
                 store.assign(p,id,catalog);if(reset[0])store.clear(p,null,catalog);
-                if(!ProfilesManager.saveConfig(p))throw new java.io.IOException("Could not update "+new File(path).getName());pending.remove(path);
+                if(!ProfilesManager.saveConfig(p))throw new java.io.IOException(menu.text(R.string.manage_update_error, new File(path).getName()));pending.remove(path);
             }refreshGames();},this::home);
         }));menu.setBackAction(this::bulk);
     }

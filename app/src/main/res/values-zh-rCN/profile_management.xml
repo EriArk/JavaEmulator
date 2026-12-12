@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manage_apply">应用到所选游戏</string>
+    <string name="manage_ask">应用配置？</string>
+    <string name="manage_assigning">正在分配配置…</string>
+    <string name="manage_bulk_help">请选择游戏。除非选择重置，否则会保留单独设置。</string>
+    <string name="manage_choose">为所选游戏选择配置</string>
+    <string name="manage_confirm">确认分配</string>
+    <string name="manage_copy">%1$s 副本</string>
+    <string name="manage_count">已选游戏数：%1$d</string>
+    <string name="manage_delete">删除配置</string>
+    <string name="manage_delete_body">关联游戏数：%1$d。将改用全局默认配置，保留单独设置和存档。</string>
+    <string name="manage_delete_prompt">删除“%1$s”？</string>
+    <string name="manage_deleting">正在删除配置…</string>
+    <string name="manage_edit">编辑配置</string>
+    <string name="manage_length">请输入 1～64 个字符。</string>
+    <string name="manage_rename">重命名配置</string>
+    <string name="manage_reset">重置单独设置 · %1$s</string>
+    <string name="manage_retain">保留单独设置</string>
+    <string name="manage_save_error">无法保存配置</string>
+    <string name="manage_scope">仅更改当前类别。存档和兼容性设置会保留。</string>
+    <string name="manage_shader">复古着色器自带滤镜。FSR、插帧和液晶滤镜已停用。</string>
+    <string name="manage_support">各引擎支持的图形选项</string>
+    <string name="manage_support_body">xBRZ、CRT、FSR 和插帧需使用 Java GPU 渲染器或 Mophun。缩放比例、位置和背景色适用于 Java。Symbian 支持尺寸、旋转和液晶选项，整数缩放会改为适应屏幕。渲染器和手机分辨率按游戏设置。</string>
+    <string name="manage_taken">名称已被使用。</string>
+    <string name="manage_unavailable">游戏设置不可用</string>
+    <string name="manage_update_error">无法更新 %1$s</string>
+</resources>

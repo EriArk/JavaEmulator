@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manage_apply">Appliquer aux jeux sélectionnés</string>
+    <string name="manage_ask">Appliquer le profil ?</string>
+    <string name="manage_assigning">Affectation des profils…</string>
+    <string name="manage_bulk_help">Choisissez les jeux. Les réglages individuels sont conservés sauf si vous demandez leur réinitialisation.</string>
+    <string name="manage_choose">Choisir un profil pour la sélection</string>
+    <string name="manage_confirm">Confirmer l’affectation</string>
+    <string name="manage_copy">%1$s (copie)</string>
+    <string name="manage_count">Jeux sélectionnés : %1$d</string>
+    <string name="manage_delete">Supprimer le profil</string>
+    <string name="manage_delete_body">Jeux liés : %1$d. Ils utiliseront le profil global par défaut. Les réglages individuels et les sauvegardes seront conservés.</string>
+    <string name="manage_delete_prompt">Supprimer « %1$s » ?</string>
+    <string name="manage_deleting">Suppression du profil…</string>
+    <string name="manage_edit">Modifier le profil</string>
+    <string name="manage_length">Utilisez 1 à 64 caractères.</string>
+    <string name="manage_rename">Renommer le profil</string>
+    <string name="manage_reset">Réinitialiser les réglages individuels · %1$s</string>
+    <string name="manage_retain">Conserver les réglages individuels</string>
+    <string name="manage_save_error">Impossible d’enregistrer les profils</string>
+    <string name="manage_scope">Seule cette catégorie change. Les sauvegardes et les réglages de compatibilité sont conservés.</string>
+    <string name="manage_shader">Les shaders rétro utilisent leur propre filtrage. FSR, interpolation et filtres LCD sont inactifs.</string>
+    <string name="manage_support">Options graphiques par moteur</string>
+    <string name="manage_support_body">xBRZ, CRT, FSR et l’interpolation nécessitent le rendu GPU de Java ou Mophun. Le pourcentage, la position et la couleur de fond concernent Java. Symbian gère la taille, la rotation et le filtre LCD. La mise à l’échelle entière est remplacée par l’ajustement à l’écran. Le rendu et la résolution du téléphone restent propres à chaque jeu.</string>
+    <string name="manage_taken">Ce nom est déjà pris.</string>
+    <string name="manage_unavailable">Réglages du jeu indisponibles</string>
+    <string name="manage_update_error">Mise à jour de %1$s impossible</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_open_file">Открыть игру</string>
+    <string name="setup_read_file">Чтение файла игры</string>
+    <string name="setup_choose_target">Выберите платформу</string>
+    <string name="setup_legacy_targets">Java ME, Mophun или Symbian</string>
+    <string name="setup_installing">Установка игры</string>
+    <string name="setup_install_error">Не удалось установить игру</string>
+    <string name="setup_wipi_test">Открыть тестовый пакет WIPI</string>
+    <string name="setup_web_size">Размер экрана %1$s</string>
+    <string name="setup_web_restart">Размер экрана %1$s (игра перезапустится)</string>
+    <string name="setup_web_error">Не удалось сохранить размер экрана игры</string>
+    <string name="setup_area_draw">Выделить</string>
+    <string name="setup_area_pixels">Пиксели</string>
+    <string name="setup_area_corners">Проведите от одного угла видимой области до противоположного</string>
+    <string name="setup_area_error">Не удалось сохранить игровую область</string>
+    <string name="setup_area_x">X от левого края</string>
+    <string name="setup_area_y">Y от верхнего края</string>
+    <string name="setup_area_title">Игровая область в пикселях</string>
+    <string name="setup_area_range">Введите число от %1$d до %2$d</string>
+    <string name="setup_area_drag">Перетащите игровую область или её границы</string>
+    <string name="setup_area_resize">Тяните за края, чтобы изменить размер, или за центр, чтобы переместить</string>
+    <string name="setup_area_stats">X %1$d\u0020\u0020 Y %2$d\u0020\u0020\u0020\u0020 %3$d × %4$d пкс</string>
+</resources>

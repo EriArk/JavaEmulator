@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_open_file">打开游戏</string>
+    <string name="setup_read_file">正在读取游戏文件</string>
+    <string name="setup_choose_target">选择平台</string>
+    <string name="setup_legacy_targets">Java ME、Mophun 或 Symbian</string>
+    <string name="setup_installing">正在安装游戏</string>
+    <string name="setup_install_error">无法安装游戏</string>
+    <string name="setup_wipi_test">打开 WIPI 测试包</string>
+    <string name="setup_web_size">%1$s 屏幕尺寸</string>
+    <string name="setup_web_restart">%1$s 屏幕尺寸（将重启游戏）</string>
+    <string name="setup_web_error">无法保存游戏屏幕尺寸</string>
+    <string name="setup_area_draw">框选</string>
+    <string name="setup_area_pixels">像素</string>
+    <string name="setup_area_corners">从可见区域的一角拖到对角</string>
+    <string name="setup_area_error">无法保存游戏区域</string>
+    <string name="setup_area_x">距左边缘 X</string>
+    <string name="setup_area_y">距上边缘 Y</string>
+    <string name="setup_area_title">游戏区域（像素）</string>
+    <string name="setup_area_range">请输入 %1$d 到 %2$d 之间的数值</string>
+    <string name="setup_area_drag">拖动游戏区域或其边缘</string>
+    <string name="setup_area_resize">拖动边缘调整大小，拖动内部移动位置</string>
+    <string name="setup_area_stats">X %1$d\u0020\u0020 Y %2$d\u0020\u0020\u0020\u0020 %3$d × %4$d 像素</string>
+</resources>

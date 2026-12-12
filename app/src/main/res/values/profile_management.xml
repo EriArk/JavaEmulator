@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manage_apply">Apply to selected games</string>
+    <string name="manage_ask">Apply profile?</string>
+    <string name="manage_assigning">Assigning profiles…</string>
+    <string name="manage_bulk_help">Select games. Individual settings are kept unless you choose to reset them.</string>
+    <string name="manage_choose">Choose profile for selection</string>
+    <string name="manage_confirm">Confirm assignment</string>
+    <string name="manage_copy">%1$s copy</string>
+    <string name="manage_count">Selected games: %1$d</string>
+    <string name="manage_delete">Delete profile</string>
+    <string name="manage_delete_body">Linked games: %1$d. They will use the global default. Individual settings and saves will be kept.</string>
+    <string name="manage_delete_prompt">Delete %1$s?</string>
+    <string name="manage_deleting">Deleting profile…</string>
+    <string name="manage_edit">Edit profile</string>
+    <string name="manage_length">Use 1–64 characters.</string>
+    <string name="manage_rename">Rename profile</string>
+    <string name="manage_reset">Reset individual settings · %1$s</string>
+    <string name="manage_retain">Keep individual settings</string>
+    <string name="manage_save_error">Could not save profiles</string>
+    <string name="manage_scope">Only this category changes. Saves and compatibility settings are kept.</string>
+    <string name="manage_shader">Retro shaders use their own filtering. FSR, interpolation and LCD filters are inactive.</string>
+    <string name="manage_support">Graphics support by engine</string>
+    <string name="manage_support_body">xBRZ, CRT, FSR and interpolation require the Java GPU renderer or Mophun. Scale percentage, position and background color apply to Java. Symbian uses size, rotation and LCD options. Integer scaling falls back to Fit. Renderer and phone resolution remain per game.</string>
+    <string name="manage_taken">Name already used.</string>
+    <string name="manage_unavailable">Game settings unavailable</string>
+    <string name="manage_update_error">Could not update %1$s</string>
+</resources>

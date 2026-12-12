@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manage_apply">Применить к выбранным играм</string>
+    <string name="manage_ask">Применить профиль?</string>
+    <string name="manage_assigning">Назначение профилей…</string>
+    <string name="manage_bulk_help">Выберите игры. Индивидуальные настройки сохранятся, если вы не выберете сброс.</string>
+    <string name="manage_choose">Выбрать профиль для отмеченных игр</string>
+    <string name="manage_confirm">Подтвердить назначение</string>
+    <string name="manage_copy">%1$s (копия)</string>
+    <string name="manage_count">Выбрано игр: %1$d</string>
+    <string name="manage_delete">Удалить профиль</string>
+    <string name="manage_delete_body">Связано игр: %1$d. Они перейдут на общий профиль по умолчанию. Индивидуальные настройки и сохранения останутся.</string>
+    <string name="manage_delete_prompt">Удалить «%1$s»?</string>
+    <string name="manage_deleting">Удаление профиля…</string>
+    <string name="manage_edit">Изменить профиль</string>
+    <string name="manage_length">Введите от 1 до 64 символов.</string>
+    <string name="manage_rename">Переименовать профиль</string>
+    <string name="manage_reset">Сбросить настройки игр · %1$s</string>
+    <string name="manage_retain">Сохранить индивидуальные настройки</string>
+    <string name="manage_save_error">Не удалось сохранить профили</string>
+    <string name="manage_scope">Изменится только эта категория. Сохранения и настройки совместимости останутся.</string>
+    <string name="manage_shader">У ретрошейдеров своя фильтрация. FSR, интерполяция и ЖК-фильтры отключены.</string>
+    <string name="manage_support">Возможности графики по движкам</string>
+    <string name="manage_support_body">Для xBRZ, CRT, FSR и интерполяции нужен GPU-рендерер Java или Mophun. В Java доступны масштаб в процентах, положение и цвет фона. В Symbian доступны размер, поворот и ЖК-фильтр. Вместо целочисленного масштаба используется вписывание. Рендерер и разрешение телефона задаются для каждой игры.</string>
+    <string name="manage_taken">Это имя уже занято.</string>
+    <string name="manage_unavailable">Настройки игры недоступны</string>
+    <string name="manage_update_error">Не удалось обновить %1$s</string>
+</resources>

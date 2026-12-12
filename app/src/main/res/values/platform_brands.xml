@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="platform_brand_java_me" translatable="false">Java ME</string>
+    <string name="platform_brand_mophun" translatable="false">Mophun</string>
+    <string name="platform_brand_symbian" translatable="false">Symbian</string>
+    <string name="platform_brand_n_gage" translatable="false">N-Gage</string>
+    <string name="platform_brand_wipi_skvm" translatable="false">WIPI / SKVM</string>
+    <string name="platform_brand_dingoo_a320" translatable="false">Dingoo A320</string>
+    <string name="platform_brand_gemei_a330" translatable="false">Gemei A330</string>
+    <string name="platform_brand_aquaplus_p_ece" translatable="false">Aquaplus P/ECE</string>
+    <string name="platform_brand_gamepark_gp32" translatable="false">GamePark GP32</string>
+    <string name="platform_brand_watara_supervision" translatable="false">Watara Supervision</string>
+    <string name="platform_brand_mega_duck" translatable="false">Mega Duck</string>
+    <string name="platform_brand_cybiko" translatable="false">Cybiko</string>
+    <string name="platform_brand_flash_lite" translatable="false">Flash Lite</string>
+    <string name="platform_brand_gamate" translatable="false">Gamate</string>
+    <string name="platform_brand_gameking" translatable="false">GameKing</string>
+    <string name="platform_brand_palm_os" translatable="false">Palm OS</string>
+    <string name="platform_brand_mediatek_mre" translatable="false">MediaTek MRE</string>
+    <string name="platform_brand_palm_webos" translatable="false">Palm webOS</string>
+    <string name="platform_brand_firefox_os" translatable="false">Firefox OS</string>
+    <string name="platform_brand_kaios" translatable="false">KaiOS</string>
+    <string name="platform_brand_atari_portfolio" translatable="false">Atari Portfolio</string>
+    <string name="platform_brand_pocket_pc" translatable="false">Pocket PC</string>
+    <string name="platform_brand_gizmondo" translatable="false">Gizmondo</string>
+    <string name="platform_brand_iphone_os" translatable="false">iPhone OS</string>
+    <string name="platform_brand_arduboy_fx" translatable="false">Arduboy / FX</string>
+    <string name="platform_brand_gamebuino_classic" translatable="false">Gamebuino Classic</string>
+    <string name="platform_brand_pokitto" translatable="false">Pokitto</string>
+    <string name="platform_brand_hartung_game_master" translatable="false">Hartung Game Master</string>
+    <string name="platform_brand_epoch_game_pocket_computer" translatable="false">Epoch Game Pocket Computer</string>
+    <string name="platform_brand_thumby" translatable="false">Thumby</string>
+    <string name="platform_brand_thumby_color" translatable="false">Thumby Color</string>
+    <string name="platform_brand_espboy" translatable="false">ESPboy</string>
+    <string name="platform_brand_j_sky" translatable="false">J-SKY</string>
+    <string name="platform_brand_doja_i_mode" translatable="false">DoJa / i-mode</string>
+    <string name="platform_brand_tizen_mobile" translatable="false">Tizen Mobile</string>
+    <string name="platform_brand_makecode_arcade" translatable="false">MakeCode Arcade</string>
+    <string name="platform_brand_microvision" translatable="false">Microvision</string>
+    <string name="platform_brand_brick_game" translatable="false">Brick Game</string>
+    <string name="platform_brand_tamagotchi" translatable="false">Tamagotchi</string>
+    <string name="platform_brand_game_watch" translatable="false">Game &amp; Watch</string>
+    <string name="platform_brand_tiger_lcd" translatable="false">Tiger LCD</string>
+    <string name="platform_brand_tiger_r_zone" translatable="false">Tiger R-Zone</string>
+    <string name="platform_brand_tiger_game_com" translatable="false">Tiger Game.com</string>
+    <string name="platform_brand_playdate" translatable="false">Playdate</string>
+    <string name="platform_brand_pewpew_lite" translatable="false">PewPew / Lite</string>
+    <string name="platform_brand_picopad_picogame" translatable="false">PicoPad / picogame</string>
+    <string name="platform_brand_psion" translatable="false">Psion</string>
+    <string name="platform_brand_apple_newton" translatable="false">Apple Newton</string>
+    <string name="platform_brand_tapwave_zodiac" translatable="false">Tapwave Zodiac</string>
+    <string name="platform_brand_star_i_appli" translatable="false">Star i-appli</string>
+    <string name="platform_brand_kddi_ezplus" translatable="false">KDDI EZplus</string>
+    <string name="platform_brand_v_smile_pocket" translatable="false">V.Smile Pocket</string>
+    <string name="platform_brand_leapster" translatable="false">Leapster</string>
+    <string name="platform_brand_qualcomm_brew" translatable="false">Qualcomm BREW</string>
+    <string name="platform_brand_zeebo" translatable="false">Zeebo</string>
+    <string name="platform_brand_gp2x" translatable="false">GP2X</string>
+    <string name="platform_brand_gp2x_wiz" translatable="false">GP2X Wiz</string>
+    <string name="platform_brand_caanoo" translatable="false">Caanoo</string>
+    <string name="platform_brand_gvm_gnex" translatable="false">GVM / GNEX</string>
+    <string name="platform_brand_blackberry_os" translatable="false">BlackBerry OS</string>
+    <string name="platform_brand_siemens_benq_siemens" translatable="false">Siemens / BenQ-Siemens</string>
+    <string name="platform_brand_nokia_communicator" translatable="false">Nokia Communicator</string>
+    <string name="platform_brand_maemo_5" translatable="false">Maemo 5</string>
+    <string name="platform_brand_meego_harmattan" translatable="false">MeeGo Harmattan</string>
+    <string name="platform_brand_sailfish_os" translatable="false">Sailfish OS</string>
+    <string name="platform_brand_cybiko_classic" translatable="false">Classic (v1)</string>
+    <string name="platform_brand_cybiko_xtreme" translatable="false">Xtreme</string>
+</resources>

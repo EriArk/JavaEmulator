@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package ru.playsoftware.j2meloader.storage;
 
+import ru.playsoftware.j2meloader.R;
+import ru.playsoftware.j2meloader.ui.AppPalette;
+import ru.playsoftware.j2meloader.ui.ConsoleSurface;
 import android.app.*;
 import android.os.*;
 import android.content.*;
@@ -76,21 +79,40 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
         ScrollView scroll=new ScrollView(this);content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);
         int pad=(int)(16*getResources().getDisplayMetrics().density);content.setPadding(pad,pad,pad,pad);scroll.addView(content);screenContent.removeAllViews();screenContent.addView(scroll);screenTitle(title);
     }
-    private TextView text(String s) {TextView v=new TextView(this);v.setText(s);v.setPadding(0,12,0,12);content.addView(v);return v;}
-    private void button(String s,Runnable action) {Button b=new Button(this);b.setText(s);b.setOnClickListener(v->action.run());content.addView(b);}
+    private TextView text(String label) {
+        TextView view = new TextView(this);
+        view.setText(label);
+        view.setTextColor(AppPalette.color(this, R.color.text_primary));
+        view.setPadding(0, dp(7), 0, dp(7));
+        content.addView(view);
+        return view;
+    }
+    private void button(String label, Runnable action) {
+        Button button = new Button(this);
+        ConsoleSurface.apply(button, ConsoleSurface.Kind.KEY);
+        button.setTextColor(AppPalette.color(this, R.color.text_primary));
+        button.setAllCaps(false);
+        button.setMinHeight(dp(48));
+        button.setPadding(dp(12), dp(10), dp(12), dp(10));
+        button.setText(label);
+        button.setOnClickListener(v -> action.run());
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.topMargin = dp(5);
+        content.addView(button, params);
+    }
     private void showLocations() {
-        page("Library storage location");
+        page(getString(R.string.storage_location));
         locations=true;
         if(StoragePaths.moving(this)) {
             offerRestore(StoragePaths.read(StoragePaths.journal(this)));
             offerRestore(StoragePaths.read(StoragePaths.pointer(this)));
-            text("A library move needs recovery. No unverified originals are deleted. Reinsert any missing card, then retry or keep the original location.");
-            button("Retry / finish move",()->work(()->{stopOtherProcesses();new LibraryMove(this).run(StoragePaths.read(StoragePaths.journal(this)),this::status);}));
-            button("Keep original location",()->work(()->{new LibraryMove(this).cancelUncommitted();}));
+            text(getString(R.string.storage_recover));
+            button(getString(R.string.storage_resume),()->work(()->{stopOtherProcesses();new LibraryMove(this).run(StoragePaths.read(StoragePaths.journal(this)),this::status);}));
+            button(getString(R.string.storage_keep),()->work(()->{new LibraryMove(this).cancelUncommitted();}));
             return;
         }
         if (waiting && !quiesced) {
-            text("Waiting for library storage…");
+            text(getString(R.string.storage_waiting));
             if (!quiescing) {
                 quiescing = true;
                 new Thread(() -> {
@@ -122,24 +144,24 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
             JSONObject other = CardLibraries.replacement(this,currentSelection);
             if (other != null) { switchTo(current -> {
                 JSONObject found = CardLibraries.replacement(this,current);
-                if (found == null) throw new IOException("The replacement card is no longer available.");
+                if (found == null) throw new IOException(getString(R.string.storage_missing));
                 return found;
             }); return; }
             offerRestore(currentSelection);
-            text("Waiting for your library. Insert its card or another registered library card to reopen automatically.");
-            if (!StoragePaths.hasTreeAccess(this,currentSelection)) text("Restore access to the selected folder to continue.");
+            text(getString(R.string.storage_insert));
+            if (!StoragePaths.hasTreeAccess(this,currentSelection)) text(getString(R.string.storage_restore));
             addHome(currentSelection);
             addCardChoices(currentSelection);
-            button("Retry",() -> { ejectedVolume = null; showLocations(); });
+            button(getString(R.string.system_retry),() -> { ejectedVolume = null; showLocations(); });
             handler.removeCallbacks(retryMount);
             if (retries-- > 0) handler.postDelayed(retryMount,600);
             return;
         }
-        text("Current library: "+StoragePaths.library(this)+"\nVirtual phones: "+StoragePaths.phones(this));
-        text("Moves installed games, saves, profiles and all virtual phones. Android app-specific storage is removed when you uninstall AbyssME. Keep a separate backup. Folders added for scanning remain in their original locations.");
+        text(getString(R.string.storage_paths, StoragePaths.library(this), StoragePaths.phones(this)));
+        text(getString(R.string.storage_help));
         addHome(currentSelection);
         int token = generation;
-        TextView checking = text("Checking available storage…");
+        TextView checking = text(getString(R.string.storage_checking));
         new Thread(() -> {
             java.util.ArrayList<Runnable> entries = new java.util.ArrayList<>();
             StorageManager sm = getSystemService(StorageManager.class);
@@ -151,11 +173,13 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
                     if (!LibraryDestination.usable(dir)) continue;
                     StorageVolume volume = sm.getStorageVolume(dir);
                     if (volume == null) continue;
-                    String medium = volume.isRemovable() ? "Removable SD card" : volume.getDescription(this);
-                    String label = medium + (shared ? " · Shared folder" : " · App storage") + "\n" +
-                            android.text.format.Formatter.formatFileSize(this,dir.getUsableSpace()) + " free";
+                    String medium = volume.isRemovable() ? getString(R.string.storage_card)
+                            : volume.isPrimary() ? getString(R.string.storage_internal) : volume.getDescription(this);
+                    String label = medium + " · " + getString(shared ? R.string.storage_shared : R.string.storage_app)
+                            + "\n" + getString(R.string.storage_free,
+                                    android.text.format.Formatter.formatFileSize(this, dir.getUsableSpace()));
                     entries.add(() -> {
-                        if (current.equals(dir.getPath())) text(label + " (current)");
+                        if (current.equals(dir.getPath())) text(label + " · " + getString(R.string.storage_current));
                         else button(label,() -> estimate(dir,shared,""));
                     });
                     if (shared && volume.isRemovable() && volume.getUuid() != null)
@@ -165,7 +189,7 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
                         // directory is Android/media/<package> below the public mount.
                         File root = Build.VERSION.SDK_INT >= 30 ? volume.getDirectory() :
                                 dir.getParentFile().getParentFile().getParentFile();
-                        if (root != null) entries.add(() -> button("Choose folder · " + medium,() -> {
+                        if (root != null) entries.add(() -> button(getString(R.string.eka_transfer_folder) + " · " + medium,() -> {
                             pickerVolume = root.getPath();
                             restoreTree = null;
                             Intent picker = volume.createOpenDocumentTreeIntent();
@@ -184,15 +208,15 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
                 if (isDestroyed() || token != generation) return;
                 content.removeView(checking);
                 for (Runnable entry : entries) entry.run();
-                text("Shared folders are visible in file managers. Android may remove the app’s Android/media folder on uninstall. Keep a separate backup. A custom folder must support direct game-file access.");
-                button("Back to library",this::openLibrary);
+                text(getString(R.string.storage_shared_help));
+                button(getString(R.string.storage_back),this::openLibrary);
             });
         },"Storage destinations").start();
     }
     private void addHome(JSONObject record) {
         JSONObject home = record.optJSONObject("home");
         if (home != null && StoragePaths.available(this,home))
-            button("Open original library",() -> switchTo(current -> current.getJSONObject("home")));
+            button(getString(R.string.storage_original),() -> switchTo(current -> current.getJSONObject("home")));
     }
     private void addCardChoices(JSONObject record) {
         int token = generation;
@@ -220,12 +244,12 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
         if (id.equals(record.optString("cardId")) || id.equals(activeVolumeId(record))) return;
         JSONObject known = CardLibraries.registered(record,id);
         if (known != null && !StoragePaths.available(this,known)) { offerRestore(known); return; }
-        button((known == null ? "Set up separate library · " : "Open card library · ") + volume.getDescription(this),() -> {
+        button((known == null ? getString(R.string.storage_separate) : getString(R.string.storage_open_card)) + " · " + volume.getDescription(this),() -> {
             if (known != null) { switchTo(current -> current.getJSONObject("cards").getJSONObject(id)); return; }
-            page("Use a separate card library?");
-            text("This card keeps its own games, saves and virtual phones. You can swap registered cards at the library screen. Exit your game before removing a card to finish saving.");
-            button("Use this card",() -> switchTo(current -> CardLibraries.openOrCreate(this,dir,id)));
-            button("Cancel",this::showLocations);
+            page(getString(R.string.storage_ask_card));
+            text(getString(R.string.storage_card_help));
+            button(getString(R.string.storage_use),() -> switchTo(current -> CardLibraries.openOrCreate(this,dir,id)));
+            button(getString(R.string.game_cancel),this::showLocations);
         });
     }
     private String activeVolumeId(JSONObject record) {
@@ -235,8 +259,8 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
         if (opening) return;
         opening = true;
         handler.removeCallbacks(retryMount);
-        page("Opening library");
-        text("Loading games from the selected storage…");
+        page(getString(R.string.storage_opening));
+        text(getString(R.string.storage_loading));
         worker = new Thread(() -> {
             try {
                 new LibraryMove(this).switchLibrary(this::stopOtherProcesses,target);
@@ -254,7 +278,7 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
     private void offerRestore(JSONObject record) {
         String tree = record.optString("tree");
         if (tree.isEmpty() || StoragePaths.hasTreeAccess(this,record)) return;
-        button("Grant access to the selected folder again",() -> {
+        button(getString(R.string.storage_restore),() -> {
             restoreTree = tree;
             android.net.Uri uri = android.net.Uri.parse(tree);
             android.net.Uri document = android.provider.DocumentsContract.buildDocumentUri(
@@ -267,10 +291,10 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
         super.onActivityResult(request,result,data);
         if (request != PICK || result != RESULT_OK || data == null || data.getData() == null) return;
         android.net.Uri uri = data.getData();
-        if ((data.getFlags() & RW) != RW) { failure(new IOException("The selected folder requires read and write access.")); return; }
+        if ((data.getFlags() & RW) != RW) { failure(new IOException(getString(R.string.storage_rw))); return; }
         if (restoreTree != null) {
             try {
-                if (!restoreTree.equals(uri.toString())) throw new IOException("Choose the original library folder.");
+                if (!restoreTree.equals(uri.toString())) throw new IOException(getString(R.string.storage_choose_original));
                 getContentResolver().takePersistableUriPermission(uri,RW);
                 showLocations();
             } catch (Exception e) { failure(e); }
@@ -286,7 +310,7 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
     }
     private interface Estimate { JSONObject plan() throws Exception; }
     private void prepare(Estimate estimate) {
-        page("Preparing move");progress=text("Calculating required space…");
+        page(getString(R.string.storage_prepare));progress=text(getString(R.string.storage_calculate));
         worker=new Thread(()->{
             try {JSONObject plan=estimate.plan();runOnUiThread(()->confirm(plan));}
             catch(Exception e){runOnUiThread(()->destinationFailure(e));}
@@ -294,14 +318,16 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
         },"Storage estimate");worker.start();
     }
     private void confirm(JSONObject plan) {
-        page("Move existing library?");
-        text("Estimated required space: "+android.text.format.Formatter.formatFileSize(this,plan.optLong("requiredBytes"))+" (includes filesystem allocation and 32 MiB reserve).\nDestination: "+plan.optString("volume")+"\n\nActive games and imports will close. Do not remove either storage device. Every copied file is verified before switching locations; only then are old copies deleted.");
-        button("Move library",()->work(()->{
+        page(getString(R.string.storage_ask));
+        text(getString(R.string.storage_estimate,
+                android.text.format.Formatter.formatFileSize(this, plan.optLong("requiredBytes")),
+                plan.optString("volume")));
+        button(getString(R.string.storage_move),()->work(()->{
             String tree = plan.optString("tree");
             if (!tree.isEmpty()) getContentResolver().takePersistableUriPermission(android.net.Uri.parse(tree),RW);
             new LibraryMove(this).beginQuiescent(plan,this::stopOtherProcesses,this::status);
         }));
-        button("Cancel",this::showLocations);
+        button(getString(R.string.game_cancel),this::showLocations);
     }
     private void stopOtherProcesses() throws IOException {
         ActivityManager manager=getSystemService(ActivityManager.class);
@@ -313,24 +339,24 @@ public final class StorageActivity extends ru.playsoftware.j2meloader.settings.C
             }
             if(!found)return;SystemClock.sleep(100);
         }
-        throw new IOException("Could not stop an active game. Close it and retry the move.");
+        throw new IOException(getString(R.string.storage_stop_game));
     }
     private void work(Job job) {
-        page("Moving library");progress=text("Preparing…");button("Cancel / stop after current operation",()->{if(worker!=null)worker.interrupt();});
+        page(getString(R.string.storage_moving));progress=text(getString(R.string.storage_prepare));button(getString(R.string.storage_stop),()->{if(worker!=null)worker.interrupt();});
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         worker=new Thread(()->{
-            try{job.run();runOnUiThread(()->{page("Library ready");text("The selected library and virtual phones are ready. Settings and favorites are preserved.");button("Open library",this::openLibrary);});}
+            try{job.run();runOnUiThread(()->{page(getString(R.string.storage_ready));text(getString(R.string.storage_done));button(getString(R.string.storage_open),this::openLibrary);});}
             catch(Exception e){runOnUiThread(()->failure(e));}
             finally{worker=null;runOnUiThread(()->getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON));}
         },"Library move");worker.start();
     }
     private void status(String s){runOnUiThread(()->{if(progress!=null)progress.setText(s);});}
     private void destinationFailure(Exception e) {
-        page("Folder unavailable");
+        page(getString(R.string.storage_unavailable));
         text(e.getMessage() == null ? e.toString() : e.getMessage());
-        button("Choose another location",this::showLocations);
+        button(getString(R.string.storage_another),this::showLocations);
     }
-    private void failure(Exception e){page("Move paused");text(e.getMessage()==null?e.toString():e.getMessage());text("Original data is retained until its copy is verified. You can retry or recover the original location.");button("Recovery / storage locations",this::showLocations);}
+    private void failure(Exception e){page(getString(R.string.storage_paused));text(e.getMessage()==null?e.toString():e.getMessage());text(getString(R.string.storage_paused_help));button(getString(R.string.storage_recovery),this::showLocations);}
     private void openLibrary(){if(StoragePaths.moving(this)||!StoragePaths.available(this)){showLocations();return;}startActivity(new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK));finishAndRemoveTask();}
     @Override public void onBackPressed(){if(worker!=null){worker.interrupt();return;}if(StoragePaths.moving(this)||!StoragePaths.available(this))finishAndRemoveTask();else openLibrary();}
     @Override protected void onDestroy(){if(worker!=null)worker.interrupt();super.onDestroy();}

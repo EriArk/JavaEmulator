@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manage_apply">選択したゲームに適用</string>
+    <string name="manage_ask">プロファイルを適用しますか？</string>
+    <string name="manage_assigning">プロファイルを割り当て中…</string>
+    <string name="manage_bulk_help">ゲームを選んでください。リセットを指定しない限り個別設定は保持されます。</string>
+    <string name="manage_choose">選択したゲームのプロファイルを選ぶ</string>
+    <string name="manage_confirm">割り当てを確認</string>
+    <string name="manage_copy">%1$s のコピー</string>
+    <string name="manage_count">選択したゲーム数：%1$d</string>
+    <string name="manage_delete">プロファイルを削除</string>
+    <string name="manage_delete_body">関連ゲーム数：%1$d。共通の既定値に戻ります。個別設定とセーブデータは保持されます。</string>
+    <string name="manage_delete_prompt">「%1$s」を削除しますか？</string>
+    <string name="manage_deleting">プロファイルを削除中…</string>
+    <string name="manage_edit">プロファイルを編集</string>
+    <string name="manage_length">1～64文字で入力してください。</string>
+    <string name="manage_rename">プロファイル名を変更</string>
+    <string name="manage_reset">個別設定をリセット · %1$s</string>
+    <string name="manage_retain">個別設定を保持</string>
+    <string name="manage_save_error">プロファイルを保存できませんでした</string>
+    <string name="manage_scope">このカテゴリのみ変更します。セーブデータと互換性設定は保持されます。</string>
+    <string name="manage_shader">レトロシェーダーは独自のフィルターを使います。FSR、補間、液晶フィルターは無効です。</string>
+    <string name="manage_support">エンジン別の描画機能</string>
+    <string name="manage_support_body">xBRZ、CRT、FSR、補間には Java の GPU 描画または Mophun が必要です。倍率、位置、背景色は Java 用です。Symbian はサイズ、回転、液晶フィルターに対応し、整数倍の代わりに画面に合わせます。描画方式と端末解像度はゲームごとに設定します。</string>
+    <string name="manage_taken">この名前は使用中です。</string>
+    <string name="manage_unavailable">ゲーム設定を利用できません</string>
+    <string name="manage_update_error">%1$s を更新できませんでした</string>
+</resources>

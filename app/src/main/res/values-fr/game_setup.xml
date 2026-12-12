@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_open_file">Ouvrir le jeu</string>
+    <string name="setup_read_file">Lecture du fichier du jeu</string>
+    <string name="setup_choose_target">Choisir la plateforme</string>
+    <string name="setup_legacy_targets">Java ME, Mophun ou Symbian</string>
+    <string name="setup_installing">Installation du jeu</string>
+    <string name="setup_install_error">Impossible d’installer le jeu</string>
+    <string name="setup_wipi_test">Ouvrir le paquet de test WIPI</string>
+    <string name="setup_web_size">Taille de l’écran de %1$s</string>
+    <string name="setup_web_restart">Taille de l’écran de %1$s (redémarre le jeu)</string>
+    <string name="setup_web_error">Impossible d’enregistrer la taille de l’écran</string>
+    <string name="setup_area_draw">Tracer</string>
+    <string name="setup_area_pixels">Pixels</string>
+    <string name="setup_area_corners">Faites glisser le doigt entre deux coins opposés de la zone visible</string>
+    <string name="setup_area_error">Impossible d’enregistrer la zone de jeu</string>
+    <string name="setup_area_x">X depuis la gauche</string>
+    <string name="setup_area_y">Y depuis le haut</string>
+    <string name="setup_area_title">Zone de jeu en pixels</string>
+    <string name="setup_area_range">Entrez une valeur de %1$d à %2$d</string>
+    <string name="setup_area_drag">Faites glisser la zone de jeu ou ses bords</string>
+    <string name="setup_area_resize">Tirez sur les bords pour redimensionner ou au centre pour déplacer</string>
+    <string name="setup_area_stats">X %1$d\u0020\u0020 Y %2$d\u0020\u0020\u0020\u0020 %3$d × %4$d px</string>
+</resources>

@@ -22,8 +22,7 @@ public final class GameArea {
         try (DataInputStream in = new DataInputStream(file(c, portrait).openRead())) {
             int[] v = new int[6];
             for (int i = 0; i < v.length; i++) v[i] = in.readInt();
-            if (v[0] > 0 && v[1] > 0 && v[2] >= 0 && v[3] >= 0 &&
-                    v[4] > v[2] && v[4] <= v[0] && v[5] > v[3] && v[5] <= v[1]) return v;
+            if (valid(v)) return v;
         } catch (FileNotFoundException absent) {
             return null;
         } catch (IOException e) {
@@ -45,8 +44,13 @@ public final class GameArea {
         }
     }
 
+    static boolean valid(int[] v) {
+        return v != null && v.length == 6 && v[0] > 0 && v[1] > 0 && v[2] >= 0 && v[3] >= 0
+                && v[4] > v[2] && v[4] <= v[0] && v[5] > v[3] && v[5] <= v[1];
+    }
+
     static Rect bounds(int[] v, int width, int height) {
-        if (v == null || width == 0 || height == 0) return new Rect(0, 0, width, height);
+        if (!valid(v) || width == 0 || height == 0) return new Rect(0, 0, width, height);
         double sx = width / (double)v[0], sy = height / (double)v[1];
         int x = Math.min(width - 1, (int)Math.round(v[2] * sx));
         int y = Math.min(height - 1, (int)Math.round(v[3] * sy));

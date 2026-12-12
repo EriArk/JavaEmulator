@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manage_apply">Auf ausgewählte Spiele anwenden</string>
+    <string name="manage_ask">Profil anwenden?</string>
+    <string name="manage_assigning">Profile werden zugewiesen…</string>
+    <string name="manage_bulk_help">Spiele auswählen. Individuelle Einstellungen bleiben erhalten, sofern du sie nicht zurücksetzt.</string>
+    <string name="manage_choose">Profil für Auswahl wählen</string>
+    <string name="manage_confirm">Zuweisung bestätigen</string>
+    <string name="manage_copy">%1$s (Kopie)</string>
+    <string name="manage_count">Ausgewählte Spiele: %1$d</string>
+    <string name="manage_delete">Profil löschen</string>
+    <string name="manage_delete_body">Verknüpfte Spiele: %1$d. Sie verwenden künftig den globalen Standard. Eigene Einstellungen und Spielstände bleiben erhalten.</string>
+    <string name="manage_delete_prompt">„%1$s“ löschen?</string>
+    <string name="manage_deleting">Profil wird gelöscht…</string>
+    <string name="manage_edit">Profil bearbeiten</string>
+    <string name="manage_length">1–64 Zeichen eingeben.</string>
+    <string name="manage_rename">Profil umbenennen</string>
+    <string name="manage_reset">Einzeleinstellungen zurücksetzen · %1$s</string>
+    <string name="manage_retain">Individuelle Einstellungen behalten</string>
+    <string name="manage_save_error">Profile konnten nicht gespeichert werden</string>
+    <string name="manage_scope">Nur diese Kategorie ändert sich. Spielstände und Kompatibilitätseinstellungen bleiben erhalten.</string>
+    <string name="manage_shader">Retro-Shader filtern selbst. FSR, Interpolation und LCD-Filter sind inaktiv.</string>
+    <string name="manage_support">Grafikoptionen je Engine</string>
+    <string name="manage_support_body">xBRZ, CRT, FSR und Interpolation erfordern den Java-GPU-Renderer oder Mophun. Prozentuale Skalierung, Position und Hintergrundfarbe gelten für Java. Symbian unterstützt Größe, Drehung und LCD. Ganzzahlige Skalierung wird durch Einpassen ersetzt. Renderer und Telefonauflösung gelten pro Spiel.</string>
+    <string name="manage_taken">Name bereits vergeben.</string>
+    <string name="manage_unavailable">Spieleinstellungen nicht verfügbar</string>
+    <string name="manage_update_error">%1$s konnte nicht aktualisiert werden</string>
+</resources>

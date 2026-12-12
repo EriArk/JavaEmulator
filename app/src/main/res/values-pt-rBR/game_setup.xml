@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_open_file">Abrir jogo</string>
+    <string name="setup_read_file">Lendo o arquivo do jogo</string>
+    <string name="setup_choose_target">Escolher plataforma</string>
+    <string name="setup_legacy_targets">Java ME, Mophun ou Symbian</string>
+    <string name="setup_installing">Instalando o jogo</string>
+    <string name="setup_install_error">Não foi possível instalar o jogo</string>
+    <string name="setup_wipi_test">Abrir pacote de teste WIPI</string>
+    <string name="setup_web_size">Tamanho da tela de %1$s</string>
+    <string name="setup_web_restart">Tamanho da tela de %1$s (reinicia o jogo)</string>
+    <string name="setup_web_error">Não foi possível salvar o tamanho da tela</string>
+    <string name="setup_area_draw">Desenhar</string>
+    <string name="setup_area_pixels">Pixels</string>
+    <string name="setup_area_corners">Arraste de um canto ao outro da área visível na diagonal</string>
+    <string name="setup_area_error">Não foi possível salvar a área do jogo</string>
+    <string name="setup_area_x">X a partir da esquerda</string>
+    <string name="setup_area_y">Y a partir de cima</string>
+    <string name="setup_area_title">Área do jogo em pixels</string>
+    <string name="setup_area_range">Digite um valor de %1$d a %2$d</string>
+    <string name="setup_area_drag">Arraste a área do jogo ou suas bordas</string>
+    <string name="setup_area_resize">Arraste as bordas para redimensionar ou o centro para mover</string>
+    <string name="setup_area_stats">X %1$d\u0020\u0020 Y %2$d\u0020\u0020\u0020\u0020 %3$d × %4$d px</string>
+</resources>

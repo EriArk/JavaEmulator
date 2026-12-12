@@ -856,8 +856,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             else if (id == 76) pickBbkFirmware();
             else if (id == 12) {
                 GameMenuDialog models = libraryDialog("Cybiko");
-                models.action("Classic (v1)", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "classic"); });
-                models.action("Xtreme", 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "xtreme"); });
+                models.action(getString(R.string.platform_brand_cybiko_classic), 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "classic"); });
+                models.action(getString(R.string.platform_brand_cybiko_xtreme), 0, () -> { models.dismiss(); pickHandheldFiles(id, true, "xtreme"); });
             } else if (id == 8) {
                 GameMenuDialog source = libraryDialog(getString(R.string.system_files_title) + " · P/ECE");
                 source.message(getString(R.string.platform_files_piece));
@@ -2058,7 +2058,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 27 ? getString(R.string.library_pokitto_import_hint)
 				: platform == 30 ? getString(R.string.library_thumby_import_hint)
 				: platform == 57 ? getString(R.string.library_wiz_import_hint)
-				: platform == 63 ? "Add a Maemo 5 game package (.deb)."
+				: platform == 63 ? getString(R.string.library_maemo_import_hint)
                 : platform == 90 ? getString(R.string.library_zune_import_hint)
                 : platform == 89 ? getString(R.string.library_nspire_import_hint)
                 : platform == 88 ? getString(R.string.library_motomagx_import_hint)
@@ -2076,16 +2076,16 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 : platform == 76 ? getString(R.string.platform_files_bbk)
                 : platform == 75 ? getString(R.string.platform_files_lavax)
                 : platform == 74 ? getString(R.string.platform_files_spmp8000)
-                : platform == 73 ? "Add an ExEn game (.exn) or a game ZIP. Install gensimu.exe under System files."
-                : platform == 72 ? "Add a CBE game or a ZIP with its resources. Games run offline without a BIOS."
-                : platform == 71 ? "Add an MRP game or a ZIP containing the game. No BIOS is required."
-                : platform == 70 ? "Add a SnowFish APP, or a ZIP with the game and its companion files. No BIOS is required."
-                : platform == 69 ? "Add a PicoSystem game (.uf2) or a ZIP containing one game."
-                : platform == 68 ? "Add a Danger handset bundle (.bndl) or simulator game (.jar)."
-                : platform == 67 ? "Add a Samsung bada Marmalade game (.zip, .oap or .rar). No firmware is needed."
-                : platform == 66 ? "Add a Windows Phone XNA game (.xap)."
-                : platform == 65 ? "Add a Sailfish OS game package (.rpm)."
-                : platform == 64 ? "Add a MeeGo Harmattan game package (.deb)."
+                : platform == 73 ? getString(R.string.library_exen_import_hint)
+                : platform == 72 ? getString(R.string.library_cbe_import_hint)
+                : platform == 71 ? getString(R.string.library_mrp_import_hint)
+                : platform == 70 ? getString(R.string.library_snowfish_import_hint)
+                : platform == 69 ? getString(R.string.library_picosystem_import_hint)
+                : platform == 68 ? getString(R.string.library_hiptop_import_hint)
+                : platform == 67 ? getString(R.string.library_bada_import_hint)
+                : platform == 66 ? getString(R.string.library_wp7_import_hint)
+                : platform == 65 ? getString(R.string.library_sailfish_import_hint)
+                : platform == 64 ? getString(R.string.library_meego_import_hint)
                 : platform == 62 ? getString(R.string.library_nokiageos_hint)
                 : platform == 61 ? getString(R.string.library_pmb_import_hint)
 				: platform == 60 ? getString(R.string.library_blackberry_import_hint)
@@ -2112,8 +2112,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 37 ? getString(R.string.library_microvision_import_hint)
 				: platform == 36 ? getString(R.string.library_makecode_import_hint)
 				: platform == 35 ? getString(R.string.library_tizen_import_hint)
-				: platform == 32 ? getString(R.string.library_espboy_import_hint) + " Native ESP8266 BIN support is experimental."
-				: platform == 31 ? getString(R.string.library_thumby_color_import_hint) + " Native RP2350 M33 UF2 support is experimental."
+				: platform == 32 ? getString(R.string.library_espboy_import_hint)
+				: platform == 31 ? getString(R.string.library_thumby_color_import_hint)
 				: platform == 28 ? getString(R.string.library_hartung_import_hint)
 				: platform == 29 ? getString(R.string.library_epoch_import_hint)
 				: platform == 24 ? getString(R.string.library_iphone_import_hint)

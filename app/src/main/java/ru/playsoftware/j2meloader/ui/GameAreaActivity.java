@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package ru.playsoftware.j2meloader.ui;
 
+import ru.playsoftware.j2meloader.R;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.pm.ActivityInfo;
@@ -20,12 +21,17 @@ public final class GameAreaActivity extends Activity {
     private int[] saved;
     private final Rect area = new Rect();
 
+    @Override protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(ru.playsoftware.j2meloader.util.AppLanguage.wrapNative(base));
+    }
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         portrait = getIntent().getBooleanExtra("portrait", true);
         setRequestedOrientation(portrait ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT :
                 ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
-        saved = state == null ? GameArea.read(this, portrait) : state.getIntArray("draft");
+        saved = state == null ? null : state.getIntArray("draft");
+        if (!GameArea.valid(saved)) saved = GameArea.read(this, portrait);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN |
                 View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
         FrameLayout root = new FrameLayout(this);
@@ -38,19 +44,21 @@ public final class GameAreaActivity extends Activity {
         readout.setTextColor(Color.WHITE);
         panel.addView(readout);
         LinearLayout actions = new LinearLayout(this);
-        panel.addView(actions);
-        button(actions, "Draw", () -> {
+        HorizontalScrollView toolbar = new HorizontalScrollView(this);
+        toolbar.addView(actions);
+        panel.addView(toolbar);
+        button(actions, getString(R.string.setup_area_draw), () -> {
             drawing = true;
             panel.setVisibility(View.INVISIBLE);
-            Toast.makeText(this, "Drag between two corners of the visible screen", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.setup_area_corners), Toast.LENGTH_SHORT).show();
         });
-        button(actions, "Pixels", this::editPixels);
-        button(actions, "Reset", () -> {area.set(0, 0, preview.getWidth(), preview.getHeight()); refresh();});
-        button(actions, "Save", () -> {
+        button(actions, getString(R.string.setup_area_pixels), this::editPixels);
+        button(actions, getString(R.string.reset), () -> {area.set(0, 0, preview.getWidth(), preview.getHeight()); refresh();});
+        button(actions, getString(R.string.save), () -> {
             try {
                 GameArea.save(this, portrait, preview.getWidth(), preview.getHeight(), area);
                 finish();
-            } catch (IOException e) {Toast.makeText(this, "Could not save game area", Toast.LENGTH_LONG).show();}
+            } catch (IOException e) {Toast.makeText(this, getString(R.string.setup_area_error), Toast.LENGTH_LONG).show();}
         });
         root.addView(panel, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
         setContentView(root);
@@ -58,13 +66,16 @@ public final class GameAreaActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        out.putIntArray("draft", new int[]{preview.getWidth(), preview.getHeight(),
-                area.left, area.top, area.right, area.bottom});
+        // A requested rotation may recreate the activity before the first layout.
+        int[] draft = {preview.getWidth(), preview.getHeight(), area.left, area.top, area.right, area.bottom};
+        out.putIntArray("draft", GameArea.valid(draft) ? draft : saved);
     }
 
     private void button(LinearLayout row, String label, Runnable action) {
         Button b = new Button(this);
         b.setText(label);
+        b.setAllCaps(false);
+        b.setSingleLine();
         b.setMinWidth(0);
         b.setMinimumWidth(0);
         b.setOnClickListener(v -> action.run());
@@ -72,7 +83,7 @@ public final class GameAreaActivity extends Activity {
     }
 
     private void refresh() {
-        readout.setText("X " + area.left + "   Y " + area.top + "     " + area.width() + " × " + area.height() + " px");
+        readout.setText(getString(R.string.setup_area_stats, area.left, area.top, area.width(), area.height()));
         preview.invalidate();
     }
 
@@ -81,7 +92,7 @@ public final class GameAreaActivity extends Activity {
         fields.setOrientation(LinearLayout.VERTICAL);
         ScrollView scroll = new ScrollView(this);
         scroll.addView(fields);
-        String[] labels = {"X from left", "Y from top", "Width", "Height"};
+        String[] labels = {getString(R.string.setup_area_x), getString(R.string.setup_area_y), getString(R.string.PREF_WIDTH), getString(R.string.PREF_HEIGHT)};
         int[] values = {area.left, area.top, area.width(), area.height()};
         EditText[] inputs = new EditText[4];
         for (int i = 0; i < inputs.length; i++) {
@@ -98,8 +109,8 @@ public final class GameAreaActivity extends Activity {
             row.addView(input, new LinearLayout.LayoutParams(0, -2, 1));
             fields.addView(row);
         }
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle("Game area in pixels")
-                .setView(scroll).setPositiveButton("Preview", null).setNegativeButton("Cancel", null).create();
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(getString(R.string.setup_area_title))
+                .setView(scroll).setPositiveButton(R.string.controls_preview, null).setNegativeButton(R.string.game_cancel, null).create();
         dialog.getWindow().setGravity(Gravity.TOP);
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
@@ -111,7 +122,7 @@ public final class GameAreaActivity extends Activity {
                 catch (NumberFormatException e) {values[i] = -1;}
                 if (values[i] < min || values[i] > limits[i]) {
                     inputs[i].requestFocus();
-                    inputs[i].setError("Enter " + min + " to " + limits[i]);
+                    inputs[i].setError(getString(R.string.setup_area_range, min, limits[i]));
                     return;
                 }
             }
@@ -125,7 +136,15 @@ public final class GameAreaActivity extends Activity {
         final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         final Rect start = new Rect();
         int downX, downY, horizontal, vertical;
-        Preview() {super(GameAreaActivity.this);setContentDescription("Drag the game area or its edges");}
+        private final android.text.TextPaint hintPaint = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private android.text.StaticLayout hint;
+
+        Preview() {
+            super(GameAreaActivity.this);
+            setContentDescription(getString(R.string.setup_area_drag));
+            hintPaint.setColor(0xff8fe2ff);
+            hintPaint.setTextSize(14 * getResources().getDisplayMetrics().scaledDensity);
+        }
         @Override protected void onSizeChanged(int w, int h, int oldW, int oldH) {
             int[] previous = oldW > 0 && oldH > 0 ? new int[]{oldW, oldH, area.left, area.top, area.right, area.bottom} : saved;
             area.set(GameArea.bounds(previous, w, h));
@@ -140,11 +159,16 @@ public final class GameAreaActivity extends Activity {
             paint.setStrokeWidth(4);
             canvas.drawRect(area.left+1,area.top+1,area.right-1,area.bottom-1,paint);
             paint.setStyle(Paint.Style.FILL);
-            paint.setTextSize(14 * getResources().getDisplayMetrics().scaledDensity);
-            paint.setTextAlign(Paint.Align.CENTER);
+            int width = area.width() - Math.round(24 * getResources().getDisplayMetrics().density);
+            if (width < hintPaint.getTextSize() * 6) return;
+            if (hint == null || hint.getWidth() != width) {
+                hint = new android.text.StaticLayout(getString(R.string.setup_area_resize), hintPaint,
+                        width, android.text.Layout.Alignment.ALIGN_CENTER, 1, 0, false);
+            }
+            if (hint.getHeight() > area.height()) return;
             canvas.save();
-            canvas.clipRect(area);
-            canvas.drawText("Drag edges to resize or drag inside to move", area.centerX(), area.centerY(), paint);
+            canvas.translate(area.exactCenterX() - width / 2f, area.exactCenterY() - hint.getHeight() / 2f);
+            hint.draw(canvas);
             canvas.restore();
         }
         @Override public boolean onTouchEvent(MotionEvent e) {

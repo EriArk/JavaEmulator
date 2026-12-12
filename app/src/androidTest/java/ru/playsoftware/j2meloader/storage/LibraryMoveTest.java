@@ -48,7 +48,7 @@ public class LibraryMoveTest {
  }
  @Test public void verificationFailureKeepsOriginalSelectionAndSaves()throws Exception{
   LibraryMove move=new LibraryMove(context);JSONObject plan=move.plan(sd);
-  try{move.begin(plan,status->{if(status.startsWith("Verifying")){
+  try{move.begin(plan,status->{if(status.startsWith(context.getString(ru.playsoftware.j2meloader.R.string.storage_verify))){
    try{Files.write(new File(plan.getString("root"),"library/data/java/save").toPath(),"corrupt copy".getBytes());}catch(Exception e){throw new RuntimeException(e);}
   }});fail();}catch(IOException expected){}
   assertEquals(primary,StoragePaths.library(context));assertEquals("progress",new String(Files.readAllBytes(new File(primary,"data/java/save").toPath())));assertTrue(StoragePaths.moving(context));move.cancelUncommitted();assertFalse(StoragePaths.moving(context));

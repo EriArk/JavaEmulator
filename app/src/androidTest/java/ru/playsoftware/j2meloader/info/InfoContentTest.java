@@ -101,7 +101,7 @@ public class InfoContentTest {
             assertTrue(GameInformation.describe(context("ar-XB",1),item).contains("Owner 100%"));
             assertArrayEquals(data,Files.readAllBytes(manifest.toPath()));
             Files.write(manifest.toPath(),"broken\r\n".getBytes(StandardCharsets.UTF_8));
-            assertEquals(context("en-XA",1).getString(R.string.game_info_unreadable),GameInformation.describe(context("en-XA",1),item));
+            assertEquals(context("en-XA",1).getString(R.string.game_info_unreadable, "Java ME"),GameInformation.describe(context("en-XA",1),item));
         } finally {Files.deleteIfExists(manifest.toPath());Files.delete(root.toPath());}
     }
     @Test public void longHelpAndAboutScrollAcrossCompactAndExpandedLayouts() {

@@ -37,13 +37,13 @@
         <item>Midnight Station</item>
         <item>Pixel Coast</item>
     </string-array>
-    <string-array name="menu_track_values">
+    <string-array name="menu_track_values" translatable="false">
         <item>exploration</item>
         <item>orbit</item>
         <item>station</item>
         <item>pixel</item>
     </string-array>
-    <string-array name="pref_menu_background_values">
+    <string-array name="pref_menu_background_values" translatable="false">
         <item>space</item>
         <item>phones</item>
         <item>mist</item>
@@ -52,7 +52,7 @@
         <item>waves</item>
         <item>solid</item>
     </string-array>
-    <string-array name="menu_sound_set_values">
+    <string-array name="menu_sound_set_values" translatable="false">
         <item>original</item>
         <item>glass</item>
         <item>wood</item>

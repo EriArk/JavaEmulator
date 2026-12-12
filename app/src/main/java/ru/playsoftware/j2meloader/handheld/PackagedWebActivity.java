@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package ru.playsoftware.j2meloader.handheld;
 
+import ru.playsoftware.j2meloader.R;
 import android.app.AlertDialog;
 import android.net.Uri;
 import android.os.Bundle;
@@ -187,8 +188,8 @@ public abstract class PackagedWebActivity extends HandheldActivity {
     @Override protected void more(GameMenuDialog menu) {
         String[] labels = new String[sizes().length];
         for (int i = 0; i < labels.length; i++) labels[i] = sizes()[i][0] + " × " + sizes()[i][1];
-        menu.action(platformTitle() + " screen size", android.R.drawable.ic_menu_crop, () ->
-                new AlertDialog.Builder(this).setTitle(platformTitle() + " screen size (restarts game)")
+        menu.action(getString(R.string.setup_web_size, platformTitle()), android.R.drawable.ic_menu_crop, () ->
+                new AlertDialog.Builder(this).setTitle(getString(R.string.setup_web_restart, platformTitle()))
                         .setSingleChoiceItems(labels, size, (dialog, next) -> {
                             dialog.dismiss();
                             if (next == size) return;
@@ -201,7 +202,7 @@ public abstract class PackagedWebActivity extends HandheldActivity {
                                 recreate();
                             } catch (IOException e) {
                                 if (out != null) screenChoice.failWrite(out);
-                                fail("Cannot save game screen size");
+                                fail(getString(R.string.setup_web_error));
                             }
                         }).setNegativeButton(android.R.string.cancel, null).show());
     }

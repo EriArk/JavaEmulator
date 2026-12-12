@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manage_apply">Aplicar aos jogos selecionados</string>
+    <string name="manage_ask">Aplicar perfil?</string>
+    <string name="manage_assigning">Atribuindo perfis…</string>
+    <string name="manage_bulk_help">Escolha os jogos. Os ajustes individuais serão mantidos, a menos que você escolha redefini-los.</string>
+    <string name="manage_choose">Escolher perfil para a seleção</string>
+    <string name="manage_confirm">Confirmar atribuição</string>
+    <string name="manage_copy">%1$s (cópia)</string>
+    <string name="manage_count">Jogos selecionados: %1$d</string>
+    <string name="manage_delete">Excluir perfil</string>
+    <string name="manage_delete_body">Jogos vinculados: %1$d. Eles usarão o padrão global. Os ajustes individuais e os jogos salvos serão mantidos.</string>
+    <string name="manage_delete_prompt">Excluir “%1$s”?</string>
+    <string name="manage_deleting">Excluindo perfil…</string>
+    <string name="manage_edit">Editar perfil</string>
+    <string name="manage_length">Use de 1 a 64 caracteres.</string>
+    <string name="manage_rename">Renomear perfil</string>
+    <string name="manage_reset">Redefinir ajustes individuais · %1$s</string>
+    <string name="manage_retain">Manter ajustes individuais</string>
+    <string name="manage_save_error">Não foi possível salvar os perfis</string>
+    <string name="manage_scope">Só esta categoria muda. Os jogos salvos e os ajustes de compatibilidade serão mantidos.</string>
+    <string name="manage_shader">Os shaders retrô usam filtros próprios. FSR, interpolação e filtros LCD ficam inativos.</string>
+    <string name="manage_support">Opções gráficas por mecanismo</string>
+    <string name="manage_support_body">xBRZ, CRT, FSR e interpolação exigem o renderizador GPU do Java ou Mophun. A escala percentual, a posição e a cor de fundo se aplicam ao Java. Symbian aceita tamanho, rotação e LCD. A escala inteira é substituída pelo ajuste à tela. O renderizador e a resolução do telefone são definidos por jogo.</string>
+    <string name="manage_taken">Esse nome já está em uso.</string>
+    <string name="manage_unavailable">Ajustes do jogo indisponíveis</string>
+    <string name="manage_update_error">Não foi possível atualizar %1$s</string>
+</resources>

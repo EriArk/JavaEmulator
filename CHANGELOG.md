@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Platform setup, profile assignment and storage in eight languages
+
+**Unreleased source and local Retroid tester.** Import instructions, system file requirements, profile editing, bulk assignment, library moves and recovery now follow the selected app language. Storage actions wrap on narrow screens. The game area editor localizes measurements and keeps its controls reachable when labels run long. Opening the portrait editor from landscape no longer turns an unmeasured draft into a 1 × 1 pixel area. [Resource audit and Retroid checks](docs/checks/2026-12-12-menu-personalization.md#platform-setup-profiles-and-storage)
+
 ## 2026-12-12 — Controls and game installation in eight languages
 
 **Unreleased source and local Retroid tester.** The touch layout editor keeps the selected tab in view and gives long captions a separate line. In-game profile actions, button styles, stick directions and controller touch zones use the app language. The installer separates each game filename from its folder in multi-game ZIPs. [Multilingual layouts and checks](docs/checks/2026-12-12-menu-personalization.md#localized-controls-and-installer)
