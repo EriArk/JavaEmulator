@@ -233,7 +233,7 @@ final class ModernHome extends ScrollView {
         }
         content.addView(bar);
     }
-    void entry(String title, String detail, int art, int tint, Runnable action) {
+    View entry(String title, String detail, int art, int tint, Runnable action) {
         column = 0;
         LinearLayout link = new LinearLayout(getContext());
         link.setGravity(Gravity.CENTER_VERTICAL);
@@ -252,6 +252,7 @@ final class ModernHome extends ScrollView {
         link.setFocusable(true); link.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.setMargins(0, dp(2), 0, dp(2)); content.addView(link, lp);
+        return link;
     }
     private ImageView image(int art, Bitmap bitmap) {
         ImageView view = new ImageView(getContext());

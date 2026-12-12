@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Museum cover layout and Archive controller focus
+
+**Unreleased source and local Retroid tester.** On Retroid the featured tour card aligns with two rows of Museum halls. The artwork crops to fit, its title has its own space, and the halls below span the full screen. All nine hall buttons have the same width and height within each layout. Narrow phones keep the full cover above the halls. The Modern Archive opens with Games selected when a controller is connected, so the D-pad and A can navigate immediately. [Retroid checks](docs/checks/2026-12-12-museum-archive.md)
+
 ## 2026-12-12 — 0.9.0 Beta 6
 
 **Released.** Public ARM64 (59 platforms), ARMv7 (Java ME and Mophun) and the separate private tester (90 platforms) include the new Modern Library, Museum and Archive. This release adds 36 illustrated tours, controller navigation between Library and Museum, edition screenshot galleries and signed in-app update checks. The release notes cover handheld controls, game compatibility and corresponding sources. [Release notes](docs/releases/v0.9.0-beta.6.md) · [Distribution and update checks](docs/checks/2026-12-12-beta6.md)

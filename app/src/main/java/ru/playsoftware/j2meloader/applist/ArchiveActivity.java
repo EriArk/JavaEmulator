@@ -130,8 +130,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         modern = "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(this));
         if (modern) {
-            root.setFocusableInTouchMode(true);
-            root.requestFocus();
+            if (!ARCHIVE.equals(page)) {
+                root.setFocusableInTouchMode(true);
+                root.requestFocus();
+            }
             initialListFocus = true;
         }
         if (!modern) {
@@ -474,7 +476,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (archiveHome != null && displayedMuseum != catalogue) {
                 displayedMuseum = catalogue;
                 archiveHome.clear();
-                archiveHome.entry(getString(R.string.archive_games), getString(R.string.archive_game_files),
+                View firstArchiveEntry = archiveHome.entry(getString(R.string.archive_games), getString(R.string.archive_game_files),
                         R.drawable.ic_modern_pad, 0xffac7ae0, () -> startActivityForResult(intent(this, GAMES), 1));
                 archiveHome.entry(getString(R.string.settings_system_files), getString(R.string.archive_system_description),
                         R.drawable.ic_modern_chip, 0xff80ab66, () -> startActivityForResult(intent(this, SYSTEM), 1));
@@ -494,6 +496,10 @@ public final class ArchiveActivity extends AppCompatActivity {
                 }
                 archiveHome.entry(getString(R.string.archive_refresh), getString(R.string.archive_revision, catalogue.revision),
                         R.drawable.ic_modern_update, 0xff739ddd, this::refresh);
+                if (initialListFocus && ru.playsoftware.j2meloader.input.DeviceControls.connected(this)) {
+                    initialListFocus = false;
+                    firstArchiveEntry.requestFocusFromTouch();
+                }
             }
         }
         empty.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
