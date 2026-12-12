@@ -4,6 +4,7 @@
     <string name="abyss_museum">Museum</string>
     <string name="archive_games">Games</string>
     <string name="museum_timeline">Device timeline</string>
+    <string name="museum_games_soon">Coming soon to the Archive</string>
     <string name="archive_engine_unavailable">Engine unavailable in this build</string>
     <string name="archive_license">License</string>
     <string name="archive_refresh">Check catalogue for updates</string>

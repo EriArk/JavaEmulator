@@ -3,6 +3,7 @@
     <string name="abyss_museum">博物館</string>
     <string name="archive_games">ゲーム</string>
     <string name="museum_timeline">端末の年表</string>
+    <string name="museum_games_soon">アーカイブに近日追加予定</string>
     <string name="archive_engine_unavailable">このビルドには対応エンジンがありません</string>
     <string name="archive_license">ライセンス</string>
     <string name="archive_refresh">カタログの更新を確認</string>

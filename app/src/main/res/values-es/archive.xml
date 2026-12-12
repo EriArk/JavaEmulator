@@ -3,6 +3,7 @@
     <string name="abyss_museum">Museo</string>
     <string name="archive_games">Juegos</string>
     <string name="museum_timeline">Cronología de dispositivos</string>
+    <string name="museum_games_soon">Próximamente en el Archivo</string>
     <string name="archive_engine_unavailable">Motor no disponible en esta versión</string>
     <string name="archive_license">Licencia</string>
     <string name="archive_refresh">Buscar actualizaciones del catálogo</string>

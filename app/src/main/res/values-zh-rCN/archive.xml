@@ -3,6 +3,7 @@
     <string name="abyss_museum">博物馆</string>
     <string name="archive_games">游戏</string>
     <string name="museum_timeline">设备时间线</string>
+    <string name="museum_games_soon">即将加入档案馆</string>
     <string name="archive_engine_unavailable">此版本不包含该引擎</string>
     <string name="archive_license">许可证</string>
     <string name="archive_refresh">检查目录更新</string>

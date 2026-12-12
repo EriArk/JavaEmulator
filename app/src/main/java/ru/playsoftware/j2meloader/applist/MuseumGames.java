@@ -117,7 +117,7 @@ final class MuseumGames implements DefaultLifecycleObserver {
                 if (shown.add(entry.getKey())) row(rows, entry.getKey(), null, entry.getValue());
             }
             view.games(rows, host.getString(LibraryNavigation.available(shelf) ?
-                    R.string.library_no_games : R.string.archive_engine_unavailable));
+                    R.string.museum_games_soon : R.string.archive_engine_unavailable));
         } catch (JSONException e) { android.util.Log.e("MuseumGames", "Cannot render", e); }
     }
 

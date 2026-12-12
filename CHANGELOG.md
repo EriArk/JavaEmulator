@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Empty Museum game lists
+
+**Public source, unreleased.** Empty Games tabs on supported exhibits now say “Coming soon to the Archive” in all eight Archive languages. Personal games remain playable while the catalogue grows. [Verification](docs/PROJECT_STATUS.md#playable-museum-catalogue-2026-12-12).
+
 ## 2026-12-12 — Twenty more games for ten Museum platforms
 
 **Public source and local combined tester.** Added two games each for PewPew / Lite, Thumby Color, Palm webOS, Firefox OS, BlackBerry 10, Tizen Mobile, J-SKY, Star i-appli, DoJa and KDDI EZplus. Fixed a lookup error that could hide Play and Install across the Archive when Japanese carrier games were listed. The Museum also recognises installed copies of those games. [Game list and startup checks](docs/checks/2026-12-12-ten-shelves.md). Revision 13 is staged only.
