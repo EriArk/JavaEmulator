@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 
 /** Turns pad inputs into contacts in guest coordinates, independently of the Android viewport. */
 public final class ControllerZones {
-    public static final int LEFT_STICK = -2001, RIGHT_STICK = -2002;
+    public static final int LEFT_STICK = -2001, RIGHT_STICK = -2002, DPAD_STICK = -2003;
     public static final int DOWN = 0, UP = 1, MOVE = 2;
     public static final float DEFAULT_RADIUS = .22f;
     private static final int BUTTON_BASE = 0x40000000;
@@ -92,6 +92,17 @@ public final class ControllerZones {
             send(c, MOVE, b[0] + x * reach / w, b[1] + y * reach / h);
         }
         return true;
+    }
+
+    // Digital keys and HAT axes share the same contact, even while turning diagonally.
+    void dpad(int mask) {
+        if (!bound(DPAD_STICK)) {
+            end(DPAD_STICK);
+            return;
+        }
+        int x = ((mask & ControllerInput.RIGHT) != 0 ? 1 : 0) - ((mask & ControllerInput.LEFT) != 0 ? 1 : 0);
+        int y = ((mask & ControllerInput.DOWN) != 0 ? 1 : 0) - ((mask & ControllerInput.UP) != 0 ? 1 : 0);
+        stick(0, DPAD_STICK, x, y);
     }
 
     void removeDevice(int owner) {

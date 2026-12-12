@@ -5,4 +5,7 @@
     <string name="zone_remove">Отвязать</string>
     <string name="zone_game_screen">Игровой экран для размещения сенсорных зон</string>
     <string name="zone_frame_unavailable">Нужен кадр игры. Вернитесь в игру и попробуйте снова.</string>
+    <string name="zone_dpad_stick">Крестовина как стик</string>
+    <string name="zone_dpad_hint">Проведите от центра стика до края. Чтобы вернуть отдельные направления, отвяжите стик.</string>
+    <string name="zone_dpad_restore">Сейчас крестовина работает как стик. Назначьте точку, чтобы вернуться к отдельным нажатиям.</string>
 </resources>

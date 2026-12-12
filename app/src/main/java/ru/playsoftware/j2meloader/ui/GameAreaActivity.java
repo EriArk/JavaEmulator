@@ -3,7 +3,6 @@ package ru.playsoftware.j2meloader.ui;
 
 import ru.playsoftware.j2meloader.R;
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.pm.ActivityInfo;
 import android.graphics.*;
 import android.os.Bundle;
@@ -27,6 +26,7 @@ public final class GameAreaActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        AppPalette.apply(this);
         portrait = getIntent().getBooleanExtra("portrait", true);
         setRequestedOrientation(portrait ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT :
                 ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
@@ -39,12 +39,22 @@ public final class GameAreaActivity extends Activity {
         root.addView(preview);
         panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setBackgroundColor(0xcf202124);
+        android.graphics.drawable.GradientDrawable background = new android.graphics.drawable.GradientDrawable();
+        background.setColor(AppPalette.color(this, R.color.menu_surface));
+        background.setCornerRadius(dp(12));
+        background.setStroke(dp(1), AppPalette.color(this, R.color.phone_line));
+        panel.setBackground(background);
+        panel.setPadding(dp(4), dp(6), dp(4), dp(3));
         readout = new TextView(this);
-        readout.setTextColor(Color.WHITE);
+        readout.setTextColor(AppPalette.color(this, R.color.text_primary));
+        readout.setTypeface(Typeface.MONOSPACE);
+        readout.setTextSize(13);
+        readout.setGravity(Gravity.CENTER);
+        readout.setPadding(dp(4), 0, dp(4), dp(3));
         panel.addView(readout);
         LinearLayout actions = new LinearLayout(this);
         HorizontalScrollView toolbar = new HorizontalScrollView(this);
+        toolbar.setHorizontalScrollBarEnabled(false);
         toolbar.addView(actions);
         panel.addView(toolbar);
         button(actions, getString(R.string.setup_area_draw), () -> {
@@ -60,7 +70,9 @@ public final class GameAreaActivity extends Activity {
                 finish();
             } catch (IOException e) {Toast.makeText(this, getString(R.string.setup_area_error), Toast.LENGTH_LONG).show();}
         });
-        root.addView(panel, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+        FrameLayout.LayoutParams bar = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        bar.setMargins(dp(6), dp(6), dp(6), 0);
+        root.addView(panel, bar);
         setContentView(root);
     }
 
@@ -71,8 +83,26 @@ public final class GameAreaActivity extends Activity {
         out.putIntArray("draft", GameArea.valid(draft) ? draft : saved);
     }
 
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    @Override public void onBackPressed() {
+        if (!drawing) {
+            super.onBackPressed();
+            return;
+        }
+        drawing = false;
+        panel.setVisibility(View.VISIBLE);
+    }
+
     private void button(LinearLayout row, String label, Runnable action) {
         Button b = new Button(this);
+        ConsoleSurface.apply(b, ConsoleSurface.Kind.KEY);
+        b.setTextColor(AppPalette.color(this, R.color.text_primary));
+        b.setMinHeight(dp(48));
+        b.setPadding(dp(10), 0, dp(10), 0);
+        b.setTextSize(14);
         b.setText(label);
         b.setAllCaps(false);
         b.setSingleLine();
@@ -90,17 +120,22 @@ public final class GameAreaActivity extends Activity {
     private void editPixels() {
         LinearLayout fields = new LinearLayout(this);
         fields.setOrientation(LinearLayout.VERTICAL);
-        ScrollView scroll = new ScrollView(this);
-        scroll.addView(fields);
+
         String[] labels = {getString(R.string.setup_area_x), getString(R.string.setup_area_y), getString(R.string.PREF_WIDTH), getString(R.string.PREF_HEIGHT)};
         int[] values = {area.left, area.top, area.width(), area.height()};
         EditText[] inputs = new EditText[4];
         for (int i = 0; i < inputs.length; i++) {
             LinearLayout row = new LinearLayout(this);
             TextView label = new TextView(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
             label.setText(labels[i]);
+            label.setTextSize(15);
+            label.setTextColor(AppPalette.color(this, R.color.text_primary));
+            label.setPaddingRelative(0, dp(6), dp(10), dp(6));
             row.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
             EditText input = inputs[i] = new EditText(this);
+            input.setTextColor(AppPalette.color(this, R.color.text_primary));
+            input.setMinHeight(dp(48));
             input.setInputType(InputType.TYPE_CLASS_NUMBER);
             input.setSingleLine();
             input.setContentDescription(labels[i]);
@@ -109,11 +144,7 @@ public final class GameAreaActivity extends Activity {
             row.addView(input, new LinearLayout.LayoutParams(0, -2, 1));
             fields.addView(row);
         }
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(getString(R.string.setup_area_title))
-                .setView(scroll).setPositiveButton(R.string.controls_preview, null).setNegativeButton(R.string.game_cancel, null).create();
-        dialog.getWindow().setGravity(Gravity.TOP);
-        dialog.show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+        MenuPrompt.show(this, getString(R.string.setup_area_title), fields, getString(R.string.controls_preview), () -> {
             int[] limits = {preview.getWidth() - 1, preview.getHeight() - 1, 0, 0};
             for (int i = 0; i < inputs.length; i++) {
                 if (i >= 2) limits[i] = (i == 2 ? preview.getWidth() : preview.getHeight()) - values[i - 2];
@@ -123,12 +154,12 @@ public final class GameAreaActivity extends Activity {
                 if (values[i] < min || values[i] > limits[i]) {
                     inputs[i].requestFocus();
                     inputs[i].setError(getString(R.string.setup_area_range, min, limits[i]));
-                    return;
+                    return false;
                 }
             }
             area.set(values[0], values[1], values[0] + values[2], values[1] + values[3]);
             refresh();
-            dialog.dismiss();
+            return true;
         });
     }
 

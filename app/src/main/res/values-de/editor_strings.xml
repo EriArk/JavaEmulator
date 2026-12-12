@@ -77,4 +77,7 @@
     <string name="editor_from_pad">Tastenfeld des Basisprofils verwenden</string>
     <string name="editor_color">Hintergrundfarbe</string>
     <string name="editor_hex">Sechs Hexadezimalziffern eingeben.</string>
+    <string name="zone_dpad_stick">Steuerkreuz als Stick</string>
+    <string name="zone_dpad_hint">Vom Stickzentrum zum Rand ziehen. Zum Steuern mit Einzeltasten die Stickbelegung entfernen.</string>
+    <string name="zone_dpad_restore">Stickmodus aktiv. Einen Punkt setzen, um wieder einzelne Richtungen zu verwenden.</string>
 </resources>

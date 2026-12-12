@@ -77,4 +77,7 @@
     <string name="editor_from_pad">Usar teclado do perfil base</string>
     <string name="editor_color">Cor de fundo</string>
     <string name="editor_hex">Digite seis dígitos hexadecimais.</string>
+    <string name="zone_dpad_stick">Direcional como analógico</string>
+    <string name="zone_dpad_hint">Arraste do centro do analógico até a borda. Remova a atribuição para restaurar as direções individuais.</string>
+    <string name="zone_dpad_restore">O analógico está ativo. Marque um ponto para voltar aos toques individuais.</string>
 </resources>

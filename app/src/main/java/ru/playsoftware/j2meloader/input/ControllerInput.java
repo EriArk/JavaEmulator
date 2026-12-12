@@ -46,7 +46,10 @@ public final class ControllerInput {
     }
     private ControllerZones zones;
     public synchronized void touchZones(ControllerZones next) { clear(); zones = next; }
-    public boolean hasTouchButton(int code) { return zones != null && zones.buttonTarget(code) != 0; }
+    private boolean dpadStick() { return zones != null && zones.bound(ControllerZones.DPAD_STICK); }
+    public boolean hasTouchButton(int code) {
+        return (direction(code) != 0 && dpadStick()) || (zones != null && zones.buttonTarget(code) != 0);
+    }
     public boolean mapsTo(int input, int key) { return mapped(input) == key; }
 
     private int target(int code) {
@@ -112,6 +115,7 @@ public final class ControllerInput {
         int bit = direction(input);
         if (repeat) {
             if (!down || (bit != 0 ? (device.dpad & bit) == 0 : !device.buttons.contains(input))) return;
+            if (bit != 0 && dpadStick()) return;
             Set<Integer> repeated = new LinkedHashSet<>();
             if (bit != 0) addDirections(repeated, device.dpad | device.hat, false);
             else add(repeated, mapped(input));
@@ -154,8 +158,14 @@ public final class ControllerInput {
 
     private void reconcile() {
         Set<Integer> next = new LinkedHashSet<>();
+        boolean simulateStick = dpadStick();
+        int pad = 0;
         for (Device device : devices.values()) {
-            addDirections(next, device.dpad | device.hat, false);
+            if (simulateStick) {
+                // Take both axes from the same pad, even with several devices connected.
+                if (pad == 0) pad = device.dpad | device.hat;
+            }
+            else addDirections(next, device.dpad | device.hat, false);
             addDirections(next, device.stick, true);
             addRightDirections(next, device.rightStick);
             for (int button : device.buttons) add(next, mapped(button));
@@ -169,6 +179,7 @@ public final class ControllerInput {
             else if (zones != null && ControllerZones.isButton(key)) zones.button(key, false);
             else sink.release(key);
         }
+        if (zones != null) zones.dpad(pad);
         for (int key : next) if (!held.contains(key)) {
             if (key == SHORTCUT) shortcut.accept(true);
             else if (zones != null && ControllerZones.isButton(key)) zones.button(key, true);

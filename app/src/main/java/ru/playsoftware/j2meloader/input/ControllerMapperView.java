@@ -158,18 +158,24 @@ public final class ControllerMapperView extends LinearLayout {
         sources.setOrientation(VERTICAL);
         sourceHeading = section(R.string.mapper_controller);
         sources.addView(sourceHeading);
+        android.widget.HorizontalScrollView groupStrip = new android.widget.HorizontalScrollView(context);
+        groupStrip.setFillViewport(true);
+        groupStrip.setHorizontalScrollBarEnabled(false);
         LinearLayout groups = new LinearLayout(context);
         String[] groupNames = {getContext().getString(R.string.controls_buttons), getContext().getString(R.string.controls_dpad), getContext().getString(R.string.controls_sticks)};
         for (int i = 0; i < groupNames.length; i++) {
             final int group = i;
             Button tab = button(groupNames[i]);
             tab.setTextSize(12);
-            tab.setPadding(0,0,0,0);
+            tab.setSingleLine(true);
+            tab.setPadding(dp(8), 0, dp(8), 0);
             tab.setOnClickListener(v -> showGroup(group));
-            groups.addView(tab, new LayoutParams(0, dp(40), 1));
+            groups.addView(tab, new LayoutParams(-2, dp(40), 1));
             groupTabs.add(tab);
         }
-        sources.addView(groups);
+        groupStrip.addView(groups);
+        sources.addView(groupStrip);
+        groupStrip.setPadding(0, 0, 0, dp(4));
         sourceScroll = new ScrollView(context);
         sourceScroll.setFillViewport(false);
         sourceList = new LinearLayout(context);
@@ -231,16 +237,34 @@ public final class ControllerMapperView extends LinearLayout {
         addSection(getContext().getString(R.string.controls_right_stick));
         for (int i = 0; i < RIGHT_STICK.length; i++) addInput(RIGHT_STICK[i], DIR_ICONS[i], getContext().getString(R.string.controls_right_stick_direction, directions[i]), CYAN);
 
-        LinearLayout footer = new LinearLayout(context);
-        footer.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout footer = new LinearLayout(context) {
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                boolean stacked = MeasureSpec.getSize(widthSpec) < dp(364);
+                int orientation = stacked ? VERTICAL : HORIZONTAL;
+                if (getOrientation() != orientation) {
+                    setOrientation(orientation);
+                    LayoutParams lp = (LayoutParams) getChildAt(1).getLayoutParams();
+                    lp.width = stacked ? LayoutParams.MATCH_PARENT : 0;
+                    lp.weight = stacked ? 0 : 1;
+                }
+                super.onMeasure(widthSpec, heightSpec);
+            }
+        };
+        footer.setGravity(Gravity.CENTER);
+        LinearLayout tools = new LinearLayout(context);
+        tools.setGravity(Gravity.CENTER_VERTICAL);
+        footer.addView(tools, new LayoutParams(-2, -2));
+        LinearLayout actions = new LinearLayout(context);
+        actions.setBaselineAligned(false);
+        footer.addView(actions, new LayoutParams(0, -2, 1));
         detect = iconButton(android.R.drawable.ic_menu_search, R.string.mapper_detect);
         detect.setOnClickListener(v -> setListening(!listening));
-        footer.addView(detect, new LayoutParams(dp(44), dp(44)));
+        tools.addView(detect, new LayoutParams(dp(44), dp(44)));
         Button unbind = iconButton(android.R.drawable.ic_menu_close_clear_cancel, R.string.mapper_unbind);
         unbind.setOnClickListener(v -> bind(ControllerInput.UNBOUND));
         LayoutParams unbindParams = new LayoutParams(dp(44), dp(44));
         unbindParams.setMargins(dp(6), 0, 0, 0);
-        footer.addView(unbind, unbindParams);
+        tools.addView(unbind, unbindParams);
         undo = iconButton(android.R.drawable.ic_menu_revert, R.string.mapper_undo);
         undo.setEnabled(false);
         undo.setOnClickListener(v -> {
@@ -248,19 +272,19 @@ public final class ControllerMapperView extends LinearLayout {
             profiles.clear(); profiles.addAll(undoProfiles); active = undoActive;
             undoProfiles = null; undo.setEnabled(false); refreshProfiles(); refresh();
         });
-        footer.addView(undo, new LayoutParams(dp(40), dp(44)));
+        tools.addView(undo, new LayoutParams(dp(40), dp(44)));
         Button cancel = button(context.getString(android.R.string.cancel));
         cancel.setOnClickListener(v -> listener.cancel());
-        footer.addView(cancel, new LayoutParams(0, -2, 0.8f));
+        actions.addView(cancel, new LayoutParams(0, -1, 0.8f));
         Button save = button(context.getString(R.string.mapper_save));
         saveAction = save;
         save.setTextColor(AMBER);
         save.setOnClickListener(v -> { setListening(false); listener.save(profiles, active); });
         save.setMinHeight(dp(48));
         cancel.setMinHeight(dp(48));
-        LayoutParams saveParams = new LayoutParams(0, -2, 1.3f);
+        LayoutParams saveParams = new LayoutParams(0, -1, 1.3f);
         saveParams.setMargins(dp(6), 0, 0, 0);
-        footer.addView(save, saveParams);
+        actions.addView(save, saveParams);
         addView(footer);
 
         refreshProfiles();
@@ -409,15 +433,15 @@ public final class ControllerMapperView extends LinearLayout {
         labels.setOrientation(VERTICAL);
         labels.setPadding(dp(10), 0, 0, 0);
         TextView title = text(name, 13, TEXT);
-        title.setSingleLine(true);
-        title.setEllipsize(TextUtils.TruncateAt.END);
+        title.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NORMAL);
         labels.addView(title);
         TextView value = text("", 11, CYAN);
         labels.addView(value);
         row.addView(labels, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
         TextView arrow = text("\u2192", 16, MUTED);
         row.addView(arrow);
-        LayoutParams lp = new LayoutParams(LayoutParams.MATCH_PARENT, dp(52));
+        row.setMinimumHeight(dp(52));
+        LayoutParams lp = new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         lp.setMargins(0, 0, 0, dp(4));
         sourceList.addView(row, lp);
         row.setOnClickListener(v -> {
@@ -621,6 +645,7 @@ public final class ControllerMapperView extends LinearLayout {
     }
 
     private void showGroup(int group) {
+        if (sourceGroup != group) sourceScroll.scrollTo(0, 0);
         sourceGroup = group;
         for (int i = 0; i < sourceList.getChildCount(); i++) {
             View child = sourceList.getChildAt(i);
@@ -756,6 +781,7 @@ public final class ControllerMapperView extends LinearLayout {
         view.setTextColor(TEXT);
         view.setBackgroundTintList(null);
         view.setBackground(states(PANEL));
+        view.setStateListAnimator(null);
         view.setFocusable(true);
         return view;
     }

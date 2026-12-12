@@ -5,4 +5,7 @@
     <string name="zone_remove">Unbind</string>
     <string name="zone_game_screen">Game screen for placing touch zones</string>
     <string name="zone_frame_unavailable">A game frame is needed. Resume the game and try again.</string>
+    <string name="zone_dpad_stick">D-pad as joystick</string>
+    <string name="zone_dpad_hint">Drag from the stick center to set its reach. Unbind to restore separate directions.</string>
+    <string name="zone_dpad_restore">Joystick mode is active. Placing a direction switches back to individual taps.</string>
 </resources>

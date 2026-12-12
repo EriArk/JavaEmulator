@@ -7,7 +7,7 @@ import ru.playsoftware.j2meloader.input.LegacyKeypadEditor;
 
 import android.content.Context;
 import android.widget.EditText;
-import androidx.appcompat.app.AlertDialog;
+import ru.playsoftware.j2meloader.ui.MenuPrompt;
 import java.io.File;
 import java.util.*;
 import ru.playsoftware.j2meloader.R;
@@ -346,11 +346,26 @@ public final class SharedProfileDialog {
             }refreshGames();},this::home);
         }));menu.setBackAction(this::bulk);
     }
-    private void confirm(String title,String body,Runnable action){new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(context).setTitle(title).setMessage(body).setPositiveButton(android.R.string.ok,(d,w)->action.run()).setNegativeButton(menu.text(R.string.game_cancel),null).show();}
-    private interface NameAction{void run(String value)throws Exception;}
-    private void name(String title,String initial,NameAction action){
-        EditText input=new EditText(context);input.setSingleLine(true);input.setText(initial);input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(64)});
-        AlertDialog dialog=new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(context).setTitle(title).setView(input).setPositiveButton(menu.text(R.string.library_save),null).setNegativeButton(menu.text(R.string.game_cancel),null).create();
-        dialog.setOnShowListener(d->dialog.getButton(-1).setOnClickListener(v->{try{action.run(input.getText().toString());dialog.dismiss();}catch(Exception ex){input.setError(ex.getMessage());}}));dialog.show();
+    private void confirm(String title, String body, Runnable action) {
+        MenuPrompt.confirm(context, title, body, action);
+    }
+
+    private interface NameAction { void run(String value) throws Exception; }
+
+    private void name(String title, String initial, NameAction action) {
+        EditText input = new EditText(context);
+        input.setSingleLine(true);
+        input.setText(initial);
+        input.setSelectAllOnFocus(true);
+        input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(64)});
+        MenuPrompt.show(context, title, input, menu.text(R.string.library_save), () -> {
+            try {
+                action.run(input.getText().toString());
+                return true;
+            } catch (Exception ex) {
+                input.setError(ex.getMessage());
+                return false;
+            }
+        });
     }
 }

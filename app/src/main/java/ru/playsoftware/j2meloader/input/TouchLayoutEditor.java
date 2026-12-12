@@ -352,9 +352,15 @@ public final class TouchLayoutEditor extends Dialog {
             android.widget.EditText input=new android.widget.EditText(getContext());input.setSingleLine(true);
             input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(8)});
             input.setText(b.label);
-            new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(getContext()).setTitle(getContext().getString(R.string.edit_label_hint)).setView(input)
-                    .setPositiveButton(getContext().getString(R.string.library_save),(d,w)->{b.label=input.getText().toString();preview.rebuild();buildControls();})
-                    .setNegativeButton(getContext().getString(R.string.game_cancel),null).show();
+            input.setSelectAllOnFocus(true);
+            ru.playsoftware.j2meloader.ui.MenuPrompt.show(getContext(),
+                    getContext().getString(R.string.edit_label_hint), input,
+                    getContext().getString(R.string.library_save), () -> {
+                        b.label = input.getText().toString();
+                        preview.rebuild();
+                        buildControls();
+                        return true;
+                    });
         });
         controls.addView(label(getContext().getString(R.string.game_button_size) + " (70–120%)",14));
         slider(getContext().getString(R.string.game_button_size),50,Math.round(b.position(landscape).scale()*100)-70,

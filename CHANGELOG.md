@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Use a D-pad as a touchscreen joystick
+
+**Unreleased source and local Retroid tester.** Under Controls → Controller touch zones, select “D-pad as joystick” and drag from the stick center to its edge. A change of direction moves the same contact. Releasing the pad lifts it. Individual direction bindings remain available when you unbind the joystick. The editor previews the radius and moves its tools beside the game on wide screens. Controller mapping rows adapt to long labels, and profile, button name and pixel dialogs use the selected palette. [Controls and device checks](docs/checks/2026-12-12-menu-personalization.md#d-pad-joystick-and-menu-polish)
+
 ## 2026-12-12 — Platform setup, profile assignment and storage in eight languages
 
 **Unreleased source and local Retroid tester.** Import instructions, system file requirements, profile editing, bulk assignment, library moves and recovery now follow the selected app language. Storage actions wrap on narrow screens. The game area editor localizes measurements and keeps its controls reachable when labels run long. Opening the portrait editor from landscape no longer turns an unmeasured draft into a 1 × 1 pixel area. [Resource audit and Retroid checks](docs/checks/2026-12-12-menu-personalization.md#platform-setup-profiles-and-storage)

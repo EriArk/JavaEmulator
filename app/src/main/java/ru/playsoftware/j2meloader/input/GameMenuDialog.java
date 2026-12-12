@@ -225,6 +225,9 @@ public final class GameMenuDialog extends Dialog {
         titles.setOrientation(LinearLayout.VERTICAL);
         heading = new TextView(getContext());
         heading.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)); heading.setTextSize(18);
+        heading.setMaxLines(2);
+        heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        heading.setAccessibilityHeading(true);
         heading.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
         heading.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NORMAL);
         titles.addView(heading);
@@ -271,7 +274,11 @@ public final class GameMenuDialog extends Dialog {
             if (key == KeyEvent.KEYCODE_BUTTON_A) {
                 if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
                     View focus = getCurrentFocus();
-                    if (pendingDefaultFocus != null || focus == null || !focus.isClickable()) focus = defaultAction;
+                    if (focus instanceof android.widget.SeekBar) return true;
+                    if (focus == null || focus == scroll || (pendingDefaultFocus != null && focus == navigation))
+                        focus = defaultAction;
+                    // A focused slider owns D-pad left/right. A must not activate an unrelated row.
+                    if (focus != null && !focus.isClickable()) return true;
                     if (focus != null && focus.isShown() && focus.isEnabled()) focus.performClick();
                 }
                 return true;
@@ -330,6 +337,9 @@ public final class GameMenuDialog extends Dialog {
         if (pageTitle != null) {
             View focus = getCurrentFocus();
             if (focus instanceof Button) pageFocus.put(pageTitle, ((Button) focus).getText().toString());
+            else if (focus instanceof android.widget.Spinner || focus instanceof android.widget.SeekBar) {
+                if (focus.getContentDescription() != null) pageFocus.put(pageTitle, focus.getContentDescription().toString());
+            }
             pageScroll.put(pageTitle, scroll.getScrollY());
         }
         pageTitle = title;
@@ -384,6 +394,7 @@ public final class GameMenuDialog extends Dialog {
         for (int i = 0; i < names.length; i++) {
             if (i % 2 == 0) {
                 row = new LinearLayout(getContext());
+                row.setBaselineAligned(false);
                 content.addView(row, new LinearLayout.LayoutParams(-1, -2));
             }
             final int index = i;
@@ -404,15 +415,16 @@ public final class GameMenuDialog extends Dialog {
                 change.accept(index);
                 for (int n = 0; n < buttons.size(); n++) buttons.get(n).setSelected(n == index);
             });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
             lp.setMargins(dp(3), dp(3), dp(3), dp(3)); row.addView(tile, lp);
-            buttons.add(tile); focusDefault(tile);
-            if (names[i].equals(restoreAction)) {
-                defaultAction = tile; pendingDefaultFocus = tile;
-                tile.post(this::focusPendingAction);
-            }
+            buttons.add(tile);
+            focusRow(tile, names[i]);
         }
-        if (names.length % 2 != 0) row.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 1, 1));
+        if (names.length % 2 != 0) {
+            LinearLayout.LayoutParams space = new LinearLayout.LayoutParams(0, 1, 1);
+            space.setMargins(dp(3), 0, dp(3), 0);
+            row.addView(new View(getContext()), space);
+        }
     }
     public void previewDecisions(Runnable keep, Runnable undo) {
         decisionButtons(new String[]{getContext().getString(R.string.menu_keep), getContext().getString(R.string.menu_undo)}, new Runnable[]{keep, undo});
@@ -423,6 +435,7 @@ public final class GameMenuDialog extends Dialog {
     }
     private void decisionButtons(String[] names, Runnable[] actions) {
         decisions.removeAllViews(); decisions.setVisibility(View.VISIBLE);
+        decisions.setBaselineAligned(false);
         for (int i = 0; i < names.length; i++) {
             Button button = new Button(getContext()); button.setText(names[i]);
             button.setAllCaps(false); button.setTextSize(15); button.setMinHeight(dp(48));
@@ -432,7 +445,7 @@ public final class GameMenuDialog extends Dialog {
                     ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.KEY));
             button.setDefaultFocusHighlightEnabled(false); button.setStateListAnimator(null);
             final Runnable action = actions[i]; button.setOnClickListener(v -> action.run());
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
             lp.setMargins(dp(3), 0, dp(3), 0); decisions.addView(button, lp);
         }
     }
@@ -523,13 +536,16 @@ public final class GameMenuDialog extends Dialog {
         button.setOnClickListener(v -> run.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1,-2);
         lp.topMargin=dp(4); content.addView(button,lp);
-        focusDefault(button);
-        if (label.equals(restoreAction)) {
-            defaultAction = button;
-            pendingDefaultFocus = button;
-            button.post(this::focusPendingAction);
-        }
+        focusRow(button, label);
         return button;
+    }
+    private void focusRow(View view, String label) {
+        focusDefault(view);
+        if (label.equals(restoreAction)) {
+            defaultAction = view;
+            pendingDefaultFocus = view;
+            view.post(this::focusPendingAction);
+        }
     }
     private void focusDefault(View view) {
         if (defaultAction != null) return;
@@ -598,8 +614,9 @@ public final class GameMenuDialog extends Dialog {
                     longest = Math.max(longest, name.getPaint().measureText(label.substring(start, end).trim()));
                 }
                 int width = MeasureSpec.getSize(widthSpec) - getPaddingLeft() - getPaddingRight();
-                boolean vertical = config.screenWidthDp < 384 || config.fontScale >= 1.3f
-                        || (MeasureSpec.getMode(widthSpec) != MeasureSpec.UNSPECIFIED && longest + dp(8) > width / 2.3f);
+                // Side panels are often much narrower than the display itself.
+                boolean vertical = config.fontScale >= 1.3f || (MeasureSpec.getMode(widthSpec) != MeasureSpec.UNSPECIFIED
+                        && (width < dp(324) || longest + dp(12) > width / 2.3f));
                 int orientation = vertical ? VERTICAL : HORIZONTAL;
                 if (getOrientation() != orientation) {
                     setOrientation(orientation);
@@ -609,18 +626,19 @@ public final class GameMenuDialog extends Dialog {
                         params.weight = vertical ? 0 : i == 0 ? 1 : 1.3f;
                     }
                 }
+                name.setMinHeight(dp(vertical ? 30 : 48));
+                name.setPaddingRelative(dp(4), dp(4), dp(vertical ? 4 : 8), dp(4));
                 super.onMeasure(widthSpec, heightSpec);
             }
         };
         android.content.res.Configuration configuration = getContext().getResources().getConfiguration();
-        boolean stacked = configuration.screenWidthDp < 384 || configuration.fontScale >= 1.3f;
+        boolean stacked = configuration.fontScale >= 1.3f;
         row.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         TextView name = new TextView(getContext());
         name.setText(label); name.setTextSize(15); name.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_primary));
         name.setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_HIGH_QUALITY);
         name.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NORMAL);
-        name.setMinHeight(dp(48));
         row.addView(name, stacked ? new LinearLayout.LayoutParams(-1, -2) : new LinearLayout.LayoutParams(0,-2,1));
         name.setGravity(Gravity.CENTER_VERTICAL);
         android.widget.Spinner spinner = new android.widget.Spinner(getContext());
@@ -639,12 +657,14 @@ public final class GameMenuDialog extends Dialog {
         row.addView(spinner, stacked ? new LinearLayout.LayoutParams(-1, -2) : new LinearLayout.LayoutParams(0,-2,1.3f));
         row.setPadding(0,dp(3),0,dp(3));
         content.addView(row,new LinearLayout.LayoutParams(-1,-2));
-        focusDefault(spinner);
+        focusRow(spinner, label);
     }
     public void toggle(String label, boolean checked, java.util.function.Consumer<Boolean> change) {
         android.widget.Switch toggle = new android.widget.Switch(getContext());
         toggle.setForeground(getContext().getDrawable(R.drawable.bg_settings_focus));
         toggle.setText(label); toggle.setTextSize(15); toggle.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_primary));
+        toggle.setSwitchPadding(dp(12));
+        toggle.setPaddingRelative(dp(6), dp(6), dp(8), dp(6));
         toggle.setChecked(checked);
         toggle.setThumbTintList(new android.content.res.ColorStateList(
                 new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}},
@@ -653,7 +673,7 @@ public final class GameMenuDialog extends Dialog {
         toggle.setOnCheckedChangeListener((button, value) -> change.accept(value));
         toggle.setMinHeight(dp(52));
         content.addView(toggle, new LinearLayout.LayoutParams(-1, -2));
-        focusDefault(toggle);
+        focusRow(toggle, label);
     }
     public void opacity(int value, java.util.function.IntConsumer change) {
         percentage(getContext().getString(R.string.menu_opacity), value, 80, change);
@@ -661,7 +681,7 @@ public final class GameMenuDialog extends Dialog {
     public void percentage(String title, int value, int minimum, java.util.function.IntConsumer change) {
         TextView label = new TextView(getContext());
         label.setText(getContext().getString(R.string.menu_percentage, title, value)); label.setTextSize(15); label.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_primary));
-        label.setPadding(0,dp(12),0,0); content.addView(label);
+        label.setPadding(dp(4),dp(12),dp(4),0); content.addView(label);
         android.widget.SeekBar slider = new android.widget.SeekBar(getContext());
         slider.setForeground(getContext().getDrawable(R.drawable.bg_settings_focus));
         slider.setContentDescription(title);
@@ -669,6 +689,7 @@ public final class GameMenuDialog extends Dialog {
         slider.setProgressTintList(android.content.res.ColorStateList.valueOf(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)));
         slider.setThumbTintList(android.content.res.ColorStateList.valueOf(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)));
         content.addView(slider,new LinearLayout.LayoutParams(-1,dp(48)));
+        focusRow(slider, title);
         slider.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
             public void onStartTrackingTouch(android.widget.SeekBar view) { }
             public void onStopTrackingTouch(android.widget.SeekBar view) { change.accept(view.getProgress()+minimum); }

@@ -77,4 +77,7 @@
     <string name="editor_from_pad">Usar teclado del perfil base</string>
     <string name="editor_color">Color de fondo</string>
     <string name="editor_hex">Escribe seis dígitos hexadecimales.</string>
+    <string name="zone_dpad_stick">Cruceta como palanca</string>
+    <string name="zone_dpad_hint">Arrastra desde el centro de la palanca hasta el borde. Elimina la asignación para recuperar las direcciones individuales.</string>
+    <string name="zone_dpad_restore">La palanca está activa. Marca un punto para volver a las pulsaciones individuales.</string>
 </resources>

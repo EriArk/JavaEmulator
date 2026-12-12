@@ -1,0 +1,138 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+package ru.playsoftware.j2meloader.ui;
+
+import android.app.Dialog;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.Typeface;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import androidx.core.graphics.ColorUtils;
+import ru.playsoftware.j2meloader.R;
+
+/** Compact prompts shared by profile and control editors. */
+public final class MenuPrompt {
+    private MenuPrompt() {}
+
+    public interface Submit {
+        boolean accept();
+    }
+
+    public static void confirm(Context context, String title, String message, Runnable action) {
+        TextView body = new TextView(context);
+        body.setTextSize(15);
+        body.setTextColor(AppPalette.color(context, R.color.text_primary));
+        body.setLineSpacing(0, 1.1f);
+        body.setText(message);
+        show(context, title, body, context.getString(android.R.string.ok), () -> {
+            action.run();
+            return true;
+        });
+    }
+
+    public static void show(Context context, String title, View body, String accept, Submit submit) {
+        Dialog dialog = new Dialog(context);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setTitle(title);
+        Window window = dialog.getWindow();
+        int accent = AppPalette.color(context, R.color.accent);
+        int text = AppPalette.color(context, R.color.text_primary);
+        int surface = AppPalette.color(context, R.color.menu_surface);
+        int pad = dp(context, 16);
+        GradientDrawable panel = new GradientDrawable();
+        panel.setColor(surface);
+        panel.setCornerRadius(pad);
+        panel.setStroke(dp(context, 1), ColorUtils.blendARGB(surface, text, .24f));
+        window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        window.setDimAmount(.60f);
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+
+        LinearLayout root = new LinearLayout(context) {
+            @Override protected void onMeasure(int w, int h) {
+                int width = MeasureSpec.getMode(w) == MeasureSpec.EXACTLY ? MeasureSpec.getSize(w)
+                        : Math.min(dp(context, 400), MeasureSpec.getSize(w) - pad * 2);
+                super.onMeasure(MeasureSpec.makeMeasureSpec(Math.max(1, width), MeasureSpec.EXACTLY), h);
+            }
+        };
+        root.setBackground(panel);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(pad, pad, pad, dp(context, 10));
+        LinearLayout content = new LinearLayout(context);
+        content.setOrientation(LinearLayout.VERTICAL);
+        TextView heading = new TextView(context);
+        heading.setAccessibilityHeading(true);
+        heading.setText(title);
+        heading.setTextSize(19);
+        heading.setTypeface(Typeface.DEFAULT_BOLD);
+        heading.setTextColor(text);
+        heading.setPadding(0, 0, 0, dp(context, 12));
+        content.addView(heading, -1, -2);
+        if (body instanceof EditText) {
+            ((EditText) body).setTextColor(text);
+            body.setMinimumHeight(dp(context, 48));
+        }
+        content.addView(body, -1, -2);
+        ScrollView scroll = new ScrollView(context);
+        scroll.setDefaultFocusHighlightEnabled(false);
+        scroll.addView(content);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, -2, 1));
+
+        LinearLayout actions = new LinearLayout(context);
+        actions.setBaselineAligned(false);
+        actions.setPadding(0, dp(context, 12), 0, 0);
+        root.addView(actions, -1, -2);
+        Button cancel = button(context, android.R.id.button2, context.getString(R.string.game_cancel), text);
+        Button ok = button(context, android.R.id.button1, accept,
+                ColorUtils.calculateContrast(accent, surface) >= 4.5 ? accent : text);
+        actions.addView(cancel, new LinearLayout.LayoutParams(0, -1, 1));
+        actions.addView(ok, new LinearLayout.LayoutParams(0, -1, 1));
+        cancel.setOnClickListener(v -> dialog.cancel());
+        ok.setOnClickListener(v -> { if (submit.accept()) dialog.dismiss(); });
+        dialog.setOnKeyListener((d, code, event) -> {
+            if (code != KeyEvent.KEYCODE_BUTTON_A && code != KeyEvent.KEYCODE_BUTTON_B) return false;
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
+                View focus = dialog.getCurrentFocus();
+                if (code == KeyEvent.KEYCODE_BUTTON_B) dialog.cancel();
+                else if (focus != null && focus.isClickable()) focus.performClick();
+                else cancel.requestFocusFromTouch();
+            }
+            return true;
+        });
+        dialog.setContentView(root);
+        window.setGravity(Gravity.CENTER);
+        window.setLayout(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        MenuLayout.watchDialog(dialog);
+        dialog.show();
+        if (body instanceof EditText) body.requestFocus();
+        else if (body instanceof TextView) cancel.requestFocusFromTouch();
+    }
+
+    private static Button button(Context context, int id, String label, int color) {
+        Button button = new Button(context);
+        ConsoleSurface.apply(button, ConsoleSurface.Kind.KEY);
+        button.setId(id);
+        button.setTextColor(color);
+        button.setTextSize(15);
+        button.setAllCaps(false);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setMinHeight(dp(context, 52));
+        int pad = dp(context, 10);
+        button.setPadding(pad, pad, pad, pad);
+        button.setText(label);
+        return button;
+    }
+
+    private static int dp(Context c, int value) {
+        return Math.round(value * c.getResources().getDisplayMetrics().density);
+    }
+}

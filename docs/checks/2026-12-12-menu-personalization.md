@@ -58,3 +58,19 @@ The follow-up covers English, Russian, German, Spanish, French, Brazilian Portug
 - The screenshots below show the Russian interface with test profile names. The other languages had editor and resource checks only. Physical gamepad buttons and other Android devices were not tested in this pass.
 
 ![Portrait calibration, square storage with focus, graphics settings and profile assignment](../../screenshots/development/2026-12-12-menu/localization.webp)
+
+## D-pad joystick and menu polish
+
+Unreleased source and a local ARM64 tester on Retroid Pocket Classic. Public release files and the shared tester download are unchanged.
+
+In a game that supports **Controls → Controller touch zones**, choose **D-pad as joystick**, drag from the center to the edge of the game's virtual stick, confirm and save the game settings. The preview follows the finger. The D-pad sends eight directions at a fixed reach. Opposite inputs cancel on the corresponding axis. Unbinding the joystick brings back any separate direction targets. Placing an individual direction also switches back to separate taps.
+
+- All 27 host input tests passed, including overlapping key and HAT reports, diagonals, disconnects and simultaneous analog stick input. See [ControllerZonesTest](../../app/src/test/java/ru/playsoftware/j2meloader/input/ControllerZonesTest.java).
+- The final device run passed 67 instrumentation tests. [MenuPolishTest](../../app/src/androidTest/java/ru/playsoftware/j2meloader/input/MenuPolishTest.java) set a center and radius against a synthetic 480 × 320 frame, reopened the draft and canceled an unbind. It also checked that A on a slider leaves the first action alone and that returning to the page restores slider focus. [ControllerZoneGestureTest](../../app/src/androidTest/java/ru/playsoftware/j2meloader/input/ControllerZoneGestureTest.java) saved and reloaded a temporary game profile. An Android guest view received one down, three moves and one up for up → up-right → right → release.
+- The source audit and AAPT2 resource dump found 2,046 of 2,046 keys in each of eight languages. The Russian zone editor was rendered at 320 × 540, 440 × 440 and 600 × 300 dp. USB-injected taps and gamepad events opened the pixel editor. The original display size was restored. The library and recent games were visible, the 11 sampled save hashes matched and the test package was removed. These checks used synthetic input and a test view. Physical button feel and individual game behavior remain unverified.
+
+![Joystick placement on phone, square and landscape layouts](../../screenshots/development/2026-12-12-menu/joystick.webp)
+
+The left column shows the earlier profile and pixel dialogs. The right column shows the revised palette, spacing and action buttons.
+
+![Profile assignment and pixel entry before and after](../../screenshots/development/2026-12-12-menu/prompts.webp)

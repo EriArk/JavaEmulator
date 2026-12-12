@@ -77,4 +77,7 @@
     <string name="editor_from_pad">使用基础配置的键盘</string>
     <string name="editor_color">背景颜色</string>
     <string name="editor_hex">请输入六位十六进制数。</string>
+    <string name="zone_dpad_stick">方向键模拟摇杆</string>
+    <string name="zone_dpad_hint">从摇杆中心拖到边缘以设置半径。解除绑定可恢复各方向的独立触控。</string>
+    <string name="zone_dpad_restore">摇杆模式已开启。点按屏幕设置位置即可恢复各方向的独立触控。</string>
 </resources>

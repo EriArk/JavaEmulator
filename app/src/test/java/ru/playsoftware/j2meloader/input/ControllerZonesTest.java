@@ -55,4 +55,42 @@ public class ControllerZonesTest {
         pad.axes(1,0,0,0,0,0,0,1,-1); expect("0/0@200,0");
         pad.clear(); expect("0/1@200,0");
     }
+
+    @Test public void dpadSimulatesOneCircularStickWithoutReplacingSavedButtonZones() {
+        bind(19); bind(ControllerZones.DPAD_STICK);
+        for(int code=19;code<=22;code++) assertTrue(pad.hasTouchButton(code));
+        pad.key(1,19,true,false);
+        pad.key(1,19,true,true);
+        pad.key(1,22,true,false);
+        pad.key(1,19,false,false);
+        pad.key(1,22,false,false);
+        expect("0/0@100,50","0/2@100,25","0/2@118,32","0/2@125,50","0/1@125,50");
+        bindings.remove(ControllerZones.DPAD_STICK);
+        pad.key(1,19,true,false); pad.key(1,19,false,false);
+        expect("0/0@100,50","0/1@100,50");
+    }
+
+    @Test public void duplicateHatAndKeysDoNotLiftAndDeviceRemovalReleasesOnlyItsSources() {
+        bind(ControllerZones.DPAD_STICK); bind(96);
+        pad.axes(1,0,0,-1,0,0,0);
+        pad.key(1,21,true,false);
+        pad.key(2,96,true,false);
+        pad.axes(1,0,0,0,0,0,0);
+        pad.key(2,20,true,false);
+        pad.removeDevice(1);
+        expect("0/0@100,50","0/2@75,50","1/0@100,50","0/2@100,75");
+        pad.key(2,20,false,false);
+        pad.clear();
+        expect("0/1@100,75","1/1@100,50");
+    }
+
+    @Test public void stickModeDoesNotStealAnalogContactOrLeaveAnActiveDragOnPause() {
+        bind(ControllerZones.DPAD_STICK); bind(ControllerZones.LEFT_STICK);
+        pad.axes(3,1,0,0,1,0,0);
+        pad.key(3,19,true,false);
+        expect("0/0@100,50","0/2@125,50","1/0@100,50","1/2@100,75","1/1@100,75");
+        pad.axes(3,0,0,0,0,0,0);
+        pad.clear();
+        expect("0/1@125,50","0/0@100,50","0/2@100,25","0/1@100,25");
+    }
 }
