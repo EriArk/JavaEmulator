@@ -1,4 +1,5 @@
 <resources>
+    <attr name="abyss_haze" format="color" />
     <style name="PaletteClassic" parent="">
         <item name="abyss_cornerRadius">4dp</item>
         <item name="abyss_controlStroke">1dp</item>
@@ -206,5 +207,98 @@
         <item name="abyss_touch_line">@color/amoled_line</item>
         <item name="abyss_touch_key_highlight">@color/amoled_line</item>
         <item name="abyss_touch_key_shadow">@color/amoled_background</item>
+    </style>
+    <style name="PaletteLavender" parent="PaletteClassic">
+        <item name="abyss_haze">#8C79FB</item>
+        <item name="abyss_primary">@color/lavender_background</item>
+        <item name="abyss_primary_dark">@color/lavender_background</item>
+        <item name="abyss_accent">@color/lavender_accent</item>
+        <item name="abyss_background">@color/lavender_background</item>
+        <item name="abyss_text_primary">@color/lavender_text</item>
+        <item name="abyss_text_secondary">@color/lavender_secondary</item>
+        <item name="abyss_btn_bg_normal">@color/lavender_raised</item>
+        <item name="abyss_btn_bg_pressed">@color/lavender_pressed</item>
+        <item name="abyss_config_card">@color/lavender_panel</item>
+        <item name="abyss_config_card_stroke">@color/lavender_line</item>
+        <item name="abyss_phone_panel">@color/lavender_panel</item>
+        <item name="abyss_phone_panel_alt">@color/lavender_raised</item>
+        <item name="abyss_phone_cyan">@color/lavender_blue</item>
+        <item name="abyss_phone_green">@color/lavender_green</item>
+        <item name="abyss_phone_line">@color/lavender_line</item>
+        <item name="abyss_focus_surface">@color/lavender_focus</item>
+        <item name="abyss_selected_surface">@color/lavender_selected</item>
+        <item name="abyss_input_surface">@color/lavender_background</item>
+        <item name="abyss_menu_surface">@color/lavender_panel</item>
+        <item name="abyss_on_accent">@color/lavender_on_accent</item>
+        <item name="abyss_mapper_lcd">@color/lavender_background</item>
+        <item name="abyss_mapper_lcd_text">@color/lavender_text</item>
+        <item name="abyss_mapper_lcd_line">@color/lavender_line</item>
+        <item name="abyss_touch_surface">@color/lavender_background</item>
+        <item name="abyss_touch_button">@color/lavender_raised</item>
+        <item name="abyss_touch_line">@color/lavender_line</item>
+        <item name="abyss_touch_key_highlight">@color/lavender_line</item>
+        <item name="abyss_touch_key_shadow">@color/lavender_background</item>
+    </style>
+    <style name="PaletteMidnight" parent="PaletteClassic">
+        <item name="abyss_haze">#159688</item>
+        <item name="abyss_primary">@color/midnight_background</item>
+        <item name="abyss_primary_dark">@color/midnight_background</item>
+        <item name="abyss_accent">@color/midnight_accent</item>
+        <item name="abyss_background">@color/midnight_background</item>
+        <item name="abyss_text_primary">@color/midnight_text</item>
+        <item name="abyss_text_secondary">@color/midnight_secondary</item>
+        <item name="abyss_btn_bg_normal">@color/midnight_raised</item>
+        <item name="abyss_btn_bg_pressed">@color/midnight_pressed</item>
+        <item name="abyss_config_card">@color/midnight_panel</item>
+        <item name="abyss_config_card_stroke">@color/midnight_line</item>
+        <item name="abyss_phone_panel">@color/midnight_panel</item>
+        <item name="abyss_phone_panel_alt">@color/midnight_raised</item>
+        <item name="abyss_phone_cyan">@color/midnight_blue</item>
+        <item name="abyss_phone_green">@color/midnight_green</item>
+        <item name="abyss_phone_line">@color/midnight_line</item>
+        <item name="abyss_focus_surface">@color/midnight_focus</item>
+        <item name="abyss_selected_surface">@color/midnight_selected</item>
+        <item name="abyss_input_surface">@color/midnight_background</item>
+        <item name="abyss_menu_surface">@color/midnight_panel</item>
+        <item name="abyss_on_accent">@color/midnight_on_accent</item>
+        <item name="abyss_mapper_lcd">@color/midnight_background</item>
+        <item name="abyss_mapper_lcd_text">@color/midnight_text</item>
+        <item name="abyss_mapper_lcd_line">@color/midnight_line</item>
+        <item name="abyss_touch_surface">@color/midnight_background</item>
+        <item name="abyss_touch_button">@color/midnight_raised</item>
+        <item name="abyss_touch_line">@color/midnight_line</item>
+        <item name="abyss_touch_key_highlight">@color/midnight_line</item>
+        <item name="abyss_touch_key_shadow">@color/midnight_background</item>
+    </style>
+    <style name="PalettePorcelain" parent="PaletteClassic">
+        <item name="abyss_haze">#FFA778</item>
+        <item name="abyss_primary">@color/porcelain_background</item>
+        <item name="abyss_primary_dark">@color/porcelain_background</item>
+        <item name="abyss_accent">@color/porcelain_accent</item>
+        <item name="abyss_background">@color/porcelain_background</item>
+        <item name="abyss_text_primary">@color/porcelain_text</item>
+        <item name="abyss_text_secondary">@color/porcelain_secondary</item>
+        <item name="abyss_btn_bg_normal">@color/porcelain_raised</item>
+        <item name="abyss_btn_bg_pressed">@color/porcelain_pressed</item>
+        <item name="abyss_config_card">@color/porcelain_panel</item>
+        <item name="abyss_config_card_stroke">@color/porcelain_line</item>
+        <item name="abyss_phone_panel">@color/porcelain_panel</item>
+        <item name="abyss_phone_panel_alt">@color/porcelain_raised</item>
+        <item name="abyss_phone_cyan">@color/porcelain_blue</item>
+        <item name="abyss_phone_green">@color/porcelain_green</item>
+        <item name="abyss_phone_line">@color/porcelain_line</item>
+        <item name="abyss_focus_surface">@color/porcelain_focus</item>
+        <item name="abyss_selected_surface">@color/porcelain_selected</item>
+        <item name="abyss_input_surface">@color/porcelain_background</item>
+        <item name="abyss_menu_surface">@color/porcelain_panel</item>
+        <item name="abyss_on_accent">@color/porcelain_on_accent</item>
+        <item name="abyss_mapper_lcd">@color/porcelain_background</item>
+        <item name="abyss_mapper_lcd_text">@color/porcelain_text</item>
+        <item name="abyss_mapper_lcd_line">@color/porcelain_line</item>
+        <item name="abyss_touch_surface">@color/porcelain_background</item>
+        <item name="abyss_touch_button">@color/porcelain_raised</item>
+        <item name="abyss_touch_line">@color/porcelain_line</item>
+        <item name="abyss_touch_key_highlight">@color/porcelain_line</item>
+        <item name="abyss_touch_key_shadow">@color/porcelain_background</item>
     </style>
 </resources>

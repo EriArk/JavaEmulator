@@ -1,0 +1,43 @@
+<resources>
+    <color name="lavender_background">#0D0D19</color>
+    <color name="lavender_text">#F6F4FF</color>
+    <color name="lavender_secondary">#C5C1DF</color>
+    <color name="lavender_accent">#D0BAFF</color>
+    <color name="lavender_panel">#242135</color>
+    <color name="lavender_raised">#2B293E</color>
+    <color name="lavender_pressed">#47386B</color>
+    <color name="lavender_focus">#40325F</color>
+    <color name="lavender_selected">#31294A</color>
+    <color name="lavender_line">#423C57</color>
+    <color name="lavender_on_accent">#1D1331</color>
+    <color name="lavender_green">#85E4C2</color>
+    <color name="lavender_blue">#92C2FF</color>
+
+    <color name="midnight_background">#000000</color>
+    <color name="midnight_text">#F2FBFC</color>
+    <color name="midnight_secondary">#A7BDC1</color>
+    <color name="midnight_accent">#75F2D0</color>
+    <color name="midnight_panel">#0B1012</color>
+    <color name="midnight_raised">#111B1D</color>
+    <color name="midnight_pressed">#164439</color>
+    <color name="midnight_focus">#0D342E</color>
+    <color name="midnight_selected">#102C29</color>
+    <color name="midnight_line">#253637</color>
+    <color name="midnight_on_accent">#04221A</color>
+    <color name="midnight_green">#93EABE</color>
+    <color name="midnight_blue">#ACD0D3</color>
+
+    <color name="porcelain_background">#1C161F</color>
+    <color name="porcelain_text">#FFF3F4</color>
+    <color name="porcelain_secondary">#D5BFCF</color>
+    <color name="porcelain_accent">#F5B8D4</color>
+    <color name="porcelain_panel">#302633</color>
+    <color name="porcelain_raised">#382D3B</color>
+    <color name="porcelain_pressed">#604057</color>
+    <color name="porcelain_focus">#54364C</color>
+    <color name="porcelain_selected">#463043</color>
+    <color name="porcelain_line">#594358</color>
+    <color name="porcelain_on_accent">#331626</color>
+    <color name="porcelain_green">#8FE4CD</color>
+    <color name="porcelain_blue">#C7B9FF</color>
+</resources>

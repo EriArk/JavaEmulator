@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Lavender, Midnight and Porcelain
+
+**Unreleased.** Three new palettes work with both brightness modes. Modern now previews palettes and menu backgrounds before selection. Classic keeps its layout and radio list. Changing layouts refreshes Appearance in place and preserves the selected background and intensity. [Screens and verification](docs/checks/2026-12-12-visual-themes.md).
+
 ## 2026-12-12 — Play from the download list
 
 **Unreleased.** Downloads keeps the requested game in view during installation. Start it with Play or the controller A button once it appears in the library. Tap the rest of the row or press X for download actions. [Retroid checks and layouts](docs/checks/2026-12-12-archive-play.md).

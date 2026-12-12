@@ -50,7 +50,15 @@ final class ModernHome extends ScrollView {
 
     void shelfTab(View tab) {
         StateListDrawable rest = new StateListDrawable();
-        rest.addState(new int[]{android.R.attr.state_selected}, shape(mix(color(R.color.config_card), accent(), .18f), 0, 0));
+        Drawable selected = shape(mix(color(R.color.config_card), accent(), fineLines ? .11f : .18f), 0, 0);
+        if (midnight) {
+            android.graphics.drawable.LayerDrawable mark = new android.graphics.drawable.LayerDrawable(
+                    new Drawable[]{shape(accent(), 0, 0)});
+            mark.setLayerSize(0, dp(46), dp(2));
+            mark.setLayerGravity(0, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            selected = mark;
+        }
+        rest.addState(new int[]{android.R.attr.state_selected}, selected);
         rest.addState(new int[0], shape(Color.TRANSPARENT, 0, 0));
         interactive(tab, rest, accent());
     }
@@ -58,12 +66,21 @@ final class ModernHome extends ScrollView {
     private int column;
     private int columns;
     private final int maxColumns;
+    private final boolean midnight, porcelain, fineLines, dark;
+    private GradientDrawable lastEntry;
+    private View lastLink;
+
     ModernHome(Context context) {
         this(context, 6);
     }
     ModernHome(Context context, int maxColumns) {
         super(context);
         this.maxColumns = maxColumns;
+        String palette = AppPalette.selected(context);
+        midnight = "midnight".equals(palette);
+        porcelain = "porcelain".equals(palette);
+        fineLines = midnight || porcelain || "lavender".equals(palette);
+        dark = ColorUtils.calculateLuminance(color(R.color.background)) < .4;
         setFillViewport(true);
         setFocusable(false);
         int width = getResources().getConfiguration().screenWidthDp;
@@ -146,18 +163,19 @@ final class ModernHome extends ScrollView {
     }
     private GradientDrawable surface(int top, int bottom, int border) {
         GradientDrawable d = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{top, bottom});
-        d.setCornerRadius(dp(10));
-        d.setStroke(dp(1), border);
+        d.setCornerRadius(dp(fineLines ? 12 : 10));
+        d.setStroke(fineLines ? 1 : dp(1), border);
         return d;
     }
     private void interactive(View view, Drawable normal, int tone) {
         int focus = mix(color(R.color.config_card), tone, .42f);
         StateListDrawable states = new StateListDrawable();
         for (int state : new int[]{android.R.attr.state_focused, android.R.attr.state_pressed})
-            states.addState(new int[]{state}, shape(focus, accent(), 2));
+            states.addState(new int[]{state}, fineLines ? focusedCard() : shape(focus, accent(), 2));
         states.addState(new int[0], normal);
         view.setBackground(states);
         view.setDefaultFocusHighlightEnabled(false);
+        if (fineLines) return; // Keep the outline within the scroll viewport.
         view.setOnFocusChangeListener((target, focused) -> {
             if (!android.animation.ValueAnimator.areAnimatorsEnabled()) {
                 target.setScaleX(1); target.setScaleY(1); return;
@@ -166,8 +184,24 @@ final class ModernHome extends ScrollView {
             target.animate().scaleX(scale).scaleY(scale).setDuration(130).start();
         });
     }
+    private GradientDrawable focusedCard() {
+        int focus = color(R.color.focus_surface);
+        GradientDrawable card = surface(focus, mix(focus, color(R.color.config_card), .32f), accent());
+        card.setStroke(Math.max(1, Math.round(dp(3) / 2f)), accent());
+        return card;
+    }
+
     private void card(View view, int tone, float strength) {
         int base = color(R.color.config_card);
+        if (fineLines) {
+            int stroke = color(R.color.config_card_stroke);
+            GradientDrawable normal = surface(mix(base, tone, midnight || porcelain ? 0 : strength * .36f),
+                    mix(base, color(R.color.background), porcelain ? .16f : .28f),
+                    mix(base, stroke, midnight ? .12f : .45f));
+            interactive(view, normal, tone);
+            if (porcelain) view.setElevation(dp(1));
+            return;
+        }
         interactive(view, surface(mix(base, tone, strength), mix(base, tone, .10f),
                 mix(base, tone, .16f)), tone);
     }
@@ -211,7 +245,7 @@ final class ModernHome extends ScrollView {
     }
     LinearLayout navigation() {
         LinearLayout bar = new LinearLayout(getContext());
-        bar.setBackgroundColor(mix(color(R.color.background), accent(), .055f));
+        bar.setBackgroundColor(fineLines ? color(R.color.config_card) : mix(color(R.color.background), accent(), .055f));
         bar.setPadding(dp(3), dp(2), dp(3), dp(2));
         return bar;
     }
@@ -236,7 +270,7 @@ final class ModernHome extends ScrollView {
     }
     private void styleDestination(LinearLayout tab, boolean active) {
         tab.setSelected(active);
-        int ink = active ? accent() : color(R.color.text_primary);
+        int ink = active ? accent() : color(fineLines ? R.color.text_secondary : R.color.text_primary);
         ((ImageView) tab.getChildAt(0)).setColorFilter(ink);
         TextView label = (TextView) tab.getChildAt(1);
         label.setTextColor(ink);
@@ -249,7 +283,7 @@ final class ModernHome extends ScrollView {
             if (tab.isSelected() != active) styleDestination(tab, active);
         }
     }
-    void clear() { content.removeAllViews(); column = 0; }
+    void clear() { content.removeAllViews(); column = 0; lastEntry = null; lastLink = null; }
     void section(int title, Runnable all) {
         column = 0;
         LinearLayout bar = new LinearLayout(getContext());
@@ -304,27 +338,79 @@ final class ModernHome extends ScrollView {
         column = 0;
         LinearLayout link = new LinearLayout(getContext());
         link.setGravity(Gravity.CENTER_VERTICAL);
-        card(link, accent(), .16f);
+        if (midnight) {
+            // Join only consecutive rows. A recommendation shelf starts a new group.
+            boolean join = lastLink != null && content.getChildAt(content.getChildCount() - 1) == lastLink;
+            if (join) lastEntry.setCornerRadii(corners(lastEntry.getCornerRadii()[0], 0));
+            lastEntry = shape(color(R.color.config_card), 0, 0);
+            lastEntry.setCornerRadii(corners(join ? 0 : dp(12), dp(12)));
+            lastLink = link;
+            interactive(link, lastEntry, accent());
+        } else card(link, accent(), .16f);
         link.setPadding(dp(12), dp(7), dp(10), dp(7)); link.setMinimumHeight(dp(50));
         ImageView symbol = image(art, null);
+        if (fineLines) {
+            tint = entryInk(art);
+            int pad = dp(porcelain ? 5 : 3);
+            symbol.setPadding(pad, pad, pad, pad);
+            if (porcelain) symbol.setBackground(shape(mix(color(R.color.config_card), tint, .13f), 0, 0));
+        }
         if (tint != 0) symbol.setColorFilter(tint);
         link.addView(symbol, dp(31), dp(31));
         LinearLayout copy = new LinearLayout(getContext());
         copy.setPadding(dp(10), 0, dp(6), 0); copy.setOrientation(LinearLayout.VERTICAL);
         copy.addView(text(title, 15, true));
-        if (!detail.isEmpty()) copy.addView(text(detail, 12, false));
+        if (!detail.isEmpty()) {
+            TextView summary = text(detail, 12, false);
+            if (fineLines) summary.setTextColor(color(R.color.text_secondary));
+            copy.addView(summary);
+        }
         link.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView arrow = text("›", 23, false);
-        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO); link.addView(arrow);
+        if (fineLines) {
+            ImageView arrow = image(R.drawable.ic_theme_arrow, null);
+            arrow.setColorFilter(color(R.color.text_secondary));
+            link.addView(arrow, dp(16), dp(16));
+        } else {
+            TextView arrow = text("›", 23, false);
+            arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            link.addView(arrow);
+        }
         link.setFocusable(true); link.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.setMargins(0, dp(2), 0, dp(2)); content.addView(link, lp);
+        if (midnight) {
+            lp.setMargins(0, 1, 0, 0);
+            link.setMinimumHeight(dp(54));
+        } else lp.setMargins(0, dp(2), 0, dp(2));
+        content.addView(link, lp);
         return link;
     }
+    private static float[] corners(float top, float bottom) {
+        return new float[]{top, top, top, top, bottom, bottom, bottom, bottom};
+    }
+
+    private int entryInk(int art) {
+        if (art == R.drawable.ic_modern_pad) return accent();
+        if (midnight) return color(R.color.phone_cyan);
+        if (art == R.drawable.ic_modern_chip) return color(R.color.phone_green);
+        if (art == R.drawable.ic_modern_museum) return dark ? 0xffffc875 : 0xff9c470d;
+        return color(R.color.phone_cyan);
+    }
+
+    private int outline(int art) {
+        if (art == R.drawable.ic_modern_pad) return R.drawable.ic_theme_pad;
+        if (art == R.drawable.ic_modern_chip) return R.drawable.ic_theme_chip;
+        if (art == R.drawable.ic_modern_museum) return R.drawable.ic_theme_museum;
+        if (art == R.drawable.ic_modern_update) return R.drawable.ic_theme_update;
+        if (art == R.drawable.ic_library_layout_grid) return R.drawable.ic_theme_grid;
+        if (art == android.R.drawable.stat_sys_download) return R.drawable.ic_theme_download;
+        if (art == R.drawable.ic_check) return R.drawable.ic_theme_check;
+        return art;
+    }
+
     private ImageView image(int art, Bitmap bitmap) {
         ImageView view = new ImageView(getContext());
         view.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        if (bitmap != null) view.setImageBitmap(bitmap); else if (art != 0) view.setImageResource(art);
+        if (bitmap != null) view.setImageBitmap(bitmap); else if (art != 0) view.setImageResource(fineLines ? outline(art) : art);
         view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return view;
     }

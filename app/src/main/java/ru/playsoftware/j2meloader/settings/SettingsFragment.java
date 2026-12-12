@@ -39,7 +39,7 @@ import ru.playsoftware.j2meloader.info.AboutDialogFragment;
 import ru.playsoftware.j2meloader.util.LogUtils;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
-    private ru.playsoftware.j2meloader.input.GameMenuDialog choiceDialog;
+    private android.app.Dialog choiceDialog;
 	private final ExecutorService executor = Executors.newSingleThreadExecutor();
 	private Preference foldersPreference;
 	private final ActivityResultLauncher<Uri> folderLauncher = registerForActivityResult(
@@ -55,7 +55,19 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             ru.playsoftware.j2meloader.ui.AccentDialog.show(requireActivity()); return true;
         });
         androidx.preference.ListPreference interfaceLayout = findPreference(ru.playsoftware.j2meloader.ui.InterfaceLayout.KEY);
-        if (interfaceLayout != null) interfaceLayout.setValue(selectedLayout);
+        if (interfaceLayout != null) {
+            interfaceLayout.setValue(selectedLayout);
+            interfaceLayout.setOnPreferenceChangeListener((pref, value) -> {
+                if (!value.equals(interfaceLayout.getValue())) {
+                    // Rebind the header, row layout and background controls after ListPreference persists.
+                    SettingsActivity activity = (SettingsActivity) requireActivity();
+                    activity.screenContent.post(() -> {
+                        if (!activity.isFinishing() && !activity.isDestroyed()) activity.recreate();
+                    });
+                }
+                return true;
+            });
+        }
 		styleRows(getPreferenceScreen());
         for (String key : new String[]{ru.playsoftware.j2meloader.ui.MenuLayout.ORIENTATION, ru.playsoftware.j2meloader.ui.MenuLayout.MARGIN}) {
             Preference layout = findPreference(key);
@@ -114,7 +126,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 			int index = java.util.Arrays.asList(ru.playsoftware.j2meloader.ui.AppPalette.VALUES).indexOf(selected);
 			palette.setSummary(getResources().getStringArray(R.array.palette_names)[Math.max(0, index)]);
 			palette.setOnPreferenceClickListener(p -> {
-				new ru.playsoftware.j2meloader.ui.PaletteDialog(requireActivity()).show();
+				showAppearancePicker(null);
 				return true;
 			});
 		}
@@ -334,7 +346,19 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         }
     }
 
+    private void showAppearancePicker(androidx.preference.ListPreference background) {
+        if (choiceDialog != null) choiceDialog.dismiss();
+        android.app.Dialog picker = new ru.playsoftware.j2meloader.ui.PaletteDialog(requireActivity(), background);
+        choiceDialog = picker;
+        picker.setOnDismissListener(d -> { if (choiceDialog == picker) choiceDialog = null; });
+        picker.show();
+    }
+
     @Override public void onDisplayPreferenceDialog(Preference preference) {
+        if (modern() && MenuBackdrop.KEY.equals(preference.getKey())) {
+            showAppearancePicker((androidx.preference.ListPreference) preference);
+            return;
+        }
         if (!(preference instanceof androidx.preference.ListPreference)) {
             super.onDisplayPreferenceDialog(preference); return;
         }

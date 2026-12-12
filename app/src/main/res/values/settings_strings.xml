@@ -49,6 +49,9 @@
         <item>Ocean</item>
         <item>Amber</item>
         <item>AMOLED</item>
+        <item>Lavender</item>
+        <item>Midnight</item>
+        <item>Porcelain</item>
     </string-array>
     <string name="settings_layout_title">Appearance / Layout</string>
     <string name="settings_game_area_portrait_title">Portrait game area</string>

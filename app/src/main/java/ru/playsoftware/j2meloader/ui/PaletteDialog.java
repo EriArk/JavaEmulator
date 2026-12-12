@@ -17,12 +17,26 @@ import ru.playsoftware.j2meloader.R;
 
 public final class PaletteDialog extends Dialog {
     private final Activity activity;
-    public PaletteDialog(Activity activity) {
+    private final androidx.preference.ListPreference backdrop;
+    private final boolean modern;
+
+    public PaletteDialog(Activity activity) { this(activity, null); }
+
+    public PaletteDialog(Activity activity, androidx.preference.ListPreference backdrop) {
         super(activity); this.activity = activity; AppPalette.apply(getContext());
+        this.backdrop = backdrop;
+        modern = "modern".equals(InterfaceLayout.selected(activity));
     }
     @Override protected void onCreate(Bundle state) {
         requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         super.onCreate(state);
+        if (modern) {
+            setTitle(backdrop == null ? activity.getString(R.string.settings_visual_style) : backdrop.getTitle());
+            ScrollView scroll = new ScrollView(getContext());
+            scroll.addView(new AppearanceGrid(getContext(), backdrop, this::select));
+            setContentView(scroll);
+            return;
+        }
         setTitle(R.string.settings_visual_style);
         LinearLayout rows = new LinearLayout(getContext()); rows.setOrientation(LinearLayout.VERTICAL);
         rows.setPadding(dp(12), dp(8), dp(12), dp(12));
@@ -68,17 +82,33 @@ public final class PaletteDialog extends Dialog {
             selected.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             selected.setButtonTintList(android.content.res.ColorStateList.valueOf(AppPalette.color(palette, R.color.accent)));
             row.addView(selected, new LinearLayout.LayoutParams(dp(44), dp(48)));
-            row.setOnClickListener(v -> {
-                PreferenceManager.getDefaultSharedPreferences(activity).edit().putString(AppPalette.PREFERENCE, value).apply();
-                dismiss(); activity.recreate();
-            });
+            row.setOnClickListener(v -> select(value));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.topMargin = dp(8); rows.addView(row, lp);
         }
         ScrollView scroll = new ScrollView(getContext()); scroll.addView(rows); setContentView(scroll);
     }
+    private void select(String value) {
+        dismiss();
+        if (backdrop != null) {
+            if (backdrop.callChangeListener(value)) backdrop.setValue(value);
+        } else if (!value.equals(AppPalette.selected(activity))) {
+            PreferenceManager.getDefaultSharedPreferences(activity).edit().putString(AppPalette.PREFERENCE, value).apply();
+            activity.recreate();
+        }
+    }
+
     @Override public void show() {
         super.show();
         MenuLayout.watchDialog(this);
+        if (modern) {
+            GradientDrawable panel = new GradientDrawable();
+            panel.setCornerRadius(dp(18));
+            panel.setColor(AppPalette.color(getContext(), R.color.background));
+            getWindow().setBackgroundDrawable(panel);
+            getWindow().setLayout(Math.min(dp(540), getContext().getResources().getDisplayMetrics().widthPixels - dp(24)),
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            return;
+        }
         getWindow().setBackgroundDrawable(new ConsoleSurface(getContext(), ConsoleSurface.Kind.PANEL));
         getWindow().setLayout(Math.min(dp(440), getContext().getResources().getDisplayMetrics().widthPixels - dp(24)),
                 Math.min(dp(380), getContext().getResources().getDisplayMetrics().heightPixels - dp(48)));

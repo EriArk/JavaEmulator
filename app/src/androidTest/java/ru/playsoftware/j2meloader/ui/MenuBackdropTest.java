@@ -16,6 +16,10 @@ public class MenuBackdropTest {
         Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
         check(AppPalette.preview(app, "amoled", Configuration.UI_MODE_NIGHT_YES));
         check(AppPalette.preview(app, "ocean", Configuration.UI_MODE_NIGHT_NO));
+        for (String style : new String[]{"lavender", "midnight", "porcelain"}) {
+            check(AppPalette.preview(app, style, Configuration.UI_MODE_NIGHT_NO));
+            check(AppPalette.preview(app, style, Configuration.UI_MODE_NIGHT_YES));
+        }
     }
 
     private void check(Context context) {

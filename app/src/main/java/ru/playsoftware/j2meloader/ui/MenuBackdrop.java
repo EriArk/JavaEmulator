@@ -42,7 +42,9 @@ public final class MenuBackdrop extends Drawable {
         int accent = AppPalette.color(context, R.color.accent);
         boolean dark = ColorUtils.calculateLuminance(base) < .4;
         tint = ColorUtils.blendARGB(accent, dark ? Color.WHITE : Color.BLACK, .28f);
-        secondary = dark ? 0xff56d9db : 0xff176997;
+        android.util.TypedValue hue = new android.util.TypedValue();
+        secondary = context.getTheme().resolveAttribute(R.attr.abyss_haze, hue, true)
+                ? hue.data : dark ? 0xff56d9db : 0xff176997;
         paint.setStrokeCap(Paint.Cap.ROUND);
     }
 

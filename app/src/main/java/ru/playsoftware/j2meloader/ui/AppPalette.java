@@ -9,7 +9,7 @@ import ru.playsoftware.j2meloader.R;
 /** UI colors only. Guest rendering, imported art and per-game input are independent. */
 public final class AppPalette {
     public static final String PREFERENCE = "pref_palette";
-    public static final String[] VALUES = {"classic", "retro", "contrast", "ocean", "amber", "amoled"};
+    public static final String[] VALUES = {"classic", "retro", "contrast", "ocean", "amber", "amoled", "lavender", "midnight", "porcelain"};
     private AppPalette() { }
 
     public static String selected(Context context) {
@@ -20,6 +20,9 @@ public final class AppPalette {
                 : "contrast".equals(value) ? R.style.PaletteContrast
                 : "ocean".equals(value) ? R.style.PaletteOcean
                 : "amoled".equals(value) ? R.style.PaletteAmoled
+                : "lavender".equals(value) ? R.style.PaletteLavender
+                : "midnight".equals(value) ? R.style.PaletteMidnight
+                : "porcelain".equals(value) ? R.style.PalettePorcelain
                 : "amber".equals(value) ? R.style.PaletteAmber : R.style.PaletteClassic;
     }
     public static void apply(Context context) {
