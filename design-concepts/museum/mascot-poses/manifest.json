@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "source": "Owner-approved generated mascot pose sheet, 2026-12-12; derived from existing museum_reader_guide.webp visual reference. Editorial character artwork, not historical evidence.",
+  "width": 512,
+  "height": 512,
+  "format": "WebP RGBA",
+  "anchor": "bottom-center",
+  "poses": [
+    {
+      "id": "welcome",
+      "file": "museum_guide_welcome.webp",
+      "gitBlobSha": "2a5530b18ed6ac7ee724741ca72b16e157631edf",
+      "sha256": "840cd822a3ba4ce502e03f44f05b5e63df3dee46ef0211e153ec1b59e6309e84",
+      "bytes": 64054,
+      "description": "Welcoming, open palm toward the viewer's right; best at left of the subject."
+    },
+    {
+      "id": "point_left",
+      "file": "museum_guide_point_left.webp",
+      "gitBlobSha": "b36efa4ac1641a790f49b0c3f6979feee3c8a8b1",
+      "sha256": "b6e3483fae810eba27efb311c809798398fd7a745491c6866512131f42c089e8",
+      "bytes": 61972,
+      "description": "Pointing toward the viewer's left; place on right side of a cover."
+    },
+    {
+      "id": "point_right",
+      "file": "museum_guide_point_right.webp",
+      "gitBlobSha": "6352df0c6d772964babd419ffeb3698145ce0643",
+      "sha256": "0ed26d0fac793ceb1b37147ae9daf018a96e1d7c9cd35d22fac52406f55f9611",
+      "bytes": 63774,
+      "description": "Pointing toward the viewer's right; place on left side of a cover."
+    },
+    {
+      "id": "read",
+      "file": "museum_guide_read.webp",
+      "gitBlobSha": "61dc8116ff8a5c1e848d8ed09cee76cb9d959713",
+      "sha256": "a34b7292ffc09fab48600854712af1b676b572490e8d0a33c9268415f4c3a239",
+      "bytes": 69388,
+      "description": "Reading an open book; history, guided narration, cultural or chronology subjects."
+    },
+    {
+      "id": "think",
+      "file": "museum_guide_think.webp",
+      "gitBlobSha": "9f133d8c5069a8b3ac8e6da521a36b6760552853",
+      "sha256": "22de368e87a3716be0399980ad0078129d60c3ccb4d9782c6072b9ed2930248c",
+      "bytes": 64860,
+      "description": "Curious, thinking; engineering, unusual controls and alternative futures."
+    },
+    {
+      "id": "delighted",
+      "file": "museum_guide_delighted.webp",
+      "gitBlobSha": "4b1b81276312e394f57f6fb379e54208bbfd42b1",
+      "sha256": "5633e356d5742485f4888ce05bfa19d3b5404e336c6c5a07ec68909e6b427680",
+      "bytes": 60520,
+      "description": "Excited, eyes closed, fists raised; playful discoveries and surprising devices."
+    }
+  ]
+}
