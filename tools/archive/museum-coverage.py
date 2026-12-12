@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import platform_catalogue as platforms
@@ -59,11 +60,11 @@ def coverage():
             if name in leads:
                 raise ValueError('Duplicate candidate ' + name)
             leads[name] = (n, branch, games, action)
-    raw = (DIR / 'baseline.json').read_bytes()
+    baseline_bytes = (DIR / 'baseline.json').read_bytes()
     envelope = json.loads((DIR / 'catalogue.signed.json').read_text())
-    if base64.b64decode(envelope['payload'], validate=True) != raw:
+    if base64.b64decode(envelope['payload'], validate=True) != baseline_bytes:
         raise ValueError('Signed payload differs from baseline')
-    data = json.loads(raw)
+    data = json.loads(baseline_bytes)
     shelf_games = {}
     for game in data['games']:
         shelf = game['platform']
@@ -78,8 +79,9 @@ def coverage():
                         if f.suffix in {'.jpg', '.png'} and f.stat().st_size)
         if 'frames' in game:
             for frame, record in zip(frames, game['frames'], strict=True):
-                raw = (ROOT / frame).read_bytes()
-                if (len(raw) != record['size'] or hashlib.sha256(raw).hexdigest() != record['sha256']
+                frame_bytes = (ROOT / frame).read_bytes()
+                if (len(frame_bytes) != record['size']
+                        or hashlib.sha256(frame_bytes).hexdigest() != record['sha256']
                         or not record['url'].endswith('/' + frame)):
                     raise ValueError('Mismatched gallery frame ' + frame)
         if len(frames) < 2:
@@ -128,7 +130,7 @@ def coverage():
     if leads or {int(r['key']) for r in rows if r['tester']} != tester:
         raise ValueError('Candidate/registry mismatch ' + repr(leads))
     result = dict(publicReference=published['tag'], revision=data['version'],
-                  baselineSha256=hashlib.sha256(raw).hexdigest(), platforms=rows)
+                  baselineSha256=hashlib.sha256(baseline_bytes).hexdigest(), platforms=rows)
     for group in ('arm64', 'armv7', 'tester', 'roadmap'):
         subset = [r for r in rows if group == 'roadmap' or r[group]]
         result[group] = dict(shelves=len(subset), atLeastTwo=sum(r['titles']>=2 for r in subset),
@@ -136,11 +138,40 @@ def coverage():
     return result
 
 
+def check_apk(path, report):
+    """Check the final package, including assets merged after Gradle ran."""
+    entry = 'assets/archive/catalogue.signed.json'
+    with ZipFile(path) as apk:
+        if apk.namelist().count(entry) != 1:
+            raise ValueError('Expected exactly one ' + entry)
+        signed = apk.read(entry)
+        if signed != (DIR / 'catalogue.signed.json').read_bytes():
+            raise ValueError(f"Embedded catalogue differs from reviewed revision {report['revision']}")
+        payload = base64.b64decode(json.loads(signed)['payload'], validate=True)
+        if hashlib.sha256(payload).hexdigest() != report['baselineSha256']:
+            raise ValueError('Embedded catalogue digest differs from the coverage report')
+        games = {g['sha256']: g for g in json.loads(payload)['games']}
+        sizes = {g['size'] for g in games.values()}
+        for item in apk.infolist():
+            if item.file_size in sizes:
+                game = games.get(hashlib.sha256(apk.read(item)).hexdigest())
+                if game:
+                    raise ValueError(f"Bundled game {game['id']} in {item.filename}")
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
+    parser.add_argument('--apk', type=Path, action='append', default=[],
+                        help='Check a finished APK for catalogue drift and bundled games (repeatable)')
     args = parser.parse_args()
     report = coverage()
+    for path in args.apk:
+        try:
+            check_apk(path, report)
+        except (BadZipFile, OSError, ValueError) as error:
+            sys.exit(f'{path}: {error}')
+        print(f"{path}: revision {report['revision']}, no matching game packages")
     raw = json.dumps(report, indent=2, ensure_ascii=False) + '\n'
     if args.write:
         INDEX.write_text(raw, encoding='utf-8')

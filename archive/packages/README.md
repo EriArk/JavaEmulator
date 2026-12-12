@@ -4,7 +4,7 @@ The Android client loads the signed baseline without a network connection. The l
 
 ## Playable Museum coverage
 
-**Revision 13 compatibility.** Before promoting a catalogue with J-SKY, Star i-appli, DoJa or KDDI EZplus games, make sure recipients have the shared app repository lookup fix. Older clients can lose Play and Install across the Archive when they try to index these games as external handhelds. Keep a compatible catalogue available to them.
+**Revision 13.** Use the shared app repository lookup for J-SKY, Star i-appli, DoJa and KDDI EZplus. Older clients can misclassify these games as external handhelds and lose Play and Install actions. The current Archive targets updated clients and uses one catalogue.
 
 The [candidate list](MUSEUM_GAME_CANDIDATES.md) records rights and engineering work in progress. The [generated inventory](museum-coverage.json) matches signed games to stable shelf and exhibit IDs. Its build flags refer to the platform registry. They do not indicate that a particular public APK has received these editions. The deficit is computed per shelf so an extra game for Java ME cannot fill a missing slot elsewhere.
 
@@ -15,6 +15,8 @@ For new entries, commit the reviewed package and two to eight numbered game capt
 For engines and formats the client already supports, new games and their media can reach the Archive and Museum together without rebuilding Android. Publish the pinned files first, then serve a newer signed catalogue as described below. Committing a catalogue alone does not deploy it. Refresh in the Archive or enable the optional daily check.
 
 Update candidate statuses, capture two frames per package and add device evidence. Run `python3 tools/archive/museum-coverage.py --write` and review the diff. Run the same command without `--write` to detect drift.
+
+Before distribution, run `python3 tools/archive/museum-coverage.py --apk public.apk --apk tester.apk` with the actual artifact paths. This checks the signed catalogue against the checkout and scans ZIP entries for exact game package bytes, even under another name. A newer cached catalogue on a test device can hide a stale APK baseline.
 
 ## Reviewing a revision
 

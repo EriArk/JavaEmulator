@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-12**. This is not a claim that all
+local/private build records through **2026-12-13**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,16 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-13 — Archive catalogue verification
+
+- **Public source.** Fixed the Museum coverage digest, which had identified
+  the last gallery image. Added an optional final APK check for stale
+  catalogues and bundled Archive games. The signed catalogue is unchanged.
+- **Local check.** Confirmed the Retroid's newer cache masked an older
+  embedded catalogue. No reviewed game binaries were found in that tester.
+  See [verification details](docs/PROJECT_STATUS.md#archive-package-audit-2026-12-13).
+  No release or catalogue publication.
 
 ## 2026-12-12 — Modern popups and in-game controls
 

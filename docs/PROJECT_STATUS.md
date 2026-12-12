@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-12.** Verification dates are recorded per section.
+**Last updated: 2026-12-13.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,25 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## Archive package audit (2026-12-13)
+
+**Public source, unreleased.** The [coverage generator](../tools/archive/museum-coverage.py)
+now hashes the catalogue payload separately from gallery images. Only the
+[reported digest](../archive/packages/museum-coverage.json) changed. The
+[APK check](../archive/packages/README.md#playable-museum-coverage) compares
+the embedded envelope with the checkout and checks entries for exact copies
+of reviewed games. Both [regression tests](../tools/archive/test_museum_coverage.py)
+passed, including a renamed game.
+
+**Local evidence.** The Retroid installation matched the private UI test APK
+from run `20261212-233941-b2z7bp_l` (SHA-256
+`b6f558740dbea29f3df3f0aa2f77f6d58e8f16c8332a412ce6050f2c11c2cf5c`).
+Its embedded revision 12 (25 entries) matched the incremental build workspace.
+The device cache matched revision 13 (45 entries) in source. The new check
+rejected that stale APK. A separate ZIP size and SHA-256 scan found none of
+the 45 game packages in it. The public catalogue endpoint returned revision 8
+(3 entries). No new APK, game launch, public APK audit or deployment in this check.
 
 ## Modern menus and prompts (2026-12-12)
 
