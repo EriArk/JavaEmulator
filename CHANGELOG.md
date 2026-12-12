@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Retroid Archive installation check
+
+**Local verification only.** [Tested the revision 13 Archive](docs/checks/2026-12-12-archive-game-check.md) with two on-device downloads, a restart with saved progress and a separate Java ME launch. The Downloads list still opens at the oldest item. No release or feed change.
+
 ## 2026-12-12 — Update Museum material independently of the APK
 
 **Unreleased source and local Retroid tester.** Readers can download changed articles, photographs and tours individually or together through the Archive. Optional daily downloads follow the existing network preference. Invalid updates leave the previous material available offline. Existing tours keep their bookmarked stop identifiers and bundled translations fill gaps. [Checks and screenshots](docs/checks/2026-12-12-museum-sync.md).

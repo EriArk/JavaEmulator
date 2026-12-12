@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Archive game download check (2026-12-12)
+
+[Revision 13 verification](checks/2026-12-12-archive-game-check.md) on the local combined Retroid tester confirmed the 45 remote payloads for 22 platforms match their advertised sizes and hashes when fetched on the workstation. None were present as game files in the APK. Pocket Lights and CloudSort downloaded and installed on the Retroid. The Downloads screen initially showed older entries above the newly requested game. No production promotion or APK change.
+
 ## Museum downloads (2026-12-12)
 
 **Unreleased source and local combined Retroid tester.** Archive → Museum content can update individual articles, credited photographs and guided tours with cover art. New tours can join existing groups. The daily Museum download setting is optional and off by default. Reviewed packages still require a signed catalogue update. No new public offers or APKs were published in this check. See [verification and limits](checks/2026-12-12-museum-sync.md) and the [publisher instructions](../archive/packages/README.md).
