@@ -1,7 +1,7 @@
 {
   "publicReference": "v0.9.0-beta.6",
-  "revision": 12,
-  "baselineSha256": "b9db3d7a0b6004e732654b4c313f8eea2756ae686a991018c256e533d8809996",
+  "revision": 13,
+  "baselineSha256": "bbe21f071dd0ff613db417e1371dd41c5e1f8b4f18d95b75ba1b86ee31125c56",
   "platforms": [
     {
       "key": "1",
@@ -390,9 +390,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.cloud-sort",
+          "title": "CloudSort",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort/CloudSort.ipk",
+          "file": "CloudSort.ipk",
+          "size": 3092,
+          "sha256": "e337749dd154847ebf56d1240e8b7d257216bceacba278be24121c1a66d55b8c",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/cloud-sort/frames/01.png",
+            "archive/games/cloud-sort/frames/02.png"
+          ],
+          "grant": "archive/games/cloud-sort/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.harbour-hop",
+          "title": "HarbourHop",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop/HarbourHop.ipk",
+          "file": "HarbourHop.ipk",
+          "size": 3012,
+          "sha256": "9a7ad0558938dbc6701549e3630fec594e919c49b2c89d9a38db97adf9f8ee86",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/harbour-hop/frames/01.png",
+            "archive/games/harbour-hop/frames/02.png"
+          ],
+          "grant": "archive/games/harbour-hop/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L45",
       "unresolved": [
         "C: [Far Out Fowl](https://github.com/TerMeister/far-out-fowl)",
@@ -400,7 +439,7 @@
       ],
       "system": "conditional",
       "dependency": "Mojo/Enyo uses WebView; native SDL PDK games in tester use ARM Linux guest and libraries",
-      "nextAction": "Mojo and Enyo 1 IPKs. Author repositories and [gameplay checks](../../docs/checks/2026-11-21-webos.md). Verify exact grant and dependencies."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Mojo and Enyo 1 IPKs. Author repositories and [gameplay checks](../../docs/checks/2026-11-21-webos.md). Verify exact grant and dependencies."
     },
     {
       "key": "19",
@@ -409,9 +448,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.bloom-loop",
+          "title": "BloomLoop",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop/BloomLoop.zip",
+          "file": "BloomLoop.zip",
+          "size": 4819,
+          "sha256": "7b98fae81b7f12ec72773c51a5635967deb03c140a603493ee188dfdd1456522",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/bloom-loop/frames/01.png",
+            "archive/games/bloom-loop/frames/02.png"
+          ],
+          "grant": "archive/games/bloom-loop/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.ice-rink",
+          "title": "IceRink",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink/IceRink.zip",
+          "file": "IceRink.zip",
+          "size": 4904,
+          "sha256": "d10ac164119e202248d46c5b0448f70c3442f669af91b7931753c71774e269e0",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/ice-rink/frames/01.png",
+            "archive/games/ice-rink/frames/02.png"
+          ],
+          "grant": "archive/games/ice-rink/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L46",
       "unresolved": [
         "C: [Canada Goose](https://github.com/CMDann/canada-goose-firefoxos)",
@@ -419,7 +497,7 @@
       ],
       "system": "none",
       "dependency": "Packaged Firefox OS web runtime on Android WebView",
-      "nextAction": "Both previously launched; verify licenses/assets. [Device report](../../docs/checks/2026-11-21-b2g.md)."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Both previously launched; verify licenses/assets. [Device report](../../docs/checks/2026-11-21-b2g.md)."
     },
     {
       "key": "20",
@@ -831,9 +909,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.coral-shift",
+          "title": "CoralShift",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift/CoralShift.zip",
+          "file": "CoralShift.zip",
+          "size": 3132,
+          "sha256": "d54def6098b4c48dcd67fb0204b577d0745810396ac6827463e11741ffbed489",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/coral-shift/frames/01.png",
+            "archive/games/coral-shift/frames/02.png"
+          ],
+          "grant": "archive/games/coral-shift/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.firefly",
+          "title": "Firefly",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly/Firefly.zip",
+          "file": "Firefly.zip",
+          "size": 3029,
+          "sha256": "649e1f88c09462a823d712d6a83319e9b4c1104224e9bd226521fc862aaae245",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/firefly/frames/01.png",
+            "archive/games/firefly/frames/02.png"
+          ],
+          "grant": "archive/games/firefly/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L143",
       "unresolved": [
         "C: FroggyRoad",
@@ -841,7 +958,7 @@
       ],
       "system": "bundled",
       "dependency": "Python runtime built from Tiny Game Engine/MicroPython. Native RP2350 in tester uses a replacement boot ROM",
-      "nextAction": "Check distinct Color game licenses and exact UF2 or native game format. Original Thumby scripts are not interchangeable."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Check distinct Color game licenses and exact UF2 or native game format. Original Thumby scripts are not interchangeable."
     },
     {
       "key": "32",
@@ -869,9 +986,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.mole-pop",
+          "title": "MolePop",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop/MolePop.jar",
+          "file": "MolePop.jar",
+          "size": 5166,
+          "sha256": "111d226146ad09f63652379c06e19e5483e0d5b6f23a0184478149f86b38c020",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/mole-pop/frames/01.png",
+            "archive/games/mole-pop/frames/02.png"
+          ],
+          "grant": "archive/games/mole-pop/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.three-marks",
+          "title": "ThreeMarks",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks/ThreeMarks.jar",
+          "file": "ThreeMarks.jar",
+          "size": 5654,
+          "sha256": "51dcd4da4cbd20addf98373302e3c2f4ed962cc8249f180f89e22fe5d6c30397",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/three-marks/frames/01.png",
+            "archive/games/three-marks/frames/02.png"
+          ],
+          "grant": "archive/games/three-marks/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L26",
       "unresolved": [
         "C: [Sample2Db sprite racing game](https://www.itmedia.co.jp/mobile/0204/12/n_jjava_3.html)",
@@ -879,7 +1035,7 @@
       ],
       "system": "none",
       "dependency": "J-SKY Java APIs and carrier package loader",
-      "nextAction": "Publisher/author rights required for examples and game. Rebuild an original second J-PHONE game if needed. Retain JAD/JAR and carrier APIs."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Publisher/author rights required for examples and game. Rebuild an original second J-PHONE game if needed. Retain JAD/JAR and carrier APIs."
     },
     {
       "key": "34",
@@ -888,9 +1044,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.flag-drop",
+          "title": "FlagDrop",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop/FlagDrop.jar",
+          "file": "FlagDrop.jar",
+          "size": 4708,
+          "sha256": "176f81650581c5c2d7eebbf2f18fa8f8809ada02f71f9d0c8b3968d9d11efda5",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/flag-drop/frames/01.png",
+            "archive/games/flag-drop/frames/02.png"
+          ],
+          "grant": "archive/games/flag-drop/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.tile-twins",
+          "title": "TileTwins",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins/TileTwins.jar",
+          "file": "TileTwins.jar",
+          "size": 4570,
+          "sha256": "df8d121b2501c1aad11151d12c8a5c0dc73c47d4538beb02650fc5cc84e4e9e1",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/tile-twins/frames/01.png",
+            "archive/games/tile-twins/frames/02.png"
+          ],
+          "grant": "archive/games/tile-twins/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L27",
       "unresolved": [
         "C: [1942 Clone for i-mode](https://github.com/hectormoralespiloni/DoJa-1942)",
@@ -898,7 +1093,7 @@
       ],
       "system": "none",
       "dependency": "DoJa Java compatibility APIs for JAR/JAM",
-      "nextAction": "Check original graphics, name and music; prefer clean original shooter if third-party assets cannot be cleared. JAM/JAR and scratchpad."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Check original graphics, name and music; prefer clean original shooter if third-party assets cannot be cleared. JAM/JAR and scratchpad."
     },
     {
       "key": "35",
@@ -907,17 +1102,55 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "tizenteam.tizen-2048",
+          "title": "2048 (Tizen)",
+          "author": "Gabriele Cirulli / TizenTeam",
+          "version": "ad1179bad10c",
+          "license": "MIT",
+          "source": "https://github.com/TizenTeam/tizen2048/tree/ad1179bad10cbf47133e175031241ea10256257e",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tizen-2048/Tizen2048.wgt",
+          "file": "Tizen2048.wgt",
+          "size": 46750,
+          "sha256": "07ffa46cb4b3fb88060ae3973635a4a1cd46955d902c9ea7c5f9cbf0bcd4bd92",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/tizen-2048/frames/01.png",
+            "archive/games/tizen-2048/frames/02.png"
+          ],
+          "grant": "archive/games/tizen-2048/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.comet-line",
+          "title": "CometLine",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line/CometLine.wgt",
+          "file": "CometLine.wgt",
+          "size": 5121,
+          "sha256": "6f5bece7b838a6f555aa4327e1b69bc3d199038ece9beae76a2d01f1dd016258",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/comet-line/frames/01.png",
+            "archive/games/comet-line/frames/02.png"
+          ],
+          "grant": "archive/games/comet-line/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L49",
       "unresolved": [
-        "C: [Tizen 2048](https://github.com/TizenTeam/tizen2048/tree/ad1179bad10cbf47133e175031241ea10256257e)",
         "C: PacMan ([tested engine](../../engines/tizen/README.md))"
       ],
       "system": "conditional",
       "dependency": "Supported web WGT games use WebView; native TPK is outside released shelf",
-      "nextAction": "Check game-specific code/art grant, use original art for a different second game if PacMan cannot clear. Tizen WGT, not native TPK."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Keep Tizen web game editions separate from native TPK games."
     },
     {
       "key": "36",
@@ -1174,17 +1407,55 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "pypewpew.pew-frog",
+          "title": "Frog",
+          "author": "Radomir Dopieralski",
+          "version": "a676f1ff2a88",
+          "license": "CC BY-SA 4.0",
+          "source": "https://github.com/pypewpew/game-frog/tree/a676f1ff2a8801eaaa990ab9c9a88f3511d47757",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-frog/Frog.zip",
+          "file": "Frog.zip",
+          "size": 1718,
+          "sha256": "5a44638aead1dc56dd5b386119ac45fb6729bd4f58932d997f3c3291a589616a",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/pew-frog/frames/01.png",
+            "archive/games/pew-frog/frames/02.png"
+          ],
+          "grant": "archive/games/pew-frog/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "pypewpew.pew-snake",
+          "title": "Snake",
+          "author": "Radomir Dopieralski",
+          "version": "f7df821143f1",
+          "license": "CC BY-SA 4.0",
+          "source": "https://github.com/pypewpew/game-snake/tree/f7df821143f14353c6ff23cca1fe042e589b4a87",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-snake/Snake.zip",
+          "file": "Snake.zip",
+          "size": 1665,
+          "sha256": "4fcf00ebf8da5af9f901ebfab9b2ca2ad892c26d2022fbdebcb8254896555768",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/pew-snake/frames/01.png",
+            "archive/games/pew-snake/frames/02.png"
+          ],
+          "grant": "archive/games/pew-snake/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L146",
       "unresolved": [
-        "C: [Snake](https://github.com/pypewpew/game-snake)",
-        "C: Othello / Frog ([author organization](https://github.com/pypewpew))"
+        "C: Othello ([author organization](https://github.com/pypewpew))"
       ],
       "system": "bundled",
       "dependency": "Shared Python runtime with PewPew API and Lite/10 display modes",
-      "nextAction": "Per-game code/media grant; original 8×8 display. [Tests](../../docs/checks/2026-11-29-pewpew.md)."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Check any other per-game code/media grant; original 8×8 display. [Tests](../../docs/checks/2026-11-29-pewpew.md)."
     },
     {
       "key": "46",
@@ -1308,9 +1579,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.star-lift",
+          "title": "StarLift",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift/StarLift.jar",
+          "file": "StarLift.jar",
+          "size": 4291,
+          "sha256": "38ad02f977e36bcb6794fe9f176c5598de32ebea845ccc70226f94645174ca08",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/star-lift/frames/01.png",
+            "archive/games/star-lift/frames/02.png"
+          ],
+          "grant": "archive/games/star-lift/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.pulse-ring",
+          "title": "PulseRing",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring/PulseRing.jar",
+          "file": "PulseRing.jar",
+          "size": 5739,
+          "sha256": "863411c23d21221e6cff2c32bcad4b067a7c828b9f385e689f66ece16fe7093d",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/pulse-ring/frames/01.png",
+            "archive/games/pulse-ring/frames/02.png"
+          ],
+          "grant": "archive/games/pulse-ring/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L28",
       "unresolved": [
         "D: [DoJa/STAR provenance and runtime distinction](https://wakkatobakka.github.io/doja-archive/about/index.html)",
@@ -1318,7 +1628,7 @@
       ],
       "system": "none",
       "dependency": "Star i-appli FullApp APIs, shared DoJa host",
-      "nextAction": "Find original STAR developer examples with a grant. Do not assume DoJa games or the historical archive are licensed for redistribution. [Adapter](../../engines/doja/README.md)."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Find original STAR developer examples with a grant. Do not assume DoJa games or the historical archive are licensed for redistribution. [Adapter](../../engines/doja/README.md)."
     },
     {
       "key": "51",
@@ -1327,9 +1637,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.brick-bend",
+          "title": "BrickBend",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend/BrickBend.jar",
+          "file": "BrickBend.jar",
+          "size": 5219,
+          "sha256": "8987bb5252bd2141b7643ecfc5ceb9edbf01bc0a3e8ca3cbfca7bd97c03f6be2",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/brick-bend/frames/01.png",
+            "archive/games/brick-bend/frames/02.png"
+          ],
+          "grant": "archive/games/brick-bend/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.ruby-rush",
+          "title": "RubyRush",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush/RubyRush.jar",
+          "file": "RubyRush.jar",
+          "size": 5258,
+          "sha256": "e502a5f33899927707c3474a872e8fee002e84e1c1a1a67ef947bd895a5dd1c5",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/ruby-rush/frames/01.png",
+            "archive/games/ruby-rush/frames/02.png"
+          ],
+          "grant": "archive/games/ruby-rush/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L29",
       "unresolved": [
         "C: NS-SHAFT",
@@ -1337,7 +1686,7 @@
       ],
       "system": "none",
       "dependency": "EZplus Java APIs, KJX import",
-      "nextAction": "Contact original authors for KJX/JAR editions and rights; alternative Booby Reversi Mobile from the same report. Freeware does not imply permission."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Contact original authors for KJX/JAR editions and rights; alternative Booby Reversi Mobile from the same report. Freeware does not imply permission."
     },
     {
       "key": "52",
@@ -1937,9 +2286,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.night-vault",
+          "title": "NightVault",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault/NightVault.bar",
+          "file": "NightVault.bar",
+          "size": 5528,
+          "sha256": "f2a9c3baeda99d0c2e2fd0e74129ab688a8abfa7377539eb2be96751bbdaac50",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/night-vault/frames/01.png",
+            "archive/games/night-vault/frames/02.png"
+          ],
+          "grant": "archive/games/night-vault/LICENSE",
+          "delivery": "remote"
+        },
+        {
+          "id": "abyssme.pixel-weave",
+          "title": "PixelWeave",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave/PixelWeave.bar",
+          "file": "PixelWeave.bar",
+          "size": 5452,
+          "sha256": "b3cd42af9c64f28702095f51cad5c075db693539a3bd8dfe77cd16017143c713",
+          "evidence": "docs/checks/2026-12-12-ten-shelves.md",
+          "screenshots": [
+            "archive/games/pixel-weave/frames/01.png",
+            "archive/games/pixel-weave/frames/02.png"
+          ],
+          "grant": "archive/games/pixel-weave/LICENSE",
+          "delivery": "remote"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L53",
       "unresolved": [
         "C: [Yasminoku](https://github.com/jalbam/yasminoku)",
@@ -1947,7 +2335,7 @@
       ],
       "system": "none",
       "dependency": "WebWorks BAR on embedded web host; native Cascades outside current coverage",
-      "nextAction": "Verified BAR path in [BB10 check](../../docs/checks/2026-12-04-bb10.md). Do not select native Cascades/OpenTyrian BAR until supported; repackage only from licensed source."
+      "nextAction": "[Playable pair](../games/EDITION_SOURCES.md#ten-phone-and-handheld-shelves-2026-12-12). Verified BAR path in [BB10 check](../../docs/checks/2026-12-04-bb10.md). Do not select native Cascades/OpenTyrian BAR until supported; repackage only from licensed source."
     },
     {
       "key": "82",
@@ -2317,9 +2705,9 @@
   ],
   "arm64": {
     "shelves": 59,
-    "atLeastTwo": 9,
-    "editions": 19,
-    "needed": 100
+    "atLeastTwo": 19,
+    "editions": 39,
+    "needed": 80
   },
   "armv7": {
     "shelves": 2,
@@ -2329,14 +2717,14 @@
   },
   "tester": {
     "shelves": 90,
-    "atLeastTwo": 12,
-    "editions": 25,
-    "needed": 156
+    "atLeastTwo": 22,
+    "editions": 45,
+    "needed": 136
   },
   "roadmap": {
     "shelves": 96,
-    "atLeastTwo": 12,
-    "editions": 25,
-    "needed": 168
+    "atLeastTwo": 22,
+    "editions": 45,
+    "needed": 148
   }
 }

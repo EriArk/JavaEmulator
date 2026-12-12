@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 12,
+  "version": 13,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -728,6 +728,766 @@
           "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop/frames/02.png",
           "size": 460,
           "sha256": "b9db3d7a0b6004e732654b4c313f8eea2756ae686a991018c256e533d8809996"
+        }
+      ]
+    },
+    {
+      "id": "pypewpew.pew-frog",
+      "platform": 45,
+      "version": "a676f1ff2a88",
+      "title": "Frog",
+      "author": "Radomir Dopieralski",
+      "license": "CC BY-SA 4.0",
+      "source": "https://github.com/pypewpew/game-frog/tree/a676f1ff2a8801eaaa990ab9c9a88f3511d47757",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-frog/Frog.zip",
+      "file": "Frog.zip",
+      "size": 1718,
+      "sha256": "5a44638aead1dc56dd5b386119ac45fb6729bd4f58932d997f3c3291a589616a",
+      "notice": "(c) Copyright 2019 by Radomir Dopieralski.\n\nThis work is licensed under a Creative Commons\nAttribution-ShareAlike 4.0 International (CC BY-SA 4.0) License\n(http://creativecommons.org/licenses/by-sa/4.0/).\n",
+      "description": {
+        "en": "Cross the road between cars.",
+        "ru": "Переберись через дорогу между машинами.",
+        "de": "Überquere die Straße zwischen den Autos.",
+        "es": "Cruza la carretera esquivando coches.",
+        "fr": "Traverse la route entre les voitures.",
+        "pt-BR": "Atravesse a rua desviando dos carros.",
+        "ja": "車をよけて道を渡ろう。",
+        "zh-CN": "避开车辆，穿过马路。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACABAMAAAAxEHz4AAAAD1BMVEUAAAAAoggQEBCtFAC1jgAUGvEoAAABF0lEQVRo3u1YWwqEMBCrjwPoDcQTCF7AD+9/ptUpsruzO1YaYYokP9OSGmpNJW0IOKq+78AqrdwaekF+hQWq2OhyKwXuEPD3AW5leDMVgHoch7028zx99nU94aW18TLi6Otq8WEUhDAL3n1dLR4WqGNjaOKA6ejravEUuEPA3we4leHNVAD0FK2pnvBfi2QtlsX/fCbrc1k8LKCtalnW4ilwh4C/D3Arw5upAKARBw5Z7jkRjroU4HnhMecF9BXgRXT3AWxlCvB/8Jj/Ac8L/lmZAkMBPuB54d8U9dQv8LxPpAAs4O8D3ifuSEWYdl2XxLjTELU9LwpmyErFuFUA5MSUQCrKtlFgyc7KFLgg4O8D3MrwZgLxAmBUXI3HGPSaAAAAAElFTkSuQmCC",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-frog/frames/01.png",
+          "size": 683,
+          "sha256": "79f1df96ec20505f920c6232158de2a461b72dd37c1754132ab05d7159360c58"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-frog/frames/02.png",
+          "size": 702,
+          "sha256": "8637475931319fc4aeddb021220c51518f5ed26077bac416f4b49806b02644cb"
+        }
+      ]
+    },
+    {
+      "id": "pypewpew.pew-snake",
+      "platform": 45,
+      "version": "f7df821143f1",
+      "title": "Snake",
+      "author": "Radomir Dopieralski",
+      "license": "CC BY-SA 4.0",
+      "source": "https://github.com/pypewpew/game-snake/tree/f7df821143f14353c6ff23cca1fe042e589b4a87",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-snake/Snake.zip",
+      "file": "Snake.zip",
+      "size": 1665,
+      "sha256": "4fcf00ebf8da5af9f901ebfab9b2ca2ad892c26d2022fbdebcb8254896555768",
+      "notice": "(c) Copyright 2019 by Radomir Dopieralski.\n\nThis work is licensed under a Creative Commons\nAttribution-ShareAlike 4.0 International (CC BY-SA 4.0) License\n(http://creativecommons.org/licenses/by-sa/4.0/).\n",
+      "description": {
+        "en": "Eat the red fruit. Avoid your tail.",
+        "ru": "Собирай красные плоды и не задень хвост.",
+        "de": "Friss die roten Früchte und meide deinen Schwanz.",
+        "es": "Come la fruta roja sin tocar tu cola.",
+        "fr": "Mange les fruits rouges sans toucher ta queue.",
+        "pt-BR": "Coma as frutas vermelhas sem tocar na cauda.",
+        "ja": "赤い実を食べて、しっぽをよけよう。",
+        "zh-CN": "吃红果，别碰到尾巴。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACAAgMAAAC+UIlYAAAADFBMVEUAAAAQEBC1jgCtFAA5k01RAAAAmUlEQVRYw2NgIAhEQ/BjxtBQB3yYgTU0NAAfJqxANDQ0BB8eGgooDweCQU0wsqgARtPDaHoYTQ+j6WE0PYymB3LSg9YKCG3/B3t6YFq1qgFEM///fwBreuBatWoBiOb///8D1nDAUIAetFqrVq0A0fb////BGheDUgHl4UAwqAlG1mj5MHgUUB4Og7J8GE0Po+lhND2MkPQAAA5VbPB7uFk/AAAAAElFTkSuQmCC",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-snake/frames/01.png",
+          "size": 415,
+          "sha256": "7b83506bb08f38472816146315abfaf4457c9adc30866334d4da3d72a3cdb73e"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-snake/frames/02.png",
+          "size": 458,
+          "sha256": "a92afc998310496816510f08b4730abbad94b0fabfaac5f948926caeeb5ded0a"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.coral-shift",
+      "platform": 31,
+      "version": "1.0.0",
+      "title": "CoralShift",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift/CoralShift.zip",
+      "file": "CoralShift.zip",
+      "size": 3132,
+      "sha256": "d54def6098b4c48dcd67fb0204b577d0745810396ac6827463e11741ffbed489",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Hold A and shift rows or columns to make solid colour rows.",
+        "ru": "Удерживай A и сдвигай ряды или столбцы. Собери одноцветные ряды.",
+        "de": "Halte A und verschiebe Reihen oder Spalten für einfarbige Reihen.",
+        "es": "Mantén A y mueve filas o columnas para formar filas de un color.",
+        "fr": "Maintiens A et décale lignes ou colonnes pour créer des lignes unies.",
+        "pt-BR": "Segure A e mova linhas ou colunas até cada linha ter só uma cor.",
+        "ja": "Aを押しながら縦横にずらし、各行の色をそろえよう。",
+        "zh-CN": "按住 A 移动行列，让每行同色。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACABAMAAAAxEHz4AAAAElBMVEUIGDH/////zlL/RWMp68UQVYSiPn/CAAAAaklEQVRo3u3VsQ2AMAxFQa+QFViBFViB/VehdBKJVESmuNe5ueI3jpDU1fpqgCNrcWaxOAAAAACwCyj/Cz9oWOfKpuPOAAAAALAP0LTOsFv3+KcDAAAAALsArXYb5n1/7wAAAAD4EJBU3QNkGIp+wd/FYAAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift/frames/01.png",
+          "size": 193,
+          "sha256": "a10f6e207f3b16c1a36510dfaeb679084364bdc95a940a6f0ab6b612c8ddfa01"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift/frames/02.png",
+          "size": 196,
+          "sha256": "53229b60954610a75631fb32130d0f938c07e6209db48270ad48a35188792959"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.firefly",
+      "platform": 31,
+      "version": "1.0.0",
+      "title": "Firefly",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly/Firefly.zip",
+      "file": "Firefly.zip",
+      "size": 3029,
+      "sha256": "649e1f88c09462a823d712d6a83319e9b4c1104224e9bd226521fc862aaae245",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Reach the golden light. Dash with A.",
+        "ru": "Доберись до золотого огонька. A — рывок.",
+        "de": "Erreiche das goldene Licht. Mit A sprinten.",
+        "es": "Alcanza la luz dorada. A da impulso.",
+        "fr": "Rejoins la lumière dorée. A pour foncer.",
+        "pt-BR": "Alcance a luz dourada. A dá impulso.",
+        "ja": "金色の光を目指そう。Aでダッシュ。",
+        "zh-CN": "冲向金色灯光，按 A 突进。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACABAMAAAAxEHz4AAAAD1BMVEUIGDH/zlL/RWMp68UQVYTqw3p6AAAAZUlEQVRo3u3TwQmAMBBFwWAF2oGkBVuw/5oMiHgNJnEVZg57fKe/KTHWcpoFBJoCUC1fBAID8G05N45coEMAIsQvXwB+YrqXvgpEBSBY/BMIwHuaRyrQITDYVggIUGsvnt6PBGIdwktYYCQGS8UAAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly/frames/01.png",
+          "size": 185,
+          "sha256": "4c74eba327aae05b8f03d099bf0b8a75a1e64e126ac4e644c4b02adfcdc8ae01"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly/frames/02.png",
+          "size": 187,
+          "sha256": "89df5eff75a4ea98a7d7ab2bfd1b2fb03b31a05add136bd3624a1422c6f6e817"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.cloud-sort",
+      "platform": 18,
+      "version": "1.0.0",
+      "title": "CloudSort",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort/CloudSort.ipk",
+      "file": "CloudSort.ipk",
+      "size": 3092,
+      "sha256": "e337749dd154847ebf56d1240e8b7d257216bceacba278be24121c1a66d55b8c",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Move the top cloud to an empty or matching column. Sort by colour.",
+        "ru": "Переноси верхнее облако в пустой столбец или на облако того же цвета.",
+        "de": "Sortiere die Wolken nach Farbe. Oben darf nur dieselbe Farbe liegen.",
+        "es": "Mueve la nube de arriba a una columna vacía o del mismo color.",
+        "fr": "Pose le nuage du haut sur une colonne vide ou de même couleur.",
+        "pt-BR": "Mova a nuvem de cima para uma coluna vazia ou da mesma cor.",
+        "ja": "一番上の雲を空の列か同じ色の上に移そう。",
+        "zh-CN": "把顶端的云移到空列或同色云上。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAMAAABN2NX0AAACHFBMVEUJEyI+tpxCw6d2gpFMV2VQ7MXj8v9zf43h8P2OnKk2QU83nooJFCJyf4xjcH7O3OmotsPS4O2xv8zd7PnU4vDD0d4fKTg0QE7i8f4YIzFSXm0nMkE1QE9ZZXMQGSjD0t8KFCOisL4RGyqJl6TR3+yWo7HI1+S1w9AOGCc+tp0RJT0UK0YMGSvwY4cxMk/vwFkxP0kcQ1Zgp/MeO10uRF3W5fP/Z4syMk//y1plr//wwVlM4L0VK0aYTW2YhFGIm64LGCk5T2dtgJU1SmNEWnE3S2TP3+02S2RmepAaMEuFmKu2xtc0SmPA0uE6T2fN3evB0uEXLkkLFykbSUtBtKIgN1QpWWma7+K/8fE7nZTq0OLqz+KZTW3q6Nb02pk+qJu+8fGnUHGnj1Lx362YhVGZ7+KH7tvxrMX1m7bx36z12phN4b7it1dN375ANlNASUpBSUoWPEG+8fA2mI71m7emj1I5o5biYIIfT17+ylrxrcWmUHE2mI1J1LXvY4dqdYSHlKFfa3qZprRZZHKntcJUYG6RnqvR4O1ATFtgbHo7RlXY5vO5x9W/zdvG1eJteocYIjFDT12frbrR3+1pdYPX5fOsusff7vvV4/GIlaJ8iZfV4/C8yteXo7ELFSSap7Xe7foVHi5teoiGk6HC0N3U4u8mMD9aZXTC0d65xtQjLj3P3upSX22pt8QbJjQNFyYxPEvi8v+ywM3g7/yXw1mWAAADsklEQVRo3u2Zh1PUQBTGn2WfYK/YFcVKQKlrOFCxd1RURPHsvYuo2HvvDXtX7P0fdJNscrtrzCXDHTc35mPmbr7c7u/2Nm8/3kwAQoUKFSoUQJu21ns750r7BFAJAcAOGYDOlUzAjrbDIKhOpLNENeZ36dqtOwJiD/bSE6BXN8DefQJRCfuTqFl9sR97N6j9M2EA4MBBMBgDrlWlDhmajcOG54wwqCNHMRbC6JwxwaljRWqo/1y5miAXr3n4XBdvKk+Tp2kt8nmc2jLK3z5tqfnj5FHjCyRfqFKKiiVfUupGpZROEEYV6LouziokhBQKvrisrKxY8CWIWOJKzRdGRRg1IvhyRi0XfBGjFgm+lFFLXakVyloLPNaqMaq0A4zqsgMTKZVGTZJ3QGNUzZs6ufVqIC2oyckB+XIlVHp6iPt5mK/pV1npR51SgdIo1U+dJnvUVD/dba0zZsrfPcvb/02d7UKdg3OlUaqfNz9D8guqFkp+UdXiNL9b6UFtjXythmpPD3HyNsn52oYISlS+Llm6TBBJ0L4SE2ZIoFJDwixdtxsvnzVAbCghNTaVUgcLDtTC+qcSsrzWxK6wqJSurDOxq6xZuh5dbWN9U9eQWsS11iYY1HW0DrGOr5b59XoUcYNB3RiASsgmxM0xKqVbELfGqLq+DXE7X2wAqiNOdcSpjlJO3aFQ8xVqxIHuDFYDElVTqJqw1ADUGs7cxet1N2fu5rP2cOjeYKcg8WdryZpk5ACIkUX2xelP4/e3SVW69a/qPTb3WPBqTcStAQeq63vsUfzWObPUvPVFZcCoLiQdIfVW3u63PKV1DTbWN/WAkZ/RWHocNPK2nq9WytuJAahqfgp5a3ozbxuEXPBJlZNOOBScqqRNCqkRhVquUGN5eyhgDUhZr1A1YakBqHZ+RvioRs5s5F7NW39UTTuc6LOViv41fr8a5qv7vpom3v9UtSY8viVGVetR7VfVvPVFpfSI0q/KvYpw1PxTj7r1q655eywANV6/ylpxKW/9Ur07SzUZU0n9d7+q5u3xYDXwj35Vb0ENOPl5QpP7Vbs/UPPWHzUJZ6s18jV4nrZqvobisp7JZyeYigAnT53GM3D2HJy/ABcvXWbXrlzFawDXb9y8dfsO3oV796HpwUN49BjhCTwFePb8xUs28eKra689qBlvMNt8hP72XfOl9+zahya0nnR/xE/4GfALNGXBc0T8+u07/GA/0Bj8rvknBnoebuiX14e/LdyHBG9cqFChQqW5/gDdGNpXkYEODgAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort/frames/01.png",
+          "size": 15641,
+          "sha256": "257214d53ffbfea2c9f47d8856ab0902009a12931b41db638e832b6270fbe228"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort/frames/02.png",
+          "size": 15352,
+          "sha256": "6e3f66efa298dbece69d3a91713d7dd3bc011d70a34c9bbd3d63ec5ee1a03bc2"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.harbour-hop",
+      "platform": 18,
+      "version": "1.0.0",
+      "title": "HarbourHop",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop/HarbourHop.ipk",
+      "file": "HarbourHop.ipk",
+      "size": 3012,
+      "sha256": "9a7ad0558938dbc6701549e3630fec594e919c49b2c89d9a38db97adf9f8ee86",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Reach the beacon. Tap the boat to wait a turn.",
+        "ru": "Дойди до маяка. Коснись лодки, чтобы пропустить ход.",
+        "de": "Erreiche das Leuchtfeuer. Tippe zum Warten aufs Boot.",
+        "es": "Llega al faro. Toca el barco para esperar un turno.",
+        "fr": "Rejoins le phare. Touche le bateau pour passer un tour.",
+        "pt-BR": "Chegue ao farol. Toque no barco para passar a vez.",
+        "ja": "灯台へ進もう。船をタップして一回待てるよ。",
+        "zh-CN": "驶向灯塔，点船可等待一回合。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAMAAABN2NX0AAABQVBMVEUJEyJOiMhUktZ2gpFlr//j8v+7yddCdayls8BKVWRueohMWGaquMVHU2FRXWuMmaeaprWGlKHi8f7h8f43QlGms8HS4O1/i5oaJTMlLz5NhsURJT0UK0YMGSv/y1pQ7MUqc3ZM4L1Q68UjW2aYhVHwwVkLGCnEWHr/Z4tPOldepO8oS3PwY4cLFylepO5sQWDvY4f+Z4tOOlcgN1QnPlpX7MhN4b7U8fkqc3Uye38sZHAoP1vS4e8aMEwKFCMdKDc3QlBibnzY5/RpdYObp7Xe7PqwvsvT4e4MFiXM2+gjLj3Q3uvG1eJZZHKntcLc6vguOUfS4e7f7fuSn6w6RVS7ydYnMkFHUmHi8v+/zdooM0HX5fOToK0oM0JMVmW5xtTe7PkYIzFTX23R3+wyPkxNWWctOEeFk6BOWmiEkp+tu8gPPQdzAAAChUlEQVRo3u2ZeVPUMBjGHzUvgheCt5SFFYQFFlHX+9hVUTm8EC8U71u//wcwLVuahrRNm3badfL80cnTpL++08k8804KWFlZWVkBu3aLbk9OVMYAAvq2HAkzFLbJ2svC1P7+PgIN0D7ajwMHCYcwSIf5XcIQvz+sCWdgISqvlY7QwDAfHeUYj9qt9RhIt2QVFVtUHOeXEyd96ilKQz0tUuOV7uPqKq99YZWDRhxBCu/E+BGF9zTqhB9zjPxol2pG2elLp9Zc5U2t1bax2tSxQN6qnb5LHRv3fD12vYJaV1DrAdX38ryKOi5AHaX3qWek2iak2icK/65l7QHHmTw76eRP1fdF5kD49hSmYj0S522+lp6ElaVON7Yl+RkDakOiyl6fymZZKuocYyFq4IuvVVzVlCiBb5rsAR/TnJG8yR4w872er/OYj/VIyFubrzZfs1ODmJhWeHOqKtOi8tXz56T81M7f4mvNRm0qfFbqgpS3Cw3RV2tn6VCr0L8m97c2X3tvZxVFje5Xdbq1KKpZD2hCnZuN6ldlX2yt0f2qCdU5f6Gri+r+NRs11VNlUsvoX5P71UrlKxOVV76yliiWU76mo+rurB6kXkpLjT9/ZS1vRJfdq0eNX6+gKs5f2RV3cJXIp2qev16LPX9lretuqeQWe8OrNXzemu381fuuNzn1Vs/sgUpQi8kBueeT8/K2lFml5qtVhNqKUdJKlTp37rbvLd7HAzwEiJaWV9qrHTwCPSb3UXrylJ5h7TnWXxDW8ZJevcYb2nj7bpPex1KJOA34gI+gjU+f8WW189V9wTd3mkcBn1vjo+/0g19//nJ/gP/+Q5sZfln/FcbF/PG2srKy+v/0D6bylGAjHo9QAAAAAElFTkSuQmCC",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop/frames/01.png",
+          "size": 11238,
+          "sha256": "c4b12f3edd5d2461de85233aa5accc33f66885dcad82050679b3581de4ef803b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop/frames/02.png",
+          "size": 10611,
+          "sha256": "dae179ddcb433aa797495ef6ac6df6b8b913433264daf95392984f32c9bdfb2f"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.bloom-loop",
+      "platform": 19,
+      "version": "1.0.0",
+      "title": "BloomLoop",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop/BloomLoop.zip",
+      "file": "BloomLoop.zip",
+      "size": 4819,
+      "sha256": "7b98fae81b7f12ec72773c51a5635967deb03c140a603493ee188dfdd1456522",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Each tap flips a row and a column. Make all the flowers bloom.",
+        "ru": "Касание меняет ряд и столбец. Раскрой все цветы.",
+        "de": "Tippe, um Reihe und Spalte zu wechseln. Lass alle Blumen blühen.",
+        "es": "Toca para invertir una fila y una columna. Haz florecer todo.",
+        "fr": "Chaque appui inverse une ligne et une colonne. Fais tout fleurir.",
+        "pt-BR": "Cada toque inverte uma linha e uma coluna. Faça tudo florescer.",
+        "ja": "タップで縦横を反転し、全ての花を咲かせよう。",
+        "zh-CN": "轻点翻转一行一列，让所有花盛开。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAMAAABN2NX0AAABjFBMVEUJEyLBUnHRV3d2gpH/Z4vj8v86RVSgRmIKEyLBz90/Slni8f5UYG4pNEO/zdtJVWNKVmSotsPi8v/O3OnW5fLF1OBRXWzb6vdKVWTU4/AnMkEvOkng7/zc6/jM2ueFkp/R3+wRGyqJl6Srucels8C7UG51gZARJT0UK0YMGStePlzwY4fiYIIVK0b/smb/y1r/gH+nUHFQ7MUyi4ZM4L0xMk//xV0jL0oLGClsQWAyMk9tQWAyjIaJSWlM370yM0/hYILvY4cLFykgN1Q4ko04kY1N4b5dPls3IzYTHSwKFCMdKDebqLbV4/HAztzE0t9/jJqSn6ytu8m8ytfa6Pbb6fdGUWA1P07J2OWAjJuntcLc6fjT4e6ZprSRnqurucbf7fvAz9ymtMFDT12zwc4bJjQSHCtATFvd6/ne7PpVYXAyPUzN3OmQnqtfa3myv83E0+C/zdrU4vBSXWx0gI7Y5vS+zNrW5PEgKjnQ3+wXITBMV2a8ytjg8P1VYG9qdoRUYG9BTVyMmadMVmU0VTyVAAADW0lEQVRo3u2Yd1vbMBDGr0XqgE5K956YJsXEYApdtHRA00EH3YPuQSl00b37xSvZSawTtiWPhA69/EEuuvwiztLLPQdgZGRkZAQwZ67/uylXKiEAdB4Fit6laVDzyQJEbWLUhc0ti+hiSpfQpd530GXLoXUFtLVpfwNhPyIVVgJthVWrGY6uWQs+Feg6Xpn16akbgG6ETZsxdQts3QbbdySg7hSpcdqVpsJKNdeFapRS7ZagkNiKidtDYk8dFv6YlSnuqFD9aDcpJKIUI/NFKiFkTxIqy1dRi6QiTWo1vxhLZQmdtu1jNagc2uXlK6gsiaeVgiynG1G7ewJqgRDbzxfWnRlUl/R6WaUgq8dxENURY7dCdcX1npAKsKROwp9rda/C3uS9l7yC8XwrJF+iateV1PJVT8uXq0XdS+LOTJ3Pq5X/3aqPD+C3+6AvNgbluvHXkLKmeObV9X5UWD1q9PmU17Wp+7yLtD/cT63gbhYTUfm977UjXd33hc7KOqI6BzBVjEP9NPCwg2hdpB6S/BT560DlUwPBOvJbIvot2qvsp2Ls+2nkXkuRe1XW1VbV1SbJqXH/g7HfzvJ5ZTpMjsSuy3erEf46CIOxMSj8dpb9lYjKy1/JUVEkU/8axMmoM/oBlBXEqaluxT+rd8eP+32/TE2V+1cUZ6B2+T1eSfLTUo16zDmOqN1yf6vuX1F/6lOZnyKqM6O/jehf7Vr/WttrIajACakCkX4sUVFd7TzqivtXFGc8r6h/zeG8Mg1Jd2so492qjw+o+tdh5FnDpn/9P/vX2HmAlaV/VfZZf0j/GjoPyKl/jZgHeLMNYT3fuv7r/WvSuzUb/au6X5Vj469xZ0A1M9Kbv8qf0j+f2lSX9a68f3UjqLHrkVTFPFZzTsiV2k+r62HUQ0n8VG/+yhXqp+Hz2ILe/DWkrnY+dZWocfNY/fkrolp1Oa9W9rvVCH9N7qdybNQInQQoC2G5LCeUE8BqOgWnKZyBsyPnms/DhYujlziGXr5y9Rpcv3GTvbx1e+wOwN179x88fATwGOAJPIXxZxPPJ6dgKpr6gr589frNyPg0hbfvRkf5m5OUif1+/8GjfvwE8Jl+aaGc+hW+AXz/MfGTZ/xK+DdMBy/HGvc8jIyMjP5u/QbCfl4T771dYQAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop/frames/01.png",
+          "size": 14467,
+          "sha256": "40691ea2bb68959633d5d7b8536d5a760579406827244d6abb5002a0d069d67e"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop/frames/02.png",
+          "size": 14968,
+          "sha256": "896d6ec64822b9ce5304d556f380de289085c86487f773bff01d70ca300269fc"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.ice-rink",
+      "platform": 19,
+      "version": "1.0.0",
+      "title": "IceRink",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink/IceRink.zip",
+      "file": "IceRink.zip",
+      "size": 4904,
+      "sha256": "d10ac164119e202248d46c5b0448f70c3442f669af91b7931753c71774e269e0",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Slide until you hit a block. Collect three flags.",
+        "ru": "Скользи от блока к блоку и собери три флага.",
+        "de": "Rutsche bis zum nächsten Block. Sammle drei Fahnen.",
+        "es": "Deslízate hasta un bloque y recoge tres banderas.",
+        "fr": "Glisse de bloc en bloc et ramasse trois drapeaux.",
+        "pt-BR": "Deslize até um bloco e pegue três bandeiras.",
+        "ja": "ブロックまで滑って旗を3本集めよう。",
+        "zh-CN": "滑到障碍物前，收集三面旗。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAMAAABN2NX0AAABklBMVEUJEyJOiMhUktZjb312gpFlr//j8v9odII6RVSwvstdaXdCdaymtcHd7PlSXmxkcH9QXGuAjZx8iJa7ydarucasuscQGSg+SVgWIC89SFbe7Pre7PlNhsURJT0UK0YMGStRjtFgp/T/Z4tgp/OKSWn/aIvqz+JsQWAoTHQLGCkLFykgOlpPickgN1RYXFWslFhbn+g8SlX/y1rwY4fq6NYuQFT41YPxwlrl7/RXXFWrlFjiuFniuVn+ylogOllLgr9yfosKFCNbZnQ0P07S4O3U4/AUHi7G1eKvvcra6PXW5PFOWWetu8lFUWCVorDP3uvX5fKpt8RFUF/f7vtZZHKap7Xe7frF0+EeKDe5x9XQ3+zV4/AfKjm0wtDc6/gtOEe1w9Hf7ft7h5VVYW+Sn6yFkp/f7vyHlaLi8v/J1+U5RFKBjpzg7vwMFiWfrbsjLj1YY3G+zNrX5fPE0t/P3upJVGNnc4GRn6x3g5EYIjGXpLIRGypMV2bC0d6hrrxSXWy6yNUfKTgyPkybqLYLFSTg7/x3GcKcAAACgElEQVRo3u2aB3fTMBSFb2n1UmYZZdO0dYGkhdBWlD1DKathQ9mUWfbeo2z+N3aW5dRTlnMA6+YcHz1J/uIjP93IigEtLS0tLaBlljNutQ5tcamMAVQtZ9pnzykXSAo1lzVQaR6obX4GCzrM8sJF1LpY5gLBnNQl5qGzM2Pxzc9SomUqqLR8BWFlBquqVKyWoq4RqVopV1dWkEuc9Ym7XOKyurPO07Kx4u4q1aVXD6uoR+ZbPKmspt6YVDIMo9arr05loalr6+eL1HVGtRrCpUagGvXzRep6szIXk5qbOQJCLxmqx7imnir2yidCVTG3kvEBZ3U/+n1jBLZrf/XMgaDYN0dkqWI6J0HtS4TKNDX11LxCapi51Qx/HcCAb4wAv9X+GsFfI/3mhqb6+qkstdfXT2Wp0VZImvo/Uu31bF7lLJCYW3/D+jV4fav91TMHEt4fUPm8JbM/EExN5olTU/8larr3B6KvV5vqry3CPWeq/HXDxoIgpmhcWSEyNcQzTIW6qTAYmjrku561qcPc0nBIqn0Xhux2w9jcSOV8hIjzLVGp9txr3H81qYN8K5GFjUfNOanb+Pa4VJdx3cG5CR1RTC2UqZzvVEvdVc6B3ZFzgAXk655yBkSl5gOoqufW3n1J+ABEy2LR/bSp/qpV0X7rUHTWFWdWudZ46sCo2fvg2KHDoCNHgWPjpeMnxk+ewukzOHvu/ITZ2E4XLl66DLpSujoGXLs+eQOEm0Xcun3n7hSm7t13oT7AwyIe0WPrP+8nT/Hs+Qt6+eq11fIGpkdYhcm3E/QO9L5EHz4SPn2expev+Ibv9OMnfkmMzu/a6wTTtTcL5N4v0NLS0kqN/gBQ536ey48F0gAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink/frames/01.png",
+          "size": 11257,
+          "sha256": "32025a4e59a461b49cfc8bee068906e05fc7129e21e1cbae2ec946fcad3d04b4"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink/frames/02.png",
+          "size": 11063,
+          "sha256": "e6477b7ee9d77264d81a2bd7de4b4d46a2fea0eacf65b964e7de0f37cc3a545d"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.night-vault",
+      "platform": 81,
+      "version": "1.0.0",
+      "title": "NightVault",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault/NightVault.bar",
+      "file": "NightVault.bar",
+      "size": 5528,
+      "sha256": "f2a9c3baeda99d0c2e2fd0e74129ab688a8abfa7377539eb2be96751bbdaac50",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Grab the keys, dodge the guard and reach the exit.",
+        "ru": "Собери ключи, обойди охранника и доберись до выхода.",
+        "de": "Sammle die Schlüssel und schleiche am Wächter vorbei zum Ausgang.",
+        "es": "Recoge las llaves y llega a la salida sin que te vean.",
+        "fr": "Prends les clés et évite le garde pour sortir.",
+        "pt-BR": "Pegue as chaves e passe pelo guarda até a saída.",
+        "ja": "鍵を集め、見張りをよけて出口へ。",
+        "zh-CN": "拿齐钥匙，躲开守卫，到达出口。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAE0AAACACAMAAAB5oRToAAABcVBMVEUJEyH6x1hjcH2Cj5xNWWff7fqir7zL2ubY5vN+ipne7PkfKTgiLDsKFCIZIjGfrLohLTtQXGqtjUbhtFI+SVcOGCZ9ipc1P03Pp07C0N6ap7QbJjSwvcz3xFcUKkUSJj8TJ0E9UG/1xFjwwFf2xFhgp/MqT3kjRGljrPoePF5Rj9NZnOQdOlsXLEcZL0oRJDsMGi0JFCIKFSQQIDYQITcRJT0MGCkdNE8bMUwTKEIeNE8OHzQPHjMNHDAKFiUOHTL6ZYh9ck1ROlYwPkjPWnzPqlQfLUlgXkvOqVQSJT4RJDwUKUQQIjgLFycPIDYOHDEPHzWlh0UMGSwQITgRIzptXjjsvlgfNlJhYlRAS1MoP1qsvM7SrVU0QEgiOVUiOFKvlVbIo02XpbIwOknU4e8RGinW4/BrdoMKFCGQnatzf43Q3ut1gY/b6fbP3erZ5/Tc6vcPGSc0P00THCvC0t9ga3qQnaq/zdvW5PEJFCHV4/D8RJ/rAAACaElEQVRo3u2ZB3fTMBSFnwDhYEaBsodIWyhhtgmrzIYyS4GWGWYZLWXvza9HUiNHz3aMlMppAN2cE+vqWl9erETRiQG8vLy8vLywyOxhgXhaiJJFrdHoYghku8Db8iG1RDX+zCA6LVwa0GXLVwDtEqyVsAooP5rTVnfrNKABXQNrobCOt9fL8qxoG1BtAAEfvVHQCpu43UzpFmpBI1sTXdR0rFcOYg1tQ44BFE3DFBjvZHHbo5QWJnHZtJ6G5onW2+eQRgjZ3iJtRz/bWSrFaVL2tBLrZ2xXojbSYm272R62N3bdFKwT57RdtH0RbL8RbQD1DequHBuQEQ7kvoZUAA6g6is41NxBHKavIYd0d9gmTJ8FbRKZTehpnvav0diRuobY0UQ4dKwulgiTuDLAcXRGGYeaO4HDfBakk6jeU7h61txiN2y0kpuHedGqQq5o1arCWdN6TzejjVjTzmh7jjjtrDXtnLYfitPO279TDrrg8LqRiznPqemAttP0ztH4V/GSaZjPGpLnrga5ok3Yjt8FT/O0v4c2hvou624wNiAjHFNf1CtXlcaFnYgsDivCRm5CuHEcSl1TPzykG9d6nbsbkbuJ9iyyliIKpW7drindIdm7moxQ7WpIraG7c17JdVrNDe0eve+ORoWa0B4Q8tAdLePPkhZpTf7IaUttkxw26W5O3X5C6nrklPZ47rsa0tCTTtvV/G8Kn/KnKdGaBvoMZpJnPNfa01Er/aaEuH3yYoqGL2fPnHlFw9dv3gK8g/fwAeDjJ0n7HH7hLxx+5efQb98D+GF+i+NnZvprvq+ml5eXl1eH6zeNa06b9SMDLwAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault/frames/01.png",
+          "size": 10077,
+          "sha256": "8cec5686770d80a6096d80835d95e5c1df7d91331b3721dd331f86b866d071d1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault/frames/02.png",
+          "size": 9934,
+          "sha256": "0cf03aa8ab2415deb5899b08a785c96eef84f53608dbe2e22bdc280501c7d793"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.pixel-weave",
+      "platform": 81,
+      "version": "1.0.0",
+      "title": "PixelWeave",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave/PixelWeave.bar",
+      "file": "PixelWeave.bar",
+      "size": 5452,
+      "sha256": "b3cd42af9c64f28702095f51cad5c075db693539a3bd8dfe77cd16017143c713",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Visit each square once. Tap your position to undo.",
+        "ru": "Пройди каждую клетку один раз. Коснись своей клетки для отмены хода.",
+        "de": "Betritt jedes Feld einmal. Tippe zum Rückgängigmachen auf deine Figur.",
+        "es": "Pisa cada casilla una vez. Toca tu ficha para deshacer.",
+        "fr": "Passe une fois par case. Touche ton pion pour annuler.",
+        "pt-BR": "Passe por cada casa uma vez. Toque na sua peça para desfazer.",
+        "ja": "全マスを一度ずつ通ろう。自分をタップで一手戻る。",
+        "zh-CN": "每格走一次。点当前位置撤回一步。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAE0AAACACAMAAAB5oRToAAABUFBMVEUJEyJQ7MVwfIqJlqPj8v9IUmELFiQvOklQ68QfVlQcJjXf7vw8R1UeKTh9iZjN3Ol7h5WUoa5ibn0jLjwPGSi0wc8yPkwbJTS2w9IXITARGyqls8DG1uPe7PoOGShEyKoUK0YTKEISJ0AgN1RO48D/y1oqPlTVr1llr/9YmuJWWlUyW4lQjdAqTnclOlTtv1mqlFgoVGY9sZpAsJ8MGy4JFCMRJTwKFSUQITcQIjgRJj4MGCpFerU8a6BMhcVNh8cTKUMOIDUPHzQNHTEKFiYOHjNXmN8xWog4ZplWl91Wl94SJj8RJT0aNVMUKkUQIzkLFygPITcOHTIPIDYQIjkMGi0RJDtgp/Tb6vcMFiUNFyYdJzYSHCva6fZwfYuvvMrZ5/XX5vPM2+jg7/yHlKLY5vMnMUDV4/Dh8P0yPUvi8f52g5Hf7vuHlKHS4e4THSyYmBgBAAACNUlEQVRo3u2Z61MTMRTFb/EKIoogCCoKLaWyIE+lVkRQBOWhvB9FbBEtim///28mpbu9d7uNXZvK7jSnM+2enOSXO9luJjMLYGRkZGRkxBU5+2k4+7lQPQ3hou2wsQmF96lLzZR2uQXwCl5FaBWoa9DWDngdEDs6EW5UhGM0WVQXdqO8lJ+bcAsLl5WphCaG3nYQ2HNHNsBd7PVHMwqEIkX1AUSJAGLE9atCBxYvaoD1F30Uzh2W0uJaaAkpXbREwsZppN3TSht0aJZFBwxZQ3S4OyxDGy7Wdp9NP8LcaNQzrNG66b2n8fjY+IS+/5utyappDx4WaRGYoj2SrgGK8FFt9hAyQwrgMas+xUPipnnoARONT6ib8RN60aq9C/VGs57SHnybmFWHXrS58gOeqcOQrVvoaM/9hKW4JMA865HkIXEveFibDWmB1bvIq4+Wt9y9DPc9DQjtFe+xxCwPl6OeIdtDVmgPvk2sWKuqMGTrVg802vja/Si+qTSszR5CJ9R9qmEu5icM/j0NPk3zqYbNt8aty615hmFZt2DS1lnbBnVTrgGKcN1+UDe3bG1Lu+NYHqakddyOdNs8zGvXmSDGa91j4T7QM0u+lhgL8/JxqlGE5lSjg/b/TjVpK60KQ7Zu9UCjjYE71dSj8OAtwGHh3cU7xIy4ytoZuC+O/kJ7f4wfPsp3HjnxdZIRAz9B9jPKdyGniLkvX799F6HwP8QX/sRf/1RyoaDf5712RkZGRkah0h8iVVY5fxpV6wAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave/frames/01.png",
+          "size": 9337,
+          "sha256": "ba910a90647573a0a3ba2388cde0bf85f3cc62103512588bd3a76719fc476e33"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave/frames/02.png",
+          "size": 10048,
+          "sha256": "9b32fc9ba4e1f33bff1badb1854f9e4ca1298c31a2989e0f2e255672271090c6"
+        }
+      ]
+    },
+    {
+      "id": "tizenteam.tizen-2048",
+      "platform": 35,
+      "version": "ad1179bad10c",
+      "title": "2048 (Tizen)",
+      "author": "Gabriele Cirulli / TizenTeam",
+      "license": "MIT",
+      "source": "https://github.com/TizenTeam/tizen2048/tree/ad1179bad10cbf47133e175031241ea10256257e",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tizen-2048/Tizen2048.wgt",
+      "file": "Tizen2048.wgt",
+      "size": 46750,
+      "sha256": "07ffa46cb4b3fb88060ae3973635a4a1cd46955d902c9ea7c5f9cbf0bcd4bd92",
+      "notice": "The MIT License (MIT)\n\nCopyright (c) 2014 Gabriele Cirulli\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n",
+      "description": {
+        "en": "Swipe to merge equal numbers and reach 2048.",
+        "ru": "Смахивай одинаковые числа друг к другу, чтобы собрать 2048.",
+        "de": "Wische gleiche Zahlen zusammen, bis du 2048 erreichst.",
+        "es": "Desliza para unir números iguales y llegar a 2048.",
+        "fr": "Fais glisser les nombres identiques pour atteindre 2048.",
+        "pt-BR": "Deslize para unir números iguais e chegar a 2048.",
+        "ja": "スワイプで同じ数字を合わせて2048を目指そう。",
+        "zh-CN": "滑动合并相同数字，挑战 2048。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAE0AAACACAMAAAB5oRToAAABCFBMVEX6+O+7raDp39Xu5NrRxLnm29Daz8Pb0MXk2c7r4dbPwrfc0MbSx7vNwLXJvLF3bmWIgHiVjYSUjIOXj4b////Au7Lv7Onq5uL6+fj29fO/saTVzMGPembFwLe+ubDy7+eFfXTz8eidlo2ZkYmzraV7c2mbk4uAd27TzsXt6+PQy8LRzMSOh324sqh5cGfKxr2uqJ+BeG+Ph37Rx72rnIuvn5C1ppj59vLTysD39PDc08zUy8GRfWnl39h9dGu7tq1+dWyJgXmNhXy8t6+dlozU0MiDenKinJPV0cmakol8dGrb187u7OKLhHrs6N+Ee3HNwbTFuat7c2qck4q6sKbIv7Xs4tfMv7PSLxJaAAABcElEQVRo3u2UZ0/DMBCGzw0UyjqgZdY07D3KDLNl79Ey2v//T3BLI4IIiZ0YJZHu+ZKTojy61+cLQDQwF8LYUkYba083NR2dmXRXOJvRnerJtLrq7ZPqDfthAAFhELUkFRZE4cu62HI52/NV+ctwqOESTxfb8LdtJOwUhGPUto3J9eZp03dDxm1FPq/Bphn+G4mvJgomTsLUNMzMzs0DLCwuwfJKUNvqWiG7DmAK2wZAEWATTdwK3JtX0m2+s8v3uGXtH2iwCQ750bFl8RMpWwnKgKeAZ+dwcXnVWDPz+ibwFG7hDu5L8PD4BPjc9JovxRAzJYLAVJCwGTaMVVpUWdUuf7wPZqs4qqht+IqeNnxDld7w3ac3FduHX1JUSoo+SVEpqdQUjOhuSO2PBagp2fRuliOUa1JHSTayxcymdxf+fbPqrB6Pc5O2Vai3GNgiSJqwzUreTMmWZFuIP7nOXSAIgiAIgiAIgiAIgiCIhPEJ6zmJAYd75MoAAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tizen-2048/frames/01.png",
+          "size": 5323,
+          "sha256": "56dd5d14f31b89ff677aeba6cb90974d97417e6b512de28449b403cc0006b281"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tizen-2048/frames/02.png",
+          "size": 5607,
+          "sha256": "f50a7013d0cf62ae485d6ab88919c460db530b6d9828045603cd78621d77d707"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.comet-line",
+      "platform": 35,
+      "version": "1.0.0",
+      "title": "CometLine",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line/CometLine.wgt",
+      "file": "CometLine.wgt",
+      "size": 5121,
+      "sha256": "6f5bece7b838a6f555aa4327e1b69bc3d199038ece9beae76a2d01f1dd016258",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Tap a column to stop the comets before they land.",
+        "ru": "Касайся столбцов, чтобы остановить падающие кометы.",
+        "de": "Tippe auf eine Spalte und halte die Kometen auf.",
+        "es": "Toca una columna para detener los cometas.",
+        "fr": "Touche une colonne pour arrêter les comètes.",
+        "pt-BR": "Toque na coluna para deter os cometas.",
+        "ja": "列をタップして落ちてくる彗星を止めよう。",
+        "zh-CN": "点按一列，拦住坠落的彗星。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAE0AAACACAMAAAB5oRToAAABLFBMVEUJEyL/y1ri8f4NFyZyfo1KVmTj8v8oM0IoMkEWIC/K2OU2QVCHlKJ4Zjv4xViVorAfKTghKzrJ1+SagEPG1OGFkqAUHi0SHCv+ylrar1KDbz4JEyMUK0YTKUMTKEIUKkUJFCMeMkcuMU3/Z4sVK0bGWXvIWXvHWXsMGy4LFygRJT0SJ0AMGSvNqFa2mVT/uGP/pW3oYYRsQWBANlNrQWAMGy/3xVnEo1X/eIP/iXoLGCkKFSU7OC1DPy8KFib3xlogN1TvwFo+S1VFT1VIzbIhOlZQ7MVHy7EiOFTwwVrtvlb1xFjZ6PVodIIdKDcdKDZjb33h8f3U4/A/SlnZ5/TE0t8MFyZreIXY5vSfrLq/zdvd7PnAz9wjLj3S4e7g7/wVHy5JVGJSXm0aJDPRL4cgAAACXElEQVRo3u2Ze1vTMBTGT4oeRRTviJJuahXcOhU25h2YghVvIArer/j9vwPNutGka2poT2U85P1jT0/e5PecJkty9gzAysrKyspKFaOmOSNHjkoteAz3ymASTQzG46MIJxBwZKxLOxk+IhhiT42rtNN45izCue54iWao83JuYtwFAQppF1HQcELQLuGEGW3ycv/pCsXkWxXUFI/lAlSkEKCqmlxrXu3RusE1xqIuXBFkRElTojFK2nXP825Q0W56QtNENC/SIaDRzhuf6cGIvm9mA/47raq26SMOt/SmW84hoqZbi6P6gOnHUWPATJm3hhzVEqabZWpX4TZjd+jWdPLuLCOjzYmdMUdF2921FLRmRGsOI432TYlXgfPWfOqAnDTNgD3TfDmqZ9HqqTS5sQ3KXgTlDGorXSuqWc6B5Kr56qNMs2q8CmZFyr7Qps2uRzPajOHVbUYzLSsOPo123kxLnvLPkKI0+ddHNbkVXVNzqpxDRE2XtKqpy5GfOm/37qea+VaBpR8pOWkPPO8hGU172eaiaQuBPDR9kZKH1oporWF80wjHyWi82eKENI2ZRqvJUSNhVrLMUvRol++ruT4Ooyesr4UwWlRz8aVEe8qsathSp6+nDNr6rkZVzbNOrOXC90JH1lDSVihpz4OAkBZQ016Q0YKgl9yQremqBFstTFuSaC8LVzWvWKzX+1DVHDq9eTuWbFqTg/XuJyK+i9s2tLT3H8Kejui+CVsI8PGTswajm5/xy1f4Bt9/rONP/AXwG8SfJH9wG7fQ2fjr/CtJzOFYWVlZWVkNaAcypAz3DaUojwAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line/frames/01.png",
+          "size": 9257,
+          "sha256": "a6758fcb3380061db15f9beebc2867f28ebee0e6bed5baaebf044d57664d9700"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line/frames/02.png",
+          "size": 9189,
+          "sha256": "6ff3b53517ba0ccbc253d34d16d765a80f474936ff560e9af54a3c90f5b2ba7b"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.mole-pop",
+      "platform": 33,
+      "version": "1.0.0",
+      "title": "MolePop",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop/MolePop.jar",
+      "file": "MolePop.jar",
+      "size": 5166,
+      "sha256": "111d226146ad09f63652379c06e19e5483e0d5b6f23a0184478149f86b38c020",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Find the pink mole and press OK. You get twelve tries.",
+        "ru": "Найди розового крота и нажми OK. У тебя 12 попыток.",
+        "de": "Finde den rosa Maulwurf und drücke OK. Du hast zwölf Versuche.",
+        "es": "Busca el topo rosa y pulsa OK. Tienes doce intentos.",
+        "fr": "Trouve la taupe rose et appuie sur OK. Tu as douze essais.",
+        "pt-BR": "Ache a toupeira rosa e aperte OK. São doze tentativas.",
+        "ja": "ピンクのモグラを選んでOK。チャンスは12回。",
+        "zh-CN": "选中粉色鼹鼠按 OK，共十二次机会。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAACACAMAAADDApyIAAABrVBMVEUNFSqYn6ebo6sUHDDz+vtZYXC7kUlAOTPW3eE4QFLY3+IZIDQ9RFVTWml7g44eJjkfKDv+wlWEaj9haHbe5Odvd4O5wMbp8PJ6go3q8fMrM0Xh5+qdpa1/h5Lw9/gmLkHaqE47NjF2fYiwuL/J0NSttbzs8/U3P1Ho7/HR2d2/x82Kkp0RGS7Ypk44NDF3gItxeISCiZTL0tbN09gdJDjS2d1ETFy0u8L4vVRpVzpSWWi+xszO1NhGTl7n7/FFPjT/w1a0jEglOVNhlP//UnscRE0NFyxCu6VK1LdP4sIWMkAQIDImY2Q9rZoQHzExiH8dSlFFxaxJz7RN3r4jXF86pZUnZ2cfTlRCvKZO378PHC9J07dL2btGx64lYWI8qJcdS1I/sp9M2rxHyrAbQ0s6oJE1k4dHzLEULDs6pJQ4nY8iWV0dSFBL2Lo1kYYrdnJO4MArcm4/s58TKzowhH07p5YYOUQXNkM6oZJBuKMXNEE5n5AzjYMXN0NEwalGyK8RJjZK17oMFisSKTg/sp4hVlordHAVLz0VMD4RIzUaPUgZPEYTKDgOGy4bQkuMwiJFAAACw0lEQVRo3u2Yh1vTQBjGX2ucdePeAxXc4p5gi5UDGgeg4gAHMtQqaHFvHIjjb/bu2rSXXq6kKYlezPs8ly9f3/T79e7S3jVApEiRgtA02mLT2ZnB81hsRtU1Z84SktlzgLlxzOOA+cACdkKzhYs811+MJUJWsxTLlsdXrFy12sCamrUcwLN16zd4BGzEJiHbvAVGbXwrsM3YXldnoH7HTvAMu2o9AnZjj5Dtxb79DfEDOHjI4INCewCe4fARj4CjOGYDGGiIHzdO0HjSOMUBPDtd73UOGpvOuLjK8Fo+aCXKqVo7NAD16JWzEy7sCFAZIClIBiQlO+HCDhCQlGQDONlFgOLN4QMU6hRSEQDJtgFEFxHAKyCIu8hgUgPstgQQ7PACfJ+DCFAGoFiU9FoyfQT4vvHyF6C/JulkUzlNxRzoAVCPHgcoXAugHvrQAUp+DUsAScm2AZpFhROgXHByACe7CGiWFFIAHPemFgCSbQMUpiE3IRHAGyCIu8hh8ysC7LYE4HbYAZp/kzUHOEqfNVn/jZe/AP01SSers0MDUI+eLv+TAwKU/JSWAJKSnXBhhwmgXHDUdhGgeHP4AHDcm1o2JNsGEN3wPhz3HRDEXaT/w/Ho6fvfBCgWJb2WTB8Bvu+LNAdE+ud0NmWPolKVlbJ0roW0stjWzo5pkx3P56Mlwo9mhZXzugBcxKUOkxB0kq70ZXKFFiQ8Xu2+Bly/cZMCemhqohe4RW7jDrmLPnKvAkh/W2pgcAjduJ9+wD4uAYtdD5Fh548eE7CXzWHemRHaejGMJy6LPwV6sqPPMoNDz1/wIcoBaCTZbJadp17S4jQOUMCr1xzy5u075rnSe3z42PKpNTM2ig70i4DPX9DOezCSA5idKZZ+ZQDavrkdn3HavtM2BkxYr/3IhZ/s4/6yX96Xj7+9TbksMlWFIkX6b/UH7WFXdFwaf60AAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop/frames/01.png",
+          "size": 6561,
+          "sha256": "ddc5f4a1acfc84e53c2921bfb8e1a94d7a8f72eed0547ed8284b4c980fba4dc7"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop/frames/02.png",
+          "size": 6307,
+          "sha256": "a0d3e1dc42a24282d532edfef01253e92f453070c12974c699569083ab49027f"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.three-marks",
+      "platform": 33,
+      "version": "1.0.0",
+      "title": "ThreeMarks",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks/ThreeMarks.jar",
+      "file": "ThreeMarks.jar",
+      "size": 5654,
+      "sha256": "51dcd4da4cbd20addf98373302e3c2f4ed962cc8249f180f89e22fe5d6c30397",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Play against the phone. Line up three crosses.",
+        "ru": "Сыграй против телефона. Поставь три крестика в ряд.",
+        "de": "Spiele gegen das Handy. Setze drei Kreuze in eine Reihe.",
+        "es": "Juega contra el móvil. Alinea tres cruces.",
+        "fr": "Joue contre le téléphone. Aligne trois croix.",
+        "pt-BR": "Jogue contra o celular. Alinhe três cruzes.",
+        "ja": "携帯を相手にバツを3つ並べよう。",
+        "zh-CN": "与手机对战，把三个叉连成一线。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAACACAMAAADDApyIAAABpFBMVEUNFSpnb32bo6uRmKLz+vtbYnGYn6e9xMq7kUlAOTMWHjIUHDAeJjkwN0krM0WLk53W3eGaoanY3+JNVWRPV2YRGS5DS1v+wlWEaj+NlZ/x+PmlrbRAR1fh5+qorradpa1haHa5wMZYYW+OlqDy+fppcX7aqE47NjFVXmzo7/F2fYjJ0NR5go3GztK/x80lLUDYpk44NDHv9vd3gIvR2d1xeITL0tbZ4OM4QFLj6+0qMkT4vVRpVzrO1NhGTl7t9Pa0u8Jka3maoqpFPjT/w1a0jEglOVMhV1oPHC8rdnJP4sIOGi43mYsiWVwSJDVCvKYmY2QwgnsxiH8NGS06pJMpbGsNFyxN3r41lIgcRE1M2rxJ0bVHyrAbQ0s6oJFEwakXNkMufngjW14+sJ0+r5xAt6FIzrMnaWgQIDIdSFBL2Lo1k4c8qJcXN0NO4MA/s58dSlFIzbMgUFU9rJkaPUgoa2kfUFZEwKhCu6UiWV1Ev6kwhH0YOUQzjYMeS1IbRU4XNEFDvqcRIjRGybBJ07chVlpK1LcWMkAVLz0OGy4aQEobQkv5/NEBAAACBklEQVRo3u3X51MTQRgG8MdzNULQs2ALNqwgxYKi2LAgxj0UFQWk2rBjBQ2eIk1F/ad9NwljyMTLbMCMNz7PzHvJ7pvs7/Y+7QEMwxQhSxzHWarmTS1bLhcnPYgUsuiKksyRrK5KoyhbCayCKXc1sGYtsA4oKxdgPTbYrb8Rm7KBzTGoii1bt2035e6IQlVC7VRQuyLYDbVHWQF7sS8bgFMlq1VXK1Pu/hiqalCrZAoRadfVH7ACDuJQTuCwDEy5DUeOohHHpAQ43hQ9gZgVcBKncgI4rc6YchtkohGVzWcNgNJzFeq8FXCh5aLV7//7tAZloe0iAQG7C2y35m8TIECAAAECBAgQKCrwl4+O4U+eTbYEZTGO74sBBOzOAH/spoCAR0OAAAECBAgQIEBgPhD2o2P4k2eTC2sXCQjYXUjeMgkQIECAAAECBEIChP3oyFjkUuAQiF8uaFltypv7ltlou5I1cVWq/ZotcP0GOm56t3SbALqzXcfNUl3m0n27p7cP/XpABoP6zl2tc9xG/tzTuP/AG8JD6EeP8QRPgWfoTAEaz4df4KXc+StZ+LVMvnk7YguMvut4n/D02AfoBIZ93wf8sY9zwKfxQd//jAlgMgkUsINR9E4lvGnMyF+H8AXyjL/i229AY1YG46kdfI/bA+n8SH/+zBwkM5u89mf2GYb5p/ILExYsIURZOTYAAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks/frames/01.png",
+          "size": 6261,
+          "sha256": "897a51f955185837e7e6cf47517833481a78c60a6e2eb1e60606214b29bd3117"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks/frames/02.png",
+          "size": 6131,
+          "sha256": "b8816c16504f8b4bfdbbaf64dd10447edca32384d5d47f2fa2c37264c5a0273e"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.star-lift",
+      "platform": 50,
+      "version": "1.0.0",
+      "title": "StarLift",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift/StarLift.jar",
+      "file": "StarLift.jar",
+      "size": 4291,
+      "sha256": "38ad02f977e36bcb6794fe9f176c5598de32ebea845ccc70226f94645174ca08",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Steer into a gap and press OK to climb.",
+        "ru": "Подведи ракету к просвету и нажми OK для подъёма.",
+        "de": "Steuere auf eine Lücke zu und steige mit OK auf.",
+        "es": "Busca un hueco y pulsa OK para subir.",
+        "fr": "Vise une ouverture et appuie sur OK pour monter.",
+        "pt-BR": "Mire na abertura e aperte OK para subir.",
+        "ja": "隙間に合わせてOKで上昇しよう。",
+        "zh-CN": "对准缺口，按 OK 上升。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAACACAMAAADDApyIAAABj1BMVEUNFSpka3m5wMYwOEqbo6uwuL/Y3+Kpr7e7kUlAOTMuNkiLk52DipXz+vsfKDsRGS4jKz4bIjYZIDTf5egeJjn+wlWEaj/P1tppcX55go3Byc+ttbykrLO9xMrq8fPj6+1GTl7aqE47NjHo7/He5OfYpk44NDFMVGNqcn6fp6/h5+r4vVRpVzrAyM6GjZgrM0WYn6ejq7JFPjT/w1a0jEhhlP//UntP4sIZPEcRIjQhV1pCu6VK1LcWMkA1lIgcRE0mY2QdSlFFxawrdnIcR09J0bVK0rZL2LpGyK9K1bgzjYNJ0LVHyrAbQ0s6oJFK1rlJz7QQHzEte3ZL2bsZPEYyi4ElYWIvgXoufXc6pJQ8qJcXN0NO4MA/s58SJDUcRU0QIDJHzLEbQksPHC8TKzoOGi4pbWsqcW5DvqceS1JEwakwhH0bRU4TKDg7p5YaPUhN3r4eTVMRJjZK17oyiYAsd3IVLz0dSVEMFisaQEoRIzVFxa0VMD4SKTgOGy4NGS0XNkMaP0kPHjFExaw0j4SiBq87AAACSUlEQVRo3u2Xh1fTUBSHf4AMxy3DgQNkDwVBRXgiLqBQNhQVB0McuFBwgCgOFPnDvQkHmnJKafbL+M5J37tJe79705e0AUJCQpwgKzsnERziLRd5+SZzFhzWBEdw9BhFUFiEYpQQ74hEjp+gEjP5T+KUJirljU6fOXuurPx8DqlBRRZVmhFUoVobFlMR5y2lmvIIVAFq1dE4dahPBA1A4wXCRcA6QROaNdElykcLtdJlUgREqqDlihnB1bZrpgqUDNK/w+2KHSpItr79WLEO2hNk+Lb2NEGKdD4WkOc7sEogDw5erE7dMYNab9ChlFN7BI5/WgaBQToSJAUdmQahwA0BydVBAJDqAvbar5/HyjXZrGTdSlaOBQ35rqNk9ns+Sfsck2E6+QXk+Q7kELhGYP9Lh8iPTWsnXJLuIuMzmgsC8rzA1e/Af7h5X5L5nihzbZb2SdY9LKVM5ClBaut+Aqu0ejrQ7xRCKAIebDk7/hLYtJLELvZ1YK+AaWMOeo+p85eJwPYO5BbIy/XOndmNPaMFdN0Ut27f2Vnb2+NdWLjWu4EeRdAron39ELEBYFAMieERjIoxPj7OF9aEiGNSRHHPqFcR3OeqH0wJPHwEPOb5k+kZzM4BT3k+j2d4zuMLPqKbl8CUIljgBK9ec4lvtgVDb98tLr7HB+W0LS3HEMdHfOqK6hcM4PMXrWBlFVhSBQJf+fgaz78hhu8Q68APA+fnZ1K0oLz8+q3OlfzY+COwzqss/hfYnDb4HaTj39aKOsZtyB0SEgz+A/vwbSzodT6jAAAAAElFTkSuQmCC",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift/frames/01.png",
+          "size": 6380,
+          "sha256": "f6ff1f8da48d7735bc284ab57b56ad9ec612d0c3d2c353b689b0434c04815217"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift/frames/02.png",
+          "size": 5519,
+          "sha256": "61d8c352e7e88e6c0d63351a8963556b94452961cfa360bc44a47c110ab83200"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.pulse-ring",
+      "platform": 50,
+      "version": "1.0.0",
+      "title": "PulseRing",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring/PulseRing.jar",
+      "file": "PulseRing.jar",
+      "size": 5739,
+      "sha256": "863411c23d21221e6cff2c32bcad4b067a7c828b9f385e689f66ece16fe7093d",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Press OK as the gold dot crosses the green tile.",
+        "ru": "Нажми OK, когда золотая точка окажется на зелёной клетке.",
+        "de": "Drücke OK, wenn der goldene Punkt das grüne Feld erreicht.",
+        "es": "Pulsa OK cuando el punto dorado pase por la casilla verde.",
+        "fr": "Appuie sur OK quand le point doré passe sur la case verte.",
+        "pt-BR": "Aperte OK quando o ponto dourado passar pela casa verde.",
+        "ja": "金色の点が緑のマスに来たらOK。",
+        "zh-CN": "金点经过绿格时按 OK。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAACACAMAAADDApyIAAABg1BMVEUNFSqbo6tZYXDz+vtbYnGWnacyOk27kUlAOTN7g44eJjkZIDQRGS4dJDhDS1s8Q1QrM0WLk50bIjYWHjJPV2b+wlWEaj/x+PmiqrFOVmW2vcRpcX5AR1eorra9xMqNlZ+RmKJcY3J5go2gqLB+hpHaqE47NjHR2d2/x82Kkp3o7/F3gIuepq5VXmzYpk44NDHy+foUHDDCys/v9veYn6fq8fP4vVRpVzqaoamss7rs8/XP1tpMVGPV3OB9hZBFPjT/w1a0jEg1PU8lOVP/UntP4sJEwqpK1rkxiH8WNkIXNEEdSlFEwalO4cEXNkM+sJ0te3YcR08dS1I/sp9M2rxJ0bVHyrAufngbQ0s6oJFO379EwKg8qJcbQksrcm4yi4EXN0McRU0jWl1O4MA/s58SJDU4nI4rdHBDvqcQHzFN3r45n5BL2bszjYMeS1ITKDgwhH0bRU4TKTkzjoQseHM7p5YaQEoxiX8dSVEVLz0aP0kZPEYSKTgNGS1Exaw0j4QyiYABJktrAAAB5UlEQVRo3u2XiVPTUBCHf/WJ2AMBQbGgCCoKBRTlEE9K4Vm12HpxCnhbw1GroFgV9E93X0I7bQe1vvSgk/2mO327yew3m/RNUoBhmHLgch0wv0W6cNBVAxyy1bP2cFbipt4eeH0CdUeA+gY0KpnvaBNlzb4mnf7HcDxP0IITfoHWNvdJ9ylL4G8/3YHOM2fP6Qi6cD4ru9DdA0sguiECgd7GvnaQAOinq6YluIhLuRNgQAkuA1cGKaEJhizBsKZgBFfzBKPiGk1wXXghhBLcuGkKIG7d1hGMBccLOzEET0hHwFQtExlYwALdboWVWFBKgfZZLHCqgKkE9m/YPzqwgAUsKIOAYZiSUtwduEe3vwkm0/xpyQIWOEDw//CDk2Eqif0dKDNUShA0YQEL7AiqfR8w+43CbrmNHwYLnCko7ns5C3Qo+V8XFjhAwFQv8k4Yd0spuIf7EXrZm3oQjT2Uj4DH8gmeTs/QkTCVZ+WcnIcKq6bBwjOaAosRyNgSLeiz/JzyF8BLWr/Ca7x5q8KqafEuLlXn9zEDK8AqsCaxnsAHJTMwlUx+VGHWNDA+YWNT4nOCJvhiTRDfspp9NQUSqd3QEwDfKL4DPxAzoipPpQ9sR2U6T+m1zoMuUQ47P38VpS/DOJ3fwPev5b4A5gUAAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring/frames/01.png",
+          "size": 6047,
+          "sha256": "1b927428dd8918686283a5534c45c3cb32aecbd26ce29bbac2f6051cd2d5ec8b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring/frames/02.png",
+          "size": 6057,
+          "sha256": "85e2301140d1cab88e00659bf5dd38f173997b0b512ac1b2945c997d90f8adf6"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.flag-drop",
+      "platform": 34,
+      "version": "1.0.0",
+      "title": "FlagDrop",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop/FlagDrop.jar",
+      "file": "FlagDrop.jar",
+      "size": 4708,
+      "sha256": "176f81650581c5c2d7eebbf2f18fa8f8809ada02f71f9d0c8b3968d9d11efda5",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Pick a column with left or right. Drop four in a row with OK.",
+        "ru": "Выбирай столбец стрелками и сбрасывай фишки кнопкой OK. Собери четыре в ряд.",
+        "de": "Wähle eine Spalte und wirf mit OK ein. Bilde eine Viererreihe.",
+        "es": "Elige columna y pulsa OK para soltar la ficha. Alinea cuatro.",
+        "fr": "Choisis la colonne et lâche le jeton avec OK. Aligne quatre jetons.",
+        "pt-BR": "Escolha a coluna e solte a ficha com OK. Alinhe quatro.",
+        "ja": "列を選び、OKで落として4つ並べよう。",
+        "zh-CN": "选列按 OK 落子，连成四个。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAACACAMAAADDApyIAAABd1BMVEUNFSqbo6tOVmVbYnGGjZi7kUlAOTN7g448Q1QjKz5PV2YRGS4WHjKLk53z+vseJjkwN0k0PE4bIjZGTl7+wlWEaj95go1iaXettbxcY3KgqLB+hpGiqrFaYXClrbRDS1vg5umIkJvc4+a/x82ZoKjh5+raqE47NjF/h5IfKDvu9faWnadocH3P1dnv9vfYpk44NDHq8fPt9Pbs8/Xo7/H4vVRpVzorM0WYn6dTXGvV3OB9hZDf5ejN09jy+fo5QFKOlqBIUGBFPjT/w1a0jEg1PU9hlP8kX2BCu6VK1LdP4sIWMkAxiH83mYsseXQdSlFFxaxEwalO4cEXNkM9rZolYWIfTlRCvKZO378PHC9HzLFO4MASJDVAtaEufngaQEo8qJciWV06pZUdSFBL2Lo+sJ0YO0ZGyK8jWl0TKzpDvqcQHzEwhH0RJjZK17o7p5YeS1I/sp4hVlomY2Q+rps6pJQaP0kVMD4SKTgTKDgOGi4ZPEYPHjEF0TVYAAABsUlEQVRo3u3U9VMCQRQH8C/YdXa3WNjdrRhnYGB3F3bHH+9bTh1k+EEPjnHhfWcec7s78z637M0CHA4nEDGZTDB/DcJM4f7oGRHpNoiiMiM6BoiNi08AFCQmAclIQare/mlI9wQyMrOQnZGTS0BevlJQWFRcYikqLdMJlKPCbVRptdIOqhR6dQigusb1WGuxok4nUI8Gzx2Id23UgCZq3wy0EKDoBFrR5gm0Kx2dULq6E5QecQro7eu3DCiDOoGh4RFv0zYk2tyGtAPOXzP8GQYY+MdAyGbUwAQK+LGbHzvzvvL7AQMMMBA4QP67yHBA/kNmgAEGguEuMhyQ/5AZYICBYLiL5Afk/4oYYEACQP6rwnBA/kNmgAEGguEukh+Q/ytigAEJANmvCk6oZ8wPPcYn1Elv81NU0zN+AOzALObmFxyL6pIoLK+sYm19Q1UBKlrZpAfH1rYvyI6dWuxqtbePg8Mj0Rs4dq24gBPdzU+BRWp25jinNlSq0+kUzTVArLiAc93AMS4ur6615qJubnF3/70DsfLw6BOAJ/Hz7DbxQvUKvGkjWnn35e/ncDiG5wMJbsNNscgCmwAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop/frames/01.png",
+          "size": 5725,
+          "sha256": "b87cdf3bd8f2a8d355908b8400f1a0f659466541276d33320d1d69169ea0496d"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop/frames/02.png",
+          "size": 5474,
+          "sha256": "2a1ca3bdc7ca1e7babcaa651e06edc5fbf59d7a50435aa871d9225f6ae5ff279"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.tile-twins",
+      "platform": 34,
+      "version": "1.0.0",
+      "title": "TileTwins",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins/TileTwins.jar",
+      "file": "TileTwins.jar",
+      "size": 4570,
+      "sha256": "df8d121b2501c1aad11151d12c8a5c0dc73c47d4538beb02650fc5cc84e4e9e1",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Reveal tiles with OK. Find all eight pairs.",
+        "ru": "Открывай плитки кнопкой OK. Найди все восемь пар.",
+        "de": "Decke mit OK die Steine auf und finde acht Paare.",
+        "es": "Destapa con OK y encuentra las ocho parejas.",
+        "fr": "Retourne les tuiles avec OK et trouve les huit paires.",
+        "pt-BR": "Vire as peças com OK e encontre os oito pares.",
+        "ja": "OKでめくって8組のペアを見つけよう。",
+        "zh-CN": "按 OK 翻牌，找齐八对。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAACACAMAAADDApyIAAABjFBMVEUNFSpnb32bo6uRmKKwuL9OVmVlbXu7kUlAOTPz+vsfKDs8Q1QrM0VVXmylrbQZIDQdJDgeJjlNVWQUHDBDS1v+wlWEaj9AR1d7g46orrZIUGAwN0lqcn6Ah5OiqrHy+fpjanjx+PlpcX7aqE47NjHo7/F3gItwd4Pr8vQlLUDGztK/x83Ypk44NDHv9vfY3+LS2d2ssrqepq4qMkT4vVRpVzrW3eGaoqpFPjT/w1a0jEglOVNP4sJhlP8VMD0cRE0NFyxN3L5M2rwiWVwpbWs9rZoQHzEQIDImY2Q3mYtJ0bVGybAbQ0s6oJFK1rknZ2cfTlQ+sJ0te3YcR09Jz7RN3r41lIhO4cEMFitL2btK17o6pJMufngXN0M/sp9O4MA/s58cRU0iWV0ULDs6pJQbQks1k4dHzLFAt6EPHC8eS1JEwakwhH07p5YYOURL2LoeTVM+rpsVLz09qpkdSVESKTgaQEpK1LcWMkBO379Fxa0aP0kNGS0XNkMRIzUPHjElYGFExaxGyK8yiYBcdbt3AAACOUlEQVRo3u2W61vTMBSHf1YQgwooICLKRUUd4h1R3Knj4oaKN4QNVBAVUcENL4ig4v0fN2mHxnVol4EPCXk/tKdn7XmXJs9JAYvF8h/Y5DjO5hKUipiHjp/dUlzRsq3yFQPKuWDbdmBHBSpFqqoSO3dVAzVq9WuxO0fAUFq3p94T7EXDPuxvRFNzC9gBpiQ4iENBAWttPSwEOHKURdDIUw7ajkWUBO04HhScEKEQnDx1+owvqD6LFiVBB84FBWDMF3QCTdkRVLDzSoILXReVnlundOVHK0E0iBDkSXsPhE5HraBQAXHyCaS8XOnfacMEruuKn/jJlQXun/lflUKlraAwgf6ryAiBjJ7NTmOB7pu+CawwPas1yVYQXpDbpqLB/Aq3/62KFYQW5Nmus+miN30rCCnQfxUZIZDRs5uuncCyAdB/mRoj0L+b2s8W0wX6ryIjBDJ6Nru1E1g2APovU2ME+ndT+9liukD/VWSEQEbPZqexwLKuuCTFse5VKtrT24u+bHzZP5E4xBNA/5Xf913tK7DwMqJoLH6NF6UBHl+nG1xwc4Dit+g28ezgHRrCcDKRio0kR+/eK1xwf2yMC4DxB55sAg9Bg49A8cegySdcMAV62t/9LBUjPJ8WGaURADMk4vEX6TTEHyf+inxBAsl0ZvalEODVxJC64LUXE96A5t76gvkMF7wDLYwueoL3wAfFmRB89I5T4rDkTzTmxQg+AZ+zt3xZKqK+xNdv338sx/wVWSyWovgJYE95yMhkTY4AAAAASUVORK5CYII=",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins/frames/01.png",
+          "size": 6086,
+          "sha256": "ce01f7eb11857d8fb61f509f149e1d1a3534dc7a6b2693d56400cf1b2fb06b28"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins/frames/02.png",
+          "size": 6108,
+          "sha256": "81852ea931282e8f82983a2f519cd86f6515ab3bab2a779ed99f58fa91f45f3e"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.brick-bend",
+      "platform": 51,
+      "version": "1.0.0",
+      "title": "BrickBend",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend/BrickBend.jar",
+      "file": "BrickBend.jar",
+      "size": 5219,
+      "sha256": "8987bb5252bd2141b7643ecfc5ceb9edbf01bc0a3e8ca3cbfca7bd97c03f6be2",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Move sideways, change angle with up and fire with OK.",
+        "ru": "Двигайся в стороны. Стрелка вверх меняет угол, OK запускает шар.",
+        "de": "Bewege dich seitwärts. Oben ändert den Winkel, OK startet den Ball.",
+        "es": "Muévete a los lados. Arriba cambia el ángulo y OK lanza la bola.",
+        "fr": "Déplace-toi sur les côtés. Haut change l’angle, OK lance la balle.",
+        "pt-BR": "Mova para os lados. Cima muda o ângulo e OK lança a bola.",
+        "ja": "左右で移動、上で角度を変え、OKで発射。",
+        "zh-CN": "左右移动，向上切换角度，按 OK 发球。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAACACAMAAADDApyIAAABhlBMVEUNFSqbo6sqMkRlbXsyOk0fKDtbYnGQmKLz+vu7kUlAOTN7g46Yn6d4gYweJjkwN0kZIDQRGS5DS1uLk51TWmlNVWQdJDhHT1/+wlWEaj/g5uktNUelrbSiqrFOVmXv9vd3f4ry+fqAh5MbIjbk7O7h5+phaHadpa3m7vBjanjc4+baqE47NjGssrqwuL/q8fOepq43P1Ho7/E5QFLYpk44NDHDy9DJ0NQoMEP4vVRpVzplbHqgqLDt9PYxOkzO1NhGTl7h6exFPjT/w1a0jEj/UnthlP9P4sIhV1ojXF8mZWVK17o3mYsiWVwqb20dSVEXNkM1lIgzjoQcRE1L2LpHyrAlYmNO4MBJ07dL2btGx65Jz7QQHzElYWIfTlRK1bg9rZpN3r4aQEpCvKYPHC9HzLE+r5wwhH01kYYrdnIQIDIiWV0cRU0XNEEdSFAufXc0kIUNFyxBuKM7p5YaPUgWMkAXN0MRIjQ/sp8rcm4MFishVlomY2QaP0kOGy4RIzUNGS0bQks+FNI7AAAB+UlEQVRo3u2YiVPTQBSHf61EVgStVFHRVhGUS0RA8UJQsQ3iAaVFRIuAHEFB8EZAEP5z3obBbMZJhy7amS3vm0nnZXfzvr2ykynAMEwhCIXC9HuoRMYWcDhUqtYKrZxHypSboyivOHY8cgKVUmBF3aQnqeIUUHVaS3AGZ32C6nPifCx+4WINrEu1JKjD5Sv1aGhsQlOjlqAZV32ClgqBWPwaxa3XIUfQ1t4uaDSiQ3OKbuCmT1DSKQW3EL5dWecKrJ31EBFNwR3cVe6EiEEK7okuSloTFfe70SMeSAEeCi3Bo97HOo8x/4+EB5BUQK+C2iyRo5k/HQtYwIJCvclqZ7Q6nQiaAxawgAV/BOYTdFTteVaSQZPMAhaYIzCfoKPKnO8iFrBg/wLzCTqqzPkuYgELDBAwfyOE3h+6LGCYYsf8d8t8AcNoYf7WN1/AMAcQW4EFRSpgctBH15N+/eefAs+e52og1/TFgHb+wdQQUulMZrjffgmMUPxq9DWVv7GzGLPfYlxuGrqyE5Pvpuzp/AUz1MNU2sasI7s64sZz74EPVDNPRQuy+CNIACwik7+AtvWSTPpp0RN8/gJ8/ZZBFvZ3eIIfjuPkL1imDJ7Axk85ghVgFa4AA8oI1vBLeyl2WSfJhgx+L+8UbA4qtVv7zu9O2j/JwjDMLtte2P/pHBocrAAAAABJRU5ErkJggg==",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend/frames/01.png",
+          "size": 6030,
+          "sha256": "9a8d64151daaf05f835dd1eca8ab3ecdeb7644a281dfe9b49a59afdde9629ebe"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend/frames/02.png",
+          "size": 5771,
+          "sha256": "3f0a95e04aeef448d6e5883c94275aec3431c7ea217f7da2218746ec78de404c"
+        }
+      ]
+    },
+    {
+      "id": "abyssme.ruby-rush",
+      "platform": 51,
+      "version": "1.0.0",
+      "title": "RubyRush",
+      "author": "AbyssME contributors",
+      "license": "MIT",
+      "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush",
+      "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush/RubyRush.jar",
+      "file": "RubyRush.jar",
+      "size": 5258,
+      "sha256": "e502a5f33899927707c3474a872e8fee002e84e1c1a1a67ef947bd895a5dd1c5",
+      "notice": "MIT License\n\nCopyright (c) 2026 AbyssME contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "description": {
+        "en": "Collect six rubies before the blue golem catches you.",
+        "ru": "Собери шесть рубинов и не попадись синему голему.",
+        "de": "Sammle sechs Rubine und entkomm dem blauen Golem.",
+        "es": "Consigue seis rubíes y escapa del gólem azul.",
+        "fr": "Ramasse six rubis et échappe au golem bleu.",
+        "pt-BR": "Pegue seis rubis e fuja do golem azul.",
+        "ja": "青いゴーレムをよけてルビーを6個集めよう。",
+        "zh-CN": "避开蓝色魔像，收集六颗红宝石。"
+      },
+      "delivery": "remote",
+      "thumbnail": "iVBORw0KGgoAAAANSUhEUgAAAGAAAACACAMAAADDApyIAAABblBMVEUNFSqbo6s1PU/z+vsfKDu7kUlAOTN7g45haHazusEeJjkZIDQRGS5IUGBNVWT+wlWEaj9janiutr3x+PmiqrFOVmWHjZjr8vQrM0WrsblgZ3Xn7/Hc4+baqE47NjG+xsyepq6Ij5rP1dlSWWjGztLs8/UlLUDYpk44NDHy+fo9RFW6wceMlJ5+hpEqMkT4vVRpVzqaoamss7rk7O7S2d2lrbSaoqpFPjT/w1a0jEgdJDjFzdElOVP/UnthlP8NFyxP4sIOGi4QIDIQHzEiWVwwgnsxiH8NGS06pJMlYWIfTlRCvKYPHC8nZ2c9rZpN3r4aQEoseXQdSlEcRE1O378MFitK17ojW14+sJ0+r5wiWV0dSFBL2LoULDsgUVY6pZUSJDVAt6Eoa2kfUFZEwKhCu6UXN0MwhH1N3L4bRU4yioFO4MBJ0bURIjQhVlomY2QSKTgaP0kjWl0/sp4bQksZPEYPHjEVLz0aPkkTKDhtKrJtAAABzklEQVRo3u3Vh1PbMBQG8A/UMlNmwyh7Q9kEWjaCAGFDm7BH2WaXAi3w3yObOItwwSpLvvfd2dGTlfeLTr4LQKFQXiNxcfHGJ4uo9XyQ7PkxIaRIRFJyClIdLMVhtDRrfBJVmlT/dGSEAZlZ2fjsZDm5efliH4H6C0NBZqEMUITikKqktAxGQ6CcoSJQV1ZVi/0wGaAGtWE7YKgzgK/1DY3BukkwkkAzWsIAR3Yra3O6XO3GSZt1B/smC3zv7HrkSXePTD8Lcbxw/5dJb2SiTT1pUbQpAqJM9RmJADrNEOBvbxoEECADPPKaxvzuewLCp2wBqB/1z4AAAggggAAlAPpHI4AAAgggwB6A+lH/DNQC+kNDwFsB/refADsfsuLAgylbAOpH/TMggAACCCBACcCeGYhRWwrXr0EenBgC3BFr9HpYFhgZhWdMAON8ApN8Smgc0+Z4ZnZO/wk/+E94wX2Y5wuWgUWOpWUBrIhGq1gD1hEcz9zvcUNc3l/A5pb+1GK2dzy7ewJwg+9rmmYAgbEfcOMAXq5phzg6tg7g5NQP4Ay/gXMExwL4I8YX+g4uxWKf7EGYudJvf0PGwL9rcbvRR9e3gvP8L0GhUJ49d1zOzluG9jgPAAAAAElFTkSuQmCC",
+      "frames": [
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush/frames/01.png",
+          "size": 5488,
+          "sha256": "ddeb9ae388840bfa77044e1f4ff33bc7912d88e28bad7d8d6091ddfc395690a6"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush/frames/02.png",
+          "size": 5494,
+          "sha256": "bbe21f071dd0ff613db417e1371dd41c5e1f8b4f18d95b75ba1b86ee31125c56"
         }
       ]
     }

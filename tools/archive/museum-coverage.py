@@ -18,6 +18,12 @@ INDEX = DIR / 'museum-coverage.json'
 LANGUAGES = {'en', 'ru', 'es', 'de', 'pt-BR', 'ja', 'fr', 'zh-CN'}
 PLANNED = {'native Windows Phone 8': 'Windows Phone 8 native'}
 REPORTS = {
+    '2026-12-12-ten-shelves': (
+        'pypewpew.pew-frog', 'pypewpew.pew-snake', 'abyssme.coral-shift', 'abyssme.firefly',
+        'abyssme.cloud-sort', 'abyssme.harbour-hop', 'abyssme.bloom-loop', 'abyssme.ice-rink',
+        'abyssme.night-vault', 'abyssme.pixel-weave', 'tizenteam.tizen-2048', 'abyssme.comet-line',
+        'abyssme.mole-pop', 'abyssme.three-marks', 'abyssme.star-lift', 'abyssme.pulse-ring',
+        'abyssme.flag-drop', 'abyssme.tile-twins', 'abyssme.brick-bend', 'abyssme.ruby-rush'),
     '2026-12-12-archive-on-demand': (
         'microsoft.memory', 'microsoft.space-destroyer', 'abyssme.dock-push', 'abyssme.switch-rail',
         'abyssme.bat-bay', 'abyssme.gem-trail', 'abyssme.ink-tide', 'abyssme.orbit-stop'),
