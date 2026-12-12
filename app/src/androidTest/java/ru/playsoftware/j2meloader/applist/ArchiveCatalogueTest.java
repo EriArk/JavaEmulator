@@ -158,6 +158,117 @@ public class ArchiveCatalogueTest {
         } finally { Files.deleteIfExists(file.toPath()); }
     }
 
+    // Each test gets a private selection store and content directory. No change to the owner's Museum.
+    private Context museumContext(File dir) {
+        return new ContextWrapper(app) {
+            @Override public File getFilesDir() { return dir; }
+            @Override public android.content.SharedPreferences getSharedPreferences(String key, int mode) {
+                return app.getSharedPreferences("test-" + dir.getName() + "-" + key, mode);
+            }
+        };
+    }
+
+    private static JSONObject stageMaterial(Context context, JSONObject doc) throws Exception {
+        byte[] bytes = doc.toString().getBytes("UTF-8");
+        String hash = String.format(java.util.Locale.ROOT, "%064x",
+                new java.math.BigInteger(1, MessageDigest.getInstance("SHA-256").digest(bytes)));
+        File file = MuseumContent.file(context, hash);
+        Files.createDirectories(file.getParentFile().toPath());
+        Files.write(new File(file.getPath() + ".part").toPath(), bytes);
+        return new JSONObject().put("id", doc.getString("id")).put("title", "Museum")
+                .put("sha256", hash).put("size", bytes.length).put("url", "https://example.invalid/material");
+    }
+
+    private static void installMaterial(Context context, JSONObject record) throws Exception {
+        File target = MuseumContent.file(context, record.getString("sha256"));
+        File file = ArchiveTransfer.fetch(target.getParentFile(), MuseumNote.FILE, record, (done, total) -> true);
+        MuseumContent.validate(context, file, record.getString("id"));
+        MuseumContent.activate(context, record);
+    }
+
+    @Test public void museumDeltaAndRollbackWithoutNetwork() throws Exception {
+        File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "museum-cache").toFile();
+        Context local = museumContext(dir);
+        try {
+            JSONObject tour = new GuidedTours(local).tours.get("tour-01");
+            String original = tour.getJSONObject("title").getString("ru");
+            tour.getJSONObject("title").put("en", "Revision one");
+            JSONObject first = stageMaterial(local, tour);
+            KeyPairGenerator gen = KeyPairGenerator.getInstance("RSA");
+            gen.initialize(2048);
+            KeyPair key = gen.generateKeyPair();
+            JSONObject doc = new JSONObject().put("schemaVersion", 1).put("version", 1)
+                    .put("games", new org.json.JSONArray());
+            ArchiveFeed feed = new ArchiveFeed(new File(dir, "feed"), key.getPublic().getEncoded(), sign(key, doc));
+            assertTrue(feed.accept(sign(key, doc.put("version", 2).put("museum", new org.json.JSONArray().put(first)))));
+            installMaterial(local, feed.current().getJSONArray("museum").getJSONObject(0));
+            assertTrue(MuseumContent.verified(local, first));
+            assertEquals("Revision one", new GuidedTours(museumContext(dir)).tours.get("tour-01").getJSONObject("title").getString("en"));
+            tour.getJSONObject("title").put("en", "Revision two");
+            JSONObject next = stageMaterial(local, tour);
+            assertFalse(MuseumContent.installed(local, next));
+            assertTrue(MuseumContent.installed(local, first));
+            File target = MuseumContent.file(local, next.getString("sha256"));
+            try (RandomAccessFile part = new RandomAccessFile(target.getPath() + ".part", "rw")) { part.write(0); }
+            rejected(() -> installMaterial(local, next));
+            assertTrue(MuseumContent.verified(local, first));
+            installMaterial(local, stageMaterial(local, tour));
+            assertEquals("Revision two", new GuidedTours(local).tours.get("tour-01").getJSONObject("title").getString("en"));
+            try (RandomAccessFile corrupt = new RandomAccessFile(target, "rw")) { corrupt.write(0); }
+            assertFalse(MuseumContent.verified(local, next));
+            assertTrue(MuseumContent.installed(local, first));
+            assertEquals(original, new GuidedTours(local).tours.get("tour-01").getJSONObject("title").getString("ru"));
+            tour.getJSONArray("stops").getJSONObject(1).put("id", "01-01");
+            rejected(() -> installMaterial(local, stageMaterial(local, tour)));
+            assertTrue(MuseumContent.installed(local, first));
+
+            JSONObject extra = new GuidedTours(local).tours.get("tour-01").put("id", "tour-99");
+            org.json.JSONArray stops = extra.getJSONArray("stops");
+            for (int i = 0; i < stops.length(); i++) stops.getJSONObject(i).put("id", "99-0" + (i+1));
+            try (InputStream in = app.getResources().openRawResource(new GuidedTours(local).cover(app, "tour-01"))) {
+                extra.put("cover", Base64.getEncoder().encodeToString(SignedCatalogue.read(in, MuseumContent.LIMIT)));
+            }
+            installMaterial(local, stageMaterial(local, extra));
+            assertTrue(new GuidedTours(museumContext(dir)).tours.containsKey("tour-99"));
+
+            JSONObject card = new JSONObject(ArchiveCatalogue.text(app, "platform-history/java-me.json"));
+            String russian = card.getJSONObject("copy").getJSONObject("ru").getString("article");
+            JSONObject update = new JSONObject().put("id", "card-java-me").put("copy", new JSONObject()
+                    .put("en", new JSONObject().put("headline", "Test").put("article", "Revised article")));
+            installMaterial(local, stageMaterial(local, update));
+            MuseumContent.applyCard(local, card);
+            assertEquals("Revised article", card.getJSONObject("copy").getJSONObject("en").getString("article"));
+            assertEquals(russian, card.getJSONObject("copy").getJSONObject("ru").getString("article"));
+
+            JSONObject photo = card.getJSONObject("photo");
+            try (InputStream in = app.getAssets().open("museum-photos/java-me.jpg")) {
+                photo.put("id", "photo-java-me").put("jpeg", Base64.getEncoder().encodeToString(SignedCatalogue.read(in, MuseumContent.LIMIT)));
+                installMaterial(local, stageMaterial(local, photo));
+                assertEquals(photo.getString("author"), MuseumContent.read(local, "photo-java-me").getString("author"));
+                rejected(() -> installMaterial(local, stageMaterial(local, photo.put("jpeg", "AAAA"))));
+            }
+        } finally {
+            app.deleteSharedPreferences("test-" + dir.getName() + "-museum-notes");
+            erase(dir);
+        }
+    }
+
+    @Test public void captureMaterialSettings() throws Exception {
+        org.junit.Assume.assumeTrue(InstrumentationRegistry.getArguments().getString("museumProof") != null
+                && app.getPackageName().endsWith(".dingoocheck.debug"));
+        android.app.Instrumentation runner = InstrumentationRegistry.getInstrumentation();
+        android.app.Activity host = runner.startActivitySync(ArchiveActivity.intent(app, "museum-downloads")
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            runner.waitForIdleSync();
+            android.os.SystemClock.sleep(1200);
+            android.graphics.Bitmap bitmap = runner.getUiAutomation().takeScreenshot();
+            try (FileOutputStream out = app.openFileOutput("museum-materials.png", Context.MODE_PRIVATE)) {
+                assertTrue(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out));
+            } finally { bitmap.recycle(); }
+        } finally { runner.runOnMainSync(host::finish); runner.waitForIdleSync(); }
+    }
+
     @Test public void optedInDailyChecksFollowTheDownloadNetworkPreference() {
         android.content.SharedPreferences test = app.getSharedPreferences("archive-schedule-test", Context.MODE_PRIVATE);
         android.app.job.JobScheduler scheduler = app.getSystemService(android.app.job.JobScheduler.class);
@@ -177,6 +288,9 @@ public class ArchiveCatalogueTest {
             test.edit().putBoolean("dailyCatalogue", false).commit();
             ArchiveSyncJob.configure(app, test);
             assertNull(scheduler.getPendingJob(ArchiveSyncJob.ID));
+            test.edit().putBoolean("dailyMuseum", true).commit();
+            ArchiveSyncJob.configure(app, test);
+            assertTrue(scheduler.getPendingJob(ArchiveSyncJob.ID).isPeriodic());
         } finally {
             app.deleteSharedPreferences("archive-schedule-test");
             ArchiveSyncJob.configure(app, ArchiveSyncJob.preferences(app));

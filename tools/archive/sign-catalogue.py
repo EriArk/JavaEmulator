@@ -61,7 +61,7 @@ def check_catalogue(catalogue):
         name = exhibit['id']
         if (not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name) or name in exhibit_ids
                 or not exhibit['title'].strip() or type(exhibit['size']) is not int
-                or not 0 < exhibit['size'] <= 262144 or not re.fullmatch(r'[0-9a-f]{64}', exhibit['sha256'])):
+                or not 0 < exhibit['size'] <= 2 * 1024 * 1024 or not re.fullmatch(r'[0-9a-f]{64}', exhibit['sha256'])):
             raise ValueError(f'Invalid exhibit update {name}')
         exhibit_ids.add(name)
         check_https(exhibit['url'])

@@ -43,6 +43,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     private static final String MATERIALS = "museum-downloads";
     private static final String DOWNLOADS = "downloads";
     private ArchiveDownloads downloads;
+    private long museumRevision;
     private final Runnable downloadObserver = this::downloadsChanged;
     private String awaitingDownload;
     private static final int INSTALL_PERMISSION = 2;
@@ -178,7 +179,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             gallery = new MuseumGallery(this, saved, MuseumGallery.Page.EDITION);
             if (saved != null) editionFrame = saved.getInt("editionFrame", -1);
             getOnBackPressedDispatcher().addCallback(this, closeFrame);
-        } else if (modernMuseum || (modern && (TOURS.equals(page) || TOUR.equals(page)))) {
+        } else if (modernMuseum || (modern && TOURS.equals(page)) || (TOUR.equals(page) && (modern || getIntent().hasExtra("routeId")))) {
             gallery = new MuseumGallery(this, saved, modernMuseum ? MuseumGallery.Page.HOME : MuseumGallery.Page.TOURS);
         } else if (modern && (HALLS.equals(page) || REGIONS.equals(page) || EXHIBITS.equals(page))) {
             hallBrowser = true;
@@ -239,6 +240,18 @@ public final class ArchiveActivity extends AppCompatActivity {
             });
             checks.addView(daily);
             root.addView(checks);
+        }
+        if (MATERIALS.equals(page)) {
+            CheckBox automatic = new CheckBox(this);
+            automatic.setText(R.string.archive_daily_museum);
+            automatic.setMinHeight(dp(48));
+            SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+            automatic.setChecked(prefs.getBoolean("dailyMuseum", false));
+            automatic.setOnCheckedChangeListener((button, enabled) -> {
+                prefs.edit().putBoolean("dailyMuseum", enabled).apply();
+                ArchiveSyncJob.configure(this, prefs);
+            });
+            root.addView(automatic);
         }
         if (DOWNLOADS.equals(page)) addNetworkSetting(root);
         busy = new ProgressBar(this);
@@ -311,9 +324,14 @@ public final class ArchiveActivity extends AppCompatActivity {
         worker.execute(() -> {
             try {
                 ArchiveCatalogue data = new ArchiveCatalogue(this);
-                GuidedTours routes = modern && (MUSEUM.equals(page) || TOURS.equals(page) || TOUR.equals(page)) ? new GuidedTours(this) : null;
+                if (MATERIALS.equals(page)) {
+                    for (JSONObject item : data.museum) MuseumContent.verified(this, item);
+                }
+                long revision = MuseumContent.revision(this);
+                GuidedTours routes = gallery != null && (MUSEUM.equals(page) || TOURS.equals(page) || TOUR.equals(page)) ? new GuidedTours(this) : null;
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
+                    museumRevision = revision;
                     guidedTours = routes;
                     catalogue = data;
                     continueUpdateInstall();
@@ -366,20 +384,19 @@ public final class ArchiveActivity extends AppCompatActivity {
                     android.R.drawable.ic_popup_sync, this::refresh);
             List<JSONObject> pending = new ArrayList<>();
             for (JSONObject record : catalogue.museum)
-                if (ArchiveCatalogue.shelf(record.optString("id")) > 0 && !MuseumNote.installed(this, record)) pending.add(record);
+                if (MuseumContent.supported(record.optString("id")) && !MuseumContent.installed(this, record)) pending.add(record);
             if (pending.size() > 1) add(getString(R.string.archive_download), String.valueOf(pending.size()),
                     android.R.drawable.stat_sys_download, () -> {
                         for (JSONObject record : pending) downloads.enqueue(record, ArchiveDownloads.Kind.EXHIBIT);
                         openDownloads();
                     });
             for (JSONObject record : catalogue.museum) {
-                int shelf = ArchiveCatalogue.shelf(record.optString("id"));
-                if (shelf == 0) continue;
-                boolean available = MuseumNote.installed(this, record);
-                String action = getString(available ? R.string.museum_read_note : R.string.archive_download);
+                if (!MuseumContent.supported(record.optString("id"))) continue;
+                boolean available = MuseumContent.installed(this, record);
+                String action = getString(available ? materialAction(record) : R.string.archive_download);
                 add(record.optString("title"), action + " · " + android.text.format.Formatter.formatFileSize(this,
-                        record.optLong("size")), art(shelf), () -> {
-                    if (MuseumNote.installed(this, record)) openNote(record);
+                        record.optLong("size")), materialArt(record), () -> {
+                    if (MuseumContent.installed(this, record)) openMaterial(record);
                     else {
                         downloads.enqueue(record, ArchiveDownloads.Kind.EXHIBIT);
                         openDownloads();
@@ -391,7 +408,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             for (ArchiveDownloads.Item item : downloads.list()) {
                 JSONObject record = ArchiveDownloads.record(catalogue, item);
                 int icon = record == null || item.kind == ArchiveDownloads.Kind.UPDATE ? R.mipmap.ic_launcher :
-                        art(item.kind == ArchiveDownloads.Kind.EXHIBIT ? ArchiveCatalogue.shelf(record.optString("id")) : record.optInt("platform"));
+                        item.kind == ArchiveDownloads.Kind.EXHIBIT ? materialArt(record) : art(record.optInt("platform"));
                 add(item.title, downloadStatus(item), icon, () -> downloadDialog(item));
             }
         } else if (UPDATES.equals(page)) {
@@ -632,7 +649,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (journal.getBoolean(stops.getJSONObject(i).getString("id"), false)) seen++;
         gallery.route(id, () -> startActivityForResult(intent(this, TOUR).putExtra("routeId", id), TOUR_CHILD));
         JSONObject card = new JSONObject().put("id", id).put("title", guidedTours.title(tour))
-                .put("cover", gallery.image(guidedTours.cover(this, id)))
+                .put("cover", tour.has("cover") ? gallery.museumCover(id, tour.getString("cover")) : gallery.image(guidedTours.cover(this, id)))
                 .put("seen", seen).put("count", stops.length());
         JSONObject slot = guidedTours.coverLayout.optJSONObject(id);
         if (showGuide() && slot != null) {
@@ -853,18 +870,37 @@ public final class ArchiveActivity extends AppCompatActivity {
         return getSharedPreferences("museum-journal", MODE_PRIVATE).contains(id);
     }
 
-    private void openNote(JSONObject record) {
-        openExhibit(record, true);
+    private int materialArt(JSONObject record) {
+        int shelf = MuseumContent.shelf(record.optString("id"));
+        return shelf > 0 ? art(shelf) : R.drawable.ic_modern_museum;
     }
 
-    private void openExhibit(JSONObject exhibit) { openExhibit(exhibit, false); }
+    private int materialAction(JSONObject record) {
+        return ArchiveCatalogue.shelf(record.optString("id")) > 0 ? R.string.museum_read_note : R.string.museum_open_action;
+    }
 
-    private void openExhibit(JSONObject exhibit, boolean focusNote) {
+    private void openMaterial(JSONObject record) {
+        String id = record.optString("id");
+        if (id.startsWith("tour-")) {
+            startActivityForResult(intent(this, TOUR).putExtra("routeId", id), TOUR_CHILD);
+        } else {
+            for (JSONObject exhibit : catalogue.exhibits) {
+                if (MuseumContent.shelf(id) == ArchiveCatalogue.shelf(exhibit.optString("id"))) {
+                    openExhibit(exhibit, ArchiveCatalogue.shelf(id) > 0, id.startsWith("photo-"));
+                    return;
+                }
+            }
+        }
+    }
+
+    private void openExhibit(JSONObject exhibit) { openExhibit(exhibit, false, false); }
+
+    private void openExhibit(JSONObject exhibit, boolean focusNote, boolean focusPhoto) {
         String id = exhibit.optString("id");
         int shelf = ArchiveCatalogue.shelf(id);
         getSharedPreferences("museum-journal", MODE_PRIVATE).edit().putLong(id, System.currentTimeMillis()).apply();
         startActivity(new Intent(this, PlatformHistoryActivity.class)
-                .putExtra("shelf", shelf).putExtra("art", art(shelf)).putExtra("fullExhibit", true).putExtra("focusNote", focusNote).putExtra("museumGames",
+                .putExtra("shelf", shelf).putExtra("art", art(shelf)).putExtra("fullExhibit", true).putExtra("focusPhoto", focusPhoto).putExtra("focusNote", focusNote).putExtra("museumGames",
                         catalogue.games.stream().anyMatch(g -> g.optInt("platform") == shelf)));
     }
 
@@ -877,6 +913,11 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (guidedTours != null && museumRevision != MuseumContent.revision(this)) {
+            // A download completed while this route was behind the Archive.
+            recreate();
+            return;
+        }
         if (TOUR.equals(page) || TOURS.equals(page) || JOURNAL.equals(page) || MATERIALS.equals(page)) render();
     }
 
@@ -1047,7 +1088,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                             continueUpdateInstall();
                         });
                 } else if (item.kind == ArchiveDownloads.Kind.EXHIBIT) {
-                    dialog.setPositiveButton(R.string.museum_read_note, (d,w) -> openNote(record));
+                    dialog.setPositiveButton(materialAction(record), (d,w) -> openMaterial(record));
                 } else if (installed != null && external != null && LibraryNavigation.available(record.optInt("platform"))) {
                     dialog.setPositiveButton(ownedGame(record) == null ? R.string.install : R.string.play, (d,w) -> gameAction(record));
                 }

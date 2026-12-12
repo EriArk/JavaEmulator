@@ -27,6 +27,7 @@ final class MuseumGallery extends WebView {
     private final Set<Integer> images = java.util.Collections.newSetFromMap(new ConcurrentHashMap<>());
     private final Map<String,AppItem> gameIcons = new ConcurrentHashMap<>();
     private final Map<String,JSONObject> frameSources = new ConcurrentHashMap<>();
+    private final Map<String,byte[]> museumMedia = new ConcurrentHashMap<>();
     private final Map<String,byte[]> covers = new ConcurrentHashMap<>();
     private String selection;
     private boolean loaded, pad;
@@ -53,6 +54,11 @@ final class MuseumGallery extends WebView {
             @Override public WebResourceResponse shouldInterceptRequest(WebView web, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (local(uri)) {
+                    byte[] media = museumMedia.get(uri.getPath());
+                    if (media != null) {
+                        String type = uri.getPath().endsWith(".jpg") ? "image/jpeg" : "image/webp";
+                        return new WebResourceResponse(type, null, new java.io.ByteArrayInputStream(media));
+                    }
                     byte[] cover = covers.get(uri.getPath());
                     if (cover != null)
                         return new WebResourceResponse("image/png", null, new java.io.ByteArrayInputStream(cover));
@@ -149,6 +155,14 @@ final class MuseumGallery extends WebView {
         return new WebResourceResponse(type, type.startsWith("image/") ? null : "UTF-8", getResources().openRawResource(id));
     }
     int image(int id) { if (id != 0) images.add(id); return id; }
+    String museumCover(String id, String encoded) {
+        String path = "tour/" + id + ".webp";
+        museumMedia.put("/art/" + path, java.util.Base64.getDecoder().decode(encoded));
+        return path;
+    }
+    void museumPhoto(String id, String encoded) {
+        museumMedia.put("/museum-photos/" + id + ".jpg", java.util.Base64.getDecoder().decode(encoded));
+    }
     String cover(JSONObject game) {
         if (game == null || !game.has("thumbnail")) return null;
         String path = "cover/" + game.optString("sha256");

@@ -21,10 +21,15 @@ final class GuidedTours {
     final JSONObject coverLayout;
 
     GuidedTours(Context context) throws IOException, JSONException {
+        this(context, true);
+    }
+
+    GuidedTours(Context context, boolean includeDownloads) throws IOException, JSONException {
         JSONObject catalog = new JSONObject(ArchiveCatalogue.text(context, "guided-tours/catalog.json"));
         coverLayout = new JSONObject(ArchiveCatalogue.text(context, "guided-tours/cover-layout.json"));
         groups = byId(catalog.getJSONArray("groups"));
         tours = byId(catalog.getJSONArray("tours"));
+        if (includeDownloads) MuseumContent.applyTours(context, tours);
         language = PlatformHistoryActivity.language(context, catalog.getJSONArray("groups")
                 .getJSONObject(0).getJSONObject("title"));
     }

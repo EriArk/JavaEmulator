@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Museum downloads (2026-12-12)
+
+**Unreleased source and local combined Retroid tester.** Archive → Museum content can update individual articles, credited photographs and guided tours with cover art. New tours can join existing groups. The daily Museum download setting is optional and off by default. Reviewed packages still require a signed catalogue update. No new public offers or APKs were published in this check. See [verification and limits](checks/2026-12-12-museum-sync.md) and the [publisher instructions](../archive/packages/README.md).
+
 ## Illustrated Museum tours (2026-12-12)
 
 [Showcase A](checks/2026-12-12-tours.md) now covers all 36 Modern Museum tours and their 216 stops. Each tour has an illustrated scene with changing light and an optional guide. Select a device to visit its exhibit, or page through the original stories with a swipe or L1/R1. The [Japan pilot](checks/2026-12-12-japan.md) was the design reference. Available in source and a local combined Retroid tester only. No public APK change.

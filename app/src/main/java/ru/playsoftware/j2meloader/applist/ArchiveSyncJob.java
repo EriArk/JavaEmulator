@@ -18,7 +18,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
-/** Checks signed offers without downloading games, updates or individual museum articles. */
+/** Daily signed offers and optional Museum downloads. Games and APKs remain manual. */
 public final class ArchiveSyncJob extends JobService {
     static final int ID = 0x415243;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -26,9 +26,13 @@ public final class ArchiveSyncJob extends JobService {
     private JobParameters running;
     private Future<?> task;
 
+    private static boolean enabled(SharedPreferences prefs) {
+        return prefs.getBoolean("dailyCatalogue", false) || prefs.getBoolean("dailyMuseum", false);
+    }
+
     static void configure(Context context, SharedPreferences prefs) {
         JobScheduler scheduler = context.getSystemService(JobScheduler.class);
-        if (!prefs.getBoolean("dailyCatalogue", false)) {
+        if (!enabled(prefs)) {
             scheduler.cancel(ID);
             return;
         }
@@ -49,15 +53,28 @@ public final class ArchiveSyncJob extends JobService {
 
     @Override public boolean onStartJob(JobParameters params) {
         SharedPreferences prefs = preferences(this);
-        if (!prefs.getBoolean("dailyCatalogue", false)) return false;
+        if (!enabled(prefs)) return false;
         running = params;
         task = worker.submit(() -> {
             try {
                 new ArchiveFeed(this).refresh();
                 prefs.edit().putLong("lastCatalogueCheck", System.currentTimeMillis()).apply();
             } catch (IOException e) { Log.i("Archive", "Scheduled public catalogue check unavailable"); }
+            if (!Thread.currentThread().isInterrupted() && prefs.getBoolean("dailyMuseum", false)) {
+                try {
+                    ArchiveDownloads downloads = ArchiveDownloads.get(this, prefs);
+                    for (org.json.JSONObject item : new ArchiveCatalogue(this).museum) {
+                        if (Thread.currentThread().isInterrupted() || !prefs.getBoolean("dailyMuseum", false)) break;
+                        if (MuseumContent.supported(item.optString("id")) && !MuseumContent.verified(this, item))
+                            downloads.offerMuseum(item);
+                    }
+                } catch (IOException | org.json.JSONException e) {
+                    Log.i("Archive", "Scheduled Museum refresh unavailable", e);
+                }
+            }
             String endpoint = prefs.getString("testerFeedUrl", "");
-            if (!Thread.currentThread().isInterrupted() && getPackageName().endsWith(".dingoocheck.debug")
+            if (!Thread.currentThread().isInterrupted() && prefs.getBoolean("dailyCatalogue", false)
+                    && getPackageName().endsWith(".dingoocheck.debug")
                     && prefs.getBoolean("testerUpdates", true) && !endpoint.isEmpty()) {
                 try {
                     ArchiveFeed.tester(this).refresh(new URL(endpoint));

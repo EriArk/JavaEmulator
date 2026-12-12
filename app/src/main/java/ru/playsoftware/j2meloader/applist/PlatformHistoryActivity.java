@@ -66,10 +66,11 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         if (cardId == null) { finish(); return; }
         try {
             card = read(cardId);
+            MuseumContent.applyCard(this, card);
             JSONObject glossary = read("localization");
             String language = language(this, glossary.getJSONObject("labels"));
             labels = glossary.getJSONObject("labels").getJSONObject(language);
-            if (modern && getIntent().getBooleanExtra("fullExhibit", false)) {
+            if ((modern && getIntent().getBooleanExtra("fullExhibit", false)) || getIntent().getBooleanExtra("focusPhoto", false)) {
                 showExhibit(art, shelf, glossary, language, state);
             } else {
                 setContentView(layout(art, glossary, language));
@@ -232,7 +233,16 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         String article = copy.getString("article");
         String note = MuseumNote.localized(this, card.getString("id"), lang);
         boolean openNote = getIntent().getBooleanExtra("focusNote", false) && note != null;
-        section = state == null ? (openNote ? "history" : "overview") : state.getString("section", "overview");
+        String initial = getIntent().getBooleanExtra("focusPhoto", false) ? "gallery" : openNote ? "history" : "overview";
+        section = state == null ? initial : state.getString("section", "overview");
+        String id = card.getString("id");
+        JSONObject replacement = MuseumContent.read(this, "photo-" + id);
+        if (replacement != null) {
+            exhibit.museumPhoto(id, replacement.getString("jpeg"));
+            card.put("photo", new JSONObject().put("file", id + ".jpg")
+                    .put("author", replacement.getString("author")).put("license", replacement.getString("license"))
+                    .put("source", replacement.getString("source")));
+        }
         JSONObject photo = card.optJSONObject("photo");
         if (photo != null) exhibit.route("photo-source", () -> openLink(photo.optString("source")));
         JSONObject data = new JSONObject().put("device", card.getString("device")).put("art", exhibit.image(art))

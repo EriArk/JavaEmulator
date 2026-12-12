@@ -129,6 +129,11 @@ final class ArchiveDownloads {
     synchronized List<Item> list() { return new ArrayList<>(items.values()); }
     synchronized Item find(String key) { return items.get(key); }
 
+    synchronized void offerMuseum(JSONObject record) {
+        Item old = items.get("exhibit:" + record.optString("sha256"));
+        if (old == null || old.state != State.PAUSED) enqueue(record, Kind.EXHIBIT);
+    }
+
     synchronized Item enqueue(JSONObject record, Kind kind) {
         String hash = record.optString("sha256");
         Item item = items.get((kind.name().toLowerCase(java.util.Locale.ROOT) + ":") + hash);
@@ -139,7 +144,7 @@ final class ArchiveDownloads {
             items.put(item.key, item);
         } else if (item.state != State.PAUSED && item.state != State.FAILED
                 && !(item.state == State.READY && (!item.file(app).isFile()
-                || kind == Kind.EXHIBIT && !MuseumNote.installed(app, record)))) return item;
+                || kind == Kind.EXHIBIT && !MuseumContent.installed(app, record)))) return item;
         schedule(item);
         return item;
     }
@@ -237,12 +242,19 @@ final class ArchiveDownloads {
             };
             if (item.kind != Kind.GAME) {
                 File file = ArchiveTransfer.fetch(item.folder(app), item.name, record, progress);
-                if (item.kind == Kind.EXHIBIT) MuseumNote.read(file, record.getString("id"));
+                if (item.kind == Kind.EXHIBIT) MuseumContent.validate(app, file, record.getString("id"));
             }
             else catalogue.prepare(app, record, progress);
             synchronized (this) {
                 if (item.generation != attempt) return;
-                if (item.kind == Kind.EXHIBIT) MuseumNote.activate(app, record);
+                if (item.kind == Kind.EXHIBIT) {
+                    // A refresh can supersede an item while its transfer is in flight.
+                    synchronized (ArchiveFeed.class) {
+                        if (record(new ArchiveCatalogue(app), item) == null)
+                            throw new IOException(app.getString(R.string.download_unavailable));
+                        MuseumContent.activate(app, record);
+                    }
+                }
                 item.done = item.size;
                 item.state = State.READY;
                 persist();

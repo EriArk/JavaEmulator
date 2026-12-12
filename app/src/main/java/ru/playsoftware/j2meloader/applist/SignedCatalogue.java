@@ -75,7 +75,7 @@ final class SignedCatalogue {
                 URI address = URI.create(exhibit.getString("url"));
                 if (!exhibitIds.add(id) || !id.matches("[a-z0-9]+(?:-[a-z0-9]+)*")
                         || exhibit.getString("title").trim().isEmpty()
-                        || exhibit.getLong("size") < 1 || exhibit.getLong("size") > MuseumNote.LIMIT
+                        || exhibit.getLong("size") < 1 || exhibit.getLong("size") > MuseumContent.LIMIT
                         || !exhibit.getString("sha256").matches("[0-9a-f]{64}")
                         || !"https".equals(address.getScheme()) || address.getHost() == null || address.getUserInfo() != null)
                     throw new IOException("Invalid exhibit update");

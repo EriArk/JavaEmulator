@@ -27,9 +27,30 @@ Update candidate statuses, capture two frames per package and add device evidenc
 
 The envelope fields are key (SHA-256 of the DER-encoded SubjectPublicKeyInfo), payload (base64 of the exact JSON bytes) and signature (base64 RSA PKCS#1 v1.5/SHA-256 over those bytes). Schema 1 uses a monotonically increasing version. The client rejects rollback, conflicting equal revisions and unknown signing keys. Failed refreshes retain the previously accepted file, with a bundled fallback if the local cache becomes unreadable. Removing an item from discovery leaves installed copies and saves alone.
 
-## Museum text updates
+## Museum updates
 
-Each optional `museum` entry identifies one bundled exhibit by shelf ID and supplies its title, HTTPS artifact URL, size and SHA-256. Publish the article at an immutable URL before adding its digest to the next signed revision. The article is a UTF-8 JSON object with the matching `id` and a `notes` map of locale to plain text. English is the fallback. Each file is limited to 256 KiB. Include only changed or new material for that exhibit. A revised article replaces the previous note after verification, with the built-in history always available.
+Each item in the signed `museum` list names an independent JSON object. The record contains `id`, `title`, immutable HTTPS `url`, byte `size` and lowercase `sha256`. The ID in the object must match the record. The Android client reads only local files and packaged resources when browsing.
+
+| ID example | Contents |
+| --- | --- |
+| `playdate` | Existing format for an extra exhibit note. The `notes` map contains localized plain text with an English fallback. Limit 256 KiB. |
+| `card-java-me` | The `copy` map contains localized `headline` and `article` text. Optional `sources` replaces the source links. Device identity and specifications stay with the app. |
+| `photo-doja` | One gallery photograph with base64 `jpeg`, `author`, `license` and HTTPS `source`. The photo and its credit change together. |
+| `tour-07` | A route in an existing group with a localized title, stable stop IDs, narration, sources and one to three known exhibits per stop. Keep the IDs of all bundled stops for the journal. Supply a base64 3:2 WebP `cover` for a new tour. Existing tours use their packaged cover if omitted. |
+
+Card, tour and photo files are limited to 2 MiB each including any embedded image. Images are limited to 4 megapixels and 4096 pixels on either axis. Use reviewed credits and editorial text. Missing translations fall back to the bundled language for matching entries, then English. A new route uses the shared scenery until a custom panorama is added to the app.
+
+Export only the changed objects from the repository sources. Example commands from the checkout root follow.
+
+```sh
+python3 tools/archive/museum-material.py card-java-me build/museum
+python3 tools/archive/museum-material.py photo-doja build/museum
+python3 tools/archive/museum-material.py tour-07 build/museum --cover app/src/main/res/drawable-nodpi/museum_tour_07.webp
+```
+
+Publish each reviewed file first, then rerun its command with `--url` and the pinned address. Verify the remote bytes and insert or replace the printed record in the next catalogue. Keep unchanged offers so new installations can find them. Increase the catalogue revision and use the normal signing and promotion procedure. If the same material previously shipped with a downloaded cover or translation, keep that content in its replacement. Removing an offer does not delete an owner's downloaded copy.
+
+Archive → Museum content checks the catalogue manually and offers single or batch downloads. The separate daily Museum switch is off by default. Enabling it schedules a network-constrained catalogue check and queues missing or changed objects through the existing transfer manager. Paused transfers stay paused. Games and app updates still require user action. Transfers stage by digest, verify before activation and retain the prior selection for recovery. An interrupted download leaves the current selection in place. A damaged active object falls back to the previous valid object or the APK baseline.
 
 ## Serving a catalogue
 

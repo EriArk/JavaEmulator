@@ -96,5 +96,6 @@
     <string name="museum_guide_label">Guide du musée</string>
     <string name="museum_guide_hint">Explorez les appareils par famille ou par décennie, ou choisissez une visite à lire. Votre progression est conservée à la sortie.</string>
     <string name="archive_tester_feed">Catalogue de test</string>
+    <string name="archive_daily_museum">Télécharger chaque jour les mises à jour du musée</string>
     <string name="archive_daily_check">Vérifier chaque jour</string>
 </resources>

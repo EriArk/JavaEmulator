@@ -96,5 +96,6 @@
     <string name="museum_guide_label">博物馆向导</string>
     <string name="museum_guide_hint">在展厅按设备类别浏览，在时间线上按年代查找，或选择导览阅读故事。离开时会保存阅读进度。</string>
     <string name="archive_tester_feed">测试版更新源</string>
+    <string name="archive_daily_museum">每天下载博物馆更新</string>
     <string name="archive_daily_check">每天检查</string>
 </resources>

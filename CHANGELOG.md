@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Update Museum material independently of the APK
+
+**Unreleased source and local Retroid tester.** Readers can download changed articles, photographs and tours individually or together through the Archive. Optional daily downloads follow the existing network preference. Invalid updates leave the previous material available offline. Existing tours keep their bookmarked stop identifiers and bundled translations fill gaps. [Checks and screenshots](docs/checks/2026-12-12-museum-sync.md).
+
 ## 2026-12-12 — Illustrated routes throughout the Modern Museum
 
 **Unreleased source and local Retroid tester.** All 36 tours now use the illustrated reader from the [Japan pilot](docs/checks/2026-12-12-japan.md). The 35 new panoramas range from Seoul at sunrise to a circuit board workshop. Each of the 216 stops keeps its original text. Devices open individually, including on pages with two or three exhibits. [Screenshots and checks](docs/checks/2026-12-12-tours.md).
