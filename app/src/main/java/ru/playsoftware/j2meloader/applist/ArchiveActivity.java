@@ -1226,6 +1226,16 @@ public final class ArchiveActivity extends AppCompatActivity {
     static int gameArtwork(Context context, JSONObject game, int shelf) {
         switch (game.optString("id")) {
             case "agneay.lost-keep": return R.drawable.archive_lost_keep;
+            case "abyssme.sky-drop": return R.drawable.archive_sky_drop;
+            case "abyssme.step-tower": return R.drawable.archive_step_tower;
+            case "abyssme.lamp-grid": return R.drawable.archive_lamp_grid;
+            case "abyssme.moon-vault": return R.drawable.archive_moon_vault;
+            case "abyssme.prism-pass": return R.drawable.archive_prism_pass;
+            case "abyssme.petal-pairs": return R.drawable.archive_petal_pairs;
+            case "abyssme.tide-lock": return R.drawable.archive_tide_lock;
+            case "abyssme.sun-dial": return R.drawable.archive_sun_dial;
+            case "makerclass.picoracer": return R.drawable.archive_picoracer;
+            case "makerclass.picowing": return R.drawable.archive_picowing;
             case "tinycircuits.annelid": return R.drawable.archive_annelid;
             case "abyssme.beacon-run": return R.drawable.archive_beacon_run;
             case "agneay.retro-snake": return R.drawable.archive_retro_snake;

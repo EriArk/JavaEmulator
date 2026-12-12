@@ -17,8 +17,15 @@ DIR = ROOT / 'archive/packages'
 INDEX = DIR / 'museum-coverage.json'
 LANGUAGES = {'en', 'ru', 'es', 'de', 'pt-BR', 'ja', 'fr', 'zh-CN'}
 PLANNED = {'native Windows Phone 8': 'Windows Phone 8 native'}
-HISTORY = 'docs/checks/2026-12-11-edition-galleries.md'
-EVIDENCE = 'docs/checks/2026-12-12-museum-games.md'
+REPORTS = {
+    '2026-12-11-edition-galleries': ('netpress.sudoku-j2me', 'beepydev.donut-clicker', 'abyssme.pocket-lights'),
+    '2026-12-12-museum-games': ('agneay.retro-snake', 'agneay.lost-keep', 'abyssme.beacon-run', 'tinycircuits.annelid'),
+    '2026-12-12-portable-arcade': (
+        'abyssme.sky-drop', 'abyssme.step-tower', 'abyssme.lamp-grid', 'abyssme.moon-vault',
+        'abyssme.prism-pass', 'abyssme.petal-pairs', 'abyssme.sun-dial', 'abyssme.tide-lock',
+        'makerclass.picoracer', 'makerclass.picowing'),
+}
+EVIDENCE = {key: f'docs/checks/{report}.md' for report, ids in REPORTS.items() for key in ids}
 
 
 def coverage():
@@ -66,8 +73,7 @@ def coverage():
             raise ValueError('Package mismatch ' + game['id'])
         row = {k: game[k] for k in ('id', 'title', 'author', 'version', 'license', 'source',
                                     'url', 'file', 'size', 'sha256')}
-        original = game['id'] in {'netpress.sudoku-j2me', 'beepydev.donut-clicker', 'abyssme.pocket-lights'}
-        row['evidence'] = HISTORY if original else EVIDENCE
+        row['evidence'] = EVIDENCE[game['id']]
         if not (ROOT / row['evidence']).is_file():
             raise ValueError('Missing device report for ' + game['id'])
         row['screenshots'] = frames

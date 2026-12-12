@@ -39,6 +39,22 @@ public class ArchiveCatalogueTest {
         }
     }
 
+    @Test public void portableShelvesHaveTwoLocalizedEditionsEach() throws Exception {
+        org.json.JSONArray games = new ArchiveCatalogue(app).feed.baseline.getJSONArray("games");
+        for (int shelf : new int[]{25, 26, 27, 44, 46}) {
+            java.util.Set<String> editions = new java.util.HashSet<>();
+            for (int i = 0; i < games.length(); i++) {
+                JSONObject game = games.getJSONObject(i);
+                if (game.getInt("platform") != shelf) continue;
+                editions.add(game.getString("sha256"));
+                JSONObject text = game.getJSONObject("description");
+                for (String lang : new String[]{"en", "ru", "de", "es", "fr", "pt-BR", "ja", "zh-CN"})
+                    assertFalse(game.getString("id") + " " + lang, text.getString(lang).trim().isEmpty());
+            }
+            assertTrue("shelf " + shelf, editions.size() >= 2);
+        }
+    }
+
     @Test public void signedMuseumEditionsMatchDeliveryAndGalleries() throws Exception {
         ArchiveCatalogue catalogue = new ArchiveCatalogue(app);
         org.json.JSONArray games = catalogue.feed.baseline.getJSONArray("games");

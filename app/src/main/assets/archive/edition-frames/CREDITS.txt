@@ -25,3 +25,9 @@ Tiny Annelid — Mason Watmough for TinyCircuits, GPL-3.0-or-later.
 tinycircuits.annelid. Thumbnail enlarged from the title screen.
 Beacon Run 1.0.0 — AbyssME contributors, copyright 2026, MIT.
 abyssme.beacon-run. Thumbnail cropped from the running game.
+
+Portable arcade captures and thumbnails from Retroid Pocket Classic, 2026-12-12.
+SkyDrop, StepTower, LampGrid, MoonVault, PrismPass, PetalPairs, SunDial and TideLock
+— copyright 2026 AbyssME contributors, MIT.
+PicoRacer and Pico Wing — Vladimir Smitka (Maker Class), MIT, with CC0 graphics
+from Kenney's Racing Pack and Pixel Shmup. Full notices in archive/<id>/LICENSE.

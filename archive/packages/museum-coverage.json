@@ -1,7 +1,7 @@
 {
   "publicReference": "v0.9.0-beta.6",
-  "revision": 9,
-  "baselineSha256": "ec8e3d4be48fcdedb02a2585373ecc6ba329e65e5aaea5984b47d9247dfca8ca",
+  "revision": 10,
+  "baselineSha256": "4f1d35377d30ca216ac5a14ea08b3f25926a813d91381012bf6f50312fafa611",
   "platforms": [
     {
       "key": "1",
@@ -562,9 +562,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.sky-drop",
+          "title": "SkyDrop",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sky-drop",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sky-drop/SkyDrop.hex",
+          "file": "SkyDrop.hex",
+          "size": 6031,
+          "sha256": "546a9d4bb42ec1d6090afa59eac6fe7126a72848d8fe3feef954b60f6a4379d5",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/546a9d4bb42ec1d6090afa59eac6fe7126a72848d8fe3feef954b60f6a4379d5/01.png",
+            "app/src/main/assets/archive/edition-frames/546a9d4bb42ec1d6090afa59eac6fe7126a72848d8fe3feef954b60f6a4379d5/02.png"
+          ],
+          "grant": "archive/games/sky-drop/LICENSE",
+          "delivery": "bundled"
+        },
+        {
+          "id": "abyssme.step-tower",
+          "title": "StepTower",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/step-tower",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/step-tower/StepTower.hex",
+          "file": "StepTower.hex",
+          "size": 5152,
+          "sha256": "6e22054c0b5d153af943c6b72bcb4618ff5c825c8787e4a939c8ce2d94282867",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/6e22054c0b5d153af943c6b72bcb4618ff5c825c8787e4a939c8ce2d94282867/01.png",
+            "app/src/main/assets/archive/edition-frames/6e22054c0b5d153af943c6b72bcb4618ff5c825c8787e4a939c8ce2d94282867/02.png"
+          ],
+          "grant": "archive/games/step-tower/LICENSE",
+          "delivery": "bundled"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L139",
       "unresolved": [
         "C: ArduGolf",
@@ -581,9 +620,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.lamp-grid",
+          "title": "LampGrid",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/lamp-grid",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/lamp-grid/LampGrid.hex",
+          "file": "LampGrid.hex",
+          "size": 5025,
+          "sha256": "ffc3f60b9e332e4e9bd6f064e0df4ce318de3530b1cac421385cfe79e0fa4c23",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/ffc3f60b9e332e4e9bd6f064e0df4ce318de3530b1cac421385cfe79e0fa4c23/01.png",
+            "app/src/main/assets/archive/edition-frames/ffc3f60b9e332e4e9bd6f064e0df4ce318de3530b1cac421385cfe79e0fa4c23/02.png"
+          ],
+          "grant": "archive/games/lamp-grid/LICENSE",
+          "delivery": "bundled"
+        },
+        {
+          "id": "abyssme.moon-vault",
+          "title": "MoonVault",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/moon-vault",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/moon-vault/MoonVault.hex",
+          "file": "MoonVault.hex",
+          "size": 4661,
+          "sha256": "fc3fb80caa3aef0a9f6735112181bdc7eb2d50684d120d48e3a1e65c924d5ea6",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/fc3fb80caa3aef0a9f6735112181bdc7eb2d50684d120d48e3a1e65c924d5ea6/01.png",
+            "app/src/main/assets/archive/edition-frames/fc3fb80caa3aef0a9f6735112181bdc7eb2d50684d120d48e3a1e65c924d5ea6/02.png"
+          ],
+          "grant": "archive/games/moon-vault/LICENSE",
+          "delivery": "bundled"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L140",
       "unresolved": [
         "C: Bomber",
@@ -600,9 +678,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.prism-pass",
+          "title": "PrismPass",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/prism-pass",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/prism-pass/PrismPass.bin",
+          "file": "PrismPass.bin",
+          "size": 1378,
+          "sha256": "3cab9d18e596e609916f98d199d06f29871afaf9b1a25f4c8ff5f5d00fbdb1a8",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/3cab9d18e596e609916f98d199d06f29871afaf9b1a25f4c8ff5f5d00fbdb1a8/01.png",
+            "app/src/main/assets/archive/edition-frames/3cab9d18e596e609916f98d199d06f29871afaf9b1a25f4c8ff5f5d00fbdb1a8/02.png"
+          ],
+          "grant": "archive/games/prism-pass/LICENSE",
+          "delivery": "bundled"
+        },
+        {
+          "id": "abyssme.petal-pairs",
+          "title": "PetalPairs",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/petal-pairs",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/petal-pairs/PetalPairs.bin",
+          "file": "PetalPairs.bin",
+          "size": 1502,
+          "sha256": "c4f73698a5823666222977098ae96f09addd6a43ce56c04ee6c2d093d524429a",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/c4f73698a5823666222977098ae96f09addd6a43ce56c04ee6c2d093d524429a/01.png",
+            "app/src/main/assets/archive/edition-frames/c4f73698a5823666222977098ae96f09addd6a43ce56c04ee6c2d093d524429a/02.png"
+          ],
+          "grant": "archive/games/petal-pairs/LICENSE",
+          "delivery": "bundled"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L141",
       "unresolved": [
         "C: [MicroCity](https://github.com/jhhoward/MicroCity-Pokitto)",
@@ -962,9 +1079,48 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "abyssme.tide-lock",
+          "title": "TideLock",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/tide-lock",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/tide-lock/tide-lock.pdx.zip",
+          "file": "tide-lock.pdx.zip",
+          "size": 1530,
+          "sha256": "8bc06c714242530dd977b3d9f5ed53620c1e1114fabb68b176ba4fc4f42645d4",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/8bc06c714242530dd977b3d9f5ed53620c1e1114fabb68b176ba4fc4f42645d4/01.png",
+            "app/src/main/assets/archive/edition-frames/8bc06c714242530dd977b3d9f5ed53620c1e1114fabb68b176ba4fc4f42645d4/02.png"
+          ],
+          "grant": "archive/games/tide-lock/LICENSE",
+          "delivery": "bundled"
+        },
+        {
+          "id": "abyssme.sun-dial",
+          "title": "SunDial",
+          "author": "AbyssME contributors",
+          "version": "1.0.0",
+          "license": "MIT",
+          "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sun-dial",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sun-dial/sun-dial.pdx.zip",
+          "file": "sun-dial.pdx.zip",
+          "size": 1385,
+          "sha256": "ef9d440cca3b1b2fe3a3b0ec3ba4c239984f3b02d71136e400b2afef3086cfcd",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/ef9d440cca3b1b2fe3a3b0ec3ba4c239984f3b02d71136e400b2afef3086cfcd/01.png",
+            "app/src/main/assets/archive/edition-frames/ef9d440cca3b1b2fe3a3b0ec3ba4c239984f3b02d71136e400b2afef3086cfcd/02.png"
+          ],
+          "grant": "archive/games/sun-dial/LICENSE",
+          "delivery": "bundled"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L103",
       "unresolved": [
         "C: [Root Bear developer/exhibit lead](../museum/playdate/crank.json)",
@@ -1001,17 +1157,55 @@
       "arm64": true,
       "armv7": false,
       "tester": true,
-      "titles": 0,
-      "needed": 2,
-      "editions": [],
+      "titles": 2,
+      "needed": 0,
+      "editions": [
+        {
+          "id": "makerclass.picoracer",
+          "title": "PicoRacer",
+          "author": "Vladimir Smitka / Maker Class",
+          "version": "11c4a657f649",
+          "license": "MIT",
+          "source": "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picoracer",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/picoracer/PicoRacer.zip",
+          "file": "PicoRacer.zip",
+          "size": 14668,
+          "sha256": "3dc84c43089127e92b04094b6c94c48aed282ce5291b425483e04c0d4f9cc93f",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/3dc84c43089127e92b04094b6c94c48aed282ce5291b425483e04c0d4f9cc93f/01.png",
+            "app/src/main/assets/archive/edition-frames/3dc84c43089127e92b04094b6c94c48aed282ce5291b425483e04c0d4f9cc93f/02.png"
+          ],
+          "grant": "archive/games/picoracer/LICENSE",
+          "delivery": "bundled"
+        },
+        {
+          "id": "makerclass.picowing",
+          "title": "Pico Wing",
+          "author": "Vladimir Smitka / Maker Class",
+          "version": "11c4a657f649",
+          "license": "MIT",
+          "source": "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picowing",
+          "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/picowing/PicoWing.zip",
+          "file": "PicoWing.zip",
+          "size": 16520,
+          "sha256": "e03ce021f68c3051f4fedf444dcdbfad5a809c3ce113019319e18eb5fbb27d73",
+          "evidence": "docs/checks/2026-12-12-portable-arcade.md",
+          "screenshots": [
+            "app/src/main/assets/archive/edition-frames/e03ce021f68c3051f4fedf444dcdbfad5a809c3ce113019319e18eb5fbb27d73/01.png",
+            "app/src/main/assets/archive/edition-frames/e03ce021f68c3051f4fedf444dcdbfad5a809c3ce113019319e18eb5fbb27d73/02.png"
+          ],
+          "grant": "archive/games/picowing/LICENSE",
+          "delivery": "bundled"
+        }
+      ],
       "candidates": "MUSEUM_GAME_CANDIDATES.md#L147",
       "unresolved": [
-        "L: PicoRacer / PicoWing ([MIT picogame source](https://github.com/MakerClassCZ/picogame/tree/11c4a657f649))",
         "C: DinoRun / Pixel Snake ([author tree](https://github.com/Pajenicko/Picopad))"
       ],
       "system": "bundled",
       "dependency": "picogame playground r026 VM; exact JS/WASM SHA-256 and board helper pins in engine record; verify provenance per VM update",
-      "nextAction": "Check each source and asset grant. [CircuitPython tests](../../docs/checks/2026-12-10-picopad-circuitpython.md). Prefer two genres and demonstrate both runtime paths."
+      "nextAction": "Check the remaining CircuitPython leads and their art grants. [CircuitPython tests](../../docs/checks/2026-12-10-picopad-circuitpython.md). Prefer two genres and demonstrate both runtime paths."
     },
     {
       "key": "47",
@@ -1970,9 +2164,9 @@
   ],
   "arm64": {
     "shelves": 59,
-    "atLeastTwo": 3,
-    "editions": 7,
-    "needed": 112
+    "atLeastTwo": 8,
+    "editions": 17,
+    "needed": 102
   },
   "armv7": {
     "shelves": 2,
@@ -1982,14 +2176,14 @@
   },
   "tester": {
     "shelves": 90,
-    "atLeastTwo": 3,
-    "editions": 7,
-    "needed": 174
+    "atLeastTwo": 8,
+    "editions": 17,
+    "needed": 164
   },
   "roadmap": {
     "shelves": 96,
-    "atLeastTwo": 3,
-    "editions": 7,
-    "needed": 186
+    "atLeastTwo": 8,
+    "editions": 17,
+    "needed": 176
   }
 }

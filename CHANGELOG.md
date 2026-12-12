@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Ten more games for five Museum exhibits
+
+**Public source and local tester.** Play SkyDrop and StepTower on Arduboy, LampGrid and MoonVault on Gamebuino Classic, PrismPass and PetalPairs on Pokitto, and TideLock and SunDial with the Playdate crank through CrankLab. PicoPad includes PicoRacer and Pico Wing by Maker Class. Each game has two captures and a description in eight languages. Older PicoPad installs now match the signed ZIP by content. PicoPad and Thumby Color declare UTF-8 for their loading screens. [Retroid checks and limits](docs/checks/2026-12-12-portable-arcade.md).
+
 ## 2026-12-12 — Four more playable Museum editions
 
 **Public source and local tester.** Install Retro Snake and Lost Keep from Nokia 6230, Beacon Run from Nokia 8110 4G and Tiny Annelid from Original Thumby. Each has a credited gallery and descriptions in eight languages. The signed catalogue can offer an on-demand download alongside bundled games. The shared handheld screen keeps focus when switching from touch to directional input so the first direction reaches the game. See [Retroid checks and coverage limits](docs/checks/2026-12-12-museum-games.md).

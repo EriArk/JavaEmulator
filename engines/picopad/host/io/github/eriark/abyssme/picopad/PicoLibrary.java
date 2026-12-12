@@ -14,6 +14,26 @@ import ru.playsoftware.j2meloader.util.IOUtils;
 
 public final class PicoLibrary extends ThumbyLibrary {
     public PicoLibrary() { super("picopad", true, PicoActivity.class); }
+    private static final android.util.LruCache<String, String> legacyDigests = new android.util.LruCache<>(128);
+
+    @Override protected String archiveDigest(File directory, Properties info) {
+        String hash = super.archiveDigest(directory, info);
+        if (hash != null || !"game.zip".equals(filename(info))) return hash;
+        // Legacy installs retained the ZIP, but their directory ID also included its name.
+        File zip = new File(directory, filename(info));
+        if (!zip.isFile()) return null;
+        String key = zip.getAbsolutePath() + ":" + zip.lastModified() + ":" + zip.length();
+        String cached = legacyDigests.get(key);
+        if (cached != null) return cached;
+        try {
+            hash = ru.playsoftware.j2meloader.catalog.SourceIdentity.sha256(zip);
+            legacyDigests.put(key, hash);
+            return hash;
+        } catch (IOException unavailable) {
+            return null;
+        }
+    }
+
     @Override protected String inspect(Context context, File file, String name, Properties info) throws IOException {
         String id = super.inspect(context, file, name, info);
         try (ZipFile zip = new ZipFile(file)) {
