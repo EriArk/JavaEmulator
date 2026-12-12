@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Modern menus and prompts (2026-12-12)
+
+**Unreleased source and local Retroid tester.** [Shared menus and confirmations](checks/2026-12-12-modern-popups.md) use Modern colors and line icons. Engine processes receive the active layout with the palette. The Classic menu and guest rendering paths remain separate.
+
 ## Appearance and background choices (2026-12-12)
 
 **Unreleased source and local Retroid tester.** [Appearance settings](checks/2026-12-12-visual-themes.md) offer nine palettes, including Lavender, Midnight and Porcelain. Modern shows previews for the palettes and all seven existing background choices. Classic remains independently selectable with the original settings layout. No release or default change.

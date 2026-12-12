@@ -12,6 +12,9 @@ public final class InterfaceLayout {
     private InterfaceLayout() {}
 
     public static String selected(Context context) {
+        // Engine processes receive the main process choice with the palette.
+        String engine = ru.playsoftware.j2meloader.util.AppearanceContext.engineLayout();
+        if (engine != null) return engine;
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         String value = prefs.getString(KEY, null);
         if (value != null) return value;

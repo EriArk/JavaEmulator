@@ -3,6 +3,7 @@ package ru.playsoftware.j2meloader.ui;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.util.TypedValue;
+import androidx.core.graphics.ColorUtils;
 import android.view.ContextThemeWrapper;
 import ru.playsoftware.j2meloader.R;
 
@@ -36,6 +37,12 @@ public final class AppPalette {
         ContextThemeWrapper wrapper = new ContextThemeWrapper(context.createConfigurationContext(config), R.style.AppTheme_NoActionBar);
         wrapper.getTheme().applyStyle(style(value), true);
         return wrapper;
+    }
+    public static int modernAccent(Context context) {
+        String palette = selected(context);
+        if (!ru.playsoftware.j2meloader.util.AppearanceContext.accent(context).isEmpty() ||
+                (!"classic".equals(palette) && !"amoled".equals(palette))) return color(context, R.color.accent);
+        return ColorUtils.calculateLuminance(color(context, R.color.background)) < .4 ? 0xffc6acff : 0xff604293;
     }
     public static int onAccent(int color) {
         return androidx.core.graphics.ColorUtils.calculateContrast(0xff000000, color) >

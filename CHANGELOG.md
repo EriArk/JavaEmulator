@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Modern popups and in-game controls
+
+**Unreleased.** The Library menu, pause menu and shared prompts now follow the Modern palette. Controller focus and selection have separate indicators. Classic keeps its existing menus. [Screens and checks](docs/checks/2026-12-12-modern-popups.md).
+
 ## 2026-12-12 — Lavender, Midnight and Porcelain
 
 **Unreleased.** Three new palettes work with both brightness modes. Modern now previews palettes and menu backgrounds before selection. Classic keeps its layout and radio list. Changing layouts refreshes Appearance in place and preserves the selected background and intensity. [Screens and verification](docs/checks/2026-12-12-visual-themes.md).

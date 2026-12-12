@@ -1,0 +1,188 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.ui;
+
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.StateListDrawable;
+import android.view.View;
+import android.widget.TextView;
+import androidx.core.graphics.ColorUtils;
+import ru.playsoftware.j2meloader.R;
+
+/** The same palette as the Modern home screen, without changing menu placement or input. */
+public final class ModernPopup {
+    private final float density;
+    private final int base, card, ink, secondary, accent, focus, stroke;
+    private final boolean midnight, porcelain;
+
+    public static ModernPopup forContext(Context context) {
+        return "modern".equals(InterfaceLayout.selected(context)) ? new ModernPopup(context) : null;
+    }
+
+    private ModernPopup(Context c) {
+        density = c.getResources().getDisplayMetrics().density;
+        String palette = AppPalette.selected(c);
+        midnight = "midnight".equals(palette);
+        porcelain = "porcelain".equals(palette);
+        ink = AppPalette.color(c, R.color.text_primary);
+        secondary = AppPalette.color(c, R.color.text_secondary);
+        base = AppPalette.color(c, R.color.background);
+        int panel = AppPalette.color(c, R.color.config_card);
+        // A custom accent can be indistinguishable from the current background.
+        accent = readable(AppPalette.modernAccent(c), panel, 3);
+        card = mix(panel, ink, midnight || porcelain ? 0 : .035f);
+        stroke = mix(card, ink, "contrast".equals(palette) ? .43f : .11f);
+        focus = mix(panel, accent, midnight ? .17f : .20f);
+    }
+
+    private int dp(float n) { return Math.round(density * n); }
+    private static int mix(int a, int b, float t) { return ColorUtils.blendARGB(a, b, t); }
+    private int readable(int color, int background, double contrast) {
+        return ColorUtils.calculateContrast(color, background) >= contrast ? color : ink;
+    }
+
+    private GradientDrawable surface(int top, int bottom, int radius, int border, int width) {
+        GradientDrawable face = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{top, bottom});
+        face.setCornerRadius(dp(radius));
+        if (width != 0) face.setStroke(width, border);
+        return face;
+    }
+
+    public GradientDrawable panel() {
+        int top = mix(base, accent, midnight ? .035f : .065f);
+        return surface(top, base, 18, mix(base, ink, .22f), Math.max(1, dp(.7f)));
+    }
+
+    public void heading(TextView title) {
+        title.setTextColor(ink);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+    }
+
+    public int accent() { return accent; }
+
+    public void swatch(View view, int color) {
+        // Keep the sample color intact in both controller and touch states.
+        StateListDrawable states = new StateListDrawable();
+        for (int state : new int[]{android.R.attr.state_focused, android.R.attr.state_pressed}) {
+            states.addState(new int[]{state}, surface(color, color, 10, ink, dp(2)));
+        }
+        states.addState(new int[0], surface(color, color, 10, stroke, 1));
+        view.setStateListAnimator(null);
+        view.setBackgroundTintList(null);
+        view.setDefaultFocusHighlightEnabled(false);
+        view.setBackground(new InsetDrawable(states, dp(3), dp(5), dp(3), dp(5)));
+    }
+
+    public void navigation(android.widget.ImageButton button) {
+        control(button, false, true);
+        button.setImageTintList(ColorStateList.valueOf(secondary));
+    }
+
+    private Drawable highlight(int fill) {
+        return surface(fill, mix(fill, card, .24f), 12, readable(accent, fill, 3), dp(1.5f));
+    }
+
+    public void control(View view, boolean primary, boolean quiet) {
+        StateListDrawable states = new StateListDrawable();
+        states.addState(new int[]{-android.R.attr.state_enabled},
+                surface(card, card, 12, 0, 0));
+        states.addState(new int[]{android.R.attr.state_pressed}, highlight(mix(focus, accent, .10f)));
+        states.addState(new int[]{android.R.attr.state_focused}, highlight(focus));
+        states.addState(new int[]{android.R.attr.state_selected},
+                surface(mix(card, accent, .13f), card, 12, mix(card, accent, .52f), Math.max(1, dp(1))));
+        int fill = primary ? mix(card, accent, .14f) : card;
+        Drawable rest = quiet ? new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
+                : surface(fill, mix(fill, base, .12f), 12, primary ? mix(card, accent, .45f) : stroke, 1);
+        states.addState(new int[0], rest);
+        view.setBackgroundTintList(null);
+        view.setStateListAnimator(null);
+        view.setDefaultFocusHighlightEnabled(false);
+        view.setElevation(0);
+        view.setBackground(states);
+    }
+
+    public void action(TextView button, boolean primary) {
+        control(button, primary, midnight && !primary);
+        button.setTextColor(ink);
+        if (primary) button.setTypeface(Typeface.DEFAULT_BOLD);
+    }
+
+    public void field(android.widget.EditText input) {
+        control(input, false, false);
+        input.setTextColor(ink);
+        input.setHintTextColor(readable(secondary, card, 4.5));
+        input.setPadding(dp(12), dp(10), dp(12), dp(10));
+    }
+
+    public void slider(android.widget.SeekBar slider) {
+        slider.setForeground(null);
+        control(slider, false, true);
+        slider.setProgressTintList(ColorStateList.valueOf(accent));
+        slider.setThumbTintList(ColorStateList.valueOf(accent));
+    }
+
+    public void toggle(android.widget.Switch toggle) {
+        toggle.setForeground(null);
+        control(toggle, false, true);
+        toggle.setThumbTintList(checkedColors(accent, secondary));
+        toggle.setTrackTintList(checkedColors(mix(base, accent, .36f), mix(base, ink, .18f)));
+    }
+
+    private ColorStateList checkedColors(int on, int off) {
+        return new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}}, new int[]{on, off});
+    }
+
+    public void choice(TextView label, boolean dropdown) {
+        label.setTextColor(ink);
+        if (dropdown) {
+            StateListDrawable item = new StateListDrawable();
+            for (int state : new int[]{android.R.attr.state_selected, android.R.attr.state_pressed,
+                    android.R.attr.state_activated, android.R.attr.state_focused})
+                item.addState(new int[]{state}, highlight(focus));
+            item.addState(new int[0], surface(card, card, 0, 0, 0));
+            label.setBackground(item);
+        } else label.setBackground(null);
+    }
+
+    private static int outline(int id) {
+        if (id == android.R.drawable.ic_media_play) return R.drawable.ic_popup_play;
+        if (id == android.R.drawable.ic_menu_close_clear_cancel) return R.drawable.ic_popup_exit;
+        if (id == android.R.drawable.ic_media_previous) return R.drawable.ic_popup_back;
+        if (id == android.R.drawable.ic_menu_myplaces) return R.drawable.ic_menu_account;
+        if (id == android.R.drawable.ic_dialog_email) return R.drawable.ic_library_messages_square;
+        if (id == android.R.drawable.ic_menu_share) return R.drawable.ic_popup_share;
+        if (id == android.R.drawable.ic_popup_sync) return R.drawable.ic_theme_update;
+        if (id == R.drawable.ic_check) return R.drawable.ic_theme_check;
+        if (id == R.drawable.ic_setting_folder) return R.drawable.ic_menu_folder;
+        if (id == R.drawable.ic_add_white) return R.drawable.ic_library_plus;
+        if (id == R.drawable.ic_baseline_tune_24) return R.drawable.ic_popup_settings;
+        if (id == R.drawable.ic_quick_size) return R.drawable.ic_popup_display;
+        if (id == R.drawable.ic_action_keyboard) return R.drawable.ic_popup_controls;
+        return id;
+    }
+
+    public Drawable icon(Context c, int id) {
+        int glyph = outline(id);
+        Drawable icon = c.getDrawable(glyph).mutate();
+        int tint = accent;
+        if (!midnight && (glyph == R.drawable.ic_popup_display || glyph == R.drawable.ic_menu_folder))
+            tint = AppPalette.color(c, R.color.phone_cyan);
+        if (!midnight && (glyph == R.drawable.ic_popup_controls || glyph == R.drawable.ic_library_plus))
+            tint = AppPalette.color(c, R.color.phone_green);
+        tint = readable(tint, card, 3);
+        icon.setTint(tint);
+        if (porcelain && glyph != R.drawable.ic_theme_check) {
+            int fill = mix(card, tint, .12f);
+            icon = new LayerDrawable(new Drawable[]{surface(fill, fill, 9, 0, 0), new InsetDrawable(icon, dp(5))});
+        }
+        int size = dp(porcelain ? 30 : 22);
+        icon.setBounds(0, 0, size, size);
+        return icon;
+    }
+}

@@ -2,12 +2,10 @@
 package ru.playsoftware.j2meloader.ui;
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
 import android.view.KeyEvent;
 import android.view.Window;
 import android.widget.Button;
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.graphics.ColorUtils;
 import ru.playsoftware.j2meloader.R;
 
 public class MenuAlertBuilder extends AlertDialog.Builder {
@@ -29,25 +27,35 @@ public class MenuAlertBuilder extends AlertDialog.Builder {
         MenuLayout.watchDialog(dialog);
         Window window = dialog.getWindow();
         Context context = getContext();
-        if (window == null || !"modern".equals(InterfaceLayout.selected(context))) return dialog;
+        ModernPopup popup = ModernPopup.forContext(context);
+        if (window == null || popup == null) return dialog;
 
         float dp = context.getResources().getDisplayMetrics().density;
-        int surface = AppPalette.color(context, R.color.menu_surface);
-        int ink = AppPalette.color(context, R.color.text_primary);
-        GradientDrawable panel = new GradientDrawable();
-        panel.setCornerRadius(16 * dp);
-        panel.setColor(surface);
-        panel.setStroke(Math.max(1, Math.round(dp)), ColorUtils.blendARGB(surface, ink, .16f));
-        window.setBackgroundDrawable(panel);
+        window.setBackgroundDrawable(popup.panel());
         window.setDimAmount(.62f);
         // AlertController creates its buttons during show. Preserve the caller's onShow listener.
         window.getDecorView().post(() -> {
+            android.widget.TextView title = dialog.findViewById(androidx.appcompat.R.id.alertTitle);
+            if (title != null) popup.heading(title);
+            android.widget.TextView message = dialog.findViewById(android.R.id.message);
+            if (message != null) message.setTextColor(AppPalette.color(context, R.color.text_primary));
+            android.view.View buttons = dialog.findViewById(androidx.appcompat.R.id.buttonPanel);
+            if (buttons != null) {
+                int space = Math.round(8 * dp);
+                buttons.setPadding(space, space, space, space);
+            }
             for (int id : new int[]{AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_NEUTRAL}) {
                 Button button = dialog.getButton(id);
                 if (button == null || button.getVisibility() != android.view.View.VISIBLE) continue;
-                ConsoleSurface.apply(button, ConsoleSurface.Kind.KEY);
+                popup.action(button, id == AlertDialog.BUTTON_POSITIVE);
+                if (button.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
+                    android.view.ViewGroup.MarginLayoutParams lp =
+                            (android.view.ViewGroup.MarginLayoutParams) button.getLayoutParams();
+                    lp.setMarginStart(Math.round(3 * dp));
+                    lp.setMarginEnd(Math.round(3 * dp));
+                    button.setLayoutParams(lp);
+                }
                 button.setAllCaps(false);
-                button.setTextColor(ink);
                 button.setMinHeight(Math.round(44 * dp));
                 int pad = Math.round(12 * dp);
                 button.setPadding(pad, pad / 2, pad, pad / 2);

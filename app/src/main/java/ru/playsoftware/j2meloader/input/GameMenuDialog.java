@@ -16,9 +16,11 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import ru.playsoftware.j2meloader.R;
+import ru.playsoftware.j2meloader.ui.ModernPopup;
 
 /** A single controller- and touch-accessible entry point for in-game options. */
 public final class GameMenuDialog extends Dialog {
+    private final ModernPopup popup;
     private LinearLayout content;
     private LinearLayout decisions;
     private TextView heading;
@@ -128,6 +130,7 @@ public final class GameMenuDialog extends Dialog {
         hostLifecycle = host instanceof androidx.lifecycle.LifecycleOwner
                 ? ((androidx.lifecycle.LifecycleOwner) host).getLifecycle() : null;
         ru.playsoftware.j2meloader.ui.AppPalette.apply(getContext());
+        popup = ModernPopup.forContext(getContext());
         requestWindowFeature(Window.FEATURE_NO_TITLE);
     }
     @Override protected void onStart() {
@@ -206,7 +209,11 @@ public final class GameMenuDialog extends Dialog {
         };
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setBackgroundColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.menu_surface));
-        if (edgePanel) {
+        if (popup != null) {
+            panel.setBackground(popup.panel());
+            panel.setClipToOutline(true);
+            panel.setPadding(dp(3), dp(4), dp(3), dp(4));
+        } else if (edgePanel) {
             panel.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(getContext(),
                     ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.PANEL));
             panel.setPadding(dp(3), dp(4), dp(3), dp(4));
@@ -225,6 +232,7 @@ public final class GameMenuDialog extends Dialog {
         titles.setOrientation(LinearLayout.VERTICAL);
         heading = new TextView(getContext());
         heading.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)); heading.setTextSize(18);
+        if (popup != null) popup.heading(heading);
         heading.setMaxLines(2);
         heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
         heading.setAccessibilityHeading(true);
@@ -239,12 +247,13 @@ public final class GameMenuDialog extends Dialog {
         navigation = new ImageButton(getContext());
         navigation.setBackgroundResource(R.drawable.bg_quick_setting_button);
         navigation.setBackgroundTintList(null);
-        if (edgePanel) {
+        if (edgePanel && popup == null) {
             navigation.setDefaultFocusHighlightEnabled(false);
             navigation.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(getContext(),
                     ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.KEY));
         }
         navigation.setImageTintList(android.content.res.ColorStateList.valueOf(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)));
+        if (popup != null) popup.navigation(navigation);
         navigation.setPadding(dp(12),dp(12),dp(12),dp(12));
         navigation.setOnClickListener(v -> navigateBack());
         header.addView(navigation,new LinearLayout.LayoutParams(dp(48),dp(48)));
@@ -382,7 +391,8 @@ public final class GameMenuDialog extends Dialog {
     public void setBackAction(Runnable action) {
         backAction = action;
         navigation.setEnabled(action != null || cancelAllowed);
-        navigation.setImageResource(action == null ? android.R.drawable.ic_menu_close_clear_cancel
+        if (popup != null) navigation.setImageResource(action == null ? R.drawable.ic_popup_close : R.drawable.ic_popup_back);
+        else navigation.setImageResource(action == null ? android.R.drawable.ic_menu_close_clear_cancel
                 : androidx.appcompat.R.drawable.abc_ic_ab_back_material);
         navigation.setContentDescription(getContext().getString(action == null ? R.string.menu_close : R.string.menu_back));
         navigation.setTooltipText(navigation.getContentDescription());
@@ -403,7 +413,8 @@ public final class GameMenuDialog extends Dialog {
             tile.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), R.color.text_primary));
             tile.setMinHeight(dp(88)); tile.setMinimumWidth(0); tile.setMinWidth(0);
             tile.setPadding(dp(6), dp(8), dp(6), dp(8));
-            tile.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(getContext(),
+            if (popup != null) popup.control(tile, false, false);
+            else tile.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(getContext(),
                     ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.KEY));
             tile.setSelected(i == selected); tile.setFocusable(true);
             tile.setDefaultFocusHighlightEnabled(false); tile.setStateListAnimator(null);
@@ -441,7 +452,8 @@ public final class GameMenuDialog extends Dialog {
             button.setAllCaps(false); button.setTextSize(15); button.setMinHeight(dp(48));
             button.setMinWidth(0); button.setMinimumWidth(0); button.setPadding(dp(8), dp(6), dp(8), dp(6));
             button.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), R.color.text_primary));
-            button.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(getContext(),
+            if (popup != null) popup.action(button, i == 0);
+            else button.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(getContext(),
                     ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.KEY));
             button.setDefaultFocusHighlightEnabled(false); button.setStateListAnimator(null);
             final Runnable action = actions[i]; button.setOnClickListener(v -> action.run());
@@ -468,7 +480,8 @@ public final class GameMenuDialog extends Dialog {
         input.setTextSize(16);
         input.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), R.color.text_primary));
         input.setHintTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), R.color.text_secondary));
-        input.setBackgroundResource(R.drawable.bg_phone_input);
+        if (popup != null) popup.field(input);
+        else input.setBackgroundResource(R.drawable.bg_phone_input);
         input.setPadding(dp(12), dp(12), dp(12), dp(12));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         params.bottomMargin = dp(8); input.setMinHeight(dp(48));
@@ -517,7 +530,8 @@ public final class GameMenuDialog extends Dialog {
         button.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_primary));
         button.setBackgroundResource(R.drawable.bg_quick_setting_button);
         button.setBackgroundTintList(null);
-        if (edgePanel) {
+        if (popup != null) popup.action(button, primary || icon == android.R.drawable.ic_media_play);
+        else if (edgePanel) {
             button.setStateListAnimator(null);
             button.setDefaultFocusHighlightEnabled(false);
             button.setElevation(0);
@@ -529,8 +543,13 @@ public final class GameMenuDialog extends Dialog {
         button.setMinHeight(dp(48));
         button.setMinimumHeight(dp(48));
         if (icon != 0) {
-            android.graphics.drawable.Drawable drawable = getContext().getDrawable(icon).mutate();
-            drawable.setTint(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)); drawable.setBounds(0,0,dp(22),dp(22));
+            android.graphics.drawable.Drawable drawable;
+            if (popup != null) drawable = popup.icon(getContext(), icon);
+            else {
+                drawable = getContext().getDrawable(icon).mutate();
+                drawable.setTint(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), R.color.accent));
+                drawable.setBounds(0, 0, dp(22), dp(22));
+            }
             button.setCompoundDrawablesRelative(drawable,null,null,null); button.setCompoundDrawablePadding(dp(12));
         }
         button.setOnClickListener(v -> run.run());
@@ -566,10 +585,15 @@ public final class GameMenuDialog extends Dialog {
     }
     public static void styleChoices(android.widget.Spinner spinner, String[] options, boolean edgePanel) {
         Context context = spinner.getContext();
+        ModernPopup popup = ModernPopup.forContext(context);
         float density = context.getResources().getDisplayMetrics().density;
         spinner.setForeground(context.getDrawable(R.drawable.bg_settings_focus));
         spinner.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ru.playsoftware.j2meloader.ui.AppPalette.color(context, ru.playsoftware.j2meloader.R.color.accent)));
-        if (edgePanel) {
+        if (popup != null) {
+            spinner.setForeground(null);
+            popup.control(spinner, false, false);
+            spinner.setPopupBackgroundDrawable(popup.panel());
+        } else if (edgePanel) {
             spinner.setBackgroundTintList(null);
             spinner.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(context,
                     ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.KEY));
@@ -586,9 +610,11 @@ public final class GameMenuDialog extends Dialog {
                         edgePanel ? R.color.background : R.color.phone_panel_alt));
                 text.setGravity(Gravity.CENTER_VERTICAL);
                 text.setPadding(Math.round(12 * density),Math.round(6 * density),Math.round(12 * density),Math.round(6 * density)); text.setMinHeight(Math.round(48 * density));
-                if (edgePanel && !dropdown) {
+                if (popup != null) popup.choice(text, dropdown);
+                if ((edgePanel || popup != null) && !dropdown) {
                     android.graphics.drawable.Drawable arrow = context.getDrawable(R.drawable.ic_arrow_down).mutate();
-                    arrow.setTint(ru.playsoftware.j2meloader.ui.AppPalette.color(context, R.color.accent));
+                    arrow.setTint(popup != null ? popup.accent() :
+                            ru.playsoftware.j2meloader.ui.AppPalette.color(context, R.color.accent));
                     arrow.setBounds(0, 0, Math.round(20 * density), Math.round(20 * density));
                     text.setCompoundDrawablesRelative(null, null, arrow, null);
                     text.setCompoundDrawablePadding(Math.round(4 * density));
@@ -670,6 +696,7 @@ public final class GameMenuDialog extends Dialog {
                 new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}},
                 new int[]{ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent), ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_secondary)}));
         toggle.setTrackTintList(android.content.res.ColorStateList.valueOf(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.phone_line)));
+        if (popup != null) popup.toggle(toggle);
         toggle.setOnCheckedChangeListener((button, value) -> change.accept(value));
         toggle.setMinHeight(dp(52));
         content.addView(toggle, new LinearLayout.LayoutParams(-1, -2));
@@ -688,6 +715,7 @@ public final class GameMenuDialog extends Dialog {
         slider.setMax(100-minimum); slider.setProgress(value-minimum);
         slider.setProgressTintList(android.content.res.ColorStateList.valueOf(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)));
         slider.setThumbTintList(android.content.res.ColorStateList.valueOf(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)));
+        if (popup != null) popup.slider(slider);
         content.addView(slider,new LinearLayout.LayoutParams(-1,dp(48)));
         focusRow(slider, title);
         slider.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {

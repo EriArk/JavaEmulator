@@ -16,6 +16,7 @@ public final class ScreenshotSettingsProvider extends ContentProvider {
         if ("appearance".equals(method)) {
             Bundle result = new Bundle();
             result.putString("accent", preferences.getString("pref_accent_hex", ""));
+            result.putString("interfaceLayout", ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(getContext()));
             result.putString("palette", preferences.getString("pref_palette", "classic"));
             result.putInt("nightMode", androidx.appcompat.app.AppCompatDelegate.getDefaultNightMode());
             return result;

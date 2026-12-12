@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 /** Applies the app override to engine activities that do not use AppCompat. */
 public final class AppearanceContext {
     private static String enginePalette;
+    private static String engineLayout;
     private static String engineAccent;
     private AppearanceContext() { }
 
@@ -15,6 +16,7 @@ public final class AppearanceContext {
                 Screenshots.settingsUri(), "appearance", null, null);
         if (result != null && !android.app.Application.getProcessName().equals(context.getPackageName())) {
             engineAccent = result.getString("accent", "");
+            engineLayout = result.getString("interfaceLayout");
             enginePalette = result.getString("palette", "classic");
         }
         return result;
@@ -24,6 +26,8 @@ public final class AppearanceContext {
         if (!android.app.Application.getProcessName().equals(context.getPackageName()) && engineAccent != null) return engineAccent;
         return androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).getString("pref_accent_hex", "");
     }
+
+    public static String engineLayout() { return engineLayout; }
 
     public static String palette(Context context) {
         if (!android.app.Application.getProcessName().equals(context.getPackageName()) && enginePalette != null)

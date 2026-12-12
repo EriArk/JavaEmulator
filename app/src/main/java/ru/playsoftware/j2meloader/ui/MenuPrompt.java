@@ -63,7 +63,8 @@ public final class MenuPrompt {
                 super.onMeasure(MeasureSpec.makeMeasureSpec(Math.max(1, width), MeasureSpec.EXACTLY), h);
             }
         };
-        root.setBackground(panel);
+        ModernPopup popup = ModernPopup.forContext(context);
+        root.setBackground(popup == null ? panel : popup.panel());
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(pad, pad, pad, dp(context, 10));
         LinearLayout content = new LinearLayout(context);
@@ -77,6 +78,7 @@ public final class MenuPrompt {
         heading.setPadding(0, 0, 0, dp(context, 12));
         content.addView(heading, -1, -2);
         if (body instanceof EditText) {
+            if (popup != null) popup.field((EditText) body);
             ((EditText) body).setTextColor(text);
             body.setMinimumHeight(dp(context, 48));
         }
@@ -93,7 +95,13 @@ public final class MenuPrompt {
         Button cancel = button(context, android.R.id.button2, context.getString(R.string.game_cancel), text);
         Button ok = button(context, android.R.id.button1, accept,
                 ColorUtils.calculateContrast(accent, surface) >= 4.5 ? accent : text);
-        actions.addView(cancel, new LinearLayout.LayoutParams(0, -1, 1));
+        LinearLayout.LayoutParams cancelParams = new LinearLayout.LayoutParams(0, -1, 1);
+        if (popup != null) {
+            popup.action(cancel, false);
+            popup.action(ok, true);
+            cancelParams.setMarginEnd(dp(context, 8));
+        }
+        actions.addView(cancel, cancelParams);
         actions.addView(ok, new LinearLayout.LayoutParams(0, -1, 1));
         cancel.setOnClickListener(v -> dialog.cancel());
         ok.setOnClickListener(v -> { if (submit.accept()) dialog.dismiss(); });
