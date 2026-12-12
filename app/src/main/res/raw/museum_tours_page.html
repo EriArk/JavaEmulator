@@ -6,4 +6,46 @@
 <body><main><header>
 <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>
 <h1 id="title"></h1><div class="hints"><span><kbd>A</kbd><span id="open"></span></span><span><kbd>B</kbd><span id="back"></span></span></div>
-</header><div id="content"><div id="covers"></div><ol id="stops"></ol></div><article id="reader" hidden></article></main></body></html>
+</header><div id="content"><div id="covers"></div><ol id="stops"></ol></div><article id="reader" hidden></article></main>
+<template id="japan-scene">
+<svg class="skyline" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset=".72" stop-color="var(--horizon)"/></linearGradient>
+    <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".75" fill="#422437"/></pattern>
+    <pattern id="windows" width="12" height="14" patternUnits="userSpaceOnUse"><path fill="#ffe2b2" d="M0 0h5v6H0z"/></pattern>
+    <path id="block" d="M0 480V328h31v-36h9v-6h14v6h12v33h14v-10h31v49h17v-18h10v-9h12v9h10v-48h8v-8h24v8h6v71h20v-18h7v-29h24v17h16v-56h43v64h36v-23h14v-42h7v-6h25v6h6v64h20v-24h26v30h20v-53h19v-8h11v8h8v20h18v-43h10v-7h10v7h13v62h18v-41h50v193z"/>
+    <g id="sakura"><path id="petal" d="M0 0Q-14-13-4-22L0-18L4-22Q14-13 0 0"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3" fill="#ad514b"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H600V480H0z"/>
+  <circle fill="var(--sun)" cx="355" cy="204" r="149"/>
+  <g fill="none" stroke="#ffefd5" stroke-width="4" opacity=".7">
+    <path d="M0 183h166m-88 9h151m176-59h202m-59-10H438M333 262h236m-198 10h109"/>
+  </g>
+  <path fill="var(--far)" d="M0 341Q84 310 132 272L214 175l51-2 81 95 83 30 67-24 104 30v176H0z"/>
+  <path fill="#ffefd9" d="M159 240l55-65 51-2 57 67-45-30 1 17-32-27-12 16-8-11-32 34 7-24z"/>
+  <path fill="var(--town)" opacity=".5" d="M0 323q68-7 154-41l71 16 97-37 70 18 104-54 104 39v216H0z"/>
+  <use href="#block" fill="var(--town)"/>
+  <use href="#block" fill="url(#windows)" opacity=".4"/>
+  <g stroke="var(--tower)" fill="none" transform="translate(489 103)">
+    <path stroke-width="8" d="M-53 274Q-9 210 0 43Q9 210 53 274M-36 232Q0 195 36 232"/>
+    <path stroke-width="4" d="M0 0v52m-13 74h26m-33 49h40m-43 24h46m-53 20 48-44-30-34 21-19-12-24m34 121-48-44 30-34-21-19 12-24"/>
+    <path stroke="#ffebcc" stroke-width="5" d="M-8 93H8m-18 9h20M-3 27h6"/>
+    <path fill="var(--tower)" d="M-20 115H20l-3 15h-34zM-8 53H8v8H-8z"/>
+  </g>
+  <use href="#block" transform="translate(600 70) scale(-1 1)" fill="#27243e"/>
+  <use href="#block" transform="translate(600 70) scale(-1 1)" fill="url(#windows)" opacity=".45"/>
+  <path fill="url(#grain)" opacity=".26" d="M0 0H600V480H0z"/>
+  <g fill="#413044">
+    <path d="M0 78Q89 78 156 9L116 56 208 27 128 65 79 73 0 106z"/>
+    <path d="M0 41l65 44-65-29zM0 149l80-76-57 70z"/>
+  </g>
+  <g fill="#f89b9a">
+    <use href="#sakura" x="67" y="73"/><use href="#sakura" x="38" y="107"/><use href="#sakura" x="127" y="50"/>
+    <use href="#sakura" x="16" y="68"/><use href="#sakura" x="175" y="35"/>
+    <g fill="#ffd3be"><use href="#sakura" x="103" y="72"/><use href="#sakura" x="44" y="59"/><use href="#sakura" x="149" y="18"/>
+    <use href="#sakura" x="11" y="132"/><use href="#sakura" x="8" y="27"/></g>
+    <path d="M147 138q-16-7-24 2 6 12 24-2m-33 63q-17 5-16 22 13-2 16-22m289-117q19-2 19-17-19 7-19 17m-206 4q-19 1-11 17 11 0 11-17"/>
+  </g>
+</svg>
+</template>
+</body></html>

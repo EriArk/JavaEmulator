@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Japan tour design trial (2026-12-12)
+
+[Showcase A](checks/2026-12-12-japan.md) changes the route and six stops of “The Japan we missed” in Modern only. It pairs each stop with a device, a time of day and a guide pose. The final stop has two exhibit targets. This is a single-tour design preview, pending owner review. No public APK change.
+
 ## Modern Museum tour artwork (2026-12-12)
 
 [All 36 tour covers](../design-concepts/museum/generated-tour-covers-v2/contact-sheet.webp) now use credited device illustrations. The existing guide switch controls six separate owner-supplied poses on the carousel and tour cards. The larger guide uses each pose once per group and avoids consecutive repeats in the carousel. Titles, progress and the reader are independent of the artwork. [Artwork sources](../design-concepts/museum/tour-covers.md) · [Retroid checks and screenshots](checks/2026-12-12-tour-covers.md). Public source and local combined tester only. No public APK or server catalogue change.

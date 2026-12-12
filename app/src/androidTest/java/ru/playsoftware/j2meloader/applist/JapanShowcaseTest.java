@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.applist;
+
+import android.app.Instrumentation;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.WebView;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.junit.Test;
+import java.io.FileOutputStream;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import static org.junit.Assert.*;
+
+public class JapanShowcaseTest {
+    private final Instrumentation runner = InstrumentationRegistry.getInstrumentation();
+    private final Context app = runner.getTargetContext();
+
+    // Capture the pilot route without advancing the owner's journal.
+    @Test public void japanShowcase() throws Exception {
+        org.junit.Assume.assumeTrue(app.getPackageName().endsWith(".dingoocheck.debug")
+                && InstrumentationRegistry.getArguments().getString("japanProof") != null);
+        SharedPreferences journal = app.getSharedPreferences("museum-tours", Context.MODE_PRIVATE);
+        SharedPreferences.Editor restore = journal.edit();
+        String last = "last-tour-07";
+        restore.putString(last, journal.getString(last, null));
+        try {
+            for (int step = 0; step <= 6; step++) {
+                Intent intent = ArchiveActivity.intent(app, "tour").putExtra("routeId", "tour-07")
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (step > 0) {
+                    String stop = "07-0" + step;
+                    if (!journal.contains(stop)) restore.remove(stop);
+                    else restore.putBoolean(stop, journal.getBoolean(stop, false));
+                    intent.putExtra("stopId", stop);
+                }
+                ArchiveActivity host = (ArchiveActivity) runner.startActivitySync(intent);
+                try {
+                    WebView web = gallery(host.getWindow().getDecorView());
+                    assertNotNull(web);
+                    String ready = "document.body.classList.contains('japan') && "
+                            + (step == 0 ? "document.querySelectorAll('#stops a').length===6"
+                            : "document.querySelectorAll('.showcase a').length===" + (step == 6 ? 2 : 1))
+                            + " && [...document.images].every(i=>i.complete && i.naturalWidth>0)"
+                            + " && document.documentElement.scrollWidth<=innerWidth+1";
+                    ArrayBlockingQueue<String> result = new ArrayBlockingQueue<>(1);
+                    long until = SystemClock.uptimeMillis()+8000;
+                    boolean done;
+                    do {
+                        runner.runOnMainSync(() -> web.evaluateJavascript(ready, result::offer));
+                        done = "true".equals(result.poll(2,TimeUnit.SECONDS));
+                        if (!done) SystemClock.sleep(100);
+                    } while (!done && SystemClock.uptimeMillis() < until);
+                    assertTrue("Japan step " + step, done);
+                    SystemClock.sleep(500);
+                    Bitmap shot = runner.getUiAutomation().takeScreenshot();
+                    try (FileOutputStream out = app.openFileOutput("japan-" + step + ".png", Context.MODE_PRIVATE)) {
+                        assertTrue(shot.compress(Bitmap.CompressFormat.PNG, 100, out));
+                    } finally { shot.recycle(); }
+                } finally { runner.runOnMainSync(host::finish); runner.waitForIdleSync(); }
+            }
+        } finally { assertTrue(restore.commit()); }
+    }
+
+    private static WebView gallery(View v) {
+        if (v instanceof WebView) return (WebView)v;
+        if (v instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup)v;
+            for (int i=0; i<group.getChildCount(); i++) {
+                WebView found = gallery(group.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+}
