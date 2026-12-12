@@ -11,6 +11,14 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-13 — Archive catalogue 13 online
+
+- **Live service.** Published 45 games across 22 platforms, up from three
+  games. The Archive downloads games on request. App update offers remain
+  unchanged. No APK release.
+- **Private tester.** Verified the in-app refresh from revision 12 to 13
+  on Retroid and opened the RubyRush gallery. See [checks and client limits](docs/PROJECT_STATUS.md#public-archive-catalogue-2026-12-13).
+
 ## 2026-12-13 — Archive catalogue verification
 
 - **Public source.** Fixed the Museum coverage digest, which had identified

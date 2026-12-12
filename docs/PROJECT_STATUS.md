@@ -16,6 +16,33 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Public Archive catalogue (2026-12-13)
+
+**Live service, no APK release.** The [public feed](https://abyssme-archive.abysstail.art/v1/packages/catalogue)
+advanced from revision 8 to [revision 13](../archive/packages/catalogue.signed.json).
+There are 45 on-demand games across 22 platforms. Availability depends on
+the installed engines. App update offers, system resources and Museum
+materials are unchanged. The earlier audit below predates this deployment.
+
+- Verified both RSA signatures and fetched 45 packages and 56 remote gallery
+  frames over HTTPS. All sizes and SHA-256 digests matched. The 13 game
+  archive service tests passed. After atomic replacement, the public response
+  matched the reviewed envelope (SHA-256
+  `4868f53101e22ba9aabbf535b12fe981b3035ac7e2e7ddc60164e75eedae90e4`).
+- Synced 263 Archive inputs to the combined build workspace and compared
+  their contents. All 45 reviewed game packages and licenses were present
+  as build inputs. The [asset task](../archive/packages/assets.gradle)
+  excludes the game binaries from the APK.
+- **Private Retroid tester.** Temporarily set aside the staged catalogue.
+  Archive showed embedded revision 12. A manual refresh downloaded revision
+  13, byte-identical to the public response. Confirmed Play actions for
+  installed Japanese carrier games and opened the RubyRush gallery. Local
+  evidence under `build/checks/20261213-archive-promotion/` includes
+  `assets.json`, `catalogue12.png`, `afterRefresh.png`, `last.png` and
+  `ruby.png`. No new installation or gameplay tests. Public APKs were not
+  retested. Clients predating the [shared repository fix](checks/2026-12-12-ten-shelves.md)
+  can lose Play and Install actions when indexing Japanese carrier games.
+
 ## Archive package audit (2026-12-13)
 
 **Public source, unreleased.** The [coverage generator](../tools/archive/museum-coverage.py)
