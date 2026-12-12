@@ -16,3 +16,17 @@ The signed digests identify upstream binaries targeting MIDP 2.0 and CLDC 1.0. S
 ## Beacon Run
 
 [Complete KaiOS project, credits, license and packaging instructions](beacon-run/README.md). MIT.
+
+## Portable arcade batch
+
+SkyDrop, StepTower, LampGrid, MoonVault, PrismPass, PetalPairs, SunDial and TideLock are original AbyssME projects under MIT. Each folder contains the grant and game source. The C projects also use [microkit](microkit/), including the hand-drawn character set and platform drivers. They use no operating system, firmware, external art, audio or third-party game assets. These are new games designed for the indicated targets. They are silent and keep scores only for the session.
+
+- From the repository root, run `bash archive/games/microkit/build.sh`. SkyDrop and StepTower target the ATmega32U4 on the original Arduboy. LampGrid and MoonVault target the ATmega328P in Gamebuino Classic. Use avr-gcc 14.2.0, avr-libc 2.2.1 and avr-objcopy for Intel HEX. These are standalone programs without FX data or SD dependencies.
+- The same script compiles PrismPass and PetalPairs using Clang, LLD and llvm-objcopy for the LPC11U68. BIN images target PokittoEmu direct boot. No hardware flashing or physical board support is claimed.
+- Run `python3 archive/games/microkit/pack.py` with the official Playdate SDK 3.1.2 compiler `pdc` on PATH. The games use Playdate Lua, buttons and crank. The ZIP contains the game bytecode and metadata, including the compiler's build timestamp. Rebuilds may have different digests. No SDK distribution or runtime is included. AbyssME requires the separate CrankLab companion.
+
+### PicoPad
+
+[PicoRacer](https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picoracer) and [Pico Wing](https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picowing) are unmodified picogame projects by Vladimir Smitka (Maker Class). The [MIT license](https://github.com/MakerClassCZ/picogame/blob/11c4a657f649314aa88590c696cc36aa2460221a/LICENSE) is copied alongside each ZIP. The game sources credit Kenney's [Racing Pack](https://kenney.nl/assets/racing-pack) and [Pixel Shmup](https://kenney.nl/assets/pixel-shmup), both CC0. Sound is synthesized. The guest uses the picogame runtime already provided by this engine.
+
+Run `python3 archive/games/microkit/pack.py /path/to/picogame` against the pinned checkout. Each ZIP includes all root files in its game directory, including Python source, metadata, graphics, and the author README. Precompiled MPY and screenshot directories are unnecessary. Keep the original filename capitalization, entry order and ZIP metadata to match the November test imports.
