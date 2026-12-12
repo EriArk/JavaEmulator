@@ -60,15 +60,23 @@ tasks.register('verifyProductionApks') {
                         }
                     }
                 }
-                // The offline Archive includes the reviewed, redistributable Sudoku MIDlet.
-                def sudoku = rootProject.file('test-games/sudoku-j2me/SudokuJ2ME-0.1.jar')
-                def sudokuPath = 'assets/archive/netpress.sudoku-j2me/' + sudoku.name
-                def packagedSudoku = zip.getEntry(sudokuPath)
-                if (!packagedSudoku || !zip.getInputStream(packagedSudoku).withCloseable {
-                    java.util.Arrays.equals(it.bytes, sudoku.bytes)
-                }) throw new GradleException("Missing or mismatched offline Archive game: $sudokuPath")
+                def baseline = new groovy.json.JsonSlurper().parse(rootProject.file('archive/packages/baseline.json'))
+                def catalogue = zip.getEntry('assets/archive/catalogue.signed.json')
+                def reviewed = rootProject.file('archive/packages/catalogue.signed.json')
+                if (!catalogue || !zip.getInputStream(catalogue).withCloseable {
+                    java.util.Arrays.equals(it.bytes, reviewed.bytes)
+                }) throw new GradleException("Missing or stale signed Archive catalogue")
+
+                // Games download on demand. Check by digest even if a merge renamed the file.
+                def gamesBySize = baseline.games.groupBy { it.size as long }
                 zip.entries().each { entry ->
-                    if (entry.name != sudokuPath && (entry.name.endsWith('/libjavam3g.so') || entry.name ==~ /(?i).+\.(mpn|jar|jad)$/)) {
+                    def candidates = gamesBySize[entry.size]
+                    if (candidates) {
+                        def hash = zip.getInputStream(entry).withCloseable { it.bytes.digest('SHA-256') }
+                        if (candidates.any { it.sha256 == hash })
+                            throw new GradleException("Bundled Archive game: ${entry.name}")
+                    }
+                    if (entry.name.endsWith('/libjavam3g.so') || entry.name ==~ /(?i).+\.(mpn|jar|jad)$/) {
                         throw new GradleException("Unwanted runtime payload: ${entry.name}")
                     }
                     if (entry.name ==~ /classes[0-9]*\.dex/) {
@@ -82,7 +90,6 @@ tasks.register('verifyProductionApks') {
                         if (zip.getEntry(it) == null) throw new GradleException("Missing Symbian release payload: $it")
                     }
                     // Our source-built RP2040 guests have signed Archive hashes and corresponding sources.
-                    def baseline = new groovy.json.JsonSlurper().parse(rootProject.file('archive/packages/baseline.json'))
                     def rp2040 = baseline.systemResources.findAll {
                         it.id in ['thumby.rp2040-boot', 'picosystem.rp2040-boot']
                     }.collectEntries { [('assets/' + it.asset): it.sha256] }

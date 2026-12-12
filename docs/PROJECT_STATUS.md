@@ -16,6 +16,14 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Beta 7 candidates (2026-12-13)
+
+**Unreleased.** [Local builds and checks](checks/2026-12-13-beta7-candidates.md)
+cover public ARM64 (59 platforms), ARMv7 (2) and private ARM64 (90).
+All three include the revision 13 catalogue with games delivered on demand.
+Retroid upgrade checks covered each build. Retro Snake installed from the
+Archive and ran on public ARM64. No release or update offer was published.
+
 ## Public Archive catalogue (2026-12-13)
 
 **Live service, no APK release.** The [public feed](https://abyssme-archive.abysstail.art/v1/packages/catalogue)

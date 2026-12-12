@@ -11,6 +11,15 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-13 — Beta 7 candidates
+
+- **Public source.** Set 0.9.0 Beta 7 (340). Production verification now
+  requires the reviewed catalogue and rejects packaged Archive games,
+  including the formerly bundled Sudoku MIDlet.
+- **Local checks.** Built three APKs, checked updates on Retroid and ran
+  Retro Snake from the public ARM64 Archive. [Evidence and limits](docs/checks/2026-12-13-beta7-candidates.md).
+  No APK distribution.
+
 ## 2026-12-13 — Archive catalogue 13 online
 
 - **Live service.** Published 45 games across 22 platforms, up from three
