@@ -249,6 +249,7 @@ public abstract class HandheldActivity extends Activity {
         if (physical != null) physical.clear();
         if (fast != null) fast.stop();
     }
+    private final ru.playsoftware.j2meloader.util.RecentSession recentSession = new ru.playsoftware.j2meloader.util.RecentSession();
     private void syncPause() {
         if (!started || screen == null) return;
         boolean paused = failed || !resumed || !hasWindowFocus() || menu != null || isFinishing();
@@ -256,6 +257,7 @@ public abstract class HandheldActivity extends Activity {
             releaseKeys();
             if (fast != null && (!resumed || failed || isFinishing())) fast.cancel();
         }
+        recentSession.active(this, profile.dir == null ? null : profile.dir.getName(), !paused, screen::recentFrame);
         pauseCore(paused);
         screen.paused = paused;
         fpsHud.active(profile.showFps && !paused, profile.frameInterpolation);

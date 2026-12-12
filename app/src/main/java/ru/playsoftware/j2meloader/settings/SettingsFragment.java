@@ -343,6 +343,36 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         ru.playsoftware.j2meloader.input.GameMenuDialog menu = new ru.playsoftware.j2meloader.input.GameMenuDialog(requireContext(), list.getTitle().toString());
         choiceDialog = menu; menu.useEdgePanel(); menu.show(); menu.page(list.getTitle().toString());
         CharSequence[] entries = list.getEntries(), values = list.getEntryValues();
+        if ("menu_track".equals(list.getKey()) || "menu_sound_set".equals(list.getKey())) {
+            android.widget.TextView hint = new android.widget.TextView(requireContext());
+            hint.setText(R.string.listen_preview);
+            hint.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(requireContext(), R.color.text_secondary));
+            hint.setPadding(dp(8), dp(8), dp(8), dp(8));
+            menu.addSection(hint);
+            android.widget.Button[] options = new android.widget.Button[entries.length];
+            String[] pending = {list.getValue()};
+            for (int i = 0; i < entries.length; i++) {
+                int picked = i;
+                String value = values[i].toString();
+                options[i] = menu.selectionAction(entries[i].toString(), value.equals(pending[0]), () -> {
+                    pending[0] = value;
+                    for (int k = 0; k < options.length; k++) {
+                        options[k].setSelected(k == picked);
+                        options[k].getCompoundDrawablesRelative()[0].setAlpha(k == picked ? 255 : 0);
+                    }
+                    ru.playsoftware.j2meloader.ui.MenuAudio.preview(list.getKey(), value);
+                });
+            }
+            menu.trialDecision(getString(R.string.save), () -> {
+                menu.dismiss();
+                if (pending[0] != null && list.callChangeListener(pending[0])) list.setValue(pending[0]);
+            });
+            menu.setOnDismissListener(d -> {
+                ru.playsoftware.j2meloader.ui.MenuAudio.stopPreview();
+                if (choiceDialog == menu) choiceDialog = null;
+            });
+            return;
+        }
         for (int i = 0; i < entries.length; i++) {
             String value = values[i].toString();
             menu.selectionAction(entries[i].toString(), value.equals(list.getValue()),
@@ -366,6 +396,28 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 		if (screenshot != null) screenshot.setChecked(ru.playsoftware.j2meloader.util.Screenshots.isButtonVisible(requireContext()));
 		((SettingsActivity) requireActivity()).screenTitle(getPreferenceScreen().getTitle());
 		((SettingsActivity) requireActivity()).focusContentWhenReady();
+        ((SettingsActivity) requireActivity()).searchVisible(getPreferenceScreen().getKey() == null);
+        Bundle args = getArguments();
+        if (args != null && args.containsKey("target")) {
+            String target = args.getString("target");
+            args.remove("target");
+            RecyclerView list = getListView();
+            if (list.getAdapter() instanceof androidx.preference.PreferenceGroupAdapter) {
+                int pos = ((androidx.preference.PreferenceGroupAdapter)list.getAdapter()).getPreferenceAdapterPosition(target);
+                if (pos >= 0) {
+                    list.scrollToPosition(pos);
+                    androidx.core.view.OneShotPreDrawListener.add(list, () -> {
+                        RecyclerView.ViewHolder holder = list.findViewHolderForAdapterPosition(pos);
+                        if (holder != null) {
+                            View row = holder.itemView;
+                            row.requestFocusFromTouch();
+                            row.setPressed(true);
+                            row.postDelayed(() -> row.setPressed(false), 400);
+                        }
+                    });
+                }
+            }
+        }
 	}
 
 	private void onFolderSelected(Uri uri) {

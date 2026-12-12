@@ -70,6 +70,8 @@ public class MenuPolishTest {
         draft.controllerTouchZones = new HashMap<>();
         draft.controllerTouchZones.put(19, new float[]{.3f,.6f,.2f});
         draft.controllerTouchZones.put(96, new float[]{.8125f,.625f,.2f});
+        draft.controllerTouchZones.put(97, new float[]{.88f,.625f,.2f});
+        draft.controllerTouchZones.put(99, new float[]{.8125f,.5f,.2f});
         AtomicInteger saves = new AtomicInteger();
         String screen = host.getString(R.string.zone_game_screen);
         try {
@@ -104,6 +106,7 @@ public class MenuPolishTest {
                             View panel = root.getChildAt(0);
                             layout(panel,size[0],size[1]);
                             assertTrue(board.getWidth() > 0 && board.getHeight() > 0);
+                            LocalizedMenuTest.capture(panel, "neighbours-" + size[0]);
                             float scale = Math.min(board.getWidth()/480f, board.getHeight()/320f);
                             float x = board.getWidth()/2f - 120*scale;
                             float y = board.getHeight()/2f + 40*scale;

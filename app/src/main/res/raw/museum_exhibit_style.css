@@ -24,3 +24,16 @@ footer a#games{color:var(--on-accent);background:var(--accent);border-radius:12p
 #archivePhoto{margin:0 0 1rem}#photoImage{width:100%;height:auto;max-height:48vh;object-fit:contain}#archivePhoto figcaption{text-align:center}
 
 [data-lighting=none] .portrait:before{opacity:0}[data-lighting=expressive] .portrait:before{opacity:.65}
+
+#gamesDevice{font-size:1.3rem;margin-bottom:12px}
+#gameStatus,.gameRow small{color:var(--dim)}
+.gameRow{display:grid;grid-template-columns:minmax(0,1fr) fit-content(38%);gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.gameRow a{border-radius:12px;padding:6px;min-height:44px;display:flex;align-items:center;gap:10px;overflow-wrap:anywhere;scroll-margin:8px 0 calc(var(--dock-height) + 10px)}
+.gameRow img{width:clamp(38px,10vw,56px);aspect-ratio:1;object-fit:contain;flex:none;border-radius:9px}
+.gameRow span{min-width:0}
+.gameRow strong,.gameRow small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.gameRow small{margin-top:3px;font-size:.78rem}
+.gameRow a:last-child{background:var(--surface);color:var(--accent);font-size:.88rem;font-weight:700;text-align:center;justify-content:center;padding-inline:12px}
+.gameRow a[aria-disabled=true]{color:var(--dim);font-weight:400}
+.pad .gameRow a:focus{outline:2px solid var(--accent);outline-offset:0}
+@media(max-width:360px){.gameRow a{gap:6px;padding-inline:3px}.gameRow a:last-child{padding-inline:7px}}

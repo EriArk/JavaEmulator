@@ -65,6 +65,14 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     }
     private int penPointer = -1;
     private boolean controllerPen;
+    synchronized Bitmap recentFrame() {
+        if (serial == 0) return null;
+        float scale = 384f / Math.max(bitmap.getWidth(), bitmap.getHeight());
+        return scale >= 1 ? zoneFrame() : Bitmap.createScaledBitmap(bitmap,
+                Math.max(1, Math.round(bitmap.getWidth() * scale)),
+                Math.max(1, Math.round(bitmap.getHeight() * scale)), true);
+    }
+
     synchronized Bitmap zoneFrame() { return serial == 0 ? null : bitmap.copy(Bitmap.Config.ARGB_8888, false); }
     public int width() { return W; }
     public int height() { return H; }

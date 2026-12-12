@@ -504,7 +504,7 @@ public final class GameMenuDialog extends Dialog {
                     androidx.core.view.accessibility.AccessibilityNodeInfoCompat info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
                 info.setClassName(android.widget.RadioButton.class.getName());
-                info.setCheckable(true); info.setChecked(selected);
+                info.setCheckable(true); info.setChecked(host.isSelected());
             }
         });
         return button;
@@ -564,7 +564,7 @@ public final class GameMenuDialog extends Dialog {
             restoreScroll = 0;
         }
     }
-    static void styleChoices(android.widget.Spinner spinner, String[] options, boolean edgePanel) {
+    public static void styleChoices(android.widget.Spinner spinner, String[] options, boolean edgePanel) {
         Context context = spinner.getContext();
         float density = context.getResources().getDisplayMetrics().density;
         spinner.setForeground(context.getDrawable(R.drawable.bg_settings_focus));

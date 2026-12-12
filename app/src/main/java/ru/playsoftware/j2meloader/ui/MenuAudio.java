@@ -34,7 +34,10 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
     private static final int[] ORIGINAL = {R.raw.menu_focus, R.raw.menu_open, R.raw.menu_back, R.raw.menu_error};
 
     private int selectedTrack() {
-        switch (prefs.getString("menu_track", "exploration")) {
+        return trackResource(prefs.getString("menu_track", "exploration"));
+    }
+    private static int trackResource(String track) {
+        switch (track) {
             case "orbit": return R.raw.menu_orbit;
             case "station": return R.raw.menu_station;
             case "pixel": return R.raw.menu_pixel;
@@ -50,6 +53,46 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
             default: return ORIGINAL;
         }
     }
+    private MediaPlayer sample;
+    private final Runnable finishSample = MenuAudio::stopPreview;
+
+    public static void stopPreview() {
+        MenuAudio s = instance;
+        if (s == null || s.sample == null) return;
+        s.clearSample();
+        s.update();
+    }
+    private void clearSample() {
+        handler.removeCallbacks(finishSample);
+        if (sample != null) { sample.release(); sample = null; }
+    }
+    public static void preview(String key, String value) {
+        MenuAudio s = instance;
+        if (s == null || !(s.active instanceof SettingsActivity) || s.interrupted
+                || s.audio.getMode() != AudioManager.MODE_NORMAL) return;
+        s.clearSample();
+        if (!s.focus && s.audio.requestAudioFocus(s, AudioManager.STREAM_MUSIC,
+                AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return;
+        s.focus = true;
+        s.unplugged = false;
+        try {
+            if (!s.receiving) {
+                ContextCompat.registerReceiver(s.app, s.noisy, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
+                        ContextCompat.RECEIVER_NOT_EXPORTED);
+                s.receiving = true;
+            }
+            s.pause();
+            boolean track = "menu_track".equals(key);
+            s.sample = MediaPlayer.create(s.app, track ? trackResource(value) : soundSet(value)[1]);
+            if (s.sample == null) { s.update(); return; }
+            float level = s.prefs.getInt(track ? "menu_music_volume" : "menu_effects_volume", track ? 25 : 35) / 100f;
+            s.sample.setVolume(level, level);
+            s.sample.setOnCompletionListener(player -> { if (s.sample == player) stopPreview(); });
+            s.sample.start();
+            s.handler.postDelayed(s.finishSample, 9000);
+        } catch (RuntimeException e) { s.clearSample(); s.update(); }
+    }
+
     private SoundPool effects;
     private final android.util.SparseIntArray samples = new android.util.SparseIntArray();
     private boolean focus, interrupted, unplugged, receiving;
@@ -95,6 +138,7 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
         }
     }
     private void update() {
+        clearSample();
         float bg = volume("music", 25), fx = volume("effects", 35);
         if (active == null || unplugged || (bg == 0 && fx == 0)) { release(); return; }
         if (interrupted) return;
@@ -150,7 +194,7 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
     }
     public static void play(int id) {
         MenuAudio s = instance;
-        if (s == null || s.active == null || s.effects == null || s.interrupted || s.unplugged) return;
+        if (s == null || s.sample != null || s.active == null || s.effects == null || s.interrupted || s.unplugged) return;
         if (!s.focus && s.audio.getMode() != AudioManager.MODE_NORMAL) return;
         long now = SystemClock.uptimeMillis();
         if (now - s.lastEffect < (id == R.raw.menu_focus ? 120 : 50)) return;
@@ -164,6 +208,7 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
         if (effects != null) effects.autoPause();
     }
     private void release() {
+        clearSample();
         handler.removeCallbacks(ramp);
         if (music != null) { music.release(); music = null; }
         if (effects != null) { effects.release(); effects = null; samples.clear(); }
@@ -176,6 +221,7 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
             interrupted = false;
             if (active != null) update();
         } else {
+            clearSample();
             interrupted = true;
             pause();
             if (change == AudioManager.AUDIOFOCUS_LOSS) release();
@@ -193,6 +239,7 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
     @Override public void onActivityPaused(Activity a) {
         if (active != a) return;
         active = null;
+        clearSample();
         pause();
         handler.postDelayed(cleanup, 300);
     }

@@ -72,6 +72,19 @@ final class ModernHome extends ScrollView {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(12), dp(6), dp(12), dp(16));
         addView(content);
+        addOnAttachStateChangeListener(new OnAttachStateChangeListener() {
+            public void onViewAttachedToWindow(View view) {
+                if (!android.animation.ValueAnimator.areAnimatorsEnabled()) return;
+                content.setAlpha(.65f);
+                content.setTranslationY(dp(5));
+                content.animate().translationY(0).alpha(1).setDuration(160).start();
+            }
+            public void onViewDetachedFromWindow(View view) {
+                content.animate().cancel();
+                content.setAlpha(1);
+                content.setTranslationY(0);
+            }
+        });
     }
 
     private int columnsFor(float widthDp) {
@@ -145,6 +158,13 @@ final class ModernHome extends ScrollView {
         states.addState(new int[0], normal);
         view.setBackground(states);
         view.setDefaultFocusHighlightEnabled(false);
+        view.setOnFocusChangeListener((target, focused) -> {
+            if (!android.animation.ValueAnimator.areAnimatorsEnabled()) {
+                target.setScaleX(1); target.setScaleY(1); return;
+            }
+            float scale = focused ? 1.018f : 1f;
+            target.animate().scaleX(scale).scaleY(scale).setDuration(130).start();
+        });
     }
     private void card(View view, int tone, float strength) {
         int base = color(R.color.config_card);
@@ -245,6 +265,41 @@ final class ModernHome extends ScrollView {
         }
         content.addView(bar);
     }
+    void resumeGame(String title, String platform, long elapsed, Bitmap frame, int icon, Runnable open) {
+        column = 0;
+        LinearLayout link = new LinearLayout(getContext());
+        link.setGravity(Gravity.CENTER_VERTICAL);
+        card(link, accent(), .23f);
+        link.setPadding(dp(8), dp(6), dp(12), dp(6));
+        ImageView shot = image(icon, frame);
+        shot.setBackground(shape(mix(color(R.color.background),accent(),.06f),0,0));
+        shot.setClipToOutline(true);
+        link.addView(shot, dp(getResources().getConfiguration().screenWidthDp < 380 ? 80 : 108), dp(68));
+        LinearLayout copy = new LinearLayout(getContext());
+        copy.setOrientation(LinearLayout.VERTICAL);
+        copy.setPadding(dp(12),0,dp(6),0);
+        String resume = getContext().getString(R.string.resume_last_game);
+        TextView heading = text(resume, 13, true);
+        heading.setTextColor(accent());
+        copy.addView(heading);
+        TextView name = text(title, 17, true);
+        name.setMaxLines(2);
+        name.setEllipsize(TextUtils.TruncateAt.END);
+        copy.addView(name);
+        String detail = platform + (elapsed < 1000 ? "" : "  ·  " + android.text.format.DateUtils.formatElapsedTime(elapsed/1000));
+        copy.addView(text(detail, 12, false));
+        link.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView play = text("▶", 21, false);
+        play.setTextColor(accent());
+        link.addView(play);
+        link.setContentDescription(resume + " · " + title + " · " + detail);
+        link.setFocusable(true);
+        link.setOnClickListener(v -> open.run());
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.topMargin = dp(8);
+        content.addView(link, params);
+    }
+
     View entry(String title, String detail, int art, int tint, Runnable action) {
         column = 0;
         LinearLayout link = new LinearLayout(getContext());

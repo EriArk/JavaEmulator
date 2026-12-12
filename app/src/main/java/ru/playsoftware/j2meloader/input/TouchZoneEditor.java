@@ -194,15 +194,18 @@ public final class TouchZoneEditor {
             float halfW = frame.getWidth()*scale/2, halfH = frame.getHeight()*scale/2;
             area.set(w/2f-halfW,h/2f-halfH,w/2f+halfW,h/2f+halfH);
         }
+        private final java.util.ArrayList<android.graphics.RectF> occupied = new java.util.ArrayList<>();
         @Override protected void onDraw(Canvas canvas) {
+            occupied.clear();
             paint.setStyle(Paint.Style.FILL); paint.setColor(Color.WHITE);
             canvas.drawBitmap(frame,null,area,paint);
-            for (int i=0;i<SOURCES.length;i++) {
-                if (SOURCES[i] != selected) marker(canvas,i);
-            }
-            for (int i=0;i<SOURCES.length;i++) if (SOURCES[i] == selected) marker(canvas,i);
+            for (int i=0;i<SOURCES.length;i++) if (SOURCES[i] != selected) marker(canvas,i,false);
+            for (int i=0;i<SOURCES.length;i++) if (SOURCES[i] == selected) marker(canvas,i,false);
+            // Place the active label first, then fit neighbours around all marker centres.
+            for (int i=0;i<SOURCES.length;i++) if (SOURCES[i] == selected) marker(canvas,i,true);
+            for (int i=0;i<SOURCES.length;i++) if (SOURCES[i] != selected) marker(canvas,i,true);
         }
-        private void marker(Canvas canvas,int index) {
+        private void marker(Canvas canvas,int index,boolean caption) {
             int source = SOURCES[index];
             if (ControllerInput.direction(source) != 0 && bindings.containsKey(ControllerZones.DPAD_STICK)
                     && !(tracking && source == selected)) return;
@@ -214,7 +217,7 @@ public final class TouchZoneEditor {
             float dp = getResources().getDisplayMetrics().density;
             paint.setColor(source == selected ? Color.YELLOW : Color.WHITE);
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(2*dp);
-            if (source < 0) {
+            if (!caption && source < 0) {
                 float reach = (preview ? radius : b[2]) * Math.min(area.width(), area.height());
                 paint.setStyle(Paint.Style.FILL);
                 paint.setAlpha(45);
@@ -227,13 +230,34 @@ public final class TouchZoneEditor {
                     canvas.drawLine(x, y - reach, x, y + reach, paint);
                 }
             }
-            canvas.drawCircle(x,y,7*dp,paint);
+            if (!caption) {
+                canvas.drawCircle(x,y,7*dp,paint);
+                occupied.add(new android.graphics.RectF(x-8*dp,y-8*dp,x+8*dp,y+8*dp));
+                return;
+            }
             paint.setStyle(Paint.Style.FILL); paint.setTextSize(14*dp);
             paint.setShadowLayer(3*dp,0,0,Color.BLACK);
             if (source == ControllerZones.DPAD_STICK) { paint.clearShadowLayer(); return; }
             String label = sourceLabels[index];
-            float labelX = Math.max(area.left,Math.min(x+8*dp, area.right-paint.measureText(label)));
-            canvas.drawText(label,labelX,Math.max(area.top+15*dp,y-5*dp),paint);
+            if (ControllerInput.direction(source) != 0) label = label.substring(label.length() - 1);
+            if (source == ControllerZones.LEFT_STICK) label = "L";
+            if (source == ControllerZones.RIGHT_STICK) label = "R";
+            float w = paint.measureText(label)+4*dp, h = 19*dp;
+            android.graphics.RectF box = new android.graphics.RectF(0,0,w,h);
+            for (int side=0;side<4;side++) {
+                float left = side == 0 ? x+9*dp : side == 1 ? x-9*dp-w : x-w/2;
+                float top = side == 2 ? y-9*dp-h : side == 3 ? y+9*dp : y-h/2;
+                box.offsetTo(Math.max(area.left,Math.min(left,area.right-w)),
+                        Math.max(area.top,Math.min(top,area.bottom-h)));
+                boolean clear = true;
+                for (android.graphics.RectF busy : occupied) {
+                    if (android.graphics.RectF.intersects(busy,box)) { clear=false; break; }
+                }
+                if (!clear) continue;
+                occupied.add(box);
+                canvas.drawText(label,box.left+2*dp,box.top+14*dp,paint);
+                break;
+            }
             paint.clearShadowLayer();
         }
         @Override public boolean onTouchEvent(MotionEvent e) {

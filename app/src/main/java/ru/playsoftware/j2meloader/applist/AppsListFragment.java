@@ -249,8 +249,22 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         modernHome.endShelfStrip();
         if (shelves.isEmpty()) modernHome.tile(getString(R.string.library_add_game), R.drawable.ic_library_plus, null, this::openLastDirectory);
         recent.sort(java.util.Comparator.comparingLong(AppItem::getLastPlayedAt).reversed());
-        if (!recent.isEmpty()) modernHome.section(R.string.library_recent, () -> openHomeCollection(AppsListAdapter.CATEGORY_RECENT));
-        for (int i = 0; i < Math.min(6, recent.size()); i++) {
+        if (!recent.isEmpty()) {
+            AppItem last = recent.get(0);
+            int shelf = LibraryQuery.platform(last);
+            String key = last.getPath().replace('/', '-');
+            android.graphics.Bitmap picture = ru.playsoftware.j2meloader.util.RecentSession.frame(requireContext(), key);
+            if (picture == null) picture = IconArtUtils.decodeForDisplay(last.getCoverPathExt(), dp(140));
+            if (picture == null) picture = IconArtUtils.loadLargeIcon(last.getImagePathExt(), dp(86));
+            modernHome.resumeGame(last.getTitle(), LibraryQuery.PLATFORMS[shelf],
+                    ru.playsoftware.j2meloader.util.RecentSession.elapsed(requireContext(), key), picture,
+                    PlatformGridView.stickerResource(requireContext(), shelf), () -> {
+                        enterPlatform(shelf);
+                        startApp(last, false);
+                    });
+        }
+        if (recent.size() > 1) modernHome.section(R.string.library_recent, () -> openHomeCollection(AppsListAdapter.CATEGORY_RECENT));
+        for (int i = 1; i < Math.min(7, recent.size()); i++) {
             AppItem item = recent.get(i);
             int shelf = LibraryQuery.platform(item);
             android.graphics.Bitmap cover = IconArtUtils.decodeForDisplay(item.getCoverPathExt(), dp(120));

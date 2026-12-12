@@ -1,6 +1,6 @@
 'use strict';
 const byId = id => document.getElementById(id);
-const tabs = ['overview','history','gallery'];
+const tabs = ['overview','history','gallery','games'];
 const symbols = {
   overview:'M3 9 12 4 21 9H3Zm2 11h14M7 12v5m5-5v5m5-5v5',
   history:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14',
@@ -24,6 +24,9 @@ function renderMuseum(m) {
   for (const key of ['bg','surface','ink','dim','accent','on-accent'])
     document.documentElement.style.setProperty('--'+key,m[key]);
   document.title = m.device;
+  byId('gamesDevice').textContent = m.device;
+  byId('gameStatus').textContent = m.waiting;
+  restoreGame = m.controller && m.section === 'games' ? m.focus : null;
   for (const id of ['exhibit','device','headline','article','open','back','sources','credit'])
     byId(id).textContent = m[id];
   byId('intro').textContent = m.article;
@@ -50,7 +53,7 @@ function renderMuseum(m) {
   }
   const nav = byId('sections');
   nav.replaceChildren();
-  for (const id of [...tabs,'games']) {
+  for (const id of tabs) {
     if ((id === 'games' && !m.hasGames) || (id === 'gallery' && !m.art)) continue;
     const a = document.createElement('a'), caption = document.createElement('span');
     a.id = id; a.href = 'open/'+id+'?focus='+id; caption.textContent = m[id];
@@ -70,6 +73,7 @@ function museumKey(key) {
   if (!active.matches('a')) { current.focus({preventScroll:true}); if (key === 'open') return; }
   const focused = document.activeElement;
   if (key === 'open') { focused.click(); return; }
+  if (current.id === 'games' && gameKey(focused,key)) return;
   if (key === 'left' || key === 'right') {
     const index = nav.indexOf(focused);
     nav[index < 0 ? nav.indexOf(current) : Math.max(0,Math.min(nav.length-1,index+(key==='left'?-1:1)))].focus({preventScroll:true});
@@ -86,3 +90,62 @@ function museumKey(key) {
 }
 new ResizeObserver(entries => document.documentElement.style.setProperty('--dock-height',entries[0].target.offsetHeight+'px')).observe(document.querySelector('footer'));
 document.addEventListener('pointerdown',()=>document.body.classList.remove('pad'),{passive:true});
+
+let restoreGame;
+function renderGames(rows, status) {
+  const list = byId('gameRows');
+  const previous = list.contains(document.activeElement) ? document.activeElement.id : restoreGame;
+  restoreGame = null;
+  byId('gameStatus').textContent = rows.length ? '' : status;
+  // Reuse the focused link and its image as queue progress changes.
+  const keep = new Set();
+  rows.forEach((game,index) => {
+    let entry = byId(game.id)?.parentElement;
+    if (!entry) {
+      entry = document.createElement('div');
+      entry.className = 'gameRow';
+      const link = document.createElement('a'), action = document.createElement('a');
+      link.id = game.id; action.id = 'action-'+game.id;
+      for (const a of [link,action]) a.href = 'open/'+a.id+'?focus='+a.id;
+      const art = document.createElement('img'), title = document.createElement('span');
+      art.alt = ''; art.loading = 'lazy';
+      if (game.icon) {
+        art.addEventListener('error',()=>{ art.src = 'art/'+game.art; },{once:true});
+        art.src = 'icon/'+game.id;
+      } else art.src = 'art/'+game.art;
+      title.append(document.createElement('strong'),document.createElement('small'));
+      link.append(art,title); entry.append(link,action);
+    }
+    const [link,action] = entry.children;
+    link.querySelector('strong').textContent = game.title;
+    link.querySelector('small').textContent = game.detail || '';
+    action.textContent = game.label;
+    action.setAttribute('aria-disabled',String(!game.enabled));
+    action.setAttribute('aria-label',game.label+' · '+game.title);
+    if (list.children[index] !== entry) list.insertBefore(entry,list.children[index] || null);
+    keep.add(entry);
+  });
+  for (const child of [...list.children]) if (!keep.has(child)) child.remove();
+  if (previous && !byId('gamesPane').hidden) {
+    const dest = byId(previous) || byId('games');
+    if (dest !== document.activeElement) dest.focus();
+  }
+}
+function gameKey(focused,key) {
+  const list = byId('gameRows'), row = focused.closest('.gameRow');
+  let target;
+  if (!row) {
+    if (key !== 'up' && key !== 'down') return false;
+    target = list.firstElementChild?.firstElementChild;
+  } else if (key === 'left' || key === 'right') {
+    target = row.children[key === 'right' ? 1 : 0];
+  } else {
+    const next = key === 'up' ? row.previousElementSibling : row.nextElementSibling;
+    target = next?.children[row.lastElementChild === focused ? 1 : 0];
+  }
+  if (target) {
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest'});
+  } else byId('games').focus({preventScroll:true});
+  return true;
+}

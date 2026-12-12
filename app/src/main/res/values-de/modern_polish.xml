@@ -1,0 +1,8 @@
+<resources>
+    <string name="resume_last_game">Weiterspielen</string>
+    <string name="find_setting">Einstellungen suchen</string>
+    <string name="listen_preview">Zum Anhören auswählen, dann speichern</string>
+    <string name="inline_get">Laden</string>
+    <string name="inline_offline">Offline</string>
+    <string name="game_catalogue_wait">Spiele werden gesucht…</string>
+</resources>

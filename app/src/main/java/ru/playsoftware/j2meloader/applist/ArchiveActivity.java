@@ -206,8 +206,9 @@ public final class ArchiveActivity extends AppCompatActivity {
             root.addView(summary);
             LinearLayout options = new LinearLayout(this);
             Spinner channel = new Spinner(this);
-            channel.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item,
-                    new String[]{getString(R.string.archive_public), getString(R.string.archive_tester)}));
+            String[] feeds = {getString(R.string.archive_public), getString(R.string.archive_tester)};
+            if (modern) ru.playsoftware.j2meloader.input.GameMenuDialog.styleChoices(channel, feeds, true);
+            else channel.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, feeds));
             channel.setSelection(tester ? 1 : 0);
             channel.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 public void onNothingSelected(AdapterView<?> parent) {}
@@ -241,6 +242,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         }
         if (DOWNLOADS.equals(page)) addNetworkSetting(root);
         busy = new ProgressBar(this);
+        if (modern) busy.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(color(R.color.accent)));
         root.addView(busy, new LinearLayout.LayoutParams(-1, dp(36)));
         list = new ListView(this);
         list.setId(R.id.archive_items);
@@ -464,7 +466,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                         installed == null || external == null ? "" : getString(ownedGame(game) == null ? R.string.install : R.string.play);
                 String title = game.optString("title"), platform = LibraryQuery.PLATFORMS[shelf];
                 if (matchesQuery(title + " " + platform + " " + game.optString("author") + " " + game.optString("version") + " " + action))
-                    rows.add(new Row(title, platform + (action.isEmpty() ? "" : " · " + action), gameArtwork(game, shelf), () -> showGame(game)));
+                    rows.add(new Row(title, platform + (action.isEmpty() ? "" : " · " + action), gameArtwork(this, game, shelf), () -> showGame(game)));
             }
         } else {
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
@@ -493,7 +495,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                     if (!LibraryNavigation.available(shelf)) continue;
                     if (shown++ == 0) archiveHome.section(R.string.archive_recommended, () -> startActivity(intent(this, GAMES)));
                     String name = game.optString("title");
-                    archiveHome.tile(name, gameArtwork(game, shelf), null, () -> showGame(game));
+                    archiveHome.tile(name, gameArtwork(this, game, shelf), null, () -> showGame(game));
                     if (shown == 3) break;
                 }
                 archiveHome.entry(getString(R.string.archive_refresh), getString(R.string.archive_revision, catalogue.revision),
@@ -734,7 +736,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             gallery.route("sources", () -> {
                 String[] urls = new String[sources.length()];
                 for (int n = 0; n < urls.length; n++) urls[n] = sources.optString(n);
-                new AlertDialog.Builder(this).setTitle(catalogue.sourcesLabel)
+                new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(catalogue.sourcesLabel)
                         .setItems(urls, (dialog, index) -> openWebSource(Uri.parse(urls[index])))
                         .setNegativeButton(android.R.string.cancel, null).show();
             });
@@ -782,7 +784,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             data.put("guide", gallery.image(R.drawable.museum_reader_guide))
                     .put("guideLabel", getString(R.string.museum_guide_label))
                     .put("guideHint", getString(R.string.museum_guide_hint));
-            gallery.route("guide", () -> new AlertDialog.Builder(this).setTitle(R.string.museum_guide_label)
+            gallery.route("guide", () -> new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(R.string.museum_guide_label)
                     .setMessage(R.string.museum_guide_hint).setPositiveButton(android.R.string.ok,null).show());
         }
         featuredTours(data);
@@ -918,9 +920,9 @@ public final class ArchiveActivity extends AppCompatActivity {
             message = manual && hint != R.string.platform_no_system ? getString(hint) : resourceStatus(resource[2]);
             if (manual) action = R.string.resource_choose_file;
         }
-        AlertDialog.Builder card = new AlertDialog.Builder(this).setTitle(resource[1]).setMessage(message)
+        AlertDialog.Builder card = new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(resource[1]).setMessage(message)
                 .setPositiveButton(R.string.close, null)
-                .setNeutralButton(R.string.native_queue_details, (d,w) -> new AlertDialog.Builder(this)
+                .setNeutralButton(R.string.native_queue_details, (d,w) -> new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this)
                         .setTitle(resource[1]).setMessage(detail).setPositiveButton(R.string.close, null).show());
         if (available && AppsListFragment.hasSystemInstaller(shelf)) {
             card.setNegativeButton(action, (d,w) -> {
@@ -940,7 +942,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         File folder = updateFolder(update);
         boolean downloaded = new File(folder, "update.apk").isFile();
         boolean partial = new File(folder, "update.apk.part").length() > 0;
-        new AlertDialog.Builder(this).setTitle(update.optString("version"))
+        new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(update.optString("version"))
                 .setMessage(update.optString("abi") + " · " + android.text.format.Formatter.formatFileSize(this, update.optLong("size")))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setNeutralButton(R.string.archive_notes, (d,w) -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(update.optString("notes")))))
@@ -1001,7 +1003,7 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void downloadDialog(ArchiveDownloads.Item item) {
         String status = downloadStatus(item);
-        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle(item.title)
+        AlertDialog.Builder dialog = new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(item.title)
                 .setMessage(item.state == ArchiveDownloads.State.FAILED && item.error != null ? status + "\n" + item.error : status)
                 .setNegativeButton(android.R.string.cancel, null);
         if (item.state != ArchiveDownloads.State.REMOVING)
@@ -1118,7 +1120,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         address.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
         address.setHint("https://…");
         address.setText(getPreferences(MODE_PRIVATE).getString("testerFeedUrl",""));
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.archive_tester_feed)
+        AlertDialog dialog = new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(R.string.archive_tester_feed)
                 .setView(address).setNegativeButton(android.R.string.cancel,null)
                 .setPositiveButton(android.R.string.ok,null).create();
         dialog.show();
@@ -1221,12 +1223,12 @@ public final class ArchiveActivity extends AppCompatActivity {
         return ownedGames.get(game.optInt("platform") + "/" + game.optString("sha256"));
     }
 
-    private int gameArtwork(JSONObject game, int shelf) {
+    static int gameArtwork(Context context, JSONObject game, int shelf) {
         switch (game.optString("id")) {
             case "netpress.sudoku-j2me": return R.drawable.archive_sudoku;
             case "abyssme.pocket-lights": return R.drawable.archive_pocket_lights;
             case "beepydev.donut-clicker": return R.drawable.archive_donut;
-            default: return art(shelf);
+            default: return PlatformGridView.stickerResource(context, shelf);
         }
     }
 
@@ -1252,7 +1254,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             JSONObject model = new JSONObject().put("title", game.getString("title"))
                     .put("platform", LibraryQuery.PLATFORMS[shelf]).put("version", game.getString("version"))
                     .put("author", game.getString("author")).put("license", game.getString("license"))
-                    .put("art", gallery.image(gameArtwork(game, shelf))).put("notice", game.getString("notice"))
+                    .put("art", gallery.image(gameArtwork(this, game, shelf))).put("notice", game.getString("notice"))
                     .put("size", android.text.format.Formatter.formatShortFileSize(this, game.getLong("size")))
                     .put("ready", ready).put("available", available)
                     .put("action", getString(!available ? R.string.archive_engine_unavailable :
@@ -1299,11 +1301,11 @@ public final class ArchiveActivity extends AppCompatActivity {
         }
         if (installed == null || external == null || preparing) return;
         if (!LibraryNavigation.available(game.optInt("platform"))) {
-            new AlertDialog.Builder(this).setMessage(R.string.archive_engine_unavailable).setPositiveButton(android.R.string.ok,null).show();
+            new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setMessage(R.string.archive_engine_unavailable).setPositiveButton(android.R.string.ok,null).show();
             return;
         }
         AppItem owned = ownedGame(game);
-        new AlertDialog.Builder(this).setTitle(game.optString("title"))
+        new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(game.optString("title"))
                 .setMessage(LibraryQuery.PLATFORMS[game.optInt("platform")] + " · " + game.optString("version")
                         + "\n" + game.optString("author") + " · " + game.optString("license") + " · "
                         + android.text.format.Formatter.formatShortFileSize(this, game.optLong("size")))
@@ -1311,7 +1313,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 .setNeutralButton(R.string.archive_license, (d,w) -> {
                     try {
                         String license = game.getString("notice");
-                        new AlertDialog.Builder(this).setTitle(game.optString("license")).setMessage(license + "\n" + game.optString("source"))
+                        new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(game.optString("license")).setMessage(license + "\n" + game.optString("source"))
                                 .setPositiveButton(android.R.string.ok, null).show();
                     } catch (Exception e) { fail(e); }
                 }).setPositiveButton(owned == null ? R.string.install : R.string.play, (d,w) -> {
@@ -1326,11 +1328,25 @@ public final class ArchiveActivity extends AppCompatActivity {
     }
 
     private void playOwned(AppItem owned) {
-        if (owned instanceof ExternalLibrary.Item) ((ExternalLibrary.Item) owned).launch(this, false);
+        playOwned(this, repository, owned);
+    }
+
+    static void playOwned(AppCompatActivity host, AppRepository repository, AppItem owned) {
+        if (owned instanceof ExternalLibrary.Item) ((ExternalLibrary.Item) owned).launch(host, false);
         else {
             repository.recordLaunch(owned);
-            Config.startApp(this, owned.getTitle(), owned.getPathExt(), false);
+            Config.startApp(host, owned.getTitle(), owned.getPathExt(), false);
         }
+    }
+
+    static File verifiedFile(Context host, ArchiveDownloads downloads, ArchiveDownloads.Item item) throws IOException {
+        File file = item.file(host);
+        if (!file.isFile() || file.length() != item.size ||
+                !item.digest.equals(ru.playsoftware.j2meloader.catalog.SourceIdentity.sha256(file))) {
+            downloads.invalidate(item);
+            throw new IOException(host.getString(R.string.archive_download_again));
+        }
+        return file;
     }
 
     private void verifyGame(JSONObject game, ArchiveDownloads.Item item) {
@@ -1339,12 +1355,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         render();
         worker.execute(() -> {
             try {
-                File file = item.file(this);
-                if (!file.isFile() || file.length() != item.size ||
-                        !item.digest.equals(ru.playsoftware.j2meloader.catalog.SourceIdentity.sha256(file))) {
-                    downloads.invalidate(item);
-                    throw new IOException(getString(R.string.archive_download_again));
-                }
+                File file = verifiedFile(this, downloads, item);
                 runOnUiThread(() -> {
                     preparing = false;
                     if (isFinishing() || isDestroyed()) return;
@@ -1483,7 +1494,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (isDestroyed() || isFinishing()) return;
         busy.setVisibility(View.GONE);
         ru.playsoftware.j2meloader.ui.MenuAudio.play(R.raw.menu_error);
-        new AlertDialog.Builder(this).setTitle(R.string.error).setMessage(e.getLocalizedMessage()).setPositiveButton(android.R.string.ok, null).show();
+        new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(R.string.error).setMessage(e.getLocalizedMessage()).setPositiveButton(android.R.string.ok, null).show();
     }
     private int art(int shelf) { return shelf <= 0 ? 0 : PlatformGridView.stickerResource(this, shelf); }
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }

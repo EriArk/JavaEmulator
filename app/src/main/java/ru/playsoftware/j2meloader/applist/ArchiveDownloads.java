@@ -86,6 +86,7 @@ final class ArchiveDownloads {
         restore();
         network.registerDefaultNetworkCallback(new ConnectivityManager.NetworkCallback() {
             @Override public void onCapabilitiesChanged(Network n, NetworkCapabilities caps) { networkChanged(); }
+            @Override public void onLost(Network n) { networkChanged(); }
         });
     }
 
@@ -191,7 +192,13 @@ final class ArchiveDownloads {
         return network.getActiveNetwork() != null &&
                 (!settings.getBoolean("unmetered", true) || !network.isActiveNetworkMetered());
     }
+    private Boolean online;
     synchronized void networkChanged() {
+        boolean connected = network.getActiveNetwork() != null;
+        if (online == null || online != connected) {
+            online = connected;
+            changed();
+        }
         if (networkAllowed()) for (Item item : items.values()) if (item.state == State.WAITING) schedule(item);
     }
 

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Continue playing, settings search and exhibit game actions
+
+**Unreleased source and local Retroid tester.** Reopen the latest game from Modern Home. Supported sessions add a game-only thumbnail and elapsed time. Search translated settings and preview music or button sounds before saving. Modern menus gain short focus and page transitions, themed alerts and clearer touch-zone labels. Exhibit Games now lists installed games and signed Archive editions directly, with separate details and action targets. [Checks and remaining work](docs/checks/2026-12-12-menu-personalization.md#continue-playing-and-exhibit-games)
+
 ## 2026-12-12 — Use a D-pad as a touchscreen joystick
 
 **Unreleased source and local Retroid tester.** Under Controls → Controller touch zones, select “D-pad as joystick” and drag from the stick center to its edge. A change of direction moves the same contact. Releasing the pad lifts it. Individual direction bindings remain available when you unbind the joystick. On Retroid, Tizen 2048 accepted all four directions and a held turn produced one swipe on release. The editor previews the radius and moves its tools beside the game on wide screens. Controller mapping rows adapt to long labels, and profile, button name and pixel dialogs use the selected palette. [Controls and device checks](docs/checks/2026-12-12-menu-personalization.md#d-pad-joystick-and-menu-polish)

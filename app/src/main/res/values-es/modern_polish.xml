@@ -1,0 +1,8 @@
+<resources>
+    <string name="resume_last_game">Seguir jugando</string>
+    <string name="find_setting">Buscar en ajustes</string>
+    <string name="listen_preview">Selecciona para escuchar y guarda</string>
+    <string name="inline_get">Descargar</string>
+    <string name="inline_offline">Sin conexión</string>
+    <string name="game_catalogue_wait">Buscando juegos…</string>
+</resources>

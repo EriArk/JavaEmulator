@@ -1,0 +1,8 @@
+<resources>
+    <string name="resume_last_game">Continue playing</string>
+    <string name="find_setting">Search settings</string>
+    <string name="listen_preview">Choose to preview, then save</string>
+    <string name="inline_get">Download</string>
+    <string name="inline_offline">Offline</string>
+    <string name="game_catalogue_wait">Looking for games…</string>
+</resources>

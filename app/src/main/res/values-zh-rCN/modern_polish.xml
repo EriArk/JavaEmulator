@@ -1,0 +1,8 @@
+<resources>
+    <string name="resume_last_game">继续游戏</string>
+    <string name="find_setting">搜索设置</string>
+    <string name="listen_preview">选择试听后保存</string>
+    <string name="inline_get">下载</string>
+    <string name="inline_offline">离线</string>
+    <string name="game_catalogue_wait">正在查找游戏…</string>
+</resources>

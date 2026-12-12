@@ -86,3 +86,25 @@ On December 12 the same local tester ran two installed games. USB commands injec
 From left to right, the board is shown before input, while holding up, up-left and left, and after release.
 
 ![Four identical boards followed by one move to the left](../../screenshots/development/2026-12-12-menu/held-turn.webp)
+
+## Continue playing and exhibit games
+
+Unreleased implementation, checked on Retroid Pocket Classic with local combined ARM64 testers. The device remained muted. Input came from USB-injected touch and controller events. The phone, square and wide captures use Android size overrides on this handheld.
+
+- Modern Home reopened Tizen 2048. After closing it, the home card showed the board without overlay buttons or FPS. After Sudoku J2ME, the replacement thumbnail and timer survived an in-place update. The card uses the normal launch path. Recovery of the exact game state depends on the engine. Only sessions observed by the Java ME Canvas and shared HandheldActivity hooks contribute time. There is no historical backfill. One replaceable frame is held in private cache.
+- Entering “орб” in Russian settings found the music choice through its translated track name. Selecting the result focused the track preference. Android reported a started media player. Cancelling both a track and a button sound selection preserved the saved values. Audible mixing was not assessed.
+- The compiled resource table contained 2,052 of 2,052 translatable entries for English, Russian, German, Spanish, French, Brazilian Portuguese, Japanese and Simplified Chinese. Resource presence does not certify translation quality.
+- In the Nokia 6230 exhibit, opened the signed Sudoku J2ME edition from its name, returned to the same row and launched it from the separate Play action. The playing board appeared. Exiting returned to the same action. Also opened an imported game's information and reached its title screen. Signed package actions use the process-wide Archive queue, recheck file length and SHA-256 and request the normal interactive installer. The tested Sudoku edition was already installed. No new remote download, interrupted transfer or firmware acquisition was verified.
+- Issue #187 remains open. The 216 authored tour stops reference exhibits and editorial prompts without exact game edition IDs. No games were inserted into the narration. No catalogue expansion, release upload, change to the public update feed or tester distribution was made.
+
+![Home after 2048 on three viewport shapes](../../screenshots/development/2026-12-12-menu/continue.webp)
+
+![Settings search, selected result and previews](../../screenshots/development/2026-12-12-menu/find-sound.webp)
+
+The final tester passed 67 Android instrumentation checks plus the dedicated [exhibit navigation and localized action test](../../app/src/androidTest/java/ru/playsoftware/j2meloader/applist/ExhibitGamesTest.java). B dismissed the imported-title dialog and returned focus to its row. Installed icons loaded on the three viewport shapes. Adjacent A, B and X targets kept distinct labels at 320, 440 and 600 dp. Eleven sampled save files retained their digests across the final update and checks. The device size override and temporary instrumentation package were removed.
+
+![Exhibit games with separate controller targets](../../screenshots/development/2026-12-12-menu/exhibit-games.webp)
+
+![Neighbouring controller targets](../../screenshots/development/2026-12-12-menu/zone-labels.webp)
+
+Local evidence under `build/test-runs` includes the initial workflow captures in `20261212-170659-n5o9ll9w`, final tester in `20261212-171604-yyucpbo_`, menu checks in `20261212-171808-x_i4v01h` and exhibit checks in `20261212-172017-_6zf7rx3`. Final private APK SHA-256 is `7f1120ed8d1f4ed6b9558b57961edf35c1c6e2b260b8e841d4cb4c9227836f9f`.

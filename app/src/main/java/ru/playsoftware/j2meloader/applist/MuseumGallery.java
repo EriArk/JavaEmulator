@@ -25,6 +25,7 @@ final class MuseumGallery extends WebView {
     private final String page;
     private final Map<String,Runnable> routes = new HashMap<>();
     private final Set<Integer> images = java.util.Collections.newSetFromMap(new ConcurrentHashMap<>());
+    private final Map<String,AppItem> gameIcons = new ConcurrentHashMap<>();
     private String selection;
     private boolean loaded, pad;
     private JSONObject model;
@@ -79,6 +80,20 @@ final class MuseumGallery extends WebView {
                             return new WebResourceResponse(asset.endsWith(".png") ? "image/png" : "image/jpeg",
                                     null, getResources().getAssets().open(asset));
                         } catch (java.io.IOException ignored) { }
+                    }
+                    if (screen == Page.EXHIBIT && uri.getPath().startsWith("/icon/")) {
+                        // Only serve downsampled pixels from a known library entry, never a URL-supplied path.
+                        AppItem item = gameIcons.get(uri.getLastPathSegment());
+                        if (item != null) try {
+                            android.graphics.Bitmap image = IconArtUtils.loadLargeIcon(item.getImagePathExt(), 128);
+                            if (image == null) image = IconArtUtils.decodeForDisplay(item.getCoverPathExt(), 128);
+                            if (image != null) {
+                                java.io.ByteArrayOutputStream pixels = new java.io.ByteArrayOutputStream();
+                                image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, pixels);
+                                return new WebResourceResponse("image/png", null,
+                                        new java.io.ByteArrayInputStream(pixels.toByteArray()));
+                            }
+                        } catch (RuntimeException ignored) { /* fall back to device artwork */ }
                     }
                     if (uri.getPath().startsWith("/art/")) {
                         try {
@@ -150,9 +165,23 @@ final class MuseumGallery extends WebView {
         model = data;
         display();
     }
+    void clearGameLinks() {
+        gameIcons.clear();
+        routes.keySet().removeIf(key -> key.startsWith("item-") || key.startsWith("action-item-"));
+    }
+    void gameIcon(String id, AppItem item) { gameIcons.put(id, item); }
+
+    private String gameRows;
+    void games(org.json.JSONArray rows, String status) {
+        String next = "renderGames(" + rows + "," + JSONObject.quote(status) + ")";
+        if (next.equals(gameRows)) return;
+        gameRows = next;
+        if (loaded && model != null) evaluateJavascript(next, null);
+    }
     private void display() {
         if (loaded && model != null) {
             evaluateJavascript("renderMuseum(" + model.toString() + ")", null);
+            if (gameRows != null) evaluateJavascript(gameRows, null);
             if (!model.optBoolean("editing")) requestFocus();
         }
     }

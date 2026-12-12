@@ -124,6 +124,7 @@ public class MicroActivity extends AppCompatActivity {
 	private InputMethodManager inputMethodManager;
 	private int menuKey;
 	private String appPath;
+    private final ru.playsoftware.j2meloader.util.RecentSession recentSession = new ru.playsoftware.j2meloader.util.RecentSession();
 	private ControllerMapperView controllerMapper;
 	private ru.playsoftware.j2meloader.input.GameMenuDialog gameMenu;
 	private MapperDialog settingsMapper;
@@ -375,6 +376,7 @@ public class MicroActivity extends AppCompatActivity {
 
 	@Override
 	public void onPause() {
+        recentSession.active(this, null, false, () -> current instanceof Canvas ? ((Canvas)current).controllerZoneFrame() : null);
 		if (keyboardViewport != null) keyboardViewport.keypad().dismiss();
 		if (fastForward != null) fastForward.cancel();
 		if (settingsPreview != null) settingsPreview.suspend();
@@ -764,7 +766,11 @@ public class MicroActivity extends AppCompatActivity {
 		if (fpsHud != null) fpsHud.active(microLoader.getTouchSettings().showFps && current instanceof Canvas
 				&& visible && hasWindowFocus() && unobscured && (gameMenu == null || !gameMenu.isShowing())
 				&& (settingsMapper == null || !settingsMapper.isShowing()), microLoader.getTouchSettings().frameInterpolation);
-		boolean show = current instanceof Canvas && (Screenshots.isButtonVisible(this) || microLoader != null && microLoader.getTouchSettings().compactGameBar) && unobscured;
+		if (appPath != null) recentSession.active(this, new java.io.File(appPath).getName(),
+                current instanceof Canvas && visible && hasWindowFocus() && unobscured
+                    && (gameMenu == null || !gameMenu.isShowing()) && (settingsMapper == null || !settingsMapper.isShowing()),
+                () -> current instanceof Canvas ? ((Canvas)current).controllerZoneFrame() : null);
+        boolean show = current instanceof Canvas && (Screenshots.isButtonVisible(this) || microLoader != null && microLoader.getTouchSettings().compactGameBar) && unobscured;
 		binding.gameScreenshotButton.setVisibility(show ? View.VISIBLE : View.GONE);
 		binding.gameScreenshotButton.setEnabled(!screenshotPending);
 		if (gameChrome != null) gameChrome.update(visible && hasWindowFocus() && unobscured

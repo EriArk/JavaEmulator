@@ -1,0 +1,8 @@
+<resources>
+    <string name="resume_last_game">ゲームを続ける</string>
+    <string name="find_setting">設定を検索</string>
+    <string name="listen_preview">選択して試聴してから保存</string>
+    <string name="inline_get">ダウンロード</string>
+    <string name="inline_offline">オフライン</string>
+    <string name="game_catalogue_wait">ゲームを検索中…</string>
+</resources>

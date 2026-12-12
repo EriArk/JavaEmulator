@@ -52,6 +52,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
     private ScrollView scroll;
     private MuseumGallery exhibit;
     private String section;
+    private MuseumGames games;
     private String openPanel;
     private JSONObject card, labels;
 
@@ -251,16 +252,18 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             facts.put(new JSONArray().put(labels.getString(key)).put(values.optString(value, value)));
         }
         data.put("facts", facts);
-        for (String tab : new String[]{"overview", "history", "gallery"}) {
+        for (String tab : new String[]{"overview", "history", "gallery", "games"}) {
             exhibit.route(tab, () -> {
                 section = tab;
+                if (games != null) games.visible("games".equals(tab));
+                else if ("games".equals(tab)) games = new MuseumGames(this, exhibit, shelf);
                 exhibit.evaluateJavascript("openSection('" + tab + "')", null);
             });
         }
         exhibit.route("sources", this::showSources);
         exhibit.route("credit", this::showCredit);
-        exhibit.route("games", () -> startActivity(ArchiveActivity.intent(this, "games")
-                .putExtra("shelf", shelf).putExtra("fromExhibit", true)));
+        data.put("waiting", getString(R.string.game_catalogue_wait));
+        if ("games".equals(section)) games = new MuseumGames(this, exhibit, shelf);
         exhibit.show(data);
     }
 
@@ -307,14 +310,14 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         JSONArray sources = card.optJSONArray("sources");
         String[] names = new String[sources.length()];
         for (int i = 0; i < names.length; i++) names[i] = Uri.parse(sources.optString(i)).getHost();
-        panel("sources", new AlertDialog.Builder(this).setTitle(labels.optString("sources"))
+        panel("sources", new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(labels.optString("sources"))
                 .setItems(names, (dialog, which) -> openLink(sources.optString(which))));
     }
 
     private void showCredit() {
         String credit = card.optString("credit");
         Matcher match = CREDIT_LINK.matcher(credit);
-        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle(labels.optString("imageCredit"))
+        AlertDialog.Builder dialog = new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(labels.optString("imageCredit"))
                 .setMessage(match.replaceAll("$1"))
                 .setPositiveButton(Uri.parse(card.optString("creditSource")).getHost(),
                         (d, w) -> openLink(card.optString("creditSource")));

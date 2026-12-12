@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Library, settings and exhibit games (2026-12-12)
+
+Unreleased source and a local ARM64 tester. Modern Home can reopen the latest game and show a private thumbnail and measured foreground time from participating Java ME and shared handheld sessions. Settings now searches localized titles and choice labels. Modern audio choices support preview before saving. The Modern exhibit Games tab combines signed editions with installed titles and keeps separate controls for details and play or download. Catalogue expansion and direct tour edition links remain open in #187. [Scope and Retroid checks](checks/2026-12-12-menu-personalization.md#continue-playing-and-exhibit-games)
+
 ## Menu personalization (2026-12-12)
 
 Unreleased source and the local Retroid tester include a new Modern settings grid, six menu backgrounds plus a solid color, four music tracks and four interface sound sets. Backgrounds follow the active color palette. Appearance offers a live sample and a shared 0–100 intensity control. Library, Archive and Museum layouts adapt to handheld and phone widths. The touch editor, in-game settings and installer use localized actions across the eight selectable languages. The touch editor scrolls its tabs and stacks long labels. The seven translations cover all 2,046 translatable resource keys, including platform setup, profile assignment and storage recovery. The game area editor ignores empty drafts during rotation. [Coverage and limits](checks/2026-12-12-menu-personalization.md#platform-setup-profiles-and-storage) [Layout and locale checks](checks/2026-12-12-menu-personalization.md#localized-controls-and-installer) [Device checks and captures](checks/2026-12-12-menu-personalization.md)

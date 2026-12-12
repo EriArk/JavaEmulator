@@ -28,12 +28,21 @@ public class SettingsActivity extends CompactSettingsActivity implements
 	@Override
 	protected void onCreate(@Nullable Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		refreshBackdrop();
+        search = headerButton(getString(R.string.find_setting), R.drawable.ic_library_search, () -> {
+            androidx.fragment.app.Fragment f = getSupportFragmentManager().findFragmentById(R.id.settings_content);
+            if (f instanceof SettingsFragment) new SettingsSearch(this, (SettingsFragment) f).show();
+        });
+        refreshBackdrop();
 		if (savedInstanceState == null) getSupportFragmentManager().beginTransaction()
 				.replace(R.id.settings_content, new SettingsFragment()).commit();
 	}
 
-	void refreshBackdrop() {
+    private android.widget.ImageButton search;
+    void searchVisible(boolean visible) {
+        search.setVisibility(visible ? android.view.View.VISIBLE : android.view.View.GONE);
+    }
+
+    void refreshBackdrop() {
 		if (!"modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(this))) return;
 		ru.playsoftware.j2meloader.ui.MenuBackdrop.apply((android.view.View) screenContent.getParent());
 		screenContent.setBackground(null);
@@ -44,11 +53,17 @@ public class SettingsActivity extends CompactSettingsActivity implements
 
 	@Override public boolean onPreferenceStartScreen(androidx.preference.PreferenceFragmentCompat caller,
 			androidx.preference.PreferenceScreen screen) {
-		Bundle args = new Bundle(); args.putString(androidx.preference.PreferenceFragmentCompat.ARG_PREFERENCE_ROOT, screen.getKey());
+        openPage(screen,null);
+        return true;
+    }
+
+    void openPage(androidx.preference.PreferenceScreen screen, String target) {
+        Bundle args = new Bundle();
+        if (target != null) args.putString("target",target);
+        args.putString(androidx.preference.PreferenceFragmentCompat.ARG_PREFERENCE_ROOT, screen.getKey());
 		SettingsFragment fragment = new SettingsFragment(); fragment.setArguments(args);
-		getSupportFragmentManager().beginTransaction().replace(R.id.settings_content, fragment)
+		getSupportFragmentManager().beginTransaction().setTransition(androidx.fragment.app.FragmentTransaction.TRANSIT_FRAGMENT_FADE).replace(R.id.settings_content, fragment)
 				.addToBackStack(screen.getKey()).commit();
-		return true;
 	}
 
 }

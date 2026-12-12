@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.settings;
+
+import android.app.Dialog;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.*;
+import android.widget.*;
+import androidx.preference.*;
+import java.util.Locale;
+import ru.playsoftware.j2meloader.R;
+import ru.playsoftware.j2meloader.ui.*;
+
+/** Search the active translated preference tree, including nested pages and choice labels. */
+final class SettingsSearch {
+    private final SettingsActivity host;
+    private final PreferenceScreen root;
+    private final Dialog dialog;
+    private final LinearLayout rows;
+
+    SettingsSearch(SettingsActivity host, SettingsFragment fragment) {
+        this.host = host;
+        root = fragment.getPreferenceScreen();
+        dialog = new Dialog(host, android.R.style.Theme_Material_NoActionBar);
+        rows = new LinearLayout(host);
+        rows.setOrientation(LinearLayout.VERTICAL);
+    }
+
+    void show() {
+        LinearLayout body = new LinearLayout(host);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setBackgroundColor(AppPalette.color(host, R.color.background));
+        int pad = host.dp(12);
+        body.setPadding(pad,pad,pad,pad);
+        EditText field = new EditText(host);
+        field.setHint(R.string.find_setting);
+        field.setTextColor(AppPalette.color(host, R.color.text_primary));
+        field.setHintTextColor(AppPalette.color(host, R.color.text_secondary));
+        field.setSingleLine();
+        field.setMinHeight(host.dp(48));
+        field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH |
+                android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        body.addView(field, -1, -2);
+        ScrollView scroll = new ScrollView(host);
+        scroll.addView(rows);
+        body.addView(scroll, -1, -1);
+        field.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
+            public void onTextChanged(CharSequence s,int start,int before,int count) {}
+            public void afterTextChanged(Editable query) {
+                scroll.scrollTo(0,0);
+                render(normalize(query));
+            }
+        });
+        field.setOnEditorActionListener((v,id,e) -> {
+            if (rows.getChildCount() > 0 && rows.getChildAt(0).isClickable()) rows.getChildAt(0).performClick();
+            return true;
+        });
+        dialog.setOnKeyListener((d,key,event) -> {
+            boolean back = key == KeyEvent.KEYCODE_BUTTON_B;
+            if (!back && key != KeyEvent.KEYCODE_BUTTON_A) return false;
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
+                if (back) dialog.dismiss();
+                else if (dialog.getCurrentFocus() != null) dialog.getCurrentFocus().performClick();
+            }
+            return true;
+        });
+        dialog.setContentView(body);
+        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE |
+                WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        androidx.lifecycle.DefaultLifecycleObserver cleanup = new androidx.lifecycle.DefaultLifecycleObserver() {
+            @Override public void onDestroy(androidx.lifecycle.LifecycleOwner owner) { dialog.dismiss(); }
+        };
+        host.getLifecycle().addObserver(cleanup);
+        dialog.setOnDismissListener(d -> {
+            host.getLifecycle().removeObserver(cleanup);
+            rows.removeAllViews();
+        });
+        render("");
+        dialog.show();
+        field.requestFocus();
+    }
+
+    static String normalize(CharSequence text) {
+        String normalized = text.toString().trim().toLowerCase(Locale.ROOT).replace('ё','е');
+        return java.text.Normalizer.normalize(normalized, java.text.Normalizer.Form.NFKD)
+                .replaceAll("(?<=\\p{IsLatin})\\p{M}+", "");
+    }
+
+    private void render(String query) {
+        rows.removeAllViews();
+        append(root, query);
+        if (rows.getChildCount() == 0) {
+            TextView empty = new TextView(host);
+            empty.setText(R.string.museum_no_match);
+            empty.setTextColor(AppPalette.color(host, R.color.text_secondary));
+            empty.setGravity(Gravity.CENTER);
+            rows.addView(empty, -1, host.dp(64));
+        }
+    }
+
+    private void append(PreferenceScreen parent, String query) {
+        for (int i=0; i<parent.getPreferenceCount(); i++) {
+            Preference pref = parent.getPreference(i);
+            if (!pref.isVisible() || pref.getTitle() == null) continue;
+            String title = pref.getTitle().toString();
+            String text = title;
+            if (pref instanceof ListPreference && ((ListPreference)pref).getEntries() != null)
+                text += " " + android.text.TextUtils.join(" ", ((ListPreference)pref).getEntries());
+            if (normalize(text).contains(query)) {
+                Button hit = new Button(host);
+                ConsoleSurface.apply(hit, ConsoleSurface.Kind.KEY);
+                hit.setTextColor(AppPalette.color(host, R.color.text_primary));
+                hit.setText(parent == root ? title : title + "  ·  " + parent.getTitle());
+                hit.setAllCaps(false);
+                hit.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+                hit.setMinHeight(host.dp(52));
+                hit.setPadding(host.dp(14), host.dp(10), host.dp(14), host.dp(10));
+                hit.setOnClickListener(v -> {
+                    dialog.dismiss();
+                    if (parent == root) pref.performClick();
+                    else host.openPage(parent, pref.getKey());
+                });
+                rows.addView(hit, -1, -2);
+            }
+            if (!query.isEmpty() && pref instanceof PreferenceScreen)
+                append((PreferenceScreen)pref, query);
+        }
+    }
+}
