@@ -126,7 +126,18 @@ final class ArchiveDownloads {
         changed();
     }
 
-    synchronized List<Item> list() { return new ArrayList<>(items.values()); }
+    synchronized List<Item> list(String requestedKey) {
+        // The installer clears its pending key on handoff. Keep this separate view order
+        // throughout the screen lifetime, without changing the persisted transfer order.
+        List<Item> visible = new ArrayList<>(items.values());
+        java.util.Collections.reverse(visible);
+        Item target = items.get(requestedKey);
+        if (target != null) {
+            visible.remove(target);
+            visible.add(0, target);
+        }
+        return visible;
+    }
     synchronized Item find(String key) { return items.get(key); }
 
     synchronized void offerMuseum(JSONObject record) {

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Launch games from Downloads (2026-12-12)
+
+**Unreleased source and local Retroid tester.** [The Downloads screen](checks/2026-12-12-archive-play.md) addresses the earlier off-screen selection. The requested game stays first during installation. Opening Downloads from the Archive shows the newest transfers first. Play is available when the matching edition is installed and launchable. A starts the selected game. X or tapping the row opens download actions.
+
 ## Archive game download check (2026-12-12)
 
 [Revision 13 verification](checks/2026-12-12-archive-game-check.md) on the local combined Retroid tester confirmed the 45 remote payloads for 22 platforms match their advertised sizes and hashes when fetched on the workstation. None were present as game files in the APK. Pocket Lights and CloudSort downloaded and installed on the Retroid. The Downloads screen initially showed older entries above the newly requested game. No production promotion or APK change.

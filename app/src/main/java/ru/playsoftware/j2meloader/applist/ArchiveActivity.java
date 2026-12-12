@@ -268,7 +268,12 @@ public final class ArchiveActivity extends AppCompatActivity {
         list.setDividerHeight(dp(modern ? 6 : 1));
         adapter = new RowAdapter();
         list.setAdapter(adapter);
-        list.setOnItemClickListener((parent, view, position, id) -> rows.get(position).open.run());
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            Row row = rows.get(position);
+            // Touch has a separate Play target. Keep a single D-pad stop per download.
+            if (row.playable != null && !list.isInTouchMode()) playOwned(row.playable);
+            else row.open.run();
+        });
         empty = label(getString(JOURNAL.equals(page) ? R.string.museum_journal_empty : R.string.museum_no_match), 16, false);
         empty.setPadding(dp(16), dp(12), dp(16), 0);
         empty.setVisibility(View.GONE);
@@ -307,7 +312,10 @@ public final class ArchiveActivity extends AppCompatActivity {
             search.setQuery(query, false);
         }
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
-        if (!modern) list.requestFocus();
+        if (!modern) {
+            list.requestFocus();
+            initialListFocus = DOWNLOADS.equals(page);
+        }
         search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             public boolean onQueryTextSubmit(String s) {
                 if (hallBrowser) closeHallSearch(true); else list.requestFocus();
@@ -405,11 +413,14 @@ public final class ArchiveActivity extends AppCompatActivity {
             }
         } else if (DOWNLOADS.equals(page)) {
             empty.setText(R.string.download_empty);
-            for (ArchiveDownloads.Item item : downloads.list()) {
+            for (ArchiveDownloads.Item item : downloads.list(getIntent().getStringExtra("queuedInstall"))) {
                 JSONObject record = ArchiveDownloads.record(catalogue, item);
                 int icon = record == null || item.kind == ArchiveDownloads.Kind.UPDATE ? R.mipmap.ic_launcher :
                         item.kind == ArchiveDownloads.Kind.EXHIBIT ? materialArt(record) : art(record.optInt("platform"));
-                add(item.title, downloadStatus(item), icon, () -> downloadDialog(item));
+                JSONObject game = item.kind == ArchiveDownloads.Kind.GAME ? record : null;
+                AppItem playable = game != null && item.state == ArchiveDownloads.State.READY
+                        && LibraryNavigation.available(game.optInt("platform")) ? ownedGame(game) : null;
+                rows.add(new Row(item.title, downloadStatus(item), icon, () -> downloadDialog(item), game, playable));
             }
         } else if (UPDATES.equals(page)) {
             checkUpdates.setEnabled(!preparing && requestedUpdate == null);
@@ -527,7 +538,13 @@ public final class ArchiveActivity extends AppCompatActivity {
         adapter.notifyDataSetChanged();
         if (initialListFocus && !rows.isEmpty() && list.getVisibility() == View.VISIBLE) {
             initialListFocus = false;
-            if (!search.hasFocus() && ru.playsoftware.j2meloader.input.DeviceControls.connected(this)) list.requestFocus();
+            if (!search.hasFocus() && ru.playsoftware.j2meloader.input.DeviceControls.connected(this)) {
+                if (DOWNLOADS.equals(page)) {
+                    // A touch-opened edition can leave Android in touch mode with no selected item.
+                    list.requestFocusFromTouch();
+                    list.setSelection(0);
+                } else list.requestFocus();
+            }
         }
     }
 
@@ -1038,7 +1055,7 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void enqueue(JSONObject record, boolean update) {
         ArchiveDownloads.Item item = downloads.enqueue(record, update ? ArchiveDownloads.Kind.UPDATE : ArchiveDownloads.Kind.GAME);
-        if (!DOWNLOADS.equals(page) && item.state != ArchiveDownloads.State.READY && (update || !catalogue.bundled(record))) {
+        if (!DOWNLOADS.equals(page) && (update ? item.state != ArchiveDownloads.State.READY : !catalogue.bundled(record))) {
             awaitingDownload = null;
             startActivity(intent(this, DOWNLOADS).putExtra("queuedInstall", item.key));
             return;
@@ -1258,7 +1275,10 @@ public final class ArchiveActivity extends AppCompatActivity {
             platforms.add(shelfFilter);
         for (JSONObject game : catalogue.games) {
             int shelf = game.optInt("platform");
-            if (LibraryNavigation.usesExternalLibrary(shelf)) platforms.add(shelf);
+            if (!LibraryNavigation.usesExternalLibrary(shelf)) continue;
+            // Only scan shelves represented in Downloads, including in-flight installs.
+            if (DOWNLOADS.equals(page) && downloads.find("game:" + game.optString("sha256")) == null) continue;
+            platforms.add(shelf);
         }
         worker.execute(() -> {
             List<AppItem> items = new ArrayList<>();
@@ -1541,6 +1561,14 @@ public final class ArchiveActivity extends AppCompatActivity {
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int button = event.getKeyCode();
         if (modern && modeKeys.key(event, MUSEUM.equals(page))) return true;
+        if (DOWNLOADS.equals(page) && list.hasFocus() && (button == KeyEvent.KEYCODE_BUTTON_X
+                || button == KeyEvent.KEYCODE_MENU)) {
+            int index = list.getSelectedItemPosition();
+            if (index >= 0 && index < rows.size()) {
+                if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) rows.get(index).open.run();
+                return true;
+            }
+        }
         if (gallery != null && TOUR.equals(page)
                 && getIntent().hasExtra("stopId") &&
                 (button == KeyEvent.KEYCODE_BUTTON_L1 || button == KeyEvent.KEYCODE_BUTTON_R1)) {
@@ -1595,7 +1623,11 @@ public final class ArchiveActivity extends AppCompatActivity {
         final Runnable open;
         final JSONObject game;
         Row(String t, String d, int a, Runnable r) { this(t,d,a,r,null); }
-        Row(String t, String d, int a, Runnable r, JSONObject g) { title=t; detail=d; art=a; open=r; game=g; }
+        final AppItem playable;
+        Row(String t, String d, int a, Runnable r, JSONObject g) { this(t,d,a,r,g,null); }
+        Row(String t, String d, int a, Runnable r, JSONObject g, AppItem playable) {
+            title=t; detail=d; art=a; open=r; game=g; this.playable=playable;
+        }
     }
     private boolean matchesQuery(String text) {
         return text.toLowerCase(Locale.ROOT).contains(query.trim().toLowerCase(Locale.ROOT));
@@ -1604,6 +1636,26 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (matchesQuery(title + " " + detail))
             rows.add(new Row(title, detail, art, open));
     }
+    private Button playButton() {
+        Button play = new Button(this);
+        play.setText(R.string.play);
+        play.setAllCaps(false);
+        play.setTextSize(15);
+        play.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        play.setFocusable(false);
+        play.setMinHeight(dp(48));
+        play.setMinimumHeight(dp(48));
+        play.setPadding(dp(14), 0, dp(14), 0);
+        int accent = modern ? ModernHome.accent(this) : color(R.color.accent);
+        play.setTextColor(AppPalette.onAccent(accent));
+        android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
+        pill.setColor(accent);
+        pill.setCornerRadius(dp(24));
+        play.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(AppPalette.onAccent(accent) & 0x33ffffff), pill, null));
+        return play;
+    }
+
     private final class RowAdapter extends BaseAdapter {
         public int getCount() { return rows.size(); }
         public Row getItem(int i) { return rows.get(i); }
@@ -1637,6 +1689,11 @@ public final class ArchiveActivity extends AppCompatActivity {
                 copy.addView(label("", featured ? 21 : 17, true));
                 copy.addView(label("", 14, false));
                 row.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
+                if (DOWNLOADS.equals(page)) {
+                    LinearLayout.LayoutParams action = new LinearLayout.LayoutParams(-2, -2);
+                    action.setMarginStart(dp(6));
+                    row.addView(playButton(), action);
+                }
             }
             Row item = getItem(index);
             ImageView illustration = (ImageView) row.getChildAt(0);
@@ -1648,6 +1705,11 @@ public final class ArchiveActivity extends AppCompatActivity {
             TextView detail = (TextView) copy.getChildAt(featured ? 2 : 1);
             detail.setText(item.detail);
             detail.setVisibility(item.detail.isEmpty() ? View.GONE : View.VISIBLE);
+            if (DOWNLOADS.equals(page)) {
+                Button play = (Button) row.getChildAt(2);
+                play.setVisibility(item.playable == null ? View.GONE : View.VISIBLE);
+                play.setOnClickListener(item.playable == null ? null : v -> playOwned(item.playable));
+            }
             return row;
         }
     }

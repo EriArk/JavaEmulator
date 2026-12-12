@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Play from the download list
+
+**Unreleased.** Downloads keeps the requested game in view during installation. Start it with Play or the controller A button once it appears in the library. Tap the rest of the row or press X for download actions. [Retroid checks and layouts](docs/checks/2026-12-12-archive-play.md).
+
 ## 2026-12-12 — Retroid Archive installation check
 
 **Local verification only.** [Tested the revision 13 Archive](docs/checks/2026-12-12-archive-game-check.md) with two on-device downloads, a restart with saved progress and a separate Java ME launch. The Downloads list still opens at the oldest item. No release or feed change.

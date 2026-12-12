@@ -253,6 +253,48 @@ public class ArchiveCatalogueTest {
         }
     }
 
+    /** Opt-in tester check with an existing queue and an installed game at its head. */
+    @Test public void installedDownloadHasInlinePlay() throws Exception {
+        org.junit.Assume.assumeTrue(InstrumentationRegistry.getArguments().getString("downloadProof") != null
+                && app.getPackageName().endsWith(".dingoocheck.debug"));
+        android.app.Instrumentation runner = InstrumentationRegistry.getInstrumentation();
+        android.app.Activity host = runner.startActivitySync(ArchiveActivity.intent(app, "downloads")
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+        try {
+            ArchiveDownloads queue = ArchiveDownloads.get(app, ArchiveSyncJob.preferences(app));
+            java.util.List<ArchiveDownloads.Item> recent = queue.list(null);
+            assertTrue(recent.size() > 1);
+            ArchiveDownloads.Item old = recent.get(recent.size() - 1);
+            assertSame(old, queue.list(old.key).get(0));
+            assertEquals(recent, queue.list(null));
+            assertEquals(recent, queue.list("missing"));
+            java.util.concurrent.atomic.AtomicBoolean visible = new java.util.concurrent.atomic.AtomicBoolean();
+            for (int attempt = 0; attempt < 100 && !visible.get(); attempt++) {
+                android.os.SystemClock.sleep(100);
+                runner.runOnMainSync(() -> {
+                    android.widget.ListView list = host.findViewById(ru.playsoftware.j2meloader.R.id.archive_items);
+                    if (ru.playsoftware.j2meloader.input.DeviceControls.connected(host)
+                            && (!list.hasFocus() || list.getSelectedItemPosition() != 0)) return;
+                    android.view.View row = list.getChildAt(0);
+                    if (row == null) return;
+                    java.util.ArrayList<android.view.View> buttons = new java.util.ArrayList<>();
+                    row.findViewsWithText(buttons, host.getString(ru.playsoftware.j2meloader.R.string.play),
+                            android.view.View.FIND_VIEWS_WITH_TEXT);
+                    for (android.view.View button : buttons)
+                        if (button instanceof android.widget.Button && button.isShown() && button.isClickable()
+                                && !button.isFocusable() && list.getFirstVisiblePosition() == 0) visible.set(true);
+                });
+            }
+            assertTrue("Installed game did not receive its Play button and initial selection", visible.get());
+            runner.waitForIdleSync();
+            android.os.SystemClock.sleep(350);
+            android.graphics.Bitmap bitmap = runner.getUiAutomation().takeScreenshot();
+            try (FileOutputStream out = app.openFileOutput("archive-downloads.png", Context.MODE_PRIVATE)) {
+                assertTrue(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out));
+            } finally { bitmap.recycle(); }
+        } finally { runner.runOnMainSync(host::finish); runner.waitForIdleSync(); }
+    }
+
     @Test public void captureMaterialSettings() throws Exception {
         org.junit.Assume.assumeTrue(InstrumentationRegistry.getArguments().getString("museumProof") != null
                 && app.getPackageName().endsWith(".dingoocheck.debug"));
