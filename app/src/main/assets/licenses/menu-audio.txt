@@ -13,3 +13,8 @@ Licensed under CC0 1.0 Universal. AbyssME adjusted the relative levels and appli
 
 CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
 Legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Original AbyssME audio, 2026 (GPL-3.0-only)
+Quiet Orbit, Midnight Station and Pixel Coast are synthesized stereo loops.
+Glass, Wood and Arcade each include focus, open, back and error cues.
+All sounds in these sets are synthesized with no external samples.

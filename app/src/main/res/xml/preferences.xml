@@ -2,53 +2,64 @@
 <androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto" android:title="@string/settings_title">
 
-    <PreferenceScreen android:key="layout" android:title="@string/interface_appearance"
-        android:icon="@drawable/ic_setting_theme">
+    <PreferenceScreen android:key="appearance" android:title="@string/interface_appearance" android:icon="@drawable/ic_menu_style">
         <ListPreference android:key="pref_interface_layout" android:title="@string/interface_layout"
             android:entries="@array/interface_layout_names" android:entryValues="@array/interface_layout_values"
             app:useSimpleSummaryProvider="true" />
+        <Preference android:key="pref_palette" android:title="@string/settings_visual_style"
+            android:icon="@drawable/ic_setting_theme" />
+        <ListPreference android:key="pref_theme" android:title="@string/settings_brightness"
+            android:icon="@drawable/ic_setting_theme" android:defaultValue="system"
+            android:entries="@array/appearance_entries" android:entryValues="@array/appearance_values"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference android:key="pref_menu_background" android:title="@string/menu_background" android:defaultValue="space"
+            android:entries="@array/pref_menu_background_names" android:entryValues="@array/pref_menu_background_values"
+            app:useSimpleSummaryProvider="true" />
+        <Preference android:key="pref_accent_hex" android:title="@string/appearance_accent" />
+        <ListPreference android:key="pref_lighting" android:title="@string/appearance_lighting" android:defaultValue="subtle"
+            android:entries="@array/appearance_lighting_names" android:entryValues="@array/appearance_lighting_values" app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat android:key="pref_museum_guide" android:defaultValue="true"
+            android:title="@string/museum_show_guide" />
+    </PreferenceScreen>
 
+    <PreferenceScreen android:key="audio" android:title="@string/menu_audio" android:icon="@drawable/ic_menu_audio">
         <SwitchPreferenceCompat android:key="menu_music" android:defaultValue="false"
             android:title="@string/menu_music" />
+        <ListPreference android:key="menu_track" android:title="@string/music_track" android:defaultValue="exploration"
+            android:entries="@array/menu_track_names" android:entryValues="@array/menu_track_values"
+            app:useSimpleSummaryProvider="true" />
         <SeekBarPreference android:key="menu_music_volume" android:dependency="menu_music" android:defaultValue="25"
             android:max="100" app:showSeekBarValue="true" android:title="@string/menu_music_volume" />
 
         <SwitchPreferenceCompat android:key="menu_effects" android:defaultValue="false"
             android:title="@string/menu_effects" />
+        <ListPreference android:key="menu_sound_set" android:title="@string/button_sounds" android:defaultValue="original"
+            android:entries="@array/menu_sound_set_names" android:entryValues="@array/menu_sound_set_values"
+            app:useSimpleSummaryProvider="true" />
         <SeekBarPreference android:key="menu_effects_volume" android:dependency="menu_effects" android:defaultValue="35"
             android:max="100" app:showSeekBarValue="true" android:title="@string/menu_effects_volume" />
+    </PreferenceScreen>
 
-        <SwitchPreferenceCompat android:key="pref_museum_guide" android:defaultValue="true"
-            android:title="@string/museum_show_guide" />
-
-        <Preference android:key="pref_accent_hex" android:title="@string/appearance_accent" />
-        <ListPreference android:key="pref_lighting" android:title="@string/appearance_lighting" android:defaultValue="subtle"
-            android:entries="@array/appearance_lighting_names" android:entryValues="@array/appearance_lighting_values" app:useSimpleSummaryProvider="true" />
-        <Preference android:key="pref_palette" android:title="@string/settings_visual_style"
-            android:icon="@drawable/ic_setting_theme" />
-
-        <ListPreference android:key="pref_theme" android:title="@string/settings_brightness"
-            android:icon="@drawable/ic_setting_theme" android:defaultValue="system"
-            android:entries="@array/appearance_entries" android:entryValues="@array/appearance_values"
-            app:useSimpleSummaryProvider="true" />
-
-        <SwitchPreferenceCompat android:key="pref_platform_launcher" android:defaultValue="true"
-            android:title="@string/platform_show_startup" android:summary="@string/platform_startup_summary" />
-        <Preference android:key="game_area_portrait" android:title="@string/settings_game_area_portrait_title" android:summary="Adjust the size and position of the playable area" />
-        <Preference android:key="game_area_landscape" android:title="@string/settings_game_area_landscape_title" />
+    <PreferenceScreen android:key="layout" android:title="@string/screen_layout" android:icon="@drawable/ic_quick_orientation">
         <ListPreference android:key="pref_menu_orientation" android:title="@string/settings_menu_orientation_title" android:defaultValue="auto"
             android:entries="@array/menu_orientation_names" android:entryValues="@array/menu_orientation_values" app:useSimpleSummaryProvider="true" />
         <androidx.preference.SeekBarPreference android:key="pref_portrait_menu_margin" android:title="@string/settings_portrait_menu_margin_title"
-            android:summary="Bottom space hidden by a controller (dp). Menus preview immediately; gameplay is unchanged. At least 200 dp remains available."
             android:defaultValue="0" android:max="480" app:showSeekBarValue="true" app:updatesContinuously="true" />
         <Preference android:key="pref_reset_menu_margin" android:title="@string/settings_reset_menu_margin_title" />
+        <Preference android:key="game_area_portrait" android:title="@string/settings_game_area_portrait_title" />
+        <Preference android:key="game_area_landscape" android:title="@string/settings_game_area_landscape_title" />
     </PreferenceScreen>
 
-    <Preference android:key="pref_language" android:title="@string/settings_language"
-        android:icon="@drawable/ic_baseline_tune_24" />
+    <PreferenceScreen android:key="profiles" android:title="@string/settings_profiles" android:icon="@drawable/ic_modern_pad">
+        <Preference android:key="pref_graphics_profiles" android:title="@string/profile_video" android:icon="@drawable/ic_quick_quality" />
+        <Preference android:key="pref_shared_profiles" android:title="@string/profile_touch" android:icon="@drawable/ic_action_keyboard" />
+        <Preference android:key="pref_physical_profiles" android:title="@string/profile_pad" android:icon="@drawable/ic_modern_pad" />
+    </PreferenceScreen>
 
-    <PreferenceScreen android:key="library" android:title="@string/settings_library" android:icon="@drawable/ic_setting_folder">
-        <Preference android:key="pref_library_storage" android:title="@string/settings_library_storage_title" android:summary="Move games, saves and virtual phones to internal storage or SD card" android:icon="@drawable/ic_setting_folder" />
+    <PreferenceScreen android:key="library" android:title="@string/settings_library" android:icon="@drawable/ic_menu_folder">
+        <SwitchPreferenceCompat android:key="pref_platform_launcher" android:defaultValue="true"
+            android:title="@string/platform_show_startup" android:summary="@string/platform_startup_summary" />
+        <Preference android:key="pref_library_storage" android:title="@string/settings_library_storage_title" android:icon="@drawable/ic_setting_folder" />
         <Preference
             android:icon="@drawable/ic_setting_folder"
             android:key="pref_game_folders"
@@ -84,6 +95,9 @@
                 android:title="@string/screenshot_button" />
         </PreferenceScreen>
     </PreferenceScreen>
+
+    <Preference android:key="pref_language" android:title="@string/settings_language"
+        android:icon="@drawable/ic_menu_language" />
 
     <PreferenceScreen android:key="support" android:title="@string/settings_support" android:icon="@drawable/ic_baseline_tune_24">
         <Preference

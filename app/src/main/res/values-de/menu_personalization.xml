@@ -1,0 +1,39 @@
+<resources>
+    <string name="menu_background">Menühintergrund</string>
+    <string name="menu_audio">Menüton</string>
+    <string name="music_track">Musiktitel</string>
+    <string name="button_sounds">Tastentöne</string>
+    <string name="screen_layout">Bildschirm</string>
+    <string name="settings_profiles">Globale Profile</string>
+    <string name="profile_video">Grafik</string>
+    <string name="profile_touch">Touchsteuerung</string>
+    <string name="profile_pad">Controller</string>
+    <string-array name="pref_menu_background_names">
+        <item>Weltraum</item>
+        <item>Handys</item>
+        <item>Nebel</item>
+        <item>Regen</item>
+        <item>Polarlicht</item>
+        <item>Wellen</item>
+        <item>Einfarbig</item>
+    </string-array>
+    <string-array name="menu_sound_set_names">
+        <item>Original</item>
+        <item>Glas</item>
+        <item>Holz</item>
+        <item>Arcade</item>
+    </string-array>
+    <string name="settings_menu_orientation_title">Menüausrichtung</string>
+    <string name="settings_portrait_menu_margin_title">Unterer Rand im Hochformat (dp)</string>
+    <string name="settings_reset_menu_margin_title">Rand zurücksetzen</string>
+    <string name="settings_game_area_portrait_title">Spielfläche im Hochformat</string>
+    <string name="settings_game_area_landscape_title">Spielfläche im Querformat</string>
+    <string name="settings_library_storage_title">Speicherort der Bibliothek</string>
+    <string name="platform_show_startup">Plattformauswahl beim Start</string>
+    <string name="platform_startup_summary">Mit Zurück gelangst du zur Plattformauswahl.</string>
+    <string-array name="menu_orientation_names">
+        <item>Automatisch</item>
+        <item>Hochformat</item>
+        <item>Querformat</item>
+    </string-array>
+</resources>

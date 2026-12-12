@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — Menu backgrounds, sound and settings
+
+**Unreleased source and local Retroid tester.** Modern menus offer Space, Pocket phones, Mist, Rain, Aurora, Waves and a solid color. Rain respects the Android animation setting. Appearance, Menu audio, Screen layout and Global profiles have separate sections. The new music choices are Quiet Orbit, Midnight Station and Pixel Coast. Glass, Wood and Arcade join the original interface sounds. Existing volume levels and enable switches carry over. [Checks and captures](docs/checks/2026-12-12-menu-personalization.md)
+
 ## 2026-12-12 — Museum cover layout and Archive controller focus
 
 **Unreleased source and local Retroid tester.** On Retroid the featured tour card aligns with two rows of Museum halls. The artwork crops to fit, its title has its own space, and the halls below span the full screen. All nine hall buttons have the same width and height within each layout. Narrow phones keep the full cover above the halls. The Modern Archive opens with Games selected when a controller is connected, so the D-pad and A can navigate immediately. [Retroid checks](docs/checks/2026-12-12-museum-archive.md)

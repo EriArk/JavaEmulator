@@ -40,7 +40,7 @@ final class MuseumGallery extends WebView {
         page = ORIGIN + screen.path;
         selection = state == null ? "" : state.getString("galleryFocus", "");
         pad = state == null ? DeviceControls.connected(context) : state.getBoolean("galleryPad");
-        setBackgroundColor(AppPalette.color(context, R.color.background));
+        setBackgroundColor(android.graphics.Color.TRANSPARENT);
         getSettings().setJavaScriptEnabled(true);
         getSettings().setAllowFileAccess(false);
         getSettings().setAllowContentAccess(false);

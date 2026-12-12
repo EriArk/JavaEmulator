@@ -1,0 +1,39 @@
+<resources>
+    <string name="menu_background">メニュー背景</string>
+    <string name="menu_audio">メニュー音声</string>
+    <string name="music_track">曲の選択</string>
+    <string name="button_sounds">ボタン音</string>
+    <string name="screen_layout">画面レイアウト</string>
+    <string name="settings_profiles">共通プロファイル</string>
+    <string name="profile_video">グラフィック</string>
+    <string name="profile_touch">タッチ操作</string>
+    <string name="profile_pad">コントローラー</string>
+    <string-array name="pref_menu_background_names">
+        <item>宇宙</item>
+        <item>携帯電話</item>
+        <item>霧</item>
+        <item>雨</item>
+        <item>オーロラ</item>
+        <item>波</item>
+        <item>単色</item>
+    </string-array>
+    <string-array name="menu_sound_set_names">
+        <item>オリジナル</item>
+        <item>ガラス</item>
+        <item>木</item>
+        <item>アーケード</item>
+    </string-array>
+    <string name="settings_menu_orientation_title">メニューの向き</string>
+    <string name="settings_portrait_menu_margin_title">縦向きの下余白 (dp)</string>
+    <string name="settings_reset_menu_margin_title">余白をリセット</string>
+    <string name="settings_game_area_portrait_title">縦向きのゲーム領域</string>
+    <string name="settings_game_area_landscape_title">横向きのゲーム領域</string>
+    <string name="settings_library_storage_title">ライブラリの保存先</string>
+    <string name="platform_show_startup">起動時にプラットフォームを選択</string>
+    <string name="platform_startup_summary">戻るボタンでプラットフォーム選択に戻ります。</string>
+    <string-array name="menu_orientation_names">
+        <item>自動</item>
+        <item>縦向き</item>
+        <item>横向き</item>
+    </string-array>
+</resources>

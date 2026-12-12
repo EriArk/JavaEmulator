@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Menu personalization (2026-12-12)
+
+Unreleased source and the local Retroid tester include a new Modern settings grid, six menu backgrounds plus a solid color, four music tracks and four interface sound sets. Backgrounds follow the active color palette. [Device checks and captures](checks/2026-12-12-menu-personalization.md)
+
 ## Published Beta 6 (2026-12-12)
 
 The [public Beta 6 release](https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.6) ships build 339 from revision `386b18ab`. The ARM64 APK has 59 playable shelves and ARMv7 has Java ME and Mophun. The separately shared ARM64 tester has 90 shelves. Both public variants and the tester include the revised Modern controller navigation, illustrated timeline and offline screenshot galleries. On Retroid each public variant updated its corresponding Beta 5 package and started. [Distribution and update checks](checks/2026-12-12-beta6.md) · [Release notes](releases/v0.9.0-beta.6.md) · [Edition galleries](checks/2026-12-11-edition-galleries.md) · [Controller navigation](checks/2026-12-11-modern-navigation.md)

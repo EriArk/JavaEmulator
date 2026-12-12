@@ -6,6 +6,15 @@
 package ru.playsoftware.j2meloader.settings;
 
 import ru.playsoftware.j2meloader.ui.MenuLayout;
+import ru.playsoftware.j2meloader.config.SharedProfiles;
+import ru.playsoftware.j2meloader.config.SharedProfileDialog;
+import ru.playsoftware.j2meloader.ui.MenuBackdrop;
+import ru.playsoftware.j2meloader.ui.AppPalette;
+import android.view.View;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
+import androidx.core.graphics.ColorUtils;
+import androidx.recyclerview.widget.RecyclerView;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -40,6 +49,12 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 	public void onCreatePreferences(Bundle bundle, String rootKey) {
         String selectedLayout = ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(requireContext());
         setPreferencesFromResource(R.xml.preferences, rootKey);
+        Preference background = findPreference(MenuBackdrop.KEY);
+        if (background != null) background.setOnPreferenceChangeListener((pref, value) -> {
+            SettingsActivity activity = (SettingsActivity) requireActivity();
+            activity.screenContent.post(activity::refreshBackdrop);
+            return true;
+        });
         Preference accent = findPreference("pref_accent_hex");
         if (accent != null) accent.setOnPreferenceClickListener(item -> {
             ru.playsoftware.j2meloader.ui.AccentDialog.show(requireActivity()); return true;
@@ -76,28 +91,25 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 			language.setSummary(languageName(selected));
 			language.setOnPreferenceClickListener(p -> { showLanguages(); return true; });
 		}
-		if (rootKey == null) {
-            if (ru.playsoftware.j2meloader.BuildConfig.DEBUG) {
-                Intent probe = new Intent("io.github.eriark.abyssme.WIPI_PROBE").setPackage(requireContext().getPackageName());
-                if (probe.resolveActivity(requireContext().getPackageManager()) != null) {
-                    Preference launch = new Preference(requireContext());
-                    launch.setTitle("Open WIPI test package");
-                    launch.setIntent(probe);
-                    getPreferenceScreen().addPreference(launch);
-                }
+        if ("profiles".equals(rootKey)) {
+            bindProfile("pref_graphics_profiles", SharedProfiles.GRAPHICS);
+            bindProfile("pref_shared_profiles", SharedProfiles.CONTROLS);
+            bindProfile("pref_physical_profiles", SharedProfiles.PHYSICAL);
+        }
+        if ("support".equals(rootKey) && ru.playsoftware.j2meloader.BuildConfig.DEBUG) {
+            Intent probe = new Intent("io.github.eriark.abyssme.WIPI_PROBE").setPackage(requireContext().getPackageName());
+            if (probe.resolveActivity(requireContext().getPackageManager()) != null) {
+                Preference launch = new Preference(requireContext());
+                launch.setTitle("Open WIPI test package");
+                launch.setLayoutResource(R.layout.preference_compact);
+                launch.setIntent(probe);
+                getPreferenceScreen().addPreference(launch);
             }
-            for (ru.playsoftware.j2meloader.config.SharedProfiles.Store store : new ru.playsoftware.j2meloader.config.SharedProfiles.Store[]{
-                    ru.playsoftware.j2meloader.config.SharedProfiles.GRAPHICS, ru.playsoftware.j2meloader.config.SharedProfiles.CONTROLS, ru.playsoftware.j2meloader.config.SharedProfiles.PHYSICAL}) {
-                Preference shared = new Preference(requireContext()); shared.setKey(store.physical?"pref_physical_profiles":store.graphics?"pref_graphics_profiles":"pref_shared_profiles");
-                shared.setTitle(store.title()); shared.setSummary(store.physical?"Global button and stick mappings":store.graphics?"Global graphics defaults and reusable image settings":"Global control defaults and reusable touch layouts");
-                shared.setLayoutResource(R.layout.preference_compact); shared.setOrder(store.physical?4:store.graphics?2:3);
-                shared.setOnPreferenceClickListener(p -> { ru.playsoftware.j2meloader.config.SharedProfileDialog.show(requireActivity(), null, null, store); return true; });
-                getPreferenceScreen().addPreference(shared);
-            }
-
+        }
+        if (rootKey == null) {
 			Preference account = new Preference(requireContext()); account.setKey("pref_fluxer_account");
-			account.setTitle(R.string.settings_fluxer_account); account.setIcon(android.R.drawable.ic_menu_myplaces);
-			account.setLayoutResource(R.layout.preference_compact); account.setOrder(1);
+			account.setTitle(R.string.settings_fluxer_account); account.setIcon(R.drawable.ic_menu_account);
+			account.setLayoutResource(R.layout.preference_compact); account.setOrder(20);
 			account.setIntent(new Intent(requireContext(), ru.playsoftware.j2meloader.multiplayer.FluxerAccountActivity.class));
 			getPreferenceScreen().addPreference(account);
 		}
@@ -113,9 +125,9 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 		}
 		if (ru.playsoftware.j2meloader.BuildConfig.SYMBIAN_EXPERIMENT && rootKey == null) {
 			Preference systems = new Preference(requireContext()); systems.setKey("pref_system_files");
-			systems.setTitle(R.string.settings_system_files); systems.setSummary(R.string.settings_system_files_summary);
-			systems.setIcon(R.drawable.ic_setting_folder); systems.setLayoutResource(R.layout.preference_compact);
-			systems.setOrder(0);
+			systems.setTitle(R.string.settings_system_files);
+			systems.setIcon(R.drawable.ic_modern_chip); systems.setLayoutResource(R.layout.preference_compact);
+			systems.setOrder(5);
 			systems.setOnPreferenceClickListener(preference -> {
 				startActivity(MenuLayout.systemFilesIntent(requireContext()));
 				return true;
@@ -166,11 +178,20 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 		});
 	}
 
+    private void bindProfile(String key, SharedProfiles.Store store) {
+        Preference shared = findPreference(key);
+        shared.setOnPreferenceClickListener(p -> {
+            SharedProfileDialog.show(requireActivity(), null, null, store);
+            return true;
+        });
+    }
+
 	private void styleRows(androidx.preference.PreferenceGroup group) {
 		for (int i = 0; i < group.getPreferenceCount(); i++) {
 			Preference preference = group.getPreference(i);
 			if (!(preference instanceof androidx.preference.SeekBarPreference)) preference.setLayoutResource(R.layout.preference_compact);
-			preference.setIconSpaceReserved(true);
+			preference.setIconSpaceReserved(!modern());
+            if (modern() && getPreferenceScreen().getKey() != null) preference.setIcon(null);
 			if (preference instanceof androidx.preference.PreferenceGroup) styleRows((androidx.preference.PreferenceGroup) preference);
 		}
 	}
@@ -207,6 +228,19 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     @Override public void onViewCreated(android.view.View view, Bundle state) {
         super.onViewCreated(view, state);
         androidx.recyclerview.widget.RecyclerView list = getListView();
+        if (modern()) {
+            setDivider(null);
+            int gap = dp(4);
+            list.setPadding(gap * 2, gap, gap * 2, gap);
+            if (getPreferenceScreen().getKey() == null && getResources().getConfiguration().screenWidthDp >= 480) {
+                list.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(requireContext(), 2));
+            }
+            list.addItemDecoration(new RecyclerView.ItemDecoration() {
+                @Override public void getItemOffsets(android.graphics.Rect out, View child, RecyclerView parent, RecyclerView.State state) {
+                    out.set(gap, gap, gap, gap);
+                }
+            });
+        }
         list.addOnChildAttachStateChangeListener(new androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener() {
             @Override public void onChildViewAttachedToWindow(android.view.View child) { styleRow(child); }
             @Override public void onChildViewDetachedFromWindow(android.view.View child) { }
@@ -214,9 +248,44 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         for (int i = 0; i < list.getChildCount(); i++) styleRow(list.getChildAt(i));
     }
 
-    private static void styleRow(android.view.View child) {
-        ru.playsoftware.j2meloader.ui.ConsoleSurface.apply(child,
-                ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.ROW);
+    private boolean modern() {
+        return "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(requireContext()));
+    }
+
+    private int dp(int size) {
+        return Math.round(size * getResources().getDisplayMetrics().density);
+    }
+
+    private GradientDrawable rowSurface(boolean selected) {
+        GradientDrawable shape = new GradientDrawable();
+        int accent = AppPalette.color(requireContext(), R.color.accent);
+        int card = AppPalette.color(requireContext(), R.color.config_card);
+        shape.setCornerRadius(dp(14));
+        shape.setColor(selected ? ColorUtils.blendARGB(card, accent, .23f) :
+                ColorUtils.setAlphaComponent(card, 184));
+        if (selected) shape.setStroke(dp(2), accent);
+        return shape;
+    }
+
+    private void styleRow(View child) {
+        if (!modern()) {
+            ru.playsoftware.j2meloader.ui.ConsoleSurface.apply(child,
+                    ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.ROW);
+            return;
+        }
+        StateListDrawable surface = new StateListDrawable();
+        surface.addState(new int[]{android.R.attr.state_pressed}, rowSurface(true));
+        surface.addState(new int[]{android.R.attr.state_focused}, rowSurface(true));
+        surface.addState(new int[0], rowSurface(false));
+        child.setBackground(surface);
+        if (getPreferenceScreen().getKey() == null) {
+            View frame = child.findViewById(R.id.icon_frame);
+            GradientDrawable disc = new GradientDrawable();
+            disc.setShape(GradientDrawable.OVAL);
+            disc.setColor(ColorUtils.setAlphaComponent(AppPalette.color(requireContext(), R.color.accent), 28));
+            if (frame != null) frame.setBackground(disc);
+            child.setMinimumHeight(dp(64));
+        }
     }
 
     @Override public void onDisplayPreferenceDialog(Preference preference) {

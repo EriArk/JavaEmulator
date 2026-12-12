@@ -28,8 +28,18 @@ public class SettingsActivity extends CompactSettingsActivity implements
 	@Override
 	protected void onCreate(@Nullable Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
+		refreshBackdrop();
 		if (savedInstanceState == null) getSupportFragmentManager().beginTransaction()
 				.replace(R.id.settings_content, new SettingsFragment()).commit();
+	}
+
+	void refreshBackdrop() {
+		if (!"modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(this))) return;
+		ru.playsoftware.j2meloader.ui.MenuBackdrop.apply((android.view.View) screenContent.getParent());
+		screenContent.setBackground(null);
+		screenHeader.setBackground(null);
+		screenHeader.setPadding(dp(14), 0, dp(14), 0);
+		screenHeader.findViewById(R.id.settings_back).setVisibility(android.view.View.GONE);
 	}
 
 	@Override public boolean onPreferenceStartScreen(androidx.preference.PreferenceFragmentCompat caller,

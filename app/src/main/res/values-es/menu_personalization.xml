@@ -1,0 +1,39 @@
+<resources>
+    <string name="menu_background">Fondo del menú</string>
+    <string name="menu_audio">Audio del menú</string>
+    <string name="music_track">Pista musical</string>
+    <string name="button_sounds">Sonidos de botones</string>
+    <string name="screen_layout">Pantalla</string>
+    <string name="settings_profiles">Perfiles globales</string>
+    <string name="profile_video">Gráficos</string>
+    <string name="profile_touch">Controles táctiles</string>
+    <string name="profile_pad">Mando</string>
+    <string-array name="pref_menu_background_names">
+        <item>Espacio</item>
+        <item>Móviles</item>
+        <item>Niebla</item>
+        <item>Lluvia</item>
+        <item>Aurora</item>
+        <item>Olas</item>
+        <item>Color sólido</item>
+    </string-array>
+    <string-array name="menu_sound_set_names">
+        <item>Original</item>
+        <item>Cristal</item>
+        <item>Madera</item>
+        <item>Arcade</item>
+    </string-array>
+    <string name="settings_menu_orientation_title">Orientación del menú</string>
+    <string name="settings_portrait_menu_margin_title">Margen inferior en vertical (dp)</string>
+    <string name="settings_reset_menu_margin_title">Restablecer margen</string>
+    <string name="settings_game_area_portrait_title">Área de juego vertical</string>
+    <string name="settings_game_area_landscape_title">Área de juego horizontal</string>
+    <string name="settings_library_storage_title">Almacenamiento de la biblioteca</string>
+    <string name="platform_show_startup">Elegir plataforma al inicio</string>
+    <string name="platform_startup_summary">Pulsa Atrás para volver a las plataformas.</string>
+    <string-array name="menu_orientation_names">
+        <item>Automática</item>
+        <item>Vertical</item>
+        <item>Horizontal</item>
+    </string-array>
+</resources>

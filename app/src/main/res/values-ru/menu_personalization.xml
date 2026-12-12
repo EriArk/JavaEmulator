@@ -1,0 +1,39 @@
+<resources>
+    <string name="menu_background">Фон меню</string>
+    <string name="menu_audio">Звук меню</string>
+    <string name="music_track">Мелодия</string>
+    <string name="button_sounds">Звуки кнопок</string>
+    <string name="screen_layout">Экран</string>
+    <string name="settings_profiles">Общие профили</string>
+    <string name="profile_video">Графика</string>
+    <string name="profile_touch">Сенсорное управление</string>
+    <string name="profile_pad">Геймпад</string>
+    <string-array name="pref_menu_background_names">
+        <item>Космос</item>
+        <item>Мобильники</item>
+        <item>Туман</item>
+        <item>Дождь</item>
+        <item>Полярное сияние</item>
+        <item>Волны</item>
+        <item>Однотонный</item>
+    </string-array>
+    <string-array name="menu_sound_set_names">
+        <item>Основные</item>
+        <item>Стекло</item>
+        <item>Дерево</item>
+        <item>Аркада</item>
+    </string-array>
+    <string name="settings_menu_orientation_title">Ориентация меню</string>
+    <string name="settings_portrait_menu_margin_title">Нижний отступ в портретном режиме (dp)</string>
+    <string name="settings_reset_menu_margin_title">Сбросить отступ</string>
+    <string name="settings_game_area_portrait_title">Игровая область по вертикали</string>
+    <string name="settings_game_area_landscape_title">Игровая область по горизонтали</string>
+    <string name="settings_library_storage_title">Хранилище библиотеки</string>
+    <string name="platform_show_startup">Выбор платформы при запуске</string>
+    <string name="platform_startup_summary">Кнопка «Назад» вернёт к выбору платформы.</string>
+    <string-array name="menu_orientation_names">
+        <item>Автоматически</item>
+        <item>Вертикально</item>
+        <item>Горизонтально</item>
+    </string-array>
+</resources>

@@ -125,10 +125,12 @@ public final class ArchiveActivity extends AppCompatActivity {
         shelfFilter = getIntent().getIntExtra("shelf", 0);
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(color(R.color.background));
+
         LinearLayout bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         modern = "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(this));
+        if (modern) ru.playsoftware.j2meloader.ui.MenuBackdrop.apply(root);
+        else root.setBackgroundColor(color(R.color.background));
         if (modern) {
             if (!ARCHIVE.equals(page)) {
                 root.setFocusableInTouchMode(true);

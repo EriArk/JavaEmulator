@@ -1,0 +1,39 @@
+<resources>
+    <string name="menu_background">菜单背景</string>
+    <string name="menu_audio">菜单音频</string>
+    <string name="music_track">音乐曲目</string>
+    <string name="button_sounds">按键音效</string>
+    <string name="screen_layout">屏幕布局</string>
+    <string name="settings_profiles">全局配置</string>
+    <string name="profile_video">图形</string>
+    <string name="profile_touch">触控</string>
+    <string name="profile_pad">实体手柄</string>
+    <string-array name="pref_menu_background_names">
+        <item>星空</item>
+        <item>手机</item>
+        <item>薄雾</item>
+        <item>雨滴</item>
+        <item>极光</item>
+        <item>波浪</item>
+        <item>纯色</item>
+    </string-array>
+    <string-array name="menu_sound_set_names">
+        <item>原版</item>
+        <item>玻璃</item>
+        <item>木质</item>
+        <item>街机</item>
+    </string-array>
+    <string name="settings_menu_orientation_title">菜单方向</string>
+    <string name="settings_portrait_menu_margin_title">竖屏底部边距 (dp)</string>
+    <string name="settings_reset_menu_margin_title">重置边距</string>
+    <string name="settings_game_area_portrait_title">竖屏游戏区域</string>
+    <string name="settings_game_area_landscape_title">横屏游戏区域</string>
+    <string name="settings_library_storage_title">游戏库存储位置</string>
+    <string name="platform_show_startup">启动时选择平台</string>
+    <string name="platform_startup_summary">按返回键回到平台选择界面。</string>
+    <string-array name="menu_orientation_names">
+        <item>自动</item>
+        <item>竖屏</item>
+        <item>横屏</item>
+    </string-array>
+</resources>

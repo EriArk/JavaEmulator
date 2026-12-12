@@ -1,0 +1,53 @@
+<resources>
+    <string name="menu_background">Menu background</string>
+    <string name="menu_audio">Menu audio</string>
+    <string name="music_track">Music track</string>
+    <string name="button_sounds">Button sounds</string>
+    <string name="screen_layout">Screen layout</string>
+    <string name="settings_profiles">Global profiles</string>
+    <string name="profile_video">Graphics</string>
+    <string name="profile_touch">Touch controls</string>
+    <string name="profile_pad">Physical controller</string>
+    <string-array name="pref_menu_background_names">
+        <item>Space</item>
+        <item>Pocket phones</item>
+        <item>Mist</item>
+        <item>Rain</item>
+        <item>Aurora</item>
+        <item>Waves</item>
+        <item>Solid color</item>
+    </string-array>
+    <string-array name="menu_sound_set_names">
+        <item>Original</item>
+        <item>Glass</item>
+        <item>Wood</item>
+        <item>Arcade</item>
+    </string-array>
+    <string-array name="menu_track_names">
+        <item>Exploration Theme</item>
+        <item>Quiet Orbit</item>
+        <item>Midnight Station</item>
+        <item>Pixel Coast</item>
+    </string-array>
+    <string-array name="menu_track_values">
+        <item>exploration</item>
+        <item>orbit</item>
+        <item>station</item>
+        <item>pixel</item>
+    </string-array>
+    <string-array name="pref_menu_background_values">
+        <item>space</item>
+        <item>phones</item>
+        <item>mist</item>
+        <item>rain</item>
+        <item>aurora</item>
+        <item>waves</item>
+        <item>solid</item>
+    </string-array>
+    <string-array name="menu_sound_set_values">
+        <item>original</item>
+        <item>glass</item>
+        <item>wood</item>
+        <item>arcade</item>
+    </string-array>
+</resources>

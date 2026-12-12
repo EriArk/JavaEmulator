@@ -223,7 +223,10 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
 
     private void showExhibit(int art, int shelf, JSONObject glossary, String lang, Bundle state) throws JSONException {
         exhibit = new MuseumGallery(this, state, MuseumGallery.Page.EXHIBIT);
-        setContentView(exhibit);
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        ru.playsoftware.j2meloader.ui.MenuBackdrop.apply(frame);
+        frame.addView(exhibit);
+        setContentView(frame);
         JSONObject copy = card.getJSONObject("copy").getJSONObject(lang);
         String article = copy.getString("article");
         String note = MuseumNote.localized(this, card.getString("id"), lang);

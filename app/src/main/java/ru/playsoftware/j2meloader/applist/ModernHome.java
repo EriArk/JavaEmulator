@@ -48,11 +48,6 @@ final class ModernHome extends ScrollView {
     private int columns;
     ModernHome(Context context) {
         super(context);
-        int bg = color(R.color.background);
-        if (!"amoled".equals(AppPalette.selected(context)) && !"none".equals(AppPalette.lighting(context))) {
-            setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                    new int[]{mix(bg, accent(), .15f), mix(bg, accent(), .055f), bg}));
-        }
         setFillViewport(true);
         setFocusable(false);
         int width = getResources().getConfiguration().screenWidthDp;

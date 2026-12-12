@@ -1,0 +1,39 @@
+<resources>
+    <string name="menu_background">Fundo do menu</string>
+    <string name="menu_audio">Áudio do menu</string>
+    <string name="music_track">Faixa de música</string>
+    <string name="button_sounds">Sons dos botões</string>
+    <string name="screen_layout">Tela</string>
+    <string name="settings_profiles">Perfis globais</string>
+    <string name="profile_video">Gráficos</string>
+    <string name="profile_touch">Controles de toque</string>
+    <string name="profile_pad">Controle físico</string>
+    <string-array name="pref_menu_background_names">
+        <item>Espaço</item>
+        <item>Celulares</item>
+        <item>Névoa</item>
+        <item>Chuva</item>
+        <item>Aurora</item>
+        <item>Ondas</item>
+        <item>Cor sólida</item>
+    </string-array>
+    <string-array name="menu_sound_set_names">
+        <item>Original</item>
+        <item>Vidro</item>
+        <item>Madeira</item>
+        <item>Fliperama</item>
+    </string-array>
+    <string name="settings_menu_orientation_title">Orientação do menu</string>
+    <string name="settings_portrait_menu_margin_title">Margem inferior no modo retrato (dp)</string>
+    <string name="settings_reset_menu_margin_title">Redefinir margem</string>
+    <string name="settings_game_area_portrait_title">Área de jogo em retrato</string>
+    <string name="settings_game_area_landscape_title">Área de jogo em paisagem</string>
+    <string name="settings_library_storage_title">Armazenamento da biblioteca</string>
+    <string name="platform_show_startup">Escolher plataforma ao iniciar</string>
+    <string name="platform_startup_summary">Use Voltar para acessar a seleção de plataformas.</string>
+    <string-array name="menu_orientation_names">
+        <item>Automática</item>
+        <item>Retrato</item>
+        <item>Paisagem</item>
+    </string-array>
+</resources>

@@ -1,7 +1,6 @@
 *{box-sizing:border-box}
 :root{--bg:#13101d;--surface:#262136;--ink:#f7f3ff;--dim:#c8bdd6;--accent:#d1afff;--on-accent:#211530;--line:rgba(161,130,192,.36);--dock-height:53px;color-scheme:dark}
-body{margin:0;min-height:100vh;background-color:var(--bg);
-background-image:radial-gradient(ellipse at 5% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 54%),linear-gradient(135deg,transparent 54%,color-mix(in srgb,var(--surface) 42%,transparent));background-attachment:fixed;color:var(--ink);font:1rem/1.25 system-ui,sans-serif}
+body{margin:0;min-height:100vh;color:var(--ink);font:1rem/1.25 system-ui,sans-serif}
 .symbols{width:0;height:0;position:absolute;overflow:hidden}
 main{max-width:1000px;margin:auto;padding:12px clamp(12px,3vw,28px) calc(var(--dock-height) + 24px)}
 header,.switch,.heading,footer nav,.hints,.switch a,.current{display:flex;align-items:center}
@@ -92,5 +91,3 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
 .switch kbd,.pager small{display:none}
 .pad .switch kbd,.pad .pager small{display:inline;color:inherit;opacity:.8;font:600 .68rem system-ui,sans-serif}
 .pad .pager small{margin-inline:3px}
-[data-lighting=none] body,[data-oled=true] body{background-image:none}
-[data-lighting=expressive]:not([data-oled=true]) body{background-image:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 62%)}

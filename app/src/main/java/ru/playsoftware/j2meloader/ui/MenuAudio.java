@@ -29,6 +29,27 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Activity active;
     private MediaPlayer music;
+    private int loadedTrack;
+    private String loadedSet;
+    private static final int[] ORIGINAL = {R.raw.menu_focus, R.raw.menu_open, R.raw.menu_back, R.raw.menu_error};
+
+    private int selectedTrack() {
+        switch (prefs.getString("menu_track", "exploration")) {
+            case "orbit": return R.raw.menu_orbit;
+            case "station": return R.raw.menu_station;
+            case "pixel": return R.raw.menu_pixel;
+            default: return R.raw.menu_exploration;
+        }
+    }
+
+    private static int[] soundSet(String name) {
+        switch (name) {
+            case "glass": return new int[]{R.raw.menu_glass_focus, R.raw.menu_glass_open, R.raw.menu_glass_back, R.raw.menu_glass_error};
+            case "wood": return new int[]{R.raw.menu_wood_focus, R.raw.menu_wood_open, R.raw.menu_wood_back, R.raw.menu_wood_error};
+            case "arcade": return new int[]{R.raw.menu_arcade_focus, R.raw.menu_arcade_open, R.raw.menu_arcade_back, R.raw.menu_arcade_error};
+            default: return ORIGINAL;
+        }
+    }
     private SoundPool effects;
     private final android.util.SparseIntArray samples = new android.util.SparseIntArray();
     private boolean focus, interrupted, unplugged, receiving;
@@ -86,9 +107,16 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
             receiving = true;
         }
         try {
+            int track = selectedTrack();
+            if (music != null && loadedTrack != track) {
+                handler.removeCallbacks(ramp);
+                music.release();
+                music = null;
+            }
             if (bg > 0) {
                 if (music == null) {
-                    music = MediaPlayer.create(app, R.raw.menu_exploration);
+                    music = MediaPlayer.create(app, track);
+                    loadedTrack = track;
                     if (music != null) music.setLooping(true);
                 }
                 if (music != null) {
@@ -101,12 +129,20 @@ public final class MenuAudio implements Application.ActivityLifecycleCallbacks,
                     } else music.setVolume(bg,bg);
                 }
             } else if (music != null) { music.release(); music = null; }
+            String set = prefs.getString("menu_sound_set", "original");
+            if (effects != null && (fx == 0 || !set.equals(loadedSet))) {
+                effects.release();
+                effects = null;
+                samples.clear();
+            }
             if (fx > 0 && effects == null) {
+                loadedSet = set;
                 effects = new SoundPool.Builder().setMaxStreams(2).setAudioAttributes(new AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build();
-                for (int id : new int[]{R.raw.menu_focus, R.raw.menu_open, R.raw.menu_back, R.raw.menu_error})
-                    samples.put(id, effects.load(app, id, 1));
-            } else if (fx == 0 && effects != null) { effects.release(); effects = null; samples.clear(); }
+                int[] sounds = soundSet(set);
+                for (int i = 0; i < sounds.length; i++)
+                    samples.put(ORIGINAL[i], effects.load(app, sounds[i], 1));
+            }
         } catch (RuntimeException e) {
             android.util.Log.w("MenuAudio", "Menu audio unavailable", e);
             release();

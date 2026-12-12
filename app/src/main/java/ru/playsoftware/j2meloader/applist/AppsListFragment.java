@@ -1130,7 +1130,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void applyConsoleSurfaces() {
 		if (modern) {
-			binding.libraryRoot.setBackgroundColor(AppPalette.color(requireContext(), R.color.background));
+			ru.playsoftware.j2meloader.ui.MenuBackdrop.apply(binding.libraryRoot);
 			binding.libraryScreen.setBackgroundColor(android.graphics.Color.TRANSPARENT);
 		} else {
 			binding.libraryRoot.setBackground(new ConsoleSurface(requireContext(), ConsoleSurface.Kind.CHASSIS));
@@ -1950,6 +1950,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	@Override public void onResume() {
 		super.onResume();
         updateStyle();
+        if (modern) ru.playsoftware.j2meloader.ui.MenuBackdrop.apply(binding.libraryRoot);
         updateResponsiveToolbar();
         openPinnedGame();
 		if (platformHome && !launcherEnabled()) enterPlatform(platform);
