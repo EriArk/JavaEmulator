@@ -1,5 +1,25 @@
 # Guided tour covers
 
+## Modern Museum collection, December 12, 2026
+
+[All 36 prints](generated-tour-covers-v2/contact-sheet.webp) · [Production brief](tour-cover-redesign-spec.md) · [Sources and per-tour placements](generated-tour-covers-v2/manifest.json) · [Retroid screenshots](../../docs/checks/2026-12-12-tour-covers.md)
+
+Each catalogue entry has its own 960 × 640 WebP. The six groups use their first tour. The home carousel starts with Japan and includes five other tours. The cards draw titles, progress, paging and the optional [guide](mascot-poses/README.md) separately. The artwork has no baked captions or characters.
+
+The prints are editorial compositions. To preserve hardware details, the designs use the project's isolated [device artwork](../platform-stickers/README.md) over custom geometric drawings. The manifest records the source file and hash, the credit row from that index (relative links refer to the index), the credit and terms for each reference, and the objects used on each print. The original credits and asset terms continue to apply. These are illustrations, not archival photographs or gameplay evidence. Tour 02 uses Brick Game and tour 34 uses Gamebuino Classic from the respective routes in place of Tiger LCD and PicoPad references marked for private use.
+
+ImageGen supplied the shared [paper stock](generated-tour-covers-v2/paper.png) with this prompt:
+
+> Generate one pristine high resolution 3:2 horizontal flatbed photograph of plain unprinted warm ivory off-white uncoated Japanese paper stock, fills the image completely edge to edge, refined fine fibres, subtly flecked linen pulp and tactile tooth with a hint of natural irregularity visible up close, low contrast, completely uniform diffuse scan, seamless even neutral exposure. No objects, no text, no symbols, no marks, no creases, no composition, no margins, no shadows. A quiet material swatch for use as a print substrate.
+
+[Layout](generated-tour-covers-v2/layout.cjs) follows catalogue order. Each object specifies a source key, centre coordinates, long side in pixels and clockwise rotation in degrees. The renderer scales uniformly and adds a contact shadow. It measures the clear square at the selected lower corner against the composited device silhouettes, allowing 12 pixels of clearance. The app anchors an unmodified 512 × 512 guide to that corner inside the fitted 3:2 image. A missing pose falls back to the original reader guide. Tiny slots and browsers without container units can show the print alone.
+
+From the repository root with Node.js and `@napi-rs/canvas` 1.2.1 available, verify the shipped files with `node design-concepts/museum/generated-tour-covers-v2/install.cjs --check`. To revise the set, edit the layout, run `print.cjs` in that directory from the repository root and inspect the contact sheet and manifest. Then run `install.cjs` without the flag to copy the verified collection, six supplied sprites and placement metadata together. Only the runtime files under `app/src/main` go into the app.
+
+## Previous artwork and early directions
+
+The notes and previews below describe the earlier designs.
+
 A hall groups exhibits by category. A guided tour is a particular sequence of exhibits with its own story. Generate a distinct editorial cover for each tour from its actual stops. Check the route against the bundled device records before composing the image.
 
 | Tour | Cover direction |
@@ -10,14 +30,14 @@ A hall groups exhibits by category. A guided tour is a particular sequence of ex
 
 Use the credited device references for shape, controls and screen proportions. Compose the main subjects to survive a shallow landscape crop as well as a phone cover. Keep titles in the app so they localize and remain readable. Treat generated covers as editorial illustrations. Keep source and artwork credits with the assets.
 
-## Bundled cover artwork
+### Bundled cover artwork
 
 The organizer and calculator covers combine generated editorial backgrounds with the existing credited device stickers. The planner and stylus background frames the Atari Portfolio and Newton MessagePad. The graph-paper background frames all three calculators on their route. Device artwork is rendered separately at the original aspect ratio. The titles and visit counts are live local UI. Tour narration is reserved for the owner’s manuscripts.
 
 [Organizer background](../../app/src/main/res/drawable-nodpi/museum_tour_organizers.webp) · [Calculator background](../../app/src/main/res/drawable-nodpi/museum_tour_calculators.webp) · [Device artwork credits](../platform-stickers/README.md)
 
 
-## Authored collection
+### Authored collection
 
 All 36 Modern tours have individual offline cover illustrations. The image name follows the catalogue ID: `tour-01` uses `app/src/main/res/drawable-nodpi/museum_tour_01.webp`. The six section tiles feature the opening tour in each section. Titles and progress are drawn by the interface. The paintings are editorial illustrations; use the credited exhibit records for actual device identification.
 

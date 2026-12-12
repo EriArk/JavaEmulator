@@ -631,8 +631,19 @@ public final class ArchiveActivity extends AppCompatActivity {
         for (int i = 0; i < stops.length(); i++)
             if (journal.getBoolean(stops.getJSONObject(i).getString("id"), false)) seen++;
         gallery.route(id, () -> startActivityForResult(intent(this, TOUR).putExtra("routeId", id), TOUR_CHILD));
-        return new JSONObject().put("id", id).put("title", guidedTours.title(tour))
-                .put("cover", gallery.image("tour-07".equals(id) ? (showGuide() ? R.drawable.museum_japanese_exhibition : R.drawable.museum_japanese_handsets) : guidedTours.cover(this, id))).put("seen", seen).put("count", stops.length());
+        JSONObject card = new JSONObject().put("id", id).put("title", guidedTours.title(tour))
+                .put("cover", gallery.image(guidedTours.cover(this, id)))
+                .put("seen", seen).put("count", stops.length());
+        JSONObject slot = guidedTours.coverLayout.optJSONObject(id);
+        if (showGuide() && slot != null) {
+            int pose = getResources().getIdentifier("museum_guide_" + slot.getString("pose"),
+                    "drawable", getPackageName());
+            int fallback = gallery.image(R.drawable.museum_reader_guide);
+            card.put("pose", pose == 0 ? fallback : gallery.image(pose))
+                    .put("fallback", fallback).put("edge", slot.getString("edge"))
+                    .put("width", slot.getInt("width"));
+        }
+        return card;
     }
 
     private void readStop(String tourId, String stopId, boolean replace) {

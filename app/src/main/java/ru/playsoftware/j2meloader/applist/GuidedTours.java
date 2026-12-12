@@ -14,9 +14,11 @@ final class GuidedTours {
     final Map<String,JSONObject> groups;
     final Map<String,JSONObject> tours;
     private final String language;
+    final JSONObject coverLayout;
 
     GuidedTours(Context context) throws IOException, JSONException {
         JSONObject catalog = new JSONObject(ArchiveCatalogue.text(context, "guided-tours/catalog.json"));
+        coverLayout = new JSONObject(ArchiveCatalogue.text(context, "guided-tours/cover-layout.json"));
         groups = byId(catalog.getJSONArray("groups"));
         tours = byId(catalog.getJSONArray("tours"));
         language = PlatformHistoryActivity.language(context, catalog.getJSONArray("groups")

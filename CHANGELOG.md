@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-12 — A new cover for each Museum tour
+
+**Public source and local combined tester, unreleased.** Replaced all 36 tour covers with individual 3:2 illustrations. The optional guide uses six poses that fit the space beside the devices. The Museum carousel and tour lists keep captions and progress outside the images. [Contact sheet](design-concepts/museum/generated-tour-covers-v2/contact-sheet.webp) · [Layout checks](docs/checks/2026-12-12-tour-covers.md).
+
 ## 2026-12-12 — Empty Museum game lists
 
 **Public source, unreleased.** Empty Games tabs on supported exhibits now say “Coming soon to the Archive” in all eight Archive languages. Personal games remain playable while the catalogue grows. [Verification](docs/PROJECT_STATUS.md#playable-museum-catalogue-2026-12-12).

@@ -1,0 +1,1506 @@
+{
+  "size": [
+    960,
+    640
+  ],
+  "method": "Editorial layout.cjs on ImageGen paper, with credited device artwork scaled uniformly and rotated. No guide in the print.",
+  "sources": {
+    "microvision": {
+      "file": "design-concepts/platform-stickers/microvision.webp",
+      "sha256": "13335cde19f822c95469c265b3f02d272feefad5037992f037d5e7a00b19dffe",
+      "credit": "[#109](https://github.com/EriArk/JavaEmulator/issues/109) · [Milton Bradley Microvision](../../design-concepts/platform-stickers/microvision.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Milton-Bradley-Microvision-Handheld-FL.jpg) · Evan-Amos · Public domain"
+    },
+    "gamewatch": {
+      "file": "design-concepts/platform-stickers/gamewatch.webp",
+      "sha256": "213d6a1ec5c6189b74bd5961d7105bd3a9cf626ad676f968083c7301045a6a42",
+      "credit": "[#99](https://github.com/EriArk/JavaEmulator/issues/99) · [Nintendo Game & Watch Donkey Kong II](../../design-concepts/platform-stickers/gamewatch.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Nintendo_Game_%26_Watch_-_Donkey_Kong_II.jpg) · Nintendo Corporation, Limited (costruttore/ produttore/ progettista), Miyamoto Shigeru (designer) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)"
+    },
+    "playdate": {
+      "file": "design-concepts/platform-stickers/playdate.webp",
+      "sha256": "e30b4d6bc296e08888b4445af5fd398a6639e738e605f569c104f3a12a61ca13",
+      "credit": "[#111](https://github.com/EriArk/JavaEmulator/issues/111) · [Panic Playdate](../../design-concepts/platform-stickers/playdate.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Playdate_front-view.png) · Louiemantia · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)"
+    },
+    "brick": {
+      "file": "design-concepts/platform-stickers/brick.webp",
+      "sha256": "630559049af550a0da3d44bd5965d0afd6b771af917597aab396a5418608ac9d",
+      "credit": "[#99](https://github.com/EriArk/JavaEmulator/issues/99) · [Brick Game 9999 in 1](../../design-concepts/platform-stickers/brick.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Videoconsola_LCD_Tetris_Brick_Game_9999_en_1.jpg) · Emilio J. Rodríguez Posada · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)"
+    },
+    "tamagotchi": {
+      "file": "design-concepts/platform-stickers/tamagotchi.webp",
+      "sha256": "a11d1490e3f64575777e08f47004fe0eddc06ec26f06eb1abe0009b6614bf4e9",
+      "credit": "[#98](https://github.com/EriArk/JavaEmulator/issues/98) · [Bandai Tamagotchi (original)](../../design-concepts/platform-stickers/tamagotchi.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Tamagotchi_0124_ubt.jpeg) · Tomasz Sienicki [user: tsca, mail: tomasz.sienicki at gmail.com] · [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)"
+    },
+    "sticker_java": {
+      "file": "app/src/main/res/drawable-nodpi/sticker_java.webp",
+      "sha256": "954dab203741fd6f2bddfe6d02ad6b4dc2b09b81272baad28331c3669fa76a1d",
+      "credit": "Library · [Nokia 6230](../../app/src/main/res/drawable-nodpi/sticker_java.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Nokia_6230_Black.jpg) · Xjanp70 at Czech Wikipedia · Public domain"
+    },
+    "doja": {
+      "file": "design-concepts/platform-stickers/doja.webp",
+      "sha256": "c8e4f573efad4f065c311448de499dd51ebe8df1ed880449dd76d1bb67811aa7",
+      "credit": "[#61](https://github.com/EriArk/JavaEmulator/issues/61) · [NEC N503i](../../design-concepts/platform-stickers/doja.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:N503i.jpg) · Ocdp · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)"
+    },
+    "sticker_mophun": {
+      "file": "app/src/main/res/drawable-nodpi/sticker_mophun.webp",
+      "sha256": "6bd731ae187f49fd47afe1c29b1644f0497de323e335dafb0ac849ac7e035ded",
+      "credit": "Library · [Sony Ericsson T610](../../app/src/main/res/drawable-nodpi/sticker_mophun.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:SonyEricsson_T610_AluminumHaze_front.jpg) · Episteme · Public domain"
+    },
+    "portfolio": {
+      "file": "design-concepts/platform-stickers/portfolio.webp",
+      "sha256": "89c9acd7691b9dd491671c3b081d3642b650edcc793155c135950d1f00c11704",
+      "credit": "[#101](https://github.com/EriArk/JavaEmulator/issues/101) · [Atari Portfolio](../../design-concepts/platform-stickers/portfolio.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Atari_Portfolio_Pocket_PC_-_1.jpg) · Felix Winkelnkemper · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)"
+    },
+    "psion3": {
+      "file": "design-concepts/platform-stickers/psion3.webp",
+      "sha256": "37aea6ba38cd2b6da690ef781a47c42eaa564c67d99a0ac234afc8bdf09de94b",
+      "credit": "[#102](https://github.com/EriArk/JavaEmulator/issues/102) · [Psion Series 3a](../../design-concepts/platform-stickers/psion3.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Psion_Series_3a.jpg) · User Puffball on en.wikipedia · Public domain"
+    },
+    "newton": {
+      "file": "design-concepts/platform-stickers/newton.webp",
+      "sha256": "6cc4586319cffa4f7d50d2d32542d2bec5b03fa7a2fa34993cd29c7d92ed1e6f",
+      "credit": "[#104](https://github.com/EriArk/JavaEmulator/issues/104) · [Apple Newton MessagePad](../../design-concepts/platform-stickers/newton.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Apple_Newton-IMG_0454-cropped.jpg) · Rama & Musée Bolo · [CC BY-SA 2.0 fr](https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en)"
+    },
+    "jsky": {
+      "file": "design-concepts/platform-stickers/jsky.webp",
+      "sha256": "694f59cbb7cb9de10c1f8e162dc0f6e43cc81fcecf8b378aebbc5fbc5c4529e2",
+      "credit": "[#62](https://github.com/EriArk/JavaEmulator/issues/62) · [Sharp J-SH51](../../design-concepts/platform-stickers/jsky.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:J-SH51.JPG) · ひおお · [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)"
+    },
+    "blackberry": {
+      "file": "design-concepts/platform-stickers/blackberry.webp",
+      "sha256": "9e5cfc33ee5b6a8a315e46f8f099d92cbf1ff7b560dcc7853f7fda7ab174960a",
+      "credit": "[#70](https://github.com/EriArk/JavaEmulator/issues/70) · [BlackBerry Bold 9700](../../design-concepts/platform-stickers/blackberry.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Blackberry_bold_9700.jpg) · Kpjas · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)"
+    },
+    "kaios": {
+      "file": "design-concepts/platform-stickers/kaios.webp",
+      "sha256": "0e78254614c78d47f4529a1a81b105e6049bf08afe765428c11b3046869b8cd1",
+      "credit": "[#72](https://github.com/EriArk/JavaEmulator/issues/72) · [Nokia 8110 4G](../../design-concepts/platform-stickers/kaios.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Nokia_8110_4G.png) · Amanz · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)"
+    },
+    "sticker_symbian": {
+      "file": "app/src/main/res/drawable-nodpi/sticker_symbian.webp",
+      "sha256": "4ac919899fea2ab07dc0704aafe062d0dc15f361fcf4a373662b7872006ee639",
+      "credit": "Library · [Nokia 6600](../../app/src/main/res/drawable-nodpi/sticker_symbian.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Nokia_6600_transparent.png) · Drummyfish · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)"
+    },
+    "palm": {
+      "file": "design-concepts/platform-stickers/palm.webp",
+      "sha256": "1a64abb5f27fb701e76afc1e916a3990e92b495c0197df78882bf79638129d33",
+      "credit": "[#65](https://github.com/EriArk/JavaEmulator/issues/65) · [Palm III](../../design-concepts/platform-stickers/palm.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Palm_III_24.jpg) · No machine-readable author provided. Museo8bits assumed (based on copyright claims). · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)"
+    },
+    "iphone": {
+      "file": "design-concepts/platform-stickers/iphone.webp",
+      "sha256": "05fee7ff782e52d29c5886f4d94d362f840febd50f56898ed35ddbf5a0e9fcef",
+      "credit": "[#67](https://github.com/EriArk/JavaEmulator/issues/67) · [Apple iPhone (2007)](../../design-concepts/platform-stickers/iphone.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Original_iPhone_docked.jpg) · Andrew from London, UK · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)"
+    },
+    "ezplus": {
+      "file": "design-concepts/platform-stickers/ezplus.webp",
+      "sha256": "45bceb9a7ed1e6b29c0150edb30876eebf5817b35e8eb46257426d02dbba791b",
+      "credit": "[#63](https://github.com/EriArk/JavaEmulator/issues/63) · [Casio A3012CA](../../design-concepts/platform-stickers/ezplus.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Au_A3012CA.jpg) · machiro · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)"
+    },
+    "gp32": {
+      "file": "design-concepts/platform-stickers/gp32.webp",
+      "sha256": "455c01c1935fc968a268b1425effe01077fe0c54fc4c911f3c34087bacb471aa",
+      "credit": "[#87](https://github.com/EriArk/JavaEmulator/issues/87) · [Game Park GP32](../../design-concepts/platform-stickers/gp32.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Gp32.jpg) · Original uploader was Taras at en.wikipedia · [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)"
+    },
+    "gp2x": {
+      "file": "design-concepts/platform-stickers/gp2x.webp",
+      "sha256": "00473e983dc4038f674022823a36613229e7b571a6921c0ba33bbbca67b570b1",
+      "credit": "[#88](https://github.com/EriArk/JavaEmulator/issues/88) · [GP2X F100](../../design-concepts/platform-stickers/gp2x.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:GP2X_01.JPG) · Kozuch · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)"
+    },
+    "caanoo": {
+      "file": "design-concepts/platform-stickers/caanoo.webp",
+      "sha256": "cd2cca6776bf352ddb022542afd20f3cb434e305b1e3a9c022ed46f914886187",
+      "credit": "[#88](https://github.com/EriArk/JavaEmulator/issues/88) · [Caanoo](../../design-concepts/platform-stickers/caanoo.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:CAANOO.jpg) · Elvis untot · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)"
+    },
+    "wqx": {
+      "file": "design-concepts/platform-stickers/wqx.webp",
+      "sha256": "020a1f7d5cc693c8fc199bde0ffba3a54108d13987564141266b5d7464daa2ee",
+      "credit": "[#145](https://github.com/EriArk/JavaEmulator/issues/145) · [Wenquxing NC1020](wqx.webp) · [NC1020 hardware reference](https://github.com/AloysHF/WQXEmu/blob/285211bb4fe1e9a23e16c49d06151012c7de7628/res/NC1020.png) · Original ImageGen illustration of the open NC1020."
+    },
+    "mrp": {
+      "file": "design-concepts/platform-stickers/mrp.webp",
+      "sha256": "cd58de25d635630895316c1c597aa347a9d53f9bbef36894c6a22afeae96e812",
+      "credit": "[#59](https://github.com/EriArk/JavaEmulator/issues/59) · [K-Touch E329](../../design-concepts/platform-stickers/mrp.webp) · [Hardware reference](https://www.36kr.com/p/2318699829314183) · Original illustration from model reference; re-lit and isolated."
+    },
+    "dingoo": {
+      "file": "design-concepts/platform-stickers/dingoo.webp",
+      "sha256": "15afbf23122fe579ea13d2074844bc94ca70da5ef61fa43511337cc3c5d81631",
+      "credit": "[#89](https://github.com/EriArk/JavaEmulator/issues/89) · [Dingoo A320](../../design-concepts/platform-stickers/dingoo.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Dingoo_A320_White.jpg) · User:NZeemin · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)"
+    },
+    "pmb": {
+      "file": "design-concepts/platform-stickers/pmb.webp",
+      "sha256": "b1f629890f5638dc659f81d73248fc51b9cb272abbeec9811a7797424cf6cc0e",
+      "credit": "[#81](https://github.com/EriArk/JavaEmulator/issues/81) · [Siemens S65](../../design-concepts/platform-stickers/pmb.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Siemens_S65_AF.jpg) · Afrank99 · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)"
+    },
+    "sticker_ngage": {
+      "file": "app/src/main/res/drawable-nodpi/sticker_ngage.webp",
+      "sha256": "6933586b60c0ad9df2909f1c95bcdf449cf1849724c9b3445978e943b89b9cdc",
+      "credit": "Library · [Nokia N-Gage](../../app/src/main/res/drawable-nodpi/sticker_ngage.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Nokia-NGage-LL.png) · Evan-Amos · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)"
+    },
+    "danger": {
+      "file": "design-concepts/platform-stickers/danger.webp",
+      "sha256": "b3dcea28f80c370891fab2128be332c474cb7cc3d4e75b21f5808b5c07f0931b",
+      "credit": "[#80](https://github.com/EriArk/JavaEmulator/issues/80) · [T-Mobile Sidekick II](../../design-concepts/platform-stickers/danger.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:SidekickII.jpg) · Mediaguru at English Wikipedia · Public domain"
+    },
+    "megaduck": {
+      "file": "design-concepts/platform-stickers/megaduck.webp",
+      "sha256": "318dfaa6007a672985180fe163ead7c5cc001d93686b292133746382128d2e8c",
+      "credit": "[#94](https://github.com/EriArk/JavaEmulator/issues/94) · [Mega Duck](../../design-concepts/platform-stickers/megaduck.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Mega-Duck-Handheld-FL.jpg) · Evan-Amos · Public domain"
+    },
+    "supervision": {
+      "file": "design-concepts/platform-stickers/supervision.webp",
+      "sha256": "a624b62af0b0d13a89b7d3dc347ad01336cbce8f2f92a62b11da257d807dcd70",
+      "credit": "[#94](https://github.com/EriArk/JavaEmulator/issues/94) · [Watara Supervision](../../design-concepts/platform-stickers/supervision.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Watara-Supervision-Tilted.jpg) · Evan-Amos · Public domain"
+    },
+    "gamate": {
+      "file": "design-concepts/platform-stickers/gamate.webp",
+      "sha256": "03167f0dc82864fdfea65826a0552b845805c875c3251ae520516d6bf2e30652",
+      "credit": "[#94](https://github.com/EriArk/JavaEmulator/issues/94) · [Bit Corporation Gamate](../../design-concepts/platform-stickers/gamate.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Gamate.jpg) · Miguel Durán · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)"
+    },
+    "gameking": {
+      "file": "design-concepts/platform-stickers/gameking.webp",
+      "sha256": "8490d9fe5b922bff368e975d49f905ca86f123e5b77238aa9a6612b229c3af80",
+      "credit": "[#94](https://github.com/EriArk/JavaEmulator/issues/94) · [TimeTop GameKing](../../design-concepts/platform-stickers/gameking.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Gameking_I.jpg) · Sickertus (talk) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)"
+    },
+    "gamecom": {
+      "file": "design-concepts/platform-stickers/gamecom.webp",
+      "sha256": "d88df63e655e69523ccbc298daf58cb864bd782bdada82ac8a1074e346a9ad65",
+      "credit": "[#93](https://github.com/EriArk/JavaEmulator/issues/93) · [Tiger Game.com](../../design-concepts/platform-stickers/gamecom.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg) · Evan-Amos · Public domain"
+    },
+    "zodiac": {
+      "file": "design-concepts/platform-stickers/zodiac.webp",
+      "sha256": "0b61eaa477bd63847d449131516738ce86009277e4745353963dd69f6da98e8a",
+      "credit": "[#85](https://github.com/EriArk/JavaEmulator/issues/85) · [Tapwave Zodiac 2](../../design-concepts/platform-stickers/zodiac.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Tapwave-Zodiac2-FL.jpg) · Evan-Amos · Public domain"
+    },
+    "gizmondo": {
+      "file": "design-concepts/platform-stickers/gizmondo.webp",
+      "sha256": "c361bd8a85286a81e9e36cb0da48b27b01f9e154625cedcf751e45ab096e3210",
+      "credit": "[#84](https://github.com/EriArk/JavaEmulator/issues/84) · [Gizmondo](../../design-concepts/platform-stickers/gizmondo.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Gizmondo.jpg) · Evan-Amos · Public domain"
+    },
+    "webos": {
+      "file": "design-concepts/platform-stickers/webos.webp",
+      "sha256": "082ff38a7bff85197962d60de61b16ae0078b751c06e5e771861e1ca9a4b7954",
+      "credit": "[#69](https://github.com/EriArk/JavaEmulator/issues/69) · [Palm Pre](../../design-concepts/platform-stickers/webos.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Palm_Pre.jpg) · James Whatley · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)"
+    },
+    "wp7": {
+      "file": "design-concepts/platform-stickers/wp7.webp",
+      "sha256": "8e6a33f6e27e8fdbfc842fd6088869d10bbaa54c143ff90a3a3c4eb784552e44",
+      "credit": "[#77](https://github.com/EriArk/JavaEmulator/issues/77) · [Nokia Lumia 800](../../design-concepts/platform-stickers/wp7.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Nokia_Lumia_800_front.jpg) · Petar Milošević · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)"
+    },
+    "bb10": {
+      "file": "design-concepts/platform-stickers/bb10.webp",
+      "sha256": "03a1be55375b03c3843c388371158e364202167c1ffae5e8d7f99d6c7b2ebce0",
+      "credit": "[#71](https://github.com/EriArk/JavaEmulator/issues/71) · [BlackBerry Z10](../../design-concepts/platform-stickers/bb10.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:BlackBerry_Z10.jpg) · Enrique Dans · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)"
+    },
+    "zune": {
+      "file": "design-concepts/platform-stickers/zune.webp",
+      "sha256": "e80e263b75e57ccd7b0a549a59d71c208b68f3bc240024879426fbb0ac756a29",
+      "credit": "Microsoft Zune HD · [Zune HD sticker](zune.webp) · [Zune HD](https://commons.wikimedia.org/wiki/File:Zune_HD.jpg) · Deggle, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Background removed, cropped and resized."
+    },
+    "arduboy": {
+      "file": "design-concepts/platform-stickers/arduboy.webp",
+      "sha256": "08d26b1df0a24764d138ba045a18ef53296cd1d27a4465ff075b5f0f51cd4d8e",
+      "credit": "[#113](https://github.com/EriArk/JavaEmulator/issues/113) · [Arduboy](arduboy.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Arduboy_transparent.png) · Drummyfish · CC0 1.0"
+    },
+    "thumby": {
+      "file": "design-concepts/platform-stickers/thumby.webp",
+      "sha256": "04af73530121eb68d147214f749a81e5fb9626ea4325a4f99cf1c3995775df36",
+      "credit": "[#113](https://github.com/EriArk/JavaEmulator/issues/113) · [Original Thumby](thumby.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Teal_Thumby_Front.png) · Mbrickn · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · Cropped to the device housing"
+    },
+    "brew": {
+      "file": "design-concepts/platform-stickers/brew.webp",
+      "sha256": "c211ad239c12fa2631903ff45bf349e4347ca017e034eed61ec5e508afbb16c4",
+      "credit": "[#56](https://github.com/EriArk/JavaEmulator/issues/56) · [HTC Smart (Brew MP)](../../design-concepts/platform-stickers/brew.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:HTC_Smart_01.jpg) · El Carlos · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)"
+    },
+    "cybiko": {
+      "file": "design-concepts/platform-stickers/cybiko.webp",
+      "sha256": "fe0e60f5d4b79b45db0549e5ebe8746d955fed6391b20d8e350821d9e358b5d4",
+      "credit": "[#86](https://github.com/EriArk/JavaEmulator/issues/86) · [Cybiko Classic](../../design-concepts/platform-stickers/cybiko.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Cybiko.jpg) · Der Sascha · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)"
+    },
+    "casio": {
+      "file": "design-concepts/platform-stickers/casio.webp",
+      "sha256": "44e856a71333118919153f8eed976e99d85c2baa5b5fcc721180a6b77baefac1",
+      "credit": "Casio fx-9860G · [Sticker](casio.webp) · [Casio fx-9860GII photograph](https://commons.wikimedia.org/wiki/File:Casio_9860GII.jpg) · Thirdechelon, CC BY-SA 3.0. Cropped and background removed. The sticker retains the same license."
+    },
+    "prizm": {
+      "file": "design-concepts/platform-stickers/prizm.webp",
+      "sha256": "6b8fb6f972415aeda08ad0af7c98d67bfa95ac573647a9b10a321b9bbd201d18",
+      "credit": "Casio Prizm / fx-CG · [Sticker](prizm.webp) · [Front of the Casio fx-CG50](https://commons.wikimedia.org/wiki/File:Casio_fx-CG50_Front.jpg) · Quinticdot, CC BY 4.0. Cropped and background removed."
+    },
+    "nspire": {
+      "file": "design-concepts/platform-stickers/nspire.webp",
+      "sha256": "8445ef6b9b9954cde2037163183ebbd0e39eeb5a7e5d33e48eab99a9ff8e66fe",
+      "credit": "TI-Nspire · [CX II CAS sticker](nspire.webp) · [TiNspireCXiiCAS.jpg](https://commons.wikimedia.org/wiki/File:TiNspireCXiiCAS.jpg) · Prezi2, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Background removed, cropped and resized. The derivative uses the same license."
+    },
+    "bbk": {
+      "file": "design-concepts/platform-stickers/bbk.webp",
+      "sha256": "62842e4901759086f3ec130224c0eabd5e950ca99718e5afbfd56f74e2bc7cac",
+      "credit": "[#145](https://github.com/EriArk/JavaEmulator/issues/145) · [BBK A-Series](bbk.webp) · [BBK 4988 product photograph](https://detail.zol.com.cn/electronic_dictionary/index179888.shtml) · Original ImageGen illustration of the closed silver and charcoal 4988 dictionary."
+    },
+    "leapster": {
+      "file": "design-concepts/platform-stickers/leapster.webp",
+      "sha256": "0affe9be610de0601e0328ed3fb503d184fede635120ffcdc96da6fa2feea61e",
+      "credit": "[#95](https://github.com/EriArk/JavaEmulator/issues/95) · [LeapFrog Leapster](../../design-concepts/platform-stickers/leapster.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:LeapFrog_Leapster-0593.jpg) · Raimond Spekking · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)"
+    },
+    "vsmile": {
+      "file": "design-concepts/platform-stickers/vsmile.webp",
+      "sha256": "fcb307ca384eb4479f2819932b6de52dfc0de0296ee118258bb943b40c3681b3",
+      "credit": "[#95](https://github.com/EriArk/JavaEmulator/issues/95) · [VTech V.Smile Cyber Pocket](../../design-concepts/platform-stickers/vsmile.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:V.Smile_Cyber_Pocket_WP_20221020_09_59_00_Pro.jpg) · Miguel Durán, Museo8bits · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)"
+    },
+    "didj": {
+      "file": "design-concepts/platform-stickers/didj.webp",
+      "sha256": "71d124c808d936963af939efb6375be1f6c1ca7f6cf89b93bbd72186d2588b6e",
+      "credit": "[#148](https://github.com/EriArk/JavaEmulator/issues/148) · [LeapFrog Didj](didj.webp) · [LeapFrog Didj photograph](https://commons.wikimedia.org/wiki/File:LeapFrog_Didj.jpg) · Illustration adapted with ImageGen from Nilloch’s photograph, CC BY-SA 4.0."
+    },
+    "pokitto": {
+      "file": "design-concepts/platform-stickers/pokitto.webp",
+      "sha256": "2b94c2161492de02fdb54f1af485299f47de6add3dde15f19ad75720c54913cf",
+      "credit": "[#113](https://github.com/EriArk/JavaEmulator/issues/113) · [Pokitto](pokitto.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Pokitto_transparent.png) · Drummyfish · CC0 1.0"
+    },
+    "gamebuino": {
+      "file": "design-concepts/platform-stickers/gamebuino.webp",
+      "sha256": "bb9d6b4d0a5457a916d7c01f1893c638d94bc722511138b9994b61e559bfa01e",
+      "credit": "[#113](https://github.com/EriArk/JavaEmulator/issues/113) · [Gamebuino Classic](gamebuino.webp) · [Manufacturer model reference](https://shop.gamebuino.com/en/consoles/8-gamebuino-console-3770023699013.html) · Generated transparent illustration, front view with the original controls and housing."
+    },
+    "tinyarcade": {
+      "file": "design-concepts/platform-stickers/tinyarcade.webp",
+      "sha256": "0abfdef06acc24b9c862a3286974d97b05d6bedb4f04b4d5c217851e64cb3d59",
+      "credit": "[#113](https://github.com/EriArk/JavaEmulator/issues/113) · [Tiny Arcade](tinyarcade.webp) · [Clear Tiny Arcade kit](https://tinycircuits.com/products/tinyarcade) · Generated device illustration"
+    },
+    "thumby_color": {
+      "file": "design-concepts/platform-stickers/thumby_color.webp",
+      "sha256": "4431f77ea64ddcf83c4eb3804683f455c5a4c54cd4cccf040e88480384b74bb7",
+      "credit": "[#113](https://github.com/EriArk/JavaEmulator/issues/113) · [Thumby Color](thumby_color.webp) · [Purple Thumby Color product photograph](https://tinycircuits.com/products/thumby-color) · Generated device illustration based on the manufacturer’s photograph"
+    },
+    "rzone": {
+      "file": "design-concepts/platform-stickers/rzone.webp",
+      "sha256": "eab017d8feeb92a822dd845ee12a18bb3a45f9b06c121bf61459b9a39c9a9ebf",
+      "credit": "[#99](https://github.com/EriArk/JavaEmulator/issues/99) · [Tiger R-Zone](../../design-concepts/platform-stickers/rzone.webp) · [Source photograph](https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg) · Evan-Amos · Public domain"
+    }
+  },
+  "covers": [
+    {
+      "id": "tour-01",
+      "file": "museum_tour_01.webp",
+      "group": "01-through-time",
+      "sha256": "0ff0187f48be986c88ed76f8a4c86fff16bed10c254cd781265f9047efadf266",
+      "accent": "#b9462e",
+      "objects": [
+        [
+          "microvision",
+          144,
+          318,
+          442,
+          0
+        ],
+        [
+          "gamewatch",
+          386,
+          361,
+          300,
+          0
+        ],
+        [
+          "playdate",
+          634,
+          412,
+          206,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "point_left",
+        "width": 236
+      }
+    },
+    {
+      "id": "tour-02",
+      "file": "museum_tour_02.webp",
+      "group": "01-through-time",
+      "sha256": "26e89993fb060a3aeba4cde8a0e8ca65cf930872234b6413e599adb5c7788d4b",
+      "accent": "#778045",
+      "objects": [
+        [
+          "gamewatch",
+          388,
+          330,
+          390,
+          -7
+        ],
+        [
+          "brick",
+          751,
+          197,
+          307,
+          7
+        ],
+        [
+          "tamagotchi",
+          730,
+          476,
+          215,
+          12
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "think",
+        "width": 214
+      }
+    },
+    {
+      "id": "tour-03",
+      "file": "museum_tour_03.webp",
+      "group": "01-through-time",
+      "sha256": "e45943cef8b33e2398e97a72f58f1cf0d526784279bb6372e7169364e10b01a5",
+      "accent": "#216a76",
+      "objects": [
+        [
+          "sticker_java",
+          155,
+          372,
+          360,
+          -9
+        ],
+        [
+          "doja",
+          396,
+          306,
+          496,
+          1
+        ],
+        [
+          "sticker_mophun",
+          618,
+          340,
+          390,
+          9
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "point_left",
+        "width": 248
+      }
+    },
+    {
+      "id": "tour-04",
+      "file": "museum_tour_04.webp",
+      "group": "01-through-time",
+      "sha256": "3ce7862a3a9331d7f9fd61a34d2189c7b068c2fd8bf88d0aae32415e205608bf",
+      "accent": "#536e8a",
+      "objects": [
+        [
+          "portfolio",
+          237,
+          208,
+          355,
+          -6
+        ],
+        [
+          "psion3",
+          499,
+          435,
+          352,
+          4
+        ],
+        [
+          "newton",
+          749,
+          192,
+          284,
+          11
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "read",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-05",
+      "file": "museum_tour_05.webp",
+      "group": "01-through-time",
+      "sha256": "e2baab7048f800e7600c020dc13eefe2d7f6071a6faee5d5c03fb80f535d1339",
+      "accent": "#895472",
+      "objects": [
+        [
+          "jsky",
+          313,
+          284,
+          452,
+          -6
+        ],
+        [
+          "blackberry",
+          556,
+          337,
+          424,
+          0
+        ],
+        [
+          "kaios",
+          804,
+          384,
+          354,
+          8
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "point_right",
+        "width": 215
+      }
+    },
+    {
+      "id": "tour-06",
+      "file": "museum_tour_06.webp",
+      "group": "01-through-time",
+      "sha256": "4901c24e6e825f4ea370a03bfb4fd7a2b89d3c1fd0f735113dd534163bf719fd",
+      "accent": "#497898",
+      "objects": [
+        [
+          "sticker_symbian",
+          154,
+          369,
+          328,
+          -7
+        ],
+        [
+          "palm",
+          374,
+          306,
+          401,
+          0
+        ],
+        [
+          "iphone",
+          619,
+          265,
+          432,
+          6
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "point_left",
+        "width": 228
+      }
+    },
+    {
+      "id": "tour-07",
+      "file": "museum_tour_07.webp",
+      "group": "02-geography",
+      "sha256": "0255a21ca3f28dbccdd06c6cd1c185d81157a03d0e9c08c07dfaa9038c2bf2c1",
+      "accent": "#c54228",
+      "objects": [
+        [
+          "doja",
+          164,
+          330,
+          472,
+          -7
+        ],
+        [
+          "jsky",
+          398,
+          314,
+          476,
+          0
+        ],
+        [
+          "ezplus",
+          619,
+          330,
+          452,
+          7
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "point_left",
+        "width": 268
+      }
+    },
+    {
+      "id": "tour-08",
+      "file": "museum_tour_08.webp",
+      "group": "02-geography",
+      "sha256": "92070bb6caaa4ecf0c45fa90735882a7ece82a1cdcdfb3c5f2b0d8227f8e1878",
+      "accent": "#477493",
+      "objects": [
+        [
+          "gp32",
+          229,
+          188,
+          375,
+          -7
+        ],
+        [
+          "gp2x",
+          633,
+          225,
+          380,
+          6
+        ],
+        [
+          "caanoo",
+          404,
+          456,
+          450,
+          -4
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "delighted",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-09",
+      "file": "museum_tour_09.webp",
+      "group": "02-geography",
+      "sha256": "24b2cb41cb853e4665597f04d982f0109482ba1e02e22b4a6f1cb7a18a019004",
+      "accent": "#b84f33",
+      "objects": [
+        [
+          "wqx",
+          407,
+          245,
+          360,
+          -5
+        ],
+        [
+          "mrp",
+          764,
+          266,
+          404,
+          6
+        ],
+        [
+          "dingoo",
+          481,
+          494,
+          388,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "welcome",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-10",
+      "file": "museum_tour_10.webp",
+      "group": "02-geography",
+      "sha256": "5494b864d3f79633e1e4aa4d051d89fe7dc49cdb69eab6246e4506e56e2b57d0",
+      "accent": "#27496a",
+      "objects": [
+        [
+          "psion3",
+          228,
+          216,
+          369,
+          0
+        ],
+        [
+          "pmb",
+          578,
+          251,
+          399,
+          0
+        ],
+        [
+          "sticker_ngage",
+          319,
+          491,
+          419,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "think",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-11",
+      "file": "museum_tour_11.webp",
+      "group": "02-geography",
+      "sha256": "a694f57b4d81843b96103057095c95816ed037148dc45a8e3052ae02786fae49",
+      "accent": "#4d5988",
+      "objects": [
+        [
+          "newton",
+          178,
+          288,
+          434,
+          -8
+        ],
+        [
+          "danger",
+          538,
+          197,
+          370,
+          5
+        ],
+        [
+          "palm",
+          472,
+          473,
+          242,
+          8
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "read",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-12",
+      "file": "museum_tour_12.webp",
+      "group": "02-geography",
+      "sha256": "e660ddec0a8ea5f38db18e974ad3025cc5e5f40992a68f408a3be30802667969",
+      "accent": "#b88330",
+      "objects": [
+        [
+          "megaduck",
+          387,
+          273,
+          350,
+          -9
+        ],
+        [
+          "supervision",
+          712,
+          259,
+          389,
+          8
+        ],
+        [
+          "gamate",
+          505,
+          475,
+          374,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "point_right",
+        "width": 271
+      }
+    },
+    {
+      "id": "tour-13",
+      "file": "museum_tour_13.webp",
+      "group": "03-alternative-futures",
+      "sha256": "4a26141a12caa8bbd24713c81d7647ca5dcaf2444ce3dc9da382c6674e1ad3b5",
+      "accent": "#74629d",
+      "objects": [
+        [
+          "sticker_symbian",
+          165,
+          278,
+          402,
+          -10
+        ],
+        [
+          "iphone",
+          622,
+          250,
+          375,
+          10
+        ],
+        [
+          "sticker_ngage",
+          389,
+          436,
+          508,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "think",
+        "width": 248
+      }
+    },
+    {
+      "id": "tour-14",
+      "file": "museum_tour_14.webp",
+      "group": "03-alternative-futures",
+      "sha256": "9348f19714e285b9f4ef70e50382524f8269f33783d79c3f9113cd0266092016",
+      "accent": "#ac7325",
+      "objects": [
+        [
+          "gamate",
+          244,
+          192,
+          359,
+          0
+        ],
+        [
+          "gameking",
+          640,
+          192,
+          359,
+          0
+        ],
+        [
+          "megaduck",
+          209,
+          450,
+          303,
+          0
+        ],
+        [
+          "supervision",
+          502,
+          450,
+          303,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "point_left",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-15",
+      "file": "museum_tour_15.webp",
+      "group": "03-alternative-futures",
+      "sha256": "0a5f6ccdbe00f7c1b929e73800e7b64702a5dc1a6b69052dd637bae52a985299",
+      "accent": "#8f3b50",
+      "objects": [
+        [
+          "gamecom",
+          263,
+          204,
+          426,
+          -12
+        ],
+        [
+          "zodiac",
+          599,
+          274,
+          431,
+          9
+        ],
+        [
+          "gizmondo",
+          343,
+          467,
+          444,
+          -4
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "delighted",
+        "width": 214
+      }
+    },
+    {
+      "id": "tour-16",
+      "file": "museum_tour_16.webp",
+      "group": "03-alternative-futures",
+      "sha256": "9732507f3764e98a8716e1d46baf3151b896b9e689a96b40933fae45f6e5681b",
+      "accent": "#75648d",
+      "objects": [
+        [
+          "webos",
+          141,
+          357,
+          349,
+          -4
+        ],
+        [
+          "wp7",
+          373,
+          285,
+          450,
+          0
+        ],
+        [
+          "bb10",
+          638,
+          226,
+          315,
+          8
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "point_left",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-17",
+      "file": "museum_tour_17.webp",
+      "group": "03-alternative-futures",
+      "sha256": "bde573f1223f97e287cefd996f234b635953d4ce94e562b6ec65dad7889daad7",
+      "accent": "#547e6a",
+      "objects": [
+        [
+          "gp2x",
+          358,
+          198,
+          341,
+          -7
+        ],
+        [
+          "dingoo",
+          712,
+          182,
+          342,
+          7
+        ],
+        [
+          "gp32",
+          577,
+          435,
+          462,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "point_right",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-18",
+      "file": "museum_tour_18.webp",
+      "group": "03-alternative-futures",
+      "sha256": "3c89fde21289450bfab72e6963c14ded80021698354b4fb2eda7f8458400edee",
+      "accent": "#328080",
+      "objects": [
+        [
+          "zune",
+          296,
+          318,
+          466,
+          -38
+        ],
+        [
+          "playdate",
+          605,
+          411,
+          255,
+          11
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "delighted",
+        "width": 229
+      }
+    },
+    {
+      "id": "tour-19",
+      "file": "museum_tour_19.webp",
+      "group": "04-game-engineering",
+      "sha256": "bf9b0d48ea8616edf6329035f266b74556b3940b3380e992504ebe907c8fb1cd",
+      "accent": "#77804a",
+      "objects": [
+        [
+          "microvision",
+          136,
+          322,
+          474,
+          0
+        ],
+        [
+          "arduboy",
+          388,
+          365,
+          377,
+          0
+        ],
+        [
+          "thumby",
+          615,
+          430,
+          241,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "think",
+        "width": 261
+      }
+    },
+    {
+      "id": "tour-20",
+      "file": "museum_tour_20.webp",
+      "group": "04-game-engineering",
+      "sha256": "c7396244e9447ab016c1e34208937138fe8a1ff75eefcc03827f8d0fe6284f6f",
+      "accent": "#b47449",
+      "objects": [
+        [
+          "sticker_java",
+          418,
+          317,
+          454,
+          -7
+        ],
+        [
+          "arduboy",
+          715,
+          333,
+          375,
+          9
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "read",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-21",
+      "file": "museum_tour_21.webp",
+      "group": "04-game-engineering",
+      "sha256": "59137224835904e30845ca50aec1e9c6d463b9794e13ef90f8d50a27a8f2a942",
+      "accent": "#206077",
+      "objects": [
+        [
+          "sticker_symbian",
+          150,
+          320,
+          393,
+          -9
+        ],
+        [
+          "brew",
+          749,
+          192,
+          301,
+          7
+        ],
+        [
+          "sticker_ngage",
+          457,
+          362,
+          392,
+          26
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "think",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-22",
+      "file": "museum_tour_22.webp",
+      "group": "04-game-engineering",
+      "sha256": "d17785ef23ccda4dc7874f90fb4e67dfc3bed71aa308ccbe975e8136c095a3e2",
+      "accent": "#b05433",
+      "objects": [
+        [
+          "psion3",
+          432,
+          197,
+          354,
+          -5
+        ],
+        [
+          "newton",
+          741,
+          201,
+          280,
+          5
+        ],
+        [
+          "playdate",
+          617,
+          463,
+          303,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "point_right",
+        "width": 272
+      }
+    },
+    {
+      "id": "tour-23",
+      "file": "museum_tour_23.webp",
+      "group": "04-game-engineering",
+      "sha256": "cb7756fca0df8745a6fbc45c19bf6ec3d541d9ced92af32af64cda1fe2e9432c",
+      "accent": "#cc8628",
+      "objects": [
+        [
+          "gamewatch",
+          224,
+          336,
+          399,
+          -6
+        ],
+        [
+          "sticker_mophun",
+          507,
+          310,
+          387,
+          5
+        ],
+        [
+          "arduboy",
+          724,
+          208,
+          279,
+          8
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "delighted",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-24",
+      "file": "museum_tour_24.webp",
+      "group": "04-game-engineering",
+      "sha256": "28eb38f9032f3feeb3fffb5807008b5a4472123888f498ed380f4b2edfd1e946",
+      "accent": "#608880",
+      "objects": [
+        [
+          "doja",
+          134,
+          311,
+          447,
+          -6
+        ],
+        [
+          "blackberry",
+          327,
+          293,
+          361,
+          0
+        ],
+        [
+          "gp2x",
+          599,
+          387,
+          288,
+          5
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "point_left",
+        "width": 211
+      }
+    },
+    {
+      "id": "tour-25",
+      "file": "museum_tour_25.webp",
+      "group": "05-pocket-culture",
+      "sha256": "23a5bc8777ce4216d088b95f4a05cc17b41622a098ada50c4cbbd6c8c2b3d923",
+      "accent": "#a47a49",
+      "objects": [
+        [
+          "palm",
+          374,
+          284,
+          402,
+          -9
+        ],
+        [
+          "sticker_java",
+          704,
+          237,
+          345,
+          9
+        ],
+        [
+          "gp32",
+          592,
+          463,
+          409,
+          -3
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "read",
+        "width": 257
+      }
+    },
+    {
+      "id": "tour-26",
+      "file": "museum_tour_26.webp",
+      "group": "05-pocket-culture",
+      "sha256": "e6483018dcf7f7b52e030fdbdcab7af45a28af5c2ad95c8ed371d7656bf412a4",
+      "accent": "#366f97",
+      "objects": [
+        [
+          "cybiko",
+          206,
+          328,
+          439,
+          -14
+        ],
+        [
+          "sticker_ngage",
+          548,
+          251,
+          399,
+          13
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "point_left",
+        "width": 272
+      }
+    },
+    {
+      "id": "tour-27",
+      "file": "museum_tour_27.webp",
+      "group": "05-pocket-culture",
+      "sha256": "9043dab513be7af9f7adf0874f7c5428e2d826b0b53ca92304eb6a813d8197c3",
+      "accent": "#b68531",
+      "objects": [
+        [
+          "wqx",
+          241,
+          253,
+          400,
+          -6
+        ],
+        [
+          "sticker_ngage",
+          543,
+          422,
+          365,
+          6
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "read",
+        "width": 227
+      }
+    },
+    {
+      "id": "tour-28",
+      "file": "museum_tour_28.webp",
+      "group": "05-pocket-culture",
+      "sha256": "92390b93c5c16aeeca1bf4e3d82e5b3a24a041781813658edb2e567b8d2a8ebd",
+      "accent": "#cc684d",
+      "objects": [
+        [
+          "gamewatch",
+          244,
+          321,
+          381,
+          -9
+        ],
+        [
+          "tamagotchi",
+          653,
+          209,
+          236,
+          11
+        ],
+        [
+          "playdate",
+          546,
+          444,
+          262,
+          6
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "delighted",
+        "width": 268
+      }
+    },
+    {
+      "id": "tour-29",
+      "file": "museum_tour_29.webp",
+      "group": "05-pocket-culture",
+      "sha256": "92ee1d360f56e3c8db87f6468ca277a675dd00170e87c84c972e05b58ce87b44",
+      "accent": "#c07183",
+      "objects": [
+        [
+          "tamagotchi",
+          542,
+          314,
+          494,
+          11
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "delighted",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-30",
+      "file": "museum_tour_30.webp",
+      "group": "05-pocket-culture",
+      "sha256": "9f44866e2cc536e5f2109d8321414d78581ca778ba4332980478236b5e2d874f",
+      "accent": "#5b6b7a",
+      "objects": [
+        [
+          "doja",
+          160,
+          310,
+          462,
+          0
+        ],
+        [
+          "mrp",
+          574,
+          273,
+          359,
+          0
+        ],
+        [
+          "sticker_ngage",
+          379,
+          462,
+          451,
+          0
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "read",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-31",
+      "file": "museum_tour_31.webp",
+      "group": "06-games-against-the-odds",
+      "sha256": "4696fb7af0940b4ffc4fbe024e74dd9044323b88ac6823a8dd91cd088756e540",
+      "accent": "#387b79",
+      "objects": [
+        [
+          "casio",
+          145,
+          316,
+          415,
+          -6
+        ],
+        [
+          "prizm",
+          392,
+          314,
+          456,
+          0
+        ],
+        [
+          "nspire",
+          636,
+          309,
+          414,
+          6
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "think",
+        "width": 230
+      }
+    },
+    {
+      "id": "tour-32",
+      "file": "museum_tour_32.webp",
+      "group": "06-games-against-the-odds",
+      "sha256": "91a653a3a23a67b52c4ebb8ab58fd948b6d7ef5aaab70097d09eab3d41f9d82f",
+      "accent": "#b68639",
+      "objects": [
+        [
+          "bbk",
+          660,
+          179,
+          406,
+          -4
+        ],
+        [
+          "wqx",
+          456,
+          396,
+          399,
+          7
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "point_right",
+        "width": 278
+      }
+    },
+    {
+      "id": "tour-33",
+      "file": "museum_tour_33.webp",
+      "group": "06-games-against-the-odds",
+      "sha256": "61b0237d9b1482dd63c123327dde4142b62ac858fc06067390980dc825f4acad",
+      "accent": "#c55f45",
+      "objects": [
+        [
+          "leapster",
+          238,
+          223,
+          399,
+          -9
+        ],
+        [
+          "vsmile",
+          602,
+          216,
+          280,
+          4
+        ],
+        [
+          "didj",
+          405,
+          459,
+          437,
+          7
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "point_left",
+        "width": 272
+      }
+    },
+    {
+      "id": "tour-34",
+      "file": "museum_tour_34.webp",
+      "group": "06-games-against-the-odds",
+      "sha256": "09fb6204944429f77c7890d4dbe60cbffb3d47714114b1f957dd7b8c23ff6455",
+      "accent": "#50795e",
+      "objects": [
+        [
+          "arduboy",
+          349,
+          283,
+          402,
+          -9
+        ],
+        [
+          "pokitto",
+          697,
+          209,
+          313,
+          8
+        ],
+        [
+          "gamebuino",
+          611,
+          485,
+          381,
+          7
+        ]
+      ],
+      "overlay": {
+        "edge": "left",
+        "pose": "think",
+        "width": 238
+      }
+    },
+    {
+      "id": "tour-35",
+      "file": "museum_tour_35.webp",
+      "group": "06-games-against-the-odds",
+      "sha256": "ba2a86efd761cccc97f548a3ad276e218d690dbf6e07b9675d265338edd539cb",
+      "accent": "#d57430",
+      "objects": [
+        [
+          "tinyarcade",
+          237,
+          303,
+          477,
+          -5
+        ],
+        [
+          "thumby",
+          564,
+          216,
+          219,
+          7
+        ],
+        [
+          "thumby_color",
+          551,
+          449,
+          305,
+          4
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "delighted",
+        "width": 265
+      }
+    },
+    {
+      "id": "tour-36",
+      "file": "museum_tour_36.webp",
+      "group": "06-games-against-the-odds",
+      "sha256": "09095e4875e01ffe911fb38a63e2bcf52262503696026980eef64e14cac4aadb",
+      "accent": "#745792",
+      "objects": [
+        [
+          "rzone",
+          249,
+          200,
+          385,
+          -9
+        ],
+        [
+          "cybiko",
+          191,
+          456,
+          286,
+          7
+        ],
+        [
+          "sticker_ngage",
+          625,
+          226,
+          403,
+          12
+        ],
+        [
+          "playdate",
+          497,
+          448,
+          294,
+          -6
+        ]
+      ],
+      "overlay": {
+        "edge": "right",
+        "pose": "think",
+        "width": 278
+      }
+    }
+  ]
+}

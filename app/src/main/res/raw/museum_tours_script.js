@@ -46,16 +46,16 @@ function renderMuseum(m) {
     for (const tour of m.covers) {
       const card = m.itinerary ? el('div') : destination(tour.id);
       card.className = 'tour';
-      const cover = el('div'); cover.className = 'plate';
-      const backdrop = picture(tour.cover); backdrop.className = 'backdrop'; cover.append(backdrop);
+      const cover = tourArt(tour);
       const caption = el('div'); caption.className = 'caption';
       caption.append(el('h2',tour.title)); card.append(cover, caption);
       if (tour.seen !== undefined) {
         const count = el('span',tour.seen+' / '+tour.count);
-        count.setAttribute('aria-label',m.visited+' '+count.textContent); caption.append(count);
+        count.setAttribute('aria-label',m.visited+' '+count.textContent);
         const meter = el('div'); meter.className = 'meter'; meter.setAttribute('aria-hidden','true');
         for (let i=0;i<tour.count;i++) meter.append(el(i<tour.seen?'b':'i'));
-        card.append(meter);
+        const progress = el('div'); progress.className = 'progress';
+        progress.append(meter, count); card.append(progress);
       }
       if (m.itinerary && m.last) {
         const resume = link('resume', m.last, m.resume+' ›');

@@ -7,6 +7,27 @@ const link = (id, route, caption) => {
 function picture(id) {
   const img = el('img'); img.alt = ''; if (id) img.src = 'art/' + id; return img;
 }
+// Keep the artwork and optional guide in one 3:2 coordinate system.
+function tourArt(item) {
+  const art = el('div'), print = el('div');
+  art.className = 'tour-art';
+  art.setAttribute('aria-hidden', 'true');
+  print.className = 'tour-print';
+  print.append(picture(item.cover));
+  if (item.pose) {
+    const guide = picture(item.pose);
+    guide.className = 'tour-guide';
+    guide.style[item.edge] = '0';
+    guide.style.width = (item.width / 960 * 100) + '%';
+    guide.onerror = () => {
+      guide.onerror = () => guide.remove();
+      guide.src = 'art/' + item.fallback;
+    };
+    print.append(guide);
+  }
+  art.append(print);
+  return art;
+}
 function applyMuseumTheme(m) {
   document.documentElement.dataset.lighting = m.lighting;
   document.documentElement.dataset.oled = String(!!m.oled);

@@ -1,0 +1,182 @@
+{
+  "tour-01": {
+    "edge": "right",
+    "pose": "point_left",
+    "width": 236
+  },
+  "tour-02": {
+    "edge": "left",
+    "pose": "think",
+    "width": 214
+  },
+  "tour-03": {
+    "edge": "right",
+    "pose": "point_left",
+    "width": 248
+  },
+  "tour-04": {
+    "edge": "right",
+    "pose": "read",
+    "width": 278
+  },
+  "tour-05": {
+    "edge": "left",
+    "pose": "point_right",
+    "width": 215
+  },
+  "tour-06": {
+    "edge": "right",
+    "pose": "point_left",
+    "width": 228
+  },
+  "tour-07": {
+    "edge": "right",
+    "pose": "point_left",
+    "width": 268
+  },
+  "tour-08": {
+    "edge": "right",
+    "pose": "delighted",
+    "width": 278
+  },
+  "tour-09": {
+    "edge": "left",
+    "pose": "welcome",
+    "width": 278
+  },
+  "tour-10": {
+    "edge": "right",
+    "pose": "think",
+    "width": 278
+  },
+  "tour-11": {
+    "edge": "right",
+    "pose": "read",
+    "width": 278
+  },
+  "tour-12": {
+    "edge": "left",
+    "pose": "point_right",
+    "width": 271
+  },
+  "tour-13": {
+    "edge": "right",
+    "pose": "think",
+    "width": 248
+  },
+  "tour-14": {
+    "edge": "right",
+    "pose": "point_left",
+    "width": 278
+  },
+  "tour-15": {
+    "edge": "right",
+    "pose": "delighted",
+    "width": 214
+  },
+  "tour-16": {
+    "edge": "right",
+    "pose": "point_left",
+    "width": 278
+  },
+  "tour-17": {
+    "edge": "left",
+    "pose": "point_right",
+    "width": 278
+  },
+  "tour-18": {
+    "edge": "right",
+    "pose": "delighted",
+    "width": 229
+  },
+  "tour-19": {
+    "edge": "right",
+    "pose": "think",
+    "width": 261
+  },
+  "tour-20": {
+    "edge": "left",
+    "pose": "read",
+    "width": 278
+  },
+  "tour-21": {
+    "edge": "right",
+    "pose": "think",
+    "width": 278
+  },
+  "tour-22": {
+    "edge": "left",
+    "pose": "point_right",
+    "width": 272
+  },
+  "tour-23": {
+    "edge": "right",
+    "pose": "delighted",
+    "width": 278
+  },
+  "tour-24": {
+    "edge": "right",
+    "pose": "point_left",
+    "width": 211
+  },
+  "tour-25": {
+    "edge": "left",
+    "pose": "read",
+    "width": 257
+  },
+  "tour-26": {
+    "edge": "right",
+    "pose": "point_left",
+    "width": 272
+  },
+  "tour-27": {
+    "edge": "right",
+    "pose": "read",
+    "width": 227
+  },
+  "tour-28": {
+    "edge": "right",
+    "pose": "delighted",
+    "width": 268
+  },
+  "tour-29": {
+    "edge": "left",
+    "pose": "delighted",
+    "width": 278
+  },
+  "tour-30": {
+    "edge": "right",
+    "pose": "read",
+    "width": 278
+  },
+  "tour-31": {
+    "edge": "right",
+    "pose": "think",
+    "width": 230
+  },
+  "tour-32": {
+    "edge": "left",
+    "pose": "point_right",
+    "width": 278
+  },
+  "tour-33": {
+    "edge": "right",
+    "pose": "point_left",
+    "width": 272
+  },
+  "tour-34": {
+    "edge": "left",
+    "pose": "think",
+    "width": 238
+  },
+  "tour-35": {
+    "edge": "right",
+    "pose": "delighted",
+    "width": 265
+  },
+  "tour-36": {
+    "edge": "right",
+    "pose": "think",
+    "width": 278
+  }
+}

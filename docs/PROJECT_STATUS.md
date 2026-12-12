@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Modern Museum tour artwork (2026-12-12)
+
+[All 36 tour covers](../design-concepts/museum/generated-tour-covers-v2/contact-sheet.webp) now use credited device illustrations. The existing guide switch controls six separate owner-supplied poses on the carousel and tour cards. Titles, progress and the reader are independent of the artwork. [Artwork sources](../design-concepts/museum/tour-covers.md) · [Retroid checks and screenshots](checks/2026-12-12-tour-covers.md). Public source and local combined tester only. No public APK or server catalogue change.
+
 ## Playable Museum catalogue (2026-12-12)
 
 The [Museum Games tab](../app/src/main/java/ru/playsoftware/j2meloader/applist/MuseumGames.java) shows “Coming soon to the Archive” on supported platforms with neither catalogue entries nor installed games. [The exhibit renderer](../app/src/main/res/raw/museum_exhibit_script.js) hides this status when a game appears. Local Chromium fixtures at 320×640, 390×390 and 640×320 checked all eight Archive translations, focus and the transition to a populated list. Local evidence in `build/checks/soon187/evidence`. Retroid combined tester update `20261212-195038-a7ipakcl` retained the staged catalogue and eleven sampled save digests. Archive and populated exhibit instrumentation reported OK (13 tests, `20261212-195318-6mmci5dj`). Empty lists were simulated in Chromium. Final French and Chinese terminology edits were checked there after the APK build began. Unreleased. No change to the production catalogue.

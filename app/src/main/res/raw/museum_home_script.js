@@ -70,6 +70,7 @@ function showSlide(index, move) {
   if (changed) location.href = 'open/feature-'+deck[index].id+'?focus='+currentSlide().id;
 }
 function renderSlides(m) {
+  $('slideLabel').textContent = m.tours;
   deck = m.slides;
   const track = $('slides');
   track.replaceChildren();
@@ -78,7 +79,7 @@ function renderSlides(m) {
     a.className = 'hero';
     const copy = el('div'); copy.className = 'hero-copy';
     copy.append(el('small',m.tours),el('strong',item.title));
-    a.append(picture(item.cover),copy); track.append(a);
+    a.append(tourArt(item),copy); track.append(a);
   }
   slide = Math.max(0, deck.findIndex(t => t.id === m.featuredId));
   showSlide(slide,true);

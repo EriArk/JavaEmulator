@@ -12,12 +12,20 @@ a:focus{outline:none}body.pad a:focus,a:focus-visible{outline:3px solid var(--ac
 .switch{border-radius:12px;background:color-mix(in srgb,var(--surface) 55%,transparent);padding:2px;margin-bottom:12px}
 .switch>*{flex:1;gap:7px;justify-content:center;min-height:38px;border-radius:10px;font-size:.9rem;font-weight:650}
 .current{background:color-mix(in srgb,var(--surface) 82%,var(--accent));color:var(--ink)}
-.hero{display:block;position:relative;overflow:hidden;border-radius:15px;background:#302136;color:white;align-self:flex-start}
-.hero img{display:block;width:100%;height:auto}
-.hero-copy{position:relative;padding:4px 12px 10px;overflow-wrap:anywhere}
-.hero-copy:before{content:'';position:absolute;inset:-16px 0 100%;background:linear-gradient(transparent,#302136);pointer-events:none}
-.hero small{font-size:.75rem;font-weight:650;color:#ffedff}
-.hero strong{display:block;margin-top:2px;font-size:clamp(1.1rem,3vw,1.55rem);line-height:1.12;letter-spacing:-.025em}
+/* Native 3:2 print. On taller cards the surrounding paper absorbs extra space. */
+.tour-art{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:3/2;width:100%;background:#f4ecdf;pointer-events:none;container-type:size}
+.tour-print{position:absolute;width:100%;width:min(100%,150cqh);aspect-ratio:3/2}
+.tour-print img{display:block;width:100%;height:auto}
+.tour-print .tour-guide{pointer-events:none;position:absolute;bottom:0;filter:drop-shadow(0 2px 2px #26183224)}
+@supports not (width:1cqh){
+ .tour-print{height:100%}
+ .tour-print img{height:100%;object-fit:contain}
+ .tour-print .tour-guide{display:none}
+}
+@container (max-width:130px) or (max-height:84px){.tour-guide{display:none}}
+.hero{display:block;position:relative;overflow:hidden;border-radius:15px;background:#302136;color:white;align-self:flex-start;padding-bottom:40px}
+.hero-copy{padding:9px 12px 0;overflow-wrap:anywhere}
+.hero strong{display:block;font-size:clamp(1.05rem,2.8vw,1.45rem);line-height:1.12;letter-spacing:-.025em}
 section{margin-top:18px}h2{font-size:1.05rem;letter-spacing:-.015em;margin-bottom:8px}.heading{justify-content:space-between;gap:10px;margin-bottom:6px}.heading h2{margin:0}.heading>a{font-size:.86rem;color:var(--accent);padding:6px}
 .halls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:7px}
 .hall{--wash:#a879d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;border:0;border-radius:10px;background:color-mix(in srgb,var(--surface) 35%,transparent);overflow:hidden;text-align:center;font-size:.8rem;font-weight:650;padding:8px 4px;line-height:1.14;isolation:isolate}
@@ -45,7 +53,7 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
  .featured{grid-column:1 / span var(--cover-columns);grid-row:1 / span 3;display:grid;min-height:0}
  .featured #slides{min-width:0;min-height:0}
  #slides .hero{display:flex;flex-direction:column;align-self:stretch}
- .hero img{flex:1 1 0;height:0;min-height:38px;object-fit:cover}
+ .hero .tour-art{flex:1 1 0;height:0;min-height:90px;aspect-ratio:auto}
  .hero-copy{flex:none}
  .hall{padding:6px 3px}
  .hall img{height:clamp(32px,9vh,52px)}
@@ -81,9 +89,10 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
 /* Only the visible cover determines the carousel height, including its translated title. */
 #slides .hero[aria-hidden=true]{contain:size;align-self:stretch}
 #slides .hero:focus-visible,body.pad #slides .hero:focus{outline-offset:-3px}
-.pager{position:absolute;z-index:2;left:6px;top:6px;display:flex;align-items:center;color:white;background:#17101dd9;border-radius:2em;font-size:.75rem;font-variant-numeric:tabular-nums}
-.pager button{color:inherit;background:none;border:0;min-width:40px;min-height:40px;font:1.35rem/1 system-ui;cursor:pointer}
-
+.pager{position:absolute;z-index:2;left:10px;right:3px;bottom:0;display:flex;align-items:center;justify-content:flex-end;color:#ffedff;font-size:.75rem;font-variant-numeric:tabular-nums;pointer-events:none}
+#slideLabel{margin-right:auto;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#slidePosition{white-space:nowrap}
+.pager button{pointer-events:auto;color:inherit;background:none;border:0;min-width:40px;min-height:40px;font:1.35rem/1 system-ui;cursor:pointer}
 [data-lighting=none] .hall:before{opacity:0}[data-lighting=expressive] .hall:before{opacity:.5}
 
 #guide:not([hidden]){display:inline-flex;align-items:center;gap:.5rem;color:var(--ink);text-decoration:none}#guide img{width:3rem;height:3rem;object-fit:contain}
@@ -91,3 +100,22 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
 .switch kbd,.pager small{display:none}
 .pad .switch kbd,.pad .pager small{display:inline;color:inherit;opacity:.8;font:600 .68rem system-ui,sans-serif}
 .pad .pager small{margin-inline:3px}
+
+/* In a shallow hero keep the paging controls beside the print. */
+.featured{container-type:inline-size}
+.hero-copy small{display:none}
+@container (max-width:198px){
+ #slideLabel{display:none}
+ .pager{left:3px;justify-content:center}
+}
+@media(min-aspect-ratio:6/5){
+ @container (min-width:340px){
+  #slides .hero{flex-direction:row;padding:0}
+  .hero .tour-art{height:auto;min-height:130px}
+  .hero-copy{width:42%;padding:12px 10px 43px;align-content:center}
+  .hero-copy small{display:block;font-weight:600;color:#e7ccef;margin-bottom:5px}
+  .hero-copy strong{font-size:clamp(1rem,4.6cqw,1.23rem)}
+  .pager{left:58%;right:0;justify-content:center}
+  #slideLabel{display:none}
+ }
+}
