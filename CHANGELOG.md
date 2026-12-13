@@ -13,6 +13,8 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-13 — AbyssME 1.0.0 RC 1
 
+**Website downloads.** Removed the tester download and promotional labels from the website. All 90 exhibits remain available to browse. [Checks](docs/checks/2026-12-13-rc1.md#public-downloads-only)
+
 **Website and tester update.** The project page now shows three devices together. The museum centers artwork and captions on small screens and fits all four controls below search. The 90-platform tester APK and its signed update feed now deliver RC 1 through their existing links. [Verification](docs/checks/2026-12-13-rc1.md#same-link-tester-distribution-and-website-follow-up)
 
 **Website.** The [AbyssME page](https://abysstail.art/en/projects/abyssme) now shows the Library, Museum, Archive and Retro Snake on a handheld preview. It includes the Retroid film and links each of the 59 public ARM64 platforms to its exhibit. Both Android download routes recognize release candidates. In the [museum](https://abysstail.art/en/campaigns/abyssme), choose a guided tour, follow a stop to a device and return to the same passage. Nine halls and edition filters help narrow the collection. [Checks](docs/checks/2026-12-13-rc1.md#website)
