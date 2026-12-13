@@ -1,0 +1,13 @@
+<resources>
+    <string name="pause_paused">Пауза</string>
+    <string name="pause_audio">Звук</string>
+    <string name="pause_speed">Скорость</string>
+    <string name="pause_crank">Рукоятка</string>
+    <string name="pause_size">Размер</string>
+    <string name="pause_hide">Скрыть</string>
+    <string name="pause_show">Показать</string>
+    <string name="pause_media">Громкость мультимедиа устройства</string>
+    <string name="pause_opacity">Видимость</string>
+    <string name="pause_done">Готово</string>
+    <string name="pause_reset">Сбросить выбранную кнопку</string>
+</resources>

@@ -213,7 +213,13 @@ The retained queue supports cancellation and retry of unfinished work without re
 
 ### How do I move, resize or fade the buttons?
 
-Open **Game menu → Controls → Edit touch layout**.
+**Modern (development build).** In a game that uses the shared pause menu, choose **Layout**. Tap a key or select it from the list. Drag it or use the arrows below the sliders. **Size** changes both dimensions together. **Opacity** is relative to the whole deck and High Contrast keeps keys opaque. To recover a hidden key, select it in the list and choose **Show**. Reset beside the picker affects just that key. The sliders icon in the header opens the detailed editor, including independent width and height, group positioning and mappings.
+
+From the pause shortcut, **Done** starts a reversible trial. **Keep** saves the result. **Undo** restores the prior configuration. From **Controls**, **Done** returns to the draft, where you can make more adjustments before trying it. Close the editor with **×** or controller **B** to discard the editor draft. The legacy keypad has its own editor.
+
+In Modern, **Orientation** opens the orientation picker. On Playdate, open **Crank** for stick assignment and orientation. **Sound** opens Android’s device media volume panel. This affects other apps on that device.
+
+**Classic and RC 1.** Open **Game menu → Controls → Edit touch layout**.
 
 - **Layout:** select Phone/Gamepad, orientation preview and button size.
 - **Position:** select **Directions**, **Actions** or the full keypad block, then drag in the preview or use the move controls. Change the block size if needed.

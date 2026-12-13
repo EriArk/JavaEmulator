@@ -985,6 +985,7 @@ public class MicroActivity extends AppCompatActivity {
 		return new ru.playsoftware.j2meloader.input.GameMenuPages(gameMenu,
 				new ru.playsoftware.j2meloader.input.GameMenuPages.Host() {
 			public void display() { showDisplayPage(); }
+			public ru.playsoftware.j2meloader.config.GameSettingsPages settingsPage() { return settingsPages(); }
 			public void controls() { showTouchPage(); }
 			public void more() { populateMorePage(); }
 			public boolean hasSocial() { return true; }

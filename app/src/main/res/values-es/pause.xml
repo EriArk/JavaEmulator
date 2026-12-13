@@ -1,0 +1,13 @@
+<resources>
+    <string name="pause_paused">En pausa</string>
+    <string name="pause_audio">Sonido</string>
+    <string name="pause_speed">Velocidad</string>
+    <string name="pause_crank">Manivela</string>
+    <string name="pause_size">Tamaño</string>
+    <string name="pause_hide">Ocultar</string>
+    <string name="pause_show">Mostrar</string>
+    <string name="pause_media">Volumen multimedia del dispositivo</string>
+    <string name="pause_opacity">Opacidad</string>
+    <string name="pause_done">Listo</string>
+    <string name="pause_reset">Restablecer el control seleccionado</string>
+</resources>

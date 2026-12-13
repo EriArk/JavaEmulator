@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-13 — Modern pause and touch layout (#190)
+
+**Public source.** Added shortcuts for the active game, a live-game frame in the layout preview where available, and direct per-control movement, size, opacity and visibility. Advanced mappings, profiles and reversible trials remain available. [Checks and limits](docs/checks/2026-12-13-pause.md)
+
 ## 2026-12-13 — Genre search and editing (#189)
 
 **Public source.** Added localized search and multi-select filters across the Library, Archive and Museum games. In Modern and Classic, players can edit a game's genres offline, keep an empty selection or return to automatic suggestions. Library backups preserve the choices. Looking up missing genres across a collection requires confirmation.

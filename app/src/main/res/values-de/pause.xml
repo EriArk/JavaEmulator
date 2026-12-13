@@ -1,0 +1,13 @@
+<resources>
+    <string name="pause_paused">Pausiert</string>
+    <string name="pause_audio">Ton</string>
+    <string name="pause_speed">Tempo</string>
+    <string name="pause_crank">Kurbel</string>
+    <string name="pause_size">Größe</string>
+    <string name="pause_hide">Ausblenden</string>
+    <string name="pause_show">Einblenden</string>
+    <string name="pause_media">Medienlautstärke des Geräts</string>
+    <string name="pause_opacity">Deckkraft</string>
+    <string name="pause_done">Fertig</string>
+    <string name="pause_reset">Ausgewählte Taste zurücksetzen</string>
+</resources>

@@ -410,6 +410,7 @@ public final class MophunGameActivity extends Activity {
                         MophunGameActivity.this::applyPreview, MophunGameActivity.this::showMenuPage,
                         () -> settingsPages().display()).show();
             }
+            public ru.playsoftware.j2meloader.config.GameSettingsPages settingsPage() { return settingsPages(); }
             public void controls() { settingsPages().controls(); }
             public void more() { populateMorePage(); }
             public boolean hasSocial() { return true; }
@@ -444,6 +445,13 @@ public final class MophunGameActivity extends Activity {
     private ru.playsoftware.j2meloader.config.GameSettingsPages settingsPages() {
         return new ru.playsoftware.j2meloader.config.GameSettingsPages(menu, profile, true, false,
                 new ru.playsoftware.j2meloader.config.GameSettingsPages.Host() {
+                    public Bitmap touchZoneFrame() {
+                        Screen frame = session == null ? null : session.screen();
+                        if (frame == null) return null;
+                        int[] pixels = new int[frame.pw * frame.ph];
+                        return frame.copyPresented(pixels)
+                                ? Bitmap.createBitmap(pixels, frame.pw, frame.ph, Bitmap.Config.ARGB_8888) : null;
+                    }
                     public boolean supportsCompactBar() { return true; }
                     public void preview(ProfileModel draft) {
                         ProfilesManager.beginPreview(profile);

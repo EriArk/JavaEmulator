@@ -235,6 +235,7 @@ final class SymbianSessionUi {
     private GameMenuPages menuPages() {
         return new GameMenuPages(menu, new GameMenuPages.Host() {
             public void display() { displayPage(); }
+            public ru.playsoftware.j2meloader.config.GameSettingsPages settingsPage() { return pages(); }
             public void controls() { pages().controls(SymbianSessionUi.this::home); }
             public void more() { populateMorePage(); }
             public boolean hasSocial() { return true; }

@@ -1,0 +1,13 @@
+<resources>
+    <string name="pause_paused">已暂停</string>
+    <string name="pause_audio">声音</string>
+    <string name="pause_speed">速度</string>
+    <string name="pause_crank">曲柄</string>
+    <string name="pause_size">大小</string>
+    <string name="pause_hide">隐藏</string>
+    <string name="pause_show">显示</string>
+    <string name="pause_media">设备媒体音量</string>
+    <string name="pause_opacity">不透明度</string>
+    <string name="pause_done">完成</string>
+    <string name="pause_reset">重置所选控件</string>
+</resources>

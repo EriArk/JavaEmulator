@@ -214,6 +214,7 @@ public abstract class HandheldActivity extends Activity {
     }
     private void home() {
         new GameMenuPages(menu, new GameMenuPages.Host() {
+            public ru.playsoftware.j2meloader.config.GameSettingsPages settingsPage() { return HandheldActivity.this.settings(); }
             public void controls() { settings().controls(); }
             public void display() { new DisplayPanel(menu, profile, true, false,
                     HandheldActivity.this::applySettings, HandheldActivity.this::home, () -> settings().display()).show(); }

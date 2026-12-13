@@ -113,6 +113,19 @@ public final class ModernPopup {
         if (primary) button.setTypeface(Typeface.DEFAULT_BOLD);
     }
 
+    /** Solid call to action with a distinct focus ring even in high contrast. */
+    public void primary(TextView button) {
+        action(button, true);
+        int foreground = ColorUtils.calculateContrast(Color.BLACK, accent) >= 4.5 ? Color.BLACK : Color.WHITE;
+        StateListDrawable states = new StateListDrawable();
+        for (int state : new int[]{android.R.attr.state_pressed, android.R.attr.state_focused}) {
+            states.addState(new int[]{state}, surface(accent, accent, 12, foreground, dp(2)));
+        }
+        states.addState(new int[0], surface(accent, accent, 12, 0, 0));
+        button.setTextColor(foreground);
+        button.setBackground(states);
+    }
+
     public void field(android.widget.EditText input) {
         control(input, false, false);
         input.setTextColor(ink);

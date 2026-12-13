@@ -1,0 +1,13 @@
+<resources>
+    <string name="pause_paused">Paused</string>
+    <string name="pause_audio">Sound</string>
+    <string name="pause_speed">Speed</string>
+    <string name="pause_crank">Crank</string>
+    <string name="pause_size">Size</string>
+    <string name="pause_hide">Hide</string>
+    <string name="pause_show">Show</string>
+    <string name="pause_media">Device media volume</string>
+    <string name="pause_opacity">Opacity</string>
+    <string name="pause_done">Done</string>
+    <string name="pause_reset">Reset selected control</string>
+</resources>

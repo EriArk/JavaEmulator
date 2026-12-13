@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Modern in-game configuration (2026-12-13)
+
+**Unreleased Android UI.** The [pause dock and quick layout editor](checks/2026-12-13-pause.md) shorten common per-game adjustments in the shared game menu. Classic and legacy keypad paths remain available. This is part of #190.
+
 ## Genre discovery (2026-12-13)
 
 **Live service and catalogue, unreleased Android UI.** [Genre discovery](checks/2026-12-13-genres.md) covers the Library, Archive and Museum games. All 45 downloadable editions carry signed genre IDs in revision 15. Both Android layouts support offline corrections, backup and optional lookup of missing tags. RC 1 downloads remain unchanged.

@@ -20,6 +20,7 @@ import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.config.ProfileModel;
 import ru.playsoftware.j2meloader.config.ProfilesManager;
 import ru.playsoftware.j2meloader.ui.AppPalette;
+import ru.playsoftware.j2meloader.ui.ModernPopup;
 
 /** Edits a detached draft. No preview touch can reach a running guest. */
 public final class TouchLayoutEditor extends Dialog {
@@ -39,12 +40,29 @@ public final class TouchLayoutEditor extends Dialog {
     private String selectedExtra, geometryKey;
     private boolean individual;
     private ImageButton reset;
+    private final ModernPopup modern;
+    private final android.graphics.Bitmap frame;
+    private boolean quick;
+    private View stripView;
+    private ImageButton tools;
 
     public TouchLayoutEditor(Context context, ProfileModel target, Runnable done) {
         this(context, target, done, false);
     }
     public TouchLayoutEditor(Context context, ProfileModel target, Runnable done, boolean handleMode) {
+        this(context, target, done, handleMode, null);
+    }
+
+    TouchLayoutEditor(Context context, ProfileModel target, Runnable done, boolean handleMode,
+                      android.graphics.Bitmap frame) {
         super(context, R.style.AppTheme_NoActionBar);
+        modern = handleMode ? null : ModernPopup.forContext(context);
+        this.frame = frame;
+        if (modern != null) {
+            quick = individual = true;
+            tab = 1;
+            if (target.platformControls == PlatformControls.forEngine("playdate")) geometryKey = "dial";
+        }
         this.target = target; this.draft = ProfilesManager.copy(target); this.done = done;
         this.handleMode = handleMode;
         landscape = context.getResources().getConfiguration().orientation == 2;
@@ -56,16 +74,36 @@ public final class TouchLayoutEditor extends Dialog {
             @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
                 super.onSizeChanged(w,h,oldw,oldh);
                 float font=Math.max(1,getResources().getConfiguration().fontScale);
-                post(() -> arrange(w >= dp(480)*font || w > h * 1.4f && w >= dp(360)*font));
+                post(() -> {
+                    if (quick && oldw > 0 && (oldw > oldh) != (w > h)) {
+                        landscape = w > h;
+                        preview.rebuild();
+                        buildControls();
+                    }
+                    arrange((modern == null || w > h * 1.25f) &&
+                            (w >= dp(480)*font || w > h * 1.4f && w >= dp(360)*font));
+                });
             }
         };
         root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(color(R.color.background));
         LinearLayout header = new LinearLayout(getContext()); header.setGravity(Gravity.CENTER_VERTICAL);
-        icon(header, getContext().getString(R.string.game_cancel), androidx.appcompat.R.drawable.abc_ic_ab_back_material, this::dismiss);
-        TextView title = label(handleMode ? getContext().getString(R.string.game_handle_editor) : getContext().getString(R.string.game_touch_layout), 18); title.setTypeface(null, android.graphics.Typeface.BOLD);
+        icon(header, getContext().getString(R.string.game_cancel), modern == null ? androidx.appcompat.R.drawable.abc_ic_ab_back_material : R.drawable.ic_popup_close, this::dismiss);
+        TextView title = label(handleMode ? getContext().getString(R.string.game_handle_editor) : getContext().getString(modern == null ? R.string.game_touch_layout : R.string.controls_layout), 18); title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setPadding(dp(8), dp(4), dp(6), dp(4));
         title.setMaxLines(2); title.setTextSize(16); title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        if (modern != null) {
+            header.setPadding(dp(6),dp(4),dp(8),dp(4));
+            header.setBackgroundColor(color(R.color.config_card));
+            tools = icon(header, getContext().getString(R.string.game_more), R.drawable.ic_baseline_tune_24, () -> {
+                quick = !quick;
+                tab = quick ? 1 : 0;
+                individual = quick;
+                settings.scrollTo(0, 0);
+                buildControls();
+                preview.invalidate();
+            });
+        }
         reset = icon(header, getContext().getString(R.string.controls_reset_layout), R.drawable.ic_restore, () -> {
             if (handleMode) {
                 if (landscape) draft.gameHandleLandscape = null; else draft.gameHandlePortrait = null;
@@ -90,14 +128,26 @@ public final class TouchLayoutEditor extends Dialog {
             if (landscape) draft.touchLandscapeReach = 0; else draft.touchPortraitReach = 0;
             preview.rebuild(); buildControls();
         });
-        icon(header, getContext().getString(R.string.controls_use_layout), R.drawable.ic_check, () -> {
+        Runnable apply = () -> {
             if (handleMode) copyHandle(draft, target); else copyLayout(draft, target);
             dismiss(); done.run();
-        });
+        };
+        if (modern == null) icon(header, getContext().getString(R.string.controls_use_layout), R.drawable.ic_check, apply);
+        else {
+            TextView doneButton = label(getContext().getString(R.string.pause_done), 14);
+            doneButton.setContentDescription(getContext().getString(R.string.controls_use_layout));
+            doneButton.setGravity(Gravity.CENTER);
+            doneButton.setPadding(dp(12), 0, dp(12), 0);
+            modern.primary(doneButton);
+            doneButton.setFocusable(true);
+            doneButton.setOnClickListener(v -> apply.run());
+            header.addView(doneButton, new LinearLayout.LayoutParams(-2, dp(48)));
+        }
         root.addView(header, new LinearLayout.LayoutParams(-1, -2));
         tabs = new LinearLayout(getContext());
         if (!handleMode) {
             android.widget.HorizontalScrollView strip = new android.widget.HorizontalScrollView(getContext());
+            stripView = strip;
             strip.setFillViewport(true);
             strip.setFocusable(false);
             strip.setHorizontalScrollBarEnabled(false);
@@ -108,6 +158,7 @@ public final class TouchLayoutEditor extends Dialog {
         preview = new Preview(getContext()); body.addView(preview, new LinearLayout.LayoutParams(-1, 0, 2));
         settings = new ScrollView(getContext()); controls = new LinearLayout(getContext());
         controls.setOrientation(LinearLayout.VERTICAL); controls.setPadding(dp(12), dp(4), dp(12), dp(12));
+        if (modern != null) settings.setBackgroundColor(color(R.color.config_card));
         settings.addView(controls); body.addView(settings, new LinearLayout.LayoutParams(-1, 0, 1));
         root.addView(body, new LinearLayout.LayoutParams(-1,0,1));
         setContentView(root); buildControls();
@@ -118,6 +169,7 @@ public final class TouchLayoutEditor extends Dialog {
         // Leave room for the preview selector and first action even with larger captions.
         int height = body.getHeight();
         int options = Math.min(height / 2, Math.max(height / 3, Math.round(dp(142) * font)));
+        if (modern != null) options = Math.min(height / 2, Math.round(dp(164) * font));
         preview.setLayoutParams(new LinearLayout.LayoutParams(side ? 0 : -1, side ? -1 : 0, 1));
         int panel=Math.min(Math.round(dp(280)*font),Math.max(Math.round(dp(192)*font),body.getWidth()/2));
         settings.setLayoutParams(new LinearLayout.LayoutParams(side ? panel : -1, side ? -1 : options));
@@ -153,6 +205,7 @@ public final class TouchLayoutEditor extends Dialog {
     }
     @Override public Bundle onSaveInstanceState() {
         Bundle state=super.onSaveInstanceState();
+        state.putBoolean("quick", quick);
         state.putString("touchDraft",new com.google.gson.Gson().toJson(draft));
         state.putBoolean("landscape",landscape); state.putInt("tab",tab); state.putInt("block",selected);
         state.putBoolean("handleMode", handleMode);
@@ -169,6 +222,7 @@ public final class TouchLayoutEditor extends Dialog {
             } catch(RuntimeException ignored) { }
         }
         landscape=state.getBoolean("landscape",landscape); tab=Math.max(0,Math.min(4,state.getInt("tab")));
+        quick = modern != null && state.getBoolean("quick", quick);
         selectedExtra = state.getString("extraButton");
         individual = state.getBoolean("individual"); geometryKey = state.getString("geometryKey");
         String button = state.getString("touchButton", "up");
@@ -206,6 +260,17 @@ public final class TouchLayoutEditor extends Dialog {
             });
             addMoveButtons();
             return;
+        }
+        if (modern != null) {
+            stripView.setVisibility(quick ? View.GONE : View.VISIBLE);
+            tools.setSelected(!quick);
+            tools.setContentDescription(getContext().getString(quick ? R.string.game_more : R.string.controls_position));
+            tools.setTooltipText(tools.getContentDescription());
+            reset.setVisibility(quick ? View.GONE : View.VISIBLE);
+            if (quick) {
+                quickControls();
+                return;
+            }
         }
         boolean tabFocused = tabs.hasFocus();
         tabs.removeAllViews();
@@ -520,6 +585,91 @@ public final class TouchLayoutEditor extends Dialog {
         ((ImageButton) move.getChildAt(3)).setRotation(180);
         controls.addView(move);
     }
+    private void quickControls() {
+        java.util.List<TouchDeck.Key> keys = preview.deck.editableKeys();
+        if (keys.isEmpty()) {
+            extraAction(getContext().getString(R.string.controls_layout), tools::performClick);
+            return;
+        }
+        String[] names = new String[keys.size()];
+        int index = 0;
+        for (int i = 0; i < keys.size(); i++) {
+            TouchDeck.Key key = keys.get(i);
+            names[i] = "dial".equals(key.id) ? getContext().getString(R.string.pause_crank) : key.label;
+            if (key.id.equals(geometryKey)) index = i;
+        }
+        geometryKey = keys.get(index).id;
+        ButtonGeometry g = preview.deck.readGeometry(geometryKey);
+        LinearLayout row = new LinearLayout(getContext());
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        controls.addView(row, new LinearLayout.LayoutParams(-1, dp(48)));
+        Spinner picker = new Spinner(getContext());
+        picker.setContentDescription(getContext().getString(R.string.touch_mapping_button));
+        GameMenuDialog.styleChoices(picker, names, true);
+        picker.setSelection(index);
+        picker.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            public void onNothingSelected(android.widget.AdapterView<?> parent) { }
+            public void onItemSelected(android.widget.AdapterView<?> parent, View view, int i, long id) {
+                if (row.getParent() != controls || keys.get(i).id.equals(geometryKey)) return;
+                geometryKey = keys.get(i).id;
+                buildControls();
+                controls.getChildAt(0).requestFocus();
+                preview.invalidate();
+            }
+        });
+        row.addView(picker, new LinearLayout.LayoutParams(0, -1, 1));
+        TextView visibility = label(getContext().getString(g.hidden ? R.string.pause_show : R.string.pause_hide), 14);
+        visibility.setFocusable(true);
+        visibility.setGravity(Gravity.CENTER);
+        visibility.setPadding(dp(8), 0, dp(8), 0);
+        modern.control(visibility, false, true);
+        visibility.setOnClickListener(v -> {
+            ButtonGeometry change = preview.deck.geometry(geometryKey);
+            change.hidden = !change.hidden;
+            visibility.setText(change.hidden ? R.string.pause_show : R.string.pause_hide);
+            preview.rebuild();
+        });
+        row.addView(visibility, new LinearLayout.LayoutParams(-2, -1));
+        icon(row, getContext().getString(R.string.pause_reset), R.drawable.ic_restore, () -> {
+            preview.deck.resetGeometry(geometryKey);
+            buildControls();
+            controls.getChildAt(0).requestFocus();
+        });
+        float ratio = g.height / g.width;
+        quickSlider(R.string.pause_size, 25, 300, Math.round(g.width * 100), value -> {
+            ButtonGeometry change = preview.deck.geometry(geometryKey);
+            change.width = value / 100f;
+            change.height = Math.min(3f, Math.max(.25f, change.width * ratio));
+        });
+        if ("contrast".equals(AppPalette.selected(getContext())))
+            controls.addView(label(getContext().getString(R.string.touch_contrast_opacity), 14));
+        else quickSlider(R.string.pause_opacity, 20, 100, g.opacity > 0 ? g.opacity : 100, value -> preview.deck.geometry(geometryKey).opacity = value);
+        addMoveButtons();
+    }
+
+    private void quickSlider(int title, int min, int max, int value, java.util.function.IntConsumer update) {
+        LinearLayout row = new LinearLayout(getContext());
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        String name = getContext().getString(title);
+        TextView number = label(value + "%", 13);
+        number.setGravity(Gravity.END);
+        TextView caption = label(name, 13);
+        float longest = Math.max(caption.getPaint().measureText(getContext().getString(R.string.pause_size)),
+                caption.getPaint().measureText(getContext().getString(R.string.pause_opacity)));
+        row.addView(caption, new LinearLayout.LayoutParams((int) Math.ceil(longest) + dp(3), -2));
+        number.setMinWidth((int) Math.ceil(number.getPaint().measureText("300%")));
+        SeekBar slider = slider(name, max - min, value - min, n -> {
+            update.accept(n + min);
+            number.setText((n + min) + "%");
+            preview.rebuild();
+        });
+        controls.removeView(slider);
+        modern.slider(slider);
+        row.addView(slider, new LinearLayout.LayoutParams(0, dp(48), 1));
+        row.addView(number, new LinearLayout.LayoutParams(-2, -2));
+        controls.addView(row);
+    }
+
     private void individualControls() {
         java.util.List<TouchDeck.Key> keys = preview.deck.editableKeys();
         if (keys.isEmpty()) return;
@@ -612,6 +762,7 @@ public final class TouchLayoutEditor extends Dialog {
         ImageButton button=new ImageButton(getContext()); button.setImageResource(resource);
         button.setImageTintList(android.content.res.ColorStateList.valueOf(color(R.color.accent)));
         button.setBackgroundResource(R.drawable.bg_library_tab); button.setPadding(dp(12),dp(12),dp(12),dp(12));
+        if (modern != null) modern.navigation(button);
         button.setContentDescription(name); button.setTooltipText(name); button.setOnClickListener(v->action.run());
         parent.addView(button,new LinearLayout.LayoutParams(dp(48),dp(48)));
         return button;
@@ -655,7 +806,12 @@ public final class TouchLayoutEditor extends Dialog {
             paint.setColor(color(R.color.background)); canvas.drawRect(0,0,w,h,paint);
             RectF game=deck.gameArea(w,h); paint.setColor(color(R.color.mapper_lcd)); canvas.drawRect(game,paint);
             paint.setColor(color(R.color.mapper_lcd_text)); paint.setTextAlign(Paint.Align.CENTER); paint.setTextSize(20);
-            canvas.drawText("AbyssME",game.centerX(),game.centerY(),paint);
+            if (frame != null && !frame.isRecycled() && !game.isEmpty()) {
+                float fit = Math.min(game.width() / frame.getWidth(), game.height() / frame.getHeight());
+                float dx = frame.getWidth() * fit / 2, dy = frame.getHeight() * fit / 2;
+                canvas.drawBitmap(frame, null, new RectF(game.centerX()-dx, game.centerY()-dy,
+                        game.centerX()+dx, game.centerY()+dy), null);
+            } else canvas.drawText("AbyssME",game.centerX(),game.centerY(),paint);
             deck.draw(canvas);
             if (handleMode) {
                 RectF handle = handleBounds();
@@ -669,7 +825,10 @@ public final class TouchLayoutEditor extends Dialog {
             }
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(2/zoom); paint.setColor(color(R.color.accent));
             if (!handleMode && tab == 1 && individual) {
-                for (TouchDeck.Key key : deck.getKeys()) if (key.id.equals(geometryKey)) canvas.drawRect(key.bounds, paint);
+                for (TouchDeck.Key key : deck.getKeys()) if (key.id.equals(geometryKey)) {
+                    float radius = key.id.equals("dial") ? key.bounds.width()/2 : 5/zoom;
+                    canvas.drawRoundRect(key.bounds, radius, radius, paint);
+                }
             } else if (!handleMode && tab == 4) {
                 for (TouchDeck.Key key : deck.getKeys()) if (key.id.equals(selectedExtra)) canvas.drawRoundRect(key.bounds,5,5,paint);
             } else if (!handleMode && tab == 3) {

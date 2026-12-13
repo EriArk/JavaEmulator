@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -21,7 +22,9 @@ import ru.playsoftware.j2meloader.ui.ModernPopup;
 /** A single controller- and touch-accessible entry point for in-game options. */
 public final class GameMenuDialog extends Dialog {
     private final ModernPopup popup;
-    private LinearLayout content;
+    private LinearLayout content, header;
+    private boolean dock;
+    private Button dockResume;
     private LinearLayout decisions;
     private TextView heading;
     private TextView subtitle;
@@ -65,14 +68,14 @@ public final class GameMenuDialog extends Dialog {
     /** Opt in screen by screen; does not change emulator pause/input ownership. */
     public void useEdgePanel() { edgePanel = true; if (isShowing()) updateWindowLayout(); }
     public void editTouchLayout(ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done) {
-        editTouchLayout(draft, done, false);
+        editTouchLayout(draft, done, false, null);
     }
     public void editGameHandle(ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done) {
-        editTouchLayout(draft, done, true);
+        editTouchLayout(draft, done, true, null);
     }
-    private void editTouchLayout(ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done, boolean handle) {
+    public void editTouchLayout(ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done, boolean handle, android.graphics.Bitmap frame) {
         if (editor != null) editor.dismiss();
-        editor = new TouchLayoutEditor(getContext(), draft, done, handle);
+        editor = new TouchLayoutEditor(getContext(), draft, done, handle, frame);
         editor.setOnDismissListener(d -> editor = null);
         editor.show();
     }
@@ -113,7 +116,7 @@ public final class GameMenuDialog extends Dialog {
     public Bundle saveTouchEditor() { return editor == null ? null : editor.onSaveInstanceState(); }
     public void restoreTouchEditor(Bundle state, ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done) {
         if (state == null) return;
-        editTouchLayout(draft, done, state.getBoolean("handleMode")); editor.onRestoreInstanceState(state);
+        editTouchLayout(draft, done, state.getBoolean("handleMode"), null); editor.onRestoreInstanceState(state);
     }
     @Override public void dismiss() {
         finishPagePreview();
@@ -218,7 +221,7 @@ public final class GameMenuDialog extends Dialog {
                     ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.PANEL));
             panel.setPadding(dp(3), dp(4), dp(3), dp(4));
         }
-        LinearLayout header = new LinearLayout(getContext());
+        header = new LinearLayout(getContext());
         header.setPadding(dp(16),dp(6),dp(8),dp(6));
         header.setGravity(Gravity.CENTER_VERTICAL);
         artwork = new android.widget.ImageView(getContext());
@@ -307,7 +310,7 @@ public final class GameMenuDialog extends Dialog {
         layoutOrientation = getContext().getResources().getConfiguration().orientation;
         layoutWidth = metrics.widthPixels; layoutHeight = metrics.heightPixels; layoutDensity = metrics.density;
         boolean canApply = !isShowing() || current.getDecorView().isAttachedToWindow();
-        if (edgePanel || confirmation) {
+        if (edgePanel || confirmation || dock) {
             Window window = getWindow();
             WindowManager.LayoutParams attributes = window.getAttributes();
             int width = getContext().getResources().getDisplayMetrics().widthPixels;
@@ -315,13 +318,14 @@ public final class GameMenuDialog extends Dialog {
             float density = getContext().getResources().getDisplayMetrics().density;
             MenuPlacement.Position position = MenuPlacement.resolve(width / density, height / density,
                     DeviceControls.connected(getContext()), confirmation, picturePreview);
+            if (dock && position != MenuPlacement.Position.SIDE) position = MenuPlacement.Position.BOTTOM;
             attributes.gravity = position == MenuPlacement.Position.SIDE ? Gravity.END | Gravity.CENTER_VERTICAL
                     : position == MenuPlacement.Position.BOTTOM ? Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL : Gravity.CENTER;
             int limit = confirmation ? 380 : position == MenuPlacement.Position.SIDE ? (picturePreview ? 300 : 380)
                     : picturePreview ? 380 : 440;
             attributes.width = position == MenuPlacement.Position.BOTTOM ? Math.min(dp(600), width)
                     : Math.min(dp(limit), width - dp(24));
-            attributes.dimAmount = picturePreview ? 0 : .4f;
+            attributes.dimAmount = picturePreview ? 0 : dock ? .17f : .4f;
             attributes.height = WindowManager.LayoutParams.WRAP_CONTENT;
             int inset = ru.playsoftware.j2meloader.ui.MenuLayout.inset(getContext());
             attributes.y = position == MenuPlacement.Position.BOTTOM ? inset : -inset / 2;
@@ -351,6 +355,9 @@ public final class GameMenuDialog extends Dialog {
             }
             pageScroll.put(pageTitle, scroll.getScrollY());
         }
+        dock = false;
+        dockResume = null;
+        header.setVisibility(View.VISIBLE);
         pageTitle = title;
         restoreAction = pageFocus.get(title);
         restoreScroll = pageScroll.getOrDefault(title, 0);
@@ -364,6 +371,148 @@ public final class GameMenuDialog extends Dialog {
         scroll.scrollTo(0,0);
         if (isShowing()) updateWindowLayout();
     }
+    public boolean modern() { return popup != null; }
+
+    void beginDock() {
+        dock = true;
+        header.setVisibility(View.GONE);
+        updateWindowLayout();
+        LinearLayout row = dockRow();
+        LinearLayout titles = new LinearLayout(getContext());
+        titles.setOrientation(LinearLayout.VERTICAL);
+        titles.setPadding(dp(4), 0, dp(4), 0);
+        TextView name = new TextView(getContext());
+        name.setText(android.text.TextUtils.isEmpty(game) ? text(R.string.game_menu_title) : game);
+        popup.heading(name);
+        name.setTextSize(17);
+        name.setMaxLines(2);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        name.setAccessibilityHeading(true);
+        titles.addView(name);
+        TextView state = new TextView(getContext());
+        state.setText(R.string.pause_paused);
+        state.setTextSize(12);
+        state.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), R.color.text_secondary));
+        titles.addView(state);
+        row.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
+        Button resume = dockAction(row, R.string.game_resume, android.R.drawable.ic_media_play, this::dismiss);
+        resume.setId(View.generateViewId());
+        dockResume = resume;
+    }
+
+    LinearLayout dockRow() {
+        LinearLayout row = new LinearLayout(getContext());
+        row.setBaselineAligned(false);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(5), 0, 0);
+        content.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        return row;
+    }
+
+    ViewGroup dockTiles() {
+        DockTiles grid = new DockTiles(getContext());
+        content.addView(grid, new LinearLayout.LayoutParams(-1, -2));
+        return grid;
+    }
+
+    /** Use one row when captions fit, otherwise two columns. No cached grid indices across rotations. */
+    private final class DockTiles extends ViewGroup {
+        private int columns, rowHeight;
+
+        DockTiles(Context context) { super(context); }
+
+        private int minimum(Button b) {
+            return (int) Math.ceil(b.getPaint().measureText(b.getText().toString())) + dp(8);
+        }
+
+        @Override protected void onMeasure(int widthSpec, int heightSpec) {
+            int available = MeasureSpec.getSize(widthSpec);
+            int count = getChildCount();
+            int required = 0, longest = 0;
+            for (int i = 0; i < count; i++) {
+                int width = minimum((Button) getChildAt(i));
+                required += width;
+                longest = Math.max(longest, width);
+            }
+            columns = required > available ? 2 : Math.max(1, count);
+            boolean equal = columns < count || longest * columns <= available;
+            int spare = equal ? available : available - required;
+            rowHeight = 0;
+            for (int i = 0; i < count; i++) {
+                Button b = (Button) getChildAt(i);
+                int width = spare / columns + (equal ? 0 : minimum(b));
+                b.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+                        MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+                rowHeight = Math.max(rowHeight, b.getMeasuredHeight());
+            }
+            setMeasuredDimension(available, dp(5) + rowHeight * ((count + columns - 1) / columns));
+        }
+
+        @Override protected void onLayout(boolean changed, int l, int t, int r, int b) {
+            int x = 0;
+            for (int i = 0; i < getChildCount(); i++) {
+                if (i % columns == 0) x = 0;
+                View tile = getChildAt(i);
+                int y = dp(5) + i / columns * rowHeight;
+                tile.layout(x, y, x + tile.getMeasuredWidth(), y + rowHeight);
+                x += tile.getMeasuredWidth();
+            }
+        }
+    }
+
+    Button dockAction(ViewGroup row, int res, int icon, Runnable run) {
+        boolean tile = row instanceof DockTiles;
+        String label = text(res);
+        Button b = new Button(getContext());
+        b.setAllCaps(false);
+        if (res == R.string.game_display) {
+            b.setId(View.generateViewId());
+            dockResume.setNextFocusDownId(b.getId());
+        }
+        b.setText(label);
+        boolean primary = res == R.string.game_resume;
+        boolean shortcut = res == R.string.controls_layout || res == R.string.game_orientation || res == R.string.pause_crank;
+        if (primary) popup.primary(b);
+        else {
+            popup.action(b, false);
+            popup.control(b, false, !shortcut);
+        }
+        b.setGravity(Gravity.CENTER);
+        b.setTextSize(primary ? 14 : 12);
+        b.setMinimumWidth(0);
+        b.setMinWidth(0);
+        b.setMinimumHeight(dp(tile ? 70 : 48));
+        b.setMinHeight(dp(tile ? 70 : 48));
+        b.setPadding(dp(3), dp(6), dp(3), dp(6));
+        android.graphics.drawable.Drawable glyph = popup.icon(getContext(), icon);
+        glyph.setBounds(0, 0, dp(tile ? 24 : 16), dp(tile ? 24 : 16));
+        if (tile) {
+            if (res == R.string.game_controls) glyph.setTint(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), R.color.accent));
+            b.setCompoundDrawablesRelative(null, glyph, null, null);
+            b.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        } else {
+            // Inline icons stay beside the caption instead of hugging the edge of a wide cell.
+            if (primary) glyph.setTint(b.getCurrentTextColor());
+            android.text.SpannableString caption = new android.text.SpannableString("\uFFFC\u00A0" + label);
+            caption.setSpan(new android.text.style.ImageSpan(glyph, android.text.style.ImageSpan.ALIGN_CENTER),
+                    0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            b.setText(caption);
+            b.setContentDescription(label);
+        }
+        b.setCompoundDrawablePadding(dp(4));
+        b.setOnClickListener(v -> run.run());
+        if (tile) {
+            row.addView(b, new ViewGroup.LayoutParams(-2, -2));
+        } else {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, primary ? .84f : 1f);
+            params.setMarginStart(dp(2));
+            params.setMarginEnd(dp(2));
+            row.addView(b, params);
+        }
+        focusRow(b, b.getText().toString());
+        return b;
+    }
+
     public void confirmationPage(String title) {
         page(title);
         confirmation = true;

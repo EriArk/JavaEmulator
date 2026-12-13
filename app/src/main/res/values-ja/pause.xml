@@ -1,0 +1,13 @@
+<resources>
+    <string name="pause_paused">一時停止中</string>
+    <string name="pause_audio">サウンド</string>
+    <string name="pause_speed">速度</string>
+    <string name="pause_crank">クランク</string>
+    <string name="pause_size">サイズ</string>
+    <string name="pause_hide">隠す</string>
+    <string name="pause_show">表示</string>
+    <string name="pause_media">端末のメディア音量</string>
+    <string name="pause_opacity">不透明度</string>
+    <string name="pause_done">完了</string>
+    <string name="pause_reset">選択したボタンをリセット</string>
+</resources>

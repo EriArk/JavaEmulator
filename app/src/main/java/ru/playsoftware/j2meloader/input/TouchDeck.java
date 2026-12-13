@@ -305,6 +305,10 @@ public final class TouchDeck {
         return (width > height ? "wide:" : "tall:") + style() + ":"
                 + (platformLayout() ? settings.platformControls.prefix : "") + key;
     }
+    ButtonGeometry readGeometry(String key) {
+        ButtonGeometry g = settings.buttonGeometry == null ? null : settings.buttonGeometry.get(geometryId(key));
+        return g == null ? new ButtonGeometry() : g;
+    }
     public ButtonGeometry geometry(String key) {
         if (settings.buttonGeometry == null) settings.buttonGeometry = new HashMap<>();
         return settings.buttonGeometry.computeIfAbsent(geometryId(key), unused -> new ButtonGeometry());
@@ -328,8 +332,9 @@ public final class TouchDeck {
         for (Key key : editableKeys) {
             ButtonGeometry g = settings.buttonGeometry.get(geometryId(key.id));
             if (g == null || !g.valid()) continue;
+            key.alpha = TouchAppearance.opacity(themeContext, g.opacity > 0 ? g.opacity : 100);
             if (key.defaults.length > 0 && isDpad(key)
-                    && (g.hidden || g.x != 0 || g.y != 0 || g.width != 1 || g.height != 1)) adjustedDirections = true;
+                    && (g.hidden || key.alpha != 100 || g.x != 0 || g.y != 0 || g.width != 1 || g.height != 1)) adjustedDirections = true;
             if (g.hidden) { keys.remove(key); continue; }
             RectF b = key.bounds;
             float w = Math.min(width, b.width() * g.width), h = Math.min(height, b.height() * g.height);
@@ -721,9 +726,14 @@ public final class TouchDeck {
         paint.setTextAlign(Paint.Align.CENTER);
         paint.setTypeface(KEY_FONT);
         for (Key key : keys) {
-            if (stickSide(key) >= 0) { drawStick(canvas, stickSide(key)); continue; }
-            if (key == dialKey) { drawDial(canvas, key.bounds); continue; }
-            int extraLayer = key.isExtra() ? canvas.saveLayerAlpha(key.bounds, key.alpha*255/100) : -1;
+            if (stickSide(key) >= 0 || key == dialKey) {
+                int saved = keyLayer(canvas, key);
+                if (key == dialKey) drawDial(canvas, key.bounds);
+                else drawStick(canvas, stickSide(key));
+                if (saved >= 0) canvas.restoreToCount(saved);
+                continue;
+            }
+            int keyLayerId = keyLayer(canvas, key);
             RectF rect = new RectF(key.bounds); rect.inset(dp(3),dp(3));
             float labelScale = Math.min(1, key.bounds.height() / dp(48));
             boolean pressed = pointers.containsValue(key);
@@ -773,9 +783,13 @@ public final class TouchDeck {
                     canvas.drawCircle(rect.right - dp(8), rect.bottom - dp(5), dp(1), paint);
                 }
             }
-            if (extraLayer >= 0) canvas.restoreToCount(extraLayer);
+            if (keyLayerId >= 0) canvas.restoreToCount(keyLayerId);
         }
         canvas.restoreToCount(layer);
+    }
+
+    private int keyLayer(Canvas canvas, Key key) {
+        return key.alpha < 100 ? canvas.saveLayerAlpha(key.bounds, key.alpha * 255 / 100) : -1;
     }
 
     private void drawMinimal(Canvas canvas) {
@@ -783,10 +797,15 @@ public final class TouchDeck {
         paint.setTextAlign(Paint.Align.CENTER);
         boolean overGame = overlay();
         for (Key key : keys) {
-            if (stickSide(key) >= 0) { drawStick(canvas, stickSide(key)); continue; }
+            if (stickSide(key) >= 0) {
+                int saved = keyLayer(canvas, key);
+                drawStick(canvas, stickSide(key));
+                if (saved >= 0) canvas.restoreToCount(saved);
+                continue;
+            }
             RectF rect = key.bounds;
             float x = rect.centerX(), y = rect.centerY();
-            int alpha = key.isExtra() ? key.alpha * 255 / 100 : 255;
+            int alpha = key.alpha * 255 / 100;
             boolean pressed = pointers.containsValue(key) || key.codes.length == 1 && held.get(key.codes[0]) > 0;
             if (pressed) {
                 paint.setColor(text);
@@ -839,6 +858,7 @@ public final class TouchDeck {
         RectF tile = new RectF();
         for (Key key : keys) {
             boolean pressed = pointers.containsValue(key);
+            int saved = keyLayer(canvas, key);
             tile.set(key.bounds);
             tile.inset(dp(.6f), dp(.6f));
             float radius = Math.min(tile.width(), tile.height()) * .17f;
@@ -848,6 +868,7 @@ public final class TouchDeck {
             paint.setColor(pressed ? onAccent : legend);
             paint.setTextSize(Math.min(dp(23), Math.min(tile.width(), tile.height()) * .42f));
             canvas.drawText(key.label, tile.centerX(), tile.centerY() - (paint.ascent() + paint.descent()) / 2, paint);
+            if (saved >= 0) canvas.restoreToCount(saved);
         }
     }
 

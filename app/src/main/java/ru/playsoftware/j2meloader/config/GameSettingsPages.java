@@ -135,10 +135,50 @@ public final class GameSettingsPages {
         });
     }
 
+    public boolean hasOrientation() { return !BuildConfig.HANDHELD_MODE; }
+
+    public boolean hasCrank() {
+        return draft.platformControls == ru.playsoftware.j2meloader.input.PlatformControls.forEngine("playdate");
+    }
+
+    public void quickDevice(Runnable back) {
+        menu.page(menu.text(hasCrank() ? R.string.edit_crank : R.string.game_orientation));
+        if (hasCrank()) crankStickChoice(menu, draft);
+        if (hasOrientation()) menu.choice(menu.text(R.string.game_orientation), menu.labels(R.array.game_orientations),
+                Math.max(0, clamp(draft.orientation, 4) - 1), i -> draft.orientation = i + 1);
+        trialAction();
+        menu.setBackAction(back);
+    }
+
+    public boolean canEditLayout() {
+        return !BuildConfig.HANDHELD_MODE && (!javaGame || draft.touchLayout != TouchDeck.LEGACY || legacyActive);
+    }
+
+    public void quickLayout() {
+        editLayout(() -> host.preview(draft));
+    }
+
+    private void editLayout(Runnable done) {
+        if (draft.usesSharedKeypad() && (draft.platformControls == null || draft.platformControls.phoneKeypad())) {
+            new ru.playsoftware.j2meloader.input.LegacyKeypadEditor(menu.getContext(), draft, done).show();
+        } else if (javaGame && draft.touchLayout == TouchDeck.LEGACY) {
+            host.legacyControls();
+        } else {
+            android.graphics.Bitmap frame = live && menu.modern() ? host.touchZoneFrame() : null;
+            menu.editTouchLayout(draft, done, false, frame);
+        }
+    }
+
     public void controls() {
         menu.page(menu.text(R.string.game_controls));
-        profileAction(this::controls);
-        profileAction(this::controls, SharedProfiles.PHYSICAL);
+        if (menu.modern()) {
+            if (canEditLayout()) menu.action(menu.text(R.string.controls_layout), R.drawable.ic_baseline_tune_24,
+                    () -> editLayout(this::controls));
+            mappingActions();
+        } else {
+            profileAction(this::controls);
+            profileAction(this::controls, SharedProfiles.PHYSICAL);
+        }
         menu.choice(menu.text(R.string.game_control_mode), menu.labels(R.array.game_control_modes), clamp(draft.controlMode, 3),
                 i -> draft.controlMode = i);
         menu.choice(menu.text(R.string.game_touch_visibility), menu.labels(R.array.game_touch_visibility_modes), draft.getTouchVisibility(),
@@ -147,10 +187,7 @@ public final class GameSettingsPages {
             toolbarChoice(menu, draft);
         if (javaGame && BuildConfig.ASHA_PROBE)
             menu.toggle(menu.text(R.string.game_nokia_gesture_keys), draft.nokiaGestureKeys, value -> draft.nokiaGestureKeys = value);
-        menu.action(menu.text(R.string.game_controller_mapping), R.drawable.ic_action_keyboard, () -> host.mapping(draft, this::controls));
-        crankStickChoice(menu, draft);
-        if (host.touchZonesAvailable()) menu.action(menu.text(R.string.controller_touch_zones), R.drawable.ic_baseline_tune_24,
-                () -> ru.playsoftware.j2meloader.input.TouchZoneEditor.show(menu.getContext(), draft, host.touchZoneFrame()));
+        if (!menu.modern()) mappingActions();
         menu.action(menu.text(R.string.game_fast_forward), android.R.drawable.ic_media_ff, () -> fastForward(this::controls));
         if (!BuildConfig.HANDHELD_MODE) {
             if (javaGame) menu.action(menu.getContext().getString(R.string.game_shortcut_appearance), R.drawable.ic_baseline_tune_24,
@@ -176,17 +213,17 @@ public final class GameSettingsPages {
             if (layout == TouchDeck.SPLIT)
                 menu.toggle(menu.text(R.string.split_dpad_left), draft.splitDpadLeft, enabled -> draft.splitDpadLeft = enabled);
             if (draft.usesSharedKeypad() && phone) {
-                menu.action(menu.text(R.string.game_legacy_editor), R.drawable.ic_action_keyboard, () ->
+                if (!menu.modern()) menu.action(menu.text(R.string.game_legacy_editor), R.drawable.ic_action_keyboard, () ->
                         new ru.playsoftware.j2meloader.input.LegacyKeypadEditor(menu.getContext(), draft, this::controls).show());
                 if (!javaGame) menu.message(menu.text(R.string.edit_legacy_help));
                 controlsFooter(); return;
             }
             if (draft.usesSharedKeypad()) menu.message(menu.text(R.string.edit_own_keys));
             if (layout == 2 && javaGame) {
-                if (!live || legacyActive) menu.action(menu.text(R.string.game_legacy_editor), R.drawable.ic_action_keyboard, host::legacyControls);
+                if (!menu.modern() && (!live || legacyActive)) menu.action(menu.text(R.string.game_legacy_editor), R.drawable.ic_action_keyboard, host::legacyControls);
                 controlsFooter(); return;
             }
-            menu.action(menu.text(R.string.game_touch_editor), R.drawable.ic_action_keyboard, () ->
+            if (!menu.modern()) menu.action(menu.text(R.string.game_touch_editor), R.drawable.ic_action_keyboard, () ->
                     menu.editTouchLayout(draft, this::controls));
             menu.choice(menu.text(R.string.game_button_theme), menu.labels(R.array.game_button_themes), clamp(draft.touchTheme, 3), i -> draft.touchTheme = i);
             menu.choice(menu.text(R.string.game_button_size), menu.labels(R.array.game_button_sizes), clamp(draft.touchSize, 3), i -> draft.touchSize = i);
@@ -199,6 +236,13 @@ public final class GameSettingsPages {
                     i -> draft.touchLandscapeReach = i);
         }
         controlsFooter();
+    }
+
+    private void mappingActions() {
+        menu.action(menu.text(R.string.game_controller_mapping), R.drawable.ic_action_keyboard, () -> host.mapping(draft, this::controls));
+        crankStickChoice(menu, draft);
+        if (host.touchZonesAvailable()) menu.action(menu.text(R.string.controller_touch_zones), R.drawable.ic_baseline_tune_24,
+                () -> ru.playsoftware.j2meloader.input.TouchZoneEditor.show(menu.getContext(), draft, host.touchZoneFrame()));
     }
 
     public void profileAction(Runnable back) {
@@ -273,6 +317,10 @@ public final class GameSettingsPages {
     /** Embed controls without exposing another engine's display options. */
     public void controls(Runnable back) { controlsBack = back; controls(); }
     private void controlsFooter() {
+        if (menu.modern()) {
+            profileAction(this::controls);
+            profileAction(this::controls, SharedProfiles.PHYSICAL);
+        }
         footer();
         if (controlsBack != null) menu.setBackAction(controlsBack);
     }
@@ -311,7 +359,7 @@ public final class GameSettingsPages {
         menu.setBackAction(back);
     }
 
-    private boolean speedAvailable() { return !live || !javaGame || javax.microedition.shell.GuestTime.available(); }
+    public boolean speedAvailable() { return !live || !javaGame || javax.microedition.shell.GuestTime.available(); }
 
     public void fastForward(Runnable back) {
         menu.page(menu.text(R.string.game_fast_forward));

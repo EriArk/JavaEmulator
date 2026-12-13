@@ -60,6 +60,15 @@ public class LocalizedMenuTest {
             });
             waitForFrame(i, editor[0].getWindow().getDecorView());
             i.runOnMainSync(() -> {
+                View root = editor[0].getWindow().getDecorView();
+                if (ru.playsoftware.j2meloader.ui.ModernPopup.forContext(root.getContext()) != null) {
+                    assertNotNull(id, described(root, R.string.pause_size));
+                    capture(root, "quick-" + id);
+                    openTools(editor[0]);
+                }
+            });
+            waitForFrame(i, editor[0].getWindow().getDecorView());
+            i.runOnMainSync(() -> {
                 ViewGroup tabs = tabs(editor[0].getWindow().getDecorView());
                 assertNotNull(id, tabs);
                 assertEquals(id, 5, tabs.getChildCount());
@@ -83,6 +92,91 @@ public class LocalizedMenuTest {
         } finally {
             if (editor[0] != null) i.runOnMainSync(editor[0]::dismiss);
         }
+    }
+
+    @Test public void localizedPauseTilesFitAndReflow() {
+        try (androidx.test.core.app.ActivityScenario<MainActivity> page =
+                     androidx.test.core.app.ActivityScenario.launch(MainActivity.class)) {
+            page.onActivity(host -> {
+                for (String tag : new String[]{"en", "ru", "de", "fr", "es", "pt-BR", "ja", "zh-CN"}) {
+                    Configuration cfg = new Configuration(host.getResources().getConfiguration());
+                    cfg.setLocale(Locale.forLanguageTag(tag));
+                    cfg.fontScale = 1.25f;
+                    ContextThemeWrapper ctx = new ContextThemeWrapper(host, R.style.AppTheme_NoActionBar);
+                    ctx.applyOverrideConfiguration(cfg);
+                    GameMenuDialog menu = new GameMenuDialog(ctx, "Retro Snake");
+                    if (!menu.modern()) return;
+                    menu.show();
+                    try {
+                        menu.page(menu.text(R.string.game_menu_title));
+                        menu.beginDock();
+                        android.view.ViewGroup tiles = menu.dockTiles();
+                        for (int id : new int[]{R.string.game_display, R.string.game_controls,
+                                R.string.pause_audio, R.string.pause_speed}) {
+                            menu.dockAction(tiles, id, R.drawable.ic_popup_display, () -> {});
+                        }
+                        for (int width : new int[]{480, 290, 350, 480}) {
+                            int pixels = Math.round(width * ctx.getResources().getDisplayMetrics().density);
+                            tiles.measure(View.MeasureSpec.makeMeasureSpec(pixels, View.MeasureSpec.EXACTLY),
+                                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                            tiles.layout(0, 0, pixels, tiles.getMeasuredHeight());
+                            for (int n = 0; n < tiles.getChildCount(); n++) {
+                                TextView tile = (TextView) tiles.getChildAt(n);
+                                assertTrue(tag + width, tile.getLeft() >= 0 && tile.getRight() <= pixels);
+                                assertEquals(tag + width + tile.getText(), 1, tile.getLineCount());
+                            }
+                        }
+                    } finally {
+                        menu.dismiss();
+                    }
+                }
+            });
+        }
+    }
+
+    @Test public void quickLayoutEditsOnlyTheSelectedCrankUntilAccepted() {
+        try (androidx.test.core.app.ActivityScenario<MainActivity> page =
+                     androidx.test.core.app.ActivityScenario.launch(MainActivity.class)) {
+            page.onActivity(host -> {
+                if (ru.playsoftware.j2meloader.ui.ModernPopup.forContext(host) == null) return;
+                ProfileModel target = new ProfileModel();
+                target.touchLayout = TouchDeck.PHONE;
+                target.platformControls = PlatformControls.forEngine("playdate");
+                int[] applied = {0};
+                for (boolean accept : new boolean[]{false, true}) {
+                    TouchLayoutEditor editor = new TouchLayoutEditor(host, target, () -> applied[0]++);
+                    editor.show();
+                    View root = editor.getWindow().getDecorView();
+                    assertTrue(described(root, R.string.controls_move_right).performClick());
+                    assertNull(target.buttonGeometry);
+                    if (accept) assertTrue(described(root, R.string.controls_use_layout).performClick());
+                    else editor.cancel();
+                }
+                assertEquals(1, applied[0]);
+                assertEquals(1, target.buttonGeometry.size());
+                assertTrue(target.buttonGeometry.keySet().iterator().next().endsWith("dial"));
+                assertTrue(target.buttonGeometry.values().iterator().next().x > 0);
+            });
+        }
+    }
+
+    static void openTools(TouchLayoutEditor editor) {
+        View root = editor.getWindow().getDecorView();
+        if (ru.playsoftware.j2meloader.ui.ModernPopup.forContext(root.getContext()) != null) {
+            assertTrue(described(root, R.string.game_more).performClick());
+        }
+    }
+
+    private static View described(View view, int resource) {
+        if (view.getContext().getString(resource).equals(view.getContentDescription())) return view;
+        if (view instanceof ViewGroup) {
+            ViewGroup children = (ViewGroup) view;
+            for (int n = 0; n < children.getChildCount(); n++) {
+                View found = described(children.getChildAt(n), resource);
+                if (found != null) return found;
+            }
+        }
+        return null;
     }
 
     private static ViewGroup tabs(View view) {

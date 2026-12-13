@@ -109,14 +109,14 @@ public class TouchMappingTest {
                 ProfileModel p=new ProfileModel(); p.touchLayout=1;
                 p.touchPlacements=new java.util.HashMap<>(); TouchPlacement placement=new TouchPlacement(); placement.x=.3f;
                 p.touchPlacements.put("portrait:1:0",placement);
-                TouchLayoutEditor editor=new TouchLayoutEditor(activity,p,()->{}); editor.show();
+                TouchLayoutEditor editor=new TouchLayoutEditor(activity,p,()->{}); editor.show(); LocalizedMenuTest.openTools(editor);
                 find(editor.getWindow().getDecorView(),"Buttons tab").performClick();
                 find(editor.getWindow().getDecorView(),"2 (50)").performClick();
                 Bundle state=editor.onSaveInstanceState(); editor.cancel(); assertNull(p.touchGamepadMappings);
                 TouchLayoutEditor restored=new TouchLayoutEditor(activity,p,()->{}); restored.show(); restored.onRestoreInstanceState(state);
                 find(restored.getWindow().getDecorView(),"Use layout").performClick();
                 assertEquals(Integer.valueOf(50),p.touchGamepadMappings.get("up"));
-                TouchLayoutEditor reset=new TouchLayoutEditor(activity,p,()->{}); reset.show();
+                TouchLayoutEditor reset=new TouchLayoutEditor(activity,p,()->{}); reset.show(); LocalizedMenuTest.openTools(reset);
                 find(reset.getWindow().getDecorView(),"Buttons tab").performClick();
                 find(reset.getWindow().getDecorView(),"Reset button mappings").performClick();
                 find(reset.getWindow().getDecorView(),"Use layout").performClick();

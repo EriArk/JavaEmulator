@@ -48,14 +48,14 @@ public class ExtraTouchButtonTest {
         try(androidx.test.core.app.ActivityScenario<ru.playsoftware.j2meloader.settings.SettingsActivity> scenario=androidx.test.core.app.ActivityScenario.launch(ru.playsoftware.j2meloader.settings.SettingsActivity.class)){
             scenario.onActivity(activity->{
                 ProfileModel p=new ProfileModel();p.touchLayout=1;
-                TouchLayoutEditor editor=new TouchLayoutEditor(activity,p,()->{});editor.show();
+                TouchLayoutEditor editor=new TouchLayoutEditor(activity,p,()->{});editor.show(); LocalizedMenuTest.openTools(editor);
                 find(editor.getWindow().getDecorView(),"Extra tab").performClick();
                 find(editor.getWindow().getDecorView(),"+ Add button").performClick();
                 find(editor.getWindow().getDecorView(),"+ Add button").performClick();
                 android.os.Bundle state=editor.onSaveInstanceState();editor.cancel();assertNull(p.extraTouchButtons);
                 TouchLayoutEditor restored=new TouchLayoutEditor(activity,p,()->{});restored.show();restored.onRestoreInstanceState(state);
                 find(restored.getWindow().getDecorView(),"Use layout").performClick();assertEquals(2,p.extraTouchButtons.size());
-                TouchLayoutEditor removed=new TouchLayoutEditor(activity,p,()->{});removed.show();
+                TouchLayoutEditor removed=new TouchLayoutEditor(activity,p,()->{});removed.show(); LocalizedMenuTest.openTools(removed);
                 find(removed.getWindow().getDecorView(),"Extra tab").performClick();find(removed.getWindow().getDecorView(),"Remove button").performClick();
                 removed.cancel();assertEquals(2,p.extraTouchButtons.size());
             });
@@ -64,7 +64,7 @@ public class ExtraTouchButtonTest {
     @Test public void addedButtonsAreVisibleInActualEditorWindow()throws Exception{
         TouchLayoutEditor[] editor={null};
         try(androidx.test.core.app.ActivityScenario<ru.playsoftware.j2meloader.settings.SettingsActivity> scenario=androidx.test.core.app.ActivityScenario.launch(ru.playsoftware.j2meloader.settings.SettingsActivity.class)){
-            scenario.onActivity(activity->{editor[0]=new TouchLayoutEditor(activity,profile(),()->{});editor[0].show();find(editor[0].getWindow().getDecorView(),"Extra tab").performClick();});
+            scenario.onActivity(activity->{editor[0]=new TouchLayoutEditor(activity,profile(),()->{});editor[0].show(); LocalizedMenuTest.openTools(editor[0]);find(editor[0].getWindow().getDecorView(),"Extra tab").performClick();});
             android.os.SystemClock.sleep(350);
             android.graphics.Bitmap image=InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();assertNotNull(image);
             android.content.Context c=InstrumentationRegistry.getInstrumentation().getTargetContext();java.io.File folder=new java.io.File(c.getFilesDir(),"profile-ui-captures");folder.mkdirs();

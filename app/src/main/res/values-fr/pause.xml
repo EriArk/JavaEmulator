@@ -1,0 +1,13 @@
+<resources>
+    <string name="pause_paused">En pause</string>
+    <string name="pause_audio">Son</string>
+    <string name="pause_speed">Vitesse</string>
+    <string name="pause_crank">Manivelle</string>
+    <string name="pause_size">Taille</string>
+    <string name="pause_hide">Masquer</string>
+    <string name="pause_show">Afficher</string>
+    <string name="pause_media">Volume multimédia de l’appareil</string>
+    <string name="pause_opacity">Opacité</string>
+    <string name="pause_done">Terminé</string>
+    <string name="pause_reset">Réinitialiser la commande sélectionnée</string>
+</resources>
