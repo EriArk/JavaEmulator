@@ -154,6 +154,16 @@ public final class GameSettingsPages {
         return !BuildConfig.HANDHELD_MODE && (!javaGame || draft.touchLayout != TouchDeck.LEGACY || legacyActive);
     }
 
+    public void quickMapping() {
+        menu.editPhysicalMapping(draft, () -> host.preview(draft));
+    }
+
+    public boolean hasZones() { return host.touchZonesAvailable(); }
+
+    public void quickZones() {
+        menu.editZones(draft, host.touchZoneFrame(), () -> host.preview(draft));
+    }
+
     public void quickLayout() {
         editLayout(() -> host.preview(draft));
     }
@@ -242,7 +252,7 @@ public final class GameSettingsPages {
         menu.action(menu.text(R.string.game_controller_mapping), R.drawable.ic_action_keyboard, () -> host.mapping(draft, this::controls));
         crankStickChoice(menu, draft);
         if (host.touchZonesAvailable()) menu.action(menu.text(R.string.controller_touch_zones), R.drawable.ic_baseline_tune_24,
-                () -> ru.playsoftware.j2meloader.input.TouchZoneEditor.show(menu.getContext(), draft, host.touchZoneFrame()));
+                () -> menu.editZones(draft, host.touchZoneFrame(), this::controls));
     }
 
     public void profileAction(Runnable back) {

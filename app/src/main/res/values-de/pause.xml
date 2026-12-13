@@ -10,4 +10,11 @@
     <string name="pause_opacity">Deckkraft</string>
     <string name="pause_done">Fertig</string>
     <string name="pause_reset">Ausgewählte Taste zurücksetzen</string>
+    <string name="pause_pad">Gamepad</string>
+    <string name="pause_zones">Touchzonen</string>
+    <string name="pause_listen">Taste drücken</string>
+    <string name="pause_position">Setzen</string>
+    <string name="pause_aim">Steuerkreuz zum Bewegen · A setzen · B abbrechen</string>
+    <string name="pause_radius">L1 / R1 für den Radius</string>
+    <string name="pause_zone_priority">Die Touchzone hat Vorrang. Entferne dort die Zuweisung, um die Taste zu nutzen.</string>
 </resources>

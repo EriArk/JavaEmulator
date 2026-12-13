@@ -10,4 +10,11 @@
     <string name="pause_opacity">Видимость</string>
     <string name="pause_done">Готово</string>
     <string name="pause_reset">Сбросить выбранную кнопку</string>
+    <string name="pause_pad">Геймпад</string>
+    <string name="pause_zones">Зоны касаний</string>
+    <string name="pause_listen">Нажмите кнопку</string>
+    <string name="pause_position">Поставить</string>
+    <string name="pause_aim">Крестовина — движение · A — поставить · B — отменить</string>
+    <string name="pause_radius">L1 / R1 — радиус</string>
+    <string name="pause_zone_priority">Сначала срабатывает зона касания. Чтобы работала кнопка, отвяжите её в зонах.</string>
 </resources>

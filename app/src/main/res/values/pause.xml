@@ -10,4 +10,11 @@
     <string name="pause_opacity">Opacity</string>
     <string name="pause_done">Done</string>
     <string name="pause_reset">Reset selected control</string>
+    <string name="pause_pad">Gamepad</string>
+    <string name="pause_zones">Touch zones</string>
+    <string name="pause_listen">Press a button</string>
+    <string name="pause_position">Position</string>
+    <string name="pause_aim">Move with the D-pad · A place · B cancel</string>
+    <string name="pause_radius">L1 / R1 change radius</string>
+    <string name="pause_zone_priority">Touch zones take priority. Unbind this input there to use its key.</string>
 </resources>

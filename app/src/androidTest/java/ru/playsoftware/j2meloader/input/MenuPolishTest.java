@@ -96,7 +96,10 @@ public class MenuPolishTest {
                 i.runOnMainSync(() -> {
                     FrameLayout root = content[0];
                     Spinner source = find(root, Spinner.class, null);
-                    assertEquals(host.getString(R.string.zone_dpad_stick), source.getSelectedItem());
+                    String label = host.getString(R.string.zone_dpad_stick);
+                    if (iteration == 1 && ru.playsoftware.j2meloader.ui.ModernPopup.forContext(host) != null)
+                        label += "  ·  25%  63%";
+                    assertEquals(label, source.getSelectedItem());
                     java.util.ArrayList<View> hints = new java.util.ArrayList<>();
                     root.findViewsWithText(hints, host.getString(R.string.zone_dpad_hint), View.FIND_VIEWS_WITH_TEXT);
                     assertFalse(hints.isEmpty());

@@ -10,4 +10,11 @@
     <string name="pause_opacity">Opacidade</string>
     <string name="pause_done">Pronto</string>
     <string name="pause_reset">Redefinir o controle selecionado</string>
+    <string name="pause_pad">Controle</string>
+    <string name="pause_zones">Zonas de toque</string>
+    <string name="pause_listen">Aperte um botão</string>
+    <string name="pause_position">Posicionar</string>
+    <string name="pause_aim">Mova com o direcional · A colocar · B cancelar</string>
+    <string name="pause_radius">L1 / R1 alteram o raio</string>
+    <string name="pause_zone_priority">A zona de toque tem prioridade. Desvincule o botão lá para usar a tecla.</string>
 </resources>

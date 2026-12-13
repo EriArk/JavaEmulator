@@ -28,6 +28,7 @@ public final class MapperDialog extends Dialog {
                     }
                     public void cancel() { dismiss(); }
                 });
+        if (ru.playsoftware.j2meloader.ui.ModernPopup.forContext(getContext()) != null) mapper.useQuickPicker(draft.controllerTouchZones);
         mapper.setPlatform(draft.platformControls);
         mapper.setSaveLabel(getContext().getString(R.string.controls_use_mapping));
         setContentView(mapper);

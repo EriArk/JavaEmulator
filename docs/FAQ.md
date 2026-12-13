@@ -246,6 +246,14 @@ The wrong-key symptom can also be caused by a phone-specific keyboard layout or 
 
 ### How do I remap a physical controller?
 
+**Modern development build.** Open **Gamepad** directly from the shared pause menu. Choose a profile and select the physical input from the list or press **Identify button**, then press the button or move a stick. The picker shows the current assignment. L1 and R1 cycle inputs in compact mode. Select the game key below to reassign it. The list icon opens grouped inputs. Editing a built-in preset creates a copy.
+
+For games supporting pointer input, **Touch zones** uses a paused game frame. Choose the physical input, then tap the desired point. For a stick or **D-pad as joystick**, drag from the centre to set its reach. With a controller, choose **Position**, move the cursor with the D-pad, adjust stick radius with L1/R1 and press A to place or B to cancel placement. Undo restores the previous edit. Touch zones take priority over ordinary key assignments. Unbind the zone to restore the key.
+
+**Done** from either pause shortcut starts a trial. Keep or undo the change in the game. Opening these editors from **Controls** instead returns to the settings draft.
+
+**Classic and RC 1**
+
 1. Launch the game or open its actions from the library.
 2. Go to **Controls → Controller mapping**.
 3. Start with an existing profile such as **Native arrows**, **Numpad 2/4/6/8**, **Numpad diagonals**, or **Action digits**. Use **8-way numpad** if the game needs separate diagonals.

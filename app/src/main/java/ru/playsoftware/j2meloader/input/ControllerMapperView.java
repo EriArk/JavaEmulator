@@ -73,6 +73,13 @@ public final class ControllerMapperView extends LinearLayout {
     private final LinearLayout phoneTabs;
     private final Button keypadTab;
     private final Button navigationTab;
+    private BindingBar quick;
+    private Map<Integer, float[]> zones;
+    private TextView priority;
+    private final ArrayList<Integer> sources = new ArrayList<>();
+    private ru.playsoftware.j2meloader.ui.ModernPopup popup;
+    private final LinearLayout sourcePane;
+    private final Button unbind, cancel, duplicate;
     private int selected = KeyEvent.KEYCODE_BUTTON_A;
     private int active;
     private boolean listening;
@@ -143,7 +150,7 @@ public final class ControllerMapperView extends LinearLayout {
         profilePicker.setContentDescription(getContext().getString(R.string.controls_profile));
         profilePicker.setBackground(states(PANEL));
         header.addView(profilePicker, new LayoutParams(0, dp(44), 1.2f));
-        Button duplicate = iconButton(android.R.drawable.ic_menu_add, R.string.mapper_duplicate);
+        duplicate = iconButton(android.R.drawable.ic_menu_add, R.string.mapper_duplicate);
         duplicate.setOnClickListener(v -> copyProfile());
         LayoutParams addParams = new LayoutParams(dp(40), dp(40));
         addParams.setMargins(dp(6), 0, 0, 0);
@@ -154,7 +161,7 @@ public final class ControllerMapperView extends LinearLayout {
         LayoutParams bodyParams = new LayoutParams(LayoutParams.MATCH_PARENT, 0, 1);
         bodyParams.setMargins(0, dp(12), 0, dp(10));
         addView(body, bodyParams);
-        LinearLayout sources = new LinearLayout(context);
+        LinearLayout sources = sourcePane = new LinearLayout(context);
         sources.setOrientation(VERTICAL);
         sourceHeading = section(R.string.mapper_controller);
         sources.addView(sourceHeading);
@@ -239,7 +246,7 @@ public final class ControllerMapperView extends LinearLayout {
 
         LinearLayout footer = new LinearLayout(context) {
             @Override protected void onMeasure(int widthSpec, int heightSpec) {
-                boolean stacked = MeasureSpec.getSize(widthSpec) < dp(364);
+                boolean stacked = MeasureSpec.getSize(widthSpec) < dp(quick == null ? 364 : 286);
                 int orientation = stacked ? VERTICAL : HORIZONTAL;
                 if (getOrientation() != orientation) {
                     setOrientation(orientation);
@@ -260,7 +267,7 @@ public final class ControllerMapperView extends LinearLayout {
         detect = iconButton(android.R.drawable.ic_menu_search, R.string.mapper_detect);
         detect.setOnClickListener(v -> setListening(!listening));
         tools.addView(detect, new LayoutParams(dp(44), dp(44)));
-        Button unbind = iconButton(android.R.drawable.ic_menu_close_clear_cancel, R.string.mapper_unbind);
+        unbind = iconButton(android.R.drawable.ic_menu_close_clear_cancel, R.string.mapper_unbind);
         unbind.setOnClickListener(v -> bind(ControllerInput.UNBOUND));
         LayoutParams unbindParams = new LayoutParams(dp(44), dp(44));
         unbindParams.setMargins(dp(6), 0, 0, 0);
@@ -273,7 +280,7 @@ public final class ControllerMapperView extends LinearLayout {
             undoProfiles = null; undo.setEnabled(false); refreshProfiles(); refresh();
         });
         tools.addView(undo, new LayoutParams(dp(40), dp(44)));
-        Button cancel = button(context.getString(android.R.string.cancel));
+        cancel = button(context.getString(android.R.string.cancel));
         cancel.setOnClickListener(v -> listener.cancel());
         actions.addView(cancel, new LayoutParams(0, -1, 0.8f));
         Button save = button(context.getString(R.string.mapper_save));
@@ -297,7 +304,64 @@ public final class ControllerMapperView extends LinearLayout {
         });
         refresh();
         showGroup(0);
-        rows.get(selected).requestFocusFromTouch();
+        sourceFocus().requestFocusFromTouch();
+    }
+
+    /** Keep the full grouped list available without splitting narrow screens by default. */
+    void useQuickPicker(Map<Integer,float[]> bindings) {
+        popup = ru.playsoftware.j2meloader.ui.ModernPopup.forContext(getContext());
+        if (popup == null) return;
+        headerTitle.setVisibility(GONE);
+        setBackgroundColor(BG | 0xff000000);
+        popup.control(duplicate, false, false);
+        popup.control(cancel, false, true);
+        cancel.setPadding(dp(2),0,dp(2),0);
+        popup.control(profilePicker, false, false);
+        profilePicker.setPopupBackgroundDrawable(popup.panel());
+        zones = bindings;
+        priority = text(getContext().getString(R.string.pause_zone_priority), 13, MUTED);
+        priority.setPadding(dp(6),0,dp(6),dp(4));
+        priority.setVisibility(GONE);
+        addView(priority, 1, new LayoutParams(-1,-2));
+        LinearLayout header = (LinearLayout) headerTitle.getParent();
+        Button list = iconButton(R.drawable.ic_library_list, R.string.game_controller_mapping);
+        popup.control(list, false, false);
+        sourcePane.setVisibility(GONE);
+        list.setOnClickListener(v -> {
+            setListening(false);
+            boolean expanded = sourcePane.getVisibility() != VISIBLE;
+            list.setSelected(expanded);
+            sourcePane.setVisibility(expanded ? VISIBLE : GONE);
+            if (expanded) select(selected, true);
+        });
+        header.addView(list, 0, new LayoutParams(dp(44), dp(44)));
+        ((LayoutParams) profilePicker.getLayoutParams()).setMarginStart(dp(6));
+        ((ViewGroup) detect.getParent()).removeView(detect);
+        quick = new BindingBar(getContext(), detect, index -> {
+            if (index < sources.size() && selected != sources.get(index)) {
+                setListening(false);
+                select(sources.get(index), true);
+            }
+        });
+        LayoutParams bar = new LayoutParams(-1, -2);
+        bar.setMargins(0,dp(4),0,dp(4));
+        addView(quick, 1, bar);
+        setPadding(dp(8),dp(4),dp(8),dp(4));
+        ((LayoutParams) body.getLayoutParams()).setMargins(0,0,0,dp(4));
+        phoneHeading.setVisibility(GONE);
+        sourceHeading.setVisibility(GONE);
+        phone.setBackground(null);
+        popup.primary(saveAction);
+        popup.control(undo, false, true);
+        popup.control(unbind, false, true);
+        unbind.setCompoundDrawables(tinted(R.drawable.ic_pause_unlink), null, null, null);
+        refreshProfiles();
+        rebuildPhone();
+        quick.picker.requestFocusFromTouch();
+    }
+
+    private View sourceFocus() {
+        return quick != null && sourcePane.getVisibility() == GONE ? quick.picker : rows.get(selected);
     }
 
     private void refreshProfiles() {
@@ -313,18 +377,19 @@ public final class ControllerMapperView extends LinearLayout {
         }
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(getContext(), android.R.layout.simple_spinner_item, names) {
             @Override public View getView(int position, View convertView, ViewGroup parent) {
-                TextView view = (TextView) label(position);
+                TextView view = (TextView) label(position, false);
                 view.setCompoundDrawablesWithIntrinsicBounds(null, null, tinted(android.R.drawable.arrow_down_float), null);
                 return view;
             }
-            @Override public View getDropDownView(int position, View convertView, ViewGroup parent) { return label(position); }
-            private View label(int position) {
+            @Override public View getDropDownView(int position, View convertView, ViewGroup parent) { return label(position, true); }
+            private View label(int position, boolean dropdown) {
                 TextView label = text(getItem(position), 13, TEXT);
                 label.setMaxLines(2);
                 label.setEllipsize(TextUtils.TruncateAt.END);
                 label.setGravity(Gravity.CENTER_VERTICAL);
                 label.setPadding(dp(6), 0, dp(6), 0);
-                label.setBackground(states(PANEL));
+                if (quick == null) label.setBackground(states(PANEL));
+                else popup.choice(label, dropdown);
                 label.setLayoutParams(new ViewGroup.LayoutParams(LayoutParams.MATCH_PARENT, dp(44)));
                 return label;
             }
@@ -383,6 +448,18 @@ public final class ControllerMapperView extends LinearLayout {
                     ? getContext().getString(R.string.mapper_combined) : keyName(value);
             values.get(code).setText(label);
             row.getValue().setSelected(code == selected);
+        }
+        if (quick != null) {
+            priority.setVisibility(ControllerZones.overrides(zones, selected) ? VISIBLE : GONE);
+            undo.setAlpha(undo.isEnabled() ? 1 : .4f);
+            sources.clear();
+            sources.addAll(rows.keySet());
+            String[] labels = new String[sources.size()];
+            for (int i = 0; i < labels.length; i++) {
+                int code = sources.get(i);
+                labels[i] = inputNames.get(code) + "  →  " + values.get(code).getText();
+            }
+            quick.update(labels, sources.indexOf(selected));
         }
         int key = mappings.get(selected, ControllerInput.UNBOUND);
         lcd.setText(inputNames.get(selected) + (compactPhone ? "  :  " : "\n") + values.get(selected).getText());
@@ -468,7 +545,11 @@ public final class ControllerMapperView extends LinearLayout {
         phone.setPadding(dp(compactPhone ? 4 : 10), dp(compactPhone ? 3 : 10),
                 dp(compactPhone ? 4 : 10), dp(compactPhone ? 3 : 10));
         phone.setMinimumHeight(dp(pagedPhone ? 178 : compactPhone ? 204 : 350));
-        if (!pagedPhone) phone.addView(lcd, new LayoutParams(LayoutParams.MATCH_PARENT, dp(compactPhone ? 24 : 42)));
+        if (quick != null) {
+            phone.setPadding(0,0,0,0);
+            phone.setMinimumHeight(dp(compactPhone ? 144 : 280));
+        }
+        if (!pagedPhone && quick == null) phone.addView(lcd, new LayoutParams(LayoutParams.MATCH_PARENT, dp(compactPhone ? 24 : 42)));
         phoneTabs.setVisibility(pagedPhone ? VISIBLE : GONE);
         keypadTab.setSelected(!navigationPage);
         navigationTab.setSelected(navigationPage);
@@ -535,7 +616,7 @@ public final class ControllerMapperView extends LinearLayout {
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
         boolean compact = MeasureSpec.getSize(heightSpec) < dp(450)
                 && MeasureSpec.getSize(widthSpec) > MeasureSpec.getSize(heightSpec);
-        boolean paged = compact && MeasureSpec.getSize(widthSpec) < dp(560);
+        boolean paged = compact && quick == null && MeasureSpec.getSize(widthSpec) < dp(560);
         if (compact != compactPhone || paged != pagedPhone) {
             compactPhone = compact;
             pagedPhone = paged;
@@ -543,8 +624,12 @@ public final class ControllerMapperView extends LinearLayout {
             headerTitle.getLayoutParams().height = dp(compact ? 44 : 52);
             LayoutParams bodyParams = (LayoutParams) body.getLayoutParams();
             bodyParams.setMargins(0, dp(compact ? 0 : 12), 0, dp(compact ? 0 : 10));
-            sourceHeading.setVisibility(compact ? GONE : VISIBLE);
-            phoneHeading.setVisibility(compact ? GONE : VISIBLE);
+            if (quick != null) {
+                setPadding(dp(8),dp(4),dp(8),dp(4));
+                bodyParams.setMargins(0,0,0,dp(4));
+            }
+            sourceHeading.setVisibility(compact || quick != null ? GONE : VISIBLE);
+            phoneHeading.setVisibility(compact || quick != null ? GONE : VISIBLE);
             rebuildPhone();
             showGroup(sourceGroup);
         }
@@ -561,16 +646,29 @@ public final class ControllerMapperView extends LinearLayout {
             final int key = keys[i];
             Button button = button(labels[i]);
             button.setTextSize(compactPhone ? 15 : 19);
+            if (quick != null && platform == null) {
+                button.setTextSize(compactPhone ? 14 : 17);
+                button.setIncludeFontPadding(false);
+            }
             button.setPadding(0, 0, 0, 0);
             button.setGravity(Gravity.CENTER);
             button.setContentDescription(platform != null && navigationPage ? keyName(key) : getContext().getString(R.string.controls_phone_key, keyName(key)));
             button.setTooltipText(keyName(key));
             button.setBackground(states(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.phone_panel_alt)));
-            if (labels[i].contains("\n")) {
+            if (quick != null && labels[i].contains("\n")) {
+                button.setText(labels[i].substring(0, labels[i].indexOf('\n')));
+            } else if (labels[i].contains("\n")) {
                 SpannableString styled = new SpannableString(labels[i]);
                 styled.setSpan(new RelativeSizeSpan(0.43f), labels[i].indexOf('\n') + 1, labels[i].length(), 0);
                 button.setText(styled);
                 button.setLineSpacing(0, 0.85f);
+            }
+            if (quick != null) {
+                popup.control(button, false, false);
+                if (platform != null && navigationPage) {
+                    button.setTextSize(14);
+                    button.setAutoSizeTextTypeUniformWithConfiguration(9, 15, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+                }
             }
             button.setOnClickListener(v -> bind(key));
             LayoutParams lp = new LayoutParams(0, LayoutParams.MATCH_PARENT, 1);
@@ -590,7 +688,10 @@ public final class ControllerMapperView extends LinearLayout {
             return true;
         }
         if (key == KeyEvent.KEYCODE_BACK) {
-            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) listener.cancel();
+            if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                if (quick != null && listening) setListening(false);
+                else listener.cancel();
+            }
             return true;
         }
         if (listening && (KeyEvent.isGamepadButton(key) || ControllerInput.direction(key) != 0)) {
@@ -607,6 +708,11 @@ public final class ControllerMapperView extends LinearLayout {
         }
         if (key == KeyEvent.KEYCODE_BUTTON_L1 || key == KeyEvent.KEYCODE_BUTTON_R1) {
             if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                if (quick != null && sourcePane.getVisibility() == GONE) {
+                    int delta = key == KeyEvent.KEYCODE_BUTTON_R1 ? 1 : -1;
+                    select(sources.get(Math.floorMod(sources.indexOf(selected) + delta, sources.size())), false);
+                    return true;
+                }
                 showGroup((sourceGroup + (key == KeyEvent.KEYCODE_BUTTON_R1 ? 1 : 2)) % 3);
                 groupTabs.get(sourceGroup).requestFocusFromTouch();
             }
@@ -624,9 +730,9 @@ public final class ControllerMapperView extends LinearLayout {
             if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
                 if (key == KeyEvent.KEYCODE_BUTTON_A) {
                     View focus = findFocus();
-                    if (focus == null || focus == this) focus = rows.get(selected);
+                    if (focus == null || focus == this) focus = sourceFocus();
                     focus.performClick();
-                } else if (isInPhone(findFocus())) rows.get(selected).requestFocusFromTouch();
+                } else if (isInPhone(findFocus())) sourceFocus().requestFocusFromTouch();
                 else listener.cancel();
             }
             return true;
@@ -637,7 +743,7 @@ public final class ControllerMapperView extends LinearLayout {
     private void moveFocus(int direction) {
         View focus = findFocus();
         if (focus == null || focus == this) {
-            rows.get(selected).requestFocusFromTouch();
+            sourceFocus().requestFocusFromTouch();
             return;
         }
         View next = FocusFinder.getInstance().findNextFocus(this, focus, direction);
@@ -724,6 +830,7 @@ public final class ControllerMapperView extends LinearLayout {
         detect.setContentDescription(description);
         detect.setTooltipText(description);
         detect.setSelected(enabled);
+        if (quick != null) quick.listening(enabled);
     }
 
     @Override protected void onDetachedFromWindow() {
@@ -733,7 +840,7 @@ public final class ControllerMapperView extends LinearLayout {
 
     @Override protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        post(() -> rows.get(selected).requestFocusFromTouch());
+        post(() -> sourceFocus().requestFocusFromTouch());
     }
 
     @Override public void onWindowFocusChanged(boolean hasFocus) {
@@ -767,7 +874,9 @@ public final class ControllerMapperView extends LinearLayout {
         phoneHeading.setText(getContext().getString(R.string.edit_platform_buttons));
         rebuildPhone();
     }
-    public void setSaveLabel(String label) { saveAction.setText(label); }
+    public void setSaveLabel(String label) {
+        saveAction.setText(quick == null ? label : getContext().getString(R.string.pause_done));
+    }
 
     private Button button(String label) {
         Button view = new Button(getContext());

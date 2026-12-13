@@ -24,6 +24,22 @@ public class ControllerZonesTest {
     private void bind(int source) { bindings.put(source,new float[]{.5f,.5f,.25f}); }
     private void expect(String... expected) { assertEquals(Arrays.asList(expected),events); events.clear(); }
 
+    @Test public void mappingPriorityFollowsDpadComponentsAndStickOwnership() {
+        bind(19);
+        assertTrue(ControllerZones.overrides(bindings, ControllerInput.DPAD_UL));
+        assertTrue(ControllerZones.overrides(bindings, ControllerInput.DPAD_UR));
+        assertFalse(ControllerZones.overrides(bindings, ControllerInput.DPAD_DL));
+        bind(ControllerZones.DPAD_STICK);
+        assertTrue(ControllerZones.overrides(bindings, ControllerInput.DPAD_DL));
+        assertTrue(ControllerZones.overrides(bindings, 22));
+        bind(ControllerZones.RIGHT_STICK);
+        assertTrue(ControllerZones.overrides(bindings, ControllerInput.RIGHT_STICK_DR));
+        assertFalse(ControllerZones.overrides(bindings, ControllerInput.STICK_DR));
+        bindings.put(96, new float[]{.5f, Float.NaN, .1f});
+        assertFalse(ControllerZones.overrides(bindings, 96));
+        assertFalse(ControllerZones.overrides(null, 96));
+    }
+
     @Test public void faceButtonsHoldAndUnboundButtonsStillUseGuestKeys() {
         bind(96); pad.key(1,96,true,false); pad.key(1,96,true,true);
         pad.key(2,96,true,false); pad.removeDevice(1); expect("0/0@100,50");

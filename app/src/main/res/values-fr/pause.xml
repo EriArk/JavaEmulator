@@ -10,4 +10,11 @@
     <string name="pause_opacity">Opacité</string>
     <string name="pause_done">Terminé</string>
     <string name="pause_reset">Réinitialiser la commande sélectionnée</string>
+    <string name="pause_pad">Manette</string>
+    <string name="pause_zones">Zones tactiles</string>
+    <string name="pause_listen">Appuyez sur un bouton</string>
+    <string name="pause_position">Placer</string>
+    <string name="pause_aim">Croix pour déplacer · A placer · B annuler</string>
+    <string name="pause_radius">L1 / R1 pour le rayon</string>
+    <string name="pause_zone_priority">La zone tactile est prioritaire. Retirez cette attribution pour utiliser la touche.</string>
 </resources>

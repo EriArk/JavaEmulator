@@ -36,9 +36,28 @@ public final class ControllerZones {
 
     private float[] binding(int source) {
         Map<Integer, float[]> map = bindings.get();
+        return valid(map, source) ? map.get(source) : null;
+    }
+
+    private static boolean valid(Map<Integer, float[]> map, int source) {
         float[] b = map == null ? null : map.get(source);
         return b != null && b.length >= 3 && Float.isFinite(b[0]) && Float.isFinite(b[1])
-                && Float.isFinite(b[2]) ? b : null;
+                && Float.isFinite(b[2]);
+    }
+
+    static boolean overrides(Map<Integer, float[]> bindings, int input) {
+        if (valid(bindings, input)) return true;
+        if (input <= ControllerInput.STICK_UP && input >= ControllerInput.STICK_DR)
+            return valid(bindings, ControllerZones.LEFT_STICK);
+        if (input <= ControllerInput.RIGHT_STICK_UP && input >= ControllerInput.RIGHT_STICK_DR)
+            return valid(bindings, ControllerZones.RIGHT_STICK);
+        if (ControllerInput.direction(input) != 0) return valid(bindings, ControllerZones.DPAD_STICK);
+        if (input <= ControllerInput.DPAD_UL && input >= ControllerInput.DPAD_DR) {
+            return valid(bindings, ControllerZones.DPAD_STICK)
+                    || valid(bindings, input >= ControllerInput.DPAD_UR ? 19 : 20)
+                    || valid(bindings, input == ControllerInput.DPAD_UL || input == ControllerInput.DPAD_DL ? 21 : 22);
+        }
+        return false;
     }
 
     boolean bound(int source) { return binding(source) != null; }

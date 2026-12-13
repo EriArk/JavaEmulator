@@ -10,4 +10,11 @@
     <string name="pause_opacity">不透明度</string>
     <string name="pause_done">完成</string>
     <string name="pause_reset">重置所选控件</string>
+    <string name="pause_pad">手柄</string>
+    <string name="pause_zones">触摸区域</string>
+    <string name="pause_listen">请按下按键</string>
+    <string name="pause_position">定位</string>
+    <string name="pause_aim">方向键移动 · A 放置 · B 取消</string>
+    <string name="pause_radius">L1 / R1 调整半径</string>
+    <string name="pause_zone_priority">触摸区域优先。请先在触摸区域中解绑，再使用按键。</string>
 </resources>

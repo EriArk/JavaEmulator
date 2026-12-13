@@ -79,6 +79,13 @@ public final class GameMenuDialog extends Dialog {
         editor.setOnDismissListener(d -> editor = null);
         editor.show();
     }
+    public void editZones(ru.playsoftware.j2meloader.config.ProfileModel draft, android.graphics.Bitmap frame, Runnable done) {
+        if (editor != null) editor.dismiss();
+        Dialog zones = TouchZoneEditor.open(getContext(), draft, frame, done);
+        editor = zones;
+        if (zones != null) zones.setOnDismissListener(d -> { if (editor == zones) editor = null; });
+    }
+
     public void editPhysicalMapping(ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done) {
         if (editor != null) editor.dismiss();
         draft.ensureKeyMappingProfiles();
@@ -103,6 +110,7 @@ public final class GameMenuDialog extends Dialog {
             }
             public void cancel() { dialog.dismiss(); }
         });
+        if (modern()) mapper[0].useQuickPicker(draft.controllerTouchZones);
         mapper[0].setPlatform(draft.platformControls);
         mapper[0].setSaveLabel(getContext().getString(R.string.controls_use_mapping));
         editor=dialog;
@@ -113,7 +121,7 @@ public final class GameMenuDialog extends Dialog {
         dialog.getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT,WindowManager.LayoutParams.MATCH_PARENT);
         ru.playsoftware.j2meloader.ui.MenuLayout.watchDialog(dialog);
     }
-    public Bundle saveTouchEditor() { return editor == null ? null : editor.onSaveInstanceState(); }
+    public Bundle saveTouchEditor() { return editor instanceof TouchLayoutEditor ? editor.onSaveInstanceState() : null; }
     public void restoreTouchEditor(Bundle state, ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done) {
         if (state == null) return;
         editTouchLayout(draft, done, state.getBoolean("handleMode"), null); editor.onRestoreInstanceState(state);
@@ -471,7 +479,8 @@ public final class GameMenuDialog extends Dialog {
         }
         b.setText(label);
         boolean primary = res == R.string.game_resume;
-        boolean shortcut = res == R.string.controls_layout || res == R.string.game_orientation || res == R.string.pause_crank;
+        boolean shortcut = res == R.string.pause_pad || res == R.string.pause_zones
+                || res == R.string.controls_layout || res == R.string.game_orientation || res == R.string.pause_crank;
         if (primary) popup.primary(b);
         else {
             popup.action(b, false);

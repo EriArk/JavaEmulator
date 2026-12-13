@@ -13,7 +13,7 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-13 — Modern pause and touch layout (#190)
 
-**Public source.** Added shortcuts for the active game, a live-game frame in the layout preview where available, and direct per-control movement, size, opacity and visibility. Advanced mappings, profiles and reversible trials remain available. [Checks and limits](docs/checks/2026-12-13-pause.md)
+**Public source.** Added shortcuts for the active game, a live-game frame in the layout preview where available, and direct per-control movement, size, opacity and visibility. The Gamepad and Touch zones shortcuts share input detection. Players can position zones with a D-pad and see when a zone takes priority over a key. Advanced mappings, profiles and reversible trials remain available. [Checks and limits](docs/checks/2026-12-13-pause.md)
 
 ## 2026-12-13 — Genre search and editing (#189)
 

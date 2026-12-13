@@ -10,4 +10,11 @@
     <string name="pause_opacity">Opacidad</string>
     <string name="pause_done">Listo</string>
     <string name="pause_reset">Restablecer el control seleccionado</string>
+    <string name="pause_pad">Mando</string>
+    <string name="pause_zones">Zonas táctiles</string>
+    <string name="pause_listen">Pulsa un botón</string>
+    <string name="pause_position">Colocar</string>
+    <string name="pause_aim">Mueve con la cruceta · A colocar · B cancelar</string>
+    <string name="pause_radius">L1 / R1 ajustan el radio</string>
+    <string name="pause_zone_priority">La zona táctil tiene prioridad. Desvincula el botón allí para usar la tecla.</string>
 </resources>

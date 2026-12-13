@@ -31,13 +31,27 @@ public final class TouchZoneEditor {
     }
 
     public static void show(Context context, ProfileModel draft, Bitmap frame, Runnable saved) {
+        open(context, draft, frame, saved);
+    }
+
+    static Dialog open(Context context, ProfileModel draft, Bitmap frame, Runnable saved) {
         if (frame == null) {
             Toast.makeText(context, R.string.zone_frame_unavailable, Toast.LENGTH_SHORT).show();
-            return;
+            return null;
         }
         Map<Integer,float[]> bindings = new LinkedHashMap<>();
         if (draft.controllerTouchZones != null) bindings.putAll(draft.controllerTouchZones);
-        Dialog dialog = new Dialog(context);
+        ru.playsoftware.j2meloader.ui.ModernPopup popup = ru.playsoftware.j2meloader.ui.ModernPopup.forContext(context);
+        Board board = new Board(context, frame, bindings);
+        Dialog dialog = new Dialog(context) {
+            @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
+                if (board.listening && event.isFromSource(InputDevice.SOURCE_JOYSTICK)) {
+                    board.identify(event);
+                    return true;
+                }
+                return super.dispatchGenericMotionEvent(event);
+            }
+        };
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setTitle(R.string.controller_touch_zones);
         int pad = Math.round(8 * context.getResources().getDisplayMetrics().density);
@@ -48,7 +62,7 @@ public final class TouchZoneEditor {
         LinearLayout header = new LinearLayout(context);
         header.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = new TextView(context);
-        title.setText(R.string.controller_touch_zones);
+        title.setText(popup == null ? R.string.controller_touch_zones : R.string.pause_zones);
         title.setAccessibilityHeading(true);
         title.setTextColor(AppPalette.color(context, R.color.text_primary));
         title.setTextSize(17);
@@ -63,8 +77,14 @@ public final class TouchZoneEditor {
         header.addView(cancel);
         Button save = action(context, android.R.string.ok, pad);
         save.setId(android.R.id.button1);
-        save.setSelected(true);
+        if (popup == null) save.setSelected(true);
+        else {
+            popup.control(cancel, false, true);
+            save.setText(R.string.pause_done);
+            popup.primary(save);
+        }
         save.setOnClickListener(v -> {
+            if (board.aiming) board.place();
             draft.controllerTouchZones = bindings.isEmpty() ? null : bindings;
             dialog.dismiss();
             saved.run();
@@ -72,7 +92,6 @@ public final class TouchZoneEditor {
         header.addView(save);
         root.addView(header, -1, -2);
 
-        Board board = new Board(context, frame, bindings);
         ScrollView controls = new ScrollView(context);
         LinearLayout fields = new LinearLayout(context);
         fields.setOrientation(LinearLayout.VERTICAL);
@@ -87,7 +106,9 @@ public final class TouchZoneEditor {
                 screen.width = side ? 0 : LayoutParams.MATCH_PARENT;
                 screen.height = side ? LayoutParams.MATCH_PARENT : 0;
                 LayoutParams tools = (LayoutParams) controls.getLayoutParams();
-                tools.width = side ? Math.min(36 * pad, Math.round(width * .42f)) : LayoutParams.MATCH_PARENT;
+                int sideWidth = popup == null ? Math.min(36 * pad, Math.round(width * .42f))
+                        : Math.min(40 * pad, Math.round(width * .50f));
+                tools.width = side ? sideWidth : LayoutParams.MATCH_PARENT;
                 tools.height = side ? LayoutParams.MATCH_PARENT : LayoutParams.WRAP_CONTENT;
                 if (!side) {
                     controls.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
@@ -100,28 +121,97 @@ public final class TouchZoneEditor {
         body.addView(board, new LinearLayout.LayoutParams(0, -1, 1));
         body.addView(controls, new LinearLayout.LayoutParams(-1, -2));
         root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
-        Spinner source = new Spinner(context, Spinner.MODE_DROPDOWN);
-        source.setContentDescription(context.getString(R.string.touch_mapping_button));
-        GameMenuDialog.styleChoices(source, labels(context), true);
-        fields.addView(source, -1, -2);
+        Spinner source;
+        if (popup == null) {
+            source = new Spinner(context, Spinner.MODE_DROPDOWN);
+            source.setContentDescription(context.getString(R.string.touch_mapping_button));
+            GameMenuDialog.styleChoices(source, labels(context), true);
+            fields.addView(source, -1, -2);
+        } else {
+            Button detect = action(context, R.string.mapper_detect, pad);
+            board.bar = new BindingBar(context, detect, index -> board.choose(SOURCES[index]));
+            source = board.bar.picker;
+            detect.setOnClickListener(v -> board.listen(!board.listening));
+            fields.addView(board.bar, -1, -2);
+        }
         TextView hint = new TextView(context);
         hint.setPadding(pad, pad, pad, pad);
         hint.setTextColor(AppPalette.color(context, R.color.text_secondary));
         hint.setTextSize(14);
         fields.addView(hint);
         Button remove = action(context, R.string.zone_remove, pad);
-        fields.addView(remove, -1, -2);
+        Button aim = action(context, R.string.pause_position, pad);
+        Button undo = action(context, R.string.mapper_undo, pad);
+        if (popup == null) fields.addView(remove, -1, -2);
+        else {
+            LinearLayout commands = new LinearLayout(context);
+            commands.setBaselineAligned(false);
+            popup.control(aim, false, false);
+            popup.control(remove, false, true);
+            popup.control(undo, false, true);
+            for (Button command : new Button[]{aim, remove}) {
+                command.setTextSize(13);
+                command.setTypeface(Typeface.DEFAULT);
+                command.setMinHeight(6*pad);
+                command.setPadding(pad/2, pad, pad/2, pad);
+            }
+            commands.setPadding(0, pad/2, 0, 0);
+            aim.setOnClickListener(v -> {
+                aim.requestFocusFromTouch();
+                board.aim(!board.aiming);
+            });
+            undo.setOnClickListener(v -> board.undo());
+            undo.setMinWidth(0);
+            undo.setMinimumWidth(0);
+            undo.setText("");
+            undo.setContentDescription(context.getString(R.string.mapper_undo));
+            undo.setTooltipText(undo.getContentDescription());
+            android.graphics.drawable.Drawable icon = context.getDrawable(android.R.drawable.ic_menu_revert).mutate();
+            icon.setTint(popup.accent());
+            icon.setBounds(0, 0, 3*pad, 3*pad);
+            undo.setCompoundDrawables(icon, null, null, null);
+            commands.addView(aim, new LinearLayout.LayoutParams(0, -2, 1));
+            commands.addView(remove, new LinearLayout.LayoutParams(0, -2, 1));
+            commands.addView(undo, 6*pad, -2);
+            fields.addView(commands, 1);
+            hint.setTextSize(13);
+        }
         Runnable update = () -> {
             boolean separate = ControllerInput.direction(board.selected) != 0;
             hint.setText(board.selected == ControllerZones.DPAD_STICK ? R.string.zone_dpad_hint
                     : separate && bindings.containsKey(ControllerZones.DPAD_STICK) ? R.string.zone_dpad_restore
                     : board.selected < 0 ? R.string.zone_stick_hint : R.string.zone_button_hint);
+            if (board.bar != null) {
+                String[] options = labels(context);
+                for (int i = 0; i < SOURCES.length; i++) {
+                    float[] b = bindings.get(SOURCES[i]);
+                    if (b != null && b.length >= 3 && !(bindings.containsKey(ControllerZones.DPAD_STICK)
+                            && ControllerInput.direction(SOURCES[i]) != 0)) {
+                        options[i] += "  ·  " + Math.round(b[0]*100) + "%  " + Math.round(b[1]*100) + "%";
+                    }
+                }
+                board.bar.update(options, indexOf(board.selected));
+                undo.setEnabled(board.previous != null);
+                undo.setAlpha(undo.isEnabled() ? 1 : .4f);
+                aim.setSelected(board.aiming);
+                if (board.aiming) {
+                    hint.setText(context.getString(R.string.pause_aim) + (board.selected < 0
+                            ? "\n" + context.getString(R.string.pause_radius) : ""));
+                }
+            }
             remove.setEnabled(bindings.containsKey(board.selected));
+            if (popup != null) remove.setAlpha(remove.isEnabled() ? 1 : .45f);
             board.invalidate();
         };
         board.changed = update;
-        remove.setOnClickListener(v -> { bindings.remove(board.selected); update.run(); });
-        source.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        remove.setOnClickListener(v -> {
+            board.snapshot();
+            board.listen(false);
+            board.aim(false);
+            bindings.remove(board.selected);
+            update.run();
+        });
+        if (popup == null) source.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> p, View v, int index, long id) {
                 board.tracking = false;
                 board.selected = SOURCES[index];
@@ -132,7 +222,7 @@ public final class TouchZoneEditor {
         });
         if (bindings.containsKey(ControllerZones.DPAD_STICK)) {
             board.selected = ControllerZones.DPAD_STICK;
-            source.setSelection(indexOf(board.selected));
+            if (popup == null) source.setSelection(indexOf(board.selected));
         }
         update.run();
         dialog.setContentView(root);
@@ -141,6 +231,7 @@ public final class TouchZoneEditor {
         window.setLayout(-1, -1);
         MenuLayout.watchDialog(dialog);
         dialog.setOnKeyListener((d, key, event) -> {
+            if (board.bar != null && board.handle(key, event)) return true;
             if (key != KeyEvent.KEYCODE_BUTTON_B && key != KeyEvent.KEYCODE_BUTTON_A) return false;
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
                 if (key == KeyEvent.KEYCODE_BUTTON_B) dialog.cancel();
@@ -154,6 +245,7 @@ public final class TouchZoneEditor {
         });
         dialog.show();
         source.requestFocusFromTouch();
+        return dialog;
     }
 
     private static Button action(Context context, int label, int pad) {
@@ -183,16 +275,129 @@ public final class TouchZoneEditor {
         int selected = SOURCES[0];
         Runnable changed;
         float anchorX, anchorY, radius;
-        boolean tracking;
+        boolean tracking, aiming, listening;
+        BindingBar bar;
+        Map<Integer,float[]> previous;
+        int previousSource;
+        private int captured = KeyEvent.KEYCODE_UNKNOWN;
+
+        void choose(int code) {
+            listen(false);
+            if (selected == code) return;
+            tracking = aiming = false;
+            selected = code;
+            changed.run();
+        }
+
+        void listen(boolean enabled) {
+            listening = enabled;
+            if (enabled) aim(false);
+            if (bar != null) bar.listening(enabled);
+        }
+
+        void identify(MotionEvent e) {
+            ControllerMotion.Sticks s = ControllerMotion.sticks(e);
+            if (ControllerInput.axisMask(s.leftX, s.leftY, 0) != 0) choose(ControllerZones.LEFT_STICK);
+            else if (ControllerInput.axisMask(s.rightX, s.rightY, 0) != 0) choose(ControllerZones.RIGHT_STICK);
+            else if (Math.max(e.getAxisValue(MotionEvent.AXIS_LTRIGGER), e.getAxisValue(MotionEvent.AXIS_BRAKE)) > .55f) choose(104);
+            else if (Math.max(e.getAxisValue(MotionEvent.AXIS_RTRIGGER), e.getAxisValue(MotionEvent.AXIS_GAS)) > .55f) choose(105);
+            else {
+                int hat = ControllerInput.axisMask(e.getAxisValue(MotionEvent.AXIS_HAT_X), e.getAxisValue(MotionEvent.AXIS_HAT_Y), 0);
+                if (hat != 0) choose((hat & ControllerInput.UP) != 0 ? 19 : (hat & ControllerInput.DOWN) != 0 ? 20
+                        : (hat & ControllerInput.LEFT) != 0 ? 21 : 22);
+            }
+        }
+
+        void aim(boolean enabled) {
+            aiming = tracking = enabled;
+            if (enabled) {
+                listen(false);
+                float[] b = bindings.get(selected);
+                if (b == null || b.length < 3) b = new float[]{.5f,.5f,ControllerZones.DEFAULT_RADIUS};
+                anchorX = area.left + b[0]*area.width();
+                anchorY = area.top + b[1]*area.height();
+                radius = b[2];
+            }
+            changed.run();
+        }
+
+        boolean handle(int key, KeyEvent e) {
+            boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
+            if (key == captured && key != KeyEvent.KEYCODE_UNKNOWN) {
+                if (!down) captured = KeyEvent.KEYCODE_UNKNOWN;
+                return true;
+            }
+            if (listening) {
+                if (key == KeyEvent.KEYCODE_BACK) {
+                    if (!down) listen(false);
+                    return true;
+                }
+                for (int code : SOURCES) if (code == key) {
+                    if (down) { captured = key; choose(key); }
+                    return true;
+                }
+                return false;
+            }
+            if (!aiming) return false;
+            if (key == KeyEvent.KEYCODE_BUTTON_A || key == KeyEvent.KEYCODE_DPAD_CENTER || key == KeyEvent.KEYCODE_ENTER) {
+                if (!down && !e.isCanceled()) place();
+            } else if (key == KeyEvent.KEYCODE_BUTTON_B || key == KeyEvent.KEYCODE_BACK) {
+                if (!down) aim(false);
+            } else if (down) {
+                float step = Math.max(1, Math.min(area.width(), area.height()) * (e.getRepeatCount() > 3 ? .04f : .008f));
+                switch (key) {
+                    case KeyEvent.KEYCODE_DPAD_LEFT: anchorX = Math.max(area.left, anchorX-step); break;
+                    case KeyEvent.KEYCODE_DPAD_RIGHT: anchorX = Math.min(area.right, anchorX+step); break;
+                    case KeyEvent.KEYCODE_DPAD_UP: anchorY = Math.max(area.top, anchorY-step); break;
+                    case KeyEvent.KEYCODE_DPAD_DOWN: anchorY = Math.min(area.bottom, anchorY+step); break;
+                    case KeyEvent.KEYCODE_BUTTON_L1: if (selected < 0) radius = Math.max(.04f, radius-.02f); break;
+                    case KeyEvent.KEYCODE_BUTTON_R1: if (selected < 0) radius = Math.min(1, radius+.02f); break;
+                    default: return false;
+                }
+                invalidate();
+            }
+            return true;
+        }
+
+        // Binding arrays are replaced, never edited in place. Restore the whole D-pad mode on undo.
+        void snapshot() {
+            previous = new LinkedHashMap<>(bindings);
+            previousSource = selected;
+        }
+        void undo() {
+            if (previous == null) return;
+            bindings.clear();
+            bindings.putAll(previous);
+            previous = null;
+            tracking = aiming = false;
+            listen(false);
+            selected = previousSource;
+            changed.run();
+        }
+        void place() {
+            if (area.isEmpty()) return;
+            snapshot();
+            tracking = aiming = false;
+            if (ControllerInput.direction(selected) != 0) bindings.remove(ControllerZones.DPAD_STICK);
+            bindings.put(selected,new float[]{(anchorX-area.left)/area.width(),(anchorY-area.top)/area.height(),radius});
+            changed.run();
+        }
         Board(Context context, Bitmap frame, Map<Integer,float[]> bindings) {
             super(context); sourceLabels = labels(context); this.frame = frame; this.bindings = bindings;
             setContentDescription(context.getString(R.string.zone_game_screen));
             setBackgroundColor(Color.BLACK);
         }
         @Override protected void onSizeChanged(int w,int h,int oldW,int oldH) {
+            // The hint and source label can reflow while the cursor is active.
+            float nx = area.isEmpty() ? .5f : (anchorX-area.left)/area.width();
+            float ny = area.isEmpty() ? .5f : (anchorY-area.top)/area.height();
             float scale = Math.min((float)w/frame.getWidth(),(float)h/frame.getHeight());
             float halfW = frame.getWidth()*scale/2, halfH = frame.getHeight()*scale/2;
             area.set(w/2f-halfW,h/2f-halfH,w/2f+halfW,h/2f+halfH);
+            if (tracking) {
+                anchorX = area.left + nx*area.width();
+                anchorY = area.top + ny*area.height();
+            }
         }
         private final java.util.ArrayList<android.graphics.RectF> occupied = new java.util.ArrayList<>();
         @Override protected void onDraw(Canvas canvas) {
@@ -264,6 +469,8 @@ public final class TouchZoneEditor {
             float x=e.getX(), y=e.getY();
             switch(e.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
+                    if (aiming) aim(false);
+                    listen(false);
                     tracking = area.contains(x,y);
                     anchorX=x; anchorY=y;
                     float[] old = bindings.get(selected);
@@ -278,10 +485,7 @@ public final class TouchZoneEditor {
                         radius = Math.max(.04f, Math.min(1, distance / Math.min(area.width(), area.height())));
                     invalidate();
                     if (e.getActionMasked() == MotionEvent.ACTION_MOVE) return true;
-                    tracking = false;
-                    if (ControllerInput.direction(selected) != 0) bindings.remove(ControllerZones.DPAD_STICK);
-                    bindings.put(selected,new float[]{(anchorX-area.left)/area.width(),(anchorY-area.top)/area.height(),radius});
-                    changed.run(); performClick(); return true;
+                    place(); performClick(); return true;
                 case MotionEvent.ACTION_CANCEL: tracking=false; invalidate(); return true;
                 default: return tracking;
             }

@@ -10,4 +10,11 @@
     <string name="pause_opacity">不透明度</string>
     <string name="pause_done">完了</string>
     <string name="pause_reset">選択したボタンをリセット</string>
+    <string name="pause_pad">ゲームパッド</string>
+    <string name="pause_zones">タッチ領域</string>
+    <string name="pause_listen">ボタンを押す</string>
+    <string name="pause_position">配置</string>
+    <string name="pause_aim">十字キーで移動 · A で配置 · B でキャンセル</string>
+    <string name="pause_radius">L1 / R1 で半径を変更</string>
+    <string name="pause_zone_priority">タッチ領域が優先されます。キーを使うには領域の割り当てを解除してください。</string>
 </resources>

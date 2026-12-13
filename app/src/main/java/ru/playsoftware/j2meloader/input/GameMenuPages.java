@@ -85,6 +85,10 @@ public final class GameMenuPages {
                     settings.hasCrank() ? R.drawable.ic_pause_crank : R.drawable.ic_quick_orientation, () -> settings.quickDevice(this::home));
         }
         row = menu.dockRow();
+        menu.dockAction(row, R.string.pause_pad, R.drawable.ic_modern_pad, settings::quickMapping);
+        if (settings.hasZones()) menu.dockAction(row, R.string.pause_zones,
+                R.drawable.ic_pause_target, settings::quickZones);
+        row = menu.dockRow();
         menu.dockAction(row, R.string.game_more, R.drawable.ic_library_ellipsis_vertical, this::more);
         menu.dockAction(row, R.string.game_exit, android.R.drawable.ic_menu_close_clear_cancel, this::confirmExit);
     }

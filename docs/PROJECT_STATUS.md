@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## Modern in-game configuration (2026-12-13)
 
-**Unreleased Android UI.** The [pause dock and quick layout editor](checks/2026-12-13-pause.md) shorten common per-game adjustments in the shared game menu. Classic and legacy keypad paths remain available. This is part of #190.
+**Unreleased Android UI.** The [pause dock and quick layout editor](checks/2026-12-13-pause.md) shorten common per-game adjustments in the shared game menu. Classic and legacy keypad paths remain available. Modern now also opens [physical mappings and touch zones](checks/2026-12-13-pause.md#gamepad-and-touch-zones) directly for reversible trials. This is part of #190.
 
 ## Genre discovery (2026-12-13)
 
