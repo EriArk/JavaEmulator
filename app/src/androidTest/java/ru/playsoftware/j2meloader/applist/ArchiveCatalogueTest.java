@@ -22,6 +22,24 @@ public class ArchiveCatalogueTest {
     }
     private interface Attempt { void run() throws Exception; }
 
+    @Test public void everyHallHasDeviceArtworkEvenWithoutOptionalEngines() throws Exception {
+        ArchiveCatalogue catalogue = new ArchiveCatalogue(app);
+        java.util.Set<String> halls = new java.util.HashSet<>();
+        java.util.Set<String> covered = new java.util.HashSet<>();
+        for (JSONObject exhibit : catalogue.exhibits) {
+            String hall = exhibit.getString("hall");
+            halls.add(hall);
+            int image = ArchiveCatalogue.sharedDeviceArt(exhibit.getString("id"));
+            if (image != 0) {
+                assertNotNull(app.getDrawable(image));
+                covered.add(hall);
+            }
+        }
+        assertEquals(9, halls.size());
+        assertEquals(halls, covered);
+        for (String hall : halls) assertNotEquals(hall, 0, catalogue.hallArt(app, hall));
+    }
+
     @Test public void carrierGamesUseTheInstalledAppRepository() {
         for (int id : new int[]{1, 2, 33, 34, 50, 51})
             assertFalse("repository shelf " + id, LibraryNavigation.usesExternalLibrary(id));

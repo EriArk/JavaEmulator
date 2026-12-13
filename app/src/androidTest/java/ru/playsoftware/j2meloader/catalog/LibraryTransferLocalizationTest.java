@@ -23,6 +23,21 @@ public class LibraryTransferLocalizationTest {
         config.setLocales(LocaleList.forLanguageTags(tag));
         return base.createConfigurationContext(config);
     }
+    @Test public void previewOmitsEmptyFieldsWithoutChangingImportedValues() {
+        for (String tag : new String[]{"en","ru","fr","de","ja","es","pt-BR","zh-CN"}) {
+            Context context = locale(tag);
+            LibraryImporter.Entry entry = new LibraryImporter.Entry();
+            String saves = context.getString(R.string.transfer_saves_missing);
+            assertEquals("Java ME\n" + saves, entry.previewMetadata(context));
+            entry.vendor = " Studio ";
+            assertEquals("Studio\n" + saves, entry.previewMetadata(context));
+            entry.version = "1.2";
+            assertEquals(context.getString(R.string.transfer_row_metadata, "Studio", "1.2", saves),
+                    entry.previewMetadata(context));
+            assertEquals(" Studio ", entry.vendor);
+        }
+    }
+
     @Test public void folderRecoveryUsesCurrentLanguageWithoutTranslatingTheFolderName() {
         String name="Owner 100% / converted";
         LibraryImporter.FolderAccessRequired request=new LibraryImporter.FolderAccessRequired(

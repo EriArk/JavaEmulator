@@ -2,6 +2,7 @@
 package ru.playsoftware.j2meloader.applist;
 
 import android.content.Context;
+import ru.playsoftware.j2meloader.R;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -68,6 +69,38 @@ final class ArchiveCatalogue {
             for (String line; (line = reader.readLine()) != null;) text.append(line).append('\n');
             return text.toString();
         }
+    }
+
+    // Museum illustrations are independent of the executable engines in an edition.
+    static int sharedDeviceArt(String id) {
+        if (id == null) return 0;
+        switch (id) {
+            case "java-me": return R.drawable.sticker_java;
+            case "symbian": return R.drawable.sticker_symbian;
+            case "atari-portfolio": return R.drawable.museum_device_portfolio;
+            case "nspire": return R.drawable.museum_device_nspire;
+            case "dingoo-a320": return R.drawable.museum_device_dingoo;
+            case "tamagotchi": return R.drawable.museum_device_tamagotchi;
+            case "vsmile": return R.drawable.museum_device_vsmile;
+            case "arduboy": return R.drawable.museum_device_arduboy;
+            case "zune": return R.drawable.museum_device_zune;
+            default: return 0;
+        }
+    }
+
+    int hallArt(Context context, String hall) {
+        for (JSONObject exhibit : exhibits) {
+            if (!hall.equals(exhibit.optString("hall"))) continue;
+            int image = deviceArt(context, shelf(exhibit.optString("id")));
+            if (image != 0) return image;
+        }
+        return 0;
+    }
+
+    static int deviceArt(Context context, int shelf) {
+        if (shelf <= 0) return 0;
+        int image = PlatformGridView.stickerResource(context, shelf);
+        return image != 0 ? image : sharedDeviceArt(PlatformHistoryActivity.cardId(shelf));
     }
 
     static int shelf(String id) {

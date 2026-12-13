@@ -79,7 +79,7 @@
         <b>Versão: </b>
     </string>
     <string name="converting_wait">Convertendo JAR...</string>
-    <string name="install">instalar</string>
+    <string name="install">Instalar</string>
     <string name="install_done">Aplicativo instalado com sucesso!</string>
     <string name="install_jar_non_matched_jad">Este aplicativo é diferente do descrito em JAD.\nIgnorar JAD e instalar mesmo assim?</string>
     <string name="install_jar_needed">Selecione o arquivo JAR</string>

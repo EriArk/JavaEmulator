@@ -246,6 +246,13 @@ public class LibraryImporterTest {
 		try {
 			LibraryImporter.Entry entry = importer.scanBackup(stage).entries.get(0);
 			assertNull(entry.problem);
+			String vendor = entry.vendor, version = entry.version;
+			entry.vendor = "Unknown";
+			entry.version = " ";
+			assertEquals("Mophun\n" + context.getString(ru.playsoftware.j2meloader.R.string.transfer_saves_included),
+					entry.previewMetadata(context));
+			entry.vendor = vendor;
+			entry.version = version;
 			importer.importEntry(entry);
 			AppItem restored = catalog.byPath(id);
 			assertEquals(id + "/user-icon.png", restored.getImagePath());

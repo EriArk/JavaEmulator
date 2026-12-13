@@ -466,12 +466,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         } else if (HALLS.equals(page)) {
             for (Map.Entry<String, Integer> entry : HALL_NAMES.entrySet()) {
                 String id = entry.getKey();
-                for (JSONObject record : catalogue.exhibits) {
-                    if (!id.equals(record.optString("hall"))) continue;
-                    add(getString(entry.getValue()), "", art(ArchiveCatalogue.shelf(record.optString("id"))),
-                            () -> startActivity(intent(this, EXHIBITS).putExtra("hall", id)));
-                    break;
-                }
+                add(getString(entry.getValue()), "", catalogue.hallArt(this, id),
+                        () -> startActivity(intent(this, EXHIBITS).putExtra("hall", id)));
             }
         } else if (REGIONS.equals(page)) {
             Set<String> countries = new TreeSet<>((a,b) -> {
@@ -855,13 +851,9 @@ public final class ArchiveActivity extends AppCompatActivity {
         gallery.route("library", this::finish);
         org.json.JSONArray halls = new org.json.JSONArray();
         for (Map.Entry<String,Integer> hall : HALL_NAMES.entrySet()) {
-            for (JSONObject exhibit : catalogue.exhibits) {
-                if (!hall.getKey().equals(exhibit.optString("hall"))) continue;
-                String key = "hall-" + hall.getKey();
-                halls.put(galleryItem(key, hall.getValue()).put("art", gallery.image(art(ArchiveCatalogue.shelf(exhibit.optString("id"))))));
-                gallery.route(key, () -> startActivity(intent(this, EXHIBITS).putExtra("hall", hall.getKey())));
-                break;
-            }
+            String key = "hall-" + hall.getKey();
+            halls.put(galleryItem(key, hall.getValue()).put("art", gallery.image(catalogue.hallArt(this, hall.getKey()))));
+            gallery.route(key, () -> startActivity(intent(this, EXHIBITS).putExtra("hall", hall.getKey())));
         }
         if (!catalogue.exhibits.isEmpty() && !rows.isEmpty()) {
             Row feature = rows.get(0);
@@ -1640,7 +1632,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         ru.playsoftware.j2meloader.ui.MenuAudio.play(R.raw.menu_error);
         new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(R.string.error).setMessage(e.getLocalizedMessage()).setPositiveButton(android.R.string.ok, null).show();
     }
-    private int art(int shelf) { return shelf <= 0 ? 0 : PlatformGridView.stickerResource(this, shelf); }
+    private int art(int shelf) { return ArchiveCatalogue.deviceArt(this, shelf); }
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
     private int color(int id) { return AppPalette.color(this, id); }
     private TextView label(String value, int sp, boolean bold) {

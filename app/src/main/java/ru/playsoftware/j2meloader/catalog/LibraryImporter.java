@@ -73,6 +73,18 @@ public final class LibraryImporter {
         private HandheldBackup handheld;
 		private DocumentFile game, data, config;
         private LibraryTransferFailure problemFailure;
+        String previewMetadata(Context context) {
+            String author = vendor == null ? "" : vendor.trim();
+            String revision = version == null ? "" : version.trim();
+            if (author.isEmpty() || "Unknown".equalsIgnoreCase(author)) {
+                author = context.getString(nativeId != null ? R.string.platform_brand_mophun
+                        : R.string.platform_brand_java_me);
+            }
+            String saves = context.getString(hasSaves ? R.string.transfer_saves_included : R.string.transfer_saves_missing);
+            return revision.isEmpty() ? author + "\n" + saves
+                    : context.getString(R.string.transfer_row_metadata, author, revision, saves);
+        }
+
         public String problemText(Context context) {
             return problemFailure==null?problem:LibraryTransferFailure.message(context,problemFailure);
         }

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-13 — Library restoration and Museum illustrations (#190)
+
+**Public source.** Backup previews show the platform when publisher details are missing and omit the separator for an empty version. Museum halls now use a sticker available in the current edition, including the compact ARMv7 build. English and Brazilian Portuguese install actions use consistent capitalization. [Edition checks and limits](docs/checks/2026-12-13-editions.md)
+
 ## 2026-12-13 — Game recovery and handheld trials (#190)
 
 **Public source.** Try recommended Java ME settings from Display or after a failed launch. Shared handheld sessions now pick up a trial from the game card. Missing system files can be supplied before that trial starts. Library help includes shelf-specific file hints and setup actions. Failure details open on demand and copied reports omit raw messages. [Scope and Retroid checks](docs/checks/2026-12-13-recovery.md)
