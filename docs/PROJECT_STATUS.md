@@ -16,21 +16,27 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## 1.0.0 RC 2 (2026-12-13)
+
+**GitHub prerelease.** [Public build 342](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.2) ships the genre and configuration work below. ARM64 supports 59 platforms, while ARMv7 supports Java ME and Mophun. Signed public catalogue revision 16 offers both updates. [Release checks](checks/2026-12-13-rc2.md) include an on-device update from public RC 1 and game progress after installation.
+
+**Separate tester.** The combined 90-platform tester uses build 343 and its own signed feed. RC 1 testers need one manual in-place installation to correct private update lookup. Keep future build numbers above 343. Only the two public builds are offered on the website.
+
 ## Modern in-game configuration (2026-12-13)
 
-**Unreleased Android UI.** The [pause dock and quick layout editor](checks/2026-12-13-pause.md) shorten common per-game adjustments in the shared game menu. Classic and legacy keypad paths remain available. Modern now also opens [physical mappings and touch zones](checks/2026-12-13-pause.md#gamepad-and-touch-zones) directly for reversible trials. This is part of #190.
+**RC 2 Android UI.** The [pause dock and quick layout editor](checks/2026-12-13-pause.md) shorten common per-game adjustments in the shared game menu. Classic and legacy keypad paths remain available. Modern now also opens [physical mappings and touch zones](checks/2026-12-13-pause.md#gamepad-and-touch-zones) directly for reversible trials. This is part of #190.
 
-**Unreleased setup changes.** [Per-game profiles and import recovery](checks/2026-12-13-setup.md) include category-specific resets, explicit retries for failed documents and cancellable folder scans. Five cartridge providers can request missing system files when starting an installed game. The existing phone setup flows remain separate. #190 remains open.
+**RC 2 setup changes.** [Per-game profiles and import recovery](checks/2026-12-13-setup.md) include category-specific resets, explicit retries for failed documents and cancellable folder scans. Five cartridge providers can request missing system files when starting an installed game. The existing phone setup flows remain separate.
 
-**Unreleased phone settings.** [Java ME screen sizes, colors and per-game profiles](checks/2026-12-13-phone.md) document the new fallback for unrecognized Java ME sizes, the RGB picker and the profile editor. The local combined ARM64 build is separate from public downloads. #190 remains open.
+**RC 2 phone settings.** [Java ME screen sizes, colors and per-game profiles](checks/2026-12-13-phone.md) document the new fallback for unrecognized Java ME sizes, the RGB picker and the profile editor. The local combined ARM64 build is separate from public downloads.
 
-**Unreleased recovery and help.** [Game recovery, handheld trials and setup help](checks/2026-12-13-recovery.md) covers Java ME recommendations before launch and after failure, the shared handheld preview handoff and Library help. Verified locally in a combined ARM64 tester. No download changed. #190 remains open.
+**RC 2 recovery and help.** [Game recovery, handheld trials and setup help](checks/2026-12-13-recovery.md) covers Java ME recommendations before launch and after failure, the shared handheld preview handoff and Library help. Verified locally in a combined ARM64 tester.
 
-**Unreleased edition checks.** [First launch, import and recovery](checks/2026-12-13-editions.md) records the local ARMv7, ARM64 and combined tester checks for #190. The Museum now chooses available artwork for each hall. Backup previews handle incomplete publisher and version information. No public or tester download changed.
+**RC 2 edition checks.** [First launch, import and recovery](checks/2026-12-13-editions.md) records the local ARMv7, ARM64 and combined tester checks for #190. The Museum now chooses available artwork for each hall. Backup previews handle incomplete publisher and version information.
 
 ## Genre discovery (2026-12-13)
 
-**Live service and catalogue, unreleased Android UI.** [Genre discovery](checks/2026-12-13-genres.md) covers the Library, Archive and Museum games. All 45 downloadable editions carry signed genre IDs in revision 15. Both Android layouts support offline corrections, backup and optional lookup of missing tags. RC 1 downloads remain unchanged.
+**Live service and catalogue, RC 2 Android UI.** [Genre discovery](checks/2026-12-13-genres.md) covers the Library, Archive and Museum games. All 45 downloadable editions carry signed genre IDs since revision 15. Both Android layouts support offline corrections, backup and optional lookup of missing tags.
 
 ## 1.0.0 RC 1 (2026-12-13)
 

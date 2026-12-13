@@ -1,7 +1,7 @@
 {
-  "publicReference": "v1.0.0-rc.1",
-  "revision": 15,
-  "baselineSha256": "67f2cf7fcb9b8b8d55dc3722699d694b7d57208a7465270b980fdec0c66d9695",
+  "publicReference": "v1.0.0-rc.2",
+  "revision": 16,
+  "baselineSha256": "4cc1ba0ca0e295b87eacb2f57f8a35f589352474ef26d7cb1997dca871bb11b8",
   "platforms": [
     {
       "key": "1",

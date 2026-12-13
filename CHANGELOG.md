@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-13 — AbyssME 1.0.0 RC 2
+
+**Released.** [RC 2](docs/releases/v1.0.0-rc.2.md) includes Library and Archive genre discovery (#189), the Modern pause dock, reversible control changes, per-game settings, setup and recovery improvements (#190). Public builds retain the RC 1 platform sets. The ten localized project pages and signed public catalogue point to build 342.
+
+**Private combined build.** Tester update discovery and installation now use the same signed catalogues. Older testers that reject a completed download need a one-time in-place update using the separate tester APK. [Release evidence and scope](docs/checks/2026-12-13-rc2.md)
+
 ## 2026-12-13 — Library restoration and Museum illustrations (#190)
 
 **Public source.** Backup previews show the platform when publisher details are missing and omit the separator for an empty version. Museum halls now use a sticker available in the current edition, including the compact ARMv7 build. English and Brazilian Portuguese install actions use consistent capitalization. [Edition checks and limits](docs/checks/2026-12-13-editions.md)
