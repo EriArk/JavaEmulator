@@ -19,9 +19,9 @@ combined builds; released experimental features are explicitly identified.
 - **Local checks.** Built three APKs, checked updates on Retroid and ran
   Retro Snake from the public ARM64 Archive. [Evidence and limits](docs/checks/2026-12-13-beta7-candidates.md).
   No APK distribution.
-- **Local video.** Recut the [Retroid walkthrough](docs/checks/2026-12-13-beta7-candidates.md#local-post-video)
-  around installing and playing a game, exploring the library and finding
-  games through the Museum. No publication or app changes in this edit.
+- **Video.** Added the [Retroid Pocket Classic walkthrough](screenshots/releases/v0.9.0-beta.7/retroid-pocket-classic-tour.mp4)
+  to the repository. It shows the Archive download flow, the 90-platform
+  tester library and the Museum. [Recording and music credits](docs/checks/2026-12-13-beta7-candidates.md#local-post-video).
 
 ## 2026-12-13 — Archive catalogue 13 online
 

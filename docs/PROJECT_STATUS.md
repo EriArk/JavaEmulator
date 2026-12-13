@@ -24,9 +24,10 @@ All three include the revision 13 catalogue with games delivered on demand.
 Retroid upgrade checks covered each build. Retro Snake installed from the
 Archive and ran on public ARM64. No release or update offer was published.
 
-The [revised Retroid walkthrough](checks/2026-12-13-beta7-candidates.md#local-post-video)
-is local only. It identifies the 90-platform library as the tester build
+The [Retroid walkthrough](../screenshots/releases/v0.9.0-beta.7/retroid-pocket-classic-tour.mp4)
+in the repository identifies the 90-platform library as the tester build
 and shows a separate public ARM64 Archive download.
+[Recording notes and credits](checks/2026-12-13-beta7-candidates.md#local-post-video).
 
 ## Public Archive catalogue (2026-12-13)
 

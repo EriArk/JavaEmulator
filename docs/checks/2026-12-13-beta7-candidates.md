@@ -63,7 +63,8 @@ art. Music and UI cues come from the app with additional transition sounds.
 The public ARM64 download and the full tester library are labelled separately.
 The finished file decoded through all 6,192 frames. No post or video upload.
 
-The revised local edit uses the README tagline and shows how to get
+The [revised video](../../screenshots/releases/v0.9.0-beta.7/retroid-pocket-classic-tour.mp4)
+uses the README tagline and shows how to get
 Retro Snake from the Archive before exploring the library and Museum.
 The Casio exhibit leads into BrickBend. The closing sequence demonstrates
 the Playdate dial, PicoRacer and Pico Wing. The edit reuses existing Retroid
@@ -78,4 +79,6 @@ The second cut decoded through 5,760 frames at 1920 × 1080, 30 fps
 Compared the encoded audio with the single source, checked source ranges
 for overlap and reviewed 30 frames including the Archive and Games cues.
 Local evidence in `build/checks/20261213-rc7` includes `verify2.log`,
-`check2.log`, `proof2.jpg` and `final2.sha256`. No video upload.
+`check2.log`, `proof2.jpg` and `final2.sha256`. The repository copy matches
+the approved second cut (SHA-256
+`4d18da572675680fe044cbde54df40db00347b263e756d51ed46870541d3d20d`).
