@@ -1,0 +1,1736 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed design vocabulary for issue #189; not the runtime schema",
+  "locale": "en",
+  "requiredDisplayLocales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN"
+  ],
+  "classificationRules": [
+    "One shared, extensible vocabulary for the game information service, curated signed catalogue, local manual editor and search. IDs are stable; labels and aliases are translatable. The group IDs are selectable broad genres; the child IDs are more specific options. Exact implementation remains with the developer.",
+    "Assign one or more meaningful tags. A broad group filter includes its children; a specific filter matches the corresponding tag. A child implies its parent for discovery, not redundant storage. Use multiple tags across groups for hybrid games. Do not assign every superficially related tag.",
+    "Aliases are search and normalization hints, not evidence of a game's genre. Resolve ambiguous aliases and map upstream identifiers conservatively. Keep original source labels and evidence. AI may select existing IDs using grounded gameplay evidence, but may not invent new canonical IDs.",
+    "Missing or uncertain classification is an independent Unknown/Unclassified state, not a genre. Other known genre is for confirmed genres not represented in the vocabulary. Allow users to clear an assignment and explicitly reset to automatic recommendations.",
+    "Presentation (2D/3D, pixel art, first-person except where genre-defining), setting/theme (fantasy, sci-fi, horror), business model, game duration, age rating, platform, release date and multiplayer modes are separate dimensions; do not turn them into mandatory genres. Some conventional genre names legitimately incorporate a mechanic or format (e.g. FPS, roguelike, visual novel, MMORPG).",
+    "Casino entries refer to simulated historical games, not real-money gambling. Use game genres only for game entries, not firmware, utilities, or demo-scene applications without gameplay.",
+    "Local manual assignments take priority over fetched genres. Editing must be possible offline for any imported or installed game, without a generated review, with multi-select, add/remove, clear, undo/reset to automatic. Optionally allow user-defined local custom labels separately from canonical tags; never send them to shared metadata without explicit consent.",
+    "Show a short group list and collapsible/searchable subgenres, selected chips and aliases rather than one giant ungrouped list. Support controllers, touch, all supported layouts, localized label search and consistent filtering in Modern and Classic."
+  ],
+  "groups": [
+    {
+      "id": "action",
+      "label": "Action & combat",
+      "genres": [
+        {
+          "id": "action-adventure",
+          "label": "Action-adventure"
+        },
+        {
+          "id": "beat-em-up",
+          "label": "Beat 'em up",
+          "aliases": [
+            "Brawler",
+            "Belt-scrolling beat 'em up"
+          ]
+        },
+        {
+          "id": "hack-and-slash",
+          "label": "Hack and slash",
+          "aliases": [
+            "Character action"
+          ]
+        },
+        {
+          "id": "fighting",
+          "label": "Fighting",
+          "aliases": [
+            "Versus fighting"
+          ]
+        },
+        {
+          "id": "arena-fighter",
+          "label": "Arena fighter"
+        },
+        {
+          "id": "weapon-fighter",
+          "label": "Weapon-based fighting"
+        },
+        {
+          "id": "platform-fighter",
+          "label": "Platform fighter"
+        },
+        {
+          "id": "boxing-fighter",
+          "label": "Arcade boxing"
+        },
+        {
+          "id": "stealth",
+          "label": "Stealth"
+        },
+        {
+          "id": "survival-action",
+          "label": "Action survival"
+        },
+        {
+          "id": "survival-horror",
+          "label": "Survival horror"
+        },
+        {
+          "id": "boss-rush",
+          "label": "Boss rush"
+        },
+        {
+          "id": "action-roguelite",
+          "label": "Action roguelite"
+        },
+        {
+          "id": "arena-survival",
+          "label": "Arena survival",
+          "aliases": [
+            "Survivors-like",
+            "Bullet heaven"
+          ]
+        },
+        {
+          "id": "quick-time-action",
+          "label": "Quick-time action",
+          "aliases": [
+            "QTE game"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platforming",
+      "label": "Platforming & traversal",
+      "genres": [
+        {
+          "id": "platformer",
+          "label": "Platformer",
+          "aliases": [
+            "Jump and run"
+          ]
+        },
+        {
+          "id": "precision-platformer",
+          "label": "Precision platformer"
+        },
+        {
+          "id": "puzzle-platformer",
+          "label": "Puzzle-platformer"
+        },
+        {
+          "id": "cinematic-platformer",
+          "label": "Cinematic platformer"
+        },
+        {
+          "id": "action-platformer",
+          "label": "Action platformer",
+          "aliases": [
+            "Run and jump"
+          ]
+        },
+        {
+          "id": "metroidvania",
+          "label": "Metroidvania",
+          "aliases": [
+            "Search action"
+          ]
+        },
+        {
+          "id": "endless-runner",
+          "label": "Endless runner"
+        },
+        {
+          "id": "auto-runner",
+          "label": "Auto-runner"
+        },
+        {
+          "id": "parkour",
+          "label": "Parkour"
+        },
+        {
+          "id": "grappling-traversal",
+          "label": "Grappling traversal"
+        },
+        {
+          "id": "ball-rolling",
+          "label": "Ball rolling",
+          "aliases": [
+            "Marble rolling"
+          ]
+        },
+        {
+          "id": "climbing",
+          "label": "Climbing"
+        }
+      ]
+    },
+    {
+      "id": "shooters",
+      "label": "Shooters",
+      "genres": [
+        {
+          "id": "first-person-shooter",
+          "label": "First-person shooter",
+          "aliases": [
+            "FPS"
+          ]
+        },
+        {
+          "id": "third-person-shooter",
+          "label": "Third-person shooter",
+          "aliases": [
+            "TPS"
+          ]
+        },
+        {
+          "id": "tactical-shooter",
+          "label": "Tactical shooter"
+        },
+        {
+          "id": "arena-shooter",
+          "label": "Arena shooter"
+        },
+        {
+          "id": "run-and-gun",
+          "label": "Run and gun"
+        },
+        {
+          "id": "shoot-em-up",
+          "label": "Shoot 'em up",
+          "aliases": [
+            "Shmup",
+            "Scrolling shooter",
+            "STG"
+          ]
+        },
+        {
+          "id": "vertical-shooter",
+          "label": "Vertical scrolling shooter"
+        },
+        {
+          "id": "horizontal-shooter",
+          "label": "Horizontal scrolling shooter"
+        },
+        {
+          "id": "fixed-shooter",
+          "label": "Fixed-screen shooter",
+          "aliases": [
+            "Space invaders-style"
+          ]
+        },
+        {
+          "id": "bullet-hell",
+          "label": "Bullet hell",
+          "aliases": [
+            "Danmaku"
+          ]
+        },
+        {
+          "id": "twin-stick-shooter",
+          "label": "Twin-stick shooter"
+        },
+        {
+          "id": "top-down-shooter",
+          "label": "Top-down shooter"
+        },
+        {
+          "id": "rail-shooter",
+          "label": "Rail shooter"
+        },
+        {
+          "id": "light-gun-shooter",
+          "label": "Light gun / gallery shooter",
+          "aliases": [
+            "Shooting gallery"
+          ]
+        },
+        {
+          "id": "sniper",
+          "label": "Sniper game"
+        },
+        {
+          "id": "artillery",
+          "label": "Artillery game",
+          "aliases": [
+            "Worms-like"
+          ]
+        },
+        {
+          "id": "vehicle-combat",
+          "label": "Vehicle combat"
+        },
+        {
+          "id": "space-combat",
+          "label": "Space combat"
+        },
+        {
+          "id": "extraction-shooter",
+          "label": "Extraction shooter"
+        },
+        {
+          "id": "looter-shooter",
+          "label": "Looter shooter"
+        },
+        {
+          "id": "battle-royale",
+          "label": "Battle royale"
+        }
+      ]
+    },
+    {
+      "id": "adventure",
+      "label": "Adventure & narrative",
+      "genres": [
+        {
+          "id": "adventure-game",
+          "label": "Adventure game"
+        },
+        {
+          "id": "point-and-click",
+          "label": "Point-and-click adventure",
+          "aliases": [
+            "Graphic adventure"
+          ]
+        },
+        {
+          "id": "text-adventure",
+          "label": "Text adventure",
+          "aliases": [
+            "Parser adventure",
+            "Interactive fiction"
+          ]
+        },
+        {
+          "id": "choice-adventure",
+          "label": "Choice-based adventure",
+          "aliases": [
+            "Gamebook",
+            "Choose your own adventure"
+          ]
+        },
+        {
+          "id": "visual-novel",
+          "label": "Visual novel",
+          "aliases": [
+            "VN"
+          ]
+        },
+        {
+          "id": "kinetic-novel",
+          "label": "Kinetic novel"
+        },
+        {
+          "id": "dating-sim",
+          "label": "Dating simulation",
+          "aliases": [
+            "Romance simulation"
+          ]
+        },
+        {
+          "id": "detective",
+          "label": "Detective / investigation"
+        },
+        {
+          "id": "mystery-adventure",
+          "label": "Mystery adventure"
+        },
+        {
+          "id": "escape-room",
+          "label": "Escape room",
+          "aliases": [
+            "Room escape"
+          ]
+        },
+        {
+          "id": "hidden-object",
+          "label": "Hidden object",
+          "aliases": [
+            "Seek and find",
+            "HOG"
+          ]
+        },
+        {
+          "id": "exploration-adventure",
+          "label": "Exploration adventure"
+        },
+        {
+          "id": "walking-simulator",
+          "label": "Walking simulator"
+        },
+        {
+          "id": "narrative-puzzle",
+          "label": "Narrative puzzle adventure"
+        },
+        {
+          "id": "horror-adventure",
+          "label": "Horror adventure"
+        },
+        {
+          "id": "interactive-movie",
+          "label": "Interactive movie",
+          "aliases": [
+            "FMV adventure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rpg",
+      "label": "Role-playing",
+      "genres": [
+        {
+          "id": "role-playing",
+          "label": "Role-playing game",
+          "aliases": [
+            "RPG"
+          ]
+        },
+        {
+          "id": "jrpg",
+          "label": "Japanese-style RPG",
+          "aliases": [
+            "JRPG"
+          ]
+        },
+        {
+          "id": "western-rpg",
+          "label": "Western-style RPG",
+          "aliases": [
+            "WRPG"
+          ]
+        },
+        {
+          "id": "action-rpg",
+          "label": "Action RPG",
+          "aliases": [
+            "ARPG"
+          ]
+        },
+        {
+          "id": "turn-based-rpg",
+          "label": "Turn-based RPG"
+        },
+        {
+          "id": "tactical-rpg",
+          "label": "Tactical RPG",
+          "aliases": [
+            "TRPG",
+            "SRPG",
+            "Strategy RPG"
+          ]
+        },
+        {
+          "id": "dungeon-crawler",
+          "label": "Dungeon crawler"
+        },
+        {
+          "id": "first-person-dungeon-crawler",
+          "label": "First-person dungeon crawler",
+          "aliases": [
+            "Blobber"
+          ]
+        },
+        {
+          "id": "roguelike",
+          "label": "Roguelike",
+          "aliases": [
+            "Traditional roguelike"
+          ]
+        },
+        {
+          "id": "roguelite-rpg",
+          "label": "Roguelite RPG"
+        },
+        {
+          "id": "monster-collecting",
+          "label": "Monster collecting",
+          "aliases": [
+            "Creature collecting"
+          ]
+        },
+        {
+          "id": "party-rpg",
+          "label": "Party-based RPG"
+        },
+        {
+          "id": "loot-rpg",
+          "label": "Loot-based RPG"
+        },
+        {
+          "id": "open-world-rpg",
+          "label": "Open-world RPG"
+        },
+        {
+          "id": "idle-rpg",
+          "label": "Idle RPG"
+        },
+        {
+          "id": "mmo-rpg",
+          "label": "MMORPG",
+          "aliases": [
+            "Massively multiplayer online role-playing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strategy",
+      "label": "Strategy & tactics",
+      "genres": [
+        {
+          "id": "strategy-game",
+          "label": "Strategy game"
+        },
+        {
+          "id": "real-time-strategy",
+          "label": "Real-time strategy",
+          "aliases": [
+            "RTS"
+          ]
+        },
+        {
+          "id": "turn-based-strategy",
+          "label": "Turn-based strategy",
+          "aliases": [
+            "TBS"
+          ]
+        },
+        {
+          "id": "real-time-tactics",
+          "label": "Real-time tactics",
+          "aliases": [
+            "RTT"
+          ]
+        },
+        {
+          "id": "turn-based-tactics",
+          "label": "Turn-based tactics",
+          "aliases": [
+            "TBT"
+          ]
+        },
+        {
+          "id": "tower-defense",
+          "label": "Tower defense",
+          "aliases": [
+            "TD"
+          ]
+        },
+        {
+          "id": "tower-offense",
+          "label": "Tower offense",
+          "aliases": [
+            "Reverse tower defense"
+          ]
+        },
+        {
+          "id": "four-x",
+          "label": "4X strategy",
+          "aliases": [
+            "Explore expand exploit exterminate"
+          ]
+        },
+        {
+          "id": "grand-strategy",
+          "label": "Grand strategy"
+        },
+        {
+          "id": "wargame",
+          "label": "Wargame",
+          "aliases": [
+            "Military strategy"
+          ]
+        },
+        {
+          "id": "hex-strategy",
+          "label": "Hex-based strategy"
+        },
+        {
+          "id": "auto-battler",
+          "label": "Auto battler",
+          "aliases": [
+            "Auto chess"
+          ]
+        },
+        {
+          "id": "moba",
+          "label": "MOBA",
+          "aliases": [
+            "Multiplayer online battle arena"
+          ]
+        },
+        {
+          "id": "base-building-strategy",
+          "label": "Base-building strategy"
+        },
+        {
+          "id": "resource-management-strategy",
+          "label": "Resource management strategy"
+        },
+        {
+          "id": "god-game",
+          "label": "God game"
+        },
+        {
+          "id": "political-strategy",
+          "label": "Political strategy"
+        },
+        {
+          "id": "economic-strategy",
+          "label": "Economic strategy"
+        },
+        {
+          "id": "territory-control",
+          "label": "Territory control"
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "label": "Simulation & management",
+      "genres": [
+        {
+          "id": "simulation-game",
+          "label": "Simulation game",
+          "aliases": [
+            "Sim"
+          ]
+        },
+        {
+          "id": "city-builder",
+          "label": "City builder",
+          "aliases": [
+            "City-building"
+          ]
+        },
+        {
+          "id": "colony-sim",
+          "label": "Colony simulation"
+        },
+        {
+          "id": "settlement-sim",
+          "label": "Settlement simulation"
+        },
+        {
+          "id": "business-tycoon",
+          "label": "Business / tycoon",
+          "aliases": [
+            "Business simulation"
+          ]
+        },
+        {
+          "id": "shop-management",
+          "label": "Shop management",
+          "aliases": [
+            "Store simulator"
+          ]
+        },
+        {
+          "id": "restaurant-management",
+          "label": "Restaurant management",
+          "aliases": [
+            "Restaurant tycoon"
+          ]
+        },
+        {
+          "id": "hotel-management",
+          "label": "Hotel management"
+        },
+        {
+          "id": "theme-park-management",
+          "label": "Theme park management"
+        },
+        {
+          "id": "transport-management",
+          "label": "Transport management"
+        },
+        {
+          "id": "hospital-management",
+          "label": "Hospital management"
+        },
+        {
+          "id": "factory-automation",
+          "label": "Factory automation",
+          "aliases": [
+            "Automation game"
+          ]
+        },
+        {
+          "id": "economic-sim",
+          "label": "Economic simulation"
+        },
+        {
+          "id": "farming-sim",
+          "label": "Farming simulation",
+          "aliases": [
+            "Farm sim"
+          ]
+        },
+        {
+          "id": "fishing-sim",
+          "label": "Fishing simulation"
+        },
+        {
+          "id": "hunting-sim",
+          "label": "Hunting simulation"
+        },
+        {
+          "id": "cooking-sim",
+          "label": "Cooking simulation"
+        },
+        {
+          "id": "construction-sim",
+          "label": "Construction simulation"
+        },
+        {
+          "id": "life-sim",
+          "label": "Life simulation"
+        },
+        {
+          "id": "social-sim",
+          "label": "Social simulation"
+        },
+        {
+          "id": "job-sim",
+          "label": "Job / profession simulation"
+        },
+        {
+          "id": "medical-sim",
+          "label": "Medical simulation"
+        },
+        {
+          "id": "ecosystem-sim",
+          "label": "Ecosystem simulation"
+        },
+        {
+          "id": "physics-sandbox",
+          "label": "Physics sandbox"
+        },
+        {
+          "id": "building-sandbox",
+          "label": "Building sandbox"
+        },
+        {
+          "id": "survival-crafting",
+          "label": "Survival crafting"
+        },
+        {
+          "id": "time-management",
+          "label": "Time management"
+        },
+        {
+          "id": "idle-incremental",
+          "label": "Idle / incremental",
+          "aliases": [
+            "Clicker",
+            "Incremental game"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "label": "Racing & vehicle simulation",
+      "genres": [
+        {
+          "id": "racing",
+          "label": "Racing",
+          "aliases": [
+            "Driving game"
+          ]
+        },
+        {
+          "id": "arcade-racing",
+          "label": "Arcade racing"
+        },
+        {
+          "id": "simulation-racing",
+          "label": "Simulation racing",
+          "aliases": [
+            "Sim racing"
+          ]
+        },
+        {
+          "id": "kart-racing",
+          "label": "Kart racing"
+        },
+        {
+          "id": "rally",
+          "label": "Rally racing"
+        },
+        {
+          "id": "offroad-racing",
+          "label": "Off-road racing"
+        },
+        {
+          "id": "drag-racing",
+          "label": "Drag racing"
+        },
+        {
+          "id": "drifting",
+          "label": "Drift racing"
+        },
+        {
+          "id": "motorcycle-racing",
+          "label": "Motorcycle racing",
+          "aliases": [
+            "Bike racing"
+          ]
+        },
+        {
+          "id": "bicycle-racing",
+          "label": "Bicycle racing"
+        },
+        {
+          "id": "futuristic-racing",
+          "label": "Futuristic racing",
+          "aliases": [
+            "Anti-gravity racing"
+          ]
+        },
+        {
+          "id": "boat-racing",
+          "label": "Boat racing"
+        },
+        {
+          "id": "combat-racing",
+          "label": "Combat racing"
+        },
+        {
+          "id": "traffic-driving",
+          "label": "Traffic driving"
+        },
+        {
+          "id": "parking-driving",
+          "label": "Parking game"
+        },
+        {
+          "id": "driving-sim",
+          "label": "Driving simulation"
+        },
+        {
+          "id": "truck-sim",
+          "label": "Truck simulation"
+        },
+        {
+          "id": "train-sim",
+          "label": "Train simulation"
+        },
+        {
+          "id": "flight-sim",
+          "label": "Flight simulation"
+        },
+        {
+          "id": "space-flight-sim",
+          "label": "Space flight simulation"
+        },
+        {
+          "id": "naval-sim",
+          "label": "Naval / submarine simulation"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "Sports",
+      "genres": [
+        {
+          "id": "sports-game",
+          "label": "Sports game"
+        },
+        {
+          "id": "soccer",
+          "label": "Football / soccer"
+        },
+        {
+          "id": "american-football",
+          "label": "American football"
+        },
+        {
+          "id": "basketball",
+          "label": "Basketball"
+        },
+        {
+          "id": "baseball",
+          "label": "Baseball"
+        },
+        {
+          "id": "cricket",
+          "label": "Cricket"
+        },
+        {
+          "id": "rugby",
+          "label": "Rugby"
+        },
+        {
+          "id": "ice-hockey",
+          "label": "Ice hockey"
+        },
+        {
+          "id": "field-hockey",
+          "label": "Field hockey"
+        },
+        {
+          "id": "tennis",
+          "label": "Tennis"
+        },
+        {
+          "id": "table-tennis",
+          "label": "Table tennis",
+          "aliases": [
+            "Ping pong"
+          ]
+        },
+        {
+          "id": "badminton",
+          "label": "Badminton"
+        },
+        {
+          "id": "volleyball",
+          "label": "Volleyball"
+        },
+        {
+          "id": "golf",
+          "label": "Golf"
+        },
+        {
+          "id": "mini-golf",
+          "label": "Mini golf"
+        },
+        {
+          "id": "bowling",
+          "label": "Bowling"
+        },
+        {
+          "id": "billiards",
+          "label": "Billiards / pool",
+          "aliases": [
+            "Snooker"
+          ]
+        },
+        {
+          "id": "darts",
+          "label": "Darts"
+        },
+        {
+          "id": "boxing",
+          "label": "Boxing"
+        },
+        {
+          "id": "wrestling",
+          "label": "Wrestling"
+        },
+        {
+          "id": "martial-arts-sport",
+          "label": "Martial arts sport"
+        },
+        {
+          "id": "skateboarding",
+          "label": "Skateboarding"
+        },
+        {
+          "id": "bmx",
+          "label": "BMX"
+        },
+        {
+          "id": "skiing",
+          "label": "Skiing"
+        },
+        {
+          "id": "snowboarding",
+          "label": "Snowboarding"
+        },
+        {
+          "id": "surfing",
+          "label": "Surfing"
+        },
+        {
+          "id": "skating",
+          "label": "Skating"
+        },
+        {
+          "id": "athletics",
+          "label": "Athletics / track and field"
+        },
+        {
+          "id": "gymnastics",
+          "label": "Gymnastics"
+        },
+        {
+          "id": "swimming",
+          "label": "Swimming"
+        },
+        {
+          "id": "archery",
+          "label": "Archery"
+        },
+        {
+          "id": "target-sport",
+          "label": "Target shooting sport"
+        },
+        {
+          "id": "horse-sport",
+          "label": "Equestrian sport"
+        },
+        {
+          "id": "sports-management",
+          "label": "Sports management",
+          "aliases": [
+            "Football manager"
+          ]
+        },
+        {
+          "id": "fantasy-sports-sim",
+          "label": "Fantasy sports simulation"
+        },
+        {
+          "id": "multi-sport",
+          "label": "Multi-sport / Olympics-style"
+        }
+      ]
+    },
+    {
+      "id": "puzzle",
+      "label": "Puzzle & logic",
+      "genres": [
+        {
+          "id": "puzzle-game",
+          "label": "Puzzle game"
+        },
+        {
+          "id": "logic-puzzle",
+          "label": "Logic puzzle"
+        },
+        {
+          "id": "sudoku",
+          "label": "Sudoku"
+        },
+        {
+          "id": "nonogram",
+          "label": "Nonogram",
+          "aliases": [
+            "Picross",
+            "Griddlers"
+          ]
+        },
+        {
+          "id": "minesweeper",
+          "label": "Minesweeper"
+        },
+        {
+          "id": "crossword",
+          "label": "Crossword"
+        },
+        {
+          "id": "word-puzzle",
+          "label": "Word puzzle",
+          "aliases": [
+            "Word search",
+            "Anagram"
+          ]
+        },
+        {
+          "id": "number-puzzle",
+          "label": "Number puzzle",
+          "aliases": [
+            "2048-like"
+          ]
+        },
+        {
+          "id": "math-puzzle",
+          "label": "Math puzzle"
+        },
+        {
+          "id": "falling-blocks",
+          "label": "Falling blocks",
+          "aliases": [
+            "Tetris-like"
+          ]
+        },
+        {
+          "id": "block-packing",
+          "label": "Block packing",
+          "aliases": [
+            "Polyomino puzzle"
+          ]
+        },
+        {
+          "id": "match-three",
+          "label": "Match-three",
+          "aliases": [
+            "Match 3",
+            "Tile matching"
+          ]
+        },
+        {
+          "id": "color-matching",
+          "label": "Color matching"
+        },
+        {
+          "id": "bubble-shooter",
+          "label": "Bubble shooter",
+          "aliases": [
+            "Puzzle Bobble-like"
+          ]
+        },
+        {
+          "id": "sliding-puzzle",
+          "label": "Sliding puzzle",
+          "aliases": [
+            "15 puzzle"
+          ]
+        },
+        {
+          "id": "sokoban",
+          "label": "Sokoban",
+          "aliases": [
+            "Box pushing"
+          ]
+        },
+        {
+          "id": "pipe-puzzle",
+          "label": "Pipe puzzle",
+          "aliases": [
+            "Connect the pipes"
+          ]
+        },
+        {
+          "id": "connection-puzzle",
+          "label": "Connection puzzle",
+          "aliases": [
+            "Flow puzzle"
+          ]
+        },
+        {
+          "id": "pathfinding-puzzle",
+          "label": "Pathfinding puzzle"
+        },
+        {
+          "id": "maze-puzzle",
+          "label": "Maze puzzle",
+          "aliases": [
+            "Labyrinth puzzle"
+          ]
+        },
+        {
+          "id": "physics-puzzle",
+          "label": "Physics puzzle"
+        },
+        {
+          "id": "jigsaw",
+          "label": "Jigsaw puzzle"
+        },
+        {
+          "id": "memory-matching",
+          "label": "Memory matching",
+          "aliases": [
+            "Concentration",
+            "Pairs"
+          ]
+        },
+        {
+          "id": "lights-out",
+          "label": "Lights Out / toggle puzzle"
+        },
+        {
+          "id": "peg-solitaire",
+          "label": "Peg solitaire"
+        },
+        {
+          "id": "spatial-puzzle",
+          "label": "Spatial / rotation puzzle"
+        },
+        {
+          "id": "programming-puzzle",
+          "label": "Programming / circuit puzzle"
+        },
+        {
+          "id": "deduction-puzzle",
+          "label": "Deduction puzzle",
+          "aliases": [
+            "Mastermind-like"
+          ]
+        },
+        {
+          "id": "riddle",
+          "label": "Riddle game"
+        },
+        {
+          "id": "picture-difference",
+          "label": "Spot the difference"
+        },
+        {
+          "id": "sorting-puzzle",
+          "label": "Sorting puzzle"
+        },
+        {
+          "id": "merge-puzzle",
+          "label": "Merge puzzle"
+        },
+        {
+          "id": "word-guessing",
+          "label": "Word guessing",
+          "aliases": [
+            "Hangman-like"
+          ]
+        },
+        {
+          "id": "timed-puzzle",
+          "label": "Timed puzzle"
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "label": "Board, tabletop & tile games",
+      "genres": [
+        {
+          "id": "board-game",
+          "label": "Board game",
+          "aliases": [
+            "Tabletop game"
+          ]
+        },
+        {
+          "id": "chess",
+          "label": "Chess"
+        },
+        {
+          "id": "checkers",
+          "label": "Checkers / draughts"
+        },
+        {
+          "id": "go",
+          "label": "Go",
+          "aliases": [
+            "Weiqi",
+            "Baduk"
+          ]
+        },
+        {
+          "id": "reversi",
+          "label": "Reversi",
+          "aliases": [
+            "Othello"
+          ]
+        },
+        {
+          "id": "backgammon",
+          "label": "Backgammon"
+        },
+        {
+          "id": "shogi",
+          "label": "Shogi"
+        },
+        {
+          "id": "xiangqi",
+          "label": "Xiangqi",
+          "aliases": [
+            "Chinese chess"
+          ]
+        },
+        {
+          "id": "janggi",
+          "label": "Janggi",
+          "aliases": [
+            "Korean chess"
+          ]
+        },
+        {
+          "id": "gomoku",
+          "label": "Gomoku",
+          "aliases": [
+            "Five in a row"
+          ]
+        },
+        {
+          "id": "connect-four",
+          "label": "Connect four"
+        },
+        {
+          "id": "tic-tac-toe",
+          "label": "Tic-tac-toe",
+          "aliases": [
+            "Noughts and crosses"
+          ]
+        },
+        {
+          "id": "mancala",
+          "label": "Mancala"
+        },
+        {
+          "id": "nine-mens-morris",
+          "label": "Nine men's morris"
+        },
+        {
+          "id": "ludo",
+          "label": "Ludo / Pachisi"
+        },
+        {
+          "id": "dominoes",
+          "label": "Dominoes"
+        },
+        {
+          "id": "mahjong",
+          "label": "Mahjong"
+        },
+        {
+          "id": "mahjong-solitaire",
+          "label": "Mahjong solitaire",
+          "aliases": [
+            "Shanghai"
+          ]
+        },
+        {
+          "id": "dice-game",
+          "label": "Dice game",
+          "aliases": [
+            "Yahtzee-like"
+          ]
+        },
+        {
+          "id": "tabletop-rpg",
+          "label": "Digital tabletop RPG"
+        },
+        {
+          "id": "board-strategy",
+          "label": "Strategic board game"
+        },
+        {
+          "id": "party-board-game",
+          "label": "Party board game"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "label": "Card games & casino simulations",
+      "genres": [
+        {
+          "id": "card-game",
+          "label": "Card game"
+        },
+        {
+          "id": "solitaire",
+          "label": "Solitaire",
+          "aliases": [
+            "Patience",
+            "Klondike",
+            "FreeCell",
+            "Spider solitaire"
+          ]
+        },
+        {
+          "id": "trick-taking",
+          "label": "Trick-taking card game",
+          "aliases": [
+            "Bridge",
+            "Hearts",
+            "Spades"
+          ]
+        },
+        {
+          "id": "shedding-cards",
+          "label": "Shedding card game",
+          "aliases": [
+            "Crazy Eights",
+            "Uno-like"
+          ]
+        },
+        {
+          "id": "rummy",
+          "label": "Rummy"
+        },
+        {
+          "id": "hanafuda",
+          "label": "Hanafuda",
+          "aliases": [
+            "Koi-Koi"
+          ]
+        },
+        {
+          "id": "collectible-card-game",
+          "label": "Collectible / trading card game",
+          "aliases": [
+            "CCG",
+            "TCG"
+          ]
+        },
+        {
+          "id": "deckbuilder",
+          "label": "Deckbuilding",
+          "aliases": [
+            "Deck-building game"
+          ]
+        },
+        {
+          "id": "roguelike-deckbuilder",
+          "label": "Roguelike deckbuilder"
+        },
+        {
+          "id": "card-battler",
+          "label": "Card battler"
+        },
+        {
+          "id": "poker-sim",
+          "label": "Poker simulation"
+        },
+        {
+          "id": "blackjack-sim",
+          "label": "Blackjack simulation"
+        },
+        {
+          "id": "casino-sim",
+          "label": "Casino simulation"
+        },
+        {
+          "id": "slot-sim",
+          "label": "Slot machine simulation"
+        },
+        {
+          "id": "pachinko",
+          "label": "Pachinko simulation"
+        },
+        {
+          "id": "lottery-sim",
+          "label": "Lottery simulation"
+        }
+      ]
+    },
+    {
+      "id": "arcade",
+      "label": "Arcade, LCD & score attack",
+      "genres": [
+        {
+          "id": "arcade-game",
+          "label": "Arcade game",
+          "aliases": [
+            "Score attack"
+          ]
+        },
+        {
+          "id": "brick-breaker",
+          "label": "Brick breaker",
+          "aliases": [
+            "Breakout-like",
+            "Arkanoid-like"
+          ]
+        },
+        {
+          "id": "snake",
+          "label": "Snake / growing trail"
+        },
+        {
+          "id": "maze-chase",
+          "label": "Maze chase",
+          "aliases": [
+            "Pac-Man-like"
+          ]
+        },
+        {
+          "id": "pinball",
+          "label": "Pinball"
+        },
+        {
+          "id": "pong",
+          "label": "Paddle and ball",
+          "aliases": [
+            "Pong-like"
+          ]
+        },
+        {
+          "id": "catch-and-dodge",
+          "label": "Catch and dodge",
+          "aliases": [
+            "LCD catch game"
+          ]
+        },
+        {
+          "id": "dodge-survival",
+          "label": "Dodge and survive"
+        },
+        {
+          "id": "whack-a-mole",
+          "label": "Whack-a-mole"
+        },
+        {
+          "id": "endless-jumper",
+          "label": "Endless jumper"
+        },
+        {
+          "id": "one-button-arcade",
+          "label": "One-button arcade"
+        },
+        {
+          "id": "reaction-timing",
+          "label": "Reaction / timing game"
+        },
+        {
+          "id": "stacking",
+          "label": "Stacking / balance game"
+        },
+        {
+          "id": "line-drawing",
+          "label": "Line-drawing game"
+        },
+        {
+          "id": "slingshot-arcade",
+          "label": "Slingshot game"
+        },
+        {
+          "id": "balloon-pop",
+          "label": "Balloon / target popping"
+        },
+        {
+          "id": "air-hockey",
+          "label": "Air hockey"
+        },
+        {
+          "id": "skee-ball",
+          "label": "Skee-ball"
+        },
+        {
+          "id": "electronic-memory",
+          "label": "Electronic sequence memory",
+          "aliases": [
+            "Simon-like"
+          ]
+        },
+        {
+          "id": "mini-game",
+          "label": "Mini-game"
+        },
+        {
+          "id": "mini-game-collection",
+          "label": "Mini-game collection"
+        },
+        {
+          "id": "party-game",
+          "label": "Party game"
+        }
+      ]
+    },
+    {
+      "id": "rhythm",
+      "label": "Music & rhythm",
+      "genres": [
+        {
+          "id": "rhythm-game",
+          "label": "Rhythm game",
+          "aliases": [
+            "Music game"
+          ]
+        },
+        {
+          "id": "rhythm-tap",
+          "label": "Tap rhythm"
+        },
+        {
+          "id": "rhythm-dance",
+          "label": "Dance rhythm"
+        },
+        {
+          "id": "rhythm-instrument",
+          "label": "Instrument performance rhythm"
+        },
+        {
+          "id": "rhythm-action",
+          "label": "Rhythm action"
+        },
+        {
+          "id": "music-quiz",
+          "label": "Music quiz"
+        },
+        {
+          "id": "music-creation",
+          "label": "Music creation game"
+        },
+        {
+          "id": "karaoke",
+          "label": "Karaoke / singing game"
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "label": "Virtual life, pets & casual",
+      "genres": [
+        {
+          "id": "virtual-pet",
+          "label": "Virtual pet",
+          "aliases": [
+            "Digital pet",
+            "Tamagotchi-like"
+          ]
+        },
+        {
+          "id": "pet-care",
+          "label": "Pet care"
+        },
+        {
+          "id": "pet-training",
+          "label": "Pet training"
+        },
+        {
+          "id": "creature-breeding",
+          "label": "Creature breeding"
+        },
+        {
+          "id": "dress-up",
+          "label": "Dress-up",
+          "aliases": [
+            "Fashion game"
+          ]
+        },
+        {
+          "id": "makeover",
+          "label": "Makeover / styling"
+        },
+        {
+          "id": "decoration",
+          "label": "Decoration / interior design"
+        },
+        {
+          "id": "garden-care",
+          "label": "Garden care"
+        },
+        {
+          "id": "collecting-game",
+          "label": "Collecting game"
+        },
+        {
+          "id": "virtual-life",
+          "label": "Virtual life / avatar world"
+        },
+        {
+          "id": "cooking-casual",
+          "label": "Casual cooking"
+        },
+        {
+          "id": "casual-game",
+          "label": "Casual game"
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "label": "Educational, creative & exercise",
+      "genres": [
+        {
+          "id": "educational-game",
+          "label": "Educational game",
+          "aliases": [
+            "Edutainment"
+          ]
+        },
+        {
+          "id": "quiz-trivia",
+          "label": "Quiz / trivia"
+        },
+        {
+          "id": "language-learning",
+          "label": "Language-learning game"
+        },
+        {
+          "id": "math-learning",
+          "label": "Arithmetic learning"
+        },
+        {
+          "id": "typing-game",
+          "label": "Typing game"
+        },
+        {
+          "id": "brain-training",
+          "label": "Brain training"
+        },
+        {
+          "id": "memory-training",
+          "label": "Memory training"
+        },
+        {
+          "id": "drawing-coloring",
+          "label": "Drawing / coloring game"
+        },
+        {
+          "id": "creative-play",
+          "label": "Creative play"
+        },
+        {
+          "id": "programming-game",
+          "label": "Learn-to-code game"
+        },
+        {
+          "id": "science-learning",
+          "label": "Science learning"
+        },
+        {
+          "id": "geography-learning",
+          "label": "Geography learning"
+        },
+        {
+          "id": "history-learning",
+          "label": "History learning"
+        },
+        {
+          "id": "early-learning",
+          "label": "Early-learning game"
+        },
+        {
+          "id": "fitness-game",
+          "label": "Fitness / exercise game"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Other game forms",
+      "genres": [
+        {
+          "id": "sandbox-game",
+          "label": "Sandbox game"
+        },
+        {
+          "id": "alternate-reality",
+          "label": "Alternate reality game",
+          "aliases": [
+            "ARG"
+          ]
+        },
+        {
+          "id": "location-based",
+          "label": "Location-based game",
+          "aliases": [
+            "GPS game"
+          ]
+        },
+        {
+          "id": "augmented-reality",
+          "label": "Augmented reality game",
+          "aliases": [
+            "AR game"
+          ]
+        },
+        {
+          "id": "digital-toy",
+          "label": "Interactive digital toy"
+        },
+        {
+          "id": "experimental-game",
+          "label": "Experimental game"
+        },
+        {
+          "id": "other-genre",
+          "label": "Other known genre"
+        }
+      ]
+    }
+  ]
+}
