@@ -12,10 +12,10 @@ Explore the illustrated device gallery, import your own games and play using a t
 | Public ARM64 | Combined ARM64 tester | Development roadmap |
 | :---: | :---: | :---: |
 | **59 platforms** | **90 platforms** | **96 planned platforms** |
-| 0.9.0 Beta 6 | Experimental development build | 6 remaining |
+| 1.0.0 RC 1 | Experimental development build | 6 remaining |
 <!-- release-summary:end -->
 
-Android 10 or newer. A separate 32-bit ARMv7 edition supports Java ME and Mophun. AbyssME is still in beta; platform integration does not imply compatibility with every game.
+Android 10 or newer. A separate 32-bit ARMv7 edition supports Java ME and Mophun. AbyssME 1.0 is at the release candidate stage. Compatibility varies by game.
 
 <p align="center">
   <img src="screenshots/development/2026-12-04-nspire/platforms.png" width="48%" alt="Platform gallery with BlackBerry 10, Tiny Arcade, calculators and Motorola phones">
@@ -24,11 +24,11 @@ Android 10 or newer. A separate 32-bit ARMv7 edition supports Java ME and Mophun
 
 *Development captures from the Retroid Pocket Classic, December 4, 2026.*
 
-[**Watch the tour of all 90 tester platforms**](screenshots/releases/v0.9.0-beta.5/platform-library-90.mp4)
+[**Watch the Retroid walkthrough**](screenshots/releases/v0.9.0-beta.7/retroid-pocket-classic-tour.mp4) · 3 min 12 s, including the separate 90-platform tester library
 
 ## Download
 
-Get official signed APKs from the [AbyssTail project page](https://abysstail.art/en/projects/abyssme) or [GitHub Releases](https://github.com/EriArk/JavaEmulator/releases).
+Download [AbyssME 1.0.0 RC 1](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1) or open **Archive → App updates → Check now** in Beta 6.
 
 | Edition | Included platforms | Requirements |
 | --- | --- | --- |
@@ -38,11 +38,13 @@ Get official signed APKs from the [AbyssTail project page](https://abysstail.art
 
 For the combined tester and feedback, join the [AbyssME Discord](https://abysstail.art/discord). Tester availability is separate from the public release: several engines still need compatibility, stability or redistribution work before wider release.
 
-**Bring your own games and system files.** AbyssME does not bundle commercial games, proprietary firmware, BIOS or ROM images. Some platforms require additional matching system files.
+**Games and system files.** Import your own games or download compatible homebrew and demos from the Archive. Archive games are installed on demand. AbyssME does not bundle commercial games, proprietary firmware, BIOS or ROM images. Some platforms require additional matching system files.
 
-[Release notes](docs/releases/v0.9.0-beta.6.md) · [Current status and testing evidence](docs/PROJECT_STATUS.md) · [Changelog](CHANGELOG.md)
+[Release notes](docs/releases/v1.0.0-rc.1.md) · [Current status and testing evidence](docs/PROJECT_STATUS.md) · [Changelog](CHANGELOG.md)
 
 ## Explore the museum
+
+In Modern, explore nine halls or choose one of 36 illustrated guided tours. Open an exhibit and select **Games** to find compatible titles. Try the Nokia 6230 exhibit for Retro Snake. The Archive can receive new games and Museum material independently of app updates.
 
 The platform gallery is a collection of illustrated devices, not a list of technical core names. Select a device to open its library. Turn on **Show platforms without games** to discover more systems, even before importing anything.
 
@@ -159,7 +161,7 @@ For developers, the ordinary debug build includes Java ME and Mophun:
 ./gradlew :app:assembleFdroidDebug
 ```
 
-The combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. See the [current release build instructions](docs/releases/v0.9.0-beta.6.md#build-materials), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation](engines/symbian/DISTRIBUTION.md). A local probe or a compiled module is not equivalent to a released engine.
+The combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. See the [current release build instructions](docs/releases/v1.0.0-rc.1.md#build-materials), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation](engines/symbian/DISTRIBUTION.md). A local probe or a compiled module is not equivalent to a released engine.
 
 ## Credits and licensing
 

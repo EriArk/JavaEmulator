@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## 1.0.0 RC 1 (2026-12-13)
+
+**GitHub prerelease.** [Build 341](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1) has two public APKs. ARM64 includes 59 platforms and ARMv7 includes Java ME and Mophun. Public catalogue revision 14 offers both updates, with the same on-demand games as revision 13. The private 90-platform tester remains separate. [Verification and scope](checks/2026-12-13-rc1.md)
+
 ## Beta 7 candidates (2026-12-13)
 
 **Unreleased.** [Local builds and checks](checks/2026-12-13-beta7-candidates.md)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 13,
+  "version": 14,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -1498,26 +1498,26 @@
       "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
       "abi": "arm64-v8a",
       "minSdk": 29,
-      "versionCode": 339,
-      "version": "0.9.0-beta.6",
+      "versionCode": 341,
+      "version": "1.0.0-rc.1",
       "channel": "public",
-      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.6/AbyssME-0.9.0-beta.6.apk",
-      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.6",
-      "size": 157408563,
-      "sha256": "be3827e7b2f33427c1699537339651325985ed1e13f2251353382f1f3976c7fd"
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.1/AbyssME-1.0.0-rc.1.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1",
+      "size": 157276000,
+      "sha256": "a84f87ef19d92095bc55974986fe6ce010f2ce15d1454068162225e31214649b"
     },
     {
       "package": "io.github.eriark.abyssme",
       "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
       "abi": "armeabi-v7a",
       "minSdk": 29,
-      "versionCode": 339,
-      "version": "0.9.0-beta.6",
+      "versionCode": 341,
+      "version": "1.0.0-rc.1",
       "channel": "public",
-      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v0.9.0-beta.6/AbyssME-0.9.0-beta.6-armv7.apk",
-      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v0.9.0-beta.6",
-      "size": 23703017,
-      "sha256": "c39c8488a9c40cbbd24c239d9a6643f0bf22cba4431456b3b5529c367c67839c"
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.1/AbyssME-1.0.0-rc.1-armv7.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1",
+      "size": 23558166,
+      "sha256": "05b47092dd1a2776e90613b3916aaf910a2a4530c7358824017dc2a2af76f841"
     }
   ],
   "systemResources": [

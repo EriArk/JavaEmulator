@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-13 — AbyssME 1.0.0 RC 1
+
+**GitHub prerelease.** [Build 341](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1) brings the illustrated tours, on-demand game downloads, interface themes and controller refinements below to both public editions. Update offers are live in public catalogue revision 14. The 90-platform APK is a separate private build. [Release notes](docs/releases/v1.0.0-rc.1.md) · [Checks](docs/checks/2026-12-13-rc1.md)
+
 ## 2026-12-13 — Beta 7 candidates
 
 - **Public source.** Set 0.9.0 Beta 7 (340). Production verification now
