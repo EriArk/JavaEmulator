@@ -18,11 +18,18 @@ def encode(data):
 
 
 def check_catalogue(catalogue):
+    taxonomy = Path(__file__).resolve().parents[2] / "design-concepts/game-genre-taxonomy.json"
+    ids = [tag["id"] for group in json.loads(taxonomy.read_bytes())["groups"] for tag in [group, *group["genres"]]]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate genre ID")
     if catalogue.get("schemaVersion") != 1 or type(catalogue.get("version")) is not int or catalogue["version"] < 1:
         raise ValueError("Unsupported catalogue schema or revision")
     seen = set()
     for game in catalogue['games']:
         package = game['id']
+        tags = game.get('genres')
+        if not isinstance(tags, list) or not tags or len(set(tags)) != len(tags) or not set(tags).issubset(ids):
+            raise ValueError(f'{package}: review genre IDs before signing')
         if package in seen or not re.fullmatch(r'[a-z0-9]+(?:[.-][a-z0-9]+)*', package):
             raise ValueError(f'Invalid or duplicate package {package}')
         seen.add(package)

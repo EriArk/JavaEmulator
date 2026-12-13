@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-13 — Genre search and editing (#189)
+
+**Public source.** Added localized search and multi-select filters across the Library, Archive and Museum games. In Modern and Classic, players can edit a game's genres offline, keep an empty selection or return to automatic suggestions. Library backups preserve the choices. Looking up missing genres across a collection requires confirmation.
+
+**Deployed.** Signed catalogue revision 15 adds genres to 45 editions. The card service reuses confirmed records and cached reviews. See [checks and availability](docs/checks/2026-12-13-genres.md).
+
 ## 2026-12-13 — AbyssME 1.0.0 RC 1
 
 **Website downloads.** Removed the tester download and promotional labels from the website. All 90 exhibits remain available to browse. [Checks](docs/checks/2026-12-13-rc1.md#public-downloads-only)

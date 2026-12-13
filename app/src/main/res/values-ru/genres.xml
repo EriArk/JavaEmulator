@@ -1,0 +1,16 @@
+<resources>
+    <string name="genre_label">Жанры</string>
+    <string name="genre_edit">Изменить жанры</string>
+    <string name="genre_any">Любой из выбранных жанров</string>
+    <string name="genre_unknown">Без жанра</string>
+    <string name="genre_auto">Автоматически</string>
+    <string name="genre_reset">Вернуть автоматические</string>
+    <string name="genre_batch">Найти недостающие жанры</string>
+    <string name="genre_run">Найти жанры для игр без меток в сети?</string>
+    <string name="genre_finished">Обновлено %1$d из %2$d</string>
+    <string name="genre_source">Источник</string>
+    <string name="genre_curated">Проверено</string>
+    <string name="genre_inferred">По описанию</string>
+    <string name="genre_manual">Вручную</string>
+    <string name="genre_filter">Применить</string>
+</resources>

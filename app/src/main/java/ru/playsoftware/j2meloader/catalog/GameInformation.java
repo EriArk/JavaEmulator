@@ -41,7 +41,7 @@ public final class GameInformation {
             default:return context.getString(ru.playsoftware.j2meloader.R.string.game_info_java,version,vendor,platformName(item));
         }
     }
-    static org.json.JSONObject archiveQuery(android.content.Context c, AppItem item) {
+    public static org.json.JSONObject archiveQuery(android.content.Context c, AppItem item) {
         org.json.JSONObject data = new org.json.JSONObject();
         int platform = ru.playsoftware.j2meloader.applist.LibraryQuery.platform(item);
         String title = item.getTitle();

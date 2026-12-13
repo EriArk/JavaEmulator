@@ -1,0 +1,16 @@
+<resources>
+    <string name="genre_label">ジャンル</string>
+    <string name="genre_edit">ジャンルを編集</string>
+    <string name="genre_any">選択したいずれかのジャンル</string>
+    <string name="genre_unknown">未分類</string>
+    <string name="genre_auto">自動</string>
+    <string name="genre_reset">自動設定に戻す</string>
+    <string name="genre_batch">未分類のジャンルを検索</string>
+    <string name="genre_run">未分類のゲームをオンラインで検索しますか？</string>
+    <string name="genre_finished">%2$d 件中 %1$d 件更新</string>
+    <string name="genre_source">出典</string>
+    <string name="genre_curated">確認済み</string>
+    <string name="genre_inferred">推定</string>
+    <string name="genre_manual">手動</string>
+    <string name="genre_filter">適用</string>
+</resources>

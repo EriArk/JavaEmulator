@@ -23,6 +23,10 @@ public final class LibraryArchive {
     private long bytes;
     private int files;
 
+    private ru.playsoftware.j2meloader.applist.GameGenres genres;
+    LibraryArchive(AtomicBoolean cancelled, android.content.Context context) {
+        this(cancelled); genres = ru.playsoftware.j2meloader.applist.GameGenres.get(context);
+    }
     public LibraryArchive(AtomicBoolean cancelled) { this.cancelled = cancelled; }
 
     interface Destination { OutputStream open() throws IOException; }
@@ -74,6 +78,7 @@ public final class LibraryArchive {
                 info.addProperty("favorite", game.isFavorite());
                 info.addProperty("playCount", game.getPlayCount());
                 info.addProperty("lastPlayedAt", game.getLastPlayedAt());
+                if (genres != null) genres.backup(info,game,null);
                 catalog.add(id, info);
                 for (String dir : new String[]{"converted", "data", "configs"})
                     pack(root, new File(root, dir + "/" + id), zip, hashes, 0);
@@ -82,6 +87,11 @@ public final class LibraryArchive {
             List<HandheldBackup> handhelds = HandheldBackup.list(root);
             if (!handhelds.isEmpty()) manifest.addProperty("version", 2);
             for (HandheldBackup card : handhelds) {
+                if (genres != null) {
+                    JsonObject info = new JsonObject();
+                    genres.backup(info,null,card.engine + "/" + card.id);
+                    if (info.size() > 0) catalog.add(card.card(),info);
+                }
                 pack(root, new File(root, card.card()), zip, hashes, 0);
                 pack(root, new File(root, card.data()), zip, hashes, 0);
                 pack(root, new File(root, card.config()), zip, hashes, 0);

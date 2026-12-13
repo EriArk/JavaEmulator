@@ -40,6 +40,8 @@ import ru.playsoftware.j2meloader.ui.AppPalette;
 public final class GameArchiveSection extends LinearLayout {
     private static final ExecutorService NETWORK = Executors.newFixedThreadPool(2);
     private static final long DAY = 86_400_000L;
+    private AppItem game;
+    private Runnable onTags;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final JSONObject query;
     private final String endpoint, key;
@@ -54,12 +56,16 @@ public final class GameArchiveSection extends LinearLayout {
     private final Runnable slow = () -> slowMessage();
     private final Runnable timeout = () -> failed(R.string.archive_timeout);
 
-    public static void show(GameMenuDialog dialog, AppItem item) {
+    public static void show(GameMenuDialog dialog, AppItem item) { show(dialog,item,null); }
+    public static void show(GameMenuDialog dialog, AppItem item, Runnable onTags) {
         Context c = dialog.getContext();
         dialog.message(GameInformation.describe(c, item));
         GameArchiveSection section = new GameArchiveSection(c, GameInformation.archiveQuery(c, item), BuildConfig.GAME_ARCHIVE_URL);
         // Keep the description in view when the saved card is rendered synchronously.
         if (section.enabled() || section.prefs.contains(section.key)) dialog.focusPageHeader();
+        section.game = item;
+        section.onTags = onTags;
+        if (onTags != null) onTags.run();
         dialog.addSection(section);
         if (!section.endpoint.isEmpty()) {
             dialog.message(c.getString(R.string.archive_disclosure));
@@ -102,7 +108,7 @@ public final class GameArchiveSection extends LinearLayout {
         addView(retry);
     }
 
-    static String cacheKey(String identity) {
+    public static String cacheKey(String identity) {
         try {
             byte[] bytes = MessageDigest.getInstance("SHA-256").digest(identity.getBytes(StandardCharsets.UTF_8));
             return android.util.Base64.encodeToString(bytes, android.util.Base64.URL_SAFE | android.util.Base64.NO_WRAP);
@@ -197,6 +203,8 @@ public final class GameArchiveSection extends LinearLayout {
         String title = card.getString("title");
         if (!query.optString("language").equals(card.getString("language")) || sources.length() == 0)
             throw new JSONException("Incomplete archive response");
+        if (game != null) ru.playsoftware.j2meloader.applist.GameGenres.get(getContext()).remember(game,card);
+        if (onTags != null) onTags.run();
         record.removeAllViews();
         addText(title, 21);
         if (!card.optString("summary").isEmpty()) addText(card.optString("summary"), 16);
@@ -204,6 +212,7 @@ public final class GameArchiveSection extends LinearLayout {
         String[] names = getResources().getStringArray(R.array.archive_fields);
         for (int i = 0; i < keys.length; i++) {
             String value = fields.optString(keys[i]);
+            if (onTags != null && "genre".equals(keys[i])) continue;
             addText(names[i] + " · " + (value.isEmpty() ? getContext().getString(R.string.game_info_missing) : value), 14);
         }
         addText(card.optString("attribution") + " · " + card.optString("updated"), 13);
@@ -228,7 +237,7 @@ public final class GameArchiveSection extends LinearLayout {
     }
 
     private static final class Busy extends IOException {}
-    static JSONObject retrieve(String endpoint, JSONObject query) throws IOException, JSONException {
+    public static JSONObject retrieve(String endpoint, JSONObject query) throws IOException, JSONException {
         HttpURLConnection conn = (HttpURLConnection)new URL(endpoint).openConnection();
         try {
             conn.setConnectTimeout(4500); conn.setReadTimeout(16000);

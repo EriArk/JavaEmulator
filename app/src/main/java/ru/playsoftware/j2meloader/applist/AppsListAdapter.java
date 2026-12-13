@@ -56,7 +56,14 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 	private List<AppItem> list = new ArrayList<>();
 	private List<AppItem> filteredList = new ArrayList<>();
 	private final AppFilter appFilter = new AppFilter();
-	private String filterConstraint = "";
+	private GameGenres genres;
+    private java.util.Set<String> genreFilter = java.util.Collections.emptySet();
+    synchronized void genres(GameGenres index, java.util.Set<String> tags) {
+        genres = index;
+        genreFilter = new java.util.HashSet<>(tags);
+        setSearchQuery(filterConstraint);
+    }
+    private String filterConstraint = "";
 	private int displayMode = MODE_GALLERY;
 	private int category = CATEGORY_LIBRARY;
 	private int platform;
@@ -345,13 +352,17 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 			int requestedCategory, requestedPlatform, requestedGeneration;
 			String query;
 			long generation;
-			synchronized (AppsListAdapter.this) {
+            GameGenres index;
+            java.util.Set<String> tags;
+            synchronized (AppsListAdapter.this) {
 				source = new ArrayList<>(list);
+                index = genres;
+                tags = genreFilter;
 				requestedCategory = category; requestedPlatform = platform;
 				requestedGeneration = AppsListAdapter.this.generation;
 				query = filterConstraint; generation = filterGeneration;
 			}
-			List<AppItem> resultList = LibraryQuery.select(source, requestedCategory, requestedPlatform, requestedGeneration, query);
+			List<AppItem> resultList = LibraryQuery.select(source, requestedCategory, requestedPlatform, requestedGeneration, query, index, tags);
 			results.count = resultList.size();
 			results.values = new Snapshot(generation, resultList);
 			return results;

@@ -6,6 +6,8 @@ def assetRoot = layout.buildDirectory.dir('generated/packageCatalogue/assets')
 def prepareCatalogue = tasks.register('preparePackageCatalogue', Sync) {
     into(assetRoot)
     inputs.file(catalogue)
+    from(rootProject.file('design-concepts/game-genre-taxonomy.json')) { into 'archive' }
+    from(rootProject.file('archive/packages/genre-labels.json')) { into 'archive' }
     from(rootProject.files('archive/packages/catalogue-key.der', 'archive/packages/catalogue.signed.json')) { into 'archive' }
     from(resourceInventory) { into 'archive' }
     def reviewed = new groovy.json.JsonSlurper().parse(catalogue)

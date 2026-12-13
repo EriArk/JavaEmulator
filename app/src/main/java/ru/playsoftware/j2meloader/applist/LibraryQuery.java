@@ -68,6 +68,11 @@ public final class LibraryQuery {
         return classic && modern;
     }
     public static List<AppItem> select(List<AppItem> items, int category, int platform, int generation, String query) {
+        return select(items, category, platform, generation, query, null, java.util.Collections.emptySet());
+    }
+    static List<AppItem> select(List<AppItem> items, int category, int platform, int generation, String query,
+                                GameGenres genres, java.util.Set<String> selected) {
+        String genreQuery = genres == null ? "" : GameGenres.fold(query);
         String needle = query.trim().toLowerCase(Locale.ROOT);
         List<AppItem> result = new ArrayList<>();
         for (AppItem item : items) {
@@ -77,8 +82,12 @@ public final class LibraryQuery {
             if (platform == 4 && generation != 0 && generation(item) != generation) continue;
             String title = item.getTitle() == null ? "" : item.getTitle();
             String author = item.getAuthor() == null ? "" : item.getAuthor();
+            java.util.Set<String> tags = genres == null || (selected.isEmpty() && needle.isEmpty())
+                    ? java.util.Collections.emptySet() : genres.tags(item);
+            if (genres != null && !genres.matches(tags, selected)) continue;
             if (!needle.isEmpty() && !title.toLowerCase(Locale.ROOT).contains(needle)
-                    && !author.toLowerCase(Locale.ROOT).contains(needle)) continue;
+                    && !author.toLowerCase(Locale.ROOT).contains(needle)
+                    && (genres == null || !genres.search(tags, genreQuery))) continue;
             result.add(item);
         }
         if (category == AppsListAdapter.CATEGORY_RECENT)

@@ -1,0 +1,16 @@
+<resources>
+    <string name="genre_label">Genres</string>
+    <string name="genre_edit">Modifier les genres</string>
+    <string name="genre_any">Un des genres sélectionnés</string>
+    <string name="genre_unknown">Non classé</string>
+    <string name="genre_auto">Automatique</string>
+    <string name="genre_reset">Rétablir le choix automatique</string>
+    <string name="genre_batch">Trouver les genres manquants</string>
+    <string name="genre_run">Rechercher en ligne les jeux non classés ?</string>
+    <string name="genre_finished">%1$d sur %2$d mis à jour</string>
+    <string name="genre_source">Source</string>
+    <string name="genre_curated">Vérifié</string>
+    <string name="genre_inferred">Déduit</string>
+    <string name="genre_manual">Manuel</string>
+    <string name="genre_filter">Appliquer</string>
+</resources>

@@ -259,6 +259,33 @@ public class LibraryImporterTest {
 		} finally { ru.playsoftware.j2meloader.util.FileUtils.deleteDirectory(stage); }
 	}
 
+    @Test public void managedBackupRestoresEmptyOverrideAlongsideAutomaticTags() throws Exception {
+        String id = SourceIdentity.sha256(new File(source, "data/old-folder/sudoku.rms"));
+        String card = "spmp8000/packages/" + id + "/";
+        write(source,card+"card.properties","title=Fixture\n");
+        write(source,card+"content/game.bin","fixture");
+        String manual = "manual/external/spmp8000/"+id, automatic = "auto/external/spmp8000/"+id;
+        android.content.SharedPreferences prefs = context.getSharedPreferences("game-genres",0);
+        assertFalse(prefs.contains(manual) || prefs.contains(automatic));
+        File stage = null;
+        try {
+            prefs.edit().putString(manual,"[]").putString(automatic,"[\"snake\"]").commit();
+            LibraryArchive archive = new LibraryArchive(cancel,context);
+            java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
+            assertEquals(1,archive.write(source,java.util.Collections.emptyList(),output));
+            prefs.edit().remove(manual).remove(automatic).commit();
+            stage = archive.unpack(new java.io.ByteArrayInputStream(output.toByteArray()),context.getCacheDir());
+            LibraryImporter.Entry entry = importer.scanBackup(stage).entries.get(0);
+            assertNull(entry.problem);
+            importer.importEntry(entry);
+            assertEquals("[]",prefs.getString(manual,null));
+            assertEquals("[\"snake\"]",prefs.getString(automatic,null));
+        } finally {
+            prefs.edit().remove(manual).remove(automatic).commit();
+            if (stage != null) ru.playsoftware.j2meloader.util.FileUtils.deleteDirectory(stage);
+        }
+    }
+
 	@Test public void managedBackupRestoresCoverAndIconAlongsideGeneratedArt() throws Exception {
 		String id = String.format(java.util.Locale.ROOT,"%064x",17);
 		String card = "spmp8000/packages/" + id + "/";

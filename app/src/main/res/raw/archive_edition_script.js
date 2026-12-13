@@ -90,6 +90,11 @@ function renderMuseum(m) {
     platform.textContent = m.platform === m.device ? m.platform : m.platform+' · '+m.device;
   } else platform.removeAttribute('href');
   $('metadata').textContent=[m.version,m.size,m.license].join(' · ');
+  $('genres').replaceChildren(...(m.genres || []).map(tag => {
+    const link = destination('genre-' + tag.id);
+    link.textContent = tag.name;
+    return link;
+  }));
   $('description').textContent=m.description || '';
   $('art').src=m.cover || 'art/'+m.art;
   $('license').textContent=m.licenseLabel;

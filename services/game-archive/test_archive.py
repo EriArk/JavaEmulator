@@ -149,5 +149,65 @@ class ArchiveTests(unittest.TestCase):
             self.assertTrue(other["summary"].startswith("Тестовая"))
             self.assertEqual([rec["source"]],other["sources"])
 
+
+class GenreTests(unittest.TestCase):
+    setUp = ArchiveTests.setUp
+
+    def test_cache_migration_and_corrections(self):
+        rec = example()
+        rec["fields"]["genre"] = [{"en": "Puzzle video game"}, {"en": "FPS"}]
+        key = server.digest(["card-editorial-2", rec, "Palm OS", "en"])
+        server.cached(key, lambda: {"summary": "Already reviewed"}, lambda _: 120)
+        with patch.object(server,"lookup",return_value=rec) as lookup, patch.object(server,"ask_model") as ai:
+            self.assertEqual(["puzzle-game","first-person-shooter"],server.archive(query())["genres"])
+            self.assertEqual("Already reviewed",server.archive(query())["summary"])
+            (server.OVERRIDES / "Q100.json").write_text('{"genres":["snake","arcade"]}')
+            self.assertEqual(["snake","arcade"],server.archive(query(language="de"))["genres"])
+            lookup.assert_called_once()
+            ai.assert_not_called()
+
+    def test_evidence_and_budget(self):
+        from genres import classify
+        rec = example()
+        quote = "push crates onto marked tiles"
+        text = "In each room the player must push crates onto marked tiles to unlock the door."
+        def good(*_):
+            return {"tags":["sokoban"],"quote":quote}
+        self.assertEqual("inferred", classify(rec,text,good)["genreSource"])
+        for bad in ({"tags":["invented"],"quote":quote},{"tags":["snake"],"quote":"not in the evidence"},
+                    {"tags":["snake"]}, {"tags":[{}],"quote":quote}):
+            self.assertFalse(classify(rec,text,lambda *_:bad)["genres"])
+        self.assertFalse(classify({"status":"ambiguous"},text,good)["genres"])
+        self.assertFalse(classify(dict(rec,multiple_platforms=True),text,good)["genres"])
+        self.assertFalse(classify(rec,"",good)["genres"])
+        with patch.dict(os.environ,ARCHIVE_AI="1",OPENAI_API_KEY="test",ARCHIVE_MONTHLY_MICROUSD="0"), \
+             patch.object(server,"reserve",wraps=server.reserve) as reserve, patch("urllib.request.urlopen") as network:
+            self.assertFalse(classify(rec,text,server.ask_model)["genres"])
+            reserve.assert_called_once()
+            network.assert_not_called()
+
+    def test_taxonomy(self):
+        import genres
+        self.assertEqual(17,len(genres.groups))
+        self.assertEqual(337,len(genres.labels))
+        for group in genres.groups:
+            for child in group["genres"]:
+                self.assertEqual(group["id"],genres.parents[child["id"]])
+                for alias in child.get("aliases",[]):
+                    # A short alias may also be the parent ID (RPG).
+                    resolved = genres.aliases[genres.normalize(alias)]
+                    self.assertIn(resolved,[child["id"],group["id"]])
+        self.assertEqual("shooters",genres.parents[genres.aliases["fps"]])
+        self.assertEqual("puzzle-game", genres.classify(dict(example(),genreIds=["Q54767"]),"",None)["genres"][0])
+        root = Path(__file__).resolve().parents[2]/"archive/packages"
+        localized = json.loads((root/"genre-labels.json").read_bytes())
+        self.assertEqual(set(localized),set(wikidata.LANGS)-{"en"})
+        for words in localized.values():
+            self.assertEqual(set(genres.labels),set(words))
+            self.assertTrue(all(name.strip() for label in words.values() for name in label.split(";")))
+        for game in json.loads((root/"baseline.json").read_bytes())["games"]:
+            self.assertTrue(game["genres"] and set(game["genres"]) <= set(genres.labels))
+
+
 if __name__ == "__main__":
     unittest.main()

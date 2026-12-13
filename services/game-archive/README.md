@@ -13,3 +13,29 @@ SQLite shares each resolved identity and localized result between clients. Posit
 Wikimedia lookups work without an OpenAI key. When enabled, OpenAI can resolve a short list of source-backed candidates and select summary excerpts. An invalid or inconclusive selection leaves the match ambiguous. The deployed systemd service reads optional settings from the service account’s private `~/.config/abyssme/game-archive.env` on restart. To enable it, configure `ARCHIVE_AI=1`, a server-only `OPENAI_API_KEY`, and a monthly allowance in `ARCHIVE_MONTHLY_MICROUSD` (one million units per US dollar). The server reserves 100,000 units per attempt in SQLite. Reservations are conservative spending controls, not billing measurements. Missing configuration, exhausted allowance and invalid model output fall back to the source summary.
 
 Run the backend checks with `python3 -m unittest discover -s services/game-archive` from the repository root. Android's GameArchiveLoadingTest exercises the shared template against a delayed test endpoint.
+
+## Genre metadata
+
+A found schema 1 card also carries `genres` (an array of stable IDs) and
+`genreSource` (`curated`, `source`, `inferred` or `unknown`). Missing and
+ambiguous lookups retain their existing status. An empty list has no implicit
+“other” tag. Deploy `genres.py` and the unchanged
+[`game-genre-taxonomy.json`](../../design-concepts/game-genre-taxonomy.json)
+beside `server.py`. The source tree uses that same file directly.
+
+A correction for a confirmed record can set `"genres": ["sokoban", "logic-puzzle"]`
+or an empty list. Otherwise the server checks Wikidata P136 identifiers and
+exact labels/aliases, including labels saved before the ID field existed.
+Only when those fail can the existing optional model choose canonical IDs
+from a sourced description or cached excerpt for a confirmed single-platform
+record. The answer must include a verbatim excerpt. This check validates the
+quotation, not the accuracy of the model's interpretation. The genre cache
+shares confirmed records across languages without invalidating cached reviews.
+The same request size cap, AI switch and spending reservations apply.
+
+Android keeps manual choices locally, including an explicit empty override.
+The filter reads local data. Only an explicit batch request with online game
+information enabled can scan a collection for missing reviews. Requests use
+the ordinary five-field card query. The client checks saved cards, deduplicates
+queries within the job, spaces requests by at least 2.2 seconds and retries
+transport failures twice with backoff. Cancellation stops subsequent lookups.

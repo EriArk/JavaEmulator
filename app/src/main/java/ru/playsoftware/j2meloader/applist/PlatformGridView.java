@@ -31,6 +31,34 @@ public final class PlatformGridView extends LinearLayout {
     private final ScrollView scroll;
     private final GridLayout grid;
     private final EditText search;
+    private final LinearLayout searchRow;
+    private final Button genreButton;
+    private final java.util.Set<String> selected = new java.util.LinkedHashSet<>();
+    void browseGenre(String id) {
+        if (!isSearching()) setSearching(true);
+        search.setText("");
+        selected.clear(); selected.add(id);
+        GenrePicker.label(genreButton, selected);
+        refresh(); focusCollection();
+    }
+    void genresChanged() { refresh(); }
+    private void applyGenreFilter() { refresh(); if (!matches.isEmpty()) focusCollection(); }
+    java.util.ArrayList<String> genreSelection() { return new java.util.ArrayList<>(selected); }
+    void restoreGenres(java.util.ArrayList<String> ids) {
+        if (ids == null) return;
+        selected.clear();
+        selected.addAll(ids);
+        GenrePicker.label(genreButton,selected);
+        refresh();
+    }
+    void actions(Consumer<AppItem> open) {
+        results.setOnItemLongClickListener((parent,row,pos,id) -> {
+            open.accept(matches.getItem(pos)); return true;
+        });
+    }
+    AppItem focusedResult() {
+        return isSearching() && results.hasFocus() ? (AppItem) results.getSelectedItem() : null;
+    }
     private final ListView results;
     private final TextView empty;
     private final ArrayAdapter<AppItem> matches;
@@ -68,7 +96,12 @@ public final class PlatformGridView extends LinearLayout {
                 | android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN);
         search.setHint(R.string.search_all_games);
         search.setPadding(dp(14), 0, dp(12), 0);
-        addView(search, new LayoutParams(-1, dp(48)));
+        searchRow = new LinearLayout(context);
+        searchRow.addView(search,new LayoutParams(0,dp(48),1));
+        genreButton = GenrePicker.filter(context,selected,this::applyGenreFilter, () ->
+                new GenreBatch(context,LibraryQuery.select(games,collectionCategory,0,""),this::refresh));
+        searchRow.addView(genreButton);
+        addView(searchRow, new LayoutParams(-1,dp(48)));
         results = new ListView(context);
         matches = new ArrayAdapter<AppItem>(context, android.R.layout.simple_list_item_2, android.R.id.text1) {
             @Override public View getView(int pos, View recycled, ViewGroup parent) {
@@ -162,7 +195,7 @@ public final class PlatformGridView extends LinearLayout {
         collectionCategory = category;
         search.setHint(R.string.search);
         scroll.setVisibility(GONE);
-        search.setVisibility(VISIBLE);
+        searchRow.setVisibility(VISIBLE);
         refresh();
     }
 
@@ -179,13 +212,14 @@ public final class PlatformGridView extends LinearLayout {
         return true;
     }
 
-    boolean isSearching() { return search.getVisibility() == VISIBLE; }
+    boolean isSearching() { return searchRow.getVisibility() == VISIBLE; }
 
     void setSearching(boolean enabled) {
         collectionCategory = AppsListAdapter.CATEGORY_LIBRARY;
         search.setHint(R.string.search_all_games);
         scroll.setVisibility(enabled ? GONE : VISIBLE);
-        search.setVisibility(enabled ? VISIBLE : GONE);
+        searchRow.setVisibility(enabled ? VISIBLE : GONE);
+        if (!enabled) { selected.clear(); GenrePicker.label(genreButton,selected); }
         if (enabled) {
             refresh();
             search.requestFocus();
@@ -215,10 +249,10 @@ public final class PlatformGridView extends LinearLayout {
         if (!isSearching()) return;
         matches.setNotifyOnChange(false);
         matches.clear();
-        matches.addAll(LibraryQuery.select(games, collectionCategory, 0, search.getText().toString()));
+        matches.addAll(LibraryQuery.select(games, collectionCategory, 0, 0, search.getText().toString(), GameGenres.get(getContext()), selected));
         matches.notifyDataSetChanged();
         results.setVisibility(matches.isEmpty() ? GONE : VISIBLE);
-        empty.setText(collectionCategory == AppsListAdapter.CATEGORY_FAVORITES && search.length() == 0
+        empty.setText(selected.isEmpty() && collectionCategory == AppsListAdapter.CATEGORY_FAVORITES && search.length() == 0 && selected.isEmpty()
                 ? R.string.library_no_favorites : R.string.platform_search_empty);
         empty.setVisibility(matches.isEmpty() ? VISIBLE : GONE);
     }

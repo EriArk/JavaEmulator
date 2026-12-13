@@ -144,7 +144,7 @@ def lookup(query, choose=None):
     articles = {lang: game["sitelinks"][lang+"wiki"]["title"] for lang in LANGS
                 if lang+"wiki" in game.get("sitelinks", {})}
     return {"status": "found", "id": game["id"], "articles": articles, "platform_reference": references.get(game["id"]), "multiple_platforms": multiple, "names": labels(game), "descriptions": labels(game, "descriptions"),
-            "fields": fields, "year": next(iter(years)) if len(years) == 1 and not multiple else "",
+            "fields": fields, "genreIds": list(refs(game, "P136")), "year": next(iter(years)) if len(years) == 1 and not multiple else "",
             "source": "https://www.wikidata.org/wiki/" + game["id"], "revision": game.get("lastrevid", 0)}
 
 # Favor details a player can picture. All selected sentences remain verbatim

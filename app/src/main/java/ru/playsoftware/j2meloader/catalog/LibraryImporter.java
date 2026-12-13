@@ -218,13 +218,15 @@ public final class LibraryImporter {
 		DocumentFile folder = DocumentFile.fromFile(root);
         if (new File(root, LibraryArchive.LOADER_MANIFEST).isFile())
             return scan(folder, null, true);
-        Preview preview=scan(folder, LibraryArchive.readManifest(root), false);
+        JsonObject manifest = LibraryArchive.readManifest(root);
+        Preview preview=scan(folder, manifest, false);
         ru.playsoftware.j2meloader.config.SharedProfiles.Catalog profiles=ru.playsoftware.j2meloader.config.SharedProfiles.read(root);
         ru.playsoftware.j2meloader.config.SharedProfiles.Catalog graphics=ru.playsoftware.j2meloader.config.SharedProfiles.GRAPHICS.read(root);
         ru.playsoftware.j2meloader.config.SharedProfiles.Catalog physical=ru.playsoftware.j2meloader.config.SharedProfiles.PHYSICAL.read(root);
         for (HandheldBackup card : HandheldBackup.list(root)) {
             Entry entry = new Entry();
             entry.handheld = card;
+            entry.backupInfo = manifest.getAsJsonObject("games").getAsJsonObject(card.card());
             entry.title = card.title;
             entry.vendor = card.engine.equals("piece") ? "P/ECE" : card.engine.equals("dingoo") && !card.format.equals("APP")
                     ? "Gemei" : card.engine.toUpperCase(Locale.ROOT);
@@ -335,6 +337,7 @@ public final class LibraryImporter {
                     importConfig(DocumentFile.fromFile(source),config,true);
                 }
                 card.restore(destination,cancelled);
+                if (entry.backupInfo != null) ru.playsoftware.j2meloader.applist.GameGenres.get(context).restore(entry.backupInfo,null,card.engine + "/" + card.id);
             }
             return "Restored missing files; existing games and saves were kept";
         }
@@ -423,6 +426,7 @@ public final class LibraryImporter {
 							throw LibraryTransferFailure.of(R.string.library_transfer_storage_failure,"Cannot publish imported files");
 					}
 					catalog.insert(item);
+                    if (entry.backupInfo != null) ru.playsoftware.j2meloader.applist.GameGenres.get(context).restore(entry.backupInfo,item,null);
 					committed = true;
 				} finally {
 					if (!committed) rollback(destination, id);

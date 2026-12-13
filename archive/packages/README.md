@@ -2,9 +2,23 @@
 
 The Android client loads the signed baseline without a network connection. The local Museum, Archive and game library use the same edition and engine-owned installations. Handheld catalogue fingerprints must describe the original package bytes. An engine directory name is only usable for that purpose if the importer defines it as the package SHA-256.
 
+## Reviewing genres
+
+Check the developer materials and the actual rules for each edition. Add
+a nonempty `genres` array using the [shared IDs](../../design-concepts/game-genre-taxonomy.json)
+before signing. Include a broad ID only when needed. Filtering by the group
+already includes its descendants. For example, `["sudoku", "logic-puzzle"]`
+also matches `puzzle`. The signer rejects unknown, repeated or missing IDs.
+The game platform and SHA-256 still identify downloaded editions.
+
+English names and aliases come from the taxonomy. [Other locales](genre-labels.json)
+use the same keys. A semicolon separates the displayed label from optional
+local search aliases. Retain existing IDs and add every new ID to each locale.
+Run the service tests and refresh the coverage inventory before publication.
+
 ## Playable Museum coverage
 
-**Revision 14.** The public update offers target 1.0.0 RC 1, build 341. Use the shared app repository lookup for J-SKY, Star i-appli, DoJa and KDDI EZplus. Older clients can misclassify these games as external handhelds and lose Play and Install actions. The current Archive targets updated clients and uses one catalogue.
+**Revision 15.** The public update offers target 1.0.0 RC 1, build 341. Use the shared app repository lookup for J-SKY, Star i-appli, DoJa and KDDI EZplus. Older clients can misclassify these games as external handhelds and lose Play and Install actions. The current Archive targets updated clients and uses one catalogue.
 
 The [candidate list](MUSEUM_GAME_CANDIDATES.md) records rights and engineering work in progress. The [generated inventory](museum-coverage.json) matches signed games to stable shelf and exhibit IDs. Its build flags refer to the platform registry. They do not indicate that a particular public APK has received these editions. The deficit is computed per shelf so an extra game for Java ME cannot fill a missing slot elsewhere.
 

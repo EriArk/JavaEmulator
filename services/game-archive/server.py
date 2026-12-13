@@ -13,6 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import mophun_catalog
+import genres
 from wikidata import LANGS, introduction, lookup, norm, sentences
 
 TTL = 30 * 86400
@@ -144,7 +145,7 @@ def archive(data):
     correction = OVERRIDES / (rec["id"] + ".json")
     if correction.is_file():
         changes = json.loads(correction.read_text())
-        rec.update({k:v for k,v in changes.items() if k in ("descriptions","fields","year","notes","source")})
+        rec.update({k:v for k,v in changes.items() if k in ("descriptions","fields","year","notes","source","genres")})
     def render():
         def local(values): return values.get(lang) or values.get("en", "")
         fields = {k:", ".join(filter(None,map(local,v))) for k,v in rec["fields"].items()}
@@ -170,7 +171,12 @@ def archive(data):
                 "platform":platform,"language":locale,"summary":summary,"fields":fields,
                 "sources":list(dict.fromkeys(sources)),"updated":datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
                 "attribution":attribution, "image":None}
-    return cached(digest(["card-editorial-2", rec, platform, locale]), render, lambda _:TTL)
+    card = cached(digest(["card-editorial-2", rec, platform, locale]), render, lambda _:TTL)
+    # Do not invalidate cached reviews when adding structured metadata.
+    tags = cached(digest(["genres-v1", key, rec]),
+                  lambda: genres.classify(rec, card.get("summary", ""), ask_model),
+                  lambda value: TTL if value["genres"] else SHORT_TTL)
+    return dict(card, **tags)
 
 def allowed(peer):
     minute = int(time.time()) // 60

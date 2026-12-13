@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Genre discovery (2026-12-13)
+
+**Live service and catalogue, unreleased Android UI.** [Genre discovery](checks/2026-12-13-genres.md) covers the Library, Archive and Museum games. All 45 downloadable editions carry signed genre IDs in revision 15. Both Android layouts support offline corrections, backup and optional lookup of missing tags. RC 1 downloads remain unchanged.
+
 ## 1.0.0 RC 1 (2026-12-13)
 
 **GitHub prerelease.** [Build 341](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1) has two public APKs. ARM64 includes 59 platforms and ARMv7 includes Java ME and Mophun. Public catalogue revision 14 offers both updates, with the same on-demand games as revision 13. The separate 90-platform tester is available through its existing Nextcloud link and signed tester catalogue revision 8. [Verification and scope](checks/2026-12-13-rc1.md)

@@ -16,6 +16,15 @@ import ru.playsoftware.j2meloader.input.GameMenuDialog;
 import static org.junit.Assert.*;
 
 public class GameActionsTest {
+    private final android.content.SharedPreferences cards = InstrumentationRegistry.getInstrumentation()
+            .getTargetContext().getSharedPreferences("game-archive-v1",0);
+    private final boolean wasOnline = cards.getBoolean("online",false);
+    private final boolean configured = cards.contains("online");
+    @org.junit.Before public void keepFixturesOffline() { cards.edit().putBoolean("online",false).commit(); }
+    @org.junit.After public void restoreOnlinePreference() {
+        if (configured) cards.edit().putBoolean("online",wasOnline).commit();
+        else cards.edit().remove("online").commit();
+    }
     @Test public void externalGameKeepsEngineOwnedActionsWithoutJavaSettings() throws Exception {
         android.content.Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         ru.playsoftware.j2meloader.catalog.ExternalLibrary.Item item =
@@ -36,13 +45,14 @@ public class GameActionsTest {
                     GameMenuDialog menu = (GameMenuDialog) field.get(fragment);
                     View view = menu.getWindow().getDecorView();
                     try {
-                        assertNotNull(find(view, "Play")); assertNull(find(view, "Display")); assertNull(find(view, "Controls"));
-                        find(view, "More").performClick();
-                        assertNotNull(find(view, "System files")); assertNotNull(find(view, "Export launch file"));
-                        assertNotNull(find(view, "Uninstall from phone")); assertNull(find(view, "Settings"));
-                        find(view, "Edit card").performClick();
-                        assertNotNull(find(view, "Title")); assertNull(find(view, "Artwork"));
-                        back(view); back(view); assertNotNull(find(view, "Play"));
+                        assertNotNull(find(view,activity.getString(R.string.genre_edit)));
+                        assertNotNull(find(view,activity.getString(R.string.library_play))); assertNull(find(view,activity.getString(R.string.game_display))); assertNull(find(view,activity.getString(R.string.game_controls)));
+                        find(view,activity.getString(R.string.game_more)).performClick();
+                        assertNotNull(find(view,activity.getString(R.string.settings_system_files))); assertNotNull(find(view,activity.getString(R.string.library_launch_export)));
+                        assertNotNull(find(view,activity.getString(R.string.library_uninstall_phone))); assertNull(find(view,activity.getString(R.string.settings_title)));
+                        find(view,activity.getString(R.string.library_edit_card)).performClick();
+                        assertNotNull(find(view,activity.getString(R.string.library_card_title))); assertNull(find(view,activity.getString(R.string.library_artwork)));
+                        back(view); back(view); assertNotNull(find(view,activity.getString(R.string.library_play)));
                     } finally { menu.dismiss(); }
                 } catch (Exception e) { throw new AssertionError(e); }
             });
@@ -70,19 +80,20 @@ public class GameActionsTest {
                     GameMenuDialog menu=(GameMenuDialog)field.get(fragment);
                     View view=menu.getWindow().getDecorView();
                     try {
-                        assertNotNull(find(view,"Play")); assertNotNull(find(view,"Display")); assertNotNull(find(view,"Controls"));
-                        assertNull(find(view,"Delete"));
-                        find(view,"Game information").performClick();
-                        assertTrue(menu.isShowing()); back(view);
-                        find(view,"Display").performClick(); assertNotNull(find(view,"Picture size")); back(view);
-                        assertNotNull(find(view,"Game actions"));
-                        find(view,"Controls").performClick(); assertNotNull(find(view,"Controller mapping")); back(view);
-                        find(view,"More").performClick();
-                        assertNotNull(find(view,"Settings")); assertNotNull(find(view,"Edit card"));
-                        assertTrue("Reinstall retained", buttons(view).stream().anyMatch(s->s.toLowerCase().contains("reinstall")));
-                        assertTrue("Delete retained", buttons(view).stream().anyMatch(s->s.toLowerCase().contains("delete")));
-                        find(view,"Edit card").performClick(); assertNotNull(find(view,"Artwork")); back(view);
-                        assertNotNull(find(view,"Settings"));
+                        assertNotNull(find(view,activity.getString(R.string.genre_edit)));
+                        assertNotNull(find(view,activity.getString(R.string.library_play))); assertNotNull(find(view,activity.getString(R.string.game_display))); assertNotNull(find(view,activity.getString(R.string.game_controls)));
+                        assertNull(find(view,activity.getString(R.string.action_context_delete)));
+                        find(view,activity.getString(R.string.library_information)).performClick();
+                        assertTrue(menu.isShowing()); assertNotNull(find(view,activity.getString(R.string.genre_edit))); back(view);
+                        find(view,activity.getString(R.string.game_display)).performClick(); assertNotNull(find(view,activity.getString(R.string.game_picture_size))); back(view);
+                        assertNotNull(find(view,activity.getString(R.string.library_actions)));
+                        find(view,activity.getString(R.string.game_controls)).performClick(); assertNotNull(find(view,activity.getString(R.string.game_controller_mapping))); back(view);
+                        find(view,activity.getString(R.string.game_more)).performClick();
+                        assertNotNull(find(view,activity.getString(R.string.settings_title))); assertNotNull(find(view,activity.getString(R.string.library_edit_card)));
+                        assertTrue("Reinstall retained", buttons(view).stream().anyMatch(s->s.contains(activity.getString(R.string.action_reinstall))));
+                        assertTrue("Delete retained", buttons(view).stream().anyMatch(s->s.contains(activity.getString(R.string.action_context_delete))));
+                        find(view,activity.getString(R.string.library_edit_card)).performClick(); assertNotNull(find(view,activity.getString(R.string.library_artwork))); back(view);
+                        assertNotNull(find(view,activity.getString(R.string.settings_title)));
                     } finally { menu.dismiss(); }
                 } catch(Exception e) {throw new AssertionError(e);}
             });
@@ -90,7 +101,7 @@ public class GameActionsTest {
         } finally { remove(root); }
     }
     private static void remove(File f){File[] children=f.listFiles();if(children!=null)for(File child:children)remove(child);assertTrue(f.delete());}
-    private static void back(View v){View b=description(v,"Back");assertNotNull(b);b.performClick();}
+    private static void back(View v){View b=description(v,v.getContext().getString(R.string.menu_back));assertNotNull(b);b.performClick();}
     private static View description(View v,String s){if(s.contentEquals(v.getContentDescription()==null?"":v.getContentDescription()))return v;
         if(v instanceof ViewGroup)for(int i=0;i<((ViewGroup)v).getChildCount();i++){View r=description(((ViewGroup)v).getChildAt(i),s);if(r!=null)return r;}return null;}
     private static View find(View v,String s){if(v instanceof android.widget.TextView&&s.contentEquals(((android.widget.TextView)v).getText()))return v;

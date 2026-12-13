@@ -94,6 +94,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     private boolean modern, initialListFocus, hallBrowser;
     private ArchiveCatalogue displayedMuseum;
     private SearchView search;
+    private final Set<String> genres = new LinkedHashSet<>();
     private RowAdapter adapter;
     private LinearLayout root;
     private ProgressBar busy;
@@ -191,7 +192,17 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (modern) search.setImeOptions(search.getImeOptions() | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         search.setVisibility(GAMES.equals(page) || SYSTEM.equals(page) || EXHIBITS.equals(page) ? View.VISIBLE : View.GONE);
         if (hallBrowser || edition != null) search.setVisibility(View.GONE);
-        root.addView(search);
+        if (GAMES.equals(page) && edition == null) {
+            if (saved != null && saved.containsKey("genres")) genres.addAll(saved.getStringArrayList("genres"));
+            if (saved == null && getIntent().hasExtra("genre")) {
+                String id = getIntent().getStringExtra("genre");
+                if (GameGenres.get(this).names.containsKey(id)) genres.add(id);
+            }
+            LinearLayout line = new LinearLayout(this);
+            line.addView(search,new LinearLayout.LayoutParams(0,-2,1));
+            line.addView(GenrePicker.filter(this, genres,this::render,null));
+            root.addView(line);
+        } else root.addView(search);
         if (UPDATES.equals(page)) {
             LinearLayout summary = new LinearLayout(this);
             summary.setPadding(dp(12), dp(4), dp(12), 0);
@@ -484,7 +495,9 @@ public final class ArchiveActivity extends AppCompatActivity {
                         art(shelf), () -> showResource(resource, shelf, available));
             }
         } else if (GAMES.equals(page)) {
+            GameGenres index = GameGenres.get(this);
             if (getIntent().getBooleanExtra("fromExhibit", false)) addExhibitGames();
+            if (!genres.isEmpty() || !query.isEmpty()) empty.setText(R.string.museum_no_match);
             for (JSONObject game : catalogue.games) {
                 int shelf = game.optInt("platform");
                 if (shelf <= 0 || shelf >= LibraryQuery.PLATFORMS.length) continue;
@@ -493,8 +506,10 @@ public final class ArchiveActivity extends AppCompatActivity {
                 String action = !LibraryNavigation.available(shelf) ? getString(R.string.archive_engine_unavailable) :
                         installed == null || external == null ? "" : getString(ownedGame(game) == null ? R.string.install : R.string.play);
                 String title = game.optString("title"), platform = LibraryQuery.PLATFORMS[shelf];
-                if (matchesQuery(title + " " + platform + " " + game.optString("author") + " " + game.optString("version") + " " + action))
-                    rows.add(new Row(title, platform + (action.isEmpty() ? "" : " · " + action), gameArtwork(this, game, shelf), () -> showGame(game), game));
+                Set<String> tags = index.tags(game,ownedGame(game));
+                if (!index.matches(tags,genres)) continue;
+                if (index.search(tags,GameGenres.fold(query)) || matchesQuery(title + " " + platform + " " + game.optString("author") + " " + game.optString("version") + " " + action))
+                    rows.add(new Row(title, platform + (tags.isEmpty() ? "" : " · " + index.labels(tags)) + (action.isEmpty() ? "" : " · " + action), gameArtwork(this, game, shelf), () -> showGame(game), game));
             }
         } else {
             link(R.string.archive_games, GAMES, android.R.drawable.ic_media_play);
@@ -1261,8 +1276,12 @@ public final class ArchiveActivity extends AppCompatActivity {
         for (List<AppItem> items : Arrays.asList(installed, external)) for (AppItem item : items) {
             if (LibraryQuery.platform(item) == shelfFilter && !catalogued.contains(item)
                     && GameShortcuts.launchable(this, item, shelfFilter)) {
-                add(item.getTitle(), LibraryQuery.PLATFORMS[shelfFilter] + " · " + getString(R.string.play),
-                        art(shelfFilter), () -> playOwned(item));
+                GameGenres index = GameGenres.get(this);
+                Set<String> tags = index.tags(item);
+                String detail = LibraryQuery.PLATFORMS[shelfFilter] + " · " + getString(R.string.play);
+                if (index.matches(tags, genres) && (matchesQuery(item.getTitle()+" "+detail+" "+item.getAuthor())
+                        || index.search(tags,GameGenres.fold(query))))
+                    rows.add(new Row(item.getTitle(),detail,art(shelfFilter),()->playOwned(item)));
             }
         }
     }
@@ -1357,6 +1376,13 @@ public final class ArchiveActivity extends AppCompatActivity {
                     .put("action", getString(!available ? R.string.archive_engine_unavailable :
                             ownedGame(game) == null ? R.string.install : R.string.play))
                     .put("licenseLabel", getString(R.string.archive_license));
+            GameGenres genreIndex = GameGenres.get(this);
+            JSONArray links = new JSONArray();
+            for (String id : genreIndex.tags(game,ownedGame(game))) {
+                links.put(new JSONObject().put("id",id).put("name",genreIndex.names.get(id)));
+                gallery.route("genre-"+id, () -> startActivity(intent(this,GAMES).putExtra("genre",id)));
+            }
+            model.put("genres",links);
             JSONArray frames = gallery.editionFrames(game);
             if (editionFrame >= frames.length()) editionFrame = -1;
             closeFrame.setEnabled(editionFrame >= 0);
@@ -1405,7 +1431,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(game.optString("title"))
                 .setMessage(LibraryQuery.PLATFORMS[game.optInt("platform")] + " · " + game.optString("version")
                         + "\n" + game.optString("author") + " · " + game.optString("license") + " · "
-                        + android.text.format.Formatter.formatShortFileSize(this, game.optLong("size")))
+                        + android.text.format.Formatter.formatShortFileSize(this, game.optLong("size"))
+                        + "\n" + GameGenres.get(this).labels(GameGenres.get(this).tags(game,owned)))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setNeutralButton(R.string.archive_license, (d,w) -> {
                     try {
@@ -1527,6 +1554,7 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        out.putStringArrayList("genres",new ArrayList<>(genres));
         out.putLong("featureSeed", featureSeed);
         out.putString("featuredTour", featuredTour);
         if (gallery != null) gallery.save(out);

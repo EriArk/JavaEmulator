@@ -36,6 +36,7 @@ final class ArchiveCatalogue {
         JSONObject current = feed.current();
         revision = current.getLong("version");
         load(games, current.getJSONArray("games"));
+        GameGenres.get(context).update(current.getJSONArray("games"));
         if (current.has("systemResources")) load(systems, current.getJSONArray("systemResources"));
         if (current.has("museum")) load(museum, current.getJSONArray("museum"));
         if (current.has("updates")) load(updates, current.getJSONArray("updates"));

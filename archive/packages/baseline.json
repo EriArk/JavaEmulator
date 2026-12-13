@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 14,
+  "version": 15,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -25,7 +25,11 @@
         "ja": "9×9のマスを埋め、各行・列・ブロックに同じ数字が重ならないようにします。",
         "zh-CN": "填满九宫格，每行、每列和每个小方块里的数字都不能重复。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "sudoku",
+        "logic-puzzle"
+      ]
     },
     {
       "id": "abyssme.pocket-lights",
@@ -50,7 +54,10 @@
         "ja": "16個のライトをすべて消します。押すとそのライトと上下左右のライトが切り替わります。",
         "zh-CN": "熄灭全部十六盏灯。每按一次，就会切换这盏灯及其上下左右相邻灯的状态。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "lights-out"
+      ]
     },
     {
       "id": "beepydev.donut-clicker",
@@ -75,7 +82,10 @@
         "ja": "クリックしてドーナツを集めます。強化に使うと、クリックで得る量を増やしたり、毎秒自動でドーナツを獲得したりできます。",
         "zh-CN": "点击收集甜甜圈，再用它们升级，让每次点击收获更多，或每秒自动获得甜甜圈。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "idle-incremental"
+      ]
     },
     {
       "id": "agneay.retro-snake",
@@ -100,7 +110,10 @@
         "ja": "十字キーでリンゴを追おう。食べるたびにしっぽが伸び、曲がるのが難しくなる。",
         "zh-CN": "用方向键追逐苹果。每吃一口，尾巴就会变长，转弯也更难。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "snake"
+      ]
     },
     {
       "id": "agneay.lost-keep",
@@ -125,7 +138,11 @@
         "ja": "砦の廃墟で手がかりを探し、塔の宝石を取り戻そう。操作はメニューから選べる。",
         "zh-CN": "在城堡废墟中寻找线索，找回塔上的宝石。从菜单选择行动，无需打字。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "choice-adventure",
+        "text-adventure"
+      ]
     },
     {
       "id": "abyssme.beacon-run",
@@ -150,7 +167,10 @@
         "ja": "夜の海で緑の灯りの間を抜けよう。4と6で進路を変え、5で開始・一時停止。",
         "zh-CN": "驾驶快艇穿过夜色中的绿灯。按4和6换道，按5开始或暂停。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "catch-and-dodge"
+      ]
     },
     {
       "id": "tinycircuits.annelid",
@@ -175,7 +195,10 @@
         "ja": "AかBを押して点滅するエサを目指そう。時間とともにミミズの動きが速くなる。",
         "zh-CN": "按A或B开始，操控小虫寻找闪烁的食物。小虫会越来越快。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "snake"
+      ]
     },
     {
       "id": "abyssme.sky-drop",
@@ -200,7 +223,10 @@
         "ja": "左右にかごを動かして星を集めよう。四角はよけてね。",
         "zh-CN": "左右移动篮子，接住星星，避开方块。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "catch-and-dodge"
+      ]
     },
     {
       "id": "abyssme.step-tower",
@@ -225,7 +251,11 @@
         "ja": "Aでフロアを落とそう。はみ出した部分は崩れるよ。",
         "zh-CN": "按 A 放下楼层，超出塔身的部分会掉落。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "stacking",
+        "one-button-arcade"
+      ]
     },
     {
       "id": "abyssme.lamp-grid",
@@ -250,7 +280,10 @@
         "ja": "すべての明かりを消そう。Aで十字に切り替え、Bでやり直し。",
         "zh-CN": "熄灭所有灯。按 A 切换十字范围内的灯，按 B 重置。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "lights-out"
+      ]
     },
     {
       "id": "abyssme.moon-vault",
@@ -275,7 +308,11 @@
         "ja": "Aでスタートして岩を飛び越えよう。6回跳ぶと加速するよ。",
         "zh-CN": "按 A 开始并跳过岩石。六次跳跃后速度会加快。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "endless-runner",
+        "one-button-arcade"
+      ]
     },
     {
       "id": "abyssme.prism-pass",
@@ -300,7 +337,10 @@
         "ja": "Aで出発。上下に動いてネオンのゲートを抜けよう。",
         "zh-CN": "按 A 起飞，上下移动穿过霓虹门。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "dodge-survival"
+      ]
     },
     {
       "id": "abyssme.petal-pairs",
@@ -325,7 +365,10 @@
         "ja": "色と点の数で6組のペアを探そう。十字キーで選び、Aでめくる。",
         "zh-CN": "按颜色和点阵找出六对卡片。用方向键选择，按 A 翻牌。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "memory-matching"
+      ]
     },
     {
       "id": "abyssme.tide-lock",
@@ -350,7 +393,10 @@
         "ja": "Aで出航。クランクでいかりの高さを調整して隙間を通そう。",
         "zh-CN": "按 A 启航，转动摇柄让船锚穿过缺口。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "catch-and-dodge"
+      ]
     },
     {
       "id": "abyssme.sun-dial",
@@ -375,7 +421,10 @@
         "ja": "クランクで針を弧に合わせ、Aで3回方角を決めよう。",
         "zh-CN": "转动摇柄将指针对准圆弧，按 A 确认三个方向。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "reaction-timing"
+      ]
     },
     {
       "id": "makerclass.picoracer",
@@ -400,7 +449,11 @@
         "ja": "自分のゴーストと5周勝負。Bで加速、Aでブレーキ。",
         "zh-CN": "和自己的幽灵车比五圈。按住 B 加速，按 A 刹车。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "arcade-racing",
+        "racing"
+      ]
     },
     {
       "id": "makerclass.picowing",
@@ -425,7 +478,10 @@
         "ja": "飛行機をよけながらAを長押ししてコンボをつなごう。",
         "zh-CN": "躲开来袭的飞机，按住 A 延续连击。"
       },
-      "delivery": "remote"
+      "delivery": "remote",
+      "genres": [
+        "dodge-survival"
+      ]
     },
     {
       "id": "microsoft.memory",
@@ -463,6 +519,10 @@
           "size": 886,
           "sha256": "25b932ba3c0c3ab390ad6d35249570115acf9806475674e884b4e61217d83461"
         }
+      ],
+      "genres": [
+        "electronic-memory",
+        "memory-training"
       ]
     },
     {
@@ -501,6 +561,10 @@
           "size": 802,
           "sha256": "98d4f3de38702ebb331d96558b88457961942113be9017a4a17ec2988d0574c0"
         }
+      ],
+      "genres": [
+        "space-combat",
+        "shoot-em-up"
       ]
     },
     {
@@ -539,6 +603,9 @@
           "size": 354,
           "sha256": "eb05579e79388a21b17ce3d30b8496372d5317beb40bc2c0c845c98b4b2ecce9"
         }
+      ],
+      "genres": [
+        "sokoban"
       ]
     },
     {
@@ -577,6 +644,9 @@
           "size": 395,
           "sha256": "32a13529eab7290c6450d9312c082dd94a6640eb4e75acf8ae3bd70b9815ad8d"
         }
+      ],
+      "genres": [
+        "reaction-timing"
       ]
     },
     {
@@ -615,6 +685,9 @@
           "size": 192,
           "sha256": "9bd301337a1fc16fee0c0131df194e4274a7e8cda2d78927ce7ff2eee38c561f"
         }
+      ],
+      "genres": [
+        "pong"
       ]
     },
     {
@@ -653,6 +726,9 @@
           "size": 380,
           "sha256": "dd04db27b59d61d6777be41fa33b6ad2f4ab65b6faa52cc4c9debea397fdcea1"
         }
+      ],
+      "genres": [
+        "snake"
       ]
     },
     {
@@ -691,6 +767,10 @@
           "size": 480,
           "sha256": "9249b6891989147494cb3504763f2597573d745066e27c01b7bc3feda8da5dd0"
         }
+      ],
+      "genres": [
+        "color-matching",
+        "logic-puzzle"
       ]
     },
     {
@@ -729,6 +809,10 @@
           "size": 460,
           "sha256": "b9db3d7a0b6004e732654b4c313f8eea2756ae686a991018c256e533d8809996"
         }
+      ],
+      "genres": [
+        "reaction-timing",
+        "one-button-arcade"
       ]
     },
     {
@@ -767,6 +851,9 @@
           "size": 702,
           "sha256": "8637475931319fc4aeddb021220c51518f5ed26077bac416f4b49806b02644cb"
         }
+      ],
+      "genres": [
+        "catch-and-dodge"
       ]
     },
     {
@@ -805,6 +892,9 @@
           "size": 458,
           "sha256": "a92afc998310496816510f08b4730abbad94b0fabfaac5f948926caeeb5ded0a"
         }
+      ],
+      "genres": [
+        "snake"
       ]
     },
     {
@@ -843,6 +933,10 @@
           "size": 196,
           "sha256": "53229b60954610a75631fb32130d0f938c07e6209db48270ad48a35188792959"
         }
+      ],
+      "genres": [
+        "color-matching",
+        "spatial-puzzle"
       ]
     },
     {
@@ -881,6 +975,9 @@
           "size": 187,
           "sha256": "89df5eff75a4ea98a7d7ab2bfd1b2fb03b31a05add136bd3624a1422c6f6e817"
         }
+      ],
+      "genres": [
+        "arcade-game"
       ]
     },
     {
@@ -919,6 +1016,10 @@
           "size": 15352,
           "sha256": "6e3f66efa298dbece69d3a91713d7dd3bc011d70a34c9bbd3d63ec5ee1a03bc2"
         }
+      ],
+      "genres": [
+        "sorting-puzzle",
+        "color-matching"
       ]
     },
     {
@@ -957,6 +1058,9 @@
           "size": 10611,
           "sha256": "dae179ddcb433aa797495ef6ac6df6b8b913433264daf95392984f32c9bdfb2f"
         }
+      ],
+      "genres": [
+        "pathfinding-puzzle"
       ]
     },
     {
@@ -995,6 +1099,9 @@
           "size": 14968,
           "sha256": "896d6ec64822b9ce5304d556f380de289085c86487f773bff01d70ca300269fc"
         }
+      ],
+      "genres": [
+        "lights-out"
       ]
     },
     {
@@ -1033,6 +1140,10 @@
           "size": 11063,
           "sha256": "e6477b7ee9d77264d81a2bd7de4b4d46a2fea0eacf65b964e7de0f37cc3a545d"
         }
+      ],
+      "genres": [
+        "sliding-puzzle",
+        "pathfinding-puzzle"
       ]
     },
     {
@@ -1071,6 +1182,9 @@
           "size": 9934,
           "sha256": "0cf03aa8ab2415deb5899b08a785c96eef84f53608dbe2e22bdc280501c7d793"
         }
+      ],
+      "genres": [
+        "maze-chase"
       ]
     },
     {
@@ -1109,6 +1223,10 @@
           "size": 10048,
           "sha256": "9b32fc9ba4e1f33bff1badb1854f9e4ca1298c31a2989e0f2e255672271090c6"
         }
+      ],
+      "genres": [
+        "pathfinding-puzzle",
+        "logic-puzzle"
       ]
     },
     {
@@ -1147,6 +1265,10 @@
           "size": 5607,
           "sha256": "f50a7013d0cf62ae485d6ab88919c460db530b6d9828045603cd78621d77d707"
         }
+      ],
+      "genres": [
+        "number-puzzle",
+        "merge-puzzle"
       ]
     },
     {
@@ -1185,6 +1307,9 @@
           "size": 9189,
           "sha256": "6ff3b53517ba0ccbc253d34d16d765a80f474936ff560e9af54a3c90f5b2ba7b"
         }
+      ],
+      "genres": [
+        "fixed-shooter"
       ]
     },
     {
@@ -1223,6 +1348,9 @@
           "size": 6307,
           "sha256": "a0d3e1dc42a24282d532edfef01253e92f453070c12974c699569083ab49027f"
         }
+      ],
+      "genres": [
+        "whack-a-mole"
       ]
     },
     {
@@ -1261,6 +1389,9 @@
           "size": 6131,
           "sha256": "b8816c16504f8b4bfdbbaf64dd10447edca32384d5d47f2fa2c37264c5a0273e"
         }
+      ],
+      "genres": [
+        "tic-tac-toe"
       ]
     },
     {
@@ -1299,6 +1430,10 @@
           "size": 5519,
           "sha256": "61d8c352e7e88e6c0d63351a8963556b94452961cfa360bc44a47c110ab83200"
         }
+      ],
+      "genres": [
+        "climbing",
+        "arcade-game"
       ]
     },
     {
@@ -1337,6 +1472,10 @@
           "size": 6057,
           "sha256": "85e2301140d1cab88e00659bf5dd38f173997b0b512ac1b2945c997d90f8adf6"
         }
+      ],
+      "genres": [
+        "reaction-timing",
+        "one-button-arcade"
       ]
     },
     {
@@ -1375,6 +1514,9 @@
           "size": 5474,
           "sha256": "2a1ca3bdc7ca1e7babcaa651e06edc5fbf59d7a50435aa871d9225f6ae5ff279"
         }
+      ],
+      "genres": [
+        "connect-four"
       ]
     },
     {
@@ -1413,6 +1555,9 @@
           "size": 6108,
           "sha256": "81852ea931282e8f82983a2f519cd86f6515ab3bab2a779ed99f58fa91f45f3e"
         }
+      ],
+      "genres": [
+        "memory-matching"
       ]
     },
     {
@@ -1451,6 +1596,9 @@
           "size": 5771,
           "sha256": "3f0a95e04aeef448d6e5883c94275aec3431c7ea217f7da2218746ec78de404c"
         }
+      ],
+      "genres": [
+        "brick-breaker"
       ]
     },
     {
@@ -1489,6 +1637,9 @@
           "size": 5494,
           "sha256": "bbe21f071dd0ff613db417e1371dd41c5e1f8b4f18d95b75ba1b86ee31125c56"
         }
+      ],
+      "genres": [
+        "maze-chase"
       ]
     }
   ],

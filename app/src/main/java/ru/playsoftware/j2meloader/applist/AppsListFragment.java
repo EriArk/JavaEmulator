@@ -133,6 +133,54 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	private boolean restoreLocation = true;
 	private String restoredSelection;
 	private boolean searchExpanded;
+    private final java.util.Set<String> genreFilter = new java.util.LinkedHashSet<>();
+    private android.widget.Button genreButton;
+    private static final java.util.concurrent.ExecutorService GENRE_WORKER = java.util.concurrent.Executors.newSingleThreadExecutor();
+    private java.util.concurrent.Future<?> migration;
+    private void refreshGenres() {
+        if (binding == null || !isAdded()) return;
+        GenrePicker.label(genreButton,genreFilter);
+        adapter.genres(GameGenres.get(requireContext()),genreFilter);
+        binding.platformGrid.genresChanged();
+    }
+    private void browseGenre(String id) {
+        if (platformHome) binding.platformGrid.browseGenre(id);
+        else {
+            searchExpanded = true;
+            binding.librarySearch.setText("");
+            genreFilter.clear(); genreFilter.add(id);
+            refreshGenres();
+        }
+        updateResponsiveToolbar();
+    }
+    private void genreActions(GameMenuDialog dialog, AppItem item) {
+        GameGenres index = GameGenres.get(requireContext());
+        android.widget.LinearLayout chips = new android.widget.LinearLayout(requireContext());
+        chips.setOrientation(android.widget.LinearLayout.VERTICAL);
+        dialog.action(getString(R.string.genre_edit), android.R.drawable.ic_menu_edit, () ->
+                GenrePicker.edit(requireContext(),item,()-> { refreshGenres(); dialog.dismiss(); }));
+        dialog.addSection(chips);
+        ru.playsoftware.j2meloader.catalog.GameArchiveSection.show(dialog, item, () -> {
+            if (!isAdded()) return;
+            refreshGenres();
+            chips.removeAllViews();
+            java.util.Set<String> tags = index.tags(item);
+            TextView text = new TextView(chips.getContext());
+            text.setText(tags.isEmpty() ? R.string.genre_unknown : index.manual(item) ? R.string.genre_manual :
+                    "curated".equals(index.source(item)) ? R.string.genre_curated :
+                    "inferred".equals(index.source(item)) ? R.string.genre_inferred : R.string.genre_source);
+            chips.addView(text);
+            for (String id : tags) {
+                android.widget.Button chip = new android.widget.Button(chips.getContext());
+                chip.setAllCaps(false);
+                chip.setText(index.names.get(id));
+                ru.playsoftware.j2meloader.ui.ModernPopup style = ru.playsoftware.j2meloader.ui.ModernPopup.forContext(chip.getContext());
+                if (style != null) style.action(chip,false);
+                chip.setOnClickListener(v -> { dialog.dismiss(); browseGenre(id); });
+                chips.addView(chip);
+            }
+        });
+    }
 	private String restoredSearch = "";
 	private OnBackPressedCallback searchBack;
 	private OnBackPressedCallback platformBack;
@@ -389,7 +437,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		category = navigation.category(platform);
 		generation = navigation.generation(platform);
 		restoredSearch = navigation.query(platform);
-		searchExpanded = !restoredSearch.isEmpty();
+		searchExpanded = !restoredSearch.isEmpty() || !genreFilter.isEmpty();
 		restoredSelection = navigation.selection(platform);
 		if (savedInstanceState != null) {
             pickerPlatform = savedInstanceState.getInt("pickerPlatform", platform);
@@ -405,7 +453,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 			restoredSearch = savedInstanceState.getString("searchQuery", "");
 			category = savedInstanceState.getInt("libraryCategory", AppsListAdapter.CATEGORY_LIBRARY);
 		}
-		adapter = new AppsListAdapter(this);
+		if (savedInstanceState != null && savedInstanceState.containsKey("genres"))
+            genreFilter.addAll(savedInstanceState.getStringArrayList("genres"));
+        adapter = new AppsListAdapter(this);
+        adapter.genres(GameGenres.get(requireContext()),genreFilter);
 		adapter.restoreSelection(restoredSelection);
 		adapter.setQuery(category, platform, generation, restoredSearch);
 		adapter.setDisplayMode(navigation.view(platform));
@@ -441,6 +492,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             preferences.edit().putBoolean("libraryShowEmptyPlatforms", checked).apply();
             binding.platformGrid.setShowEmpty(checked);
         });
+        binding.platformGrid.actions(item -> showActions(binding.platformGrid,item));
         binding.platformGrid.bind(this::enterPlatform, this::showEmptyPlatform, item -> {
             if (binding.platformGrid.collectionCategory() != AppsListAdapter.CATEGORY_LIBRARY) {
                 playInstalled(item, false);
@@ -515,7 +567,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		applyConsoleSurfaces();
 		binding.libraryGeneration.setOnClickListener(v -> showGenerationMenu());
 		installPlatformSwipe();
-		binding.librarySearch.addTextChangedListener(new TextWatcher() {
+		genreButton = GenrePicker.filter(requireContext(),genreFilter,this::refreshGenres, () ->
+                new GenreBatch(requireContext(),LibraryQuery.select(homeGames,category,platform,generation,""),this::refreshGenres));
+        binding.librarySearchRow.addView(genreButton,1);
+        binding.librarySearch.addTextChangedListener(new TextWatcher() {
 			@Override
 			public void beforeTextChanged(CharSequence s, int start, int count, int after) {
 			}
@@ -557,6 +612,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		});
 		if (platformHome && savedInstanceState != null && savedInstanceState.containsKey("platformSearch")) {
             binding.platformGrid.restoreSearch(savedInstanceState.getString("platformSearch", ""), savedInstanceState.getInt("homeCollection"));
+            binding.platformGrid.restoreGenres(savedInstanceState.getStringArrayList("allGenres"));
         }
         binding.librarySearchClose.setOnClickListener(v -> closeSearch());
 		searchBack = new OnBackPressedCallback(false) {
@@ -596,6 +652,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void closeSearch() {
 		searchExpanded = false;
+        genreFilter.clear(); refreshGenres();
 		binding.librarySearch.setText("");
 		binding.librarySearch.clearFocus();
 		android.view.inputmethod.InputMethodManager ime = (android.view.inputmethod.InputMethodManager)
@@ -1033,7 +1090,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		generation = bothNgageGenerations ? navigation.generation(platform) : 0;
 		restoredSearch = navigation.query(platform);
 		restoredSelection = navigation.selection(platform);
-		searchExpanded = !restoredSearch.isEmpty();
+		searchExpanded = !restoredSearch.isEmpty() || !genreFilter.isEmpty();
 		changingPlatform = true;
 		binding.librarySearch.setText(restoredSearch);
 		changingPlatform = false;
@@ -1463,6 +1520,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         state.putBoolean("allPlatforms", allPlatforms);
         if (platformHome && binding != null && binding.platformGrid.isSearching()) {
             state.putString("platformSearch", binding.platformGrid.query());
+            state.putStringArrayList("allGenres",binding.platformGrid.genreSelection());
             state.putInt("homeCollection", binding.platformGrid.collectionCategory());
         }
         state.putString("launcherLink", pendingLauncherLink);
@@ -1471,7 +1529,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		state.putString("artworkPath", artworkPath);
 		state.putString("artworkLocation", artworkLocation);
 		state.putBoolean("pickingIcon", pickingIcon);
-		state.putBoolean("searchExpanded", searchExpanded);
+		state.putStringArrayList("genres",new java.util.ArrayList<>(genreFilter));
+        state.putBoolean("searchExpanded", searchExpanded);
 		state.putString("searchQuery", binding == null ? restoredSearch : binding.librarySearch.getText().toString());
 		state.putInt("libraryCategory", category);
 	}
@@ -1599,6 +1658,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             }
             if (keyCode == KeyEvent.KEYCODE_BUTTON_X) {
                 View focus = binding.getRoot().findFocus();
+                AppItem result = binding.platformGrid.focusedResult();
+                if (result != null) { showActions(binding.platformGrid,result); return true; }
                 return onModernHome() ? focus != null && focus.isLongClickable() && focus.performLongClick()
                         : binding.platformGrid.openFocusedHistory();
             }
@@ -1659,9 +1720,11 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	}
 
 	private void showActions(View anchor, AppItem appItem) {
-        updateDetail(appItem);
-        rememberSelection(appItem);
-        saveLibraryLocation();
+        if (!platformHome) {
+            updateDetail(appItem);
+            rememberSelection(appItem);
+            saveLibraryLocation();
+        }
         if (contextMenu != null) contextMenu.dismiss();
         GameMenuDialog dialog = new GameMenuDialog(requireContext(), appItem.getTitle());
         contextMenu = dialog;
@@ -1669,8 +1732,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         dialog.artwork(appItem.getImagePathExt(), appItem.getCoverPathExt());
         dialog.setOnDismissListener(d -> {
             if (contextMenu == dialog) contextMenu = null;
-            if (binding != null && isAdded() && ru.playsoftware.j2meloader.input.DeviceControls.connected(requireContext()))
-                focusGame(appItem.getPath());
+            if (binding != null && isAdded() && ru.playsoftware.j2meloader.input.DeviceControls.connected(requireContext())) {
+                if (platformHome) binding.platformGrid.focusCollection();
+                else focusGame(appItem.getPath());
+            }
         });
         populateGameActions(dialog, appItem);
     }
@@ -1694,9 +1759,11 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         }
         dialog.action(getString(R.string.library_information), android.R.drawable.ic_menu_info_details, () -> {
             dialog.page(getString(R.string.library_information));
-            ru.playsoftware.j2meloader.catalog.GameArchiveSection.show(dialog, item);
+            genreActions(dialog,item);
             dialog.setBackAction(() -> populateGameActions(dialog, item));
         });
+        dialog.action(getString(R.string.genre_edit),android.R.drawable.ic_menu_edit,
+                () -> GenrePicker.edit(requireContext(), item, this::refreshGenres));
         dialog.action(item.isFavorite() ? getString(R.string.library_remove_favorite) : getString(R.string.library_add_favorite), android.R.drawable.btn_star, () -> {
             toggleFavorite(item); dialog.dismiss();
         });
@@ -2035,6 +2102,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		}
 		if (binding != null && databaseLoaded && externalLoaded) {
             homeGames = items;
+            if (migration != null) migration.cancel(true);
+            android.content.Context app = requireContext().getApplicationContext();
+            GameGenres index = GameGenres.get(requireContext());
+            migration = GENRE_WORKER.submit(() -> {
+                        index.migrate(app, items);
+                        new android.os.Handler(android.os.Looper.getMainLooper()).post(this::refreshGenres);
+                    });
             if (onModernHome()) fillHome();
             binding.platformGrid.setGames(items);
             GameShortcuts.restore(requireContext(), items);
@@ -2058,7 +2132,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 			return;
 		}
 		boolean empty = adapter.getItemCount() == 0;
-		binding.empty.setText(!restoredSearch.isEmpty() ? getString(R.string.library_no_matches)
+		binding.empty.setText(!genreFilter.isEmpty() || !restoredSearch.isEmpty() ? getString(R.string.library_no_matches)
 				: category == 2 ? getString(R.string.library_no_favorites)
 				: category == 1 ? getString(R.string.library_no_recent)
 				: platform == 10 ? getString(R.string.library_supervision_import_hint)
@@ -2143,7 +2217,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform != 0 ? getString(R.string.library_no_platform_games, LibraryQuery.PLATFORMS[platform])
 				: getString(R.string.library_no_games));
 		binding.libraryEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);
-		binding.emptyAddGame.setVisibility(category == 0 && restoredSearch.isEmpty() ? View.VISIBLE : View.GONE);
+		binding.emptyAddGame.setVisibility(category == 0 && genreFilter.isEmpty() && restoredSearch.isEmpty() ? View.VISIBLE : View.GONE);
 		binding.appsRecycler.setVisibility(empty ? View.GONE : View.VISIBLE);
 		int count = adapter.gameCount();
 		binding.libraryCount.setText(getResources().getQuantityString(R.plurals.library_games, count, count));
@@ -2165,7 +2239,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     private void showGameInformation(AppItem item) {
         GameMenuDialog dialog = new GameMenuDialog(requireContext(), item.getTitle());
         dialog.show(); dialog.page(getString(R.string.library_information));
-        ru.playsoftware.j2meloader.catalog.GameArchiveSection.show(dialog, item);
+        genreActions(dialog,item);
     }
 
 	private void updateDetail(AppItem item) {
@@ -2216,6 +2290,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	@Override
 	public void onDestroyView() {
+        if (migration != null) migration.cancel(true);
 		if (contextMapper != null) { contextMapper.setOnDismissListener(null); contextMapper.dismiss(); contextMapper = null; }
 		if (contextMenu != null) { contextMenu.setOnDismissListener(null); contextMenu.dismiss(); contextMenu = null; }
 		if (libraryDevices != null) { libraryDevices.close(); libraryDevices = null; }
