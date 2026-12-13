@@ -20,7 +20,7 @@ public final class SharedProfileDialog {
     private final File root;
     private final GameMenuDialog menu;
     private final ProfileModel game;
-    private final Runnable done;
+    private Runnable done, editGame;
     private SharedProfiles.Catalog catalog;
     private final Set<String> pending = new HashSet<>();
     private List<File> prepared = new ArrayList<>();
@@ -52,13 +52,17 @@ public final class SharedProfileDialog {
         int section = store == SharedProfiles.GRAPHICS ? R.string.profile_video
                 : store == SharedProfiles.PHYSICAL ? R.string.profile_pad : R.string.profile_touch;
         menu=new GameMenuDialog(context,context.getString(section));menu.useEdgePanel();
-        menu.setOnDismissListener(d->{if(done!=null)done.run();});
+        menu.setOnDismissListener(d->{if(this.done!=null)this.done.run();});
     }
     public static GameMenuDialog show(Context c,ProfileModel game,Runnable done){
         return show(c,game,done,SharedProfiles.CONTROLS);
     }
     public static GameMenuDialog show(Context c,ProfileModel game,Runnable done,SharedProfiles.Store store){
+        return show(c, game, done, store, done);
+    }
+    static GameMenuDialog show(Context c, ProfileModel game, Runnable done, SharedProfiles.Store store, Runnable editGame) {
         SharedProfileDialog ui=new SharedProfileDialog(c,game,done,store);
+        ui.editGame = editGame;
         ui.menu.show();
         ui.run(c.getString(R.string.shared_profiles_loading),()->{ui.catalog=store.read(ui.root);if(game==null)ui.refreshGames();},()->{
             if(game!=null)store.capture(game);
@@ -87,18 +91,32 @@ public final class SharedProfileDialog {
     private boolean save(){try{store.write(root,catalog);return true;}catch(Exception e){error(e);return false;}}
     private void home(){
         menu.page(context.getString(R.string.settings_profiles));
-        menu.message(context.getString(R.string.shared_profiles_help));
-        action(context.getString(R.string.shared_profiles_default),()->edit(null));
+        if (store.graphics) {
+            String size = JavaScreen.valid(catalog.javaMeWidth, catalog.javaMeHeight)
+                    ? JavaScreen.size(catalog.javaMeWidth, catalog.javaMeHeight) : menu.text(R.string.pref_orientation_auto);
+            menu.action(menu.text(R.string.phone_screen) + " · " + size, R.drawable.ic_quick_size, () ->
+                    JavaScreen.pick(context, null, catalog.javaMeWidth, catalog.javaMeHeight, (w, h) -> {
+                        int oldWidth = catalog.javaMeWidth, oldHeight = catalog.javaMeHeight;
+                        catalog.javaMeWidth = w;
+                        catalog.javaMeHeight = h;
+                        if (save()) { home(); return true; }
+                        catalog.javaMeWidth = oldWidth;
+                        catalog.javaMeHeight = oldHeight;
+                        return false;
+                    }));
+        }
+        menu.action(context.getString(R.string.shared_profiles_default), R.drawable.ic_setting_default, () -> edit(null));
         for(SharedProfiles.Entry e:catalog.profiles)action(e.name,()->details(e));
-        action(context.getString(R.string.add_profile_description),()->name(context.getString(R.string.add_profile_description),"",n->{store.create(catalog,n,new com.google.gson.JsonObject());if(save())home();}));
+        menu.action(context.getString(R.string.add_profile_description), R.drawable.ic_add_preset, () -> name(context.getString(R.string.add_profile_description),"",n->{store.create(catalog,n,new com.google.gson.JsonObject());if(save())home();}));
         if(game!=null)createFromGame(this::home);
         action(context.getString(R.string.shared_profiles_assign),this::bulk);
+        menu.message(context.getString(R.string.shared_profiles_help));
         menu.setBackAction(game==null?menu::dismiss:this::game);
     }
     private void createFromGame(Runnable back) {
         boolean raw = store == SharedProfiles.CONTROLS && (Objects.equals(game.touchLayout, TouchDeck.LEGACY)
                 || game.touchLayout == null && game.dir != null && new File(game.dir, Config.MIDLET_KEY_LAYOUT_FILE).isFile());
-        action(raw ? menu.text(R.string.save_profile) + " · " + menu.text(R.string.game_legacy_controls) : menu.text(R.string.editor_from_game), () -> name(context.getString(R.string.add_profile_description), "", n -> {
+        menu.action(raw ? menu.text(R.string.save_profile) + " · " + menu.text(R.string.game_legacy_controls) : menu.text(R.string.editor_from_game), R.drawable.ic_add_preset, () -> name(context.getString(R.string.add_profile_description), "", n -> {
             ProfileModel source = ProfilesManager.copy(game);
             if (raw) {
                 source.legacyKeypad = LegacyKeypadEditor.capture(source);
@@ -165,13 +183,28 @@ public final class SharedProfileDialog {
         menu.page(menu.text(titleFor(store)));
         SharedProfiles.Entry selected=store.find(catalog,store.profileId(game));
         String base = selected == null ? menu.text(R.string.shared_profiles_default) : selected.name;
-        menu.message(menu.text(R.string.game_try_changes) + " → " + menu.text(R.string.game_keep_changes));
-        action(menu.text(R.string.editor_base) + " · " + base, () -> {
+        int count = 0;
+        for (int i = 0; i < store.FIELDS.length; i++) {
+            if (visibleField(i) && store.overrides(game).has(store.FIELDS[i])) count++;
+        }
+        menu.primaryAction(menu.text(R.string.editor_base) + " · " + base, R.drawable.ic_baseline_tune_24, () -> {
             menu.page(menu.text(R.string.editor_base));
             menu.selectionAction(context.getString(R.string.shared_profiles_default),store.profileId(game)==null,()->{store.assign(game,null,catalog);game();});
             for(SharedProfiles.Entry e:catalog.profiles)menu.selectionAction(e.name,e.id.equals(store.profileId(game)),()->{store.assign(game,e.id,catalog);game();});
             menu.message(menu.text(R.string.editor_keep));menu.setBackAction(this::game);
         });
+        if (editGame != null) menu.action(menu.text(R.string.phone_edit), store.graphics ? R.drawable.ic_quick_size
+                : store.physical ? R.drawable.ic_modern_pad : R.drawable.ic_action_keyboard, () -> {
+            done = editGame;
+            menu.dismiss();
+        });
+        menu.action(menu.text(R.string.setup_fields, count), R.drawable.ic_library_list, () -> {
+            menu.page(menu.text(titleFor(store)) + " · " + base);
+            fields(selected);
+            menu.setBackAction(this::game);
+        });
+        if (count > 0) menu.action(menu.text(R.string.editor_reset), R.drawable.ic_restore, () -> confirm(menu.text(R.string.editor_reset),
+                menu.text(R.string.editor_reset_help), () -> { store.clear(game, null, catalog); game(); }));
         createFromGame(this::game);
         if (store == SharedProfiles.CONTROLS && store.editor(catalog, store.profileId(game)).usesSharedKeypad()
                 && (store.overrides(game).has("touchLayout") || store.overrides(game).has("legacyKeypad"))) {
@@ -181,21 +214,8 @@ public final class SharedProfileDialog {
                 game();
             });
         }
-        action(menu.text(R.string.settings_profiles), () ->
+        menu.action(menu.text(R.string.settings_profiles), R.drawable.ic_popup_settings, () ->
                 run(menu.text(R.string.shared_profiles_loading), this::refreshGames, this::home));
-        action(menu.text(R.string.editor_reset), () -> confirm(menu.text(R.string.editor_reset),
-                menu.text(R.string.editor_reset_help), () -> { store.clear(game, null, catalog); game(); }));
-        if (menu.modern()) {
-            int count = 0;
-            for (int i = 0; i < store.FIELDS.length; i++) {
-                if (visibleField(i) && store.overrides(game).has(store.FIELDS[i])) count++;
-            }
-            action(menu.text(R.string.setup_fields, count), () -> {
-                menu.page(menu.text(titleFor(store)) + " · " + base);
-                fields(selected);
-                menu.setBackAction(this::game);
-            });
-        } else fields(selected);
         menu.setBackAction(menu::dismiss);
     }
 
@@ -212,13 +232,14 @@ public final class SharedProfileDialog {
             boolean overridden = store.overrides(game) != null && store.overrides(game).has(key);
             String source = overridden ? menu.text(R.string.editor_own)
                     : selected != null && selected.values.has(key) ? selected.name : menu.text(R.string.shared_profiles_default);
-            action(label + " · " + source, () -> {
-                if (overridden) confirm(label, menu.text(R.string.editor_inherit), () -> {
-                    store.clear(game, key, catalog);
-                    game();
-                });
-                else menu.message(label + " · " + menu.text(R.string.editor_inherited));
-            });
+            if (!overridden) {
+                menu.message(label + " · " + source);
+                continue;
+            }
+            action(label + " · " + source, () -> confirm(label, menu.text(R.string.editor_inherit), () -> {
+                store.clear(game, key, catalog);
+                game();
+            }));
         }
     }
     private void details(SharedProfiles.Entry e){
@@ -292,6 +313,15 @@ public final class SharedProfileDialog {
         }));
         menu.setBackAction(this::home);
     }
+    static void background(GameMenuDialog menu, ProfileModel draft, Runnable refresh) {
+        String title = menu.text(R.string.editor_color);
+        menu.action(title + " · " + String.format(java.util.Locale.ROOT, "#%06X", draft.screenBackgroundColor & 0xffffff),
+                R.drawable.ic_setting_theme, () -> ru.playsoftware.j2meloader.ui.ColorChooser.show(
+                        menu.getContext(), title, draft.screenBackgroundColor, ProfileModel.DEFAULT_SCREEN_BACKGROUND, color -> {
+                            draft.screenBackgroundColor = color;
+                            refresh.run();
+                        }));
+    }
     private void graphicsEditor(SharedProfiles.Entry e,ProfileModel draft) {
         menu.choice(menu.text(R.string.game_image_preset),ImagePresets.names(true),ImagePresets.selected(draft,true),i->{
             if(i==ImagePresets.CUSTOM)draft.retroShader=0;else ImagePresets.apply(draft,i,true);
@@ -307,12 +337,7 @@ public final class SharedProfileDialog {
         menu.choice(menu.text(R.string.pref_screen_gravity),menu.labels(R.array.pref_screen_gravity_entries),Math.max(0,Math.min(4,draft.screenGravity)),i->draft.screenGravity=i);
         menu.choice(menu.text(R.string.game_rotation),menu.labels(R.array.game_rotations),Math.floorMod(draft.screenRotation/90,4),i->draft.screenRotation=i*90);
         menu.choice(menu.text(R.string.game_orientation),menu.labels(R.array.game_orientations),Math.max(0,Math.min(2,draft.orientation-1)),i->draft.orientation=i+1);
-        action(menu.text(R.string.editor_color) + " · " + String.format(java.util.Locale.ROOT,"#%06X",draft.screenBackgroundColor & 0xFFFFFF),()->
-                name(menu.text(R.string.editor_color) + " (RRGGBB)",String.format(java.util.Locale.ROOT,"%06X",draft.screenBackgroundColor & 0xFFFFFF),value->{
-                    String hex=value.trim().replaceFirst("^#","");
-                    if(!hex.matches("[0-9a-fA-F]{6}"))throw new IllegalArgumentException(menu.text(R.string.editor_hex));
-                    draft.screenBackgroundColor=Integer.parseInt(hex,16);edit(e,draft);
-                }));
+        background(menu, draft, () -> edit(e,draft));
         if(draft.getRetroShader()==0) {
             menu.toggle(menu.text(R.string.game_smoothing),draft.screenFilter,v->draft.screenFilter=v);
             menu.toggle(menu.text(R.string.game_fsr),draft.fsrUpscaling,v->draft.fsrUpscaling=v);

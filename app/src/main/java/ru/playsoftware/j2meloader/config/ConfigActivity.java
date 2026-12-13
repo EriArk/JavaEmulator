@@ -70,7 +70,7 @@ import ru.playsoftware.j2meloader.base.BaseActivity;
 import ru.playsoftware.j2meloader.databinding.ActivityConfigBinding;
 import ru.playsoftware.j2meloader.settings.KeyMapperActivity;
 import ru.playsoftware.j2meloader.util.FileUtils;
-import yuku.ambilwarna.AmbilWarnaDialog;
+import ru.playsoftware.j2meloader.ui.ColorChooser;
 
 import static ru.playsoftware.j2meloader.util.Constants.*;
 
@@ -825,17 +825,17 @@ public class ConfigActivity extends BaseActivity implements View.OnClickListener
 							})
 					.show();
 		} else if (id == R.id.select_screen_background_color) {
-			showColorPicker(binding.screenBackgroundHexColor);
+			showColorPicker(binding.screenBackgroundHexColor, R.string.editor_color, ProfileModel.DEFAULT_SCREEN_BACKGROUND);
 		} else if (id == R.id.update_keyboard_not_pressed_button_background_color) {
-			showColorPicker(binding.keyboardNotPressedButtonBackgroundColorHex);
+			showColorPicker(binding.keyboardNotPressedButtonBackgroundColorHex, R.string.PREF_VK_BACK, ProfileModel.DEFAULT_KEY_BACKGROUND);
 		} else if (id == R.id.update_keyboard_not_pressed_button_label_color) {
-			showColorPicker(binding.keyboardNotPressedButtonLabelColorHex);
+			showColorPicker(binding.keyboardNotPressedButtonLabelColorHex, R.string.PREF_VK_FORE, ProfileModel.DEFAULT_KEY_TEXT);
 		} else if (id == R.id.update_keyboard_pressed_button_label_color) {
-			showColorPicker(binding.keyboardPressedButtonLabelColorHex);
+			showColorPicker(binding.keyboardPressedButtonLabelColorHex, R.string.PREF_VK_SEL_FORE, ProfileModel.DEFAULT_PRESSED_TEXT);
 		} else if (id == R.id.update_keyboard_pressed_button_background_color) {
-			showColorPicker(binding.keyboardPressedButtonBackgroundColorHex);
+			showColorPicker(binding.keyboardPressedButtonBackgroundColorHex, R.string.PREF_VK_SEL_BACK, ProfileModel.DEFAULT_PRESSED_BACKGROUND);
 		} else if (id == R.id.update_keyboard_outline_color) {
-			showColorPicker(binding.keyboardOutlineColorHex);
+			showColorPicker(binding.keyboardOutlineColorHex, R.string.PREF_VK_OUTLINE, ProfileModel.DEFAULT_KEY_OUTLINE);
 		} else if (id == R.id.show_key_mappings) {
 			Intent i = new Intent(getIntent().getAction(), Uri.parse(configDir.getPath()),
 					this, KeyMapperActivity.class);
@@ -977,21 +977,11 @@ public class ConfigActivity extends BaseActivity implements View.OnClickListener
 		popup.show();
 	}
 
-	private void showColorPicker(EditText et) {
-		AmbilWarnaDialog.OnAmbilWarnaListener colorListener = new AmbilWarnaDialog.OnAmbilWarnaListener() {
-			@Override
-			public void onOk(AmbilWarnaDialog dialog, int color) {
-				et.setText(String.format("%06X", color & 0xFFFFFF));
-				ColorDrawable drawable = (ColorDrawable) TextViewCompat.getCompoundDrawablesRelative(et)[2];
-				drawable.setColor(color);
-			}
-
-			@Override
-			public void onCancel(AmbilWarnaDialog dialog) {
-			}
-		};
-		int color = parseInt(et.getText().toString().trim(), 16);
-		new AmbilWarnaDialog(this, color | 0xFF000000, colorListener).show();
+	private void showColorPicker(EditText et, int label, int reset) {
+		String hex = et.getText().toString().trim();
+		int current = hex.matches("[0-9a-fA-F]{6}") ? parseInt(hex, 16) : reset;
+		ColorChooser.show(this, getString(label), current, reset,
+				color -> et.setText(String.format(java.util.Locale.ROOT, "%06X", color)));
 	}
 
 	private void addResolutionToPresets() {

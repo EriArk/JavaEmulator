@@ -141,6 +141,12 @@ final class CompatibilityProfileTester {
 		}
 		params.compatibilityReasons = reasons;
 		applyDisplayDefaults(params, probe, fresh);
+		if (fresh && params.screenWidth == 240 && params.screenHeight == 320
+				&& params.detectedScreenWidth == 0) {
+			int[] size = JavaScreen.fallback(params, appDir);
+			params.screenWidth = size[0];
+			params.screenHeight = size[1];
+		}
 		params.compatibilityTested = true;
 		if (BuildConfig.HANDHELD_MODE) {
 			params.showKeyboard = false;

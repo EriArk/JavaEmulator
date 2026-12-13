@@ -207,7 +207,7 @@ public class LocalizedMenuTest {
         i.waitForIdleSync();
     }
 
-    static void capture(View view, String id) {
+    public static void capture(View view, String id) {
         if (!"true".equals(InstrumentationRegistry.getArguments().getString("captureEditor"))) return;
         android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(
                 view.getWidth(), view.getHeight(), android.graphics.Bitmap.Config.ARGB_8888);

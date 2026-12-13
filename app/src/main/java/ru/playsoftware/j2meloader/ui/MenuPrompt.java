@@ -58,8 +58,9 @@ public final class MenuPrompt {
 
         LinearLayout root = new LinearLayout(context) {
             @Override protected void onMeasure(int w, int h) {
+                boolean widePicker = body instanceof ColorChooser && MeasureSpec.getSize(h) < dp(context, 380);
                 int width = MeasureSpec.getMode(w) == MeasureSpec.EXACTLY ? MeasureSpec.getSize(w)
-                        : Math.min(dp(context, 400), MeasureSpec.getSize(w) - pad * 2);
+                        : Math.min(dp(context, widePicker ? 532 : 400), MeasureSpec.getSize(w) - pad * 2);
                 super.onMeasure(MeasureSpec.makeMeasureSpec(Math.max(1, width), MeasureSpec.EXACTLY), h);
             }
         };
@@ -117,7 +118,14 @@ public final class MenuPrompt {
         });
         dialog.setContentView(root);
         window.setGravity(Gravity.CENTER);
-        window.setLayout(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        // Floating Android themes can cap a landscape dialog at half the screen before
+        // the picker even measures. Reserve the full two-column width on short screens.
+        android.content.res.Configuration config = context.getResources().getConfiguration();
+        int width = WindowManager.LayoutParams.WRAP_CONTENT;
+        if (body instanceof ColorChooser && config.screenHeightDp < 380 && config.screenWidthDp >= 460) {
+            width = dp(context, Math.min(532, config.screenWidthDp - 32));
+        }
+        window.setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT);
         MenuLayout.watchDialog(dialog);
         dialog.show();
         if (body instanceof EditText) body.requestFocus();

@@ -71,7 +71,10 @@ public final class GameSettingsActivity extends AppCompatActivity {
                 if (restored != null) ProfilesManager.copyInto(restored, pages.draft());
             } catch (RuntimeException ignored) { }
         }
-        pages.home();
+        String section = state == null ? getIntent().getStringExtra("settings_page") : null;
+        if ("controls".equals(section)) pages.controls();
+        else if ("display".equals(section)) pages.display();
+        else pages.home();
         if (state != null) menu.restoreTouchEditor(state.getBundle("touchEditor"), pages.draft(), pages::controls);
     }
     @Override protected void onSaveInstanceState(Bundle state) {

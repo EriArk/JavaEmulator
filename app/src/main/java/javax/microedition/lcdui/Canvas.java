@@ -23,6 +23,7 @@ import static android.opengl.GLES20.*;
 
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
@@ -130,7 +131,7 @@ public abstract class Canvas extends Displayable {
 	private static boolean parallelRedraw;
 	private static boolean forceFullscreen;
 	private static volatile boolean showFps;
-	private static int backgroundColor;
+	private static volatile int backgroundColor;
 	private static int scaleRatio;
 	private static volatile int fpsLimit;
 	private static boolean screenshotRawMode;
@@ -1116,6 +1117,7 @@ public abstract class Canvas extends Displayable {
 		private GLSurfaceView mView;
 		private final int[] bgTextureId = new int[1];
 		private ShaderProgram program;
+		private int clearColor;
 		private volatile boolean geometryDirty = true;
 		private volatile boolean filterDirty = true;
 		private int textureWidth, textureHeight;
@@ -1147,8 +1149,7 @@ public abstract class Canvas extends Displayable {
 			enhancements = null; enhancementFailed = false;
 			countedSerial = Long.MIN_VALUE;
 			program = new ShaderProgram(shaderFilter);
-			int c = Canvas.backgroundColor;
-			glClearColor((c >> 16 & 0xff) / 255.0f, (c >> 8 & 0xff) / 255.0f, (c & 0xff) / 255.0f, 1.0f);
+			clearColor = 0; // All guest background colors are opaque. Force a refresh on first draw.
 			glDisable(GL_BLEND);
 			glDisable(GL_DEPTH_TEST);
 			glDepthMask(false);
@@ -1174,6 +1175,12 @@ public abstract class Canvas extends Displayable {
 		public void onDrawFrame(GL10 gl) {
 			glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0);
 			glViewport(0, 0, displayWidth, displayHeight);
+			// A live trial or its rollback can change the letterbox color without recreating this surface.
+			int color = Canvas.backgroundColor;
+			if (color != clearColor) {
+				glClearColor(Color.red(color) / 255f, Color.green(color) / 255f, Color.blue(color) / 255f, 1f);
+				clearColor = color;
+			}
 			glClear(GL_COLOR_BUFFER_BIT);
 			if (historyDirty.getAndSet(false) && enhancements != null) enhancements.resetHistory();
 			if (shaderFilter == null && !enhancementFailed && (fsrEnabled || interpolationEnabled || retroShader != 0)) {

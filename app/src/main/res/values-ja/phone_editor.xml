@@ -1,0 +1,10 @@
+<resources>
+    <string name="phone_screen">Java ME · ゲーム解像度</string>
+    <string name="phone_swap">幅と高さを入れ替える</string>
+    <string name="phone_default_help">サイズを検出できない新規 Java ME ゲームに適用します。自動は 240 × 320 です。</string>
+    <string name="phone_screen_help">拡大縮小前のゲーム内の画素数です。再起動が必要なゲームもあります。</string>
+    <string name="phone_edit">このゲームのみ編集</string>
+    <string name="phone_sat">彩度</string>
+    <string name="phone_value">明度</string>
+    <string name="phone_hue">色相</string>
+</resources>

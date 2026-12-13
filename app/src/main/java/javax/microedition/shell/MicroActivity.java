@@ -1023,7 +1023,8 @@ public class MicroActivity extends AppCompatActivity {
 				((Canvas) current).updateSize();
 				((Canvas) current).updateRenderingSettings();
 			}
-		}, this::showGameMenuPage, () -> settingsPages().display()).show();
+		}, this::showGameMenuPage, () -> settingsPages().display())
+				.withGuestScreen(() -> settingsPages().screenPresets(this::showDisplayPage)).show();
 	}
 	public void picturePreviewFailed() {
 		if (gameMenu != null) gameMenu.cancelPreviewPage();

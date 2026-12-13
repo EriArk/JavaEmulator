@@ -82,6 +82,74 @@ public class SharedProfileUiTest {
         try(FileOutputStream out=new FileOutputStream(new File(folder,name+".png"))){assertTrue(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out));}bitmap.recycle();
     }
     private void remove(File f)throws Exception{File[] children=f.listFiles();if(children!=null)for(File c:children)remove(c);assertTrue(f.delete());}
+    private View prompt() {
+        java.util.List<View> windows = android.view.inspector.WindowInspector.getGlobalWindowViews();
+        return windows.get(windows.size()-1);
+    }
+
+    @Test public void chooseGlobalDimensionsAndReuseGameProfiles() throws Exception {
+        Context c = ApplicationProvider.getApplicationContext();
+        File root = Files.createTempDirectory(c.getCacheDir().toPath(),"profile-edit-").toFile();
+        File dir = new File(root,"configs/Game");
+        assertTrue(dir.mkdirs());
+        ProfileModel game = new ProfileModel(dir);
+        assertTrue(ProfilesManager.saveConfig(game));
+        try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(SettingsActivity.class)) {
+            waitForHost(scenario);
+            for (SharedProfiles.Store store : new SharedProfiles.Store[]{SharedProfiles.GRAPHICS, SharedProfiles.CONTROLS}) {
+                String label = store.graphics ? "Night" : "Arcade";
+                if (store.graphics) game.screenBackgroundColor = 0x124689;
+                else game.touchTheme = 2;
+                boolean[] edit = {false};
+                scenario.onActivity(host -> menu = SharedProfileDialog.show(host,game,null,store,() -> edit[0] = true));
+                waitFor(menu.text(R.string.phone_edit));
+                capture("phone-" + label);
+                press(menu.text(R.string.editor_from_game));
+                main(() -> {
+                    View window = prompt();
+                    ((android.widget.EditText)nameInput(window)).setText(label);
+                    window.findViewById(android.R.id.button1).performClick();
+                });
+                assertEquals(1,store.read(root).profiles.size());
+                press(menu.text(R.string.editor_reset));
+                main(() -> prompt().findViewById(android.R.id.button1).performClick());
+                assertEquals(0,store.overrides(game).size());
+                chooseBase(label);
+                if (store.graphics) {
+                    assertEquals(0x124689,game.screenBackgroundColor);
+                    press(menu.text(R.string.settings_profiles));
+                    press(menu.text(R.string.phone_screen) + " · " + menu.text(R.string.pref_orientation_auto));
+                    main(() -> {
+                        View window = prompt();
+                        ((android.widget.EditText)described(window,menu.text(R.string.PREF_WIDTH))).setText("176");
+                        ((android.widget.EditText)described(window,menu.text(R.string.PREF_HEIGHT))).setText("220");
+                        window.findViewById(android.R.id.button1).performClick();
+                    });
+                    assertEquals(176,store.read(root).javaMeWidth);
+                    assertEquals(240,game.screenWidth);
+                    main(() -> menu.onBackPressed());
+                } else assertEquals(2,game.touchTheme);
+                assertTrue(ProfilesManager.saveConfig(game));
+                assertEquals(store.profileId(game),store.profileId(ProfilesManager.loadConfig(dir)));
+                press(menu.text(R.string.phone_edit));
+                InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                assertTrue(edit[0]);
+            }
+        } finally {
+            main(() -> { if (menu != null) menu.dismiss(); });
+            remove(root);
+        }
+    }
+
+    private View nameInput(View v) {
+        if (v instanceof android.widget.EditText) return v;
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup)v).getChildCount(); i++) {
+            View match = nameInput(((ViewGroup)v).getChildAt(i));
+            if (match != null) return match;
+        }
+        return null;
+    }
+
     @Test public void choosesNamedBaseClearsOverridesAndBulkAssignsTwoGames()throws Exception{
         Context c=ApplicationProvider.getApplicationContext();File root=Files.createTempDirectory(c.getCacheDir().toPath(),"shared-ui-").toFile();
         SharedProfiles.Catalog catalog=new SharedProfiles.Catalog();

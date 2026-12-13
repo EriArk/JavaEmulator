@@ -102,6 +102,15 @@ public class Config {
 	}
 
 	public static void startApp(Context context, String name, String path, boolean showSettings, String arguments) {
+		startApp(context, name, path, showSettings, arguments, null);
+	}
+
+	public static void openGameSettings(Context context, String name, String path, boolean controls) {
+		startApp(context, name, path, true, null, controls ? "controls" : "display");
+	}
+
+	private static void startApp(Context context, String name, String path, boolean showSettings,
+			String arguments, String section) {
 		path = io.github.eriark.abyssme.storage.StoragePaths.resolve(context, path);
         if (ru.playsoftware.j2meloader.catalog.AdditionalGames.launch(context, name, new File(path), showSettings)) return;
 		LaunchDiagnostics.record(context, showSettings ? "settings_requested" : "launch_requested",
@@ -115,10 +124,12 @@ public class Config {
 			intent.putExtra(KEY_MIDLET_NAME, name);
 			intent.putExtra(KEY_START_ARGUMENTS, arguments);
 			intent.putExtra("open_settings", true);
+			intent.putExtra("settings_page", section);
 			context.startActivity(intent);
 		} else if (showSettings) {
 			Intent intent = new Intent(ACTION_EDIT, Uri.parse(path),
 					context, GameSettingsActivity.class);
+			intent.putExtra("settings_page", section);
 			intent.putExtra(KEY_MIDLET_NAME, name);
 			intent.putExtra(KEY_START_ARGUMENTS, arguments);
 			context.startActivity(intent);

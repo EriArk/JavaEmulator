@@ -18,6 +18,13 @@ public final class DisplayPanel {
         this.back = back; this.advanced = advanced;
         preview = new DisplayPreview(profile, render); draft = preview.draft();
     }
+    private Runnable guestScreen;
+
+    public DisplayPanel withGuestScreen(Runnable edit) {
+        guestScreen = edit;
+        return this;
+    }
+
     public void show() {
         menu.page(menu.text(R.string.game_display));
         menu.setPageCleanup(this::undoQuietly);
@@ -52,6 +59,11 @@ public final class DisplayPanel {
             menu.choice(menu.text(R.string.game_rotation), menu.labels(R.array.game_rotations),
                     Math.floorMod(draft.screenRotation / 90, 4), i -> { draft.screenRotation = i * 90; apply(); });
         }
+        if (guestScreen != null) {
+            menu.action(menu.text(R.string.game_phone_resolution) + " · " + JavaScreen.size(draft.screenWidth, draft.screenHeight),
+                    R.drawable.ic_quick_size, () -> { undoQuietly(); guestScreen.run(); });
+        }
+        if (guestScreen != null) SharedProfileDialog.background(menu, draft, this::apply);
         menu.toggle(menu.text(R.string.PREF_SHOW_FPS), draft.showFps, enabled -> {
             draft.showFps = enabled;
             apply();

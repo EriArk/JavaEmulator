@@ -22,6 +22,8 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 **Unreleased setup changes.** [Per-game profiles and import recovery](checks/2026-12-13-setup.md) include category-specific resets, explicit retries for failed documents and cancellable folder scans. Five cartridge providers can request missing system files when starting an installed game. The existing phone setup flows remain separate. #190 remains open.
 
+**Unreleased phone settings.** [Java ME screen sizes, colors and per-game profiles](checks/2026-12-13-phone.md) document the new fallback for unrecognized Java ME sizes, the RGB picker and the profile editor. The local combined ARM64 build is separate from public downloads. #190 remains open.
+
 ## Genre discovery (2026-12-13)
 
 **Live service and catalogue, unreleased Android UI.** [Genre discovery](checks/2026-12-13-genres.md) covers the Library, Archive and Museum games. All 45 downloadable editions carry signed genre IDs in revision 15. Both Android layouts support offline corrections, backup and optional lookup of missing tags. RC 1 downloads remain unchanged.

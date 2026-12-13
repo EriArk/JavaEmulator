@@ -63,6 +63,8 @@ public final class GameSettingsPages {
     public void display() {
         menu.page(menu.text(R.string.game_display));
         profileAction(this::display, SharedProfiles.GRAPHICS);
+        if (javaGame) resolutionChoice(this::display);
+        if (javaGame) SharedProfileDialog.background(menu, draft, this::display);
         if (draft.platformControls == ru.playsoftware.j2meloader.input.PlatformControls.forEngine("pewpew"))
             menu.choice(menu.text(R.string.edit_matrix), new String[]{menu.text(R.string.edit_matrix_color), menu.text(R.string.edit_matrix_red)}, draft.pewStandalone ? 1 : 0,
                     i -> draft.pewStandalone = i == 1);
@@ -301,7 +303,9 @@ public final class GameSettingsPages {
     }
     private void profileAction(Runnable back, SharedProfiles.Store store) {
         menu.action(menu.text(SharedProfileDialog.titleFor(store)), R.drawable.ic_baseline_tune_24, () ->
-                SharedProfileDialog.show(menu.getContext(), draft, back, store));
+                SharedProfileDialog.show(menu.getContext(), draft, back, store,
+                        store.physical ? () -> host.mapping(draft, back)
+                                : !store.graphics && canEditLayout() ? () -> editLayout(back) : back));
     }
 
     public void gameShortcuts(Runnable back) {
@@ -378,14 +382,14 @@ public final class GameSettingsPages {
 
     public void advanced() {
         menu.page(menu.text(R.string.game_advanced));
-        resolutionChoice();
+        resolutionChoice(this::advanced);
         if (!live) menu.action(menu.text(R.string.game_compatibility_settings), R.drawable.ic_baseline_tune_24, host::advanced);
         footer();
     }
 
     public void screenPresets(Runnable back) {
         menu.page(menu.text(R.string.game_screen_presets));
-        resolutionChoice();
+        resolutionChoice(() -> screenPresets(back));
         trialAction();
         menu.setBackAction(back);
     }
@@ -492,28 +496,15 @@ public final class GameSettingsPages {
         menu.setBackAction(back);
     }
 
-    private void resolutionChoice() {
-        int autoWidth = draft.detectedScreenWidth > 0 ? draft.detectedScreenWidth : 240;
-        int autoHeight = draft.detectedScreenHeight > 0 ? draft.detectedScreenHeight : 320;
-        java.util.ArrayList<int[]> values = new java.util.ArrayList<>();
-        values.add(new int[]{autoWidth, autoHeight});
-        java.util.Collections.addAll(values, new int[]{128,128}, new int[]{128,160}, new int[]{176,208},
-                new int[]{176,220}, new int[]{208,208}, new int[]{240,320}, new int[]{320,240},
-                new int[]{352,416}, new int[]{360,640}, new int[]{480,800}, new int[]{480,854});
-        int selected = -1;
-        for (int i = 1; i < values.size(); i++) {
-            int[] size = values.get(i);
-            if (size[0] == draft.screenWidth && size[1] == draft.screenHeight) selected = i;
-        }
-        if (selected < 0) { selected = values.size(); values.add(new int[]{draft.screenWidth, draft.screenHeight}); }
-        String[] labels = new String[values.size()];
-        for (int i = 0; i < labels.length; i++) {
-            labels[i] = menu.text(R.string.game_resolution_value, values.get(i)[0], values.get(i)[1]);
-            if (i == 0) labels[i] = menu.text(R.string.game_auto_value, labels[i]);
-        }
-        menu.choice(menu.text(R.string.game_phone_resolution), labels, selected, i -> {
-            draft.screenWidth = values.get(i)[0]; draft.screenHeight = values.get(i)[1];
-        });
+    private void resolutionChoice(Runnable back) {
+        menu.action(menu.text(R.string.game_phone_resolution) + " · " + JavaScreen.size(draft.screenWidth, draft.screenHeight),
+                R.drawable.ic_quick_size, () -> JavaScreen.pick(menu.getContext(), draft, draft.screenWidth, draft.screenHeight,
+                        (w, h) -> {
+                            draft.screenWidth = w;
+                            draft.screenHeight = h;
+                            back.run();
+                            return true;
+                        }));
     }
 
     private void footer() {

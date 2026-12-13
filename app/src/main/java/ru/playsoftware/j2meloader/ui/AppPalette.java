@@ -39,9 +39,14 @@ public final class AppPalette {
         return wrapper;
     }
     public static int modernAccent(Context context) {
+        return ru.playsoftware.j2meloader.util.AppearanceContext.accent(context).isEmpty()
+                ? defaultAccent(context, true) : color(context, R.color.accent);
+    }
+
+    static int defaultAccent(Context context, boolean modern) {
         String palette = selected(context);
-        if (!ru.playsoftware.j2meloader.util.AppearanceContext.accent(context).isEmpty() ||
-                (!"classic".equals(palette) && !"amoled".equals(palette))) return color(context, R.color.accent);
+        if (!modern || (!"classic".equals(palette) && !"amoled".equals(palette)))
+            return themeColor(context, R.color.accent);
         return ColorUtils.calculateLuminance(color(context, R.color.background)) < .4 ? 0xffc6acff : 0xff604293;
     }
     public static int onAccent(int color) {
@@ -61,6 +66,10 @@ public final class AppPalette {
                 } catch (IllegalArgumentException ignored) { }
             }
         }
+        return themeColor(context, resource);
+    }
+
+    private static int themeColor(Context context, int resource) {
         int attr = 0;
         if (resource == R.color.primary) attr = R.attr.abyss_primary;
         if (resource == R.color.primary_dark) attr = R.attr.abyss_primary_dark;

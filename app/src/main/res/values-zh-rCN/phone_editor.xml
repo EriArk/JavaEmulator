@@ -1,0 +1,10 @@
+<resources>
+    <string name="phone_screen">Java ME · 游戏分辨率</string>
+    <string name="phone_swap">交换宽度和高度</string>
+    <string name="phone_default_help">用于未检测到尺寸的新 Java ME 游戏。自动模式使用 240 × 320。</string>
+    <string name="phone_screen_help">游戏内的像素尺寸，不受缩放影响。部分游戏需要重新启动。</string>
+    <string name="phone_edit">仅编辑此游戏</string>
+    <string name="phone_sat">饱和度</string>
+    <string name="phone_value">亮度</string>
+    <string name="phone_hue">色相</string>
+</resources>

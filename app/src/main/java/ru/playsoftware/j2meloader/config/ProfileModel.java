@@ -32,6 +32,12 @@ import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.util.SparseIntArrayAdapter;
 
 public class ProfileModel {
+	static final int DEFAULT_SCREEN_BACKGROUND = 0x101218;
+	static final int DEFAULT_KEY_OUTLINE = 0x3E4652;
+	static final int DEFAULT_KEY_TEXT = 0xE6EDF3;
+	static final int DEFAULT_KEY_BACKGROUND = 0x20242C;
+	static final int DEFAULT_PRESSED_TEXT = 0x101218;
+	static final int DEFAULT_PRESSED_BACKGROUND = 0xFFB62E;
     @SerializedName("sharedSettings")
     public boolean sharedSettings;
     @SerializedName("sharedProfileId")
@@ -393,7 +399,7 @@ public class ProfileModel {
 		version = VERSION;
 		screenWidth = 240;
 		screenHeight = 320;
-		screenBackgroundColor = 0x101218;
+		screenBackgroundColor = DEFAULT_SCREEN_BACKGROUND;
 		screenScaleType = 1;
 		screenGravity = 2;
 		screenScaleRatio = 100;
@@ -416,11 +422,11 @@ public class ProfileModel {
 		vkButtonShape = VirtualKeyboard.ROUND_RECT_SHAPE;
 		vkAlpha = 64;
 
-		vkBgColor = 0x20242C;
-		vkFgColor = 0xE6EDF3;
-		vkBgColorSelected = 0xFFB62E;
-		vkFgColorSelected = 0x101218;
-		vkOutlineColor = 0x3E4652;
+		vkBgColor = DEFAULT_KEY_BACKGROUND;
+		vkFgColor = DEFAULT_KEY_TEXT;
+		vkBgColorSelected = DEFAULT_PRESSED_BACKGROUND;
+		vkFgColorSelected = DEFAULT_PRESSED_TEXT;
+		vkOutlineColor = DEFAULT_KEY_OUTLINE;
 		systemProperties = ContextHolder.getAssetAsString("defaults/system.props");
 		keyMappingProfiles = KeyMapper.createBuiltInProfiles();
 		activeKeyMappingProfile = 0;

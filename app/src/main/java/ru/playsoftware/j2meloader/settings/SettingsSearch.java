@@ -105,6 +105,7 @@ final class SettingsSearch {
         switch (key) {
             case "pref_graphics_profiles":
                 labels = new int[]{R.string.editor_graphics, R.string.game_display, R.string.game_picture_size,
+                        R.string.phone_screen, R.string.game_phone_resolution, R.string.editor_color,
                         R.string.game_orientation, R.string.game_enhancements}; break;
             case "pref_shared_profiles":
                 labels = new int[]{R.string.editor_touch, R.string.game_touch_layout, R.string.game_button_size,

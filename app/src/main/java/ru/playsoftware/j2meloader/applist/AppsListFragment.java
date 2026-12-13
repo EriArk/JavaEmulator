@@ -1830,6 +1830,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             if (external != null) profile = external.loadGameSettings();
             else {
                 File dir = new File(app.getParentFile().getParentFile(), "configs/" + app.getName());
+                // Do not materialize a stock config before the first compatibility probe.
+                if (!new File(dir, Config.MIDLET_CONFIG_FILE).isFile()
+                        && !ru.playsoftware.j2meloader.catalog.AdditionalGames.isManaged(app)) {
+                    dialog.dismiss();
+                    Config.openGameSettings(requireActivity(), item.getTitle(), app.getPath(), controls);
+                    return;
+                }
                 profile = ru.playsoftware.j2meloader.config.ProfilesManager.openGameConfig(dir);
             }
         } catch (IOException error) { dialog.message(getString(R.string.library_settings_load_failed)); return; }

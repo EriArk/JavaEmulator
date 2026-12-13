@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-13 — Java ME screen size, colors and game profiles (#190)
+
+**Public source.** Choose a fallback resolution for new Java ME games in Graphics profiles. Detected dimensions and saved games keep their own settings. Added a visual RGB picker for game backgrounds, keypad colors and the UI accent. Per-game profile menus now separate local editing from shared changes and put individual setting sources behind a details action in both layouts. [Behavior and checks](docs/checks/2026-12-13-phone.md)
+
 ## 2026-12-13 — Modern pause and touch layout (#190)
 
 **Public source.** Added shortcuts for the active game, a live-game frame in the layout preview where available, and direct per-control movement, size, opacity and visibility. The Gamepad and Touch zones shortcuts share input detection. Players can position zones with a D-pad and see when a zone takes priority over a key. Advanced mappings, profiles and reversible trials remain available. [Checks and limits](docs/checks/2026-12-13-pause.md)

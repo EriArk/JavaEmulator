@@ -160,6 +160,7 @@ public class CompatibilityTestActivity extends AppCompatActivity {
 				getIntent().getBooleanExtra("open_settings", false) ? GameSettingsActivity.class : MicroActivity.class);
 		intent.putExtra(KEY_MIDLET_NAME, appName);
 		intent.putExtra(KEY_START_ARGUMENTS, arguments);
+		intent.putExtra("settings_page", getIntent().getStringExtra("settings_page"));
 		startActivity(intent);
 		finish();
 	}

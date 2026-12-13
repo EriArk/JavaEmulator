@@ -1,0 +1,10 @@
+<resources>
+    <string name="phone_screen">Java ME · Разрешение игры</string>
+    <string name="phone_swap">Поменять ширину и высоту местами</string>
+    <string name="phone_default_help">Для новых игр Java ME, если размер не определён. Авто — 240 × 320.</string>
+    <string name="phone_screen_help">Размер экрана внутри игры, независимо от масштаба. Иногда нужен перезапуск игры.</string>
+    <string name="phone_edit">Изменить только для этой игры</string>
+    <string name="phone_sat">Насыщенность</string>
+    <string name="phone_value">Яркость</string>
+    <string name="phone_hue">Тон</string>
+</resources>

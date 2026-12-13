@@ -1,0 +1,10 @@
+<resources>
+    <string name="phone_screen">Java ME · Spielauflösung</string>
+    <string name="phone_swap">Breite und Höhe tauschen</string>
+    <string name="phone_default_help">Für neue Java-ME-Spiele ohne erkannte Größe. Automatisch gilt 240 × 320.</string>
+    <string name="phone_screen_help">Auflösung im Spiel, unabhängig von der Skalierung. Manche Spiele erfordern einen Neustart.</string>
+    <string name="phone_edit">Nur dieses Spiel ändern</string>
+    <string name="phone_sat">Sättigung</string>
+    <string name="phone_value">Helligkeit</string>
+    <string name="phone_hue">Farbton</string>
+</resources>

@@ -42,6 +42,8 @@ public final class SharedProfiles {
         public int version = 2;
         /** True only for the independent graphics catalog split from Beta 6. */
         public boolean legacyCombined;
+        // Graphics catalog metadata, never mixed into inherited picture settings.
+        public int javaMeWidth, javaMeHeight;
         @com.google.gson.annotations.JsonAdapter(SharedValuesAdapter.class)
         public JsonObject defaults = new JsonObject();
         public ArrayList<Entry> profiles = new ArrayList<>();
@@ -250,6 +252,14 @@ public final class SharedProfiles {
         }
         public void importCatalog(Catalog source,File destination) throws IOException {
             validate(source);
+            // Restore a new library's fallback, never replace the destination's explicit Auto or size.
+            if (graphics && JavaScreen.valid(source.javaMeWidth, source.javaMeHeight)
+                    && !new File(destination,FILE).exists() && !new File(destination,FILE+".bak").exists()) {
+                Catalog restored = read(destination);
+                restored.javaMeWidth = source.javaMeWidth;
+                restored.javaMeHeight = source.javaMeHeight;
+                write(destination,restored);
+            }
             for(Entry e:source.profiles){ProfileModel p=new ProfileModel();setSettings(p,true);setProfileId(p,e.id);
                 setPortable(p,base(source,e.id));setPortableName(p,e.name);importPortable(p,destination);}
             if(source.defaults.size()>0){ProfileModel p=new ProfileModel();setSettings(p,true);

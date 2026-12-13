@@ -1,0 +1,10 @@
+<resources>
+    <string name="phone_screen">Java ME · Résolution du jeu</string>
+    <string name="phone_swap">Inverser largeur et hauteur</string>
+    <string name="phone_default_help">Pour les nouveaux jeux Java ME sans taille détectée. Auto utilise 240 × 320.</string>
+    <string name="phone_screen_help">Résolution vue par le jeu avant mise à l’échelle. Certains jeux nécessitent un redémarrage.</string>
+    <string name="phone_edit">Modifier ce jeu uniquement</string>
+    <string name="phone_sat">Saturation</string>
+    <string name="phone_value">Luminosité</string>
+    <string name="phone_hue">Teinte</string>
+</resources>

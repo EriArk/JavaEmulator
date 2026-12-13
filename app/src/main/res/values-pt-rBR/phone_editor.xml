@@ -1,0 +1,10 @@
+<resources>
+    <string name="phone_screen">Java ME · Resolução do jogo</string>
+    <string name="phone_swap">Trocar largura e altura</string>
+    <string name="phone_default_help">Para novos jogos Java ME sem tamanho detectado. Automático usa 240 × 320.</string>
+    <string name="phone_screen_help">Pixels vistos pelo jogo, sem escala. Alguns jogos precisam ser reiniciados.</string>
+    <string name="phone_edit">Editar apenas este jogo</string>
+    <string name="phone_sat">Saturação</string>
+    <string name="phone_value">Brilho</string>
+    <string name="phone_hue">Matiz</string>
+</resources>
