@@ -13,6 +13,8 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-13 — AbyssME 1.0.0 RC 1
 
+**Website.** The [AbyssME page](https://abysstail.art/en/projects/abyssme) now shows the Library, Museum, Archive and Retro Snake on a handheld preview. It includes the Retroid film and links each of the 59 public ARM64 platforms to its exhibit. Both Android download routes recognize release candidates. In the [museum](https://abysstail.art/en/campaigns/abyssme), choose a guided tour, follow a stop to a device and return to the same passage. Nine halls and edition filters help narrow the collection. [Checks](docs/checks/2026-12-13-rc1.md#website)
+
 **GitHub prerelease.** [Build 341](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1) brings the illustrated tours, on-demand game downloads, interface themes and controller refinements below to both public editions. Update offers are live in public catalogue revision 14. The 90-platform APK is a separate private build. [Release notes](docs/releases/v1.0.0-rc.1.md) · [Checks](docs/checks/2026-12-13-rc1.md)
 
 ## 2026-12-13 — Beta 7 candidates

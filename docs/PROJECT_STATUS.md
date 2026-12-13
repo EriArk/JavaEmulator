@@ -20,6 +20,8 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 **GitHub prerelease.** [Build 341](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1) has two public APKs. ARM64 includes 59 platforms and ARMv7 includes Java ME and Mophun. Public catalogue revision 14 offers both updates, with the same on-demand games as revision 13. The private 90-platform tester remains separate. [Verification and scope](checks/2026-12-13-rc1.md)
 
+**Website.** The [project page](https://abysstail.art/en/projects/abyssme) offers RC 1 for both public architectures. The [Pocket Gaming Museum](https://abysstail.art/en/campaigns/abyssme) has all 36 guided tours, 216 stops and 90 records, including the 31 additional platforms outside public ARM64. The website is deployed separately from this repository. [Website checks](checks/2026-12-13-rc1.md#website)
+
 ## Beta 7 candidates (2026-12-13)
 
 **Unreleased.** [Local builds and checks](checks/2026-12-13-beta7-candidates.md)
