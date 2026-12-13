@@ -40,11 +40,7 @@ final class ArchiveCatalogue {
         GameGenres.get(context).update(current.getJSONArray("games"));
         if (current.has("systemResources")) load(systems, current.getJSONArray("systemResources"));
         if (current.has("museum")) load(museum, current.getJSONArray("museum"));
-        if (current.has("updates")) load(updates, current.getJSONArray("updates"));
-        if (context.getPackageName().endsWith(".dingoocheck.debug")) {
-            JSONArray offers = ArchiveFeed.tester(context).current().optJSONArray("updates");
-            if (offers != null) load(updates, offers);
-        }
+        loadUpdates(context, current, updates);
         try (BufferedReader reader = reader(context, "archive/system-resources.tsv")) {
             reader.readLine();
             for (String line; (line = reader.readLine()) != null;) {
@@ -52,6 +48,27 @@ final class ArchiveCatalogue {
                 if (fields.length != 5) throw new IOException("Invalid resource inventory");
                 resources.add(fields);
             }
+        }
+    }
+
+    // Re-read signed offers at install time. A download or permission dialog can
+    // outlive a catalogue refresh, and tester offers have their own revision.
+    JSONObject currentUpdate(Context context, String digest) throws IOException, JSONException {
+        List<JSONObject> offers = new ArrayList<>();
+        loadUpdates(context, feed.current(), offers);
+        for (JSONObject offer : offers) {
+            if (digest.equals(offer.optString("sha256"))
+                    && context.getPackageName().equals(offer.optString("package"))) return offer;
+        }
+        return null;
+    }
+
+    private static void loadUpdates(Context context, JSONObject current, List<JSONObject> out)
+            throws IOException, JSONException {
+        if (current.has("updates")) load(out, current.getJSONArray("updates"));
+        if (context.getPackageName().endsWith(".dingoocheck.debug")) {
+            JSONArray offers = ArchiveFeed.tester(context).current().optJSONArray("updates");
+            if (offers != null) load(out, offers);
         }
     }
 

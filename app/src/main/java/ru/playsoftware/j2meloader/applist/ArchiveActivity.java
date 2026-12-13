@@ -1173,12 +1173,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         render();
         worker.execute(() -> {
             try {
-                org.json.JSONArray updates = catalogue.feed.current().getJSONArray("updates");
-                JSONObject record = null;
-                for (int i = 0; i < updates.length(); i++) {
-                    JSONObject candidate = updates.getJSONObject(i);
-                    if (digest.equals(candidate.optString("sha256"))) { record = candidate; break; }
-                }
+                JSONObject record = catalogue.currentUpdate(this, digest);
                 if (record == null) throw new IOException(getString(R.string.archive_no_update));
                 File file = new File(updateFolder(record), "update.apk");
                 Intent installer = ArchiveUpdates.installer(this, record, file);
