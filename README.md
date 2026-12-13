@@ -2,11 +2,11 @@
 
 ### An Interactive Archive of Pocket Gaming History.
 
-**AbyssME is an open-source multi-platform emulator for Android, dedicated to the history of mobile and portable games.** From Java phones and early smartphones to Japanese carrier games, PDAs, electronic dictionaries, calculators and tiny independent handhelds, it brings together very different gaming systems in one place.
+**AbyssME is a free, open-source Android emulator and interactive museum of mobile and portable gaming.**
 
-Explore the illustrated device gallery, import your own games and play using a touchscreen or a controller. Each platform has its own software, hardware characteristics and history; the library brings them together without erasing their differences.
+Explore the history of Java phones, early smartphones, Japanese carrier games, pocket computers, electronic dictionaries, calculators and unusual handhelds. Discover their games in the Museum, download compatible freely distributable titles from the Archive, or bring your own collection and play in the Library.
 
-[**Download AbyssME**](https://abysstail.art/en/projects/abyssme) · [**GitHub releases**](https://github.com/EriArk/JavaEmulator/releases) · [**Discord**](https://abysstail.art/discord) · [**Report an issue**](https://github.com/EriArk/JavaEmulator/issues)
+[**Download AbyssME**](https://abysstail.art/en/projects/abyssme) · [**Visit the online Museum**](https://abysstail.art/en/campaigns/abyssme) · [**GitHub releases**](https://github.com/EriArk/JavaEmulator/releases) · [**Discord**](https://abysstail.art/discord)
 
 <!-- release-summary:start -->
 | Public ARM64 | Combined ARM64 tester | Development roadmap |
@@ -15,70 +15,118 @@ Explore the illustrated device gallery, import your own games and play using a t
 | 1.0.0 RC 1 | Experimental development build | 6 remaining |
 <!-- release-summary:end -->
 
-Android 10 or newer. A separate 32-bit ARMv7 edition supports Java ME and Mophun. AbyssME 1.0 is at the release candidate stage. Compatibility varies by game.
-
 <p align="center">
-  <img src="screenshots/development/2026-12-04-nspire/platforms.png" width="48%" alt="Platform gallery with BlackBerry 10, Tiny Arcade, calculators and Motorola phones">
-  <img src="screenshots/development/2026-12-04-zune/library.png" width="48%" alt="Microsoft Zune HD homebrew games in the AbyssME library">
+  <img src="screenshots/development/2026-12-12-tour-covers/home.webp" width="48%" alt="Modern Museum home with the Japanese mobile gaming tour and themed halls">
+  <img src="screenshots/development/2026-12-12-tours/retroid-07-06.webp" width="48%" alt="The Japan we missed guided tour, with interactive Aquaplus P/ECE and Sharp Zaurus exhibits">
 </p>
 
-*Development captures from the Retroid Pocket Classic, December 4, 2026.*
+<p align="center">
+  <a href="https://github.com/EriArk/JavaEmulator/blob/3ee02c4bcb2ebb5a8edc6737dd466407a5a32298/screenshots/releases/v0.9.0-beta.7/retroid-pocket-classic-tour.mp4"><b>▶ Watch AbyssME in action — 3:12</b></a><br>
+  <a href="https://raw.githubusercontent.com/EriArk/JavaEmulator/3ee02c4bcb2ebb5a8edc6737dd466407a5a32298/screenshots/releases/v0.9.0-beta.7/retroid-pocket-classic-tour.mp4">Open the MP4 directly</a> · <a href="https://abysstail.art/en/projects/abyssme">Watch on the project website</a>
+</p>
 
-[**Watch the Retroid walkthrough**](screenshots/releases/v0.9.0-beta.7/retroid-pocket-classic-tour.mp4) · 3 min 12 s, including the separate 90-platform tester library
+*Actual Retroid Pocket Classic development captures from December 12, 2026. The walkthrough demonstrates the public download flow and the separate 90-platform experimental tester library; it is not a demonstration of 90 platforms in the public APK.*
 
 ## Download
 
-Download [AbyssME 1.0.0 RC 1](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1) or open **Archive → App updates → Check now** in Beta 6.
+**AbyssME 1.0.0 RC 1** — the first release candidate for 1.0. Android 10 or newer is required.
 
-| Edition | Included platforms | Requirements |
-| --- | --- | --- |
-| Public ARM64 | 59 | Android 10+, 64-bit ARM |
-| Public ARMv7 | Java ME and Mophun | Android 10+, 32-bit ARM support |
-| Combined tester | 90, including the experimental platforms listed below | Android 10+, 64-bit ARM |
+| Edition | Included platforms | Archive titles compatible with edition | Download |
+| --- | --- | ---: | --- |
+| Public ARM64 | 59 | 39 | [ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.1/AbyssME-1.0.0-rc.1.apk) |
+| Public ARMv7 | Java ME and Mophun | 3 | [ARMv7 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.1/AbyssME-1.0.0-rc.1-armv7.apk) |
+| Combined tester | 90 | 45 | [Join Discord for the tester](https://abysstail.art/discord) |
 
-For the combined tester and feedback, join the [AbyssME Discord](https://abysstail.art/discord). Tester availability is separate from the public release: several engines still need compatibility, stability or redistribution work before wider release.
+The public ARM64 APK requires 64-bit ARM support; ARMv7 requires 32-bit ARM support. The **90-platform experimental tester is distributed separately through Discord**, not through the public GitHub release or website download buttons. Some additional engines still need compatibility, stability or redistribution work.
 
-**Games and system files.** Import your own games or download compatible homebrew and demos from the Archive. Archive games are installed on demand. AbyssME does not bundle commercial games, proprietary firmware, BIOS or ROM images. Some platforms require additional matching system files.
+Already using Beta 6? Open **Archive → App updates → Check now**, or install the matching official APK over the existing installation. Android requires confirmation. Back up your library and saves before updating.
 
-[Release notes](docs/releases/v1.0.0-rc.1.md) · [Current status and testing evidence](docs/PROJECT_STATUS.md) · [Changelog](CHANGELOG.md)
+[Release notes](docs/releases/v1.0.0-rc.1.md) · [Release verification](docs/checks/2026-12-13-rc1.md) · [APK checksums](docs/releases/v1.0.0-rc.1/SHA256SUMS) · [Changelog](CHANGELOG.md)
 
-## Explore the museum
+## Explore the Museum
 
-In Modern, explore nine halls or choose one of 36 illustrated guided tours. Open an exhibit and select **Games** to find compatible titles. Try the Nokia 6230 exhibit for Retro Snake. The Archive can receive new games and Museum material independently of app updates.
+The Museum is a fully browsable offline collection, even if you have never imported a game. Switch between **Library** and **Museum** in Modern mode or use L2/R2 on a compatible controller.
 
-The platform gallery is a collection of illustrated devices, not a list of technical core names. Select a device to open its library. Turn on **Show platforms without games** to discover more systems, even before importing anything.
+| Collection | Contents |
+| --- | --- |
+| Historical exhibits | 90 illustrated device and platform histories, specifications, galleries and sources |
+| Museum halls | 9 themed collections covering phones, pocket computers, calculators, handhelds and more |
+| Guided tours | 36 illustrated routes with 216 stops and saved reading progress |
+| Historical discovery | Six decades of history, timelines and regional collections |
+| Languages | English, Spanish, Brazilian Portuguese, Russian, French, German, Japanese and Simplified Chinese |
 
-Long-press a device tile, or press **X** on a controller with the tile focused, to open its history card. Almost every integrated platform has an illustrated article covering its origins, design, unusual features and place in gaming history, together with a few technical facts and source credits. The articles are bundled and readable offline in **eight languages**: English, Spanish, Brazilian Portuguese, Russian, French, German, Japanese and Simplified Chinese.
-
-The archive also has optional on-demand game information. Local game metadata is available immediately; when online lookup is enabled, supported titles can receive sourced game descriptions that remain readable offline after retrieval.
-
-<p align="center">
-  <img src="screenshots/development/2026-12-04-zune/device-history.png" width="48%" alt="Illustrated history of the Microsoft Zune HD">
-  <img src="screenshots/development/2026-12-04-prizm/history.png" width="48%" alt="Illustrated history of Casio Prizm graphing calculators">
-</p>
-
-[Historical collection and editorial guidelines](archive/platform-history/README.md) · [Game information service](services/game-archive/README.md)
-
-## Features
-
-- **Unified library.** Platform gallery, game gallery, list and grid views, search, sorting, collections, favorites, recent games, play-time tracking and game artwork. Import individual games or scan supported folders and archives.
-- **Touch and controller support.** Phone keypads, virtual gamepads, stylus and touch input, platform-specific controls, remappable physical buttons and controller-to-touch mappings where supported.
-- **Individual game profiles.** Move, resize or hide touch buttons; adjust their appearance and choose overlay or dedicated control areas where supported. Reuse named control profiles without changing the original game's configuration.
-- **Display and performance tools.** Original screen sizes, orientation, image rotation, aspect ratio, scaling, screen placement and FPS overlay on supported engines. Pixel smoothing, xBRZ, FSR, CRT and LCD effects are available on compatible rendering paths. Preview supported display changes before keeping them.
-- **Storage and continuity.** Per-game data, native saves and save states where supported, virtual phones, writable flash or SD cards where required, and library backup/restore. Registered removable microSD cards can hold independent libraries with their own saves and virtual phones.
-- **Designed for Android phones and gaming handhelds.** Adaptive portrait and landscape layouts, dark/light themes and controller navigation. Single-player emulation does not require an account.
-- **External launcher integration.** Documented workflows for Daijisho, Beacon and Pegasus, plus ES-DE setup examples; compatibility can vary by frontend and configuration.
-
-Not every engine supports every setting, state or input mode. The shared interface keeps these differences visible where they matter.
+The full historical collection is independent of the playable engine selection in your installed edition. An exhibit can be explored even when its emulator is not available in that build.
 
 <p align="center">
-  <img src="screenshots/releases/v0.9.0-beta.2/minimal-keypad-portrait.png" width="30%" alt="Minimal phone keypad appearance">
-  <img src="screenshots/releases/v0.9.0-beta.2/docked-toolbar-java-portrait.png" width="30%" alt="Docked game toolbar and touch controls">
+  <img src="screenshots/development/2026-12-12-tour-covers/listreal.webp" width="48%" alt="Guided tour selection with new editorial covers and individual reading progress">
+  <img src="screenshots/development/2026-12-12-tours/retroid-07-06.webp" width="48%" alt="A guided tour stop with individual device links and historical narration">
 </p>
+
+Each guided tour has its own editorial cover and illustrated scenery. The lighting changes from morning to evening across its six stops. An optional museum guide uses six different poses as a separate visual layer, and each device can be opened directly from the story. Swipe or use L1/R1 to turn the page.
+
+<p align="center">
+  <img src="screenshots/development/2026-12-12-japan/phone.webp" width="95%" alt="Portrait tour reader at three different stops, with changing light, Japanese phones and the optional guide">
+</p>
+
+*The Japan we missed — portrait layout previews captured using Android display overrides on Retroid.*
+
+Explore all 36 tours in the [online Pocket Gaming Museum](https://abysstail.art/en/campaigns/abyssme), or see the [complete tour cover collection](design-concepts/museum/generated-tour-covers-v2/contact-sheet.webp) and [additional guided tour screenshots](docs/checks/2026-12-12-tours.md).
+
+Historical photographs and illustrations carry source and artwork credits. Decorative cover art and SVG scenes are editorial visuals, not archival photographs.
+
+## Discover the Archive
+
+The shared Archive makes the museum playable without requiring an existing game collection. The current signed catalogue contains **45 downloadable games across 22 platforms**, including open-source homebrew and original games developed for AbyssME. The public ARM64 edition has 39 compatible entries; the full tester can access all 45.
+
+- Open a Museum exhibit and select **Games** to see compatible catalogue entries and your existing installed games. Use the action beside a title to download or play it.
+- Browse the Archive for game artwork, screenshots, descriptions, editions, authors, licenses, source links and compatibility.
+- Download games on demand through the shared queue. Installed titles appear in your existing Library, with the same saves and control profiles.
+- Check for new games, historical articles, credited photographs, guided tours and app updates through signed catalogues. Museum materials can be updated independently of the APK; optional daily checks respect your network preferences.
+
+<p align="center">
+  <img src="screenshots/development/2026-12-12-archive-play/installation.webp" width="82%" alt="Archive download queue, completed installation and Pocket Lights running on Retroid">
+</p>
+
+**Try it:** Museum → Mobile phones → Nokia 6230 → Games → Retro Snake. Download the game and start it when the Play action appears.
+
+The long-term goal is to offer at least two legally distributable games for every integrated platform wherever legally and technically possible. This is still a growing collection, not a complete library of commercial games. No commercial ROMs or proprietary firmware are bundled; some systems require files supplied by the player.
+
+[Archive coverage and source records](archive/packages/museum-coverage.json) · [Game licensing and sources](archive/games/EDITION_SOURCES.md) · [Archive package documentation](archive/packages/README.md) · [Museum content updates](docs/checks/2026-12-12-museum-sync.md)
+
+## Your Library
+
+Keep your games organized in one place, browse illustrated platform shelves, import supported files or archives and play with a touchscreen or controller. **Continue playing** reopens the most recent game; supported sessions also record a private gameplay thumbnail and elapsed play time.
+
+<p align="center">
+  <img src="screenshots/development/2026-12-12-menu/continue.webp" width="100%" alt="Modern Library with Continue playing, frequently used platforms and recent games at portrait, square and wide layouts">
+</p>
+
+- Platform and game galleries, list and grid views, search, sorting, collections, favorites, recent games and play-time tracking.
+- Individual game profiles, custom artwork and Android home-screen game shortcuts.
+- Native saves, save states and virtual devices where supported, plus library backup and restore. Registered removable microSD cards can hold independent libraries.
+- External launcher support with documented Daijisho, Beacon, Pegasus and ES-DE workflows.
+
+Single-player emulation and museum browsing do not require an account.
+
+## Controls, display and appearance
+
+Designed for Android phones and gaming handhelds, with adaptive portrait and landscape layouts, controller navigation and per-game settings.
+
+- **Controls:** configurable phone keypads, virtual gamepads, stylus/touch input, remappable physical buttons, reusable profiles and controller-to-touch mappings. Move, resize, hide or adjust touch buttons; use one or two virtual sticks where supported. The D-pad can simulate a continuous touchscreen joystick gesture on compatible engines.
+- **Display:** original screen sizes, aspect ratio, rotation, game-area placement, scaling and FPS overlay. Supported rendering paths offer pixel smoothing, xBRZ, FSR, CRT and LCD effects.
+- **Appearance:** nine color palettes, custom accents, adjustable lighting, seven backgrounds (including animated rain), four menu music tracks and four sound sets. Search localized settings and preview audio before saving.
+- **Classic or Modern:** choose either interface in Appearance. The original library workflow remains available.
+
+<p align="center">
+  <img src="screenshots/development/2026-12-12-visual-themes/themes.webp" width="48%" alt="Dark, OLED and light Archive appearances and the nine-palette selector">
+  <img src="screenshots/development/2026-12-12-modern-popups/tiletwins.webp" width="48%" alt="Classic and Modern game menus, display filters and exit confirmation in TileTwins">
+</p>
+
+Not every engine supports every setting, input method or save-state feature. Compatibility varies by game and by the specific emulated device.
 
 ## Platform catalogue
 
-The catalogue counts platform shelves, not individual hardware models or independent emulator cores. Related models and the two generations of N-Gage can share a shelf. Public platforms are included in the signed ARM64 APK; the tester also includes every entry in the last column.
+A platform is a playable library shelf, not necessarily a separate emulator core or hardware model. The public ARM64 release includes the platforms in the middle column. The 90-platform experimental tester additionally includes the right column.
 
 <!-- platform-catalog:start -->
 | Category | Public ARM64 (59) | Additional tester platforms (31) |
@@ -98,24 +146,26 @@ The catalogue counts platform shelves, not individual hardware models or indepen
 ### A few important distinctions
 
 - Java ME includes Nokia Asha / Series 40 games; Asha is not counted again.
-- The BlackBerry 10, Tizen, Sailfish and bada entries currently cover particular application formats or runtime paths, not the complete original operating systems.
-- TI-Nspire currently focuses on supported calculator document games; Zune HD focuses on XNA homebrew. Windows Phone 7 XNA is distinct from native Windows Phone 8.
-- Game & Watch includes supported MGW simulators and device-specific emulation paths; the existence of the shelf does not mean every LCD title is supported.
-- Zeebo is retained as a deliberate home-console exception because of its mobile BREW heritage.
+- BlackBerry 10, Tizen, Sailfish and bada cover particular application formats or runtime paths, not the complete original operating systems.
+- TI-Nspire focuses on supported calculator document games; Zune HD focuses on XNA homebrew. Windows Phone 7 XNA is distinct from native Windows Phone 8.
+- Game & Watch includes supported MGW simulators and device-specific emulation paths; not every LCD title is supported.
+- The two N-Gage generations share a shelf. Zeebo is a deliberate home-console exception because of its mobile BREW heritage.
 
-Six remaining roadmap platforms: iPod Click Wheel, RockIt Twist, PlayStation Mobile, native Windows Phone 8, OpenPandora and Motorola P2K. They are **not counted in the 90-platform tester**. Some already have isolated research or startup results, but not integrated Android game shelves.
+Six remaining roadmap platforms: iPod Click Wheel, RockIt Twist, PlayStation Mobile, native Windows Phone 8, OpenPandora and Motorola P2K. They are **not counted in the 90-platform tester**.
 
 [Platform roadmap](docs/PLATFORM_ISSUES.md) · [Detailed development and compatibility status](docs/PROJECT_STATUS.md)
 
 ## Games in action
 
+A few examples of games running on the different systems that AbyssME brings together:
+
 <table>
   <tr>
-    <td align="center" width="50%"><img src="screenshots/development/2026-12-04-shift-palm/shift-os7-race.jpg" alt="Need for Speed SHIFT running on BlackBerry OS7"><br><b>Need for Speed SHIFT</b> — BlackBerry OS<br><a href="docs/checks/2026-12-04-shift-palm.md">Racing gameplay and audio checks</a></td>
-    <td align="center" width="50%"><img src="screenshots/development/2026-12-04-adobe-flash/canabalt.png" alt="Canabalt running through Adobe Flash"><br><b>Canabalt</b> — Adobe Flash<br><a href="docs/checks/2026-12-04-adobe-flash.md">Browser game rendering and input</a></td>
+    <td align="center" width="50%"><img src="screenshots/development/2026-12-04-shift-palm/shift-os7-race.jpg" alt="Need for Speed SHIFT running on BlackBerry OS7"><br><b>Need for Speed SHIFT</b> — BlackBerry OS<br><a href="docs/checks/2026-12-04-shift-palm.md">Gameplay and audio checks</a></td>
+    <td align="center" width="50%"><img src="screenshots/development/2026-12-04-adobe-flash/canabalt.png" alt="Canabalt running through Adobe Flash"><br><b>Canabalt</b> — Adobe Flash<br><a href="docs/checks/2026-12-04-adobe-flash.md">Rendering and input</a></td>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/development/2026-12-04-wqx/golden-heroes.png" alt="Golden Heroes running on the Wenquxing NC1020"><br><b>Golden Heroes</b> — Wenquxing NC1020<br><a href="docs/checks/2026-12-04-wqx.md">Original dictionary RPG</a></td>
+    <td align="center"><img src="screenshots/development/2026-12-04-wqx/golden-heroes.png" alt="Golden Heroes running on Wenquxing NC1020"><br><b>Golden Heroes</b> — Wenquxing NC1020<br><a href="docs/checks/2026-12-04-wqx.md">Dictionary RPG</a></td>
     <td align="center"><img src="screenshots/development/2026-12-04-nspire/tetris.png" alt="Color Tetris running on TI-Nspire"><br><b>Color Tetris</b> — TI-Nspire<br><a href="docs/checks/2026-12-04-nspire.md">Calculator document games</a></td>
   </tr>
   <tr>
@@ -124,36 +174,34 @@ Six remaining roadmap platforms: iPod Click Wheel, RockIt Twist, PlayStation Mob
   </tr>
 </table>
 
-These are actual development captures. The linked reports record what was exercised, including short gameplay sessions, input, audio and restoration checks where applicable. They do not certify complete playthroughs or universal compatibility.
+These are actual development captures. They demonstrate specific editions and tested scenes, not complete playthroughs or universal compatibility. Commercial games shown are user-supplied, not Archive downloads.
 
 ## Getting started
 
-1. Install the correct official APK for your Android device.
-2. Open the platform gallery and select the device or runtime you want to use. Enable empty platforms if needed.
-3. Select **Add game** and import a compatible file or archive. For systems that need firmware, use the platform's system-file setup.
-4. Launch the game and adjust controls or display settings if needed.
+1. Install the official APK for your Android architecture.
+2. Choose **Museum** to explore the collection and download an available game from an exhibit, or choose **Library** to import your own games.
+3. Open a platform shelf. Enable **Show platforms without games** to discover additional systems. Use **Add game** for supported files or archives and install matching system files where required.
+4. Launch a game and adjust controls, display or performance settings as needed.
 
-Java ME and Mophun do not require phone firmware. Symbian and both generations of N-Gage need matching virtual phone system files; N-Gage 2.0 also needs its separate platform installation. Other engines have their own input requirements.
+Java ME and Mophun do not require phone firmware. Symbian and N-Gage require matching virtual phone system files; N-Gage 2.0 also needs its separate platform installation. Other engines have their own input and dependency requirements.
 
-[Setup FAQ for the original phone platforms](docs/FAQ.md) · [Library transfer and backup](docs/LIBRARY_TRANSFER.md) · [External launcher setup](docs/LAUNCHER_INTEGRATION.md)
+[Setup FAQ](docs/FAQ.md) · [Library transfer and backup](docs/LIBRARY_TRANSFER.md) · [External launcher setup](docs/LAUNCHER_INTEGRATION.md)
 
-Back up games and saves before updating, especially when moving between APK editions. For migration from the former separate AbyssME Phone package or J2ME Loader, use the documented transfer tools rather than uninstalling the original app first.
+If migrating from J2ME Loader or the former AbyssME Phone package, follow the documented transfer workflow before uninstalling the original app.
 
 ## Multiplayer and social features
 
-Optional Fluxer sign-in provides friends, messages and lobbies. **Play Together** is an experimental multiplayer feature for some Java games that use Bluetooth APIs. Players need matching game editions and their own copies of the game.
+Optional Fluxer sign-in provides friends, messages and lobbies. **Play Together** is an experimental multiplayer feature for some Java games using Bluetooth APIs. Players need matching editions and their own copies of the game.
 
-This is not a universal multiplayer layer for all Java games or all 90 platforms. Network conditions and unsupported Bluetooth behavior can prevent connections. Single-player games remain usable without a social account.
+This is not a universal multiplayer layer for all Java games or all platforms. Network conditions and unsupported Bluetooth behavior can prevent connections. [Multiplayer guide and current limits](docs/MULTIPLAYER.md)
 
-[Multiplayer guide and current limits](docs/MULTIPLAYER.md)
+## Community, testing and development
 
-## Testing and development
+Development focuses on preserving more portable gaming systems, expanding the legal game Archive, improving compatibility and keeping the Museum accurate and accessible.
 
-The current focus is expanding the archive while systematically improving the compatibility of existing engines. A report about one game can expose missing or incorrect behavior shared by many games on the same platform.
+If you encounter a problem, include your device, Android version, platform, game title and exact edition, what happened and how to reproduce it. Screenshots and short recordings help. Do not attach commercial games or proprietary system files to public issues.
 
-If you encounter a problem, please tell us the title, platform and exact game edition if known, what happened and how to reproduce it. Screenshots and short recordings help. Do not post commercial game files or proprietary system images in public issues.
-
-[**Join Discord**](https://abysstail.art/discord) · [**Report bugs and request platforms**](https://github.com/EriArk/JavaEmulator/issues) · [**Contributing**](CONTRIBUTING.md)
+[**Join Discord**](https://abysstail.art/discord) · [**Report a bug or request a platform**](https://github.com/EriArk/JavaEmulator/issues) · [**Contributing**](CONTRIBUTING.md) · [Testing evidence](docs/checks/)
 
 For developers, the ordinary debug build includes Java ME and Mophun:
 
@@ -161,16 +209,12 @@ For developers, the ordinary debug build includes Java ME and Mophun:
 ./gradlew :app:assembleFdroidDebug
 ```
 
-The combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. See the [current release build instructions](docs/releases/v1.0.0-rc.1.md#build-materials), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation](engines/symbian/DISTRIBUTION.md). A local probe or a compiled module is not equivalent to a released engine.
+Combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. Use the [release build instructions](docs/releases/v1.0.0-rc.1.md#build-materials), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation guide](engines/symbian/DISTRIBUTION.md). A compiled module or local probe is not a released engine.
 
 ## Credits and licensing
 
-AbyssME began as an independent fork of [J2ME Loader](https://github.com/nikita36078/J2ME-Loader) by Nikita Shakarun and contributors, and includes work originating in [JL-Mod](https://github.com/woesss/JL-Mod). Its Java 3D and Mophun paths build on FreeJ2ME-derived work and Wolphun; the broader archive draws on projects including EKA2L1, touchHLE, Ruffle, CloudpilotEmu, Handyplay and Firebird, among many others.
+AbyssME began as an independent fork of [J2ME Loader](https://github.com/nikita36078/J2ME-Loader) by Nikita Shakarun and contributors, and includes work originating in [JL-Mod](https://github.com/woesss/JL-Mod). Its Java 3D and Mophun paths build on FreeJ2ME-derived work and Wolphun; the broader collection draws on projects including EKA2L1, touchHLE, Ruffle, CloudpilotEmu, Handyplay and Firebird, among many others.
 
-The application is licensed under [GNU GPL version 3](LICENSE). Third-party components retain their own licenses, notices and attribution. Experimental integrations have separate distribution requirements; source availability alone is not a redistribution grant.
+The application is licensed under [GNU GPL version 3](LICENSE). Third-party components retain their respective licenses, notices and attribution. Experimental integrations have separate distribution requirements; source availability alone is not a redistribution grant.
 
-[Component and source inventory](docs/LICENSING.md) · [Device artwork credits](design-concepts/platform-stickers/README.md) · [Historical sources](archive/platform-history/)
-
----
-
-**AbyssME — An Interactive Archive of Pocket Gaming History.**
+[Component and source inventory](docs/LICENSING.md) · [Device artwork credits](design-concepts/platform-stickers/README.md) · [Historical collection](archive/platform-history/README.md) · [Tour artwork and reproduction](design-concepts/museum/tour-covers.md) · [Game information service](services/game-archive/README.md)
