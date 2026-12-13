@@ -49,4 +49,16 @@ public final class EpochLibrary extends CartridgeLibrary {
     @Override protected int firstCardId() { return -1090000000; }
     @Override protected int platformId(Properties info) { return 29; }
     @Override protected String platformName(Properties info) { return "Epoch Game Pocket Computer"; }
+
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        return "System BIOS".equals(format) || bios(c).isFile() ? null : BIOS + " / gamepock.zip";
+    }
+
+    @Override public void installSystemFile(Context c, android.net.Uri uri, String model) throws IOException {
+        importDocument(c, uri, true);
+    }
+
+    @Override protected boolean isSystemImage(String id, Properties info) {
+        return BIOS.equals(filename(info));
+    }
 }

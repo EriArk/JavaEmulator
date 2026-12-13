@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_need">Dieses Spiel benötigt Systemdateien. Es startet automatisch nach der Installation.\n\n%1$s</string>
+    <string name="setup_wrong_system">Wähle eine Systemdatei statt eines Spiels.</string>
+    <string name="setup_stop">Nach dieser Datei anhalten</string>
+    <string name="setup_retry">Übrige erneut versuchen (%1$d)</string>
+    <string name="setup_interrupted">Import unterbrochen. Prüfe deine Bibliothek vor der erneuten Auswahl.</string>
+    <string name="setup_copy">Technische Angaben kopieren</string>
+    <string name="setup_copied">Angaben kopiert</string>
+    <string name="setup_fields">Einstellungen · %1$d geändert</string>
+    <string name="setup_buttons">Tastenstil und Größe</string>
+</resources>

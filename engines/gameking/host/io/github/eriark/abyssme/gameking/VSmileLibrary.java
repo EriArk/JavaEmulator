@@ -39,4 +39,9 @@ public final class VSmileLibrary extends CartridgeFirmwareLibrary {
     @Override protected int platformId(Properties p) { return VSmileMedia.SHELF; }
     @Override protected int firstCardId() { return -850000000; }
     @Override protected String platformName(Properties p) { return "V.Smile Pocket"; }
+
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        try { bios(c); return null; }
+        catch (IOException missing) { return c.getString(ru.playsoftware.j2meloader.R.string.platform_files_vsmile); }
+    }
 }

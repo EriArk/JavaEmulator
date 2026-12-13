@@ -60,7 +60,7 @@ public final class SharedProfileDialog {
     public static GameMenuDialog show(Context c,ProfileModel game,Runnable done,SharedProfiles.Store store){
         SharedProfileDialog ui=new SharedProfileDialog(c,game,done,store);
         ui.menu.show();
-        ui.run(c.getString(R.string.shared_profiles_loading),()->{ui.catalog=store.read(ui.root);ui.refreshGames();},()->{
+        ui.run(c.getString(R.string.shared_profiles_loading),()->{ui.catalog=store.read(ui.root);if(game==null)ui.refreshGames();},()->{
             if(game!=null)store.capture(game);
             if(game==null)ui.home();else ui.game();
         });
@@ -172,7 +172,7 @@ public final class SharedProfileDialog {
             for(SharedProfiles.Entry e:catalog.profiles)menu.selectionAction(e.name,e.id.equals(store.profileId(game)),()->{store.assign(game,e.id,catalog);game();});
             menu.message(menu.text(R.string.editor_keep));menu.setBackAction(this::game);
         });
-        if (store == SharedProfiles.CONTROLS) createFromGame(this::game);
+        createFromGame(this::game);
         if (store == SharedProfiles.CONTROLS && store.editor(catalog, store.profileId(game)).usesSharedKeypad()
                 && (store.overrides(game).has("touchLayout") || store.overrides(game).has("legacyKeypad"))) {
             action(menu.text(R.string.editor_from_pad), () -> {
@@ -181,11 +181,33 @@ public final class SharedProfileDialog {
                 game();
             });
         }
-        action(menu.text(R.string.settings_profiles),this::home);
+        action(menu.text(R.string.settings_profiles), () ->
+                run(menu.text(R.string.shared_profiles_loading), this::refreshGames, this::home));
         action(menu.text(R.string.editor_reset), () -> confirm(menu.text(R.string.editor_reset),
                 menu.text(R.string.editor_reset_help), () -> { store.clear(game, null, catalog); game(); }));
+        if (menu.modern()) {
+            int count = 0;
+            for (int i = 0; i < store.FIELDS.length; i++) {
+                if (visibleField(i) && store.overrides(game).has(store.FIELDS[i])) count++;
+            }
+            action(menu.text(R.string.setup_fields, count), () -> {
+                menu.page(menu.text(titleFor(store)) + " · " + base);
+                fields(selected);
+                menu.setBackAction(this::game);
+            });
+        } else fields(selected);
+        menu.setBackAction(menu::dismiss);
+    }
+
+    private boolean visibleField(int i) {
+        // Bindings, presets and active index are restored together.
+        return !store.physical || i == 0 || i == 3 &&
+                game.platformControls == ru.playsoftware.j2meloader.input.PlatformControls.forEngine("playdate");
+    }
+
+    private void fields(SharedProfiles.Entry selected) {
         for(int i=0;i<store.FIELDS.length;i++){
-            if (store.physical && (i == 1 || i == 2 || i == 3 && game.platformControls != ru.playsoftware.j2meloader.input.PlatformControls.forEngine("playdate"))) continue;
+            if (!visibleField(i)) continue;
             String key = store.FIELDS[i], label = fieldLabel(i);
             boolean overridden = store.overrides(game) != null && store.overrides(game).has(key);
             String source = overridden ? menu.text(R.string.editor_own)
@@ -198,7 +220,6 @@ public final class SharedProfileDialog {
                 else menu.message(label + " · " + menu.text(R.string.editor_inherited));
             });
         }
-        menu.setBackAction(menu::dismiss);
     }
     private void details(SharedProfiles.Entry e){
         menu.page(e.name);action(menu.text(R.string.manage_edit),()->edit(e));

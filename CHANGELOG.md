@@ -15,6 +15,10 @@ combined builds; released experimental features are explicitly identified.
 
 **Public source.** Added shortcuts for the active game, a live-game frame in the layout preview where available, and direct per-control movement, size, opacity and visibility. The Gamepad and Touch zones shortcuts share input detection. Players can position zones with a D-pad and see when a zone takes priority over a key. Advanced mappings, profiles and reversible trials remain available. [Checks and limits](docs/checks/2026-12-13-pause.md)
 
+## 2026-12-13 — Game settings and imports (#190)
+
+**Public source.** Moved display size and orientation up, separated touch appearance from detailed commands in Modern and added direct creation of graphics and controller profiles from a game. Opening the current profile no longer scans every game. Folder scans can be cancelled. Shelf imports can retry failed or pending documents without reinstalling successful ones. GameKing, Game Master, Game Pocket Computer, Game.com and V.Smile can ask for missing firmware at launch and resume the selected game. [Checks and scope](docs/checks/2026-12-13-setup.md)
+
 ## 2026-12-13 — Genre search and editing (#189)
 
 **Public source.** Added localized search and multi-select filters across the Library, Archive and Museum games. In Modern and Classic, players can edit a game's genres offline, keep an empty selection or return to automatic suggestions. Library backups preserve the choices. Looking up missing genres across a collection requires confirmation.

@@ -99,12 +99,32 @@ final class SettingsSearch {
         }
     }
 
+    private String terms(String key) {
+        if (key == null) return "";
+        int[] labels;
+        switch (key) {
+            case "pref_graphics_profiles":
+                labels = new int[]{R.string.editor_graphics, R.string.game_display, R.string.game_picture_size,
+                        R.string.game_orientation, R.string.game_enhancements}; break;
+            case "pref_shared_profiles":
+                labels = new int[]{R.string.editor_touch, R.string.game_touch_layout, R.string.game_button_size,
+                        R.string.touch_button_opacity, R.string.game_feedback, R.string.controls_sticks}; break;
+            case "pref_physical_profiles":
+                labels = new int[]{R.string.editor_pad, R.string.game_controller_mapping, R.string.controls_left_stick,
+                        R.string.controls_right_stick}; break;
+            default: return "";
+        }
+        StringBuilder terms = new StringBuilder();
+        for (int label : labels) terms.append(host.getString(label)).append(' ');
+        return terms.toString();
+    }
+
     private void append(PreferenceScreen parent, String query) {
         for (int i=0; i<parent.getPreferenceCount(); i++) {
             Preference pref = parent.getPreference(i);
             if (!pref.isVisible() || pref.getTitle() == null) continue;
             String title = pref.getTitle().toString();
-            String text = title;
+            String text = title + " " + terms(pref.getKey());
             if (pref instanceof ListPreference && ((ListPreference)pref).getEntries() != null)
                 text += " " + android.text.TextUtils.join(" ", ((ListPreference)pref).getEntries());
             if (normalize(text).contains(query)) {

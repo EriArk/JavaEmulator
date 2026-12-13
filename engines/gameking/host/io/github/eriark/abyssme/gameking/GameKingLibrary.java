@@ -72,4 +72,19 @@ public final class GameKingLibrary extends CartridgeLibrary {
     @Override protected int firstCardId() { return -2080000000; }
     @Override protected int platformId(Properties info) { return 15; }
     @Override protected String platformName(Properties info) { return "GameKing"; }
+
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        if (BUILT_IN.equals(id) || COLOR_BIOS.equals(id)) return null;
+        boolean color = "GameKing 3".equals(format);
+        if (systemBios(c, color).isFile()) return null;
+        return color ? "GM-220 · gm220.bin / gamekin3.zip" : "GM-218 · gm218.bin / gameking.zip";
+    }
+
+    @Override public void installSystemFile(Context c, android.net.Uri uri, String model) throws IOException {
+        importDocument(c, uri, true);
+    }
+
+    @Override protected boolean isSystemImage(String id, Properties info) {
+        return BUILT_IN.equals(id) || COLOR_BIOS.equals(id);
+    }
 }

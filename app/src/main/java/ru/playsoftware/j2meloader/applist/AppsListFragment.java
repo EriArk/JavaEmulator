@@ -105,7 +105,6 @@ import ru.playsoftware.j2meloader.util.AppUtils;
 import ru.playsoftware.j2meloader.util.Constants;
 import ru.playsoftware.j2meloader.util.FileUtils;
 import ru.playsoftware.j2meloader.util.LogUtils;
-import ru.playsoftware.j2meloader.catalog.GameFolderIndexer;
 import ru.woesss.j2me.installer.InstallerDialog;
 import ru.playsoftware.j2meloader.ui.ConsoleSurface;
 
@@ -360,51 +359,9 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
     private void onHandheldFiles(List<Uri> files) {
         if (files.isEmpty()) return;
-        int id = pickerPlatform;
-        boolean system = pickingSystemFiles;
-        String model = pickerModel;
-        installHandheldFiles(files, id, system, model, new java.util.ArrayList<>(), null, null);
+        SetupDialog.batch(requireActivity(), pickerPlatform, pickingSystemFiles, pickerModel, files);
     }
 
-    private void installHandheldFiles(List<Uri> files, int id, boolean system, String model,
-            List<String> failures, ExternalLibrary.EntrySelection choice, String entry) {
-        Context context = requireContext().getApplicationContext();
-        android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
-        folderExecutor.execute(() -> {
-            for (int index = 0; index < files.size(); index++) {
-                Uri file = files.get(index);
-                try {
-                    ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(id);
-                    if (system) provider.installSystemFile(context, file, model);
-                    else if (index == 0 && choice != null) provider.installEntry(context, file, entry);
-                    else provider.install(context, file);
-                    if (id == 13 || id == 84) ru.playsoftware.j2meloader.catalog.HandheldFormat.remember(context, file, id);
-                } catch (ExternalLibrary.EntrySelection movies) {
-                    List<Uri> remaining = files.subList(index, files.size());
-                    main.post(() -> {
-                        if (!isAdded() || binding == null) return;
-                        GameMenuDialog dialog = libraryDialog(movies.getMessage());
-                        for (String movie : movies.entries) dialog.action(movie, 0, () -> {
-                            dialog.dismiss();
-                            installHandheldFiles(remaining, id, system, model, failures, movies, movie);
-                        });
-                        dialog.setOnCancelListener(ignored -> installHandheldFiles(remaining.subList(1, remaining.size()), id, system, model, failures, null, null));
-                    });
-                    return;
-                } catch (IOException | RuntimeException error) {
-                    failures.add(error.getLocalizedMessage() == null ? error.toString() : error.getLocalizedMessage());
-                }
-            }
-            main.post(() -> {
-                if (!isAdded() || binding == null) return;
-                reloadExternalLibrary();
-                if (!failures.isEmpty())
-                    Toast.makeText(context, android.text.TextUtils.join("\n", failures), Toast.LENGTH_LONG).show();
-                else if (system)
-                    Toast.makeText(context, R.string.platform_files_added, Toast.LENGTH_SHORT).show();
-            });
-        });
-    }
     private final ActivityResultLauncher<Uri> openFolderLauncher = registerForActivityResult(
 			new ActivityResultContracts.OpenDocumentTree(), this::onPickFolderResult);
 	private final ActivityResultLauncher<String> artworkLauncher = registerForActivityResult(
@@ -475,6 +432,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	@Override
 	public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
 		super.onViewCreated(view, savedInstanceState);
+        getParentFragmentManager().setFragmentResultListener("choose-folder", getViewLifecycleOwner(),
+                (key, result) -> openFolderLauncher.launch(null));
+        getParentFragmentManager().setFragmentResultListener("setup-installed", getViewLifecycleOwner(),
+                (key, result) -> reloadExternalLibrary());
         getParentFragmentManager().setFragmentResultListener("handheld-installed", getViewLifecycleOwner(), (key,result)->{
             enterPlatform(result.getInt("platform")); reloadExternalLibrary();
         });
@@ -915,10 +876,11 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     }
 
     private void addSystemInstaller(GameMenuDialog dialog, int id) {
+        if (!hasSystemInstaller(id)) return;
         dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder, () -> {
             dialog.dismiss();
             openSystemInstaller(id);
-        }).setEnabled(hasSystemInstaller(id));
+        });
     }
 
     private void openSystemInstaller(int id) {
@@ -1329,25 +1291,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 					Intent.FLAG_GRANT_READ_URI_PERMISSION);
 		} catch (SecurityException ignored) {
 		}
-		Context context = requireContext().getApplicationContext();
-		ru.playsoftware.j2meloader.appsdb.AppRepository repository = appRepository;
-		Toast.makeText(context, R.string.folders_scanning, Toast.LENGTH_SHORT).show();
-		folderExecutor.execute(() -> {
-			String message;
-			try {
-				GameFolderIndexer.Result result = GameFolderIndexer.scan(context, uri);
-				int added = repository.indexGames(result.games);
-				GameFolderIndexer.rememberFolder(context, uri);
-				message = result.summary(context, added);
-			} catch (Exception error) {
-				if (Thread.currentThread().isInterrupted()) return;
-				Log.e(TAG, "Folder scan failed", error);
-				message = context.getString(R.string.folders_add_failed, error.getMessage());
-			}
-			String status = message;
-			new android.os.Handler(android.os.Looper.getMainLooper()).post(() ->
-					Toast.makeText(context, status, Toast.LENGTH_LONG).show());
-		});
+        FolderScanDialog.create(uri).show(getParentFragmentManager(), "folder-scan");
 	}
 
 	private void selectArtworkTarget(AppItem item, boolean icon) throws IOException {
@@ -1745,7 +1689,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
     private void populateGameActions(GameMenuDialog dialog, AppItem item) {
         dialog.page(getString(R.string.library_actions));
-        dialog.primaryAction(getString(R.string.library_play), android.R.drawable.ic_media_play, () -> { dialog.dismiss(); startApp(item, false); });
+        dialog.primaryAction(getString(SetupDialog.playLabel(requireContext(), item, R.string.library_play)), android.R.drawable.ic_media_play, () -> { dialog.dismiss(); startApp(item, false); });
         if (item instanceof ExternalLibrary.Item) {
             Intent launcher = ((ExternalLibrary.Item) item).platformLauncher(requireContext());
             if (launcher != null) dialog.action(getString(R.string.library_open_platform_launcher, item.getAuthor()),
@@ -1896,6 +1840,14 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                     public boolean supportsCompactBar() { return external == null || external.platformId() == 3 || external.platformId() == 4; }
                     public void preview(ru.playsoftware.j2meloader.config.ProfileModel draft) {
                         try {
+                            if (external != null && external.missingSystemFile(requireContext()) != null) {
+                                dialog.message(getString(R.string.setup_need, external.missingSystemFile(requireContext())));
+                                dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder, () -> {
+                                    dialog.dismiss();
+                                    startApp(item, false);
+                                });
+                                return;
+                            }
                             ru.playsoftware.j2meloader.config.SettingsTrial.launch(draft, () -> startApp(item, false));
                             dialog.dismiss();
                         } catch (Exception error) { dialog.message(getString(R.string.library_settings_prepare_failed)); }

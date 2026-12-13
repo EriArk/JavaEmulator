@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_need">Ce jeu nécessite les fichiers système suivants. Il démarrera après leur installation.\n\n%1$s</string>
+    <string name="setup_wrong_system">Choisissez un fichier système plutôt qu’un jeu.</string>
+    <string name="setup_stop">Arrêter après ce fichier</string>
+    <string name="setup_retry">Réessayer les fichiers restants (%1$d)</string>
+    <string name="setup_interrupted">Importation interrompue. Vérifiez la bibliothèque avant de resélectionner les fichiers.</string>
+    <string name="setup_copy">Copier les détails techniques</string>
+    <string name="setup_copied">Détails copiés</string>
+    <string name="setup_fields">Paramètres · %1$d modifiés</string>
+    <string name="setup_buttons">Style et taille des boutons</string>
+</resources>

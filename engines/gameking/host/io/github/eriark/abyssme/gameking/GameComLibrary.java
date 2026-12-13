@@ -110,4 +110,14 @@ public final class GameComLibrary extends ManagedGameLibrary {
     @Override protected int firstCardId() { return -960000000; }
     @Override protected int platformId(Properties info) { return GameComMedia.SHELF; }
     @Override protected String platformName(Properties info) { return "Tiger Game.com"; }
+
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        File dir = biosDir(c);
+        boolean internal = new File(dir, "internal.bin").isFile();
+        boolean external = new File(dir, "external.bin").isFile();
+        if (internal && external) return null;
+        if (internal) return "external.bin (256 KiB)";
+        if (external) return "internal.bin (4 KiB)";
+        return "internal.bin (4 KiB) + external.bin (256 KiB)";
+    }
 }

@@ -504,7 +504,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 if (shelfFilter != 0 && shelf != shelfFilter) continue;
                 if (getIntent().getBooleanExtra("ownedOnly", false) && ownedGame(game) == null) continue;
                 String action = !LibraryNavigation.available(shelf) ? getString(R.string.archive_engine_unavailable) :
-                        installed == null || external == null ? "" : getString(ownedGame(game) == null ? R.string.install : R.string.play);
+                        installed == null || external == null ? "" : getString(gameActionLabel(ownedGame(game)));
                 String title = game.optString("title"), platform = LibraryQuery.PLATFORMS[shelf];
                 Set<String> tags = index.tags(game,ownedGame(game));
                 if (!index.matches(tags,genres)) continue;
@@ -1122,7 +1122,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 } else if (item.kind == ArchiveDownloads.Kind.EXHIBIT) {
                     dialog.setPositiveButton(materialAction(record), (d,w) -> openMaterial(record));
                 } else if (installed != null && external != null && LibraryNavigation.available(record.optInt("platform"))) {
-                    dialog.setPositiveButton(ownedGame(record) == null ? R.string.install : R.string.play, (d,w) -> gameAction(record));
+                    dialog.setPositiveButton(gameActionLabel(ownedGame(record)), (d,w) -> gameAction(record));
                 }
                 break;
         }
@@ -1374,7 +1374,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                     .put("size", android.text.format.Formatter.formatShortFileSize(this, game.getLong("size")))
                     .put("ready", ready).put("available", available)
                     .put("action", getString(!available ? R.string.archive_engine_unavailable :
-                            ownedGame(game) == null ? R.string.install : R.string.play))
+                            gameActionLabel(ownedGame(game))))
                     .put("licenseLabel", getString(R.string.archive_license));
             GameGenres genreIndex = GameGenres.get(this);
             JSONArray links = new JSONArray();
@@ -1440,7 +1440,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                         new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(game.optString("license")).setMessage(license + "\n" + game.optString("source"))
                                 .setPositiveButton(android.R.string.ok, null).show();
                     } catch (Exception e) { fail(e); }
-                }).setPositiveButton(owned == null ? R.string.install : R.string.play, (d,w) -> {
+                }).setPositiveButton(gameActionLabel(owned), (d,w) -> {
                     gameAction(game);
                 }).show();
     }
@@ -1449,6 +1449,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         AppItem owned = ownedGame(game);
         if (owned == null) enqueue(game, false);
         else playOwned(owned);
+    }
+
+    private int gameActionLabel(AppItem item) {
+        return item == null ? R.string.install : SetupDialog.playLabel(this, item, R.string.play);
     }
 
     private void playOwned(AppItem owned) {
@@ -1736,6 +1740,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (DOWNLOADS.equals(page)) {
                 Button play = (Button) row.getChildAt(2);
                 play.setVisibility(item.playable == null ? View.GONE : View.VISIBLE);
+                play.setText(SetupDialog.playLabel(ArchiveActivity.this, item.playable, R.string.play));
                 play.setOnClickListener(item.playable == null ? null : v -> playOwned(item.playable));
             }
             return row;

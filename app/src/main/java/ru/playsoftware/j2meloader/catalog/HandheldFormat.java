@@ -53,7 +53,7 @@ public final class HandheldFormat {
     }
 
     private HandheldFormat() {}
-    static String name(Context c, Uri uri) {
+    public static String name(Context c, Uri uri) {
         if ("content".equals(uri.getScheme())) try (Cursor cursor=c.getContentResolver().query(uri,
                 new String[]{OpenableColumns.DISPLAY_NAME},null,null,null)) {
             if (cursor!=null && cursor.moveToFirst() && !cursor.isNull(0)) return cursor.getString(0);

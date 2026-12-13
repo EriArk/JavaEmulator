@@ -123,7 +123,13 @@ public final class HandheldOpenDialog extends DialogFragment {
                         for (String movie : movies.entries) dialog.action(movie, 0, () -> install(uri, platform, movies, movie));
                         return;
                     }
-                    dialog.page(getString(R.string.setup_install_error));dialog.message(error.getMessage());dialog.setBackAction(this::dismiss);});
+                    dialog.page(getString(R.string.setup_install_error));
+                    if (error.getMessage() != null) dialog.message(error.getMessage());
+                    dialog.action(getString(R.string.system_retry), android.R.drawable.ic_popup_sync,
+                            () -> install(uri, platform, choice, entry));
+                    ru.playsoftware.j2meloader.applist.SetupReport.add(dialog, platform, error);
+                    dialog.setBackAction(this::dismiss);
+                });
     }
     @Override public void onStop(){if(work!=null)work.dispose();super.onStop();}
 }

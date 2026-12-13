@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_need">This game needs the following system files. It will start once they are installed.\n\n%1$s</string>
+    <string name="setup_wrong_system">Choose a system file instead of a game.</string>
+    <string name="setup_stop">Stop after this file</string>
+    <string name="setup_retry">Retry remaining files (%1$d)</string>
+    <string name="setup_interrupted">Import interrupted. Check your library before choosing the files again.</string>
+    <string name="setup_copy">Copy technical details</string>
+    <string name="setup_copied">Technical details copied</string>
+    <string name="setup_fields">View settings · %1$d overrides</string>
+    <string name="setup_buttons">Button style and size</string>
+</resources>

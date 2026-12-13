@@ -186,6 +186,12 @@ Different generations of Symbian are **not automatically interchangeable**. A ga
 
 **Partly, yes.** Java collections can be discovered with **Add folder**. Symbian/N-Gage also supports selecting multiple compatible native game files and batch review/installing several from supported game archives. This is not a universal importer for every nested, encrypted or mixed-platform archive. Keep phone-system archives separate from game archives.
 
+**Development build.** With **Add folder**, you can cancel discovery and check the counts when it finishes. When adding several files to one handheld platform, stop after the current file and use **Retry remaining files** to skip successful imports.
+
+### Why does an installed cartridge ask for system files?
+
+**Development build.** GameKing, Game Master, Game Pocket Computer, Game.com and V.Smile need firmware to launch cartridges. Open the game and select the requested files from your own device dump. GameKing and GameKing 3 require different images. For Game.com, select both files together or add the missing one. Once the requirements are met, the game opens without importing the cartridge again.
+
 ### Can I import games already installed in a separate EKA2L1 installation?
 
 **Yes, through Library transfer → Import from EKA2L1.** In Beta 3, choose a complete accessible EKA2L1 folder or ZIP, select one or more registered phones, review the selection and confirm the copy. Installed games, components and saves move together without individual SIS reinstalls. The same entry is available from Phone backups.
@@ -375,6 +381,8 @@ Determine whether you're using **virtual touch controls** or a **physical gamepa
 Check Android recognizes it, then open the game's **Controls** page, start with **Control mode → Auto**, and inspect **Controller mapping**. Try the **Detect** function to see whether AbyssME receives the intended button. Some devices report unusual button or axis codes.
 
 ### Can I reset a game's settings without deleting its saves?
+
+**Development build.** For one category, open **Display** or **Controls** on the game card. Open the graphics, touch or controller profiles and check the base profile. Selecting a different base keeps your overrides. Use **Reset game overrides** to inherit that category again, or open **View settings** in Modern to restore individual values. Try the changes before keeping them. **Create profile from game settings** saves a reusable copy immediately.
 
 Use the relevant **reset/defaults** action in the game's settings rather than deleting the app or its game data. **Read confirmations carefully**: resetting a mapping/display profile is not the same as clearing the game's saved data. Back up saves first if you're unsure.
 

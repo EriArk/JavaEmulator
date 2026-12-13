@@ -61,6 +61,9 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
     }
     protected void imported(Context context, String id, Properties info) throws IOException {}
 
+    protected String missingSystemFile(Context context, String id, String format) { return null; }
+    protected boolean isSystemImage(String id, Properties info) { return true; }
+
     protected File root(Context c) { return new File(StoragePaths.library(c), engine + "/packages"); }
     protected static String displayName(Context context, Uri uri) {
         String name = uri.getLastPathSegment();
@@ -71,13 +74,20 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         return name == null ? "Game" : name;
     }
     @Override public ExternalLibrary.Item install(Context context, Uri uri) throws IOException {
+        return importDocument(context, uri, false);
+    }
+
+    protected final ExternalLibrary.Item importDocument(Context context, Uri uri, boolean system) throws IOException {
         String name = displayName(context, uri);
         try (InputStream in=context.getContentResolver().openInputStream(uri)) {
             if (in == null) throw new IOException("Could not open game file");
-            return installStream(context, name, ru.playsoftware.j2meloader.catalog.SourceIdentity.key(uri), in);
+            return installStream(context, name, ru.playsoftware.j2meloader.catalog.SourceIdentity.key(uri), in, system);
         }
     }
     protected final ExternalLibrary.Item installStream(Context context, String name, String source, InputStream in) throws IOException {
+        return installStream(context, name, source, in, false);
+    }
+    private ExternalLibrary.Item installStream(Context context, String name, String source, InputStream in, boolean system) throws IOException {
         File root = root(context);
         Files.createDirectories(root.toPath());
         File tmp = Files.createTempDirectory(root.toPath(), ".import-").toFile();
@@ -90,6 +100,8 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
                 catch (IOException | IllegalArgumentException e) { android.util.Log.d("ManagedGameLibrary", "Archive artwork unavailable", e); }
             }
             String id = inspect(context, content, name, info);
+            if (system && !isSystemImage(id, info))
+                throw new IOException(context.getString(ru.playsoftware.j2meloader.R.string.setup_wrong_system));
             info.setProperty("source",source);
             info.setProperty("archiveSha256",sourceHash);
             File dir = new File(root, id);
@@ -179,9 +191,10 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
     private final class Card extends ExternalLibrary.Item {
         private final File dir;
         private final int platform;
-        private final String importedTitle, controls, activityName;
+        private final String importedTitle, controls, activityName, format;
         Card(File dir, Properties p, int id) {
             super(engine + "/" + dir.getName(), p.getProperty("title"), platformName(p), variant(p));
+            format = p.getProperty("format", "");
             activityName = activityName(p);
             controls = p.getProperty("controlLayout", engine);
             importedTitle = p.getProperty("importedTitle", getTitle());
@@ -193,7 +206,11 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         }
         @Override public String archiveTitle() { return importedTitle; }
         @Override public int platformId() { return platform; }
+        @Override public String missingSystemFile(Context context) {
+            return ManagedGameLibrary.this.missingSystemFile(context, dir.getName(), format);
+        }
         @Override public void launch(Activity activity, boolean settings) {
+            if (!settings && ru.playsoftware.j2meloader.applist.SetupDialog.offer(activity, this)) return;
             if (!settings) {
                 try {
                     Properties p=load(dir);

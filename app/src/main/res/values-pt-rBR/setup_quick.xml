@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_need">O jogo precisa destes arquivos de sistema. Ele iniciará após a instalação.\n\n%1$s</string>
+    <string name="setup_wrong_system">Escolha um arquivo de sistema em vez de um jogo.</string>
+    <string name="setup_stop">Parar após este arquivo</string>
+    <string name="setup_retry">Tentar pendentes de novo (%1$d)</string>
+    <string name="setup_interrupted">Importação interrompida. Confira a biblioteca antes de selecionar os arquivos novamente.</string>
+    <string name="setup_copy">Copiar detalhes técnicos</string>
+    <string name="setup_copied">Detalhes copiados</string>
+    <string name="setup_fields">Configurações · %1$d alteradas</string>
+    <string name="setup_buttons">Estilo e tamanho dos botões</string>
+</resources>

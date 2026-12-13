@@ -32,6 +32,7 @@ public final class GameFailureDialog {
         menu.setBackAction(exit);
         menu.setOnCancelListener(d -> exit.run());
         if (reason != null && !reason.trim().isEmpty()) menu.message(detail(reason));
+        ru.playsoftware.j2meloader.applist.SetupReport.add(menu, 0, null);
         return menu;
     }
 

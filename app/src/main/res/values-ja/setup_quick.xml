@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_need">次のシステムファイルが必要です。インストール後、ゲームが自動的に起動します。\n\n%1$s</string>
+    <string name="setup_wrong_system">ゲームではなくシステムファイルを選択してください。</string>
+    <string name="setup_stop">このファイルの後で停止</string>
+    <string name="setup_retry">残りのファイルを再試行（%1$d件）</string>
+    <string name="setup_interrupted">インポートが中断されました。再選択する前にライブラリを確認してください。</string>
+    <string name="setup_copy">技術情報をコピー</string>
+    <string name="setup_copied">技術情報をコピーしました</string>
+    <string name="setup_fields">設定一覧（変更 %1$d件）</string>
+    <string name="setup_buttons">ボタンの外観とサイズ</string>
+</resources>

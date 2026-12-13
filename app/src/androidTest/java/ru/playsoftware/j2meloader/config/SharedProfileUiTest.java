@@ -29,13 +29,25 @@ public class SharedProfileUiTest {
         if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++){View v=described(((ViewGroup)view).getChildAt(i),label);if(v!=null)return v;}
         return null;
     }
-    private void press(String text){main(()->{View v=find(menu.getWindow().getDecorView(),text);assertNotNull(text,v);v.performClick();});}
+    private void press(String text){waitFor(text);main(()->{View v=find(menu.getWindow().getDecorView(),text);assertNotNull(text,v);v.performClick();});}
     private void waitFor(String text){
         for(int i=0;i<100;i++){boolean[] found={false};main(()->found[0]=find(menu.getWindow().getDecorView(),text)!=null);if(found[0])return;android.os.SystemClock.sleep(50);}fail(text);
     }
+    // A landscape launcher can trigger a second activity instance while the first
+    // window is rotating into the configured settings orientation.
+    private void waitForHost(ActivityScenario<SettingsActivity> scenario) {
+        SettingsActivity[] focused = {null};
+        for (int i = 0; i < 100; i++) {
+            SettingsActivity previous = focused[0];
+            scenario.onActivity(host -> focused[0] = host.hasWindowFocus() ? host : null);
+            if (previous != null && previous == focused[0]) return;
+            android.os.SystemClock.sleep(80);
+        }
+        fail("Settings did not receive focus");
+    }
+
     private void chooseBase(String name) {
         String action = menu.text(R.string.editor_base) + " · " + menu.text(R.string.shared_profiles_default);
-        waitFor(action);
         press(action);
         press(name);
     }
@@ -78,6 +90,7 @@ public class SharedProfileUiTest {
         File one=new File(root,"configs/First game"),two=new File(root,"configs/Second game");assertTrue(one.mkdirs());assertTrue(two.mkdirs());
         ProfileModel game=new ProfileModel(one);game.touchTheme=0;assertTrue(ProfilesManager.saveConfig(game));assertTrue(ProfilesManager.saveConfig(new ProfileModel(two)));
         try(ActivityScenario<SettingsActivity> scenario=ActivityScenario.launch(SettingsActivity.class)){
+            waitForHost(scenario);
             scenario.onActivity(activity->menu=SharedProfileDialog.show(activity,game,null));
             chooseBase("Standard Gamepad");
             assertEquals(pad.id,game.sharedProfileId);assertEquals(2,game.touchTheme);capture("game-profile");
@@ -105,6 +118,7 @@ public class SharedProfileUiTest {
         SharedProfiles.Entry image=SharedProfiles.GRAPHICS.create(catalog,"My image",new com.google.gson.JsonObject());image.values.addProperty("RetroShader",2);SharedProfiles.GRAPHICS.write(root,catalog);
         File dir=new File(root,"configs/Game");assertTrue(dir.mkdirs());ProfileModel game=new ProfileModel(dir);game.sharedProfileId="independent-pad";game.touchSize=2;assertTrue(ProfilesManager.saveConfig(game));
         try(ActivityScenario<SettingsActivity> scenario=ActivityScenario.launch(SettingsActivity.class)){
+            waitForHost(scenario);
             scenario.onActivity(activity->menu=SharedProfileDialog.show(activity,game,null,SharedProfiles.GRAPHICS));
             chooseBase("My image");assertEquals(image.id,game.graphicsProfileId);assertEquals(2,game.retroShader);assertEquals("independent-pad",game.sharedProfileId);assertEquals(2,game.touchSize);
             press(menu.text(R.string.settings_profiles));press("My image");press(menu.text(R.string.manage_edit));
@@ -124,6 +138,7 @@ public class SharedProfileUiTest {
         SharedProfiles.Entry entry=SharedProfiles.PHYSICAL.create(catalog,"My controller",new com.google.gson.JsonObject());SharedProfiles.PHYSICAL.write(root,catalog);
         File dir=new File(root,"configs/Game");assertTrue(dir.mkdirs());ProfileModel game=new ProfileModel(dir);game.sharedProfileId="touch-profile";game.graphicsProfileId="image-profile";assertTrue(ProfilesManager.saveConfig(game));
         try(ActivityScenario<SettingsActivity> scenario=ActivityScenario.launch(SettingsActivity.class)){
+            waitForHost(scenario);
             scenario.onActivity(activity->menu=SharedProfileDialog.show(activity,game,null,SharedProfiles.PHYSICAL));
             chooseBase("My controller");assertEquals(entry.id,game.physicalProfileId);
             press(menu.text(R.string.settings_profiles));press("My controller");press(menu.text(R.string.manage_edit));capture("physical-profile-editor");
@@ -131,12 +146,18 @@ public class SharedProfileUiTest {
             java.lang.reflect.Field editor=GameMenuDialog.class.getDeclaredField("editor");editor.setAccessible(true);
             android.app.Dialog dialog=(android.app.Dialog)editor.get(menu);assertNotNull(dialog);
             main(()->{
-                View rootView=dialog.getWindow().getDecorView();View sticks=find(rootView,menu.text(R.string.controls_sticks));assertNotNull(sticks);sticks.performClick();
+                View rootView=dialog.getWindow().getDecorView();
+                if (menu.modern()) {
+                    View list=described(rootView,menu.text(R.string.game_controller_mapping));
+                    assertNotNull(list);
+                    list.performClick();
+                }
+                View sticks=find(rootView,menu.text(R.string.controls_sticks));assertNotNull(sticks);sticks.performClick();
                 View up=described(rootView,menu.text(R.string.controls_right_stick_direction, menu.labels(R.array.controls_directions)[0]));assertNotNull(up);up.performClick();
                 View five=described(rootView,menu.text(R.string.controls_phone_key, "5"));assertNotNull(five);five.performClick();
             });
             capture("physical-button-mapper");
-            main(()->{View save=find(dialog.getWindow().getDecorView(),menu.text(R.string.controls_use_mapping));assertNotNull(save);save.performClick();});
+            main(()->{View save=find(dialog.getWindow().getDecorView(),menu.text(menu.modern() ? R.string.pause_done : R.string.controls_use_mapping));assertNotNull(save);save.performClick();});
             press(menu.text(R.string.edit_save));android.os.SystemClock.sleep(250);
             confirm();waitFor(menu.text(R.string.add_profile_description));
             assertTrue(SharedProfiles.PHYSICAL.read(root).profiles.get(0).values.has("KeyMappingProfiles"));

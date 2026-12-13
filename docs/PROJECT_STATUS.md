@@ -20,6 +20,8 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 **Unreleased Android UI.** The [pause dock and quick layout editor](checks/2026-12-13-pause.md) shorten common per-game adjustments in the shared game menu. Classic and legacy keypad paths remain available. Modern now also opens [physical mappings and touch zones](checks/2026-12-13-pause.md#gamepad-and-touch-zones) directly for reversible trials. This is part of #190.
 
+**Unreleased setup changes.** [Per-game profiles and import recovery](checks/2026-12-13-setup.md) include category-specific resets, explicit retries for failed documents and cancellable folder scans. Five cartridge providers can request missing system files when starting an installed game. The existing phone setup flows remain separate. #190 remains open.
+
 ## Genre discovery (2026-12-13)
 
 **Live service and catalogue, unreleased Android UI.** [Genre discovery](checks/2026-12-13-genres.md) covers the Library, Archive and Museum games. All 45 downloadable editions carry signed genre IDs in revision 15. Both Android layouts support offline corrections, backup and optional lookup of missing tags. RC 1 downloads remain unchanged.
