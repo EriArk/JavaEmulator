@@ -1,4 +1,10 @@
 <resources>
     <string name="game_failure_title">ゲームを実行できませんでした</string>
     <string name="game_failure_body">終了するか、保存済みの設定で再試行できます。未保存の設定変更は破棄されます。</string>
+    <string name="recovery_try">おすすめ設定を試す</string>
+    <string name="recovery_explain">この端末で画面に合わせて表示し、エフェクトをオフにします。操作は保存済みのままです。変更を確定すると、このゲームだけに保存されます。</string>
+    <string name="recovery_details">技術情報</string>
+    <string name="recovery_retry">保存済みの設定で再試行するか、別の設定を試してください。</string>
+    <string name="recovery_files">変更をゲームで試すには、次のファイルを追加してください。</string>
+    <string name="product_help_recovery">Java ME が起動しない場合\nライブラリのゲームメニューで「表示」→「おすすめ設定を試す」を選びます。提案された機種と解像度を試し、問題なく動いたら確定します。起動エラーの画面からも試せます。</string>
 </resources>

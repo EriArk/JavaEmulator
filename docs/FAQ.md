@@ -2,11 +2,13 @@
 
 *Java ME • Mophun • Symbian • N-Gage • Android phones & gaming handhelds*
 
-**This guide covers setup for the original phone platforms on Android 10 and newer.** See the [release summary and downloads](../README.md#download) for the current ARM64 and ARMv7 editions. AbyssME is still in beta. Not every game, phone firmware or network combination will work yet.
+**This guide covers setup for the original phone platforms on Android 10 and newer.** See the [release summary and downloads](../README.md#download) for the current ARM64 and ARMv7 editions. Not every game, phone firmware or network combination will work yet.
 
 **New here?** Start with [What files do I need?](#what-files-do-i-need), then follow the section for your platform. **Having trouble with buttons?** Jump to [Touchscreen controls](#7-touchscreen-controls) or [Physical controllers](#8-physical-controllers). If you're stuck, the [Troubleshooting](#12-troubleshooting) section tells you what to check.
 
 On ARM64, open the platform gallery and turn on **Show platforms without games** to see the platforms included in your installed edition. Select an empty shelf to see which firmware it needs or to add games. The 32-bit edition includes Java ME and Mophun. [Complete platform catalogue by edition](../README.md#platform-catalogue).
+
+**Development build.** In the Library menu, choose **Help → Library** to see setup hints for the active platform. You can add a local game, open the Archive or install system files where supported. Archive downloads are optional. If a supported handheld needs a system file while trying a configuration, finish choosing files to continue with the pending changes. Closing the app during that step can lose the draft.
 
 ## 1. Getting started
 
@@ -294,7 +296,7 @@ Open **Game menu → Display**. Try **Picture size**, rotation and orientation w
 
 Since Beta 2, AbyssME offers the selected virtual phone's supported **Original / Portrait / Landscape** choices where available. These select an initial native mode, require the guarded restart/trial workflow, and preserve the phone's original display capabilities. A game can select its own mode afterwards. **Fit** preserves aspect ratio; **Stretch** distorts the existing picture. Neither guarantees extra scene content or widescreen gameplay.
 
-Arbitrary Symbian resolutions are not supported. If a non-Original mode is rejected during preparation, **Try Original** previews recovery; **Keep** saves it. This does not repair every native crash or black screen. See [current release limits](releases/v0.7.0-beta.3.md#verification-and-limits).
+Arbitrary Symbian resolutions are not supported. If a non-Original mode is rejected during preparation, **Try Original** previews recovery; **Keep** saves it. This does not repair every native crash or black screen. Check the [release notes for your build](https://github.com/EriArk/JavaEmulator/releases).
 
 ### Are LCD and CRT effects available?
 
@@ -310,7 +312,7 @@ If **music is very quiet but sound effects are normal**, report that distinction
 
 ### Does AbyssME automatically save my exact game position?
 
-**Not universally.** Game progress relies on the game's own saving system and what the emulator can preserve. **There is no universal “save state anywhere in every game” guarantee** in the current public beta. Back up your important progress.
+**Not universally.** Game progress relies on the game's own saving system and what the emulator can preserve. **There is no universal “save state anywhere in every game” guarantee**. Back up your important progress.
 
 ### How do I back up Java and Mophun games?
 
@@ -370,11 +372,15 @@ Confirm the game is for the same **S60 generation** as the virtual phone, that r
 
 ### The game shows a black screen or wrong picture size
 
-For Java, try **Display** and, if necessary, its **Advanced phone resolution/profile** settings. For Symbian, check that the chosen virtual phone is actually compatible with that title. Record whether audio still plays, whether inputs respond and whether the game ever reaches a menu — that helps separate rendering failures from boot failures.
+**Development build.** Hold the game's card in the Library and choose **Display → Try recommended settings** for Java ME. Review the phone and dimensions, then choose **Try in game**. The trial uses the suggested phone, automatic orientation, a fitted picture and no screen effects. It keeps the saved controls. The detected size takes priority over the Library's Java ME fallback. To pick exact dimensions, use **Display → Phone resolution**. Only **Keep changes** writes the trial to this game's profile.
+
+The same recommendation is available after a Java ME failure when the game profile loaded successfully. **Retry** repeats the saved setup. **Technical details** shows the error locally. **Copy technical details** copies build and Android information and a broad failure category. Add the game and version yourself when reporting a problem.
+
+For Symbian, check that the chosen virtual phone is actually compatible with that title. Record whether audio still plays, whether inputs respond and whether the game ever reaches a menu — that helps separate rendering failures from boot failures.
 
 ### My D-pad is backwards / buttons do the wrong things
 
-Determine whether you're using **virtual touch controls** or a **physical gamepad**. On a physical controller, try the numeric-key presets and remap source buttons through **Controls → Controller mapping**. On a touchscreen, test the **Phone Keypad** with the game's number keys. Remember that **custom per-button virtual Gamepad mapping is not in public 0.6 R1**, even though work on it exists in development.
+Determine whether you're using **virtual touch controls** or a **physical gamepad**. On a physical controller, try the numeric-key presets and remap source buttons through **Controls → Controller mapping**. On a touchscreen, test the **Phone Keypad** with the game's number keys. For a custom on-screen gamepad, check the button assignments in the layout editor as well.
 
 ### A Bluetooth controller is paired but nothing happens
 
@@ -406,7 +412,9 @@ Even if the problem seems tiny, **please tell us**. Fixing one specific game oft
 
 ## 14. Feature availability and useful links
 
-**This FAQ describes public 0.7.0 Beta 5.** It includes per-game virtual Gamepad remapping, movable/hideable phone menu handles, opacity settings and **Settings > Language**. Choose System default, English, Spanish, Brazilian Portuguese, Russian, French, German, Japanese or Simplified Chinese. This changes emulator menus, not the game's language. Some low-level diagnostics may still appear in English. Java audio and N-Gage 2.0 installer fixes are included. Beta 3 adds multi-phone EKA2L1 transfer/retry, localized recovery, Ocean/Amber styles and Website actions; Beta 4 fixes Compatibility settings opening a game; Beta 5 adds the separate ARMv7 APK and an architecture label in About; see the [release notes and limits](releases/v0.7.0-beta.5.md). Remaining work is tracked in the [issue-status index](ISSUE_STATUS.md).
+Check **About** for the build and architecture. Use the [platform catalogue](../README.md#platform-catalogue) to check the edition. A museum exhibit can describe a platform that the installed APK cannot run. Sections marked **Development build** describe changes on main that may be missing from the installed version.
+
+Under **Settings → Language**, choose System default, English, Spanish, Brazilian Portuguese, Russian, French, German, Japanese or Simplified Chinese. This changes emulator menus. The game keeps its own language. Some low-level diagnostics may still appear in English. [Historical Beta 5 features](releases/v0.7.0-beta.5.md) · [Issue index](ISSUE_STATUS.md)
 
 - **AbyssME website:** https://abysstail.art/en/projects/abyssme
 - **APK, release notes and matching source:** https://github.com/EriArk/JavaEmulator/releases

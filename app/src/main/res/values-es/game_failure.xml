@@ -1,4 +1,10 @@
 <resources>
     <string name="game_failure_title">No se pudo ejecutar el juego</string>
     <string name="game_failure_body">Puedes salir o reintentar con los ajustes guardados. Los cambios sin guardar se descartarán.</string>
+    <string name="recovery_try">Probar ajustes recomendados</string>
+    <string name="recovery_explain">Usar este teléfono y ajustar la imagen sin efectos. Se mantienen los controles guardados. Solo se guardan los cambios para este juego si los confirmas.</string>
+    <string name="recovery_details">Detalles técnicos</string>
+    <string name="recovery_retry">Reintenta con los ajustes guardados o prueba otros.</string>
+    <string name="recovery_files">El juego necesita estos archivos para probar tus cambios.</string>
+    <string name="product_help_recovery">Problemas al iniciar Java ME\nEn las acciones del juego, abre Imagen → Probar ajustes recomendados. Prueba el teléfono y la resolución sugeridos antes de confirmar. También puedes hacerlo si falla el inicio.</string>
 </resources>

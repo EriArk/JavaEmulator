@@ -1,4 +1,10 @@
 <resources>
     <string name="game_failure_title">Impossible de lancer le jeu</string>
     <string name="game_failure_body">Vous pouvez quitter ou réessayer avec les paramètres enregistrés. Les modifications non enregistrées seront abandonnées.</string>
+    <string name="recovery_try">Essayer les réglages conseillés</string>
+    <string name="recovery_explain">Utiliser ce téléphone et ajuster l’image sans effets. Les commandes sont conservées. Confirmez pour enregistrer les réglages pour ce jeu uniquement.</string>
+    <string name="recovery_details">Détails techniques</string>
+    <string name="recovery_retry">Réessayez avec les réglages enregistrés ou testez d’autres réglages.</string>
+    <string name="recovery_files">Ajoutez ces fichiers pour essayer vos modifications dans le jeu.</string>
+    <string name="product_help_recovery">Dépannage Java ME\nDans les actions du jeu, ouvrez Affichage → Essayer les réglages conseillés. Testez le téléphone et la résolution proposés avant de confirmer. Cette option est aussi disponible après un échec du lancement.</string>
 </resources>

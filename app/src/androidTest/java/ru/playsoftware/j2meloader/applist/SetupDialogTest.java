@@ -12,6 +12,9 @@ import java.nio.file.Files;
 import java.util.Comparator;
 import org.junit.Test;
 import ru.playsoftware.j2meloader.R;
+import ru.playsoftware.j2meloader.config.ProfileModel;
+import ru.playsoftware.j2meloader.config.ProfilesManager;
+import ru.playsoftware.j2meloader.config.SettingsTrial;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 import static org.junit.Assert.*;
 
@@ -19,8 +22,34 @@ public class SetupDialogTest {
     @Test public void reportDoesNotIncludePrivateMessages() {
         String report = SetupReport.summary(15, new IOException("content://private/secret.gk"));
         assertFalse(report.contains("private"));
+        assertEquals("Game failure", SetupReport.failureType("content://private/secret"));
+        assertEquals("NoSuchMethodError", SetupReport.failureType("java.lang.NoSuchMethodError: private"));
         assertTrue(report.contains("GameKing"));
         assertTrue(report.contains("IOException"));
+    }
+
+    @Test public void trialRequiresMatchingInstalledGame() throws Exception {
+        Context host = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        File dir = Files.createTempDirectory(host.getCacheDir().toPath(), "trial-").toFile();
+        try {
+            ProfileModel original = new ProfileModel(dir);
+            ProfileModel draft = ProfilesManager.copy(original);
+            draft.screenScaleRatio = 74;
+            try {
+                SetupDialog.launchTrial(draft, new ProfileModel(), () -> fail());
+                fail("Wrong game");
+            } catch (IOException expected) { }
+            SettingsTrial.claim(original);
+            assertFalse(ProfilesManager.isPreview(original));
+            SetupDialog.launchTrial(draft, original, () -> {});
+            SettingsTrial.claim(original);
+            assertEquals(74,original.screenScaleRatio);
+            ProfilesManager.undoPreview(original);
+            assertEquals(100,original.screenScaleRatio);
+        } finally {
+            SettingsTrial.discard(dir);
+            dir.delete();
+        }
     }
 
     @Test public void isolatedCartridgesResolveOnlyTheRequiredSystem() throws Exception {

@@ -1,4 +1,10 @@
 <resources>
     <string name="game_failure_title">Game could not run</string>
     <string name="game_failure_body">You can exit or try again with the saved settings. Unsaved setting changes will not be kept.</string>
+    <string name="recovery_try">Try recommended settings</string>
+    <string name="recovery_explain">Use this phone and fit the picture without effects. Controls stay as saved. Only Keep changes saves this setup for this game.</string>
+    <string name="recovery_details">Technical details</string>
+    <string name="recovery_retry">Try again with your saved settings or test a different setup.</string>
+    <string name="recovery_files">The game needs these files before you can try your changes.</string>
+    <string name="product_help_recovery">Java ME recovery\nOpen a game’s actions → Display → Try recommended settings. Try in game starts one session with the suggested phone and screen size. Confirm only if it works. You can also try this after a failed launch.</string>
 </resources>

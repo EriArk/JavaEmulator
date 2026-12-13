@@ -25,6 +25,7 @@ public final class GameSettingsPages {
     private final Host host;
     private final boolean live;
     private final boolean javaGame;
+    private final ProfileModel original;
     private final boolean legacyActive;
     private Runnable controlsBack;
     private Runnable homeAction;
@@ -36,6 +37,7 @@ public final class GameSettingsPages {
     public GameSettingsPages(GameMenuDialog menu, ProfileModel current, boolean live, boolean javaGame, Host host) {
         this.menu = menu; this.draft = ProfilesManager.copy(current); this.host = host; this.live = live;
         this.javaGame = javaGame;
+        this.original = current;
         if (draft.touchLayout == null) draft.touchLayout = draft.dir != null
                 && new java.io.File(draft.dir + Config.MIDLET_KEY_LAYOUT_FILE).exists() ? 2 : 0;
         legacyActive = draft.touchLayout == 2;
@@ -64,6 +66,7 @@ public final class GameSettingsPages {
         menu.page(menu.text(R.string.game_display));
         profileAction(this::display, SharedProfiles.GRAPHICS);
         if (javaGame) resolutionChoice(this::display);
+        if (javaGame && !live) GameRecovery.offer(menu, original, host::preview, this::display);
         if (javaGame) SharedProfileDialog.background(menu, draft, this::display);
         if (draft.platformControls == ru.playsoftware.j2meloader.input.PlatformControls.forEngine("pewpew"))
             menu.choice(menu.text(R.string.edit_matrix), new String[]{menu.text(R.string.edit_matrix_color), menu.text(R.string.edit_matrix_red)}, draft.pewStandalone ? 1 : 0,

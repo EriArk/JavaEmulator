@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-13 — Game recovery and handheld trials (#190)
+
+**Public source.** Try recommended Java ME settings from Display or after a failed launch. Shared handheld sessions now pick up a trial from the game card. Missing system files can be supplied before that trial starts. Library help includes shelf-specific file hints and setup actions. Failure details open on demand and copied reports omit raw messages. [Scope and Retroid checks](docs/checks/2026-12-13-recovery.md)
+
 ## 2026-12-13 — Java ME screen size, colors and game profiles (#190)
 
 **Public source.** Choose a fallback resolution for new Java ME games in Graphics profiles. Detected dimensions and saved games keep their own settings. Added a visual RGB picker for game backgrounds, keypad colors and the UI accent. Per-game profile menus now separate local editing from shared changes and put individual setting sources behind a details action in both layouts. [Behavior and checks](docs/checks/2026-12-13-phone.md)

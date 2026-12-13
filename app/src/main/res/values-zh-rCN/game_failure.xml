@@ -1,4 +1,10 @@
 <resources>
     <string name="game_failure_title">游戏无法运行</string>
     <string name="game_failure_body">可以退出或使用已保存的设置重试。未保存的设置更改将被丢弃。</string>
+    <string name="recovery_try">试用推荐设置</string>
+    <string name="recovery_explain">使用此机型，画面适应屏幕并关闭特效。保留已保存的操控设置。确认后仅对本游戏生效。</string>
+    <string name="recovery_details">技术详情</string>
+    <string name="recovery_retry">使用已保存的设置重试，或尝试其他设置。</string>
+    <string name="recovery_files">请添加以下文件以在游戏中试用更改。</string>
+    <string name="product_help_recovery">Java ME 启动失败\n打开游戏库中的游戏菜单，选择「显示」→「试用推荐设置」。试用推荐机型和分辨率，运行正常后再确认。也可在启动失败时试用。</string>
 </resources>

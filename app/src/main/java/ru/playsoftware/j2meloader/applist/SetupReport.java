@@ -22,10 +22,31 @@ public final class SetupReport {
     }
 
     public static void add(GameMenuDialog menu, int shelf, Throwable error) {
+        copy(menu, summary(shelf, error));
+    }
+
+    public static void launch(GameMenuDialog menu, String reason) {
+        copy(menu, summary(0, null) + " · " + failureType(reason));
+    }
+
+    // Only fixed labels can reach the clipboard, even if the game supplies the whole message.
+    static String failureType(String reason) {
+        if (reason != null) {
+            for (String type : new String[]{"OutOfMemoryError", "NoClassDefFoundError", "NoSuchMethodError",
+                    "ClassNotFoundException", "UnsatisfiedLinkError", "SecurityException", "IOException",
+                    "NullPointerException", "IllegalArgumentException", "IllegalStateException",
+                    "IndexOutOfBoundsException", "ArithmeticException", "VerifyError"}) {
+                if (reason.contains(type)) return type;
+            }
+        }
+        return "Game failure";
+    }
+
+    private static void copy(GameMenuDialog menu, String report) {
         Context context = menu.getContext();
         menu.action(menu.text(R.string.setup_copy), android.R.drawable.ic_menu_share, () -> {
             ClipboardManager clipboard = context.getSystemService(ClipboardManager.class);
-            clipboard.setPrimaryClip(ClipData.newPlainText("AbyssME", summary(shelf, error)));
+            clipboard.setPrimaryClip(ClipData.newPlainText("AbyssME", report));
             if (Build.VERSION.SDK_INT < 33)
                 Toast.makeText(context, R.string.setup_copied, Toast.LENGTH_SHORT).show();
         });

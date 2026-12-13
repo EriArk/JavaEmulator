@@ -1,4 +1,10 @@
 <resources>
     <string name="game_failure_title">Spiel konnte nicht ausgeführt werden</string>
     <string name="game_failure_body">Du kannst das Spiel verlassen oder es mit den gespeicherten Einstellungen erneut versuchen. Nicht gespeicherte Änderungen werden verworfen.</string>
+    <string name="recovery_try">Empfohlene Einstellungen testen</string>
+    <string name="recovery_explain">Dieses Handy verwenden und das Bild ohne Effekte einpassen. Die Steuerung bleibt erhalten. Erst nach Bestätigung gelten die Änderungen für dieses Spiel.</string>
+    <string name="recovery_details">Technische Details</string>
+    <string name="recovery_retry">Mit gespeicherten Einstellungen neu starten oder andere testen.</string>
+    <string name="recovery_files">Zum Testen der Änderungen braucht das Spiel diese Dateien.</string>
+    <string name="product_help_recovery">Starthilfe für Java ME\nÖffne im Spielmenü der Bibliothek Anzeige → Empfohlene Einstellungen testen. Probiere das vorgeschlagene Handy und die Auflösung im Spiel aus. Bestätige erst, wenn alles funktioniert. Das geht auch nach einem Fehlstart.</string>
 </resources>

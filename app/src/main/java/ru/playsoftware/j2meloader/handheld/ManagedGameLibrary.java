@@ -211,6 +211,13 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         }
         @Override public void launch(Activity activity, boolean settings) {
             if (!settings && ru.playsoftware.j2meloader.applist.SetupDialog.offer(activity, this)) return;
+            start(activity, settings, false);
+        }
+        @Override public void launchTrial(Activity activity) {
+            if (missingSystemFile(activity) != null) throw new IllegalStateException("System file missing");
+            start(activity, false, true);
+        }
+        private void start(Activity activity, boolean settings, boolean trial) {
             if (!settings) {
                 try {
                     Properties p=load(dir);
@@ -220,6 +227,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
                 } catch(IOException e) { android.util.Log.w("ManagedGameLibrary","Cannot save play history",e); }
             }
             activity.startActivity(new Intent().setClassName(activity,activityName)
+                    .putExtra("settings_trial", trial)
                     .putExtra("artworkEngine", engine).putExtra("installed",dir.getName()).putExtra("title",getTitle()));
         }
         @Override public void favorite() {

@@ -511,20 +511,23 @@ public class MicroActivity extends AppCompatActivity {
 		});
 	}
 	private void showLaunchFailure(String message) {
+		ProfileModel profile = appPath == null || microLoader == null ? null : microLoader.getTouchSettings();
 		launchFailureDialog = ru.playsoftware.j2meloader.input.GameFailureDialog.show(this, appName, message,
-				appPath == null || microLoader == null || microLoader.getTouchSettings() == null ? null : () -> {
-					try {
-						ProfileModel profile = microLoader.getTouchSettings();
-						ru.playsoftware.j2meloader.config.GameRestartActivity.prepare(this, appName, appPath,
-								getIntent().getStringExtra(KEY_START_ARGUMENTS), profile.dir);
-						ProfilesManager.undoPreview(profile);
-						ru.playsoftware.j2meloader.config.SettingsTrial.discard(profile.dir);
-						MidletThread.destroyApp();
-					} catch (RuntimeException error) {
-						android.util.Log.e("MicroActivity", "Failed launch retry", error);
-						showLaunchFailure(getString(R.string.game_restart_failed));
-					}
-				}, MidletThread::notifyDestroyed);
+				profile == null ? null : () -> retryFailedGame(profile, null), MidletThread::notifyDestroyed,
+				profile, trial -> retryFailedGame(profile, trial));
+	}
+
+	private void retryFailedGame(ProfileModel profile, ProfileModel trial) {
+		try {
+			ru.playsoftware.j2meloader.config.SettingsTrial.prepareRestart(profile, trial,
+					() -> ru.playsoftware.j2meloader.config.GameRestartActivity.prepare(this, appName, appPath,
+							getIntent().getStringExtra(KEY_START_ARGUMENTS), profile.dir));
+			if (trial == null) ru.playsoftware.j2meloader.config.SettingsTrial.discard(profile.dir);
+			MidletThread.destroyApp();
+		} catch (java.io.IOException | RuntimeException error) {
+			android.util.Log.e("MicroActivity", "Failed launch retry", error);
+			showLaunchFailure(getString(R.string.game_restart_failed));
+		}
 	}
 
 	private int getToolBarHeight() {

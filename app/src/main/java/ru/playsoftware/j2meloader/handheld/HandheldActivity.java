@@ -96,6 +96,11 @@ public abstract class HandheldActivity extends Activity {
         if (profile == null) profile = new ProfileModel(config);
         usePlatformControls(config.getName().split("-", 2)[0]);
         configureProfile(profile);
+        // Older builds left unused drafts on disk. Only an explicit trial can consume one.
+        if (getIntent().getBooleanExtra("settings_trial", false)) {
+            getIntent().removeExtra("settings_trial");
+            SettingsTrial.claim(profile);
+        }
     }
     protected void sessionStarted(String title) {
         started = true;
@@ -150,6 +155,7 @@ public abstract class HandheldActivity extends Activity {
         devices = new DeviceControls(this, this::releaseKeys, () -> screen.layoutControls(devices.connected()), this::openMenu);
         setContentView(GameArea.wrap(sessionLayout(root)));
         applySettings();
+        if (ProfilesManager.isPreview(profile)) preview.start();
         syncPause();
     }
 

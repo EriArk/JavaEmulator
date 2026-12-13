@@ -24,8 +24,31 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
 import ru.playsoftware.j2meloader.R;
+import ru.playsoftware.j2meloader.input.GameMenuDialog;
 
 public class HelpDialogFragment extends DialogFragment {
+    /** The library can provide shelf-specific actions without replacing the current dialog. */
+    public static void topics(GameMenuDialog menu, java.util.function.Consumer<String> libraryActions, Runnable back) {
+        menu.page(menu.text(R.string.help));
+        menu.setBackAction(back);
+        for (int key : InfoContent.topics()) {
+            String[] topic = menu.text(key).split("\n", 2);
+            menu.action(topic[0], android.R.drawable.ic_menu_info_details, () -> {
+                menu.page(topic[0]);
+                Runnable up = () -> topics(menu, libraryActions, back);
+                menu.setBackAction(up);
+                String body = topic.length == 2 ? topic[1] : topic[0];
+                if (key == R.string.product_help_library) libraryActions.accept(body);
+                else menu.message(body);
+                menu.action(menu.text(R.string.menu_back), android.R.drawable.ic_menu_revert, up);
+            });
+        }
+        menu.action(menu.text(R.string.product_website), android.R.drawable.ic_menu_view,
+                () -> ProductLinks.open(menu.getContext(), ProductLinks.WEBSITE));
+        menu.action(menu.text(R.string.product_discord), android.R.drawable.ic_dialog_email,
+                () -> ProductLinks.open(menu.getContext(), ProductLinks.DISCORD));
+    }
+
 	@NonNull
 	@Override
 	public Dialog onCreateDialog(Bundle savedInstanceState) {

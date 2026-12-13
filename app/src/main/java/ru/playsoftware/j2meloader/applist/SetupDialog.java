@@ -27,6 +27,9 @@ import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 import ru.playsoftware.j2meloader.catalog.HandheldFormat;
 import ru.playsoftware.j2meloader.input.GameMenuDialog;
+import ru.playsoftware.j2meloader.config.ProfileModel;
+import ru.playsoftware.j2meloader.config.ProfilesManager;
+import ru.playsoftware.j2meloader.config.SettingsTrial;
 
 /** One retained queue for shelf imports and for repairing a missing prerequisite at Play. */
 public final class SetupDialog extends DialogFragment {
@@ -34,6 +37,7 @@ public final class SetupDialog extends DialogFragment {
     private Job job;
     // Keep potentially large document lists out of the activity saved-state transaction.
     private List<Uri> initialFiles;
+    private ProfileModel initialTrial;
     private final ActivityResultLauncher<String[]> picker = registerForActivityResult(
             new ActivityResultContracts.OpenMultipleDocuments(), uris -> {
                 if (!uris.isEmpty()) job.start(uris);
@@ -45,6 +49,10 @@ public final class SetupDialog extends DialogFragment {
     }
 
     public static boolean offer(Activity host, ExternalLibrary.Item game) {
+        return offer(host, game, null);
+    }
+
+    static boolean offer(Activity host, ExternalLibrary.Item game, ProfileModel trial) {
         if (!(host instanceof FragmentActivity)) return false;
         String missing = game.missingSystemFile(host);
         if (missing == null) return false;
@@ -52,17 +60,18 @@ public final class SetupDialog extends DialogFragment {
         args.putString("missing", missing);
         args.putString("path", game.getPath());
         args.putString("title", game.getTitle());
-        open((FragmentActivity) host, game.platformId(), true, args, null);
+        args.putString("source", game.getSourceHash());
+        open((FragmentActivity) host, game.platformId(), true, args, null, trial);
         return true;
     }
 
     static void batch(FragmentActivity host, int shelf, boolean system, String model, List<Uri> files) {
         Bundle args = new Bundle();
         args.putString("model", model);
-        open(host, shelf, system, args, new ArrayList<>(files));
+        open(host, shelf, system, args, new ArrayList<>(files), null);
     }
 
-    private static void open(FragmentActivity host, int shelf, boolean system, Bundle args, List<Uri> files) {
+    private static void open(FragmentActivity host, int shelf, boolean system, Bundle args, List<Uri> files, ProfileModel trial) {
         androidx.fragment.app.FragmentManager manager = host.getSupportFragmentManager();
         if (manager.findFragmentByTag(TAG) != null || manager.isStateSaved()) return;
         args.putInt("shelf", shelf);
@@ -70,6 +79,7 @@ public final class SetupDialog extends DialogFragment {
         args.putString("root", StoragePaths.library(host).getAbsolutePath());
         SetupDialog dialog = new SetupDialog();
         dialog.initialFiles = files;
+        dialog.initialTrial = trial == null ? null : ProfilesManager.copy(trial);
         dialog.setArguments(args);
         dialog.show(manager, TAG);
     }
@@ -86,11 +96,14 @@ public final class SetupDialog extends DialogFragment {
             job.model = args.getString("model");
             job.root = args.getString("root");
             job.path = args.getString("path");
+            job.source = args.getString("source");
+            job.trial = initialTrial;
             job.missing = args.getString("missing");
             if (initialFiles != null) job.start(initialFiles);
             else if (job.path == null || state != null) job.interrupted = true; // Never replay writes after process death.
         }
         initialFiles = null;
+        initialTrial = null;
         job.changed.observe(this, ignored -> { if (isResumed()) render(); });
     }
 
@@ -139,10 +152,13 @@ public final class SetupDialog extends DialogFragment {
             menu.page(getString(R.string.setup_install_error));
             menu.message(getString(R.string.setup_interrupted));
         } else if (job.errors.isEmpty() && !job.stop && (job.path == null || job.ready != null)) {
+            if (job.ready != null) {
+                resumeGame();
+                return;
+            }
             job.finished = true;
             dismiss();
-            if (job.ready != null) job.ready.launch(requireActivity(), false);
-            else if (job.files.size() > 1) Toast.makeText(requireContext(),
+            if (job.files.size() > 1) Toast.makeText(requireContext(),
                     getString(R.string.native_queue_completed_counts, job.completed, 0, 0), Toast.LENGTH_LONG).show();
             else if (job.system) Toast.makeText(requireContext(), R.string.platform_files_added, Toast.LENGTH_SHORT).show();
             return;
@@ -151,13 +167,12 @@ public final class SetupDialog extends DialogFragment {
             if (job.files != null) menu.message(getString(R.string.native_queue_completed_counts,
                     job.completed, job.retry.size() - job.errors.size(), job.errors.size()));
             if (job.ready != null) {
-                menu.action(getString(R.string.library_play), android.R.drawable.ic_media_play, () -> {
-                    dismiss();
-                    job.ready.launch(requireActivity(), false);
-                });
+                menu.action(getString(job.trial == null ? R.string.library_play : R.string.game_try_in_game),
+                        android.R.drawable.ic_media_play, this::resumeGame);
             } else if (job.path != null) {
                 menu.message(requireArguments().getString("title"));
-                menu.message(getString(R.string.setup_need, job.missing));
+                menu.message(job.trial == null ? getString(R.string.setup_need, job.missing)
+                        : getString(R.string.recovery_files) + "\n\n" + job.missing);
             }
             if (!job.retry.isEmpty()) {
                 menu.action(getString(R.string.setup_retry, job.retry.size()), android.R.drawable.ic_popup_sync,
@@ -175,13 +190,39 @@ public final class SetupDialog extends DialogFragment {
         menu.setBackAction(this::dismiss);
     }
 
+    private void resumeGame() {
+        if (job.finished) return;
+        job.finished = true;
+        try {
+            if (!job.sameLibrary() || job.ready.missingSystemFile(requireContext()) != null)
+                throw new IOException("Library changed during setup");
+            if (job.trial == null) job.ready.launch(requireActivity(), false);
+            else {
+                launchTrial(job.trial, job.ready.loadGameSettings(), () -> job.ready.launchTrial(requireActivity()));
+                getParentFragmentManager().setFragmentResult("setup-trial-started", new Bundle());
+            }
+        } catch (IOException | RuntimeException error) {
+            android.util.Log.w(TAG, "Could not resume game after setup", error);
+            Toast.makeText(requireContext(), R.string.helper_launch_failed, Toast.LENGTH_LONG).show();
+        }
+        dismiss();
+    }
+
+    // Keep drafts in memory until the matching game and its prerequisites are available.
+    static void launchTrial(ProfileModel trial, ProfileModel installed, Runnable start) throws IOException {
+        if (installed == null || installed.dir == null || !installed.dir.equals(trial.dir))
+            throw new IOException("Game settings changed during setup");
+        SettingsTrial.launch(trial, start);
+    }
+
     public static final class Job extends ViewModel {
         private final ExecutorService worker = Executors.newSingleThreadExecutor();
         private final MutableLiveData<Integer> changed = new MutableLiveData<>();
         private final List<Uri> retry = new ArrayList<>();
         private final List<String> errors = new ArrayList<>();
         private Context context;
-        private String root, model, path, missing;
+        private String root, model, path, missing, source;
+        private ProfileModel trial;
         private int shelf;
         private boolean system, finished;
         private volatile boolean running, stop, updated, interrupted;
@@ -250,6 +291,7 @@ public final class SetupDialog extends DialogFragment {
                         for (AppItem item : provider.read(context)) {
                             if (!(item instanceof ExternalLibrary.Item) || !path.equals(item.getPath())) continue;
                             ExternalLibrary.Item game = (ExternalLibrary.Item) item;
+                            if (source != null && !source.equals(game.getSourceHash())) break;
                             String needed = game.missingSystemFile(context);
                             if (needed == null) ready = game;
                             else missing = needed;

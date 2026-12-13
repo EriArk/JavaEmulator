@@ -434,6 +434,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		super.onViewCreated(view, savedInstanceState);
         getParentFragmentManager().setFragmentResultListener("choose-folder", getViewLifecycleOwner(),
                 (key, result) -> openFolderLauncher.launch(null));
+        getParentFragmentManager().setFragmentResultListener("setup-trial-started", getViewLifecycleOwner(),
+                (key, result) -> { if (contextMenu != null) contextMenu.dismiss(); });
         getParentFragmentManager().setFragmentResultListener("setup-installed", getViewLifecycleOwner(),
                 (key, result) -> reloadExternalLibrary());
         getParentFragmentManager().setFragmentResultListener("handheld-installed", getViewLifecycleOwner(), (key,result)->{
@@ -975,6 +977,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 			dialog.dismiss(); startActivity(new Intent(requireContext(),
 					ru.playsoftware.j2meloader.multiplayer.LobbyDirectoryActivity.class));
 		});
+        dialog.action(getString(R.string.help), android.R.drawable.ic_menu_help, () ->
+                HelpDialogFragment.topics(dialog, text -> libraryHelp(dialog, text), () -> populateLibraryMenu(dialog)));
 		dialog.action(getString(R.string.settings_title), R.drawable.ic_baseline_tune_24, () -> {
 			dialog.dismiss(); startActivity(new Intent(requireActivity(), SettingsActivity.class));
 		});
@@ -987,6 +991,24 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             dialog.dismiss(); archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.ARCHIVE));
         });
 	}
+
+    private void libraryHelp(GameMenuDialog menu, String overview) {
+        if (!platformHome && LibraryNavigation.available(platform)) {
+            String format = importHint(platform);
+            int files = systemFilesHint(platform);
+            if (files != R.string.platform_no_system && !format.contains(getString(files))) {
+                format += "\n\n" + getString(files);
+            }
+            menu.message(LibraryQuery.PLATFORMS[platform] + "\n" + format);
+            addSystemInstaller(menu, platform);
+        } else menu.message(overview);
+        menu.action(getString(R.string.library_add_game), R.drawable.ic_add_white,
+                () -> { menu.dismiss(); openLastDirectory(); });
+        menu.action(getString(R.string.abyss_archive), android.R.drawable.ic_menu_save, () -> {
+            menu.dismiss();
+            archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.ARCHIVE));
+        });
+    }
 
 	private void addGameViewActions(GameMenuDialog dialog) {
 		dialog.action(getString(R.string.library_view_value, getResources().getStringArray(R.array.library_view_modes)[adapter.getDisplayMode()]),
@@ -1847,15 +1869,16 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                     public boolean supportsCompactBar() { return external == null || external.platformId() == 3 || external.platformId() == 4; }
                     public void preview(ru.playsoftware.j2meloader.config.ProfileModel draft) {
                         try {
-                            if (external != null && external.missingSystemFile(requireContext()) != null) {
-                                dialog.message(getString(R.string.setup_need, external.missingSystemFile(requireContext())));
-                                dialog.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder, () -> {
-                                    dialog.dismiss();
-                                    startApp(item, false);
-                                });
-                                return;
-                            }
-                            ru.playsoftware.j2meloader.config.SettingsTrial.launch(draft, () -> startApp(item, false));
+                            if (external != null && SetupDialog.offer(requireActivity(), external, draft)) return;
+                            ru.playsoftware.j2meloader.config.SettingsTrial.launch(draft, () -> {
+                                if (external == null) startApp(item, false);
+                                else {
+                                    updateDetail(item);
+                                    rememberSelection(item);
+                                    saveLibraryLocation();
+                                    external.launchTrial(requireActivity());
+                                }
+                            });
                             dialog.dismiss();
                         } catch (Exception error) { dialog.message(getString(R.string.library_settings_prepare_failed)); }
                     }
@@ -2094,7 +2117,27 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		binding.empty.setText(!genreFilter.isEmpty() || !restoredSearch.isEmpty() ? getString(R.string.library_no_matches)
 				: category == 2 ? getString(R.string.library_no_favorites)
 				: category == 1 ? getString(R.string.library_no_recent)
-				: platform == 10 ? getString(R.string.library_supervision_import_hint)
+				: importHint(platform));
+		binding.libraryEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);
+		binding.emptyAddGame.setVisibility(category == 0 && genreFilter.isEmpty() && restoredSearch.isEmpty() ? View.VISIBLE : View.GONE);
+		binding.appsRecycler.setVisibility(empty ? View.GONE : View.VISIBLE);
+		int count = adapter.gameCount();
+		binding.libraryCount.setText(getResources().getQuantityString(R.plurals.library_games, count, count));
+	}
+
+	private String importHint(int platform) {
+		String format = platform == 1 ? "JAR · JAD + JAR"
+				: platform == 2 ? "MPN · ZIP · 7z"
+				: platform == 3 ? "SIS · SISX"
+				: platform == 4 ? "N-Gage · ZIP · .n-gage"
+				: platform == 5 ? "ZIP (JAR + __adf__ / app_info / MSD)"
+				: platform == 6 ? "APP · ZIP"
+				: platform == 7 ? "CC · C2S · C3S · ZIP"
+				: platform == 33 ? "JAD · JAR"
+				: platform == 34 || platform == 50 ? "JAM + JAR"
+				: null;
+		if (format != null) return getString(R.string.library_add_game) + " · " + format;
+		return platform == 10 ? getString(R.string.library_supervision_import_hint)
 				: platform == 11 ? getString(R.string.library_megaduck_import_hint)
 				: platform == 12 ? getString(R.string.library_cybiko_import_hint)
 				: platform == 13 ? getString(R.string.library_flash_import_hint)
@@ -2174,12 +2217,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 9 ? getString(R.string.library_gp32_import_hint)
 				: platform == 8 ? getString(R.string.library_piece_import_hint)
 				: platform != 0 ? getString(R.string.library_no_platform_games, LibraryQuery.PLATFORMS[platform])
-				: getString(R.string.library_no_games));
-		binding.libraryEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);
-		binding.emptyAddGame.setVisibility(category == 0 && genreFilter.isEmpty() && restoredSearch.isEmpty() ? View.VISIBLE : View.GONE);
-		binding.appsRecycler.setVisibility(empty ? View.GONE : View.VISIBLE);
-		int count = adapter.gameCount();
-		binding.libraryCount.setText(getResources().getQuantityString(R.plurals.library_games, count, count));
+				: getString(R.string.library_no_games);
 	}
 
     private void onLauncherLinkExported(Uri uri) {

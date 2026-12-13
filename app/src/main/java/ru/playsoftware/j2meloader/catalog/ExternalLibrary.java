@@ -129,6 +129,8 @@ public final class ExternalLibrary {
         /** Only report an absent, mandatory system file that the shelf can install. */
         public String missingSystemFile(Context context) { return null; }
         public abstract void launch(Activity activity, boolean systemSettings);
+        /** Explicit handoff after SettingsTrial stages a draft. Ordinary Play must not opt in. */
+        public void launchTrial(Activity activity) { launch(activity, false); }
         public android.content.Intent platformLauncher(Context context) { return null; }
         public void removePackage() throws IOException { throw new IOException("Use the system uninstall screen"); }
         public abstract void favorite();

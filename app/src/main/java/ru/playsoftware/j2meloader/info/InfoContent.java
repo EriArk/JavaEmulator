@@ -30,13 +30,17 @@ final class InfoContent {
     static String overview(Context context) {
         return context.getString(BuildConfig.SYMBIAN_EXPERIMENT?R.string.product_overview_combined:R.string.product_overview_java);
     }
+    static java.util.List<Integer> topics() {
+        java.util.List<Integer> keys = new java.util.ArrayList<>(java.util.Arrays.asList(
+                R.string.product_help_library, R.string.product_help_controls, R.string.product_help_picture,
+                R.string.product_help_recovery, R.string.product_help_transfer));
+        if (BuildConfig.SYMBIAN_EXPERIMENT) keys.add(R.string.product_help_systems);
+        keys.add(R.string.product_help_online);
+        return keys;
+    }
     static String help(Context context) {
-        StringBuilder text=new StringBuilder(overview(context));
-        for(int key:new int[]{R.string.product_help_library,R.string.product_help_controls,
-                R.string.product_help_picture,R.string.product_help_transfer})
-            text.append("\n\n").append(context.getString(key));
-        if(BuildConfig.SYMBIAN_EXPERIMENT)text.append("\n\n").append(context.getString(R.string.product_help_systems));
-        text.append("\n\n").append(context.getString(R.string.product_help_online));
+        StringBuilder text = new StringBuilder(overview(context));
+        for (int key : topics()) text.append("\n\n").append(context.getString(key));
         return text.toString();
     }
     static ScrollView view(Context context,CharSequence content) {
