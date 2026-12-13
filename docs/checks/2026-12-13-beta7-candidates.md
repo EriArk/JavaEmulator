@@ -56,9 +56,26 @@ and matching game platform IDs. They are not per-platform game test counts.
 
 ## Local post video
 
-One 206.4-second 1920 × 1080 H.264 / AAC cut at 30 fps. All app and
+The first cut ran 206.4 seconds at 1920 × 1080 and 30 fps. All app and
 gameplay imagery came from the Retroid. The continuous platform pass
 uses aligned overlapping captures. Titles and device graphics use project
 art. Music and UI cues come from the app with additional transition sounds.
 The public ARM64 download and the full tester library are labelled separately.
 The finished file decoded through all 6,192 frames. No post or video upload.
+
+The revised local edit uses the README tagline and shows how to get
+Retro Snake from the Archive before exploring the library and Museum.
+The Casio exhibit leads into BrickBend. The closing sequence demonstrates
+the Playdate dial, PicoRacer and Pico Wing. The edit reuses existing Retroid
+captures. No new device tests or app changes were made for this revision.
+
+The only soundtrack is [Vintage Menu by iamoneabe](https://opengameart.org/content/vintage-menu)
+(CC0), trimmed to 192 seconds with a level adjustment and fades. No app
+audio or transition effects are mixed in.
+
+The second cut decoded through 5,760 frames at 1920 × 1080, 30 fps
+(H.264/AAC). The audio measured −15.5 LUFS integrated and −1.3 dBTP.
+Compared the encoded audio with the single source, checked source ranges
+for overlap and reviewed 30 frames including the Archive and Games cues.
+Local evidence in `build/checks/20261213-rc7` includes `verify2.log`,
+`check2.log`, `proof2.jpg` and `final2.sha256`. No video upload.
