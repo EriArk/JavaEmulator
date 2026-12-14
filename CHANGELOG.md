@@ -11,25 +11,29 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-14 — AbyssME 1.0.0 RC 3
+
+**Released.** [RC 3](docs/releases/v1.0.0-rc.3.md) brings the Library, Favorites, Museum, Archive and appearance changes below to both public editions. The signed public catalogue and website offer build 344. The separate combined tester uses build 344 and its own update channel. [Release checks](docs/checks/2026-12-14-rc3.md)
+
 ## 2026-12-14 — Lighter Modern menus and game collections
 
-**Unreleased.** Game tiles use a faint outline on light backgrounds and no idle border in dark mode. In Library and Favorites, missing covers now fall back to icons and missing icons to covers. Games without either show initials on a transparent background. Centered captions and consistent title space keep mixed cover sizes aligned. Pressing or focusing an item reveals a tinted highlight. The Library menu groups actions with fine dividers. Settings, search, Archive and Museum browsing use fewer permanent panels. [Checks](docs/checks/2026-12-14-modern.md#modern-lists-and-game-covers)
+**RC 3.** Game tiles use a faint outline on light backgrounds and no idle border in dark mode. In Library and Favorites, missing covers now fall back to icons and missing icons to covers. Games without either show initials on a transparent background. Centered captions and consistent title space keep mixed cover sizes aligned. Pressing or focusing an item reveals a tinted highlight. The Library menu groups actions with fine dividers. Settings, search, Archive and Museum browsing use fewer permanent panels. [Checks](docs/checks/2026-12-14-modern.md#modern-lists-and-game-covers)
 
 ## 2026-12-14 — Quieter first launch
 
-**Unreleased.** New installations open in Modern with the AMOLED palette, Rain at 18% and subtle lighting. Brightness follows Android. Existing installations keep their previous appearance. The Add game tile uses the theme accent for its plus sign so it stays visible on light surfaces. [Checks](docs/checks/2026-12-14-modern.md#first-launch-appearance)
+**RC 3.** New installations open in Modern with the AMOLED palette, Rain at 18% and subtle lighting. Brightness follows Android. Existing installations keep their previous appearance. The Add game tile uses the theme accent for its plus sign so it stays visible on light surfaces. [Checks](docs/checks/2026-12-14-modern.md#first-launch-appearance)
 
 ## 2026-12-14 — Museum navigation and fullscreen browsing
 
-**Unreleased source and local device test.** Museum pages retain Home, Halls, Tours and Archive, with the active section highlighted. The header uses the Library action order and drops button legends. Archive management is in the overflow menu. Home has wider adaptive margins. App windows hide Android system bars and restore immersive mode on focus and keyboard dismissal. [Checks and limits](docs/checks/2026-12-14-modern.md#museum-navigation-and-immersive-windows)
+**RC 3.** Museum pages retain Home, Halls, Tours and Archive, with the active section highlighted. The header uses the Library action order and drops button legends. Archive management is in the overflow menu. Home has wider adaptive margins. App windows hide Android system bars and restore immersive mode on focus and keyboard dismissal. [Checks and limits](docs/checks/2026-12-14-modern.md#museum-navigation-and-immersive-windows)
 
 ## 2026-12-14 — Favorites on Retroid
 
-**Unreleased source and local device test.** Gallery, grid and list cards in Modern Favorites and Recent now show the platform and mark favorite games with a heart. The combined build was installed in place on the maintainer's Retroid only. [Checks and scope](docs/checks/2026-12-14-modern.md#retroid-pocket-classic)
+**RC 3.** Gallery, grid and list cards in Modern Favorites and Recent now show the platform and mark favorite games with a heart. [Checks and scope](docs/checks/2026-12-14-modern.md#retroid-pocket-classic)
 
 ## 2026-12-14 — Modern library and Archive navigation
 
-**Public source, unreleased.** Home opens the Museum from its toolbar and puts Continue playing and Recent above Platforms. Favorites and the complete Recent collection use the library's gallery, list, grid, search and game actions across platforms. Genre filtering is in the library collection menu, with a shortcut on wider shelves.
+**RC 3.** Home opens the Museum from its toolbar and puts Continue playing and Recent above Platforms. Favorites and the complete Recent collection use the library's gallery, list, grid, search and game actions across platforms. Genre filtering is in the library collection menu, with a shortcut on wider shelves.
 
 Archive opens on recommended games. The main navigation stays available in the catalogue, game details, Downloads, Installed and App updates. The download button opens the queue, and the overflow menu groups management actions. Older WebViews can render museum and game pages without `replaceChildren`. [Verification](docs/checks/2026-12-14-modern.md)
 

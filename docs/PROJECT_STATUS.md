@@ -16,25 +16,31 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## 1.0.0 RC 3 (2026-12-14)
+
+**GitHub prerelease.** [Build 344](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.3) includes the Modern navigation, artwork and appearance changes below. Public ARM64 includes 59 platforms and ARMv7 includes Java ME and Mophun. Signed catalogue revision 17 and the ten localized website pages point to the public downloads. [Release verification](checks/2026-12-14-rc3.md)
+
+**Separate tester.** Combined ARM64 build 344 covers 90 platforms. Its private download and signed revision 11 use the existing shares. Keep future version codes above 344. Never install a public APK as a replacement for the combined tester.
+
 ## Modern menus and collection presentation (2026-12-14)
 
-**Unreleased.** The Library menu follows the approved Retroid preview. Modern shares focus treatments across menus, Home, library views and settings. Modern uses the available game artwork or initials in all three library views. Classic keeps its patterned placeholder. The saved appearance still has a checkmark independent of controller focus. Artwork, editable fields, primary actions and reader overlays retain their own treatment. [Scope and checks](checks/2026-12-14-modern.md#modern-lists-and-game-covers)
+**RC 3.** The Library menu follows the approved Retroid preview. Modern shares focus treatments across menus, Home, library views and settings. Modern uses the available game artwork or initials in all three library views. Classic keeps its patterned placeholder. The saved appearance still has a checkmark independent of controller focus. Artwork, editable fields, primary actions and reader overlays retain their own treatment. [Scope and checks](checks/2026-12-14-modern.md#modern-lists-and-game-covers)
 
 ## First-launch appearance (2026-12-14)
 
-**Unreleased source and local test build.** The new Modern preset uses AMOLED and low-intensity Rain. The main process initializes it before serving theme requests. The Classic layout and existing preferences remain available. [Verification](checks/2026-12-14-modern.md#first-launch-appearance)
+**RC 3.** The new Modern preset uses AMOLED and low-intensity Rain. The main process initializes it before serving theme requests. The Classic layout and existing preferences remain available. [Verification](checks/2026-12-14-modern.md#first-launch-appearance)
 
 ## Museum navigation and immersive windows (2026-12-14)
 
-**Unreleased.** Modern Museum and Archive use consistent header actions and preserve the navigation of the originating section. Fullscreen behavior now applies independently of gamepad detection. The private combined Retroid build is a local update only. [Verification](checks/2026-12-14-modern.md#museum-navigation-and-immersive-windows) does not cover every game engine.
+**RC 3.** Modern Museum and Archive use consistent header actions and preserve the navigation of the originating section. Fullscreen behavior now applies independently of gamepad detection. [Verification](checks/2026-12-14-modern.md#museum-navigation-and-immersive-windows) does not cover every game engine.
 
 ## Favorites on Retroid (2026-12-14)
 
-**Local device test.** The maintainer's Retroid Pocket Classic has an in-place combined build with platform captions and favorite indicators on Modern collection cards. [Device checks](checks/2026-12-14-modern.md#retroid-pocket-classic) are separate from RC 2 distribution. The public and tester downloads have not changed.
+**RC 3.** The maintainer's Retroid Pocket Classic has an in-place combined build with platform captions and favorite indicators on Modern collection cards. [Device checks](checks/2026-12-14-modern.md#retroid-pocket-classic) are separate from RC 2 distribution.
 
 ## Modern navigation (2026-12-14)
 
-**Unreleased source.** Home links to the Museum and prioritizes resume and recent games. Favorites and Recent use the library renderer across shelves. Genre filters live with library filters. Archive keeps the main navigation across its store screens and groups management commands in one menu. [Android 11 emulator checks](checks/2026-12-14-modern.md) cover Russian layouts and simulated controller input. No physical handheld or public release verification for these changes.
+**RC 3.** Home links to the Museum and prioritizes resume and recent games. Favorites and Recent use the library renderer across shelves. Genre filters live with library filters. Archive keeps the main navigation across its store screens and groups management commands in one menu. [Android 11 emulator checks](checks/2026-12-14-modern.md) cover Russian layouts and simulated controller input. The initial emulator checks preceded the Retroid pass.
 
 ## 1.0.0 RC 2 (2026-12-13)
 

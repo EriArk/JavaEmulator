@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 16,
+  "version": 17,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -1649,26 +1649,26 @@
       "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
       "abi": "arm64-v8a",
       "minSdk": 29,
-      "versionCode": 342,
-      "version": "1.0.0-rc.2",
+      "versionCode": 344,
+      "version": "1.0.0-rc.3",
       "channel": "public",
-      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.2/AbyssME-1.0.0-rc.2.apk",
-      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.2",
-      "size": 157600370,
-      "sha256": "fad421ff2ed23c4e39615c181a0b5c5697b284a6db7d24c0fdd9f64131f00ac4"
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.3/AbyssME-1.0.0-rc.3.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.3",
+      "size": 157604522,
+      "sha256": "d69b4194ea70087a722dd342ae0bef3be3223a6f35a97adf227a465c4e6e9fad"
     },
     {
       "package": "io.github.eriark.abyssme",
       "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
       "abi": "armeabi-v7a",
       "minSdk": 29,
-      "versionCode": 342,
-      "version": "1.0.0-rc.2",
+      "versionCode": 344,
+      "version": "1.0.0-rc.3",
       "channel": "public",
-      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.2/AbyssME-1.0.0-rc.2-armv7.apk",
-      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.2",
-      "size": 23874344,
-      "sha256": "510cadb4b5ddca7bd65a4f0decdec7f35b38d5d03ffb25a5f75ba6796fba4662"
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.3/AbyssME-1.0.0-rc.3-armv7.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.3",
+      "size": 23890784,
+      "sha256": "5e505701eb22de80c2c96af8fd843e8ea74f7dfba647a8d865ccf9a730a759b0"
     }
   ],
   "systemResources": [
