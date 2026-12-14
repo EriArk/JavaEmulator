@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-14 — Favorites on Retroid
+
+**Unreleased source and local device test.** Gallery, grid and list cards in Modern Favorites and Recent now show the platform and mark favorite games with a heart. The combined build was installed in place on the maintainer's Retroid only. [Checks and scope](docs/checks/2026-12-14-modern.md#retroid-pocket-classic)
+
 ## 2026-12-14 — Modern library and Archive navigation
 
 **Public source, unreleased.** Home opens the Museum from its toolbar and puts Continue playing and Recent above Platforms. Favorites and the complete Recent collection use the library's gallery, list, grid, search and game actions across platforms. Genre filtering is in the library collection menu, with a shortcut on wider shelves.

@@ -250,11 +250,20 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 			binding.name.setText(item.getTitle());
 			binding.name.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
 			binding.name.setTextSize(15);
-			binding.name.setMinLines(displayMode == MODE_LIST ? 1 : 2);
-			binding.author.setVisibility(displayMode == MODE_LIST ? View.VISIBLE : View.GONE);
+			binding.name.setMinLines(displayMode == MODE_LIST || showPlatform ? 1 : 2);
+			binding.author.setVisibility(displayMode == MODE_LIST || showPlatform ? View.VISIBLE : View.GONE);
+			binding.author.setGravity(displayMode == MODE_LIST ? android.view.Gravity.START : android.view.Gravity.CENTER_HORIZONTAL);
+			binding.author.setTextSize(showPlatform ? 12 : 10);
 			binding.appVersion.setVisibility(View.GONE);
-			binding.author.setText(showPlatform ? LibraryQuery.PLATFORMS[LibraryQuery.platform(item)]
-                    : item.getAuthor() == null ? "" : item.getAuthor());
+			if (showPlatform) {
+				String platform = LibraryQuery.PLATFORMS[LibraryQuery.platform(item)];
+				if (item.isFavorite()) {
+					android.text.SpannableString caption = new android.text.SpannableString("♥  " + platform);
+					caption.setSpan(new android.text.style.ForegroundColorSpan(ModernHome.accent(binding.author.getContext())),
+							0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+					binding.author.setText(caption);
+				} else binding.author.setText(platform);
+			} else binding.author.setText(item.getAuthor() == null ? "" : item.getAuthor());
 			binding.appVersion.setText(item.getVersion() == null ? "" : item.getVersion());
 			binding.getRoot().setOnClickListener(v -> listener.onAppClicked(item));
 			binding.getRoot().setOnLongClickListener(v -> {
