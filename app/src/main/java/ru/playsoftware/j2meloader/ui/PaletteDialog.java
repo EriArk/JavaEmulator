@@ -101,10 +101,7 @@ public final class PaletteDialog extends Dialog {
         super.show();
         MenuLayout.watchDialog(this);
         if (modern) {
-            GradientDrawable panel = new GradientDrawable();
-            panel.setCornerRadius(dp(18));
-            panel.setColor(AppPalette.color(getContext(), R.color.background));
-            getWindow().setBackgroundDrawable(panel);
+            getWindow().setBackgroundDrawable(new ModernPopup(getContext()).panel());
             getWindow().setLayout(Math.min(dp(540), getContext().getResources().getDisplayMetrics().widthPixels - dp(24)),
                     android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
             return;

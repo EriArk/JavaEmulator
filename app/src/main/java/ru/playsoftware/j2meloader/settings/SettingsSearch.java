@@ -17,9 +17,11 @@ final class SettingsSearch {
     private final PreferenceScreen root;
     private final Dialog dialog;
     private final LinearLayout rows;
+    private final ModernPopup style;
 
     SettingsSearch(SettingsActivity host, SettingsFragment fragment) {
         this.host = host;
+        style = ModernPopup.forContext(host);
         root = fragment.getPreferenceScreen();
         dialog = new Dialog(host, android.R.style.Theme_Material_NoActionBar);
         rows = new LinearLayout(host);
@@ -29,13 +31,15 @@ final class SettingsSearch {
     void show() {
         LinearLayout body = new LinearLayout(host);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setBackgroundColor(AppPalette.color(host, R.color.background));
+        if (style == null) body.setBackgroundColor(AppPalette.color(host, R.color.background));
+        else MenuBackdrop.apply(body);
         int pad = host.dp(12);
         body.setPadding(pad,pad,pad,pad);
         EditText field = new EditText(host);
         field.setHint(R.string.find_setting);
         field.setTextColor(AppPalette.color(host, R.color.text_primary));
         field.setHintTextColor(AppPalette.color(host, R.color.text_secondary));
+        if (style != null) style.field(field);
         field.setSingleLine();
         field.setMinHeight(host.dp(48));
         field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH |
@@ -131,7 +135,8 @@ final class SettingsSearch {
                 text += " " + android.text.TextUtils.join(" ", ((ListPreference)pref).getEntries());
             if (normalize(text).contains(query)) {
                 Button hit = new Button(host);
-                ConsoleSurface.apply(hit, ConsoleSurface.Kind.KEY);
+                if (style == null) ConsoleSurface.apply(hit, ConsoleSurface.Kind.KEY);
+                else style.listAction(hit, false);
                 hit.setTextColor(AppPalette.color(host, R.color.text_primary));
                 hit.setText(parent == root ? title : title + "  ·  " + parent.getTitle());
                 hit.setAllCaps(false);

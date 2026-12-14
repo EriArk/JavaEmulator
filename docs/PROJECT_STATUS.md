@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Modern menus and collection presentation (2026-12-14)
+
+**Unreleased.** The Library menu follows the approved Retroid preview. Modern shares focus treatments across menus, Home, library views and settings. Modern uses the available game artwork or initials in all three library views. Classic keeps its patterned placeholder. The saved appearance still has a checkmark independent of controller focus. Artwork, editable fields, primary actions and reader overlays retain their own treatment. [Scope and checks](checks/2026-12-14-modern.md#modern-lists-and-game-covers)
+
 ## First-launch appearance (2026-12-14)
 
 **Unreleased source and local test build.** The new Modern preset uses AMOLED and low-intensity Rain. The main process initializes it before serving theme requests. The Classic layout and existing preferences remain available. [Verification](checks/2026-12-14-modern.md#first-launch-appearance)

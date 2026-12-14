@@ -19,15 +19,16 @@ import ru.playsoftware.j2meloader.R;
 public final class ModernPopup {
     private final float density;
     private final int base, card, ink, secondary, accent, focus, stroke;
-    private final boolean midnight, porcelain;
+    private final boolean midnight, porcelain, highContrast;
 
     public static ModernPopup forContext(Context context) {
         return "modern".equals(InterfaceLayout.selected(context)) ? new ModernPopup(context) : null;
     }
 
-    private ModernPopup(Context c) {
+    public ModernPopup(Context c) {
         density = c.getResources().getDisplayMetrics().density;
         String palette = AppPalette.selected(c);
+        highContrast = "contrast".equals(palette);
         midnight = "midnight".equals(palette);
         porcelain = "porcelain".equals(palette);
         ink = AppPalette.color(c, R.color.text_primary);
@@ -37,8 +38,8 @@ public final class ModernPopup {
         // A custom accent can be indistinguishable from the current background.
         accent = readable(AppPalette.modernAccent(c), panel, 3);
         card = mix(panel, ink, midnight || porcelain ? 0 : .035f);
-        stroke = mix(card, ink, "contrast".equals(palette) ? .43f : .11f);
-        focus = mix(panel, accent, midnight ? .17f : .20f);
+        stroke = mix(card, ink, highContrast ? .43f : .11f);
+        focus = mix(panel, accent, highContrast ? .08f : .18f);
     }
 
     private int dp(float n) { return Math.round(density * n); }
@@ -55,9 +56,11 @@ public final class ModernPopup {
     }
 
     public GradientDrawable panel() {
-        int top = mix(base, accent, midnight ? .035f : .065f);
-        return surface(top, base, 18, mix(base, ink, .22f), Math.max(1, dp(.7f)));
+        int fill = highContrast ? base : mix(base, accent, midnight ? .04f : .08f);
+        return surface(fill, fill, 22, mix(fill, ink, highContrast ? .55f : .12f), dp(1));
     }
+
+    public int dividerColor() { return mix(base, ink, highContrast ? .5f : .19f); }
 
     public void heading(TextView title) {
         title.setTextColor(ink);
@@ -85,13 +88,53 @@ public final class ModernPopup {
     }
 
     private Drawable highlight(int fill) {
-        return surface(fill, mix(fill, card, .24f), 12, readable(accent, fill, 3), dp(1.5f));
+        return surface(fill, fill, 12, readable(accent, fill, 3), dp(highContrast ? 2 : 1));
+    }
+
+    /** Keep artwork and text on the page until a row is pressed or focused. */
+    public void row(View view) {
+        row(view, new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+    }
+
+    public void row(View view, Drawable rest) {
+        StateListDrawable states = new StateListDrawable();
+        states.addState(new int[]{android.R.attr.state_pressed}, highlight(mix(focus, accent, .10f)));
+        states.addState(new int[]{android.R.attr.state_focused}, highlight(focus));
+        states.addState(new int[0], rest);
+        view.setDefaultFocusHighlightEnabled(false);
+        view.setBackground(states);
+    }
+
+    /** A constant footprint for mixed artwork, without an opaque tile beneath it. */
+    public void gameCard(View view) {
+        if (ColorUtils.calculateLuminance(base) < .4) {
+            row(view);
+            return;
+        }
+        int line = mix(base, ink, highContrast ? .55f : .21f);
+        row(view, surface(Color.TRANSPARENT, Color.TRANSPARENT, 12, line, Math.max(1, dp(.8f))));
+    }
+
+    public Drawable listSelector() {
+        return highlight(focus);
+    }
+
+    public void listAction(TextView button, boolean primary) {
+        control(button, false, true);
+        button.setTextColor(ink);
+        button.setTypeface(Typeface.create(primary ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
+        button.setTextSize(16);
+        button.setCompoundDrawableTintList(new ColorStateList(new int[][]{
+                {android.R.attr.state_focused}, {android.R.attr.state_pressed},
+                {android.R.attr.state_selected}, {}},
+                new int[]{readable(accent, focus, 3), readable(accent, focus, 3),
+                        accent, readable(secondary, base, 3)}));
     }
 
     public void control(View view, boolean primary, boolean quiet) {
         StateListDrawable states = new StateListDrawable();
         states.addState(new int[]{-android.R.attr.state_enabled},
-                surface(card, card, 12, 0, 0));
+                quiet ? new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT) : surface(card, card, 12, 0, 0));
         states.addState(new int[]{android.R.attr.state_pressed}, highlight(mix(focus, accent, .10f)));
         states.addState(new int[]{android.R.attr.state_focused}, highlight(focus));
         states.addState(new int[]{android.R.attr.state_selected},
@@ -108,7 +151,7 @@ public final class ModernPopup {
     }
 
     public void action(TextView button, boolean primary) {
-        control(button, primary, midnight && !primary);
+        control(button, primary, !primary);
         button.setTextColor(ink);
         if (primary) button.setTypeface(Typeface.DEFAULT_BOLD);
     }
@@ -158,7 +201,7 @@ public final class ModernPopup {
             for (int state : new int[]{android.R.attr.state_selected, android.R.attr.state_pressed,
                     android.R.attr.state_activated, android.R.attr.state_focused})
                 item.addState(new int[]{state}, highlight(focus));
-            item.addState(new int[0], surface(card, card, 0, 0, 0));
+            item.addState(new int[0], new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
             label.setBackground(item);
         } else label.setBackground(null);
     }

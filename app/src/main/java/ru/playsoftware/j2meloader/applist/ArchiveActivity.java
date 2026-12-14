@@ -386,7 +386,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         list.setPadding(dp(8), 0, dp(8), dp(8));
         if (modern) {
             list.setDivider(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
-            list.setDrawSelectorOnTop(true);
+            list.setSelector(new ru.playsoftware.j2meloader.ui.ModernPopup(this).listSelector());
+            list.setDrawSelectorOnTop(false);
             list.setPadding(dp(12), dp(4), dp(12), dp(8));
         }
         list.setDividerHeight(dp(modern ? 6 : 1));
@@ -635,7 +636,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                     if (!LibraryNavigation.available(shelf)) continue;
                     if (shown++ == 0) archiveHome.section(R.string.archive_recommended, () -> openPage(intent(this, GAMES)));
                     String name = game.optString("title");
-                    archiveHome.tile(name, gameArtwork(this, game, shelf), EditionMedia.thumbnail(game), () -> showGame(game));
+                    archiveHome.tile(name, gameArtwork(this, game, shelf), EditionMedia.thumbnail(game), true, () -> showGame(game));
                     if (shown == 3) break;
                 }
                 archiveHome.entry(getString(R.string.archive_games), getString(R.string.archive_game_files),
@@ -1796,16 +1797,6 @@ public final class ArchiveActivity extends AppCompatActivity {
                 row = new LinearLayout(ArchiveActivity.this);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setPadding(dp(modern ? 12 : 8), dp(6), dp(modern ? 12 : 8), dp(6));
-                if (modern) {
-                    int accent = ModernHome.accent(ArchiveActivity.this);
-                    int card = color(R.color.config_card);
-                    android.graphics.drawable.GradientDrawable surface = new android.graphics.drawable.GradientDrawable();
-                    surface.setCornerRadius(dp(12));
-                    surface.setColor(androidx.core.graphics.ColorUtils.blendARGB(card, accent, .09f));
-                    surface.setStroke(dp(1), androidx.core.graphics.ColorUtils.blendARGB(card, accent, .36f));
-                    row.setBackground(surface);
-                    row.setClipToOutline(true);
-                }
                 ImageView image = new ImageView(ArchiveActivity.this);
                 image.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 row.addView(image, dp(featured ? 108 : 64), dp(featured ? 100 : 56));

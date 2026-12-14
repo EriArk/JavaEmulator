@@ -26,7 +26,7 @@ public final class ConsoleSurface extends Drawable {
     }
     private final Kind kind;
     private final float dp;
-    private final boolean dark, contrast, blackBackdrop;
+    private final boolean dark, contrast, blackBackdrop, quietRow;
     private final int surface, accent, tint;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF face = new RectF();
@@ -37,6 +37,7 @@ public final class ConsoleSurface extends Drawable {
     public ConsoleSurface(Context context, Kind kind) { this(context, kind, -1); }
     public ConsoleSurface(Context context, Kind kind, int platform) {
         this.kind = kind;
+        quietRow = (kind == Kind.ROW || kind == Kind.CARD) && "modern".equals(InterfaceLayout.selected(context));
         dp = context.getResources().getDisplayMetrics().density;
         int background = AppPalette.color(context, R.color.background);
         blackBackdrop = background == Color.BLACK
@@ -92,7 +93,7 @@ public final class ConsoleSurface extends Drawable {
         paint.setAlpha(Math.round(Color.alpha(color) * opacity / 255f * (enabled ? 1 : .45f)));
     }
     @Override public void draw(Canvas canvas) {
-        if (face.isEmpty()) return;
+        if (face.isEmpty() || (quietRow && !focused && !pressed && !selected)) return;
         if (blackBackdrop) {
             solid(Color.BLACK, Paint.Style.FILL, 0);
             canvas.drawRect(getBounds(), paint);

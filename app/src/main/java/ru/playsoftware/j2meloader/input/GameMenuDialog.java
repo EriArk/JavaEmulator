@@ -204,14 +204,15 @@ public final class GameMenuDialog extends Dialog {
         if (popup != null) {
             panel.setBackground(popup.panel());
             panel.setClipToOutline(true);
-            panel.setPadding(dp(3), dp(4), dp(3), dp(4));
+            panel.setPadding(dp(1), dp(1), dp(1), dp(1));
         } else if (edgePanel) {
             panel.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(getContext(),
                     ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.PANEL));
             panel.setPadding(dp(3), dp(4), dp(3), dp(4));
         }
         header = new LinearLayout(getContext());
-        header.setPadding(dp(16),dp(6),dp(8),dp(6));
+        if (modern()) header.setPaddingRelative(dp(23), dp(10), dp(10), dp(9));
+        else header.setPadding(dp(16),dp(6),dp(8),dp(6));
         header.setGravity(Gravity.CENTER_VERTICAL);
         artwork = new android.widget.ImageView(getContext());
         artwork.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
@@ -223,7 +224,7 @@ public final class GameMenuDialog extends Dialog {
         LinearLayout titles = new LinearLayout(getContext());
         titles.setOrientation(LinearLayout.VERTICAL);
         heading = new TextView(getContext());
-        heading.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)); heading.setTextSize(18);
+        heading.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.accent)); heading.setTextSize(modern() ? 19 : 18);
         if (popup != null) popup.heading(heading);
         heading.setMaxLines(2);
         heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -252,7 +253,8 @@ public final class GameMenuDialog extends Dialog {
         panel.addView(header,new LinearLayout.LayoutParams(-1,-2));
         scroll = new ScrollView(getContext());
         content = new LinearLayout(getContext());
-        content.setPadding(dp(12),0,dp(12),dp(12));
+        int gutter = dp(modern() ? 10 : 12);
+        content.setPadding(gutter, 0, gutter, gutter);
         content.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(content);
         panel.addView(scroll,new LinearLayout.LayoutParams(-1,-2,1));
@@ -641,6 +643,15 @@ public final class GameMenuDialog extends Dialog {
         text.setPadding(dp(4), dp(6), dp(4), dp(10));
         content.addView(text, new LinearLayout.LayoutParams(-1, -2));
     }
+    public void divider() {
+        if (popup == null || content.getChildCount() == 0) return;
+        View rule = new View(getContext());
+        rule.setBackgroundColor(popup.dividerColor());
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, 1);
+        lp.setMargins(dp(14), dp(6), dp(14), dp(6));
+        content.addView(rule, lp);
+    }
+
     public Button action(String label, int icon, Runnable run) {
         return action(label, icon, run, false);
     }
@@ -669,7 +680,7 @@ public final class GameMenuDialog extends Dialog {
         button.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_primary));
         button.setBackgroundResource(R.drawable.bg_quick_setting_button);
         button.setBackgroundTintList(null);
-        if (popup != null) popup.action(button, primary || icon == android.R.drawable.ic_media_play);
+        if (popup != null) popup.listAction(button, primary || icon == android.R.drawable.ic_media_play);
         else if (edgePanel) {
             button.setStateListAnimator(null);
             button.setDefaultFocusHighlightEnabled(false);
@@ -689,11 +700,11 @@ public final class GameMenuDialog extends Dialog {
                 drawable.setTint(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), R.color.accent));
                 drawable.setBounds(0, 0, dp(22), dp(22));
             }
-            button.setCompoundDrawablesRelative(drawable,null,null,null); button.setCompoundDrawablePadding(dp(12));
+            button.setCompoundDrawablesRelative(drawable,null,null,null); button.setCompoundDrawablePadding(dp(modern() ? 15 : 12));
         }
         button.setOnClickListener(v -> run.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1,-2);
-        lp.topMargin=dp(4); content.addView(button,lp);
+        lp.topMargin = modern() ? 0 : dp(4); content.addView(button,lp);
         focusRow(button, label);
         return button;
     }

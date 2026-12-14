@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-14 — Lighter Modern menus and game collections
+
+**Unreleased.** Game tiles use a faint outline on light backgrounds and no idle border in dark mode. In Library and Favorites, missing covers now fall back to icons and missing icons to covers. Games without either show initials on a transparent background. Centered captions and consistent title space keep mixed cover sizes aligned. Pressing or focusing an item reveals a tinted highlight. The Library menu groups actions with fine dividers. Settings, search, Archive and Museum browsing use fewer permanent panels. [Checks](docs/checks/2026-12-14-modern.md#modern-lists-and-game-covers)
+
 ## 2026-12-14 — Quieter first launch
 
 **Unreleased.** New installations open in Modern with the AMOLED palette, Rain at 18% and subtle lighting. Brightness follows Android. Existing installations keep their previous appearance. The Add game tile uses the theme accent for its plus sign so it stays visible on light surfaces. [Checks](docs/checks/2026-12-14-modern.md#first-launch-appearance)

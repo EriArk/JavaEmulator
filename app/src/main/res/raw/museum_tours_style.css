@@ -1,6 +1,6 @@
 main{max-width:1050px;padding-bottom:18px}
 #covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,18px)}
-.tour{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tour{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid transparent;border-radius:14px}
 .caption{padding:10px 11px 10px}
 .caption h2{margin:0;font-size:clamp(.96rem,2.7vw,1.32rem);line-height:1.15;overflow-wrap:anywhere}
 .progress{display:flex;align-items:center;gap:10px;margin:auto 11px 8px}

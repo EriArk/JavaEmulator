@@ -303,7 +303,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             int shelf = LibraryQuery.platform(item);
             android.graphics.Bitmap cover = IconArtUtils.decodeForDisplay(item.getCoverPathExt(), dp(120));
             if (cover == null) cover = IconArtUtils.loadLargeIcon(item.getImagePathExt(), dp(86));
-            modernHome.tile(item.getTitle(), PlatformGridView.stickerResource(requireContext(), shelf), cover, 0xff9080b1, true, () -> {
+            modernHome.tile(item.getTitle(), PlatformGridView.stickerResource(requireContext(), shelf), cover, true, () -> {
                 enterPlatform(shelf);
                 startApp(item, false);
             });
@@ -978,6 +978,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		if (!platformHome) addGameViewActions(dialog);
 		dialog.action(getString(R.string.library_add_game), R.drawable.ic_add_white, () -> { dialog.dismiss(); openLastDirectory(); });
 		dialog.action(getString(R.string.library_add_folder), R.drawable.ic_setting_folder, () -> { dialog.dismiss(); openFolderLauncher.launch(null); });
+		dialog.divider();
 		dialog.action(getString(R.string.settings_fluxer_account), android.R.drawable.ic_menu_myplaces, () -> {
 			dialog.dismiss(); startActivity(new Intent(requireActivity(),
 					ru.playsoftware.j2meloader.multiplayer.FluxerAccountActivity.class));
@@ -994,6 +995,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 			dialog.dismiss(); startActivity(new Intent(requireContext(),
 					ru.playsoftware.j2meloader.multiplayer.LobbyDirectoryActivity.class));
 		});
+        dialog.divider();
         dialog.action(getString(R.string.help), android.R.drawable.ic_menu_help, () ->
                 HelpDialogFragment.topics(dialog, text -> libraryHelp(dialog, text), () -> populateLibraryMenu(dialog)));
 		dialog.action(getString(R.string.settings_title), R.drawable.ic_baseline_tune_24, () -> {
@@ -1810,6 +1812,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             dialog.action(getString(R.string.game_display), R.drawable.ic_quick_size, () -> showCardSettings(dialog, item, false));
             dialog.action(getString(R.string.game_controls), R.drawable.ic_action_keyboard, () -> showCardSettings(dialog, item, true));
         }
+        dialog.divider();
         dialog.action(getString(R.string.library_information), android.R.drawable.ic_menu_info_details, () -> {
             dialog.page(getString(R.string.library_information));
             genreActions(dialog,item);

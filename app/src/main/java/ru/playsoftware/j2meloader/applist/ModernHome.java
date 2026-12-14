@@ -15,6 +15,7 @@ import android.widget.*;
 import androidx.core.graphics.ColorUtils;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.ui.AppPalette;
+import ru.playsoftware.j2meloader.ui.ModernPopup;
 
 /** Scrollable home sections shared by the Library and Museum. */
 final class ModernHome extends ScrollView {
@@ -45,7 +46,7 @@ final class ModernHome extends ScrollView {
     }
     void endShelfStrip() { shelfStrip = null; }
     void toolbarAction(View view) {
-        interactive(view, shape(android.graphics.Color.TRANSPARENT, 0, 0), accent());
+        style.row(view);
     }
 
     void shelfTab(View tab) {
@@ -60,15 +61,14 @@ final class ModernHome extends ScrollView {
         }
         rest.addState(new int[]{android.R.attr.state_selected}, selected);
         rest.addState(new int[0], shape(Color.TRANSPARENT, 0, 0));
-        interactive(tab, rest, accent());
+        style.row(tab, rest);
     }
 
     private int column;
     private int columns;
     private final int maxColumns;
     private final boolean midnight, porcelain, fineLines, dark;
-    private GradientDrawable lastEntry;
-    private View lastLink;
+    private final ModernPopup style;
 
     ModernHome(Context context) {
         this(context, 6);
@@ -76,6 +76,7 @@ final class ModernHome extends ScrollView {
     ModernHome(Context context, int maxColumns) {
         super(context);
         this.maxColumns = maxColumns;
+        style = new ModernPopup(context);
         String palette = AppPalette.selected(context);
         midnight = "midnight".equals(palette);
         porcelain = "porcelain".equals(palette);
@@ -166,50 +167,6 @@ final class ModernHome extends ScrollView {
     }
     private static int mix(int base, int tint, float ratio) {
         return ColorUtils.blendARGB(base, tint, ratio);
-    }
-    private GradientDrawable surface(int top, int bottom, int border) {
-        GradientDrawable d = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{top, bottom});
-        d.setCornerRadius(dp(fineLines ? 12 : 10));
-        d.setStroke(fineLines ? 1 : dp(1), border);
-        return d;
-    }
-    private void interactive(View view, Drawable normal, int tone) {
-        int focus = mix(color(R.color.config_card), tone, .42f);
-        StateListDrawable states = new StateListDrawable();
-        for (int state : new int[]{android.R.attr.state_focused, android.R.attr.state_pressed})
-            states.addState(new int[]{state}, fineLines ? focusedCard() : shape(focus, accent(), 2));
-        states.addState(new int[0], normal);
-        view.setBackground(states);
-        view.setDefaultFocusHighlightEnabled(false);
-        if (fineLines) return; // Keep the outline within the scroll viewport.
-        view.setOnFocusChangeListener((target, focused) -> {
-            if (!android.animation.ValueAnimator.areAnimatorsEnabled()) {
-                target.setScaleX(1); target.setScaleY(1); return;
-            }
-            float scale = focused ? 1.018f : 1f;
-            target.animate().scaleX(scale).scaleY(scale).setDuration(130).start();
-        });
-    }
-    private GradientDrawable focusedCard() {
-        int focus = color(R.color.focus_surface);
-        GradientDrawable card = surface(focus, mix(focus, color(R.color.config_card), .32f), accent());
-        card.setStroke(Math.max(1, Math.round(dp(3) / 2f)), accent());
-        return card;
-    }
-
-    private void card(View view, int tone, float strength) {
-        int base = color(R.color.config_card);
-        if (fineLines) {
-            int stroke = color(R.color.config_card_stroke);
-            GradientDrawable normal = surface(mix(base, tone, midnight || porcelain ? 0 : strength * .36f),
-                    mix(base, color(R.color.background), porcelain ? .16f : .28f),
-                    mix(base, stroke, midnight ? .12f : .45f));
-            interactive(view, normal, tone);
-            if (porcelain) view.setElevation(dp(1));
-            return;
-        }
-        interactive(view, surface(mix(base, tone, strength), mix(base, tone, .10f),
-                mix(base, tone, .16f)), tone);
     }
     private TextView text(String value, int sp, boolean bold) {
         TextView label = new TextView(getContext());
@@ -351,7 +308,7 @@ final class ModernHome extends ScrollView {
             if (tab.isSelected() != active) styleDestination(tab, active);
         }
     }
-    void clear() { content.removeAllViews(); column = 0; lastEntry = null; lastLink = null; }
+    void clear() { content.removeAllViews(); column = 0; }
     void section(int title, Runnable all) {
         column = 0;
         LinearLayout bar = new LinearLayout(getContext());
@@ -371,10 +328,10 @@ final class ModernHome extends ScrollView {
         column = 0;
         LinearLayout link = new LinearLayout(getContext());
         link.setGravity(Gravity.CENTER_VERTICAL);
-        card(link, accent(), .23f);
+        style.gameCard(link);
         link.setPadding(dp(8), dp(6), dp(12), dp(6));
         ImageView shot = image(icon, frame);
-        shot.setBackground(shape(mix(color(R.color.background),accent(),.06f),0,0));
+        shot.setBackground(shape(Color.TRANSPARENT, 0, 0));
         shot.setClipToOutline(true);
         link.addView(shot, dp(getResources().getConfiguration().screenWidthDp < 380 ? 80 : 108), dp(68));
         LinearLayout copy = new LinearLayout(getContext());
@@ -406,22 +363,13 @@ final class ModernHome extends ScrollView {
         column = 0;
         LinearLayout link = new LinearLayout(getContext());
         link.setGravity(Gravity.CENTER_VERTICAL);
-        if (midnight) {
-            // Join only consecutive rows. A recommendation shelf starts a new group.
-            boolean join = lastLink != null && content.getChildAt(content.getChildCount() - 1) == lastLink;
-            if (join) lastEntry.setCornerRadii(corners(lastEntry.getCornerRadii()[0], 0));
-            lastEntry = shape(color(R.color.config_card), 0, 0);
-            lastEntry.setCornerRadii(corners(join ? 0 : dp(12), dp(12)));
-            lastLink = link;
-            interactive(link, lastEntry, accent());
-        } else card(link, accent(), .16f);
+        style.row(link);
         link.setPadding(dp(12), dp(7), dp(10), dp(7)); link.setMinimumHeight(dp(50));
         ImageView symbol = image(art, null);
         if (fineLines) {
             tint = entryInk(art);
             int pad = dp(porcelain ? 5 : 3);
             symbol.setPadding(pad, pad, pad, pad);
-            if (porcelain) symbol.setBackground(shape(mix(color(R.color.config_card), tint, .13f), 0, 0));
         }
         if (tint != 0) symbol.setColorFilter(tint);
         link.addView(symbol, dp(31), dp(31));
@@ -445,17 +393,10 @@ final class ModernHome extends ScrollView {
         }
         link.setFocusable(true); link.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        if (midnight) {
-            lp.setMargins(0, 1, 0, 0);
-            link.setMinimumHeight(dp(54));
-        } else lp.setMargins(0, dp(2), 0, dp(2));
+        lp.setMargins(0, dp(2), 0, dp(2));
         content.addView(link, lp);
         return link;
     }
-    private static float[] corners(float top, float bottom) {
-        return new float[]{top, top, top, top, bottom, bottom, bottom, bottom};
-    }
-
     private int entryInk(int art) {
         if (art == R.drawable.ic_modern_pad) return accent();
         if (midnight) return color(R.color.phone_cyan);
@@ -483,24 +424,26 @@ final class ModernHome extends ScrollView {
         return view;
     }
     View tile(String title, int art, Bitmap bitmap, Runnable action) {
-        return tile(title, art, bitmap, accent(), false, action);
+        return tile(title, art, bitmap, false, action);
     }
-    View tile(String title, int art, Bitmap bitmap, int tone, boolean cover, Runnable action) {
+    View tile(String title, int art, Bitmap bitmap, boolean cover, Runnable action) {
         if (shelfStrip == null && column == 0) {
             content.addView(newRow());
         }
         LinearLayout tile = new LinearLayout(getContext());
         tile.setOrientation(LinearLayout.VERTICAL); tile.setGravity(Gravity.CENTER);
         tile.setPadding(dp(5), dp(5), dp(5), dp(5));
-        if (shelfStrip != null) interactive(tile, shape(Color.TRANSPARENT, 0, 0), tone);
-        else card(tile, tone, .08f);
+        if (cover) style.gameCard(tile);
+        else style.row(tile);
         ImageView illustration = image(art, bitmap);
         if (bitmap == null && art == R.drawable.ic_library_plus) illustration.setColorFilter(accent());
         tile.addView(illustration, -1, dp(cover ? 76 : 58));
         // Give compact covers a natural break in long mixed-case game names.
         String label = cover ? title.replaceAll("(?<=[a-z])(?=[A-Z])", "\u200b") : title;
-        TextView caption = text(label, cover ? 13 : 14, true);
-        caption.setGravity(cover ? Gravity.START : Gravity.CENTER); caption.setMaxLines(2); caption.setMinLines(shelfStrip == null ? 2 : 1);
+        TextView caption = text(label, cover ? 13 : 14, false);
+        caption.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        caption.setPadding(0, dp(4), 0, 0);
+        caption.setGravity(Gravity.CENTER); caption.setMaxLines(2); caption.setMinLines(shelfStrip == null ? 2 : 1);
         caption.setEllipsize(TextUtils.TruncateAt.END); tile.addView(caption, -1, -2);
         tile.setContentDescription(title); tile.setFocusable(true); tile.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
@@ -508,7 +451,7 @@ final class ModernHome extends ScrollView {
             shelfStrip.addView(tile, new LinearLayout.LayoutParams(dp(106), -2));
             return tile;
         }
-        lp.setMargins(dp(2), dp(2), dp(2), dp(2)); row.addView(tile, lp);
+        lp.setMargins(dp(3), dp(3), dp(3), dp(3)); row.addView(tile, lp);
         column = (column + 1) % columns;
         return tile;
     }

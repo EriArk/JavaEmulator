@@ -5,8 +5,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.*;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.StateListDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -19,7 +17,7 @@ import ru.playsoftware.j2meloader.R;
 final class AppearanceGrid extends LinearLayout {
     private final float density = getResources().getDisplayMetrics().density;
     private final int ink = color(R.color.text_primary);
-    private final int accent = color(R.color.accent);
+    private final ModernPopup style = new ModernPopup(getContext());
     private int dp(int n) { return Math.round(n * density); }
     private int color(int id) { return AppPalette.color(getContext(), id); }
 
@@ -68,11 +66,7 @@ final class AppearanceGrid extends LinearLayout {
                     info.setChecked(host.isSelected());
                 }
             });
-            StateListDrawable states = new StateListDrawable();
-            states.addState(new int[]{android.R.attr.state_pressed}, frame(true));
-            states.addState(new int[]{android.R.attr.state_focused}, frame(true));
-            states.addState(new int[0], frame(false));
-            tile.setBackground(states);
+            style.row(tile);
             tile.setOnClickListener(v -> select.accept(value));
             View thumbnail = new Sample(sample, backdrop == null ? pattern : value,
                     backdrop == null ? strength : 80, backdrop == null);
@@ -81,7 +75,7 @@ final class AppearanceGrid extends LinearLayout {
             label.setGravity(Gravity.CENTER);
             label.setTextSize(13);
             label.setText(current ? "✓  " + names[i] : names[i]);
-            label.setTextColor(current ? accent : ink);
+            label.setTextColor(current ? style.accent() : ink);
             if (current) label.setTypeface(Typeface.DEFAULT_BOLD);
             label.setPadding(0, dp(3), 0, 0);
             tile.addView(label, new LayoutParams(-1, -2));
@@ -90,14 +84,6 @@ final class AppearanceGrid extends LinearLayout {
             row.addView(tile, lp);
             if (current) tile.setFocusedByDefault(true);
         }
-    }
-
-    private GradientDrawable frame(boolean focus) {
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(color(focus ? R.color.focus_surface : R.color.config_card));
-        bg.setStroke(focus ? dp(2) : 1, focus ? accent : color(R.color.config_card_stroke));
-        bg.setCornerRadius(dp(12));
-        return bg;
     }
 
     private static final class Sample extends View {

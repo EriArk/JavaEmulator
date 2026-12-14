@@ -108,19 +108,33 @@ public final class IconArtUtils {
 			paint.setFilterBitmap(false);
 			canvas.drawBitmap(icon, null, new Rect(left, top, left + size, top + size), paint);
 		} else {
-			String value = title == null ? "?" : title.trim();
-			String initials = value.isEmpty() ? "?" : value.substring(0,
-					value.offsetByCodePoints(0, Math.min(2, value.codePointCount(0, value.length()))))
-					.toUpperCase(java.util.Locale.ROOT);
-			paint.setAntiAlias(true);
-			paint.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
-			paint.setTextSize(Math.min(safeWidth, safeHeight) * .4f);
-			float maxWidth = safeWidth * .8f;
-			if (paint.measureText(initials) > maxWidth) paint.setTextSize(paint.getTextSize() * maxWidth / paint.measureText(initials));
-			paint.setTextAlign(Paint.Align.CENTER);
-			canvas.drawText(initials, safeWidth / 2f, (safeHeight - paint.ascent() - paint.descent()) / 2f, paint);
+			drawInitials(canvas, title, paint);
 		}
 		return result;
+	}
+
+	static Bitmap initials(String title, int size, int color) {
+		Bitmap result = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+		Paint paint = new Paint();
+		paint.setColor(color);
+		drawInitials(new Canvas(result), title, paint);
+		return result;
+	}
+
+	private static void drawInitials(Canvas canvas, String title, Paint paint) {
+		int safeWidth = canvas.getWidth();
+		int safeHeight = canvas.getHeight();
+		String value = title == null ? "?" : title.trim();
+		String initials = value.isEmpty() ? "?" : value.substring(0,
+				value.offsetByCodePoints(0, Math.min(2, value.codePointCount(0, value.length()))))
+				.toUpperCase(java.util.Locale.ROOT);
+		paint.setAntiAlias(true);
+		paint.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+		paint.setTextSize(Math.min(safeWidth, safeHeight) * .4f);
+		float maxWidth = safeWidth * .8f;
+		if (paint.measureText(initials) > maxWidth) paint.setTextSize(paint.getTextSize() * maxWidth / paint.measureText(initials));
+		paint.setTextAlign(Paint.Align.CENTER);
+		canvas.drawText(initials, safeWidth / 2f, (safeHeight - paint.ascent() - paint.descent()) / 2f, paint);
 	}
 
 	private static Rect findVisibleBounds(Bitmap bitmap) {

@@ -11,9 +11,6 @@ import ru.playsoftware.j2meloader.config.SharedProfileDialog;
 import ru.playsoftware.j2meloader.ui.MenuBackdrop;
 import ru.playsoftware.j2meloader.ui.AppPalette;
 import android.view.View;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.StateListDrawable;
-import androidx.core.graphics.ColorUtils;
 import androidx.recyclerview.widget.RecyclerView;
 import android.content.Intent;
 import android.net.Uri;
@@ -304,28 +301,15 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         return Math.round(size * getResources().getDisplayMetrics().density);
     }
 
-    private GradientDrawable rowSurface(boolean selected) {
-        GradientDrawable shape = new GradientDrawable();
-        int accent = AppPalette.color(requireContext(), R.color.accent);
-        int card = AppPalette.color(requireContext(), R.color.config_card);
-        shape.setCornerRadius(dp(14));
-        shape.setColor(selected ? ColorUtils.blendARGB(card, accent, .23f) :
-                ColorUtils.setAlphaComponent(card, 184));
-        if (selected) shape.setStroke(dp(2), accent);
-        return shape;
-    }
-
     private void styleRow(View child) {
-        if (!modern()) {
+        ru.playsoftware.j2meloader.ui.ModernPopup style =
+                ru.playsoftware.j2meloader.ui.ModernPopup.forContext(child.getContext());
+        if (style == null) {
             ru.playsoftware.j2meloader.ui.ConsoleSurface.apply(child,
                     ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.ROW);
             return;
         }
-        StateListDrawable surface = new StateListDrawable();
-        surface.addState(new int[]{android.R.attr.state_pressed}, rowSurface(true));
-        surface.addState(new int[]{android.R.attr.state_focused}, rowSurface(true));
-        surface.addState(new int[0], rowSurface(false));
-        child.setBackground(surface);
+        style.row(child);
         View sample = child.findViewById(R.id.backdrop_sample);
         if (sample != null) {
             sample.setOutlineProvider(new android.view.ViewOutlineProvider() {
@@ -337,11 +321,6 @@ public class SettingsFragment extends PreferenceFragmentCompat {
             MenuBackdrop.apply(sample);
         }
         if (getPreferenceScreen().getKey() == null) {
-            View frame = child.findViewById(R.id.icon_frame);
-            GradientDrawable disc = new GradientDrawable();
-            disc.setShape(GradientDrawable.OVAL);
-            disc.setColor(ColorUtils.setAlphaComponent(AppPalette.color(requireContext(), R.color.accent), 28));
-            if (frame != null) frame.setBackground(disc);
             child.setMinimumHeight(dp(64));
         }
     }

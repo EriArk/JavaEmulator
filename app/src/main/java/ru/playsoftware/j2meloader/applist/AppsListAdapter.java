@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ru.playsoftware.j2meloader.R;
+import ru.playsoftware.j2meloader.ui.ModernPopup;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 import ru.playsoftware.j2meloader.databinding.ListRowJarBinding;
 
@@ -197,6 +198,8 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 
 	static class ViewHolder extends RecyclerView.ViewHolder {
 		private final ListRowJarBinding binding;
+		private final ModernPopup style;
+		private int styledMode = -1;
 
 		private ViewHolder(ListRowJarBinding binding) {
 			super(binding.getRoot());
@@ -207,8 +210,14 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 				if (event.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) view.requestFocus();
 				return false;
 			});
-			binding.rowRoot.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(
-					binding.getRoot().getContext(), ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.CARD));
+			style = ModernPopup.forContext(binding.rowRoot.getContext());
+			if (style != null) {
+				binding.name.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+			} else {
+				binding.rowRoot.setBackground(new ru.playsoftware.j2meloader.ui.ConsoleSurface(
+						binding.getRoot().getContext(), ru.playsoftware.j2meloader.ui.ConsoleSurface.Kind.CARD));
+				binding.name.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+			}
 			binding.rowRoot.setForeground(null);
 			binding.rowRoot.setDefaultFocusHighlightEnabled(false);
 			binding.artContainer.setBackgroundColor(android.graphics.Color.TRANSPARENT);
@@ -218,39 +227,40 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 
 		private void bind(AppItem item, int displayMode, int availableHeight, boolean compact, LibraryLayout layout, Listener listener, boolean showPlatform) {
 			applyMode(displayMode, availableHeight, compact, layout);
+			boolean gallery = displayMode == MODE_GALLERY;
+			int iconSize = iconBitmapSize(displayMode);
 			int coverEdge = dp(layout == null ? 216 : Math.max(layout.artWidth, layout.artHeight));
-			Bitmap coverImage = displayMode == MODE_GALLERY
-					? IconArtUtils.decodeForDisplay(item.getCoverPathExt(), coverEdge) : null;
-			Bitmap icon = coverImage == null
-					? IconArtUtils.loadLargeIcon(item.getImagePathExt(), iconBitmapSize(displayMode)) : null;
-			if (coverImage != null) {
-				BitmapDrawable cover = new BitmapDrawable(binding.getRoot().getResources(), coverImage);
+			Bitmap art = gallery ? IconArtUtils.decodeForDisplay(item.getCoverPathExt(), coverEdge) : null;
+			if (art == null) {
+				Bitmap icon = IconArtUtils.loadLargeIcon(item.getImagePathExt(), iconSize);
+				if (style != null) {
+					// Prefer real artwork in every mode. Only Classic draws a patterned placeholder.
+					art = icon;
+					if (art == null && !gallery) art = IconArtUtils.decodeForDisplay(item.getCoverPathExt(), iconSize);
+					if (art == null) art = IconArtUtils.initials(item.getTitle(), iconSize,
+							ru.playsoftware.j2meloader.ui.AppPalette.color(binding.name.getContext(), R.color.text_secondary));
+				} else if (gallery) {
+					art = IconArtUtils.createFallback(item.getTitle(),
+							dp(layout == null ? 216 : layout.artWidth), dp(layout == null ? 128 : layout.artHeight), icon);
+				} else {
+					art = icon != null ? icon : IconArtUtils.createFallback(item.getTitle(), iconSize, iconSize, null);
+				}
+			}
+			if (gallery) {
+				BitmapDrawable cover = new BitmapDrawable(binding.getRoot().getResources(), art);
 				cover.setFilterBitmap(false);
 				binding.cover.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
-				binding.cover.setVisibility(View.VISIBLE);
 				binding.cover.setImageDrawable(cover);
-			} else if (displayMode == MODE_GALLERY) {
-				binding.cover.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
-				binding.cover.setVisibility(View.VISIBLE);
-				binding.cover.setImageBitmap(IconArtUtils.createFallback(item.getTitle(),
-						dp(layout == null ? 216 : layout.artWidth), dp(layout == null ? 128 : layout.artHeight), icon));
+				binding.icon.setImageDrawable(null);
 			} else {
 				binding.cover.setImageDrawable(null);
-				binding.cover.setVisibility(View.GONE);
+				binding.icon.setImageBitmap(art);
 			}
-			if (displayMode == MODE_GALLERY) {
-				binding.icon.setImageDrawable(null);
-			} else if (icon != null) {
-				binding.icon.setImageBitmap(icon);
-			} else {
-				binding.icon.setImageBitmap(IconArtUtils.createFallback(item.getTitle(),
-						iconBitmapSize(displayMode), iconBitmapSize(displayMode), null));
-			}
-			binding.icon.setVisibility(displayMode == MODE_GALLERY ? View.GONE : View.VISIBLE);
+			binding.cover.setVisibility(gallery ? View.VISIBLE : View.GONE);
+			binding.icon.setVisibility(gallery ? View.GONE : View.VISIBLE);
 			binding.name.setText(item.getTitle());
-			binding.name.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
 			binding.name.setTextSize(15);
-			binding.name.setMinLines(displayMode == MODE_LIST || showPlatform ? 1 : 2);
+			binding.name.setMinLines(displayMode == MODE_LIST || (showPlatform && style == null) ? 1 : 2);
 			binding.author.setVisibility(displayMode == MODE_LIST || showPlatform ? View.VISIBLE : View.GONE);
 			binding.author.setGravity(displayMode == MODE_LIST ? android.view.Gravity.START : android.view.Gravity.CENTER_HORIZONTAL);
 			binding.author.setTextSize(showPlatform ? 12 : 10);
@@ -279,8 +289,14 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 
 		private void applyMode(int mode, int availableHeight, boolean compact, LibraryLayout layout) {
 			binding.name.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
-			binding.name.setGravity(mode == MODE_LIST ? android.view.Gravity.START : android.view.Gravity.CENTER_HORIZONTAL);
+			binding.name.setGravity(mode == MODE_LIST ? android.view.Gravity.START :
+					style == null ? android.view.Gravity.CENTER_HORIZONTAL : android.view.Gravity.CENTER);
 			LinearLayout root = binding.rowRoot;
+			if (style != null && styledMode != mode) {
+				if (mode == MODE_LIST) style.row(root);
+				else style.gameCard(root);
+				styledMode = mode;
+			}
 			FrameLayout art = binding.artContainer;
 			LinearLayout text = binding.textColumn;
 			int pad = dp(compact && mode == MODE_LIST ? 4 : 7);
