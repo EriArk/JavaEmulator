@@ -90,6 +90,10 @@ public class EmulatorApplication extends Application {
 		boolean enabled = isSignatureValid() && !BuildConfig.FLAVOR.equals("dev");
 		ACRA.getErrorReporter().setEnabled(enabled);
 		SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(this);
+		// Seed the palette before the first activity or engine can request its theme.
+		if (getPackageName().equals(Application.getProcessName())) {
+			ru.playsoftware.j2meloader.ui.InterfaceLayout.initialize(this, sp);
+		}
 		sp.registerOnSharedPreferenceChangeListener(themeListener);
 		setNightMode(sp.getString(Constants.PREF_THEME, null));
 		AppCompatDelegate.setCompatVectorFromResourcesEnabled(true);

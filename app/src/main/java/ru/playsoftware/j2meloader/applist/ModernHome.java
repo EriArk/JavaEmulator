@@ -495,6 +495,7 @@ final class ModernHome extends ScrollView {
         if (shelfStrip != null) interactive(tile, shape(Color.TRANSPARENT, 0, 0), tone);
         else card(tile, tone, .08f);
         ImageView illustration = image(art, bitmap);
+        if (bitmap == null && art == R.drawable.ic_library_plus) illustration.setColorFilter(accent());
         tile.addView(illustration, -1, dp(cover ? 76 : 58));
         // Give compact covers a natural break in long mixed-case game names.
         String label = cover ? title.replaceAll("(?<=[a-z])(?=[A-Z])", "\u200b") : title;

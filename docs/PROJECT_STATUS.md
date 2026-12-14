@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## First-launch appearance (2026-12-14)
+
+**Unreleased source and local test build.** The new Modern preset uses AMOLED and low-intensity Rain. The main process initializes it before serving theme requests. The Classic layout and existing preferences remain available. [Verification](checks/2026-12-14-modern.md#first-launch-appearance)
+
 ## Museum navigation and immersive windows (2026-12-14)
 
 **Unreleased.** Modern Museum and Archive use consistent header actions and preserve the navigation of the originating section. Fullscreen behavior now applies independently of gamepad detection. The private combined Retroid build is a local update only. [Verification](checks/2026-12-14-modern.md#museum-navigation-and-immersive-windows) does not cover every game engine.

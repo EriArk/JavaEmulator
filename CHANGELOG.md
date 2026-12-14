@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-14 — Quieter first launch
+
+**Unreleased.** New installations open in Modern with the AMOLED palette, Rain at 18% and subtle lighting. Brightness follows Android. Existing installations keep their previous appearance. The Add game tile uses the theme accent for its plus sign so it stays visible on light surfaces. [Checks](docs/checks/2026-12-14-modern.md#first-launch-appearance)
+
 ## 2026-12-14 — Museum navigation and fullscreen browsing
 
 **Unreleased source and local device test.** Museum pages retain Home, Halls, Tours and Archive, with the active section highlighted. The header uses the Library action order and drops button legends. Archive management is in the overflow menu. Home has wider adaptive margins. App windows hide Android system bars and restore immersive mode on focus and keyboard dismissal. [Checks and limits](docs/checks/2026-12-14-modern.md#museum-navigation-and-immersive-windows)
