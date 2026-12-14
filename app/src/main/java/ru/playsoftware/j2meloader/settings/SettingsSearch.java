@@ -77,6 +77,7 @@ final class SettingsSearch {
             rows.removeAllViews();
         });
         render("");
+        ru.playsoftware.j2meloader.ui.Immersive.install(dialog.getWindow());
         dialog.show();
         field.requestFocus();
     }

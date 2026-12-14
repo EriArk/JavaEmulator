@@ -50,6 +50,7 @@ public final class LegacyKeypadEditor extends Dialog {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        ru.playsoftware.j2meloader.ui.Immersive.install(getWindow());
         Context c = getContext();
         LinearLayout root = new LinearLayout(c);
         root.setOrientation(LinearLayout.VERTICAL);

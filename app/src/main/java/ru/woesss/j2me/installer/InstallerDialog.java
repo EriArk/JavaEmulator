@@ -126,7 +126,7 @@ public class InstallerDialog extends DialogFragment {
 	@Override
 	public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
 		binding = DialogInstallerBinding.inflate(LayoutInflater.from(getContext()));
-		mDialog = new AlertDialog.Builder(requireActivity(), getTheme())
+		mDialog = new ru.playsoftware.j2meloader.ui.Immersive.AlertBuilder(requireActivity(), getTheme())
 				.setView(binding.getRoot())
 				.setCancelable(false)
 				.create();

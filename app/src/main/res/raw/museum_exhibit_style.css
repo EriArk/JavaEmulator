@@ -37,3 +37,11 @@ footer a#games{color:var(--on-accent);background:var(--accent);border-radius:12p
 .gameRow a[aria-disabled=true]{color:var(--dim);font-weight:400}
 .pad .gameRow a:focus{outline:2px solid var(--accent);outline-offset:0}
 @media(max-width:360px){.gameRow a{gap:6px;padding-inline:3px}.gameRow a:last-child{padding-inline:7px}}
+
+/* The Museum dock stays at the bottom. Group the exhibit sections below the title. */
+.native-bars footer{top:0;bottom:auto;border-top:none;border-bottom:1px solid var(--line)}
+.native-bars footer svg{display:none}
+.native-bars footer a,.native-bars footer a#games{background:none;color:var(--dim);min-height:40px}
+.native-bars footer a[aria-current=page]{color:var(--accent);background:var(--surface)}
+.native-bars main{padding-top:calc(var(--dock-height) + 12px);padding-bottom:16px}
+.native-bars article a{scroll-margin-block:calc(var(--dock-height) + 8px) 10px}

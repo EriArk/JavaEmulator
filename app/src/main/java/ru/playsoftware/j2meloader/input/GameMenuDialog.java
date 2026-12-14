@@ -159,33 +159,14 @@ public final class GameMenuDialog extends Dialog {
         return getContext().getResources().getStringArray(id);
     }
     @Override public void show() {
-        boolean fullscreen = isFullscreenHost();
-        // Set this before attaching the dialog: a transient system-bar resize
-        // can trigger the game's configuration handler and close its menu.
-        if (fullscreen) getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        // Avoid a resize before attaching the game menu.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         super.show();
-        if (fullscreen) {
-            androidx.core.view.WindowInsetsControllerCompat bars =
-                    androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-            bars.setSystemBarsBehavior(androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-            bars.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars());
-        }
-    }
-    private boolean isFullscreenHost() {
-        if (DeviceControls.connected(getContext())) return true;
-        Context context = getContext();
-        while (context instanceof android.content.ContextWrapper) {
-            if (context instanceof android.app.Activity) {
-                Window host = ((android.app.Activity) context).getWindow();
-                return (host.getAttributes().flags & WindowManager.LayoutParams.FLAG_FULLSCREEN) != 0
-                        || (host.getDecorView().getSystemUiVisibility() & View.SYSTEM_UI_FLAG_FULLSCREEN) != 0;
-            }
-            context = ((android.content.ContextWrapper) context).getBaseContext();
-        }
-        return false;
+        ru.playsoftware.j2meloader.ui.Immersive.hide(getWindow());
     }
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        ru.playsoftware.j2meloader.ui.Immersive.install(getWindow());
         LinearLayout panel = new LinearLayout(getContext()) {
             @Override protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
                 super.onLayout(changed, left, top, right, bottom);

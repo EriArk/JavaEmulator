@@ -87,7 +87,8 @@ final class ModernHome extends ScrollView {
         columns = columnsFor(width);
         content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(12), dp(6), dp(12), dp(16));
+        int gutter = dp(gutter(width));
+        content.setPadding(gutter, dp(6), gutter, dp(16));
         addView(content);
         addOnAttachStateChangeListener(new OnAttachStateChangeListener() {
             public void onViewAttachedToWindow(View view) {
@@ -104,13 +105,21 @@ final class ModernHome extends ScrollView {
         });
     }
 
+    static int gutter(float widthDp) {
+        return Math.max(14, Math.min(32, Math.round(widthDp * .036f)));
+    }
+
     private int columnsFor(float widthDp) {
         float width = widthDp / getResources().getConfiguration().fontScale;
         return Math.min(maxColumns, width >= 600 ? 6 : width >= 300 ? 3 : 2);
     }
     @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        if (w > 0) post(this::resizeGrid);
+        if (w > 0) {
+            int side = dp(gutter(w / getResources().getDisplayMetrics().density));
+            content.setPadding(side, dp(6), side, dp(16));
+            post(this::resizeGrid);
+        }
     }
     private void resizeGrid() {
         int next = columnsFor(getWidth() / getResources().getDisplayMetrics().density);
@@ -209,13 +218,16 @@ final class ModernHome extends ScrollView {
         return label;
     }
     TextView museumLink(Runnable open) {
-        TextView link = text(getContext().getString(R.string.abyss_museum), 14, true);
+        return modeLink(R.string.abyss_museum, R.drawable.ic_modern_museum, open);
+    }
+    private TextView modeLink(int label, int glyph, Runnable open) {
+        TextView link = text(getContext().getString(label), 14, true);
         link.setContentDescription(link.getText());
-        link.setTooltipText(link.getText() + " · R2");
+        link.setTooltipText(link.getText());
         link.setGravity(Gravity.CENTER);
         link.setTextColor(accent());
         link.setPadding(dp(10), 0, dp(10), 0);
-        Drawable icon = getContext().getDrawable(R.drawable.ic_modern_museum).mutate();
+        Drawable icon = getContext().getDrawable(glyph).mutate();
         icon.setTint(accent());
         icon.setBounds(0, 0, dp(22), dp(22));
         link.setCompoundDrawablesRelative(icon, null, null, null);
@@ -226,10 +238,72 @@ final class ModernHome extends ScrollView {
         return link;
     }
 
+    static int actionSize(float width) {
+        return width < 350 ? 40 : width < 390 ? 44 : 48;
+    }
+
+    LinearLayout browsingHeader(TextView title, boolean museum, Runnable search,
+                                java.util.function.IntConsumer navigate) {
+        Context context = getContext();
+        LinearLayout bar = new LinearLayout(context);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        int width = getResources().getConfiguration().screenWidthDp;
+        bar.setPadding(dp(gutter(width) + 4), dp(4), dp(12), 0);
+        title.setMaxLines(2);
+        title.setAutoSizeTextTypeUniformWithConfiguration(13, 18, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        title.setGravity(Gravity.CENTER_VERTICAL);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        bar.addView(title, new LinearLayout.LayoutParams(0, dp(48), 1));
+        if (museum) {
+            TextView library = modeLink(R.string.system_library, R.drawable.ic_modern_pad,
+                    () -> navigate.accept(R.string.system_library));
+            if (width / getResources().getConfiguration().fontScale < 510) {
+                library.setText("");
+                library.setCompoundDrawablePadding(0);
+            }
+            bar.addView(library, -2, dp(44));
+        }
+        int[] actions = {R.id.library_search_toggle, R.id.rail_add_game, R.id.library_social, R.id.library_menu};
+        int[] icons = {R.drawable.ic_library_search, R.drawable.ic_library_plus,
+                R.drawable.ic_library_messages_square, R.drawable.ic_library_ellipsis_vertical};
+        int[] labels = {R.string.search, R.string.library_add_game, R.string.social_title, R.string.library_menu_title};
+        int size = dp(actionSize(width));
+        for (int i = 0; i < actions.length; i++) {
+            ImageButton button = new ImageButton(context);
+            button.setId(actions[i]);
+            button.setContentDescription(context.getString(labels[i]));
+            button.setTooltipText(button.getContentDescription());
+            button.setImageResource(icons[i]);
+            button.setColorFilter(color(R.color.text_primary));
+            button.setScaleType(ImageView.ScaleType.CENTER);
+            button.setPadding(0, 0, 0, 0);
+            button.setBackgroundTintList(null);
+            button.setDefaultFocusHighlightEnabled(false);
+            toolbarAction(button);
+            button.setOnClickListener(v -> {
+                if (v.getId() == R.id.library_search_toggle) search.run();
+                else navigate.accept(v.getId());
+            });
+            bar.addView(button, size, dp(48));
+        }
+        return bar;
+    }
+
+    LinearLayout museumNavigation(int selected, java.util.function.IntConsumer navigate) {
+        return destinations(selected, navigate, R.string.museum_halls, R.drawable.ic_modern_museum,
+                R.string.museum_tours, R.drawable.ic_modern_book);
+    }
+
     LinearLayout libraryNavigation(int selected, java.util.function.IntConsumer navigate) {
+        return destinations(selected, navigate, R.string.platform_launcher, R.drawable.ic_library_layout_grid,
+                R.string.library_favorites, R.drawable.ic_modern_favorite);
+    }
+
+    private LinearLayout destinations(int selected, java.util.function.IntConsumer navigate,
+                                      int second, int secondIcon, int third, int thirdIcon) {
         LinearLayout bar = navigation();
-        int[] labels = {R.string.modern_home, R.string.platform_launcher, R.string.library_favorites, R.string.abyss_archive};
-        int[] icons = {R.drawable.ic_modern_home, R.drawable.ic_library_layout_grid, R.drawable.ic_modern_favorite, R.drawable.ic_setting_folder};
+        int[] labels = {R.string.modern_home, second, third, R.string.abyss_archive};
+        int[] icons = {R.drawable.ic_modern_home, secondIcon, thirdIcon, R.drawable.ic_setting_folder};
         for (int i = 0; i < labels.length; i++) {
             int label = labels[i];
             destination(bar, label, icons[i], label == selected, () -> navigate.accept(label));

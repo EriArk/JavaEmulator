@@ -3,7 +3,6 @@ package ru.playsoftware.j2meloader.handheld;
 
 import javax.microedition.lcdui.overlay.FpsCounter;
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
@@ -250,7 +249,7 @@ public abstract class HandheldActivity extends Activity {
         failed = true;
         syncPause();
         android.util.Log.e("AbyssHandheld", message);
-        new AlertDialog.Builder(this).setMessage(message)
+        new ru.playsoftware.j2meloader.ui.NativeMenuAlertBuilder(this).setMessage(message)
                 .setPositiveButton("Close", (d, w) -> finish()).setOnCancelListener(d -> finish()).show();
     }
     private void releaseKeys() {

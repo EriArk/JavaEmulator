@@ -129,7 +129,13 @@ final class MuseumGames implements DefaultLifecycleObserver {
         int art = game != null ? ArchiveActivity.gameArtwork(host,game,shelf) : PlatformGridView.stickerResource(host,shelf);
         if (game == null) view.gameIcon(id, owned);
         view.route(id, () -> {
-            if (game != null) host.startActivity(ArchiveActivity.intent(host,"games").putExtra("edition",game.optString("id")));
+            if (game != null) {
+                android.content.Intent editionIntent = ArchiveActivity.intent(host, "games").putExtra("edition", game.optString("id"));
+                if (host.getIntent().hasExtra(ArchiveActivity.MUSEUM_TAB)) {
+                    editionIntent.putExtra(ArchiveActivity.MUSEUM_TAB, R.string.abyss_archive);
+                    host.startActivityForResult(editionIntent, PlatformHistoryActivity.EDITION);
+                } else host.startActivity(editionIntent);
+            }
             else new MenuAlertBuilder(host).setTitle(title).setMessage(detail)
                     .setPositiveButton(R.string.play,(d,w) -> play(key)).setNegativeButton(android.R.string.cancel,null).show();
         });

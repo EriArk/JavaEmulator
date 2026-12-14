@@ -20,9 +20,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -33,7 +30,6 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import ru.playsoftware.j2meloader.R;
-import ru.playsoftware.j2meloader.input.DeviceControls;
 import ru.playsoftware.j2meloader.ui.AppPalette;
 
 public final class PlatformHistoryActivity extends AppCompatActivity {
@@ -223,11 +219,37 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         return root;
     }
 
+    static final int EDITION = 41;
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request == EDITION && result == RESULT_OK && data != null) {
+            setResult(result, data);
+            finish();
+        }
+    }
+
+    private void leaveExhibit(int destination) {
+        setResult(RESULT_OK, new Intent().putExtra(ArchiveActivity.DESTINATION, destination));
+        finish();
+    }
+
     private void showExhibit(int art, int shelf, JSONObject glossary, String lang, Bundle state) throws JSONException {
         exhibit = new MuseumGallery(this, state, MuseumGallery.Page.EXHIBIT);
-        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        LinearLayout frame = column();
         ru.playsoftware.j2meloader.ui.MenuBackdrop.apply(frame);
-        frame.addView(exhibit);
+        if (modern && getIntent().hasExtra(ArchiveActivity.MUSEUM_TAB)) {
+            ModernHome style = new ModernHome(this);
+            int selected = getIntent().getIntExtra(ArchiveActivity.MUSEUM_TAB, R.string.museum_halls);
+            LinearLayout header = style.browsingHeader(text(getString(R.string.museum_exhibit), 18,
+                    R.color.text_primary, Typeface.DEFAULT_BOLD), true,
+                    () -> leaveExhibit(R.id.library_search_toggle), this::leaveExhibit);
+            LinearLayout dock = style.museumNavigation(selected, this::leaveExhibit);
+            exhibit.bindBars(header, dock, selected);
+            frame.addView(header);
+            frame.addView(exhibit, new LinearLayout.LayoutParams(MATCH, 0, 1));
+            frame.addView(dock, MATCH, WRAP);
+        } else frame.addView(exhibit, MATCH, MATCH);
         setContentView(frame);
         JSONObject copy = card.getJSONObject("copy").getJSONObject(lang);
         String article = copy.getString("article");
@@ -358,11 +380,6 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
     @Override public void onWindowFocusChanged(boolean focused) {
         super.onWindowFocusChanged(focused);
         if (!focused) modeKeys.reset();
-        if (focused && DeviceControls.connected(this)) {
-            WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-            bars.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-            bars.hide(WindowInsetsCompat.Type.systemBars());
-        }
     }
 
     private final MuseumModeKeys modeKeys = new MuseumModeKeys(this);

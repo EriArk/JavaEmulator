@@ -32,6 +32,7 @@ public final class MapperDialog extends Dialog {
         mapper.setPlatform(draft.platformControls);
         mapper.setSaveLabel(getContext().getString(R.string.controls_use_mapping));
         setContentView(mapper);
+        ru.playsoftware.j2meloader.ui.Immersive.install(getWindow());
         setOnDismissListener(d -> closed.run());
     }
     @Override public void show() {

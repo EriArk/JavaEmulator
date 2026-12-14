@@ -201,6 +201,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         modern = "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(requireContext()));
         if (modern && modernHome == null) {
             modernHome = new ModernHome(requireContext());
+            binding.launcherTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            binding.launcherTitle.setAutoSizeTextTypeUniformWithConfiguration(13, 18, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
             museumLink = modernHome.museumLink(this::openModernMuseum);
             binding.libraryHeader.addView(museumLink, binding.libraryHeader.indexOfChild(binding.launcherTitle) + 1,
                     new LinearLayout.LayoutParams(-2, dp(44)));
@@ -213,7 +215,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     }
 
     private void navigate(int destination) {
-        if (destination == R.string.modern_home) openModernHome();
+        if (destination == R.string.system_library) return;
+        if (destination == R.id.rail_add_game) openLastDirectory();
+        else if (destination == R.id.library_menu) showLibraryMenu();
+        else if (destination == R.id.library_social) showSocial();
+        else if (destination == R.id.library_search_toggle) binding.librarySearchToggle.performClick();
+        else if (destination == R.string.modern_home) openModernHome();
         else if (destination == R.string.platform_launcher) openAllPlatforms();
         else if (destination == R.string.library_favorites) openHomeCollection(AppsListAdapter.CATEGORY_FAVORITES);
         else if (destination == R.string.abyss_archive)
@@ -1267,6 +1274,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             wantedParent.addView(binding.libraryTools, index, lp);
         }
 		boolean home = onModernHome();
+        if (modernHome != null) {
+            int side = dp(modern ? ModernHome.gutter(width) - 8 : 0);
+            binding.libraryHeader.setPaddingRelative(side, 0, 0, 0);
+        }
         if (modernHome != null) modernHome.setVisibility(home ? View.VISIBLE : View.GONE);
         if (homeNavigation != null) {
             homeNavigation.setVisibility(modern ? View.VISIBLE : View.GONE);
@@ -1315,7 +1326,14 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         }
 		// Secondary commands remain in the menu when a narrow viewport cannot fit them.
 		boolean roomForAdd = platformHome || (!shortScreen && width >= 340 && fontScale <= 1.5f);
-        if (modern && width / fontScale < 350) roomForAdd = false;
+        if (modern) roomForAdd = true;
+        int size = dp(modern ? ModernHome.actionSize(width) : 48);
+        for (View button : new View[]{binding.librarySearchToggle, binding.railAddGame, binding.librarySocial, binding.libraryMenu}) {
+            if (button.getLayoutParams().width != size) {
+                button.getLayoutParams().width = size;
+                button.requestLayout();
+            }
+        }
         binding.railAddGame.setVisibility(roomForAdd ? View.VISIBLE : View.GONE);
 		binding.librarySearchRow.setVisibility(searchExpanded || !restoredSearch.isEmpty() ? View.VISIBLE : View.GONE);
 		if (searchBack != null) searchBack.setEnabled(!platformHome && (searchExpanded || !restoredSearch.isEmpty()));

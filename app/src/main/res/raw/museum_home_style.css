@@ -1,22 +1,18 @@
 *{box-sizing:border-box}
-:root{--bg:#13101d;--surface:#262136;--ink:#f7f3ff;--dim:#c8bdd6;--accent:#d1afff;--on-accent:#211530;--line:rgba(161,130,192,.36);--dock-height:53px;color-scheme:dark}
+:root{--bg:#13101d;--surface:#262136;--ink:#f7f3ff;--dim:#c8bdd6;--accent:#d1afff;--on-accent:#211530;--line:rgba(161,130,192,.36);--dock-height:0px;color-scheme:dark}
 body{margin:0;min-height:100vh;color:var(--ink);font:1rem/1.25 system-ui,sans-serif}
-.symbols{width:0;height:0;position:absolute;overflow:hidden}
-main{max-width:1000px;margin:auto;padding:12px clamp(12px,3vw,28px) calc(var(--dock-height) + 24px)}
-header,.heading,footer nav,.hints,#library{display:flex;align-items:center}
+main{max-width:1000px;margin:auto;padding:12px clamp(18px,4vw,36px) calc(var(--dock-height) + 24px)}
+header,.heading,footer nav{display:flex;align-items:center}
 header{gap:8px;margin-bottom:10px}h1,h2{margin:0}h1{min-width:0;overflow-wrap:anywhere;font-size:1.25rem;letter-spacing:-.025em}
 svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .mark{color:var(--accent);width:26px;height:26px}
 a{cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;scroll-margin-block:9px calc(var(--dock-height) + 8px)}
-a:focus{outline:none}body.pad a:focus,a:focus-visible{outline:3px solid var(--accent);outline-offset:1px;z-index:1}
-#library{margin-inline-start:auto;gap:5px;min-height:44px;padding:0 10px;color:var(--accent);font-size:.88rem;font-weight:650;border-radius:10px}
-@media(max-width:480px){.pad #library span{display:none}}
-@media(max-width:360px){#library span{display:none}}
+a:focus{outline:none}body.pad a:focus{outline:3px solid var(--accent);outline-offset:1px;z-index:1}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:1px;z-index:1}
 /* Native 3:2 print. On taller cards the surrounding paper absorbs extra space. */
 @supports not (aspect-ratio:3/2){
  .tour-art:before{content:'';display:block;width:100%;padding-bottom:66.6667%}
  header .mark{margin-right:8px}
- #library svg{margin-right:5px}
 }
 .tour-art{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:3/2;width:100%;background:#f4ecdf;pointer-events:none;container-type:size}
 .tour-print{position:absolute;width:100%;width:min(100%,150cqh);aspect-ratio:3/2}
@@ -43,13 +39,6 @@ section{margin-top:18px}h2{font-size:1.05rem;letter-spacing:-.015em;margin-botto
 footer{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);padding:3px 6px;z-index:5}footer nav{justify-content:center}
 footer a{flex:1;max-width:160px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;font-size:.74rem;border-radius:9px}
 footer a:first-child{color:var(--accent);background:var(--surface)}
-.hints{
- display:none; margin-inline-start:auto; justify-content:flex-end; flex-wrap:wrap;
- gap:2px 10px; color:var(--dim); font-size:.75rem;
-}
-.pad .hints{display:flex}
-.hints>span{display:inline-flex;align-items:center;gap:4px}
-.hints kbd{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:1.5em;height:1.5em;flex:none;font:600 .92em/1 system-ui,sans-serif}
 /* Share tracks so the tour ends at the same baseline as the neighbouring halls. */
 @media (min-width:370px) and (min-aspect-ratio:4/5){
  .gallery{--columns:4;--cover-columns:2;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:1fr;gap:6px}
@@ -92,7 +81,8 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
 #slides .hero{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
 /* Only the visible cover determines the carousel height, including its translated title. */
 #slides .hero[aria-hidden=true]{contain:size;align-self:stretch}
-#slides .hero:focus-visible,body.pad #slides .hero:focus{outline-offset:-3px}
+#slides .hero:focus-visible{outline-offset:-3px}
+body.pad #slides .hero:focus{outline-offset:-3px}
 .pager{position:absolute;z-index:2;left:10px;right:3px;bottom:0;display:flex;align-items:center;justify-content:flex-end;color:#ffedff;font-size:.75rem;font-variant-numeric:tabular-nums;pointer-events:none}
 #slideLabel{margin-right:auto;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #slidePosition{white-space:nowrap}
@@ -101,9 +91,6 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
 
 #guide:not([hidden]){display:inline-flex;align-items:center;gap:.5rem;color:var(--ink);text-decoration:none}#guide img{width:3rem;height:3rem;object-fit:contain}
 
-#library kbd,.pager small{display:none}
-.pad #library kbd,.pad .pager small{display:inline;color:inherit;opacity:.8;font:600 .68rem system-ui,sans-serif}
-.pad .pager small{margin-inline:3px}
 
 /* In a shallow hero keep the paging controls beside the print. */
 .featured{container-type:inline-size}
@@ -123,3 +110,5 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
   #slideLabel{display:none}
  }
 }
+
+header[hidden]{display:none}

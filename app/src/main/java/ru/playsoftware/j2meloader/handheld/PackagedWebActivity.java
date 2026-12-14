@@ -2,7 +2,6 @@
 package ru.playsoftware.j2meloader.handheld;
 
 import ru.playsoftware.j2meloader.R;
-import android.app.AlertDialog;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.AtomicFile;
@@ -189,7 +188,7 @@ public abstract class PackagedWebActivity extends HandheldActivity {
         String[] labels = new String[sizes().length];
         for (int i = 0; i < labels.length; i++) labels[i] = sizes()[i][0] + " × " + sizes()[i][1];
         menu.action(getString(R.string.setup_web_size, platformTitle()), android.R.drawable.ic_menu_crop, () ->
-                new AlertDialog.Builder(this).setTitle(getString(R.string.setup_web_restart, platformTitle()))
+                new ru.playsoftware.j2meloader.ui.NativeMenuAlertBuilder(this).setTitle(getString(R.string.setup_web_restart, platformTitle()))
                         .setSingleChoiceItems(labels, size, (dialog, next) -> {
                             dialog.dismiss();
                             if (next == size) return;

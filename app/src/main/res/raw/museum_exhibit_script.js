@@ -25,9 +25,11 @@ function renderMuseum(m) {
     document.documentElement.style.setProperty('--'+key,m[key]);
   document.title = m.device;
   byId('gamesDevice').textContent = m.device;
+  document.body.classList.toggle('native-bars', m.nativeBars);
+  document.querySelector('header').hidden = !!m.nativeBars;
   byId('gameStatus').textContent = m.waiting;
   restoreGame = m.controller && m.section === 'games' ? m.focus : null;
-  for (const id of ['exhibit','device','headline','article','open','back','sources','credit'])
+  for (const id of ['exhibit','device','headline','article','sources','credit'])
     byId(id).textContent = m[id];
   byId('intro').textContent = m.article;
   byId('historyDevice').textContent = byId('galleryDevice').textContent = m.device;
@@ -86,6 +88,8 @@ function museumKey(key) {
   const i = citations.indexOf(focused);
   const next = i < 0 ? (down ? citations[0] : null) : citations[i + (down ? 1 : -1)];
   if (next) next.focus();
+  else if (document.body.classList.contains('native-bars'))
+    location.href = 'open/' + (down ? 'dock' : 'toolbar') + '?focus=' + focused.id;
   else current.focus({preventScroll:true});
 }
 new ResizeObserver(entries => document.documentElement.style.setProperty('--dock-height',entries[0].target.offsetHeight+'px')).observe(document.querySelector('footer'));
@@ -135,6 +139,7 @@ function gameKey(focused,key) {
   const list = byId('gameRows'), row = focused.closest('.gameRow');
   let target;
   if (!row) {
+    if (document.body.classList.contains('native-bars') && (key === 'up' || !list.firstElementChild)) return false;
     if (key !== 'up' && key !== 'down') return false;
     target = list.firstElementChild?.firstElementChild;
   } else if (key === 'left' || key === 'right') {
@@ -146,6 +151,7 @@ function gameKey(focused,key) {
   if (target) {
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'nearest'});
-  } else byId('games').focus({preventScroll:true});
+  } else if (key === 'down' && document.body.classList.contains('native-bars')) location.href = 'open/dock?focus=games';
+  else byId('games').focus({preventScroll:true});
   return true;
 }

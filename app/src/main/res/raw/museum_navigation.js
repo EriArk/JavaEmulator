@@ -30,6 +30,7 @@ function tourArt(item) {
   return art;
 }
 function applyMuseumTheme(m) {
+  document.body.classList.toggle('native-bars', m.nativeBars);
   document.documentElement.dataset.lighting = m.lighting;
   document.documentElement.dataset.oled = String(!!m.oled);
   document.documentElement.lang = m.lang;
@@ -49,7 +50,12 @@ function selectItem(node) {
 function museumKey(key) {
   document.body.classList.add('pad');
   const current = document.activeElement.closest('a');
-  if (!current) { const first = document.querySelector('.hero[tabindex="0"]') || document.querySelector('a[href]'); if (first) selectItem(first); return; }
+  if (!current) {
+    const first = document.querySelector('.hero[tabindex="0"]') || [...document.querySelectorAll('a[href]')].find(a => a.offsetWidth);
+    if (first) selectItem(first);
+    else if (document.body.classList.contains('native-bars')) location.href = key === 'up' ? 'open/toolbar' : 'open/dock';
+    return;
+  }
   if (key === 'open') { current.click(); return; }
   const horizontal = key === 'left' || key === 'right';
   const sign = key === 'left' || key === 'up' ? -1 : 1;
@@ -79,10 +85,14 @@ function museumKey(key) {
     if (distance < score) { score = distance; best = a; }
   }
   if (current.classList.contains('hero') && horizontal && score >= 10000)
-    best = key === 'left' ? $('library') : document.querySelector('#halls a');
+    best = key === 'left' ? null : document.querySelector('#halls a');
   if (best || dock) selectItem(best || dock);
-  else if (key === 'down' && document.body.classList.contains('store-bar'))
-    location.href = 'open/store-bar?focus=' + encodeURIComponent(current.id);
+  else if (!horizontal && document.body.classList.contains('native-bars')) {
+    const before = scrollY;
+    window.scrollBy(0, sign * Math.max(50, innerHeight * .6));
+    if (Math.abs(before - scrollY) < 1)
+      location.href = 'open/' + (key === 'up' ? 'toolbar' : 'dock') + '?focus=' + encodeURIComponent(current.id);
+  }
 }
 document.addEventListener('pointerdown', () => document.body.classList.remove('pad'), {passive:true});
 

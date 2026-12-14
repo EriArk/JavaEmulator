@@ -97,10 +97,6 @@ public class MainActivity extends BaseActivity {
 			android.view.WindowManager.LayoutParams attributes = getWindow().getAttributes();
 			attributes.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
 			getWindow().setAttributes(attributes);
-			androidx.core.view.WindowInsetsControllerCompat bars =
-					androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-			bars.setSystemBarsBehavior(androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-			bars.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars());
 		}
 	}
 

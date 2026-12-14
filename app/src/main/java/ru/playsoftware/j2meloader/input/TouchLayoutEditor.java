@@ -70,6 +70,7 @@ public final class TouchLayoutEditor extends Dialog {
     }
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        ru.playsoftware.j2meloader.ui.Immersive.install(getWindow());
         LinearLayout root = new LinearLayout(getContext()) {
             @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
                 super.onSizeChanged(w,h,oldw,oldh);

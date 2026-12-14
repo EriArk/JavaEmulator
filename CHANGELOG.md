@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-14 — Museum navigation and fullscreen browsing
+
+**Unreleased source and local device test.** Museum pages retain Home, Halls, Tours and Archive, with the active section highlighted. The header uses the Library action order and drops button legends. Archive management is in the overflow menu. Home has wider adaptive margins. App windows hide Android system bars and restore immersive mode on focus and keyboard dismissal. [Checks and limits](docs/checks/2026-12-14-modern.md#museum-navigation-and-immersive-windows)
+
 ## 2026-12-14 — Favorites on Retroid
 
 **Unreleased source and local device test.** Gallery, grid and list cards in Modern Favorites and Recent now show the platform and mark favorite games with a heart. The combined build was installed in place on the maintainer's Retroid only. [Checks and scope](docs/checks/2026-12-14-modern.md#retroid-pocket-classic)

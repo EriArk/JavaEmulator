@@ -166,7 +166,7 @@ public class Alert extends Screen implements DialogInterface.OnClickListener {
 
 	public AlertDialog prepareDialog() {
 		Context context = ContextHolder.getActivity();
-		AlertDialog.Builder builder = new AlertDialog.Builder(context);
+		AlertDialog.Builder builder = new ru.playsoftware.j2meloader.ui.Immersive.AlertBuilder(context);
 
 		builder.setTitle(getTitle());
 		builder.setMessage(getString());

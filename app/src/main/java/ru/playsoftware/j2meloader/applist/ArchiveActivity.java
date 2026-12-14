@@ -107,7 +107,51 @@ public final class ArchiveActivity extends AppCompatActivity {
     static final String DESTINATION = "libraryDestination";
     private static final String STORE = "libraryStore";
     private boolean storeNavigation;
-    private LinearLayout storeBar;
+    static final String MUSEUM_TAB = "museumTab";
+    private boolean museumNavigation;
+    private int activeTab;
+    private LinearLayout storeBar, header;
+    private TextView heading;
+
+    private void museumTab(int destination) {
+        if (destination == R.id.library_search_toggle) { searchPage(); return; }
+        if (destination == activeTab && (MUSEUM.equals(page) || HALLS.equals(page)
+                || (TOURS.equals(page) && !getIntent().hasExtra("groupId")) || ARCHIVE.equals(page))) {
+            if (gallery != null) gallery.scrollTo(0, 0);
+            if (archiveHome != null) archiveHome.smoothScrollTo(0, 0);
+            return;
+        }
+        // Unwind to the existing Museum home before opening a sibling tab.
+        if (MUSEUM.equals(page)) {
+            if (destination == R.string.museum_halls) startActivityForResult(intent(this, HALLS), 1);
+            else if (destination == R.string.museum_tours) startActivityForResult(intent(this, TOURS), TOUR_CHILD);
+            else if (destination == R.string.abyss_archive) openPage(intent(this, ARCHIVE));
+            else if (destination != R.string.modern_home) navigate(destination);
+        } else navigate(destination);
+    }
+
+    private void searchPage() {
+        if (hallBrowser && EXHIBITS.equals(page) && (hall != null || region != null || decade != null
+                || getIntent().getBooleanExtra("allDevices", false))) {
+            openHallSearch();
+        } else if (museumNavigation && activeTab != R.string.abyss_archive) {
+            openPage(intent(this, EXHIBITS).putExtra("allDevices", true));
+        } else if (search.getVisibility() == View.VISIBLE) {
+            openHallSearch();
+        } else openPage(intent(this, GAMES).putExtra("focusSearch", true));
+    }
+
+    private void headerAction(int action) {
+        if (action == R.id.library_social) {
+            ru.playsoftware.j2meloader.input.GameMenuDialog menu =
+                    new ru.playsoftware.j2meloader.input.GameMenuDialog(this, getString(R.string.social_title));
+            menu.useEdgePanel();
+            menu.show();
+            menu.page(getString(R.string.social_title));
+            ru.playsoftware.j2meloader.input.SocialMenuPages.show(menu, this, null, this::startActivity);
+        } else if (action == R.id.library_menu) browsingMenu();
+        else navigate(action);
+    }
 
     static Intent store(Context context) {
         return intent(context, ARCHIVE).putExtra(STORE, true);
@@ -118,7 +162,7 @@ public final class ArchiveActivity extends AppCompatActivity {
     }
 
     private void navigate(int destination) {
-        if (destination == R.string.abyss_archive && archiveHome != null) {
+        if (!museumNavigation && destination == R.string.abyss_archive && archiveHome != null) {
             archiveHome.smoothScrollTo(0, 0);
             archiveHome.requestFocus();
             return;
@@ -127,23 +171,24 @@ public final class ArchiveActivity extends AppCompatActivity {
         finish();
     }
 
-    private void storeAction(LinearLayout bar, ModernHome style, int title, int icon, Runnable action) {
-        ImageButton button = new ImageButton(this);
-        button.setImageResource(icon);
-        button.setColorFilter(color(R.color.text_primary));
-        button.setContentDescription(getString(title));
-        button.setTooltipText(getString(title));
-        style.toolbarAction(button);
-        button.setOnClickListener(v -> action.run());
-        bar.addView(button, dp(46), dp(46));
-    }
-
-    private void storeMenu() {
+    private void browsingMenu() {
+        boolean archive = activeTab == R.string.abyss_archive;
+        String title = getString(archive ? R.string.abyss_archive : R.string.abyss_museum);
         ru.playsoftware.j2meloader.input.GameMenuDialog menu =
-                new ru.playsoftware.j2meloader.input.GameMenuDialog(this, getString(R.string.abyss_archive));
+                new ru.playsoftware.j2meloader.input.GameMenuDialog(this, title);
         menu.useEdgePanel();
         menu.show();
-        menu.page(getString(R.string.abyss_archive));
+        menu.page(title);
+        if (archive) addStoreActions(menu);
+        menu.action(getString(R.string.settings_title), R.drawable.ic_baseline_tune_24, () -> {
+            menu.dismiss();
+            startActivity(new Intent(this, ru.playsoftware.j2meloader.settings.SettingsActivity.class));
+        });
+        menu.action(getString(R.string.library_menu_title), R.drawable.ic_library_ellipsis_vertical,
+                () -> { menu.dismiss(); navigate(R.id.library_menu); });
+    }
+
+    private void addStoreActions(ru.playsoftware.j2meloader.input.GameMenuDialog menu) {
         menu.action(getString(R.string.archive_downloads), android.R.drawable.stat_sys_download,
                 () -> { menu.dismiss(); openDownloads(); });
         menu.action(getString(R.string.native_notice_installed), R.drawable.ic_check,
@@ -157,7 +202,10 @@ public final class ArchiveActivity extends AppCompatActivity {
     }
 
     static Intent intent(Context c, String page) {
-        return new Intent(c, ArchiveActivity.class).putExtra("page", page);
+        Intent target = new Intent(c, ArchiveActivity.class).putExtra("page", page);
+        if (c instanceof ArchiveActivity && ((ArchiveActivity) c).museumNavigation)
+            target.putExtra(MUSEUM_TAB, ((ArchiveActivity) c).activeTab);
+        return target;
     }
 
     @Override protected void onCreate(Bundle saved) {
@@ -214,22 +262,27 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (HALLS.equals(page)) title = R.string.museum_halls;
         if (EXHIBITS.equals(page) && HALL_NAMES.containsKey(hall)) title = HALL_NAMES.get(hall);
         if (JOURNAL.equals(page)) title = R.string.museum_journal;
-        bar.addView(label(getString(title), 22, true), new LinearLayout.LayoutParams(0, -2, 1));
+        heading = label(getString(title), 22, true);
         boolean modernMuseum = modern && MUSEUM.equals(page);
-        if (MUSEUM.equals(page) && !modernMuseum) {
+        if (!modern) bar.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
+        if (!modern && MUSEUM.equals(page)) {
             Button library = new Button(this);
             library.setText(R.string.system_library);
             library.setOnClickListener(v -> finish());
             bar.addView(library);
         }
         storeNavigation = modern && getIntent().getBooleanExtra(STORE, false);
-        ModernHome storeStyle = modern && (storeNavigation || ARCHIVE.equals(page)) ? new ModernHome(this, 3) : null;
-        if (modern && ARCHIVE.equals(page)) {
-            storeAction(bar, storeStyle, R.string.archive_downloads, android.R.drawable.stat_sys_download, this::openDownloads);
-            storeAction(bar, storeStyle, R.string.more, R.drawable.ic_library_ellipsis_vertical, this::storeMenu);
-        } else if (storeNavigation && (GAMES.equals(page) || UPDATES.equals(page) || MATERIALS.equals(page))) {
-            storeAction(bar, storeStyle, R.string.archive_downloads, android.R.drawable.stat_sys_download, this::openDownloads);
-        } else if (GAMES.equals(page) || UPDATES.equals(page) || MATERIALS.equals(page)) {
+        museumNavigation = modern && (modernMuseum || getIntent().hasExtra(MUSEUM_TAB));
+        activeTab = modernMuseum ? R.string.modern_home :
+                (HALLS.equals(page) || EXHIBITS.equals(page) || REGIONS.equals(page)) ? R.string.museum_halls :
+                (TOURS.equals(page) || TOUR.equals(page)) ? R.string.museum_tours :
+                JOURNAL.equals(page) ? R.string.modern_home : R.string.abyss_archive;
+        ModernHome storeStyle = modern ? new ModernHome(this, 3) : null;
+        if (museumNavigation || storeNavigation) {
+            bar = storeStyle.browsingHeader(heading, museumNavigation, this::searchPage, this::headerAction);
+            header = bar;
+        } else if (modern) bar.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
+        if (header == null && (GAMES.equals(page) || UPDATES.equals(page) || MATERIALS.equals(page))) {
             Button queue = new Button(this);
             queue.setText(R.string.archive_downloads);
             queue.setOnClickListener(v -> openDownloads());
@@ -244,7 +297,8 @@ public final class ArchiveActivity extends AppCompatActivity {
         } else if (modern && (HALLS.equals(page) || REGIONS.equals(page) || EXHIBITS.equals(page))) {
             hallBrowser = true;
             gallery = new MuseumGallery(this, saved, MuseumGallery.Page.HALLS);
-        } else root.addView(bar);
+        }
+        if (gallery == null || header != null) root.addView(bar);
         search = new SearchView(this);
         search.setQueryHint(getString(R.string.search));
         search.setIconifiedByDefault(false);
@@ -358,8 +412,10 @@ public final class ArchiveActivity extends AppCompatActivity {
             list.setVisibility(View.GONE);
             root.addView(archiveHome, new LinearLayout.LayoutParams(-1, 0, 1));
         }
-        if (storeNavigation) {
-            storeBar = storeStyle.libraryNavigation(R.string.abyss_archive, this::navigate);
+        if (storeNavigation || museumNavigation) {
+            storeBar = museumNavigation ? storeStyle.museumNavigation(activeTab, this::museumTab)
+                    : storeStyle.libraryNavigation(R.string.abyss_archive, this::navigate);
+            if (gallery != null) gallery.bindBars(header, storeBar, activeTab);
             root.addView(storeBar, -1, -2);
         }
         setContentView(root);
@@ -409,6 +465,8 @@ public final class ArchiveActivity extends AppCompatActivity {
                     if (GAMES.equals(page) || DOWNLOADS.equals(page)) readExternal();
                     render();
                     downloadsChanged();
+                    if (saved == null && (getIntent().getBooleanExtra("allDevices", false)
+                            || getIntent().getBooleanExtra("focusSearch", false))) search.post(this::openHallSearch);
                     if (saved != null) list.setSelectionFromTop(saved.getInt("row"), saved.getInt("top"));
                 });
             } catch (Exception e) { runOnUiThread(() -> fail(e)); }
@@ -586,6 +644,8 @@ public final class ArchiveActivity extends AppCompatActivity {
                         R.drawable.ic_modern_chip, 0xff80ab66, () -> openPage(intent(this, SYSTEM)));
                 archiveHome.entry(getString(R.string.archive_museum_content), "",
                         R.drawable.ic_modern_museum, 0xffc99955, () -> openPage(intent(this, MATERIALS)));
+                archiveHome.entry(getString(R.string.archive_downloads), "",
+                        android.R.drawable.stat_sys_download, 0xff70a8e8, this::openDownloads);
                 if (initialListFocus && ru.playsoftware.j2meloader.input.DeviceControls.connected(this)) {
                     initialListFocus = false;
                     archiveHome.requestFocus();
@@ -641,7 +701,8 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void renderHallBrowser(boolean focusResults) throws org.json.JSONException {
         boolean countries = REGIONS.equals(page);
-        boolean timeline = EXHIBITS.equals(page) && hall == null && region == null && decade == null;
+        boolean timeline = EXHIBITS.equals(page) && hall == null && region == null && decade == null
+                && !getIntent().getBooleanExtra("allDevices", false);
         boolean index = HALLS.equals(page) || countries || timeline;
         String title;
         if (countries) title = getString(R.string.museum_regions);
@@ -649,8 +710,9 @@ public final class ArchiveActivity extends AppCompatActivity {
         else if (decade != null) title = decade;
         else if (hall != null && HALL_NAMES.containsKey(hall)) title = getString(HALL_NAMES.get(hall));
         else title = getString(timeline ? R.string.museum_timeline : R.string.museum_halls);
+        if (getIntent().getBooleanExtra("allDevices", false)) title = getString(R.string.abyss_museum);
+        heading.setText(title);
         JSONObject model = new JSONObject().put("index", index).put("timeline", timeline).put("title", title)
-                .put("open", getString(R.string.museum_open_action)).put("back", getString(R.string.menu_back))
                 .put("search", getString(R.string.search)).put("clear", getString(R.string.controls_clear))
                 .put("query", query).put("focusResults", focusResults).put("editing", search.hasFocus()).put("empty", getString(R.string.museum_no_match));
         org.json.JSONArray cards = new org.json.JSONArray();
@@ -687,7 +749,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                             .put("deviceArt", gallery.image(art(ArchiveCatalogue.shelf(first.getString("id")))));
                 }
                 cards.put(card);
-                gallery.route(key, () -> startActivity(intent(this, EXHIBITS).putExtra(filter, id)));
+                gallery.route(key, () -> openPage(intent(this, EXHIBITS).putExtra(filter, id)));
             }
         } else {
             gallery.route("search", this::openHallSearch);
@@ -753,8 +815,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         String groupId = getIntent().getStringExtra("groupId");
         JSONObject group = guidedTours.groups.get(groupId);
         JSONObject tour = guidedTours.tours.get(getIntent().getStringExtra("routeId"));
-        JSONObject model = new JSONObject().put("visited", getString(R.string.museum_visited))
-                .put("open", getString(R.string.museum_open_action)).put("back", getString(R.string.menu_back));
+        JSONObject model = new JSONObject().put("visited", getString(R.string.museum_visited));
         JSONArray cards = new JSONArray(), rows = new JSONArray();
         model.put("covers", cards).put("stops", rows);
         if (tour == null) {
@@ -762,6 +823,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         } else {
             tourItinerary(tour, model, cards, rows);
         }
+        heading.setText(model.optString("title"));
         gallery.show(model);
     }
 
@@ -883,10 +945,9 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void populateGallery() throws org.json.JSONException {
         JSONObject data = new JSONObject().put("museum", getString(R.string.abyss_museum))
-                .put("library", getString(R.string.system_library)).put("tours", getString(R.string.museum_tours))
+                .put("tours", getString(R.string.museum_tours))
                 .put("hallsTitle", getString(R.string.museum_halls))
-                .put("all", getString(R.string.library_all_generations)).put("month", getString(R.string.museum_featured))
-                .put("open", getString(R.string.museum_open_action)).put("back", getString(R.string.menu_back));
+                .put("all", getString(R.string.library_all_generations)).put("month", getString(R.string.museum_featured));
         if (showGuide()) {
             data.put("guide", gallery.image(R.drawable.museum_reader_guide))
                     .put("guideLabel", getString(R.string.museum_guide_label))
@@ -895,27 +956,19 @@ public final class ArchiveActivity extends AppCompatActivity {
                     .setMessage(R.string.museum_guide_hint).setPositiveButton(android.R.string.ok,null).show());
         }
         featuredTours(data);
-        gallery.route("library", this::finish);
         org.json.JSONArray halls = new org.json.JSONArray();
         for (Map.Entry<String,Integer> hall : HALL_NAMES.entrySet()) {
             String key = "hall-" + hall.getKey();
             halls.put(galleryItem(key, hall.getValue()).put("art", gallery.image(catalogue.hallArt(this, hall.getKey()))));
-            gallery.route(key, () -> startActivity(intent(this, EXHIBITS).putExtra("hall", hall.getKey())));
+            gallery.route(key, () -> openPage(intent(this, EXHIBITS).putExtra("hall", hall.getKey())));
         }
         if (!catalogue.exhibits.isEmpty() && !rows.isEmpty()) {
             Row feature = rows.get(0);
             data.put("feature", new JSONObject().put("title",feature.title).put("detail",feature.detail).put("art", gallery.image(feature.art)));
             gallery.route("featured",feature.open);
         }
-        org.json.JSONArray more = new org.json.JSONArray(), nav = new org.json.JSONArray();
-        nav.put(galleryItem("home", R.string.modern_home).put("icon","home"));
-        nav.put(galleryItem(HALLS, R.string.museum_halls).put("icon","temple"));
-
-        nav.put(galleryItem(TOURS, R.string.museum_tours).put("icon","book"));
-        nav.put(galleryItem(ARCHIVE, R.string.abyss_archive).put("icon","archive"));
-        gallery.route(ARCHIVE, () -> startActivityForResult(store(this), 1));
-        for (String dest : new String[]{HALLS, EXHIBITS}) gallery.route(dest, () -> startActivity(intent(this, dest)));
-        gallery.route(TOURS, () -> startActivityForResult(intent(this, TOURS), TOUR_CHILD));
+        org.json.JSONArray more = new org.json.JSONArray();
+        gallery.route(HALLS, () -> museumTab(R.string.museum_halls));
         for (Row row : rows) {
             if (row == rows.get(0) && data.has("feature")) continue;
             if (row.title.equals(getString(R.string.museum_halls)) || row.title.equals(getString(R.string.abyss_archive))
@@ -924,7 +977,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             gallery.route(key, row.open);
             more.put(new JSONObject().put("id",key).put("title",row.title));
         }
-        gallery.show(data.put("halls",halls).put("nav",nav).put("more",more));
+        gallery.show(data.put("halls",halls).put("more",more));
     }
 
     private void exhibit(JSONObject exhibit) {
@@ -970,9 +1023,11 @@ public final class ArchiveActivity extends AppCompatActivity {
         String id = exhibit.optString("id");
         int shelf = ArchiveCatalogue.shelf(id);
         getSharedPreferences("museum-journal", MODE_PRIVATE).edit().putLong(id, System.currentTimeMillis()).apply();
-        startActivity(new Intent(this, PlatformHistoryActivity.class)
+        Intent detail = new Intent(this, PlatformHistoryActivity.class)
                 .putExtra("shelf", shelf).putExtra("art", art(shelf)).putExtra("fullExhibit", true).putExtra("focusPhoto", focusPhoto).putExtra("focusNote", focusNote).putExtra("museumGames",
-                        catalogue.games.stream().anyMatch(g -> g.optInt("platform") == shelf)));
+                        catalogue.games.stream().anyMatch(g -> g.optInt("platform") == shelf));
+        if (museumNavigation) detail.putExtra(MUSEUM_TAB, activeTab);
+        startActivityForResult(detail, 1);
     }
 
     @Override protected void onRestart() {
@@ -1401,9 +1456,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             int shelf = game.getInt("platform");
             boolean available = LibraryNavigation.available(shelf);
             boolean ready = installed != null && external != null && !preparing && available;
-            if (storeBar != null) gallery.route("store-bar",
-                    () -> storeBar.findViewWithTag(R.string.abyss_archive).requestFocusFromTouch());
-            JSONObject model = new JSONObject().put("storeBar", storeBar != null).put("title", game.getString("title"))
+            JSONObject model = new JSONObject().put("title", game.getString("title"))
                     .put("platform", LibraryQuery.PLATFORMS[shelf]).put("version", game.getString("version"))
                     .put("author", game.getString("author")).put("license", game.getString("license"))
                     .put("cover", gallery.cover(game)).put("art", gallery.image(gameArtwork(this, game, shelf))).put("notice", game.getString("notice"))
@@ -1577,8 +1630,10 @@ public final class ArchiveActivity extends AppCompatActivity {
             render();
             continueUpdateInstall();
         }
-        if (request == 1 && result == RESULT_OK && data != null && data.hasExtra(DESTINATION)) {
-            navigate(data.getIntExtra(DESTINATION, 0));
+        if ((request == 1 || request == TOUR_CHILD) && result == RESULT_OK && data != null && data.hasExtra(DESTINATION)) {
+            int destination = data.getIntExtra(DESTINATION, 0);
+            if (museumNavigation) museumTab(destination);
+            else navigate(destination);
             return;
         }
         if (request == 1 && result == RESULT_OK && data != null && data.hasExtra("systemShelf")) {
@@ -1667,12 +1722,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) getOnBackPressedDispatcher().onBackPressed();
             return true;
         }
-        if (gallery != null && storeBar != null && storeBar.hasFocus()) {
-            if (event.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP) {
-                if (event.getAction() == KeyEvent.ACTION_UP) gallery.requestFocusFromTouch();
-                return true;
-            }
-        } else if (gallery != null && gallery.navigationKey(event)) return true;
+        if (gallery != null && gallery.navigationKey(event)) return true;
         if (modern && event.getKeyCode() == KeyEvent.KEYCODE_BUTTON_A)
             return super.dispatchKeyEvent(new KeyEvent(event.getDownTime(), event.getEventTime(), event.getAction(),
                     KeyEvent.KEYCODE_DPAD_CENTER, event.getRepeatCount(), event.getMetaState(), event.getDeviceId(),

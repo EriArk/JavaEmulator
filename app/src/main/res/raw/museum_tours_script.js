@@ -2,9 +2,7 @@
 function renderMuseum(m) {
   returnTarget = m.focus || document.activeElement.id || returnTarget;
   applyMuseumTheme(m);
-  document.title = $('title').textContent = m.title;
-  $('open').textContent = m.open;
-  $('back').textContent = m.back;
+  document.title = m.title;
   $('covers').textContent = '';
   $('stops').textContent = '';
   $('reader').textContent = '';
@@ -24,8 +22,7 @@ function renderMuseum(m) {
     for (const dir of ['previous','next']) {
       if (!m[dir]) continue;
       const a = destination(dir);
-      const hint = el('kbd',dir === 'previous' ? 'L1' : 'R1');
-      a.append(hint,el('span',m[dir]));
+      a.append(el('span', m[dir]));
       nav.append(a);
     }
     if (m.returnLabel) {

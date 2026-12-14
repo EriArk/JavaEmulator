@@ -82,7 +82,7 @@ image.onpointerup = e => {
 };
 
 function renderMuseum(m) {
-  document.body.classList.toggle('store-bar', m.storeBar);
+  document.body.classList.toggle('native-bars', m.nativeBars);
   applyMuseumTheme(m);
   for(const key of ['title','platform','author','notice','action']) $(key).textContent=m[key];
   const platform = $('platform');

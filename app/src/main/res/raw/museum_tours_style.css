@@ -106,11 +106,9 @@ main{max-width:1050px;padding-bottom:18px}
 .itinerary #reader #next:before{content:'›';font-size:1.7em}
 .itinerary #reader #previous:before{content:'‹';font-size:1.7em}
 .itinerary #reader kbd{display:none}
-.itinerary.pad #reader kbd{display:block;font:600 .75rem system-ui;border:1px solid currentColor;padding:2px 4px;border-radius:5px}
-.itinerary.pad #reader :is(#next,#previous):before{display:none}
 .itinerary #return-museum{text-align:end;justify-content:end}
-.itinerary.pad .showcase a:focus,.itinerary .showcase a:focus-visible{outline:none}
-.itinerary.pad .showcase a:focus span,.itinerary .showcase a:focus-visible span{box-shadow:inset 0 0 0 2px var(--accent);background:#332448}
+.itinerary.pad .showcase a:focus{outline:none}
+.itinerary.pad .showcase a:focus span{box-shadow:inset 0 0 0 2px var(--accent);background:#332448}
 .itinerary #reader kbd{flex:none;white-space:nowrap}
 @media(min-width:440px) and (min-aspect-ratio:4/5){
  .itinerary main{display:flex;flex-direction:column;min-height:100vh}
@@ -129,7 +127,6 @@ main{max-width:1050px;padding-bottom:18px}
  .itinerary #stops a{min-height:50px;padding-block:3px}
  .itinerary #stops img{height:43px}
  .itinerary .tour{max-width:355px;margin:auto}
- .itinerary .hints{max-width:33%}
  .itinerary #reader h2{font-size:1.65rem}
  .itinerary #reader p{font-size:1.05rem}
 }
@@ -145,7 +142,6 @@ main{max-width:1050px;padding-bottom:18px}
  .itinerary #stops strong{font-size:.89rem}
  .itinerary #stops li:not(:last-child) a:after{left:14px}
  .itinerary #stops img{width:31px;height:39px}
- .itinerary .hints{max-width:32%}
  .itinerary .showcase a:not(:only-of-type) span{font-size:.75rem;padding:5px}
 }
 @media(prefers-reduced-motion:no-preference){

@@ -76,6 +76,7 @@ public final class MenuLayout {
     }
     public static void watchDialog(Dialog dialog) {
         Window window=dialog.getWindow();if(window==null)return;
+        Immersive.install(window);
         View decor=window.getDecorView();
         final int[] original={Integer.MIN_VALUE,0,0,0};
         decor.getViewTreeObserver().addOnGlobalLayoutListener(()->{
@@ -100,7 +101,13 @@ public final class MenuLayout {
     public static void install(Application app) {
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             public void onActivityCreated(Activity a,Bundle b){if(menu(a))apply(a);}
-            public void onActivityResumed(Activity a){if(menu(a))apply(a);}
+            @Override public void onActivityPostCreated(Activity a, Bundle state) {
+                Immersive.install(a.getWindow());
+            }
+            public void onActivityResumed(Activity a){
+                if(menu(a))apply(a);
+                Immersive.hide(a.getWindow());
+            }
             public void onActivityStarted(Activity a){}
             public void onActivityPaused(Activity a){}
             public void onActivityStopped(Activity a){}

@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.KeyEvent;
+import android.view.View;
 import android.webkit.*;
 import androidx.core.graphics.ColorUtils;
 import org.json.JSONException;
@@ -208,6 +209,7 @@ final class MuseumGallery extends WebView {
                 .put("ink", css(AppPalette.color(c,R.color.text_primary))).put("dim", css(AppPalette.color(c,R.color.text_secondary)))
                 .put("lang",getResources().getConfiguration().getLocales().get(0).toLanguageTag())
                 .put("controller",pad).put("focus", selection);
+        data.put("nativeBars", header != null);
         model = data;
         display();
     }
@@ -228,14 +230,36 @@ final class MuseumGallery extends WebView {
         if (loaded && model != null) {
             evaluateJavascript("renderMuseum(" + model.toString() + ")", null);
             if (gameRows != null) evaluateJavascript(gameRows, null);
-            if (!model.optBoolean("editing")) requestFocus();
+            if (!model.optBoolean("editing") && (header == null || (!header.hasFocus() && !dock.hasFocus()))) requestFocus();
         }
     }
     @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
         if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) pad = false;
         return super.dispatchTouchEvent(e);
     }
+    private View header, dock;
+
+    void bindBars(View header, View dock, int selected) {
+        this.header = header;
+        this.dock = dock;
+        route("toolbar", () -> header.findViewById(R.id.library_search_toggle).requestFocusFromTouch());
+        route("dock", () -> dock.findViewWithTag(selected).requestFocusFromTouch());
+    }
+
     boolean navigationKey(KeyEvent event) {
+        if (header != null && (header.hasFocus() || dock.hasFocus())) {
+            int key = event.getKeyCode();
+            if (key == (header.hasFocus() ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP)) {
+                if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) requestFocusFromTouch();
+                return true;
+            }
+            if (key == KeyEvent.KEYCODE_BUTTON_A) {
+                View target = header.hasFocus() ? header.findFocus() : dock.findFocus();
+                if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) target.performClick();
+                return true;
+            }
+            return false;
+        }
         String action;
         switch (event.getKeyCode()) {
             case KeyEvent.KEYCODE_DPAD_LEFT: action = "left"; break;
