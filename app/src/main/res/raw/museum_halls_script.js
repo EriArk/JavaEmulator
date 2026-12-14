@@ -16,7 +16,7 @@ function renderMuseum(m) {
   $('empty').textContent = m.empty;
   const cards = $('cards');
   cards.classList.toggle('timeline', !!m.timeline);
-  cards.replaceChildren();
+  cards.textContent = '';
   for (const model of m.cards) {
     const card = destination(model.id), art = el('div'), text = el('div');
     art.className = 'display'; text.className = 'caption';

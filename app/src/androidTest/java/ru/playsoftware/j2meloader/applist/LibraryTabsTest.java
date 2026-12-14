@@ -52,6 +52,23 @@ public class LibraryTabsTest {
         } finally { p.edit().clear().commit(); }
     }
 
+    @Test public void homeCollectionsDoNotReplaceTheActiveShelf() {
+        SharedPreferences prefs = context.getSharedPreferences("home-collection-test", 0);
+        prefs.edit().clear().commit();
+        try {
+            LibraryNavigation navigation = new LibraryNavigation(prefs);
+            navigation.save(2, AppsListAdapter.MODE_LIST, AppsListAdapter.CATEGORY_LIBRARY, 0, "quest", "game");
+            navigation.save(0, AppsListAdapter.MODE_GRID, AppsListAdapter.CATEGORY_FAVORITES, 0, "", "other");
+            LibraryNavigation restored = new LibraryNavigation(prefs);
+            assertEquals(2, restored.active());
+            assertEquals("game", restored.selection(2));
+            assertEquals("quest", restored.query(2));
+            assertEquals(AppsListAdapter.CATEGORY_LIBRARY, restored.category(2));
+            assertEquals(AppsListAdapter.MODE_LIST, restored.view(2));
+            assertEquals(AppsListAdapter.MODE_GRID, restored.view(0));
+        } finally { prefs.edit().clear().commit(); }
+    }
+
     @Test public void everyEnabledShelfHasReadableArt() {
         for (int id = 1; id < LibraryQuery.PLATFORMS.length; id++) {
             if (!LibraryNavigation.available(id)) continue;

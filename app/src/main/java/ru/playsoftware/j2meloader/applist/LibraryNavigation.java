@@ -91,7 +91,9 @@ final class LibraryNavigation {
     String query(int p) { return prefs.getString(key(p, "query"), ""); }
     String selection(int p) { return prefs.getString(key(p, "selection"), null); }
     void save(int p, int view, int category, int generation, String query, String selection) {
-        prefs.edit().putInt("libraryPlatform", p).putInt(key(p, "view"), view)
+        SharedPreferences.Editor editor = prefs.edit();
+        if (p != 0) editor.putInt("libraryPlatform", p);
+        editor.putInt(key(p, "view"), view)
                 .putInt(key(p, "category"), category).putInt(key(p, "generation"), generation)
                 .putString(key(p, "query"), query).putString(key(p, "selection"), selection).apply();
     }

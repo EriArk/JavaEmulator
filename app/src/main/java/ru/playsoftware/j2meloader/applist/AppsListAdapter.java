@@ -179,7 +179,7 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 	@Override
 	public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
 		AppItem item = filteredList.get(position);
-		holder.bind(item, displayMode, availableHeight, compact, layout, listener);
+		holder.bind(item, displayMode, availableHeight, compact, layout, listener, platform == 0);
 	}
 
 	public synchronized void setItems(List<AppItem> items) {
@@ -216,7 +216,7 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 			binding.author.setTypeface(android.graphics.Typeface.DEFAULT);
 		}
 
-		private void bind(AppItem item, int displayMode, int availableHeight, boolean compact, LibraryLayout layout, Listener listener) {
+		private void bind(AppItem item, int displayMode, int availableHeight, boolean compact, LibraryLayout layout, Listener listener, boolean showPlatform) {
 			applyMode(displayMode, availableHeight, compact, layout);
 			int coverEdge = dp(layout == null ? 216 : Math.max(layout.artWidth, layout.artHeight));
 			Bitmap coverImage = displayMode == MODE_GALLERY
@@ -253,7 +253,8 @@ public class AppsListAdapter extends RecyclerView.Adapter<AppsListAdapter.ViewHo
 			binding.name.setMinLines(displayMode == MODE_LIST ? 1 : 2);
 			binding.author.setVisibility(displayMode == MODE_LIST ? View.VISIBLE : View.GONE);
 			binding.appVersion.setVisibility(View.GONE);
-			binding.author.setText(item.getAuthor() == null ? "" : item.getAuthor());
+			binding.author.setText(showPlatform ? LibraryQuery.PLATFORMS[LibraryQuery.platform(item)]
+                    : item.getAuthor() == null ? "" : item.getAuthor());
 			binding.appVersion.setText(item.getVersion() == null ? "" : item.getVersion());
 			binding.getRoot().setOnClickListener(v -> listener.onAppClicked(item));
 			binding.getRoot().setOnLongClickListener(v -> {

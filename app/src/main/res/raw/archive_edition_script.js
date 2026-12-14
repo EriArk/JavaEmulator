@@ -11,7 +11,7 @@ function renderFrames(m) {
   viewer.lang = m.lang;
   if (frames.join('|') !== m.frames.join('|')) {
     frames = m.frames;
-    thumbs.replaceChildren();
+    thumbs.textContent = '';
     frames.forEach((src, index) => {
       const a = destination('frame-' + index);
       a.setAttribute('aria-label', m.galleryLabel + ' · ' + (index + 1) + ' / ' + frames.length);
@@ -82,6 +82,7 @@ image.onpointerup = e => {
 };
 
 function renderMuseum(m) {
+  document.body.classList.toggle('store-bar', m.storeBar);
   applyMuseumTheme(m);
   for(const key of ['title','platform','author','notice','action']) $(key).textContent=m[key];
   const platform = $('platform');
@@ -90,7 +91,8 @@ function renderMuseum(m) {
     platform.textContent = m.platform === m.device ? m.platform : m.platform+' · '+m.device;
   } else platform.removeAttribute('href');
   $('metadata').textContent=[m.version,m.size,m.license].join(' · ');
-  $('genres').replaceChildren(...(m.genres || []).map(tag => {
+  $('genres').textContent = '';
+  $('genres').append(...(m.genres || []).map(tag => {
     const link = destination('genre-' + tag.id);
     link.textContent = tag.name;
     return link;

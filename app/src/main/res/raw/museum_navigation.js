@@ -81,6 +81,8 @@ function museumKey(key) {
   if (current.classList.contains('hero') && horizontal && score >= 10000)
     best = key === 'left' ? $('library') : document.querySelector('#halls a');
   if (best || dock) selectItem(best || dock);
+  else if (key === 'down' && document.body.classList.contains('store-bar'))
+    location.href = 'open/store-bar?focus=' + encodeURIComponent(current.id);
 }
 document.addEventListener('pointerdown', () => document.body.classList.remove('pad'), {passive:true});
 

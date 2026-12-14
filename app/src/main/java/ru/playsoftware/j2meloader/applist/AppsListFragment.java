@@ -140,10 +140,14 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         if (binding == null || !isAdded()) return;
         GenrePicker.label(genreButton,genreFilter);
         adapter.genres(GameGenres.get(requireContext()),genreFilter);
+        if (modern) updateCollectionLabel();
         binding.platformGrid.genresChanged();
     }
     private void browseGenre(String id) {
-        if (platformHome) binding.platformGrid.browseGenre(id);
+        if (platformHome || (modern && (platform == 0 || category == AppsListAdapter.CATEGORY_FAVORITES))) {
+            platformHome = true;
+            binding.platformGrid.browseGenre(id);
+        }
         else {
             searchExpanded = true;
             binding.librarySearch.setText("");
@@ -185,41 +189,35 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	private OnBackPressedCallback platformBack;
 	private boolean platformHome;
     private ModernHome modernHome;
-    private View modeSelector;
+    private TextView museumLink;
     private LinearLayout homeNavigation;
     private boolean modern, allPlatforms;
     private List<AppItem> homeGames = java.util.Collections.emptyList();
-    private final ActivityResultLauncher<Intent> museumLauncher = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(), result -> {
-                preferences.edit().putBoolean("modernMuseum", false).apply();
-                handleArchiveResult(result);
-            });
-
     public void openModernMuseum() {
-        preferences.edit().putBoolean("modernMuseum", true).apply();
-        museumLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.MUSEUM));
+        archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.MUSEUM));
     }
 
     private void updateStyle() {
         modern = "modern".equals(ru.playsoftware.j2meloader.ui.InterfaceLayout.selected(requireContext()));
         if (modern && modernHome == null) {
             modernHome = new ModernHome(requireContext());
-            modeSelector = modernHome.selector(false, this::openModernMuseum);
+            museumLink = modernHome.museumLink(this::openModernMuseum);
+            binding.libraryHeader.addView(museumLink, binding.libraryHeader.indexOfChild(binding.launcherTitle) + 1,
+                    new LinearLayout.LayoutParams(-2, dp(44)));
             LinearLayout root = binding.getRoot();
-            root.addView(modeSelector, 1, new LinearLayout.LayoutParams(-1, -2));
-            root.addView(modernHome, 2, new LinearLayout.LayoutParams(-1, 0, 1));
-            homeNavigation = modernHome.navigation();
-            modernHome.destination(homeNavigation, R.string.modern_home, R.drawable.ic_modern_home, true,
-                    this::openModernHome);
-            modernHome.destination(homeNavigation, R.string.platform_launcher, R.drawable.ic_library_layout_grid, false, this::openAllPlatforms);
-            modernHome.destination(homeNavigation, R.string.library_favorites, R.drawable.ic_modern_favorite, false,
-                    () -> openHomeCollection(AppsListAdapter.CATEGORY_FAVORITES));
-            modernHome.destination(homeNavigation, R.string.abyss_archive, R.drawable.ic_setting_folder, false,
-                    () -> archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.ARCHIVE)));
+            root.addView(modernHome, 1, new LinearLayout.LayoutParams(-1, 0, 1));
+            homeNavigation = modernHome.libraryNavigation(R.string.modern_home, this::navigate);
             root.addView(homeNavigation, new LinearLayout.LayoutParams(-1, -2));
             fillHome();
         }
-        if (modeSelector != null) modeSelector.setVisibility(modern ? View.VISIBLE : View.GONE);
+    }
+
+    private void navigate(int destination) {
+        if (destination == R.string.modern_home) openModernHome();
+        else if (destination == R.string.platform_launcher) openAllPlatforms();
+        else if (destination == R.string.library_favorites) openHomeCollection(AppsListAdapter.CATEGORY_FAVORITES);
+        else if (destination == R.string.abyss_archive)
+            archiveLauncher.launch(ArchiveActivity.store(requireContext()));
     }
 
     private boolean onModernHome() {
@@ -234,11 +232,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     }
 
     private void openHomeCollection(int category) {
-        platformHome = true;
+        binding.platformGrid.setSearching(false);
         allPlatforms = false;
-        binding.platformGrid.openCollection(category);
+        platformHome = false;
+        changeLibrary(0, category);
         updateResponsiveToolbar();
-        binding.platformGrid.focusCollection();
+        if (ru.playsoftware.j2meloader.input.DeviceControls.connected(requireContext())) focusGame(restoredSelection);
     }
 
     private void openAllPlatforms() {
@@ -260,7 +259,6 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         View focused = modernHome.findFocus();
         CharSequence previous = focused == null ? null : focused.getContentDescription();
         modernHome.clear();
-        modernHome.section(R.string.platform_launcher, this::openAllPlatforms);
         java.util.Map<Integer, ShelfUsage> usage = new java.util.HashMap<>();
         List<AppItem> recent = new java.util.ArrayList<>();
         for (AppItem game : homeGames) {
@@ -277,24 +275,6 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 .thenComparing(java.util.Comparator.<Integer>comparingLong(id -> usage.get(id).lastPlayed).reversed())
                 .thenComparing(java.util.Comparator.<Integer>comparingLong(id -> usage.get(id).games).reversed())
                 .thenComparingInt(Integer::intValue));
-        if (!shelves.isEmpty()) modernHome.startShelfStrip();
-        int count = 0;
-        for (int shelf : shelves) {
-            int art = PlatformGridView.stickerResource(requireContext(), shelf);
-            View tile = modernHome.tile(LibraryQuery.PLATFORMS[shelf], art, null, () -> enterPlatform(shelf));
-            tile.setTag(shelf);
-            if (PlatformHistoryActivity.cardId(shelf) != null) {
-                tile.setTooltipText(getString(R.string.platform_history_shortcut));
-                tile.setOnLongClickListener(v -> {
-                    startActivity(new Intent(requireContext(), PlatformHistoryActivity.class)
-                            .putExtra("art", art).putExtra("shelf", shelf));
-                    return true;
-                });
-            }
-            if (++count == 6) break;
-        }
-        modernHome.endShelfStrip();
-        if (shelves.isEmpty()) modernHome.tile(getString(R.string.library_add_game), R.drawable.ic_library_plus, null, this::openLastDirectory);
         recent.sort(java.util.Comparator.comparingLong(AppItem::getLastPlayedAt).reversed());
         if (!recent.isEmpty()) {
             AppItem last = recent.get(0);
@@ -321,6 +301,25 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 startApp(item, false);
             });
         }
+        modernHome.section(R.string.platform_launcher, this::openAllPlatforms);
+        if (!shelves.isEmpty()) modernHome.startShelfStrip();
+        int count = 0;
+        for (int shelf : shelves) {
+            int art = PlatformGridView.stickerResource(requireContext(), shelf);
+            View tile = modernHome.tile(LibraryQuery.PLATFORMS[shelf], art, null, () -> enterPlatform(shelf));
+            tile.setTag(shelf);
+            if (PlatformHistoryActivity.cardId(shelf) != null) {
+                tile.setTooltipText(getString(R.string.platform_history_shortcut));
+                tile.setOnLongClickListener(v -> {
+                    startActivity(new Intent(requireContext(), PlatformHistoryActivity.class)
+                            .putExtra("art", art).putExtra("shelf", shelf));
+                    return true;
+                });
+            }
+            if (++count == 6) break;
+        }
+        modernHome.endShelfStrip();
+        if (shelves.isEmpty()) modernHome.tile(getString(R.string.library_add_game), R.drawable.ic_library_plus, null, this::openLastDirectory);
         if (previous != null) {
             java.util.ArrayList<View> targets = modernHome.getFocusables(View.FOCUS_FORWARD);
             for (View target : targets) if (previous.equals(target.getContentDescription())) { target.requestFocus(); break; }
@@ -390,10 +389,11 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		preferences = PreferenceManager.getDefaultSharedPreferences(requireActivity());
 		navigation = new LibraryNavigation(preferences);
 		platform = navigation.active();
-		if (!LibraryNavigation.available(platform)) platform = 1;
+        if (!LibraryNavigation.available(platform)) platform = 1;
+        if (savedInstanceState != null && savedInstanceState.getBoolean("globalLibrary")) platform = 0;
 		category = navigation.category(platform);
 		generation = navigation.generation(platform);
-		restoredSearch = navigation.query(platform);
+		restoredSearch = platform == 0 ? "" : navigation.query(platform);
 		searchExpanded = !restoredSearch.isEmpty() || !genreFilter.isEmpty();
 		restoredSelection = navigation.selection(platform);
 		if (savedInstanceState != null) {
@@ -442,13 +442,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             enterPlatform(result.getInt("platform")); reloadExternalLibrary();
         });
         Intent entry = requireActivity().getIntent();
-        platformHome = launcherEnabled() && (savedInstanceState != null
-                ? savedInstanceState.getBoolean("platformHome")
-                : appUri == null && (entry.getAction() == null || Intent.ACTION_MAIN.equals(entry.getAction())));
+        platformHome = savedInstanceState != null ? savedInstanceState.getBoolean("platformHome")
+                : launcherEnabled() && appUri == null && (entry.getAction() == null || Intent.ACTION_MAIN.equals(entry.getAction()));
         allPlatforms = savedInstanceState != null && savedInstanceState.getBoolean("allPlatforms");
         updateStyle();
-        if (modern && savedInstanceState == null && appUri == null && Intent.ACTION_MAIN.equals(entry.getAction())
-                && preferences.getBoolean("modernMuseum", false)) openModernMuseum();
         binding.platformShowEmpty.setChecked(preferences.getBoolean("libraryShowEmptyPlatforms", false));
         binding.platformGrid.setShowEmpty(binding.platformShowEmpty.isChecked());
         binding.platformShowEmpty.setOnCheckedChangeListener((button, checked) -> {
@@ -532,7 +529,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		installPlatformSwipe();
 		genreButton = GenrePicker.filter(requireContext(),genreFilter,this::refreshGenres, () ->
                 new GenreBatch(requireContext(),LibraryQuery.select(homeGames,category,platform,generation,""),this::refreshGenres));
-        binding.librarySearchRow.addView(genreButton,1);
+        if (modern) {
+            modernHome.toolbarAction(genreButton);
+            genreButton.setTextColor(ModernHome.accent(requireContext()));
+            genreButton.setSingleLine();
+            genreButton.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            binding.libraryTools.addView(genreButton, 2, new LinearLayout.LayoutParams(-2, dp(44)));
+        } else binding.librarySearchRow.addView(genreButton,1);
         binding.librarySearch.addTextChangedListener(new TextWatcher() {
 			@Override
 			public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -626,7 +629,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	}
 
 	private void openLastDirectory() {
-        if (platformHome) {
+        if (platformHome || platform == 0) {
             GameMenuDialog dialog = libraryDialog(getString(R.string.library_add_game));
             for (int i = 1; i < LibraryQuery.PLATFORMS.length; i++) {
                 final int id = i;
@@ -762,6 +765,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 			dialog.action(names[i], i == category ? android.R.drawable.checkbox_on_background : 0,
 					() -> { setCategory(target); dialog.dismiss(); });
 		}
+        if (modern && category != AppsListAdapter.CATEGORY_FAVORITES) {
+            dialog.action(getString(R.string.genre_label), 0, () -> {
+                dialog.dismiss();
+                genreButton.performClick();
+            });
+        }
 	}
 
     private boolean launcherEnabled() {
@@ -770,11 +779,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
     private void focusPlatformHome() {
         if (onModernHome()) {
-            View selected = modernHome.findViewWithTag(platform);
-            if (selected != null) selected.requestFocus();
-            else {
-                java.util.ArrayList<View> targets = modernHome.getFocusables(View.FOCUS_FORWARD);
-                if (!targets.isEmpty()) targets.get(0).requestFocus();
+            for (View target : modernHome.getFocusables(View.FOCUS_FORWARD)) {
+                if (target != modernHome && target.isClickable() && target.requestFocus()) break;
             }
             return;
         }
@@ -873,6 +879,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     private void handleArchiveResult(androidx.activity.result.ActivityResult result) {
                 Intent data = result.getData();
                 if (result.getResultCode() != android.app.Activity.RESULT_OK || data == null) return;
+                if (modern && data.hasExtra(ArchiveActivity.DESTINATION)) {
+                    navigate(data.getIntExtra(ArchiveActivity.DESTINATION, 0));
+                    return;
+                }
                 int shelf = data.getIntExtra("systemShelf", 0);
                 if (LibraryNavigation.available(shelf) && hasSystemInstaller(shelf)) openSystemInstaller(shelf);
     }
@@ -949,7 +959,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		AppItem last = LibraryQuery.lastPlayed(all);
 		if (last != null) dialog.action(getString(R.string.library_play_last, last.getTitle()), android.R.drawable.ic_media_play,
 				() -> { dialog.dismiss(); if (platformHome) enterPlatform(LibraryQuery.platform(last)); startApp(last, false); });
-		if (!platformHome) dialog.action(getString(R.string.library_collection), R.drawable.ic_list, () -> {
+		if (!platformHome && platform != 0) dialog.action(getString(R.string.library_collection), R.drawable.ic_list, () -> {
 			dialog.dismiss(); showCategoryMenu();
 		});
         if (!platformHome && hasSystemInstaller(platform)) {
@@ -984,11 +994,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		});
         dialog.action(getString(R.string.abyss_museum), android.R.drawable.ic_menu_gallery, () -> {
             dialog.dismiss();
-            if (modern) openModernMuseum();
-            else archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.MUSEUM));
+            openModernMuseum();
         });
         dialog.action(getString(R.string.abyss_archive), android.R.drawable.ic_menu_save, () -> {
-            dialog.dismiss(); archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.ARCHIVE));
+            dialog.dismiss(); archiveLauncher.launch(ArchiveActivity.store(requireContext()));
         });
 	}
 
@@ -1006,7 +1015,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 () -> { menu.dismiss(); openLastDirectory(); });
         menu.action(getString(R.string.abyss_archive), android.R.drawable.ic_menu_save, () -> {
             menu.dismiss();
-            archiveLauncher.launch(ArchiveActivity.intent(requireContext(), ArchiveActivity.ARCHIVE));
+            archiveLauncher.launch(ArchiveActivity.store(requireContext()));
         });
     }
 
@@ -1053,14 +1062,27 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	private void setCategory(int category) {
 		if (this.category != category) { saveLibraryLocation(); restoreLocation = true; }
 		this.category = category;
-		saveNavigation();
+        if (modern && category == AppsListAdapter.CATEGORY_FAVORITES && !genreFilter.isEmpty()) {
+            genreFilter.clear();
+            refreshGenres();
+        }
+        updateResponsiveToolbar();
+        saveNavigation();
 		adapter.setCategory(category);
 		updateCollectionLabel();
 	}
 
 	private void setPlatform(int platform) {
-		if (!LibraryNavigation.available(platform)) return;
-		if (this.platform == platform || binding == null) return;
+		if (LibraryNavigation.available(platform)) changeLibrary(platform, navigation.category(platform));
+    }
+
+    // Zero is LibraryQuery's cross-platform scope. Keep the last real shelf for startup.
+    private void changeLibrary(int platform, int collection) {
+        if (binding == null) return;
+        if (this.platform == platform && category == collection) {
+            if (platform == 0 && searchExpanded) closeSearch();
+            return;
+        }
 		saveLibraryLocation();
 		if (!restoreLocation) rememberVisibleSelection();
 		saveNavigation();
@@ -1070,9 +1092,14 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		pendingGameFocus = -1;
 		initialGameFocus = true;
 		selectedItem = null;
-		category = navigation.category(platform);
-		generation = bothNgageGenerations ? navigation.generation(platform) : 0;
-		restoredSearch = navigation.query(platform);
+		category = collection;
+        if (modern) {
+            genreFilter.clear();
+            GenrePicker.label(genreButton, genreFilter);
+            adapter.genres(GameGenres.get(requireContext()), genreFilter);
+        }
+        generation = bothNgageGenerations ? navigation.generation(platform) : 0;
+		restoredSearch = platform == 0 ? "" : navigation.query(platform);
 		restoredSelection = navigation.selection(platform);
 		searchExpanded = !restoredSearch.isEmpty() || !genreFilter.isEmpty();
 		changingPlatform = true;
@@ -1086,7 +1113,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		updateCollectionLabel();
 	}
 	public void stepPlatform(int direction) {
-		if (!platformHome) setPlatform(LibraryNavigation.next(platform, direction));
+		if (!platformHome && platform != 0) setPlatform(LibraryNavigation.next(platform, direction));
 	}
 	public void handleLibraryTrigger(int direction) {
 		if (!modern) stepPlatform(direction);
@@ -1099,14 +1126,16 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void updateCollectionLabel() {
 		String label = category == 0 ? getString(R.string.library_all_games) : category == 1 ? getString(R.string.library_recent) : getString(R.string.library_favorites);
-		binding.libraryCategory.setText(label);
+		if (modern && !genreFilter.isEmpty() && genreButton != null && genreButton.getVisibility() == View.GONE)
+            label = getString(R.string.genre_label) + " · " + genreFilter.size();
+        binding.libraryCategory.setText(label);
 		binding.libraryCategory.setContentDescription(getString(R.string.library_collection_value, label));
 		binding.libraryCategory.setTooltipText(label);
 		for (int i = 0; i < binding.libraryPlatformTabs.getChildCount(); i++) {
 			View tab = binding.libraryPlatformTabs.getChildAt(i);
 			tab.setSelected(i + 1 == platform);
 		}
-		if (!platformHome) revealPlatformTab();
+		if (!platformHome && platform != 0) revealPlatformTab();
 		binding.libraryGeneration.setVisibility(platform == 4 && bothNgageGenerations ? View.VISIBLE : View.GONE);
 		binding.libraryGeneration.setText(getResources().getStringArray(R.array.library_generations)[generation]);
 		binding.libraryGeneration.setContentDescription(getString(R.string.library_generation_value, binding.libraryGeneration.getText()));
@@ -1199,7 +1228,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 			if (modern) modernHome.toolbarAction(control);
 			else control.setBackground(new ConsoleSurface(requireContext(), ConsoleSurface.Kind.KEY));
 		}
-		for (View control : new View[]{binding.libraryCategory, binding.libraryGeneration}) {
+		if (modern) {
+            modernHome.shelfTab(binding.viewModeGallery);
+            modernHome.shelfTab(binding.viewModeList);
+            modernHome.shelfTab(binding.viewModeGrid);
+        }
+        for (View control : new View[]{binding.libraryCategory, binding.libraryGeneration}) {
 			control.setDefaultFocusHighlightEnabled(false);
 			if (modern) modernHome.toolbarAction(control);
 			else control.setBackground(new ConsoleSurface(requireContext(), ConsoleSurface.Kind.ROW));
@@ -1219,41 +1253,75 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		float height = binding.getRoot().getHeight() > 0 ? binding.getRoot().getHeight() / density : getResources().getConfiguration().screenHeightDp;
 		float fontScale = getResources().getConfiguration().fontScale;
 		boolean shortScreen = width >= 440 && height < 400 && fontScale <= 1.2f;
-		ViewGroup toolsParent = (ViewGroup) binding.libraryTools.getParent();
-		ViewGroup wantedParent = shortScreen && !platformHome ? binding.libraryHeader : binding.libraryScreen;
-		if (toolsParent != wantedParent) {
-			toolsParent.removeView(binding.libraryTools);
-			LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(shortScreen ? 0 : -1, dp(48), shortScreen ? 1 : 0);
-			if (!shortScreen) lp.setMargins(dp(4), 0, dp(4), 0);
-			wantedParent.addView(binding.libraryTools, shortScreen ? 0 : 1, lp);
-		}
+        boolean global = platform == 0;
+        boolean inline = !platformHome && (global ? width / fontScale >= 510 : shortScreen);
+        ViewGroup toolsParent = (ViewGroup) binding.libraryTools.getParent();
+        ViewGroup wantedParent = inline ? binding.libraryHeader : binding.libraryScreen;
+        // In a single row, global collections keep their title and shelves use the category dropdown.
+        if (toolsParent != wantedParent || (inline && (toolsParent.indexOfChild(binding.libraryTools) == 0) == global)) {
+            toolsParent.removeView(binding.libraryTools);
+            boolean expand = inline && !global;
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(expand ? 0 : inline ? -2 : -1, dp(48), expand ? 1 : 0);
+            if (!inline) lp.setMargins(dp(4), 0, dp(4), 0);
+            int index = !inline ? 1 : global ? binding.libraryHeader.indexOfChild(binding.launcherTitle) + 1 : 0;
+            wantedParent.addView(binding.libraryTools, index, lp);
+        }
 		boolean home = onModernHome();
         if (modernHome != null) modernHome.setVisibility(home ? View.VISIBLE : View.GONE);
         if (homeNavigation != null) {
             homeNavigation.setVisibility(modern ? View.VISIBLE : View.GONE);
-            int destination = binding.platformGrid.collectionCategory() == AppsListAdapter.CATEGORY_FAVORITES
-                    ? R.string.library_favorites : allPlatforms || !platformHome ? R.string.platform_launcher : R.string.modern_home;
+            int destination = !platformHome && platform == 0
+                    ? (category == AppsListAdapter.CATEGORY_FAVORITES ? R.string.library_favorites : R.string.modern_home)
+                    : allPlatforms || !platformHome ? R.string.platform_launcher : R.string.modern_home;
             modernHome.selectDestination(homeNavigation, destination);
         }
         binding.platformGrid.setVisibility(platformHome && !home ? View.VISIBLE : View.GONE);
         binding.platformShowEmpty.setVisibility(platformHome && !home && !binding.platformGrid.isSearching() ? View.VISIBLE : View.GONE);
         binding.libraryScreen.setVisibility(platformHome ? View.GONE : View.VISIBLE);
-        binding.libraryPlatformScroll.setVisibility(platformHome ? View.GONE : View.VISIBLE);
+        binding.libraryPlatformScroll.setVisibility(platformHome || platform == 0 ? View.GONE : View.VISIBLE);
+        if (museumLink != null) {
+            museumLink.setVisibility(home ? View.VISIBLE : View.GONE);
+            boolean caption = width / fontScale >= 420;
+            museumLink.setText(caption ? getString(R.string.abyss_museum) : "");
+            museumLink.setCompoundDrawablePadding(caption ? dp(4) : 0);
+        }
+        if (modern && genreButton != null) {
+            boolean room = (width - (inline ? 144 : 0)) / fontScale >= 400 && !(platform == 4 && bothNgageGenerations);
+            int visibility = !global && room && category != AppsListAdapter.CATEGORY_FAVORITES ? View.VISIBLE : View.GONE;
+            if (genreButton.getVisibility() != visibility) {
+                genreButton.setVisibility(visibility);
+                updateCollectionLabel();
+            }
+            genreButton.setMaxWidth(dp(width < 400 ? 80 : 112));
+        }
+        binding.libraryCategory.setVisibility(global ? View.GONE : View.VISIBLE);
         boolean parentAvailable = launcherEnabled() && requireActivity().getIntent().getData() == null;
         binding.platformUp.setVisibility(!modern && !platformHome && parentAvailable ? View.VISIBLE : View.GONE);
-        int collection = binding.platformGrid.collectionCategory();
+        int collection = !platformHome && platform == 0 ? category : binding.platformGrid.collectionCategory();
         int title = collection == AppsListAdapter.CATEGORY_FAVORITES ? R.string.library_favorites
                 : collection == AppsListAdapter.CATEGORY_RECENT ? R.string.library_recent : R.string.platform_launcher;
-        binding.launcherTitle.setText(platformHome && !home ? title : R.string.platform_library_brand);
-        binding.launcherTitle.setVisibility(shortScreen && !platformHome ? View.GONE : View.VISIBLE);
+        binding.launcherTitle.setText(!home && (platformHome || platform == 0) ? title : R.string.platform_library_brand);
+        binding.launcherTitle.setVisibility(shortScreen && !platformHome && platform != 0 ? View.GONE : View.VISIBLE);
 		compactLibrary = LibraryLayout.compact(width, height, fontScale);
 		adapter.setCompact(compactLibrary && height < 600);
-		binding.libraryCount.setVisibility(!shortScreen && width >= 560 && fontScale <= 1.3f ? View.VISIBLE : View.GONE);
+		binding.libraryCount.setVisibility(global || (!shortScreen && width >= 560 && fontScale <= 1.3f) ? View.VISIBLE : View.GONE);
+        LinearLayout.LayoutParams count = (LinearLayout.LayoutParams) binding.libraryCount.getLayoutParams();
+        float weight = global && !inline ? 1 : 0;
+        if (count.weight != weight) {
+            count.weight = weight;
+            count.width = weight > 0 ? 0 : -2;
+            binding.libraryCount.setGravity(weight > 0 ? android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL : android.view.Gravity.CENTER);
+            binding.libraryCount.setLayoutParams(count);
+        }
 		// Secondary commands remain in the menu when a narrow viewport cannot fit them.
-		binding.railAddGame.setVisibility(platformHome || (!shortScreen && width >= 340 && fontScale <= 1.5f) ? View.VISIBLE : View.GONE);
+		boolean roomForAdd = platformHome || (!shortScreen && width >= 340 && fontScale <= 1.5f);
+        if (modern && width / fontScale < 350) roomForAdd = false;
+        binding.railAddGame.setVisibility(roomForAdd ? View.VISIBLE : View.GONE);
 		binding.librarySearchRow.setVisibility(searchExpanded || !restoredSearch.isEmpty() ? View.VISIBLE : View.GONE);
 		if (searchBack != null) searchBack.setEnabled(!platformHome && (searchExpanded || !restoredSearch.isEmpty()));
-        if (platformBack != null) platformBack.setEnabled(platformHome ? binding.platformGrid.isSearching() || (modern && allPlatforms) : parentAvailable);
+        if (platformBack != null) platformBack.setEnabled(platformHome
+                ? binding.platformGrid.isSearching() || (modern && allPlatforms)
+                : parentAvailable || (modern && (global || allPlatforms)));
 		binding.librarySearchToggle.setSelected(platformHome ? binding.platformGrid.isSearching() : searchExpanded || !restoredSearch.isEmpty());
 		int visibleTabs = 0;
 		for (int id = 1; id < LibraryQuery.PLATFORMS.length; id++)
@@ -1483,6 +1551,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         state.putBoolean("pickingSystemFiles", pickingSystemFiles);
         state.putString("pickerModel", pickerModel);
         state.putBoolean("platformHome", platformHome);
+        state.putBoolean("globalLibrary", platform == 0);
         state.putBoolean("allPlatforms", allPlatforms);
         if (platformHome && binding != null && binding.platformGrid.isSearching()) {
             state.putString("platformSearch", binding.platformGrid.query());
@@ -2016,7 +2085,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         if (modern) ru.playsoftware.j2meloader.ui.MenuBackdrop.apply(binding.libraryRoot);
         updateResponsiveToolbar();
         openPinnedGame();
-		if (platformHome && !launcherEnabled()) enterPlatform(platform);
+		if (platformHome && !launcherEnabled() && !modern) enterPlatform(navigation.active());
 		updateLibraryControls();
 		reloadExternalLibrary();
 	}
@@ -2295,7 +2364,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		adapter.unregisterAdapterDataObserver(libraryObserver);
 		pendingGameFocus = -1;
 		modernHome = null;
-        modeSelector = null;
+        museumLink = null;
         homeNavigation = null;
         super.onDestroyView();
 		binding = null;

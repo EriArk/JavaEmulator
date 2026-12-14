@@ -5,9 +5,9 @@ function renderMuseum(m) {
   document.title = $('title').textContent = m.title;
   $('open').textContent = m.open;
   $('back').textContent = m.back;
-  $('covers').replaceChildren();
-  $('stops').replaceChildren();
-  $('reader').replaceChildren();
+  $('covers').textContent = '';
+  $('stops').textContent = '';
+  $('reader').textContent = '';
   $('reader').hidden = !m.reading;
   $('content').hidden = !!m.reading;
   document.body.classList.toggle('itinerary', !!m.itinerary);

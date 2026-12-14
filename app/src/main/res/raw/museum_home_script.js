@@ -17,7 +17,8 @@ function renderMuseum(m) {
     $('guideName').textContent = m.guideLabel;
   }
   document.title = 'AbyssME · ' + m.museum;
-  for (const id of ['museum','mode','exploreTitle']) $(id).textContent = m.museum;
+  for (const id of ['museum','exploreTitle']) $(id).textContent = m.museum;
+  $('library').setAttribute('aria-label', m.library);
   $('library').querySelector('span').textContent = m.library;
   renderSlides(m);
   $('hallsTitle').textContent = m.hallsTitle; $('allHalls').textContent = m.all;
@@ -73,7 +74,7 @@ function renderSlides(m) {
   $('slideLabel').textContent = m.tours;
   deck = m.slides;
   const track = $('slides');
-  track.replaceChildren();
+  track.textContent = '';
   for (const item of deck) {
     const a = link('hero-'+item.id,item.id);
     a.className = 'hero';

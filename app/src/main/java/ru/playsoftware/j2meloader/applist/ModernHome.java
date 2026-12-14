@@ -106,7 +106,7 @@ final class ModernHome extends ScrollView {
 
     private int columnsFor(float widthDp) {
         float width = widthDp / getResources().getConfiguration().fontScale;
-        return Math.min(maxColumns, width >= 600 ? 6 : width >= 318 ? 3 : 2);
+        return Math.min(maxColumns, width >= 600 ? 6 : width >= 300 ? 3 : 2);
     }
     @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
@@ -208,38 +208,35 @@ final class ModernHome extends ScrollView {
         if (bold) label.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         return label;
     }
-    LinearLayout selector(boolean museum, Runnable change) {
-        LinearLayout bar = new LinearLayout(getContext());
-        bar.setPadding(dp(8), dp(2), dp(8), dp(2));
-        int base = color(R.color.config_card);
-        LinearLayout track = new LinearLayout(getContext());
-        track.setBackground(shape(mix(base, accent(), .045f), 0, 0));
-        track.setPadding(dp(3), dp(3), dp(3), dp(3));
-        bar.addView(track, -1, -2);
-        for (int i = 0; i < 2; i++) {
-            boolean active = (i == 1) == museum;
-            LinearLayout tab = new LinearLayout(getContext());
-            tab.setGravity(Gravity.CENTER);
-            int ink = active ? accent() : color(R.color.text_secondary);
-            String name = getContext().getString(i == 0 ? R.string.system_library : R.string.abyss_museum);
-            ImageView icon = image(i == 0 ? R.drawable.ic_modern_pad : R.drawable.ic_modern_museum, null);
-            icon.setColorFilter(ink); tab.addView(icon, dp(21), dp(21));
-            TextView caption = text(name, 14, active);
-            caption.setPadding(dp(6), 0, 0, 0); caption.setTextColor(ink); tab.addView(caption);
-            if (ru.playsoftware.j2meloader.input.DeviceControls.connected(getContext())) {
-                TextView key = text(i == 0 ? "L2" : "R2", 11, true);
-                key.setTextColor(ink); key.setPadding(dp(6), 0, 0, 0); tab.addView(key);
-            }
-            if (active) tab.setBackground(shape(mix(base, accent(), .18f), 0, 0));
-            else {
-                interactive(tab, shape(Color.TRANSPARENT, Color.TRANSPARENT, 0), accent());
-                tab.setOnClickListener(v -> change.run());
-            }
-            tab.setMinimumHeight(dp(40)); tab.setSelected(active); tab.setContentDescription(name);
-            track.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
+    TextView museumLink(Runnable open) {
+        TextView link = text(getContext().getString(R.string.abyss_museum), 14, true);
+        link.setContentDescription(link.getText());
+        link.setTooltipText(link.getText() + " · R2");
+        link.setGravity(Gravity.CENTER);
+        link.setTextColor(accent());
+        link.setPadding(dp(10), 0, dp(10), 0);
+        Drawable icon = getContext().getDrawable(R.drawable.ic_modern_museum).mutate();
+        icon.setTint(accent());
+        icon.setBounds(0, 0, dp(22), dp(22));
+        link.setCompoundDrawablesRelative(icon, null, null, null);
+        link.setCompoundDrawablePadding(dp(4));
+        toolbarAction(link);
+        link.setFocusable(true);
+        link.setOnClickListener(v -> open.run());
+        return link;
+    }
+
+    LinearLayout libraryNavigation(int selected, java.util.function.IntConsumer navigate) {
+        LinearLayout bar = navigation();
+        int[] labels = {R.string.modern_home, R.string.platform_launcher, R.string.library_favorites, R.string.abyss_archive};
+        int[] icons = {R.drawable.ic_modern_home, R.drawable.ic_library_layout_grid, R.drawable.ic_modern_favorite, R.drawable.ic_setting_folder};
+        for (int i = 0; i < labels.length; i++) {
+            int label = labels[i];
+            destination(bar, label, icons[i], label == selected, () -> navigate.accept(label));
         }
         return bar;
     }
+
     LinearLayout navigation() {
         LinearLayout bar = new LinearLayout(getContext());
         bar.setBackgroundColor(fineLines ? color(R.color.config_card) : mix(color(R.color.background), accent(), .055f));

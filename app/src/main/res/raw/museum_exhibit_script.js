@@ -45,14 +45,14 @@ function renderMuseum(m) {
     byId('photoImage').alt = m.device;
     byId('photoSource').textContent = m.photo.author + ' · ' + m.photo.license;
   }
-  byId('facts').replaceChildren();
+  byId('facts').textContent = '';
   for (const [name,value] of m.facts) {
     const group = document.createElement('div'), term = document.createElement('dt'), desc = document.createElement('dd');
     term.textContent = name; desc.textContent = value;
     group.append(term,desc); byId('facts').append(group);
   }
   const nav = byId('sections');
-  nav.replaceChildren();
+  nav.textContent = '';
   for (const id of tabs) {
     if ((id === 'games' && !m.hasGames) || (id === 'gallery' && !m.art)) continue;
     const a = document.createElement('a'), caption = document.createElement('span');

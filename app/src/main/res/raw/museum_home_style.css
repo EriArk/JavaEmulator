@@ -3,16 +3,21 @@
 body{margin:0;min-height:100vh;color:var(--ink);font:1rem/1.25 system-ui,sans-serif}
 .symbols{width:0;height:0;position:absolute;overflow:hidden}
 main{max-width:1000px;margin:auto;padding:12px clamp(12px,3vw,28px) calc(var(--dock-height) + 24px)}
-header,.switch,.heading,footer nav,.hints,.switch a,.current{display:flex;align-items:center}
+header,.heading,footer nav,.hints,#library{display:flex;align-items:center}
 header{gap:8px;margin-bottom:10px}h1,h2{margin:0}h1{min-width:0;overflow-wrap:anywhere;font-size:1.25rem;letter-spacing:-.025em}
 svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .mark{color:var(--accent);width:26px;height:26px}
 a{cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;scroll-margin-block:9px calc(var(--dock-height) + 8px)}
 a:focus{outline:none}body.pad a:focus,a:focus-visible{outline:3px solid var(--accent);outline-offset:1px;z-index:1}
-.switch{border-radius:12px;background:color-mix(in srgb,var(--surface) 55%,transparent);padding:2px;margin-bottom:12px}
-.switch>*{flex:1;gap:7px;justify-content:center;min-height:38px;border-radius:10px;font-size:.9rem;font-weight:650}
-.current{background:color-mix(in srgb,var(--surface) 82%,var(--accent));color:var(--ink)}
+#library{margin-inline-start:auto;gap:5px;min-height:44px;padding:0 10px;color:var(--accent);font-size:.88rem;font-weight:650;border-radius:10px}
+@media(max-width:480px){.pad #library span{display:none}}
+@media(max-width:360px){#library span{display:none}}
 /* Native 3:2 print. On taller cards the surrounding paper absorbs extra space. */
+@supports not (aspect-ratio:3/2){
+ .tour-art:before{content:'';display:block;width:100%;padding-bottom:66.6667%}
+ header .mark{margin-right:8px}
+ #library svg{margin-right:5px}
+}
 .tour-art{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:3/2;width:100%;background:#f4ecdf;pointer-events:none;container-type:size}
 .tour-print{position:absolute;width:100%;width:min(100%,150cqh);aspect-ratio:3/2}
 .tour-print img{display:block;width:100%;height:auto}
@@ -35,7 +40,7 @@ section{margin-top:18px}h2{font-size:1.05rem;letter-spacing:-.015em;margin-botto
 .month,.links a{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line)}
 .month img{width:70px;height:55px;object-fit:contain}.month small{display:block;color:var(--dim);margin-top:4px}
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.links a:after{content:'›';margin-left:auto;color:var(--accent)}
-footer{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:3px 6px;z-index:5}footer nav{justify-content:center}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);padding:3px 6px;z-index:5}footer nav{justify-content:center}
 footer a{flex:1;max-width:160px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;font-size:.74rem;border-radius:9px}
 footer a:first-child{color:var(--accent);background:var(--surface)}
 .hints{
@@ -68,7 +73,6 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
 @media (min-aspect-ratio:6/5) and (max-height:450px){
  main{padding-top:6px}
  header{margin-bottom:4px}
- .switch{margin-bottom:8px}
  footer a{flex-direction:row;gap:5px;min-height:44px}
 }
 @media (min-aspect-ratio:6/5) and (max-height:450px) and (min-width:720px){
@@ -97,8 +101,8 @@ footer a:first-child{color:var(--accent);background:var(--surface)}
 
 #guide:not([hidden]){display:inline-flex;align-items:center;gap:.5rem;color:var(--ink);text-decoration:none}#guide img{width:3rem;height:3rem;object-fit:contain}
 
-.switch kbd,.pager small{display:none}
-.pad .switch kbd,.pad .pager small{display:inline;color:inherit;opacity:.8;font:600 .68rem system-ui,sans-serif}
+#library kbd,.pager small{display:none}
+.pad #library kbd,.pad .pager small{display:inline;color:inherit;opacity:.8;font:600 .68rem system-ui,sans-serif}
 .pad .pager small{margin-inline:3px}
 
 /* In a shallow hero keep the paging controls beside the print. */

@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-13**. This is not a claim that all
+local/private build records through **2026-12-14**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,12 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-14 — Modern library and Archive navigation
+
+**Public source, unreleased.** Home opens the Museum from its toolbar and puts Continue playing and Recent above Platforms. Favorites and the complete Recent collection use the library's gallery, list, grid, search and game actions across platforms. Genre filtering is in the library collection menu, with a shortcut on wider shelves.
+
+Archive opens on recommended games. The main navigation stays available in the catalogue, game details, Downloads, Installed and App updates. The download button opens the queue, and the overflow menu groups management actions. Older WebViews can render museum and game pages without `replaceChildren`. [Verification](docs/checks/2026-12-14-modern.md)
 
 ## 2026-12-13 — AbyssME 1.0.0 RC 2
 

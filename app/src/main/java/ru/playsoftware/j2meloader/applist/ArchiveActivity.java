@@ -104,6 +104,58 @@ public final class ArchiveActivity extends AppCompatActivity {
     private File prepared;
     private JSONObject pendingRecord;
 
+    static final String DESTINATION = "libraryDestination";
+    private static final String STORE = "libraryStore";
+    private boolean storeNavigation;
+    private LinearLayout storeBar;
+
+    static Intent store(Context context) {
+        return intent(context, ARCHIVE).putExtra(STORE, true);
+    }
+
+    private void openPage(Intent child) {
+        startActivityForResult(child.putExtra(STORE, storeNavigation), 1);
+    }
+
+    private void navigate(int destination) {
+        if (destination == R.string.abyss_archive && archiveHome != null) {
+            archiveHome.smoothScrollTo(0, 0);
+            archiveHome.requestFocus();
+            return;
+        }
+        setResult(RESULT_OK, new Intent().putExtra(DESTINATION, destination));
+        finish();
+    }
+
+    private void storeAction(LinearLayout bar, ModernHome style, int title, int icon, Runnable action) {
+        ImageButton button = new ImageButton(this);
+        button.setImageResource(icon);
+        button.setColorFilter(color(R.color.text_primary));
+        button.setContentDescription(getString(title));
+        button.setTooltipText(getString(title));
+        style.toolbarAction(button);
+        button.setOnClickListener(v -> action.run());
+        bar.addView(button, dp(46), dp(46));
+    }
+
+    private void storeMenu() {
+        ru.playsoftware.j2meloader.input.GameMenuDialog menu =
+                new ru.playsoftware.j2meloader.input.GameMenuDialog(this, getString(R.string.abyss_archive));
+        menu.useEdgePanel();
+        menu.show();
+        menu.page(getString(R.string.abyss_archive));
+        menu.action(getString(R.string.archive_downloads), android.R.drawable.stat_sys_download,
+                () -> { menu.dismiss(); openDownloads(); });
+        menu.action(getString(R.string.native_notice_installed), R.drawable.ic_check,
+                () -> { menu.dismiss(); openPage(intent(this, GAMES).putExtra("ownedOnly", true)); });
+        if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
+            menu.action(getString(R.string.archive_updates), R.drawable.ic_modern_update,
+                    () -> { menu.dismiss(); openPage(intent(this, UPDATES)); });
+        if (catalogue != null)
+            menu.action(getString(R.string.archive_refresh), R.drawable.ic_modern_update,
+                    () -> { menu.dismiss(); refresh(); });
+    }
+
     static Intent intent(Context c, String page) {
         return new Intent(c, ArchiveActivity.class).putExtra("page", page);
     }
@@ -170,7 +222,14 @@ public final class ArchiveActivity extends AppCompatActivity {
             library.setOnClickListener(v -> finish());
             bar.addView(library);
         }
-        if (GAMES.equals(page) || UPDATES.equals(page) || MATERIALS.equals(page)) {
+        storeNavigation = modern && getIntent().getBooleanExtra(STORE, false);
+        ModernHome storeStyle = modern && (storeNavigation || ARCHIVE.equals(page)) ? new ModernHome(this, 3) : null;
+        if (modern && ARCHIVE.equals(page)) {
+            storeAction(bar, storeStyle, R.string.archive_downloads, android.R.drawable.stat_sys_download, this::openDownloads);
+            storeAction(bar, storeStyle, R.string.more, R.drawable.ic_library_ellipsis_vertical, this::storeMenu);
+        } else if (storeNavigation && (GAMES.equals(page) || UPDATES.equals(page) || MATERIALS.equals(page))) {
+            storeAction(bar, storeStyle, R.string.archive_downloads, android.R.drawable.stat_sys_download, this::openDownloads);
+        } else if (GAMES.equals(page) || UPDATES.equals(page) || MATERIALS.equals(page)) {
             Button queue = new Button(this);
             queue.setText(R.string.archive_downloads);
             queue.setOnClickListener(v -> openDownloads());
@@ -295,20 +354,13 @@ public final class ArchiveActivity extends AppCompatActivity {
             root.addView(gallery, new LinearLayout.LayoutParams(-1, 0, 1));
         }
         if (ARCHIVE.equals(page) && modern) {
-            archiveHome = new ModernHome(this, 3);
+            archiveHome = storeStyle;
             list.setVisibility(View.GONE);
             root.addView(archiveHome, new LinearLayout.LayoutParams(-1, 0, 1));
         }
-        if (archiveHome != null) {
-            LinearLayout nav = archiveHome.navigation();
-            archiveHome.destination(nav, R.string.abyss_archive, R.drawable.ic_library_layout_grid, true,
-                    () -> archiveHome.smoothScrollTo(0, 0));
-            archiveHome.destination(nav, R.string.archive_downloads, android.R.drawable.stat_sys_download, false, this::openDownloads);
-            archiveHome.destination(nav, R.string.native_notice_installed, R.drawable.ic_check, false,
-                    () -> startActivity(intent(this, GAMES).putExtra("ownedOnly", true)));
-            if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
-                archiveHome.destination(nav, R.string.archive_updates_tab, R.drawable.ic_modern_update, false, () -> startActivity(intent(this, UPDATES)));
-            root.addView(nav, -1, -2);
+        if (storeNavigation) {
+            storeBar = storeStyle.libraryNavigation(R.string.abyss_archive, this::navigate);
+            root.addView(storeBar, -1, -2);
         }
         setContentView(root);
         if (saved == null && GAMES.equals(page) && getIntent().hasExtra("gameTitle")) {
@@ -519,29 +571,24 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (archiveHome != null && displayedMuseum != catalogue) {
                 displayedMuseum = catalogue;
                 archiveHome.clear();
-                View firstArchiveEntry = archiveHome.entry(getString(R.string.archive_games), getString(R.string.archive_game_files),
-                        R.drawable.ic_modern_pad, 0xffac7ae0, () -> startActivityForResult(intent(this, GAMES), 1));
-                archiveHome.entry(getString(R.string.settings_system_files), getString(R.string.archive_system_description),
-                        R.drawable.ic_modern_chip, 0xff80ab66, () -> startActivityForResult(intent(this, SYSTEM), 1));
-                archiveHome.entry(getString(R.string.archive_museum_content), getString(R.string.museum_read_note),
-                        R.drawable.ic_modern_museum, 0xffc99955, () -> startActivityForResult(intent(this, MATERIALS), 1));
-                if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
-                    archiveHome.entry(getString(R.string.archive_updates), ru.playsoftware.j2meloader.BuildConfig.VERSION_NAME,
-                            R.drawable.ic_modern_update, 0xff739ddd, () -> startActivityForResult(intent(this, UPDATES), 1));
                 int shown = 0;
                 for (JSONObject game : catalogue.games) {
                     int shelf = game.optInt("platform");
                     if (!LibraryNavigation.available(shelf)) continue;
-                    if (shown++ == 0) archiveHome.section(R.string.archive_recommended, () -> startActivity(intent(this, GAMES)));
+                    if (shown++ == 0) archiveHome.section(R.string.archive_recommended, () -> openPage(intent(this, GAMES)));
                     String name = game.optString("title");
                     archiveHome.tile(name, gameArtwork(this, game, shelf), EditionMedia.thumbnail(game), () -> showGame(game));
                     if (shown == 3) break;
                 }
-                archiveHome.entry(getString(R.string.archive_refresh), getString(R.string.archive_revision, catalogue.revision),
-                        R.drawable.ic_modern_update, 0xff739ddd, this::refresh);
+                archiveHome.entry(getString(R.string.archive_games), getString(R.string.archive_game_files),
+                        R.drawable.ic_modern_pad, 0xffac7ae0, () -> openPage(intent(this, GAMES)));
+                archiveHome.entry(getString(R.string.settings_system_files), getString(R.string.archive_system_description),
+                        R.drawable.ic_modern_chip, 0xff80ab66, () -> openPage(intent(this, SYSTEM)));
+                archiveHome.entry(getString(R.string.archive_museum_content), "",
+                        R.drawable.ic_modern_museum, 0xffc99955, () -> openPage(intent(this, MATERIALS)));
                 if (initialListFocus && ru.playsoftware.j2meloader.input.DeviceControls.connected(this)) {
                     initialListFocus = false;
-                    firstArchiveEntry.requestFocusFromTouch();
+                    archiveHome.requestFocus();
                 }
             }
         }
@@ -866,7 +913,7 @@ public final class ArchiveActivity extends AppCompatActivity {
 
         nav.put(galleryItem(TOURS, R.string.museum_tours).put("icon","book"));
         nav.put(galleryItem(ARCHIVE, R.string.abyss_archive).put("icon","archive"));
-        gallery.route(ARCHIVE, () -> startActivityForResult(intent(this, ARCHIVE), 1));
+        gallery.route(ARCHIVE, () -> startActivityForResult(store(this), 1));
         for (String dest : new String[]{HALLS, EXHIBITS}) gallery.route(dest, () -> startActivity(intent(this, dest)));
         gallery.route(TOURS, () -> startActivityForResult(intent(this, TOURS), TOUR_CHILD));
         for (Row row : rows) {
@@ -1057,14 +1104,14 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void openDownloads() {
         awaitingDownload = null;
-        startActivity(intent(this, DOWNLOADS));
+        openPage(intent(this, DOWNLOADS));
     }
 
     private void enqueue(JSONObject record, boolean update) {
         ArchiveDownloads.Item item = downloads.enqueue(record, update ? ArchiveDownloads.Kind.UPDATE : ArchiveDownloads.Kind.GAME);
         if (!DOWNLOADS.equals(page) && (update ? item.state != ArchiveDownloads.State.READY : !catalogue.bundled(record))) {
             awaitingDownload = null;
-            startActivity(intent(this, DOWNLOADS).putExtra("queuedInstall", item.key));
+            openPage(intent(this, DOWNLOADS).putExtra("queuedInstall", item.key));
             return;
         }
         awaitingDownload = item.key;
@@ -1354,7 +1401,9 @@ public final class ArchiveActivity extends AppCompatActivity {
             int shelf = game.getInt("platform");
             boolean available = LibraryNavigation.available(shelf);
             boolean ready = installed != null && external != null && !preparing && available;
-            JSONObject model = new JSONObject().put("title", game.getString("title"))
+            if (storeBar != null) gallery.route("store-bar",
+                    () -> storeBar.findViewWithTag(R.string.abyss_archive).requestFocusFromTouch());
+            JSONObject model = new JSONObject().put("storeBar", storeBar != null).put("title", game.getString("title"))
                     .put("platform", LibraryQuery.PLATFORMS[shelf]).put("version", game.getString("version"))
                     .put("author", game.getString("author")).put("license", game.getString("license"))
                     .put("cover", gallery.cover(game)).put("art", gallery.image(gameArtwork(this, game, shelf))).put("notice", game.getString("notice"))
@@ -1367,7 +1416,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             JSONArray links = new JSONArray();
             for (String id : genreIndex.tags(game,ownedGame(game))) {
                 links.put(new JSONObject().put("id",id).put("name",genreIndex.names.get(id)));
-                gallery.route("genre-"+id, () -> startActivity(intent(this,GAMES).putExtra("genre",id)));
+                gallery.route("genre-"+id, () -> openPage(intent(this,GAMES).putExtra("genre",id)));
             }
             model.put("genres",links);
             JSONArray frames = gallery.editionFrames(game);
@@ -1406,7 +1455,7 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void showGame(JSONObject game) {
         if (modern) {
-            startActivity(intent(this, GAMES).putExtra("edition", game.optString("id")));
+            openPage(intent(this, GAMES).putExtra("edition", game.optString("id")));
             return;
         }
         if (installed == null || external == null || preparing) return;
@@ -1528,6 +1577,10 @@ public final class ArchiveActivity extends AppCompatActivity {
             render();
             continueUpdateInstall();
         }
+        if (request == 1 && result == RESULT_OK && data != null && data.hasExtra(DESTINATION)) {
+            navigate(data.getIntExtra(DESTINATION, 0));
+            return;
+        }
         if (request == 1 && result == RESULT_OK && data != null && data.hasExtra("systemShelf")) {
             setResult(result, data);
             finish();
@@ -1614,7 +1667,12 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) getOnBackPressedDispatcher().onBackPressed();
             return true;
         }
-        if (gallery != null && gallery.navigationKey(event)) return true;
+        if (gallery != null && storeBar != null && storeBar.hasFocus()) {
+            if (event.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP) {
+                if (event.getAction() == KeyEvent.ACTION_UP) gallery.requestFocusFromTouch();
+                return true;
+            }
+        } else if (gallery != null && gallery.navigationKey(event)) return true;
         if (modern && event.getKeyCode() == KeyEvent.KEYCODE_BUTTON_A)
             return super.dispatchKeyEvent(new KeyEvent(event.getDownTime(), event.getEventTime(), event.getAction(),
                     KeyEvent.KEYCODE_DPAD_CENTER, event.getRepeatCount(), event.getMetaState(), event.getDeviceId(),
