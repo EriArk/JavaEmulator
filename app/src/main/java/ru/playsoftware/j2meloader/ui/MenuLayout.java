@@ -9,7 +9,9 @@ import android.os.Bundle;
 import android.view.*;
 import androidx.preference.PreferenceManager;
 import java.util.WeakHashMap;
+import androidx.core.view.WindowCompat;
 import ru.playsoftware.j2meloader.BuildConfig;
+import ru.playsoftware.j2meloader.handheld.HandheldActivity;
 
 /** Menu presentation only. Game activities keep their own orientation and viewport. */
 public final class MenuLayout {
@@ -107,15 +109,25 @@ public final class MenuLayout {
             if(p.height!=height||p.gravity!=gravity||p.y!=y){p.height=height;p.gravity=gravity;p.y=y;window.setAttributes(p);}
         });
     }
+    private static boolean gameArea(Activity a) {
+        return a instanceof GameAreaActivity || a instanceof HandheldActivity
+                || a instanceof javax.microedition.shell.MicroActivity
+                || a.getClass().getName().endsWith("MophunGameActivity");
+    }
+
     private static boolean menu(Activity a) {
-        String n=a.getClass().getName();
-        return !(a instanceof GameAreaActivity) && !n.equals("javax.microedition.shell.MicroActivity")&&!n.endsWith("MophunGameActivity")&&!n.endsWith("WipiGameActivity")
-            &&!n.endsWith("SymbianActivity")&&!n.endsWith("GameRestartActivity")&&!n.endsWith("CompatibilityTestActivity");
+        String n = a.getClass().getName();
+        // Symbian hosts both system files and gameplay and handles its own insets.
+        return !gameArea(a) && !n.endsWith("SymbianActivity")
+                && !n.endsWith("GameRestartActivity") && !n.endsWith("CompatibilityTestActivity");
     }
     public static void install(Application app) {
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             public void onActivityCreated(Activity a,Bundle b){if(menu(a))apply(a);}
             @Override public void onActivityPostCreated(Activity a, Bundle state) {
+                // Allow the game surface, touch layers and calibration preview to share
+                // the whole window. Cutout mode alone still lets DecorView inset them.
+                if (gameArea(a)) WindowCompat.setDecorFitsSystemWindows(a.getWindow(), false);
                 Immersive.install(a.getWindow());
             }
             public void onActivityResumed(Activity a){
