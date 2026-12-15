@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-15 — AbyssME 1.0.0 RC 5
+
+- **Released.** Removed a camera-side inset that could still shrink games in RC 4. Game area calibration and touch controls use the same window bounds as the renderer. Fit keeps the original aspect ratio and Stretch fills the selected area.
+- **Released.** Fixed the navigation bar reappearing while game settings dropdowns had focus.
+- **Distribution.** Public ARM64 and ARMv7 APKs and the separate combined tester use build 347. [Release notes](docs/releases/v1.0.0-rc.5.md) · [Checks](docs/checks/2026-12-15-rc5.md)
+
 ## 2026-12-15 — AbyssME 1.0.0 RC 4
 
 - **Released.** Fixed the unused strip beside a phone camera cutout in portrait and landscape. Fullscreen windows can use that area without a controller. Menu controls keep a safe inset. AbyssME repeats the fullscreen request when the window attaches.

@@ -16,11 +16,17 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## 1.0.0 RC 5 (2026-12-15)
+
+**[GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.5).** Build 347 fixes a remaining camera-side inset inside the fullscreen window. Android 11 measurements showed the RC 4 game surface was still 126 pixels narrower than its window. The renderer and touch overlay now share the full width before any custom calibration or scaling. Opening a shared game settings dropdown keeps the navigation bar hidden. [Measurements and scope](checks/2026-12-15-rc5.md)
+
+**Availability.** Signed public revision 19 offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The existing private tester shares serve combined ARM64 build 347 with 90 platforms and signed revision 14.
+
 ## 1.0.0 RC 4 (2026-12-15)
 
 **[GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.4).** Build 346 lets phone windows fill the area around the camera cutout. Menu controls avoid the cutout. Android can still show its controls temporarily after a system gesture. The signed public catalogue (18) offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun.
 
-**Separate tester.** The existing private shares now serve combined ARM64 build 346 (90 platforms) and signed tester revision 13. See [verification and limits](checks/2026-12-15-rc4.md).
+**Separate tester.** The existing private shares previously served combined ARM64 build 346 (90 platforms) and signed tester revision 13. See [verification and limits](checks/2026-12-15-rc4.md).
 
 ## Caanoo startup hotfix (2026-12-15)
 
