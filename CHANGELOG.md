@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-15**. This is not a claim that all
+local/private build records through **2026-12-16**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,12 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-16 — AbyssME 1.0.0 RC 6
+
+- **Released.** Optional daily checks can alert you through Android when a compatible build becomes available. Tap to review the update in Archive.
+- **Released.** Library, Museum, Archive and settings backgrounds extend around the camera cutout. Interactive controls keep their clearance.
+- **Distribution.** Both public APKs and the separate combined tester use build 348. [Release notes](docs/releases/v1.0.0-rc.6.md) · [Upgrade checks](docs/checks/2026-12-16-rc6.md)
 
 ## 2026-12-15 — AbyssME 1.0.0 RC 5
 

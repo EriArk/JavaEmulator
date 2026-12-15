@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-15.** Verification dates are recorded per section.
+**Last updated: 2026-12-16.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -16,11 +16,17 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## 1.0.0 RC 6 (2026-12-16)
+
+**[GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.6).** Build 348 extends menu backgrounds around the camera cutout and keeps controls clear. Optional daily checks can send one Android notification per compatible new build. Tap to review the offer in Archive. Download and installation still require confirmation.
+
+**Availability.** Public catalogue revision 20 offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The existing private shares serve the separate 90-platform ARM64 tester and signed revision 15. [Checks and limits](checks/2026-12-16-rc6.md)
+
 ## 1.0.0 RC 5 (2026-12-15)
 
 **[GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.5).** Build 347 fixes a remaining camera-side inset inside the fullscreen window. Android 11 measurements showed the RC 4 game surface was still 126 pixels narrower than its window. The renderer and touch overlay now share the full width before any custom calibration or scaling. Opening a shared game settings dropdown keeps the navigation bar hidden. [Measurements and scope](checks/2026-12-15-rc5.md)
 
-**Availability.** Signed public revision 19 offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The existing private tester shares serve combined ARM64 build 347 with 90 platforms and signed revision 14.
+**Availability.** Signed public revision 19 offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The existing private tester shares previously served combined ARM64 build 347 with 90 platforms and signed revision 14.
 
 ## 1.0.0 RC 4 (2026-12-15)
 
