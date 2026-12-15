@@ -4,7 +4,6 @@ package io.github.eriark.abyssme.gp2x;
 import android.content.Context;
 import android.media.*;
 import android.net.LocalSocket;
-import android.net.LocalSocketAddress;
 import android.os.SystemClock;
 import org.json.*;
 import java.io.*;
@@ -91,7 +90,10 @@ final class Gp2xSession {
                     .redirectOutput(new File(run,"host.log"));
             pb.environment().remove("LD_PRELOAD");
             process = pb.start();
-            video = connect("display"); audio = connect("audio"); monitor = connect("monitor");
+            long deadline = SystemClock.elapsedRealtime() + 18000;
+            video = GuestChannels.connect(process, run, "display", deadline);
+            audio = GuestChannels.connect(process, run, "audio", deadline);
+            monitor = GuestChannels.connect(process, run, "monitor", deadline);
             monitor.setSoTimeout(12000);
             replies = new BufferedReader(new InputStreamReader(monitor.getInputStream(),StandardCharsets.UTF_8));
             if (replies.readLine()==null) throw new IOException("GP2X monitor closed");
@@ -99,21 +101,11 @@ final class Gp2xSession {
             new Thread(this::readVideo,"GP2X display").start();
             new Thread(this::readAudio,"GP2X audio").start();
         } catch (IOException | RuntimeException e) {
+            android.util.Log.w("AbyssGP2X", "Failed to start " + machine, e);
             String detail = diagnostic();
             close();
             throw new IOException(detail.isEmpty() ? e.getMessage() : detail, e);
         }
-    }
-    private LocalSocket connect(String name) throws IOException {
-        long deadline = SystemClock.elapsedRealtime()+6000;
-        while (process.isAlive() && SystemClock.elapsedRealtime()<deadline) {
-            LocalSocket channel = new LocalSocket();
-            try {
-                channel.connect(new LocalSocketAddress(new File(run,name).getPath(), LocalSocketAddress.Namespace.FILESYSTEM));
-                return channel;
-            } catch (IOException e) { channel.close(); SystemClock.sleep(25); }
-        }
-        throw new IOException("Could not open the GP2X " + name + " connection");
     }
     private String diagnostic() {
         for (String name : new String[]{"host.log","guest.log"}) try (RandomAccessFile log=new RandomAccessFile(new File(run,name),"r")) {
