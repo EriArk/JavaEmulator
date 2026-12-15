@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package ru.playsoftware.j2meloader.ui;
 
+import android.os.Build;
+import android.view.WindowManager.LayoutParams;
 import android.view.View;
 import android.view.Window;
 import androidx.core.view.ViewCompat;
@@ -8,7 +10,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
-/** Shared by menus, game windows and dialogs. Leave cutouts and engine viewports to the host. */
+/** Shared by menus, game windows and dialogs. Keep game scaling independent of the system bars. */
 public final class Immersive {
     private Immersive() {}
 
@@ -23,7 +25,20 @@ public final class Immersive {
         }
     }
 
+    private static void allowCutout(Window window) {
+        if (window.isFloating() || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return;
+        int mode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                ? LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                : LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        LayoutParams params = window.getAttributes();
+        if (params.layoutInDisplayCutoutMode != mode) {
+            params.layoutInDisplayCutoutMode = mode;
+            window.setAttributes(params);
+        }
+    }
+
     public static void hide(Window window) {
+        allowCutout(window);
         WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(window, window.getDecorView());
         bars.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
         bars.hide(WindowInsetsCompat.Type.systemBars());
@@ -32,6 +47,10 @@ public final class Immersive {
     public static void install(Window window) {
         View decor = window.getDecorView();
         hide(window);
+        // The first request may run before the window has an insets controller.
+        decor.post(() -> {
+            if (decor.isAttachedToWindow() && decor.hasWindowFocus()) hide(window);
+        });
         decor.getViewTreeObserver().addOnWindowFocusChangeListener(focused -> {
             if (focused) hide(window);
         });

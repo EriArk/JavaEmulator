@@ -65,7 +65,21 @@ public final class MenuLayout {
         if(insets!=null&&insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()))
             bottom=Math.max(0,bottom-insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.ime()).bottom);
         bottom+=original[3];
-        if(content.getPaddingBottom()!=bottom)content.setPadding(original[0],original[1],original[2],bottom);
+        int left=original[0], top=original[1], right=original[2];
+        // Let the window fill the display, keeping menu controls clear of the camera.
+        if (insets != null && content.getId() == android.R.id.content && insets.getDisplayCutout() != null) {
+            androidx.core.graphics.Insets safe=insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.displayCutout());
+            int[] position=new int[2];
+            content.getLocationInWindow(position);
+            View root=content.getRootView();
+            left+=Math.max(0,safe.left-position[0]);
+            top+=Math.max(0,safe.top-position[1]);
+            right+=Math.max(0,safe.right-(root.getWidth()-position[0]-content.getWidth()));
+            bottom+=Math.max(0,safe.bottom-(root.getHeight()-position[1]-content.getHeight()));
+        }
+        if(content.getPaddingBottom()!=bottom || content.getPaddingLeft()!=left
+                || content.getPaddingRight()!=right || content.getPaddingTop()!=top)
+            content.setPadding(left,top,right,bottom);
     }
     public static void fitMapper(Window w) {
         int inset=inset(w.getContext());WindowManager.LayoutParams p=w.getAttributes();
