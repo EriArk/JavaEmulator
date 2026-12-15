@@ -11,6 +11,11 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-15 — AbyssME 1.0.0 RC 4
+
+- **Released.** Fixed the unused strip beside a phone camera cutout in portrait and landscape. Fullscreen windows can use that area without a controller. Menu controls keep a safe inset. AbyssME repeats the fullscreen request when the window attaches.
+- **Distribution.** Public ARM64 and ARMv7 APKs and the separate combined tester use build 346. [Release notes](docs/releases/v1.0.0-rc.4.md) · [Checks](docs/checks/2026-12-15-rc4.md)
+
 ## 2026-12-15 — Caanoo startup on the combined tester
 
 **Experimental, distributed to testers.** RC 3 build 345 keeps display, audio and monitor sockets reachable on long Android storage paths and allows more time for the first connection. Startup errors distinguish a timeout from an early engine exit. [Retroid and download checks](docs/checks/2026-12-15-caanoo.md)
