@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-14.** Verification dates are recorded per section.
+**Last updated: 2026-12-15.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -16,11 +16,15 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Caanoo startup hotfix (2026-12-15)
+
+**Tester only.** Combined ARM64 RC 3 build 345 and signed tester revision 12 are live on the existing private links. The GP2X host now handles long private socket paths and slow startup. Xump reached level 01 on Retroid and reopened from the library. The original reporting device remains unverified. Public RC 3 stays at 344. Reserve version codes above 345 for future builds. [Checks and scope](checks/2026-12-15-caanoo.md)
+
 ## 1.0.0 RC 3 (2026-12-14)
 
 **GitHub prerelease.** [Build 344](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.3) includes the Modern navigation, artwork and appearance changes below. Public ARM64 includes 59 platforms and ARMv7 includes Java ME and Mophun. Signed catalogue revision 17 and the ten localized website pages point to the public downloads. [Release verification](checks/2026-12-14-rc3.md)
 
-**Separate tester.** Combined ARM64 build 344 covers 90 platforms. Its private download and signed revision 11 use the existing shares. Keep future version codes above 344. Never install a public APK as a replacement for the combined tester.
+**Separate tester.** Combined ARM64 build 344 covers 90 platforms. Its private download and signed revision 11 use the existing shares. Never install a public APK as a replacement for the combined tester.
 
 ## Modern menus and collection presentation (2026-12-14)
 
