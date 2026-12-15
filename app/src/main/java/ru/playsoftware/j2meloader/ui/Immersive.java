@@ -44,6 +44,23 @@ public final class Immersive {
         bars.hide(WindowInsetsCompat.Type.systemBars());
     }
 
+    /** A Spinner gives its list a separate focusable popup with no public Window. */
+    @SuppressWarnings("deprecation")
+    public static void dropdown(View row) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            row.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+            return;
+        }
+        row.post(() -> {
+            // Rows created just to measure the dropdown have no controller.
+            android.view.WindowInsetsController bars = row.getWindowInsetsController();
+            if (bars == null) return;
+            bars.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            bars.hide(android.view.WindowInsets.Type.systemBars());
+        });
+    }
+
     public static void install(Window window) {
         View decor = window.getDecorView();
         hide(window);

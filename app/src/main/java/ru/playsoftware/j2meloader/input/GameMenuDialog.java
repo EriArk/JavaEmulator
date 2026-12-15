@@ -772,7 +772,11 @@ public final class GameMenuDialog extends Dialog {
                 return text;
             }
             @Override public View getView(int p,View v,android.view.ViewGroup parent) { return label(p, false); }
-            @Override public View getDropDownView(int p,View v,android.view.ViewGroup parent) { return label(p, true); }
+            @Override public View getDropDownView(int p,View v,android.view.ViewGroup parent) {
+                View row = label(p, true);
+                ru.playsoftware.j2meloader.ui.Immersive.dropdown(row);
+                return row;
+            }
         };
         spinner.setAdapter(adapter);
     }
