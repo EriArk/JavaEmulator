@@ -18,6 +18,7 @@ public final class MenuLayout {
     public static final String ORIENTATION="pref_menu_orientation", MARGIN="pref_portrait_menu_margin";
     private static final WeakHashMap<Activity,Integer> defaults=new WeakHashMap<>();
     private static final WeakHashMap<View,int[]> padding=new WeakHashMap<>();
+    private static final WeakHashMap<View,Boolean> fullBleed = new WeakHashMap<>();
     private MenuLayout() { }
     public static int margin(Context c) {return Math.max(0,Math.min(480,PreferenceManager.getDefaultSharedPreferences(c).getInt(MARGIN,0)));}
     public static int inset(Context c) {
@@ -53,6 +54,55 @@ public final class MenuLayout {
         if(a.getRequestedOrientation()!=selected)a.setRequestedOrientation(selected);
         if(content!=null)attach(content);
     }
+    /** The backdrop fills the window. Only its children need to avoid the cutout and keyboard. */
+    public static void edgeToEdge(Activity activity, ViewGroup backdrop, View... bars) {
+        Window window = activity.getWindow();
+        if (window.isFloating()) return;
+        WindowCompat.setDecorFitsSystemWindows(window, false);
+        View content = activity.findViewById(android.R.id.content);
+        fullBleed.put(content, true);
+        int left = backdrop.getPaddingLeft(), top = backdrop.getPaddingTop();
+        int right = backdrop.getPaddingRight(), bottom = backdrop.getPaddingBottom();
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(backdrop, (v, insets) -> {
+            androidx.core.graphics.Insets safe = insets.getInsets(
+                    androidx.core.view.WindowInsetsCompat.Type.displayCutout()
+                    | androidx.core.view.WindowInsetsCompat.Type.ime());
+            v.setPadding(Math.max(left, safe.left), Math.max(top, safe.top),
+                    Math.max(right, safe.right), Math.max(bottom, safe.bottom));
+            return insets;
+        });
+        // A side notch normally intersects the list, not the toolbar or dock.
+        for (View bar : bars) {
+            if (bar == null || bar.getParent() != backdrop) continue;
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) bar.getLayoutParams();
+            int start = params.leftMargin, end = params.rightMargin;
+            bar.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+                int extraLeft = backdrop.getPaddingLeft() - left;
+                int extraRight = backdrop.getPaddingRight() - right;
+                WindowInsets insets = v.getRootWindowInsets();
+                DisplayCutout cutout = insets == null ? null : insets.getDisplayCutout();
+                int ml = start, mr = end;
+                if (cutout != null && (extraLeft > 0 || extraRight > 0)) {
+                    int[] pos = new int[2];
+                    v.getLocationInWindow(pos);
+                    if (clearOfBar(cutout.getBoundingRectLeft(), pos[1], v.getHeight())) ml -= extraLeft;
+                    if (clearOfBar(cutout.getBoundingRectRight(), pos[1], v.getHeight())) mr -= extraRight;
+                    backdrop.setClipToPadding(false);
+                }
+                if (params.leftMargin != ml || params.rightMargin != mr) {
+                    params.leftMargin = ml;
+                    params.rightMargin = mr;
+                    v.setLayoutParams(params);
+                }
+            });
+        }
+        pad(content);
+    }
+
+    private static boolean clearOfBar(android.graphics.Rect cutout, int y, int height) {
+        return !cutout.isEmpty() && (cutout.bottom <= y || cutout.top >= y + height);
+    }
+
     public static void attach(View content) {
         if(!padding.containsKey(content)) {
             padding.put(content,new int[]{content.getPaddingLeft(),content.getPaddingTop(),content.getPaddingRight(),content.getPaddingBottom()});
@@ -69,7 +119,8 @@ public final class MenuLayout {
         bottom+=original[3];
         int left=original[0], top=original[1], right=original[2];
         // Let the window fill the display, keeping menu controls clear of the camera.
-        if (insets != null && content.getId() == android.R.id.content && insets.getDisplayCutout() != null) {
+        if (insets != null && !fullBleed.containsKey(content)
+                && content.getId() == android.R.id.content && insets.getDisplayCutout() != null) {
             androidx.core.graphics.Insets safe=insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.displayCutout());
             int[] position=new int[2];
             content.getLocationInWindow(position);

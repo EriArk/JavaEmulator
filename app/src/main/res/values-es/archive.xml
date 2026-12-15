@@ -97,5 +97,8 @@
     <string name="museum_guide_hint">Explora los dispositivos por familias o décadas, o elige una visita para leer su historia. Al salir se guarda tu posición.</string>
     <string name="archive_tester_feed">Catálogo de pruebas</string>
     <string name="archive_daily_museum">Descargar actualizaciones del museo a diario</string>
-    <string name="archive_daily_check">Comprobar a diario</string>
+    <string name="archive_daily_check">Comprobar a diario y avisarme</string>
+    <string name="archive_update_available">AbyssME %1$s disponible</string>
+    <string name="archive_update_review">Toca para ver y descargar la actualización.</string>
+    <string name="archive_notifications_off">Notificaciones desactivadas · Ajustes</string>
 </resources>

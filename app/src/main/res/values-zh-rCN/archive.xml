@@ -97,5 +97,8 @@
     <string name="museum_guide_hint">在展厅按设备类别浏览，在时间线上按年代查找，或选择导览阅读故事。离开时会保存阅读进度。</string>
     <string name="archive_tester_feed">测试版更新源</string>
     <string name="archive_daily_museum">每天下载博物馆更新</string>
-    <string name="archive_daily_check">每天检查</string>
+    <string name="archive_daily_check">每天检查并通知我</string>
+    <string name="archive_update_available">AbyssME %1$s 已发布</string>
+    <string name="archive_update_review">点按即可查看并下载更新。</string>
+    <string name="archive_notifications_off">通知已关闭 · 打开设置</string>
 </resources>

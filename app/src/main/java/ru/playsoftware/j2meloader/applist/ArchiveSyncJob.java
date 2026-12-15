@@ -57,8 +57,12 @@ public final class ArchiveSyncJob extends JobService {
         running = params;
         task = worker.submit(() -> {
             try {
-                new ArchiveFeed(this).refresh();
+                ArchiveFeed feed = new ArchiveFeed(this);
+                feed.refresh();
                 prefs.edit().putLong("lastCatalogueCheck", System.currentTimeMillis()).apply();
+                if (!Thread.currentThread().isInterrupted() && prefs.getBoolean("dailyCatalogue", false)
+                        && !getPackageName().endsWith(".dingoocheck.debug"))
+                    UpdateNotification.check(this, prefs, false, feed.current());
             } catch (IOException e) { Log.i("Archive", "Scheduled public catalogue check unavailable"); }
             if (!Thread.currentThread().isInterrupted() && prefs.getBoolean("dailyMuseum", false)) {
                 try {
@@ -77,8 +81,11 @@ public final class ArchiveSyncJob extends JobService {
                     && getPackageName().endsWith(".dingoocheck.debug")
                     && prefs.getBoolean("testerUpdates", true) && !endpoint.isEmpty()) {
                 try {
-                    ArchiveFeed.tester(this).refresh(new URL(endpoint));
+                    ArchiveFeed feed = ArchiveFeed.tester(this);
+                    feed.refresh(new URL(endpoint));
                     prefs.edit().putLong("lastTesterCheck", System.currentTimeMillis()).apply();
+                    if (!Thread.currentThread().isInterrupted() && endpoint.equals(prefs.getString("testerFeedUrl", "")))
+                        UpdateNotification.check(this, prefs, true, feed.current());
                 } catch (IOException e) { Log.i("Archive", "Scheduled tester catalogue check unavailable"); }
             }
             main.post(() -> {

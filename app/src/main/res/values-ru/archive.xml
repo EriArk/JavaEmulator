@@ -97,5 +97,8 @@
     <string name="museum_guide_hint">В залах устройства собраны по семействам. На шкале времени их можно найти по десятилетию. Выбери экскурсию, чтобы почитать её историю. Место чтения сохранится при выходе.</string>
     <string name="archive_tester_feed">Каталог тестовых обновлений</string>
     <string name="archive_daily_museum">Ежедневно загружать обновления музея</string>
-    <string name="archive_daily_check">Проверять ежедневно</string>
+    <string name="archive_daily_check">Проверять ежедневно и уведомлять</string>
+    <string name="archive_update_available">Доступна версия AbyssME %1$s</string>
+    <string name="archive_update_review">Нажмите, чтобы посмотреть и скачать обновление.</string>
+    <string name="archive_notifications_off">Уведомления отключены · Настроить</string>
 </resources>

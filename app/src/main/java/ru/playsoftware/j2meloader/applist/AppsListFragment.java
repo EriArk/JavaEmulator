@@ -453,6 +453,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 : launcherEnabled() && appUri == null && (entry.getAction() == null || Intent.ACTION_MAIN.equals(entry.getAction()));
         allPlatforms = savedInstanceState != null && savedInstanceState.getBoolean("allPlatforms");
         updateStyle();
+        MenuLayout.edgeToEdge(requireActivity(), binding.libraryRoot, binding.libraryHeader, homeNavigation);
         binding.platformShowEmpty.setChecked(preferences.getBoolean("libraryShowEmptyPlatforms", false));
         binding.platformGrid.setShowEmpty(binding.platformShowEmpty.isChecked());
         binding.platformShowEmpty.setOnCheckedChangeListener((button, checked) -> {

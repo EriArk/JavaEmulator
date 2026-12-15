@@ -97,5 +97,8 @@
     <string name="museum_guide_hint">Erkunde die Geräte nach Familie oder Jahrzehnt oder wähle einen Rundgang zum Lesen. Deine Leseposition bleibt beim Verlassen gespeichert.</string>
     <string name="archive_tester_feed">Testkatalog</string>
     <string name="archive_daily_museum">Museumsupdates täglich herunterladen</string>
-    <string name="archive_daily_check">Täglich prüfen</string>
+    <string name="archive_daily_check">Täglich prüfen und benachrichtigen</string>
+    <string name="archive_update_available">AbyssME %1$s ist verfügbar</string>
+    <string name="archive_update_review">Tippen, um das Update anzusehen und herunterzuladen.</string>
+    <string name="archive_notifications_off">Benachrichtigungen aus · Einstellungen</string>
 </resources>

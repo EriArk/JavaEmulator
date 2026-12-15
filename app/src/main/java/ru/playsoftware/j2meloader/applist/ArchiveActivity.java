@@ -39,7 +39,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             {"casio-fx9860g", "nspire", "casio-prizm"}
     };
     private static final int[] TOUR_NAMES = {R.string.museum_japan, R.string.museum_pda, R.string.museum_calc};
-    private static final String UPDATES = "updates";
+    static final String UPDATES = "updates";
     private static final String MATERIALS = "museum-downloads";
     private static final String DOWNLOADS = "downloads";
     private ArchiveDownloads downloads;
@@ -58,6 +58,10 @@ public final class ArchiveActivity extends AppCompatActivity {
     private CheckBox networkSetting;
     private TextView updateStatus;
     private Button checkUpdates;
+    private Button notificationSettings;
+    private final androidx.activity.result.ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+                    granted -> refreshNotificationSettings());
     private boolean checkFailed;
     private GuidedTours guidedTours;
     private long featureSeed;
@@ -317,6 +321,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             root.addView(line);
         } else root.addView(search);
         if (UPDATES.equals(page)) {
+            UpdateNotification.cancel(this);
             LinearLayout summary = new LinearLayout(this);
             summary.setPadding(dp(12), dp(4), dp(12), 0);
             summary.setGravity(Gravity.CENTER_VERTICAL);
@@ -361,9 +366,24 @@ public final class ArchiveActivity extends AppCompatActivity {
                 SharedPreferences prefs = getPreferences(MODE_PRIVATE);
                 prefs.edit().putBoolean("dailyCatalogue", enabled).apply();
                 ArchiveSyncJob.configure(this, prefs);
+                if (!enabled) UpdateNotification.cancel(this);
+                if (enabled && android.os.Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                                != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                    notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS);
+                refreshNotificationSettings();
             });
             checks.addView(daily);
             root.addView(checks);
+            notificationSettings = new Button(this);
+            notificationSettings.setText(R.string.archive_notifications_off);
+            notificationSettings.setOnClickListener(v -> {
+                Intent settings = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName());
+                if (settings.resolveActivity(getPackageManager()) != null) startActivity(settings);
+            });
+            root.addView(notificationSettings);
+            refreshNotificationSettings();
         }
         if (MATERIALS.equals(page)) {
             CheckBox automatic = new CheckBox(this);
@@ -419,6 +439,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (gallery != null) gallery.bindBars(header, storeBar, activeTab);
             root.addView(storeBar, -1, -2);
         }
+        ru.playsoftware.j2meloader.ui.MenuLayout.edgeToEdge(this, root, bar, storeBar);
         setContentView(root);
         if (saved == null && GAMES.equals(page) && getIntent().hasExtra("gameTitle")) {
             query = getIntent().getStringExtra("gameTitle");
@@ -555,8 +576,7 @@ public final class ArchiveActivity extends AppCompatActivity {
             try {
                 long current = getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode();
                 for (JSONObject update : catalogue.updates) {
-                    if (!(tester ? "tester" : "public").equals(update.optString("channel"))
-                            || update.optLong("versionCode") <= current || !ArchiveUpdates.matches(this, update)) continue;
+                    if (!ArchiveUpdates.available(this, update, tester, current)) continue;
                     add(update.optString("version"), update.optString("abi") + " · "
                             + android.text.format.Formatter.formatFileSize(this, update.optLong("size")), android.R.drawable.stat_sys_download,
                             () -> updateDialog(update));
@@ -1038,8 +1058,15 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (GAMES.equals(page) || DOWNLOADS.equals(page)) readExternal();
     }
 
+    private void refreshNotificationSettings() {
+        if (notificationSettings != null) notificationSettings.setVisibility(
+                getPreferences(MODE_PRIVATE).getBoolean("dailyCatalogue", false)
+                        && !UpdateNotification.allowed(this) ? View.VISIBLE : View.GONE);
+    }
+
     @Override protected void onResume() {
         super.onResume();
+        refreshNotificationSettings();
         if (guidedTours != null && museumRevision != MuseumContent.revision(this)) {
             // A download completed while this route was behind the Archive.
             recreate();

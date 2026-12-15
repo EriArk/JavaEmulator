@@ -43,6 +43,7 @@ public abstract class CompactSettingsActivity extends BaseActivity {
         ConsoleSurface.apply(screenContent, ConsoleSurface.Kind.SCREEN);
         root.addView(screenContent, new LinearLayout.LayoutParams(-1, 0, 1));
         root.getViewTreeObserver().addOnGlobalLayoutListener(this::focusInitialAction);
+        ru.playsoftware.j2meloader.ui.MenuLayout.edgeToEdge(this, root, screenHeader);
         setContentView(root);
     }
 

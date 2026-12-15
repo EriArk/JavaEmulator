@@ -24,6 +24,12 @@ import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 final class ArchiveUpdates {
     private ArchiveUpdates() {}
 
+    static boolean available(Context context, JSONObject update, boolean tester, long installed)
+            throws PackageManager.NameNotFoundException {
+        return (tester ? "tester" : "public").equals(update.optString("channel"))
+                && update.optLong("versionCode") > installed && matches(context, update);
+    }
+
     static boolean matches(Context context, JSONObject update) throws PackageManager.NameNotFoundException {
         PackageInfo current = context.getPackageManager().getPackageInfo(context.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
         String[] abis = Process.is64Bit() ? Build.SUPPORTED_64_BIT_ABIS : Build.SUPPORTED_32_BIT_ABIS;

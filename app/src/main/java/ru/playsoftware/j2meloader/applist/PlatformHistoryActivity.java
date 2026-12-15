@@ -238,18 +238,20 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         exhibit = new MuseumGallery(this, state, MuseumGallery.Page.EXHIBIT);
         LinearLayout frame = column();
         ru.playsoftware.j2meloader.ui.MenuBackdrop.apply(frame);
+        LinearLayout header = null, dock = null;
         if (modern && getIntent().hasExtra(ArchiveActivity.MUSEUM_TAB)) {
             ModernHome style = new ModernHome(this);
             int selected = getIntent().getIntExtra(ArchiveActivity.MUSEUM_TAB, R.string.museum_halls);
-            LinearLayout header = style.browsingHeader(text(getString(R.string.museum_exhibit), 18,
+            header = style.browsingHeader(text(getString(R.string.museum_exhibit), 18,
                     R.color.text_primary, Typeface.DEFAULT_BOLD), true,
                     () -> leaveExhibit(R.id.library_search_toggle), this::leaveExhibit);
-            LinearLayout dock = style.museumNavigation(selected, this::leaveExhibit);
+            dock = style.museumNavigation(selected, this::leaveExhibit);
             exhibit.bindBars(header, dock, selected);
             frame.addView(header);
             frame.addView(exhibit, new LinearLayout.LayoutParams(MATCH, 0, 1));
             frame.addView(dock, MATCH, WRAP);
         } else frame.addView(exhibit, MATCH, MATCH);
+        ru.playsoftware.j2meloader.ui.MenuLayout.edgeToEdge(this, frame, header, dock);
         setContentView(frame);
         JSONObject copy = card.getJSONObject("copy").getJSONObject(lang);
         String article = copy.getString("article");

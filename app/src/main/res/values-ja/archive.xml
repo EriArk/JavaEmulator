@@ -97,5 +97,8 @@
     <string name="museum_guide_hint">展示室では機種の系統別に、年表では年代別に探せます。ツアーを選ぶと物語を読めます。途中で閉じても読んだ位置は保存されます。</string>
     <string name="archive_tester_feed">テスター用カタログ</string>
     <string name="archive_daily_museum">ミュージアムの更新を毎日ダウンロード</string>
-    <string name="archive_daily_check">毎日確認</string>
+    <string name="archive_daily_check">毎日確認して通知する</string>
+    <string name="archive_update_available">AbyssME %1$s が利用可能です</string>
+    <string name="archive_update_review">タップして更新内容を確認し、ダウンロードできます。</string>
+    <string name="archive_notifications_off">通知はオフです · 設定を開く</string>
 </resources>
