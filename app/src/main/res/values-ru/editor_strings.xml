@@ -7,6 +7,7 @@
     <string name="edit_direction">Управление движением</string>
     <string name="edit_round">Круглый джойстик</string>
     <string name="edit_virtual_right">Правый виртуальный стик</string>
+    <string name="edit_snap_grid">Привязка к сетке</string>
     <string name="edit_off">Выкл.</string>
     <string name="edit_on">Вкл.</string>
     <string name="edit_target">Настроить</string>

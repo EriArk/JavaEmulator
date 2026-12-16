@@ -44,7 +44,11 @@ public final class TouchLayoutEditor extends Dialog {
     private final android.graphics.Bitmap frame;
     private boolean quick;
     private View stripView;
-    private ImageButton tools;
+    private ImageButton tools, grid;
+    private static final String GRID_PREF = "snap_to_grid";
+    private static final int FREE_NUDGE = 8;
+    private static final int STEP = 16; // Logical dp, independent of preview zoom.
+    private boolean snap;
 
     public TouchLayoutEditor(Context context, ProfileModel target, Runnable done) {
         this(context, target, done, false);
@@ -105,6 +109,15 @@ public final class TouchLayoutEditor extends Dialog {
                 preview.invalidate();
             });
         }
+        android.content.SharedPreferences prefs = getContext().getSharedPreferences("touch_editor", Context.MODE_PRIVATE);
+        snap = prefs.getBoolean(GRID_PREF, false);
+        grid = icon(header, getContext().getString(R.string.edit_snap_grid), R.drawable.ic_snap_grid, () -> {
+            snap = !snap;
+            prefs.edit().putBoolean(GRID_PREF, snap).apply();
+            updateGrid();
+            preview.invalidate();
+        });
+        updateGrid();
         reset = icon(header, getContext().getString(R.string.controls_reset_layout), R.drawable.ic_restore, () -> {
             if (handleMode) {
                 if (landscape) draft.gameHandleLandscape = null; else draft.gameHandlePortrait = null;
@@ -142,7 +155,9 @@ public final class TouchLayoutEditor extends Dialog {
             modern.primary(doneButton);
             doneButton.setFocusable(true);
             doneButton.setOnClickListener(v -> apply.run());
-            header.addView(doneButton, new LinearLayout.LayoutParams(-2, dp(48)));
+            LinearLayout.LayoutParams doneParams = new LinearLayout.LayoutParams(-2, dp(48));
+            doneParams.setMarginStart(dp(4));
+            header.addView(doneButton, doneParams);
         }
         root.addView(header, new LinearLayout.LayoutParams(-1, -2));
         tabs = new LinearLayout(getContext());
@@ -240,7 +255,15 @@ public final class TouchLayoutEditor extends Dialog {
         }
         return super.dispatchKeyEvent(event);
     }
+    private void updateGrid() {
+        grid.setSelected(snap);
+        String state = getContext().getString(snap ? R.string.edit_on : R.string.edit_off);
+        androidx.core.view.ViewCompat.setStateDescription(grid, state);
+        grid.setTooltipText(grid.getContentDescription() + " · " + state);
+    }
+
     private void buildControls() {
+        grid.setVisibility(tab == 3 ? View.GONE : View.VISIBLE);
         int scroll = settings.getScrollY();
         settings.post(() -> settings.scrollTo(0, scroll));
         controls.removeAllViews();
@@ -579,10 +602,10 @@ public final class TouchLayoutEditor extends Dialog {
     }
     private void addMoveButtons() {
         LinearLayout move = new LinearLayout(getContext()); move.setGravity(Gravity.CENTER);
-        icon(move,getContext().getString(R.string.controls_move_left),androidx.appcompat.R.drawable.abc_ic_ab_back_material,()->move(-8,0));
-        icon(move,getContext().getString(R.string.controls_move_up),R.drawable.ic_arrow_up,()->move(0,-8));
-        icon(move,getContext().getString(R.string.controls_move_down),R.drawable.ic_arrow_down,()->move(0,8));
-        icon(move,getContext().getString(R.string.controls_move_right),androidx.appcompat.R.drawable.abc_ic_ab_back_material,()->move(8,0));
+        icon(move,getContext().getString(R.string.controls_move_left),androidx.appcompat.R.drawable.abc_ic_ab_back_material,()->nudge(-1,0));
+        icon(move,getContext().getString(R.string.controls_move_up),R.drawable.ic_arrow_up,()->nudge(0,-1));
+        icon(move,getContext().getString(R.string.controls_move_down),R.drawable.ic_arrow_down,()->nudge(0,1));
+        icon(move,getContext().getString(R.string.controls_move_right),androidx.appcompat.R.drawable.abc_ic_ab_back_material,()->nudge(1,0));
         ((ImageButton) move.getChildAt(3)).setRotation(180);
         controls.addView(move);
     }
@@ -700,6 +723,28 @@ public final class TouchLayoutEditor extends Dialog {
         addMoveButtons();
     }
 
+    private RectF selectedBounds() {
+        if (handleMode) return preview.handleBounds();
+        if (tab == 4 || tab == 1 && individual) {
+            String id = tab == 4 ? selectedExtra : geometryKey;
+            for (TouchDeck.Key key : preview.deck.getKeys()) if (key.id.equals(id)) return key.bounds;
+            return null;
+        }
+        return preview.deck.groupBounds(selected);
+    }
+
+    private void nudge(int dx, int dy) {
+        RectF b = snap ? selectedBounds() : null;
+        if (b == null) move(dx * FREE_NUDGE, dy * FREE_NUDGE);
+        else move(gridDelta(b.centerX(), dx), gridDelta(b.centerY(), dy));
+    }
+
+    // An off-grid button advances to the next line in the requested direction.
+    private static float gridDelta(float center, int direction) {
+        if (direction == 0) return 0;
+        return direction * (float) (Math.floor(direction * center / STEP + .001) + 1) * STEP - center;
+    }
+
     private void move(float x,float y) {
         if (handleMode) GameHandlePlacement.move(draft, landscape, preview.safeArea(), 48, x, y);
         else if (tab == 1 && individual && geometryKey != null) preview.deck.moveButton(geometryKey, x, y);
@@ -779,6 +824,9 @@ public final class TouchLayoutEditor extends Dialog {
         final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
         final TouchDeck deck;
         float zoom=1, offsetX,offsetY,lastX,lastY;
+        private float grabX, grabY;
+        private boolean dragging;
+        private final int slop = android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop();
         int pointer=-1;
         Preview(Context context) {
             super(context); setContentDescription(getContext().getString(R.string.controls_touch_preview));
@@ -796,6 +844,33 @@ public final class TouchLayoutEditor extends Dialog {
             return (landscape ? Math.min(metrics.widthPixels,metrics.heightPixels) : Math.max(metrics.widthPixels,metrics.heightPixels))/metrics.density;
         }
         void rebuild() { deck.setTheme(getContext()); deck.layout(logicalWidth(),logicalHeight()); invalidate(); }
+        private float[] gridDots;
+        private int columns, rows;
+
+        private void drawGrid(Canvas canvas, float width, float height) {
+            int cols = (int) Math.ceil(width / STEP) - 1;
+            int lines = (int) Math.ceil(height / STEP) - 1;
+            if (cols <= 0 || lines <= 0) return;
+            if (columns != cols || rows != lines) {
+                columns = cols;
+                rows = lines;
+                gridDots = new float[2 * cols * lines];
+                int i = 0;
+                for (int y = 1; y <= lines; y++) for (int x = 1; x <= cols; x++) {
+                    gridDots[i++] = x * STEP;
+                    gridDots[i++] = y * STEP;
+                }
+            }
+            // The deck paints its own background outside the game area.
+            canvas.save();
+            for (TouchDeck.Key key : deck.getKeys()) canvas.clipOutRect(key.bounds);
+            paint.setColor(color(R.color.text_primary));
+            paint.setAlpha(86);
+            paint.setStrokeWidth(Math.min(STEP / 4f, Math.max(1.5f, dp(1)) / zoom));
+            canvas.drawPoints(gridDots, paint);
+            canvas.restore();
+        }
+
         private RectF safeArea() { return new RectF(0, 0, logicalWidth(), logicalHeight()); }
         private RectF handleBounds() { return GameHandlePlacement.bounds(draft, landscape, safeArea(), 48); }
         @Override protected void onSizeChanged(int w,int h,int oldw,int oldh) { super.onSizeChanged(w,h,oldw,oldh); rebuild(); }
@@ -814,6 +889,7 @@ public final class TouchLayoutEditor extends Dialog {
                         game.centerX()+dx, game.centerY()+dy), null);
             } else canvas.drawText("AbyssME",game.centerX(),game.centerY(),paint);
             deck.draw(canvas);
+            if (snap && tab != 3) drawGrid(canvas, w, h);
             if (handleMode) {
                 RectF handle = handleBounds();
                 android.graphics.drawable.Drawable icon = getContext().getDrawable(R.drawable.ic_arrow_down).mutate();
@@ -835,33 +911,71 @@ public final class TouchLayoutEditor extends Dialog {
             } else if (!handleMode && tab == 3) {
                 for (TouchDeck.Key key : deck.getKeys()) if (selectedButton.equals(key.id)) canvas.drawRoundRect(key.bounds,5,5,paint);
             } else canvas.drawRoundRect(handleMode ? handleBounds() : deck.groupBounds(selected),5,5,paint);
+            if (snap && dragging) {
+                RectF b = selectedBounds();
+                if (b != null) {
+                    paint.setAlpha(200);
+                    canvas.drawLine(0, b.centerY(), w, b.centerY(), paint);
+                    canvas.drawLine(b.centerX(), 0, b.centerX(), h, paint);
+                }
+            }
             paint.setStyle(Paint.Style.FILL);
             canvas.restore();
         }
+        private void beginDrag(MotionEvent event, float x, float y) {
+            RectF b = selectedBounds();
+            if (b == null) return;
+            pointer = event.getPointerId(0);
+            dragging = false;
+            lastX = x;
+            lastY = y;
+            grabX = x - b.centerX();
+            grabY = y - b.centerY();
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+
+        private void dragTo(float x, float y) {
+            if (!snap) {
+                move(x - lastX, y - lastY);
+                lastX = x;
+                lastY = y;
+                return;
+            }
+            if (!dragging && Math.hypot(x - lastX, y - lastY) * zoom <= slop) return;
+            RectF b = selectedBounds();
+            if (b == null) return;
+            // Quantize the absolute center. Small motion events must accumulate.
+            float dx = Math.round((x - grabX) / STEP) * STEP - b.centerX();
+            float dy = Math.round((y - grabY) / STEP) * STEP - b.centerY();
+            if (!dragging) invalidate();
+            dragging = true;
+            if (Math.abs(dx) > .001f || Math.abs(dy) > .001f) move(dx, dy);
+        }
+
         @Override public boolean onTouchEvent(MotionEvent event) {
             int index=event.findPointerIndex(pointer);
             if(event.getActionMasked()==MotionEvent.ACTION_DOWN) {
                 float x=(event.getX()-offsetX)/zoom,y=(event.getY()-offsetY)/zoom;
                 if (handleMode) {
                     if (!handleBounds().contains(x, y)) return false;
-                    pointer = event.getPointerId(0); lastX = x; lastY = y;
-                    getParent().requestDisallowInterceptTouchEvent(true); return true;
+                    beginDrag(event, x, y);
+                    return true;
                 }
                 if (tab == 1 && individual) {
                     java.util.List<TouchDeck.Key> keys = deck.getKeys();
                     for (int i = keys.size()-1; i >= 0; i--) {
                         TouchDeck.Key key = keys.get(i);
                         if (key.isExtra() || !key.bounds.contains(x,y)) continue;
-                        geometryKey=key.id; pointer=event.getPointerId(0); lastX=x; lastY=y;
-                        buildControls(); invalidate(); getParent().requestDisallowInterceptTouchEvent(true); break;
+                        geometryKey=key.id; beginDrag(event, x, y);
+                        buildControls(); invalidate(); break;
                     }
                     return true;
                 }
                 if (tab == 4) {
                     java.util.List<TouchDeck.Key> keys=deck.getKeys();
                     for(int i=keys.size()-1;i>=0;i--) { TouchDeck.Key key=keys.get(i);
-                        if(key.isExtra() && key.bounds.contains(x,y)) {selectedExtra=key.id;pointer=event.getPointerId(0);lastX=x;lastY=y;
-                            buildControls();invalidate();getParent().requestDisallowInterceptTouchEvent(true);return true;}
+                        if(key.isExtra() && key.bounds.contains(x,y)) {selectedExtra=key.id;beginDrag(event, x, y);
+                            buildControls();invalidate();return true;}
                     } return true;
                 }
                 if (tab == 3) {
@@ -874,19 +988,23 @@ public final class TouchLayoutEditor extends Dialog {
                 }
                 for(int i=0;i<deck.groupCount();i++) if(deck.groupBounds(i).contains(x,y)) {
                     boolean changed=selected!=i;
-                    selected=i; pointer=event.getPointerId(0); lastX=x; lastY=y;
+                    selected=i; beginDrag(event, x, y);
                     if(changed && tab==1) buildControls(); else updateScale();
                     invalidate();
-                    getParent().requestDisallowInterceptTouchEvent(true); return true;
+                    return true;
                 }
                 return false;
             }
             if(event.getActionMasked()==MotionEvent.ACTION_MOVE && index>=0) {
                 float x=(event.getX(index)-offsetX)/zoom,y=(event.getY(index)-offsetY)/zoom;
-                move(x-lastX,y-lastY); lastX=x; lastY=y; return true;
+                dragTo(x, y); return true;
             }
             if(event.getActionMasked()==MotionEvent.ACTION_UP || event.getActionMasked()==MotionEvent.ACTION_CANCEL
                     || event.getActionMasked()==MotionEvent.ACTION_POINTER_UP && event.getPointerId(event.getActionIndex())==pointer) {
+                if (snap && index >= 0 && event.getActionMasked() != MotionEvent.ACTION_CANCEL)
+                    dragTo((event.getX(index)-offsetX)/zoom, (event.getY(index)-offsetY)/zoom);
+                dragging = false;
+                invalidate();
                 pointer=-1; getParent().requestDisallowInterceptTouchEvent(false); performClick(); return true;
             }
             return pointer>=0;

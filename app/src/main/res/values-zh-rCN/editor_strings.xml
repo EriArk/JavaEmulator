@@ -13,6 +13,7 @@
     <string name="edit_direction">方向控制</string>
     <string name="edit_round">圆形摇杆</string>
     <string name="edit_virtual_right">右虚拟摇杆</string>
+    <string name="edit_snap_grid">对齐网格</string>
     <string name="edit_off">关</string>
     <string name="edit_on">开</string>
     <string name="edit_target">调整对象</string>

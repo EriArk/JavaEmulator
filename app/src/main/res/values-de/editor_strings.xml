@@ -13,6 +13,7 @@
     <string name="edit_direction">Richtungssteuerung</string>
     <string name="edit_round">Runder Joystick</string>
     <string name="edit_virtual_right">Rechter virtueller Stick</string>
+    <string name="edit_snap_grid">Am Raster ausrichten</string>
     <string name="edit_off">Aus</string>
     <string name="edit_on">Ein</string>
     <string name="edit_target">Anpassen</string>

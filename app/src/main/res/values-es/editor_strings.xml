@@ -13,6 +13,7 @@
     <string name="edit_direction">Control de dirección</string>
     <string name="edit_round">Palanca circular</string>
     <string name="edit_virtual_right">Palanca virtual derecha</string>
+    <string name="edit_snap_grid">Ajustar a la cuadrícula</string>
     <string name="edit_off">Desactivado</string>
     <string name="edit_on">Activado</string>
     <string name="edit_target">Ajustar</string>

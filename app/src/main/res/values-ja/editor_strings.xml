@@ -13,6 +13,7 @@
     <string name="edit_direction">方向操作</string>
     <string name="edit_round">円形スティック</string>
     <string name="edit_virtual_right">右仮想スティック</string>
+    <string name="edit_snap_grid">グリッドに吸着</string>
     <string name="edit_off">オフ</string>
     <string name="edit_on">オン</string>
     <string name="edit_target">調整対象</string>

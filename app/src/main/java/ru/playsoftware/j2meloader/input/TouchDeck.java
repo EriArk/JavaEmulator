@@ -52,6 +52,7 @@ public final class TouchDeck {
         public final String id;
         private final int[] defaults;
         private int alpha = 100;
+        private float baseX, baseY;
         public boolean isExtra() { return id.startsWith("extra:"); }
         Key(RectF bounds, String label, String id, int[] defaults, int[] codes) {
             this.bounds = bounds; this.label = label; this.id = id;
@@ -320,16 +321,30 @@ public final class TouchDeck {
     public void moveButton(String id, float dx, float dy) {
         if (width <= 0 || height <= 0) return;
         ButtonGeometry g = geometry(id);
-        g.x = TouchPlacement.bounded(g.x + dx / width, -1, 1, 0);
-        g.y = TouchPlacement.bounded(g.y + dy / height, -1, 1, 0);
+        // Start from the visible center even when an earlier move hit a screen edge.
+        if (g.hidden) {
+            g.x = TouchPlacement.bounded(g.x + dx / width, -1, 1, 0);
+            g.y = TouchPlacement.bounded(g.y + dy / height, -1, 1, 0);
+            return;
+        }
+        for (Key key : keys) if (key.id.equals(id)) {
+            RectF b = key.bounds;
+            float x = TouchPlacement.bounded(b.centerX() + dx, b.width()/2, width - b.width()/2, b.centerX());
+            float y = TouchPlacement.bounded(b.centerY() + dy, b.height()/2, height - b.height()/2, b.centerY());
+            g.x = (x - key.baseX) / width;
+            g.y = (y - key.baseY) / height;
+            break;
+        }
         layout(width, height);
     }
     private void applyButtonGeometry() {
         editableKeys.clear();
         editableKeys.addAll(keys);
         adjustedDirections = false;
-        if (settings.buttonGeometry == null) return;
         for (Key key : editableKeys) {
+            key.baseX = key.bounds.centerX();
+            key.baseY = key.bounds.centerY();
+            if (settings.buttonGeometry == null) continue;
             ButtonGeometry g = settings.buttonGeometry.get(geometryId(key.id));
             if (g == null || !g.valid()) continue;
             key.alpha = TouchAppearance.opacity(themeContext, g.opacity > 0 ? g.opacity : 100);

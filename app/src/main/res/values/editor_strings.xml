@@ -4,6 +4,7 @@
     <string name="edit_direction">Direction control</string>
     <string name="edit_round">Circular joystick</string>
     <string name="edit_virtual_right">Right virtual stick</string>
+    <string name="edit_snap_grid">Snap to grid</string>
     <string name="edit_off">Off</string>
     <string name="edit_on">On</string>
     <string name="edit_target">Adjust</string>

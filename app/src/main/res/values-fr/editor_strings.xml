@@ -13,6 +13,7 @@
     <string name="edit_direction">Commande de direction</string>
     <string name="edit_round">Joystick circulaire</string>
     <string name="edit_virtual_right">Stick virtuel droit</string>
+    <string name="edit_snap_grid">Aligner sur la grille</string>
     <string name="edit_off">Désactivé</string>
     <string name="edit_on">Activé</string>
     <string name="edit_target">Modifier</string>

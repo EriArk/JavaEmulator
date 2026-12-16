@@ -13,6 +13,7 @@
     <string name="edit_direction">Controle de direção</string>
     <string name="edit_round">Analógico circular</string>
     <string name="edit_virtual_right">Analógico virtual direito</string>
+    <string name="edit_snap_grid">Alinhar à grade</string>
     <string name="edit_off">Desligado</string>
     <string name="edit_on">Ligado</string>
     <string name="edit_target">Ajustar</string>
