@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-16 — AbyssME 1.0.0 RC 7
+
+- **Released.** Align touch controls with a 16 dp grid and visible guides. The editor remembers the toggle. With snapping off, dragging is free and arrow adjustments use 8 dp steps.
+- **Fixed.** Dragged buttons move away from the screen edge as soon as you reverse direction.
+- **Distribution.** Both public APKs and the separate tester use build 350. [Release notes](docs/releases/v1.0.0-rc.7.md) · [Upgrade checks](docs/checks/2026-12-16-rc7.md)
+
 ## 2026-12-16 — AbyssME 1.0.0 RC 6
 
 - **Released.** Optional daily checks can alert you through Android when a compatible build becomes available. Tap to review the update in Archive.

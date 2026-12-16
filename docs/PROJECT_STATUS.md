@@ -16,11 +16,17 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## 1.0.0 RC 7 (2026-12-16)
+
+**[GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.7).** Build 350 adds optional [16 dp snapping](checks/2026-12-16-touch-grid.md) to the shared touch layout editor. Tap the grid icon beside Done to enable it. Existing controls stay in place until moved. The legacy keypad retains its own editor.
+
+**Availability.** Signed catalogue revision 21 offers public ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The existing private shares serve the separate 90-platform ARM64 tester and signed revision 17. [Upgrade checks and limits](checks/2026-12-16-rc7.md)
+
 ## 1.0.0 RC 6 (2026-12-16)
 
 **[GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.6).** Build 348 extends menu backgrounds around the camera cutout and keeps controls clear. Optional daily checks can send one Android notification per compatible new build. Tap to review the offer in Archive. Download and installation still require confirmation.
 
-**Availability.** Public catalogue revision 20 offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The existing private shares serve the separate 90-platform ARM64 tester and signed revision 15. [Checks and limits](checks/2026-12-16-rc6.md)
+**Availability.** Public catalogue revision 20 offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The RC 6 tester shipped with signed revision 15. [Checks and limits](checks/2026-12-16-rc6.md)
 
 ## 1.0.0 RC 5 (2026-12-15)
 

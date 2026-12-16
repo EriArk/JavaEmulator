@@ -2,7 +2,7 @@
 
 ## Availability
 
-Local combined Android build for verification. The public downloads, distributed tester and update feeds are unchanged. The build uses the existing tester identity and version code 349. No new version was published.
+These pre-release checks used a local combined build with version code 349. The feature shipped in [RC 7, build 350](2026-12-16-rc7.md).
 
 ## Behavior
 
@@ -26,4 +26,4 @@ Updated the existing combined tester in place. Both grid tests passed on the dev
 
 The grid spacing increased from 8 to 16 dp. Free-mode arrows retain their 8 dp step. The off-center drag test now ends 6 dp from the target on each axis so an 8 dp grid would fail it.
 
-Both focused tests passed on Retroid and on the same three API 30 emulator layouts. Inspected the rendered editor in all four cases. After the in-place Retroid update the 93 game entries, 196 data hashes and 187 configuration hashes matched. Removed the temporary instrumentation. Signed local build and captures are in `build/test-runs/20261216-191415-_wfovo87` under `artifacts` and `evidence/grid`. The previous 21-test suite was not repeated for the spacing adjustment. No distribution changes.
+Both focused tests passed on Retroid and on the same three API 30 emulator layouts. Inspected the rendered editor in all four cases. After the in-place Retroid update the 93 game entries, 196 data hashes and 187 configuration hashes matched. Removed the temporary instrumentation. Signed local build and captures are in `build/test-runs/20261216-191415-_wfovo87` under `artifacts` and `evidence/grid`. The previous 21-test suite was not repeated for the spacing adjustment. The spacing test itself did not update the feeds.
