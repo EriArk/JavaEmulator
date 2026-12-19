@@ -12,7 +12,7 @@ Explore the history of Java phones, early smartphones, Japanese carrier games, p
 | Public ARM64 | Combined ARM64 tester | Development roadmap |
 | :---: | :---: | :---: |
 | **59 platforms** | **90 platforms** | **96 planned platforms** |
-| 1.0.0 RC 9 | Experimental development build | 6 remaining |
+| 1.0.0 RC 10 | Experimental development build | 6 remaining |
 <!-- release-summary:end -->
 
 <p align="center">
@@ -29,21 +29,21 @@ Explore the history of Java phones, early smartphones, Japanese carrier games, p
 
 ## Download
 
-**AbyssME 1.0.0 RC 9** — the ninth release candidate for 1.0. Android 10 or newer is required.
+**AbyssME 1.0.0 RC 10** — the tenth release candidate for 1.0. Android 10 or newer is required.
 
 | Edition | Included platforms | Archive titles compatible with edition | Download |
 | --- | --- | ---: | --- |
-| Public ARM64 | 59 | 39 | [ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.9/AbyssME-1.0.0-rc.9.apk) |
-| Public ARMv7 | Java ME and Mophun | 3 | [ARMv7 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.9/AbyssME-1.0.0-rc.9-armv7.apk) |
+| Public ARM64 | 59 | 39 | [ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.10/AbyssME-1.0.0-rc.10.apk) |
+| Public ARMv7 | Java ME and Mophun | 3 | [ARMv7 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.10/AbyssME-1.0.0-rc.10-armv7.apk) |
 | Combined tester | 90 | 45 | [Join Discord for the tester](https://abysstail.art/discord) |
 
 The public ARM64 APK requires 64-bit ARM support; ARMv7 requires 32-bit ARM support. The **90-platform experimental tester is distributed separately through Discord**, not through the public GitHub release or website download buttons. Some additional engines still need compatibility, stability or redistribution work.
 
-Already using public RC 8? Open **Archive → ⋮ → App updates → Check now**, or install the matching official APK over the existing installation. Android requires confirmation. Back up your library and saves before updating.
+Already using public RC 9? Open **Archive → ⋮ → App updates → Check now**, or install the matching official APK over the existing installation. Android requires confirmation. Back up your library and saves before updating.
 
 Since RC 6, you can enable **Check daily and notify me** under **App updates** to receive an Android notification for future compatible builds. On Android 13 and newer, allow notifications when prompted.
 
-[Release notes](docs/releases/v1.0.0-rc.9.md) · [Release verification](docs/checks/2026-12-19-rc9.md) · [APK checksums](docs/releases/v1.0.0-rc.9/SHA256SUMS) · [Changelog](CHANGELOG.md)
+[Release notes](docs/releases/v1.0.0-rc.10.md) · [Release verification](docs/checks/2026-12-19-rc10.md) · [APK checksums](docs/releases/v1.0.0-rc.10/SHA256SUMS) · [Changelog](CHANGELOG.md)
 
 ## Explore the Museum
 
@@ -211,7 +211,7 @@ For developers, the ordinary debug build includes Java ME and Mophun:
 ./gradlew :app:assembleFdroidDebug
 ```
 
-Combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. Use the [release build instructions](docs/releases/v1.0.0-rc.9.md#build-materials), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation guide](engines/symbian/DISTRIBUTION.md). A compiled module or local probe is not a released engine.
+Combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. Use the [release build instructions](docs/releases/v1.0.0-rc.10.md#build-materials), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation guide](engines/symbian/DISTRIBUTION.md). A compiled module or local probe is not a released engine.
 
 ## Credits and licensing
 

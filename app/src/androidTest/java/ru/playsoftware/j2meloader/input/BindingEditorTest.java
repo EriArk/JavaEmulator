@@ -116,10 +116,10 @@ public class BindingEditorTest {
 
     @Test public void mappingAndZonesFitLocalizedLayouts() {
         try (ActivityScenario<MainActivity> page = ActivityScenario.launch(MainActivity.class)) {
-            page.onActivity(host -> {
-                if (ModernPopup.forContext(host) == null) return;
-                Bitmap game = Bitmap.createBitmap(240,320, Bitmap.Config.RGB_565);
-                for (String tag : new String[]{"en","ru","de","fr","es","pt-BR","ja","zh-CN"}) {
+            for (String tag : new String[]{"en","ru","de","fr","es","pt-BR","ja","zh-CN"}) {
+                page.onActivity(host -> {
+                    if (ModernPopup.forContext(host) == null) return;
+                    Bitmap game = Bitmap.createBitmap(240,320, Bitmap.Config.RGB_565);
                     Configuration cfg = new Configuration(host.getResources().getConfiguration());
                     cfg.setLocale(Locale.forLanguageTag(tag));
                     cfg.fontScale = 1.25f;
@@ -142,8 +142,8 @@ public class BindingEditorTest {
                             }
                         }
                     } finally { zones.dismiss(); mapper.dismiss(); }
-                }
-            });
+                });
+            }
         }
     }
 }

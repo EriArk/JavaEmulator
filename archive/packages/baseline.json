@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 23,
+  "version": 24,
   "games": [
     {
       "id": "netpress.sudoku-j2me",
@@ -1649,26 +1649,26 @@
       "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
       "abi": "arm64-v8a",
       "minSdk": 29,
-      "versionCode": 352,
-      "version": "1.0.0-rc.9",
+      "versionCode": 353,
+      "version": "1.0.0-rc.10",
       "channel": "public",
-      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.9/AbyssME-1.0.0-rc.9.apk",
-      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.9",
-      "size": 157678362,
-      "sha256": "e2e45333646cf449d41b2b98ffac176ba3e1224527cb840a5aa1e253937f425d"
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.10/AbyssME-1.0.0-rc.10.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.10",
+      "size": 157702938,
+      "sha256": "8cf2c19a0df3423f442d5463db568b1c85b6699ef9f89375c7c95118beea39e8"
     },
     {
       "package": "io.github.eriark.abyssme",
       "certificate": "722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f",
       "abi": "armeabi-v7a",
       "minSdk": 29,
-      "versionCode": 352,
-      "version": "1.0.0-rc.9",
+      "versionCode": 353,
+      "version": "1.0.0-rc.10",
       "channel": "public",
-      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.9/AbyssME-1.0.0-rc.9-armv7.apk",
-      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.9",
-      "size": 23968720,
-      "sha256": "dd2a8ca647dc26e7d3b64f71ccf50bbae84c59c6dca1525d588410f590dcdc6b"
+      "url": "https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.10/AbyssME-1.0.0-rc.10-armv7.apk",
+      "notes": "https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.10",
+      "size": 23993296,
+      "sha256": "20fd4b1a4148d7df0bb8f5624da3e4ab95b405b1ba5fba6f5c8eac8d22f7f6d6"
     }
   ],
   "systemResources": [

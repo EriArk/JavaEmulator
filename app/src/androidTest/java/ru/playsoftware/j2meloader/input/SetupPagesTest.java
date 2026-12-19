@@ -56,9 +56,9 @@ public class SetupPagesTest {
         java.io.File app = new java.io.File(dir,"converted/game");
         assertTrue(app.mkdirs());
         try (ActivityScenario<MainActivity> page = ActivityScenario.launch(MainActivity.class)) {
-            page.onActivity(host -> {
-                if (ModernPopup.forContext(host) == null) return;
-                for (String tag : new String[]{"en","ru","de","fr","es","pt-BR","ja","zh-CN"}) {
+            for (String tag : new String[]{"en","ru","de","fr","es","pt-BR","ja","zh-CN"}) {
+                page.onActivity(host -> {
+                    if (ModernPopup.forContext(host) == null) return;
                     Configuration cfg = new Configuration(host.getResources().getConfiguration());
                     cfg.setLocale(Locale.forLanguageTag(tag));
                     cfg.fontScale = 1.25f;
@@ -117,8 +117,8 @@ public class SetupPagesTest {
                         }
                         assertEquals(3,calls[0]);
                     } finally { menu.dismiss(); }
-                }
-            });
+                });
+            }
         } finally {
             try (java.util.stream.Stream<java.nio.file.Path> paths = java.nio.file.Files.walk(dir.toPath())) {
                 paths.sorted(java.util.Comparator.reverseOrder()).forEach(p -> p.toFile().delete());
@@ -128,9 +128,9 @@ public class SetupPagesTest {
 
     @Test public void controlsKeepDraftAcrossPages() {
         try (ActivityScenario<MainActivity> page = ActivityScenario.launch(MainActivity.class)) {
-            page.onActivity(host -> {
-                if (ModernPopup.forContext(host) == null) return;
-                for (String tag : new String[]{"en","ru","de","fr","es","pt-BR","ja","zh-CN"}) {
+            for (String tag : new String[]{"en","ru","de","fr","es","pt-BR","ja","zh-CN"}) {
+                page.onActivity(host -> {
+                    if (ModernPopup.forContext(host) == null) return;
                     Configuration cfg = new Configuration(host.getResources().getConfiguration());
                     cfg.setLocale(Locale.forLanguageTag(tag));
                     cfg.fontScale = 1.25f;
@@ -167,8 +167,8 @@ public class SetupPagesTest {
                         }
                         assertEquals(3, previews[0]);
                     } finally { menu.dismiss(); }
-                }
-            });
+                });
+            }
         }
     }
 

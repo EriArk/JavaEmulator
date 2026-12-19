@@ -227,7 +227,7 @@ Legacy layouts](SHARED_PROFILES.md#touch-layout-templates).
 1. Start the game, open its **Game menu** and select **Controls**. You can also open a game's **Controls** settings from its library actions.
 2. Under **Touch layout**, select **Phone** or **Gamepad**. Java games also retain an older **Legacy** option.
 3. Under **On-screen buttons**, choose **Auto**, **Always** or **Off** as needed.
-4. In the local build for [#190](checks/2026-12-19-game-edits.md), choose **Save**. In RC 9, use **Try changes / Try in game**, then **Keep** to save. If something feels wrong, choose **Undo** or leave the preview unconfirmed.
+4. In [RC 10](checks/2026-12-19-rc10.md), choose **Save**. In RC 9, use **Try changes / Try in game**, then **Keep** to save. If something feels wrong, choose **Undo** or leave the preview unconfirmed.
 
 **Phone layout** provides the familiar 0–9, `*`, `#`, arrow/OK and soft keys. It can use **Separate** (controls in their own space) or **Overlay** (buttons over the game picture). Separate is a good starting point if buttons cover the game.
 
@@ -239,7 +239,7 @@ Legacy layouts](SHARED_PROFILES.md#touch-layout-templates).
 
 **Snap to grid (RC 7).** Tap the grid icon in the layout editor to align button centers on a 16 dp grid. Drag a button until the guides line up with another button. The arrows move to the next grid line along one axis. Tap the icon again for free movement. The editor remembers this choice. Switching the grid on leaves existing positions alone.
 
-**Local build for #190.** From the Library, open the game’s **Controls**.
+**RC 10.** From the Library, open the game’s **Controls**.
 Pick the layout above **Edit touch layout**, move a button and tap **Save**.
 This writes the layout for that game and returns to Controls. The game stays
 closed. From the pause dock, **Layout → Save** resumes play. Other pending
@@ -284,7 +284,7 @@ The wrong-key symptom can also be caused by a phone-specific keyboard layout or 
 
 For games supporting pointer input, **Touch zones** uses a paused game frame. Choose the physical input, then tap the desired point. For a stick or **D-pad as joystick**, drag from the centre to set its reach. With a controller, choose **Position**, move the cursor with the D-pad, adjust stick radius with L1/R1 and press A to place or B to cancel placement. Undo restores the previous edit. Touch zones take priority over ordinary key assignments. Unbind the zone to restore the key.
 
-**Local build for #190.** Choose **Save** inside Gamepad or Touch zones. The quick shortcut resumes play. The same editors opened from Controls return there. A touch zone needs a game frame.
+**RC 10.** Choose **Save** inside Gamepad or Touch zones. The quick shortcut resumes play. The same editors opened from Controls return there. A touch zone needs a game frame.
 
 **RC 9.** **Done** from either pause shortcut starts a trial. Keep or undo the change in the game. Opening these editors from **Controls** instead returns to the settings draft.
 
@@ -320,7 +320,7 @@ Please report **exactly which button you press and what the game does instead**,
 
 Open **Game menu → Display**. Try **Picture size**, rotation and orientation where supported. **Integer** scaling preserves whole-pixel enlargement for compatible engines. Some Java games also need the correct **phone resolution/profile** in **Advanced**; changing the simulated phone profile may require restarting the game. Keep/Undo lets you safely test supported display adjustments.
 
-In the local #190 build, **Display → Picture size** controls scaling.
+In RC 10, **Display → Picture size** controls scaling.
 **Phone resolution** changes the guest Java screen. To edit the default,
 search Settings for **phone resolution**. For one game, open Display from
 its card. In the live picture panel, select **Save** to keep the result

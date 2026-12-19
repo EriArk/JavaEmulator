@@ -18,11 +18,11 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## Per-game saving and settings navigation (2026-12-19)
 
-**Local development build only.** The shared game editors save a layout,
+**[1.0.0 RC 10](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.10) (build 353).** The shared game editors save a layout,
 controller mapping or touch zones directly. Modern Controls puts the layout
 selector next to the editor. Settings search adds direct profile destinations.
 [Scope and emulator checks](checks/2026-12-19-game-edits.md) distinguish these
-changes from the RC 9 workflow. Issue #190 remains open.
+changes from the RC 9 workflow. See [release and upgrade checks](checks/2026-12-19-rc10.md). Issue #190 remains open.
 
 ## Reusable touch layouts (2026-12-19)
 
