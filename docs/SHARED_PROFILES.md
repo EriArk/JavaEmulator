@@ -11,7 +11,7 @@ build; install Beta 7 over the official app.
 ## Touch layout templates
 
 RC 8 introduced templates. Automatic platform detection and the preview fixes below
-are in the RC 9 candidate.
+are available in RC 9.
 
 To reuse a layout for one game, open **Controls → Touch control profiles → Use as template**.
 Choose a saved layout or **Import layout**. The editor opens on **Buttons**.

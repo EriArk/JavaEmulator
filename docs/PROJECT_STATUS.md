@@ -18,11 +18,11 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## Reusable touch layouts (2026-12-19)
 
-**RC 9 candidate (build 352).** Saved layouts now resolve their source before export,
+**[1.0.0 RC 9](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.9) (build 352).** Saved layouts now resolve their source before export,
 sharing, copying or use as a template. Uncertain cases prompt at the time of
 the action. The preview matches the game surface, density and keypad layer.
 [Measurements and test limits](checks/2026-12-19-touch-alignment.md).
-These fixes have not been distributed.
+[Release checks](checks/2026-12-19-rc9.md) cover the public APKs and separate tester update.
 
 **[1.0.0 RC 8](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.8).** [Issue #194](https://github.com/EriArk/JavaEmulator/issues/194) adds
 [editable copies and standalone layout exchange](SHARED_PROFILES.md#touch-layout-templates).

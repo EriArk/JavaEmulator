@@ -214,7 +214,7 @@ select **5** and **8**, then tap **Apply**. Drag **5+8** into place. Check the
 orange unassigned buttons before choosing **Done**.
 For a file from a friend, use **Settings → Global profiles → Touch controls →
 Import layout**. Save it under a new name. In RC 9,
-keep the original platform if prompted for an older layout. When comparing
+choose the original platform if prompted for an older layout. When comparing
 positions, match the game orientation, toolbar and keypad layer. [Sharing, compatible controls and
 Legacy layouts](SHARED_PROFILES.md#touch-layout-templates).
 

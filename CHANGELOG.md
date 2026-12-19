@@ -13,10 +13,10 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-19 — Touch layout templates
 
-- **RC 9 candidate (build 352).** Recognize saved control sets before sharing or
+- **[RC 9](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.9) (build 352).** Recognize saved control sets before sharing or
   copying layouts. Ask about the source only when it cannot be identified.
   Align the editor with the game surface, including compact and docked keypads.
-  [Android checks and measurements](docs/checks/2026-12-19-touch-alignment.md).
+  [Android checks and measurements](docs/checks/2026-12-19-touch-alignment.md) and [release verification](docs/checks/2026-12-19-rc9.md).
 
 - **[RC 8](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.8).** Choose the shape and behavior of an extra button,
   then tap the guest keys it should press together. The Modern preview supports
