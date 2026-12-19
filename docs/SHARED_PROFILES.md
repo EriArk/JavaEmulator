@@ -7,6 +7,60 @@ build; install Beta 7 over the official app.
 [Release verification](releases/v0.7.0-beta.7-checks.md).
 [Implementation checks](checks/2026-11-14-graphics-profiles.md).
 
+## Touch layout templates (local development build, December 19)
+
+To reuse a layout for one game, open **Controls → Touch control profiles → Use as template**.
+Choose a saved layout or **Import layout**. The editor opens on **Buttons**.
+Tap a control in the preview to pick its action, or select it from **On-screen button**
+and change **Sends**. Orange outlines and hollow circles indicate unassigned buttons.
+Use **123** to reach the numeric layer. Try both orientations in **Preview**.
+Use **Position → Single button** to move, resize or recover a hidden key.
+In the Modern editor, **Add control** opens shape and behavior options. Choose
+**Round**, **Square** or **Wide**, then **While pressed** or **Toggle**. Confirm
+and tap keys on the device diagram. Tap a selected key again to deselect it.
+**×** clears the selection. **Apply** creates one button. Cancel either prompt
+to discard the addition. Gamepad also offers left and right sticks.
+
+For example, hold a button mapped to **A + B** to press both keys. Releasing the
+button releases both unless another touch is holding one of them. In Toggle mode,
+tap once to hold and again to release. Cancelling input clears latched keys.
+Drag to reposition with the current snap setting. Hold a button to edit its
+properties. A short tap opens the diagram again. **Layouts** offers saved
+templates, import, export, sharing and saving a new profile. These operations
+use the editor draft. The Legacy keypad keeps its own editor.
+
+**Done** applies the copy to the game's draft. Confirm replacement when prompted.
+Cancel to retain the previous settings. Use the game's existing **Try**, **Keep** and
+**Undo** controls to test changes. **Base profile** still links a game to a shared
+profile. A template keeps that link and overrides the copied touch settings locally.
+Changes to the copy never edit the original or the other games using it.
+
+- **Export a game layout.** In **Touch control profiles**, choose **Export layout**
+  or **Share layout**. The file includes the current combination of inherited
+  values and game overrides. The full editor also offers both actions on **Layout**.
+- **Share a named layout.** Open **Settings → Global profiles → Touch controls**,
+  select a profile and choose **Templates and sharing**. Check **Source controls**,
+  especially on older profiles with multiple variants. Export, share or **Edit a copy**.
+- **Receive a layout.** Open the attachment with AbyssME where Android offers it,
+  or use **Import layout** in the same settings page. No installed game is required.
+  Inspect the preview and choose **Done** to name a new profile. Back returns to the
+  file options. **Save as new profile** saves the original. Duplicate names get a
+  suggested suffix and cannot overwrite an existing profile.
+
+The editor exports version 2 `.abysslayout` files and can import version 1.
+The size limit is 128 KiB. It carries one touch
+configuration, its source control set and bindings. It excludes games, paths, saves,
+physical controllers, vibration, video settings and other profiles. Sharing grants
+read access to a temporary copy. Import only files from sources you trust.
+
+Matching controls retain bindings. Across different sets, Gamepad keeps the layout
+with ambiguous actions unassigned. Check digital stick directions, both button
+layers and extra keys before playing. Native layouts use the target's controls
+and copy individual positions only for shared roles. An incompatible keypad can
+be saved separately. Legacy uses the Legacy editor. Changes in screen shape can
+still require manual adjustment, particularly near the Split layout breakpoint.
+[Verification and limits](checks/2026-12-19-touch-templates.md).
+
 ## Physical controller profiles (local source, November 16)
 
 An unreleased third category is available in **Settings → Physical controller
@@ -86,13 +140,15 @@ remain overrides; new games inherit both global defaults.
 
 ## Extra Gamepad buttons
 
-Open **Controls → Edit touch layout → Extra** with the Gamepad layout selected.
-Use **+ Add button**, choose its guest key, and drag it in the preview or use the
+Open **Controls → Edit touch layout → Extra**. The local development build
+also supports new buttons on Phone, Split and native layouts.
+Use **Add control**, choose the guest keys, and drag in the preview or use the
 movement arrows. Each button has its own label, opacity, size and position.
 Position and size are independent for portrait and landscape. Up to twelve
 buttons can coexist with the built-in controls, including in 123/Actions mode.
 
-Supported bindings are directions, OK/Fire, soft keys, digits 0–9, `*` and `#`.
+Phone controls include directions, OK/Fire, soft keys, digits 0–9, `*` and `#`.
+Other control sets use their own guest keys.
 Press/release/repeat and simultaneous touches share the existing guest input
 path. Layout rebuilds and cancellation release held keys. Extra buttons do not
 change physical-controller mappings or move the built-in controls.

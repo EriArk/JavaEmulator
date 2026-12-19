@@ -1,0 +1,205 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.config;
+
+import com.google.gson.JsonObject;
+import java.io.File;
+import java.util.*;
+import ru.playsoftware.j2meloader.input.*;
+import static ru.playsoftware.j2meloader.input.TouchDeck.*;
+import static ru.playsoftware.j2meloader.config.SharedProfiles.CONTROLS;
+
+/** A resolved snapshot, never an assignment to a shared profile. */
+public final class TouchTemplate {
+    static final String[] FIELDS = {"touchLayout","touchKeypadOverlay","touchSize","touchTheme",
+            "touchOpacity","touchPortraitReach","touchLandscapeReach","touchPlacements",
+            "touchGamepadMappings","extraTouchButtons","TouchVisibility","platformTouchMappings",
+            "compactGameBar","splitDpadLeft","touchLeftStick","touchRightStick","touchGamepadOverlay",
+            "touchLeftDeadZone","touchRightDeadZone","legacyKeypad","buttonGeometry",
+            "forcePhoneKeypad","minimalTouchStyle","dockGameBar","touchChords"};
+    public final String name, controlSet;
+    final ProfileModel source;
+
+    static String engine(PlatformControls controls) {
+        if (controls == null) return "phone";
+        for (String engine : SharedProfileDialog.ENGINES)
+            if (PlatformControls.forEngine(engine) == controls) return engine;
+        throw new IllegalArgumentException();
+    }
+
+    static JsonObject values(ProfileModel model) {
+        JsonObject all = CONTROLS.values(model), filtered = new JsonObject();
+        for (String key : FIELDS) filtered.add(key, all.get(key));
+        return filtered;
+    }
+
+    static boolean nativeKeys(ProfileModel p) {
+        return p.platformControls != null && !p.forcePhoneKeypad && Objects.equals(p.touchLayout, PHONE);
+    }
+
+    static String geometryPrefix(ProfileModel p) {
+        return p.touchLayout + ":" + (nativeKeys(p) ? p.platformControls.slotPrefix() : "");
+    }
+
+    static boolean activeGeometry(ProfileModel p, String key) {
+        if (!(key.startsWith("tall:") || key.startsWith("wide:"))) return false;
+        String suffix = key.substring(5), prefix = geometryPrefix(p);
+        return suffix.startsWith(prefix) && (nativeKeys(p) || !suffix.substring(prefix.length()).startsWith("platform:"));
+    }
+
+    static boolean activeGroup(ProfileModel p, String key) {
+        String group = nativeKeys(p) ? "platform" : String.valueOf(p.touchLayout);
+        return key.matches("(portrait|landscape):" + group + ":[01](:overlay)?");
+    }
+
+    public TouchTemplate(String name, ProfileModel resolved) {
+        this.name = name.trim();
+        controlSet = engine(resolved.platformControls);
+        source = new ProfileModel();
+        CONTROLS.applyValues(source, values(resolved));
+        source.platformControls = resolved.platformControls;
+        source.touchVisibility = resolved.getTouchVisibility();
+        if (Objects.equals(source.touchLayout, LEGACY) || source.touchLayout == null &&
+                resolved.dir != null && new File(resolved.dir,Config.MIDLET_KEY_LAYOUT_FILE).isFile()) {
+            source.legacyKeypad = LegacyKeypadEditor.capture(ProfilesManager.copy(resolved));
+            source.touchLayout = SHARED_LEGACY;
+        }
+        if (source.touchLayout == null) source.touchLayout = PHONE;
+        if (!source.usesSharedKeypad()) source.legacyKeypad = null;
+        if (!nativeKeys(source)) source.platformTouchMappings = null;
+        else if (source.platformTouchMappings != null)
+            source.platformTouchMappings.keySet().removeIf(k -> !k.startsWith(source.platformControls.slotPrefix()));
+        if (source.buttonGeometry != null) source.buttonGeometry.keySet().removeIf(k -> !activeGeometry(source,k));
+        if (source.touchPlacements != null) source.touchPlacements.keySet().removeIf(k -> !activeGroup(source,k));
+        if (source.touchLayout != GAMEPAD && !nativeKeys(source) && source.extraTouchButtons != null) {
+            source.extraTouchButtons.removeIf(b -> b.shape == null || source.usesSharedKeypad());
+            if (source.extraTouchButtons.isEmpty()) source.extraTouchButtons = null;
+        }
+        if (source.touchChords != null)
+            source.touchChords.keySet().removeIf(slot -> !TouchChord.active(source,slot));
+        if (source.touchLayout != GAMEPAD && source.touchGamepadMappings != null)
+            source.touchGamepadMappings.keySet().removeIf(k -> !k.startsWith("literal:") || nativeKeys(source));
+    }
+
+    boolean compatible(ProfileModel target) { return source.platformControls == target.platformControls; }
+    static boolean keypad(ProfileModel p) { return p.platformControls == null || p.platformControls.phoneKeypad(); }
+
+    boolean supports(ProfileModel target) {
+        if (compatible(target) || source.touchLayout==GAMEPAD) return true;
+        if (nativeKeys(source)) return keypad(source)==keypad(target);
+        return keypad(target);
+    }
+
+    /** Copy only the active geometry variant. Never translate guest key numbers between engines. */
+    public ProfileModel draft(ProfileModel target) {
+        ProfileModel result = ProfilesManager.copy(target);
+        boolean same = compatible(target);
+        if (!supports(target)) throw new IllegalArgumentException("Incompatible keypad");
+        CONTROLS.applyValues(result, values(source));
+        if (!same) {
+            result.forcePhoneKeypad = false;
+            result.touchChords = null;
+            result.touchGamepadMappings = new HashMap<>();
+            result.platformTouchMappings = null;
+            if (result.touchLayout == GAMEPAD) {
+                for (String slot : TouchMappings.IDS) {
+                    if (slot.startsWith("action_") || slot.startsWith("soft_") || slot.equals("fire"))
+                        result.touchGamepadMappings.put(slot, ControllerInput.UNBOUND);
+                }
+                for (char digit : "0123456789*#".toCharArray())
+                    result.touchGamepadMappings.put("literal:" + (int)digit, ControllerInput.UNBOUND);
+                for (int code=-1;code>=-4;code--)
+                    if (result.platformControls != null && !result.platformControls.hasKey(code))
+                        result.touchGamepadMappings.put(TouchMappings.IDS[-code-1], ControllerInput.UNBOUND);
+            }
+            if (result.extraTouchButtons != null) for (ExtraTouchButton b : result.extraTouchButtons)
+                b.code = ControllerInput.UNBOUND;
+            // A shared group offset is meaningful on another native set. Individual buttons
+            // are portable only for common roles, never by the numeric label on a key.
+            if (nativeKeys(source) && nativeKeys(result)) {
+                // Keep target-only keys (e.g. a crank) in their existing positions.
+                result.buttonGeometry = target.buttonGeometry == null ? new HashMap<>() :
+                        new HashMap<>(target.buttonGeometry);
+                if (source.buttonGeometry != null) for (String id : source.buttonGeometry.keySet()) {
+                    String slot = id.substring(5 + geometryPrefix(source).length());
+                    String mapped = source.platformControls.equivalentSlot(slot, result.platformControls);
+                    if (mapped != null) result.buttonGeometry.put(id.substring(0,5) + geometryPrefix(result) + mapped,
+                            source.buttonGeometry.get(id));
+                }
+                result.platformTouchMappings = target.platformTouchMappings == null ? null :
+                        new HashMap<>(target.platformTouchMappings);
+            }
+        }
+        preserveOtherVariants(result, target);
+        return ProfilesManager.copy(result);
+    }
+
+    private void preserveOtherVariants(ProfileModel draft, ProfileModel target) {
+        if (!draft.usesSharedKeypad()) draft.legacyKeypad = target.legacyKeypad;
+        if (draft.touchLayout != GAMEPAD) {
+            if (!nativeKeys(draft) && target.extraTouchButtons != null) {
+                for (ExtraTouchButton button : target.extraTouchButtons) {
+                    if (button.shape != null && !draft.usesSharedKeypad()) continue;
+                    if (draft.extraTouchButtons == null) draft.extraTouchButtons = new ArrayList<>();
+                    if (draft.extraTouchButtons.size()<ExtraTouchButton.LIMIT &&
+                            draft.extraTouchButtons.stream().noneMatch(b -> b.id.equals(button.id)))
+                        draft.extraTouchButtons.add(button);
+                }
+            }
+            if (target.touchGamepadMappings != null) {
+                if (draft.touchGamepadMappings == null) draft.touchGamepadMappings = new HashMap<>();
+                target.touchGamepadMappings.forEach((k,v) -> {
+                    if (nativeKeys(draft) || !k.startsWith("literal:")) draft.touchGamepadMappings.put(k,v);
+                });
+            }
+        }
+        if (target.touchChords != null) {
+            if (draft.touchChords == null) draft.touchChords = new HashMap<>();
+            target.touchChords.forEach((key,value) -> {
+                if (!TouchChord.active(draft,key) && !key.startsWith("extra:") ||
+                        nativeKeys(draft) && draft.platformControls != null && key.startsWith(draft.platformControls.slotPrefix())
+                                && target.platformControls != null && target.platformControls != source.platformControls)
+                    draft.touchChords.put(key,value);
+            });
+        }
+        if (target.buttonGeometry != null) {
+            if (draft.buttonGeometry == null) draft.buttonGeometry = new HashMap<>();
+            Set<String> present = new HashSet<>();
+            for (String key : draft.buttonGeometry.keySet())
+                if (activeGeometry(draft,key)) present.add(key.substring(0,5));
+            target.buttonGeometry.forEach((k,v) -> {
+                if (!activeGeometry(draft,k) || present.size()==1 && !present.contains(k.substring(0,5)))
+                    draft.buttonGeometry.put(k,v);
+            });
+        }
+        if (target.touchPlacements != null) {
+            if (draft.touchPlacements == null) draft.touchPlacements = new HashMap<>();
+            boolean portrait = draft.touchPlacements.keySet().stream().anyMatch(k -> k.startsWith("portrait:"));
+            boolean landscape = draft.touchPlacements.keySet().stream().anyMatch(k -> k.startsWith("landscape:"));
+            target.touchPlacements.forEach((k,v) -> {
+                if (!activeGroup(draft,k) || portrait != landscape && k.startsWith("portrait:") != portrait)
+                    draft.touchPlacements.put(k,v);
+            });
+        }
+        if (target.platformTouchMappings != null) {
+            if (draft.platformTouchMappings == null) draft.platformTouchMappings = new HashMap<>();
+            target.platformTouchMappings.forEach((k,v) -> {
+                if (!nativeKeys(draft) || !k.startsWith(draft.platformControls.slotPrefix())) draft.platformTouchMappings.put(k,v);
+            });
+        }
+    }
+
+    public static void apply(ProfileModel draft, ProfileModel target) {
+        // Pin even equal values so a later edit of the linked base cannot alter the copy.
+        CONTROLS.capture(target);
+        JsonObject copy = values(draft);
+        CONTROLS.applyValues(target,copy);
+        for (String field : FIELDS) {
+            if (field.equals("legacyKeypad") && !draft.usesSharedKeypad()
+                    || field.equals("platformTouchMappings") && !nativeKeys(draft)
+                    || field.equals("extraTouchButtons") && draft.usesSharedKeypad()
+                    || field.equals("touchGamepadMappings") && nativeKeys(draft)) continue;
+            target.sharedOverrides.add(field,copy.get(field).deepCopy());
+        }
+        CONTROLS.capture(target);
+    }
+}

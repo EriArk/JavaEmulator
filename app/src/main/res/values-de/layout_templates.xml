@@ -1,0 +1,34 @@
+<resources>
+    <string name="template_hint">Tippe eine Taste an. Orange bedeutet unbelegt.</string>
+    <string name="template_export">Layout exportieren</string>
+    <string name="template_import">Layout importieren</string>
+    <string name="template_use">Als Vorlage verwenden</string>
+    <string name="template_save">Als neues Profil speichern</string>
+    <string name="template_copy">Kopie bearbeiten</string>
+    <string name="template_share">Layout teilen</string>
+    <string name="template_options">Vorlagen und Teilen</string>
+    <string name="template_from">Steuerung · %1$s</string>
+    <string name="template_source">Quelltasten</string>
+    <string name="template_replace">Touch-Layout dieses Spiels ersetzen? Das Original bleibt erhalten.</string>
+    <string name="template_incompatible">Andere Tastatur. Original speichern oder andere Vorlage wählen.</string>
+    <string name="template_invalid">Layout nicht lesbar. Datei prüfen.</string>
+    <string name="template_version">Layoutversion nicht unterstützt</string>
+    <string name="template_storage">Kein Zugriff auf Layoutspeicher</string>
+    <string name="template_saved">Layout exportiert</string>
+    <string name="template_overlap">Tasten überlappen sich. Passe die Position an.</string>
+    <string name="template_adapt">Andere Steuerung. Prüfe die Belegung. Nur passende Tasten werden übernommen.</string>
+    <string name="template_overrides">Dieses Spiel hat eigene Einstellungen. Touchlayout durch diese Kopie ersetzen? Das Original bleibt erhalten.</string>
+    <string name="template_combo">Tastenkombination</string>
+    <string name="template_keys">Eine oder mehrere Tasten wählen</string>
+    <string name="template_apply">Anwenden</string>
+    <string name="template_add">Steuerelement hinzufügen</string>
+    <string name="template_round">Rund</string>
+    <string name="template_square">Quadratisch</string>
+    <string name="template_wide">Breit</string>
+    <string name="template_hold">Gedrückt halten</string>
+    <string name="template_toggle">Umschalten</string>
+    <string name="template_modify">Taste bearbeiten</string>
+    <string name="template_tip">Tippen zum Belegen · Ziehen zum Bewegen · Halten zum Bearbeiten</string>
+    <string name="template_layouts">Layouts</string>
+    <string name="template_limit">Maximal 12 Zusatztasten</string>
+</resources>

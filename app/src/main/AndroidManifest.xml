@@ -48,6 +48,27 @@
         tools:targetApi="r"
         tools:ignore="RtlEnabled">
         <activity android:name=".ui.GameAreaActivity" android:theme="@style/AppTheme.NoActionBar" android:exported="false" />
+        <provider android:name=".config.LayoutExchange$Provider"
+            android:authorities="${applicationId}.layouts" android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/layout_share_paths" />
+        </provider>
+        <activity android:name=".config.LayoutExchange$Receive" android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:theme="@style/AppTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.abyssme.layout+json" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*"
+                    android:pathPattern=".*\\.abysslayout" />
+            </intent-filter>
+        </activity>
         <provider android:name=".applist.UpdateFileProvider" android:authorities="${applicationId}.archiveUpdates" android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/archive_update_paths" />
         </provider>

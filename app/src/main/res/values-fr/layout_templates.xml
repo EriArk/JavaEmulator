@@ -1,0 +1,34 @@
+<resources>
+    <string name="template_hint">Touchez une touche pour l’attribuer. En orange, sans action.</string>
+    <string name="template_export">Exporter la disposition</string>
+    <string name="template_import">Importer une disposition</string>
+    <string name="template_use">Utiliser comme modèle</string>
+    <string name="template_save">Enregistrer un nouveau profil</string>
+    <string name="template_copy">Modifier une copie</string>
+    <string name="template_share">Partager la disposition</string>
+    <string name="template_options">Modèles et partage</string>
+    <string name="template_from">Commandes · %1$s</string>
+    <string name="template_source">Touches d’origine</string>
+    <string name="template_replace">Remplacer la disposition tactile de ce jeu ? L’original est conservé.</string>
+    <string name="template_incompatible">Clavier différent. Enregistrez l’original ou choisissez un autre modèle.</string>
+    <string name="template_invalid">Disposition illisible. Vérifiez le fichier.</string>
+    <string name="template_version">Version de disposition non prise en charge</string>
+    <string name="template_storage">Stockage inaccessible</string>
+    <string name="template_saved">Disposition exportée</string>
+    <string name="template_overlap">Des boutons se chevauchent. Ajustez leur position.</string>
+    <string name="template_adapt">Commandes différentes. Vérifiez les affectations. Seules les touches compatibles sont reprises.</string>
+    <string name="template_overrides">Ce jeu a ses propres réglages. Remplacer sa disposition tactile par cette copie ? Le profil original sera conservé.</string>
+    <string name="template_combo">Combinaison de touches</string>
+    <string name="template_keys">Choisissez une ou plusieurs touches</string>
+    <string name="template_apply">Appliquer</string>
+    <string name="template_add">Ajouter une commande</string>
+    <string name="template_round">Rond</string>
+    <string name="template_square">Carré</string>
+    <string name="template_wide">Large</string>
+    <string name="template_hold">Maintenir</string>
+    <string name="template_toggle">Basculer</string>
+    <string name="template_modify">Modifier le bouton</string>
+    <string name="template_tip">Toucher pour attribuer · Glisser pour déplacer · Maintenir pour modifier</string>
+    <string name="template_layouts">Dispositions</string>
+    <string name="template_limit">12 boutons supplémentaires maximum</string>
+</resources>

@@ -8,6 +8,7 @@ import androidx.annotation.Keep;
 public final class ButtonGeometry {
     public float x, y, width = 1, height = 1;
     public boolean hidden;
+    public String caption;
     /** Percentage of the deck opacity. Old layouts inherit the full value. */
     public int opacity = 100;
     public boolean valid() {

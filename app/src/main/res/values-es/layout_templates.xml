@@ -1,0 +1,34 @@
+<resources>
+    <string name="template_hint">Toca un botón para asignarlo. En naranja, sin asignar.</string>
+    <string name="template_export">Exportar diseño</string>
+    <string name="template_import">Importar diseño</string>
+    <string name="template_use">Usar como plantilla</string>
+    <string name="template_save">Guardar como perfil nuevo</string>
+    <string name="template_copy">Editar copia</string>
+    <string name="template_share">Compartir diseño</string>
+    <string name="template_options">Plantillas y compartir</string>
+    <string name="template_from">Controles · %1$s</string>
+    <string name="template_source">Botones originales</string>
+    <string name="template_replace">¿Reemplazar el diseño táctil de este juego? Se conserva el original.</string>
+    <string name="template_incompatible">Teclado diferente. Guarda el original o elige otra plantilla.</string>
+    <string name="template_invalid">No se puede leer el diseño. Comprueba el archivo.</string>
+    <string name="template_version">Versión de diseño no compatible</string>
+    <string name="template_storage">No se puede acceder al almacenamiento</string>
+    <string name="template_saved">Diseño exportado</string>
+    <string name="template_overlap">Hay botones superpuestos. Ajusta su posición.</string>
+    <string name="template_adapt">Controles distintos. Revisa los botones. Solo se conservan los compatibles.</string>
+    <string name="template_overrides">Este juego tiene ajustes propios. ¿Reemplazar su diseño táctil por esta copia? Se conserva el perfil original.</string>
+    <string name="template_combo">Combinación de botones</string>
+    <string name="template_keys">Elige una o varias teclas</string>
+    <string name="template_apply">Aplicar</string>
+    <string name="template_add">Añadir control</string>
+    <string name="template_round">Circular</string>
+    <string name="template_square">Cuadrado</string>
+    <string name="template_wide">Ancho</string>
+    <string name="template_hold">Al mantener</string>
+    <string name="template_toggle">Alternar</string>
+    <string name="template_modify">Editar botón</string>
+    <string name="template_tip">Toca para asignar · Arrastra para mover · Mantén para editar</string>
+    <string name="template_layouts">Diseños</string>
+    <string name="template_limit">Máximo 12 botones extra</string>
+</resources>

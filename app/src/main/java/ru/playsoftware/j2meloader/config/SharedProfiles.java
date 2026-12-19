@@ -18,10 +18,10 @@ public final class SharedProfiles {
     private static final String[] LCD_FIELDS = {"ScreenEffect", "ScreenEffectIntensity", "ScreenshotWithEffect"};
     public static final String[] FIELDS = {"touchLayout", "touchKeypadOverlay", "touchSize", "touchTheme",
             "touchOpacity", "touchPortraitReach", "touchLandscapeReach", "touchPlacements",
-            "touchGamepadMappings", "extraTouchButtons", "TouchVisibility", "VirtualKeyboardFeedback", "platformTouchMappings", "compactGameBar", "splitDpadLeft", "touchLeftStick", "touchRightStick", "touchGamepadOverlay", "touchLeftDeadZone", "touchRightDeadZone", "legacyKeypad", "buttonGeometry", "forcePhoneKeypad", "minimalTouchStyle", "dockGameBar"};
+            "touchGamepadMappings", "extraTouchButtons", "TouchVisibility", "VirtualKeyboardFeedback", "platformTouchMappings", "compactGameBar", "splitDpadLeft", "touchLeftStick", "touchRightStick", "touchGamepadOverlay", "touchLeftDeadZone", "touchRightDeadZone", "legacyKeypad", "buttonGeometry", "forcePhoneKeypad", "minimalTouchStyle", "dockGameBar","touchChords"};
     public static final String[] LABELS = {"Touch layout", "Keypad placement", "Button size", "Button theme",
             "Button opacity", "Portrait reach", "Landscape reach", "Control positions",
-            "Touch key mappings", "Extra buttons", "On-screen buttons", "Tactile feedback", "Platform button mappings", "Compact game toolbar", "D-pad on the left", "Circular left joystick", "Right virtual joystick", "Gamepad placement", "Left dead zone", "Right dead zone", "Shared Legacy keypad", "Individual button geometry", "Use phone buttons", "Button style", "Dock game toolbar"};
+            "Touch key mappings", "Extra buttons", "On-screen buttons", "Tactile feedback", "Platform button mappings", "Compact game toolbar", "D-pad on the left", "Circular left joystick", "Right virtual joystick", "Gamepad placement", "Left dead zone", "Right dead zone", "Shared Legacy keypad", "Individual button geometry", "Use phone buttons", "Button style", "Dock game toolbar", "Touch combinations"};
     public static final Store CONTROLS = new Store(false, FILE, FIELDS, LABELS);
     public static final Store GRAPHICS = new Store(true, GRAPHICS_FILE,
             new String[]{"ScreenScaleType", "ScreenScaleRatio", "ScreenGravity", "ScreenRotation", "Orientation",
@@ -35,6 +35,9 @@ public final class SharedProfiles {
             new String[]{"Physical bindings", "Mapping presets", "Active mapping preset", "Playdate crank stick"});
     public static final class Entry {
         public String id, name, importedFrom;
+        /** Control set selected when saving a standalone touch layout. Null on older profiles. */
+        @com.google.gson.annotations.SerializedName("controlSet")
+        public String controlSet;
         @com.google.gson.annotations.JsonAdapter(SharedValuesAdapter.class)
         public JsonObject values = new JsonObject();
     }
@@ -140,6 +143,12 @@ public final class SharedProfiles {
                     HashSet<String> ids=new HashSet<>();
                     for(ru.playsoftware.j2meloader.input.ExtraTouchButton b:p.extraTouchButtons)
                         if(b==null || !b.valid() || !ids.add(b.id))throw new IOException("Invalid extra button");
+                }
+                if (p.touchChords != null) {
+                    if (p.touchChords.size() > 512) throw new IOException("Too many touch combinations");
+                    for (int[] chord : p.touchChords.values())
+                        if (!ru.playsoftware.j2meloader.input.TouchChord.valid(chord))
+                            throw new IOException("Invalid touch combination");
                 }
                 if(p.buttonGeometry != null) for (ru.playsoftware.j2meloader.input.ButtonGeometry b : p.buttonGeometry.values())
                     if (b == null || !b.valid()) throw new IOException("Invalid button geometry");

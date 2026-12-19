@@ -60,13 +60,17 @@ public final class TouchDeck {
         }
         public boolean isLayoutSwitch() { return defaults.length > 0 && defaults[0] == NUMBERS; }
         public boolean isMappable() { return id.startsWith("platform:") || TouchMappings.index(id) >= 0; }
+        private String mappedFace, shape;
+        private boolean toggle;
         public String displayLabel() {
+            if (mappedFace != null) return mappedFace;
             if (id.startsWith("platform:") || java.util.Arrays.equals(defaults, codes)) return label;
             if (codes.length == 0) return "–";
             return codes.length == 1 ? TouchMappings.glyph(codes[0])
                     : TouchMappings.glyph(codes[0]) + "+" + TouchMappings.glyph(codes[1]);
         }
     }
+    private final java.util.Set<Key> latched = new java.util.HashSet<>();
     private final ProfileModel settings;
     private final float density;
     private final Sink sink;
@@ -347,6 +351,7 @@ public final class TouchDeck {
             if (settings.buttonGeometry == null) continue;
             ButtonGeometry g = settings.buttonGeometry.get(geometryId(key.id));
             if (g == null || !g.valid()) continue;
+            if (g.caption != null && !g.caption.trim().isEmpty()) key.mappedFace = g.caption;
             key.alpha = TouchAppearance.opacity(themeContext, g.opacity > 0 ? g.opacity : 100);
             if (key.defaults.length > 0 && isDpad(key)
                     && (g.hidden || key.alpha != 100 || g.x != 0 || g.y != 0 || g.width != 1 || g.height != 1)) adjustedDirections = true;
@@ -408,20 +413,30 @@ public final class TouchDeck {
     }
     private RectF extraLane() { return new RectF(dp(4), dp(56), width-dp(4), height-dp(4)); }
     private void addExtraButtons() {
-        if ((!platformLayout() && style() != GAMEPAD) || settings.extraTouchButtons == null) return;
+        if (settings.extraTouchButtons == null) return;
         java.util.HashSet<String> seen = new java.util.HashSet<>();
         int count = 0;
         for (ExtraTouchButton b : settings.extraTouchButtons) {
             if (b == null || !b.valid() || !seen.add(b.id)) continue;
+            if (b.shape == null && !platformLayout() && style() != GAMEPAD) continue;
             if (++count > ExtraTouchButton.LIMIT) break;
             TouchPlacement p = b.position(width > height);
             RectF lane = extraLane();
             float size = Math.max(1, Math.min(dp(48)*p.scale(), Math.min(lane.width(), lane.height())));
-            float x = lane.left + Math.max(0,lane.width()-size)*p.x();
+            float span = b.wide() ? Math.min(lane.width(), size * 1.8f) : size;
+            float x = lane.left + Math.max(0,lane.width()-span)*p.x();
             float y = lane.top + Math.max(0,lane.height()-size)*p.y();
             PlatformControls.Button target = platformLayout() ? settings.platformControls.binding(b.code) : null;
             String label = target != null && (b.label == null || b.label.trim().isEmpty()) ? target.face : b.title();
-            Key k = new Key(new RectF(x,y,x+size,y+size),label,"extra:"+b.id,new int[]{b.code},new int[]{b.code});
+            String slot = "extra:" + b.id;
+            int[] outputs = TouchChord.resolve(settings,slot,b.code == ControllerInput.UNBOUND ? new int[0] : new int[]{b.code});
+            if (b.label == null || b.label.trim().isEmpty()) {
+                if (outputs.length > 1 || b.shape != null && outputs.length > 0)
+                    label = TouchChord.label(settings.platformControls,outputs);
+            }
+            Key k = new Key(new RectF(x,y,x+span,y+size),label,slot,new int[]{b.code},outputs);
+            k.shape = b.shape;
+            k.toggle = b.toggle;
             k.alpha = TouchAppearance.opacity(themeContext,b.opacity);
             keys.add(k);
         }
@@ -430,7 +445,7 @@ public final class TouchDeck {
         ExtraTouchButton b = extra(id); if (b == null) return;
         TouchPlacement p = b.position(width > height); RectF lane = extraLane();
         float size = dp(48)*p.scale();
-        p.x = TouchPlacement.bounded(p.x()+dx/Math.max(1,lane.width()-size),0,1,.5f);
+        p.x = TouchPlacement.bounded(p.x()+dx/Math.max(1,lane.width()-size*(b.wide()?1.8f:1)),0,1,.5f);
         p.y = TouchPlacement.bounded(p.y()+dy/Math.max(1,lane.height()-size),0,1,.5f);
         layout(width,height);
     }
@@ -509,8 +524,8 @@ public final class TouchDeck {
     }
 
     private int[] binding(String id) {
-        return TouchMappings.resolve(settings.touchGamepadMappings, id, code -> TouchMappings.validCode(code)
-                || settings.platformControls != null && settings.platformControls.hasKey(code));
+        return TouchChord.resolve(settings,id,TouchMappings.resolve(settings.touchGamepadMappings, id,
+                code -> TouchMappings.validCode(code) || settings.platformControls != null && settings.platformControls.hasKey(code)));
     }
     private int stickSide(Key key) {
         if (key == null) return -1;
@@ -573,16 +588,39 @@ public final class TouchDeck {
         int[] resolved = TouchMappings.index(id) < 0 ? codes.clone() : binding(id);
         if (platformLayout()) {
             PlatformControls platform = settings.platformControls;
-            for (int i = 0; i < codes.length; i++) resolved[i] = platform.touchTarget(settings, codes[i]);
+            int count = 0;
+            for (int code : codes) {
+                if (settings.platformTouchMappings != null && Integer.valueOf(ControllerInput.UNBOUND)
+                        .equals(settings.platformTouchMappings.get(platform.prefix + code))) continue;
+                resolved[count++] = platform.touchTarget(settings, code);
+            }
+            if (count != codes.length) resolved = java.util.Arrays.copyOf(resolved, count);
             if (codes.length == 1) {
                 id = platform.prefix + codes[0];
-                label = platform.find(resolved[0]).face;
+                label = count == 0 ? "–" : platform.find(resolved[0]).face;
             }
         }
-        keys.add(new Key(new RectF(x, y, x+w, y+h), label, id, codes, resolved));
+        // Literal keys have no gamepad fallback. A template can give them an explicit
+        // action without changing the physical keypad or the 123 switch.
+        if (!platformLayout() && id.startsWith("literal:") && codes[0] != NUMBERS && settings.touchGamepadMappings != null) {
+            Integer mapped = settings.touchGamepadMappings.get(id);
+            if (mapped != null && mapped == ControllerInput.UNBOUND) resolved = new int[0];
+            else if (mapped != null && (settings.platformControls == null ? TouchMappings.validCode(mapped)
+                    : settings.platformControls.hasKey(mapped))) resolved = new int[]{mapped};
+        }
+        resolved = TouchChord.resolve(settings,id,resolved);
+        Key key = new Key(new RectF(x, y, x+w, y+h), label, id, codes, resolved);
+        if (resolved.length > 1 && settings.touchChords != null && settings.touchChords.containsKey(id))
+            key.mappedFace = TouchChord.label(settings.platformControls,resolved);
+        if (!platformLayout() && settings.platformControls != null && resolved.length == 1
+                && settings.touchGamepadMappings != null && settings.touchGamepadMappings.containsKey(id)) {
+            PlatformControls.Button b = settings.platformControls.find(resolved[0]);
+            if (b != null) key.mappedFace = b.face;
+        }
+        keys.add(key);
     }
     public synchronized boolean containsKey(float x, float y) { return legacy != null ? legacy.containsKey(x, y) : at(x,y) != null; }
-    private Key at(float x, float y) {
+    Key at(float x, float y) {
         for (int i=keys.size()-1;i>=0;i--) {
             Key key = keys.get(i);
             if (!key.bounds.contains(x,y)) continue;
@@ -622,6 +660,7 @@ public final class TouchDeck {
             numbers = !numbers; layout(width,height);
             pointers.put(pointer, null);
         } else {
+            if (fresh && key.toggle && !latched.add(key)) latched.remove(key);
             pointers.put(pointer,key); syncHeld();
         }
         if (fresh && settings.vkFeedback) sink.feedback();
@@ -632,6 +671,8 @@ public final class TouchDeck {
         if (pointer == dialPointer) { sampleDial(x,y); return true; }
         if (!pointers.containsKey(pointer)) return false;
         Key old = pointers.get(pointer), next = at(x,y);
+        if (old != null && old.toggle) return true;
+        if (next != null && next.toggle) next = null;
         int side = stickSide(old);
         if (side >= 0) {
             if (sticks[side].pointer == pointer) sampleStick(side, x, y);
@@ -684,7 +725,9 @@ public final class TouchDeck {
     }
     private void syncHeld() {
         SparseIntArray desired = new SparseIntArray();
-        for (Key key : pointers.values()) if (key != null) {
+        for (Key key : latched)
+            for (int code : key.codes) desired.put(code,desired.get(code)+1);
+        for (Key key : pointers.values()) if (key != null && !key.toggle) {
             for (int code : key.codes) desired.put(code,desired.get(code)+1);
         }
         for (int side = 0; side < sticks.length; side++) {
@@ -711,7 +754,7 @@ public final class TouchDeck {
         for (int i=0;i<held.size();i++) sink.release(held.keyAt(i));
         dialPointer = -1; gesture.reset();
         for (int side = 0; side < sticks.length; side++) releaseStick(side);
-        held.clear(); pointers.clear(); sink.invalidate();
+        held.clear(); latched.clear(); pointers.clear(); sink.invalidate();
     }
     public synchronized void draw(Canvas canvas) {
         if (!enabled) return;
@@ -751,14 +794,15 @@ public final class TouchDeck {
             int keyLayerId = keyLayer(canvas, key);
             RectF rect = new RectF(key.bounds); rect.inset(dp(3),dp(3));
             float labelScale = Math.min(1, key.bounds.height() / dp(48));
-            boolean pressed = pointers.containsValue(key);
+            boolean pressed = key.toggle ? latched.contains(key) : pointers.containsValue(key);
             boolean dpad = cross && isDpad(key) && (!platformLayout() || settings.platformControls.supportsDirection(-3));
             if (dpad && key.codes.length == 1) pressed |= held.get(key.codes[0]) > 0;
             boolean action = platformLayout() && !platformPhone() && !dpad && key.label.length() <= 2 || key.isExtra() || style() == GAMEPAD && !digitsOpen() && key.defaults[0] > 0 && !key.isLayoutSwitch();
             int opacity = 100;
             paint.setColor(pressed ? accent : button);
             paint.setAlpha(opacity * 255 / 100);
-            if (action) {
+            boolean oval = action && (key.shape == null || "round".equals(key.shape));
+            if (oval) {
                 paint.setColor(keyShadow); canvas.drawOval(rect, paint);
                 RectF face = new RectF(rect); face.bottom -= dp(2);
                 if (pressed) face.offset(0, dp(1.5f));
@@ -776,14 +820,14 @@ public final class TouchDeck {
             }
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(dp(1));
             paint.setColor(pressed ? accent : action ? (key.defaults[0] == 53 ? accent : secondaryAccent) : line);
-            if (action) canvas.drawOval(rect,paint);
+            if (oval) canvas.drawOval(rect,paint);
             else if (!dpad) canvas.drawRoundRect(rect,dp(6),dp(6),paint);
             paint.setStyle(Paint.Style.FILL);
             paint.setColor(pressed ? onAccent : text);
             String label = key.displayLabel();
             paint.setTextSize(dp(dpad && key.defaults.length > 1 ? 13 : label.length() > 2 ? 14 : 20) * labelScale);
             if (dpad && key.defaults.length > 1 && !pressed) paint.setColor(muted);
-            boolean digit = (!platformLayout() || platformPhone() && java.util.Arrays.equals(key.defaults,key.codes)) && !key.isExtra() && (style() == PHONE || digitsOpen()) && key.defaults.length == 1 && key.codes.length == 1 && key.codes[0] >= 48 && key.codes[0] <= 57;
+            boolean digit = key.mappedFace == null && (!platformLayout() || platformPhone() && java.util.Arrays.equals(key.defaults,key.codes)) && !key.isExtra() && (style() == PHONE || digitsOpen()) && key.defaults.length == 1 && key.codes.length == 1 && key.codes[0] >= 48 && key.codes[0] <= 57;
             if (digit) paint.setTextSize(dp(23) * labelScale);
             float labelWidth = paint.measureText(label);
             if (labelWidth > rect.width() - dp(3) && labelWidth > 0)
@@ -821,8 +865,13 @@ public final class TouchDeck {
             RectF rect = key.bounds;
             float x = rect.centerX(), y = rect.centerY();
             int alpha = key.alpha * 255 / 100;
-            boolean pressed = pointers.containsValue(key) || key.codes.length == 1 && held.get(key.codes[0]) > 0;
-            if (pressed) {
+            boolean pressed = key.toggle ? latched.contains(key) : pointers.containsValue(key) || key.codes.length == 1 && held.get(key.codes[0]) > 0;
+            if (key.shape != null) {
+                paint.setColor(pressed ? accent : text);
+                paint.setAlpha(pressed ? alpha / 2 : alpha / 6);
+                if ("round".equals(key.shape)) canvas.drawOval(rect,paint);
+                else canvas.drawRoundRect(rect,dp(7),dp(7),paint);
+            } else if (pressed) {
                 paint.setColor(text);
                 paint.setAlpha(alpha / 5);
                 canvas.drawRoundRect(rect.left + dp(1), rect.top + dp(1), rect.right - dp(1), rect.bottom - dp(1),
@@ -872,17 +921,21 @@ public final class TouchDeck {
         int legend = contrast ? text : dark ? 0xffeef0fa : 0xff434963;
         RectF tile = new RectF();
         for (Key key : keys) {
-            boolean pressed = pointers.containsValue(key);
+            boolean pressed = key.toggle ? latched.contains(key) : pointers.containsValue(key);
             int saved = keyLayer(canvas, key);
             tile.set(key.bounds);
             tile.inset(dp(.6f), dp(.6f));
             float radius = Math.min(tile.width(), tile.height()) * .17f;
             paint.setColor(pressed ? accent : face);
             if (overlay() && !pressed && !contrast) paint.setAlpha(215);
-            canvas.drawRoundRect(tile, radius, radius, paint);
+            if ("round".equals(key.shape)) canvas.drawOval(tile,paint);
+            else canvas.drawRoundRect(tile, radius, radius, paint);
             paint.setColor(pressed ? onAccent : legend);
             paint.setTextSize(Math.min(dp(23), Math.min(tile.width(), tile.height()) * .42f));
-            canvas.drawText(key.label, tile.centerX(), tile.centerY() - (paint.ascent() + paint.descent()) / 2, paint);
+            String faceText = key.displayLabel();
+            float measured = paint.measureText(faceText);
+            if (measured > tile.width()-dp(4)) paint.setTextSize(paint.getTextSize()*Math.max(1,tile.width()-dp(4))/measured);
+            canvas.drawText(faceText, tile.centerX(), tile.centerY() - (paint.ascent() + paint.descent()) / 2, paint);
             if (saved >= 0) canvas.restoreToCount(saved);
         }
     }

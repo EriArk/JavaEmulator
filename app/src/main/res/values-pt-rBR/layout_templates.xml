@@ -1,0 +1,34 @@
+<resources>
+    <string name="template_hint">Toque num botão para atribuir uma ação. Laranja indica botão livre.</string>
+    <string name="template_export">Exportar layout</string>
+    <string name="template_import">Importar layout</string>
+    <string name="template_use">Usar como modelo</string>
+    <string name="template_save">Salvar como novo perfil</string>
+    <string name="template_copy">Editar cópia</string>
+    <string name="template_share">Compartilhar layout</string>
+    <string name="template_options">Modelos e compartilhamento</string>
+    <string name="template_from">Controles · %1$s</string>
+    <string name="template_source">Botões originais</string>
+    <string name="template_replace">Substituir o layout deste jogo? O original será mantido.</string>
+    <string name="template_incompatible">Teclado diferente. Salve o original ou escolha outro modelo.</string>
+    <string name="template_invalid">Erro ao ler o layout. Confira o arquivo.</string>
+    <string name="template_version">Versão de layout incompatível</string>
+    <string name="template_storage">Armazenamento inacessível</string>
+    <string name="template_saved">Layout exportado</string>
+    <string name="template_overlap">Há botões sobrepostos. Ajuste a posição.</string>
+    <string name="template_adapt">Controles diferentes. Confira as atribuições. Apenas botões compatíveis são mantidos.</string>
+    <string name="template_overrides">O jogo tem ajustes próprios. Substituir o layout de toque por esta cópia? O perfil original será mantido.</string>
+    <string name="template_combo">Combinação de botões</string>
+    <string name="template_keys">Escolha uma ou mais teclas</string>
+    <string name="template_apply">Aplicar</string>
+    <string name="template_add">Adicionar controle</string>
+    <string name="template_round">Redondo</string>
+    <string name="template_square">Quadrado</string>
+    <string name="template_wide">Largo</string>
+    <string name="template_hold">Enquanto pressionado</string>
+    <string name="template_toggle">Alternar</string>
+    <string name="template_modify">Editar botão</string>
+    <string name="template_tip">Toque para atribuir · Arraste para mover · Segure para editar</string>
+    <string name="template_layouts">Layouts</string>
+    <string name="template_limit">Até 12 botões extras</string>
+</resources>

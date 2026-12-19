@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-16**. This is not a claim that all
+local/private build records through **2026-12-19**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -11,11 +11,30 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-19 — Touch layout templates
+
+- **Local development build.** Choose the shape and behavior of an extra button,
+  then tap the guest keys it should press together. The Modern preview supports
+  tap to remap, drag to move and long press to edit. Added a layouts shortcut,
+  extra buttons on Phone and Split, and version 2 files with version 1 import.
+  The Legacy keypad retains its own editor.
+
+- **Unreleased.** Start from a saved touch profile or a single `.abysslayout` file,
+  tap buttons to assign actions and review unbound controls before applying an
+  independent copy. Keep existing linked profiles available separately.
+- Export and share a layout without games, saves or physical mappings. Preview an
+  incoming file and give the copy a new name. [Instructions](docs/SHARED_PROFILES.md)
+  and [emulator checks](docs/checks/2026-12-19-touch-templates.md).
+
 ## 2026-12-16 — AbyssME 1.0.0 RC 7
 
 - **Released.** Align touch controls with a 16 dp grid and visible guides. The editor remembers the toggle. With snapping off, dragging is free and arrow adjustments use 8 dp steps.
 - **Fixed.** Dragged buttons move away from the screen edge as soon as you reverse direction.
 - **Distribution.** Both public APKs and the separate tester use build 350. [Release notes](docs/releases/v1.0.0-rc.7.md) · [Upgrade checks](docs/checks/2026-12-16-rc7.md)
+
+## 2026-12-16 — GP2X and Caanoo display startup
+
+- **Private tester RC 6.1 (349).** Avoided a startup probe that can terminate QEMU with status 159 before it opens the display. Verified both Xump editions on Retroid and added a check for stale native dependencies when packaging a combined tester. [Checks](docs/checks/2026-12-16-xump159.md)
 
 ## 2026-12-16 — AbyssME 1.0.0 RC 6
 
@@ -33,6 +52,10 @@ combined builds; released experimental features are explicitly identified.
 
 - **Released.** Fixed the unused strip beside a phone camera cutout in portrait and landscape. Fullscreen windows can use that area without a controller. Menu controls keep a safe inset. AbyssME repeats the fullscreen request when the window attaches.
 - **Distribution.** Public ARM64 and ARMv7 APKs and the separate combined tester use build 346. [Release notes](docs/releases/v1.0.0-rc.4.md) · [Checks](docs/checks/2026-12-15-rc4.md)
+
+## 2026-12-15 — Xump compatibility checks
+
+**Local verification only.** Verified GP2X Xump startup, replay and directional input on Retroid with tester 345. Checked the OpenDingux package format separately. No APK or catalogue change. [Evidence](docs/checks/2026-12-15-xump.md)
 
 ## 2026-12-15 — Caanoo startup on the combined tester
 
@@ -97,6 +120,10 @@ Archive opens on recommended games. The main navigation stays available in the c
 **Deployed.** Signed catalogue revision 15 adds genres to 45 editions. The card service reuses confirmed records and cached reviews. See [checks and availability](docs/checks/2026-12-13-genres.md).
 
 ## 2026-12-13 — AbyssME 1.0.0 RC 1
+
+**Website.** Shared museum links now show the selected exhibit or tour. Added website illustrations for Tiger LCD, SnowFish, Letcool and LavaX. [Deployment checks](docs/checks/2026-12-13-rc1.md#museum-link-previews)
+
+**Local video.** Prepared a [73-second Reddit cut](docs/checks/2026-12-13-rc1.md#reddit-video) with new Retroid recordings of the game library, Archive and settings. The edit omits gameplay and tutorial captions. No post or release change.
 
 **Website downloads.** Removed the tester download and promotional labels from the website. All 90 exhibits remain available to browse. [Checks](docs/checks/2026-12-13-rc1.md#public-downloads-only)
 

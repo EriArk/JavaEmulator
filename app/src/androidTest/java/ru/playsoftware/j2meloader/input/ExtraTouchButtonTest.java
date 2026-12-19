@@ -51,8 +51,13 @@ public class ExtraTouchButtonTest {
                 ProfileModel p=new ProfileModel();p.touchLayout=1;
                 TouchLayoutEditor editor=new TouchLayoutEditor(activity,p,()->{});editor.show(); LocalizedMenuTest.openTools(editor);
                 find(editor.getWindow().getDecorView(),activity.getString(R.string.controls_tab, activity.getString(R.string.edit_extra))).performClick();
-                find(editor.getWindow().getDecorView(),activity.getString(R.string.edit_add)).performClick();
-                find(editor.getWindow().getDecorView(),activity.getString(R.string.edit_add)).performClick();
+                for (String key:new String[]{"1","2"}) {
+                    find(editor.getWindow().getDecorView(),activity.getString(R.string.template_add)).performClick();
+                    top().findViewById(android.R.id.button1).performClick();
+                    android.view.View picker=top();
+                    find(picker,key).performClick();
+                    picker.findViewById(android.R.id.button1).performClick();
+                }
                 android.os.Bundle state=editor.onSaveInstanceState();editor.cancel();assertNull(p.extraTouchButtons);
                 TouchLayoutEditor restored=new TouchLayoutEditor(activity,p,()->{});restored.show();restored.onRestoreInstanceState(state);
                 find(restored.getWindow().getDecorView(),activity.getString(R.string.controls_use_layout)).performClick();assertEquals(2,p.extraTouchButtons.size());
@@ -81,4 +86,8 @@ public class ExtraTouchButtonTest {
         }return null;
     }
 
+    private static android.view.View top() {
+        java.util.List<android.view.View> windows=android.view.inspector.WindowInspector.getGlobalWindowViews();
+        return windows.get(windows.size()-1);
+    }
 }

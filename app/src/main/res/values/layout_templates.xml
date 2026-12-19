@@ -1,0 +1,34 @@
+<resources>
+    <string name="template_hint">Tap a button to assign an action. Orange means unbound.</string>
+    <string name="template_export">Export layout</string>
+    <string name="template_import">Import layout</string>
+    <string name="template_use">Use as template</string>
+    <string name="template_save">Save as new profile</string>
+    <string name="template_copy">Edit a copy</string>
+    <string name="template_share">Share layout</string>
+    <string name="template_options">Templates and sharing</string>
+    <string name="template_from">Controls · %1$s</string>
+    <string name="template_source">Source controls</string>
+    <string name="template_replace">Use this copy for this game? This replaces its touch layout. The original profile stays unchanged.</string>
+    <string name="template_incompatible">Different keypad. You can save the original or choose another template.</string>
+    <string name="template_invalid">Cannot read this layout. Check the file and try again.</string>
+    <string name="template_version">Unsupported layout version</string>
+    <string name="template_storage">Cannot access layout storage</string>
+    <string name="template_saved">Layout exported</string>
+    <string name="template_overlap">Buttons overlap. Adjust them in Position.</string>
+    <string name="template_adapt">Different controls. Check the assignments. Only matching controls carry over.</string>
+    <string name="template_overrides">This game has its own settings. Replace its touch layout with this copy and keep the original profile?</string>
+    <string name="template_combo">Button combination</string>
+    <string name="template_keys">Choose one or more keys</string>
+    <string name="template_apply">Apply</string>
+    <string name="template_add">Add control</string>
+    <string name="template_round">Round</string>
+    <string name="template_square">Square</string>
+    <string name="template_wide">Wide</string>
+    <string name="template_hold">While pressed</string>
+    <string name="template_toggle">Toggle</string>
+    <string name="template_modify">Edit button</string>
+    <string name="template_tip">Tap to assign · Drag to move · Hold to edit</string>
+    <string name="template_layouts">Layouts</string>
+    <string name="template_limit">Up to 12 extra buttons</string>
+</resources>

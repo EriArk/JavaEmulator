@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-16.** Verification dates are recorded per section.
+**Last updated: 2026-12-19.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -16,17 +16,33 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Reusable touch layouts (2026-12-19)
+
+**Local development only.** [Issue #194](https://github.com/EriArk/JavaEmulator/issues/194) adds
+[editable copies and standalone layout exchange](SHARED_PROFILES.md#touch-layout-templates-local-development-build-december-19).
+In the Modern editor, add a round, square or wide button and select one or more
+keys on the guest control diagram. A button can hold them for the duration of the
+touch or toggle them together. Tap a button to reassign it, drag to move it or
+hold it to edit its properties. A copy keeps the source
+profile independent. Native controls with different meanings require review.
+[Android emulator checks and limitations](checks/2026-12-19-touch-templates.md).
+No public or private distribution was updated for this work.
+
 ## 1.0.0 RC 7 (2026-12-16)
 
 **[GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.7).** Build 350 adds optional [16 dp snapping](checks/2026-12-16-touch-grid.md) to the shared touch layout editor. Tap the grid icon beside Done to enable it. Existing controls stay in place until moved. The legacy keypad retains its own editor.
 
 **Availability.** Signed catalogue revision 21 offers public ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The existing private shares serve the separate 90-platform ARM64 tester and signed revision 17. [Upgrade checks and limits](checks/2026-12-16-rc7.md)
 
+## GP2X family startup (2026-12-16)
+
+**Private tester 1.0.0-rc.6.1.** The shared QEMU host now selects epoll/poll without probing io_uring on Android. A restricted Retroid test reproduced exit 159 and then showed both Xump editions running after the change. The normal in-app check reached level 01 on GP2X and Caanoo. [Evidence and scope](checks/2026-12-16-xump159.md). The existing tester shares now serve build 349 and signed feed 16. Public RC 6 remains at 348. Reserve a code above 349 for the next combined update.
+
 ## 1.0.0 RC 6 (2026-12-16)
 
 **[GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.6).** Build 348 extends menu backgrounds around the camera cutout and keeps controls clear. Optional daily checks can send one Android notification per compatible new build. Tap to review the offer in Archive. Download and installation still require confirmation.
 
-**Availability.** Public catalogue revision 20 offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The RC 6 tester shipped with signed revision 15. [Checks and limits](checks/2026-12-16-rc6.md)
+**Availability.** Public catalogue revision 20 offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun. The separate 90-platform ARM64 tester originally shipped with signed revision 15. [Checks and limits](checks/2026-12-16-rc6.md)
 
 ## 1.0.0 RC 5 (2026-12-15)
 
@@ -39,6 +55,10 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 **[GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.4).** Build 346 lets phone windows fill the area around the camera cutout. Menu controls avoid the cutout. Android can still show its controls temporarily after a system gesture. The signed public catalogue (18) offers ARM64 with 59 platforms and ARMv7 with Java ME and Mophun.
 
 **Separate tester.** The existing private shares previously served combined ARM64 build 346 (90 platforms) and signed tester revision 13. See [verification and limits](checks/2026-12-15-rc4.md).
+
+## GP2X and Dingoo Xump checks (2026-12-15)
+
+**Local checks on tester 345.** GP2X Xump reached level 01 on Retroid Pocket Classic and reopened from its installed card. One start prompt needed a pause and resume during testing. The Dingoo edition targets OpenDingux and is outside the native A320 importer. It was not run. [Checks and limitations](checks/2026-12-15-xump.md)
 
 ## Caanoo startup hotfix (2026-12-15)
 
@@ -93,6 +113,10 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 **Live service and catalogue, RC 2 Android UI.** [Genre discovery](checks/2026-12-13-genres.md) covers the Library, Archive and Museum games. All 45 downloadable editions carry signed genre IDs since revision 15. Both Android layouts support offline corrections, backup and optional lookup of missing tags.
 
 ## 1.0.0 RC 1 (2026-12-13)
+
+**Museum links.** The live website serves [individual share cards](checks/2026-12-13-rc1.md#museum-link-previews) for 90 exhibits and 36 tours in ten languages. The website build generates previews from the catalog. No APK update is needed.
+
+**Local media.** The [square Reddit video](checks/2026-12-13-rc1.md#reddit-video) is a separate, unpublished edit. The existing walkthrough remains unchanged.
 
 **GitHub prerelease.** [Build 341](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.1) has two public APKs. ARM64 includes 59 platforms and ARMv7 includes Java ME and Mophun. Public catalogue revision 14 offers both updates, with the same on-demand games as revision 13. The separate 90-platform tester is available through its existing Nextcloud link and signed tester catalogue revision 8. [Verification and scope](checks/2026-12-13-rc1.md)
 

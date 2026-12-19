@@ -1,0 +1,34 @@
+<resources>
+    <string name="template_hint">Нажми на кнопку, чтобы назначить действие. Оранжевые кнопки свободны.</string>
+    <string name="template_export">Экспорт раскладки</string>
+    <string name="template_import">Импорт раскладки</string>
+    <string name="template_use">Использовать как шаблон</string>
+    <string name="template_save">Сохранить как новый профиль</string>
+    <string name="template_copy">Изменить копию</string>
+    <string name="template_share">Поделиться раскладкой</string>
+    <string name="template_options">Шаблоны и обмен</string>
+    <string name="template_from">Управление · %1$s</string>
+    <string name="template_source">Исходные кнопки</string>
+    <string name="template_replace">Применить копию к этой игре? Она заменит текущую раскладку. Исходный профиль не изменится.</string>
+    <string name="template_incompatible">Другой тип клавиатуры. Можно сохранить оригинал или выбрать другой шаблон.</string>
+    <string name="template_invalid">Не удалось прочитать раскладку. Проверь файл.</string>
+    <string name="template_version">Версия раскладки не поддерживается</string>
+    <string name="template_storage">Нет доступа к хранилищу раскладок</string>
+    <string name="template_saved">Раскладка экспортирована</string>
+    <string name="template_overlap">Кнопки перекрываются. Поправь их в разделе «Положение».</string>
+    <string name="template_adapt">Другая система управления. Проверь назначения. Переносятся только совпадающие кнопки.</string>
+    <string name="template_overrides">У игры есть свои настройки. Заменить её раскладку этой копией? Исходный профиль сохранится.</string>
+    <string name="template_combo">Комбинация кнопок</string>
+    <string name="template_keys">Выбери одну или несколько клавиш</string>
+    <string name="template_apply">Применить</string>
+    <string name="template_add">Добавить элемент</string>
+    <string name="template_round">Круг</string>
+    <string name="template_square">Квадрат</string>
+    <string name="template_wide">Широкая</string>
+    <string name="template_hold">Пока нажата</string>
+    <string name="template_toggle">Фиксация</string>
+    <string name="template_modify">Изменить кнопку</string>
+    <string name="template_tip">Тап — назначить · Сдвиг — переместить · Удержание — изменить</string>
+    <string name="template_layouts">Раскладки</string>
+    <string name="template_limit">Можно добавить до 12 кнопок</string>
+</resources>

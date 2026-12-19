@@ -111,7 +111,15 @@ public class TouchMappingTest {
                 p.touchPlacements.put("portrait:1:0",placement);
                 TouchLayoutEditor editor=new TouchLayoutEditor(activity,p,()->{}); editor.show(); LocalizedMenuTest.openTools(editor);
                 find(editor.getWindow().getDecorView(),"Buttons tab").performClick();
-                find(editor.getWindow().getDecorView(),"2 (50)").performClick();
+                View send=find(editor.getWindow().getDecorView(),"Sends");
+                if (send==null) find(editor.getWindow().getDecorView(),"2 (50)").performClick();
+                else {
+                    send.performClick();
+                    View picker=top();
+                    find(picker,"Unbound").performClick();
+                    find(picker,"2").performClick();
+                    picker.findViewById(android.R.id.button1).performClick();
+                }
                 Bundle state=editor.onSaveInstanceState(); editor.cancel(); assertNull(p.touchGamepadMappings);
                 TouchLayoutEditor restored=new TouchLayoutEditor(activity,p,()->{}); restored.show(); restored.onRestoreInstanceState(state);
                 find(restored.getWindow().getDecorView(),"Use layout").performClick();
@@ -125,10 +133,15 @@ public class TouchMappingTest {
         }
     }
     private View find(View view,String description) {
+        if (view instanceof android.widget.TextView && ((android.widget.TextView)view).getText().toString().startsWith(description+" · ")) return view;
         if(description.contentEquals(view.getContentDescription()==null ? "" : view.getContentDescription())) return view;
         if(view instanceof ViewGroup) for(int i=0;i<((ViewGroup)view).getChildCount();i++) {
             View result=find(((ViewGroup)view).getChildAt(i),description); if(result!=null) return result;
         }
         return null;
+    }
+    private static android.view.View top() {
+        java.util.List<android.view.View> windows=android.view.inspector.WindowInspector.getGlobalWindowViews();
+        return windows.get(windows.size()-1);
     }
 }

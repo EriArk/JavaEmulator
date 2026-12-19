@@ -85,6 +85,8 @@ public class ProfileModel {
     public com.google.gson.JsonObject physicalSnapshot;
     public transient File sharedRoot;
 
+    @SerializedName("touchChords")
+    public java.util.HashMap<String, int[]> touchChords;
     @SerializedName("extraTouchButtons")
     public java.util.ArrayList<ru.playsoftware.j2meloader.input.ExtraTouchButton> extraTouchButtons;
 	public static final int VERSION = 4;

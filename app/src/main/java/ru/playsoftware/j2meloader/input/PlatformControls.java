@@ -35,6 +35,17 @@ public final class PlatformControls {
         this.retro = retro;
         this.rows = rows;
     }
+    public String slotPrefix() { return prefix; }
+
+    /** Only roles explicitly shared by the two control sets may inherit geometry. */
+    public String equivalentSlot(String slot, PlatformControls target) {
+        if (!slot.startsWith(prefix)) return null;
+        Button original = find(Integer.parseInt(slot.substring(prefix.length())));
+        if (original == null) return null;
+        for (Button b : target.buttons()) if (original == b) return target.prefix + b.code;
+        return null;
+    }
+
     int touchTarget(ProfileModel profile, int code) {
         Integer value = profile.platformTouchMappings == null ? null : profile.platformTouchMappings.get(prefix + code);
         return value != null && find(value) != null ? value : code;
@@ -340,7 +351,8 @@ public final class PlatformControls {
         if (this == BALL || this == MICROVISION || this == SUPER_BLOCKBUSTER) return code == KEY_LEFT || code == KEY_RIGHT;
         return this != PALM_CLASSIC || code == KEY_UP || code == KEY_DOWN; }
     public static boolean extraCode(int code) {
-        return code == KEY_CLEAR || code == KEY_SEND || code == KEY_END || code >= APP1 && code <= APP4 || code >= DELETE && code <= F2;
+        return code == KEY_CLEAR || code == KEY_SEND || code == KEY_END || code >= APP1 && code <= APP4
+                || code >= DELETE && code <= F2 || BLACKBERRY.hasKey(code) || LAVA.hasKey(code);
     }
     public static android.util.SparseIntArray resolveMappings(PlatformControls platform, android.util.SparseIntArray overrides) {
         android.util.SparseIntArray map = javax.microedition.lcdui.keyboard.KeyMapper.resolveMappings(overrides);

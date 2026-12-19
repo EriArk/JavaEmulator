@@ -8,6 +8,12 @@ public final class ExtraTouchButton {
     public String id = java.util.UUID.randomUUID().toString();
     @com.google.gson.annotations.SerializedName("label")
     public String label;
+    // Absent on original buttons, which retain their original layout visibility.
+    @com.google.gson.annotations.SerializedName("shape")
+    public String shape;
+    @com.google.gson.annotations.SerializedName("toggle")
+    public boolean toggle;
+    public boolean wide() { return "wide".equals(shape); }
     @com.google.gson.annotations.SerializedName("code")
     public int code = 49;
     @com.google.gson.annotations.SerializedName("opacity")
@@ -24,10 +30,11 @@ public final class ExtraTouchButton {
         if (portrait == null) portrait = placement(.35f,.5f); return portrait;
     }
     public String title() {
-        return label == null || label.trim().isEmpty() ? TouchMappings.glyph(code)
+        return code == ControllerInput.UNBOUND && (label == null || label.trim().isEmpty()) ? "–" : label == null || label.trim().isEmpty() ? TouchMappings.glyph(code)
                 : label.trim().substring(0, Math.min(8, label.trim().length()));
     }
     public boolean valid() {
-        return id != null && id.matches("[a-zA-Z0-9-]{1,64}") && (TouchMappings.validCode(code) || PlatformControls.extraCode(code));
+        return (shape == null || shape.equals("round") || shape.equals("square") || wide())
+                && id != null && id.matches("[a-zA-Z0-9-]{1,64}") && (code == ControllerInput.UNBOUND || TouchMappings.validCode(code) || PlatformControls.extraCode(code));
     }
 }

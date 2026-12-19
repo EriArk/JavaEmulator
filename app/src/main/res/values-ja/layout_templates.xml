@@ -1,0 +1,34 @@
+<resources>
+    <string name="template_hint">ボタンをタップして割り当てます。オレンジは未設定です。</string>
+    <string name="template_export">配置を書き出す</string>
+    <string name="template_import">配置を読み込む</string>
+    <string name="template_use">テンプレートとして使う</string>
+    <string name="template_save">新規プロファイルに保存</string>
+    <string name="template_copy">コピーを編集</string>
+    <string name="template_share">配置を共有</string>
+    <string name="template_options">テンプレートと共有</string>
+    <string name="template_from">操作 · %1$s</string>
+    <string name="template_source">元のボタン</string>
+    <string name="template_replace">このゲームの配置を置き換えますか？元の設定は変わりません。</string>
+    <string name="template_incompatible">キーが異なります。元の配置を保存するか、別の配置を選択してください。</string>
+    <string name="template_invalid">配置を読み込めません。ファイルを確認してください。</string>
+    <string name="template_version">未対応の配置バージョンです</string>
+    <string name="template_storage">保存先にアクセスできません</string>
+    <string name="template_saved">配置を書き出しました</string>
+    <string name="template_overlap">ボタンが重なっています。位置を調整してください。</string>
+    <string name="template_adapt">操作方法が異なります。対応するボタンだけを引き継ぎます。割り当てを確認してください。</string>
+    <string name="template_overrides">ゲーム独自の設定があります。タッチ配置をこのコピーで置き換えますか？元のプロファイルは変わりません。</string>
+    <string name="template_combo">同時押し</string>
+    <string name="template_keys">キーを選択（複数可）</string>
+    <string name="template_apply">適用</string>
+    <string name="template_add">操作を追加</string>
+    <string name="template_round">円形</string>
+    <string name="template_square">正方形</string>
+    <string name="template_wide">横長</string>
+    <string name="template_hold">押している間</string>
+    <string name="template_toggle">切り替え</string>
+    <string name="template_modify">ボタンを編集</string>
+    <string name="template_tip">タップで割り当て・ドラッグで移動・長押しで編集</string>
+    <string name="template_layouts">レイアウト</string>
+    <string name="template_limit">追加ボタンは12個まで</string>
+</resources>

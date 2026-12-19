@@ -204,6 +204,18 @@ The retained queue supports cancellation and retry of unfinished work without re
 
 ## 7. Touchscreen controls
 
+### Can I use my own button layout in another game?
+
+In the local development build, open **Controls → Touch control profiles →
+Use as template** and pick your layout. Tap a button in the preview to assign
+one or more keys on the device diagram. In the Modern editor, **Add control**
+lets you create a button. For example, choose **Wide → While pressed**, confirm,
+select **5** and **8**, then tap **Apply**. Drag **5+8** into place. Check the
+orange unassigned buttons before choosing **Done**.
+For a file from a friend, use **Settings → Global profiles → Touch controls →
+Import layout**. Save it under a new name. [Sharing, compatible controls and
+Legacy layouts](SHARED_PROFILES.md#touch-layout-templates-local-development-build-december-19).
+
 ### Can I play without a physical gamepad?
 
 **Yes.** AbyssME includes both a **Phone Keypad** and a **virtual Gamepad**. You can play many games entirely on the touchscreen. A real Bluetooth/USB controller is optional.
