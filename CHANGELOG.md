@@ -13,13 +13,18 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2026-12-19 — Touch layout templates
 
-- **Local development build.** Choose the shape and behavior of an extra button,
+- **RC 9 candidate (build 352).** Recognize saved control sets before sharing or
+  copying layouts. Ask about the source only when it cannot be identified.
+  Align the editor with the game surface, including compact and docked keypads.
+  [Android checks and measurements](docs/checks/2026-12-19-touch-alignment.md).
+
+- **[RC 8](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.8).** Choose the shape and behavior of an extra button,
   then tap the guest keys it should press together. The Modern preview supports
   tap to remap, drag to move and long press to edit. Added a layouts shortcut,
   extra buttons on Phone and Split, and version 2 files with version 1 import.
   The Legacy keypad retains its own editor.
 
-- **Unreleased.** Start from a saved touch profile or a single `.abysslayout` file,
+- **RC 8.** Start from a saved touch profile or a single `.abysslayout` file,
   tap buttons to assign actions and review unbound controls before applying an
   independent copy. Keep existing linked profiles available separately.
 - Export and share a layout without games, saves or physical mappings. Preview an

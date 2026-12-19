@@ -26,6 +26,55 @@ public final class TouchTemplate {
         throw new IllegalArgumentException();
     }
 
+    // null is unknown. A known phone layout has a null PlatformControls object,
+    // so only turn IDs into runtime controls after resolving the source.
+    static String knownSource(String id) {
+        if ("phone".equals(id)) return id;
+        PlatformControls controls = PlatformControls.forEngine(id);
+        return controls == null ? null : engine(controls);
+    }
+
+    static List<String> sources(String stored, ProfileModel profile) {
+        String known = knownSource(stored);
+        if (known != null) return Collections.singletonList(known);
+
+        Set<String> prefixes = new HashSet<>();
+        boolean phone = profile.usesSharedKeypad() || Objects.equals(profile.touchLayout, LEGACY)
+                || profile.forcePhoneKeypad;
+        if (profile.buttonGeometry != null) {
+            for (String key : profile.buttonGeometry.keySet()) {
+                if (!key.startsWith("wide:") && !key.startsWith("tall:")) continue;
+                String slot = key.substring(5);
+                if (slot.startsWith(PHONE + ":platform:")) collectPrefix(prefixes,slot.substring(2));
+                else if (slot.startsWith(PHONE + ":literal:")) phone = true;
+            }
+        }
+        if (profile.platformTouchMappings != null)
+            for (String slot : profile.platformTouchMappings.keySet()) collectPrefix(prefixes,slot);
+        if (profile.touchChords != null)
+            for (String slot : profile.touchChords.keySet()) collectPrefix(prefixes,slot);
+
+        // Generic sticks, extra keys and guest numbers do not identify a platform.
+        // Aliases (e.g. MRE and KaiOS) share one registered control set.
+        Set<String> all = new LinkedHashSet<>(), matches = new LinkedHashSet<>();
+        all.add("phone");
+        if (phone) matches.add("phone");
+        for (String id : SharedProfileDialog.ENGINES) {
+            PlatformControls controls = PlatformControls.forEngine(id);
+            if (controls == null) continue;
+            String canonical = engine(controls);
+            all.add(canonical);
+            if (prefixes.remove(controls.slotPrefix())) matches.add(canonical);
+        }
+        return new ArrayList<>(matches.isEmpty() || !prefixes.isEmpty() ? all : matches);
+    }
+
+    private static void collectPrefix(Set<String> prefixes, String slot) {
+        if (!slot.startsWith("platform:")) return;
+        int end = slot.indexOf(':', "platform:".length());
+        if (end > 0) prefixes.add(slot.substring(0,end+1));
+    }
+
     static JsonObject values(ProfileModel model) {
         JsonObject all = CONTROLS.values(model), filtered = new JsonObject();
         for (String key : FIELDS) filtered.add(key, all.get(key));

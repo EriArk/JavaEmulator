@@ -8,7 +8,7 @@
     <string name="template_share">配置を共有</string>
     <string name="template_options">テンプレートと共有</string>
     <string name="template_from">操作 · %1$s</string>
-    <string name="template_source">元のボタン</string>
+    <string name="template_source">このレイアウトはどのプラットフォーム用ですか？</string>
     <string name="template_replace">このゲームの配置を置き換えますか？元の設定は変わりません。</string>
     <string name="template_incompatible">キーが異なります。元の配置を保存するか、別の配置を選択してください。</string>
     <string name="template_invalid">配置を読み込めません。ファイルを確認してください。</string>

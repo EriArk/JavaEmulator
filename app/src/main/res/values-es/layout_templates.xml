@@ -8,7 +8,7 @@
     <string name="template_share">Compartir diseño</string>
     <string name="template_options">Plantillas y compartir</string>
     <string name="template_from">Controles · %1$s</string>
-    <string name="template_source">Botones originales</string>
+    <string name="template_source">¿Para qué plataforma se creó esta distribución?</string>
     <string name="template_replace">¿Reemplazar el diseño táctil de este juego? Se conserva el original.</string>
     <string name="template_incompatible">Teclado diferente. Guarda el original o elige otra plantilla.</string>
     <string name="template_invalid">No se puede leer el diseño. Comprueba el archivo.</string>

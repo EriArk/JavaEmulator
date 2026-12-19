@@ -94,7 +94,11 @@ public final class TouchDeck {
         compactNumbers = open;
         layout(width, height);
     }
-    private boolean digitsOpen() { return compactMode() ? compactNumbers : numbers; }
+    void previewLayer(boolean numeric) {
+        if (compactMode()) compactNumbers = numeric;
+        else numbers = numeric;
+    }
+    boolean digitsOpen() { return compactMode() ? compactNumbers : numbers; }
     private boolean enabled = true;
 
     public synchronized void setEnabled(boolean enabled) {

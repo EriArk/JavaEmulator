@@ -8,7 +8,7 @@
     <string name="template_share">Layout teilen</string>
     <string name="template_options">Vorlagen und Teilen</string>
     <string name="template_from">Steuerung · %1$s</string>
-    <string name="template_source">Quelltasten</string>
+    <string name="template_source">Für welche Plattform wurde dieses Layout erstellt?</string>
     <string name="template_replace">Touch-Layout dieses Spiels ersetzen? Das Original bleibt erhalten.</string>
     <string name="template_incompatible">Andere Tastatur. Original speichern oder andere Vorlage wählen.</string>
     <string name="template_invalid">Layout nicht lesbar. Datei prüfen.</string>

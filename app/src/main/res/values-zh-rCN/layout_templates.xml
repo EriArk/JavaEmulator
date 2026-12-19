@@ -8,7 +8,7 @@
     <string name="template_share">分享布局</string>
     <string name="template_options">模板与分享</string>
     <string name="template_from">按键 · %1$s</string>
-    <string name="template_source">原按键</string>
+    <string name="template_source">这个布局是为哪个平台设计的？</string>
     <string name="template_replace">替换此游戏的触控布局？原配置将保持不变。</string>
     <string name="template_incompatible">键盘不兼容。可保存原布局或选择其他模板。</string>
     <string name="template_invalid">无法读取布局。请检查文件。</string>

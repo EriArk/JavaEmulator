@@ -28,6 +28,7 @@ public final class GameChrome {
 
     /** Keep the renderer and every input layer in the same, physically smaller game view. */
     static final class SessionColumn extends LinearLayout {
+        TouchDeck keypad;
         SessionColumn(FrameLayout game) {
             super(game.getContext());
             setOrientation(VERTICAL);
@@ -42,6 +43,8 @@ public final class GameChrome {
     public void bindKeypad(TouchDeck touchDeck, Runnable resize) {
         deck = touchDeck;
         deck.attachCompactBar();
+        if (root.getParent() instanceof SessionColumn)
+            ((SessionColumn) root.getParent()).keypad = deck;
         bar = new LinearLayout(root.getContext());
         bar.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
         bar.setVisibility(View.GONE);
@@ -210,6 +213,10 @@ public final class GameChrome {
         return false;
     }
 
+    static int dockHeight(View host, int inset) {
+        return inset + Math.round(48 * host.getResources().getDisplayMetrics().density);
+    }
+
     private void placeBar(boolean docked) {
         if (docked) {
             SessionColumn column = (SessionColumn) root.getParent();
@@ -223,8 +230,9 @@ public final class GameChrome {
             int top = Math.round(safe.top);
             bar.setPadding(Math.round(safe.left), top, Math.max(0, column.getWidth() - Math.round(safe.right)), 0);
             android.view.ViewGroup.LayoutParams params = bar.getLayoutParams();
-            if (params.height != top + dp(48)) {
-                params.height = top + dp(48);
+            int height = dockHeight(column, top);
+            if (params.height != height) {
+                params.height = height;
                 bar.setLayoutParams(params);
             }
         } else if (bar.getParent() != root) {
@@ -236,7 +244,7 @@ public final class GameChrome {
         }
     }
 
-    private static android.graphics.RectF safeBounds(View root) {
+    static android.graphics.RectF safeBounds(View root) {
         android.graphics.RectF safe = new android.graphics.RectF(root.getPaddingLeft(), root.getPaddingTop(),
                 root.getWidth() - root.getPaddingRight(), root.getHeight() - root.getPaddingBottom());
         androidx.core.view.WindowInsetsCompat insets = androidx.core.view.ViewCompat.getRootWindowInsets(root);

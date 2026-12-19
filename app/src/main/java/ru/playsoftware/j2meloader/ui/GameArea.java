@@ -58,6 +58,18 @@ public final class GameArea {
                 Math.max(y + 1, (int)Math.round(v[5] * sy)));
     }
 
+    /** Read both orientations once per edit session, never on every drag event. */
+    public static final class Calibration {
+        private final int[] portrait, landscape;
+        public Calibration(Context context) {
+            portrait = read(context, true);
+            landscape = read(context, false);
+        }
+        public Rect area(boolean wide, int width, int height) {
+            return bounds(wide ? landscape : portrait, width, height);
+        }
+    }
+
     public static View wrap(View game) {
         FrameLayout frame = new FrameLayout(game.getContext()) {
             int[] portrait, landscape;

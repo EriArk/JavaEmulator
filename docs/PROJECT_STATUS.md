@@ -18,15 +18,20 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## Reusable touch layouts (2026-12-19)
 
-**Local development only.** [Issue #194](https://github.com/EriArk/JavaEmulator/issues/194) adds
-[editable copies and standalone layout exchange](SHARED_PROFILES.md#touch-layout-templates-local-development-build-december-19).
+**RC 9 candidate (build 352).** Saved layouts now resolve their source before export,
+sharing, copying or use as a template. Uncertain cases prompt at the time of
+the action. The preview matches the game surface, density and keypad layer.
+[Measurements and test limits](checks/2026-12-19-touch-alignment.md).
+These fixes have not been distributed.
+
+**[1.0.0 RC 8](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.8).** [Issue #194](https://github.com/EriArk/JavaEmulator/issues/194) adds
+[editable copies and standalone layout exchange](SHARED_PROFILES.md#touch-layout-templates).
 In the Modern editor, add a round, square or wide button and select one or more
 keys on the guest control diagram. A button can hold them for the duration of the
 touch or toggle them together. Tap a button to reassign it, drag to move it or
 hold it to edit its properties. A copy keeps the source
 profile independent. Native controls with different meanings require review.
 [Android emulator checks and limitations](checks/2026-12-19-touch-templates.md).
-No public or private distribution was updated for this work.
 
 ## 1.0.0 RC 7 (2026-12-16)
 

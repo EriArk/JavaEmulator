@@ -8,7 +8,7 @@
     <string name="template_share">Partager la disposition</string>
     <string name="template_options">Modèles et partage</string>
     <string name="template_from">Commandes · %1$s</string>
-    <string name="template_source">Touches d’origine</string>
+    <string name="template_source">Pour quelle plateforme cette disposition a-t-elle été créée ?</string>
     <string name="template_replace">Remplacer la disposition tactile de ce jeu ? L’original est conservé.</string>
     <string name="template_incompatible">Clavier différent. Enregistrez l’original ou choisissez un autre modèle.</string>
     <string name="template_invalid">Disposition illisible. Vérifiez le fichier.</string>

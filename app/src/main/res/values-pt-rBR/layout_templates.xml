@@ -8,7 +8,7 @@
     <string name="template_share">Compartilhar layout</string>
     <string name="template_options">Modelos e compartilhamento</string>
     <string name="template_from">Controles · %1$s</string>
-    <string name="template_source">Botões originais</string>
+    <string name="template_source">Para qual plataforma este layout foi criado?</string>
     <string name="template_replace">Substituir o layout deste jogo? O original será mantido.</string>
     <string name="template_incompatible">Teclado diferente. Salve o original ou escolha outro modelo.</string>
     <string name="template_invalid">Erro ao ler o layout. Confira o arquivo.</string>

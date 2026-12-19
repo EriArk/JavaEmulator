@@ -237,6 +237,7 @@ public final class TouchLayoutEditor extends Dialog {
         state.putBoolean("assigning", assigning);
         state.putBoolean("adapting", adapting);
         state.putString("touchDraft",new com.google.gson.Gson().toJson(draft));
+        state.putBoolean("digitsOpen", preview.deck.digitsOpen());
         state.putBoolean("landscape",landscape); state.putInt("tab",tab); state.putInt("block",selected);
         state.putBoolean("handleMode", handleMode);
         state.putString("touchButton", selectedButton);
@@ -251,6 +252,7 @@ public final class TouchLayoutEditor extends Dialog {
                 if(restored!=null) { copyLayout(restored,draft); copyHandle(restored,draft); }
             } catch(RuntimeException ignored) { }
         }
+        preview.deck.previewLayer(state.getBoolean("digitsOpen", preview.deck.digitsOpen()));
         landscape=state.getBoolean("landscape",landscape); tab=Math.max(0,Math.min(4,state.getInt("tab")));
         quick = modern != null && state.getBoolean("quick", quick);
         assigning = state.getBoolean("assigning", assigning);
@@ -284,6 +286,15 @@ public final class TouchLayoutEditor extends Dialog {
         settings.post(() -> settings.scrollTo(0, scroll));
         controls.removeAllViews();
         scale = null;
+        if (!handleMode && preview.deck.compactMode()) {
+            // Compact mode moves the 123 switch out of the deck and into the game toolbar.
+            int label = preview.deck.compactKeypadOpen() ? R.string.nokia_close_keypad : R.string.nokia_open_keypad;
+            controls.addView(mappingButton(getContext().getString(label), false, () -> {
+                preview.deck.setCompactKeypad(!preview.deck.compactKeypadOpen());
+                preview.rebuild();
+                buildControls();
+            }), new LinearLayout.LayoutParams(-1, dp(48)));
+        }
         if (!handleMode && (quick || tab == 3 && (assigning || modern!=null))) {
             LinearLayout actions = new LinearLayout(getContext());
             String add = getContext().getString(R.string.template_add);
@@ -947,18 +958,18 @@ public final class TouchLayoutEditor extends Dialog {
 
     private void nudge(int dx, int dy) {
         RectF b = snap ? selectedBounds() : null;
-        if (b == null) move(dx * FREE_NUDGE, dy * FREE_NUDGE);
+        if (b == null) move(dx * FREE_NUDGE * preview.density, dy * FREE_NUDGE * preview.density);
         else move(gridDelta(b.centerX(), dx), gridDelta(b.centerY(), dy));
     }
 
     // An off-grid button advances to the next line in the requested direction.
-    private static float gridDelta(float center, int direction) {
+    private float gridDelta(float center, int direction) {
         if (direction == 0) return 0;
-        return direction * (float) (Math.floor(direction * center / STEP + .001) + 1) * STEP - center;
+        return direction * (float) (Math.floor(direction * center / preview.step + .001) + 1) * preview.step - center;
     }
 
     private void move(float x,float y) {
-        if (handleMode) GameHandlePlacement.move(draft, landscape, preview.safeArea(), 48, x, y);
+        if (handleMode) GameHandlePlacement.move(draft, landscape, preview.safeArea(), dp(48), x, y);
         else if (preview.pressedKey!=null) {
             String id=preview.pressedKey.id;
             if (preview.pressedKey.isExtra()) preview.deck.moveExtra(id,x,y);
@@ -1039,9 +1050,13 @@ public final class TouchLayoutEditor extends Dialog {
     private int color(int id) { return AppPalette.color(getContext(),id); }
     private int dp(int value) { return Math.round(value*getContext().getResources().getDisplayMetrics().density); }
 
-    private final class Preview extends View {
+    final class Preview extends View {
         final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
         final TouchDeck deck;
+        final TouchPreviewHost host;
+        final float density = getResources().getDisplayMetrics().density;
+        final float step = STEP * density;
+        private float areaWidth, areaHeight;
         float zoom=1, offsetX,offsetY,lastX,lastY;
         private float grabX, grabY;
         private boolean dragging;
@@ -1049,26 +1064,31 @@ public final class TouchLayoutEditor extends Dialog {
         int pointer=-1;
         Preview(Context context) {
             super(context); setContentDescription(getContext().getString(R.string.controls_touch_preview));
-            deck=new TouchDeck(draft,1,new TouchDeck.Sink() {
+            host = new TouchPreviewHost(context, TouchLayoutEditor.this.getWindow().getDecorView(), draft);
+            deck=new TouchDeck(draft,density,new TouchDeck.Sink() {
                 public void press(int key) { } public void release(int key) { } public void repeat(int key) { }
                 public void feedback() { } public void invalidate() { Preview.this.invalidate(); }
-            }); rebuild();
+            });
+            host.configure(deck);
+            rebuild();
         }
-        private float logicalWidth() {
-            android.util.DisplayMetrics metrics=getResources().getDisplayMetrics();
-            return (landscape ? Math.max(metrics.widthPixels,metrics.heightPixels) : Math.min(metrics.widthPixels,metrics.heightPixels))/metrics.density;
+        void rebuild() {
+            android.graphics.Rect area = host.measure(landscape, deck.compactMode());
+            areaWidth = area.width();
+            areaHeight = area.height();
+            deck.setTheme(getContext());
+            deck.layout(areaWidth, areaHeight);
+            zoom = Math.max(.01f, Math.min((getWidth()-dp(16))/areaWidth,(getHeight()-dp(16))/areaHeight));
+            offsetX = (getWidth()-areaWidth*zoom)/2;
+            offsetY = (getHeight()-areaHeight*zoom)/2;
+            invalidate();
         }
-        private float logicalHeight() {
-            android.util.DisplayMetrics metrics=getResources().getDisplayMetrics();
-            return (landscape ? Math.min(metrics.widthPixels,metrics.heightPixels) : Math.max(metrics.widthPixels,metrics.heightPixels))/metrics.density;
-        }
-        void rebuild() { deck.setTheme(getContext()); deck.layout(logicalWidth(),logicalHeight()); invalidate(); }
         private float[] gridDots;
         private int columns, rows;
 
         private void drawGrid(Canvas canvas, float width, float height) {
-            int cols = (int) Math.ceil(width / STEP) - 1;
-            int lines = (int) Math.ceil(height / STEP) - 1;
+            int cols = (int) Math.ceil(width / step) - 1;
+            int lines = (int) Math.ceil(height / step) - 1;
             if (cols <= 0 || lines <= 0) return;
             if (columns != cols || rows != lines) {
                 columns = cols;
@@ -1076,8 +1096,8 @@ public final class TouchLayoutEditor extends Dialog {
                 gridDots = new float[2 * cols * lines];
                 int i = 0;
                 for (int y = 1; y <= lines; y++) for (int x = 1; x <= cols; x++) {
-                    gridDots[i++] = x * STEP;
-                    gridDots[i++] = y * STEP;
+                    gridDots[i++] = x * step;
+                    gridDots[i++] = y * step;
                 }
             }
             // The deck paints its own background outside the game area.
@@ -1085,22 +1105,20 @@ public final class TouchLayoutEditor extends Dialog {
             for (TouchDeck.Key key : deck.getKeys()) canvas.clipOutRect(key.bounds);
             paint.setColor(color(R.color.text_primary));
             paint.setAlpha(86);
-            paint.setStrokeWidth(Math.min(STEP / 4f, Math.max(1.5f, dp(1)) / zoom));
+            paint.setStrokeWidth(Math.min(step / 4f, Math.max(1.5f, dp(1)) / zoom));
             canvas.drawPoints(gridDots, paint);
             canvas.restore();
         }
 
-        private RectF safeArea() { return new RectF(0, 0, logicalWidth(), logicalHeight()); }
-        private RectF handleBounds() { return GameHandlePlacement.bounds(draft, landscape, safeArea(), 48); }
+        private RectF safeArea() { return new RectF(0, 0, areaWidth, areaHeight); }
+        private RectF handleBounds() { return GameHandlePlacement.bounds(draft, landscape, safeArea(), dp(48)); }
         @Override protected void onSizeChanged(int w,int h,int oldw,int oldh) { super.onSizeChanged(w,h,oldw,oldh); rebuild(); }
         @Override protected void onDraw(Canvas canvas) {
-            float w=logicalWidth(),h=logicalHeight();
-            zoom=Math.max(.01f,Math.min((getWidth()-dp(16))/w,(getHeight()-dp(16))/h));
-            offsetX=(getWidth()-w*zoom)/2; offsetY=(getHeight()-h*zoom)/2;
+            float w = areaWidth, h = areaHeight;
             canvas.save(); canvas.translate(offsetX,offsetY); canvas.scale(zoom,zoom);
             paint.setColor(color(R.color.background)); canvas.drawRect(0,0,w,h,paint);
             RectF game=deck.gameArea(w,h); paint.setColor(color(R.color.mapper_lcd)); canvas.drawRect(game,paint);
-            paint.setColor(color(R.color.mapper_lcd_text)); paint.setTextAlign(Paint.Align.CENTER); paint.setTextSize(20);
+            paint.setColor(color(R.color.mapper_lcd_text)); paint.setTextAlign(Paint.Align.CENTER); paint.setTextSize(dp(20));
             if (frame != null && !frame.isRecycled() && !game.isEmpty()) {
                 float fit = Math.min(game.width() / frame.getWidth(), game.height() / frame.getHeight());
                 float dx = frame.getWidth() * fit / 2, dy = frame.getHeight() * fit / 2;
@@ -1113,10 +1131,10 @@ public final class TouchLayoutEditor extends Dialog {
                 RectF handle = handleBounds();
                 android.graphics.drawable.Drawable icon = getContext().getDrawable(R.drawable.ic_arrow_down).mutate();
                 paint.setColor(color(R.color.touch_button));
-                canvas.drawRoundRect(handle, 6, 6, paint);
+                canvas.drawRoundRect(handle, dp(6), dp(6), paint);
                 icon.setTint(color(R.color.accent));
-                icon.setBounds(Math.round(handle.left + 4), Math.round(handle.top + 4),
-                        Math.round(handle.right - 4), Math.round(handle.bottom - 4));
+                icon.setBounds(Math.round(handle.left + dp(4)), Math.round(handle.top + dp(4)),
+                        Math.round(handle.right - dp(4)), Math.round(handle.bottom - dp(4)));
                 icon.draw(canvas);
             }
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeWidth(2/zoom); paint.setColor(color(R.color.accent));
@@ -1126,21 +1144,21 @@ public final class TouchLayoutEditor extends Dialog {
                     canvas.drawRoundRect(key.bounds, radius, radius, paint);
                 }
             } else if (!handleMode && tab == 4) {
-                for (TouchDeck.Key key : deck.getKeys()) if (key.id.equals(selectedExtra)) canvas.drawRoundRect(key.bounds,5,5,paint);
+                for (TouchDeck.Key key : deck.getKeys()) if (key.id.equals(selectedExtra)) canvas.drawRoundRect(key.bounds,dp(5),dp(5),paint);
             } else if (!handleMode && tab == 3) {
                 for (TouchDeck.Key key : deck.getKeys()) {
                     if (selectable(key) && key.codes.length == 0 && !key.id.startsWith("stick:")) {
                         paint.setColor(0xffffa740);
                         RectF marker = new RectF(key.bounds);
                         if (selectedButton.equals(key.id)) marker.inset(3 / zoom, 3 / zoom);
-                        canvas.drawRoundRect(marker,5,5,paint);
+                        canvas.drawRoundRect(marker,dp(5),dp(5),paint);
                     }
                     if (selectedButton.equals(key.id) || isStickSlot(key.id,selectedButton)) {
                         paint.setColor(color(R.color.accent));
-                        canvas.drawRoundRect(key.bounds,5,5,paint);
+                        canvas.drawRoundRect(key.bounds,dp(5),dp(5),paint);
                     }
                 }
-            } else canvas.drawRoundRect(handleMode ? handleBounds() : deck.groupBounds(selected),5,5,paint);
+            } else canvas.drawRoundRect(handleMode ? handleBounds() : deck.groupBounds(selected),dp(5),dp(5),paint);
             if (snap && dragging) {
                 RectF b = selectedBounds();
                 if (b != null) {
@@ -1175,8 +1193,8 @@ public final class TouchLayoutEditor extends Dialog {
             RectF b = selectedBounds();
             if (b == null) return;
             // Quantize the absolute center. Small motion events must accumulate.
-            float dx = Math.round((x - grabX) / STEP) * STEP - b.centerX();
-            float dy = Math.round((y - grabY) / STEP) * STEP - b.centerY();
+            float dx = Math.round((x - grabX) / step) * step - b.centerX();
+            float dy = Math.round((y - grabY) / step) * step - b.centerY();
             if (!dragging) invalidate();
             dragging = true;
             if (Math.abs(dx) > .001f || Math.abs(dy) > .001f) move(dx, dy);
@@ -1203,6 +1221,7 @@ public final class TouchLayoutEditor extends Dialog {
             int index=event.findPointerIndex(pointer);
             if(event.getActionMasked()==MotionEvent.ACTION_DOWN) {
                 float x=(event.getX()-offsetX)/zoom,y=(event.getY()-offsetY)/zoom;
+                if (x < 0 || y < 0 || x >= areaWidth || y >= areaHeight) return false;
                 if (handleMode) {
                     if (!handleBounds().contains(x, y)) return false;
                     beginDrag(event, x, y);

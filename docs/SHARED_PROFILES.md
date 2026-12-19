@@ -7,7 +7,11 @@ build; install Beta 7 over the official app.
 [Release verification](releases/v0.7.0-beta.7-checks.md).
 [Implementation checks](checks/2026-11-14-graphics-profiles.md).
 
-## Touch layout templates (local development build, December 19)
+<a id="touch-layout-templates-local-development-build-december-19"></a>
+## Touch layout templates
+
+RC 8 introduced templates. Automatic platform detection and the preview fixes below
+are in the RC 9 candidate.
 
 To reuse a layout for one game, open **Controls → Touch control profiles → Use as template**.
 Choose a saved layout or **Import layout**. The editor opens on **Buttons**.
@@ -39,13 +43,24 @@ Changes to the copy never edit the original or the other games using it.
   or **Share layout**. The file includes the current combination of inherited
   values and game overrides. The full editor also offers both actions on **Layout**.
 - **Share a named layout.** Open **Settings → Global profiles → Touch controls**,
-  select a profile and choose **Templates and sharing**. Check **Source controls**,
-  especially on older profiles with multiple variants. Export, share or **Edit a copy**.
+  select a profile and choose **Templates and sharing**. Pick **Export layout**,
+  **Share layout** or **Edit a copy**. RC 9 uses the saved
+  control set, or identifies older layouts by their platform-specific controls.
+  A virtual stick alone does not identify a platform. If asked **Which platform
+  was this layout made for?**, choose the original platform, even if the receiving
+  game uses a different one. The action continues immediately. Back cancels the
+  choice. Neither choice changes the saved source profile.
 - **Receive a layout.** Open the attachment with AbyssME where Android offers it,
   or use **Import layout** in the same settings page. No installed game is required.
   Inspect the preview and choose **Done** to name a new profile. Back returns to the
   file options. **Save as new profile** saves the original. Duplicate names get a
   suggested suffix and cannot overwrite an existing profile.
+
+In RC 9 the preview uses the measured game surface when available.
+For a standalone preview, select the same orientation and toolbar configuration as
+the game. Use the keypad action for the compact toolbar or **123** on the regular
+Gamepad to compare the same button layer. The editor scales the entire playing
+area to fit. No conversion of existing layout files is required.
 
 The editor exports version 2 `.abysslayout` files and can import version 1.
 The size limit is 128 KiB. It carries one touch
@@ -140,7 +155,7 @@ remain overrides; new games inherit both global defaults.
 
 ## Extra Gamepad buttons
 
-Open **Controls → Edit touch layout → Extra**. The local development build
+Open **Controls → Edit touch layout → Extra**. RC 8
 also supports new buttons on Phone, Split and native layouts.
 Use **Add control**, choose the guest keys, and drag in the preview or use the
 movement arrows. Each button has its own label, opacity, size and position.

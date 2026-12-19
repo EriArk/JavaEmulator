@@ -237,4 +237,83 @@ public class SharedProfileUiTest {
         }finally{main(()->{if(menu!=null)menu.dismiss();});remove(root);}
     }
 
+
+    @Test public void onlyAmbiguousLayoutAsksAtActionTime() throws Exception {
+        Context c=ApplicationProvider.getApplicationContext();
+        File root=Files.createTempDirectory(c.getCacheDir().toPath(),"layout-source-").toFile();
+        ProfileModel game=new ProfileModel(new File(root,"configs/Game"));
+        game.platformControls=ru.playsoftware.j2meloader.input.PlatformControls.forEngine("playdate");
+        SharedProfiles.Store store=SharedProfiles.CONTROLS;
+        SharedProfiles.Catalog catalog=new SharedProfiles.Catalog();
+        ProfileModel pad=new ProfileModel();
+        pad.touchLayout=ru.playsoftware.j2meloader.input.TouchDeck.GAMEPAD;
+        pad.touchLeftStick=true;
+        store.create(catalog,"ActionProfile",store.values(pad)).controlSet="phone";
+        pad.platformTouchMappings=new java.util.HashMap<>();
+        pad.platformTouchMappings.put("platform:gp32:55",55);
+        store.create(catalog,"Old GP32",store.values(pad));
+        pad.platformTouchMappings.put("platform:zeebo:55",55);
+        store.create(catalog,"Two systems",store.values(pad));
+        store.write(root,catalog);
+        try (ActivityScenario<SettingsActivity> scenario=ActivityScenario.launch(SettingsActivity.class)) {
+            waitForHost(scenario);
+            scenario.onActivity(host -> menu=SharedProfileDialog.show(host,game,null,store));
+            press(menu.text(R.string.template_use));
+            press("Two systems");
+            waitFor(menu.text(R.string.template_source));
+            waitFor("GP32");
+            waitFor("Zeebo");
+            capture("ambiguous-source");
+            main(()->{
+                assertNull(find(menu.getWindow().getDecorView(),"Playdate"));
+                menu.onBackPressed();
+            });
+            waitFor("Two systems");
+            assertNull(store.read(root).profiles.get(2).controlSet);
+            press("Two systems");
+            press("GP32");
+            android.os.SystemClock.sleep(500);
+            main(()->assertNotNull(described(prompt(),menu.text(R.string.controls_touch_preview))));
+            capture("different-source");
+            assertNull(store.read(root).profiles.get(2).controlSet);
+            main(()->menu.dismiss());
+        } finally {remove(root);}
+    }
+
+    @Test public void knownLayoutsGoStraightToEditableCopy() throws Exception {
+        Context c = ApplicationProvider.getApplicationContext();
+        File root = Files.createTempDirectory(c.getCacheDir().toPath(),"layout-known-").toFile();
+        ProfileModel game = new ProfileModel(new File(root,"configs/Game"));
+        SharedProfiles.Store store = SharedProfiles.CONTROLS;
+        SharedProfiles.Catalog catalog = new SharedProfiles.Catalog();
+        ProfileModel layout = new ProfileModel();
+        layout.touchLayout = ru.playsoftware.j2meloader.input.TouchDeck.GAMEPAD;
+        layout.touchLeftStick = true;
+        store.create(catalog,"ActionProfile",store.values(layout)).controlSet = "phone";
+        layout.touchLayout = ru.playsoftware.j2meloader.input.TouchDeck.PHONE;
+        store.create(catalog,"Native",store.values(layout)).controlSet = "zeebo";
+        layout.platformTouchMappings = new java.util.HashMap<>();
+        layout.platformTouchMappings.put("platform:gp32:55",55);
+        store.create(catalog,"Older",store.values(layout));
+        store.write(root,catalog);
+        try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(SettingsActivity.class)) {
+            waitForHost(scenario);
+            for (String title : new String[]{"ActionProfile","Native","Older"}) {
+                scenario.onActivity(host -> menu=SharedProfileDialog.show(host,game,null,store));
+                press(menu.text(R.string.settings_profiles));
+                press(title);
+                press(menu.text(R.string.template_options));
+                waitFor(menu.text(R.string.template_export));
+                waitFor(menu.text(R.string.template_share));
+                main(()->assertNull(find(menu.getWindow().getDecorView(),menu.text(R.string.template_source))));
+                if ("ActionProfile".equals(title)) capture("template-actions");
+                press(menu.text(R.string.template_copy));
+                android.os.SystemClock.sleep(400);
+                main(()->assertNotNull(described(prompt(),menu.text(R.string.controls_touch_preview))));
+                androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+                main(()->menu.dismiss());
+            }
+            assertNull(store.read(root).profiles.get(2).controlSet);
+        } finally { remove(root); }
+    }
 }

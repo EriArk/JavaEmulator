@@ -8,7 +8,7 @@
     <string name="template_share">Share layout</string>
     <string name="template_options">Templates and sharing</string>
     <string name="template_from">Controls · %1$s</string>
-    <string name="template_source">Source controls</string>
+    <string name="template_source">Which platform was this layout made for?</string>
     <string name="template_replace">Use this copy for this game? This replaces its touch layout. The original profile stays unchanged.</string>
     <string name="template_incompatible">Different keypad. You can save the original or choose another template.</string>
     <string name="template_invalid">Cannot read this layout. Check the file and try again.</string>

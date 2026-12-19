@@ -8,7 +8,7 @@
     <string name="template_share">Поделиться раскладкой</string>
     <string name="template_options">Шаблоны и обмен</string>
     <string name="template_from">Управление · %1$s</string>
-    <string name="template_source">Исходные кнопки</string>
+    <string name="template_source">Для какой платформы создавалась эта раскладка?</string>
     <string name="template_replace">Применить копию к этой игре? Она заменит текущую раскладку. Исходный профиль не изменится.</string>
     <string name="template_incompatible">Другой тип клавиатуры. Можно сохранить оригинал или выбрать другой шаблон.</string>
     <string name="template_invalid">Не удалось прочитать раскладку. Проверь файл.</string>

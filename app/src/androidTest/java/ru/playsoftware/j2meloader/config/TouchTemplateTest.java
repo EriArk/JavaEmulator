@@ -291,7 +291,7 @@ public class TouchTemplateTest {
                 assertTrue(preview.getWidth()>0);
                 // Touch the actual extra key, independent of the panel position and device density.
                 android.util.DisplayMetrics m=preview.getResources().getDisplayMetrics();
-                float w=m.widthPixels/m.density,h=m.heightPixels/m.density;
+                float w=a.getWindow().getDecorView().getWidth()/m.density,h=a.getWindow().getDecorView().getHeight()/m.density;
                 float zoom=Math.min((preview.getWidth()-2*Math.round(8*m.density))/w,
                         (preview.getHeight()-2*Math.round(8*m.density))/h);
                 RectF b=key(deck(draft,new ArrayList<>(),w,h),"extra:").bounds;
@@ -432,5 +432,37 @@ public class TouchTemplateTest {
         other.platformControls=PlatformControls.forEngine("zeebo");
         ProfileModel adapted=t.draft(other);
         assertTrue(adapted.touchChords==null || adapted.touchChords.isEmpty());
+    }
+
+    @Test public void resolveSourceBeforeFilteringOrChoosingTheTarget() throws Exception {
+        ProfileModel p=pad();
+        assertEquals(Collections.singletonList("phone"),TouchTemplate.sources("phone",p));
+        assertTrue(TouchTemplate.sources(null,p).size()>2); // Guest 7 and a stick are ambiguous.
+        assertEquals("phone",roundTrip(new TouchTemplate("ActionProfile",p)).controlSet);
+        String gp=PlatformControls.forEngine("gp32").slotPrefix();
+        String zeebo=PlatformControls.forEngine("zeebo").slotPrefix();
+        p.buttonGeometry.put("tall:0:"+gp+gp+"55",new ButtonGeometry());
+        assertEquals(Collections.singletonList("gp32"),TouchTemplate.sources(null,p));
+        assertEquals(Collections.singletonList("gp32"),TouchTemplate.sources("unknown",p));
+        p.platformTouchMappings=new HashMap<>();
+        p.platformTouchMappings.put(zeebo+"55",55);
+        assertEquals(new HashSet<>(Arrays.asList("gp32","zeebo")),new HashSet<>(TouchTemplate.sources(null,p)));
+        assertEquals(Collections.singletonList("phone"),TouchTemplate.sources("phone",p));
+        assertEquals(Collections.singletonList("zeebo"),TouchTemplate.sources("zeebo",p));
+        p.platformControls=PlatformControls.forEngine("gp32");
+        TouchTemplate t=roundTrip(new TouchTemplate("Gamepad",p));
+        assertEquals("gp32",t.controlSet);
+        ProfileModel target=new ProfileModel();
+        target.platformControls=PlatformControls.forEngine("zeebo");
+        assertFalse(t.compatible(target));
+        assertSame(target.platformControls,t.draft(target).platformControls);
+        assertEquals("gp32",t.controlSet);
+        assertEquals(TouchTemplate.knownSource("kaios"),TouchTemplate.knownSource("mre"));
+        assertNull(TouchTemplate.knownSource("unknown"));
+        p.buttonGeometry.clear();
+        p.platformTouchMappings.clear();
+        p.touchChords=new HashMap<>();
+        p.touchChords.put(gp+"55", new int[]{-5,-7});
+        assertEquals(Collections.singletonList("gp32"),TouchTemplate.sources(null,p));
     }
 }
