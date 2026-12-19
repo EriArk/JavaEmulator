@@ -1,0 +1,10 @@
+<resources>
+    <string name="edit_save_question">¿Guardar cambios en %1$s?</string>
+    <string name="edit_discard">Descartar</string>
+    <string name="edit_continue">Seguir editando</string>
+    <string name="edit_saved_here">Guardado para este juego</string>
+    <string name="edit_here">Este juego</string>
+    <string name="edit_vibration">Vibración</string>
+    <string name="edit_stick">Palanca</string>
+    <string name="edit_undo_last">Deshacer el último guardado de ajustes</string>
+</resources>

@@ -272,7 +272,7 @@ public class MicroActivity extends AppCompatActivity {
 		setupQuickSettingsOverlay();
 		settingsPreview = new SettingsPreviewBar(this, this::keepSettingsPreview, this::undoSettingsPreview);
 		settingsPreview.attachTo(binding.midletFrame);
-		if (ProfilesManager.isPreview(microLoader.getTouchSettings())) settingsPreview.start();
+		if (ProfilesManager.isPreview(microLoader.getTouchSettings())) settingsPreview.test(microLoader.getTouchSettings(), this::returnToEditor);
 		binding.gameScreenshotButton.setOnClickListener(v -> takeScreenshot());
 		binding.gameMenuButton.setVisibility(BuildConfig.HANDHELD_MODE ? View.GONE : View.VISIBLE);
 		binding.gameMenuButton.setOnClickListener(v -> openOptionsMenu());
@@ -776,10 +776,22 @@ public class MicroActivity extends AppCompatActivity {
 		}
 		updateQuickSettingsLabels();
 		scheduleQuickSettingsHide();
-		if (settingsPreview != null && ProfilesManager.isPreview(microLoader.getTouchSettings())) settingsPreview.start();
+		if (settingsPreview != null && ProfilesManager.isPreview(microLoader.getTouchSettings())) settingsPreview.test(microLoader.getTouchSettings(), this::returnToEditor);
 	}
 
-	private void keepSettingsPreview() {
+	private void returnToEditor() {
+        ProfileModel trial = microLoader.getTouchSettings();
+        boolean controls = ru.playsoftware.j2meloader.config.GameEdits.testingControls(trial);
+        ProfileModel pending = ProfilesManager.copy(trial);
+        undoSettingsPreview();
+        openOptionsMenu();
+        if (gameMenu == null || !gameMenu.isShowing()) return;
+        GameSettingsPages pages = settingsPages();
+        ProfilesManager.copyInto(pending, pages.draft());
+        if (controls) pages.controls(); else pages.display();
+    }
+
+    private void keepSettingsPreview() {
 		if (!ProfilesManager.keepPreview(microLoader.getTouchSettings())) {
 			Toast.makeText(this, R.string.display_save_failed, Toast.LENGTH_LONG).show(); return;
 		}
@@ -810,6 +822,7 @@ public class MicroActivity extends AppCompatActivity {
 		controllerInput.clear();
 		VirtualKeyboard vk = ContextHolder.getVk();
 		if (vk != null) vk.cancel();
+		settingsPreview.stop();
 		microLoader.previewSettings(draft);
 		if (vk != null) vk.refreshTouchLayout();
 		applyRuntimeDisplaySettings(true);
@@ -1003,7 +1016,7 @@ public class MicroActivity extends AppCompatActivity {
 				((Canvas) current).updateRenderingSettings();
 			}
 		}, this::showGameMenuPage, () -> settingsPages().display())
-				.withGuestScreen(() -> settingsPages().screenPresets(this::showDisplayPage)).show();
+				.withGuestScreen().show();
 	}
 	public void picturePreviewFailed() {
 		if (gameMenu != null) gameMenu.cancelPreviewPage();
@@ -1014,6 +1027,16 @@ public class MicroActivity extends AppCompatActivity {
 			public boolean touchZonesAvailable() { return current instanceof Canvas && ((Canvas) current).hasPointerEvents(); }
             public android.graphics.Bitmap touchZoneFrame() { return current instanceof Canvas ? ((Canvas) current).controllerZoneFrame() : null; }
             public void preview(ProfileModel draft) { previewSettings(draft); }
+            public void saved() {
+                if (fastForward != null) fastForward.stop();
+                controllerInput.clear();
+                VirtualKeyboard keyboard = ContextHolder.getVk();
+                if (keyboard != null) keyboard.cancel();
+                microLoader.applyPreviewSettings();
+                if (keyboard != null) keyboard.refreshTouchLayout();
+                applyRuntimeDisplaySettings(true);
+                menuKey = microLoader.getMenuKeyCode();
+            }
 			public void mapping(ProfileModel draft, Runnable back) {
 				gameMenu.hide();
 				settingsMapper = new MapperDialog(MicroActivity.this, appName, draft, () -> {

@@ -404,6 +404,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		searchExpanded = !restoredSearch.isEmpty() || !genreFilter.isEmpty();
 		restoredSelection = navigation.selection(platform);
 		if (savedInstanceState != null) {
+            pendingCard = savedInstanceState.getBundle("cardSettings");
             pickerPlatform = savedInstanceState.getInt("pickerPlatform", platform);
             pickingSystemFiles = savedInstanceState.getBoolean("pickingSystemFiles");
             pickerModel = savedInstanceState.getString("pickerModel");
@@ -1568,6 +1569,9 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		if (!restoreLocation) rememberVisibleSelection();
 		saveNavigation();
 		super.onSaveInstanceState(state);
+        Bundle settings = cardPages == null ? pendingCard : cardPages.snapshot();
+        if (settings != null && cardPages != null) settings.putString("app", cardPath);
+        state.putBundle("cardSettings", settings);
         state.putInt("pickerPlatform", pickerPlatform);
         state.putBoolean("pickingSystemFiles", pickingSystemFiles);
         state.putString("pickerModel", pickerModel);
@@ -1783,11 +1787,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         }
         if (contextMenu != null) contextMenu.dismiss();
         GameMenuDialog dialog = new GameMenuDialog(requireContext(), appItem.getTitle());
+        cardPages = null;
         contextMenu = dialog;
         dialog.useEdgePanel(); dialog.show();
         dialog.artwork(appItem.getImagePathExt(), appItem.getCoverPathExt());
         dialog.setOnDismissListener(d -> {
-            if (contextMenu == dialog) contextMenu = null;
+            if (contextMenu == dialog) { contextMenu = null; cardPages = null; }
             if (binding != null && isAdded() && ru.playsoftware.j2meloader.input.DeviceControls.connected(requireContext())) {
                 if (platformHome) binding.platformGrid.focusCollection();
                 else focusGame(appItem.getPath());
@@ -1797,9 +1802,13 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     }
 
     private GameMenuDialog contextMenu;
+    private ru.playsoftware.j2meloader.config.GameSettingsPages cardPages;
+    private Bundle pendingCard;
+    private String cardPath;
     private ru.playsoftware.j2meloader.input.MapperDialog contextMapper;
 
     private void populateGameActions(GameMenuDialog dialog, AppItem item) {
+        cardPages = null;
         dialog.page(getString(R.string.library_actions));
         dialog.primaryAction(getString(SetupDialog.playLabel(requireContext(), item, R.string.library_play)), android.R.drawable.ic_media_play, () -> { dialog.dismiss(); startApp(item, false); });
         if (item instanceof ExternalLibrary.Item) {
@@ -1990,7 +1999,12 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                     public void back() { populateGameActions(dialog, item); }
                 });
         pages.setHomeAction(() -> populateGameActions(dialog, item));
-        if (controls) pages.controls(); else if (external != null) external.displaySettings(pages); else pages.display();
+        cardPages = pages;
+        cardPath = item.getPathExt();
+        Runnable display = () -> { if (external != null) external.displaySettings(pages); else pages.display(); };
+        if (pendingCard != null && cardPath.equals(pendingCard.getString("app"))) pages.restore(pendingCard, display);
+        else if (controls) pages.controls();
+        else display.run();
     }
 
     private void openPinnedGame() {
@@ -2155,6 +2169,15 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 		items.removeIf(item -> "indexed".equals(item.getPreparationState())
 				&& installedSources.contains(SourceIdentity.libraryKey(item.getSourceKey())));
         items.addAll(externalItems);
+        if (pendingCard != null && databaseLoaded && externalLoaded && binding != null) {
+            if (contextMenu == null) for (AppItem item : items) {
+                if (!pendingCard.getString("app", "").equals(item.getPathExt())) continue;
+                showActions(binding.appsRecycler, item);
+                showCardSettings(contextMenu, item, false);
+                break;
+            }
+            pendingCard = null;
+        }
 		bothNgageGenerations = LibraryQuery.hasBothNgageGenerations(externalItems);
 		if (externalLoaded && !bothNgageGenerations && generation != 0) {
 			generation = 0;
@@ -2378,6 +2401,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	@Override
 	public void onDestroyView() {
+        cardPages = null;
         if (migration != null) migration.cancel(true);
 		if (contextMapper != null) { contextMapper.setOnDismissListener(null); contextMapper.dismiss(); contextMapper = null; }
 		if (contextMenu != null) { contextMenu.setOnDismissListener(null); contextMenu.dismiss(); contextMenu = null; }

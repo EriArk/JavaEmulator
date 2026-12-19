@@ -61,8 +61,11 @@ public class GamePresetsUiTest {
             View label = find(root(), TextView.class, "Picture size");
             assertTrue("Setting labels open their choices", label.isClickable());
             assertFalse("Controller navigation uses the selector, not a duplicate label stop", label.isFocusable());
-            assertTrue(find((View)label.getParent(), Spinner.class, null).getBackground()
-                    instanceof ru.playsoftware.j2meloader.ui.ConsoleSurface);
+            Spinner selector = (Spinner) find((View)label.getParent(), Spinner.class, null);
+            assertNotNull(selector.getBackground());
+            if (ru.playsoftware.j2meloader.ui.ModernPopup.forContext(a) == null)
+                assertTrue(selector.getBackground() instanceof ru.playsoftware.j2meloader.ui.ConsoleSurface);
+            else assertNotNull(selector.getPopupBackground());
             assertEquals(3, ((Spinner)find((View)label.getParent(), Spinner.class, null)).getCount());
         }); idle();
         choose("Picture size", 2); choose("Image rotation", 2); choose("Frame rate limit", 4);
@@ -262,7 +265,7 @@ public class GamePresetsUiTest {
         }
     }
 
-    @Test public void tactileFeedbackIsPerGameAndRequiresTryForEveryTouchLayout() {
+    @Test public void standaloneTactileFeedbackPersistsWithoutTryForEveryTouchLayout() {
         org.junit.Assume.assumeFalse(ru.playsoftware.j2meloader.BuildConfig.HANDHELD_MODE);
         scenario.onActivity(activity -> {
             for (boolean javaGame : new boolean[]{true, false}) for (int layout = 0; layout < (javaGame ? 3 : 2); layout++) {
@@ -275,7 +278,10 @@ public class GamePresetsUiTest {
                 });
                 editor.controls();
                 find(root(), TextView.class, "Tactile feedback").performClick();
-                assertFalse(source.vkFeedback); assertNull(applied); assertTrue(editor.draft().vkFeedback);
+                assertTrue(source.vkFeedback);
+                assertTrue(ProfilesManager.loadConfig(source.dir).vkFeedback);
+                assertNull(applied);
+                assertTrue(editor.draft().vkFeedback);
                 assertTrue(find(root(), TextView.class, "Try in game").performClick());
                 assertTrue(applied.vkFeedback); assertEquals(layout, applied.touchLayout.intValue());
             }
@@ -283,8 +289,19 @@ public class GamePresetsUiTest {
     }
 
     @Test public void screenAutoFallbackIsReversibleAndRequiresTry() {
-        scenario.onActivity(activity -> pages.screenPresets(() -> backs++)); idle();
-        choose(0);
+        scenario.onActivity(activity -> {
+            pages.screenPresets(() -> backs++);
+            String title = activity.getString(ru.playsoftware.j2meloader.R.string.game_phone_resolution);
+            find(root(), TextView.class, title + " · " + JavaScreen.size(176, 220)).performClick();
+        }); idle();
+        scenario.onActivity(activity -> {
+            java.util.List<View> windows = android.view.inspector.WindowInspector.getGlobalWindowViews();
+            ((Spinner)find(windows.get(windows.size()-1), Spinner.class, null)).setSelection(0);
+        }); idle();
+        scenario.onActivity(activity -> {
+            java.util.List<View> windows = android.view.inspector.WindowInspector.getGlobalWindowViews();
+            windows.get(windows.size()-1).findViewById(android.R.id.button1).performClick();
+        }); idle();
         scenario.onActivity(activity -> {
             assertEquals(176, source.screenWidth); assertNull(applied);
             assertEquals(240, pages.draft().screenWidth); assertEquals(320, pages.draft().screenHeight);
@@ -343,9 +360,12 @@ public class GamePresetsUiTest {
             });
             pages.display();
         }); idle();
-        scenario.onActivity(activity -> assertEquals("60 FPS",
-                ((Spinner) find(root(), Spinner.class, null)).getSelectedItem().toString()));
-        choose(0);
+        scenario.onActivity(activity -> {
+            View label = find(root(), TextView.class, "Frame rate limit");
+            Spinner fps = (Spinner) find((View) label.getParent(), Spinner.class, null);
+            assertEquals("60 FPS", fps.getSelectedItem().toString());
+        });
+        choose("Frame rate limit", 0);
         scenario.onActivity(activity -> {
             assertEquals(60, source.getNativeFpsLimit()); assertNull(applied);
             find(root(), TextView.class, "Try changes").performClick();
@@ -361,7 +381,9 @@ public class GamePresetsUiTest {
 
     @Test public void phonePresetOnlyReachesHostAfterExplicitRestartAction() {
         scenario.onActivity(activity -> pages.phonePresets(() -> backs++, draft -> applied = ProfilesManager.copy(draft))); idle();
-        choose(4); // Sony Ericsson.
+        int sony = java.util.Arrays.asList(GamePresets.phoneNames()).indexOf("Sony Ericsson JP-8");
+        assertTrue(sony >= 0);
+        choose(sony + 2); // Current and automatic precede the named profiles.
         scenario.onActivity(activity -> {
             assertNull(applied); assertTrue(source.systemProperties.contains("My custom phone"));
             assertTrue(find(root(), TextView.class, "Restart & try").performClick());

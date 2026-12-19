@@ -65,21 +65,15 @@ public final class GameSettingsActivity extends AppCompatActivity {
             }
             public void back() { pages.home(); }
         });
-        if (state != null && state.containsKey("draft")) {
-            try {
-                ProfileModel restored = new com.google.gson.Gson().fromJson(state.getString("draft"), ProfileModel.class);
-                if (restored != null) ProfilesManager.copyInto(restored, pages.draft());
-            } catch (RuntimeException ignored) { }
-        }
-        String section = state == null ? getIntent().getStringExtra("settings_page") : null;
-        if ("controls".equals(section)) pages.controls();
+        Bundle pending = state == null ? null : state.getBundle("settings");
+        String section = getIntent().getStringExtra("settings_page");
+        if (pending != null) pages.restore(pending, pages::display);
+        else if ("controls".equals(section)) pages.controls();
         else if ("display".equals(section)) pages.display();
         else pages.home();
-        if (state != null) menu.restoreTouchEditor(state.getBundle("touchEditor"), pages.draft(), pages::controls);
     }
     @Override protected void onSaveInstanceState(Bundle state) {
-        if (pages != null) state.putString("draft", new com.google.gson.Gson().toJson(pages.draft()));
-        if (menu != null) state.putBundle("touchEditor", menu.saveTouchEditor());
+        if (pages != null) state.putBundle("settings", pages.snapshot());
         super.onSaveInstanceState(state);
     }
     @Override protected void onDestroy() {

@@ -20,6 +20,21 @@ public class SettingsTrialTest {
     }
     @After public void cleanup() { for (File f : dir.listFiles()) assertTrue(f.delete()); assertTrue(dir.delete()); }
 
+    @Test public void interruptedDraftDoesNotOverwriteNewerGameSettings() {
+        GameEdits first = new GameEdits(model, ProfilesManager.copy(model), () -> fail());
+        first.draft.screenWidth = 176;
+        String state = first.snapshot();
+        model.orientation = 3;
+        assertTrue(ProfilesManager.saveConfig(model));
+        GameEdits reopened = new GameEdits(model, ProfilesManager.copy(model), () -> fail());
+        reopened.restore(state);
+        assertEquals(176, reopened.draft.screenWidth);
+        assertEquals(3, reopened.draft.orientation);
+        assertEquals(240, ProfilesManager.loadConfig(dir).screenWidth);
+        reopened.discard();
+        assertFalse(reopened.dirty(GameEdits.Scope.PAGE, reopened.draft));
+    }
+
     @Test public void previewNeverAutosavesAndUndoRestoresAllSettings() {
         String properties = model.systemProperties;
         ProfilesManager.beginPreview(model);
@@ -265,5 +280,63 @@ public class SettingsTrialTest {
         GamePresets.phone(draft, "Samsung");
         SettingsTrial.stage(draft); SettingsTrial.discard(dir); SettingsTrial.claim(model);
         assertFalse(ProfilesManager.isPreview(model));
+    }
+
+    @Test public void layoutSaveSurvivesPictureRollbackAndLeavesParentEditsPending() {
+        ProfilesManager.beginPreview(model);
+        model.screenWidth = 128;
+        ProfileModel draft = ProfilesManager.copy(model);
+        GameEdits edits = new GameEdits(model, draft, () -> {});
+        draft.fpsLimit = 47;
+        ProfileModel child = ProfilesManager.copy(draft);
+        child.touchLayout = 1;
+        child.touchLeftStick = true;
+        child.touchOpacity = 42;
+        assertTrue(edits.save(GameEdits.Scope.LAYOUT, child));
+        assertEquals(128, model.screenWidth);
+        assertEquals(47, draft.fpsLimit);
+        assertTrue(edits.dirty(GameEdits.Scope.PAGE, draft));
+        assertFalse(edits.dirty(GameEdits.Scope.LAYOUT, draft));
+        ProfilesManager.undoPreview(model);
+        assertEquals(42, model.touchOpacity);
+        ProfileModel reopened = ProfilesManager.loadConfig(dir);
+        assertEquals(240, reopened.screenWidth);
+        assertNotEquals(47, reopened.fpsLimit);
+        assertEquals(42, reopened.touchOpacity);
+        assertTrue(reopened.touchLeftStick);
+        assertEquals(Integer.valueOf(1), reopened.touchLayout);
+    }
+
+    @Test public void noWriteOnRevertAndRetryDoesNotLoseDraft() {
+        ProfileModel draft = ProfilesManager.copy(model);
+        GameEdits edits = new GameEdits(model, draft, () -> {});
+        draft.vkFeedback = !draft.vkFeedback;
+        assertTrue(edits.dirty(GameEdits.Scope.PAGE, draft));
+        draft.vkFeedback = model.vkFeedback;
+        assertFalse(edits.dirty(GameEdits.Scope.PAGE, draft));
+        model.dir = new File(dir, "unavailable");
+        assertTrue(edits.save(GameEdits.Scope.PAGE, draft));
+        draft.vkFeedback = !draft.vkFeedback;
+        assertFalse(edits.save(GameEdits.Scope.PAGE, draft));
+        assertNotEquals(model.vkFeedback, draft.vkFeedback);
+        model.dir = dir;
+        assertTrue(edits.save(GameEdits.Scope.PAGE, draft));
+        assertEquals(draft.vkFeedback, ProfilesManager.loadConfig(dir).vkFeedback);
+        assertFalse(edits.dirty(GameEdits.Scope.PAGE, draft));
+    }
+
+    @Test public void undoAfterReopenOnlyRestoresLastEdit() {
+        ProfileModel draft = ProfilesManager.copy(model);
+        GameEdits session = new GameEdits(model, draft, () -> {});
+        int before = model.touchOpacity;
+        draft.touchOpacity = 41;
+        assertTrue(session.save(GameEdits.Scope.LAYOUT, draft));
+        ProfileModel reopened = ProfilesManager.loadConfig(dir);
+        reopened.fpsLimit = 30;
+        GameEdits later = new GameEdits(reopened, ProfilesManager.copy(reopened), () -> {});
+        assertTrue(later.hasPrevious());
+        assertTrue(later.undoLast());
+        assertEquals(before, ProfilesManager.loadConfig(dir).touchOpacity);
+        assertEquals(30, ProfilesManager.loadConfig(dir).fpsLimit);
     }
 }

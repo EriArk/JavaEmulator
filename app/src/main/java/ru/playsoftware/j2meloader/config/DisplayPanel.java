@@ -16,12 +16,14 @@ public final class DisplayPanel {
                         Runnable render, Runnable back, Runnable advanced) {
         this.menu = menu; this.gpu = gpu; this.nativePhone = nativePhone;
         this.back = back; this.advanced = advanced;
+        // Finish a previous panel before taking the next rollback snapshot.
+        menu.finishPagePreview();
         preview = new DisplayPreview(profile, render); draft = preview.draft();
     }
-    private Runnable guestScreen;
+    private boolean guestScreen;
 
-    public DisplayPanel withGuestScreen(Runnable edit) {
-        guestScreen = edit;
+    public DisplayPanel withGuestScreen() {
+        guestScreen = true;
         return this;
     }
 
@@ -59,27 +61,29 @@ public final class DisplayPanel {
             menu.choice(menu.text(R.string.game_rotation), menu.labels(R.array.game_rotations),
                     Math.floorMod(draft.screenRotation / 90, 4), i -> { draft.screenRotation = i * 90; apply(); });
         }
-        if (guestScreen != null) {
+        if (guestScreen) {
             menu.action(menu.text(R.string.game_phone_resolution) + " · " + JavaScreen.size(draft.screenWidth, draft.screenHeight),
-                    R.drawable.ic_quick_size, () -> { undoQuietly(); guestScreen.run(); });
+                    R.drawable.ic_quick_size, () -> JavaScreen.pick(menu.getContext(), draft,
+                            draft.screenWidth, draft.screenHeight, (w, h) -> {
+                                draft.screenWidth = w;
+                                draft.screenHeight = h;
+                                apply();
+                                return true;
+                            }));
         }
-        if (guestScreen != null) SharedProfileDialog.background(menu, draft, this::apply);
+        if (guestScreen) SharedProfileDialog.background(menu, draft, this::apply);
         menu.toggle(menu.text(R.string.PREF_SHOW_FPS), draft.showFps, enabled -> {
             draft.showFps = enabled;
             apply();
         });
-        menu.previewDecisions(() -> {
-            if (preview.keep()) back.run(); else menu.message(menu.text(R.string.game_save_settings_failed));
-        }, () -> { undoQuietly(); back.run(); });
+        menu.pictureActions(preview::dirty, preview::keep, back, () -> { undoQuietly(); back.run(); });
         menu.action(menu.text(R.string.editor_graphics) + (nativePhone ? " / " + menu.text(R.string.game_advanced) : ""), R.drawable.ic_baseline_tune_24, () -> {
-            undoQuietly();
             // Native geometry needs the host's full Try flow; paused LCD previews never call the guest.
-            if(nativePhone){ advanced.run(); return; }
-            draft=preview.draft();
+            if (nativePhone) { menu.leaveGameSettings(advanced); return; }
             SharedProfileDialog.show(menu.getContext(), draft, this::apply, SharedProfiles.GRAPHICS);
         });
-        menu.action(menu.text(R.string.game_performance_advanced), R.drawable.ic_baseline_tune_24, advanced);
-        menu.setBackAction(back);
+        menu.action(menu.text(R.string.game_performance_advanced), R.drawable.ic_baseline_tune_24, () -> menu.leaveGameSettings(advanced));
+        menu.setBackAction(() -> menu.leaveGameSettings(back));
     }
     private void apply() {
         boolean failed = false;

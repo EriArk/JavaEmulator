@@ -66,6 +66,49 @@ public final class ControllerMapperView extends LinearLayout {
     private final Spinner profilePicker;
     private final Button detect;
     private final Button saveAction;
+
+    void snapshot(android.os.Bundle state) {
+        state.putString("mappings", new com.google.gson.Gson().toJson(profiles));
+        state.putInt("active", active);
+        state.putInt("selected", selected);
+    }
+
+    void restoreDraft(android.os.Bundle state) {
+        ProfileModel.KeyMappingProfile[] saved = new com.google.gson.Gson().fromJson(
+                state.getString("mappings"), ProfileModel.KeyMappingProfile[].class);
+        profiles.clear();
+        java.util.Collections.addAll(profiles, saved);
+        active = state.getInt("active");
+        refreshProfiles();
+        select(state.getInt("selected"), false);
+        refresh();
+    }
+
+    void acceptChanges() { saveAction.performClick(); }
+
+    EditorSave bindSave(android.app.Dialog dialog, ru.playsoftware.j2meloader.config.GameEdits edits,
+                        String game, Runnable done) {
+        ProfileModel scratch = ru.playsoftware.j2meloader.config.ProfilesManager.copy(edits.draft);
+        java.util.function.Supplier<ProfileModel> snapshot = () -> {
+            scratch.keyMappingProfiles = profiles;
+            scratch.setActiveKeyMappingProfile(active);
+            return scratch;
+        };
+        com.google.gson.Gson json = new com.google.gson.Gson();
+        String initial = json.toJson(profiles);
+        int selected = active;
+        EditorSave guard = new EditorSave(dialog, game,
+                () -> active != selected || !initial.equals(json.toJson(profiles)), new Runnable() {
+            public void run() {
+                setListening(false);
+                if (EditorSave.result(dialog, edits.save(ru.playsoftware.j2meloader.config.GameEdits.Scope.MAPPING,
+                        snapshot.get()), this)) { dialog.dismiss(); done.run(); }
+            }
+        });
+        saveAction.setText(R.string.save);
+        guard.bind(saveAction);
+        return guard;
+    }
     private final LinearLayout headerTitle;
     private final LinearLayout body;
     private final TextView sourceHeading;

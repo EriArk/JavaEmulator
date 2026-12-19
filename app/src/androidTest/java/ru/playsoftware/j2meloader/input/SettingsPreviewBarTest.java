@@ -213,4 +213,28 @@ public class SettingsPreviewBarTest {
             } finally { bar.stop(); }
         });
     }
+
+    @Test public void controlsCanBeTestedWithoutDeadlineAndRiskyTimeoutReturnsToEditor() {
+        main(() -> {
+            long[] now = {0};
+            int[] edits = {0};
+            SettingsPreviewBar bar = new SettingsPreviewBar(context(false, 1), () -> fail(), () -> fail(), () -> now[0]);
+            ru.playsoftware.j2meloader.config.ProfileModel trial = new ru.playsoftware.j2meloader.config.ProfileModel();
+            ru.playsoftware.j2meloader.config.ProfilesManager.beginPreview(trial);
+            trial.touchSize = 2;
+            try {
+                bar.test(trial, () -> edits[0]++);
+                now[0] += 60000;
+                bar.suspend(); bar.resume();
+                assertEquals(View.VISIBLE, bar.getVisibility());
+                assertEquals(0, edits[0]);
+                bar.stop();
+                trial.screenWidth++;
+                bar.test(trial, () -> edits[0]++);
+                now[0] += 20000;
+                bar.suspend(); bar.resume();
+                assertEquals(1, edits[0]);
+            } finally { bar.stop(); }
+        });
+    }
 }

@@ -1,0 +1,10 @@
+<resources>
+    <string name="edit_save_question">Enregistrer les modifications pour %1$s ?</string>
+    <string name="edit_discard">Ignorer</string>
+    <string name="edit_continue">Continuer à modifier</string>
+    <string name="edit_saved_here">Enregistré pour ce jeu</string>
+    <string name="edit_here">Ce jeu</string>
+    <string name="edit_vibration">Vibration</string>
+    <string name="edit_stick">Stick</string>
+    <string name="edit_undo_last">Annuler le dernier enregistrement</string>
+</resources>

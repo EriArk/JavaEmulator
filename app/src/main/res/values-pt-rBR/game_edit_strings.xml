@@ -1,0 +1,10 @@
+<resources>
+    <string name="edit_save_question">Salvar alterações em %1$s?</string>
+    <string name="edit_discard">Descartar</string>
+    <string name="edit_continue">Continuar editando</string>
+    <string name="edit_saved_here">Salvo para este jogo</string>
+    <string name="edit_here">Este jogo</string>
+    <string name="edit_vibration">Vibração</string>
+    <string name="edit_stick">Analógico</string>
+    <string name="edit_undo_last">Desfazer a última alteração salva</string>
+</resources>

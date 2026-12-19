@@ -8,6 +8,8 @@ import android.view.*;
 import android.widget.*;
 import androidx.preference.*;
 import java.util.Locale;
+import ru.playsoftware.j2meloader.config.SharedProfiles;
+import ru.playsoftware.j2meloader.config.SharedProfileDialog;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.ui.*;
 
@@ -94,6 +96,14 @@ final class SettingsSearch {
 
     private void render(String query) {
         rows.removeAllViews();
+        if (!query.isEmpty()) {
+            destination(query, "pref_graphics_profiles", SharedProfiles.GRAPHICS, R.string.game_phone_resolution, R.string.phone_screen);
+            destination(query, "pref_shared_profiles", SharedProfiles.CONTROLS, R.string.touch_button_opacity, R.string.menu_opacity);
+            destination(query, "pref_shared_profiles", SharedProfiles.CONTROLS, R.string.game_feedback, R.string.edit_vibration);
+            destination(query, "pref_shared_profiles", SharedProfiles.CONTROLS, R.string.edit_stick, R.string.controls_sticks);
+            destination(query, "pref_physical_profiles", SharedProfiles.PHYSICAL, R.string.edit_stick, R.string.controls_left_stick);
+            destination(query, "pref_shared_profiles", SharedProfiles.CONTROLS, R.string.template_import, R.string.template_import);
+        }
         append(root, query);
         if (rows.getChildCount() == 0) {
             TextView empty = new TextView(host);
@@ -104,20 +114,42 @@ final class SettingsSearch {
         }
     }
 
+    private void destination(String query, String key, SharedProfiles.Store store, int target, int alias) {
+        Preference parent = root.findPreference(key);
+        if (parent == null || !parent.isVisible()) return;
+        String label = host.getString(target);
+        if (!normalize(label).contains(query) && !normalize(host.getString(alias)).contains(query)) return;
+        Button hit = new Button(host);
+        if (style == null) ConsoleSurface.apply(hit, ConsoleSurface.Kind.KEY);
+        else style.listAction(hit, false);
+        hit.setTextColor(AppPalette.color(host, R.color.text_primary));
+        hit.setAllCaps(false);
+        hit.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        hit.setMinHeight(host.dp(52));
+        hit.setPadding(host.dp(14), host.dp(10), host.dp(14), host.dp(10));
+        hit.setText(label + " · " + parent.getTitle() + (target == R.string.template_import ||
+                target == R.string.game_phone_resolution ? "" : " · " + host.getString(R.string.shared_profiles_default)));
+        hit.setOnClickListener(v -> {
+            v.requestFocusFromTouch();
+            host.getSystemService(android.view.inputmethod.InputMethodManager.class)
+                    .hideSoftInputFromWindow(v.getWindowToken(), 0);
+            SharedProfileDialog.search(host, store, target);
+        });
+        rows.addView(hit, -1, -2);
+    }
+
     private String terms(String key) {
         if (key == null) return "";
         int[] labels;
         switch (key) {
             case "pref_graphics_profiles":
                 labels = new int[]{R.string.editor_graphics, R.string.game_display, R.string.game_picture_size,
-                        R.string.phone_screen, R.string.game_phone_resolution, R.string.editor_color,
+                        R.string.editor_color,
                         R.string.game_orientation, R.string.game_enhancements}; break;
             case "pref_shared_profiles":
-                labels = new int[]{R.string.editor_touch, R.string.game_touch_layout, R.string.game_button_size,
-                        R.string.touch_button_opacity, R.string.game_feedback, R.string.controls_sticks}; break;
+                labels = new int[]{R.string.editor_touch, R.string.game_touch_layout, R.string.game_button_size}; break;
             case "pref_physical_profiles":
-                labels = new int[]{R.string.editor_pad, R.string.game_controller_mapping, R.string.controls_left_stick,
-                        R.string.controls_right_stick}; break;
+                labels = new int[]{R.string.editor_pad, R.string.game_controller_mapping}; break;
             default: return "";
         }
         StringBuilder terms = new StringBuilder();

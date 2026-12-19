@@ -92,8 +92,9 @@ public final class TouchLayoutEditor extends Dialog {
         };
         root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(color(R.color.background));
         LinearLayout header = new LinearLayout(getContext()); header.setGravity(Gravity.CENTER_VERTICAL);
-        icon(header, getContext().getString(R.string.game_cancel), modern == null ? androidx.appcompat.R.drawable.abc_ic_ab_back_material : R.drawable.ic_popup_close, this::dismiss);
+        icon(header, getContext().getString(R.string.game_cancel), modern == null ? androidx.appcompat.R.drawable.abc_ic_ab_back_material : R.drawable.ic_popup_close, this::cancel);
         TextView title = label(handleMode ? getContext().getString(R.string.game_handle_editor) : getContext().getString(modern == null ? R.string.game_touch_layout : R.string.controls_layout), 18); title.setTypeface(null, android.graphics.Typeface.BOLD);
+        if (edits != null) title.setText(title.getText() + " · " + scope);
         title.setPadding(dp(8), dp(4), dp(6), dp(4));
         title.setMaxLines(2); title.setTextSize(16); title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         if (assigning) {
@@ -155,15 +156,30 @@ public final class TouchLayoutEditor extends Dialog {
             if (handleMode) copyHandle(draft, target); else copyLayout(draft, target);
             dismiss(); done.run();
         };
-        if (modern == null) icon(header, getContext().getString(R.string.controls_use_layout), R.drawable.ic_check, apply);
+        if (modern == null && edits == null) icon(header, getContext().getString(R.string.controls_use_layout), R.drawable.ic_check, apply);
         else {
             TextView doneButton = label(getContext().getString(R.string.pause_done), 14);
             doneButton.setContentDescription(getContext().getString(R.string.controls_use_layout));
             doneButton.setGravity(Gravity.CENTER);
             doneButton.setPadding(dp(12), 0, dp(12), 0);
-            modern.primary(doneButton);
+            if (modern != null) modern.primary(doneButton);
             doneButton.setFocusable(true);
-            doneButton.setOnClickListener(v -> apply.run());
+            if (edits == null) doneButton.setOnClickListener(v -> apply.run());
+            else {
+                doneButton.setText(R.string.save);
+                doneButton.setContentDescription(getContext().getString(R.string.save));
+                ru.playsoftware.j2meloader.config.GameEdits.Scope part = handleMode
+                        ? ru.playsoftware.j2meloader.config.GameEdits.Scope.HANDLE
+                        : ru.playsoftware.j2meloader.config.GameEdits.Scope.LAYOUT;
+                guard = new EditorSave(this, scope, () -> edits.dirty(part, draft), new Runnable() {
+                    public void run() {
+                        if (EditorSave.result(TouchLayoutEditor.this, edits.save(part, draft), this)) {
+                            dismiss(); done.run();
+                        }
+                    }
+                });
+                guard.bind(doneButton);
+            }
             LinearLayout.LayoutParams doneParams = new LinearLayout.LayoutParams(-2, dp(48));
             doneParams.setMarginStart(dp(4));
             header.addView(doneButton, doneParams);
@@ -188,6 +204,19 @@ public final class TouchLayoutEditor extends Dialog {
         root.addView(body, new LinearLayout.LayoutParams(-1,0,1));
         setContentView(root); buildControls();
     }
+    private ru.playsoftware.j2meloader.config.GameEdits edits;
+    private String scope;
+    private EditorSave guard;
+
+    void bind(ru.playsoftware.j2meloader.config.GameEdits session, String game) {
+        edits = session;
+        scope = game;
+    }
+
+    @Override public void cancel() {
+        if (guard == null) super.cancel(); else guard.leave(this::dismiss);
+    }
+
     private void arrange(boolean side) {
         body.setOrientation(side ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         float font=Math.max(1,getContext().getResources().getConfiguration().fontScale);
@@ -266,7 +295,7 @@ public final class TouchLayoutEditor extends Dialog {
     }
     @Override public boolean dispatchKeyEvent(android.view.KeyEvent event) {
         if (event.getKeyCode() == android.view.KeyEvent.KEYCODE_BUTTON_B) {
-            if (event.getAction() == android.view.KeyEvent.ACTION_UP) dismiss(); return true;
+            if (event.getAction() == android.view.KeyEvent.ACTION_UP) cancel(); return true;
         }
         if (event.getKeyCode() == android.view.KeyEvent.KEYCODE_BUTTON_A && getCurrentFocus()!=null && getCurrentFocus().isClickable()) {
             if (event.getAction() == android.view.KeyEvent.ACTION_UP) getCurrentFocus().performClick(); return true;

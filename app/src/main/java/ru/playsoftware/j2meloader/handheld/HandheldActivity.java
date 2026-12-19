@@ -154,7 +154,7 @@ public abstract class HandheldActivity extends Activity {
         devices = new DeviceControls(this, this::releaseKeys, () -> screen.layoutControls(devices.connected()), this::openMenu);
         setContentView(GameArea.wrap(sessionLayout(root)));
         applySettings();
-        if (ProfilesManager.isPreview(profile)) preview.start();
+        if (ProfilesManager.isPreview(profile)) preview.test(profile, this::returnToEditor);
         syncPause();
     }
 
@@ -202,12 +202,14 @@ public abstract class HandheldActivity extends Activity {
     }
     private GameSettingsPages settings() {
         return new GameSettingsPages(menu, profile, true, false, new GameSettingsPages.Host() {
+            public void saved() { applySettings(); }
             public void preview(ProfileModel draft) {
                 ProfilesManager.beginPreview(profile);
                 ProfilesManager.copyInto(draft, profile);
                 applySettings();
                 menu.dismiss();
-                preview.start();
+                preview.stop();
+                preview.test(profile, HandheldActivity.this::returnToEditor);
             }
             public void mapping(ProfileModel draft, Runnable back) { menu.editPhysicalMapping(draft, back); }
             public boolean touchZonesAvailable() { return usesStylus() || multiTouch(); }
@@ -234,6 +236,17 @@ public abstract class HandheldActivity extends Activity {
             public void undo() { HandheldActivity.this.undo(); home(); }
         }, null, fast).home();
     }
+    private void returnToEditor() {
+        boolean controls = ru.playsoftware.j2meloader.config.GameEdits.testingControls(profile);
+        ProfileModel pending = ProfilesManager.copy(profile);
+        undo();
+        openMenu();
+        if (menu == null) return;
+        GameSettingsPages pages = settings();
+        ProfilesManager.copyInto(pending, pages.draft());
+        if (controls) pages.controls(); else pages.display();
+    }
+
     private void keep() {
         if (ProfilesManager.keepPreview(profile)) preview.stop();
         else Toast.makeText(this, R.string.game_save_settings_failed, Toast.LENGTH_LONG).show();

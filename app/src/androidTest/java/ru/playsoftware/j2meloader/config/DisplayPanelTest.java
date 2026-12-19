@@ -41,26 +41,28 @@ public class DisplayPanelTest {
         }
         return null;
     }
-    @Test public void tilePreviewsImmediatelyAndBackRollsBack() {
+    @Test public void tilePreviewsImmediatelyAndBackProtectsDraft() {
         scenario.onActivity(a -> {
             show(true,false); assertNull(find("Try changes")); find("xBRZ").performClick();
             assertEquals(1,profile.getRetroShader()); assertTrue(renders > 0);
             assertEquals(0,ProfilesManager.loadConfig(profile.dir).getRetroShader());
-            menu.onBackPressed(); assertEquals(0,profile.getRetroShader());
+            menu.onBackPressed();
+            assertEquals(1,profile.getRetroShader());
+            assertEquals(0,ProfilesManager.loadConfig(profile.dir).getRetroShader());
         });
     }
-    @Test public void onlyKeepPersistsAndDismissUndoesNextTrial() {
+    @Test public void onlySavePersistsAndDismissUndoesNextTrial() {
         scenario.onActivity(a -> {
-            show(true,false); find("CRT").performClick(); find("Keep").performClick();
+            show(true,false); find("CRT").performClick(); find("Save").performClick();
             assertEquals(2,ProfilesManager.loadConfig(profile.dir).getRetroShader());
             show(true,false); find("Pixel sharp").performClick(); menu.dismiss();
             assertEquals(2,profile.getRetroShader());
         });
     }
-    @Test public void interruptionAndAdvancedDiscardTemporaryPicture() {
+    @Test public void advancedProtectsDraftAndTeardownRestoresPicture() {
         scenario.onActivity(a -> {
             show(true,false); find("xBRZ").performClick(); find("Performance & advanced").performClick();
-            assertEquals(0,profile.getRetroShader());
+            assertEquals(1,profile.getRetroShader());
             show(true,false); find("CRT").performClick(); menu.cancelPreviewPage();
             assertFalse(menu.isShowing()); assertEquals(0,profile.getRetroShader());
         });
@@ -81,7 +83,7 @@ public class DisplayPanelTest {
         androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
         scenario.onActivity(a -> {
             assertTrue(find("CRT").hasFocus());
-            for (String name : new String[]{"Keep", "Undo"}) {
+            for (String name : new String[]{"Save", "Undo"}) {
                 TextView button = find(name);
                 for (ViewParent parent = button.getParent(); parent != null; parent = parent.getParent()) {
                     assertFalse(parent instanceof ScrollView);

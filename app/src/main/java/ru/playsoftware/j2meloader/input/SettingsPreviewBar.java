@@ -21,6 +21,8 @@ public final class SettingsPreviewBar extends LinearLayout {
     private long remainingMillis;
     private long deadline;
     private boolean active;
+    private Runnable editor;
+    private ImageButton editButton;
     private boolean suspended;
     private boolean resumeOnAttach;
     private boolean automaticUndo = true;
@@ -29,7 +31,12 @@ public final class SettingsPreviewBar extends LinearLayout {
             if (!active || suspended) return;
             if (!automaticUndo) return;
             remainingMillis = Math.max(0, deadline - clock.getAsLong());
-            if (remainingMillis == 0) { stop(); undo.run(); return; }
+            if (remainingMillis == 0) {
+                Runnable expired = editor == null ? undo : editor;
+                stop();
+                expired.run();
+                return;
+            }
             int seconds = (int) ((remainingMillis + 999) / 1000);
             label.setText(getContext().getString(R.string.controls_preview_seconds, seconds));
             label.setContentDescription(getResources().getQuantityString(R.plurals.controls_preview_remaining, seconds, seconds));
@@ -74,6 +81,27 @@ public final class SettingsPreviewBar extends LinearLayout {
         button.setBackgroundTintList(null); button.setOnClickListener(v -> action.run());
         LayoutParams lp = new LayoutParams(dp(48), dp(48)); lp.setMarginStart(dp(4)); addView(button, lp);
     }
+    /** Test long enough to play. A risky preview returns to its draft when time runs out. */
+    public void test(ru.playsoftware.j2meloader.config.ProfileModel profile, Runnable returnToEditor) {
+        if (active) return;
+        boolean timed = ru.playsoftware.j2meloader.config.GameEdits.timed(profile);
+        start(timed);
+        if (!timed) {
+            label.setText(R.string.controls_preview);
+            label.setContentDescription(label.getText());
+            label.setVisibility(VISIBLE);
+        }
+        if (ru.playsoftware.j2meloader.config.ProfilesManager.previewNeedsRestart(profile)) return;
+        editor = returnToEditor;
+        if (editButton == null) {
+            String name = getContext().getString(R.string.edit_continue);
+            button(getContext(), name, name, android.R.drawable.ic_menu_edit,
+                    () -> { if (editor != null) editor.run(); });
+            editButton = (ImageButton) getChildAt(getChildCount() - 1);
+        }
+        editButton.setVisibility(VISIBLE);
+    }
+
     public void start() { start(true); }
     /** Recovery must not automatically restart a configuration already known to fail. */
     public void startWithoutTimeout() { start(false); }
@@ -91,7 +119,15 @@ public final class SettingsPreviewBar extends LinearLayout {
         suspended = false; deadline = clock.getAsLong() + remainingMillis;
         setVisibility(VISIBLE); tick.run();
     }
-    public void stop() { active = false; suspended = false; resumeOnAttach = false; handler.removeCallbacks(tick); setVisibility(GONE); }
+    public void stop() {
+        editor = null;
+        if (editButton != null) editButton.setVisibility(GONE);
+        active = false;
+        suspended = false;
+        resumeOnAttach = false;
+        handler.removeCallbacks(tick);
+        setVisibility(GONE);
+    }
     @Override protected void onDetachedFromWindow() {
         resumeOnAttach = active && !suspended;
         suspend(); super.onDetachedFromWindow();

@@ -1,0 +1,10 @@
+<resources>
+    <string name="edit_save_question">Save changes to %1$s?</string>
+    <string name="edit_discard">Discard</string>
+    <string name="edit_continue">Keep editing</string>
+    <string name="edit_saved_here">Saved for this game</string>
+    <string name="edit_here">This game</string>
+    <string name="edit_vibration">Vibration</string>
+    <string name="edit_stick">Stick</string>
+    <string name="edit_undo_last">Undo last save</string>
+</resources>

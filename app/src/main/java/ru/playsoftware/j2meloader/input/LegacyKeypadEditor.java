@@ -23,6 +23,18 @@ import ru.playsoftware.j2meloader.ui.MenuAlertBuilder;
 public final class LegacyKeypadEditor extends Dialog {
     private final ProfileModel target, draft;
     private final Runnable done;
+    private EditorSave guard;
+    private ru.playsoftware.j2meloader.config.GameEdits edits;
+    private String scope;
+
+    void bind(ru.playsoftware.j2meloader.config.GameEdits edits, String scope) {
+        this.edits = edits;
+        this.scope = scope;
+    }
+
+    @Override public void cancel() {
+        if (guard == null) super.cancel(); else guard.leave(this::dismiss);
+    }
     private final VirtualKeyboard keyboard;
     private final CanvasWrapper graphics = new CanvasWrapper(false);
 
@@ -64,8 +76,23 @@ public final class LegacyKeypadEditor extends Dialog {
                         tools.setText(i == 0 ? getContext().getString(R.string.edit_move) : getContext().getString(R.string.edit_resize));
                     } else if (i == 2) visibility(); else opacity();
                 }).show());
-        button(toolbar, getContext().getString(R.string.game_cancel), this::dismiss);
-        button(toolbar, getContext().getString(R.string.controls_use_layout), () -> {
+        button(toolbar, getContext().getString(R.string.game_cancel), this::cancel);
+        if (edits != null) {
+            Button save = button(toolbar, c.getString(R.string.save), () -> {});
+            guard = new EditorSave(this, scope, () -> {
+                draft.legacyKeypad = keyboard.snapshot();
+                return edits.dirty(ru.playsoftware.j2meloader.config.GameEdits.Scope.LAYOUT, draft);
+            }, new Runnable() {
+                public void run() {
+                    draft.legacyKeypad = keyboard.snapshot();
+                    if (EditorSave.result(LegacyKeypadEditor.this, edits.save(
+                            ru.playsoftware.j2meloader.config.GameEdits.Scope.LAYOUT, draft), this)) {
+                        dismiss(); done.run();
+                    }
+                }
+            });
+            guard.bind(save);
+        } else button(toolbar, getContext().getString(R.string.controls_use_layout), () -> {
             target.legacyKeypad = keyboard.snapshot();
             target.touchLayout = TouchDeck.SHARED_LEGACY;
             dismiss(); done.run();

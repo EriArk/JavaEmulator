@@ -1,0 +1,10 @@
+<resources>
+    <string name="edit_save_question">%1$s の変更を保存しますか？</string>
+    <string name="edit_discard">破棄</string>
+    <string name="edit_continue">編集を続ける</string>
+    <string name="edit_saved_here">このゲーム用に保存しました</string>
+    <string name="edit_here">このゲーム</string>
+    <string name="edit_vibration">振動</string>
+    <string name="edit_stick">スティック</string>
+    <string name="edit_undo_last">直前の設定保存を取り消す</string>
+</resources>

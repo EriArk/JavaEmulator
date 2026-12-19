@@ -1,5 +1,8 @@
 package ru.playsoftware.j2meloader.input;
 
+import ru.playsoftware.j2meloader.config.GameEdits;
+import ru.playsoftware.j2meloader.config.ProfileModel;
+
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Color;
@@ -21,6 +24,45 @@ import ru.playsoftware.j2meloader.ui.ModernPopup;
 
 /** A single controller- and touch-accessible entry point for in-game options. */
 public final class GameMenuDialog extends Dialog {
+    private GameEdits edits;
+    private EditorSave exit;
+    public String currentPage() { return pageTitle; }
+    public void bindGame(GameEdits edits) { this.edits = edits; }
+    String scopeTitle() {
+        return android.text.TextUtils.isEmpty(game) ? text(R.string.edit_here) : game;
+    }
+    GameEdits editsFor(ProfileModel model) {
+        return edits != null && edits.draft == model ? edits : null;
+    }
+
+    public void saveActions(GameEdits session, String testLabel, Runnable test, Runnable back) {
+        bindGame(session);
+        Runnable accept = new Runnable() {
+            public void run() {
+                if (session.protectedChange()) { test.run(); return; }
+                if (EditorSave.result(GameMenuDialog.this, session.save(GameEdits.Scope.PAGE, session.draft), this))
+                    back.run();
+            }
+        };
+        decisionButtons(new String[]{text(R.string.save), testLabel}, new Runnable[]{accept, test});
+        exit = new EditorSave(this, scopeTitle(), () -> session.dirty(GameEdits.Scope.PAGE, session.draft), accept);
+        exit.setTestLabel(session::protectedChange, testLabel, (Button) decisions.getChildAt(0), decisions.getChildAt(1));
+        exit.bind(decisions.getChildAt(0));
+    }
+
+    public void protectProfile(String name, java.util.function.BooleanSupplier dirty, Runnable save, Runnable back) {
+        exit = new EditorSave(this, name, dirty, save);
+        setBackAction(() -> leaveGameSettings(back));
+    }
+
+    public void leaveGameSettings(Runnable discard) {
+        if (exit == null) discard.run(); else exit.leave(discard);
+    }
+
+    @Override public void cancel() {
+        leaveGameSettings(super::cancel);
+    }
+
     private final ModernPopup popup;
     private LinearLayout content, header;
     private boolean dock;
@@ -75,22 +117,43 @@ public final class GameMenuDialog extends Dialog {
     }
     public void editTouchLayout(ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done, boolean handle, android.graphics.Bitmap frame) {
         if (editor != null) editor.dismiss();
-        editor = new TouchLayoutEditor(getContext(), draft, done, handle, frame);
-        editor.setOnDismissListener(d -> editor = null);
+        TouchLayoutEditor layout = new TouchLayoutEditor(getContext(), draft, done, handle, frame);
+        layout.bind(editsFor(draft), scopeTitle());
+        editor = layout;
+        editor.setOnDismissListener(d -> { if (editor == layout) editor = null; });
         editor.show();
     }
     public void editZones(ru.playsoftware.j2meloader.config.ProfileModel draft, android.graphics.Bitmap frame, Runnable done) {
         if (editor != null) editor.dismiss();
-        Dialog zones = TouchZoneEditor.open(getContext(), draft, frame, done);
+        Dialog zones = TouchZoneEditor.open(getContext(), draft, frame, done, editsFor(draft), scopeTitle());
         editor = zones;
         if (zones != null) zones.setOnDismissListener(d -> { if (editor == zones) editor = null; });
+    }
+
+    public void editKeypad(ProfileModel draft, Runnable done) {
+        LegacyKeypadEditor keypad = new LegacyKeypadEditor(getContext(), draft, done);
+        keypad.bind(editsFor(draft), scopeTitle());
+        editor = keypad;
+        keypad.setOnDismissListener(d -> { if (editor == keypad) editor = null; });
+        keypad.show();
     }
 
     public void editPhysicalMapping(ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done) {
         if (editor != null) editor.dismiss();
         draft.ensureKeyMappingProfiles();
+        GameEdits session = editsFor(draft);
+        EditorSave[] guard = new EditorSave[1];
         final ControllerMapperView[] mapper = new ControllerMapperView[1];
         Dialog dialog = new Dialog(getContext()) {
+            @Override public Bundle onSaveInstanceState() {
+                Bundle state = new Bundle();
+                mapper[0].snapshot(state);
+                return state;
+            }
+            @Override public void onRestoreInstanceState(Bundle state) { mapper[0].restoreDraft(state); }
+            @Override public void cancel() {
+                if (guard[0] == null) super.cancel(); else guard[0].leave(this::dismiss);
+            }
             @Override public boolean dispatchKeyEvent(KeyEvent event) {
                 return mapper[0].handleKey(event) || super.dispatchKeyEvent(event);
             }
@@ -102,17 +165,19 @@ public final class GameMenuDialog extends Dialog {
             }
         };
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        mapper[0] = new ControllerMapperView(getContext(), text(R.string.game_controller_mapping),
+        mapper[0] = new ControllerMapperView(getContext(), session == null ? text(R.string.game_controller_mapping) : scopeTitle(),
                 draft.keyMappingProfiles, draft.activeKeyMappingProfile, new ControllerMapperView.Listener() {
             public void save(java.util.ArrayList<ru.playsoftware.j2meloader.config.ProfileModel.KeyMappingProfile> profiles, int active) {
+                if (session != null) { mapper[0].acceptChanges(); return; }
                 draft.keyMappingProfiles = profiles; draft.setActiveKeyMappingProfile(active);
                 dialog.dismiss(); done.run();
             }
-            public void cancel() { dialog.dismiss(); }
+            public void cancel() { dialog.cancel(); }
         });
         if (modern()) mapper[0].useQuickPicker(draft.controllerTouchZones);
         mapper[0].setPlatform(draft.platformControls);
-        mapper[0].setSaveLabel(getContext().getString(R.string.controls_use_mapping));
+        if (session == null) mapper[0].setSaveLabel(text(R.string.controls_use_mapping));
+        else guard[0] = mapper[0].bindSave(dialog, session, scopeTitle(), done);
         editor=dialog;
         dialog.setContentView(mapper[0]);
         dialog.setOnDismissListener(d -> { if(editor==dialog) editor=null; });
@@ -121,10 +186,29 @@ public final class GameMenuDialog extends Dialog {
         dialog.getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT,WindowManager.LayoutParams.MATCH_PARENT);
         ru.playsoftware.j2meloader.ui.MenuLayout.watchDialog(dialog);
     }
-    public Bundle saveTouchEditor() { return editor instanceof TouchLayoutEditor ? editor.onSaveInstanceState() : null; }
-    public void restoreTouchEditor(Bundle state, ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done) {
+    Dialog activeEditor() { return editor; }
+    public Bundle savePageState() {
+        Bundle state = new Bundle();
+        state.putInt("scroll", scroll.getScrollY());
+        View focus = getCurrentFocus();
+        CharSequence label = focus instanceof Button ? ((Button) focus).getText()
+                : focus == null ? null : focus.getContentDescription();
+        if (label != null) state.putString("focus", label.toString());
+        if (editor != null && editor.isShowing()) state.putBundle("editor", editor.onSaveInstanceState());
+        return state;
+    }
+
+    public void restorePosition(Bundle state, String title) {
+        pageScroll.put(title, state.getInt("scroll"));
+        pageFocus.put(title, state.getString("focus"));
+    }
+
+    public void restoreGameEditor(Bundle state, ru.playsoftware.j2meloader.config.ProfileModel draft, Runnable done) {
         if (state == null) return;
-        editTouchLayout(draft, done, state.getBoolean("handleMode"), null); editor.onRestoreInstanceState(state);
+        if (state.containsKey("mappings")) editPhysicalMapping(draft, done);
+        else if (state.containsKey("touchDraft")) editTouchLayout(draft, done, state.getBoolean("handleMode"), null);
+        else return;
+        editor.onRestoreInstanceState(state);
     }
     @Override public void dismiss() {
         finishPagePreview();
@@ -336,6 +420,7 @@ public final class GameMenuDialog extends Dialog {
         if (canApply) window.setAttributes(attributes);
     }
     public void page(String title) {
+        exit = null;
         finishPagePreview();
         confirmation = false;
         if (pageTitle != null) {
@@ -578,6 +663,19 @@ public final class GameMenuDialog extends Dialog {
             row.addView(new View(getContext()), space);
         }
     }
+    public void pictureActions(java.util.function.BooleanSupplier dirty, java.util.function.BooleanSupplier keep,
+                               Runnable back, Runnable undo) {
+        Runnable save = new Runnable() {
+            public void run() {
+                if (EditorSave.result(GameMenuDialog.this, keep.getAsBoolean(), this)) back.run();
+            }
+        };
+        decisionButtons(new String[]{text(R.string.save), text(R.string.menu_undo)}, new Runnable[]{save, undo});
+        exit = new EditorSave(this, scopeTitle(), dirty, save);
+        exit.bind(decisions.getChildAt(0));
+        decisions.getChildAt(1).setEnabled(dirty.getAsBoolean());
+    }
+
     public void previewDecisions(Runnable keep, Runnable undo) {
         decisionButtons(new String[]{getContext().getString(R.string.menu_keep), getContext().getString(R.string.menu_undo)}, new Runnable[]{keep, undo});
     }
@@ -708,6 +806,11 @@ public final class GameMenuDialog extends Dialog {
         focusRow(button, label);
         return button;
     }
+    public void focusSetting(String label) {
+        restoreAction = label;
+        restoreScroll = 0;
+    }
+
     private void focusRow(View view, String label) {
         focusDefault(view);
         if (label.equals(restoreAction)) {
@@ -842,7 +945,7 @@ public final class GameMenuDialog extends Dialog {
     public void toggle(String label, boolean checked, java.util.function.Consumer<Boolean> change) {
         android.widget.Switch toggle = new android.widget.Switch(getContext());
         toggle.setForeground(getContext().getDrawable(R.drawable.bg_settings_focus));
-        toggle.setText(label); toggle.setTextSize(15); toggle.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_primary));
+        toggle.setContentDescription(label); toggle.setText(label); toggle.setTextSize(15); toggle.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_primary));
         toggle.setSwitchPadding(dp(12));
         toggle.setPaddingRelative(dp(6), dp(6), dp(8), dp(6));
         toggle.setChecked(checked);

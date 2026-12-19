@@ -2,6 +2,8 @@
 package ru.playsoftware.j2meloader.input;
 
 import android.app.Dialog;
+import ru.playsoftware.j2meloader.config.ProfilesManager;
+import java.io.File;
 import android.content.res.Configuration;
 import ru.playsoftware.j2meloader.config.GameSettingsPages;
 import android.view.ContextThemeWrapper;
@@ -167,6 +169,128 @@ public class SetupPagesTest {
                     } finally { menu.dismiss(); }
                 }
             });
+        }
+    }
+
+    @Test public void oneSaveFromCardPauseAndDockPersistsGeometryWithoutLaunching() throws Exception {
+        android.app.Instrumentation instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation();
+        File dir = java.nio.file.Files.createTempDirectory(instrumentation.getTargetContext().getCacheDir().toPath(),
+                "save-ui-").toFile();
+        try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            for (int route = 0; route < 3; route++) {
+                boolean live = route != 0, quick = route == 2;
+                GameMenuDialog[] menus = new GameMenuDialog[1];
+                activity.onActivity(host -> {
+                    ProfileModel model = new ProfileModel(dir);
+                    model.touchLayout = TouchDeck.PHONE;
+                    model.platformControls = PlatformControls.forEngine("playdate");
+                    assertTrue(ProfilesManager.saveConfig(model));
+                    GameMenuDialog menu = menus[0] = new GameMenuDialog(host, "Pocket Watch");
+                    menu.useEdgePanel();
+                    menu.show();
+                    GameSettingsPages pages = new GameSettingsPages(menu, model, live, false, new GameSettingsPages.Host() {
+                        public void preview(ProfileModel trial) { fail("Unexpected trial"); }
+                        public void mapping(ProfileModel trial, Runnable back) { fail(); }
+                        public void advanced() { fail(); }
+                        public void back() { fail("Unexpected parent exit"); }
+                    });
+                    if (quick) pages.quickLayout();
+                    else {
+                        pages.controls();
+                        assertTrue(find(menu.getWindow().getDecorView(),host.getString(R.string.game_touch_editor)).performClick());
+                    }
+                });
+                instrumentation.waitForIdleSync();
+                android.os.SystemClock.sleep(200);
+                activity.onActivity(host -> {
+                    View root = menus[0].activeEditor().getWindow().getDecorView();
+                    assertFalse(find(root,host.getString(R.string.save)).isEnabled());
+                    assertTrue(find(root,host.getString(R.string.controls_move_right)).performClick());
+                    assertNull(ProfilesManager.loadConfig(dir).buttonGeometry);
+                });
+                instrumentation.waitForIdleSync();
+                android.os.SystemClock.sleep(240);
+                activity.onActivity(host -> {
+                    Dialog editor = menus[0].activeEditor();
+                    View root = editor.getWindow().getDecorView();
+                    LocalizedMenuTest.capture(root, "save-editor");
+                    View save = find(root,host.getString(R.string.save));
+                    assertTrue(save.isEnabled());
+                    if (live) {
+                        assertTrue(save.requestFocusFromTouch());
+                        key(editor, KeyEvent.KEYCODE_DPAD_CENTER);
+                    } else assertTrue(save.performClick());
+                    assertFalse(editor.isShowing());
+                    assertEquals(!quick, menus[0].isShowing());
+                    ProfileModel reopened = ProfilesManager.loadConfig(dir);
+                    assertNotNull(reopened.buttonGeometry);
+                    assertTrue(reopened.buttonGeometry.values().iterator().next().x > 0);
+                    menus[0].dismiss();
+                });
+            }
+        } finally {
+            for (File f : dir.listFiles()) assertTrue(f.delete());
+            assertTrue(dir.delete());
+        }
+    }
+
+    @Test public void quickMappingAndZonesSaveIndependently() throws Exception {
+        android.app.Instrumentation instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation();
+        File dir = java.nio.file.Files.createTempDirectory(instrumentation.getTargetContext().getCacheDir().toPath(),
+                "mapping-save-ui-").toFile();
+        try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            for (boolean zones : new boolean[]{false, true}) {
+                GameMenuDialog[] menus = new GameMenuDialog[1];
+                activity.onActivity(host -> {
+                    ProfileModel model = zones ? ProfilesManager.loadConfig(dir) : new ProfileModel(dir);
+                    assertTrue(ProfilesManager.saveConfig(model));
+                    GameMenuDialog menu = menus[0] = new GameMenuDialog(host, "Pocket Watch");
+                    menu.useEdgePanel();
+                    menu.show();
+                    GameSettingsPages pages = new GameSettingsPages(menu, model, true, new GameSettingsPages.Host() {
+                        public void preview(ProfileModel trial) { fail("Unexpected trial"); }
+                        public void mapping(ProfileModel trial, Runnable back) { fail(); }
+                        public void advanced() { fail(); }
+                        public void back() { fail(); }
+                        public boolean touchZonesAvailable() { return true; }
+                        public android.graphics.Bitmap touchZoneFrame() {
+                            return android.graphics.Bitmap.createBitmap(240,320, android.graphics.Bitmap.Config.RGB_565);
+                        }
+                    });
+                    if (zones) pages.quickZones(); else pages.quickMapping();
+                });
+                instrumentation.waitForIdleSync();
+                activity.onActivity(host -> {
+                    Dialog editor = menus[0].activeEditor();
+                    View root = editor.getWindow().getDecorView();
+                    if (zones) {
+                        find(root, host.getString(R.string.mapper_detect)).performClick();
+                        key(editor, KeyEvent.KEYCODE_BUTTON_B);
+                        assertTrue(editor.isShowing());
+                        find(root, host.getString(R.string.pause_position)).performClick();
+                        key(editor, KeyEvent.KEYCODE_DPAD_RIGHT);
+                        key(editor, KeyEvent.KEYCODE_BUTTON_A);
+                    } else find(root, host.getString(R.string.mapper_duplicate)).performClick();
+                });
+                instrumentation.waitForIdleSync();
+                android.os.SystemClock.sleep(240);
+                activity.onActivity(host -> {
+                    Dialog editor = menus[0].activeEditor();
+                    View root = editor.getWindow().getDecorView();
+                    LocalizedMenuTest.capture(root, zones ? "save-zones" : "save-mapper");
+                    View save = find(root,host.getString(R.string.save));
+                    assertTrue(save.isEnabled());
+                    save.performClick();
+                    assertFalse(editor.isShowing());
+                    assertFalse(menus[0].isShowing());
+                    ProfileModel reopened = ProfilesManager.loadConfig(dir);
+                    assertTrue(reopened.activeKeyMappingProfile > 0);
+                    if (zones) assertTrue(reopened.controllerTouchZones.containsKey(KeyEvent.KEYCODE_BUTTON_B));
+                });
+            }
+        } finally {
+            for (File f : dir.listFiles()) assertTrue(f.delete());
+            assertTrue(dir.delete());
         }
     }
 }

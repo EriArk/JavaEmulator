@@ -1,0 +1,10 @@
+<resources>
+    <string name="edit_save_question">保存对“%1$s”的更改吗？</string>
+    <string name="edit_discard">放弃</string>
+    <string name="edit_continue">继续编辑</string>
+    <string name="edit_saved_here">已为此游戏保存</string>
+    <string name="edit_here">当前游戏</string>
+    <string name="edit_vibration">振动</string>
+    <string name="edit_stick">摇杆</string>
+    <string name="edit_undo_last">撤销上次保存的设置</string>
+</resources>

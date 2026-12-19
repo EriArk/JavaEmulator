@@ -8,6 +8,14 @@ public final class DisplayPreview {
     private final Runnable render;
     private boolean dirty;
 
+    public boolean dirty() {
+        return dirty && (!SharedProfiles.GRAPHICS.values(entry).equals(SharedProfiles.GRAPHICS.values(current))
+                || entry.showFps != current.showFps || entry.screenWidth != current.screenWidth
+                || entry.screenHeight != current.screenHeight
+                || !java.util.Objects.equals(entry.graphicsProfileId, current.graphicsProfileId)
+                || !java.util.Objects.equals(entry.graphicsOverrides, current.graphicsOverrides));
+    }
+
     public DisplayPreview(ProfileModel current, Runnable render) {
         this.current = current; this.entry = ProfilesManager.copy(current);
         this.inherited = current.previewBaseline; this.render = render;
@@ -25,11 +33,11 @@ public final class DisplayPreview {
     }
     public boolean keep() {
         if (!dirty) return true;
-        ProfileModel saved = ProfilesManager.copy(inherited == null ? entry : inherited);
-        copyPicture(current, saved);
-        if (!ProfilesManager.saveConfig(saved)) return false;
+        ProfileModel picture = ProfilesManager.copy(entry);
+        copyPicture(current, picture);
+        GameEdits edits = new GameEdits(current, ProfilesManager.copy(entry), () -> {});
+        if (!edits.save(GameEdits.Scope.PAGE, picture)) return false;
         copyPicture(current, entry);
-        if (inherited != null) copyPicture(current, inherited);
         current.previewBaseline = inherited; dirty = false;
         return true;
     }
@@ -40,6 +48,8 @@ public final class DisplayPreview {
     public static void copyPicture(ProfileModel from, ProfileModel to) {
         SharedProfiles.GRAPHICS.applyValues(to,SharedProfiles.GRAPHICS.values(from));
         to.showFps = from.showFps;
+        to.screenWidth = from.screenWidth;
+        to.screenHeight = from.screenHeight;
         to.graphicsSettings=from.graphicsSettings; to.graphicsProfileId=from.graphicsProfileId;
         to.graphicsOverrides=from.graphicsOverrides==null?null:from.graphicsOverrides.deepCopy();
         to.graphicsSnapshot=from.graphicsSnapshot==null?null:from.graphicsSnapshot.deepCopy();

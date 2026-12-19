@@ -31,10 +31,15 @@ public final class TouchZoneEditor {
     }
 
     public static void show(Context context, ProfileModel draft, Bitmap frame, Runnable saved) {
-        open(context, draft, frame, saved);
+        open(context, draft, frame, saved, null, null);
     }
 
     static Dialog open(Context context, ProfileModel draft, Bitmap frame, Runnable saved) {
+        return open(context, draft, frame, saved, null, null);
+    }
+
+    static Dialog open(Context context, ProfileModel draft, Bitmap frame, Runnable saved,
+                       ru.playsoftware.j2meloader.config.GameEdits edits, String game) {
         if (frame == null) {
             Toast.makeText(context, R.string.zone_frame_unavailable, Toast.LENGTH_SHORT).show();
             return null;
@@ -43,7 +48,11 @@ public final class TouchZoneEditor {
         if (draft.controllerTouchZones != null) bindings.putAll(draft.controllerTouchZones);
         ru.playsoftware.j2meloader.ui.ModernPopup popup = ru.playsoftware.j2meloader.ui.ModernPopup.forContext(context);
         Board board = new Board(context, frame, bindings);
+        EditorSave[] guard = new EditorSave[1];
         Dialog dialog = new Dialog(context) {
+            @Override public void cancel() {
+                if (guard[0] == null) super.cancel(); else guard[0].leave(this::dismiss);
+            }
             @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
                 if (board.listening && event.isFromSource(InputDevice.SOURCE_JOYSTICK)) {
                     board.identify(event);
@@ -63,6 +72,7 @@ public final class TouchZoneEditor {
         header.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = new TextView(context);
         title.setText(popup == null ? R.string.controller_touch_zones : R.string.pause_zones);
+        if (edits != null) title.setText(title.getText() + " · " + game);
         title.setAccessibilityHeading(true);
         title.setTextColor(AppPalette.color(context, R.color.text_primary));
         title.setTextSize(17);
@@ -89,6 +99,22 @@ public final class TouchZoneEditor {
             dialog.dismiss();
             saved.run();
         });
+        if (edits != null) {
+            save.setText(R.string.save);
+            ProfileModel scratch = ru.playsoftware.j2meloader.config.ProfilesManager.copy(draft);
+            com.google.gson.Gson json = new com.google.gson.Gson();
+            String initial = json.toJson(bindings);
+            guard[0] = new EditorSave(dialog, game, () -> board.aiming || !initial.equals(json.toJson(bindings)),
+                    new Runnable() {
+                public void run() {
+                    if (board.aiming) board.place();
+                    scratch.controllerTouchZones = bindings.isEmpty() ? null : bindings;
+                    if (EditorSave.result(dialog, edits.save(ru.playsoftware.j2meloader.config.GameEdits.Scope.ZONES,
+                            scratch), this)) { dialog.dismiss(); saved.run(); }
+                }
+            });
+            guard[0].bind(save);
+        }
         header.addView(save);
         root.addView(header, -1, -2);
 

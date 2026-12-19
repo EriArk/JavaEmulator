@@ -11,6 +11,15 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-19 — Save controls from the editor
+
+**Local development build only.** A game’s layout can be saved from its
+Library card without starting the game. The pause shortcuts save and resume.
+Changed game drafts prompt on exit. Routine control tests can be played
+without a countdown in the Java ME and shared handheld hosts. A new search
+result can open the default Java screen picker or a specific shared control
+setting. [Checks and remaining limits](docs/checks/2026-12-19-game-edits.md).
+
 ## 2026-12-19 — Touch layout templates
 
 - **[RC 9](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.9) (build 352).** Recognize saved control sets before sharing or

@@ -1,0 +1,10 @@
+<resources>
+    <string name="edit_save_question">Änderungen für %1$s speichern?</string>
+    <string name="edit_discard">Verwerfen</string>
+    <string name="edit_continue">Weiter bearbeiten</string>
+    <string name="edit_saved_here">Für dieses Spiel gespeichert</string>
+    <string name="edit_here">Dieses Spiel</string>
+    <string name="edit_vibration">Vibration</string>
+    <string name="edit_stick">Stick</string>
+    <string name="edit_undo_last">Letzte Einstellungsänderung rückgängig machen</string>
+</resources>

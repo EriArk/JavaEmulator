@@ -316,4 +316,51 @@ public class SharedProfileUiTest {
             assertNull(store.read(root).profiles.get(2).controlSet);
         } finally { remove(root); }
     }
+
+    @Test public void searchReachesDefaultOpacityAndReturnsToTheSameResults() {
+        try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(SettingsActivity.class)) {
+            waitForHost(scenario);
+            scenario.onActivity(host -> {
+                View search = described(host.getWindow().getDecorView(), host.getString(R.string.find_setting));
+                assertNotNull(search);
+                search.performClick();
+            });
+            android.app.Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+            instrumentation.waitForIdleSync();
+            android.widget.EditText[] field = new android.widget.EditText[1];
+            scenario.onActivity(host -> {
+                field[0] = (android.widget.EditText) prompt().findFocus();
+                String suffix = " · " + host.getString(R.string.profile_touch);
+                String defaults = suffix + " · " + host.getString(R.string.shared_profiles_default);
+                field[0].setText("phone resolution");
+                assertNotNull(find(prompt(),host.getString(R.string.game_phone_resolution) + " · " + host.getString(R.string.profile_video)));
+                field[0].setText("import layout");
+                assertNotNull(find(prompt(),host.getString(R.string.template_import) + suffix));
+                field[0].setText("stick");
+                assertNotNull(find(prompt(),host.getString(R.string.edit_stick) + defaults));
+                field[0].setText("vibration");
+                assertNotNull(find(prompt(),host.getString(R.string.game_feedback) + defaults));
+                field[0].setText("button opacity");
+                find(prompt(), host.getString(R.string.touch_button_opacity) + defaults).performClick();
+            });
+            boolean[] reached = {false};
+            for (int attempt = 0; !reached[0] && attempt < 60; attempt++) {
+                android.os.SystemClock.sleep(80);
+                scenario.onActivity(host -> {
+                    View slider = described(prompt(),host.getString(R.string.touch_button_opacity));
+                    reached[0] = slider != null && slider.hasFocus() && slider.isShown();
+                });
+            }
+            assertTrue("Opacity did not receive focus", reached[0]);
+            instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+            instrumentation.waitForIdleSync();
+            instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+            instrumentation.waitForIdleSync();
+            main(() -> {
+                assertTrue(field[0].isShown());
+                assertEquals("button opacity", field[0].getText().toString());
+            });
+            instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+        }
+    }
 }
