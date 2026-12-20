@@ -1,0 +1,130 @@
+{
+  "id": "tour-05",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "05-01": {
+      "sources": [
+        "java-me:8"
+      ],
+      "supports": "Tammenkoski’s Yoyo Fighter example explicitly contrasts the Nokia 7210 and 3650 and explains substituting handset-specific text. No key names extrapolated from the missing figures. Playing by feel is a suggestion."
+    },
+    "05-02": {
+      "sources": [
+        "jsky:13"
+      ],
+      "supports": "Nishio’s description of 飛行中毒 for the J-SH51, the devil’s words, numbered letters, leaps above Tokyo, time limit and a missed keystroke as a personal impression."
+    },
+    "05-03": {
+      "sources": [
+        "star:1",
+        "star:5",
+        "star:4"
+      ],
+      "supports": "DOCOMO manual page 247, mode 3 and timed matching. Fujitsu’s viewer-style TV controls. The F-01A supported Star and DoJa 5.1. This does not assign the included game to either runtime."
+    },
+    "05-04": {
+      "sources": [
+        "tour-05:1",
+        "tour-05:2"
+      ],
+      "supports": "The reviewer’s contemporary comparison and Pocket Gamer's controls for the 9550 distinguish two classic BlackBerry editions and avoid inferring the Bold input method."
+    },
+    "05-05": {
+      "sources": [
+        "tour-05:3"
+      ],
+      "supports": "Lehtiniitty’s 2008 Finnish test supplies the Symbian version and individual impressions of both games. The tour moves back from 2010 to 2008."
+    },
+    "05-06": {
+      "sources": [
+        "kaios:7",
+        "tour-05:3"
+      ],
+      "supports": "Lehtiniitty wrote both reviews. In 2018 he mentioned the slider, preinstalled Snake, closely spaced number keys and a wish for more height on the pad, with no claim about missing a particular turn in Snake."
+    }
+  },
+  "thread": "Follow the thumb from instructions for a particular keypad through typing, percussion and tilt steering, then return to keys with the same Finnish reviewer a decade later. The revised title leaves room for the 2018 phone.",
+  "limits": [
+    "The dollar amounts are the reviewer’s App World display, not a price for every country. No transfer of 3D steering controls to the Bold or assumption about the Bold key map. The 5800 games are those in the Finnish test. Its Bounce is separate from keypad and N-Gage editions. No release status is inferred for the optional game prompts."
+  ],
+  "references": [
+    {
+      "url": "https://crackberry.com/blackberry-game-review-need-speed-shift-3d-blackberry-storm2",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-03-19",
+      "by": "CrackBerry Kevin / CrackBerry",
+      "title": "Need for Speed Shift 3D for BlackBerry Storm2 Game Review (and comparison to Bold 9700 and iPhone)",
+      "locator": "Opening, Price, Graphics and Gameplay",
+      "supports": "Head-to-head comparison of 2D Bold 9700 and 3D Storm2 editions, the author’s App World prices and assessment of accelerometer steering.",
+      "topics": {
+        "en": "Two BlackBerry racing editions",
+        "ru": "Две версии гонок для BlackBerry",
+        "es": "Dos ediciones de carreras para BlackBerry",
+        "pt-BR": "Duas versões da corrida para BlackBerry",
+        "fr": "Deux versions de la course sur BlackBerry",
+        "de": "Zwei Rennspielfassungen für BlackBerry",
+        "ja": "BlackBerryのレースゲーム2種類",
+        "zh-CN": "黑莓上的两个赛车版本",
+        "ar": "نسختان للسباق على بلاك بيري",
+        "he": "שתי גרסאות מרוצים לבלקברי"
+      }
+    },
+    {
+      "url": "https://www.pocketgamer.com/need-for-speed-shift/need-for-speed-shift-3d-now-on-blackberry-storm-2/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2010-03-19",
+      "by": "Mark Brown / Pocket Gamer",
+      "title": "Need for Speed Shift 3D now on BlackBerry Storm 2",
+      "locator": "Third and fourth paragraphs",
+      "supports": "Storm2 9550 edition and its tilt steering, tap to brake and swipe to boost.",
+      "topics": {
+        "en": "Steering on the Storm2",
+        "ru": "Управление на Storm2",
+        "es": "Conducción en el Storm2",
+        "pt-BR": "Direção no Storm2",
+        "fr": "Pilotage sur le Storm2",
+        "de": "Lenken auf dem Storm2",
+        "ja": "Storm2の運転操作",
+        "zh-CN": "Storm2 上的转向操作",
+        "ar": "القيادة على Storm2",
+        "he": "היגוי ב־Storm2"
+      }
+    },
+    {
+      "url": "https://www.puhelinvertailu.com/uutiset/2008/11/23/testissa_nokian_vaikuttava_kosketusnaytollinen_5800_xpressmusic",
+      "type": "contemporary review",
+      "language": "fi",
+      "date": "2008-11-23",
+      "by": "Markus Lehtiniitty / Puhelinvertailu",
+      "title": "Testissä Nokian vaikuttava kosketusnäytöllinen 5800 XpressMusic",
+      "locator": "S60 5th Edition and Pelit",
+      "supports": "Symbian 9.4, two games on the 5800, automatic acceleration and sensitive steering in Global Racer, a stylus preference for Bounce. Same author as the 2018 Mobiili.fi review.",
+      "topics": {
+        "en": "A race and a red ball on the 5800",
+        "ru": "Гонки и красный мяч на 5800",
+        "es": "Carreras y una pelota roja en el 5800",
+        "pt-BR": "Corrida e bola vermelha no 5800",
+        "fr": "Course et balle rouge sur le 5800",
+        "de": "Autorennen und roter Ball auf dem 5800",
+        "ja": "5800で遊ぶレースと赤いボール",
+        "zh-CN": "5800 上的赛车和红球",
+        "ar": "السباق والكرة الحمراء على 5800",
+        "he": "מרוץ וכדור אדום ב־5800"
+      }
+    }
+  ]
+}

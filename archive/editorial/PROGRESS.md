@@ -149,3 +149,7 @@ The Zune demo and a Windows Phone shop release carry different names in the auth
 ## 2026-12-20 · 12:01 UTC · School games, telephone menus and the timing of a note
 
 Traced a route through Korean network portals, a school shop and an offer with a dictionary. The sound walk follows two Japanese player accounts, the talking baseball manual and an Arduboy test program in which the label and the sound command disagree. Reviewed the indexed Tiger manual pages and noted that a later direct download was denied. Ten editions checked in the source tree. A staged export through 2c0ca5a1 passed the browser journey in all ten locales.
+
+## 2026-12-20 · 12:09 UTC · Three walks through displays, controls and separate releases
+
+Followed poses on a printed diagram, compared two Finnish phone tests a decade apart, and traced Pac-Man across European and Japanese services. Checked the one-month BREW offer in all ten languages. Retroguru’s GP2X and Caanoo archives match the two supplied files. Compared the level data directly and preserved both package hashes. This checks the contents of the downloads, not gameplay. Source edition only.

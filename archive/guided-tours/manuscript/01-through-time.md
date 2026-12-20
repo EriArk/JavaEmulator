@@ -33,34 +33,40 @@ Decades later, Playdate made a small monochrome display and unconventional contr
 
 **Additional sources:** https://www.pcworld.com/article/515286/evolution_of_portable_gaming.html ; https://interfacemuseum.com/exhibits/milton-bradley-microvision/
 
-## 02 — Мир без пикселей / A world without pixels
+## 02 — От силуэта до пикселя / From poses to pixels
 **Route:** gamewatch → tigerlcd → rzone → brick → tamagotchi → microvision
 
-### 1. gamewatch — Рисунок уже внутри экрана / The picture is already in the screen
-Посмотрите на неподвижный силуэт персонажа. В сегментной LCD-игре отдельные формы заранее изготовлены в дисплее. Электроника включает нужные части, а наш мозг соединяет их в движение.
-Look at a character's stationary silhouette. In a segmented LCD game, individual shapes are manufactured into the display. Electronics activate selected pieces and our minds connect them into motion.
+### 1. gamewatch — Два Джуниора / Two Juniors
+На девятой странице английской инструкции Nintendo к Donkey Kong II на одном рисунке сразу два Джуниора. Один серый, другой чёрный. Когда искра подберётся к ногам Джуниора, нажмите JUMP и проследите, как меняется поза. На нижнем экране один рисунок гаснет, чуть выше появляется другой. Искра проскакивает внизу.
+On page nine of Nintendo’s English instructions for Donkey Kong II, there are two Juniors in one picture. One is grey, the other black. When the spark reaches Junior’s feet, press JUMP and follow the change of pose. One little drawing on the lower screen switches off and another appears above it. The spark passes right underneath him.
 **Play:** Donkey Kong II; identify the positions the character can occupy.
+**Evidence:** gamewatch:1 gamewatch:5
 
-### 2. tigerlcd — Декорации и актёры / Sets and actors
-Tiger превращала знакомых героев кино и видеоигр в небольшие электронные игрушки. Цветной фон мог изображать целый мир, хотя движущиеся персонажи состояли из ограниченного набора сегментов.
-Tiger turned familiar film and video game characters into small electronic toys. A printed background could suggest an entire world even though moving characters consisted of a limited selection of segments.
+### 2. tigerlcd — Какой из двух Бэтменов прыгнет? / Which Batman jumps?
+Посмотрите чуть выше жёлтой кнопки JUMP на игрушке Tiger по мультсериалу о Бэтмене. Бэтмен уже в прыжке. Он нарисован на корпусе и там и останется. А на нажатие кнопки отзовётся маленькая тёмная фигурка на фоне жёлтых окон Готэма. В следующей игре отправимся за Бэтменом на крыши.
+Look just above the yellow JUMP button on Tiger’s Batman: The Animated Series. There’s Batman already in midair. He’s printed on the case and he’ll stay there. The one who answers to your thumb is a little dark figure against the yellow windows of Gotham. Let’s follow him onto the rooftops in another game.
+**Evidence:** tigerlcd:3 tigerlcd:4
 
-### 3. rzone — Экран перед глазом / A screen before your eye
-R-Zone переносила сегментное изображение на красный отражающий экран перед глазом. Футуристический внешний вид обещал необычное ощущение игры, но основа оставалась родственницей простых LCD-игрушек.
-R-Zone brought segmented images to a red viewing system in front of the eye. Its futuristic appearance promised an unusual experience, but the underlying idea remained related to simple LCD toys.
+### 3. rzone — Прыжок с поворотом / A jump with a twist
+На первом этапе Batman Forever для Tiger R-Zone нажмите вверх, и Бэтмен взлетит, крутясь в воздухе. А если нажать вверх, затем вправо, он спланирует. Красный силуэт виден перед правым глазом. Куда же Tiger спрятала экран? Выньте картридж и найдите в нём маленькое окошко. Вместе с картриджем вы вынули и сам экран.
+On the first stage of Batman Forever for Tiger’s R-Zone, press up and Batman spins into the air. Press up and then right and he glides. His red silhouette appears in front of your right eye. Where did Tiger put the screen? Take out the cartridge and look for the little window. The screen came out with the game.
+**Evidence:** rzone:8 rzone:4
 
-### 4. brick — Сетка вместо рисунка / A grid instead of drawings
-В Brick Game повторяющиеся клетки образуют фигуры, которые можно перестраивать программно. Надпись о десятках или сотнях игр нередко скрывает вариации одних механик. Не путайте рекламный счётчик с числом независимых игр.
-In Brick Game, repeating cells form shapes that can be rearranged by software. A label promising dozens or hundreds of games often describes variations on a smaller set of mechanics. A marketing counter is not a count of independent games.
+### 4. brick — Четыре клетки в углу / Four squares in a corner
+Найдите на рамке Brick Game вверху справа квадрат из четырёх клеток. Теперь представьте, как он падает уже внутри рамки. У E-23 Plus Mark II поле шириной в десять клеток и высотой в двадцать. Для Джуниора у Nintendo была заготовлена целая поза. А здесь из четырёх клеток можно сложить и квадрат, и кусочек змейки.
+Find the square made of four smaller squares at the top right of the Brick Game frame. Now picture it falling inside the frame. On the E-23 Plus Mark II, the playing field is ten cells across and twenty down. Where Nintendo had a whole pose ready for Junior, four cells can make a block, or part of a snake.
 **Play:** a falling-block mode; compare its repeating cells with the fixed silhouettes of Game & Watch.
+**Evidence:** brick:2 brick:4 brick:6
 
-### 5. tamagotchi — Несколько состояний, одна личность / A few states, one personality
-Tamagotchi показывает, насколько выразительным может быть крошечный дисплей. Игрок читает состояние питомца по простым картинкам и значкам. Самое важное происходит не на экране, а между проверками устройства.
-Tamagotchi shows how expressive a tiny display can be. Players read a pet's condition from simple pictures and icons. Much of what matters happens between visits to the device.
+### 5. tamagotchi — Пора гасить свет / Lights out
+В тамагочи нашлось место для обоих видов рисунков. Между двумя рядами готовых значков живёт питомец, сложенный из точек. В японской инструкции он спит, а возле головы появилась буква Z. Самое время выбрать лампочку в верхнем ряду и погасить свет. В комнате темно. Буква Z осталась.
+Tamagotchi found room for both kinds of picture. A pet made of dots lives between two rows of tiny ready-made symbols. The Japanese instructions show it asleep with a Z by its head. Time to select the light bulb in the top row and switch off the light. The room goes dark. The Z is still there.
+**Evidence:** tamagotchi:9 tamagotchi:10
 
-### 6. microvision — Граница между картинкой и миром / The boundary between picture and world
-Microvision позволяет построить изображение из точек, а не из заранее заданных силуэтов. Но ни один тип экрана не делает игру автоматически лучше. Сравнивая их, мы видим разные способы превратить ограничения в правила.
-Microvision lets a game construct images from dots rather than predetermined silhouettes. Neither display type automatically makes a game better. Comparing them reveals different ways to turn limitations into rules.
+### 6. microvision — Два страйка подряд / Two strikes in a row
+Напоследок вернёмся в 1979 год, за четыре года до Donkey Kong II. Сменим картридж на Microvision фирмы Milton Bradley. В игре Bowling шар движется поперёк экрана. Кнопка BOWL отправляет его к кеглям. Те же шестнадцать рядов по шестнадцать точек, из которых сложены кегли, покажут и результат. После двух страйков подряд нажмите GO и увидите две буквы X.
+To finish, go back to 1979, four years before Donkey Kong II. Give Milton Bradley’s Microvision a different cartridge, Bowling. Watch the ball travel across the screen and press BOWL to send it down the lane. The same sixteen rows of sixteen dots that drew the pins can report the result. Press GO after two strikes in a row and you’ll see XX.
+**Evidence:** tour-02:1 microvision:8 microvision:10 gamewatch:3
 
 ## 03 — Как на телефонах начали играть / The birth of mobile gaming
 **Route:** java-me → mophun → doja → brew → symbian → iphone-os
@@ -126,34 +132,40 @@ Pocket PC brought a Windows-related interface, colour displays and more capable 
 Nokia Communicator объединил телефон и складной компьютер. А линия Psion и EPOC привела к Symbian другим путём. Смартфон возник не из одной идеи, а из нескольких пересекающихся традиций.
 Nokia Communicator combined a phone with a folding computer. The Psion and EPOC lineage led to Symbian along another path. The smartphone emerged from several intersecting traditions rather than one single idea.
 
-## 05 — Последние годы кнопок / The last years of the keypad
+## 05 — Под большим пальцем / Where your thumb goes
 **Route:** java-me → jsky → star → blackberry → symbian → kaios
 
-### 1. java-me — Большой палец знает дорогу / The thumb knows the way
-На кнопочном телефоне стрелки, цифры и действия можно было нащупать. Игровой экран не приходилось закрывать пальцем. Взамен разработчик получал мало клавиш и неудобные сочетания на разных моделях.
-On a keypad phone, directions, numbers and actions could be found by touch. A finger did not have to cover the game display. In exchange, developers had few buttons and awkward combinations across models.
+### 1. java-me — Заполните пропуски / Fill in the blanks
+Если у вас есть игра на Java с кнопочным управлением, попробуйте сыграть партию, не глядя на клавиши. Куда всё-таки пришлось подсмотреть? Финская студия Sumea оставляла в инструкции к Yoyo Fighter пропуски. Даже в английском тексте в эти пробелы подставляли разные названия кнопок в зависимости от того, какая у вас Nokia, 7210 или 3650.
+If you have a Java game with keypad controls, try a round without looking down at your thumb. Which keys did you have to check? The Finnish studio Sumea left blanks in the instructions for Yoyo Fighter. Even in English, the names that went into those spaces depended on whether you owned a Nokia 7210 or a 3650.
 **Play:** a keypad-controlled Java game; try a short session without looking at the controls.
+**Evidence:** java-me:8
 
-### 2. jsky — Цвет без сенсора / Colour without touch
-Японские телефоны уже обладали выразительными цветными экранами и собственными игровыми возможностями. Физическая клавиатура прекрасно сосуществовала с привлекательной графикой. Сенсор не был обязательным условием развития.
-Japanese handsets already had expressive colour displays and their own game capabilities. A physical keypad coexisted happily with appealing graphics. Touch was not a necessary condition for progress.
+### 2. jsky — Заклинание над Токио / A spell over Tokyo
+На японском Sharp J-SH51 цифрами набирали заклинания. В игре 飛行中毒 надо было отыскать нужные буквы среди тех, что парили вокруг человека, продавшего душу дьяволу. Успеете нажать соответствующие цифры, и он подпрыгнет ещё выше над Токио. Время уходило, а обозревательнице Юки Нисио порой казалось, что она точно нажала кнопку, но игра этого не заметила.
+On Japan’s Sharp J-SH51, numbers could spell words. In 飛行中毒 you found the letters of a spell among those floating around a man who had sold his soul. Press the matching numbers in time and he leapt higher above Tokyo. With the clock ticking, reviewer Yuki Nishio sometimes felt sure she’d pressed a key the game had missed.
+**Evidence:** jsky:13
 
-### 3. star — Кнопки ещё не сдавались / Keys were not giving up
-В конце 2000-х японская Star развивала i-appli дальше DoJa. Это происходило уже на фоне появления современных смартфонов. У старого форм-фактора оставалась своя программная культура.
-In the late 2000s, Japan's Star extended i-appli beyond DoJa. This happened against the backdrop of modern smartphones arriving. The older form factor still had its own software culture.
+### 3. star — Барабан в раскладушке / A drum in a clamshell
+Теперь поверните крышку Fujitsu F-01A экраном наружу. При просмотре телепередачи движением пальца можно было изменить громкость или переключить канал. Для игры в Taiko no Tatsujin 4 F снова раскройте телефон. Каждому проплывающему по экрану барабану соответствовала кнопка, которую нужно было нажать в такт. Назначить кнопки по своему вкусу позволял третий пункт меню игры.
+Now turn the lid of Fujitsu’s F-01A so the screen faces out. Watching TV, you could use a finger to change the volume or the channel. For Taiko no Tatsujin 4 F, open the phone again. Each drum crossing the screen called for a particular key on the beat. The third item in the game menu let you choose the keys yourself.
+**Evidence:** star:1 star:5 star:4
 
-### 4. blackberry — Клавиатура для другого дела / A keyboard for another purpose
-BlackBerry создавалась прежде всего вокруг общения. Но широкая клавиатура и средства навигации подходили и для игр. Игровые схемы приходилось приспосабливать к устройству, задуманному не как консоль.
-BlackBerry was built primarily around communication. Yet its broad keyboard and navigation controls could serve games too. Game controls had to adapt to a device not conceived as a console.
+### 4. blackberry — Две цены на одни гонки / Two prices for a race
+В марте 2010 года обозреватель CrackBerry сравнил две версии Need for Speed Shift. В магазине App World за двухмерную игру для BlackBerry Bold 9700 просили 6,99 доллара, а за трёхмерную для Storm2 уже 9,99. На Storm2 рулили наклонами телефона, тормозили касанием экрана, а для ускорения проводили по нему пальцем.
+In March 2010 a reviewer at CrackBerry compared two editions of Need for Speed Shift. In App World he saw $6.99 for the 2D game on the BlackBerry Bold 9700 and $9.99 for the 3D version on the Storm2. On the Storm2 you steered by tilting the phone, tapped to brake and swiped to boost.
 **Play:** Need for Speed SHIFT on classic BlackBerry OS if the correct edition is present; compare input with Java ME.
+**Evidence:** tour-05:1 tour-05:2
 
-### 5. symbian — Между двумя эпохами / Between two eras
-Symbian существовала на множестве аппаратов, в том числе с клавиатурами и сенсорными экранами. Переход не произошёл в один день. Даже внутри одной операционной системы менялся способ проектирования игр.
-Symbian existed on many devices, including both keypad and touchscreen models. The transition did not happen overnight. Even within one operating system, approaches to game design changed.
+### 5. symbian — Знакомство со стеной / An early meeting with the wall
+Наклонами телефона на Symbian можно было рулить ещё в 2008 году. Финский журналист Маркус Лехтинииттю попробовал Global Racer на Nokia 5800 XpressMusic. Машина сама набирала скорость. Управление было таким чувствительным, что новичкам обозреватель предрёк близкое знакомство со стенами. А красный мяч в игре Bounce ему было удобнее вести стилусом, чем пальцем.
+That steering trick was already on a Symbian phone in 2008. Testing Global Racer on a Nokia 5800 XpressMusic, Finnish journalist Markus Lehtiniitty found the car accelerated by itself. The steering was so sensitive he warned newcomers to expect a close acquaintance with the walls. For the red ball in Bounce he preferred the stylus to his finger.
+**Evidence:** tour-05:3
 
-### 6. kaios — Кнопки остались / The keys remained
-KaiOS и такие аппараты, как Nokia 8110 4G, напоминают: кнопочный телефон не исчез вместе с Java-эпохой. Доступный интернет и веб-приложения могут существовать рядом с физическими клавишами.
-KaiOS and devices such as Nokia 8110 4G remind us that keypad phones did not vanish with the Java era. Affordable internet access and web applications can coexist with physical keys.
+### 6. kaios — Кнопки под крышкой / The keys under the cover
+Через десять лет тот же обозреватель сдвинул крышку жёлтой Nokia 8110 4G. Телефон работал на KaiOS, внутри уже была «Змейка». Цифровые клавиши вплотную прижимались друг к другу. Лехтинииттю хотелось, чтобы навигационная кнопка выступала повыше. Тогда реже попадали бы по соседним. Помните первую партию, когда мы старались не смотреть на кнопки? Представьте, как бы она прошла на этой клавиатуре.
+Ten years later the same reviewer slid open a yellow Nokia 8110 4G. This one ran KaiOS and came with Snake. The number keys touched one another. Lehtiniitty wished the direction pad stood a little higher, so it would be harder to hit the wrong button. Remember that first round without looking? Try picturing it on this keypad.
+**Evidence:** kaios:7 tour-05:3
 
 ## 06 — Дорога к современности / The road to the modern phone
 **Route:** symbian → palm-os → pocket-pc → blackberry → iphone-os → palm-webos

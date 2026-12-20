@@ -1,0 +1,221 @@
+{
+  "id": "tour-24",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "24-01": {
+      "sources": [
+        "tour-24:1"
+      ],
+      "supports": "Namco gives prices per download, the two models in both lists and the place of its games on Telefónica’s Java service. The listed offers do not tell us whether the files for the two countries were identical."
+    },
+    "24-02": {
+      "sources": [
+        "tour-24:2",
+        "tour-24:3"
+      ],
+      "supports": "The plan for 503i and a later storage test. Four softkeys on D503i. Saito’s observation concerns Star Soldier and Mystery Block. He does not say which keys Pac-Man used."
+    },
+    "24-03": {
+      "sources": [
+        "tour-24:4"
+      ],
+      "supports": "A BREW edition on KDDI in September, dots, reversing the chase briefly, one month of use at the temporary price of 30 yen."
+    },
+    "24-04": {
+      "sources": [
+        "tour-24:5"
+      ],
+      "supports": "The reporter’s three downloads. First size rounded from 648. The sound port complaint applies to the iPhone only. No claims about any reader’s copy of a BlackBerry game."
+    },
+    "24-05": {
+      "sources": [
+        "tour-24:6",
+        "tour-24:7"
+      ],
+      "supports": "A demo of Urban GT with a Paris time limit and Bluetooth. The early Asphalt 3 demo on the N81 let the car keep going on its own after hitting a wall. Separate games, both demos."
+    },
+    "24-06": {
+      "sources": [
+        "caanoo:9"
+      ],
+      "supports": "Retroguru download table and package inspection. GP2x ZIP SHA-256 cb6b3c8e48bcd4250c374171bc090a18436505c3784693bfb9c4fd836aeaed93. Caanoo ZIP cce9117fc2a988213638416852cb17275dc98fcdcac08925c0b9226a469783c4. Xump.gpe differs at xump/ and xump/xump/. Both data/maps.zda files compare equal, SHA-256 171264ea85873ee8cc33958254d8fdb07677410eee0a60a5bff552d696600582.",
+      "earlierLeads": [
+        "**Additional source:** https://www.retroguru.com/xump/"
+      ]
+    }
+  },
+  "thread": "Keep the title and put it to the test on Retroguru’s long download list. Pac-Man crosses three markets. The races illustrate the difference between a port and a sequel. Finish with the distinction between a matching version number, directories and data.",
+  "limits": [
+    "Namco’s Japanese releases were read in their indexed text. A direct request at review time was refused. Prices are from the advertised offers, not lasting country-wide rates. The British and Spanish tables name target handsets, not separate game tests. The name of the initial service varies between the Japanese announcement and coverage, so it is omitted.",
+    "File sizes are approximate readings in the CrackBerry comparison, not measured by this project. The original article prints kb and speaks of megabytes elsewhere. The racing demos are two games from the same series on different generations of N-Gage. No promise of preserved online functionality.",
+    "Retroguru’s links to the GP2x and Caanoo downloads were checked against the actual two ZIPs. The comparison is of archive contents, not a guarantee about controls, save files or successful play in an emulator. The final question uses the developer’s table with over ten different machines."
+  ],
+  "references": [
+    {
+      "url": "https://www.bandainamcoent.co.jp/corporate/press/namco/49/49-023.pdf#page=2",
+      "type": "primary",
+      "language": "ja",
+      "date": "2003-07-28",
+      "by": "ナムコ",
+      "title": "ナムコ、海外での携帯電話コンテンツ配信事業を加速",
+      "locator": "No. 49-023, p. 2, tables for Spain and the UK",
+      "supports": "PAC-MAN and Galaxian in both lists. Telefónica’s Java service in Spain, €3.50 per download and £5 with O2 in Britain. Both target Nokia Series 40 and 60, Motorola T720 and T720i.",
+      "topics": {
+        "en": "Namco in Europe",
+        "ru": "Namco в Европе",
+        "es": "Namco en Europa",
+        "pt-BR": "Namco na Europa",
+        "fr": "Namco en Europe",
+        "de": "Namco in Europa",
+        "ja": "欧州での配信",
+        "zh-CN": "南梦宫进军欧洲",
+        "ar": "نامكو في أوروبا",
+        "he": "נאמקו באירופה"
+      }
+    },
+    {
+      "url": "https://www.bandainamcoent.co.jp/corporate/press/namco/2001/jan/press01.html",
+      "type": "primary",
+      "language": "ja",
+      "date": "2001-01-18",
+      "by": "ナムコ",
+      "title": "ナムコ、NTTドコモの新型携帯電話向けにiアプリ対応コンテンツを配信",
+      "locator": "Opening two paragraphs, ドコモ503iシリーズ",
+      "supports": "Planned launch with PAC-MAN for the 503i series, i-appli and Java. The later site name is provisional.",
+      "topics": {
+        "en": "Pac-Man for the 503i",
+        "ru": "Pac-Man для 503i",
+        "es": "Pac-Man para 503i",
+        "pt-BR": "Pac-Man para 503i",
+        "fr": "Pac-Man sur 503i",
+        "de": "Pac-Man für 503i",
+        "ja": "503i版パックマン",
+        "zh-CN": "503i 版吃豆人",
+        "ar": "باك مان على 503i",
+        "he": "פק־מן ב־503i"
+      }
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0103/21/bench.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2001-03-21",
+      "by": "斎藤健二 / ITmedia",
+      "title": "D503iのiアプリ性能は？──5機種まとめてテスト",
+      "locator": "D503iのiアプリ保存件数は？ and D503iの操作性は？",
+      "supports": "The test of applications saved on the D503i lists Pac-Man, Star Soldier and Space Harrier. Four softkeys. Two left keys worked in Star Soldier and three keys in Mystery Block. Do not assign this to Pac-Man.",
+      "topics": {
+        "en": "A D503i test",
+        "ru": "Тест D503i",
+        "es": "Prueba del D503i",
+        "pt-BR": "Teste do D503i",
+        "fr": "Essai du D503i",
+        "de": "D503i im Test",
+        "ja": "D503iの操作感",
+        "zh-CN": "实测 D503i",
+        "ar": "تجربة D503i",
+        "he": "בדיקת D503i"
+      }
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/15556.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2003-09-08",
+      "by": "関口聖 / ケータイ Watch",
+      "title": "ナムコ、「30円アプリキャンペーン」向けにBREW版パックマン",
+      "locator": "First three paragraphs",
+      "supports": "KDDI campaign, EZ app using BREW, ¥30 with tax for a month’s use. Dots, time-limited power and hammering alligators in the companion game.",
+      "topics": {
+        "en": "A month of play",
+        "ru": "Месяц игры",
+        "es": "Un mes de juego",
+        "pt-BR": "Um mês de jogo",
+        "fr": "Un mois de jeu",
+        "de": "Ein Monat Spielzeit",
+        "ja": "1か月遊べる版",
+        "zh-CN": "一个月的使用期",
+        "ar": "شهر من اللعب",
+        "he": "חודש של משחק"
+      }
+    },
+    {
+      "url": "https://crackberry.com/blackberry-game-review-need-speed-shift-3d-blackberry-storm2",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-03-19",
+      "by": "CrackBerry Kevin / CrackBerry",
+      "title": "Need for Speed Shift 3D for BlackBerry Storm2 Game Review (and comparison to Bold 9700 and iPhone)",
+      "locator": "File Size, Graphics and Gameplay",
+      "supports": "2D on the Bold 9700, 3D on the Storm2, approximate sizes given by reviewer for all three phones. The writer found it easy to cover the iPhone’s sound port with a hand.",
+      "topics": {
+        "en": "Three file sizes",
+        "ru": "Размеры трёх версий",
+        "es": "Tres tamaños de archivo",
+        "pt-BR": "Tamanhos das três versões",
+        "fr": "La taille des trois jeux",
+        "de": "Drei Dateigrößen",
+        "ja": "3機種の容量比較",
+        "zh-CN": "三版文件大小",
+        "ar": "أحجام النسخ الثلاث",
+        "he": "הגודל של שלוש הגרסאות"
+      }
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2004/11/09/1846962/0/en/Asphalt-Urban-GT-TM-Races-Out-To-The-Stores.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2004-11-09",
+      "by": "Nokia",
+      "title": "Asphalt: Urban GT(TM) Races Out To The Stores",
+      "locator": "Opening two paragraphs",
+      "supports": "Downloadable timed demo on the original N-Gage platform, a Lamborghini Gallardo in Paris and racing via Bluetooth. Distinct from the retail game and its nine locations.",
+      "topics": {
+        "en": "A drive through Paris",
+        "ru": "Поездка по Парижу",
+        "es": "Carrera en París",
+        "pt-BR": "Corrida em Paris",
+        "fr": "Au volant dans Paris",
+        "de": "Fahrt durch Paris",
+        "ja": "パリを走る体験版",
+        "zh-CN": "巴黎试驾",
+        "ar": "قيادة في باريس",
+        "he": "נסיעה בפריז"
+      }
+    },
+    {
+      "url": "https://allaboutsymbian.com/features/item/First_impressions_of_the_Nokia_N81__Next_Gen_N-Gage_Demos.php",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2007-11-20",
+      "by": "Tzer2 / All About N-Gage",
+      "title": "First impressions of the Nokia N81 & Next Gen N-Gage Demos",
+      "locator": "N81 demo availability, Asphalt 3: Street Rules, paragraphs 2 and 3",
+      "supports": "Review of a second-generation demo, ahead of the platform’s release. Pressing up turns on nitro. After hitting a wall the car could keep moving even with the reviewer’s hands off the phone.",
+      "topics": {
+        "en": "The N81 demo",
+        "ru": "Демоверсия на N81",
+        "es": "Demo del N81",
+        "pt-BR": "Demonstração no N81",
+        "fr": "Démo sur N81",
+        "de": "Demo auf dem N81",
+        "ja": "N81の体験版",
+        "zh-CN": "N81 试玩版",
+        "ar": "نسخة تجريبية على N81",
+        "he": "הדגמה ב־N81"
+      }
+    }
+  ]
+}

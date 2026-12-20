@@ -175,29 +175,34 @@ Here’s something to try with the test program for ArduboyTones. Look for a hig
 ## 24 — Одна игра — десять устройств / One game, ten devices
 **Route:** java-me → doja → brew → blackberry → n-gage → gp2x, caanoo
 
-### 1. java-me — Общий язык, разные экраны / A common language, different displays
-Java ME обещала переносимость, но телефоны отличались размером экрана, памятью и необязательными API. Издатели выпускали разные сборки, порой с изменёнными картинками и уровнями. Название игры не определяет точную версию.
-Java ME promised portability, but phones differed in screen size, memory and optional APIs. Publishers made separate builds, sometimes changing graphics and levels. A game's name does not identify its exact version.
+### 1. java-me — Две знакомые Motorola / The same two Motorolas
+Отправимся вслед за Пакманом. В июле 2003 года Namco опубликовала расценки для нескольких стран. В Испании скачать игру через сервис Java у Telefónica стоило 3,50 евро. В Великобритании у оператора O2 — пять фунтов. Проведите пальцем по обеим таблицам до строки с телефонами. И там и там есть Motorola T720 и T720i. А теперь поищем Пакмана на японском телефоне.
+We’re going to follow Pac-Man around the world. Look at the two price lists Namco published in July 2003. A download from Telefónica’s Java service in Spain cost €3.50. On O2 in Britain it was £5. Run a finger down each list to the phones. Both include the Motorola T720 and T720i. Now let’s find Pac-Man on a phone made for Japan.
+**Evidence:** tour-24:1
 
-### 2. doja — Другой профиль / A different profile
-Японская DoJa тоже использовала Java, но её программные интерфейсы отличались от обычного MIDP. Перенос игры означал работу с кодом и особенностями сети. Смена профиля была больше, чем переименование файла.
-Japan's DoJa also used Java, but its software interfaces differed from ordinary MIDP. Porting meant working with code and network-specific behaviour. Changing profiles was more than renaming a file.
+### 2. doja — Четыре кнопки под экраном / Four buttons below the screen
+В январе 2001 года Namco объявила, что первой её игрой для телефонов DoCoMo серии 503i станет Pac-Man. В марте японский обозреватель уже загрузил на свой D503i и Pac-Man, и Star Soldier. У телефона было четыре кнопки, назначение которых менялось в зависимости от программы. В Star Soldier работали только две слева. А в игре Mystery Block оживала третья.
+In January 2001 Namco had picked Pac-Man to introduce its games for DoCoMo’s 503i phones. By March a Japanese reviewer had it on his D503i alongside Star Soldier. This phone had four keys whose jobs changed with the application. Star Soldier used just the two on the left. In a game called Mystery Block, a third button came to life.
+**Evidence:** tour-24:2 tour-24:3
 
-### 3. brew — Другая среда исполнения / A different runtime
-BREW давала ещё один способ создания мобильных игр. Игра с тем же сюжетом или названием могла иметь независимую реализацию для другой среды. Иногда от оригинала оставалась прежде всего идея.
-BREW offered another way of creating mobile games. A title with the same story or name could have an independent implementation for another runtime. Sometimes what remained from the original was mainly the idea.
+### 3. brew — Лабиринт на месяц / A maze for a month
+Вернёмся в 2003 год. В сети KDDI появилась версия Pac-Man для BREW. В лабиринте по-прежнему можно было есть точки и на короткое время самому становиться охотником за привидениями. В сентябре игру предлагали за 30 иен. Загляните в условия акции. Деньги брали за скачивание, а право гулять по лабиринту истекало через месяц.
+Back in 2003 Pac-Man turned up on KDDI’s network as a BREW game. The little dots and the chance to turn on the monsters for a few seconds went with him. In September you could get the game for 30 yen. Check the terms of that offer. You paid per download, but after a month your time in the maze was up.
+**Evidence:** tour-24:4
 
-### 4. blackberry — Учитывать реальные кнопки / Accounting for the real buttons
-Классический BlackBerry имел характерную клавиатуру и навигацию. Адаптация интерфейса меняла способ управления даже тогда, когда игра визуально оставалась знакомой. Удобный перенос уважает целевое устройство.
-Classic BlackBerry had a distinctive keyboard and navigation controls. Interface adaptation changed the way a game played even when its visuals remained familiar. A good port respects its target device.
+### 4. blackberry — Сколько весит гонка / Check the file size
+В марте 2010 года на сайте CrackBerry сравнили три версии Need for Speed Shift. Двухмерная гонка для BlackBerry Bold 9700 занимала около 650 КБ. Трёхмерная для Storm2 — 2,8 МБ. Версия для iPhone — 178 МБ. Вот только звук на iPhone легко было заглушить. Обозреватель жаловался, что стоит чуть сдвинуть руку и закроешь динамик.
+In March 2010 CrackBerry put three editions of Need for Speed Shift side by side. The flat graphics of the BlackBerry Bold 9700 version fitted into a game of about 650 KB. The 3D game on the Storm2 took 2.8 MB. On the iPhone, 178 MB. The reviewer had one complaint about the iPhone. It was all too easy to cover the speaker with his hand.
 **Play:** compare Need for Speed SHIFT on classic BlackBerry with an independently verified local mobile edition only if the edition mapping is known; otherwise compare control schemes.
+**Evidence:** tour-24:5
 
-### 5. n-gage — Одно имя не делает платформы одинаковыми / One name does not make platforms identical
-Картриджная эпоха N-Gage и поздний сервис N-Gage имели разные модели распространения и системные требования. Сохранение точного издания важно и внутри одного бренда. Это касается сохранений, файлов и игрового содержимого.
-The cartridge era of N-Gage and the later N-Gage service had different distribution models and system requirements. Preserving the exact edition matters even within one brand. This applies to saves, files and game content.
+### 5. n-gage — Два пробных заезда / Two test drives
+Какая демоверсия Asphalt для N-Gage вам попалась? В 2004 году можно было скачать демоверсию Urban GT и погонять с другом по Парижу на Lamborghini Gallardo, соединив телефоны по Bluetooth. В 2007 году, в ожидании нового сервиса N-Gage, обозреватель опробовал Asphalt 3 на Nokia N81. После удара о стену машина сама проехала добрую часть трассы. Можно было даже не трогать телефон.
+Which Asphalt demo have you found for N-Gage? In 2004 you could download a taste of Urban GT and take a Lamborghini Gallardo through Paris against a friend over Bluetooth. In 2007, waiting for the new N-Gage service, a reviewer tried Asphalt 3 on a Nokia N81. His car scraped a wall and kept going. It covered much of the track without a touch.
+**Evidence:** tour-24:6 tour-24:7
 
-### 6. gp2x, caanoo — Один исходный код, несколько путешествий / One source code, several journeys
-У открытых портативок можно проследить перенос по исходникам и отдельным сборкам. Xump, например, имеет порты для нескольких устройств. Сравнение позволяет увидеть, где разработчик изменил управление или графику ради новой машины.
-On open handhelds, ports can be traced through source and separate builds. Xump, for example, has ports for multiple devices. Comparison reveals where developers adapted controls or graphics for a new machine.
+### 6. gp2x, caanoo — Насчитайте десять / Find ten machines
+Загляните в список загрузок на странице Xump. Успеете насчитать десять разных устройств, пока прокрутите его до конца? Найдите GP2X и Caanoo. У обеих версий номер 1.00. Для запуска на GP2X в папке xump лежит файл Xump.gpe. В архиве для Caanoo придётся открыть ещё одну папку xump внутри первой. Пусковые файлы разные, а вот файлы с уровнями maps.zda совпадают до последнего байта.
+At the end of the Xump page, see if you can count ten machines before you reach the bottom. Look for the GP2X and Caanoo downloads. Both say 1.00. In the GP2X package, open the xump folder to find the launcher Xump.gpe. On Caanoo there’s another xump folder inside. The launchers differ, but the level files called maps.zda match down to the last byte.
 **Play:** compare authorized Xump builds where available; do not infer shared save compatibility.
-**Additional source:** https://www.retroguru.com/xump/
+**Evidence:** caanoo:9

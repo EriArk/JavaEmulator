@@ -7,10 +7,10 @@
     "05-pocket-culture": "La cultura del juego de bolsillo",
     "06-games-against-the-odds": "Juegos contra todo pronóstico",
     "tour-01": "Cuando los juegos cupieron en un bolsillo",
-    "tour-02": "Un mundo sin píxeles",
+    "tour-02": "De las siluetas a los píxeles",
     "tour-03": "Los primeros juegos de móvil",
     "tour-04": "Un ordenador que cabía en el bolsillo",
-    "tour-05": "Los últimos años del teclado numérico",
+    "tour-05": "El recorrido del pulgar",
     "tour-06": "El camino hacia el teléfono actual",
     "tour-07": "El Japón que nos perdimos",
     "tour-08": "La ruta coreana",
@@ -69,28 +69,28 @@
       "narration": "Décadas más tarde, Playdate volvió a convertir una pequeña pantalla monocroma y controles poco convencionales en la base de un sistema de videojuegos. La historia de las consolas portátiles no es solo una carrera por el poder, a veces las limitaciones son la razón misma de la existencia de un dispositivo."
     },
     "02-01": {
-      "title": "La imagen ya está en la pantalla",
-      "narration": "Observe la silueta inmóvil de un personaje. En un juego LCD segmentado, se fabrican formas individuales en la pantalla, la electrónica activa piezas seleccionadas y nuestras mentes las conectan en movimiento."
+      "title": "Dos Junior",
+      "narration": "En la página nueve del manual en inglés de Nintendo para Donkey Kong II aparecen dos Junior en un mismo dibujo. Uno gris y otro negro. Cuando la chispa llegue a los pies de Junior, pulsa JUMP y fíjate en el cambio de postura. En la pantalla inferior se apaga una figura y aparece otra más arriba. La chispa pasa por debajo."
     },
     "02-02": {
-      "title": "Sets y actores",
-      "narration": "Tiger convirtió personajes conocidos de películas y videojuegos en pequeños juguetes electrónicos, un fondo impreso podía sugerir un mundo entero, aunque los personajes en movimiento consistían en una selección limitada de segmentos."
+      "title": "¿Cuál de los dos Batman salta?",
+      "narration": "Mira justo encima del botón amarillo JUMP del juego de Tiger basado en la serie animada de Batman. El héroe ya está en el aire. Está impreso en la carcasa y ahí se quedará. El que responde a tu pulgar es una pequeña figura oscura que se recorta sobre las ventanas amarillas de Gotham. En el siguiente juego lo seguiremos por los tejados."
     },
     "02-03": {
-      "title": "Una pantalla ante tus ojos",
-      "narration": "R-Zone trajo imágenes segmentadas a un sistema de visualización roja delante del ojo, su apariencia futurista prometía una experiencia inusual, pero la idea subyacente seguía relacionada con los simples juguetes LCD."
+      "title": "Un salto con giro",
+      "narration": "En la primera fase de Batman Forever para R-Zone de Tiger, pulsa arriba y Batman dará un salto con giro. Pulsa arriba y luego a la derecha para que planee. Su silueta roja aparece delante de tu ojo derecho. ¿Dónde escondió Tiger la pantalla? Saca el cartucho y busca la ventanita. La pantalla ha salido con el juego."
     },
     "02-04": {
-      "title": "Una cuadrícula en lugar de dibujos",
-      "narration": "En Brick Game, las celdas que se repiten forman formas que pueden ser reorganizadas por el software. Una etiqueta que promete docenas o cientos de juegos a menudo describe variaciones en un conjunto más pequeño de mecánicas."
+      "title": "Cuatro cuadrados en una esquina",
+      "narration": "Busca en la esquina superior derecha del marco de Brick Game el cuadrado formado por otros cuatro más pequeños. Ahora imagina que cae dentro del marco. En la E-23 Plus Mark II, el campo tiene diez casillas de ancho y veinte de alto. Nintendo tenía lista una postura entera de Junior. Aquí cuatro casillas forman un bloque o parte de una serpiente."
     },
     "02-05": {
-      "title": "Pocos estados, una personalidad",
-      "narration": "Tamagotchi muestra lo expresiva que puede ser una pequeña pantalla. Los jugadores leen el estado de una mascota a partir de simples imágenes e iconos, y mucho de lo que importa sucede entre visitas al dispositivo."
+      "title": "A apagar la luz",
+      "narration": "En Tamagotchi caben los dos tipos de dibujos. Entre dos filas de símbolos fijos vive una mascota hecha de puntos. En las instrucciones japonesas duerme con una Z junto a la cabeza. Es hora de elegir la bombilla de la fila superior y apagar la luz. La habitación queda a oscuras. La Z sigue ahí."
     },
     "02-06": {
-      "title": "El límite entre imagen y mundo",
-      "narration": "Microvisión permite a un juego construir imágenes a partir de puntos en lugar de siluetas predeterminadas. Ninguno de los dos tipos de pantalla mejora automáticamente un juego, pero compararlos revela diferentes formas de convertir las limitaciones en reglas."
+      "title": "Dos plenos seguidos",
+      "narration": "Para terminar, volvamos a 1979, cuatro años antes de Donkey Kong II. Pongamos otro cartucho en la Microvision de Milton Bradley. En Bowling, la bola se desplaza de lado a lado. Pulsa BOWL para lanzarla. Las mismas dieciséis filas de dieciséis puntos que dibujaban los bolos muestran el resultado. Pulsa GO tras dos plenos seguidos y verás XX."
     },
     "03-01": {
       "title": "A la hora del café",
@@ -141,28 +141,28 @@
       "narration": "Nokia Communicator combinó un teléfono con una computadora plegable, mientras que el linaje de Psion y EPOC llevó a Symbian por otro camino. El teléfono inteligente surgió de varias tradiciones intersectadas en lugar de una sola idea."
     },
     "05-01": {
-      "title": "El pulgar conoce el camino",
-      "narration": "En un teléfono con teclado, las direcciones, los números y las acciones se podían encontrar al tacto, sin que un dedo tuviera que cubrir la pantalla del juego. A cambio, los desarrolladores tenían pocos botones y combinaciones incómodas entre los modelos."
+      "title": "Llena los espacios",
+      "narration": "Si tienes un juego de Java que se controla con el teclado, prueba a jugar una partida sin mirar las teclas. ¿En cuáles tuviste que fijarte? El estudio finlandés Sumea dejaba espacios en blanco en las instrucciones de Yoyo Fighter. Incluso en inglés, los nombres de las teclas que iban en esos huecos cambiaban según el modelo de Nokia, el 7210 o el 3650."
     },
     "05-02": {
-      "title": "Color sin toque",
-      "narration": "Los teléfonos japoneses ya tenían pantallas a color expresivas y sus propias capacidades de juego. Un teclado físico coexistía felizmente con gráficos atractivos. El tacto no era una condición necesaria para el progreso."
+      "title": "Un hechizo sobre Tokio",
+      "narration": "En el teléfono japonés Sharp J-SH51 se escribían hechizos con números. En 飛行中毒 tenías que buscar las letras entre las que flotaban alrededor de un hombre que había vendido su alma al diablo. Si pulsabas a tiempo los números correspondientes, el hombre saltaba todavía más alto sobre Tokio. El reloj corría y a veces la periodista Yuki Nishio juraría que había pulsado una tecla que el juego no registró."
     },
     "05-03": {
-      "title": "Las llaves no se daban por vencidas",
-      "narration": "A finales de la década de 2000, la compañía japonesa Star extendió i-appli más allá de DoJa, lo que ocurrió en el contexto de la llegada de los smartphones modernos. El factor de forma más antiguo todavía tenía su propia cultura de software."
+      "title": "Un tambor en el teléfono",
+      "narration": "Gira la tapa del Fujitsu F-01A para dejar la pantalla hacia fuera. Al ver la televisión, podías cambiar el volumen o el canal con un dedo. Para jugar a Taiko no Tatsujin 4 F, abre el teléfono otra vez. Cada tambor que cruzaba la pantalla pedía que pulsaras una tecla al compás. En la tercera opción del menú podías elegir las teclas."
     },
     "05-04": {
-      "title": "Un teclado para otro propósito",
-      "narration": "BlackBerry se construyó principalmente en torno a la comunicación, pero sus amplios controles de teclado y navegación también podían servir para los juegos. Los controles de los juegos tuvieron que adaptarse a un dispositivo no concebido como una consola."
+      "title": "Dos precios para una carrera",
+      "narration": "En marzo de 2010, un periodista de CrackBerry comparó dos ediciones de Need for Speed Shift. En App World vio la versión en 2D para BlackBerry Bold 9700 por 6,99 dólares y la de 3D para Storm2 por 9,99. En el Storm2 inclinabas el teléfono para girar, tocabas la pantalla para frenar y deslizabas el dedo para acelerar."
     },
     "05-05": {
-      "title": "Entre dos épocas",
-      "narration": "Symbian existía en muchos dispositivos, incluyendo modelos con teclado y pantalla táctil. La transición no ocurrió de la noche a la mañana, incluso dentro de un sistema operativo, los enfoques para el diseño de juegos cambiaron."
+      "title": "El primer encuentro con el muro",
+      "narration": "En 2008 ya se podía conducir así en un teléfono con Symbian. Al probar Global Racer en un Nokia 5800 XpressMusic, el periodista finlandés Markus Lehtiniitty vio que el auto aceleraba solo. La dirección era tan sensible que, según advertía, los principiantes pronto conocerían los muros de cerca. Para guiar la pelota roja en Bounce prefería el lápiz al dedo."
     },
     "05-06": {
-      "title": "Las llaves permanecieron",
-      "narration": "KaiOS y dispositivos como el Nokia 8110 4G nos recuerdan que los teléfonos con teclado no desaparecieron con la era de Java: el acceso a Internet y las aplicaciones web asequibles pueden coexistir con las teclas físicas."
+      "title": "Las teclas bajo la tapa",
+      "narration": "Diez años después, el mismo periodista deslizó la tapa de un Nokia 8110 4G amarillo. Usaba KaiOS y traía Snake. Las teclas numéricas se tocaban entre sí. A Lehtiniitty le habría gustado que el control de dirección sobresaliera un poco más para evitar pulsar una tecla vecina. ¿Recuerdas aquella primera partida sin mirar? Imagínatela en este teclado."
     },
     "06-01": {
       "title": "Un smartphone antes del smartphone familiar",
@@ -597,28 +597,28 @@
       "narration": "Busca en el programa de prueba de ArduboyTones un do agudo, un silencio y otro do una octava más grave. ¿Cuánto debería durar la última nota? La pantalla dice 6000, casi seis segundos en las unidades del programa. Abre el código y sube dos líneas desde ese mensaje. Al altavoz le han tocado 5000, casi un segundo menos."
     },
     "24-01": {
-      "title": "Un lenguaje común, diferentes pantallas",
-      "narration": "Java ME prometió portabilidad, pero los teléfonos difirieron en tamaño de pantalla, memoria y APIs opcionales. Los editores hicieron compilaciones separadas, a veces cambiando los gráficos y niveles. El nombre de un juego no identifica su versión exacta."
+      "title": "Los mismos dos Motorola",
+      "narration": "Vamos a seguir a Pac-Man por el mundo. Mira las tarifas que publicó Namco en julio de 2003. En España, descargar un juego del servicio Java de Telefónica costaba 3,50 euros. En Gran Bretaña, O2 cobraba cinco libras. Baja por las dos tablas hasta la fila de los móviles. En ambas figuran los Motorola T720 y T720i. Ahora busquemos a Pac-Man en Japón."
     },
     "24-02": {
-      "title": "Un perfil diferente",
-      "narration": "El DoJa de Japón también utilizaba Java, pero sus interfaces de software difieren de los MIDP normales. Portar significaba trabajar con código y comportamientos específicos de la red; cambiar perfiles era más que cambiar el nombre de un archivo."
+      "title": "Cuatro botones bajo la pantalla",
+      "narration": "En enero de 2001 Namco escogió Pac-Man para estrenar su catálogo de juegos en los móviles de la serie 503i de DoCoMo. En marzo un periodista japonés ya lo tenía en su D503i junto a Star Soldier. Cuatro teclas cambiaban de función según la aplicación. En Star Soldier solo funcionaban las dos de la izquierda. En Mystery Block cobraba vida una tercera."
     },
     "24-03": {
-      "title": "Un tiempo de ejecución diferente",
-      "narration": "BREW ofrecía otra forma de crear juegos móviles: un título con la misma historia o nombre podía tener una implementación independiente para otro runtime. A veces, lo que quedaba del original era principalmente la idea."
+      "title": "Un mes de laberinto",
+      "narration": "Volvemos a 2003. Pac-Man llegó a la red de KDDI en una versión para BREW. Seguías comiendo puntos y podías convertirte por un rato en cazafantasmas. En septiembre se anunciaba el juego por 30 yenes. Lee la letra pequeña de la promoción. Se pagaba por descarga, pero al cabo de un mes se acababan los paseos por el laberinto."
     },
     "24-04": {
-      "title": "Contabilidad de los botones reales",
-      "narration": "El BlackBerry clásico tenía un teclado y controles de navegación distintivos. La adaptación de la interfaz cambió la forma en que se jugaba un juego, incluso si sus gráficos seguían siendo familiares."
+      "title": "¿Cuánto ocupa una carrera?",
+      "narration": "En marzo de 2010 CrackBerry comparó tres versiones de Need for Speed Shift. La de BlackBerry Bold 9700, en dos dimensiones, ocupaba unos 650 KB. La de Storm2, en 3D, 2,8 MB. Y la de iPhone, 178 MB. El autor de la reseña tenía una queja sobre el iPhone. Era muy fácil tapar el altavoz con la mano sin querer."
     },
     "24-05": {
-      "title": "Un nombre no hace que las plataformas sean idénticas",
-      "narration": "La era de los cartuchos de N-Gage y el posterior servicio N-Gade tenían diferentes modelos de distribución y requisitos de sistema. Conservar la edición exacta es importante incluso dentro de una misma marca, esto se aplica a las partidas guardadas, los archivos y el contenido del juego."
+      "title": "Dos vueltas de prueba",
+      "narration": "¿Qué demo de Asphalt para N-Gage has encontrado? En 2004 podías descargar la de Urban GT y correr por París en un Lamborghini Gallardo contra un amigo por Bluetooth. En 2007, a la espera del nuevo servicio N-Gage, un periodista probó Asphalt 3 en un Nokia N81. El coche chocó con un muro y siguió adelante. Recorrió buena parte del circuito sin que el periodista tocara el móvil."
     },
     "24-06": {
-      "title": "Un código fuente, varios recorridos",
-      "narration": "En los portátiles abiertos, los puertos se pueden rastrear a través de fuentes y compilaciones separadas. Xump, por ejemplo, tiene puertos para múltiples dispositivos, y la comparación revela dónde los desarrolladores adaptaron los controles o los gráficos para una nueva máquina."
+      "title": "Cuenta hasta diez",
+      "narration": "Busca la lista de descargas de Xump. ¿Llegas a contar diez máquinas antes de llegar al final? Fíjate en GP2X y Caanoo. Ambas versiones llevan el número 1.00. En el paquete para GP2X, abre la carpeta xump y verás el archivo de inicio Xump.gpe. En el de Caanoo hay otra carpeta xump dentro. Los archivos de inicio son distintos, pero los de los niveles, maps.zda, coinciden hasta el último byte."
     },
     "25-01": {
       "title": "Tres versiones en una descarga",

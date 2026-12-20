@@ -190,8 +190,8 @@
       "id": "tour-02",
       "group": "01-through-time",
       "title": {
-        "ru": "Мир без пикселей",
-        "en": "A world without pixels"
+        "ru": "От силуэта до пикселя",
+        "en": "From poses to pixels"
       },
       "manuscript": "archive/guided-tours/manuscript/01-through-time.md",
       "stops": [
@@ -202,18 +202,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Рисунок уже внутри экрана",
-              "narration": "Посмотрите на неподвижный силуэт персонажа. В сегментной LCD-игре отдельные формы заранее изготовлены в дисплее. Электроника включает нужные части, а наш мозг соединяет их в движение."
+              "title": "Два Джуниора",
+              "narration": "На девятой странице английской инструкции Nintendo к Donkey Kong II на одном рисунке сразу два Джуниора. Один серый, другой чёрный. Когда искра подберётся к ногам Джуниора, нажмите JUMP и проследите, как меняется поза. На нижнем экране один рисунок гаснет, чуть выше появляется другой. Искра проскакивает внизу."
             },
             "en": {
-              "title": "The picture is already in the screen",
-              "narration": "Look at a character's stationary silhouette. In a segmented LCD game, individual shapes are manufactured into the display. Electronics activate selected pieces and our minds connect them into motion."
+              "title": "Two Juniors",
+              "narration": "On page nine of Nintendo’s English instructions for Donkey Kong II, there are two Juniors in one picture. One is grey, the other black. When the spark reaches Junior’s feet, press JUMP and follow the change of pose. One little drawing on the lower screen switches off and another appears above it. The spark passes right underneath him."
             }
           },
           "playPromptEditorial": [
             "Donkey Kong II; identify the positions the character can occupy."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gamewatch:1",
+            "gamewatch:5"
+          ]
         },
         {
           "id": "02-02",
@@ -222,16 +226,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Декорации и актёры",
-              "narration": "Tiger превращала знакомых героев кино и видеоигр в небольшие электронные игрушки. Цветной фон мог изображать целый мир, хотя движущиеся персонажи состояли из ограниченного набора сегментов."
+              "title": "Какой из двух Бэтменов прыгнет?",
+              "narration": "Посмотрите чуть выше жёлтой кнопки JUMP на игрушке Tiger по мультсериалу о Бэтмене. Бэтмен уже в прыжке. Он нарисован на корпусе и там и останется. А на нажатие кнопки отзовётся маленькая тёмная фигурка на фоне жёлтых окон Готэма. В следующей игре отправимся за Бэтменом на крыши."
             },
             "en": {
-              "title": "Sets and actors",
-              "narration": "Tiger turned familiar film and video game characters into small electronic toys. A printed background could suggest an entire world even though moving characters consisted of a limited selection of segments."
+              "title": "Which Batman jumps?",
+              "narration": "Look just above the yellow JUMP button on Tiger’s Batman: The Animated Series. There’s Batman already in midair. He’s printed on the case and he’ll stay there. The one who answers to your thumb is a little dark figure against the yellow windows of Gotham. Let’s follow him onto the rooftops in another game."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tigerlcd:3",
+            "tigerlcd:4"
+          ]
         },
         {
           "id": "02-03",
@@ -240,16 +248,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Экран перед глазом",
-              "narration": "R-Zone переносила сегментное изображение на красный отражающий экран перед глазом. Футуристический внешний вид обещал необычное ощущение игры, но основа оставалась родственницей простых LCD-игрушек."
+              "title": "Прыжок с поворотом",
+              "narration": "На первом этапе Batman Forever для Tiger R-Zone нажмите вверх, и Бэтмен взлетит, крутясь в воздухе. А если нажать вверх, затем вправо, он спланирует. Красный силуэт виден перед правым глазом. Куда же Tiger спрятала экран? Выньте картридж и найдите в нём маленькое окошко. Вместе с картриджем вы вынули и сам экран."
             },
             "en": {
-              "title": "A screen before your eye",
-              "narration": "R-Zone brought segmented images to a red viewing system in front of the eye. Its futuristic appearance promised an unusual experience, but the underlying idea remained related to simple LCD toys."
+              "title": "A jump with a twist",
+              "narration": "On the first stage of Batman Forever for Tiger’s R-Zone, press up and Batman spins into the air. Press up and then right and he glides. His red silhouette appears in front of your right eye. Where did Tiger put the screen? Take out the cartridge and look for the little window. The screen came out with the game."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "rzone:8",
+            "rzone:4"
+          ]
         },
         {
           "id": "02-04",
@@ -258,18 +270,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Сетка вместо рисунка",
-              "narration": "В Brick Game повторяющиеся клетки образуют фигуры, которые можно перестраивать программно. Надпись о десятках или сотнях игр нередко скрывает вариации одних механик. Не путайте рекламный счётчик с числом независимых игр."
+              "title": "Четыре клетки в углу",
+              "narration": "Найдите на рамке Brick Game вверху справа квадрат из четырёх клеток. Теперь представьте, как он падает уже внутри рамки. У E-23 Plus Mark II поле шириной в десять клеток и высотой в двадцать. Для Джуниора у Nintendo была заготовлена целая поза. А здесь из четырёх клеток можно сложить и квадрат, и кусочек змейки."
             },
             "en": {
-              "title": "A grid instead of drawings",
-              "narration": "In Brick Game, repeating cells form shapes that can be rearranged by software. A label promising dozens or hundreds of games often describes variations on a smaller set of mechanics. A marketing counter is not a count of independent games."
+              "title": "Four squares in a corner",
+              "narration": "Find the square made of four smaller squares at the top right of the Brick Game frame. Now picture it falling inside the frame. On the E-23 Plus Mark II, the playing field is ten cells across and twenty down. Where Nintendo had a whole pose ready for Junior, four cells can make a block, or part of a snake."
             }
           },
           "playPromptEditorial": [
             "a falling-block mode; compare its repeating cells with the fixed silhouettes of Game & Watch."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "brick:2",
+            "brick:4",
+            "brick:6"
+          ]
         },
         {
           "id": "02-05",
@@ -278,16 +295,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Несколько состояний, одна личность",
-              "narration": "Tamagotchi показывает, насколько выразительным может быть крошечный дисплей. Игрок читает состояние питомца по простым картинкам и значкам. Самое важное происходит не на экране, а между проверками устройства."
+              "title": "Пора гасить свет",
+              "narration": "В тамагочи нашлось место для обоих видов рисунков. Между двумя рядами готовых значков живёт питомец, сложенный из точек. В японской инструкции он спит, а возле головы появилась буква Z. Самое время выбрать лампочку в верхнем ряду и погасить свет. В комнате темно. Буква Z осталась."
             },
             "en": {
-              "title": "A few states, one personality",
-              "narration": "Tamagotchi shows how expressive a tiny display can be. Players read a pet's condition from simple pictures and icons. Much of what matters happens between visits to the device."
+              "title": "Lights out",
+              "narration": "Tamagotchi found room for both kinds of picture. A pet made of dots lives between two rows of tiny ready-made symbols. The Japanese instructions show it asleep with a Z by its head. Time to select the light bulb in the top row and switch off the light. The room goes dark. The Z is still there."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tamagotchi:9",
+            "tamagotchi:10"
+          ]
         },
         {
           "id": "02-06",
@@ -296,16 +317,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Граница между картинкой и миром",
-              "narration": "Microvision позволяет построить изображение из точек, а не из заранее заданных силуэтов. Но ни один тип экрана не делает игру автоматически лучше. Сравнивая их, мы видим разные способы превратить ограничения в правила."
+              "title": "Два страйка подряд",
+              "narration": "Напоследок вернёмся в 1979 год, за четыре года до Donkey Kong II. Сменим картридж на Microvision фирмы Milton Bradley. В игре Bowling шар движется поперёк экрана. Кнопка BOWL отправляет его к кеглям. Те же шестнадцать рядов по шестнадцать точек, из которых сложены кегли, покажут и результат. После двух страйков подряд нажмите GO и увидите две буквы X."
             },
             "en": {
-              "title": "The boundary between picture and world",
-              "narration": "Microvision lets a game construct images from dots rather than predetermined silhouettes. Neither display type automatically makes a game better. Comparing them reveals different ways to turn limitations into rules."
+              "title": "Two strikes in a row",
+              "narration": "To finish, go back to 1979, four years before Donkey Kong II. Give Milton Bradley’s Microvision a different cartridge, Bowling. Watch the ball travel across the screen and press BOWL to send it down the lane. The same sixteen rows of sixteen dots that drew the pins can report the result. Press GO after two strikes in a row and you’ll see XX."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-02:1",
+            "microvision:8",
+            "microvision:10",
+            "gamewatch:3"
+          ]
         }
       ]
     },
@@ -588,8 +615,8 @@
       "id": "tour-05",
       "group": "01-through-time",
       "title": {
-        "ru": "Последние годы кнопок",
-        "en": "The last years of the keypad"
+        "ru": "Под большим пальцем",
+        "en": "Where your thumb goes"
       },
       "manuscript": "archive/guided-tours/manuscript/01-through-time.md",
       "stops": [
@@ -600,18 +627,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Большой палец знает дорогу",
-              "narration": "На кнопочном телефоне стрелки, цифры и действия можно было нащупать. Игровой экран не приходилось закрывать пальцем. Взамен разработчик получал мало клавиш и неудобные сочетания на разных моделях."
+              "title": "Заполните пропуски",
+              "narration": "Если у вас есть игра на Java с кнопочным управлением, попробуйте сыграть партию, не глядя на клавиши. Куда всё-таки пришлось подсмотреть? Финская студия Sumea оставляла в инструкции к Yoyo Fighter пропуски. Даже в английском тексте в эти пробелы подставляли разные названия кнопок в зависимости от того, какая у вас Nokia, 7210 или 3650."
             },
             "en": {
-              "title": "The thumb knows the way",
-              "narration": "On a keypad phone, directions, numbers and actions could be found by touch. A finger did not have to cover the game display. In exchange, developers had few buttons and awkward combinations across models."
+              "title": "Fill in the blanks",
+              "narration": "If you have a Java game with keypad controls, try a round without looking down at your thumb. Which keys did you have to check? The Finnish studio Sumea left blanks in the instructions for Yoyo Fighter. Even in English, the names that went into those spaces depended on whether you owned a Nokia 7210 or a 3650."
             }
           },
           "playPromptEditorial": [
             "a keypad-controlled Java game; try a short session without looking at the controls."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "java-me:8"
+          ]
         },
         {
           "id": "05-02",
@@ -620,16 +650,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Цвет без сенсора",
-              "narration": "Японские телефоны уже обладали выразительными цветными экранами и собственными игровыми возможностями. Физическая клавиатура прекрасно сосуществовала с привлекательной графикой. Сенсор не был обязательным условием развития."
+              "title": "Заклинание над Токио",
+              "narration": "На японском Sharp J-SH51 цифрами набирали заклинания. В игре 飛行中毒 надо было отыскать нужные буквы среди тех, что парили вокруг человека, продавшего душу дьяволу. Успеете нажать соответствующие цифры, и он подпрыгнет ещё выше над Токио. Время уходило, а обозревательнице Юки Нисио порой казалось, что она точно нажала кнопку, но игра этого не заметила."
             },
             "en": {
-              "title": "Colour without touch",
-              "narration": "Japanese handsets already had expressive colour displays and their own game capabilities. A physical keypad coexisted happily with appealing graphics. Touch was not a necessary condition for progress."
+              "title": "A spell over Tokyo",
+              "narration": "On Japan’s Sharp J-SH51, numbers could spell words. In 飛行中毒 you found the letters of a spell among those floating around a man who had sold his soul. Press the matching numbers in time and he leapt higher above Tokyo. With the clock ticking, reviewer Yuki Nishio sometimes felt sure she’d pressed a key the game had missed."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "jsky:13"
+          ]
         },
         {
           "id": "05-03",
@@ -638,16 +671,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Кнопки ещё не сдавались",
-              "narration": "В конце 2000-х японская Star развивала i-appli дальше DoJa. Это происходило уже на фоне появления современных смартфонов. У старого форм-фактора оставалась своя программная культура."
+              "title": "Барабан в раскладушке",
+              "narration": "Теперь поверните крышку Fujitsu F-01A экраном наружу. При просмотре телепередачи движением пальца можно было изменить громкость или переключить канал. Для игры в Taiko no Tatsujin 4 F снова раскройте телефон. Каждому проплывающему по экрану барабану соответствовала кнопка, которую нужно было нажать в такт. Назначить кнопки по своему вкусу позволял третий пункт меню игры."
             },
             "en": {
-              "title": "Keys were not giving up",
-              "narration": "In the late 2000s, Japan's Star extended i-appli beyond DoJa. This happened against the backdrop of modern smartphones arriving. The older form factor still had its own software culture."
+              "title": "A drum in a clamshell",
+              "narration": "Now turn the lid of Fujitsu’s F-01A so the screen faces out. Watching TV, you could use a finger to change the volume or the channel. For Taiko no Tatsujin 4 F, open the phone again. Each drum crossing the screen called for a particular key on the beat. The third item in the game menu let you choose the keys yourself."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "star:1",
+            "star:5",
+            "star:4"
+          ]
         },
         {
           "id": "05-04",
@@ -656,18 +694,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Клавиатура для другого дела",
-              "narration": "BlackBerry создавалась прежде всего вокруг общения. Но широкая клавиатура и средства навигации подходили и для игр. Игровые схемы приходилось приспосабливать к устройству, задуманному не как консоль."
+              "title": "Две цены на одни гонки",
+              "narration": "В марте 2010 года обозреватель CrackBerry сравнил две версии Need for Speed Shift. В магазине App World за двухмерную игру для BlackBerry Bold 9700 просили 6,99 доллара, а за трёхмерную для Storm2 уже 9,99. На Storm2 рулили наклонами телефона, тормозили касанием экрана, а для ускорения проводили по нему пальцем."
             },
             "en": {
-              "title": "A keyboard for another purpose",
-              "narration": "BlackBerry was built primarily around communication. Yet its broad keyboard and navigation controls could serve games too. Game controls had to adapt to a device not conceived as a console."
+              "title": "Two prices for a race",
+              "narration": "In March 2010 a reviewer at CrackBerry compared two editions of Need for Speed Shift. In App World he saw $6.99 for the 2D game on the BlackBerry Bold 9700 and $9.99 for the 3D version on the Storm2. On the Storm2 you steered by tilting the phone, tapped to brake and swiped to boost."
             }
           },
           "playPromptEditorial": [
             "Need for Speed SHIFT on classic BlackBerry OS if the correct edition is present; compare input with Java ME."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-05:1",
+            "tour-05:2"
+          ]
         },
         {
           "id": "05-05",
@@ -676,16 +718,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Между двумя эпохами",
-              "narration": "Symbian существовала на множестве аппаратов, в том числе с клавиатурами и сенсорными экранами. Переход не произошёл в один день. Даже внутри одной операционной системы менялся способ проектирования игр."
+              "title": "Знакомство со стеной",
+              "narration": "Наклонами телефона на Symbian можно было рулить ещё в 2008 году. Финский журналист Маркус Лехтинииттю попробовал Global Racer на Nokia 5800 XpressMusic. Машина сама набирала скорость. Управление было таким чувствительным, что новичкам обозреватель предрёк близкое знакомство со стенами. А красный мяч в игре Bounce ему было удобнее вести стилусом, чем пальцем."
             },
             "en": {
-              "title": "Between two eras",
-              "narration": "Symbian existed on many devices, including both keypad and touchscreen models. The transition did not happen overnight. Even within one operating system, approaches to game design changed."
+              "title": "An early meeting with the wall",
+              "narration": "That steering trick was already on a Symbian phone in 2008. Testing Global Racer on a Nokia 5800 XpressMusic, Finnish journalist Markus Lehtiniitty found the car accelerated by itself. The steering was so sensitive he warned newcomers to expect a close acquaintance with the walls. For the red ball in Bounce he preferred the stylus to his finger."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-05:3"
+          ]
         },
         {
           "id": "05-06",
@@ -694,16 +739,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Кнопки остались",
-              "narration": "KaiOS и такие аппараты, как Nokia 8110 4G, напоминают: кнопочный телефон не исчез вместе с Java-эпохой. Доступный интернет и веб-приложения могут существовать рядом с физическими клавишами."
+              "title": "Кнопки под крышкой",
+              "narration": "Через десять лет тот же обозреватель сдвинул крышку жёлтой Nokia 8110 4G. Телефон работал на KaiOS, внутри уже была «Змейка». Цифровые клавиши вплотную прижимались друг к другу. Лехтинииттю хотелось, чтобы навигационная кнопка выступала повыше. Тогда реже попадали бы по соседним. Помните первую партию, когда мы старались не смотреть на кнопки? Представьте, как бы она прошла на этой клавиатуре."
             },
             "en": {
-              "title": "The keys remained",
-              "narration": "KaiOS and devices such as Nokia 8110 4G remind us that keypad phones did not vanish with the Java era. Affordable internet access and web applications can coexist with physical keys."
+              "title": "The keys under the cover",
+              "narration": "Ten years later the same reviewer slid open a yellow Nokia 8110 4G. This one ran KaiOS and came with Snake. The number keys touched one another. Lehtiniitty wished the direction pad stood a little higher, so it would be harder to hit the wrong button. Remember that first round without looking? Try picturing it on this keypad."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "kaios:7",
+            "tour-05:3"
+          ]
         }
       ]
     },
@@ -3125,16 +3174,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Общий язык, разные экраны",
-              "narration": "Java ME обещала переносимость, но телефоны отличались размером экрана, памятью и необязательными API. Издатели выпускали разные сборки, порой с изменёнными картинками и уровнями. Название игры не определяет точную версию."
+              "title": "Две знакомые Motorola",
+              "narration": "Отправимся вслед за Пакманом. В июле 2003 года Namco опубликовала расценки для нескольких стран. В Испании скачать игру через сервис Java у Telefónica стоило 3,50 евро. В Великобритании у оператора O2 — пять фунтов. Проведите пальцем по обеим таблицам до строки с телефонами. И там и там есть Motorola T720 и T720i. А теперь поищем Пакмана на японском телефоне."
             },
             "en": {
-              "title": "A common language, different displays",
-              "narration": "Java ME promised portability, but phones differed in screen size, memory and optional APIs. Publishers made separate builds, sometimes changing graphics and levels. A game's name does not identify its exact version."
+              "title": "The same two Motorolas",
+              "narration": "We’re going to follow Pac-Man around the world. Look at the two price lists Namco published in July 2003. A download from Telefónica’s Java service in Spain cost €3.50. On O2 in Britain it was £5. Run a finger down each list to the phones. Both include the Motorola T720 and T720i. Now let’s find Pac-Man on a phone made for Japan."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-24:1"
+          ]
         },
         {
           "id": "24-02",
@@ -3143,16 +3195,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Другой профиль",
-              "narration": "Японская DoJa тоже использовала Java, но её программные интерфейсы отличались от обычного MIDP. Перенос игры означал работу с кодом и особенностями сети. Смена профиля была больше, чем переименование файла."
+              "title": "Четыре кнопки под экраном",
+              "narration": "В январе 2001 года Namco объявила, что первой её игрой для телефонов DoCoMo серии 503i станет Pac-Man. В марте японский обозреватель уже загрузил на свой D503i и Pac-Man, и Star Soldier. У телефона было четыре кнопки, назначение которых менялось в зависимости от программы. В Star Soldier работали только две слева. А в игре Mystery Block оживала третья."
             },
             "en": {
-              "title": "A different profile",
-              "narration": "Japan's DoJa also used Java, but its software interfaces differed from ordinary MIDP. Porting meant working with code and network-specific behaviour. Changing profiles was more than renaming a file."
+              "title": "Four buttons below the screen",
+              "narration": "In January 2001 Namco had picked Pac-Man to introduce its games for DoCoMo’s 503i phones. By March a Japanese reviewer had it on his D503i alongside Star Soldier. This phone had four keys whose jobs changed with the application. Star Soldier used just the two on the left. In a game called Mystery Block, a third button came to life."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-24:2",
+            "tour-24:3"
+          ]
         },
         {
           "id": "24-03",
@@ -3161,16 +3217,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Другая среда исполнения",
-              "narration": "BREW давала ещё один способ создания мобильных игр. Игра с тем же сюжетом или названием могла иметь независимую реализацию для другой среды. Иногда от оригинала оставалась прежде всего идея."
+              "title": "Лабиринт на месяц",
+              "narration": "Вернёмся в 2003 год. В сети KDDI появилась версия Pac-Man для BREW. В лабиринте по-прежнему можно было есть точки и на короткое время самому становиться охотником за привидениями. В сентябре игру предлагали за 30 иен. Загляните в условия акции. Деньги брали за скачивание, а право гулять по лабиринту истекало через месяц."
             },
             "en": {
-              "title": "A different runtime",
-              "narration": "BREW offered another way of creating mobile games. A title with the same story or name could have an independent implementation for another runtime. Sometimes what remained from the original was mainly the idea."
+              "title": "A maze for a month",
+              "narration": "Back in 2003 Pac-Man turned up on KDDI’s network as a BREW game. The little dots and the chance to turn on the monsters for a few seconds went with him. In September you could get the game for 30 yen. Check the terms of that offer. You paid per download, but after a month your time in the maze was up."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-24:4"
+          ]
         },
         {
           "id": "24-04",
@@ -3179,18 +3238,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Учитывать реальные кнопки",
-              "narration": "Классический BlackBerry имел характерную клавиатуру и навигацию. Адаптация интерфейса меняла способ управления даже тогда, когда игра визуально оставалась знакомой. Удобный перенос уважает целевое устройство."
+              "title": "Сколько весит гонка",
+              "narration": "В марте 2010 года на сайте CrackBerry сравнили три версии Need for Speed Shift. Двухмерная гонка для BlackBerry Bold 9700 занимала около 650 КБ. Трёхмерная для Storm2 — 2,8 МБ. Версия для iPhone — 178 МБ. Вот только звук на iPhone легко было заглушить. Обозреватель жаловался, что стоит чуть сдвинуть руку и закроешь динамик."
             },
             "en": {
-              "title": "Accounting for the real buttons",
-              "narration": "Classic BlackBerry had a distinctive keyboard and navigation controls. Interface adaptation changed the way a game played even when its visuals remained familiar. A good port respects its target device."
+              "title": "Check the file size",
+              "narration": "In March 2010 CrackBerry put three editions of Need for Speed Shift side by side. The flat graphics of the BlackBerry Bold 9700 version fitted into a game of about 650 KB. The 3D game on the Storm2 took 2.8 MB. On the iPhone, 178 MB. The reviewer had one complaint about the iPhone. It was all too easy to cover the speaker with his hand."
             }
           },
           "playPromptEditorial": [
             "compare Need for Speed SHIFT on classic BlackBerry with an independently verified local mobile edition only if the edition mapping is known; otherwise compare control schemes."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-24:5"
+          ]
         },
         {
           "id": "24-05",
@@ -3199,16 +3261,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Одно имя не делает платформы одинаковыми",
-              "narration": "Картриджная эпоха N-Gage и поздний сервис N-Gage имели разные модели распространения и системные требования. Сохранение точного издания важно и внутри одного бренда. Это касается сохранений, файлов и игрового содержимого."
+              "title": "Два пробных заезда",
+              "narration": "Какая демоверсия Asphalt для N-Gage вам попалась? В 2004 году можно было скачать демоверсию Urban GT и погонять с другом по Парижу на Lamborghini Gallardo, соединив телефоны по Bluetooth. В 2007 году, в ожидании нового сервиса N-Gage, обозреватель опробовал Asphalt 3 на Nokia N81. После удара о стену машина сама проехала добрую часть трассы. Можно было даже не трогать телефон."
             },
             "en": {
-              "title": "One name does not make platforms identical",
-              "narration": "The cartridge era of N-Gage and the later N-Gage service had different distribution models and system requirements. Preserving the exact edition matters even within one brand. This applies to saves, files and game content."
+              "title": "Two test drives",
+              "narration": "Which Asphalt demo have you found for N-Gage? In 2004 you could download a taste of Urban GT and take a Lamborghini Gallardo through Paris against a friend over Bluetooth. In 2007, waiting for the new N-Gage service, a reviewer tried Asphalt 3 on a Nokia N81. His car scraped a wall and kept going. It covered much of the track without a touch."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-24:6",
+            "tour-24:7"
+          ]
         },
         {
           "id": "24-06",
@@ -3218,19 +3284,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Один исходный код, несколько путешествий",
-              "narration": "У открытых портативок можно проследить перенос по исходникам и отдельным сборкам. Xump, например, имеет порты для нескольких устройств. Сравнение позволяет увидеть, где разработчик изменил управление или графику ради новой машины."
+              "title": "Насчитайте десять",
+              "narration": "Загляните в список загрузок на странице Xump. Успеете насчитать десять разных устройств, пока прокрутите его до конца? Найдите GP2X и Caanoo. У обеих версий номер 1.00. Для запуска на GP2X в папке xump лежит файл Xump.gpe. В архиве для Caanoo придётся открыть ещё одну папку xump внутри первой. Пусковые файлы разные, а вот файлы с уровнями maps.zda совпадают до последнего байта."
             },
             "en": {
-              "title": "One source code, several journeys",
-              "narration": "On open handhelds, ports can be traced through source and separate builds. Xump, for example, has ports for multiple devices. Comparison reveals where developers adapted controls or graphics for a new machine."
+              "title": "Find ten machines",
+              "narration": "At the end of the Xump page, see if you can count ten machines before you reach the bottom. Look for the GP2X and Caanoo downloads. Both say 1.00. In the GP2X package, open the xump folder to find the launcher Xump.gpe. On Caanoo there’s another xump folder inside. The launchers differ, but the level files called maps.zda match down to the last byte."
             }
           },
           "playPromptEditorial": [
             "compare authorized Xump builds where available; do not infer shared save compatibility."
           ],
-          "editorialNotes": [
-            "**Additional source:** https://www.retroguru.com/xump/"
+          "editorialNotes": [],
+          "citations": [
+            "caanoo:9"
           ]
         }
       ]

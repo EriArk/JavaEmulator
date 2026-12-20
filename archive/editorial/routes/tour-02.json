@@ -1,0 +1,91 @@
+{
+  "id": "tour-02",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "02-01": {
+      "sources": [
+        "gamewatch:1",
+        "gamewatch:5"
+      ],
+      "supports": "JR-55 instructions pp. 8–9 show successive poses in grey and black, the spark, JUMP and the lower display. Nintendo’s discussion of Ball explains switching individual shapes in the series, not the segment count on JR-55."
+    },
+    "02-02": {
+      "sources": [
+        "tigerlcd:3",
+        "tigerlcd:4"
+      ],
+      "supports": "Handheld Empire photograph of 72-505 shows the printed figure over JUMP plus smaller running figure on the LCD. The animated-series game uses custom segments. The skyline points ahead to a different Batman licence."
+    },
+    "02-03": {
+      "sources": [
+        "rzone:8",
+        "rzone:4"
+      ],
+      "supports": "Batman Forever manual sheet 2, commands for a spinning jump and glide on Gotham rooftops. HeadGear reflects red in front of the right eye. The LCD sits in the game cartridge."
+    },
+    "02-04": {
+      "sources": [
+        "brick:2",
+        "brick:4",
+        "brick:6"
+      ],
+      "supports": "PC-1 photo 1078895 shows the square on the border. Technical record and Haywood identify the 10 by 20 field, Tetris and Snake for this E-23 Plus Mark II. The falling square is an invitation to visualise, not a claim about the next piece in the photograph."
+    },
+    "02-05": {
+      "sources": [
+        "tamagotchi:9",
+        "tamagotchi:10"
+      ],
+      "supports": "Separate dot matrix and eight icons in TamaLIB. The diagram in section 3 of Bandai’s 2017 Japanese guide to the reissue of the first program shows the light icon, the sleeping figure and a light Z on a dark field."
+    },
+    "02-06": {
+      "sources": [
+        "tour-02:1",
+        "microvision:8",
+        "microvision:10",
+        "gamewatch:3"
+      ],
+      "supports": "Bowling 4972, US edition, GO for frame status, not immediate display of XX during the throw. Common 16 by 16 panel. Compare 1979 cartridge year with 1983 for the Japanese Donkey Kong II."
+    }
+  },
+  "thread": "Track a jump from fixed poses to a cartridge screen, then find squares that can draw both a game and its score. The title makes room for both techniques and the last stop deliberately steps back in time.",
+  "limits": [
+    "The 1979 date is printed on the Bowling booklet and also appears in the cartridge catalogue. Bowling is a separate cartridge from the Block Buster shown on the Microvision. No assertion of present-day access to the game."
+  ],
+  "references": [
+    {
+      "url": "https://www.handheldmuseum.com/Manuals/MB-uVBowling.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1979",
+      "by": "Milton Bradley / Handheld Museum",
+      "title": "Bowling. Microvision Game Booklet",
+      "locator": "4972, second sheet, instructions 3–11 and copyright",
+      "supports": "The ball moves across the screen. BOWL sends it towards the pins. GO recalls the frame and status. One X marks a strike, two mark successive strikes.",
+      "topics": {
+        "en": "Bowling and its two strikes",
+        "ru": "Два страйка в Bowling",
+        "es": "Dos plenos en Bowling",
+        "pt-BR": "Dois strikes em Bowling",
+        "fr": "Deux strikes dans Bowling",
+        "de": "Zwei Strikes in Bowling",
+        "ja": "『Bowling』でストライクが２回",
+        "zh-CN": "《Bowling》里连续两次全中",
+        "ar": "ضربتان كاملتان في Bowling",
+        "he": "שני סטרייקים במשחק Bowling"
+      }
+    }
+  ]
+}
