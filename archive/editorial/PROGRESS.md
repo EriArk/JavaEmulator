@@ -253,3 +253,7 @@ At 6227c261 all 127 HTTPS downloads matched the new APK index. The signature val
 ## 2026-12-20 · 13:43 UTC · Public setup notes in ten languages
 
 The site can now import directions for all 59 public ARM64 players from the same inventory as the catalogue. For Psion, the Series 3 story is separate from EPOC32 installation. For the first MessagePad the player needs a later ROM. The other 31 entries retain historical and format information. Eight compiler tests passed and the app digest stayed unchanged.
+
+## 2026-12-20 · 14:07 UTC · Published website and signed catalogue 25
+
+The [acceptance report](../../docs/checks/2026-12-20-museum.md) records the ten published languages, 102 matching Android assets, all 127 verified reading downloads and public RC 10 opening the new Nokia label. The full reader is in a private APK. The public site at main-sites 96789e1 and the shared import at 0b1cd01c agree. The media index now points to the reviewed evidence for the 86 exhibits used in tours. All nine edition tests passed. The register marks private-apk for the full Android edition and web-live for the deployed website.

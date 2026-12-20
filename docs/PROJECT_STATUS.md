@@ -18,46 +18,19 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## Museum editorial revision (2026-12-20)
 
-[Research log and inventory](../archive/editorial/PROGRESS.md) for #192 and
-#195. At intake the deployed showcase and app source differed on
-21 exhibits. The signed package catalogue matched the live feed
-at intake. [Reviewed records](../archive/editorial/review.tsv) track paragraphs
-and references by ID. Android and the website can import the same
-[edition](../tools/archive/museum_edition.py). The private emulator build at
-3653eccc contained six revised records and tour 07. The emulator journey
-through the NEC exhibit and back passed in all eight app languages.
-At 82dbb428 all 90 exhibits have short labels and longer readings in
-eight Android languages plus Arabic and Hebrew for the website.
-The 428 chapters draw on 1,081 reference entries, including sources
-that serve several exhibits. The same staged website import included
-14 revised tours with 84 stops. A browser followed tour 07 into NEC's
-sources and back in all ten languages, from a 320-pixel phone view
-up to a desktop. This checkpoint predates the final app build, signed
-update and deployment. [Subsequent work](../archive/editorial/PROGRESS.md).
+**Published on the [website](https://abysstail.art/en/campaigns/abyssme) and in signed Archive catalogue 25.**
+Nine halls now have 90 concise histories with 428 further chapters. All
+36 routes (216 stops), 45 on-demand game descriptions and the Playdate
+note share the same edition. Android carries eight languages. The website
+adds Arabic and Hebrew. The [research log](../archive/editorial/PROGRESS.md)
+records changes from the original 21 differing exhibit translations.
 
-At 0a9884a3 all [36 routes](../archive/editorial/routes) have
-216 revised stops in ten languages. The [game research](../archive/editorial/games)
-covers all 45 editions and their package checksums. Updated game copy is
-staged locally for the next signed catalogue. At 8e5fc058 a private API 30
-emulator run passed seven offline and delivery checks. Downloading the old
-Playdate note from catalogue 24 opened the revised Root Bear text and
-its three references. A separate link opened Playdate's own references.
-The staged web note opened in ten locales. No new APK or website was
-published at this checkpoint.
-
-At 5c264492 the private build passed eight API 30 emulator checks, including
-a packaged content match and a pending update. The tour 07 journey,
-two separate Playdate reference lists and return path passed in Russian
-on a narrow phone, Japanese on a square and German in landscape.
-These are test results for the new reader with catalogue 24.
-
-The [ten-language comparison](../archive/editorial/route-game-review.tsv)
-covers every tour and game description. Catalogue 25 includes 45 revised
-game cards, 90 exhibit files, 36 tours and the Playdate note. The 127
-downloads from 6227c261 matched the exact package index, and signature
-verification and the two service endpoint tests passed. Game downloads,
-licences, APK records and system packages retain their previous identifiers,
-URLs and checksums. The catalogue is staged at this checkpoint.
+**Android availability.** A public RC 10 install accepted the update and
+opened the new short Nokia 6230 reading. The chapters and section-specific
+references are in the private test build. No new APK was distributed.
+[Verification and limits](checks/2026-12-20-museum.md) include the API 30
+emulator, all 127 signed downloads and the ten public language versions.
+See the [register](../archive/editorial/review.tsv) for individual records.
 
 ## Per-game saving and settings navigation (2026-12-19)
 

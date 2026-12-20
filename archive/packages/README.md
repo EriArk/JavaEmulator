@@ -18,7 +18,9 @@ Run the service tests and refresh the coverage inventory before publication.
 
 ## Playable Museum coverage
 
-**Revision 24.** The public update offers target 1.0.0 RC 10, build 353. Use the shared app repository lookup for J-SKY, Star i-appli, DoJa and KDDI EZplus. Older clients can misclassify these games as external handhelds and lose Play and Install actions. The current Archive targets updated clients and uses one catalogue.
+**Revision 25.** The museum update adds 90 readings, 36 tours and a Playdate note. It also refreshes all 45 game descriptions. A public RC 10 installation can download the short text. The [new reader](../../docs/checks/2026-12-20-museum.md) displays the chapters as well.
+
+The public update offers target 1.0.0 RC 10, build 353. Use the shared app repository lookup for J-SKY, Star i-appli, DoJa and KDDI EZplus. Older clients can misclassify these games as external handhelds and lose Play and Install actions. The current Archive targets updated clients and uses one catalogue.
 
 The [candidate list](MUSEUM_GAME_CANDIDATES.md) records rights and engineering work in progress. The [generated inventory](museum-coverage.json) matches signed games to stable shelf and exhibit IDs. Its build flags refer to the platform registry. They do not indicate that a particular public APK has received these editions. The deficit is computed per shelf so an extra game for Java ME cannot fill a missing slot elsewhere.
 

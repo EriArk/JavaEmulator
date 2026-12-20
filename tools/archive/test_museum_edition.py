@@ -20,6 +20,21 @@ class MuseumEditionTest(unittest.TestCase):
         cls.languages = set(cls.book['vocabulary']['locales'])
         cls.material = staticmethod(runpy.run_path(str(Path(__file__).with_name('museum-material.py')))['material'])
 
+    def test_media_index_points_to_current_exhibits_and_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        index = json.loads((root / 'archive/guided-tours/media-sources.json').read_text(encoding='utf-8'))
+        linked = {key for route in self.book['catalog']['tours'] for stop in route['stops']
+                  for key in stop['exhibits']}
+        self.assertEqual(set(index['exhibits']), linked)
+        for key, media in index['exhibits'].items():
+            record = media['historyRecord']
+            with self.subTest(exhibit=key):
+                self.assertEqual(record['id'], key)
+                self.assertEqual(media['device'], self.cards[key]['device'])
+                ledger = json.loads((root / record['evidence']).read_text(encoding='utf-8'))
+                self.assertEqual(ledger['id'], key)
+                self.assertEqual([r['url'] for r in ledger['references']], self.cards[key]['sources'])
+
     def test_reproducible(self):
         self.assertEqual(encode(self.book), encode(assemble()))
 

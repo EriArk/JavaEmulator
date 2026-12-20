@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-11",
-  "note": "Stop media resolves by stable exhibit ID. Existing images are already in the repository; external source photographs are selected by URL and rights status, not present as newly imported binary files. Keep rights-cleared locally packaged media offline; do not auto-download unreviewed references.",
+  "date": "2026-12-20",
+  "note": "Use each historyRecord and its evidence ledger for current device history. Earlier research links are retained as leads only. Device names identify the exhibit, while a photograph can show a related model. Preserve the separate image credits, subject and licensing records. Only verified local images may be bundled.",
   "exhibits": {
     "adobe-flash": {
       "device": "Adobe Flash Player",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "adobe-flash"
+        "id": "adobe-flash",
+        "evidence": "archive/editorial/evidence/adobe-flash.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.adobe.com/products/flashplayer/end-of-life.html",
         "https://ruffle.rs/"
       ],
@@ -39,9 +40,10 @@
       "device": "Arduboy / Arduboy FX",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "arduboy"
+        "id": "arduboy",
+        "evidence": "archive/editorial/evidence/arduboy.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.arduboy.com/blog/the-arduboy-history"
       ],
       "illustration": {
@@ -62,9 +64,10 @@
       "device": "Atari Portfolio",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "atari-portfolio"
+        "id": "atari-portfolio",
+        "evidence": "archive/editorial/evidence/atari-portfolio.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.homecomputermuseum.nl/en/collectie/atari/atari-portfolio/",
         "https://www.atari-history.com/computers/"
       ],
@@ -86,9 +89,10 @@
       "device": "Samsung Wave S8500",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "bada"
+        "id": "bada",
+        "evidence": "archive/editorial/evidence/bada.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.samsungmobilepress.com/articles/samsung-delivers-brilliant-new-smart-phone-experience-with-launch-of-samsung-wave",
         "https://www.samsungmobilepress.com/articles/new-samsung-wave-family-smartphones-make-social-networking-and-apps-easy"
       ],
@@ -110,9 +114,10 @@
       "device": "BlackBerry Z10",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "bb10"
+        "id": "bb10",
+        "evidence": "archive/editorial/evidence/bb10.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/blackberry/BB10-WebWorks-Framework",
         "https://github.com/blackberry/BB10-WebWorks-Samples"
       ],
@@ -134,9 +139,10 @@
       "device": "BBK A-Series",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "bbk"
+        "id": "bbk",
+        "evidence": "archive/editorial/evidence/bbk.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/ThisBoringWorld/gam4980",
         "https://github.com/AloysHF/BBKEmu/blob/f478c3d829059ef6d3c27c812da4abf5826abe1b/docs/GAME-COMPATIBILITY.md",
         "https://detail.zol.com.cn/electronic_dictionary/index179888.shtml"
@@ -159,9 +165,10 @@
       "device": "BlackBerry Bold 9700",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "blackberry"
+        "id": "blackberry",
+        "evidence": "archive/editorial/evidence/blackberry.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000062/pr102109.htm",
         "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000021/pr040109.htm"
       ],
@@ -191,9 +198,10 @@
       "device": "HTC Smart",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "brew"
+        "id": "brew",
+        "evidence": "archive/editorial/evidence/brew.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.qualcomm.com/news/onq/2010/02/2009-was-year-smartphone-what-can-we-expect-moving-forward",
         "https://www.qualcomm.com/news/releases/2010/01/market-launch-brew-mobile-platform-open-operating-system-be-accompanied"
       ],
@@ -212,12 +220,13 @@
       ]
     },
     "brick": {
-      "device": "E-23 Plus Mark II",
+      "device": "E-23 Plus Mark II 96 in 1",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "brick"
+        "id": "brick",
+        "evidence": "archive/editorial/evidence/brick.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/mamedev/mame/blob/74875f30a743b98d01efeeae0c760b515f4d954b/src/mame/handheld/hh_ht11xx.cpp",
         "https://github.com/azya52/BrickEmuPy/blob/07fca03ac50ce39e13190de4f058ed65d5b6af22/assets/E23PlusMarkII96in1.brick"
       ],
@@ -239,9 +248,10 @@
       "device": "Caanoo",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "caanoo"
+        "id": "caanoo",
+        "evidence": "archive/editorial/evidence/caanoo.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.gerwiki.de/_media/caanoo_usermanual_v.1.0_eng.pdf",
         "https://www.retroguru.com/xump/",
         "https://ris.utwente.nl/ws/portalfiles/portal/253066749/Zaggl_2020_The_dynamics_of_openness_and_the_ro.pdf"
@@ -261,12 +271,13 @@
       ]
     },
     "casio-fx9860g": {
-      "device": "Casio fx-9860G",
+      "device": "Casio fx-9860GII",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "casio-fx9860g"
+        "id": "casio-fx9860g",
+        "evidence": "archive/editorial/evidence/casio-fx9860g.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://support.casio.com/pdf/004/9860G_Addin_install_E.pdf",
         "https://edu.casio.com/products/graphic/fx9860g2/"
       ],
@@ -285,12 +296,13 @@
       ]
     },
     "casio-prizm": {
-      "device": "Casio Prizm / fx-CG",
+      "device": "Casio fx-CG50 (Prizm family)",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "casio-prizm"
+        "id": "casio-prizm",
+        "evidence": "archive/editorial/evidence/casio-prizm.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://edu.casio.com/products/graphic/fxcg50/",
         "https://github.com/joserodpt/emuCasioCalc"
       ],
@@ -309,12 +321,13 @@
       ]
     },
     "coolbar": {
-      "device": "Coolbar / CBE",
+      "device": "Nicai i9",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "coolbar"
+        "id": "coolbar",
+        "evidence": "archive/editorial/evidence/coolbar.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://docs.libretro.com/library/coolbaremu/",
         "https://gddhy.net/2021/jiu-ji-bo-wu-guan-ni-cai-i9/"
       ],
@@ -336,9 +349,10 @@
       "device": "Cybiko Classic",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "cybiko"
+        "id": "cybiko",
+        "evidence": "archive/editorial/evidence/cybiko.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://artsandculture.google.com/asset/electronic-toy-cybiko-cybiko-inc/mQE1DEDqIvmXmw?hl=en",
         "https://en.wikipedia.org/wiki/Cybiko"
       ],
@@ -360,9 +374,10 @@
       "device": "T-Mobile Sidekick II",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "danger"
+        "id": "danger",
+        "evidence": "archive/editorial/evidence/danger.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/mondain/hiptop/tree/e5a0f2b617b266eb9faacf10c36c6db93f7d5d70/sdk/examples",
         "https://github.com/EriArk/JavaEmulator/issues/80"
       ],
@@ -384,9 +399,10 @@
       "device": "LeapFrog Didj",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "didj"
+        "id": "didj",
+        "evidence": "archive/editorial/evidence/didj.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://t7.leapfrog.com/images/d/Didj.pdf",
         "https://github.com/vs-sr-dev/didjemu/blob/cbc47ea9d3e99a0610e1849ef0bd9f85bbf30565/docs/DIDJ_PLATFORM.md"
       ],
@@ -408,9 +424,10 @@
       "device": "Dingoo A320",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "dingoo-a320"
+        "id": "dingoo-a320",
+        "evidence": "archive/editorial/evidence/dingoo-a320.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://en.wikipedia.org/wiki/Dingoo_A320",
         "https://github.com/AloysHF/DingooEmu"
       ],
@@ -432,9 +449,10 @@
       "device": "NEC N503i",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "doja"
+        "id": "doja",
+        "evidence": "archive/editorial/evidence/doja.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.docomo.ne.jp/english/binary/pdf/service/developer/make/content/iappli/technical_data/doja/jguideforDoJa3_0_E.pdf",
         "https://github.com/hectormoralespiloni/DoJa-1942",
         "https://www.docomo.ne.jp/english/binary/pdf/corporate/technology/rd/technical_journal/bn/vol10_4/vol10_4_051en.pdf"
@@ -466,9 +484,10 @@
       "device": "Epoch Game Pocket Computer",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "epoch"
+        "id": "epoch",
+        "evidence": "archive/editorial/evidence/epoch.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://miniarcade.com/epoch/pgc.php",
         "https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=gamepock"
       ],
@@ -490,9 +509,10 @@
       "device": "ESPboy (Little Game Engine)",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "espboy"
+        "id": "espboy",
+        "evidence": "archive/editorial/evidence/espboy.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://certification.oshwa.org/ru000001.html",
         "https://community.espboy.com/t/espboy-description-and-discussion/20",
         "https://www.espboy.com/"
@@ -512,12 +532,13 @@
       ]
     },
     "exen": {
-      "device": "In-Fusio ExEn",
+      "device": "Sagem myX-6",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "exen"
+        "id": "exen",
+        "evidence": "archive/editorial/evidence/exen.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/zdiemer/exen-reloaded",
         "https://github.com/mohamedahmed166e/my-mre-emulator"
       ],
@@ -539,9 +560,10 @@
       "device": "Leapster Explorer",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "explorer"
+        "id": "explorer",
+        "evidence": "archive/editorial/evidence/explorer.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://t7.leapfrog.com/images/p/parent-guide-leapster-explorer-hw_39100.pdf",
         "https://leapfrog.happyfox.com/kb/article/217-2292/"
       ],
@@ -563,9 +585,10 @@
       "device": "Casio A3012CA",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "ezplus"
+        "id": "ezplus",
+        "evidence": "archive/editorial/evidence/ezplus.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.kddi.com/english/corporate/news_release/archive/2001/0625/",
         "https://www.kddi.com/english/corporate/news_release/archive/2002/0311/index2.html"
       ],
@@ -587,9 +610,10 @@
       "device": "ZTE Open",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "firefox-os"
+        "id": "firefox-os",
+        "evidence": "archive/editorial/evidence/firefox-os.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://blog.mozilla.org/en/mozilla/mozilla-and-partners-prepare-to-launch-first-firefox-os-smartphones/",
         "https://blog.mozilla.org/press/2013/02/firefox-os-expansion/"
       ],
@@ -611,9 +635,10 @@
       "device": "Bit Corporation Gamate",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "gamate"
+        "id": "gamate",
+        "evidence": "archive/editorial/evidence/gamate.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.computinghistory.org.uk/det/47352/Bitcorp-Gamate/"
       ],
       "illustration": {
@@ -634,9 +659,10 @@
       "device": "Gamebuino Classic",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "gamebuino"
+        "id": "gamebuino",
+        "evidence": "archive/editorial/evidence/gamebuino.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://gamebuino.com/gamebuino-classic",
         "https://github.com/Gamebuino/Gamebuino-Classic"
       ],
@@ -658,9 +684,10 @@
       "device": "Gamebuino META",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "gamebuino-meta"
+        "id": "gamebuino-meta",
+        "evidence": "archive/editorial/evidence/gamebuino-meta.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://gamebuino.com/",
         "https://github.com/Gamebuino/Gamebuino-META"
       ],
@@ -679,12 +706,13 @@
       ]
     },
     "gamecom": {
-      "device": "Game.com",
+      "device": "Game.com (71-516)",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "gamecom"
+        "id": "gamecom",
+        "evidence": "archive/editorial/evidence/gamecom.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/tiger/gamecom.cpp",
         "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg",
         "https://obsoletemedia.org/game-com/"
@@ -713,12 +741,13 @@
       }
     },
     "gameking": {
-      "device": "TimeTop GameKing",
+      "device": "TimeTop GameKing GM-218",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "gameking"
+        "id": "gameking",
+        "evidence": "archive/editorial/evidence/gameking.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=gameking",
         "https://github.com/mamedev/mame/blob/master/src/mame/handheld/gameking.cpp"
       ],
@@ -737,12 +766,13 @@
       ]
     },
     "gamewatch": {
-      "device": "Game & Watch Donkey Kong II",
+      "device": "Game & Watch Donkey Kong II (JR-55)",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "gamewatch"
+        "id": "gamewatch",
+        "evidence": "archive/editorial/evidence/gamewatch.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://commons.wikimedia.org/wiki/File:Nintendo_Game_%26_Watch_-_Donkey_Kong_II.jpg",
         "https://github.com/libretro/gw-libretro/blob/91d599b951e7bfe7e040347f58667cba20074adc/games/dkong2/main.lua",
         "https://nintendogameandwatch.com/about/"
@@ -782,9 +812,10 @@
       "device": "Gemei A330",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "gemei-a330"
+        "id": "gemei-a330",
+        "evidence": "archive/editorial/evidence/gemei-a330.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://minexew.github.io/2023/05/24/ga330emu.html",
         "https://github.com/AloysHF/DingooEmu"
       ],
@@ -806,9 +837,10 @@
       "device": "Tiger Telematics Gizmondo",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "gizmondo"
+        "id": "gizmondo",
+        "evidence": "archive/editorial/evidence/gizmondo.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.sec.gov/Archives/edgar/data/1065581/000126967805000204/tiger10q033105.txt",
         "https://www.sec.gov/Archives/edgar/data/1065581/000126967805000239/tiger10q093005.txt",
         "https://www.gamespress.com/pl/Gizmondo-Launch-Brings-Londons-West-End-to-a-Standstill"
@@ -831,9 +863,10 @@
       "device": "GVM / GNEX",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "gnex"
+        "id": "gnex",
+        "evidence": "archive/editorial/evidence/gnex.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/kosooyoul/gnex-push-stone",
         "https://github.com/ALEXGREENCH/KPEX100-Reunion/blob/main/doc/gvm-gnex-lineage.md",
         "https://game.donga.com/22554/"
@@ -853,12 +886,13 @@
       ]
     },
     "gp2x": {
-      "device": "GP2X F100",
+      "device": "GP2X F-100",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "gp2x"
+        "id": "gp2x",
+        "evidence": "archive/editorial/evidence/gp2x.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.cl.cam.ac.uk/~mr10/GP2X.html",
         "https://www.gp2x.dev/",
         "https://www.retroguru.com/xump/"
@@ -881,9 +915,10 @@
       "device": "GamePark GP32",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "gp32"
+        "id": "gp32",
+        "evidence": "archive/editorial/evidence/gp32.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://gamesdb.launchbox-app.com/platforms/details/135-gamepark-gp32",
         "https://github.com/gameblabla/gp32emu"
       ],
@@ -905,9 +940,10 @@
       "device": "Hartung Game Master",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "hartung"
+        "id": "hartung",
+        "evidence": "archive/editorial/evidence/hartung.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://en.wikipedia.org/wiki/Game_Master_%28console%29",
         "https://www.vgdb.co/platforms/hartung-game-master",
         "https://www.rfgeneration.com/PHP/gethwinfo.php?ID=E-096-H-00011-A"
@@ -930,9 +966,10 @@
       "device": "Apple iPhone (first generation)",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "iphone-os"
+        "id": "iphone-os",
+        "evidence": "archive/editorial/evidence/iphone-os.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
         "https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/"
       ],
@@ -954,9 +991,10 @@
       "device": "Nokia 6230",
       "historyRecord": {
         "path": "archive/platform-history/01-public.json",
-        "id": "java-me"
+        "id": "java-me",
+        "evidence": "archive/editorial/evidence/java-me.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.globenewswire.com/news-release/2003/10/28/1846253/0/en/Nokia-6230-classic-design-and-advanced-functionality-for-mobile-professionals.html",
         "https://museumofeveryth.ing/mobilephones/nokia-6230-2003/"
       ],
@@ -987,9 +1025,10 @@
       "device": "Sharp J-SH51",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "jsky"
+        "id": "jsky",
+        "evidence": "archive/editorial/evidence/jsky.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.itmedia.co.jp/mobile/0203/08/n_j1.html",
         "https://www.itmedia.co.jp/mobile/0204/12/n_jjava_3.html"
       ],
@@ -1011,9 +1050,10 @@
       "device": "Nokia 8110 4G",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "kaios"
+        "id": "kaios",
+        "evidence": "archive/editorial/evidence/kaios.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.hmd.com/en_int/nokia-8110-4g"
       ],
       "illustration": {
@@ -1034,9 +1074,10 @@
       "device": "LeapFrog Leapster",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "leapster"
+        "id": "leapster",
+        "evidence": "archive/editorial/evidence/leapster.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/mamedev/mame/blob/b3e964c2f12e78b6ab250a69f21bca74beec4f3a/src/mame/leapfrog/leapster.cpp",
         "https://commons.wikimedia.org/wiki/File:LeapFrog_Leapster-0593.jpg",
         "https://www.sec.gov/Archives/edgar/data/1138951/000119312504018516/dex991.htm",
@@ -1060,9 +1101,10 @@
       "device": "Nokia N900",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "maemo"
+        "id": "maemo",
+        "evidence": "archive/editorial/evidence/maemo.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://wiki.maemo.org/Nokia_N900",
         "https://sailfishos.org/info/",
         "https://github.com/EriArk/JavaEmulator/issues/78"
@@ -1085,9 +1127,10 @@
       "device": "Adafruit PyBadge",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "makecode"
+        "id": "makecode",
+        "evidence": "archive/editorial/evidence/makecode.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.adafruit.com/product/4200",
         "https://arcade.makecode.com/hardware/adding"
       ],
@@ -1109,9 +1152,10 @@
       "device": "Nokia N9",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "meego"
+        "id": "meego",
+        "evidence": "archive/editorial/evidence/meego.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://wiki.maemo.org/Nokia_N9",
         "https://sailfishos.org/info/",
         "https://github.com/EriArk/JavaEmulator/issues/78"
@@ -1134,9 +1178,10 @@
       "device": "Mega Duck / Cougar Boy",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "mega-duck"
+        "id": "mega-duck",
+        "evidence": "archive/editorial/evidence/mega-duck.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.ithistory.org/hardware/mega-duck",
         "https://en.wikipedia.org/wiki/Mega_Duck"
       ],
@@ -1158,9 +1203,10 @@
       "device": "Milton Bradley Microvision",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "microvision"
+        "id": "microvision",
+        "evidence": "archive/editorial/evidence/microvision.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/mamedev/mame/blob/master/src/mame/miltonbradley/microvision.cpp",
         "https://github.com/mamedev/mame/blob/master/hash/microvision.xml",
         "https://www.computinghistory.org.uk/det/60105/Microvision/"
@@ -1192,9 +1238,10 @@
       "device": "Sony Ericsson T610",
       "historyRecord": {
         "path": "archive/platform-history/01-public.json",
-        "id": "mophun"
+        "id": "mophun",
+        "evidence": "archive/editorial/evidence/mophun.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.mobilephonemuseum.com/phone-detail/sony-ericsson-t610",
         "https://www.ericsson.com/en/about-us/history/products/the-telephones/sony-ericsson-t610-from-2003"
       ],
@@ -1213,12 +1260,13 @@
       ]
     },
     "mre": {
-      "device": "Nokia 215 (representative handset)",
+      "device": "Nokia 215",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "mre"
+        "id": "mre",
+        "evidence": "archive/editorial/evidence/mre.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://news.microsoft.com/source/2015/01/05/meet-the-new-nokia-215-microsofts-most-affordable-internet-ready-phone/",
         "https://github.com/gtrxAC/peanut.vxp"
       ],
@@ -1237,12 +1285,13 @@
       ]
     },
     "mrp": {
-      "device": "Mythroad / Sky-Mobi MRP",
+      "device": "K-Touch E329",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "mrp"
+        "id": "mrp",
+        "evidence": "archive/editorial/evidence/mrp.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.sec.gov/Archives/edgar/data/1500252/000095012311028529/h04940exv99w1.htm",
         "https://www.sec.gov/Archives/edgar/data/1500252/000095012311007604/h04820exv99w1.htm"
       ],
@@ -1264,9 +1313,10 @@
       "device": "Nokia N-Gage",
       "historyRecord": {
         "path": "archive/platform-history/01-public.json",
-        "id": "n-gage"
+        "id": "n-gage",
+        "evidence": "archive/editorial/evidence/n-gage.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://wakkatobakka.github.io/ngage-archive/history/index.html",
         "https://www.rcrwireless.com/20040414/archived-articles/nokia-releases-n-gage-qd"
       ],
@@ -1297,9 +1347,10 @@
       "device": "Newton MessagePad",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "newton"
+        "id": "newton",
+        "evidence": "archive/editorial/evidence/newton.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.si.edu/object/apple-newton-messagepad-model-h1000%3Anmah_552319",
         "https://collection.sciencemuseumgroup.org.uk/objects/co409514/apple-newton-messagepad-with-case"
       ],
@@ -1321,9 +1372,10 @@
       "device": "Nokia 9000 Communicator",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "nokiageos"
+        "id": "nokiageos",
+        "evidence": "archive/editorial/evidence/nokiageos.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://bluewaysw.github.io/pcgeos/Devices/Nokia9000/ngrabbag.html",
         "https://www.mgroeber.de/nokia.html",
         "https://collection.sciencemuseumgroup.org.uk/objects/co8439032/nokia-9000-communicator-mobile-phone",
@@ -1347,9 +1399,10 @@
       "device": "TI-Nspire CX II CAS",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "nspire"
+        "id": "nspire",
+        "evidence": "archive/editorial/evidence/nspire.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://education.ti.com/en/products/calculators/graphing-calculators/ti-nspire-cx-ii-cas",
         "https://www.ticalc.org/pub/nspire/lua/games/"
       ],
@@ -1379,9 +1432,10 @@
       "device": "Palm III",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "palm-os"
+        "id": "palm-os",
+        "evidence": "archive/editorial/evidence/palm-os.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.homecomputermuseum.nl/en/collectie/3com/3com-palm-iii/",
         "https://arstechnica.com/gadgets/2024/04/palm-os-and-the-devices-that-ran-it-an-ars-retrospective/"
       ],
@@ -1403,9 +1457,10 @@
       "device": "Palm Pre",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "palm-webos"
+        "id": "palm-webos",
+        "evidence": "archive/editorial/evidence/palm-webos.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.palminfocenter.com/news/9666/palm-announces-the-palm-webos/",
         "https://www.eetimes.com/palms-pre-and-webos/"
       ],
@@ -1427,9 +1482,10 @@
       "device": "PewPew Lite FeatherWing",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "pewpew"
+        "id": "pewpew",
+        "evidence": "archive/editorial/evidence/pewpew.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://pewpew.readthedocs.io/en/latest/pewpewlite/hardware.html",
         "https://pewpew.readthedocs.io/en/latest/pewpew10/hardware.html",
         "https://github.com/pypewpew/game-snake",
@@ -1450,12 +1506,13 @@
       ]
     },
     "picopad": {
-      "device": "PicoPad",
+      "device": "Picopad",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "picopad"
+        "id": "picopad",
+        "evidence": "archive/editorial/evidence/picopad.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/Pajenicko/Picopad",
         "https://github.com/MakerClassCZ/picogame"
       ],
@@ -1477,9 +1534,10 @@
       "device": "Pimoroni PicoSystem",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "picosystem"
+        "id": "picosystem",
+        "evidence": "archive/editorial/evidence/picosystem.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/pimoroni/picosystem",
         "https://shop.pimoroni.com/products/picosystem"
       ],
@@ -1501,9 +1559,10 @@
       "device": "Aquaplus P/ECE",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "piece"
+        "id": "piece",
+        "evidence": "archive/editorial/evidence/piece.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://aquaplus.jp/piece/spec.html",
         "https://docs.libretro.com/library/piece/"
       ],
@@ -1525,9 +1584,10 @@
       "device": "Playdate",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "playdate"
+        "id": "playdate",
+        "evidence": "archive/editorial/evidence/playdate.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://play.date/",
         "https://sdk.play.date/inside-playdate/",
         "https://panic.com/blog/playdate/"
@@ -1550,9 +1610,10 @@
       "device": "Siemens S65",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "pmb887x"
+        "id": "pmb887x",
+        "evidence": "archive/editorial/evidence/pmb887x.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/siemens-mobile-hacks/pmb887x-emu",
         "https://mobile.softpedia.com/phones/Siemens/Siemens-CX70.shtml"
       ],
@@ -1574,9 +1635,10 @@
       "device": "HP iPAQ h4150",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "pocket-pc"
+        "id": "pocket-pc",
+        "evidence": "archive/editorial/evidence/pocket-pc.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.golem.de/0310/28031.html",
         "https://www.itmedia.co.jp/mobile/articles/0401/29/news061.html"
       ],
@@ -1598,9 +1660,10 @@
       "device": "Pokitto",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "pokitto"
+        "id": "pokitto",
+        "evidence": "archive/editorial/evidence/pokitto.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.pokitto.com/",
         "https://makerfaire.com/maker/entry/pokitto-a-diy-game-console-60070/"
       ],
@@ -1622,9 +1685,10 @@
       "device": "Psion Series 3",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "psion3"
+        "id": "psion3",
+        "evidence": "archive/editorial/evidence/psion3.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://collection.sciencemuseumgroup.org.uk/objects/co410080/psion-series-3-1991",
         "https://www.computinghistory.org.uk/det/57141/Psion-Series-3/",
         "https://www.davros.org/psion/psionics/"
@@ -1644,12 +1708,13 @@
       ]
     },
     "rzone": {
-      "device": "R-Zone HeadGear",
+      "device": "R-Zone HeadGear (71-201)",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "rzone"
+        "id": "rzone",
+        "evidence": "archive/editorial/evidence/rzone.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/rzone.cpp",
         "https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg"
       ],
@@ -1671,9 +1736,10 @@
       "device": "Jolla Phone",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "sailfish"
+        "id": "sailfish",
+        "evidence": "archive/editorial/evidence/sailfish.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://sailfishos.org/info/",
         "https://blog.jolla.com/happy-birthday-jolla-phone/"
       ],
@@ -1695,9 +1761,10 @@
       "device": "SnowFish / STEP",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "snowfish"
+        "id": "snowfish",
+        "evidence": "archive/editorial/evidence/snowfish.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=2465635&stockid=002231",
         "https://jingyan.baidu.com/article/e73e26c0ce691624adb6a7dc.html"
       ],
@@ -1719,9 +1786,10 @@
       "device": "Letcool N350JP",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "spmp8000"
+        "id": "spmp8000",
+        "evidence": "archive/editorial/evidence/spmp8000.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://archive.org/details/LetCoolN350JPpreloadedgames",
         "https://archive.org/details/SP3052",
         "https://handheldsarena.com/devices/letcool/n350jp/",
@@ -1745,9 +1813,10 @@
       "device": "Fujitsu F-01A",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "star"
+        "id": "star",
+        "evidence": "archive/editorial/evidence/star.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://info.archives.global.fujitsu/jp/news/2008/11/5-1.html",
         "https://book.mynavi.jp/files/user/support/pc/star/",
         "https://www.docomo.ne.jp/english/binary/pdf/corporate/technology/rd/technical_journal/bn/vol10_4/vol10_4_051en.pdf"
@@ -1770,9 +1839,10 @@
       "device": "Watara Supervision",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "supervision"
+        "id": "supervision",
+        "evidence": "archive/editorial/evidence/supervision.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://en.wikipedia.org/wiki/Watara_Supervision"
       ],
       "illustration": {
@@ -1793,9 +1863,10 @@
       "device": "Nokia 6600",
       "historyRecord": {
         "path": "archive/platform-history/01-public.json",
-        "id": "symbian"
+        "id": "symbian",
+        "evidence": "archive/editorial/evidence/symbian.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://museumofeveryth.ing/mobilephones/nokia-6600-2003/",
         "https://www.nokiamuseum.net/nokia-6600---2003"
       ],
@@ -1817,9 +1888,10 @@
       "device": "Tamagotchi P1 / P2",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "tamagotchi"
+        "id": "tamagotchi",
+        "evidence": "archive/editorial/evidence/tamagotchi.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/jcrona/tamalib/tree/ce304d55f9a73c60232ce3f552e7983db3fa399c",
         "https://tamagotchi-official.com/us/series/original/",
         "https://tamagotchi-official.com/jp/history/",
@@ -1843,9 +1915,10 @@
       "device": "Original Thumby",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "thumby"
+        "id": "thumby",
+        "evidence": "archive/editorial/evidence/thumby.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://tinycircuits.com/products/thumby",
         "https://www.indiegogo.com/en/projects/tinycircuits/thumby-the-tiny-playable-keychain"
       ],
@@ -1867,9 +1940,10 @@
       "device": "Thumby Color",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "thumby-color"
+        "id": "thumby-color",
+        "evidence": "archive/editorial/evidence/thumby-color.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://tinycircuits.com/products/thumby-color",
         "https://tinycircuits.com/blogs/news/thumby-color-kickstarter-is-here"
       ],
@@ -1888,12 +1962,13 @@
       ]
     },
     "tigerlcd": {
-      "device": "Batman: The Animated Series",
+      "device": "Batman: The Animated Series (72-505)",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "tigerlcd"
+        "id": "tigerlcd",
+        "evidence": "archive/editorial/evidence/tigerlcd.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/hh_sm510.cpp#L11224-L11305",
         "https://handheldempire.com/game.jsp?game=1673",
         "https://code198x.com/vault/companies/tiger-electronics/"
@@ -1916,9 +1991,10 @@
       "device": "Tiny Arcade",
       "historyRecord": {
         "path": "archive/platform-history/06-maker-handhelds.json",
-        "id": "tiny-arcade"
+        "id": "tiny-arcade",
+        "evidence": "archive/editorial/evidence/tiny-arcade.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://tinycircuits.com/products/tinyarcade",
         "https://learn.tinycircuits.com/Kits/Tiny-Arcade-All-Games/"
       ],
@@ -1940,9 +2016,10 @@
       "device": "Samsung Z1",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "tizen"
+        "id": "tizen",
+        "evidence": "archive/editorial/evidence/tizen.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://api.samsungmobilepress.com/press-releases/samsung-unveils-the-samsung-z1-the-first-tizen-powered-smartphone-for-indian-consumers",
         "https://github.com/TizenTeam/tizen2048",
         "https://github.com/vikramdattu/PacMan",
@@ -1966,9 +2043,10 @@
       "device": "VTech V.Smile Cyber Pocket",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "vsmile"
+        "id": "vsmile",
+        "evidence": "archive/editorial/evidence/vsmile.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.vtech.com/en/press_release/2008/vtech-launches-2008-product-line-with-focus-on-high-tech-creativity-and-motion-activated-play/"
       ],
       "illustration": {
@@ -1986,12 +2064,13 @@
       ]
     },
     "wipi-skvm": {
-      "device": "Samsung Anycall Yuna's Haptic (representative)",
+      "device": "Samsung Anycall Yuna’s Haptic",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "wipi-skvm"
+        "id": "wipi-skvm",
+        "evidence": "archive/editorial/evidence/wipi-skvm.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.yna.co.kr/view/AKR20090522178300017",
         "https://www.yna.co.kr/view/AKR20080704182300003"
       ],
@@ -2013,9 +2092,10 @@
       "device": "GP2X Wiz",
       "historyRecord": {
         "path": "archive/platform-history/04-handhelds-a.json",
-        "id": "wiz"
+        "id": "wiz",
+        "evidence": "archive/editorial/evidence/wiz.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.gp2x.dev/",
         "https://www.fumi2kick.com/gp2xwiz/",
         "https://www.retroguru.com/xump/"
@@ -2038,9 +2118,10 @@
       "device": "Nokia Lumia 800",
       "historyRecord": {
         "path": "archive/platform-history/02-phone-runtimes.json",
-        "id": "wp7"
+        "id": "wp7",
+        "evidence": "archive/editorial/evidence/wp7.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://news.microsoft.com/source/2010/08/16/with-xbox-live-and-a-blockbuster-title-lineup-windows-phone-7-marks-a-new-era-in-mobile-gaming/",
         "https://blogs.windows.com/devices/2011/10/26/nokia-lumia-800-preview/"
       ],
@@ -2062,9 +2143,10 @@
       "device": "Wenquxing NC1020",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "wqx"
+        "id": "wqx",
+        "evidence": "archive/editorial/evidence/wqx.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://ad4.sina.com.cn/ads/ggv/ggv-0330index.htm",
         "https://github.com/Wang-Yue/NC1020",
         "https://github.com/AloysHF/WQXEmu/tree/285211bb4fe1e9a23e16c49d06151012c7de7628"
@@ -2095,9 +2177,10 @@
       "device": "Sharp Zaurus SL-C3000",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "zaurus"
+        "id": "zaurus",
+        "evidence": "archive/editorial/evidence/zaurus.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.trisoft.de/en_slc3000.htm",
         "https://www.trisoft.de/en_c3000howto.htm",
         "https://github.com/roge-rm/frond/tree/v0.21.0"
@@ -2120,9 +2203,10 @@
       "device": "Zeebo",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "zeebo"
+        "id": "zeebo",
+        "evidence": "archive/editorial/evidence/zeebo.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.qsound.com/library/2009/spotlights/Zeebo_Apr2009.pdf",
         "https://commons.wikimedia.org/wiki/File:Zeebo-Real_Console.jpg",
         "https://www.gamedeveloper.com/game-platforms/interview-making-plans-for-zeebo",
@@ -2146,9 +2230,10 @@
       "device": "Zodiac",
       "historyRecord": {
         "path": "archive/platform-history/03-pocket-computers.json",
-        "id": "zodiac"
+        "id": "zodiac",
+        "evidence": "archive/editorial/evidence/zodiac.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://www.khronos.org/assets/uploads/news/articles/TechWatch_03-28-05.pdf",
         "https://www.pocketdimension.com/",
         "https://www.gamespot.com/articles/tapwave-terminates-zodiac/1100-6129949/",
@@ -2181,9 +2266,10 @@
       "device": "Microsoft Zune HD",
       "historyRecord": {
         "path": "archive/platform-history/05-handhelds-b.json",
-        "id": "zune"
+        "id": "zune",
+        "evidence": "archive/editorial/evidence/zune.json"
       },
-      "historicalSources": [
+      "earlierResearchLinks": [
         "https://wiki.zune.moe/device/",
         "https://archive.org/details/zune-hd-homebrew-gen-4"
       ],

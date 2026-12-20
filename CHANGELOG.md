@@ -11,66 +11,21 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
-## 2026-12-20 — Museum research and edition checks
+## 2026-12-20 — Museum histories, tours and games
 
-**Public source.** [The opening audit](archive/editorial/PROGRESS.md) compares
-the app, deployed museum and signed catalogue. It records the 90 exhibits,
-36 routes, 216 stops and 45 game editions before revision. Six Japanese
-exhibits and tour 07 have new text in eight languages. The Android reader
-continues below each revised label, with chapter sources, offline addresses
-and a correction form. The exporter now resolves references per stop. A private build
-at 66ff6d3f matched all 100 exported files, including unchanged records.
-Five offline checks passed in the API 30 emulator. At 3653eccc the emulator
-journey reached the NEC sources, returned to the stop and advanced to the
-game prompt in eight languages. All 101 Museum assets matched. The source
-now includes local-language subject lines for references and the first
-Arabic and Hebrew web texts. A second group of work through 25e68a8a
-brings the total to 24 exhibits in ten languages. A Polish handset test
-documents what the trials on the 6600 cost to unlock. The Caanoo article
-traces a week-long loan offer in Korea. Gamebuino follows two players
-who both defend the left edge of the screen. Through 58ac52f0 the
-collection has 44 revised exhibits. The Space Destroyer entry compares the
-single-hit program of June 2018 with the three lives in the Archive. The
-staged website passed ten browser journeys through tour 07. These checks
-do not cover the production site or a new APK.
+**Published website and Archive content.** The [museum](https://abysstail.art/en/campaigns/abyssme)
+now tells 90 platform and device stories in ten languages. From an exhibit
+visitors can read on, follow a source for an individual chapter or propose
+a correction. All 216 stops in 36 tours have their own narration and evidence.
+Catalogue 25 refreshes 45 downloadable game descriptions and the Playdate
+note. The downloadable game packages and public APK offers are unchanged.
 
-Through 304e1c93 the reviewed set reached 60 exhibits, including all
-twelve maker handhelds. The stories distinguish the surviving kits and
-the software a visitor can download today. A guide can also cite a
-source that belongs to a particular stop alone. The compiler checks
-those links against the [route records](archive/editorial/routes).
-
-At 82dbb428 all 90 exhibits have new labels and 428 chapters, with
-1,081 source entries and notes on unresolved questions. The text
-includes a Japanese owner's advice on connecting a pair of controllers,
-a dictionary game updated with a patch and a printed offer that ends
-on the nonexistent 31st of September. The 14 revised routes include
-a comparison of two Xump releases that share a level file but have
-different launchers. The website staging import matched all translated
-exhibits and the tour 07 browser journey passed in ten languages.
-See the [review ledger](archive/editorial/review.tsv) for later coverage.
-
-At 0a9884a3 all 216 stops have revised narration and citations. The last
-two tours follow dictionary owners who wrote games in school and the
-changing role of a button. A separate Playdate note shows how to serve
-a drink in Root Bear and where to check the controls. In a private Android
-build the new text remained available after fetching the older note.
-The [45 game records](archive/editorial/games) document package and
-version checks ahead of the next signed update.
-
-At 5c264492 the private build passed eight API 30 emulator checks, including
-a packaged content match and a pending update. The tour 07 journey,
-two separate Playdate reference lists and return path passed in Russian
-on a narrow phone, Japanese on a square and German in landscape.
-These are test results for the new reader with catalogue 24.
-
-The [ten-language comparison](archive/editorial/route-game-review.tsv)
-covers every tour and game description. Catalogue 25 includes 45 revised
-game cards, 90 exhibit files, 36 tours and the Playdate note. The 127
-downloads from 6227c261 matched the exact package index, and signature
-verification and the two service endpoint tests passed. Game downloads,
-licences, APK records and system packages retain their previous identifiers,
-URLs and checksums. The catalogue is staged at this checkpoint.
+**Public source and private Android build.** The eight-language reader
+keeps the short article, adds 428 chapters and returns visitors to their
+place on a tour. Existing RC 10 users can download the revised short
+readings from Museum content. The full reader requires a new APK.
+[Checks and availability](docs/checks/2026-12-20-museum.md) ·
+[Research and earlier checkpoints](archive/editorial/PROGRESS.md).
 
 ## 2026-12-19 — Save controls from the editor
 
