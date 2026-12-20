@@ -1,13 +1,67 @@
 {
   "id": "playdate",
+  "title": "Root Bear",
+  "revision": 2,
   "notes": {
-    "en": "Try the crank in Root Bear. Turn it slowly to open the tap, then turn it back before the foam spills over the rim. In AbyssME, trace a circle on the touch dial or rotate the right stick. On a handheld without sticks, hold a left or right shoulder button to turn at a steady speed.",
-    "ru": "Попробуйте ручку в Root Bear. Медленно поверните её, чтобы открыть кран, и поверните обратно, пока пена не перелилась через край. В AbyssME можно вести пальцем по круглой рукоятке или вращать правый стик. На портативке без стиков удерживайте левую или правую плечевую кнопку для вращения с постоянной скоростью.",
-    "de": "Probiere die Kurbel in Root Bear aus. Dreh sie langsam, um den Zapfhahn zu öffnen, und dann zurück, bevor der Schaum überläuft. In AbyssME kannst du mit dem Finger einen Kreis zeichnen oder den rechten Stick drehen. Ohne Sticks hältst du eine linke oder rechte Schultertaste gedrückt, um gleichmäßig zu kurbeln.",
-    "es": "Prueba la manivela en Root Bear. Gírala despacio para abrir el grifo y vuelve a cerrarlo antes de que se desborde la espuma. En AbyssME puedes trazar un círculo en el dial táctil o girar el stick derecho. Si tu consola no tiene sticks, mantén pulsado un botón de hombro izquierdo o derecho para girar a velocidad constante.",
-    "fr": "Essaie la manivelle dans Root Bear. Tourne-la doucement pour ouvrir le robinet, puis dans l’autre sens avant que la mousse ne déborde. Dans AbyssME, trace un cercle sur la molette tactile ou fais tourner le stick droit. Sans stick, maintiens un bouton de tranche gauche ou droit pour tourner à vitesse constante.",
-    "pt-BR": "Experimente a manivela em Root Bear. Gire devagar para abrir a torneira e volte antes que a espuma transborde. No AbyssME, desenhe um círculo no controle de toque ou gire o analógico direito. Em um portátil sem analógicos, segure um botão de ombro esquerdo ou direito para girar em velocidade constante.",
-    "ja": "Root Bear でクランクを試してみよう。ゆっくり回して注ぎ口を開け、泡があふれる前に逆に回して閉じる。AbyssME では画面のダイヤルを指でなぞるか、右スティックを円を描くように動かす。スティックのない携帯機では、左右どちらかのショルダーボタンを押し続けると一定の速さで回せる。",
-    "zh-CN": "在 Root Bear 里试试摇柄。慢慢转动它打开龙头，再反向转动，在泡沫溢出杯沿前关上。在 AbyssME 中，可以用手指沿触屏转盘画圈，也可以转动右摇杆。掌机没有摇杆时，按住左侧或右侧肩键即可匀速转动。"
+    "en": "In Root Bear each bear points to a line on the glass. Turn the Playdate crank to open the tap and ease it back a little early. As the foam settles the drink can rise past the line. In AbyssME, trace a circle on the dial, rotate the right stick or hold L1 or R1 on the default layout.",
+    "ru": "В Root Bear каждый медведь показывает на отметку на стакане. Поверни ручку Playdate, чтобы открыть кран, и чуть заранее поверни её обратно. Когда пена осядет, напиток может оказаться выше отметки. В стандартной раскладке AbyssME можно вести пальцем по кругу на экране, вращать правый стик или удерживать L1 или R1.",
+    "es": "En Root Bear cada oso señala una línea en el vaso. Gira la manivela de Playdate para abrir el grifo y vuelve a cerrarlo un poco antes de llegar a la marca. Al bajar la espuma, el refresco puede rebasarla. En AbyssME, con los controles predeterminados, gira el dial táctil o la palanca derecha, o mantén pulsado L1 o R1.",
+    "pt-BR": "Em Root Bear, cada urso aponta para uma marca no copo. Gire a manivela do Playdate para abrir a torneira e volte um pouco antes de chegar à marca. Quando a espuma baixar, o refrigerante pode passar da linha. No esquema padrão do AbyssME, gire o disco na tela ou o analógico direito, ou segure L1 ou R1.",
+    "fr": "Dans Root Bear, chaque ours indique un trait sur son verre. Tournez la manivelle de la Playdate pour ouvrir le robinet et revenez un peu en arrière avant d’atteindre le trait. Quand la mousse retombe, le soda peut dépasser la marque. Avec les réglages par défaut d’AbyssME, tournez la molette tactile ou le stick droit, ou maintenez L1 ou R1 enfoncé.",
+    "de": "In Root Bear zeigt jeder Bär auf einen Strich am Glas. Öffne mit der Playdate-Kurbel den Zapfhahn und drehe sie etwas früher zurück. Wenn der Schaum zusammenfällt, kann die Limonade über den Strich steigen. Mit der Standardbelegung in AbyssME kannst du das Rad auf dem Bildschirm oder den rechten Stick drehen oder L1 oder R1 gedrückt halten.",
+    "ja": "『Root Bear』のクマはグラスの線を指さして注文する。Playdate のクランクを回して栓を開け、線の少し手前で戻そう。泡が引くと、飲み物が線を越えていることがある。AbyssME の初期設定では、画面のダイヤルを指でなぞるか、右スティックを回すか、L1 か R1 を押し続ける。",
+    "zh-CN": "在《Root Bear》里，每只熊都会指着杯子上的刻度线点单。转动 Playdate 摇柄打开龙头，快到刻度时提前回转。等泡沫落下，汽水可能已经超过刻度了。AbyssME 默认支持在屏幕转盘上画圈、转动右摇杆或按住 L1 或 R1。"
+  },
+  "sources": [
+    "https://play.date/games/root-bear/",
+    "https://thegamehoard.com/2025/05/26/root-bear-playdate/",
+    "https://github.com/EriArk/JavaEmulator/blob/e727721b1c63f140cb0f2b0d6513946010e73197/engines/playdate/README.md#L7"
+  ],
+  "sourceLabels": [
+    "team root / Panic · Root Bear · 2023-11-21",
+    "The Game Hoard · Root Bear (Playdate) · 2025-05-26",
+    "AbyssME · Playdate · 2026-12-19"
+  ],
+  "sourceTopics": {
+    "en": [
+      "The crank in Root Bear",
+      "The fill line and the foam",
+      "Playdate controls in AbyssME"
+    ],
+    "ru": [
+      "Ручка Playdate в Root Bear",
+      "Пунктир на стакане и пена",
+      "Управление Playdate в AbyssME"
+    ],
+    "es": [
+      "La manivela en Root Bear",
+      "La marca del vaso y la espuma",
+      "Controles de Playdate en AbyssME"
+    ],
+    "pt-BR": [
+      "A manivela em Root Bear",
+      "A marca no copo e a espuma",
+      "Controles do Playdate no AbyssME"
+    ],
+    "fr": [
+      "La manivelle dans Root Bear",
+      "Le trait sur le verre et la mousse",
+      "Commandes de la Playdate dans AbyssME"
+    ],
+    "de": [
+      "Die Kurbel in Root Bear",
+      "Füllstrich und Schaum",
+      "Playdate-Steuerung in AbyssME"
+    ],
+    "ja": [
+      "『Root Bear』のクランク",
+      "グラスの線と泡",
+      "AbyssME での Playdate の操作"
+    ],
+    "zh-CN": [
+      "《Root Bear》里的摇柄",
+      "刻度线与泡沫",
+      "在 AbyssME 中操作 Playdate"
+    ]
   }
 }

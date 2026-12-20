@@ -169,11 +169,33 @@ public class ArchiveCatalogueTest {
         File file = File.createTempFile("museum", ".json", app.getCacheDir());
         try {
             Files.write(file.toPath(), "{\"id\":\"playdate\",\"notes\":{\"en\":\"Crank\",\"ru\":\"Ручка\"}}".getBytes("UTF-8"));
-            assertEquals("Ручка", MuseumNote.read(file, "playdate").getString("ru"));
+            assertEquals("Ручка", MuseumNote.localized(MuseumNote.read(file, "playdate"), "ru"));
             rejected(() -> MuseumNote.read(file, "palm-os"));
             Files.write(file.toPath(), "{\"id\":\"playdate\",\"notes\":{\"en\":\"\"}}".getBytes("UTF-8"));
             rejected(() -> MuseumNote.read(file, "playdate"));
         } finally { Files.deleteIfExists(file.toPath()); }
+    }
+
+    @Test public void bundledNoteSupersedesLegacyDownloadAndKeepsItsOwnReferences() throws Exception {
+        File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "playdate-note").toFile();
+        Context local = museumContext(dir);
+        try {
+            JSONObject card = new JSONObject(ArchiveCatalogue.text(app, "platform-history/playdate.json"));
+            JSONObject base = MuseumNote.current(local, card);
+            assertTrue(MuseumNote.localized(base, "ru").contains("Root Bear"));
+            assertTrue(base.getJSONArray("sources").length() > 0);
+            JSONObject earlier = new JSONObject().put("id", "playdate")
+                    .put("notes", new JSONObject().put("en", "Earlier note"));
+            installMaterial(local, stageMaterial(local, earlier));
+            assertEquals(MuseumNote.localized(base, "ru"), MuseumNote.localized(MuseumNote.current(local, card), "ru"));
+            JSONObject later = new JSONObject(base.toString()).put("revision", base.getInt("revision") + 1);
+            later.getJSONObject("notes").put("ru", "Новая заметка");
+            installMaterial(local, stageMaterial(local, later));
+            assertEquals("Новая заметка", MuseumNote.localized(MuseumNote.current(local, card), "ru"));
+            later.getJSONArray("sources").put(0, "file:///local");
+            rejected(() -> installMaterial(local, stageMaterial(local, later)));
+            assertEquals("Новая заметка", MuseumNote.localized(MuseumNote.current(local, card), "ru"));
+        } finally { erase(dir); }
     }
 
     // Each test gets a private selection store and content directory. No change to the owner's Museum.

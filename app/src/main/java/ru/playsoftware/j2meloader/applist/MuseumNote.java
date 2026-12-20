@@ -25,12 +25,25 @@ final class MuseumNote {
                 Object text = notes.get(keys.next());
                 if (!(text instanceof String) || ((String) text).trim().isEmpty()) throw new IOException("Empty exhibit note");
             }
-            return notes;
+            if (doc.has("sources")) MuseumContent.checkSources(doc);
+            if (doc.has("revision") && (!(doc.get("revision") instanceof Integer) || doc.getInt("revision") < 1))
+                throw new IOException("Invalid exhibit note revision");
+            return doc;
         }
     }
 
-    static String localized(Context context, String id, String lang) {
-        JSONObject notes = MuseumContent.read(context, id);
-        return notes == null ? null : notes.optString(lang, notes.optString("en"));
+    static JSONObject current(Context context, JSONObject card) {
+        JSONObject installed = MuseumContent.read(context, card.optString("id"));
+        JSONObject bundled = card.optJSONObject("note");
+        if (bundled == null) return installed;
+        // The first downloadable notes had no version or source list.
+        return installed != null && installed.optInt("revision", 1) >= bundled.optInt("revision", 1)
+                ? installed : bundled;
+    }
+
+    static String localized(JSONObject doc, String lang) throws JSONException {
+        if (doc == null) return null;
+        JSONObject notes = doc.getJSONObject("notes");
+        return notes.optString(lang, notes.optString("en"));
     }
 }

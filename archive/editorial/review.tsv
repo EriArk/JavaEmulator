@@ -293,6 +293,7 @@ stop	35-03	en ru es pt-BR fr de ja zh-CN ar he	2	1	50	-	source	source
 stop	35-04	en ru es pt-BR fr de ja zh-CN ar he	2	1	47	-	source	source
 stop	35-05	en ru es pt-BR fr de ja zh-CN ar he	2	1	44	-	source	source
 stop	35-06	en ru es pt-BR fr de ja zh-CN ar he	3	1	45	-	source	source
+note	playdate	en ru es pt-BR fr de ja zh-CN ar he	3	1	49	59	source	source
 game	netpress.sudoku-j2me	en ru es pt-BR fr de ja zh-CN ar he	2	1	27	34	draft-copy	draft-copy
 game	abyssme.pocket-lights	en ru es pt-BR fr de ja zh-CN ar he	1	1	24	27	draft-copy	draft-copy
 game	beepydev.donut-clicker	en ru es pt-BR fr de ja zh-CN ar he	2	1	32	35	draft-copy	draft-copy

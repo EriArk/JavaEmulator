@@ -24,6 +24,8 @@ def material(key, cover=None, edition=None):
     cards = edition['cards']
     if cover and not key.startswith('tour-'):
         raise ValueError('Only tours have covers')
+    if key in cards and 'note' in cards[key]:
+        return cards[key]['device'], cards[key]['note']
     if key.startswith('card-'):
         card = cards[key[5:]]
         return card['device'], dict(id=key, **{k: card[k] for k in CARD_FIELDS if k in card})
@@ -36,7 +38,7 @@ def material(key, cover=None, edition=None):
         return photo['subject'], dict(id=key, author=photo['author'], license=photo['license'],
                                       source=photo['sourcePage'], jpeg=encode(raw))
     if not re.fullmatch(r'tour-[0-9]{2,}', key):
-        raise ValueError('Expected card-ID, photo-ID or tour-NN')
+        raise ValueError('Expected an exhibit note ID, card-ID, photo-ID or tour-NN')
     route = next(t for t in edition['catalog']['tours'] if t['id'] == key)
     doc = dict(route)
     if cover:
@@ -53,8 +55,9 @@ def main():
     args = parser.parse_args()
     title, doc = material(args.id, args.cover)
     payload = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
-    if len(payload) > 2 * 1024 * 1024:
-        parser.error('The material exceeds 2 MiB')
+    limit = 256 * 1024 if 'notes' in doc else 2 * 1024 * 1024
+    if len(payload) > limit:
+        parser.error(f'The material exceeds {limit} bytes')
     if args.url and (urlsplit(args.url).scheme != 'https' or not urlsplit(args.url).hostname):
         parser.error('Expected an HTTPS URL')
     args.directory.mkdir(exist_ok=True, parents=True)

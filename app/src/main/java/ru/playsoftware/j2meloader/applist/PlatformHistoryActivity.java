@@ -51,7 +51,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
     private MuseumGames games;
     private String openPanel;
     private int sourceSection = -1;
-    private JSONObject card, labels;
+    private JSONObject card, labels, extraNote;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -64,6 +64,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         try {
             card = read(cardId);
             MuseumContent.applyCard(this, card);
+            extraNote = MuseumNote.current(this, card);
             JSONObject glossary = read("localization");
             String language = language(this, glossary.getJSONObject("labels"));
             labels = glossary.getJSONObject("labels").getJSONObject(language);
@@ -171,12 +172,14 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         article.setLineSpacing(dp(2), 1f);
         article.setPadding(0, 0, 0, dp(14));
         story.addView(article);
-        String note = MuseumNote.localized(this, card.getString("id"), lang);
+        String note = MuseumNote.localized(extraNote, lang);
         if (note != null) {
             TextView addition = text(note, 17, R.color.text_primary, Typeface.DEFAULT);
             addition.setLineSpacing(dp(2), 1f);
             addition.setPadding(0, dp(8), 0, dp(14));
             story.addView(addition);
+            if (extraNote.has("sources"))
+                story.addView(action(noteReferences(), () -> showSources(-3)), WRAP, WRAP);
             if (getIntent().getBooleanExtra("focusNote", false)) addition.post(() -> {
                 android.graphics.Rect bounds = new android.graphics.Rect();
                 addition.getDrawingRect(bounds);
@@ -313,7 +316,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         setContentView(frame);
         JSONObject copy = card.getJSONObject("copy").getJSONObject(lang);
         String article = copy.getString("article");
-        String note = MuseumNote.localized(this, card.getString("id"), lang);
+        String note = MuseumNote.localized(extraNote, lang);
         boolean openNote = getIntent().getBooleanExtra("focusNote", false) && note != null;
         String initial = getIntent().getBooleanExtra("focusPhoto", false) ? "gallery" : openNote ? "history" : "overview";
         section = state == null ? initial : state.getString("section", "overview");
@@ -352,6 +355,10 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             exhibit.route("refs-" + i, () -> showSources(chapter));
         }
         exhibit.route("label-refs", () -> showSources(-2));
+        if (extraNote != null && extraNote.has("sources")) {
+            data.put("noteReferences", noteReferences());
+            exhibit.route("note-refs", () -> showSources(-3));
+        }
         exhibit.route("about", this::showAbout);
         for (String tab : new String[]{"overview", "history", "gallery", "games"}) {
             exhibit.route(tab, () -> {
@@ -407,11 +414,17 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         parent.addView(line, MATCH, dp(1));
     }
 
+    private String noteReferences() throws JSONException {
+        String title = extraNote.optString("title");
+        return labels.getString("sources") + (title.isEmpty() ? "" : " · " + title);
+    }
+
     private void showSources() { showSources(-1); }
 
     private void showSources(int selected) {
         sourceSection = selected;
-        panel("sources", MuseumReferences.list(this, labels, card, selected, mediaLabel(), this::openLink));
+        JSONObject item = selected == -3 && extraNote != null ? extraNote : card;
+        panel("sources", MuseumReferences.list(this, labels, item, selected, mediaLabel(), this::openLink));
     }
 
     private String mediaLabel() {

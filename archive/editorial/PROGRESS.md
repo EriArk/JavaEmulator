@@ -205,3 +205,7 @@ The 45 real packages on 22 shelves match their respective catalogue SHA-256 dige
 ## 2026-12-20 · 12:57 UTC · Two versions of a kingdom and two uses for a calculator
 
 Follow the mystery in Dawnstar, compare the N900i and P900i adventures, visit a town on a Chinese dictionary and meet bosses named for CipSoft staff. Calculator stops invite a reader to run a three-line graphic experiment or work out how a BASIC game prices a mole. School handhelds lead from two possible answers on the printed page to a MakeCode scoring bug. Source links and translated narration for eighteen stops checked and integrated.
+
+## 2026-12-20 · 13:00 UTC · Reading the mark on a glass
+
+The Root Bear note now distinguishes the fill mark from the rim, explains settling foam and separates the real crank from the default emulator controls. Its three visitor references, additional cross-checks and ten localized texts travel with the exhibit. A revised bundled note can supersede the original unsourced download while retaining the independent update ID. Seven compiler tests passed, including separation of note and chapter citations. The Playdate example does not add a game to the catalogue.

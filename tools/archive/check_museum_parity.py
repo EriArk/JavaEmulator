@@ -42,7 +42,7 @@ def compare_web(book, path):
         key = item['id']
         card = book['cards'][key]
         for field in ['device', 'year', 'maker', 'country', 'specs', 'copy', 'sources',
-                      'citations', 'sourceLabels', 'sourceTopics', 'sections', 'photo']:
+                      'citations', 'sourceLabels', 'sourceTopics', 'sections', 'photo', 'note']:
             require(item.get(field) == card.get(field), f'Web mismatch for {key}.{field}')
         expected = [game for game in book['games'] if game['platform'] == number]
         require(item['games'] == expected, 'Game editions mismatch for ' + key)

@@ -223,6 +223,19 @@ def assemble(root=ROOT, complete=False):
     cards = index(card for path in sorted(history.glob('0*.json')) for card in read(path)['cards'])
     require(cards.keys() == assignment.keys(), 'Unassigned exhibit or unknown hall member')
     require(photos.keys() <= cards.keys(), 'Unknown photograph subject')
+    # Cards and notes are distinct download types. A clean install can also read the
+    # note before the first refresh. Its references never enter the chapter index.
+    for path in sorted((root / 'archive/museum').glob('*/*.json')):
+        note = read(path)
+        key = note['id']
+        require(key in cards and key == path.parent.name and 'note' not in cards[key],
+                f'Unknown or duplicate exhibit note: {path}')
+        require(type(note.get('revision')) is int and note['revision'] > 0,
+                f'Missing exhibit note revision: {key}')
+        check_copy(key, note['notes'], languages, [None])
+        sources(note)
+        check_topics(note, languages)
+        cards[key]['note'] = note
     exhibits = []
     for key, card in sorted(cards.items()):
         check_copy(key, card['copy'], languages, ['headline', 'article'])
@@ -308,6 +321,13 @@ def website(edition, root=ROOT, complete=False):
                 section['copy'][lang] = copy
             check_copy(key, card['copy'], card['copy'].keys(), ['headline', 'article'])
             check_sections(card, card['copy'].keys())
+        notes = {key: card['note'] for key, card in book['cards'].items() if 'note' in card}
+        for key, note, local in web_translations(directory, 'notes', notes, complete):
+            require(local['id'] == key, f'{lang}: note mismatch at {key}')
+            note['notes'][lang] = local['text']
+            note['sourceTopics'][lang] = local['sourceTopics']
+            check_copy(key, note['notes'], note['notes'].keys(), [None])
+            check_topics(note, note['notes'].keys())
         for key, route, local in web_translations(directory, 'tours', routes, complete):
             require(local['titles'].keys() == {key} and index(route['stops']).keys() == local['stops'].keys(),
                     f'{lang}: route mismatch at {key}')

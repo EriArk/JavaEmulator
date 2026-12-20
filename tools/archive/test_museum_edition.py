@@ -22,6 +22,18 @@ class MuseumEditionTest(unittest.TestCase):
     def test_reproducible(self):
         self.assertEqual(encode(self.book), encode(assemble()))
 
+    def test_exhibit_notes_keep_their_own_sources_and_download_ids(self):
+        note = self.cards['playdate']['note']
+        self.assertEqual(set(note['notes']), self.languages)
+        self.assertEqual(self.material('playdate', edition=self.book)[1], note)
+        self.assertNotIn('note', self.material('card-playdate', edition=self.book)[1])
+        self.assertNotIn(note['sources'][0], self.cards['playdate']['sources'])
+        web = website(self.book)['cards']['playdate']['note']
+        self.assertEqual(set(web['notes']), self.languages.union(WEB_LANGUAGES))
+        for lang in WEB_LANGUAGES:
+            self.assertNotEqual(web['notes'][lang], note['notes']['en'])
+            self.assertEqual(len(web['sourceTopics'][lang]), len(note['sources']))
+
     def test_web_only_translations_preserve_the_app_and_its_evidence(self):
         before = encode(self.book)
         web = website(self.book)

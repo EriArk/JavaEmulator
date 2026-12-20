@@ -1,0 +1,74 @@
+{
+  "id": "playdate",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://play.date/games/root-bear/",
+      "type": "primary",
+      "language": "en",
+      "date": "2023-11-21",
+      "by": "team root / Panic",
+      "title": "Root Bear",
+      "locator": "Playdate Catalog, description and Game Info",
+      "supports": "The crank drives a pouring game with bears as customers. Date is the Catalog listing, not the first playable build."
+    },
+    {
+      "url": "https://thegamehoard.com/2025/05/26/root-bear-playdate/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2025-05-26",
+      "by": "The Game Hoard",
+      "title": "Root Bear (Playdate)",
+      "locator": "Second and third paragraphs, before the tips discussion",
+      "supports": "The animal points to a dotted line. Turning back stops the pour, and the foam settling affects the final level."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/e727721b1c63f140cb0f2b0d6513946010e73197/engines/playdate/README.md#L7",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-19",
+      "by": "AbyssME",
+      "title": "Playdate",
+      "locator": "Controls paragraph in the linked revision, compared with Crank.java and PlaydateActivity.java",
+      "supports": "The touch dial, rotation of the right stick and held shoulder buttons are alternatives in the default profile. Options can change the stick. Date is the source revision."
+    }
+  ],
+  "limits": [
+    "A separately obtained game is discussed as an example of the control. It is not a catalogue offer. No claim about an exact tipping threshold or every software revision.",
+    "Compared the fill and foam description with Cheyenne MacDonald’s test for Engadget dated 4 August 2024 and the team credits on itch.io."
+  ],
+  "corroboration": [
+    {
+      "url": "https://alexsussy.itch.io/root-bear",
+      "language": "en",
+      "type": "developer",
+      "by": "Alex Sussman",
+      "title": "Root Bear",
+      "date": null,
+      "locator": "Credits",
+      "supports": "Lists Cole O’Brien, Andrea Cabral, Beau QP and Alex Sussman, and links the Catalog edition."
+    },
+    {
+      "url": "https://www.engadget.com/i-finally-understand-the-hype-around-the-playdate-game-root-bear-002037850.html",
+      "language": "en",
+      "type": "contemporary review",
+      "by": "Cheyenne MacDonald / Engadget",
+      "title": "I finally understand the hype around the Playdate game Root Bear",
+      "date": "2024-08-04",
+      "locator": "Description of the first pours",
+      "supports": "A second test describes cutting off the flow before the foam settles."
+    }
+  ]
+}

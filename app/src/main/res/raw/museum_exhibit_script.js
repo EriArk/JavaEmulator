@@ -67,6 +67,8 @@ function renderMuseum(m) {
   byId('metadata').textContent = [m.year,m.maker,m.country].filter(Boolean).join(' · ');
   byId('note').hidden = !m.note;
   byId('note').textContent = m.note || '';
+  byId('note-refs').hidden = !m.noteReferences;
+  byId('note-refs').textContent = m.noteReferences || '';
   for (const img of [byId('deviceImage'),byId('fullImage')]) {
     img.parentElement.hidden = !m.art;
     if (m.art) { img.src = 'art/'+m.art; img.alt = m.device; }
