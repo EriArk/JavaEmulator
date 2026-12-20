@@ -46,36 +46,36 @@
       },
       "copy": {
         "en": {
-          "headline": "Six taps to identify a screen",
-          "article": "Up, right, down. Up, right, down. In the About menu on a Dingoo A320, those six taps brought up a white screen with black text. Owners who wanted to run Linux looked for the line marked LCD Module. Two apparently identical handhelds could have different chips driving the display. Pick the wrong version of Dingux and you could end up staring at a screen full of scrambled pixels."
+          "headline": "Six button presses to identify a screen",
+          "article": "Up, right, down. Up, right, down. In the About menu on a Dingoo A320, those six presses on the directional pad brought up a white screen with black text. Owners who wanted to run Linux looked for the line marked LCD Module. Two apparently identical handhelds could have different chips driving the display. Pick the wrong Linux kernel for Dingux and you could end up staring at a screen full of scrambled pixels."
         },
         "es": {
           "headline": "Seis pulsaciones para identificar la pantalla",
-          "article": "Arriba, derecha, abajo. Otra vez arriba, derecha, abajo. En la opción About de la Dingoo A320, esas seis pulsaciones hacían aparecer letras negras sobre fondo blanco. Quienes querían usar Linux buscaban la línea LCD Module. Dos consolas idénticas por fuera podían tener chips distintos para controlar la pantalla. Al elegir la versión equivocada de Dingux, uno podía encontrarse con un revoltijo de píxeles."
+          "article": "Arriba, derecha, abajo. Otra vez arriba, derecha, abajo. En la opción About de la Dingoo A320, esas seis pulsaciones en la cruceta hacían aparecer letras negras sobre fondo blanco. Quienes querían usar Linux buscaban la línea LCD Module. Dos consolas idénticas por fuera podían tener chips distintos para controlar la pantalla. Al elegir para Dingux la versión equivocada del núcleo de Linux, uno podía encontrarse con un revoltijo de píxeles."
         },
         "pt-BR": {
           "headline": "Seis toques para identificar a tela",
-          "article": "Para cima, direita, para baixo. Mais uma vez para cima, direita, para baixo. Na opção About do Dingoo A320, esses seis toques faziam aparecer letras pretas em fundo branco. Quem queria rodar Linux procurava a linha LCD Module. Dois portáteis iguais por fora podiam ter chips diferentes no controle da tela. Com a versão errada do Dingux, a imagem podia virar uma confusão de pontos."
+          "article": "Para cima, direita, para baixo. Mais uma vez para cima, direita, para baixo. Na opção About do Dingoo A320, esses seis toques no direcional faziam aparecer letras pretas em fundo branco. Quem queria rodar Linux procurava a linha LCD Module. Dois portáteis iguais por fora podiam ter chips diferentes no controle da tela. Com a versão errada do núcleo do Linux para o Dingux, a imagem podia virar uma confusão de pontos."
         },
         "ru": {
           "headline": "Шесть нажатий для проверки экрана",
-          "article": "Вверх, вправо, вниз. Ещё раз вверх, вправо, вниз. Если набрать эту комбинацию в меню About на приставке Dingoo A320, появятся чёрные буквы на белом фоне. Владельцы, которые хотели запустить Linux, искали строку LCD Module. У двух одинаковых с виду приставок экраном могли управлять разные микросхемы. Стоило ошибиться с выбором версии системы Dingux, и на экране получалась мешанина из точек."
+          "article": "Вверх, вправо, вниз. Ещё раз вверх, вправо, вниз. Если набрать эту комбинацию на крестовине Dingoo A320 в меню About, появятся чёрные буквы на белом фоне. Владельцы, которые хотели запустить Linux, искали строку LCD Module. У двух одинаковых с виду приставок экраном могли управлять разные микросхемы. Стоило выбрать для Dingux неподходящую версию ядра Linux, и на экране получалась мешанина из точек."
         },
         "fr": {
           "headline": "Six pressions pour identifier l’écran",
-          "article": "Haut, droite, bas. Encore une fois, haut, droite, bas. Dans la rubrique About de la Dingoo A320, ces six pressions faisaient apparaître du texte noir sur fond blanc. Les amateurs de Linux cherchaient la ligne LCD Module. Sur deux consoles apparemment identiques, la puce qui pilotait l’écran pouvait être différente. Si l’on se trompait de version de Dingux, on risquait de ne voir qu’une bouillie de pixels."
+          "article": "Haut, droite, bas. Encore une fois, haut, droite, bas. Dans la rubrique About de la Dingoo A320, ces six pressions sur la croix directionnelle faisaient apparaître du texte noir sur fond blanc. Les amateurs de Linux cherchaient la ligne LCD Module. Sur deux consoles apparemment identiques, la puce qui pilotait l’écran pouvait être différente. Si l’on choisissait le mauvais noyau Linux pour Dingux, on risquait de ne voir qu’une bouillie de pixels."
         },
         "de": {
           "headline": "Sechsmal drücken für die Displaykennung",
-          "article": "Oben, rechts, unten. Noch einmal oben, rechts, unten. Wer im Menüpunkt About des Dingoo A320 diese Folge auf dem Steuerkreuz eingab, sah schwarze Schrift auf weißem Grund. Linux-Fans suchten die Zeile LCD Module. Zwei äußerlich gleiche Handhelds konnten unterschiedliche Chips zur Ansteuerung des Displays haben. Mit der falschen Dingux-Version bekam man unter Umständen nur noch ein wirres Pixelmuster zu sehen."
+          "article": "Oben, rechts, unten. Noch einmal oben, rechts, unten. Wer im Menüpunkt About des Dingoo A320 diese Folge auf dem Steuerkreuz eingab, sah schwarze Schrift auf weißem Grund. Linux-Fans suchten die Zeile LCD Module. Zwei äußerlich gleiche Handhelds konnten unterschiedliche Chips zur Ansteuerung des Displays haben. Mit dem falschen Linux-Kernel für Dingux bekam man unter Umständen nur noch ein wirres Pixelmuster zu sehen."
         },
         "ja": {
           "headline": "画面を見分ける6回の操作",
-          "article": "上、右、下。もう一度、上、右、下。丁果 A320 のメニューで About を開き、十字キーをこの順に押すと、白地に黒い文字が現れた。Linux を使いたい人が探したのは LCD Module という行だ。外見がそっくりの2台でも、液晶を制御するチップが違う場合がある。Dingux の種類を間違えると、画面が乱れて何も読めなくなることがあった。"
+          "article": "上、右、下。もう一度、上、右、下。丁果 A320 のメニューで About を開き、十字キーをこの順に押すと、白地に黒い文字が現れた。Linux を使いたい人が探したのは LCD Module という行だ。外見がそっくりの2台でも、液晶を制御するチップが違う場合がある。Dingux 用の Linux カーネルを選び間違えると、画面が乱れて何も読めなくなることがあった。"
         },
         "zh-CN": {
           "headline": "按六下就能认出屏幕",
-          "article": "上、右、下，再来一次上、右、下。在丁果 A320 的 About 界面按完这六下，屏幕就会变成白底黑字。想装 Linux 的玩家要找的是 LCD Module 那一行。两台外表一模一样的掌机，驱动液晶屏的芯片却可能不同。Dingux 版本挑错了，开机就可能看到一片花屏。"
+          "article": "上、右、下，再来一次上、右、下。在丁果 A320 的 About 界面用十字键按完这六下，屏幕就会变成白底黑字。想装 Linux 的玩家要找的是 LCD Module 那一行。两台外表一模一样的掌机，驱动液晶屏的芯片却可能不同。给 Dingux 选错了 Linux 内核，开机就可能看到一片花屏。"
         }
       },
       "sourceLabels": [
@@ -295,7 +295,7 @@
               "heading": "Que contenait la boîte du baladeur ?",
               "paragraphs": [
                 "Le 4 février 2009, une rubrique d’achats à Shenyang, en Chine, annonçait l’A320 de Dingoo Digital à 599 yuans. Gemei en assurait la fabrication en sous-traitance. En mai, le magasin ZOA du quartier d’Akihabara, à Tokyo, la vendait comme baladeur multimédia pour 8 980 yens. La boîte portait la mention Micro Game Station. Une croix directionnelle et quatre boutons encadraient l’écran.",
-                "Au Brésil, Rafael Rigues a déboursé 83 dollars américains sur Internet et environ 38 réaux de frais de douane. Les gâchettes étaient un peu loin des coins, mais tombaient juste sous ses index. En revanche, la fiche droite du casque, branchée à droite, lui rentrait dans la paume. L’écran de 2,8 pouces affichait 320 × 240 pixels. Le modèle de 4 Go disposait d’un logement pour carte miniSD."
+                "Au Brésil, Rafael Rigues a déboursé 83 dollars américains sur Internet et environ 38 reais brésiliens de frais de douane. Les gâchettes étaient un peu loin des coins, mais tombaient juste sous ses index. En revanche, la fiche droite du casque, branchée à droite, lui rentrait dans la paume. L’écran de 2,8 pouces affichait 320 × 240 pixels. Le modèle de 4 Go disposait d’un logement pour carte miniSD."
               ]
             },
             "de": {
@@ -435,7 +435,7 @@
             "fr": {
               "heading": "Un étage à la fois",
               "paragraphs": [
-                "Originaire de Chengdu, Tang Kai a fondé le studio de jeux vidéo Dingoo avec des amis en 2006. Il se rappelle qu’ils étaient sept à travailler sur le projet pour téléphones qui allait devenir 7 Days. L’équipe est passée à une treizaine de personnes. Tang aimait la façon dont Silent Hill, la première frayeur passée, explorait les profondeurs de l’esprit humain.",
+                "Originaire de Chengdu, Tang Kai a fondé le studio de jeux vidéo Dingoo avec des amis en 2006. Il se rappelle qu’ils étaient sept à travailler sur le projet pour téléphones qui allait devenir 7 Days. L’équipe a ensuite compté environ treize personnes. Tang aimait la façon dont Silent Hill, la première frayeur passée, explorait les profondeurs de l’esprit humain.",
                 "Dans l’édition internationale pour Dingoo, un écrivain est prisonnier de son propre manoir. Vous le dirigez avec la croix, tandis que la caméra passe d’un angle fixe à l’autre. Le plan se complète au fil de l’exploration, mais seul l’étage où vous vous trouvez est visible. Pour résoudre l’une des énigmes, il faut brûler un buisson afin de récupérer un objet caché dessous."
               ]
             },
@@ -479,14 +479,14 @@
               "heading": "A photograph of the circuit board",
               "paragraphs": [
                 "Spanish engineer Ignacio García, known as booboo, wanted to get Linux running on the little player. In April 2009 he told the GP32Spain forum that Dingoo could give him no hardware information. He had identified the processor, memory, TV output chip and radio receiver from a single photograph of the board.",
-                "On 18 May he posted links to files and a quick start guide. On 3 June the blogger Gadgetmiser counted 137 downloads of the original Linux kernel, the core of the new system. The A320 forum then had 417 registered users."
+                "On 18 May he posted links to files and a quick start guide. On 3 June the blogger Gadgetmiser counted 137 downloads of the first Linux kernel for the Dingoo, the core of the new system. The A320 forum then had 417 registered users."
               ]
             },
             "ru": {
               "heading": "Фотография платы",
               "paragraphs": [
                 "Испанский инженер Игнасио Гарсия, известный под именем booboo, хотел запустить на плеере Linux. В апреле 2009 года он рассказал на форуме GP32Spain, что в Dingoo ему не смогли дать сведений об устройстве приставки. По одной фотографии платы он опознал процессор, память, микросхему вывода изображения на телевизор и радиоприёмник.",
-                "18 мая Гарсия выложил ссылки на файлы и краткое руководство. К 3 июня автор блога Gadgetmiser насчитал 137 загрузок первой версии ядра Linux для Dingoo, главной части новой системы. На форуме A320 тогда зарегистрировались 417 человек."
+                "18 мая Гарсия выложил ссылки на файлы и краткое руководство. К 3 июня автор блога Gadgetmiser насчитал 137 загрузок первой версии ядра Linux для Dingoo, главной части новой системы. На форуме A320 тогда числилось 417 зарегистрированных пользователей."
               ]
             },
             "es": {
@@ -661,7 +661,7 @@
         },
         "ja": {
           "headline": "部屋の端までのインターネット",
-          "article": "無線機能を備えた歌美 A330 で、すぐそばにいる相手と遊ぶときにGame Center で開く項目の名前は Internet Games だった。一方が Create Server を選び、もう一方が Search Server で相手を探す。2台は2.4 GHz 帯の無線で直接つながる。対戦相手が遠くへ行きすぎて接続が切れると、A330 は一人で続きを遊ぶかどうかを尋ねてくれた。"
+          "article": "無線機能を備えた歌美 A330 で、すぐそばにいる相手と遊ぶには、Game Center の Internet Games を選んだ。一方が Create Server を選び、もう一方が Search Server で相手を探す。2台は2.4 GHz 帯の無線で直接つながる。対戦相手が遠くへ行きすぎて接続が切れると、A330 は一人で続きを遊ぶかどうかを尋ねてくれた。"
         },
         "zh-CN": {
           "headline": "房间另一头的“互联网”",
@@ -742,7 +742,7 @@
           "Manuais de SameGoo e Astro Lander",
           "Astro Lander no DingooBR",
           "SameGoo 1.21 no DingooBR",
-          "O emulador de minexew e o teste de gravação"
+          "O emulador de minexew e o teste de salvamento"
         ],
         "fr": [
           "Trouver un adversaire et changer de langue",
@@ -845,14 +845,14 @@
               "heading": "Партнёр для поединка",
               "paragraphs": [
                 "В ноябре 2010 года китайское издание PCPOP сообщало, что Gemei A330 с 4 ГБ памяти стоит 599 юаней. Приставку с трёхдюймовым экраном выпускали в белом и чёрном корпусах. Ван Сяоцзюнь, один из руководителей студии Dingoo в Чэнду, объяснял, как сложилось партнёрство. Его команда умела делать игры и инструменты для разработчиков. В Gemei знали, как продвигать марку.",
-                "В декабре в обзоре серии файтингов The King of Fighters для A330 перечислили выпуски 1997, 1998 и 2003 годов. По наблюдениям авторов, изображение на двух приставках почти совпадало, если их разделяло не больше десяти метров без преград. Связь работала в нескольких встроенных эмуляторах. Эмулятор Game Boy Advance обходился без неё."
+                "В декабре в обзоре серии файтингов The King of Fighters для A330 перечислили выпуски 1997, 1998 и 2003 годов. По наблюдениям авторов, обе приставки работали довольно синхронно, если их разделяло не больше десяти метров без преград. Связь работала в нескольких встроенных эмуляторах. Эмулятор Game Boy Advance обходился без неё."
               ]
             },
             "es": {
               "heading": "Con quién pelear",
               "paragraphs": [
                 "En noviembre de 2010 la publicación china PCPOP anunciaba la Gemei A330 de 4 GB a 599 yuanes. Tenía pantalla de tres pulgadas y venía en blanco o negro. Wang Xiaojun, uno de los responsables del estudio Dingoo en Chengdu, explicó cómo se habían asociado. Su equipo sabía hacer juegos y herramientas para los desarrolladores. En Gemei sabían promocionar una marca.",
-                "Un reportaje de diciembre sobre The King of Fighters mencionaba las ediciones de 1997, 1998 y 2003. Según los autores, dos consolas se mantenían bastante bien sincronizadas hasta a diez metros de distancia si no había obstáculos. Varios emuladores incorporados permitían jugar así. El de Game Boy Advance carecía de esa función."
+                "Un reportaje de diciembre sobre The King of Fighters mencionaba las ediciones de 1997, 1998 y 2003. Según los autores, dos consolas se mantenían bastante bien sincronizadas a una distancia de hasta diez metros si no había obstáculos. Varios emuladores incorporados permitían jugar así. El de Game Boy Advance carecía de esa función."
               ]
             },
             "pt-BR": {
@@ -980,15 +980,15 @@
             "en": {
               "heading": "Nine presses or eleven?",
               "paragraphs": [
-                "For owners who couldn’t read Chinese, xHR counted the steps to the language setting. Starting at the far right of the menu, you pressed down nine times and then A. After the system software changed from 1.0 to 1.1, it took eleven presses.",
-                "The console’s own games changed names too. On version 1.0, programs for its ARM processor ended in .cc. In one build of 1.1, the menu recognised .c2s for single-player 2D games and .c3s for 3D. Another build accepted .cc again."
+                "For owners who couldn’t read Chinese, xHR counted the steps to the language setting. Starting at the far right of the menu, you pressed down nine times and then A. After the system software changed from 1.0 to 1.1, you pressed down eleven times before pressing A.",
+                "The file extensions for the console’s own games changed too. On version 1.0, programs for its ARM processor ended in .cc. In one build of 1.1, the menu recognised .c2s for single-player 2D games and .c3s for 3D. Another build accepted .cc again."
               ]
             },
             "ru": {
               "heading": "Девять раз или одиннадцать?",
               "paragraphs": [
                 "Для тех, кто не читал по-китайски, автор руководства на «Хабре» под именем xHR сосчитал шаги до выбора языка. Из крайнего правого пункта меню полагалось нажать девять раз вниз, затем A. После обновления системы с версии 1.0 до 1.1 понадобилось уже одиннадцать нажатий вниз.",
-                "У собственных игр приставки тоже поменялись имена файлов. При версии 1.0 программы для её процессора ARM носили расширение .cc. В одной из сборок версии 1.1 меню узнавало одиночные двухмерные игры по расширению .c2s, трёхмерные по .c3s. В другой сборке снова принимало .cc."
+                "У собственных игр приставки тоже поменялись имена файлов. При версии 1.0 программы для её процессора ARM носили расширение .cc. В одной из сборок версии 1.1 меню распознавало двухмерные игры для одного игрока по расширению .c2s, а трёхмерные — по .c3s. В другой сборке оно снова принимало .cc."
               ]
             },
             "es": {
@@ -1029,7 +1029,7 @@
             "zh-CN": {
               "heading": "按九下还是十一下",
               "paragraphs": [
-                "为了帮不懂中文的人找到语言设置，xHR 数了一下要按几次键。先把菜单移到最右边，按九下方向键下，再按 A。系统从 1.0 升到 1.1 以后，向下要按十一下了。",
+                "为了帮不懂中文的人找到语言设置，xHR 数了一下要按几次键。先把菜单移到最右边，连按九次下方向键，再按 A。系统从 1.0 升到 1.1 以后，向下要按十一下了。",
                 "专门给这台掌机写的游戏也换了文件名。在 1.0 版系统上，供机器里的 ARM 处理器运行的程序以 .cc 结尾。到了 1.1 的一个版本，菜单靠 .c2s 识别 2D 单人游戏，靠 .c3s 识别 3D 单人游戏。另一个版本又认得 .cc 了。"
               ]
             }
@@ -1049,42 +1049,42 @@
           ],
           "copy": {
             "en": {
-              "heading": "Two games from Harteex",
+              "heading": "Two games ported by Harteex",
               "paragraphs": [
-                "In July 2011 two ports by the programmer Harteex appeared on the Brazilian DingooBR forum. In SameGoo 1.21 you pressed A to clear a group of matching pieces to music by Daniel Kvarfordt. A pair earned no points. Four at once earned four, six earned sixteen. Clearing the board added a thousand.",
-                "The other game travelled in silence. In this soundless edition of Ben Brewer’s Astro Lander, with improvements by Russell Bernhardt, the shoulder buttons fired sideways thrusters. A lifted the craft. Touching down gently near the middle of the green pad earned bonuses, as did saving time and fuel."
+                "In July 2011 two ports by the programmer Harteex appeared on the Brazilian DingooBR forum. In SameGoo 1.21 you pressed A to clear a cluster of pieces of the same colour to music by Daniel Kvarfordt. A pair earned no points. Four at once earned four, six earned sixteen. Clearing the board added a thousand.",
+                "The other port had no sound. In this edition of Ben Brewer’s Astro Lander, with improvements by Russell Bernhardt, the shoulder buttons fired sideways thrusters. A lifted the craft. Touching down gently near the middle of the green pad earned bonuses, as did saving time and fuel."
               ]
             },
             "ru": {
-              "heading": "Две игры от Harteex",
+              "heading": "Две игры, которые перенёс Harteex",
               "paragraphs": [
-                "В июле 2011 года на бразильском форуме DingooBR рассказали о двух играх, которые перенёс на Gemei программист Harteex. В SameGoo 1.21 под музыку Даниэля Кварфордта игрок нажимал A, чтобы убрать группу одноцветных фигурок. Пара очков не давала. Четыре фигурки за раз приносили четыре очка, шесть давали шестнадцать. За пустое поле добавляли тысячу.",
+                "В июле 2011 года на бразильском форуме DingooBR рассказали о двух играх, которые перенёс на Gemei программист Harteex. В SameGoo 1.21 под музыку Даниэля Кварфордта игрок нажимал A, чтобы убрать группу одноцветных фигурок. За две фигурки очков не давали. Четыре фигурки за раз приносили четыре очка, шесть давали шестнадцать. За пустое поле добавляли тысячу.",
                 "Вторая игра обошлась без звука. В этой версии Astro Lander Бена Брюэра с доработками Рассела Бернхардта верхние кнопки включали боковые двигатели. Кнопка A поднимала корабль. Премию давали за мягкую посадку близко к середине зелёной площадки и за экономию времени и топлива."
               ]
             },
             "es": {
-              "heading": "Dos juegos de Harteex",
+              "heading": "Dos juegos adaptados por Harteex",
               "paragraphs": [
                 "En julio de 2011 el foro brasileño DingooBR presentó dos juegos que el programador Harteex había adaptado a la Gemei. En SameGoo 1.21 pulsabas A para eliminar grupos de piezas del mismo color al son de la música de Daniel Kvarfordt. Una pareja valía cero puntos. Cuatro piezas a la vez daban cuatro puntos y seis daban dieciséis. Vaciar el tablero sumaba mil.",
                 "El segundo juego llegó sin sonido. En esta edición de Astro Lander, de Ben Brewer con mejoras de Russell Bernhardt, los botones superiores activaban los propulsores laterales. Con A elevabas la nave. Había bonificaciones por aterrizar con suavidad cerca del centro de la plataforma verde y por ahorrar tiempo y combustible."
               ]
             },
             "pt-BR": {
-              "heading": "Dois jogos de Harteex",
+              "heading": "Duas adaptações de Harteex",
               "paragraphs": [
                 "Em julho de 2011, o fórum brasileiro DingooBR apresentou dois jogos que o programador Harteex adaptou para o Gemei. Em SameGoo 1.21, você apertava A para eliminar grupos de peças da mesma cor ao som da música de Daniel Kvarfordt. Um par não valia ponto. Quatro peças de uma vez rendiam quatro pontos, seis rendiam dezesseis. Limpar o tabuleiro dava mais mil.",
                 "O outro jogo veio sem som. Nessa edição de Astro Lander, de Ben Brewer com melhorias de Russell Bernhardt, os botões superiores acionavam os propulsores laterais. O botão A fazia a nave subir. Pousar com suavidade perto do centro da plataforma verde rendia bônus, assim como economizar tempo e combustível."
               ]
             },
             "fr": {
-              "heading": "Deux jeux signés Harteex",
+              "heading": "Deux jeux adaptés par Harteex",
               "paragraphs": [
                 "En juillet 2011, le forum brésilien DingooBR a présenté deux jeux adaptés à la Gemei par le programmeur Harteex. Dans SameGoo 1.21, on appuyait sur A pour éliminer des groupes de pièces de même couleur sur une musique de Daniel Kvarfordt. Une paire ne rapportait rien. Quatre pièces d’un coup valaient quatre points, six en valaient seize. Vider le plateau en rapportait mille de plus.",
-                "Le second jeu est arrivé sans le son. Dans cette édition d’Astro Lander, de Ben Brewer avec des améliorations de Russell Bernhardt, les gâchettes actionnaient les propulseurs latéraux. A faisait monter l’engin. Atterrir en douceur près du centre de la plateforme verte rapportait des bonus, tout comme économiser du temps et du carburant."
+                "Le second jeu est arrivé sans le son. Dans cette édition d’Astro Lander, de Ben Brewer avec des améliorations de Russell Bernhardt, les gâchettes actionnaient les propulseurs latéraux. Le bouton A faisait monter l’engin. Atterrir en douceur près du centre de la plateforme verte rapportait des bonus, tout comme économiser du temps et du carburant."
               ]
             },
             "de": {
-              "heading": "Zwei Spiele von Harteex",
+              "heading": "Zwei Portierungen von Harteex",
               "paragraphs": [
                 "Im Juli 2011 stellte das brasilianische Forum DingooBR zwei Spiele vor, die der Programmierer Harteex auf den Gemei übertragen hatte. In SameGoo 1.21 räumte man zur Musik von Daniel Kvarfordt mit A Gruppen gleichfarbiger Steine ab. Ein Paar brachte keine Punkte. Vier Steine auf einmal brachten vier, sechs ergaben sechzehn. Für ein leeres Spielfeld gab es tausend Punkte extra.",
                 "Das andere Spiel kam ohne Ton aus. In dieser Fassung von Ben Brewers Astro Lander mit Verbesserungen von Russell Bernhardt feuerten die Schultertasten die seitlichen Düsen. Mit A stieg das Raumschiff auf. Eine sanfte Landung nahe der Mitte der grünen Plattform brachte Bonuspunkte, ebenso ein sparsamer Umgang mit Zeit und Treibstoff."

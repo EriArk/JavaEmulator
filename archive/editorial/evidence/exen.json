@@ -82,7 +82,7 @@
       "by": "Valérie Quélier / 01net",
       "title": "Offrez de vrais jeux à votre mobile",
       "locator": "ExEn section, list of game slots, Catalogue and Récupérer commands",
-      "supports": "Overwriting score, retrieving purchased levels, Orange’s December rate for games and levels, WAP and SMS charges.",
+      "supports": "Overwriting score, retrieving purchased levels, Orange’s December rate for games and levels, WAP and SMS charges. 01net treats the WAP connection as normally covered by the plan and distinguishes it from the SMS charge.",
       "passages": [
         "3.2",
         "5.2"

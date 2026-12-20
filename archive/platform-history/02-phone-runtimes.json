@@ -661,7 +661,7 @@
           "Controles de Game Boy en peanut.vxp"
         ],
         "pt-BR": [
-          "Karapetyan testa cinco jogos",
+          "Karapetyan e as cinco demos",
           "Nokia 215 por 29 dólares",
           "Planos para o Facebook no MRE",
           "MediaTek anuncia o MRE 2.0",
@@ -713,7 +713,7 @@
           "peanut.vxpのゲームボーイ操作"
         ],
         "zh-CN": [
-          "卡拉佩强评测的五款试玩游戏",
+          "卡拉佩强提到的五款试玩游戏",
           "29 美元的诺基亚 215",
           "在 MRE 上搭载 Facebook 的计划",
           "联发科技发布 MRE 2.0",
@@ -877,7 +877,7 @@
               "heading": "练板球，开大炮",
               "paragraphs": [
                 "到2012年4月，印度游戏公司 Indiagames 的 MRE 游戏目录里已经有了板球练习游戏 Cricket Net Practice。玩家还可以在 Disney’s Aladdin 里比剑，在 Pirates of the Caribbean 里开炮。当月，Indiagames 与诺伊达的 MoMagic 合作开发更多游戏。",
-                "五月，Gameloft 和联发科技给手机厂商开出了一个少见的条件。选用 MT6255 芯片，就能免费获得《狂野飙车6》和另外三款游戏的试玩版。Gameloft 在法国、越南和中国的团队参与了游戏开发，公司还计划在深圳安排工程师，帮手机厂商把游戏装上去、跑起来。"
+                "五月，Gameloft 和联发科技给手机厂商开出了一个少见的条件。选用 MT6255 芯片，就能免费获得《狂野飙车6》，另外还附送三款游戏的试玩版。Gameloft 在法国、越南和中国的团队参与了游戏开发，公司还计划在深圳安排工程师，帮手机厂商把游戏装上去、跑起来。"
               ]
             }
           }
@@ -896,7 +896,7 @@
             "en": {
               "heading": "The view from Shanghai",
               "paragraphs": [
-                "At the press event in Shanghai a reporter saw Asphalt 6 and Block Breaker 3 running on a phone with that chip. The action looked reasonably smooth. Look closely, though, and the picture was noticeably less sharp than in the smartphone games that bore the same names.",
+                "At the press event in Shanghai a reporter saw Asphalt 6 and Block Breaker 3 running on a phone with that chip. The action looked reasonably smooth. On closer inspection the picture was noticeably less sharp than in the smartphone games that bore the same names.",
                 "By 2017, when the UstadMobile team was testing its own application, even finding the tools to work with MRE was a problem. MediaTek had taken down its development software and discussion pages. The team wrote down which compilers to use and recommended Visual Studio 2008."
               ]
             },
@@ -1042,7 +1042,7 @@
             "ru": {
               "heading": "Новая работа для кнопок",
               "paragraphs": [
-                "Резиновые кнопки Карапетяну понравились. По меню было удобно перемещаться центральной клавишей. В играх она слушалась хуже. Когда бесплатные попытки заканчивались, за полную версию игры на этом аппарате просили от 70 до 90 рублей.",
+                "Резиновые кнопки Карапетяну понравились. Центральной клавишей было удобно перемещаться по меню, а вот играть с её помощью было трудно. Когда бесплатные попытки заканчивались, за полную версию игры на этом аппарате просили от 70 до 90 рублей.",
                 "Спустя годы автор peanut.vxp, эмулятора Game Boy для телефонов с MRE, включил Nokia 215 в список проверенных моделей, на которых программа работает. Две клавиши под экраном стали кнопками игровой приставки. Правой по умолчанию досталась роль A, левой — B. А нажатие на единицу ускоряло игру."
               ]
             },
@@ -6395,7 +6395,7 @@
         },
         "pt-BR": {
           "headline": "Dois jogadores e um celular coreano",
-          "article": "Em dezembro de 2001, a operadora sul-coreana KTF oferecia duas maneiras de jogar Mobile Fortress. Single servia para treinar. Em Double, duas pessoas jogavam no mesmo celular. Baixar o jogo custava 1.500 wones. Depois de salvar o jogo no aparelho, não se pagava pelo tempo de partida. Um mês antes, a KTF havia aberto uma loja de aplicativos para celulares com o software BREW da Qualcomm."
+          "article": "Em dezembro de 2001, a operadora sul-coreana KTF oferecia duas maneiras de jogar Mobile Fortress. Single servia para treinar. Em Double, duas pessoas jogavam no mesmo celular. Baixar o jogo custava 1.500 wons. Depois de salvar o jogo no aparelho, não se pagava pelo tempo de partida. Um mês antes, a KTF havia aberto uma loja de aplicativos para celulares com o software BREW da Qualcomm."
         },
         "fr": {
           "headline": "Deux joueurs, un téléphone coréen",
@@ -6431,7 +6431,7 @@
       "sourceTopics": {
         "en": [
           "Mobile Fortress for two",
-          "KTF’s first phones and fees",
+          "KTF’s first BREW phones and fees",
           "Qualcomm invites developers",
           "Inside Mobile Shop",
           "November launch in Korea",
@@ -6445,7 +6445,7 @@
         ],
         "ru": [
           "Mobile Fortress на двоих",
-          "Первые аппараты и тарифы KTF",
+          "Первые телефоны с BREW и тарифы KTF",
           "Qualcomm приглашает разработчиков",
           "Как работал Mobile Shop",
           "Ноябрьский запуск в Корее",
@@ -6459,7 +6459,7 @@
         ],
         "es": [
           "Mobile Fortress para dos",
-          "Primeros móviles y tarifas de KTF",
+          "Primeros móviles con BREW y tarifas de KTF",
           "Qualcomm invita a los desarrolladores",
           "Cómo funcionaba Mobile Shop",
           "Estreno en Corea en noviembre",
@@ -6473,7 +6473,7 @@
         ],
         "pt-BR": [
           "Mobile Fortress a dois",
-          "Primeiros aparelhos e tarifas da KTF",
+          "Primeiros celulares com BREW e tarifas da KTF",
           "Qualcomm convida os desenvolvedores",
           "Como funcionava o Mobile Shop",
           "Estreia em novembro na Coreia",
@@ -6487,7 +6487,7 @@
         ],
         "fr": [
           "Mobile Fortress à deux",
-          "Premiers téléphones et tarifs de KTF",
+          "Les premiers modèles BREW et les tarifs de KTF",
           "Qualcomm fait appel aux développeurs",
           "Le fonctionnement de Mobile Shop",
           "Lancement en Corée en novembre",
@@ -6501,7 +6501,7 @@
         ],
         "de": [
           "Mobile Fortress zu zweit",
-          "Erste KTF-Handys und Preise",
+          "Erste BREW-Handys bei KTF und ihre Tarife",
           "Qualcomm lädt Entwickler ein",
           "So funktionierte der Mobile Shop",
           "Start in Korea im November",
@@ -6515,7 +6515,7 @@
         ],
         "ja": [
           "2人で遊ぶモバイル・ポトリス",
-          "KTFの初期端末と料金",
+          "KTFの初期のBREW端末と利用料金",
           "クアルコムの開発者募集",
           "モバイルショップの仕組み",
           "韓国での11月のサービス開始",
@@ -6529,7 +6529,7 @@
         ],
         "zh-CN": [
           "两个人玩的 Mobile Fortress",
-          "KTF 首批手机与资费",
+          "KTF 首批 BREW 手机与资费",
           "高通邀请开发者",
           "Mobile Shop 的运作方式",
           "韩国十一月上线",
@@ -6643,7 +6643,7 @@
               "heading": "Choosing a game away from the phone",
               "paragraphs": [
                 "To find Mobile Fortress, players opened Mobile Shop and chose KTF’s recommended games. The phone connected to KTF’s server, fetched the program and kept a copy to play offline.",
-                "By January 2004 customers could also look for a game on a computer. The Korean web portal Daum offered around fifty titles, including games about making sushi and stacking coins. Its site explained how each one worked. Pick a game on the web and the download went to the phone."
+                "By January 2004 customers could also look for a game on a computer. The Korean web portal Daum offered around fifty titles, including games about making sushi and stacking coins. Its site explained how each one worked. Players chose on the web and the download went to the phone."
               ]
             },
             "ru": {
@@ -6725,14 +6725,14 @@
             "es": {
               "heading": "Una partida de bolos en la factura",
               "paragraphs": [
-                "En Estados Unidos, Verizon Wireless empezó a ofrecer descargas de BREW en todo el país en junio de 2002. En septiembre, donde antes aparecía BREW Shop, sus clientes vieron un nuevo nombre, Get It Now. El mismo sistema se encargaba de distribuir las aplicaciones y facturarlas.",
+                "En Estados Unidos, Verizon Wireless empezó a ofrecer descargas de aplicaciones BREW en todo el país en junio de 2002. En septiembre, donde antes aparecía BREW Shop, sus clientes vieron un nuevo nombre, Get It Now. El mismo sistema se encargaba de distribuir las aplicaciones y facturarlas.",
                 "JAMDAT vendía allí juegos con un pago único o una cuota mensual en la factura telefónica. Su juego de bolos se convirtió en uno de los favoritos. La secuela permitía competir en tiempo real. En 2003 la serie de bolos, sumadas todas las plataformas, aportó una cuarta parte de los ingresos de JAMDAT."
               ]
             },
             "pt-BR": {
               "heading": "Boliche na conta de telefone",
               "paragraphs": [
-                "Nos Estados Unidos, em junho de 2002, a Verizon Wireless começou a oferecer downloads de BREW em todo o país. Em setembro os clientes encontraram um novo nome na tela onde antes aparecia BREW Shop, Get It Now. O mesmo sistema cuidava da entrega e da cobrança.",
+                "Nos Estados Unidos, em junho de 2002, a Verizon Wireless começou a oferecer downloads de aplicativos BREW em todo o país. Em setembro os clientes encontraram um novo nome na tela onde antes aparecia BREW Shop, Get It Now. O mesmo sistema cuidava da entrega e da cobrança.",
                 "A JAMDAT vendia jogos ali por um pagamento único ou uma mensalidade na conta do celular. Seu jogo de boliche virou um dos favoritos. A sequência permitia que os jogadores se enfrentassem em tempo real. Em 2003 a série de boliche, somadas todas as plataformas, respondeu por um quarto da receita da JAMDAT."
               ]
             },
@@ -6783,7 +6783,7 @@
               "heading": "A back button that opens a menu",
               "paragraphs": [
                 "By 2010 Qualcomm was promoting a whole operating system for affordable phones, Brew Mobile Platform. HTC used it in the Smart. In Taiwan, Chunghwa Telecom announced red, white and black versions at a suggested price of NT$7,900 without a contract.",
-                "Under the 2.8-inch touchscreen, a thin silver strip opened a menu of options. The large arrow below it took you back. Press that same arrow on the main home screen and a grid of applications appeared, nine at a time."
+                "Under the 2.8-inch touchscreen, a thin silver strip opened a menu of options. The large arrow below it took you back. Pressing the same arrow on the main home screen brought up a grid of applications, nine at a time."
               ]
             },
             "ru": {
@@ -6887,7 +6887,7 @@
             "de": {
               "heading": "Die Chance auf einen zweiten smart",
               "paragraphs": [
-                "Auf dem taiwanischen Modell waren drei Spiele installiert. Man konnte sich Paare merken, Maulwürfe treffen oder Ringe werfen. Weitere Spiele ließen sich in Java installieren. Zur Vorstellung in Taiwan berichtete ePrice, dass Nutzer keine eigens für Brew MP geschriebenen Anwendungen von Drittanbietern installieren konnten.",
+                "Auf dem taiwanischen Modell waren drei Spiele installiert. Man konnte sich Paare merken, Maulwürfe treffen oder Ringe werfen. Weitere Java-Spiele ließen sich installieren. Zur Vorstellung in Taiwan berichtete ePrice, dass Nutzer keine eigens für Brew MP geschriebenen Anwendungen von Drittanbietern installieren konnten.",
                 "Wer seinen Kauf online registrierte, konnte noch einen smart gewinnen. In Taiwan wurden unter den Käufern, die sich bis zum 28. Juni anmeldeten, zwei Autos vom Typ smart fortwo verlost."
               ]
             },
@@ -7187,56 +7187,56 @@
             "en": {
               "heading": "A second phone for the photograph",
               "paragraphs": [
-                "In 2005 writer Jeanne Marie Laskas was stuck on level six. Her brother-in-law had scored 10,800 to her 4,630.",
+                "In 2005 writer Jeanne Marie Laskas was stuck on level six. Her best score was 4,630. Her brother-in-law said he had reached 10,800.",
                 "Later BlackBerrys offered a command called Send High Score. Pierre, who ran the BrickBreaker Guide, kept a separate table for readers. For a six- or seven-figure score, he suggested borrowing a friend’s phone to take a picture of the screen."
               ]
             },
             "ru": {
               "heading": "Второй телефон для фотографии",
               "paragraphs": [
-                "В 2005 году американская журналистка Джин Мари Ласкас застряла на шестом уровне. У неё было 4630 очков, а у мужа сестры — 10 800.",
+                "В 2005 году американская журналистка Джин Мари Ласкас застряла на шестом уровне. Её рекорд составлял 4630 очков. Муж сестры уверял, что набрал 10 800.",
                 "На более поздних BlackBerry в меню игры была команда Send High Score, «Отправить рекорд». А Пьер, автор сайта BrickBreaker Guide, завёл для читателей отдельную таблицу. Тем, кто набрал шести- или семизначное число очков, он советовал одолжить у друга телефон и сфотографировать свой экран."
               ]
             },
             "es": {
               "heading": "Otro teléfono para la foto",
               "paragraphs": [
-                "En 2005 la escritora Jeanne Marie Laskas seguía atascada en el nivel seis. Su cuñado había conseguido 10.800 puntos y ella 4630.",
+                "En 2005 la escritora Jeanne Marie Laskas seguía atascada en el nivel seis. Su récord era de 4630 puntos. Su cuñado decía haber logrado 10 800.",
                 "Modelos posteriores de BlackBerry ofrecían la opción Send High Score, «Enviar récord». Pierre, autor de la web BrickBreaker Guide, llevaba otra clasificación para sus lectores. A quienes conseguían una puntuación de seis o siete cifras les aconsejaba pedirle el móvil a un amigo para fotografiar la pantalla."
               ]
             },
             "pt-BR": {
               "heading": "Um segundo celular para tirar a foto",
               "paragraphs": [
-                "Em 2005 a escritora Jeanne Marie Laskas não conseguia passar da sexta fase. O cunhado dela tinha feito 10.800 pontos e ela, 4.630.",
+                "Em 2005 a escritora Jeanne Marie Laskas não conseguia passar da sexta fase. O recorde dela era de 4.630 pontos. O cunhado dizia ter feito 10.800.",
                 "Modelos posteriores do BlackBerry ofereciam a opção Send High Score, para enviar o recorde. Pierre, autor do site BrickBreaker Guide, mantinha uma tabela à parte para os leitores. Para registrar uma pontuação de seis ou sete dígitos, ele sugeria pedir o celular de um amigo emprestado e tirar uma foto da tela."
               ]
             },
             "fr": {
               "heading": "Un deuxième téléphone pour la photo",
               "paragraphs": [
-                "En 2005, la journaliste Jeanne Marie Laskas restait bloquée au sixième niveau. Son beau-frère avait marqué 10 800 points, elle 4 630.",
+                "En 2005, la journaliste Jeanne Marie Laskas restait bloquée au sixième niveau. Son record était de 4 630 points. Son beau-frère disait en avoir marqué 10 800.",
                 "Des modèles ultérieurs de BlackBerry proposaient la commande Send High Score pour envoyer son record. Pierre, l’auteur du site BrickBreaker Guide, tenait un classement à part pour ses lecteurs. Pour un score à six ou sept chiffres, il suggérait d’emprunter le téléphone d’un ami et de photographier l’écran."
               ]
             },
             "de": {
               "heading": "Ein zweites Handy fürs Foto",
               "paragraphs": [
-                "2005 kam die Journalistin Jeanne Marie Laskas über Level sechs nicht hinaus. Ihr Schwager hatte 10.800 Punkte, sie 4.630.",
+                "2005 kam die Journalistin Jeanne Marie Laskas über Level sechs nicht hinaus. Ihr Rekord lag bei 4.630 Punkten. Ihr Schwager behauptete, er habe 10.800 geschafft.",
                 "Auf späteren BlackBerrys gab es den Befehl Send High Score zum Einsenden des eigenen Rekords. Pierre, der Betreiber der Website BrickBreaker Guide, führte eine eigene Rangliste für seine Leser. Bei einer sechs- oder siebenstelligen Punktzahl empfahl er, sich das Handy eines Freundes zu leihen und den Bildschirm zu fotografieren."
               ]
             },
             "ja": {
               "heading": "撮影用にもう一台",
               "paragraphs": [
-                "2005年、作家のジーン・マリー・ラスカスはステージ6で足踏みしていた。姉妹のクレアの夫が10,800点を出したのに対し、彼女は4,630点だった。",
+                "2005年、作家のジーン・マリー・ラスカスはステージ6で足踏みしていた。ラスカスの最高記録は4,630点。一方、きょうだいのクレアの夫は10,800点を出したと話していた。",
                 "後のBlackBerryには得点を送信する「Send High Score」という項目があった。攻略サイト「BrickBreaker Guide」を運営していたピエールは、読者向けのランキングも別に作った。6桁、7桁の得点が出たら、友達の携帯を借りて画面を撮影してはどうかと勧めていた。"
               ]
             },
             "zh-CN": {
               "heading": "再借部手机拍张照",
               "paragraphs": [
-                "2005年，作家珍妮·玛丽·拉斯卡斯卡在了第六关。她得了4630分，她的姐妹克莱尔的丈夫却拿到了10800分。",
+                "2005年，作家珍妮·玛丽·拉斯卡斯卡在了第六关。她的最高分是4630分。她的姐妹克莱尔的丈夫却说自己拿到了10800分。",
                 "后来的黑莓手机上有个 Send High Score 选项，可以上传自己的最高分。经营 BrickBreaker Guide 攻略网站的皮埃尔另给读者设了一张排行榜。他建议，打出六位数或七位数的分数时，可以借朋友的手机给屏幕拍张照。"
               ]
             }
@@ -7397,8 +7397,8 @@
             "en": {
               "heading": "One space bar, three jobs",
               "paragraphs": [
-                "In BrickBreaker, sliding a finger across the pad moved the paddle. Players could change its speed and turn on acceleration. Catch the right falling capsule and the paddle could hold the ball. Press the space bar to let it go.",
-                "After picking up a laser or a gun, that same key fired the weapon. The Bold’s manual gave a hit with the ball ten points. A laser hit earned five. Shooting a brick with the gun was worth fifty."
+                "In BrickBreaker, sliding a finger across the pad moved the paddle. Players could change its speed and turn on acceleration. Catching the right falling capsule let the paddle hold the ball. Pressing the space bar released it.",
+                "After picking up a laser or a gun, that same key fired the weapon. According to the Bold’s manual, hitting a brick with the ball earned ten points. A laser hit earned five. Shooting a brick with the gun was worth fifty."
               ]
             },
             "ru": {
@@ -7433,7 +7433,7 @@
               "heading": "Drei Aufgaben für die Leertaste",
               "paragraphs": [
                 "In BrickBreaker bewegte man den Schläger mit dem Finger auf dem Touchpad. In den Einstellungen ließ sich das Tempo ändern und die Beschleunigung einschalten. Fing man die richtige Kapsel auf, die aus einem Ziegel fiel, konnte der Schläger den Ball festhalten. Die Leertaste gab ihn wieder frei.",
-                "Hatte man einen Laser oder eine Pistole eingesammelt, wurde dieselbe Taste zum Abzug. Laut Handbuch des Bold brachte ein Treffer mit dem Ball zehn Punkte. Mit dem Laser waren es fünf. Ein Pistolenschuss auf den Ziegel zählte fünfzig Punkte."
+                "Hatte man einen Laser oder eine Pistole eingesammelt, wurde dieselbe Taste zum Abzug. Laut Handbuch des Bold gab es zehn Punkte, wenn der Ball einen Ziegel traf. Mit dem Laser waren es fünf. Ein Pistolenschuss auf den Ziegel zählte fünfzig Punkte."
               ]
             },
             "ja": {
@@ -8204,7 +8204,7 @@
               ]
             },
             "ru": {
-              "heading": "Два приглашения в нарды",
+              "heading": "Два приглашения сыграть в нарды",
               "paragraphs": [
                 "Среди живых плиток на начальном экране телефона Бельфиоре виднелся его аватар из Xbox Live. В разделе «Игры» его ждали два приглашения сыграть в нарды. Здесь же можно было пролистать коллекцию игр из магазина Marketplace и посмотреть, какие достижения уже открыты.",
                 "Прикосновение к аватару открывало приложение Xbox Live Extras. Бельфиоре примерил своему двойнику серьгу в виде кольца. Перемены во внешности могли видеть и друзья. Даже без приставки можно было завести бесплатную учётную запись, создать аватар и начать копить очки Gamerscore."
@@ -8249,7 +8249,7 @@
               "heading": "两封双陆棋邀请",
               "paragraphs": [
                 "贝尔菲奥里手机的开始屏幕上，一排排动态磁贴间露出了他的 Xbox Live 虚拟形象。打开游戏中心，已经有两封邀请他下双陆棋的消息等着他了。这里还能翻看从 Marketplace 下载的游戏，查阅已解锁的成就。",
-                "点一下虚拟形象就打开了 Xbox Live Extras。贝尔菲奥里给自己的替身试戴了一只耳环，朋友们也能看到这副新打扮。就算从来没买过游戏机，也可以免费注册账号、创建虚拟形象，开始积攒玩家分数。"
+                "点一下虚拟形象就打开了 Xbox Live Extras。贝尔菲奥里给自己的虚拟形象试戴了一只环形耳环，朋友们也能看到这副新打扮。就算从来没买过游戏机，也可以免费注册账号、创建虚拟形象，开始积攒玩家分数。"
               ]
             }
           }
@@ -8422,7 +8422,7 @@
               "heading": "Полночь в Хельсинки",
               "paragraphs": [
                 "В октябре 2011 года Nokia представила сразу две модели Lumia, 800 и 710. В ноябре в нескольких странах Европы уже продавали старшую модель. На родине Nokia финский обозреватель Юха Кокконен раздобыл аппарат в конце декабря через магазин, который сам ввозил телефоны из-за границы.",
-                "К официальному началу продаж в Финляндии магазины в Хельсинки открылись в полночь 1 февраля 2012 года. По сообщению телерадиокомпании Yle, некоторые покупатели простояли в очереди восемь часов. Оператор Elisa при объявлении предзаказов назвал цену в 479 евро."
+                "К официальному началу продаж в Финляндии магазины в Хельсинки открылись в полночь 1 февраля 2012 года. По сообщению телерадиокомпании Yle, покупателям приходилось стоять в очереди до восьми часов. Оператор Elisa при объявлении предзаказов назвал цену в 479 евро."
               ]
             },
             "es": {
@@ -8443,7 +8443,7 @@
               "heading": "Minuit à Helsinki",
               "paragraphs": [
                 "Nokia a dévoilé ensemble les Lumia 800 et 710 en octobre 2011. Le 800 est arrivé sur plusieurs marchés européens en novembre. En Finlande, pays d’origine de Nokia, le journaliste Juha Kokkonen s’en est procuré un fin décembre auprès d’une boutique qui importait elle-même les téléphones.",
-                "Pour la sortie officielle en Finlande, les magasins d’Helsinki ont ouvert à minuit le 1er février 2012. D’après la chaîne publique Yle, certains clients ont attendu huit heures. L’opérateur Elisa avait annoncé un prix de 479 euros à l’ouverture des réservations."
+                "Pour la sortie officielle en Finlande, les magasins d’Helsinki ont ouvert à minuit le 1er février 2012. D’après la chaîne publique Yle, certains clients ont attendu jusqu’à huit heures. L’opérateur Elisa avait annoncé un prix de 479 euros à l’ouverture des réservations."
               ]
             },
             "de": {
@@ -8457,14 +8457,14 @@
               "heading": "ヘルシンキの午前0時",
               "paragraphs": [
                 "ノキアは2011年10月にLumia 800と710を同時に発表した。11月には欧州の数か国で800の販売が始まった。ノキアの地元フィンランドで記者のユハ・コッコネンが端末を手に入れたのは12月末。独自に輸入していた店を通じてだった。",
-                "フィンランドでの正式発売に合わせて、ヘルシンキの販売店は2012年2月1日午前0時に店を開けた。放送局のYleによると、8時間並んだ客もいた。通信会社のElisaは予約開始時に端末価格を479ユーロと案内していた。"
+                "フィンランドでの正式発売に合わせて、ヘルシンキの販売店は2012年2月1日午前0時に店を開けた。放送局のYleによると、長い人で8時間ほど並んだという。通信会社のElisaは予約開始時に端末価格を479ユーロと案内していた。"
               ]
             },
             "zh-CN": {
               "heading": "赫尔辛基的午夜",
               "paragraphs": [
                 "诺基亚在 2011 年 10 月同时发布了 Lumia 800 和 710。11 月，800 在欧洲几个国家开卖。在诺基亚的家乡芬兰，记者尤哈·科科宁到 12 月底才从一家自行进口手机的商店拿到一部。",
-                "2012 年 2 月 1 日零点，赫尔辛基的商店为这款手机在芬兰正式上市开门迎客。芬兰广播公司 Yle 报道说，有人排了八个小时的队。运营商 Elisa 在接受预订时开出的手机价格是 479 欧元。"
+                "2012 年 2 月 1 日零点，赫尔辛基的商店为这款手机在芬兰正式上市开门迎客。芬兰广播公司 Yle 报道说，排队时间最长达八小时。运营商 Elisa 在接受预订时开出的手机价格是 479 欧元。"
               ]
             }
           }
@@ -8486,7 +8486,7 @@
               "heading": "Colour all the way through",
               "paragraphs": [
                 "The case was machined from one block of polycarbonate, the same colour all the way through. The components went in from the front. There was no back cover to lift off, so the SIM tray came out at the top. Curved glass protected the 3.7-inch display.",
-                "On this phone, running Windows Phone 7.5, Nokia recommended ilomilo in January 2012. It listed a UK price of £3.99. Four arrows on the left of the screen steered the friends through the park. A button at the bottom right let you switch between them. Their achievements went into your Xbox Live profile."
+                "On this phone, running Windows Phone 7.5, Nokia recommended ilomilo in January 2012. It listed a UK price of £3.99. Four arrows on the left of the screen steered the friends through the park. A button at the bottom right let you switch between them. Achievements you earned appeared in your Xbox Live profile."
               ]
             },
             "ru": {
@@ -8528,7 +8528,7 @@
               "heading": "中まで同じ色",
               "paragraphs": [
                 "本体は芯まで同じ色のポリカーボネートの塊から削り出し、部品は前面から組み込んだ。取り外せる裏ぶたがないので、SIMカードのトレーは上から引き出す方式だ。3.7インチの画面を曲面ガラスが覆った。",
-                "2012年1月、ノキアはWindows Phone 7.5搭載のLumia 800で遊べるゲームとして『ilomilo』を勧めた。英国向けの掲載価格は3.99ポンド。画面左の4つの矢印で2人を公園の中で動かし、右下のボタンで操作する相手を切り替える。解除した実績はXbox Liveのプロフィールに加わった。"
+                "2012年1月、ノキアはWindows Phone 7.5搭載のLumia 800で遊べるゲームとして『ilomilo』を勧めた。英国向けの掲載価格は3.99ポンド。画面左の4つの矢印で2人を公園の中で動かし、右下のボタンで操作するキャラクターを切り替える。解除した実績はXbox Liveのプロフィールに加わった。"
               ]
             },
             "zh-CN": {
@@ -9215,7 +9215,7 @@
       },
       "copy": {
         "en": {
-          "headline": "A role-playing game turns into a drum machine",
+          "headline": "From a role-playing game to a drum machine",
           "article": "The founders of Larva Labs came to Danger looking for a place to sell Gurk, a role-playing game they had squeezed onto a little Nokia. The people who picked apps for the Sidekick wanted something made especially for their phone. The programmers tried out the sound system. Their first hit on the Sidekick was a drum machine called Kick Drum."
         },
         "es": {
@@ -9227,7 +9227,7 @@
           "article": "Os futuros fundadores da Larva Labs chegaram à Danger à procura de um lugar para vender Gurk, um RPG que tinham conseguido fazer caber num pequeno Nokia. A equipe do catálogo do Sidekick queria algo feito sob medida para o aparelho. Os programadores começaram a testar os recursos de áudio. Seu primeiro sucesso no Sidekick foi uma bateria eletrônica chamada Kick Drum."
         },
         "ru": {
-          "headline": "Как ролевая игра превратилась в драм-машину",
+          "headline": "От ролевой игры к драм-машине",
           "article": "Будущие основатели Larva Labs пришли в компанию Danger, когда искали, где можно было бы продавать игру Gurk. Эту ролевую игру они с трудом уместили на маленькой Nokia. Но сотрудники Danger хотели взять в каталог Sidekick программу, написанную специально для этого телефона. Разработчики попробовали поработать со звуком. Так у них появился первый хит для Sidekick, драм-машина Kick Drum."
         },
         "fr": {
@@ -9243,7 +9243,7 @@
           "article": "小さなノキアの携帯にようやく収めたRPG『Gurk』を、どこで売ろうか。後にLarva Labsを立ち上げる開発者たちがたどり着いたのがDangerだった。ところが、Sidekickのカタログ担当者が欲しがったのは、この端末のために作ったソフトだった。そこで音を出す機能を試した。Sidekickでの初ヒットはドラムマシンの『Kick Drum』になった。"
         },
         "zh-CN": {
-          "headline": "角色扮演游戏变成了鼓机",
+          "headline": "从角色扮演游戏到鼓机",
           "article": "后来的 Larva Labs 创始人费了好大劲，才把角色扮演游戏《Gurk》塞进一部小巧的诺基亚手机里。四处寻找销路时，他们找到了 Danger。负责为 Sidekick 挑选应用的人想要一款专门为这部手机写的软件。程序员们于是试起了音频功能。他们在 Sidekick 上的第一款畅销作品是鼓机《Kick Drum》。"
         }
       },
@@ -9388,7 +9388,7 @@
               "heading": "Six tracks in an email",
               "paragraphs": [
                 "The first phone built around Danger’s technology came out in October 2002. In North America people knew the Hiptop as the T-Mobile Sidekick. Danger designed the hardware and built its own operating system, Java virtual machine and tools for writing apps.",
-                "By 2005 you could put together a rhythm in Kick Drum as you listened, layering samples across six tracks. Email the beat to a friend and they could rework it on their own phone and send it back. The programmers later heard from Danger’s sound engineers how much they’d hoped someone would try those audio tools."
+                "By 2005 you could put together a rhythm in Kick Drum as you listened, layering samples across six tracks. You could email the beat to a friend, who could remix it on their own phone and send it back. The programmers later heard from Danger’s sound engineers how much they’d hoped someone would try those audio tools."
               ]
             },
             "ru": {
@@ -9528,56 +9528,56 @@
             "en": {
               "heading": "A message on a locked screen",
               "paragraphs": [
-                "The studio made a tower defense game and a turn-based strategy game. Its biggest seller, ScreenPops, did one small thing. It let a message of your choice scroll across the lock screen in a variety of styles.",
+                "The studio made a tower defense game and a turn-based strategy game. Its most popular app, ScreenPops, did one small thing. It let a message of your choice scroll across the lock screen in a variety of styles.",
                 "Danger automatically backed up user data for apps on its servers. In February 2011 T-Mobile announced that Danger’s data service would end after May 31. A tool on the carrier’s website let customers save their contacts, photos and notes to a computer or email them to an address of their choice."
               ]
             },
             "ru": {
               "heading": "Бегущая строка под замком",
               "paragraphs": [
-                "В студии успели сделать и игру, где нужно расставлять оборонительные башни, и пошаговую стратегию. А лучше всего продавалась программа ScreenPops. Она выводила на заблокированный экран бегущую строку. Текст и оформление выбирал сам владелец телефона.",
+                "В студии успели сделать и игру, где нужно расставлять оборонительные башни, и пошаговую стратегию. Самой популярной программой студии стала ScreenPops. Она выводила на заблокированный экран бегущую строку. Текст и оформление выбирал сам владелец телефона.",
                 "На серверах Danger автоматически сохранялись резервные копии пользовательских данных приложений. В феврале 2011 года оператор T-Mobile объявил, что 31 мая служба передачи данных Danger проработает последний день. На сайте оператора можно было выгрузить контакты, фотографии и заметки на компьютер или отправить их по электронной почте."
               ]
             },
             "es": {
               "heading": "Un mensaje bajo llave",
               "paragraphs": [
-                "El estudio hizo un juego de defensa con torres y otro de estrategia por turnos. Su mayor éxito de ventas, ScreenPops, hacía algo muy sencillo. Desplazaba por la pantalla de bloqueo un mensaje cuyo texto y estilo elegías tú.",
+                "El estudio hizo un juego de defensa con torres y otro de estrategia por turnos. Su aplicación más popular, ScreenPops, hacía algo muy sencillo. Desplazaba por la pantalla de bloqueo un mensaje cuyo texto y estilo elegías tú.",
                 "Danger guardaba automáticamente en sus servidores copias de los datos de los usuarios de las aplicaciones. En febrero de 2011, T-Mobile anunció que el 31 de mayo sería el último día del servicio de datos de Danger. Una herramienta en la web del operador permitía descargar los contactos, las fotos y las notas en un ordenador o enviarlos por correo electrónico."
               ]
             },
             "pt-BR": {
               "heading": "Um recado na tela de bloqueio",
               "paragraphs": [
-                "O estúdio fez um jogo de defesa com torres e um de estratégia por turnos. Seu campeão de vendas, o ScreenPops, tinha uma função simples. Fazia um recado correr pela tela de bloqueio. O dono do telefone escolhia o texto e o estilo.",
+                "O estúdio fez um jogo de defesa com torres e um de estratégia por turnos. Seu aplicativo mais popular, o ScreenPops, tinha uma função simples. Fazia um recado correr pela tela de bloqueio. O dono do telefone escolhia o texto e o estilo.",
                 "A Danger guardava automaticamente cópias dos dados dos usuários dos aplicativos em seus servidores. Em fevereiro de 2011, a T-Mobile anunciou que 31 de maio seria o último dia do serviço de dados da Danger. Pelo site da operadora, os clientes podiam salvar contatos, fotos e notas no computador ou enviá-los por e-mail."
               ]
             },
             "fr": {
               "heading": "Un message sous clé",
               "paragraphs": [
-                "Le studio a réalisé un jeu de défense avec des tours et un jeu de stratégie au tour par tour. Sa meilleure vente, ScreenPops, avait une fonction toute simple. L’application faisait défiler sur l’écran verrouillé un message dont on choisissait le texte et le style.",
+                "Le studio a réalisé un jeu de défense avec des tours et un jeu de stratégie au tour par tour. Son application la plus populaire, ScreenPops, avait une fonction toute simple. L’application faisait défiler sur l’écran verrouillé un message dont on choisissait le texte et le style.",
                 "Danger sauvegardait automatiquement sur ses serveurs les données des utilisateurs des applications. En février 2011, T-Mobile a annoncé que le 31 mai serait le dernier jour du service de données de Danger. Sur le site de l’opérateur, les clients pouvaient enregistrer contacts, photos et notes sur un ordinateur ou les envoyer par courriel."
               ]
             },
             "de": {
               "heading": "Laufschrift auf dem Sperrbildschirm",
               "paragraphs": [
-                "Das Studio entwickelte ein Tower-Defense-Spiel und ein rundenbasiertes Strategiespiel. Sein Verkaufsschlager ScreenPops erfüllte eine ganz einfache Aufgabe. Die App ließ eine Nachricht über den Sperrbildschirm laufen. Text und Gestaltung bestimmte man selbst.",
+                "Das Studio entwickelte ein Tower-Defense-Spiel und ein rundenbasiertes Strategiespiel. Seine beliebteste App ScreenPops erfüllte eine ganz einfache Aufgabe. Die App ließ eine Nachricht über den Sperrbildschirm laufen. Text und Gestaltung bestimmte man selbst.",
                 "Danger sicherte die Nutzerdaten der Apps automatisch auf seinen Servern. Im Februar 2011 gab T-Mobile bekannt, dass der Datendienst von Danger nach dem 31. Mai eingestellt werde. Über die Website des Anbieters konnten Kunden Kontakte, Fotos und Notizen auf einem Computer speichern oder per E-Mail verschicken."
               ]
             },
             "ja": {
               "heading": "ロック画面を流れる伝言",
               "paragraphs": [
-                "スタジオはタワーディフェンスゲームやターン制の戦略ゲームも作った。一番売れた『ScreenPops』の機能はごく簡単だ。好みの文面と書式を選ぶと、ロック画面をそのメッセージが横切っていく。",
+                "スタジオはタワーディフェンスゲームやターン制の戦略ゲームも作った。一番人気のアプリ『ScreenPops』の機能はごく簡単だ。好みの文面と書式を選ぶと、ロック画面をそのメッセージが横切っていく。",
                 "Dangerのサーバーはアプリの利用者のデータを自動的にバックアップしていた。2011年2月、T-Mobileは5月31日を最後にDangerのデータサービスを終了すると発表した。契約者は同社のウェブサイトから連絡先や写真、メモをパソコンに保存したり、メールで送ったりできた。"
               ]
             },
             "zh-CN": {
               "heading": "锁屏上的滚动字幕",
               "paragraphs": [
-                "工作室做过塔防游戏，也做过回合制策略游戏。卖得最好的《ScreenPops》功能很简单，就是让一行字在锁屏上滚动。写什么，用哪种样式，都由机主自己定。",
+                "工作室做过塔防游戏，也做过回合制策略游戏。最受欢迎的应用《ScreenPops》功能很简单，就是让一行字在锁屏上滚动。写什么，用哪种样式，都由机主自己定。",
                 "Danger 的服务器会自动备份用户在应用里的数据。2011 年 2 月，T-Mobile 宣布，5 月 31 日将是 Danger 数据服务运行的最后一天。用户可以在运营商网站上把联系人、照片和记事保存到电脑，也可以通过电子邮件发走。"
               ]
             }
@@ -9601,7 +9601,7 @@
             "en": {
               "heading": "Half a turn with your thumb",
               "paragraphs": [
-                "In April 2004 Danger licensed its design to Sharp. That September the Sidekick II went on sale in the US with a built-in camera. Flick the screen with your thumb and it swung round 180 degrees to uncover a full keyboard.",
+                "In April 2004 Danger licensed its design to Sharp. That September the Sidekick II went on sale in the US with a built-in camera. A flick of the thumb swung the screen round 180 degrees to uncover a full keyboard.",
                 "The screen sat flush with the case. Engadget reviewer Adam Nielson found it harder to get the screen moving with one hand than on the earlier model. He also had trouble steering in a game that came with the phone and reminded him of Asteroids."
               ]
             },
@@ -9609,7 +9609,7 @@
               "heading": "Пол-оборота большим пальцем",
               "paragraphs": [
                 "В апреле 2004 года компания Danger передала Sharp лицензию на выпуск телефона по своей разработке. В сентябре в США появился Sidekick II со встроенной камерой. Стоило подтолкнуть экран большим пальцем, и он поворачивался на 180 градусов, открывая полную клавиатуру.",
-                "Экран теперь лежал вровень с корпусом. Адаму Нильсону из Engadget стало труднее развернуть его одной рукой. С управлением во встроенной игре обозреватель тоже не сразу совладал. Она напомнила ему аркаду Asteroids."
+                "Экран теперь лежал вровень с корпусом. По словам Адама Нильсона из Engadget, развернуть экран одной рукой стало труднее, чем на предыдущей модели. С управлением во встроенной игре обозреватель тоже не сразу совладал. Она напомнила ему аркаду Asteroids."
               ]
             },
             "es": {
@@ -11359,11 +11359,11 @@
         },
         "de": {
           "headline": "Mit einer Taste schräg springen",
-          "article": "Auf dem Panasonic GD87 tat sich Arnaud Wissart in Crash Bandicoot schwer mit den Sprüngen in die Diagonale. Der französische Tester wechselte vom zentralen Steuerkreuz zu den Zifferntasten. Das Team von Kaolink hatte die Schwierigkeit wenige Wochen zuvor beschrieben. Auf dem Handy durfte man immer nur eine Taste auf einmal drücken. Im Dezember 2002 bot der französische Mobilfunkanbieter SFR das Spiel für ExEn an, eine Entwicklung von In-Fusio aus Bordeaux."
+          "article": "Auf dem Panasonic GD87 tat sich Arnaud Wissart in Crash Bandicoot schwer mit den Sprüngen in die Diagonale. Der französische Tester wechselte vom zentralen Steuerkreuz zu den Zifferntasten. Das Team von Kaolink hatte die Schwierigkeit wenige Wochen zuvor beschrieben. Die Handyversion musste sich mit jeweils nur einer Taste spielen lassen. Im Dezember 2002 bot der französische Mobilfunkanbieter SFR das Spiel für ExEn an, eine Entwicklung von In-Fusio aus Bordeaux."
         },
         "ja": {
           "headline": "キー一つで斜めにジャンプ",
-          "article": "パナソニックGD87で『クラッシュ・バンディクー』を試したフランスの記者アルノー・ウィサールは、斜めに跳ぶのに苦労して、中央の方向キーから数字キーに切り替えた。その難しさを、数週間前に開発元のカオリンクが語っている。携帯では一度に一つのキーしか押せない。2002年12月、フランスの通信会社SFRはボルドーのインフュジオが開発したExEn向けにこのゲームを配信した。"
+          "article": "パナソニックGD87で『クラッシュ・バンディクー』を試したフランスの記者アルノー・ウィサールは、斜めに跳ぶのに苦労して、中央の方向キーから数字キーに切り替えた。その難しさを、数週間前に開発元のカオリンクが語っている。携帯版では一度に一つのキーを押すだけで遊べるようにする必要があった。2002年12月、フランスの通信会社SFRはボルドーのインフュジオが開発したExEn向けにこのゲームを配信した。"
         },
         "zh-CN": {
           "headline": "一个按键怎么斜着跳？",
@@ -11707,7 +11707,7 @@
               ]
             },
             "zh-CN": {
-              "heading": "上一次榜要多少钱？",
+              "heading": "登上排行榜要多少钱？",
               "paragraphs": [
                 "维萨尔在2003年2月号的评测里列出了 SFR 的收费标准。头两关1.50欧元，下载期间的通信费另算。之后每多玩一关要发一条短信，更新一次网上排行榜还得再发一条。",
                 "当年年底，瓦莱丽·凯利耶提醒读者留意 ExEn 游戏菜单里的空位。把新游戏存进已经占用的位置，原来的得分就没了。好在买过的关卡还能找回来。打开 Catalogue 目录，选择 Récupérer，也就是「恢复」即可。"
@@ -11733,7 +11733,7 @@
               "heading": "A camera with no shutter button on the side",
               "paragraphs": [
                 "The Sagem myX-6 here bears the Orange logo. In December 2003 the newspaper 20 Minutes priced it at about €80 with a subscription in France. There were no keys on either side. On the right edge, the testers at LesMobiles found only an infrared port.",
-                "Open Photo and the central control took on two jobs. Up and down adjusted the zoom, left and right the brightness. The self-timer offered five, ten or fifteen seconds. A portrait taken with the 640 × 480 camera could be tinted sepia or attached to a contact so it appeared when that person called."
+                "In the Photo menu the central control took on two jobs. Up and down adjusted the zoom, left and right the brightness. The self-timer offered five, ten or fifteen seconds. A portrait taken with the 640 × 480 camera could be tinted sepia or attached to a contact so it appeared when that person called."
               ]
             },
             "ru": {
@@ -11768,7 +11768,7 @@
               "heading": "Eine Kamera ohne seitlichen Auslöser",
               "paragraphs": [
                 "Auf dem abgebildeten Sagem myX-6 ist das Logo von Orange zu sehen. Im Dezember 2003 gab die Tageszeitung 20 Minutes den französischen Vertragspreis mit rund 80 Euro an. An den Seiten gab es keine Tasten. Rechts fanden die Tester von LesMobiles lediglich eine Infrarotschnittstelle.",
-                "Im Menü Photo übernahm die zentrale Steuertaste zwei Aufgaben. Oben und unten regelte man den Zoom, links und rechts die Helligkeit. Der Selbstauslöser ließ fünf, zehn oder fünfzehn Sekunden Zeit. Ein Porträt der Kamera mit 640 × 480 Pixeln konnte man in Sepiatöne tauchen oder einem Kontakt zuordnen, damit es bei dessen Anruf erschien."
+                "Im Menü Photo übernahm die zentrale Steuertaste zwei Aufgaben. Oben und unten regelte man den Zoom, links und rechts die Helligkeit. Der Selbstauslöser ließ fünf, zehn oder fünfzehn Sekunden Zeit. Die Kamera nahm Bilder mit 640 × 480 Pixeln auf. Ein Porträt konnte man in Sepiatöne tauchen oder einem Kontakt zuordnen, damit es bei dessen Anruf erschien."
               ]
             },
             "ja": {
@@ -11805,56 +11805,56 @@
               "heading": "What was in the games menu?",
               "paragraphs": [
                 "In France the testers found Jeux among the animated menu icons. A Polish reviewer recorded two games built into the handset, Puzzle and MegaBox Conquest. There was a separate option to download In-Fusio games.",
-                "In December 2003 Orange charged €2.50 for an ExEn game plus the WAP connection. Extra levels cost 35 cents plus the text message. Wissart’s deal for Crash Bandicoot belonged to another operator. At the time of his review that offer was exclusive to SFR."
+                "In December 2003 Orange charged €2.50 for an ExEn game. The player’s phone plan usually covered the WAP connection. Extra levels cost 35 cents plus the text message. Wissart’s deal for Crash Bandicoot belonged to another operator. At the time of his review that offer was exclusive to SFR."
               ]
             },
             "ru": {
               "heading": "Что было в меню игр",
               "paragraphs": [
                 "Среди оживающих значков меню французские обозреватели нашли Jeux, «Игры». А в польском обзоре перечислены две встроенные игры, Puzzle и MegaBox Conquest. Отдельно можно было загружать игры In-Fusio.",
-                "В декабре 2003 года Orange брал за игру для ExEn два с половиной евро плюс стоимость соединения по WAP. Дополнительные уровни стоили 35 центов плюс цена SMS. Условия, на которых Виссар играл в Crash Bandicoot, действовали у другого оператора. На момент выхода обзора предложение было доступно только у SFR."
+                "В декабре 2003 года Orange брал за игру для ExEn два с половиной евро. Соединение по WAP обычно входило в абонентскую плату. Дополнительные уровни стоили 35 центов плюс цена SMS. Условия, на которых Виссар играл в Crash Bandicoot, действовали у другого оператора. На момент выхода обзора предложение было доступно только у SFR."
               ]
             },
             "es": {
               "heading": "¿Qué había en el menú de juegos?",
               "paragraphs": [
                 "Entre los iconos animados del menú, los críticos franceses encontraron Jeux, «Juegos». Una reseña polaca enumeraba dos juegos incluidos en el teléfono, Puzzle y MegaBox Conquest. Aparte, había una opción para descargar juegos de In-Fusio.",
-                "En diciembre de 2003 Orange cobraba 2,50 euros por un juego de ExEn más la conexión WAP. Los niveles adicionales costaban 35 céntimos más el SMS. La oferta de Crash Bandicoot que había probado Wissart correspondía a otra operadora. Cuando se publicó su reseña era exclusiva de SFR."
+                "En diciembre de 2003 Orange cobraba 2,50 euros por un juego de ExEn. La tarifa del móvil solía cubrir la conexión WAP. Los niveles adicionales costaban 35 céntimos más el SMS. La oferta de Crash Bandicoot que había probado Wissart correspondía a otra operadora. Cuando se publicó su reseña era exclusiva de SFR."
               ]
             },
             "pt-BR": {
               "heading": "O que havia no menu de jogos?",
               "paragraphs": [
-                "Entre os ícones animados do menu, a equipe francesa encontrou Jeux, «Jogos». Uma análise polonesa registrou dois jogos que já vinham no celular, Puzzle e MegaBox Conquest. Uma opção à parte permitia baixar jogos da In-Fusio.",
-                "Em dezembro de 2003 a Orange cobrava 2,50 euros por um jogo de ExEn mais a conexão WAP. As fases extras custavam 35 centavos de euro mais o SMS. A oferta de Crash Bandicoot testada por Wissart era de outra operadora. Quando a análise saiu, era exclusiva da SFR."
+                "Entre os ícones animados do menu, a equipe francesa encontrou Jeux, “Jogos”. Uma análise polonesa registrou dois jogos que já vinham no celular, Puzzle e MegaBox Conquest. Uma opção à parte permitia baixar jogos da In-Fusio.",
+                "Em dezembro de 2003 a Orange cobrava 2,50 euros por um jogo de ExEn. A conexão WAP costumava estar incluída no plano. As fases extras custavam 35 centavos de euro mais o SMS. A oferta de Crash Bandicoot testada por Wissart era de outra operadora. Quando a análise saiu, era exclusiva da SFR."
               ]
             },
             "fr": {
               "heading": "Qu’y avait-il au menu Jeux ?",
               "paragraphs": [
                 "En France, les testeurs repèrent Jeux parmi les icônes animées du menu. En Pologne, un essai relève deux jeux intégrés au téléphone, Puzzle et MegaBox Conquest. Une option distincte permet de télécharger des jeux In-Fusio.",
-                "En décembre 2003, Orange facture le jeu ExEn 2,50 euros, plus la connexion WAP. Les niveaux supplémentaires coûtent 35 centimes, plus le SMS. L’offre Crash Bandicoot dont parlait Wissart venait d’un autre opérateur. Au moment du test, c’était une exclusivité SFR."
+                "En décembre 2003, Orange facture le jeu ExEn 2,50 euros. La connexion WAP est généralement comprise dans le forfait. Les niveaux supplémentaires coûtent 35 centimes, plus le SMS. L’offre Crash Bandicoot dont parlait Wissart venait d’un autre opérateur. Au moment du test, c’était une exclusivité SFR."
               ]
             },
             "de": {
               "heading": "Was stand im Spielemenü?",
               "paragraphs": [
                 "Die französischen Tester fanden unter den animierten Menüsymbolen den Eintrag Jeux, Spiele. Ein polnischer Test nennt zwei fest eingebaute Spiele, Puzzle und MegaBox Conquest. Daneben gab es die Möglichkeit, Spiele von In-Fusio herunterzuladen.",
-                "Im Dezember 2003 berechnete Orange für ein ExEn-Spiel 2,50 Euro zuzüglich der WAP-Verbindung. Weitere Level kosteten 35 Cent plus SMS. Das von Wissart beschriebene Angebot für Crash Bandicoot kam von einem anderen Anbieter. Zur Zeit seines Tests gab es das Spiel exklusiv bei SFR."
+                "Im Dezember 2003 berechnete Orange für ein ExEn-Spiel 2,50 Euro. Die WAP-Verbindung war meist im Tarif enthalten. Weitere Level kosteten 35 Cent plus SMS. Das von Wissart beschriebene Angebot für Crash Bandicoot kam von einem anderen Anbieter. Zur Zeit seines Tests gab es das Spiel exklusiv bei SFR."
               ]
             },
             "ja": {
               "heading": "ゲームメニューの中身",
               "paragraphs": [
                 "フランスの記者は動くメニューアイコンの中にJeux、つまりゲームを見つけた。ポーランドのレビューには内蔵ゲームとして『Puzzle』と『MegaBox Conquest』の2本が挙がっている。別にインフュジオのゲームをダウンロードする項目もあった。",
-                "2003年12月、オランジュではExEnのゲーム1本が2.50ユーロにWAP通信料、追加ステージは35セントにSMS送信料だった。ウィサールが紹介した『クラッシュ・バンディクー』は別の会社のサービスで、取材当時はSFRの独占配信だった。"
+                "2003年12月、オランジュではExEnのゲーム1本が2.50ユーロ。WAP通信料はたいてい携帯の料金プランに含まれていた。追加ステージには35セントとSMS送信料がかかった。ウィサールが紹介した『クラッシュ・バンディクー』は別の会社のサービスで、取材当時はSFRの独占配信だった。"
               ]
             },
             "zh-CN": {
               "heading": "游戏菜单里有什么？",
               "paragraphs": [
                 "法国评测人员在会动的菜单图标里找到了 Jeux，也就是「游戏」。波兰的一篇评测列出了两款内置游戏，Puzzle 和 MegaBox Conquest。另有一个选项可以下载 In-Fusio 的游戏。",
-                "2003年12月，Orange 的 ExEn 游戏每款收费2.50欧元，另收 WAP 通信费。追加关卡收费35欧分，短信费另算。维萨尔体验的《古惑狼》来自另一家运营商。评测发表时，这项服务由 SFR 独家提供。"
+                "2003年12月，Orange 的 ExEn 游戏每款收费2.50欧元，下载时的 WAP 通信费通常已包含在套餐内。追加关卡收费35欧分，短信费另算。维萨尔体验的《古惑狼》来自另一家运营商。评测发表时，这项服务由 SFR 独家提供。"
               ]
             }
           }
@@ -12039,7 +12039,7 @@
               "heading": "The tablet came first",
               "paragraphs": [
                 "BlackBerry 10 shared its QNX foundations with the PlayBook tablet. In December 2012, before either phone went on sale, developers got tools for writing applications in C and C++, building them with web technology or adapting Android software.",
-                "At the British studio Paw Print Games, the tablet had already done much of the work for the phone. According to co-founder Antony White, it took his team about a day to get their game engine running on the PlayBook. Another day went into adding leaderboards and achievements with a service called Scoreloop."
+                "The British studio Paw Print Games could reuse much of its work on the tablet when it moved to the phone. According to co-founder Antony White, it took his team about a day to get their game engine running on the PlayBook. Another day went into adding leaderboards and achievements with a service called Scoreloop."
               ]
             },
             "ru": {
@@ -12109,56 +12109,56 @@
               "heading": "What was in the shop?",
               "paragraphs": [
                 "For the phone, the team built the games again with the BlackBerry 10 tools and included artwork for a screen 1,280 pixels wide in landscape. The games were ready to run.",
-                "BlackBerry counted 70,000 applications in its shop at launch. A customer could hardly tell which used the system’s built-in support for Android apps. Canadian reviewer Daniel Bader found examples of both approaches from one broadcaster. CBC had its news and radio apps made for BlackBerry 10, while its music app came from Android."
+                "BlackBerry counted 70,000 applications in its shop at launch. A customer could hardly tell which used the system’s built-in support for Android apps. Canadian reviewer Daniel Bader found examples of both approaches from one broadcaster. In his view, CBC’s news and radio apps were built for BlackBerry 10, while its music app came from Android."
               ]
             },
             "ru": {
               "heading": "Что лежало на прилавке",
               "paragraphs": [
                 "Для телефона команда заново собрала игры с помощью инструментов BlackBerry 10 и добавила графику под экран шириной 1280 точек в горизонтальном положении. После этого игры уже можно было запускать.",
-                "К выходу BlackBerry 10 компания насчитала в магазине 70 тысяч приложений. Покупателю было трудно понять, какие из них используют встроенную в систему поддержку программ для Android. Канадский обозреватель Дэниэл Бейдер нашёл оба подхода у одной телерадиокомпании. Для новостей и радиопередач CBC заказала приложения под BlackBerry 10, а вот музыкальное приложение перенесла с Android."
+                "К выходу BlackBerry 10 компания насчитала в магазине 70 тысяч приложений. Покупателю было трудно понять, какие из них используют встроенную в систему поддержку программ для Android. Канадский обозреватель Дэниэл Бейдер нашёл оба подхода у одной телерадиокомпании. По его оценке, приложения CBC для новостей и радио были написаны под BlackBerry 10, а музыкальное перенесли с Android."
               ]
             },
             "es": {
               "heading": "¿Qué había en la tienda?",
               "paragraphs": [
                 "Para el teléfono volvieron a compilar los juegos con las herramientas de BlackBerry 10 e incluyeron gráficos para una pantalla de 1280 píxeles de ancho en horizontal. Con eso ya podían ejecutarlos.",
-                "En el lanzamiento, BlackBerry contaba 70.000 aplicaciones en su tienda. Al cliente le costaba distinguir cuáles utilizaban la compatibilidad con aplicaciones Android que ofrecía el sistema. El crítico canadiense Daniel Bader encontró ejemplos de las dos opciones en la misma cadena. CBC tenía aplicaciones de noticias y radio hechas para BlackBerry 10 y una de música traída de Android."
+                "En el lanzamiento, BlackBerry contaba 70.000 aplicaciones en su tienda. Al cliente le costaba distinguir cuáles utilizaban la compatibilidad con aplicaciones Android que ofrecía el sistema. El crítico canadiense Daniel Bader encontró ejemplos de las dos opciones en la misma cadena. A su juicio, las aplicaciones de noticias y radio de CBC se habían creado para BlackBerry 10, mientras que la de música venía de Android."
               ]
             },
             "pt-BR": {
               "heading": "O que havia na loja?",
               "paragraphs": [
                 "Para o celular, a equipe compilou os jogos novamente com as ferramentas do BlackBerry 10 e incluiu imagens para uma tela de 1.280 pixels de largura na horizontal. Os jogos já podiam rodar.",
-                "No lançamento a BlackBerry contava 70 mil aplicativos na loja. Para o cliente, era difícil saber quais usavam o suporte a aplicativos Android embutido no sistema. O jornalista canadense Daniel Bader encontrou as duas soluções na mesma emissora. A CBC tinha aplicativos de notícias e rádio feitos para o BlackBerry 10, enquanto o de música veio do Android."
+                "No lançamento a BlackBerry contava 70 mil aplicativos na loja. Para o cliente, era difícil saber quais usavam o suporte a aplicativos Android embutido no sistema. O jornalista canadense Daniel Bader encontrou as duas soluções na mesma emissora. Na avaliação dele, os aplicativos de notícias e rádio da CBC foram feitos para o BlackBerry 10, enquanto o de música veio do Android."
               ]
             },
             "fr": {
               "heading": "Qu’y avait-il en boutique ?",
               "paragraphs": [
                 "Pour le téléphone, l’équipe a recompilé les jeux avec les outils de BlackBerry 10, en y joignant les graphismes pour un écran de 1 280 pixels de large en mode paysage. Les jeux étaient prêts à tourner.",
-                "À la sortie de BlackBerry 10, le constructeur comptait 70 000 applications en boutique. Le client distinguait difficilement celles qui passaient par l’environnement Android intégré au système. Le journaliste canadien Daniel Bader a trouvé les deux approches chez un même diffuseur. Les applications d’information et de radio de CBC avaient été conçues pour BlackBerry 10, tandis que son application musicale venait d’Android."
+                "À la sortie de BlackBerry 10, le constructeur comptait 70 000 applications en boutique. Le client distinguait difficilement celles qui passaient par l’environnement Android intégré au système. Le journaliste canadien Daniel Bader a trouvé les deux approches chez un même diffuseur. Selon lui, les applications d’information et de radio de CBC avaient été conçues pour BlackBerry 10, tandis que son application musicale venait d’Android."
               ]
             },
             "de": {
               "heading": "Was gab es im Shop?",
               "paragraphs": [
                 "Für das Telefon kompilierte das Team die Spiele mit den Werkzeugen von BlackBerry 10 neu und packte die Grafik für ein im Querformat 1.280 Pixel breites Display dazu. Damit liefen die Spiele.",
-                "Zum Start zählte BlackBerry 70.000 Anwendungen im Shop. Für Kunden war kaum zu erkennen, welche die eingebaute Laufzeitumgebung für Android-Apps nutzten. Der kanadische Tester Daniel Bader fand beide Ansätze beim selben Sender. Die Nachrichten- und Radio-Apps von CBC waren eigens für BlackBerry 10 entwickelt worden, die Musik-App stammte von Android."
+                "Zum Start zählte BlackBerry 70.000 Anwendungen im Shop. Für Kunden war kaum zu erkennen, welche die eingebaute Laufzeitumgebung für Android-Apps nutzten. Der kanadische Tester Daniel Bader fand beide Ansätze beim selben Sender. Seiner Einschätzung nach waren die Nachrichten- und Radio-Apps von CBC eigens für BlackBerry 10 entwickelt worden, die Musik-App dagegen stammte von Android."
               ]
             },
             "ja": {
               "heading": "店には何が並んだか",
               "paragraphs": [
                 "携帯用にはBlackBerry 10の開発ツールでゲームをコンパイルし直し、横向きで幅1,280画素の画面用に画像を用意して同梱した。それでゲームが動いたという。",
-                "新機種発表時にブラックベリーがストアに数えたアプリは7万本。どのアプリが内蔵のAndroid実行環境を使っているか、買う側には見分けにくかった。カナダのレビュアー、ダニエル・ベイダーは同じ放送局のアプリに両方の例を見つけた。CBCのニュースとラジオのアプリはBlackBerry 10用に作られ、音楽アプリはAndroidからの移植だった。"
+                "新機種の発表時、ブラックベリーによればストアには7万本のアプリが並んでいた。どのアプリが内蔵のAndroid実行環境を使っているか、買う側には見分けにくかった。カナダのレビュアー、ダニエル・ベイダーは同じ放送局のアプリに両方の例を見つけた。ベイダーの見立てでは、CBCのニュースとラジオのアプリはBlackBerry 10用に作られ、音楽アプリはAndroidからの移植だった。"
               ]
             },
             "zh-CN": {
               "heading": "商店里有什么？",
               "paragraphs": [
                 "轮到手机，团队用黑莓10的开发工具重新编译游戏，再把适合横屏宽度1280像素的图像素材一起打包，游戏就能运行了。",
-                "黑莓在发布时统计，商店里已有七万款应用。哪些借助系统内置的安卓运行环境，顾客很难分辨。加拿大评测人丹尼尔·贝德在同一家广播公司的应用中找到了两种做法。CBC 的新闻和广播应用为黑莓10专门开发，音乐应用则从安卓移植而来。"
+                "黑莓在发布时统计，商店里已有七万款应用。哪些借助系统内置的安卓运行环境，顾客很难分辨。加拿大评测人丹尼尔·贝德在同一家广播公司的应用中找到了两种做法。在他看来，CBC 的新闻和广播应用是专为黑莓10开发的，音乐应用则从安卓移植而来。"
               ]
             }
           }
@@ -12184,14 +12184,14 @@
             "ru": {
               "heading": "Гонки на маленьком экране",
               "paragraphs": [
-                "На презентации Джонатан Моррис из Pocket Gamer увидел пробную сборку автогонок Asphalt 7. А для показа фантастического боевика N.O.V.A. 3 телефон подключили к большому экрану. Изображение шло через разъём HDMI.",
+                "На презентации Джонатан Моррис из Pocket Gamer увидел бета-версию автогонок Asphalt 7. А для показа фантастического боевика N.O.V.A. 3 телефон подключили к большому экрану. Изображение шло через разъём HDMI.",
                 "В марте в российском издании iXBT вышел обзор Z10. Сергей Уваров и Алексей Кудрявцев установили на телефон обе игры. По их наблюдениям, с обеими аппарат справлялся без проблем. Тогда авторы решили проверить, на сколько хватит батареи, если гонка затянется."
               ]
             },
             "es": {
               "heading": "Carreras en una pantalla pequeña",
               "paragraphs": [
-                "En la presentación, Jonathan Morris, de Pocket Gamer, vio una versión de prueba del juego de carreras Asphalt 7. Para mostrar el juego de disparos de ciencia ficción N.O.V.A. 3 conectaron el teléfono a una pantalla grande por el puerto HDMI.",
+                "En la presentación, Jonathan Morris, de Pocket Gamer, vio una versión beta del juego de carreras Asphalt 7. Para mostrar el juego de disparos de ciencia ficción N.O.V.A. 3 conectaron el teléfono a una pantalla grande por el puerto HDMI.",
                 "En marzo, la revista rusa iXBT contó cómo había instalado los dos juegos en un Z10. Serguéi Uvárov y Alekséi Kudriávtsev comprobaron que ambos funcionaban sin problemas. También hicieron una prueba más larga para ver cuánta batería consumía una carrera."
               ]
             },
@@ -12205,7 +12205,7 @@
             "fr": {
               "heading": "Des courses sur petit écran",
               "paragraphs": [
-                "Lors de la présentation, Jonathan Morris de Pocket Gamer a vu une version d’essai du jeu de course Asphalt 7. Pour la démonstration du jeu de tir de science-fiction N.O.V.A. 3, le téléphone transmettait l’image à un grand écran par sa sortie HDMI.",
+                "Lors de la présentation, Jonathan Morris de Pocket Gamer a vu une version bêta du jeu de course Asphalt 7. Pour la démonstration du jeu de tir de science-fiction N.O.V.A. 3, le téléphone transmettait l’image à un grand écran par sa sortie HDMI.",
                 "En mars, le magazine russe iXBT a rendu compte de l’installation des deux jeux sur un Z10. Sergueï Ouvarov et Alexeï Koudriavtsev les ont vus fonctionner sans difficulté. Ils ont aussi prolongé l’essai pour savoir ce qu’une course coûtait à la batterie."
               ]
             },
@@ -12246,7 +12246,7 @@
             "en": {
               "heading": "A glance from the bottom edge",
               "paragraphs": [
-                "From inside an application, sliding a finger up from the bottom edge gave a glimpse of notifications. Turn right without lifting the finger and the BlackBerry Hub came into view, with messages from different accounts in one place.",
+                "From inside an application, sliding a finger up from the bottom edge gave a glimpse of notifications. Sliding right without lifting the finger brought the BlackBerry Hub into view, with messages from different accounts in one place.",
                 "On the keyboard, sliding left erased the last word. A quick downward swipe opened the symbols. Bader found himself quite happy to write long emails on a BlackBerry that had lost its rows of letter keys."
               ]
             },
@@ -12317,7 +12317,7 @@
               "heading": "A battery under the cover",
               "paragraphs": [
                 "BlackBerry announced a Canadian launch for 5 February at about C$150 with a three-year contract. Behind the 4.2-inch screen, the Z10 had a ribbed plastic back that helped with grip. The cover came off, giving access to a replaceable battery.",
-                "The battery was a different matter in a game. With the screen set to medium brightness and Asphalt 7 running, the Z10 at iXBT lasted just over two hours. The reviewers also found that the phone got very hot."
+                "With the screen set to medium brightness and Asphalt 7 running, the Z10 at iXBT lasted just over two hours. The reviewers also found that the phone got very hot."
               ]
             },
             "ru": {
