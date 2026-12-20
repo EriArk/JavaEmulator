@@ -261,7 +261,7 @@
               "heading": "Что поместить на визитке",
               "paragraphs": [
                 "На визитке, которую Кевин Бейтс показал в марте 2014 года, можно было прочесть его резюме, вывести QR-код и сыграть в «Тетрис». Питание давала батарейка-таблетка. Вместо кнопок под пальцами были сенсорные площадки. Бейтс как раз учился проектировать собственные печатные платы, экспериментируя с Arduino.",
-                "В январе 2015 года Бейтс приехал в Шэньчжэнь на программу поддержки разработчиков электроники HAX. В мае он попросил на Kickstarter 25 тысяч долларов, чтобы запустить производство Arduboy. Местом рождения проекта на странице сборов значился Портленд в штате Орегон. Взносы пообещал 7 221 человек на общую сумму 433 038 долларов. Отправку ждали в октябре."
+                "В январе 2015 года Бейтс приехал в Шэньчжэнь на программу поддержки разработчиков электроники HAX. В мае он попросил на Kickstarter 25 тысяч долларов, чтобы запустить производство Arduboy. На странице проекта был указан Портленд в штате Орегон. Взносы пообещал 7 221 человек на общую сумму 433 038 долларов. Отправку ждали в октябре."
               ]
             },
             "es": {
@@ -396,14 +396,14 @@
               "heading": "The missing port",
               "paragraphs": [
                 "The two ends of the USB cable snapped together with magnets. The OLED on the front of the Arduboy measured 128 by 64 dots. In his review for ケータイ Watch, Shinichi Ohki described plugging in the cable and looking in vain for a connection in the Arduino programming tools. He switched the Arduboy on. The serial port appeared and he could send his message.",
-                "TEAM a.r.g. had given the directional buttons two jobs in Mystic Balloon. Left and right moved the child. Up and down moved the camera so you could look for the key to the next room. Jump with B and hold it in the air to float. Draw in an enemy with A to replace a lost balloon."
+                "TEAM a.r.g. had given the directional buttons two jobs in Mystic Balloon. Left and right moved the child. Up and down moved the camera so you could look for the key to the next room. Jump with B. While the child is airborne, hold B down to float. Draw in an enemy with A to replace a lost balloon."
               ]
             },
             "ru": {
               "heading": "Куда делся порт",
               "paragraphs": [
                 "Два конца кабеля USB примагничивались друг к другу. На лицевой стороне приставки был экран OLED на 128 точек по горизонтали и 64 по вертикали. В обзоре для «Кэйтай Watch» Синъити Оки рассказал, как подключил кабель и никак не мог найти приставку в среде разработки Arduino. Стоило включить сам Arduboy, как в меню появился последовательный порт. Теперь можно было отправить на экран свою строчку.",
-                "В Mystic Balloon авторы из TEAM a.r.g. разделили обязанности между четырьмя кнопками направлений. Влево и вправо бежит ребёнок. Вверх и вниз перемещается камера, чтобы можно было поискать ключ от следующей комнаты. Нажмите B, чтобы прыгнуть, и удерживайте её в воздухе, чтобы парить. Втянув в себя врага кнопкой A, можно вернуть лопнувший шарик."
+                "В Mystic Balloon авторы из TEAM a.r.g. разделили обязанности между четырьмя кнопками направлений. Влево и вправо бежит ребёнок. Вверх и вниз перемещается камера, чтобы можно было поискать ключ от следующей комнаты. Нажмите B для прыжка. Пока герой в воздухе, зажмите B, чтобы парить. Втянув в себя врага кнопкой A, можно вернуть лопнувший шарик."
               ]
             },
             "es": {
@@ -417,14 +417,14 @@
               "heading": "A porta que não aparecia",
               "paragraphs": [
                 "As duas pontas do cabo USB se prendiam uma à outra com ímãs. A tela OLED na frente do Arduboy tinha 128 por 64 pontos. Na resenha para a ケータイ Watch, Shinichi Ohki contou que conectou o cabo e não achou a conexão no ambiente de programação do Arduino. Ligou o Arduboy. A porta serial apareceu no menu e ele conseguiu enviar a mensagem.",
-                "Em Mystic Balloon, a TEAM a.r.g. dividiu as tarefas entre os botões de direção. Esquerda e direita movem o menino. Para cima e para baixo movem a câmera, para você procurar a chave da próxima sala. Aperte B para pular e segure o botão no ar para flutuar. Ao sugar um inimigo com A dá para recuperar um balão perdido."
+                "Em Mystic Balloon, a TEAM a.r.g. dividiu as tarefas entre os botões de direção. Esquerda e direita movem o menino. Para cima e para baixo movem a câmera, para você procurar a chave da próxima sala. Aperte B para pular. Com o menino no ar, mantenha B pressionado para flutuar. Ao sugar um inimigo com A dá para recuperar um balão perdido."
               ]
             },
             "fr": {
               "heading": "Le port introuvable",
               "paragraphs": [
                 "Les deux bouts du câble USB s’aimantent l’un à l’autre. L’écran OLED en façade compte 128 points sur 64. Dans son essai pour ケータイ Watch, Shinichi Ohki raconte avoir branché le câble puis cherché en vain la connexion dans l’environnement de programmation Arduino. Il allume l’Arduboy. Le port série apparaît dans le menu et il peut envoyer son message.",
-                "Dans Mystic Balloon, TEAM a.r.g. a donné deux fonctions aux touches de direction. Gauche et droite déplacent l’enfant. Haut et bas déplacent la caméra pour chercher la clé de la pièce suivante. On saute avec B et on maintient la touche en l’air pour planer. En aspirant un ennemi avec A, on peut récupérer un ballon perdu."
+                "Dans Mystic Balloon, TEAM a.r.g. a donné deux fonctions aux touches de direction. Gauche et droite déplacent l’enfant. Haut et bas déplacent la caméra pour chercher la clé de la pièce suivante. On saute avec B. Une fois en l’air, on maintient B enfoncé pour planer. En aspirant un ennemi avec A, on peut récupérer un ballon perdu."
               ]
             },
             "de": {
@@ -548,7 +548,7 @@
               "heading": "Осторожно, кнопки",
               "paragraphs": [
                 "Участник сообщества под именем Mr. Blinky придумал, как добавить к Arduboy флеш-память. Вслед за этим вышел официальный набор с гибкой платой на 16 МБ. Инструкция предостерегала от соблазна перевернуть приставку со снятой крышкой. Если не придержать основную плату рукой, высыплются все кнопки.",
-                "Желающих купить готовую переделанную приставку оказалось так много, что Бейтс выпустил отдельную модель Arduboy FX. В руководстве к ней указано свыше двухсот игр. Влево и вправо выбирают категорию, вверх и вниз ищут игру. А чтобы вернуться в меню, надо целых три секунды нажимать вверх и вниз одновременно."
+                "Желающих купить готовую переделанную приставку оказалось так много, что Бейтс выпустил отдельную модель Arduboy FX. В руководстве к ней указано свыше двухсот игр. Влево и вправо выбирают категорию, вверх и вниз ищут игру. А чтобы вернуться в меню, надо одновременно зажать кнопки «вверх» и «вниз» на три секунды."
               ]
             },
             "es": {

@@ -5143,11 +5143,11 @@
       "copy": {
         "en": {
           "headline": "Which pad is player one?",
-          "article": "A Letcool N350JP could spend the evening plugged into a television. The kit included two wired gamepads. How could you tell which was for player one? In March 2011 a Japanese owner discussing a modified version of the system software passed along a tip. Press Start and Select together on one of the pads. If the settings menu opens, you’ve found it."
+          "article": "A Letcool N350JP could spend the evening plugged into a television. The kit included two wired gamepads. How could you tell which was for player one? In March 2011 an owner on a Japanese forum discussing modified system software passed along a tip. Press Start and Select together on one of the pads. If the settings menu opens, you’ve found it."
         },
         "es": {
           "headline": "¿Cuál es el mando del primer jugador?",
-          "article": "Para pasar la tarde jugando se podía conectar la Letcool N350JP al televisor. La caja traía dos mandos con cable. ¿Cómo distinguir el del primer jugador? En marzo de 2011, en una conversación sobre una versión modificada del sistema, un propietario japonés compartió un truco. Pulsabas Start y Select a la vez en uno de los mandos. Si aparecía el menú de ajustes, habías acertado."
+          "article": "Para pasar la tarde jugando se podía conectar la Letcool N350JP al televisor. La caja traía dos mandos con cable. ¿Cómo distinguir el del primer jugador? En marzo de 2011, en una conversación sobre una versión modificada del sistema, un propietario compartió un truco en un foro japonés. Pulsabas Start y Select a la vez en uno de los mandos. Si aparecía el menú de ajustes, habías acertado."
         },
         "pt-BR": {
           "headline": "Qual é o controle do primeiro jogador?",
@@ -5376,58 +5376,58 @@
           ],
           "copy": {
             "en": {
-              "heading": "What the player knew about games",
+              "heading": "What the media player did for games",
               "paragraphs": [
-                "Taiwan’s Sunplus designed the SPMP8000 chip for portable media players. An ARM processor worked alongside a second processor for signals such as sound. In a 2011 study Tang Xinyuan credited the Beijing company Sunnorth with software for tasks including video playback and taking pictures. By then Sunplus had transferred its portable player line to Generalplus.",
+                "Taiwan’s Sunplus mMedia designed the SPMP8000 chip for portable media players. An ARM9 processor worked alongside a second processor for signals such as sound. In a 2011 study Tang Xinyuan credited the Beijing company Sunnorth with software for tasks including video playback and taking pictures. By then Generalplus had taken over the portable player line from Sunplus mMedia.",
                 "Devices built around the chip could also run games written for them. These arrived as files ending in .bin, with a format called NGame1.0. Programs could ask the system to draw moving figures, read buttons and play music. The built-in emulators for older consoles had their own set of services."
               ]
             },
             "ru": {
               "heading": "Как плеер рисовал и играл",
               "paragraphs": [
-                "Тайваньская компания Sunplus разработала микросхему SPMP8000 для портативных медиаплееров. Рядом с процессором ARM работал ещё один, для обработки сигналов, в том числе звуковых. Автор исследования 2011 года Тан Синьюань пишет, что программы для воспроизведения видео, фотосъёмки и других нужд готовила пекинская компания Sunnorth. К тому времени Sunplus уже передала направление портативных плееров фирме Generalplus.",
+                "Тайваньская компания Sunplus mMedia разработала микросхему SPMP8000 для портативных медиаплееров. Наряду с ARM9 в ней был ещё один процессор. Он обрабатывал сигналы, в том числе звуковые. Автор исследования 2011 года Тан Синьюань пишет, что программы для воспроизведения видео, фотосъёмки и других нужд готовила пекинская компания Sunnorth. К тому времени линейка портативных плееров Sunplus mMedia уже перешла к Generalplus.",
                 "На устройствах с этой микросхемой можно было запускать игры, написанные специально для них. Их распространяли в файлах с расширением .bin в формате NGame1.0. Программа могла попросить систему нарисовать движущиеся фигурки, узнать, какие кнопки нажаты, сыграть мелодию. Для встроенных эмуляторов старых приставок в системе был свой набор команд."
               ]
             },
             "es": {
               "heading": "Lo que el reproductor sabía hacer por los juegos",
               "paragraphs": [
-                "La empresa taiwanesa Sunplus diseñó el chip SPMP8000 para reproductores multimedia portátiles. Junto al procesador ARM trabajaba otro que trataba señales como el sonido. En un estudio de 2011, Tang Xinyuan atribuyó a la empresa pequinesa Sunnorth programas para reproducir vídeos, sacar fotos y realizar otras tareas. Para entonces Sunplus ya había traspasado su línea de reproductores portátiles a Generalplus.",
+                "La empresa taiwanesa Sunplus mMedia diseñó el chip SPMP8000 para reproductores multimedia portátiles. Junto al procesador ARM9 trabajaba otro que trataba señales como el sonido. En un estudio de 2011, Tang Xinyuan atribuyó a la empresa pequinesa Sunnorth programas para reproducir vídeos, sacar fotos y realizar otras tareas. Para entonces Generalplus ya se había hecho cargo de la línea de reproductores portátiles de Sunplus mMedia.",
                 "Los dispositivos con este chip también ejecutaban juegos escritos para ellos. Se distribuían en archivos con extensión .bin y formato NGame1.0. El programa podía pedirle al sistema que dibujara figuras en movimiento, detectara qué botones se pulsaban o tocara una melodía. Los emuladores incorporados de consolas antiguas disponían de sus propias funciones."
               ]
             },
             "pt-BR": {
               "heading": "O que o aparelho fazia pelos jogos",
               "paragraphs": [
-                "A empresa taiwanesa Sunplus projetou o chip SPMP8000 para reprodutores multimídia portáteis. Ao lado do processador ARM trabalhava outro que processava sinais como o som. Em um estudo de 2011, Tang Xinyuan atribuiu à empresa Sunnorth, de Pequim, os programas para reproduzir vídeos, tirar fotos e realizar outras tarefas. Àquela altura, a Sunplus já havia transferido sua linha de reprodutores portáteis para a Generalplus.",
+                "A empresa taiwanesa Sunplus mMedia projetou o chip SPMP8000 para reprodutores multimídia portáteis. Ao lado do processador ARM9 trabalhava outro que processava sinais como o som. Em um estudo de 2011, Tang Xinyuan atribuiu à empresa Sunnorth, de Pequim, os programas para reproduzir vídeos, tirar fotos e realizar outras tarefas. Àquela altura, a linha de reprodutores portáteis da Sunplus mMedia já havia passado para a Generalplus.",
                 "Os aparelhos com esse chip também rodavam jogos escritos para eles. Vinham em arquivos com extensão .bin no formato NGame1.0. O programa podia pedir ao sistema que desenhasse figuras em movimento, identificasse os botões apertados ou tocasse uma música. Os emuladores de consoles antigos que vinham no aparelho tinham seu próprio conjunto de funções."
               ]
             },
             "fr": {
               "heading": "Ce que le baladeur savait faire pour les jeux",
               "paragraphs": [
-                "La société taïwanaise Sunplus a conçu la puce SPMP8000 pour les baladeurs multimédias. Aux côtés du processeur ARM, un second processeur traitait des signaux comme le son. Dans une étude de 2011, Tang Xinyuan attribue à la société pékinoise Sunnorth des logiciels de lecture vidéo et de prise de vues, entre autres. Sunplus avait alors déjà transféré sa gamme de baladeurs à Generalplus.",
+                "La société taïwanaise Sunplus mMedia a conçu la puce SPMP8000 pour les baladeurs multimédias. Aux côtés du processeur ARM9, un second processeur traitait des signaux comme le son. Dans une étude de 2011, Tang Xinyuan attribue à la société pékinoise Sunnorth des logiciels de lecture vidéo et de prise de vues, entre autres. Generalplus avait alors déjà repris la gamme de baladeurs de Sunplus mMedia.",
                 "Les appareils équipés de cette puce faisaient aussi tourner des jeux écrits à leur intention. Ils circulaient sous forme de fichiers d’extension .bin au format NGame1.0. Un programme pouvait demander au système de dessiner des personnages en mouvement, de lire l’état des boutons ou de jouer de la musique. Les émulateurs de consoles anciennes intégrés disposaient de leurs propres fonctions."
               ]
             },
             "de": {
               "heading": "Was der Player für Spiele tun konnte",
               "paragraphs": [
-                "Die taiwanische Firma Sunplus entwickelte den Chip SPMP8000 für tragbare Mediaplayer. Neben dem ARM-Prozessor arbeitete ein zweiter Prozessor, der etwa Tonsignale verarbeitete. Tang Xinyuan schrieb 2011 in einer Studie, dass die Pekinger Firma Sunnorth unter anderem die Programme zur Videowiedergabe und zum Fotografieren entwickelte. Zu diesem Zeitpunkt hatte Sunplus den Geschäftsbereich für tragbare Player bereits an Generalplus abgegeben.",
+                "Die taiwanische Firma Sunplus mMedia entwickelte den Chip SPMP8000 für tragbare Mediaplayer. Neben dem ARM9-Prozessor arbeitete ein zweiter Prozessor, der etwa Tonsignale verarbeitete. Tang Xinyuan schrieb 2011 in einer Studie, dass die Pekinger Firma Sunnorth unter anderem die Programme zur Videowiedergabe und zum Fotografieren entwickelte. Zu diesem Zeitpunkt hatte Generalplus bereits die Produktlinie der tragbaren Player von Sunplus mMedia übernommen.",
                 "Auf Geräten mit diesem Chip liefen auch eigens dafür geschriebene Spiele. Sie kamen als Dateien mit der Endung .bin im Format NGame1.0. Ein Programm konnte das System auffordern, bewegte Figuren zu zeichnen, Tasten abzufragen oder Musik abzuspielen. Die eingebauten Emulatoren älterer Konsolen verfügten über eigene Funktionen."
               ]
             },
             "ja": {
-              "heading": "プレーヤーがゲームにできること",
+              "heading": "ゲームを支えるプレーヤーの機能",
               "paragraphs": [
-                "台湾のサンプラスが携帯メディアプレーヤー向けに設計したのが SPMP8000 というチップだ。ARM プロセッサーのほかに、音声などの信号を処理するプロセッサーを備える。湯新元が2011年にまとめた研究によると、動画再生や写真撮影などのソフトを手がけたのは北京の北陽電子だ。この頃には、サンプラスの携帯プレーヤーの製品ラインはすでにジェネラルプラスに移っていた。",
+                "台湾の Sunplus mMedia が携帯メディアプレーヤー向けに設計したのが SPMP8000 というチップだ。ARM9 プロセッサーのほかに、音声などの信号を処理するプロセッサーを備える。湯新元が2011年にまとめた研究によると、動画再生や写真撮影などのソフトを手がけたのは北京の北陽電子だ。この頃には、Sunplus mMedia の携帯プレーヤーの製品ラインはすでにジェネラルプラスに移っていた。",
                 "このチップを使った機器には専用のゲームもあった。NGame1.0 形式のファイルで、拡張子は .bin。プログラムはシステムに頼んで、動くキャラクターを描いたり、ボタンの状態を調べたり、音楽を鳴らしたりできた。内蔵の旧型ゲーム機用エミュレーターには別の機能が用意されていた。"
               ]
             },
             "zh-CN": {
               "heading": "播放器能帮游戏做些什么",
               "paragraphs": [
-                "台湾凌阳为便携式多媒体播放器设计了 SPMP8000 芯片。里面除了 ARM 处理器，还有一个处理声音等信号的处理器。汤新元在 2011 年的硕士论文中提到，视频播放、拍照等应用软件由北京北阳电子开发。当时凌阳已经把便携式播放器产品线转给了 Generalplus。",
+                "台湾凌阳多媒体为便携式多媒体播放器设计了 SPMP8000 芯片。里面除了 ARM9 处理器，还有一个处理声音等信号的处理器。汤新元在 2011 年的硕士论文中提到，视频播放、拍照等应用软件由北京北阳电子开发。当时母公司凌阳已经把凌阳多媒体的便携式播放器产品线转给了 Generalplus。",
                 "采用这款芯片的设备也能玩专门为它们写的游戏。游戏文件的扩展名是 .bin，用的是 NGame1.0 格式。程序可以请系统画出移动的人物、读取按键状态、播放音乐。机内用来模拟老游戏机的程序另有一套接口。"
               ]
             }
@@ -5522,14 +5522,14 @@
               "heading": "The missing rectangle",
               "paragraphs": [
                 "A programmer known as uli documented how to write software for the chip. He described a test that asked the system to draw three rectangles. Usually only two appeared. He suggested trying the drawing tools that the console emulators used.",
-                "In November 2012 he released his port of xrick. Up made the adventurer jump or climb. Combined with the action button it fired a shot, while down with the same button placed a bomb. He specified the handheld he had tried it on, a JXD 100. His wife had taken the A1000 on a trip."
+                "In November 2012 he released his port of xrick. Up made the adventurer jump or climb. Combined with the action button it fired a shot, while down with the same button placed a bomb. He had tested that build only on a JXD 100. His wife had taken the A1000 on a trip."
               ]
             },
             "ru": {
               "heading": "Куда делся третий прямоугольник?",
               "paragraphs": [
                 "Программист под псевдонимом uli описал, как писать программы для этой микросхемы. Он рассказал про проверку, при которой система должна была нарисовать три прямоугольника. Обычно на экране появлялись два. Автор советовал попробовать средства для рисования, которыми пользовались эмуляторы приставок.",
-                "В ноябре 2012 года он выпустил свою версию игры xrick. Стрелка вверх заставляла искателя приключений прыгнуть или полезть наверх. Если вместе с ней нажать кнопку действия, герой стрелял, а если нажать вниз с той же кнопкой, ставил бомбу. Автор уточнил, на какой приставке проверил игру. Под рукой оказалась JXD 100. Другую, A1000, жена взяла в поездку."
+                "В ноябре 2012 года он выпустил свою версию игры xrick. Стрелка вверх заставляла искателя приключений прыгнуть или полезть наверх. Если вместе с ней нажать кнопку действия, герой стрелял, а если нажать вниз с той же кнопкой, ставил бомбу. Автор уточнил, что проверил эту версию игры только на JXD 100. Другую, A1000, жена взяла в поездку."
               ]
             },
             "es": {
@@ -5557,7 +5557,7 @@
               "heading": "Das fehlende Rechteck",
               "paragraphs": [
                 "Ein Programmierer namens uli dokumentierte die Softwareentwicklung für den Chip. Er beschrieb einen Test, bei dem das System drei Rechtecke zeichnen sollte. Meist erschienen nur zwei auf dem Display. Er empfahl, die Zeichenwerkzeuge der Konsolenemulatoren auszuprobieren.",
-                "Im November 2012 veröffentlichte er seine Portierung von xrick. Ein Druck nach oben ließ den Abenteurer springen oder klettern. Zusammen mit der Aktionstaste löste er einen Schuss aus, nach unten mit derselben Taste legte man eine Bombe. Der Autor gab genau an, auf welchem Gerät er das Spiel ausprobiert hatte, einem JXD 100. Seine Frau hatte den A1000 auf eine Reise mitgenommen."
+                "Im November 2012 veröffentlichte er seine Portierung von xrick. Ein Druck nach oben ließ den Abenteurer springen oder klettern. Zusammen mit der Aktionstaste löste er einen Schuss aus, nach unten mit derselben Taste legte man eine Bombe. Der Autor schrieb, er habe diese Fassung nur auf einem JXD 100 ausprobiert. Seine Frau hatte den A1000 auf eine Reise mitgenommen."
               ]
             },
             "ja": {
@@ -5600,7 +5600,7 @@
             "ru": {
               "heading": "Телевизор в руках",
               "paragraphs": [
-                "В июле 2010 года издание Engadget заметило Letcool в магазине Etronix за 76 долларов США. У плеера был экран с диагональю 3,5 дюйма на 320 × 240 точек, 4 ГБ памяти, разъём microSD, радиоприёмник и камера. В Малайзии в 2011 году автор блога Royce заплатил за покупку на площадке Lelong 327 ринггитов.",
+                "В июле 2010 года издание Engadget заметило Letcool в магазине Etronix за 76 долларов США. У плеера был экран с диагональю 3,5 дюйма на 320 × 240 точек, 4 ГБ памяти, слот для карты microSD, FM-приёмник и камера. В Малайзии в 2011 году автор блога Royce заплатил за покупку на площадке Lelong 327 ринггитов.",
                 "Участник форума под именем quartercast посмотрел на маленьком экране серию «Прослушки». Изображение показалось ему темноватым, зато видео шло плавно. Больше мешали острые углы корпуса. Упругие кнопки самого плеера ему понравились больше, чем чуть залипавшие кнопки отдельных геймпадов."
               ]
             },
@@ -5635,7 +5635,7 @@
             "ja": {
               "heading": "手のひらのテレビ",
               "paragraphs": [
-                "2010年7月、Engadget が販売店 Etronix で見つけた Letcool の値段は76米ドル。画面は3.5インチで320 × 240画素。4 GB のメモリー、microSD スロット、FM ラジオとカメラもついていた。マレーシアのブロガー Royce は2011年に通販サイト Lelong で327リンギット払ったと記している。",
+                "2010年7月、Engadget が販売店 Etronix で見つけた Letcool の値段は76米ドル。画面は3.5インチで320 × 240画素。4 GB の内蔵ストレージ、microSD スロット、FM ラジオとカメラもついていた。マレーシアのブロガー Royce は2011年に通販サイト Lelong で327リンギット払ったと記している。",
                 "掲示板に quartercast の名で投稿した人は、小さな画面でドラマ『THE WIRE』を1話見た。少し暗く感じたものの、映像は滑らかだった。それよりも筐体の角が手に当たるのが気になった。少し引っかかる外付けコントローラーのボタンより、しっかりした本体のボタンが気に入ったという。"
               ]
             },
@@ -5664,21 +5664,21 @@
               "heading": "Volume on the shoulder",
               "paragraphs": [
                 "For another buyer, gloweyjoey, the big attraction was playing with a friend on TV. Switching games while connected to the television froze the menu. When playing Super Nintendo games, pressing the two shoulder buttons changed the volume.",
-                "In August 2010 a Japanese owner reported that after updating to version 2.0 the buttons finally worked as L and R in Super Famicom games. By December gloweyjoey had installed version 2.1 and was happy with the player at last."
+                "In August 2010 an owner on a Japanese forum reported that after updating to version 2.0 the buttons finally worked as L and R in Super Famicom games. By December gloweyjoey had installed version 2.1 and was happy with the player at last."
               ]
             },
             "ru": {
               "heading": "Громкость под пальцами",
               "paragraphs": [
                 "Другому покупателю, gloweyjoey, хотелось играть вдвоём на телевизоре. Но при попытке сменить игру с подключённым телевизором меню зависало. А в играх для Super Nintendo верхние кнопки регулировали громкость.",
-                "В августе 2010 года японский владелец сообщил, что после обновления до версии 2.0 в играх для Super Famicom эти кнопки наконец заработали как L и R. К декабрю gloweyjoey поставил версию 2.1 и остался доволен своим плеером."
+                "В августе 2010 года владелец плеера сообщил на японском форуме, что после обновления до версии 2.0 в играх для Super Famicom эти кнопки наконец заработали как L и R. К декабрю gloweyjoey поставил версию 2.1 и остался доволен своим плеером."
               ]
             },
             "es": {
               "heading": "El volumen en los botones superiores",
               "paragraphs": [
                 "A otro comprador, gloweyjoey, le atraía sobre todo la posibilidad de jugar con un amigo en el televisor. Si intentaba cambiar de juego con el televisor conectado, el menú se bloqueaba. Y al jugar a títulos de Super Nintendo los botones superiores regulaban el volumen.",
-                "En agosto de 2010 un propietario japonés contó que, tras actualizar a la versión 2.0, esos botones por fin funcionaban como L y R en los juegos de Super Famicom. En diciembre gloweyjoey ya había instalado la versión 2.1 y por fin estaba satisfecho con el reproductor."
+                "En agosto de 2010 un propietario contó en un foro japonés que, tras actualizar a la versión 2.0, esos botones por fin funcionaban como L y R en los juegos de Super Famicom. En diciembre gloweyjoey ya había instalado la versión 2.1 y por fin estaba satisfecho con el reproductor."
               ]
             },
             "pt-BR": {
@@ -5692,14 +5692,14 @@
               "heading": "Le volume sur les gâchettes",
               "paragraphs": [
                 "Un autre acheteur, gloweyjoey, tenait surtout à jouer à deux sur le téléviseur. Or le menu se figeait lorsqu’il essayait de changer de jeu pendant que le câble vidéo était branché. Dans les jeux Super Nintendo, les gâchettes réglaient le volume.",
-                "En août 2010, un utilisateur japonais rapportait qu’après la mise à jour 2.0 les gâchettes remplissaient enfin les fonctions L et R dans les jeux Super Famicom. En décembre, gloweyjoey avait installé la version 2.1 et se disait enfin satisfait du baladeur."
+                "En août 2010, un utilisateur rapportait sur un forum japonais qu’après la mise à jour 2.0 les gâchettes remplissaient enfin les fonctions L et R dans les jeux Super Famicom. En décembre, gloweyjoey avait installé la version 2.1 et se disait enfin satisfait du baladeur."
               ]
             },
             "de": {
               "heading": "Lautstärke auf den Schultertasten",
               "paragraphs": [
                 "Einem anderen Käufer, gloweyjoey, ging es vor allem darum, zu zweit am Fernseher zu spielen. Beim Spielwechsel mit angeschlossenem Fernseher fror aber das Menü ein. Und in Super-Nintendo-Spielen regelten die Schultertasten die Lautstärke.",
-                "Im August 2010 berichtete ein Besitzer in Japan, dass die Tasten nach dem Update auf Version 2.0 in Super-Famicom-Spielen endlich als L und R funktionierten. Im Dezember hatte gloweyjoey Version 2.1 installiert und war mit seinem Player endlich zufrieden."
+                "Im August 2010 berichtete ein Besitzer in einem japanischen Forum, dass die Tasten nach dem Update auf Version 2.0 in Super-Famicom-Spielen endlich als L und R funktionierten. Im Dezember hatte gloweyjoey Version 2.1 installiert und war mit seinem Player endlich zufrieden."
               ]
             },
             "ja": {
@@ -5713,7 +5713,7 @@
               "heading": "一按肩键，音量变了",
               "paragraphs": [
                 "另一位买家 gloweyjoey 看中的就是能接电视两个人一起玩。可接着电视换游戏，菜单就会卡住。玩超级任天堂的游戏时，按机身上的两个肩键，变的却是音量。",
-                "2010 年 8 月，日本一位机主发帖说，升级到 2.0 版以后，玩超级任天堂的游戏终于能用上 L、R 键了。到了 12 月，gloweyjoey 也装上了 2.1 版，这才对自己的播放器满意了。"
+                "2010 年 8 月，日本论坛上一位机主发帖说，升级到 2.0 版以后，玩超级任天堂的游戏终于能用上 L、R 键了。到了 12 月，gloweyjoey 也装上了 2.1 版，这才对自己的播放器满意了。"
               ]
             }
           }

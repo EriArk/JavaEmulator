@@ -233,3 +233,7 @@ Revisited fifteen histories in ten languages. Sky-mobi counted requests to downl
 ## 2026-12-20 · 13:26 UTC · One player’s score and another’s doubts
 
 Thirteen more articles checked in ten languages. Attribute the disputed BrickBreaker score to the player who claimed it. Separate WAP access from the SMS charge for extra levels. Restore the dock in the R-Zone manual and the difference between an unlock code and a character on Game.com. In the A330 instructions, count the downward presses separately from A.
+
+## 2026-12-20 · 13:31 UTC · What did the player choose?
+
+Checked twelve more histories in ten languages. Separate the difficulty settings in Catcher Fields from guesses, Star network sessions from the extra HTTP session, and the colour depth of Flash Lite from the player version. Narrowed the scope of the paddle and cartridge examples to the documented tests.
