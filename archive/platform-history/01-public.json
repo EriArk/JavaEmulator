@@ -260,7 +260,7 @@
               "heading": "De Gorbouchka à la Lune",
               "paragraphs": [
                 "Nikolaï Klimtchouk se rappelait le jour où il avait acheté son Nokia équipé de Java. Le 15 juin 2002, il était reparti du marché moscovite de Gorbouchka avec un 6310i. Il s’était aussitôt mis en tête de simuler un alunissage. Sur ce téléphone, Java ne calculait qu’en nombres entiers. Klimtchouk a donc écrit son propre code pour traiter les fractions. De mémoire, la version monochrome de MoonLight est sortie vers septembre.",
-                "Un collègue voulait un plan du métro de Moscou. Lui voulait lire des livres sur son téléphone. Bientôt, un plan et une liseuse ont rejoint le jeu Moscowpoly à son catalogue. En janvier 2004, il a raconté à PocketGames que ses ventes restaient très modestes sur des sites comme Handango et Nokia Software Market. Il n’était pas parvenu à faire distribuer ses programmes par les opérateurs. Il guettait déjà l’arrivée du 6230."
+                "Un collègue voulait un plan du métro de Moscou. Lui voulait lire des livres sur son téléphone. Bientôt, un plan et une application de lecture ont rejoint le jeu Moscowpoly à son catalogue. En janvier 2004, il a raconté à PocketGames que ses ventes restaient très modestes sur des sites comme Handango et Nokia Software Market. Il n’était pas parvenu à faire distribuer ses programmes par les opérateurs. Il guettait déjà l’arrivée du 6230."
               ]
             },
             "de": {
@@ -307,10 +307,10 @@
               ]
             },
             "ru": {
-              "heading": "Что случится, если кто-нибудь позвонит",
+              "heading": "Что случится, если кто-нибудь позвонит?",
               "paragraphs": [
                 "Мобильную версию Java тогда называли J2ME. Позже компания Sun дала ей имя Java ME. В числе тех, кто составлял общие правила для телефонов под названием MIDP 2.0, были Motorola, Sun и Nokia. В ноябре 2002 года правила опубликовали. Теперь разработчик мог проверить, какие клавиши зажаты, оживить персонажа сменой кадров и узнать, столкнулся ли он с препятствием.",
-                "На телефонах с прежней версией MIDP 1.0 даже входящий звонок посреди игры мог вызвать разную реакцию. А когда игрок добирался до таблицы рекордов, у технического директора финской студии Sumea Мики Тамменкоски возникала другая задача. Чтобы отправить результат на сервер, его команде пришлось освоить шесть разных способов связи с поставщиками игр."
+                "На телефонах с прежней версией MIDP 1.0 даже входящий звонок посреди игры мог вызвать разную реакцию. А когда игрок добирался до таблицы рекордов, у технического директора финской студии Sumea Мики Тамменкоски возникала другая задача. Чтобы отправлять результаты на серверы разных поставщиков, команда уже поддерживала шесть способов передачи счёта."
               ]
             },
             "es": {
@@ -324,7 +324,7 @@
               "heading": "E se o telefone tocar?",
               "paragraphs": [
                 "A edição de Java para dispositivos móveis era conhecida como J2ME. Mais tarde a Sun passou a chamá-la de Java ME. Motorola, Sun e Nokia ajudaram a elaborar um conjunto de regras comuns para celulares, o perfil MIDP 2.0. Publicado em novembro de 2002, ele permitia verificar quais teclas estavam pressionadas, animar um personagem e detectar colisões.",
-                "Até uma ligação no meio da partida podia provocar reações diferentes em celulares com o perfil anterior, o MIDP 1.0. Ao chegar à tabela de recordes, Mika Tammenkoski, diretor técnico do estúdio finlandês Sumea, tinha outro problema. A equipe já precisava lidar com seis maneiras diferentes de enviar a pontuação aos servidores dos fornecedores."
+                "Até uma ligação no meio da partida podia provocar reações diferentes em celulares com o perfil anterior, o MIDP 1.0. Quando o jogador chegava à tabela de recordes, surgia outro problema para Mika Tammenkoski, diretor técnico do estúdio finlandês Sumea. A equipe já precisava lidar com seis maneiras diferentes de enviar a pontuação aos servidores dos fornecedores."
               ]
             },
             "fr": {
@@ -379,7 +379,7 @@
             "ru": {
               "heading": "Два файла на каждую версию",
               "paragraphs": [
-                "Даже в инструкции к игре Yoyo Fighter студия Sumea оставляла пропуски. В них можно было подставить один набор клавиш для Nokia 7210, другой для Nokia 3650. Ради экономии места в каждую версию включали текст только на одном языке.",
+                "Даже в инструкции к игре Yoyo Fighter студия Sumea оставляла пропуски. В них можно было подставить названия клавиш для Nokia 7210 или для Nokia 3650. Ради экономии места в каждую версию включали текст только на одном языке.",
                 "В декабре 2003 года Тамменкоски привёл пример. Чтобы выпустить одну игру для одиннадцати типов телефонов на восьми языках, в Sumea пришлось бы подготовить 88 версий и целых 176 файлов. В архиве JAR лежала сама программа со всеми её материалами. По маленькому текстовому файлу JAD телефон мог узнать, что за игру ему предлагают, ещё до загрузки архива."
               ]
             },
@@ -472,7 +472,7 @@
             "fr": {
               "heading": "Trois jeux pour le bureau",
               "paragraphs": [
-                "Nokia a commencé à livrer le 6230 au premier trimestre 2004. Sur ce modèle destiné aux professionnels, un liseré argenté encadrait la colonne centrale du clavier. En testant la version russe pour MForum, Roman Soubbotine se trompait parfois de direction sur la touche à cinq positions, juste au-dessus. En revanche, il lui suffisait d’appuyer au centre pour valider sans déplacer le doigt.",
+                "Nokia a commencé à livrer le 6230 au premier trimestre 2004. Sur ce modèle destiné aux professionnels, un liseré argenté encadrait la colonne centrale du clavier. En testant la version russe pour MForum, Roman Soubbotine trouvait parfois imprécise la touche à cinq positions, juste au-dessus. En revanche, il lui suffisait d’appuyer au centre pour valider sans déplacer le doigt.",
                 "L’écran carré affichait 128 pixels de côté et 65 536 couleurs. Parmi les trois jeux de l’appareil de prêt, un jeu de course, Chess Puzzle et Golf, ce dernier avait la préférence de la rédaction. Le compteur indiquait environ 2,5 Mo pour les logiciels Java. Dans un autre essai, iXBT relevait une limite de 128 Ko par application. Le 6230 prenait en charge MIDP 2.0."
               ]
             },
@@ -612,7 +612,7 @@
           "article": "Dos quatro jogos anunciados em Taiwan para o Sony Ericsson T610, só um rodava em Java. Era Q*bert. O vinte e um, o cinco em linha e o minigolfe usavam outro sistema, o Mophun. Quem consultasse a lista da operadora sueca Comviq em dezembro de 2003 dificilmente descobriria isso. O T610 aparecia na seção de Java. Para o Mophun, a Comviq citava outros dois modelos da Sony Ericsson, o T300 e o T310."
         },
         "ru": {
-          "headline": "Какая из игр работала на Java",
+          "headline": "Какая из игр работала на Java?",
           "article": "Из четырёх игр, с которыми Sony Ericsson собиралась продавать T610 на Тайване, на Java работала одна. Это была Q*bert. Блэкджек, пять в ряд и мини-гольф запускала другая система, Mophun. По списку шведского оператора Comviq за декабрь 2003 года об этом было трудно догадаться. T610 стоял в разделе Java. В строке Mophun значились две другие модели Sony Ericsson, T300 и T310."
         },
         "fr": {
@@ -681,7 +681,7 @@
           "Sony Ericsson y los dos sistemas",
           "El precio previsto por Hartley",
           "El primer juego de Hartley",
-          "Seis avances del T300",
+          "Seis juegos sobre una imagen del T300",
           "Herramientas y certificación",
           "Cuatro pilotos por GPRS",
           "El diseño de Ahlgren en Lund",
@@ -695,7 +695,7 @@
           "Os dois sistemas segundo a Sony Ericsson",
           "A estimativa de Hartley",
           "O primeiro jogo de Hartley",
-          "Seis prévias no T300",
+          "Seis jogos sobre uma imagem do T300",
           "Ferramentas e certificação",
           "Quatro pilotos na rede GPRS",
           "O projeto de Ahlgren em Lund",
@@ -709,7 +709,7 @@
           "Les deux systèmes selon Sony Ericsson",
           "Le prix estimé par Hartley",
           "Le premier jeu de Hartley",
-          "Six aperçus sur le T300",
+          "Six jeux sur une image du T300",
           "Outils et certification",
           "Quatre pilotes en GPRS",
           "Le travail d’Ahlgren à Lund",
@@ -723,7 +723,7 @@
           "Sony Ericsson zu beiden Systemen",
           "Hartleys Preisschätzung",
           "Hartleys erstes Spiel",
-          "Sechs Spiele vor dem T300",
+          "Sechs Spiele vor einem Bild des T300",
           "Werkzeuge und Zertifizierung",
           "Vier Fahrer über GPRS",
           "Ahlgrens Entwurf in Lund",
@@ -866,7 +866,7 @@
             "ru": {
               "heading": "Подпись для телефона",
               "paragraphs": [
-                "Mophun была программой в телефоне, которая запускала игры. В техническом описании модели Z600 компания Sony Ericsson объясняла, как в одной игре уживались два набора картинок, цветные и в оттенках серого. Игра могла узнать у телефона, что умеет его экран, и загрузить только нужный набор.",
+                "Mophun была программой в телефоне, которая запускала игры. В техническом описании модели Z600 компания Sony Ericsson объясняла, как в одной игре уживались два набора картинок, один в цвете, другой в оттенках серого. Игра могла узнать у телефона, что умеет его экран, и загрузить только нужный набор.",
                 "Разработчик бесплатно скачивал инструменты, писал игру на C, C++ или ассемблере и проверял её на компьютере. Чтобы запустить игру на телефоне, нужно было отправить её в Synergenix на проверку и получить цифровую подпись. В 2002 году компания называла ориентировочную цену игры в четыре евро. По прикидке Хартли, с каждой продажи программист мог получить около полутора евро."
               ]
             },
@@ -1075,7 +1075,7 @@
               ]
             },
             "ru": {
-              "heading": "Один телефон или два",
+              "heading": "Один телефон или два?",
               "paragraphs": [
                 "На телефоне, который в марте испытывал Эльдар Муртазин, в игре DeepAbyss нужно было искать кристаллы в лабиринте. В FiveStones и Minigolf можно было сыграть вдвоём на одном аппарате. Муртазин попробовал и беспроводную игру между двумя телефонами. Так, по его словам, играть было куда увлекательнее.",
                 "В сентябре автор блога Caboose, подписавшийся Кевином, обменял старый телефон в магазине Orange в Кембридже. Через неделю он написал, что с крохотным джойстиком трудно управляться, а в Minigolf ему было ужасно скучно. Из звуков нового телефона ему особенно понравился звонок старого."
@@ -1164,7 +1164,7 @@
         },
         "es": {
           "headline": "Tres oportunidades para vender limonada",
-          "article": "Con la oferta Try&Buy de Nokia se podía abrir un programa tres veces antes de decidir si merecía la pena pagarlo. En Europa y África, el 6600 venía con una tarjeta de memoria de 32 MB. La selección dependía del lugar de compra. En noviembre de 2003, la revista polaca GSMONLINE.PL encontró un diccionario, un mapa de Europa occidental y la oportunidad de montar un puesto de limonada. Activar Lemonade Tycoon costaba 15,90 euros."
+          "article": "Con la oferta Try&Buy de Nokia se podía abrir un programa tres veces antes de decidir si merecía la pena pagarlo. En Europa y África, el 6600 venía con una tarjeta de memoria de 32 MB. La selección dependía del lugar de compra. En noviembre de 2003, el sitio web polaco GSMONLINE.PL encontró un diccionario, un mapa de Europa occidental y la oportunidad de montar un puesto de limonada. Activar Lemonade Tycoon costaba 15,90 euros."
         },
         "pt-BR": {
           "headline": "Três chances de vender limonada",
@@ -1315,12 +1315,12 @@
           "ポーランドのレモネードの値段",
           "市場ごとの試用条件",
           "カードの『Pinball』",
-          "マイヤーズと愛用の6600",
+          "マイヤーズが使っていた6600",
           "シンビアンの提携各社",
           "アプリの切り替えと導入",
           "グリヴィツェの作品一覧",
           "『Sky Force』の描画",
-          "ヴィシンスキと機種転換",
+          "ヴィシンスキが語る開発先の変化",
           "ノキアの買収手続き",
           "Windows Phoneへの移行計画",
           "スミスの親指テスト",
@@ -1381,7 +1381,7 @@
             "ru": {
               "heading": "Ответ Майерса",
               "paragraphs": [
-                "В июле 2004 года издание The Register опубликовало интервью с Колли Майерсом. Журналист спросил, сколько приложений для Symbian работает на его Nokia 6600. Ни одного, ответил Майерс. По его мнению, люди охотнее заплатят за услуги, которые можно получить по телефону, чем за программы для конкретной операционной системы.",
+                "В июле 2004 года издание The Register опубликовало интервью с Колли Майерсом. Журналист спросил, сколько приложений для Symbian работает на его Nokia 6600. «Ни одного», — ответил Майерс. По его мнению, люди охотнее заплатят за услуги, которые можно получить по телефону, чем за программы для конкретной операционной системы.",
                 "В компании Psion Майерс сам руководил группой, которая писала ядро этой системы. Прежде он работал с большими вычислительными машинами и мечтал о системе такого же класса для компьютера, который умещается на ладони. 24 июня 1998 года Psion, Nokia и Ericsson объявили о создании совместного предприятия Symbian. За основу взяли EPOC, систему карманных компьютеров Psion. Позже к партнёрам собиралась присоединиться Motorola."
               ]
             },
@@ -1453,7 +1453,7 @@
               "heading": "Удерживайте клавишу меню",
               "paragraphs": [
                 "На Nokia 6600 за открытыми программами следила Symbian OS 7.0s. Чтобы увидеть их список, в интерфейсе Nokia Series 60 достаточно было удерживать клавишу меню. Выбираешь значок и возвращаешься в нужную программу. Если свободной памяти оставалось мало, телефон мог сам закрыть некоторые приложения.",
-                "Игру можно было получить по Bluetooth, найти во вложении к письму или с компьютера положить в папку Installs через Nokia PC Suite. Устанавливал программы один диспетчер. Если игру написали для Symbian, ему нужен был файл с расширением .sis, а если на Java — архив .jar."
+                "Игру можно было получить по Bluetooth, найти во вложении к письму или с компьютера положить в папку Installs через Nokia PC Suite. Установкой обоих типов программ занимался один диспетчер приложений. Если игру написали для Symbian, ему нужен был файл с расширением .sis, а если на Java — архив .jar."
               ]
             },
             "es": {
@@ -1554,7 +1554,7 @@
             "de": {
               "heading": "Regen über dem winzigen Schlachtfeld",
               "paragraphs": [
-                "Um 2004 wechselte das polnische Studio Infinite Dreams von der Entwicklung für den Game Boy Advance zu Smartphones, erinnerte sich Marek Wyszyński. In jenem Jahr veröffentlichte das Team aus Gliwice Sky Force für Symbian. Auf sieben Ebenen konnte man seine Waffen aufrüsten, während Wolken und Regen über das Schlachtfeld zogen. Über dem flachen Hintergrund zeichnete das Spiel dreidimensionale Objekte mit Texturen.",
+                "Um 2004 wechselte das polnische Studio Infinite Dreams von der Entwicklung für den Game Boy Advance zu Smartphones, erinnerte sich Marek Wyszyński. In jenem Jahr veröffentlichte das Team aus Gliwice Sky Force für Symbian. In sieben Spielabschnitten konnte man seine Waffen aufrüsten, während Wolken und Regen über das Schlachtfeld zogen. Über dem flachen Hintergrund zeichnete das Spiel dreidimensionale Objekte mit Texturen.",
                 "2005 folgte Super Miners, 2006 K-Rally. Im Dezember 2008 schloss Nokia sein Übernahmeangebot für Symbian ab. Im Februar 2011 kündigte Nokia an, Windows Phone zur wichtigsten Plattform seiner Smartphones machen zu wollen. Als Wyszyński im Herbst auf die Anfänge des Studios auf dem iPhone zurückblickte, war der erste Titel ein alter Bekannter. Es war eine Umsetzung von Sky Force."
               ]
             },
@@ -1562,7 +1562,7 @@
               "heading": "小さな戦場に降る雨",
               "paragraphs": [
                 "マレク・ヴィシンスキによると、ポーランドの開発会社Infinite Dreamsがゲームボーイアドバンスからスマートフォンに軸足を移したのは2004年ごろ。グリヴィツェのチームはその年、Symbian用の『Sky Force』を発売した。全7ステージで武装を強化していく。戦場には雲が流れ、雨が降る。平面の背景に、テクスチャーを貼った立体を重ねて描いていた。",
-                "2005年に『Super Miners』、2006年に『K-Rally』が続いた。2008年12月にノキアはシンビアンの買収手続きを終え、2011年2月にはスマートフォンの主力をWindows Phoneに移す計画を発表した。その年の秋、ヴィシンスキが明かした同社初のiPhone向けゲームは、おなじみの『Sky Force』の移植版だった。"
+                "2005年に『Super Miners』、2006年に『K-Rally』が続いた。2008年12月にノキアはシンビアンの買収手続きを終え、2011年2月にはスマートフォンの主力をWindows Phoneに移す計画を発表した。その年の秋、ヴィシンスキはInfinite Dreams初のiPhone向けゲームについて語った。おなじみの『Sky Force』の移植版だった。"
               ]
             },
             "zh-CN": {
@@ -1668,7 +1668,7 @@
               "heading": "The cost of keeping cool",
               "paragraphs": [
                 "In Nokia’s Finnish announcement, Pinball got one sentence after the description of a map service. In Poland the same business phone offered a business of your own. The place to buy an activation code was Nokia Software Market.",
-                "In the Series 60 edition of Lemonade Tycoon that Ewan Spence reviewed the next spring, ice chilled the drink and weakened it. Spence suggested keeping the recipe steady while trying different prices. He never needed the number shortcuts. A little table outside the house would get you started. A spot on the beach cost a hundred dollars a day in rent.",
+                "In the Series 60 edition of Lemonade Tycoon that Ewan Spence reviewed the next spring, ice chilled the drink and weakened it. Spence suggested keeping the recipe steady while trying different prices. He never used the number shortcuts. A little table outside the house would get you started. A spot on the beach cost a hundred dollars a day in rent.",
                 "Under the Polish test a reader called adam had already done a calculation in real money. He reckoned sixteen euros came to 64 złoty and wondered why, after paying so much for the phone, he had to pay again for the software."
               ]
             },
@@ -1676,7 +1676,7 @@
               "heading": "Цена прохлады",
               "paragraphs": [
                 "В финском анонсе Nokia пинболу досталась одна фраза сразу после описания навигационной службы. В Польше в придачу к пинболу владельцу делового телефона предлагали открыть собственное дело. Коды активации продавались на сайте Nokia Software Market.",
-                "В версии Lemonade Tycoon для Series 60, которую следующей весной испытал Юэн Спенс, лёд охлаждал напиток, но разбавлял его. Спенс советовал для начала оставить рецепт в покое и поэкспериментировать с ценой. Цифровые клавиши для быстрых команд ему так и не пригодились. Начинали со столика у собственного дома. За место на пляже приходилось отдавать по сто игровых долларов в день.",
+                "В версии Lemonade Tycoon для Series 60, которую следующей весной испытал Юэн Спенс, лёд охлаждал напиток, но разбавлял его. Спенс советовал для начала оставить рецепт в покое и поэкспериментировать с ценой. Сам Спенс ни разу не воспользовался быстрыми командами на цифровых клавишах. Начинали со столика у собственного дома. За место на пляже приходилось отдавать по сто игровых долларов в день.",
                 "А под польским обзором читатель с ником adam уже подсчитал расходы в настоящих деньгах. Шестнадцать евро он прикинул в 64 злотых и возмутился. Столько заплатить за телефон и ещё доплачивать за программы?"
               ]
             },
@@ -1684,7 +1684,7 @@
               "heading": "El precio de un refresco",
               "paragraphs": [
                 "En el anuncio finlandés de Nokia, Pinball ocupaba una frase después de la descripción de un servicio de mapas. En Polonia, aquel móvil para profesionales permitía además montar un negocio propio. El código de activación se compraba en Nokia Software Market.",
-                "En la versión de Lemonade Tycoon para Series 60 que probó Ewan Spence la primavera siguiente, el hielo enfriaba la bebida y la aguaba. Spence recomendaba mantener la receta y probar distintos precios. Nunca necesitó los atajos del teclado numérico. Bastaba una mesita delante de casa para empezar. Alquilar un puesto en la playa costaba cien dólares al día dentro del juego.",
+                "En la versión de Lemonade Tycoon para Series 60 que probó Ewan Spence la primavera siguiente, el hielo enfriaba la bebida y la aguaba. Spence recomendaba mantener la receta y probar distintos precios. Nunca usó los atajos del teclado numérico. Bastaba una mesita delante de casa para empezar. Alquilar un puesto en la playa costaba cien dólares al día dentro del juego.",
                 "En los comentarios de la prueba polaca, un lector llamado adam ya había hecho sus cuentas en dinero real. Dieciséis euros, calculaba, eran 64 eslotis. ¿Después de pagar tanto por el móvil había que volver a pagar por los programas?"
               ]
             },
@@ -1692,7 +1692,7 @@
               "heading": "Quanto custa refrescar a bebida",
               "paragraphs": [
                 "No anúncio finlandês da Nokia, Pinball ganhou uma frase logo depois da descrição de um serviço de mapas. Na Polônia, o celular para negócios também oferecia a chance de abrir um negócio próprio. O código de ativação era vendido no Nokia Software Market.",
-                "Na edição de Lemonade Tycoon para Series 60 que Ewan Spence testou em abril de 2004, o gelo esfriava a bebida e a deixava aguada. Spence sugeriu manter a receita e experimentar preços diferentes. Ele nem precisou dos atalhos do teclado numérico. Para começar, bastava uma mesinha na frente de casa. Alugar um ponto na praia custava cem dólares por dia no jogo.",
+                "Na edição de Lemonade Tycoon para Series 60 que Ewan Spence testou em abril de 2004, o gelo esfriava a bebida e a deixava aguada. Spence sugeriu manter a receita e experimentar preços diferentes. Ele nunca usou os atalhos do teclado numérico. Para começar, bastava uma mesinha na frente de casa. Alugar um ponto na praia custava cem dólares por dia no jogo.",
                 "Nos comentários do teste polonês, um leitor que assinava como adam já tinha feito as contas em dinheiro de verdade. Dezesseis euros davam uns 64 zlotys. Depois de pagar tanto pelo celular, ainda era preciso pagar pelos programas?"
               ]
             },
@@ -1708,7 +1708,7 @@
               "heading": "Was die Kühlung kostet",
               "paragraphs": [
                 "In Nokias finnischer Mitteilung bekam Pinball einen Satz im Anschluss an einen Kartendienst. In Polen bot das Geschäftshandy auch die Gelegenheit, selbst ins Geschäft einzusteigen. Den Freischaltcode gab es im Nokia Software Market.",
-                "In der Series-60-Fassung von Lemonade Tycoon, die Ewan Spence im folgenden Frühjahr testete, kühlten Eiswürfel das Getränk und verwässerten es zugleich. Spence empfahl, das Rezept zunächst gleich zu lassen und mit den Preisen zu spielen. Die Kurzbefehle auf den Zifferntasten brauchte er nie. Für den Anfang reichte ein Tischchen vor dem Haus. Ein Platz am Strand kostete im Spiel hundert Dollar Miete am Tag.",
+                "In der Series-60-Fassung von Lemonade Tycoon, die Ewan Spence im folgenden Frühjahr testete, kühlten Eiswürfel das Getränk und verwässerten es zugleich. Spence empfahl, das Rezept zunächst gleich zu lassen und mit den Preisen zu spielen. Die Kurzbefehle auf den Zifferntasten nutzte er nie. Für den Anfang reichte ein Tischchen vor dem Haus. Ein Platz am Strand kostete im Spiel hundert Dollar Miete am Tag.",
                 "Unter dem polnischen Test hatte ein Leser namens adam schon mit echtem Geld gerechnet. Sechzehn Euro waren für ihn rund 64 Złoty. Nach dem teuren Telefon sollte er jetzt auch noch die Programme bezahlen?"
               ]
             },
@@ -1768,7 +1768,7 @@
         },
         "es": {
           "headline": "Pasar el móvil o comprar otra tarjeta",
-          "article": "Dos patinadores podían compartir una sola Nokia N-Gage. En el modo Horse Play de Tony Hawk’s Pro Skater hacías un truco y pasabas el móvil a un amigo para que superase tu puntuación en el mismo sitio. Para jugar por Bluetooth cada uno necesitaba su propia tarjeta de juego. Cambiarla en la N-Gage original requería apagar el aparato, deslizar la tapa trasera y sacar la batería. En 2004, la N-Gage QD ya permitía cambiarla sin apagar el teléfono."
+          "article": "Dos aficionados al skate podían compartir una sola Nokia N-Gage. En el modo Horse Play de Tony Hawk’s Pro Skater hacías un truco y pasabas el móvil a un amigo para que superase tu puntuación en el mismo sitio. Para jugar por Bluetooth cada uno necesitaba su propia tarjeta de juego. Cambiarla en la N-Gage original requería apagar el aparato, deslizar la tapa trasera y sacar la batería. En 2004, la N-Gage QD ya permitía cambiarla sin apagar el teléfono."
         },
         "pt-BR": {
           "headline": "Passar o celular ou comprar outro cartão",
@@ -1970,7 +1970,7 @@
               "heading": "Two minutes to paint a skatepark",
               "paragraphs": [
                 "The N-Gage edition of Tony Hawk’s Pro Skater was the work of Ideaworks3D. Its credits name Dave Poston as lead programmer and Kevin Wafer as lead artist. On the number pad, 5 was your jump, 4 flipped the board and 6 let you grab it. You could change those assignments.",
-                "In Graffiti, one of the Bluetooth games, land a trick on an obstacle and you painted it your colour. A better trick by your opponent took it away. When the two minutes ran out the winner was the skater who owned the most objects. In a replay you could move the camera and edit your own skate video."
+                "In Graffiti, one of the Bluetooth games, landing a trick on an obstacle painted it your colour. A better trick by your opponent took it away. When the two minutes ran out the winner was the skater who owned the most objects. In a replay you could move the camera and edit your own skate video."
               ]
             },
             "ru": {
@@ -1984,13 +1984,13 @@
               "heading": "Dos minutos para pintar la pista",
               "paragraphs": [
                 "La versión de Tony Hawk’s Pro Skater para N-Gage fue obra de Ideaworks3D. Los créditos señalan a Dave Poston como programador principal y a Kevin Wafer como responsable artístico. Con el 5 se saltaba, con el 4 se hacía girar la tabla y con el 6 se agarraba con la mano. Se podían reasignar las teclas.",
-                "En Graffiti, uno de los modos por Bluetooth, un truco bien ejecutado sobre un obstáculo lo pintaba de tu color. Tu rival podía arrebatártelo con un truco mejor. A los dos minutos ganaba quien tuviera más objetos de su color. En la repetición podías mover la cámara y montar tu propio vídeo de patinaje."
+                "En Graffiti, uno de los modos por Bluetooth, un truco bien ejecutado sobre un obstáculo lo pintaba de tu color. Tu rival podía arrebatártelo con un truco mejor. A los dos minutos ganaba quien tuviera más objetos de su color. En la repetición podías mover la cámara y montar tu propio vídeo de skate."
               ]
             },
             "pt-BR": {
               "heading": "Dois minutos para pintar a pista",
               "paragraphs": [
-                "A versão de Tony Hawk’s Pro Skater para o N-Gage foi obra da Ideaworks3D. Os créditos identificam Dave Poston como programador principal e Kevin Wafer como artista principal. No teclado numérico, o 5 fazia o skatista pular, o 4 girava a prancha e o 6 permitia agarrá-la com a mão. Dava para mudar a função das teclas.",
+                "A versão de Tony Hawk’s Pro Skater para o N-Gage foi obra da Ideaworks3D. Os créditos identificam Dave Poston como programador principal e Kevin Wafer como artista principal. No teclado numérico, o 5 fazia o skatista pular, o 4 girava o skate e o 6 permitia agarrá-lo com a mão. Dava para mudar a função das teclas.",
                 "Em Graffiti, um dos modos por Bluetooth, acertar uma manobra num obstáculo pintava o objeto da sua cor. O adversário podia tomá-lo com uma manobra melhor. Ao fim dos dois minutos, ganhava quem tivesse mais objetos da sua cor. Na reprise, dava para mudar a câmera de lugar e editar o próprio vídeo de skate."
               ]
             },
@@ -2054,7 +2054,7 @@
               "heading": "Una sombra de Singapur",
               "paragraphs": [
                 "Al presentar N-Gage Arena en 2003, Ilkka Raiskinen, de Nokia, imaginó a alguien en un parque de Londres compitiendo en una carrera con un jugador de Singapur. Ni siquiera tenían que estar despiertos a la vez. El segundo podía dejar una grabación de su recorrido, una sombra a la que perseguir.",
-                "Nokia ofreció un periodo de prueba gratuito para los contenidos de Arena. La operadora podía seguir cobrando por los datos. Antes de conectarse, el manual de Tony Hawk’s Pro Skater aconsejaba comprobar que se tuviera contratado el servicio de datos móviles GPRS."
+                "Nokia ofreció un periodo de prueba gratuito para los contenidos de Arena. La operadora podía seguir cobrando por los datos. Antes de la conexión, el manual de Tony Hawk’s Pro Skater aconsejaba comprobar que se tuviera contratado el servicio de datos móviles GPRS."
               ]
             },
             "pt-BR": {
@@ -2068,7 +2068,7 @@
               "heading": "Une ombre venue de Singapour",
               "paragraphs": [
                 "En présentant N-Gage Arena en 2003, Ilkka Raiskinen, de Nokia, imaginait quelqu’un dans un parc de Londres faisant la course avec un joueur de Singapour. Nul besoin d’être réveillés en même temps. Le second pouvait laisser un enregistrement de son parcours, une ombre à poursuivre pour le premier.",
-                "Nokia proposait une période d’essai gratuite pour les contenus d’Arena. L’opérateur pouvait toujours facturer les données. Avant de se connecter, le manuel de Tony Hawk’s Pro Skater invitait à vérifier que le forfait comprenait le GPRS, le service de données mobiles."
+                "Nokia proposait une période d’essai gratuite pour les contenus d’Arena. L’opérateur pouvait toujours facturer les données. Avant toute connexion, le manuel de Tony Hawk’s Pro Skater invitait à vérifier que le forfait comprenait le GPRS, le service de données mobiles."
               ]
             },
             "de": {
@@ -2088,7 +2088,7 @@
             "zh-CN": {
               "heading": "新加坡来的影子",
               "paragraphs": [
-                "2003 年介绍 N-Gage Arena 时，诺基亚的伊尔卡·赖斯基宁举了个例子。坐在伦敦公园里的人，可以和新加坡的玩家赛跑。两人甚至不用同时醒着。新加坡的玩家留下自己的比赛记录，伦敦的对手就能追赶他的影子。",
+                "2003 年介绍 N-Gage Arena 时，诺基亚的伊尔卡·赖斯基宁举了个例子。坐在伦敦公园里的人，可以和新加坡的玩家竞速。两人甚至不用同时醒着。新加坡的玩家留下自己的比赛记录，伦敦的对手就能追赶他的影子。",
                 "诺基亚给 Arena 的内容设了免费试用期。运营商仍可以收取流量费。《Tony Hawk’s Pro Skater》的说明书提醒玩家，上网之前要先确认自己开通了 GPRS 移动数据服务。"
               ]
             }
@@ -2261,7 +2261,7 @@
               ]
             },
             "ru": {
-              "heading": "Какой стороной приложить к уху",
+              "heading": "Какой стороной приложить к уху?",
               "paragraphs": [
                 "Смиту удавалось выйти из игры нажатием телефонной кнопки, а потом выбрать значок и вернуться, словно после паузы. Сохраняться он всё же советовал. При сбое можно было потерять пройденное. В обеих руках аппарат лежал удобно, зато Смит не сразу сообразил, как поднести его к уху.",
                 "Разговорный динамик был на узкой грани корпуса. В модели QD компания Nokia переместила динамик и микрофон и поставила разъём, позволяющий менять карты без выключения аппарата. Прежние игры подходили и для QD. Поставки в Европу, Африку и Азиатско-Тихоокеанский регион начались 26 мая 2004 года."
@@ -2305,7 +2305,7 @@
             "zh-CN": {
               "heading": "哪边贴耳朵？",
               "paragraphs": [
-                "史密斯可以按电话键离开游戏，再点选图标回去，就像按过暂停一样。不过他还是建议存档，死机可能让进度丢失。两手握着这台机器很舒服，轮到接电话，他却弄不清该把哪一边贴在耳朵上。",
+                "史密斯可以按电话键离开游戏，再选中图标回去，就像按过暂停一样。不过他还是建议存档，死机可能让进度丢失。两手握着这台机器很舒服，轮到接电话，他却弄不清该把哪一边贴在耳朵上。",
                 "听筒在窄窄的机身侧边。到了 QD，诺基亚调整了扬声器和麦克风的位置，新卡槽也允许开机换卡。原有游戏照样能玩。面向欧洲、非洲和亚太地区的出货从 2004 年 5 月 26 日开始。"
               ]
             }
@@ -2334,7 +2334,7 @@
               "heading": "Прогноз в день премьеры",
               "paragraphs": [
                 "К концу 2004 года Nokia рассчитывала продать от шести до девяти миллионов аппаратов. В отчёте за этот год компания указала, что с начала продаж реализовала 1,3 миллиона устройств N-Gage.",
-                "Двадцать лет спустя исследователь музейного центра «Ваприикки» Никлас Нюлунд участвовал в подготовке выставки в Тампере. По его мнению, Nokia поторопилась вывести на рынок недоработанные устройства и слишком узко представляла себе будущего покупателя, ориентируясь на молодых мужчин."
+                "Через двадцать лет после выхода N-Gage исследователь музейного центра «Ваприикки» Никлас Нюлунд участвовал в подготовке выставки в Тампере. По его мнению, Nokia поторопилась вывести на рынок недоработанные устройства и слишком узко представляла себе будущего покупателя, ориентируясь на молодых мужчин."
               ]
             },
             "es": {
@@ -2376,7 +2376,7 @@
               "heading": "开卖那天的目标",
               "paragraphs": [
                 "诺基亚原来的目标是到 2004 年底卖出 600 万至 900 万台。该公司当年的财报显示，N-Gage 系列设备自发售以来累计售出 130 万台。",
-                "二十年后，坦佩雷的瓦普里基博物馆中心研究员尼克拉斯·尼隆德参与筹办了一场展览。在他看来，诺基亚急于把尚未完善的产品推向市场，又把用户群过于狭窄地限定在年轻男性身上。"
+                "初代 N-Gage 开卖二十年后，坦佩雷的瓦普里基博物馆中心研究员尼克拉斯·尼隆德参与筹办了一场展览。在他看来，诺基亚急于把尚未完善的产品推向市场，又把用户群过于狭窄地限定在年轻男性身上。"
               ]
             }
           }

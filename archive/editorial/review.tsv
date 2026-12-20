@@ -1,8 +1,8 @@
 type	id	locales_read_against_evidence	references	sections	RU_reading_words	EN_card_words	Android	web
-exhibit	java-me	en ru es pt-BR fr de ja zh-CN ar he	12	5	512	71	source	source
-exhibit	mophun	en ru es pt-BR fr de ja zh-CN ar he	12	5	490	68	source	source
-exhibit	symbian	en ru es pt-BR fr de ja zh-CN ar he	15	5	540	74	source	source
-exhibit	n-gage	en ru es pt-BR fr de ja zh-CN ar he	14	6	569	78	source	source
+exhibit	java-me	en ru es pt-BR fr de ja zh-CN ar he	12	5	509	71	source	source
+exhibit	mophun	en ru es pt-BR fr de ja zh-CN ar he	12	5	492	68	source	source
+exhibit	symbian	en ru es pt-BR fr de ja zh-CN ar he	15	5	546	74	source	source
+exhibit	n-gage	en ru es pt-BR fr de ja zh-CN ar he	14	6	572	78	source	source
 exhibit	wipi-skvm	en ru es pt-BR fr de ja zh-CN ar he	10	5	485	69	source	source
 exhibit	mre	en ru es pt-BR fr de ja zh-CN ar he	11	5	453	72	source	source
 exhibit	flash-lite	en ru es pt-BR fr de ja zh-CN ar he	11	5	409	61	source	source
@@ -28,7 +28,7 @@ exhibit	bb10	en ru es pt-BR fr de ja zh-CN ar he	8	5	385	64	source	source
 exhibit	adobe-flash	en ru es pt-BR fr de ja zh-CN ar he	11	5	369	68	source	source
 exhibit	motoezx	en ru es pt-BR fr de ja zh-CN ar he	12	5	404	62	source	source
 exhibit	motomagx	en ru es pt-BR fr de ja zh-CN ar he	9	5	398	66	source	source
-exhibit	palm-os	en ru es pt-BR fr de ja zh-CN ar he	14	5	472	75	source	source
+exhibit	palm-os	en ru es pt-BR fr de ja zh-CN ar he	14	5	472	80	source	source
 exhibit	pocket-pc	en ru es pt-BR fr de ja zh-CN ar he	14	5	488	75	source	source
 exhibit	iphone-os	en ru es pt-BR fr de ja zh-CN ar he	17	5	490	73	source	source
 exhibit	atari-portfolio	en ru es pt-BR fr de ja zh-CN ar he	11	5	469	71	source	source
@@ -306,3 +306,6 @@ game	abyssme.coral-shift	en ru es pt-BR fr de ja zh-CN ar he	1	1	26	39	draft-cop
 game	abyssme.firefly	en ru es pt-BR fr de ja zh-CN ar he	1	1	28	35	draft-copy	draft-copy
 game	abyssme.cloud-sort	en ru es pt-BR fr de ja zh-CN ar he	1	1	31	40	draft-copy	draft-copy
 game	abyssme.harbour-hop	en ru es pt-BR fr de ja zh-CN ar he	2	1	31	37	draft-copy	draft-copy
+game	abyssme.bloom-loop	en ru es pt-BR fr de ja zh-CN ar he	1	1	32	38	draft-copy	draft-copy
+game	abyssme.ice-rink	en ru es pt-BR fr de ja zh-CN ar he	1	1	34	40	draft-copy	draft-copy
+game	abyssme.night-vault	en ru es pt-BR fr de ja zh-CN ar he	1	1	36	41	draft-copy	draft-copy

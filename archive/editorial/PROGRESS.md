@@ -193,3 +193,7 @@ Verified the distribution digest for each edition and matched the package to its
 ## 2026-12-20 · 12:47 UTC · A key, a virtual pet and a lost download
 
 The route through six control schemes follows the number 2 from a Java keypad to Tony Hawk on N-Gage. Two owners’ diaries let visitors follow a virtual pet through a day and find out why the phone edition could skip the night. A third tour distinguishes a deliberate trial limit from missing levels and a Flash port from emulation. Eighteen stops with aligned source assignments in ten languages. Corrected an earlier log heading to name SwitchRail as the first game of that group.
+
+## 2026-12-20 · 12:49 UTC · A second reading in ten languages
+
+Compared five accounts across languages. A web preview of the T300 ran on the publisher’s page, the two Graffiti letters in Space Trader opened trading screens, and the iPhone release of Sky Force belonged to Infinite Dreams. The name, button, currency and date checks are recorded by exhibit in language-review.tsv. The second pass is an AI-assisted cross-check without a claim of native-speaker approval.
