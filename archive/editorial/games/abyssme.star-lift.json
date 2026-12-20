@@ -1,0 +1,67 @@
+{
+  "id": "abyssme.star-lift",
+  "platform": 50,
+  "title": "StarLift",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "StarLift.jar",
+  "sha256": "38ad02f977e36bcb6794fe9f176c5598de32ebea845ccc70226f94645174ca08",
+  "size": 4291,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift/StarLift.jar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift/rules.inc",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "StarLift · rules.inc",
+      "locator": "lane, gap, wrap and the twenty-level test",
+      "supports": "Each barrier leaves two gaps in seven lanes. Left and Right wrap around the edges. A centre press attempts the next barrier. The first openings are at lanes 5 and 6, counting from zero."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/microkit/phones.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "Star · phones.py",
+      "locator": "processEvent, directional events 16 through 19 or 2, 4, 6, 8 and action 20 or 5",
+      "supports": "The Star wrapper in the Archive maps directional and action keys to the two offsets used by play. The centre key sends two zeroes."
+    }
+  ],
+  "limits": [
+    "A vertical key also attempts a climb. Using OK is one valid method."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift/frames/01.png",
+        "size": 6380,
+        "sha256": "f6ff1f8da48d7735bc284ab57b56ad9ec612d0c3d2c353b689b0434c04815217"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/star-lift/frames/02.png",
+        "size": 5519,
+        "sha256": "61d8c352e7e88e6c0d63351a8963556b94452961cfa360bc44a47c110ab83200"
+      }
+    ],
+    "thumbnailSHA256": "22102fb333f72865d848f2568fc2d7a9cac1acc7e4693e575bc164f9a6428a22"
+  }
+}

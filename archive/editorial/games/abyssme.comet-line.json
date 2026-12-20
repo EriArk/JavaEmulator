@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.comet-line",
+  "platform": 35,
+  "title": "CometLine",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "CometLine.wgt",
+  "sha256": "6f5bece7b838a6f555aa4327e1b69bc3d199038ece9beae76a2d01f1dd016258",
+  "size": 5121,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line/CometLine.wgt",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line/game.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "CometLine · game.js",
+      "locator": "reset timer, move, rocks.find and score",
+      "supports": "A comet appears at the top at each tick. One tap removes one comet from the chosen column. The round ends at 25 hits or when a comet reaches the bottom."
+    }
+  ],
+  "limits": [
+    "A shot stops only one comet even when more than one occupies the same column."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line/frames/01.png",
+        "size": 9257,
+        "sha256": "a6758fcb3380061db15f9beebc2867f28ebee0e6bed5baaebf044d57664d9700"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/comet-line/frames/02.png",
+        "size": 9189,
+        "sha256": "6ff3b53517ba0ccbc253d34d16d765a80f474936ff560e9af54a3c90f5b2ba7b"
+      }
+    ],
+    "thumbnailSHA256": "ba0c2d58f9d4e350da2f3a1d2ee4514fa4a35a0c678c30c278f09f183867faa3"
+  }
+}

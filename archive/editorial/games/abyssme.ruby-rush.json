@@ -1,0 +1,67 @@
+{
+  "id": "abyssme.ruby-rush",
+  "platform": 51,
+  "title": "RubyRush",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "RubyRush.jar",
+  "sha256": "e502a5f33899927707c3474a872e8fee002e84e1c1a1a67ef947bd895a5dd1c5",
+  "size": 5258,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush/RubyRush.jar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush/rules.inc",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "RubyRush · rules.inc",
+      "locator": "reset, rubies, turn modulo two and movement of rock",
+      "supports": "Six rubies appear one at a time. Direction keys move the player. The pursuer acts every second turn and closes the horizontal gap before moving vertically."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/microkit/phones.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "KDDI · phones.py",
+      "locator": "keyPressed, numeric codes 50, 52, 53, 54, 56 and game actions",
+      "supports": "The KDDI wrapper in the Archive maps directional and action keys to the two offsets used by play. The centre key sends two zeroes."
+    }
+  ],
+  "limits": [
+    "Waiting and trying to cross an edge also use turns. The pursuit concerns a small blue figure called a golem in the original listing."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush/frames/01.png",
+        "size": 5488,
+        "sha256": "ddeb9ae388840bfa77044e1f4ff33bc7912d88e28bad7d8d6091ddfc395690a6"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ruby-rush/frames/02.png",
+        "size": 5494,
+        "sha256": "bbe21f071dd0ff613db417e1371dd41c5e1f8b4f18d95b75ba1b86ee31125c56"
+      }
+    ],
+    "thumbnailSHA256": "952fe13030151372e1c25056faa945ed9c09435f6f27bc0b7f9738c501c4be01"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "abyssme.brick-bend",
+  "platform": 51,
+  "title": "BrickBend",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "BrickBend.jar",
+  "sha256": "8987bb5252bd2141b7643ecfc5ceb9edbf01bc0a3e8ca3cbfca7bd97c03f6be2",
+  "size": 5219,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend/BrickBend.jar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend/rules.inc",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "BrickBend · rules.inc",
+      "locator": "draw, the three white boxes, dir and the first occupied brick in play",
+      "supports": "The dots mark the first three diagonal steps. Left and Right shift the launcher. Up reverses the horizontal direction. The side walls reflect a shot and OK removes at most one brick. There are 35."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/microkit/phones.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "KDDI · phones.py",
+      "locator": "keyPressed, numeric codes 50, 52, 53, 54, 56 and game actions",
+      "supports": "The KDDI wrapper in the Archive maps directional and action keys to the two offsets used by play. The centre key sends two zeroes."
+    }
+  ],
+  "limits": [
+    "Down also changes direction. White dots preview only the beginning of the shot. No paddle action is needed after firing."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend/frames/01.png",
+        "size": 6030,
+        "sha256": "9a8d64151daaf05f835dd1eca8ab3ecdeb7644a281dfe9b49a59afdde9629ebe"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/brick-bend/frames/02.png",
+        "size": 5771,
+        "sha256": "3f0a95e04aeef448d6e5883c94275aec3431c7ea217f7da2218746ec78de404c"
+      }
+    ],
+    "thumbnailSHA256": "d8b9d3963e1a52cc375225bde76b12bc00909dbdf264aecf725bf6c0ade739f9"
+  }
+}

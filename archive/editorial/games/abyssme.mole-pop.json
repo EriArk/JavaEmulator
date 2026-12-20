@@ -1,0 +1,67 @@
+{
+  "id": "abyssme.mole-pop",
+  "platform": 33,
+  "title": "MolePop",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "MolePop.jar",
+  "sha256": "111d226146ad09f63652379c06e19e5483e0d5b6f23a0184478149f86b38c020",
+  "size": 5166,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop/MolePop.jar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop/rules.inc",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "MolePop · rules.inc",
+      "locator": "reset, wrap, target update and tries",
+      "supports": "A gold cursor starts in the centre and the first pink mole is one step to its right. Each action, successful or not, advances the target and uses one of twelve attempts."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/microkit/phones.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "J-PHONE · phones.py",
+      "locator": "keyPressed, numeric codes 50, 52, 53, 54, 56 and game actions",
+      "supports": "The J-PHONE wrapper in the Archive maps directional and action keys to the two offsets used by play. The centre key sends two zeroes."
+    }
+  ],
+  "limits": [
+    "No timeout while placing the cursor. The position sequence is deterministic."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop/frames/01.png",
+        "size": 6561,
+        "sha256": "ddc5f4a1acfc84e53c2921bfb8e1a94d7a8f72eed0547ed8284b4c980fba4dc7"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/mole-pop/frames/02.png",
+        "size": 6307,
+        "sha256": "a0d3e1dc42a24282d532edfef01253e92f453070c12974c699569083ab49027f"
+      }
+    ],
+    "thumbnailSHA256": "2b5a00a741c7bbaa115a7af7bff20ed91b47406c1d1bfa79e981532b26404540"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "tizenteam.tizen-2048",
+  "platform": 35,
+  "title": "2048 (Tizen)",
+  "version": "ad1179bad10c",
+  "author": "Gabriele Cirulli / TizenTeam",
+  "license": "MIT",
+  "file": "Tizen2048.wgt",
+  "sha256": "07ffa46cb4b3fb88060ae3973635a4a1cd46955d902c9ea7c5f9cbf0bcd4bd92",
+  "size": 46750,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tizen-2048/Tizen2048.wgt",
+  "source": "https://github.com/TizenTeam/tizen2048/tree/ad1179bad10cbf47133e175031241ea10256257e",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/TizenTeam/tizen2048/blob/ad1179bad10cbf47133e175031241ea10256257e/js/game_manager.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2016-01-29",
+      "by": "Gabriele Cirulli / TizenTeam",
+      "title": "2048 · game_manager.js",
+      "locator": "GameManager.move, prepareTiles and the mergedFrom check",
+      "supports": "Matching neighbours merge once per move and making 2048 sets the win flag. In a row with just 2, 2, 4 a left swipe makes two fours. The next swipe can merge them."
+    },
+    {
+      "url": "https://github.com/TizenTeam/tizen2048/blob/ad1179bad10cbf47133e175031241ea10256257e/js/keyboard_input_manager.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2016-01-29",
+      "by": "Gabriele Cirulli / TizenTeam",
+      "title": "2048 · keyboard_input_manager.js",
+      "locator": "KeyboardInputManager.listen, touchend handler",
+      "supports": "Swipe direction is calculated from a touch gesture on the board."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tizen-2048/pack.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "2048 · pack.py",
+      "locator": "Portrait configuration, fit and script copy",
+      "supports": "The Archive repacks the TizenTeam edition for portrait screens. Both game scripts in the verified package match the credited revision."
+    }
+  ],
+  "limits": [
+    "The digest and version refer to the repack and its pinned upstream revision respectively. The example assumes three tiles, 2, 2 and 4, in this order. A new tile is also placed after a successful move."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tizen-2048/frames/01.png",
+        "size": 5323,
+        "sha256": "56dd5d14f31b89ff677aeba6cb90974d97417e6b512de28449b403cc0006b281"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tizen-2048/frames/02.png",
+        "size": 5607,
+        "sha256": "f50a7013d0cf62ae485d6ab88919c460db530b6d9828045603cd78621d77d707"
+      }
+    ],
+    "thumbnailSHA256": "53fad68ee6a2d01a4fc70898422b6c622f0246b061a98857a64cf3212624255d"
+  }
+}

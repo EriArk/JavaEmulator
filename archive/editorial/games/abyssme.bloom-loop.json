@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.bloom-loop",
+  "platform": 19,
+  "title": "BloomLoop",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "BloomLoop.zip",
+  "sha256": "7b98fae81b7f12ec72773c51a5635967deb03c140a603493ee188dfdd1456522",
+  "size": 4819,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop/BloomLoop.zip",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop/game.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "BloomLoop · game.js",
+      "locator": "flip, the three reset calls and field.every",
+      "supports": "One tap toggles the union of one row and one column in the five by five garden. The crossing changes once. The initial pattern is reversible in three taps."
+    }
+  ],
+  "limits": [
+    "Three taps are sufficient. No assertion that a particular solution is unique."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop/frames/01.png",
+        "size": 14467,
+        "sha256": "40691ea2bb68959633d5d7b8536d5a760579406827244d6abb5002a0d069d67e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/bloom-loop/frames/02.png",
+        "size": 14968,
+        "sha256": "896d6ec64822b9ce5304d556f380de289085c86487f773bff01d70ca300269fc"
+      }
+    ],
+    "thumbnailSHA256": "1c557987788e186a2663861fadf1168bc7c3ef0a002a8fc971f3b3fb2e366019"
+  }
+}

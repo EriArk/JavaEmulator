@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.ice-rink",
+  "platform": 19,
+  "title": "IceRink",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "IceRink.zip",
+  "sha256": "d10ac164119e202248d46c5b0448f70c3442f669af91b7931753c71774e269e0",
+  "size": 4904,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink/IceRink.zip",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink/game.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "IceRink · game.js",
+      "locator": "reset, the step loop and removal of flags",
+      "supports": "From the lower left the first upward slide can take the flag at the top left. A wall or the edge ends a slide. Tapping the player resets the game."
+    }
+  ],
+  "limits": [
+    "The game can collect a flag while sliding past it. Tapping the counter itself starts over even when the intended move is very short."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink/frames/01.png",
+        "size": 11257,
+        "sha256": "32025a4e59a461b49cfc8bee068906e05fc7129e21e1cbae2ec946fcad3d04b4"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/ice-rink/frames/02.png",
+        "size": 11063,
+        "sha256": "e6477b7ee9d77264d81a2bd7de4b4d46a2fea0eacf65b964e7de0f37cc3a545d"
+      }
+    ],
+    "thumbnailSHA256": "f2b43422aee344a6963928e93b5851390985ff99366f5c01bcc5ca3b3dd7c90d"
+  }
+}

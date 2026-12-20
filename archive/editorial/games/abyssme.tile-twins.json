@@ -1,0 +1,67 @@
+{
+  "id": "abyssme.tile-twins",
+  "platform": 34,
+  "title": "TileTwins",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "TileTwins.jar",
+  "sha256": "df8d121b2501c1aad11151d12c8a5c0dc73c47d4538beb02650fc5cc84e4e9e1",
+  "size": 4570,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins/TileTwins.jar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins/rules.inc",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "TileTwins · rules.inc",
+      "locator": "colors, map, first, second and the map[pos] greater than four drawing rule",
+      "supports": "Each of four colours appears as two distinct pairs, a solid square and a hollow square. Pressing OK turns over a tile. A failed pair stays visible until the next input. The score counts attempts."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/microkit/phones.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "DoJa · phones.py",
+      "locator": "processEvent, directional events 16 through 19 or 2, 4, 6, 8 and action 20 or 5",
+      "supports": "The DoJa wrapper in the Archive maps directional and action keys to the two offsets used by play. The centre key sends two zeroes."
+    }
+  ],
+  "limits": [
+    "The board has a fixed arrangement. Pairs require both colour and fill to match."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins/frames/01.png",
+        "size": 6086,
+        "sha256": "ce01f7eb11857d8fb61f509f149e1d1a3534dc7a6b2693d56400cf1b2fb06b28"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/tile-twins/frames/02.png",
+        "size": 6108,
+        "sha256": "81852ea931282e8f82983a2f519cd86f6515ab3bab2a779ed99f58fa91f45f3e"
+      }
+    ],
+    "thumbnailSHA256": "57d40e4320b41e1dba88f5b49327a65a6f189823a7fb89dc30cf685c8dda5f90"
+  }
+}

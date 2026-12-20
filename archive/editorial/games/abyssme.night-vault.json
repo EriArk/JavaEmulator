@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.night-vault",
+  "platform": 81,
+  "title": "NightVault",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "NightVault.bar",
+  "sha256": "f2a9c3baeda99d0c2e2fd0e74129ab688a8abfa7377539eb2be96751bbdaac50",
+  "size": 5528,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault/NightVault.bar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault/game.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "NightVault · game.js",
+      "locator": "move, seen, turn and the final cursor tests",
+      "supports": "There are three keys and an exit in the upper right corner. The guard scans the middle row. Both its position when the player moves and its next position are unsafe."
+    }
+  ],
+  "limits": [
+    "The guard can wrap at the right edge. The danger described is confined to the middle row."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault/frames/01.png",
+        "size": 10077,
+        "sha256": "8cec5686770d80a6096d80835d95e5c1df7d91331b3721dd331f86b866d071d1"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/night-vault/frames/02.png",
+        "size": 9934,
+        "sha256": "0cf03aa8ab2415deb5899b08a785c96eef84f53608dbe2e22bdc280501c7d793"
+      }
+    ],
+    "thumbnailSHA256": "f6508f3b1626fd96b7f19842cedff8bba53ebcc4ec45a0a4d63daec66861550c"
+  }
+}

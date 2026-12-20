@@ -1,0 +1,67 @@
+{
+  "id": "abyssme.pulse-ring",
+  "platform": 50,
+  "title": "PulseRing",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "PulseRing.jar",
+  "sha256": "863411c23d21221e6cff2c32bcad4b067a7c828b9f385e689f66ece16fe7093d",
+  "size": 5739,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring/PulseRing.jar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring/rules.inc",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "PulseRing · rules.inc",
+      "locator": "marker, target, reset and play",
+      "supports": "The gold marker travels clockwise through twelve positions, speeding up at every hit. Each hit sends the marker to the top and moves the mint target. Ten hits win. The third miss ends the game."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/microkit/phones.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "Star · phones.py",
+      "locator": "processEvent, directional events 16 through 19 or 2, 4, 6, 8 and action 20 or 5",
+      "supports": "The Star wrapper in the Archive maps directional and action keys to the two offsets used by play. The centre key sends two zeroes."
+    }
+  ],
+  "limits": [
+    "Any mapped play event will test the current marker. The timing is calculated when the key is pressed."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring/frames/01.png",
+        "size": 6047,
+        "sha256": "1b927428dd8918686283a5534c45c3cb32aecbd26ce29bbac2f6051cd2d5ec8b"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pulse-ring/frames/02.png",
+        "size": 6057,
+        "sha256": "85e2301140d1cab88e00659bf5dd38f173997b0b512ac1b2945c997d90f8adf6"
+      }
+    ],
+    "thumbnailSHA256": "89e675f9e6ea99d8a78b0c3e2c397c0abfdbfacb9b2a6fc05ef698af0cc12a36"
+  }
+}

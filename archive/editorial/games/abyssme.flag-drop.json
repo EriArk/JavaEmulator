@@ -1,0 +1,67 @@
+{
+  "id": "abyssme.flag-drop",
+  "platform": 34,
+  "title": "FlagDrop",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "FlagDrop.jar",
+  "sha256": "176f81650581c5c2d7eebbf2f18fa8f8809ada02f71f9d0c8b3968d9d11efda5",
+  "size": 4708,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop/FlagDrop.jar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop/rules.inc",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "FlagDrop · rules.inc",
+      "locator": "slot, line, play and the phone’s column ranking",
+      "supports": "Left and Right select one of seven columns. OK drops a gold counter into the lowest free cell. Four in a row count horizontally, vertically or diagonally. The phone takes the centre on its first turn."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/microkit/phones.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "DoJa · phones.py",
+      "locator": "processEvent, directional events 16 through 19 or 2, 4, 6, 8 and action 20 or 5",
+      "supports": "The DoJa wrapper in the Archive maps directional and action keys to the two offsets used by play. The centre key sends two zeroes."
+    }
+  ],
+  "limits": [
+    "Down can drop a counter too. Later moves give immediate wins and blocks priority over centre columns."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop/frames/01.png",
+        "size": 5725,
+        "sha256": "b87cdf3bd8f2a8d355908b8400f1a0f659466541276d33320d1d69169ea0496d"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/flag-drop/frames/02.png",
+        "size": 5474,
+        "sha256": "2a1ca3bdc7ca1e7babcaa651e06edc5fbf59d7a50435aa871d9225f6ae5ff279"
+      }
+    ],
+    "thumbnailSHA256": "c7c6f08f9ed40e73196fee1fc57a6ef1be8e4753e2e56b5f1615e075f4b3cc55"
+  }
+}

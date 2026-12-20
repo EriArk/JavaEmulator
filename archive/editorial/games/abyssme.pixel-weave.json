@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.pixel-weave",
+  "platform": 81,
+  "title": "PixelWeave",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "PixelWeave.bar",
+  "sha256": "b3cd42af9c64f28702095f51cad5c075db693539a3bd8dfe77cd16017143c713",
+  "size": 5452,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave/PixelWeave.bar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave/game.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "PixelWeave · game.js",
+      "locator": "reset, the trail array, pop and includes",
+      "supports": "A path starts on the top left and must cover 25 tiles without repetition. Touching the current tile undoes one step. The end of the path is gold."
+    }
+  ],
+  "limits": [
+    "The path need not return to its starting square."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave/frames/01.png",
+        "size": 9337,
+        "sha256": "ba910a90647573a0a3ba2388cde0bf85f3cc62103512588bd3a76719fc476e33"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pixel-weave/frames/02.png",
+        "size": 10048,
+        "sha256": "9b32fc9ba4e1f33bff1badb1854f9e4ca1298c31a2989e0f2e255672271090c6"
+      }
+    ],
+    "thumbnailSHA256": "30b5403153888a67d1c06782aa0c022b2a10c09b6efdf5406df36528c62e5dc7"
+  }
+}

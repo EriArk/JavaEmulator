@@ -197,3 +197,7 @@ The route through six control schemes follows the number 2 from a Java keypad to
 ## 2026-12-20 · 12:49 UTC · A second reading in ten languages
 
 Compared five accounts across languages. A web preview of the T300 ran on the publisher’s page, the two Graffiti letters in Space Trader opened trading screens, and the iPhone release of Sky Force belonged to Infinite Dreams. The name, button, currency and date checks are recorded by exhibit in language-review.tsv. The second pass is an AI-assisted cross-check without a claim of native-speaker approval.
+
+## 2026-12-20 · 12:55 UTC · The 45 distributed games
+
+The 45 real packages on 22 shelves match their respective catalogue SHA-256 digests. All 90 frame records and 63 source assignments are accounted for. The last set distinguishes the actual numeric bindings, win conditions and screen rules of eight phone games and verifies the gesture and merge handlers in the Tizen 2048 package against TizenTeam’s source. All 450 localized descriptions are staged off the signed catalogue. A field comparison found no change to edition identifiers, package URLs, sizes, credits, licences, genres, media, firmware or app update offers.

@@ -1,0 +1,67 @@
+{
+  "id": "abyssme.three-marks",
+  "platform": 33,
+  "title": "ThreeMarks",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "ThreeMarks.jar",
+  "sha256": "51dcd4da4cbd20addf98373302e3c2f4ed962cc8249f180f89e22fe5d6c30397",
+  "size": 5654,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks/ThreeMarks.jar",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks/rules.inc",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "ThreeMarks · rules.inc",
+      "locator": "reset, wins, play and the order of the three checks",
+      "supports": "The player starts with crosses and wins with three in a line, including diagonals. The phone takes a win if available and otherwise tries to block an immediate win."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/microkit/phones.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "J-PHONE · phones.py",
+      "locator": "keyPressed, numeric codes 50, 52, 53, 54, 56 and game actions",
+      "supports": "The J-PHONE wrapper in the Archive maps directional and action keys to the two offsets used by play. The centre key sends two zeroes."
+    }
+  ],
+  "limits": [
+    "The phone checks one move ahead. No claim of perfect play."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks/frames/01.png",
+        "size": 6261,
+        "sha256": "897a51f955185837e7e6cf47517833481a78c60a6e2eb1e60606214b29bd3117"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/three-marks/frames/02.png",
+        "size": 6131,
+        "sha256": "b8816c16504f8b4bfdbbaf64dd10447edca32384d5d47f2fa2c37264c5a0273e"
+      }
+    ],
+    "thumbnailSHA256": "0e817b55e8ec6ed91fadeb006179a1b7f10651d7e42d61fe06066ca8caa46841"
+  }
+}
