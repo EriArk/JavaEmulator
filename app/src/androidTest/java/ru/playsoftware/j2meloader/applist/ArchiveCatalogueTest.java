@@ -204,6 +204,34 @@ public class ArchiveCatalogueTest {
         MuseumContent.activate(context, record);
     }
 
+    @Test public void museumReadingMustHaveEveryParagraphAndResolvableReference() throws Exception {
+        File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "museum-reading").toFile();
+        Context local = museumContext(dir);
+        try {
+            String bundled = ArchiveCatalogue.text(app, "platform-history/doja.json");
+            JSONObject story = new JSONObject(bundled).put("id", "card-doja");
+            JSONObject part = story.getJSONArray("sections").getJSONObject(0);
+            part.getJSONObject("copy").getJSONObject("ja").put("heading", "改訂版");
+            installMaterial(local, stageMaterial(local, story));
+            JSONObject applied = new JSONObject(bundled);
+            MuseumContent.applyCard(local, applied);
+            assertEquals("改訂版", applied.getJSONArray("sections").getJSONObject(0)
+                    .getJSONObject("copy").getJSONObject("ja").getString("heading"));
+            JSONObject broken = new JSONObject(story.toString());
+            broken.getJSONArray("sections").getJSONObject(0).getJSONObject("copy")
+                    .getJSONObject("ru").getJSONArray("paragraphs").remove(0);
+            rejected(() -> installMaterial(local, stageMaterial(local, broken)));
+            story.getJSONObject("citations").getJSONArray("card").put(story.getJSONArray("sources").length() + 1);
+            rejected(() -> installMaterial(local, stageMaterial(local, story)));
+            assertEquals("改訂版", MuseumContent.read(local, "card-doja")
+                    .getJSONArray("sections").getJSONObject(0).getJSONObject("copy")
+                    .getJSONObject("ja").getString("heading"));
+        } finally {
+            app.deleteSharedPreferences("test-" + dir.getName() + "-museum-notes");
+            erase(dir);
+        }
+    }
+
     @Test public void museumDeltaAndRollbackWithoutNetwork() throws Exception {
         File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "museum-cache").toFile();
         Context local = museumContext(dir);

@@ -52,6 +52,7 @@ final class SignedCatalogue {
             for (int i = 0; i < games.length(); i++) {
                 JSONObject game = games.getJSONObject(i);
                 EditionMedia.validate(game);
+                if (game.has("sources")) MuseumContent.checkSources(game);
                 String id = game.getString("id");
                 if (!ids.add(id) || !id.matches("[a-z0-9]+(?:[.-][a-z0-9]+)*")
                         || !game.getString("file").matches("[a-zA-Z0-9_-][a-zA-Z0-9_.-]*")

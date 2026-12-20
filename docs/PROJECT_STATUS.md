@@ -21,7 +21,10 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 [Research log and inventory](../archive/editorial/PROGRESS.md) for #192 and
 #195. The deployed showcase and the app source have different historical
 copy for 21 exhibits. The signed package catalogue matched the live feed
-at intake. Editorial work in source is tracked separately from delivery.
+at intake. [Reviewed records](../archive/editorial/review.tsv) track paragraphs
+and references by ID. Android and the website can import the same
+[edition](../tools/archive/museum_edition.py). The reading view and revised
+stories are in source pending build, deployment and parity checks.
 
 ## Per-game saving and settings navigation (2026-12-19)
 

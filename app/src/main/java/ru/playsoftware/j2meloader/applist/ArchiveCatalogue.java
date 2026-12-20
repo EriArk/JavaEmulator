@@ -21,7 +21,7 @@ final class ArchiveCatalogue {
     final List<JSONObject> updates = new ArrayList<>();
     final List<JSONObject> games = new ArrayList<>();
     final List<String[]> resources = new ArrayList<>();
-    final JSONObject countries, periods;
+    final JSONObject countries, periods, museumLabels;
     final String sourcesLabel;
     final ArchiveFeed feed;
     final long revision;
@@ -29,7 +29,8 @@ final class ArchiveCatalogue {
     ArchiveCatalogue(Context context) throws IOException, JSONException {
         JSONObject glossary = new JSONObject(text(context, "platform-history/localization.json"));
         String language = PlatformHistoryActivity.language(context, glossary.getJSONObject("countries"));
-        sourcesLabel = glossary.getJSONObject("labels").getJSONObject(language).getString("sources");
+        museumLabels = glossary.getJSONObject("labels").getJSONObject(language);
+        sourcesLabel = museumLabels.getString("sources");
         countries = glossary.getJSONObject("countries").getJSONObject(language);
         periods = glossary.getJSONObject("periods").getJSONObject(language);
         load(exhibits, new JSONArray(text(context, "platform-history/exhibits.json")));

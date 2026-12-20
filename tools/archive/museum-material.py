@@ -9,26 +9,24 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[2]
+from museum_edition import ROOT, CARD_FIELDS, assemble, read
+
 TOURS = ROOT / 'archive/guided-tours'
-
-
-def read(path):
-    return json.loads(path.read_text(encoding='utf-8'))
 
 
 def encode(data):
     return base64.b64encode(data).decode('ascii')
 
 
-def material(key, cover=None):
-    cards = {card['id']: card for file in sorted((ROOT / 'archive/platform-history').glob('0*.json'))
-             for card in read(file)['cards']}
+def material(key, cover=None, edition=None):
+    if edition is None:
+        edition = assemble()
+    cards = edition['cards']
     if cover and not key.startswith('tour-'):
         raise ValueError('Only tours have covers')
     if key.startswith('card-'):
         card = cards[key[5:]]
-        return card['device'], dict(id=key, copy=card['copy'], sources=card['sources'])
+        return card['device'], dict(id=key, **{k: card[k] for k in CARD_FIELDS if k in card})
     if key.startswith('photo-'):
         photos = {item['id']: item for item in read(TOURS / 'photos/credits.json')['photos']}
         photo = photos[key[6:]]
@@ -39,23 +37,8 @@ def material(key, cover=None):
                                       source=photo['sourcePage'], jpeg=encode(raw))
     if not re.fullmatch(r'tour-[0-9]{2,}', key):
         raise ValueError('Expected card-ID, photo-ID or tour-NN')
-    catalog = read(TOURS / 'catalog.json')
-    route = {entry['id']: entry for entry in catalog['tours']}[key]
-    doc = dict(id=key, group=route['group'], title=route['title'], stops=[])
-    books = {p.stem: read(p) for p in (TOURS / 'translations').glob('*.json')}
-    for lang, book in books.items():
-        doc['title'][lang] = book['titles'][key]
-    extras = [url for stop in route['stops'] for note in stop.get('editorialNotes', [])
-              if note.startswith('**Additional source') for url in re.findall(r'https?://[^\s<>]+', note)]
-    for stop in route['stops']:
-        copy = stop['copy']
-        for lang, book in books.items():
-            copy[lang] = book['stops'][stop['id']]
-        sources = [url for ref in stop['exhibits'] for url in cards[ref]['sources']]
-        sources = list(dict.fromkeys(sources + extras))
-        if not sources or any(urlsplit(url).scheme != 'https' or not urlsplit(url).hostname for url in sources):
-            raise ValueError(f"Check source URLs for {stop['id']}")
-        doc['stops'].append(dict(id=stop['id'], exhibits=stop['exhibits'], copy=copy, sources=sources))
+    route = next(t for t in edition['catalog']['tours'] if t['id'] == key)
+    doc = dict(route)
     if cover:
         doc['cover'] = encode(cover.read_bytes())
     return doc['title']['en'], doc

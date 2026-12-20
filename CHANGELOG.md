@@ -15,7 +15,10 @@ combined builds; released experimental features are explicitly identified.
 
 **Public source.** [The opening audit](archive/editorial/PROGRESS.md) compares
 the app, deployed museum and signed catalogue. It records the 90 exhibits,
-36 routes, 216 stops and 45 game editions before revision.
+36 routes, 216 stops and 45 game editions before revision. Six Japanese
+exhibits and tour 07 have new text in eight languages. The Android reader
+continues below each revised label, with chapter sources, offline addresses
+and a correction form. The exporter now resolves references per stop.
 
 ## 2026-12-19 — Save controls from the editor
 

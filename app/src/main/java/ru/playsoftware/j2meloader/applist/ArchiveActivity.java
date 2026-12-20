@@ -928,13 +928,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         JSONArray sources = stops.getJSONObject(i).optJSONArray("sources");
         if (sources != null && sources.length() > 0) {
             model.put("sourcesLabel", catalogue.sourcesLabel);
-            gallery.route("sources", () -> {
-                String[] urls = new String[sources.length()];
-                for (int n = 0; n < urls.length; n++) urls[n] = sources.optString(n);
-                new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(catalogue.sourcesLabel)
-                        .setItems(urls, (dialog, index) -> openWebSource(Uri.parse(urls[index])))
-                        .setNegativeButton(android.R.string.cancel, null).show();
-            });
+            JSONObject stop = stops.getJSONObject(i);
+            gallery.route("sources", () -> MuseumReferences.list(this, catalogue.museumLabels,
+                    stop, -1, catalogue.museumLabels.optString("guideArt"),
+                    url -> openWebSource(Uri.parse(url))).show());
         }
         if (i == stops.length() - 1) {
             model.put("returnLabel", getString(R.string.museum_return_home));
@@ -1522,8 +1519,12 @@ public final class ArchiveActivity extends AppCompatActivity {
             if (prose != null) model.put("description", prose.optString(PlatformHistoryActivity.language(this,prose),prose.optString("en")));
             Uri source = Uri.parse(game.optString("source"));
             if ("https".equals(source.getScheme()) && source.getHost() != null && source.getUserInfo() == null) {
-                model.put("source", source.getHost());
-                gallery.route("source", () -> openWebSource(source));
+                model.put("source", catalogue.sourcesLabel);
+                String credit = game.optString("author") + " · " + game.optString("license");
+                if (frames.length() > 0) credit += "\n" + catalogue.museumLabels.optString("capture");
+                final String media = credit;
+                gallery.route("source", () -> MuseumReferences.list(this, catalogue.museumLabels,
+                        game, -1, media, url -> openWebSource(Uri.parse(url))).show());
             }
             gallery.route("game-action", () -> {
                 if (foreground && !preparing && installed != null && external != null && available) gameAction(game);

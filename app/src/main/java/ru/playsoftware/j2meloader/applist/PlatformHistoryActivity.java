@@ -50,6 +50,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
     private String section;
     private MuseumGames games;
     private String openPanel;
+    private int sourceSection = -1;
     private JSONObject card, labels;
 
     @Override protected void onCreate(Bundle state) {
@@ -74,7 +75,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             if (state != null) {
                 if (scroll != null) scroll.post(() -> scroll.scrollTo(0, state.getInt("scroll")));
                 String panel = state.getString("panel");
-                if ("sources".equals(panel)) showSources();
+                if ("sources".equals(panel)) showSources(state.getInt("sourceSection", -1));
                 if ("credit".equals(panel)) showCredit();
             }
         } catch (IOException | JSONException e) {
@@ -134,7 +135,9 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(spread ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         content.setPadding(dp(20), dp(14), dp(20), dp(14));
-        scroll.addView(content);
+        LinearLayout paper = column();
+        scroll.addView(paper);
+        paper.addView(content);
         LinearLayout figure = column(), story = column();
         if (spread) {
             figure.setGravity(Gravity.CENTER_VERTICAL);
@@ -208,6 +211,37 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             fact.addView(text(values.optString(value, value), 15, R.color.text_primary, Typeface.DEFAULT_BOLD));
             row.addView(fact, new LinearLayout.LayoutParams(0, WRAP, 1));
         }
+        JSONArray reading = localizedReading(lang);
+        if (reading.length() > 0) {
+            LinearLayout body = column();
+            int inset = Math.max(dp(20), (getResources().getDisplayMetrics().widthPixels - dp(620)) / 2);
+            body.setPadding(inset, 0, inset, dp(18));
+            paper.addView(body);
+            for (int i = 0; i < reading.length(); i++) {
+                JSONObject part = reading.getJSONObject(i);
+                if (part.has("group")) {
+                    rule(body);
+                    TextView label = text(part.getString("group"), 14, R.color.accent, Typeface.DEFAULT_BOLD);
+                    label.setPadding(0, dp(14), 0, 0);
+                    body.addView(label);
+                }
+                TextView title = text(part.getString("heading"), 22, R.color.text_primary, Typeface.SERIF);
+                title.setPadding(0, dp(6), 0, dp(10));
+                body.addView(title);
+                JSONArray paragraphs = part.getJSONArray("paragraphs");
+                for (int j = 0; j < paragraphs.length(); j++) {
+                    TextView paragraph = text(paragraphs.getString(j), 17, R.color.text_primary, Typeface.DEFAULT);
+                    paragraph.setLineSpacing(dp(3), 1f);
+                    paragraph.setPadding(0, 0, 0, dp(9));
+                    body.addView(paragraph);
+                }
+                int chapter = i;
+                Button more = action(labels.getString("sources"), () -> showSources(chapter));
+                more.setContentDescription(part.getString("heading") + " · " + labels.getString("sources"));
+                body.addView(more, WRAP, WRAP);
+            }
+            body.addView(action(labels.getString("aboutEdition"), this::showAbout), WRAP, WRAP);
+        }
         LinearLayout links = new LinearLayout(this);
         links.setGravity(Gravity.START);
         links.addView(action(labels.getString("sources"), this::showSources),
@@ -217,6 +251,30 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         rule(root);
         root.addView(links);
         return root;
+    }
+
+    // Both the native sheet and the WebView read the very same paragraphs.
+    private JSONArray localizedReading(String lang) throws JSONException {
+        JSONArray parts = card.optJSONArray("sections");
+        JSONArray result = new JSONArray();
+        String prior = "";
+        for (int i = 0; parts != null && i < parts.length(); i++) {
+            JSONObject section = parts.getJSONObject(i);
+            JSONObject words = section.getJSONObject("copy").getJSONObject(lang);
+            JSONObject part = new JSONObject().put("heading", words.getString("heading"))
+                    .put("paragraphs", words.getJSONArray("paragraphs"));
+            String kind = section.getString("kind");
+            if (!prior.equals(kind)) {
+                String caption = "platform".equals(kind) ? labels.getString("storyPlatform")
+                        : "device".equals(kind) ? labels.getString("storyDevice") : labels.getString("storyObject");
+                if ("device".equals(kind)) caption += " · " + card.getString("device");
+                if ("platform".equals(kind)) caption += " · " + LibraryQuery.PLATFORMS[getIntent().getIntExtra("shelf", 0)];
+                part.put("group", caption);
+            }
+            prior = kind;
+            result.put(part);
+        }
+        return result;
     }
 
     static final int EDITION = 41;
@@ -285,7 +343,16 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             String key = keys.next(), value = specs.getString(key);
             facts.put(new JSONArray().put(labels.getString(key)).put(values.optString(value, value)));
         }
-        data.put("facts", facts);
+        JSONArray reading = localizedReading(lang);
+        data.put("facts", facts).put("reading", reading).put("aboutEdition", labels.getString("aboutEdition"))
+                .put("illustration", labels.getString("illustration")).put("photograph", labels.getString("photograph"));
+        if (state != null) data.put("scroll", state.getInt("readingY"));
+        for (int i = 0; i < reading.length(); i++) {
+            int chapter = i;
+            exhibit.route("refs-" + i, () -> showSources(chapter));
+        }
+        exhibit.route("label-refs", () -> showSources(-2));
+        exhibit.route("about", this::showAbout);
         for (String tab : new String[]{"overview", "history", "gallery", "games"}) {
             exhibit.route(tab, () -> {
                 section = tab;
@@ -340,19 +407,30 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
         parent.addView(line, MATCH, dp(1));
     }
 
-    private void showSources() {
-        JSONArray sources = card.optJSONArray("sources");
-        String[] names = new String[sources.length()];
-        for (int i = 0; i < names.length; i++) names[i] = Uri.parse(sources.optString(i)).getHost();
-        panel("sources", new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(labels.optString("sources"))
-                .setItems(names, (dialog, which) -> openLink(sources.optString(which))));
+    private void showSources() { showSources(-1); }
+
+    private void showSources(int selected) {
+        sourceSection = selected;
+        panel("sources", MuseumReferences.list(this, labels, card, selected, mediaLabel(), this::openLink));
+    }
+
+    private String mediaLabel() {
+        String media = labels.optString("illustration");
+        JSONObject photo = card.optJSONObject("photo");
+        if (photo != null) media += "\n" + labels.optString("photograph") + " · "
+                + photo.optString("author") + " · " + photo.optString("license");
+        return media;
+    }
+
+    private void showAbout() {
+        MuseumReferences.about(this, labels, card.optString("id"), mediaLabel());
     }
 
     private void showCredit() {
         String credit = card.optString("credit");
         Matcher match = CREDIT_LINK.matcher(credit);
         AlertDialog.Builder dialog = new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(labels.optString("imageCredit"))
-                .setMessage(match.replaceAll("$1"))
+                .setMessage(mediaLabel() + "\n\n" + match.replaceAll("$1") + "\n" + card.optString("creditSource"))
                 .setPositiveButton(Uri.parse(card.optString("creditSource")).getHost(),
                         (d, w) -> openLink(card.optString("creditSource")));
         if (match.reset().find()) {
@@ -403,13 +481,7 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) getCurrentFocus().performClick();
             return true;
         }
-        if (scroll != null && (key == KeyEvent.KEYCODE_DPAD_UP || key == KeyEvent.KEYCODE_DPAD_DOWN)) {
-            int direction = key == KeyEvent.KEYCODE_DPAD_UP ? -1 : 1;
-            if (event.getAction() == KeyEvent.ACTION_DOWN && scroll.canScrollVertically(direction)) {
-                scroll.scrollBy(0, direction * dp(56));
-                return true;
-            }
-        }
+        // ScrollView.arrowScroll keeps chapter links reachable between long paragraphs.
         return super.dispatchKeyEvent(event);
     }
 
@@ -434,7 +506,12 @@ public final class PlatformHistoryActivity extends AppCompatActivity {
 
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
-        if (exhibit != null) { exhibit.save(state); state.putString("section", section); }
+        if (exhibit != null) {
+            exhibit.save(state);
+            state.putString("section", section);
+            state.putInt("readingY", Math.round(exhibit.getScrollY() / getResources().getDisplayMetrics().density));
+        }
+        state.putInt("sourceSection", sourceSection);
         if (scroll != null) state.putInt("scroll", scroll.getScrollY());
         state.putString("panel", openPanel);
     }

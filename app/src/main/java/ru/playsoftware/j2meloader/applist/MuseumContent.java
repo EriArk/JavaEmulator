@@ -70,7 +70,8 @@ final class MuseumContent {
                 if (doc.has("cover")) image(doc.getString("cover"), "image/webp");
             } else if (id.startsWith("card-")) {
                 localized(doc.getJSONObject("copy"), "headline", "article");
-                if (doc.has("sources")) links(doc.getJSONArray("sources"));
+                if (doc.has("sources")) checkSources(doc);
+                if (doc.has("sections")) validateReading(context, doc);
             } else {
                 text(doc, "author");
                 text(doc, "license");
@@ -107,6 +108,77 @@ final class MuseumContent {
     private static void links(JSONArray sources) throws JSONException, IOException {
         if (sources.length() == 0) throw new IOException("Missing Museum sources");
         for (int i = 0; i < sources.length(); i++) link(sources.getString(i));
+    }
+
+    static void checkSources(JSONObject doc) throws JSONException, IOException {
+        JSONArray urls = doc.getJSONArray("sources");
+        links(urls);
+        if (!doc.has("sourceLabels")) return;
+        JSONArray titles = doc.getJSONArray("sourceLabels");
+        if (titles.length() != urls.length()) throw new IOException("Source count mismatch");
+        for (int i = 0; i < titles.length(); i++) {
+            Object value = titles.get(i);
+            if (!(value instanceof String) || ((String) value).trim().isEmpty())
+                throw new IOException("Missing source label");
+        }
+    }
+
+    private static void references(JSONArray numbers, int count) throws JSONException, IOException {
+        if (numbers.length() == 0) throw new IOException("Missing reference");
+        for (int i = 0; i < numbers.length(); i++)
+            if (!(numbers.get(i) instanceof Integer) || numbers.getInt(i) < 1 || numbers.getInt(i) > count)
+                throw new IOException("Reference out of range");
+    }
+
+    private static void validateReading(Context context, JSONObject doc) throws JSONException, IOException {
+        if (!doc.optString("edition").matches("[0-9a-f]{64}") || !doc.has("sourceLabels"))
+            throw new IOException("Missing edition or references");
+        for (String key : new String[]{"maker", "device", "country", "year"}) text(doc, key);
+        JSONObject vocabulary = new JSONObject(ArchiveCatalogue.text(context, "platform-history/localization.json"));
+        JSONObject languages = vocabulary.getJSONObject("labels");
+        JSONObject specs = doc.getJSONObject("specs");
+        JSONObject intro = doc.getJSONObject("copy");
+        if (specs.length() == 0) throw new IOException("Missing specifications");
+        for (Iterator<String> it = languages.keys(); it.hasNext();) {
+            String lang = it.next();
+            if (!intro.has(lang) || !vocabulary.getJSONObject("countries").getJSONObject(lang)
+                    .has(doc.getString("country"))) throw new IOException("Unsupported exhibit translation");
+            for (Iterator<String> keys = specs.keys(); keys.hasNext();) {
+                String key = keys.next();
+                text(specs, key);
+                text(languages.getJSONObject(lang), key);
+            }
+        }
+        int count = doc.getJSONArray("sources").length();
+        JSONObject introRefs = doc.getJSONObject("citations");
+        references(introRefs.getJSONArray("card"), count);
+        references(introRefs.getJSONArray("facts"), count);
+        JSONArray parts = doc.getJSONArray("sections");
+        String last = "";
+        for (int i = 0; i < parts.length(); i++) {
+            JSONObject part = parts.getJSONObject(i);
+            String kind = part.getString("kind");
+            if (!(i == 0 ? "object".equals(kind) || "platform".equals(kind)
+                    : last.equals(kind) || ("platform".equals(last) && "device".equals(kind))))
+                throw new IOException("Invalid section order");
+            last = kind;
+            JSONArray refs = part.getJSONArray("citations");
+            if (refs.length() == 0) throw new IOException("Missing paragraphs");
+            for (int j = 0; j < refs.length(); j++) references(refs.getJSONArray(j), count);
+            JSONObject copy = part.getJSONObject("copy");
+            for (Iterator<String> langs = intro.keys(); langs.hasNext();) {
+                JSONObject body = copy.getJSONObject(langs.next());
+                text(body, "heading");
+                JSONArray paragraphs = body.getJSONArray("paragraphs");
+                if (paragraphs.length() != refs.length()) throw new IOException("Paragraph count mismatch");
+                for (int j = 0; j < paragraphs.length(); j++) {
+                    Object value = paragraphs.get(j);
+                    if (!(value instanceof String) || ((String) value).trim().isEmpty())
+                        throw new IOException("Empty paragraph");
+                }
+            }
+        }
+        if (parts.length() == 0 || last.equals("platform")) throw new IOException("Incomplete reading");
     }
 
     private static void image(String encoded, String mime) throws IOException {
@@ -163,7 +235,7 @@ final class MuseumContent {
             if (!key.matches(id.substring(5) + "-[0-9]+") || !ids.add(key))
                 throw new IOException("Invalid or duplicate stop");
             localized(stop.getJSONObject("copy"), "title", "narration");
-            links(stop.getJSONArray("sources"));
+            checkSources(stop);
             JSONArray devices = stop.getJSONArray("exhibits");
             if (devices.length() < 1 || devices.length() > 3) throw new IOException("Invalid exhibit count");
             Set<String> unique = new HashSet<>();
@@ -244,6 +316,25 @@ final class MuseumContent {
         JSONObject copy = update.getJSONObject("copy");
         preserveTranslations(card.getJSONObject("copy"), copy);
         card.put("copy", copy);
-        if (update.has("sources")) card.put("sources", update.getJSONArray("sources"));
+        if (update.has("sections")) {
+            for (String key : new String[]{"device", "year", "country", "maker", "specs",
+                    "citations", "sources", "sourceLabels", "sections", "edition"})
+                card.put(key, update.get(key));
+        } else if (update.has("sources")) {
+            // A legacy list has no passage numbers. Never associate older URLs with newer paragraphs.
+            if (card.has("sections")) {
+                JSONArray kept = card.getJSONArray("sources"), labels = card.getJSONArray("sourceLabels");
+                JSONArray old = update.getJSONArray("sources");
+                for (int i = 0; i < old.length(); i++) {
+                    String url = old.getString(i);
+                    boolean present = false;
+                    for (int j = 0; j < kept.length(); j++) if (url.equals(kept.optString(j))) present = true;
+                    if (!present) { kept.put(url); labels.put(url); }
+                }
+            } else {
+                card.put("sources", update.getJSONArray("sources"));
+                if (update.has("sourceLabels")) card.put("sourceLabels", update.getJSONArray("sourceLabels"));
+            }
+        }
     }
 }

@@ -21,6 +21,9 @@ remaining limitations. Do not rewrite published history just to expand messages.
 ## Local setup
 
 - JDK 21 (used by the current local verification environment).
+- Python 3.8+ for the shared offline Museum exporter (standard library only).
+  Gradle uses `python3` on Linux/macOS and `python` on Windows. Override the
+  interpreter with `-PmuseumPython=/path/to/python` when using an environment.
 - Android SDK Platform 34 and Build Tools 34.0.0.
 - Android NDK 22.1.7171670 and platform-tools for device/emulator checks.
 - Git for pinned peer dependencies; the app source ZIP needs no own Git history.

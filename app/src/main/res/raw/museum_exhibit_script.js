@@ -8,8 +8,11 @@ const symbols = {
   games:'M8 6h8c3 0 4 2 5 8 1 5-2 6-5 2l-1-1H9l-1 1c-3 4-6 3-5-2 1-6 2-8 5-8Z M6 11h5m-2.5-2.5v5m7.5-3h.1m2 2h.1'
 };
 function openSection(section) {
+  const longForm = byId('reading').childElementCount > 0;
+  byId('historyDevice').hidden = section === 'overview';
+  byId('historyHeadline').hidden = byId('article').hidden = longForm;
   for (const id of tabs) {
-    byId(id+'Pane').hidden = id !== section;
+    byId(id+'Pane').hidden = id !== section && !(id === 'history' && longForm && section === 'overview');
     const tab = byId(id);
     if (!tab) continue;
     if (id === section) tab.setAttribute('aria-current','page'); else tab.removeAttribute('aria-current');
@@ -32,6 +35,33 @@ function renderMuseum(m) {
   for (const id of ['exhibit','device','headline','article','sources','credit'])
     byId(id).textContent = m[id];
   byId('intro').textContent = m.article;
+  byId('illustration').textContent = m.illustration;
+  byId('about').textContent = m.aboutEdition;
+  byId('label-refs').textContent = m.sources;
+  const reading = byId('reading');
+  reading.textContent = '';
+  for (const [index,part] of (m.reading || []).entries()) {
+    const chapter = document.createElement('section');
+    if (part.group) {
+      const group = document.createElement('p');
+      group.className = 'group'; group.textContent = part.group;
+      chapter.append(group);
+    }
+    const h = document.createElement('h3');
+    h.textContent = part.heading;
+    chapter.append(h);
+    for (const text of part.paragraphs) {
+      const p = document.createElement('p');
+      p.textContent = text; chapter.append(p);
+    }
+    const link = document.createElement('a');
+    link.id = 'refs-' + index;
+    link.className = 'citation';
+    link.href = 'open/' + link.id + '?focus=' + link.id;
+    link.textContent = m.sources;
+    link.setAttribute('aria-label', m.sources + ' · ' + part.heading);
+    chapter.append(link); reading.append(chapter);
+  }
   byId('historyDevice').textContent = byId('galleryDevice').textContent = m.device;
   byId('historyHeadline').textContent = m.headline;
   byId('metadata').textContent = [m.year,m.maker,m.country].filter(Boolean).join(' · ');
@@ -45,7 +75,7 @@ function renderMuseum(m) {
   if (m.photo) {
     byId('photoImage').src = 'museum-photos/' + m.photo.file;
     byId('photoImage').alt = m.device;
-    byId('photoSource').textContent = m.photo.author + ' · ' + m.photo.license;
+    byId('photoSource').textContent = m.photograph + ' · ' + m.photo.author + ' · ' + m.photo.license;
   }
   byId('facts').textContent = '';
   for (const [name,value] of m.facts) {
@@ -66,7 +96,10 @@ function renderMuseum(m) {
   document.body.classList.toggle('pad',m.controller);
   openSection(byId(m.section) ? m.section : 'overview');
   if (m.controller && m.focus && byId(m.focus)?.offsetWidth) byId(m.focus).focus({preventScroll:true});
-  if (m.openNote) byId('note').scrollIntoView({block:'center'});
+  requestAnimationFrame(() => {
+    if (m.openNote) byId('note').scrollIntoView({block:'center'});
+    else if (m.scroll > 0) window.scrollTo(0,m.scroll);
+  });
 }
 function museumKey(key) {
   document.body.classList.add('pad');
@@ -82,12 +115,25 @@ function museumKey(key) {
     return;
   }
   const down = key === 'down', before = scrollY;
-  window.scrollBy(0,(down?1:-1)*Math.max(50,innerHeight*.45));
-  if (Math.abs(scrollY-before)>1) return;
-  const citations = [...document.querySelectorAll('article:not([hidden]) .citation')].filter(a=>a.offsetWidth);
-  const i = citations.indexOf(focused);
-  const next = i < 0 ? (down ? citations[0] : null) : citations[i + (down ? 1 : -1)];
-  if (next) next.focus();
+  const topBar = document.body.classList.contains('native-bars');
+  const height = document.querySelector('footer').offsetHeight;
+  const top = topBar ? height : 0, bottom = innerHeight - (topBar ? 0 : height);
+  const links = [...document.querySelectorAll('article:not([hidden]) .citation')].filter(a=>a.offsetWidth);
+  const sequence = down ? links : links.reverse();
+  const i = sequence.indexOf(focused);
+  const visible = a => {
+    const rect = a.getBoundingClientRect();
+    return rect.top >= top && rect.bottom <= bottom;
+  };
+  // Never jump over unread paragraphs, or past a chapter's references.
+  const next = sequence.slice(i + 1).find(visible);
+  if (next) { next.focus({preventScroll:true}); return; }
+  window.scrollBy(0,(down ? 1 : -1) * Math.max(40,(bottom-top)*.48));
+  if (Math.abs(scrollY - before) > 1) {
+    if (i >= 0 && !visible(focused)) current.focus({preventScroll:true});
+    return;
+  }
+  if (!down && !before && i >= 0) current.focus({preventScroll:true});
   else if (document.body.classList.contains('native-bars'))
     location.href = 'open/' + (down ? 'dock' : 'toolbar') + '?focus=' + focused.id;
   else current.focus({preventScroll:true});
