@@ -1,0 +1,63 @@
+{
+  "id": "tour-34",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "34-01": {
+      "sources": [
+        "gamebuino:1",
+        "gamebuino:4",
+        "gamebuino:5"
+      ],
+      "supports": "The French Classic and English specification give the dimensions and monochrome LCD. Rodot announces the first machine on Arduino. The drawing task is the guide’s."
+    },
+    "34-02": {
+      "sources": [
+        "arduboy:2"
+      ],
+      "supports": "TEAM a.r.g. provides the editor. The developer’s game notes on the key, door, fan, spikes and holding B in the air underpin this imagined placement exercise."
+    },
+    "34-03": {
+      "sources": [
+        "pokitto:5",
+        "pokitto:6"
+      ],
+      "supports": "Valola’s simulator and catsfolly’s first-hand account on 1 June 2017, post 4. Parameterising the size of map rectangles led to the idea for the zoom transition."
+    },
+    "34-04": {
+      "sources": [
+        "espboy:3"
+      ],
+      "supports": "Sokolov’s listing below Пример простой игры на LGE C. redraw, playersMove, computersMove and game establish colours, controls and a last-taker win. Leaving 12, 8, 4 and 0 is the guide’s deduction."
+    },
+    "34-05": {
+      "sources": [
+        "makecode:12"
+      ],
+      "supports": "Microsoft, Buttons. Eight buttons required. Their placement is a recommendation, and Menu can wake a sleeping board. No claim that every manufacturer followed the drawing."
+    },
+    "34-06": {
+      "sources": [
+        "picopad:8",
+        "picosystem:12",
+        "gamebuino-meta:12"
+      ],
+      "supports": "Czech USB instructions and Pimoroni's upload procedure concern entering UF2 mode, not distributing a single binary across devices. Gamebuino’s Quality Seal, user experience section on pictograms for young children.",
+      "earlierLeads": [
+        "**Additional source:** https://github.com/Pajenicko/Picopad ; https://arcade.makecode.com/hardware/adding"
+      ]
+    }
+  },
+  "thread": "Design a handheld together. Work from a sheet of paper through a room, a transition, a short game, the placement of keys, and the first player who has to find a way in."
+}

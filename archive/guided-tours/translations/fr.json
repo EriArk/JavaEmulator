@@ -837,52 +837,52 @@
       "narration": "PewPew permet de voir un programme comme des étapes simples: lire l'entrée, changer l'état et éclairer les bons points. Un petit appareil rend cette connexion visible.Les jeux peuvent enseigner non seulement un sujet, mais comment les jeux eux-mêmes fonctionnent."
     },
     "34-01": {
-      "title": "Une console que vous pouvez comprendre",
-      "narration": "Gamebuino Classic permettait aux amateurs de créer de petits jeux sur un microcontrôleur accessible. Les appareils et les outils de développement formaient un kit créatif accessible. Ce qui importait, ce n’était pas seulement le nombre de jeux existants, mais la capacité à créer le prochain."
+      "title": "Une feuille à carreaux",
+      "narration": "De quelle place dispose-t-on pour le jeu ? Sur une feuille de cahier, délimitez un rectangle de 84 carreaux de large sur 48 de haut. Voilà tout l’écran de la première Gamebuino d’Aurélien Rodot. On peut noircir chaque case ou la laisser blanche. Essayez de dessiner un personnage dans un coin. On voit de quel côté il regarde ?"
     },
     "34-02": {
-      "title": "Les jeux comme catalogue partagé d'auteurs",
-      "narration": "Arduboy a combiné un matériel compact, un écran monochrome et une communauté active de créateurs. Les jeux indépendants sont au cœur de la plate-forme, les développeurs n'ont pas à attendre la décision d'un éditeur traditionnel."
+      "title": "La clé au plafond",
+      "narration": "Pour Mystic Balloon sur Arduboy, l’équipe a.r.g. a conçu un éditeur de niveaux. Imaginons une pièce où la clé qui donne accès à l’escalier pend tout en haut. Le garçon a trois ballons. En maintenant B pendant le saut, il peut flotter en l’air. Où placer le ventilateur pour le porter jusqu’à la clé ? Gare aux piques, chaque ballon vaut une vie."
     },
     "34-03": {
-      "title": "Ouverture du dossier et possibilités",
-      "narration": "Pokitto est destiné aux passionnés qui expérimentent avec les jeux et l'appareil lui-même. Un écran couleur et l'extensibilité suggèrent de nouvelles idées.Dans cette culture, la documentation et les outils sont des membres à part entière du monde du jeu."
+      "title": "Un zoom improvisé",
+      "narration": "Quelle taille donner au plan de chaque niveau ? Sur son ordinateur, catsfolly, qui adaptait Squiddy à la Pokitto, faisait des essais. Il suffisait de changer un nombre pour agrandir tous les petits rectangles du plan. D’où l’idée de le faire sous les yeux du joueur. Le plan s’agrandit jusqu’à occuper tout l’écran et la partie commence."
     },
     "34-04": {
-      "title": "Matériel en tant que projet",
-      "narration": "ESPboy démontre une approche dans laquelle un appareil de poche peut être la base d'un projet d'électronique personnelle. Les environnements de jeu, y compris Little Game Engine, donnent aux auteurs leurs propres outils.Tout programme ESPboy n'appartient pas à un seul format."
+      "title": "Laissez-en douze à l’ordinateur",
+      "narration": "Voici quinze bâtonnets rouges tirés d’une leçon de programmation sur ESPboy. La flèche gauche en prend un, celle du bas deux, celle de droite trois. Les bâtonnets pris virent au gris. Qui prend le dernier gagne. Commencez par trois. Ensuite, complétez à quatre ce que vient de prendre l’ordinateur. Combien en reste-t-il après chacun de vos coups ?"
     },
     "34-05": {
-      "title": "Un environnement, de nombreuses cartes",
-      "narration": "MakeCode Arcade prend en charge plusieurs appareils physiques, ce qui diffère d'une plateforme construite autour d'un seul boîtier. Un jeu est créé pour un environnement logiciel et une carte particulière lui donne une forme physique."
+      "title": "Où mettre le bouton Reset ?",
+      "narration": "Plaçons les boutons de notre console. Microsoft en prévoit huit pour les cartes MakeCode Arcade. Les quatre directions à gauche. Le bouton A un peu plus haut et à droite du B. Gardons Menu à portée de main pour réveiller la console. Reste le bouton de réinitialisation. Microsoft lui suggère une place près de la prise USB."
     },
     "34-06": {
-      "title": "Le prochain auteur, c'est vous",
-      "narration": "PicoPad, PicoSystem et Gamebuino META offrent différentes combinaisons d'outils, d'écrans et de microcontrôleurs, même les processeurs apparentés ne font pas leurs bibliothèques identiques. L'importante qualité partagée est une invitation à créer, pas seulement à consommer."
+      "title": "À vous de passer la main",
+      "narration": "Expliquez à un ami comment charger un jeu. Sur la Picopad éteinte, maintenez BOOTSEL en branchant le câble USB. Sur la PicoSystem, maintenez X à la mise sous tension. Essayez maintenant d’expliquer le jeu sans un mot. Le guide de la Gamebuino META conseille les pictogrammes pour que même un enfant qui ne sait pas encore lire puisse jouer."
     },
     "35-01": {
-      "title": "Une armoire d'arcade de la taille d'un jouet",
-      "narration": "Tiny Arcade transforme la forme d'une armoire d'arcade en un objet miniature, l'affichage et les commandes diminuent. Un auteur doit décider comment un jeu reste reconnaissable à cette échelle."
+      "title": "Deux voitures sans pilote",
+      "narration": "Ne touchez pas tout de suite au manche. En 2019, NK0d3R a repris pour Radical Racing: Rivalry Refueled une astuce des grandes bornes d’arcade. Attendez un peu sur l’écran titre ou le menu principal et une course se lance. Un mot clignote en bas à droite. C’est l’ordinateur qui conduit les deux voitures."
     },
     "35-02": {
-      "title": "Une console sur un porte-clés",
-      "narration": "Le Thumby original possède un écran de 72 × 40, un petit pavé directionnel et deux boutons d’action. Il s’agit d’un objet programmable plutôt que d’une simple réplique décorative d’une console."
+      "title": "La voie sans camions",
+      "narration": "Prenons le volant sur un porte-clés. Dans TinyTraffic de DrRandom0, les 72 points de large de l’écran de la Thumby suffisent à trois voies. On démarre au milieu. Une pression décale la voiture de seize points. Observez les camions. Ils ne passent jamais au milieu. Les petites voitures, elles, peuvent vous y percuter."
     },
     "35-03": {
-      "title": "Un jeu sans mots inutiles",
-      "narration": "Lorsque le texte occupe une grande partie de l’écran, les auteurs recherchent des symboles simples et des actions directes. Un jeu minuscule rend visible la clarté de ses règles, la complexité peut venir du comportement plutôt que du nombre d’éléments de l’interface."
+      "title": "Au ras de la chaussée",
+      "narration": "Descendons pour traverser la route à petits bonds. Dans Tiny Frog, Zach Falcone a créé un monde de 224 points de large sur 216 de haut. Pour le faire tenir sur la même Thumby, il a fait suivre la grenouille par une caméra. Appuyez sur A pour sauter vers les bulldozers. Plus loin, il y a la rivière. B permet de reculer d’un bond."
     },
     "35-04": {
-      "title": "La couleur change les conditions",
-      "narration": "Thumby Color poursuit l'idée d'une console miniature programmable, mais utilise un matériel différent et son propre environnement de jeu. La couleur offre de nouvelles façons de distinguer les objets, c'est une nouvelle génération, pas seulement l'activation de la couleur dans un ancien programme."
+      "title": "Il reste trois rangées",
+      "narration": "Sur la Thumby Color, on peut voir ce qui nous a écrasés. Après une collision, techno_user314, l’auteur de FroggyRoad, a pris soin de laisser trois rangées à l’écran. Celle de la grenouille et ses deux voisines. Pour retenter la traversée, choisissez le même numéro de monde dans le menu. Une pression à droite vous amène directement au 99."
     },
     "35-05": {
-      "title": "Encore moins d'espace",
-      "narration": "L'écran de PewPew est composé de seulement 8 × 8 points de lumière. Les jeux peuvent exister ici avec presque aucune ressource graphique.Une bonne mécanique survit à cette échelle lorsque les joueurs peuvent voir les conséquences de chaque action."
+      "title": "Deux points pour une voiture",
+      "narration": "Dans Frog, Radomir Dopieralski a casé deux routes sur les huit rangées lumineuses de la PewPew. On part du bas. Un point mobile, c’est un piéton. Deux points côte à côte, une voiture. Un trou dans la circulation ? Sautez ! Prenez le temps de regarder depuis les deux bandes d’herbe du milieu. Sur l’autre route, ça roule deux fois plus vite."
     },
     "35-06": {
-      "title": "La taille n'est pas le contenu",
-      "narration": "Arduboy offre un peu plus d’espace que ces appareils miniatures, mais a aussi une culture indépendante de petits jeux. Comparez non pas le nombre de pixels, mais à quel point les jeux se sentent différents, c’est ce qui distingue une plateforme de jeu d’une démonstration technique."
+      "title": "Écoutez le moteur",
+      "narration": "Revenons à la course de l’entrée. La première version, Radical Racing: Rivalry, tournait sur l’écran monochrome de l’Arduboy. Quand passer la vitesse supérieure ? À l’oreille, impossible. Pour gagner de la place en mémoire, NK0d3R a renoncé au son. Gardez un œil sur la jauge de surchauffe. Quand elle est pleine, le moteur explose."
     },
     "36-01": {
       "title": "Une tentative de changer l'écran lui-même",

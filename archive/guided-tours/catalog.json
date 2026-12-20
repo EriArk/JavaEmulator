@@ -4209,16 +4209,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Консоль, которую можно понять",
-              "narration": "Gamebuino Classic позволяла любителям создавать небольшие игры на доступном микроконтроллере. Устройство и инструменты разработки образовывали понятный творческий набор. Важным становилось не только число игр, но возможность написать следующую."
+              "title": "Листок в клетку",
+              "narration": "Сколько места у нас под игру? Отсчитайте на тетрадном листе 84 клетки в ширину и 48 в высоту. Вот и весь экран первой приставки Gamebuino, которую придумал Орельен Родо. Клетку можно закрасить или оставить пустой. Попробуйте нарисовать в углу человечка. Видно, в какую сторону он смотрит?"
             },
             "en": {
-              "title": "A console you can understand",
-              "narration": "Gamebuino Classic allowed enthusiasts to create small games on an accessible microcontroller. Device and development tools formed an approachable creative kit. What mattered was not only how many games existed but the ability to make the next one."
+              "title": "A sheet of graph paper",
+              "narration": "How much room do we have for a game? Take a sheet of graph paper and mark off 84 squares across and 48 down. That’s the whole screen Aurélien Rodot gave his first Gamebuino. Each square can be dark or light. Try drawing a character in one corner. Can you tell which way it’s facing?"
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gamebuino:1",
+            "gamebuino:4",
+            "gamebuino:5"
+          ]
         },
         {
           "id": "34-02",
@@ -4227,18 +4232,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игры как общий каталог авторов",
-              "narration": "Arduboy объединила компактное железо, монохромный экран и активное сообщество создателей. Самостоятельные игры становятся центральной частью платформы. Разработчику не требуется ждать решения традиционного издателя."
+              "title": "Повесим ключ повыше",
+              "narration": "Команда a.r.g. сделала редактор уровней для своей игры Mystic Balloon на Arduboy. Давайте придумаем комнату. Ключ от двери на лестницу повесим под потолком. У мальчика три воздушных шарика. Если в прыжке зажать B, он зависнет в воздухе. Куда поставить вентилятор, чтобы подбросить его к ключу? Осторожнее с шипами. Каждый шарик — одна жизнь."
             },
             "en": {
-              "title": "Games as a shared catalogue of authors",
-              "narration": "Arduboy combined compact hardware, a monochrome display and an active community of creators. Independent games are central to the platform. Developers do not have to wait for a traditional publisher's decision."
+              "title": "Put the key out of reach",
+              "narration": "Let’s design a room for Mystic Balloon. TEAM a.r.g. made a level editor for this Arduboy game. Put the key to the stairs high above the floor. The boy has three balloons and can float if you hold B in midair. Where would you put a fan to give him a lift? Mind the spikes. Each balloon is a life."
             }
           },
           "playPromptEditorial": [
             "an authorized Arduboy homebrew title; inspect its actual author and license."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "arduboy:2"
+          ]
         },
         {
           "id": "34-03",
@@ -4247,16 +4255,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Открыть корпус и возможности",
-              "narration": "Pokitto рассчитана на любителей экспериментировать с играми и устройством. Цветной экран и расширяемость подсказывают новые идеи. В такой культуре документация и инструменты — полноценная часть игрового мира."
+              "title": "Как карта выросла",
+              "narration": "Автор версии Squiddy для Pokitto под ником catsfolly никак не мог выбрать размер карты. Рисовал её на компьютере из прямоугольников и для удобства оставил в программе одно число, от которого зависел размер каждой клетки. Тут и пришла идея. А что, если менять число прямо на глазах у игрока? Карта растянется на весь экран, и можно начинать игру."
             },
             "en": {
-              "title": "Opening the case and possibilities",
-              "narration": "Pokitto is intended for enthusiasts who experiment with games and the device itself. A colour display and extensibility suggest new ideas. In this culture documentation and tools are full members of the game world."
+              "title": "An accidental zoom",
+              "narration": "On a computer, catsfolly was trying out different sizes for a map in the Pokitto version of Squiddy. Each square was a little rectangle. The programmer left its size easy to change, then had an idea. What if the squares grew while you watched? The map could fill the screen and take you straight into the level."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "pokitto:5",
+            "pokitto:6"
+          ]
         },
         {
           "id": "34-04",
@@ -4265,16 +4277,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Железо как проект",
-              "narration": "ESPboy показывает подход, при котором карманное устройство может быть основой самостоятельного электронного проекта. Игровые среды, включая Little Game Engine, дают авторам свои способы работы. Не всякая программа для ESPboy принадлежит одному формату."
+              "title": "Оставьте компьютеру двенадцать",
+              "narration": "Перед нами пятнадцать красных палочек из урока программирования для ESPboy. Стрелка влево забирает одну, вниз — две, вправо — три. Взятые палочки сереют. Кто заберёт последнюю, тот и выиграл. Попробуйте начать с трёх. А дальше каждый раз добирайте до четырёх то, что перед вами взял компьютер. Сколько палочек остаётся после каждого вашего хода?"
             },
             "en": {
-              "title": "Hardware as a project",
-              "narration": "ESPboy demonstrates an approach in which a pocket device can be the basis of a personal electronics project. Game environments, including Little Game Engine, give authors their own tools. Not every ESPboy program belongs to one format."
+              "title": "Give the computer twelve",
+              "narration": "Here are fifteen red sticks from a programming lesson for ESPboy. Left takes one, down takes two, right takes three. Used sticks turn grey. Whoever takes the last stick wins. Try starting with three. From then on, make your move and the computer’s last move add up to four. Count what you leave behind each time."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "espboy:3"
+          ]
         },
         {
           "id": "34-05",
@@ -4283,18 +4298,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Одна среда, много плат",
-              "narration": "MakeCode Arcade поддерживает множество физических устройств. Это важное отличие от платформы, построенной вокруг единственного корпуса. Игра создаётся для программной среды, а конкретная плата воплощает её в железе."
+              "title": "Куда деть кнопку сброса?",
+              "narration": "Пора разместить кнопки на нашей приставке. В рекомендациях Microsoft для плат MakeCode Arcade их восемь. Четыре стрелки слева. Кнопка A чуть выше и правее B. Меню под рукой. Этой кнопкой приставку можно разбудить. Осталась кнопка сброса. Ей разработчики предлагают отвести место у разъёма USB."
             },
             "en": {
-              "title": "One environment, many boards",
-              "narration": "MakeCode Arcade supports multiple physical devices. This differs from a platform built around a single case. A game is created for a software environment and a particular board gives it physical form."
+              "title": "Where does Reset go?",
+              "narration": "Time to put the buttons on our console. Microsoft’s plans for boards that run MakeCode Arcade show eight. Four directions on the left. The A button just above and to the right of B. Menu within easy reach so you can wake the console. That leaves Reset. The designers suggest putting it over by the USB socket."
             }
           },
           "playPromptEditorial": [
             "an authorized MakeCode Arcade project, such as a verified official tutorial game."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "makecode:12"
+          ]
         },
         {
           "id": "34-06",
@@ -4305,19 +4323,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Следующий автор — ты",
-              "narration": "PicoPad, PicoSystem и Gamebuino META предлагают разные сочетания инструментов, экранов и микроконтроллеров. Даже родственный процессор не делает их игровые библиотеки одинаковыми. Главное общее качество — приглашение создавать, а не только потреблять."
+              "title": "Передайте другу",
+              "narration": "Объясните другу, как загрузить игру. На выключенной Picopad нужно зажать BOOTSEL и подключить кабель USB. На PicoSystem — держать X при включении. А теперь попробуйте объяснить без слов, как играть. В памятке для авторов игр на Gamebuino META советуют обойтись картинками. Тогда сыграть сможет и ребёнок, который пока не умеет читать."
             },
             "en": {
-              "title": "The next author is you",
-              "narration": "PicoPad, PicoSystem and Gamebuino META offer different combinations of tools, displays and microcontrollers. Even related processors do not make their libraries identical. The important shared quality is an invitation to create, not merely consume."
+              "title": "Pass it on",
+              "narration": "Tell a friend how to load a game. On a Picopad, hold BOOTSEL as you plug the USB cable into the switched-off console. On a PicoSystem, hold X as you switch it on. Now try explaining the game without words. The Gamebuino META guidelines suggest using pictures so even a child who can’t read yet can play."
             }
           },
           "playPromptEditorial": [
             "PicoPad Pixel Snake if the verified matching edition is available; distinguish CircuitPython, picogame and native firmware."
           ],
-          "editorialNotes": [
-            "**Additional source:** https://github.com/Pajenicko/Picopad ; https://arcade.makecode.com/hardware/adding"
+          "editorialNotes": [],
+          "citations": [
+            "picopad:8",
+            "picosystem:12",
+            "gamebuino-meta:12"
           ]
         }
       ]
@@ -4338,16 +4359,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Автомат размером с игрушку",
-              "narration": "Tiny Arcade превращает форму аркадного автомата в миниатюрный предмет. Уменьшается не только экран, но и органы управления. Автору приходится решать, как сделать игру узнаваемой при таком масштабе."
+              "title": "Две машины без водителей",
+              "narration": "Пока не трогайте джойстик. В 2019 году автор Radical Racing: Rivalry Refueled под ником NK0d3R научил крошечный автомат одному трюку больших собратьев. Стоит задержаться на заставке или в главном меню, и начнётся показательный заезд. Видите мигающую надпись в правом нижнем углу? За рулём обеих машин сидит компьютер."
             },
             "en": {
-              "title": "An arcade cabinet the size of a toy",
-              "narration": "Tiny Arcade turns the shape of an arcade cabinet into a miniature object. Both display and controls shrink. An author has to decide how a game remains recognisable at that scale."
+              "title": "Two cars, no drivers",
+              "narration": "Leave the joystick alone for a moment. In 2019 NK0d3R gave Radical Racing: Rivalry Refueled a trick of the big arcade machines. Wait at the title or the main menu and the game puts on a race. Look down in the right-hand corner for a flashing sign. The computer has taken the wheel of both cars."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tiny-arcade:12",
+            "tour-35:1"
+          ]
         },
         {
           "id": "35-02",
@@ -4356,16 +4381,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Консоль на связке ключей",
-              "narration": "Оригинальная Thumby имеет экран 72 × 40 точек, крошечную крестовину и две кнопки действия. Это полноценный программируемый предмет, а не просто декоративная копия приставки. Его размер сам задаёт творческий вызов."
+              "title": "Где не бывает грузовиков",
+              "narration": "Теперь сядем за руль сами. В игре TinyTraffic, которую сделал DrRandom0, на экране брелока Thumby шириной 72 точки поместились три полосы. Мы стартуем на средней. Одно нажатие сдвигает машину на 16 точек вбок. Понаблюдайте за грузовиками. Они ходят только по крайним полосам. А вот легковушку можно встретить и посередине."
             },
             "en": {
-              "title": "A console on a keyring",
-              "narration": "The original Thumby has a 72 × 40 display, a tiny directional pad and two action buttons. It is a programmable object rather than merely a decorative console replica. Its size establishes a creative challenge."
+              "title": "The lane trucks never take",
+              "narration": "Now take the wheel on a keyring. In DrRandom0’s TinyTraffic your car starts in the middle of three lanes on a Thumby screen just 72 dots wide. One tap moves it sixteen dots to the side. Watch the trucks for a while. They only use the outer lanes. The smaller cars can still get you in the middle."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "thumby:2",
+            "tour-35:2"
+          ]
         },
         {
           "id": "35-03",
@@ -4374,18 +4403,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игра без лишних слов",
-              "narration": "Когда текст занимает почти весь экран, автор ищет простые символы и непосредственные действия. В маленькой игре хорошо видно, насколько понятны её правила. Сложность можно создавать поведением, а не количеством интерфейсных элементов."
+              "title": "С другой стороны капота",
+              "narration": "Выходим из машины. Теперь будем пересекать дорогу прыжками. Зак Фалконе нарисовал для Tiny Frog целый мир шириной 224 точки и высотой 216. Чтобы показать его на том же брелоке, автор пустил камеру следом за лягушкой. Нажмите A, чтобы прыгнуть вперёд, навстречу бульдозерам. За дорогой река. Кнопка B поможет отскочить назад."
             },
             "en": {
-              "title": "A game without unnecessary words",
-              "narration": "When text occupies much of a display, authors seek simple symbols and direct actions. A tiny game makes the clarity of its rules visible. Complexity can come from behaviour rather than the number of interface elements."
+              "title": "The view from the road",
+              "narration": "Step out of the car. We’ll cross the road one hop at a time. Zach Falcone built a world 224 dots wide and 216 high for Tiny Frog. To fit it on the very same Thumby, he gave the frog a camera that follows it. Press A to hop towards the bulldozers and the river beyond. B takes you back a hop."
             }
           },
           "playPromptEditorial": [
             "a locally available original Thumby game from a verified author; inspect it at native resolution."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-35:3",
+            "thumby:2"
+          ]
         },
         {
           "id": "35-04",
@@ -4394,16 +4427,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Цвет меняет условия",
-              "narration": "Thumby Color продолжила идею миниатюрной программируемой консоли, но использует другое железо и собственную игровую среду. Цвет даёт новые способы различать объекты. Это новое поколение, а не простое включение цвета в старой программе."
+              "title": "Осталось три ряда",
+              "narration": "На Thumby Color можно рассмотреть, подо что вы попали. После столкновения автор FroggyRoad под ником techno_user314 нарочно оставляет на экране три ряда. Тот, где была лягушка, и два соседних. Хотите ещё раз попробовать? Выберите в меню прежний номер мира. Одно нажатие вправо сразу перенесёт к номеру 99."
             },
             "en": {
-              "title": "Colour changes the conditions",
-              "narration": "Thumby Color continued the idea of a miniature programmable console but uses different hardware and its own game environment. Colour offers new ways to distinguish objects. This is a new generation, not merely switching on colour in an old program."
+              "title": "Three rows left",
+              "narration": "On Thumby Color, try to work out just what hit you. After a collision in FroggyRoad, its author techno_user314 deliberately leaves three rows on screen, the one with the frog and one on either side. Want another go at the same crossing? Pick the same world number in the menu. A tap to the right takes you straight to 99."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-35:4",
+            "thumby-color:3"
+          ]
         },
         {
           "id": "35-05",
@@ -4412,18 +4449,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Ещё меньше пространства",
-              "narration": "У PewPew экран состоит всего из 8 × 8 световых точек. Здесь играть можно почти без графических ресурсов. Хорошая механика выдерживает даже такой масштаб, если игрок видит последствия каждого действия."
+              "title": "Две точки — машина",
+              "narration": "В игре Frog для PewPew Радомир Доперальский уместил на восьми рядах огоньков сразу две дороги. Начинаем снизу. Одна бегущая точка — пешеход, две рядом — машина. Появился просвет? Прыгайте! На двух полосках травы посередине можно ещё раз оглядеться. На второй дороге движение вдвое быстрее."
             },
             "en": {
-              "title": "Even less space",
-              "narration": "PewPew's display consists of just 8 × 8 points of light. Games can exist here with almost no graphics assets. A good mechanic survives that scale when players can see the consequences of each action."
+              "title": "Two dots make a car",
+              "narration": "In Frog, Radomir Dopieralski found room for two crossings on the PewPew’s eight rows of lights. Start at the bottom. One moving dot is a pedestrian, two together are a car. A gap opens. Hop! On the two grassy strips in the middle there’s time to look again. The traffic on the other side moves twice as fast."
             }
           },
           "playPromptEditorial": [
             "an authorized PewPew game such as game-snake."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "pewpew:2",
+            "pewpew:13"
+          ]
         },
         {
           "id": "35-06",
@@ -4432,17 +4473,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Размер не равен содержанию",
-              "narration": "Arduboy немного просторнее этих миниатюрных устройств, но тоже предлагает самостоятельную культуру небольших игр. Сравните не количество пикселей, а то, насколько разными ощущаются игры. Именно это отличает игровую платформу от технической демонстрации."
+              "title": "Послушайте мотор",
+              "narration": "Вернёмся к гонке, которую мы видели у входа. Её ранняя версия Radical Racing: Rivalry вышла на чёрно-белой Arduboy. Как понять, когда пора переключать передачу? Обороты на слух не определишь. Чтобы сэкономить память, NK0d3R обошёлся без звука. Следите за шкалой перегрева. Когда она заполнится, мотор взорвётся."
             },
             "en": {
-              "title": "Size is not content",
-              "narration": "Arduboy offers a little more room than these miniature devices, but also has an independent culture of small games. Compare not the number of pixels but how different the games feel. That is what distinguishes a game platform from a technical demonstration."
+              "title": "Listen to the engine",
+              "narration": "Back to the race we saw at the door. Its earlier version, Radical Racing: Rivalry, ran on the monochrome Arduboy. How do you know when to change up? You can’t hear the revs. NK0d3R deliberately saved space by leaving out the sound. Watch the warning gauge. Let it fill and the engine blows."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional sources:** https://tinycircuits.com/products/thumby ; https://tinycircuits.com/products/thumby-color ; https://tinycircuits.com/products/tinyarcade"
+          "editorialNotes": [],
+          "citations": [
+            "tour-35:5",
+            "tiny-arcade:12",
+            "arduboy:8"
           ]
         }
       ]

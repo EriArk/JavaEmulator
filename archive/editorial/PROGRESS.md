@@ -109,3 +109,7 @@ At 304e1c93, 60 of 90 exhibits had 288 sections and 730 reference entries. All 1
 ## 2026-12-20 · 10:56 UTC · Danger, Tiger, Panic and Jolla
 
 A beat sent by email, two siblings waiting for a turn at Wheel of Fortune, the pace of a crank and a call planned in the Helsinki queue. These four records pair contemporary coverage with hardware and developer accounts. The Playdate article separates the 2022 season from later offers. Validated in ten languages at source, pending publication.
+
+## 2026-12-20 · 11:06 UTC · From a piece of graph paper to a two-kilometre race
+
+Two walks, twelve stops and all ten languages. Design for an 84 × 48 screen, solve a game of sticks, compare three frog crossings and trace the two versions of Radical Racing. Five pinned references for the tiny games add version-specific evidence without changing the exhibit links. The manuscripts and saved route IDs remain in sync. Source checks passed, deployment is pending.

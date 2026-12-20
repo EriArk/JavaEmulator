@@ -1,0 +1,180 @@
+{
+  "id": "tour-35",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "35-01": {
+      "sources": [
+        "tiny-arcade:12",
+        "tour-35:1"
+      ],
+      "supports": "2019 Refueled documentation lists idle mode on both screens. The implementation selects two enemy cars and blinks the demo label at bottom right."
+    },
+    "35-02": {
+      "sources": [
+        "thumby:2",
+        "tour-35:2"
+      ],
+      "supports": "Screen width and control geometry in DrRandom0’s 2024 revision. The truck sprite can only be drawn on an outside lane. Ordinary cars can use all three."
+    },
+    "35-03": {
+      "sources": [
+        "tour-35:3",
+        "thumby:2"
+      ],
+      "supports": "The 224 by 216 figures are the world dimensions, not the screen. Falcone’s game moves the view with the frog and accepts A and B for vertical moves."
+    },
+    "35-04": {
+      "sources": [
+        "tour-35:4",
+        "thumby-color:3"
+      ],
+      "supports": "The post-impact branch explicitly keeps the frog’s row and its neighbours to show what happened. The world number resets the seed. Right on the menu selects 99."
+    },
+    "35-05": {
+      "sources": [
+        "pewpew:2",
+        "pewpew:13"
+      ],
+      "supports": "Frog starts at y=7. Rows 6 and 5 move one cell per four ticks, 2 and 1 one per two. Two central rows of grass. A car covers two cells and a pedestrian one."
+    },
+    "35-06": {
+      "sources": [
+        "tour-35:5",
+        "tiny-arcade:12",
+        "arduboy:8"
+      ],
+      "supports": "Refueled names the Arduboy game as its predecessor. Original programmer explicitly explains the decision to omit sound. The tachometer and the overheating gauge are separate.",
+      "earlierLeads": [
+        "**Additional sources:** https://tinycircuits.com/products/thumby ; https://tinycircuits.com/products/thumby-color ; https://tinycircuits.com/products/tinyarcade"
+      ]
+    }
+  },
+  "thread": "Take the wheel, cross the same road on foot and return to the first race on another machine. Follow the visual signals that do the work, from an idle screen to a silent engine.",
+  "limits": [
+    "These are documented versions on the original machines. Dates identify source snapshots, not necessarily first public availability. The two racing manuals give different shift-frame counts and both code revisions use a three-frame scroll constant. No exact duration is inferred. Tiny Frog, FroggyRoad and Frog are separate projects. A repeatable world seed is not a guarantee of identical timing."
+  ],
+  "references": [
+    {
+      "url": "https://github.com/NK0d3R/radical_racing_rivalry_refueled/blob/4a7a5f583c1ce835e4f751cf49b6b3a71a94ba31/radical_racing_rivalry_refueled/src/game/level.cpp#L167",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-10-28",
+      "by": "NK0d3R",
+      "title": "Rivalry Refueled · level.cpp",
+      "locator": "Lines 159–173 and 275–281 at the same revision as the Tiny Arcade manual",
+      "supports": "The idle race uses EnemyCar1 and EnemyCar2. The Demo label flashes at bottom right.",
+      "topics": {
+        "en": "Two computer drivers",
+        "ru": "Два компьютерных соперника",
+        "es": "Dos pilotos automáticos",
+        "pt-BR": "Dois pilotos automáticos",
+        "fr": "Deux pilotes automatiques",
+        "de": "Zwei Computer am Steuer",
+        "ja": "2台ともコンピューターが運転",
+        "zh-CN": "电脑驾驶的两辆车",
+        "ar": "سيارتان يقودهما الحاسوب",
+        "he": "המחשב נוהג בשתי המכוניות"
+      }
+    },
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/blob/6ed043b04a1f1b56e7f1fa1266bc38cfe5d70b9d/TinyTraffic/TinyTraffic.py#L87",
+      "type": "developer",
+      "language": "en",
+      "date": "2024-02-06",
+      "by": "DrRandom0 / TinyCircuits",
+      "title": "TinyTraffic.py",
+      "locator": "Game, main_game_loop, spawn_truck, draw_truck and final sprite setup at line 369",
+      "supports": "The starting lane is x=28. A left or right edge event animates a 16-pixel move to x=12 or x=44. Cars can take the centre. Trucks are only drawn in the outer lanes.",
+      "topics": {
+        "en": "Three lanes",
+        "ru": "Три полосы",
+        "es": "Tres carriles",
+        "pt-BR": "Três faixas",
+        "fr": "Trois voies",
+        "de": "Drei Fahrspuren",
+        "ja": "3車線の道路",
+        "zh-CN": "三条车道",
+        "ar": "ثلاثة مسارات",
+        "he": "שלושה נתיבים"
+      }
+    },
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/blob/26546aabc879d3b93afdc322b643686f383c2d81/TinyFrog/TinyFrog.py#L399",
+      "type": "developer",
+      "language": "en",
+      "date": "2023-09-02",
+      "by": "Zach Falcone / TinyCircuits",
+      "title": "Tiny Frog 1.0 · TinyFrog.py",
+      "locator": "Camera and World lines 399–416 and 439–478, game at 532–550",
+      "supports": "Camera follows the frog in a 224 × 216 world. Bulldozers and trucks precede turtles and logs, five homes. A jumps up and B jumps down.",
+      "topics": {
+        "en": "A camera for the frog",
+        "ru": "Камера за лягушкой",
+        "es": "Una cámara para la rana",
+        "pt-BR": "A câmera segue o sapo",
+        "fr": "Une caméra pour la grenouille",
+        "de": "Die Kamera folgt dem Frosch",
+        "ja": "カエルを追うカメラ",
+        "zh-CN": "跟着青蛙的镜头",
+        "ar": "كاميرا تتبع الضفدع",
+        "he": "מצלמה בעקבות הצפרדע"
+      }
+    },
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Color-Games/blob/22cadce30b966e35c8a45b528b67aec89864fdb5/FroggyRoad/main.py#L319",
+      "type": "developer",
+      "language": "en",
+      "date": "2025-05-04",
+      "by": "techno_user314 / TinyCircuits",
+      "title": "FroggyRoad · main.py",
+      "locator": "Lane, check_collision, lines 286–388 and adjacent arcade_description.txt",
+      "supports": "World number seeds generation. Menu left and right jump to 1 or 99. The right shoulder button and Up both advance. Logs and lilies. Game keeps three rows after an impact.",
+      "topics": {
+        "en": "Choosing a world",
+        "ru": "Выбор мира",
+        "es": "Elegir un mundo",
+        "pt-BR": "Escolha do mundo",
+        "fr": "Choix du monde",
+        "de": "Auswahl der Spielwelt",
+        "ja": "ワールド選択",
+        "zh-CN": "选择世界",
+        "ar": "اختيار العالم",
+        "he": "בחירת עולם"
+      }
+    },
+    {
+      "url": "https://github.com/NK0d3R/radical_racing_rivalry/blob/fc72593c4c459682c18338d22a33940551b2f183/README.md#L21",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-06-05",
+      "by": "NK0d3R",
+      "title": "Radical Racing: Rivalry v1.0.1",
+      "locator": "Gameplay and Controls, Managing your RPM and Things that were intentionally left out. Snapshot at fc72593",
+      "supports": "Two kilometres, clutch and shifting, overheating meter, deliberately omitted sound to reclaim code and data space. Identified as the starting point by the author of Refueled.",
+      "topics": {
+        "en": "The silent race",
+        "ru": "Гонка без звука",
+        "es": "Una carrera sin sonido",
+        "pt-BR": "Corrida sem som",
+        "fr": "La course silencieuse",
+        "de": "Rennen ohne Ton",
+        "ja": "音のないレース",
+        "zh-CN": "无声的比赛",
+        "ar": "سباق بلا صوت",
+        "he": "מרוץ בלי צליל"
+      }
+    }
+  ]
+}
