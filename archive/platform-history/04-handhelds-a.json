@@ -588,48 +588,537 @@
       "image": "design-concepts/platform-stickers/gp32.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://gamesdb.launchbox-app.com/platforms/details/135-gamepark-gp32",
-        "https://github.com/gameblabla/gp32emu"
+        "https://device.report/m/5f455aff4d0e1741561631ec11b3d6775e6467334f06c8eedf2281a7ea63a6e7.pdf#page=6",
+        "https://m.hexus.net/gaming/reviews/hardware/537-game-park-gp32-gamepad/?page=3",
+        "https://www.donga.com/news/amp/all/20011028/7752885/9",
+        "https://game.donga.com/14327/",
+        "https://game.donga.com/12904/",
+        "https://game.donga.com/12903/",
+        "https://game.donga.com/13889/",
+        "https://game.donga.com/14601/",
+        "https://game.donga.com/14189/",
+        "https://m.hexus.net/gaming/reviews/hardware/537-game-park-gp32-gamepad/?page=5",
+        "https://dl.openhandhelds.org/gp32/uploads/Home/GP32%20-%20Magazines/zineissue1.pdf#page=14"
       ],
       "specs": {
         "display": "320 × 240 px",
         "media": "SmartMedia",
-        "input": "D-pad / face buttons"
+        "input": "A / B / L / R / Start / Select"
       },
       "copy": {
         "en": {
-          "headline": "A handheld that welcomed homebrew",
-          "article": "South Korea's GamePark released the GP32 in 2001, with a color screen and SmartMedia cards at a time when portable gaming was changing rapidly. Its lasting reputation comes as much from independent developers as from commercial releases. Enthusiasts created games, tools, emulators and demonstrations for the machine, finding ways to use its hardware far beyond the original catalog. The GP32 became an early symbol of the open handheld scene."
+          "headline": "The second press of Start",
+          "article": "On GamePark’s GP32, Select took you through the opening menu until the Game logo came round. Start brought up the game icons. At this point B still took you back. Press Start a second time and you were in the game. The manual had a longer route back to the opening menu from there. Save or quit, switch the handheld off, then switch it on again."
         },
         "es": {
-          "headline": "Una portátil abierta a los creadores",
-          "article": "GamePark lanzó la GP32 en Corea del Sur en 2001, con pantalla en color y tarjetas SmartMedia. Su legado se debe tanto a desarrolladores independientes como a juegos comerciales. Los aficionados crearon títulos, herramientas, emuladores y demostraciones para aprovechar el hardware mucho más allá del catálogo oficial. La GP32 terminó convirtiéndose en un símbolo temprano de la escena de portátiles abiertas a la creación."
+          "headline": "La segunda pulsación de Start",
+          "article": "En el menú inicial de la GP32 de GamePark había que pulsar Select hasta ver el logotipo de Game. Con Start aparecían los iconos de los juegos. Todavía se podía volver atrás con B. Una segunda pulsación de Start ponía en marcha el juego. A partir de ahí, el manual indicaba un camino bastante más largo para regresar al menú inicial. Había que guardar la partida o salir del juego, apagar la consola y volver a encenderla."
         },
         "pt-BR": {
-          "headline": "Um portátil aberto a novos jogos",
-          "article": "A GamePark lançou o GP32 na Coreia do Sul em 2001, com tela colorida e cartões SmartMedia. Sua história é marcada tanto por desenvolvedores independentes quanto por jogos comerciais. Entusiastas criaram jogos, ferramentas, emuladores e demonstrações que exploravam o hardware além do catálogo original. O GP32 acabou se tornando um dos primeiros símbolos da cena de portáteis abertos à criação."
+          "headline": "A segunda vez que se aperta Start",
+          "article": "No menu inicial do GP32 da GamePark, era preciso apertar Select até aparecer o logotipo de Game. Com Start surgiam os ícones dos jogos. Nesse ponto, o botão B ainda permitia voltar. Apertar Start pela segunda vez iniciava o jogo. Dali em diante, o manual indicava um caminho mais longo de volta ao menu inicial. Era preciso salvar a partida ou sair do jogo, desligar o portátil e ligar de novo."
         },
         "ru": {
-          "headline": "Портативка, открытая для энтузиастов",
-          "article": "Южнокорейская GamePark выпустила GP32 в 2001 году: цветной экран и карты SmartMedia появились здесь в эпоху стремительных перемен портативного гейминга. Устройство запомнилось не только коммерческими играми, но и сообществом независимых разработчиков. Энтузиасты создавали игры, инструменты, эмуляторы и технические демонстрации, раскрывая возможности железа за пределами официального каталога. GP32 стала ранним символом открытой портативной сцены."
+          "headline": "Второе нажатие на Start",
+          "article": "В начальном меню GamePark GP32 нажимали Select, пока на экране не появлялась эмблема Game. Нажатие на Start вызывало значки игр. Пока они были на экране, кнопкой B ещё можно было вернуться назад. Второе нажатие на Start запускало игру. Теперь обратная дорога в начальное меню, судя по инструкции, становилась заметно длиннее. Сохраниться или выйти из игры, выключить приставку и снова включить."
         },
         "fr": {
-          "headline": "Une console ouverte aux passionnés",
-          "article": "La société sud-coréenne GamePark lance la GP32 en 2001, avec écran couleur et cartes SmartMedia. Sa réputation durable vient autant des développeurs indépendants que des jeux commerciaux. Les passionnés créent des jeux, outils, émulateurs et démonstrations, poussant la machine bien au-delà de son catalogue initial. La GP32 devient ainsi l'un des premiers symboles d'une scène portable ouverte à la création."
+          "headline": "La deuxième pression sur Start",
+          "article": "Sur la GP32 de GamePark, on faisait défiler le menu d’accueil avec Select jusqu’au logo Game. Une pression sur Start affichait les icônes des jeux. À ce stade, B permettait encore de revenir en arrière. Une deuxième pression sur Start lançait le jeu. Dès lors, le manuel indiquait un chemin plus long pour retrouver le menu d’accueil. Il fallait sauvegarder ou quitter le jeu, éteindre la console et la rallumer."
         },
         "de": {
-          "headline": "Ein Handheld für eigene Ideen",
-          "article": "GamePark aus Südkorea brachte 2001 den GP32 mit Farbdisplay und SmartMedia-Karten heraus. Seine Bedeutung verdankt er nicht nur kommerziellen Spielen, sondern auch unabhängigen Entwicklern. Fans schufen eigene Spiele, Werkzeuge, Emulatoren und Demos und nutzten die Hardware weit über den ursprünglichen Katalog hinaus. Der GP32 wurde zu einem frühen Symbol der offenen Handheld-Szene."
+          "headline": "Das zweite Mal Start drücken",
+          "article": "Beim GP32 von GamePark blätterte man mit Select durch das Hauptmenü, bis das Game-Logo erschien. Ein Druck auf Start rief die Spielsymbole auf. An dieser Stelle kam man mit B noch zurück. Drückte man ein zweites Mal auf Start, lief das Spiel. Von da an beschrieb die Anleitung einen längeren Rückweg ins Hauptmenü. Man sollte speichern oder das Spiel verlassen, das Gerät ausschalten und wieder einschalten."
         },
         "ja": {
-          "headline": "自作ゲームを歓迎した携帯機",
-          "article": "韓国のGameParkは2001年、カラー画面とSmartMediaカードを備えたGP32を発売した。この携帯機を特別な存在にしたのは、商用ゲームだけではなく独立開発者の活動だ。愛好家はゲーム、ツール、エミュレーター、技術デモを作り、公式作品の枠を越えて性能を引き出した。GP32は自由な携帯ゲーム開発コミュニティの初期の象徴となった。"
+          "headline": "2回目のスタートボタン",
+          "article": "ゲームパークのGP32では、最初のメニューで「Game」のロゴが出るまでセレクトボタンを押す。スタートボタンでゲームのアイコンが並ぶ。ここならまだBボタンで戻れる。もう一度スタートを押すとゲームが始まる。そこから最初のメニューに戻るには、説明書によると少し遠回りが必要だ。セーブするかゲームを終了し、本体の電源を切って入れ直す。"
         },
         "zh-CN": {
-          "headline": "欢迎自制游戏的掌机",
-          "article": "韩国 GamePark 在 2001 年推出了配备彩色屏幕和 SmartMedia 卡的 GP32。它的名声不仅来自商业游戏，更来自独立开发者。爱好者编写游戏、工具、模拟器和技术演示，探索远超官方软件目录的硬件潜力。GP32 因而成为开放式掌机开发社区早期的重要象征。"
+          "headline": "第二次按下 Start",
+          "article": "在 GamePark 的 GP32 上，先按 Select 翻动初始菜单，直到出现 Game 标志。按 Start，屏幕上就会列出游戏图标。这时按 B 还可以返回。第二次按下 Start，游戏就开始了。从这里再回到初始菜单，说明书给出的路线长了不少。要先保存进度或退出游戏，关掉掌机，再重新开机。"
         }
-      }
+      },
+      "sourceLabels": [
+        "GamePark · Hardware Manual. GP32 User’s Guide",
+        "HEXUS · Review: Game Park GP32 Gamepad · 2003-04-05",
+        "동아일보 · [게임]국내 기술로 첫 개발 휴대용 게임기 'GP32' · 2001-10-28",
+        "게임동아 · 게임파크, 'GP32 전용 개발자 지원 사이트' 개편. · 2003-01-24",
+        "게임동아 · GP32런칭 4개월을 맞이하며 게임파크의 향후 홍보/마케팅 전략을 알아본다 · 2002-04-09",
+        "게임동아 · 게임파크, 4월 9일에 GP32 아마추어 개발자를 위한 홈페이지 오픈 · 2002-04-08",
+        "게임동아 · 게임파크, '지피대난투' 11월 29일 출시. · 2002-11-15",
+        "게임동아 · 게임파크㈜, '지피대난투' 3월 21일 출시. · 2003-03-06",
+        "게임동아 · 국제 아마추어 개발자 공모전 'ADIC 2002' 수상작 공개 · 2003-01-03",
+        "HEXUS · Review: Game Park GP32 Gamepad · 2003-04-05",
+        "GP32:zine 1 · Metellius · 2003"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Starting and leaving a game",
+          "Shields tests the controls",
+          "Yongsan prices",
+          "The November launch",
+          "GamePark on early buyers",
+          "The trial compiler on CD",
+          "Team Blaze’s school brawl",
+          "Boxed and download prices",
+          "The ADIC 2002 winners",
+          "Freelauncher and Doom",
+          "Metellius on Squad 14"
+        ],
+        "ru": [
+          "Запуск игры и выход",
+          "Шилдс проверяет управление",
+          "Цены в Ёнсане",
+          "Ноябрьский выпуск",
+          "GamePark о первых покупателях",
+          "Пробный компилятор на диске",
+          "Школьная потасовка Team Blaze",
+          "Цена коробки и загрузки",
+          "Победители ADIC 2002",
+          "Freelauncher и Doom",
+          "Metellius об игре Squad 14"
+        ],
+        "es": [
+          "Entrar y salir de un juego",
+          "Shields prueba los controles",
+          "Precios en Yongsan",
+          "Lanzamiento de noviembre",
+          "GamePark y sus primeros compradores",
+          "El compilador de prueba en CD",
+          "La pelea escolar de Team Blaze",
+          "Precios en caja y en descarga",
+          "Ganadores de ADIC 2002",
+          "Freelauncher y Doom",
+          "Metellius habla de Squad 14"
+        ],
+        "pt-BR": [
+          "Como entrar e sair de um jogo",
+          "Shields testa os controles",
+          "Preços em Yongsan",
+          "Lançamento em novembro",
+          "A GamePark e os primeiros compradores",
+          "O compilador de avaliação em CD",
+          "A briga na escola da Team Blaze",
+          "Preços da caixa e do download",
+          "Vencedores do ADIC 2002",
+          "Freelauncher e Doom",
+          "Metellius fala sobre Squad 14"
+        ],
+        "fr": [
+          "Lancer et quitter un jeu",
+          "Shields teste les commandes",
+          "Prix à Yongsan",
+          "La sortie en novembre",
+          "Les premiers clients selon GamePark",
+          "Le compilateur à l’essai sur CD",
+          "La bagarre au lycée de Team Blaze",
+          "Prix en boîte et en téléchargement",
+          "Les lauréats d’ADIC 2002",
+          "Freelauncher et Doom",
+          "Metellius raconte Squad 14"
+        ],
+        "de": [
+          "Spielstart und Rückkehr ins Menü",
+          "Shields testet die Steuerung",
+          "Preise in Yongsan",
+          "Verkaufsstart im November",
+          "GamePark über die ersten Käufer",
+          "Die Compiler-Testversion auf CD",
+          "Team Blazes Schulhofprügelei",
+          "Preis für Schachtel und Download",
+          "Sieger des ADIC 2002",
+          "Freelauncher und Doom",
+          "Metellius über Squad 14"
+        ],
+        "ja": [
+          "ゲームの始め方と終わり方",
+          "シールズの操作テスト",
+          "龍山の価格",
+          "11月の発売",
+          "ゲームパークが語る初期の購入者",
+          "CDで届く試用版コンパイラ",
+          "チームブレイズの学園乱闘劇",
+          "パッケージと配信の価格",
+          "ADIC 2002入賞作",
+          "Freelauncherと『Doom』",
+          "Metelliusが語る『Squad 14』"
+        ],
+        "zh-CN": [
+          "启动与退出游戏",
+          "希尔兹测试按键",
+          "龙山的价格",
+          "11 月上市",
+          "GamePark 谈首批买家",
+          "光盘里的试用版编译器",
+          "Team Blaze 的校园混战",
+          "盒装版和下载版价格",
+          "ADIC 2002 获奖作品",
+          "Freelauncher 与《Doom》",
+          "Metellius 谈《Squad 14》"
+        ]
+      },
+      "citations": {
+        "card": [
+          1
+        ],
+        "facts": [
+          1,
+          2,
+          4
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A price tag in Yongsan",
+              "paragraphs": [
+                "Just before the GP32 went on sale in South Korea in November 2001, Dong-A Ilbo compared prices. A Game Boy Advance in Seoul’s Yongsan electronics district went for around 130,000 won. GamePark wanted 250,000 for its handheld. A local trader thought the price and the small choice of games would keep buyers away at first.",
+                "Two AA batteries powered a machine with a 3.5-inch screen and a slot for SmartMedia cards. The display on the early model needed light from outside. Testing one for HEXUS, Jo Shields found the shoulder buttons reluctant to respond. Under the left thumb, the little eight-way stick reacted to the slightest movement."
+              ]
+            },
+            "ru": {
+              "heading": "Ценник в Ёнсане",
+              "paragraphs": [
+                "Незадолго до того, как в ноябре 2001 года GP32 поступила в продажу в Южной Корее, газета «Тона ильбо» сравнила цены. В сеульском районе Ёнсан, где торговали электроникой, Game Boy Advance обходилась примерно в 130 тысяч вон. За свою приставку GamePark просила 250 тысяч. Один из местных торговцев предположил, что поначалу высокая цена и скромный выбор игр отпугнут покупателей.",
+                "Приставка с экраном в три с половиной дюйма и гнездом для карт SmartMedia работала от двух пальчиковых батареек. Экран ранней модели требовал внешнего освещения. При испытаниях для издания HEXUS Джо Шилдс отметил, что боковые кнопки на верхнем торце откликаются неохотно. Зато маленький восьмипозиционный джойстик под большим пальцем левой руки реагировал на малейшее движение."
+              ]
+            },
+            "es": {
+              "heading": "Dos precios en Yongsan",
+              "paragraphs": [
+                "Poco antes de que la GP32 saliera a la venta en Corea del Sur en noviembre de 2001, el diario Dong-A Ilbo comparó precios. En Yongsan, el distrito de Seúl conocido por sus tiendas de electrónica, una Game Boy Advance salía por unos 130 000 wones. GamePark pedía 250 000 por su portátil. Un comerciante de la zona creía que al principio el precio y la escasez de juegos alejarían a los compradores.",
+                "Dos pilas AA alimentaban la consola, con su pantalla de 3,5 pulgadas y su ranura para tarjetas SmartMedia. La pantalla del primer modelo necesitaba luz exterior. Al probarla para HEXUS, Jo Shields notó que los botones superiores respondían con desgana. En cambio, la pequeña palanca de ocho direcciones bajo el pulgar izquierdo reaccionaba al menor movimiento."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Os preços em Yongsan",
+              "paragraphs": [
+                "Pouco antes de o GP32 chegar às lojas da Coreia do Sul, em novembro de 2001, o jornal Dong-A Ilbo comparou preços. Em Yongsan, bairro de Seul conhecido pelas lojas de eletrônicos, um Game Boy Advance saía por cerca de 130 mil wons. A GamePark pedia 250 mil pelo seu portátil. Um comerciante da região achava que, de início, o preço e a pouca variedade de jogos afastariam os compradores.",
+                "Duas pilhas AA alimentavam o aparelho, com tela de 3,5 polegadas e entrada para cartões SmartMedia. A tela do primeiro modelo precisava de luz externa. Ao testar o aparelho para o site HEXUS, Jo Shields achou que os botões superiores demoravam a responder. Já a pequena alavanca de oito direções sob o polegar esquerdo reagia ao menor movimento."
+              ]
+            },
+            "fr": {
+              "heading": "Deux prix à Yongsan",
+              "paragraphs": [
+                "Peu avant la mise en vente de la GP32 en Corée du Sud en novembre 2001, le quotidien Dong-A Ilbo a comparé les prix. À Yongsan, le quartier des boutiques d’électronique de Séoul, une Game Boy Advance coûtait environ 130 000 wons. GamePark en demandait 250 000 pour sa portable. Un commerçant du quartier pensait que le prix et le peu de jeux disponibles freineraient les premiers acheteurs.",
+                "Deux piles AA alimentaient la console, avec son écran de 3,5 pouces et son logement pour cartes SmartMedia. L’écran du premier modèle avait besoin de lumière extérieure. Lors de son essai pour HEXUS, Jo Shields a trouvé les boutons de tranche peu réactifs. Sous le pouce gauche, le petit manche à huit directions répondait au moindre mouvement."
+              ]
+            },
+            "de": {
+              "heading": "Preisschilder in Yongsan",
+              "paragraphs": [
+                "Kurz bevor der GP32 im November 2001 in Südkorea in den Handel kam, verglich die Zeitung Dong-A Ilbo die Preise. In Yongsan, Seouls Viertel für Elektronik, kostete ein Game Boy Advance rund 130 000 Won. GamePark verlangte 250 000 für seinen Handheld. Ein Händler vor Ort meinte, der Preis und die geringe Spieleauswahl würden anfangs Käufer abschrecken.",
+                "Zwei AA-Batterien versorgten das Gerät mit seinem 3,5-Zoll-Bildschirm und dem Schacht für SmartMedia-Karten. Das Display des frühen Modells brauchte Licht von außen. Beim Test für HEXUS fand Jo Shields die Schultertasten wenig reaktionsfreudig. Unter dem linken Daumen reagierte der kleine Acht-Wege-Stick auf die geringste Bewegung."
+              ]
+            },
+            "ja": {
+              "heading": "龍山の値札",
+              "paragraphs": [
+                "2001年11月、韓国でGP32が発売される少し前に、『東亜日報』が価格を比べている。ソウルの龍山電気街でゲームボーイアドバンスは13万ウォン前後。ゲームパークがGP32につけた値段は25万ウォン。ある地元の販売関係者は、値段の高さとゲームの少なさから、出足は鈍いだろうと見ていた。",
+                "3.5インチの画面とスマートメディア用のスロットを備え、単3電池2本で動く。初期型の画面を見るには外からの光が必要だった。HEXUSで実機を試したジョー・シールズは、上部の左右のボタンの反応が鈍いと感じた。一方、左手の親指の下にある小さな8方向スティックは、ほんの少し動かしただけで反応した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "龙山的标价",
+              "paragraphs": [
+                "2001 年 11 月，GP32 在韩国上市前夕，《东亚日报》比较了两台掌机的价格。在首尔龙山电子商街，买台 Game Boy Advance 大约要 13 万韩元。GamePark 给自家掌机开出的价格是 25 万韩元。当地一位商家认为，价格高、游戏少，起初来买的人恐怕不多。",
+                "两节五号电池为这台掌机供电。机身上有一块 3.5 英寸的屏幕和一个 SmartMedia 卡槽。早期型号的屏幕要靠外界光线才能看清。为 HEXUS 测试机器时，乔·希尔兹觉得肩键反应有些迟钝。左手拇指下的八向小摇杆倒是稍微一动就有反应。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              5
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Send for a CD",
+              "paragraphs": [
+                "In April 2002 a GamePark representative told Game Donga that sales had been modest. The machine had found enthusiasts among middle and high school pupils. The company hoped that somewhere among the games people made for fun, someone would come up with a reason to buy a GP32.",
+                "For 9 April GamePark announced a site where amateurs could get tools for Windows and ask the company’s developers questions. Registration was free. Trying a program on the PC was one thing. To turn it into something the handheld could run, the instructions advised sending away for a free CD from ARM. The trial compiler lasted about six weeks."
+              ]
+            },
+            "ru": {
+              "heading": "Закажите компакт-диск",
+              "paragraphs": [
+                "В апреле 2002 года представитель GamePark признал в интервью Game Donga, что продажи пока скромные. У приставки появились поклонники среди учеников средних и старших классов. В компании надеялись, что кто-нибудь из тех, кто пишет игры для собственного удовольствия, сумеет придумать такую, ради которой захочется купить GP32.",
+                "На 9 апреля GamePark назначила открытие сайта, где любители могли получить инструменты для Windows и задать вопросы разработчикам компании. Регистрация бесплатная. Проверить программу можно было на компьютере. А чтобы собрать из неё файл, который запустится на самой приставке, инструкция советовала заказать в компании ARM бесплатный компакт-диск. Пробная версия компилятора работала около полутора месяцев."
+              ]
+            },
+            "es": {
+              "heading": "Pida el CD por correo",
+              "paragraphs": [
+                "En abril de 2002 un representante de GamePark reconoció en Game Donga que las ventas habían sido modestas. La consola había encontrado seguidores entre los estudiantes de secundaria. La empresa esperaba que a alguien que hacía juegos por afición se le ocurriera uno por el que mereciera la pena comprar una GP32.",
+                "GamePark anunció para el 9 de abril la apertura de un sitio donde los aficionados podrían obtener herramientas para Windows y consultar a los desarrolladores de la empresa. El registro era gratuito. Se podía probar el programa en el PC. Para convertirlo en un archivo que pudiera ejecutar la consola, las instrucciones aconsejaban solicitar a ARM un CD gratuito. La versión de prueba del compilador duraba unas seis semanas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Peça um CD pelo correio",
+              "paragraphs": [
+                "Em abril de 2002, um representante da GamePark reconheceu em entrevista à Game Donga que as vendas tinham sido modestas. O portátil havia conquistado fãs entre alunos dos últimos anos do ensino fundamental e do ensino médio. A empresa esperava que alguém que fazia jogos por diversão inventasse um pelo qual valesse a pena comprar um GP32.",
+                "A GamePark anunciou para 9 de abril a abertura de um site onde amadores poderiam obter ferramentas para Windows e tirar dúvidas com os desenvolvedores da empresa. O cadastro era gratuito. Dava para testar o programa no PC. Para transformá-lo em um arquivo que rodasse no portátil, as instruções recomendavam pedir à ARM um CD gratuito. A versão de avaliação do compilador durava cerca de seis semanas."
+              ]
+            },
+            "fr": {
+              "heading": "Commandez le CD par courrier",
+              "paragraphs": [
+                "En avril 2002, un représentant de GamePark reconnaissait dans Game Donga que les ventes étaient modestes. La console avait trouvé des adeptes parmi les collégiens et les lycéens. L’entreprise espérait que parmi tous ceux qui créaient des jeux pour le plaisir, quelqu’un en imaginerait un qui donnerait envie d’acheter une GP32.",
+                "Pour le 9 avril, GamePark annonçait l’ouverture d’un site où les amateurs pourraient obtenir des outils pour Windows et poser leurs questions aux développeurs de la société. L’inscription était gratuite. On pouvait essayer son programme sur PC. Pour en tirer un fichier exécutable sur la console, le mode d’emploi conseillait de commander un CD gratuit auprès d’ARM. La version d’essai du compilateur durait environ six semaines."
+              ]
+            },
+            "de": {
+              "heading": "Bitte die CD anfordern",
+              "paragraphs": [
+                "Im April 2002 räumte ein Vertreter von GamePark gegenüber Game Donga ein, der Absatz sei bislang bescheiden. Bei Schülerinnen und Schülern der Mittel- und Oberstufe hatte das Gerät bereits Fans gefunden. Die Firma hoffte, dass jemand, der aus Spaß Spiele schrieb, auf eine Idee kommen würde, für die man sich einen GP32 kaufen wollte.",
+                "Für den 9. April kündigte GamePark eine Website an, auf der Hobbyentwickler Werkzeuge für Windows bekommen und den Programmierern der Firma Fragen stellen konnten. Die Anmeldung war kostenlos. Am PC konnte man das eigene Programm ausprobieren. Um daraus eine Datei zu machen, die auf dem Handheld lief, sollte man laut Anleitung eine kostenlose CD bei ARM bestellen. Die Testversion des Compilers lief rund sechs Wochen."
+              ]
+            },
+            "ja": {
+              "heading": "まずはCDの取り寄せを",
+              "paragraphs": [
+                "2002年4月、ゲームパークの担当者は『ゲーム東亜』の取材に、売れ行きはまだ振るわないと認めた。中高生の間にはすでにファンがいた。同社は、趣味でゲームを作る人たちの中から、これを遊ぶためにGP32を買いたいと思わせるような作品が生まれることを期待していた。",
+                "4月9日には、アマチュアがWindows用の開発ツールを入手し、社内の開発者に質問できるサイトを開くと告知した。登録は無料。パソコン上で試作を動かすこともできた。実機で動くファイルを作るには、ARMに無料のCDを請求するよう案内していた。収録のコンパイラは約1か月半使える試用版だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "先去申请一张光盘",
+              "paragraphs": [
+                "2002 年 4 月，GamePark 的一位代表在接受《游戏东亚》采访时承认，销量还不理想。掌机已经在初高中学生中有了一群爱好者。公司希望，那些为了兴趣做游戏的人中，能有人做出一款让玩家愿意专门为它买台 GP32 的游戏。",
+                "GamePark 宣布 4 月 9 日开放一个网站，业余作者可以在那里领取 Windows 开发工具，向公司的开发人员提问。注册免费，写好的程序能在电脑上试运行。要把程序变成掌机可以运行的文件，网站的说明建议向 ARM 申请一张免费光盘。盘里的编译器可以试用一个半月左右。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The battle for the snack shop",
+              "paragraphs": [
+                "At the high school in Team Blaze’s 지피대난투, the student president wants to replace the only snack shop with a student council office. Pupils take up mops and attendance books to defend it. One contest involves climbing the school wall.",
+                "The first announcement promised a game for 30,000 won in November 2002. When GamePark announced it again the following March, the offer had changed. You could order a limited boxed edition for 35,000 won. A download from MegaGP would cost 18,000."
+              ]
+            },
+            "ru": {
+              "heading": "Битва за школьный буфет",
+              "paragraphs": [
+                "В игре «지피대난투» от Team Blaze председатель ученического совета хочет отдать под кабинет совета единственный в школе буфет. На защиту буфета ученики выходят со швабрами и классными журналами. Среди состязаний есть даже подъём по стене школы.",
+                "Сначала игру обещали выпустить в ноябре 2002 года за 30 тысяч вон. Когда в марте следующего года GamePark снова объявила о выходе игры, предложение изменилось. Коробку из ограниченного тиража можно было заказать за 35 тысяч вон. Загрузку с сайта MegaGP оценили в 18 тысяч."
+              ]
+            },
+            "es": {
+              "heading": "La batalla por la cafetería",
+              "paragraphs": [
+                "En el instituto de 지피대난투, de Team Blaze, el presidente del consejo estudiantil quiere sustituir la única tienda de bocadillos por un despacho para el consejo. Los alumnos se arman de fregonas y libros de asistencia para defenderla. Una de las pruebas consiste en trepar por el muro del instituto.",
+                "El primer anuncio prometía el juego para noviembre de 2002 por 30 000 wones. Cuando GamePark volvió a anunciarlo en marzo del año siguiente, la oferta había cambiado. Se podía reservar una edición limitada en caja por 35 000 wones. La descarga desde MegaGP costaría 18 000."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A batalha pela cantina",
+              "paragraphs": [
+                "Na escola de 지피대난투, da Team Blaze, o presidente do grêmio estudantil quer transformar a única cantina em sala do grêmio. Para defendê-la, os alunos se armam de esfregões e diários de classe. Uma das provas envolve escalar o muro da escola.",
+                "O primeiro anúncio prometia o jogo para novembro de 2002 por 30 mil wons. Quando a GamePark voltou a anunciá-lo, em março do ano seguinte, a oferta era outra. Dava para encomendar uma edição limitada em caixa por 35 mil wons. O download pelo MegaGP sairia por 18 mil."
+              ]
+            },
+            "fr": {
+              "heading": "La bataille du casse-croûte",
+              "paragraphs": [
+                "Au lycée de 지피대난투, un jeu de Team Blaze, le président du conseil des élèves veut remplacer l’unique buvette par un bureau pour le conseil. Pour la défendre, les élèves s’arment de balais à franges et de registres d’appel. Une des épreuves consiste à escalader le mur du lycée.",
+                "La première annonce promettait le jeu pour novembre 2002 au prix de 30 000 wons. Quand GamePark l’a annoncé de nouveau en mars suivant, l’offre avait changé. On pouvait commander une édition limitée en boîte pour 35 000 wons. Le téléchargement sur MegaGP était proposé à 18 000 wons."
+              ]
+            },
+            "de": {
+              "heading": "Der Kampf um den Schulkiosk",
+              "paragraphs": [
+                "In Team Blazes Spiel 지피대난투 soll der einzige Kiosk der Schule einem Büro für die Schülervertretung weichen. So will es deren Vorsitzender. Um den Kiosk zu verteidigen, bewaffnen sich die Schüler mit Wischmopps und Klassenbüchern. Bei einem der Wettkämpfe klettern sie an der Schulmauer hoch.",
+                "Die erste Ankündigung stellte das Spiel für November 2002 zum Preis von 30 000 Won in Aussicht. Als GamePark es im folgenden März erneut ankündigte, sah das Angebot anders aus. Für 35 000 Won konnte man eine limitierte Ausgabe in der Schachtel bestellen. Der Download über MegaGP sollte 18 000 Won kosten."
+              ]
+            },
+            "ja": {
+              "heading": "学校の売店を守れ",
+              "paragraphs": [
+                "チームブレイズの『지피대난투』の舞台は高校。生徒会長が、校内に一つしかない売店をつぶして生徒会室にしようとしている。生徒たちは売店を守るために、モップや出席簿を手に立ち上がる。校舎の壁を登る勝負まである。",
+                "最初の発表では2002年11月に3万ウォンで発売する予定だった。翌年3月にゲームパークが改めて発表したときには、売り方が変わっていた。数量限定のパッケージ版は3万5千ウォンで予約を受け付けた。MegaGPでのダウンロード版は1万8千ウォンの予定だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "保卫学校小卖部",
+              "paragraphs": [
+                "Team Blaze 的游戏《지피대난투》以一所高中为舞台。学生会长想把学校唯一的小卖部改成学生会办公室。为了保住小卖部，学生们抄起拖把和点名册迎战。比赛项目里甚至还有爬校墙。",
+                "最初的公告说，游戏计划于 2002 年 11 月发售，售价 3 万韩元。第二年 3 月，GamePark 再次公布发售消息，卖法变了。限量盒装版预订价 3.5 万韩元，MegaGP 网站的下载版定价 1.8 万韩元。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              9
+            ],
+            [
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Tennis on the house",
+              "paragraphs": [
+                "MegaGP also had a shelf of free software. A contest organised by GP32News.com, ADIC 2002, drew 53 entries across games, demos and utilities. You could download the winners, including the tennis game Tie Break.",
+                "Shields described the route to running amateur software in April 2003. Register the handheld with GamePark and use a program called Freelauncher. The version of Doom available to the reviewer ran smoothly at full screen. It had no sound and no way to save."
+              ]
+            },
+            "ru": {
+              "heading": "Теннис за счёт заведения",
+              "paragraphs": [
+                "На MegaGP была и полка бесплатных программ. На конкурс ADIC 2002, который устроил сайт GP32News.com, прислали 53 работы в трёх категориях, от игр и демонстрационных программ до утилит. Работы победителей можно было скачать, в том числе теннисный симулятор Tie Break.",
+                "В апреле 2003 года Шилдс описал, как запускали любительские программы. Для этого регистрировали приставку в GamePark и пользовались приложением Freelauncher. Доступная обозревателю версия Doom шла плавно и во весь экран. Звука и возможности сохраниться в ней не было."
+              ]
+            },
+            "es": {
+              "heading": "Tenis por cuenta de la casa",
+              "paragraphs": [
+                "MegaGP también tenía una sección de programas gratuitos. Al concurso ADIC 2002, organizado por GP32News.com, llegaron 53 propuestas entre juegos, demos y utilidades. Se podían descargar las ganadoras, entre ellas el juego de tenis Tie Break.",
+                "En abril de 2003 Shields explicó cómo usar los programas de aficionados. Había que registrar la consola en GamePark y utilizar una aplicación llamada Freelauncher. La versión de Doom que pudo probar funcionaba con fluidez a pantalla completa. Carecía de sonido y de la opción de guardar la partida."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Tênis por conta da casa",
+              "paragraphs": [
+                "O MegaGP também tinha uma seção de programas gratuitos. O concurso ADIC 2002, organizado pelo GP32News.com, recebeu 53 trabalhos entre jogos, demonstrações e utilitários. Dava para baixar os vencedores, entre eles o jogo de tênis Tie Break.",
+                "Em abril de 2003, Shields explicou como rodar os programas feitos por amadores. Era preciso registrar o portátil na GamePark e usar um aplicativo chamado Freelauncher. A versão de Doom que Shields testou rodava sem engasgos em tela cheia. Faltavam o som e a opção de salvar a partida."
+              ]
+            },
+            "fr": {
+              "heading": "Le tennis offert par la maison",
+              "paragraphs": [
+                "MegaGP avait aussi un rayon de logiciels gratuits. Le concours ADIC 2002, organisé par GP32News.com, avait reçu 53 contributions réparties entre jeux, démos et utilitaires. Les créations primées étaient téléchargeables, dont le jeu de tennis Tie Break.",
+                "En avril 2003, Shields expliquait comment lancer les logiciels amateurs. Il fallait enregistrer sa console auprès de GamePark et utiliser un programme du nom de Freelauncher. La version de Doom disponible lors de l’essai tournait sans à-coups en plein écran. Elle n’avait ni son ni fonction de sauvegarde."
+              ]
+            },
+            "de": {
+              "heading": "Tennis auf Kosten des Hauses",
+              "paragraphs": [
+                "Bei MegaGP gab es auch kostenlose Software. Beim Wettbewerb ADIC 2002 von GP32News.com gingen insgesamt 53 Spiele, Demos und Hilfsprogramme ein. Die prämierten Arbeiten standen zum Download bereit, darunter das Tennisspiel Tie Break.",
+                "Im April 2003 beschrieb Shields, wie man selbstgeschriebene Programme startete. Man meldete das Gerät bei GamePark an und benutzte ein Programm namens Freelauncher. Die damals verfügbare Version von Doom lief im Test flüssig im Vollbild. Ton und Speicherfunktion fehlten."
+              ]
+            },
+            "ja": {
+              "heading": "テニスは無料",
+              "paragraphs": [
+                "MegaGPには無料ソフトも並んだ。GP32News.com主催のコンテスト「ADIC 2002」には、ゲーム、デモ、ユーティリティの3部門に計53作品が集まった。入賞作はダウンロードでき、テニスゲーム『Tie Break』もその一つだった。",
+                "2003年4月、シールズは個人制作のソフトを動かす手順を紹介した。ゲームパークに本体を登録し、Freelauncherというプログラムを使う。試した『Doom』は全画面で滑らかに動いた。その版には音もセーブ機能もなかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "网球免费玩",
+              "paragraphs": [
+                "MegaGP 也有免费软件。GP32News.com 主办的 ADIC 2002 大赛共收到 53 件参赛作品，分游戏、演示程序和实用工具三类。获奖作品可供下载，其中就有网球游戏《Tie Break》。",
+                "2003 年 4 月，希尔兹介绍了运行爱好者自制软件的步骤。先向 GamePark 注册掌机，再用一个叫 Freelauncher 的程序。希尔兹试到的那个版本的《Doom》全屏运行很流畅，只是没有声音，也不能存档。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              11
+            ],
+            [
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The plane drawn by nem",
+              "paragraphs": [
+                "In another contest, GBAX, second place went to Squad 14. The programmer, a seventeen-year-old Norwegian named Harald who used the name Metellius, told GP32:zine how he got started. He read Rico’s tutorial on building a game from tiles and pestered its author several times a day in the chat room #gp32dev.",
+                "Harald remembered playing the shooter 1942 at his uncle’s house. He drew most of the art for his own take on it. Some planes and explosions came from SpriteLib. An artist called nem made the player’s plane. High on Harald’s wish list was a save feature. He hated having to start over each time he sat down to play."
+              ]
+            },
+            "ru": {
+              "heading": "Самолёт, который нарисовал nem",
+              "paragraphs": [
+                "На другом конкурсе, GBAX, второе место заняла игра Squad 14. Её программист, семнадцатилетний норвежец Харальд под ником Metellius, рассказал журналу GP32:zine, с чего начинал. Он читал урок Rico о том, как собирать игровой мир из плиток, и по нескольку раз в день приставал к автору с вопросами в чате #gp32dev.",
+                "Харальд вспоминал, как у дяди в гостях играл в авиационную стрелялку 1942. Для собственной версии он нарисовал почти всё сам. Несколько самолётов и взрывов взял из библиотеки SpriteLib. Самолёт игрока сделал художник под ником nem. Харальд очень хотел добавить в игру сохранение. Терпеть не мог каждый раз начинать сначала."
+              ]
+            },
+            "es": {
+              "heading": "El avión que dibujó nem",
+              "paragraphs": [
+                "En otro concurso, GBAX, el segundo premio fue para Squad 14. Su programador, un noruego de diecisiete años llamado Harald que firmaba como Metellius, contó en GP32:zine cómo había empezado. Leyó un tutorial de Rico sobre cómo construir un juego con mosaicos y lo acribillaba a preguntas varias veces al día en el canal de chat #gp32dev.",
+                "Harald recordaba haber jugado al juego de disparos 1942 en casa de su tío. Para su propia versión dibujó casi todos los gráficos. Algunos aviones y explosiones procedían de SpriteLib. Un artista llamado nem hizo el avión del jugador. Una de las prioridades de Harald era añadir la opción de guardar. Odiaba tener que empezar de cero cada vez que se sentaba a jugar."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O desenho de avião de “nem”",
+              "paragraphs": [
+                "Em outro concurso, o GBAX, o segundo lugar ficou com Squad 14. Seu programador, um norueguês de dezessete anos chamado Harald que usava o apelido Metellius, contou à GP32:zine como começou. Leu o tutorial de Rico sobre montar um jogo com blocos gráficos e enchia o autor de perguntas várias vezes ao dia no canal de bate-papo #gp32dev.",
+                "Harald se lembrava de jogar 1942, um jogo de tiro, na casa do tio. Para sua própria versão, desenhou quase tudo. Alguns aviões e explosões vieram da SpriteLib. O avião do jogador foi obra de um artista que assinava como nem. Uma das prioridades de Harald era incluir a opção de salvar. Ele detestava ter de começar do zero toda vez que se sentava para jogar."
+              ]
+            },
+            "fr": {
+              "heading": "L’avion dessiné par nem",
+              "paragraphs": [
+                "Dans un autre concours, le GBAX, la deuxième place est revenue à Squad 14. Son programmeur, un Norvégien de dix-sept ans prénommé Harald qui signait Metellius, a raconté ses débuts à GP32:zine. Il avait lu le tutoriel de Rico sur la création d’un jeu à partir de tuiles graphiques et bombardait l’auteur de questions plusieurs fois par jour sur le canal de discussion #gp32dev.",
+                "Harald se souvenait d’avoir joué au jeu de tir 1942 chez son oncle. Pour sa propre version, il avait presque tout dessiné lui-même. Quelques avions et explosions venaient de SpriteLib. L’avion du joueur était l’œuvre d’un artiste du nom de nem. Harald tenait beaucoup à ajouter une fonction de sauvegarde. Il détestait devoir tout recommencer chaque fois qu’il se mettait à jouer."
+              ]
+            },
+            "de": {
+              "heading": "Das Flugzeug von nem",
+              "paragraphs": [
+                "Bei einem anderen Wettbewerb, dem GBAX, kam Squad 14 auf den zweiten Platz. Der Programmierer war ein siebzehnjähriger Norweger namens Harald, der sich Metellius nannte. In GP32:zine berichtete er von seinen Anfängen. Er las Ricos Anleitung zum Bau eines Spiels aus Grafikkacheln und löcherte den Autor mehrmals täglich im Chatkanal #gp32dev mit Fragen.",
+                "Harald erinnerte sich, wie er bei seinem Onkel das Flugzeugspiel 1942 gespielt hatte. Für seine eigene Fassung zeichnete er fast alles selbst. Einige Flugzeuge und Explosionen stammten aus SpriteLib. Das Flugzeug des Spielers hatte ein Grafiker namens nem entworfen. Ganz oben auf Haralds Wunschliste stand eine Speicherfunktion. Er hasste es, bei jedem Spiel wieder von vorn anfangen zu müssen."
+              ]
+            },
+            "ja": {
+              "heading": "nemが描いた自機",
+              "paragraphs": [
+                "別のコンテスト「GBAX」で2位に入ったのは『Squad 14』。プログラムを書いたのはMetelliusと名乗るノルウェーの17歳、ハラルドだ。『GP32:zine』の取材で、Ricoのタイルを使ったゲーム作りの入門記事を読み、チャットの「#gp32dev」で毎日何度も著者に質問したと語っている。",
+                "ハラルドには、おじの家でシューティングゲーム『1942』を遊んだ思い出があった。自作版の絵は大半を自分で描いた。一部の飛行機と爆発はSpriteLibから借り、自機はnemが描いた。ハラルドがぜひ追加したかった機能がセーブだ。遊ぶたびに最初からやり直すのが大嫌いだったという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "nem 画的座机",
+              "paragraphs": [
+                "在另一场比赛 GBAX 上，获得第二名的是《Squad 14》。程序作者哈拉尔德来自挪威，17 岁，网名 Metellius。他向《GP32:zine》回忆了自己如何入门。他读了 Rico 写的用图块制作游戏的教程，每天还要在 #gp32dev 聊天室里追着作者问上好几回。",
+                "哈拉尔德记得自己在叔叔家玩过射击游戏《1942》。做自己的版本时，他亲手画了绝大部分图像。部分飞机和爆炸效果来自 SpriteLib，玩家驾驶的飞机由一位叫 nem 的画师绘制。哈拉尔德最想加入的功能之一就是存档。他很讨厌每次坐下来玩都得从头开始。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "supervision",

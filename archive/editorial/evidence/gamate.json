@@ -1,0 +1,184 @@
+{
+  "id": "gamate",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://crashonline.org.uk/85/lcircuit.htm",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1991-02",
+      "by": "CRASH 85 / CRASH Online",
+      "title": "Live Circuit. Cheetah’s Handy Chum Is Here!",
+      "locator": "Cheetah item below Help!!, prices, hardware, software and editorial verdict",
+      "supports": "UK package with Witty Apee and earphones, prices, seven games, four shades, display measurements, game descriptions, Spectrum comparison and office score contest. Cover date in issue 85 contents.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://videogamecollectiondeluxe.wordpress.com/2021/01/30/gamate-galaxy-invaders-french-german-variant/",
+      "type": "manual",
+      "language": "fr",
+      "date": "2021-01-30",
+      "by": "Yeno / Video Game Collection Deluxe",
+      "title": "[GAMATE] Galaxy Invaders C1-007 (French/German Variant)",
+      "locator": "Back of box and both sides of original foldout, Les commandes, Score and Règles du jeu, German scoring table and Spielregeln",
+      "supports": "French and German overlabels and instructions, Firestar 1000, controls, attacking enemies, 30/60/500 points, two hits, shield and 15 stages. Date is the photo post.",
+      "passages": [
+        "card",
+        "3.1",
+        "3.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://videogamecollectiondeluxe.wordpress.com/2021/09/26/gamate-galaxy-invaders-c1-007-taiwanese-variant/",
+      "type": "primary",
+      "language": "zh-Hant",
+      "date": "2021-09-26",
+      "by": "Bit Corporation / Video Game Collection Deluxe",
+      "title": "[GAMATE] Galaxy Invaders C1-007 (Taiwanese Variant)",
+      "locator": "Photos of lid, back, booklet warnings and contents",
+      "supports": "Box ©1990, Made in Taiwan, Chinese sticker, hive, three shots of play, bilingual pack with two manuals, card contacts and storage advice. Photo post dated, issue date of the pictured pack unknown.",
+      "passages": [
+        "facts",
+        "3.1",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.computinghistory.org.uk/det/47352/Bitcorp-Gamate/",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Centre for Computing History",
+      "title": "Bitcorp Gamate",
+      "locator": "CH47352, controls, power, LCD and media",
+      "supports": "Taiwan, 1990 in Asia, thin cards, two AA cells on each side, blurring at speed, 1992 business failure. The accompanying game is called Block Up in this record. No equivalence with other pack-ins assumed.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://talk.ltn.com.tw/article/breakingnews/2920816",
+      "type": "secondary",
+      "language": "zh-Hant",
+      "date": "2019-09-20",
+      "by": "神楽坂雯麗 / 自由評論網",
+      "title": "神楽坂週記》普澤公司的故事（三）：曇花一現的掌機Gamate",
+      "locator": "Opening, personal recollection, transfer to 敦煌科技 and serial number estimate",
+      "supports": "Advertising in Taiwanese magazines, one buyer’s reaction to controls, balance and display, Bit’s withdrawal in 1992, transfer and inferred 1993 production end. The purchase is a first-person memory.",
+      "passages": [
+        "1.1",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://videogamecollectiondeluxe.wordpress.com/2017/11/04/gamate-console-variant/",
+      "type": "manual",
+      "language": "sv",
+      "date": "2017-11-04",
+      "by": "Gamate / Video Game Collection Deluxe",
+      "title": "[GAMATE] Gamate Console (Swedish Variant)",
+      "locator": "Gamate Instruktion, Installation av batteri and Witty Apee, Introduktion, Kontrollerna and Spelet",
+      "supports": "One double-sided sheet in a Swedish pack, battery bays, chasing gardeners and dogs, fruit, left and right actions, marble and exit symbol. Date is the photo post.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://videogamecollectiondeluxe.wordpress.com/2018/11/17/gamate-tennis-unisyn-corp-cartridge-variant/",
+      "type": "primary",
+      "language": "en",
+      "date": "2018-11-17",
+      "by": "UMC / Video Game Collection Deluxe",
+      "title": "[GAMATE] Tennis C1-023 (International Variant 2)",
+      "locator": "Rear photo, below the court screenshots",
+      "supports": "Yellow label credits UMC and carries ©1992 on one Tennis reissue. Date is the photo post, not a release date.",
+      "passages": [
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://github.com/mamedev/mame/blob/d066f16134121f02a2fd9716582a17f8ee66f6d5/src/mame/bitcorp/gamate.cpp#L211-L227",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-06-02",
+      "by": "Peter Trauner et al. / MAME",
+      "title": "gamate.cpp",
+      "locator": "Lines 141–148 and 211–227 of revision d066f161",
+      "supports": "Control names, comparison of startup programs, memory and board date evidence for one apparently 1994 unit. Date refers to the version checked.",
+      "passages": [
+        "facts",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=60001&snA=38828",
+      "type": "collection",
+      "language": "zh-Hant",
+      "date": "2016-10-11",
+      "by": "幻化 (nightxxx) / 巴哈姆特",
+      "title": "【心得】【電玩開箱】國產掌機 超級小子(Gamate)",
+      "locator": "Opening, Taiwan label, bundled game and manual photos, account of later production",
+      "supports": "Local name, maker, 1990, one export unit with Cube-Up, UMC and 敦煌科技. The author’s general figures are not treated as factory data.",
+      "passages": [
+        "facts",
+        "1.1",
+        "2.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://github.com/mamedev/mame/blob/774a180df2b6ef9c53e48337792256817c50f768/src/mame/bitcorp/gamate_v.cpp#L301-L314",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-08-02",
+      "by": "MAME contributors / MAME",
+      "title": "gamate_v.cpp",
+      "locator": "Video timing note and screen dimensions at revision 774a180d",
+      "supports": "Emulated image of 160 by 150. Technical comparison only, no inference about physical pixel count. Date refers to the version checked.",
+      "passages": [
+        "facts"
+      ]
+    },
+    {
+      "url": "https://videogamekraken.com/gamate-by-bit-corporation",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "The Video Game Kraken",
+      "title": "Gamate by Bit Corporation",
+      "locator": "Release and Demise",
+      "supports": "English name Funtech and UMC relationship. Name cross-checked against the Chinese accounts.",
+      "passages": [
+        "5.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The Cambridge collection lists 160 × 152, a Taiwanese collector lists 128 × 96 and the MAME video implementation uses 160 × 150. The display field uses the UK reviewer’s physical measurements in millimetres. Stock packs differed.",
+    "Yeno’s French and German rules agree on points and the queen’s shield. The German leaflet adds a music choice during setup. The CRASH copy’s exact software revision is unknown. The two-language rules illustrate one documented edition without assuming a common binary. Dates on preserved paper sources identify their online photo records.",
+    "The Taiwan accounts and packaging trail identify parties involved but no company transfer contract or audited unit figures were located. English and Chinese searches without confirmed design or programmer credit for these games. The conflicting end dates are presented as estimates, not a last sales date. Bit Corporation is credited for the original 1990 system. No generic UMC co-design credit."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

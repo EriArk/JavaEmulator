@@ -1,5 +1,6 @@
 type	id	locales_read_against_evidence	references	sections	RU_reading_words	EN_card_words	Android	web
 exhibit	java-me	en ru es pt-BR fr de ja zh-CN ar he	12	5	512	71	source	source
+exhibit	mophun	en ru es pt-BR fr de ja zh-CN ar he	12	5	490	68	source	source
 exhibit	wipi-skvm	en ru es pt-BR fr de ja zh-CN ar he	10	5	485	69	source	source
 exhibit	jsky	en ru es pt-BR fr de ja zh-CN ar he	13	5	470	68	source	source
 exhibit	doja	en ru es pt-BR fr de ja zh-CN ar he	19	8	643	85	source	source
@@ -7,8 +8,11 @@ exhibit	star	en ru es pt-BR fr de ja zh-CN ar he	7	5	451	69	source	source
 exhibit	ezplus	en ru es pt-BR fr de ja zh-CN ar he	12	5	452	64	source	source
 exhibit	zaurus	en ru es pt-BR fr de ja zh-CN ar he	14	5	437	72	source	source
 exhibit	piece	en ru es pt-BR fr de ja zh-CN ar he	9	4	366	69	source	source
+exhibit	gp32	en ru es pt-BR fr de ja zh-CN ar he	11	5	467	66	source	source
 exhibit	gnex	en ru es pt-BR fr de ja zh-CN ar he	11	4	440	78	source	source
 exhibit	cybiko	en ru es pt-BR fr de ja zh-CN ar he	9	5	412	80	source	source
+exhibit	gamate	en ru es pt-BR fr de ja zh-CN ar he	11	5	425	74	source	source
+exhibit	arduboy	en ru es pt-BR fr de ja zh-CN ar he	14	5	469	75	source	source
 stop	07-01	en ru es pt-BR fr de ja zh-CN ar he	2	1	57	-	source	source
 stop	07-02	en ru es pt-BR fr de ja zh-CN ar he	2	1	51	-	source	source
 stop	07-03	en ru es pt-BR fr de ja zh-CN ar he	3	1	45	-	source	source

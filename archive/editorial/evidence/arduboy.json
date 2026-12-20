@@ -1,0 +1,221 @@
+{
+  "id": "arduboy",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://k-tai.watch.impress.co.jp/docs/column/todays_goods/1030057.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2016-11-17",
+      "by": "大木真一 / ケータイ Watch",
+      "title": "ゲーム自作もできるオープンソースのゲーム機「Arduboy」",
+      "locator": "Unboxing, one-program memory, box and cable captions, final paragraph",
+      "supports": "The reviewer’s unit came with Mystic Balloon and a magnetic cable, without paper instructions. Compiling in the Arduino IDE, install effort, reset hole and the K-tai WATCH! display after switching the device on.",
+      "passages": [
+        "card",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://t-arg.github.io/ID-34-Mystic-Balloon/",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "TEAM a.r.g.",
+      "title": "Mystic Balloon",
+      "locator": "The game, Game Play, Key and Door",
+      "supports": "Lives as balloons, jumping, floating, drawing in enemies, moving the camera, keys and rooms. Retrospective developer page covering the Arduboy game.",
+      "passages": [
+        "card",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.arduboy.com/blog/the-arduboy-history",
+      "type": "primary",
+      "language": "en",
+      "date": "2021-11-04",
+      "by": "Kevin Bates / Arduboy",
+      "title": "The Arduboy History",
+      "locator": "The prototype goes viral through Arduboy ships, Special Edition, Arduboy FX & Mod-Chip",
+      "supports": "Arduino and business card, March 2014, HAX and Shenzhen, May campaign, completion of late deliveries, The Tetris Company, April 2017 MicroCard, developer share, March 2018, Mr. Blinky, pre-orders and separate FX model.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2",
+        "2.2",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://news.livedoor.com/article/detail/8602004/",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2014-03-05",
+      "by": "Engadget 日本版 / livedoor ニュース",
+      "title": "動画：Arduino搭載でテトリスが遊べる名刺、履歴やQRコード表示も。キット30ドルで販売予定",
+      "locator": "Description of Bateske’s video and hardware",
+      "supports": "Coin cell, touch controls, résumé and QR code alongside Tetris in the demonstration. The given name is misspelled here, so use the creator’s spelling.",
+      "passages": [
+        "1.1",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.kickstarter.com/projects/bateske/arduboy-card-sized-gaming",
+      "type": "primary",
+      "language": "en",
+      "date": "2015-05",
+      "by": "Kevin Bates / Kickstarter",
+      "title": "Arduboy — Card Sized Gaming",
+      "locator": "Campaign totals and location, final figures read on 20 December 2026",
+      "supports": "Portland, Oregon. $25,000 goal, $433,038 in pledges and 7,221 backers. Counts supporters, not sales.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://atmelcorporation.wordpress.com/2015/05/11/arduboy-is-a-video-game-playing-business-card/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2015-05-11",
+      "by": "Atmel / Bits & Pieces",
+      "title": "Arduboy is a video game-playing business card",
+      "locator": "Opening and last paragraph",
+      "supports": "Atmel describes the move to China and an expected October 2015 delivery.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.seeedstudio.com/blog/2016/01/13/arduboy-production-review-before-pilot-run-goes-live-tomorrow/",
+      "type": "primary",
+      "language": "en",
+      "date": "2016-01-13",
+      "by": "Seeed Studio",
+      "title": "Arduboy Live Production review before pilot run goes live tomorrow!",
+      "locator": "Introduction, 27/10 Factory Visit, 30/11 Production Samples, 22/12 The plastic mold is ready",
+      "supports": "Seeed’s planned T1 run of 200 units. Reprinted campaign entries record the first injection of plastic to inspect the mould and remaining OLED deliveries.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://akiba-pc.watch.impress.co.jp/docs/news/news/1032663.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2016-12-01",
+      "by": "AKIBA PC Hotline! 編集部",
+      "title": "ゲームボーイっぽい超小型ゲーム機「ARDUBOY」が店頭販売中",
+      "locator": "Tsukumo price, case, screen and processor",
+      "supports": "Credit-card scale, monochrome 128 × 64 OLED, directional control, ATmega32u4, polycarbonate and aluminium, Micro USB, ¥5,980 before tax at Tsukumo PC Main Store II.",
+      "passages": [
+        "facts",
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://akiba-pc.watch.impress.co.jp/docs/wakiba/find/1039056.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2017-01-13",
+      "by": "石橋一衛 / AKIBA PC Hotline!",
+      "title": "ゲームボーイっぽい超小型ゲーム機「ARDUBOY」が再入荷",
+      "locator": "Friday evening stock report",
+      "supports": "Restock at the same shop, several units on hand, reported quick sell-outs, price unchanged.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://t-arg.github.io/ID-46-Arduventure/",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "TEAM a.r.g.",
+      "title": "Arduventure",
+      "locator": "Game Play, Player and Bosses",
+      "supports": "Role of Flynn, weapon fragments, four regions, turn-based battles and a boss per region.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.arduboy.com/blog/cabbage-gh9dj",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Kevin Bates / Arduboy",
+      "title": "Arduventure",
+      "locator": "Featured Game, opening lines",
+      "supports": "Identity of the RPG in the special edition campaign, team credit.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.arduboy.com/start-fx",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Arduboy",
+      "title": "Welcome to your Arduboy FX Mod-Chip!",
+      "locator": "Warning before Step 1, Steps 1–2 and 10",
+      "supports": "Removing the back risks losing loose buttons. Tools and soldering, category and game controls, A/B and last game.",
+      "passages": [
+        "facts",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.arduboy.com/quick-start/",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Arduboy",
+      "title": "Quick Start",
+      "locator": "Welcome to FX, Navigate the Categories, Start to Play and Hold to Reset",
+      "supports": "FX menu on startup, more than 200 games in this collection, three-second reset by pressing both vertical directions. The FX-C advertisement is separate.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://github.com/MrBlinky/Arduboy-FX-mod-chip",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Mr. Blinky / GitHub",
+      "title": "Arduboy FX mod-chip",
+      "locator": "README, first paragraph and flash image",
+      "supports": "Flexible circuit board with 16 MB of serial flash for the modification, installed in an original Arduboy.",
+      "passages": [
+        "5.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The campaign counter is preferred to the creator’s later estimate of nearly ten thousand supporters. August 2016 is his account of completing distribution, not necessarily the earliest receipt. An October 2015 target is not a delivery date.",
+    "Early retail software, price and cable refer to particular Japanese reports. Neither that shop nor the crowdfunding numbers give worldwide sales. Do not extend the stock game or the later FX menu contents to all production runs. The month in Bates’s FX chronology groups the modification with subsequent hardware and is not used as a factory shipment date.",
+    "The shared illustration could represent either version. Facts apply to the first retail Arduboy. The prototype’s demonstration and the later dedicated Tetris MicroCard are distinguished. Creator sources for the two retail games were consulted as published today."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

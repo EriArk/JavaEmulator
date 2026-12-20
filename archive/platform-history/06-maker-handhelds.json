@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "editorialStatus": "draft-for-review",
-  "snapshot": "2026-11-22",
+  "editorialStatus": "See archive/editorial/PROGRESS.md for per-record evidence and delivery status",
+  "snapshot": "2026-12-20",
   "group": "maker-handhelds",
   "locales": [
     "en",
@@ -23,47 +23,579 @@
       "image": "design-concepts/platform-stickers/arduboy.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.arduboy.com/blog/the-arduboy-history"
+        "https://k-tai.watch.impress.co.jp/docs/column/todays_goods/1030057.html",
+        "https://t-arg.github.io/ID-34-Mystic-Balloon/",
+        "https://www.arduboy.com/blog/the-arduboy-history",
+        "https://news.livedoor.com/article/detail/8602004/",
+        "https://www.kickstarter.com/projects/bateske/arduboy-card-sized-gaming",
+        "https://atmelcorporation.wordpress.com/2015/05/11/arduboy-is-a-video-game-playing-business-card/",
+        "https://www.seeedstudio.com/blog/2016/01/13/arduboy-production-review-before-pilot-run-goes-live-tomorrow/",
+        "https://akiba-pc.watch.impress.co.jp/docs/news/news/1032663.html",
+        "https://akiba-pc.watch.impress.co.jp/docs/wakiba/find/1039056.html",
+        "https://t-arg.github.io/ID-46-Arduventure/",
+        "https://www.arduboy.com/blog/cabbage-gh9dj",
+        "https://www.arduboy.com/start-fx",
+        "https://www.arduboy.com/quick-start/",
+        "https://github.com/MrBlinky/Arduboy-FX-mod-chip"
       ],
       "specs": {
         "display": "128 × 64 OLED",
-        "processor": "Arduino-compatible AVR",
+        "processor": "ATmega32U4",
         "input": "D-pad / A / B"
       },
       "copy": {
         "en": {
-          "headline": "A business card that became a console",
-          "article": "Kevin Bates began the Arduboy as a credit-card-sized electronic experiment in 2014. The tiny monochrome game system attracted enough interest to become a real product and a home for independent games. Its Arduino-compatible hardware and open tools invited owners to learn programming instead of just buying software. Later Arduboy FX hardware made room for larger collections. The charm lies in how much play can fit on such a simple board."
+          "headline": "A message in place of a game",
+          "article": "In November 2016 a Japanese reviewer opened the box of an Arduboy and found no instructions. The game was already on it. In Mystic Balloon the three balloons that carry a child over spikes also count his lives. The reviewer wanted to try writing a game himself. His first program displayed the name of his magazine. Even that little message took the place of Mystic Balloon. The original Arduboy held one game at a time."
         },
         "es": {
-          "headline": "Una tarjeta que se volvió consola",
-          "article": "Kevin Bates empezó Arduboy en 2014 como un experimento electrónico del tamaño de una tarjeta. La diminuta consola monocroma despertó tanto interés que se convirtió en producto y hogar de juegos independientes. Su hardware compatible con Arduino y sus herramientas abiertas invitaban a programar, no solo a jugar. Más tarde, Arduboy FX amplió el espacio para colecciones. Su encanto está en todo lo que cabe en una placa tan sencilla."
+          "headline": "Una línea en lugar del juego",
+          "article": "En noviembre de 2016 un periodista japonés abrió la caja de su Arduboy y echó en falta el manual. El juego ya venía instalado. En Mystic Balloon, los tres globos que llevan a un niño por encima de los pinchos también cuentan sus vidas. El periodista quería programar un juego propio. Empezó por mostrar el nombre de su revista en pantalla. Solo con eso ya había sustituido a Mystic Balloon. En la primera Arduboy cabía un juego a la vez."
         },
         "pt-BR": {
-          "headline": "Um cartão que virou console",
-          "article": "Kevin Bates começou o Arduboy em 2014 como uma experiência eletrônica do tamanho de um cartão. O minúsculo console monocromático chamou tanta atenção que virou produto e recebeu jogos independentes. O hardware compatível com Arduino e as ferramentas abertas convidavam as pessoas a programar, não só a jogar. O Arduboy FX trouxe espaço para coleções maiores. O charme está em quanto diversão cabe numa placa tão simples."
+          "headline": "Uma linha no lugar do jogo",
+          "article": "Em novembro de 2016, um jornalista japonês abriu a caixa do Arduboy e procurou em vão pelo manual. O jogo já vinha instalado. Em Mystic Balloon, os três balões que levam um menino por cima dos espinhos também marcam quantas vidas ele tem. O jornalista quis programar um jogo. Começou exibindo o nome da revista na tela. Só essa mensagem já tomou o lugar de Mystic Balloon. O primeiro Arduboy guardava um jogo por vez."
         },
         "ru": {
-          "headline": "Визитка, ставшая приставкой",
-          "article": "В 2014 году Кевин Бейтс начал Arduboy как электронный эксперимент размером с банковскую карту. Крошечная монохромная приставка привлекла столько внимания, что превратилась в настоящий продукт и дом для независимых игр. Совместимое с Arduino железо и открытые инструменты приглашали не только играть, но и программировать. Позднее Arduboy FX позволила хранить большие коллекции. Удивительно, сколько игр помещается на такой простой плате."
+          "headline": "Строчка вместо игры",
+          "article": "В ноябре 2016 года японский обозреватель открыл коробку с Arduboy и не нашёл инструкции. Игра уже была внутри самой приставки. В Mystic Balloon три воздушных шарика несут ребёнка над шипами. Они же служат счётчиком жизней. Обозревателю захотелось и самому написать игру. Для начала он вывел на экран название своего издания. Даже ради этой строчки пришлось расстаться с Mystic Balloon. На первом Arduboy помещалась одна игра."
         },
         "fr": {
-          "headline": "La carte qui devient console",
-          "article": "En 2014, Kevin Bates imagine l'Arduboy comme une expérience électronique de la taille d'une carte bancaire. Cette minuscule console monochrome attire tant d'intérêt qu'elle devient un produit et accueille des jeux indépendants. Son matériel compatible Arduino et ses outils ouverts invitent à programmer, pas seulement à jouer. L'Arduboy FX offrira ensuite plus de place aux collections. Tout son charme tient au jeu dans un circuit si simple."
+          "headline": "Un message à la place du jeu",
+          "article": "En novembre 2016, un journaliste japonais ouvre la boîte de son Arduboy. Pas de notice. Le jeu, lui, est déjà dans la console. Dans Mystic Balloon, les trois ballons qui portent un enfant au-dessus des pointes lui servent aussi de vies. Le journaliste aimerait écrire son propre jeu. Pour commencer, il affiche le nom de sa revue. Ce petit message a pris la place de Mystic Balloon. Le premier Arduboy ne contenait qu’un jeu à la fois."
         },
         "de": {
-          "headline": "Von der Visitenkarte zur Konsole",
-          "article": "Kevin Bates begann Arduboy 2014 als elektronisches Experiment im Kartenformat. Die winzige Monochromkonsole fand so viel Interesse, dass daraus ein Produkt und eine Heimat für unabhängige Spiele wurde. Arduino-kompatible Hardware und offene Werkzeuge luden dazu ein, selbst zu programmieren statt nur Software zu kaufen. Der spätere Arduboy FX bot mehr Platz für Sammlungen. Sein Reiz liegt darin, wie viel Spiel in eine kleine Platine passt."
+          "headline": "Eine Zeile anstelle des Spiels",
+          "article": "Als ein japanischer Redakteur im November 2016 seinen Arduboy auspackte, suchte er vergebens nach einer Anleitung. Ein Spiel war schon auf dem Gerät. In Mystic Balloon tragen drei Luftballons ein Kind über spitze Stacheln. Sie zählen zugleich seine Leben. Der Redakteur wollte selbst ein Spiel schreiben. Sein erstes Programm zeigte den Namen seiner Zeitschrift an. Schon für diese eine Zeile musste Mystic Balloon weichen. Auf den ersten Arduboy passte jeweils ein Spiel."
         },
         "ja": {
-          "headline": "名刺サイズから生まれたゲーム機",
-          "article": "ケビン・ベイツは2014年、カードサイズの電子工作としてArduboyを作り始めた。小さなモノクロゲーム機は大きな注目を集め、独立開発者のゲームが集まる製品へ育った。Arduino互換の回路と公開されたツールは、遊ぶだけでなく自分で作ることも勧めた。後のArduboy FXでは多くの作品を保存できるようになった。こんなに単純な基板でこれほど遊べることが魅力だ。"
+          "headline": "ゲームと入れ替わった一行の文字",
+          "article": "2016年11月、大木真一がArduboyの箱を開けると、説明書は入っていなかった。ゲームなら本体にもう入っていた。『Mystic Balloon』では、少年をトゲの上に浮かせる3個の風船がそのまま残りの命の数になる。自分でもゲームを作ってみたくなった大木は、手始めに掲載誌の名前を画面に出した。この一行を書き込むだけで『Mystic Balloon』は消える。初代Arduboyに入るゲームは一度に1本だった。"
         },
         "zh-CN": {
-          "headline": "从卡片变成游戏机",
-          "article": "凯文·贝茨在 2014 年把 Arduboy 作为一项信用卡大小的电子实验。小小的黑白游戏机引发关注，最终成为真正的产品和独立游戏的家园。兼容 Arduino 的硬件与开放工具鼓励用户不仅玩游戏，还亲手编程。后来的 Arduboy FX 可以容纳更多作品。它的魅力就在于：如此简单的一块电路板，也能装下这么多乐趣。"
+          "headline": "一行字换掉了一个游戏",
+          "article": "2016年11月，日本记者大木真一打开 Arduboy 的盒子，没找到说明书。游戏倒是已经装好了。在《Mystic Balloon》里，带着孩子飘过尖刺的三个气球，也是他的三条命。大木想自己动手写个游戏，先试着把刊物的名字显示在屏幕上。光是写入这一行字，《Mystic Balloon》就被换掉了。初代 Arduboy 一次只能装一个游戏。"
         }
-      }
+      },
+      "sourceLabels": [
+        "ケータイ Watch · ゲーム自作もできるオープンソースのゲーム機「Arduboy」 · 2016-11-17",
+        "TEAM a.r.g. · Mystic Balloon",
+        "Arduboy · The Arduboy History · 2021-11-04",
+        "livedoor ニュース · 動画：Arduino搭載でテトリスが遊べる名刺、履歴やQRコード表示も。キット30ドルで販売予定 · 2014-03-05",
+        "Kickstarter · Arduboy — Card Sized Gaming · 2015-05",
+        "Bits & Pieces · Arduboy is a video game-playing business card · 2015-05-11",
+        "Seeed Studio · Arduboy Live Production review before pilot run goes live tomorrow! · 2016-01-13",
+        "AKIBA PC Hotline! 編集部 · ゲームボーイっぽい超小型ゲーム機「ARDUBOY」が店頭販売中 · 2016-12-01",
+        "AKIBA PC Hotline! · ゲームボーイっぽい超小型ゲーム機「ARDUBOY」が再入荷 · 2017-01-13",
+        "TEAM a.r.g. · Arduventure",
+        "Arduboy · Arduventure",
+        "Arduboy · Welcome to your Arduboy FX Mod-Chip!",
+        "Arduboy · Quick Start",
+        "GitHub · Arduboy FX mod-chip"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Ohki’s first program",
+          "Jumping and floating",
+          "Bates on production and the FX",
+          "The first card in action",
+          "Campaign totals",
+          "The October target",
+          "Testing the mould",
+          "A price in Akihabara",
+          "The January restock",
+          "Flynn’s quest",
+          "A special edition for an RPG",
+          "Installing the FX board",
+          "The FX menu",
+          "Mr. Blinky’s flash memory"
+        ],
+        "ru": [
+          "Первая программа Оки",
+          "Прыжок и полёт на шариках",
+          "Бейтс о производстве и версии FX",
+          "Первая визитка в действии",
+          "Итоги сбора",
+          "Планы на октябрь",
+          "Испытания пресс-формы",
+          "Цена в Акихабаре",
+          "Январская поставка",
+          "Поход Флинна",
+          "Особая серия с ролевой игрой",
+          "Установка платы FX",
+          "Меню FX",
+          "Флеш-память от Mr. Blinky"
+        ],
+        "es": [
+          "El primer programa de Ohki",
+          "Saltar y flotar",
+          "Bates sobre la fabricación y la FX",
+          "La primera tarjeta en acción",
+          "Cifras de la campaña",
+          "La fecha prevista de octubre",
+          "Pruebas del molde",
+          "Precio en Akihabara",
+          "La remesa de enero",
+          "La misión de Flynn",
+          "Edición especial para un juego de rol",
+          "Instalación de la placa FX",
+          "Menú de la FX",
+          "La memoria flash de Mr. Blinky"
+        ],
+        "pt-BR": [
+          "O primeiro programa de Ohki",
+          "Pular e flutuar",
+          "Bates sobre a produção e o FX",
+          "Demonstração do cartão",
+          "Totais da campanha",
+          "A previsão para outubro",
+          "Testes do molde",
+          "Preço em Akihabara",
+          "A remessa de janeiro",
+          "A missão de Flynn",
+          "Edição especial com um RPG",
+          "Instalação da placa FX",
+          "Menu do FX",
+          "A memória flash de Mr. Blinky"
+        ],
+        "fr": [
+          "Le premier programme d’Ohki",
+          "Sauter et planer",
+          "Bates sur la production et la version FX",
+          "La première carte en action",
+          "Bilan de la collecte",
+          "Livraison prévue en octobre",
+          "Essais du moule",
+          "Prix à Akihabara",
+          "L’arrivage de janvier",
+          "La quête de Flynn",
+          "Une édition pour un jeu de rôle",
+          "Montage de la carte FX",
+          "Menu de la version FX",
+          "La mémoire flash de Mr. Blinky"
+        ],
+        "de": [
+          "Ohkis erstes Programm",
+          "Springen und Schweben",
+          "Bates über Fertigung und FX",
+          "Die erste Karte im Einsatz",
+          "Ergebnis der Kampagne",
+          "Das Ziel für Oktober",
+          "Test der Spritzgussform",
+          "Preis in Akihabara",
+          "Die Januarlieferung",
+          "Flynns Suche",
+          "Sonderausgabe mit Rollenspiel",
+          "Einbau der FX-Platine",
+          "Menü des FX",
+          "Mr. Blinkys Flashspeicher"
+        ],
+        "ja": [
+          "大木真一の初めての書き込み",
+          "ジャンプと風船での浮遊",
+          "ベイツが語る量産とFX",
+          "名刺の実演",
+          "資金調達の実績",
+          "10月の発送予定",
+          "金型の試し打ち",
+          "秋葉原の店頭価格",
+          "1月の再入荷",
+          "フリンの冒険",
+          "RPGの特別版",
+          "FX基板の取り付け",
+          "FXのメニュー",
+          "Mr. Blinkyのフラッシュメモリー"
+        ],
+        "zh-CN": [
+          "大木真一的第一个程序",
+          "跳跃与飘浮",
+          "贝茨谈量产和 FX",
+          "初版名片演示",
+          "众筹结果",
+          "预定10月发货",
+          "试模记录",
+          "秋叶原的售价",
+          "一月再到货",
+          "弗林的冒险",
+          "角色扮演游戏特别版",
+          "安装 FX 电路板",
+          "FX 菜单",
+          "Mr. Blinky 的闪存"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          3,
+          5,
+          8,
+          12
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What to put on a business card",
+              "paragraphs": [
+                "The card Kevin Bates showed in March 2014 could display his résumé and a QR code. It could also play Tetris. A coin cell supplied the power. Touch pads did the job of buttons. Bates had been teaching himself to design circuit boards with Arduino.",
+                "In January 2015 Bates joined the HAX hardware accelerator in Shenzhen. In May he asked for $25,000 on Kickstarter to put the Arduboy into production. The campaign, listed under Portland, Oregon, drew pledges of $433,038 from 7,221 people. Delivery was expected in October."
+              ]
+            },
+            "ru": {
+              "heading": "Что поместить на визитке",
+              "paragraphs": [
+                "На визитке, которую Кевин Бейтс показал в марте 2014 года, можно было прочесть его резюме, вывести QR-код и сыграть в «Тетрис». Питание давала батарейка-таблетка. Вместо кнопок под пальцами были сенсорные площадки. Бейтс как раз учился проектировать собственные печатные платы, экспериментируя с Arduino.",
+                "В январе 2015 года Бейтс приехал в Шэньчжэнь на программу поддержки разработчиков электроники HAX. В мае он попросил на Kickstarter 25 тысяч долларов, чтобы запустить производство Arduboy. Местом рождения проекта на странице сборов значился Портленд в штате Орегон. Взносы пообещал 7 221 человек на общую сумму 433 038 долларов. Отправку ждали в октябре."
+              ]
+            },
+            "es": {
+              "heading": "Qué poner en una tarjeta de visita",
+              "paragraphs": [
+                "En la tarjeta que Kevin Bates enseñó en marzo de 2014 se podía leer su currículum, ver un código QR y jugar a Tetris. Funcionaba con una pila de botón y tenía controles táctiles. Por entonces Bates aprendía por su cuenta a diseñar circuitos impresos con Arduino.",
+                "En enero de 2015 Bates se incorporó en Shenzhen a HAX, una aceleradora de proyectos de electrónica. En mayo pidió 25.000 dólares en Kickstarter para fabricar la Arduboy. En la ficha del proyecto figuraba Portland, en Oregón. Un total de 7.221 personas se comprometieron a aportar 433.038 dólares. La entrega estaba prevista para octubre."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que cabe num cartão de visita",
+              "paragraphs": [
+                "No cartão que Kevin Bates mostrou em março de 2014 dava para ler o currículo dele, ver um código QR e jogar Tetris. Uma bateria tipo moeda fornecia energia. Os comandos eram sensíveis ao toque. Bates estava aprendendo por conta própria a projetar placas de circuito impresso com Arduino.",
+                "Em janeiro de 2015, Bates entrou na HAX, uma aceleradora de projetos de eletrônica em Shenzhen. Em maio pediu 25 mil dólares no Kickstarter para pôr o Arduboy em produção. Na página da campanha, a cidade de origem era Portland, no estado de Oregon. Ao todo, 7.221 pessoas se comprometeram a contribuir com 433.038 dólares. A previsão de entrega era outubro."
+              ]
+            },
+            "fr": {
+              "heading": "Que mettre sur une carte de visite ?",
+              "paragraphs": [
+                "La carte que Kevin Bates présente en mars 2014 affiche son CV et un code QR. Elle permet aussi de jouer à Tetris. Une pile bouton l’alimente et des zones tactiles font office de touches. Bates expérimente avec Arduino et apprend à concevoir ses propres circuits imprimés.",
+                "En janvier 2015, Bates rejoint HAX, un accélérateur de projets électroniques à Shenzhen. En mai, il demande 25 000 dollars sur Kickstarter pour lancer la fabrication de l’Arduboy. Le projet, domicilié à Portland dans l’Oregon, recueille 433 038 dollars de promesses de la part de 7 221 personnes. La livraison est prévue pour octobre."
+              ]
+            },
+            "de": {
+              "heading": "Was auf eine Visitenkarte passt",
+              "paragraphs": [
+                "Auf der Visitenkarte, die Kevin Bates im März 2014 vorführte, konnte man seinen Lebenslauf lesen, einen QR-Code aufrufen und Tetris spielen. Eine Knopfzelle lieferte Strom. Die Finger bedienten kleine Sensorflächen. Bates brachte sich damals mit Arduino bei, eigene Leiterplatten zu entwerfen.",
+                "Im Januar 2015 nahm Bates in Shenzhen am Förderprogramm HAX für junge Hardwarefirmen teil. Im Mai bat er auf Kickstarter um 25.000 Dollar, um die Produktion des Arduboy anzustoßen. Für das Projekt mit Ortsangabe Portland, Oregon, sagten 7.221 Menschen insgesamt 433.038 Dollar zu. Im Oktober sollte die Auslieferung beginnen."
+              ]
+            },
+            "ja": {
+              "heading": "名刺に何を載せようか",
+              "paragraphs": [
+                "2014年3月にケビン・ベイツが披露した名刺には、経歴やQRコードを表示できた。しかも『テトリス』が遊べる。電源はコイン電池で、操作にはタッチ式のボタンを使った。ベイツは当時、Arduinoを使いながら自分でプリント基板を設計する方法を学んでいた。",
+                "2015年1月、ベイツは深圳のハードウェア起業支援プログラムHAXに参加。5月にはArduboyの量産に向けてKickstarterで2万5千ドルを募った。プロジェクトの所在地は米国オレゴン州ポートランド。7,221人が計43万3,038ドルの出資を申し込んだ。発送の予定は10月だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "名片上放点什么",
+              "paragraphs": [
+                "2014年3月，凯文·贝茨展示了一张名片，既能显示他的履历和二维码，还能玩《俄罗斯方块》。一枚纽扣电池供电，用手指触碰感应区就能操控。当时贝茨正借着摆弄 Arduino 的机会，自学设计印制电路板。",
+                "2015年1月，贝茨来到深圳，加入硬件创业加速器 HAX。5月，他在 Kickstarter 上发起众筹，想筹到2.5万美元投产 Arduboy。项目所在地填的是美国俄勒冈州波特兰市。最终有7,221人承诺出资，共计433,038美元。原定当年10月交货。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              7
+            ],
+            [
+              3,
+              8,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The first shot",
+              "paragraphs": [
+                "In December the factory was just getting to the first shot, the moment hot plastic first entered the mould. The result would show where the tooling needed work. In January 2016 the manufacturer, Seeed Studio, was preparing a trial run of 200 machines.",
+                "Bates dates the end of shipments to backers to August. By December a shop in Tokyo’s Akihabara district, Tsukumo PC Main Store II, was asking ¥5,980 before tax. When AKIBA PC Hotline! reported fresh stock on a Friday evening in January 2017, it added that several were still there. Previous deliveries had gone quickly."
+              ]
+            },
+            "ru": {
+              "heading": "Первая отливка",
+              "paragraphs": [
+                "В декабре на фабрике только добрались до первой отливки. В пресс-форму впервые впрыснули горячую пластмассу. По получившейся детали предстояло понять, где ещё придётся пройтись резцом. В январе 2016 года производитель, Seeed Studio, готовил пробную партию из двухсот приставок.",
+                "По воспоминаниям Бейтса, рассылка участникам кампании закончилась в августе. В декабре в токийском квартале Акихабара магазин Tsukumo PC Main Store II просил за Arduboy 5980 иен без налога. В пятницу вечером в январе 2017 года редакция AKIBA PC Hotline! сообщила об очередном поступлении. Особо отметили, что в магазине ещё есть несколько штук. Прежние партии быстро разбирали."
+              ]
+            },
+            "es": {
+              "heading": "La primera inyección",
+              "paragraphs": [
+                "En diciembre la fábrica apenas llegaba a la primera prueba de inyección de plástico caliente en el molde. La pieza resultante indicaría dónde retocar el molde. En enero de 2016 el fabricante, Seeed Studio, preparaba un lote de prueba de 200 consolas.",
+                "Según Bates, en agosto acabaron los envíos a quienes habían financiado la campaña. En diciembre la tienda Tsukumo PC Main Store II, en el barrio de Akihabara de Tokio, pedía 5.980 yenes antes de impuestos. Un viernes por la noche de enero de 2017 AKIBA PC Hotline! anunció una nueva remesa y precisó que aún quedaban varias unidades. Las anteriores se habían agotado enseguida."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A primeira injeção",
+              "paragraphs": [
+                "Em dezembro a fábrica ainda estava na primeira injeção de plástico quente no molde. Pela peça que saísse dali seria possível ver onde retocar o molde. Em janeiro de 2016, a fabricante Seeed Studio preparava um lote de teste de 200 aparelhos.",
+                "Segundo Bates, o envio aos apoiadores terminou em agosto. Em dezembro, a loja Tsukumo PC Main Store II, em Akihabara, Tóquio, cobrava 5.980 ienes sem impostos. Numa sexta-feira à noite de janeiro de 2017, o site AKIBA PC Hotline! anunciou a chegada de uma remessa e avisou que ainda havia várias unidades na loja. As anteriores tinham esgotado depressa."
+              ]
+            },
+            "fr": {
+              "heading": "La première injection",
+              "paragraphs": [
+                "En décembre, l’usine en est à peine à sa première injection de plastique chaud dans le moule. L’aspect de la pièce indiquera les retouches à apporter à l’outillage. En janvier 2016, le fabricant Seeed Studio prépare une série d’essai de 200 consoles.",
+                "Selon Bates, les envois aux contributeurs se terminent en août. En décembre, à Akihabara, le magasin de Tokyo Tsukumo PC Main Store II affiche un prix de 5 980 yens hors taxes. Un vendredi soir de janvier 2017, la rédaction d’AKIBA PC Hotline! annonce un arrivage et précise qu’il reste encore plusieurs exemplaires en rayon. Les lots précédents sont partis vite."
+              ]
+            },
+            "de": {
+              "heading": "Der erste Spritzguss",
+              "paragraphs": [
+                "Im Dezember war das Werk erst beim ersten Probeschuss. Zum ersten Mal floss heißer Kunststoff in die Form. Am fertigen Teil würde man sehen, wo man das Werkzeug nacharbeiten musste. Im Januar 2016 bereitete der Hersteller Seeed Studio eine Versuchsserie von 200 Geräten vor.",
+                "Bates zufolge war der Versand an die Unterstützer im August abgeschlossen. Im Dezember verlangte Tsukumo PC Main Store II im Tokioter Stadtteil Akihabara 5.980 Yen vor Steuern. Als AKIBA PC Hotline! an einem Freitagabend im Januar 2017 eine neue Lieferung meldete, betonte die Redaktion, es seien noch mehrere Geräte da. Frühere Lieferungen waren schnell vergriffen gewesen."
+              ]
+            },
+            "ja": {
+              "heading": "初めて金型に樹脂を流す日",
+              "paragraphs": [
+                "12月になって、ようやく工場で最初の試し打ちにこぎ着けた。熱した樹脂を初めて金型に注入し、出来上がった部品を見て金型を削り直す箇所を探る。2016年1月、製造を請け負ったSeeed Studioは200台の試験生産を準備していた。",
+                "ベイツの回想によれば、支援者への発送が終わったのは8月。12月には秋葉原のツクモパソコン本店IIで税別5,980円の値がついた。翌2017年1月の金曜の晩、『AKIBA PC Hotline!』は再入荷を伝え、この時点ではまだ複数台あると付け加えた。それまで入荷してもすぐに売り切れていたという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "第一次试模",
+              "paragraphs": [
+                "到了12月，工厂才迎来第一次试模。把加热的塑料首次注入模具，看看成品，才能知道模具哪里还得修整。2016年1月，负责制造的 Seeed Studio 正在准备试产200台。",
+                "据贝茨回忆，给众筹支持者的货到8月才发完。12月，东京秋叶原的 TSUKUMO 电脑总店Ⅱ开价5,980日元，另加消费税。2017年1月的一个星期五晚上，《AKIBA PC Hotline!》报道商店又到货了，特意提了一句，当晚店里还有好几台。据说前几批一到就很快卖光了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The missing port",
+              "paragraphs": [
+                "The two ends of the USB cable snapped together with magnets. The OLED on the front of the Arduboy measured 128 by 64 dots. In his review for ケータイ Watch, Shinichi Ohki described plugging in the cable and looking in vain for a connection in the Arduino programming tools. He switched the Arduboy on. The serial port appeared and he could send his message.",
+                "TEAM a.r.g. had given the directional buttons two jobs in Mystic Balloon. Left and right moved the child. Up and down moved the camera so you could look for the key to the next room. Jump with B and hold it in the air to float. Draw in an enemy with A to replace a lost balloon."
+              ]
+            },
+            "ru": {
+              "heading": "Куда делся порт",
+              "paragraphs": [
+                "Два конца кабеля USB примагничивались друг к другу. На лицевой стороне приставки был экран OLED на 128 точек по горизонтали и 64 по вертикали. В обзоре для «Кэйтай Watch» Синъити Оки рассказал, как подключил кабель и никак не мог найти приставку в среде разработки Arduino. Стоило включить сам Arduboy, как в меню появился последовательный порт. Теперь можно было отправить на экран свою строчку.",
+                "В Mystic Balloon авторы из TEAM a.r.g. разделили обязанности между четырьмя кнопками направлений. Влево и вправо бежит ребёнок. Вверх и вниз перемещается камера, чтобы можно было поискать ключ от следующей комнаты. Нажмите B, чтобы прыгнуть, и удерживайте её в воздухе, чтобы парить. Втянув в себя врага кнопкой A, можно вернуть лопнувший шарик."
+              ]
+            },
+            "es": {
+              "heading": "El puerto que faltaba",
+              "paragraphs": [
+                "Los dos extremos del cable USB se unían con imanes. La pantalla OLED de la consola tenía 128 por 64 puntos. En su reseña para ケータイ Watch, Shinichi Ohki contó cómo conectó el cable y buscó en vano la conexión en el entorno de programación de Arduino. Encendió la Arduboy. El puerto serie apareció en el menú y ya pudo enviar su mensaje.",
+                "En Mystic Balloon, TEAM a.r.g. repartió dos tareas entre los botones de dirección. Izquierda y derecha mueven al niño. Arriba y abajo desplazan la cámara para buscar la llave de la siguiente sala. Con B saltas y, si lo mantienes pulsado en el aire, flotas. Al aspirar a un enemigo con A puedes recuperar un globo perdido."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A porta que não aparecia",
+              "paragraphs": [
+                "As duas pontas do cabo USB se prendiam uma à outra com ímãs. A tela OLED na frente do Arduboy tinha 128 por 64 pontos. Na resenha para a ケータイ Watch, Shinichi Ohki contou que conectou o cabo e não achou a conexão no ambiente de programação do Arduino. Ligou o Arduboy. A porta serial apareceu no menu e ele conseguiu enviar a mensagem.",
+                "Em Mystic Balloon, a TEAM a.r.g. dividiu as tarefas entre os botões de direção. Esquerda e direita movem o menino. Para cima e para baixo movem a câmera, para você procurar a chave da próxima sala. Aperte B para pular e segure o botão no ar para flutuar. Ao sugar um inimigo com A dá para recuperar um balão perdido."
+              ]
+            },
+            "fr": {
+              "heading": "Le port introuvable",
+              "paragraphs": [
+                "Les deux bouts du câble USB s’aimantent l’un à l’autre. L’écran OLED en façade compte 128 points sur 64. Dans son essai pour ケータイ Watch, Shinichi Ohki raconte avoir branché le câble puis cherché en vain la connexion dans l’environnement de programmation Arduino. Il allume l’Arduboy. Le port série apparaît dans le menu et il peut envoyer son message.",
+                "Dans Mystic Balloon, TEAM a.r.g. a donné deux fonctions aux touches de direction. Gauche et droite déplacent l’enfant. Haut et bas déplacent la caméra pour chercher la clé de la pièce suivante. On saute avec B et on maintient la touche en l’air pour planer. En aspirant un ennemi avec A, on peut récupérer un ballon perdu."
+              ]
+            },
+            "de": {
+              "heading": "Der fehlende Anschluss",
+              "paragraphs": [
+                "Die beiden Enden des USB-Kabels hafteten magnetisch aneinander. Auf der Vorderseite des Arduboy saß eine OLED-Anzeige mit 128 mal 64 Punkten. Shinichi Ohki beschrieb in ケータイ Watch, wie er das Kabel anschloss und in der Arduino-Entwicklungsumgebung vergeblich nach der Verbindung suchte. Dann schaltete er den Arduboy ein. Der serielle Anschluss erschien im Menü und Ohki konnte seine Zeile übertragen.",
+                "TEAM a.r.g. hatte die Richtungstasten in Mystic Balloon aufgeteilt. Links und rechts bewegen das Kind. Oben und unten verschieben die Kamera, um nach dem Schlüssel zum nächsten Raum zu suchen. Mit B springt man. Hält man B in der Luft gedrückt, schwebt man. Wer mit A einen Gegner einsaugt, kann einen verlorenen Ballon zurückbekommen."
+              ]
+            },
+            "ja": {
+              "heading": "見つからないポート",
+              "paragraphs": [
+                "USBケーブルの両端は磁石でくっつく。本体正面の有機ELディスプレイは128×64ドット。『ケータイ Watch』で大木は、ケーブルをつないだのに開発環境のArduino IDEが機器を認識せず戸惑ったと書いている。本体の電源を入れると、メニューにシリアルポートが現れた。これであの一行を書き込めた。",
+                "『Mystic Balloon』を作ったTEAM a.r.g.は、方向ボタンに二つの役目を持たせた。左右で少年を動かし、上下でカメラを動かして次の部屋に進む鍵を探す。Bでジャンプし、空中でBを押し続けるとふわりと浮く。Aで敵を吸い込めば、割れた風船を取り戻せる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "消失的端口",
+              "paragraphs": [
+                "USB 线两端的接头可以靠磁铁吸在一起。机身正面的 OLED 屏有128×64个像素。大木在《ケータイ Watch》的评测中写道，接上线后，Arduino 开发环境怎么也认不出这台机器。等他打开 Arduboy 的电源，菜单里就出现了串口。那行字终于能写进去了。",
+                "在《Mystic Balloon》里，开发团队 TEAM a.r.g. 给方向键分了工。左右键让孩子移动，上下键移动镜头，方便寻找通往下一个房间的钥匙。按 B 跳起，在空中按住 B 就能飘浮。用 A 把敌人吸进来，还能补回一个破掉的气球。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Four pieces of a blade",
+              "paragraphs": [
+                "Tetris got a machine of its own. The Tetris Company had approached Bates about a dedicated version. Orders for the Tetris MicroCard began shipping in April 2017.",
+                "In September Bates ran another campaign to share proceeds with game developers. The special edition shipped in March 2018. Its game was TEAM a.r.g.’s Arduventure. As Flynn you search four regions for the pieces of a blade and fight a guardian in each one, taking turns to strike."
+              ]
+            },
+            "ru": {
+              "heading": "Четыре обломка клинка",
+              "paragraphs": [
+                "У «Тетриса» появилась своя приставка. С предложением сделать отдельное устройство для игры к Бейтсу обратилась The Tetris Company. Заказы на Tetris MicroCard начали рассылать в апреле 2017 года.",
+                "В сентябре Бейтс устроил ещё один сбор, чтобы поделиться выручкой с разработчиками игр. В марте 2018 года отправили особую серию Arduboy с игрой Arduventure от TEAM a.r.g. В роли Флинна вы ищете обломки клинка в четырёх областях. В каждой свой страж. В бою противники обмениваются ударами по очереди."
+              ]
+            },
+            "es": {
+              "heading": "Los cuatro fragmentos de la hoja",
+              "paragraphs": [
+                "Tetris tuvo su propia consola. La propuesta de crear un aparato dedicado al juego le llegó a Bates de The Tetris Company. Los primeros pedidos de la Tetris MicroCard empezaron a salir en abril de 2017.",
+                "En septiembre Bates lanzó otra campaña para compartir los ingresos con los desarrolladores de juegos. La edición especial se envió en marzo de 2018 con Arduventure, de TEAM a.r.g. En el papel de Flynn buscas los fragmentos de una hoja de espada en cuatro regiones. En cada una te enfrentas a un guardián en un combate por turnos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quatro pedaços de uma lâmina",
+              "paragraphs": [
+                "Tetris ganhou um aparelho só para ele. A proposta partiu da própria The Tetris Company. Os primeiros pedidos do Tetris MicroCard começaram a sair em abril de 2017.",
+                "Em setembro, Bates lançou outra campanha para dividir a receita com os criadores dos jogos. A edição especial foi enviada em março de 2018 com Arduventure, da TEAM a.r.g. No papel de Flynn, você percorre quatro regiões atrás dos pedaços de uma lâmina. Em cada uma há um guardião a enfrentar num combate por turnos."
+              ]
+            },
+            "fr": {
+              "heading": "Quatre fragments de lame",
+              "paragraphs": [
+                "Tetris a eu droit à sa propre console. C’est la société The Tetris Company qui en a proposé l’idée à Bates. Les premières commandes de Tetris MicroCard sont parties en avril 2017.",
+                "En septembre, Bates lance une nouvelle collecte pour partager les recettes avec des créateurs de jeux. En mars 2018, il expédie une édition spéciale avec Arduventure, signé TEAM a.r.g. Dans la peau de Flynn, vous parcourez quatre régions à la recherche des fragments d’une lame. Dans chacune, il faut affronter un gardien au tour par tour."
+              ]
+            },
+            "de": {
+              "heading": "Vier Teile einer Klinge",
+              "paragraphs": [
+                "Für Tetris gab es bald ein eigenes Gerät. Die Idee dazu hatte The Tetris Company an Bates herangetragen. Im April 2017 gingen die ersten bestellten Tetris MicroCards auf die Reise.",
+                "Im September startete Bates eine neue Kampagne, um Spieleentwickler an den Einnahmen zu beteiligen. Im März 2018 folgte der Versand der Sonderausgabe mit Arduventure von TEAM a.r.g. Als Flynn sucht man in vier Regionen nach den Bruchstücken einer Klinge. Jede Region hat einen Wächter, gegen den man rundenweise kämpft."
+              ]
+            },
+            "ja": {
+              "heading": "四つに分かれた剣",
+              "paragraphs": [
+                "『テトリス』には専用機ができた。ベイツに話を持ちかけたのはザ・テトリス・カンパニーだ。予約分のTetris MicroCardは2017年4月に出荷が始まった。",
+                "9月にはゲームの開発者にも収益を分配するため、ベイツは再び資金を募った。2018年3月に発送した特別版に入っていたのは、TEAM a.r.g.の『Arduventure』。主人公フリンとなって四つの地域を巡り、剣のかけらを探す。各地の守り手とはターン制で戦う。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "四块剑刃碎片",
+              "paragraphs": [
+                "《俄罗斯方块》后来有了专用机。主动找贝茨谈这件事的是 The Tetris Company。2017年4月，预订的 Tetris MicroCard 开始发货。",
+                "同年9月，贝茨再次发起众筹，打算把一部分收入分给游戏开发者。2018年3月发出的特别版装有 TEAM a.r.g. 的《Arduventure》。玩家扮演弗林，走遍四个地区寻找剑刃的碎片，在每个地区都要跟守卫展开一场回合制战斗。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              12,
+              14
+            ],
+            [
+              3,
+              12,
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The loose buttons",
+              "paragraphs": [
+                "A member of the community known as Mr. Blinky worked out how to add flash memory. An official kit followed, a flexible circuit board carrying 16 MB of storage. The instructions warned against turning the machine over with the back off. Without a hand to hold the board in place, all the buttons would fall out.",
+                "Demand for units with the work already done led Bates to make the Arduboy FX. Its guide lists over 200 games. Move left or right to pick a category, up or down to find a game. To get back to the menu, press up and down together for three seconds."
+              ]
+            },
+            "ru": {
+              "heading": "Осторожно, кнопки",
+              "paragraphs": [
+                "Участник сообщества под именем Mr. Blinky придумал, как добавить к Arduboy флеш-память. Вслед за этим вышел официальный набор с гибкой платой на 16 МБ. Инструкция предостерегала от соблазна перевернуть приставку со снятой крышкой. Если не придержать основную плату рукой, высыплются все кнопки.",
+                "Желающих купить готовую переделанную приставку оказалось так много, что Бейтс выпустил отдельную модель Arduboy FX. В руководстве к ней указано свыше двухсот игр. Влево и вправо выбирают категорию, вверх и вниз ищут игру. А чтобы вернуться в меню, надо целых три секунды нажимать вверх и вниз одновременно."
+              ]
+            },
+            "es": {
+              "heading": "Cuidado con los botones",
+              "paragraphs": [
+                "Un miembro de la comunidad conocido como Mr. Blinky dio con la forma de añadir memoria flash a la Arduboy. Después salió un kit oficial con una placa flexible de 16 MB. El manual advertía del peligro de dar la vuelta a la consola sin la tapa trasera. Si no se sujetaba la placa principal, se caían todos los botones.",
+                "La demanda de aparatos con la modificación ya hecha llevó a Bates a crear la Arduboy FX. Su guía anuncia más de 200 juegos. Pulsa izquierda o derecha para elegir una categoría y arriba o abajo para buscar un juego. Para volver al menú, mantén pulsados arriba y abajo a la vez durante tres segundos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Cuidado com os botões",
+              "paragraphs": [
+                "Um participante da comunidade conhecido como Mr. Blinky descobriu como acrescentar memória flash ao Arduboy. Depois veio um kit oficial com uma placa flexível de 16 MB. As instruções alertavam para o que acontecia se alguém virasse o aparelho sem a tampa traseira. Era preciso segurar a placa principal ou caíam todos os botões.",
+                "A procura por aparelhos já modificados levou Bates a criar o Arduboy FX. O guia registra mais de 200 jogos. Use esquerda e direita para escolher a categoria e para cima e para baixo para procurar um jogo. Para voltar ao menu, mantenha os botões para cima e para baixo apertados ao mesmo tempo por três segundos."
+              ]
+            },
+            "fr": {
+              "heading": "Attention aux boutons",
+              "paragraphs": [
+                "Un membre de la communauté, Mr. Blinky, trouve le moyen d’ajouter de la mémoire flash à l’Arduboy. Un kit officiel avec un circuit souple de 16 Mo voit le jour. La notice prévient les bricoleurs tentés de retourner la console une fois le dos retiré. Si on ne retient pas la carte principale, tous les boutons tombent.",
+                "Face à la demande de consoles déjà équipées, Bates crée l’Arduboy FX. Le guide annonce plus de 200 jeux. Gauche et droite font défiler les catégories, haut et bas les jeux. Pour revenir au menu, maintenez haut et bas en même temps pendant trois secondes."
+              ]
+            },
+            "de": {
+              "heading": "Die losen Knöpfe",
+              "paragraphs": [
+                "Ein Mitglied der Community namens Mr. Blinky fand einen Weg, den Arduboy um Flashspeicher zu erweitern. Es folgte ein offizieller Bausatz mit einer biegsamen Platine und 16 MB Speicher. Die Anleitung warnte davor, das Gerät mit abgenommener Rückwand umzudrehen. Wer die Hauptplatine nicht festhielt, dem fielen sämtliche Knöpfe entgegen.",
+                "Die Nachfrage nach fertig umgebauten Geräten bewog Bates, den Arduboy FX zu entwickeln. Laut Anleitung sind über 200 Spiele an Bord. Links und rechts wechseln die Kategorie, oben und unten blättern durch die Spiele. Um ins Menü zurückzukehren, drückt man oben und unten gleichzeitig für drei Sekunden."
+              ]
+            },
+            "ja": {
+              "heading": "ボタンがこぼれ落ちる",
+              "paragraphs": [
+                "コミュニティの一員であるMr. Blinkyが、Arduboyにフラッシュメモリーを増設する方法を考案した。やがて16MBのメモリーを載せたフレキシブル基板が公式の改造キットになった。説明書には裏ぶたを外したまま本体をひっくり返すときの注意がある。基板を手で押さえておかないと、ボタンが全部こぼれ落ちてしまう。",
+                "改造済みの本体を求める人が多く、ベイツは新たにArduboy FXを作った。ガイドによると収録ゲームは200本以上。左右でジャンルを選び、上下でゲームを探す。メニューに戻るときは上と下を同時に3秒間押し続ける。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "小心按键掉出来",
+              "paragraphs": [
+                "社区里一位叫 Mr. Blinky 的成员想出了给 Arduboy 加装闪存的办法。随后官方推出了改装套件，一块装有16 MB 闪存的柔性电路板。说明书特别提醒，拆下后盖再把机器翻过来时，得用手按住主板，否则所有按键都会掉出来。",
+                "想直接买改装成品的人太多，贝茨干脆设计了新机型 Arduboy FX。按指南所列，机内预装了两百多款游戏。左右选择类别，上下挑选游戏。要返回菜单，同时按住上、下两个键三秒即可。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "gamebuino",

@@ -1,0 +1,190 @@
+{
+  "id": "mophun",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.ithome.com.tw/news/21393",
+      "type": "contemporary report",
+      "language": "zh-TW",
+      "date": "2003-07-23",
+      "by": "陳珮雯 / iThome",
+      "title": "Sony Ericsson今年主力機種T610本週上市",
+      "locator": "Opening, chassis and multimedia paragraphs",
+      "supports": "Taiwanese launch set for July 26 at NT$13,900. Q*bert on Java, blackjack, five in a row and miniature golf on Mophun. Screen, aluminium finish and colours.",
+      "passages": [
+        "card",
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.tele2.com/sv/media/pressmeddelanden/2003/comviq-satsar-pa-spel-till-comviq-go-live/",
+      "type": "primary",
+      "language": "sv",
+      "date": "2003-12-10",
+      "by": "Tele2 Sverige",
+      "title": "Comviq satsar på spel till Comviq Go Live!",
+      "locator": "Så laddar du ner spel från Comviq and compatibility lists",
+      "supports": "Go Live! portal, Games, trial, paid downloads and traffic costs. Comviq lists T610 under Java, T300 and T310 under Mophun.",
+      "passages": [
+        "card",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://news.cision.com/se/sony-mobile/r/sony-ericsson-t610---kraftfull-mobil-med-inbyggd-kamera%2Cc75406",
+      "type": "primary",
+      "language": "sv",
+      "date": "2003-03-04",
+      "by": "Sony Ericsson",
+      "title": "Sony Ericsson T610 - kraftfull mobil med inbyggd kamera",
+      "locator": "Opening and paragraph before Blixttillbehör MPF-10",
+      "supports": "Announcement, T610 support for both Java and Mophun and for play over Bluetooth.",
+      "passages": [
+        "card",
+        "facts"
+      ]
+    },
+    {
+      "url": "https://www.theguardian.com/technology/2002/aug/15/electronicgoods.games",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2002-08-15",
+      "by": "Sean Dodson / The Guardian",
+      "title": "Ready, aim, text",
+      "locator": "Synergenix and Hartley, following Pac-Man",
+      "supports": "Stockholm firm, Hartley’s account of early programming and hobbyists, approval chain, prospective €4 price and projected programmer share.",
+      "passages": [
+        "1.1",
+        "1.2",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.antonyhartley.com/",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Antony Hartley",
+      "title": "Music Production",
+      "locator": "Opening autobiographical paragraphs",
+      "supports": "Spelling of his name, programming at eleven, first commercial game at fourteen, move to Sweden in 1994.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.mobil.se/nyheter/spela-spelen-fran-sony-ericsson-t300/514410",
+      "type": "contemporary report",
+      "language": "sv",
+      "date": "2002-09-06",
+      "by": "Andreas Leijon / Mobil",
+      "title": "Spela spelen från Sony Ericsson T300",
+      "locator": "All three paragraphs",
+      "supports": "Six web previews against a T300 image. Synergenix and Skyrank titles and uncertainty over retail inclusion.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://altehandys.de/downloads/wp-se-z600.pdf#page=18",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-09",
+      "by": "Sony Ericsson",
+      "title": "White Paper Z600",
+      "locator": "pp. 17–18, mophun RTE through Certification and deployment",
+      "supports": "Runtime, graphics selection, free development kit, languages, testing on a PC, certification and signing. Z600 only for its specific download rules.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://news.cision.com/terraplay/r/terraplay-and-synergenix-win-ericsson-mobile-applications-award-as-the-best-mobile-game-application-with--rally-pro-cont%2Ce89871",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-12-08",
+      "by": "Terraplay Systems & Synergenix",
+      "title": "Terraplay and Synergenix win Ericsson Mobile Applications Award as the best mobile game application with “Rally Pro Contest”",
+      "locator": "Opening and Mophun product description",
+      "supports": "Separate 3D title, team roles, real-time championship over GPRS, 12 tracks, award in Zurich. WAP or transfer from a computer.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.ericsson.com/en/about-us/history/products/the-telephones/sony-ericsson-t610-from-2003",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Lasse Brunnström / Ericsson",
+      "title": "Sony Ericsson T610 from 2003",
+      "locator": "Design centre and final paragraphs",
+      "supports": "Erik Ahlgren in Lund, design criteria, aluminium, colours, approximate production span and extension.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://altehandys.de/downloads/wp-se-t610.pdf#page=15",
+      "type": "primary",
+      "language": "en",
+      "date": "2002-12",
+      "by": "Sony Ericsson",
+      "title": "White Paper T610/T612, EN/LZT 108 6196 R2A",
+      "locator": "Edition on p. 2, pp. 45–46, Graphic display and Keypad",
+      "supports": "128 × 160 pixels, five-way joystick, silver-painted plastic keys, simultaneous key use and six keyboard variants.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://mobile-review.com/review/sonyericsson-t610-3.shtml",
+      "type": "contemporary review",
+      "language": "ru",
+      "date": "2003-03-07",
+      "by": "Эльдар Муртазин / Mobile-review.com",
+      "title": "Обзор GSM-телефона SonyEricsson T610. Часть 3",
+      "locator": "Развлечения",
+      "supports": "Pre-release device. DeepAbyss crystals, FiveStones and Minigolf, modes for two, reviewer’s assessment after testing a wireless match.",
+      "passages": [
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.caboose.org.uk/b/archives/2003/09/20/ericsson-t610/",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-09-20",
+      "by": "kevin / Caboose",
+      "title": "Ericsson T610",
+      "locator": "Opening and user interface",
+      "supports": "Owner account after an Orange upgrade in Cambridge. Reaction to the joystick, Minigolf and traditional ringing sound.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The Guardian spells the name Anthony. Hartley’s own biography and the 17 March 2000 Digital Illusions notice both give Antony. The article’s use of open source is not supported by a licence in the documents read. A free developer kit and certification before handset play are documented separately.",
+    "Comviq’s examples are not an exhaustive hardware list. Taiwanese bundle as announced, distinct from a March test and a Cambridge owner’s phone. Murtazin mentions infrared and Bluetooth but does not specify which link he tried. No assumption of Rally Pro Contest on the pictured T610. The Z600 describes the developer workflow, not T610 memory limits.",
+    "Euro amounts are projections, not verified receipts. No total T610 unit count or measured Mophun game sales established. The R2A paper predates the public announcement. The Guardian and Ericsson histories were read via their indexed articles after direct scripted requests failed."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

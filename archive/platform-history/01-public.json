@@ -580,8 +580,18 @@
       "image": "app/src/main/res/drawable-nodpi/sticker_mophun.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.mobilephonemuseum.com/phone-detail/sony-ericsson-t610",
-        "https://www.ericsson.com/en/about-us/history/products/the-telephones/sony-ericsson-t610-from-2003"
+        "https://www.ithome.com.tw/news/21393",
+        "https://www.tele2.com/sv/media/pressmeddelanden/2003/comviq-satsar-pa-spel-till-comviq-go-live/",
+        "https://news.cision.com/se/sony-mobile/r/sony-ericsson-t610---kraftfull-mobil-med-inbyggd-kamera%2Cc75406",
+        "https://www.theguardian.com/technology/2002/aug/15/electronicgoods.games",
+        "https://www.antonyhartley.com/",
+        "https://www.mobil.se/nyheter/spela-spelen-fran-sony-ericsson-t300/514410",
+        "https://altehandys.de/downloads/wp-se-z600.pdf#page=18",
+        "https://news.cision.com/terraplay/r/terraplay-and-synergenix-win-ericsson-mobile-applications-award-as-the-best-mobile-game-application-with--rally-pro-cont%2Ce89871",
+        "https://www.ericsson.com/en/about-us/history/products/the-telephones/sony-ericsson-t610-from-2003",
+        "https://altehandys.de/downloads/wp-se-t610.pdf#page=15",
+        "https://mobile-review.com/review/sonyericsson-t610-3.shtml",
+        "https://www.caboose.org.uk/b/archives/2003/09/20/ericsson-t610/"
       ],
       "specs": {
         "display": "128 × 160 px",
@@ -590,38 +600,532 @@
       },
       "copy": {
         "en": {
-          "headline": "The other mobile-game engine",
-          "article": "Java was not the only way to play on a feature phone. Swedish company Synergenix developed Mophun as a dedicated environment for downloadable games, and Sony Ericsson put it beside Java on phones such as the 2003 T610. Its compact runtime helped bring action and arcade games to small color displays. The engine eventually faded from the market, leaving a distinctive library of games and phone-specific versions behind."
+          "headline": "Which game used Java?",
+          "article": "Of the four games announced for Sony Ericsson’s T610 in Taiwan, just one ran on Java. That was Q*bert. Blackjack, five in a row and miniature golf used a second system called Mophun. A buyer checking the Swedish operator Comviq’s list in December 2003 might have missed that detail. Comviq put the T610 under Java. For Mophun it named two other Sony Ericsson phones, the T300 and T310."
         },
         "es": {
-          "headline": "El otro motor móvil",
-          "article": "Java no era la única forma de jugar en un teléfono clásico. La empresa sueca Synergenix creó Mophun como entorno para juegos descargables, y Sony Ericsson lo incorporó junto a Java en modelos como el T610 de 2003. Su entorno compacto llevó juegos de acción y arcade a pequeñas pantallas en color. Con el tiempo desapareció del mercado, pero dejó títulos y versiones propios de cada teléfono."
+          "headline": "¿Cuál de los juegos usaba Java?",
+          "article": "De los cuatro juegos anunciados en Taiwán para el Sony Ericsson T610, solo uno funcionaba con Java. Era Q*bert. El blackjack, el cinco en raya y el minigolf usaban otro sistema llamado Mophun. Costaba deducirlo de la lista de la operadora sueca Comviq de diciembre de 2003. El T610 figuraba en el apartado de Java. Para Mophun, Comviq citaba otros dos modelos de Sony Ericsson, el T300 y el T310."
         },
         "pt-BR": {
-          "headline": "O outro motor de jogos",
-          "article": "Java não era a única forma de jogar em celulares antigos. A sueca Synergenix criou o Mophun como ambiente dedicado a jogos para download, e a Sony Ericsson o incluiu junto do Java em aparelhos como o T610 de 2003. O sistema compacto levou ação e arcade a pequenas telas coloridas. Com o tempo, o Mophun desapareceu do mercado, deixando jogos e versões próprias."
+          "headline": "Qual dos jogos usava Java?",
+          "article": "Dos quatro jogos anunciados em Taiwan para o Sony Ericsson T610, só um rodava em Java. Era Q*bert. O vinte e um, o cinco em linha e o minigolfe usavam outro sistema, o Mophun. Quem consultasse a lista da operadora sueca Comviq em dezembro de 2003 dificilmente descobriria isso. O T610 aparecia na seção de Java. Para o Mophun, a Comviq citava outros dois modelos da Sony Ericsson, o T300 e o T310."
         },
         "ru": {
-          "headline": "Другой движок мобильных игр",
-          "article": "Java была не единственным способом играть на кнопочном телефоне. Шведская Synergenix создала Mophun — отдельную среду для загружаемых игр. Sony Ericsson использовала её наряду с Java, например в T610 2003 года. Компактный движок помог перенести аркады и экшен на маленькие цветные дисплеи. Позже Mophun ушёл с рынка, оставив самобытные игры и версии для разных телефонов."
+          "headline": "Какая из игр работала на Java",
+          "article": "Из четырёх игр, с которыми Sony Ericsson собиралась продавать T610 на Тайване, на Java работала одна. Это была Q*bert. Блэкджек, пять в ряд и мини-гольф запускала другая система, Mophun. По списку шведского оператора Comviq за декабрь 2003 года об этом было трудно догадаться. T610 стоял в разделе Java. В строке Mophun значились две другие модели Sony Ericsson, T300 и T310."
         },
         "fr": {
-          "headline": "L'autre moteur du jeu mobile",
-          "article": "Java n'était pas la seule façon de jouer sur un téléphone classique. La société suédoise Synergenix avait créé Mophun pour les jeux téléchargeables, et Sony Ericsson l'a proposé aux côtés de Java sur le T610 de 2003. Ce moteur compact a accueilli des jeux d'action et d'arcade sur de petits écrans couleur. Il a disparu, laissant derrière lui des titres et des versions propres à certains téléphones."
+          "headline": "Lequel tournait en Java ?",
+          "article": "Sur les quatre jeux annoncés à Taïwan pour le Sony Ericsson T610, un seul tournait en Java. C’était Q*bert. Le blackjack, le jeu de cinq en ligne et le minigolf utilisaient un autre système appelé Mophun. Difficile de le deviner en consultant la liste de l’opérateur suédois Comviq en décembre 2003. Le T610 y figurait sous Java. Pour Mophun, Comviq citait deux autres Sony Ericsson, le T300 et le T310."
         },
         "de": {
-          "headline": "Die andere Handy-Spielwelt",
-          "article": "Java war nicht der einzige Weg zu Spielen auf klassischen Handys. Das schwedische Unternehmen Synergenix entwickelte Mophun als eigene Umgebung für herunterladbare Spiele. Sony Ericsson bot es neben Java etwa auf dem T610 von 2003 an. Die kompakte Laufzeitumgebung brachte Action- und Arcade-Spiele auf kleine Farbbildschirme. Später verschwand Mophun vom Markt und hinterließ eine eigenständige Sammlung gerätespezifischer Spiele."
+          "headline": "Welches Spiel lief mit Java?",
+          "article": "Von den vier Spielen, die Sony Ericsson in Taiwan für das T610 ankündigte, lief nur eines mit Java. Das war Q*bert. Blackjack, Fünf in einer Reihe und Minigolf nutzten ein zweites System namens Mophun. Der Liste des schwedischen Netzbetreibers Comviq vom Dezember 2003 war das kaum zu entnehmen. Dort stand das T610 unter Java. Bei Mophun nannte Comviq zwei andere Sony-Ericsson-Modelle, das T300 und das T310."
         },
         "ja": {
-          "headline": "もう一つの携帯ゲーム環境",
-          "article": "従来型の携帯電話で遊ぶ方法はJavaだけではなかった。スウェーデンのSynergenixが開発したMophunは、ダウンロードゲーム向けの専用実行環境だ。Sony Ericssonは2003年のT610などにJavaとともに搭載した。小さなカラー画面にもアクションやアーケードゲームを届けたが、やがて市場から姿を消し、独特の作品群が残された。"
+          "headline": "Javaで動くのはどれ？",
+          "article": "台湾でソニー・エリクソンのT610に内蔵すると発表されたゲームは4本。Javaで動くのは『Q*bert』だけだった。ブラックジャックと五目並べとミニゴルフには、もうひとつの仕組み、Mophunを使った。2003年12月にスウェーデンの通信会社Comviqが出した一覧からは、そこまで読み取れない。T610はJavaの欄にある。Mophunの欄に載っているのは同じメーカーのT300とT310だった。"
         },
         "zh-CN": {
-          "headline": "另一套手机游戏引擎",
-          "article": "在功能手机时代，Java 并非唯一的游戏方式。瑞典公司 Synergenix 开发了专供下载游戏使用的 Mophun，Sony Ericsson 则在 2003 年的 T610 等手机上将它与 Java 并列提供。这套轻量环境把动作和街机游戏带到小小的彩色屏幕上。后来 Mophun 逐渐淡出市场，却留下了独特的游戏作品和机型专用版本。"
+          "headline": "哪款游戏用的是 Java？",
+          "article": "索尼爱立信在台湾为 T610 公布了四款内置游戏，其中只有《Q*bert》用 Java 运行。二十一点、五子棋和迷你高尔夫靠的是另一套系统 Mophun。光看瑞典运营商 Comviq 在 2003 年 12 月公布的名单，很难想到这一点。T610 归在 Java 一栏，Mophun 一栏写的是索尼爱立信的另外两款手机 T300 和 T310。"
         }
-      }
+      },
+      "sourceLabels": [
+        "iThome · Sony Ericsson今年主力機種T610本週上市 · 2003-07-23",
+        "Tele2 Sverige · Comviq satsar på spel till Comviq Go Live! · 2003-12-10",
+        "Sony Ericsson · Sony Ericsson T610 - kraftfull mobil med inbyggd kamera · 2003-03-04",
+        "The Guardian · Ready, aim, text · 2002-08-15",
+        "Antony Hartley · Music Production",
+        "Mobil · Spela spelen från Sony Ericsson T300 · 2002-09-06",
+        "Sony Ericsson · White Paper Z600 · 2003-09",
+        "Terraplay Systems & Synergenix · Terraplay and Synergenix win Ericsson Mobile Applications Award as the best mobile game application with “Rally Pro Contest” · 2003-12-08",
+        "Ericsson · Sony Ericsson T610 from 2003",
+        "Sony Ericsson · White Paper T610/T612, EN/LZT 108 6196 R2A · 2002-12",
+        "Mobile-review.com · Обзор GSM-телефона SonyEricsson T610. Часть 3 · 2003-03-07",
+        "Caboose · Ericsson T610 · 2003-09-20"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Taiwan’s four games",
+          "Comviq’s list of phones",
+          "Sony Ericsson on both systems",
+          "Hartley’s price estimate",
+          "Hartley’s first game",
+          "Six T300 previews",
+          "Tools and certification",
+          "Four drivers on GPRS",
+          "Ahlgren’s design in Lund",
+          "Six keypad variants",
+          "Murtazin’s wireless match",
+          "Kevin’s week with the T610"
+        ],
+        "ru": [
+          "Четыре игры для Тайваня",
+          "Список моделей Comviq",
+          "Sony Ericsson о двух системах",
+          "Прогноз цен Хартли",
+          "Первая игра Хартли",
+          "Шесть игр на фоне T300",
+          "Инструменты и сертификация",
+          "Четыре гонщика в сети GPRS",
+          "Альгрен и дизайн в Лунде",
+          "Шесть вариантов клавиатуры",
+          "Беспроводная партия Муртазина",
+          "Неделя Кевина с T610"
+        ],
+        "es": [
+          "Cuatro juegos para Taiwán",
+          "La lista de móviles de Comviq",
+          "Sony Ericsson y los dos sistemas",
+          "El precio previsto por Hartley",
+          "El primer juego de Hartley",
+          "Seis avances del T300",
+          "Herramientas y certificación",
+          "Cuatro pilotos por GPRS",
+          "El diseño de Ahlgren en Lund",
+          "Seis teclados",
+          "La partida inalámbrica de Murtazin",
+          "La semana de Kevin con el T610"
+        ],
+        "pt-BR": [
+          "Quatro jogos para Taiwan",
+          "A lista de aparelhos da Comviq",
+          "Os dois sistemas segundo a Sony Ericsson",
+          "A estimativa de Hartley",
+          "O primeiro jogo de Hartley",
+          "Seis prévias no T300",
+          "Ferramentas e certificação",
+          "Quatro pilotos na rede GPRS",
+          "O projeto de Ahlgren em Lund",
+          "Seis versões do teclado",
+          "A partida sem fio de Murtazin",
+          "Uma semana de Kevin com o T610"
+        ],
+        "fr": [
+          "Quatre jeux pour Taïwan",
+          "Les modèles cités par Comviq",
+          "Les deux systèmes selon Sony Ericsson",
+          "Le prix estimé par Hartley",
+          "Le premier jeu de Hartley",
+          "Six aperçus sur le T300",
+          "Outils et certification",
+          "Quatre pilotes en GPRS",
+          "Le travail d’Ahlgren à Lund",
+          "Six variantes du clavier",
+          "La partie sans fil de Mourtazine",
+          "La semaine de Kevin avec le T610"
+        ],
+        "de": [
+          "Vier Spiele für Taiwan",
+          "Comviqs Geräteliste",
+          "Sony Ericsson zu beiden Systemen",
+          "Hartleys Preisschätzung",
+          "Hartleys erstes Spiel",
+          "Sechs Spiele vor dem T300",
+          "Werkzeuge und Zertifizierung",
+          "Vier Fahrer über GPRS",
+          "Ahlgrens Entwurf in Lund",
+          "Sechs Tastaturen",
+          "Murtasins drahtlose Partie",
+          "Kevins Woche mit dem T610"
+        ],
+        "ja": [
+          "台湾向けの4本",
+          "Comviqの機種一覧",
+          "ソニー・エリクソンが発表した2方式",
+          "ハートリーの価格予想",
+          "ハートリーの最初の作品",
+          "T300の画像と6本の試遊版",
+          "開発ツールと認証",
+          "GPRSで4人対戦",
+          "ルンドのアルグレンとデザイン",
+          "6種類のキーパッド",
+          "ムルタジンの無線対戦",
+          "ケビンとT610の1週間"
+        ],
+        "zh-CN": [
+          "台湾版的四款游戏",
+          "Comviq 的机型表",
+          "索尼爱立信公布的两套系统",
+          "哈特利估算的价格",
+          "哈特利的第一款游戏",
+          "T300 图中的六款试玩游戏",
+          "开发工具与认证",
+          "四人通过 GPRS 竞速",
+          "阿尔格伦在隆德的设计",
+          "六种键盘",
+          "穆尔塔津的无线对战",
+          "凯文使用 T610 的一周"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          1,
+          3,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Six games in a picture",
+              "paragraphs": [
+                "Antony Hartley started programming at eleven on a Sinclair ZX80. At fourteen he had his first commercial game out. He moved to Sweden in 1994. By August 2002 he was telling The Guardian about the hobbyists discovering they could write games for their own phones with tools from his Stockholm company, Synergenix.",
+                "The following month, Andreas Leijon of the Swedish magazine Mobil pointed readers to six games they could already try on the Mophun website. Each appeared against a picture of a Sony Ericsson T300. Synergenix had made four, including Rally and Burp City. Skyrank had supplied Burgermatic and Berserko Blocks. Which would come with the actual phone was still anybody’s guess."
+              ]
+            },
+            "ru": {
+              "heading": "Шесть игр в нарисованном телефоне",
+              "paragraphs": [
+                "Энтони Хартли начал программировать в одиннадцать лет на компьютере Sinclair ZX80. В четырнадцать он уже выпустил свою первую коммерческую игру. В 1994 году Хартли переехал в Швецию. А в августе 2002-го рассказывал газете The Guardian, как любители открывают для себя возможность писать игры для собственных телефонов. Инструменты для этого выпускала его стокгольмская компания Synergenix.",
+                "Месяц спустя Андреас Лейон из шведского журнала Mobil подсказал читателям, где попробовать сразу шесть игр. На сайте Mophun каждая из них шла на фоне изображения Sony Ericsson T300. Четыре, в том числе Rally и Burp City, сделала сама Synergenix. Ещё две, Burgermatic и Berserko Blocks, предоставила Skyrank. Какие из шести попадут в настоящий телефон, оставалось только гадать."
+              ]
+            },
+            "es": {
+              "heading": "Seis juegos en una imagen",
+              "paragraphs": [
+                "Antony Hartley empezó a programar a los once años con un Sinclair ZX80. A los catorce ya había publicado su primer juego comercial. En 1994 se mudó a Suecia. En agosto de 2002 contaba a The Guardian cómo los aficionados descubrían que podían escribir juegos para sus propios móviles con las herramientas de su empresa de Estocolmo, Synergenix.",
+                "Al mes siguiente Andreas Leijon, de la revista sueca Mobil, indicó a los lectores dónde probar seis juegos. En la web de Mophun aparecían sobre una imagen del Sony Ericsson T300. Synergenix había hecho cuatro, entre ellos Rally y Burp City. Skyrank había aportado Burgermatic y Berserko Blocks. Aún quedaba por ver cuáles vendrían con el teléfono de verdad."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Seis jogos numa imagem",
+              "paragraphs": [
+                "Antony Hartley começou a programar aos onze anos em um Sinclair ZX80. Aos catorze já tinha lançado seu primeiro jogo comercial. Em 1994 mudou-se para a Suécia. Em agosto de 2002 contou ao jornal The Guardian como amadores descobriam que podiam criar jogos para seus próprios celulares com ferramentas da Synergenix, sua empresa em Estocolmo.",
+                "No mês seguinte, Andreas Leijon, da revista sueca Mobil, indicou aos leitores seis jogos que já dava para experimentar no site do Mophun. Todos apareciam sobre uma imagem do Sony Ericsson T300. A Synergenix tinha feito quatro deles, entre os quais Rally e Burp City. A Skyrank fornecera Burgermatic e Berserko Blocks. Ainda era cedo para saber quais viriam no celular de verdade."
+              ]
+            },
+            "fr": {
+              "heading": "Six jeux dans une image",
+              "paragraphs": [
+                "Antony Hartley a commencé à programmer à onze ans sur un Sinclair ZX80. À quatorze ans, il avait déjà sorti son premier jeu commercial. En 1994, il s’est installé en Suède. En août 2002, il racontait au Guardian comment des amateurs découvraient qu’ils pouvaient écrire des jeux pour leur propre téléphone grâce aux outils de Synergenix, sa société de Stockholm.",
+                "Le mois suivant, Andreas Leijon, du magazine suédois Mobil, signalait à ses lecteurs six jeux à essayer sur le site de Mophun. Tous avaient pour toile de fond une image du Sony Ericsson T300. Synergenix en avait réalisé quatre, dont Rally et Burp City. Skyrank avait fourni Burgermatic et Berserko Blocks. On en était encore à deviner lesquels seraient livrés avec le vrai téléphone."
+              ]
+            },
+            "de": {
+              "heading": "Sechs Spiele in einem Bild",
+              "paragraphs": [
+                "Antony Hartley begann mit elf Jahren auf einem Sinclair ZX80 zu programmieren. Mit vierzehn brachte er sein erstes kommerzielles Spiel heraus. 1994 zog er nach Schweden. Im August 2002 erzählte er dem Guardian, wie Hobbyprogrammierer mit den Werkzeugen seiner Stockholmer Firma Synergenix entdeckten, dass sie Spiele fürs eigene Handy schreiben konnten.",
+                "Einen Monat später wies Andreas Leijon von der schwedischen Zeitschrift Mobil auf sechs Spiele hin, die man bereits auf der Mophun-Website ausprobieren konnte. Im Hintergrund war jeweils ein Sony Ericsson T300 abgebildet. Vier Spiele, darunter Rally und Burp City, stammten von Synergenix. Skyrank steuerte Burgermatic und Berserko Blocks bei. Welche davon auf dem wirklichen Telefon zu finden sein würden, konnte man damals nur raten."
+              ]
+            },
+            "ja": {
+              "heading": "画像の中の6本",
+              "paragraphs": [
+                "アントニー・ハートリーは11歳でシンクレアZX80を使ってプログラミングを始め、14歳で初めて自作のゲームを売り出した。1994年にスウェーデンに移住。2002年8月、ストックホルムの自社Synergenixが提供する開発ツールに触れたアマチュアたちが、自分の携帯向けにゲームを作れると気づく様子を英紙ガーディアンに語った。",
+                "翌月、スウェーデンの雑誌『Mobil』のアンドレアス・レイヨンは、Mophunのサイトですでに試せる6本を紹介した。どのゲームもソニー・エリクソンT300の画像を背景に動く。『Rally』『Burp City』など4本はSynergenix製で、『Burgermatic』と『Berserko Blocks』はSkyrank製。実機にどれが入ってくるかは、まだ想像するしかなかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "图片里的六款游戏",
+              "paragraphs": [
+                "安东尼·哈特利 11 岁就在一台 Sinclair ZX80 上学编程，14 岁推出了自己的第一款商业游戏。1994 年，他搬到瑞典。2002 年 8 月，他向英国《卫报》谈起那些编程爱好者。他们拿到他在斯德哥尔摩的公司 Synergenix 提供的工具，发现自己也能给手里的手机写游戏了。",
+                "一个月后，瑞典杂志《Mobil》的安德烈亚斯·莱永向读者介绍了六款已经能在 Mophun 网站上试玩的游戏。每款游戏的背景都是一张索尼爱立信 T300 的图片。包括《Rally》和《Burp City》在内的四款出自 Synergenix，另外两款《Burgermatic》和《Berserko Blocks》由 Skyrank 制作。等真机上市会带哪几款，当时还只能猜。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A signature for the phone",
+              "paragraphs": [
+                "Mophun was the software in the phone that ran these games. In its technical guide to the Z600, Sony Ericsson explained how a game could carry pictures both in colour and in shades of grey. It could ask the phone what it supported and load just the set it needed.",
+                "A developer could download a free kit, write in C, C++ or assembly language and test everything on a PC. Getting the game onto a phone meant submitting it to Synergenix for review and a digital signature. In 2002 the firm was talking about a price of four euros for a typical game. Hartley reckoned the programmer might see about €1.50 per sale."
+              ]
+            },
+            "ru": {
+              "heading": "Подпись для телефона",
+              "paragraphs": [
+                "Mophun была программой в телефоне, которая запускала игры. В техническом описании модели Z600 компания Sony Ericsson объясняла, как в одной игре уживались два набора картинок, цветные и в оттенках серого. Игра могла узнать у телефона, что умеет его экран, и загрузить только нужный набор.",
+                "Разработчик бесплатно скачивал инструменты, писал игру на C, C++ или ассемблере и проверял её на компьютере. Чтобы запустить игру на телефоне, нужно было отправить её в Synergenix на проверку и получить цифровую подпись. В 2002 году компания называла ориентировочную цену игры в четыре евро. По прикидке Хартли, с каждой продажи программист мог получить около полутора евро."
+              ]
+            },
+            "es": {
+              "heading": "Una firma para el teléfono",
+              "paragraphs": [
+                "Mophun era el programa del teléfono que ejecutaba los juegos. En su documentación técnica del Z600, Sony Ericsson explicaba cómo un juego podía incluir imágenes en color y en tonos de gris. Consultaba las capacidades del teléfono y cargaba solo el conjunto que necesitaba.",
+                "El programador podía descargar gratis las herramientas, escribir en C, C++ o ensamblador y probar el juego en el ordenador. Para que funcionara en el móvil había que enviarlo a Synergenix para su revisión y firma digital. En 2002 la empresa estimaba que un juego corriente costaría cuatro euros. Hartley calculaba que el programador podría recibir en torno a 1,50 euros por venta."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma assinatura para o celular",
+              "paragraphs": [
+                "O Mophun era o programa que rodava os jogos no celular. No guia técnico do Z600, a Sony Ericsson explicava como um jogo podia trazer imagens coloridas e em tons de cinza. O programa consultava os recursos do aparelho e carregava apenas o conjunto necessário.",
+                "O desenvolvedor podia baixar as ferramentas de graça, escrever em C, C++ ou linguagem de montagem e testar tudo no computador. Para rodar no celular, o jogo precisava passar pela avaliação da Synergenix e receber uma assinatura digital. Em 2002 a empresa previa um preço de quatro euros para um jogo típico. Pelas contas de Hartley, o programador poderia receber cerca de 1,50 euro por venda."
+              ]
+            },
+            "fr": {
+              "heading": "Une signature pour le téléphone",
+              "paragraphs": [
+                "Mophun était le logiciel qui faisait tourner les jeux sur le téléphone. Dans le dossier technique du Z600, Sony Ericsson expliquait comment un même jeu pouvait contenir des images en couleur et en niveaux de gris. Il lui suffisait d’interroger l’appareil sur ses capacités pour ne charger que le jeu d’images voulu.",
+                "Le développeur pouvait télécharger gratuitement les outils, programmer en C, en C++ ou en assembleur et tout essayer sur un ordinateur. Pour jouer sur le téléphone, il fallait soumettre le jeu à Synergenix pour examen et signature numérique. En 2002, l’entreprise envisageait un prix courant de quatre euros. Hartley estimait que le programmeur pourrait toucher environ 1,50 euro par vente."
+              ]
+            },
+            "de": {
+              "heading": "Eine Signatur fürs Handy",
+              "paragraphs": [
+                "Mophun war die Software, die diese Spiele auf dem Handy ausführte. Im technischen Handbuch zum Z600 erklärte Sony Ericsson, wie ein Spiel Bilder in Farbe und in Graustufen mitbringen konnte. Es fragte die Fähigkeiten des Handys ab und lud nur die passenden Grafiken.",
+                "Die Werkzeuge gab es kostenlos zum Herunterladen. Man konnte in C, C++ oder Assembler programmieren und alles am PC testen. Um das Spiel auf dem Handy ausführen zu können, musste man es bei Synergenix zur Prüfung und digitalen Signatur einreichen. 2002 ging die Firma von einem üblichen Verkaufspreis von vier Euro aus. Hartley schätzte, beim Programmierer könnten pro Verkauf etwa 1,50 Euro ankommen."
+              ]
+            },
+            "ja": {
+              "heading": "携帯で遊ぶための署名",
+              "paragraphs": [
+                "Mophunは携帯の中でゲームを動かすソフトだ。ソニー・エリクソンはZ600の技術資料で、ひとつのゲームにカラーとグレースケールの画像を両方用意する例を挙げている。端末に表示能力を問い合わせ、必要なほうだけを読み込める。",
+                "開発者は無料でツールを入手し、C、C++、アセンブリ言語でゲームを書き、パソコンでテストできた。ただし携帯で動かすにはSynergenixに提出し、審査とデジタル署名を受ける必要があった。2002年の同社の見込みでは、標準的なゲームの価格は4ユーロ。ハートリーは、1本売れればプログラマーには1.5ユーロほど入ると見ていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "上手机前要签名",
+              "paragraphs": [
+                "Mophun 是手机里负责运行游戏的软件。索尼爱立信在 Z600 的技术资料里举了个例子。一款游戏可以同时带上彩色和灰度两套图片，先向手机查询屏幕的显示能力，再只载入用得上的那一套。",
+                "开发者可以免费下载工具，用 C、C++ 或汇编语言写游戏，在电脑上测试。要让游戏在手机上运行，还得交给 Synergenix 审核，取得数字签名。2002 年，公司预计一般游戏会卖到 4 欧元。按哈特利的估算，每卖出一份，程序员能拿到约 1.5 欧元。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A race across the phone network",
+              "paragraphs": [
+                "The game could be downloaded through the phone’s WAP browser or travel from a computer by cable or infrared. On Comviq’s Swedish portal the way in was through Games. There was always a free game for practising the download, though the data might still cost money.",
+                "By December 2003 a mobile connection could carry an entire race. Rally Pro Contest, made by Synergenix with Mophun 3D, had won an Ericsson award in Zurich. Terraplay handled the link between drivers. In championship mode four people could race one another live over the GPRS data network on twelve tracks."
+              ]
+            },
+            "ru": {
+              "heading": "Гонка по сотовой сети",
+              "paragraphs": [
+                "Игру можно было скачать через мобильный браузер WAP или перенести с компьютера по кабелю либо через инфракрасный порт. На шведском портале Comviq заходили в раздел Games. Для тех, кто хотел потренироваться в загрузке, там всегда держали бесплатную игру. За передачу данных могли взять деньги.",
+                "В декабре 2003 года по сети уже можно было провести целую гонку. Игра Rally Pro Contest, которую Synergenix сделала на Mophun 3D, получила в Цюрихе премию Ericsson. За связь между гонщиками отвечала компания Terraplay. В режиме чемпионата четверо игроков могли в реальном времени состязаться на двенадцати трассах через сеть передачи данных GPRS."
+              ]
+            },
+            "es": {
+              "heading": "Una carrera por la red móvil",
+              "paragraphs": [
+                "El juego se podía descargar desde el navegador WAP del móvil o pasar desde un ordenador por cable o infrarrojos. En el portal sueco de Comviq había que entrar en Games. Siempre había un juego gratuito para ensayar la descarga, aunque los datos podían tener coste.",
+                "En diciembre de 2003 ya se podía disputar una carrera entera por la red. Rally Pro Contest, obra de Synergenix con Mophun 3D, había ganado un premio de Ericsson en Zúrich. Terraplay se encargaba de conectar a los pilotos. En el campeonato, cuatro personas podían competir en tiempo real por la red de datos GPRS en doce circuitos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma corrida pela rede celular",
+              "paragraphs": [
+                "Dava para baixar o jogo pelo navegador WAP do celular ou transferi-lo do computador por cabo ou infravermelho. No portal sueco da Comviq, o caminho passava pela seção Games. Sempre havia um jogo grátis para aprender a fazer o download, embora pudesse haver cobrança pelos dados.",
+                "Em dezembro de 2003 já era possível disputar uma corrida inteira pela rede. Rally Pro Contest, da Synergenix, feito com o Mophun 3D, tinha ganhado um prêmio da Ericsson em Zurique. A Terraplay cuidava da conexão entre os pilotos. No modo campeonato, quatro pessoas podiam competir em tempo real pela rede de dados GPRS em doze pistas."
+              ]
+            },
+            "fr": {
+              "heading": "Une course sur le réseau mobile",
+              "paragraphs": [
+                "On pouvait télécharger le jeu avec le navigateur WAP du téléphone ou le transférer depuis un ordinateur par câble ou par infrarouge. Sur le portail suédois de Comviq, on passait par la rubrique Games. Il y avait toujours un jeu gratuit pour se faire la main, quitte à payer le transfert des données.",
+                "En décembre 2003, on pouvait déjà disputer une course entière sur le réseau. Rally Pro Contest, réalisé par Synergenix avec Mophun 3D, avait remporté un prix Ericsson à Zurich. Terraplay assurait la liaison entre les pilotes. En championnat, quatre personnes pouvaient s’affronter en temps réel sur douze circuits via le réseau de données GPRS."
+              ]
+            },
+            "de": {
+              "heading": "Ein Rennen übers Mobilfunknetz",
+              "paragraphs": [
+                "Spiele ließen sich per WAP-Browser aufs Handy laden oder vom Rechner aus per Kabel oder Infrarot übertragen. Im schwedischen Portal von Comviq wählte man dazu Games. Zum Üben gab es dort immer ein kostenloses Spiel. Für die Datenübertragung konnten trotzdem Gebühren anfallen.",
+                "Im Dezember 2003 konnte man schon ein ganzes Rennen übers Netz austragen. Rally Pro Contest, von Synergenix mit Mophun 3D entwickelt, hatte in Zürich einen Preis von Ericsson gewonnen. Terraplay stellte die Verbindung zwischen den Fahrern her. Im Meisterschaftsmodus konnten vier Spieler über das GPRS-Datennetz auf zwölf Strecken in Echtzeit gegeneinander antreten."
+              ]
+            },
+            "ja": {
+              "heading": "携帯回線でレースを",
+              "paragraphs": [
+                "ゲームは携帯のWAPブラウザーでダウンロードするか、パソコンからケーブルや赤外線で転送できた。スウェーデンのComviqのサイトでは「Games」から入る。手順を練習できる無料ゲームが常に1本あった。通信料がかかる場合はあった。",
+                "2003年12月には、レースの最初から最後まで回線をつないで競えた。SynergenixがMophun 3Dで作った『Rally Pro Contest』は、チューリヒでエリクソンの賞を受けた。ドライバー同士の通信を支えたのはTerraplay。選手権モードではGPRSのデータ回線を使い、12のコースで4人がリアルタイムに競走できた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "在移动网络上赛一场",
+              "paragraphs": [
+                "游戏可以用手机的 WAP 浏览器下载，也可以从电脑上用数据线或红外线传过去。在瑞典，进入 Comviq 的移动门户后要选 Games。这里一直备有免费游戏供人练习下载，不过流量可能另算钱。",
+                "到 2003 年 12 月，玩家已经能通过移动网络跑完整场比赛。Synergenix 用 Mophun 3D 制作的《Rally Pro Contest》在苏黎世获得了爱立信颁发的奖项。车手之间的联网由 Terraplay 负责。在锦标赛模式下，四个人可以通过 GPRS 数据网络，在十二条赛道上实时竞速。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              9,
+              10
+            ],
+            [
+              1,
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A list of words in Lund",
+              "paragraphs": [
+                "At Sony Ericsson’s design centre in Lund, Erik Ahlgren and his colleagues kept checking the T610 against a list of qualities. Simplicity, balance and even self-confidence were on it. The case was anodised aluminium. The silver keys below the five-way joystick were painted plastic. You could press several at once.",
+                "Sony Ericsson listed six keypad variants, including a Taiwanese one. For Taiwan the company set a price of NT$13,900 and a launch date of 26 July 2003. Lasse Brunnström, writing for Ericsson, puts the production run at about a year and a half, considerably longer than planned."
+              ]
+            },
+            "ru": {
+              "heading": "Список слов в Лунде",
+              "paragraphs": [
+                "В центре дизайна Sony Ericsson в Лунде Эрик Альгрен и его коллеги то и дело сверяли облик T610 со списком качеств. Там были простота, соразмерность и даже уверенность в себе. Корпус сделали из анодированного алюминия. Серебристые кнопки под пятипозиционным джойстиком сделали из крашеного пластика. Можно было нажать сразу несколько.",
+                "В документации Sony Ericsson значились шесть вариантов клавиатуры, в том числе тайваньский. На Тайване начало продаж назначили на 26 июля 2003 года, цену установили в 13 900 новых тайваньских долларов. По сведениям Лассе Бруннстрёма, автора очерка для Ericsson, модель продержалась в производстве около полутора лет, заметно дольше, чем планировали."
+              ]
+            },
+            "es": {
+              "heading": "Una lista de palabras en Lund",
+              "paragraphs": [
+                "En el centro de diseño de Sony Ericsson en Lund, Erik Ahlgren y sus compañeros contrastaban el aspecto del T610 con una lista de cualidades. Figuraban la sencillez, el equilibrio e incluso la seguridad en uno mismo. La carcasa era de aluminio anodizado. Las teclas plateadas bajo la palanca de cinco posiciones eran de plástico pintado. Se podían pulsar varias a la vez.",
+                "Sony Ericsson detalló seis variantes de teclado, incluida una para Taiwán. Allí fijó el precio en 13.900 dólares taiwaneses y la fecha de lanzamiento en el 26 de julio de 2003. Según cuenta Lasse Brunnström en su artículo para Ericsson, la producción duró alrededor de año y medio, bastante más de lo previsto."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma lista de palavras em Lund",
+              "paragraphs": [
+                "No centro de design da Sony Ericsson em Lund, Erik Ahlgren e os colegas comparavam o T610 com uma lista de qualidades. Entre elas estavam a simplicidade, o equilíbrio e até a autoconfiança. A carcaça era de alumínio anodizado. As teclas prateadas abaixo do joystick de cinco posições eram de plástico pintado. Dava para apertar várias de uma vez.",
+                "A Sony Ericsson listou seis versões de teclado, uma delas para Taiwan. Ali a empresa marcou o lançamento para 26 de julho de 2003 e fixou o preço em 13.900 dólares taiwaneses. Segundo Lasse Brunnström, em artigo para a Ericsson, a produção durou cerca de um ano e meio, bem mais que o previsto."
+              ]
+            },
+            "fr": {
+              "heading": "Une liste de mots à Lund",
+              "paragraphs": [
+                "Au centre de design de Sony Ericsson à Lund, Erik Ahlgren et ses collègues revenaient régulièrement à une liste de qualités que devait incarner le T610. On y trouvait la simplicité, l’équilibre et même l’assurance. La coque était en aluminium anodisé. Sous le joystick à cinq positions, les touches argentées étaient en plastique peint. On pouvait en enfoncer plusieurs à la fois.",
+                "Sony Ericsson recensait six variantes du clavier, dont une pour Taïwan. La sortie y était prévue le 26 juillet 2003 au prix de 13 900 dollars taïwanais. Selon Lasse Brunnström, dans un article pour Ericsson, la production a duré environ un an et demi, bien plus longtemps que prévu."
+              ]
+            },
+            "de": {
+              "heading": "Eine Wortliste in Lund",
+              "paragraphs": [
+                "Im Designzentrum von Sony Ericsson in Lund glichen Erik Ahlgren und seine Kollegen das T610 immer wieder mit einer Liste von Eigenschaften ab. Darauf standen Einfachheit, ausgewogene Proportionen und sogar Selbstbewusstsein. Das Gehäuse bestand aus eloxiertem Aluminium. Die silbernen Tasten unter dem Fünf-Wege-Joystick waren aus lackiertem Kunststoff. Mehrere ließen sich gleichzeitig drücken.",
+                "Sony Ericsson führte sechs Tastaturvarianten auf, darunter eine für Taiwan. Dort setzte die Firma den Preis auf 13.900 Taiwan-Dollar und den Verkaufsstart auf den 26. Juli 2003 fest. Wie Lasse Brunnström für Ericsson schrieb, lief die Produktion etwa anderthalb Jahre und damit erheblich länger als geplant."
+              ]
+            },
+            "ja": {
+              "heading": "ルンドで作った言葉のリスト",
+              "paragraphs": [
+                "ルンドにあるソニー・エリクソンのデザインセンターで、エリク・アルグレンたちは何度もT610を言葉のリストと照らし合わせた。シンプルさ、釣り合いのとれた形、さらには自信までがそこに並んでいた。外装はアルマイト加工のアルミ。5方向ジョイスティックの下には、銀色に塗った樹脂製のキーが並ぶ。複数のキーを同時に押せた。",
+                "キーパッドは台湾用を含めて6種類あった。台湾では発売日を2003年7月26日、価格を13,900台湾ドルと発表した。エリクソンに寄稿したラッセ・ブルンストロムによれば、生産は当初の予定を大きく超え、約1年半続いた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "隆德的一张词表",
+              "paragraphs": [
+                "在隆德的索尼爱立信设计中心，埃里克·阿尔格伦和同事们反复拿 T610 跟一张词表对照。表上写着简洁、比例协调，甚至还有自信。外壳采用阳极氧化铝，五向摇杆下面的按键则是涂成银色的塑料，可以同时按下好几个。",
+                "索尼爱立信列出了六种键盘，其中一种供台湾使用。当地公布的上市日期是 2003 年 7 月 26 日，定价为新台币 13,900 元。据拉塞·布伦斯特伦为爱立信撰写的文章，T610 持续生产了约一年半，比原计划长得多。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              11
+            ],
+            [
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One phone or two?",
+              "paragraphs": [
+                "On the T610 that Eldar Murtazin tested in March, DeepAbyss sent you hunting crystals in a maze. FiveStones and Minigolf let you share a phone with another player. Murtazin also tried a wireless contest between phones. That made the game much more absorbing, he wrote.",
+                "In September a blogger writing as Kevin traded in his old phone at an Orange shop in Cambridge. A week later he found the little joystick fiddly and Minigolf terribly dull. One of his favourite sounds on the new phone was the ring of an old one."
+              ]
+            },
+            "ru": {
+              "heading": "Один телефон или два",
+              "paragraphs": [
+                "На телефоне, который в марте испытывал Эльдар Муртазин, в игре DeepAbyss нужно было искать кристаллы в лабиринте. В FiveStones и Minigolf можно было сыграть вдвоём на одном аппарате. Муртазин попробовал и беспроводную игру между двумя телефонами. Так, по его словам, играть было куда увлекательнее.",
+                "В сентябре автор блога Caboose, подписавшийся Кевином, обменял старый телефон в магазине Orange в Кембридже. Через неделю он написал, что с крохотным джойстиком трудно управляться, а в Minigolf ему было ужасно скучно. Из звуков нового телефона ему особенно понравился звонок старого."
+              ]
+            },
+            "es": {
+              "heading": "¿Un teléfono o dos?",
+              "paragraphs": [
+                "En el T610 que probó Eldar Murtazin en marzo, DeepAbyss proponía recoger cristales en un laberinto. FiveStones y Minigolf permitían jugar por parejas en un solo móvil. Murtazin también probó una partida por conexión inalámbrica entre dos teléfonos. Así, escribió, el juego enganchaba mucho más.",
+                "En septiembre, el autor del blog Caboose, que firmaba como Kevin, cambió su viejo móvil en una tienda de Orange en Cambridge. Una semana después escribió que le costaba manejar la diminuta palanca y que Minigolf le parecía aburridísimo. Uno de sus sonidos favoritos del nuevo teléfono era el timbre de uno antiguo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um celular ou dois?",
+              "paragraphs": [
+                "No T610 que Eldar Murtazin testou em março, DeepAbyss propunha uma caçada a cristais num labirinto. Em FiveStones e Minigolf, duas pessoas podiam dividir o mesmo aparelho. Murtazin também experimentou uma partida sem fio entre dois celulares. Assim, escreveu ele, o jogo prendia muito mais a atenção.",
+                "Em setembro, o autor do blog Caboose, que assinava como Kevin, trocou o aparelho antigo numa loja da Orange em Cambridge. Uma semana depois, escreveu que o joystick miúdo era difícil de manusear e que Minigolf era um tédio. Um dos sons de que mais gostou no celular novo era o toque de um telefone antigo."
+              ]
+            },
+            "fr": {
+              "heading": "Un téléphone ou deux ?",
+              "paragraphs": [
+                "Sur le T610 qu’Eldar Mourtazine a essayé en mars, DeepAbyss invitait à ramasser des cristaux dans un labyrinthe. FiveStones et Minigolf permettaient de jouer à deux sur le même appareil. Mourtazine a aussi essayé une partie sans fil entre deux téléphones. De quoi se prendre beaucoup plus au jeu, écrivait-il.",
+                "En septembre, l’auteur du blog Caboose, qui signait Kevin, a échangé son vieux téléphone dans une boutique Orange à Cambridge. Une semaine plus tard, il trouvait le petit joystick délicat à manier et Minigolf d’un ennui mortel. Parmi ses sons préférés sur le nouveau téléphone figurait la sonnerie d’un ancien modèle."
+              ]
+            },
+            "de": {
+              "heading": "Ein Telefon oder zwei?",
+              "paragraphs": [
+                "Auf dem T610, das Eldar Murtasin im März testete, ging es in DeepAbyss auf Kristallsuche in einem Labyrinth. FiveStones und Minigolf konnte man zu zweit auf einem Gerät spielen. Murtasin probierte auch eine drahtlose Partie zwischen zwei Handys aus. So packte ihn das Spiel gleich viel mehr, schrieb er.",
+                "Im September tauschte der Blogger Kevin sein altes Handy in einem Orange-Laden in Cambridge ein. Eine Woche später fand er den winzigen Joystick fummelig und Minigolf sterbenslangweilig. Zu seinen Lieblingstönen auf dem neuen Telefon gehörte das Klingeln eines alten."
+              ]
+            },
+            "ja": {
+              "heading": "1台で遊ぶか、2台で遊ぶか",
+              "paragraphs": [
+                "3月にエルダル・ムルタジンが試したT610には、迷路で結晶を集める『DeepAbyss』が入っていた。『FiveStones』と『Minigolf』は1台で2人が遊べる。ムルタジンは端末同士を無線でつないだ対戦も試した。こちらのほうがぐっと熱中できると書いている。",
+                "9月には、ケビンの名でブログを書く人がケンブリッジのオレンジの店で機種変更した。1週間後の感想では、小さなジョイスティックは扱いにくく、『Minigolf』にはすっかり退屈した。新しい携帯の音で特に気に入ったのは、昔の電話のベルだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一部手机还是两部？",
+              "paragraphs": [
+                "埃尔达尔·穆尔塔津 3 月试用的 T610 里有一款《DeepAbyss》，玩家要去迷宫里收集水晶。《FiveStones》和《Minigolf》都能让两个人共用一部手机玩。他还试过把两部手机无线连起来对战，写道这样玩起来投入多了。",
+                "9 月，博客作者凯文在剑桥一家 Orange 门店换了手机。一周后，他写道，小摇杆用着不顺手，《Minigolf》又实在乏味。新手机里他最喜欢的声音之一，倒是老式电话的铃声。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "symbian",

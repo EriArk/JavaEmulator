@@ -1,0 +1,172 @@
+{
+  "id": "gp32",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://device.report/m/5f455aff4d0e1741561631ec11b3d6775e6467334f06c8eedf2281a7ea63a6e7.pdf#page=6",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "GamePark",
+      "title": "Hardware Manual. GP32 User’s Guide",
+      "locator": "PDF pp. 5–7, buttons and switches, §5A Running a game",
+      "supports": "Eight-way joystick, L/R, A/B, two AA cells, reflective TFT, Select and Start sequence, B from icons, power cycle after play.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://m.hexus.net/gaming/reviews/hardware/537-game-park-gp32-gamepad/?page=3",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2003-04-05",
+      "by": "Jo Shields / HEXUS",
+      "title": "Review: Game Park GP32 Gamepad",
+      "locator": "Page 3, Stats and Pics",
+      "supports": "Screen size and resolution, SmartMedia, original unlit display, battery type, subjective comparison of stick and shoulder buttons.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.donga.com/news/amp/all/20011028/7752885/9",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2001-10-28",
+      "by": "동아일보",
+      "title": "[게임]국내 기술로 첫 개발 휴대용 게임기 'GP32'",
+      "locator": "Final two paragraphs on price and a Yongsan trader",
+      "supports": "GP32 price and local going price of Game Boy Advance, concern about software.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://game.donga.com/14327/",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2003-01-24",
+      "by": "강덕원 / 게임동아",
+      "title": "게임파크, 'GP32 전용 개발자 지원 사이트' 개편.",
+      "locator": "Opening and description of support before proposed changes",
+      "supports": "November 2001 release and separate professional and amateur support.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://game.donga.com/12904/",
+      "type": "interview",
+      "language": "ko",
+      "date": "2002-04-09",
+      "by": "강준석 / 게임동아",
+      "title": "GP32런칭 4개월을 맞이하며 게임파크의 향후 홍보/마케팅 전략을 알아본다",
+      "locator": "Questions 1–5 and note 1",
+      "supports": "GamePark representative on sales, pupils, hopes for a distinctive amateur game, Windows kit.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://game.donga.com/12903/",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2002-04-08",
+      "by": "강준석 / 게임동아",
+      "title": "게임파크, 4월 9일에 GP32 아마추어 개발자를 위한 홈페이지 오픈",
+      "locator": "Questions 1–4 of launch FAQ",
+      "supports": "Opening announced for 9 April, free registration, PC development and ARM ADS trial CD for console executable.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://game.donga.com/13889/",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2002-11-15",
+      "by": "강덕원 / 게임동아",
+      "title": "게임파크, '지피대난투' 11월 29일 출시.",
+      "locator": "Story and original planned date and price",
+      "supports": "Team Blaze, threatened school snack shop, weapons, contests, first announced price.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://game.donga.com/14601/",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2003-03-06",
+      "by": "강덕원 / 게임동아",
+      "title": "게임파크㈜, '지피대난투' 3월 21일 출시.",
+      "locator": "Full announcement including final price line",
+      "supports": "March offer for the same title, limited box and MegaGP download amounts.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://game.donga.com/14189/",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2003-01-03",
+      "by": "강덕원 / 게임동아",
+      "title": "국제 아마추어 개발자 공모전 'ADIC 2002' 수상작 공개",
+      "locator": "Organiser, categories and final download note",
+      "supports": "53 entries across three categories in ADIC 2002, Tie Break and availability of winning software on MegaGP.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://m.hexus.net/gaming/reviews/hardware/537-game-park-gp32-gamepad/?page=5",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2003-04-05",
+      "by": "Jo Shields / HEXUS",
+      "title": "Review: Game Park GP32 Gamepad",
+      "locator": "Page 5, The Games",
+      "supports": "Registration, Freelauncher and limits of the Doom version reviewed in April.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://dl.openhandhelds.org/gp32/uploads/Home/GP32%20-%20Magazines/zineissue1.pdf#page=14",
+      "type": "interview",
+      "language": "en",
+      "date": "2003",
+      "by": "Gustav Lassen (zimba) / GP32:zine 1",
+      "title": "Metellius",
+      "locator": "PDF pp. 14–15, first five replies",
+      "supports": "Harald’s age, country, tutorial and IRC, memories of 1942, GBAX second place, sprite credits, desired saves. Year from PDF metadata.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The early reflective-screen model is documented, not a later lit revision. The image does not establish a board revision. The Korean press confirms the month of release retrospectively. The October sticker price is not a nationwide transaction average. The interview’s sales target was not an achieved total. No audited sell-through established.",
+    "The two dated proposals for 지피대난투 differ. Both are announcements, not proof of the day shops received stock. No unofficial English title is assumed. The SDK question refers to the initial 2002 arrangement. A later unofficial toolchain is a separate subject. The ADIC and GBAX competitions were distinct. The fanzine cover supplies no month. The maker’s plans do not establish later additions to Squad 14."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
