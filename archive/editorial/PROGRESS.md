@@ -157,3 +157,7 @@ Followed poses on a printed diagram, compared two Finnish phone tests a decade a
 ## 2026-12-20 · 12:10 UTC · All ninety exhibits now have reading editions
 
 Checked the A320 display test, the local link on the A330, two names on Magic Tower, the ROKR Z6 key assignments and an owner’s way of telling the Letcool controllers apart. Ten localized editions for every exhibit now have a compact label, a longer account, reading links and an evidence record with limits. This is the source milestone. Tours, catalogue entries, publication and final device checks are tracked separately.
+
+## 2026-12-20 · 12:12 UTC · Ninety exhibits in the website staging build
+
+The import at 82dbb428 matched all 90 source exhibits and the 14 revised routes in ten languages. The eight-language digest starts with 31eeb0a30a98, the web digest with 53990ab93a49. Checked the NEC journey in ten browser configurations, widths 320 to 1360. The median Russian short label has 58 words. Reading the label and all its sections takes about 476 words at the median. Production, the game catalogue revision and the final APK remain separate steps.

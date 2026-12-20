@@ -26,18 +26,14 @@ and references by ID. Android and the website can import the same
 [edition](../tools/archive/museum_edition.py). The private emulator build at
 3653eccc contained six revised records and tour 07. The emulator journey
 through the NEC exhibit and back passed in all eight app languages.
-At 58ac52f0 the source included 44 rewritten exhibits with 214 chapters,
-536 reference entries and one six-stop tour. A staged export matched
-the source edition in all 90 records, including those still awaiting revision.
-A browser followed the NEC route in ten languages from a 320-pixel phone
-view up to a desktop view. The eight app languages and two additional
-website languages (Arabic, Hebrew) share the same paragraph references.
-At 304e1c93, 60 exhibits had 288 chapters and 730 source entries, including
-all twelve in the maker group. A pinned website import matched those
-translations, the common inventory and the original route order. The
-[inventory](../archive/editorial/review.tsv) tracks subsequent groups.
-The full collection and web deployment are pending. See the
-[checks](../archive/editorial/PROGRESS.md).
+At 82dbb428 all 90 exhibits have short labels and longer readings in
+eight Android languages plus Arabic and Hebrew for the website.
+The 428 chapters draw on 1,081 reference entries, including sources
+that serve several exhibits. The same staged website import included
+14 revised tours with 84 stops. A browser followed tour 07 into NEC's
+sources and back in all ten languages, from a 320-pixel phone view
+up to a desktop. This checkpoint predates the final app build, signed
+update and deployment. [Subsequent work](../archive/editorial/PROGRESS.md).
 
 ## Per-game saving and settings navigation (2026-12-19)
 

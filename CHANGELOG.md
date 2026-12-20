@@ -40,6 +40,16 @@ the software a visitor can download today. A guide can also cite a
 source that belongs to a particular stop alone. The compiler checks
 those links against the [route records](archive/editorial/routes).
 
+At 82dbb428 all 90 exhibits have new labels and 428 chapters, with
+1,081 source entries and notes on unresolved questions. The text
+includes a Japanese owner's advice on connecting a pair of controllers,
+a dictionary game updated with a patch and a printed offer that ends
+on the nonexistent 31st of September. The 14 revised routes include
+a comparison of two Xump releases that share a level file but have
+different launchers. The website staging import matched all translated
+exhibits and the tour 07 browser journey passed in ten languages.
+See the [review ledger](archive/editorial/review.tsv) for later coverage.
+
 ## 2026-12-19 — Save controls from the editor
 
 **[1.0.0 RC 10](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.10) (build 353).** A game’s layout can be saved from its
