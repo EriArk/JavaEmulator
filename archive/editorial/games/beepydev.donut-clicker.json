@@ -1,0 +1,68 @@
+{
+  "id": "beepydev.donut-clicker",
+  "platform": 30,
+  "title": "Donut Clicker",
+  "version": "2.5",
+  "author": "Taco_pwr (BeepyDev)",
+  "license": "CC BY-SA 4.0",
+  "file": "DonutClicker.py",
+  "sha256": "d3e57fac64e4f7af450d1d2a3940089c1a50643e4162b4557511d605a8027fc4",
+  "size": 8174,
+  "url": "https://raw.githubusercontent.com/TinyCircuits/TinyCircuits-Thumby-Games/486613e834e8199e6b304f57479585b231adf49e/DonutClicker/DonutClicker.py",
+  "source": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/DonutClicker",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/blob/486613e834e8199e6b304f57479585b231adf49e/DonutClicker/arcade_description.txt",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-11-23",
+      "by": "Taco_pwr (BeepyDev)",
+      "title": "Donut Clicker · Thumby Arcade",
+      "locator": "Author line, version and upgrade description",
+      "supports": "The catalogue calls this version 2.5 and identifies Taco_pwr as BeepyDev."
+    },
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/blob/486613e834e8199e6b304f57479585b231adf49e/DonutClicker/DonutClicker.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-11-23",
+      "by": "Taco_pwr (BeepyDev)",
+      "title": "DonutClicker.py",
+      "locator": "Main loop, drawing and button handlers, lines 85–112 and 184–217, plus donutIMG and licence header",
+      "supports": "Outside the shop, an action press adds donuts. Right opens the shop. B adds to each press and A raises perSec. In the shop the main counter increment is suspended."
+    }
+  ],
+  "limits": [
+    "The timer tests a digit of ticks_ms on the main screen. Avoid promising exact elapsed earnings, earnings while shopping, or idle income with the game closed. The thumbnail is derived from the author's sprite and keeps its CC BY-SA 4.0 credit."
+  ],
+  "media": {
+    "imageCredit": "editionSprite",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_donut.png",
+      "sha256": "3ffcbf786869a08e618ba050a05723bb926c8ef09c32f46ea3b4fe0b34d94105"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/d3e57fac64e4f7af450d1d2a3940089c1a50643e4162b4557511d605a8027fc4/01.png",
+        "sha256": "ba93e759d91676b85780678038a8a9d0b98e43155b6aa8ff8bc90c1747f1002c"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/d3e57fac64e4f7af450d1d2a3940089c1a50643e4162b4557511d605a8027fc4/02.png",
+        "sha256": "3d66896306e56787ca68fb2aede10d7422c7bef62079758550934ecd98c34e8f"
+      }
+    ]
+  }
+}

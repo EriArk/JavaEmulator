@@ -1,0 +1,68 @@
+{
+  "id": "netpress.sudoku-j2me",
+  "platform": 1,
+  "title": "Sudoku J2ME",
+  "version": "0.1",
+  "author": "John Woodell",
+  "license": "MIT",
+  "file": "SudokuJ2ME-0.1.jar",
+  "sha256": "642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e",
+  "size": 40166,
+  "url": "https://raw.githubusercontent.com/woodie/Sudoku-J2ME/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68/dist/SudokuJ2ME-0.1.jar",
+  "source": "https://github.com/woodie/Sudoku-J2ME/tree/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/woodie/Sudoku-J2ME/blob/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68/README.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-07-03",
+      "by": "John Woodell",
+      "title": "Sudoku J2ME",
+      "locator": "Opening paragraph and linked photos docs/main.jpg and docs/menu.jpg, both byte-identical to the two bundled gallery JPEGs",
+      "supports": "Woodell wanted larger type and a grid filling the display on the newer 3310 3G."
+    },
+    {
+      "url": "https://github.com/woodie/Sudoku-J2ME/blob/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68/src/SudokuJ2ME.java",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-07-03",
+      "by": "John Woodell",
+      "title": "SudokuJ2ME.java",
+      "locator": "Game canvas, keyPressed and paint, lines 311–361. Also dist/SudokuJ2ME-0.1.jad at this revision.",
+      "supports": "Arrows move the cursor. A number selects the highlighted digit. Select enters it into an unlocked square in Pen mode. Selecting the same entry again clears it. For the JAR manifest, puzzle files and icon see the route 20 ledger."
+    }
+  ],
+  "limits": [
+    "The 3G handset in the README is the author's own phone. The bundled icon also matches icon40x40.png in the JAR. This is a separately authored MIDlet. Undo and Redo are present as menu wording but the handlers in this revision are incomplete."
+  ],
+  "media": {
+    "imageCredit": "editionPhotos",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_sudoku.png",
+      "sha256": "cf142c0599491e1c611698fec3b18b8b1bbec567e68344a28b1fca3e1654614a"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e/01.jpg",
+        "sha256": "335b6b96e4572d6de50c051e0585b173940a6c3882554e340351e35c065e66ab"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e/02.jpg",
+        "sha256": "167638dacf89bb84c3cc84fbf9550fb9ea4a849aba437f8d8ab40ae795c5280a"
+      }
+    ]
+  }
+}

@@ -66,7 +66,7 @@ final class MuseumReferences {
             entries.add(new String[]{item.optString("author") + " · " + item.optString("version"), item.optString("source")});
         }
         String help = labels.optString("aboutEdition");
-        entries.add(new String[]{help, id});
+        entries.add(new String[]{help, item.has("imageCredit") ? media + "\n" + id : id});
         ArrayAdapter<String[]> rows = new ArrayAdapter<String[]>(host, android.R.layout.simple_list_item_1, entries) {
             @Override public View getView(int n, View recycled, ViewGroup parent) {
                 LinearLayout row = recycled == null ? new LinearLayout(host) : (LinearLayout) recycled;

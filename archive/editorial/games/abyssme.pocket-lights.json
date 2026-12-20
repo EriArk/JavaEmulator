@@ -1,0 +1,58 @@
+{
+  "id": "abyssme.pocket-lights",
+  "platform": 20,
+  "title": "Pocket Lights",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "pocket-lights-1.0.0.zip",
+  "sha256": "9a59c0ee09d8ce7f3a031477a6a85045ab1196316a1fb06713d7c9d7072f2885",
+  "size": 5762,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/0c4cc04d1ab9c6a86cbdb0a585f2c2886a782dc8/archive/games/pocket-lights/pocket-lights-1.0.0.zip",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/0c4cc04d1ab9c6a86cbdb0a585f2c2886a782dc8/archive/games/pocket-lights",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/0c4cc04d1ab9c6a86cbdb0a585f2c2886a782dc8/archive/games/pocket-lights/game.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-11",
+      "by": "AbyssME contributors",
+      "title": "Pocket Lights · game.js",
+      "locator": "flip, puzzle, move and keydown",
+      "supports": "Each move toggles the cell and orthogonal neighbours. Four rows of four. A corner has two neighbours, an interior light four. A solved board has mask zero. Click and keyboard paths share move."
+    }
+  ],
+  "limits": [
+    "A recent Archive puzzle. These counts include the chosen light. No claim of first publication on the target platform or on a device."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_pocket_lights.png",
+      "sha256": "b86fae784057045a1c02bda5aaa41ede7145970babc094e4c9b311b82116aa20"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/9a59c0ee09d8ce7f3a031477a6a85045ab1196316a1fb06713d7c9d7072f2885/01.png",
+        "sha256": "1313b0ab3f314e0be2c6d1212a5f0d677bbbb061371bb49c72add76f19c7ac2f"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/9a59c0ee09d8ce7f3a031477a6a85045ab1196316a1fb06713d7c9d7072f2885/02.png",
+        "sha256": "1e6a69b3f5f1746337f7cab35d68ed482c3610fc000e28cc9f427c49b0071452"
+      }
+    ]
+  }
+}

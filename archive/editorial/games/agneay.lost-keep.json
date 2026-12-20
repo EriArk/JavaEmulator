@@ -1,0 +1,68 @@
+{
+  "id": "agneay.lost-keep",
+  "platform": 1,
+  "title": "Lost Keep",
+  "version": "1.0.0",
+  "author": "Agneay B Nair and the J2ME Game Archive contributors",
+  "license": "MIT",
+  "file": "LostKeep.jar",
+  "sha256": "7207b75603386ffd39ec77afb55a32209ec4e9f4466f998d8d22a6046bedbc10",
+  "size": 20851,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/lost-keep/LostKeep.jar",
+  "source": "https://github.com/agneay/j2me-100-games/tree/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/047-lost-keep",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/agneay/j2me-100-games/blob/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/047-lost-keep/src/lostkeep/KeepGame.java",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-10-03",
+      "by": "Agneay B Nair and the J2ME Game Archive contributors",
+      "title": "Lost Keep · KeepGame.java",
+      "locator": "Room descriptions and exits, item arrays, context menu and victory condition",
+      "supports": "The stone statue has an empty setting. Bread is in the kitchen. A hungry dog blocks the route. Available actions depend on place and inventory."
+    },
+    {
+      "url": "https://github.com/agneay/j2me-100-games/blob/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/047-lost-keep/README.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-10-03",
+      "by": "Agneay B Nair and the J2ME Game Archive contributors",
+      "title": "Lost Keep · Game 047",
+      "locator": "Objective, Controls, Technical details",
+      "supports": "An illustrated Java ME adventure written for a keypad. Move through the menu with 2 and 8 and perform an action with 5."
+    }
+  ],
+  "limits": [
+    "The short note gives an early clue, leaving the search for the missing gem to the visitor. No claim of descent from a commercial title."
+  ],
+  "media": {
+    "imageCredit": "editionIcon",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_lost_keep.png",
+      "sha256": "261a25a447706f366698d98ed2ee54c83c485fc7cab186242aa3090ed350297b"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/7207b75603386ffd39ec77afb55a32209ec4e9f4466f998d8d22a6046bedbc10/01.png",
+        "sha256": "b6ec298c7ca286ebda9f01b0f0ddb792c5449345cd4e44dc8c0f9c3e7776cce4"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/7207b75603386ffd39ec77afb55a32209ec4e9f4466f998d8d22a6046bedbc10/02.png",
+        "sha256": "696f154f086b6dcda0d4546ed186c22258e0944e2df860197a84c128a7a8b1b5"
+      }
+    ]
+  }
+}

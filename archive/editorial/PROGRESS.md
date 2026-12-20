@@ -169,3 +169,7 @@ Followed brick-breaking controls from Microvision to Playdate, compared two ways
 ## 2026-12-20 · 12:25 UTC · From a dentist’s number to the price of a cartridge
 
 Follow the Portfolio’s dialler and the 9000 Communicator’s shared contacts, compare trial periods and ways to order software, work out a 1993 US mail order with shipping, and trace the different things that moved across phone operating systems. A photograph identifies the four games on CB035. The Brazilian pack-in and the offer to phone manufacturers in Shanghai went to different customers. Four routes in the eight Android and two further browser languages, including new stop-level evidence. Source checkpoint, no live promotion.
+
+## 2026-12-20 · 12:32 UTC · Game provenance and a Classic reading path
+
+The first seven game files have edition-specific evidence. The two Sudoku photographs are byte-identical to John Woodell’s files. The Sudoku, Retro Snake and Lost Keep cover pixels match the respective JAR icons. Added separate labels for the author’s photos, the game icons, the enlarged doughnut and captures. Classic can read a signed description and reach the same sources and corrections from its licence sheet. Fixed mixed-script Hebrew device terminology. Copy is in local review until the complete signed payload is prepared. No package, website or feed promotion at this checkpoint.

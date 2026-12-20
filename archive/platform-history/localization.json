@@ -40,7 +40,11 @@
       "photograph": "Photograph",
       "guideArt": "Tour cover and guide · AI-assisted illustration",
       "capture": "AbyssME screen capture",
-      "aboutBody": "We use manuals, contemporary reporting and accounts by people who worked on these machines. A reviewer’s experience applies to the version they tried. Records of prices, sales and surviving software are sometimes incomplete. AI helped research, write and translate this edition. A reference describes the historical program. Availability and permission to download are checked separately. To flag an error, send the entry ID and a source."
+      "aboutBody": "We use manuals, contemporary reporting and accounts by people who worked on these machines. A reviewer’s experience applies to the version they tried. Records of prices, sales and surviving software are sometimes incomplete. AI helped research, write and translate this edition. A reference describes the historical program. Availability and permission to download are checked separately. To flag an error, send the entry ID and a source.",
+      "editionPhotos": "Game icon and phone photographs from the author’s project",
+      "editionIcon": "Original game icon and AbyssME screen captures",
+      "editionSprite": "Enlarged doughnut sprite and AbyssME screen captures",
+      "editionFrames": "AbyssME screen captures, cropped or scaled for the gallery"
     },
     "es": {
       "device": "Dispositivo",
@@ -71,7 +75,11 @@
       "photograph": "Fotografía",
       "guideArt": "Portada y guía ilustradas con ayuda de IA",
       "capture": "Captura de AbyssME",
-      "aboutBody": "Contrastamos manuales, prensa de la época y testimonios de quienes crearon los dispositivos y juegos. Cada reseña describe la versión que se probó. A veces faltan datos de precios, ventas o programas conservados. La IA ayudó en la investigación, la redacción y la traducción. Las fuentes documentan la historia de cada juego. La disponibilidad y los permisos de distribución se comprueban por separado. Si ves un error, envía el identificador de la entrada y una fuente."
+      "aboutBody": "Contrastamos manuales, prensa de la época y testimonios de quienes crearon los dispositivos y juegos. Cada reseña describe la versión que se probó. A veces faltan datos de precios, ventas o programas conservados. La IA ayudó en la investigación, la redacción y la traducción. Las fuentes documentan la historia de cada juego. La disponibilidad y los permisos de distribución se comprueban por separado. Si ves un error, envía el identificador de la entrada y una fuente.",
+      "editionPhotos": "Icono y fotos del teléfono del proyecto del autor",
+      "editionIcon": "Icono original del juego y capturas de AbyssME",
+      "editionSprite": "Imagen ampliada del dónut y capturas de AbyssME",
+      "editionFrames": "Capturas de AbyssME recortadas o ajustadas al tamaño de la galería"
     },
     "pt-BR": {
       "device": "Dispositivo",
@@ -102,7 +110,11 @@
       "photograph": "Fotografia",
       "guideArt": "Capa e guia ilustradas com auxílio de IA",
       "capture": "Captura de tela do AbyssME",
-      "aboutBody": "Comparamos manuais, reportagens da época e relatos de quem criou os aparelhos e jogos. Uma análise descreve a versão testada. Às vezes faltam dados de preços, vendas e programas preservados. A IA ajudou na pesquisa, na redação e na tradução. As fontes documentam a história dos jogos. A disponibilidade e a permissão para distribuir cada um são verificadas separadamente. Para apontar um erro, envie o código da entrada e uma fonte."
+      "aboutBody": "Comparamos manuais, reportagens da época e relatos de quem criou os aparelhos e jogos. Uma análise descreve a versão testada. Às vezes faltam dados de preços, vendas e programas preservados. A IA ajudou na pesquisa, na redação e na tradução. As fontes documentam a história dos jogos. A disponibilidade e a permissão para distribuir cada um são verificadas separadamente. Para apontar um erro, envie o código da entrada e uma fonte.",
+      "editionPhotos": "Ícone e fotos do celular do projeto do autor",
+      "editionIcon": "Ícone original do jogo e capturas de tela do AbyssME",
+      "editionSprite": "Imagem ampliada da rosquinha e capturas de tela do AbyssME",
+      "editionFrames": "Capturas de tela do AbyssME recortadas ou redimensionadas para a galeria"
     },
     "ru": {
       "device": "Устройство",
@@ -133,7 +145,11 @@
       "photograph": "Фотография",
       "guideArt": "Обложка и гид нарисованы с применением ИИ",
       "capture": "Снимок экрана AbyssME",
-      "aboutBody": "Мы сопоставляем инструкции, публикации тех лет и свидетельства создателей техники и игр. Наблюдения обозревателя относятся к той версии, которую он пробовал. Сведения о ценах, продажах и сохранившихся программах иногда неполны. В поиске материалов, работе над текстом и переводе помогал ИИ. Упоминание игры в источнике говорит о её истории. Доступность и право на распространение проверяются отдельно. Если нашли ошибку, пришлите код записи и источник."
+      "aboutBody": "Мы сопоставляем инструкции, публикации тех лет и свидетельства создателей техники и игр. Наблюдения обозревателя относятся к той версии, которую он пробовал. Сведения о ценах, продажах и сохранившихся программах иногда неполны. В поиске материалов, работе над текстом и переводе помогал ИИ. Упоминание игры в источнике говорит о её истории. Доступность и право на распространение проверяются отдельно. Если нашли ошибку, пришлите код записи и источник.",
+      "editionPhotos": "Значок и фотографии телефона из проекта автора игры",
+      "editionIcon": "Оригинальный значок игры и снимки экрана в AbyssME",
+      "editionSprite": "Увеличенное изображение пончика из игры и снимки экрана в AbyssME",
+      "editionFrames": "Снимки экрана в AbyssME, подогнанные под размер галереи"
     },
     "fr": {
       "device": "Appareil",
@@ -164,7 +180,11 @@
       "photograph": "Photographie",
       "guideArt": "Couverture et guide illustrés avec l’aide de l’IA",
       "capture": "Capture d’écran dans AbyssME",
-      "aboutBody": "Nous croisons les manuels, la presse de l’époque et les récits des créateurs. Les observations d’un journaliste concernent la version qu’il a essayée. Les données sur les prix, les ventes et les logiciels conservés sont parfois lacunaires. L’IA a aidé à la recherche, à la rédaction et à la traduction. Les sources documentent l’histoire des jeux. Leur disponibilité et les droits de diffusion se vérifient séparément. Pour signaler une erreur, indiquez la référence de la fiche et une source."
+      "aboutBody": "Nous croisons les manuels, la presse de l’époque et les récits des créateurs. Les observations d’un journaliste concernent la version qu’il a essayée. Les données sur les prix, les ventes et les logiciels conservés sont parfois lacunaires. L’IA a aidé à la recherche, à la rédaction et à la traduction. Les sources documentent l’histoire des jeux. Leur disponibilité et les droits de diffusion se vérifient séparément. Pour signaler une erreur, indiquez la référence de la fiche et une source.",
+      "editionPhotos": "Icône et photos du téléphone issues du projet de l’auteur",
+      "editionIcon": "Icône du jeu et captures d’écran dans AbyssME",
+      "editionSprite": "Dessin du beignet agrandi et captures d’écran dans AbyssME",
+      "editionFrames": "Captures d’écran dans AbyssME, recadrées ou redimensionnées pour la galerie"
     },
     "de": {
       "device": "Gerät",
@@ -195,7 +215,11 @@
       "photograph": "Fotografie",
       "guideArt": "Titelbild und Museumsführerin mit KI-Unterstützung gezeichnet",
       "capture": "Bildschirmfoto aus AbyssME",
-      "aboutBody": "Wir vergleichen Handbücher, zeitgenössische Berichte und die Erinnerungen der Beteiligten. Ein Testbericht beschreibt die jeweils erprobte Fassung. Angaben zu Preisen, Verkaufszahlen und erhaltenen Programmen sind teils lückenhaft. KI half bei Recherche, Text und Übersetzung. Die Quellen belegen die Geschichte eines Spiels. Verfügbarkeit und Vertriebsrechte werden gesondert geprüft. Bitte bei Korrekturen die Kennung des Eintrags und eine Quelle mitgeben."
+      "aboutBody": "Wir vergleichen Handbücher, zeitgenössische Berichte und die Erinnerungen der Beteiligten. Ein Testbericht beschreibt die jeweils erprobte Fassung. Angaben zu Preisen, Verkaufszahlen und erhaltenen Programmen sind teils lückenhaft. KI half bei Recherche, Text und Übersetzung. Die Quellen belegen die Geschichte eines Spiels. Verfügbarkeit und Vertriebsrechte werden gesondert geprüft. Bitte bei Korrekturen die Kennung des Eintrags und eine Quelle mitgeben.",
+      "editionPhotos": "Symbol und Handyfotos aus dem Projekt des Autors",
+      "editionIcon": "Originalsymbol des Spiels und Bildschirmfotos aus AbyssME",
+      "editionSprite": "Vergrößertes Donut-Sprite und Bildschirmfotos aus AbyssME",
+      "editionFrames": "Bildschirmfotos aus AbyssME, für die Galerie zugeschnitten oder skaliert"
     },
     "ja": {
       "device": "機器",
@@ -226,7 +250,11 @@
       "photograph": "写真",
       "guideArt": "表紙とガイドのイラスト（AI補助）",
       "capture": "AbyssMEの画面写真",
-      "aboutBody": "取扱説明書、当時の記事、開発に携わった人の話を照らし合わせています。レビューでの体験は、筆者が試した版についてのものです。価格や販売数、現存するソフトについては資料が揃わない場合があります。調査、執筆、翻訳にAIを利用しました。資料に登場するゲームの現在の入手手段と配布許可は別に確認しています。誤りにお気づきの際は、項目のIDと出典をお知らせください。"
+      "aboutBody": "取扱説明書、当時の記事、開発に携わった人の話を照らし合わせています。レビューでの体験は、筆者が試した版についてのものです。価格や販売数、現存するソフトについては資料が揃わない場合があります。調査、執筆、翻訳にAIを利用しました。資料に登場するゲームの現在の入手手段と配布許可は別に確認しています。誤りにお気づきの際は、項目のIDと出典をお知らせください。",
+      "editionPhotos": "作者のプロジェクトにあるアイコンと携帯電話の写真",
+      "editionIcon": "オリジナルのゲームアイコンと AbyssME の画面写真",
+      "editionSprite": "ドーナツのスプライトを拡大した画像と AbyssME の画面写真",
+      "editionFrames": "ギャラリー用にトリミングまたはサイズ変更した AbyssME の画面写真"
     },
     "zh-CN": {
       "device": "设备",
@@ -257,7 +285,11 @@
       "photograph": "照片",
       "guideArt": "借助 AI 绘制的封面和讲解员",
       "capture": "AbyssME 屏幕截图",
-      "aboutBody": "我们对照说明书、当年的报道和开发者的讲述。评测者的体验限于试用的版本。价格、销量和留存软件等方面的资料有时并不完整。资料检索、撰写和翻译过程中使用了 AI。参考资料记录游戏的历史，当前能否下载和是否获准分发另行核实。如发现错误，请附上条目编号和资料来源。"
+      "aboutBody": "我们对照说明书、当年的报道和开发者的讲述。评测者的体验限于试用的版本。价格、销量和留存软件等方面的资料有时并不完整。资料检索、撰写和翻译过程中使用了 AI。参考资料记录游戏的历史，当前能否下载和是否获准分发另行核实。如发现错误，请附上条目编号和资料来源。",
+      "editionPhotos": "图标和手机照片来自游戏作者的项目",
+      "editionIcon": "游戏原版图标及 AbyssME 截图",
+      "editionSprite": "放大的甜甜圈精灵图及 AbyssME 截图",
+      "editionFrames": "AbyssME 截图，已按图集尺寸裁切或缩放"
     }
   },
   "countries": {

@@ -1,0 +1,68 @@
+{
+  "id": "tinycircuits.annelid",
+  "platform": 30,
+  "title": "Tiny Annelid",
+  "version": "2021-09-09",
+  "author": "Mason Watmough / TinyCircuits",
+  "license": "GPL-3.0-or-later",
+  "file": "Annelid.py",
+  "sha256": "32c5b1e8fdca7620c1446ebb2353436d825efb1f6bb814af83595885738e0224",
+  "size": 4727,
+  "url": "https://raw.githubusercontent.com/TinyCircuits/TinyCircuits-Thumby-Games/486613e834e8199e6b304f57479585b231adf49e/Annelid/Annelid.py",
+  "source": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/tree/486613e834e8199e6b304f57479585b231adf49e/Annelid",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/blob/486613e834e8199e6b304f57479585b231adf49e/Annelid/Annelid.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-11-23",
+      "by": "Mason Watmough / TinyCircuits",
+      "title": "Tiny Annelid · Annelid.py",
+      "locator": "Header dated 9 September 2021, blockSize, updateWorm and input loop",
+      "supports": "Mason Watmough intended the program to teach Thumby programming. Four-pixel cells on a 72 by 40 screen give 18 by 10 positions. Each meal adds a segment. A wall or a segment ends the run."
+    },
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/blob/486613e834e8199e6b304f57479585b231adf49e/Annelid/arcade_description.txt",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-11-23",
+      "by": "Mason Watmough / TinyCircuits",
+      "title": "Annelid · Thumby Arcade",
+      "locator": "Description, author and version",
+      "supports": "TinyCircuits lists Annelid as a beginner example by Mason W., version 1.0."
+    }
+  ],
+  "limits": [
+    "Archive version 2021-09-09 is the edit date in the distributed source. Thumby Arcade uses a separate version number, 1.0. The repository snapshot is newer than both. The original code grants GPL-3.0-or-later."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_annelid.png",
+      "sha256": "4a243710ecda3592e961b468d63244a264df9c763b43569727ca57e54d257094"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/32c5b1e8fdca7620c1446ebb2353436d825efb1f6bb814af83595885738e0224/01.png",
+        "sha256": "1440045453b594fd5d2be764691e0991167522d44b68fa419b46ea395c38e5ec"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/32c5b1e8fdca7620c1446ebb2353436d825efb1f6bb814af83595885738e0224/02.png",
+        "sha256": "eaa097bffb212fe7b743bc59a81a1eb4de5dfb16fb7893c2f629cb18a2569e38"
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "agneay.retro-snake",
+  "platform": 1,
+  "title": "Retro Snake",
+  "version": "1.0.0",
+  "author": "Agneay B Nair and the J2ME Game Archive contributors",
+  "license": "MIT",
+  "file": "RetroSnake.jar",
+  "sha256": "74ba3b5cdca1e269b2f421dd34e342dd302cf0dce51c6692c8fd8402062d2cd0",
+  "size": 17756,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/retro-snake/RetroSnake.jar",
+  "source": "https://github.com/agneay/j2me-100-games/tree/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/001-retro-snake",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/agneay/j2me-100-games/blob/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/001-retro-snake/src/retrosnake/SnakeGame.java",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-10-03",
+      "by": "Agneay B Nair and the J2ME Game Archive contributors",
+      "title": "Retro Snake · SnakeGame.java",
+      "locator": "help, modes, update, eaten % 5 and bonus timer",
+      "supports": "In Wrap mode an edge leads to the opposite side. The first four apples add length, apple five places a timed bonus in an open cell. Direction keys or 2, 4, 6 and 8 steer."
+    },
+    {
+      "url": "https://github.com/agneay/j2me-100-games/blob/4ed2e10c0f8b237a4be2f7747f259f25d04e14e1/games/001-retro-snake/README.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-10-03",
+      "by": "Agneay B Nair and the J2ME Game Archive contributors",
+      "title": "Retro Snake · Game 001",
+      "locator": "About, Controls, Technical details",
+      "supports": "An independently implemented game for MIDP 2.0, version 1.0.0. The star disappears if left alone."
+    }
+  ],
+  "limits": [
+    "A new entry in the J2ME Game Archive series. No connection to Nokia's commercial Snake code is asserted. Speed advances once per four apples while speed is above one in the code, despite the general description in the README. Only the first star is promised, since a bonus already on screen can suppress another one."
+  ],
+  "media": {
+    "imageCredit": "editionIcon",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_retro_snake.png",
+      "sha256": "28fb889de28447596ccba271729172cb33fdb35584c4cc2e2c1c4c327fd9bf93"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/74ba3b5cdca1e269b2f421dd34e342dd302cf0dce51c6692c8fd8402062d2cd0/01.png",
+        "sha256": "27d7aca44e2acf13d20f0e42be925476f741e52a02f2f6ff499eb9f5ec6a27e6"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/74ba3b5cdca1e269b2f421dd34e342dd302cf0dce51c6692c8fd8402062d2cd0/02.png",
+        "sha256": "7b2b242dbb3878e8aca09ad292cea3bbc144d4832692028bfa7246b17482cd2b"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "abyssme.beacon-run",
+  "platform": 20,
+  "title": "Beacon Run",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "beacon-run-1.0.0.zip",
+  "sha256": "37cbe391ee267eea1f4d2fa6c89ec8bc80cdd1d0eddb733871c795a7f659e4ea",
+  "size": 6193,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/beacon-run/beacon-run-1.0.0.zip",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/beacon-run",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/44cebbf607df9250a64ddaf58330af19df530c57/archive/games/beacon-run/game.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "Beacon Run · game.js",
+      "locator": "reset, step, paint and control",
+      "supports": "The boat begins in the middle lane and the first gap is left. Each subsequent gate changes lane. Passage speeds up with the score. Key 5 starts and pauses, 4 and 6 steer."
+    }
+  ],
+  "limits": [
+    "The suggested first turn follows the reset state of this KaiOS build. From then on the next open lane is chosen at random from the other two."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_beacon_run.png",
+      "sha256": "3bcfd4df59c5e7a4d5b56008d5913fbb22f92fc5c50b424a0dca501bb83925af"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/37cbe391ee267eea1f4d2fa6c89ec8bc80cdd1d0eddb733871c795a7f659e4ea/01.png",
+        "sha256": "aff5f12856b057d13b6e0bbf0d41e03b6f13795d3ba08cdf9493de218a39502e"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/37cbe391ee267eea1f4d2fa6c89ec8bc80cdd1d0eddb733871c795a7f659e4ea/02.png",
+        "sha256": "92667fade7e16d48c2b75bc1bf5104707bef45ea68fad39b8d5c7406acbce9a7"
+      }
+    ]
+  }
+}

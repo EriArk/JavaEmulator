@@ -1515,16 +1515,11 @@ public final class ArchiveActivity extends AppCompatActivity {
                     break;
                 }
             }
-            JSONObject prose = game.optJSONObject("description");
-            if (prose != null) model.put("description", prose.optString(PlatformHistoryActivity.language(this,prose),prose.optString("en")));
+            model.put("description", editionDescription(game));
             Uri source = Uri.parse(game.optString("source"));
             if ("https".equals(source.getScheme()) && source.getHost() != null && source.getUserInfo() == null) {
                 model.put("source", catalogue.sourcesLabel);
-                String credit = game.optString("author") + " · " + game.optString("license");
-                if (frames.length() > 0) credit += "\n" + catalogue.museumLabels.optString("capture");
-                final String media = credit;
-                gallery.route("source", () -> MuseumReferences.list(this, catalogue.museumLabels,
-                        game, -1, media, url -> openWebSource(Uri.parse(url))).show());
+                gallery.route("source", () -> showEditionSources(game));
             }
             gallery.route("game-action", () -> {
                 if (foreground && !preparing && installed != null && external != null && available) gameAction(game);
@@ -1535,32 +1530,46 @@ public final class ArchiveActivity extends AppCompatActivity {
         finish();
     }
 
+    private String editionDescription(JSONObject game) {
+        JSONObject prose = game.optJSONObject("description");
+        return prose == null ? "" : prose.optString(PlatformHistoryActivity.language(this, prose), prose.optString("en"));
+    }
+
+    private void showEditionSources(JSONObject game) {
+        String credits = game.optString("author") + " · " + game.optString("license");
+        String medium = catalogue.museumLabels.optString(game.optString("imageCredit"));
+        if (!medium.isEmpty()) credits += "\n" + medium;
+        MuseumReferences.list(this, catalogue.museumLabels, game, -1, credits,
+                url -> openWebSource(Uri.parse(url))).show();
+    }
+
     private void showGame(JSONObject game) {
         if (modern) {
             openPage(intent(this, GAMES).putExtra("edition", game.optString("id")));
             return;
         }
         if (installed == null || external == null || preparing) return;
-        if (!LibraryNavigation.available(game.optInt("platform"))) {
-            new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setMessage(R.string.archive_engine_unavailable).setPositiveButton(android.R.string.ok,null).show();
-            return;
-        }
+        boolean available = LibraryNavigation.available(game.optInt("platform"));
         AppItem owned = ownedGame(game);
-        new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(game.optString("title"))
+        String description = editionDescription(game);
+        AlertDialog.Builder dialog = new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(game.optString("title"))
                 .setMessage(LibraryQuery.PLATFORMS[game.optInt("platform")] + " · " + game.optString("version")
                         + "\n" + game.optString("author") + " · " + game.optString("license") + " · "
                         + android.text.format.Formatter.formatShortFileSize(this, game.optLong("size"))
-                        + "\n" + GameGenres.get(this).labels(GameGenres.get(this).tags(game,owned)))
+                        + "\n" + GameGenres.get(this).labels(GameGenres.get(this).tags(game,owned))
+                        + (description.isEmpty() ? "" : "\n\n" + description)
+                        + (available ? "" : "\n\n" + getString(R.string.archive_engine_unavailable)))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setNeutralButton(R.string.archive_license, (d,w) -> {
                     try {
                         String license = game.getString("notice");
                         new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(game.optString("license")).setMessage(license + "\n" + game.optString("source"))
+                                .setNeutralButton(catalogue.sourcesLabel, (inner, which) -> showEditionSources(game))
                                 .setPositiveButton(android.R.string.ok, null).show();
                     } catch (Exception e) { fail(e); }
-                }).setPositiveButton(gameActionLabel(owned), (d,w) -> {
-                    gameAction(game);
-                }).show();
+                });
+        if (available) dialog.setPositiveButton(gameActionLabel(owned), (d,w) -> gameAction(game));
+        dialog.show();
     }
 
     private void gameAction(JSONObject game) {
