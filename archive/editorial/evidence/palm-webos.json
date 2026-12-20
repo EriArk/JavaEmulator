@@ -1,0 +1,151 @@
+{
+  "id": "palm-webos",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://thecurrentgamer.wordpress.com/2009/09/04/developer-interview-self-aware-games-of-taxiball-and-word-ace/",
+      "type": "interview",
+      "language": "en",
+      "date": "2009-09-04",
+      "by": "The Current Gamer / Seppo of Self Aware Games",
+      "title": "Developer Interview: Self Aware Games of Taxiball and Word Ace",
+      "locator": "Origin, prototype, choice of platforms and Pre feedback",
+      "supports": "2 a.m. email, misunderstanding, dozens of hands on index cards, word and poker rules, playing with friends on either phone, studio count of 50,000 Pre players and iPhone tutorial feedback.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://geardiary.com/2009/08/30/palm-pre-app-catalog-30-apps-in-30-days-day-28-word-ace/?noamp=mobile",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-08-30",
+      "by": "Gear Diary Staff",
+      "title": "Palm Pre App Catalog. 30 Apps in 30 Days. Day 28: Word Ace",
+      "locator": "Description of the deal, scoring and friends",
+      "supports": "App Catalog game on Pre, two private cards, five shared letters, points, invitation-only tables.",
+      "passages": [
+        "card",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312509154807/d10k.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-07-24",
+      "by": "Palm, Inc. / US SEC",
+      "title": "Form 10-K for fiscal 2009",
+      "locator": "Palm webOS and Palm Pre product discussion, audited statements dated July 24",
+      "supports": "First webOS phone, US availability via Sprint in June 2009, Mojo web standards, applications catalog, slider, gesture area, 3.1-inch touchscreen.",
+      "passages": [
+        "facts",
+        "1.1",
+        "3.1",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.bell.ca/styles/wireless/en/all_regions/pdfs/userguides/handsets/palm_pre_userguide.pdf#page=25",
+      "type": "manual",
+      "language": "en",
+      "date": "2009",
+      "by": "Palm, Inc. / Bell Mobility",
+      "title": "Palm Pre User Guide",
+      "locator": "Pages 25–26, Move among open applications, Reorder open cards and Close an application",
+      "supports": "Upward gesture into Card view, side swipes, drag to reorder, tap to enlarge and throw off top to close. Original Pre with Center button.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.engadget.com/2009-06-03-palm-pre-review-part-1-hardware-webos-user-interface.html",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-06-03",
+      "by": "Joshua Topolsky / Engadget",
+      "title": "Palm Pre review, part 1: Hardware, webOS, user interface",
+      "locator": "Hardware, keyboard and Cards",
+      "supports": "Display pixels, mirror behind slider, gesture area and letter shortcuts, load experience with a dozen open apps, four browser windows and Pandora.",
+      "passages": [
+        "facts",
+        "1.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.palminfocenter.com/news/6634/palm-introduces-3d-games-for-webos/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2010-01-07",
+      "by": "Ryan Kairer / PalmInfocenter",
+      "title": "Palm Introduces 3D Games for webOS",
+      "locator": "Opening, list of seven titles and Plug-in Development Kit",
+      "supports": "Palm’s announcement of early PDK access for C and C++ and 3D games in the Pre App Catalog.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://allthingsd.com/20100107/ces-liveblog-what-does-palm-have-up-its-sleeve/index.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2010-01-07",
+      "by": "Peter Kafka / AllThingsD",
+      "title": "Liveblog: Palm Announcements at the Consumer Electronics Show",
+      "locator": "Gaming demos with EA Mobile’s Travis Boatman",
+      "supports": "The Sims 3 and Need for Speed Undercover demonstrations and US availability at CES.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.computerworld.com/article/1601161/sprint-will-launch-palm-pre-on-june-6.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2009-05-19",
+      "by": "Mikael Ricknäs / Computerworld",
+      "title": "Sprint will launch Palm Pre on June 6",
+      "locator": "Sprint announcement and specifications",
+      "supports": "June 6 US launch plans, two-year service and $100 mail-in rebate for the $199.99 price.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://the-gadgeteer.com/2009/06/08/a-week-with-the-palm-pre-smartphone-day-2-3/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-06-08",
+      "by": "Julie Strietelmeier / The Gadgeteer",
+      "title": "A Week With The Palm Pre Smartphone – Day 2 & 3",
+      "locator": "Touchstone and Card View, updated December 11, 2009",
+      "supports": "Price of optional magnetic charging dock with replacement back, reluctance to open USB cover, positioning too high, clock and notifications.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The interview credits the designer as Seppo. The nightly message and player count are his account. No active-user definition or date-specific version of the tutorial is inferred. The 3D game announcement is from January 2010 and concerns early PDK partners, not software bundled with the phone in June. The implementation of Word Ace is not inferred from the general webOS tools.",
+    "The US launch offer and the Canadian manual are distinct. This is the first Pre with physical Center button and sliding keyboard, not a Pre Plus. Topolsky’s load example is a test, not a supported app count. Strietelmeier’s Touchstone purchase and positioning reflect a separate accessory."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

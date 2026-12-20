@@ -1,0 +1,219 @@
+{
+  "id": "nspire",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.ticalc.org/archives/files/fileinfo/459/45965.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2014-04-20",
+      "by": "Bryan Becar / ticalc.org",
+      "title": "2048 - Tile Puzzle Game",
+      "locator": "Archive file information, 2048gametinspirecx.zip and readme.txt, How to Play and Notes",
+      "supports": "2048.tns (2,747 bytes), arrows, merging, temporary high score until document is saved, CX and CX CAS requirement. Readme gives full credit although the archive byline abbreviates it.",
+      "passages": [
+        "card",
+        "3.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.ticalc.org/archives/files/fileinfo/459/45969.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2014-08-06",
+      "by": "Osias Hernandez / ticalc.org",
+      "title": "2048: Classic and X-Tile",
+      "locator": "Archive contents, 2048classic.zip, 2048 readme.txt and Nolan Smalls’s review of 13 November 2014",
+      "supports": "2048.tns (4,598 bytes), Classic and X-Tile rules, colors and keypad, original credit to Gabriele Cirulli. A monochrome owner wished for undo.",
+      "passages": [
+        "card",
+        "3.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://education.ti.com/en/about/timeline",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Texas Instruments",
+      "title": "Timeline",
+      "locator": "2007, 2011 and 2019 entries",
+      "supports": "Introduction of TI-Nspire, multiple representations and saving, CX and CX II generations.",
+      "passages": [
+        "facts",
+        "1.1",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.ti.com/about-ti/newsroom/news-releases/2011/2011-03-10-texas-instruments-introduces-interactive-tools-for-science-and-math-classrooms.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-03-10",
+      "by": "Texas Instruments",
+      "title": "Texas Instruments Introduces Interactive Tools for Science and Math Classrooms",
+      "locator": "Remarks from Todd Morstein and CX and CX CAS details",
+      "supports": "Montana chemistry example with Vernier, measured data, color 320 × 240 displays and OS 3.0 context.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://ticalc.org/archives/news/articles/14/147/147339.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2011-04-17",
+      "by": "Astrid and Travis / ticalc.org",
+      "title": "Lua Programming Environment on the TI-Nspire Found",
+      "locator": "Report and update",
+      "supports": "Discovery reported for OS 3.0, community documentation, Lua archive section. No inference about developer access dates.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.ticalc.org/archives/news/articles/14/147/147404.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-06-02",
+      "by": "Dave Santucci, posted by Astrid / ticalc.org",
+      "title": "Statement from TI about Lua Scripting",
+      "locator": "Message to Astrid and Magnus",
+      "supports": "Texas Instruments pointed contributors to initial public resources and sought feedback.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://education.ti.com/-/media/70F2A286DA444235A43B479FDF89D20B#page=20",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Texas Instruments",
+      "title": "TI-Nspire Technology Version 3.2 Release Notes",
+      "locator": "Section 8, Lua Script Editor, p. 20",
+      "supports": "Version 3.0 runs Lua documents, third-party editing at first. Version 3.2 added desktop teacher and student editors. Handhelds run the document.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://education.ti.com/en/resources/lua-scripting",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Texas Instruments",
+      "title": "Lua Scripting",
+      "locator": "What is Lua?, Getting Started and TI-Nspire Lua Script Editor",
+      "supports": "Interactive simulations, games, scripts in .tns documents and editor.",
+      "passages": [
+        "card",
+        "facts",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.ticalc.org/archives/files/fileinfo/477/47771.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2022-05-08",
+      "by": "Vincent Stranz / ticalc.org",
+      "title": "classical snake",
+      "locator": "classicalsnake.zip, readme.txt and code.lua lines 8–15, 51–82, 127–180, 243–246, 286–301 and 353–375",
+      "supports": "classical snake.tns, difficulty records, timed green food worth three and red food one. Color and shrinking timer bar in source, arrow and keypad controls. Readme expands author’s initials.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2019/2019-03-07-texas-instruments-unveils-the-new-and-improved-ti-nspire-cx-ii-line-of-graphing-calculators",
+      "type": "primary",
+      "language": "en",
+      "date": "2019-03-07",
+      "by": "Texas Instruments",
+      "title": "Texas Instruments unveils the new and improved TI-Nspire CX II line of graphing calculators",
+      "locator": "Dallas release, photo and product specifications",
+      "supports": "March 7 news release, planned US back-to-school retail, speed target, key positions and teachers’ lessons, 320 × 240 color LCD, rechargeable cell and USB.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.datamath.org/Graphing/NSpire_CXII_CAS.htm",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2020-07-29",
+      "by": "Joerg Woerner / Datamath Calculator Museum",
+      "title": "Texas Instruments TI-Nspire CX II CAS",
+      "locator": "Serial and manufacturing data, dismantling and memory",
+      "supports": "Specific April 2019 Malaysian sample, 320 × 240, separate touchpad board and main board.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://education.ti.com/-/media/8AB48F7116BE41FFBA84DA8BDD7E0C1D#page=33",
+      "type": "manual",
+      "language": "en",
+      "date": "2019",
+      "by": "Texas Instruments",
+      "title": "TI-Nspire CX II Handhelds Guidebook",
+      "locator": "Getting Started, pp. 1–2 and 5",
+      "supports": "CAS symbolic factoring and algebra, touchpad as sliding pointer or directional keys.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.sunburysc.vic.edu.au/assets/uploads/2019/11/SC_VCE-Maths-2020-CAS-Calculator-Advice.pdf",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Tracey Martin / Sunbury College",
+      "title": "VCE Maths CAS Calculators 2020",
+      "locator": "One-page note to parents, top-label photographs and shopping list",
+      "supports": "Australian VCE recommendations and specific local costs for the 2020 school year. Officeworks quote dated 28 October 2019. Distinguishes earlier CX CAS and its charging cord on used market.",
+      "passages": [
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://education.ti.com/-/media/116B50C0002E43E19348765F1A3B8B54#page=10",
+      "type": "manual",
+      "language": "en",
+      "date": "2023",
+      "by": "Texas Instruments",
+      "title": "TI-Nspire CX II Connect",
+      "locator": "Supported Calculators, Getting Started and Transferring Files, pp. 1–2, 6–8",
+      "supports": "Browser tool, USB, TNS, numbered copy when a name already exists, Open and Go To options, My Documents.",
+      "passages": [
+        "facts",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The manufacturer’s dated US press release is 7 March 2019. Datamath uses 6 March, also the date of the demonstration pictured in the press release. No exact retail day, model-wide volumes or end date verified. The school letter says 2020 in the context of its academic year and includes an October 2019 price. These are local Australian offers, not national, US or launch prices. Some education.ti.com links returned regional errors to the text downloader. The original timeline, guides, release notes and Lua page were read via web retrieval, and dated ti.com press texts were available directly. Verified program names and author credit inside public archive documentation. The two 2048.tns files, native ports and the hardware generations are distinct. Transfer behavior is specific to the 2023 guide, not a claim about original 2014 software. No hardware game compatibility or rights to distribute games inferred."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

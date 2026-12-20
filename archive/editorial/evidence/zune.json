@@ -1,0 +1,163 @@
+{
+  "id": "zune",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://news.microsoft.com/source/2009/09/15/microsoft-introduces-a-powerful-new-zune-media-player-pc-software-and-online-services",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-09-15",
+      "by": "Microsoft",
+      "title": "Microsoft Introduces a Powerful New Zune Media Player, PC Software and Online Services",
+      "locator": "Zune HD: Next-Generation Digital Entertainment",
+      "supports": "Retail release, black 16 GB and platinum 32 GB suggested US prices, NVIDIA Tegra, multitouch OLED, HD Radio, dock, three named games and Marketplace downloads.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://news.microsoft.com/source/2009/08/13/media-alert-zune-hd-available-for-pre-order-today/",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-08-13",
+      "by": "Microsoft",
+      "title": "Media Alert: Zune HD Available for Pre-Order Today",
+      "locator": "OLED touch screen and Accessories",
+      "supports": "3.3-inch 480 × 272 screen, AV dock for 720p output to a TV.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://download.microsoft.com/download/D/8/2/D82E47FD-1566-4E0A-B464-9E784B15AA2A/ZunePlayer/zunehd.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "2009",
+      "by": "Microsoft",
+      "title": "Zune HD",
+      "locator": "English side, Setup and Basics",
+      "supports": "Adding music to the player from the PC software by dragging items over, Quickplay and controls.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20120106195701/http://blogs.msdn.com:80/b/xna/archive/2009/09/15/xna-game-studio-3-1-zune-extensions.aspx",
+      "type": "developer",
+      "language": "en",
+      "date": "2009-09-15",
+      "by": "Cookiecups / Microsoft XNA Game Studio Team",
+      "title": "XNA Game Studio 3.1 Zune Extensions",
+      "locator": "MSDN team blog, captured 6 January 2012",
+      "supports": "Free-standing extensions for Zune HD, touch and accelerometer support, sample platform game.",
+      "passages": [
+        "facts",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.engadget.com/2009-09-16-microsoft-releases-xna-update-for-zune-hd-developers-multitouch.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2009-09-16",
+      "by": "Tim Stevens / Engadget",
+      "title": "Microsoft releases XNA update for Zune HD developers, multitouch drawing app created",
+      "locator": "Elton Muuga demonstration",
+      "supports": "Draw by touch and erase by shaking in a developer’s early demonstration.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.com/interviews/babaroga-discusses-zune-hd-game-development-and-technical-superiority/",
+      "type": "interview",
+      "language": "en",
+      "date": "2009-10-05",
+      "by": "Spanner Spencer / Pocket Gamer",
+      "title": "Babaroga discusses Zune HD game development and technical superiority",
+      "locator": "Interview with Andreja Djokovic, launch title and reaction",
+      "supports": "Earlier Space Battle delivered by firmware. Space Battle 2 features ship customisation, races and multiplayer.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://kotaku.com/new-zune-game-revue-coming-right-at-you-5402612",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-11-11",
+      "by": "Mike Fahey / Kotaku",
+      "title": "New Zune Game Revue, Coming Right At You",
+      "locator": "Audiosurf Tilt and Project Gotham Racing: Ferrari Edition",
+      "supports": "Games in the store by 11 November. Steering, touchscreen pedals, 12 cars and 33 events.",
+      "passages": [
+        "card",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.shacknews.com/article/61220/zune-hd-update-brings-six",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2009-11-12",
+      "by": "Chris Faylor / Shacknews",
+      "title": "Zune HD Update Brings Six Free Games: Audiosurf, Project Gotham Racing, Checkers and More",
+      "locator": "Microsoft statement, PGR and Audiosurf descriptions and reader exchange at 9:10–9:27 AM",
+      "supports": "Free with a short opening ad, three cities, coloured blocks, road bumps, player request for iPhone and garrarg’s suggestion.",
+      "passages": [
+        "card",
+        "3.1",
+        "3.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://zunation.wordpress.com/2010/05/18/zune-hd-app-showcase-audiosurf-tilt/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-05-18",
+      "by": "Zunation",
+      "title": "Zune HD App Showcase: Audiosurf Tilt",
+      "locator": "Game modes, song selection and unlock points",
+      "supports": "Brief analysis, speed, hills and colours follow the song, Turbo and Light Show modes.",
+      "passages": [
+        "card",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.engadget.com/2009-11-13-iphone-version-of-audiosurf-put-on-hold-due-to-music-library-r.html",
+      "type": "interview",
+      "language": "en",
+      "date": "2009-11-13",
+      "by": "Griffin McElroy / Engadget",
+      "title": "iPhone version of Audiosurf put ‘on hold’ due to music library restrictions",
+      "locator": "Dylan Fitterer’s reply to the reporter",
+      "supports": "The iPhone software of the day offered playback but not access to the data needed for analysis. No exclusivity agreement.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The HD model has a 480 × 272 panel. The 720p figure refers to playback on a TV through a dock. The XNA update and drawing demo do not establish the toolchain of every commercial game or a publication route into the Marketplace.",
+    "The 11 and 12 November reports count releases differently, with Piano in the latter list. No total or exact first availability claimed. The later interview addresses the same technical question as the reader’s separate conjecture, without any evidence of a direct exchange. It concerns iPhone software in 2009 only."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

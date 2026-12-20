@@ -1,0 +1,189 @@
+{
+  "id": "explorer",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.prnewswire.com/news-releases/leapfrog-leads-the-way-in-mobile-learning-with-new-leapster-explorertm-platform-95769344.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-06-07",
+      "by": "LeapFrog Enterprises / PR Newswire",
+      "title": "LeapFrog Leads the Way in Mobile Learning With New Leapster Explorer Platform",
+      "locator": "Online Connectivity Extends the Fun and Learning, Pricing and Availability",
+      "supports": "Pet Pad on board, LeapWorld via Connect, tokens, treats and shampoo, July 15 US target, 12 cartridges and 18 downloads planned, price and ages.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://t7.leapfrog.com/images/p/parent-guide-leapster-explorer-hw_39100.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "2011",
+      "by": "LeapFrog Enterprises",
+      "title": "Leapster Explorer. Parent Guide & Instructions",
+      "locator": "605-11563-C, models 39100 and 39200, sheets 1, 3 and 6",
+      "supports": "Up to three profiles, installation, USB, stylus calibration on five crosses. Revised guide dated 2011.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://media.corporate-ir.net/media_files/IROL/13/131670/2010AR/PDF/leapfrog_enterprises-2011_0013.pdf",
+      "type": "primary",
+      "language": "en",
+      "date": "2011",
+      "by": "LeapFrog Enterprises",
+      "title": "2010 Annual Report",
+      "locator": "Form 10-K, printed p. 3, Mobile Learning Systems",
+      "supports": "2010 introduction, downloads and optional camera.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.differencebetween.net/object/gadgets-object/difference-between-leapster-2-and-leapster-explorer/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2011-07-19",
+      "by": "Jeyakanth S / Difference Between",
+      "title": "Difference Between Leapster 2 and Leapster Explorer",
+      "locator": "Summary, item 4",
+      "supports": "320 × 240 display.",
+      "passages": [
+        "facts"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/leapfrog/leapster_explorer.cpp",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "David Haywood / MAME",
+      "title": "LeapFrog Leapster Explorer",
+      "locator": "leapster_explorer.cpp, set_visarea",
+      "supports": "Visible area in the catalogue driver only. Used as a second check on pixel dimensions.",
+      "passages": [
+        "facts"
+      ]
+    },
+    {
+      "url": "https://leapfrog.happyfox.com/kb/article/170-2048/",
+      "type": "primary",
+      "language": "en",
+      "date": "2016-01-12",
+      "by": "LeapFrog Support",
+      "title": "Leapster Explorer Game Compatibility",
+      "locator": "Earlier Leapsters and stand-alone Didj games",
+      "supports": "No backwards compatibility with Leapster cartridges. Didj games run without touch and skill selection. No Didj-style spring ejector.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://classymommy.com/leapfrog-leapster-explorer-review-giveaway/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-06-09",
+      "by": "Classy Mommy",
+      "title": "Leapfrog Leapster Explorer Review & Giveaway",
+      "locator": "Mackenzie’s favourite app",
+      "supports": "Pre-release family test with prize promotion. Sugar Bugs tools and increasing speed.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.prnewswire.com/news-releases/leapfrog-captures-imagination-and-creativity-with-new-leapster-explorer-camera--video-recorder-106680628.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-11-04",
+      "by": "LeapFrog Enterprises / PR Newswire",
+      "title": "LeapFrog ‘Captures’ Imagination and Creativity with New Leapster Explorer Camera & Video Recorder",
+      "locator": "Point. Shoot. Fun. and prices",
+      "supports": "Separate $24.99 camera. Photojournalist badges exchangeable for tokens through LeapWorld.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://t7.leapfrog.com/images/p/ParentGuide-LeapsterExpCamera.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "2010",
+      "by": "LeapFrog Enterprises",
+      "title": "Leapster Explorer Camera & Video Recorder. Product Guide & Instructions",
+      "locator": "39400, pp. 3, 5–6, 10, 12, 15",
+      "supports": "Screwed cover on underside, USB installation, L or R shutter, Photo Journalist, Zapped!, Photo Fracture, 640 × 480 stills.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.top-parents.fr/jouets/incontournable/leapfrog-lautre-console-de-jeu/",
+      "type": "contemporary review",
+      "language": "fr",
+      "date": "2011-11-23",
+      "by": "Sylvaine Cohen and Romy / Top-Parents",
+      "title": "Leapster Explorer, c’est comme une console de jeu mais …",
+      "locator": "Notre avis and Ce qu’en disent les enfants",
+      "supports": "App Center setup and the six-and-a-half-year-old’s comparison with her mother’s iPhone.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://leapfrog.happyfox.com/kb/article/217-2292/",
+      "type": "primary",
+      "language": "en",
+      "date": "2017-01-01",
+      "by": "LeapFrog Support",
+      "title": "What happened to LeapWorld?",
+      "locator": "Rewards tab",
+      "supports": "Customer feedback and the move of pet supplies into LeapFrog Connect.",
+      "passages": [
+        "card",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://leapfrog.happyfox.com/kb/article/716-1213/",
+      "type": "primary",
+      "language": "en",
+      "date": "2023-11-08",
+      "by": "LeapFrog Support",
+      "title": "I cannot find the LeapFrog Connect software for my device.",
+      "locator": "Second group, Leapster Explorer, English and French versions",
+      "supports": "30 September 2021 cutoff. Devices keep the last loaded content.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The 15 July date and initial software totals are US plans in the June announcement. The annual report confirms introduction that year. Classy Mommy ran a giveaway with its preview. The compatibility note covers stand-alone Didj games only. MAME is a catalogue entry, not a functional test.",
+    "The separate camera belongs to the original handheld, distinct from LeapsterGS or the LeapPad Explorer tablet. The French reviewer’s child testimony is paraphrased. The support dates are article updates, not dates of the LeapWorld changes. No present-day connection or device test inferred."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

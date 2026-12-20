@@ -9632,8 +9632,18 @@
       "image": "design-concepts/platform-stickers/explorer.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://www.prnewswire.com/news-releases/leapfrog-leads-the-way-in-mobile-learning-with-new-leapster-explorertm-platform-95769344.html",
         "https://t7.leapfrog.com/images/p/parent-guide-leapster-explorer-hw_39100.pdf",
-        "https://leapfrog.happyfox.com/kb/article/217-2292/"
+        "https://media.corporate-ir.net/media_files/IROL/13/131670/2010AR/PDF/leapfrog_enterprises-2011_0013.pdf",
+        "https://www.differencebetween.net/object/gadgets-object/difference-between-leapster-2-and-leapster-explorer/",
+        "https://raw.githubusercontent.com/mamedev/mame/master/src/mame/leapfrog/leapster_explorer.cpp",
+        "https://leapfrog.happyfox.com/kb/article/170-2048/",
+        "https://classymommy.com/leapfrog-leapster-explorer-review-giveaway/",
+        "https://www.prnewswire.com/news-releases/leapfrog-captures-imagination-and-creativity-with-new-leapster-explorer-camera--video-recorder-106680628.html",
+        "https://t7.leapfrog.com/images/p/ParentGuide-LeapsterExpCamera.pdf",
+        "https://www.top-parents.fr/jouets/incontournable/leapfrog-lautre-console-de-jeu/",
+        "https://leapfrog.happyfox.com/kb/article/217-2292/",
+        "https://leapfrog.happyfox.com/kb/article/716-1213/"
       ],
       "specs": {
         "display": "320 × 240 px",
@@ -9642,38 +9652,465 @@
       },
       "copy": {
         "en": {
-          "headline": "A pet behind the touchscreen",
-          "article": "The Leapster Explorer arrived in 2010 with a stylus and game controls on either side of its color screen. In Pet Pad, children could choose a pet, care for it and play together. Games also came on cartridges. Connecting the handheld to a computer by USB gave families access to more activities through LeapFrog Connect. Up to three players could keep their own profiles on one handheld."
+          "headline": "Taking the pet shopping",
+          "article": "A child playing Pet Pad on a Leapster Explorer in 2010 could take a pet out shopping. First came a trip to the family computer. A USB cable and a program called LeapFrog Connect let the pair visit LeapWorld, where they could buy treats and shampoo. Then the pet came back to the handheld. Three children could keep separate profiles on the same machine."
         },
         "ru": {
-          "headline": "Питомец под кончиком стилуса",
-          "article": "У Leapster Explorer 2010 года по бокам цветного экрана расположены игровые кнопки, а для самого экрана предусмотрен стилус. В Pet Pad можно выбрать питомца, ухаживать за ним и играть вместе. Другие игры выходили на картриджах. Подключив консоль к компьютеру по USB, семья могла загрузить дополнительные занятия через LeapFrog Connect."
+          "headline": "За шампунем в соседний мир",
+          "article": "В 2010 году на Leapster Explorer можно было взять своего зверька из игры Pet Pad и отправиться с ним за покупками. Сначала надо было добраться до домашнего компьютера. Кабель USB и программа LeapFrog Connect открывали дорогу в виртуальный мир LeapWorld. Там продавали лакомства и шампунь. С покупками зверёк возвращался на приставку. На одной Explorer у троих детей могли быть отдельные профили."
         },
         "fr": {
-          "headline": "Un animal au bout du stylet",
-          "article": "Sortie en 2010, la Leapster Explorer associe un écran tactile couleur à des boutons de jeu. Dans Pet Pad, les enfants choisissaient un animal, en prenaient soin et jouaient avec lui. La console acceptait aussi des cartouches. Un câble USB la reliait à un ordinateur pour télécharger des activités avec LeapFrog Connect."
+          "headline": "Les courses avec son animal",
+          "article": "En 2010, dans Pet Pad sur la Leapster Explorer, on pouvait emmener son animal faire des courses. Premier arrêt devant l’ordinateur familial. Un câble USB et le logiciel LeapFrog Connect ouvraient à l’enfant et à son compagnon les portes de LeapWorld. On y achetait des friandises et du shampoing. Puis l’animal regagnait la console. Trois enfants pouvaient y avoir chacun leur profil."
         },
         "es": {
-          "headline": "Una mascota al alcance del lápiz",
-          "article": "La Leapster Explorer llegó en 2010 con pantalla táctil en color y botones de juego a ambos lados. En Pet Pad se podía elegir una mascota, cuidarla y jugar con ella. También había juegos en cartucho. Una conexión USB permitía descargar más actividades desde el ordenador mediante LeapFrog Connect."
+          "headline": "De compras con la mascota",
+          "article": "En 2010, un niño que jugaba a Pet Pad en la Leapster Explorer podía ir de compras con su mascota. Primero había que acercarse al ordenador de casa. Un cable USB y el programa LeapFrog Connect les abrían paso a los dos a LeapWorld, donde vendían golosinas y champú. Luego la mascota volvía a la consola. Tres niños podían tener cada uno su perfil en la misma máquina."
         },
         "de": {
-          "headline": "Ein Haustier für den Stift",
-          "article": "Der Leapster Explorer erschien 2010 mit einem farbigen Touchscreen, einem Stift und Spieltasten an den Seiten. In Pet Pad konnten Kinder ein Tier auswählen, pflegen und mit ihm spielen. Weitere Spiele gab es auf Steckmodulen. Über USB ließ sich das Gerät mit einem Computer verbinden, um mit LeapFrog Connect zusätzliche Inhalte zu laden."
+          "headline": "Mit dem Haustier einkaufen",
+          "article": "Wer 2010 Pet Pad auf dem Leapster Explorer spielte, konnte mit seinem Haustier einkaufen gehen. Der erste Weg führte zum Familiencomputer. Ein USB-Kabel und das Programm LeapFrog Connect brachten die beiden nach LeapWorld. Dort gab es Leckerlis und Shampoo zu kaufen. Dann kehrte das Tier auf den Handheld zurück. Drei Kinder konnten auf demselben Gerät eigene Profile führen."
         },
         "pt-BR": {
-          "headline": "Um bichinho na ponta da caneta",
-          "article": "O Leapster Explorer chegou em 2010 com tela colorida sensível ao toque, caneta e botões de jogo dos dois lados. Em Pet Pad, as crianças podiam escolher um animal, cuidar dele e brincar. Também havia jogos em cartuchos. Pelo cabo USB, a família podia baixar outras atividades no computador com o LeapFrog Connect."
+          "headline": "Às compras com o bichinho",
+          "article": "Em 2010, quem jogava Pet Pad no Leapster Explorer podia sair para fazer compras com o bichinho de estimação. A primeira parada era no computador de casa. Um cabo USB e o programa LeapFrog Connect abriam caminho para os dois entrarem no LeapWorld, onde havia petiscos e xampu à venda. Depois o bichinho voltava para o portátil. Três crianças podiam manter perfis separados no mesmo aparelho."
         },
         "ja": {
-          "headline": "ペン先で育てるペット",
-          "article": "2010年に登場したLeapster Explorerは、カラータッチスクリーンと専用ペン、画面の両側にゲーム用ボタンを備えた携帯機。Pet Padでは好きなペットを選び、世話をしたり一緒に遊んだりできた。ゲームはカートリッジでも発売され、USBでパソコンにつなぐとLeapFrog Connectから追加の教材を入手できた。"
+          "headline": "ペットを連れて買い物へ",
+          "article": "2010年の携帯ゲーム機Leapster Explorerには、ペットと一緒に買い物に行ける『Pet Pad』が入っていた。まずは家のパソコンへ。USBケーブルとLeapFrog Connectというソフトを使うと、子どもとペットはそろってLeapWorldに出かけられた。おやつやシャンプーを買ったら、ペットはまたゲーム機へ戻る。1台に子ども3人分のプロフィールを保存できた。"
         },
         "zh-CN": {
-          "headline": "用触控笔照料宠物",
-          "article": "Leapster Explorer 于 2010 年推出，配有彩色触摸屏和触控笔，屏幕两侧设有游戏按键。在 Pet Pad 里，孩子可以挑选宠物，照料它并和它一起玩。其他游戏也以卡带形式发行。通过 USB 接入电脑后，家庭用户还可以用 LeapFrog Connect 下载更多学习活动。"
+          "headline": "带宠物去买洗发水",
+          "article": "2010年，用Leapster Explorer玩《Pet Pad》的孩子可以带宠物去逛街。第一站是家里的电脑。一根USB线，加上名为LeapFrog Connect的软件，就能让孩子和宠物一起去LeapWorld买零食和洗发水。买完东西，宠物又回到了掌机上。三个孩子可以在同一台机器上各存一份个人档案。"
         }
-      }
+      },
+      "sourceLabels": [
+        "PR Newswire · LeapFrog Leads the Way in Mobile Learning With New Leapster Explorer Platform · 2010-06-07",
+        "LeapFrog Enterprises · Leapster Explorer. Parent Guide & Instructions · 2011",
+        "LeapFrog Enterprises · 2010 Annual Report · 2011",
+        "Difference Between · Difference Between Leapster 2 and Leapster Explorer · 2011-07-19",
+        "MAME · LeapFrog Leapster Explorer",
+        "LeapFrog Support · Leapster Explorer Game Compatibility · 2016-01-12",
+        "Classy Mommy · Leapfrog Leapster Explorer Review & Giveaway · 2010-06-09",
+        "PR Newswire · LeapFrog ‘Captures’ Imagination and Creativity with New Leapster Explorer Camera & Video Recorder · 2010-11-04",
+        "LeapFrog Enterprises · Leapster Explorer Camera & Video Recorder. Product Guide & Instructions · 2010",
+        "Top-Parents · Leapster Explorer, c’est comme une console de jeu mais … · 2011-11-23",
+        "LeapFrog Support · What happened to LeapWorld? · 2017-01-01",
+        "LeapFrog Support · I cannot find the LeapFrog Connect software for my device. · 2023-11-08"
+      ],
+      "sourceTopics": {
+        "en": [
+          "A pet goes to LeapWorld",
+          "Five crosses for the stylus",
+          "Explorer in the 2010 report",
+          "Comparing the two screens",
+          "Visible area in MAME",
+          "Which cartridges worked",
+          "Mackenzie plays Sugar Bugs",
+          "The November camera",
+          "Photo Fracture and Photo Journalist",
+          "Romy tries the camera",
+          "Pet supplies move to Connect",
+          "End of Connect for Explorer"
+        ],
+        "ru": [
+          "Зверёк отправляется в LeapWorld",
+          "Пять крестиков для стилуса",
+          "Explorer в отчёте за 2010 год",
+          "Сравнение двух экранов",
+          "Видимая область в MAME",
+          "Какие картриджи подходили",
+          "Маккензи играет в Sugar Bugs",
+          "Ноябрьская камера",
+          "Головоломки и работа фоторепортёра",
+          "Роми пробует камеру",
+          "Товары для зверьков переходят в Connect",
+          "Закрытие Connect для Explorer"
+        ],
+        "es": [
+          "La mascota visita LeapWorld",
+          "Cinco cruces para el lápiz",
+          "Explorer en el informe de 2010",
+          "Comparación de las dos pantallas",
+          "Área visible en MAME",
+          "Qué cartuchos servían",
+          "Mackenzie juega a Sugar Bugs",
+          "La cámara de noviembre",
+          "Puzles y reportajes en fotos",
+          "Romy prueba la cámara",
+          "Los artículos para mascotas pasan a Connect",
+          "Fin de Connect para Explorer"
+        ],
+        "pt-BR": [
+          "O bichinho vai ao LeapWorld",
+          "Cinco cruzes para a caneta",
+          "Explorer no relatório de 2010",
+          "Comparação das duas telas",
+          "Área visível no MAME",
+          "Quais cartuchos funcionavam",
+          "Mackenzie joga Sugar Bugs",
+          "A câmera de novembro",
+          "Quebra-cabeças e reportagens fotográficas",
+          "Romy testa a câmera",
+          "Artigos para bichinhos chegam ao Connect",
+          "Fim do Connect para o Explorer"
+        ],
+        "fr": [
+          "L’animal en visite à LeapWorld",
+          "Cinq croix pour le stylet",
+          "L’Explorer au rapport de 2010",
+          "Comparaison des deux écrans",
+          "Surface visible dans MAME",
+          "Les cartouches compatibles",
+          "Mackenzie joue à Sugar Bugs",
+          "L’appareil photo de novembre",
+          "Puzzles et reportages photo",
+          "Romy essaie l’appareil photo",
+          "Les produits pour animaux passent sur Connect",
+          "Arrêt de Connect pour l’Explorer"
+        ],
+        "de": [
+          "Mit dem Haustier nach LeapWorld",
+          "Fünf Kreuze für den Stift",
+          "Explorer im Geschäftsbericht 2010",
+          "Beide Bildschirme im Vergleich",
+          "Sichtbarer Bereich in MAME",
+          "Welche Spielmodule liefen",
+          "Mackenzie spielt Sugar Bugs",
+          "Die Kamera vom November",
+          "Bilderrätsel und Fotoreportagen",
+          "Romy probiert die Kamera aus",
+          "Tierbedarf zieht zu Connect um",
+          "Ende von Connect für den Explorer"
+        ],
+        "ja": [
+          "ペットとLeapWorldへ",
+          "ペンで触れる五つの十字",
+          "2010年度報告書のExplorer",
+          "新旧2機種の画面",
+          "MAMEでの表示領域",
+          "使えたカートリッジ",
+          "マッケンジーと『Sugar Bugs』",
+          "11月発売のカメラ",
+          "写真パズルと撮影の仕事",
+          "ロミーのカメラ体験",
+          "Connectに移ったペット用品",
+          "Explorer用Connectの提供終了"
+        ],
+        "zh-CN": [
+          "宠物去逛LeapWorld",
+          "笔尖下的五个十字",
+          "2010年报告中的Explorer",
+          "两代屏幕对比",
+          "MAME的可见区域",
+          "哪些卡带能玩",
+          "麦肯齐玩《Sugar Bugs》",
+          "11月推出的相机",
+          "照片拼图与采访任务",
+          "罗米试用相机",
+          "宠物用品搬到Connect",
+          "Explorer版Connect停止服务"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          11
+        ],
+        "facts": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              3
+            ],
+            [
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Which cartridges still fit?",
+              "paragraphs": [
+                "In June 2010 LeapFrog promised American families a new handheld for 15 July. Green or pink, $69.99, for children aged four to nine. The company planned to have twelve games on cartridges and eighteen little downloads called Leaplets ready for the occasion.",
+                "A family moving up from a Leapster2 had to leave its cartridges behind. Curiously, games sold separately for a different LeapFrog machine, the Didj, still worked. They had no use for the touchscreen. And little fingers might need help getting the cartridge out again. The Explorer lacked the Didj’s spring ejector."
+              ]
+            },
+            "ru": {
+              "heading": "А старые картриджи подойдут?",
+              "paragraphs": [
+                "В июне 2010 года LeapFrog пообещала американским семьям к 15 июля новую карманную приставку для детей от четырёх до девяти лет. За 69,99 доллара можно было выбрать зелёную или розовую. К началу продаж готовили двенадцать игр на картриджах и восемнадцать маленьких программ для загрузки. Их назвали Leaplets.",
+                "Старые картриджи от Leapster2 к новой приставке не подходили. Зато подошли игры, которые продавались отдельно для другой приставки той же фирмы, Didj. Сенсорный экран им был ни к чему. А чтобы вытащить картридж, маленьким игрокам порой нужна была помощь взрослых. Пружины, которая выталкивала его в Didj, у Explorer не было."
+              ]
+            },
+            "es": {
+              "heading": "¿Y los cartuchos de antes?",
+              "paragraphs": [
+                "En junio de 2010, LeapFrog prometió a las familias estadounidenses una nueva consola portátil para el 15 de julio. Verde o rosa, a 69,99 dólares, para niños de cuatro a nueve años. Para el estreno preparaba doce juegos en cartucho y dieciocho pequeñas aplicaciones descargables llamadas Leaplets.",
+                "Los cartuchos de la Leapster2 ya no servían. Curiosamente, sí funcionaban los juegos que se vendían por separado para otra portátil de LeapFrog, la Didj. En esos juegos la pantalla táctil no tenía ningún uso. Y los dedos pequeños podían necesitar ayuda para sacar el cartucho. La Explorer carecía del muelle que lo expulsaba en la Didj."
+              ]
+            },
+            "pt-BR": {
+              "heading": "E os cartuchos antigos?",
+              "paragraphs": [
+                "Em junho de 2010, a LeapFrog prometeu às famílias dos Estados Unidos um novo portátil para 15 de julho. Verde ou rosa, a US$ 69,99, para crianças de quatro a nove anos. Para a estreia, preparava doze jogos em cartucho e dezoito pequenos aplicativos para baixar, os Leaplets.",
+                "Os cartuchos do Leapster2 já não serviam. Curiosamente, os jogos vendidos à parte para outro portátil da LeapFrog, o Didj, ainda funcionavam. Esses jogos dispensavam a tela de toque. E os dedinhos talvez precisassem de ajuda para tirar o cartucho. Faltava ao Explorer a mola que o ejetava no Didj."
+              ]
+            },
+            "fr": {
+              "heading": "Et les anciennes cartouches ?",
+              "paragraphs": [
+                "En juin 2010, LeapFrog promettait aux familles américaines une nouvelle console portable pour le 15 juillet. Verte ou rose, à 69,99 dollars, pour les enfants de quatre à neuf ans. La marque préparait pour le lancement douze jeux sur cartouche et dix-huit petites applications à télécharger, les Leaplets.",
+                "Les cartouches de la Leapster2 ne servaient plus. Curieusement, les jeux vendus séparément pour une autre console de la marque, la Didj, fonctionnaient encore. Ils ignoraient l’écran tactile. Et pour retirer la cartouche, les petits doigts avaient parfois besoin d’aide. L’Explorer n’avait pas le ressort d’éjection de la Didj."
+              ]
+            },
+            "de": {
+              "heading": "Und die alten Spielmodule?",
+              "paragraphs": [
+                "Im Juni 2010 kündigte LeapFrog amerikanischen Familien für den 15. Juli einen neuen Handheld an. Grün oder rosa, für 69,99 Dollar, für Kinder von vier bis neun Jahren. Zum Start sollten zwölf Spiele auf Modulen und achtzehn kleine Programme zum Herunterladen bereitstehen. Letztere hießen Leaplets.",
+                "Die Module des Leapster2 funktionierten nicht mehr. Ausgerechnet die einzeln verkauften Spiele für ein anderes LeapFrog-Gerät, den Didj, liefen weiterhin. Sie konnten mit dem Touchscreen nichts anfangen. Beim Herausziehen des Moduls brauchten kleine Finger womöglich Hilfe. Dem Explorer fehlte die Auswurffeder des Didj."
+              ]
+            },
+            "ja": {
+              "heading": "前のカートリッジは使える？",
+              "paragraphs": [
+                "2010年6月、リープフロッグは米国の家庭に向け、7月15日に新しい携帯ゲーム機を発売すると発表した。緑かピンクで69.99ドル、対象は4～9歳。発売に合わせてカートリッジ12本と、Leapletsという小さなダウンロード用アプリ18本を用意する計画だった。",
+                "先代Leapster2のカートリッジは使えなかった。面白いことに、同社の別の機種Didj用に単品で売っていたゲームは動いた。タッチ操作はできない。しかもDidjのようにばねで押し出す仕組みがないので、小さな手ではカートリッジを抜くのに大人の助けが要ることもあった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "以前的卡带还能用吗？",
+              "paragraphs": [
+                "2010年6月，跳蛙公司向美国家庭预告，7月15日将有一款面向四到九岁孩子的新掌机上市。绿色和粉色任选，售价69.99美元。公司计划首发十二款卡带游戏，以及十八款供下载的小应用，统称Leaplets。",
+                "家里原有的Leapster2卡带不能用了。有意思的是，跳蛙为另一款掌机Didj单独出售的游戏倒还能玩，只是用不上触控屏。抽出卡带时，小手可能需要大人帮一把。Didj上用来弹出卡带的弹簧，Explorer上没有。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Faster with the toothbrush",
+              "paragraphs": [
+                "On the Explorer’s own games a finger or a stylus could do the work. If a line strayed from the tip of the pen, the parent guide suggested a small exercise. Tap five crosses in turn to put pen and line back together.",
+                "In June the family behind Classy Mommy tried an early machine. Four-year-old Mackenzie liked the Toy Story 3 cartridge, but her favourite download was Sugar Bugs. She had a toothbrush, floss and a pick. With each new level the teeth got dirtier and she had to work faster."
+              ]
+            },
+            "ru": {
+              "heading": "Гонки с зубной щёткой",
+              "paragraphs": [
+                "В играх для самой Explorer можно было водить по экрану пальцем или стилусом. Если на рисунке линия уходила в сторону от кончика пера, инструкция для родителей предлагала небольшое упражнение. Надо было по очереди коснуться пяти крестиков, чтобы перо и линия снова сошлись.",
+                "В июне приставка попала на пробу в семью, которая вела блог Classy Mommy. Четырёхлетней Маккензи понравился картридж Toy Story 3. А из загружаемых игр любимой стала Sugar Bugs. Девочке выдали зубную щётку, нить и зубочистку. С каждым уровнем зубы делались грязнее, а чистить их надо было всё быстрее."
+              ]
+            },
+            "es": {
+              "heading": "Cada vez más rápido con el cepillo",
+              "paragraphs": [
+                "En los juegos de la propia Explorer se podía usar el dedo o el lápiz. Si al dibujar la línea se apartaba de la punta, la guía para padres proponía un pequeño ejercicio. Bastaba tocar cinco cruces por turno para que la punta y la línea volvieran a coincidir.",
+                "En junio, la familia del blog Classy Mommy probó una de las primeras consolas. A Mackenzie, de cuatro años, le gustó el cartucho de Toy Story 3. Entre las descargas su favorita fue Sugar Bugs. Disponía de cepillo, hilo dental y un palillo. Con cada nivel los dientes estaban más sucios y había que limpiarlos más deprisa."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Escovando cada vez mais depressa",
+              "paragraphs": [
+                "Nos jogos do próprio Explorer dava para usar o dedo ou a caneta. Se, na hora de desenhar, o traço saísse ao lado da ponta, o guia dos pais propunha um pequeno exercício. Era só tocar em cinco cruzes, uma de cada vez, para a ponta e o traço voltarem a coincidir.",
+                "Em junho, a família do blog Classy Mommy testou um dos primeiros aparelhos. Mackenzie, de quatro anos, gostou do cartucho Toy Story 3. Entre os jogos para baixar, o preferido foi Sugar Bugs. Ela ganhou uma escova de dentes, fio dental e um palito. A cada fase os dentes ficavam mais sujos e era preciso limpar tudo mais depressa."
+              ]
+            },
+            "fr": {
+              "heading": "À vos brosses à dents",
+              "paragraphs": [
+                "Dans les jeux de l’Explorer, on pouvait se servir du doigt ou du stylet. Si le trait se décalait par rapport à la pointe, le guide des parents proposait un petit exercice. Il suffisait de toucher cinq croix l’une après l’autre pour que la pointe et le trait se rejoignent.",
+                "En juin, la famille qui tenait le blog Classy Mommy a testé une des premières consoles. Mackenzie, quatre ans, a aimé la cartouche Toy Story 3. Parmi les jeux à télécharger, son préféré était Sugar Bugs. Elle avait une brosse à dents, du fil dentaire et un cure-dent. À chaque niveau, les dents étaient plus sales et il fallait aller plus vite."
+              ]
+            },
+            "de": {
+              "heading": "Immer schneller mit der Zahnbürste",
+              "paragraphs": [
+                "Bei den eigenen Spielen des Explorer kam der Finger oder der Stift zum Einsatz. Wenn der Strich beim Zeichnen neben der Stiftspitze erschien, empfahl die Anleitung für Eltern eine kleine Übung. Fünf Kreuze nacheinander antippen, schon stimmten Spitze und Linie wieder überein.",
+                "Im Juni testete die Familie hinter dem Blog Classy Mommy eines der ersten Geräte. Der vierjährigen Mackenzie gefiel das Spielmodul Toy Story 3. Ihr Liebling unter den Downloads war Sugar Bugs. Dafür bekam sie Zahnbürste, Zahnseide und Zahnstocher. Mit jeder Runde wurden die Zähne schmutziger und sie musste schneller putzen."
+              ]
+            },
+            "ja": {
+              "heading": "歯ブラシをもっと速く",
+              "paragraphs": [
+                "Explorer用のゲームでは画面を指でもペンでも操作できた。線を引くとペン先とずれる。そんなときのために保護者用の説明書にはちょっとした練習が載っていた。十字の印を順に五つタッチすると、ペン先と線がまたぴたりと合う。",
+                "6月にいち早く試したのが、ブログ「Classy Mommy」を書く一家だ。4歳のマッケンジーはカートリッジの『Toy Story 3』が気に入った。ダウンロードした中で一番のお気に入りは『Sugar Bugs』。歯ブラシとデンタルフロスとつまようじを使う。面が進むほど歯の汚れはひどくなり、もっと速く磨かなければならなかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "牙刷得挥得更快了",
+              "paragraphs": [
+                "玩Explorer自己的游戏，手指和触控笔都能派上用场。如果画出来的线偏离了笔尖，家长指南里有个小练习。依次点一下五个十字，笔尖和线条就又对齐了。",
+                "6月，经营博客Classy Mommy的一家人提前试了机器。四岁的麦肯齐很喜欢《Toy Story 3》卡带。下载的游戏里，她最喜欢《Sugar Bugs》。手头有牙刷、牙线和牙签，每过一关，牙齿就更脏，动作也得更快。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              8,
+              9
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A screwdriver for the camera",
+              "paragraphs": [
+                "In November LeapFrog offered a camera for $24.99. Underneath the console, a screw held the cover over the socket. After a little work with a screwdriver and a software download, either shoulder button took a picture.",
+                "In Photo Fracture the picture fell apart into a puzzle. A tap on an eye brought back the original for a peek. In Photo Journalist there were eight assignments, each with a list of things to photograph. A badge for completing one could earn spending money in LeapWorld."
+              ]
+            },
+            "ru": {
+              "heading": "Зачем фотографу отвёртка",
+              "paragraphs": [
+                "В ноябре LeapFrog предложила камеру за 24,99 доллара. Гнездо на нижнем торце приставки пряталось под крышкой с винтом. Поработав отвёрткой и загрузив программу с компьютера, можно было снимать. Спуском затвора служила любая из двух верхних кнопок.",
+                "В Photo Fracture снимок рассыпался на кусочки головоломки. Коснувшись значка с глазом, можно было подсмотреть, как выглядел оригинал. В Photo Journalist ждали восемь заданий со списками того, что нужно сфотографировать. За выполненное задание давали значок, а за него — карманные деньги в LeapWorld."
+              ]
+            },
+            "es": {
+              "heading": "Un destornillador para la cámara",
+              "paragraphs": [
+                "En noviembre LeapFrog ofreció una cámara por 24,99 dólares. Un tornillo sujetaba la tapa del conector en la parte inferior de la consola. Tras usar el destornillador y descargar un programa, cualquiera de los dos botones superiores servía de disparador.",
+                "En Photo Fracture la foto se convertía en un rompecabezas. Al tocar el icono del ojo se podía echar un vistazo al original. Photo Journalist proponía ocho misiones, cada una con su lista de cosas que fotografiar. La insignia que se ganaba al cumplir una misión se podía cambiar por dinero para gastar en LeapWorld."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma chave Phillips para a câmera",
+              "paragraphs": [
+                "Em novembro, a LeapFrog ofereceu uma câmera por US$ 24,99. Um parafuso prendia a tampa da entrada na parte de baixo do console. Depois de soltar a tampa com a chave, conectar a câmera e baixar o programa, bastava apertar um dos dois botões de cima para tirar uma foto.",
+                "Em Photo Fracture a foto se desmontava em peças de um quebra-cabeça. Um toque no ícone do olho permitia espiar a imagem original. Em Photo Journalist havia oito missões, cada uma com uma lista do que fotografar. A medalha por uma missão cumprida podia virar dinheiro para gastar no LeapWorld."
+              ]
+            },
+            "fr": {
+              "heading": "Un tournevis pour la photo",
+              "paragraphs": [
+                "En novembre, LeapFrog a proposé un appareil photo à 24,99 dollars. Sous la console, une vis retenait le cache du connecteur. Un coup de tournevis et un logiciel à télécharger plus tard, les deux boutons du haut faisaient chacun office de déclencheur.",
+                "Dans Photo Fracture, la photo se décomposait en pièces de puzzle. Il suffisait de toucher l’icône en forme d’œil pour revoir l’original. Photo Journalist proposait huit missions avec chacune sa liste de sujets à photographier. Le badge gagné au terme d’une mission pouvait se changer en argent de poche pour LeapWorld."
+              ]
+            },
+            "de": {
+              "heading": "Ein Schraubendreher für die Kamera",
+              "paragraphs": [
+                "Im November bot LeapFrog eine Kamera für 24,99 Dollar an. An der Unterseite des Geräts saß der Anschluss unter einer festgeschraubten Abdeckung. Nach kurzem Einsatz des Schraubendrehers und einem Softwaredownload diente jede der beiden Schultertasten als Auslöser.",
+                "In Photo Fracture zerfiel das Bild in Puzzleteile. Ein Tipp auf das Augensymbol zeigte noch einmal das Original. In Photo Journalist gab es acht Aufträge mit jeweils einer Liste von Dingen, die zu fotografieren waren. Das Abzeichen für einen erledigten Auftrag ließ sich in Taschengeld für LeapWorld umtauschen."
+              ]
+            },
+            "ja": {
+              "heading": "カメラにはドライバーを",
+              "paragraphs": [
+                "11月には24.99ドルでカメラが登場した。本体下部の差し込み口には、ねじ留めのふたが付いていた。ドライバーで開けてカメラを取り付け、ソフトをダウンロードすれば、左右のL・Rボタンのどちらでもシャッターが切れた。",
+                "『Photo Fracture』では撮った写真がパズルのピースに分かれる。目のマークに触れると元の写真をちょっと見られた。『Photo Journalist』には撮影対象のリストが付いた仕事が八つ。仕事を終えてもらったバッジはLeapWorldで使えるお小遣いになった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "给相机配把螺丝刀",
+              "paragraphs": [
+                "11月，跳蛙推出了售价24.99美元的相机。掌机底部的接口藏在盖板下面，有颗螺丝固定。拿螺丝刀打开盖板，接好相机，再下载软件，左右两颗肩键就都能当快门了。",
+                "在《Photo Fracture》里，照片会散成一块块拼图。轻点眼睛图标，就能偷看一眼原图。《Photo Journalist》有八项采访任务，每项都列了要拍的东西。完成任务得到的徽章可以换成在LeapWorld里花的零用钱。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              10
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Just like Mum’s phone",
+              "paragraphs": [
+                "In 2011 French reviewer Sylvaine Cohen admitted to struggling with the download shop. She thought six- and seven-year-olds had a much easier time with the camera menu than adults. Romy, six and a half, liked swiping through pictures just as she could on her mother’s iPhone.",
+                "After hearing from families, LeapFrog moved the pet supplies into the rewards tab of Connect. The trip to LeapWorld was no longer necessary. On 30 September 2021 Connect itself came to an end for English and French Explorers. The last things a family had put on the machine stayed there."
+              ]
+            },
+            "ru": {
+              "heading": "Как у мамы в телефоне",
+              "paragraphs": [
+                "В 2011 году французская обозревательница Сильвен Коэн призналась, что с магазином загрузок ей пришлось повозиться. А в меню камеры, по её наблюдениям, дети шести-семи лет разбирались куда лучше взрослых. Роми, которой было шесть с половиной, понравилось листать пальцем фотографии, как на мамином айфоне.",
+                "Прислушавшись к пожеланиям семей, LeapFrog перенесла товары для зверьков в раздел наград программы Connect. Ходить за ними в LeapWorld больше не требовалось. 30 сентября 2021 года закрылась и сама Connect для английской и французской версий Explorer. Всё, что к этому дню успели загрузить на приставку, на ней и осталось."
+              ]
+            },
+            "es": {
+              "heading": "Como en el teléfono de mamá",
+              "paragraphs": [
+                "En 2011 la periodista francesa Sylvaine Cohen confesó que la tienda de descargas le había dado bastante trabajo. A su juicio, los niños de seis o siete años se manejaban mucho mejor que los adultos en el menú de la cámara. A Romy, de seis años y medio, le gustaba pasar las fotos con el dedo como en el iPhone de su madre.",
+                "Tras escuchar a las familias, LeapFrog trasladó los artículos para mascotas a la pestaña de premios de Connect. Ya no hacía falta ir a LeapWorld. El 30 de septiembre de 2021, Connect dejó de estar disponible para las Explorer en inglés y francés. En la consola quedó lo que la familia ya había descargado."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Igual ao celular da mãe",
+              "paragraphs": [
+                "Em 2011, a jornalista francesa Sylvaine Cohen admitiu que teve trabalho com a loja de aplicativos. Na avaliação dela, crianças de seis e sete anos mexiam no menu da câmera com muito mais facilidade que os adultos. Romy, de seis anos e meio, gostava de passar as fotos com o dedo como no iPhone da mãe.",
+                "Depois de ouvir as famílias, a LeapFrog transferiu os artigos para os bichinhos para a aba de prêmios do Connect. Não era mais preciso ir ao LeapWorld. Em 30 de setembro de 2021 o próprio Connect deixou de estar disponível para o Explorer em inglês e francês. Tudo o que a família já tinha baixado ficou no aparelho."
+              ]
+            },
+            "fr": {
+              "heading": "Comme sur le téléphone de maman",
+              "paragraphs": [
+                "En 2011, la journaliste française Sylvaine Cohen reconnaissait avoir peiné à se servir de la boutique de téléchargement. Elle trouvait les enfants de six ou sept ans bien plus à l’aise que les grands dans le menu de l’appareil photo. Romy, six ans et demi, aimait faire défiler les photos du doigt comme sur l’iPhone de sa mère.",
+                "À la suite des remarques des familles, LeapFrog a transféré les produits pour les animaux dans l’onglet des récompenses de Connect. Plus besoin de passer par LeapWorld. Le 30 septembre 2021, Connect a cessé à son tour d’être disponible pour les Explorer en anglais et en français. Le contenu déjà chargé est resté sur la console."
+              ]
+            },
+            "de": {
+              "heading": "Wie auf Mamas Handy",
+              "paragraphs": [
+                "2011 gab die französische Journalistin Sylvaine Cohen zu, dass sie mit dem Downloadshop zu kämpfen hatte. Im Kameramenü fanden sich Sechs- und Siebenjährige ihrer Erfahrung nach viel besser zurecht als Erwachsene. Die sechseinhalbjährige Romy wischte gern mit dem Finger durch die Fotos wie auf dem iPhone ihrer Mutter.",
+                "Nach Rückmeldungen von Familien verlegte LeapFrog den Tierbedarf in die Rubrik für Belohnungen in Connect. Der Ausflug nach LeapWorld entfiel. Am 30. September 2021 endete auch das Angebot von Connect für die englischen und französischen Explorer. Was die Familie bis dahin auf das Gerät geladen hatte, blieb dort."
+              ]
+            },
+            "ja": {
+              "heading": "お母さんの携帯みたい",
+              "paragraphs": [
+                "2011年、フランスで使い心地を紹介したシルヴェーヌ・コーエンは、ダウンロードの店で苦労したと打ち明けている。カメラのメニューも、6、7歳の子のほうが大人よりずっとうまく使いこなすという。6歳半のロミーは、お母さんのiPhoneのように指で写真を送れるのが楽しかった。",
+                "家族の声を聞いたリープフロッグは、ペット用品をConnectのごほうび欄に移した。もうLeapWorldまで出かける必要はない。2021年9月30日には英語版とフランス語版のExplorer向けにConnect自体の提供が終わった。それまでに転送したものは本体に残った。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "就像妈妈的手机",
+              "paragraphs": [
+                "2011年，法国记者西尔韦娜·科恩坦言，自己花了不少工夫才弄懂下载商店。至于相机菜单，在她看来，六七岁的孩子操作起来比大人熟练多了。六岁半的罗米喜欢用手指滑动照片，就像在妈妈的iPhone上一样。",
+                "听取家长意见后，跳蛙把宠物用品搬进了Connect的奖励栏。买东西不用再跑一趟LeapWorld了。2021年9月30日，英语和法语版Explorer的Connect服务也告结束。各家此前传进掌机里的内容都留了下来。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "zune",
@@ -9684,10 +10121,16 @@
       "image": "design-concepts/platform-stickers/zune.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://wiki.zune.moe/device/",
-        "https://archive.org/details/zune-hd-homebrew-gen-4",
-        "https://www.gamespot.com/articles/zune-hd-getting-3d-gaming-in-09/1100-6227679/",
-        "https://www.shacknews.com/article/61220/zune-hd-update-brings-six"
+        "https://news.microsoft.com/source/2009/09/15/microsoft-introduces-a-powerful-new-zune-media-player-pc-software-and-online-services",
+        "https://news.microsoft.com/source/2009/08/13/media-alert-zune-hd-available-for-pre-order-today/",
+        "https://download.microsoft.com/download/D/8/2/D82E47FD-1566-4E0A-B464-9E784B15AA2A/ZunePlayer/zunehd.pdf",
+        "https://web.archive.org/web/20120106195701/http://blogs.msdn.com:80/b/xna/archive/2009/09/15/xna-game-studio-3-1-zune-extensions.aspx",
+        "https://www.engadget.com/2009-09-16-microsoft-releases-xna-update-for-zune-hd-developers-multitouch.html",
+        "https://www.pocketgamer.com/interviews/babaroga-discusses-zune-hd-game-development-and-technical-superiority/",
+        "https://kotaku.com/new-zune-game-revue-coming-right-at-you-5402612",
+        "https://www.shacknews.com/article/61220/zune-hd-update-brings-six",
+        "https://zunation.wordpress.com/2010/05/18/zune-hd-app-showcase-audiosurf-tilt/",
+        "https://www.engadget.com/2009-11-13-iphone-version-of-audiosurf-put-on-hold-due-to-music-library-r.html"
       ],
       "specs": {
         "display": "480 × 272 OLED",
@@ -9696,38 +10139,445 @@
       },
       "copy": {
         "ru": {
-          "headline": "Музыкальный плеер с гоночной трассой",
-          "article": "В 2009 году Microsoft выпустила Zune HD с сенсорным OLED-экраном и графикой NVIDIA Tegra. Уже в ноябре в его магазине появились бесплатные игры, включая Project Gotham Racing: Ferrari Edition и Audiosurf Tilt. Последняя превращала композицию из музыкальной коллекции владельца в трассу, по которой нужно было двигаться, наклоняя плеер. Вместе с независимыми проектами на XNA эти игры открывали любопытную возможность: сама музыка, ради которой человек купил устройство, могла стать материалом для игры."
+          "headline": "Песня с крутыми поворотами",
+          "article": "Стоило перетащить любимую песню с компьютера на Zune HD, и у вас появлялась новая гоночная трасса. В ноябре 2009 года для плеера Microsoft вышла бесплатная игра Audiosurf Tilt. За несколько секунд она разбирала запись и прокладывала дорогу с подъёмами, поворотами и препятствиями. Поворачивая плеер, как руль, надо было собирать цветные блоки и объезжать кочки."
         },
         "en": {
-          "headline": "A music player with a race track",
-          "article": "Microsoft released the Zune HD in 2009 with an OLED touchscreen and NVIDIA Tegra graphics. That November, free games appeared in its marketplace, including Project Gotham Racing: Ferrari Edition and Audiosurf Tilt. The latter transformed a song from the player's own music collection into a course navigated by tilting the device. Alongside the independent projects made with XNA, these releases revealed a curious possibility: the music player itself could supply the material for the game."
+          "headline": "A song you could steer through",
+          "article": "Drag a favourite song onto the Zune HD and you had a new racetrack. In November 2009 Microsoft’s music player got a free game called Audiosurf Tilt. It spent a few seconds listening, then laid out the hills, bends and obstacles to match the recording. Tilt the player like a steering wheel to pick up coloured blocks and miss the bumps."
         },
         "es": {
-          "headline": "Un reproductor de música con pista de carreras",
-          "article": "Microsoft lanzó el Zune HD en 2009 con una pantalla táctil OLED y gráficos NVIDIA Tegra. En noviembre aparecieron juegos gratuitos en su marketplace, como Project Gotham Racing: Ferrari Edition y Audiosurf Tilt, que transformaba una canción de la propia colección de música del jugador en un recorrido que se navegaba inclinando el dispositivo. Junto a los proyectos independientes realizados con XNA, estos lanzamientos revelaron una curiosa posibilidad: el propio reproductor de música podría suministrar el material para el juego."
+          "headline": "Una canción al volante",
+          "article": "Bastaba arrastrar una canción favorita del ordenador al Zune HD para estrenar un circuito. En noviembre de 2009 llegó al reproductor de Microsoft un juego gratuito, Audiosurf Tilt. En unos segundos analizaba la grabación y trazaba una carretera con cuestas, curvas y obstáculos a su medida. Girando el reproductor como un volante había que recoger bloques de colores y esquivar baches."
         },
         "pt-BR": {
-          "headline": "Um tocador de música com pista de corrida",
-          "article": "A Microsoft lançou o Zune HD em 2009 com uma tela de toque OLED e gráficos NVIDIA Tegra. Em novembro, jogos gratuitos apareceram em seu marketplace, incluindo Project Gotham Racing: Ferrari Edition e Audiosurf Tilt. Este último transformava uma música da própria coleção de música do jogador em um percurso navegado inclinando o dispositivo. Ao lado dos projetos independentes feitos com XNA, esses lançamentos revelaram uma curiosa possibilidade: o próprio leitor de música poderia fornecer o material para o jogo."
+          "headline": "Uma música cheia de curvas",
+          "article": "Bastava arrastar uma música favorita do computador para o Zune HD para ganhar uma pista de corrida nova. Em novembro de 2009, o tocador de música da Microsoft recebeu o jogo gratuito Audiosurf Tilt. Em poucos segundos, o jogo analisava a gravação e criava uma estrada com subidas, curvas e obstáculos sob medida. Girando o aparelho como um volante, o jogador recolhia blocos coloridos e desviava das lombadas."
         },
         "fr": {
-          "headline": "Un baladeur avec un circuit de course",
-          "article": "Microsoft lance en 2009 le Zune HD avec un écran tactile OLED et des graphismes NVIDIA Tegra. En novembre, des jeux gratuits apparaissent sur son marketplace, dont Project Gotham Racing: Ferrari Edition et Audiosurf Tilt, qui transforme une chanson de la collection musicale du joueur en un parcours à parcourir en inclinant l'appareil. A côté des projets indépendants réalisés avec XNA, ces sorties révèlent une curieuse possibilité : le lecteur de musique lui-même pourrait fournir le matériel pour le jeu."
+          "headline": "Une chanson pleine de virages",
+          "article": "Il suffisait de faire glisser sa chanson préférée de l’ordinateur au Zune HD pour découvrir un nouveau circuit. En novembre 2009, le baladeur de Microsoft accueillait un jeu gratuit, Audiosurf Tilt. En quelques secondes, le jeu analysait l’enregistrement et traçait une route avec ses côtes, ses virages et ses obstacles. On tournait le baladeur comme un volant pour ramasser les blocs de couleur et éviter les bosses."
         },
         "de": {
-          "headline": "Ein Musikplayer mit Rennstrecke",
-          "article": "Microsoft brachte 2009 den Zune HD mit OLED-Touchscreen und NVIDIA Tegra-Grafik heraus. Im November erschienen auf seinem Marktplatz kostenlose Spiele wie Project Gotham Racing: Ferrari Edition und Audiosurf Tilt, bei dem ein Song aus der eigenen Musiksammlung in einen Kurs umgewandelt wird, der durch Neigen des Geräts navigiert wird. Neben den unabhängigen Projekten, die mit XNA erstellt wurden, zeigten diese Veröffentlichungen eine kuriose Möglichkeit: Der Musikplayer selbst könnte das Material für das Spiel liefern."
+          "headline": "Ein Lied mit vielen Kurven",
+          "article": "Wer ein Lieblingslied vom Computer auf den Zune HD zog, hatte eine neue Rennstrecke. Im November 2009 erschien für Microsofts Musikspieler das kostenlose Spiel Audiosurf Tilt. In wenigen Sekunden analysierte es die Aufnahme und legte dazu eine Straße mit Hügeln, Kurven und Hindernissen an. Mit dem Gerät als Lenkrad sammelte man bunte Blöcke ein und wich Bodenwellen aus."
         },
         "ja": {
-          "headline": "レースコースを備えた音楽プレーヤー",
-          "article": "Microsoftは2009年にOLEDタッチスクリーンとNVIDIA Tegraグラフィックスを備えたZune HDをリリースした。同年11月にはProject Gotham Racing: Ferrari EditionやAudiosurf Tiltなどのフリーゲームが市場に登場した。後者はプレイヤー自身の音楽コレクションの曲をデバイスを傾けることでナビゲートできるコースに変換した。XNAで作られた独立したプロジェクトと並行して、これらのリリースは、音楽プレーヤー自身がゲームのための素材を提供できるという興味深い可能性を明らかにした。"
+          "headline": "お気に入りの曲でハンドルを切る",
+          "article": "パソコンから好きな曲をZune HDにドラッグすれば、新しいコースが一つ増える。2009年11月、マイクロソフトの音楽プレーヤーに無料ゲーム『Audiosurf Tilt』が登場した。数秒で録音を分析し、曲に合わせて坂やカーブや障害物を配置する。プレーヤーをハンドルのように傾け、路面の出っ張りをよけながら色とりどりのブロックを拾っていく。"
         },
         "zh-CN": {
-          "headline": "音乐播放器里的赛道",
-          "article": "微软在2009年推出了Zune HD,配备了OLED触摸屏和NVIDIA Tegra 图形处理器。 同年11月,在其市场上出现了免费游戏,包括Project Gotham Racing: Ferrari Edition和Audiosurf Tilt,后者将玩家自己的音乐收藏中的歌曲转换成通过倾斜设备导航的赛道。 除了XNA独立项目,这些发布显示了一个有趣的可能性:音乐播放器本身可以为游戏提供材料。"
+          "headline": "一首歌里的急转弯",
+          "article": "从电脑上把喜欢的歌拖进Zune HD，就多了一条赛道。2009年11月，微软的音乐播放器迎来一款免费游戏《Audiosurf Tilt》。游戏花几秒钟分析录音，按曲子铺出一条有坡有弯、还有障碍物的路。把播放器当方向盘左右转动，就能收集彩色方块，绕过减速带。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Microsoft · Microsoft Introduces a Powerful New Zune Media Player, PC Software and Online Services · 2009-09-15",
+        "Microsoft · Media Alert: Zune HD Available for Pre-Order Today · 2009-08-13",
+        "Microsoft · Zune HD · 2009",
+        "Microsoft XNA Game Studio Team · XNA Game Studio 3.1 Zune Extensions · 2009-09-15",
+        "Engadget · Microsoft releases XNA update for Zune HD developers, multitouch drawing app created · 2009-09-16",
+        "Pocket Gamer · Babaroga discusses Zune HD game development and technical superiority · 2009-10-05",
+        "Kotaku · New Zune Game Revue, Coming Right At You · 2009-11-11",
+        "Shacknews · Zune HD Update Brings Six Free Games: Audiosurf, Project Gotham Racing, Checkers and More · 2009-11-12",
+        "Zunation · Zune HD App Showcase: Audiosurf Tilt · 2010-05-18",
+        "Engadget · iPhone version of Audiosurf put ‘on hold’ due to music library restrictions · 2009-11-13"
+      ],
+      "sourceTopics": {
+        "en": [
+          "US launch of Zune HD",
+          "OLED screen and TV dock",
+          "The Quickplay shortcut",
+          "The XNA team’s extensions",
+          "Elton Muuga’s drawing demo",
+          "Babaroga on Space Battle 2",
+          "Driving the Ferraris",
+          "Free games and a reader’s question",
+          "Turbo and Light Show",
+          "Fitterer on analysing the music"
+        ],
+        "ru": [
+          "Начало продаж Zune HD в США",
+          "OLED-экран и док-станция для ТВ",
+          "Как открывали Quickplay",
+          "Дополнение от команды XNA",
+          "Рисовалка Элтона Мууги",
+          "Babaroga о Space Battle 2",
+          "За рулём «Феррари»",
+          "Бесплатные игры и вопрос читателя",
+          "Режимы Turbo и Light Show",
+          "Фиттерер об анализе записи"
+        ],
+        "es": [
+          "Estreno del Zune HD en EE. UU.",
+          "Pantalla OLED y base para TV",
+          "El acceso directo a Quickplay",
+          "Extensiones del equipo de XNA",
+          "La demostración de dibujo de Elton Muuga",
+          "Babaroga habla de Space Battle 2",
+          "Al volante de los Ferrari",
+          "Juegos gratis y la duda de un lector",
+          "Modos Turbo y Light Show",
+          "Fitterer y el análisis de la música"
+        ],
+        "pt-BR": [
+          "Lançamento do Zune HD nos EUA",
+          "Tela OLED e base para TV",
+          "O atalho para o Quickplay",
+          "Extensões da equipe do XNA",
+          "A demonstração de desenho de Elton Muuga",
+          "Babaroga fala de Space Battle 2",
+          "Ao volante das Ferraris",
+          "Jogos grátis e a dúvida de um leitor",
+          "Modos Turbo e Light Show",
+          "Fitterer e a análise da música"
+        ],
+        "fr": [
+          "Lancement américain du Zune HD",
+          "Écran OLED et socle pour téléviseur",
+          "Raccourci vers Quickplay",
+          "Extensions de l’équipe XNA",
+          "Le dessin selon Elton Muuga",
+          "Babaroga raconte Space Battle 2",
+          "Au volant des Ferrari",
+          "Jeux gratuits et question d’un lecteur",
+          "Modes Turbo et Light Show",
+          "Fitterer et l’analyse musicale"
+        ],
+        "de": [
+          "US-Marktstart des Zune HD",
+          "OLED-Bildschirm und TV-Dock",
+          "Kurzer Weg zu Quickplay",
+          "Erweiterungen des XNA-Teams",
+          "Elton Muugas Zeichendemo",
+          "Babaroga über Space Battle 2",
+          "Am Steuer der Ferraris",
+          "Gratisspiele und eine Leserfrage",
+          "Turbo und Light Show",
+          "Fitterer über die Musikanalyse"
+        ],
+        "ja": [
+          "Zune HDの米国発売",
+          "有機EL画面とテレビ用ドック",
+          "Quickplayの呼び出し方",
+          "XNAチームの拡張機能",
+          "エルトン・ムーガの描画実演",
+          "ババロガが語る『Space Battle 2』",
+          "フェラーリの操作",
+          "無料ゲームと読者の疑問",
+          "TurboとLight Show",
+          "フィッテラーが語る曲の解析"
+        ],
+        "zh-CN": [
+          "Zune HD在美国上市",
+          "OLED屏幕与电视底座",
+          "调出Quickplay的手势",
+          "XNA团队的扩展包",
+          "埃尔顿·穆加的绘图演示",
+          "Babaroga谈《Space Battle 2》",
+          "驾驶法拉利",
+          "免费游戏与读者疑问",
+          "Turbo与Light Show模式",
+          "菲特勒谈音乐分析"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          3,
+          7,
+          8,
+          9
+        ],
+        "facts": [
+          1,
+          2,
+          4
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two sizes of screen",
+              "paragraphs": [
+                "On 15 September 2009 Microsoft put the Zune HD on sale in the US. The black 16 GB player was priced at $219.99 and the platinum 32 GB model at $289.99. Both had an NVIDIA Tegra chip behind a 3.3-inch OLED touchscreen. The screen had 480 by 272 pixels. For a film in 720p you put the player in a dock and watched on TV.",
+                "The little screen had its own shortcuts. Hold a finger on an album to add it to Quickplay. Tap the background of the home screen to bring it back. For games there was Zune Marketplace, accessible over Wi-Fi or through the PC software."
+              ]
+            },
+            "ru": {
+              "heading": "Два размера экрана",
+              "paragraphs": [
+                "15 сентября 2009 года Microsoft выпустила Zune HD в США. Чёрный плеер на 16 ГБ оценили в 219,99 доллара, модель платинового цвета на 32 ГБ — в 289,99. У обоих за сенсорным OLED-экраном с диагональю 3,3 дюйма стоял чип NVIDIA Tegra. На экране помещалось 480 на 272 точки. Чтобы посмотреть фильм в 720p, плеер ставили в док-станцию, подключённую к телевизору.",
+                "У маленького экрана были свои хитрости. Удержав палец на альбоме, можно было добавить его в меню Quickplay. Потом достаточно было коснуться фона на главном экране, и альбом опять под рукой. За играми ходили в Zune Marketplace по Wi-Fi или через программу на компьютере."
+              ]
+            },
+            "es": {
+              "heading": "Dos tamaños de pantalla",
+              "paragraphs": [
+                "Microsoft puso a la venta el Zune HD en Estados Unidos el 15 de septiembre de 2009. El modelo negro de 16 GB se anunció por 219,99 dólares y el de color platino de 32 GB por 289,99. Detrás de la pantalla táctil OLED de 3,3 pulgadas, ambos llevaban un chip NVIDIA Tegra. La pantalla tenía 480 por 272 píxeles. Para ver una película en 720p se colocaba el reproductor en una base conectada al televisor.",
+                "La pantalla pequeña tenía sus trucos. Al mantener el dedo sobre un álbum se podía añadir a Quickplay. Después bastaba tocar el fondo de la pantalla de inicio para tenerlo a mano. Los juegos se buscaban en Zune Marketplace, por wifi o desde el programa del ordenador."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois tamanhos de tela",
+              "paragraphs": [
+                "A Microsoft lançou o Zune HD nos Estados Unidos em 15 de setembro de 2009. O modelo preto de 16 GB tinha preço sugerido de US$ 219,99 e o de cor platina, de 32 GB, de US$ 289,99. Os dois traziam um chip NVIDIA Tegra atrás da tela OLED de 3,3 polegadas sensível ao toque. A tela tinha 480 por 272 pixels. Para assistir a um filme em 720p, era preciso encaixar o aparelho numa base ligada à TV.",
+                "A telinha tinha seus truques. Bastava segurar o dedo sobre um álbum para poder adicioná-lo ao Quickplay. Depois, um toque no fundo da tela inicial trazia o álbum de volta. Os jogos ficavam no Zune Marketplace, acessível por Wi-Fi ou pelo programa do computador."
+              ]
+            },
+            "fr": {
+              "heading": "Deux tailles d’écran",
+              "paragraphs": [
+                "Microsoft a mis le Zune HD en vente aux États-Unis le 15 septembre 2009. Le modèle noir de 16 Go était annoncé à 219,99 dollars, celui de 32 Go, couleur platine, à 289,99 dollars. Tous deux abritaient une puce NVIDIA Tegra derrière un écran tactile OLED de 3,3 pouces. Cet écran affichait 480 pixels sur 272. Pour voir un film en 720p, on posait le baladeur sur un socle relié au téléviseur.",
+                "Le petit écran avait ses astuces. En gardant le doigt sur un album, on pouvait l’ajouter au menu Quickplay. Il suffisait alors de toucher le fond de l’écran d’accueil pour le retrouver. Pour les jeux, direction le Zune Marketplace en Wi-Fi ou via le logiciel du PC."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Bildschirmgrößen",
+              "paragraphs": [
+                "Am 15. September 2009 brachte Microsoft den Zune HD in den USA in den Handel. Das schwarze Gerät mit 16 GB sollte 219,99 Dollar kosten, das platinfarbene Modell mit 32 GB 289,99 Dollar. Bei beiden saß ein NVIDIA-Tegra-Chip hinter einem 3,3 Zoll großen OLED-Touchscreen. Der zeigte 480 mal 272 Pixel. Für einen Film in 720p stellte man das Gerät in eine Dockingstation am Fernseher.",
+                "Der kleine Bildschirm hatte seine eigenen Tricks. Hielt man den Finger auf einem Album, konnte man es ins Quickplay-Menü aufnehmen. Dann genügte ein Tipp auf den Hintergrund des Startbildschirms, um es wiederzufinden. Spiele gab es im Zune Marketplace per WLAN oder über die PC-Software."
+              ]
+            },
+            "ja": {
+              "heading": "大小二つの画面",
+              "paragraphs": [
+                "マイクロソフトが米国でZune HDを発売したのは2009年9月15日。黒の16GBモデルは219.99ドル、プラチナ色の32GBモデルは289.99ドルという値付けだった。どちらも3.3インチの有機ELタッチパネルの奥にNVIDIA Tegraチップを搭載。画面は480×272画素で、720pの映画を見るときはテレビにつないだドックに本体を置いた。",
+                "小さな画面にも便利な使い方があった。アルバムを長押ししてQuickplayに登録しておけば、ホーム画面の背景に触れるだけで呼び出せた。ゲームはWi-Fiかパソコン用ソフトを通じてZune Marketplaceから入手した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一大一小两块屏幕",
+              "paragraphs": [
+                "微软于2009年9月15日在美国推出Zune HD。黑色16 GB版建议售价219.99美元，铂金色32 GB版289.99美元。两款的3.3英寸OLED触控屏后面都有一枚NVIDIA Tegra芯片。屏幕分辨率为480×272像素。想看720p的电影，就把播放器插在接了电视的底座上。",
+                "小屏幕也有自己的窍门。长按一张专辑就能把它加进Quickplay菜单，以后轻点主屏幕的背景就能把它调出来。要找游戏，可以通过Wi-Fi或电脑软件进入Zune Marketplace商店。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              6
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Shake to erase",
+              "paragraphs": [
+                "Babaroga’s Space Battle had reached earlier Zunes as part of a firmware update. For the HD launch the studio made Space Battle 2. Andreja Djokovic of Babaroga recalled adding races and giving players a chance to customise their ships.",
+                "On launch day Microsoft also released an add-on for XNA Game Studio 3.1. Programmers could now read finger movements and the accelerometer on the HD. By the next day Elton Muuga had shown what the two could do together. Draw with a fingertip. Shake the player to wipe the screen clean."
+              ]
+            },
+            "ru": {
+              "heading": "Встряхнуть, чтобы стереть",
+              "paragraphs": [
+                "На прежние модели Zune игра Space Battle от студии Babaroga попала вместе с обновлением прошивки. К появлению HD студия сделала Space Battle 2. Андрея Джокович из Babaroga рассказывал, что в продолжении появились гонки и возможность переделать свой корабль на собственный вкус.",
+                "В день начала продаж Microsoft выпустила и дополнение к XNA Game Studio 3.1. Теперь программисты могли следить за движениями пальцев по экрану HD и считывать показания акселерометра. Уже на следующий день Элтон Мууга показал, как это совместить. Он рисовал пальцем. Стоило встряхнуть плеер, и рисунок исчезал."
+              ]
+            },
+            "es": {
+              "heading": "Agitar para borrar",
+              "paragraphs": [
+                "Space Battle, del estudio Babaroga, había llegado a los Zune anteriores con una actualización del sistema. Para el estreno del HD, el estudio creó Space Battle 2. Andreja Djokovic, de Babaroga, contó que en la secuela habían añadido carreras y la posibilidad de personalizar las naves.",
+                "El mismo día del lanzamiento Microsoft publicó una extensión para XNA Game Studio 3.1. Los programadores ya podían seguir los movimientos de los dedos en la pantalla del HD y leer el acelerómetro. Al día siguiente Elton Muuga ya había mostrado cómo combinar las dos cosas. Dibujaba con la punta del dedo y al agitar el aparato se borraba el dibujo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Sacudir para apagar",
+              "paragraphs": [
+                "Space Battle, do estúdio Babaroga, já tinha chegado aos modelos anteriores do Zune numa atualização do sistema. Para a estreia do HD, o estúdio fez Space Battle 2. Andreja Djokovic, da Babaroga, contou que a sequência ganhou corridas e a opção de personalizar as naves.",
+                "No dia do lançamento, a Microsoft também liberou uma extensão para o XNA Game Studio 3.1. Os programadores podiam acompanhar o movimento dos dedos na tela do HD e ler os dados do acelerômetro. No dia seguinte, Elton Muuga já tinha mostrado como juntar as duas coisas. Desenhava com a ponta do dedo e sacudia o aparelho para apagar."
+              ]
+            },
+            "fr": {
+              "heading": "Secouer pour effacer",
+              "paragraphs": [
+                "Une mise à jour avait déjà apporté Space Battle, du studio Babaroga, aux précédents modèles de Zune. Pour le lancement du HD, le studio a réalisé Space Battle 2. Andreja Djokovic, de Babaroga, a raconté que cette suite ajoutait des courses et la possibilité de personnaliser son vaisseau.",
+                "Le jour de la sortie, Microsoft a aussi publié une extension pour XNA Game Studio 3.1. Les programmeurs pouvaient désormais suivre les doigts sur l’écran du HD et lire les données de l’accéléromètre. Dès le lendemain, Elton Muuga avait montré comment combiner les deux. Il dessinait du bout du doigt et secouait le baladeur pour tout effacer."
+              ]
+            },
+            "de": {
+              "heading": "Zum Löschen schütteln",
+              "paragraphs": [
+                "Das Spiel Space Battle von Babaroga war mit einem Firmwareupdate auf ältere Zune-Modelle gekommen. Zum Start des HD entwickelte das Studio Space Battle 2. Andreja Djokovic von Babaroga erzählte, dass im Nachfolger Rennen hinzukamen und man sich sein Raumschiff nach Wunsch gestalten konnte.",
+                "Am Verkaufstag veröffentlichte Microsoft auch eine Erweiterung für XNA Game Studio 3.1. Programmierer konnten jetzt Fingerbewegungen auf dem Bildschirm des HD verfolgen und den Beschleunigungssensor auslesen. Schon am nächsten Tag hatte Elton Muuga gezeigt, wie sich beides verbinden ließ. Er zeichnete mit der Fingerspitze und schüttelte das Gerät, um die Zeichnung zu löschen."
+              ]
+            },
+            "ja": {
+              "heading": "振って消す",
+              "paragraphs": [
+                "以前のZuneには、本体ソフトの更新でババロガ社の『Space Battle』が届いた。HDの発売に合わせて同社が作ったのが『Space Battle 2』。開発に携わったアンドレヤ・ジョコビッチによると、続編ではレースを加え、宇宙船も自分好みに変えられるようにした。",
+                "発売当日、マイクロソフトはXNA Game Studio 3.1用の拡張機能も公開した。画面に触れた指の動きやHDの加速度センサーの値をプログラムで読み取れる。翌日にはエルトン・ムーガが両方を組み合わせた実演を披露していた。指先で絵を描く。本体を振ると、きれいに消える。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "摇一摇就擦掉",
+              "paragraphs": [
+                "老款Zune的用户在一次固件更新中就收到了Babaroga工作室的《Space Battle》。为迎接HD上市，工作室又做了《Space Battle 2》。团队成员安德烈亚·焦科维奇介绍说，续作加了竞速关卡，还能按自己的喜好改装飞船。",
+                "上市当天，微软还发布了XNA Game Studio 3.1的扩展包。程序员可以跟踪手指在HD屏幕上的动作，读取加速度传感器的数据。到第二天，埃尔顿·穆加就已演示了怎么把两样用在一起。用手指作画，摇一摇播放器，画就擦干净了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Twelve Ferraris and a light show",
+              "paragraphs": [
+                "By 11 November Project Gotham Racing: Ferrari Edition and Audiosurf Tilt were both in the shop. Each cost a few seconds watching an ad at the start. The racing game offered twelve Ferraris for the streets of London, Tokyo and New York. Tilt to steer, touch the screen to accelerate or brake.",
+                "In Audiosurf the music set the pace. If a familiar song seemed too easy, there was Turbo. If all you wanted to do was listen, Light Show let the track run past in colour without a single block to collect."
+              ]
+            },
+            "ru": {
+              "heading": "Двенадцать «Феррари» и светомузыка",
+              "paragraphs": [
+                "К 11 ноября в магазине уже были Project Gotham Racing: Ferrari Edition и Audiosurf Tilt. Платой за каждую игру служили несколько секунд рекламы при запуске. В первой можно было гонять на двенадцати моделях «Феррари» по улицам Лондона, Токио и Нью-Йорка. Рулили наклоном корпуса, а газ и тормоз нажимали на экране.",
+                "В Audiosurf темп задавала музыка. Если знакомая песня давалась слишком легко, был режим Turbo. Если хотелось просто послушать, можно было включить Light Show. Цветная дорога неслась навстречу, а собирать блоки уже не требовалось."
+              ]
+            },
+            "es": {
+              "heading": "Doce Ferrari y un juego de luces",
+              "paragraphs": [
+                "El 11 de noviembre ya estaban en la tienda Project Gotham Racing: Ferrari Edition y Audiosurf Tilt. El precio de cada juego eran unos segundos de publicidad al abrirlo. En el primero había doce modelos de Ferrari para recorrer las calles de Londres, Tokio y Nueva York. Se giraba inclinando el aparato y se tocaba la pantalla para acelerar o frenar.",
+                "En Audiosurf la música marcaba el ritmo. Si una canción conocida resultaba demasiado fácil, quedaba el modo Turbo. Para quien solo quería escuchar, en Light Show pasaba la pista a todo color sin tener que recoger un solo bloque."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Doze Ferraris e um show de luzes",
+              "paragraphs": [
+                "Em 11 de novembro já estavam na loja Project Gotham Racing: Ferrari Edition e Audiosurf Tilt. O preço de cada jogo eram alguns segundos de propaganda na abertura. No primeiro, havia doze modelos de Ferrari para correr pelas ruas de Londres, Tóquio e Nova York. O jogador inclinava o aparelho para fazer as curvas e tocava na tela para acelerar ou frear.",
+                "Em Audiosurf a música ditava o ritmo. Se uma canção conhecida ficasse fácil demais, havia o modo Turbo. Para quem só queria escutar, o modo Light Show deixava a pista passar em cores, sem a obrigação de pegar um único bloco."
+              ]
+            },
+            "fr": {
+              "heading": "Douze Ferrari et un jeu de lumière",
+              "paragraphs": [
+                "Le 11 novembre, Project Gotham Racing: Ferrari Edition et Audiosurf Tilt figuraient déjà en boutique. Chaque jeu coûtait quelques secondes de publicité au démarrage. Le premier proposait douze modèles de Ferrari pour sillonner Londres, Tokyo et New York. On inclinait le baladeur pour tourner et on touchait l’écran pour accélérer ou freiner.",
+                "Dans Audiosurf, la musique donnait le rythme. Si un air familier devenait trop facile, il restait le mode Turbo. Pour le seul plaisir d’écouter, le mode Light Show faisait défiler la piste en couleurs sans le moindre bloc à ramasser."
+              ]
+            },
+            "de": {
+              "heading": "Zwölf Ferraris und eine Lichtschau",
+              "paragraphs": [
+                "Am 11. November standen Project Gotham Racing: Ferrari Edition und Audiosurf Tilt bereits im Zune Marketplace bereit. Beide kosteten ein paar Sekunden Werbung beim Start. Für die Fahrten durch London, Tokio und New York bot das Rennspiel zwölf Ferrari-Modelle. Gelenkt wurde durch Neigen, Gas und Bremse lagen auf dem Bildschirm.",
+                "In Audiosurf gab die Musik das Tempo vor. War ein vertrautes Lied zu leicht geworden, gab es den Turbo-Modus. Wer nur zuhören wollte, ließ im Modus Light Show die bunte Strecke an sich vorbeiziehen, ohne einen einzigen Block einsammeln zu müssen."
+              ]
+            },
+            "ja": {
+              "heading": "12台のフェラーリと光のショー",
+              "paragraphs": [
+                "11月11日にはすでに『Project Gotham Racing: Ferrari Edition』と『Audiosurf Tilt』が店に並んでいた。どちらも代金代わりに起動時の短い広告を見る。前者では12車種のフェラーリでロンドン、東京、ニューヨークの街を走れた。傾けてハンドルを切り、アクセルとブレーキは画面に触れて操作した。",
+                "『Audiosurf』では曲が速さを決めた。慣れた曲が簡単すぎたらTurboモードがある。聴くだけならLight Showモードで、ブロックを一つも拾わずにカラフルなコースが流れていくのを眺めていられた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "十二款法拉利和一场灯光秀",
+              "paragraphs": [
+                "到11月11日，《Project Gotham Racing: Ferrari Edition》和《Audiosurf Tilt》都已在商店上架。玩这两款游戏的代价是启动时看几秒钟广告。前者有十二款法拉利，能在伦敦、东京和纽约的街头飞驰。倾斜机身转向，点屏幕加速或刹车。",
+                "《Audiosurf》的快慢取决于音乐。熟悉的歌跑起来太容易，就换到Turbo模式。如果只想听歌，Light Show模式能让人看着彩色赛道飞驰而过，一个方块也不用捡。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              8
+            ],
+            [
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A question from a reader",
+              "paragraphs": [
+                "On 12 November a Shacknews reader asked for an iPhone version. Another, writing as garrarg, wondered whether an iPhone app could even get at the music inside a file.",
+                "In an interview published the next day, creator Dylan Fitterer explained the snag. An iPhone app at the time could ask for a song to be played. It couldn’t read the data it needed to plot a course and place the obstacles. Microsoft had no exclusive deal. The trick was getting to hear the song before the player did."
+              ]
+            },
+            "ru": {
+              "heading": "Вопрос от читателя",
+              "paragraphs": [
+                "12 ноября читатель сайта Shacknews попросил такую же игру для айфона. Другой читатель под именем garrarg засомневался, может ли программа на айфоне вообще добраться до самой записи внутри файла.",
+                "В интервью, вышедшем на следующий день, создатель игры Дилан Фиттерер объяснил, в чём загвоздка. Тогда приложение на айфоне могло попросить плеер включить песню. Прочитать данные, чтобы проложить дорогу и расставить препятствия, оно не могло. Договора об исключительных правах у Microsoft не было. Весь фокус состоял в том, чтобы дать игре послушать песню раньше игрока."
+              ]
+            },
+            "es": {
+              "heading": "La pregunta de un lector",
+              "paragraphs": [
+                "El 12 de noviembre un lector de Shacknews pidió una versión para iPhone. Otro, que firmaba como garrarg, se preguntó si una aplicación de iPhone podía siquiera acceder a la grabación dentro del archivo.",
+                "En una entrevista publicada al día siguiente, el creador del juego, Dylan Fitterer, explicó el problema. Por entonces una aplicación de iPhone podía pedir que se reprodujera una canción. No podía leer los datos necesarios para trazar el circuito y colocar los obstáculos. Microsoft no tenía ningún acuerdo de exclusividad. El truco consistía en que el juego pudiera oír la canción antes que el jugador."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A dúvida de um leitor",
+              "paragraphs": [
+                "Em 12 de novembro, um leitor do site Shacknews pediu uma versão para iPhone. Outro, que assinava como garrarg, perguntou se um aplicativo de iPhone conseguiria sequer acessar a gravação dentro do arquivo.",
+                "Em entrevista publicada no dia seguinte, o criador do jogo, Dylan Fitterer, explicou o impasse. Na época, um aplicativo de iPhone podia pedir que uma música tocasse. Não conseguia ler os dados necessários para traçar a pista e distribuir os obstáculos. A Microsoft não tinha acordo de exclusividade. O segredo era deixar o jogo ouvir a música antes do jogador."
+              ]
+            },
+            "fr": {
+              "heading": "La question d’un lecteur",
+              "paragraphs": [
+                "Le 12 novembre, un lecteur de Shacknews réclamait une version pour iPhone. Un autre, sous le pseudonyme garrarg, se demandait si une application sur iPhone pouvait seulement avoir accès à l’enregistrement contenu dans le fichier.",
+                "Dans un entretien publié le lendemain, le créateur du jeu, Dylan Fitterer, expliquait la difficulté. À l’époque, une application sur iPhone pouvait demander la lecture d’une chanson. Elle n’avait pas accès aux données nécessaires pour tracer le circuit et placer les obstacles. Microsoft n’avait signé aucun accord d’exclusivité. Toute l’astuce était de faire écouter la chanson au jeu avant le joueur."
+              ]
+            },
+            "de": {
+              "heading": "Die Frage eines Lesers",
+              "paragraphs": [
+                "Am 12. November wünschte sich ein Leser von Shacknews eine iPhone-Version. Ein anderer mit dem Namen garrarg fragte sich, ob eine iPhone-App überhaupt an die Aufnahme in der Musikdatei herankam.",
+                "In einem am nächsten Tag veröffentlichten Interview erklärte der Erfinder des Spiels, Dylan Fitterer, wo es hakte. Eine iPhone-App konnte damals ein Lied abspielen lassen. Sie konnte die Daten aber nicht auslesen, die sie für die Strecke und die Verteilung der Hindernisse brauchte. Mit Microsoft gab es keinen Exklusivvertrag. Der Trick war, dass das Spiel das Lied vor dem Spieler zu hören bekam."
+              ]
+            },
+            "ja": {
+              "heading": "読者の疑問",
+              "paragraphs": [
+                "11月12日、ニュースサイトShacknewsの読者がiPhone版を望む声を寄せた。別の読者garrargは、そもそもiPhoneのアプリから音楽ファイルの中身を読めるのかと疑問を呈した。",
+                "翌日に掲載されたインタビューで、作者のディラン・フィッテラーが難所を語っている。当時のiPhoneアプリには曲の再生を頼むことはできても、コースを作り障害物を並べるためのデータは読めなかった。マイクロソフトとの独占契約はなかった。肝心なのは、遊ぶ人より先にゲームに曲を聴かせることだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一位读者的疑问",
+              "paragraphs": [
+                "11月12日，Shacknews网站的一位读者想要个iPhone版。另一位署名garrarg的读者提出疑问，iPhone上的应用能读到音乐文件里面的录音数据吗？",
+                "在第二天刊出的采访中，游戏作者迪伦·菲特勒说出了难处。当时，iPhone应用可以请系统播放一首歌，却读不到铺设赛道和摆放障碍物所需的数据。他跟微软并没有签独家协议。关键是得让游戏赶在玩家前头听到这首歌。"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

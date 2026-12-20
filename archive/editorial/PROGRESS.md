@@ -133,3 +133,7 @@ The new exhibits trace a documented edge in Canabalt, the difference between Nok
 ## 2026-12-20 · 11:35 UTC · Two players and a page of tiny print
 
 Kept two routes distinct. Armanto’s recollection, a Java input rule, the Siemens camera experiment and tabletop hockey explain how games felt in the hand. A scanned order form, Japanese puzzle service and Korean billing release show how games reached a phone. Verified both complete itineraries and all ten language sets. This is a source checkpoint.
+
+## 2026-12-20 · 11:37 UTC · Names on a calculator, tracks on a music player
+
+Followed the Word Ace designer’s recollection and compared the first Palm Pre’s launch and manual. Added the route into LeapWorld, two separate releases named 2048.tns and Audiosurf Tilt for Zune HD. All four reviewed with their language and source records. Checked the source export, publication and a new signed catalogue still pending.

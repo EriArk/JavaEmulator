@@ -9136,8 +9136,20 @@
       "image": "design-concepts/platform-stickers/nspire.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://education.ti.com/en/products/calculators/graphing-calculators/ti-nspire-cx-ii-cas",
-        "https://www.ticalc.org/pub/nspire/lua/games/"
+        "https://www.ticalc.org/archives/files/fileinfo/459/45965.html",
+        "https://www.ticalc.org/archives/files/fileinfo/459/45969.html",
+        "https://education.ti.com/en/about/timeline",
+        "https://www.ti.com/about-ti/newsroom/news-releases/2011/2011-03-10-texas-instruments-introduces-interactive-tools-for-science-and-math-classrooms.html",
+        "https://ticalc.org/archives/news/articles/14/147/147339.html",
+        "https://www.ticalc.org/archives/news/articles/14/147/147404.html",
+        "https://education.ti.com/-/media/70F2A286DA444235A43B479FDF89D20B#page=20",
+        "https://education.ti.com/en/resources/lua-scripting",
+        "https://www.ticalc.org/archives/files/fileinfo/477/47771.html",
+        "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2019/2019-03-07-texas-instruments-unveils-the-new-and-improved-ti-nspire-cx-ii-line-of-graphing-calculators",
+        "https://www.datamath.org/Graphing/NSpire_CXII_CAS.htm",
+        "https://education.ti.com/-/media/8AB48F7116BE41FFBA84DA8BDD7E0C1D#page=33",
+        "https://www.sunburysc.vic.edu.au/assets/uploads/2019/11/SC_VCE-Maths-2020-CAS-Calculator-Advice.pdf",
+        "https://education.ti.com/-/media/116B50C0002E43E19348765F1A3B8B54#page=10"
       ],
       "specs": {
         "display": "320 × 240 px",
@@ -9146,38 +9158,557 @@
       },
       "copy": {
         "en": {
-          "headline": "A game in a math document",
-          "article": "On a TI-Nspire CX II CAS, a document can hold a graph, an algebra problem or a game. Its color display has room for a board and scores, while a thumb on the touchpad moves between squares. Authors used the built-in Lua environment to fit graphics and controls into an ordinary calculator document. A student could send that file over USB, open My Documents and play using the same keys they used in class."
+          "headline": "Two puzzles called 2048.tns",
+          "article": "In 2014 two authors sent the calculator archive ticalc.org different games with exactly the same filename. Bryan Becar’s 2048.tns came with a warning. A high score would stick only if the player remembered to save the whole document. Osias Hernandez’s 2048.tns offered a choice of two games. In one of them a tile marked X refused to merge with anything."
         },
         "ru": {
-          "headline": "Игра в документе по математике",
-          "article": "На TI-Nspire CX II CAS в одном документе мог оказаться график, пример по алгебре или игра. Авторы рисовали поле и считали очки на Lua. Документ передавали по USB, открывали через «Мои документы» и двигали фишки теми же клавишами, которыми решали задачи на уроке."
+          "headline": "Две игры с именем 2048.tns",
+          "article": "В 2014 году в архиве программ для калькуляторов ticalc.org появились две разные игры с одним именем файла. К своей 2048.tns Брайан Бекар приложил предупреждение. Чтобы рекорд остался в памяти, нужно сохранить документ целиком. А в 2048.tns Осиаса Эрнандеса можно было выбрать один из двух вариантов игры. В одном из них плитка с буквой X ни с чем не складывалась."
         },
         "es": {
-          "headline": "Un juego entre los apuntes",
-          "article": "En la TI-Nspire CX II CAS un documento podía contener una gráfica o un juego escrito en Lua. Se enviaba por USB y se abría desde Mis documentos. Las mismas teclas de clase servían para mover las fichas en el tablero."
+          "headline": "Dos juegos llamados 2048.tns",
+          "article": "En 2014 el archivo de programas para calculadoras ticalc.org recibió dos juegos distintos con exactamente el mismo nombre de archivo. Bryan Becar adjuntó una advertencia a su 2048.tns. Para conservar el récord había que guardar el documento entero. El 2048.tns de Osias Hernandez daba a elegir entre dos modos de juego. En uno de ellos, una ficha marcada con una X no se combinaba con ninguna otra."
         },
         "pt-BR": {
-          "headline": "Um jogo no caderno de matemática",
-          "article": "Na TI-Nspire CX II CAS, um documento podia guardar um gráfico ou um jogo em Lua. O aluno transferia o arquivo por USB, abria a pasta de documentos e movia as peças com as mesmas teclas usadas nas aulas."
+          "headline": "Dois jogos chamados 2048.tns",
+          "article": "Em 2014, o acervo de programas para calculadoras ticalc.org recebeu dois jogos diferentes com o mesmo nome de arquivo. Bryan Becar mandou um aviso junto com seu 2048.tns. Para manter o recorde era preciso salvar o documento inteiro. O 2048.tns de Osias Hernandez oferecia dois modos de jogo. Num deles, uma peça marcada com X não se juntava a nenhuma outra."
         },
         "fr": {
-          "headline": "Un jeu dans un devoir de maths",
-          "article": "Sur la TI-Nspire CX II CAS, un document pouvait contenir une courbe ou un jeu écrit en Lua. Une fois le fichier transféré par USB, on ouvrait le dossier des documents et on déplaçait les pièces avec les touches utilisées en classe."
+          "headline": "Deux jeux nommés 2048.tns",
+          "article": "En 2014, les archives de programmes pour calculatrices ticalc.org reçurent deux jeux différents sous un nom de fichier identique. Bryan Becar joignit un avertissement à son 2048.tns. Pour conserver son record, il fallait penser à enregistrer le document entier. Le 2048.tns d’Osias Hernandez proposait deux modes de jeu. Dans l’un d’eux, une tuile marquée d’un X refusait de fusionner avec les autres."
         },
         "de": {
-          "headline": "Ein Spiel im Matheheft",
-          "article": "Ein Dokument auf dem TI-Nspire CX II CAS konnte eine Kurve oder ein Lua-Spiel enthalten. Nach der Übertragung per USB öffnete man die Datei im Dokumentenordner. Über das Touchpad und die Tasten des Rechners ließen sich die Spielfiguren bewegen."
+          "headline": "Zwei Spiele namens 2048.tns",
+          "article": "2014 gingen beim Taschenrechnerarchiv ticalc.org zwei verschiedene Spiele mit genau demselben Dateinamen ein. Bryan Becar legte seinem 2048.tns einen Hinweis bei. Damit der Rekord erhalten blieb, musste man das ganze Dokument speichern. Osias Hernandez bot in seinem 2048.tns zwei Spielarten zur Wahl. In einer davon weigerte sich ein Stein mit einem X, mit anderen Steinen zu verschmelzen."
         },
         "ja": {
-          "headline": "数学の文書で遊ぶ",
-          "article": "TI-Nspire CX II CAS の文書には、グラフのほかに Lua で書かれたゲームも保存できた。USB で転送し、文書一覧から開けば、授業で使うキーとタッチパッドで駒を動かせた。"
+          "headline": "2048.tnsという名の二つのゲーム",
+          "article": "2014年、電卓用プログラムの保管サイトticalc.orgに、ファイル名がまったく同じ二つのゲームが届いた。ブライアン・ベカーの2048.tnsには注意書きがあった。最高得点を残すには文書全体を保存すること。オシアス・エルナンデスの2048.tnsでは二通りの遊び方を選べた。その一方には何とも合体しないX印のタイルが登場した。"
         },
         "zh-CN": {
-          "headline": "数学文档里的游戏",
-          "article": "在 TI-Nspire CX II CAS 上，一份文档既可以保存函数图像，也可以装下用 Lua 编写的游戏。通过 USB 把它传到计算器，在文档列表里打开，就能用上课时的按键和触控板移动棋子。"
+          "headline": "两款游戏都叫2048.tns",
+          "article": "2014年，计算器程序网站ticalc.org收到了两款不同的游戏，文件名却一模一样。布赖恩·贝卡尔在自己的2048.tns旁附了条提醒，想保住最高分，得记得把整份文档存下来。奥西亚斯·埃尔南德斯的2048.tns有两种玩法。其中一种多了一块标着X的方块，碰上谁都不能合并。"
         }
-      }
+      },
+      "sourceLabels": [
+        "ticalc.org · 2048 - Tile Puzzle Game · 2014-04-20",
+        "ticalc.org · 2048: Classic and X-Tile · 2014-08-06",
+        "Texas Instruments · Timeline",
+        "Texas Instruments · Texas Instruments Introduces Interactive Tools for Science and Math Classrooms · 2011-03-10",
+        "ticalc.org · Lua Programming Environment on the TI-Nspire Found · 2011-04-17",
+        "ticalc.org · Statement from TI about Lua Scripting · 2011-06-02",
+        "Texas Instruments · TI-Nspire Technology Version 3.2 Release Notes",
+        "Texas Instruments · Lua Scripting",
+        "ticalc.org · classical snake · 2022-05-08",
+        "Texas Instruments · Texas Instruments unveils the new and improved TI-Nspire CX II line of graphing calculators · 2019-03-07",
+        "Datamath Calculator Museum · Texas Instruments TI-Nspire CX II CAS · 2020-07-29",
+        "Texas Instruments · TI-Nspire CX II Handhelds Guidebook · 2019",
+        "Sunbury College · VCE Maths CAS Calculators 2020",
+        "Texas Instruments · TI-Nspire CX II Connect · 2023"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Bryan Becar on saving 2048",
+          "Hernandez’s X-Tile and a player’s review",
+          "Three generations of TI-Nspire",
+          "Morstein’s chemistry class",
+          "Programmers discover Lua",
+          "A note from Dave Santucci",
+          "The editor in version 3.2",
+          "Lua inside a TNS document",
+          "Stranz’s snake and its code",
+          "The US announcement in March 2019",
+          "Inside a CX II CAS",
+          "Algebra and the touchpad",
+          "Sunbury College’s shopping list",
+          "How Connect handles duplicate names"
+        ],
+        "ru": [
+          "Брайан Бекар о сохранении в 2048",
+          "Режим X-Tile Эрнандеса и отзыв игрока",
+          "Три поколения TI-Nspire",
+          "Урок химии у Морстина",
+          "Программисты находят Lua",
+          "Письмо Дейва Сантуччи",
+          "Редактор в версии 3.2",
+          "Lua внутри документа TNS",
+          "Змейка Штранца и её код",
+          "Анонс в США в марте 2019 года",
+          "Что внутри CX II CAS",
+          "Алгебра и сенсорная панель",
+          "Список покупок колледжа Санбери",
+          "Как Connect различает одинаковые имена"
+        ],
+        "es": [
+          "Bryan Becar y el guardado en 2048",
+          "El modo X-Tile de Hernandez y la reseña de un jugador",
+          "Tres generaciones de TI-Nspire",
+          "La clase de química de Morstein",
+          "Los programadores descubren Lua",
+          "El mensaje de Dave Santucci",
+          "El editor de la versión 3.2",
+          "Lua en un documento TNS",
+          "La serpiente de Stranz y su código",
+          "El anuncio en EE. UU. en marzo de 2019",
+          "El interior de la CX II CAS",
+          "Álgebra y panel táctil",
+          "La lista de compras de Sunbury College",
+          "Nombres repetidos en Connect"
+        ],
+        "pt-BR": [
+          "Bryan Becar e como salvar em 2048",
+          "O modo X-Tile de Hernandez e a opinião de um jogador",
+          "Três gerações da TI-Nspire",
+          "A aula de química de Morstein",
+          "Programadores descobrem Lua",
+          "A mensagem de Dave Santucci",
+          "O editor da versão 3.2",
+          "Lua em um documento TNS",
+          "A cobra de Stranz e seu código",
+          "O anúncio nos EUA em março de 2019",
+          "Por dentro da CX II CAS",
+          "Álgebra e touchpad",
+          "A lista de compras do Sunbury College",
+          "Nomes repetidos no Connect"
+        ],
+        "fr": [
+          "Bryan Becar et la sauvegarde de 2048",
+          "Le mode X-Tile d’Hernandez et l’avis d’un joueur",
+          "Trois générations de TI-Nspire",
+          "Le cours de chimie de Morstein",
+          "Les programmeurs découvrent Lua",
+          "Le message de Dave Santucci",
+          "L’éditeur de la version 3.2",
+          "Lua dans un document TNS",
+          "Le serpent de Stranz et son code",
+          "L’annonce américaine de mars 2019",
+          "À l’intérieur de la CX II CAS",
+          "Calcul formel et pavé tactile",
+          "La liste de fournitures du Sunbury College",
+          "Les noms en double dans Connect"
+        ],
+        "de": [
+          "Bryan Becar über das Speichern in 2048",
+          "X-Tile von Hernandez im Spielertest",
+          "Drei Generationen des TI-Nspire",
+          "Chemieunterricht bei Morstein",
+          "Programmierer entdecken Lua",
+          "Nachricht von Dave Santucci",
+          "Der Editor in Version 3.2",
+          "Lua in einem TNS-Dokument",
+          "Die Schlange von Stranz im Quelltext",
+          "US-Ankündigung im März 2019",
+          "Im Inneren des CX II CAS",
+          "Algebra und Touchpad",
+          "Die Einkaufsliste des Sunbury College",
+          "Doppelte Dateinamen in Connect"
+        ],
+        "ja": [
+          "ブライアン・ベカー版『2048』の保存方法",
+          "エルナンデス版のX-Tileと感想",
+          "TI-Nspireの三世代",
+          "モースティーンの化学の授業",
+          "プログラマーが見つけたLua",
+          "デイブ・サントゥッチの手紙",
+          "3.2版のエディター",
+          "TNS文書の中のLua",
+          "シュトランツのヘビとプログラム",
+          "2019年3月の米国発表",
+          "CX II CASの内部",
+          "数式処理とタッチパッド",
+          "サンベリー・カレッジの購入案内",
+          "Connectで同名ファイルを扱う方法"
+        ],
+        "zh-CN": [
+          "贝卡尔版《2048》的存档方法",
+          "埃尔南德斯的X-Tile模式与玩家短评",
+          "三代TI-Nspire",
+          "莫斯廷的化学课",
+          "程序员发现Lua",
+          "戴夫·桑图奇的来信",
+          "3.2版的编辑器",
+          "TNS文档里的Lua",
+          "施特兰茨的贪吃蛇与代码",
+          "2019年3月在美国发布的消息",
+          "拆开CX II CAS",
+          "符号运算和触控板",
+          "森伯里学院的采购清单",
+          "Connect如何处理重名文件"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          8
+        ],
+        "facts": [
+          3,
+          8,
+          10,
+          11,
+          12,
+          14
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A chemistry lab on a page",
+              "paragraphs": [
+                "In 2007 the first TI-Nspire let students keep different views of a problem on one screen and save their work. A graph and a set of measurements could travel together. In 2011 the CX and CX CAS added a backlit color display.",
+                "Todd Morstein, a chemistry teacher in Kalispell, Montana, described the routine to Texas Instruments. Each week his students collected data with calculators and Vernier instruments. They might record temperature or electrical conductivity. Back in the classroom they examined the same experiment in numbers and graphs."
+              ]
+            },
+            "ru": {
+              "heading": "Химическая лаборатория на странице",
+              "paragraphs": [
+                "Первый TI-Nspire вышел в 2007 году. Школьник мог рассмотреть задачу на одном экране с разных сторон и сохранить работу. Вместе с результатами измерений можно было унести с собой и график. В 2011 году у моделей CX и CX CAS появился цветной экран с подсветкой.",
+                "Тодд Морстин, учитель химии из города Калиспелл в штате Монтана, рассказал компании Texas Instruments о своих уроках. Каждую неделю его ученики шли в лабораторию с калькуляторами и приборами Vernier. Там они измеряли, например, температуру или электропроводность. Вернувшись в класс, разбирали один и тот же опыт в числах и на графиках."
+              ]
+            },
+            "es": {
+              "heading": "Un laboratorio de química en una página",
+              "paragraphs": [
+                "En 2007 la primera TI-Nspire permitía a los alumnos ver un mismo problema de distintas formas en una sola pantalla y guardar el trabajo. Podían llevarse las mediciones junto con su gráfica. En 2011 las CX y CX CAS estrenaron una pantalla en color con iluminación de fondo.",
+                "Todd Morstein, profesor de química en Kalispell, Montana, contó a Texas Instruments cómo eran sus clases. Todas las semanas sus alumnos recogían datos con las calculadoras y los instrumentos de Vernier. Medían, por ejemplo, la temperatura o la conductividad eléctrica. De vuelta al aula, examinaban el mismo experimento en cifras y gráficas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um laboratório de química numa página",
+              "paragraphs": [
+                "Em 2007, a primeira TI-Nspire permitia aos alunos ver um problema de várias formas numa mesma tela e salvar o trabalho. Dava para levar as medições junto com o gráfico. Em 2011 os modelos CX e CX CAS ganharam tela colorida com iluminação de fundo.",
+                "Todd Morstein, professor de química em Kalispell, no estado de Montana, contou à Texas Instruments como eram suas aulas. Toda semana os alunos coletavam dados com as calculadoras e os instrumentos da Vernier. Mediam, por exemplo, a temperatura ou a condutividade elétrica. De volta à sala, analisavam o mesmo experimento em números e gráficos."
+              ]
+            },
+            "fr": {
+              "heading": "Un laboratoire de chimie sur une page",
+              "paragraphs": [
+                "En 2007, la première TI-Nspire permettait aux élèves d’afficher plusieurs représentations d’un même problème sur un écran et d’enregistrer leur travail. Ils pouvaient emporter les mesures avec leur graphique. En 2011 les modèles CX et CX CAS se dotèrent d’un écran couleur rétroéclairé.",
+                "Todd Morstein, professeur de chimie à Kalispell dans le Montana, raconta à Texas Instruments le déroulement de ses cours. Chaque semaine, ses élèves recueillaient des données à l’aide de calculatrices et d’instruments Vernier. Ils mesuraient par exemple la température ou la conductivité électrique. De retour en classe, ils examinaient la même expérience en chiffres et en graphiques."
+              ]
+            },
+            "de": {
+              "heading": "Ein Chemielabor auf einer Seite",
+              "paragraphs": [
+                "2007 konnten Schüler auf dem ersten TI-Nspire verschiedene Darstellungen einer Aufgabe auf einem Bildschirm sehen und ihre Arbeit speichern. Zusammen mit den Messwerten ließ sich das passende Diagramm mitnehmen. 2011 bekamen die Modelle CX und CX CAS ein beleuchtetes Farbdisplay.",
+                "Todd Morstein, Chemielehrer in Kalispell im US-Bundesstaat Montana, berichtete Texas Instruments aus seinem Unterricht. Jede Woche sammelten seine Schüler mit den Taschenrechnern und Geräten von Vernier Messwerte. Sie maßen etwa die Temperatur oder die elektrische Leitfähigkeit. Zurück im Klassenzimmer untersuchten sie denselben Versuch anhand von Zahlen und Diagrammen."
+              ]
+            },
+            "ja": {
+              "heading": "一ページに収まる化学実験室",
+              "paragraphs": [
+                "2007年に登場した初代TI-Nspireは、一つの問題を複数の形で同じ画面に表示し、作業の結果を保存できた。測定値とグラフを一緒に持ち帰れる。2011年にはCXとCX CASがバックライト付きのカラー画面を備えた。",
+                "米国モンタナ州カリスペルの化学教師トッド・モースティーンは、授業の様子をテキサス・インスツルメンツ（TI）に語っている。毎週、生徒たちは電卓とVernierの機器で、例えば温度や電気伝導率を測った。教室に戻ると、同じ実験の結果を数値とグラフの両方で検討した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一页纸上的化学实验室",
+              "paragraphs": [
+                "2007年问世的第一代TI-Nspire，能在一块屏幕上用不同方式呈现同一道题，还能把做过的工作保存下来。实验测得的数据和画好的图可以一起带走。2011年，CX和CX CAS有了带背光的彩色屏幕。",
+                "美国蒙大拿州卡利斯佩尔的化学教师托德·莫斯廷向德州仪器介绍了自己的课堂。每周，学生都要用计算器和Vernier的仪器采集数据，例如测量温度或电导率。回到教室，再用数字和图表分析同一次实验。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5,
+              6,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "An unexpected language",
+              "paragraphs": [
+                "On 17 April 2011 Astrid reported on ticalc.org that programmers had found support for a language called Lua in version 3.0 of the calculator system. The archive created a section for it. On 2 June the site posted a message from TI’s Dave Santucci pointing readers to tools and inviting comments.",
+                "At first the authors had to write their scripts in a separate editor. Version 3.2 put one in the teacher and student software on computers. The script could occupy a page of an ordinary TNS document. The calculator ran it. The same mechanism served a science simulation or a game."
+              ]
+            },
+            "ru": {
+              "heading": "Неожиданный язык",
+              "paragraphs": [
+                "17 апреля 2011 года на сайте ticalc.org появилась заметка Астрид. Программисты обнаружили в системе калькулятора версии 3.0 поддержку языка Lua. В архиве ему отвели отдельный раздел. 2 июня сайт опубликовал письмо Дейва Сантуччи из Texas Instruments. Он подсказал, где взять инструменты, и попросил присылать отзывы.",
+                "Поначалу авторы писали программы в стороннем редакторе. В версии 3.2 редактор появился в компьютерных программах для учителей и учеников. Код на Lua можно было поместить на страницу обычного документа TNS. Исполнял его сам калькулятор. Так же работали и модель научного опыта, и игра."
+              ]
+            },
+            "es": {
+              "heading": "Un lenguaje inesperado",
+              "paragraphs": [
+                "El 17 de abril de 2011 Astrid publicó una noticia en ticalc.org. Los programadores habían descubierto que la versión 3.0 del sistema de la calculadora admitía un lenguaje llamado Lua. El archivo le dedicó una sección. El 2 de junio el sitio publicó un mensaje de Dave Santucci, de Texas Instruments, que indicaba dónde obtener las herramientas y pedía opiniones.",
+                "Al principio los autores escribían sus programas en un editor aparte. La versión 3.2 incorporó uno al software para ordenador de profesores y alumnos. El código Lua podía ocupar una página de un documento TNS corriente. La calculadora lo ejecutaba. Así funcionaban tanto una simulación científica como un juego."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma linguagem inesperada",
+              "paragraphs": [
+                "Em 17 de abril de 2011, Astrid publicou uma notícia no ticalc.org. Programadores tinham descoberto que a versão 3.0 do sistema da calculadora aceitava uma linguagem chamada Lua. O acervo criou uma seção para ela. Em 2 de junho o site publicou uma mensagem de Dave Santucci, da Texas Instruments, indicando onde obter as ferramentas e pedindo opiniões.",
+                "De início os autores escreviam seus programas num editor à parte. A versão 3.2 incluiu um editor no software de computador de professores e alunos. O código em Lua podia ocupar uma página de um documento TNS comum. A calculadora o executava. Era assim que funcionavam uma simulação científica e um jogo."
+              ]
+            },
+            "fr": {
+              "heading": "Un langage inattendu",
+              "paragraphs": [
+                "Le 17 avril 2011, Astrid publia une nouvelle sur ticalc.org. Des programmeurs avaient découvert que la version 3.0 du système de la calculatrice comprenait un langage appelé Lua. Le site lui consacra une rubrique dans ses archives. Le 2 juin, il publia un message de Dave Santucci, de Texas Instruments, qui indiquait où trouver les outils et sollicitait des avis.",
+                "Au début les auteurs écrivaient leurs scripts dans un éditeur à part. La version 3.2 en intégra un au logiciel pour ordinateur des enseignants et des élèves. Le script pouvait occuper une page d’un document TNS ordinaire. La calculatrice l’exécutait. Une simulation scientifique et un jeu fonctionnaient ainsi sur le même principe."
+              ]
+            },
+            "de": {
+              "heading": "Eine unerwartete Sprache",
+              "paragraphs": [
+                "Am 17. April 2011 meldete Astrid auf ticalc.org, dass Programmierer in Version 3.0 des Betriebssystems Unterstützung für eine Sprache namens Lua entdeckt hatten. Das Archiv richtete dafür eine eigene Rubrik ein. Am 2. Juni veröffentlichte die Seite eine Nachricht von Dave Santucci von Texas Instruments. Er wies auf die Werkzeuge hin und bat um Rückmeldungen.",
+                "Anfangs schrieben Autoren ihre Skripte in einem separaten Editor. Mit Version 3.2 erhielten die Computerprogramme für Lehrkräfte und Schüler einen eingebauten Editor. Das Skript konnte eine Seite in einem gewöhnlichen TNS-Dokument belegen. Der Taschenrechner führte es aus. Das funktionierte bei einer naturwissenschaftlichen Simulation genauso wie bei einem Spiel."
+              ]
+            },
+            "ja": {
+              "heading": "思いがけない言語",
+              "paragraphs": [
+                "2011年4月17日、ticalc.orgにアストリッドの記事が載った。電卓の基本ソフトのバージョン3.0でLuaという言語が動くことにプログラマーたちが気付いた。保管サイトには専用の欄ができた。6月2日にはTIのデイブ・サントゥッチがツールの入手先を知らせ、感想を求めた手紙が掲載された。",
+                "初めは外部のエディターでスクリプトを書く必要があった。バージョン3.2では、教師用と生徒用のパソコンソフトにエディターが組み込まれた。Luaのプログラムを普通のTNS文書の一ページに置くと、電卓がそれを実行する。科学実験のシミュレーションもゲームも同じ仕組みで動いた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "意外发现的语言",
+              "paragraphs": [
+                "2011年4月17日，阿斯特丽德在ticalc.org上发了条消息。程序员们发现，计算器的3.0版系统支持一种叫Lua的编程语言。网站在下载区为它单开了一栏。6月2日，网站又贴出德州仪器戴夫·桑图奇的来信，告诉大家去哪儿找工具，邀请读者提意见。",
+                "最初，作者得用第三方编辑器写脚本。到了3.2版，教师和学生在电脑上用的软件里都自带了编辑器。Lua脚本可以放在普通TNS文档的一页里，由计算器来运行。模拟科学实验和玩游戏用的是同一套办法。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A missing button",
+              "paragraphs": [
+                "In both versions of 2048 the arrows moved numbered tiles. Equal numbers joined and doubled. Nolan Smalls reviewed Hernandez’s version in November 2014. His calculator had a grayscale screen, so the color schemes were of little use. He had one wish, a button to undo a move.",
+                "In 2022 Vincent Stranz shared Classical Snake with its Lua code. The code tells us what the two colors of food are worth. A red dot adds one point. A green dot adds three if the snake gets there before a little green bar at the bottom runs out."
+              ]
+            },
+            "ru": {
+              "heading": "Какой кнопки не хватает",
+              "paragraphs": [
+                "В обеих версиях 2048 стрелки сдвигали плитки с числами. Одинаковые числа сливались и удваивались. В ноябре 2014 года Нолан Смоллс оставил отзыв об игре Эрнандеса. У его калькулятора экран показывал только оттенки серого, так что от цветных тем пользы было мало. Смоллс мечтал о кнопке отмены хода.",
+                "В 2022 году Винсент Штранц выложил игру Classical Snake вместе с кодом на Lua. По нему видно, сколько стоит корм для змейки. Красная точка приносит одно очко. Зелёная даёт три, если добраться до неё, пока не иссякла зелёная полоска внизу экрана."
+              ]
+            },
+            "es": {
+              "heading": "El botón que faltaba",
+              "paragraphs": [
+                "En ambas versiones de 2048 las flechas desplazaban fichas numeradas. Al unirse dos cifras iguales, su valor se duplicaba. En noviembre de 2014 Nolan Smalls dejó una reseña de la versión de Hernandez. Con la pantalla en tonos de gris de su calculadora, de poco le servían las combinaciones de colores. Quería un botón para deshacer una jugada.",
+                "En 2022 Vincent Stranz compartió Classical Snake con el código Lua. Ahí se ve cuánto vale cada alimento para la serpiente. Un punto rojo suma uno al marcador. Uno verde suma tres si se alcanza antes de que se agote la barrita verde de la parte inferior de la pantalla."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O botão que faltava",
+              "paragraphs": [
+                "Nas duas versões de 2048, as setas moviam peças numeradas. Quando duas peças iguais se juntavam, o valor dobrava. Em novembro de 2014, Nolan Smalls escreveu sobre a versão de Hernandez. Com a tela em tons de cinza da calculadora dele, as opções de cores tinham pouca utilidade. O que ele queria era um botão para desfazer uma jogada.",
+                "Em 2022, Vincent Stranz compartilhou Classical Snake com o código em Lua. Ali dá para ver quanto vale a comida da cobra. Uma bolinha vermelha rende um ponto. A verde vale três, desde que a cobra chegue a tempo, antes que se esgote a barrinha verde na parte de baixo da tela."
+              ]
+            },
+            "fr": {
+              "heading": "La touche manquante",
+              "paragraphs": [
+                "Dans les deux versions de 2048, les flèches déplaçaient des tuiles numérotées. Deux tuiles de même valeur fusionnaient et le nombre doublait. En novembre 2014, Nolan Smalls donna son avis sur la version d’Hernandez. Avec son écran en niveaux de gris, il profitait peu des thèmes de couleur. Il aurait aimé une touche pour annuler un coup.",
+                "En 2022, Vincent Stranz partagea Classical Snake avec son code Lua. On y découvre la valeur de la nourriture du serpent. Un point rouge rapporte un point au score. Un vert en rapporte trois à condition de l’atteindre avant que la petite barre verte en bas de l’écran ne s’épuise."
+              ]
+            },
+            "de": {
+              "heading": "Die fehlende Taste",
+              "paragraphs": [
+                "In beiden Fassungen von 2048 verschoben die Pfeiltasten nummerierte Steine. Trafen zwei gleiche Zahlen aufeinander, verschmolzen sie zum doppelten Wert. Im November 2014 besprach Nolan Smalls die Version von Hernandez. Mit seinem Graustufendisplay hatte er wenig von den Farbthemen. Er wünschte sich eine Taste, um einen Zug rückgängig zu machen.",
+                "2022 stellte Vincent Stranz Classical Snake samt Lua-Code ins Netz. Im Code lässt sich nachlesen, wie viel das Futter der Schlange wert ist. Ein roter Punkt bringt einen Zähler. Ein grüner bringt drei, wenn man ihn erreicht, bevor der kleine grüne Balken am unteren Rand verschwindet."
+              ]
+            },
+            "ja": {
+              "heading": "一つだけ足りないボタン",
+              "paragraphs": [
+                "二つの『2048』はどちらも矢印キーで数字のタイルを動かす。同じ数が合体すると数が倍になる。2014年11月、ノーラン・スモールズがエルナンデス版の感想を寄せた。自分の電卓は白黒の濃淡表示なので、配色を選べてもあまり役に立たない。欲しかったのは一手戻すボタンだった。",
+                "2022年、ビンセント・シュトランツが『Classical Snake』をLuaのコードと一緒に公開した。コードを読むとヘビの餌の値打ちが分かる。赤い点は1点。緑の点なら3点だが、画面の下で短くなっていく緑の棒が消える前にたどり着かなければならない。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "少了一个按钮",
+              "paragraphs": [
+                "两款《2048》都用方向键移动数字方块。两个相同的数字一合并，数值就翻倍。2014年11月，诺兰·斯莫尔斯给埃尔南德斯的版本写了篇短评。他的计算器只有灰度屏，能选配色对他用处不大。他盼的是一个能悔一步的按钮。",
+                "2022年，文森特·施特兰茨连同Lua代码一起发布了《Classical Snake》。读代码就知道蛇的食物值多少分。红点值一分。绿点值三分，得赶在屏幕下方那条越来越短的绿色进度条消失之前吃到。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              3,
+              10,
+              12
+            ],
+            [
+              10,
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A familiar keyboard",
+              "paragraphs": [
+                "In March 2019 Texas Instruments announced the CX II and CX II CAS for the back-to-school season. The new processor was faster. The keys stayed in familiar positions so teachers could reuse their lessons. The letters CAS identify the model that can work directly with symbols, for example to factor an expression.",
+                "Inside a CX II CAS made in Malaysia that April, collector Joerg Woerner found one main circuit board and a small one for the touchpad. On the 320 × 240 screen a fingertip sliding over the pad moved the pointer. Its edges doubled as arrow keys."
+              ]
+            },
+            "ru": {
+              "heading": "Знакомая клавиатура",
+              "paragraphs": [
+                "В марте 2019 года Texas Instruments представила к новому учебному году модели CX II и CX II CAS. Процессор стал быстрее. Клавиши оставили на прежних местах, чтобы учителям не пришлось переделывать уроки. Буквы CAS обозначают модель, которая умеет работать с буквенными выражениями, например раскладывать их на множители.",
+                "Коллекционер Йорг Вёрнер разобрал CX II CAS, собранный в Малайзии в апреле того же года. Внутри он нашёл основную плату и маленькую плату сенсорной панели. Если провести пальцем по панели, на экране в 320 × 240 точек движется указатель. Края панели служат клавишами со стрелками."
+              ]
+            },
+            "es": {
+              "heading": "Un teclado familiar",
+              "paragraphs": [
+                "En marzo de 2019 Texas Instruments anunció las CX II y CX II CAS para la vuelta a clase. El procesador era más rápido. Las teclas conservaron su posición para que los profesores pudieran aprovechar las lecciones ya preparadas. Las letras CAS identifican el modelo que opera con símbolos, por ejemplo para factorizar una expresión.",
+                "El coleccionista Joerg Woerner desmontó una CX II CAS fabricada en Malasia en abril de ese año. Encontró una placa principal y otra pequeña para el panel táctil. Al deslizar el dedo sobre el panel se movía el puntero en la pantalla de 320 × 240 puntos. Los bordes del panel hacían de flechas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um teclado conhecido",
+              "paragraphs": [
+                "Em março de 2019, a Texas Instruments anunciou os modelos CX II e CX II CAS para a volta às aulas nos Estados Unidos. O processador ficou mais rápido. As teclas continuaram nas mesmas posições para os professores aproveitarem as aulas já preparadas. As letras CAS identificam o modelo que trabalha com símbolos, por exemplo para fatorar uma expressão.",
+                "O colecionador Joerg Woerner desmontou uma CX II CAS fabricada na Malásia em abril daquele ano. Encontrou uma placa principal e outra pequena para o touchpad. Deslizar o dedo nele movia o ponteiro na tela de 320 × 240 pontos. As bordas do touchpad serviam de teclas de direção."
+              ]
+            },
+            "fr": {
+              "heading": "Un clavier familier",
+              "paragraphs": [
+                "En mars 2019, Texas Instruments annonça les CX II et CX II CAS pour la rentrée américaine. Le processeur gagnait en rapidité. Les touches gardaient leur place pour que les enseignants puissent réutiliser leurs cours. Les lettres CAS désignent le modèle capable de calcul formel, par exemple pour factoriser une expression.",
+                "Le collectionneur Joerg Woerner démonta une CX II CAS fabriquée en Malaisie en avril de la même année. Il trouva une carte électronique principale et une petite pour le pavé tactile. Le glissement du doigt sur le pavé déplaçait le pointeur à l’écran de 320 × 240 points. Les bords servaient de flèches."
+              ]
+            },
+            "de": {
+              "heading": "Eine vertraute Tastatur",
+              "paragraphs": [
+                "Im März 2019 kündigte Texas Instruments den CX II und den CX II CAS zum neuen Schuljahr in den USA an. Der Prozessor war schneller. Die Tasten blieben an ihrem Platz, damit Lehrkräfte ihre vorbereiteten Stunden weiterverwenden konnten. Die Buchstaben CAS kennzeichnen das Modell, das mit Symbolen rechnen und etwa einen Term in Faktoren zerlegen kann.",
+                "Sammler Joerg Woerner öffnete einen im April desselben Jahres in Malaysia gebauten CX II CAS. Darin fand er eine Hauptplatine und eine kleine Platine für das Touchpad. Strich man darüber, bewegte sich der Zeiger auf dem Bildschirm mit 320 × 240 Punkten. Die Ränder dienten als Pfeiltasten."
+              ]
+            },
+            "ja": {
+              "heading": "手になじんだキー配列",
+              "paragraphs": [
+                "2019年3月、TIは米国の新学期に向けてCX IIとCX II CASを発表した。プロセッサーを高速化し、教師が準備済みの授業を生かせるようキーの位置は変えなかった。CASの文字が付くモデルは、文字式の因数分解などの数式処理ができる。",
+                "収集家のヨルク・ヴェルナーは同年4月にマレーシアで製造されたCX II CASを分解した。中には主基板とタッチパッド用の小さな基板が入っていた。パッドの上で指を滑らせると320 × 240ドットの画面でポインターが動く。縁を押せば矢印キーになる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "熟悉的键盘",
+              "paragraphs": [
+                "2019年3月，德州仪器为美国新学年公布了CX II和CX II CAS。处理器更快了。为了让教师继续用备好的教案，按键的位置没变。带CAS字样的型号能做符号运算，例如给代数式分解因式。",
+                "收藏家约尔格·沃尔纳拆开了一台当年4月在马来西亚生产的CX II CAS。里面有一块主板和一块触控板用的小电路板。在触控板上滑动手指，320 × 240点阵的屏幕上就有指针跟着移动。按触控板的边缘，还可以当方向键用。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              13
+            ],
+            [
+              1,
+              2,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Check the name above the screen",
+              "paragraphs": [
+                "For the 2020 school year Tracey Martin at Australia’s Sunbury College sent families close-ups of the labels on two generations. The new model was A$259.95 on the school booklist. Officeworks had quoted A$210. Martin recommended buying the old CX CAS secondhand with its charging cord.",
+                "The 2023 guide to TI’s CX II Connect explains how both 2048 files could fit in one folder. Transfer a TNS document by USB using the browser tool. If its name already exists, the copy gets a number. Go To opens My Documents with the new arrival highlighted."
+              ]
+            },
+            "ru": {
+              "heading": "Сверьте надпись над экраном",
+              "paragraphs": [
+                "К 2020 учебному году учительница Трейси Мартин из австралийского колледжа Санбери прислала семьям крупные снимки надписей на двух поколениях калькуляторов. По школьному списку новый стоил 259,95 австралийского доллара. В магазине Officeworks нашёлся за 210. Прежний CX CAS Мартин советовала брать с рук вместе с зарядным кабелем.",
+                "Инструкция к сервису CX II Connect за 2023 год объясняет, как обе игры 2048 могли ужиться в одной папке. Документ TNS передают из браузера по USB. Если файл с таким именем уже есть, к имени копии добавляется номер. Команда Go To открывает папку «Мои документы» и выделяет новый файл."
+              ]
+            },
+            "es": {
+              "heading": "La inscripción sobre la pantalla",
+              "paragraphs": [
+                "Para el curso de 2020 Tracey Martin, profesora del Sunbury College de Australia, envió a las familias fotos ampliadas de los nombres de dos generaciones de calculadoras. En la lista de material escolar el nuevo modelo costaba 259,95 dólares australianos. Officeworks lo ofrecía por 210. Martin aconsejaba comprar la anterior CX CAS de segunda mano y con su cable de carga.",
+                "La guía de 2023 de CX II Connect explica cómo podían convivir los dos archivos 2048 en una carpeta. Al transferir un documento TNS por USB desde el navegador, si el nombre ya existe, la copia recibe un número. La opción Go To abre Mis documentos y resalta el archivo recién llegado."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Confira o nome acima da tela",
+              "paragraphs": [
+                "Para o ano letivo de 2020, Tracey Martin, professora do Sunbury College na Austrália, enviou às famílias fotos ampliadas dos nomes de duas gerações de calculadoras. Na lista de material da escola, a nova custava 259,95 dólares australianos. Na Officeworks saía por 210. Martin sugeria comprar a antiga CX CAS usada e com o cabo de recarga.",
+                "O guia de 2023 do CX II Connect explica como os dois arquivos de 2048 podiam ficar na mesma pasta. Ao transferir um documento TNS pelo navegador via USB, se o nome já existe, a cópia recebe um número. A opção Go To abre Meus documentos com o arquivo novo em destaque."
+              ]
+            },
+            "fr": {
+              "heading": "Le nom au-dessus de l’écran",
+              "paragraphs": [
+                "Pour l’année scolaire 2020, Tracey Martin, enseignante au Sunbury College en Australie, envoya aux familles des gros plans des inscriptions sur deux générations de calculatrices. Sur la liste de fournitures, la nouvelle coûtait 259,95 dollars australiens. Officeworks la proposait à 210. Pour l’ancienne CX CAS, Martin conseillait un achat d’occasion avec le cordon de recharge.",
+                "Le guide de CX II Connect de 2023 explique comment les deux fichiers 2048 pouvaient cohabiter dans un dossier. Lors du transfert d’un document TNS par USB depuis le navigateur, si le nom existe déjà, la copie reçoit un numéro. La commande Go To ouvre Mes classeurs et sélectionne le dernier fichier reçu."
+              ]
+            },
+            "de": {
+              "heading": "Der Schriftzug über dem Bildschirm",
+              "paragraphs": [
+                "Zum Schuljahr 2020 schickte Lehrerin Tracey Martin vom australischen Sunbury College den Familien Nahaufnahmen der Beschriftungen zweier Gerätegenerationen. Auf der Materialliste der Schule kostete das neue Modell 259,95 australische Dollar. Officeworks bot es für 210 an. Den alten CX CAS empfahl Martin gebraucht samt Ladekabel zu kaufen.",
+                "Wie die beiden Dateien namens 2048 in denselben Ordner passten, erklärt die Anleitung für CX II Connect von 2023. Überträgt man ein TNS-Dokument im Browser per USB und der Name ist schon vergeben, erhält die Kopie eine Nummer. Go To öffnet den Ordner Eigene Dateien und markiert die neue Datei."
+              ]
+            },
+            "ja": {
+              "heading": "画面の上の機種名を確認",
+              "paragraphs": [
+                "オーストラリアのサンベリー・カレッジの教師トレーシー・マーティンは、2020年度に向けて二世代の機種名を大写しにした写真を各家庭に送った。教材一覧で新機種は259.95豪ドル。販売店のOfficeworksなら210豪ドルだった。先代のCX CASは充電ケーブル付きの中古品を勧めた。",
+                "二つの2048を同じフォルダーに入れる方法は2023年版のCX II Connectの説明書に見える。ブラウザーからUSBでTNS文書を転送すると、同名のファイルがある場合はコピーに番号が付く。Go Toを選ぶとMy Documentsが開き、新しいファイルが選択される。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "看清屏幕上方的型号",
+              "paragraphs": [
+                "为了准备2020学年的课程，澳大利亚森伯里学院的教师特蕾西·马丁给家长发去了两代计算器型号标记的特写照片。学校的用品清单上，新款标价259.95澳元。Officeworks报价210澳元。要买上一代CX CAS，马丁建议选带充电线的二手货。",
+                "两款《2048》怎么放进同一个文件夹？2023年的CX II Connect指南里有答案。从浏览器通过USB传送TNS文档，碰上重名文件，副本的名字后面会加个编号。选Go To，就会打开My Documents文件夹，刚传来的文件已经选好了。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "lavax",
