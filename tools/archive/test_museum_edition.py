@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Exercise the actual localized Museum, including its individual download files."""
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import runpy
@@ -21,6 +22,17 @@ class MuseumEditionTest(unittest.TestCase):
 
     def test_reproducible(self):
         self.assertEqual(encode(self.book), encode(assemble()))
+
+    def test_bundled_index_covers_the_exact_individual_downloads(self):
+        items = json.loads(dict(assets(self.book))['platform-history/materials.json'])
+        expected = {'card-' + key for key in self.cards}
+        expected.update(key for key, card in self.cards.items() if 'note' in card)
+        expected.update(tour['id'] for tour in self.book['catalog']['tours'])
+        self.assertEqual(set(items), expected)
+        for key, descriptor in items.items():
+            _, doc = self.material(key, edition=self.book)
+            data = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+            self.assertEqual(descriptor, dict(size=len(data), sha256=hashlib.sha256(data).hexdigest()))
 
     def test_exhibit_notes_keep_their_own_sources_and_download_ids(self):
         note = self.cards['playdate']['note']

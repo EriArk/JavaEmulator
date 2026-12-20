@@ -47,10 +47,17 @@ The envelope fields are key (SHA-256 of the DER-encoded SubjectPublicKeyInfo), p
 
 Each item in the signed `museum` list names an independent JSON object. The record contains `id`, `title`, immutable HTTPS `url`, byte `size` and lowercase `sha256`. The ID in the object must match the record. The Android client reads only local files and packaged resources when browsing.
 
+The asset compiler records the size and SHA-256 of each individual text in
+`platform-history/materials.json`. On an exact match the signed record can
+open the corresponding text in the APK immediately. A different digest
+still requires a verified download. Only after authenticating the current
+feed may an upgrade retire an obsolete selection covered by the APK.
+The existing files and visitor journal stay on disk.
+
 | ID example | Contents |
 | --- | --- |
-| `playdate` | Existing format for an extra exhibit note. The `notes` map contains localized plain text with an English fallback. Limit 256 KiB. |
-| `card-java-me` | The `copy` map contains localized `headline` and `article` text. Optional `sources` replaces the source links. Device identity and specifications stay with the app. |
+| `playdate` | Extra exhibit note. Localised `notes`, optional source labels and topics and a positive `revision`. A missing revision means 1. Limit 256 KiB. |
+| `card-java-me` | The `copy` map contains localized `headline` and `article` text. New readers can apply complete chapters with device facts, citations, all source topics and their edition digest. Pre-chapter clients can read the label and links and keep their original metadata. |
 | `photo-doja` | One gallery photograph with base64 `jpeg`, `author`, `license` and HTTPS `source`. The photo and its credit change together. |
 | `tour-07` | A route in an existing group with a localized title, stable stop IDs, narration, sources and one to three known exhibits per stop. Keep the IDs of all bundled stops for the journal. Supply a base64 3:2 WebP `cover` for a new tour. Existing tours use their packaged cover if omitted. |
 

@@ -220,4 +220,8 @@ All 36 tours now have six edited stops each in eight Android and two additional 
 
 ## 2026-12-20 · 13:12 UTC · A key release, a screen size and a game called 2003
 
-Read fourteen more exhibits across the ten editions. The BBK panel now labels the 159 × 96 figure as an emulated frame. The NC recording and timing in the Chinese interview are separate from published sales. Other corrections identify the Finnish N900 key pairs, the game called 2003, the exact GP2X labels and the controls required to start a Cybiko match. Recorded editorial and regression rules and the API 30 Playdate check.
+Read fourteen more exhibits across the ten editions. The BBK panel now labels the 159 × 96 figure as an emulated frame. The Fu Mo Ji interview distinguishes finishing the program, the final test and the subsequent forum post. Other corrections identify the Finnish N900 key pairs, the game called 2003, the exact GP2X labels and the controls required to start a Cybiko match. Recorded editorial and regression rules and the API 30 Playdate check.
+
+## 2026-12-20 · 13:17 UTC · Opening the installed edition without a second download
+
+The compiler now compares the exact individual export bytes with the APK reading index. Signed catalogue matches use the packaged text. If a replacement is pending, the reader keeps the last good copy. The Playdate note and the full bibliography have separate link rows. Eight compiler tests and two coverage tests passed. New emulator cases for the upgrade and the two links await the next private build.

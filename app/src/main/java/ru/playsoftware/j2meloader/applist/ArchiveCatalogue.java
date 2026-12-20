@@ -35,7 +35,11 @@ final class ArchiveCatalogue {
         periods = glossary.getJSONObject("periods").getJSONObject(language);
         load(exhibits, new JSONArray(text(context, "platform-history/exhibits.json")));
         feed = new ArchiveFeed(context);
-        JSONObject current = feed.current();
+        JSONObject current;
+        synchronized (ArchiveFeed.class) {
+            current = feed.current();
+            MuseumContent.preferBundled(context, current.optJSONArray("museum"));
+        }
         revision = current.getLong("version");
         load(games, current.getJSONArray("games"));
         GameGenres.get(context).update(current.getJSONArray("games"));

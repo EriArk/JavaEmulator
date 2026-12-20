@@ -226,6 +226,76 @@ public class ArchiveCatalogueTest {
         MuseumContent.activate(context, record);
     }
 
+    @Test public void museumRecognisesOnlyExactBundledReadingsAfterAnUpgrade() throws Exception {
+        File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "museum-bundle").toFile();
+        Context local = museumContext(dir);
+        try {
+            JSONObject index = new JSONObject(ArchiveCatalogue.text(local, "platform-history/materials.json"));
+            for (java.util.Iterator<String> ids = index.keys(); ids.hasNext();) {
+                String id = ids.next();
+                JSONObject record = index.getJSONObject(id).put("id", id);
+                assertTrue(id, MuseumContent.verified(local, record));
+                assertFalse(MuseumContent.file(local, record.getString("sha256")).exists());
+                assertFalse(MuseumContent.installed(local, new JSONObject(record.toString())
+                        .put("size", record.getLong("size") + 1)));
+            }
+            String id = "playdate";
+            JSONObject old = stageMaterial(local, new JSONObject().put("id", id)
+                    .put("notes", new JSONObject().put("en", "An earlier edition.")));
+            installMaterial(local, old);
+            long generation = MuseumContent.revision(local);
+            JSONObject fresh = index.getJSONObject(id);
+            JSONObject pending = new JSONObject(fresh.toString()).put("sha256", "0000");
+            assertFalse(MuseumContent.bundled(local, pending));
+            MuseumContent.preferBundled(local, new org.json.JSONArray().put(pending));
+            assertNotNull(MuseumContent.read(local, id));
+            assertEquals(generation, MuseumContent.revision(local));
+            MuseumContent.preferBundled(local, new org.json.JSONArray().put(fresh));
+            assertTrue(MuseumContent.verified(local, fresh));
+            assertNull(MuseumContent.read(local, id));
+            assertTrue(MuseumContent.file(local, old.getString("sha256")).isFile());
+            assertEquals(generation + 1, MuseumContent.revision(local));
+            MuseumContent.preferBundled(local, new org.json.JSONArray().put(fresh));
+            assertEquals(generation + 1, MuseumContent.revision(local));
+        } finally {
+            app.deleteSharedPreferences("test-" + dir.getName() + "-museum-notes");
+            erase(dir);
+        }
+    }
+
+    /** Opt-in end-to-end check from a previous signed baseline in a disposable emulator profile. */
+    @Test public void signedReadingsFromPreviousCatalogue() throws Exception {
+        String previous = InstrumentationRegistry.getArguments().getString("previousMuseum");
+        org.junit.Assume.assumeTrue("true".equals(previous) && app.getPackageName().endsWith(".dingoocheck.debug")
+                && android.os.Build.HARDWARE.startsWith("ranchu"));
+        File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "museum-rollout").toFile();
+        Context local = museumContext(dir);
+        try (InputStream key = app.getAssets().open("archive/catalogue-key.der");
+             InputStream next = app.getAssets().open("archive/catalogue.signed.json");
+             InputStream before = new FileInputStream(new File(app.getCacheDir(), "museum-previous.json"))) {
+            File cache = new File(dir, "catalogue");
+            ArchiveFeed feed = new ArchiveFeed(cache, SignedCatalogue.read(key, 8192),
+                    SignedCatalogue.read(before, SignedCatalogue.LIMIT));
+            assertTrue(feed.accept(SignedCatalogue.read(next, SignedCatalogue.LIMIT)));
+            JSONObject updated = feed.current();
+            assertTrue(updated.getLong("version") > feed.baseline.getLong("version"));
+            org.json.JSONArray records = updated.getJSONArray("museum");
+            JSONObject index = new JSONObject(ArchiveCatalogue.text(local, "platform-history/materials.json"));
+            assertEquals(index.length(), records.length());
+            for (int i = 0; i < records.length(); ++i) {
+                JSONObject record = records.getJSONObject(i);
+                String id = record.getString("id");
+                assertTrue(id, MuseumContent.bundled(local, record));
+                File folder = MuseumContent.file(local, record.getString("sha256")).getParentFile();
+                File data = ArchiveTransfer.fetch(folder, MuseumNote.FILE, record, (done, total) -> true);
+                assertEquals(id, MuseumContent.validate(local, data, id).getString("id"));
+            }
+        } finally {
+            app.deleteSharedPreferences("test-" + dir.getName() + "-museum-notes");
+            erase(dir);
+        }
+    }
+
     @Test public void museumReadingMustHaveEveryParagraphAndResolvableReference() throws Exception {
         File dir = Files.createTempDirectory(app.getCacheDir().toPath(), "museum-reading").toFile();
         Context local = museumContext(dir);

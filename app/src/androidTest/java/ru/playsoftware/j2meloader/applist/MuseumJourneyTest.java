@@ -53,8 +53,10 @@ public class MuseumJourneyTest {
             if (visited.contains(id)) undo.putBoolean(id,visited.getBoolean(id, false));
             else undo.remove(id);
         }
-        if (exhibits.contains("doja")) journal.putLong("doja",exhibits.getLong("doja",0));
-        else journal.remove("doja");
+        for (String id : new String[]{"doja", "playdate"}) {
+            if (exhibits.contains(id)) journal.putLong(id,exhibits.getLong(id,0));
+            else journal.remove(id);
+        }
         try {
             prefs.edit().putString(InterfaceLayout.KEY, "modern").commit();
             inst.runOnMainSync(() -> AppLanguage.select(app,language));
@@ -108,6 +110,25 @@ public class MuseumJourneyTest {
                     + "document.getElementById('source').offsetWidth>0");
             shot("game",game);
             inst.runOnMainSync(edition::finish);
+            Activity note = inst.startActivitySync(new Intent(app, PlatformHistoryActivity.class)
+                    .putExtra("shelf",ArchiveCatalogue.shelf("playdate"))
+                    .putExtra("fullExhibit",true).putExtra("focusNote",true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            WebView history = gallery(note.getWindow().getDecorView());
+            assertNotNull(history);
+            waitFor(history,"document.getElementById('note-refs').offsetWidth > 0 && "
+                    + "document.getElementById('sources').getBoundingClientRect().top > "
+                    + "document.getElementById('note-refs').getBoundingClientRect().bottom");
+            js(history,"document.getElementById('note-refs').scrollIntoView({block:'center'})");
+            shot("note",history);
+            for (String id : new String[]{"note-refs", "sources"}) {
+                tap(history,id);
+                windowFocus(note,false);
+                shot(id,null);
+                inst.sendKeyDownUpSync(KeyEvent.KEYCODE_BUTTON_B);
+                windowFocus(note,true);
+            }
+            inst.runOnMainSync(note::finish);
         } finally {
             assertTrue(undo.commit());
             assertTrue(journal.commit());

@@ -348,6 +348,35 @@ def website(edition, root=ROOT, complete=False):
     return book
 
 
+def readings(edition):
+    """Return signed text candidates, keeping a note independent of its exhibit."""
+    for key, card in edition['cards'].items():
+        if 'note' in card:
+            yield card['device'], card['note']
+        yield card['device'], dict(id='card-' + key, **{k: card[k] for k in CARD_FIELDS if k in card})
+    for route in edition['catalog']['tours']:
+        yield route['title']['en'], route
+
+
+def download_bytes(doc):
+    data = encode(doc, canonical=True)
+    limit = 256 * 1024 if 'notes' in doc else 2 * 1024 * 1024
+    require(len(data) <= limit, f"{doc['id']}: material exceeds {limit} bytes")
+    return data
+
+
+def material_index(edition):
+    # Compare the exact bytes that the archive serves. The on-device card also
+    # includes presentation metadata, a credit and sometimes a photo and note.
+    items = {}
+    for _, doc in readings(edition):
+        data = download_bytes(doc)
+        key = doc['id']
+        require(key not in items, 'Duplicate material ' + key)
+        items[key] = dict(sha256=hashlib.sha256(data).hexdigest(), size=len(data))
+    return items
+
+
 def assets(edition, root=ROOT):
     for key, card in edition['cards'].items():
         yield f'platform-history/{key}.json', encode(card)
@@ -356,6 +385,7 @@ def assets(edition, root=ROOT):
             yield f'museum-photos/{filename}', (root / 'archive/guided-tours/photos' / filename).read_bytes()
     yield 'platform-history/localization.json', encode(edition['vocabulary'])
     yield 'platform-history/exhibits.json', encode(edition['exhibits'])
+    yield 'platform-history/materials.json', encode(material_index(edition))
     yield 'guided-tours/catalog.json', encode(edition['catalog'])
 
 

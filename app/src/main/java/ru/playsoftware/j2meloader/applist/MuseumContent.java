@@ -27,6 +27,7 @@ final class MuseumContent {
     private MuseumContent() {}
     static final int LIMIT = 2 * 1024 * 1024;
     private static final String PREVIOUS = "previous:";
+    private static JSONObject packaged;
     private static SharedPreferences active(Context context) {
         // Retain the original unprefixed IDs and file names of exhibit notes.
         return context.getSharedPreferences("museum-notes", Context.MODE_PRIVATE);
@@ -44,13 +45,54 @@ final class MuseumContent {
         return shelf(id) > 0 || id.matches("tour-[0-9]{2,}");
     }
 
+    // Only the build's own index can mark a signed download as already present.
+    // Digest and length refer to the wire format, not the richer APK card.
+    private static synchronized JSONObject bundledIndex(Context context) {
+        if (packaged == null) {
+            try {
+                packaged = new JSONObject(ArchiveCatalogue.text(context, "platform-history/materials.json"));
+            } catch (IOException | JSONException e) {
+                Log.w("Museum", "Could not check packaged readings", e);
+                packaged = new JSONObject();
+            }
+        }
+        return packaged;
+    }
+
+    static boolean bundled(Context context, JSONObject record) {
+        JSONObject item = bundledIndex(context).optJSONObject(record.optString("id"));
+        return item != null && item.optString("sha256").equals(record.optString("sha256"))
+                && item.optLong("size") == record.optLong("size");
+    }
+
+    // Called with the verified current feed under the same lock as a download
+    // activation. An APK upgrade can supersede a cached text. Retain all files
+    // and keep the last usable text for any replacement still pending.
+    static synchronized void preferBundled(Context context, JSONArray current) {
+        if (current == null) return;
+        SharedPreferences store = active(context);
+        SharedPreferences.Editor change = null;
+        for (int i = 0; i < current.length(); ++i) {
+            JSONObject item = current.optJSONObject(i);
+            if (item == null) continue;
+            String id = item.optString("id");
+            if (store.contains(id) && bundled(context, item)) {
+                if (change == null) change = store.edit();
+                change.remove(id).remove(PREVIOUS + id);
+            }
+        }
+        if (change != null) change.putLong("generation", revision(context) + 1).apply();
+    }
+
     static boolean installed(Context context, JSONObject record) {
+        if (bundled(context, record)) return true;
         String hash = record.optString("sha256");
         return hash.equals(active(context).getString(record.optString("id"), null))
                 && file(context, hash).length() == record.optLong("size");
     }
 
     static boolean verified(Context context, JSONObject record) {
+        if (bundled(context, record)) return true;
         return installed(context, record) && read(context, record.optString("id")) != null && installed(context, record);
     }
 

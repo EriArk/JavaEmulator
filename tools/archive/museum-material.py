@@ -5,11 +5,10 @@ import argparse
 import base64
 import hashlib
 import json
-import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from museum_edition import ROOT, CARD_FIELDS, assemble, read
+from museum_edition import ROOT, assemble, read, readings, download_bytes
 
 TOURS = ROOT / 'archive/guided-tours'
 
@@ -21,14 +20,8 @@ def encode(data):
 def material(key, cover=None, edition=None):
     if edition is None:
         edition = assemble()
-    cards = edition['cards']
     if cover and not key.startswith('tour-'):
         raise ValueError('Only tours have covers')
-    if key in cards and 'note' in cards[key]:
-        return cards[key]['device'], cards[key]['note']
-    if key.startswith('card-'):
-        card = cards[key[5:]]
-        return card['device'], dict(id=key, **{k: card[k] for k in CARD_FIELDS if k in card})
     if key.startswith('photo-'):
         photos = {item['id']: item for item in read(TOURS / 'photos/credits.json')['photos']}
         photo = photos[key[6:]]
@@ -37,13 +30,13 @@ def material(key, cover=None, edition=None):
             raise ValueError('Photo does not match its credit record')
         return photo['subject'], dict(id=key, author=photo['author'], license=photo['license'],
                                       source=photo['sourcePage'], jpeg=encode(raw))
-    if not re.fullmatch(r'tour-[0-9]{2,}', key):
-        raise ValueError('Expected an exhibit note ID, card-ID, photo-ID or tour-NN')
-    route = next(t for t in edition['catalog']['tours'] if t['id'] == key)
-    doc = dict(route)
-    if cover:
-        doc['cover'] = encode(cover.read_bytes())
-    return doc['title']['en'], doc
+    for title, item in readings(edition):
+        if item['id'] == key:
+            doc = dict(item)
+            if cover:
+                doc['cover'] = encode(cover.read_bytes())
+            return title, doc
+    raise ValueError('Expected an exhibit note ID, card-ID, photo-ID or tour-NN')
 
 
 def main():
@@ -54,10 +47,7 @@ def main():
     parser.add_argument('--url', help='Immutable HTTPS URL for the exported JSON')
     args = parser.parse_args()
     title, doc = material(args.id, args.cover)
-    payload = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
-    limit = 256 * 1024 if 'notes' in doc else 2 * 1024 * 1024
-    if len(payload) > limit:
-        parser.error(f'The material exceeds {limit} bytes')
+    payload = download_bytes(doc)
     if args.url and (urlsplit(args.url).scheme != 'https' or not urlsplit(args.url).hostname):
         parser.error('Expected an HTTPS URL')
     args.directory.mkdir(exist_ok=True, parents=True)
