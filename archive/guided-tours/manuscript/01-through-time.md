@@ -62,35 +62,40 @@ Tamagotchi shows how expressive a tiny display can be. Players read a pet's cond
 Microvision позволяет построить изображение из точек, а не из заранее заданных силуэтов. Но ни один тип экрана не делает игру автоматически лучше. Сравнивая их, мы видим разные способы превратить ограничения в правила.
 Microvision lets a game construct images from dots rather than predetermined silhouettes. Neither display type automatically makes a game better. Comparing them reveals different ways to turn limitations into rules.
 
-## 03 — Рождение мобильного гейминга / The birth of mobile gaming
+## 03 — Как на телефонах начали играть / The birth of mobile gaming
 **Route:** java-me → mophun → doja → brew → symbian → iphone-os
 
-### 1. java-me — Телефон как игровая пауза / A telephone as a gaming break
-Встроенные игры сделали телефон предметом для развлечения в ожидании автобуса или звонка. У владельца не было необходимости носить вторую вещь. Но встроенная игра обычно оставалась той же до замены самого телефона.
-Built-in games made a telephone something to enjoy while waiting for a bus or a call. There was no need to carry a second object. A built-in game, however, usually remained the same until the phone was replaced.
+### 1. java-me — За кофе / Across the coffee table
+Начнём с тех времён, когда до игр на Java было ещё несколько лет. В Nokia искали применение инфракрасному порту модели 6110. Танели Арманто вспомнил о «Змейке». По его словам, коллеги целые перерывы на кофе тратили на проверку игры вдвоём. Они садились напротив и направляли телефоны верхними торцами друг к другу. Расстояние примерно метр.
+Let’s start a few years before Java games. Nokia wanted a use for the infrared port on its 6110. Taneli Armanto thought of Snake. He remembers colleagues spending their coffee breaks testing the two-player game, the tops of two phones pointing at each other about a metre apart.
+**Evidence:** tour-03:1 java-me:4
 
-### 2. java-me — Новая игра без нового телефона / A new game without a new phone
-Java ME позволила загружать небольшие приложения, используя общую основу для разных аппаратов. На практике экран, клавиатура и доступные API всё равно различались. Отсюда многочисленные версии одной игры.
-Java ME made it possible to download small applications built on a common foundation across handsets. In practice, displays, keyboards and available APIs still differed. Hence the many editions of the same game.
+### 2. java-me — Пока сменился кадр / A tap between frames
+Быстро нажмите и отпустите кнопку выстрела. Как игра на Java узнает о выстреле, если к тому времени, когда она проверит кнопки, палец вы уже убрали? В MIDP 2.0 был способ запомнить нажатие до следующей проверки. С одним неудобством. Даже если вы успеете нажать трижды, игра получит тот же ответ, что и после одного нажатия.
+Now try a quick tap on Fire. How does a Java game catch it if you’ve already let go by the time it checks the keys? One of the tools in MIDP 2.0 kept a record until the game asked. It had one small drawback. Tap three times between checks and the game got the same answer as for one tap.
 **Play:** a local Java ME arcade game; notice the numeric keypad and portrait layout.
+**Evidence:** tour-03:2 java-me:6
 
-### 3. mophun — Другая дорога / A different road
-Sony Ericsson T610 напоминает, что Java не была единственным вариантом. Mophun предлагала собственную игровую среду и каталог. Два похожих телефона могли не понимать игры друг друга.
-Sony Ericsson's T610 reminds us that Java was not the only option. Mophun offered its own game environment and catalogue. Two apparently similar phones could fail to understand each other's games.
+### 3. mophun — Чья очередь бить? / Your turn at the tee
+Сколько телефонов нужно на двоих для партии в мини-гольф? В марте 2003 года Эльдар Муртазин опробовал ранний образец Sony Ericsson T610. Можно было обойтись одним телефоном или играть каждому на своём по беспроводной связи. У T610, который представили на Тайване, мини-гольф был одной из трёх игр для Mophun.
+How many phones do we need for a round of miniature golf? On Sony Ericsson’s T610 the answer could be one or two. In March 2003 Eldar Murtazin tried an early handset. He could share it with an opponent or play over a wireless link. On the T610 sold in Taiwan, miniature golf was one of three games that ran on Mophun.
+**Evidence:** mophun:11 mophun:1
 
-### 4. doja, brew — Игры как услуги связи / Games as network services
-В Японии i-appli, а на других рынках BREW показывали, как тесно игры были связаны с оператором и программной средой аппарата. Выбор сети мог определять доступный каталог не меньше, чем выбор модели.
-Japan's i-appli and BREW in other markets show how closely games were tied to carriers and handset software. The choice of network could shape the available catalogue as much as the choice of model.
+### 4. doja, brew — Двое за столом / Two at the table
+Вернёмся в 2001 год. В Японии уже можно было добавить приятеля в друзья и сыграть по сотовой сети в маджонг. Для быстроты в G-MODE оставили только раунд Востока. В Южной Корее у оператора KTF тоже была игра на двоих. Скачиваете Mobile Fortress на телефон с BREW, а соперник садится поближе, чтобы дотянуться до тех же кнопок.
+Let’s go back to 2001. In Japan you could register a friend for a game of mahjong over the phone network. G-MODE shortened the game to just the east round. In South Korea, KTF offered a game for two to download to a BREW phone. In Mobile Fortress, your opponent had to sit close enough to reach the same keypad.
+**Evidence:** doja:4 doja:5 brew:1 brew:5
 
-### 5. symbian — Более сложные программы / More ambitious software
-Смартфоны Symbian давали разработчикам ещё один путь: программы для полноценной мобильной операционной системы. Игры могли использовать ресурсы аппарата иначе, чем небольшие Java-приложения.
-Symbian smartphones gave developers another route: software for a full mobile operating system. Games could use handset resources differently from small Java applications.
+### 5. symbian — Комар в комнате / A mosquito in the room
+У другого смартфона на Symbian, Siemens SX1, кнопки шли в два ряда по бокам экрана. Чтобы пальцы освоились с такой раскладкой, в телефон даже встроили игру Typegun. А теперь загляните в видоискатель. В игре Mozzies по вашей комнате летали комары. Чтобы взять комара на прицел, надо было двигать сам телефон.
+On another Symbian phone, the Siemens SX1, the keys ran up each side of the screen. There was even a game called Typegun to help you learn where they were. Now look through the camera. In Mozzies, mosquitoes flew across a live view of the room. To take aim, you moved the phone.
 **Play:** a locally available Symbian game; compare its menus and scope with the Java title.
+**Evidence:** tour-03:3 tour-03:4 tour-03:5 tour-03:8
 
-### 6. iphone-os — Каталог становится центральным / The catalogue takes centre stage
-В июле 2008 года App Store начал распространять нативные приложения для iPhone и iPod touch. Apple сообщила о десяти миллионах загрузок за первые три дня. Установка софта стала заметной частью самого устройства.
-In July 2008 the App Store began distributing native applications for iPhone and iPod touch. Apple reported ten million downloads in the first three days. Installing software had become a central feature of the device itself.
-**Additional source:** https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/
+### 6. iphone-os — Место для двух пальцев / Room for two fingers
+Вернёмся за кофейный столик. Положим посередине один iPhone. В аэрохоккее от Acceleroto каждый водил пальцем по своей половине экрана, защищая ворота. В феврале 2009 года даже в бесплатной версии можно было здорово усложнить задачу обоим. Достаточно было выпустить на поле вторую шайбу.
+Back to the coffee table. Set a single iPhone between the two players. In Acceleroto’s Air Hockey each of you moved a finger over your end of the screen to defend your goal. In February 2009 even the free edition came with a way to keep both players busy. You could put a second puck on the table.
+**Evidence:** tour-03:6 tour-03:7
 
 ## 04 — Компьютер, который помещался в кармане / A computer that fit in a pocket
 **Route:** atari-portfolio → psion3 → newton → palm-os → pocket-pc → nokiageos

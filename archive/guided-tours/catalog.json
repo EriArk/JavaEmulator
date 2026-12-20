@@ -313,7 +313,7 @@
       "id": "tour-03",
       "group": "01-through-time",
       "title": {
-        "ru": "Рождение мобильного гейминга",
+        "ru": "Как на телефонах начали играть",
         "en": "The birth of mobile gaming"
       },
       "manuscript": "archive/guided-tours/manuscript/01-through-time.md",
@@ -325,16 +325,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Телефон как игровая пауза",
-              "narration": "Встроенные игры сделали телефон предметом для развлечения в ожидании автобуса или звонка. У владельца не было необходимости носить вторую вещь. Но встроенная игра обычно оставалась той же до замены самого телефона."
+              "title": "За кофе",
+              "narration": "Начнём с тех времён, когда до игр на Java было ещё несколько лет. В Nokia искали применение инфракрасному порту модели 6110. Танели Арманто вспомнил о «Змейке». По его словам, коллеги целые перерывы на кофе тратили на проверку игры вдвоём. Они садились напротив и направляли телефоны верхними торцами друг к другу. Расстояние примерно метр."
             },
             "en": {
-              "title": "A telephone as a gaming break",
-              "narration": "Built-in games made a telephone something to enjoy while waiting for a bus or a call. There was no need to carry a second object. A built-in game, however, usually remained the same until the phone was replaced."
+              "title": "Across the coffee table",
+              "narration": "Let’s start a few years before Java games. Nokia wanted a use for the infrared port on its 6110. Taneli Armanto thought of Snake. He remembers colleagues spending their coffee breaks testing the two-player game, the tops of two phones pointing at each other about a metre apart."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-03:1",
+            "java-me:4"
+          ]
         },
         {
           "id": "03-02",
@@ -343,18 +347,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Новая игра без нового телефона",
-              "narration": "Java ME позволила загружать небольшие приложения, используя общую основу для разных аппаратов. На практике экран, клавиатура и доступные API всё равно различались. Отсюда многочисленные версии одной игры."
+              "title": "Пока сменился кадр",
+              "narration": "Быстро нажмите и отпустите кнопку выстрела. Как игра на Java узнает о выстреле, если к тому времени, когда она проверит кнопки, палец вы уже убрали? В MIDP 2.0 был способ запомнить нажатие до следующей проверки. С одним неудобством. Даже если вы успеете нажать трижды, игра получит тот же ответ, что и после одного нажатия."
             },
             "en": {
-              "title": "A new game without a new phone",
-              "narration": "Java ME made it possible to download small applications built on a common foundation across handsets. In practice, displays, keyboards and available APIs still differed. Hence the many editions of the same game."
+              "title": "A tap between frames",
+              "narration": "Now try a quick tap on Fire. How does a Java game catch it if you’ve already let go by the time it checks the keys? One of the tools in MIDP 2.0 kept a record until the game asked. It had one small drawback. Tap three times between checks and the game got the same answer as for one tap."
             }
           },
           "playPromptEditorial": [
             "a local Java ME arcade game; notice the numeric keypad and portrait layout."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-03:2",
+            "java-me:6"
+          ]
         },
         {
           "id": "03-03",
@@ -363,16 +371,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Другая дорога",
-              "narration": "Sony Ericsson T610 напоминает, что Java не была единственным вариантом. Mophun предлагала собственную игровую среду и каталог. Два похожих телефона могли не понимать игры друг друга."
+              "title": "Чья очередь бить?",
+              "narration": "Сколько телефонов нужно на двоих для партии в мини-гольф? В марте 2003 года Эльдар Муртазин опробовал ранний образец Sony Ericsson T610. Можно было обойтись одним телефоном или играть каждому на своём по беспроводной связи. У T610, который представили на Тайване, мини-гольф был одной из трёх игр для Mophun."
             },
             "en": {
-              "title": "A different road",
-              "narration": "Sony Ericsson's T610 reminds us that Java was not the only option. Mophun offered its own game environment and catalogue. Two apparently similar phones could fail to understand each other's games."
+              "title": "Your turn at the tee",
+              "narration": "How many phones do we need for a round of miniature golf? On Sony Ericsson’s T610 the answer could be one or two. In March 2003 Eldar Murtazin tried an early handset. He could share it with an opponent or play over a wireless link. On the T610 sold in Taiwan, miniature golf was one of three games that ran on Mophun."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mophun:11",
+            "mophun:1"
+          ]
         },
         {
           "id": "03-04",
@@ -382,16 +394,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игры как услуги связи",
-              "narration": "В Японии i-appli, а на других рынках BREW показывали, как тесно игры были связаны с оператором и программной средой аппарата. Выбор сети мог определять доступный каталог не меньше, чем выбор модели."
+              "title": "Двое за столом",
+              "narration": "Вернёмся в 2001 год. В Японии уже можно было добавить приятеля в друзья и сыграть по сотовой сети в маджонг. Для быстроты в G-MODE оставили только раунд Востока. В Южной Корее у оператора KTF тоже была игра на двоих. Скачиваете Mobile Fortress на телефон с BREW, а соперник садится поближе, чтобы дотянуться до тех же кнопок."
             },
             "en": {
-              "title": "Games as network services",
-              "narration": "Japan's i-appli and BREW in other markets show how closely games were tied to carriers and handset software. The choice of network could shape the available catalogue as much as the choice of model."
+              "title": "Two at the table",
+              "narration": "Let’s go back to 2001. In Japan you could register a friend for a game of mahjong over the phone network. G-MODE shortened the game to just the east round. In South Korea, KTF offered a game for two to download to a BREW phone. In Mobile Fortress, your opponent had to sit close enough to reach the same keypad."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "doja:4",
+            "doja:5",
+            "brew:1",
+            "brew:5"
+          ]
         },
         {
           "id": "03-05",
@@ -400,18 +418,24 @@
           ],
           "copy": {
             "ru": {
-              "title": "Более сложные программы",
-              "narration": "Смартфоны Symbian давали разработчикам ещё один путь: программы для полноценной мобильной операционной системы. Игры могли использовать ресурсы аппарата иначе, чем небольшие Java-приложения."
+              "title": "Комар в комнате",
+              "narration": "У другого смартфона на Symbian, Siemens SX1, кнопки шли в два ряда по бокам экрана. Чтобы пальцы освоились с такой раскладкой, в телефон даже встроили игру Typegun. А теперь загляните в видоискатель. В игре Mozzies по вашей комнате летали комары. Чтобы взять комара на прицел, надо было двигать сам телефон."
             },
             "en": {
-              "title": "More ambitious software",
-              "narration": "Symbian smartphones gave developers another route: software for a full mobile operating system. Games could use handset resources differently from small Java applications."
+              "title": "A mosquito in the room",
+              "narration": "On another Symbian phone, the Siemens SX1, the keys ran up each side of the screen. There was even a game called Typegun to help you learn where they were. Now look through the camera. In Mozzies, mosquitoes flew across a live view of the room. To take aim, you moved the phone."
             }
           },
           "playPromptEditorial": [
             "a locally available Symbian game; compare its menus and scope with the Java title."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-03:3",
+            "tour-03:4",
+            "tour-03:5",
+            "tour-03:8"
+          ]
         },
         {
           "id": "03-06",
@@ -420,17 +444,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Каталог становится центральным",
-              "narration": "В июле 2008 года App Store начал распространять нативные приложения для iPhone и iPod touch. Apple сообщила о десяти миллионах загрузок за первые три дня. Установка софта стала заметной частью самого устройства."
+              "title": "Место для двух пальцев",
+              "narration": "Вернёмся за кофейный столик. Положим посередине один iPhone. В аэрохоккее от Acceleroto каждый водил пальцем по своей половине экрана, защищая ворота. В феврале 2009 года даже в бесплатной версии можно было здорово усложнить задачу обоим. Достаточно было выпустить на поле вторую шайбу."
             },
             "en": {
-              "title": "The catalogue takes centre stage",
-              "narration": "In July 2008 the App Store began distributing native applications for iPhone and iPod touch. Apple reported ten million downloads in the first three days. Installing software had become a central feature of the device itself."
+              "title": "Room for two fingers",
+              "narration": "Back to the coffee table. Set a single iPhone between the two players. In Acceleroto’s Air Hockey each of you moved a finger over your end of the screen to defend your goal. In February 2009 even the free edition came with a way to keep both players busy. You could put a second puck on the table."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional source:** https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/"
+          "editorialNotes": [],
+          "citations": [
+            "tour-03:6",
+            "tour-03:7"
           ]
         }
       ]
@@ -3122,8 +3148,8 @@
       "id": "tour-25",
       "group": "05-pocket-culture",
       "title": {
-        "ru": "До магазинов приложений",
-        "en": "Before app stores"
+        "ru": "Как покупали игры до App Store",
+        "en": "Buying games before the App Store"
       },
       "manuscript": "archive/guided-tours/manuscript/05-pocket-culture.md",
       "stops": [
@@ -3134,16 +3160,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Найти программу на компьютере",
-              "narration": "Владельцы КПК знакомились с программами на сайтах, в каталогах и сообществах. Затем файл переносили на карманное устройство, например через синхронизацию. Поиск и установка игры были двумя отдельными занятиями."
+              "title": "Три версии в одном архиве",
+              "narration": "С сайта Питера Спронка можно было скачать сразу три версии Space Trader 1.2.2. Для Palm III годилась самая лёгкая, чёрно-белая. Всего 284 КБ. Выбираете её на компьютере в программе Palm Install Tool, нажимаете кнопку HotSync, и игра переезжает на карманный компьютер."
             },
             "en": {
-              "title": "Finding a program on a computer",
-              "narration": "PDA owners discovered programs on websites, in catalogues and through communities. A file was then transferred to the handheld, for example by synchronisation. Finding a game and installing it were separate activities."
+              "title": "Three versions in one download",
+              "narration": "Pieter Spronck offered all three editions of Space Trader 1.2.2 in one download. Owners of a Palm III could leave the colour and greyscale files on the computer. The black and white game took up just 284 KB. Select that file in Palm’s Install Tool and the game travelled to the handheld the next time you pressed the HotSync button."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "palm-os:11",
+            "palm-os:1"
+          ]
         },
         {
           "id": "25-02",
@@ -3152,18 +3182,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Реклама с коротким номером",
-              "narration": "В эпоху кнопочных телефонов объявления предлагали отправить SMS или открыть WAP-ссылку, чтобы получить игру. Условия отличались по стране и оператору. Стоимость самого контента и передачи данных могла складываться по-разному."
+              "title": "Мелкий шрифт под полем битвы",
+              "narration": "Откроем ноябрьский номер «Хакера» за 2005 год. Под двумя картинками из «Age of Heroes. Армия Мрака» мелким шрифтом набраны модели телефонов. Найдите свой. Вот и наш Nokia 6230. Теперь над картинками ищем код заказа. Отправить его по СМС стоило 75 рублей без НДС. В ответ приходила ссылка для WAP-браузера."
             },
             "en": {
-              "title": "An advertisement with a short number",
-              "narration": "In the keypad-phone era, advertisements invited customers to send an SMS or visit a WAP link to obtain a game. Conditions varied by country and carrier. Content and data charges could be arranged in different ways."
+              "title": "The small print below the battle",
+              "narration": "Open the November 2005 issue of the Russian magazine Hacker. Under two pictures of Age of Heroes there’s a list in tiny print. Find your phone first. There’s the Nokia 6230. Now look above the pictures for the order code. A text message with that code cost 75 roubles before tax. Back came a link to open in the phone’s WAP browser."
             }
           },
           "playPromptEditorial": [
             "inspect a local JAR/JAD pair; observe descriptive metadata before launching."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-25:1"
+          ]
         },
         {
           "id": "25-03",
@@ -3172,16 +3205,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Витрина оператора",
-              "narration": "i-mode связал телефонные сервисы с удобным поиском контента через сеть оператора. Для японской i-appli важны не только сами игры, но и исчезнувшие страницы их распространения. Именно они объясняют, как игрок находил новое."
+              "title": "Что дадут завтра?",
+              "narration": "А в Японии в апреле 2001 года за 300 иен можно было получить месяц доступа к сайту головоломок G-MODE. На телефоне с i-appli вы закрашивали по подсказкам клетки на поле 20 на 20, пока не проступал рисунок. Эти японские кроссворды составлял Тэцуя Нисио. Сайт обещал по две новые задачи в день."
             },
             "en": {
-              "title": "The carrier's storefront",
-              "narration": "i-mode connected telephone services with convenient content discovery through the carrier network. For Japan's i-appli, the vanished distribution pages matter as much as the games. They explain how players found something new."
+              "title": "Two more tomorrow",
+              "narration": "In Japan, 300 yen bought a whole month at G-MODE’s puzzle site in April 2001. On an i-appli phone you could fill in a grid of twenty squares by twenty, following clues until a picture emerged. Tetsuya Nishio designed the picture puzzles. The site promised two new puzzles every day."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "doja:4"
+          ]
         },
         {
           "id": "25-04",
@@ -3190,16 +3226,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Доступ к каталогу",
-              "narration": "В системе BREW операторы участвовали в доставке и продаже программ. Доступность игры могла зависеть от подписки, модели и региона. История приложения не заканчивается на коде, который выполнял телефон."
+              "title": "Вместе со счётом за телефон",
+              "narration": "В январе 2004 года абонентам корейского оператора KTF сайт Daum предлагал полсотни игр. В одной из них надо было складывать монетки в стопку. Почитать правила можно было за компьютером. Игра загружалась прямо на телефон с BREW. За каждую загрузку в счёт за телефон вписывали от тысячи до двух с половиной тысяч вон."
             },
             "en": {
-              "title": "Access to the catalogue",
-              "narration": "In the BREW ecosystem, carriers participated in software delivery and sales. Game availability could depend on subscriptions, handset models and regions. An application's history extends beyond the code executed by the telephone."
+              "title": "Along with the phone bill",
+              "narration": "In South Korea, a game about stacking coins was one of about fifty that KTF customers could pick out on the Daum website in January 2004. You could read up on the rules at a computer. The game went straight to your BREW phone. Each download added 1,000 to 2,500 won to your phone bill."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "brew:6",
+            "brew:5"
+          ]
         },
         {
           "id": "25-05",
@@ -3208,18 +3248,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игры, которыми делились авторы",
-              "narration": "На GP32 и других открытых портативках сайты сообщества становились альтернативой официальной витрине. Автор выкладывал сборку, а игрок переносил её на карту памяти. Небольшой проект мог найти аудиторию без крупного издателя."
+              "title": "Папку тоже возьмите",
+              "narration": "За игрой для корейской консоли GP32 заглянем на сайт самого автора. Александр Бойг заново написал игру, в которую когда-то играл на своём 286-м. У его LapiGP в инструкции по установке важна одна строчка. В каталог GPMM на карте памяти надо положить и саму программу, и папку из того же архива. Можно приниматься за сортировку красных и зелёных шариков."
             },
             "en": {
-              "title": "Games shared by their authors",
-              "narration": "On GP32 and other open handhelds, community websites became an alternative to official storefronts. Authors published builds and players transferred them to memory cards. A small project could find an audience without a major publisher."
+              "title": "Take the folder too",
+              "narration": "For the Korean GP32 handheld, let’s go straight to the programmer’s website. Alexander Beug had written a new version of a game he remembered from his old 286. His LapiGP download came with one line of instructions that mattered. Put both the program and its companion folder in GPMM on the memory card. Now you could start sorting the red and green balls."
             }
           },
           "playPromptEditorial": [
             "launch an independently licensed local homebrew game and view its credited source."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-25:2",
+            "gp32:2"
+          ]
         },
         {
           "id": "25-06",
@@ -3228,17 +3272,18 @@
           ],
           "copy": {
             "ru": {
-              "title": "Установка в одно привычное место",
-              "narration": "App Store в 2008 году объединил поиск, загрузку и обновления приложений. Это не был первый цифровой каталог игр, но он сделал такой подход особенно заметным. Удобство одновременно усилило зависимость от центральной витрины."
+              "title": "Кабель ещё пригодится",
+              "narration": "В июле 2008 года купить игру в App Store можно было прямо с iPhone. Деньги списывались со счёта в iTunes, магазин сам сообщал об обновлениях. А помните, как мы ставили Space Trader? По-прежнему можно было выбрать игру на компьютере, в программе iTunes, и перенести её на телефон по кабелю USB."
             },
             "en": {
-              "title": "Installation in one familiar place",
-              "narration": "The App Store in 2008 brought application discovery, downloading and updates together. It was not the first digital game catalogue, but it made the approach especially visible. Convenience also increased dependence on a central storefront."
+              "title": "The cable still worked",
+              "narration": "In July 2008 you could buy a game in Apple’s App Store right on the iPhone. The charge went to your iTunes account, and the store let you know when an update was ready. Remember how we loaded Space Trader? You could still pick a game in iTunes on a computer and send it to your phone by USB."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional source:** https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/"
+          "editorialNotes": [],
+          "citations": [
+            "iphone-os:10"
           ]
         }
       ]

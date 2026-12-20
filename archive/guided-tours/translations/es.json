@@ -8,7 +8,7 @@
     "06-games-against-the-odds": "Juegos contra todo pronóstico",
     "tour-01": "Cuando los juegos cupieron en un bolsillo",
     "tour-02": "Un mundo sin píxeles",
-    "tour-03": "El nacimiento del juego móvil",
+    "tour-03": "Los primeros juegos de móvil",
     "tour-04": "Un ordenador que cabía en el bolsillo",
     "tour-05": "Los últimos años del teclado numérico",
     "tour-06": "El camino hacia el teléfono actual",
@@ -30,7 +30,7 @@
     "tour-22": "El arte de jugar con mandos incómodos",
     "tour-23": "Juegos que sonaban distinto",
     "tour-24": "Un juego, diez dispositivos",
-    "tour-25": "Antes de las tiendas de aplicaciones",
+    "tour-25": "Comprar juegos antes del App Store",
     "tour-26": "¿Jugamos por Bluetooth?",
     "tour-27": "Grandes aventuras en pantallas pequeñas",
     "tour-28": "Solo cinco minutos",
@@ -93,28 +93,28 @@
       "narration": "Microvisión permite a un juego construir imágenes a partir de puntos en lugar de siluetas predeterminadas. Ninguno de los dos tipos de pantalla mejora automáticamente un juego, pero compararlos revela diferentes formas de convertir las limitaciones en reglas."
     },
     "03-01": {
-      "title": "Un teléfono como descanso para jugar",
-      "narration": "Los juegos incorporados hacían que el teléfono fuera algo que disfrutar mientras se esperaba un autobús o una llamada, sin necesidad de llevar un segundo objeto. Un juego incorporado, sin embargo, por lo general permanecía igual hasta que se reemplazaba el teléfono."
+      "title": "A la hora del café",
+      "narration": "Empecemos unos años antes de los juegos en Java. Nokia buscaba un uso para el puerto de infrarrojos del 6110. A Taneli Armanto se le ocurrió Snake. Recuerda que sus compañeros se pasaban la pausa del café probando el modo para dos. A un metro de distancia, apuntaban la parte superior de un teléfono hacia la del otro."
     },
     "03-02": {
-      "title": "Un nuevo juego sin un nuevo teléfono",
-      "narration": "Java ME hizo posible descargar pequeñas aplicaciones construidas sobre una base común en todos los dispositivos móviles. En la práctica, las pantallas, los teclados y las API disponibles todavía difieren, de ahí las muchas ediciones del mismo juego."
+      "title": "Entre dos fotogramas",
+      "narration": "Pulsa y suelta enseguida el botón de disparo. ¿Cómo sabe un juego en Java que has disparado si ya has soltado el botón cuando consulta el teclado? MIDP 2.0 permitía guardar la pulsación hasta la siguiente consulta. Había un pequeño inconveniente. Aunque te diera tiempo a pulsar tres veces, el juego recibía la misma respuesta que si hubieras pulsado una."
     },
     "03-03": {
-      "title": "Un camino diferente",
-      "narration": "El T610 de Sony Ericsson nos recuerda que Java no era la única opción, Mophun ofrecía su propio entorno y catálogo de juegos. Dos teléfonos aparentemente similares podían no entender los juegos del otro."
+      "title": "¿Quién golpea ahora?",
+      "narration": "¿Cuántos móviles hacen falta para una partida de minigolf entre dos? En marzo de 2003, Eldar Murtazin probó un Sony Ericsson T610 de preserie. Podías compartir el teléfono con tu rival o conectar dos móviles sin cables. En el T610 que se presentó en Taiwán, el minigolf era uno de los tres juegos para Mophun."
     },
     "03-04": {
-      "title": "Juegos como servicios de red",
-      "narration": "El i-appli de Japón y el BREW en otros mercados muestran lo estrechamente vinculados que estaban los juegos a los operadores y al software de los móviles: la elección de la red podía dar forma al catálogo disponible tanto como la elección del modelo."
+      "title": "Dos a la mesa",
+      "narration": "Volvamos a 2001. En Japón podías añadir a un amigo a tu lista y jugar al mahjong con él por la red móvil. Para acortar la partida, G-MODE dejó solo la ronda del viento del este. En Corea del Sur, KTF también ofrecía un juego para dos. Cuando descargabas Mobile Fortress en un teléfono con BREW, tu rival tenía que sentarse lo bastante cerca para llegar al mismo teclado."
     },
     "03-05": {
-      "title": "Software más ambicioso",
-      "narration": "Los smartphones Symbian ofrecieron a los desarrolladores otra vía: software para un sistema operativo móvil completo, ya que los juegos podían usar los recursos del teléfono de manera diferente a las pequeñas aplicaciones Java."
+      "title": "Un mosquito en casa",
+      "narration": "En otro móvil con Symbian, el Siemens SX1, las teclas estaban repartidas a ambos lados de la pantalla. Hasta traía un juego, Typegun, para aprender dónde estaba cada una. Ahora mira por la cámara. En Mozzies los mosquitos sobrevolaban la imagen en directo de tu habitación. Para apuntar tenías que mover el teléfono."
     },
     "03-06": {
-      "title": "El catálogo toma el protagonismo",
-      "narration": "En julio de 2008, la App Store comenzó a distribuir aplicaciones nativas para iPhone y iPod touch. Apple reportó diez millones de descargas en los primeros tres días, la instalación de software se había convertido en una característica central del dispositivo en sí."
+      "title": "Sitio para dos dedos",
+      "narration": "Volvamos a la mesa del café. Pon un solo iPhone entre los dos jugadores. En Air Hockey, de Acceleroto, cada uno defendía su portería deslizando un dedo por su lado de la pantalla. En febrero de 2009 hasta la edición gratuita permitía complicarles la vida a ambos. Se podía poner en juego un segundo disco."
     },
     "04-01": {
       "title": "Un escritorio pequeño",
@@ -621,28 +621,28 @@
       "narration": "En los portátiles abiertos, los puertos se pueden rastrear a través de fuentes y compilaciones separadas. Xump, por ejemplo, tiene puertos para múltiples dispositivos, y la comparación revela dónde los desarrolladores adaptaron los controles o los gráficos para una nueva máquina."
     },
     "25-01": {
-      "title": "Buscar un programa en un ordenador",
-      "narration": "Los propietarios de PDA descubrieron programas en sitios web, en catálogos y a través de comunidades, y luego se transfirió un archivo a la PDA, por ejemplo, mediante sincronización. Encontrar un juego e instalarlo eran actividades separadas."
+      "title": "Tres versiones en una descarga",
+      "narration": "En la web de Pieter Spronck se descargaban las tres versiones de Space Trader 1.2.2 en un solo archivo. Para una Palm III podías dejar en el ordenador la versión en color y la de escala de grises. La de blanco y negro solo ocupaba 284 KB. La elegías en Palm Install Tool y, al pulsar el botón HotSync de la base, el juego pasaba a la agenda."
     },
     "25-02": {
-      "title": "Un anuncio con un número corto",
-      "narration": "En la era de los teléfonos con teclado, los anuncios invitaban a los clientes a enviar un SMS o visitar un enlace WAP para obtener un juego. Las condiciones variaban según el país y el operador."
+      "title": "La letra pequeña bajo la batalla",
+      "narration": "Abre el número de noviembre de 2005 de la revista rusa Hacker. Debajo de dos imágenes de Age of Heroes hay una lista en letra diminuta. Busca primero tu móvil. Ahí está el Nokia 6230. Encima de las imágenes verás el código del pedido. Enviarlo por SMS costaba 75 rublos más IVA. En respuesta recibías un enlace para el navegador WAP del móvil."
     },
     "25-03": {
-      "title": "El escaparate del transportista",
-      "narration": "Los servicios telefónicos conectados i-mode con cómodo descubrimiento de contenido a través de la red de operadores. Para i-appli de Japón, las páginas de distribución desaparecidas son tan importantes como los juegos, explican cómo los jugadores encontraron algo nuevo."
+      "title": "Mañana, otros dos",
+      "narration": "En Japón, en abril de 2001, por 300 yenes tenías un mes de acceso a la web de pasatiempos de G-MODE. En un móvil con i-appli seguías las pistas y pintabas casillas en una cuadrícula de veinte por veinte hasta que aparecía un dibujo. Tetsuya Nishio diseñaba estos puzles. La web prometía dos pasatiempos nuevos al día."
     },
     "25-04": {
-      "title": "Acceso al catálogo",
-      "narration": "En el ecosistema BREW, los operadores participaron en la entrega y venta de software. La disponibilidad de los juegos podía depender de las suscripciones, los modelos de teléfonos y las regiones, el historial de una aplicación se extiende más allá del código ejecutado por el teléfono."
+      "title": "En la factura del teléfono",
+      "narration": "En enero de 2004, los clientes de la operadora surcoreana KTF podían elegir entre unos cincuenta juegos en la web de Daum. Uno consistía en apilar monedas. Podías leer las reglas en el ordenador y el juego llegaba directamente al móvil con BREW. Cada descarga sumaba entre 1.000 y 2.500 wones a la factura del teléfono."
     },
     "25-05": {
-      "title": "Juegos compartidos por sus autores",
-      "narration": "En GP32 y otros portátiles abiertos, los sitios web de la comunidad se convirtieron en una alternativa a las tiendas oficiales, los autores publicaron compilaciones y los jugadores las transfirieron a tarjetas de memoria. Un proyecto pequeño podía encontrar una audiencia sin un editor importante."
+      "title": "Llévate también la carpeta",
+      "narration": "Para la consola coreana GP32, vayamos a la web del programador. Alexander Beug había vuelto a programar un juego que recordaba de su viejo 286. En las instrucciones de instalación de LapiGP había una línea clave. En el directorio GPMM de la tarjeta de memoria había que copiar tanto el programa como la carpeta que lo acompañaba. Ya podías ponerte a separar las bolas rojas de las verdes."
     },
     "25-06": {
-      "title": "Instalación en un lugar familiar",
-      "narration": "La App Store de 2008 unió el descubrimiento de aplicaciones, descargas y actualizaciones. No fue el primer catálogo digital de juegos, pero hizo que el enfoque fuera especialmente visible.La comodidad también aumentó la dependencia de una tienda central."
+      "title": "El cable aún servía",
+      "narration": "En julio de 2008 podías comprar un juego en el App Store de Apple desde el propio iPhone. El importe se cargaba a tu cuenta de iTunes y la tienda te avisaba cuando había una actualización. ¿Recuerdas cómo instalamos Space Trader? Seguía siendo posible elegir un juego en iTunes en el ordenador y pasarlo al móvil por cable USB."
     },
     "26-01": {
       "title": "Enviar un archivo a través del aire",

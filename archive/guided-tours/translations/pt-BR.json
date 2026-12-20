@@ -8,7 +8,7 @@
     "06-games-against-the-odds": "Jogos contra todas as probabilidades",
     "tour-01": "Quando os jogos passaram a caber no bolso",
     "tour-02": "Um mundo sem pixels",
-    "tour-03": "O nascimento dos jogos para celular",
+    "tour-03": "O começo dos jogos de celular",
     "tour-04": "Um computador que cabia no bolso",
     "tour-05": "Os últimos anos do teclado numérico",
     "tour-06": "O caminho até o celular de hoje",
@@ -30,7 +30,7 @@
     "tour-22": "A arte de jogar com controles difíceis",
     "tour-23": "Jogos que soavam diferentes",
     "tour-24": "Um jogo, dez aparelhos",
-    "tour-25": "Antes das lojas de aplicativos",
+    "tour-25": "Comprar jogos antes da App Store",
     "tour-26": "Vamos jogar por Bluetooth?",
     "tour-27": "Grandes aventuras em telas pequenas",
     "tour-28": "Só cinco minutos",
@@ -93,28 +93,28 @@
       "narration": "A Microvision permite que um jogo construa imagens a partir de pontos, em vez de silhuetas pré-determinadas. Nenhum dos dois tipos de exibição torna automaticamente um jogo melhor, comparando-os revela diferentes maneiras de transformar limitações em regras."
     },
     "03-01": {
-      "title": "Um telefone como uma pausa para jogar",
-      "narration": "Os jogos embutidos tornaram o telefone algo a ser apreciado enquanto se esperava um ônibus ou uma ligação, sem a necessidade de carregar um segundo objeto. Um jogo embutido, no entanto, geralmente permanecia o mesmo até que o telefone fosse substituído."
+      "title": "Na hora do café",
+      "narration": "Vamos voltar alguns anos antes dos jogos em Java. A Nokia queria dar uma utilidade à porta de infravermelho do 6110. Taneli Armanto pensou em Snake, o jogo da cobrinha. Ele lembra que os colegas passavam o intervalo do café testando o modo para dois. Apontavam o topo de um celular para o do outro, a mais ou menos um metro de distância."
     },
     "03-02": {
-      "title": "Um novo jogo sem um novo telefone",
-      "narration": "O Java ME tornou possível baixar pequenos aplicativos construídos em uma base comum entre dispositivos móveis. Na prática, telas, teclados e APIs disponíveis ainda diferem, daí as muitas edições do mesmo jogo."
+      "title": "Um toque entre duas imagens",
+      "narration": "Aperte e solte rapidinho a tecla de tiro. Como um jogo em Java sabe que você atirou se já soltou a tecla quando ele vai conferir? O MIDP 2.0 oferecia uma forma de guardar esse toque até a próxima consulta. Só tinha um porém. Mesmo que você apertasse três vezes nesse intervalo, o jogo recebia a mesma resposta que receberia com um único toque."
     },
     "03-03": {
-      "title": "Um caminho diferente",
-      "narration": "O T610 da Sony Ericsson nos lembra que o Java não era a única opção, a Mophun oferecia seu próprio ambiente e catálogo de jogos. Dois telefones aparentemente semelhantes poderiam não entender os jogos um do outro."
+      "title": "Quem dá a próxima tacada?",
+      "narration": "De quantos celulares duas pessoas precisam para jogar minigolfe? Em março de 2003, Eldar Murtazin testou uma unidade de pré-produção do Sony Ericsson T610. Dava para dividir o aparelho com o adversário ou conectar dois celulares sem fio. No T610 apresentado em Taiwan, o minigolfe era um dos três jogos para Mophun."
     },
     "03-04": {
-      "title": "Jogos como serviços de rede",
-      "narration": "O i-appli do Japão e o BREW em outros mercados mostram como os jogos estavam intimamente ligados às operadoras e ao software do aparelho.A escolha da rede poderia moldar o catálogo disponível tanto quanto a escolha do modelo."
+      "title": "Dois à mesa",
+      "narration": "De volta a 2001. No Japão você já podia cadastrar um amigo e jogar mahjong com ele pela rede celular. Para encurtar a partida, a G-MODE deixou só a rodada do vento leste. Na Coreia do Sul, a KTF também oferecia um jogo para dois. Depois que você baixava Mobile Fortress em um aparelho com BREW, o adversário tinha que chegar perto o bastante para alcançar o mesmo teclado."
     },
     "03-05": {
-      "title": "Software mais ambicioso",
-      "narration": "Os smartphones Symbian deram aos desenvolvedores outro caminho: software para um sistema operacional móvel completo.Jogos poderiam usar recursos do aparelho de forma diferente de pequenos aplicativos Java."
+      "title": "Um mosquito no quarto",
+      "narration": "Em outro celular com Symbian, o Siemens SX1, as teclas ficavam dos dois lados da tela. Havia até um jogo, Typegun, para aprender onde ficava cada uma. Agora olhe pela câmera. Em Mozzies, os mosquitos voavam sobre a imagem ao vivo do seu quarto. Para mirar, você mexia o próprio celular."
     },
     "03-06": {
-      "title": "O catálogo é o centro das atenções",
-      "narration": "Em julho de 2008, a App Store começou a distribuir aplicativos nativos para iPhone e iPod touch. A Apple relatou dez milhões de downloads nos primeiros três dias, a instalação de software tornou-se uma característica central do próprio dispositivo."
+      "title": "Espaço para dois dedos",
+      "narration": "Vamos voltar à mesa do café. Ponha um único iPhone entre os dois jogadores. Em Air Hockey, da Acceleroto, cada um defendia seu gol deslizando um dedo do seu lado da tela. Em fevereiro de 2009 até a versão gratuita tinha uma opção para complicar a vida dos dois. Dava para colocar um segundo disco em jogo."
     },
     "04-01": {
       "title": "Um pequeno desktop",
@@ -621,28 +621,28 @@
       "narration": "Em handhelds abertos, os ports podem ser rastreados através do código-fonte e de compilações separadas. O Xump, por exemplo, tem ports para vários dispositivos.A comparação revela onde os desenvolvedores adaptaram controles ou gráficos para uma nova máquina."
     },
     "25-01": {
-      "title": "Encontrar um programa em um computador",
-      "narration": "Os proprietários de PDA descobriam programas em sites, em catálogos e através de comunidades. Um arquivo era então transferido para o handheld, por exemplo, por sincronização.Encontrar um jogo e instalá-lo eram atividades separadas."
+      "title": "Três versões no mesmo arquivo",
+      "narration": "No site de Pieter Spronck, você baixava as três versões de Space Trader 1.2.2 de uma vez. Para o Palm III, dava para deixar no computador as versões em cores e em tons de cinza. A versão em preto e branco ocupava só 284 KB. Era só selecioná-la no Palm Install Tool e apertar o botão HotSync da base para transferir o jogo para o aparelho."
     },
     "25-02": {
-      "title": "Anúncio com um número curto",
-      "narration": "Na era dos telefones com teclado, os anúncios convidavam os clientes a enviar um SMS ou visitar um link WAP para obter um jogo. As condições variavam de país para país e de operadora para operadora."
+      "title": "As letras miúdas sob a batalha",
+      "narration": "Abra a edição de novembro de 2005 da revista russa Hacker. Abaixo de duas imagens de Age of Heroes há uma lista em letras miúdas. Primeiro procure seu celular. Lá está o Nokia 6230. Acima das imagens fica o código do pedido. Enviá-lo por SMS custava 75 rublos mais impostos. A resposta trazia um link para abrir no navegador WAP do celular."
     },
     "25-03": {
-      "title": "A loja da transportadora",
-      "narration": "Serviços de telefone conectados i-mode com descoberta conveniente de conteúdo através da rede de operadoras. Para o i-appli do Japão, as páginas de distribuição desaparecidas são tão importantes quanto os jogos, pois explicam como os jogadores encontraram algo novo."
+      "title": "Amanhã tem mais dois",
+      "narration": "No Japão, em abril de 2001, 300 ienes davam acesso por um mês ao site de quebra-cabeças da G-MODE. Num celular com i-appli, você seguia pistas e pintava os quadradinhos de uma grade de vinte por vinte até surgir um desenho. Quem criava esses desafios era Tetsuya Nishio. O site prometia dois quebra-cabeças novos por dia."
     },
     "25-04": {
-      "title": "Acesso ao catálogo",
-      "narration": "No ecossistema BREW, as operadoras participaram da entrega e venda de software. A disponibilidade de jogos pode depender de assinaturas, modelos de telefones e regiões.O histórico de um aplicativo se estende além do código executado pelo telefone."
+      "title": "Na conta do celular",
+      "narration": "Em janeiro de 2004, os clientes da operadora sul-coreana KTF podiam escolher entre cerca de cinquenta jogos no site da Daum. Em um deles, a tarefa era empilhar moedas. Você podia ler as regras no computador. O jogo ia direto para o celular com BREW. Cada download acrescentava de 1.000 a 2.500 wones à conta do celular."
     },
     "25-05": {
-      "title": "Jogos compartilhados por seus autores",
-      "narration": "No GP32 e outros handhelds abertos, sites comunitários tornaram-se uma alternativa às lojas oficiais. Autores publicavam compilações e jogadores transferiam-nas para cartões de memória. Um pequeno projeto podia encontrar um público sem uma grande editora."
+      "title": "Leve a pasta também",
+      "narration": "Para o portátil coreano GP32, vamos direto ao site do programador. Alexander Beug reescreveu um jogo que conhecia dos tempos do seu velho 286. Nas instruções de instalação de LapiGP, uma linha era essencial. Você precisava copiar o programa e a pasta que vinha com ele para o diretório GPMM do cartão de memória. Aí já podia começar a separar as bolas vermelhas das verdes."
     },
     "25-06": {
-      "title": "Instalação em um lugar familiar",
-      "narration": "A App Store, em 2008, reuniu a descoberta de aplicativos, downloads e atualizações. Não foi o primeiro catálogo digital de jogos, mas tornou a abordagem especialmente visível.A conveniência também aumentou a dependência de uma loja central."
+      "title": "O cabo ainda era útil",
+      "narration": "Em julho de 2008, dava para comprar um jogo na App Store da Apple pelo próprio iPhone. A cobrança ia para a conta do iTunes e a loja avisava quando saía uma atualização. Lembra como instalamos Space Trader? Ainda era possível escolher um jogo pelo iTunes no computador e passá-lo para o celular por um cabo USB."
     },
     "26-01": {
       "title": "Enviando um arquivo pelo ar",

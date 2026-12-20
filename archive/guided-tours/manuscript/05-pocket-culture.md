@@ -2,35 +2,40 @@
 
 Editorial manuscript • 2026-12-11 • EN/RU canonical copy. See ../README.md for source, media and gameplay rules.
 
-## 25 — До магазинов приложений / Before app stores
+## 25 — Как покупали игры до App Store / Buying games before the App Store
 **Route:** palm-os → java-me → doja → brew → gp32 → iphone-os
 
-### 1. palm-os — Найти программу на компьютере / Finding a program on a computer
-Владельцы КПК знакомились с программами на сайтах, в каталогах и сообществах. Затем файл переносили на карманное устройство, например через синхронизацию. Поиск и установка игры были двумя отдельными занятиями.
-PDA owners discovered programs on websites, in catalogues and through communities. A file was then transferred to the handheld, for example by synchronisation. Finding a game and installing it were separate activities.
+### 1. palm-os — Три версии в одном архиве / Three versions in one download
+С сайта Питера Спронка можно было скачать сразу три версии Space Trader 1.2.2. Для Palm III годилась самая лёгкая, чёрно-белая. Всего 284 КБ. Выбираете её на компьютере в программе Palm Install Tool, нажимаете кнопку HotSync, и игра переезжает на карманный компьютер.
+Pieter Spronck offered all three editions of Space Trader 1.2.2 in one download. Owners of a Palm III could leave the colour and greyscale files on the computer. The black and white game took up just 284 KB. Select that file in Palm’s Install Tool and the game travelled to the handheld the next time you pressed the HotSync button.
+**Evidence:** palm-os:11 palm-os:1
 
-### 2. java-me — Реклама с коротким номером / An advertisement with a short number
-В эпоху кнопочных телефонов объявления предлагали отправить SMS или открыть WAP-ссылку, чтобы получить игру. Условия отличались по стране и оператору. Стоимость самого контента и передачи данных могла складываться по-разному.
-In the keypad-phone era, advertisements invited customers to send an SMS or visit a WAP link to obtain a game. Conditions varied by country and carrier. Content and data charges could be arranged in different ways.
+### 2. java-me — Мелкий шрифт под полем битвы / The small print below the battle
+Откроем ноябрьский номер «Хакера» за 2005 год. Под двумя картинками из «Age of Heroes. Армия Мрака» мелким шрифтом набраны модели телефонов. Найдите свой. Вот и наш Nokia 6230. Теперь над картинками ищем код заказа. Отправить его по СМС стоило 75 рублей без НДС. В ответ приходила ссылка для WAP-браузера.
+Open the November 2005 issue of the Russian magazine Hacker. Under two pictures of Age of Heroes there’s a list in tiny print. Find your phone first. There’s the Nokia 6230. Now look above the pictures for the order code. A text message with that code cost 75 roubles before tax. Back came a link to open in the phone’s WAP browser.
 **Play:** inspect a local JAR/JAD pair; observe descriptive metadata before launching.
+**Evidence:** tour-25:1
 
-### 3. doja — Витрина оператора / The carrier's storefront
-i-mode связал телефонные сервисы с удобным поиском контента через сеть оператора. Для японской i-appli важны не только сами игры, но и исчезнувшие страницы их распространения. Именно они объясняют, как игрок находил новое.
-i-mode connected telephone services with convenient content discovery through the carrier network. For Japan's i-appli, the vanished distribution pages matter as much as the games. They explain how players found something new.
+### 3. doja — Что дадут завтра? / Two more tomorrow
+А в Японии в апреле 2001 года за 300 иен можно было получить месяц доступа к сайту головоломок G-MODE. На телефоне с i-appli вы закрашивали по подсказкам клетки на поле 20 на 20, пока не проступал рисунок. Эти японские кроссворды составлял Тэцуя Нисио. Сайт обещал по две новые задачи в день.
+In Japan, 300 yen bought a whole month at G-MODE’s puzzle site in April 2001. On an i-appli phone you could fill in a grid of twenty squares by twenty, following clues until a picture emerged. Tetsuya Nishio designed the picture puzzles. The site promised two new puzzles every day.
+**Evidence:** doja:4
 
-### 4. brew — Доступ к каталогу / Access to the catalogue
-В системе BREW операторы участвовали в доставке и продаже программ. Доступность игры могла зависеть от подписки, модели и региона. История приложения не заканчивается на коде, который выполнял телефон.
-In the BREW ecosystem, carriers participated in software delivery and sales. Game availability could depend on subscriptions, handset models and regions. An application's history extends beyond the code executed by the telephone.
+### 4. brew — Вместе со счётом за телефон / Along with the phone bill
+В январе 2004 года абонентам корейского оператора KTF сайт Daum предлагал полсотни игр. В одной из них надо было складывать монетки в стопку. Почитать правила можно было за компьютером. Игра загружалась прямо на телефон с BREW. За каждую загрузку в счёт за телефон вписывали от тысячи до двух с половиной тысяч вон.
+In South Korea, a game about stacking coins was one of about fifty that KTF customers could pick out on the Daum website in January 2004. You could read up on the rules at a computer. The game went straight to your BREW phone. Each download added 1,000 to 2,500 won to your phone bill.
+**Evidence:** brew:6 brew:5
 
-### 5. gp32 — Игры, которыми делились авторы / Games shared by their authors
-На GP32 и других открытых портативках сайты сообщества становились альтернативой официальной витрине. Автор выкладывал сборку, а игрок переносил её на карту памяти. Небольшой проект мог найти аудиторию без крупного издателя.
-On GP32 and other open handhelds, community websites became an alternative to official storefronts. Authors published builds and players transferred them to memory cards. A small project could find an audience without a major publisher.
+### 5. gp32 — Папку тоже возьмите / Take the folder too
+За игрой для корейской консоли GP32 заглянем на сайт самого автора. Александр Бойг заново написал игру, в которую когда-то играл на своём 286-м. У его LapiGP в инструкции по установке важна одна строчка. В каталог GPMM на карте памяти надо положить и саму программу, и папку из того же архива. Можно приниматься за сортировку красных и зелёных шариков.
+For the Korean GP32 handheld, let’s go straight to the programmer’s website. Alexander Beug had written a new version of a game he remembered from his old 286. His LapiGP download came with one line of instructions that mattered. Put both the program and its companion folder in GPMM on the memory card. Now you could start sorting the red and green balls.
 **Play:** launch an independently licensed local homebrew game and view its credited source.
+**Evidence:** tour-25:2 gp32:2
 
-### 6. iphone-os — Установка в одно привычное место / Installation in one familiar place
-App Store в 2008 году объединил поиск, загрузку и обновления приложений. Это не был первый цифровой каталог игр, но он сделал такой подход особенно заметным. Удобство одновременно усилило зависимость от центральной витрины.
-The App Store in 2008 brought application discovery, downloading and updates together. It was not the first digital game catalogue, but it made the approach especially visible. Convenience also increased dependence on a central storefront.
-**Additional source:** https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/
+### 6. iphone-os — Кабель ещё пригодится / The cable still worked
+В июле 2008 года купить игру в App Store можно было прямо с iPhone. Деньги списывались со счёта в iTunes, магазин сам сообщал об обновлениях. А помните, как мы ставили Space Trader? По-прежнему можно было выбрать игру на компьютере, в программе iTunes, и перенести её на телефон по кабелю USB.
+In July 2008 you could buy a game in Apple’s App Store right on the iPhone. The charge went to your iTunes account, and the store let you know when an update was ready. Remember how we loaded Space Trader? You could still pick a game in iTunes on a computer and send it to your phone by USB.
+**Evidence:** iphone-os:10
 
 ## 26 — Поиграем по Bluetooth? / Shall we play over Bluetooth?
 **Route:** palm-os → cybiko → java-me → n-gage → n-gage → danger

@@ -1,0 +1,249 @@
+{
+  "id": "tour-03",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "03-01": {
+      "sources": [
+        "tour-03:1",
+        "java-me:4"
+      ],
+      "supports": "Armanto's account of two-player testing. Snake predates the J2ME game in the Java exhibit. Avoid any claim of priority or that the 6110 ran Java."
+    },
+    "03-02": {
+      "sources": [
+        "tour-03:2",
+        "java-me:6"
+      ],
+      "supports": "Illustration of polling with MIDP 2.0 GameCanvas.getKeyStates. The three taps are a thought experiment. Multiple events can be captured by other means."
+    },
+    "03-03": {
+      "sources": [
+        "mophun:11",
+        "mophun:1"
+      ],
+      "supports": "Russian pre-release test lists both ways of playing. Separately, the Taiwanese announcement explicitly names mini golf as one of the Mophun titles. Do not assume regional software was identical."
+    },
+    "03-04": {
+      "sources": [
+        "doja:4",
+        "doja:5",
+        "brew:1",
+        "brew:5"
+      ],
+      "supports": "Game mode, network play, east round and matching by name in Japan. In Korea Double in Mobile Fortress uses one phone. KTF offered the game on Multipack."
+    },
+    "03-05": {
+      "sources": [
+        "tour-03:3",
+        "tour-03:4",
+        "tour-03:5",
+        "tour-03:8"
+      ],
+      "supports": "An additional example on Symbian. Siemens specification, C-LAB and museum. Key strips, Typegun and overlay on camera feed. No claim about camera emulation."
+    },
+    "03-06": {
+      "sources": [
+        "tour-03:6",
+        "tour-03:7"
+      ],
+      "supports": "Acceleroto's 2009 launch note for Air Hockey Free and Brandon's test of the full game. Same screen, two players, two pucks optional.",
+      "earlierLeads": [
+        "**Additional source:** https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/"
+      ]
+    }
+  },
+  "thread": "Follow the players’ hands from two Nokia 6110 prototypes to a shared touchscreen. Distinguish the built-in game from Java and bring the players back to the same table. The mechanism for playing with another person also changes with the handset.",
+  "limits": [
+    "Armanto is recalling the test setup. One metre is neither a required nor a maximum range. The Finnish article dates the game to 1997. Dates for retail sale vary, so the story does not date the tests or the start of sales. The Java example illustrates one documented way to read buttons. The SX1 is a second example of a Symbian phone, separate from the pictured Nokia. The camera game and the infrared link describe original equipment only."
+  ],
+  "references": [
+    {
+      "url": "https://www.pelit.fi/artikkelit/nokian-matopeli-a-game-of-worms/",
+      "type": "interview",
+      "language": "fi",
+      "date": "2014-02-10",
+      "by": "Taneli Armanto with Juho Kuorikoski / Pelit",
+      "title": "Nokian Matopeli – A Game of Worms",
+      "locator": "Introduction and paragraphs on the infrared link and multiplayer tests",
+      "supports": "6110, 1997. A team looking for uses for infrared. Prototypes held with their tops about a metre apart, colleagues testing at coffee breaks.",
+      "topics": {
+        "en": "A metre between phones",
+        "ru": "Метр между телефонами",
+        "es": "A un metro de distancia",
+        "pt-BR": "A um metro de distância",
+        "fr": "À un mètre de distance",
+        "de": "Ein Meter Abstand",
+        "ja": "1メートルの距離",
+        "zh-CN": "相隔一米",
+        "ar": "على بعد متر",
+        "he": "מרחק של מטר"
+      }
+    },
+    {
+      "url": "https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/javax/microedition/lcdui/game/GameCanvas.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2006",
+      "by": "Sun Microsystems and Motorola",
+      "title": "GameCanvas (MID Profile)",
+      "locator": "getKeyStates(), FIRE_PRESSED and clearing latched state",
+      "supports": "For a visible MIDP 2.0 GameCanvas, a bit flags at least one press since the previous poll, even after release. No count of presses is returned.",
+      "topics": {
+        "en": "A quick tap",
+        "ru": "Короткое нажатие",
+        "es": "Una pulsación breve",
+        "pt-BR": "Um toque rápido",
+        "fr": "Une pression brève",
+        "de": "Kurzer Tastendruck",
+        "ja": "一瞬の入力",
+        "zh-CN": "短按一次",
+        "ar": "ضغطة سريعة",
+        "he": "לחיצה קצרה"
+      }
+    },
+    {
+      "url": "https://firmware.center/firmware/Siemens/SX1%20%28K1%29/Service%20Docs/SX1%20Data%20Sheet.pdf#page=2",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-09-02",
+      "by": "Siemens",
+      "title": "SX1 Data Sheet",
+      "locator": "Page 1, Technical Profile",
+      "supports": "Symbian OS, Series 60 and VGA camera. This is a specification sheet.",
+      "topics": {
+        "en": "SX1 specifications",
+        "ru": "Характеристики SX1",
+        "es": "Ficha del SX1",
+        "pt-BR": "Ficha do SX1",
+        "fr": "Fiche du SX1",
+        "de": "Daten zum SX1",
+        "ja": "SX1の仕様",
+        "zh-CN": "SX1 的规格",
+        "ar": "مواصفات SX1",
+        "he": "מפרט ה־SX1"
+      }
+    },
+    {
+      "url": "https://www.c-lab.de/fileadmin-eim/clab/C-LAB_Reports/1_C-LAB-TR-2005-1-Augmented_Reality_Information_im_Fokus.pdf#page=14",
+      "type": "secondary",
+      "language": "de",
+      "date": "2005",
+      "by": "Christine Ludwig and Christian Reimann / C-LAB, Siemens and Universität Paderborn",
+      "title": "Augmented Reality: Information im Fokus",
+      "locator": "C-LAB Report 4, no. 1, p. 14, Mozzies",
+      "supports": "Mosquitoes drawn on the view of the surroundings on a Siemens SX1. Game already installed.",
+      "topics": {
+        "en": "Mosquitoes on screen",
+        "ru": "Комары на экране",
+        "es": "Mosquitos en pantalla",
+        "pt-BR": "Mosquitos na tela",
+        "fr": "Moustiques à l’écran",
+        "de": "Mücken auf dem Display",
+        "ja": "画面に現れる蚊",
+        "zh-CN": "屏幕上的蚊子",
+        "ar": "بعوض على الشاشة",
+        "he": "יתושים על המסך"
+      }
+    },
+    {
+      "url": "https://www.mobilephonemuseum.com/phone-detail/siemens-sx1",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Mobile Phone Museum",
+      "title": "Siemens – SX1",
+      "locator": "Features, paragraphs on the keypad, Typegun and Mozzies",
+      "supports": "Vertical strips of keys, training game and aiming at insects over the camera feed.",
+      "topics": {
+        "en": "Learning the keypad",
+        "ru": "Осваиваем кнопки",
+        "es": "Aprender el teclado",
+        "pt-BR": "Treino no teclado",
+        "fr": "Apprivoiser le clavier",
+        "de": "Tastentraining",
+        "ja": "キーの練習",
+        "zh-CN": "熟悉按键",
+        "ar": "تعلّم لوحة المفاتيح",
+        "he": "תרגול במקשים"
+      }
+    },
+    {
+      "url": "https://www.macworld.com/article/201429/airhockey.html",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-12-07",
+      "by": "John Brandon / Macworld",
+      "title": "Air hockey games for iPhone",
+      "locator": "Introduction, Air Hockey and Arcade Hockey",
+      "supports": "Review of three games, each with simultaneous play on the same screen. Touch responsiveness of Acceleroto’s Air Hockey.",
+      "topics": {
+        "en": "Hockey on one screen",
+        "ru": "Хоккей на одном экране",
+        "es": "Hockey en una pantalla",
+        "pt-BR": "Hóquei na mesma tela",
+        "fr": "Hockey sur un seul écran",
+        "de": "Hockey auf einem Display",
+        "ja": "1画面で対戦",
+        "zh-CN": "同屏对战",
+        "ar": "هوكي على شاشة واحدة",
+        "he": "הוקי על מסך אחד"
+      }
+    },
+    {
+      "url": "https://acceleroto.com/2009/02/air-hockey-free-released/",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-02-04",
+      "by": "Acceleroto",
+      "title": "Air Hockey Free released!",
+      "locator": "First paragraph",
+      "supports": "Paid and free editions of Air Hockey for iPhone both included a two-puck option.",
+      "topics": {
+        "en": "Two pucks",
+        "ru": "Две шайбы",
+        "es": "Dos discos",
+        "pt-BR": "Dois discos",
+        "fr": "Deux palets",
+        "de": "Zwei Pucks",
+        "ja": "パックを2個使う",
+        "zh-CN": "两枚球饼",
+        "ar": "قرصان في الملعب",
+        "he": "שתי דסקיות"
+      }
+    },
+    {
+      "url": "https://www.pervasive.ifi.lmu.de/workshops/w3/papers_2005/paelke_reimann.pdf#page=4",
+      "type": "secondary",
+      "language": "en",
+      "date": "2005",
+      "by": "Volker Paelke and Christian Reimann",
+      "title": "Vision-Based Interaction – A First Glance at Playing MR Games in the Real-World Around Us",
+      "locator": "p. 4 and figure 3, positioning",
+      "supports": "Two-dimensional detection of motion and crosshair aiming with Mozzies on SX1.",
+      "topics": {
+        "en": "Aiming with the camera",
+        "ru": "Прицел в камере",
+        "es": "Apuntar con la cámara",
+        "pt-BR": "Usar a câmera para mirar",
+        "fr": "Viser avec la caméra",
+        "de": "Mit der Kamera zielen",
+        "ja": "カメラで狙う",
+        "zh-CN": "用摄像头瞄准",
+        "ar": "التصويب بالكاميرا",
+        "he": "כיוון בעזרת המצלמה"
+      }
+    }
+  ]
+}

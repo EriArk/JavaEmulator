@@ -129,3 +129,7 @@ Two walks, twelve stops. Milton Bradley’s instructions, an unfinished virtual 
 ## 2026-12-20 · 11:27 UTC · Browser games, mobile animation and school hardware
 
 The new exhibits trace a documented edge in Canabalt, the difference between Nokia 6300 and 6300i, a Prizm demo tested both on a simulator and on an fx-CG20, and what a Didj buyer had to download. Checked the text and references across eight app and two additional web languages. Local website pass at 4836293e matched the source export, including the initial five reviewed tours. No change to the live site or installed catalogues.
+
+## 2026-12-20 · 11:35 UTC · Two players and a page of tiny print
+
+Kept two routes distinct. Armanto’s recollection, a Java input rule, the Siemens camera experiment and tabletop hockey explain how games felt in the hand. A scanned order form, Japanese puzzle service and Korean billing release show how games reached a phone. Verified both complete itineraries and all ten language sets. This is a source checkpoint.

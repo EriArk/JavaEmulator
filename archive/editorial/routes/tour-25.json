@@ -1,0 +1,110 @@
+{
+  "id": "tour-25",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "25-01": {
+      "sources": [
+        "palm-os:11",
+        "palm-os:1"
+      ],
+      "supports": "Spronck’s download sizes for the three builds, the Palm III handbook on installation at the next HotSync and the HotSync button. The black and white build works on the original model. Do not generalise to Palm IIIc."
+    },
+    "25-02": {
+      "sources": [
+        "tour-25:1"
+      ],
+      "supports": "Page checked visually, including the handset list and instructions for SMS and WAP. Quote the rouble price exclusive of VAT. Neither obsolete payment number nor order code is reproduced."
+    },
+    "25-03": {
+      "sources": [
+        "doja:4"
+      ],
+      "supports": "Second half of Matsushita’s 24 April article. Nishio’s 20 by 20 picture puzzle, monthly price and two new puzzles a day across the service, not necessarily two pictures."
+    },
+    "25-04": {
+      "sources": [
+        "brew:6",
+        "brew:5"
+      ],
+      "supports": "Daum’s Korean text, including the per-download charge on the phone bill and the coin game. Qualcomm identifies KTF Multipack with BREW."
+    },
+    "25-05": {
+      "sources": [
+        "tour-25:2",
+        "gp32:2"
+      ],
+      "supports": "Beug ran the older game on his 286 and later wrote the GP32 game. GPMM directory, accompanying folder and sorting colours. Shields confirms the storage medium."
+    },
+    "25-06": {
+      "sources": [
+        "iphone-os:10"
+      ],
+      "supports": "Apple’s last product paragraph describes on-device purchases, iTunes billing, update notices, desktop shop and USB sync. Only the workflow is compared with Palm.",
+      "earlierLeads": [
+        "**Additional source:** https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/"
+      ]
+    }
+  },
+  "thread": "Follow a game from its point of sale or the developer’s site to the player. The first and last stops put two generations of desktop synchronisation side by side. App Store means Apple’s shop, not a claim of priority.",
+  "limits": [
+    "A historical example of a paid SMS in a printed advertisement, never an invitation to use an old number. Nothing about fees for data transfer is inferred from it. Price and title belong to this offer only. LapiGP shows a distribution method. The author’s ZIP is neither bundled here nor treated as a redistribution licence."
+  ],
+  "references": [
+    {
+      "url": "https://xakep.ru/wp-content/uploads/2014/08/xa_11_2005_low.pdf#page=137",
+      "type": "archive",
+      "language": "ru",
+      "date": "2005-11",
+      "by": "MobileRelax / Хакер, № 11 (83)",
+      "title": "Игры",
+      "locator": "PDF page 137. Heading and small print under Age of Heroes, left column Инструкция по закачке and note on Мотив",
+      "supports": "Age of Heroes: Армия Мрака. The compatibility list includes Nokia 6230. An order SMS with a code brought a download link for the WAP browser. The quoted price was 75 roubles or US$2.50 before VAT. The number varied for one operator.",
+      "topics": {
+        "en": "An ad from 2005",
+        "ru": "Реклама 2005 года",
+        "es": "Anuncio de 2005",
+        "pt-BR": "Anúncio de 2005",
+        "fr": "Une publicité de 2005",
+        "de": "Anzeige von 2005",
+        "ja": "2005年の広告",
+        "zh-CN": "2005 年的广告",
+        "ar": "إعلان من عام 2005",
+        "he": "מודעה משנת 2005"
+      }
+    },
+    {
+      "url": "https://www.alexpage.de/older-projects/lapigp/",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Alexander Beug",
+      "title": "LapiGP",
+      "locator": "Overview, Download, Installation and Gameplay",
+      "supports": "Played an earlier game on a 286, wrote his GP32 version afresh. Beta 2 ZIP, program and folder both under GPMM. Ten points for the yellow ball.",
+      "topics": {
+        "en": "LapiGP installation",
+        "ru": "Установка LapiGP",
+        "es": "Instalar LapiGP",
+        "pt-BR": "Instalação de LapiGP",
+        "fr": "Installer LapiGP",
+        "de": "LapiGP installieren",
+        "ja": "LapiGPの導入",
+        "zh-CN": "安装 LapiGP",
+        "ar": "تثبيت LapiGP",
+        "he": "התקנת LapiGP"
+      }
+    }
+  ]
+}
