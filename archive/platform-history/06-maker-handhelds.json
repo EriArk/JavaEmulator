@@ -1701,7 +1701,7 @@
         },
         "pt-BR": {
           "headline": "Sumiu na sessão de fotos",
-          "article": "Raymond Wong conseguiu perder o Thumby enquanto o fotografava para a revista Input. A TinyCircuits, de Ohio, tinha encaixado uma tela e seis contatos de controle num console de chaveiro de apenas 18 milímetros de largura. Wong gostou do clique bem definido dos botões. Para acertar o botão que queria, precisava usar a unha. Na bancada em Akron, Ben Rose, o engenheiro que projetou a placa, montava peças com a ajuda de um microscópio."
+          "article": "Raymond Wong conseguiu perder o Thumby enquanto o fotografava para a revista Input. A TinyCircuits, de Ohio, tinha encaixado uma tela e seis botões de controle num console de chaveiro de apenas 18 milímetros de largura. Wong gostou do clique bem definido dos botões. Para acertar o botão que queria, precisava usar a unha. Na bancada em Akron, Ben Rose, o engenheiro que projetou a placa, montava peças com a ajuda de um microscópio."
         },
         "ru": {
           "headline": "Потерялась на фотосъёмке",
@@ -1709,7 +1709,7 @@
         },
         "fr": {
           "headline": "Égarée pendant la séance photo",
-          "article": "Raymond Wong a réussi à égarer la Thumby en la photographiant pour Input. TinyCircuits, une entreprise de l’Ohio, avait logé un écran et six contacts de jeu dans une console porte-clés de 18 millimètres de large. Wong aimait bien le déclic très net des boutons. Pour viser juste, il avait besoin de ses ongles. À l’atelier d’Akron, Ben Rose, l’ingénieur qui avait dessiné le circuit imprimé, assemblait les pièces sous un microscope."
+          "article": "Raymond Wong a réussi à égarer la Thumby en la photographiant pour Input. TinyCircuits, une entreprise de l’Ohio, avait logé un écran et six boutons de jeu dans une console porte-clés de 18 millimètres de large. Wong aimait bien le déclic très net des boutons. Pour viser juste, il avait besoin de ses ongles. À l’atelier d’Akron, Ben Rose, l’ingénieur qui avait dessiné le circuit imprimé, assemblait les pièces sous un microscope."
         },
         "de": {
           "headline": "Beim Fotografieren verlegt",
@@ -1721,7 +1721,7 @@
         },
         "zh-CN": {
           "headline": "拍着拍着就找不到了",
-          "article": "《Input》的雷蒙德·黄给 Thumby 拍照时，竟把手边的掌机弄丢了。美国俄亥俄州的 TinyCircuits 在宽仅 18 毫米的钥匙扣掌机上塞进了一块屏幕和六个游戏按键触点。黄很喜欢按下去那一下清脆的咔嗒声。要准确按中想按的键，他得用指甲。在阿克伦的工作台前，设计电路板的工程师本·罗斯要借助显微镜来装配零件。"
+          "article": "《Input》的雷蒙德·黄给 Thumby 拍照时，竟把手边的掌机弄丢了。美国俄亥俄州的 TinyCircuits 在宽仅 18 毫米的钥匙扣掌机上塞进了一块屏幕和六个游戏按键。黄很喜欢按下去那一下清脆的咔嗒声。要准确按中想按的键，他得用指甲。在阿克伦的工作台前，设计电路板的工程师本·罗斯要借助显微镜来装配零件。"
         }
       },
       "sourceLabels": [
@@ -1867,7 +1867,7 @@
               "heading": "В ожидании розовой",
               "paragraphs": [
                 "В сентябре 2021 года Вонг указал обычную для кампании цену в 19 долларов. На его экземпляре стояло пять игр. Сверху помещался выключатель, на чёрно-белом экране — 72 точки по горизонтали и 40 по вертикали. Вместе с цепочкой приставка весила 5,3 грамма.",
-                "Кен Бёрнс и его команда из TinyCircuits собирались начать отправку в феврале 2022 года. Большую часть приставок для тех, кто успел оформить ранний заказ по льготной цене, разослали уже за последние две недели декабря 2021-го. Но ещё одна Thumby другого цвета могла задержать всю посылку. У изготовителя корпусов возникли трудности с одним из красителей. В марте TinyCircuits показала на фото, какой получилась малиновая приставка. Вышла розовая. Расцветку ещё разрешали поменять.",
+                "Кен Бёрнс и его команда из TinyCircuits собирались начать отправку в феврале 2022 года. Большую часть приставок для тех, кто успел оформить ранний заказ по льготной цене, разослали уже за последние две недели декабря 2021-го. Но ещё одна Thumby другого цвета могла задержать всю посылку. У изготовителя корпусов возникли трудности с одним из красителей. В марте TinyCircuits показала на фото, какой получилась приставка цвета маджента. Вышла розовая. Расцветку ещё разрешали поменять.",
                 "18 октября компания сообщила, что разослала свыше десяти тысяч Thumby более чем шести тысячам участников сборов на Kickstarter и Indiegogo. В собственном магазине TinyCircuits приставка теперь стоила 29,95 доллара."
               ]
             },
@@ -1907,7 +1907,7 @@
               "heading": "ピンクを待つ人たち",
               "paragraphs": [
                 "2021年9月、ウォンが紹介した通常の出資額は1台19ドル。手元の試用機はゲームを5本内蔵し、電源スイッチは上部、白黒画面は横72ドット、縦40ドットだった。チェーンを入れても重さは5.3グラムだ。",
-                "ケン・バーンズら TinyCircuits のチームは2022年2月に発送を始める予定だった。早期割引分の大半は2021年12月の最後の2週間でもう発送できた。ところが色違いをもう1台頼むと、荷物ごと遅れることがあった。ケースの成形業者がある顔料に手を焼いていたのだ。3月に同社が写真を公開した。マゼンタのはずがピンクに仕上がった。まだ他の色に変更できた。",
+                "ケン・バーンズら TinyCircuits のチームは2022年2月に発送を始める予定だった。早期割引分の大半は2021年12月の最後の2週間でもう発送できた。ところが色違いをもう1台頼むと、荷物ごと遅れることがあった。ケースの成形業者がある顔料に手を焼いていたのだ。2022年3月に TinyCircuits が写真を公開した。マゼンタのはずがピンクに仕上がった。まだ他の色に変更できた。",
                 "10月18日、同社は Kickstarter と Indiegogo を合わせて6千人を超える支援者に1万台以上を発送したと報告した。直販店の値段は29.95ドルになっていた。"
               ]
             },
@@ -2418,7 +2418,7 @@
               "paragraphs": [
                 "On 8 August 2024 Ken Burns and his team in Ohio reported reaching their Kickstarter goal in 41 minutes. A purple Thumby Color cost $49 to back, the other colours $55, before postage.",
                 "The first run amounted to five hundred circuit boards. A Linux computer fitted with extra USB cards loaded the software and games into a whole batch at a time. Each console then went through a test before packing. On 26 December the team counted 271 orders sent out, about four hundred machines.",
-                "In May the company reported having to reorder a thousand sets of glass covers for the screens after a quality problem. By late August 2025 local news outlet Signal Akron put production at about four thousand consoles."
+                "In May 2025 the company reported having to reorder a thousand sets of glass covers for the screens after a quality problem. By late August 2025 local news outlet Signal Akron put production at about four thousand consoles."
               ]
             },
             "ru": {
@@ -2806,7 +2806,7 @@
             "es": {
               "heading": "Cinco segundos de carretera",
               "paragraphs": [
-                "En octubre, Sokolov publicó enlaces a más de veinte juegos. Elegías MicroRace, pulsabas Compile y luego Run. Para llevarte la carrera a casa, encendías la ESPboy con el motor instalado y mantenías pulsado el botón B. La consola creaba su propia red wifi. Una vez conectado, podías copiar el juego compilado a la memoria de la consola desde una página del navegador.",
+                "En octubre, Sokolov publicó enlaces a más de veinte juegos. Elegías MicroRace, pulsabas Compile y luego Run. Para llevarte la carrera a casa, mantenías pulsado el botón B al encender la ESPboy con el motor instalado. La consola creaba su propia red wifi. Una vez conectado, podías copiar el juego compilado a la memoria de la consola desde una página del navegador.",
                 "Hacia arriba aceleras y hacia abajo frenas. Si recoges combustible por el camino, ganas diez unidades. Eso te da unos cinco segundos más si te cabe todo en el depósito. Si chocas con otro coche, te paras en seco. Cuanta más velocidad lleves, más daño puedes sufrir.",
                 "Fíjate en el asfalto. Corax lo dibujó franja a franja. Cerca del horizonte la imagen tenía 32 puntos de ancho. Un poco más cerca medía el doble. Bajo las ruedas ocupaba los 128 puntos de la pantalla."
               ]
@@ -2823,7 +2823,7 @@
               "heading": "Cinq secondes de route",
               "paragraphs": [
                 "En octobre, Sokolov publia des liens vers une bonne vingtaine de jeux. On choisissait MicroRace, puis on cliquait sur Compile et sur Run. Pour emporter la course avec soi, on allumait un ESPboy équipé du moteur en maintenant le bouton B enfoncé. La console créait son propre réseau Wi-Fi. Une fois la connexion établie, une page du navigateur permettait de copier le jeu compilé dans la mémoire de la console.",
-                "Flèche vers le haut pour accélérer, vers le bas pour freiner. Au passage, faites le plein de dix unités. Si le réservoir peut les contenir, vous gagnez environ cinq secondes de course. Un choc avec une autre voiture vous arrête net. Plus vous allez vite, plus vous risquez de dégâts.",
+                "Flèche vers le haut pour accélérer, vers le bas pour freiner. Chaque réserve de carburant ramassée sur la route rapporte dix unités. Si le réservoir peut les contenir, vous gagnez environ cinq secondes de course. Un choc avec une autre voiture vous arrête net. Plus vous allez vite, plus vous risquez de dégâts.",
                 "Regardez la chaussée. Corax l’a dessinée bande par bande. À l’horizon, il a pris une image de 32 points de large. Un peu plus près, il a doublé sa largeur. Sous vos roues, elle occupe les 128 points de l’écran."
               ]
             },
@@ -3451,56 +3451,56 @@
               "heading": "Two files for one badge",
               "paragraphs": [
                 "In July 2019 Anne Barela showed how to make a name tag with three blocks in the Arcade editor. She had readers draw their names pixel by pixel on a white stripe. Save the project and you got a PNG picture. Give someone that picture and they could open it in Arcade with all your blocks in place.",
-                "The board took a different file. Choose PyBadge in the editor to get a UF2. Connect the board with a USB data cable and press reset on the back to make it appear as a drive. Drag the file there and the badge would restart with your name on it."
+                "The board took a different file. Choose PyBadge in the editor to get a UF2. Connect the board with a USB data cable. With MakeCode running, press reset once on the back to make it appear as a drive. Drag the file there and the badge would restart with your name on it."
               ]
             },
             "ru": {
               "heading": "Два файла для одного бейджа",
               "paragraphs": [
                 "В июле 2019 года Энн Барела показала, как собрать именной бейдж из трёх блоков в редакторе Arcade. Имя читатели выводили по точкам на белой полосе. Сохранишь проект, получишь картинку PNG. Отправишь её приятелю, а он откроет картинку в Arcade и увидит все твои блоки на своих местах.",
-                "Для самой платы нужен был другой файл. В редакторе выбирали PyBadge и скачивали UF2. Плату подключали по USB кабелем для передачи данных и нажимали кнопку сброса с обратной стороны. На компьютере появлялся новый диск. Оставалось перетащить туда файл, и после перезагрузки на бейдже появлялось ваше имя."
+                "Для самой платы нужен был другой файл. В редакторе выбирали PyBadge и скачивали UF2. Плату подключали к компьютеру кабелем USB для передачи данных. Если на ней уже работала MakeCode, хватало одного нажатия на кнопку сброса с обратной стороны. На компьютере появлялся новый диск. Оставалось перетащить туда файл, и после перезагрузки на бейдже появлялось ваше имя."
               ]
             },
             "es": {
               "heading": "Dos archivos para una acreditación",
               "paragraphs": [
                 "En julio de 2019 Anne Barela enseñó a hacer una acreditación con tres bloques en el editor de Arcade. Los lectores dibujaban su nombre píxel a píxel sobre una franja blanca. Al guardar el proyecto obtenías una imagen PNG. Se la pasabas a un amigo y al abrirla en Arcade encontraba todos tus bloques en su sitio.",
-                "La placa necesitaba otro archivo. Elegías PyBadge en el editor y descargabas un UF2. Conectabas la placa por USB con un cable de datos y pulsabas el botón de reinicio de atrás. En el ordenador aparecía una unidad de disco. Arrastrabas allí el archivo y la placa se reiniciaba con tu nombre en pantalla."
+                "La placa necesitaba otro archivo. Elegías PyBadge en el editor y descargabas un UF2. Conectabas la placa por USB con un cable de datos. Si ya ejecutaba MakeCode, bastaba con pulsar una vez el botón de reinicio de atrás. En el ordenador aparecía una unidad de disco. Arrastrabas allí el archivo y la placa se reiniciaba con tu nombre en pantalla."
               ]
             },
             "pt-BR": {
               "heading": "Dois arquivos para um crachá",
               "paragraphs": [
                 "Em julho de 2019, Anne Barela ensinou a fazer um crachá com três blocos no editor do Arcade. A proposta era desenhar o próprio nome ponto por ponto sobre uma faixa branca. Ao salvar o projeto, você recebia uma imagem PNG. Podia passar a imagem para um amigo e, quando ele a abrisse no Arcade, os blocos estariam todos no lugar.",
-                "A placa precisava de outro arquivo. Você escolhia PyBadge no editor e baixava um UF2. Ligava a placa ao computador com um cabo USB de dados e apertava o botão de reiniciar na parte de trás. Aparecia uma unidade de disco. Era só arrastar o arquivo para lá e o crachá reiniciava com seu nome na tela."
+                "A placa precisava de outro arquivo. Você escolhia PyBadge no editor e baixava um UF2. Ligava a placa ao computador com um cabo USB de dados. Se a placa já rodava o MakeCode, bastava apertar uma vez o botão de reiniciar na parte de trás. Aparecia uma unidade de disco. Era só arrastar o arquivo para lá e o crachá reiniciava com seu nome na tela."
               ]
             },
             "fr": {
               "heading": "Deux fichiers pour un badge",
               "paragraphs": [
                 "En juillet 2019, Anne Barela a montré comment réaliser un badge nominatif avec trois blocs dans l’éditeur d’Arcade. Elle proposait de tracer son prénom point par point sur une bande blanche. En enregistrant le projet, on obtenait une image PNG. Un ami à qui on passait cette image pouvait l’ouvrir dans Arcade et y retrouver tous les blocs en place.",
-                "Il fallait un autre fichier pour la carte. On choisissait PyBadge dans l’éditeur pour obtenir un UF2. On branchait la carte à l’ordinateur avec un câble USB de données et on appuyait sur le bouton de réinitialisation au dos. Un disque apparaissait. On y glissait le fichier et le badge redémarrait en affichant le prénom."
+                "Il fallait un autre fichier pour la carte. On choisissait PyBadge dans l’éditeur pour obtenir un UF2. On branchait la carte à l’ordinateur avec un câble USB de données. Si elle exécutait déjà MakeCode, il suffisait d’appuyer une fois sur le bouton de réinitialisation au dos. Un disque apparaissait. On y glissait le fichier et le badge redémarrait en affichant le prénom."
               ]
             },
             "de": {
               "heading": "Zwei Dateien für ein Namensschild",
               "paragraphs": [
                 "Im Juli 2019 zeigte Anne Barela, wie man im Arcade-Editor aus drei Blöcken ein Namensschild baut. Die Leser sollten ihren Namen Punkt für Punkt auf einen weißen Streifen zeichnen. Beim Speichern entstand ein PNG-Bild. Gab man dieses Bild weiter, konnte der Empfänger es in Arcade öffnen und fand alle Blöcke an ihrem Platz vor.",
-                "Die Platine brauchte eine andere Datei. Man wählte im Editor PyBadge aus und bekam eine UF2-Datei. Dann schloss man die Platine per USB-Datenkabel an und drückte die Reset-Taste auf der Rückseite. Am Computer erschien ein Laufwerk. Zog man die Datei darauf, startete das Gerät neu und zeigte den Namen an."
+                "Die Platine brauchte eine andere Datei. Man wählte im Editor PyBadge aus und bekam eine UF2-Datei. Dann schloss man die Platine per USB-Datenkabel an. Lief darauf bereits MakeCode, genügte ein Druck auf die Reset-Taste auf der Rückseite. Am Computer erschien ein Laufwerk. Zog man die Datei darauf, startete das Gerät neu und zeigte den Namen an."
               ]
             },
             "ja": {
               "heading": "名札1枚にファイルが2つ",
               "paragraphs": [
                 "2019年7月、アン・バレラはArcadeのエディターでブロックを3個使って名札を作る手順を紹介した。白い帯の上に自分の名前を1ドットずつ描く。プロジェクトを保存するとPNG画像ができる。この画像を友人に渡してArcadeで開いてもらうと、組み立てたブロックがそのまま現れた。",
-                "基板に入れるのは別のファイルだ。エディターでPyBadgeを選び、UF2ファイルをダウンロードする。データ通信用のUSBケーブルでつないで裏のリセットボタンを押すと、パソコンにドライブが現れる。そこにファイルをドラッグすると、名札が再起動して自分の名前が表示された。"
+                "基板に入れるのは別のファイルだ。エディターでPyBadgeを選び、UF2ファイルをダウンロードする。データ通信用のUSBケーブルでつなぐ。基板で既にMakeCodeが動いていれば、裏のリセットボタンを1回押すだけで、パソコンにドライブが現れる。そこにファイルをドラッグすると、名札が再起動して自分の名前が表示された。"
               ]
             },
             "zh-CN": {
               "heading": "一张胸牌，两个文件",
               "paragraphs": [
                 "2019年7月，安妮·巴雷拉示范了如何在Arcade编辑器里用三块积木做一张姓名牌。她让读者在白色横条上一点一点画出自己的名字。保存项目时会得到一张PNG图片。把图片发给朋友，朋友用Arcade打开，拼好的积木就原封不动地出现在眼前。",
-                "电路板需要的是另一个文件。在编辑器中选PyBadge，下载UF2文件。用USB数据线连接电脑，按一下板子背面的复位键，电脑上就会出现一个新盘。把文件拖进去，胸牌重启，屏幕上便出现了你的名字。"
+                "电路板需要的是另一个文件。在编辑器中选PyBadge，下载UF2文件。用USB数据线连接电脑。如果板子上已经运行着MakeCode，按一下背面的复位键，电脑上就会出现一个新盘。把文件拖进去，胸牌重启，屏幕上便出现了你的名字。"
               ]
             }
           }
@@ -4144,7 +4144,7 @@
           "Legenda do mapa",
           "Cristais e primeiro trajeto",
           "Como X mostra a solução",
-          "Primeira partida e BOOTSEL",
+          "Primeira inicialização e BOOTSEL",
           "Replay de cada volta",
           "Resfriamento do canhão"
         ],
@@ -4157,7 +4157,7 @@
           "Cristaux et premier trajet",
           "La solution avec X",
           "Premier démarrage et BOOTSEL",
-          "Le détail des tours",
+          "La rediffusion de chaque tour",
           "Refroidissement du canon"
         ],
         "de": [

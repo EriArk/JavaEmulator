@@ -3298,7 +3298,7 @@
         },
         "zh-CN": {
           "headline": "拇指少走了一段路",
-          "article": "ITmedia的西尾由纪用夏普J-SH51玩《铁板阵》时，改了两个开火键的位置。默认设置是按星号键打飞机，按0键轰炸地面。她改用同一列的3和6，拇指上下移动的距离比左右移动短。另一只拇指可以整个压在方向键上转动。飞行时，方向键正中的F键不起作用。"
+          "article": "ITmedia的西尾ゆき用夏普J-SH51玩《铁板阵》时，改了两个开火键的位置。默认设置是按星号键打飞机，按0键轰炸地面。她改用同一列的3和6，拇指上下移动的距离比左右移动短。另一只拇指可以整个压在方向键上转动。飞行时，方向键正中的F键不起作用。"
         }
       },
       "sourceLabels": [
@@ -3565,7 +3565,7 @@
               ]
             },
             "ru": {
-              "heading": "Что не поместилось на SD",
+              "heading": "Что нельзя перенести на SD",
               "paragraphs": [
                 "1 марта 2002 года, по данным Кэндзи Сайто, в крупных магазинах Токио за J-SH51 с новым контрактом просили около 29 800 иен. Белую модель продавали только в регионе Токай. Справа от клавиатуры был разъём для карты SD. На карту записывали музыку прямо с проигрывателя компакт-дисков. С неё даже запускали программы Java.",
                 "С Xevious или Space Harrier этот фокус не проходил. Обе игры запрещалось переносить на карту. Им приходилось делить 500 КБ внутренней памяти. За Xevious шли через «Игры» в «Наборы игр», к сервису Namco за 300 иен в месяц."
@@ -3607,7 +3607,7 @@
               ]
             },
             "zh-CN": {
-              "heading": "有了SD卡也装不下",
+              "heading": "不能转存到SD卡的游戏",
               "paragraphs": [
                 "据斋藤健二报道，2002年3月1日，在东京的大型商店新签合约购买J-SH51约需29,800日元。白色款只在东海地区出售。键盘右侧有个SD卡槽，可以直接从CD播放机录音乐到卡上，也能从卡上启动Java程序。",
                 "《铁板阵》和《太空哈利》却不能移到卡上，两款游戏得挤在机身的500 KB空间里。找《铁板阵》要先选“游戏”，再选“游戏包”，进入南梦宫每月收费300日元的服务。"
@@ -3699,7 +3699,7 @@
           "J-SH51 ports and SD slot",
           "Tokyo launch price",
           "Which apps ran from SD",
-          "Testing Sega games",
+          "Testing Xevious",
           "Typing against the clock"
         ],
         "ru": [
@@ -3714,7 +3714,7 @@
           "Разъёмы и слот SD на J-SH51",
           "Цена на старте в Токио",
           "Что запускалось с SD",
-          "Проверка игр Sega",
+          "Как играется Xevious",
           "Набор букв на время"
         ],
         "es": [
@@ -3729,7 +3729,7 @@
           "Conexiones y ranura SD del J-SH51",
           "Precio de lanzamiento en Tokio",
           "Qué se podía ejecutar desde la SD",
-          "Prueba de juegos de Sega",
+          "Prueba de Xevious",
           "Teclear contrarreloj"
         ],
         "pt-BR": [
@@ -3744,7 +3744,7 @@
           "Conexões e entrada SD do J-SH51",
           "Preço de lançamento em Tóquio",
           "Quais aplicativos rodavam no cartão SD",
-          "Teste dos jogos da Sega",
+          "Teste de Xevious",
           "Digitação contra o tempo"
         ],
         "fr": [
@@ -3759,7 +3759,7 @@
           "Prises et lecteur SD du J-SH51",
           "Prix de lancement à Tokyo",
           "Les applications sur carte SD",
-          "Essai de jeux Sega",
+          "Essai de Xevious",
           "Frappe chronométrée"
         ],
         "de": [
@@ -3774,7 +3774,7 @@
           "Anschlüsse und SD-Schacht des J-SH51",
           "Einführungspreis in Tokio",
           "Programme auf der SD-Karte",
-          "Sega-Spiele im Test",
+          "Xevious im Test",
           "Tippen gegen die Uhr"
         ],
         "ja": [
@@ -3789,7 +3789,7 @@
           "J-SH51の端子とSDスロット",
           "東京での発売価格",
           "SDから起動できるアプリ",
-          "セガのゲームを試す",
+          "「ゼビウス」を試す",
           "制限時間内の文字入力"
         ],
         "zh-CN": [
@@ -3804,7 +3804,7 @@
           "J-SH51 接口与 SD 卡槽",
           "东京首发价",
           "能从 SD 卡运行的应用",
-          "试玩世嘉游戏",
+          "试玩《铁板阵》",
           "限时打字"
         ]
       }
@@ -4077,7 +4077,7 @@
               "paragraphs": [
                 "¿Cuánto tiempo estaría dispuesta a esperar una persona para descargar un juego? A 9,6 kilobits por segundo, ¿cuánto juego se le podía enviar en ese tiempo? Así explicaba Takeshi Natsuno, responsable de contenidos de DoCoMo, el límite de los primeros 503i. El programa comprimido debía caber en 10 KB.",
                 "El propio Miyaji hizo el juego de mahjong en red de G-MODE, 対戦雀荘ぐるじゃむ. Podría haber sentado a cuatro personas a la mesa, pero cada una habría tenido que esperar demasiado para volver a jugar. Dejó dos plazas y solo la ronda del viento del este. Según Miyaji, una partida duraba de media entre once y quince minutos.",
-                "Hubo sitio para el golpeteo de las fichas y para dos melodías, una para quien ganaba y otra para quien perdía. El jugador pagaba por los datos transmitidos. Miyaji pasó cerca de una semana ajustando parámetros para intentar ahorrar incluso un 0,2 %. Se podía añadir a un amigo, jugar con él y consultar la puntuación al terminar."
+                "Hubo sitio para el golpeteo de las fichas y para dos melodías, una para quien ganaba y otra para quien perdía. El jugador pagaba por los datos transmitidos. Miyaji pasó cerca de una semana ajustando parámetros para intentar ahorrar incluso un 0,2 %. Se podía añadir a un amigo, jugar con él y consultar tu índice de nivel al terminar."
               ]
             },
             "pt-BR": {
@@ -4085,7 +4085,7 @@
               "paragraphs": [
                 "Quanto tempo alguém esperaria para baixar um jogo? A 9,6 quilobits por segundo, quanto do jogo daria para enviar nesse intervalo? Foi assim que Takeshi Natsuno, responsável pelo conteúdo da DoCoMo, explicou o limite dos primeiros 503i. O programa compactado precisava caber em 10 KB.",
                 "O próprio Miyaji fez o jogo de mahjong em rede da G-MODE, 対戦雀荘ぐるじゃむ. Dava para pôr quatro pessoas na mesa, mas cada uma teria de esperar demais pela sua vez. Ficaram duas e só a rodada do vento leste. Segundo Miyaji, uma partida durava em média de onze a quinze minutos.",
-                "Couberam ali o bater das peças e duas melodias, uma para quem ganhava e outra para quem perdia. O jogador pagava pelos dados transmitidos. Miyaji passou cerca de uma semana ajustando parâmetros para ver onde poderia economizar até mesmo 0,2%. Dava para cadastrar um amigo, jogar com ele e conferir a pontuação no fim."
+                "Couberam ali o bater das peças e duas melodias, uma para quem ganhava e outra para quem perdia. O jogador pagava pelos dados transmitidos. Miyaji passou cerca de uma semana ajustando parâmetros para ver onde poderia economizar até mesmo 0,2%. Dava para cadastrar um amigo, jogar com ele e conferir sua classificação depois da partida."
               ]
             },
             "fr": {
@@ -4117,7 +4117,7 @@
               "paragraphs": [
                 "下载一个游戏，用户愿意等多久？按每秒9.6千比特的速度，这段时间里又能传来多少游戏内容？DoCoMo的内容负责人夏野刚这样解释第一批503i手机的限制。一个程序压缩后最多10 KB。",
                 "宫路亲自做了一款联网麻将游戏《対戦雀荘ぐるじゃむ》。原本可以坐下四个人，但等上一圈实在太久。于是他留下两人，只打东风圈。据宫路说，一场平均要花11到15分钟。",
-                "10 KB里装下了出牌的声音，赢家和输家听到的曲子也各不相同。流量费得由玩家自己掏。宫路花了约一个星期调参数，连省下0.2%的机会也要找一找。玩家可以把朋友加进名单，约好打一场，打完查看自己的积分。"
+                "10 KB里装下了出牌的声音，赢家和输家听到的曲子也各不相同。流量费得由玩家自己掏。宫路花了约一个星期调参数，连省下0.2%的机会也要找一找。玩家可以把朋友加进名单，约好打一场，打完查看自己的等级分。"
               ]
             }
           }
@@ -6264,7 +6264,7 @@
           "Кто звонит при закрытой крышке",
           "Зум и чувствительность",
           "Цена с контрактом в Токио",
-          "Список моделей для игры Dwango"
+          "Телефоны с поддержкой Dwango Game Arena"
         ],
         "es": [
           "El coste de datos en Daifugō",
@@ -7710,14 +7710,14 @@
             "en": {
               "heading": "A family album",
               "paragraphs": [
-                "The name PMB887x comes up again in the work of enthusiasts recreating the hardware of phones built around two chips, the PMB8875 and PMB8876. In their emulator the C65, S65 and CX70 all belong to the SGL group. Each gets its own entry.",
+                "The name PMB887x comes up again in the work of enthusiasts recreating the hardware of phones built around either the PMB8875 or the PMB8876. In their emulator the C65, S65 and CX70 all belong to the SGL group. Each gets its own entry.",
                 "On the CX70 animated characters appeared even outside the games. Leave the keypad unlocked and the phone idle for just over a minute and Phone Pilot might explain how to send a picture message. Igor Nemtsev liked the animation in AMF Xtreme Bowling and Siemens 3D Rally. He found it hard to steer with such small keys."
               ]
             },
             "ru": {
               "heading": "Семейный альбом",
               "paragraphs": [
-                "Обозначение PMB887x взяли на вооружение энтузиасты, которые воссоздают в эмуляторе устройство телефонов на двух микросхемах этой серии, PMB8875 и PMB8876. Аппараты C65, S65 и CX70 в их списке относятся к одной группе SGL. На каждую модель отведена отдельная строка.",
+                "Обозначение PMB887x взяли на вооружение энтузиасты, которые воссоздают в эмуляторе устройство телефонов на базе одной из двух микросхем этой серии, PMB8875 или PMB8876. Аппараты C65, S65 и CX70 в их списке относятся к одной группе SGL. На каждую модель отведена отдельная строка.",
                 "На CX70 с объёмной анимацией знакомились ещё до запуска игр. Стоило чуть больше минуты не трогать телефон с разблокированной клавиатурой, как помощник Phone Pilot принимался объяснять, например, как отправить MMS. Обозревателю Игорю Немцеву понравилась анимация в AMF Xtreme Bowling и Siemens 3D Rally. Вот только на маленьких клавишах было трудно рулить."
               ]
             },
@@ -7745,7 +7745,7 @@
             "de": {
               "heading": "Familienalbum",
               "paragraphs": [
-                "Der Name PMB887x begegnet uns bei einer Gruppe von Enthusiasten wieder, die die Hardware von Handys mit den Chips PMB8875 und PMB8876 nachbildet. In ihrem Emulator gehören C65, S65 und CX70 zur Gruppe SGL. Jedes Modell hat einen eigenen Eintrag.",
+                "Der Name PMB887x begegnet uns bei einer Gruppe von Enthusiasten wieder, die die Hardware von Handys mit dem Chip PMB8875 oder PMB8876 nachbildet. In ihrem Emulator gehören C65, S65 und CX70 zur Gruppe SGL. Jedes Modell hat einen eigenen Eintrag.",
                 "Auf dem CX70 traten animierte Figuren auch außerhalb der Spiele auf. Ließ man das Handy bei ausgeschalteter Tastensperre etwas länger als eine Minute liegen, erklärte der Assistent Phone Pilot etwa den MMS-Versand. Dem Tester Igor Nemzew gefielen die Animationen in AMF Xtreme Bowling und Siemens 3D Rally. Mit den winzigen Tasten fiel ihm das Lenken allerdings schwer."
               ]
             },
@@ -7783,7 +7783,7 @@
               "heading": "Room for another race",
               "paragraphs": [
                 "The games on the S65 were Java programs. Of the three that turned up in all the reviews, Worms won especially warm recommendations from both Melnichuk and Mobile-review’s Eldar Murtazin. Some Java applications took up to a minute to load in Murtazin’s test.",
-                "Owners could remove programs and use Download Assistant to add fresh ones. The phone sorted them into two folders. Games got one to themselves. In Applications the Survival Dictionary offered travellers useful phrases in five languages, starting from English."
+                "Owners could remove programs and use Download Assistant to add fresh ones. The phone sorted them into two folders. Games got one to themselves. In Applications the Survival Dictionary offered travellers useful English phrases translated into five languages."
               ]
             },
             "ru": {

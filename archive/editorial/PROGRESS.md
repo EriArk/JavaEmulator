@@ -236,4 +236,8 @@ Thirteen more articles checked in ten languages. Attribute the disputed BrickBre
 
 ## 2026-12-20 · 13:31 UTC · What did the player choose?
 
-Checked twelve more histories in ten languages. Separate the difficulty settings in Catcher Fields from guesses, Star network sessions from the extra HTTP session, and the colour depth of Flash Lite from the player version. Narrowed the scope of the paddle and cartridge examples to the documented tests.
+Checked twelve more histories in ten languages. Separate the three difficulty settings in Catcher Fields from guesses and Star network sessions from the extra HTTP session. The Flash Lite entry credits Index with developing Q-JAM. The report does not identify the person who demonstrated it.
+
+## 2026-12-20 · 13:37 UTC · Ninety exhibits through the translation check
+
+Applied the final 24 comparison reports. Checked 10 and 50 KB for the N503i, the two cameras’ settings for EZplus, early Z6 timing, 271 orders versus 400 units for Thumby Color and 200 versus 240 lines on PicoPad. The ledger records what each comparison covered. Corrected the Q-JAM summary in this journal.
