@@ -137,34 +137,40 @@ N-Gage added dedicated physical controls to a phone. This did not make every gam
 Playdate's crank is not for routine charging and does not replace every button. It is a distinct analogue input. An author can invent an action that simply did not exist on a numeric keypad.
 **Play:** a local crank-oriented Playdate game if input support is available.
 
-## 23 — Игры, которые звучали иначе / Games that sounded different
+## 23 — Как звучали игры / How games sounded
 **Route:** gamewatch → tigerlcd → java-me → mophun → symbian → arduboy
 
-### 1. gamewatch — Сигнал как правило / A signal as a rule
-В ранней электронной игрушке короткий звук мог сообщать о событии, даже если игрок не успел взглянуть на экран. Один сигнал обозначал ошибку, другой — действие. Звуковая обратная связь не требовала оркестра.
-In an early electronic toy, a brief sound could announce an event even if the player had not looked at the screen. One signal meant a mistake, another an action. Audio feedback did not require an orchestra.
+### 1. gamewatch — Жонглёр набирает темп / A juggler picks up speed
+Начнём с двух мячей. Удержите оба в воздухе. Упустите хоть один, и игра окончена. В апреле 2010 года игрок из Японии распаковал переиздание Ball от Nintendo и рассказал, что заставляло его нервничать. Чем быстрее летели мячи, тем чаще пищала игра. В этом издании можно было нажать TIME и попробовать жонглировать в тишине.
+Let’s start with a pair of balls. Keep both in the air. Drop one and the game is over. In April 2010 a Japanese player unpacked a reissue of Nintendo’s Ball and wrote about the strain of keeping up as the balls flew faster. Even the beeps got closer together. On this edition you could try the same trick in silence by pressing TIME.
 **Play:** a supported local Game & Watch simulator or game; listen for event cues if audio is implemented.
+**Evidence:** gamewatch:5 tour-23:1 tour-23:2
 
-### 2. tigerlcd — Узнать героя по нескольким нотам / Recognising a hero in a few notes
-Звуки небольших LCD-игр часто были очень простыми. Ритм и повторение помогали обозначить опасность или успех. Игрок связывал короткие сигналы с происходящим, придавая им смысл.
-The sounds of small LCD games were often very simple. Rhythm and repetition helped signal danger or success. Players associated brief cues with what was happening, giving them meaning.
+### 2. tigerlcd — Дайте судье договорить / Wait for the umpire
+А теперь на трибунах шумят болельщики. В говорящей версии Tiger’s Baseball All Stars диктор зачитывает состав команды, слышен стук биты, судья объявляет аут. Попробуйте заменить подающего полевым игроком. В ответ раздастся короткий писк. Даже у кнопки выключения есть особое указание в инструкции. Прежде чем нажать OFF, дайте судье и диктору договорить.
+Here comes a whole crowd. In the talking edition of Tiger’s Baseball All Stars, an announcer reads out the line-up, the bat cracks and the umpire calls you out. Try to replace the pitcher with a fielder and all you’ll get is a beep. Even the instructions for switching off have something to say about sound. Wait for the umpire and the announcer to finish speaking.
+**Evidence:** tour-23:3
 
-### 3. java-me — Мелодия как набор команд / A melody as a set of instructions
-На многих телефонах MIDI был удобным способом хранить музыку без больших аудиофайлов. Но звучание зависело от синтезатора конкретной модели. Одна мелодия могла иметь разный тембр на двух аппаратах.
-On many phones, MIDI was a convenient way to store music without large recordings. Its sound depended on the synthesiser in a particular model. The same melody could have a different timbre on two handsets.
+### 3. java-me — Последняя монетка / The last coin
+Иногда тишину за вас выбирал программист. В 2003 году Мика Тамменкоски показал, как его команда приспосабливала игры на Java к разным телефонам. Посмотрите на пример с монетками. В одном варианте, когда вы подбираете последнюю, звучит особый сигнал и открывается бонусная игра. В следующем бонус остался, а строчку, которая воспроизводила звук, убрали.
+Sometimes the programmer chose silence for you. In 2003 Mika Tammenkoski showed how his team adapted Java games for different phones. Look at the example with the coins. In one version the last coin earns you a special sound and opens a bonus game. In the next, the bonus game is still there. The line that plays the sound is gone.
+**Evidence:** java-me:8
 
-### 4. mophun — Свой способ воспроизведения / Its own way of playing sound
-Специализированные мобильные игровые среды предоставляли собственные интерфейсы звука. Автору приходилось учитывать и доступную память, и число одновременно звучащих событий. Универсальность формата не гарантировала универсального звучания.
-Specialised mobile game environments supplied their own audio interfaces. An author had to account for available memory and simultaneous sounds. A common format did not guarantee a common sound.
+### 4. mophun — Кто выбрал мелодию? / Who chose the tune?
+На Sony Ericsson T610 шли игры и для Java, и для Mophun. В Mophun программист мог узнать, что умеет телефон, и воспроизвести звук. А у владельца T610 была своя маленькая студия. В программе Music DJ можно было собрать из коротких музыкальных фрагментов файл MIDI. И услышать своё сочинение, когда кто-нибудь позвонит.
+Sony Ericsson’s T610 ran both Java and Mophun games. Mophun gave programmers a way to play sounds and ask what the phone could do. You had a little music studio of your own on the T610. Open Music DJ and piece together short passages to make a MIDI file. You could hear your work the next time someone called.
+**Evidence:** mophun:3 mophun:7
 
-### 5. symbian — От сигналов к звуковой сцене / From cues to a soundscape
-Более мощные смартфоны позволяли использовать сложнее устроенный звук и записанные аудиофрагменты. Но громкоговоритель телефона по-прежнему отличался от домашних колонок. Звуковая композиция должна была оставаться разборчивой.
-More capable smartphones allowed more elaborate audio and recorded clips. A phone speaker still differed from home loudspeakers. A game's sound design needed to remain intelligible.
+### 5. symbian — На старте слышна Amiga / An Amiga at the races
+Обозревателю All About Symbian заглавная мелодия K-Rally напомнила компьютер Amiga. Стоит начать гонку, и в игре польской студии Infinite Dreams 2006 года зазвучит быстрое техно. Пальцу тоже приходится потрудиться. В версии для S60 3rd Edition клавиша 4 отвечает за газ, вверх — за пуск ракеты, вниз — за установку мины.
+The opening tune of K-Rally reminded a reviewer at All About Symbian of the Amiga. Start a race in this 2006 game from the Polish studio Infinite Dreams and the music shifts to fast techno. A lot is happening under your thumb as well. On the S60 3rd Edition version, press 4 for the accelerator, up for a rocket and down for a mine.
 **Play:** compare audio of a local Java game and a Symbian game. Do not present emulator limitations as original hardware characteristics.
+**Evidence:** symbian:7 tour-23:4
 
-### 6. arduboy — Ограничение становится стилем / A constraint becomes a style
-В Arduboy простое электронное звучание уже является частью эстетики. Авторы используют длительность, высоту и последовательность тонов как выразительные средства. Новая техника не обязана отказываться от старого музыкального языка.
-On Arduboy, simple electronic sound is part of the aesthetic. Authors use duration, pitch and sequences of tones as expressive tools. New technology does not have to abandon an older musical language.
+### 6. arduboy — Засеките последнюю ноту / Time the last note
+В программе для проверки звука ArduboyTones найдите такую последовательность. Высокое до, пауза и ещё одно до октавой ниже. Сколько должна звучать последняя нота? На экране написано 6000. В единицах этой программы это почти шесть секунд. Откройте исходный код и поднимитесь на две строки выше надписи. Динамику досталось 5000, почти на секунду меньше.
+Here’s something to try with the test program for ArduboyTones. Look for a high C, a pause and another C an octave lower. How long should the last note last? The screen says 6000, nearly six seconds in the program’s units. Open the source and look two lines above that message. The speaker gets 5000, almost a second less.
+**Evidence:** tour-23:5 tour-23:6
 
 ## 24 — Одна игра — десять устройств / One game, ten devices
 **Route:** java-me → doja → brew → blackberry → n-gage → gp2x, caanoo

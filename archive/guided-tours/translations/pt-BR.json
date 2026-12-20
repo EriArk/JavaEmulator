@@ -28,7 +28,7 @@
     "tour-20": "A magia de uns poucos quilobytes",
     "tour-21": "A terceira dimensão no bolso",
     "tour-22": "A arte de jogar com controles difíceis",
-    "tour-23": "Jogos que soavam diferentes",
+    "tour-23": "Como soavam os jogos",
     "tour-24": "Um jogo, dez aparelhos",
     "tour-25": "Comprar jogos antes da App Store",
     "tour-26": "Vamos jogar por Bluetooth?",
@@ -213,28 +213,28 @@
       "narration": "Vamos espiar duas mesas. Na primeira, um P/ECE recebe um jogo por USB. Pode ter sido escrito pelo próprio dono. O kit para programar em C vinha na caixa. Na segunda há um Zaurus. O dono acabou de copiar um arquivo .ipk do computador. Depois de instalar o jogo, já pode apagar o arquivo. Hora de tirar o cabo."
     },
     "08-01": {
-      "title": "Uma base comum para telefones diferentes",
-      "narration": "A Coreia do Sul desenvolveu o WIPI como uma plataforma de software nacional para aparelhos móveis, em uma tentativa de reduzir a dependência dos aplicativos de telefones e operadoras particulares, embora a compatibilidade prática ainda exigisse atenção."
+      "title": "Qual é a sua operadora?",
+      "narration": "Em maio de 2002, o caminho até Tomb of Hero em um celular coreano dependia da operadora. Na KTF, você entrava no Multipack, escolhia Jogos e depois Jogos de tabuleiro e arcade. Pagava 1.500 wones uma única vez, ao baixar o jogo. Os estúdios que queriam chegar aos clientes das três operadoras precisavam preparar versões diferentes. A plataforma comum WIPI buscava reduzir esse trabalho."
     },
     "08-02": {
-      "title": "Outra tradição coreana",
-      "narration": "O GVM e o GNEX pertencem às tecnologias de jogos coreanas com sua própria abordagem para a criação de software. Esses formatos não podem ser simplesmente equiparados ao Java ME padrão, mas seus traços sobreviventes ajudam a reconstruir jogos locais além dos catálogos globais."
+      "title": "Um passeio da escola",
+      "narration": "A Sinjisoft criou o GNEX para rodar sobre a WIPI. Vamos dar uma olhada no código que sobreviveu de Push Stone, um quebra-cabeça para GNEX. O botão OK empurra as pedras. No segundo desafio, a turma sai em excursão para procurar tesouros escondidos entre as rochas. No sexto, é hora de limpar a sala de aula. A dica pede que você traga o material de limpeza."
     },
     "08-03": {
-      "title": "O cartucho dá lugar ao cartão de memória",
-      "narration": "O GP32 da GamePark apareceu como um portátil de jogos independente, executando software de cartões de memória atraiu autores de homebrew. O dispositivo atraiu interesse muito além de seu mercado doméstico."
+      "title": "Um esfregão como arma",
+      "narration": "Deixe o esfregão por perto. Em 지피대난투, da Team Blaze para o GP32, os alunos defendem a cantina da escola contra o presidente do grêmio estudantil. Dá para lutar com o esfregão ou com o livro de chamada. Uma das provas é escalar a parede da escola. Em março de 2003, a GamePark oferecia a edição limitada em caixa por 35 mil wones ou o download pelo MegaGP por 18 mil."
     },
     "08-04": {
-      "title": "Linux vai para uma caminhada",
-      "narration": "O GP2X desenvolveu a ideia de uma plataforma acessível para softwares criados de forma independente usando o Linux. Jogos, multimídia e projetos entusiastas poderiam compartilhar um cartão de memória.A comunidade ajudou o dispositivo a desenvolver uma vida própria."
+      "title": "Dois segundos para lembrar",
+      "narration": "No GP2X, a aula era de verdade. Em 2008, Lee Beom-hong, diretor da GamePark Holdings, contou que a maioria dos cerca de 5 mil aparelhos da família GP2X vendidos por ano na Coreia vinha com um programa de vocabulário em inglês. Tente acompanhar o ritmo. Dois segundos para ler a palavra em inglês, um para conferir o significado em coreano e já vem a próxima."
     },
     "08-05": {
-      "title": "Menor, mas com um passado",
-      "narration": "O GP2X Wiz continuou a linha de handhelds abertos em um novo caso. Softwares anteriores não se tornaram automaticamente compatíveis simplesmente por causa da ancestralidade compartilhada."
+      "title": "Que número sumiu?",
+      "narration": "No menu de jogos em Flash do Wiz, procure IQ Jump! Dava para fazer o teste em coreano ou em inglês. Que número acabou de sumir da sequência? Qual saquinho da sorte tem mais dinheiro? Com base no tempo gasto e no número de acertos, o jogo calculava a “idade” do seu cérebro. Você podia repetir a prova quantas vezes quisesse."
     },
     "08-06": {
-      "title": "Um legado comunitário",
-      "narration": "Comparar os três dispositivos revela algo importante: a história de um console aberto consiste não apenas em vendas, mas também em jogos independentes, ports e documentação."
+      "title": "Um dicionário de brinde",
+      "narration": "Em março de 2011, a GamePark Holdings ofereceu uma semana com o Caanoo às primeiras cem pessoas que se inscrevessem na Coreia. Você pagava antes e recebia o dinheiro de volta ao devolver o portátil. Quem comprasse o aparelho ganhava um cartão SD com dez jogos, entre eles o jogo de ritmo Rhythmos. E a aula de inglês? A oferta incluía um vale para um dicionário coreano-inglês da YBM."
     },
     "09-01": {
       "title": "Uma loja dentro de um telefone acessível",
@@ -573,28 +573,28 @@
       "narration": "A manivela do Playdate não é para carregamento de rotina e não substitui todos os botões, é uma entrada analógica distinta. Um autor pode inventar uma ação que simplesmente não existia em um teclado numérico."
     },
     "23-01": {
-      "title": "Um sinal como regra",
-      "narration": "Em um brinquedo eletrônico antigo, um som breve podia anunciar um evento, mesmo que o jogador não tivesse olhado para a tela. Um sinal significava um erro, outro uma ação, e o feedback de áudio não exigia uma orquestra."
+      "title": "Malabarismo em alta velocidade",
+      "narration": "Vamos começar com duas bolas. Mantenha as duas no ar. Se cair uma, acabou o jogo. Em abril de 2010, um jogador no Japão abriu a caixa da reedição de Ball, da Nintendo, e contou o que dava aquele nervosismo. Quanto mais depressa as bolas voavam, menor o intervalo entre os bipes. Nessa edição dava para apertar TIME e tentar em silêncio."
     },
     "23-02": {
-      "title": "Reconhecendo um herói em algumas notas",
-      "narration": "Os sons de pequenos jogos LCD eram muitas vezes muito simples, com ritmo e repetição para sinalizar perigo ou sucesso. Os jogadores associavam breves pistas com o que estava acontecendo, dando-lhes significado."
+      "title": "Espere o juiz terminar",
+      "narration": "Ouça o barulho da torcida. Na versão com vozes de Tiger’s Baseball All Stars, o locutor lê a escalação, o taco estala e o juiz anuncia a eliminação. Tente substituir o arremessador por um jogador de outra posição e só vai ouvir um bipe. Até para desligar o jogo o manual dá uma dica. Espere o locutor e o juiz terminarem de falar."
     },
     "23-03": {
-      "title": "Uma melodia como um conjunto de instruções",
-      "narration": "Em muitos telefones, o MIDI era uma maneira conveniente de armazenar música sem grandes gravações. Seu som dependia do sintetizador em um modelo específico.A mesma melodia poderia ter um timbre diferente em dois telefones."
+      "title": "A última moeda",
+      "narration": "Às vezes o programador escolhia o silêncio por você. Em 2003, Mika Tammenkoski mostrou como sua equipe adaptava jogos em Java para vários celulares. Veja o exemplo das moedas. Em uma versão, quando você pega a última, ouve um som especial e ganha acesso a um jogo bônus. Na outra, o bônus continua lá. Sumiu a linha que toca o som."
     },
     "23-04": {
-      "title": "Sua própria maneira de tocar som",
-      "narration": "Ambientes especializados de jogos móveis forneciam suas próprias interfaces de áudio. Um autor tinha que levar em conta a memória disponível e sons simultâneos.Um formato comum não garantia um som comum."
+      "title": "Quem escolheu a música?",
+      "narration": "O Sony Ericsson T610 rodava jogos em Java e em Mophun. Com o Mophun, os programadores podiam consultar os recursos do telefone e reproduzir sons. E quem tinha um T610 também tinha um pequeno estúdio. Era só abrir o Music DJ e combinar trechos de melodias para montar um arquivo MIDI. Bastava alguém ligar para você ouvir a sua composição."
     },
     "23-05": {
-      "title": "De pistas para uma paisagem sonora",
-      "narration": "Smartphones mais capazes permitiram áudio mais elaborado e clipes gravados. Um alto-falante de telefone ainda era diferente dos alto-falantes domésticos.O design de som de um jogo precisava permanecer inteligível."
+      "title": "Um Amiga na largada",
+      "narration": "Na resenha de K-Rally para o All About Symbian, krisse comparou o tema de abertura com as músicas do computador Amiga. Começa a corrida nesse jogo de 2006 do estúdio polonês Infinite Dreams e entra um techno acelerado. Seu polegar também tem trabalho. Na versão para S60 3rd Edition, o 4 acelera, a seta para cima lança um foguete e a de baixo deixa uma mina."
     },
     "23-06": {
-      "title": "Uma restrição se torna um estilo",
-      "narration": "No Arduboy, o som eletrônico simples faz parte da estética, os autores usam duração, altura e sequências de tons como ferramentas expressivas. A nova tecnologia não precisa abandonar uma linguagem musical mais antiga."
+      "title": "Marque o tempo da última nota",
+      "narration": "Procure no programa de teste do ArduboyTones um dó agudo, uma pausa e outro dó uma oitava abaixo. Quanto deve durar a última nota? A tela indica 6000, quase seis segundos nas unidades do programa. Abra o código e suba duas linhas a partir dessa mensagem. Para o alto-falante sobraram 5000, quase um segundo a menos."
     },
     "24-01": {
       "title": "Uma linguagem comum, displays diferentes",

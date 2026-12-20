@@ -40,31 +40,37 @@ Let’s visit two desks. On one, a P/ECE receives a game over USB. Its owner mig
 ## 08 — Корейский путь / The Korean path
 **Route:** wipi-skvm → gnex → gp32 → gp2x → wiz → caanoo
 
-### 1. wipi-skvm — Общая основа для разных телефонов / A common foundation for different phones
-Южная Корея развивала WIPI как национальную программную платформу для мобильных аппаратов. Это была попытка уменьшить зависимость приложений от конкретного телефона и оператора, хотя практическая совместимость всё равно требовала внимания.
-South Korea developed WIPI as a national software platform for mobile handsets. It was an attempt to reduce applications' dependence on particular phones and carriers, although practical compatibility still demanded attention.
+### 1. wipi-skvm — Какой у вас оператор? / Which network are you on?
+Где в мае 2002 года на корейском телефоне искали игру Tomb of Hero? Ответ зависел от оператора. У KTF заходили в Multipack, открывали «Игры», затем «Настольные игры и аркады». За игру платили один раз при загрузке, 1500 вон. А студии, которая хотела добраться до абонентов всех трёх операторов, приходилось готовить разные версии. Сократить эту работу должна была общая корейская платформа WIPI.
+To find Tomb of Hero on a Korean phone in May 2002, start with the operator. On KTF, open Multipack and choose Games, then Board and Arcade. The game cost 1,500 won, paid once at download. For a studio, reaching customers on all three networks meant preparing separate versions. Korea’s common platform WIPI was meant to cut that work.
+**Evidence:** wipi-skvm:6 wipi-skvm:8
 
-### 2. gnex — Другая корейская традиция / Another Korean tradition
-GVM и GNEX относятся к корейским игровым технологиям со своим способом создания программ. Эти форматы нельзя просто приравнять к стандартной Java ME. Их следы помогают восстановить историю локальных игр за пределами глобальных каталогов.
-GVM and GNEX belong to Korean game technologies with their own approach to making software. These formats cannot simply be equated with standard Java ME. Their surviving traces help reconstruct local gaming beyond global catalogues.
+### 2. gnex — Поход за сокровищами / A school outing
+Для работы на WIPI компания Sinjisoft создала GNEX. Заглянем в сохранившийся код головоломки Push Stone для этой системы. Кнопкой OK толкают камни. Во второй задаче школьники отправляются на экскурсию и ищут спрятанные среди камней сокровища. А в шестой уже пора убирать класс. В подсказке просят принести всё для уборки.
+Sinjisoft designed GNEX to run on WIPI. Let’s look inside a puzzle made for it. In the surviving code of Push Stone, OK gives a stone a shove. The second puzzle sends the class on a treasure hunt among the rocks. By the sixth it’s time to clean the classroom. The instructions say to fetch the cleaning tools.
 **Play:** Push Stone, only if a compatible edition is legally obtained; inspect puzzle controls.
+**Evidence:** gnex:8 gnex:2
 
-### 3. gp32 — Картридж уступает карте памяти / The cartridge gives way to the memory card
-GamePark GP32 появилась как самостоятельная игровая портативка. Возможность запускать софт с карт памяти привлекла авторов любительских игр. Устройство стало интересно далеко за пределами родного рынка.
-GamePark's GP32 appeared as an independent game handheld. Running software from memory cards attracted homebrew authors. The device drew interest far beyond its home market.
+### 3. gp32 — Швабра как оружие / A mop for a weapon
+Швабру далеко не убирайте. В игре 지피대난투 от студии Team Blaze для приставки GP32 ученики защищают школьный буфет от председателя ученического совета. Драться можно шваброй или классным журналом. В одном из состязаний надо лезть вверх по стене школы. В марте 2003 года GamePark предложила на выбор коробку из ограниченного тиража за 35 тысяч вон или загрузку с сайта MegaGP за 18 тысяч.
+Keep that mop handy. In Team Blaze’s 지피대난투 for the GP32, pupils defend the school snack shop against the student president. You can fight with a mop or an attendance book. One contest takes you up the school wall. In March 2003 GamePark offered a choice of 35,000 won for the limited box or 18,000 for a download from MegaGP.
+**Evidence:** gp32:8
 
-### 4. gp2x — Linux выходит на прогулку / Linux goes for a walk
-GP2X развила идею доступной платформы для самостоятельных программ, используя Linux. Игры, мультимедиа и проекты энтузиастов могли соседствовать на одной карте памяти. Сообщество помогало устройству жить собственной жизнью.
-GP2X developed the idea of an accessible platform for independently created software using Linux. Games, multimedia and enthusiast projects could share a memory card. The community helped the device develop a life of its own.
+### 4. gp2x — Две секунды на ответ / Two seconds to remember
+На GP2X урок был настоящим. В 2008 году глава GamePark Holdings Ли Бом Хон рассказал, что из пяти тысяч приставок семейства GP2X, которые за год продавали в Корее, большинство шло с программой для заучивания английских слов. Попробуйте угнаться за ней. Две секунды на английское слово, одна на проверку перевода на корейский, и уже пора читать следующее.
+On the GP2X the lesson was real. In 2008 GamePark Holdings chief Lee Beom-hong said that most of the roughly 5,000 GP2X units sold each year in Korea came with an English vocabulary program. Try keeping up with its rhythm. Two seconds to read a word in English, one to check its Korean meaning, then on to the next.
 **Play:** Xump for GP2X if the appropriate authorized build is available.
+**Evidence:** gp2x:4 gp2x:8
 
-### 5. wiz — Компактнее, но не без прошлого / Smaller, but with a past
-GP2X Wiz продолжила линию открытых портативок в новом корпусе. Старый софт не становился автоматически совместимым только из-за общего происхождения. Авторы переносили проекты, учитывая изменившееся железо.
-GP2X Wiz continued the open handheld line in a new case. Earlier software did not become automatically compatible simply because of shared ancestry. Authors ported projects to account for changed hardware.
+### 5. wiz — Какое число пропало? / Where did that number go?
+В меню флеш-игр на Wiz поищите IQ Jump! Пройти тест можно было на корейском или английском. Какое число только что исчезло из ряда? В каком из мешочков удачи больше денег? По затраченному времени и числу верных ответов игра определяла «возраст мозга». Пересдавать разрешалось сколько угодно.
+On the Wiz, open the Flash games menu and look for IQ Jump! You could take the test in Korean or English. Which number just vanished from the sequence? Which lucky bag has more money in it? The game used your time and the number of right answers to put an age on your brain. You could always sit the test again.
+**Evidence:** wiz:2
 
-### 6. caanoo — Наследие сообщества / A community legacy
-Caanoo стала ещё одним поколением этой традиции. Сравнивая три устройства, мы замечаем важную вещь: история открытой консоли состоит не только из продаж, но и из самостоятельных игр, портов и документации.
-Caanoo became another generation of this tradition. Comparing the three devices reveals something important: an open console's history consists not only of sales, but of independent games, ports and documentation.
+### 6. caanoo — Словарь в придачу / A dictionary in the deal
+В марте 2011 года GamePark Holdings предложила первой сотне желающих в Корее взять приставку Caanoo на неделю. Сначала надо было заплатить. При возврате приставки деньги отдавали. Покупателям полагалась карточка SD с десятью играми, в том числе музыкальной Rhythmos. А как же урок английского? Для него в комплект включили купон на корейско-английский словарь YBM.
+In March 2011 GamePark Holdings offered the first hundred people to sign up in Korea a week with the Caanoo. Pay first, return the handheld and get your money back. For those who bought one, the offer included ten games on an SD card, among them the rhythm game Rhythmos. And for the English lesson? A voucher for a YBM Korean-English dictionary.
+**Evidence:** caanoo:8
 
 ## 09 — Карманный мир Китая / China's pocket worlds
 **Route:** mrp → snowfish → bbk → wqx → dingoo-a320 → gemei-a330

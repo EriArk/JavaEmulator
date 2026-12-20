@@ -1,0 +1,58 @@
+{
+  "id": "tour-08",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "08-01": {
+      "sources": [
+        "wipi-skvm:6",
+        "wipi-skvm:8"
+      ],
+      "supports": "Game Meca’s KTF path and one-off 1,500 won charge in May 2002, contrasted with the three-carrier problem in Yonhap. The menu is for Multipack, with no WIPI edition or compatibility claim about the Samsung in the case."
+    },
+    "08-02": {
+      "sources": [
+        "gnex:8",
+        "gnex:2"
+      ],
+      "supports": "Sinjisoft announced GNEX for WIPI. The preserved Push Stone project, not a claimed commercial release, names a school outing as stage 2 and classroom cleaning as stage 6. Stage notes and OK behaviour read directly in GameNormal.h."
+    },
+    "08-03": {
+      "sources": [
+        "gp32:8"
+      ],
+      "supports": "Game Donga’s March 2003 announcement gives the Team Blaze plot, school props, wall event and both proposed prices. The date and amounts apply to this offer only."
+    },
+    "08-04": {
+      "sources": [
+        "gp2x:4",
+        "gp2x:8"
+      ],
+      "supports": "Lee’s 2008 estimate concerns annual Korean sales of the GP2X series. Voca Master GP2X creator’s interview gives the two-second and one-second display times. The separate optional Xump prompt concerns a later game, as listed for GP2x by Retroguru."
+    },
+    "08-05": {
+      "sources": [
+        "wiz:2"
+      ],
+      "supports": "Game Donga’s Korean review, Flash and IQ Jump! section. Language alternatives, vanished number, coin bags, scoring and repeat play. Brain age is a game score. The conflicting total number of activities is omitted."
+    },
+    "08-06": {
+      "sources": [
+        "caanoo:8"
+      ],
+      "supports": "GPH promotion in Korea reported by Inven. First hundred trial users paid up front, with return and refund. The game card and YBM dictionary coupon were purchase incentives, not the loan itself."
+    }
+  },
+  "thread": "Retain the Korean route title and follow the cost of getting a game from an operator to a school bag. Two real classroom scenes lead to vocabulary software, built-in lessons and a dictionary offered with a console."
+}

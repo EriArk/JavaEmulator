@@ -1000,16 +1000,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Общая основа для разных телефонов",
-              "narration": "Южная Корея развивала WIPI как национальную программную платформу для мобильных аппаратов. Это была попытка уменьшить зависимость приложений от конкретного телефона и оператора, хотя практическая совместимость всё равно требовала внимания."
+              "title": "Какой у вас оператор?",
+              "narration": "Где в мае 2002 года на корейском телефоне искали игру Tomb of Hero? Ответ зависел от оператора. У KTF заходили в Multipack, открывали «Игры», затем «Настольные игры и аркады». За игру платили один раз при загрузке, 1500 вон. А студии, которая хотела добраться до абонентов всех трёх операторов, приходилось готовить разные версии. Сократить эту работу должна была общая корейская платформа WIPI."
             },
             "en": {
-              "title": "A common foundation for different phones",
-              "narration": "South Korea developed WIPI as a national software platform for mobile handsets. It was an attempt to reduce applications' dependence on particular phones and carriers, although practical compatibility still demanded attention."
+              "title": "Which network are you on?",
+              "narration": "To find Tomb of Hero on a Korean phone in May 2002, start with the operator. On KTF, open Multipack and choose Games, then Board and Arcade. The game cost 1,500 won, paid once at download. For a studio, reaching customers on all three networks meant preparing separate versions. Korea’s common platform WIPI was meant to cut that work."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "wipi-skvm:6",
+            "wipi-skvm:8"
+          ]
         },
         {
           "id": "08-02",
@@ -1018,18 +1022,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Другая корейская традиция",
-              "narration": "GVM и GNEX относятся к корейским игровым технологиям со своим способом создания программ. Эти форматы нельзя просто приравнять к стандартной Java ME. Их следы помогают восстановить историю локальных игр за пределами глобальных каталогов."
+              "title": "Поход за сокровищами",
+              "narration": "Для работы на WIPI компания Sinjisoft создала GNEX. Заглянем в сохранившийся код головоломки Push Stone для этой системы. Кнопкой OK толкают камни. Во второй задаче школьники отправляются на экскурсию и ищут спрятанные среди камней сокровища. А в шестой уже пора убирать класс. В подсказке просят принести всё для уборки."
             },
             "en": {
-              "title": "Another Korean tradition",
-              "narration": "GVM and GNEX belong to Korean game technologies with their own approach to making software. These formats cannot simply be equated with standard Java ME. Their surviving traces help reconstruct local gaming beyond global catalogues."
+              "title": "A school outing",
+              "narration": "Sinjisoft designed GNEX to run on WIPI. Let’s look inside a puzzle made for it. In the surviving code of Push Stone, OK gives a stone a shove. The second puzzle sends the class on a treasure hunt among the rocks. By the sixth it’s time to clean the classroom. The instructions say to fetch the cleaning tools."
             }
           },
           "playPromptEditorial": [
             "Push Stone, only if a compatible edition is legally obtained; inspect puzzle controls."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gnex:8",
+            "gnex:2"
+          ]
         },
         {
           "id": "08-03",
@@ -1038,16 +1046,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Картридж уступает карте памяти",
-              "narration": "GamePark GP32 появилась как самостоятельная игровая портативка. Возможность запускать софт с карт памяти привлекла авторов любительских игр. Устройство стало интересно далеко за пределами родного рынка."
+              "title": "Швабра как оружие",
+              "narration": "Швабру далеко не убирайте. В игре 지피대난투 от студии Team Blaze для приставки GP32 ученики защищают школьный буфет от председателя ученического совета. Драться можно шваброй или классным журналом. В одном из состязаний надо лезть вверх по стене школы. В марте 2003 года GamePark предложила на выбор коробку из ограниченного тиража за 35 тысяч вон или загрузку с сайта MegaGP за 18 тысяч."
             },
             "en": {
-              "title": "The cartridge gives way to the memory card",
-              "narration": "GamePark's GP32 appeared as an independent game handheld. Running software from memory cards attracted homebrew authors. The device drew interest far beyond its home market."
+              "title": "A mop for a weapon",
+              "narration": "Keep that mop handy. In Team Blaze’s 지피대난투 for the GP32, pupils defend the school snack shop against the student president. You can fight with a mop or an attendance book. One contest takes you up the school wall. In March 2003 GamePark offered a choice of 35,000 won for the limited box or 18,000 for a download from MegaGP."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gp32:8"
+          ]
         },
         {
           "id": "08-04",
@@ -1056,18 +1067,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Linux выходит на прогулку",
-              "narration": "GP2X развила идею доступной платформы для самостоятельных программ, используя Linux. Игры, мультимедиа и проекты энтузиастов могли соседствовать на одной карте памяти. Сообщество помогало устройству жить собственной жизнью."
+              "title": "Две секунды на ответ",
+              "narration": "На GP2X урок был настоящим. В 2008 году глава GamePark Holdings Ли Бом Хон рассказал, что из пяти тысяч приставок семейства GP2X, которые за год продавали в Корее, большинство шло с программой для заучивания английских слов. Попробуйте угнаться за ней. Две секунды на английское слово, одна на проверку перевода на корейский, и уже пора читать следующее."
             },
             "en": {
-              "title": "Linux goes for a walk",
-              "narration": "GP2X developed the idea of an accessible platform for independently created software using Linux. Games, multimedia and enthusiast projects could share a memory card. The community helped the device develop a life of its own."
+              "title": "Two seconds to remember",
+              "narration": "On the GP2X the lesson was real. In 2008 GamePark Holdings chief Lee Beom-hong said that most of the roughly 5,000 GP2X units sold each year in Korea came with an English vocabulary program. Try keeping up with its rhythm. Two seconds to read a word in English, one to check its Korean meaning, then on to the next."
             }
           },
           "playPromptEditorial": [
             "Xump for GP2X if the appropriate authorized build is available."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gp2x:4",
+            "gp2x:8"
+          ]
         },
         {
           "id": "08-05",
@@ -1076,16 +1091,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Компактнее, но не без прошлого",
-              "narration": "GP2X Wiz продолжила линию открытых портативок в новом корпусе. Старый софт не становился автоматически совместимым только из-за общего происхождения. Авторы переносили проекты, учитывая изменившееся железо."
+              "title": "Какое число пропало?",
+              "narration": "В меню флеш-игр на Wiz поищите IQ Jump! Пройти тест можно было на корейском или английском. Какое число только что исчезло из ряда? В каком из мешочков удачи больше денег? По затраченному времени и числу верных ответов игра определяла «возраст мозга». Пересдавать разрешалось сколько угодно."
             },
             "en": {
-              "title": "Smaller, but with a past",
-              "narration": "GP2X Wiz continued the open handheld line in a new case. Earlier software did not become automatically compatible simply because of shared ancestry. Authors ported projects to account for changed hardware."
+              "title": "Where did that number go?",
+              "narration": "On the Wiz, open the Flash games menu and look for IQ Jump! You could take the test in Korean or English. Which number just vanished from the sequence? Which lucky bag has more money in it? The game used your time and the number of right answers to put an age on your brain. You could always sit the test again."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "wiz:2"
+          ]
         },
         {
           "id": "08-06",
@@ -1094,16 +1112,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Наследие сообщества",
-              "narration": "Caanoo стала ещё одним поколением этой традиции. Сравнивая три устройства, мы замечаем важную вещь: история открытой консоли состоит не только из продаж, но и из самостоятельных игр, портов и документации."
+              "title": "Словарь в придачу",
+              "narration": "В марте 2011 года GamePark Holdings предложила первой сотне желающих в Корее взять приставку Caanoo на неделю. Сначала надо было заплатить. При возврате приставки деньги отдавали. Покупателям полагалась карточка SD с десятью играми, в том числе музыкальной Rhythmos. А как же урок английского? Для него в комплект включили купон на корейско-английский словарь YBM."
             },
             "en": {
-              "title": "A community legacy",
-              "narration": "Caanoo became another generation of this tradition. Comparing the three devices reveals something important: an open console's history consists not only of sales, but of independent games, ports and documentation."
+              "title": "A dictionary in the deal",
+              "narration": "In March 2011 GamePark Holdings offered the first hundred people to sign up in Korea a week with the Caanoo. Pay first, return the handheld and get your money back. For those who bought one, the offer included ten games on an SD card, among them the rhythm game Rhythmos. And for the English lesson? A voucher for a YBM Korean-English dictionary."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "caanoo:8"
+          ]
         }
       ]
     },
@@ -2946,8 +2967,8 @@
       "id": "tour-23",
       "group": "04-game-engineering",
       "title": {
-        "ru": "Игры, которые звучали иначе",
-        "en": "Games that sounded different"
+        "ru": "Как звучали игры",
+        "en": "How games sounded"
       },
       "manuscript": "archive/guided-tours/manuscript/04-game-engineering.md",
       "stops": [
@@ -2958,18 +2979,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Сигнал как правило",
-              "narration": "В ранней электронной игрушке короткий звук мог сообщать о событии, даже если игрок не успел взглянуть на экран. Один сигнал обозначал ошибку, другой — действие. Звуковая обратная связь не требовала оркестра."
+              "title": "Жонглёр набирает темп",
+              "narration": "Начнём с двух мячей. Удержите оба в воздухе. Упустите хоть один, и игра окончена. В апреле 2010 года игрок из Японии распаковал переиздание Ball от Nintendo и рассказал, что заставляло его нервничать. Чем быстрее летели мячи, тем чаще пищала игра. В этом издании можно было нажать TIME и попробовать жонглировать в тишине."
             },
             "en": {
-              "title": "A signal as a rule",
-              "narration": "In an early electronic toy, a brief sound could announce an event even if the player had not looked at the screen. One signal meant a mistake, another an action. Audio feedback did not require an orchestra."
+              "title": "A juggler picks up speed",
+              "narration": "Let’s start with a pair of balls. Keep both in the air. Drop one and the game is over. In April 2010 a Japanese player unpacked a reissue of Nintendo’s Ball and wrote about the strain of keeping up as the balls flew faster. Even the beeps got closer together. On this edition you could try the same trick in silence by pressing TIME."
             }
           },
           "playPromptEditorial": [
             "a supported local Game & Watch simulator or game; listen for event cues if audio is implemented."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gamewatch:5",
+            "tour-23:1",
+            "tour-23:2"
+          ]
         },
         {
           "id": "23-02",
@@ -2978,16 +3004,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Узнать героя по нескольким нотам",
-              "narration": "Звуки небольших LCD-игр часто были очень простыми. Ритм и повторение помогали обозначить опасность или успех. Игрок связывал короткие сигналы с происходящим, придавая им смысл."
+              "title": "Дайте судье договорить",
+              "narration": "А теперь на трибунах шумят болельщики. В говорящей версии Tiger’s Baseball All Stars диктор зачитывает состав команды, слышен стук биты, судья объявляет аут. Попробуйте заменить подающего полевым игроком. В ответ раздастся короткий писк. Даже у кнопки выключения есть особое указание в инструкции. Прежде чем нажать OFF, дайте судье и диктору договорить."
             },
             "en": {
-              "title": "Recognising a hero in a few notes",
-              "narration": "The sounds of small LCD games were often very simple. Rhythm and repetition helped signal danger or success. Players associated brief cues with what was happening, giving them meaning."
+              "title": "Wait for the umpire",
+              "narration": "Here comes a whole crowd. In the talking edition of Tiger’s Baseball All Stars, an announcer reads out the line-up, the bat cracks and the umpire calls you out. Try to replace the pitcher with a fielder and all you’ll get is a beep. Even the instructions for switching off have something to say about sound. Wait for the umpire and the announcer to finish speaking."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-23:3"
+          ]
         },
         {
           "id": "23-03",
@@ -2996,16 +3025,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Мелодия как набор команд",
-              "narration": "На многих телефонах MIDI был удобным способом хранить музыку без больших аудиофайлов. Но звучание зависело от синтезатора конкретной модели. Одна мелодия могла иметь разный тембр на двух аппаратах."
+              "title": "Последняя монетка",
+              "narration": "Иногда тишину за вас выбирал программист. В 2003 году Мика Тамменкоски показал, как его команда приспосабливала игры на Java к разным телефонам. Посмотрите на пример с монетками. В одном варианте, когда вы подбираете последнюю, звучит особый сигнал и открывается бонусная игра. В следующем бонус остался, а строчку, которая воспроизводила звук, убрали."
             },
             "en": {
-              "title": "A melody as a set of instructions",
-              "narration": "On many phones, MIDI was a convenient way to store music without large recordings. Its sound depended on the synthesiser in a particular model. The same melody could have a different timbre on two handsets."
+              "title": "The last coin",
+              "narration": "Sometimes the programmer chose silence for you. In 2003 Mika Tammenkoski showed how his team adapted Java games for different phones. Look at the example with the coins. In one version the last coin earns you a special sound and opens a bonus game. In the next, the bonus game is still there. The line that plays the sound is gone."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "java-me:8"
+          ]
         },
         {
           "id": "23-04",
@@ -3014,16 +3046,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Свой способ воспроизведения",
-              "narration": "Специализированные мобильные игровые среды предоставляли собственные интерфейсы звука. Автору приходилось учитывать и доступную память, и число одновременно звучащих событий. Универсальность формата не гарантировала универсального звучания."
+              "title": "Кто выбрал мелодию?",
+              "narration": "На Sony Ericsson T610 шли игры и для Java, и для Mophun. В Mophun программист мог узнать, что умеет телефон, и воспроизвести звук. А у владельца T610 была своя маленькая студия. В программе Music DJ можно было собрать из коротких музыкальных фрагментов файл MIDI. И услышать своё сочинение, когда кто-нибудь позвонит."
             },
             "en": {
-              "title": "Its own way of playing sound",
-              "narration": "Specialised mobile game environments supplied their own audio interfaces. An author had to account for available memory and simultaneous sounds. A common format did not guarantee a common sound."
+              "title": "Who chose the tune?",
+              "narration": "Sony Ericsson’s T610 ran both Java and Mophun games. Mophun gave programmers a way to play sounds and ask what the phone could do. You had a little music studio of your own on the T610. Open Music DJ and piece together short passages to make a MIDI file. You could hear your work the next time someone called."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mophun:3",
+            "mophun:7"
+          ]
         },
         {
           "id": "23-05",
@@ -3032,18 +3068,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "От сигналов к звуковой сцене",
-              "narration": "Более мощные смартфоны позволяли использовать сложнее устроенный звук и записанные аудиофрагменты. Но громкоговоритель телефона по-прежнему отличался от домашних колонок. Звуковая композиция должна была оставаться разборчивой."
+              "title": "На старте слышна Amiga",
+              "narration": "Обозревателю All About Symbian заглавная мелодия K-Rally напомнила компьютер Amiga. Стоит начать гонку, и в игре польской студии Infinite Dreams 2006 года зазвучит быстрое техно. Пальцу тоже приходится потрудиться. В версии для S60 3rd Edition клавиша 4 отвечает за газ, вверх — за пуск ракеты, вниз — за установку мины."
             },
             "en": {
-              "title": "From cues to a soundscape",
-              "narration": "More capable smartphones allowed more elaborate audio and recorded clips. A phone speaker still differed from home loudspeakers. A game's sound design needed to remain intelligible."
+              "title": "An Amiga at the races",
+              "narration": "The opening tune of K-Rally reminded a reviewer at All About Symbian of the Amiga. Start a race in this 2006 game from the Polish studio Infinite Dreams and the music shifts to fast techno. A lot is happening under your thumb as well. On the S60 3rd Edition version, press 4 for the accelerator, up for a rocket and down for a mine."
             }
           },
           "playPromptEditorial": [
             "compare audio of a local Java game and a Symbian game. Do not present emulator limitations as original hardware characteristics."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "symbian:7",
+            "tour-23:4"
+          ]
         },
         {
           "id": "23-06",
@@ -3052,16 +3092,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Ограничение становится стилем",
-              "narration": "В Arduboy простое электронное звучание уже является частью эстетики. Авторы используют длительность, высоту и последовательность тонов как выразительные средства. Новая техника не обязана отказываться от старого музыкального языка."
+              "title": "Засеките последнюю ноту",
+              "narration": "В программе для проверки звука ArduboyTones найдите такую последовательность. Высокое до, пауза и ещё одно до октавой ниже. Сколько должна звучать последняя нота? На экране написано 6000. В единицах этой программы это почти шесть секунд. Откройте исходный код и поднимитесь на две строки выше надписи. Динамику досталось 5000, почти на секунду меньше."
             },
             "en": {
-              "title": "A constraint becomes a style",
-              "narration": "On Arduboy, simple electronic sound is part of the aesthetic. Authors use duration, pitch and sequences of tones as expressive tools. New technology does not have to abandon an older musical language."
+              "title": "Time the last note",
+              "narration": "Here’s something to try with the test program for ArduboyTones. Look for a high C, a pause and another C an octave lower. How long should the last note last? The screen says 6000, nearly six seconds in the program’s units. Open the source and look two lines above that message. The speaker gets 5000, almost a second less."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-23:5",
+            "tour-23:6"
+          ]
         }
       ]
     },

@@ -1,0 +1,198 @@
+{
+  "id": "tour-23",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "23-01": {
+      "sources": [
+        "gamewatch:5",
+        "tour-23:1",
+        "tour-23:2"
+      ],
+      "supports": "Nintendo identifies the first game and two Japanese owners describe the reissue. Time of receipt, juggling, a single miss, beeps in quicker succession and TIME as a sound toggle. No claim that the 1980 version had a mute switch."
+    },
+    "23-02": {
+      "sources": [
+        "tour-23:3"
+      ],
+      "supports": "Use only the talking model. The manual specifies crowd and bat sounds, an umpire and an announcer. Page 6 links illegal pitcher substitution to a beep and asks players to wait for a gap in speech before pressing OFF."
+    },
+    "23-03": {
+      "sources": [
+        "java-me:8"
+      ],
+      "supports": "Tammenkoski’s Scalability section, figures 5 and 6. The bonus game and its optional sound on collecting all coins. One example with two sets of compiler options."
+    },
+    "23-04": {
+      "sources": [
+        "mophun:3",
+        "mophun:7"
+      ],
+      "supports": "Swedish announcement on the two runtimes and the Music DJ paragraph describing MIDI ringtones composed of pre-made phrases. Sony Ericsson’s Gaming API section on device queries and sound. The authoring tool was a separate phone feature."
+    },
+    "23-05": {
+      "sources": [
+        "symbian:7",
+        "tour-23:4"
+      ],
+      "supports": "Developer’s Polish account places the Symbian game in 2006. krisse’s 2007 review of version 1.00 compares the theme with Amiga music and describes the racing tracks and specific controls."
+    },
+    "23-06": {
+      "sources": [
+        "tour-23:5",
+        "tour-23:6"
+      ],
+      "supports": "Lines 119 and 121 disagree about C6. The test sets up C7, a rest and C6 for 5000/1024 seconds. The screen suggests 6000/1024. Approximate difference, no measurement of playback on a particular unit."
+    }
+  },
+  "thread": "Listen for the decisions that change what a player hears, from a mute switch to a missing line of code. The last stop lets the visitor check a timing discrepancy against the original program.",
+  "limits": [
+    "Ball refers to the reissue. The descriptions are from players, not measurements of the original. Pages 1 and 6 of Tiger’s instructions were read in the indexed Hasbro text. The direct PDF blocked a subsequent download here. Only what the manual promises is described. No claim of a recorded session, a different model having speech, or an emulator reproducing the original sound.",
+    "The Java example demonstrates optional features, not a particular commercial build. Music DJ made ringtones on the T610, independent of Mophun. The gaming interface comes from the Z600 paper. The reviewer’s musical comparison is a personal impression. The last stop compares the displayed duration to an argument in a particular example program."
+  ],
+  "references": [
+    {
+      "url": "https://g2012.blog.fc2.com/blog-entry-353.html",
+      "type": "primary",
+      "language": "ja",
+      "date": "2010-04-30",
+      "by": "ゲームの闇鍋",
+      "title": "なつかしのピコピコ音 復刻版「ボール」",
+      "locator": "First section on delivery and 実際にゲームをやってみる",
+      "supports": "A Japanese Club Nintendo member received the reissue that day. Juggle two or three balls, lose on one drop. The sound effects speed up with the balls.",
+      "topics": {
+        "en": "A player hears Ball",
+        "ru": "Как звучит Ball",
+        "es": "El sonido de Ball",
+        "pt-BR": "O som de Ball",
+        "fr": "Les bips de Ball",
+        "de": "Die Töne von Ball",
+        "ja": "復刻版の音",
+        "zh-CN": "复刻版的声音",
+        "ar": "صوت لعبة Ball",
+        "he": "הצלילים של Ball"
+      }
+    },
+    {
+      "url": "https://www.tee-suzuki.com/gw_ball.html",
+      "type": "primary",
+      "language": "ja",
+      "date": "2015-01-31",
+      "by": "tee-suzuki.com",
+      "title": "ゲーム&ウオッチ「ボール」復刻版のこと",
+      "locator": "Addendum, 消音プレイ",
+      "supports": "Press left or right together with Game A or Game B to start muted. TIME toggles sound during play on the reissue. Date of original post.",
+      "topics": {
+        "en": "Muting Ball",
+        "ru": "Как отключить звук",
+        "es": "Silenciar Ball",
+        "pt-BR": "Como silenciar Ball",
+        "fr": "Couper le son de Ball",
+        "de": "Ball stummschalten",
+        "ja": "消音プレイ",
+        "zh-CN": "关闭音效",
+        "ar": "كتم الصوت",
+        "he": "השתקת הצליל"
+      }
+    },
+    {
+      "url": "https://www.hasbro.com/common/instruct/Tiger%27s__Baseball_All_Stars_LCD_Game.pdf#page=6",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Tiger Electronics / Hasbro",
+      "title": "Tiger’s Baseball All Stars, Game Talk model 7-621",
+      "locator": "PDF pp. 1 and 6. The story and Substituting Once Play Begins, including the note on OFF",
+      "supports": "Line-up announcement, crowd, crack of the bat and umpire calls. A beep on trying to substitute a position player for the pitcher. Press OFF between announcements.",
+      "topics": {
+        "en": "The umpire’s voice",
+        "ru": "Голос судьи",
+        "es": "La voz del árbitro",
+        "pt-BR": "A voz do juiz",
+        "fr": "La voix de l’arbitre",
+        "de": "Stimme des Schiedsrichters",
+        "ja": "審判の声",
+        "zh-CN": "裁判的声音",
+        "ar": "صوت الحكم",
+        "he": "קול השופט"
+      }
+    },
+    {
+      "url": "https://allaboutsymbian.com/reviews/item/K-Rally_for_S60_3rd_Edition.php",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2007-01-02",
+      "by": "krisse / All About Symbian",
+      "title": "K-Rally for S60 3rd Edition Review",
+      "locator": "Version 1.00. Paragraphs on sound and controls",
+      "supports": "Reviewer’s comparison to music on the Amiga, techno during play. Up for rockets, down for mines, 4 for acceleration. The controls can be reassigned.",
+      "topics": {
+        "en": "Listening to K-Rally",
+        "ru": "Музыка в K-Rally",
+        "es": "La música de K-Rally",
+        "pt-BR": "A música de K-Rally",
+        "fr": "La musique de K-Rally",
+        "de": "Musik in K-Rally",
+        "ja": "K-Rallyの曲",
+        "zh-CN": "K-Rally 的音乐",
+        "ar": "موسيقى K-Rally",
+        "he": "המוזיקה של K-Rally"
+      }
+    },
+    {
+      "url": "https://github.com/MLXXXp/ArduboyTones/blob/972fe8117002da47073b6c1835117d654a03e16f/examples/ArduboyTonesTest/ArduboyTonesTest.ino#L119-L126",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "MLXXXp / ArduboyTones",
+      "title": "ArduboyTonesTest",
+      "locator": "Lines 119 to 126, look at both the function call and the print instruction",
+      "supports": "High C, rest, lower C. The screen label gives C6 a duration of 6000. The call sets 5000. The circle continues to move during playback.",
+      "topics": {
+        "en": "Two C notes",
+        "ru": "Две ноты до",
+        "es": "Dos notas do",
+        "pt-BR": "Duas notas dó",
+        "fr": "Deux do",
+        "de": "Zwei C-Töne",
+        "ja": "二つのド",
+        "zh-CN": "两个哆",
+        "ar": "نغمتا دو",
+        "he": "שני צלילי דו"
+      }
+    },
+    {
+      "url": "https://github.com/MLXXXp/ArduboyTones/blob/972fe8117002da47073b6c1835117d654a03e16f/README.md#duration",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "MLXXXp / ArduboyTones",
+      "title": "The ArduboyTones Library",
+      "locator": "Duration and note definitions. Also checked the counter in src/ArduboyTones.cpp",
+      "supports": "Duration in units of 1/1024 second. The rest uses a zero frequency value. The two C notes are an octave apart. Timing in the story is approximate.",
+      "topics": {
+        "en": "Note length",
+        "ru": "Длительность ноты",
+        "es": "Duración de la nota",
+        "pt-BR": "Duração da nota",
+        "fr": "Durée d’une note",
+        "de": "Notenlänge",
+        "ja": "音の長さ",
+        "zh-CN": "音符的时值",
+        "ar": "مدة النغمة",
+        "he": "אורך הצליל"
+      }
+    }
+  ]
+}

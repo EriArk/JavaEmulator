@@ -28,7 +28,7 @@
     "tour-20": "Der Zauber weniger Kilobyte",
     "tour-21": "Die dritte Dimension für die Hosentasche",
     "tour-22": "Die Kunst, mit sperrigen Steuerungen zu spielen",
-    "tour-23": "Spiele mit einem anderen Klang",
+    "tour-23": "So klangen die Spiele",
     "tour-24": "Ein Spiel, zehn Geräte",
     "tour-25": "Spiele kaufen vor dem App Store",
     "tour-26": "Spielen wir über Bluetooth?",
@@ -213,28 +213,28 @@
       "narration": "Schauen wir uns zwei Schreibtische an. Auf dem ersten empfängt ein P/ECE ein Spiel über USB. Vielleicht hat der Besitzer es selbst geschrieben. Das Werkzeug zum Programmieren in C lag bei. Auf dem zweiten steht ein Zaurus. Sein Besitzer hat eine .ipk-Datei vom PC kopiert. Sobald das Spiel installiert ist, kann die Datei weg. Stecker ziehen und los!"
     },
     "08-01": {
-      "title": "Eine gemeinsame Grundlage für verschiedene Telefone",
-      "narration": "Südkorea entwickelte WIPI als nationale Softwareplattform für Mobiltelefone, um die Abhängigkeit der Anwendungen von bestimmten Telefonen und Betreibern zu verringern, obwohl die praktische Kompatibilität noch Aufmerksamkeit erforderte."
+      "title": "In welchem Netz bist du?",
+      "narration": "Wo du im Mai 2002 auf einem koreanischen Handy Tomb of Hero finden konntest, hing vom Anbieter ab. Bei KTF ging es in Multipack über Spiele zu Brett- und Arcadespielen. Beim Herunterladen zahltest du einmalig 1.500 Won. Wer als Studio die Kunden aller drei Netzbetreiber erreichen wollte, musste verschiedene Fassungen vorbereiten. Die gemeinsame Plattform WIPI sollte diesen Aufwand verringern."
     },
     "08-02": {
-      "title": "Eine weitere koreanische Tradition",
-      "narration": "GVM und GNEX gehören zu den koreanischen Spieletechnologien mit eigenem Ansatz zur Softwareherstellung. Diese Formate können nicht einfach mit dem Standard Java ME gleichgesetzt werden, ihre überlebenden Spuren helfen, lokales Spielen jenseits globaler Kataloge zu rekonstruieren."
+      "title": "Ein Schulausflug",
+      "narration": "Sinjisoft entwickelte GNEX für den Einsatz auf WIPI. Schauen wir in den erhaltenen Programmcode des GNEX-Rätselspiels Push Stone. Mit OK schubst du einen Stein an. Bei der zweiten Aufgabe sucht die Klasse auf einem Schulausflug nach Schätzen zwischen den Felsen. Bei der sechsten ist schon Zeit zum Saubermachen. Der Spielhinweis schickt dich los, das Putzzeug zu holen."
     },
     "08-03": {
-      "title": "Die Patrone weicht der Speicherkarte",
-      "narration": "GameParks GP32 erschien als eigenständiger Spiele-Handheld, der Software von Speicherkarten ausführen konnte und Homebrew-Autoren anzog. Das Gerät erregte weit über den Heimatmarkt hinaus Interesse."
+      "title": "Ein Wischmopp als Waffe",
+      "narration": "Behalte den Mopp gleich in der Hand. In 지피대난투 von Team Blaze für den GP32 verteidigen Schüler den Schulkiosk gegen den Schülersprecher. Gekämpft wird mit Wischmopp und Klassenbuch. Bei einem Wettkampf geht es die Schulwand hinauf. Im März 2003 bot GamePark eine limitierte Schachtelausgabe für 35.000 Won oder den Download bei MegaGP für 18.000 Won an."
     },
     "08-04": {
-      "title": "Linux geht spazieren",
-      "narration": "GP2X entwickelte die Idee einer zugänglichen Plattform für unabhängig erstellte Software unter Linux. Spiele, Multimedia und Enthusiasten-Projekte konnten eine Speicherkarte teilen.Die Gemeinschaft half dem Gerät, ein eigenes Leben zu entwickeln."
+      "title": "Zwei Sekunden Bedenkzeit",
+      "narration": "Auf dem GP2X gab es richtigen Unterricht. 2008 berichtete Firmenchef Lee Beom-hong von GamePark Holdings, dass die meisten der jährlich rund 5.000 in Korea verkauften Geräte der GP2X-Reihe mit einem Englischtrainer ausgeliefert wurden. Versuch mal, da mitzukommen. Zwei Sekunden für das englische Wort, eine Sekunde für die koreanische Übersetzung, und schon kam das nächste Wort."
     },
     "08-05": {
-      "title": "Kleiner, aber mit Vergangenheit",
-      "narration": "GP2X Wiz setzte die offene Handheld-Linie in einem neuen Gehäuse fort. Frühere Software wurde nicht automatisch kompatibel, nur weil sie gemeinsamen Ursprung hatte. Autoren portierten Projekte, um geänderte Hardware zu berücksichtigen."
+      "title": "Welche Zahl fehlt?",
+      "narration": "Schau beim Wiz im Menü der Flash-Spiele nach IQ Jump! Den Test gab es auf Koreanisch und Englisch. Welche Zahl ist gerade aus der Reihe verschwunden? In welchem Glücksbeutel steckt mehr Geld? Aus deiner Zeit und der Zahl richtiger Antworten errechnete das Spiel dein „Gehirnalter“. Du konntest die Prüfung beliebig oft wiederholen."
     },
     "08-06": {
-      "title": "Ein Gemeinschaftsvermächtnis",
-      "narration": "Der Vergleich der drei Geräte offenbart etwas Wichtiges: Die Geschichte einer offenen Konsole besteht nicht nur aus Verkäufen, sondern auch aus unabhängigen Spielen, Portierungen und Dokumentationen."
+      "title": "Ein Wörterbuch dazu",
+      "narration": "Im März 2011 bot GamePark Holdings den ersten hundert Interessenten in Korea einen Caanoo für eine Woche an. Du zahltest im Voraus und bekamst dein Geld bei der Rückgabe wieder. Wer einen kaufte, erhielt eine SD-Karte mit zehn Spielen, darunter das Rhythmusspiel Rhythmos. Und für den Englischunterricht? Einen Gutschein für ein koreanisch-englisches Wörterbuch von YBM."
     },
     "09-01": {
       "title": "Ein Shop in einem erschwinglichen Telefon",
@@ -573,28 +573,28 @@
       "narration": "Die Kurbel von Playdate dient nicht zum routinemäßigen Aufladen und ersetzt nicht jede Taste, sondern ist ein eigenständiger analoger Eingang. Ein Autor kann eine Aktion erfinden, die auf einer Zifferntastatur einfach nicht existiert."
     },
     "23-01": {
-      "title": "Ein Signal als Regel",
-      "narration": "In einem frühen elektronischen Spielzeug konnte ein kurzer Ton ein Ereignis ankündigen, auch wenn der Spieler nicht auf den Bildschirm geschaut hatte: Ein Signal bedeutete einen Fehler, ein anderes eine Aktion. Audio-Feedback erforderte kein Orchester."
+      "title": "Der Jongleur legt zu",
+      "narration": "Fangen wir mit zwei Bällen an. Halte beide in der Luft. Fällt einer zu Boden, ist das Spiel vorbei. Im April 2010 packte ein Spieler in Japan die Neuauflage von Nintendos Ball aus. Er beschrieb, was ihn beim Spielen nervös machte. Je schneller die Bälle flogen, desto dichter folgten die Pieptöne aufeinander. In dieser Ausgabe konntest du mit TIME den Ton abschalten und in Ruhe jonglieren."
     },
     "23-02": {
-      "title": "Einen Helden in wenigen Noten erkennen",
-      "narration": "Die Geräusche der kleinen LCD-Spiele waren oft sehr einfach, Rhythmus und Wiederholung signalisierten Gefahr oder Erfolg. Die Spieler assoziierten kurze Hinweise mit dem Geschehen und gaben ihnen Bedeutung."
+      "title": "Lass den Schiedsrichter ausreden",
+      "narration": "Jetzt jubelt ein ganzes Stadion. In der sprechenden Ausgabe von Tiger’s Baseball All Stars verliest der Stadionsprecher die Aufstellung, der Schläger knallt und der Schiedsrichter ruft „Out“. Versuch mal, den Werfer durch einen Feldspieler zu ersetzen. Dafür gibt es nur einen Piepton. Selbst fürs Ausschalten hat die Anleitung einen Tipp. Lass den Schiedsrichter und den Stadionsprecher erst ausreden."
     },
     "23-03": {
-      "title": "Eine Melodie als Anweisungen",
-      "narration": "Bei vielen Mobiltelefonen war MIDI eine bequeme Möglichkeit, Musik ohne große Aufnahmen zu speichern. Sein Klang war abhängig vom Synthesizer in einem bestimmten Modell. Die gleiche Melodie konnte auf zwei Mobiltelefonen unterschiedlich klingen."
+      "title": "Die letzte Münze",
+      "narration": "Manchmal entschied sich der Programmierer für die Stille. 2003 zeigte Mika Tammenkoski, wie sein Team Java-Spiele für verschiedene Handys anpasste. Schau dir das Beispiel mit den Münzen an. In einer Fassung erklingt bei der letzten Münze ein besonderer Ton und ein Bonusspiel beginnt. In der nächsten ist das Bonusspiel noch da. Die Zeile für den Ton fehlt."
     },
     "23-04": {
-      "title": "Seine eigene Art, Sound zu spielen",
-      "narration": "Spezialisierte mobile Spielumgebungen stellten eigene Audioschnittstellen zur Verfügung. Ein Autor musste mit dem verfügbaren Speicher und gleichzeitigen Sounds rechnen, ein gemeinsames Format garantierte keinen gemeinsamen Sound."
+      "title": "Wer hat die Melodie ausgesucht?",
+      "narration": "Auf dem Sony Ericsson T610 liefen Spiele für Java und Mophun. Mit Mophun konnten Programmierer die Fähigkeiten des Handys abfragen und Töne abspielen. Auf deinem T610 hattest du auch ein eigenes kleines Tonstudio. In Music DJ konntest du kurze Musikstücke zu einer MIDI-Datei zusammensetzen. Beim nächsten Anruf war deine Komposition zu hören."
     },
     "23-05": {
-      "title": "Von Cues zur Klanglandschaft",
-      "narration": "Leistungsfähigere Smartphones ermöglichten aufwändigere Audio- und Aufnahmeclips. Ein Telefonlautsprecher unterschied sich noch immer von den Lautsprechern zu Hause, das Sounddesign eines Spiels musste verständlich bleiben."
+      "title": "Ein Amiga am Start",
+      "narration": "Die Titelmelodie von K-Rally weckte beim Rezensenten von All About Symbian Erinnerungen an den Amiga. Geht in dem Spiel des polnischen Studios Infinite Dreams von 2006 das Rennen los, setzt rasender Techno ein. Auch dein Daumen hat zu tun. In der Fassung für S60 3rd Edition gibst du mit der 4 Gas. Nach oben feuerst du eine Rakete ab, nach unten legst du eine Mine."
     },
     "23-06": {
-      "title": "Eine Einschränkung wird zu einem Stil",
-      "narration": "Auf dem Arduboy ist einfacher elektronischer Klang Teil der Ästhetik, Autoren nutzen Dauer, Tonhöhe und Tonfolgen als Ausdrucksmittel. Neue Technologien müssen eine ältere Musiksprache nicht aufgeben."
+      "title": "Stopp die Zeit beim letzten Ton",
+      "narration": "Such im Testprogramm für ArduboyTones ein hohes C, eine Pause und ein zweites C eine Oktave tiefer. Wie lange soll der letzte Ton dauern? Auf dem Bildschirm steht 6000, in der Zeiteinheit des Programms knapp sechs Sekunden. Schau im Quelltext zwei Zeilen über dieser Anzeige nach. Der Lautsprecher bekommt 5000, fast eine Sekunde weniger."
     },
     "24-01": {
       "title": "Eine gemeinsame Sprache, verschiedene Displays",
