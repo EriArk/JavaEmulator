@@ -41,6 +41,8 @@ def compare_web(book, path):
     for number, item in enumerate(items, 1):
         key = item['id']
         card = book['cards'][key]
+        for field in ('public', 'formats', 'instruction', 'system', 'systemMenu', 'files'):
+            require(item.get(field) == book['setup'][key].get(field), f'Wrong web instructions for {key}.{field}')
         for field in ['device', 'year', 'maker', 'country', 'specs', 'copy', 'sources',
                       'citations', 'sourceLabels', 'sourceTopics', 'sections', 'photo', 'note']:
             require(item.get(field) == card.get(field), f'Web mismatch for {key}.{field}')

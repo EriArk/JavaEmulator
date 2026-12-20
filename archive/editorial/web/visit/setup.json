@@ -1,0 +1,1233 @@
+{
+  "java-me": {
+    "formats": "JAR · JAD + JAR",
+    "instruction": {
+      "en": "Open the JAR. If the game also has a JAD, put both files in the same folder and select the JAD instead.",
+      "ru": "Откройте JAR. Если к игре приложен JAD, поместите оба файла в одну папку и выберите JAD.",
+      "es": "Abre el JAR. Si el juego incluye un JAD, guarda ambos en la misma carpeta y selecciona el JAD.",
+      "pt-BR": "Abra o JAR. Se o jogo vier com um JAD, deixe os dois na mesma pasta e selecione o JAD.",
+      "fr": "Ouvrez le JAR. Si le jeu est fourni avec un JAD, placez les deux fichiers dans le même dossier et sélectionnez le JAD.",
+      "de": "Öffne die JAR-Datei. Falls eine JAD-Datei beiliegt, lege beide in denselben Ordner und wähle die JAD-Datei aus.",
+      "ja": "JARを開きます。JADもある場合は、両方を同じフォルダーに置いてJADを選んでください。",
+      "zh-CN": "打开 JAR 文件。若游戏还附带 JAD 文件，请将两者放在同一文件夹中，然后选择 JAD。",
+      "ar": "افتح ملف JAR. إذا كانت اللعبة تتضمن ملف JAD أيضًا، فضع الملفين في المجلد نفسه واختر JAD.",
+      "he": "פתחו את קובץ ה־JAR. אם המשחק כולל גם קובץ JAD, שימו את שני הקבצים באותה תיקייה ובחרו ב־JAD."
+    }
+  },
+  "mophun": {
+    "formats": "MPN · ZIP · 7z",
+    "instruction": {
+      "en": "Choose the MPN file. You can leave it inside its ZIP.",
+      "ru": "Выберите файл MPN. Его можно оставить в ZIP-архиве.",
+      "es": "Selecciona el archivo MPN. Puedes dejarlo dentro del ZIP.",
+      "pt-BR": "Selecione o arquivo MPN. Ele pode ficar dentro do ZIP.",
+      "fr": "Sélectionnez le fichier MPN. Vous pouvez le laisser dans son archive ZIP.",
+      "de": "Wähle die MPN-Datei aus. Sie kann im ZIP-Archiv bleiben.",
+      "ja": "MPNファイルを選びます。ZIPに入ったままでも構いません。",
+      "zh-CN": "选择 MPN 文件，也可以直接选择包含它的 ZIP 压缩包。",
+      "ar": "اختر ملف MPN. يمكنك تركه داخل ملف ZIP.",
+      "he": "בחרו בקובץ MPN. אפשר להשאיר אותו בתוך קובץ ה־ZIP."
+    }
+  },
+  "symbian": {
+    "formats": "SIS · SISX",
+    "instruction": {
+      "en": "Select the SIS or SISX installer, then choose the phone generation the game was made for.",
+      "ru": "Откройте установщик SIS или SISX и укажите поколение телефонов, для которого вышла игра.",
+      "es": "Abre el instalador SIS o SISX y elige la generación de teléfono para la que se publicó el juego.",
+      "pt-BR": "Abra o instalador SIS ou SISX e escolha a geração de celulares para a qual o jogo foi lançado.",
+      "fr": "Ouvrez le fichier d’installation SIS ou SISX et choisissez la génération de téléphones à laquelle le jeu était destiné.",
+      "de": "Öffne die Installationsdatei im Format SIS oder SISX und wähle die Telefongeneration, für die das Spiel erschien.",
+      "ja": "SISかSISXのインストーラーを開き、ゲームが対象とする端末の世代を選びます。",
+      "zh-CN": "打开 SIS 或 SISX 安装包，选择游戏对应的手机代际。",
+      "ar": "افتح ملف التثبيت بصيغة SIS أو SISX واختر جيل الهواتف الذي صدرت له اللعبة.",
+      "he": "פתחו את קובץ ההתקנה מסוג SIS או SISX ובחרו בדור הטלפונים שעבורו יצא המשחק."
+    },
+    "system": {
+      "en": "Use a system dump from a compatible S60 phone (ZIP or 7z), or a ROM and its matching RPKG.",
+      "ru": "Подойдёт образ системы совместимого телефона S60 в ZIP или 7z. Можно взять ROM и соответствующий ему RPKG.",
+      "es": "Usa una copia del sistema de un teléfono S60 compatible en ZIP o 7z, o una ROM con su RPKG correspondiente.",
+      "pt-BR": "Use uma cópia do sistema de um celular S60 compatível em ZIP ou 7z, ou uma ROM com o RPKG correspondente.",
+      "fr": "Utilisez une copie du système d’un téléphone S60 compatible au format ZIP ou 7z, ou une ROM avec le RPKG correspondant.",
+      "de": "Verwende ein Systemabbild eines passenden S60-Telefons als ZIP oder 7z oder ein ROM mit der zugehörigen RPKG-Datei.",
+      "ja": "対応するS60端末のシステムイメージ（ZIPまたは7z）か、ROMと対になるRPKGを用意します。",
+      "zh-CN": "请准备兼容的 S60 手机系统镜像（ZIP 或 7z），也可以使用 ROM 和与之配套的 RPKG 文件。",
+      "ar": "استخدم نسخة من نظام هاتف S60 متوافق بصيغة ZIP أو 7z، أو ملف ROM ومعه ملف RPKG المطابق.",
+      "he": "השתמשו בעותק של מערכת ההפעלה מטלפון S60 תואם בפורמט ZIP או 7z, או בקובץ ROM ובקובץ RPKG המתאים לו."
+    },
+    "systemMenu": true
+  },
+  "n-gage": {
+    "formats": "ZIP · SIS · .n-gage",
+    "instruction": {
+      "en": "For a card, open the ZIP containing its files. For a later game, install the 2.0 platform first, then open the .n-gage file.",
+      "ru": "Для игры с карты выберите ZIP с её содержимым. Для более поздней игры установите платформу 2.0 и откройте файл .n-gage.",
+      "es": "Si tienes una tarjeta, abre el ZIP con sus archivos. Para juegos posteriores, instala la plataforma 2.0 y abre el archivo .n-gage.",
+      "pt-BR": "Para um cartão, abra o ZIP com os arquivos dele. Para jogos posteriores, instale a plataforma 2.0 e abra o arquivo .n-gage.",
+      "fr": "Pour un jeu sur carte, ouvrez le ZIP contenant les fichiers de la carte. Pour un jeu plus récent, installez la plateforme 2.0 puis ouvrez le fichier .n-gage.",
+      "de": "Öffne bei Kartenspielen die ZIP-Datei mit dem Karteninhalt. Installiere für spätere Spiele zuerst die Plattform 2.0 und öffne dann die .n-gage-Datei.",
+      "ja": "カード版はカードの中身をまとめたZIPを開きます。2.0版は先にプラットフォームをインストールし、次に.n-gageファイルを開きます。",
+      "zh-CN": "如果是卡带版，打开包含卡内文件的 ZIP。若是后来的版本，请先安装 2.0 平台，再打开 .n-gage 文件。",
+      "ar": "للعب من بطاقة، افتح ملف ZIP الذي يحتوي على ملفاتها. للألعاب الأحدث، ثبّت منصة 2.0 أولًا ثم افتح الملف بامتداد ‎.n-gage‎.",
+      "he": "למשחק מכרטיס פתחו את קובץ ה־ZIP עם תוכן הכרטיס. למשחקים מאוחרים יותר התקינו את פלטפורמת 2.0 ואז פתחו את קובץ ה־‎.n-gage‎."
+    },
+    "system": {
+      "en": "Original game cards need a system dump from an N-Gage or QD. For N-Gage 2.0 use an S60 3rd Edition system and the N-Gage 2.0 installer (SIS or ZIP).",
+      "ru": "Для игр с карт нужен образ системы N-Gage или QD. Для N-Gage 2.0 понадобятся система S60 3rd Edition и установщик N-Gage 2.0 в SIS или ZIP.",
+      "es": "Las tarjetas originales necesitan una copia del sistema de un N-Gage o QD. Para N-Gage 2.0 usa S60 3rd Edition y el instalador de N-Gage 2.0 (SIS o ZIP).",
+      "pt-BR": "Os cartões originais precisam de uma cópia do sistema do N-Gage ou QD. Para o N-Gage 2.0, use o S60 3rd Edition e o instalador do N-Gage 2.0 (SIS ou ZIP).",
+      "fr": "Les cartes d’origine demandent une copie du système d’un N-Gage ou d’un QD. Pour N-Gage 2.0, prévoyez S60 3rd Edition et le programme d’installation de N-Gage 2.0 (SIS ou ZIP).",
+      "de": "Originale Spielkarten brauchen das Systemabbild eines N-Gage oder QD. Für N-Gage 2.0 brauchst du S60 3rd Edition und das Installationspaket für N-Gage 2.0 (SIS oder ZIP).",
+      "ja": "初代のゲームカードにはN-GageかQDのシステムイメージが必要です。N-Gage 2.0用にはS60 3rd EditionとN-Gage 2.0のインストーラー（SISまたはZIP）を用意します。",
+      "zh-CN": "初代游戏卡需要 N-Gage 或 QD 的系统镜像。N-Gage 2.0 需要 S60 第三版系统和 N-Gage 2.0 安装包（SIS 或 ZIP）。",
+      "ar": "تحتاج بطاقات الألعاب الأصلية إلى نسخة من نظام N-Gage أو QD. أما N-Gage 2.0 فيتطلب نظام S60 3rd Edition ومثبّت N-Gage 2.0 بصيغة SIS أو ZIP.",
+      "he": "לכרטיסי המשחק המקוריים דרוש עותק של מערכת ההפעלה מ־N-Gage או מ־QD. ל־N-Gage 2.0 דרושים S60 3rd Edition וקובץ ההתקנה של N-Gage 2.0 מסוג SIS או ZIP."
+    },
+    "systemMenu": true
+  },
+  "wipi-skvm": {
+    "formats": "ZIP (JAR + __adf__ / app_info / MSD)",
+    "instruction": {
+      "en": "Select the carrier’s ZIP for a single WIPI or SKVM game.",
+      "ru": "Выберите ZIP оператора с одной игрой WIPI или SKVM.",
+      "es": "Elige el ZIP de la operadora con un solo juego WIPI o SKVM.",
+      "pt-BR": "Escolha o ZIP da operadora que contém um único jogo WIPI ou SKVM.",
+      "fr": "Choisissez le ZIP de l’opérateur contenant un seul jeu WIPI ou SKVM.",
+      "de": "Wähle das ZIP-Paket des Mobilfunkanbieters mit einem einzelnen WIPI- oder SKVM-Spiel.",
+      "ja": "通信事業者の配布用ZIPを選びます。WIPIかSKVMのゲームが1本だけ入ったものを使います。",
+      "zh-CN": "选择运营商提供的 ZIP 包，每个包里应只有一款 WIPI 或 SKVM 游戏。",
+      "ar": "اختر ملف ZIP من شركة الاتصالات يحتوي على لعبة واحدة من نوع WIPI أو SKVM.",
+      "he": "בחרו בקובץ ZIP של המפעיל הסלולרי שמכיל משחק אחד מסוג WIPI או SKVM."
+    }
+  },
+  "dingoo-a320": {
+    "formats": "APP · ZIP",
+    "instruction": {
+      "en": "Choose the MIPS .app file. If the game uses a separate data folder, keep both together in the ZIP.",
+      "ru": "Выберите файл .app для MIPS. Если игре нужна папка с данными, оставьте её вместе с .app в ZIP.",
+      "es": "Elige el archivo .app para MIPS. Si el juego usa una carpeta de datos, déjala junto al .app dentro del ZIP.",
+      "pt-BR": "Escolha o arquivo .app para MIPS. Se o jogo usar uma pasta de dados, mantenha essa pasta junto do .app no ZIP.",
+      "fr": "Sélectionnez le fichier .app pour MIPS. Si le jeu utilise un dossier de données, laissez-le avec le fichier .app dans le ZIP.",
+      "de": "Wähle die .app-Datei für MIPS. Hat das Spiel einen eigenen Datenordner, lass ihn zusammen mit der .app-Datei im ZIP-Archiv.",
+      "ja": "MIPS用の.appファイルを選びます。データフォルダーが別にある場合は、.appと同じZIPに入れたままにします。",
+      "zh-CN": "选择 MIPS 版的 .app 文件。如果游戏有单独的数据文件夹，请将其与 .app 一同保留在 ZIP 中。",
+      "ar": "اختر ملف ‎.app‎ الخاص بمعالج MIPS. إن كان للعبة مجلد بيانات منفصل، فأبقِه مع ملف اللعبة داخل ملف ZIP.",
+      "he": "בחרו בקובץ ‎.app‎ למעבד MIPS. אם למשחק יש תיקיית נתונים נפרדת, השאירו אותה יחד עם הקובץ בתוך ה־ZIP."
+    }
+  },
+  "gemei-a330": {
+    "formats": "CC · C2S · C3S · ZIP",
+    "instruction": {
+      "en": "Choose an ARM executable (.cc, .c2s or .c3s) or a ZIP with the game and its data.",
+      "ru": "Выберите программу для ARM с расширением .cc, .c2s или .c3s либо ZIP с игрой и её данными.",
+      "es": "Selecciona un ejecutable para ARM (.cc, .c2s o .c3s) o un ZIP con el juego y sus datos.",
+      "pt-BR": "Selecione um executável para ARM (.cc, .c2s ou .c3s) ou um ZIP com o jogo e seus dados.",
+      "fr": "Sélectionnez un exécutable ARM (.cc, .c2s ou .c3s) ou le ZIP contenant le jeu et ses données.",
+      "de": "Wähle eine ARM-Programmdatei (.cc, .c2s oder .c3s) oder eine ZIP-Datei mit dem Spiel und seinen Daten.",
+      "ja": "ARM用の実行ファイル（.cc、.c2s、.c3s）、またはゲームとデータをまとめたZIPを選びます。",
+      "zh-CN": "选择 ARM 可执行文件（.cc、.c2s 或 .c3s），或包含游戏及其数据的 ZIP。",
+      "ar": "اختر ملفًا تنفيذيًا لمعالج ARM بامتداد ‎.cc‎ أو ‎.c2s‎ أو ‎.c3s‎، أو ملف ZIP يجمع اللعبة وبياناتها.",
+      "he": "בחרו בקובץ הפעלה ל־ARM עם הסיומת ‎.cc‎, ‎.c2s‎ או ‎.c3s‎, או בקובץ ZIP עם המשחק והנתונים שלו."
+    }
+  },
+  "piece": {
+    "formats": "PEX · ZIP + PFS",
+    "instruction": {
+      "en": "Select the .pex game, or open its ZIP with the .pfs file list inside.",
+      "ru": "Выберите игру .pex или её ZIP со списком файлов .pfs внутри.",
+      "es": "Selecciona el juego .pex o abre su ZIP con la lista de archivos .pfs dentro.",
+      "pt-BR": "Selecione o jogo .pex ou abra o ZIP que inclui a lista de arquivos .pfs.",
+      "fr": "Sélectionnez le jeu au format .pex ou le ZIP contenant sa liste de fichiers .pfs.",
+      "de": "Wähle das .pex-Spiel oder das ZIP-Archiv mit der .pfs-Dateiliste.",
+      "ja": "ゲームの.pexファイルか、ファイル一覧の.pfsを含むZIPを選びます。",
+      "zh-CN": "选择 .pex 游戏文件，或打开包含 .pfs 文件清单的游戏 ZIP。",
+      "ar": "اختر اللعبة بامتداد ‎.pex‎ أو ملف ZIP الذي يضم قائمة الملفات بامتداد ‎.pfs‎.",
+      "he": "בחרו במשחק בסיומת ‎.pex‎ או בקובץ ZIP שכולל את רשימת הקבצים בסיומת ‎.pfs‎."
+    },
+    "system": {
+      "en": "Use one of these files from PieceSystem, the updater (.exe), the kernel (all.bin) or a base flash image (.pfi).",
+      "ru": "Достаточно одного файла PieceSystem. Подойдёт обновление .exe, ядро all.bin или базовый образ флеш-памяти .pfi.",
+      "es": "Basta con el actualizador de PieceSystem (.exe), el núcleo (all.bin) o una imagen base de la memoria flash (.pfi).",
+      "pt-BR": "Use o atualizador do PieceSystem (.exe), o núcleo (all.bin) ou uma imagem básica da memória flash (.pfi). Basta um deles.",
+      "fr": "Utilisez au choix la mise à jour de PieceSystem (.exe), le noyau (all.bin) ou une image de base de la mémoire flash (.pfi).",
+      "de": "Eine Datei genügt. Nimm das PieceSystem-Update (.exe), den Kernel (all.bin) oder ein Basisabbild des Flash-Speichers (.pfi).",
+      "ja": "PieceSystemのアップデーター（.exe）、カーネル（all.bin）、フラッシュメモリーの初期イメージ（.pfi）のいずれかを使います。",
+      "zh-CN": "PieceSystem 更新程序（.exe）、内核（all.bin）和基础闪存镜像（.pfi）任选其一。",
+      "ar": "يكفي ملف واحد، إما أداة تحديث PieceSystem بامتداد ‎.exe‎ أو النواة all.bin أو صورة أساسية لذاكرة الفلاش بامتداد ‎.pfi‎.",
+      "he": "מספיק קובץ אחד. אפשר להשתמש במעדכן של PieceSystem בסיומת ‎.exe‎, בליבה all.bin או בתמונת בסיס של זיכרון הבזק בסיומת ‎.pfi‎."
+    },
+    "systemMenu": true
+  },
+  "gp32": {
+    "formats": "FXE · FPK · SMC · ZIP"
+  },
+  "supervision": {
+    "formats": "SV · BIN · ZIP",
+    "instruction": {
+      "en": "Select the cartridge image (SV/BIN) or a ZIP containing just that game. The console BIOS is unnecessary.",
+      "ru": "Выберите образ картриджа (SV/BIN) или ZIP с одной этой игрой. BIOS консоли не нужен.",
+      "es": "Elige la imagen del cartucho (SV/BIN) o un ZIP que solo contenga ese juego. No necesitas la BIOS de la consola.",
+      "pt-BR": "Escolha a imagem do cartucho (SV/BIN) ou um ZIP que contenha apenas esse jogo. Não é preciso usar a BIOS do console.",
+      "fr": "Sélectionnez l’image de la cartouche (SV/BIN) ou un ZIP contenant uniquement ce jeu. Le BIOS de la console est facultatif.",
+      "de": "Wähle das Modulabbild (SV/BIN) oder ein ZIP-Archiv mit diesem einen Spiel. Ein Konsolen-BIOS brauchst du dafür nicht.",
+      "ja": "カートリッジのイメージ（SV/BIN）か、ゲームを1本だけ収めたZIPを選びます。本体のBIOSは不要です。",
+      "zh-CN": "选择卡带镜像（SV/BIN），或仅含这一款游戏的 ZIP，无需主机 BIOS。",
+      "ar": "اختر صورة الخرطوشة (SV/BIN) أو ملف ZIP يحتوي على هذه اللعبة وحدها. لا حاجة إلى BIOS الجهاز.",
+      "he": "בחרו בתמונת המחסנית (SV/BIN) או בקובץ ZIP שמכיל רק את המשחק הזה. אין צורך ב־BIOS של המכשיר."
+    }
+  },
+  "mega-duck": {
+    "formats": "BIN · MD1 · MD2 · DUCK · ZIP",
+    "instruction": {
+      "en": "Select the cartridge image (BIN/MD1/MD2/DUCK) or a ZIP containing just that game. The console BIOS is unnecessary.",
+      "ru": "Выберите образ картриджа (BIN/MD1/MD2/DUCK) или ZIP с одной этой игрой. BIOS консоли не нужен.",
+      "es": "Elige la imagen del cartucho (BIN/MD1/MD2/DUCK) o un ZIP que solo contenga ese juego. No necesitas la BIOS de la consola.",
+      "pt-BR": "Escolha a imagem do cartucho (BIN/MD1/MD2/DUCK) ou um ZIP que contenha apenas esse jogo. Não é preciso usar a BIOS do console.",
+      "fr": "Sélectionnez l’image de la cartouche (BIN/MD1/MD2/DUCK) ou un ZIP contenant uniquement ce jeu. Le BIOS de la console est facultatif.",
+      "de": "Wähle das Modulabbild (BIN/MD1/MD2/DUCK) oder ein ZIP-Archiv mit diesem einen Spiel. Ein Konsolen-BIOS brauchst du dafür nicht.",
+      "ja": "カートリッジのイメージ（BIN/MD1/MD2/DUCK）か、ゲームを1本だけ収めたZIPを選びます。本体のBIOSは不要です。",
+      "zh-CN": "选择卡带镜像（BIN/MD1/MD2/DUCK），或仅含这一款游戏的 ZIP，无需主机 BIOS。",
+      "ar": "اختر صورة الخرطوشة (BIN/MD1/MD2/DUCK) أو ملف ZIP يحتوي على هذه اللعبة وحدها. لا حاجة إلى BIOS الجهاز.",
+      "he": "בחרו בתמונת המחסנית (BIN/MD1/MD2/DUCK) או בקובץ ZIP שמכיל רק את המשחק הזה. אין צורך ב־BIOS של המכשיר."
+    }
+  },
+  "cybiko": {
+    "formats": "APP · ZIP",
+    "instruction": {
+      "en": "Choose the Cybiko .app file or a ZIP containing one application.",
+      "ru": "Выберите файл Cybiko .app или ZIP с одним приложением.",
+      "es": "Abre el archivo .app de Cybiko o un ZIP con una sola aplicación.",
+      "pt-BR": "Escolha o arquivo .app do Cybiko ou um ZIP com um só aplicativo.",
+      "fr": "Choisissez le fichier .app pour Cybiko ou un ZIP contenant une seule application.",
+      "de": "Wähle die .app-Datei für Cybiko oder ein ZIP-Archiv mit einer einzelnen Anwendung.",
+      "ja": "Cybikoの.appファイルか、アプリを1本だけ収めたZIPを選びます。",
+      "zh-CN": "选择 Cybiko 的 .app 文件或仅含一个应用的 ZIP。",
+      "ar": "اختر ملف ‎.app‎ لجهاز Cybiko أو ملف ZIP يضم تطبيقًا واحدًا.",
+      "he": "בחרו בקובץ ‎.app‎ של Cybiko או בקובץ ZIP שמכיל יישום אחד."
+    },
+    "system": {
+      "en": "The boot ROM and CyOS flash image must come from the same model, Classic or Xtreme. Import them individually or together in a ZIP.",
+      "ru": "Загрузочный ROM и образ флеш-памяти CyOS должны быть от одной модели, Classic или Xtreme. Их можно добавить по отдельности или в одном ZIP.",
+      "es": "La ROM de arranque y la imagen de la memoria flash con CyOS deben corresponder al mismo modelo, Classic o Xtreme. Impórtalas por separado o en un ZIP.",
+      "pt-BR": "A ROM de inicialização e a imagem da memória flash com o CyOS devem ser do mesmo modelo, Classic ou Xtreme. Importe os arquivos separados ou em um único ZIP.",
+      "fr": "La ROM de démarrage et l’image de la mémoire flash avec CyOS doivent provenir du même modèle, Classic ou Xtreme. Importez-les séparément ou dans un même ZIP.",
+      "de": "Boot-ROM und Flash-Abbild mit CyOS müssen zum selben Modell gehören, Classic oder Xtreme. Importiere sie einzeln oder zusammen als ZIP.",
+      "ja": "起動ROMとCyOSのフラッシュイメージは、どちらも同じ機種（ClassicかXtreme）用のものを使います。個別に、または一つのZIPにまとめて読み込めます。",
+      "zh-CN": "启动 ROM 和 CyOS 闪存镜像必须来自同一型号（Classic 或 Xtreme）。可以分别导入，也可以放入同一个 ZIP 中导入。",
+      "ar": "يجب أن يكون ملف ROM للإقلاع وصورة ذاكرة الفلاش التي تحمل CyOS للطراز نفسه، Classic أو Xtreme. استوردهما منفصلين أو في ملف ZIP واحد.",
+      "he": "קובץ ה־ROM לאתחול ותמונת זיכרון הבזק עם CyOS צריכים להתאים לאותו דגם, Classic או Xtreme. אפשר לייבא בנפרד או בקובץ ZIP אחד."
+    },
+    "systemMenu": true
+  },
+  "flash-lite": {
+    "formats": "SWF · ZIP",
+    "instruction": {
+      "en": "Open the .swf for Flash Lite. If it loads files from nearby folders, keep those folders in the ZIP with it.",
+      "ru": "Откройте файл .swf для Flash Lite. Если он загружает данные из соседних папок, сохраните их в том же ZIP.",
+      "es": "Abre el .swf de Flash Lite. Si carga archivos de otras carpetas, consérvalas junto a él dentro del ZIP.",
+      "pt-BR": "Abra o arquivo .swf de Flash Lite. Se ele carregar dados de outras pastas, mantenha essas pastas com o jogo no ZIP.",
+      "fr": "Ouvrez le fichier .swf pour Flash Lite. S’il charge des données depuis d’autres dossiers, laissez-les avec le jeu dans le ZIP.",
+      "de": "Öffne die .swf-Datei für Flash Lite. Lädt sie Daten aus anderen Ordnern, lass diese im selben ZIP-Archiv.",
+      "ja": "Flash Liteの.swfファイルを開きます。別のフォルダーからデータを読み込むゲームなら、そのフォルダーも同じZIPに入れてください。",
+      "zh-CN": "打开 Flash Lite 游戏的 .swf 文件。如果游戏会读取其他文件夹中的数据，请将这些文件夹一并放入 ZIP。",
+      "ar": "افتح ملف ‎.swf‎ للعبة Flash Lite. إذا كانت تقرأ ملفات من مجلدات أخرى، فاترك تلك المجلدات معها في ملف ZIP نفسه.",
+      "he": "פתחו את קובץ ה־‎.swf‎ של משחק ה־Flash Lite. אם המשחק קורא נתונים מתיקיות נוספות, השאירו אותן יחד איתו באותו ZIP."
+    }
+  },
+  "gamate": {
+    "formats": "BIN · GAM · ZIP",
+    "instruction": {
+      "en": "Select a BIN or GAM cartridge image, or its ZIP.",
+      "ru": "Выберите образ картриджа BIN или GAM либо ZIP с ним.",
+      "es": "Elige la imagen del cartucho en formato BIN o GAM, o su ZIP.",
+      "pt-BR": "Selecione a imagem do cartucho em BIN ou GAM ou o ZIP que a contém.",
+      "fr": "Choisissez l’image de la cartouche au format BIN ou GAM ou son ZIP.",
+      "de": "Wähle das Modulabbild als BIN, GAM oder ZIP.",
+      "ja": "カートリッジのイメージ（BIN、GAM）か、そのZIPを選びます。",
+      "zh-CN": "选择 BIN 或 GAM 格式的卡带镜像，或包含镜像的 ZIP 文件。",
+      "ar": "اختر صورة الخرطوشة بصيغة BIN أو GAM أو ملف ZIP الذي يحتويها.",
+      "he": "בחרו בדמות המחסנית בפורמט BIN או GAM או בקובץ ZIP שמכיל אותה."
+    },
+    "system": {
+      "en": "Try the built-in BIOS first. Some cartridges need a 4 KiB BIT or UMC BIOS.",
+      "ru": "Сначала попробуйте встроенный BIOS. Для части картриджей нужен BIOS от BIT или UMC размером 4 КиБ.",
+      "es": "Prueba primero la BIOS integrada. Algunos cartuchos requieren una BIOS de BIT o UMC de 4 KiB.",
+      "pt-BR": "Teste primeiro o BIOS integrado. Alguns cartuchos exigem o BIOS da BIT ou da UMC de 4 KiB.",
+      "fr": "Essayez d’abord le BIOS intégré. Certaines cartouches exigent un BIOS BIT ou UMC de 4 Kio.",
+      "de": "Probiere zuerst das integrierte BIOS. Einige Module brauchen ein 4 KiB großes BIOS von BIT oder UMC.",
+      "ja": "まず内蔵BIOSで試します。カートリッジによってはBIT製かUMC製の4 KiBのBIOSが必要です。",
+      "zh-CN": "先试用内置 BIOS。部分卡带需要 BIT 或 UMC 的 4 KiB BIOS。",
+      "ar": "جرّب أولًا BIOS المدمج. تحتاج بعض الخراطيش إلى BIOS من BIT أو UMC بحجم 4 كيبيبايت.",
+      "he": "נסו קודם את ה־BIOS המובנה. חלק מהמחסניות דורשות BIOS של BIT או UMC בגודל 4 KiB."
+    },
+    "systemMenu": true
+  },
+  "gameking": {
+    "formats": "BIN · GK · ZIP"
+  },
+  "palm-os": {
+    "formats": "PRC · PDB · ZIP",
+    "instruction": {
+      "en": "Keep the PRC and any PDB databases together in a ZIP. A standalone PRC also works.",
+      "ru": "Если с игрой идут базы PDB, поместите их в ZIP вместе с PRC. Одиночный PRC можно открыть напрямую.",
+      "es": "Si el PRC viene con bases de datos PDB, ponlas en el mismo ZIP. También puedes abrir un PRC suelto.",
+      "pt-BR": "Se houver bancos de dados PDB, inclua todos no ZIP com o PRC. Também é possível abrir um PRC avulso.",
+      "fr": "Regroupez le PRC et les éventuelles bases PDB dans un ZIP. Un PRC seul s’ouvre directement.",
+      "de": "Packe die PRC-Datei mit den zugehörigen PDB-Datenbanken in ein ZIP-Archiv. Eine einzelne PRC-Datei kannst du direkt öffnen.",
+      "ja": "PDBデータベースが付属する場合はPRCと同じZIPに入れます。PRCだけなら直接開けます。",
+      "zh-CN": "如有配套的 PDB 数据库，请与 PRC 一起打包成 ZIP。单独的 PRC 可以直接打开。",
+      "ar": "اجمع ملف PRC وقواعد بيانات PDB المرافقة في ملف ZIP. يمكنك أيضًا فتح ملف PRC منفردًا.",
+      "he": "ארזו את קובץ ה־PRC עם מסדי הנתונים בפורמט PDB בקובץ ZIP אחד. אפשר לפתוח קובץ PRC בודד ישירות."
+    },
+    "system": {
+      "en": "Use a ROM for your Palm model. For the Tungsten E2 you need both NOR and NAND images.",
+      "ru": "Укажите ROM своей модели Palm. Для Tungsten E2 нужна пара образов NOR и NAND.",
+      "es": "Usa la ROM de tu modelo de Palm. El Tungsten E2 necesita las dos imágenes, NOR y NAND.",
+      "pt-BR": "Use a ROM do seu modelo de Palm. O Tungsten E2 precisa das imagens NOR e NAND.",
+      "fr": "Utilisez la ROM de votre modèle de Palm. Le Tungsten E2 demande les deux images NOR et NAND.",
+      "de": "Verwende das ROM für dein Palm-Modell. Der Tungsten E2 braucht beide Abbilder, NOR und NAND.",
+      "ja": "機種に合うPalmのROMを使います。Tungsten E2にはNORとNAND両方のイメージが必要です。",
+      "zh-CN": "选择对应 Palm 机型的 ROM。Tungsten E2 需要 NOR 和 NAND 两个镜像。",
+      "ar": "استخدم ROM لطراز Palm لديك. يحتاج Tungsten E2 إلى صورتي NOR وNAND معًا.",
+      "he": "השתמשו ב־ROM של דגם ה־Palm שלכם. עבור Tungsten E2 דרושות שתי התמונות, NOR ו־NAND."
+    },
+    "systemMenu": true
+  },
+  "mre": {
+    "formats": "VXP · ZIP"
+  },
+  "palm-webos": {
+    "formats": "IPK",
+    "instruction": {
+      "en": "Choose the IPK of a Mojo or Enyo web game.",
+      "ru": "Выберите пакет IPK с веб-игрой на Mojo или Enyo.",
+      "es": "Elige el paquete IPK de un juego web de Mojo o Enyo.",
+      "pt-BR": "Escolha o pacote IPK de um jogo web feito com Mojo ou Enyo.",
+      "fr": "Choisissez le paquet IPK d’un jeu web conçu avec Mojo ou Enyo.",
+      "de": "Wähle das IPK-Paket eines mit Mojo oder Enyo entwickelten Webspiels.",
+      "ja": "MojoまたはEnyoで作られたウェブゲームのIPKを選びます。",
+      "zh-CN": "选择用 Mojo 或 Enyo 开发的网页游戏的 IPK 包。",
+      "ar": "اختر حزمة IPK للعبة ويب مبنية على Mojo أو Enyo.",
+      "he": "בחרו בחבילת IPK של משחק רשת שפותח באמצעות Mojo או Enyo."
+    }
+  },
+  "firefox-os": {
+    "formats": "ZIP",
+    "instruction": {
+      "en": "Select the packaged web game. Leave its manifest inside the ZIP.",
+      "ru": "Выберите ZIP с веб-игрой. Оставьте файл манифеста внутри архива.",
+      "es": "Selecciona el ZIP del juego web. Deja el manifiesto dentro del archivo.",
+      "pt-BR": "Escolha o ZIP do jogo web. Mantenha o manifesto dentro do pacote.",
+      "fr": "Choisissez le ZIP du jeu web en laissant le manifeste dans l’archive.",
+      "de": "Wähle das ZIP-Paket des Webspiels. Lass die Manifestdatei im Archiv.",
+      "ja": "ウェブゲームのZIPを選びます。マニフェストはZIPに入れたままにします。",
+      "zh-CN": "选择网页游戏的 ZIP 包，请保留包内的清单文件。",
+      "ar": "اختر ملف ZIP للعبة الويب وأبقِ ملف البيان داخله.",
+      "he": "בחרו בקובץ ZIP של משחק הרשת. השאירו את קובץ המניפסט בתוכו."
+    }
+  },
+  "kaios": {
+    "formats": "ZIP",
+    "instruction": {
+      "en": "Select the packaged web game. Leave its manifest inside the ZIP.",
+      "ru": "Выберите ZIP с веб-игрой. Оставьте файл манифеста внутри архива.",
+      "es": "Selecciona el ZIP del juego web. Deja el manifiesto dentro del archivo.",
+      "pt-BR": "Escolha o ZIP do jogo web. Mantenha o manifesto dentro do pacote.",
+      "fr": "Choisissez le ZIP du jeu web en laissant le manifeste dans l’archive.",
+      "de": "Wähle das ZIP-Paket des Webspiels. Lass die Manifestdatei im Archiv.",
+      "ja": "ウェブゲームのZIPを選びます。マニフェストはZIPに入れたままにします。",
+      "zh-CN": "选择网页游戏的 ZIP 包，请保留包内的清单文件。",
+      "ar": "اختر ملف ZIP للعبة الويب وأبقِ ملف البيان داخله.",
+      "he": "בחרו בקובץ ZIP של משחק הרשת. השאירו את קובץ המניפסט בתוכו."
+    }
+  },
+  "atari-portfolio": {
+    "formats": "COM · EXE · ZIP",
+    "instruction": {
+      "en": "Select a COM or DOS EXE file, or its ZIP.",
+      "ru": "Выберите файл COM, EXE для DOS или ZIP с игрой.",
+      "es": "Elige un COM, un EXE de DOS o el ZIP del juego.",
+      "pt-BR": "Selecione o COM, o EXE para DOS ou o ZIP do jogo.",
+      "fr": "Choisissez un COM, un EXE pour DOS ou le ZIP du jeu.",
+      "de": "Wähle die COM-Datei, die DOS-EXE oder das ZIP-Archiv des Spiels.",
+      "ja": "COMファイル、DOS用EXE、ゲームのZIPのいずれかを選びます。",
+      "zh-CN": "选择 COM 文件、DOS 的 EXE 文件或游戏 ZIP 包。",
+      "ar": "اختر ملف COM أو ملف EXE الخاص بنظام DOS أو ملف ZIP للعبة.",
+      "he": "בחרו בקובץ COM, בקובץ EXE ל־DOS או בקובץ ה־ZIP של המשחק."
+    },
+    "system": {
+      "en": "Have both DIP-DOS ROMs and the two font files ready for the first launch.",
+      "ru": "К первому запуску подготовьте оба образа DIP-DOS и два файла шрифтов.",
+      "es": "Ten a mano las dos ROM de DIP-DOS y los dos archivos de fuentes para el primer inicio.",
+      "pt-BR": "Para a primeira execução, separe as duas ROMs do DIP-DOS e os dois arquivos de fontes.",
+      "fr": "Préparez les deux ROM de DIP-DOS et les deux fichiers de polices pour le premier lancement.",
+      "de": "Halte für den ersten Start beide DIP-DOS-ROMs und die zwei Zeichensatzdateien bereit.",
+      "ja": "初回起動時にDIP-DOSのROM 2本とフォントファイル2本が必要です。",
+      "zh-CN": "首次启动前请备好两个 DIP-DOS ROM 和两个字库文件。",
+      "ar": "جهّز ملفي ROM لنظام DIP-DOS وملفي الخطوط للتشغيل الأول.",
+      "he": "הכינו את שני קובצי ה־ROM של DIP-DOS ואת שני קובצי הגופנים להפעלה הראשונה."
+    },
+    "systemMenu": false,
+    "files": [
+      "c101782-007.u4",
+      "c101781-007.u3",
+      "c101783-001a-01.u3",
+      "hd61830.bin"
+    ]
+  },
+  "pocket-pc": {
+    "formats": "CAB · ARM EXE · ZIP"
+  },
+  "gizmondo": {
+    "formats": "SD · ZIP"
+  },
+  "iphone-os": {
+    "formats": "IPA",
+    "instruction": {
+      "en": "Open the game’s IPA file.",
+      "ru": "Откройте файл игры в формате IPA.",
+      "es": "Abre el archivo IPA del juego.",
+      "pt-BR": "Abra o arquivo IPA do jogo.",
+      "fr": "Ouvrez le fichier IPA du jeu.",
+      "de": "Öffne die IPA-Datei des Spiels.",
+      "ja": "ゲームのIPAファイルを開きます。",
+      "zh-CN": "打开游戏的 IPA 文件。",
+      "ar": "افتح ملف اللعبة بصيغة IPA.",
+      "he": "פתחו את קובץ ה־IPA של המשחק."
+    }
+  },
+  "arduboy": {
+    "formats": "HEX · .arduboy · ZIP",
+    "instruction": {
+      "en": "Choose a .hex/.arduboy game or a ZIP with the game and its data.",
+      "ru": "Выберите игру (.hex/.arduboy) или ZIP с игрой и данными.",
+      "es": "Elige un juego (.hex/.arduboy) o un ZIP con el juego y sus datos.",
+      "pt-BR": "Escolha um jogo (.hex/.arduboy) ou um ZIP com o jogo e os dados dele.",
+      "fr": "Choisissez le jeu (.hex/.arduboy) ou un ZIP contenant le jeu et ses données.",
+      "de": "Wähle ein Spiel (.hex/.arduboy) oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "ゲームファイル（.hex/.arduboy）か、付属データを含むゲームのZIPを選びます。",
+      "zh-CN": "选择游戏文件（.hex/.arduboy）或包含游戏和数据的 ZIP 压缩包。",
+      "ar": "اختر ملف اللعبة (‎.hex/.arduboy‎) أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ המשחק (‎.hex/.arduboy‎) או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  },
+  "gamebuino": {
+    "formats": "HEX · ZIP",
+    "instruction": {
+      "en": "Select the HEX file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл HEX или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo HEX o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo HEX ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier HEX ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die HEX-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "HEXファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 HEX 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف HEX أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ HEX או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  },
+  "pokitto": {
+    "formats": "BIN · POP · ZIP",
+    "instruction": {
+      "en": "Choose a BIN/POP game or a ZIP with the game and its data.",
+      "ru": "Выберите игру (BIN/POP) или ZIP с игрой и данными.",
+      "es": "Elige un juego (BIN/POP) o un ZIP con el juego y sus datos.",
+      "pt-BR": "Escolha um jogo (BIN/POP) ou um ZIP com o jogo e os dados dele.",
+      "fr": "Choisissez le jeu (BIN/POP) ou un ZIP contenant le jeu et ses données.",
+      "de": "Wähle ein Spiel (BIN/POP) oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "ゲームファイル（BIN/POP）か、付属データを含むゲームのZIPを選びます。",
+      "zh-CN": "选择游戏文件（BIN/POP）或包含游戏和数据的 ZIP 压缩包。",
+      "ar": "اختر ملف اللعبة (‎BIN/POP‎) أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ המשחק (‎BIN/POP‎) או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  },
+  "hartung": {
+    "formats": "BIN · ROM · GM · ZIP"
+  },
+  "epoch": {
+    "formats": "BIN · ROM · EGPC · ZIP"
+  },
+  "thumby": {
+    "formats": "PY · ZIP",
+    "instruction": {
+      "en": "Open the Python script. If it uses other files, select a ZIP with the script and all those files.",
+      "ru": "Откройте скрипт Python. Если ему нужны другие файлы, выберите ZIP со скриптом и всеми этими файлами.",
+      "es": "Abre el script de Python. Si necesita otros archivos, elige un ZIP que incluya el script y todos esos archivos.",
+      "pt-BR": "Abra o script em Python. Se precisar de outros arquivos, escolha um ZIP que inclua o script e todos eles.",
+      "fr": "Ouvrez le script Python. S’il utilise d’autres fichiers, choisissez un ZIP qui les contient tous avec le script.",
+      "de": "Öffne das Python-Skript. Braucht es weitere Dateien, wähle ein ZIP-Archiv mit dem Skript und allen zugehörigen Dateien.",
+      "ja": "Pythonスクリプトを開きます。ほかのファイルも必要な場合は、すべてをスクリプトと一緒に入れたZIPを選びます。",
+      "zh-CN": "打开 Python 脚本。如果还需要其他文件，请选择包含脚本和全部相关文件的 ZIP 包。",
+      "ar": "افتح سكربت Python. إذا كان يحتاج إلى ملفات أخرى، فاختر ملف ZIP يضم السكربت وكل تلك الملفات.",
+      "he": "פתחו את קובץ ה־Python. אם הוא זקוק לקבצים נוספים, בחרו בקובץ ZIP שמכיל אותו ואת כל הקבצים הנלווים."
+    }
+  },
+  "thumby-color": {
+    "formats": "PY · ZIP",
+    "instruction": {
+      "en": "Open the Python script. If it uses other files, select a ZIP with the script and all those files.",
+      "ru": "Откройте скрипт Python. Если ему нужны другие файлы, выберите ZIP со скриптом и всеми этими файлами.",
+      "es": "Abre el script de Python. Si necesita otros archivos, elige un ZIP que incluya el script y todos esos archivos.",
+      "pt-BR": "Abra o script em Python. Se precisar de outros arquivos, escolha um ZIP que inclua o script e todos eles.",
+      "fr": "Ouvrez le script Python. S’il utilise d’autres fichiers, choisissez un ZIP qui les contient tous avec le script.",
+      "de": "Öffne das Python-Skript. Braucht es weitere Dateien, wähle ein ZIP-Archiv mit dem Skript und allen zugehörigen Dateien.",
+      "ja": "Pythonスクリプトを開きます。ほかのファイルも必要な場合は、すべてをスクリプトと一緒に入れたZIPを選びます。",
+      "zh-CN": "打开 Python 脚本。如果还需要其他文件，请选择包含脚本和全部相关文件的 ZIP 包。",
+      "ar": "افتح سكربت Python. إذا كان يحتاج إلى ملفات أخرى، فاختر ملف ZIP يضم السكربت وكل تلك الملفات.",
+      "he": "פתחו את קובץ ה־Python. אם הוא זקוק לקבצים נוספים, בחרו בקובץ ZIP שמכיל אותו ואת כל הקבצים הנלווים."
+    }
+  },
+  "espboy": {
+    "formats": "LGE · ZIP",
+    "instruction": {
+      "en": "Select the LGE file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл LGE или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo LGE o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo LGE ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier LGE ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die LGE-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "LGEファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 LGE 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف LGE أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ LGE או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  },
+  "jsky": {
+    "formats": "JAR · JAD",
+    "instruction": {
+      "en": "Select the J-PHONE JAR. If there’s a JAD, keep it in the same folder.",
+      "ru": "Выберите JAR для J-PHONE. Если есть файл JAD, оставьте его в той же папке.",
+      "es": "Elige el JAR de J-PHONE. Si viene con un JAD, déjalo en la misma carpeta.",
+      "pt-BR": "Selecione o JAR para J-PHONE. Se houver um JAD, deixe os dois na mesma pasta.",
+      "fr": "Choisissez le JAR pour J-PHONE. S’il est accompagné d’un JAD, laissez les deux dans le même dossier.",
+      "de": "Wähle die JAR-Datei für J-PHONE. Lass die zugehörige JAD-Datei im selben Ordner, falls vorhanden.",
+      "ja": "J-PHONE用のJARを選びます。JADがあれば同じフォルダーに置きます。",
+      "zh-CN": "选择 J-PHONE 的 JAR 文件。如有配套的 JAD，请放到同一文件夹。",
+      "ar": "اختر ملف JAR الخاص بجهاز J-PHONE. إذا رافقه ملف JAD، فاتركهما في المجلد نفسه.",
+      "he": "בחרו בקובץ JAR עבור J-PHONE. אם מצורף קובץ JAD, השאירו אותו באותה תיקייה."
+    }
+  },
+  "doja": {
+    "formats": "JAM + JAR · ZIP",
+    "instruction": {
+      "en": "Open the JAM descriptor. Keep the matching JAR and data files next to it.",
+      "ru": "Откройте файл описания JAM. Оставьте рядом с ним JAR игры и её файлы данных.",
+      "es": "Abre el descriptor JAM. Deja el JAR del juego y sus datos en la misma carpeta.",
+      "pt-BR": "Abra o descritor JAM. Deixe o JAR do jogo e os arquivos de dados na mesma pasta.",
+      "fr": "Ouvrez le descripteur JAM. Laissez le JAR et les données du jeu dans le même dossier.",
+      "de": "Öffne die JAM-Datei. Lass die zugehörige JAR-Datei und die Spieldaten im selben Ordner.",
+      "ja": "記述ファイルのJAMを開きます。対応するJARと付属データは同じフォルダーに置きます。",
+      "zh-CN": "打开 JAM 描述文件。请把对应的 JAR 和游戏数据放在同一文件夹。",
+      "ar": "افتح ملف الوصف JAM وأبقِ ملف JAR وبيانات اللعبة معه في المجلد نفسه.",
+      "he": "פתחו את קובץ התיאור JAM. השאירו לצידו את קובץ ה־JAR ואת קובצי הנתונים של המשחק."
+    }
+  },
+  "tizen": {
+    "formats": "WGT · ZIP",
+    "instruction": {
+      "en": "Select the WGT file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл WGT или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo WGT o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo WGT ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier WGT ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die WGT-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "WGTファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 WGT 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف WGT أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ WGT או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  },
+  "makecode": {
+    "formats": "PNG · MKCD · ZIP",
+    "instruction": {
+      "en": "Choose an Arcade cartridge PNG, a MakeCode project or a source ZIP containing pxt.json.",
+      "ru": "Выберите PNG-картридж Arcade, проект MakeCode или ZIP с исходниками и файлом pxt.json.",
+      "es": "Elige un cartucho PNG de Arcade, un proyecto de MakeCode o un ZIP con el código fuente y pxt.json.",
+      "pt-BR": "Escolha um cartucho PNG do Arcade, um projeto do MakeCode ou um ZIP com o código-fonte e pxt.json.",
+      "fr": "Choisissez une cartouche PNG d’Arcade, un projet MakeCode ou un ZIP du code source contenant pxt.json.",
+      "de": "Wähle ein Arcade-Modul als PNG, ein MakeCode-Projekt oder ein ZIP-Archiv mit Quellcode und pxt.json.",
+      "ja": "ArcadeのカートリッジPNG、MakeCodeのプロジェクト、pxt.jsonを含むソースコードのZIPのいずれかを選びます。",
+      "zh-CN": "选择 Arcade 卡带 PNG、MakeCode 项目或含有 pxt.json 的源码 ZIP 包。",
+      "ar": "اختر خرطوشة Arcade بصيغة PNG أو مشروع MakeCode أو ملف ZIP يضم الشيفرة المصدرية وملف pxt.json.",
+      "he": "בחרו במחסנית Arcade בפורמט PNG, בפרויקט MakeCode או בקובץ ZIP שמכיל את קוד המקור ואת pxt.json."
+    }
+  },
+  "microvision": {
+    "formats": "BIN · MV · ZIP"
+  },
+  "brick": {
+    "formats": "E-23 Plus Mark II · ZIP"
+  },
+  "tamagotchi": {
+    "formats": "P1 / P2 · ROM ZIP",
+    "instruction": {
+      "en": "Open the ZIP with the ROM of a first- or second-generation Tamagotchi (P1 or P2).",
+      "ru": "Откройте ZIP с образом ROM первого или второго поколения Tamagotchi (P1 или P2).",
+      "es": "Abre el ZIP con la ROM de un Tamagotchi de primera o segunda generación (P1 o P2).",
+      "pt-BR": "Abra o ZIP com a ROM do Tamagotchi de primeira ou segunda geração (P1 ou P2).",
+      "fr": "Ouvrez le ZIP contenant la ROM d’un Tamagotchi de première ou deuxième génération (P1 ou P2).",
+      "de": "Öffne das ZIP-Archiv mit dem ROM eines Tamagotchi der ersten oder zweiten Generation (P1 oder P2).",
+      "ja": "初代か2代目のたまごっち（P1またはP2）のROMが入ったZIPを開きます。",
+      "zh-CN": "打开第一代或第二代拓麻歌子（P1 或 P2）的 ROM 压缩包（ZIP）。",
+      "ar": "افتح ملف ZIP الذي يضم ROM لجهاز تاماغوتشي من الجيل الأول أو الثاني (P1 أو P2).",
+      "he": "פתחו קובץ ZIP שמכיל ROM של טמגוצ׳י מהדור הראשון או השני (P1 או P2)."
+    }
+  },
+  "gamewatch": {
+    "formats": "MGW",
+    "instruction": {
+      "en": "Open the game’s MGW file.",
+      "ru": "Откройте файл игры в формате MGW.",
+      "es": "Abre el archivo MGW del juego.",
+      "pt-BR": "Abra o arquivo MGW do jogo.",
+      "fr": "Ouvrez le fichier MGW du jeu.",
+      "de": "Öffne die MGW-Datei des Spiels.",
+      "ja": "ゲームのMGWファイルを開きます。",
+      "zh-CN": "打开游戏的 MGW 文件。",
+      "ar": "افتح ملف اللعبة بصيغة MGW.",
+      "he": "פתחו את קובץ ה־MGW של המשחק."
+    }
+  },
+  "tigerlcd": {
+    "formats": "ROM · SVG · ZIP"
+  },
+  "rzone": {
+    "formats": "ZIP"
+  },
+  "gamecom": {
+    "formats": "BIN · TGC · ZIP"
+  },
+  "playdate": {
+    "formats": "PDX · ZIP",
+    "instruction": {
+      "en": "Select the .pdx folder or a ZIP containing it. Keep pdxinfo and the game files together.",
+      "ru": "Выберите папку .pdx или ZIP с ней. Оставьте pdxinfo рядом с файлами игры.",
+      "es": "Elige la carpeta .pdx o su ZIP. Deja pdxinfo junto a los archivos del juego.",
+      "pt-BR": "Selecione a pasta .pdx ou o ZIP que a contém. Deixe pdxinfo junto com os arquivos do jogo.",
+      "fr": "Choisissez le dossier .pdx ou son ZIP. Laissez pdxinfo avec les fichiers du jeu.",
+      "de": "Wähle den .pdx-Ordner oder das ZIP-Archiv mit diesem Ordner. Lass pdxinfo bei den Spieldateien.",
+      "ja": ".pdxフォルダーか、そのフォルダーを含むZIPを選びます。pdxinfoはゲームのファイルと一緒に置きます。",
+      "zh-CN": "选择 .pdx 文件夹或包含它的 ZIP 包。请将 pdxinfo 和游戏文件放在一起。",
+      "ar": "اختر مجلد ‎.pdx‎ أو ملف ZIP الذي يحتويه. أبقِ pdxinfo مع ملفات اللعبة.",
+      "he": "בחרו בתיקיית ‎.pdx‎ או בקובץ ZIP שמכיל אותה. השאירו את pdxinfo לצד קובצי המשחק."
+    },
+    "system": {
+      "en": "Install the separate CrankLab v0.3.0-beta.1 ARM64 APK on the same Android device.",
+      "ru": "На том же устройстве Android отдельно установите APK CrankLab v0.3.0-beta.1 для ARM64.",
+      "es": "Instala también el APK de CrankLab v0.3.0-beta.1 para ARM64 en el mismo dispositivo Android.",
+      "pt-BR": "Instale também o APK do CrankLab v0.3.0-beta.1 para ARM64 no mesmo aparelho Android.",
+      "fr": "Installez aussi l’APK ARM64 de CrankLab v0.3.0-beta.1 sur le même appareil Android.",
+      "de": "Installiere zusätzlich die ARM64-APK von CrankLab v0.3.0-beta.1 auf demselben Android-Gerät.",
+      "ja": "同じAndroid端末にCrankLab v0.3.0-beta.1のARM64版APKもインストールします。",
+      "zh-CN": "在同一台 Android 设备上另行安装 CrankLab v0.3.0-beta.1 的 ARM64 版 APK。",
+      "ar": "ثبّت أيضًا حزمة APK لتطبيق CrankLab v0.3.0-beta.1 بمعمارية ARM64 على جهاز Android نفسه.",
+      "he": "התקינו בנפרד את קובץ ה־APK של CrankLab v0.3.0-beta.1 בגרסת ARM64 באותו מכשיר Android."
+    },
+    "systemMenu": false
+  },
+  "pewpew": {
+    "formats": "PY · ZIP",
+    "instruction": {
+      "en": "Open the Python script. If it uses other files, select a ZIP with the script and all those files.",
+      "ru": "Откройте скрипт Python. Если ему нужны другие файлы, выберите ZIP со скриптом и всеми этими файлами.",
+      "es": "Abre el script de Python. Si necesita otros archivos, elige un ZIP que incluya el script y todos esos archivos.",
+      "pt-BR": "Abra o script em Python. Se precisar de outros arquivos, escolha um ZIP que inclua o script e todos eles.",
+      "fr": "Ouvrez le script Python. S’il utilise d’autres fichiers, choisissez un ZIP qui les contient tous avec le script.",
+      "de": "Öffne das Python-Skript. Braucht es weitere Dateien, wähle ein ZIP-Archiv mit dem Skript und allen zugehörigen Dateien.",
+      "ja": "Pythonスクリプトを開きます。ほかのファイルも必要な場合は、すべてをスクリプトと一緒に入れたZIPを選びます。",
+      "zh-CN": "打开 Python 脚本。如果还需要其他文件，请选择包含脚本和全部相关文件的 ZIP 包。",
+      "ar": "افتح سكربت Python. إذا كان يحتاج إلى ملفات أخرى، فاختر ملف ZIP يضم السكربت وكل تلك الملفات.",
+      "he": "פתחו את קובץ ה־Python. אם הוא זקוק לקבצים נוספים, בחרו בקובץ ZIP שמכיל אותו ואת כל הקבצים הנלווים."
+    }
+  },
+  "picopad": {
+    "formats": "PY · ZIP (code.py)",
+    "instruction": {
+      "en": "Open the picogame Python script or a ZIP with code.py and its assets.",
+      "ru": "Откройте скрипт Python для picogame или ZIP с файлом code.py и ресурсами игры.",
+      "es": "Abre el script de Python para picogame o un ZIP con code.py y los recursos del juego.",
+      "pt-BR": "Abra o script em Python para picogame ou o ZIP com code.py e os recursos do jogo.",
+      "fr": "Ouvrez le script Python pour picogame ou un ZIP contenant code.py et les ressources du jeu.",
+      "de": "Öffne das Python-Skript für picogame oder das ZIP-Archiv mit code.py und den Spieldaten.",
+      "ja": "picogame用のPythonスクリプトか、code.pyとゲーム素材を含むZIPを開きます。",
+      "zh-CN": "打开 picogame 的 Python 脚本或包含 code.py 和游戏资源的 ZIP 包。",
+      "ar": "افتح سكربت Python الخاص بـpicogame أو ملف ZIP الذي يضم code.py وموارد اللعبة.",
+      "he": "פתחו את קובץ ה־Python של picogame או קובץ ZIP ובו code.py והמשאבים של המשחק."
+    }
+  },
+  "psion3": {
+    "formats": "SIS · EPOC32",
+    "instruction": {
+      "en": "Select an EPOC32 SIS installer.",
+      "ru": "Выберите установщик SIS для EPOC32.",
+      "es": "Selecciona un instalador SIS de EPOC32.",
+      "pt-BR": "Selecione um instalador SIS para EPOC32.",
+      "fr": "Sélectionnez un programme d’installation SIS pour EPOC32.",
+      "de": "Wähle eine SIS-Installationsdatei für EPOC32.",
+      "ja": "EPOC32用のSISインストーラーを選びます。",
+      "zh-CN": "选择 EPOC32 的 SIS 安装包。",
+      "ar": "اختر حزمة تثبيت SIS لنظام EPOC32.",
+      "he": "בחרו בקובץ התקנה מסוג SIS ל־EPOC32."
+    },
+    "system": {
+      "en": "The story follows the Series 3. The Android build runs later EPOC32 software. Choose a matching Series 5, 5mx or 7 ROM in the player.",
+      "ru": "В музее показана Series 3. Сборка для Android запускает программы для более поздней EPOC32. В окне запуска укажите ROM подходящей модели Series 5, 5mx или 7.",
+      "es": "La historia trata de la Series 3. La versión para Android ejecuta programas posteriores para EPOC32. En el reproductor elige la ROM de la Series 5, 5mx o 7 que corresponda.",
+      "pt-BR": "O texto apresenta a Series 3. A versão para Android roda programas posteriores para EPOC32. Na tela de execução, escolha a ROM correspondente da Series 5, 5mx ou 7.",
+      "fr": "L’article présente la Series 3. La version Android exécute des programmes plus récents pour EPOC32. Au lancement, choisissez la ROM adaptée de Series 5, 5mx ou 7.",
+      "de": "Hier geht es um die Series 3. Die Android-Version führt spätere EPOC32-Programme aus. Wähle im Player das passende ROM für die Series 5, 5mx oder 7.",
+      "ja": "展示はSeries 3を扱っています。Android版で動くのは後のEPOC32用ソフトです。起動時にSeries 5、5mx、7から対応する機種のROMを選びます。",
+      "zh-CN": "展品介绍的是 Series 3，Android 版运行的是后来的 EPOC32 软件。启动时请选择对应的 Series 5、5mx 或 7 的 ROM。",
+      "ar": "تتناول القصة جهاز Series 3. يشغّل إصدار Android برامج EPOC32 اللاحقة. اختر عند التشغيل ملف ROM المناسب لجهاز Series 5 أو 5mx أو 7.",
+      "he": "הכתבה עוסקת ב־Series 3. גרסת Android מריצה תוכנות מאוחרות יותר ל־EPOC32. בעת ההפעלה בחרו ב־ROM המתאים ל־Series 5, ל־5mx או ל־7."
+    },
+    "systemMenu": false
+  },
+  "newton": {
+    "formats": "PKG · ZIP",
+    "instruction": {
+      "en": "Select a PKG file or its ZIP.",
+      "ru": "Выберите PKG или ZIP с ним.",
+      "es": "Elige un archivo PKG o su ZIP.",
+      "pt-BR": "Selecione o PKG ou o ZIP que o contém.",
+      "fr": "Choisissez le fichier PKG ou son ZIP.",
+      "de": "Wähle die PKG-Datei oder ihr ZIP-Archiv.",
+      "ja": "PKGファイルか、そのZIPを選びます。",
+      "zh-CN": "选择 PKG 文件或含有该文件的 ZIP 包。",
+      "ar": "اختر ملف PKG أو ملف ZIP الذي يحتويه.",
+      "he": "בחרו בקובץ PKG או בקובץ ZIP שמכיל אותו."
+    },
+    "system": {
+      "en": "On first launch, supply an 8 MiB Newton OS ROM for a MessagePad 2000 or 2100.",
+      "ru": "При первом запуске укажите ROM Newton OS для MessagePad 2000 или 2100 объёмом 8 МиБ.",
+      "es": "Al iniciar por primera vez, indica la ROM de Newton OS de 8 MiB de un MessagePad 2000 o 2100.",
+      "pt-BR": "Na primeira execução, indique uma ROM de 8 MiB do Newton OS para MessagePad 2000 ou 2100.",
+      "fr": "Au premier lancement, indiquez la ROM Newton OS de 8 Mio d’un MessagePad 2000 ou 2100.",
+      "de": "Gib beim ersten Start ein 8 MiB großes Newton-OS-ROM für das MessagePad 2000 oder 2100 an.",
+      "ja": "初回起動時にMessagePad 2000または2100のNewton OSのROM（8 MiB）を指定します。",
+      "zh-CN": "首次启动时请选择 MessagePad 2000 或 2100 的 Newton OS ROM（8 MiB）。",
+      "ar": "عند التشغيل الأول، حدّد ملف ROM لنظام Newton OS بحجم 8 ميبيبايت من جهاز MessagePad 2000 أو 2100.",
+      "he": "בהפעלה הראשונה ציינו ROM של Newton OS בנפח 8 MiB עבור MessagePad 2000 או 2100."
+    },
+    "systemMenu": false
+  },
+  "zodiac": {
+    "formats": "PRC · ZIP"
+  },
+  "star": {
+    "formats": "JAM + JAR",
+    "instruction": {
+      "en": "Open the JAM descriptor. Keep the matching JAR and data files next to it.",
+      "ru": "Откройте файл описания JAM. Оставьте рядом с ним JAR игры и её файлы данных.",
+      "es": "Abre el descriptor JAM. Deja el JAR del juego y sus datos en la misma carpeta.",
+      "pt-BR": "Abra o descritor JAM. Deixe o JAR do jogo e os arquivos de dados na mesma pasta.",
+      "fr": "Ouvrez le descripteur JAM. Laissez le JAR et les données du jeu dans le même dossier.",
+      "de": "Öffne die JAM-Datei. Lass die zugehörige JAR-Datei und die Spieldaten im selben Ordner.",
+      "ja": "記述ファイルのJAMを開きます。対応するJARと付属データは同じフォルダーに置きます。",
+      "zh-CN": "打开 JAM 描述文件。请把对应的 JAR 和游戏数据放在同一文件夹。",
+      "ar": "افتح ملف الوصف JAM وأبقِ ملف JAR وبيانات اللعبة معه في المجلد نفسه.",
+      "he": "פתחו את קובץ התיאור JAM. השאירו לצידו את קובץ ה־JAR ואת קובצי הנתונים של המשחק."
+    }
+  },
+  "ezplus": {
+    "formats": "KJX · ZIP · 7z",
+    "instruction": {
+      "en": "Open a KJX file or choose a game from an archive.",
+      "ru": "Откройте файл KJX или выберите игру из архива.",
+      "es": "Abre un archivo KJX o elige un juego del paquete comprimido.",
+      "pt-BR": "Abra um arquivo KJX ou escolha um jogo no pacote compactado.",
+      "fr": "Ouvrez un fichier KJX ou choisissez un jeu dans une archive.",
+      "de": "Öffne eine KJX-Datei oder wähle ein Spiel aus einem Archiv.",
+      "ja": "KJXファイルを開くか、アーカイブ内のゲームを選びます。",
+      "zh-CN": "打开 KJX 文件，或从压缩包中选择一个游戏。",
+      "ar": "افتح ملف KJX أو اختر لعبة من الأرشيف.",
+      "he": "פתחו קובץ KJX או בחרו משחק מתוך הארכיון."
+    }
+  },
+  "vsmile": {
+    "formats": "BIN · U1 · U3 · ZIP"
+  },
+  "leapster": {
+    "formats": "BIN · ZIP"
+  },
+  "brew": {
+    "formats": "MOD + MIF · ZIP · RAR",
+    "instruction": {
+      "en": "Select the archive containing the MOD, the matching MIF and the game’s data folders.",
+      "ru": "Выберите архив, в котором лежат MOD, соответствующий ему MIF и папки с данными игры.",
+      "es": "Elige el archivo comprimido con el MOD, su MIF y las carpetas de datos del juego.",
+      "pt-BR": "Selecione o pacote com o MOD, o MIF correspondente e as pastas de dados do jogo.",
+      "fr": "Choisissez l’archive contenant le MOD, le MIF associé et les dossiers de données du jeu.",
+      "de": "Wähle das Archiv mit der MOD-Datei, der passenden MIF-Datei und den Datenordnern des Spiels.",
+      "ja": "MODと対応するMIF、ゲームのデータフォルダーがそろったアーカイブを選びます。",
+      "zh-CN": "选择包含 MOD、配套的 MIF 和游戏数据文件夹的压缩包。",
+      "ar": "اختر الأرشيف الذي يضم ملف MOD وملف MIF المطابق ومجلدات بيانات اللعبة.",
+      "he": "בחרו בארכיון שמכיל את קובץ ה־MOD, את קובץ ה־MIF התואם ואת תיקיות הנתונים של המשחק."
+    }
+  },
+  "zeebo": {
+    "formats": "MOD + MIF · ZIP",
+    "instruction": {
+      "en": "Select the archive containing the MOD, the matching MIF and the game’s data folders.",
+      "ru": "Выберите архив, в котором лежат MOD, соответствующий ему MIF и папки с данными игры.",
+      "es": "Elige el archivo comprimido con el MOD, su MIF y las carpetas de datos del juego.",
+      "pt-BR": "Selecione o pacote com o MOD, o MIF correspondente e as pastas de dados do jogo.",
+      "fr": "Choisissez l’archive contenant le MOD, le MIF associé et les dossiers de données du jeu.",
+      "de": "Wähle das Archiv mit der MOD-Datei, der passenden MIF-Datei und den Datenordnern des Spiels.",
+      "ja": "MODと対応するMIF、ゲームのデータフォルダーがそろったアーカイブを選びます。",
+      "zh-CN": "选择包含 MOD、配套的 MIF 和游戏数据文件夹的压缩包。",
+      "ar": "اختر الأرشيف الذي يضم ملف MOD وملف MIF المطابق ومجلدات بيانات اللعبة.",
+      "he": "בחרו בארכיון שמכיל את קובץ ה־MOD, את קובץ ה־MIF התואם ואת תיקיות הנתונים של המשחק."
+    }
+  },
+  "gp2x": {
+    "formats": "GPE · ZIP"
+  },
+  "wiz": {
+    "formats": "GPE · ZIP"
+  },
+  "caanoo": {
+    "formats": "GPE · ZIP"
+  },
+  "gnex": {
+    "formats": "SGS · ZIP",
+    "instruction": {
+      "en": "Open a SGS file or choose a game from an archive.",
+      "ru": "Откройте файл SGS или выберите игру из архива.",
+      "es": "Abre un archivo SGS o elige un juego del paquete comprimido.",
+      "pt-BR": "Abra um arquivo SGS ou escolha um jogo no pacote compactado.",
+      "fr": "Ouvrez un fichier SGS ou choisissez un jeu dans une archive.",
+      "de": "Öffne eine SGS-Datei oder wähle ein Spiel aus einem Archiv.",
+      "ja": "SGSファイルを開くか、アーカイブ内のゲームを選びます。",
+      "zh-CN": "打开 SGS 文件，或从压缩包中选择一个游戏。",
+      "ar": "افتح ملف SGS أو اختر لعبة من الأرشيف.",
+      "he": "פתחו קובץ SGS או בחרו משחק מתוך הארכיון."
+    },
+    "system": {
+      "en": "Use Kingston K-PEX 100 firmware v2.12. Add Swerve 2.1 for 3D games.",
+      "ru": "Укажите прошивку Kingston K-PEX 100 версии 2.12. Для трёхмерных игр добавьте Swerve 2.1.",
+      "es": "Usa el firmware 2.12 de Kingston K-PEX 100. Añade Swerve 2.1 para los juegos 3D.",
+      "pt-BR": "Use o firmware 2.12 do Kingston K-PEX 100. Adicione Swerve 2.1 para os jogos 3D.",
+      "fr": "Utilisez le micrologiciel 2.12 du Kingston K-PEX 100. Ajoutez Swerve 2.1 pour les jeux en 3D.",
+      "de": "Verwende die Firmware 2.12 des Kingston K-PEX 100. Ergänze für 3D-Spiele Swerve 2.1.",
+      "ja": "Kingston K-PEX 100のファームウェア2.12を使用します。3DゲームにはSwerve 2.1も追加します。",
+      "zh-CN": "使用 Kingston K-PEX 100 的 2.12 版固件。运行 3D 游戏还需添加 Swerve 2.1。",
+      "ar": "استخدم البرنامج الثابت 2.12 لجهاز Kingston K-PEX 100. أضف Swerve 2.1 للألعاب ثلاثية الأبعاد.",
+      "he": "השתמשו בקושחה 2.12 של Kingston K-PEX 100. למשחקי תלת־ממד הוסיפו את Swerve 2.1."
+    },
+    "systemMenu": true
+  },
+  "blackberry": {
+    "formats": "COD · ZIP",
+    "instruction": {
+      "en": "Open the COD. If the game is split into modules, select the ZIP with all of them.",
+      "ru": "Откройте COD. Если игра разбита на модули, выберите ZIP со всеми модулями.",
+      "es": "Abre el COD. Si el juego se divide en módulos, elige el ZIP que los contiene todos.",
+      "pt-BR": "Abra o COD. Se o jogo estiver dividido em módulos, selecione o ZIP com todos eles.",
+      "fr": "Ouvrez le COD. Si le jeu est réparti sur plusieurs modules, choisissez le ZIP qui les contient tous.",
+      "de": "Öffne die COD-Datei. Besteht das Spiel aus mehreren Modulen, wähle das ZIP-Archiv mit allen Modulen.",
+      "ja": "CODを開きます。ゲームが複数のモジュールに分かれている場合は、すべてを含むZIPを選びます。",
+      "zh-CN": "打开 COD 文件。如游戏分为多个模块，请选择包含所有模块的 ZIP 包。",
+      "ar": "افتح ملف COD. إذا كانت اللعبة مقسّمة إلى وحدات، فاختر ملف ZIP الذي يضمها كلها.",
+      "he": "פתחו את קובץ ה־COD. אם המשחק מחולק למודולים, בחרו בקובץ ZIP שמכיל את כולם."
+    }
+  },
+  "pmb887x": {
+    "formats": "BIN · ZIP"
+  },
+  "nokiageos": {
+    "formats": "GEO · ZIP"
+  },
+  "maemo": {
+    "formats": "DEB"
+  },
+  "meego": {
+    "formats": "DEB"
+  },
+  "sailfish": {
+    "formats": "RPM",
+    "instruction": {
+      "en": "Open the game’s RPM file.",
+      "ru": "Откройте файл игры в формате RPM.",
+      "es": "Abre el archivo RPM del juego.",
+      "pt-BR": "Abra o arquivo RPM do jogo.",
+      "fr": "Ouvrez le fichier RPM du jeu.",
+      "de": "Öffne die RPM-Datei des Spiels.",
+      "ja": "ゲームのRPMファイルを開きます。",
+      "zh-CN": "打开游戏的 RPM 文件。",
+      "ar": "افتح ملف اللعبة بصيغة RPM.",
+      "he": "פתחו את קובץ ה־RPM של המשחק."
+    }
+  },
+  "wp7": {
+    "formats": "XAP"
+  },
+  "bada": {
+    "formats": "OAP · ZIP · RAR"
+  },
+  "danger": {
+    "formats": "BNDL · JAR",
+    "instruction": {
+      "en": "Use a BNDL file for a phone or a JAR built for the simulator.",
+      "ru": "Выберите BNDL для телефона или JAR для симулятора.",
+      "es": "Usa un BNDL para teléfono o un JAR para el simulador.",
+      "pt-BR": "Use um BNDL para o celular ou um JAR para o simulador.",
+      "fr": "Choisissez un BNDL pour téléphone ou un JAR pour simulateur.",
+      "de": "Wähle ein BNDL für das Telefon oder eine JAR-Datei für den Simulator.",
+      "ja": "実機用のBNDLか、シミュレーター用のJARを選びます。",
+      "zh-CN": "选择手机版 BNDL 或为模拟器编译的 JAR。",
+      "ar": "اختر ملف BNDL للهاتف أو JAR للمحاكي.",
+      "he": "בחרו בקובץ BNDL לטלפון או בקובץ JAR לסימולטור."
+    },
+    "system": {
+      "en": "Import the Hiptop ZIP with the simulator runtime and the handset SDK link maps.",
+      "ru": "Импортируйте ZIP для Hiptop со средой симулятора и картами компоновки из SDK телефона.",
+      "es": "Importa el ZIP de Hiptop con el entorno del simulador y los mapas de enlace del SDK del teléfono.",
+      "pt-BR": "Importe o ZIP do Hiptop com o ambiente do simulador e os mapas de ligação do SDK do aparelho.",
+      "fr": "Importez le ZIP Hiptop contenant l’environnement du simulateur et les tables de liaison du SDK du téléphone.",
+      "de": "Importiere das Hiptop-ZIP mit der Simulatorlaufzeit und den Link-Maps aus dem Handy-SDK.",
+      "ja": "シミュレーターの実行環境と端末SDKのリンクマップを含むHiptopのZIPを取り込みます。",
+      "zh-CN": "导入含有模拟器运行环境和手机 SDK 链接映射表的 Hiptop ZIP 包。",
+      "ar": "استورد ملف ZIP الخاص بجهاز Hiptop مع بيئة المحاكي وخرائط الربط من حزمة تطوير الهاتف.",
+      "he": "ייבאו את קובץ ה־ZIP של Hiptop שכולל את סביבת הסימולטור ואת מפות הקישור מערכת הפיתוח של הטלפון."
+    },
+    "systemMenu": true
+  },
+  "picosystem": {
+    "formats": "UF2 · ZIP"
+  },
+  "snowfish": {
+    "formats": "APP · ZIP",
+    "instruction": {
+      "en": "Select the APP file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл APP или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo APP o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo APP ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier APP ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die APP-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "APPファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 APP 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف APP أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ APP או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  },
+  "mrp": {
+    "formats": "MRP · ZIP",
+    "instruction": {
+      "en": "Select the MRP file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл MRP или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo MRP o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo MRP ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier MRP ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die MRP-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "MRPファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 MRP 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف MRP أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ MRP או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    },
+    "system": {
+      "en": "If the game needs a plug-in, import it here or leave it in the game ZIP.",
+      "ru": "Если нужен модуль расширения, добавьте его здесь или оставьте в ZIP с игрой.",
+      "es": "Si el juego necesita un complemento, impórtalo aquí o déjalo en el ZIP del juego.",
+      "pt-BR": "Se o jogo precisar de um complemento, importe-o aqui ou deixe-o no ZIP do jogo.",
+      "fr": "Si le jeu exige une extension, importez-la ici ou laissez-la dans le ZIP du jeu.",
+      "de": "Braucht das Spiel ein Plug-in, importiere es hier oder lass es im ZIP-Archiv des Spiels.",
+      "ja": "プラグインが必要なら、ここで取り込むかゲームのZIPに入れておきます。",
+      "zh-CN": "如游戏需要插件，请在此导入或保留在游戏 ZIP 包中。",
+      "ar": "إذا احتاجت اللعبة إلى إضافة، فاستوردها هنا أو اتركها في ملف ZIP الخاص باللعبة.",
+      "he": "אם המשחק דורש תוסף, ייבאו אותו כאן או השאירו אותו בקובץ ה־ZIP של המשחק."
+    },
+    "systemMenu": true
+  },
+  "coolbar": {
+    "formats": "CBE · ZIP",
+    "instruction": {
+      "en": "Select the CBE file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл CBE или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo CBE o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo CBE ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier CBE ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die CBE-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "CBEファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 CBE 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف CBE أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ CBE או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  },
+  "exen": {
+    "formats": "EXN · ZIP",
+    "instruction": {
+      "en": "Open the EXN game or its ZIP.",
+      "ru": "Откройте игру EXN или ZIP с ней.",
+      "es": "Abre el juego EXN o su ZIP.",
+      "pt-BR": "Abra o jogo EXN ou o ZIP que o contém.",
+      "fr": "Ouvrez le jeu EXN ou son ZIP.",
+      "de": "Öffne die EXN-Datei oder das ZIP-Archiv des Spiels.",
+      "ja": "ゲームのEXNか、そのZIPを開きます。",
+      "zh-CN": "打开 EXN 游戏文件或它的 ZIP 包。",
+      "ar": "افتح اللعبة بصيغة EXN أو ملف ZIP الذي يحتويها.",
+      "he": "פתחו את קובץ ה־EXN של המשחק או את קובץ ה־ZIP שלו."
+    },
+    "system": {
+      "en": "Use gensimu.exe from the ExEn V2 simulator. The original eeprom.dat is optional.",
+      "ru": "Укажите gensimu.exe из симулятора ExEn V2. Оригинальный eeprom.dat можно добавить по желанию.",
+      "es": "Usa gensimu.exe del simulador ExEn V2. El eeprom.dat original es opcional.",
+      "pt-BR": "Use gensimu.exe do simulador ExEn V2. O eeprom.dat original é opcional.",
+      "fr": "Utilisez gensimu.exe du simulateur ExEn V2. Le fichier eeprom.dat d’origine est facultatif.",
+      "de": "Nimm gensimu.exe aus dem ExEn-V2-Simulator. Die originale eeprom.dat ist optional.",
+      "ja": "ExEn V2シミュレーターのgensimu.exeを使います。元のeeprom.datは任意です。",
+      "zh-CN": "使用 ExEn V2 模拟器的 gensimu.exe。原版 eeprom.dat 为可选文件。",
+      "ar": "استخدم ملف gensimu.exe من محاكي ExEn V2. ملف eeprom.dat الأصلي اختياري.",
+      "he": "השתמשו ב־gensimu.exe של סימולטור ExEn V2. קובץ eeprom.dat המקורי אינו חובה."
+    },
+    "systemMenu": true
+  },
+  "spmp8000": {
+    "formats": "NGame1.0 BIN · ZIP",
+    "instruction": {
+      "en": "Select the game (NGame1.0/BIN) or a ZIP with its original folder structure.",
+      "ru": "Выберите игру (NGame1.0/BIN) или ZIP с исходной структурой папок.",
+      "es": "Elige el juego (NGame1.0/BIN) o un ZIP que conserve las carpetas originales.",
+      "pt-BR": "Escolha o jogo (NGame1.0/BIN) ou um ZIP com a estrutura original de pastas.",
+      "fr": "Choisissez le jeu (NGame1.0/BIN) ou un ZIP qui conserve l’arborescence d’origine.",
+      "de": "Wähle das Spiel (NGame1.0/BIN) oder ein ZIP-Archiv mit der ursprünglichen Ordnerstruktur.",
+      "ja": "ゲーム（NGame1.0/BIN）か、元のフォルダー構成を保ったZIPを選びます。",
+      "zh-CN": "选择游戏文件（NGame1.0/BIN）或保留原目录结构的 ZIP 包。",
+      "ar": "اختر اللعبة (‎NGame1.0/BIN‎) أو ملف ZIP يحافظ على بنية المجلدات الأصلية.",
+      "he": "בחרו במשחק (‎NGame1.0/BIN‎) או בקובץ ZIP ששומר על מבנה התיקיות המקורי."
+    },
+    "system": {
+      "en": "For the original MIDI instruments, you can add tonelib.bin.",
+      "ru": "Для оригинального звучания MIDI можно добавить tonelib.bin.",
+      "es": "Si quieres los instrumentos MIDI originales, añade tonelib.bin.",
+      "pt-BR": "Para usar os instrumentos MIDI originais, adicione tonelib.bin.",
+      "fr": "Pour retrouver les instruments MIDI d’origine, ajoutez tonelib.bin.",
+      "de": "Für die ursprünglichen MIDI-Instrumente kannst du tonelib.bin hinzufügen.",
+      "ja": "オリジナルのMIDI音色を使うにはtonelib.binを追加します。",
+      "zh-CN": "如需原版 MIDI 音色，可添加 tonelib.bin。",
+      "ar": "يمكنك إضافة tonelib.bin لاستخدام أصوات آلات MIDI الأصلية.",
+      "he": "אפשר להוסיף את tonelib.bin לשימוש בצלילי ה־MIDI המקוריים."
+    },
+    "systemMenu": true
+  },
+  "lavax": {
+    "formats": "LAV · PAC · ZIP",
+    "instruction": {
+      "en": "Select the game (LAV/PAC) or a ZIP with its original folder structure.",
+      "ru": "Выберите игру (LAV/PAC) или ZIP с исходной структурой папок.",
+      "es": "Elige el juego (LAV/PAC) o un ZIP que conserve las carpetas originales.",
+      "pt-BR": "Escolha o jogo (LAV/PAC) ou um ZIP com a estrutura original de pastas.",
+      "fr": "Choisissez le jeu (LAV/PAC) ou un ZIP qui conserve l’arborescence d’origine.",
+      "de": "Wähle das Spiel (LAV/PAC) oder ein ZIP-Archiv mit der ursprünglichen Ordnerstruktur.",
+      "ja": "ゲーム（LAV/PAC）か、元のフォルダー構成を保ったZIPを選びます。",
+      "zh-CN": "选择游戏文件（LAV/PAC）或保留原目录结构的 ZIP 包。",
+      "ar": "اختر اللعبة (‎LAV/PAC‎) أو ملف ZIP يحافظ على بنية المجلدات الأصلية.",
+      "he": "בחרו במשחק (‎LAV/PAC‎) או בקובץ ZIP ששומר על מבנה התיקיות המקורי."
+    }
+  },
+  "bbk": {
+    "formats": "GAM · ZIP",
+    "instruction": {
+      "en": "Select the GAM file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл GAM или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo GAM o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo GAM ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier GAM ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die GAM-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "GAMファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 GAM 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف GAM أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ GAM או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    },
+    "system": {
+      "en": "Use the 8.BIN font and E.BIN operating system from the same model (A4980 or A4988).",
+      "ru": "Укажите шрифт 8.BIN и систему E.BIN от одной модели (A4980 или A4988).",
+      "es": "Usa la fuente 8.BIN y el sistema E.BIN del mismo modelo (A4980 o A4988).",
+      "pt-BR": "Use a fonte 8.BIN e o sistema E.BIN do mesmo modelo (A4980 ou A4988).",
+      "fr": "Utilisez la police 8.BIN et le système E.BIN du même modèle (A4980 ou A4988).",
+      "de": "Nimm den Zeichensatz 8.BIN und das Betriebssystem E.BIN vom selben Modell (A4980 oder A4988).",
+      "ja": "同じ機種（A4980またはA4988）のフォント8.BINとOSのE.BINを使います。",
+      "zh-CN": "使用同一机型（A4980 或 A4988）的字库 8.BIN 和系统文件 E.BIN。",
+      "ar": "استخدم ملف الخط 8.BIN وملف النظام E.BIN من الطراز نفسه (A4980 أو A4988).",
+      "he": "בחרו בקובץ הגופן 8.BIN ובקובץ המערכת E.BIN מאותו דגם (A4980 או A4988)."
+    },
+    "systemMenu": true
+  },
+  "wqx": {
+    "formats": "FLS · ZIP",
+    "instruction": {
+      "en": "Select an FLS flash image or its ZIP. In the dictionary open Games or Apps.",
+      "ru": "Выберите образ флеш-памяти FLS или ZIP с ним. В меню словаря откройте Games или Apps.",
+      "es": "Elige la imagen de memoria flash FLS o su ZIP. En el diccionario abre Games o Apps.",
+      "pt-BR": "Escolha a imagem de memória flash FLS ou o ZIP com ela. No dicionário, abra Games ou Apps.",
+      "fr": "Choisissez l’image de mémoire flash FLS ou son ZIP. Dans le dictionnaire, ouvrez Games ou Apps.",
+      "de": "Wähle das Flash-Abbild als FLS oder ZIP. Öffne im Wörterbuch Games oder Apps.",
+      "ja": "フラッシュメモリーのイメージ（FLS）か、そのZIPを選びます。電子辞書でGamesまたはAppsを開きます。",
+      "zh-CN": "选择 FLS 闪存镜像或包含它的 ZIP 文件。在电子词典中打开游戏或应用程序菜单。",
+      "ar": "اختر صورة ذاكرة الفلاش بصيغة FLS أو ملف ZIP الذي يحتويها. في القاموس افتح Games أو Apps.",
+      "he": "בחרו בדמות זיכרון הבזק בפורמט FLS או בקובץ ZIP שמכיל אותה. במילון פתחו את Games או Apps."
+    },
+    "system": {
+      "en": "Use the system ROM from the NC1020 (obj_lu.bin).",
+      "ru": "Укажите системный ROM модели NC1020 (obj_lu.bin).",
+      "es": "Usa la ROM del sistema NC1020 (obj_lu.bin).",
+      "pt-BR": "Use a ROM de sistema do NC1020 (obj_lu.bin).",
+      "fr": "Utilisez la ROM système du NC1020 (obj_lu.bin).",
+      "de": "Nimm das System-ROM des NC1020 (obj_lu.bin).",
+      "ja": "NC1020のシステムROM（obj_lu.bin）を使います。",
+      "zh-CN": "使用 NC1020 的系统 ROM（obj_lu.bin）。",
+      "ar": "استخدم ملف ROM لنظام NC1020 ‏(obj_lu.bin).",
+      "he": "השתמשו ב־ROM של מערכת NC1020 ‏(obj_lu.bin)."
+    },
+    "systemMenu": true
+  },
+  "zaurus": {
+    "formats": "IPK · ZIP"
+  },
+  "didj": {
+    "formats": "LFP · DIDJ · ZIP"
+  },
+  "explorer": {
+    "formats": "LF2 · LFP · ZIP",
+    "instruction": {
+      "en": "Select an LF2 or LFP game or a ZIP of the extracted files.",
+      "ru": "Выберите игру LF2, LFP или ZIP с распакованными файлами игры.",
+      "es": "Elige el juego LF2 o LFP o un ZIP con los archivos extraídos.",
+      "pt-BR": "Selecione o jogo LF2 ou LFP ou o ZIP com os arquivos extraídos.",
+      "fr": "Choisissez un jeu LF2 ou LFP ou un ZIP des fichiers extraits.",
+      "de": "Wähle ein LF2- oder LFP-Spiel oder ein ZIP-Archiv der entpackten Dateien.",
+      "ja": "LF2、LFP、または展開したゲームファイルをまとめたZIPを選びます。",
+      "zh-CN": "选择 LF2、LFP 游戏包或将解包后的游戏文件打成的 ZIP 包。",
+      "ar": "اختر لعبة بصيغة LF2 أو LFP أو ملف ZIP للملفات المستخرجة.",
+      "he": "בחרו במשחק LF2 או LFP או בקובץ ZIP של הקבצים שחולצו."
+    },
+    "system": {
+      "en": "If the game needs shared files, import the Explorer Firmware Base LFP or a ZIP with LF/Base.",
+      "ru": "Если игре нужны общие файлы, добавьте пакет Explorer Firmware Base в формате LFP или ZIP с папкой LF/Base.",
+      "es": "Si el juego necesita archivos compartidos, importa el LFP de Explorer Firmware Base o un ZIP con LF/Base.",
+      "pt-BR": "Se o jogo precisar de arquivos compartilhados, importe o LFP do Explorer Firmware Base ou um ZIP com LF/Base.",
+      "fr": "Si le jeu utilise des fichiers partagés, importez le LFP Explorer Firmware Base ou un ZIP contenant LF/Base.",
+      "de": "Braucht das Spiel gemeinsame Dateien, importiere das Explorer Firmware Base LFP oder ein ZIP-Archiv mit LF/Base.",
+      "ja": "共有ファイルが必要な場合はExplorer Firmware BaseのLFPか、LF/Baseを含むZIPを取り込みます。",
+      "zh-CN": "如游戏需要共享文件，请导入 Explorer Firmware Base 的 LFP 或含有 LF/Base 的 ZIP 包。",
+      "ar": "إذا احتاجت اللعبة إلى ملفات مشتركة، فاستورد حزمة Explorer Firmware Base بصيغة LFP أو ملف ZIP يضم LF/Base.",
+      "he": "אם המשחק זקוק לקבצים משותפים, ייבאו את קובץ ה־LFP של Explorer Firmware Base או קובץ ZIP עם LF/Base."
+    },
+    "systemMenu": true
+  },
+  "bb10": {
+    "formats": "BAR (WebWorks)",
+    "instruction": {
+      "en": "Open the BAR of a BlackBerry 10 WebWorks game.",
+      "ru": "Откройте BAR с игрой WebWorks для BlackBerry 10.",
+      "es": "Abre el BAR de un juego WebWorks para BlackBerry 10.",
+      "pt-BR": "Abra o BAR de um jogo WebWorks para BlackBerry 10.",
+      "fr": "Ouvrez le BAR d’un jeu WebWorks pour BlackBerry 10.",
+      "de": "Öffne die BAR-Datei eines WebWorks-Spiels für BlackBerry 10.",
+      "ja": "BlackBerry 10用WebWorksゲームのBARを開きます。",
+      "zh-CN": "打开 BlackBerry 10 的 WebWorks 游戏 BAR 包。",
+      "ar": "افتح ملف BAR للعبة WebWorks على BlackBerry 10.",
+      "he": "פתחו את קובץ ה־BAR של משחק WebWorks ל־BlackBerry 10."
+    }
+  },
+  "gamebuino-meta": {
+    "formats": "BIN · SD · ZIP"
+  },
+  "tiny-arcade": {
+    "formats": "BIN · SD · ZIP"
+  },
+  "adobe-flash": {
+    "formats": "SWF · ZIP",
+    "instruction": {
+      "en": "Open the .swf for Flash. If it loads files from nearby folders, keep those folders in the ZIP with it.",
+      "ru": "Откройте файл .swf для Flash. Если он загружает данные из соседних папок, сохраните их в том же ZIP.",
+      "es": "Abre el .swf de Flash. Si carga archivos de otras carpetas, consérvalas junto a él dentro del ZIP.",
+      "pt-BR": "Abra o arquivo .swf de Flash. Se ele carregar dados de outras pastas, mantenha essas pastas com o jogo no ZIP.",
+      "fr": "Ouvrez le fichier .swf pour Flash. S’il charge des données depuis d’autres dossiers, laissez-les avec le jeu dans le ZIP.",
+      "de": "Öffne die .swf-Datei für Flash. Lädt sie Daten aus anderen Ordnern, lass diese im selben ZIP-Archiv.",
+      "ja": "Flashの.swfファイルを開きます。別のフォルダーからデータを読み込むゲームなら、そのフォルダーも同じZIPに入れてください。",
+      "zh-CN": "打开 Flash 游戏的 .swf 文件。如果游戏会读取其他文件夹中的数据，请将这些文件夹一并放入 ZIP。",
+      "ar": "افتح ملف ‎.swf‎ للعبة Flash. إذا كانت تقرأ ملفات من مجلدات أخرى، فاترك تلك المجلدات معها في ملف ZIP نفسه.",
+      "he": "פתחו את קובץ ה־‎.swf‎ של משחק ה־Flash. אם המשחק קורא נתונים מתיקיות נוספות, השאירו אותן יחד איתו באותו ZIP."
+    }
+  },
+  "casio-fx9860g": {
+    "formats": "G1A · ZIP",
+    "instruction": {
+      "en": "Select the G1A file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл G1A или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo G1A o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo G1A ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier G1A ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die G1A-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "G1Aファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 G1A 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف G1A أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ G1A או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  },
+  "casio-prizm": {
+    "formats": "G3A · ZIP",
+    "instruction": {
+      "en": "Select the G3A file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл G3A или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo G3A o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo G3A ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier G3A ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die G3A-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "G3Aファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 G3A 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف G3A أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ G3A או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  },
+  "motoezx": {
+    "formats": "MPKG · PKG · ZIP"
+  },
+  "motomagx": {
+    "formats": "MGX · PEP · ZIP"
+  },
+  "nspire": {
+    "formats": "TNS · ZIP",
+    "instruction": {
+      "en": "Select the TNS document or its ZIP.",
+      "ru": "Выберите документ TNS или ZIP с ним.",
+      "es": "Selecciona el documento TNS o su ZIP.",
+      "pt-BR": "Selecione o documento TNS ou o ZIP com ele.",
+      "fr": "Choisissez le document TNS ou son ZIP.",
+      "de": "Wähle das TNS-Dokument oder sein ZIP-Archiv.",
+      "ja": "TNS文書か、そのZIPを選びます。",
+      "zh-CN": "选择 TNS 文档或包含它的 ZIP 文件。",
+      "ar": "اختر مستند TNS أو ملف ZIP الذي يحتويه.",
+      "he": "בחרו במסמך TNS או בקובץ ZIP שמכיל אותו."
+    },
+    "system": {
+      "en": "Use a matching CX boot ROM and Firebird NAND image. A blank CX II CAS image also needs the .tcc2 system file.",
+      "ru": "Подберите совместимую пару из загрузочного ROM семейства CX и образа NAND для Firebird. Для пустого образа CX II CAS нужен ещё файл ОС .tcc2.",
+      "es": "Usa una ROM de arranque CX y una imagen NAND de Firebird compatibles entre sí. Una imagen vacía de CX II CAS necesita también el sistema .tcc2.",
+      "pt-BR": "Use uma ROM de inicialização CX e uma imagem NAND do Firebird compatíveis entre si. Uma imagem vazia da CX II CAS precisa também do sistema .tcc2.",
+      "fr": "Associez une ROM de démarrage CX et une image NAND Firebird du même modèle. Une image vierge de CX II CAS exige aussi le système .tcc2.",
+      "de": "Verwende ein CX-Boot-ROM und ein passendes NAND-Abbild für Firebird. Ein leeres CX-II-CAS-Abbild braucht zusätzlich die Systemdatei .tcc2.",
+      "ja": "CXシリーズの起動ROMと同じ機種のFirebird用NANDイメージを使います。空のCX II CASイメージにはOSファイル（.tcc2）も必要です。",
+      "zh-CN": "选择相互匹配的 CX 系列启动 ROM 和 Firebird NAND 镜像。空白的 CX II CAS 镜像还需要 .tcc2 系统文件。",
+      "ar": "استخدم ROM إقلاع من عائلة CX وصورة NAND متوافقة له من Firebird. تحتاج صورة CX II CAS الفارغة أيضًا إلى ملف النظام ‎.tcc2‎.",
+      "he": "השתמשו ב־ROM אתחול ממשפחת CX ובדמות NAND תואמת ל־Firebird. עבור דמות ריקה של CX II CAS דרוש גם קובץ המערכת ‎.tcc2‎."
+    },
+    "systemMenu": true
+  },
+  "zune": {
+    "formats": "CCGAME · ZIP",
+    "instruction": {
+      "en": "Select the CCGAME file, or its ZIP if the game comes with extra files.",
+      "ru": "Выберите файл CCGAME или ZIP с игрой и дополнительными файлами.",
+      "es": "Elige el archivo CCGAME o el ZIP que contiene el juego y sus datos.",
+      "pt-BR": "Selecione o arquivo CCGAME ou o ZIP com o jogo e seus dados.",
+      "fr": "Choisissez le fichier CCGAME ou le ZIP qui contient le jeu et ses données.",
+      "de": "Wähle die CCGAME-Datei oder das ZIP-Archiv mit dem Spiel und seinen Daten.",
+      "ja": "CCGAMEファイルか、ゲームと付属データをまとめたZIPを選びます。",
+      "zh-CN": "选择 CCGAME 文件，或选择包含游戏和配套数据的 ZIP 压缩包。",
+      "ar": "اختر ملف CCGAME أو ملف ZIP الذي يضم اللعبة وبياناتها.",
+      "he": "בחרו בקובץ CCGAME או בקובץ ZIP שמכיל את המשחק ואת הנתונים שלו."
+    }
+  }
+}

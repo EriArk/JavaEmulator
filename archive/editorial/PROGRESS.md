@@ -249,3 +249,7 @@ Checked the 36 routes and 45 editions against their evidence in [the comparison 
 ## 2026-12-20 · 13:41 UTC · Catalogue 25 staged for delivery
 
 At 6227c261 all 127 HTTPS downloads matched the new APK index. The signature validates against the embedded public key. The 45 translated game records preserve all package and licensing fields. Eight compiler, two coverage and two endpoint tests passed. The previous signed feed is still live.
+
+## 2026-12-20 · 13:43 UTC · Public setup notes in ten languages
+
+The site can now import directions for all 59 public ARM64 players from the same inventory as the catalogue. For Psion, the Series 3 story is separate from EPOC32 installation. For the first MessagePad the player needs a later ROM. The other 31 entries retain historical and format information. Eight compiler tests passed and the app digest stayed unchanged.

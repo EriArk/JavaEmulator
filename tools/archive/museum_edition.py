@@ -344,6 +344,23 @@ def website(edition, root=ROOT, complete=False):
             game['sourceTopics'][lang] = local['sourceTopics']
             check_copy(key, game['description'], game['description'].keys(), [None])
             check_topics(game, game['description'].keys())
+    # A Museum entry can be read on any site. Only published players get
+    # installation directions. Never derive public features from a tester APK.
+    rows = read(root / 'archive/packages/museum-coverage.json')['platforms']
+    public = {r['exhibit']: r['arm64'] for r in rows if r['key'].isdigit()}
+    setup = read(root / 'archive/editorial/web/visit/setup.json')
+    require(public.keys() == setup.keys() == book['cards'].keys(), 'Website shelf mismatch')
+    languages = set(vocabulary['locales'])
+    for key, instructions in setup.items():
+        require(instructions['formats'].strip() and ('instruction' in instructions) == public[key],
+                'Incorrect public instructions for ' + key)
+        if public[key]:
+            check_copy(key, instructions['instruction'], languages, [None])
+        if 'system' in instructions:
+            require(public[key] and type(instructions['systemMenu']) is bool, 'Unexpected setup for ' + key)
+            check_copy(key, instructions['system'], languages, [None])
+        instructions['public'] = public[key]
+    book['setup'] = setup
     book['webEdition'] = hashlib.sha256(encode(book, canonical=True)).hexdigest()
     return book
 
