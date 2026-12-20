@@ -40,32 +40,37 @@ In July 2008 you could buy a game in Apple’s App Store right on the iPhone. Th
 ## 26 — Поиграем по Bluetooth? / Shall we play over Bluetooth?
 **Route:** palm-os → cybiko → java-me → n-gage → n-gage → danger
 
-### 1. palm-os — Передать файл через воздух / Sending a file through the air
-Инфракрасный порт помогал владельцам некоторых КПК обмениваться небольшими файлами. Устройства приходилось располагать достаточно близко и правильно ориентировать. Связь была почти таким же видимым действием, как передача картриджа из рук в руки.
-Infrared ports helped owners of some PDAs exchange small files. Devices needed to be positioned close together and oriented correctly. Communication was almost as visible an action as handing someone a cartridge.
+### 1. palm-os — Направьте порты друг на друга / Point the two ends at each other
+Для начала отправим другу программу через инфракрасный порт. На Palm III выберите Beam в меню App. Замочек возле названия означает, что эту программу передать нельзя. Выберите другую и расположите органайзеры портами друг к другу на расстоянии от десяти сантиметров до метра. Между ними ничего не должно быть. Теперь ход друга. Чтобы принять программу, надо нажать Yes.
+First, let’s send a program to a friend by infrared. On a Palm III, choose Beam in the App menu. A little lock means that program has to stay put. Pick one without a lock and line up the two organisers, ten centimetres to a metre apart. Keep the path clear. Now the other person gets a turn. Tap Yes to accept.
+**Evidence:** palm-os:1
 
-### 2. cybiko — Устройство ищет соседей / A device finds its neighbours
-Cybiko строилась вокруг общения с другими владельцами по радиосвязи. Она представляла игру и переписку как часть одной карманной социальной среды. Для этого не обязательно было находиться у домашнего компьютера.
-Cybiko was built around communicating with other owners by radio. It presented gaming and messaging as parts of one pocket-sized social environment. There was no need to remain beside a home computer.
+### 2. cybiko — Друг отказался? / Did my friend say no?
+На Cybiko клавиша F3 показывала, кто рядом, в пределах радиосвязи. В списке файлов можно было выбрать игру, нажать Upload и найти друга в списке адресатов. Если он соглашался, на экране появлялась полоска хода передачи. А если память у друга заполнена? Отправитель видел, что передачу отклонили. Только друг получал объяснение, что на устройстве не хватило места.
+On the Cybiko, F3 showed who was within radio range. In the file manager you could pick a game, choose Upload and select a friend from the list. If they accepted, a bar showed the progress. But what if the receiving device was full? The sender saw that the transfer had been refused. Only the friend got the explanation that there wasn’t enough room.
+**Evidence:** cybiko:1 cybiko:4
 
-### 3. java-me — Два телефона, одна игра / Two phones, one game
-Некоторые Java ME игры использовали Bluetooth для локального мультиплеера. Игрокам требовались совместимые аппараты и версии программы. Прямое соединение позволяло играть рядом без постоянного обращения к интернет-серверу.
-Some Java ME games used Bluetooth for local multiplayer. Players needed compatible handsets and game versions. Direct connections enabled nearby play without constant reliance on an internet server.
+### 3. java-me — Стол на четверых / A table for four
+Вот и Bluetooth. Стандарт JSR 82 описывал, как программам на Java находить другие устройства и их службы. Заглянем в бразильскую карточную игру miniTruco 3.17 для Java ME. На совместимых телефонах один игрок выбирал Criar Jogo, чтобы создать партию. Остальные искали её через Procurar Jogo. Играли две пары. За недостающих игроков ходил телефон. В облегчённой версии Light играть вместе было нельзя.
+Now for Bluetooth. Java’s JSR 82 described how to find other devices and their services. Look at the Brazilian card game miniTruco 3.17 for Java ME. On compatible phones one player chose Criar Jogo to set up the game. The others chose Procurar Jogo to look for it. The game filled any empty places in the two pairs. The Light edition left out multiplayer.
 **Play:** invite another player only for a verified compatible Bluetooth-enabled Java ME title; otherwise inspect single-player controls and the original multiplayer menu. AbyssME multiplayer remains experimental.
+**Evidence:** tour-26:1 tour-26:2
 
-### 4. n-gage — Консоль, которая ещё и телефон / A console that is also a phone
-У первой N-Gage локальные беспроводные возможности хорошо сочетались с игровым назначением. Некоторые игры поддерживали связь между устройствами. Важна была не просто радиотехнология, а правила, по которым участники взаимодействовали.
-The first N-Gage's local wireless capabilities suited its gaming purpose. Some games supported connections between devices. What mattered was not just the radio technology, but the rules by which players interacted.
+### 4. n-gage — Четверо на склоне / Four riders on the slope
+В SSX Out of Bounds по Bluetooth могли гоняться до четырёх сноубордистов. Каждому требовалась своя копия игры для Nokia N-Gage. Первый игрок задавал условия, остальные присоединялись. Следите за шкалой ускорения. Удачный трюк на спуске поможет обойти соперника. В инструкции есть предупреждение. В таком режиме игра не сохраняет ваш прогресс.
+In SSX Out of Bounds, up to four snowboarders could race over Bluetooth. Each needed a copy of the game for Nokia’s N-Gage. The first player chose the settings and the others joined. Watch the boost meter. A good trick on the way down can help you overtake someone. The manual adds a warning. In this mode your progress won’t be saved.
+**Evidence:** tour-26:3
 
-### 5. n-gage — Соревнование на расстоянии / Competition at a distance
-Сетевые сервисы N-Gage добавляли иной масштаб общения, включая соревновательные функции. Локальное соединение и централизованный сервис — разные вещи: исчезновение последнего может лишить игру части возможностей.
-N-Gage's network services added another scale of interaction, including competitive features. A local connection and a central service are different things: the disappearance of the latter can remove part of a game's functionality.
+### 5. n-gage — Соперник уже ушёл домой / A rider who’s already gone home
+Оставим в приставке ту же карточку. Стоило выбрать N-Gage Arena, и телефону уже требовалась передача данных по сети GPRS. В режиме Shadow Racing вы гнались за тенью сноубордиста, который раньше выложил запись своего спуска. Между заездами могли пройти часы. За успехи на склоне можно было получить право скачать из Arena особую доску или костюм.
+Stay with the same game card. Select N-Gage Arena and the phone needed a mobile data connection called GPRS. In Shadow Racing you could chase the path of a rider who had uploaded an earlier run. The two of you could play hours apart. Success on the slopes could also earn you the right to download special boards and outfits from Arena.
 **Play:** inspect an authentic N-Gage game with documented multiplayer; do not claim online service restoration.
+**Evidence:** tour-26:3 n-gage:5
 
-### 6. danger — Почему сохранения одной игры мало / Why preserving a game alone is not enough
-Sidekick и другие сетевые устройства напоминают, что часть опыта живёт вне файла программы. Сохранив игру, мы можем всё ещё потерять её сообщество или сервер. Документация сетевого поведения помогает сохранить хотя бы понимание того, как это работало.
-Sidekick and other connected devices remind us that part of the experience exists outside a program file. Preserving a game may still leave its community or server lost. Documenting networking behaviour helps retain an understanding of how it worked.
-**Additional source:** https://jcp.org/en/jsr/detail?id=82
+### 6. danger — Ответ, который можно услышать / A reply you could hear
+Напоследок немного музыки. В приложении Kick Drum на телефоне Sidekick можно было собрать ритм из шести дорожек и послать другу по электронной почте. Друг мог его изменить и прислать обратно. Когда T-Mobile объявила, что после 31 мая 2011 года закроется служба передачи данных Danger, она предложила выгрузить контакты, снимки и заметки. Чтобы услышать, что друзья сочинили вдвоём, в музее стоит хранить вместе с программой обе записи.
+Let’s end with a little music. On the Sidekick, Kick Drum let you make a beat on six tracks and email it to a friend. They could change it and send it back. When T-Mobile announced that Danger’s data service would end after May 31, 2011, it offered a way to export contacts, pictures and notes. To hear what the friends made together, we’d want both recordings alongside the app.
+**Evidence:** danger:2 danger:5
 
 ## 27 — Большие приключения на маленьких экранах / Big adventures on small screens
 **Route:** java-me → doja → wqx → bbk → n-gage → symbian

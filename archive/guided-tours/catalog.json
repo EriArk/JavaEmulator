@@ -1866,16 +1866,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Основа для эксперимента",
-              "narration": "До N-Gage у Nokia уже была среда для нативных смартфонных программ. Symbian позволяла устанавливать игры отдельно от прошивки. Оставалось решить, как превратить такой телефон в устройство, созданное вокруг самих игр."
+              "title": "Один большой палец",
+              "narration": "Обозреватель Тони Смит привык набирать СМС одним большим пальцем. На Nokia 6600 он всё пытался нащупать промежутки между кнопками. Зато на экране имя или номер обычно помещались в одну строку. Те же 176 на 208 точек, меню Series 60 и операционную систему Symbian Смит уже где-то видел. Раньше он успел поиграть на N-Gage."
             },
             "en": {
-              "title": "A foundation for an experiment",
-              "narration": "Before N-Gage, Nokia already had an environment for native smartphone software. Symbian allowed games to be installed separately from firmware. The remaining question was how to turn such a phone into a device built around games."
+              "title": "One thumb",
+              "narration": "Tony Smith usually typed text messages with one thumb. On the Nokia 6600 he kept feeling for gaps between the keys. The screen was just right for a name or number on a single line. Smith had seen those same 176 by 208 pixels, the Series 60 menus and the Symbian operating system somewhere else. He’d already tried the N-Gage."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "symbian:12"
+          ]
         },
         {
           "id": "13-02",
@@ -1884,18 +1887,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Карта памяти вместо случайной загрузки",
-              "narration": "В 2003 году первая N-Gage появилась с игровыми кнопками и коммерческими играми на MMC. Здесь знакомая мобильная система получила характер консоли. Разработчики могли целиться в более определённую конфигурацию железа."
+              "title": "Кнопки не хватило",
+              "narration": "Теперь положите большие пальцы по обе стороны экрана. Посмотрите, что у первой N-Gage рядом с крестовиной. Одна кнопка включала плеер, другая — радио, третья открывала список приложений. В нём ещё предстояло найти значок игры с карточки. В декабре 2003 года Смит предложил выделить одну из кнопок для быстрого запуска игры."
             },
             "en": {
-              "title": "A memory card instead of a casual download",
-              "narration": "In 2003 the first N-Gage arrived with gaming controls and commercial games on MMC. A familiar mobile system took on the character of a console. Developers could target a more defined hardware configuration."
+              "title": "The missing button",
+              "narration": "Now put a thumb on each side of the screen. On the original N-Gage, look beside the direction pad. One button opened the music player, another the radio, a third the list of applications. That’s where you’d find the icon for the game on your card. In December 2003 Smith wondered why one button couldn’t just start the game."
             }
           },
           "playPromptEditorial": [
             "an authentic first-generation N-Gage game such as Pathway to Glory, if the exact local edition is supported."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "n-gage:4"
+          ]
         },
         {
           "id": "13-03",
@@ -1904,16 +1910,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Исправить корпус",
-              "narration": "У первой модели способ смены карты и расположение динамика вызвали немало обсуждений. N-Gage QD изменила эргономику, в том числе доступ к карте памяти. В карманной машине удобство иногда значит больше очередного технического улучшения."
+              "title": "Разговор по старинке",
+              "narration": "В апреле 2004 года Nokia пообещала именно это. На N-Gage QD хватит одного нажатия, чтобы начать играть. Старые карточки подходили. Менять их теперь можно было, не снимая аккумулятор и даже не выключая приставку. А во время звонка уже не приходилось прижимать к уху узкую грань. Nokia переставила и динамик, и микрофон."
             },
             "en": {
-              "title": "Fixing the case",
-              "narration": "The original model's card-changing arrangement and earpiece position attracted considerable discussion. N-Gage QD revised the ergonomics, including access to the memory card. Convenience in a pocket machine can matter more than another technical improvement."
+              "title": "A call the usual way",
+              "narration": "In April 2004 Nokia promised just that, a single press to start playing on the N-Gage QD. The old game cards still worked. You could swap them without taking out the battery or even switching off. And on a call you could stop holding the narrow edge to your ear. Nokia had moved both the earpiece and the microphone."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "n-gage:11",
+            "n-gage:12",
+            "n-gage:4"
+          ]
         },
         {
           "id": "13-04",
@@ -1922,18 +1933,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Второе поколение без единственного корпуса",
-              "narration": "Позже Nokia вернула имя N-Gage уже как игровой сервис для совместимых смартфонов. Не обязательно было владеть специальной консолью. Название осталось, но способ получения игр и целевое оборудование изменились."
+              "title": "Опять шестой",
+              "narration": "В апреле 2008 года под именем N-Gage уже работал сервис загрузки игр для телефонов, в том числе N81 и N95. В гонке Asphalt 3 обозреватель Pocket Gamer Стюарт Дредж раз за разом приходил шестым. Потом разобрался, как заработать ускорение за занос. Если держите телефон горизонтально и обходитесь без цифровых клавиш, на входе в поворот дважды нажмите влево или вправо."
             },
             "en": {
-              "title": "A second generation without one case",
-              "narration": "Nokia later revived the N-Gage name as a game service for compatible smartphones. Owning a dedicated console was no longer essential. The name remained, but delivery and target hardware changed."
+              "title": "Sixth again",
+              "narration": "In April 2008 N-Gage was a download service for phones including the N81 and N95. In Asphalt 3, Pocket Gamer’s Stuart Dredge kept coming sixth. Then he worked out how to drift for more nitro. With the screen sideways and the number keys out of play, tap left or right twice as you enter a bend."
             }
           },
           "playPromptEditorial": [
             "a matching local N-Gage 2.0 title; compare it with the earlier cartridge-era game. Keep the generations distinct."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "n-gage:7",
+            "tour-13:1"
+          ]
         },
         {
           "id": "13-05",
@@ -1942,16 +1957,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Консоль из другого карманного компьютера",
-              "narration": "Tapwave выбрала Palm OS вместо телефонной системы и тоже снабдила устройство игровыми органами управления. Две компании искали ответ на один вопрос: может ли привычная операционная система стать фундаментом специализированной консоли?"
+              "title": "Телефон в другом кармане",
+              "narration": "Вернёмся в 2004 год. Тони Смит нашёл удобное место для обоих больших пальцев на приставке Tapwave Zodiac. Слева аналоговый джойстик, справа четыре цветные кнопки. Приставка работала на Palm OS. Была даже программа для СМС. Для неё по Bluetooth подключали отдельный телефон, например Nokia 6310i."
             },
             "en": {
-              "title": "A console from another pocket computer",
-              "narration": "Tapwave chose Palm OS rather than a phone operating system and also added dedicated gaming controls. Two companies were asking a similar question: could an existing operating system become the foundation of a specialised console?"
+              "title": "A phone in the other pocket",
+              "narration": "Back in 2004 Tony Smith had found a comfortable home for both thumbs on the Tapwave Zodiac. An analogue stick on the left, four coloured buttons on the right. This console ran Palm OS and even came with an application for text messages. For that you connected a separate phone, perhaps a Nokia 6310i, over Bluetooth."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "zodiac:10"
+          ]
         },
         {
           "id": "13-06",
@@ -1960,16 +1978,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Победил не один корпус",
-              "narration": "Современный телефон стал массовой игровой платформой без обязательных физических кнопок или единственного специального корпуса. N-Gage важна не только как коммерческий эксперимент: она заранее исследовала пересечение мобильного софта, игровых каталогов и связи."
+              "title": "Три способа рулить",
+              "narration": "В сентябре 2008 года Стюарт Дредж снова за рулём. На этот раз в Asphalt 4 для iPhone. Можно касаться экрана слева и справа, крутить нарисованный руль или наклонять сам телефон. Больше всего удовольствия Дреджу доставили наклоны. Чтобы попробовать все три способа, надо было прямо во время заезда найти кнопку вверху экрана."
             },
             "en": {
-              "title": "No single case won",
-              "narration": "The modern phone became a mass-market game platform without mandatory physical buttons or one dedicated case. N-Gage matters beyond its commercial experiment: it explored the intersection of mobile software, game catalogues and communication early on."
+              "title": "Three ways to steer",
+              "narration": "In September 2008 Stuart Dredge was racing again, this time in Asphalt 4 on the iPhone. He could tap the left or right side of the screen, turn a wheel drawn on it or tilt the phone itself. His favourite for sheer fun was tilting. To try all three you had to find a button at the top of the screen while racing."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-13:2",
+            "tour-13:3"
+          ]
         }
       ]
     },
@@ -2132,8 +2154,8 @@
       "id": "tour-15",
       "group": "03-alternative-futures",
       "title": {
-        "ru": "Слишком много амбиций",
-        "en": "Too much ambition"
+        "ru": "Слишком много амбиций?",
+        "en": "Too much ambition?"
       },
       "manuscript": "archive/guided-tours/manuscript/03-alternative-futures.md",
       "stops": [
@@ -2144,16 +2166,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Сенсор раньше моды",
-              "narration": "Tiger Game.com сочетала сменные игры с сенсорным экраном в 1997 году. Это не гарантировало мгновенно удобного управления или привлекательной графики. Технологию надо было ещё превратить в убедительный игровой опыт."
+              "title": "Нажмите F, чтобы найти Фрэнки",
+              "narration": "Зачем игровой приставке телефонная книжка? В 1999 году обозреватель Дэвид Лекшн предложил хранить в Game.com номера друзей, с которыми играешь. Заглянем на страницу 13 инструкции Tiger. В списке Алан, Барри, Фрэнки и Роджер. Коснитесь стилусом буквы F на маленькой экранной клавиатуре, и Фрэнки окажется в самой верхней строке."
             },
             "en": {
-              "title": "Touch before it was fashionable",
-              "narration": "Tiger Game.com combined interchangeable games and a touchscreen in 1997. That did not automatically guarantee comfortable controls or attractive graphics. The technology still had to become a convincing gaming experience."
+              "title": "F for Frankie",
+              "narration": "What would you do with a phone book on a games console? In 1999 David Lection suggested keeping the numbers of your gaming friends on the Game.com. Let’s try the example on page 13 of Tiger’s manual. The list reads Alan, Barry, Frankie and Roger. Touch F on the little keyboard with the pen and Frankie moves to the top of the screen."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-15:1",
+            "gamecom:2"
+          ]
         },
         {
           "id": "15-02",
@@ -2162,18 +2188,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Известное имя в новом масштабе",
-              "narration": "В каталоге Game.com встречались известные игровые серии. Однако адаптация под монохромный экран и ограниченное железо меняла их характер. Лицензия на популярную игру не заменяет подходящего для устройства дизайна."
+              "title": "Лента для Леона",
+              "narration": "В Resident Evil 2 на той же приставке стилус мог выручить начинающего полицейского. Нашли в Раккун-Сити что-то непонятное? Нажмите D, чтобы посмотреть, что у Леона с собой. Коснитесь CHECK, и появится описание предмета. Ленту для пишущей машинки приберегите, пока не найдёте саму машинку. На каждое сохранение уходит одна лента. В памяти есть место только для одной записи."
             },
             "en": {
-              "title": "A famous name at a new scale",
-              "narration": "Game.com's catalogue included familiar game franchises. Adapting them to a monochrome display and limited hardware changed their character. A famous game licence cannot replace design suited to the device."
+              "title": "A ribbon for Leon",
+              "narration": "In Resident Evil 2 on the same machine, that pen could help a rookie policeman. Found something strange in Raccoon City? Press D to see what Leon is carrying. Tap CHECK for a description. Hang on to a typewriter ribbon until you find a typewriter. Each save uses up one ribbon. There’s only room for one saved game."
             }
           },
           "playPromptEditorial": [
             "a matching local Game.com game; examine legibility and touch interaction."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-15:2"
+          ]
         },
         {
           "id": "15-03",
@@ -2182,18 +2211,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Между двумя полками",
-              "narration": "Zodiac объединила Palm OS, игровые кнопки и мультимедийные возможности. Она могла заинтересовать и владельца КПК, и покупателя портативки. Но универсальность усложняет ответ на вопрос, зачем именно человеку нужно это устройство."
+              "title": "Четыре дела для четырёх кнопок",
+              "narration": "В 2003 году Джули готовила для сайта The Gadgeteer обзор Tapwave Zodiac и нашла занятие для всех четырёх игровых кнопок справа. На одну назначила контакты, на вторую календарь, на третью блокнот, на четвёртую список дел. Вскоре выяснилось, что так можно открыть программы только с главного экрана. Внутри приложения верхняя и нижняя кнопки листали страницы."
             },
             "en": {
-              "title": "Between two shelves",
-              "narration": "Zodiac combined Palm OS, gaming controls and multimedia capabilities. It could appeal to a PDA owner or a handheld buyer. Versatility, however, complicates the question of exactly why someone needs the device."
+              "title": "Four buttons for four jobs",
+              "narration": "When Julie reviewed the Tapwave Zodiac for The Gadgeteer in 2003, she found a use for all four game buttons on the right. One for her contacts, one for the calendar, one for notes, one for her to-do list. There was a catch. Those shortcuts worked only from the home screen. Inside an application the top and bottom buttons turned pages."
             }
           },
           "playPromptEditorial": [
             "a local Zodiac-native game; compare the hardware with Palm III."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "zodiac:1"
+          ]
         },
         {
           "id": "15-04",
@@ -2202,16 +2234,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игры, связь и местоположение",
-              "narration": "Gizmondo стремилась соединить игровую систему с мультимедиа, мобильной связью и GPS. В середине 2000-х это выглядело как один из возможных путей развития портативок. Успех зависел не от одного списка характеристик."
+              "title": "Чья это улица?",
+              "narration": "В стокгольмской Indie Studios придумали, как с помощью приёмника GPS в Gizmondo перенести в игру ваш собственный квартал. В Colors предстояло сколотить команду друзей и защищать свою территорию от других игроков. В январе 2005 года на выставке CES в Лас-Вегасе Фрэнк Чифальди обнаружил, что эта часть игры не работает. Зато по вымышленному городу можно было погулять. Кое-где двери оказались нарисованными."
             },
             "en": {
-              "title": "Games, communication and location",
-              "narration": "Gizmondo aimed to combine a game system with multimedia, mobile communication and GPS. In the mid-2000s this looked like one possible direction for handhelds. Success depended on more than a feature list."
+              "title": "Who owns your street?",
+              "narration": "In Stockholm, Indie Studios wanted the Gizmondo’s GPS receiver to put your own neighbourhood into a game. In Colors you’d form a crew with friends and defend real territory against other players. At the CES trade show in Las Vegas in January 2005, Frank Cifaldi found that part wasn’t working. He could explore a fictional city. Some doors were just pictures."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-15:3",
+            "tour-15:4"
+          ]
         },
         {
           "id": "15-05",
@@ -2220,16 +2256,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Что остаётся после компании",
-              "narration": "Когда бизнес вокруг платформы рушится, её устройства не перестают быть историей. Игры, коробки, демонстрации и документация рассказывают о намерениях разработчиков. Архив помогает увидеть устройство без обещаний рекламной кампании."
+              "title": "Сейф в Кримсон-Сити",
+              "narration": "В феврале 2006 года началась ликвидация компании Gizmondo Europe. Игра Colors в магазины так и не попала. А в 2021 году вышел обзор Роберто Родригеса. В его версии игры у Кримсон-Сити семь районов, от Чайна-тауна до Маленькой Италии. На одном из заданий Родригес отправился в ювелирный магазин, чтобы взорвать сейф. Передвигаться по городу пришлось пешком."
             },
             "en": {
-              "title": "What remains after the company",
-              "narration": "When the business around a platform collapses, its devices do not cease to be history. Games, boxes, demonstrations and documentation tell us about developers' intentions. An archive lets us see the device apart from its advertising promises."
+              "title": "A safe in Crimson City",
+              "narration": "Gizmondo Europe went into liquidation in February 2006. Colors never reached the shops. Yet in 2021 Roberto Rodriguez published a review. In the version he played, Crimson City had seven districts, from Chinatown to Little Italy. One mission took him to a jewellery shop to blow open a safe. He had to get around town on foot."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gizmondo:13",
+            "tour-15:5"
+          ]
         },
         {
           "id": "15-06",
@@ -2238,16 +2278,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Успех не измеряется только новизной",
-              "narration": "Сравните Game.com, Zodiac, Gizmondo и N-Gage. У каждой были оригинальные возможности, но для игрового рынка нужны также каталог, удобство, поддержка разработчиков и понятная цена. Изобретение и жизнеспособная экосистема — разные достижения."
+              "title": "Мобильный Джона",
+              "narration": "Вернёмся к телефонной книжке. В 2003 году Тони Смит перенёс на Nokia N-Gage по Bluetooth почти 300 контактов. Как и на Game.com, можно было перейти к нужной букве. А для 25 номеров ещё и записать по фразе. В инструкции Nokia примером служит «Мобильный Джона». Включите голосовой набор и повторите фразу, и N-Gage воспроизведёт запись, покажет номер и через полторы секунды наберёт его."
             },
             "en": {
-              "title": "Success is not measured only by novelty",
-              "narration": "Compare Game.com, Zodiac, Gizmondo and N-Gage. Each had distinctive capabilities, but a game market also needs a catalogue, convenience, developer support and an intelligible price. An invention and a sustainable ecosystem are different achievements."
+              "title": "John’s mobile",
+              "narration": "Back to the phone book. In 2003 Tony Smith transferred nearly 300 contacts to a Nokia N-Gage over Bluetooth. As on the Game.com, you could jump to a letter. For up to 25 numbers you could also record a phrase. Nokia’s example was “John’s mobile”. Repeat it in voice dialling mode and the N-Gage would play your recording, show the number and dial a second and a half later."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "n-gage:4",
+            "tour-15:6",
+            "gamecom:2"
+          ]
         }
       ]
     },
@@ -3723,16 +3768,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Передать файл через воздух",
-              "narration": "Инфракрасный порт помогал владельцам некоторых КПК обмениваться небольшими файлами. Устройства приходилось располагать достаточно близко и правильно ориентировать. Связь была почти таким же видимым действием, как передача картриджа из рук в руки."
+              "title": "Направьте порты друг на друга",
+              "narration": "Для начала отправим другу программу через инфракрасный порт. На Palm III выберите Beam в меню App. Замочек возле названия означает, что эту программу передать нельзя. Выберите другую и расположите органайзеры портами друг к другу на расстоянии от десяти сантиметров до метра. Между ними ничего не должно быть. Теперь ход друга. Чтобы принять программу, надо нажать Yes."
             },
             "en": {
-              "title": "Sending a file through the air",
-              "narration": "Infrared ports helped owners of some PDAs exchange small files. Devices needed to be positioned close together and oriented correctly. Communication was almost as visible an action as handing someone a cartridge."
+              "title": "Point the two ends at each other",
+              "narration": "First, let’s send a program to a friend by infrared. On a Palm III, choose Beam in the App menu. A little lock means that program has to stay put. Pick one without a lock and line up the two organisers, ten centimetres to a metre apart. Keep the path clear. Now the other person gets a turn. Tap Yes to accept."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "palm-os:1"
+          ]
         },
         {
           "id": "26-02",
@@ -3741,16 +3789,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Устройство ищет соседей",
-              "narration": "Cybiko строилась вокруг общения с другими владельцами по радиосвязи. Она представляла игру и переписку как часть одной карманной социальной среды. Для этого не обязательно было находиться у домашнего компьютера."
+              "title": "Друг отказался?",
+              "narration": "На Cybiko клавиша F3 показывала, кто рядом, в пределах радиосвязи. В списке файлов можно было выбрать игру, нажать Upload и найти друга в списке адресатов. Если он соглашался, на экране появлялась полоска хода передачи. А если память у друга заполнена? Отправитель видел, что передачу отклонили. Только друг получал объяснение, что на устройстве не хватило места."
             },
             "en": {
-              "title": "A device finds its neighbours",
-              "narration": "Cybiko was built around communicating with other owners by radio. It presented gaming and messaging as parts of one pocket-sized social environment. There was no need to remain beside a home computer."
+              "title": "Did my friend say no?",
+              "narration": "On the Cybiko, F3 showed who was within radio range. In the file manager you could pick a game, choose Upload and select a friend from the list. If they accepted, a bar showed the progress. But what if the receiving device was full? The sender saw that the transfer had been refused. Only the friend got the explanation that there wasn’t enough room."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "cybiko:1",
+            "cybiko:4"
+          ]
         },
         {
           "id": "26-03",
@@ -3759,18 +3811,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Два телефона, одна игра",
-              "narration": "Некоторые Java ME игры использовали Bluetooth для локального мультиплеера. Игрокам требовались совместимые аппараты и версии программы. Прямое соединение позволяло играть рядом без постоянного обращения к интернет-серверу."
+              "title": "Стол на четверых",
+              "narration": "Вот и Bluetooth. Стандарт JSR 82 описывал, как программам на Java находить другие устройства и их службы. Заглянем в бразильскую карточную игру miniTruco 3.17 для Java ME. На совместимых телефонах один игрок выбирал Criar Jogo, чтобы создать партию. Остальные искали её через Procurar Jogo. Играли две пары. За недостающих игроков ходил телефон. В облегчённой версии Light играть вместе было нельзя."
             },
             "en": {
-              "title": "Two phones, one game",
-              "narration": "Some Java ME games used Bluetooth for local multiplayer. Players needed compatible handsets and game versions. Direct connections enabled nearby play without constant reliance on an internet server."
+              "title": "A table for four",
+              "narration": "Now for Bluetooth. Java’s JSR 82 described how to find other devices and their services. Look at the Brazilian card game miniTruco 3.17 for Java ME. On compatible phones one player chose Criar Jogo to set up the game. The others chose Procurar Jogo to look for it. The game filled any empty places in the two pairs. The Light edition left out multiplayer."
             }
           },
           "playPromptEditorial": [
             "invite another player only for a verified compatible Bluetooth-enabled Java ME title; otherwise inspect single-player controls and the original multiplayer menu. AbyssME multiplayer remains experimental."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-26:1",
+            "tour-26:2"
+          ]
         },
         {
           "id": "26-04",
@@ -3779,16 +3835,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Консоль, которая ещё и телефон",
-              "narration": "У первой N-Gage локальные беспроводные возможности хорошо сочетались с игровым назначением. Некоторые игры поддерживали связь между устройствами. Важна была не просто радиотехнология, а правила, по которым участники взаимодействовали."
+              "title": "Четверо на склоне",
+              "narration": "В SSX Out of Bounds по Bluetooth могли гоняться до четырёх сноубордистов. Каждому требовалась своя копия игры для Nokia N-Gage. Первый игрок задавал условия, остальные присоединялись. Следите за шкалой ускорения. Удачный трюк на спуске поможет обойти соперника. В инструкции есть предупреждение. В таком режиме игра не сохраняет ваш прогресс."
             },
             "en": {
-              "title": "A console that is also a phone",
-              "narration": "The first N-Gage's local wireless capabilities suited its gaming purpose. Some games supported connections between devices. What mattered was not just the radio technology, but the rules by which players interacted."
+              "title": "Four riders on the slope",
+              "narration": "In SSX Out of Bounds, up to four snowboarders could race over Bluetooth. Each needed a copy of the game for Nokia’s N-Gage. The first player chose the settings and the others joined. Watch the boost meter. A good trick on the way down can help you overtake someone. The manual adds a warning. In this mode your progress won’t be saved."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-26:3"
+          ]
         },
         {
           "id": "26-05",
@@ -3797,18 +3856,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Соревнование на расстоянии",
-              "narration": "Сетевые сервисы N-Gage добавляли иной масштаб общения, включая соревновательные функции. Локальное соединение и централизованный сервис — разные вещи: исчезновение последнего может лишить игру части возможностей."
+              "title": "Соперник уже ушёл домой",
+              "narration": "Оставим в приставке ту же карточку. Стоило выбрать N-Gage Arena, и телефону уже требовалась передача данных по сети GPRS. В режиме Shadow Racing вы гнались за тенью сноубордиста, который раньше выложил запись своего спуска. Между заездами могли пройти часы. За успехи на склоне можно было получить право скачать из Arena особую доску или костюм."
             },
             "en": {
-              "title": "Competition at a distance",
-              "narration": "N-Gage's network services added another scale of interaction, including competitive features. A local connection and a central service are different things: the disappearance of the latter can remove part of a game's functionality."
+              "title": "A rider who’s already gone home",
+              "narration": "Stay with the same game card. Select N-Gage Arena and the phone needed a mobile data connection called GPRS. In Shadow Racing you could chase the path of a rider who had uploaded an earlier run. The two of you could play hours apart. Success on the slopes could also earn you the right to download special boards and outfits from Arena."
             }
           },
           "playPromptEditorial": [
             "inspect an authentic N-Gage game with documented multiplayer; do not claim online service restoration."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-26:3",
+            "n-gage:5"
+          ]
         },
         {
           "id": "26-06",
@@ -3817,17 +3880,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Почему сохранения одной игры мало",
-              "narration": "Sidekick и другие сетевые устройства напоминают, что часть опыта живёт вне файла программы. Сохранив игру, мы можем всё ещё потерять её сообщество или сервер. Документация сетевого поведения помогает сохранить хотя бы понимание того, как это работало."
+              "title": "Ответ, который можно услышать",
+              "narration": "Напоследок немного музыки. В приложении Kick Drum на телефоне Sidekick можно было собрать ритм из шести дорожек и послать другу по электронной почте. Друг мог его изменить и прислать обратно. Когда T-Mobile объявила, что после 31 мая 2011 года закроется служба передачи данных Danger, она предложила выгрузить контакты, снимки и заметки. Чтобы услышать, что друзья сочинили вдвоём, в музее стоит хранить вместе с программой обе записи."
             },
             "en": {
-              "title": "Why preserving a game alone is not enough",
-              "narration": "Sidekick and other connected devices remind us that part of the experience exists outside a program file. Preserving a game may still leave its community or server lost. Documenting networking behaviour helps retain an understanding of how it worked."
+              "title": "A reply you could hear",
+              "narration": "Let’s end with a little music. On the Sidekick, Kick Drum let you make a beat on six tracks and email it to a friend. They could change it and send it back. When T-Mobile announced that Danger’s data service would end after May 31, 2011, it offered a way to export contacts, pictures and notes. To hear what the friends made together, we’d want both recordings alongside the app."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional source:** https://jcp.org/en/jsr/detail?id=82"
+          "editorialNotes": [],
+          "citations": [
+            "danger:2",
+            "danger:5"
           ]
         }
       ]

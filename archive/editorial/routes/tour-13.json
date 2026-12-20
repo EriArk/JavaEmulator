@@ -1,0 +1,130 @@
+{
+  "id": "tour-13",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "13-01": {
+      "sources": [
+        "symbian:12"
+      ],
+      "supports": "Smith’s April 2004 comparison with the N-Gage, 176 × 208 portrait screens, Series 60, Symbian, contacts on a line and one-thumb texting. He tried the N-Gage first."
+    },
+    "13-02": {
+      "sources": [
+        "n-gage:4"
+      ],
+      "supports": "Smith’s December 2003 description of the controls beside the pad and the shortcut he wanted. Game icon in the launcher. The music and radio buttons belong to the original N-Gage."
+    },
+    "13-03": {
+      "sources": [
+        "n-gage:11",
+        "n-gage:12",
+        "n-gage:4"
+      ],
+      "supports": "Yle on the original earpiece, Smith on removing the battery, Raiskinen on the April 2004 QD launch shortcut, hot swap and changing both phone components. No claim Nokia acted on this particular review."
+    },
+    "13-04": {
+      "sources": [
+        "n-gage:7",
+        "tour-13:1"
+      ],
+      "supports": "April 2008 Nokia service announcement naming the N81, N95 and Asphalt 3. The following day’s review on avoiding sixth place and building nitro. Not tied to a particular handset in the review."
+    },
+    "13-05": {
+      "sources": [
+        "zodiac:10"
+      ],
+      "supports": "Smith’s September 2004 Zodiac 2 review. The stick, four buttons, Palm OS and his paragraph on Bluetooth with a separate mobile, SMS and Nokia 6310i support."
+    },
+    "13-06": {
+      "sources": [
+        "tour-13:2",
+        "tour-13:3"
+      ],
+      "supports": "Dredge’s review of Asphalt 4 on iPhone, supported by the Japanese launch article on accelerometer steering. Switching during a race and subjective favourite."
+    }
+  },
+  "thread": "Retain the question. Follow two reviewers through an exchange of jobs between hands, buttons and screens. Smith used the 6600, N-Gage and Zodiac. Dredge reviewed two successive Asphalt games on different platforms. The QD stays in the card generation.",
+  "limits": [
+    "Two different Gameloft games, not a claim of common software or simultaneous release across handsets. Dredge’s experience concerns the versions tested in April and September 2008."
+  ],
+  "references": [
+    {
+      "url": "https://www.pocketgamer.com/asphalt-3-street-rules/review-6972/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2008-04-08",
+      "by": "Stuart Dredge / Pocket Gamer",
+      "title": "Asphalt 3: Street Rules Review",
+      "locator": "The paragraph on finishing sixth, double tapping and drifting",
+      "supports": "This is the N-Gage service edition. In landscape without the number pad Dredge used two quick directional taps on entry to a turn to drift for nitro.",
+      "topics": {
+        "en": "Drifting in Asphalt 3",
+        "ru": "Занос в Asphalt 3",
+        "es": "Derrapar en Asphalt 3",
+        "pt-BR": "Derrapagem em Asphalt 3",
+        "fr": "Dérapage dans Asphalt 3",
+        "de": "Driften in Asphalt 3",
+        "ja": "アスファルト3でドリフト",
+        "zh-CN": "《狂野飙车3》的漂移",
+        "ar": "الانجراف في أسفلت 3",
+        "he": "החלקה בסיבוב באספלט 3"
+      }
+    },
+    {
+      "url": "https://www.pocketgamer.com/asphalt-4-elite-racing-iphone/review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2008-09-02",
+      "by": "Stuart Dredge / Pocket Gamer",
+      "title": "Asphalt 4: Elite Racing (iPhone) Review",
+      "locator": "The three steering options, switching during a race and the reviewer’s preference",
+      "supports": "Two touch options and one accelerometer setting. Tap the top of the display to change modes while racing. Dredge found tilting the most fun.",
+      "topics": {
+        "en": "Three ways to steer in Asphalt 4",
+        "ru": "Три способа рулить в Asphalt 4",
+        "es": "Tres maneras de girar en Asphalt 4",
+        "pt-BR": "Três formas de fazer curvas em Asphalt 4",
+        "fr": "Trois façons de tourner dans Asphalt 4",
+        "de": "Drei Arten zu lenken in Asphalt 4",
+        "ja": "アスファルト4の3通りの操作",
+        "zh-CN": "《狂野飙车4》的三种转向方式",
+        "ar": "ثلاث طرق للتوجيه في أسفلت 4",
+        "he": "שלוש דרכים לנווט באספלט 4"
+      }
+    },
+    {
+      "url": "https://game.watch.impress.co.jp/docs/20080902/asph.htm",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2008-09-02",
+      "by": "滝沢修 / GAME Watch",
+      "title": "ゲームロフト、iPhone「アスファルト4」同社の人気レーシングゲームがiPhoneに登場",
+      "locator": "App Store launch in Japan and last paragraph before the screenshots",
+      "supports": "Gameloft’s iPhone game and holding the phone like a steering wheel for accelerometer play. Japanese release date only.",
+      "topics": {
+        "en": "The iPhone as a steering wheel",
+        "ru": "iPhone вместо руля",
+        "es": "El iPhone como volante",
+        "pt-BR": "O iPhone como volante",
+        "fr": "L’iPhone en guise de volant",
+        "de": "Das iPhone als Lenkrad",
+        "ja": "ハンドルになるiPhone",
+        "zh-CN": "把iPhone当方向盘",
+        "ar": "الآيفون مقودًا",
+        "he": "האייפון בתור הגה"
+      }
+    }
+  ]
+}

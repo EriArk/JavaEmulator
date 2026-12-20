@@ -5,31 +5,37 @@ Editorial manuscript • 2026-12-11 • EN/RU canonical copy. See ../README.md f
 ## 13 — Телефон или игровая консоль? / A phone or a game console?
 **Route:** symbian → n-gage → n-gage → n-gage → zodiac → iphone-os
 
-### 1. symbian — Основа для эксперимента / A foundation for an experiment
-До N-Gage у Nokia уже была среда для нативных смартфонных программ. Symbian позволяла устанавливать игры отдельно от прошивки. Оставалось решить, как превратить такой телефон в устройство, созданное вокруг самих игр.
-Before N-Gage, Nokia already had an environment for native smartphone software. Symbian allowed games to be installed separately from firmware. The remaining question was how to turn such a phone into a device built around games.
+### 1. symbian — Один большой палец / One thumb
+Обозреватель Тони Смит привык набирать СМС одним большим пальцем. На Nokia 6600 он всё пытался нащупать промежутки между кнопками. Зато на экране имя или номер обычно помещались в одну строку. Те же 176 на 208 точек, меню Series 60 и операционную систему Symbian Смит уже где-то видел. Раньше он успел поиграть на N-Gage.
+Tony Smith usually typed text messages with one thumb. On the Nokia 6600 he kept feeling for gaps between the keys. The screen was just right for a name or number on a single line. Smith had seen those same 176 by 208 pixels, the Series 60 menus and the Symbian operating system somewhere else. He’d already tried the N-Gage.
+**Evidence:** symbian:12
 
-### 2. n-gage — Карта памяти вместо случайной загрузки / A memory card instead of a casual download
-В 2003 году первая N-Gage появилась с игровыми кнопками и коммерческими играми на MMC. Здесь знакомая мобильная система получила характер консоли. Разработчики могли целиться в более определённую конфигурацию железа.
-In 2003 the first N-Gage arrived with gaming controls and commercial games on MMC. A familiar mobile system took on the character of a console. Developers could target a more defined hardware configuration.
+### 2. n-gage — Кнопки не хватило / The missing button
+Теперь положите большие пальцы по обе стороны экрана. Посмотрите, что у первой N-Gage рядом с крестовиной. Одна кнопка включала плеер, другая — радио, третья открывала список приложений. В нём ещё предстояло найти значок игры с карточки. В декабре 2003 года Смит предложил выделить одну из кнопок для быстрого запуска игры.
+Now put a thumb on each side of the screen. On the original N-Gage, look beside the direction pad. One button opened the music player, another the radio, a third the list of applications. That’s where you’d find the icon for the game on your card. In December 2003 Smith wondered why one button couldn’t just start the game.
 **Play:** an authentic first-generation N-Gage game such as Pathway to Glory, if the exact local edition is supported.
+**Evidence:** n-gage:4
 
-### 3. n-gage — Исправить корпус / Fixing the case
-У первой модели способ смены карты и расположение динамика вызвали немало обсуждений. N-Gage QD изменила эргономику, в том числе доступ к карте памяти. В карманной машине удобство иногда значит больше очередного технического улучшения.
-The original model's card-changing arrangement and earpiece position attracted considerable discussion. N-Gage QD revised the ergonomics, including access to the memory card. Convenience in a pocket machine can matter more than another technical improvement.
+### 3. n-gage — Разговор по старинке / A call the usual way
+В апреле 2004 года Nokia пообещала именно это. На N-Gage QD хватит одного нажатия, чтобы начать играть. Старые карточки подходили. Менять их теперь можно было, не снимая аккумулятор и даже не выключая приставку. А во время звонка уже не приходилось прижимать к уху узкую грань. Nokia переставила и динамик, и микрофон.
+In April 2004 Nokia promised just that, a single press to start playing on the N-Gage QD. The old game cards still worked. You could swap them without taking out the battery or even switching off. And on a call you could stop holding the narrow edge to your ear. Nokia had moved both the earpiece and the microphone.
+**Evidence:** n-gage:11 n-gage:12 n-gage:4
 
-### 4. n-gage — Второе поколение без единственного корпуса / A second generation without one case
-Позже Nokia вернула имя N-Gage уже как игровой сервис для совместимых смартфонов. Не обязательно было владеть специальной консолью. Название осталось, но способ получения игр и целевое оборудование изменились.
-Nokia later revived the N-Gage name as a game service for compatible smartphones. Owning a dedicated console was no longer essential. The name remained, but delivery and target hardware changed.
+### 4. n-gage — Опять шестой / Sixth again
+В апреле 2008 года под именем N-Gage уже работал сервис загрузки игр для телефонов, в том числе N81 и N95. В гонке Asphalt 3 обозреватель Pocket Gamer Стюарт Дредж раз за разом приходил шестым. Потом разобрался, как заработать ускорение за занос. Если держите телефон горизонтально и обходитесь без цифровых клавиш, на входе в поворот дважды нажмите влево или вправо.
+In April 2008 N-Gage was a download service for phones including the N81 and N95. In Asphalt 3, Pocket Gamer’s Stuart Dredge kept coming sixth. Then he worked out how to drift for more nitro. With the screen sideways and the number keys out of play, tap left or right twice as you enter a bend.
 **Play:** a matching local N-Gage 2.0 title; compare it with the earlier cartridge-era game. Keep the generations distinct.
+**Evidence:** n-gage:7 tour-13:1
 
-### 5. zodiac — Консоль из другого карманного компьютера / A console from another pocket computer
-Tapwave выбрала Palm OS вместо телефонной системы и тоже снабдила устройство игровыми органами управления. Две компании искали ответ на один вопрос: может ли привычная операционная система стать фундаментом специализированной консоли?
-Tapwave chose Palm OS rather than a phone operating system and also added dedicated gaming controls. Two companies were asking a similar question: could an existing operating system become the foundation of a specialised console?
+### 5. zodiac — Телефон в другом кармане / A phone in the other pocket
+Вернёмся в 2004 год. Тони Смит нашёл удобное место для обоих больших пальцев на приставке Tapwave Zodiac. Слева аналоговый джойстик, справа четыре цветные кнопки. Приставка работала на Palm OS. Была даже программа для СМС. Для неё по Bluetooth подключали отдельный телефон, например Nokia 6310i.
+Back in 2004 Tony Smith had found a comfortable home for both thumbs on the Tapwave Zodiac. An analogue stick on the left, four coloured buttons on the right. This console ran Palm OS and even came with an application for text messages. For that you connected a separate phone, perhaps a Nokia 6310i, over Bluetooth.
+**Evidence:** zodiac:10
 
-### 6. iphone-os — Победил не один корпус / No single case won
-Современный телефон стал массовой игровой платформой без обязательных физических кнопок или единственного специального корпуса. N-Gage важна не только как коммерческий эксперимент: она заранее исследовала пересечение мобильного софта, игровых каталогов и связи.
-The modern phone became a mass-market game platform without mandatory physical buttons or one dedicated case. N-Gage matters beyond its commercial experiment: it explored the intersection of mobile software, game catalogues and communication early on.
+### 6. iphone-os — Три способа рулить / Three ways to steer
+В сентябре 2008 года Стюарт Дредж снова за рулём. На этот раз в Asphalt 4 для iPhone. Можно касаться экрана слева и справа, крутить нарисованный руль или наклонять сам телефон. Больше всего удовольствия Дреджу доставили наклоны. Чтобы попробовать все три способа, надо было прямо во время заезда найти кнопку вверху экрана.
+In September 2008 Stuart Dredge was racing again, this time in Asphalt 4 on the iPhone. He could tap the left or right side of the screen, turn a wheel drawn on it or tilt the phone itself. His favourite for sheer fun was tilting. To try all three you had to find a button at the top of the screen while racing.
+**Evidence:** tour-13:2 tour-13:3
 
 ## 14 — Кто мог потеснить Game Boy? / Could it beat the Game Boy?
 **Route:** gamate → supervision → mega-duck → hartung → gameking → epoch
@@ -67,34 +73,40 @@ Look at the Reversi board in the Japanese manual for Epoch’s Game Pocket Compu
 **Editorial note:** The playful title is not a claim that every listed machine directly competed with Game Boy at the same time.
 **Evidence:** epoch:2 epoch:1 tour-14:5
 
-## 15 — Слишком много амбиций / Too much ambition
+## 15 — Слишком много амбиций? / Too much ambition?
 **Route:** gamecom → gamecom → zodiac → gizmondo → gizmondo → n-gage
 
-### 1. gamecom — Сенсор раньше моды / Touch before it was fashionable
-Tiger Game.com сочетала сменные игры с сенсорным экраном в 1997 году. Это не гарантировало мгновенно удобного управления или привлекательной графики. Технологию надо было ещё превратить в убедительный игровой опыт.
-Tiger Game.com combined interchangeable games and a touchscreen in 1997. That did not automatically guarantee comfortable controls or attractive graphics. The technology still had to become a convincing gaming experience.
+### 1. gamecom — Нажмите F, чтобы найти Фрэнки / F for Frankie
+Зачем игровой приставке телефонная книжка? В 1999 году обозреватель Дэвид Лекшн предложил хранить в Game.com номера друзей, с которыми играешь. Заглянем на страницу 13 инструкции Tiger. В списке Алан, Барри, Фрэнки и Роджер. Коснитесь стилусом буквы F на маленькой экранной клавиатуре, и Фрэнки окажется в самой верхней строке.
+What would you do with a phone book on a games console? In 1999 David Lection suggested keeping the numbers of your gaming friends on the Game.com. Let’s try the example on page 13 of Tiger’s manual. The list reads Alan, Barry, Frankie and Roger. Touch F on the little keyboard with the pen and Frankie moves to the top of the screen.
+**Evidence:** tour-15:1 gamecom:2
 
-### 2. gamecom — Известное имя в новом масштабе / A famous name at a new scale
-В каталоге Game.com встречались известные игровые серии. Однако адаптация под монохромный экран и ограниченное железо меняла их характер. Лицензия на популярную игру не заменяет подходящего для устройства дизайна.
-Game.com's catalogue included familiar game franchises. Adapting them to a monochrome display and limited hardware changed their character. A famous game licence cannot replace design suited to the device.
+### 2. gamecom — Лента для Леона / A ribbon for Leon
+В Resident Evil 2 на той же приставке стилус мог выручить начинающего полицейского. Нашли в Раккун-Сити что-то непонятное? Нажмите D, чтобы посмотреть, что у Леона с собой. Коснитесь CHECK, и появится описание предмета. Ленту для пишущей машинки приберегите, пока не найдёте саму машинку. На каждое сохранение уходит одна лента. В памяти есть место только для одной записи.
+In Resident Evil 2 on the same machine, that pen could help a rookie policeman. Found something strange in Raccoon City? Press D to see what Leon is carrying. Tap CHECK for a description. Hang on to a typewriter ribbon until you find a typewriter. Each save uses up one ribbon. There’s only room for one saved game.
 **Play:** a matching local Game.com game; examine legibility and touch interaction.
+**Evidence:** tour-15:2
 
-### 3. zodiac — Между двумя полками / Between two shelves
-Zodiac объединила Palm OS, игровые кнопки и мультимедийные возможности. Она могла заинтересовать и владельца КПК, и покупателя портативки. Но универсальность усложняет ответ на вопрос, зачем именно человеку нужно это устройство.
-Zodiac combined Palm OS, gaming controls and multimedia capabilities. It could appeal to a PDA owner or a handheld buyer. Versatility, however, complicates the question of exactly why someone needs the device.
+### 3. zodiac — Четыре дела для четырёх кнопок / Four buttons for four jobs
+В 2003 году Джули готовила для сайта The Gadgeteer обзор Tapwave Zodiac и нашла занятие для всех четырёх игровых кнопок справа. На одну назначила контакты, на вторую календарь, на третью блокнот, на четвёртую список дел. Вскоре выяснилось, что так можно открыть программы только с главного экрана. Внутри приложения верхняя и нижняя кнопки листали страницы.
+When Julie reviewed the Tapwave Zodiac for The Gadgeteer in 2003, she found a use for all four game buttons on the right. One for her contacts, one for the calendar, one for notes, one for her to-do list. There was a catch. Those shortcuts worked only from the home screen. Inside an application the top and bottom buttons turned pages.
 **Play:** a local Zodiac-native game; compare the hardware with Palm III.
+**Evidence:** zodiac:1
 
-### 4. gizmondo — Игры, связь и местоположение / Games, communication and location
-Gizmondo стремилась соединить игровую систему с мультимедиа, мобильной связью и GPS. В середине 2000-х это выглядело как один из возможных путей развития портативок. Успех зависел не от одного списка характеристик.
-Gizmondo aimed to combine a game system with multimedia, mobile communication and GPS. In the mid-2000s this looked like one possible direction for handhelds. Success depended on more than a feature list.
+### 4. gizmondo — Чья это улица? / Who owns your street?
+В стокгольмской Indie Studios придумали, как с помощью приёмника GPS в Gizmondo перенести в игру ваш собственный квартал. В Colors предстояло сколотить команду друзей и защищать свою территорию от других игроков. В январе 2005 года на выставке CES в Лас-Вегасе Фрэнк Чифальди обнаружил, что эта часть игры не работает. Зато по вымышленному городу можно было погулять. Кое-где двери оказались нарисованными.
+In Stockholm, Indie Studios wanted the Gizmondo’s GPS receiver to put your own neighbourhood into a game. In Colors you’d form a crew with friends and defend real territory against other players. At the CES trade show in Las Vegas in January 2005, Frank Cifaldi found that part wasn’t working. He could explore a fictional city. Some doors were just pictures.
+**Evidence:** tour-15:3 tour-15:4
 
-### 5. gizmondo — Что остаётся после компании / What remains after the company
-Когда бизнес вокруг платформы рушится, её устройства не перестают быть историей. Игры, коробки, демонстрации и документация рассказывают о намерениях разработчиков. Архив помогает увидеть устройство без обещаний рекламной кампании.
-When the business around a platform collapses, its devices do not cease to be history. Games, boxes, demonstrations and documentation tell us about developers' intentions. An archive lets us see the device apart from its advertising promises.
+### 5. gizmondo — Сейф в Кримсон-Сити / A safe in Crimson City
+В феврале 2006 года началась ликвидация компании Gizmondo Europe. Игра Colors в магазины так и не попала. А в 2021 году вышел обзор Роберто Родригеса. В его версии игры у Кримсон-Сити семь районов, от Чайна-тауна до Маленькой Италии. На одном из заданий Родригес отправился в ювелирный магазин, чтобы взорвать сейф. Передвигаться по городу пришлось пешком.
+Gizmondo Europe went into liquidation in February 2006. Colors never reached the shops. Yet in 2021 Roberto Rodriguez published a review. In the version he played, Crimson City had seven districts, from Chinatown to Little Italy. One mission took him to a jewellery shop to blow open a safe. He had to get around town on foot.
+**Evidence:** gizmondo:13 tour-15:5
 
-### 6. n-gage — Успех не измеряется только новизной / Success is not measured only by novelty
-Сравните Game.com, Zodiac, Gizmondo и N-Gage. У каждой были оригинальные возможности, но для игрового рынка нужны также каталог, удобство, поддержка разработчиков и понятная цена. Изобретение и жизнеспособная экосистема — разные достижения.
-Compare Game.com, Zodiac, Gizmondo and N-Gage. Each had distinctive capabilities, but a game market also needs a catalogue, convenience, developer support and an intelligible price. An invention and a sustainable ecosystem are different achievements.
+### 6. n-gage — Мобильный Джона / John’s mobile
+Вернёмся к телефонной книжке. В 2003 году Тони Смит перенёс на Nokia N-Gage по Bluetooth почти 300 контактов. Как и на Game.com, можно было перейти к нужной букве. А для 25 номеров ещё и записать по фразе. В инструкции Nokia примером служит «Мобильный Джона». Включите голосовой набор и повторите фразу, и N-Gage воспроизведёт запись, покажет номер и через полторы секунды наберёт его.
+Back to the phone book. In 2003 Tony Smith transferred nearly 300 contacts to a Nokia N-Gage over Bluetooth. As on the Game.com, you could jump to a letter. For up to 25 numbers you could also record a phrase. Nokia’s example was “John’s mobile”. Repeat it in voice dialling mode and the N-Gage would play your recording, show the number and dial a second and a half later.
+**Evidence:** n-gage:4 tour-15:6 gamecom:2
 
 ## 16 — Война мобильных операционных систем / The mobile operating system wars
 **Route:** palm-webos → bb10 → bada → tizen → maemo, meego, sailfish → wp7

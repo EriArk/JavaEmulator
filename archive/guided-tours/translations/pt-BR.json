@@ -18,9 +18,9 @@
     "tour-10": "Experimentos europeus",
     "tour-11": "O sonho americano de bolso",
     "tour-12": "Quanto custa mais um jogo?",
-    "tour-13": "Celular ou videogame portátil?",
+    "tour-13": "Celular ou videogame?",
     "tour-14": "Quem podia superar o Game Boy?",
-    "tour-15": "Ambição demais",
+    "tour-15": "Ambição demais?",
     "tour-16": "A guerra dos sistemas operacionais móveis",
     "tour-17": "Liberdade no bolso",
     "tour-18": "Além da música",
@@ -333,28 +333,28 @@
       "narration": "No México, em 2010, dava para entrar numa loja Extra e comprar créditos para o Zeebo. Cada peso valia dez créditos. Os jogos custavam o equivalente a 70 a 200 pesos. Os mesmos créditos compravam tempo de navegação na internet. Em casa, o console ligado à TV usava o BREW, plataforma da Qualcomm para celulares. O jogo chegava pela rede móvel da Telcel."
     },
     "13-01": {
-      "title": "Uma base para um experimento",
-      "narration": "Antes do N-Gage, a Nokia já tinha um ambiente para software nativo de smartphone, o Symbian permitia que jogos fossem instalados separadamente do firmware. A questão remanescente era como transformar tal telefone em um dispositivo construído em torno de jogos."
+      "title": "Um polegar",
+      "narration": "O jornalista Tony Smith costumava digitar mensagens de texto com um polegar. No Nokia 6600 ele tentava sentir os espaços entre as teclas. Na tela, um nome ou um número geralmente cabia numa linha só. Smith já conhecia aqueles 176 por 208 pixels, os menus da Series 60 e o sistema Symbian. Ele já tinha testado o N-Gage."
     },
     "13-02": {
-      "title": "Um cartão de memória em vez de um download casual",
-      "narration": "Em 2003, o primeiro N-Gage chegou com controles de jogos e jogos comerciais no MMC. Um sistema móvel familiar assumiu o caráter de um console, e os desenvolvedores puderam direcionar uma configuração de hardware mais definida."
+      "title": "O botão que faltava",
+      "narration": "Agora ponha um polegar de cada lado da tela. No primeiro N-Gage, repare nos botões ao lado do direcional. Um abria o tocador de música, outro o rádio e o terceiro a lista de aplicativos. Ali ainda era preciso achar o ícone do jogo do cartão. Em dezembro de 2003, Smith sugeriu reservar um botão para abrir o jogo direto."
     },
     "13-03": {
-      "title": "Corrigindo o caso",
-      "narration": "O arranjo de troca de cartões do modelo original e a posição do fone de ouvido atraíram uma discussão considerável. O N-Gage QD revisou a ergonomia, incluindo o acesso ao cartão de memória."
+      "title": "Uma ligação como antigamente",
+      "narration": "Em abril de 2004, a Nokia prometeu justamente isso. Bastaria apertar um botão para começar a jogar no N-Gage QD. Os cartões antigos continuavam funcionando. Dava para trocá-los sem tirar a bateria nem desligar o aparelho. Nas ligações, já não era preciso encostar a lateral estreita na orelha. A Nokia tinha mudado o fone e o microfone de lugar."
     },
     "13-04": {
-      "title": "Uma segunda geração sem um caso",
-      "narration": "Mais tarde, a Nokia reviveu o nome N-Gage como um serviço de jogos para smartphones compatíveis. A posse de um console dedicado não era mais essencial, o nome permaneceu, mas a entrega e o hardware alvo mudaram."
+      "title": "Sexto de novo",
+      "narration": "Em abril de 2008, N-Gage já era um serviço de download de jogos para celulares como o N81 e o N95. Stuart Dredge, da Pocket Gamer, vivia chegando em sexto no Asphalt 3. Até que descobriu como derrapar para ganhar mais nitro. Com a tela na horizontal e sem usar o teclado numérico, aperte duas vezes para a esquerda ou a direita ao entrar na curva."
     },
     "13-05": {
-      "title": "Um console de outro computador de bolso",
-      "narration": "A Tapwave escolheu o Palm OS ao invés de um sistema operacional de telefone e também adicionou controles de jogos dedicados.Duas empresas estavam fazendo uma pergunta semelhante: poderia um sistema operativo existente tornar-se a base de um console especializado?"
+      "title": "O celular no outro bolso",
+      "narration": "Voltemos a 2004. No Tapwave Zodiac, Tony Smith encontrou um lugar confortável para cada polegar. Um controle analógico à esquerda e quatro botões coloridos à direita. O console rodava Palm OS e vinha até com um aplicativo de SMS. Para usá-lo, era preciso conectar um celular à parte por Bluetooth, por exemplo um Nokia 6310i."
     },
     "13-06": {
-      "title": "Nenhum único caso ganhou",
-      "narration": "O telefone moderno tornou-se uma plataforma de jogos de mercado em massa sem botões físicos obrigatórios ou um caso dedicado.N-Gage é importante além de sua experiência comercial: ele explorou a interseção de software móvel, catálogos de jogos e comunicação no início."
+      "title": "Três jeitos de fazer a curva",
+      "narration": "Em setembro de 2008, Stuart Dredge estava de volta à pista, agora no Asphalt 4 para iPhone. Podia tocar no lado esquerdo ou direito da tela, girar um volante desenhado nela ou inclinar o celular. Achou a última opção a mais divertida. Para testar as três, era preciso achar um botão no alto da tela em plena corrida."
     },
     "14-01": {
       "title": "Dez libras a menos",
@@ -381,28 +381,28 @@
       "narration": "Repare no tabuleiro de Reversi no manual japonês do Game Pocket Computer da Epoch. Ao lado das casas aparecem os dois placares e o nível do computador como adversário. Você pode escolher entre cinco níveis e até voltar uma jogada. Era um dos quatro cartuchos à venda em setembro de 1984. O Game Boy chegou às lojas japonesas em 21 de abril de 1989."
     },
     "15-01": {
-      "title": "Toque antes que estivesse na moda",
-      "narration": "Em 1997, a Tiger Game.com combinou jogos intercambiáveis e uma tela sensível ao toque, o que não garantia automaticamente controles confortáveis ou gráficos atraentes. A tecnologia ainda precisava se tornar uma experiência de jogo convincente."
+      "title": "F de Frankie",
+      "narration": "Para que serve uma agenda telefônica num videogame? Em 1999, David Lection sugeriu guardar no Game.com os números dos amigos com quem você jogava. Vamos experimentar com o exemplo da página 13 do manual da Tiger. Na lista estão Alan, Barry, Frankie e Roger. Toque com a caneta na letra F do teclado na tela e Frankie vai para a primeira linha."
     },
     "15-02": {
-      "title": "Um nome famoso em uma nova escala",
-      "narration": "O catálogo da Game.com incluía franquia de jogos conhecidos, mas a adaptação para uma tela monocromática e hardware limitado mudou seu caráter. Uma licença de jogo famosa não pode substituir o design adequado ao dispositivo."
+      "title": "Uma fita para Leon",
+      "narration": "Em Resident Evil 2 para o mesmo aparelho, a caneta podia ajudar um policial novato. Encontrou algo estranho em Raccoon City? Aperte D para ver o que Leon está carregando. Toque em CHECK para ler a descrição do objeto. Se for uma fita de máquina de escrever, guarde até encontrar a máquina. Cada vez que você salva o jogo, gasta uma fita. Só há espaço para uma partida salva."
     },
     "15-03": {
-      "title": "Entre duas prateleiras",
-      "narration": "O Zodiac combinava o Palm OS, controles de jogos e recursos multimídia. Ele poderia atrair um proprietário de PDA ou um comprador de handheld. Versatilidade, no entanto, complica a questão de exatamente por que alguém precisa do dispositivo."
+      "title": "Quatro tarefas para quatro botões",
+      "narration": "Em 2003, ao testar o Tapwave Zodiac para o site The Gadgeteer, Julie encontrou uma função para cada um dos quatro botões de jogo à direita. Um para os contatos, um para o calendário, um para as anotações e outro para a lista de tarefas. Havia um problema. Os atalhos só funcionavam na tela inicial. Dentro de um aplicativo, os botões de cima e de baixo viravam as páginas."
     },
     "15-04": {
-      "title": "Jogos, comunicação e localização",
-      "narration": "O objetivo da Gizmondo era combinar um sistema de jogos com multimídia, comunicação móvel e GPS. Em meados da década de 2000, isso parecia uma direção possível para os dispositivos portáteis, mas o sucesso dependia de mais do que uma lista de recursos."
+      "title": "De quem é a sua rua?",
+      "narration": "Em Estocolmo, a Indie Studios queria levar o seu bairro para dentro de um jogo com a ajuda do GPS do Gizmondo. Em Colors você formaria uma equipe com amigos para defender seu território contra outros jogadores. Na feira CES em Las Vegas, em janeiro de 2005, Frank Cifaldi descobriu que essa parte ainda não funcionava. Deu para passear por uma cidade fictícia. Algumas portas eram só desenhos."
     },
     "15-05": {
-      "title": "O que resta depois da empresa",
-      "narration": "Quando o negócio em torno de uma plataforma cai, seus dispositivos não deixam de ser história. Jogos, caixas, demonstrações e documentação nos dizem sobre as intenções dos desenvolvedores.Um arquivo nos permite ver o dispositivo além de suas promessas publicitárias."
+      "title": "Um cofre em Crimson City",
+      "narration": "Em fevereiro de 2006 começou a liquidação da Gizmondo Europe. Colors nunca chegou às lojas. Mesmo assim, em 2021 Roberto Rodriguez publicou uma análise. Na versão que ele jogou, Crimson City tinha sete bairros, entre eles Chinatown e Little Italy. Uma missão o levou a uma joalheria para explodir um cofre. O jeito era andar pela cidade a pé."
     },
     "15-06": {
-      "title": "O sucesso não é medido apenas pela novidade",
-      "narration": "Compare Game.com, Zodiac, Gizmondo e N-Gage. Cada um tinha capacidades distintas, mas um mercado de jogos também precisa de um catálogo, conveniência, suporte ao desenvolvedor e um preço inteligível. Uma invenção e um ecossistema sustentável são conquistas diferentes."
+      "title": "O celular do John",
+      "narration": "De volta à agenda. Em 2003, Tony Smith transferiu quase 300 contatos para um Nokia N-Gage por Bluetooth. Como no Game.com, dava para ir direto a uma letra. Para até 25 números, você também podia gravar uma frase. A frase no exemplo da Nokia era “celular do John”. Ao repetir a frase com a discagem por voz ativada, o N-Gage reproduzia a gravação, mostrava o número e discava um segundo e meio depois."
     },
     "16-01": {
       "title": "Dicas de um celular rival",
@@ -645,28 +645,28 @@
       "narration": "Em julho de 2008, dava para comprar um jogo na App Store da Apple pelo próprio iPhone. A cobrança ia para a conta do iTunes e a loja avisava quando saía uma atualização. Lembra como instalamos Space Trader? Ainda era possível escolher um jogo pelo iTunes no computador e passá-lo para o celular por um cabo USB."
     },
     "26-01": {
-      "title": "Enviando um arquivo pelo ar",
-      "narration": "As portas de infravermelho ajudavam os proprietários de alguns PDAs a trocar pequenos arquivos. Os dispositivos precisavam ser posicionados próximos uns dos outros e orientados corretamente.A comunicação era quase tão visível quanto entregar um cartucho a alguém."
+      "title": "Aponte uma porta para a outra",
+      "narration": "Primeiro vamos enviar um programa a um amigo por infravermelho. No Palm III, escolha Beam no menu App. Um cadeado ao lado do nome indica que o programa não pode ser enviado. Escolha outro e alinhe as portas dos dois aparelhos, a uma distância de dez centímetros a um metro. Deixe o caminho livre. Agora é a vez do seu amigo. É só tocar em Yes para aceitar."
     },
     "26-02": {
-      "title": "Um dispositivo encontra seus vizinhos",
-      "narration": "O Cybiko foi construído em torno da comunicação com outros proprietários por rádio, apresentando jogos e mensagens como parte de um ambiente social de bolso. Não havia necessidade de permanecer ao lado de um computador em casa."
+      "title": "Meu amigo recusou?",
+      "narration": "No Cybiko, a tecla F3 mostrava quem estava ao alcance do rádio. No gerenciador de arquivos, você podia escolher um jogo, selecionar Upload e procurar um amigo na lista. Se ele aceitasse, aparecia uma barra de progresso. E se a memória do aparelho dele estivesse cheia? Quem enviava recebia um aviso de que a transferência tinha sido recusada. Só o amigo ficava sabendo que faltava espaço."
     },
     "26-03": {
-      "title": "Dois telefones, um jogo",
-      "narration": "Alguns jogos Java ME usavam Bluetooth para multijogador local, os jogadores precisavam de telefones compatíveis e versões do jogo. Conexões diretas permitiam jogos próximos sem dependência constante de um servidor de internet."
+      "title": "Uma mesa para quatro",
+      "narration": "Chegamos ao Bluetooth. A especificação JSR 82 descrevia como localizar outros aparelhos e seus serviços com Java. Veja o jogo de cartas brasileiro miniTruco 3.17 para Java ME. Nos celulares compatíveis, um jogador escolhia Criar Jogo. Os outros entravam em Procurar Jogo. A partida era em duas duplas, e o celular assumia os lugares vagos. A versão Light não tinha modo multijogador."
     },
     "26-04": {
-      "title": "Um console que também é um telefone",
-      "narration": "Alguns jogos suportavam conexões entre dispositivos. O que importava não era apenas a tecnologia de rádio, mas as regras pelas quais os jogadores interagiam."
+      "title": "Quatro na pista",
+      "narration": "Em SSX Out of Bounds, até quatro jogadores podiam disputar uma corrida de snowboard por Bluetooth. Cada um precisava da sua cópia do jogo para o Nokia N-Gage. O primeiro definia as opções e os demais entravam na partida. Fique de olho na barra de impulso. Uma boa manobra na descida pode ajudar você a ultrapassar um adversário. O manual avisava que nesse modo o progresso não era salvo."
     },
     "26-05": {
-      "title": "Competição à distância",
-      "narration": "Uma conexão local e um serviço central são coisas diferentes: o desaparecimento do serviço central pode remover parte da funcionalidade de um jogo, mas o N-Gage oferece uma conexão de rede que pode ser usada em qualquer lugar do mundo."
+      "title": "O adversário já foi para casa",
+      "narration": "Vamos deixar o mesmo cartão de jogo no aparelho. Ao selecionar N-Gage Arena, o celular precisava de uma conexão de dados móveis por GPRS. No modo Shadow Racing, você podia seguir a sombra de alguém que já tinha enviado a gravação da própria descida. As corridas podiam acontecer com horas de diferença. Bons resultados na pista também davam direito a baixar pranchas e roupas especiais pela Arena."
     },
     "26-06": {
-      "title": "Por que preservar um jogo sozinho não é suficiente",
-      "narration": "O Sidekick e outros dispositivos conectados nos lembram que parte da experiência existe fora de um arquivo de programa. A preservação de um jogo ainda pode deixar sua comunidade ou servidor perdidos.Documentar o comportamento de rede ajuda a manter uma compreensão de como ele funcionou."
+      "title": "Uma resposta que dava para ouvir",
+      "narration": "Para encerrar, um pouco de música. No celular Sidekick, o aplicativo Kick Drum permitia montar uma batida em seis faixas e mandar por e-mail para um amigo. Ele podia alterar a batida e mandar de volta. Quando a T-Mobile anunciou o fim do serviço de dados da Danger após 31 de maio de 2011, ofereceu uma ferramenta para exportar contatos, fotos e notas. Para ouvir o trabalho da dupla, vale guardar as duas gravações junto com o aplicativo."
     },
     "27-01": {
       "title": "Um mundo feito de pequenos quadrados",

@@ -1,0 +1,133 @@
+{
+  "id": "tour-26",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "26-01": {
+      "sources": [
+        "palm-os:1"
+      ],
+      "supports": "Palm III handbook, pp. 133–134, App and Beam commands, locked applications, line of sight, recommended separation and the recipient’s confirmation. Applies to Palm III infrared."
+    },
+    "26-02": {
+      "sources": [
+        "cybiko:1",
+        "cybiko:4"
+      ],
+      "supports": "Classic manual, pp. 6, 39–40, for F3, game files, Upload, CyFriend, progress after approval and the distinct texts shown to sender and recipient when space runs out. The Strong confirms two-way radio."
+    },
+    "26-03": {
+      "sources": [
+        "tour-26:1",
+        "tour-26:2"
+      ],
+      "supports": "JSR 82 for Bluetooth device and service discovery in Java. Chester’s updated Brazilian instructions for full and Light miniTruco, Portuguese menu labels, host, guests and computer-controlled seats. The phone must support this mode."
+    },
+    "26-04": {
+      "sources": [
+        "tour-26:3"
+      ],
+      "supports": "SSX Out of Bounds manual, pp. 3, 10 and 12. Local rules and race boost. The warning about losing progress is expressly confined to Bluetooth multiplayer."
+    },
+    "26-05": {
+      "sources": [
+        "tour-26:3",
+        "n-gage:5"
+      ],
+      "supports": "SSX Out of Bounds manual, pp. 11 and 16. Shadow Racing used an earlier run via Arena and GPRS. Nokia explains shadows and their remote purpose. No claim of uploading a Bluetooth match or of present service availability."
+    },
+    "26-06": {
+      "sources": [
+        "danger:2",
+        "danger:5"
+      ],
+      "supports": "Larva Labs on exchanging beats in Kick Drum and the carrier’s end date and export options for Danger data. This is a personal example of shared activity, not a claim that email itself vanished, recordings could be exported with this tool or all software stopped working.",
+      "earlierLeads": [
+        "**Additional source:** https://jcp.org/en/jsr/detail?id=82"
+      ]
+    }
+  },
+  "thread": "Keep the invitation in the title. Follow what crosses each link, from an application through a nearby card table to live and recorded snowboarding on the very same N-Gage card. End with an exchange whose participants matter as much as the file.",
+  "limits": [
+    "The date of Chester’s original post is separate from later changes to the page. Portuguese and English notes disagree on when version 3.17 appeared. The author’s full and Light descriptors both say 3.17.00. No release date, compatibility with the display’s Nokia 6230, a working link between emulators or licensing claim is inferred. The SSX manual bears a 2004 copyright. Its instructions describe the historical service, not a test of current access."
+  ],
+  "references": [
+    {
+      "url": "https://jcp.org/en/jsr/detail?id=82",
+      "type": "primary",
+      "language": "en",
+      "date": "2002-03-22",
+      "by": "Java Community Process",
+      "title": "JSR 82: Java APIs for Bluetooth",
+      "locator": "First Final Release and original proposal, section 2.5",
+      "supports": "Java interfaces for Bluetooth, including discovery of other devices and the services they offer.",
+      "topics": {
+        "en": "Finding a Bluetooth service",
+        "ru": "Поиск служб Bluetooth",
+        "es": "Búsqueda de servicios Bluetooth",
+        "pt-BR": "Busca de serviços Bluetooth",
+        "fr": "Recherche de services Bluetooth",
+        "de": "Bluetooth-Dienste finden",
+        "ja": "Bluetoothのサービスを探す",
+        "zh-CN": "查找蓝牙服务",
+        "ar": "البحث عن خدمات بلوتوث",
+        "he": "חיפוש שירותי Bluetooth"
+      }
+    },
+    {
+      "url": "https://chester.me/archives/2006/01/mt/",
+      "type": "developer",
+      "language": "pt-BR",
+      "date": "2006-01-11",
+      "by": "Chester",
+      "title": "miniTruco: Jogo para celulares Java ME grátis e multiplayer (Bluetooth/GPRS/3G).",
+      "locator": "Updated download section for 3.17 and Instruções, particularly Para jogar via Bluetooth",
+      "supports": "Light omits multiplayer. The full game uses Criar Jogo and Procurar Jogo on compatible phones. Two pairs, free places controlled by the game, Internet in a different menu.",
+      "topics": {
+        "en": "A table for four in miniTruco",
+        "ru": "Стол на четверых в miniTruco",
+        "es": "Mesa para cuatro en miniTruco",
+        "pt-BR": "Uma mesa para quatro no miniTruco",
+        "fr": "Une table pour quatre dans miniTruco",
+        "de": "Ein Tisch für vier in miniTruco",
+        "ja": "miniTrucoの4人卓",
+        "zh-CN": "miniTruco 的四人牌桌",
+        "ar": "طاولة لأربعة في miniTruco",
+        "he": "שולחן לארבעה ב־miniTruco"
+      }
+    },
+    {
+      "url": "https://allaboutsymbian.com/images/ngage/manuals/User%20Manual%20SSX.pdf#page=14",
+      "type": "manual",
+      "language": "en",
+      "date": "2004",
+      "by": "Nokia and Electronic Arts",
+      "title": "SSX Out of Bounds for N-Gage, part 9233175, issue 01",
+      "locator": "pp. 3–4, 10–12 and 16, Multiplayer Mode, N-Gage Arena, Tricks and Arena Instructions",
+      "supports": "Bluetooth for up to four, one game per player, host settings, no saved progress in this mode, tricks for speed, previously saved race, Shadow Racing, boards and outfits, GPRS required.",
+      "topics": {
+        "en": "Two ways to race in SSX Out of Bounds",
+        "ru": "Два способа состязаться в SSX Out of Bounds",
+        "es": "Dos formas de competir en SSX Out of Bounds",
+        "pt-BR": "Duas formas de competir em SSX Out of Bounds",
+        "fr": "Deux façons de courir dans SSX Out of Bounds",
+        "de": "Zwei Arten von Rennen in SSX Out of Bounds",
+        "ja": "SSX Out of Boundsで対戦する2つの方法",
+        "zh-CN": "SSX Out of Bounds 的两种竞赛方式",
+        "ar": "طريقتان للتسابق في SSX Out of Bounds",
+        "he": "שתי דרכים להתחרות ב־SSX Out of Bounds"
+      }
+    }
+  ]
+}

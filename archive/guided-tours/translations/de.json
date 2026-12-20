@@ -20,7 +20,7 @@
     "tour-12": "Was kostet ein weiteres Spiel?",
     "tour-13": "Telefon oder Spielkonsole?",
     "tour-14": "Wer konnte den Game Boy schlagen?",
-    "tour-15": "Zu viel Ehrgeiz",
+    "tour-15": "Zu viel Ehrgeiz?",
     "tour-16": "Der Kampf der mobilen Betriebssysteme",
     "tour-17": "Freiheit im Taschenformat",
     "tour-18": "Mehr als Musik",
@@ -333,28 +333,28 @@
       "narration": "In Mexiko konntest du 2010 in einer Extra-Filiale Guthaben für den Zeebo kaufen. Für einen Peso gab es zehn Einheiten. Spiele kosteten umgerechnet 70 bis 200 Pesos. Auch Zeit zum Surfen ließ sich damit bezahlen. Zu Hause lief auf der Konsole am Fernseher BREW, die Handyplattform von Qualcomm. Das Spiel kam über das Mobilfunknetz von Telcel."
     },
     "13-01": {
-      "title": "Eine Grundlage für ein Experiment",
-      "narration": "Vor N-Gage hatte Nokia bereits eine Umgebung für native Smartphone-Software: Symbian erlaubte es, Spiele unabhängig von der Firmware zu installieren. Die Frage blieb, wie man ein solches Telefon in ein Gerät mit Spielen verwandeln kann."
+      "title": "Ein Daumen",
+      "narration": "Der Journalist Tony Smith tippte seine SMS mit einem Daumen. Auf dem Nokia 6600 suchte er vergebens nach fühlbaren Lücken zwischen den Tasten. Auf dem Display hatten ein Name oder eine Nummer meist in einer Zeile Platz. Die 176 mal 208 Pixel, die Menüs der Series 60 und das Betriebssystem Symbian kannte Smith schon. Er hatte zuvor das N-Gage ausprobiert."
     },
     "13-02": {
-      "title": "Eine Speicherkarte statt eines gelegentliches Downloads",
-      "narration": "2003 erschien das erste N-Gage mit Gaming-Steuerung und kommerziellen Spielen auf MMC. Ein vertrautes mobiles System nahm den Charakter einer Konsole an, Entwickler konnten eine definiertere Hardware-Konfiguration anstreben."
+      "title": "Eine Taste fehlt",
+      "narration": "Leg nun je einen Daumen links und rechts neben das Display. Schau beim ersten N-Gage neben das Steuerkreuz. Eine Taste öffnete den Musikspieler, die nächste das Radio und die dritte die Programmliste. Dort musste man noch das Symbol für das Spiel auf der Karte suchen. Im Dezember 2003 schlug Smith vor, mit einer der Tasten direkt das Spiel zu starten."
     },
     "13-03": {
-      "title": "Befestigung des Gehäuses",
-      "narration": "Die Anordnung des Kartenwechsels und die Position des Ohrhörers des ursprünglichen Modells sorgten für erhebliche Diskussionen. Die N-Gage QD überarbeitete die Ergonomie, einschließlich des Zugangs zur Speicherkarte. Die Bequemlichkeit in einer Taschenmaschine kann wichtiger sein als eine andere technische Verbesserung."
+      "title": "Telefonieren wie früher",
+      "narration": "Im April 2004 versprach Nokia genau das. Beim N-Gage QD würde ein Tastendruck zum Spielen reichen. Die alten Spielkarten funktionierten weiterhin. Man konnte sie wechseln, ohne den Akku herauszunehmen oder das Gerät auch nur auszuschalten. Zum Telefonieren musste man sich die schmale Kante nicht mehr ans Ohr halten. Nokia hatte Hörmuschel und Mikrofon versetzt."
     },
     "13-04": {
-      "title": "Eine zweite Generation ohne ein Gehäuse",
-      "narration": "Später erneuerte Nokia den Namen N-Gage als Spieleservice für kompatible Smartphones, wobei der Besitz einer dedizierten Konsole nicht mehr notwendig war. Der Name blieb erhalten, die Lieferung und Zielhardware änderten sich."
+      "title": "Schon wieder Sechster",
+      "narration": "Im April 2008 war N-Gage ein Dienst zum Herunterladen von Spielen für Handys wie das N81 und das N95. Stuart Dredge von Pocket Gamer landete bei Asphalt 3 ständig auf dem sechsten Platz. Dann fand er heraus, wie er beim Driften Nitro sammeln konnte. Im Querformat ohne Zifferntasten drückst du am Kurveneingang zweimal nach links oder rechts."
     },
     "13-05": {
-      "title": "Eine Konsole von einem anderen Pocket-Computer",
-      "narration": "Tapwave wählte Palm OS anstelle eines Handy-Betriebssystems und fügte auch dedizierte Gaming-Steuerungen hinzu.Zwei Unternehmen stellten eine ähnliche Frage: Könnte ein bestehendes Betriebssystem die Grundlage für eine spezialisierte Konsole werden?"
+      "title": "Das Handy in der anderen Tasche",
+      "narration": "Zurück ins Jahr 2004. Beim Tapwave Zodiac hatte Tony Smith für beide Daumen einen bequemen Platz gefunden. Links ein Analogstick, rechts vier bunte Tasten. Auf der Konsole lief Palm OS, sogar ein Programm für SMS war dabei. Dafür verband man sie über Bluetooth mit einem separaten Handy, etwa einem Nokia 6310i."
     },
     "13-06": {
-      "title": "Kein einziger Fall gewonnen",
-      "narration": "Das moderne Handy wurde zu einer Massenmarkt-Spielplattform ohne obligatorische physische Tasten oder ein spezielles Gehäuse.N-Gage ist über sein kommerzielles Experiment hinaus wichtig: Es erforschte frühzeitig die Schnittstelle zwischen mobiler Software, Spielekatalogen und Kommunikation."
+      "title": "Dreimal lenken",
+      "narration": "Im September 2008 ging Stuart Dredge wieder an den Start, diesmal bei Asphalt 4 auf dem iPhone. Er konnte das Display links oder rechts antippen, ein eingeblendetes Lenkrad drehen oder das Telefon neigen. Letzteres machte ihm am meisten Spaß. Um alle drei Varianten auszuprobieren, musste man mitten im Rennen eine Schaltfläche am oberen Bildschirmrand finden."
     },
     "14-01": {
       "title": "Zehn Pfund günstiger",
@@ -381,28 +381,28 @@
       "narration": "Schau dir das Reversi-Brett in der japanischen Anleitung zu Epochs Game Pocket Computer an. Neben den Feldern stehen beide Punktzahlen und die Spielstärke des Computers. Du kannst aus fünf Stufen wählen und sogar einen Zug zurücknehmen. Reversi gehörte zu den vier Spielmodulen, die im September 1984 in den Handel kamen. Den Game Boy gab es in Japan ab dem 21. April 1989."
     },
     "15-01": {
-      "title": "Berührung, bevor es in Mode war",
-      "narration": "Tiger Game.com kombinierte 1997 austauschbare Spiele und einen Touchscreen. Das garantierte nicht automatisch komfortable Steuerung oder attraktive Grafik, die Technologie musste noch zu einem überzeugenden Spielerlebnis werden."
+      "title": "F wie Frankie",
+      "narration": "Wozu braucht eine Spielkonsole ein Telefonbuch? 1999 schlug David Lection vor, auf dem Game.com die Nummern seiner Mitspieler zu speichern. Probieren wir es mit dem Beispiel auf Seite 13 von Tigers Anleitung. In der Liste stehen Alan, Barry, Frankie und Roger. Tipp mit dem Stift auf das F der kleinen Bildschirmtastatur und Frankie rückt in die oberste Zeile."
     },
     "15-02": {
-      "title": "Ein berühmter Name in neuem Maßstab",
-      "narration": "Der Katalog von Game.com enthielt bekannte Spiele, die durch die Anpassung an ein Monochrom-Display und eine begrenzte Hardware ihren Charakter veränderten. Eine berühmte Spielelizenz kann das Design nicht ersetzen, das auf das Gerät abgestimmt ist."
+      "title": "Ein Farbband für Leon",
+      "narration": "In Resident Evil 2 auf derselben Konsole konnte der Stift einem Polizisten an seinem ersten Arbeitstag helfen. Hast du in Raccoon City etwas Merkwürdiges gefunden? Drück D, um zu sehen, was Leon bei sich trägt. Tipp auf CHECK, um die Beschreibung zu lesen. Ein Farbband hebst du am besten auf, bis du eine Schreibmaschine findest. Jedes Speichern kostet ein Farbband. Platz ist nur für einen Spielstand."
     },
     "15-03": {
-      "title": "Zwischen zwei Regalen",
-      "narration": "Das Zodiac vereinte Palm OS, Gaming-Steuerung und Multimedia-Fähigkeiten. Es könnte einen PDA-Besitzer oder einen Handheld-Käufer ansprechen, aber die Vielseitigkeit erschwert die Frage, warum genau jemand das Gerät braucht."
+      "title": "Vier Knöpfe für vier Aufgaben",
+      "narration": "Als Julie 2003 den Tapwave Zodiac für The Gadgeteer testete, fand sie für jede der vier Spieltasten rechts eine Aufgabe. Eine für ihre Kontakte, eine für den Kalender, eine für Notizen und eine für die Aufgabenliste. Die Sache hatte einen Haken. So ließen sich die Programme nur vom Startbildschirm aus öffnen. Innerhalb einer Anwendung blätterte man mit der oberen und der unteren Taste."
     },
     "15-04": {
-      "title": "Spiele, Kommunikation und Lage",
-      "narration": "Das Ziel von Gizmondo war es, ein Spielesystem mit Multimedia, mobiler Kommunikation und GPS zu kombinieren. Mitte der 2000er Jahre schien dies eine mögliche Richtung für Handhelds zu sein, doch der Erfolg hängte von mehr als einer Features-Liste ab."
+      "title": "Wem gehört deine Straße?",
+      "narration": "Mit dem GPS-Empfänger des Gizmondo wollte Indie Studios aus Stockholm dein eigenes Viertel ins Spiel holen. In Colors solltest du mit Freunden euer Revier gegen andere Spieler verteidigen. Auf der Messe CES in Las Vegas stellte Frank Cifaldi im Januar 2005 fest, dass dieser Teil noch nicht funktionierte. Er konnte aber eine erfundene Stadt erkunden. Manche Türen waren nur aufgemalt."
     },
     "15-05": {
-      "title": "Was bleibt nach dem Unternehmen",
-      "narration": "Wenn das Geschäft um eine Plattform zusammenbricht, sind ihre Geräte nicht mehr Geschichte. Spiele, Boxen, Demos und Dokumentationen erzählen uns von den Absichten der Entwickler, ein Archiv lässt uns das Gerät jenseits seiner Werbeversprechen sehen."
+      "title": "Ein Tresor in Crimson City",
+      "narration": "Im Februar 2006 begann die Liquidation von Gizmondo Europe. Colors kam nie in den Handel. Trotzdem veröffentlichte Roberto Rodriguez 2021 einen Test. In seiner Fassung des Spiels hatte Crimson City sieben Viertel, darunter Chinatown und Little Italy. Ein Auftrag führte ihn in ein Juweliergeschäft, wo er einen Tresor sprengen sollte. In der Stadt kam er nur zu Fuß voran."
     },
     "15-06": {
-      "title": "Erfolg wird nicht nur an Neuheit gemessen",
-      "narration": "Vergleichen Sie Game.com, Zodiac, Gizmondo und N-Gage. Jeder hatte seine eigenen Fähigkeiten, aber ein Spielemarkt braucht auch einen Katalog, Komfort, Entwickler-Support und einen verständlichen Preis. Eine Erfindung und ein nachhaltiges Ökosystem sind unterschiedliche Errungenschaften."
+      "title": "Johns Handy",
+      "narration": "Zurück zum Telefonbuch. 2003 übertrug Tony Smith per Bluetooth fast 300 Kontakte auf ein Nokia N-Gage. Wie beim Game.com konnte man direkt zu einem Buchstaben springen. Für bis zu 25 Nummern ließ sich auch ein Sprachbefehl aufnehmen. Nokias Beispiel war „Johns Handy“. Wiederholte man die Worte bei aktivierter Sprachwahl, spielte das N-Gage die Aufnahme ab, zeigte die Nummer und wählte sie anderthalb Sekunden später."
     },
     "16-01": {
       "title": "Tipps vom Konkurrenzhandy",
@@ -645,28 +645,28 @@
       "narration": "Im Juli 2008 konntest du direkt auf dem iPhone ein Spiel in Apples App Store kaufen. Der Preis wurde über dein iTunes-Konto abgerechnet. Der Laden meldete sich, wenn ein Update bereitstand. Weißt du noch, wie wir Space Trader installiert haben? Du konntest auch weiterhin ein Spiel am Computer in iTunes aussuchen und per USB-Kabel aufs Telefon übertragen."
     },
     "26-01": {
-      "title": "Senden einer Datei über die Luft",
-      "narration": "Infrarot-Anschlüsse ermöglichten den Besitzern einiger PDAs, kleine Dateien auszutauschen, die Geräte mussten dicht beieinander positioniert und richtig ausgerichtet werden. Die Kommunikation war fast so sichtbar wie das Übergeben einer Patrone."
+      "title": "Richte die Anschlüsse aufeinander aus",
+      "narration": "Schicken wir zuerst einem Freund ein Programm per Infrarot. Wähle beim Palm III im Menü App den Befehl Beam. Ein kleines Schloss bedeutet, dass du das Programm nicht übertragen kannst. Nimm ein anderes und richte die Anschlüsse der beiden Organizer aufeinander aus, mit zehn Zentimetern bis einem Meter Abstand. Dazwischen muss der Weg frei bleiben. Jetzt ist dein Freund dran. Zum Annehmen tippt er auf Yes."
     },
     "26-02": {
-      "title": "Ein Gerät findet seine Nachbarn",
-      "narration": "Cybiko wurde um die Kommunikation mit anderen Besitzern per Funk entwickelt. Es präsentierte Spiele und Messaging als Teile einer sozialen Umgebung im Taschenformat. Es war nicht notwendig, neben einem Heimcomputer zu bleiben."
+      "title": "Hat mein Freund abgelehnt?",
+      "narration": "Beim Cybiko zeigte F3, wer in Funkreichweite war. Im Dateimanager konntest du ein Spiel wählen, auf Upload gehen und einen Freund aus der Liste aussuchen. Nahm er an, erschien ein Fortschrittsbalken. Und wenn sein Speicher voll war? Der Absender sah nur, dass die Übertragung abgelehnt worden war. Den Hinweis auf den fehlenden Platz bekam allein der Freund."
     },
     "26-03": {
-      "title": "Zwei Handys, ein Spiel",
-      "narration": "Einige Java ME-Spiele verwendeten Bluetooth für lokale Multiplayer-Spiel, die Spieler benötigten kompatible Handys und Spielversionen. Direkte Verbindungen ermöglichten das Spielen in der Nähe ohne ständige Abhängigkeit von einem Internet-Server."
+      "title": "Ein Tisch für vier",
+      "narration": "Jetzt kommt Bluetooth. Die Spezifikation JSR 82 beschrieb, wie Java-Programme andere Geräte und deren Dienste finden. Schau dir das brasilianische Kartenspiel miniTruco 3.17 für Java ME an. Auf passenden Handys eröffnete ein Spieler über Criar Jogo eine Partie. Die anderen suchten sie über Procurar Jogo. Gespielt wurde in zwei Paaren. Freie Plätze übernahm das Handy. Der Light-Ausgabe fehlte der Mehrspielermodus."
     },
     "26-04": {
-      "title": "Eine Konsole, die auch ein Telefon ist",
-      "narration": "Die lokalen Funkverbindungen des ersten N-Gage eigneten sich gut für Spiele. Einige Spiele unterstützten Verbindungen zwischen Geräten, aber nicht nur die Funktechnologie war wichtig, sondern auch die Regeln, nach denen die Spieler interagierten."
+      "title": "Zu viert auf der Piste",
+      "narration": "In SSX Out of Bounds konnten bis zu vier Snowboarder über Bluetooth um die Wette fahren. Jeder brauchte sein eigenes Exemplar des Spiels für Nokias N-Gage. Der Erste bestimmte die Einstellungen, die anderen stiegen ein. Achte auf die Boost-Anzeige. Ein guter Trick bei der Abfahrt kann dir zum Überholen verhelfen. Das Handbuch warnte, dass in diesem Modus kein Fortschritt gespeichert wurde."
     },
     "26-05": {
-      "title": "Wettbewerb auf Distanz",
-      "narration": "Eine lokale Verbindung und ein zentraler Dienst sind zwei verschiedene Dinge: Das Verschwinden des zentralen Dienstes kann einen Teil der Funktionalität eines Spiels entfernen, während die lokalen Verbindungen die Funktionalität des Zentraldienstes erweitern können."
+      "title": "Der Gegner ist schon zu Hause",
+      "narration": "Lass dieselbe Spielkarte im Gerät. Für die N-Gage Arena brauchte das Handy eine mobile Datenverbindung über GPRS. Im Modus Shadow Racing konntest du dem Schatten eines Fahrers hinterherjagen, der seine Abfahrt schon hochgeladen hatte. Zwischen euren Rennen konnten Stunden liegen. Mit guten Leistungen auf der Piste verdiente man sich auch das Recht, besondere Boards und Outfits aus der Arena herunterzuladen."
     },
     "26-06": {
-      "title": "Warum die Erhaltung eines Spiels allein nicht ausreicht",
-      "narration": "Sidekick und andere vernetzte Geräte erinnern uns daran, dass ein Teil des Erlebnisses außerhalb einer Programmdatei existiert. Wenn man ein Spiel aufbewahrt, kann es sein, dass die Community oder der Server verloren gehen."
+      "title": "Eine Antwort zum Anhören",
+      "narration": "Zum Schluss etwas Musik. Auf dem Sidekick konntest du mit Kick Drum einen Beat auf sechs Spuren bauen und an einen Freund mailen. Der konnte ihn ändern und zurückschicken. Als T-Mobile das Ende des Datendienstes von Danger nach dem 31. Mai 2011 ankündigte, bot der Betreiber ein Werkzeug zum Export von Kontakten, Fotos und Notizen an. Um heute zu hören, was die beiden Freunde zusammen geschaffen haben, bräuchten wir neben der App beide Aufnahmen."
     },
     "27-01": {
       "title": "Eine Welt aus kleinen Quadraten",

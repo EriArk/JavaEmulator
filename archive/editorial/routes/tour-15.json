@@ -1,0 +1,197 @@
+{
+  "id": "tour-15",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "15-01": {
+      "sources": [
+        "tour-15:1",
+        "gamecom:2"
+      ],
+      "supports": "The Gadgeteer on the phone book’s use. Tiger manual pp. 10–14, list of four sample names on p. 13 and search by first letter on p. 14. F is the guide’s demonstration using the only F in that list."
+    },
+    "15-02": {
+      "sources": [
+        "tour-15:2"
+      ],
+      "supports": "Game.com edition of Resident Evil 2. See pp. 7–8 for opening and inspecting the inventory, p. 10 for the description, pp. 9 and 11 for the ribbon and single save."
+    },
+    "15-03": {
+      "sources": [
+        "zodiac:1"
+      ],
+      "supports": "The Gadgeteer review section on the four directional action buttons. The list of assigned applications appears in Julie’s black text following Judie’s blue italic explanation of the launcher limitation."
+    },
+    "15-04": {
+      "sources": [
+        "tour-15:3",
+        "tour-15:4"
+      ],
+      "supports": "The GPS and teams feature described in 2004 was a proposal. Cifaldi sets the multiplayer idea apart from his hands-on experience with a single-player version at CES the next January."
+    },
+    "15-05": {
+      "sources": [
+        "gizmondo:13",
+        "tour-15:5"
+      ],
+      "supports": "Companies House on the opening of liquidation of the UK subsidiary. Rodriguez describes the unreleased game, the city and walking, without documenting a retail edition."
+    },
+    "15-06": {
+      "sources": [
+        "n-gage:4",
+        "tour-15:6",
+        "gamecom:2"
+      ],
+      "supports": "Smith’s review under A smartphone, not a smart phone, iSync by Bluetooth and jumping to a letter. Tiger p. 14 supports the comparison. The voice dialling example and delay are from Nokia’s original NEM-4 manual, pp. 54–55."
+    }
+  },
+  "thread": "Preserve the original title as an open question. Follow one use of the Game.com, storing friends’ numbers, through new roles for the pen, the controls and a proposed game for friends. Close with the phone book on a machine that could call a friend.",
+  "limits": [
+    "The Game.com phone book entries are examples in a printed manual. No actual personal contact details are used. The Resident Evil 2 booklet shows a backlit machine. Controls refer to the cartridge and are not evidence that the original console had a backlight. No GPS multiplayer service for Colors or retail release of this Gizmondo title was confirmed. The 2005 and 2021 reviews describe different experiences, without establishing the exact build numbers or source of the review copies. The 2006 date is the start of the UK subsidiary’s winding up, not the date of its dissolution."
+  ],
+  "references": [
+    {
+      "url": "https://the-gadgeteer.com/1999/03/25/game_com_review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1999-03-25",
+      "by": "David Lection / The Gadgeteer",
+      "title": "game.com Review",
+      "locator": "Opening list, comments on the display and on the built-in applications",
+      "supports": "Monochrome touchscreen and stylus. The reviewer liked the phone book for keeping the numbers of gaming friends. Page updated in 2017.",
+      "topics": {
+        "en": "A reviewer’s phone book for gamers",
+        "ru": "Записная книжка для товарищей по игре",
+        "es": "Una agenda para compañeros de juego",
+        "pt-BR": "A agenda dos amigos de jogo",
+        "fr": "Le carnet d’adresses des joueurs",
+        "de": "Das Telefonbuch für Mitspieler",
+        "ja": "ゲーム仲間の電話帳",
+        "zh-CN": "游戏伙伴的通讯录",
+        "ar": "دليل هواتف رفاق اللعب",
+        "he": "ספר הטלפונים של חברים למשחק"
+      }
+    },
+    {
+      "url": "https://www.diskman.com/presents/gamecom/scans/Resident_Evil_2-gamecom_instructions.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1998",
+      "by": "Tiger Electronics / scans by Brandon Cobb",
+      "title": "Resident Evil 2",
+      "locator": "Game.com booklet 71-745, pp. 4–11 and 16",
+      "supports": "Leon, inventory on D, CHECK, typewriter ribbon consumed with each save, one save slot. Imprint year only.",
+      "topics": {
+        "en": "Saving Leon’s progress",
+        "ru": "Как сохранить игру за Леона",
+        "es": "Cómo guardar la partida de Leon",
+        "pt-BR": "Como salvar o progresso de Leon",
+        "fr": "Sauvegarder la partie de Leon",
+        "de": "Leons Spielstand speichern",
+        "ja": "レオンの冒険をセーブ",
+        "zh-CN": "保存里昂的游戏进度",
+        "ar": "حفظ تقدّم ليون في اللعبة",
+        "he": "שמירת המשחק של ליאון"
+      }
+    },
+    {
+      "url": "https://www.satellitetoday.com/uncategorized/2004/05/24/spotlight-gps-enhances-new-portable-video-game/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2004-05-24",
+      "by": "Via Satellite",
+      "title": "Spotlight: GPS Enhances New Portable Video Game",
+      "locator": "E3 report, opening three paragraphs on Colors and Indie Studios",
+      "supports": "Stockholm developer, proposed use of location, crews and Bluetooth trading. The report includes predictions about availability.",
+      "topics": {
+        "en": "Plans for GPS in Colors",
+        "ru": "Планы использовать GPS в Colors",
+        "es": "El proyecto de usar GPS en Colors",
+        "pt-BR": "Os planos para o GPS em Colors",
+        "fr": "Le GPS prévu dans Colors",
+        "de": "GPS-Pläne für Colors",
+        "ja": "『Colors』のGPS構想",
+        "zh-CN": "《Colors》的 GPS 设计构想",
+        "ar": "مشروع استخدام GPS في Colors",
+        "he": "התוכנית לשילוב GPS במשחק Colors"
+      }
+    },
+    {
+      "url": "https://www.gamedeveloper.com/business/event-wrap-up-ces-2005",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2005-01-17",
+      "by": "Frank Cifaldi / Gamasutra, now Game Developer",
+      "title": "Event Wrap-up: CES 2005",
+      "locator": "Giz Us Gizmondo, separate 2D game and early single-player build",
+      "supports": "The proposed territory game was not working at this show. Cifaldi tried the 3D game and found false doors and a car he could not use.",
+      "topics": {
+        "en": "Cifaldi tries Colors at CES",
+        "ru": "Чифальди играет в Colors на CES",
+        "es": "Cifaldi prueba Colors en el CES",
+        "pt-BR": "Cifaldi testa Colors na CES",
+        "fr": "Cifaldi essaie Colors au CES",
+        "de": "Cifaldi spielt Colors auf der CES",
+        "ja": "CESで『Colors』を試遊",
+        "zh-CN": "西法尔迪在 CES 试玩《Colors》",
+        "ar": "تجربة تشيفالدي للعبة Colors في معرض CES",
+        "he": "צ׳יפלדי מנסה את Colors בתערוכת CES"
+      }
+    },
+    {
+      "url": "https://www.retrogamesreview.co.uk/2021/06/colors-gizmondo-review.html",
+      "type": "secondary",
+      "language": "en",
+      "date": "2021-06-26",
+      "by": "Roberto Rodriguez / Retro Game Reviews",
+      "title": "Colors (Gizmondo review)",
+      "locator": "First paragraph and account of missions and controls",
+      "supports": "Unreleased game. Crimson City, seven districts, jewellery shop, safe and travelling on foot in the version reviewed.",
+      "topics": {
+        "en": "A walk through Crimson City",
+        "ru": "Пешком по Кримсон-Сити",
+        "es": "A pie por Crimson City",
+        "pt-BR": "A pé por Crimson City",
+        "fr": "À pied dans Crimson City",
+        "de": "Zu Fuß durch Crimson City",
+        "ja": "クリムゾンシティを歩く",
+        "zh-CN": "步行穿过绯红城",
+        "ar": "جولة على الأقدام في كريمسون سيتي",
+        "he": "ברגל ברחבי קרימזון סיטי"
+      }
+    },
+    {
+      "url": "https://db.hfsplay.fr/files/2019/09/11/nokia-n-gage_O75pEQx.pdf#page=54",
+      "type": "manual",
+      "language": "en",
+      "date": "2003",
+      "by": "Nokia",
+      "title": "Nokia N-Gage",
+      "locator": "NEM-4, 9361488, issue 2 EN, pp. 54–55, Voice dialling",
+      "supports": "Example of John’s mobile, up to 25 numbers with recorded voice tags. Repetition, display of the number and 1.5-second interval before dialling.",
+      "topics": {
+        "en": "Voice dialling on N-Gage",
+        "ru": "Голосовой набор на N-Gage",
+        "es": "La marcación por voz en N-Gage",
+        "pt-BR": "A discagem por voz no N-Gage",
+        "fr": "La numérotation vocale sur N-Gage",
+        "de": "Sprachwahl auf dem N-Gage",
+        "ja": "N-Gageの音声ダイヤル",
+        "zh-CN": "N-Gage 的语音拨号",
+        "ar": "الاتصال الصوتي على N-Gage",
+        "he": "חיוג קולי ב־N-Gage"
+      }
+    }
+  ]
+}
