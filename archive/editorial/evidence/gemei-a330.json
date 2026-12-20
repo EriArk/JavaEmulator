@@ -1,0 +1,207 @@
+{
+  "id": "gemei-a330",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://habr.com/ru/articles/119289/",
+      "type": "secondary",
+      "language": "ru",
+      "date": "2011-05-14",
+      "by": "xHR / Хабр",
+      "title": "FAQ по Gemei A330",
+      "locator": "NativeOS game formats, Как работает мультиплеер? and Настройки",
+      "supports": "Internet Games, Create Server and Search Server, local participation, file extensions and language menu positions in 1.0 and 1.1.",
+      "passages": [
+        "card",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://gbatemp.net/threads/gemei-tech-a330-review.277717/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2011-02-04",
+      "by": "Another World / GBAtemp",
+      "title": "Gemei Tech A330 Review",
+      "locator": "Introduction, Design and Impressions, upgrade note, 3D applications, 2-Player Wireless Gaming and Usage",
+      "supports": "Distinct Dingoo A330. Housing, buttons, D-pad issue in menus. Local modes, GBA exception, invitation to keep playing alone, .cc acceptance differs in two 1.1 builds.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "2.1",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://tech.sina.com.cn/digi/2010-12-01/03111584150.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2010-12-01",
+      "by": "太平洋电脑网 via 新浪科技",
+      "title": "3D游戏 歌美A330版《7 days》火爆上线",
+      "locator": "Wireless instructions, Soft3D and included game",
+      "supports": "Local host and search on 2.4 GHz, Chengdu Dingoo’s dedicated 7 Days build marketed for the A330.",
+      "passages": [
+        "card",
+        "1.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.pcpop.com/article/596875_all.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2010-11-10",
+      "by": "乔智 / 泡泡网",
+      "title": "低价智能成主流 近期上市PMP新机盘点",
+      "locator": "歌美A330(4G) in the PMP survey",
+      "supports": "Dongguan Gemei, 599 yuan listing, 3-inch screen, colours, L and R, wireless.",
+      "passages": [
+        "facts",
+        "1.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://tech.sina.cn/2011-01-26/detail-iawzuney1868192.d.html",
+      "type": "interview",
+      "language": "zh-CN",
+      "date": "2011-01-26",
+      "by": "王晓军 / 太平洋科技 via 新浪科技",
+      "title": "丁果科技王晓军 做中国人自己的掌上游戏",
+      "locator": "Chengdu Dingoo vice general manager, questions on partnership, networking and future work",
+      "supports": "Wang Xiaojun on the division of work, games, promotion and multiplayer. No future plans treated as shipped games.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://tech.sina.com.cn/digi/2010-12-09/03251594286.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2010-12-09",
+      "by": "太平洋电脑网 via 新浪科技",
+      "title": "KOF格斗之王风云再现 歌美A330激情展现",
+      "locator": "Last two paragraphs on editions, keys and link test",
+      "supports": "Promotional report names The King of Fighters ’97, ’98 and 2003 and describes two units within ten metres with no obstacle.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://tech.sina.com.cn/digi/2011-04-28/09381734200.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2011-04-28",
+      "by": "太平洋电脑网安徽站 via 新浪科技",
+      "title": "3D游戏时尚把玩！ 歌美多玩A330仅399",
+      "locator": "A330时尚版(4G), opening and 游戏应用 paragraph",
+      "supports": "399 yuan in Anhui for the separate edition using the same mould without wireless.",
+      "passages": [
+        "facts",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://github.com/AloysHF/DingooEmu/blob/ab6f1ec68ca4de5ac90d5678c7db3b0821273e11/README.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "AloysHF / DingooEmu",
+      "title": "DingooEmu — A Dingoo A320 and Gemei A330 emulator written in Rust",
+      "locator": "Software formats and architecture table, revision ab6f1ec6",
+      "supports": "MIPS32 on Dingoo A320, ARM32 and Thumb for native Gemei A330 titles, .cc in firmware 1.0, later .c2s and .c3s.",
+      "passages": [
+        "facts",
+        "3.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://gemeibr.blogspot.com/2011/02/firmware-11-publicado-no-site-oficial.html",
+      "type": "contemporary report",
+      "language": "pt-BR",
+      "date": "2011-02-19",
+      "by": "£30n4rd0 / Gemei",
+      "title": "Firmware 1.1 publicado no site oficial da Gemei",
+      "locator": "Files listed in the manufacturer's archive and alterations",
+      "supports": "Change of extensions, four games in the firmware package including 7 Days Salvation.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://dingoo-scene.blogspot.com/2011/07/astroland-and-samegoo-ported-to-ga330.html",
+      "type": "manual",
+      "language": "en",
+      "date": "2011-07-10",
+      "by": "Harteex, Ben Brewer and Russell Bernhardt via Gadgetmiser / dingoo-scene",
+      "title": "Astroland and Samegoo ported to GA330",
+      "locator": "Linked SameGoo1.21-ga330.zip, readme.txt and AstroLander-nosound.zip, instructions.txt. Both documents read in full from the author’s server via HTTPS",
+      "supports": "SameGoo.cc version 1.21, Harteex, minimum group, A, scoring formula and full clear bonus, Daniel Kvarfordt. Astro Lander 1.0.0r99, Flatmush, Bernhardt, thrusters, landing target, timing and fuel score. Exact archive named by its author supersedes the short blog title.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://dingoobr.forumeiros.com/t1443-astrolander",
+      "type": "contemporary report",
+      "language": "pt-BR",
+      "date": "2011-07-05",
+      "by": "Nenoboy / Fórum DingooBR",
+      "title": "AstroLander",
+      "locator": "GA330 games forum, post at 19:38",
+      "supports": "Contemporary A330 port credit for Harteex and objective.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://dingoobr.forumeiros.com/t1444-samegoo-121",
+      "type": "contemporary report",
+      "language": "pt-BR",
+      "date": "2011-07-05",
+      "by": "Nenoboy / Fórum DingooBR",
+      "title": "SameGoo 1.21",
+      "locator": "GA330 forum, post at 19:40",
+      "supports": "Harteex port and contemporary mention of music and colour match.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://minexew.github.io/2023/05/24/ga330emu.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2023-05-24",
+      "by": "minexew",
+      "title": "Emulating an obscure platform: Gemei A330",
+      "locator": "Opening note, Software platform, Emulation, miniSYS, Compatibility and conclusion",
+      "supports": "Late 2020 project motivated by 7 Days Salvation, ARM target, operating system functions, file handling and width query. Saved game confirmed by the developer without a playthrough.",
+      "passages": [
+        "facts",
+        "5.1",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The 2010 original wireless model is distinct from the identically shaped 2011 时尚版, the Dingoo Technology A330 and the unreleased-at-interview A380. Article 4 was read via web retrieval after direct HTTP returned 404. Original launch day, comparable transaction prices, volume and production end not verified. Sina stamp 28 April, Anhui dateline 29 April. Wireless distances vary by conditions and firmware. Chinese magazine lists KOF editions without assigning a specific one to the test. Menu wording and recognised file extensions vary with builds. GBAtemp’s passing suggestion of a renamed A320 executable conflicts with the ARM target and separate builds and is not relied upon. No precise CPU generation or speed due to contradictory reports. The two game manuals in reference 10 are reached via the developer’s linked files on www.harteex.com. The SameGoo music customisation line still mentions the older .app filename and is not used. No games redistributed, tested or recommended for installation. minexew’s account refers solely to his experiment and notes uncertainties in his retrospective."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

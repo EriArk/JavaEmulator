@@ -1,0 +1,229 @@
+{
+  "id": "dingoo-a320",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://rigues.badcoffee.info/2009/08/23/analise-dingoo-digital-a320/",
+      "type": "contemporary review",
+      "language": "pt-BR",
+      "date": "2009-08-23",
+      "by": "Rafael Rigues / BADCOFFEE",
+      "title": "Análise: Dingoo Digital A320",
+      "locator": "Price and Acessórios, Jogos nativos, Emuladores, Linux",
+      "supports": "Personal purchase and customs cost. LCD, shoulder buttons and jack, titles and menu behaviour, LCD Module display, Select at startup after installation, versions of the screen controller.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "2.1",
+        "2.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://wiki.dingoonity.org/Dingux%3AAbout/",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Dingoonity Wiki",
+      "title": "Dingux About",
+      "locator": "Static backup, Dingux Setup, LCD and dual boot",
+      "supports": "Operating system, developer and display identification sequence, separate images for ILI9325, ILI9331 and ILI9338.",
+      "passages": [
+        "card",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://price.zol.com.cn/121/1210809.html",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2009-02-04",
+      "by": "沈阳代理 / 中关村在线",
+      "title": "媲美PSP？丁果 A320游戏机低价登陆三好街",
+      "locator": "Shenyang market report, opening, packaging, 3D game list and price",
+      "supports": "Dingoo Digital brand and Gemei contract production, 599 yuan market launch price, 七夜 among supported games, music and video.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.oshiete-kun.net/archives/2009/05/_a320.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2009-05-12",
+      "by": "教えて君.net",
+      "title": "正体は万能ゲーム機!? 謎の中華メディアプレイヤ丁果A320",
+      "locator": "ZOA report and captions",
+      "supports": "Akihabara, 8,980 yen, media player, Micro Game Station on the box, brand on back, directional pad and four buttons.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://wakaba.c3.cx/w/dingoo_coding",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "The Records of Recent Matters",
+      "title": "Coding for the Dingoo A-320",
+      "locator": "Introduction and Building applications",
+      "supports": "MIPS family, 320 × 240 LCD, .app on internal flash or miniSD via 3D Game. Separate Linux environment.",
+      "passages": [
+        "facts",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.techradar.com/reviews/gaming/handheld-consoles/dingoo-a320-micro-game-station-624388/review",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-08-13",
+      "by": "Will Guyatt / TechRadar",
+      "title": "Dingoo A320 Micro Game Station review",
+      "locator": "Overview, STORAGE and accompanying text",
+      "supports": "Black and white casing, 4 GB internal storage and miniSD variant, TV output and radio.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://e.weibo.com/mediaprofile/article/detail?aid=32925726&uid=1225165642",
+      "type": "interview",
+      "language": "zh-CN",
+      "date": null,
+      "by": "西芹 / 大众软件 via 微博",
+      "title": "国产塞班手游至高作——《七夜》的这七年：大众软件独家专访前丁果科CEO汤锴",
+      "locator": "做中国的暴雪, Tang Kai on starting Dingoo and the mobile game’s team and themes",
+      "supports": "Chengdu, 2006 founding, phone project, seven then about thirteen staff and psychological horror in Silent Hill as an influence.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://sologamertest.fr/dingoo_7_days_salvation_test/",
+      "type": "contemporary review",
+      "language": "fr",
+      "date": "2010-08",
+      "by": "iiYama / SoloGamerTest",
+      "title": "7 Days Salvation (Dingoo)",
+      "locator": "International version tested, opening, controls, house and map. Revision October 2025",
+      "supports": "Seven chapters, writer’s house, fixed camera angles, D-pad, map gradually filled but only the current floor visible, bush puzzle.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.gp32spain.com/foros/archive/index.php/t-62994.html?s=2a812901bfdcf9f42809537f43810a6c",
+      "type": "developer",
+      "language": "es",
+      "date": "2009-04-21",
+      "by": "booboo / GP32Spain",
+      "title": "[OFICIAL]: Scene Dingoo A320",
+      "locator": "Posts 21 April at 00:51, 22 April at 15:41 and 6 May 2009 at 19:48",
+      "supports": "Electronics engineer reports being unable to obtain hardware details, identifying chips from a board photograph and the state of his Linux port.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://sspai.com/post/115125",
+      "type": "secondary",
+      "language": "zh-CN",
+      "date": "2026-09-30",
+      "by": "蓬岸 / 少数派",
+      "title": "开源掌机简史：开源掌机的“5W”",
+      "locator": "游戏 MP4：丁果 A320",
+      "supports": "Booboo identified as Ignacio Garcia from Spain, May 2009 port, role of the display and buttons. Context for the hardware and MP4 players.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://dingoo-scene.blogspot.com/2009/05/required-files-and-quick-start-guide.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2009-05-18",
+      "by": "booboo / dingoo-scene",
+      "title": "Booboo Linux Code and quick start guide posted!!",
+      "locator": "Short announcement and links",
+      "supports": "Developer announced files, quick start and request for help preparing tools.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://dingoo-scene.blogspot.com/2009/06/how-big-is-dingoo-and-how-much-bigger.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2009-06-03",
+      "by": "Gadgetmiser / dingoo-scene",
+      "title": "How “big” is the Dingoo, and how much “bigger” can it get, really?",
+      "locator": "Table, freeforum membership and original Linux kernel rows",
+      "supports": "Contemporary blogger’s count of 417 registered forum members and 137 downloads since 18 May, separate from conjectural sales figures.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://pyra-handheld.com/boards/threads/opendingux-first-end-user-release.67183/",
+      "type": "developer",
+      "language": "en",
+      "date": "2012-06-18",
+      "by": "mth / Pyra and Pandora forums",
+      "title": "OpenDingux: first end-user release",
+      "locator": "Announcement for Dingoo owners, post 1",
+      "supports": "mth and Ayla announcement, common dual boot loader with earlier Dingux, shortcuts using power slider and buttons.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://github.com/AloysHF/DingooEmu/blob/ab6f1ec68ca4de5ac90d5678c7db3b0821273e11/README.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "AloysHF / DingooEmu",
+      "title": "DingooEmu — A Dingoo A320 and Gemei A330 emulator written in Rust",
+      "locator": "Software formats table at ab6f1ec6",
+      "supports": "A320 .app programs target MIPS32, distinct from ARM Gemei formats.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://gbatemp.net/threads/dingoo-a320-review.227305/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-05-17",
+      "by": "Another World / GBAtemp",
+      "title": "Dingoo A320 Review",
+      "locator": "Usage, Game Center, 3D Game and Interesting Game",
+      "supports": "Adjacent menu options and their respective files on the Dingoo Digital unit.",
+      "passages": [
+        "2.1"
+      ]
+    }
+  ],
+  "limits": [
+    "Local retail reports and owner account document the 2009 model in several markets. No definitive first day worldwide, shipment or sell-through found. Do not extrapolate from the forum census. The Shenyang article is promotional and its chip and sensor claims are excluded. Attribution to Gemei concerns contract production only. The review describes an individual 4 GB setup and discovered LCD variants, not a universal bundle. Tang Kai describes mobile development and is not credited as author of the A320 port. The rehosted interview’s 1970 timestamp is invalid. No A320 release date inferred from a phone launch or nomination. The French review states August 2010 and an October 2025 update. OpenDingux and Dingux are distinct. LCD details describe historical software selection, not current installation advice. A supposed manual link to videogameconsolelibrary redirected to a general page. No games, distribution rights or emulator test inferred."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

@@ -153,3 +153,7 @@ Traced a route through Korean network portals, a school shop and an offer with a
 ## 2026-12-20 · 12:09 UTC · Three walks through displays, controls and separate releases
 
 Followed poses on a printed diagram, compared two Finnish phone tests a decade apart, and traced Pac-Man across European and Japanese services. Checked the one-month BREW offer in all ten languages. Retroguru’s GP2X and Caanoo archives match the two supplied files. Compared the level data directly and preserved both package hashes. This checks the contents of the downloads, not gameplay. Source edition only.
+
+## 2026-12-20 · 12:10 UTC · All ninety exhibits now have reading editions
+
+Checked the A320 display test, the local link on the A330, two names on Magic Tower, the ROKR Z6 key assignments and an owner’s way of telling the Letcool controllers apart. Ten localized editions for every exhibit now have a compact label, a longer account, reading links and an evidence record with limits. This is the source milestone. Tours, catalogue entries, publication and final device checks are tracked separately.

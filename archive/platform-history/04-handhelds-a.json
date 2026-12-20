@@ -23,8 +23,21 @@
       "image": "design-concepts/platform-stickers/dingoo.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://en.wikipedia.org/wiki/Dingoo_A320",
-        "https://github.com/AloysHF/DingooEmu"
+        "https://rigues.badcoffee.info/2009/08/23/analise-dingoo-digital-a320/",
+        "https://wiki.dingoonity.org/Dingux%3AAbout/",
+        "https://price.zol.com.cn/121/1210809.html",
+        "https://www.oshiete-kun.net/archives/2009/05/_a320.html",
+        "https://wakaba.c3.cx/w/dingoo_coding",
+        "https://www.techradar.com/reviews/gaming/handheld-consoles/dingoo-a320-micro-game-station-624388/review",
+        "https://e.weibo.com/mediaprofile/article/detail?aid=32925726&uid=1225165642",
+        "https://sologamertest.fr/dingoo_7_days_salvation_test/",
+        "https://www.gp32spain.com/foros/archive/index.php/t-62994.html?s=2a812901bfdcf9f42809537f43810a6c",
+        "https://sspai.com/post/115125",
+        "https://dingoo-scene.blogspot.com/2009/05/required-files-and-quick-start-guide.html",
+        "https://dingoo-scene.blogspot.com/2009/06/how-big-is-dingoo-and-how-much-bigger.html",
+        "https://pyra-handheld.com/boards/threads/opendingux-first-end-user-release.67183/",
+        "https://github.com/AloysHF/DingooEmu/blob/ab6f1ec68ca4de5ac90d5678c7db3b0821273e11/README.md",
+        "https://gbatemp.net/threads/dingoo-a320-review.227305/"
       ],
       "specs": {
         "display": "320 × 240 px",
@@ -33,38 +46,564 @@
       },
       "copy": {
         "en": {
-          "headline": "A pocket for experiments",
-          "article": "The Dingoo A320 arrived in 2009 as an inexpensive handheld for games, music and video. Its built-in emulators drew attention, but the more interesting story grew around the machine itself: developers explored native games and alternative firmware, including the Linux-based Dingux project. It became a playground for a small, determined community. Remembering Dingoo means remembering those device-specific programs too—not only the better-known console games that it could emulate."
+          "headline": "Six taps to identify a screen",
+          "article": "Up, right, down. Up, right, down. In the About menu on a Dingoo A320, those six taps brought up a white screen with black text. Owners who wanted to run Linux looked for the line marked LCD Module. Two apparently identical handhelds could have different chips driving the display. Pick the wrong version of Dingux and you could end up staring at a screen full of scrambled pixels."
         },
         "es": {
-          "headline": "Un bolsillo para experimentar",
-          "article": "El Dingoo A320 apareció en 2009 como una portátil económica para juegos, música y vídeo. Sus emuladores llamaron la atención, pero la historia más interesante surgió del propio aparato: desarrolladores crearon juegos nativos y firmware alternativo, incluido Dingux basado en Linux. Se convirtió en un pequeño laboratorio comunitario. Recordar Dingoo también significa conservar sus programas propios, no solo los juegos de consolas famosas que podía emular."
+          "headline": "Seis pulsaciones para identificar la pantalla",
+          "article": "Arriba, derecha, abajo. Otra vez arriba, derecha, abajo. En la opción About de la Dingoo A320, esas seis pulsaciones hacían aparecer letras negras sobre fondo blanco. Quienes querían usar Linux buscaban la línea LCD Module. Dos consolas idénticas por fuera podían tener chips distintos para controlar la pantalla. Al elegir la versión equivocada de Dingux, uno podía encontrarse con un revoltijo de píxeles."
         },
         "pt-BR": {
-          "headline": "Um bolso para experimentar",
-          "article": "O Dingoo A320 chegou em 2009 como portátil acessível para jogos, música e vídeo. Seus emuladores chamaram atenção, mas a história mais interessante surgiu no próprio aparelho: desenvolvedores exploraram jogos nativos e firmware alternativo, inclusive o Dingux baseado em Linux. Virou um laboratório para uma comunidade dedicada. Preservar o Dingoo também é guardar seus programas próprios, não apenas os jogos de outros consoles que ele emulava."
+          "headline": "Seis toques para identificar a tela",
+          "article": "Para cima, direita, para baixo. Mais uma vez para cima, direita, para baixo. Na opção About do Dingoo A320, esses seis toques faziam aparecer letras pretas em fundo branco. Quem queria rodar Linux procurava a linha LCD Module. Dois portáteis iguais por fora podiam ter chips diferentes no controle da tela. Com a versão errada do Dingux, a imagem podia virar uma confusão de pontos."
         },
         "ru": {
-          "headline": "Карманная лаборатория",
-          "article": "Dingoo A320 вышла в 2009 году как недорогая портативка для игр, музыки и видео. Встроенные эмуляторы привлекли внимание, но интереснее оказалась история самого устройства: энтузиасты создавали нативные игры и альтернативные прошивки, включая Linux-систему Dingux. Консоль стала небольшой лабораторией сообщества. Сохранять Dingoo — значит помнить и её собственные программы, а не только игры известных приставок, которые она умела эмулировать."
+          "headline": "Шесть нажатий для проверки экрана",
+          "article": "Вверх, вправо, вниз. Ещё раз вверх, вправо, вниз. Если набрать эту комбинацию в меню About на приставке Dingoo A320, появятся чёрные буквы на белом фоне. Владельцы, которые хотели запустить Linux, искали строку LCD Module. У двух одинаковых с виду приставок экраном могли управлять разные микросхемы. Стоило ошибиться с выбором версии системы Dingux, и на экране получалась мешанина из точек."
         },
         "fr": {
-          "headline": "Une poche pour expérimenter",
-          "article": "La Dingoo A320 arrive en 2009 comme console portable abordable, capable de lire jeux, musique et vidéo. Ses émulateurs attirent d'abord l'attention, mais sa véritable histoire tient aussi aux jeux natifs et aux firmwares alternatifs, notamment Dingux, fondé sur Linux. L'appareil devient un terrain d'expérimentation communautaire. Préserver Dingoo, c'est conserver aussi ses propres créations et non seulement les classiques qu'elle pouvait émuler."
+          "headline": "Six pressions pour identifier l’écran",
+          "article": "Haut, droite, bas. Encore une fois, haut, droite, bas. Dans la rubrique About de la Dingoo A320, ces six pressions faisaient apparaître du texte noir sur fond blanc. Les amateurs de Linux cherchaient la ligne LCD Module. Sur deux consoles apparemment identiques, la puce qui pilotait l’écran pouvait être différente. Si l’on se trompait de version de Dingux, on risquait de ne voir qu’une bouillie de pixels."
         },
         "de": {
-          "headline": "Eine Tasche voller Experimente",
-          "article": "Der Dingoo A320 kam 2009 als günstiger Handheld für Spiele, Musik und Video auf den Markt. Seine Emulatoren machten ihn bekannt, doch eine weitere Geschichte entstand rund um eigene Spiele und alternative Firmware, darunter das Linux-basierte Dingux. Das Gerät wurde zur Spielwiese einer engagierten Community. Dingoo zu bewahren heißt deshalb auch, seine eigenen Programme zu erhalten – nicht nur die Konsolenspiele, die es emulieren konnte."
+          "headline": "Sechsmal drücken für die Displaykennung",
+          "article": "Oben, rechts, unten. Noch einmal oben, rechts, unten. Wer im Menüpunkt About des Dingoo A320 diese Folge auf dem Steuerkreuz eingab, sah schwarze Schrift auf weißem Grund. Linux-Fans suchten die Zeile LCD Module. Zwei äußerlich gleiche Handhelds konnten unterschiedliche Chips zur Ansteuerung des Displays haben. Mit der falschen Dingux-Version bekam man unter Umständen nur noch ein wirres Pixelmuster zu sehen."
         },
         "ja": {
-          "headline": "実験のためのポケット",
-          "article": "2009年のDingoo A320は、ゲーム、音楽、動画を楽しめる手頃な携帯機だった。内蔵エミュレーターで注目されたが、独自ゲームやLinuxベースのDinguxなど、別のファームウェアを作る人々の活動も重要だ。小さな開発コミュニティの実験場となったこの機械を残すとは、有名な家庭用ゲーム機の作品だけでなく、Dingoo固有のソフトを守ることでもある。"
+          "headline": "画面を見分ける6回の操作",
+          "article": "上、右、下。もう一度、上、右、下。丁果 A320 のメニューで About を開き、十字キーをこの順に押すと、白地に黒い文字が現れた。Linux を使いたい人が探したのは LCD Module という行だ。外見がそっくりの2台でも、液晶を制御するチップが違う場合がある。Dingux の種類を間違えると、画面が乱れて何も読めなくなることがあった。"
         },
         "zh-CN": {
-          "headline": "口袋里的实验平台",
-          "article": "2009 年的 Dingoo A320 是一款价格亲民、能玩游戏和播放影音的掌机。内置模拟器让它受到关注，但更有趣的是围绕设备本身诞生的原生游戏和替代固件，包括基于 Linux 的 Dingux。它逐渐成为小型开发社区的实验乐园。保存 Dingoo 的历史，也意味着保存它自己的软件，而不只是它能模拟的经典主机游戏。"
+          "headline": "按六下就能认出屏幕",
+          "article": "上、右、下，再来一次上、右、下。在丁果 A320 的 About 界面按完这六下，屏幕就会变成白底黑字。想装 Linux 的玩家要找的是 LCD Module 那一行。两台外表一模一样的掌机，驱动液晶屏的芯片却可能不同。Dingux 版本挑错了，开机就可能看到一片花屏。"
         }
-      }
+      },
+      "sourceLabels": [
+        "BADCOFFEE · Análise: Dingoo Digital A320 · 2009-08-23",
+        "Dingoonity Wiki · Dingux About",
+        "中关村在线 · 媲美PSP？丁果 A320游戏机低价登陆三好街 · 2009-02-04",
+        "教えて君.net · 正体は万能ゲーム機!? 謎の中華メディアプレイヤ丁果A320 · 2009-05-12",
+        "The Records of Recent Matters · Coding for the Dingoo A-320",
+        "TechRadar · Dingoo A320 Micro Game Station review · 2009-08-13",
+        "大众软件 via 微博 · 国产塞班手游至高作——《七夜》的这七年：大众软件独家专访前丁果科CEO汤锴",
+        "SoloGamerTest · 7 Days Salvation (Dingoo) · 2010-08",
+        "GP32Spain · [OFICIAL]: Scene Dingoo A320 · 2009-04-21",
+        "少数派 · 开源掌机简史：开源掌机的“5W” · 2026-09-30",
+        "dingoo-scene · Booboo Linux Code and quick start guide posted!! · 2009-05-18",
+        "dingoo-scene · How “big” is the Dingoo, and how much “bigger” can it get, really? · 2009-06-03",
+        "Pyra and Pandora forums · OpenDingux: first end-user release · 2012-06-18",
+        "DingooEmu · DingooEmu — A Dingoo A320 and Gemei A330 emulator written in Rust",
+        "GBAtemp · Dingoo A320 Review · 2010-05-17"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Rigues tries the controls and menus",
+          "LCD controller variants",
+          "The price in Shenyang",
+          "On sale in Akihabara",
+          "Writing .app programs",
+          "The 4 GB model",
+          "Tang Kai on the making of 7 Days",
+          "Exploring the mansion on Dingoo",
+          "booboo studies the board",
+          "How Linux came to the A320",
+          "booboo posts the files",
+          "Forum and download counts",
+          "OpenDingux for general use",
+          "MIPS software in DingooEmu",
+          "The two Game Center options"
+        ],
+        "ru": [
+          "Ригес о кнопках и меню",
+          "Варианты контроллера экрана",
+          "Цена в Шэньяне",
+          "В продаже в Акихабаре",
+          "Разработка программ .app",
+          "Модель с 4 ГБ памяти",
+          "Тан Кай о создании 7 Days",
+          "Особняк в версии для Dingoo",
+          "booboo изучает плату",
+          "Как Linux попал на A320",
+          "Публикация файлов booboo",
+          "Участники форума и загрузки",
+          "OpenDingux для всех",
+          "Программы MIPS в DingooEmu",
+          "Два пункта Game Center"
+        ],
+        "es": [
+          "Rigues prueba los mandos y menús",
+          "Controladores de pantalla",
+          "El precio en Shenyang",
+          "A la venta en Akihabara",
+          "Programación de archivos .app",
+          "El modelo de 4 GB",
+          "Tang Kai sobre el desarrollo de 7 Days",
+          "La mansión en la versión de Dingoo",
+          "booboo examina la placa",
+          "Cómo llegó Linux a la A320",
+          "Los archivos de booboo",
+          "Usuarios del foro y descargas",
+          "OpenDingux para el público general",
+          "Programas MIPS en DingooEmu",
+          "Las dos opciones de Game Center"
+        ],
+        "pt-BR": [
+          "Rigues testa os botões e menus",
+          "Controladores da tela",
+          "O preço em Shenyang",
+          "À venda em Akihabara",
+          "Programas em formato .app",
+          "O modelo de 4 GB",
+          "Tang Kai sobre a criação de 7 Days",
+          "A mansão na versão para Dingoo",
+          "booboo estuda a placa",
+          "Como o Linux chegou ao A320",
+          "Os arquivos de booboo",
+          "Usuários do fórum e downloads",
+          "OpenDingux para o público geral",
+          "Programas MIPS no DingooEmu",
+          "As duas opções do Game Center"
+        ],
+        "fr": [
+          "Rigues teste les commandes et les menus",
+          "Les contrôleurs d’écran",
+          "Le prix à Shenyang",
+          "En vente à Akihabara",
+          "Programmer en .app",
+          "Le modèle de 4 Go",
+          "Tang Kai raconte la création de 7 Days",
+          "Le manoir sur Dingoo",
+          "booboo étudie la carte électronique",
+          "L’arrivée de Linux sur A320",
+          "Les fichiers de booboo",
+          "Inscrits au forum et téléchargements",
+          "OpenDingux pour le grand public",
+          "Logiciels MIPS dans DingooEmu",
+          "Les deux choix du Game Center"
+        ],
+        "de": [
+          "Rigues über Tasten und Menüs",
+          "Varianten der Displaysteuerung",
+          "Der Preis in Shenyang",
+          "Im Handel in Akihabara",
+          "Programme im Format .app",
+          "Das Modell mit 4 GB",
+          "Tang Kai über die Entwicklung von 7 Days",
+          "Das Herrenhaus auf dem Dingoo",
+          "booboo untersucht die Platine",
+          "Wie Linux auf den A320 kam",
+          "booboo stellt Dateien bereit",
+          "Forenmitglieder und Downloads",
+          "OpenDingux für alle",
+          "MIPS-Software in DingooEmu",
+          "Die beiden Optionen im Game Center"
+        ],
+        "ja": [
+          "リゲスが試したボタンとメニュー",
+          "液晶コントローラーの違い",
+          "瀋陽での価格",
+          "秋葉原の店頭で",
+          ".app 形式のプログラム開発",
+          "4 GB モデル",
+          "湯鍇が語る『7 Days』の制作",
+          "丁果版の屋敷を探索",
+          "基板を調べる booboo",
+          "A320 への Linux 移植",
+          "booboo によるファイル公開",
+          "掲示板の登録者数とダウンロード数",
+          "一般向け OpenDingux",
+          "DingooEmu の MIPS 対応",
+          "Game Center の二つの項目"
+        ],
+        "zh-CN": [
+          "里格斯试用按键和菜单",
+          "液晶控制芯片的型号",
+          "沈阳上市价",
+          "秋叶原店头见闻",
+          "编写 .app 程序",
+          "4 GB 机型",
+          "汤锴谈《七夜》的开发",
+          "丁果掌机版的宅院探险",
+          "booboo 辨认电路板上的芯片",
+          "Linux 来到 A320 的经过",
+          "booboo 发布文件",
+          "论坛人数和下载量",
+          "面向普通用户的 OpenDingux",
+          "DingooEmu 对 MIPS 程序的支持",
+          "Game Center 的两个选项"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          10,
+          14
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What was in the player box?",
+              "paragraphs": [
+                "On 4 February 2009 a shopping column in Shenyang, China, quoted 599 yuan for Dingoo Digital’s A320. Gemei made it under contract. By May the ZOA shop in Tokyo’s Akihabara district was selling it as a media player for 8,980 yen. The box said Micro Game Station. A directional pad and four buttons flanked the screen.",
+                "In Brazil, Rafael Rigues paid US$83 online and about 38 reais in import charges. He found the shoulder buttons a little far from the corners, but right under his index fingers. A straight headphone plug on the right got in the way of his palm. The screen measured 2.8 inches and displayed 320 × 240 pixels. A 4 GB model came with a miniSD slot."
+              ]
+            },
+            "ru": {
+              "heading": "Что лежало в коробке с плеером",
+              "paragraphs": [
+                "4 февраля 2009 года в торговой хронике китайского города Шэньяна появилась цена на A320 марки Dingoo Digital. За приставку, которую по заказу выпускала фирма Gemei, просили 599 юаней. В мае в токийском квартале Акихабара магазин ZOA продавал её как медиаплеер за 8980 иен. На коробке красовалась надпись Micro Game Station. По сторонам экрана располагались крестовина и четыре кнопки.",
+                "В Бразилии Рафаэл Ригес заплатил за покупку в интернете 83 доллара США и ещё около 38 реалов на таможне. По его словам, верхние кнопки сдвинули от углов к середине, но они легли точно под указательные пальцы. А вот прямой штекер наушников справа упирался в ладонь. Экран с диагональю 2,8 дюйма вмещал 320 × 240 точек. У модели с 4 ГБ памяти был разъём для карты miniSD."
+              ]
+            },
+            "es": {
+              "heading": "¿Qué había en la caja del reproductor?",
+              "paragraphs": [
+                "El 4 de febrero de 2009 una columna de compras de Shenyang, en China, anunciaba por 599 yuanes la A320 de Dingoo Digital, que la firma Gemei fabricaba por encargo. En mayo, la tienda ZOA del barrio tokiota de Akihabara la vendía como reproductor multimedia por 8980 yenes. En la caja se leía Micro Game Station. A los lados de la pantalla había una cruceta y cuatro botones.",
+                "En Brasil, Rafael Rigues pagó 83 dólares estadounidenses por internet y unos 38 reales de aduana. Los botones superiores estaban algo lejos de las esquinas, pero le quedaban justo bajo los índices. En cambio, el conector recto de los auriculares, a la derecha, le molestaba en la palma. La pantalla de 2,8 pulgadas mostraba 320 × 240 píxeles. El modelo de 4 GB tenía una ranura miniSD."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que vinha na caixa do tocador?",
+              "paragraphs": [
+                "Em 4 de fevereiro de 2009, uma coluna de compras de Shenyang, na China, anunciava o A320 da Dingoo Digital por 599 yuans. A Gemei fabricava o aparelho por encomenda. Em maio, a loja ZOA, no bairro de Akihabara, em Tóquio, vendia o produto como reprodutor multimídia por 8.980 ienes. Na caixa se lia Micro Game Station. De um lado da tela havia um direcional, do outro, quatro botões.",
+                "No Brasil, Rafael Rigues pagou US$ 83 pela internet e mais uns R$ 38 de imposto de importação. Os gatilhos ficavam um pouco longe dos cantos, mas se encaixavam bem sob as pontas dos indicadores. Já o plugue reto do fone, na lateral direita, esbarrava na palma da mão. A tela de 2,8 polegadas tinha 320 × 240 pixels. O modelo de 4 GB trazia uma entrada para cartão miniSD."
+              ]
+            },
+            "fr": {
+              "heading": "Que contenait la boîte du baladeur ?",
+              "paragraphs": [
+                "Le 4 février 2009, une rubrique d’achats à Shenyang, en Chine, annonçait l’A320 de Dingoo Digital à 599 yuans. Gemei en assurait la fabrication en sous-traitance. En mai, le magasin ZOA du quartier d’Akihabara, à Tokyo, la vendait comme baladeur multimédia pour 8 980 yens. La boîte portait la mention Micro Game Station. Une croix directionnelle et quatre boutons encadraient l’écran.",
+                "Au Brésil, Rafael Rigues a déboursé 83 dollars américains sur Internet et environ 38 réaux de frais de douane. Les gâchettes étaient un peu loin des coins, mais tombaient juste sous ses index. En revanche, la fiche droite du casque, branchée à droite, lui rentrait dans la paume. L’écran de 2,8 pouces affichait 320 × 240 pixels. Le modèle de 4 Go disposait d’un logement pour carte miniSD."
+              ]
+            },
+            "de": {
+              "heading": "Was steckte in der Verpackung des Players?",
+              "paragraphs": [
+                "Am 4. Februar 2009 nannte eine Einkaufsrubrik im chinesischen Shenyang einen Preis von 599 Yuan für den A320 von Dingoo Digital. Gemei fertigte ihn im Auftrag. Im Mai verkaufte ihn das Geschäft ZOA im Tokioter Stadtteil Akihabara als Mediaplayer für 8.980 Yen. Auf dem Karton stand Micro Game Station. Links und rechts vom Bildschirm saßen ein Steuerkreuz und vier Tasten.",
+                "In Brasilien zahlte Rafael Rigues online 83 US-Dollar und rund 38 Real an Einfuhrabgaben. Die Schultertasten saßen etwas weit von den Ecken entfernt, lagen ihm aber genau unter den Zeigefingern. Ein gerader Kopfhörerstecker rechts drückte ihm dagegen in die Handfläche. Das 2,8-Zoll-Display zeigte 320 × 240 Pixel. Das Modell mit 4 GB Speicher hatte einen miniSD-Steckplatz."
+              ]
+            },
+            "ja": {
+              "heading": "プレーヤーの箱を開けると",
+              "paragraphs": [
+                "2009年2月4日、中国の瀋陽の買い物情報に、Dingoo Digital の A320 が599元で登場した。製造を請け負ったのは歌美だ。5月には東京の ZOA 秋葉原本店でメディアプレーヤーとして8,980円で売られていた。箱には Micro Game Station と書いてある。画面を挟んで十字キーと四つのボタンが並んでいた。",
+                "ブラジルのラファエル・リゲスは通販で83米ドルを払い、輸入税に約38レアルを払った。上部の左右のボタンは角からやや離れているが、ちょうど人さし指の先に当たる。右側の端子にまっすぐなイヤホンプラグを挿すと、手のひらに引っかかった。液晶は2.8インチで320 × 240画素。内蔵メモリー4 GB のモデルには miniSD スロットがあった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "播放器的盒子里装了什么",
+              "paragraphs": [
+                "2009 年 2 月 4 日，沈阳的一则行情报道给丁果数码的 A320 报出了 599 元的上市价。这台掌机由歌美代工。到了 5 月，日本东京秋叶原的 ZOA 总店把它当作多媒体播放器卖，标价 8980 日元。盒子上印着 Micro Game Station，屏幕两边分别是十字键和四个按键。",
+                "在巴西，拉斐尔·里格斯花 83 美元网购了一台，另交了约 38 雷亚尔的进口税。他觉得两个肩键的位置有点靠中间，倒是正好落在食指指尖下。右侧的耳机孔插上直头插头，就有些硌手心了。2.8 英寸的屏幕有 320 × 240 个像素。内置 4 GB 存储空间的机型还留了一个 miniSD 卡槽。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              5,
+              14,
+              15
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two doors into a game",
+              "paragraphs": [
+                "Rigues bought the A320 for its emulators. In the Interesting Game menu he could select a file and press A. The appropriate emulator opened by itself. The neighbouring 3D Game menu was for programs written for the handheld’s own MIPS processor. These had the extension .app.",
+                "Among the games he found there were the racing game Ultimate Drift and a horror story called 7 Days Salvation. Even the puzzle game Amiba’s Candy qualified for the 3D menu."
+              ]
+            },
+            "ru": {
+              "heading": "Два входа в игру",
+              "paragraphs": [
+                "Ригес купил A320 ради эмуляторов. В меню Interesting Game он выбирал файл и нажимал A. Нужный эмулятор открывался сам. Соседний пункт 3D Game вёл к программам, написанным для собственного процессора приставки семейства MIPS. Их можно было узнать по расширению .app.",
+                "Там у Ригеса нашлись гонки Ultimate Drift и история ужасов 7 Days Salvation. В меню трёхмерных игр попала даже головоломка Amiba’s Candy."
+              ]
+            },
+            "es": {
+              "heading": "Dos caminos para jugar",
+              "paragraphs": [
+                "Rigues compró la A320 por los emuladores. En el menú Interesting Game elegía un archivo y pulsaba A. El emulador correspondiente se abría solo. La opción contigua, 3D Game, llevaba a los programas escritos para el propio procesador MIPS de la consola. Se reconocían por la extensión .app.",
+                "Allí encontró el juego de carreras Ultimate Drift y una historia de terror, 7 Days Salvation. Hasta el rompecabezas Amiba’s Candy tenía un lugar en el menú de juegos en 3D."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois caminhos para jogar",
+              "paragraphs": [
+                "Rigues comprou o A320 pelos emuladores. No menu Interesting Game, escolhia um arquivo e apertava A. O emulador certo abria sozinho. Na opção ao lado, 3D Game, ficavam os programas escritos para o próprio processador MIPS do console. Os arquivos tinham a extensão .app.",
+                "Ali ele encontrou as corridas de Ultimate Drift e uma história de terror, 7 Days Salvation. Até o quebra-cabeça Amiba’s Candy ganhou lugar no menu de jogos em 3D."
+              ]
+            },
+            "fr": {
+              "heading": "Deux portes d’entrée",
+              "paragraphs": [
+                "Rigues avait acheté l’A320 pour ses émulateurs. Dans le menu Interesting Game, il choisissait un fichier et appuyait sur A. L’émulateur voulu s’ouvrait tout seul. La rubrique voisine, 3D Game, donnait accès aux programmes écrits pour le processeur MIPS de la console. Leurs fichiers portaient l’extension .app.",
+                "Il y a trouvé le jeu de course Ultimate Drift et une histoire d’horreur, 7 Days Salvation. Même le jeu de réflexion Amiba’s Candy avait droit à une place dans le menu 3D."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Wege ins Spiel",
+              "paragraphs": [
+                "Rigues kaufte den A320 wegen der Emulatoren. Im Menü Interesting Game wählte er eine Datei und drückte A. Der passende Emulator startete von selbst. Unter dem benachbarten Menüpunkt 3D Game liefen Programme, die eigens für den MIPS-Prozessor des Geräts geschrieben waren. Ihre Dateien trugen die Endung .app.",
+                "Hier fand Rigues das Rennspiel Ultimate Drift und eine Horrorgeschichte namens 7 Days Salvation. Sogar das Knobelspiel Amiba’s Candy bekam einen Platz im 3D-Menü."
+              ]
+            },
+            "ja": {
+              "heading": "ゲームへの二つの入り口",
+              "paragraphs": [
+                "リゲスが A320 を買った目当てはエミュレーターだった。Interesting Game でファイルを選んで A を押すと、対応するエミュレーターが自動で立ち上がる。隣の 3D Game に並ぶのは本体の MIPS プロセッサー向けに書かれたプログラムだ。拡張子は .app だった。",
+                "そこにはレースゲーム『Ultimate Drift』やホラーゲーム『7 Days Salvation』があった。パズルゲームの『Amiba’s Candy』までが3Dのメニューに入っていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "进游戏的两条路",
+              "paragraphs": [
+                "里格斯是冲着模拟器买的 A320。进 Interesting Game 菜单，挑个文件按 A 键，相应的模拟器就会自己启动。旁边的 3D Game 菜单里放的是直接给这台掌机的 MIPS 处理器写的程序，文件扩展名是 .app。",
+                "他在这里找到了赛车游戏《Ultimate Drift》和恐怖游戏《七夜：救赎》（7 Days Salvation）。连益智游戏《Amiba’s Candy》也进了 3D 游戏菜单。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              7
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One floor at a time",
+              "paragraphs": [
+                "Tang Kai from Chengdu and his friends founded the Dingoo game studio in 2006. He recalled starting the phone project that became 7 Days with seven people. The team grew to about thirteen. Tang liked how Silent Hill gradually drew the player from an initial fright into the workings of the mind.",
+                "In the international Dingoo edition a writer is trapped in his own mansion. The view switches between fixed camera angles as you steer him with the pad. A map fills in as you explore, but only the current floor is visible. One puzzle requires you to burn a bush to get at an object underneath."
+              ]
+            },
+            "ru": {
+              "heading": "По одному этажу",
+              "paragraphs": [
+                "В 2006 году уроженец Чэнду Тан Кай с друзьями основал игровую студию Dingoo. Он вспоминал, что над будущей 7 Days для телефонов поначалу трудились всемером. Потом команда выросла примерно до тринадцати человек. Тану нравилось, как в Silent Hill на смену первому испугу постепенно приходил интерес к тому, что творится в голове у человека.",
+                "В международном издании для Dingoo писатель заперт в собственном особняке. Игрок ведёт его крестовиной, камера показывает комнаты с заранее выбранных точек. Карта пополняется по мере обхода дома, но посмотреть можно только тот этаж, где сейчас стоит герой. В одной из загадок, чтобы добраться до предмета под кустом, приходится сжечь куст."
+              ]
+            },
+            "es": {
+              "heading": "Una planta a la vez",
+              "paragraphs": [
+                "Tang Kai, natural de Chengdu, fundó el estudio de videojuegos Dingoo con unos amigos en 2006. Recuerda que al principio eran siete trabajando en el proyecto para móviles que se convertiría en 7 Days. Llegaron a ser unos trece. A Tang le gustaba cómo Silent Hill pasaba del susto inicial a explorar lo que ocurre en la mente humana.",
+                "En la edición internacional para Dingoo, un escritor está atrapado en su propia mansión. Lo guías con la cruceta y lo ves desde ángulos de cámara fijos que van cambiando. El mapa se completa al explorar la casa, pero solo muestra la planta en la que estás. En uno de los enigmas tienes que quemar un arbusto para recoger un objeto que hay debajo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um andar de cada vez",
+              "paragraphs": [
+                "Tang Kai, natural de Chengdu, fundou o estúdio de jogos Dingoo com amigos em 2006. Ele lembra que, no início, eram sete pessoas trabalhando no projeto para celulares que daria origem a 7 Days. A equipe chegou a ter umas treze. Tang gostava de como Silent Hill passava do susto inicial à exploração do que se passa na mente das pessoas.",
+                "Na edição internacional para Dingoo, um escritor está preso na própria mansão. Você o leva pela casa com o direcional, enquanto a câmera alterna entre ângulos fixos. O mapa se completa com a exploração, mas só mostra o andar em que você está. Em um dos enigmas, é preciso queimar um arbusto para pegar o objeto que está embaixo."
+              ]
+            },
+            "fr": {
+              "heading": "Un étage à la fois",
+              "paragraphs": [
+                "Originaire de Chengdu, Tang Kai a fondé le studio de jeux vidéo Dingoo avec des amis en 2006. Il se rappelle qu’ils étaient sept à travailler sur le projet pour téléphones qui allait devenir 7 Days. L’équipe est passée à une treizaine de personnes. Tang aimait la façon dont Silent Hill, la première frayeur passée, explorait les profondeurs de l’esprit humain.",
+                "Dans l’édition internationale pour Dingoo, un écrivain est prisonnier de son propre manoir. Vous le dirigez avec la croix, tandis que la caméra passe d’un angle fixe à l’autre. Le plan se complète au fil de l’exploration, mais seul l’étage où vous vous trouvez est visible. Pour résoudre l’une des énigmes, il faut brûler un buisson afin de récupérer un objet caché dessous."
+              ]
+            },
+            "de": {
+              "heading": "Ein Stockwerk nach dem anderen",
+              "paragraphs": [
+                "Tang Kai aus Chengdu gründete 2006 mit Freunden das Spielestudio Dingoo. Wie er sich erinnerte, arbeiteten anfangs sieben Leute an dem Handyprojekt, aus dem 7 Days wurde. Später waren es etwa dreizehn. Tang gefiel, wie Silent Hill nach dem ersten Schrecken immer tiefer in die menschliche Psyche eindrang.",
+                "In der internationalen Dingoo-Fassung ist ein Schriftsteller in seiner eigenen Villa gefangen. Du lenkst ihn mit dem Steuerkreuz, während die Kamera zwischen festen Blickwinkeln wechselt. Die Karte wächst beim Erkunden mit, zeigt aber immer nur das aktuelle Stockwerk. Für ein Rätsel musst du einen Busch abbrennen, um an einen Gegenstand darunter zu gelangen."
+              ]
+            },
+            "ja": {
+              "heading": "地図は今いる階だけ",
+              "paragraphs": [
+                "成都出身の湯鍇は2006年に友人たちとゲーム開発会社の丁果を設立した。のちに『7 Days』となる携帯電話向けの企画は7人で始めたと振り返っている。やがて開発陣は13人ほどになった。湯が『サイレントヒル』で気に入っていたのは、最初に怖い思いをさせてから、人間の心理にじわじわと踏み込んでいくところだ。",
+                "丁果向けの海外版では、作家が自分の屋敷に閉じ込められている。十字キーで歩かせると、いくつかの固定カメラの間で視点が切り替わる。探索するにつれて地図が埋まっていくが、見られるのは今いる階だけだ。茂みの下にある品物を取るために、茂みを焼くという謎解きもある。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一次只能看一层",
+              "paragraphs": [
+                "2006 年，成都人汤锴和朋友一起成立了丁果科技。据他回忆，最初做《七夜》这款手机游戏时只有七个人，后来增加到了十三人左右。汤锴喜欢《寂静岭》里的一点，是它先让人感到害怕，再慢慢深入到人的内心。",
+                "在丁果掌机的国际版《七夜》里，一名作家被困在自家宅院中。玩家用十字键指挥他走动，镜头在几个固定的机位之间切换。走过的地方越多，地图就越完整，可每次只能查看自己所在的那一层。有道谜题要拿到灌木丛下的东西，得先把灌木烧掉。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              9,
+              10
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A photograph of the circuit board",
+              "paragraphs": [
+                "Spanish engineer Ignacio García, known as booboo, wanted to get Linux running on the little player. In April 2009 he told the GP32Spain forum that Dingoo could give him no hardware information. He had identified the processor, memory, TV output chip and radio receiver from a single photograph of the board.",
+                "On 18 May he posted links to files and a quick start guide. On 3 June the blogger Gadgetmiser counted 137 downloads of the original Linux kernel, the core of the new system. The A320 forum then had 417 registered users."
+              ]
+            },
+            "ru": {
+              "heading": "Фотография платы",
+              "paragraphs": [
+                "Испанский инженер Игнасио Гарсия, известный под именем booboo, хотел запустить на плеере Linux. В апреле 2009 года он рассказал на форуме GP32Spain, что в Dingoo ему не смогли дать сведений об устройстве приставки. По одной фотографии платы он опознал процессор, память, микросхему вывода изображения на телевизор и радиоприёмник.",
+                "18 мая Гарсия выложил ссылки на файлы и краткое руководство. К 3 июня автор блога Gadgetmiser насчитал 137 загрузок первой версии ядра Linux для Dingoo, главной части новой системы. На форуме A320 тогда зарегистрировались 417 человек."
+              ]
+            },
+            "es": {
+              "heading": "Una foto de la placa",
+              "paragraphs": [
+                "El ingeniero español Ignacio García, conocido como booboo, quería hacer funcionar Linux en el pequeño reproductor. En abril de 2009 contó en el foro GP32Spain que Dingoo no había podido facilitarle información sobre los componentes. Con una sola foto de la placa había identificado el procesador, la memoria, el chip de salida de televisión y el receptor de radio.",
+                "El 18 de mayo publicó enlaces a los archivos y una guía de inicio rápido. El 3 de junio el bloguero Gadgetmiser contabilizó 137 descargas de la primera versión del núcleo de Linux para Dingoo, la pieza central del sistema. El foro de la A320 tenía entonces 417 usuarios registrados."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma foto da placa",
+              "paragraphs": [
+                "O engenheiro espanhol Ignacio García, conhecido como booboo, queria rodar Linux no pequeno aparelho. Em abril de 2009, contou no fórum GP32Spain que a Dingoo não pôde fornecer informações sobre o hardware. Com uma única foto da placa, identificou o processador, a memória, o chip de saída para a TV e o receptor de rádio.",
+                "Em 18 de maio, publicou links para os arquivos e um guia rápido. Em 3 de junho, o blogueiro Gadgetmiser contou 137 downloads da primeira versão do núcleo do Linux para Dingoo, a parte central do novo sistema. O fórum do A320 tinha então 417 usuários cadastrados."
+              ]
+            },
+            "fr": {
+              "heading": "Une photo de la carte électronique",
+              "paragraphs": [
+                "L’ingénieur espagnol Ignacio García, alias booboo, voulait faire tourner Linux sur le petit baladeur. En avril 2009, il a raconté sur le forum GP32Spain que Dingoo n’avait pu lui fournir aucune information sur les composants. À partir d’une seule photo de la carte, il avait identifié le processeur, la mémoire, la puce de sortie TV et le récepteur radio.",
+                "Le 18 mai, il a publié des liens vers les fichiers et un guide de démarrage. Le 3 juin, le blogueur Gadgetmiser a dénombré 137 téléchargements de la première version du noyau Linux pour Dingoo, le cœur du nouveau système. Le forum de l’A320 comptait alors 417 inscrits."
+              ]
+            },
+            "de": {
+              "heading": "Ein Foto der Platine",
+              "paragraphs": [
+                "Der spanische Ingenieur Ignacio García, in den Foren als booboo bekannt, wollte Linux auf dem kleinen Player zum Laufen bringen. Im April 2009 schrieb er im Forum GP32Spain, Dingoo habe ihm keine Informationen zur Hardware geben können. Auf einem einzigen Foto der Platine hatte er den Prozessor, den Speicher, den Chip für den TV-Ausgang und den Radioempfänger identifiziert.",
+                "Am 18. Mai stellte er Links zu den Dateien und einer Kurzanleitung ins Netz. Bis zum 3. Juni zählte der Blogger Gadgetmiser 137 Downloads der ersten Fassung des Linux-Kernels für den Dingoo, des Herzstücks des neuen Systems. Das A320-Forum hatte damals 417 registrierte Mitglieder."
+              ]
+            },
+            "ja": {
+              "heading": "基板の写真が1枚",
+              "paragraphs": [
+                "スペインの技術者で booboo と名乗るイグナシオ・ガルシアは、この小さなプレーヤーで Linux を動かそうとしていた。2009年4月、丁果からはハードウェアの情報を得られなかったと、掲示板 GP32Spain に書き込んでいる。基板の写真1枚から、プロセッサー、メモリー、テレビ出力用チップ、ラジオ受信機を突き止めた。",
+                "5月18日、彼はファイルと入門ガイドへのリンクを公開した。6月3日にブログの筆者 Gadgetmiser が数えたところ、新しいシステムの中核を担う丁果用 Linux カーネルの初版は137回ダウンロードされていた。当時、A320 の掲示板の登録者は417人だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一张电路板照片",
+              "paragraphs": [
+                "西班牙工程师伊格纳西奥·加西亚在网上叫 booboo。他想让这台小播放器跑起 Linux。2009 年 4 月，他在 GP32Spain 论坛上说，丁果方面没法提供硬件资料。仅凭一张电路板照片，他已经认出了处理器、内存、电视输出芯片和收音芯片。",
+                "5 月 18 日，他贴出了相关文件和入门指南的链接。6 月 3 日，博主 Gadgetmiser 统计了一下，新系统的核心部分，也就是最早那版丁果用 Linux 内核，已有 137 次下载。当时 A320 论坛有 417 名注册用户。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A choice at power-up",
+              "paragraphs": [
+                "By August Rigues could take both systems along. With a small startup program installed, he pressed Select at the Dingux logo to enter Linux. If he left the buttons alone, the regular player menu came up.",
+                "On 18 June 2012 the developers mth and Ayla announced that their OpenDingux was ready for ordinary users. It used the same startup program as Dingux. A flick of the power slider combined with a button could now adjust brightness or volume without leaving a game."
+              ]
+            },
+            "ru": {
+              "heading": "Выбор при включении",
+              "paragraphs": [
+                "В августе Ригес уже мог носить в кармане обе системы. После установки небольшой программы, загрузчика, достаточно было нажать Select при появлении эмблемы Dingux, чтобы попасть в Linux. Если кнопок не трогать, открывалось привычное меню плеера.",
+                "18 июня 2012 года разработчики mth и Ayla объявили, что их система OpenDingux готова для обычных пользователей. Ей подходил прежний загрузчик Dingux. Сдвигая выключатель и нажимая кнопку, можно было менять яркость или громкость прямо в игре."
+              ]
+            },
+            "es": {
+              "heading": "Una elección al encender",
+              "paragraphs": [
+                "En agosto, Rigues ya llevaba los dos sistemas en el bolsillo. Una vez instalado un pequeño programa de arranque, le bastaba con pulsar Select al aparecer el logotipo de Dingux para entrar en Linux. Si no tocaba ningún botón, se abría el menú habitual del reproductor.",
+                "El 18 de junio de 2012 los desarrolladores mth y Ayla anunciaron que su sistema OpenDingux ya estaba listo para el público general. Utilizaba el mismo programa de arranque que Dingux. Al deslizar el interruptor de encendido y pulsar un botón se podía ajustar el brillo o el volumen sin salir del juego."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma escolha ao ligar",
+              "paragraphs": [
+                "Em agosto, Rigues já levava os dois sistemas no bolso. Depois de instalar um pequeno programa de inicialização, bastava apertar Select quando aparecia o logotipo do Dingux para entrar no Linux. Sem apertar nada, ele chegava ao menu habitual do aparelho.",
+                "Em 18 de junho de 2012, os desenvolvedores mth e Ayla anunciaram que o OpenDingux estava pronto para o público em geral. O programa de inicialização era o mesmo do Dingux. Deslizando a chave de ligar e apertando um botão, dava para ajustar o brilho ou o volume sem sair do jogo."
+              ]
+            },
+            "fr": {
+              "heading": "Le choix au démarrage",
+              "paragraphs": [
+                "En août, Rigues avait déjà les deux systèmes en poche. Une fois un petit programme de démarrage installé, il lui suffisait d’appuyer sur Select à l’apparition du logo Dingux pour lancer Linux. Sans intervention de sa part, le menu habituel du baladeur s’affichait.",
+                "Le 18 juin 2012, les développeurs mth et Ayla ont annoncé que leur système OpenDingux était prêt pour le grand public. Il utilisait le même programme de démarrage que Dingux. En faisant coulisser l’interrupteur tout en appuyant sur un bouton, on pouvait régler la luminosité ou le volume sans quitter le jeu."
+              ]
+            },
+            "de": {
+              "heading": "Die Wahl beim Einschalten",
+              "paragraphs": [
+                "Im August hatte Rigues bereits beide Systeme in der Tasche. Nach der Installation eines kleinen Startprogramms drückte er beim Erscheinen des Dingux-Logos auf Select, um Linux aufzurufen. Ließ er die Tasten in Ruhe, öffnete sich das gewohnte Menü des Players.",
+                "Am 18. Juni 2012 meldeten die Entwickler mth und Ayla, ihr OpenDingux sei bereit für die breite Öffentlichkeit. Es nutzte das gleiche Startprogramm wie Dingux. Durch Betätigen des Ein- und Ausschalters in Kombination mit einer Taste ließen sich Helligkeit und Lautstärke mitten im Spiel ändern."
+              ]
+            },
+            "ja": {
+              "heading": "電源を入れて選ぶ",
+              "paragraphs": [
+                "8月にはリゲスも二つのシステムを持ち歩いていた。小さな起動プログラムを入れておけば、Dingux のロゴが出たところで Select を押すと Linux が立ち上がる。何も押さないと、いつものプレーヤーのメニューが開いた。",
+                "2012年6月18日、開発者の mth と Ayla は、一般の利用者向けに OpenDingux を公開した。起動プログラムは Dingux と共通だった。電源スイッチをスライドさせながらボタンを押せば、ゲームを続けたまま明るさや音量を調節できるようになった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "开机时的选择",
+              "paragraphs": [
+                "到了 8 月，里格斯出门已经能带上两套系统了。装好一个小小的引导程序，开机见到 Dingux 标志时按 Select 键，就能进入 Linux。如果什么键都不按，打开的就是熟悉的播放器菜单。",
+                "2012 年 6 月 18 日，开发者 mth 和 Ayla 宣布，他们的 OpenDingux 已经可以交给普通用户使用。原先 Dingux 的引导程序还能接着用。拨动电源开关，再配合按键，就能在游戏中调节亮度或音量。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "gemei-a330",
@@ -75,48 +614,570 @@
       "image": "design-concepts/platform-stickers/gemei.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://minexew.github.io/2023/05/24/ga330emu.html",
-        "https://github.com/AloysHF/DingooEmu"
+        "https://habr.com/ru/articles/119289/",
+        "https://gbatemp.net/threads/gemei-tech-a330-review.277717/",
+        "https://tech.sina.com.cn/digi/2010-12-01/03111584150.shtml",
+        "https://www.pcpop.com/article/596875_all.shtml",
+        "https://tech.sina.cn/2011-01-26/detail-iawzuney1868192.d.html",
+        "https://tech.sina.com.cn/digi/2010-12-09/03251594286.shtml",
+        "https://tech.sina.com.cn/digi/2011-04-28/09381734200.shtml",
+        "https://github.com/AloysHF/DingooEmu/blob/ab6f1ec68ca4de5ac90d5678c7db3b0821273e11/README.md",
+        "https://gemeibr.blogspot.com/2011/02/firmware-11-publicado-no-site-oficial.html",
+        "https://dingoo-scene.blogspot.com/2011/07/astroland-and-samegoo-ported-to-ga330.html",
+        "https://dingoobr.forumeiros.com/t1443-astrolander",
+        "https://dingoobr.forumeiros.com/t1444-samegoo-121",
+        "https://minexew.github.io/2023/05/24/ga330emu.html"
       ],
       "specs": {
+        "display": "320 × 240 px",
         "software": "Native ARM applications",
         "formats": "CC / C2S / C3S",
         "input": "D-pad / face buttons"
       },
       "copy": {
         "en": {
-          "headline": "A handheld with its own software",
-          "article": "Gemei A330 belonged to a wave of inexpensive Chinese multimedia handhelds. Like Dingoo, it could play familiar retro games, but its native ARM software was a different world, distributed in device-specific executable formats. Those programs were easy to miss when collectors focused only on emulators. Its surviving games show why similar-looking handhelds should not automatically be treated as the same platform: the software behind the shell matters."
+          "headline": "Internet Games across the room",
+          "article": "On the wireless Gemei A330, the menu for playing with someone close by was called Internet Games, inside the Game Center. One player chose Create Server, the other Search Server. The two handhelds talked directly over a 2.4 GHz radio link. If your opponent wandered too far away and the connection broke, the A330 offered to let you carry on alone."
         },
         "es": {
-          "headline": "Una portátil con software propio",
-          "article": "La Gemei A330 perteneció a la ola de portátiles multimedia económicas fabricadas en China. Como Dingoo, podía ejecutar juegos retro conocidos, pero su software nativo ARM formaba un mundo distinto, distribuido en formatos específicos del dispositivo. Estos programas pasaban desapercibidos cuando solo se miraban los emuladores. Sus juegos recuerdan que dos portátiles parecidas no son necesariamente la misma plataforma: importa el software que llevan dentro."
+          "headline": "Internet al otro lado de la habitación",
+          "article": "En la Gemei A330 con conexión inalámbrica, la opción de Game Center para jugar con alguien que estaba cerca se llamaba Internet Games. Un jugador elegía Create Server y el otro lo buscaba con Search Server. Las dos consolas se comunicaban directamente por radio en la banda de 2,4 GHz. Si tu rival se alejaba demasiado y se cortaba la conexión, la A330 te ofrecía seguir la partida en solitario."
         },
         "pt-BR": {
-          "headline": "Um portátil com software próprio",
-          "article": "O Gemei A330 fez parte de uma onda de portáteis multimídia baratos da China. Como o Dingoo, podia rodar jogos retrô conhecidos, mas tinha um mundo diferente de aplicativos ARM nativos, distribuídos em formatos próprios do aparelho. Esses programas eram facilmente esquecidos por quem olhava apenas os emuladores. Os jogos preservados mostram que aparelhos parecidos não são necessariamente a mesma plataforma: o software interno importa."
+          "headline": "Internet do outro lado da sala",
+          "article": "No Gemei A330 com conexão sem fio, a opção do Game Center para jogar com alguém ali por perto se chamava Internet Games. Um jogador escolhia Create Server e o outro o procurava em Search Server. Os dois aparelhos se comunicavam diretamente por rádio na faixa de 2,4 GHz. Se o adversário se afastasse demais e a conexão caísse, o A330 oferecia a opção de continuar a partida sozinho."
         },
         "ru": {
-          "headline": "Приставка со своими программами",
-          "article": "Gemei A330 принадлежала к волне недорогих китайских мультимедийных портативок. Как и Dingoo, она запускала знакомые ретроигры, но её нативные ARM-программы представляли отдельный мир со своими форматами файлов. Эти игры легко не заметить, если смотреть только на эмуляторы. Сохранившиеся проекты напоминают, что две внешне похожие портативки не обязательно принадлежат одной платформе: важно то, какое ПО живёт внутри."
+          "headline": "Интернет на другом конце комнаты",
+          "article": "У приставки Gemei A330 с беспроводной связью пункт меню Game Center для игры с соседом назывался Internet Games. Один игрок выбирал Create Server, другой искал его через Search Server. Приставки связывались между собой по радио на частоте 2,4 ГГц. Если соперник отходил слишком далеко и связь прерывалась, на экране появлялось предложение продолжить партию в одиночку."
         },
         "fr": {
-          "headline": "Une portable avec ses propres jeux",
-          "article": "La Gemei A330 appartient à la vague des petites consoles multimédias chinoises abordables. Comme la Dingoo, elle pouvait lancer des jeux rétro connus, mais ses logiciels ARM natifs formaient un univers distinct, distribué dans des formats propres à l'appareil. Ces programmes passaient inaperçus quand on ne regardait que les émulateurs. Ils rappellent que deux consoles semblables ne sont pas forcément la même plateforme : le logiciel compte."
+          "headline": "Internet à l’autre bout de la pièce",
+          "article": "Sur la Gemei A330 dotée d’une liaison sans fil, la rubrique du Game Center pour jouer avec son voisin s’appelait Internet Games. L’un choisissait Create Server, l’autre le cherchait avec Search Server. Les consoles communiquaient directement par radio sur la bande des 2,4 GHz. Si votre adversaire s’éloignait trop et que la liaison se coupait, l’A330 vous proposait de poursuivre la partie en solo."
         },
         "de": {
-          "headline": "Ein Handheld mit eigener Software",
-          "article": "Der Gemei A330 gehörte zu einer Welle preiswerter chinesischer Multimedia-Handhelds. Wie der Dingoo konnte er bekannte Retrospiele abspielen, doch seine nativen ARM-Programme bildeten eine eigene Welt mit gerätespezifischen Dateiformaten. Wer nur auf Emulatoren achtete, übersah solche Titel leicht. Die erhaltenen Spiele zeigen, warum ähnlich aussehende Geräte nicht automatisch dieselbe Plattform sind: Die Software unter der Hülle zählt."
+          "headline": "Internet am anderen Ende des Zimmers",
+          "article": "Auf dem Gemei A330 mit Funkmodul hieß der Menüpunkt im Game Center für eine Partie mit dem Sitznachbarn Internet Games. Einer wählte Create Server, der andere suchte ihn über Search Server. Die beiden Handhelds funkten direkt miteinander im 2,4-GHz-Band. Falls dein Gegner sich zu weit entfernte und die Verbindung abriss, bot dir der A330 an, allein weiterzuspielen."
         },
         "ja": {
-          "headline": "独自ソフトを持つ携帯機",
-          "article": "Gemei A330は、中国から登場した手頃なマルチメディア携帯機の一つだった。Dingooと同様に昔のゲームを動かせたが、ARM向けの独自アプリは機種固有の形式で配布される別の世界だ。エミュレーターだけに注目すると、その存在は見落とされやすい。残されたゲームは、見た目が似た携帯機でも同じプラットフォームとは限らず、中で動くソフトこそ重要だと教えてくれる。"
+          "headline": "部屋の端までのインターネット",
+          "article": "無線機能を備えた歌美 A330 で、すぐそばにいる相手と遊ぶときにGame Center で開く項目の名前は Internet Games だった。一方が Create Server を選び、もう一方が Search Server で相手を探す。2台は2.4 GHz 帯の無線で直接つながる。対戦相手が遠くへ行きすぎて接続が切れると、A330 は一人で続きを遊ぶかどうかを尋ねてくれた。"
         },
         "zh-CN": {
-          "headline": "拥有独立软件的掌机",
-          "article": "Gemei A330 属于一批价格低廉的中国多媒体掌机。它和 Dingoo 一样能玩熟悉的复古游戏，但原生 ARM 软件是另一个世界，采用设备专属的可执行格式。若只关注模拟器，这些作品很容易被忽视。留下的游戏提醒我们：外形相似的掌机不一定属于同一平台，机壳内部的软件同样重要。"
+          "headline": "房间另一头的“互联网”",
+          "article": "用带无线功能的歌美 A330 和身边的人打场游戏，英文菜单里要找的是 Game Center 下面的 Internet Games。一个人选 Create Server，另一个人用 Search Server 找他。两台掌机通过 2.4 GHz 无线信号直接通信。对手走得太远，连接断了，A330 还会问你要不要一个人接着玩。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Хабр · FAQ по Gemei A330 · 2011-05-14",
+        "GBAtemp · Gemei Tech A330 Review · 2011-02-04",
+        "太平洋电脑网 via 新浪科技 · 3D游戏 歌美A330版《7 days》火爆上线 · 2010-12-01",
+        "泡泡网 · 低价智能成主流 近期上市PMP新机盘点 · 2010-11-10",
+        "太平洋科技 via 新浪科技 · 丁果科技王晓军 做中国人自己的掌上游戏 · 2011-01-26",
+        "太平洋电脑网 via 新浪科技 · KOF格斗之王风云再现 歌美A330激情展现 · 2010-12-09",
+        "太平洋电脑网安徽站 via 新浪科技 · 3D游戏时尚把玩！ 歌美多玩A330仅399 · 2011-04-28",
+        "DingooEmu · DingooEmu — A Dingoo A320 and Gemei A330 emulator written in Rust",
+        "Gemei · Firmware 1.1 publicado no site oficial da Gemei · 2011-02-19",
+        "dingoo-scene · Astroland and Samegoo ported to GA330 · 2011-07-10",
+        "Fórum DingooBR · AstroLander · 2011-07-05",
+        "Fórum DingooBR · SameGoo 1.21 · 2011-07-05",
+        "minexew · Emulating an obscure platform: Gemei A330 · 2023-05-24"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Finding a player and the language menu",
+          "GBAtemp tries the wireless link",
+          "7 Days on Gemei",
+          "The 599 yuan model",
+          "Wang Xiaojun on the partnership",
+          "The King of Fighters on two units",
+          "The version without radio link",
+          "ARM program formats",
+          "Four games with firmware 1.1",
+          "SameGoo and Astro Lander manuals",
+          "Astro Lander on DingooBR",
+          "SameGoo 1.21 on DingooBR",
+          "minexew’s emulator and save test"
+        ],
+        "ru": [
+          "Поиск соперника и меню языков",
+          "Проверка связи в GBAtemp",
+          "7 Days для Gemei",
+          "Модель за 599 юаней",
+          "Ван Сяоцзюнь о партнёрстве",
+          "The King of Fighters на двух приставках",
+          "Версия без радиосвязи",
+          "Форматы программ для ARM",
+          "Четыре игры в комплекте 1.1",
+          "Инструкции к SameGoo и Astro Lander",
+          "Astro Lander на DingooBR",
+          "SameGoo 1.21 на DingooBR",
+          "Эмулятор minexew и проверка сохранения"
+        ],
+        "es": [
+          "Buscar rival y cambiar de idioma",
+          "GBAtemp prueba la conexión",
+          "7 Days en Gemei",
+          "El modelo de 599 yuanes",
+          "Wang Xiaojun explica la alianza",
+          "The King of Fighters en dos consolas",
+          "La versión sin conexión inalámbrica",
+          "Formatos para programas ARM",
+          "Cuatro juegos con el firmware 1.1",
+          "Manuales de SameGoo y Astro Lander",
+          "Astro Lander en DingooBR",
+          "SameGoo 1.21 en DingooBR",
+          "El emulador de minexew y la prueba de guardado"
+        ],
+        "pt-BR": [
+          "Como achar um adversário e trocar de idioma",
+          "GBAtemp testa a conexão",
+          "7 Days no Gemei",
+          "O modelo de 599 yuans",
+          "Wang Xiaojun explica a parceria",
+          "The King of Fighters em dois aparelhos",
+          "Modelo sem módulo de rádio",
+          "Formatos de programas ARM",
+          "Quatro jogos no pacote 1.1",
+          "Manuais de SameGoo e Astro Lander",
+          "Astro Lander no DingooBR",
+          "SameGoo 1.21 no DingooBR",
+          "O emulador de minexew e o teste de gravação"
+        ],
+        "fr": [
+          "Trouver un adversaire et changer de langue",
+          "GBAtemp teste la liaison sans fil",
+          "7 Days sur Gemei",
+          "Le modèle à 599 yuans",
+          "Wang Xiaojun explique le partenariat",
+          "The King of Fighters sur deux consoles",
+          "L’édition sans module radio",
+          "Formats des programmes ARM",
+          "Quatre jeux avec le micrologiciel 1.1",
+          "Notices de SameGoo et Astro Lander",
+          "Astro Lander sur DingooBR",
+          "SameGoo 1.21 sur DingooBR",
+          "L’émulateur de minexew et la sauvegarde"
+        ],
+        "de": [
+          "Gegnersuche und Sprachauswahl",
+          "GBAtemp testet die Funkverbindung",
+          "7 Days auf dem Gemei",
+          "Das Modell für 599 Yuan",
+          "Wang Xiaojun über die Zusammenarbeit",
+          "The King of Fighters auf zwei Geräten",
+          "Die Ausgabe ohne Funkmodul",
+          "Programmformate für ARM",
+          "Vier Spiele mit Firmware 1.1",
+          "Anleitungen zu SameGoo und Astro Lander",
+          "Astro Lander bei DingooBR",
+          "SameGoo 1.21 bei DingooBR",
+          "minexew testet das Speichern im Emulator"
+        ],
+        "ja": [
+          "対戦相手の検索と言語設定",
+          "GBAtemp の無線対戦テスト",
+          "歌美版『7 Days』",
+          "599元のモデル",
+          "王暁軍が語る両社の協力",
+          "2台で遊ぶ『KOF』",
+          "無線機能のないモデル",
+          "ARM プログラムの形式",
+          "ファームウェア 1.1 同梱の4本",
+          "『SameGoo』と『Astro Lander』の説明書",
+          "DingooBR に登場した『Astro Lander』",
+          "DingooBR の『SameGoo』1.21",
+          "minexew のエミュレーターとセーブの試験"
+        ],
+        "zh-CN": [
+          "联机与语言设置",
+          "GBAtemp 联机实测",
+          "歌美版《七夜》",
+          "报价 599 元的机型",
+          "王晓军谈两家合作",
+          "《拳皇》双机对战",
+          "取消无线互联的时尚版",
+          "ARM 程序格式",
+          "1.1 版固件附带的四款游戏",
+          "《SameGoo》和《Astro Lander》说明书",
+          "DingooBR 介绍《Astro Lander》",
+          "DingooBR 介绍《SameGoo》1.21",
+          "minexew 的模拟器和存档测试"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          2,
+          4,
+          7,
+          8,
+          13
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A partner for a fighting game",
+              "paragraphs": [
+                "In November 2010 the Chinese magazine PCPOP listed the 4 GB Gemei A330 at 599 yuan. It came in black or white with a three-inch screen. Wang Xiaojun, a manager at the Dingoo studio in Chengdu, explained the partnership. His team knew how to make games and tools for developers. Gemei knew how to sell a brand.",
+                "A December feature on The King of Fighters listed the ’97, ’98 and 2003 editions. The writers reported that two machines stayed reasonably in step within ten metres with a clear path between them. The link worked in several built-in emulators. The Game Boy Advance emulator had to do without it."
+              ]
+            },
+            "ru": {
+              "heading": "Партнёр для поединка",
+              "paragraphs": [
+                "В ноябре 2010 года китайское издание PCPOP сообщало, что Gemei A330 с 4 ГБ памяти стоит 599 юаней. Приставку с трёхдюймовым экраном выпускали в белом и чёрном корпусах. Ван Сяоцзюнь, один из руководителей студии Dingoo в Чэнду, объяснял, как сложилось партнёрство. Его команда умела делать игры и инструменты для разработчиков. В Gemei знали, как продвигать марку.",
+                "В декабре в обзоре серии файтингов The King of Fighters для A330 перечислили выпуски 1997, 1998 и 2003 годов. По наблюдениям авторов, изображение на двух приставках почти совпадало, если их разделяло не больше десяти метров без преград. Связь работала в нескольких встроенных эмуляторах. Эмулятор Game Boy Advance обходился без неё."
+              ]
+            },
+            "es": {
+              "heading": "Con quién pelear",
+              "paragraphs": [
+                "En noviembre de 2010 la publicación china PCPOP anunciaba la Gemei A330 de 4 GB a 599 yuanes. Tenía pantalla de tres pulgadas y venía en blanco o negro. Wang Xiaojun, uno de los responsables del estudio Dingoo en Chengdu, explicó cómo se habían asociado. Su equipo sabía hacer juegos y herramientas para los desarrolladores. En Gemei sabían promocionar una marca.",
+                "Un reportaje de diciembre sobre The King of Fighters mencionaba las ediciones de 1997, 1998 y 2003. Según los autores, dos consolas se mantenían bastante bien sincronizadas hasta a diez metros de distancia si no había obstáculos. Varios emuladores incorporados permitían jugar así. El de Game Boy Advance carecía de esa función."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um parceiro para a luta",
+              "paragraphs": [
+                "Em novembro de 2010, a publicação chinesa PCPOP anunciava o Gemei A330 de 4 GB por 599 yuans. Com tela de três polegadas, ele vinha em preto ou branco. Wang Xiaojun, um dos dirigentes do estúdio Dingoo em Chengdu, explicou a parceria. Sua equipe sabia criar jogos e ferramentas para desenvolvedores. A Gemei sabia promover uma marca.",
+                "Uma matéria de dezembro sobre The King of Fighters citava as edições de 1997, 1998 e 2003. Segundo os autores, dois aparelhos a até dez metros de distância ficavam bem sincronizados quando não havia obstáculos entre eles. Vários emuladores do console ofereciam esse recurso. O de Game Boy Advance ficou de fora."
+              ]
+            },
+            "fr": {
+              "heading": "Un partenaire de combat",
+              "paragraphs": [
+                "En novembre 2010, le magazine chinois PCPOP annonçait la Gemei A330 de 4 Go à 599 yuans. La console à écran de trois pouces existait en noir et en blanc. Wang Xiaojun, l’un des dirigeants du studio Dingoo à Chengdu, a expliqué comment ils s’étaient associés. Son équipe savait créer des jeux et des outils de développement. Gemei savait promouvoir une marque.",
+                "Un article de décembre sur The King of Fighters citait les éditions 1997, 1998 et 2003. Selon les auteurs, les deux consoles restaient bien synchronisées jusqu’à dix mètres de distance en l’absence d’obstacle. Plusieurs émulateurs intégrés permettaient de jouer ainsi. Celui de la Game Boy Advance était dépourvu de cette fonction."
+              ]
+            },
+            "de": {
+              "heading": "Ein Partner für den Zweikampf",
+              "paragraphs": [
+                "Im November 2010 gab das chinesische Magazin PCPOP den Preis für den Gemei A330 mit 4 GB Speicher mit 599 Yuan an. Das Gerät hatte ein Drei-Zoll-Display und war in Schwarz oder Weiß erhältlich. Wang Xiaojun von der Leitung des Dingoo-Studios in Chengdu erklärte die Partnerschaft. Sein Team verstand sich auf Spiele und Entwicklungswerkzeuge. Gemei wusste, wie man eine Marke bekannt macht.",
+                "Ein Artikel vom Dezember zu The King of Fighters nannte die Ausgaben von 1997, 1998 und 2003. Laut den Autoren liefen zwei Geräte auf bis zu zehn Meter Entfernung recht gut synchron, solange nichts dazwischenstand. Mehrere eingebaute Emulatoren unterstützten die Funkverbindung. Beim Emulator für den Game Boy Advance fehlte diese Funktion."
+              ]
+            },
+            "ja": {
+              "heading": "対戦相手を見つける",
+              "paragraphs": [
+                "2010年11月、中国の情報サイト「泡泡網」はメモリー4 GB の歌美 A330 を599元と紹介した。画面は3インチで、本体は白と黒の2色。成都のゲーム開発会社、丁果で副総経理を務める王暁軍は、両社が手を組んだ理由をこう説明している。自分たちはゲームと開発ツールを作るのが得意だった。歌美はブランドを売り込むのが得意だった。",
+                "12月の『ザ・キング・オブ・ファイターズ』の紹介記事には、1997年、1998年、2003年の作品が並ぶ。記事によれば、間に遮るものがなければ10メートル以内の距離で2台の動きはおおむね一致した。内蔵のエミュレーターのいくつかが無線対戦に対応していた。ゲームボーイアドバンス用にはこの機能がなかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "找个对手过两招",
+              "paragraphs": [
+                "2010 年 11 月，泡泡网给歌美多玩 A330 的 4 GB 版报出了 599 元的价格。机器用的是 3 英寸屏幕，机身有黑白两色。成都丁果科技副总经理王晓军解释过两家为什么会走到一起。他们的团队擅长做游戏、搭建开发平台，歌美擅长营销和品牌推广。",
+                "12 月的一篇《拳皇》试玩报道列出了 97、98 和 2003 等版本。据报道，两台机器相距十米以内，中间没有遮挡，同步效果还算令人满意。机内几款模拟器都能用这个功能。GBA 模拟器则没法联机。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Press a little closer to the middle",
+              "paragraphs": [
+                "The GBAtemp reviewer who wrote as Another World liked the softer buttons on the Gemei. He compared it with a different machine, the Dingoo A330. A light touch at the very edge of the Gemei’s directional pad sometimes went unnoticed in the menus. Pressing closer to the centre worked. He never saw the problem during emulated games.",
+                "The shape alone made shopping tricky. In April 2011 an offer in Anhui listed a 4 GB edition called 时尚版 for 399 yuan. Gemei used the same mould for the shell and left out the wireless module."
+              ]
+            },
+            "ru": {
+              "heading": "Чуть ближе к середине",
+              "paragraphs": [
+                "Обозреватель сайта GBAtemp под псевдонимом Another World похвалил мягкие кнопки Gemei. Он сравнивал её с другой приставкой с тем же индексом, Dingoo A330. В меню Gemei лёгкое нажатие на самый край крестовины иногда пропадало. Стоило нажать ближе к центру, и курсор двигался. В играх на эмуляторах автор такого не замечал.",
+                "Выбирать приставку по внешности было непросто. В апреле 2011 года в китайской провинции Аньхой за издание 时尚版 с 4 ГБ памяти просили 399 юаней. Для корпуса использовали ту же форму, но в этой версии уже не было модуля беспроводной связи."
+              ]
+            },
+            "es": {
+              "heading": "Un poco más cerca del centro",
+              "paragraphs": [
+                "El autor de la reseña de GBAtemp, que firmaba como Another World, agradeció que la Gemei tuviera botones más blandos. La comparaba con otra consola, la Dingoo A330. En los menús de la Gemei, una pulsación suave en el borde de la cruceta podía pasar inadvertida. Bastaba con pulsar más cerca del centro. Con los juegos emulados nunca le ocurrió.",
+                "Era difícil elegir solo por el aspecto. En abril de 2011, en la provincia china de Anhui, se ofrecía una edición de 4 GB llamada 时尚版 por 399 yuanes. Gemei usó el mismo molde para la carcasa y prescindió del módulo inalámbrico."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um pouco mais para o centro",
+              "paragraphs": [
+                "O autor da análise do GBAtemp, que assinava como Another World, gostou dos botões mais macios do Gemei. Ele o comparou com outro portátil de mesmo número, o Dingoo A330. Às vezes, nos menus do Gemei, um toque leve bem na ponta do direcional passava despercebido. Era só apertar mais perto do centro. Nos jogos emulados isso nunca aconteceu com ele.",
+                "Escolher pela aparência era complicado. Em abril de 2011, uma oferta na província chinesa de Anhui anunciava a edição de 4 GB chamada 时尚版 por 399 yuans. A Gemei usou o mesmo molde para a carcaça e retirou o módulo de comunicação sem fio."
+              ]
+            },
+            "fr": {
+              "heading": "Un peu plus près du centre",
+              "paragraphs": [
+                "Le critique de GBAtemp qui signait Another World a apprécié les boutons plus souples de la Gemei. Il la comparait à une autre console portant le même numéro, la Dingoo A330. Dans les menus de la Gemei, une légère pression au bout de la croix directionnelle restait parfois sans effet. Il suffisait d’appuyer plus près du centre. Il n’a jamais rencontré ce problème dans les jeux émulés.",
+                "Difficile de se fier aux apparences pour choisir. En avril 2011, une offre dans la province chinoise de l’Anhui proposait une version de 4 Go appelée 时尚版 à 399 yuans. Gemei avait conservé le moule du boîtier et supprimé le module sans fil."
+              ]
+            },
+            "de": {
+              "heading": "Etwas näher an der Mitte",
+              "paragraphs": [
+                "Dem GBAtemp-Autor, der unter dem Namen Another World schrieb, gefielen die weicheren Tasten des Gemei. Als Vergleich diente ihm ein anderer Handheld mit derselben Nummer, der Dingoo A330. Beim Blättern in den Menüs reagierte der Gemei manchmal nicht auf einen leichten Druck am äußersten Rand des Steuerkreuzes. Näher an der Mitte klappte es. In emulierten Spielen trat das Problem bei ihm nie auf.",
+                "Beim Kauf konnte der erste Eindruck täuschen. Im April 2011 wurde in der chinesischen Provinz Anhui eine 4-GB-Ausgabe namens 时尚版 für 399 Yuan angeboten. Gemei verwendete dieselbe Gussform für das Gehäuse und ließ das Funkmodul weg."
+              ]
+            },
+            "ja": {
+              "heading": "少し中央寄りを押す",
+              "paragraphs": [
+                "GBAtemp に Another World の名で記事を書いた評者は、歌美の柔らかいボタンを気に入った。比較したのは同じ型番を持つ別の携帯機、丁果 A330 だ。歌美では十字キーの端を軽く押しても、メニューが反応しないことがある。もう少し中央寄りを押せばよかった。エミュレーターで遊んでいる最中には一度も起こらなかったという。",
+                "外見だけで機種を選ぶのは難しかった。2011年4月、中国の安徽省では「時尚版」と呼ばれる4 GB モデルが399元で売り出されている。筐体の金型は共通だが、このモデルでは無線モジュールが省かれていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "往中间挪一点",
+              "paragraphs": [
+                "GBAtemp 上署名 Another World 的评测者喜欢歌美按键偏软的手感。他拿来比较的是另一台同样叫 A330 的掌机，丁果 A330。在歌美的菜单里，轻按十字键最外沿，有时机器没反应。往中间挪一点再按就好了。他用模拟器玩游戏时倒是一次也没碰到这个问题。",
+                "买机器光看模样还真不好挑。2011 年 4 月，安徽市场上有一款 4 GB 的歌美 A330 时尚版，报价 399 元。外壳用的还是同一套模具，里面却省去了无线互联模块。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2,
+              8
+            ],
+            [
+              1,
+              2,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Nine presses or eleven?",
+              "paragraphs": [
+                "For owners who couldn’t read Chinese, xHR counted the steps to the language setting. Starting at the far right of the menu, you pressed down nine times and then A. After the system software changed from 1.0 to 1.1, it took eleven presses.",
+                "The console’s own games changed names too. On version 1.0, programs for its ARM processor ended in .cc. In one build of 1.1, the menu recognised .c2s for single-player 2D games and .c3s for 3D. Another build accepted .cc again."
+              ]
+            },
+            "ru": {
+              "heading": "Девять раз или одиннадцать?",
+              "paragraphs": [
+                "Для тех, кто не читал по-китайски, автор руководства на «Хабре» под именем xHR сосчитал шаги до выбора языка. Из крайнего правого пункта меню полагалось нажать девять раз вниз, затем A. После обновления системы с версии 1.0 до 1.1 понадобилось уже одиннадцать нажатий вниз.",
+                "У собственных игр приставки тоже поменялись имена файлов. При версии 1.0 программы для её процессора ARM носили расширение .cc. В одной из сборок версии 1.1 меню узнавало одиночные двухмерные игры по расширению .c2s, трёхмерные по .c3s. В другой сборке снова принимало .cc."
+              ]
+            },
+            "es": {
+              "heading": "¿Nueve pulsaciones u once?",
+              "paragraphs": [
+                "Para quienes no sabían leer chino, xHR contó los pasos hasta el ajuste de idioma. Desde el extremo derecho del menú había que pulsar nueve veces hacia abajo y luego A. Al actualizar el sistema de la versión 1.0 a la 1.1, hacían falta once pulsaciones hacia abajo.",
+                "También cambiaron los nombres de archivo de los juegos propios de la consola. En la versión 1.0 los programas para su procesador ARM terminaban en .cc. En una de las revisiones de la 1.1 el menú reconocía .c2s para los juegos individuales en 2D y .c3s para los de 3D. Otra revisión volvió a admitir .cc."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Nove vezes ou onze?",
+              "paragraphs": [
+                "Para quem não sabia ler chinês, xHR contou os passos até o ajuste de idioma. A partir da última opção à direita do menu, era preciso apertar para baixo nove vezes e depois A. Com a atualização do sistema da versão 1.0 para a 1.1, passaram a ser onze toques para baixo.",
+                "Os arquivos dos jogos próprios do aparelho também mudaram de nome. Na versão 1.0, os programas para o processador ARM terminavam em .cc. Em uma das revisões da 1.1, o menu reconhecia a extensão .c2s nos jogos individuais em 2D e .c3s nos de 3D. Outra revisão voltou a aceitar .cc."
+              ]
+            },
+            "fr": {
+              "heading": "Neuf pressions ou onze ?",
+              "paragraphs": [
+                "Pour ceux qui ne lisaient pas le chinois, xHR a compté les étapes jusqu’au réglage de la langue. En partant du menu tout à droite, on appuyait neuf fois vers le bas, puis sur A. Une fois le logiciel système passé de la version 1.0 à la 1.1, il fallait appuyer onze fois vers le bas.",
+                "Les fichiers des jeux propres à la console ont aussi changé de nom. Dans la version 1.0, les programmes pour son processeur ARM portaient l’extension .cc. Dans l’une des révisions de la 1.1, le menu reconnaissait .c2s pour les jeux solo en 2D et .c3s pour ceux en 3D. Une autre révision a rétabli la prise en charge de .cc."
+              ]
+            },
+            "de": {
+              "heading": "Neunmal oder elfmal drücken?",
+              "paragraphs": [
+                "Für alle, die kein Chinesisch lesen konnten, zählte xHR die Schritte bis zur Sprachauswahl. Vom Menü ganz rechts ging es neunmal nach unten, dann drückte man A. Nach dem Wechsel von Systemversion 1.0 auf 1.1 waren es elf Schritte nach unten.",
+                "Auch die Dateien der eigens für das Gerät geschriebenen Spiele bekamen neue Namen. Unter Version 1.0 endeten Programme für den ARM-Prozessor auf .cc. Eine Fassung von 1.1 erkannte 2D-Spiele für einen Spieler an .c2s und 3D-Spiele an .c3s. Eine andere akzeptierte wieder .cc."
+              ]
+            },
+            "ja": {
+              "heading": "9回か11回か",
+              "paragraphs": [
+                "中国語が読めない人のために、xHR が言語設定までの操作を数えてくれた。右端のメニューから下を9回押し、次に A を押す。システムソフトがバージョン 1.0 から 1.1 になると、下を11回押す必要があった。",
+                "専用ゲームのファイル名も変わった。1.0 では本体の ARM プロセッサー用のプログラムに .cc という拡張子がついていた。1.1 のある版では一人用の2Dゲームを .c2s、3Dゲームを .c3s で見分ける。別の版では .cc もまた使えるようになった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "按九下还是十一下",
+              "paragraphs": [
+                "为了帮不懂中文的人找到语言设置，xHR 数了一下要按几次键。先把菜单移到最右边，按九下方向键下，再按 A。系统从 1.0 升到 1.1 以后，向下要按十一下了。",
+                "专门给这台掌机写的游戏也换了文件名。在 1.0 版系统上，供机器里的 ARM 处理器运行的程序以 .cc 结尾。到了 1.1 的一个版本，菜单靠 .c2s 识别 2D 单人游戏，靠 .c3s 识别 3D 单人游戏。另一个版本又认得 .cc 了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              10,
+              12
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two games from Harteex",
+              "paragraphs": [
+                "In July 2011 two ports by the programmer Harteex appeared on the Brazilian DingooBR forum. In SameGoo 1.21 you pressed A to clear a group of matching pieces to music by Daniel Kvarfordt. A pair earned no points. Four at once earned four, six earned sixteen. Clearing the board added a thousand.",
+                "The other game travelled in silence. In this soundless edition of Ben Brewer’s Astro Lander, with improvements by Russell Bernhardt, the shoulder buttons fired sideways thrusters. A lifted the craft. Touching down gently near the middle of the green pad earned bonuses, as did saving time and fuel."
+              ]
+            },
+            "ru": {
+              "heading": "Две игры от Harteex",
+              "paragraphs": [
+                "В июле 2011 года на бразильском форуме DingooBR рассказали о двух играх, которые перенёс на Gemei программист Harteex. В SameGoo 1.21 под музыку Даниэля Кварфордта игрок нажимал A, чтобы убрать группу одноцветных фигурок. Пара очков не давала. Четыре фигурки за раз приносили четыре очка, шесть давали шестнадцать. За пустое поле добавляли тысячу.",
+                "Вторая игра обошлась без звука. В этой версии Astro Lander Бена Брюэра с доработками Рассела Бернхардта верхние кнопки включали боковые двигатели. Кнопка A поднимала корабль. Премию давали за мягкую посадку близко к середине зелёной площадки и за экономию времени и топлива."
+              ]
+            },
+            "es": {
+              "heading": "Dos juegos de Harteex",
+              "paragraphs": [
+                "En julio de 2011 el foro brasileño DingooBR presentó dos juegos que el programador Harteex había adaptado a la Gemei. En SameGoo 1.21 pulsabas A para eliminar grupos de piezas del mismo color al son de la música de Daniel Kvarfordt. Una pareja valía cero puntos. Cuatro piezas a la vez daban cuatro puntos y seis daban dieciséis. Vaciar el tablero sumaba mil.",
+                "El segundo juego llegó sin sonido. En esta edición de Astro Lander, de Ben Brewer con mejoras de Russell Bernhardt, los botones superiores activaban los propulsores laterales. Con A elevabas la nave. Había bonificaciones por aterrizar con suavidad cerca del centro de la plataforma verde y por ahorrar tiempo y combustible."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois jogos de Harteex",
+              "paragraphs": [
+                "Em julho de 2011, o fórum brasileiro DingooBR apresentou dois jogos que o programador Harteex adaptou para o Gemei. Em SameGoo 1.21, você apertava A para eliminar grupos de peças da mesma cor ao som da música de Daniel Kvarfordt. Um par não valia ponto. Quatro peças de uma vez rendiam quatro pontos, seis rendiam dezesseis. Limpar o tabuleiro dava mais mil.",
+                "O outro jogo veio sem som. Nessa edição de Astro Lander, de Ben Brewer com melhorias de Russell Bernhardt, os botões superiores acionavam os propulsores laterais. O botão A fazia a nave subir. Pousar com suavidade perto do centro da plataforma verde rendia bônus, assim como economizar tempo e combustível."
+              ]
+            },
+            "fr": {
+              "heading": "Deux jeux signés Harteex",
+              "paragraphs": [
+                "En juillet 2011, le forum brésilien DingooBR a présenté deux jeux adaptés à la Gemei par le programmeur Harteex. Dans SameGoo 1.21, on appuyait sur A pour éliminer des groupes de pièces de même couleur sur une musique de Daniel Kvarfordt. Une paire ne rapportait rien. Quatre pièces d’un coup valaient quatre points, six en valaient seize. Vider le plateau en rapportait mille de plus.",
+                "Le second jeu est arrivé sans le son. Dans cette édition d’Astro Lander, de Ben Brewer avec des améliorations de Russell Bernhardt, les gâchettes actionnaient les propulseurs latéraux. A faisait monter l’engin. Atterrir en douceur près du centre de la plateforme verte rapportait des bonus, tout comme économiser du temps et du carburant."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Spiele von Harteex",
+              "paragraphs": [
+                "Im Juli 2011 stellte das brasilianische Forum DingooBR zwei Spiele vor, die der Programmierer Harteex auf den Gemei übertragen hatte. In SameGoo 1.21 räumte man zur Musik von Daniel Kvarfordt mit A Gruppen gleichfarbiger Steine ab. Ein Paar brachte keine Punkte. Vier Steine auf einmal brachten vier, sechs ergaben sechzehn. Für ein leeres Spielfeld gab es tausend Punkte extra.",
+                "Das andere Spiel kam ohne Ton aus. In dieser Fassung von Ben Brewers Astro Lander mit Verbesserungen von Russell Bernhardt feuerten die Schultertasten die seitlichen Düsen. Mit A stieg das Raumschiff auf. Eine sanfte Landung nahe der Mitte der grünen Plattform brachte Bonuspunkte, ebenso ein sparsamer Umgang mit Zeit und Treibstoff."
+              ]
+            },
+            "ja": {
+              "heading": "Harteex が移植した2本",
+              "paragraphs": [
+                "2011年7月、ブラジルの掲示板 DingooBR でプログラマーの Harteex が歌美に移植したゲームが2本紹介された。『SameGoo』1.21 ではダニエル・クヴァルフォルトの音楽に乗せて、A で同じ色の駒のかたまりを消す。2個では0点。4個まとめて消すと4点、6個なら16点。全部消すとさらに1,000点が入った。",
+                "もう1本の『Astro Lander』はベン・ブルーワーが作り、ラッセル・バーンハートが改良した。音の出ないこの版では、本体上部の左右のボタンで横向きの噴射を行い、A で機体を上昇させる。緑の着陸台の中心近くにそっと着地するとボーナスがつく。時間や燃料を節約しても加点された。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "Harteex 移植的两款游戏",
+              "paragraphs": [
+                "2011 年 7 月，巴西 DingooBR 论坛介绍了程序员 Harteex 移植到歌美上的两款游戏。玩《SameGoo》1.21 版，听着 Daniel Kvarfordt 写的曲子，按 A 键把连成片的同色棋子消掉。消两个不得分。一次消四个得四分，消六个就有十六分。清空全盘还能再拿一千分。",
+                "另一款《Astro Lander》由 Ben Brewer 编写，Russell Bernhardt 做了改进。这个移植版没有声音。按左右肩键启动侧向推进器，按 A 键让飞船升高。轻轻落在绿色平台靠近中心的地方有奖励，省时、省燃料也能加分。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              8,
+              13
+            ],
+            [
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A saved game",
+              "paragraphs": [
+                "Dingoo had adapted its horror game 7 Days Salvation for the Gemei. In late 2020 a developer known as minexew set out to play that version on a computer. He built an emulator that could run the ARM code and answer questions the game normally asked the A330, such as how wide its screen was.",
+                "His account appeared in 2023. He had got as far as saving the game, then lost interest. Even the author of the emulator couldn’t say whether it could run the game all the way to the end."
+              ]
+            },
+            "ru": {
+              "heading": "После сохранения",
+              "paragraphs": [
+                "Для Gemei студия Dingoo подготовила отдельную версию своей игры ужасов 7 Days Salvation. В конце 2020 года программист под именем minexew захотел сыграть в неё на компьютере. Он сделал эмулятор, который выполнял команды процессора ARM и отвечал на вопросы, с которыми игра обычно обращалась к приставке. Например, сообщал ширину экрана.",
+                "В 2023 году автор опубликовал рассказ о работе. У него получилось сохранить игру, а потом интерес угас. Можно ли пройти на этом эмуляторе всю игру, не знал и сам его создатель."
+              ]
+            },
+            "es": {
+              "heading": "Una partida guardada",
+              "paragraphs": [
+                "Dingoo adaptó su juego de terror 7 Days Salvation a la Gemei. A finales de 2020 un programador conocido como minexew quiso jugar a esa versión en el ordenador. Creó un emulador que ejecutaba el código ARM y respondía a las preguntas que el juego solía hacer a la A330, como cuántos píxeles de ancho tenía la pantalla.",
+                "En 2023 publicó la historia del proyecto. Había conseguido guardar la partida y luego perdió el interés. Ni el propio autor del emulador sabía si se podía llegar al final del juego con él."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma partida salva",
+              "paragraphs": [
+                "A Dingoo preparou para o Gemei uma versão de seu jogo de terror 7 Days Salvation. No fim de 2020, um programador conhecido como minexew quis jogar essa versão no computador. Criou um emulador capaz de executar o código ARM e responder às perguntas que o jogo costumava fazer ao A330, como a largura da tela em pixels.",
+                "O relato saiu em 2023. O autor conseguiu salvar a partida e acabou perdendo o interesse. Nem ele sabia dizer se era possível chegar ao fim do jogo naquele emulador."
+              ]
+            },
+            "fr": {
+              "heading": "Une partie sauvegardée",
+              "paragraphs": [
+                "Dingoo avait adapté son jeu d’horreur 7 Days Salvation à la Gemei. Fin 2020, un développeur connu sous le nom de minexew a voulu jouer à cette version sur ordinateur. Il a créé un émulateur capable d’exécuter le code ARM et de répondre aux questions que le jeu posait d’habitude à l’A330, par exemple sur la largeur de l’écran en pixels.",
+                "Il a publié son récit en 2023. Il avait réussi à sauvegarder la partie, puis s’était désintéressé du projet. Pouvait-on aller jusqu’au bout du jeu avec cet émulateur ? Même son auteur l’ignorait."
+              ]
+            },
+            "de": {
+              "heading": "Der erste Spielstand",
+              "paragraphs": [
+                "Dingoo hatte sein Horrorspiel 7 Days Salvation für den Gemei angepasst. Ende 2020 wollte ein Entwickler namens minexew diese Fassung am Computer spielen. Er schrieb einen Emulator, der den ARM-Code ausführte und Fragen beantwortete, die das Spiel sonst dem A330 stellte. Dazu zählte etwa die Breite des Bildschirms in Pixeln.",
+                "Sein Bericht erschien 2023. Er hatte das Speichern zum Laufen gebracht und dann das Interesse verloren. Ob sich das Spiel mit dem Emulator bis zum Ende spielen ließ, wusste selbst dessen Entwickler nicht."
+              ]
+            },
+            "ja": {
+              "heading": "セーブができたところで",
+              "paragraphs": [
+                "丁果はホラーゲーム『7 Days Salvation』の歌美向けの版を作っていた。2020年末、minexew と名乗る開発者がこの版をパソコンで遊びたいと考えた。彼の作ったエミュレーターは ARM 用のコードを実行し、画面の横幅は何画素かといった、ゲームが普段は A330 に尋ねる質問に答えた。",
+                "開発記が出たのは2023年だ。セーブできるところまでこぎ着けると、興味が薄れてしまったという。このエミュレーターで最後まで遊べるかどうかは、作った本人にもわからなかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "存档成功以后",
+              "paragraphs": [
+                "丁果的恐怖游戏《七夜：救赎》有专门为歌美做的版本。2020 年底，网名 minexew 的开发者想在电脑上玩这一版。他写了个模拟器，既能执行 ARM 指令，又能回答游戏平时会问 A330 的问题，比如屏幕横向有多少个像素。",
+                "到了 2023 年，他把这段经历写了下来。存档功能调通以后，他渐渐没了兴致。用这个模拟器到底能不能通关，连作者自己也说不上来。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "piece",
@@ -1626,13 +2687,25 @@
       "id": "mega-duck",
       "device": "Mega Duck / Cougar Boy",
       "year": "1993",
-      "maker": "Welback Holdings / Timlex",
+      "maker": "Welback Holdings / Timlex International",
       "country": "HK",
       "image": "design-concepts/platform-stickers/megaduck.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.ithistory.org/hardware/mega-duck",
-        "https://en.wikipedia.org/wiki/Mega_Duck"
+        "https://www.vgdb.com.br/consoles/cougar-boy/",
+        "https://www.vgdb.com.br/cougar-boy/jogos/magic-tower/",
+        "https://www.obsoleteworlds.com/magic-tower.html",
+        "https://www.telecompaper.com/news/welback-holdings-launches-mega-duck-game--6934",
+        "https://www.museodelvideojuego.com/consolas/videojet-megaduck",
+        "https://www.digitpress.com/faq/megaduck.htm",
+        "https://hemeroteca.ihgg.org/publicacoes/DIARIO_DA_MANHA/1994/06/DIARIO_DA_MANHA_1994_06_05.pdf#page=32",
+        "https://www.worldradiohistory.com/INTERNATIONAL/Saber%20Electronica/Saber-Electronica-258.pdf#page=28",
+        "https://www.planalto.gov.br/ccivil_03/leis/l8880.htm",
+        "https://www.planalto.gov.br/ccivil_03/mpv/1990-1995/542.htm",
+        "https://www.obsoleteworlds.com/duck-adventure.html",
+        "https://bbbbbr.itch.io/gb-wordyl",
+        "https://raw.githubusercontent.com/bbbbbr/gb-wordyl/main/Manual.md",
+        "https://raw.githubusercontent.com/bbbbbr/gb-wordyl/main/README.md"
       ],
       "specs": {
         "display": "160 × 144 px",
@@ -1641,38 +2714,487 @@
       },
       "copy": {
         "en": {
-          "headline": "One console, several names",
-          "article": "Welback Holdings introduced the Mega Duck in 1993, another cartridge handheld hoping to compete with the Game Boy. Its hardware looked familiar, but its games were made for a different system. Depending on the market, shoppers might encounter the same family under names such as Cougar Boy or Creatronic. The changing labels make its history surprisingly easy to lose: beneath them lies a small, separate game catalog worthy of preservation."
+          "headline": "Two extra letters",
+          "article": "In a photograph in Brazil’s VGDB collection, two white handhelds sit side by side on a wooden table. Both have turquoise buttons. One says Mega Duck in black, the other Cougar Boy in red. Each has a cartridge below it with the same cartoon fist on the label. Both say Magic Tower. Switch on the game and it grows two letters. The title screen reads Magical Tower."
         },
         "es": {
-          "headline": "Una consola, varios nombres",
-          "article": "Welback Holdings presentó Mega Duck en 1993, otra portátil de cartuchos que quería competir con Game Boy. Su aspecto resultaba familiar, pero sus juegos pertenecían a un sistema distinto. Según el país, la misma familia se vendía como Cougar Boy o Creatronic. Los cambios de nombre facilitan que su historia se pierda: debajo de las etiquetas existe un pequeño catálogo propio que merece conservarse."
+          "headline": "Dos letras de más",
+          "article": "En una foto de la colección brasileña VGDB hay dos portátiles blancas sobre una mesa de madera. Ambas tienen botones de color turquesa. Una lleva el nombre Mega Duck en negro y la otra, Cougar Boy en rojo. Debajo de cada una hay un cartucho con el dibujo de un puño que corre. Los dos dicen Magic Tower. Al encender la consola, el título gana dos letras. En pantalla se lee Magical Tower."
         },
         "pt-BR": {
-          "headline": "Um console, vários nomes",
-          "article": "A Welback Holdings apresentou o Mega Duck em 1993, outro portátil de cartuchos criado para competir com o Game Boy. O visual parecia familiar, mas seus jogos pertenciam a um sistema diferente. Conforme o mercado, a mesma família aparecia como Cougar Boy ou Creatronic. A mudança de nomes torna fácil perder sua história, embora exista ali um pequeno catálogo próprio que merece ser preservado."
+          "headline": "Duas letras a mais",
+          "article": "Numa foto do acervo brasileiro do VGDB, dois portáteis brancos de botões turquesa dividem uma mesa de madeira. Num deles se lê Mega Duck em preto e no outro, Cougar Boy em vermelho. Abaixo de cada aparelho há um cartucho com o mesmo desenho de um punho correndo. Nos dois rótulos está escrito Magic Tower. É só ligar o videogame que o título ganha duas letras. Na tela aparece Magical Tower."
         },
         "ru": {
-          "headline": "Одна приставка, несколько имён",
-          "article": "В 1993 году Welback Holdings выпустила Mega Duck — ещё одну картриджную портативку, пытавшуюся соперничать с Game Boy. Внешне она выглядела знакомо, но игры предназначались для собственной системы. В разных странах устройства этого семейства встречались под названиями Cougar Boy и Creatronic. Из-за смены брендов историю легко потерять, хотя за ними скрывается небольшой самостоятельный игровой каталог, достойный сохранения."
+          "headline": "Две лишние буквы",
+          "article": "На снимке из бразильской коллекции VGDB на деревянном столе лежат две белые приставки с бирюзовыми кнопками. На одной чёрным написано Mega Duck, на другой красным — Cougar Boy. Под каждой лежит картридж с одинаковым рисунком. С этикетки бежит сломя голову кулак. Обе игры называются Magic Tower. Стоит включить приставку, и в названии прибавятся две буквы. На экране уже Magical Tower."
         },
         "fr": {
-          "headline": "Une console, plusieurs noms",
-          "article": "Welback Holdings lança la Mega Duck en 1993 pour concurrencer la Game Boy. Son apparence était familière, mais les jeux appartenaient à un système distinct. Selon les pays, la même famille pouvait porter les noms Cougar Boy ou Creatronic. Ces marques changeantes brouillent facilement son histoire, alors qu'elles cachent un petit catalogue de jeux bien à elle, digne d'être préservé."
+          "headline": "Deux lettres de plus",
+          "article": "Sur une photo de la collection brésilienne du VGDB, deux consoles portables blanches aux boutons turquoise reposent sur une table en bois. L’une porte le nom Mega Duck en noir, l’autre Cougar Boy en rouge. En dessous, deux cartouches avec le même dessin d’un poing qui court et le même titre, Magic Tower. Allumez la console et le titre gagne deux lettres. À l’écran, on lit Magical Tower."
         },
         "de": {
-          "headline": "Eine Konsole, mehrere Namen",
-          "article": "1993 brachte Welback Holdings mit dem Mega Duck einen weiteren Modul-Handheld als Rivalen zum Game Boy heraus. Sein Äußeres wirkte vertraut, doch die Spiele gehörten zu einem eigenen System. Je nach Markt tauchte dieselbe Gerätefamilie als Cougar Boy oder Creatronic auf. Die wechselnden Namen lassen ihre Geschichte leicht verschwinden, obwohl dahinter eine kleine, eigenständige Spielebibliothek steckt."
+          "headline": "Zwei Buchstaben mehr",
+          "article": "Auf einem Foto aus der brasilianischen VGDB-Sammlung liegen zwei weiße Handhelds mit türkisfarbenen Tasten auf einem Holztisch. Auf einem steht in Schwarz Mega Duck, auf dem anderen in Rot Cougar Boy. Unter jedem Gerät liegt ein Spielmodul mit derselben rennenden Faust auf dem Etikett. Auf beiden steht Magic Tower. Beim Einschalten kommen zwei Buchstaben dazu. Auf dem Bildschirm heißt das Spiel Magical Tower."
         },
         "ja": {
-          "headline": "一つのゲーム機、いくつもの名前",
-          "article": "Welback Holdingsは1993年、ゲームボーイの対抗機としてカートリッジ式携帯機Mega Duckを発売した。外見は見慣れたものでも、ゲームは独自のシステム向けに作られていた。地域によってCougar BoyやCreatronicなど別の名前で売られたため、歴史が見えにくくなっている。異なるブランド名の下には、残す価値のある小さな専用ゲーム群が存在する。"
+          "headline": "起動すると２文字増える",
+          "article": "ブラジルのゲーム資料サイトVGDBに、木のテーブルに白い携帯ゲーム機が２台並んだ写真があります。ボタンはどちらも青緑色。片方には黒でMega Duck、もう片方には赤でCougar Boyとあります。手前のカートリッジには同じこぶしが走る絵と『Magic Tower』の文字。ところが電源を入れると２文字増えます。画面に現れるのは『Magical Tower』です。"
         },
         "zh-CN": {
-          "headline": "一款主机，多个名字",
-          "article": "Welback Holdings 在 1993 年推出 Mega Duck，试图成为 Game Boy 的又一位卡带掌机对手。外形似曾相识，但游戏属于独立的平台。在不同市场，它还以 Cougar Boy、Creatronic 等名称出现。不断变化的品牌让这段历史容易被忽略，而这些名字背后其实藏着一套值得保存的小型专属游戏目录。"
+          "headline": "开机多出两个字母",
+          "article": "巴西游戏资料库 VGDB 收藏了一张照片。木桌上并排摆着两台白色掌机，按键都是蓝绿色的。一台印着黑色的 Mega Duck，另一台印着红色的 Cougar Boy。两台机器前各放着一张卡带，标签上画着同一个撒腿奔跑的拳头，游戏名都是《Magic Tower》。一开机，名字就多了两个字母，屏幕上写的是《Magical Tower》。"
         }
-      }
+      },
+      "sourceLabels": [
+        "VGDB · Cougar Boy",
+        "VGDB · Magic Tower. Manual de instruções",
+        "Obsolete Worlds · Magic Tower",
+        "Telecompaper · Welback Holdings launches Mega Duck game · 1993-09",
+        "Museo del Videojuego · Videojet Megaduck",
+        "Digital Press · The Mega Duck/Cougar Boy Frequently Asked Questions · 2001-07",
+        "Diário da Manhã · Videogame de bolso · 1994-06-05",
+        "Saber Eletrônica 258 · Cougar lança videogame portátil com opção de jogos de ação e educativos · 1994-07",
+        "Presidência da República · Lei nº 8.880, de 27 de maio de 1994 · 1994-05-27",
+        "Presidência da República · Medida provisória nº 542, de 30 de junho de 1994 · 1994-06-30",
+        "Obsolete Worlds · Duck Adventure",
+        "bbbbbr · GB-Wordyl. Word game for Game Boy (& Color) / Analogue Pocket / Mega Duck",
+        "bbbbbr · GB-Wordyl",
+        "bbbbbr · gb-wordyl"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Two consoles side by side",
+          "The Brazilian Magic Tower leaflet",
+          "The title on screen",
+          "News from Hong Kong",
+          "Videojet in France",
+          "Contacts and catalogue numbers",
+          "In shops by June",
+          "The 75 URV estimate",
+          "Prices in URV",
+          "The real enters circulation",
+          "The duck with a hammer",
+          "GB-Wordyl on Mega Duck",
+          "Six guesses",
+          "The laptop keyboard and printer"
+        ],
+        "ru": [
+          "Приставки рядом на столе",
+          "Бразильская инструкция к Magic Tower",
+          "Название на экране",
+          "Сообщение из Гонконга",
+          "Марка Videojet во Франции",
+          "Контакты и номера в каталоге",
+          "В июне уже в продаже",
+          "Оценка в 75 URV",
+          "Цены в URV",
+          "Введение реала",
+          "Утка с молотком",
+          "GB-Wordyl на Mega Duck",
+          "Шесть попыток",
+          "Клавиатура и принтер ноутбука"
+        ],
+        "es": [
+          "Dos consolas juntas",
+          "El folleto brasileño de Magic Tower",
+          "El título en pantalla",
+          "Noticias de Hong Kong",
+          "Videojet en Francia",
+          "Contactos y códigos del catálogo",
+          "En tiendas en junio",
+          "El cálculo de 75 URV",
+          "Precios en URV",
+          "La entrada en circulación del real",
+          "El pato del martillo",
+          "GB-Wordyl en Mega Duck",
+          "Seis intentos",
+          "Teclado e impresora del portátil"
+        ],
+        "pt-BR": [
+          "Os dois portáteis lado a lado",
+          "O manual brasileiro de Magic Tower",
+          "O título na tela",
+          "Notícia de Hong Kong",
+          "Videojet na França",
+          "Contatos e códigos de catálogo",
+          "Já nas lojas em junho",
+          "A estimativa de 75 URV",
+          "Preços em URV",
+          "O real entra em circulação",
+          "O pato de martelo",
+          "GB-Wordyl no Mega Duck",
+          "Seis tentativas",
+          "Teclado e impressora do notebook"
+        ],
+        "fr": [
+          "Deux consoles côte à côte",
+          "La notice brésilienne de Magic Tower",
+          "Le titre à l’écran",
+          "Une dépêche de Hong Kong",
+          "Videojet en France",
+          "Contacts et références du catalogue",
+          "En magasin dès juin",
+          "Une estimation de 75 URV",
+          "Les prix en URV",
+          "La mise en circulation du real",
+          "Le canard au marteau",
+          "GB-Wordyl sur Mega Duck",
+          "Six essais",
+          "Clavier et imprimante du portable"
+        ],
+        "de": [
+          "Beide Geräte nebeneinander",
+          "Brasilianische Anleitung zu Magic Tower",
+          "Der Titel auf dem Bildschirm",
+          "Meldung aus Hongkong",
+          "Videojet in Frankreich",
+          "Kontakte und Katalognummern",
+          "Im Juni schon im Laden",
+          "Schätzung von 75 URV",
+          "Preise in URV",
+          "Einführung des Real",
+          "Die Ente mit dem Hammer",
+          "GB-Wordyl auf dem Mega Duck",
+          "Sechs Versuche",
+          "Laptoptastatur und Drucker"
+        ],
+        "ja": [
+          "並んだ２台の本体",
+          "ブラジル版『Magic Tower』の説明書",
+          "画面に出るタイトル",
+          "香港発の発売記事",
+          "フランスのVideojet版",
+          "端子の数と品番",
+          "６月には店頭に",
+          "予想価格75 URV",
+          "URVでの価格表示",
+          "レアルの流通開始",
+          "ハンマーを持つアヒル",
+          "Mega Duck版『GB-Wordyl』",
+          "６回の挑戦",
+          "ノート型のキーボードとプリンター"
+        ],
+        "zh-CN": [
+          "并排的两台掌机",
+          "巴西版《Magic Tower》说明书",
+          "屏幕上的游戏名",
+          "香港发来的消息",
+          "法国的 Videojet 版",
+          "触点和目录编号",
+          "六月已经到店",
+          "75 URV 的估价",
+          "用 URV 标价",
+          "雷亚尔开始流通",
+          "拿锤子的鸭子",
+          "Mega Duck 版《GB-Wordyl》",
+          "六次猜词机会",
+          "笔记本的键盘和打印机"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "facts": [
+          1,
+          4,
+          5
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              2,
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The number on the back",
+              "paragraphs": [
+                "Turn over the Brazilian Cougar Boy and there’s another name on the plate, Creatronic, with a 1992 copyright. The same line gives the model, WG-108. This is the Mega Duck whose launch Telecompaper reported from Hong Kong in September 1993. Welback Holdings made the machine and Timlex International marketed it.",
+                "French buyers might see the name Videojet. Whatever the brand, the game cartridge had 36 contacts. A Game Boy cartridge had 32. Even the product codes tell a story. In the Brazilian Magic Tower set the cartridge bears the code CB029 for Cougar Boy. The Portuguese instructions still carry the Mega Duck number, MD029."
+              ]
+            },
+            "ru": {
+              "heading": "Номер на обороте",
+              "paragraphs": [
+                "С обратной стороны бразильской Cougar Boy есть табличка, а на ней ещё одно имя рядом со знаком © и датой 1992 — Creatronic. В той же строчке стоит номер модели WG-108. Это та самая Mega Duck, о выходе которой в сентябре 1993 года сообщило из Гонконга агентство Telecompaper. Приставку выпускала Welback Holdings, а продажами занималась Timlex International.",
+                "Во Франции покупателю могла встретиться марка Videojet. При любой надписи на корпусе у картриджа было 36 контактов. У картриджа Game Boy их 32. Своя история есть и у каталожных номеров. В бразильской коробке с Magic Tower на картридже стоит код CB029 от Cougar Boy, а в инструкции на португальском остался номер от Mega Duck, MD029."
+              ]
+            },
+            "es": {
+              "heading": "El número del reverso",
+              "paragraphs": [
+                "En la placa trasera de la Cougar Boy brasileña figura otro nombre, Creatronic, junto al símbolo © y el año 1992. En esa misma línea está el modelo, WG-108. Es la Mega Duck cuyo lanzamiento anunció Telecompaper desde Hong Kong en septiembre de 1993. La fabricaba Welback Holdings y la comercializaba Timlex International.",
+                "En Francia se podía encontrar bajo la marca Videojet. Con cualquiera de esos nombres, el cartucho tenía 36 contactos. El de Game Boy tenía 32. Hasta los códigos de catálogo tienen su historia. En la edición brasileña de Magic Tower el cartucho lleva el código CB029 de Cougar Boy. Las instrucciones en portugués conservan el de Mega Duck, MD029."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O número no verso",
+              "paragraphs": [
+                "Na plaquinha atrás do Cougar Boy brasileiro aparece outro nome, Creatronic, ao lado do símbolo © e do ano de 1992. Na mesma linha está o modelo, WG-108. É o Mega Duck cujo lançamento a Telecompaper noticiou de Hong Kong em setembro de 1993. A Welback Holdings fabricava o aparelho e a Timlex International cuidava da comercialização.",
+                "Na França, o portátil também chegou às lojas com a marca Videojet. Fosse qual fosse a marca, o cartucho tinha 36 contatos. O de Game Boy tinha 32. Até os códigos de catálogo contam uma história. Na edição brasileira de Magic Tower, o cartucho traz o código CB029 do Cougar Boy. Já o manual em português conservou o do Mega Duck, MD029."
+              ]
+            },
+            "fr": {
+              "heading": "Le numéro au dos",
+              "paragraphs": [
+                "Au dos de la Cougar Boy brésilienne, la plaque porte un troisième nom, Creatronic, à côté du signe © et de la date de 1992. Sur la même ligne figure le modèle, WG-108. C’est la Mega Duck dont Telecompaper annonçait le lancement depuis Hong Kong en septembre 1993. Welback Holdings la fabriquait et Timlex International la commercialisait.",
+                "En France, on pouvait la trouver sous la marque Videojet. Quelle que soit la marque, la cartouche avait 36 contacts. Celle de la Game Boy en avait 32. Même les références du catalogue ont leur histoire. Dans l’édition brésilienne de Magic Tower, la cartouche porte le code CB029 de la Cougar Boy. La notice en portugais a gardé celui de la Mega Duck, MD029."
+              ]
+            },
+            "de": {
+              "heading": "Die Nummer auf der Rückseite",
+              "paragraphs": [
+                "Auf dem Typenschild des brasilianischen Cougar Boy steht neben dem Copyrightzeichen und der Jahreszahl 1992 noch ein Name, Creatronic. In derselben Zeile findet sich die Modellnummer WG-108. Das ist der Mega Duck, über dessen Markteinführung Telecompaper im September 1993 aus Hongkong berichtete. Welback Holdings baute das Gerät und Timlex International übernahm den Vertrieb.",
+                "In Frankreich gab es das Gerät auch unter der Marke Videojet. Unabhängig vom Markennamen hatte das Spielmodul 36 Kontakte. Ein Game-Boy-Modul hatte 32. Selbst die Bestellnummern erzählen eine Geschichte. In der brasilianischen Ausgabe von Magic Tower trägt das Modul die Cougar-Boy-Nummer CB029. In der portugiesischen Anleitung blieb die alte Nummer des Mega Duck stehen, MD029."
+              ]
+            },
+            "ja": {
+              "heading": "背面の型番",
+              "paragraphs": [
+                "ブラジル版Cougar Boyの裏側を見てみましょう。銘板には著作権表示の1992年と並んで、もうひとつ、Creatronicの名があります。同じ行の型番はWG-108。1993年9月、Telecompaperが香港から発売を報じたMega Duckです。製造はWelback Holdings、販売はTimlex Internationalが担当しました。",
+                "フランスではVideojetのブランドでも店頭に並びました。どのブランドでもカートリッジの端子は36本。ゲームボーイ用は32本です。ゲームの品番にも面白い名残があります。ブラジル版『Magic Tower』のカートリッジはCougar Boy用のCB029。ところがポルトガル語の説明書には、Mega Duck用のMD029という番号が残っています。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "背面的型号",
+              "paragraphs": [
+                "翻到巴西版 Cougar Boy 的背面，铭牌上还有个名字 Creatronic，旁边是版权标记和年份 1992。同一行里写着型号 WG-108。这就是 1993 年 9 月 Telecompaper 从香港报道上市消息的那台 Mega Duck。Welback Holdings 负责生产，Timlex International 负责销售。",
+                "在法国，还能买到挂 Videojet 牌子的机器。无论机身上印着哪个牌子，卡带都有 36 个触点。Game Boy 的卡带有 32 个。连游戏编号也有一段故事。巴西版《Magic Tower》的卡带印着 Cougar Boy 的编号 CB029，葡萄牙语说明书上却留着 Mega Duck 的编号 MD029。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              7,
+              8
+            ],
+            [
+              8,
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A price you couldn’t pay in coins",
+              "paragraphs": [
+                "On 5 June 1994 the newspaper Diário da Manhã in Goiânia reported that the Cougar Boy was already in shops. The July cover of Saber Eletrônica showed a tiny stereo from Cougar. On page 26 you could read what else came from the same firm. Its handheld came with four AA batteries, stereo earphones and a cartridge containing four games.",
+                "The magazine put the whole kit at about 75 URV. Brazil was changing its money. Prices could be quoted in units called URV while customers paid in cruzeiros reais. On 1 July the real came into circulation. The cover of that very issue had a price in the new currency, R$ 4.00."
+              ]
+            },
+            "ru": {
+              "heading": "Ценник без монет",
+              "paragraphs": [
+                "5 июня 1994 года газета Diário da Manhã из города Гояния сообщила, что Cougar Boy уже можно найти в магазинах. На обложке июльского журнала Saber Eletrônica красовался крошечный музыкальный центр Cougar. На странице 26 нашлась и приставка той же фирмы. К ней полагались четыре батарейки АА, стереонаушники и картридж с четырьмя играми.",
+                "Весь набор журнал оценил примерно в 75 URV. В Бразилии шла денежная реформа. Цены указывали в расчётных единицах URV, а в кассу покупатель вносил крузейро реал. С 1 июля в обращение вошёл реал. На обложке того же номера цена журнала уже стояла в новых деньгах — R$ 4,00."
+              ]
+            },
+            "es": {
+              "heading": "Un precio sin monedas",
+              "paragraphs": [
+                "El 5 de junio de 1994 el diario de Goiânia Diário da Manhã contó que la Cougar Boy ya estaba en las tiendas. En la portada de julio de Saber Eletrônica aparecía un pequeño equipo de música de Cougar. En la página 26 asomaba la consola de la misma firma. Traía cuatro pilas AA, auriculares estéreo y un cartucho con cuatro juegos.",
+                "La revista calculaba que el conjunto costaría unas 75 URV. Brasil estaba cambiando de moneda. Los precios se podían expresar en unidades de valor llamadas URV y en la caja se pagaba en cruzeiros reais. El 1 de julio entró en circulación el real. La portada de ese mismo número ya llevaba el precio en la nueva moneda, R$ 4,00."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um preço sem troco",
+              "paragraphs": [
+                "Em 5 de junho de 1994, o Diário da Manhã, de Goiânia, avisava que já dava para encontrar o Cougar Boy nas lojas. Na capa de julho da Saber Eletrônica havia um minúsculo aparelho de som da Cougar. Na página 26 aparecia o videogame da mesma empresa. Acompanhavam o portátil quatro pilhas AA, fones de ouvido estéreo e um cartucho com quatro jogos.",
+                "A revista estimava o preço do kit em cerca de 75 URV. O Brasil estava trocando de moeda. Os preços podiam vir na chamada Unidade Real de Valor (URV) e no caixa o cliente pagava em cruzeiros reais. Em 1º de julho o real entrou em circulação. Na capa daquela mesma edição o preço da revista já vinha na moeda nova, R$ 4,00."
+              ]
+            },
+            "fr": {
+              "heading": "Un prix sans pièces ni billets",
+              "paragraphs": [
+                "Le 5 juin 1994, le Diário da Manhã de Goiânia signalait que la Cougar Boy était déjà en magasin. En juillet, une minuscule chaîne hi-fi Cougar faisait la couverture de Saber Eletrônica. À la page 26, on retrouvait la marque avec sa console. Le coffret comprenait quatre piles AA, des écouteurs stéréo et une cartouche de quatre jeux.",
+                "La revue estimait le prix de l’ensemble à environ 75 URV. Le Brésil changeait de monnaie. On pouvait afficher les prix en URV, des unités de compte, et les clients payaient en cruzeiros reais. Le 1er juillet, le real est entré en circulation. La couverture du même numéro affichait déjà le prix dans la nouvelle monnaie, R$ 4,00."
+              ]
+            },
+            "de": {
+              "heading": "Ein Preis ohne Münzen und Scheine",
+              "paragraphs": [
+                "Am 5. Juni 1994 meldete die Zeitung Diário da Manhã aus Goiânia, der Cougar Boy sei bereits im Handel. Auf dem Juliheft der Zeitschrift Saber Eletrônica prangte eine winzige Stereoanlage von Cougar. Auf Seite 26 begegnete man dem Hersteller wieder. Seinem Handheld lagen vier AA-Batterien, Stereokopfhörer und ein Modul mit vier Spielen bei.",
+                "Die Zeitschrift veranschlagte für das Paket rund 75 URV. Brasilien stellte gerade seine Währung um. Preise konnten in der Recheneinheit URV angegeben werden, an der Kasse zahlte man in Cruzeiros Reais. Am 1. Juli kam der Real in Umlauf. Auf dem Titelblatt desselben Hefts stand der Preis schon in der neuen Währung, R$ 4,00."
+              ]
+            },
+            "ja": {
+              "heading": "硬貨もお札もない値段",
+              "paragraphs": [
+                "1994年6月5日、ブラジルのゴイアニアの新聞『Diário da Manhã』は、すでに店でCougar Boyが買えると伝えました。雑誌『Saber Eletrônica』の7月号の表紙は、Cougarの小さなステレオ。26ページを開くと同じ会社の携帯ゲーム機が登場します。単3電池4本とステレオイヤホン、ゲームが4本入ったカートリッジが付いていました。",
+                "雑誌の見積もりは一式約75 URV。当時ブラジルでは通貨の切り替えが進んでいました。値段はURVという計算単位で表示でき、レジではクルゼイロ・レアルで支払いました。7月1日に新通貨レアルの流通が始まります。同じ号の表紙にはもう新通貨で定価が記されていました。R$ 4,00です。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "找不到对应钱币的标价",
+              "paragraphs": [
+                "1994 年 6 月 5 日，巴西戈亚尼亚的《Diário da Manhã》报道，商店里已经能买到 Cougar Boy 了。《Saber Eletrônica》杂志 7 月号的封面是一套小巧的 Cougar 音响。翻到第 26 页，又见到了这家公司的掌机。随机器附送四节五号电池、一副立体声耳机和一张四合一游戏卡带。",
+                "杂志估计整套售价约为 75 URV。当时巴西正在更换货币，商家可以用叫作 URV 的记账单位标价，顾客到柜台用克鲁塞罗雷亚尔付款。7 月 1 日，新货币雷亚尔开始流通。这期杂志封面上的定价已经用上了新货币，写着 R$ 4,00。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              3
+            ],
+            [
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A fist on the run",
+              "paragraphs": [
+                "In Sachen’s Magical Tower a wizard has turned you into a running hand. If you’re a fist, chase scissors through the maze and keep away from paper. The Brazilian leaflet gives you 200 points for catching an opponent, the same as for picking up grapes. A pineapple is worth 300. A timer freezes the other hands for five seconds.",
+                "The duck got a game too. In Commin’s Duck Adventures the bird wears a cape and carries a hammer. Press A to knock a hole in a brick floor. A duck can drop straight through. An enemy gets stuck. Hammer the gap shut before the captive wriggles free and you might be rewarded with a chicken leg."
+              ]
+            },
+            "ru": {
+              "heading": "Кулак на бегу",
+              "paragraphs": [
+                "В Magical Tower от Sachen колдун превратил вас в бегающую руку. Пальцы сжаты в кулак? Тогда гонитесь по лабиринту за ножницами и удирайте от бумаги. За пойманного противника бразильская инструкция сулит 200 очков, ровно как за гроздь винограда. Ананас стоит 300. А таймер на пять секунд замораживает остальные руки.",
+                "Утке тоже досталась своя игра. В Duck Adventures от Commin на плечах у неё плащ, в руках молоток. Нажмите A, чтобы пробить дыру в кирпичном полу. Утка проскочит насквозь, а враг застрянет. Если успеть заделать дыру молотком, пока пленник не выбрался, в награду может достаться куриная ножка."
+              ]
+            },
+            "es": {
+              "heading": "Un puño a la carrera",
+              "paragraphs": [
+                "En Magical Tower, de Sachen, un mago te ha convertido en una mano que corre. Si tienes el puño cerrado, persigue a las tijeras por el laberinto y huye del papel. Según el folleto brasileño, atrapar a un rival vale 200 puntos, igual que recoger un racimo de uvas. Una piña vale 300. Un temporizador inmoviliza a las demás manos durante cinco segundos.",
+                "El pato también tuvo su juego. En Duck Adventures, de Commin, lleva capa y martillo. Pulsa A para abrir un hueco en el suelo de ladrillo. El pato cae al piso de abajo, pero el enemigo se queda atascado. Si cierras el hueco a martillazos antes de que escape, puede que ganes un muslo de pollo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um punho em disparada",
+              "paragraphs": [
+                "Em Magical Tower, da Sachen, um feiticeiro transformou você numa mão corredora. Está de punho fechado? Então vá atrás da tesoura pelo labirinto e fuja do papel. Pelo manual brasileiro, pegar um adversário rende 200 pontos, o mesmo que colher um cacho de uvas. Um abacaxi vale 300. O temporizador paralisa as outras mãos por cinco segundos.",
+                "O pato também ganhou um jogo. Em Duck Adventures, da Commin, ele usa capa e carrega um martelo. Aperte A para abrir um buraco no piso de tijolos. O pato passa direto, mas o inimigo fica entalado. Se você fechar o buraco a marteladas antes que ele escape, pode até ganhar uma coxa de frango."
+              ]
+            },
+            "fr": {
+              "heading": "Un poing au pas de course",
+              "paragraphs": [
+                "Dans Magical Tower de Sachen, un sorcier vous a transformé en une main qui court. Vous avez le poing fermé ? Pourchassez les ciseaux dans le labyrinthe et fuyez la feuille. La notice brésilienne promet 200 points par adversaire capturé, autant que pour une grappe de raisin. Un ananas en vaut 300. Un minuteur immobilise les autres mains pendant cinq secondes.",
+                "Le canard aussi a eu son jeu. Dans Duck Adventures de Commin, il porte une cape et manie le marteau. Appuyez sur A pour percer le sol en briques. Le canard passe à travers le trou, l’ennemi y reste coincé. Si vous rebouchez le trou à coups de marteau avant que votre prisonnier ne s’échappe, vous gagnerez peut-être une cuisse de poulet."
+              ]
+            },
+            "de": {
+              "heading": "Eine Faust auf der Flucht",
+              "paragraphs": [
+                "In Magical Tower von Sachen hat dich ein Zauberer in eine rennende Hand verwandelt. Ballst du die Faust? Dann jag die Schere durchs Labyrinth und geh dem Papier aus dem Weg. Die brasilianische Anleitung verspricht für jeden gefangenen Gegner 200 Punkte, genauso viel wie für eine Weintraube. Eine Ananas bringt 300. Ein Zeitmesser lässt die anderen Hände fünf Sekunden lang erstarren.",
+                "Auch die Ente bekam ihr eigenes Spiel. In Duck Adventures von Commin trägt sie einen Umhang und schwingt den Hammer. Drück A, um ein Loch in den Ziegelboden zu schlagen. Die Ente fällt hindurch, der Gegner bleibt hängen. Hämmerst du das Loch wieder zu, bevor er sich befreit, gibt es mit etwas Glück eine Hähnchenkeule."
+              ]
+            },
+            "ja": {
+              "heading": "走るグー",
+              "paragraphs": [
+                "Sachenの『Magical Tower』で魔法使いに姿を変えられた主人公は、走り回る手です。グーのときは迷路でチョキを追いかけ、パーからは逃げてください。ブラジル版の説明書によると敵を１匹捕まえて200点。ブドウひと房と同じです。パイナップルなら300点。タイマーを取るとほかの手が５秒間止まります。",
+                "アヒルにも出番があります。Comminの『Duck Adventures』ではマントをなびかせてハンマーを振るいます。Aでれんがの床に穴を開けると、アヒルは下まで落ちますが、敵は途中で引っかかります。逃げ出す前にハンマーで穴をふさぐと、ごほうびに鶏のもも肉が出てくることもあります。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "拔腿就跑的拳头",
+              "paragraphs": [
+                "在 Sachen 的《Magical Tower》里，巫师把你变成了一只会跑的手。握成拳头时，在迷宫里追着剪刀跑，遇上布就得躲开。巴西版说明书写道，抓住一个对手能得 200 分，跟捡一串葡萄一样。菠萝值 300 分。拾到计时器，别的手就会停住五秒。",
+                "鸭子也有自己的游戏。在 Commin 的《Duck Adventures》里，它披着斗篷，抡着锤子。按 A 在砖地上砸个洞，鸭子能直接掉到下一层，敌人却会卡在洞里。趁它还没挣脱，用锤子把洞封上，说不定能得到一只鸡腿。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              12,
+              13,
+              14
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A keyboard under two thumbs",
+              "paragraphs": [
+                "Three decades later, developer bbbbbr used the GBDK 2020 tools to bring the word game GB-Wordyl to the Mega Duck. You get six tries. Move around a keyboard on the screen, add a letter with A, erase one with B and send in a guess with START.",
+                "Bruno Maestrini and Daniel Tolentino translated the menus into Brazilian Portuguese. In August 2025 the game gained a curious option for the laptop branch of the family. On machines such as the Hartung Super Junior Computer you could type on real keys and even print the screen with a Mega Duck printer."
+              ]
+            },
+            "ru": {
+              "heading": "Клавиатура под двумя пальцами",
+              "paragraphs": [
+                "Три десятка лет спустя разработчик под именем bbbbbr с помощью инструментов GBDK 2020 выпустил на Mega Duck игру в слова GB-Wordyl. Угадать слово нужно за шесть попыток. Крестовина водит курсор по экранной клавиатуре, кнопка A добавляет букву, B её стирает, а START отправляет ответ.",
+                "Меню на бразильский португальский перевели Бруну Маэстрини и Даниэл Толентино. В августе 2025 года у игры появилась любопытная возможность для ноутбуков семейства Mega Duck. На таких моделях, как Hartung Super Junior Computer, слово можно набрать на настоящих клавишах и даже распечатать изображение с экрана на принтере Mega Duck."
+              ]
+            },
+            "es": {
+              "heading": "Un teclado para dos pulgares",
+              "paragraphs": [
+                "Tres décadas después, el desarrollador bbbbbr usó las herramientas de GBDK 2020 para llevar a Mega Duck el juego de palabras GB-Wordyl. Tienes seis intentos para adivinar la palabra. Recorre el teclado de la pantalla con la cruceta, añade una letra con A, bórrala con B y envía la respuesta con START.",
+                "Bruno Maestrini y Daniel Tolentino tradujeron los menús al portugués de Brasil. En agosto de 2025 el juego incorporó una curiosa opción para los ordenadores portátiles de la familia. En modelos como el Hartung Super Junior Computer se podía escribir con teclas de verdad y hasta imprimir la pantalla con la impresora de Mega Duck."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um teclado para dois polegares",
+              "paragraphs": [
+                "Três décadas depois, o desenvolvedor bbbbbr usou as ferramentas do GBDK 2020 para levar ao Mega Duck o jogo de palavras GB-Wordyl. Você tem seis tentativas para acertar a palavra. Percorra o teclado na tela com o direcional, acrescente uma letra com A, apague com B e envie a resposta com START.",
+                "Bruno Maestrini e Daniel Tolentino traduziram os menus para o português do Brasil. Em agosto de 2025 o jogo ganhou uma opção curiosa para os modelos da família em formato de notebook. Em aparelhos como o Hartung Super Junior Computer dava para digitar em teclas de verdade e até imprimir a tela na impressora do Mega Duck."
+              ]
+            },
+            "fr": {
+              "heading": "Un clavier pour deux pouces",
+              "paragraphs": [
+                "Trois décennies plus tard, le développeur bbbbbr s’est servi des outils de GBDK 2020 pour adapter son jeu de lettres GB-Wordyl à la Mega Duck. Vous avez six essais pour trouver le mot. Parcourez le clavier à l’écran avec la croix directionnelle, ajoutez une lettre avec A, effacez-la avec B et validez votre proposition avec START.",
+                "Bruno Maestrini et Daniel Tolentino ont traduit les menus en portugais du Brésil. En août 2025, le jeu s’est enrichi d’une fonction insolite pour les ordinateurs portables de la famille. Sur des modèles comme le Hartung Super Junior Computer, vous pouviez taper sur de vraies touches et même imprimer l’écran avec l’imprimante Mega Duck."
+              ]
+            },
+            "de": {
+              "heading": "Eine Tastatur für zwei Daumen",
+              "paragraphs": [
+                "Drei Jahrzehnte später brachte der Entwickler bbbbbr mit den Werkzeugen von GBDK 2020 das Wortspiel GB-Wordyl auf den Mega Duck. Du hast sechs Versuche, das Wort zu erraten. Mit dem Steuerkreuz wanderst du über die Bildschirmtastatur. A fügt einen Buchstaben hinzu, B löscht ihn und START schickt deinen Tipp ab.",
+                "Bruno Maestrini und Daniel Tolentino übersetzten die Menüs ins brasilianische Portugiesisch. Im August 2025 kam eine ungewöhnliche Option für die Laptopmodelle der Familie hinzu. Auf Geräten wie dem Hartung Super Junior Computer konntest du auf echten Tasten tippen und den Bildschirminhalt sogar mit dem Mega-Duck-Drucker ausdrucken."
+              ]
+            },
+            "ja": {
+              "heading": "両手の親指で打つキーボード",
+              "paragraphs": [
+                "それから約30年後、開発者のbbbbbrは開発ツールのGBDK 2020を使い、単語当てゲーム『GB-Wordyl』をMega Duckでも遊べるようにしました。挑戦できるのは６回。十字キーで画面のキーボードを移動し、Aで文字を入れ、Bで消し、STARTで答えを送ります。",
+                "メニューをブラジルのポルトガル語に訳したのはブルーノ・マエストリーニとダニエル・トレンチーノです。2025年8月には、同じ系列のノート型パソコン向けに珍しい機能が加わりました。Hartung Super Junior Computerなどでは、本物のキーで答えを打ち込み、Mega Duck用のプリンターで画面を印刷することまでできました。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "两个拇指敲键盘",
+              "paragraphs": [
+                "三十年后，开发者 bbbbbr 借助 GBDK 2020 工具，把猜单词游戏《GB-Wordyl》带到了 Mega Duck 上。你有六次机会。用方向键在屏幕键盘上移动光标，按 A 添加字母，按 B 删除，按 START 提交答案。",
+                "布鲁诺·马埃斯特里尼和丹尼尔·托伦蒂诺把菜单译成了巴西葡萄牙语。2025 年 8 月，游戏为同系列的笔记本电脑添了一个有趣的功能。在 Hartung Super Junior Computer 等机型上，玩家可以用真正的键盘输入答案，甚至还能用 Mega Duck 打印机把屏幕上的内容印到纸上。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "gp2x",
@@ -3595,10 +5117,23 @@
       "image": "design-concepts/platform-stickers/spmp8000.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://w.atwiki.jp/a330hk/pages/45.html",
+        "https://bankai-rollsroyce.blogspot.com/2011/05/letcool-n350jp.html",
+        "https://handheldsarena.com/devices/letcool/n350jp/",
+        "https://www.xueweilunwen.com/doc/167658",
+        "https://cs.bjtu.edu.cn/jdxw/202300413.htm",
+        "https://www.sunplus.com/about/milestones.asp",
         "https://archive.org/details/LetCoolN350JPpreloadedgames",
         "https://archive.org/details/SP3052",
-        "https://handheldsarena.com/devices/letcool/n350jp/",
-        "https://github.com/EriArk/JavaEmulator/issues/143"
+        "https://github.com/AloysHF/SPMP8000Emu/blob/cca775bd98e820a42d8d917cd062414d79a58b76/README.md",
+        "https://github.com/AloysHF/SPMP8000Emu/blob/cca775bd98e820a42d8d917cd062414d79a58b76/docs/Game-Compatibility.md",
+        "https://gomoku.renju.net/gomokurules/",
+        "https://www.emulinks.de/spmp8k/docs/html/ifaces.html",
+        "https://dingoowip.blogspot.com/2012/11/xrick-for-spmp8000.html",
+        "https://github.com/uli/xrick-spmp8000/blob/26204a76bcd185205478925692a232fad97941e0/src/e_rick.c",
+        "https://www.engadget.com/2010-07-14-letcool-350jp-game-console-does-double-duty-as-handheld-digital.html",
+        "https://pyra-handheld.com/boards/threads/letcool-n350jp.50202/page-4",
+        "https://gbatemp.net/threads/letcool-n350jp.270321/"
       ],
       "specs": {
         "processor": "Sunplus SPMP8000",
@@ -3607,38 +5142,583 @@
       },
       "copy": {
         "en": {
-          "headline": "More than emulation",
-          "article": "At the turn of the 2010s, inexpensive Chinese handhelds were often sold as all-purpose multimedia devices for music, video and older console games. The Letcool N350JP belonged to this generation. Yet devices based on the Sunplus SPMP8000 also had a library of their own, distributed as native NGame programs. Alongside familiar console titles, owners could discover small arcade games and puzzles made for the handheld itself. This less familiar side of its library is what makes Letcool interesting today."
+          "headline": "Which pad is player one?",
+          "article": "A Letcool N350JP could spend the evening plugged into a television. The kit included two wired gamepads. How could you tell which was for player one? In March 2011 a Japanese owner discussing a modified version of the system software passed along a tip. Press Start and Select together on one of the pads. If the settings menu opens, you’ve found it."
         },
         "es": {
-          "headline": "Más que emulación",
-          "article": "A principios de la década de 2010, los dispositivos portátiles chinos económicos se vendían a menudo como dispositivos multimedia multiuso para música, vídeo y juegos de consola más antiguos. El Letcool N350JP pertenecía a esta generación. Sin embargo, los dispositivos basados ​​en Sunplus SPMP8000 también tenían su propia biblioteca, distribuida como programas nativos de NGame. Además de los títulos familiares de consola, los propietarios podrían descubrir pequeños juegos de arcade y rompecabezas creados para la computadora de mano. Este lado menos familiar de su biblioteca es lo que hace que Letcool sea interesante hoy."
+          "headline": "¿Cuál es el mando del primer jugador?",
+          "article": "Para pasar la tarde jugando se podía conectar la Letcool N350JP al televisor. La caja traía dos mandos con cable. ¿Cómo distinguir el del primer jugador? En marzo de 2011, en una conversación sobre una versión modificada del sistema, un propietario japonés compartió un truco. Pulsabas Start y Select a la vez en uno de los mandos. Si aparecía el menú de ajustes, habías acertado."
         },
         "pt-BR": {
-          "headline": "Além da emulação",
-          "article": "Na virada da década de 2010, os portáteis chineses baratos eram frequentemente vendidos como dispositivos multimídia multifuncionais para música, vídeo e jogos de console mais antigos. O Letcool N350JP pertencia a esta geração. No entanto, os dispositivos baseados no Sunplus SPMP8000 também tinham uma biblioteca própria, distribuída como programas NGame nativos. Juntamente com títulos familiares de console, os proprietários puderam descobrir pequenos jogos de arcade e quebra-cabeças feitos para o próprio portátil. Esse lado menos familiar de sua biblioteca é o que torna o Letcool interessante hoje."
+          "headline": "Qual é o controle do primeiro jogador?",
+          "article": "Para passar a noite jogando, dava para ligar o Letcool N350JP à televisão. Na caixa vinham dois controles com fio. Como saber qual era o do primeiro jogador? Em março de 2011, numa conversa sobre uma versão modificada do sistema, um dono do aparelho deu uma dica num fórum japonês. Era só apertar Start e Select juntos em um dos controles. Se o menu de configurações aparecesse, era aquele."
         },
         "ru": {
-          "headline": "Не только эмуляция",
-          "article": "На рубеже 2000-х и 2010-х годов недорогие китайские портативки часто продавались как универсальные мультимедийные устройства: для музыки, видео и старых консольных игр. Letcool N350JP была одной из таких моделей. Однако у аппаратов на Sunplus SPMP8000 существовала и собственная библиотека игр в нативном формате NGame. Помимо знакомых консольных хитов владельцы могли обнаружить небольшие аркады и головоломки, созданные для самой портативки. Именно эта менее известная часть её библиотеки делает Letcool интересной для истории игр."
+          "headline": "Какой геймпад у первого игрока?",
+          "article": "Вечером приставку Letcool N350JP можно было подключить к телевизору. В комплекте шли два проводных геймпада. Как узнать, который из них для первого игрока? В марте 2011 года на японском форуме при обсуждении любительской версии прошивки один из владельцев поделился подсказкой. Надо нажать на геймпаде сразу Start и Select. Если открылось меню настроек, значит, угадали."
         },
         "fr": {
-          "headline": "Au-delà de l’émulation",
-          "article": "Au tournant des années 2010, les ordinateurs de poche chinois bon marché étaient souvent vendus comme appareils multimédias polyvalents pour la musique, la vidéo et les anciens jeux sur console. Le Letcool N350JP appartenait à cette génération. Pourtant, les appareils basés sur le Sunplus SPMP8000 disposaient également de leur propre bibliothèque, distribuée sous forme de programmes NGame natifs. Aux côtés des titres de console familiers, les propriétaires ont pu découvrir de petits jeux d'arcade et des puzzles conçus pour l'ordinateur de poche lui-même. Ce côté moins familier de sa bibliothèque est ce qui rend Letcool intéressant aujourd'hui."
+          "headline": "Quelle manette pour le premier joueur ?",
+          "article": "Pour une soirée de jeu, on pouvait brancher la Letcool N350JP sur le téléviseur. Deux manettes filaires étaient fournies. Comment reconnaître celle du premier joueur ? En mars 2011, sur un forum japonais, un propriétaire a donné une astuce au cours d’une discussion sur une version modifiée du logiciel système. Il fallait appuyer en même temps sur Start et Select. Si le menu des réglages s’ouvrait, c’était la bonne manette."
         },
         "de": {
-          "headline": "Mehr als Emulation",
-          "article": "Zu Beginn der 2010er-Jahre wurden preiswerte chinesische Handhelds häufig als universelle Multimediageräte für Musik, Videos und ältere Konsolenspiele verkauft. Der Letcool N350JP gehörte zu dieser Generation. Doch auch Geräte, die auf dem Sunplus SPMP8000 basierten, verfügten über eine eigene Bibliothek, die als native NGame-Programme verteilt wurde. Neben bekannten Konsolentiteln konnten Besitzer kleine Arcade-Spiele und Puzzles entdecken, die speziell für den Handheld entwickelt wurden. Diese weniger bekannte Seite seiner Bibliothek macht Letcool heute interessant."
+          "headline": "Welches Gamepad gehört Spieler eins?",
+          "article": "Für einen Spieleabend ließ sich der Letcool N350JP an den Fernseher anschließen. Zwei kabelgebundene Gamepads lagen bei. Woran erkannte man das für Spieler eins? Im März 2011 verriet ein Besitzer in einem japanischen Forum einen Trick. Es ging um eine abgewandelte Fassung der Systemsoftware. Drückte man auf einem der Gamepads Start und Select gleichzeitig und das Einstellungsmenü öffnete sich, hatte man das richtige erwischt."
         },
         "ja": {
-          "headline": "エミュレーションだけではない",
-          "article": "2010 年代に入ると、安価な中国製ハンドヘルド機器が、音楽、ビデオ、古いコンソール ゲーム用の多目的マルチメディア デバイスとして販売されることが多くなりました。 Letcool N350JP はこの世代に属します。しかし、Sunplus SPMP8000 ベースのデバイスには、ネイティブ NGame プログラムとして配布される独自のライブラリもありました。所有者は、おなじみのコンソール タイトルに加えて、ハンドヘルド自体のために作られた小さなアーケード ゲームやパズルを見つけることができました。このライブラリのあまり馴染みのない側面が、今日の Letcool の興味深い点です。"
+          "headline": "1P 用のコントローラーはどっち？",
+          "article": "夜は Letcool N350JP をテレビにつないで遊べる。有線コントローラーが2個ついてくるが、どちらが1P 用なのか。2011年3月、日本の掲示板で改造版のシステムソフトが話題になったとき、持ち主の一人が見分け方を教えてくれた。コントローラーの Start と Select を同時に押して設定画面が出たら、それが1P 用だ。"
         },
         "zh-CN": {
-          "headline": "不只是模拟器",
-          "article": "在 2000 年代末到 2010 年代初，许多价格亲民的中国掌机都以多媒体设备为卖点，能听音乐、看视频，还能玩老主机游戏。Letcool N350JP 就属于这一代。不过，采用凌阳 SPMP8000 的设备还有自己的游戏，以原生 NGame 程序发行。除了耳熟能详的主机作品，玩家也能找到专为这类掌机制作的街机小游戏和益智游戏。这些少为人知的作品，正是今天回看 Letcool 时格外有意思的地方。"
+          "headline": "哪个是 1P 手柄？",
+          "article": "晚上可以把猎酷 Letcool N350JP 接到电视上玩。盒子里配了两个有线手柄，怎么知道哪一个是给一号玩家用的？2011 年 3 月，日本论坛上有人讨论玩家修改过的固件，一位机主顺手教了个办法。在手柄上同时按下 Start 和 Select，能调出设置画面的那个，就是 1P 手柄。"
         }
-      }
+      },
+      "sourceLabels": [
+        "2ちゃんねる contributors via DINGOO 丁果 For HK@ ウィキ · LETCOOL N350JP",
+        "The Epic Royce · Letcool N350JP · 2011-05-10",
+        "Handhelds Arena · Letcool N350JP handheld console specifications",
+        "北京邮电大学 via 学位论文 · SPMP8000 PMP嵌入式产品测试方案设计与实现 · 2011",
+        "北京北阳电子技术有限公司 via 北京交通大学 · 北京北阳电子技术有限公司2011招聘 · 2011-03-02",
+        "Sunplus · Milestones",
+        "Internet Archive · LetCool N350JP preloaded games · 2019-07-19",
+        "Internet Archive · SunPlus driver / tools / games cd-rom · 2026-06-16",
+        "SPMP8000Emu · SPMP8000 Emulator",
+        "SPMP8000Emu · Game Compatibility",
+        "Renju International Federation · International Rules of Gomoku",
+        "libgame · Interface Overview",
+        "Uli’s WIP Emporium · xrick for SPMP8000 · 2012-11-23",
+        "xrick-spmp8000 · xrick, e_rick.c",
+        "Engadget · Letcool 350JP game console does double duty as handheld, digital camera · 2010-07-14",
+        "Pyra and Pandora forums · Letcool N350Jp · 2010-06-01",
+        "GBAtemp · LetCool N350JP · 2010-12-19"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Players on pads and updates",
+          "Royce’s purchase in Malaysia",
+          "The N350JP panel and controls",
+          "Tang Xinyuan’s SPMP8000 study",
+          "Sunnorth’s Beijing team",
+          "The transfer to Generalplus",
+          "Letcool’s preloaded games",
+          "The driver CD inventory",
+          "NGame files and hardware",
+          "The reconstructed GoBang title screen",
+          "The aim of gomoku",
+          "uli’s graphics tests",
+          "xrick on the JXD 100",
+          "Controls in the xrick port",
+          "Engadget’s $76 find",
+          "A viewer tries the small screen",
+          "TV output and the 2.1 update"
+        ],
+        "ru": [
+          "Игроки о геймпадах и обновлениях",
+          "Покупка Ройса в Малайзии",
+          "Экран и кнопки N350JP",
+          "Работа Тан Синьюаня о SPMP8000",
+          "Команда Sunnorth в Пекине",
+          "Передача бизнеса Generalplus",
+          "Игры из памяти Letcool",
+          "Опись диска с драйверами",
+          "Файлы NGame и устройства",
+          "Заставка GoBang в эмуляторе",
+          "Задача игрока в гомоку",
+          "Опыты uli с графикой",
+          "xrick на JXD 100",
+          "Управление в порте xrick",
+          "Находка Engadget за 76 долларов",
+          "Зритель у маленького экрана",
+          "Выход на телевизор и обновление 2.1"
+        ],
+        "es": [
+          "Opiniones sobre mandos y versiones",
+          "La compra de Royce en Malasia",
+          "Pantalla y botones de la N350JP",
+          "Estudio de Tang Xinyuan sobre SPMP8000",
+          "El equipo de Sunnorth en Pekín",
+          "El traspaso a Generalplus",
+          "Juegos preinstalados en la Letcool",
+          "Inventario del CD de controladores",
+          "Archivos NGame y equipos",
+          "Pantalla inicial de GoBang en emulación",
+          "Objetivo del gomoku",
+          "Pruebas gráficas de uli",
+          "xrick en la JXD 100",
+          "Mandos de la adaptación de xrick",
+          "La oferta de 76 dólares en Engadget",
+          "Una serie en la pantalla pequeña",
+          "Salida de TV y versión 2.1"
+        ],
+        "pt-BR": [
+          "Jogadores sobre controles e atualizações",
+          "A compra de Royce na Malásia",
+          "Tela e botões do N350JP",
+          "Estudo de Tang Xinyuan sobre o SPMP8000",
+          "A equipe da Sunnorth em Pequim",
+          "A transferência para a Generalplus",
+          "Jogos que vinham no Letcool",
+          "Conteúdo do CD de drivers",
+          "Arquivos NGame e aparelhos",
+          "Tela inicial de GoBang no emulador",
+          "Objetivo do gomoku",
+          "Testes gráficos de uli",
+          "xrick no JXD 100",
+          "Controles da adaptação de xrick",
+          "O achado de US$ 76 do Engadget",
+          "Uma série na tela pequena",
+          "Saída de TV e atualização 2.1"
+        ],
+        "fr": [
+          "Les manettes et les mises à jour vues par les joueurs",
+          "L’achat de Royce en Malaisie",
+          "Écran et boutons de la N350JP",
+          "L’étude de Tang Xinyuan sur le SPMP8000",
+          "L’équipe de Sunnorth à Pékin",
+          "Le transfert à Generalplus",
+          "Jeux préinstallés sur la Letcool",
+          "L’inventaire du CD de pilotes",
+          "Fichiers NGame et appareils",
+          "Écran titre de GoBang sur émulateur",
+          "Le but du gomoku",
+          "Les essais graphiques d’uli",
+          "xrick sur la JXD 100",
+          "Commandes de l’adaptation de xrick",
+          "La trouvaille d’Engadget à 76 dollars",
+          "Une série sur le petit écran",
+          "Sortie TV et mise à jour 2.1"
+        ],
+        "de": [
+          "Spieler über Gamepads und Updates",
+          "Royces Kauf in Malaysia",
+          "Display und Tasten des N350JP",
+          "Tang Xinyuans Studie zum SPMP8000",
+          "Das Pekinger Team von Sunnorth",
+          "Übergabe an Generalplus",
+          "Vorinstallierte Letcool-Spiele",
+          "Verzeichnis der Treiber-CD",
+          "NGame-Dateien und Geräte",
+          "GoBang-Titelbild im Emulator",
+          "Spielziel bei Gomoku",
+          "Grafiktests von uli",
+          "xrick auf dem JXD 100",
+          "Steuerung der xrick-Portierung",
+          "Engadgets Fund für 76 Dollar",
+          "Eine Serie auf dem kleinen Bildschirm",
+          "TV-Ausgang und Update 2.1"
+        ],
+        "ja": [
+          "コントローラーと更新の体験談",
+          "マレーシアでの購入記",
+          "N350JP の画面とボタン",
+          "湯新元の SPMP8000 研究",
+          "北京の北陽電子",
+          "ジェネラルプラスへの移管",
+          "Letcool の内蔵ゲーム",
+          "ドライバー CD の目録",
+          "NGame のファイルと機器",
+          "エミュレーターで再現した『GoBang』の表題画面",
+          "五目並べの目的",
+          "uli の描画テスト",
+          "JXD 100 での xrick",
+          "移植版 xrick の操作",
+          "Engadget が見つけた76ドルの機種",
+          "小さな画面でドラマを視聴",
+          "テレビ出力と更新版 2.1"
+        ],
+        "zh-CN": [
+          "玩家谈手柄和固件更新",
+          "Royce 在马来西亚的购机记录",
+          "N350JP 的屏幕和按键",
+          "汤新元的 SPMP8000 论文",
+          "北京北阳电子团队",
+          "转交 Generalplus 的产品线",
+          "猎酷预装游戏清单",
+          "驱动光盘目录",
+          "NGame 文件与硬件",
+          "模拟器重现的《五子棋》标题画面",
+          "五子棋的目标",
+          "uli 的绘图测试",
+          "在 JXD 100 上测试《xrick》",
+          "《xrick》移植版操作",
+          "Engadget 看到的 76 美元报价",
+          "用小屏幕看电视剧",
+          "电视输出与 2.1 版更新"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          2,
+          3,
+          4,
+          9,
+          15
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              9,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What the player knew about games",
+              "paragraphs": [
+                "Taiwan’s Sunplus designed the SPMP8000 chip for portable media players. An ARM processor worked alongside a second processor for signals such as sound. In a 2011 study Tang Xinyuan credited the Beijing company Sunnorth with software for tasks including video playback and taking pictures. By then Sunplus had transferred its portable player line to Generalplus.",
+                "Devices built around the chip could also run games written for them. These arrived as files ending in .bin, with a format called NGame1.0. Programs could ask the system to draw moving figures, read buttons and play music. The built-in emulators for older consoles had their own set of services."
+              ]
+            },
+            "ru": {
+              "heading": "Как плеер рисовал и играл",
+              "paragraphs": [
+                "Тайваньская компания Sunplus разработала микросхему SPMP8000 для портативных медиаплееров. Рядом с процессором ARM работал ещё один, для обработки сигналов, в том числе звуковых. Автор исследования 2011 года Тан Синьюань пишет, что программы для воспроизведения видео, фотосъёмки и других нужд готовила пекинская компания Sunnorth. К тому времени Sunplus уже передала направление портативных плееров фирме Generalplus.",
+                "На устройствах с этой микросхемой можно было запускать игры, написанные специально для них. Их распространяли в файлах с расширением .bin в формате NGame1.0. Программа могла попросить систему нарисовать движущиеся фигурки, узнать, какие кнопки нажаты, сыграть мелодию. Для встроенных эмуляторов старых приставок в системе был свой набор команд."
+              ]
+            },
+            "es": {
+              "heading": "Lo que el reproductor sabía hacer por los juegos",
+              "paragraphs": [
+                "La empresa taiwanesa Sunplus diseñó el chip SPMP8000 para reproductores multimedia portátiles. Junto al procesador ARM trabajaba otro que trataba señales como el sonido. En un estudio de 2011, Tang Xinyuan atribuyó a la empresa pequinesa Sunnorth programas para reproducir vídeos, sacar fotos y realizar otras tareas. Para entonces Sunplus ya había traspasado su línea de reproductores portátiles a Generalplus.",
+                "Los dispositivos con este chip también ejecutaban juegos escritos para ellos. Se distribuían en archivos con extensión .bin y formato NGame1.0. El programa podía pedirle al sistema que dibujara figuras en movimiento, detectara qué botones se pulsaban o tocara una melodía. Los emuladores incorporados de consolas antiguas disponían de sus propias funciones."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que o aparelho fazia pelos jogos",
+              "paragraphs": [
+                "A empresa taiwanesa Sunplus projetou o chip SPMP8000 para reprodutores multimídia portáteis. Ao lado do processador ARM trabalhava outro que processava sinais como o som. Em um estudo de 2011, Tang Xinyuan atribuiu à empresa Sunnorth, de Pequim, os programas para reproduzir vídeos, tirar fotos e realizar outras tarefas. Àquela altura, a Sunplus já havia transferido sua linha de reprodutores portáteis para a Generalplus.",
+                "Os aparelhos com esse chip também rodavam jogos escritos para eles. Vinham em arquivos com extensão .bin no formato NGame1.0. O programa podia pedir ao sistema que desenhasse figuras em movimento, identificasse os botões apertados ou tocasse uma música. Os emuladores de consoles antigos que vinham no aparelho tinham seu próprio conjunto de funções."
+              ]
+            },
+            "fr": {
+              "heading": "Ce que le baladeur savait faire pour les jeux",
+              "paragraphs": [
+                "La société taïwanaise Sunplus a conçu la puce SPMP8000 pour les baladeurs multimédias. Aux côtés du processeur ARM, un second processeur traitait des signaux comme le son. Dans une étude de 2011, Tang Xinyuan attribue à la société pékinoise Sunnorth des logiciels de lecture vidéo et de prise de vues, entre autres. Sunplus avait alors déjà transféré sa gamme de baladeurs à Generalplus.",
+                "Les appareils équipés de cette puce faisaient aussi tourner des jeux écrits à leur intention. Ils circulaient sous forme de fichiers d’extension .bin au format NGame1.0. Un programme pouvait demander au système de dessiner des personnages en mouvement, de lire l’état des boutons ou de jouer de la musique. Les émulateurs de consoles anciennes intégrés disposaient de leurs propres fonctions."
+              ]
+            },
+            "de": {
+              "heading": "Was der Player für Spiele tun konnte",
+              "paragraphs": [
+                "Die taiwanische Firma Sunplus entwickelte den Chip SPMP8000 für tragbare Mediaplayer. Neben dem ARM-Prozessor arbeitete ein zweiter Prozessor, der etwa Tonsignale verarbeitete. Tang Xinyuan schrieb 2011 in einer Studie, dass die Pekinger Firma Sunnorth unter anderem die Programme zur Videowiedergabe und zum Fotografieren entwickelte. Zu diesem Zeitpunkt hatte Sunplus den Geschäftsbereich für tragbare Player bereits an Generalplus abgegeben.",
+                "Auf Geräten mit diesem Chip liefen auch eigens dafür geschriebene Spiele. Sie kamen als Dateien mit der Endung .bin im Format NGame1.0. Ein Programm konnte das System auffordern, bewegte Figuren zu zeichnen, Tasten abzufragen oder Musik abzuspielen. Die eingebauten Emulatoren älterer Konsolen verfügten über eigene Funktionen."
+              ]
+            },
+            "ja": {
+              "heading": "プレーヤーがゲームにできること",
+              "paragraphs": [
+                "台湾のサンプラスが携帯メディアプレーヤー向けに設計したのが SPMP8000 というチップだ。ARM プロセッサーのほかに、音声などの信号を処理するプロセッサーを備える。湯新元が2011年にまとめた研究によると、動画再生や写真撮影などのソフトを手がけたのは北京の北陽電子だ。この頃には、サンプラスの携帯プレーヤーの製品ラインはすでにジェネラルプラスに移っていた。",
+                "このチップを使った機器には専用のゲームもあった。NGame1.0 形式のファイルで、拡張子は .bin。プログラムはシステムに頼んで、動くキャラクターを描いたり、ボタンの状態を調べたり、音楽を鳴らしたりできた。内蔵の旧型ゲーム機用エミュレーターには別の機能が用意されていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "播放器能帮游戏做些什么",
+              "paragraphs": [
+                "台湾凌阳为便携式多媒体播放器设计了 SPMP8000 芯片。里面除了 ARM 处理器，还有一个处理声音等信号的处理器。汤新元在 2011 年的硕士论文中提到，视频播放、拍照等应用软件由北京北阳电子开发。当时凌阳已经把便携式播放器产品线转给了 Generalplus。",
+                "采用这款芯片的设备也能玩专门为它们写的游戏。游戏文件的扩展名是 .bin，用的是 NGame1.0 格式。程序可以请系统画出移动的人物、读取按键状态、播放音乐。机内用来模拟老游戏机的程序另有一套接口。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              8,
+              9
+            ],
+            [
+              7,
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two numbers for five in a row",
+              "paragraphs": [
+                "An inventory of a small driver CD dated to 2008 lists a game called GoBang, version 1.0.4. A collection of preloaded Letcool games, archived in 2019, has version 1.0.7. BumperCars and JetGirl turn up in both lists too, each with a different version number.",
+                "In a preserved image of the 1.0.7 title screen from the SPMP8000Emu project, a child and an opponent dressed in purple sit by the water. The Chinese title reads 五子棋. The aim in this board game is to line up five stones of one colour, even diagonally. A small credit at the bottom names Sunmedia and bears the year 2006."
+              ]
+            },
+            "ru": {
+              "heading": "Два номера для пяти камней",
+              "paragraphs": [
+                "В описи маленького диска с драйверами, который составитель каталога датирует 2008 годом, есть игра GoBang версии 1.0.4. В коллекции предустановленных игр Letcool, попавшей в архив в 2019 году, лежит версия 1.0.7. В обоих списках встречаются BumperCars и JetGirl, тоже под разными номерами версий.",
+                "На снимке заставки GoBang 1.0.7 из проекта SPMP8000Emu на берегу сидят ребёнок и его соперник в фиолетовом одеянии. Справа крупно написано китайское название игры, 五子棋. В этой настольной игре нужно выложить в ряд пять камней своего цвета. Диагональ тоже считается. Внизу мелкими буквами указано имя Sunmedia и стоит 2006 год."
+              ]
+            },
+            "es": {
+              "heading": "Dos números para cinco fichas en línea",
+              "paragraphs": [
+                "En el inventario de un pequeño CD de controladores fechado en 2008 aparece un juego llamado GoBang, en su versión 1.0.4. En una colección de juegos preinstalados de la Letcool, archivada en 2019, figura la versión 1.0.7. BumperCars y JetGirl también aparecen en ambas listas, cada uno con dos números de versión distintos.",
+                "En una captura de la pantalla inicial de GoBang 1.0.7, conservada por el proyecto SPMP8000Emu, un niño y su rival vestido de morado están sentados junto al agua. A la derecha se lee el título chino, 五子棋. En este juego de mesa hay que alinear cinco fichas del mismo color. La diagonal también cuenta. Al pie, en letra pequeña, figuran el nombre de Sunmedia y el año 2006."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois números para cinco pedras em linha",
+              "paragraphs": [
+                "No inventário de um pequeno CD de drivers datado de 2008 aparece o jogo GoBang na versão 1.0.4. Em uma coleção de jogos que vinham instalados no Letcool, arquivada em 2019, está a versão 1.0.7. BumperCars e JetGirl também aparecem nas duas listas, cada um com números de versão diferentes.",
+                "Numa captura da tela de abertura de GoBang 1.0.7 preservada pelo projeto SPMP8000Emu, um menino e um adversário de roxo estão sentados à beira da água. À direita se lê o título chinês, 五子棋. Nesse jogo de tabuleiro, é preciso alinhar cinco pedras da mesma cor. A diagonal também vale. Em letras pequenas no rodapé estão o nome Sunmedia e o ano de 2006."
+              ]
+            },
+            "fr": {
+              "heading": "Deux numéros pour cinq pierres alignées",
+              "paragraphs": [
+                "L’inventaire d’un petit CD de pilotes daté de 2008 mentionne un jeu appelé GoBang, en version 1.0.4. Une collection de jeux préinstallés sur la Letcool, archivée en 2019, contient la version 1.0.7. BumperCars et JetGirl figurent aussi dans les deux listes, chacun avec deux numéros de version différents.",
+                "Sur une capture de l’écran titre de GoBang 1.0.7 conservée par le projet SPMP8000Emu, un enfant et son adversaire vêtu de violet sont assis au bord de l’eau. À droite figure le titre chinois, 五子棋. Le but de ce jeu de plateau est d’aligner cinq pierres de sa couleur, même en diagonale. En bas, on lit en petits caractères le nom Sunmedia et l’année 2006."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Nummern für fünf Steine",
+              "paragraphs": [
+                "Im Verzeichnis einer kleinen Treiber-CD, die der Archivar auf 2008 datiert, steht das Spiel GoBang in der Version 1.0.4. In einer 2019 archivierten Sammlung vorinstallierter Letcool-Spiele findet sich Version 1.0.7. Auch BumperCars und JetGirl tauchen in beiden Listen auf, ebenfalls mit unterschiedlichen Versionsnummern.",
+                "Eine Aufnahme des Titelbilds von GoBang 1.0.7 aus dem Projekt SPMP8000Emu zeigt ein Kind und seinen Gegner in einem violetten Gewand am Wasser. Rechts steht der chinesische Titel 五子棋. Ziel des Brettspiels ist es, fünf Steine der eigenen Farbe in eine Reihe zu legen. Diagonalen zählen mit. Unten stehen klein der Name Sunmedia und die Jahreszahl 2006."
+              ]
+            },
+            "ja": {
+              "heading": "五目並べに二つの番号",
+              "paragraphs": [
+                "資料の登録者が2008年のものと記した小さなドライバー CD の目録に、『GoBang』のバージョン 1.0.4 が載っている。2019年に保存された Letcool のプリインストールゲーム集には 1.0.7 が入っている。『BumperCars』と『JetGirl』も両方にあり、それぞれバージョン番号が違う。",
+                "SPMP8000Emu プロジェクトに残る『GoBang』1.0.7 のタイトル画面では、水辺に子どもと紫の衣を着た対戦相手が座っている。右側には中国語で「五子棋」と書いてある。同じ色の石を五つ、縦、横、斜めのいずれかに並べる五目並べだ。画面の下には小さく Sunmedia の名と2006年の表示がある。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "五子棋的两个版本号",
+              "paragraphs": [
+                "一张驱动小光盘的目录里有个叫 GoBang 的游戏，版本号是 1.0.4。存档者把光盘的年代标为 2008 年。2019 年存档的一套猎酷预装游戏里，GoBang 已经是 1.0.7 版。两份清单上还有 BumperCars 和 JetGirl，版本号也各不相同。",
+                "在 SPMP8000Emu 项目保存的 GoBang 1.0.7 标题画面里，一个孩子和身穿紫衣的对手坐在水边，右侧竖排写着“五子棋”。下这种棋，要把自己的五颗棋子连成一线，横、竖、斜都算。最底下还有一行小字，标着 Sunmedia 的名字和 2006 年。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              12
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The missing rectangle",
+              "paragraphs": [
+                "A programmer known as uli documented how to write software for the chip. He described a test that asked the system to draw three rectangles. Usually only two appeared. He suggested trying the drawing tools that the console emulators used.",
+                "In November 2012 he released his port of xrick. Up made the adventurer jump or climb. Combined with the action button it fired a shot, while down with the same button placed a bomb. He specified the handheld he had tried it on, a JXD 100. His wife had taken the A1000 on a trip."
+              ]
+            },
+            "ru": {
+              "heading": "Куда делся третий прямоугольник?",
+              "paragraphs": [
+                "Программист под псевдонимом uli описал, как писать программы для этой микросхемы. Он рассказал про проверку, при которой система должна была нарисовать три прямоугольника. Обычно на экране появлялись два. Автор советовал попробовать средства для рисования, которыми пользовались эмуляторы приставок.",
+                "В ноябре 2012 года он выпустил свою версию игры xrick. Стрелка вверх заставляла искателя приключений прыгнуть или полезть наверх. Если вместе с ней нажать кнопку действия, герой стрелял, а если нажать вниз с той же кнопкой, ставил бомбу. Автор уточнил, на какой приставке проверил игру. Под рукой оказалась JXD 100. Другую, A1000, жена взяла в поездку."
+              ]
+            },
+            "es": {
+              "heading": "El rectángulo que faltaba",
+              "paragraphs": [
+                "Un programador conocido como uli documentó cómo escribir programas para este chip. Describió una prueba en la que pedía al sistema que dibujara tres rectángulos. Por lo general solo aparecían dos. Recomendaba probar las herramientas de dibujo que usaban los emuladores de consolas.",
+                "En noviembre de 2012 publicó su adaptación de xrick. Al pulsar hacia arriba, el aventurero saltaba o trepaba. Hacia arriba junto con el botón de acción disparaba y hacia abajo con el mismo botón colocaba una bomba. El autor precisó que solo lo había probado en una JXD 100. Su mujer se había llevado la A1000 de viaje."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O retângulo que faltava",
+              "paragraphs": [
+                "Um programador conhecido como uli documentou como escrever programas para o chip. Ele contou que, em um teste, pedia ao sistema que desenhasse três retângulos. Em geral só apareciam dois. A sugestão dele era experimentar as ferramentas de desenho usadas pelos emuladores de consoles.",
+                "Em novembro de 2012, ele lançou sua adaptação de xrick. Apertar para cima fazia o aventureiro pular ou subir. Para cima junto com o botão de ação disparava um tiro, e para baixo com o mesmo botão armava uma bomba. O autor fez questão de dizer que só tinha testado o jogo no JXD 100. A esposa havia levado o A1000 numa viagem."
+              ]
+            },
+            "fr": {
+              "heading": "Le rectangle manquant",
+              "paragraphs": [
+                "Un programmeur connu sous le nom d’uli a expliqué comment écrire des logiciels pour cette puce. Lors d’un essai, il demandait au système de dessiner trois rectangles. La plupart du temps, il n’en apparaissait que deux. Il conseillait d’essayer les outils de dessin des émulateurs de consoles.",
+                "En novembre 2012, il a publié son adaptation de xrick. La direction haut faisait sauter ou grimper l’aventurier. En la combinant avec le bouton d’action, on tirait. Avec la direction bas et le même bouton, on posait une bombe. L’auteur précisait qu’il n’avait essayé le jeu que sur une JXD 100. Sa femme avait emporté l’A1000 en voyage."
+              ]
+            },
+            "de": {
+              "heading": "Das fehlende Rechteck",
+              "paragraphs": [
+                "Ein Programmierer namens uli dokumentierte die Softwareentwicklung für den Chip. Er beschrieb einen Test, bei dem das System drei Rechtecke zeichnen sollte. Meist erschienen nur zwei auf dem Display. Er empfahl, die Zeichenwerkzeuge der Konsolenemulatoren auszuprobieren.",
+                "Im November 2012 veröffentlichte er seine Portierung von xrick. Ein Druck nach oben ließ den Abenteurer springen oder klettern. Zusammen mit der Aktionstaste löste er einen Schuss aus, nach unten mit derselben Taste legte man eine Bombe. Der Autor gab genau an, auf welchem Gerät er das Spiel ausprobiert hatte, einem JXD 100. Seine Frau hatte den A1000 auf eine Reise mitgenommen."
+              ]
+            },
+            "ja": {
+              "heading": "消えた三つ目の長方形",
+              "paragraphs": [
+                "このチップ向けのソフトの作り方を記録したのは、uli と名乗るプログラマーだ。彼が紹介したテストでは、システムに長方形を三つ描くように指示する。画面に出てくるのはたいてい二つだった。彼は内蔵エミュレーター用の描画機能を試すよう勧めた。",
+                "2012年11月には『xrick』の移植版を公開した。上を押すと冒険家がジャンプしたり、よじ登ったりする。アクションボタンと一緒に押せば発砲し、同じボタンと下を押せば爆弾を置く。動作を試した機種は JXD 100 だけだと書き添えている。もう1台の A1000 は奥さんが旅行に持っていったのだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "少了一个长方形",
+              "paragraphs": [
+                "网名 uli 的程序员写过一份给这款芯片开发软件的说明。他举了一个测试的例子，让系统画三个长方形，屏幕上通常只能见到两个。他建议试试机内模拟器用的那套绘图工具。",
+                "2012 年 11 月，他发布了自己移植的《xrick》。按上，冒险家会跳起或向上爬。配合动作键，按上开枪，按下放炸弹。他特意说明，这一版只在 JXD 100 上试过。另一台 A1000 让妻子带去旅行了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              2,
+              3,
+              15
+            ],
+            [
+              2,
+              16
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A television in your hands",
+              "paragraphs": [
+                "In July 2010 Engadget spotted the Letcool at Etronix for US$76. The player had a 3.5-inch screen with 320 × 240 pixels, 4 GB of storage, a microSD slot, FM radio and a camera. In Malaysia the blogger Royce paid 327 ringgit through Lelong in 2011.",
+                "A forum member who signed as quartercast watched an episode of The Wire on the little screen. The picture seemed a bit dark but the video played smoothly. The sharp corners bothered him more. He liked the firm buttons on the player better than the rather sticky ones on the separate pads."
+              ]
+            },
+            "ru": {
+              "heading": "Телевизор в руках",
+              "paragraphs": [
+                "В июле 2010 года издание Engadget заметило Letcool в магазине Etronix за 76 долларов США. У плеера был экран с диагональю 3,5 дюйма на 320 × 240 точек, 4 ГБ памяти, разъём microSD, радиоприёмник и камера. В Малайзии в 2011 году автор блога Royce заплатил за покупку на площадке Lelong 327 ринггитов.",
+                "Участник форума под именем quartercast посмотрел на маленьком экране серию «Прослушки». Изображение показалось ему темноватым, зато видео шло плавно. Больше мешали острые углы корпуса. Упругие кнопки самого плеера ему понравились больше, чем чуть залипавшие кнопки отдельных геймпадов."
+              ]
+            },
+            "es": {
+              "heading": "Un televisor entre las manos",
+              "paragraphs": [
+                "En julio de 2010, Engadget encontró la Letcool en Etronix por 76 dólares estadounidenses. Tenía pantalla de 3,5 pulgadas y 320 × 240 píxeles, 4 GB de almacenamiento, ranura microSD, radio FM y cámara. En Malasia, el bloguero Royce pagó 327 ringgits a través de Lelong en 2011.",
+                "Un usuario del foro que firmaba como quartercast vio un episodio de The Wire en aquella pequeña pantalla. La imagen le pareció algo oscura, pero el vídeo iba fluido. Le molestaban más las esquinas angulosas de la carcasa. Prefería los botones firmes del reproductor a los de los mandos, que se atascaban un poco."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma televisão nas mãos",
+              "paragraphs": [
+                "Em julho de 2010, o site Engadget encontrou o Letcool à venda na Etronix por US$ 76. Tinha tela de 3,5 polegadas com 320 × 240 pixels, 4 GB de armazenamento, entrada para cartão microSD, rádio FM e câmera. Na Malásia, o blogueiro Royce pagou 327 ringgits pelo aparelho no site Lelong em 2011.",
+                "Um participante do fórum que assinava como quartercast assistiu a um episódio de The Wire na telinha. Achou a imagem meio escura, mas o vídeo rodou sem engasgos. O que mais incomodou foram os cantos pontudos da carcaça. Preferiu os botões firmes do aparelho aos dos controles externos, que prendiam um pouco."
+              ]
+            },
+            "fr": {
+              "heading": "Une télévision entre les mains",
+              "paragraphs": [
+                "En juillet 2010, Engadget a repéré la Letcool chez Etronix à 76 dollars américains. Le baladeur disposait d’un écran de 3,5 pouces de 320 × 240 pixels, de 4 Go de stockage, d’un lecteur microSD, d’une radio FM et d’un appareil photo. En Malaisie, le blogueur Royce a payé le sien 327 ringgits sur Lelong en 2011.",
+                "Un membre du forum qui signait quartercast a regardé un épisode de The Wire sur le petit écran. Il trouvait l’image un peu sombre, mais la vidéo était fluide. Les coins trop vifs du boîtier le gênaient davantage. Il préférait les boutons fermes du baladeur à ceux des manettes, qui accrochaient un peu."
+              ]
+            },
+            "de": {
+              "heading": "Ein Fernseher in der Hand",
+              "paragraphs": [
+                "Im Juli 2010 entdeckte Engadget den Letcool bei Etronix für 76 US-Dollar. Der Player hatte ein 3,5-Zoll-Display mit 320 × 240 Pixeln, 4 GB Speicher, einen microSD-Steckplatz, ein UKW-Radio und eine Kamera. In Malaysia zahlte der Blogger Royce 2011 über die Plattform Lelong 327 Ringgit.",
+                "Ein Forenmitglied mit dem Namen quartercast sah sich eine Folge von The Wire auf dem kleinen Bildschirm an. Das Bild kam ihm etwas dunkel vor, aber das Video lief flüssig. Mehr störten ihn die scharfen Gehäuseecken. Die festen Tasten am Player gefielen ihm besser als die leicht hakeligen Tasten der separaten Gamepads."
+              ]
+            },
+            "ja": {
+              "heading": "手のひらのテレビ",
+              "paragraphs": [
+                "2010年7月、Engadget が販売店 Etronix で見つけた Letcool の値段は76米ドル。画面は3.5インチで320 × 240画素。4 GB のメモリー、microSD スロット、FM ラジオとカメラもついていた。マレーシアのブロガー Royce は2011年に通販サイト Lelong で327リンギット払ったと記している。",
+                "掲示板に quartercast の名で投稿した人は、小さな画面でドラマ『THE WIRE』を1話見た。少し暗く感じたものの、映像は滑らかだった。それよりも筐体の角が手に当たるのが気になった。少し引っかかる外付けコントローラーのボタンより、しっかりした本体のボタンが気に入ったという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "手里的小电视",
+              "paragraphs": [
+                "2010 年 7 月，Engadget 看到 Etronix 在卖这款猎酷，标价 76 美元。3.5 英寸的屏幕有 320 × 240 个像素，机器里有 4 GB 存储空间、microSD 卡槽、调频收音机和摄像头。2011 年，马来西亚博主 Royce 在 Lelong 网站上花了 327 林吉特买了一台。",
+                "论坛用户 quartercast 用小屏幕看了一集《火线》。他觉得画面有点暗，播放倒很流畅。更让他介意的是机身的角太尖，拿着硌手。外接手柄的按键有点发涩，他更喜欢机身上按起来扎实的那一套。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              17
+            ],
+            [
+              1,
+              17
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Volume on the shoulder",
+              "paragraphs": [
+                "For another buyer, gloweyjoey, the big attraction was playing with a friend on TV. Switching games while connected to the television froze the menu. When playing Super Nintendo games, pressing the two shoulder buttons changed the volume.",
+                "In August 2010 a Japanese owner reported that after updating to version 2.0 the buttons finally worked as L and R in Super Famicom games. By December gloweyjoey had installed version 2.1 and was happy with the player at last."
+              ]
+            },
+            "ru": {
+              "heading": "Громкость под пальцами",
+              "paragraphs": [
+                "Другому покупателю, gloweyjoey, хотелось играть вдвоём на телевизоре. Но при попытке сменить игру с подключённым телевизором меню зависало. А в играх для Super Nintendo верхние кнопки регулировали громкость.",
+                "В августе 2010 года японский владелец сообщил, что после обновления до версии 2.0 в играх для Super Famicom эти кнопки наконец заработали как L и R. К декабрю gloweyjoey поставил версию 2.1 и остался доволен своим плеером."
+              ]
+            },
+            "es": {
+              "heading": "El volumen en los botones superiores",
+              "paragraphs": [
+                "A otro comprador, gloweyjoey, le atraía sobre todo la posibilidad de jugar con un amigo en el televisor. Si intentaba cambiar de juego con el televisor conectado, el menú se bloqueaba. Y al jugar a títulos de Super Nintendo los botones superiores regulaban el volumen.",
+                "En agosto de 2010 un propietario japonés contó que, tras actualizar a la versión 2.0, esos botones por fin funcionaban como L y R en los juegos de Super Famicom. En diciembre gloweyjoey ya había instalado la versión 2.1 y por fin estaba satisfecho con el reproductor."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Volume nos botões de cima",
+              "paragraphs": [
+                "Para outro comprador, gloweyjoey, o grande atrativo era poder jogar em dupla na televisão. Quando tentava trocar de jogo com a TV conectada, o menu travava. E nos jogos de Super Nintendo os botões de cima mexiam no volume.",
+                "Em agosto de 2010, um dono do aparelho contou num fórum japonês que, depois da atualização para a versão 2.0, os botões finalmente funcionavam como L e R nos jogos de Super Famicom. Em dezembro, gloweyjoey já tinha instalado a versão 2.1 e estava satisfeito com o aparelho."
+              ]
+            },
+            "fr": {
+              "heading": "Le volume sur les gâchettes",
+              "paragraphs": [
+                "Un autre acheteur, gloweyjoey, tenait surtout à jouer à deux sur le téléviseur. Or le menu se figeait lorsqu’il essayait de changer de jeu pendant que le câble vidéo était branché. Dans les jeux Super Nintendo, les gâchettes réglaient le volume.",
+                "En août 2010, un utilisateur japonais rapportait qu’après la mise à jour 2.0 les gâchettes remplissaient enfin les fonctions L et R dans les jeux Super Famicom. En décembre, gloweyjoey avait installé la version 2.1 et se disait enfin satisfait du baladeur."
+              ]
+            },
+            "de": {
+              "heading": "Lautstärke auf den Schultertasten",
+              "paragraphs": [
+                "Einem anderen Käufer, gloweyjoey, ging es vor allem darum, zu zweit am Fernseher zu spielen. Beim Spielwechsel mit angeschlossenem Fernseher fror aber das Menü ein. Und in Super-Nintendo-Spielen regelten die Schultertasten die Lautstärke.",
+                "Im August 2010 berichtete ein Besitzer in Japan, dass die Tasten nach dem Update auf Version 2.0 in Super-Famicom-Spielen endlich als L und R funktionierten. Im Dezember hatte gloweyjoey Version 2.1 installiert und war mit seinem Player endlich zufrieden."
+              ]
+            },
+            "ja": {
+              "heading": "音量が変わる L と R",
+              "paragraphs": [
+                "もう一人の購入者 gloweyjoey が楽しみにしていたのは、テレビにつないで二人で遊ぶことだった。ところがテレビにつないだままゲームを切り替えようとすると、メニューが固まってしまう。スーパーファミコンのゲームで本体上部の左右のボタンを押すと、音量が変わった。",
+                "2010年8月、日本の掲示板に、バージョン 2.0 に更新したらスーパーファミコンのゲームでようやく L と R が使えたという書き込みがあった。12月には gloweyjoey もバージョン 2.1 を入れ、やっと満足したと報告している。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一按肩键，音量变了",
+              "paragraphs": [
+                "另一位买家 gloweyjoey 看中的就是能接电视两个人一起玩。可接着电视换游戏，菜单就会卡住。玩超级任天堂的游戏时，按机身上的两个肩键，变的却是音量。",
+                "2010 年 8 月，日本一位机主发帖说，升级到 2.0 版以后，玩超级任天堂的游戏终于能用上 L、R 键了。到了 12 月，gloweyjoey 也装上了 2.1 版，这才对自己的播放器满意了。"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

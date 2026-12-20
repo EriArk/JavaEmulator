@@ -13482,55 +13482,531 @@
     },
     {
       "id": "motomagx",
-      "device": "Motorola MotoMAGX",
+      "device": "Motorola ROKR Z6",
       "year": "2007",
       "maker": "Motorola",
       "country": "US",
       "image": "design-concepts/platform-stickers/motomagx.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://forum.motofan.ru/index.php?showtopic=170514",
-        "https://github.com/EXL/NXEngine/releases/tag/v1.0.0.4-Rev4",
-        "https://github.com/EXL/NXEngine"
+        "https://exlmoto.ru/nxengine/",
+        "https://github.com/EXL/NXEngine/blob/16bf776febef2a041cf07677f663c4cca2e810a1/input.cpp",
+        "https://mobile-review.com/review/motorola-z6.shtml",
+        "https://www.devicemanagement.org/dmf-news/news-devices/motorola-unveils-motomagx-mobile-linux-platform/",
+        "https://studiopixel.jp/doukutsumonogatari/",
+        "https://forest.watch.impress.co.jp/article/2005/01/06/doukutsu.html",
+        "https://github.com/EXL/NXEngine/blob/16bf776febef2a041cf07677f663c4cca2e810a1/README.md",
+        "https://www.01net.com/tests/test-il-a-la-musique-dans-la-coque-577.html",
+        "https://www.manualslib.com/manual/106506/Motorola-Motorokr-Z6.html?page=35"
       ],
       "specs": {
-        "display": "240 × 320",
-        "media": "MGX / PEP"
+        "display": "2″ · 240 × 320 px",
+        "software": "MotoMAGX · Linux",
+        "media": "microSD",
+        "input": "Numeric keypad"
       },
       "copy": {
         "ru": {
-          "headline": "Cave Story на ROKR",
-          "article": "Motorola перенесла Linux в новое поколение внешне привычных кнопочных телефонов, включая музыкальные ROKR Z6 и E8. Их дизайн совсем не выдавал в них карманный компьютер для игр, однако энтузиасты нашли способы запускать нативные программы. Среди портов появился NXEngine — воссозданный движок Cave Story, адаптированный к экрану и клавиатуре MotoMAGX. Один и тот же аппарат мог служить музыкальным плеером и переносить своего владельца в мир независимого платформера."
+          "headline": "Кнопка громкости для прыжка",
+          "article": "На левом боку Motorola ROKR Z6 находилась качелька громкости. Спустя годы у неё появилась ещё одна работа. В любительской версии японской игры Cave Story для телефонов на MotoMAGX нажатие на «плюс» заставляло героя подпрыгнуть. Нажатие на центр навигационной клавиши означало выстрел. А чтобы сменить оружие, приходилось раздвинуть половинки телефона и добраться до цифровых кнопок."
         },
         "en": {
-          "headline": "Cave Story on a ROKR",
-          "article": "Motorola's MotoMAGX phones carried Linux into a generation of familiar-looking keypad handsets, including the ROKR Z6 and E8. Their music-oriented designs did not suggest an open gaming computer, yet enthusiasts found ways to run native software. Community ports included NXEngine, a recreation of the Cave Story engine adapted to MotoMAGX controls and displays. The same phone that served as a music player could become the setting for an independently developed platform adventure."
+          "headline": "Turn it up to jump",
+          "article": "On the left side of Motorola’s ROKR Z6 sat a rocker for the volume. Years later it got a new job. In a fan adaptation of the Japanese adventure Cave Story for MotoMAGX phones, pressing volume up made the hero jump. The button at the centre of the navigation pad fired a shot. For a change of weapon, players needed the number keys behind the slider."
         },
         "es": {
-          "headline": "Cave Story en un ROKR",
-          "article": "Los teléfonos MotoMAGX de Motorola llevaron Linux a una generación de teléfonos de teclado de aspecto familiar, incluyendo el ROKR Z6 y E8. Sus diseños orientados a la música no sugerían un ordenador de juego abierto, sin embargo, los entusiastas encontraron maneras de ejecutar software nativo. Los ports de la comunidad incluyeron NXEngine, una recreación del motor Cave Story adaptado a los controles y pantallas MotoMAGX. El mismo teléfono que sirvió como reproductor de música podría convertirse en el escenario para una aventura de plataforma desarrollada de forma independiente."
+          "headline": "Sube el volumen para saltar",
+          "article": "En el lateral izquierdo del Motorola ROKR Z6 había un control de volumen. Años después, ese botón adquirió otra función. En una adaptación del juego de aventuras japonés Cave Story para teléfonos con MotoMAGX hecha por aficionados, el botón de subir el volumen hacía saltar al protagonista. Con el centro del control de navegación se disparaba. Para cambiar de arma había que deslizar el teléfono y descubrir el teclado numérico."
         },
         "pt-BR": {
-          "headline": "Cave Story em um ROKR",
-          "article": "Os telefones MotoMAGX da Motorola trouxeram o Linux para uma geração de aparelhos de teclado de aparência familiar, incluindo o ROKR Z6 e o E8. Seus designs orientados para música não sugeriam um computador de jogos aberto, mas os entusiastas encontraram maneiras de executar software nativo. Os ports da comunidade incluíram o NXEngine, uma recriação do motor Cave Story adaptado aos controles e telas do MotoMAGX. O mesmo telefone que servia como reprodutor de música poderia se tornar o cenário para uma aventura de plataforma desenvolvida de forma independente."
+          "headline": "Aumente o volume para pular",
+          "article": "Na lateral esquerda do Motorola ROKR Z6 ficava o botão de volume. Anos depois, ele ganhou outra função. Em uma adaptação feita por fãs da aventura japonesa Cave Story para celulares com MotoMAGX, apertar o botão de aumentar o volume fazia o herói pular. O centro do direcional servia para atirar. Para trocar de arma, era preciso deslizar o celular e revelar o teclado numérico."
         },
         "fr": {
-          "headline": "Cave Story sur un ROKR",
-          "article": "Les téléphones MotoMAGX de Motorola ont apporté Linux dans une génération de téléphones à clavier familiers, y compris les ROKR Z6 et E8. Leur conception orientée vers la musique ne suggérait pas un ordinateur de jeu ouvert, mais les passionnés ont trouvé des moyens d'exécuter des logiciels natifs. Les ports communautaires incluaient NXEngine, une reconstitution du moteur Cave Story adaptée aux commandes et aux affichages MotoMAGX. Le même téléphone qui servait de lecteur de musique pouvait devenir le cadre d'une aventure de plateforme développée indépendamment."
+          "headline": "Monter le son pour sauter",
+          "article": "Sur le côté gauche du Motorola ROKR Z6 se trouvait la commande du volume. Des années plus tard, elle a trouvé un autre usage. Dans une adaptation amateur du jeu d’aventure japonais Cave Story pour les téléphones MotoMAGX, la touche qui montait le son faisait sauter le héros. Une pression au centre du pavé de navigation déclenchait un tir. Pour changer d’arme, il fallait faire coulisser l’écran et découvrir le clavier numérique."
         },
         "de": {
-          "headline": "Cave Story auf dem ROKR",
-          "article": "Motorolas MotoMAGX brachte Linux auf Tastenhandys wie das ROKR Z6 und das E8. Die auf Musik zugeschnittenen Geräte sahen kaum nach offenen Spielcomputern aus. Dennoch fanden Enthusiasten Wege, native Software darauf auszuführen. Zu ihren Portierungen gehörte NXEngine, eine Nachbildung der Engine von Cave Story, angepasst an Tasten und Displays der MotoMAGX-Geräte. So wurde aus dem Handy, das eben noch Musik gespielt hatte, der Schauplatz eines unabhängig entwickelten Plattformabenteuers."
+          "headline": "Die Lautertaste zum Springen",
+          "article": "An der linken Seite des Motorola ROKR Z6 saß die Lautstärkewippe. Jahre später bekam sie eine weitere Aufgabe. In einer von Fans angepassten Fassung des japanischen Abenteuers Cave Story für MotoMAGX-Handys ließ die Lautertaste den Helden springen. Ein Druck auf die Mitte der Navigationstaste löste einen Schuss aus. Zum Waffenwechsel musste man das Handy aufschieben und die Zifferntasten freilegen."
         },
         "ja": {
-          "headline": "ROKRで遊ぶ『洞窟物語』",
-          "article": "モトローラの MotoMAGX 携帯電話は ROKR Z6 と E8 を含む親しみやすいキーパッドハンドセットの世代に Linux を持ち込んだ。 音楽向けのデザインはオープンゲームコンピュータを示唆しなかったが、エンジニアはネイティブソフトウェアを動かす方法を見つけた。 コミュニティポートは NXEngine を含み、 Cave Story エンジンの再現で MotoMAGX コントロールとディスプレイに適合した。 同じ携帯電话が音楽プレーヤーとして機能し、独自に開発したプラットフォームアドベンチャーの設定となった。"
+          "headline": "音量を上げるとジャンプ",
+          "article": "モトローラのROKR Z6は本体左側に音量調節ボタンが付いていた。何年もたって、このボタンに新たな役目ができた。ファンが日本のアクションゲーム『洞窟物語』をMotoMAGX搭載機に移植した際、音量を上げるボタンに主人公のジャンプを割り当てたのだ。方向キーの中央を押せば発砲。武器を替えるには、本体をスライドさせて数字キーを出す必要があった。"
         },
         "zh-CN": {
-          "headline": "ROKR 上的《洞窟物语》",
-          "article": "摩托罗拉的 MotoMAGX 手机将 Linux 带入了一代看起来熟悉的键盘手机,包括 ROKR Z6 和 E8。 它们的音乐导向设计并不意味着开放式游戏电脑,但爱好者找到了运行原生软件的方法。 社区移植包括 NXEngine,它是 Cave Story 引擎的重现,适用于 MotoMAGX的控制和显示。"
+          "headline": "按音量加键起跳",
+          "article": "摩托罗拉 ROKR Z6 的机身左侧有一组音量键。多年后，这组按键有了新用处。爱好者把日本冒险游戏《洞窟物语》移植到 MotoMAGX 手机上，按一下音量加键，主角就会跳起来。按导航键中央可以开枪。要换武器，还得推开滑盖，露出数字键盘。"
         }
-      }
+      },
+      "sourceLabels": [
+        "EXL · Cave Story (Doukutsu Monogatari) via NXEngine для различных платформ · 2013-11-23",
+        "EXL · NXEngine input.cpp",
+        "Mobile-review · Обзор GSM-телефона Motorola Z6 · 2007-02-26",
+        "Device Management Forum · Motorola Unveils MOTOMAGX Mobile Linux Platform · 2007-08-07",
+        "開発室Pixel · 洞窟物語ブラッシュアップ対話記録(1年分)",
+        "窓の杜 · 横視点で描かれた洞窟内を探検する2Dアクションゲーム「洞窟物語」が公開 · 2005-01-06",
+        "EXL · NXEngine",
+        "01net · Test : Il a la musique dans la coque · 2007-10-25",
+        "ManualsLib · MOTOROKR Z6 User Manual"
+      ],
+      "sourceTopics": {
+        "en": [
+          "EXL on music and controls",
+          "The jump key in the code",
+          "An early Z6 test",
+          "Motorola announces MotoMAGX",
+          "Pixel’s last year of development",
+          "The original Windows game",
+          "NXEngine on Motorola phones",
+          "The slider and the music key",
+          "Calls during playback"
+        ],
+        "ru": [
+          "EXL о музыке и управлении",
+          "Кнопка прыжка в коде",
+          "Ранний обзор Z6",
+          "Анонс MotoMAGX",
+          "Последний год разработки по рассказу Pixel",
+          "Исходная игра для Windows",
+          "NXEngine на телефонах Motorola",
+          "Слайдер и кнопка с нотой",
+          "Звонки во время прослушивания"
+        ],
+        "es": [
+          "EXL explica la música y los controles",
+          "La tecla de salto en el código",
+          "Una prueba temprana del Z6",
+          "Motorola presenta MotoMAGX",
+          "Pixel y el último año de desarrollo",
+          "El juego original para Windows",
+          "NXEngine en teléfonos Motorola",
+          "El teclado deslizante y la tecla de música",
+          "Llamadas durante la reproducción"
+        ],
+        "pt-BR": [
+          "EXL fala de música e controles",
+          "Tecla de pulo no código",
+          "Um dos primeiros testes do Z6",
+          "Motorola anuncia a MotoMAGX",
+          "Pixel e o último ano de desenvolvimento",
+          "Jogo original para Windows",
+          "NXEngine nos celulares Motorola",
+          "O mecanismo deslizante e a tecla de música",
+          "Ligações durante a reprodução"
+        ],
+        "fr": [
+          "EXL raconte la musique et les commandes",
+          "La touche de saut dans le code",
+          "Un des premiers essais du Z6",
+          "Motorola annonce MotoMAGX",
+          "Pixel et la dernière année de création",
+          "Le jeu original pour Windows",
+          "NXEngine sur les Motorola",
+          "L’écran coulissant et la touche musique",
+          "Appels en cours de lecture"
+        ],
+        "de": [
+          "EXL über Musik und Steuerung",
+          "Die Sprungtaste im Code",
+          "Früher Test des Z6",
+          "Motorola stellt MotoMAGX vor",
+          "Pixels letztes Entwicklungsjahr",
+          "Das Original für Windows",
+          "NXEngine auf Motorola-Handys",
+          "Schiebemechanik und Musiktaste",
+          "Anrufe während der Wiedergabe"
+        ],
+        "ja": [
+          "EXLが語る音楽と操作",
+          "コードに見るジャンプキー",
+          "Z6の初期レビュー",
+          "MotoMAGXの発表",
+          "Pixelが振り返る最後の1年",
+          "オリジナルのWindows版",
+          "モトローラ端末とNXEngine",
+          "スライド機構と音符キー",
+          "再生中の着信"
+        ],
+        "zh-CN": [
+          "EXL 谈音乐和操作",
+          "代码中的跳跃键",
+          "Z6 早期评测",
+          "摩托罗拉发布 MotoMAGX",
+          "Pixel 回忆开发的最后一年",
+          "最初的 Windows 版",
+          "摩托罗拉手机上的 NXEngine",
+          "滑盖和音乐键",
+          "播放时的来电"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "facts": [
+          3,
+          4,
+          8
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Phones before the announcement",
+              "paragraphs": [
+                "On 7 August 2007 Motorola introduced its Linux platform MotoMAGX in San Francisco. Its first two phones were already on sale in some markets. One was the RAZR2 V8, the other the ROKR Z6, a music phone.",
+                "Motorola already offered tools for writing applications in Java ME. Tools for web widgets and native Linux software were in the plans. In February, months before the announcement, Eldar Murtazin at Mobile-review had found two games on his Z6. He listed them as Crazy and Sudoku."
+              ]
+            },
+            "ru": {
+              "heading": "В продаже ещё до премьеры",
+              "paragraphs": [
+                "7 августа 2007 года в Сан-Франциско Motorola представила свою платформу MotoMAGX на основе Linux. Её первые два телефона уже можно было купить в некоторых странах. Одним из них был RAZR2 V8, другим стал музыкальный ROKR Z6.",
+                "Инструменты для создания программ на Java ME разработчикам уже предлагали. Средства для работы над веб-виджетами и приложениями для самой Linux пока оставались в планах. Ещё в феврале, за несколько месяцев до презентации, Эльдар Муртазин из Mobile-review обнаружил в своём Z6 две игры. В обзоре он назвал их Crazy и Sudoku."
+              ]
+            },
+            "es": {
+              "heading": "Teléfonos antes del estreno",
+              "paragraphs": [
+                "El 7 de agosto de 2007, Motorola presentó en San Francisco su plataforma MotoMAGX, basada en Linux. Los dos primeros teléfonos ya se vendían en algunos mercados. Uno era el RAZR2 V8 y el otro el ROKR Z6, un modelo pensado para escuchar música.",
+                "Motorola ya ofrecía herramientas para crear aplicaciones en Java ME. Aún estaban en proyecto las destinadas a widgets web y aplicaciones nativas de Linux. En febrero, meses antes de la presentación, Eldar Murtazin, de Mobile-review, había encontrado dos juegos en su Z6. En su reseña los llamó Crazy y Sudoku."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Celulares antes da estreia",
+              "paragraphs": [
+                "Em 7 de agosto de 2007, a Motorola apresentou em São Francisco a MotoMAGX, sua plataforma baseada em Linux. Os dois primeiros celulares já estavam à venda em alguns mercados. Um era o RAZR2 V8 e o outro, o ROKR Z6, voltado para quem gostava de ouvir música.",
+                "A Motorola já oferecia ferramentas para criar aplicativos em Java ME. As ferramentas para widgets da web e aplicativos nativos de Linux ainda estavam nos planos. Em fevereiro, meses antes da apresentação, Eldar Murtazin, do Mobile-review, havia encontrado dois jogos no Z6 que testou. Na análise, chamou os dois de Crazy e Sudoku."
+              ]
+            },
+            "fr": {
+              "heading": "En vente avant l’annonce",
+              "paragraphs": [
+                "Le 7 août 2007, Motorola a présenté à San Francisco sa plateforme Linux MotoMAGX. Les deux premiers téléphones étaient déjà en vente sur certains marchés. L’un était le RAZR2 V8, l’autre le ROKR Z6, un modèle conçu pour la musique.",
+                "Motorola proposait déjà des outils pour créer des applications en Java ME. Ceux destinés aux widgets web et aux applications natives Linux étaient encore à l’état de projet. En février, plusieurs mois avant la présentation, Eldar Mourtazine de Mobile-review avait trouvé deux jeux sur son Z6. Il les appelait Crazy et Sudoku dans son essai."
+              ]
+            },
+            "de": {
+              "heading": "Handys vor der Premiere",
+              "paragraphs": [
+                "Am 7. August 2007 stellte Motorola in San Francisco seine Linux-Plattform MotoMAGX vor. Die ersten beiden Handys waren in einigen Ländern bereits im Handel. Das eine war das RAZR2 V8, das andere das Musikhandy ROKR Z6.",
+                "Für Anwendungen in Java ME bot Motorola bereits Entwicklungswerkzeuge an. Die Werkzeuge für Web-Widgets und native Linux-Anwendungen waren noch in Planung. Schon im Februar, Monate vor der Vorstellung, fand Eldar Murtasin von Mobile-review auf seinem Z6 zwei Spiele. In seinem Test führte er sie als Crazy und Sudoku auf."
+              ]
+            },
+            "ja": {
+              "heading": "発表より早く店頭へ",
+              "paragraphs": [
+                "2007年8月7日、モトローラはサンフランシスコでLinuxベースのプラットフォーム、MotoMAGXを発表した。最初の2機種はすでに一部の市場で販売されていた。1台はRAZR2 V8、もう1台は音楽機能に力を入れたROKR Z6だった。",
+                "モトローラはすでにJava ME用のアプリ開発ツールを提供していた。ウェブウィジェットやLinuxのネイティブアプリの開発ツールはまだ計画段階にあった。発表より何か月も前の2月に、Mobile-reviewのエルダル・ムルタジンが試したZ6にはゲームが2本入っていた。記事にあるのは『Crazy』と『Sudoku』だ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "先上市，后发布平台",
+              "paragraphs": [
+                "2007 年 8 月 7 日，摩托罗拉在旧金山发布了基于 Linux 的 MotoMAGX 平台。首批两款手机已经在部分市场开卖，一款是 RAZR2 V8，另一款就是主打音乐的 ROKR Z6。",
+                "当时摩托罗拉已经提供了 Java ME 应用开发工具，网页小组件和 Linux 原生应用的开发工具还在计划中。早在发布会几个月前的 2 月，Mobile-review 的埃尔达尔·穆尔塔津就在评测的 Z6 里找到了两款游戏。他在文章中写下的名字是《Crazy》和《Sudoku》。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5
+            ],
+            [
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A running start",
+              "paragraphs": [
+                "Across the Pacific, the Japanese developer known as Pixel had spent some five years making Cave Story. He devoted the last year to refining it with friends on a dedicated discussion board. At the end of 2004 the game was ready for Windows and free to play.",
+                "At first the hero had no gun. A running start helped him jump across wider gaps in the cave. Once armed, he could aim straight up at the bats overhead. What players found along the way could even change the ending."
+              ]
+            },
+            "ru": {
+              "heading": "Прыгнуть с разбега",
+              "paragraphs": [
+                "По другую сторону Тихого океана японский разработчик под псевдонимом Pixel потратил на создание Cave Story около пяти лет. Весь последний год ушёл на доработку игры вместе с друзьями. Для обсуждения завели отдельный форум. К концу 2004 года игра была готова, и её можно было бесплатно скачать для Windows.",
+                "В начале приключения у героя даже не было оружия. Зато он мог взять разбег и перемахнуть через широкий провал в пещере. Заполучив пистолет, герой мог стрелять прямо вверх по летучим мышам. От того, какие предметы удастся найти по пути, могла зависеть даже концовка."
+              ]
+            },
+            "es": {
+              "heading": "Tomar impulso",
+              "paragraphs": [
+                "Al otro lado del Pacífico, el desarrollador japonés conocido como Pixel había dedicado unos cinco años a crear Cave Story. Pasó el último año puliendo el juego con sus amigos en un foro creado para la ocasión. A finales de 2004 ya estaba disponible gratis para Windows.",
+                "Al principio, el protagonista iba desarmado. Si tomaba impulso, podía saltar por encima de abismos más anchos en la cueva. Con una pistola ya podía apuntar hacia arriba a los murciélagos que revoloteaban sobre su cabeza. Los objetos que encontrara por el camino podían cambiar hasta el final de la historia."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Pegar impulso",
+              "paragraphs": [
+                "Do outro lado do Pacífico, o desenvolvedor japonês conhecido como Pixel havia dedicado cerca de cinco anos à criação de Cave Story. Passou o último ano aprimorando o jogo com amigos em um fórum criado para esse fim. No fim de 2004, o jogo já estava disponível de graça para Windows.",
+                "No começo da aventura, o herói estava desarmado. Com uma corrida para pegar impulso, conseguia saltar abismos mais largos na caverna. De pistola em punho, podia mirar direto para cima e acertar os morcegos que voavam sobre sua cabeça. Os objetos encontrados no caminho podiam mudar até o final da história."
+              ]
+            },
+            "fr": {
+              "heading": "Prendre son élan",
+              "paragraphs": [
+                "De l’autre côté du Pacifique, le développeur japonais connu sous le nom de Pixel avait consacré environ cinq ans à la création de Cave Story. La dernière année, il avait peaufiné le jeu avec des amis sur un forum ouvert pour l’occasion. Fin 2004, le jeu était prêt et disponible gratuitement pour Windows.",
+                "Au début de l’aventure, le héros était désarmé. Avec de l’élan, il pouvait franchir des gouffres plus larges dans la grotte. Une fois armé d’un pistolet, il pouvait viser à la verticale les chauves-souris qui lui passaient au-dessus de la tête. Les objets trouvés en chemin pouvaient même changer la fin de l’histoire."
+              ]
+            },
+            "de": {
+              "heading": "Mit Anlauf",
+              "paragraphs": [
+                "Auf der anderen Seite des Pazifiks hatte der japanische Entwickler Pixel rund fünf Jahre an Cave Story gearbeitet. Das letzte Jahr verbrachte er damit, in einem eigens eingerichteten Forum mit Freunden am Spiel zu feilen. Ende 2004 war die kostenlose Windows-Version fertig.",
+                "Zu Beginn des Abenteuers war der Held unbewaffnet. Nahm er Anlauf, konnte er in der Höhle auch über breitere Abgründe springen. Mit einer Pistole konnte er dann senkrecht nach oben auf die Fledermäuse über seinem Kopf zielen. Von den Gegenständen, die er unterwegs fand, konnte sogar der Ausgang der Geschichte abhängen."
+              ]
+            },
+            "ja": {
+              "heading": "助走をつけて",
+              "paragraphs": [
+                "太平洋の向こう、日本のゲーム開発者Pixelは『洞窟物語』の制作に約5年をかけた。最後の1年は専用の掲示板を用意し、友人たちと一緒にゲームに磨きをかけた。2004年末、Windows向けのフリーソフトとして完成した。",
+                "物語の始まりに主人公は武器を持っていない。助走をつけて跳べば、洞窟の中の少し広い穴も飛び越せる。銃を手に入れれば、真上を狙って頭上のコウモリを撃てる。道中で手に入れたアイテムによっては、結末さえ変わった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "助跑起跳",
+              "paragraphs": [
+                "在太平洋另一边，日本开发者 Pixel 花了大约五年制作《洞窟物语》。最后一年，他专门开了一个论坛，和朋友们一起打磨游戏。2004 年底，游戏完成，以 Windows 免费软件的形式发布。",
+                "冒险刚开始时，主角手里连武器都没有。只要先助跑一段，他就能跳过洞里更宽的深坑。拿到枪以后，还可以举枪朝正上方射击，从头顶飞过的蝙蝠就成了靶子。沿途拿到的道具甚至会影响结局。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The sound of the cave",
+              "paragraphs": [
+                "Caitlin Shaw wrote a new engine for the game, NXEngine. When the developer EXL tried it on a Dingoo A320 handheld, generating the music as it played slowed the game down. EXL added the option to play music from separate files and made Cyrillic letters appear in the Russian dialogue.",
+                "The MotoMAGX version lists the Z6 among its targets. The direction pad moved the hero. Pressing 2 brought up the inventory and 5 the map. The keys for cycling through weapons lay further down the same column, 8 for the next and 0 for the previous one."
+              ]
+            },
+            "ru": {
+              "heading": "Музыка в пещере",
+              "paragraphs": [
+                "Кейтлин Шоу написала для игры новый движок NXEngine. Разработчик под псевдонимом EXL попробовал его на карманной консоли Dingoo A320. На синтез музыки во время игры уходило столько ресурсов процессора, что игра начинала тормозить. EXL добавил возможность проигрывать музыку из отдельных файлов, а заодно научил движок показывать кириллицу в русских диалогах.",
+                "Среди телефонов, для которых EXL подготовил версию на MotoMAGX, значился и Z6. За движение героя отвечала навигационная клавиша. Двойка открывала инвентарь, пятёрка вызывала карту. Ещё ниже в том же столбце находились кнопки смены оружия. Восьмёрка выбирала следующее, ноль возвращал предыдущее."
+              ]
+            },
+            "es": {
+              "heading": "La música de la cueva",
+              "paragraphs": [
+                "Caitlin Shaw escribió un nuevo motor para el juego, NXEngine. Cuando el desarrollador EXL lo probó en una consola portátil Dingoo A320, la generación de música en tiempo real ralentizaba el juego. EXL añadió la opción de reproducir la música desde archivos separados y consiguió que se vieran las letras cirílicas en los diálogos en ruso.",
+                "El Z6 figura entre los teléfonos para los que EXL preparó la versión de MotoMAGX. Las teclas de dirección movían al protagonista. El 2 abría el inventario y el 5, el mapa. Más abajo en la misma columna se cambiaba de arma. El 8 seleccionaba la siguiente y el 0 volvía a la anterior."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A música da caverna",
+              "paragraphs": [
+                "Caitlin Shaw escreveu um novo motor para o jogo, o NXEngine. Quando o desenvolvedor EXL o testou no portátil Dingoo A320, a geração de música em tempo real deixava o jogo lento. EXL acrescentou a opção de tocar a música a partir de arquivos separados e fez as letras cirílicas aparecerem nos diálogos em russo.",
+                "O Z6 está entre os celulares para os quais EXL preparou a versão de MotoMAGX. O direcional movia o herói. A tecla 2 abria o inventário e a 5, o mapa. Mais abaixo na mesma coluna ficavam as teclas para trocar de arma. O 8 selecionava a próxima e o 0 voltava à anterior."
+              ]
+            },
+            "fr": {
+              "heading": "La musique de la grotte",
+              "paragraphs": [
+                "Caitlin Shaw a écrit un nouveau moteur pour le jeu, NXEngine. Quand le développeur EXL l’a essayé sur une console portable Dingoo A320, la création de la musique en temps réel ralentissait le jeu. EXL a ajouté une option pour lire la musique à partir de fichiers séparés et fait en sorte que les caractères cyrilliques s’affichent dans les dialogues en russe.",
+                "Le Z6 figure parmi les téléphones visés par la version MotoMAGX. Le pavé directionnel servait à déplacer le héros. Le 2 ouvrait l’inventaire et le 5 la carte. Plus bas dans la même colonne, on pouvait changer d’arme. Le 8 sélectionnait la suivante et le 0 revenait à la précédente."
+              ]
+            },
+            "de": {
+              "heading": "Die Musik der Höhle",
+              "paragraphs": [
+                "Caitlin Shaw schrieb eine neue Spiel-Engine namens NXEngine. Als der Entwickler EXL sie auf einem Dingoo A320 ausprobierte, bremste die Erzeugung der Musik in Echtzeit das Spiel. EXL ergänzte die Möglichkeit, Musik aus separaten Dateien abzuspielen. Außerdem brachte er die kyrillischen Buchstaben in den russischen Dialogen auf den Bildschirm.",
+                "Unter den Zielgeräten der MotoMAGX-Fassung steht auch das Z6. Mit dem Steuerkreuz bewegte man den Helden. Die 2 öffnete das Inventar und die 5 die Karte. Weiter unten in derselben Spalte lagen die Tasten für den Waffenwechsel. Mit der 8 ging es zur nächsten Waffe, mit der 0 zur vorherigen."
+              ]
+            },
+            "ja": {
+              "heading": "洞窟の音楽",
+              "paragraphs": [
+                "ケイトリン・ショウがこのゲームのために新たに書いたエンジンがNXEngineだ。開発者のEXLが携帯ゲーム機Dingoo A320で試したところ、音楽をその場で生成する処理が重く、ゲームが遅くなった。そこでEXLは音楽を別ファイルから再生する機能を追加し、ロシア語の会話に使うキリル文字も表示できるようにした。",
+                "MotoMAGX版の対象機種にZ6の名もある。主人公を動かすのは方向キー。2でアイテム画面、5で地図を開く。同じ列の下の2つのキーが武器の切り替え用で、8で次の武器、0で前の武器に戻った。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "洞窟里的音乐",
+              "paragraphs": [
+                "凯特琳·肖为这款游戏重写了一套引擎，取名 NXEngine。开发者 EXL 在丁果 A320 掌机上试用时发现，即时生成音乐很占处理器资源，游戏都跟着变慢了。于是他增加了从单独的文件播放音乐的选项，还让游戏能够显示俄语对话中的西里尔字母。",
+                "MotoMAGX 版的适用机型中就有 Z6。方向键控制主角移动，按 2 打开物品栏，按 5 查看地图。同一列再往下的两颗键用来换武器。按 8 换成下一件，按 0 切回上一件。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A copper-coloured ring",
+              "paragraphs": [
+                "The Z6 tested by the French magazine 01net had a glossy black case edged with a coppery orange stripe. The same colour picked out the navigation pad. Above it, just below the two-inch screen, a ledge gave the thumb a purchase for sliding the phone open.",
+                "A key marked with a musical note opened the player. Owners could bring music over from a PC using Windows Media Player. A microSD card behind the back cover held extra songs."
+              ]
+            },
+            "ru": {
+              "heading": "Медное кольцо",
+              "paragraphs": [
+                "У аппарата, который достался французскому изданию 01net, по краю чёрного глянцевого корпуса шла оранжевая полоска с медным отливом. Тем же цветом выделили навигационную клавишу. Чуть выше, под двухдюймовым экраном, был выступ. В него удобно было упереться большим пальцем, чтобы раскрыть слайдер.",
+                "Кнопка с нотой открывала проигрыватель. Перенести музыку с компьютера можно было с помощью Windows Media Player. Под задней крышкой нашлось место для карточки microSD с запасом песен."
+              ]
+            },
+            "es": {
+              "heading": "Un aro cobrizo",
+              "paragraphs": [
+                "El Z6 que probó la revista francesa 01net lucía una carcasa negra brillante con una franja naranja cobriza en el borde. El mismo color destacaba el control de navegación. Justo encima, debajo de la pantalla de dos pulgadas, había un saliente donde apoyar el pulgar para deslizar el teléfono y abrirlo.",
+                "Una tecla con una nota musical abría el reproductor. Se podía transferir música desde la computadora con Windows Media Player. Bajo la tapa trasera había espacio para una tarjeta microSD con más canciones."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um anel cor de cobre",
+              "paragraphs": [
+                "O Z6 testado pela revista francesa 01net tinha uma carcaça preta brilhante com uma faixa laranja acobreada na borda. A mesma cor destacava o direcional. Logo acima dele, sob a tela de duas polegadas, uma saliência servia de apoio para o polegar ao deslizar a tela para abrir o celular.",
+                "Uma tecla com uma nota musical abria o reprodutor. Dava para transferir músicas do computador pelo Windows Media Player. Sob a tampa traseira havia espaço para um cartão microSD com mais faixas."
+              ]
+            },
+            "fr": {
+              "heading": "Un anneau cuivré",
+              "paragraphs": [
+                "Le Z6 essayé par le magazine français 01net avait une coque noire laquée bordée d’un liseré orange cuivré. La même couleur soulignait le pavé de navigation. Juste au-dessus, sous l’écran de deux pouces, un rebord permettait de prendre appui avec le pouce pour ouvrir le téléphone en le faisant coulisser.",
+                "Une touche ornée d’une note de musique ouvrait le lecteur. On pouvait transférer ses chansons depuis un PC avec Windows Media Player. Sous le capot arrière, une carte microSD accueillait des morceaux supplémentaires."
+              ]
+            },
+            "de": {
+              "heading": "Ein kupferfarbener Ring",
+              "paragraphs": [
+                "Beim Testgerät der französischen Zeitschrift 01net lief ein kupferoranger Streifen um das schwarz glänzende Gehäuse. Dieselbe Farbe betonte die Navigationstaste. Gleich darüber, unter dem Zwei-Zoll-Display, gab eine kleine Kante dem Daumen Halt beim Aufschieben.",
+                "Eine Taste mit einer Musiknote öffnete den Player. Vom PC ließen sich Lieder mit dem Windows Media Player übertragen. Unter der rückwärtigen Abdeckung war Platz für eine microSD-Karte mit weiteren Titeln."
+              ]
+            },
+            "ja": {
+              "heading": "銅色のリング",
+              "paragraphs": [
+                "フランスの01net誌が試したZ6は光沢のある黒いボディーに銅色がかったオレンジの縁取りがあり、方向キーも同じ色だった。その上、2インチの画面のすぐ下に小さな出っ張りがあり、親指をかけてスライドできた。",
+                "音符の付いたキーでプレーヤーが開く。パソコンからはWindows Media Playerで曲を転送できた。背面カバーの内側には、曲の保存容量を増やすためのmicroSDカードスロットがあった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "铜色的圆环",
+              "paragraphs": [
+                "法国媒体 01net 测试的 Z6 有一圈泛着铜色的橙色饰条，沿着亮黑色外壳的边缘绕了一周。导航键也用了同样的颜色。导航键上方、两英寸屏幕下沿有一道凸起，正好让拇指抵住推开滑盖。",
+                "按下印着音符的按键就能打开播放器。用户可以通过 Windows Media Player 从电脑传歌。打开后盖，还能装入一张 microSD 卡，多存一些歌曲。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "When a call came in",
+              "paragraphs": [
+                "A single playlist could mix tracks from folders on the card and in the phone’s own memory. Murtazin liked being able to add songs from different levels of the folder tree while the player was running.",
+                "Left and right on the pad skipped between songs. Up paused or resumed playback and down stopped it. When someone rang, the Z6 took care of the pause itself. The music waited until the call was over."
+              ]
+            },
+            "ru": {
+              "heading": "Когда звонил телефон",
+              "paragraphs": [
+                "В один список воспроизведения можно было собрать записи из памяти телефона и с карточки. Муртазину понравилось, что прямо во время прослушивания в список можно было добавлять песни из папок любой вложенности.",
+                "Нажатиями влево и вправо переключали песни. Нажатие вверх ставило музыку на паузу и снова включало её, вниз останавливало воспроизведение. А когда кто-нибудь звонил, Z6 сам ставил песню на паузу до конца разговора."
+              ]
+            },
+            "es": {
+              "heading": "Al entrar una llamada",
+              "paragraphs": [
+                "Una misma lista de reproducción podía combinar temas de la tarjeta y de la memoria del teléfono. A Murtazin le gustó poder añadir canciones de cualquier subcarpeta sin interrumpir la reproducción.",
+                "A izquierda y derecha se cambiaba de canción. Hacia arriba se ponía en pausa o se reanudaba la música y hacia abajo se detenía. Si alguien llamaba, el Z6 pausaba la canción por su cuenta hasta que terminara la conversación."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quando o telefone tocava",
+              "paragraphs": [
+                "Uma mesma lista de reprodução podia combinar músicas do cartão e da memória do celular. Murtazin gostou de poder adicionar músicas de qualquer subpasta sem interromper a reprodução.",
+                "Para a esquerda e para a direita, o direcional mudava de faixa. Para cima, pausava ou retomava a música. Para baixo, parava a reprodução. Se alguém ligasse, o próprio Z6 pausava a música até o fim da conversa."
+              ]
+            },
+            "fr": {
+              "heading": "Quand le téléphone sonnait",
+              "paragraphs": [
+                "Une même liste de lecture pouvait réunir des morceaux de la carte et de la mémoire du téléphone. Mourtazine appréciait de pouvoir y ajouter des chansons tirées de n’importe quel sous-dossier sans interrompre la lecture.",
+                "Une pression vers la gauche ou la droite changeait de morceau. Vers le haut, on mettait la musique en pause ou on la relançait. Vers le bas, on l’arrêtait. Lors d’un appel, le Z6 se chargeait de mettre la chanson en pause jusqu’à la fin de la conversation."
+              ]
+            },
+            "de": {
+              "heading": "Wenn das Telefon klingelte",
+              "paragraphs": [
+                "In einer Wiedergabeliste konnten Lieder von der Karte und aus dem Telefonspeicher nebeneinanderstehen. Murtasin gefiel, dass er bei laufender Musik Stücke aus beliebig tief verschachtelten Ordnern hinzufügen konnte.",
+                "Mit einem Druck nach links oder rechts wechselte man den Titel. Oben drückte man für Pause und Fortsetzung, unten zum Stoppen. Bei einem Anruf legte das Z6 die Pause selbst ein. Die Musik wartete, bis das Gespräch zu Ende war."
+              ]
+            },
+            "ja": {
+              "heading": "電話が鳴ったら",
+              "paragraphs": [
+                "一つのプレイリストにカードの曲と本体メモリーの曲を混ぜて登録できた。ムルタジンが気に入ったのは、再生中でもフォルダーの深さに関係なく曲を追加できることだった。",
+                "方向キーの左右で曲を切り替え、上で一時停止と再開、下で停止。着信があるとZ6が自動で曲を一時停止し、通話が終わるまで音楽はひと休みだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "电话响起来时",
+              "paragraphs": [
+                "同一个播放列表里，既可以有存储卡里的歌，也可以有手机内存里的歌。穆尔塔津特别喜欢的是，哪怕歌曲藏在好几层文件夹里，也可以边听边添加。",
+                "导航键左右切歌，向上暂停或继续播放，向下停止。有人打来电话时，Z6 会自己暂停音乐，直到通话结束。"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

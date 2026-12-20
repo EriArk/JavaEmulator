@@ -1,0 +1,217 @@
+{
+  "id": "mega-duck",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.vgdb.com.br/consoles/cougar-boy/",
+      "type": "collection",
+      "language": "pt",
+      "date": null,
+      "by": "VGDB",
+      "title": "Cougar Boy",
+      "locator": "Photos 55, 988, 992 and 1002 in console gallery",
+      "supports": "Pair of white units and two Magic Tower cartridges, HCB100 package, WG-108 plate, Creatronic copyright and Brazilian brochure.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.vgdb.com.br/cougar-boy/jogos/magic-tower/",
+      "type": "manual",
+      "language": "pt",
+      "date": null,
+      "by": "Cougar / VGDB",
+      "title": "Magic Tower. Manual de instruções",
+      "locator": "Gallery images 53357 and 53359, leaflet BB86-G108-E029",
+      "supports": "Cart CB029, manual MD029, importer National Olimpia, wizard and running hand, rock-paper-scissors, scores and timer.",
+      "passages": [
+        "card",
+        "1.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.obsoleteworlds.com/magic-tower.html",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Obsolete Worlds",
+      "title": "Magic Tower",
+      "locator": "MD029, title screen, maze and jump captions",
+      "supports": "Title Magical Tower, ©1993 Sachen, maze, pursuit and evasion.",
+      "passages": [
+        "card",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.telecompaper.com/news/welback-holdings-launches-mega-duck-game--6934",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1993-09",
+      "by": "Telecompaper",
+      "title": "Welback Holdings launches Mega Duck game",
+      "locator": "Hong Kong dateline 23 September, opening report",
+      "supports": "Welback Holdings launches portable, Timlex International markets it, cartridges and headphones.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.museodelvideojuego.com/consolas/videojet-megaduck",
+      "type": "collection",
+      "language": "es",
+      "date": null,
+      "by": "Museo del Videojuego",
+      "title": "Videojet Megaduck",
+      "locator": "Historia y contexto, La versión de Videojet, Diseño y características",
+      "supports": "Hong Kong, 1993, WG-108, French Videojet branding, shared controls, 160 × 144 display.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.digitpress.com/faq/megaduck.htm",
+      "type": "secondary",
+      "language": "en",
+      "date": "2001-07",
+      "by": "Sylvain De Chantal / Digital Press",
+      "title": "The Mega Duck/Cougar Boy Frequently Asked Questions",
+      "locator": "MD.01, sections 1.0 and 3.0",
+      "supports": "36 cartridge contacts versus 32 on Game Boy, MD029 and CB029.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://hemeroteca.ihgg.org/publicacoes/DIARIO_DA_MANHA/1994/06/DIARIO_DA_MANHA_1994_06_05.pdf#page=32",
+      "type": "contemporary report",
+      "language": "pt",
+      "date": "1994-06-05",
+      "by": "Diário da Manhã",
+      "title": "Videogame de bolso",
+      "locator": "Fique de Olho, PDF sheet 32, item to right of CD portátil",
+      "supports": "Reported in Brazilian shops by 5 June, photo of Cougar Boy.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.worldradiohistory.com/INTERNATIONAL/Saber%20Electronica/Saber-Electronica-258.pdf#page=28",
+      "type": "contemporary report",
+      "language": "pt",
+      "date": "1994-07",
+      "by": "Saber Eletrônica 258",
+      "title": "Cougar lança videogame portátil com opção de jogos de ação e educativos",
+      "locator": "Cover and p. 26, Nacionais, PDF sheet 28, left column",
+      "supports": "Mini hi-fi by Cougar, magazine R$ 4.00, CougarBoy estimated at 75 URV with four batteries, earphones and four games on one cartridge.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8880.htm",
+      "type": "primary",
+      "language": "pt",
+      "date": "1994-05-27",
+      "by": "Presidência da República",
+      "title": "Lei nº 8.880, de 27 de maio de 1994",
+      "locator": "Articles 1–3",
+      "supports": "URV as unit of account, cruzeiro real still used to pay, transition to real.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/mpv/1990-1995/542.htm",
+      "type": "primary",
+      "language": "pt",
+      "date": "1994-06-30",
+      "by": "Presidência da República",
+      "title": "Medida provisória nº 542, de 30 de junho de 1994",
+      "locator": "Chapter I, article 1",
+      "supports": "Real from 1 July 1994 and R$ symbol.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.obsoleteworlds.com/duck-adventure.html",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Obsolete Worlds",
+      "title": "Duck Adventure",
+      "locator": "MD031, title screen and explanation of hammer",
+      "supports": "Duck Adventures plural on screen, ©1993 Commin, caped duck, button A, bricks and food.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://bbbbbr.itch.io/gb-wordyl",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "bbbbbr",
+      "title": "GB-Wordyl. Word game for Game Boy (& Color) / Analogue Pocket / Mega Duck",
+      "locator": "Special MegaDuck Features, UI credits, files and devlog for 12 August 2025",
+      "supports": "Separate Mega Duck edition built with GBDK 2020, two Brazilian Portuguese translators, keyboard and printing for laptops.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/bbbbbr/gb-wordyl/main/Manual.md",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "bbbbbr",
+      "title": "GB-Wordyl",
+      "locator": "Manual.md, Gameplay Objective and Controls",
+      "supports": "Six attempts, A adds, B erases, START submits.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/bbbbbr/gb-wordyl/main/README.md",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "bbbbbr",
+      "title": "gb-wordyl",
+      "locator": "README, introduction, Special MegaDuck Features, Controls and Credits",
+      "supports": "Reworked from stacksmashing, on-screen keyboard and physical keyboard models, controls for the project including Mega Duck.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The 1992 Creatronic copyright is not a retail date. Telecompaper datelines its report on 23 September, which does not identify the day sales began. A local June 1994 report supplies an upper bound for Brazil. Its claim of two AA cells conflicts with the physical package, rear plate and Saber Eletrônica, which all specify four. No conversion of the magazine estimate into an actual retail price.",
+    "Brazilian Magic Tower leaflet and play account describe hand changes differently, so no exact trigger or interval for passwords is assumed. The plural Duck Adventures follows the title screen. The keyboard and printer features belong to the laptop variants."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

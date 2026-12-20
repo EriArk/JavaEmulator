@@ -1,0 +1,254 @@
+{
+  "id": "spmp8000",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://w.atwiki.jp/a330hk/pages/45.html",
+      "type": "archive",
+      "language": "ja",
+      "date": null,
+      "by": "2ちゃんねる contributors via DINGOO 丁果 For HK@ ウィキ",
+      "title": "LETCOOL N350JP",
+      "locator": "Preserved posts 723 (24 April 2010), 534 (17 August 2010) and 25 (29 March 2011, ID KSjxRufZ)",
+      "supports": "Wired controllers, L/R operation after 2.0 on Super Famicom and one owner’s Start + Select clue in a discussion of custom 2.2 firmware.",
+      "passages": [
+        "card",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://bankai-rollsroyce.blogspot.com/2011/05/letcool-n350jp.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-05-10",
+      "by": "Royce / The Epic Royce",
+      "title": "Letcool N350JP",
+      "locator": "Chinavasion sales text and owner’s appended purchase note",
+      "supports": "AV cable, two included pads, 3.5-inch screen, 4 GB and memory card. Author’s own purchase via Lelong.com.my for 327 ringgit.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://handheldsarena.com/devices/letcool/n350jp/",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Handhelds Arena",
+      "title": "Letcool N350JP handheld console specifications",
+      "locator": "Chipset and Display",
+      "supports": "Model, SPMP8000 identification, shoulder controls, 3.5-inch TFT and 320 × 240 panel.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.xueweilunwen.com/doc/167658",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2011",
+      "by": "汤新元 / 北京邮电大学 via 学位论文",
+      "title": "SPMP8000 PMP嵌入式产品测试方案设计与实现",
+      "locator": "Master’s thesis record and Chinese abstract only",
+      "supports": "Sunplus multimedia component for portable players, ARM9 and DSP, applications by Sunnorth including playback and camera functions.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://cs.bjtu.edu.cn/jdxw/202300413.htm",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2011-03-02",
+      "by": "北京北阳电子技术有限公司 via 北京交通大学",
+      "title": "北京北阳电子技术有限公司2011招聘",
+      "locator": "Recruitment notice, opening company profile",
+      "supports": "Beijing operation and Taiwan Sunplus relationship, applications and multimedia work.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.sunplus.com/about/milestones.asp",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Sunplus",
+      "title": "Milestones",
+      "locator": "2009 product line reorganisation",
+      "supports": "PMP product line of Sunplus mMedia transferred to Generalplus.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://archive.org/details/LetCoolN350JPpreloadedgames",
+      "type": "archive",
+      "language": "en",
+      "date": "2019-07-19",
+      "by": "childishbeat / Internet Archive",
+      "title": "LetCool N350JP preloaded games",
+      "locator": "Item description and filenames, including GoBang-1.0.7_P_new.bin",
+      "supports": "Inventory attributed to an N350JP. GoBang 1.0.7, BumperCars 1.0.10, JetGirl 1.0.9 and others.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://archive.org/details/SP3052",
+      "type": "archive",
+      "language": "en",
+      "date": "2026-06-16",
+      "by": "m000v2 / Internet Archive",
+      "title": "SunPlus driver / tools / games cd-rom",
+      "locator": "Metadata assigns 2008 to the disc, TJL_32位GAME.rar listing",
+      "supports": "Disc inventory separates the collection from NES files. GoBang 1.0.4, BumperCars 1.0.9 and JetGirl 1.0.8. Uploader unsure of original machine.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://github.com/AloysHF/SPMP8000Emu/blob/cca775bd98e820a42d8d917cd062414d79a58b76/README.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "AloysHF / SPMP8000Emu",
+      "title": "SPMP8000 Emulator",
+      "locator": "Intro and Known SPMP8XXX Devices at cca775bd",
+      "supports": "BIN and NGame1.0 format, Letcool N350JP model, China and Sunplus SPMP8000 attribution.",
+      "passages": [
+        "facts",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://github.com/AloysHF/SPMP8000Emu/blob/cca775bd98e820a42d8d917cd062414d79a58b76/docs/Game-Compatibility.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "AloysHF / SPMP8000Emu",
+      "title": "Game Compatibility",
+      "locator": "Table and linked title captures, especially row 20, GoBang-1.0.7_P_new.png, and row 21, Gobang-1.0.7_EN.png",
+      "supports": "Observed emulated 1.0.7 P_new Chinese title, players by the water, 2006 SUNMEDIA CO., LTD. credit and distinct English title capture. Screens also inspected for BumperCars 1.0.10 and DeepTreasures 1.0.7.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://gomoku.renju.net/gomokurules/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Gomoku Committee / Renju International Federation",
+      "title": "International Rules of Gomoku",
+      "locator": "Basic rules, article 1.1 and 1.4–1.6",
+      "supports": "General objective of gomoku. No assertion that this software implements a tournament ruleset.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.emulinks.de/spmp8k/docs/html/ifaces.html",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "uli / libgame",
+      "title": "Interface Overview",
+      "locator": "NativeGE, emuIf and graphics output, rgbgame example",
+      "supports": "Separate services for built-in emulators and third-party games, drawing, keys, audio, inconsistent results in a three-rectangle test.",
+      "passages": [
+        "1.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://dingoowip.blogspot.com/2012/11/xrick-for-spmp8000.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2012-11-23",
+      "by": "uli / Uli’s WIP Emporium",
+      "title": "xrick for SPMP8000",
+      "locator": "Release and test note in first two paragraphs",
+      "supports": "Uli’s port, JXD 100 tested, A1000 away on a trip with his wife.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/uli/xrick-spmp8000/blob/26204a76bcd185205478925692a232fad97941e0/src/e_rick.c",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "uli / xrick-spmp8000",
+      "title": "xrick, e_rick.c",
+      "locator": "Control handling at 26204a76, CONTROL_FIRE with UP and DOWN, jumping and climbing",
+      "supports": "Direction combines with a button for bullet or bomb, in contrast to ordinary jumping or climbing.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.engadget.com/2010-07-14-letcool-350jp-game-console-does-double-duty-as-handheld-digital.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2010-07-14",
+      "by": "Joseph L. Flatley / Engadget",
+      "title": "Letcool 350JP game console does double duty as handheld, digital camera",
+      "locator": "Original listing at Etronix",
+      "supports": "76 US dollars for a 4 GB player, camera, microSD, FM and TV output. Shortened name in headline.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://pyra-handheld.com/boards/threads/letcool-n350jp.50202/page-4",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-06-01",
+      "by": "quartercast / Pyra and Pandora forums",
+      "title": "Letcool N350Jp",
+      "locator": "Page 4, post 62",
+      "supports": "Owner’s impressions including The Wire, corners and separate controllers.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://gbatemp.net/threads/letcool-n350jp.270321/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-12-19",
+      "by": "gloweyjoey / GBAtemp",
+      "title": "LetCool N350JP",
+      "locator": "Opening account",
+      "supports": "Prioritised TV output and two players, former volume behaviour of shoulder keys and menu freezing on TV, personal experience after version 2.1.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The 2011 Chinese thesis abstract is catalogued separately from the full paper. It does not identify any Letcool production line. Corporate milestones confirm the business transfer, not authorship of games. No precise device sales, original factory, domestic Chinese list price, launch month or end date confirmed. A Japanese forum purchase was already reported in April 2010, ahead of a conflicting October database date. The TV kit was advertised with two pads. A Japanese user’s tip about the first controller is a period observation in a discussion of unofficial 2.2 software. Firmware results can differ. A chip family or similar case does not establish that JXD, Letcool, MiShark and Defender firmware or games were interchangeable. Inventory dates are upload dates. Neither exact bundle uniformity nor a Letcool connection for the second CD is established. SUNMEDIA is credited on a reconstructed title screen. The copyright year is not a verified release date and no specific corporate identity is inferred. No claim about a board or full playthrough from the title-screen tests. The xrick build is documented on JXD 100 only. The original assets and software distribution rights are separate and none are granted or reproduced here."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
