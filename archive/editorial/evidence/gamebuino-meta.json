@@ -1,0 +1,231 @@
+{
+  "id": "gamebuino-meta",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://gamebuino.com/index.php/creations/firebuino",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "makerSquirrel / Gamebuino",
+      "title": "Firebuino! v1.0",
+      "locator": "Opening, port credits and version history",
+      "supports": "Two modes with separate records, Krabbo’s idea, Jicehel and makerSquirrel contributions, original art and palette.",
+      "passages": [
+        "card",
+        "4.1",
+        "4.3"
+      ]
+    },
+    {
+      "url": "https://github.com/makerSquirrel/makerbuino-firebuino/blob/3342883a6b3813dd06a375a08383d15475cd8a81/Firebuino/Firebuino.ino",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-12-28",
+      "by": "makerSquirrel / GitHub",
+      "title": "Firebuino.ino",
+      "locator": "Lines 97–99, 131–169, 253–274, 391–416 and 729",
+      "supports": "Game initialization clears the lights. drawBackground skips fire and eight rear lights in Classic. Ambulance image, controls, scoring and misses.",
+      "passages": [
+        "card",
+        "4.2",
+        "4.3"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/creations/lights",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Sorunome / Gamebuino",
+      "title": "Lights",
+      "locator": "General Idea, Pixel layout and Colors",
+      "supports": "The 2 × 4 image drives the eight rear lights. Lower right red example, darker colour for a dimmer light, black for off.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/fr/gamebuino-meta",
+      "type": "primary",
+      "language": "fr",
+      "date": null,
+      "by": "Gamebuino",
+      "title": "La Gamebuino META, c’est quoi ?",
+      "locator": "Les effets de lumière, L’écran, Le cerveau, Qu’est-ce qui est inclus ?",
+      "supports": "Home controls light intensity on hands, default and maximum display resolution, ATSAMD21 and microSD kit.",
+      "passages": [
+        "card",
+        "facts",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/fr/press",
+      "type": "primary",
+      "language": "fr",
+      "date": "2017-11-17",
+      "by": "Aadalie / Gamebuino",
+      "title": "Presse",
+      "locator": "Saint-Étienne dispatch, first two paragraphs and the paragraph beginning La Gamebuino META est disponible",
+      "supports": "Rodot, French company, preorder campaign from €79, Classic predecessor, expected first quarter deliveries and earlier units.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/news/update-9-we-did-it",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Aurélien Rodot / Gamebuino",
+      "title": "Update #9: We did it!",
+      "locator": "Opening two paragraphs",
+      "supports": "757 backers, €66,337. January or February expectation after the 2017 campaign.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/news/update-6-wait-what",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Aurélien Rodot / Gamebuino",
+      "title": "Update #6: Wait, what?",
+      "locator": "Started shipping",
+      "supports": "Developer units only at this stage. Hand soldering, 3D printed buttons.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/news/update-12-production-started-send-your-address",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Aurélien Rodot / Gamebuino",
+      "title": "Update #12: Production started, send your address!",
+      "locator": "Two shipping options",
+      "supports": "Saint-Étienne office pickup versus tracked mail.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/news/make-your-gamebuino-party-invitation",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Aurélien Rodot / Gamebuino",
+      "title": "Make your Gamebuino & party invitation",
+      "locator": "Opening, volunteer conditions and pickup party button",
+      "supports": "Shipping started. Age 14, pizza and a day’s notice. Collection at party on 26 February.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/news/sheeping-weekly-gamebuinians-happy",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Aurélien Rodot / Gamebuino",
+      "title": "Sheepping weekly, Gamebuinians happy",
+      "locator": "A good Gamebuinian is a happy Gamebuinian",
+      "supports": "Company reports 1,000 shipped and all Kickstarter rewards sent.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.geekjunior.fr/gamebuino-console-retrogaming-qui-permet-programmer-jeux-25698/",
+      "type": "contemporary review",
+      "language": "fr",
+      "date": "2018-12-12",
+      "by": "Jean Reynaud / Geek Junior",
+      "title": "Gamebuino : la console retrogaming qui permet de programmer ses propres jeux !",
+      "locator": "Le grand déballage, Et maintenant, on joue, Mon avis",
+      "supports": "Review unit, transparent case, switch and slot, twenty or so games, €99.90, reservation on price and the appeal of making games.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/creations/seal-of-quality",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Aurélien Rodot / Gamebuino",
+      "title": "Quality Seal",
+      "locator": "Why Would I do this?, File structure and controls",
+      "supports": "Offer to include a game with permission, title image, distinctive icon, pictograms and Home convention.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/fr/creations/gamebuino-meta-manual",
+      "type": "manual",
+      "language": "fr",
+      "date": null,
+      "by": "JulienGio / Gamebuino",
+      "title": "Manuel de la Gamebuino META",
+      "locator": "Vue d’ensemble, Carte SD, Menu and Home",
+      "supports": "Included adapter, microSD, button functions.",
+      "passages": [
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/makerSquirrel/makerbuino-firebuino/blob/3342883a6b3813dd06a375a08383d15475cd8a81/README.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-12-28",
+      "by": "makerSquirrel / GitHub",
+      "title": "Firebuino Meta",
+      "locator": "Plot, Gameplay and Authors",
+      "supports": "Two rescuers, stretcher, three misses, points, remake for the Classic and Makerbuino by Luis Alejandro Domínguez Bueno.",
+      "passages": [
+        "card",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.backerkit.com/projects/rodot/gamebuino-meta",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "BackerKit",
+      "title": "Track Gamebuino META on BackerTracker",
+      "locator": "Project summary",
+      "supports": "Second presentation of pledged total and backer count. Not an independent estimate of sales.",
+      "passages": [
+        "1.1"
+      ]
+    }
+  ],
+  "limits": [
+    "Dates of the project’s posts use relative timestamps. The winter follows the 2017 campaign. An office event and a report of weekly shipments do not establish a precise first retail day. The figure for shipments is Rodot’s report, not a lifetime sales total. BackerKit was consulted through its indexed report.",
+    "The Gamebuino page credits a red and blue light idea to Krabbo. That refers to the signal effect, not a claim that all eight pixels change to the same colour. The program and credits describe META v1.0 on the console. No assertion of inclusion among the reviewer’s twenty games, preservation of the original game’s art or peripheral emulation."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

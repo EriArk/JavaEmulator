@@ -1617,56 +1617,537 @@
     {
       "id": "gamebuino-meta",
       "device": "Gamebuino META",
-      "year": "2010s",
-      "maker": "Gamebuino",
+      "year": "2017–2018",
+      "maker": "Aadalie",
       "country": "FR",
       "image": "design-concepts/platform-stickers/gamebuinometa.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://gamebuino.com/",
-        "https://github.com/Gamebuino/Gamebuino-META",
-        "https://gamebuino.com/press",
-        "https://www.kickstarter.com/projects/rodot/gamebuino-meta"
+        "https://gamebuino.com/index.php/creations/firebuino",
+        "https://github.com/makerSquirrel/makerbuino-firebuino/blob/3342883a6b3813dd06a375a08383d15475cd8a81/Firebuino/Firebuino.ino",
+        "https://gamebuino.com/creations/lights",
+        "https://gamebuino.com/fr/gamebuino-meta",
+        "https://gamebuino.com/fr/press",
+        "https://gamebuino.com/news/update-9-we-did-it",
+        "https://gamebuino.com/news/update-6-wait-what",
+        "https://gamebuino.com/news/update-12-production-started-send-your-address",
+        "https://gamebuino.com/news/make-your-gamebuino-party-invitation",
+        "https://gamebuino.com/news/sheeping-weekly-gamebuinians-happy",
+        "https://www.geekjunior.fr/gamebuino-console-retrogaming-qui-permet-programmer-jeux-25698/",
+        "https://gamebuino.com/creations/seal-of-quality",
+        "https://gamebuino.com/fr/creations/gamebuino-meta-manual",
+        "https://github.com/makerSquirrel/makerbuino-firebuino/blob/3342883a6b3813dd06a375a08383d15475cd8a81/README.md",
+        "https://www.backerkit.com/projects/rodot/gamebuino-meta"
       ],
       "specs": {
-        "display": "160 × 128 TFT",
-        "processor": "ATSAMD21G18A",
+        "display": "160 × 128 LCD",
+        "processor": "ATSAMD21",
         "media": "microSD"
       },
       "copy": {
         "ru": {
-          "headline": "Приставка с собственной подсветкой",
-          "article": "Вторая Gamebuino обрела форму во Франции во время краудфандинговой кампании конца 2017 года. META заменила монохромный экран Classic цветным и получила световые эффекты, сохранив ориентацию на любителей электроники. Команда Орельена Родота оставила доступ к выводам микроконтроллера, чтобы расширять приставку с помощью привычных плат и библиотек Arduino. На microSD могли соседствовать игры и эксперименты, в которых консоль управляла совершенно другими электронными изобретениями."
+          "headline": "Мигалка на ладонях",
+          "article": "В Firebuino под окнами горящего дома бегают двое спасателей с носилками. Если играете в новую версию, на секунду взгляните на свои руки. По пальцам бегут красные и синие отсветы мигалки скорой помощи. Для этого на спинке французской приставки Gamebuino META есть восемь светодиодов. Переключитесь в той же игре на режим Classic. Теперь за всё световое представление отвечает один крохотный маячок на крыше машины."
         },
         "en": {
-          "headline": "The console that lights up the room",
-          "article": "The second Gamebuino took shape in France with a crowdfunding campaign in late 2017. META replaced the Classic's monochrome display with color and added lighting effects, but retained its maker-oriented approach. Aurélien Rodot's team exposed the microcontroller's connections so that familiar Arduino shields and libraries could extend the machine. Games could live on a microSD card, alongside experiments that used the console as the controller for entirely different electronic inventions."
+          "headline": "The ambulance in your hands",
+          "article": "In Firebuino two rescuers run back and forth with a stretcher under the windows of a burning building. Keep an eye on your hands as you play the new version. The red and blue lights of the ambulance spill over your fingers. The effect uses eight lamps on the back of the French Gamebuino META. Switch to Classic in the same game and the little beacon on the ambulance has to do the job on its own."
         },
         "es": {
-          "headline": "La consola que ilumina la habitación",
-          "article": "El segundo Gamebuino tomó forma en Francia con una campaña de crowdfunding a finales de 2017. META reemplazó la pantalla monocroma de la Classic con color y añadió efectos de iluminación, pero mantuvo su enfoque orientado al fabricante. El equipo de Aurélien Rodot expuso las conexiones del microcontrolador para que los shields y bibliotecas Arduino conocidos pudieran extender la máquina. Los juegos podían vivir en una tarjeta microSD, junto con experimentos que usaban la consola como controlador para invenciones electrónicas completamente diferentes."
+          "headline": "Una ambulancia en las manos",
+          "article": "En Firebuino dos socorristas corren con una camilla bajo las ventanas de un edificio en llamas. Si juegas en el modo nuevo, echa un vistazo a tus manos. Verás el reflejo rojo y azul de las luces de la ambulancia en los dedos. El efecto se consigue con ocho ledes en la parte posterior de la consola francesa Gamebuino META. Pasa al modo Classic del mismo juego y verás que solo queda la lucecita del techo de la ambulancia."
         },
         "pt-BR": {
-          "headline": "O console que ilumina o quarto",
-          "article": "O segundo Gamebuino tomou forma na França com uma campanha de crowdfunding no final de 2017. O META substituiu a tela monocromática do Classic por cores e adicionou efeitos de iluminação, mas manteve sua abordagem orientada para o fabricante. A equipe de Aurélien Rodot expôs as conexões do microcontrolador para que os shields e bibliotecas Arduino familiares pudessem estender a máquina. Jogos poderiam viver em um cartão microSD, ao lado de experimentos que usavam o console como controlador para invenções eletrônicas totalmente diferentes."
+          "headline": "Uma ambulância nas mãos",
+          "article": "Em Firebuino, dois socorristas correm com uma maca sob as janelas de um prédio em chamas. Quando jogar no modo novo, dê uma olhada nas mãos. As luzes vermelhas e azuis da ambulância se refletem nos seus dedos. O efeito vem de oito LEDs na parte de trás do portátil francês Gamebuino META. Mude para o modo Classic do mesmo jogo e a pequena luz no teto da ambulância fica sozinha em cena."
         },
         "fr": {
-          "headline": "La console qui éclaire la pièce",
-          "article": "Le deuxième Gamebuino a pris forme en France avec une campagne de crowdfunding fin 2017. META a remplacé l'écran monochrome de la Classic par des couleurs et a ajouté des effets d'éclairage, mais a conservé son approche maker-orientée. L'équipe d'Aurélien Rodot a exposé les connexions du microcontrôleur afin que les shields Arduino et les bibliothèques familières puissent étendre la machine. Les jeux pouvaient vivre sur une carte microSD, aux côtés d'expériences utilisant la console comme contrôleur pour des inventions électroniques entièrement différentes."
+          "headline": "Le gyrophare au creux des mains",
+          "article": "Dans Firebuino, deux sauveteurs font la navette sous les fenêtres d’un immeuble en feu, une civière à la main. En jouant à la nouvelle version, jetez un coup d’œil à vos doigts. Vous y verrez les reflets rouges et bleus du gyrophare de l’ambulance. C’est l’effet des huit diodes au dos de la console française Gamebuino META. Passez en mode Classic dans le même jeu. La petite lampe sur le toit de l’ambulance assure désormais le spectacle à elle seule."
         },
         "de": {
-          "headline": "Die Konsole, die das Zimmer erhellt",
-          "article": "Das zweite Gamebuino entstand Ende 2017 in Frankreich mit einer Crowdfunding-Kampagne. META ersetzte das monochrome Display der Classic durch Farbe und fügte Lichteffekte hinzu, behielt aber den Maker-orientierten Ansatz bei. Aurélien Rodots Team zeigte die Verbindungen des Mikrocontrollers, sodass bekannte Arduino-Shields und Bibliotheken die Maschine erweitern konnten. Spiele konnten auf einer microSD-Karte leben, neben Experimenten, die die Konsole als Controller für ganz andere elektronische Erfindungen verwendeten."
+          "headline": "Blaulicht auf den Händen",
+          "article": "In Firebuino laufen zwei Helfer mit einer Trage unter den Fenstern eines brennenden Hauses hin und her. Wer die neue Variante spielt, sollte kurz auf die eigenen Hände schauen. Über die Finger huscht das rote und blaue Licht des Krankenwagens. Dafür sorgen acht Leuchtdioden auf der Rückseite der französischen Handheldkonsole Gamebuino META. Schaltet man im selben Spiel auf Classic um, bleibt nur das kleine Blinklicht auf dem Dach des Wagens."
         },
         "ja": {
-          "headline": "部屋を照らすゲーム機",
-          "article": "フランスで生まれた2代目Gamebuinoは、2017年末のクラウドファンディングで姿を現した。METAはClassicのモノクロ画面をカラー化し、照明効果も加えたが、作る人のための設計は受け継いだ。Aurélien Rodotのチームはマイコンの端子を外部から使えるようにし、Arduinoのシールドやライブラリで機能を拡張できるようにした。microSDカードにはゲームのほか、本体を電子工作のコントローラーとして使う実験用プログラムも入れられた。"
+          "headline": "手のひらに映る救急車の光",
+          "article": "『Firebuino』では、燃えさかる建物の窓の下を、担架を持った救助員が二人で行ったり来たりする。新モードで遊ぶとき、ちょっと手元を見てほしい。救急車の赤と青の光が指に映っている。フランス生まれの携帯ゲーム機、Gamebuino META の背面に並ぶ八つの LED の仕掛けだ。同じゲームでも Classic に切り替えると、点滅するのは画面の中の救急車の小さな屋根灯だけになる。"
         },
         "zh-CN": {
-          "headline": "照亮房间的游戏机",
-          "article": "2017 年末,法国通过众筹活动,推出了第二款 Gamebuino。 META 将 Classic 的单色显示屏替换为彩色显示,并增加了照明效果,但保留了以制造商为导向的方法。 Aurélien Rodot 的团队公开了微控制器的连接,以便熟悉的 Arduino 屏蔽和库可以扩展机器。 游戏可以存储在 microSD 卡上,同时还进行了使用主机作为控制器进行完全不同的电子发明的实验。"
+          "headline": "映在手上的救护车灯",
+          "article": "《Firebuino》里，两名救援人员抬着担架，在着火大楼的窗下跑来跑去。玩新版时，不妨低头看一眼自己的手。救护车警灯的红光和蓝光正扫过你的手指。法国掌机 Gamebuino META 在背面装了八颗 LED，用的就是它们。切换到同一款游戏的 Classic 模式，闪光的任务就全交给了屏幕上救护车顶的那盏小灯。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Gamebuino · Firebuino! v1.0",
+        "GitHub · Firebuino.ino · 2018-12-28",
+        "Gamebuino · Lights",
+        "Gamebuino · La Gamebuino META, c’est quoi ?",
+        "Gamebuino · Presse · 2017-11-17",
+        "Gamebuino · Update #9: We did it!",
+        "Gamebuino · Update #6: Wait, what?",
+        "Gamebuino · Update #12: Production started, send your address!",
+        "Gamebuino · Make your Gamebuino & party invitation",
+        "Gamebuino · Sheepping weekly, Gamebuinians happy",
+        "Geek Junior · Gamebuino : la console retrogaming qui permet de programmer ses propres jeux ! · 2018-12-12",
+        "Gamebuino · Quality Seal",
+        "Gamebuino · Manuel de la Gamebuino META",
+        "GitHub · Firebuino Meta · 2018-12-28",
+        "BackerKit · Track Gamebuino META on BackerTracker"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Who made the lights",
+          "Two backgrounds",
+          "A two-by-four image",
+          "Screen and lights",
+          "Preorder price",
+          "Backers and pledges",
+          "Developer units",
+          "Post or pickup",
+          "An invitation to assemble",
+          "First thousand shipped",
+          "A French review",
+          "The quality seal",
+          "Card and controls",
+          "Stretcher and scoring",
+          "Campaign totals"
+        ],
+        "ru": [
+          "Кто придумал мигалку",
+          "Два фона в программе",
+          "Рисунок из восьми точек",
+          "Экран и светодиоды",
+          "Цена предзаказа",
+          "Участники и сумма",
+          "Приставки для разработчиков",
+          "Почта или самовывоз",
+          "Приглашение на сборку",
+          "Первая тысяча отправок",
+          "Французский обзор",
+          "Знак качества",
+          "Карта и кнопки",
+          "Как начисляются очки",
+          "Итоги сбора"
+        ],
+        "es": [
+          "Autores de las luces",
+          "Dos fondos",
+          "Una imagen de ocho puntos",
+          "Pantalla y luces",
+          "Precio de reserva",
+          "Participantes y aportaciones",
+          "Unidades para desarrolladores",
+          "Envío o recogida",
+          "Invitación al montaje",
+          "Primeros mil envíos",
+          "Prueba en Francia",
+          "Sello de calidad",
+          "Tarjeta y botones",
+          "Camilla y puntos",
+          "Totales de la campaña"
+        ],
+        "pt-BR": [
+          "Quem criou as luzes",
+          "Dois cenários",
+          "Oito pontos",
+          "Tela e luzes",
+          "Preço na pré-venda",
+          "Apoiadores e contribuições",
+          "Aparelhos para desenvolvedores",
+          "Correio ou retirada",
+          "Convite para a montagem",
+          "Mil envios",
+          "Teste na França",
+          "Selo de qualidade",
+          "Cartão e botões",
+          "Maca e pontos",
+          "Totais da campanha"
+        ],
+        "fr": [
+          "Les auteurs du gyrophare",
+          "Deux décors",
+          "Huit points",
+          "Écran et éclairage",
+          "Prix de précommande",
+          "Souscripteurs et montant",
+          "Série pour développeurs",
+          "Envoi ou retrait",
+          "Invitation à l’assemblage",
+          "Les mille premiers envois",
+          "Essai en France",
+          "Label de qualité",
+          "Carte et boutons",
+          "Civière et score",
+          "Bilan de campagne"
+        ],
+        "de": [
+          "Idee für das Blinklicht",
+          "Zwei Spielkulissen",
+          "Acht Bildpunkte",
+          "Display und Licht",
+          "Vorbestellpreis",
+          "Unterstützer und Summe",
+          "Geräte für Entwickler",
+          "Post oder Abholung",
+          "Einladung zum Zusammenbau",
+          "Tausend versandte Geräte",
+          "Test in Frankreich",
+          "Gütesiegel",
+          "Karte und Tasten",
+          "Trage und Punkte",
+          "Gesamtergebnis"
+        ],
+        "ja": [
+          "警光灯の発案者",
+          "背景の描き分け",
+          "8ドットの絵",
+          "画面と LED",
+          "予約価格",
+          "出資者と金額",
+          "開発者向けの本体",
+          "郵送と受け取り",
+          "組み立ての誘い",
+          "出荷千台",
+          "フランス誌の試用記",
+          "品質のしるし",
+          "カードとボタン",
+          "担架と得点",
+          "募集結果"
+        ],
+        "zh-CN": [
+          "警灯的创意",
+          "两种背景",
+          "八个像素",
+          "屏幕和灯光",
+          "预订价格",
+          "支持人数与金额",
+          "开发者用机",
+          "邮寄或自取",
+          "组装邀请",
+          "发出一千台",
+          "法国评测",
+          "质量标志",
+          "存储卡和按键",
+          "担架与计分",
+          "筹款总额"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          4,
+          14
+        ],
+        "facts": [
+          4,
+          5,
+          9,
+          11
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              5,
+              6,
+              7,
+              15
+            ],
+            [
+              8,
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Pizza at the workshop",
+              "paragraphs": [
+                "In November 2017 Aurélien Rodot’s company Aadalie was taking orders for a colour successor to the Gamebuino Classic, starting at €79. The first units to go out went to developers. Soldered by hand, they had buttons made on a 3D printer. By the close of the Kickstarter campaign 757 people had pledged €66,337.",
+                "In the winter of 2018 you could have your console sent by post or collect it from the office in Saint-Étienne. Rodot invited anyone aged fourteen or over to come and help with assembly. Just give a day’s notice. There would be pizza. He advertised a pickup party for 26 February. By the time he reported shipping a thousand consoles, the team was posting orders every week."
+              ]
+            },
+            "ru": {
+              "heading": "В мастерскую на пиццу",
+              "paragraphs": [
+                "В ноябре 2017 года фирма Орельена Родо Aadalie принимала заказы на цветную преемницу Gamebuino Classic. Цены начинались с 79 евро. Первыми приставки получили разработчики. Эти экземпляры паяли вручную, кнопки печатали на 3D-принтере. К концу кампании на Kickstarter 757 человек обещали в общей сложности 66 337 евро.",
+                "Зимой 2018 года можно было дождаться посылки или забрать приставку в офисе в Сент-Этьене. Родо заодно звал всех, кому исполнилось четырнадцать, помочь со сборкой. Просил предупредить за день, обещал пиццу. На 26 февраля назначил вечеринку с выдачей приставок. Когда Родо отчитался о первой тысяче отправленных устройств, посылки уже уходили каждую неделю."
+              ]
+            },
+            "es": {
+              "heading": "Pizza en el taller",
+              "paragraphs": [
+                "En noviembre de 2017 Aadalie, la empresa de Aurélien Rodot, admitía reservas de la sucesora en color de la Gamebuino Classic desde 79 euros. Los primeros ejemplares, soldados a mano y con botones impresos en 3D, se enviaron a los desarrolladores. Al cierre de la campaña de Kickstarter, 757 personas se habían comprometido a aportar 66 337 euros.",
+                "A principios de 2018 se podía recibir la consola por correo o recogerla en las oficinas de Saint-Étienne. Rodot invitó a cualquiera que tuviese al menos catorce años a echar una mano con el montaje. Bastaba con avisar un día antes. Habría pizza. Anunció una fiesta para el 26 de febrero en la que se podía recoger la consola. Cuando Rodot dio la cifra de mil consolas enviadas, ya salían paquetes todas las semanas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Pizza na oficina",
+              "paragraphs": [
+                "Em novembro de 2017, a empresa de Aurélien Rodot, a Aadalie, já aceitava encomendas do sucessor em cores do Gamebuino Classic a partir de 79 euros. As primeiras unidades, soldadas à mão e com botões impressos em 3D, foram para os desenvolvedores. Até o fim da campanha no Kickstarter, 757 pessoas haviam prometido contribuir com um total de 66.337 euros.",
+                "No começo de 2018, dava para receber o portátil pelo correio ou buscá-lo no escritório em Saint-Étienne. Rodot convidou qualquer pessoa a partir de 14 anos para ajudar na montagem. Era só avisar com um dia de antecedência. Ia ter pizza. Ele também anunciou uma festa no dia 26 de fevereiro para a entrega dos aparelhos. Quando informou que a equipe já havia enviado mil consoles, as remessas eram semanais."
+              ]
+            },
+            "fr": {
+              "heading": "Pizza à l’atelier",
+              "paragraphs": [
+                "En novembre 2017, Aadalie, la société d’Aurélien Rodot, prenait les précommandes de la remplaçante en couleur de la Gamebuino Classic, à partir de 79 €. Les premiers exemplaires, soudés à la main et munis de boutons imprimés en 3D, étaient destinés aux développeurs. À la clôture de la campagne Kickstarter, les 757 souscripteurs avaient promis 66 337 €.",
+                "Début 2018, on pouvait se faire livrer sa console par la poste ou passer la prendre dans les locaux de l’entreprise à Saint-Étienne. Rodot invitait les volontaires dès 14 ans à venir donner un coup de main à l’assemblage. Il suffisait de prévenir la veille. Pizza offerte. Il annonçait aussi une fête le 26 février pour retirer sa console. Quand il a fait le bilan des mille premières expéditions, les colis partaient toutes les semaines."
+              ]
+            },
+            "de": {
+              "heading": "Pizza in der Werkstatt",
+              "paragraphs": [
+                "Im November 2017 nahm Aurélien Rodots Firma Aadalie Vorbestellungen für den farbigen Nachfolger der Gamebuino Classic entgegen. Los ging es bei 79 Euro. Die ersten Geräte gingen an Entwickler. Sie waren von Hand gelötet, die Tasten kamen aus dem 3D-Drucker. Zum Abschluss der Kickstarter-Kampagne hatten 757 Unterstützer insgesamt 66.337 Euro zugesagt.",
+                "Anfang 2018 konnte man sich die Konsole schicken lassen oder sie im Büro in Saint-Étienne abholen. Rodot lud alle ab 14 Jahren ein, beim Zusammenbau zu helfen. Einen Tag vorher Bescheid geben genügte. Pizza gab es auch. Für den 26. Februar kündigte er eine Abholparty an. Als Rodot von tausend verschickten Konsolen berichtete, gingen schon jede Woche Pakete raus."
+              ]
+            },
+            "ja": {
+              "heading": "組み立てを手伝うとピザが出る",
+              "paragraphs": [
+                "2017年11月、オレリアン・ロドの会社 Aadalie は Gamebuino Classic の後継となるカラー機の予約を79ユーロから受け付けていた。まず開発者のもとへ届いたのは、手作業ではんだ付けし、3D プリンターで作ったボタンを付けた本体だった。Kickstarter の募集が終わるまでに、757人が計6万6337ユーロの出資を申し込んだ。",
+                "2018年の年明けには、郵送のほかにサンテティエンヌの事務所で受け取る方法も選べた。ロドは14歳以上の人に組み立ての手伝いも呼びかけた。前日までに連絡すればよい。ピザも用意するという。2月26日には本体を受け取れるパーティーを開くと告知した。ロドが千台の出荷を報告した頃には、発送は毎週行われていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "来装掌机，吃比萨",
+              "paragraphs": [
+                "2017 年 11 月，奥雷利安·罗多的公司 Aadalie 开始接受 Gamebuino Classic 彩屏后继机的预订，价格从 79 欧元起。最早发出的一批机器给了开发者，电路靠手工焊接，按键用 3D 打印机制作。Kickstarter 众筹结束时，共有 757 人认捐了 66,337 欧元。",
+                "2018 年初，买家可以选邮寄，也可以到圣艾蒂安的办公室自取。罗多还邀请年满 14 岁的人来帮忙组装，提前一天打个招呼就行，还有比萨吃。他宣布 2 月 26 日要办一场聚会，大家可以当场领取掌机。等到罗多公布已发出一千台时，团队已经在每周发货了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              11
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "How to get a game into the box",
+              "paragraphs": [
+                "In December Jean Reynaud of Geek Junior got a transparent console to try. Switch on the right, slot for the memory card on the left. He counted about twenty games. At €99.90 he thought the amusement might wear off too soon. He liked the idea of writing a game of his own.",
+                "Rodot offered to put a game on every new console with the author’s consent if it earned his quality seal. He wanted a title picture distinct from a screen of play, so nobody would try to start playing on the wrong screen. He recommended pictures for children who couldn’t yet read. Home was to keep its usual job of pausing the game and giving access to settings and the exit."
+              ]
+            },
+            "ru": {
+              "heading": "Как попасть в коробку со своей игрой",
+              "paragraphs": [
+                "В декабре Жан Рейно из Geek Junior получил на пробу приставку в прозрачном корпусе. Выключатель на правом торце, гнездо для карты памяти на левом. Внутри он насчитал с два десятка игр. За 99,90 евро такое развлечение, по мнению Рейно, могло слишком быстро наскучить. А вот затея написать игру самому ему понравилась.",
+                "Авторам, чьи игры получат его знак качества, Родо предлагал с их согласия записывать игру на каждую новую приставку. Он просил нарисовать для заставки отдельную картинку, чтобы игрок по ошибке не начал жать на кнопки, глядя на снимок игры. Для детей, которые ещё не умеют читать, советовал обозначать действия рисунками. Кнопке Home полагалось сохранить привычные функции паузы, настройки и выхода."
+              ]
+            },
+            "es": {
+              "heading": "Cómo meter un juego en la caja",
+              "paragraphs": [
+                "En diciembre Jean Reynaud, de Geek Junior, recibió una consola de prueba. Carcasa transparente, interruptor en el lateral derecho y ranura para la tarjeta de memoria en el izquierdo. Encontró una veintena de juegos. Por 99,90 euros, temía aburrirse demasiado pronto. Le entusiasmó la idea de escribir el suyo propio.",
+                "Rodot se ofrecía a incluir los juegos que obtuviesen su sello de calidad en todas las consolas nuevas, con permiso de sus autores. Pedía una ilustración para el título que se distinguiera de una captura de la partida, para que nadie intentase jugar ya en la portada. Recomendaba usar pictogramas para los niños que aún no sabían leer. El botón Home debía conservar sus funciones de pausa, ajustes y salida."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Como pôr um jogo na caixa",
+              "paragraphs": [
+                "Em dezembro, Jean Reynaud, da Geek Junior, recebeu um exemplar para testar. Carcaça transparente, interruptor na lateral direita e entrada para o cartão de memória na esquerda. Encontrou cerca de vinte jogos. Pelo preço de 99,90 euros, achou que a diversão poderia acabar cedo demais. Gostou mesmo da ideia de programar seu próprio jogo.",
+                "Rodot se oferecia para incluir os jogos que ganhassem seu selo de qualidade em todos os aparelhos novos, com autorização dos autores. Pedia uma ilustração para a tela de título que se distinguisse de uma captura da partida, para que ninguém tentasse jogar ali mesmo. Recomendava usar figuras para as crianças que ainda não sabiam ler. O botão Home deveria manter suas funções de pausa, ajustes e saída."
+              ]
+            },
+            "fr": {
+              "heading": "Comment mettre son jeu dans la boîte",
+              "paragraphs": [
+                "En décembre, Jean Reynaud, de Geek Junior, a reçu une console à essayer. Coque transparente, interrupteur sur la tranche à droite, logement de la carte mémoire à gauche. Il y a trouvé une vingtaine de jeux. À 99,90 €, il craignait de s’en lasser un peu vite. L’idée de programmer le sien l’a séduit.",
+                "Rodot proposait de mettre les jeux ayant obtenu son label de qualité sur chaque console neuve, avec l’accord de leurs auteurs. Il demandait une image de titre différente d’une capture d’écran pour éviter qu’on se mette à jouer dès la page de garde. Il conseillait les pictogrammes pour les enfants qui ne savaient pas encore lire. La touche Home devait garder ses fonctions habituelles de pause, de réglage et de sortie."
+              ]
+            },
+            "de": {
+              "heading": "Wie das eigene Spiel in die Schachtel kam",
+              "paragraphs": [
+                "Im Dezember bekam Jean Reynaud von Geek Junior ein Testgerät. Durchsichtiges Gehäuse, Schalter rechts, Speicherkartenschlitz links. Er zählte rund zwanzig Spiele. Bei einem Preis von 99,90 Euro war er skeptisch, wie lange ihm der Spielspaß wohl erhalten bliebe. Richtig gut gefiel ihm die Idee, selbst ein Spiel zu schreiben.",
+                "Rodot bot an, Spiele mit seinem Gütesiegel im Einvernehmen mit den Autoren auf jede neue Konsole zu packen. Das Titelbild sollte sich deutlich von einem Bildschirmfoto aus dem Spiel unterscheiden, damit niemand schon auf dem Startbild losspielte. Für Kinder, die noch nicht lesen konnten, empfahl er Piktogramme. Die Home-Taste sollte ihre gewohnten Funktionen für Pause, Einstellungen und Spielende behalten."
+              ]
+            },
+            "ja": {
+              "heading": "自分のゲームを同梱してもらうには",
+              "paragraphs": [
+                "12月、仏誌『Geek Junior』のジャン・レイノーのもとに試用機が届いた。透明なケースの右側面に電源スイッチ、左にメモリーカードの差し込み口。遊べるゲームはざっと20本。99.90ユーロを払うには少々飽きが早く来そうだと感じた彼が気に入ったのは、自分でゲームを書けるという点だった。",
+                "ロドは、品質のお墨付きを得た作品なら、作者の許可を得て新品の本体すべてに入れると申し出ていた。注文の一つはタイトル画面に専用の絵を描くこと。プレイ中の画面を使うと、そこで操作を始める人がいるからだ。字が読めない子どもには絵記号を勧め、Home ボタンには一時停止、設定、終了の役目を残すよう求めた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "怎样让游戏随新机出厂",
+              "paragraphs": [
+                "12 月，《Geek Junior》的让·雷诺收到一台评测机。外壳透明，电源开关在右侧，存储卡槽在左侧。数一数，里面有二十来款游戏。他担心花 99.90 欧元买来没多久就会玩腻，倒是自己编游戏的主意让他很心动。",
+                "罗多提出，凡是拿到他颁发的质量标志的游戏，只要作者同意，就能装进每一台新机。他要求给标题画面单独画一幅图，用游戏截图容易让人误以为已经能操作了。他建议多用图标，方便还不识字的孩子。Home 键也要保留暂停、设置和退出的惯常功能。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              4,
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A picture two dots wide",
+              "paragraphs": [
+                "A game normally drew a picture of 80 by 64 dots on a screen that could show 160 by 128. There was room for a second picture just two dots wide and four high. Each dot controlled one of the lights behind the case.",
+                "In a lesson for programmers, Sorunome showed how to paint the bottom right dot red. Choose a darker shade to dim the light. Paint it black to put it out. A player could turn down the whole display of lights with Home."
+              ]
+            },
+            "ru": {
+              "heading": "Картинка шириной в две точки",
+              "paragraphs": [
+                "Обычно игра рисовала 80 на 64 точки, хотя экран позволял вывести 160 на 128. Была и вторая картинка, всего две точки в ширину и четыре в высоту. От каждой зависел цвет одного из огоньков сзади.",
+                "В уроке для начинающих программистов Sorunome предлагает закрасить нижнюю правую точку красным. Взять оттенок потемнее, и огонёк станет тусклее. Закрасить чёрным, и он погаснет. Игрок мог приглушить все восемь огней сразу через меню Home."
+              ]
+            },
+            "es": {
+              "heading": "Una imagen de dos puntos de ancho",
+              "paragraphs": [
+                "Los juegos solían dibujar una imagen de 80 por 64 puntos en una pantalla capaz de mostrar 160 por 128. Había una segunda imagen de solo dos puntos de ancho y cuatro de alto. Cada punto controlaba una luz de la parte trasera.",
+                "En una lección de programación, Sorunome enseñaba a pintar de rojo el punto inferior derecho. Con un rojo más oscuro, la luz se atenúa. Con negro, se apaga. El jugador podía bajar la intensidad de las ocho luces a la vez desde el menú Home."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma imagem de dois pontos de largura",
+              "paragraphs": [
+                "Os jogos costumavam desenhar uma imagem de 80 por 64 pontos numa tela que podia exibir 160 por 128. Havia uma segunda imagem com apenas dois pontos de largura e quatro de altura. Cada ponto controlava um LED na traseira.",
+                "Numa aula de programação, Sorunome ensinava a pintar de vermelho o ponto do canto inferior direito. Um vermelho mais escuro reduz a intensidade da luz. O preto apaga o LED. No menu Home, o jogador podia diminuir o brilho das oito luzes de uma só vez."
+              ]
+            },
+            "fr": {
+              "heading": "Une image de deux points de large",
+              "paragraphs": [
+                "L’image du jeu faisait en général 80 points sur 64. L’écran pouvait en afficher 160 sur 128. Il y avait aussi une seconde image, large de deux points et haute de quatre. Chaque point commandait l’une des diodes du dos.",
+                "Dans un tutoriel, Sorunome propose de colorier le point en bas à droite en rouge. Un rouge plus sombre atténue la lumière. Le noir l’éteint. Le joueur pouvait baisser la luminosité des huit diodes d’un coup dans le menu Home."
+              ]
+            },
+            "de": {
+              "heading": "Ein Bild mit zwei Punkten Breite",
+              "paragraphs": [
+                "Ein Spiel zeichnete gewöhnlich ein Bild von 80 mal 64 Punkten auf ein Display, das 160 mal 128 darstellen konnte. Dazu kam ein zweites Bild von gerade mal zwei Punkten Breite und vier Punkten Höhe. Jeder Punkt steuerte eine der Leuchten auf der Rückseite.",
+                "In einer Programmierlektion zeigte Sorunome, wie man den Punkt rechts unten rot malt. Ein dunkleres Rot dämpft das Licht. Schwarz schaltet es aus. Im Home-Menü konnte der Spieler alle acht Leuchten zugleich dimmen."
+              ]
+            },
+            "ja": {
+              "heading": "横幅わずか2ドットの絵",
+              "paragraphs": [
+                "最大160×128ドットを表示できる画面に、標準では80×64ドットで絵を描く。これとは別に、横2ドット、縦4ドットの小さな絵がある。1ドットずつが背面の LED に対応している。",
+                "プログラミングの教材で Sorunome は、右下の点を赤く塗る方法を紹介した。暗めの赤なら光が弱まり、黒く塗れば消える。遊ぶ人は Home メニューで八つの明るさをまとめて下げられた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一幅只有两个像素宽的图",
+              "paragraphs": [
+                "屏幕最多能显示 160×128 个像素，游戏默认用的是 80×64。另有一幅小图，宽 2 个像素，高 4 个像素。每个像素控制背面的一颗灯。",
+                "在一篇编程教程里，Sorunome 教读者把右下角的像素涂红。用暗一点的红色，灯光就会变弱。涂成黑色，灯就灭了。玩家可以通过 Home 菜单把八颗灯一起调暗。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              14
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Three catches per passenger",
+              "paragraphs": [
+                "Luis Alejandro Domínguez Bueno had made Firebuino for the monochrome machines. For the port to META, makerSquirrel animated the figures and coloured Erico Patricio Monteiro’s drawings for the new mode. Jicehel helped bring over the old background for Classic. Each mode kept a separate high score.",
+                "A moves the stretcher left and B moves it right. Catch someone at three successive points for a point apiece. Deliver them to the ambulance for ten more. Miss three people and the game ends.",
+                "Krabbo had suggested the red and blue signal. In the program makerSquirrel put it in the same place as the flames, in the instructions for drawing the background. The lights are already flashing while the first person is still in the air."
+              ]
+            },
+            "ru": {
+              "heading": "Три прыжка до скорой",
+              "paragraphs": [
+                "Луис Алехандро Домингес Буэно написал Firebuino ещё для чёрно-белых приставок. При переносе на META программист под именем makerSquirrel оживил фигурки, а для нового режима раскрасил рисунки Эрико Патрисио Монтейро. Перенести прежний фон в Classic помог Jicehel. У каждого режима свой рекорд.",
+                "Кнопка A сдвигает носилки влево, B вправо. Выпрыгнувшего из окна надо подхватить три раза в разных местах. За каждый прыжок дают по очку, за доставку к машине ещё десять. Третий промах заканчивает игру.",
+                "Идею красно-синей мигалки подал Krabbo. В программе makerSquirrel поместил её рядом с языками пламени, в ту часть, которая рисует фон. Огоньки уже мигают, когда первый человек ещё в воздухе."
+              ]
+            },
+            "es": {
+              "heading": "Tres rebotes hasta la ambulancia",
+              "paragraphs": [
+                "Luis Alejandro Domínguez Bueno escribió Firebuino para las consolas monocromas. Al adaptar el juego a META, makerSquirrel animó los personajes y dio color a los dibujos de Erico Patricio Monteiro para el modo nuevo. Jicehel colaboró en la adaptación del fondo original para Classic. Cada modo guardaba su propio récord.",
+                "A mueve la camilla a la izquierda y B a la derecha. Hay que recoger a cada persona tres veces seguidas en tres posiciones distintas. Un punto por rebote y diez más por llevarla hasta la ambulancia. Al tercer fallo termina la partida.",
+                "La idea de las luces rojas y azules fue de Krabbo. En el programa, makerSquirrel las puso junto a las llamas, en la parte que dibuja el fondo. Las luces ya parpadean cuando la primera persona aún está en el aire."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Três saltos até a ambulância",
+              "paragraphs": [
+                "Luis Alejandro Domínguez Bueno criou Firebuino para os portáteis monocromáticos. Na adaptação para o META, makerSquirrel animou os personagens e coloriu os desenhos de Erico Patricio Monteiro para o modo novo. Jicehel ajudou a adaptar o cenário original para o modo Classic. Cada modo guardava seu próprio recorde.",
+                "A desloca a maca para a esquerda e B para a direita. É preciso aparar a queda de cada pessoa três vezes seguidas em posições diferentes. Vale um ponto por salto e mais dez pela chegada à ambulância. O terceiro erro encerra a partida.",
+                "A ideia das luzes vermelhas e azuis foi de Krabbo. No programa, makerSquirrel colocou o efeito junto das chamas, na parte que desenha o cenário de fundo. As luzes já estão piscando quando a primeira pessoa ainda está no ar."
+              ]
+            },
+            "fr": {
+              "heading": "Trois rebonds jusqu’à l’ambulance",
+              "paragraphs": [
+                "Luis Alejandro Domínguez Bueno avait écrit Firebuino pour les consoles monochromes. Pour porter le jeu sur META, makerSquirrel a animé les personnages et mis en couleur les dessins d’Erico Patricio Monteiro pour le nouveau mode. Jicehel a aidé à transposer le décor d’origine pour le mode Classic. Chacun des modes conserve son propre record.",
+                "A décale la civière à gauche et B à droite. Il faut rattraper chaque personne trois fois de suite à trois endroits différents. Un point par rebond et dix de plus à l’arrivée dans l’ambulance. À la troisième chute, la partie est finie.",
+                "L’idée du gyrophare rouge et bleu vient de Krabbo. Dans le programme, makerSquirrel l’a placé à côté des flammes, dans la partie qui dessine le décor. Les feux clignotent déjà quand la première personne est encore en l’air."
+              ]
+            },
+            "de": {
+              "heading": "Drei Sprünge bis zum Krankenwagen",
+              "paragraphs": [
+                "Luis Alejandro Domínguez Bueno hatte Firebuino für die monochromen Konsolen geschrieben. Bei der Umsetzung für die META animierte makerSquirrel die Figuren und kolorierte für den neuen Modus die Zeichnungen von Erico Patricio Monteiro. Jicehel half, die alte Kulisse in den Classic-Modus zu übernehmen. Jeder Modus speicherte seinen eigenen Rekord.",
+                "A bewegt die Trage nach links und B nach rechts. Jede Person muss man an drei Stellen nacheinander auffangen. Das gibt jeweils einen Punkt und bei Ankunft am Krankenwagen noch einmal zehn. Nach dem dritten Fehlschlag ist Schluss.",
+                "Die Idee für das rote und blaue Blinklicht stammte von Krabbo. Im Programm setzte makerSquirrel es gleich neben die Flammen, in den Teil, der die Kulisse zeichnet. Die Leuchten blinken schon, während die erste Person noch in der Luft ist."
+              ]
+            },
+            "ja": {
+              "heading": "救急車までに三度受け止める",
+              "paragraphs": [
+                "ルイス・アレハンドロ・ドミンゲス・ブエノが白黒機用に作った『Firebuino』を、makerSquirrel が META に移植した。人形に動きをつけ、新モードにはエリコ・パトリシオ・モンテイロの絵を彩色して使った。Classic 用に元の背景を移す作業は Jicehel が手伝った。最高得点はモード別に記録される。",
+                "A で担架を左へ、B で右へ動かす。一人につき場所を変えて三度受け止める。うまく弾ませるたびに1点、救急車に届けばさらに10点。三度取り損ねたら終了だ。",
+                "赤と青の警光灯を提案したのは Krabbo だ。makerSquirrel はその処理を、背景を描く部分の、炎を描く命令のすぐ隣に置いた。最初の一人がまだ宙にいるうちから光は明滅している。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "弹三次才到救护车",
+              "paragraphs": [
+                "路易斯·亚历杭德罗·多明格斯·布埃诺为黑白掌机写了《Firebuino》。移植到 META 时，makerSquirrel 给人物加了动画，又为新模式中埃里科·帕特里西奥·蒙泰罗的画上了色。Jicehel 帮忙把原来的背景移到了 Classic 模式。两个模式各存一份最高分。",
+                "按 A 往左移担架，按 B 往右。每个跳窗的人都要在不同的位置接住三次。每弹起一次得 1 分，送到救护车再得 10 分。第三次失手时游戏结束。",
+                "红蓝警灯是 Krabbo 的点子。makerSquirrel 把灯光效果写进了绘制背景的程序，紧挨着画火焰的那一行。第一个人还在半空时，灯就已经闪起来了。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "tiny-arcade",

@@ -1,0 +1,168 @@
+{
+  "id": "caanoo",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://game.donga.com/52846/",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2010-08-19",
+      "by": "김형근 / 게임동아",
+      "title": "‘더이상 명텐도는 없다’ GPH 새 도전 ‘카누’ 공개",
+      "locator": "Opening at 백암아트홀, demonstration, final section on 리드모스",
+      "supports": "Seoul launch show on 18 August, pre-order customers, contest for prizes, music director and auditions, live performances.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.inven.co.kr/webzine/news/?news=30048",
+      "type": "contemporary review",
+      "language": "ko",
+      "date": "2010-08-18",
+      "by": "이동원 / 인벤",
+      "title": "국산 휴대용 게임기 카누(CAANOO) 런칭",
+      "locator": "Opening and 만지작거려보니...",
+      "supports": "Unpacking and food at the venue, position of controls, 3.5-inch resistive touch display, stylus, Wiz predecessor.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.newdaily.co.kr/site/data/html/2011/03/29/2011032900089.amp.html",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2011-03-29",
+      "by": "조광형 / 뉴데일리",
+      "title": "“비트에 맞춰 신나는 음악게임 고고씽!”",
+      "locator": "Paragraph on 리드모스 (Rhythmos)",
+      "supports": "Music genres, animated music video, touch and joystick controls, unit vibrates to the beat.",
+      "passages": [
+        "card",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://zdnet.co.kr/view/?no=20100819163501",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2010-08-19",
+      "by": "최병준 / ZDNet Korea",
+      "title": "국산 휴대용게임기 '카누' 공식 출시",
+      "locator": "Controls, SDK and final paragraph",
+      "supports": "Three rounds, estimated 400 participants, Tia and 정윤돈 on stage, game, stick, vibration motor and motion sensor.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.inven.co.kr/webzine/news/?news=29987",
+      "type": "primary",
+      "language": "ko",
+      "date": "2010-08-16",
+      "by": "오인수 / 인벤, company release",
+      "title": "카누(CAANOO), 리듬게임 리드모스서 슈퍼스타K2 정윤돈 데뷔!",
+      "locator": "Film preview, quotes from 엄태섭 and 박상훈",
+      "supports": "Rhythmos casting, title in Latin script, stated aim to reach independent artists, Tia’s former band.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.gerwiki.de/_media/caanoo_usermanual_v.1.0_eng.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "GPH Co., Ltd.",
+      "title": "CAANOO User Manual",
+      "locator": "Printed pp. 1, 19–26, 42–43",
+      "supports": "Korean manufacturer, register and log in to PC Manager to transfer content, FunGP and SDK, stylus, SD card, external Wi-Fi adapter, vibration levels.",
+      "passages": [
+        "facts",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://tgigreeny.wordpress.com/2011/05/09/retro-review-gp2x-caanoo/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2011-05-09",
+      "by": "TGIGreeny Blog",
+      "title": "[Retro] Review: GP2X Caanoo",
+      "locator": "Open source handhelds, fascia, touchscreen and SD card paragraphs",
+      "supports": "Linux, 320 × 240 resolution, replacement of Wiz D-pad, grip and personal experience in emulated games, direct installation to SD.",
+      "passages": [
+        "facts",
+        "2.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.inven.co.kr/webzine/news/?news=34399",
+      "type": "primary",
+      "language": "ko",
+      "date": "2011-03-15",
+      "by": "홍준기 / 인벤, GPH release",
+      "title": "지피에이치, 일주일 게임기 무료 대여 이벤트 실시",
+      "locator": "Terms of seven-day promotion, bonuses on purchase",
+      "supports": "Advance payment, refund on return, first hundred trial participants and advertised SD bundle for purchasers, ten games including Rhythmos and seven arcade titles.",
+      "passages": [
+        "2.2",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.retroguru.com/xump/",
+      "type": "developer",
+      "language": "en",
+      "date": "2021-05-22",
+      "by": "Retroguru",
+      "title": "Xump - The Final Run",
+      "locator": "Release date, description, Xump Porting Team and Xump Downloads",
+      "supports": "2014 game, mine mechanics, separate v1.00 builds for Caanoo and Wiz, credited developers. Date field is the page’s stated last update.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.ajunews.com/view/20150625191605329",
+      "type": "secondary",
+      "language": "ko",
+      "date": "2015-06-26",
+      "by": "홍준성 / 아주경제",
+      "title": "김석민과 결혼 임선영 누구? 걸그룹 퍼퓸 멤버 레아=솔로 티아 \"이름 3개\"",
+      "locator": "Second biographical paragraph",
+      "supports": "Identifies the former member of the Korean group 퍼퓸 who later sang as Tia. Used to distinguish the similarly named Japanese act.",
+      "passages": [
+        "1.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The date describes the Korean launch show. Commercial availability in other markets is not dated. Korean reporting sometimes varies in company abbreviation and game spelling. The English manual and Korean making-of notice fix the names here. Audition numbers and trial terms are contemporary statements, not independently counted participation or redemption. The trial offer is separate from its bonuses for purchase.",
+    "The manual describes the store route and its own package. The 2011 reviewer also used direct copies. No assertion of service continuity, platform-wide compatibility or preloaded emulators. Retroguru’s game date is not assumed to be the first publication date of either individual port. The credits do not establish who wrote the original 2005 puzzle."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

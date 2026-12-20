@@ -1,0 +1,188 @@
+{
+  "id": "wiz",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://documents.cdn.ifixit.com/ssbZRhAI3iikIjxL.pdf#page=14",
+      "type": "manual",
+      "language": "ko",
+      "date": null,
+      "by": "GamePark Holdings",
+      "title": "wiz_manual(kor).pdf",
+      "locator": "Korean Wiz manual, §8 items 1–3, PDF pp. 13–15",
+      "supports": "SD card, built-in and Flash game lists. Source PDF read through the indexed copy. The host may show a document viewer.",
+      "passages": [
+        "card",
+        "facts",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://game.donga.com/46311/",
+      "type": "contemporary review",
+      "language": "ko",
+      "date": "2009-07-01",
+      "by": "김형근 / 게임동아",
+      "title": "준비된 게임기 'GP2X Wiz', 내장 게임도 즐겁다",
+      "locator": "BUILT-IN GAME and FLASH GAME sections, especially BOOMSHINE2X and MYRIAD",
+      "supports": "Home menu names, single touch per round, chain and target, ship’s role and bonus in Myriad, IQ Jump! activities.",
+      "passages": [
+        "card",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://handheldblog.wordpress.com/2008/08/29/wiz-bilder-von-der-ifa/",
+      "type": "contemporary report",
+      "language": "de",
+      "date": "2008-08-29",
+      "by": "Das Handheldblog",
+      "title": "Wiz-Bilder von der IFA",
+      "locator": "Quoted GP2x.de report from Evil Dragon, including update",
+      "supports": "Two D-pads in Berlin, what happened pressing opposite ends, difficulty completing an emulated Super Mario World level. Quoted through the blog.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.com/interviews/getting-the-lowdown-on-the-gp2x-wiz-the-game-boy-micro-of-the-open-source-world/",
+      "type": "interview",
+      "language": "en",
+      "date": "2008-09-26",
+      "by": "Damien McFerran / Pocket Gamer",
+      "title": "Getting the lowdown on the GP2X Wiz: the Game Boy micro of the open source world?",
+      "locator": "Introduction and interview with Craig Rothwell, D-pad questions",
+      "supports": "Linux, distributor’s account of his public objections, EvilDragon’s discussions in Germany and change to buttons.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.com/hardware-reviews/gp2x-wiz/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-07-20",
+      "by": "Damien McFerran / Pocket Gamer",
+      "title": "GP2X Wiz",
+      "locator": "The Design, last two retail paragraphs",
+      "supports": "2.8-inch OLED, layout and impressions of four buttons and left D-pad, UK sales offer.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.gamemeca.com/view.php?gid=77410",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2009-04-13",
+      "by": "김명희 / 게임메카",
+      "title": "한국형휴대용게임기 ‘GP2X Wiz’, 예약 및 보상판매 실시",
+      "locator": "Opening and price",
+      "supports": "Pre-orders from April 13, 198,000 won, intended 30 April launch and trade-in.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.yna.co.kr/view/AKR20090630096500017",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2009-06-30",
+      "by": "조성흠 / 연합뉴스",
+      "title": "'한국판 닌텐도' GP2X위즈 정식 출시",
+      "locator": "First five paragraphs",
+      "supports": "Korean formal release notice, sold-through first reservation batch claim, separate 그녀의 기사단 promotion.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://economychosun.com/site/data/html_dir/2009/08/03/2009080300047.html",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2009-08-03",
+      "by": "장시형 / 이코노미조선",
+      "title": "한국의 닌텐도 꿈꾸는 게임파크홀딩스",
+      "locator": "Issue 58, description of Wiz screen, launch and game supply",
+      "supports": "Korean launch context, 320 × 240 OLED touch display, supply concerns and alternate date of 1 July.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://gbax.gp2x.de/gbax2007.html",
+      "type": "archive",
+      "language": "en",
+      "date": "2007",
+      "by": "GBAX Coding Competitions",
+      "title": "GBAX 2007 Information Page",
+      "locator": "GP2X entries, Boomshine2x",
+      "supports": "Competition credits Sam Fisher, GP2X and chain reaction premise.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://gbax.gp2x.de/entries/gbax2007/Boomshine2x.zip",
+      "type": "developer",
+      "language": "en",
+      "date": "2007",
+      "by": "Sam Fisher / GBAX 2007",
+      "title": "Boomshine2x",
+      "locator": "Boomshine2x/Boomshine2x/readme.txt in the competition ZIP, Installation, Controls and Credits",
+      "supports": "GP2X competition version uses stick, X and B, accepts a custom 320 × 240 background, credits Danny Miller for the Flash original.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://shortestpath.dev/boomshine2x.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2008-01-04",
+      "by": "Peter Roberts",
+      "title": "Boomshine2x",
+      "locator": "Author’s account, whole post",
+      "supports": "Fenix, GBAX 2007, author credits Danny Miller, permission statement, selection for Wiz, reported source loss and final version. Displayed post date predates some details.",
+      "passages": [
+        "3.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://dl.openhandhelds.org/cgi-bin/wiz.cgi?0,0,0,0,27,19",
+      "type": "archive",
+      "language": "en",
+      "date": "2009-07-28",
+      "by": "Peter R / OpenHandhelds",
+      "title": "Boomshine2x",
+      "locator": "Wiz file entry 19, features and file information",
+      "supports": "Separate 1.12 Wiz package and archive date, twelve levels and seven modes.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The German forum URL now redirects, so the prototype episode is a contemporary quotation, paired with the separate British distributor interview. The playable test was through an emulator. No bundled Super Mario World or specific firmware inferred. The two right-hand layouts are different.",
+    "The April release date was a plan. Yonhap and Electronic Times place the formal release notice on 30 June while the August business profile gives 1 July. This is Korean publicity only. No exact worldwide ship date or count established. The press gives inconsistent overall counts depending on Flash and menu categories. The portrait keeps each example attached to its own menu.",
+    "The contest credits Sam Fisher. The separate programmer account is signed Peter Roberts and the 1.12 record says Peter R. Both attributions are retained as printed. The blog carries a January 2008 date even when describing later events. It cannot date the loss. The ZIP was read for instructions only. The archive version is not established as the factory build. No assertion that all other copies of source vanished."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

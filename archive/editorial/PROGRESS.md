@@ -53,3 +53,7 @@ For Arduboy the campaign page counts 7,221 backers. Compare the manufacturer’s
 ## 2026-12-20 · 09:28 UTC · A shared N-Gage, a mirrored ball and a word list
 
 The 6600 trial count comes from Nokia. Its Polish review identifies the two games and gives the price for Lemonade Tycoon. A separate N-Gage manual explains Horse Play and Bluetooth. For GameKing, the first retail listing predates a later catalogue date. GP2X follows a Korean vocabulary program and the two editions of Vektar. Gamebuino Classic’s Pong example shows why both players defend the left edge. Its two late sales estimates remain separate. Ten editions per entry. These five are in source only.
+
+## 2026-12-20 · 09:37 UTC · A kit, a loan, a clearance sale and two places to look for a game
+
+The French META account checks a shipping invitation against a buyer’s choices and separates the rear lamps in Firebuino from the on-screen signal. For Caanoo the Korean loan conditions and launch sit beside the PC transfer procedure. The Wiz article traces the relocated controls and two incarnations of Boomshine2x. For Gizmondo, compare the company papers with what one buyer found at HMV. The Palm III chapter distinguishes software on the disc from later releases of Space Trader. Ten languages per exhibit in source. The published service is unchanged.

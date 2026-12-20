@@ -1,0 +1,217 @@
+{
+  "id": "palm-os",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://arvutimuuseum.ee/pdas/download/002/PalmIII.pdf#page=50",
+      "type": "manual",
+      "language": "en",
+      "date": "1998",
+      "by": "3Com / Palm Computing",
+      "title": "Handbook for the Palm III Organizer",
+      "locator": "pp. 17, 23–25, 40–42, 133–134 and 155",
+      "supports": "Separate Graffiti areas, single strokes, Giraffe and the four other CD games, Install Tool and HotSync. Business card shortcut, application locks and recommended infrared range.",
+      "passages": [
+        "card",
+        "facts",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.computerhistory.org/revolution/mobile-computing/18/321",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Computer History Museum",
+      "title": "The PalmPilot",
+      "locator": "PalmPilot handheld computer, The Bumpy Road to Success, Palm Computing leaders and Simplified alphabet",
+      "supports": "Hawkins, Dubinsky, Zoomer collaboration, US Robotics funding, one-button cradle and Graffiti.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.computerhistory.org/revolution/artifact/321/1648",
+      "type": "collection",
+      "language": "en",
+      "date": "c. 1995",
+      "by": "Computer History Museum",
+      "title": "PalmPilot wooden model",
+      "locator": "Object 102716262, credited to Jeff Hawkins",
+      "supports": "Approximate date of model, chopstick, meetings and counting operations.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000091205700037873/a10-k.txt",
+      "type": "primary",
+      "language": "en",
+      "date": "2000",
+      "by": "Palm, Inc.",
+      "title": "Form 10-K for the fiscal year ended June 2, 2000",
+      "locator": "Part I, Item 1, introduction and Business Summary",
+      "supports": "First Palm platform product in 1996. More than seven million devices sold worldwide and 77,000 registered third-party developers exceeded as of June 2.",
+      "passages": [
+        "1.2",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.gamedeveloper.com/programming/games-to-go-the-palmpilot-series",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1999-03-26",
+      "by": "Jim Williams / Game Developer",
+      "title": "Games to Go: The PalmPilot Series",
+      "locator": "Hardware, input, game tools and A Game Boy for Grown-ups",
+      "supports": "Pilot 1000, Palm III, controls, Palm Central catalogue, infrared naval game and Shadow Thief.",
+      "passages": [
+        "facts",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.eurosis.org/cms/files/proceedings_full/GAMEON2001BOOK.pdf#page=97",
+      "type": "developer",
+      "language": "en",
+      "date": "2001",
+      "by": "Pieter Spronck / GAME-ON 2001",
+      "title": "Palm Game Design",
+      "locator": "PDF pp. 95–99, The History of Space Trader and Space Trader and the Rules of Thumb",
+      "supports": "Palm III in 1998. Inspiration, release as freeware, 120 systems in the version described, three trading screens and a player's suggestion adopted after the first release.",
+      "passages": [
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.spronck.net/spacetrader/STNews.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2000–2005",
+      "by": "Pieter Spronck",
+      "title": "Space Trader History",
+      "locator": "September 25, 2000 to December 8, 2005",
+      "supports": "Version 1.0 launch and subsequent versions including 1.2.2 and its code.",
+      "passages": [
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.spronck.net/spacetrader/STInformation.html",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Pieter Spronck",
+      "title": "Space Trader Information",
+      "locator": "Space Trader and Overview",
+      "supports": "Freeware, GPL, SolarWars and Elite, one thousand credits and a moon for retirement.",
+      "passages": [
+        "card",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.spronck.net/spacetrader/STFAQ.html",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Pieter Spronck",
+      "title": "Space Trader FAQ",
+      "locator": "Money, stylus interaction, claiming a moon and sending a snapshot",
+      "supports": "Water prices in a drought, 500,000 credit moon, excessive screen changes, saved game state, HotSync and email.",
+      "passages": [
+        "card",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.spronck.net/spacetrader/STTips.html",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Pieter Spronck",
+      "title": "Space Trader Tips",
+      "locator": "Use the shortcut keys to change screens",
+      "supports": "While docked, B, S, Y and W on the Graffiti pad open different screens without the command stroke.",
+      "passages": [
+        "card"
+      ]
+    },
+    {
+      "url": "https://www.spronck.net/spacetrader/STDownload.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2005",
+      "by": "Pieter Spronck",
+      "title": "Space Trader Download",
+      "locator": "Version 1.2.2 and New in version 1.2.2",
+      "supports": "284K black and white, Palm OS 2 minimum, 3.5 minimum for grey or colour, GPL source offered.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://tidbits.com/1998/03/16/3com-announces-palm-iii-2/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1998-03-16",
+      "by": "Jeff Carlson / TidBITS",
+      "title": "3Com Announces Palm III",
+      "locator": "Announcement and software",
+      "supports": "April plan, $399, Palm Computing as a 3Com subsidiary, 2 MB RAM, Palm OS 3.0 and infrared.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://the-gadgeteer.com/1998/04/19/palm_iii_review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1998-04-19",
+      "by": "Julie Strietelmeier / The Gadgeteer",
+      "title": "Palm III Review",
+      "locator": "Comparison with the PalmPilot, beaming and verdict, updated April 4, 2017",
+      "supports": "Flip cover, colour of the LCD, rocker feel, $129 upgrade advice after two days. Reviewer had no second Palm III for the infrared test at that point.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://old-organizers.com/Categories/PDAgraph_Palm.htm",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Old Organizers Collection",
+      "title": "Palm",
+      "locator": "First entry, Palm III",
+      "supports": "1998, 160 × 160, stylus, Graffiti, RAM and Palm OS 3.0.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The 10-K counts all Palm devices and registrations, not Palm III retail customers or active game developers. Spronck's audience estimate is too broad for a verified player count. His old no-frames menu still says 1.2.0, so dates follow History and the version-specific Download page. The 2001 paper and 2005 release have different file sizes. No Space Trader bundle or Palm III playtest is claimed. The $399 announcement and $129 upgrade advice concern different purchases. The handbook documents the CD games and infrared procedure, not a transfer performed by the reviewer."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

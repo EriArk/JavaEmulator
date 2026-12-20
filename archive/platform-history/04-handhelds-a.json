@@ -1708,49 +1708,483 @@
       "image": "design-concepts/platform-stickers/wiz.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.gp2x.dev/",
-        "https://www.fumi2kick.com/gp2xwiz/",
-        "https://www.retroguru.com/xump/"
+        "https://documents.cdn.ifixit.com/ssbZRhAI3iikIjxL.pdf#page=14",
+        "https://game.donga.com/46311/",
+        "https://handheldblog.wordpress.com/2008/08/29/wiz-bilder-von-der-ifa/",
+        "https://www.pocketgamer.com/interviews/getting-the-lowdown-on-the-gp2x-wiz-the-game-boy-micro-of-the-open-source-world/",
+        "https://www.pocketgamer.com/hardware-reviews/gp2x-wiz/",
+        "https://www.gamemeca.com/view.php?gid=77410",
+        "https://www.yna.co.kr/view/AKR20090630096500017",
+        "https://economychosun.com/site/data/html_dir/2009/08/03/2009080300047.html",
+        "https://gbax.gp2x.de/gbax2007.html",
+        "https://gbax.gp2x.de/entries/gbax2007/Boomshine2x.zip",
+        "https://shortestpath.dev/boomshine2x.html",
+        "https://dl.openhandhelds.org/cgi-bin/wiz.cgi?0,0,0,0,27,19"
       ],
       "specs": {
-        "display": "320 × 240 px",
+        "display": "2.8″ OLED · 320 × 240 px",
         "software": "Linux",
-        "formats": "GPE / ELF"
+        "media": "SD"
       },
       "copy": {
         "en": {
-          "headline": "GP2X with an OLED screen",
-          "article": "In 2009, GamePark Holdings continued the GP2X story with the Wiz. A more compact body, an OLED touchscreen and updated hardware gave its familiar Linux approach a new form. Rather than relying on the libraries of Nintendo or Sony, the device attracted its own community of independent creators and software ports. The Wiz belonged to a generation of handhelds in which the people writing and sharing software were central to the appeal of the machine itself."
+          "headline": "One touch per round",
+          "article": "Watch the dots drift across the Wiz screen. In Boomshine2x you can touch the screen just once in each round. Your tap starts an explosion. Any dot caught in it explodes too. To reach the target you need to guess where the dots will be in a moment’s time. On this Korean handheld you could play straight from the Built-in Game menu. The Flash games had a separate menu of their own."
         },
         "es": {
-          "headline": "GP2X con pantalla OLED",
-          "article": "En 2009, GamePark Holdings continuó la historia de GP2X con Wiz. Un cuerpo más compacto, una pantalla táctil OLED y hardware actualizado le dieron una nueva forma a su familiar enfoque Linux. En lugar de depender de las bibliotecas de Nintendo o Sony, el dispositivo atrajo a su propia comunidad de creadores independientes y versiones de software. El Wiz pertenecía a una generación de dispositivos portátiles en los que las personas que escribían y compartían software eran fundamentales para el atractivo de la máquina misma."
+          "headline": "Un toque por ronda",
+          "article": "Fíjate en los puntos que flotan por la pantalla de la Wiz. En Boomshine2x solo puedes tocar la pantalla una vez por ronda. El toque provoca una explosión. Cada punto al que alcanza explota a su vez. Para llegar al número de explosiones requerido hay que prever dónde estarán los puntos un instante después. En esta portátil coreana se jugaba directamente desde el menú de juegos integrados. Los juegos en Flash tenían su propio menú."
         },
         "pt-BR": {
-          "headline": "GP2X com tela OLED",
-          "article": "Em 2009, a GamePark Holdings continuou a história do GP2X com o Wiz. Um corpo mais compacto, uma tela sensível ao toque OLED e hardware atualizado deram uma nova forma à sua familiar abordagem Linux. Em vez de depender das bibliotecas da Nintendo ou da Sony, o dispositivo atraiu sua própria comunidade de criadores independentes e versões de software. O Wiz pertencia a uma geração de dispositivos portáteis em que as pessoas que escreviam e compartilhavam software eram fundamentais para o apelo da própria máquina."
+          "headline": "Um toque por rodada",
+          "article": "Observe os pontos flutuando pela tela do Wiz. Em Boomshine2x, você só pode tocar na tela uma vez por rodada. O toque provoca uma explosão. Cada ponto atingido também explode. Para chegar ao número de explosões exigido, é preciso prever onde os pontos estarão dali a um instante. Nesse portátil coreano, dava para jogar diretamente pelo menu de jogos integrados. Os jogos em Flash tinham um menu próprio."
         },
         "ru": {
-          "headline": "GP2X с OLED-экраном",
-          "article": "В 2009 году GamePark Holdings продолжила историю GP2X выпуском Wiz. Более компактный корпус, яркий сенсорный OLED-экран и обновлённое железо придали знакомой Linux-платформе новый облик. Её привлекательность заключалась не в попытке повторить каталог Nintendo или Sony, а в собственной сцене независимых авторов и портов. Wiz принадлежала поколению устройств, для которых сообщество разработчиков было важной частью самой идеи портативной консоли."
+          "headline": "Одно касание за раунд",
+          "article": "Присмотритесь, как по экрану Wiz плывут точки. В Boomshine2x коснуться экрана можно лишь один раз за раунд. В месте касания происходит взрыв. Каждая точка, которую он заденет, тоже взорвётся. Чтобы набрать нужное число взрывов, придётся угадать, где окажутся точки через мгновение. На этой корейской приставке игру запускали прямо из меню встроенных игр. У игр на Flash было собственное меню."
         },
         "fr": {
-          "headline": "GP2X avec un écran OLED",
-          "article": "En 2009, GamePark Holdings a poursuivi l'histoire du GP2X avec le Wiz. Un boîtier plus compact, un écran tactile OLED et un matériel mis à jour ont donné une nouvelle forme à son approche Linux familière. Plutôt que de s'appuyer sur les bibliothèques de Nintendo ou de Sony, l'appareil a attiré sa propre communauté de créateurs indépendants et de ports de logiciels. Le Wiz appartenait à une génération d'ordinateurs de poche dans laquelle les personnes qui écrivaient et partageaient des logiciels étaient au cœur de l'attrait de la machine elle-même."
+          "headline": "Une seule touche par manche",
+          "article": "Regardez les points qui flottent sur l’écran de la Wiz. Dans Boomshine2x, vous ne pouvez toucher l’écran qu’une fois par manche. Le contact déclenche une explosion. Chaque point atteint explose à son tour. Pour obtenir le nombre d’explosions voulu, il faut prévoir où seront les points un instant plus tard. Sur cette portable coréenne, on lançait la partie depuis le menu des jeux intégrés. Les jeux en Flash avaient leur propre menu."
         },
         "de": {
-          "headline": "GP2X mit OLED-Bildschirm",
-          "article": "Im Jahr 2009 setzte GamePark Holdings die GP2X-Geschichte mit dem Wiz fort. Ein kompakteres Gehäuse, ein OLED-Touchscreen und aktualisierte Hardware gaben dem bekannten Linux-Ansatz eine neue Form. Anstatt sich auf die Bibliotheken von Nintendo oder Sony zu verlassen, zog das Gerät eine eigene Community unabhängiger Entwickler und Software-Ports an. Der Wiz gehörte zu einer Generation von Handhelds, bei denen die Menschen, die Software schrieben und teilten, für die Attraktivität der Maschine selbst von zentraler Bedeutung waren."
+          "headline": "Eine Berührung pro Runde",
+          "article": "Beobachten Sie die Punkte, die über das Display des Wiz treiben. In Boomshine2x dürfen Sie den Bildschirm nur einmal pro Runde berühren. Dort gibt es eine Explosion. Jeder erfasste Punkt explodiert ebenfalls. Um die geforderte Zahl an Explosionen zu erreichen, müssen Sie abschätzen, wo die Punkte im nächsten Augenblick sein werden. Auf dem koreanischen Handheld ließ sich die Partie direkt im Menü der eingebauten Spiele starten. Die Flash-Spiele hatten ein eigenes Menü."
         },
         "ja": {
-          "headline": "OLEDスクリーンを備えたGP2X",
-          "article": "2009 年、GamePark Holdings は Wiz で GP2X ストーリーを継続しました。よりコンパクトなボディ、OLED タッチスクリーン、最新のハードウェアにより、おなじみの Linux アプローチが新しい形になりました。このデバイスは、任天堂やソニーのライブラリに依存するのではなく、独立したクリエイターとソフトウェアの移植による独自のコミュニティを惹きつけました。 Wiz は、ソフトウェアを作成して共有する人々がマシン自体の魅力の中心となっていたハンドヘルド機器の世代に属していました。"
+          "headline": "タッチは1ラウンドに1回",
+          "article": "Wizの画面を漂う点を見てほしい。『Boomshine2x』で画面にタッチできるのは1ラウンドに1回だけ。触れた場所で爆発が起こり、巻き込まれた点も次々に爆発する。目標の数に届くには、ほんの少し先の点の位置を読みたい。韓国のこの携帯機では「内蔵ゲーム」メニューからすぐに遊べた。Flashゲームには別のメニューがあった。"
         },
         "zh-CN": {
-          "headline": "配备 OLED 屏幕的 GP2X 后继机",
-          "article": "2009 年，GamePark Holdings 推出 Wiz，延续了 GP2X 的路线。更小巧的机身、OLED 触摸屏和更新的硬件，给熟悉的 Linux 掌机带来了新面貌。它的作品并非来自任天堂或索尼的游戏库，而是出自自己的独立作者和移植社群。对那一代掌机来说，编写和分享软件的人，本就是机器最吸引人的地方。"
+          "headline": "每轮只能碰一次屏幕",
+          "article": "看看 Wiz 屏幕上漂动的小圆点。在《Boomshine2x》里，每轮只能碰一次屏幕。指尖落下的地方发生爆炸，波及的圆点也会跟着爆炸。要达到规定的数量，得预判下一刻圆点会漂到哪里。在这台韩国掌机上，从“内置游戏”菜单就能开始玩。Flash 游戏另有一个菜单。"
         }
-      }
+      },
+      "sourceLabels": [
+        "GamePark Holdings · wiz_manual(kor).pdf",
+        "게임동아 · 준비된 게임기 'GP2X Wiz', 내장 게임도 즐겁다 · 2009-07-01",
+        "Das Handheldblog · Wiz-Bilder von der IFA · 2008-08-29",
+        "Pocket Gamer · Getting the lowdown on the GP2X Wiz: the Game Boy micro of the open source world? · 2008-09-26",
+        "Pocket Gamer · GP2X Wiz · 2009-07-20",
+        "게임메카 · 한국형휴대용게임기 ‘GP2X Wiz’, 예약 및 보상판매 실시 · 2009-04-13",
+        "연합뉴스 · '한국판 닌텐도' GP2X위즈 정식 출시 · 2009-06-30",
+        "이코노미조선 · 한국의 닌텐도 꿈꾸는 게임파크홀딩스 · 2009-08-03",
+        "GBAX Coding Competitions · GBAX 2007 Information Page · 2007",
+        "GBAX 2007 · Boomshine2x · 2007",
+        "Peter Roberts · Boomshine2x · 2008-01-04",
+        "OpenHandhelds · Boomshine2x · 2009-07-28"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Three game menus",
+          "The built-in games",
+          "The Berlin prototype",
+          "Rothwell on the two crosses",
+          "Testing the separate buttons",
+          "The April pre-orders",
+          "The June release notice",
+          "The OLED touchscreen",
+          "The GBAX 2007 entry list",
+          "The contest controls in the ZIP",
+          "Roberts on the lost source",
+          "Wiz download 1.12"
+        ],
+        "ru": [
+          "Три меню игр",
+          "Встроенные игры",
+          "Берлинский прототип",
+          "Ротуэлл о двух крестовинах",
+          "Испытание раздельных кнопок",
+          "Апрельские предзаказы",
+          "Июньское объявление о выпуске",
+          "Сенсорный экран OLED",
+          "Заявки на GBAX 2007",
+          "Управление конкурсной версией в ZIP",
+          "Робертс о потере исходников",
+          "Версия 1.12 для загрузки на Wiz"
+        ],
+        "es": [
+          "Tres menús de juegos",
+          "Los juegos integrados",
+          "El prototipo de Berlín",
+          "Rothwell y las dos crucetas",
+          "Prueba de los botones independientes",
+          "Reservas de abril",
+          "El anuncio de venta en junio",
+          "La pantalla táctil OLED",
+          "Participantes en GBAX 2007",
+          "Controles del concurso en el ZIP",
+          "Roberts y la pérdida del código",
+          "Descarga 1.12 para Wiz"
+        ],
+        "pt-BR": [
+          "Três menus de jogos",
+          "Os jogos integrados",
+          "O protótipo de Berlim",
+          "Rothwell e os dois direcionais",
+          "Teste dos botões separados",
+          "Encomendas de abril",
+          "Anúncio de lançamento em junho",
+          "A tela OLED sensível ao toque",
+          "Inscrições do GBAX 2007",
+          "Controles da versão do concurso no ZIP",
+          "Roberts e a perda do código-fonte",
+          "Versão 1.12 para baixar no Wiz"
+        ],
+        "fr": [
+          "Trois menus de jeux",
+          "Les jeux intégrés",
+          "Le prototype de Berlin",
+          "Rothwell et les deux croix",
+          "Essai des boutons séparés",
+          "Les précommandes d’avril",
+          "L’annonce de sortie de juin",
+          "L’écran tactile OLED",
+          "Les inscriptions au GBAX 2007",
+          "Commandes du jeu du concours dans le ZIP",
+          "Roberts et la perte du code source",
+          "Version 1.12 à télécharger pour Wiz"
+        ],
+        "de": [
+          "Drei Spielemenüs",
+          "Die eingebauten Spiele",
+          "Der Prototyp in Berlin",
+          "Rothwell über die zwei Steuerkreuze",
+          "Die getrennten Tasten im Test",
+          "Vorbestellungen im April",
+          "Verkaufsstart im Juni angekündigt",
+          "Der OLED-Touchscreen",
+          "Teilnehmerliste GBAX 2007",
+          "Steuerung der Wettbewerbsfassung im ZIP",
+          "Roberts über den verlorenen Quellcode",
+          "Wiz-Download 1.12"
+        ],
+        "ja": [
+          "三つのゲームメニュー",
+          "内蔵ゲームの遊び方",
+          "ベルリンの試作機",
+          "ロスウェルが語る二つの十字キー",
+          "独立したボタンの使用感",
+          "4月の予約販売",
+          "6月の発売発表",
+          "有機ELのタッチ画面",
+          "GBAX 2007出品一覧",
+          "応募作の操作説明（ZIP）",
+          "ロバーツが語るソースコードの消失",
+          "Wiz配信版1.12"
+        ],
+        "zh-CN": [
+          "三个游戏菜单",
+          "内置游戏的玩法",
+          "柏林展出的样机",
+          "罗斯韦尔谈两个十字键",
+          "独立按键测试",
+          "4 月预订",
+          "6 月发售公告",
+          "OLED 触摸屏",
+          "GBAX 2007 参赛名单",
+          "参赛版操作说明（ZIP）",
+          "罗伯茨谈源代码丢失",
+          "Wiz 下载版 1.12"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          1,
+          4,
+          5,
+          7,
+          8
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The missing second cross",
+              "paragraphs": [
+                "The four buttons on the right sit unusually close together. An early Wiz had a second directional pad there. In August 2008 at the IFA show in Berlin, German distributor EvilDragon tried pressing opposite ends of the cross. All four buttons went down. In an update quoted by Das Handheldblog he reported he couldn’t get through the first level of Super Mario World on an emulator.",
+                "British distributor Craig Rothwell told Pocket Gamer he had urged players to speak up. EvilDragon took their objections to GamePark Holdings in person. By the time Damien McFerran reviewed the Wiz in July 2009, the four buttons were separate. He soon got used to the spacing, though he found the left pad spongy."
+              ]
+            },
+            "ru": {
+              "heading": "Куда делась вторая крестовина",
+              "paragraphs": [
+                "Четыре кнопки справа сидят непривычно тесно. На раннем образце Wiz здесь была вторая крестовина. В августе 2008 года на выставке IFA в Берлине немецкий дистрибьютор EvilDragon попробовал нажать на противоположные концы креста. Сработали сразу все четыре кнопки. В дополнении к отчёту, которое процитировал Das Handheldblog, он рассказал, что на эмуляторе так и не прошёл первый уровень Super Mario World.",
+                "Британский дистрибьютор Крейг Ротуэлл рассказал изданию Pocket Gamer, что призывал игроков высказаться. EvilDragon передал их возражения представителям GamePark Holdings при личной встрече. Когда в июле 2009 года Дэмиен Макферран взял Wiz на обзор, четыре кнопки уже были раздельными. К расстоянию между ними он быстро привык, хотя крестовина слева показалась ему мягковатой."
+              ]
+            },
+            "es": {
+              "heading": "La segunda cruceta que desapareció",
+              "paragraphs": [
+                "Los cuatro botones de la derecha están muy juntos. Un prototipo de la Wiz tenía ahí una segunda cruceta. En agosto de 2008, en la feria IFA de Berlín, el distribuidor alemán EvilDragon probó a pulsar los extremos opuestos de la cruz. Se hundieron los cuatro botones a la vez. En una actualización que recogió Das Handheldblog contó que no había conseguido pasar del primer nivel de Super Mario World en un emulador.",
+                "El distribuidor británico Craig Rothwell contó a Pocket Gamer que había animado a los jugadores a opinar. EvilDragon transmitió sus objeciones en persona a GamePark Holdings. Cuando Damien McFerran probó la Wiz en julio de 2009, los cuatro botones ya eran independientes. Se acostumbró pronto a la distancia entre ellos, aunque la cruceta izquierda le pareció algo blanda."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O segundo direcional que desapareceu",
+              "paragraphs": [
+                "Os quatro botões da direita ficam bem próximos. Um protótipo do Wiz tinha ali outro direcional em cruz. Em agosto de 2008, na feira IFA em Berlim, o distribuidor alemão EvilDragon tentou apertar as duas pontas opostas da cruz. Os quatro botões afundaram juntos. Em uma atualização reproduzida pelo Das Handheldblog, contou que não conseguiu passar da primeira fase de Super Mario World num emulador.",
+                "O distribuidor britânico Craig Rothwell contou ao Pocket Gamer que incentivou os jogadores a se manifestar. EvilDragon levou as críticas pessoalmente à GamePark Holdings. Quando Damien McFerran testou o Wiz em julho de 2009, os quatro botões já eram independentes. Ele logo se acostumou ao espaço entre eles, embora tenha achado o direcional da esquerda um pouco mole."
+              ]
+            },
+            "fr": {
+              "heading": "La seconde croix disparue",
+              "paragraphs": [
+                "Les quatre boutons de droite sont étonnamment proches. Sur un prototype de la Wiz, une deuxième croix directionnelle occupait leur place. En août 2008, au salon IFA de Berlin, le distributeur allemand EvilDragon a essayé d’appuyer sur deux extrémités opposées de la croix. Les quatre boutons se sont enfoncés. Dans un ajout à son compte rendu, repris par Das Handheldblog, il raconte avoir échoué dès le premier niveau de Super Mario World sur un émulateur.",
+                "Le distributeur britannique Craig Rothwell a raconté à Pocket Gamer avoir encouragé les joueurs à donner leur avis. EvilDragon a transmis leurs objections de vive voix à GamePark Holdings. Lorsque Damien McFerran a testé la Wiz en juillet 2009, les quatre boutons étaient indépendants. Il s’est vite fait à leur espacement, même s’il a trouvé la croix de gauche un peu molle."
+              ]
+            },
+            "de": {
+              "heading": "Das verschwundene zweite Steuerkreuz",
+              "paragraphs": [
+                "Die vier Tasten rechts liegen ungewöhnlich dicht beieinander. Bei einem frühen Wiz saß hier ein zweites Steuerkreuz. Auf der Berliner IFA im August 2008 versuchte der deutsche Vertriebspartner EvilDragon, zwei gegenüberliegende Enden gleichzeitig zu drücken. Alle vier Tasten senkten sich. In einem Nachtrag, den Das Handheldblog zitierte, berichtete er, dass er in einem Emulator nicht einmal den ersten Level von Super Mario World geschafft hatte.",
+                "Der britische Vertriebspartner Craig Rothwell erzählte Pocket Gamer, er habe die Spieler dazu aufgerufen, sich zu Wort zu melden. EvilDragon trug ihre Einwände persönlich bei GamePark Holdings vor. Als Damien McFerran den Wiz im Juli 2009 testete, waren die vier Tasten getrennt. An den geringen Abstand gewöhnte er sich schnell. Das Steuerkreuz links fand er allerdings etwas schwammig."
+              ]
+            },
+            "ja": {
+              "heading": "消えた二つ目の十字キー",
+              "paragraphs": [
+                "右側の四つのボタンは妙に間隔が狭い。初期の試作機ではここも十字キーだった。2008年8月、ベルリンの見本市IFAで、ドイツの販売代理店を担当するEvilDragonが十字の向かい合った端を同時に押してみた。四つのボタンが全部押されてしまう。『Das Handheldblog』が引用した追記には、エミュレーターで『スーパーマリオワールド』の最初の面もクリアできなかったとある。",
+                "英国の販売代理店のクレイグ・ロスウェルは、プレイヤーに意見を出すよう呼びかけたと『Pocket Gamer』に語った。EvilDragonはユーザーの不満をゲームパークホールディングスに直接伝えた。2009年7月にダミアン・マクフェランがWizを試したときには、四つのボタンは独立していた。間隔にもすぐ慣れたという。ただし左の十字キーはややふにゃふにゃしていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "消失的第二个十字键",
+              "paragraphs": [
+                "右侧四个按键挨得格外近。早期样机在这里也装了一个十字键。2008 年 8 月，在柏林 IFA 展会上，德国经销商 EvilDragon 试着同时按下十字键相对的两端。四个按键一起按了下去。德国网站 Das Handheldblog 引用了他后来补充的体验，用模拟器玩《超级马力欧世界》时，连第一关都没过。",
+                "英国经销商克雷格·罗斯韦尔告诉 Pocket Gamer，自己曾鼓励玩家发声。EvilDragon 当面向 GamePark Holdings 转达了玩家的意见。到 2009 年 7 月达米恩·麦克费伦评测 Wiz 时，右边已经是四个独立按键。他很快就习惯了按键间距，只觉得左边的十字键有点软。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              6,
+              7,
+              8
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Three places to look for games",
+              "paragraphs": [
+                "In April 2009 GamePark Holdings took Korean pre-orders at an advertised price of 198,000 won and aimed to launch on 30 April. The formal release announcement came on 30 June. Yonhap reported that the first batch had sold out on advance orders. A promotion offered the game 그녀의 기사단 free of charge.",
+                "Once the 2.8-inch OLED screen lit up, the menu offered separate lists for the SD card, built-in games and Flash games. In the Flash section you could work out which lucky bag held more money. In the built-in game Myriad you flew the invading saucer, demolished buildings and shot at meteors between planets."
+              ]
+            },
+            "ru": {
+              "heading": "Где искать игры",
+              "paragraphs": [
+                "В апреле 2009 года GamePark Holdings принимала заказы в Корее, объявив цену в 198 тысяч вон. Начало продаж намечали на 30 апреля. Официально о выходе приставки объявили 30 июня. По сообщению агентства «Рёнхап», первую партию разобрали по предварительным заказам. В честь выпуска по акции раздавали игру «그녀의 기사단».",
+                "На экране OLED диагональю 2,8 дюйма в меню можно было открыть три списка игр. В одном лежали игры с карты SD, в другом встроенные, в третьем игры на Flash. Среди последних была задачка, где требовалось угадать, в каком из мешочков на счастье больше денег. А во встроенной игре Myriad вы сами сидели за штурвалом летающей тарелки захватчиков, сносили здания и расстреливали метеориты на перелётах между планетами."
+              ]
+            },
+            "es": {
+              "heading": "Tres lugares donde buscar juegos",
+              "paragraphs": [
+                "En abril de 2009 GamePark Holdings aceptaba reservas en Corea con un precio anunciado de 198 000 wones. La fecha prevista de lanzamiento era el 30 de abril. El anuncio oficial de la salida llegó el 30 de junio. Según la agencia Yonhap, las reservas agotaron la primera remesa. En una promoción de lanzamiento se regalaba el juego 그녀의 기사단.",
+                "En la pantalla OLED de 2,8 pulgadas se podían abrir listas separadas para los juegos de la tarjeta SD, los integrados y los de Flash. En la sección de Flash había que averiguar cuál de las bolsas de la suerte contenía más dinero. En Myriad, uno de los juegos integrados, pilotabas el platillo volante invasor, demolías edificios y disparabas a meteoritos entre un planeta y otro."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Três lugares para procurar jogos",
+              "paragraphs": [
+                "Em abril de 2009, a GamePark Holdings recebia encomendas na Coreia pelo preço anunciado de 198 mil wons. A previsão de lançamento era 30 de abril. O anúncio oficial da chegada do portátil veio em 30 de junho. Segundo a agência Yonhap, as encomendas esgotaram o primeiro lote. Uma promoção de lançamento dava de brinde o jogo 그녀의 기사단.",
+                "Na tela OLED de 2,8 polegadas, o menu oferecia listas separadas para os jogos do cartão SD, os integrados e os de Flash. Na seção de Flash, um dos desafios era descobrir qual saquinho da sorte tinha mais dinheiro. Em Myriad, um dos jogos integrados, você pilotava o disco voador invasor, derrubava prédios e atirava em meteoros entre um planeta e outro."
+              ]
+            },
+            "fr": {
+              "heading": "Trois listes de jeux",
+              "paragraphs": [
+                "En avril 2009, GamePark Holdings prenait les précommandes en Corée au prix annoncé de 198 000 wons et prévoyait une sortie le 30 avril. L’annonce officielle de la mise en vente est arrivée le 30 juin. Selon l’agence Yonhap, les précommandes avaient épuisé le premier lot. Une promotion de lancement offrait le jeu 그녀의 기사단.",
+                "Sur l’écran OLED de 2,8 pouces, le menu proposait des listes distinctes pour les jeux de la carte SD, les jeux intégrés et les jeux en Flash. Dans la rubrique Flash, il fallait trouver laquelle des bourses porte-bonheur contenait le plus d’argent. Dans Myriad, l’un des jeux intégrés, on pilotait la soucoupe des envahisseurs, on démolissait des immeubles et on tirait sur des météores entre deux planètes."
+              ]
+            },
+            "de": {
+              "heading": "Drei Listen mit Spielen",
+              "paragraphs": [
+                "Im April 2009 nahm GamePark Holdings in Korea Vorbestellungen zum angekündigten Preis von 198 000 Won an. Der Verkauf sollte am 30. April beginnen. Die offizielle Meldung zum Verkaufsstart kam am 30. Juni. Laut der Nachrichtenagentur Yonhap war die erste Lieferung schon durch die Vorbestellungen ausverkauft. Zur Einführung gab es bei einer Aktion das Spiel 그녀의 기사단 gratis.",
+                "Auf dem 2,8-Zoll-OLED-Display bot das Menü getrennte Listen für Spiele auf SD-Karte, eingebaute Spiele und Flash-Spiele. Im Flash-Menü galt es etwa herauszufinden, welcher Glücksbeutel das meiste Geld enthielt. Im eingebauten Myriad steuerte man die fliegende Untertasse der Angreifer, legte Gebäude in Trümmer und schoss zwischen den Planeten auf Meteore."
+              ]
+            },
+            "ja": {
+              "heading": "ゲームの一覧は三つ",
+              "paragraphs": [
+                "2009年4月、ゲームパークホールディングスは韓国で価格を19万8千ウォンと発表し、予約を受け付けた。発売予定日は4月30日。正式発売の発表があったのは6月30日だった。聯合ニュースによれば初回分は予約で完売。発売記念にゲーム『그녀의 기사단』を無料で提供するキャンペーンもあった。",
+                "2.8インチの有機EL画面でメニューを開くと、SDカードのゲーム、内蔵ゲーム、Flashゲームの一覧が別々にあった。Flashの方では、お金が一番たくさん入った福袋を当てる問題が出る。内蔵の『Myriad』では自分が侵略者の円盤を操り、建物を破壊し、惑星の間を移動しながら隕石を撃った。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "三份游戏列表",
+              "paragraphs": [
+                "2009 年 4 月，GamePark Holdings 在韩国接受预订，公布的价格是 19.8 万韩元，计划 4 月 30 日上市。正式发售的消息于 6 月 30 日公布。据韩联社报道，首批机器已被预订一空。发售促销活动还免费赠送游戏《그녀의 기사단》。",
+                "在 2.8 英寸 OLED 屏幕上打开菜单，可以分别查看 SD 卡游戏、内置游戏和 Flash 游戏的列表。Flash 游戏里有一道题，要求找出哪个福袋里的钱最多。玩内置游戏《Myriad》时，你自己就是驾驶飞碟的入侵者，摧毁楼房，在星球之间穿行时还要射击陨石。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              9,
+              10
+            ],
+            [
+              2,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Before you could tap",
+              "paragraphs": [
+                "In 2007 the GBAX programming contest listed Boomshine2x for the earlier GP2X under the name Sam Fisher. In that version you steered a cursor with the stick, held X to move it faster and pressed B to set off the blast. You could even supply a background of your own by saving a picture measuring 320 by 240 pixels as bg.png.",
+                "Peter Roberts tells the story on his own project page. He wrote the game in Fenix for the contest, with permission to adapt Danny Miller’s Flash game Boomshine. GamePark Holdings picked it to ship on the Wiz. Here the player could start the chain by touching the screen."
+              ]
+            },
+            "ru": {
+              "heading": "До первого касания",
+              "paragraphs": [
+                "На конкурсе программистов GBAX 2007 игра Boomshine2x для предыдущей приставки GP2X была заявлена под именем Sam Fisher. В той версии курсор двигали джойстиком. Чтобы он двигался быстрее, зажимали X, а для взрыва нажимали B. Можно было даже подложить собственный фон, сохранив картинку размером 320 на 240 точек под именем bg.png.",
+                "На своей странице проекта Питер Робертс рассказывает, как писал игру для конкурса на языке Fenix. По его словам, он получил разрешение на переделку игры Дэнни Миллера Boomshine, созданной на Flash. В GamePark Holdings выбрали его работу для поставки вместе с Wiz. Здесь цепную реакцию уже можно было запустить касанием экрана."
+              ]
+            },
+            "es": {
+              "heading": "Antes de poder tocar la pantalla",
+              "paragraphs": [
+                "En 2007 el concurso de programación GBAX registró Boomshine2x para la anterior GP2X a nombre de Sam Fisher. En aquella versión se movía el cursor con la palanca, se mantenía pulsado X para acelerarlo y se pulsaba B para provocar la explosión. Hasta se podía poner un fondo propio guardando una imagen de 320 por 240 píxeles con el nombre bg.png.",
+                "Peter Roberts cuenta la historia en su página del proyecto. Escribió el juego en Fenix para el concurso y, según relata, obtuvo permiso para adaptar Boomshine, el juego en Flash de Danny Miller. GamePark Holdings eligió su trabajo para incluirlo en la Wiz. Aquí bastaba con tocar la pantalla para iniciar la reacción en cadena."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Antes da tela de toque",
+              "paragraphs": [
+                "Em 2007, o concurso de programação GBAX registrou Boomshine2x para o GP2X anterior em nome de Sam Fisher. Naquela versão, a alavanca movia o cursor. Segurar X aumentava a velocidade e apertar B provocava a explosão. Até dava para usar um fundo próprio, salvando uma imagem de 320 por 240 pixels com o nome bg.png.",
+                "Peter Roberts conta a história na página do projeto. Ele escreveu o jogo em Fenix para o concurso e diz ter recebido autorização para adaptar Boomshine, jogo em Flash de Danny Miller. A GamePark Holdings escolheu o trabalho dele para acompanhar o Wiz. Aqui um toque na tela já iniciava a reação em cadeia."
+              ]
+            },
+            "fr": {
+              "heading": "Avant le jeu au toucher",
+              "paragraphs": [
+                "En 2007, le concours de programmation GBAX avait inscrit Boomshine2x pour la GP2X précédente au nom de Sam Fisher. Dans cette version, on guidait le curseur au manche, on maintenait X pour l’accélérer et on appuyait sur B pour déclencher l’explosion. On pouvait même choisir son décor en enregistrant une image de 320 sur 240 pixels sous le nom bg.png.",
+                "Peter Roberts raconte l’histoire sur la page de son projet. Il a écrit le jeu en Fenix pour le concours et indique avoir obtenu l’autorisation d’adapter Boomshine, le jeu en Flash de Danny Miller. GamePark Holdings a retenu sa création pour l’intégrer à la Wiz. Il suffisait alors de toucher l’écran pour déclencher la réaction en chaîne."
+              ]
+            },
+            "de": {
+              "heading": "Vor dem ersten Fingertipp",
+              "paragraphs": [
+                "Die Teilnehmerliste des Programmierwettbewerbs GBAX 2007 führt Boomshine2x für den älteren GP2X unter dem Namen Sam Fisher. In dieser Version bewegte man den Cursor mit dem Stick. Hielt man X gedrückt, bewegte er sich schneller. B löste die Explosion aus. Sogar ein eigener Hintergrund war möglich. Dazu speicherte man ein Bild von 320 mal 240 Pixeln als bg.png.",
+                "Peter Roberts erzählt auf seiner Projektseite, wie er das Spiel für den Wettbewerb in Fenix schrieb. Nach seinen Angaben hatte er die Erlaubnis, Danny Millers Flash-Spiel Boomshine zu adaptieren. GamePark Holdings wählte seine Arbeit für den Wiz aus. Hier konnte man die Kettenreaktion mit einer Berührung des Bildschirms auslösen."
+              ]
+            },
+            "ja": {
+              "heading": "タッチで遊べるようになる前",
+              "paragraphs": [
+                "プログラミングコンテスト「GBAX 2007」の出品一覧には、先代のGP2X用『Boomshine2x』がSam Fisherの名で載っている。この版ではスティックでカーソルを動かし、Xを押し続けると加速し、Bで爆発を起こす。320×240ピクセルの絵をbg.pngという名前で保存すれば、背景を自分の絵に替えることもできた。",
+                "ピーター・ロバーツは自身のプロジェクトページで、コンテスト用にFenixでゲームを書いたと振り返っている。本人によれば、ダニー・ミラーのFlashゲーム『Boomshine』を翻案する許可を得ていた。ゲームパークホールディングスはこの作品をWizに採用した。ここでは画面にタッチすれば連鎖を始められる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "能点屏幕之前",
+              "paragraphs": [
+                "在 GBAX 2007 编程比赛的参赛名单上，上一代 GP2X 的《Boomshine2x》署名 Sam Fisher。那个版本用摇杆移动光标，按住 X 加速，按 B 引爆。玩家甚至可以自己换背景，只要把一张 320×240 像素的图片存成 bg.png。",
+                "彼得·罗伯茨在自己的项目页上讲述了用 Fenix 编写这款参赛游戏的经过。他说自己获得了许可，可以改编丹尼·米勒的 Flash 游戏《Boomshine》。GamePark Holdings 选中了他的作品，把它装进 Wiz。现在，碰一下屏幕就能触发连锁反应。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              11
+            ],
+            [
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "After the disk failed",
+              "paragraphs": [
+                "Roberts says a hard disk crash cost him the source code. That made version 1.12 his last release.",
+                "The OpenHandhelds archive still lists a Wiz edition of 1.12, dated 28 July 2009. Its entry describes twelve levels and seven ways to play. That record tells us which version someone could download, though it leaves the number of the copy inside a new Wiz a mystery."
+              ]
+            },
+            "ru": {
+              "heading": "Когда отказал диск",
+              "paragraphs": [
+                "Робертс пишет, что после поломки жёсткого диска потерял исходный код. Поэтому версия 1.12 осталась для него последней.",
+                "В архиве OpenHandhelds сохранилась запись о версии 1.12 для Wiz от 28 июля 2009 года. В ней перечислены двенадцать уровней и семь режимов игры. Теперь мы знаем, какую версию можно было скачать. А вот номер той, что покупатель получал вместе с новой приставкой, остаётся неизвестным."
+              ]
+            },
+            "es": {
+              "heading": "Tras la avería del disco",
+              "paragraphs": [
+                "Roberts cuenta que perdió el código fuente al averiarse el disco duro. Por eso la 1.12 fue su última versión.",
+                "El archivo OpenHandhelds aún conserva una ficha de la edición 1.12 para la Wiz, fechada el 28 de julio de 2009. Describe doce niveles y siete modos de juego. Gracias a ella sabemos qué versión se podía descargar. El número de la que venía de fábrica sigue siendo una incógnita."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Depois da pane no disco",
+              "paragraphs": [
+                "Roberts conta que perdeu o código-fonte quando o disco rígido deu defeito. Por isso, a versão 1.12 foi a última que lançou.",
+                "O arquivo OpenHandhelds ainda guarda a ficha da edição 1.12 para o Wiz, datada de 28 de julho de 2009. Ela descreve doze fases e sete modos de jogo. Assim, sabemos qual era a versão disponível para download. O número da versão que vinha de fábrica continua um mistério."
+              ]
+            },
+            "fr": {
+              "heading": "Après la panne du disque",
+              "paragraphs": [
+                "Roberts dit avoir perdu le code source lors d’une panne de disque dur. La version 1.12 est donc la dernière qu’il ait publiée.",
+                "Les archives d’OpenHandhelds conservent une fiche datée du 28 juillet 2009 pour l’édition 1.12 sur Wiz. Elle décrit douze niveaux et sept modes de jeu. On sait ainsi quelle version on pouvait télécharger. Le numéro de celle qui sortait d’usine avec la console reste inconnu."
+              ]
+            },
+            "de": {
+              "heading": "Nach dem Festplattenausfall",
+              "paragraphs": [
+                "Roberts zufolge ging ihm bei einem Festplattenausfall der Quellcode verloren. So blieb die Version 1.12 seine letzte Veröffentlichung.",
+                "Im Archiv von OpenHandhelds findet sich noch ein Eintrag für die Wiz-Version 1.12 vom 28. Juli 2009. Er nennt zwölf Level und sieben Spielmodi. Damit wissen wir, welche Version man herunterladen konnte. Die Versionsnummer der ab Werk installierten Fassung bleibt offen."
+              ]
+            },
+            "ja": {
+              "heading": "ハードディスクの故障後",
+              "paragraphs": [
+                "ロバーツはハードディスクが壊れてソースコードを失ったと記している。そのため1.12が最後の公開版になった。",
+                "OpenHandheldsの資料庫には、2009年7月28日付でWiz向け1.12の記録が残る。全12面、遊び方は7種類とある。どの版をダウンロードできたかはわかる。新品のWizに収められていた版の番号はまだわからない。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "硬盘坏了以后",
+              "paragraphs": [
+                "罗伯茨写道，硬盘故障让他丢失了源代码。因此，1.12 成了他最后发布的版本。",
+                "OpenHandhelds 档案库还保留着一条日期为 2009 年 7 月 28 日的记录，列出 Wiz 版 1.12 有十二关、七种玩法。这条记录能告诉我们当时可以下载哪个版本。新机出厂时装的是哪个版本，仍然没有答案。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "caanoo",
@@ -1761,49 +2195,468 @@
       "image": "design-concepts/platform-stickers/caanoo.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://game.donga.com/52846/",
+        "https://www.inven.co.kr/webzine/news/?news=30048",
+        "https://www.newdaily.co.kr/site/data/html/2011/03/29/2011032900089.amp.html",
+        "https://zdnet.co.kr/view/?no=20100819163501",
+        "https://www.inven.co.kr/webzine/news/?news=29987",
         "https://www.gerwiki.de/_media/caanoo_usermanual_v.1.0_eng.pdf",
+        "https://tgigreeny.wordpress.com/2011/05/09/retro-review-gp2x-caanoo/",
+        "https://www.inven.co.kr/webzine/news/?news=34399",
         "https://www.retroguru.com/xump/",
-        "https://ris.utwente.nl/ws/portalfiles/portal/253066749/Zaggl_2020_The_dynamics_of_openness_and_the_ro.pdf"
+        "https://www.ajunews.com/view/20150625191605329"
       ],
       "specs": {
-        "display": "320 × 240 px",
+        "display": "3.5″ · 320 × 240 px",
         "software": "Linux",
-        "formats": "GPE / ELF"
+        "media": "SD"
       },
       "copy": {
         "en": {
-          "headline": "GamePark Holdings' final handheld",
-          "article": "The Caanoo appeared in 2010, continuing the South Korean lineage of GP2X and Wiz Linux handhelds. An analog stick, a touchscreen and a development environment familiar to the community made it another home for independent games. The market was changing quickly, however, and smaller manufacturers struggled to sustain an audience. The Caanoo became GamePark Holdings' final gaming handheld, preserving the character of an era defined by homemade ports, community projects and the freedom to experiment with one's own machine."
+          "headline": "The singers came with the game",
+          "article": "At the Caanoo launch in Seoul on 18 August 2010, visitors could try to win a prize playing Rhythmos. Later, some of the voices they had heard on the little handheld came from the stage. GamePark Holdings had held open auditions to find singers for its rhythm game. Back home, players could still feel the beat in their palms. The Caanoo had a vibration motor."
         },
         "ru": {
-          "headline": "Последняя портативка GamePark Holdings",
-          "article": "Caanoo появилась в 2010 году, продолжив линию южнокорейских Linux-портативок GP2X и Wiz. Аналоговый стик, сенсорный экран и привычная для сообщества открытая среда сделали её удобной площадкой для независимых игр. Однако рынок быстро менялся, а небольшим производителям становилось труднее удерживать аудиторию. Caanoo стала последней игровой портативкой GamePark Holdings. В ней сохранилась целая эпоха домашних портов, любительских проектов и свободы распоряжаться собственным устройством."
+          "headline": "Со сцены зазвучали голоса из игры",
+          "article": "18 августа 2010 года в Сеуле на презентации Caanoo можно было выиграть приз в музыкальной игре Rhythmos. А потом голоса, которые гости только что слышали из динамиков маленькой приставки, зазвучали со сцены. Чтобы найти исполнителей для игры, компания GamePark Holdings устроила открытые прослушивания. Дома игрок чувствовал ритм даже ладонями. Внутри Caanoo стоял вибромотор."
         },
         "es": {
-          "headline": "La última computadora de mano de GamePark Holdings",
-          "article": "El Caanoo apareció en 2010, continuando el linaje surcoreano de dispositivos portátiles GP2X y Wiz Linux. Un dispositivo analógico, una pantalla táctil y un entorno de desarrollo familiar para la comunidad lo convirtieron en otro hogar para los juegos independientes. Sin embargo, el mercado estaba cambiando rápidamente y los fabricantes más pequeños luchaban por mantener una audiencia. Caanoo se convirtió en la última computadora de mano para juegos de GamePark Holdings, preservando el carácter de una era definida por puertos caseros, proyectos comunitarios y la libertad de experimentar con la propia máquina."
+          "headline": "Las voces del juego salen al escenario",
+          "article": "En la presentación de la Caanoo, el 18 de agosto de 2010 en Seúl, los asistentes podían ganar un premio jugando a Rhythmos. Poco después, algunas de las voces que habían oído en la consola se escucharon en directo desde el escenario. GamePark Holdings había organizado audiciones abiertas para elegir a los cantantes de su juego musical. Ya en casa, el jugador seguía sintiendo el ritmo en las manos gracias al motor de vibración de la Caanoo."
         },
         "pt-BR": {
-          "headline": "Último dispositivo portátil da GamePark Holdings",
-          "article": "O Caanoo apareceu em 2010, continuando a linhagem sul-coreana de portáteis GP2X e Wiz Linux. Um stick analógico, uma tela sensível ao toque e um ambiente de desenvolvimento familiar à comunidade fizeram dele mais um lar para jogos independentes. No entanto, o mercado estava mudando rapidamente e os fabricantes menores lutavam para manter um público. O Caanoo se tornou o último portátil para jogos da GamePark Holdings, preservando o caráter de uma era definida por portos caseiros, projetos comunitários e a liberdade de experimentar sua própria máquina."
+          "headline": "As vozes do jogo sobem ao palco",
+          "article": "No lançamento do Caanoo em Seul, em 18 de agosto de 2010, dava para ganhar um prêmio jogando Rhythmos. Pouco depois, algumas das vozes que o público tinha ouvido no portátil vinham do palco, ao vivo. A GamePark Holdings havia promovido audições abertas para selecionar os cantores do jogo musical. Em casa, o jogador ainda sentia o ritmo na palma das mãos graças ao motor de vibração do Caanoo."
         },
         "fr": {
-          "headline": "Le dernier ordinateur de poche de GamePark Holdings",
-          "article": "Le Caanoo est apparu en 2010, poursuivant la lignée sud-coréenne des ordinateurs de poche GP2X et Wiz Linux. Un stick analogique, un écran tactile et un environnement de développement familier à la communauté en ont fait un autre foyer pour les jeux indépendants. Cependant, le marché évoluait rapidement et les petits fabricants avaient du mal à conserver leur audience. Le Caanoo est devenu le dernier ordinateur de poche de jeu de GamePark Holdings, préservant le caractère d'une époque définie par les ports faits maison, les projets communautaires et la liberté d'expérimenter avec sa propre machine."
+          "headline": "Les voix du jeu montent sur scène",
+          "article": "Le 18 août 2010, à Séoul, les invités au lancement de la Caanoo pouvaient gagner un prix en jouant à Rhythmos. Peu après, certaines des voix qui sortaient de la petite console se sont fait entendre sur scène. GamePark Holdings avait organisé des auditions ouvertes à tous pour choisir les interprètes de son jeu musical. Rentré chez lui, le joueur pouvait encore sentir la pulsation de la musique au creux des mains grâce au moteur de vibration de la Caanoo."
         },
         "de": {
-          "headline": "Der letzte Handheld von GamePark Holdings",
-          "article": "Der Caanoo erschien 2010 und führte die südkoreanische Linie der GP2X- und Wiz-Linux-Handhelds fort. Ein Analogstick, ein Touchscreen und eine der Community vertraute Entwicklungsumgebung machten es zu einem weiteren Zuhause für Independent-Spiele. Der Markt veränderte sich jedoch schnell und kleinere Hersteller hatten Mühe, ein Publikum zu halten. Der Caanoo wurde zum letzten Gaming-Handheld von GamePark Holdings und bewahrte den Charakter einer Ära, die von hausgemachten Häfen, Gemeinschaftsprojekten und der Freiheit, mit dem eigenen Gerät zu experimentieren, geprägt war."
+          "headline": "Die Stimmen aus dem Spiel auf der Bühne",
+          "article": "Als GamePark Holdings am 18. August 2010 in Seoul den Caanoo vorstellte, konnten die Gäste beim Spielen von Rhythmos einen Preis gewinnen. Wenig später erklangen einige der Stimmen aus dem kleinen Handheld live von der Bühne. Die Gesangsparts für das Musikspiel hatte das Unternehmen bei offenen Castings vergeben. Zu Hause konnten die Spieler den Takt sogar in den Handflächen spüren. Im Caanoo steckte ein Vibrationsmotor."
         },
         "ja": {
-          "headline": "GamePark Holdings の最後の携帯ゲーム機",
-          "article": "Caanoo は 2010 年に登場し、韓国の GP2X および Wiz Linux ハンドヘルドの系譜を引き継ぎました。コミュニティに馴染みのあるアナログ スティック、タッチスクリーン、開発環境により、このコミュニティは独立系ゲームの新たな拠点となりました。しかし、市場は急速に変化しており、小規模メーカーは視聴者を維持するのに苦労していました。 Caanoo は GamePark Holdings の最後の携帯ゲーム機となり、自家製ポート、コミュニティ プロジェクト、自分のマシンを実験する自由によって定義された時代の特徴を保っていました。"
+          "headline": "ゲームの歌声がステージに",
+          "article": "2010年8月18日、ソウルで開かれたCaanooの発売記念イベントでは、来場者が賞品をかけて音楽ゲーム『Rhythmos』の腕を競った。やがて、さっきまで手元の小さなゲーム機から聞こえていた声の主たちが、ステージで歌い始めた。GamePark Holdingsはゲームの歌い手を公開オーディションで募っていた。家に帰ってからも、Caanooに内蔵された振動モーターのおかげで、手のひらに音楽のビートを感じることができた。"
         },
         "zh-CN": {
-          "headline": "GamePark Holdings 的最后一款掌机",
-          "article": "Caanoo 于 2010 年问世，延续了韩国 GP2X 和 Wiz 两款 Linux 掌机的传统。模拟摇杆、触摸屏和社群熟悉的开发环境，使它成为独立游戏的又一个家。市场很快发生变化，小厂商越来越难留住玩家。Caanoo 最终成为 GamePark Holdings 的最后一款游戏掌机，也留下了那个时代的印记：玩家自行移植游戏、合作开发项目，自由试验自己的机器。"
+          "headline": "游戏里的歌声登上舞台",
+          "article": "2010年8月18日，韩国首尔的 Caanoo 掌机发布会上，来宾可以参加音乐游戏《Rhythmos》的比赛，赢取奖品。不久，刚刚还在掌机里唱歌的几位歌手登台献唱。为了给这款游戏挑选歌手，GamePark Holdings 举办了公开选拔。回到家，玩家仍能用手掌感受音乐的节拍。Caanoo 机身里装着一枚振动马达。"
         }
-      }
+      },
+      "sourceLabels": [
+        "게임동아 · ‘더이상 명텐도는 없다’ GPH 새 도전 ‘카누’ 공개 · 2010-08-19",
+        "인벤 · 국산 휴대용 게임기 카누(CAANOO) 런칭 · 2010-08-18",
+        "뉴데일리 · “비트에 맞춰 신나는 음악게임 고고씽!” · 2011-03-29",
+        "ZDNet Korea · 국산 휴대용게임기 '카누' 공식 출시 · 2010-08-19",
+        "인벤, company release · 카누(CAANOO), 리듬게임 리드모스서 슈퍼스타K2 정윤돈 데뷔! · 2010-08-16",
+        "GPH Co., Ltd. · CAANOO User Manual",
+        "TGIGreeny Blog · [Retro] Review: GP2X Caanoo · 2011-05-09",
+        "인벤, GPH release · 지피에이치, 일주일 게임기 무료 대여 이벤트 실시 · 2011-03-15",
+        "Retroguru · Xump - The Final Run · 2021-05-22",
+        "아주경제 · 김석민과 결혼 임선영 누구? 걸그룹 퍼퓸 멤버 레아=솔로 티아 \"이름 3개\" · 2015-06-26"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The contest and the concert",
+          "Unboxing in Seoul",
+          "The beat in the player’s hands",
+          "Three rounds of auditions",
+          "Casting Rhythmos",
+          "From FunGP to the console",
+          "Driving with the stick",
+          "The trial and the SD card",
+          "Two ports of Xump",
+          "Tia’s former group"
+        ],
+        "ru": [
+          "Конкурс и концерт",
+          "Распаковка в Сеуле",
+          "Ритм в ладонях",
+          "Три тура прослушиваний",
+          "Выбор певцов для Rhythmos",
+          "Из FunGP на приставку",
+          "За рулём со стиком",
+          "Пробная неделя и карта SD",
+          "Два переноса Xump",
+          "Группа, в которой пела Тиа"
+        ],
+        "es": [
+          "El concurso y el concierto",
+          "Abrir la caja en Seúl",
+          "El ritmo en las manos",
+          "Tres rondas de audiciones",
+          "Las voces de Rhythmos",
+          "De FunGP a la consola",
+          "Al volante con la palanca",
+          "La prueba y la tarjeta SD",
+          "Dos adaptaciones de Xump",
+          "El antiguo grupo de Tia"
+        ],
+        "pt-BR": [
+          "A disputa e o show",
+          "Abrindo a caixa em Seul",
+          "O ritmo nas mãos",
+          "Três rodadas de audições",
+          "As vozes de Rhythmos",
+          "Da FunGP ao portátil",
+          "Pilotando com o analógico",
+          "O teste e o cartão SD",
+          "Duas adaptações de Xump",
+          "O antigo grupo de Tia"
+        ],
+        "fr": [
+          "Le concours et le concert",
+          "Déballage à Séoul",
+          "Le rythme au creux des mains",
+          "Trois séries d’auditions",
+          "Les voix de Rhythmos",
+          "De FunGP à la console",
+          "Conduire au stick",
+          "L’essai et la carte SD",
+          "Deux portages de Xump",
+          "L’ancien groupe de Tia"
+        ],
+        "de": [
+          "Wettbewerb und Konzert",
+          "Ausgepackt in Seoul",
+          "Der Takt in den Händen",
+          "Drei Castingrunden",
+          "Stimmen für Rhythmos",
+          "Von FunGP zum Handheld",
+          "Lenken mit dem Stick",
+          "Probewoche und SD-Karte",
+          "Zwei Umsetzungen von Xump",
+          "Tias frühere Gruppe"
+        ],
+        "ja": [
+          "ゲーム大会とライブ",
+          "ソウルで開封",
+          "手のひらに響くビート",
+          "3回のオーディション",
+          "『Rhythmos』の歌手選び",
+          "FunGPから本体へ",
+          "スティックでハンドル操作",
+          "お試しとSDカード",
+          "『Xump』の二つの移植版",
+          "Tiaが在籍したグループ"
+        ],
+        "zh-CN": [
+          "比赛和演唱会",
+          "首尔开箱现场",
+          "手中的节拍",
+          "三轮选拔",
+          "为《Rhythmos》选歌手",
+          "从 FunGP 到掌机",
+          "用摇杆开赛车",
+          "试用和 SD 卡",
+          "《Xump》的两个移植版",
+          "Tia 曾加入的组合"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "facts": [
+          1,
+          2,
+          6,
+          7
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4,
+              5,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Dinner upstairs",
+              "paragraphs": [
+                "GamePark fans were tearing the wrapping off their pre-orders as soon as they arrived at Baekam Art Hall. Inven’s Lee Dong-won spotted food laid out upstairs for the evening event. Downstairs were the machines. In the corridor guests could try a Caanoo and compete at Rhythmos before the doors opened to the auditorium.",
+                "Music director Choi Yong-won had helped pick the performers. About 400 people took part in three rounds of auditions, according to ZDNet Korea. Game director Eom Tae-seop wanted to give independent bands a way into a market dominated by idols. There was room for familiar voices too. Tia, formerly of the Korean group Perfume, sang at the show."
+              ]
+            },
+            "ru": {
+              "heading": "Пока наверху ждал ужин",
+              "paragraphs": [
+                "Поклонники GamePark, заказавшие приставку заранее, распаковывали свои покупки, едва добравшись до концертного зала «Пэгам». Корреспондент Inven Ли Дон Вон заметил, что для гостей вечернего праздника наверху накрыли столы. А внизу ждали приставки. Пока двери в зал не открылись, в коридоре можно было опробовать Caanoo и посостязаться в Rhythmos.",
+                "В отборе исполнителей участвовал музыкальный руководитель проекта Чхве Ён Вон. По сведениям ZDNet Korea, в трёх турах прослушиваний участвовали около четырёхсот человек. Руководитель разработки Ом Тхэ Соп хотел дать независимым группам шанс на рынке, где господствовали поп-идолы. Нашлось место и знакомым голосам. На презентации спела Тиа, бывшая участница корейской группы Perfume."
+              ]
+            },
+            "es": {
+              "heading": "La cena espera arriba",
+              "paragraphs": [
+                "Nada más llegar al Baekam Art Hall, los seguidores de GamePark abrían las cajas de las consolas que habían reservado. Lee Dong-won, de Inven, vio que en la planta de arriba habían preparado algo de comer para los invitados. Abajo estaban las consolas. Antes de que se abrieran las puertas del auditorio, en el pasillo ya se podía probar la Caanoo y competir en Rhythmos.",
+                "El director musical Choi Yong-won participó en la selección de los intérpretes. Según ZDNet Korea, unas cuatrocientas personas se presentaron a las tres rondas de audiciones. Eom Tae-seop, director del juego, quería dar cabida a las bandas independientes en un mercado dominado por los ídolos del pop. También hubo voces conocidas. Tia, antigua integrante del grupo coreano Perfume, cantó en la presentación."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O lanche no andar de cima",
+              "paragraphs": [
+                "Mal chegavam ao Baekam Art Hall, os fãs da GamePark já abriam as caixas dos aparelhos que haviam comprado na pré-venda. Lee Dong-won, do Inven, viu que no andar de cima havia um lanche para os convidados daquela noite. No andar de baixo estavam os portáteis. Antes de abrirem as portas do auditório, já dava para experimentar o Caanoo e disputar uma partida de Rhythmos no corredor.",
+                "O diretor musical Choi Yong-won ajudou a escolher os intérpretes. Segundo o ZDNet Korea, cerca de quatrocentas pessoas participaram das três rodadas de audições. O diretor do jogo, Eom Tae-seop, queria abrir espaço para bandas independentes num mercado dominado pelos ídolos do pop. Também houve vozes conhecidas. Tia, ex-integrante do grupo coreano Perfume, cantou no lançamento."
+              ]
+            },
+            "fr": {
+              "heading": "Le buffet à l’étage",
+              "paragraphs": [
+                "À peine arrivés au Baekam Art Hall, les fans de GamePark déballaient les consoles qu’ils avaient précommandées. Lee Dong-won, du site Inven, a repéré à l’étage le buffet dressé pour la soirée. Les consoles, elles, étaient en bas. En attendant l’ouverture des portes de la salle, on pouvait essayer une Caanoo et se mesurer aux autres sur Rhythmos dans le couloir.",
+                "Le directeur musical Choi Yong-won avait participé au choix des interprètes. Selon ZDNet Korea, les trois séries d’auditions ont réuni quelque quatre cents candidats. Eom Tae-seop, directeur du jeu, voulait faire une place aux groupes indépendants sur un marché dominé par les idoles de la pop. Il y avait aussi des voix connues. Tia, ancienne membre du groupe coréen Perfume, a chanté ce soir-là."
+              ]
+            },
+            "de": {
+              "heading": "Das Essen wartete oben",
+              "paragraphs": [
+                "Kaum in der Baekam Art Hall angekommen, packten GamePark-Fans die vorbestellten Geräte aus. Lee Dong-won von Inven sah im oberen Stockwerk einen Imbiss für die Abendgäste bereitstehen. Unten warteten die Handhelds. Noch bevor die Saaltüren aufgingen, konnte man auf dem Flur den Caanoo ausprobieren und in Rhythmos gegeneinander antreten.",
+                "Musikdirektor Choi Yong-won hatte die Interpreten mit ausgewählt. Laut ZDNet Korea nahmen rund vierhundert Bewerber an den drei Castingrunden teil. Eom Tae-seop, der die Entwicklung des Spiels leitete, wollte unabhängigen Bands auf einem von Popidolen beherrschten Markt eine Chance geben. Auch bekannte Stimmen waren zu hören. Tia, früher Mitglied der koreanischen Gruppe Perfume, sang an diesem Abend."
+              ]
+            },
+            "ja": {
+              "heading": "軽食は上の階に",
+              "paragraphs": [
+                "ペガムアートホールに着くなり、予約していた本体の箱を開けるGameParkのファンたち。Invenのイ・ドンウォン記者によると、夕方の催しとあって上の階には軽食も用意されていた。ゲーム機が並んだのは下の階だ。開場を待つ間にも、廊下でCaanooを試したり、『Rhythmos』の大会に参加したりできた。",
+                "出演者の選考に携わったのは音楽監督のチェ・ヨンウォン。ZDNet Koreaによると、3回のオーディションに約400人が参加した。ゲームディレクターのオム・テソプには、アイドルが主流の音楽市場でインディーズバンドにも出番を作りたいという思いがあった。すでに活躍していた歌手もいる。韓国のグループ、パフュームの元メンバーTiaも当日の舞台で歌った。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "楼上的晚餐",
+              "paragraphs": [
+                "GamePark 的爱好者一到首尔的 Baekam Art Hall，就拆开了自己预订的掌机。Inven 记者Lee Dong-won 看到，主办方为当晚的来宾在楼上备了点心。掌机则摆在楼下。趁着演出厅还没开门，大家可以在走廊里试用 Caanoo，再比一场《Rhythmos》。",
+                "音乐总监Choi Yong-won 参与了歌手选拔。据 ZDNet Korea 报道，三轮选拔共吸引了约四百人。游戏总监Eom Tae-seop 希望在偶像歌手占据主流的市场里，也给独立乐队一些机会。台上也有熟悉的面孔。韩国组合 Perfume 的前成员 Tia 当晚就登台演唱了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              6,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A thumb on the edge",
+              "paragraphs": [
+                "Where the Wiz had a directional pad, the Caanoo had an analogue stick. The reviewer at TGIGreeny could rest a thumb on top or nudge the stick from the side. That little bit of travel made it possible to steer a racing car in MAME with some precision. A plastic stylus slid into the back of the case.",
+                "Rhythmos used both the stick and the touch screen. Players could watch an animated music video, then tap along to anything from jazz to rock. The console pulsed in time with the music. Its settings offered three strengths of vibration and the option to switch it off."
+              ]
+            },
+            "ru": {
+              "heading": "Слегка подтолкнуть большим пальцем",
+              "paragraphs": [
+                "У предыдущей приставки Wiz слева была крестовина. На Caanoo её место занял аналоговый стик. Автор обзора в блоге TGIGreeny мог положить большой палец сверху или подталкивать стик сбоку. Даже небольшого хода хватало, чтобы точно вести гоночную машину в эмуляторе MAME. В паз на спинке корпуса убирался пластиковый стилус.",
+                "В Rhythmos пригодились и стик, и сенсорный экран. Можно было посмотреть рисованный клип, а потом выстукивать ритм под джаз или рок. Приставка дрожала в такт музыке. В настройках можно было выбрать одну из трёх степеней вибрации или вовсе её отключить."
+              ]
+            },
+            "es": {
+              "heading": "Un toque con el pulgar",
+              "paragraphs": [
+                "Donde la Wiz tenía la cruceta, la Caanoo llevaba una palanca analógica. El autor de la reseña de TGIGreeny podía apoyar el pulgar encima o empujarla de lado. Ese pequeño recorrido bastaba para llevar con precisión un coche de carreras en el emulador MAME. El lápiz de plástico se guardaba en la parte trasera de la carcasa.",
+                "Rhythmos aprovechaba tanto la palanca como la pantalla táctil. Se podía ver un videoclip de animación y luego marcar el ritmo de temas que iban del jazz al rock. La consola vibraba al compás de la música. El menú de ajustes permitía elegir entre tres intensidades o desactivar la vibración."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um toque de lado",
+              "paragraphs": [
+                "No lugar do direcional em cruz do Wiz, o Caanoo trazia uma alavanca analógica. O autor da análise do blog TGIGreeny podia apoiar o polegar em cima ou empurrar a alavanca de lado. O pequeno curso já bastava para guiar um carro de corrida com precisão no emulador MAME. Uma caneta de plástico se encaixava na parte de trás do aparelho.",
+                "Rhythmos usava tanto a alavanca como a tela de toque. Dava para assistir a um clipe de animação e depois marcar o compasso de músicas que iam do jazz ao rock. O console vibrava no ritmo da música. Nas configurações, era possível escolher entre três intensidades ou desligar a vibração."
+              ]
+            },
+            "fr": {
+              "heading": "Une poussée du pouce",
+              "paragraphs": [
+                "À la place de la croix directionnelle de la Wiz, la Caanoo avait un stick analogique. L’auteur du banc d’essai publié sur le blog TGIGreeny pouvait y poser le pouce ou le pousser par le côté. Sa faible course lui suffisait pour guider avec précision une voiture de course dans l’émulateur MAME. Un stylet en plastique se glissait au dos du boîtier.",
+                "Rhythmos faisait appel au stick et à l’écran tactile. On pouvait regarder un clip d’animation, puis marquer la mesure sur des airs allant du jazz au rock. La console vibrait en rythme. Un réglage permettait de choisir entre trois intensités ou de couper les vibrations."
+              ]
+            },
+            "de": {
+              "heading": "Ein Schubs mit dem Daumen",
+              "paragraphs": [
+                "Wo beim Wiz das Steuerkreuz saß, hatte der Caanoo einen Analogstick. Der Tester des Blogs TGIGreeny konnte den Daumen oben auflegen oder den Stick von der Seite schieben. Der kurze Weg reichte ihm, um im Emulator MAME einen Rennwagen präzise zu steuern. Auf der Rückseite des Gehäuses ließ sich ein Kunststoffstift verstauen.",
+                "Rhythmos nutzte sowohl den Stick als auch den Touchscreen. Man konnte sich ein animiertes Musikvideo ansehen und dann im Takt mitklopfen, zu Jazz ebenso wie zu Rock. Der Handheld vibrierte im Rhythmus der Musik. Im Menü ließ sich die Vibration in drei Stufen regeln oder ganz ausschalten."
+              ]
+            },
+            "ja": {
+              "heading": "親指で横から押す",
+              "paragraphs": [
+                "前の機種Wizで十字キーがあった位置に、Caanooではアナログスティックが付いた。ブログTGIGreenyのレビュアーは、親指を上に載せることも、横から押すこともできると書いている。わずかな傾きでも、エミュレーターのMAMEでレースカーのハンドルを細かく切れたという。プラスチック製のタッチペンは本体の背面に収まった。",
+                "『Rhythmos』ではスティックとタッチ画面の両方を使う。アニメーションの音楽ビデオを見てから、ジャズやロックなどの曲に合わせてリズムを刻む。拍子に合わせて本体も震えた。振動の強さは3段階から選べて、切ることもできた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "拇指从侧面轻轻一推",
+              "paragraphs": [
+                "上一款掌机 Wiz 安装十字方向键的地方，Caanoo 换上了模拟摇杆。博客 TGIGreeny 的评测者既可以把拇指搭在摇杆顶上，也可以从侧面推动它。摇杆行程虽短，用来在 MAME 模拟器里开赛车，转向却很精准。机身背面还有一道槽，用来收纳塑料触控笔。",
+                "《Rhythmos》里，摇杆和触摸屏都派得上用场。玩家可以先看一段动画音乐短片，再跟着爵士、摇滚等各种风格的曲子打拍子。机器也随节拍振动。设置里有三档振动强度可选，也可以把振动关掉。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              6
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The trip through the PC",
+              "paragraphs": [
+                "GamePark Holdings gave owners a place to get games by other players, the FunGP store, and offered tools to make their own. Following the manual meant plugging the Caanoo into a computer, registering its serial number and signing in to PC Manager. A transfer button sent the selected files to the handheld.",
+                "A wireless connection on the Caanoo itself took a separate USB adapter. The reviewer had a short route for games found on the web. Unzip the files to the right folder on an SD card and play straight from the card."
+              ]
+            },
+            "ru": {
+              "heading": "Через компьютер",
+              "paragraphs": [
+                "В магазине FunGP компания GamePark Holdings предлагала владельцам приставок игры, которые сделали другие игроки, и инструменты для разработки собственных. По инструкции полагалось подключить Caanoo к компьютеру, зарегистрировать её серийный номер и войти в программу PC Manager под своей учётной записью. Кнопка переноса отправляла выбранные файлы на приставку.",
+                "Чтобы выйти в беспроводную сеть с самой Caanoo, нужен был отдельный адаптер USB. Для игр, найденных в интернете, у обозревателя был короткий путь. Достаточно распаковать файлы в нужную папку на карте SD и играть прямо с неё."
+              ]
+            },
+            "es": {
+              "heading": "El paso por el ordenador",
+              "paragraphs": [
+                "En la tienda FunGP de GamePark Holdings se podían conseguir juegos creados por otros usuarios. La empresa también ofrecía herramientas para crear los propios. El manual indicaba que había que conectar la Caanoo al ordenador, registrar el número de serie e iniciar sesión en PC Manager. Bastaba con pulsar el botón de transferencia para enviar a la consola los archivos elegidos.",
+                "Para conectarse desde la propia Caanoo a una red inalámbrica hacía falta un adaptador USB aparte. El autor de la reseña tomaba un atajo con los juegos que encontraba en internet. Descomprimía los archivos en la carpeta correspondiente de una tarjeta SD y jugaba directamente desde ella."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A passagem pelo computador",
+              "paragraphs": [
+                "Na loja FunGP da GamePark Holdings, era possível baixar jogos feitos por outros usuários. A empresa também oferecia ferramentas para criar os próprios jogos. O manual orientava o dono a conectar o Caanoo ao computador, registrar o número de série e entrar no PC Manager com sua conta. Um clique no botão de transferência enviava os arquivos escolhidos ao portátil.",
+                "Para entrar em uma rede sem fio pelo próprio Caanoo era preciso comprar um adaptador USB à parte. O autor da análise tinha um atalho para os jogos que encontrava na internet. Bastava descompactar os arquivos na pasta certa de um cartão SD e jogar direto do cartão."
+              ]
+            },
+            "fr": {
+              "heading": "Un détour par le PC",
+              "paragraphs": [
+                "Sur sa boutique FunGP, GamePark Holdings proposait des jeux conçus par d’autres joueurs. L’entreprise fournissait aussi des outils pour créer les siens. D’après le manuel, il fallait brancher la Caanoo sur un ordinateur, enregistrer son numéro de série et se connecter à PC Manager. Un clic sur le bouton de transfert envoyait les fichiers choisis sur la console.",
+                "Pour accéder au réseau sans fil depuis la Caanoo elle-même, il fallait un adaptateur USB vendu séparément. L’auteur du banc d’essai avait un raccourci pour les jeux dénichés sur Internet. Il décompressait les fichiers dans le dossier voulu sur une carte SD et jouait directement depuis la carte."
+              ]
+            },
+            "de": {
+              "heading": "Der Weg über den PC",
+              "paragraphs": [
+                "Im FunGP-Shop von GamePark Holdings gab es Spiele anderer Nutzer. Das Unternehmen bot auch Werkzeuge an, um selbst welche zu entwickeln. Laut Anleitung sollte man den Caanoo an einen Computer anschließen, seine Seriennummer registrieren und sich im PC Manager anmelden. Ein Klick auf die Schaltfläche für die Übertragung schickte die ausgewählten Dateien an den Handheld.",
+                "Für den WLAN-Zugang am Caanoo selbst brauchte man einen separaten USB-Adapter. Für Spiele aus dem Internet kannte der Tester eine Abkürzung. Er entpackte die Dateien in den passenden Ordner auf einer SD-Karte und spielte direkt von der Karte."
+              ]
+            },
+            "ja": {
+              "heading": "パソコン経由で転送",
+              "paragraphs": [
+                "GamePark HoldingsのストアFunGPでは、ほかのユーザーが作ったゲームを入手できた。自分で作るための開発ツールも用意されていた。説明書の手順では、Caanooをパソコンにつなぎ、製造番号を登録してPC Managerにログインする。転送ボタンを押すと、選んだファイルが本体に送られた。",
+                "Caanoo本体から無線LANに接続するには、別売りのUSBアダプターが必要だった。先のレビュアーはネットで見つけたゲームをもっと手軽に楽しんでいた。SDカードの所定のフォルダーにファイルを展開し、そのままカードから起動したのだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "经过电脑这一站",
+              "paragraphs": [
+                "在 GamePark Holdings 的 FunGP 商店，玩家可以下载其他玩家制作的游戏。公司还提供工具，让人动手开发自己的游戏。按说明书的步骤，要先把 Caanoo 接到电脑上，注册机身序列号，再登录 PC Manager。点一下传输按钮，选好的文件就送到了掌机上。",
+                "要让 Caanoo 自己连上无线网络，还得另购 USB 无线网卡。对于在网上找到的游戏，那位评测者另有捷径。只要把文件解压到 SD 卡上相应的文件夹里，就能直接从卡上启动游戏。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A week on loan",
+              "paragraphs": [
+                "In March 2011 GPH offered the first hundred applicants in Korea a free week with the machine. They had to pay up front and send it back for a refund. Buyers were offered an SD card with ten games, including seven arcade classics and Rhythmos.",
+                "Years later there was still a reason to take out the card. In Retroguru’s 2014 puzzle Xump – The Final Run, a little robot clears tiles by walking on them. Stop briefly on a mine to disarm it. Retroguru lists two downloads marked 1.00, with a different name behind each. Scott Smith prepared the Caanoo version and Rodolphe Boixel the one for Wiz."
+              ]
+            },
+            "ru": {
+              "heading": "Приставка на неделю",
+              "paragraphs": [
+                "В марте 2011 года GPH предложила первым ста желающим в Корее бесплатно взять приставку на неделю. Сначала требовалось внести деньги. Их возвращали, когда участник отсылал приставку обратно. Покупателям обещали карту SD с десятью играми. В их число входили семь старых хитов игровых автоматов и Rhythmos.",
+                "Годы спустя нашёлся повод снова достать карту. В головоломке Xump – The Final Run, которую студия Retroguru выпустила в 2014 году, маленький робот убирает с поля плитки, ступая на них. Стоит ненадолго задержаться на мине, и она обезврежена. На сайте Retroguru у двух файлов для этих приставок один номер версии — 1.00. За каждым своё имя. Версию для Caanoo подготовил Скотт Смит, для Wiz — Родольф Буаксель."
+              ]
+            },
+            "es": {
+              "heading": "Una semana de préstamo",
+              "paragraphs": [
+                "En marzo de 2011 GPH ofreció a los primeros cien solicitantes en Corea una semana de prueba gratuita. Había que pagar por adelantado y devolver la consola para recuperar el dinero. A los compradores les ofrecían una tarjeta SD con diez juegos, entre ellos siete clásicos de los salones recreativos y Rhythmos.",
+                "Años después, otro juego invitaba a sacar de nuevo la tarjeta. En Xump – The Final Run, un rompecabezas de Retroguru de 2014, un pequeño robot elimina las baldosas al pisarlas. Si se queda un instante sobre una mina, la desactiva. Retroguru ofrece dos descargas con el mismo número de versión, 1.00. La de Caanoo la preparó Scott Smith y la de Wiz, Rodolphe Boixel."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma semana por empréstimo",
+              "paragraphs": [
+                "Em março de 2011, a GPH ofereceu aos primeiros cem inscritos na Coreia uma semana de teste grátis. Era preciso pagar adiantado e devolver o aparelho para receber o dinheiro de volta. Aos compradores a empresa oferecia um cartão SD com dez jogos, entre eles sete clássicos dos fliperamas e Rhythmos.",
+                "Anos depois, havia um novo motivo para tirar o cartão da gaveta. Em Xump – The Final Run, um quebra-cabeça de 2014 da Retroguru, um robozinho elimina os ladrilhos ao pisar neles. Se parar um instante sobre uma mina, ele a desarma. A Retroguru lista dois arquivos com o número de versão 1.00. Scott Smith fez a adaptação para o Caanoo e Rodolphe Boixel, para o Wiz."
+              ]
+            },
+            "fr": {
+              "heading": "Un prêt d’une semaine",
+              "paragraphs": [
+                "En mars 2011, en Corée, GPH a proposé aux cent premiers inscrits un essai gratuit de sept jours. Il fallait avancer l’argent et renvoyer la console pour se faire rembourser. Aux acheteurs, GPH offrait une carte SD contenant dix jeux, dont sept classiques de l’arcade et Rhythmos.",
+                "Quelques années plus tard, on avait une nouvelle raison de ressortir la carte. Dans Xump – The Final Run, jeu de réflexion de Retroguru sorti en 2014, un petit robot fait disparaître des dalles en marchant dessus. S’il s’arrête un instant sur une mine, il la désamorce. Retroguru propose deux téléchargements portant le numéro de version 1.00. Scott Smith a signé le portage sur Caanoo et Rodolphe Boixel celui sur Wiz."
+              ]
+            },
+            "de": {
+              "heading": "Für eine Woche ausgeliehen",
+              "paragraphs": [
+                "Im März 2011 bot GPH den ersten hundert Interessenten in Korea eine kostenlose Probewoche an. Sie mussten das Geld vorstrecken und bekamen es nach der Rücksendung zurück. Wer einen Caanoo kaufte, dem stellte GPH eine SD-Karte mit zehn Spielen in Aussicht, darunter sieben Spielhallenklassiker und Rhythmos.",
+                "Jahre später gab es wieder einen Grund, die Karte hervorzuholen. In Retrogurus Denkspiel Xump – The Final Run von 2014 lässt ein kleiner Roboter Bodenplatten verschwinden, indem er darüberläuft. Bleibt er kurz auf einer Mine stehen, entschärft er sie. Retroguru führt zwei Downloads mit der Versionsnummer 1.00. Scott Smith übernahm die Umsetzung für den Caanoo, Rodolphe Boixel die für den Wiz."
+              ]
+            },
+            "ja": {
+              "heading": "1週間のお試し",
+              "paragraphs": [
+                "2011年3月、GPHは韓国で先着100人に本体を1週間無料で貸し出すと告知した。代金を先に払い、本体を送り返すと返金される仕組みだ。購入者には、往年のアーケードゲーム7本と『Rhythmos』など、計10本を収めたSDカードを用意した。",
+                "数年後、またカードを取り出す機会がやってきた。Retroguruが2014年に発表したパズル『Xump – The Final Run』では、小さなロボットが床のタイルを踏んで消していく。地雷の上で少し待てば解除できる。Retroguruの配布ページにはバージョン1.00のファイルが2機種分並ぶ。Caanooへの移植を担当したのはScott Smith、WizはRodolphe Boixelだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "借回家玩一周",
+              "paragraphs": [
+                "2011年3月，GPH 宣布在韩国向最先报名的一百人免费出借掌机一周。参加者需要先付款，寄回机器后再收退款。购买掌机的顾客则有机会获赠一张装有十款游戏的 SD 卡，里面有七款经典街机游戏，还有《Rhythmos》。",
+                "几年后，又有理由把那张卡找出来了。Retroguru 在2014年推出了解谜游戏《Xump – The Final Run》。小机器人每踩过一块地砖，就能让它消失。遇到地雷，在上面稍停片刻就能拆除。Retroguru 下载页上，这两款掌机的文件都标着版本号 1.00，移植者却各有其人。Caanoo 版由 Scott Smith 负责，Wiz 版则出自 Rodolphe Boixel 之手。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "gnex",
