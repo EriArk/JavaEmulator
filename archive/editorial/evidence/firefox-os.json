@@ -1,0 +1,153 @@
+{
+  "id": "firefox-os",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://hacks.mozilla.org/2015/12/from-game-jam-to-mobile-and-firefox-os/",
+      "type": "developer",
+      "language": "en",
+      "date": "2015-12-04",
+      "by": "Belén Albeza / Mozilla Hacks",
+      "title": "From game jam to mobile and Firefox OS",
+      "locator": "Controls, play testing, hosted and packaged app, Local assets and Into the Firefox Marketplace",
+      "supports": "Metal vs Hipsters from desktop game jam to touch controls, Android browser tests, Xperia Z3 Compact, title screen and replay, endless waves, locally bundled Bangers font, manifest, ZIP file and Marketplace listing.",
+      "passages": [
+        "card",
+        "1.2",
+        "2.1",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://hacks.mozilla.org/2011/07/announcing-boot-to-gecko-b2g-booting-to-the-web/",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-07-27",
+      "by": "Robert Nyman / Mozilla Hacks",
+      "title": "Announcing Boot to Gecko (B2G) – Booting to the Web",
+      "locator": "The aim of B2G and Areas of work",
+      "supports": "Ambition for a standalone OS using web technologies for calls, messages and camera access.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://blog.mozilla.org/press/2012/07/mozilla-gains-global-support-for-a-firefox-mobile-os/",
+      "type": "primary",
+      "language": "en",
+      "date": "2012-07-02",
+      "by": "Mozilla",
+      "title": "Mozilla Gains Global Support For a Firefox Mobile OS",
+      "locator": "Opening and Telefónica Digital demonstration",
+      "supports": "Boot to Gecko connection, Firefox name, ZTE, games, dialler and messaging as HTML5 applications.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://blog.mozilla.org/en/mozilla/mozilla-and-partners-prepare-to-launch-first-firefox-os-smartphones/",
+      "type": "primary",
+      "language": "en",
+      "date": "2013-07-01",
+      "by": "Mozilla",
+      "title": "Mozilla and Partners Prepare to Launch First Firefox OS Smartphones!",
+      "locator": "Firefox OS Features and Firefox Marketplace",
+      "supports": "Adaptive search example with music and concert tickets, Poppit from EA in the Marketplace announcement.",
+      "passages": [
+        "1.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://blog.mozilla.org/futurereleases/2016/02/04/firefox-os-smartphones-and-2-6/",
+      "type": "primary",
+      "language": "en",
+      "date": "2016-02-04",
+      "by": "Ari Jaaksi / Mozilla",
+      "title": "Firefox OS Smartphones and 2.6",
+      "locator": "Opening three paragraphs",
+      "supports": "Planned end of Mozilla smartphone OS development with 2.6, continued TV use.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://comunidad.movistar.es/discussions/8/nace-el-primer-smartphone-con-sistema-operativo-firefoxos-por-69-euros-y-30-%E2%82%AC-de/1305738",
+      "type": "primary",
+      "language": "es",
+      "date": "2013-07-01",
+      "by": "Ramonet-Movistar / Comunidad Movistar",
+      "title": "Nace el primer smartphone con sistema operativo FirefoxOS, por 69 euros y 30 € de saldo en prepago",
+      "locator": "Operator moderator’s launch post, offer and search example",
+      "supports": "July 2 in Movistar shops, Spanish price, microSD and prepaid credit, touch display and rightward swipe. Same post calls the handset ZTE Firefox and ZTE Open Firefox.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.muycomputer.com/2013/07/05/zte-open-firefox-os/",
+      "type": "contemporary review",
+      "language": "es",
+      "date": "2013-07-05",
+      "by": "Rodolfo de Juana / MuyComputer",
+      "title": "ZTE Open Firefox OS, análisis",
+      "locator": "Ficha técnica and ¿Demasiado limitado?",
+      "supports": "Exact model, 3.5-inch 320 × 480, RAM, price and credit, reviewer’s repeated swipes and slow folders.",
+      "passages": [
+        "facts",
+        "4.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.zte.com.cn/china/about/magazine/zte-technologies/2013/9/cn_966/405782.html",
+      "type": "primary",
+      "language": "zh",
+      "date": "2013-09-01",
+      "by": "中兴通讯",
+      "title": "新闻资讯",
+      "locator": "中兴通讯Firefox OS手机抢滩南美市场",
+      "supports": "ZTE’s account of July Spain sales and August 2 introduction with Movistar in Caracas.",
+      "passages": [
+        "facts",
+        "4.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.zte.com.cn/content/dam/zte-site/res-www-zte-com-cn/mediares/magazine/publication/tech_en/pdf/201305.pdf#page=4",
+      "type": "primary",
+      "language": "en",
+      "date": "2013-08-12",
+      "by": "ZTE",
+      "title": "ZTE to Sell ZTE Open Firefox OS Phone on eBay",
+      "locator": "ZTE Technologies, October 2013, ZTE News p. 3, Shenzhen dateline August 12",
+      "supports": "Unlocked orange edition for eBay US and UK, announced prices.",
+      "passages": [
+        "facts",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Albeza first checked touch controls on Android, then ran a hosted game in the Firefox OS simulator and a packaged build on an Xperia Z3 Compact. This is a platform example from 2015, not a claim that the game ran on a 2013 ZTE Open. No claim that the search example was a purchase or that every regional store listed identical games.",
+    "July 1 is the announcement, July 2 the date Movistar gave for its shops. The orange finish in the illustration is documented separately in the eBay offer. No geographic provenance assigned to the pictured unit. The handset reviewer reports his own experience. Mozilla’s 2016 plan does not date the closing of the Marketplace."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

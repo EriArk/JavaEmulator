@@ -1,0 +1,160 @@
+{
+  "id": "bbk",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.ifanr.com/1315746",
+      "type": "interview",
+      "language": "zh-CN",
+      "date": "2020-03-09",
+      "by": "L4ughing / 游戏研究社, authorised reprint at 爱范儿",
+      "title": "17 年前，在电子词典上做《伏魔记》的开发者",
+      "locator": "Interviews with 通宵虫 and 南方小鬼 in Guangdong, sections 2–5, especially the June 1 release",
+      "supports": "School and BBK background, A100 and earlier games, two-page outline, July 2003 roles, monochrome artwork, April demo, hidden 钨龙剑, forum figures versus shops, BBKRPG, strategy game and subsequent educational focus.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2",
+        "2.1",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://post.smzdm.com/p/agwg69md/",
+      "type": "secondary",
+      "language": "zh-CN",
+      "date": "2025-05-18",
+      "by": "穷玩数码社 / 什么值得买",
+      "title": "步步高电子词典里的青春密码",
+      "locator": "Owner’s recollection and model list",
+      "supports": "Identifies 4980, 4988 and A100 as part of A-series. Serial cable and PC Link tool, gaming at school and strategy title.",
+      "passages": [
+        "facts",
+        "1.1",
+        "3.1",
+        "3.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://github.com/AloysHF/BBKEmu/blob/f478c3d829059ef6d3c27c812da4abf5826abe1b/README.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "AloysHF / BBKEmu",
+      "title": "BBK Electronic Dictionary Game Emulator",
+      "locator": "Features, ROM layout, supported models at f478c3d8",
+      "supports": "A4980 and A4988, GAM program files, separate system and font images, reconstructed monochrome 159 × 96 frame.",
+      "passages": [
+        "card",
+        "facts",
+        "2.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://github.com/AloysHF/BBKEmu/blob/f478c3d829059ef6d3c27c812da4abf5826abe1b/docs/GAME-COMPATIBILITY.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "AloysHF / BBKEmu",
+      "title": "Game compatibility",
+      "locator": "Rows 4, 10–13 and following at f478c3d8",
+      "supports": "Separate GAM listings for 伏魔记, its sound edition, later variants and 三国霸业. Used for identification only.",
+      "passages": [
+        "card",
+        "3.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.gcores.com/articles/116599",
+      "type": "secondary",
+      "language": "zh-CN",
+      "date": "2019-12-03",
+      "by": "悠闲国王子 / 机核",
+      "title": "回忆《英雄坛说》与《魔塔》 – 你还记得那些在电子词典上运行的游戏吗？",
+      "locator": "步步高 sections on 伏魔记, 魔塔 and 三国霸业",
+      "supports": "Liu Qingfeng of Sanqing Mountain, encounters in 愚人居 with named creators, 虫子卡片 exchange and spell, range of games.",
+      "passages": [
+        "2.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://news.sohu.com/20041229/n223689652.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2004-12-29",
+      "by": "周斌 / 大河报, via 搜狐新闻",
+      "title": "电子词典删繁就简遭质疑 繁笔字减笔画误导学生",
+      "locator": "Kaifeng report, Jin family and written reply from the inspection centre",
+      "supports": "Langwen 4988 purchased 6 November 2004. 5 December essay, differing top part of 鼻, seven pages of comparisons, 15 × 16 character matrix, centre and family differ on extent.",
+      "passages": [
+        "facts",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://detail.zol.com.cn/180/179888/param.shtml",
+      "type": "collection",
+      "language": "zh-CN",
+      "date": null,
+      "by": "中关村在线 ZOL",
+      "title": "步步高课程王4988参数",
+      "locator": "主要参数, 功能参数, 其他参数 and 包装清单",
+      "supports": "Course King 4988, two Longman dictionaries and Modern Chinese Dictionary, 2 MB, serial port, AAA, cable and disc.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.sohu.com/a/253849175_254916",
+      "type": "contemporary review",
+      "language": "zh-CN",
+      "date": "2018-09-14",
+      "by": "竖锯评测 / 搜狐",
+      "title": "当年很火的电子产品！一款“伏魔记”让多少学生沉迷",
+      "locator": "4988 keyboard, transfer socket, Fu Mo Ji and storage",
+      "supports": "Folding form, 4988 recollection, pin-style port, 2 MB for downloaded files and game experience.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://chaoya.ng/p/electronic-dictionaries",
+      "type": "secondary",
+      "language": "en",
+      "date": "2022-04-06",
+      "by": "Jesse Young and Chaoyang Trap",
+      "title": "S02 Episode 9 – China Dreams of Electric Words",
+      "locator": "The story of electronic dictionaries in China, BBK and its successors",
+      "supports": "Bubugao and school market, broad shift toward reading devices, BBK’s role-playing titles.",
+      "passages": [
+        "1.1",
+        "3.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The display figure is the reconstructed 159 × 96 monochrome game frame, not an independently measured panel specification. No manufacturer release date or sales totals verified. The 2004 document establishes a purchase, not a launch. Chinese sources variously style 4988 as 朗文 or 课程王. The matching number is used without conflating specific firmware revisions. 4980 technical PDF unavailable, so no 4980-only details inferred for the illustrated 4988. Creator names are handles. Download figures are recollections, not customer counts. The original GAM and later derivatives remain separate. No commercial packages or device tests used. The disputed component refers to glyph display, not a different character encoding."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

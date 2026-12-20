@@ -1,0 +1,153 @@
+{
+  "id": "vsmile",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://mombuzztest.wordpress.com/2009/05/11/win-v-smile-cyber-pocket/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-05-11",
+      "by": "The Mom Buzz",
+      "title": "WIN: V.Smile Cyber Pocket",
+      "locator": "Touch Pad vs Touch Screen, Big Screen and Games",
+      "supports": "Parent and three-year-old mistaking the display for pen input, cable during naps, Zayzoo cartridge. Personal account in a giveaway post.",
+      "passages": [
+        "card",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.vtechkids.com/assets/data/products/%7B0F8C2851-C1C5-4B47-A43D-978BDDBE62C8%7D/manuals/V.Smile%20Cyber%20Pocket.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "2008",
+      "by": "VTech",
+      "title": "V.Smile Cyber Pocket Learning System User’s Manual",
+      "locator": "91-002238-019-000, pp. 2–3 and 6",
+      "supports": "Screen, writing pad, reversible controls, TV indicator, microphone restriction, cartridge and AV cable. Imprint year.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.vtech.com/en/press_release/2008/vtech-launches-2008-product-line-with-focus-on-high-tech-creativity-and-motion-activated-play/",
+      "type": "primary",
+      "language": "en",
+      "date": "2008-02-14",
+      "by": "VTech Electronics North America",
+      "title": "VTech Launches 2008 Product Line with Focus on High-Tech Creativity and Motion-Activated Play",
+      "locator": "V.Smile Cyber Pocket announcement",
+      "supports": "US autumn plan, estimated price, folding screen, uninterrupted TV disconnection claim and Smartridge compatibility.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.vtech.com/tc/press_release/2008/%E5%81%89%E6%98%93%E9%81%94%E5%85%AC%E5%B8%83%E4%BA%8C%E9%9B%B6%E9%9B%B6%E5%85%AB%E8%B2%A1%E6%94%BF%E5%B9%B4%E5%BA%A6%E5%85%A8%E5%B9%B4%E6%A5%AD%E7%B8%BE/",
+      "type": "primary",
+      "language": "zh",
+      "date": "2008-07-03",
+      "by": "偉易達集團",
+      "title": "偉易達公布二零零八財政年度全年業績",
+      "locator": "電子學習產品",
+      "supports": "Slowdown, V.Smile share of electronic learning sales, existing Pocket model, new systems and compatibility.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.vtech.com/sc/press_release/2006/vtech-announces-fy2006-annual-results-3/",
+      "type": "primary",
+      "language": "zh",
+      "date": "2006-06-21",
+      "by": "伟易达集团",
+      "title": "伟易达公布二零零六财政年度全年业绩",
+      "locator": "电子学习产品",
+      "supports": "Introduction of the earlier V.Smile Pocket in 2005.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://cataloguejouets.com/auchan-france-noel-2008/catalogue-auchan-france-noel-2008.pdf#page=58",
+      "type": "primary",
+      "language": "fr",
+      "date": "2008-10-30",
+      "by": "Auchan France / Catalogue Jouets",
+      "title": "Au royaume des jouets",
+      "locator": "Front cover and PDF p. 58, Les consoles éducatives, upper left",
+      "supports": "French offer 30 October to 6 December, Shrek and Cinderella packages, total price including eco fee and before offers.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.vtechkids.com/assets/data/products/%7B69FD4880-DBDE-4C90-BBB6-E79E5FBC354F%7D/manuals/80-092340%20-%20V.Smile%20Thomas%20%26%20Friends%20Engines%20Working%20Together.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "2008",
+      "by": "VTech",
+      "title": "Thomas & Friends: Engines Working Together",
+      "locator": "80-092340, pp. 3–5 and 9–10",
+      "supports": "Single-player limitation, Bertie, three stations, pen question, shortcut and gold coin thresholds. Cover copyright year.",
+      "passages": [
+        "3.1",
+        "3.2",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.vtechkids.com/assets/data/products/%7BDAB2A137-2ACC-4D35-8B2A-B818CCCFA5D2%7D/manuals/V.Link.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "VTech",
+      "title": "V.Smile V.Link User’s Manual",
+      "locator": "91-002319-004-000 (US), Product Features and How to Upload Scores",
+      "supports": "Cable-free transfer via slider with different connectors, PC program, browser and bonus games.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2009/0703/ltn20090703667_c.pdf",
+      "type": "primary",
+      "language": "zh",
+      "date": "2009-07-03",
+      "by": "偉易達集團 / 香港交易所",
+      "title": "2009 年報",
+      "locator": "業務回顧 – 電子學習產品, p. 13 and 大事摘要, p. 20",
+      "supports": "The product in the 2008 range and the dates of German and US awards. HKEX filing date.",
+      "passages": [
+        "facts"
+      ]
+    }
+  ],
+  "limits": [
+    "The French advertisement confirms a 2008 retail offer, not a global first sale day. US price is an estimate. Age labels, games and bundles vary. Revenue shares describe the entire V.Smile range, not the Cyber Pocket. Display resolution in the giveaway post is not confirmed by the hardware manual.",
+    "Thomas is the 2008 pen and V.Link edition. Its curriculum table and movement rules document counting despite a stray Colors label. The handwriting example illustrates a pen-equipped controller. No family is said to have tested that edition. V.Link is a historical workflow, with no claim that its former website still functions."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

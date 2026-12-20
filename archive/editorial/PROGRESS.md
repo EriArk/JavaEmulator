@@ -113,3 +113,7 @@ A beat sent by email, two siblings waiting for a turn at Wheel of Fortune, the p
 ## 2026-12-20 · 11:06 UTC · From a piece of graph paper to a two-kilometre race
 
 Two walks, twelve stops and all ten languages. Design for an 84 × 48 screen, solve a game of sticks, compare three frog crossings and trace the two versions of Radical Racing. Five pinned references for the tiny games add version-specific evidence without changing the exhibit links. The manuscripts and saved route IDs remain in sync. Source checks passed, deployment is pending.
+
+## 2026-12-20 · 11:07 UTC · School bags, a pen and the first Lumia
+
+Two Chinese dictionaries, V.Smile Cyber Pocket, Firefox OS and Windows Phone 7 are reviewed in all ten reading languages. A Taiwanese report and a mainland owner place the NC1020 in 2001, ahead of a spring 2002 advertisement. The BBK game frame is a reconstruction. The Windows Phone demonstration predates the Lumia 800. Verified source records only.

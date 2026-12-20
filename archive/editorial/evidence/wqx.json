@@ -1,0 +1,173 @@
+{
+  "id": "wqx",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://ad4.sina.com.cn/ads/ggv/ggv-0330index.htm",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2002",
+      "by": "Golden Global View / 新浪",
+      "title": "文曲星和你相约在春季，惊喜多多等你来",
+      "locator": "NC1020 price and features, Beijing and Lanzhou itineraries",
+      "supports": "598 yuan, infrared, charging and downloads. March–April 2002 weekend campus demonstrations in Beijing with free loading. Lanzhou essay competition and discount models.",
+      "passages": [
+        "card"
+      ]
+    },
+    {
+      "url": "https://post.smzdm.com/p/48048/",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2013-10-27",
+      "by": "户外大叔MrFang / 什么值得买",
+      "title": "【怀旧族】你还记得文曲星吗？",
+      "locator": "Article and photographs, model introduction through regional variations, date and author in article metadata",
+      "supports": "Two 2001 NC1020 purchases at a staff discount, English and games, Ping’an, own name, classmate and lost experience, infrared contacts and text messages, separate NC1020N, GVBasic, program limits.",
+      "passages": [
+        "card",
+        "facts",
+        "3.1",
+        "3.2",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.jiemian.com/article/1144843.html",
+      "type": "interview",
+      "language": "zh-CN",
+      "date": "2017-03-02",
+      "by": "楚云帆 / 游研社 via 界面新闻",
+      "title": "文曲星和它的游戏时代",
+      "locator": "文曲星电子词典简史, 从GVBasic到LAVA, 《英雄坛说》和文曲星游戏 and retrospective interviews with 电脑蛙蛙 and LEE",
+      "supports": "Beijing office and CC100, pricing, CC800 in July 2000 and GVBasic tools. Assembly game on PC1000 and CC800, Xia Ke Xing influence, characters, morality, Gold features distinct from Platinum. Market changes.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2",
+        "2.1",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://tech.sina.com.cn/it2/2003-03-14/1809171764.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2003-03-14",
+      "by": "新浪科技",
+      "title": "“文曲星”倾力服务：提倡“快乐消费”",
+      "locator": "Company profile, distribution and service network",
+      "supports": "Taiwan group and Beijing subsidiary, more than 5,000 Wenquxing retail points as described in company-friendly report.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.gv.com.tw/invdoc/p02/YR109.pdf",
+      "type": "primary",
+      "language": "zh-TW",
+      "date": "2021-05-10",
+      "by": "遠見科技股份有限公司",
+      "title": "109年度年報",
+      "locator": "Cover and printed pp. 2, 79 (PDF pages 1, 6 and 83)",
+      "supports": "Global View’s group chart gives the English name Beijing Golden Global View, ownership and group relationship. Policy for 2021 includes brand licensing for Wenquxing.",
+      "passages": [
+        "facts",
+        "1.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.ectimes.org.tw/2001/08/%E9%9B%BB%E8%85%A6%E9%80%A3%E7%B7%9A%EF%BC%9A%E9%9B%BB%E5%AD%90%E5%AD%97%E5%85%B8%E5%8F%83%E4%B8%80%E8%85%B3%EF%BC%81/",
+      "type": "contemporary report",
+      "language": "zh-TW",
+      "date": "2001-08-30",
+      "by": "劉丁己 / 電子商務時報",
+      "title": "電腦連線：電子字典參一腳！",
+      "locator": "Opening and second paragraph",
+      "supports": "Contemporary Taiwanese NC1020 launch coverage under the 哈電族 brand, with infrared contact and message transfer. Used to corroborate the year and context only.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://tech.sina.com.cn/other/2003-02-12/1629165018.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2003-02-12",
+      "by": "新浪科技",
+      "title": "2003年2月市场主流掌上电脑价格行情",
+      "locator": "文曲星NC1020 row between PC1010 and 新东方2008",
+      "supports": "490 yuan, 160 × 80 LCD, 55 keys, 512K flash and rechargeable nickel-metal hydride supply.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.emsky.net/bbs/forum.php?mod=viewthread&tid=5148",
+      "type": "technical reconstruction",
+      "language": "zh-CN",
+      "date": "2005-05-10",
+      "by": "monkeycz, reposted by niewuhen / 易码技术论坛",
+      "title": "文曲星NC1020的文件系统结构",
+      "locator": "Original author’s preface, sections 1 and 2 on clusters and indexing",
+      "supports": "2001 development, 512K flash. BASIC programs and native BIN executables. Reconstructed 4K allocation unit.",
+      "passages": [
+        "facts",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://github.com/Wang-Yue/NC1020/blob/7b3e6342f3f65d5defdf565a8c80f18907b7f0ff/README.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "Wang-Yue / NC1020",
+      "title": "NC1020",
+      "locator": "First start, saves and tips at 7b3e6342",
+      "supports": "Identifies 黄金英雄坛说 and the in-game file GMUDSAVEFILE in reconstructed flash, distinct from state snapshots.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://github.com/AloysHF/WQXEmu/blob/285211bb4fe1e9a23e16c49d06151012c7de7628/README.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "AloysHF / WQXEmu",
+      "title": "WQXEmu",
+      "locator": "Model list, LCD and system files at 285211bb",
+      "supports": "NC1020 LCD resolution, separate ROM and NOR flash, distinct models.",
+      "passages": [
+        "facts",
+        "5.1"
+      ]
+    }
+  ],
+  "limits": [
+    "Year revised to 2001. A mainland owner explicitly recalls buying that year and monkeycz dates development to 2001. A Taiwanese report documents the same number that August under a different mark. The first mainland day of sale and regional firmware equivalence are unconfirmed. Spring 2002 was an advertising campaign. The 2003 outlet count covers the whole brand and is a reported figure, not model sales. Contemporary 512K is backed by the owner and programmer. Do not equate it with the size of a later emulation file or the NC1020N. No evidence of exactly which applications shipped on every unit. Golden Heroes is the exhibit’s English short name for 黄金英雄坛说, not an official Western release. Gold features kept separate from the initial game, 白金英雄坛说, PC ports and later amateur adaptations. The classmate account is personal testimony. No claim of current services, full emulation or a hardware test."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

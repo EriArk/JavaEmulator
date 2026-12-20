@@ -1,0 +1,195 @@
+{
+  "id": "wp7",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://news.microsoft.com/speeches/steve-ballmer-and-joe-belfiore-windows-phone-7-press-conference/",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-10-11",
+      "by": "Joe Belfiore / Microsoft",
+      "title": "Steve Ballmer and Joe Belfiore: Windows Phone 7 Press Conference",
+      "locator": "Start screen, Games hub and final minutes of the demonstration",
+      "supports": "Live tiles, two backgammon invitations, earring in Xbox Live Extras, EA announcement and the reluctant Sim. Belfiore links the demo to achievement points.",
+      "passages": [
+        "card",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://news.microsoft.com/source/2010/08/16/with-xbox-live-and-a-blockbuster-title-lineup-windows-phone-7-marks-a-new-era-in-mobile-gaming/",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-08-16",
+      "by": "Microsoft",
+      "title": "With Xbox LIVE and a Blockbuster Title Lineup, Windows Phone 7 Marks a New Era in Mobile Gaming",
+      "locator": "Games hub and Achievements. Page dated August 16, Cologne dateline August 17",
+      "supports": "Shared Xbox 360 and Windows Phone Gamerscore, friends, Xbox Live selection, trials, turn-based multiplayer.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2011/11/18/xbox-gaming-on-the-nokia-lumia-range/",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-11-18",
+      "by": "Nokia / Microsoft Devices Blog",
+      "title": "Xbox gaming on the Nokia Lumia range",
+      "locator": "Opening, accounts, games for Mango",
+      "supports": "Windows Phone 7.5 on the Lumia 800, no console needed to join, account, friends and Marketplace.",
+      "passages": [
+        "facts",
+        "1.2",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.gamedeveloper.com/game-platforms/interview-details-on-xbox-live-for-windows-phone-7",
+      "type": "interview",
+      "language": "en",
+      "date": "2010-08-17",
+      "by": "Christian Nutt / Gamasutra, now Game Developer",
+      "title": "Interview: Details On Xbox Live For Windows Phone 7",
+      "locator": "Kevin Unangst on Xbox Live publishing and XNA, Rocket Riot demonstration",
+      "supports": "Selection, prices, scheduling, demos and code sharing with the console game.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://blogs.microsoft.com/blog/2010/03/09/game-developers-have-a-great-opportunity-with-windows-phone-7-series/",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-03-09",
+      "by": "Microsoft News Center Staff",
+      "title": "Game Developers Have a Great Opportunity with Windows Phone 7 Series",
+      "locator": "The game hub and XNA Game Studio 4.0",
+      "supports": "Marketplace purchases in Games and what code could be reused across platforms.",
+      "passages": [
+        "1.1",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.shacknews.com/article/66377/windows-phone-7-launches-today",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2010-11-08",
+      "by": "Brian Leahy / Shacknews",
+      "title": "Windows Phone 7 Launches Today in North America with Xbox Live Support",
+      "locator": "Launch report, introduction and list of games",
+      "supports": "North American release and AT&T offer of ilomilo at no charge.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2012/01/28/six-sided-gaming-with-ilomilo-and-nokia-lumia/",
+      "type": "primary",
+      "language": "en",
+      "date": "2012-01-28",
+      "by": "Nokia / Microsoft Devices Blog",
+      "title": "Six-sided gaming with ilomilo and Nokia Lumia",
+      "locator": "Lumia 710 and 800 recommendation",
+      "supports": "UK and US prices, movement arrows, switch, park, gaps, red carpets, achievements in Xbox Live profile.",
+      "passages": [
+        "3.1",
+        "3.2",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.com/ilomilo/review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2011-01-07",
+      "by": "Will Wilson / Pocket Gamer",
+      "title": "ilomilo Review",
+      "locator": "Windows Phone version, Let’s get together and Block rockers",
+      "supports": "Southend Interactive puzzle, characters cannot jump, cubes and quarter turns, hidden Safkas.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2011/10/26/nokia-lumia-800-preview/",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-10-26",
+      "by": "Nokia / Microsoft Devices Blog",
+      "title": "Nokia Lumia 800 Preview",
+      "locator": "Nokia World announcement, Hardware & Features",
+      "supports": "Presentation of Lumia 800 and 710, through-coloured shell, curved 3.7-inch display.",
+      "passages": [
+        "facts",
+        "4.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://muropaketti.com/mobiili/testissa-nokia-lumia-800/",
+      "type": "contemporary review",
+      "language": "fi",
+      "date": "2012-01-12",
+      "by": "Juha Kokkonen / Muropaketti",
+      "title": "Testissä Nokia Lumia 800",
+      "locator": "Opening, design, display and SIM tray",
+      "supports": "Release schedule, review unit through an importer, polycarbonate machined from a block, front assembly, curved glass, AMOLED, resolution, no removable back, top tray.",
+      "passages": [
+        "facts",
+        "4.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://yle.fi/a/3-5296705",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2012-02-01",
+      "by": "Yle",
+      "title": "Lumia goes on sale in Finland",
+      "locator": "Launch report, updated June 9",
+      "supports": "November 2011 release elsewhere in Europe, Helsinki shops at midnight on February 1 and longest reported waits.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://news.cision.com/fi/elisa--g/r/elisa-aloittaa-nokia-lumia-800--alypuhelimen-ennakkovaraukset-tanaan%2Cc9206001",
+      "type": "primary",
+      "language": "fi",
+      "date": "2012-01-11",
+      "by": "Elisa Oyj / Cision",
+      "title": "Elisa aloittaa Nokia LUMIA 800 -älypuhelimen ennakkovaraukset tänään",
+      "locator": "Opening and Hinta Elisa Shopiteissa",
+      "supports": "Elisa’s own retail price in the preorder announcement, including tax.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The launch presentation concerned the platform a year before Nokia introduced this model. Its Sim anecdote does not identify a retail build or suggest the repair itself earned an achievement. Selection and trials describe Microsoft’s Xbox Live programme at launch. The code reuse demonstration does not imply Xbox 360 binaries or saved games were interchangeable.",
+    "The AT&T offer concerns the 2010 US rollout on different phones. Nokia’s January 2012 list price is for the UK, not an observation of what Finnish users paid for the game. Kokkonen reports earlier private imports, so February 1 is the official Finnish rollout, not the first unit in the country. Eight hours is Yle’s upper figure for some customers."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
