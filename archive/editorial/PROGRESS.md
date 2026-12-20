@@ -81,3 +81,7 @@ Trace MicroRace’s petrol consumption in source, distinguish two SnowFish trial
 ## 2026-12-20 · 10:15 UTC · A second chance in Space Destroyer
 
 The January 2019 change to Space Destroyer explains its three lives and the ship’s new freedom of movement. Memory and Space Destroyer match both the checksums and the cited Microsoft source blocks. Other records distinguish evidence for MRP on the E329, Sharp’s MessagePad hardware, and the experience of a single Tamagotchi owner. Ten editions each, source checks only.
+
+## 2026-12-20 · 10:18 UTC · Staged web export from 58ac52f0
+
+Edition 4203e155d5463e68 matched all 90 exhibit records on import, with 44 revised records, 214 chapters, 536 reference entries and six revised stops. The two extra website editions each contain the revised exhibits and first finished route. In Chromium, the NEC journey passed in ten languages at widths from 320 to 1360 px. Private evidence first44-import.log and per-language captures in first44. This is the local staging site. Remaining material still includes the older copy.

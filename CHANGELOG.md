@@ -28,8 +28,11 @@ Arabic and Hebrew web texts. A second group of work through 25e68a8a
 brings the total to 24 exhibits in ten languages. A Polish handset test
 documents what the trials on the 6600 cost to unlock. The Caanoo article
 traces a week-long loan offer in Korea. Gamebuino follows two players
-who both defend the left edge of the screen. These checks do not cover
-the production site.
+who both defend the left edge of the screen. Through 58ac52f0 the
+collection has 44 revised exhibits. The Space Destroyer entry compares the
+single-hit program of June 2018 with the three lives in the Archive. The
+staged website passed ten browser journeys through tour 07. These checks
+do not cover the production site or a new APK.
 
 ## 2026-12-19 — Save controls from the editor
 

@@ -26,8 +26,11 @@ and references by ID. Android and the website can import the same
 [edition](../tools/archive/museum_edition.py). The private emulator build at
 3653eccc contained six revised records and tour 07. The emulator journey
 through the NEC exhibit and back passed in all eight app languages.
-At 25e68a8a the source included 24 rewritten exhibits with 298 reference
-entries and one six-stop tour. The eight app languages and two additional
+At 58ac52f0 the source included 44 rewritten exhibits with 214 chapters,
+536 reference entries and one six-stop tour. A staged export matched
+the source edition in all 90 records, including those still awaiting revision.
+A browser followed the NEC route in ten languages from a 320-pixel phone
+view up to a desktop view. The eight app languages and two additional
 website languages (Arabic, Hebrew) share the same paragraph references.
 The [inventory](../archive/editorial/review.tsv) tracks subsequent groups.
 The full collection and web deployment are pending. See the
