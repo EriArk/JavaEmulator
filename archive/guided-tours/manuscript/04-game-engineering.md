@@ -110,32 +110,38 @@ To get a monkey in a ball down a slope in Sega’s Super Monkey Ball, you tilted
 ## 22 — Искусство неудобного управления / The art of awkward controls
 **Route:** java-me → psion3 → newton → palm-os → n-gage → playdate
 
-### 1. java-me — Клавиши 2, 4, 6, 8 / Keys 2, 4, 6, 8
-Цифровая клавиатура становилась импровизированным игровым контроллером. Некоторые авторы использовали четыре направления вокруг пятёрки, другие — отдельный джойстик. Чёткий выбор действий был важнее сложных комбинаций.
-A numeric keypad became an improvised game controller. Some authors used four directions around the five key; others relied on a separate joystick. Clearly chosen actions mattered more than elaborate combinations.
+### 1. java-me — Куда ведёт двойка? / Which way is 2?
+Найдите пятёрку на телефонной клавиатуре. Цифры 2, 4, 6 и 8 вокруг неё образуют крест. В документации Java для телефонов с MIDP 2.0 есть пример, как его использовать. Нажимаете двойку, а игра получает команду «вверх». На другом телефоне ту же команду могла послать стрелка. Запомните двойку.
+Find the 5 on a phone keypad. The 2, 4, 6 and 8 around it make a little cross. Java’s MIDP 2.0 manual suggests a way to use it. Press 2 and the game gets the message “up”. On another phone an arrow key might send the same message. Keep an eye on that 2.
 **Play:** a local keypad game; compare directional keys with a physical controller mapping.
+**Evidence:** tour-22:1 java-me:7
 
-### 2. psion3 — Целая клавиатура в ладонях / A full keyboard in your hands
-Складной Psion давал доступ к множеству клавиш, но они не были расположены как кнопки геймпада. Для текстовых приключений это преимущество, для быстрого действия — не всегда. Форма устройства подсказывает жанр.
-A folding Psion provided many keys, but they were not laid out like gamepad buttons. This benefits text adventures, not always fast action. A device's shape suggests suitable genres.
+### 2. psion3 — Кого впустит Esc / Esc lets them in
+В стратегии Дамиана Уокера Barbarians у вас под руками клавиатура Psion Series 3, а под защитой двенадцать городов. Найдите город стрелками и нажмите Enter, чтобы узнать численность гарнизона. Пробел нужен для перемещения войск. А перед нажатием Esc подумайте. Вы закончите ход и дадите варварам возможность наступать.
+In Damian Walker’s Barbarians you have a Psion Series 3 keyboard and twelve cities to defend. Use the arrows to find a city and press Enter to check the garrison. The space bar is for moving troops. Think twice before pressing Esc. That ends your turn and lets the barbarians advance.
+**Evidence:** psion3:8 psion3:9
 
-### 3. newton — Указать прямо на предмет / Pointing straight at an object
-Стилус позволяет выбрать предмет там, где он находится, без перемещения курсора по всей сцене. Это естественно для головоломок и интерфейсов. Но рисовать на экране и одновременно удерживать устройство — тоже отдельный навык.
-A stylus lets players choose an object where it is, without moving a cursor across the entire scene. This suits puzzles and interfaces. Drawing on a screen while holding the device is also a separate skill.
+### 3. newton — Ржавчина в ванной / Rust in the bathroom
+На Apple Newton улики можно искать пером. Пьер Дандюмон запустил на eMate 300 немецкую версию игры о Коломбо. На его снимке экрана Эрнст лежит в ванне. Коснитесь радиоприёмника на полке, и он появится крупным планом. А если коснуться душевой лейки, всплывёт заметка о ржавчине. Похоже, Эрнст редко пользовался душем.
+On an Apple Newton, try looking for clues with a pen. In the German Columbo game that Pierre Dandumont tried on an eMate 300, Ernst is in the bath. Tap the radio on the shelf for a closer look. Tap the showerhead and a note mentions rust. Apparently Ernst seldom used the shower.
+**Evidence:** newton:7
 
-### 4. palm-os — Игра, рассчитанная на точность / A game designed for precision
-На Palm небольшие элементы можно выбирать кончиком стилуса. Хороший дизайн учитывает размер области нажатия, меню и длительность сессии. Сравните это с игрой, где единственный выбор — шаг по сетке.
-On Palm, small elements can be selected with the stylus tip. Good design considers target size, menus and session length. Compare that with a game in which the only choice is a step across a grid.
+### 4. palm-os — Кто выстрелил в полицейских? / Who fired on the police?
+Владельцы Palm жаловались Питеру Спронку на управление в Space Trader. Иной раз они так быстро стучали пером по экрану, что по ошибке нападали на полицейский корабль. Спронк советовал включить автоповтор. Пока обстановка не меняется, корабль раз в секунду повторяет попытку атаковать или улизнуть. Теперь главное — найти маленькую кнопку Int. Она остановит повтор.
+Pieter Spronck heard from Palm players who tapped so fast in Space Trader that they attacked a police ship by mistake. He suggested turning on automatic repetition. Once a second, as long as nothing changes, the ship tries again to attack or flee. Now the button to find is the little one marked Int. It stops the repetition.
 **Play:** a local stylus-oriented Palm game.
+**Evidence:** palm-os:9 palm-os:10
 
-### 5. n-gage — Вернуть игровые кнопки / Bringing back gaming buttons
-N-Gage добавила к телефону специально расположенные физические органы управления. Но это не превратило каждую игру в привычную консольную: портретная картинка и размеры корпуса оставались. Эргономика требует согласования всех частей.
-N-Gage added dedicated physical controls to a phone. This did not make every game a familiar console experience: a portrait display and the case dimensions remained. Ergonomics requires all the pieces to work together.
+### 5. n-gage — Снова двойка / Back to the 2
+В Tony Hawk’s Pro Skater на первой N-Gage двойка отправляет скейт в скольжение. Чтобы удержать равновесие на перилах, нажимайте на крестовине влево или вправо. А для поворота в воздухе потянитесь к единице или тройке. Если пальцы путаются, в настройках можно назначить трюкам удобные вам клавиши.
+In Tony Hawk’s Pro Skater on the original N-Gage, 2 puts your skateboard into a grind or a slide. Left and right on the direction pad keep you balanced on the rail. For a turn in the air, reach for 1 or 3. Fingers keep getting tangled? You could assign your own keys to the tricks.
+**Evidence:** n-gage:1
 
-### 6. playdate — Крутить, а не нажимать / Turning rather than pressing
-Кривошип Playdate не нужен для обычной зарядки и не заменяет все кнопки. Он служит отдельным аналоговым способом взаимодействия. Автор получает возможность придумать действие, которое просто не существовало на цифровой клавиатуре.
-Playdate's crank is not for routine charging and does not replace every button. It is a distinct analogue input. An author can invent an action that simply did not exist on a numeric keypad.
+### 6. playdate — С перил на волну / From the rail to the wave
+Сменим скейт на доску для сёрфинга. В Whitewater Wipeout на Playdate её поворачивает рукоятка. Разработчик Джайлз Годдард подсказал, как набрать скорость. Спуститесь по волне, поднимитесь обратно и попробуйте сделать пол-оборота или целый оборот. Снова вниз и снова трюк. Вскоре за один прыжок можно успеть обернуться три, а то и четыре раза.
+Trade the skateboard for a surfboard. In Whitewater Wipeout on Playdate the crank turns the board. The developer Giles Goddard has a tip for picking up speed. Ride down the wave, head back up and try a half turn or a full spin. Come down and do it again. Soon there may be time for three or four spins in the air.
 **Play:** a local crank-oriented Playdate game if input support is available.
+**Evidence:** tour-22:2 tour-22:3
 
 ## 23 — Как звучали игры / How games sounded
 **Route:** gamewatch → tigerlcd → java-me → mophun → symbian → arduboy

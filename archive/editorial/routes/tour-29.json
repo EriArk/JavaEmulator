@@ -1,0 +1,200 @@
+{
+  "id": "tour-29",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "29-01": {
+      "sources": [
+        "tamagotchi:2",
+        "tour-29:1"
+      ],
+      "supports": "Official Japanese history, November 1996. The first entry in Tom’s American diary, 15 May 1997, reports a 5:35 pm hatch, four feedings by six and his mistake with the hearts."
+    },
+    "29-02": {
+      "sources": [
+        "tour-29:2",
+        "tour-29:1"
+      ],
+      "supports": "Jenny’s own 1997 European P1 and photographs of the Meter sequence identify the screens. In a separate American example Tom on 16 May at 5:45 pm describes the after-meal tally and two games."
+    },
+    "29-03": {
+      "sources": [
+        "tour-29:1"
+      ],
+      "supports": "Day 5, 19 May, 11:55 pm, the owner wonders about the identity of another pet. Nine o’clock was Webster’s bedtime on that particular night."
+    },
+    "29-04": {
+      "sources": [
+        "gamewatch:1"
+      ],
+      "supports": "Donkey Kong II JR-55, printed pp. 6–7, The Beginning of the Game and Miss. Five minutes after play and previous score while holding down the corresponding key, subject to the manual’s reset and battery caveat."
+    },
+    "29-05": {
+      "sources": [
+        "tour-29:3",
+        "tour-29:4"
+      ],
+      "supports": "Japanese joint announcement gives the background execution constraint motivating two play speeds and sleep skip. The February 2006 Java review confirms the scales display."
+    },
+    "29-06": {
+      "sources": [
+        "tamagotchi:16",
+        "tour-29:5",
+        "tour-29:6"
+      ],
+      "supports": "16, 18 and 20 December entries describe the yellow and black toy, loss, new egg, Christmas hope, age five at the shop and sense of a return. The comparison is editorial. There is no claimed contact between writers.",
+      "earlierLeads": [
+        "**Additional source:** https://tamagotchi-official.com/jp/history/"
+      ]
+    }
+  },
+  "thread": "Keep the original title and open a question from a diary. Compare hearts with points and two clocks with software that could skip sleep. Another diarist’s independent account closes the question.",
+  "limits": [
+    "Webster and Mimitchi had different owners. A diary identifies incidents and perceptions rather than invariable stages or a lifespan for every toy. Jenny’s European unit is a separate illustration of the status screens. The Japanese Bandai release describes plans for Java phones in Europe and does not establish support on a particular Nokia, or claim every Java handset had the same restrictions. No specific phone model identified in the Pocket Gamer review."
+  ],
+  "references": [
+    {
+      "url": "https://www.vtweb.com/backroom/tamagotchi/",
+      "type": "primary",
+      "language": "en",
+      "date": "1997-05-15",
+      "by": "Tom / VTweb",
+      "title": "Tom’s Tamagotchi page – meet Webster!",
+      "locator": "15 May, opening and 6 pm. Day 2, 16 May, 5:45 pm. Day 5, 19 May, 11:55 pm",
+      "supports": "The US diarist’s first four feedings, mistaken discipline, separate heart counts and response to games, bedtime and question about a new pet. Date is the first entry.",
+      "topics": {
+        "en": "Webster’s first five days",
+        "ru": "Первые пять дней Уэбстера",
+        "es": "Los primeros cinco días de Webster",
+        "pt-BR": "Os primeiros cinco dias de Webster",
+        "fr": "Les cinq premiers jours de Webster",
+        "de": "Websters erste fünf Tage",
+        "ja": "ウェブスターの最初の5日間",
+        "zh-CN": "韦伯斯特的头五天",
+        "ar": "أيام ويبستر الخمسة الأولى",
+        "he": "חמשת הימים הראשונים של ובסטר"
+      }
+    },
+    {
+      "url": "https://jennystroom.nl/powerup/2020/06/20/tamagotchi-gen1-virtual-pet/",
+      "type": "collection",
+      "language": "en",
+      "date": "2020-06-20",
+      "by": "Jenny / Power Up",
+      "title": "Tamagotchi Gen1 (Virtual Pet)",
+      "locator": "European 1997 unit. Sixth option, Meter, and photographs of the four status screens",
+      "supports": "Scales icon, order of the four displays, filled and empty hearts. The childhood toy and rear date identify an original. Article updated 22 October 2021.",
+      "topics": {
+        "en": "Four screens under the scales icon",
+        "ru": "Четыре экрана под значком весов",
+        "es": "Cuatro pantallas bajo el icono de la balanza",
+        "pt-BR": "Quatro telas no ícone da balança",
+        "fr": "Quatre écrans sous l’icône de la balance",
+        "de": "Vier Anzeigen unter dem Waagensymbol",
+        "ja": "体重計マークの4画面",
+        "zh-CN": "体重秤图标下的四个画面",
+        "ar": "أربع شاشات تحت رمز الميزان",
+        "he": "ארבע תצוגות בסמל המשקל"
+      }
+    },
+    {
+      "url": "https://www.bandainamco.co.jp/releases/images/3/25971.pdf#page=1",
+      "type": "primary",
+      "language": "ja",
+      "date": "2005-12-05",
+      "by": "バンダイネットワークス、BANDAI S.A.、Living Mobile",
+      "title": "欧州において携帯電話向けゲーム「Tamagotchi（たまごっち）」を共同提供",
+      "locator": "p. 1, December plans and item 2, GAME SPEED / SLEEP SKIP",
+      "supports": "European phones unable to run Java games in the background prompted two speeds and a way to skip sleep. The Japanese release explains the reason more fully than its English counterpart.",
+      "topics": {
+        "en": "Skipping sleep on a Java phone",
+        "ru": "Как пропустить сон на телефоне с Java",
+        "es": "Saltar el sueño en un móvil con Java",
+        "pt-BR": "Como pular o sono num celular com Java",
+        "fr": "Passer la nuit sur un téléphone Java",
+        "de": "Schlaf überspringen auf dem Java-Handy",
+        "ja": "Java対応携帯で睡眠時間をスキップ",
+        "zh-CN": "在 Java 手机上跳过睡眠",
+        "ar": "تجاوز فترة النوم على هاتف جافا",
+        "he": "דילוג על השינה בטלפון עם Java"
+      }
+    },
+    {
+      "url": "https://www.pocketgamer.com/tamagotchi/review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2006-02-12",
+      "by": "Dean Mortlock / Pocket Gamer",
+      "title": "Tamagotchi Review",
+      "locator": "Java label and paragraphs on using the scales and the familiar controls",
+      "supports": "Age, weight and four hearts in the Java edition the reviewer tried.",
+      "topics": {
+        "en": "The scales in Pocket Gamer’s test",
+        "ru": "Весы в обзоре Pocket Gamer",
+        "es": "La balanza en la prueba de Pocket Gamer",
+        "pt-BR": "A balança no teste da Pocket Gamer",
+        "fr": "La balance dans le test de Pocket Gamer",
+        "de": "Die Waage im Test von Pocket Gamer",
+        "ja": "『Pocket Gamer』が試した体重計",
+        "zh-CN": "《Pocket Gamer》评测里的体重秤",
+        "ar": "الميزان في مراجعة Pocket Gamer",
+        "he": "המשקל בסקירה של Pocket Gamer"
+      }
+    },
+    {
+      "url": "https://www.mimitchi.com/html/log7.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "1997-12-18",
+      "by": "Katherine Drake / Tamagotchi Planet",
+      "title": "Tamagotchi Log 12/18/97",
+      "locator": "First paragraph, yellow and black unit",
+      "supports": "Hope for Mimitchi by Christmas and a missed discipline call at the store the previous day.",
+      "topics": {
+        "en": "Hoping for Mimitchi by Christmas",
+        "ru": "В ожидании Мимитчи к Рождеству",
+        "es": "A la espera de Mimitchi para Navidad",
+        "pt-BR": "À espera de Mimitchi até o Natal",
+        "fr": "L’espoir de revoir Mimitchi à Noël",
+        "de": "Hoffen auf Mimitchi bis Weihnachten",
+        "ja": "クリスマスまでにみみっちを",
+        "zh-CN": "盼着 Mimitchi 在圣诞节前回来",
+        "ar": "في انتظار ميميتشي قبل عيد الميلاد",
+        "he": "מחכים למימיצ׳י עד חג המולד"
+      }
+    },
+    {
+      "url": "https://www.mimitchi.com/html/log9.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "1997-12-20",
+      "by": "Katherine Drake / Tamagotchi Planet",
+      "title": "Tamagotchi Log 12/20/97",
+      "locator": "Opening, Toys R Us shopping trip",
+      "supports": "Mimitchi seen again on the yellow and black unit in the stuffed animal aisle. Counter at five. Her interpretation of the return.",
+      "topics": {
+        "en": "Among the stuffed animals",
+        "ru": "Среди плюшевых зверей",
+        "es": "Entre los peluches",
+        "pt-BR": "Entre os bichos de pelúcia",
+        "fr": "Au rayon des peluches",
+        "de": "Zwischen den Stofftieren",
+        "ja": "ぬいぐるみ売り場で",
+        "zh-CN": "在毛绒玩具货架间",
+        "ar": "بين الألعاب المحشوّة",
+        "he": "בין בובות הפרווה"
+      }
+    }
+  ]
+}

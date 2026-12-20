@@ -141,59 +141,69 @@ We’ve got a minute left. That’s the entire time limit in Joelle Tindall’s 
 ## 29 — Карманный питомец / A pocket pet
 **Route:** tamagotchi → tamagotchi → tamagotchi → gamewatch → java-me → tamagotchi
 
-### 1. tamagotchi — Не победить, а вырастить / Raising rather than winning
-Tamagotchi появилась в Японии в 1996 году. Вместо задачи победить противника игрок получал существо, о котором нужно заботиться. Само устройство превращалось в напоминание о живущем внутри персонаже.
-Tamagotchi appeared in Japan in 1996. Rather than defeating an opponent, the player received a creature to care for. The object itself became a reminder of the character living inside it.
+### 1. tamagotchi — Четыре пустых сердечка / Four empty hearts
+В ноябре 1996 года в Японии начались продажи тамагочи. А 15 мая 1997 года в США Том завёл дневник своего питомца. Назвал малыша Уэбстером. С 17:35 до шести вечера Том успел покормить его четыре раза. Когда Уэбстер позвал, Том увидел на экране четыре сердечка и отругал капризулю. А потом заметил, что сердечки пустые.
+Bandai put Tamagotchi on sale in Japan in November 1996. On 15 May 1997, in the US, Tom started a diary about his. He named the hatchling Webster. From 5:35 to 6 that evening Tom fed him four times. When Webster called for attention, Tom saw four hearts and gave him a scolding. Then he realised the hearts were empty.
+**Evidence:** tamagotchi:2 tour-29:1
 
-### 2. tamagotchi — Время идёт без игрока / Time passes without the player
-Состояние питомца меняется, даже когда владелец занят другими делами. Игра выходит за границы сеанса. Ожидание, возвращение и забота становятся такими же важными действиями, как нажатие кнопки.
-A pet's condition changes while its owner is occupied with other things. The game extends beyond the play session. Waiting, returning and caring become as important as pressing a button.
+### 2. tamagotchi — Что показывают весы / What the scales tell you
+Дженни сохранила свой европейский тамагочи 1997 года. На её снимках за значком весов прячутся четыре экрана. Сначала возраст и вес, потом послушание, дальше два ряда сердечек по очереди. Один показывает сытость, другой настроение. На второй день жизни у сытого Уэбстера в первом ряду были закрашены все четыре сердечка, а во втором лишь два. Сыграли две короткие партии, и заполнились остальные.
+On a 1997 Tamagotchi the scales icon can tell you more than your pet’s weight. Look through the four screens on Jenny’s European toy. First come age and weight, then discipline, then hunger and happiness on separate rows of hearts. The day after hatching, Webster had four full hearts for food and two for happiness after a meal. Two quick games filled the other two.
 **Play:** examine an original P1/P2 pet's status screens using a supported local copy; retain original clock semantics.
+**Evidence:** tour-29:2 tour-29:1
 
-### 3. tamagotchi — Несколько пикселей, много характера / A few pixels, plenty of character
-На крошечном дисплее мало места для мимики и сложной анимации. Но последовательность состояний и реакций помогает игроку воспринимать персонажа как индивидуальность. Здесь выразительность рождается из поведения.
-A tiny display leaves little room for expressions and elaborate animation. A sequence of states and reactions nevertheless helps a player perceive a character as an individual. Expression comes from behaviour.
+### 3. tamagotchi — У Уэбстера свой распорядок / Webster keeps his own hours
+19 мая без пяти полночь Том задал в дневнике вопрос. Если однажды Уэбстера не станет и из яйца вылупится новый тамагочи, будет ли это прежний Уэбстер? Том уже считал питомца живым. В тот вечер он хотел поиграть в десять, а Уэбстер уснул ещё в девять.
+On 19 May, at five minutes to midnight, Tom put a question in his diary. If he hatched another Tamagotchi when Webster was gone, would it still be Webster? He was beginning to think of his pet as alive. That evening he’d wanted to play at ten. Webster had gone to sleep at nine.
+**Evidence:** tour-29:1
 
-### 4. gamewatch — Когда цель меняется / When the objective changes
-В типичной Game & Watch игрок стремится к счёту и избегает ошибок. Виртуальный питомец тоже использует простые сигналы, но предлагает другой смысл действий. Один дизайн оценивает результат, другой приглашает заботиться.
-In a typical Game & Watch game, the player pursues a score and avoids mistakes. A virtual pet also uses simple signals but gives actions a different meaning. One design measures results; the other invites care.
+### 4. gamewatch — Пять минут после игры / Five minutes after the game
+А что происходит с Game & Watch, когда игра закончена? Оставьте Donkey Kong II от Nintendo в покое минут на пять, и на экране снова появятся часы. Рекорд ещё можно посмотреть. Зажмите кнопку Game A или Game B, и вы увидите лучший результат в этом режиме. Отпустите, и начнётся новая партия.
+What happens to a Game & Watch when the game ends? Leave Nintendo’s Donkey Kong II alone for about five minutes and the time reappears. You can still check your best score. Hold down the button for Game A or Game B to see the record for that game. Let go and a new round begins.
 **Play:** contrast a score-based Game & Watch session with a pet status check.
+**Evidence:** gamewatch:1
 
-### 5. java-me — Питомец переезжает в телефон / The pet moves into a telephone
-Позднее виртуальные питомцы стали появляться и в загружаемых мобильных играх. Телефон уже был рядом с хозяином почти весь день. Но программа внутри универсального устройства ощущается не совсем так, как отдельный предмет с одним предназначением.
-Virtual pets later appeared in downloadable mobile games too. A telephone was already close to its owner for much of the day. Yet software inside a general-purpose device feels different from a dedicated object with one purpose.
+### 5. java-me — Пропустить ночь / Skip the night
+В декабре 2005 года Bandai Networks объяснила, зачем европейской телефонной версии тамагочи две скорости игры и возможность пропустить сон питомца. Игру приспосабливали к телефонам, на которых Java-программа не могла работать в фоновом режиме. В феврале следующего года Дин Мортлок из Pocket Gamer нашёл знакомый значок. Весы по-прежнему показывали возраст, вес и те самые четыре сердечка.
+In December 2005 Bandai Networks explained why the European phone edition of Tamagotchi would let you choose between two speeds and skip a pet’s sleep. It had to work on phones that couldn’t keep a Java game running in the background. In February 2006, Pocket Gamer’s Dean Mortlock found a familiar icon. The scales still showed age, weight and those four hearts.
+**Evidence:** tour-29:3 tour-29:4
 
-### 6. tamagotchi — Почему мы возвращаемся / Why we return
-Обычная игрушка ждёт, пока её возьмут. Tamagotchi предлагает представить, что она сама продолжала жить. Такое отношение между игроком и карманным устройством оказалось не менее важным изобретением, чем новый экран или процессор.
-An ordinary toy waits to be picked up. Tamagotchi invites us to imagine that it has continued living. That relationship between player and pocket device was an invention as significant as a new display or processor.
-**Additional source:** https://tamagotchi-official.com/jp/history/
+### 6. tamagotchi — Вернуться к Рождеству / Back by Christmas
+Один из ответов на вопрос Тома есть в дневнике Кэтрин Дрейк. 16 декабря 1997 года она потеряла Мимитчи и вывела из яйца нового малыша. Надеялась снова увидеть Мимитчи к Рождеству. Через четыре дня в магазине Toys R Us у полок с плюшевыми зверями Кэтрин взглянула на экран жёлто-чёрного яйца. Вот и он, на счётчике возраста пятёрка. Для Кэтрин Мимитчи вернулся.
+Katherine Drake’s diary suggests an answer to Tom’s question. On 16 December 1997 she lost Mimitchi and hatched another egg. She hoped to see Mimitchi again by Christmas. Four days later, shopping at Toys R Us, she checked the yellow and black egg in the stuffed animal aisle. There he was, aged five on the little display. To Katherine, Mimitchi was back.
+**Evidence:** tamagotchi:16 tour-29:5 tour-29:6
 
 ## 30 — Исчезнувшие цифровые миры / Lost digital worlds
 **Route:** doja → brew → n-gage → adobe-flash → mrp → gp2x
 
-### 1. doja — Когда пропадает витрина / When the storefront disappears
-У операторских платформ игры часто были связаны с конкретной сетью, сайтом и поколением телефона. Закрытие сервиса может оставить мало следов того, что предлагалось игрокам. Каталог и реклама становятся историческими свидетельствами.
-Carrier platforms often tied games to a particular network, website and handset generation. A service closure may leave few traces of what players were offered. Catalogues and advertisements become historical evidence.
+### 1. doja — Острова вернулись раньше / The islands came back first
+Официальные сайты японской службы i-mode закрылись 30 ноября 2021 года. Планы оператора DoCoMo отключить службу подтолкнули студию G-MODE к переизданию старых игр. Коити Такэсита вспоминал, как часто их просили вернуть Flyhight Cloudia. В этой ролевой игре вы летаете на воздушном корабле между парящими островами. Ко дню закрытия сайтов острова уже вернулись. Версия для Nintendo Switch вышла 16 апреля 2020 года.
+Japan’s official i-mode sites closed on 30 November 2021. News of DoCoMo’s plans to end the service spurred G-MODE to bring back old games. Koichi Takeshita of G-MODE recalled how often players had asked for Flyhight Cloudia, a role-playing game where you fly an airship between floating islands. By the time the sites closed, the islands were back. The Nintendo Switch edition came out on 16 April 2020.
+**Evidence:** doja:11 tour-30:1 tour-30:2
 
-### 2. brew — Файл ещё не вся игра / A file is not yet the whole game
-У нативных мобильных приложений могли быть зависимости от устройства и инфраструктуры доставки. Даже найденный файл не всегда достаточно просто открыть. Сохранять нужно сведения о версии, окружении и условиях первоначального распространения.
-Native mobile applications could depend on a device and distribution infrastructure. Even a recovered file cannot always simply be opened. Version, environment and original distribution information need preservation too.
+### 2. brew — Игра обрывается на 25-м уровне / A game that ends at level 25
+Перед вами копия Bubble Bobble всего с 25 уровнями. Запишете в опись как неполную? Загляните в объявление корейского оператора KTF за июль 2005 года. Для пробной версии сто уровней сократили до 25. За саму игру денег не брали, платили за передачу данных при загрузке. Первыми попробовать её могли владельцы телефонов с BREW. Версию для WIPI обещали к концу месяца.
+Would you mark a copy of Bubble Bobble with only 25 levels as incomplete? Look at the Korean operator KTF’s announcement from July 2005. It had cut a hundred levels down to 25 for a trial. Players could try it at no charge for the game, though they paid for the download traffic. Phones with BREW came first. KTF planned to add WIPI phones later that month.
+**Evidence:** tour-30:3 tour-30:4 tour-30:5
 
-### 3. n-gage — Имя переживает службу / A name outlives a service
-Поздняя N-Gage существовала как сервис, а не только как устройство. После его закрытия меняется возможность доступа к каталогу и сетевым функциям. История обеих эпох требует различать игры на носителях и игры, распространявшиеся через сервис.
-The later N-Gage existed as a service rather than merely a device. Its closure changed access to the catalogue and network features. The history of both eras requires distinguishing games on media from games distributed through a service.
+### 3. n-gage — А новый рекорд можно отправить? / Can I post a new score?
+Сравните надпись N-Gage на игровой карточке и в службе загрузок, которую Nokia открыла позже. Старые карточки к новым телефонам не подходили. А если вы заплатили за скачанную игру? В 2009 году Nokia заверила покупателей, что их игры продолжат работать на совместимых телефонах. Для отправки нового рекорда в N-Gage Arena нужна была сама служба, которую Nokia собиралась закрыть.
+Look for the N-Gage name on a game card and on a phone with Nokia’s later download service. The old card wouldn’t work in the new phone. What about a game you’d paid to download? In 2009 Nokia told customers their purchases would keep working on compatible phones. Sending a new high score to N-Gage Arena was another matter. That depended on a service Nokia was winding down.
 **Play:** compare metadata of first-generation and second-generation local N-Gage titles, without attempting to restore defunct services.
+**Evidence:** n-gage:8 tour-30:6
 
-### 4. adobe-flash — Когда исчезает способ запуска / When the way to run a game disappears
-Adobe завершила поддержку Flash Player в конце 2020 года. Множество старых игр оказались отделены от привычного способа запуска. Проекты совместимости помогают вновь увидеть произведения, но не заменяют разрешение правообладателя.
-Adobe ended Flash Player support at the end of 2020. Many old games were separated from their familiar way of running. Compatibility projects help make works visible again, but cannot replace a rights holder's permission.
+### 4. adobe-flash — Прочитайте титры / Read the credits
+Adobe прекратила поддержку Flash Player 31 декабря 2020 года. С 12 января 2021 года сам проигрыватель начал блокировать содержимое Flash. Как старые игры снова попали в браузер? На сайте Newgrounds для запуска файлов Flash используют эмулятор Ruffle. Теперь откройте титры на странице Canabalt. Игру тоже сделали на Flash, но здесь есть другой ответ. Кэмерон Тейлор подготовил версию на HTML5.
+Adobe ended support for Flash Player on 31 December 2020. On 12 January 2021 the player started blocking Flash content. How could an old game turn up again in a browser? Newgrounds uses the emulator Ruffle to run Flash files. Now read the credits on the page for Canabalt, originally a Flash game. They give another answer. Cameron Taylor made an HTML5 version.
 **Play:** a legally obtained local Flash game; inspect its source and edition metadata.
+**Evidence:** adobe-flash:1 adobe-flash:2 adobe-flash:8 adobe-flash:9
 
-### 5. mrp — Название без документации / A name without documentation
-В малоизвестных мобильных форматах название файла иногда остаётся единственным первым ключом. Не всякая догадка о происхождении игры верна. Хороший музей оставляет вопрос открытым, пока не появятся достаточные свидетельства.
-In obscure mobile formats, a filename may be the first surviving clue. Not every guess about a game's origins is correct. A good museum leaves a question open until enough evidence appears.
+### 5. mrp — Кто создал эту папку? / Who made this folder?
+В индонезийском обзоре телефона K-Touch E329 среди папок на карте памяти есть mythroad. Китайская памятка советует искать такое название, чтобы понять, идут ли на телефоне игры формата MRP. И тут же предостерегает. Карта могла побывать в другом телефоне. Стоит также проверить, можно ли в меню обновить список игр. Одной папки для ответа мало.
+An Indonesian review of the K-Touch E329 lists a folder called mythroad on the memory card. A Chinese guide suggests looking for just that name when trying to identify a phone that can run MRP games. Then comes a warning. The card might have been in another phone first. The guide suggests checking for an option to update the games list too. The folder alone leaves the question open.
+**Evidence:** mrp:10 mrp:5
 
-### 6. gp2x — Сохранение как совместная работа / Preservation as shared work
-Исходники, авторские лицензии, оригинальные сборки, инструкции и воспоминания владельцев дополняют друг друга. У открытых портативок особенно видно, как сообщество продлевает жизнь программ. Сохранённая история — не просто папка файлов, а понятный контекст.
-Source code, authors' licences, original builds, instructions and owners' recollections complement one another. Open handhelds make the community's role in prolonging software life especially visible. Preserved history is not just a folder of files, but an intelligible context.
-**Additional source:** https://www.adobe.com/products/flashplayer/end-of-life.html
+### 6. gp2x — Ответ на третьей странице / The answer on page three
+В прошивку 2.0 для GP2X входила демоверсия платной стрелялки Vektar. А где искать бесплатную игру? Откройте на форуме тему Vektar 0.9 и перейдите на третью страницу. Именно там разработчик Dzz объявил о выходе версии 1.0. Достаточно было положить рядом с игрой файл vektar.cfg, чтобы менять управление. Участник форума scorpio провозился с настройками дольше, чем с самой игрой.
+A demo of the commercial edition of the GP2X shooter Vektar came with firmware 2.0. Where’s the free edition? Open a forum thread called Vektar 0.9 and turn to page three. There the developer, Dzz, announced version 1.0. Put a file named vektar.cfg beside the game and you could change the controls. A player called scorpio spent more time playing with those settings than with the game.
+**Evidence:** gp2x:10 gp2x:11

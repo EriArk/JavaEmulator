@@ -186,6 +186,10 @@ Twenty game editions now have source and image records. Re-read the C, JavaScrip
 
 Three tours follow actual actions through the phone and console interface. Match the 6600 and both N-Gage machines with contemporary reviews, use Tiger’s phone book and the single Resident Evil 2 save, and tell local Bluetooth races apart from uploaded runs on N-Gage Arena. Recorded testimony about unfinished software is kept separate from release evidence. Checked 18 stops in the ten language files. Game copy through OrbitStop remains on disk pending signing.
 
-## 2026-12-20 · 12:46 UTC · Eleven pocket games from TideLock to HarbourHop
+## 2026-12-20 · 12:46 UTC · Eleven pocket games from SwitchRail to HarbourHop
 
 Verified the distribution digest for each edition and matched the package to its published code and two frame records. Read the movement rules to distinguish a brief upward dash from invulnerability and a turn spent waiting from a pause. Game copy through HarbourHop is staged locally in ten languages. This commit records the evidence without changing downloads.
+
+## 2026-12-20 · 12:47 UTC · A key, a virtual pet and a lost download
+
+The route through six control schemes follows the number 2 from a Java keypad to Tony Hawk on N-Gage. Two owners’ diaries let visitors follow a virtual pet through a day and find out why the phone edition could skip the night. A third tour distinguishes a deliberate trial limit from missing levels and a Flash port from emulation. Eighteen stops with aligned source assignments in ten languages. Corrected an earlier log heading to name SwitchRail as the first game of that group.

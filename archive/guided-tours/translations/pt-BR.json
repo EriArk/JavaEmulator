@@ -27,7 +27,7 @@
     "tour-19": "Menos pixels, mais imaginação",
     "tour-20": "A magia de uns poucos quilobytes",
     "tour-21": "A terceira dimensão no bolso",
-    "tour-22": "A arte de jogar com controles difíceis",
+    "tour-22": "A arte dos controles difíceis",
     "tour-23": "Como soavam os jogos",
     "tour-24": "Um jogo, dez aparelhos",
     "tour-25": "Comprar jogos antes da App Store",
@@ -35,7 +35,7 @@
     "tour-27": "Grandes aventuras em telas pequenas",
     "tour-28": "Só cinco minutos",
     "tour-29": "Um bichinho de bolso",
-    "tour-30": "Mundos digitais perdidos",
+    "tour-30": "Mundos digitais que desapareceram",
     "tour-31": "Não deixe o professor descobrir",
     "tour-32": "Aventuras dentro de um dicionário",
     "tour-33": "Aprender brincando",
@@ -549,28 +549,28 @@
       "narration": "Em Super Monkey Ball, da Sega, você inclinava o iPhone para rolar ladeira abaixo uma bola com um macaco dentro. Assim era preciso vencer as 110 fases da versão de 2008. Ethan Einhorn, da Sega, lembrou que muitos jogadores acharam o controle sensível demais. A equipe chegou a pensar num direcional analógico na tela. Faltou tempo para implementá-lo."
     },
     "22-01": {
-      "title": "Teclas 2, 4, 6, 8",
-      "narration": "Um teclado numérico tornou-se um controlador de jogo improvisado. Alguns autores usaram quatro direções em torno das cinco teclas; outros confiaram em um joystick separado."
+      "title": "Para onde vai o 2?",
+      "narration": "Procure o 5 no teclado de um celular. O 2, o 4, o 6 e o 8 formam uma cruz em volta dele. A documentação do Java para MIDP 2.0 dá um exemplo de uso. Você aperta 2 e o jogo recebe o comando de subir. Em outro aparelho, uma seta poderia mandar o mesmo comando. Guarde esse 2."
     },
     "22-02": {
-      "title": "Um teclado completo em suas mãos",
-      "narration": "Um Psion dobrável forneceu muitas teclas, mas elas não estavam dispostas como botões de gamepad, o que beneficia aventuras de texto, nem sempre ação rápida. A forma de um dispositivo sugere gêneros adequados."
+      "title": "Esc abre caminho para o inimigo",
+      "narration": "Em Barbarians, de Damian Walker, você tem o teclado de um Psion Series 3 e doze cidades para defender. Encontre uma cidade com as setas e aperte Enter para conferir o tamanho da guarnição. A barra de espaço serve para mover tropas. Pense bem antes de apertar Esc. Isso encerra seu turno e dá aos bárbaros a chance de avançar."
     },
     "22-03": {
-      "title": "Apontar diretamente para um objeto",
-      "narration": "Uma caneta permite que os jogadores escolham um objeto onde ele está, sem mover um cursor por toda a cena, o que é adequado para quebra-cabeças e interfaces. Desenhar na tela enquanto segura o dispositivo também é uma habilidade separada."
+      "title": "Ferrugem no banheiro",
+      "narration": "No Apple Newton dá para procurar pistas com a caneta. Pierre Dandumont testou a versão alemã do jogo do detetive Columbo em um eMate 300. Na imagem que ele capturou, Ernst está na banheira. Toque no rádio da prateleira para vê-lo de perto. Toque no chuveiro e aparecerá uma observação sobre a ferrugem. Pelo visto, Ernst usava pouco o chuveiro."
     },
     "22-04": {
-      "title": "Um jogo projetado para precisão",
-      "narration": "No Palm, pequenos elementos podem ser selecionados com a ponta da caneta. Um bom design considera o tamanho do alvo, menus e duração da sessão. Compare isso com um jogo em que a única escolha é um passo através de uma grade."
+      "title": "Quem atirou na polícia?",
+      "narration": "Jogadores de Space Trader no Palm se queixavam a Pieter Spronck. Tocavam tão depressa na tela que às vezes atacavam uma nave da polícia por engano. Spronck sugeriu ativar a repetição automática. Enquanto nada mudar, a nave repete a tentativa de atacar ou fugir a cada segundo. Agora procure o botãozinho Int. Ele interrompe a repetição."
     },
     "22-05": {
-      "title": "Trazendo de volta os botões de jogos",
-      "narration": "O N-Gage adicionou controles físicos dedicados a um telefone. Isso não fez com que todos os jogos fossem uma experiência familiar de console: uma tela vertical e as dimensões da caixa permaneceram."
+      "title": "Olha o 2 de novo",
+      "narration": "Em Tony Hawk’s Pro Skater para o primeiro N-Gage, o 2 faz você deslizar com os eixos ou a prancha do skate. Para manter o equilíbrio no corrimão, use a esquerda ou a direita do direcional. Para girar no ar, aperte 1 ou 3. Se os dedos se atrapalharem, dá para escolher outras teclas para as manobras."
     },
     "22-06": {
-      "title": "Girar em vez de pressionar",
-      "narration": "A manivela do Playdate não é para carregamento de rotina e não substitui todos os botões, é uma entrada analógica distinta. Um autor pode inventar uma ação que simplesmente não existia em um teclado numérico."
+      "title": "Do corrimão para a onda",
+      "narration": "Troque o skate pela prancha de surfe. Em Whitewater Wipeout para Playdate, você gira a prancha com a manivela. O desenvolvedor Giles Goddard dá uma dica para ganhar velocidade. Desça a onda, suba de novo e tente dar meia volta ou uma volta inteira. Desça e repita a manobra. Logo pode dar tempo de fazer três ou quatro giros no ar."
     },
     "23-01": {
       "title": "Malabarismo em alta velocidade",
@@ -717,52 +717,52 @@
       "narration": "Sobrou um minuto. É todo o tempo que Joelle Tindall dá a você em Touch Egg para Playdate. A tarefa é tocar num ovo. Gire a manivela para chegar com o dedo até ele. O Homem Ovo percebe movimentos, então é bom saber a hora de ficar imóvel. Lembra do Tamagotchi? Dos cinco minutos de espera, só teria passado um."
     },
     "29-01": {
-      "title": "Aumentar em vez de ganhar",
-      "narration": "Tamagotchi apareceu no Japão em 1996. Em vez de derrotar um adversário, o jogador recebe uma criatura para cuidar. O objeto em si tornou-se um lembrete do personagem que vive dentro dele."
+      "title": "Quatro corações vazios",
+      "narration": "A Bandai lançou o Tamagotchi no Japão em novembro de 1996. Em 15 de maio de 1997, nos Estados Unidos, Tom começou um diário sobre o seu bichinho. Deu a ele o nome de Webster. Das 17h35 às seis da tarde, deu comida a Webster quatro vezes. Quando o bichinho pediu atenção, Tom viu quatro corações e deu uma bronca nele. Só depois percebeu que os corações estavam vazios."
     },
     "29-02": {
-      "title": "O tempo passa sem o jogador",
-      "narration": "A condição de um animal de estimação muda enquanto seu dono está ocupado com outras coisas. O jogo se estende além da sessão de jogo. Esperar, retornar e cuidar tornam-se tão importantes quanto pressionar um botão."
+      "title": "O que a balança mostra?",
+      "narration": "Jenny guardou seu Tamagotchi europeu de 1997. Nas fotos dela dá para ver as quatro telas do ícone da balança. Primeiro a idade e o peso, depois a disciplina e, por fim, duas fileiras de corações, uma para a fome e outra para a felicidade. No segundo dia, depois de comer, Webster tinha quatro corações cheios na primeira e dois na segunda. Duas partidas rápidas encheram os outros dois."
     },
     "29-03": {
-      "title": "Poucos pixels, muita personalidade",
-      "narration": "Um visor minúsculo deixa pouco espaço para expressões e animações elaboradas, mas uma sequência de estados e reações ajuda o jogador a perceber um personagem como um indivíduo. A expressão vem do comportamento."
+      "title": "Webster tem seu próprio horário",
+      "narration": "Em 19 de maio, faltando cinco minutos para a meia-noite, Tom anotou uma pergunta no diário. Quando Webster se fosse, se outro Tamagotchi saísse do ovo, ainda seria o mesmo Webster? Tom já via o bichinho como um ser vivo. Naquela noite quis brincar às dez. Webster tinha ido dormir às nove."
     },
     "29-04": {
-      "title": "Quando o objetivo muda",
-      "narration": "Em um típico jogo Game & Watch, o jogador busca uma pontuação e evita erros. Um animal de estimação virtual também usa sinais simples, mas dá às ações um significado diferente."
+      "title": "Cinco minutos depois da partida",
+      "narration": "O que acontece com um Game & Watch quando a partida termina? Deixe o Donkey Kong II da Nintendo parado por uns cinco minutos e o relógio volta a aparecer. Ainda dá para conferir o recorde. Mantenha o botão Game A ou Game B pressionado para ver a melhor pontuação daquela modalidade. Solte o botão e começa uma nova partida."
     },
     "29-05": {
-      "title": "O animal de estimação se move em um telefone",
-      "narration": "Animais de estimação virtuais apareceram mais tarde em jogos móveis para download. Um telefone já estava perto de seu proprietário durante a maior parte do dia, mas o software dentro de um dispositivo de uso geral é diferente de um objeto dedicado com um propósito."
+      "title": "Pular a noite",
+      "narration": "Em dezembro de 2005, a Bandai Networks explicou por que a versão europeia do Tamagotchi para celular teria duas velocidades e a opção de pular as horas de sono. O jogo precisava funcionar em celulares que não rodavam aplicativos Java em segundo plano. Em fevereiro de 2006, Dean Mortlock, da Pocket Gamer, reconheceu um dos ícones. A balança ainda mostrava a idade, o peso e os quatro corações."
     },
     "29-06": {
-      "title": "Por que voltamos",
-      "narration": "Um brinquedo comum espera para ser pego, Tamagotchi nos convida a imaginar que ele continuou vivo. Essa relação entre jogador e dispositivo de bolso foi uma invenção tão significativa quanto uma nova tela ou processador."
+      "title": "De volta a tempo para o Natal",
+      "narration": "O diário de Katherine Drake sugere uma resposta à pergunta de Tom. Em 16 de dezembro de 1997, ela perdeu Mimitchi e viu nascer outro filhote. Esperava rever Mimitchi até o Natal. Quatro dias depois, no corredor dos bichos de pelúcia da Toys R Us, olhou a tela do ovo amarelo e preto. Lá estava ele, com cinco anos no contador. Para Katherine, Mimitchi tinha voltado."
     },
     "30-01": {
-      "title": "Quando a loja desaparece",
-      "narration": "As plataformas de operadoras muitas vezes vinculavam os jogos a uma determinada rede, site e geração de telefones. Um encerramento do serviço pode deixar poucos vestígios do que foi oferecido aos jogadores.Catálogos e anúncios se tornam evidências históricas."
+      "title": "As ilhas voltaram antes",
+      "narration": "Os sites oficiais do serviço japonês i-mode fecharam em 30 de novembro de 2021. O anúncio da DoCoMo sobre o fim do serviço deu impulso à ideia da G-MODE de relançar jogos antigos. Koichi Takeshita lembrou quantas vezes pediram a volta de Flyhight Cloudia. Nesse RPG, você pilota uma aeronave entre ilhas flutuantes. Quando os sites fecharam, as ilhas já tinham voltado. A edição de Nintendo Switch saiu em 16 de abril de 2020."
     },
     "30-02": {
-      "title": "Um arquivo ainda não é o jogo inteiro",
-      "narration": "Os aplicativos móveis nativos podem depender de um dispositivo e de uma infraestrutura de distribuição. Mesmo um arquivo recuperado nem sempre pode ser simplesmente aberto, pois as informações de versão, ambiente e distribuição original também precisam ser preservadas."
+      "title": "O jogo acaba na fase 25",
+      "narration": "Você registraria como incompleta uma cópia de Bubble Bobble com só 25 fases? Veja o anúncio da operadora coreana KTF em julho de 2005. Para a demonstração, reduziram as cem fases a 25. O jogo de demonstração era grátis, mas o jogador pagava pelos dados usados no download. Os celulares com BREW receberam a novidade primeiro. A versão para WIPI estava prevista para o fim do mês."
     },
     "30-03": {
-      "title": "Um nome sobrevive a um serviço",
-      "narration": "O N-Gage mais tarde existiu como um serviço em vez de apenas um dispositivo, e seu fechamento mudou o acesso ao catálogo e recursos de rede. A história de ambas as eras requer a distinção entre jogos em mídia e jogos distribuídos através de um serviço."
+      "title": "Posso enviar um novo recorde?",
+      "narration": "Procure o nome N-Gage em um cartão de jogo e no serviço de downloads que a Nokia lançou depois. Os cartões antigos não funcionavam nos celulares novos. E o jogo que você pagou para baixar? Em 2009, a Nokia garantiu aos clientes que os jogos comprados continuariam funcionando em aparelhos compatíveis. Para enviar um novo recorde à N-Gage Arena, era preciso contar com o próprio serviço, que a Nokia planejava encerrar."
     },
     "30-04": {
-      "title": "Quando a maneira de executar um jogo desaparece",
-      "narration": "A Adobe encerrou o suporte ao Flash Player no final de 2020 e muitos jogos antigos foram separados de sua forma familiar de execução. Os projetos de compatibilidade ajudam a tornar as obras visíveis novamente, mas não podem substituir a permissão do detentor dos direitos."
+      "title": "Leia os créditos",
+      "narration": "A Adobe encerrou o suporte ao Flash Player em 31 de dezembro de 2020. Em 12 de janeiro de 2021, o reprodutor começou a bloquear conteúdo em Flash. Como um jogo antigo voltou a aparecer no navegador? O Newgrounds usa o emulador Ruffle para rodar arquivos Flash. Agora leia os créditos na página de Canabalt, criado originalmente em Flash. Ali está outra resposta. Cameron Taylor fez uma versão em HTML5."
     },
     "30-05": {
-      "title": "Um nome sem documentação",
-      "narration": "Em formatos móveis obscuros, um nome de arquivo pode ser a primeira pista sobrevivente. Nem todas as suposições sobre as origens de um jogo estão corretas. Um bom museu deixa uma questão em aberto até que evidências suficientes apareçam."
+      "title": "Quem criou essa pasta?",
+      "narration": "Uma análise indonésia do K-Touch E329 cita uma pasta chamada mythroad no cartão de memória. Um guia chinês recomenda procurar esse nome para descobrir se o celular roda jogos no formato MRP. Logo depois, faz uma ressalva. O cartão pode ter passado por outro celular. O guia também sugere procurar no menu uma opção para atualizar a lista de jogos. A pasta sozinha não resolve a dúvida."
     },
     "30-06": {
-      "title": "Preservação como trabalho compartilhado",
-      "narration": "O código fonte, as licenças dos autores, as compilações originais, as instruções e as lembranças dos proprietários complementam-se mutuamente. Os handhelds abertos tornam o papel da comunidade no prolongamento da vida do software especialmente visível."
+      "title": "A resposta na terceira página",
+      "narration": "O firmware 2.0 do GP2X trazia uma demonstração da edição comercial do jogo de tiro Vektar. E a versão gratuita? Abra o tópico Vektar 0.9 no fórum e vá até a terceira página. Foi lá que o desenvolvedor Dzz anunciou a versão 1.0. Um arquivo chamado vektar.cfg na mesma pasta do jogo permitia mudar os controles. Um jogador chamado scorpio passou mais tempo testando as configurações do que jogando."
     },
     "31-01": {
       "title": "Uma máquina para matemática",

@@ -3209,18 +3209,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Клавиши 2, 4, 6, 8",
-              "narration": "Цифровая клавиатура становилась импровизированным игровым контроллером. Некоторые авторы использовали четыре направления вокруг пятёрки, другие — отдельный джойстик. Чёткий выбор действий был важнее сложных комбинаций."
+              "title": "Куда ведёт двойка?",
+              "narration": "Найдите пятёрку на телефонной клавиатуре. Цифры 2, 4, 6 и 8 вокруг неё образуют крест. В документации Java для телефонов с MIDP 2.0 есть пример, как его использовать. Нажимаете двойку, а игра получает команду «вверх». На другом телефоне ту же команду могла послать стрелка. Запомните двойку."
             },
             "en": {
-              "title": "Keys 2, 4, 6, 8",
-              "narration": "A numeric keypad became an improvised game controller. Some authors used four directions around the five key; others relied on a separate joystick. Clearly chosen actions mattered more than elaborate combinations."
+              "title": "Which way is 2?",
+              "narration": "Find the 5 on a phone keypad. The 2, 4, 6 and 8 around it make a little cross. Java’s MIDP 2.0 manual suggests a way to use it. Press 2 and the game gets the message “up”. On another phone an arrow key might send the same message. Keep an eye on that 2."
             }
           },
           "playPromptEditorial": [
             "a local keypad game; compare directional keys with a physical controller mapping."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-22:1",
+            "java-me:7"
+          ]
         },
         {
           "id": "22-02",
@@ -3229,16 +3233,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Целая клавиатура в ладонях",
-              "narration": "Складной Psion давал доступ к множеству клавиш, но они не были расположены как кнопки геймпада. Для текстовых приключений это преимущество, для быстрого действия — не всегда. Форма устройства подсказывает жанр."
+              "title": "Кого впустит Esc",
+              "narration": "В стратегии Дамиана Уокера Barbarians у вас под руками клавиатура Psion Series 3, а под защитой двенадцать городов. Найдите город стрелками и нажмите Enter, чтобы узнать численность гарнизона. Пробел нужен для перемещения войск. А перед нажатием Esc подумайте. Вы закончите ход и дадите варварам возможность наступать."
             },
             "en": {
-              "title": "A full keyboard in your hands",
-              "narration": "A folding Psion provided many keys, but they were not laid out like gamepad buttons. This benefits text adventures, not always fast action. A device's shape suggests suitable genres."
+              "title": "Esc lets them in",
+              "narration": "In Damian Walker’s Barbarians you have a Psion Series 3 keyboard and twelve cities to defend. Use the arrows to find a city and press Enter to check the garrison. The space bar is for moving troops. Think twice before pressing Esc. That ends your turn and lets the barbarians advance."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "psion3:8",
+            "psion3:9"
+          ]
         },
         {
           "id": "22-03",
@@ -3247,16 +3255,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Указать прямо на предмет",
-              "narration": "Стилус позволяет выбрать предмет там, где он находится, без перемещения курсора по всей сцене. Это естественно для головоломок и интерфейсов. Но рисовать на экране и одновременно удерживать устройство — тоже отдельный навык."
+              "title": "Ржавчина в ванной",
+              "narration": "На Apple Newton улики можно искать пером. Пьер Дандюмон запустил на eMate 300 немецкую версию игры о Коломбо. На его снимке экрана Эрнст лежит в ванне. Коснитесь радиоприёмника на полке, и он появится крупным планом. А если коснуться душевой лейки, всплывёт заметка о ржавчине. Похоже, Эрнст редко пользовался душем."
             },
             "en": {
-              "title": "Pointing straight at an object",
-              "narration": "A stylus lets players choose an object where it is, without moving a cursor across the entire scene. This suits puzzles and interfaces. Drawing on a screen while holding the device is also a separate skill."
+              "title": "Rust in the bathroom",
+              "narration": "On an Apple Newton, try looking for clues with a pen. In the German Columbo game that Pierre Dandumont tried on an eMate 300, Ernst is in the bath. Tap the radio on the shelf for a closer look. Tap the showerhead and a note mentions rust. Apparently Ernst seldom used the shower."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "newton:7"
+          ]
         },
         {
           "id": "22-04",
@@ -3265,18 +3276,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игра, рассчитанная на точность",
-              "narration": "На Palm небольшие элементы можно выбирать кончиком стилуса. Хороший дизайн учитывает размер области нажатия, меню и длительность сессии. Сравните это с игрой, где единственный выбор — шаг по сетке."
+              "title": "Кто выстрелил в полицейских?",
+              "narration": "Владельцы Palm жаловались Питеру Спронку на управление в Space Trader. Иной раз они так быстро стучали пером по экрану, что по ошибке нападали на полицейский корабль. Спронк советовал включить автоповтор. Пока обстановка не меняется, корабль раз в секунду повторяет попытку атаковать или улизнуть. Теперь главное — найти маленькую кнопку Int. Она остановит повтор."
             },
             "en": {
-              "title": "A game designed for precision",
-              "narration": "On Palm, small elements can be selected with the stylus tip. Good design considers target size, menus and session length. Compare that with a game in which the only choice is a step across a grid."
+              "title": "Who fired on the police?",
+              "narration": "Pieter Spronck heard from Palm players who tapped so fast in Space Trader that they attacked a police ship by mistake. He suggested turning on automatic repetition. Once a second, as long as nothing changes, the ship tries again to attack or flee. Now the button to find is the little one marked Int. It stops the repetition."
             }
           },
           "playPromptEditorial": [
             "a local stylus-oriented Palm game."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "palm-os:9",
+            "palm-os:10"
+          ]
         },
         {
           "id": "22-05",
@@ -3285,16 +3300,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Вернуть игровые кнопки",
-              "narration": "N-Gage добавила к телефону специально расположенные физические органы управления. Но это не превратило каждую игру в привычную консольную: портретная картинка и размеры корпуса оставались. Эргономика требует согласования всех частей."
+              "title": "Снова двойка",
+              "narration": "В Tony Hawk’s Pro Skater на первой N-Gage двойка отправляет скейт в скольжение. Чтобы удержать равновесие на перилах, нажимайте на крестовине влево или вправо. А для поворота в воздухе потянитесь к единице или тройке. Если пальцы путаются, в настройках можно назначить трюкам удобные вам клавиши."
             },
             "en": {
-              "title": "Bringing back gaming buttons",
-              "narration": "N-Gage added dedicated physical controls to a phone. This did not make every game a familiar console experience: a portrait display and the case dimensions remained. Ergonomics requires all the pieces to work together."
+              "title": "Back to the 2",
+              "narration": "In Tony Hawk’s Pro Skater on the original N-Gage, 2 puts your skateboard into a grind or a slide. Left and right on the direction pad keep you balanced on the rail. For a turn in the air, reach for 1 or 3. Fingers keep getting tangled? You could assign your own keys to the tricks."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "n-gage:1"
+          ]
         },
         {
           "id": "22-06",
@@ -3303,18 +3321,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Крутить, а не нажимать",
-              "narration": "Кривошип Playdate не нужен для обычной зарядки и не заменяет все кнопки. Он служит отдельным аналоговым способом взаимодействия. Автор получает возможность придумать действие, которое просто не существовало на цифровой клавиатуре."
+              "title": "С перил на волну",
+              "narration": "Сменим скейт на доску для сёрфинга. В Whitewater Wipeout на Playdate её поворачивает рукоятка. Разработчик Джайлз Годдард подсказал, как набрать скорость. Спуститесь по волне, поднимитесь обратно и попробуйте сделать пол-оборота или целый оборот. Снова вниз и снова трюк. Вскоре за один прыжок можно успеть обернуться три, а то и четыре раза."
             },
             "en": {
-              "title": "Turning rather than pressing",
-              "narration": "Playdate's crank is not for routine charging and does not replace every button. It is a distinct analogue input. An author can invent an action that simply did not exist on a numeric keypad."
+              "title": "From the rail to the wave",
+              "narration": "Trade the skateboard for a surfboard. In Whitewater Wipeout on Playdate the crank turns the board. The developer Giles Goddard has a tip for picking up speed. Ride down the wave, head back up and try a half turn or a full spin. Come down and do it again. Soon there may be time for three or four spins in the air."
             }
           },
           "playPromptEditorial": [
             "a local crank-oriented Playdate game if input support is available."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-22:2",
+            "tour-22:3"
+          ]
         }
       ]
     },
@@ -4183,16 +4205,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Не победить, а вырастить",
-              "narration": "Tamagotchi появилась в Японии в 1996 году. Вместо задачи победить противника игрок получал существо, о котором нужно заботиться. Само устройство превращалось в напоминание о живущем внутри персонаже."
+              "title": "Четыре пустых сердечка",
+              "narration": "В ноябре 1996 года в Японии начались продажи тамагочи. А 15 мая 1997 года в США Том завёл дневник своего питомца. Назвал малыша Уэбстером. С 17:35 до шести вечера Том успел покормить его четыре раза. Когда Уэбстер позвал, Том увидел на экране четыре сердечка и отругал капризулю. А потом заметил, что сердечки пустые."
             },
             "en": {
-              "title": "Raising rather than winning",
-              "narration": "Tamagotchi appeared in Japan in 1996. Rather than defeating an opponent, the player received a creature to care for. The object itself became a reminder of the character living inside it."
+              "title": "Four empty hearts",
+              "narration": "Bandai put Tamagotchi on sale in Japan in November 1996. On 15 May 1997, in the US, Tom started a diary about his. He named the hatchling Webster. From 5:35 to 6 that evening Tom fed him four times. When Webster called for attention, Tom saw four hearts and gave him a scolding. Then he realised the hearts were empty."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tamagotchi:2",
+            "tour-29:1"
+          ]
         },
         {
           "id": "29-02",
@@ -4201,18 +4227,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Время идёт без игрока",
-              "narration": "Состояние питомца меняется, даже когда владелец занят другими делами. Игра выходит за границы сеанса. Ожидание, возвращение и забота становятся такими же важными действиями, как нажатие кнопки."
+              "title": "Что показывают весы",
+              "narration": "Дженни сохранила свой европейский тамагочи 1997 года. На её снимках за значком весов прячутся четыре экрана. Сначала возраст и вес, потом послушание, дальше два ряда сердечек по очереди. Один показывает сытость, другой настроение. На второй день жизни у сытого Уэбстера в первом ряду были закрашены все четыре сердечка, а во втором лишь два. Сыграли две короткие партии, и заполнились остальные."
             },
             "en": {
-              "title": "Time passes without the player",
-              "narration": "A pet's condition changes while its owner is occupied with other things. The game extends beyond the play session. Waiting, returning and caring become as important as pressing a button."
+              "title": "What the scales tell you",
+              "narration": "On a 1997 Tamagotchi the scales icon can tell you more than your pet’s weight. Look through the four screens on Jenny’s European toy. First come age and weight, then discipline, then hunger and happiness on separate rows of hearts. The day after hatching, Webster had four full hearts for food and two for happiness after a meal. Two quick games filled the other two."
             }
           },
           "playPromptEditorial": [
             "examine an original P1/P2 pet's status screens using a supported local copy; retain original clock semantics."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-29:2",
+            "tour-29:1"
+          ]
         },
         {
           "id": "29-03",
@@ -4221,16 +4251,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Несколько пикселей, много характера",
-              "narration": "На крошечном дисплее мало места для мимики и сложной анимации. Но последовательность состояний и реакций помогает игроку воспринимать персонажа как индивидуальность. Здесь выразительность рождается из поведения."
+              "title": "У Уэбстера свой распорядок",
+              "narration": "19 мая без пяти полночь Том задал в дневнике вопрос. Если однажды Уэбстера не станет и из яйца вылупится новый тамагочи, будет ли это прежний Уэбстер? Том уже считал питомца живым. В тот вечер он хотел поиграть в десять, а Уэбстер уснул ещё в девять."
             },
             "en": {
-              "title": "A few pixels, plenty of character",
-              "narration": "A tiny display leaves little room for expressions and elaborate animation. A sequence of states and reactions nevertheless helps a player perceive a character as an individual. Expression comes from behaviour."
+              "title": "Webster keeps his own hours",
+              "narration": "On 19 May, at five minutes to midnight, Tom put a question in his diary. If he hatched another Tamagotchi when Webster was gone, would it still be Webster? He was beginning to think of his pet as alive. That evening he’d wanted to play at ten. Webster had gone to sleep at nine."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-29:1"
+          ]
         },
         {
           "id": "29-04",
@@ -4239,18 +4272,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Когда цель меняется",
-              "narration": "В типичной Game & Watch игрок стремится к счёту и избегает ошибок. Виртуальный питомец тоже использует простые сигналы, но предлагает другой смысл действий. Один дизайн оценивает результат, другой приглашает заботиться."
+              "title": "Пять минут после игры",
+              "narration": "А что происходит с Game & Watch, когда игра закончена? Оставьте Donkey Kong II от Nintendo в покое минут на пять, и на экране снова появятся часы. Рекорд ещё можно посмотреть. Зажмите кнопку Game A или Game B, и вы увидите лучший результат в этом режиме. Отпустите, и начнётся новая партия."
             },
             "en": {
-              "title": "When the objective changes",
-              "narration": "In a typical Game & Watch game, the player pursues a score and avoids mistakes. A virtual pet also uses simple signals but gives actions a different meaning. One design measures results; the other invites care."
+              "title": "Five minutes after the game",
+              "narration": "What happens to a Game & Watch when the game ends? Leave Nintendo’s Donkey Kong II alone for about five minutes and the time reappears. You can still check your best score. Hold down the button for Game A or Game B to see the record for that game. Let go and a new round begins."
             }
           },
           "playPromptEditorial": [
             "contrast a score-based Game & Watch session with a pet status check."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gamewatch:1"
+          ]
         },
         {
           "id": "29-05",
@@ -4259,16 +4295,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Питомец переезжает в телефон",
-              "narration": "Позднее виртуальные питомцы стали появляться и в загружаемых мобильных играх. Телефон уже был рядом с хозяином почти весь день. Но программа внутри универсального устройства ощущается не совсем так, как отдельный предмет с одним предназначением."
+              "title": "Пропустить ночь",
+              "narration": "В декабре 2005 года Bandai Networks объяснила, зачем европейской телефонной версии тамагочи две скорости игры и возможность пропустить сон питомца. Игру приспосабливали к телефонам, на которых Java-программа не могла работать в фоновом режиме. В феврале следующего года Дин Мортлок из Pocket Gamer нашёл знакомый значок. Весы по-прежнему показывали возраст, вес и те самые четыре сердечка."
             },
             "en": {
-              "title": "The pet moves into a telephone",
-              "narration": "Virtual pets later appeared in downloadable mobile games too. A telephone was already close to its owner for much of the day. Yet software inside a general-purpose device feels different from a dedicated object with one purpose."
+              "title": "Skip the night",
+              "narration": "In December 2005 Bandai Networks explained why the European phone edition of Tamagotchi would let you choose between two speeds and skip a pet’s sleep. It had to work on phones that couldn’t keep a Java game running in the background. In February 2006, Pocket Gamer’s Dean Mortlock found a familiar icon. The scales still showed age, weight and those four hearts."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-29:3",
+            "tour-29:4"
+          ]
         },
         {
           "id": "29-06",
@@ -4277,17 +4317,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Почему мы возвращаемся",
-              "narration": "Обычная игрушка ждёт, пока её возьмут. Tamagotchi предлагает представить, что она сама продолжала жить. Такое отношение между игроком и карманным устройством оказалось не менее важным изобретением, чем новый экран или процессор."
+              "title": "Вернуться к Рождеству",
+              "narration": "Один из ответов на вопрос Тома есть в дневнике Кэтрин Дрейк. 16 декабря 1997 года она потеряла Мимитчи и вывела из яйца нового малыша. Надеялась снова увидеть Мимитчи к Рождеству. Через четыре дня в магазине Toys R Us у полок с плюшевыми зверями Кэтрин взглянула на экран жёлто-чёрного яйца. Вот и он, на счётчике возраста пятёрка. Для Кэтрин Мимитчи вернулся."
             },
             "en": {
-              "title": "Why we return",
-              "narration": "An ordinary toy waits to be picked up. Tamagotchi invites us to imagine that it has continued living. That relationship between player and pocket device was an invention as significant as a new display or processor."
+              "title": "Back by Christmas",
+              "narration": "Katherine Drake’s diary suggests an answer to Tom’s question. On 16 December 1997 she lost Mimitchi and hatched another egg. She hoped to see Mimitchi again by Christmas. Four days later, shopping at Toys R Us, she checked the yellow and black egg in the stuffed animal aisle. There he was, aged five on the little display. To Katherine, Mimitchi was back."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional source:** https://tamagotchi-official.com/jp/history/"
+          "editorialNotes": [],
+          "citations": [
+            "tamagotchi:16",
+            "tour-29:5",
+            "tour-29:6"
           ]
         }
       ]
@@ -4308,16 +4351,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Когда пропадает витрина",
-              "narration": "У операторских платформ игры часто были связаны с конкретной сетью, сайтом и поколением телефона. Закрытие сервиса может оставить мало следов того, что предлагалось игрокам. Каталог и реклама становятся историческими свидетельствами."
+              "title": "Острова вернулись раньше",
+              "narration": "Официальные сайты японской службы i-mode закрылись 30 ноября 2021 года. Планы оператора DoCoMo отключить службу подтолкнули студию G-MODE к переизданию старых игр. Коити Такэсита вспоминал, как часто их просили вернуть Flyhight Cloudia. В этой ролевой игре вы летаете на воздушном корабле между парящими островами. Ко дню закрытия сайтов острова уже вернулись. Версия для Nintendo Switch вышла 16 апреля 2020 года."
             },
             "en": {
-              "title": "When the storefront disappears",
-              "narration": "Carrier platforms often tied games to a particular network, website and handset generation. A service closure may leave few traces of what players were offered. Catalogues and advertisements become historical evidence."
+              "title": "The islands came back first",
+              "narration": "Japan’s official i-mode sites closed on 30 November 2021. News of DoCoMo’s plans to end the service spurred G-MODE to bring back old games. Koichi Takeshita of G-MODE recalled how often players had asked for Flyhight Cloudia, a role-playing game where you fly an airship between floating islands. By the time the sites closed, the islands were back. The Nintendo Switch edition came out on 16 April 2020."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "doja:11",
+            "tour-30:1",
+            "tour-30:2"
+          ]
         },
         {
           "id": "30-02",
@@ -4326,16 +4374,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Файл ещё не вся игра",
-              "narration": "У нативных мобильных приложений могли быть зависимости от устройства и инфраструктуры доставки. Даже найденный файл не всегда достаточно просто открыть. Сохранять нужно сведения о версии, окружении и условиях первоначального распространения."
+              "title": "Игра обрывается на 25-м уровне",
+              "narration": "Перед вами копия Bubble Bobble всего с 25 уровнями. Запишете в опись как неполную? Загляните в объявление корейского оператора KTF за июль 2005 года. Для пробной версии сто уровней сократили до 25. За саму игру денег не брали, платили за передачу данных при загрузке. Первыми попробовать её могли владельцы телефонов с BREW. Версию для WIPI обещали к концу месяца."
             },
             "en": {
-              "title": "A file is not yet the whole game",
-              "narration": "Native mobile applications could depend on a device and distribution infrastructure. Even a recovered file cannot always simply be opened. Version, environment and original distribution information need preservation too."
+              "title": "A game that ends at level 25",
+              "narration": "Would you mark a copy of Bubble Bobble with only 25 levels as incomplete? Look at the Korean operator KTF’s announcement from July 2005. It had cut a hundred levels down to 25 for a trial. Players could try it at no charge for the game, though they paid for the download traffic. Phones with BREW came first. KTF planned to add WIPI phones later that month."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-30:3",
+            "tour-30:4",
+            "tour-30:5"
+          ]
         },
         {
           "id": "30-03",
@@ -4344,18 +4397,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Имя переживает службу",
-              "narration": "Поздняя N-Gage существовала как сервис, а не только как устройство. После его закрытия меняется возможность доступа к каталогу и сетевым функциям. История обеих эпох требует различать игры на носителях и игры, распространявшиеся через сервис."
+              "title": "А новый рекорд можно отправить?",
+              "narration": "Сравните надпись N-Gage на игровой карточке и в службе загрузок, которую Nokia открыла позже. Старые карточки к новым телефонам не подходили. А если вы заплатили за скачанную игру? В 2009 году Nokia заверила покупателей, что их игры продолжат работать на совместимых телефонах. Для отправки нового рекорда в N-Gage Arena нужна была сама служба, которую Nokia собиралась закрыть."
             },
             "en": {
-              "title": "A name outlives a service",
-              "narration": "The later N-Gage existed as a service rather than merely a device. Its closure changed access to the catalogue and network features. The history of both eras requires distinguishing games on media from games distributed through a service."
+              "title": "Can I post a new score?",
+              "narration": "Look for the N-Gage name on a game card and on a phone with Nokia’s later download service. The old card wouldn’t work in the new phone. What about a game you’d paid to download? In 2009 Nokia told customers their purchases would keep working on compatible phones. Sending a new high score to N-Gage Arena was another matter. That depended on a service Nokia was winding down."
             }
           },
           "playPromptEditorial": [
             "compare metadata of first-generation and second-generation local N-Gage titles, without attempting to restore defunct services."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "n-gage:8",
+            "tour-30:6"
+          ]
         },
         {
           "id": "30-04",
@@ -4364,18 +4421,24 @@
           ],
           "copy": {
             "ru": {
-              "title": "Когда исчезает способ запуска",
-              "narration": "Adobe завершила поддержку Flash Player в конце 2020 года. Множество старых игр оказались отделены от привычного способа запуска. Проекты совместимости помогают вновь увидеть произведения, но не заменяют разрешение правообладателя."
+              "title": "Прочитайте титры",
+              "narration": "Adobe прекратила поддержку Flash Player 31 декабря 2020 года. С 12 января 2021 года сам проигрыватель начал блокировать содержимое Flash. Как старые игры снова попали в браузер? На сайте Newgrounds для запуска файлов Flash используют эмулятор Ruffle. Теперь откройте титры на странице Canabalt. Игру тоже сделали на Flash, но здесь есть другой ответ. Кэмерон Тейлор подготовил версию на HTML5."
             },
             "en": {
-              "title": "When the way to run a game disappears",
-              "narration": "Adobe ended Flash Player support at the end of 2020. Many old games were separated from their familiar way of running. Compatibility projects help make works visible again, but cannot replace a rights holder's permission."
+              "title": "Read the credits",
+              "narration": "Adobe ended support for Flash Player on 31 December 2020. On 12 January 2021 the player started blocking Flash content. How could an old game turn up again in a browser? Newgrounds uses the emulator Ruffle to run Flash files. Now read the credits on the page for Canabalt, originally a Flash game. They give another answer. Cameron Taylor made an HTML5 version."
             }
           },
           "playPromptEditorial": [
             "a legally obtained local Flash game; inspect its source and edition metadata."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "adobe-flash:1",
+            "adobe-flash:2",
+            "adobe-flash:8",
+            "adobe-flash:9"
+          ]
         },
         {
           "id": "30-05",
@@ -4384,16 +4447,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Название без документации",
-              "narration": "В малоизвестных мобильных форматах название файла иногда остаётся единственным первым ключом. Не всякая догадка о происхождении игры верна. Хороший музей оставляет вопрос открытым, пока не появятся достаточные свидетельства."
+              "title": "Кто создал эту папку?",
+              "narration": "В индонезийском обзоре телефона K-Touch E329 среди папок на карте памяти есть mythroad. Китайская памятка советует искать такое название, чтобы понять, идут ли на телефоне игры формата MRP. И тут же предостерегает. Карта могла побывать в другом телефоне. Стоит также проверить, можно ли в меню обновить список игр. Одной папки для ответа мало."
             },
             "en": {
-              "title": "A name without documentation",
-              "narration": "In obscure mobile formats, a filename may be the first surviving clue. Not every guess about a game's origins is correct. A good museum leaves a question open until enough evidence appears."
+              "title": "Who made this folder?",
+              "narration": "An Indonesian review of the K-Touch E329 lists a folder called mythroad on the memory card. A Chinese guide suggests looking for just that name when trying to identify a phone that can run MRP games. Then comes a warning. The card might have been in another phone first. The guide suggests checking for an option to update the games list too. The folder alone leaves the question open."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mrp:10",
+            "mrp:5"
+          ]
         },
         {
           "id": "30-06",
@@ -4402,17 +4469,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Сохранение как совместная работа",
-              "narration": "Исходники, авторские лицензии, оригинальные сборки, инструкции и воспоминания владельцев дополняют друг друга. У открытых портативок особенно видно, как сообщество продлевает жизнь программ. Сохранённая история — не просто папка файлов, а понятный контекст."
+              "title": "Ответ на третьей странице",
+              "narration": "В прошивку 2.0 для GP2X входила демоверсия платной стрелялки Vektar. А где искать бесплатную игру? Откройте на форуме тему Vektar 0.9 и перейдите на третью страницу. Именно там разработчик Dzz объявил о выходе версии 1.0. Достаточно было положить рядом с игрой файл vektar.cfg, чтобы менять управление. Участник форума scorpio провозился с настройками дольше, чем с самой игрой."
             },
             "en": {
-              "title": "Preservation as shared work",
-              "narration": "Source code, authors' licences, original builds, instructions and owners' recollections complement one another. Open handhelds make the community's role in prolonging software life especially visible. Preserved history is not just a folder of files, but an intelligible context."
+              "title": "The answer on page three",
+              "narration": "A demo of the commercial edition of the GP2X shooter Vektar came with firmware 2.0. Where’s the free edition? Open a forum thread called Vektar 0.9 and turn to page three. There the developer, Dzz, announced version 1.0. Put a file named vektar.cfg beside the game and you could change the controls. A player called scorpio spent more time playing with those settings than with the game."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional source:** https://www.adobe.com/products/flashplayer/end-of-life.html"
+          "editorialNotes": [],
+          "citations": [
+            "gp2x:10",
+            "gp2x:11"
           ]
         }
       ]

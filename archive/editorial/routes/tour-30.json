@@ -1,0 +1,205 @@
+{
+  "id": "tour-30",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "30-01": {
+      "sources": [
+        "doja:11",
+        "tour-30:1",
+        "tour-30:2"
+      ],
+      "supports": "DoCoMo’s 2021 deadline for official i-mode sites. Takeshita’s account of the shutdown announcement and player requests, plus G-MODE’s exact Switch date, airship and islands. The release preceded the closure."
+    },
+    "30-02": {
+      "sources": [
+        "tour-30:3",
+        "tour-30:4",
+        "tour-30:5"
+      ],
+      "supports": "KTF’s shortened trial and separate data charge. Contemporary reporting distinguishes BREW availability from planned WIPI support. Earlier Korean trade coverage establishes the English game title only."
+    },
+    "30-03": {
+      "sources": [
+        "n-gage:8",
+        "tour-30:6"
+      ],
+      "supports": "Incompatible first-generation cards, downloadable later service and Nokia’s distinction between games kept on suitable phones and online community features. No claim that a saved purchase could be transferred or that scores were erased on a specific date."
+    },
+    "30-04": {
+      "sources": [
+        "adobe-flash:1",
+        "adobe-flash:2",
+        "adobe-flash:8",
+        "adobe-flash:9"
+      ],
+      "supports": "Saltsman describes the Flash edition. Adobe confirms support and blocking dates, Fulp describes Newgrounds using Ruffle, and the Canabalt credits identify the Haxe/HTML5 port. No claim that this port runs in Ruffle."
+    },
+    "30-05": {
+      "sources": [
+        "mrp:10",
+        "mrp:5"
+      ],
+      "supports": "Berita Fajar on a microSD card inspected with an E329, then two clues proposed by h653835477. The possible earlier use of the card in another phone leaves software compatibility unresolved."
+    },
+    "30-06": {
+      "sources": [
+        "gp2x:10",
+        "gp2x:11"
+      ],
+      "supports": "Dzz distinguishes the commercial demo from the free game. Page 3 of the older Vektar 0.9 thread is where he announces 1.0 and documents the settings file. The forum user’s report is personal.",
+      "earlierLeads": [
+        "**Additional source:** https://www.adobe.com/products/flashplayer/end-of-life.html"
+      ]
+    }
+  },
+  "thread": "Keep Lost digital worlds. Invite the visitor to identify what survives and how to label it. Player requests, an operator’s price notice, a closing announcement, a game’s credits, a folder list and a forum thread each answer a different question.",
+  "limits": [
+    "The Switch date belongs to the reissue, not an i-mode launch. DoCoMo’s announced shutdown was one factor in G-MODE’s decision. Korean sources distinguish the 2005 trial and planned WIPI offering from the full game. Nokia’s statements are reported plans. Early projected shutdown dates differ from later reporting, so they are not presented as the final service dates."
+  ],
+  "references": [
+    {
+      "url": "https://gamebiz.jp/news/405070",
+      "type": "interview",
+      "language": "ja",
+      "date": "2025-05-01",
+      "by": "竹下功一 / gamebiz",
+      "title": "5年間で眠れるフィーチャーフォンゲームを112本復刻「G-MODEアーカイブス」立役者 竹下功一氏が語る過去の名作を未来へ届ける挑戦",
+      "locator": "Opening answers on 112 titles, requests from customers and the origins of the project",
+      "supports": "Requests for Flyhight Cloudia, the push from DoCoMo’s planned i-mode shutdown and the decision to reproduce earlier editions.",
+      "topics": {
+        "en": "Why G-MODE brought games back",
+        "ru": "Зачем G-MODE возвращала игры",
+        "es": "Por qué G-MODE recuperó sus juegos",
+        "pt-BR": "Por que a G-MODE recuperou os jogos",
+        "fr": "Pourquoi G-MODE a ressorti ses jeux",
+        "de": "Warum G-MODE Spiele zurückbrachte",
+        "ja": "G-MODEが復刻を始めたきっかけ",
+        "zh-CN": "G-MODE 为何重发旧作",
+        "ar": "لماذا أعادت G-MODE إصدار الألعاب",
+        "he": "למה G-MODE הוציאה מחדש משחקים"
+      }
+    },
+    {
+      "url": "https://info.gmodecorp.com/gmodearchives/FlyhightCloudia/",
+      "type": "primary",
+      "language": "ja",
+      "date": null,
+      "by": "G-MODE",
+      "title": "フライハイトクラウディア",
+      "locator": "Opening description and 製品情報",
+      "supports": "RPG, airship journeys between floating islands, 16 April 2020 Switch edition and later Steam date.",
+      "topics": {
+        "en": "Flyhight Cloudia on Switch",
+        "ru": "Flyhight Cloudia на Switch",
+        "es": "Flyhight Cloudia en Switch",
+        "pt-BR": "Flyhight Cloudia no Switch",
+        "fr": "Flyhight Cloudia sur Switch",
+        "de": "Flyhight Cloudia auf der Switch",
+        "ja": "Switch版フライハイトクラウディア",
+        "zh-CN": "Switch 版 Flyhight Cloudia",
+        "ar": "لعبة Flyhight Cloudia على سويتش",
+        "he": "‏Flyhight Cloudia לסוויץ׳"
+      }
+    },
+    {
+      "url": "https://www.newswire.co.kr/newsRead.php?no=66856",
+      "type": "primary",
+      "language": "ko",
+      "date": "2005-07-21",
+      "by": "KTF / 뉴스와이어",
+      "title": "KTF, 인기 모바일 게임 체험판 출시",
+      "locator": "22 July announcement, charges and 보글보글 체험판",
+      "supports": "25 rounds from the full 100 in the KTF trial, free of game fee with a separate data charge, Multipack Mobile Shop, Hot & New.",
+      "topics": {
+        "en": "KTF’s 25-round trial",
+        "ru": "Пробные 25 уровней у KTF",
+        "es": "La prueba de 25 niveles de KTF",
+        "pt-BR": "A demonstração de 25 fases da KTF",
+        "fr": "Les 25 niveaux à l’essai de KTF",
+        "de": "25 Level zum Testen bei KTF",
+        "ja": "KTFの25面体験版",
+        "zh-CN": "KTF 的 25 关试玩版",
+        "ar": "نسخة KTF التجريبية من 25 مرحلة",
+        "he": "גרסת הניסיון של KTF עם 25 שלבים"
+      }
+    },
+    {
+      "url": "https://www.fnnews.com/news/200507211330583742",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2005-07-21",
+      "by": "윤봉섭 / 파이낸셜뉴스",
+      "title": "체험판 모바일게임 출시 KTF ‘보글보글’등 2종류",
+      "locator": "First three paragraphs, updated 7 November 2014",
+      "supports": "The trial was announced first for BREW phones. The WIPI version was planned for the end of July.",
+      "topics": {
+        "en": "BREW before WIPI",
+        "ru": "Сначала BREW, потом WIPI",
+        "es": "BREW antes que WIPI",
+        "pt-BR": "BREW antes do WIPI",
+        "fr": "BREW avant WIPI",
+        "de": "BREW vor WIPI",
+        "ja": "WIPIに先行したBREW版",
+        "zh-CN": "BREW 版先于 WIPI 版",
+        "ar": "نسخة BREW قبل WIPI",
+        "he": "גרסת BREW לפני WIPI"
+      }
+    },
+    {
+      "url": "https://inews24.com/view/95977",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2003-08-06",
+      "by": "아이뉴스24",
+      "title": "보글보글(Bubble Bobble), 80년대 최고인기 게임이 손안에",
+      "locator": "Heading and Multipack Mobile Shop listing",
+      "supports": "Identifies the Korean name 보글보글 with Bubble Bobble, a Multipack title. No prices or edition details carried over to 2005.",
+      "topics": {
+        "en": "The Korean name for Bubble Bobble",
+        "ru": "Корейское название Bubble Bobble",
+        "es": "El nombre coreano de Bubble Bobble",
+        "pt-BR": "O nome coreano de Bubble Bobble",
+        "fr": "Le nom coréen de Bubble Bobble",
+        "de": "Der koreanische Name von Bubble Bobble",
+        "ja": "韓国でのバブルボブルの名前",
+        "zh-CN": "《泡泡龙》的韩文名",
+        "ar": "الاسم الكوري للعبة Bubble Bobble",
+        "he": "השם הקוריאני של Bubble Bobble"
+      }
+    },
+    {
+      "url": "https://www.pocketgamer.com/news/n-gage-dies-part-2-nokia-informs-the-relatives-answers-questions/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2009-10-30",
+      "by": "Nokia, quoted by Rob Hearn / Pocket Gamer",
+      "title": "N-Gage dies. Part 2: Nokia informs the relatives, answers questions",
+      "locator": "What will happen to N-Gage Arena? and What will happen to my games?",
+      "supports": "Nokia’s assurances on purchased games for compatible devices, contrasting future loss of community features and naming score submissions.",
+      "topics": {
+        "en": "Nokia’s answers to N-Gage players",
+        "ru": "Ответы Nokia игрокам N-Gage",
+        "es": "Respuestas de Nokia a los jugadores de N-Gage",
+        "pt-BR": "Respostas da Nokia aos jogadores de N-Gage",
+        "fr": "Réponses de Nokia aux joueurs N-Gage",
+        "de": "Nokias Antworten an N-Gage-Spieler",
+        "ja": "N-Gageの利用者へのノキアの回答",
+        "zh-CN": "诺基亚给 N-Gage 玩家的答复",
+        "ar": "إجابات نوكيا عن أسئلة لاعبي N-Gage",
+        "he": "התשובות של נוקיה לשחקני N-Gage"
+      }
+    }
+  ]
+}

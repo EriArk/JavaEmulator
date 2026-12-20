@@ -1,0 +1,130 @@
+{
+  "id": "tour-22",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "22-01": {
+      "sources": [
+        "tour-22:1",
+        "java-me:7"
+      ],
+      "supports": "MIDP 2.0 Canvas examples for directions on a numeric pad or arrows and GameCanvas for querying key state. This is a possible mapping and not a claim about the bundled games on the displayed phone."
+    },
+    "22-02": {
+      "sources": [
+        "psion3:8",
+        "psion3:9"
+      ],
+      "supports": "Walker’s Barbarians on the original Series 3, twelve cities. Playing the Game, Information About Your Empire and The Barbarians Advance. Enter for location, space for move, Esc for end turn. An enemy advance can happen next."
+    },
+    "22-03": {
+      "sources": [
+        "newton:7"
+      ],
+      "supports": "Dandumont’s German Columbos Krimi-Stunde card for Newton, on his eMate 300. Inspected the actual article illustrations Picture-5 through Picture-8. Ernst in the bath, radio detail and notes on the rusty showerhead. No culprit or English demo inferred."
+    },
+    "22-04": {
+      "sources": [
+        "palm-os:9",
+        "palm-os:10"
+      ],
+      "supports": "Spronck’s FAQ on numerous stylus taps and Tips paragraph beginning If you are wearing out your screen. Police ship error, one-second automatic repeat of Attack or Flee until conditions change, and Int. button."
+    },
+    "22-05": {
+      "sources": [
+        "n-gage:1"
+      ],
+      "supports": "Original Tony Hawk’s Pro Skater manual, diagram p. 4 and Controls p. 7. Direction pad for balance, keypad 2 for Grind or Slide and 1 and 3 for turns while airborne. Remappable trick keys."
+    },
+    "22-06": {
+      "sources": [
+        "tour-22:2",
+        "tour-22:3"
+      ],
+      "supports": "Chuhai Labs’ Whitewater Wipeout on Playdate and Goddard’s account of using the crank to turn the surfboard and doing tricks to gain speed. Not a guaranteed score strategy."
+    }
+  },
+  "thread": "The title stands. Try one awkward action per stop, from the arrow hidden in a number to the precise turn of a surfboard. The meaning of 2 at the start comes back in the fifth stop. No presumption of imported game files.",
+  "limits": [
+    "MIDP’s example does not prescribe one keypad mapping for all Nokia phones. The surf technique is the developer’s advice and the outcome depends on the player."
+  ],
+  "references": [
+    {
+      "url": "https://docs.oracle.com/javame/config/cldc/ref-impl/midp2.0/jsr118/javax/microedition/lcdui/Canvas.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2006",
+      "by": "Sun Microsystems & Motorola",
+      "title": "Canvas (MID Profile)",
+      "locator": "MIDP 2.0, Game Actions, example just before Commands",
+      "supports": "Abstract movement and action names. Implementations may associate arrows or number keys 2, 4, 6 and 8 with directions. Up on 2 is the explicit example. Date from page copyright.",
+      "topics": {
+        "en": "When 2 means up",
+        "ru": "Когда двойка ведёт вверх",
+        "es": "Cuando el 2 significa subir",
+        "pt-BR": "Quando o 2 manda subir",
+        "fr": "Quand le 2 fait monter",
+        "de": "Wenn die 2 nach oben führt",
+        "ja": "2が上を意味するとき",
+        "zh-CN": "按2向上走",
+        "ar": "عندما يعني 2 الصعود",
+        "he": "כש־2 פירושו למעלה"
+      }
+    },
+    {
+      "url": "https://play.date/games/whitewater-wipeout/",
+      "type": "primary",
+      "language": "en",
+      "date": "2022-07-06",
+      "by": "Chuhai Labs / Panic",
+      "title": "Whitewater Wipeout",
+      "locator": "Description and note on precise movement",
+      "supports": "Surfing, precise crank use, d-pad occasional, A and B mainly in menus. Date of last page update.",
+      "topics": {
+        "en": "Surfing with the crank",
+        "ru": "На волне с рукояткой",
+        "es": "Surf con manivela",
+        "pt-BR": "Surfe com manivela",
+        "fr": "Surfer à la manivelle",
+        "de": "Surfen mit der Kurbel",
+        "ja": "クランクで波乗り",
+        "zh-CN": "用摇柄冲浪",
+        "ar": "ركوب الموج بالذراع الدوّارة",
+        "he": "גלישה בעזרת הידית"
+      }
+    },
+    {
+      "url": "https://podcast.play.date/episodes/s01e02/transcript/",
+      "type": "interview",
+      "language": "en",
+      "date": "2022-04-26",
+      "by": "Christa Mrgan / Playdate Podcast",
+      "title": "Episode 2: Whitewater Wipeout",
+      "locator": "Giles Goddard on choosing the crank, physics and how to gain speed",
+      "supports": "Crank control over the board, descending then climbing the wave and trying half or full turns for speed, leading to multiple rotations.",
+      "topics": {
+        "en": "Goddard’s first trick",
+        "ru": "Первый трюк по совету Годдарда",
+        "es": "El primer truco que aconseja Goddard",
+        "pt-BR": "A primeira manobra que Goddard sugere",
+        "fr": "La première figure conseillée par Goddard",
+        "de": "Goddards Tipp für den ersten Trick",
+        "ja": "ゴダードが勧める最初の技",
+        "zh-CN": "戈达德推荐的第一个动作",
+        "ar": "أولى الحركات التي ينصح بها غودارد",
+        "he": "התרגיל הראשון שגודארד ממליץ עליו"
+      }
+    }
+  ]
+}
