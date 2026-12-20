@@ -1,0 +1,128 @@
+{
+  "id": "tour-28",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "28-01": {
+      "sources": [
+        "gamewatch:1"
+      ],
+      "supports": "Printed pp. 6 and 7, Beginning of the Game and Miss. TIME does not interrupt play. After the last Junior and a wait of about five minutes, time returns automatically."
+    },
+    "28-02": {
+      "sources": [
+        "tamagotchi:10",
+        "gamewatch:1"
+      ],
+      "supports": "Bandai sections 1 to 3. Hatching about five minutes after setting the clock, call and hunger hearts. The parallel clock experiment is proposed to the visitor. The five minutes are approximate on both."
+    },
+    "28-03": {
+      "sources": [
+        "tour-28:1"
+      ],
+      "supports": "Nokia’s J2ME guide recommends pausing for calls and vCards, and waiting for another key after Continue. A proposed interface, not a promise every game did this."
+    },
+    "28-04": {
+      "sources": [
+        "tour-28:2"
+      ],
+      "supports": "The Palm manual explains stylus moves, matches, U and a fifteen-move buffer. Quit and reopen restores board position but loses the undo history."
+    },
+    "28-05": {
+      "sources": [
+        "adobe-flash:1"
+      ],
+      "supports": "Saltsman’s The Player’s Motion gives the 480 pixel stage and the limit of 800 pixels per second in the Flash version. Dividing gives 0.6 seconds to traverse that width at full speed."
+    },
+    "28-06": {
+      "sources": [
+        "tour-28:3",
+        "tamagotchi:10"
+      ],
+      "supports": "Joelle Tindall gives the purpose, crank and time limit. The Egg Man senses movement. Five minutes less one minute is a comparison to the opening wait, not a Tamagotchi timer displayed on Playdate."
+    }
+  },
+  "thread": "Set the clock on the egg when Donkey Kong II ends. A ringing phone, an unfinished puzzle and a rooftop sprint give a sense of how long different games let you look away. Touch Egg measures the first minute of the wait.",
+  "limits": [
+    "The first stop refers to JR-55. Bandai’s Japanese guide describes its reissue with the 1996 program. The five-minute waits are approximate. The Nokia passage describes recommended behaviour. Vexed distinguishes ordinary exit from a backup and restore. The Canabalt figure is the ideal time to traverse a full view, not the time available for every jump. The final minute is a limit set by Touch Egg."
+  ],
+  "references": [
+    {
+      "url": "https://www.cin.ufpe.br/~mlearning/intranet/chi_guidelines/Series_40_DP_1_0_Usability_Guidelines_For_J2ME_Games_v1_1_en.pdf#page=28",
+      "type": "primary",
+      "language": "en",
+      "date": "2004-04-01",
+      "by": "Forum Nokia",
+      "title": "Series 40 Developer Platform 1.0: Usability Guidelines For J2ME Games",
+      "locator": "Version 1.1, pp. 24, 27–28, Main menu and Pause and save game",
+      "supports": "Suggested interruption handling includes calls, calendar and clock alarms and incoming vCards. The first choice in the pause menu is to continue. The game should then wait for a key. These are recommendations, not automatic behaviour.",
+      "topics": {
+        "en": "After an interruption",
+        "ru": "После паузы",
+        "es": "Tras una pausa",
+        "pt-BR": "Depois de uma pausa",
+        "fr": "Après une pause",
+        "de": "Nach der Pause",
+        "ja": "中断と再開",
+        "zh-CN": "中断后继续",
+        "ar": "بعد المقاطعة",
+        "he": "אחרי הפסקה"
+      }
+    },
+    {
+      "url": "https://vexed.sourceforge.net/page2/instructions.html",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "The Vexed Team",
+      "title": "Vexed! Instructions",
+      "locator": "Basic Game Play, Undo, note after Restart and Game Options",
+      "supports": "Matching blocks disappear. Fifteen moves can be undone. The board survives a normal exit in unsaved preferences, the undo buffer does not. Position is not included in HotSync. The footer carries 2006.",
+      "topics": {
+        "en": "Returning to Vexed",
+        "ru": "Возвращение в Vexed",
+        "es": "Volver a Vexed",
+        "pt-BR": "Voltar ao Vexed",
+        "fr": "Reprendre Vexed",
+        "de": "Zurück zu Vexed",
+        "ja": "Vexedの再開",
+        "zh-CN": "回到 Vexed",
+        "ar": "العودة إلى Vexed",
+        "he": "חזרה אל Vexed"
+      }
+    },
+    {
+      "url": "https://play.date/games/touch-egg/",
+      "type": "developer",
+      "language": "en",
+      "date": "2024-05-21",
+      "by": "Joelle Tindall / Playdate Catalog",
+      "title": "Touch Egg",
+      "locator": "Game description, credits, More cool info",
+      "supports": "Sixty seconds, crank, touch the egg, movement-sensitive Egg Man. First publication date on the Playdate Catalog page, updated July 11. Pulp game with A and crank input.",
+      "topics": {
+        "en": "One minute with an egg",
+        "ru": "Минута с яйцом",
+        "es": "Un minuto con el huevo",
+        "pt-BR": "Um minuto com o ovo",
+        "fr": "Une minute avec un œuf",
+        "de": "Eine Minute mit dem Ei",
+        "ja": "卵と過ごす1分間",
+        "zh-CN": "和鸡蛋相处的一分钟",
+        "ar": "دقيقة مع البيضة",
+        "he": "דקה עם הביצה"
+      }
+    }
+  ]
+}

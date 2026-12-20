@@ -77,16 +77,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игрушка с заменяемыми играми",
-              "narration": "В 1979 году Microvision предложила необычный ответ на простой вопрос: зачем покупать новую электронную игрушку для каждой игры? В сменной панели находился даже собственный процессор. Сам экран — всего 16 × 16 точек — оставался общим."
+              "title": "Ручка и три ряда кирпичей",
+              "narration": "Вот и наш первый мячик. В Block Buster крутите ручку, чтобы подставить под него ракетку и разбить три ряда кирпичей. Кнопка PADDLE меняет ширину ракетки. Выберете узкую — мяч полетит только по диагонали. А чтобы сменить игру на Microvision фирмы Milton Bradley образца 1979 года, придётся снять почти всю переднюю панель. Это и есть картридж, внутри у него свой процессор."
             },
             "en": {
-              "title": "A toy with replaceable games",
-              "narration": "In 1979, Microvision offered an unusual answer to a simple question: why buy another electronic toy for every game? Each interchangeable game panel even contained its own processor. The tiny 16 × 16 display belonged to the shared unit."
+              "title": "A knob and three rows of bricks",
+              "narration": "Here’s our first ball. In Block Buster, turn the knob to slide a paddle under it and knock down three rows of bricks. The PADDLE button sets the width. Pick the narrower paddle and the ball will only bounce diagonally. For another game on Milton Bradley’s 1979 Microvision, lift off almost the entire front. That’s the cartridge, processor and all."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "microvision:2",
+            "microvision:7",
+            "microvision:8"
+          ]
         },
         {
           "id": "01-02",
@@ -95,18 +100,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игра и часы",
-              "narration": "Годом позже Nintendo начала выпускать Game & Watch. Вместо универсальной машины — тонкий предмет с заранее нарисованной сценой. Он помещался в карман и всегда был готов к короткой игре."
+              "title": "Я же поймал!",
+              "narration": "В апреле 1980 года Nintendo уместила жонглёра и часы в первой игрушке серии Game & Watch под названием Ball. Для рук жонглёра на экране было заготовлено несколько положений. Как обидно услышать сигнал промаха, когда точно знаешь, что поймал мяч! Программист Такэхиро Идзуси вспоминал, что команда дала игроку небольшой запас времени на ловлю мяча."
             },
             "en": {
-              "title": "A game and a clock",
-              "narration": "A year later, Nintendo began releasing Game & Watch. Instead of a universal machine, it offered a slim object with a pre-drawn scene. It fit in a pocket and was always ready for a quick game."
+              "title": "Did I catch it?",
+              "narration": "In April 1980 Nintendo put a juggler and a clock in the first Game & Watch, Ball. The juggler’s hands had a few fixed positions. How unfair to hear a buzz when you’re sure you’ve caught the ball! Programmer Takehiro Izushi recalled that the team allowed a little leeway in the timing."
             }
           },
           "playPromptEditorial": [
             "Donkey Kong II; compare a fixed scene with a pixel display if a suitable copy is present."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gamewatch:5",
+            "gamewatch:6",
+            "gamewatch:7"
+          ]
         },
         {
           "id": "01-03",
@@ -115,16 +125,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Картриджи возвращаются",
-              "narration": "В 1984 году японская Epoch выпустила Game Pocket Computer. Матрица экрана позволяла рисовать произвольные изображения, а картриджи менять правила игры. До Game Boy оставалось ещё пять лет."
+              "title": "Ударьте по стене",
+              "narration": "В 1984 году на одном из первых картриджей для Game Pocket Computer японской фирмы Epoch появился лабиринт из блоков. В Block Maze можно пнуть блок и приплюснуть им чудовище. Налетит блок на батут — сменит направление. А теперь попробуйте пнуть стену. По ту сторону разлетится сразу несколько блоков."
             },
             "en": {
-              "title": "Cartridges return",
-              "narration": "In 1984 Japan's Epoch released the Game Pocket Computer. A dot-matrix screen could draw changing images and cartridges could change the game's rules. The Game Boy was still five years away."
+              "title": "Kick the wall",
+              "narration": "In 1984 Japan’s Epoch offered a whole maze of blocks on a cartridge for its Game Pocket Computer. In Block Maze you can kick a block to squash a monster. Let it hit a trampoline and it changes direction. Now try kicking a wall. You can send a whole group of blocks flying on the other side."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "epoch:1",
+            "epoch:2",
+            "epoch:7"
+          ]
         },
         {
           "id": "01-04",
@@ -133,16 +148,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Новая полка в магазине",
-              "narration": "После успеха Game Boy другие производители увидели рынок для собственных картриджных портативок. Тайваньская Gamate стала одной из альтернатив. У неё был отдельный каталог, а не совместимость с играми Nintendo."
+              "title": "Передайте ракетку",
+              "narration": "Вернёмся к мячику. Для тайваньской Gamate игра Brick Blaster вышла на тонкой карточке с пометкой ©1990. Ракетка по-прежнему ходит влево и вправо. Теперь движутся и ряды кирпичей. Иногда они спускаются по экрану и снова появляются сверху. Выбрали игру на двоих? В конце своего хода передайте сопернику всю приставку."
             },
             "en": {
-              "title": "A new shelf in the shop",
-              "narration": "Following the Game Boy's success, other manufacturers saw room for their own cartridge handhelds. Taiwan's Gamate was one alternative. It had a separate library rather than compatibility with Nintendo games."
+              "title": "Pass the paddle",
+              "narration": "Back to the ball. On Taiwan’s Gamate, Brick Blaster fits on a thin card marked ©1990. Your paddle still goes left and right. Now the rows of bricks move too. Some travel down the screen and come round again at the top. Pick the two-player option and when your turn ends, hand the whole machine to your opponent."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gamate:4",
+            "tour-01:1",
+            "tour-01:2",
+            "tour-01:3"
+          ]
         },
         {
           "id": "01-05",
@@ -151,18 +172,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Свой взгляд на знакомую форму",
-              "narration": "У Supervision узнаваемый силуэт, но собственные картриджи и экран. Сравните её с Gamate: знакомое расположение кнопок не означает одинаковых возможностей. Покупатель выбирал не только корпус, но и целый игровой мир."
+              "title": "Привилегия проигравших",
+              "narration": "Сравните управление в Crystball на Supervision. Кнопкой A подают мяч, стрелками влево и вправо двигают ракетку. Позже теми же стрелками выбирают место для очередной буквы своего имени. Коллекционер Брэндон Кобб заметил одну странность. Потеряете все жизни — сможете оставить своё имя. Пройдёте все тридцать уровней — сразу вернётесь на заставку."
             },
             "en": {
-              "title": "A different take on a familiar shape",
-              "narration": "Supervision has a familiar silhouette but its own cartridges and display. Compare it with Gamate: a familiar button arrangement does not imply identical capabilities. Buyers chose an entire game world, not just a case."
+              "title": "A privilege for losers",
+              "narration": "Compare the controls in Crystball on the Supervision. A serves the ball, left and right move the paddle. Later those same directions let you pick a place to put a letter of your name. Collector Brandon Cobb found a catch. Lose all your lives and you can sign your name. Beat all thirty levels and you’re back at the title screen."
             }
           },
           "playPromptEditorial": [
             "compare a locally available Supervision cartridge game with a Gamate title; observe screen and controls."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "supervision:1",
+            "supervision:7"
+          ]
         },
         {
           "id": "01-06",
@@ -171,17 +196,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Карман снова становится лабораторией",
-              "narration": "Десятилетия спустя Playdate снова сделала небольшой монохромный экран и необычное управление основой игровой системы. История портативок — не просто гонка за мощностью. Иногда ограничения сами становятся причиной существования устройства."
+              "title": "Секрет ракетки",
+              "narration": "Помните ручку у Microvision? В игре b360, которую Panic выпустила для Playdate в 2022 году, стоит покрутить рукоятку, и ракетка обойдёт кирпичи по кругу. Программист Дэн Мессинг раскрыл одну хитрость. С виду ракетка плоская, а в расчётах у неё слегка выпуклая поверхность. Отбейте мяч краем ракетки, и вы измените угол отскока."
             },
             "en": {
-              "title": "The pocket becomes a laboratory again",
-              "narration": "Decades later, Playdate made a small monochrome display and unconventional controls the basis of a game system again. Handheld history is not merely a race for power. Sometimes limitations are the very reason for a device's existence."
+              "title": "The secret curve",
+              "narration": "Remember the knob on the Microvision? Turn the crank on the Playdate in Panic’s 2022 game b360 and the paddle goes all the way round the bricks. Programmer Dan Messing let us in on a trick. The paddle looks flat, but the game treats it as slightly curved. Catch the ball near an end and you can steer the rebound."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional sources:** https://www.pcworld.com/article/515286/evolution_of_portable_gaming.html ; https://interfacemuseum.com/exhibits/milton-bradley-microvision/"
+          "editorialNotes": [],
+          "citations": [
+            "tour-01:4",
+            "tour-01:5",
+            "microvision:7"
           ]
         }
       ]
@@ -1320,16 +1348,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Британская школа карманных компьютеров",
-              "narration": "Psion объединила карманный компьютер, клавиатуру и доступное владельцу программирование. Линия EPOC позднее стала основой Symbian. Европейская история мобильных игр начинается не только с телефонов."
+              "title": "Хватка белки",
+              "narration": "Начнём в Великобритании с опыта, который можно провести сидя. Раскройте на столе Psion Series 3. Отсек с двумя батарейками АА повернётся и приподнимет клавиатуру. Теперь возьмите компьютер в руки. За выступ сзади удобно держаться пальцами и печатать обеими руками. Дизайнер Мартин Риддифорд вспоминал, что любители Psion прозвали этот приём squirreling. Печатать по-беличьи."
             },
             "en": {
-              "title": "Britain's pocket computing tradition",
-              "narration": "Psion combined a pocket computer, a keyboard and programming accessible to owners. Its EPOC lineage later became the basis for Symbian. Europe's mobile gaming story begins with more than telephones."
+              "title": "The squirrel test",
+              "narration": "Let’s start in Britain with a test you could do sitting down. Open a Psion Series 3 on a desk and the compartment holding two AA batteries swings out to prop up the keyboard. Now pick it up. That ridge gives your fingers a grip while you type with both hands. Designer Martin Riddiford remembered what Psion fans called this trick. Squirreling."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "psion3:5",
+            "psion3:10"
+          ]
         },
         {
           "id": "10-02",
@@ -1338,18 +1370,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игровая среда на обычном телефоне",
-              "narration": "Шведская Mophun была специализированной альтернативой Java. Такие аппараты, как Sony Ericsson T610, стали свидетелями эпохи, когда производители и независимые платформы искали собственные способы доставки игр."
+              "title": "Кто первым попробует игру?",
+              "narration": "В Швеции автор мог проверить свою игру для Mophun, даже не имея телефона. Бесплатные инструменты позволяли имитировать разные аппараты на компьютере. Чтобы попасть на настоящий телефон, независимый разработчик отправлял игру в стокгольмскую компанию Synergenix. Там оценивали даже сам игровой процесс. Своё слово оставалось и за производителем телефона. Зачем столько проверок?"
             },
             "en": {
-              "title": "A gaming environment on an ordinary phone",
-              "narration": "Sweden's Mophun was a specialised alternative to Java. Devices such as Sony Ericsson's T610 witnessed an era when manufacturers and independent platforms sought their own methods of delivering games."
+              "title": "Who gets to try it first?",
+              "narration": "A game maker in Sweden could test a Mophun game without a phone. The free tools could imitate different handsets on a PC. To get the game onto a real phone, independent authors submitted it to Synergenix in Stockholm, where even the way it played came under review. The handset maker also had a say. Why so many checks?"
             }
           },
           "playPromptEditorial": [
             "an authentic local Mophun game; compare keypad and display with Java ME."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mophun:4",
+            "mophun:7"
+          ]
         },
         {
           "id": "10-03",
@@ -1358,16 +1394,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Французский эксперимент",
-              "narration": "In-Fusio создавала ExEn как отдельную мобильную игровую технологию. Даже если название игры совпадало с версией для другого телефона, её реализация могла быть совершенно иной. Сохранять нужно не одно имя, а конкретные издания."
+              "title": "Игра могла остановить телефон",
+              "narration": "В Бордо Арно Сторк делал для системы ExEn компании In-Fusio игру, где надо было разбивать кирпичи. Особенно запомнился ему размах испытаний. По словам Сторка, ничего подобного он больше не встречал. От одной ошибки мог зависнуть весь телефон, а оператору и производителю тогда грозил отзыв аппаратов."
             },
             "en": {
-              "title": "A French experiment",
-              "narration": "In-Fusio created ExEn as a distinct mobile game technology. Even when a title matched a version on another phone, its implementation could be quite different. Preservation needs particular editions, not only names."
+              "title": "A game could stop the phone",
+              "narration": "In Bordeaux, Arnaud Storq made a brick-breaking game for In-Fusio’s ExEn system. What stayed with him was the size of the testing effort. He said he never saw anything like it again. A single bug might bring down a whole phone, leaving the operator and the manufacturer with the prospect of calling handsets back."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "exen:4",
+            "exen:5"
+          ]
         },
         {
           "id": "10-04",
@@ -1376,16 +1416,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Заглянуть внутрь Siemens",
-              "narration": "Кнопочные Siemens напоминают о времени, когда даже фирменная прошивка и аппаратная платформа определяли игровой опыт. Сохранение таких телефонов позволяет изучать не только Java-файлы, но и оригинальное окружение."
+              "title": "Минута на запуск",
+              "narration": "На немецком деловом телефоне Siemens S65 Эльдар Муртазин порой ждал запуска программы на Java до минуты. Обозреватель попробовал тест JBenchmark. В нём среди прочего надо было нарисовать игровую сцену. Итоговый результат Siemens составил 89 баллов, а у Nokia 6230 получилось 292. При всех претензиях к скорости одну игру на S65 Муртазин горячо рекомендовал. Это была Worms."
             },
             "en": {
-              "title": "Looking inside Siemens",
-              "narration": "Siemens keypad phones recall a time when proprietary firmware and hardware helped define the gaming experience. Preserving these handsets lets us study not only Java files but their original environment."
+              "title": "A minute to get going",
+              "narration": "On the German business phone Siemens S65, Eldar Murtazin sometimes waited up to a minute for a Java program to open. He tried JBenchmark, a test that included drawing a game scene. The Siemens scored 89 overall. The Nokia 6230 scored 292. For all his complaints about speed, Murtazin warmly recommended a game on the S65. It was Worms."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "pmb887x:2",
+            "pmb887x:9"
+          ]
         },
         {
           "id": "10-05",
@@ -1394,18 +1438,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Финский ответ портативкам",
-              "narration": "Nokia попробовала превратить смартфон в специализированную игровую систему с физическими кнопками, картами памяти и сетевыми возможностями. N-Gage стала особенно наглядным примером пересечения мобильной связи и видеоигр."
+              "title": "Снова обеими руками",
+              "narration": "Большую часть работы над Nokia N-Gage проделали в финском Тампере. Обхватите её как Psion. Большие пальцы спереди, остальные сзади. За игрой в Tomb Raider обозреватель Тони Смит быстро забыл про непривычно высокий экран. Из игры можно было выйти в другое приложение, а потом вернуться через значок. Смит всё же советовал по возможности сохраняться. При сбое можно было потерять всё, что прошли."
             },
             "en": {
-              "title": "Finland's answer to handhelds",
-              "narration": "Nokia tried turning a smartphone into a specialised game system with physical controls, memory cards and networking features. N-Gage became a particularly vivid example of mobile communication meeting video games."
+              "title": "Back to both hands",
+              "narration": "Much of the work on Nokia’s N-Gage took place in Tampere, Finland. Hold it like the Psion, fingers behind and thumbs in front. Tony Smith soon forgot the odd shape of the tall screen while playing Tomb Raider. He could switch away from a game and return through its icon. He still advised saving whenever possible. A crash could cost you the lot."
             }
           },
           "playPromptEditorial": [
             "an imported N-Gage cartridge-era title; inspect how the portrait display shapes the game."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "n-gage:4",
+            "n-gage:11"
+          ]
         },
         {
           "id": "10-06",
@@ -1414,16 +1462,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Наследие нескольких стран",
-              "narration": "Symbian связала традиции карманных компьютеров с телефонами разных производителей. Эта история показывает, почему европейский вклад нельзя свести к одной компании. Технологии переходили между устройствами, странами и поколениями."
+              "title": "Что осталось в памяти?",
+              "narration": "Теперь отвлечёмся от игры на Nokia 6600. Если подержать клавишу меню, появится список открытых программ. В инструкции Nokia предупреждала, что при нехватке памяти телефон может закрыть некоторые из них. За этим следила система Symbian. Её история возвращает нас в Великобританию. В 1998 году Nokia, Ericsson и Psion объявили о совместном предприятии. За основу взяли систему EPOC для карманных компьютеров Psion."
             },
             "en": {
-              "title": "A legacy spanning countries",
-              "narration": "Symbian connected pocket computing traditions with phones from different manufacturers. The story shows why Europe's contribution cannot be reduced to one company. Technologies travelled among devices, countries and generations."
+              "title": "Which programs are still there?",
+              "narration": "Try the same interruption on a Nokia 6600. Hold Menu to see which programs are still open. Nokia’s manual warned that when memory ran low, the phone might close some of them. The system doing that work was Symbian. Its story takes us back to Britain. In 1998 Nokia, Ericsson and Psion announced their joint venture, with Psion’s pocket computer software EPOC as the starting point."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "symbian:5",
+            "symbian:6"
+          ]
         }
       ]
     },
@@ -1443,16 +1495,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Помощник вместо компьютера",
-              "narration": "Newton был попыткой Apple переосмыслить взаимодействие с цифровой машиной. Рукописный ввод и стилус ставили человека ближе к экрану. Для игр это открывало новые способы выбора, рисования и решения задач."
+              "title": "Ещё восемьдесят долларов",
+              "narration": "Во сколько обходилась игра в дороге в США? Пройдёмся по бостонским магазинам 1993 года. В Apple ожидали, что цены на новый Newton MessagePad начнутся с 699 долларов. А теперь взгляните на ценник игры. За карточку с Columbo’s Mystery Capers советовали просить 79 долларов 95 центов. Прочитав завязку дела, вы искали улики пером на рисунке с места преступления."
             },
             "en": {
-              "title": "An assistant rather than a computer",
-              "narration": "Newton was Apple's attempt to rethink interaction with a digital machine. Handwriting and a stylus brought the user closer to the screen. Games gained new ways to select, draw and solve problems."
+              "title": "An extra eighty dollars",
+              "narration": "How much did it cost to play on the move in the US? Let’s go shopping in Boston in 1993. Apple expected prices for its new Newton MessagePad to start at $699. Now look at the price of a game. The suggested price for a card with Columbo’s Mystery Capers was $79.95. Read the case, then search the drawing of the crime scene with the pen."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "newton:2",
+            "newton:5",
+            "newton:6"
+          ]
         },
         {
           "id": "11-02",
@@ -1461,18 +1518,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Меньше функций, больше повседневности",
-              "narration": "Palm добилась узнаваемости благодаря простому органайзеру и стороннему софту. Карманная игра могла стать частью ежедневных привычек владельца. Небольшие независимые программы процветали рядом с серьёзными приложениями."
+              "title": "Пять игр в коробке",
+              "narration": "В 1998 году для органайзера Palm III объявили цену в 399 долларов. Прежде чем покупать игру, загляните на компакт-диск из коробки. Их там пять. На компьютере выберите Puzzle и запустите HotSync, чтобы перенести её на Palm. Правила найдутся в меню Game. Заодно можно потренироваться писать буквы алфавита Graffiti. Для этого добавьте в список Giraffe."
             },
             "en": {
-              "title": "Fewer functions, more everyday use",
-              "narration": "Palm became recognisable through its simple organiser and third-party software. A pocket game could become part of an owner's daily routine. Small independent programs flourished alongside serious applications."
+              "title": "Five games in the box",
+              "narration": "In 1998 the Palm III organiser was announced at $399. Before buying a game, take a look at the CD in the box. There are five on it. Select Puzzle on a computer, then run HotSync to copy it to the Palm. The instructions are in the Game menu. Want to practise the strokes of the Graffiti alphabet? Add Giraffe to the list."
             }
           },
           "playPromptEditorial": [
             "a local Palm puzzle."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "palm-os:12",
+            "palm-os:1"
+          ]
         },
         {
           "id": "11-03",
@@ -1481,16 +1542,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Всегда на связи",
-              "narration": "Hiptop, известный также как Sidekick, сделал мобильную переписку и сетевые сервисы важной частью устройства. Поворотный экран и клавиатура определяли его характер. Игры существовали внутри собственной среды приложений."
+              "title": "Хватило, чтобы уволиться",
+              "narration": "Теперь попробуем продать свою программу. Попасть в магазин на телефоне Sidekick можно было с одобрения двух компаний, Danger и T-Mobile. Покупку включали в счёт за связь. Студия Larva Labs написала для Sidekick больше сорока приложений. Основатели заработали достаточно, чтобы уйти с основной работы. Самая популярная их программа, ScreenPops, пускала по экрану блокировки бегущую строку."
             },
             "en": {
-              "title": "Always connected",
-              "narration": "Hiptop, also known as Sidekick, made mobile messaging and network services central to the device. Its swivelling display and keyboard defined its character. Games lived within its own application environment."
+              "title": "Enough to quit the day job",
+              "narration": "Now try selling your own program. On the Sidekick phone, it took a yes from both Danger and T-Mobile to get into the shop. A purchase went on the phone bill. Larva Labs made over forty apps for the Sidekick and the founders earned enough to quit their day jobs. Their most popular app, ScreenPops, scrolled a message across the lock screen."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "danger:1",
+            "danger:2"
+          ]
         },
         {
           "id": "11-04",
@@ -1499,16 +1564,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Оператор как витрина",
-              "narration": "Qualcomm BREW предложила иной способ создания и распространения мобильного софта, включая программы с нативным кодом. Доступ к покупателю во многом проходил через оператора. Это влияло и на видимые игрокам каталоги."
+              "title": "Надолго ли хватит азарта?",
+              "narration": "В 2003 году у оператора Verizon Wireless работал магазин Get It Now на платформе BREW компании Qualcomm. Игру JAMDAT Bowling можно было купить за 5 долларов 99 центов или платить за неё по 2 доллара 49 центов в месяц. За два месяца выходило дешевле, а за три уже дороже. Оператор получал деньги вместе с платой за связь, удерживал свою долю и переводил остаток издателю."
             },
             "en": {
-              "title": "The carrier as a storefront",
-              "narration": "Qualcomm BREW offered another way to create and distribute mobile software, including native-code applications. Access to customers often went through the carrier. This shaped the catalogues players could see."
+              "title": "How long will you keep bowling?",
+              "narration": "In 2003 Verizon Wireless ran its Get It Now shop on Qualcomm’s BREW. Customers could buy JAMDAT Bowling for $5.99 or pay $2.49 a month. Two months cost less than buying the game outright. A third month tipped the balance. The carrier collected the money on the phone bill, took a cut and sent the rest to the publisher."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "brew:7",
+            "brew:8",
+            "tour-11:1"
+          ]
         },
         {
           "id": "11-05",
@@ -1517,18 +1587,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Palm с игровым характером",
-              "narration": "Tapwave Zodiac превратила знакомую платформу Palm OS в устройство с игровыми органами управления. Рабочие программы соседствовали с развлечениями. Не каждый КПК стремился выглядеть как офисный инструмент."
+              "title": "Ещё раз 399 долларов",
+              "narration": "Столько в 2004 году в США стоила Tapwave Zodiac 2. У этой консоли и знакомого нам органайзера были разные версии одной системы Palm OS. Посмотрите, что теперь под большими пальцами. Слева джойстик, справа четыре цветные кнопки. Джуди из The Gadgeteer всё равно любила касаться карт на экране в Acid Solitaire. А в гонках Stuntcar Extreme ей никак не давалась ледяная трасса."
             },
             "en": {
-              "title": "Palm with a gaming character",
-              "narration": "Tapwave Zodiac turned the familiar Palm OS platform into a device with gaming controls. Productivity and entertainment coexisted. Not every PDA aimed to look like an office tool."
+              "title": "Another $399",
+              "narration": "That was the price of a Tapwave Zodiac 2 in the US in 2004. The old Palm organiser and this handheld ran versions of Palm OS. Look where your thumbs go this time. A stick on the left, four coloured buttons on the right. Judie at The Gadgeteer still liked tapping the cards in Acid Solitaire. In Stuntcar Extreme it was the ice track that kept beating her."
             }
           },
           "playPromptEditorial": [
             "a local Zodiac game; compare its physical controls with a standard Palm title."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "zodiac:7",
+            "zodiac:10",
+            "zodiac:1"
+          ]
         },
         {
           "id": "11-06",
@@ -1537,16 +1612,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Медиаплеер тоже умеет играть",
-              "narration": "Microsoft Zune HD получил игровые возможности через XNA. Для энтузиастов это был ещё один экран, на котором можно создавать игры. За пределами этого маршрута стоит помнить и о канадской BlackBerry — отдельной североамериканской истории."
+              "title": "Ferrari за несколько секунд вашего времени",
+              "narration": "В 2009 году для плеера Microsoft Zune HD вышли гонки Project Gotham Racing. Игра была бесплатной, с короткой рекламой в начале. Дальше на выбор давали двенадцать Ferrari. Попробуйте проехать по Нью-Йорку. Наклоняйте плеер, чтобы повернуть, а педали ищите на экране. Если захочется двинуться дальше на север, загляните к BlackBerry. У канадской Research In Motion был свой магазин с разделом игр."
             },
             "en": {
-              "title": "A media player can play too",
-              "narration": "Microsoft Zune HD gained game capabilities through XNA. For enthusiasts it was another screen on which to make games. Beyond this route, remember Canada's BlackBerry as a separate North American story."
+              "title": "A Ferrari for a few seconds of your time",
+              "narration": "In 2009 Microsoft’s Zune HD music player got Project Gotham Racing. The game was free, with a short ad at the start. Then came a choice of twelve Ferraris. Try taking one round New York. Tilt to steer, touch the screen for the pedals. For a trip north, look for the BlackBerry. Canada’s Research In Motion had its own shop with a games section."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "zune:1",
+            "zune:8",
+            "zune:7",
+            "blackberry:2"
+          ]
         }
       ]
     },
@@ -3712,18 +3793,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Начать без подготовки",
-              "narration": "В Game & Watch вся игра обычно понятна с первых действий. Не надо подключать устройство или проходить длинную настройку. Карманная игра должна уважать то небольшое время, которое есть у человека."
+              "title": "Когда исчезнет последний Джуниор",
+              "narration": "Сколько у нас времени? В игре Donkey Kong II от Nintendo кнопка TIME передышки не даст. Нажмите её посреди партии, и Джуниор продолжит свой путь. Дождитесь, пока с экрана исчезнет последний обезьянёнок, и отложите игру. Примерно через пять минут на месте счёта появятся часы."
             },
             "en": {
-              "title": "Starting without preparation",
-              "narration": "In Game & Watch, the game is often apparent from the first actions. There is no machine to connect or long setup to complete. A pocket game needs to respect the small amount of time a person has."
+              "title": "When the last Junior disappears",
+              "narration": "How long have we got? On Nintendo’s Donkey Kong II, pressing TIME in the middle of a game won’t buy you a break. Junior keeps going. Once the last little ape has vanished, lay the game down. In about five minutes the score gives way to the clock."
             }
           },
           "playPromptEditorial": [
             "an authentic local Game & Watch title; stop after one short session."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gamewatch:1"
+          ]
         },
         {
           "id": "28-02",
@@ -3732,16 +3816,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Вернуться через час",
-              "narration": "У виртуального питомца краткий визит может быть важнее длинного игрового сеанса. Игрок проверяет состояние, заботится о существе и возвращается к своим делам. Перерывы становятся частью самой игры."
+              "title": "Пора вылупляться",
+              "narration": "Запустим двое часов одновременно. В ту секунду, когда исчезнет последний Джуниор, выставьте время на переиздании первого тамагочи от Bandai. Теперь понаблюдаем за яйцом. Примерно к тому моменту, когда на Nintendo снова появятся часы, из яйца вылупится малыш. Если он позовёт вас, посмотрите на сердечки. По ним видно, насколько он голоден."
             },
             "en": {
-              "title": "Returning an hour later",
-              "narration": "For a virtual pet, a brief visit may matter more than a long gaming session. A player checks its condition, cares for it and returns to other activities. Breaks become part of the game itself."
+              "title": "Time to hatch",
+              "narration": "Let’s start two clocks together. Just as that last Junior disappears, set the time on Bandai’s reissue of the first Tamagotchi. You’ll have an egg to watch. By the time the Nintendo is telling the time again, the egg should be hatching. When the creature calls for you, check the little hearts to see how hungry it is."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tamagotchi:10",
+            "gamewatch:1"
+          ]
         },
         {
           "id": "28-03",
@@ -3750,16 +3838,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Автобус уже подъезжает",
-              "narration": "Телефон часто использовался там, где свободное время появлялось неожиданно. Понятные цели и быстрый повтор помогали наслаждаться игрой в таких обстоятельствах. Важно было и корректно переживать входящий звонок или паузу."
+              "title": "Подождите игрока",
+              "narration": "А если зазвонит телефон? В 2004 году Nokia советовала авторам игр на Java для Series 40 по возможности ставить игру на паузу. Среди причин для остановки в руководстве указали даже получение электронной визитки. А для тех, кто возвращался в игру, придумали вот что. Выбираете «Продолжить», но всё остаётся на месте до следующего нажатия."
             },
             "en": {
-              "title": "The bus is already arriving",
-              "narration": "A telephone was often used when free time appeared unexpectedly. Clear objectives and quick retries made games enjoyable in those circumstances. Handling interruptions such as calls or pauses also mattered."
+              "title": "Please wait for the player",
+              "narration": "What if the phone rings? Nokia’s 2004 guide asked the people writing Java games for Series 40 to pause the action if they could. The list of possible interruptions even included an incoming electronic business card. There was a nice detail for anyone coming back to the game. Select Continue, and everything should stay still until you press another key."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-28:1"
+          ]
         },
         {
           "id": "28-04",
@@ -3768,18 +3859,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Открыть одну головоломку",
-              "narration": "Карманный органайзер уже находился рядом с расписанием и заметками. Пазл мог занять несколько минут между делами. Игра, которую легко прервать и продолжить, не требует отдельного вечера."
+              "title": "Ход, который не вернуть",
+              "narration": "В головоломке Vexed для Palm сдвиньте стилусом два одинаковых блока вместе, и они исчезнут. Внизу есть буква U. Она позволяет отменить до пятнадцати ходов. Пора идти? Отмените неудачный ход до выхода. Когда вы снова откроете Vexed, все блоки будут на своих местах, а вот о пятнадцати ходах кнопка U уже забудет."
             },
             "en": {
-              "title": "Opening a single puzzle",
-              "narration": "A pocket organiser already sat alongside schedules and notes. A puzzle could fill a few minutes between tasks. A game that is easy to interrupt and resume does not require an entire evening."
+              "title": "The move you can’t take back",
+              "narration": "Slide two matching blocks together with the stylus in Vexed for Palm and they vanish. A little U at the bottom lets you take back as many as fifteen moves. Need to go? Take back that bad move before you quit. When you open Vexed again you’ll get the board just as you left it, but the U has forgotten those fifteen moves."
             }
           },
           "playPromptEditorial": [
             "a local Palm puzzle; note where a natural stopping point occurs."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-28:2"
+          ]
         },
         {
           "id": "28-05",
@@ -3788,18 +3882,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Играть прямо в браузере",
-              "narration": "Браузерный Flash также помогал распространять игры с короткими циклами и немедленным повтором. Это была не исключительно мобильная культура, но её принципы перекликались с карманными играми. Canabalt — хороший пример простого действия с немедленным результатом."
+              "title": "Шесть десятых секунды",
+              "narration": "А теперь отложите стилус. Побежим по крышам! У Адама Солтсмана, автора Canabalt, есть две цифры для версии на Flash. Ширина игрового поля на экране — 480 пикселей. На предельной скорости бегун преодолевает 800 пикселей в секунду. За шесть десятых секунды мимо пролетает целый экран крыш."
             },
             "en": {
-              "title": "Playing directly in a browser",
-              "narration": "Browser Flash also helped circulate games with short loops and immediate retries. This was not an exclusively mobile culture, but its principles resonated with pocket gaming. Canabalt is a good example of a simple action with immediate consequences."
+              "title": "Six tenths of a second",
+              "narration": "Imagine stepping away from a puzzle and coming back to a rooftop at a run. Designer Adam Saltsman gives us two numbers for the Flash version of Canabalt. The view is 480 pixels across. At full tilt his runner covers 800 pixels in a second. A whole screen’s worth of rooftops can go by in six tenths of a second."
             }
           },
           "playPromptEditorial": [
             "an authorized local Canabalt Flash edition if available."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "adobe-flash:1"
+          ]
         },
         {
           "id": "28-06",
@@ -3808,16 +3905,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "У игры свой ритм",
-              "narration": "На Playdate авторы могут создавать и короткие эксперименты, и более продолжительные приключения. Не всякая портативная игра обязана быть короткой. Главное — чтобы её ритм сочетался с тем, как владелец использует устройство."
+              "title": "Ещё одно яйцо",
+              "narration": "Осталась минута. Ровно столько отвела на игру Джоэлл Тиндалл, автор Touch Egg для Playdate. Нужно дотронуться до яйца. Крутите ручку, чтобы подвести к нему палец. Вовремя замрите, а то вас заметит Яичный человек. Он видит движение. Помните нашего тамагочи? Пока вы играли, из пяти минут ожидания прошла всего одна."
             },
             "en": {
-              "title": "A game has its own rhythm",
-              "narration": "On Playdate, authors can create brief experiments or longer adventures. Not every handheld game has to be short. The important thing is for its rhythm to fit the way the owner uses the device."
+              "title": "One more egg",
+              "narration": "We’ve got a minute left. That’s the entire time limit in Joelle Tindall’s Touch Egg for Playdate. Your job is to touch an egg. Turn the crank to reach for it. The Egg Man can spot movement, so you’ll have to know when to hold still. Think of the little creature we left hatching. One minute down, about four to go."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-28:3",
+            "tamagotchi:10"
+          ]
         }
       ]
     },

@@ -161,3 +161,7 @@ Checked the A320 display test, the local link on the A330, two names on Magic To
 ## 2026-12-20 · 12:12 UTC · Ninety exhibits in the website staging build
 
 The import at 82dbb428 matched all 90 source exhibits and the 14 revised routes in ten languages. The eight-language digest starts with 31eeb0a30a98, the web digest with 53990ab93a49. Checked the NEC journey in ten browser configurations, widths 320 to 1360. The median Russian short label has 58 words. Reading the label and all its sections takes about 476 words at the median. Production, the game catalogue revision and the final APK remain separate steps.
+
+## 2026-12-20 · 12:17 UTC · Balls, phones, prices and five-minute interruptions
+
+Followed brick-breaking controls from Microvision to Playdate, compared two ways of holding a phone, checked American game pricing against an FCC filing and paired the five-minute waits in Donkey Kong II and Tamagotchi. Corrected the Goldnation citation after magnifying the first line. The list prints 9025 next to UPC 751688092053 while the box says 9205. All ten price paragraphs now identify the package by its contents. Half of the routes are revised in source. All 45 current game downloads matched their catalogue hashes. This check identifies the editions, not their playability.

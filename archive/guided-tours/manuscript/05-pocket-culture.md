@@ -100,32 +100,38 @@ Symbian enabled more elaborate native applications. The essence of a pocket adve
 ## 28 — Всего пять минут / Just five minutes
 **Route:** gamewatch → tamagotchi → java-me → palm-os → adobe-flash → playdate
 
-### 1. gamewatch — Начать без подготовки / Starting without preparation
-В Game & Watch вся игра обычно понятна с первых действий. Не надо подключать устройство или проходить длинную настройку. Карманная игра должна уважать то небольшое время, которое есть у человека.
-In Game & Watch, the game is often apparent from the first actions. There is no machine to connect or long setup to complete. A pocket game needs to respect the small amount of time a person has.
+### 1. gamewatch — Когда исчезнет последний Джуниор / When the last Junior disappears
+Сколько у нас времени? В игре Donkey Kong II от Nintendo кнопка TIME передышки не даст. Нажмите её посреди партии, и Джуниор продолжит свой путь. Дождитесь, пока с экрана исчезнет последний обезьянёнок, и отложите игру. Примерно через пять минут на месте счёта появятся часы.
+How long have we got? On Nintendo’s Donkey Kong II, pressing TIME in the middle of a game won’t buy you a break. Junior keeps going. Once the last little ape has vanished, lay the game down. In about five minutes the score gives way to the clock.
 **Play:** an authentic local Game & Watch title; stop after one short session.
+**Evidence:** gamewatch:1
 
-### 2. tamagotchi — Вернуться через час / Returning an hour later
-У виртуального питомца краткий визит может быть важнее длинного игрового сеанса. Игрок проверяет состояние, заботится о существе и возвращается к своим делам. Перерывы становятся частью самой игры.
-For a virtual pet, a brief visit may matter more than a long gaming session. A player checks its condition, cares for it and returns to other activities. Breaks become part of the game itself.
+### 2. tamagotchi — Пора вылупляться / Time to hatch
+Запустим двое часов одновременно. В ту секунду, когда исчезнет последний Джуниор, выставьте время на переиздании первого тамагочи от Bandai. Теперь понаблюдаем за яйцом. Примерно к тому моменту, когда на Nintendo снова появятся часы, из яйца вылупится малыш. Если он позовёт вас, посмотрите на сердечки. По ним видно, насколько он голоден.
+Let’s start two clocks together. Just as that last Junior disappears, set the time on Bandai’s reissue of the first Tamagotchi. You’ll have an egg to watch. By the time the Nintendo is telling the time again, the egg should be hatching. When the creature calls for you, check the little hearts to see how hungry it is.
+**Evidence:** tamagotchi:10 gamewatch:1
 
-### 3. java-me — Автобус уже подъезжает / The bus is already arriving
-Телефон часто использовался там, где свободное время появлялось неожиданно. Понятные цели и быстрый повтор помогали наслаждаться игрой в таких обстоятельствах. Важно было и корректно переживать входящий звонок или паузу.
-A telephone was often used when free time appeared unexpectedly. Clear objectives and quick retries made games enjoyable in those circumstances. Handling interruptions such as calls or pauses also mattered.
+### 3. java-me — Подождите игрока / Please wait for the player
+А если зазвонит телефон? В 2004 году Nokia советовала авторам игр на Java для Series 40 по возможности ставить игру на паузу. Среди причин для остановки в руководстве указали даже получение электронной визитки. А для тех, кто возвращался в игру, придумали вот что. Выбираете «Продолжить», но всё остаётся на месте до следующего нажатия.
+What if the phone rings? Nokia’s 2004 guide asked the people writing Java games for Series 40 to pause the action if they could. The list of possible interruptions even included an incoming electronic business card. There was a nice detail for anyone coming back to the game. Select Continue, and everything should stay still until you press another key.
+**Evidence:** tour-28:1
 
-### 4. palm-os — Открыть одну головоломку / Opening a single puzzle
-Карманный органайзер уже находился рядом с расписанием и заметками. Пазл мог занять несколько минут между делами. Игра, которую легко прервать и продолжить, не требует отдельного вечера.
-A pocket organiser already sat alongside schedules and notes. A puzzle could fill a few minutes between tasks. A game that is easy to interrupt and resume does not require an entire evening.
+### 4. palm-os — Ход, который не вернуть / The move you can’t take back
+В головоломке Vexed для Palm сдвиньте стилусом два одинаковых блока вместе, и они исчезнут. Внизу есть буква U. Она позволяет отменить до пятнадцати ходов. Пора идти? Отмените неудачный ход до выхода. Когда вы снова откроете Vexed, все блоки будут на своих местах, а вот о пятнадцати ходах кнопка U уже забудет.
+Slide two matching blocks together with the stylus in Vexed for Palm and they vanish. A little U at the bottom lets you take back as many as fifteen moves. Need to go? Take back that bad move before you quit. When you open Vexed again you’ll get the board just as you left it, but the U has forgotten those fifteen moves.
 **Play:** a local Palm puzzle; note where a natural stopping point occurs.
+**Evidence:** tour-28:2
 
-### 5. adobe-flash — Играть прямо в браузере / Playing directly in a browser
-Браузерный Flash также помогал распространять игры с короткими циклами и немедленным повтором. Это была не исключительно мобильная культура, но её принципы перекликались с карманными играми. Canabalt — хороший пример простого действия с немедленным результатом.
-Browser Flash also helped circulate games with short loops and immediate retries. This was not an exclusively mobile culture, but its principles resonated with pocket gaming. Canabalt is a good example of a simple action with immediate consequences.
+### 5. adobe-flash — Шесть десятых секунды / Six tenths of a second
+А теперь отложите стилус. Побежим по крышам! У Адама Солтсмана, автора Canabalt, есть две цифры для версии на Flash. Ширина игрового поля на экране — 480 пикселей. На предельной скорости бегун преодолевает 800 пикселей в секунду. За шесть десятых секунды мимо пролетает целый экран крыш.
+Imagine stepping away from a puzzle and coming back to a rooftop at a run. Designer Adam Saltsman gives us two numbers for the Flash version of Canabalt. The view is 480 pixels across. At full tilt his runner covers 800 pixels in a second. A whole screen’s worth of rooftops can go by in six tenths of a second.
 **Play:** an authorized local Canabalt Flash edition if available.
+**Evidence:** adobe-flash:1
 
-### 6. playdate — У игры свой ритм / A game has its own rhythm
-На Playdate авторы могут создавать и короткие эксперименты, и более продолжительные приключения. Не всякая портативная игра обязана быть короткой. Главное — чтобы её ритм сочетался с тем, как владелец использует устройство.
-On Playdate, authors can create brief experiments or longer adventures. Not every handheld game has to be short. The important thing is for its rhythm to fit the way the owner uses the device.
+### 6. playdate — Ещё одно яйцо / One more egg
+Осталась минута. Ровно столько отвела на игру Джоэлл Тиндалл, автор Touch Egg для Playdate. Нужно дотронуться до яйца. Крутите ручку, чтобы подвести к нему палец. Вовремя замрите, а то вас заметит Яичный человек. Он видит движение. Помните нашего тамагочи? Пока вы играли, из пяти минут ожидания прошла всего одна.
+We’ve got a minute left. That’s the entire time limit in Joelle Tindall’s Touch Egg for Playdate. Your job is to touch an egg. Turn the crank to reach for it. The Egg Man can spot movement, so you’ll have to know when to hold still. Think of the little creature we left hatching. One minute down, about four to go.
+**Evidence:** tour-28:3 tamagotchi:10
 
 ## 29 — Карманный питомец / A pocket pet
 **Route:** tamagotchi → tamagotchi → tamagotchi → gamewatch → java-me → tamagotchi

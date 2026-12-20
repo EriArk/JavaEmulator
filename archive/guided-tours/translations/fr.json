@@ -6,7 +6,7 @@
     "04-game-engineering": "L’ingénierie du jeu",
     "05-pocket-culture": "La culture du jeu de poche",
     "06-games-against-the-odds": "Des jeux contre toute attente",
-    "tour-01": "Quand les jeux sont entrés dans nos poches",
+    "tour-01": "Quand les jeux ont tenu dans la poche",
     "tour-02": "Des silhouettes aux pixels",
     "tour-03": "Les débuts du jeu sur téléphone",
     "tour-04": "Un ordinateur qui tenait dans la poche",
@@ -16,7 +16,7 @@
     "tour-08": "La voie coréenne",
     "tour-09": "Les mondes de poche chinois",
     "tour-10": "Expériences européennes",
-    "tour-11": "Le rêve américain au format de poche",
+    "tour-11": "Le rêve américain en poche",
     "tour-12": "Des jeux pour un autre marché",
     "tour-13": "Téléphone ou console de jeu ?",
     "tour-14": "Les rivales de la Game Boy",
@@ -45,28 +45,28 @@
   },
   "stops": {
     "01-01": {
-      "title": "Un jouet avec des jeux remplaçables",
-      "narration": "En 1979, Microvision a proposé une réponse inhabituelle à une question simple : pourquoi acheter un autre jouet électronique pour chaque jeu ? Chaque panneau de jeu interchangeable contenait même son propre processeur. Le minuscule écran 16 × 16 appartenait à l'unité partagée."
+      "title": "Une molette et trois rangées de briques",
+      "narration": "Voici notre première balle. Dans Block Buster, tournez la molette pour glisser la raquette sous la balle et démolir trois rangées de briques. La touche PADDLE règle la largeur. Avec la raquette étroite, la balle ne rebondit qu’en diagonale. Pour changer de jeu sur la Microvision de Milton Bradley de 1979, soulevez presque toute la façade. C’est la cartouche, processeur compris."
     },
     "01-02": {
-      "title": "Un jeu et une horloge",
-      "narration": "Un an plus tard, Nintendo lance la Game & Watch. Au lieu d'une machine universelle, elle propose un objet mince avec une scène pré-dessinée, qui tient dans une poche et est toujours prêt pour un jeu rapide."
+      "title": "Mais je l’ai rattrapée !",
+      "narration": "En avril 1980, Nintendo réunit un jongleur et une horloge dans Ball, le premier Game & Watch. Les mains du jongleur ont quelques positions fixes. Quelle injustice d’entendre le signal d’erreur quand on est sûr d’avoir rattrapé la balle ! Le programmeur Takehiro Izushi se souvient que son équipe a laissé une petite marge de temps au joueur."
     },
     "01-03": {
-      "title": "Retour des cartouches",
-      "narration": "En 1984, la société japonaise Epoch lance le Game Pocket Computer, un écran matriciel capable de dessiner des images changeantes et des cartouches capables de modifier les règles du jeu. Le Game Boy est encore à cinq ans."
+      "title": "Un coup de pied dans le mur",
+      "narration": "En 1984, un des premiers jeux sur cartouche du Game Pocket Computer du fabricant japonais Epoch propose un labyrinthe de blocs. Dans Block Maze, un coup de pied dans un bloc permet d’écraser un monstre. Si le bloc heurte un trampoline, il change de direction. Essayez maintenant de frapper le mur du pied. Plusieurs blocs peuvent voler de l’autre côté."
     },
     "01-04": {
-      "title": "Une nouvelle étagère dans la boutique",
-      "narration": "Après le succès de la Game Boy, d'autres fabricants ont vu de la place pour leurs propres consoles portables à cartouche. Le taïwanais Gamate était une alternative, avec une bibliothèque séparée plutôt que la compatibilité avec les jeux Nintendo."
+      "title": "Passez la raquette",
+      "narration": "Retrouvons la balle. Sur la Gamate taïwanaise, Brick Blaster tient sur une fine carte marquée ©1990. La raquette va toujours de gauche à droite. Les rangées de briques aussi se mettent à bouger. Certaines descendent le long de l’écran et réapparaissent en haut. En mode deux joueurs, passez toute la console à votre adversaire à la fin de votre tour."
     },
     "01-05": {
-      "title": "Une forme familière revisitée",
-      "narration": "Supervision a une silhouette familière, mais ses propres cartouches et son écran. Comparez-le avec Gamate: une disposition familière des boutons n'implique pas des capacités identiques.Les acheteurs ont choisi un monde de jeu entier, pas seulement un boîtier."
+      "title": "Le privilège des perdants",
+      "narration": "Comparez avec les commandes de Crystball sur Supervision. La touche A met la balle en jeu et les flèches gauche et droite déplacent la raquette. Plus tard, ces mêmes flèches permettent de choisir la place de chaque lettre de votre nom. Le collectionneur Brandon Cobb a remarqué une curiosité. Perdez toutes vos vies et vous pouvez signer. Terminez les trente niveaux et vous revenez directement à l’écran titre."
     },
     "01-06": {
-      "title": "La poche redevient un laboratoire",
-      "narration": "Plusieurs décennies plus tard, Playdate a de nouveau fait d'un petit écran monochrome et de commandes non conventionnelles la base d'un système de jeu. L'histoire des consoles portables n'est pas seulement une course à la puissance, parfois les limitations sont la raison même de l'existence d'un appareil."
+      "title": "La courbe secrète",
+      "narration": "Vous vous souvenez de la molette de la Microvision ? Dans b360, publié par Panic en 2022 sur Playdate, tournez la manivelle et la raquette fait le tour des briques. Le programmeur Dan Messing a dévoilé une astuce. La raquette paraît plate, mais le jeu la considère comme légèrement bombée. Renvoyez la balle près d’une extrémité pour modifier l’angle du rebond."
     },
     "02-01": {
       "title": "Deux Junior",
@@ -261,52 +261,52 @@
       "narration": "Le Gemei A330 et les appareils de la famille SPMP8000 nous rappellent combien il est difficile de juger de la compatibilité à partir d'une photographie. Une petite console portable peut cacher une architecture et un format de jeu complètement différents."
     },
     "10-01": {
-      "title": "La tradition britannique de l'informatique de poche",
-      "narration": "Psion a combiné un ordinateur de poche, un clavier et une programmation accessible aux propriétaires. Sa lignée EPOC est devenue plus tard la base de Symbian. L'histoire du jeu mobile en Europe commence avec plus que des téléphones."
+      "title": "Le test de l’écureuil",
+      "narration": "Commençons en Grande-Bretagne par une expérience à faire sans se lever. Ouvrez un Psion Series 3 sur une table. Le logement des deux piles AA pivote et surélève le clavier. Prenez l’appareil en main. Le relief au dos sert d’appui aux doigts pour taper des deux mains. Le designer Martin Riddiford se souvenait du surnom donné par les amateurs de Psion à ce geste. Squirreling, la frappe façon écureuil."
     },
     "10-02": {
-      "title": "Un environnement de jeu sur un téléphone ordinaire",
-      "narration": "Des appareils tels que le T610 de Sony Ericsson ont été témoins d'une époque où les fabricants et les plates-formes indépendantes cherchaient leurs propres méthodes pour livrer des jeux."
+      "title": "Qui essaie en premier ?",
+      "narration": "En Suède, on pouvait tester son jeu Mophun sans téléphone. Les outils gratuits simulaient différents modèles sur un ordinateur. Pour arriver sur un vrai téléphone, les auteurs indépendants envoyaient leur jeu chez Synergenix, à Stockholm. On y évaluait même la jouabilité. Le fabricant du téléphone avait aussi son mot à dire. Pourquoi tant de vérifications ?"
     },
     "10-03": {
-      "title": "Une expérience française",
-      "narration": "In-Fusio a créé ExEn en tant que technologie de jeu mobile distincte. Même lorsqu’un titre correspondait à une version sur un autre téléphone, sa mise en œuvre pouvait être très différente.La préservation nécessite des éditions particulières, pas seulement des noms."
+      "title": "Un jeu pouvait bloquer le téléphone",
+      "narration": "À Bordeaux, Arnaud Storq a créé un casse-briques pour ExEn, le système d’In-Fusio. Ce qui l’a marqué, c’est l’ampleur des essais. De son propre aveu, il n’a jamais rien revu de tel. Une seule erreur pouvait bloquer tout le téléphone. L’opérateur et le fabricant risquaient alors de devoir rappeler les appareils."
     },
     "10-04": {
-      "title": "Regard à l'intérieur de Siemens",
-      "narration": "La préservation de ces téléphones nous permet d’étudier non seulement les fichiers Java, mais aussi leur environnement d’origine, ce qui nous permettra d’améliorer notre compréhension de l’environnement de jeu."
+      "title": "Une minute au démarrage",
+      "narration": "Sur le Siemens S65, téléphone allemand destiné aux professionnels, Eldar Mourtazine a parfois attendu une minute qu’une application Java démarre. Il a essayé JBenchmark, un test qui comprenait le dessin d’une scène de jeu. Note globale du Siemens, 89 points. Le Nokia 6230 en obtenait 292. Malgré ses critiques sur la lenteur du S65, Mourtazine y recommandait chaudement un jeu, Worms."
     },
     "10-05": {
-      "title": "La réponse finlandaise aux portables",
-      "narration": "Nokia a tenté de transformer un smartphone en un système de jeu spécialisé avec des commandes physiques, des cartes mémoire et des fonctionnalités de mise en réseau.N-Gage est devenu un exemple particulièrement vivant de la communication mobile et des jeux vidéo."
+      "title": "De nouveau à deux mains",
+      "narration": "Une grande partie de la conception du Nokia N-Gage s’est déroulée à Tampere, en Finlande. Tenez-le comme le Psion, pouces devant, autres doigts derrière. En jouant à Tomb Raider, Tony Smith a vite oublié le format inhabituel de l’écran en hauteur. On pouvait quitter un jeu et y revenir par son icône. Il conseillait quand même de sauvegarder dès que possible. Un plantage pouvait tout effacer."
     },
     "10-06": {
-      "title": "Un héritage qui traverse les pays",
-      "narration": "Symbian a relié les traditions de l'informatique de poche avec les téléphones de différents fabricants. L'histoire montre pourquoi la contribution de l'Europe ne peut pas être réduite à une seule entreprise: les technologies ont voyagé entre les appareils, les pays et les générations."
+      "title": "Que reste-t-il en mémoire ?",
+      "narration": "Imaginons la même interruption sur un Nokia 6600. Maintenez la touche Menu pour voir les programmes ouverts. Le manuel prévenait que le téléphone pouvait en fermer certains s’il manquait de mémoire. C’était le travail de Symbian. Son histoire nous ramène en Grande-Bretagne. En 1998, Nokia, Ericsson et Psion annonçaient une entreprise commune, avec pour point de départ EPOC, le système des ordinateurs de poche de Psion."
     },
     "11-01": {
-      "title": "Un assistant plutôt qu’un ordinateur",
-      "narration": "Newton était la tentative d'Apple de repenser l'interaction avec une machine numérique. L'écriture manuscrite et un stylet ont rapproché l'utilisateur de l'écran.Les jeux ont gagné de nouvelles façons de sélectionner, dessiner et résoudre des problèmes."
+      "title": "Quatre-vingts dollars de plus",
+      "narration": "Combien coûtait une partie en voyage aux États-Unis ? Faisons les boutiques à Boston en 1993. Apple pensait que les prix de son nouveau Newton MessagePad commenceraient à 699 dollars. Regardez maintenant l’étiquette du jeu. Le prix conseillé de la carte Columbo’s Mystery Capers était de 79,95 dollars. Après avoir lu les premiers éléments de l’affaire, on cherchait les indices au stylet sur un dessin de la scène de crime."
     },
     "11-02": {
-      "title": "Moins de fonctions, plus d'utilisation quotidienne",
-      "narration": "Palm devient reconnaissable grâce à son simple organisateur et à ses logiciels tiers. Un jeu de poche peut devenir une partie de la routine quotidienne du propriétaire, de petits programmes indépendants fleurissent aux côtés d'applications sérieuses."
+      "title": "Cinq jeux dans la boîte",
+      "narration": "En 1998, l’agenda électronique Palm III est annoncé à 399 dollars. Avant d’acheter un jeu, jetez un œil au CD fourni. Il y en a cinq. Sélectionnez Puzzle sur votre ordinateur, puis lancez HotSync pour le transférer sur le Palm. La règle se trouve dans le menu Game. Envie de vous entraîner à tracer les lettres de l’alphabet Graffiti ? Ajoutez Giraffe à la liste."
     },
     "11-03": {
-      "title": "Vous êtes toujours connecté",
-      "narration": "Hiptop, également connu sous le nom de Sidekick, mettait la messagerie mobile et les services réseau au centre de l'appareil. Son écran pivotant et son clavier définissaient son caractère."
+      "title": "De quoi quitter son emploi",
+      "narration": "Essayez maintenant de vendre votre propre logiciel. Pour entrer dans la boutique du téléphone Sidekick, il fallait le feu vert de Danger et de T-Mobile. Le prix de l’achat s’ajoutait à la facture de téléphone. Larva Labs a créé plus de quarante applications pour le Sidekick. Ses fondateurs ont gagné de quoi quitter leur emploi. Leur plus grand succès, ScreenPops, faisait défiler un message sur l’écran de verrouillage."
     },
     "11-04": {
-      "title": "Le transporteur comme vitrine",
-      "narration": "Qualcomm BREW offrait un autre moyen de créer et de distribuer des logiciels mobiles, y compris des applications en code natif. L'accès aux clients passait souvent par l'opérateur, ce qui a façonné les catalogues que les joueurs pouvaient voir."
+      "title": "Combien de mois de bowling ?",
+      "narration": "En 2003, la boutique Get It Now de Verizon Wireless fonctionnait avec BREW, de Qualcomm. On pouvait acheter JAMDAT Bowling pour 5,99 dollars ou payer 2,49 dollars par mois. Deux mois revenaient moins cher que l’achat. Au troisième, le calcul s’inversait. L’opérateur encaissait la somme avec la facture de téléphone, prélevait sa part et versait le reste à l’éditeur."
     },
     "11-05": {
-      "title": "Palme avec un personnage de jeu",
-      "narration": "Tapwave Zodiac a transformé la plate-forme Palm OS familière en un appareil avec des commandes de jeu. La productivité et le divertissement coexistaient. Tous les PDA ne voulaient pas ressembler à un outil de bureau."
+      "title": "Encore 399 dollars",
+      "narration": "C’était le prix d’un Tapwave Zodiac 2 aux États-Unis en 2004. La console et l’agenda vu plus tôt utilisaient deux versions de Palm OS. Voyez où se posent les pouces cette fois. Un manche à gauche, quatre boutons de couleur à droite. Judie, de The Gadgeteer, préférait toujours toucher les cartes à l’écran dans Acid Solitaire. Dans Stuntcar Extreme, c’est la piste de glace qui lui donnait du fil à retordre à chaque course."
     },
     "11-06": {
-      "title": "Un lecteur multimédia peut jouer aussi",
-      "narration": "Microsoft Zune HD a obtenu des capacités de jeu grâce à XNA. Pour les amateurs, c'était un autre écran sur lequel créer des jeux. Au-delà de cette voie, souvenez-vous du BlackBerry du Canada comme une histoire distincte en Amérique du Nord."
+      "title": "Une Ferrari pour quelques secondes de votre temps",
+      "narration": "En 2009, Project Gotham Racing arrive sur le baladeur Zune HD de Microsoft. Le jeu est gratuit, avec une courte publicité au démarrage. Ensuite, douze Ferrari au choix. Essayez de faire un tour dans New York. Inclinez le baladeur pour tourner et touchez l’écran pour actionner les pédales. Pour continuer vers le nord, cherchez le BlackBerry. Le canadien Research In Motion avait sa propre boutique avec un rayon jeux."
     },
     "12-01": {
       "title": "Prix comme partie intégrante de la conception",
@@ -693,28 +693,28 @@
       "narration": "Symbian a permis de développer des applications natives plus élaborées. L'essence d'une aventure de poche reste la même : les joueurs font des choix, reviennent à une histoire et découvrent progressivement un monde.La progression n'est pas seulement mesurée en pixels."
     },
     "28-01": {
-      "title": "Commencer sans préparation",
-      "narration": "Dans Game & Watch, le jeu est souvent visible dès les premières actions, il n’y a pas de machine à connecter ou de longue configuration à effectuer. Un jeu de poche doit respecter le peu de temps dont dispose une personne."
+      "title": "Quand le dernier Junior disparaît",
+      "narration": "Combien de temps avons-nous ? Sur le Donkey Kong II de Nintendo, appuyer sur TIME en pleine partie ne vous accorde aucun répit. Junior continue son chemin. Une fois le dernier petit singe disparu, posez le jeu. Au bout de cinq minutes environ, les chiffres du score donnent de nouveau l’heure."
     },
     "28-02": {
-      "title": "Retour une heure plus tard",
-      "narration": "Pour un animal de compagnie virtuel, une courte visite peut être plus importante qu’une longue session de jeu. Un joueur vérifie son état, prend soin de lui et revient à d’autres activités. Les pauses deviennent partie intégrante du jeu lui-même."
+      "title": "L’heure d’éclore",
+      "narration": "Faisons partir deux horloges en même temps. À l’instant où disparaît le dernier Junior, réglez l’heure sur la réédition du premier Tamagotchi de Bandai. Maintenant, observez l’œuf. Quand le jeu de Nintendo affichera de nouveau l’heure, la coquille devrait s’ouvrir. Si la petite créature vous appelle, jetez un œil aux cœurs pour savoir à quel point elle a faim."
     },
     "28-03": {
-      "title": "Le bus arrive déjà",
-      "narration": "Un téléphone était souvent utilisé lorsque le temps libre apparaissait de façon inattendue. Des objectifs clairs et des réessais rapides rendaient les jeux agréables dans ces circonstances.La gestion des interruptions telles que les appels ou les pauses était également importante."
+      "title": "Attendez le joueur",
+      "narration": "Et si le téléphone sonne ? En 2004, Nokia recommandait aux auteurs de jeux Java pour Series 40 de mettre la partie en pause si possible. La liste des interruptions allait jusqu’à la réception d’une carte de visite électronique. Une petite attention pour le retour au jeu figurait dans le guide. Même après avoir choisi « Continuer », il fallait que tout reste immobile jusqu’à la prochaine pression sur une touche."
     },
     "28-04": {
-      "title": "Ouverture d'un seul puzzle",
-      "narration": "Un organisateur de poche se trouvait déjà à côté des horaires et des notes, un puzzle pouvait remplir quelques minutes entre les tâches. Un jeu facile à interrompre et à reprendre ne nécessite pas une soirée entière."
+      "title": "Le coup qu’on ne peut plus reprendre",
+      "narration": "Dans Vexed sur Palm, rapprochez deux blocs identiques avec le stylet et ils disparaissent. Un petit U en bas de l’écran permet d’annuler jusqu’à quinze coups. Vous devez partir ? Annulez ce coup malheureux avant de quitter le jeu. Quand vous rouvrirez Vexed, le plateau sera exactement comme vous l’avez laissé, mais le U aura oublié les quinze coups."
     },
     "28-05": {
-      "title": "Jouer directement dans un navigateur",
-      "narration": "Le Browser Flash a également contribué à faire circuler les jeux avec des boucles courtes et des réessais immédiats, ce qui n’était pas une culture exclusivement mobile, mais ses principes résonnaient avec le jeu de poche. Canabalt est un bon exemple d’une action simple avec des conséquences immédiates."
+      "title": "Six dixièmes de seconde",
+      "narration": "Posez le stylet. Partons en courant sur les toits ! Adam Saltsman, le créateur de Canabalt, nous donne deux chiffres pour la version Flash. La vue fait 480 pixels de large. À toute allure, son coureur parcourt 800 pixels par seconde. En six dixièmes de seconde, un écran entier de toits peut défiler sous vos yeux."
     },
     "28-06": {
-      "title": "Un jeu a son propre rythme",
-      "narration": "Sur Playdate, les auteurs peuvent créer des expériences courtes ou des aventures plus longues. Tous les jeux portables ne doivent pas nécessairement être courts, l’important est que leur rythme corresponde à la façon dont le propriétaire utilise l’appareil."
+      "title": "Encore un œuf",
+      "narration": "Il nous reste une minute. C’est tout le temps que vous accorde Joelle Tindall dans Touch Egg sur Playdate. Le but est de toucher un œuf. Tournez la manivelle pour en approcher le doigt. Egg Man détecte les mouvements, alors sachez vous arrêter à temps. Vous vous souvenez du Tamagotchi ? Sur les cinq minutes d’attente, il en resterait encore quatre."
     },
     "29-01": {
       "title": "Soulever plutôt que de gagner",

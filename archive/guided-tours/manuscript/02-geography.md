@@ -105,60 +105,72 @@ Gemei A330 and devices of the SPMP8000 family remind us how difficult it is to j
 ## 10 — Европейские эксперименты / European experiments
 **Route:** psion3 → mophun → exen → pmb887x → n-gage → symbian
 
-### 1. psion3 — Британская школа карманных компьютеров / Britain's pocket computing tradition
-Psion объединила карманный компьютер, клавиатуру и доступное владельцу программирование. Линия EPOC позднее стала основой Symbian. Европейская история мобильных игр начинается не только с телефонов.
-Psion combined a pocket computer, a keyboard and programming accessible to owners. Its EPOC lineage later became the basis for Symbian. Europe's mobile gaming story begins with more than telephones.
+### 1. psion3 — Хватка белки / The squirrel test
+Начнём в Великобритании с опыта, который можно провести сидя. Раскройте на столе Psion Series 3. Отсек с двумя батарейками АА повернётся и приподнимет клавиатуру. Теперь возьмите компьютер в руки. За выступ сзади удобно держаться пальцами и печатать обеими руками. Дизайнер Мартин Риддифорд вспоминал, что любители Psion прозвали этот приём squirreling. Печатать по-беличьи.
+Let’s start in Britain with a test you could do sitting down. Open a Psion Series 3 on a desk and the compartment holding two AA batteries swings out to prop up the keyboard. Now pick it up. That ridge gives your fingers a grip while you type with both hands. Designer Martin Riddiford remembered what Psion fans called this trick. Squirreling.
+**Evidence:** psion3:5 psion3:10
 
-### 2. mophun — Игровая среда на обычном телефоне / A gaming environment on an ordinary phone
-Шведская Mophun была специализированной альтернативой Java. Такие аппараты, как Sony Ericsson T610, стали свидетелями эпохи, когда производители и независимые платформы искали собственные способы доставки игр.
-Sweden's Mophun was a specialised alternative to Java. Devices such as Sony Ericsson's T610 witnessed an era when manufacturers and independent platforms sought their own methods of delivering games.
+### 2. mophun — Кто первым попробует игру? / Who gets to try it first?
+В Швеции автор мог проверить свою игру для Mophun, даже не имея телефона. Бесплатные инструменты позволяли имитировать разные аппараты на компьютере. Чтобы попасть на настоящий телефон, независимый разработчик отправлял игру в стокгольмскую компанию Synergenix. Там оценивали даже сам игровой процесс. Своё слово оставалось и за производителем телефона. Зачем столько проверок?
+A game maker in Sweden could test a Mophun game without a phone. The free tools could imitate different handsets on a PC. To get the game onto a real phone, independent authors submitted it to Synergenix in Stockholm, where even the way it played came under review. The handset maker also had a say. Why so many checks?
 **Play:** an authentic local Mophun game; compare keypad and display with Java ME.
+**Evidence:** mophun:4 mophun:7
 
-### 3. exen — Французский эксперимент / A French experiment
-In-Fusio создавала ExEn как отдельную мобильную игровую технологию. Даже если название игры совпадало с версией для другого телефона, её реализация могла быть совершенно иной. Сохранять нужно не одно имя, а конкретные издания.
-In-Fusio created ExEn as a distinct mobile game technology. Even when a title matched a version on another phone, its implementation could be quite different. Preservation needs particular editions, not only names.
+### 3. exen — Игра могла остановить телефон / A game could stop the phone
+В Бордо Арно Сторк делал для системы ExEn компании In-Fusio игру, где надо было разбивать кирпичи. Особенно запомнился ему размах испытаний. По словам Сторка, ничего подобного он больше не встречал. От одной ошибки мог зависнуть весь телефон, а оператору и производителю тогда грозил отзыв аппаратов.
+In Bordeaux, Arnaud Storq made a brick-breaking game for In-Fusio’s ExEn system. What stayed with him was the size of the testing effort. He said he never saw anything like it again. A single bug might bring down a whole phone, leaving the operator and the manufacturer with the prospect of calling handsets back.
+**Evidence:** exen:4 exen:5
 
-### 4. pmb887x — Заглянуть внутрь Siemens / Looking inside Siemens
-Кнопочные Siemens напоминают о времени, когда даже фирменная прошивка и аппаратная платформа определяли игровой опыт. Сохранение таких телефонов позволяет изучать не только Java-файлы, но и оригинальное окружение.
-Siemens keypad phones recall a time when proprietary firmware and hardware helped define the gaming experience. Preserving these handsets lets us study not only Java files but their original environment.
+### 4. pmb887x — Минута на запуск / A minute to get going
+На немецком деловом телефоне Siemens S65 Эльдар Муртазин порой ждал запуска программы на Java до минуты. Обозреватель попробовал тест JBenchmark. В нём среди прочего надо было нарисовать игровую сцену. Итоговый результат Siemens составил 89 баллов, а у Nokia 6230 получилось 292. При всех претензиях к скорости одну игру на S65 Муртазин горячо рекомендовал. Это была Worms.
+On the German business phone Siemens S65, Eldar Murtazin sometimes waited up to a minute for a Java program to open. He tried JBenchmark, a test that included drawing a game scene. The Siemens scored 89 overall. The Nokia 6230 scored 292. For all his complaints about speed, Murtazin warmly recommended a game on the S65. It was Worms.
+**Evidence:** pmb887x:2 pmb887x:9
 
-### 5. n-gage — Финский ответ портативкам / Finland's answer to handhelds
-Nokia попробовала превратить смартфон в специализированную игровую систему с физическими кнопками, картами памяти и сетевыми возможностями. N-Gage стала особенно наглядным примером пересечения мобильной связи и видеоигр.
-Nokia tried turning a smartphone into a specialised game system with physical controls, memory cards and networking features. N-Gage became a particularly vivid example of mobile communication meeting video games.
+### 5. n-gage — Снова обеими руками / Back to both hands
+Большую часть работы над Nokia N-Gage проделали в финском Тампере. Обхватите её как Psion. Большие пальцы спереди, остальные сзади. За игрой в Tomb Raider обозреватель Тони Смит быстро забыл про непривычно высокий экран. Из игры можно было выйти в другое приложение, а потом вернуться через значок. Смит всё же советовал по возможности сохраняться. При сбое можно было потерять всё, что прошли.
+Much of the work on Nokia’s N-Gage took place in Tampere, Finland. Hold it like the Psion, fingers behind and thumbs in front. Tony Smith soon forgot the odd shape of the tall screen while playing Tomb Raider. He could switch away from a game and return through its icon. He still advised saving whenever possible. A crash could cost you the lot.
 **Play:** an imported N-Gage cartridge-era title; inspect how the portrait display shapes the game.
+**Evidence:** n-gage:4 n-gage:11
 
-### 6. symbian — Наследие нескольких стран / A legacy spanning countries
-Symbian связала традиции карманных компьютеров с телефонами разных производителей. Эта история показывает, почему европейский вклад нельзя свести к одной компании. Технологии переходили между устройствами, странами и поколениями.
-Symbian connected pocket computing traditions with phones from different manufacturers. The story shows why Europe's contribution cannot be reduced to one company. Technologies travelled among devices, countries and generations.
+### 6. symbian — Что осталось в памяти? / Which programs are still there?
+Теперь отвлечёмся от игры на Nokia 6600. Если подержать клавишу меню, появится список открытых программ. В инструкции Nokia предупреждала, что при нехватке памяти телефон может закрыть некоторые из них. За этим следила система Symbian. Её история возвращает нас в Великобританию. В 1998 году Nokia, Ericsson и Psion объявили о совместном предприятии. За основу взяли систему EPOC для карманных компьютеров Psion.
+Try the same interruption on a Nokia 6600. Hold Menu to see which programs are still open. Nokia’s manual warned that when memory ran low, the phone might close some of them. The system doing that work was Symbian. Its story takes us back to Britain. In 1998 Nokia, Ericsson and Psion announced their joint venture, with Psion’s pocket computer software EPOC as the starting point.
+**Evidence:** symbian:5 symbian:6
 
 ## 11 — Американская мечта в кармане / The pocket-sized American dream
 **Route:** newton → palm-os → danger → brew → zodiac → zune
 
-### 1. newton — Помощник вместо компьютера / An assistant rather than a computer
-Newton был попыткой Apple переосмыслить взаимодействие с цифровой машиной. Рукописный ввод и стилус ставили человека ближе к экрану. Для игр это открывало новые способы выбора, рисования и решения задач.
-Newton was Apple's attempt to rethink interaction with a digital machine. Handwriting and a stylus brought the user closer to the screen. Games gained new ways to select, draw and solve problems.
+### 1. newton — Ещё восемьдесят долларов / An extra eighty dollars
+Во сколько обходилась игра в дороге в США? Пройдёмся по бостонским магазинам 1993 года. В Apple ожидали, что цены на новый Newton MessagePad начнутся с 699 долларов. А теперь взгляните на ценник игры. За карточку с Columbo’s Mystery Capers советовали просить 79 долларов 95 центов. Прочитав завязку дела, вы искали улики пером на рисунке с места преступления.
+How much did it cost to play on the move in the US? Let’s go shopping in Boston in 1993. Apple expected prices for its new Newton MessagePad to start at $699. Now look at the price of a game. The suggested price for a card with Columbo’s Mystery Capers was $79.95. Read the case, then search the drawing of the crime scene with the pen.
+**Evidence:** newton:2 newton:5 newton:6
 
-### 2. palm-os — Меньше функций, больше повседневности / Fewer functions, more everyday use
-Palm добилась узнаваемости благодаря простому органайзеру и стороннему софту. Карманная игра могла стать частью ежедневных привычек владельца. Небольшие независимые программы процветали рядом с серьёзными приложениями.
-Palm became recognisable through its simple organiser and third-party software. A pocket game could become part of an owner's daily routine. Small independent programs flourished alongside serious applications.
+### 2. palm-os — Пять игр в коробке / Five games in the box
+В 1998 году для органайзера Palm III объявили цену в 399 долларов. Прежде чем покупать игру, загляните на компакт-диск из коробки. Их там пять. На компьютере выберите Puzzle и запустите HotSync, чтобы перенести её на Palm. Правила найдутся в меню Game. Заодно можно потренироваться писать буквы алфавита Graffiti. Для этого добавьте в список Giraffe.
+In 1998 the Palm III organiser was announced at $399. Before buying a game, take a look at the CD in the box. There are five on it. Select Puzzle on a computer, then run HotSync to copy it to the Palm. The instructions are in the Game menu. Want to practise the strokes of the Graffiti alphabet? Add Giraffe to the list.
 **Play:** a local Palm puzzle.
+**Evidence:** palm-os:12 palm-os:1
 
-### 3. danger — Всегда на связи / Always connected
-Hiptop, известный также как Sidekick, сделал мобильную переписку и сетевые сервисы важной частью устройства. Поворотный экран и клавиатура определяли его характер. Игры существовали внутри собственной среды приложений.
-Hiptop, also known as Sidekick, made mobile messaging and network services central to the device. Its swivelling display and keyboard defined its character. Games lived within its own application environment.
+### 3. danger — Хватило, чтобы уволиться / Enough to quit the day job
+Теперь попробуем продать свою программу. Попасть в магазин на телефоне Sidekick можно было с одобрения двух компаний, Danger и T-Mobile. Покупку включали в счёт за связь. Студия Larva Labs написала для Sidekick больше сорока приложений. Основатели заработали достаточно, чтобы уйти с основной работы. Самая популярная их программа, ScreenPops, пускала по экрану блокировки бегущую строку.
+Now try selling your own program. On the Sidekick phone, it took a yes from both Danger and T-Mobile to get into the shop. A purchase went on the phone bill. Larva Labs made over forty apps for the Sidekick and the founders earned enough to quit their day jobs. Their most popular app, ScreenPops, scrolled a message across the lock screen.
+**Evidence:** danger:1 danger:2
 
-### 4. brew — Оператор как витрина / The carrier as a storefront
-Qualcomm BREW предложила иной способ создания и распространения мобильного софта, включая программы с нативным кодом. Доступ к покупателю во многом проходил через оператора. Это влияло и на видимые игрокам каталоги.
-Qualcomm BREW offered another way to create and distribute mobile software, including native-code applications. Access to customers often went through the carrier. This shaped the catalogues players could see.
+### 4. brew — Надолго ли хватит азарта? / How long will you keep bowling?
+В 2003 году у оператора Verizon Wireless работал магазин Get It Now на платформе BREW компании Qualcomm. Игру JAMDAT Bowling можно было купить за 5 долларов 99 центов или платить за неё по 2 доллара 49 центов в месяц. За два месяца выходило дешевле, а за три уже дороже. Оператор получал деньги вместе с платой за связь, удерживал свою долю и переводил остаток издателю.
+In 2003 Verizon Wireless ran its Get It Now shop on Qualcomm’s BREW. Customers could buy JAMDAT Bowling for $5.99 or pay $2.49 a month. Two months cost less than buying the game outright. A third month tipped the balance. The carrier collected the money on the phone bill, took a cut and sent the rest to the publisher.
+**Evidence:** brew:7 brew:8 tour-11:1
 
-### 5. zodiac — Palm с игровым характером / Palm with a gaming character
-Tapwave Zodiac превратила знакомую платформу Palm OS в устройство с игровыми органами управления. Рабочие программы соседствовали с развлечениями. Не каждый КПК стремился выглядеть как офисный инструмент.
-Tapwave Zodiac turned the familiar Palm OS platform into a device with gaming controls. Productivity and entertainment coexisted. Not every PDA aimed to look like an office tool.
+### 5. zodiac — Ещё раз 399 долларов / Another $399
+Столько в 2004 году в США стоила Tapwave Zodiac 2. У этой консоли и знакомого нам органайзера были разные версии одной системы Palm OS. Посмотрите, что теперь под большими пальцами. Слева джойстик, справа четыре цветные кнопки. Джуди из The Gadgeteer всё равно любила касаться карт на экране в Acid Solitaire. А в гонках Stuntcar Extreme ей никак не давалась ледяная трасса.
+That was the price of a Tapwave Zodiac 2 in the US in 2004. The old Palm organiser and this handheld ran versions of Palm OS. Look where your thumbs go this time. A stick on the left, four coloured buttons on the right. Judie at The Gadgeteer still liked tapping the cards in Acid Solitaire. In Stuntcar Extreme it was the ice track that kept beating her.
 **Play:** a local Zodiac game; compare its physical controls with a standard Palm title.
+**Evidence:** zodiac:7 zodiac:10 zodiac:1
 
-### 6. zune — Медиаплеер тоже умеет играть / A media player can play too
-Microsoft Zune HD получил игровые возможности через XNA. Для энтузиастов это был ещё один экран, на котором можно создавать игры. За пределами этого маршрута стоит помнить и о канадской BlackBerry — отдельной североамериканской истории.
-Microsoft Zune HD gained game capabilities through XNA. For enthusiasts it was another screen on which to make games. Beyond this route, remember Canada's BlackBerry as a separate North American story.
+### 6. zune — Ferrari за несколько секунд вашего времени / A Ferrari for a few seconds of your time
+В 2009 году для плеера Microsoft Zune HD вышли гонки Project Gotham Racing. Игра была бесплатной, с короткой рекламой в начале. Дальше на выбор давали двенадцать Ferrari. Попробуйте проехать по Нью-Йорку. Наклоняйте плеер, чтобы повернуть, а педали ищите на экране. Если захочется двинуться дальше на север, загляните к BlackBerry. У канадской Research In Motion был свой магазин с разделом игр.
+In 2009 Microsoft’s Zune HD music player got Project Gotham Racing. The game was free, with a short ad at the start. Then came a choice of twelve Ferraris. Try taking one round New York. Tilt to steer, touch the screen for the pedals. For a trip north, look for the BlackBerry. Canada’s Research In Motion had its own shop with a games section.
+**Evidence:** zune:1 zune:8 zune:7 blackberry:2
 
 ## 12 — Игры для другого мира / Games for a different market
 **Route:** supervision → mega-duck → gamate → mrp → mre → zeebo

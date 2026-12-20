@@ -1,0 +1,185 @@
+{
+  "id": "tour-01",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "01-01": {
+      "sources": [
+        "microvision:2",
+        "microvision:7",
+        "microvision:8"
+      ],
+      "supports": "The 1979 date and removable face, with the processor on the cartridge. Block Buster booklet pp. 4–5 on the three rows, widths, knob and diagonal return with Double selected."
+    },
+    "01-02": {
+      "sources": [
+        "gamewatch:5",
+        "gamewatch:6",
+        "gamewatch:7"
+      ],
+      "supports": "The maker’s interview on the first Ball, segment switching and counter. Part 3 after the Yokoi checks describes Yamamoto’s example of the buzzer and Izushi on easing hit detection. No exact frame count or assumption about Donkey Kong II."
+    },
+    "01-03": {
+      "sources": [
+        "epoch:1",
+        "epoch:2",
+        "epoch:7"
+      ],
+      "supports": "September 1984 cartridge series. Japanese booklet sheet 10, Block Maze, and museum description of trampoline deflection and a kick to a wall affecting blocks on the other side."
+    },
+    "01-04": {
+      "sources": [
+        "gamate:4",
+        "tour-01:1",
+        "tour-01:2",
+        "tour-01:3"
+      ],
+      "supports": "Taiwan and thin cards. Label on Brick Blaster, vertical wrap and two people passing a single unit after a turn. No inference that a link was required."
+    },
+    "01-05": {
+      "sources": [
+        "supervision:1",
+        "supervision:7"
+      ],
+      "supports": "Crystball bilingual leaflet sheet 9 in the Goldnation set, both uses of left and right. Cobb reports that name entry follows loss rather than completion of stage 30. Presented as his observation."
+    },
+    "01-06": {
+      "sources": [
+        "tour-01:4",
+        "tour-01:5",
+        "microvision:7"
+      ],
+      "supports": "Panic’s description allows both the crank and directional pad. Messing describes the intentional convex collision surface in the Playdate edition. Callback to the analogue control in Block Buster.",
+      "earlierLeads": [
+        "**Additional sources:** https://www.pcworld.com/article/515286/evolution_of_portable_gaming.html ; https://interfacemuseum.com/exhibits/milton-bradley-microvision/"
+      ]
+    }
+  },
+  "thread": "Keep the original theme and title, giving the visitor a ball to follow through a pocket-sized history of judgement calls and controls. The exception is a maze where the player kicks the bricks. This is a comparison of play, not a claim of a shared design lineage.",
+  "limits": [
+    "No connection between the studios is inferred from the similar actions. The Gamate card says C1029. The review calls it C1-029, and its picture shows the same cartridge. Different accounts disagree on the number of the stage with an animal. No number or species is given. The supposed arcade origin of b360 in the podcast is explicitly a joke. The Playdate edition is the one described here."
+  ],
+  "references": [
+    {
+      "url": "https://fuji.12bit.club/gamate/gameimg/scans/brickblaster_card.jpg",
+      "type": "primary",
+      "language": "en",
+      "date": "1990",
+      "by": "Bit Corporation / taizou",
+      "title": "Brick Blaster",
+      "locator": "Gamate game card, label bottom edge, C1029",
+      "supports": "Thin Gamate card, two rows of contacts, ©1990 Bit Corp. This is a copyright date.",
+      "topics": {
+        "en": "The Brick Blaster card",
+        "ru": "Игровая карта Brick Blaster",
+        "es": "La tarjeta de Brick Blaster",
+        "pt-BR": "O cartão de Brick Blaster",
+        "fr": "La carte de Brick Blaster",
+        "de": "Die Spielkarte von Brick Blaster",
+        "ja": "『Brick Blaster』のカード",
+        "zh-CN": "《Brick Blaster》游戏卡",
+        "ar": "بطاقة Brick Blaster",
+        "he": "כרטיס המשחק Brick Blaster"
+      }
+    },
+    {
+      "url": "https://fuji.12bit.club/gamate/games/brick/",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "taizou / Neo Fuji",
+      "title": "Gamate. Brick Blaster",
+      "locator": "Account below screenshots, moving bricks",
+      "supports": "A descending wall wraps back to the top. The site labels its own copyright 2006–2009.",
+      "topics": {
+        "en": "Rows on the move",
+        "ru": "Движущиеся ряды",
+        "es": "Filas en movimiento",
+        "pt-BR": "Fileiras em movimento",
+        "fr": "Les rangées en mouvement",
+        "de": "Wandernde Reihen",
+        "ja": "動くブロックの列",
+        "zh-CN": "会移动的砖排",
+        "ar": "صفوف متحركة",
+        "he": "שורות בתנועה"
+      }
+    },
+    {
+      "url": "https://www.obsoleteworlds.com/brick-blaster.html",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Obsolete Worlds",
+      "title": "Brick Blaster",
+      "locator": "Review of C1-029, game selection, pass-and-play and bat controls",
+      "supports": "Two players take turns holding the same Gamate. Bat moves left and right. Cartridge pictured.",
+      "topics": {
+        "en": "Two players, one Gamate",
+        "ru": "Одна Gamate на двоих",
+        "es": "Una Gamate para dos",
+        "pt-BR": "Um Gamate para dois",
+        "fr": "Une Gamate pour deux",
+        "de": "Ein Gamate für zwei",
+        "ja": "２人で１台のGamate",
+        "zh-CN": "两人共用一台 Gamate",
+        "ar": "جهاز Gamate للاعبين",
+        "he": "מכשיר Gamate אחד לשני שחקנים"
+      }
+    },
+    {
+      "url": "https://play.date/games/b360/",
+      "type": "developer",
+      "language": "en",
+      "date": "2022",
+      "by": "Panic",
+      "title": "b360",
+      "locator": "Programming credits, first publication field and controls",
+      "supports": "Dan Messing and Steven Frank, crank or direction pad. First listed in 2022.",
+      "topics": {
+        "en": "The controls in b360",
+        "ru": "Управление в b360",
+        "es": "Los controles de b360",
+        "pt-BR": "Os controles de b360",
+        "fr": "Les commandes de b360",
+        "de": "Steuerung in b360",
+        "ja": "『b360』の操作",
+        "zh-CN": "《b360》的操作",
+        "ar": "التحكم في b360",
+        "he": "השליטה במשחק b360"
+      }
+    },
+    {
+      "url": "https://podcast.play.date/episodes/s01e24/transcript/",
+      "type": "interview",
+      "language": "en",
+      "date": "2023-03-01",
+      "by": "Christa Mrgan / Playdate Podcast",
+      "title": "Episode 24. b360",
+      "locator": "Transcript after the fictional prologue, Neven Mrgan on radial geometry and Dan Messing on collisions",
+      "supports": "Paddle travels around the bricks, visually flat but modelled as convex. A hit away from centre changes the angle.",
+      "topics": {
+        "en": "Dan Messing on the bounce",
+        "ru": "Дэн Мессинг об отскоке мяча",
+        "es": "Dan Messing habla del rebote",
+        "pt-BR": "Dan Messing explica o rebote",
+        "fr": "Dan Messing explique le rebond",
+        "de": "Dan Messing über den Abprall",
+        "ja": "ダン・メッシングが語る球の跳ね方",
+        "zh-CN": "丹·梅辛谈球的反弹",
+        "ar": "دان ميسينغ يشرح ارتداد الكرة",
+        "he": "דן מסינג על ניתור הכדור"
+      }
+    }
+  ]
+}

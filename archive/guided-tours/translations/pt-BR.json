@@ -45,28 +45,28 @@
   },
   "stops": {
     "01-01": {
-      "title": "Um brinquedo com jogos substituíveis",
-      "narration": "Em 1979, a Microvision ofereceu uma resposta incomum a uma pergunta simples: por que comprar um brinquedo eletrônico diferente para cada jogo? Cada painel de jogo intercambiável até continha seu próprio processador, e a pequena tela de 16 × 16 pertencia à unidade compartilhada."
+      "title": "Um botão de girar e três fileiras de tijolos",
+      "narration": "Aqui vem nossa primeira bolinha. Em Block Buster, gire o botão para pôr a raquete debaixo da bola e derrubar três fileiras de tijolos. PADDLE regula a largura. Com a raquete estreita, a bola só rebate na diagonal. Para trocar de jogo no Microvision da Milton Bradley, de 1979, levante quase toda a frente do aparelho. É o cartucho, com processador e tudo."
     },
     "01-02": {
-      "title": "Um jogo e um relógio",
-      "narration": "Um ano depois, a Nintendo começou a lançar o Game & Watch. Em vez de uma máquina universal, ele oferecia um objeto fino com uma cena pré-desenhada, que cabia em um bolso e estava sempre pronto para um jogo rápido."
+      "title": "Mas eu peguei!",
+      "narration": "Em abril de 1980 a Nintendo juntou um malabarista e um relógio em Ball, o primeiro Game & Watch. As mãos do malabarista tinham algumas posições fixas. Que injustiça ouvir o apito de erro quando você tem certeza de que pegou a bola! O programador Takehiro Izushi contou que a equipe deu uma pequena margem de tempo ao jogador."
     },
     "01-03": {
-      "title": "Devolução dos cartuchos",
-      "narration": "Em 1984, a japonesa Epoch lançou o Game Pocket Computer, um computador de bolso com uma tela de matriz de pontos que podia desenhar imagens que mudavam e cartuchos que podiam mudar as regras do jogo. O Game Boy ainda estava a cinco anos de distância."
+      "title": "Chute a parede",
+      "narration": "Em 1984, um dos primeiros cartuchos do Game Pocket Computer da japonesa Epoch trazia um labirinto de blocos. Em Block Maze, dá para chutar um bloco e esmagar um monstro. Se o bloco bater num trampolim, ele muda de direção. Agora experimente chutar a parede. Vários blocos podem sair voando do outro lado."
     },
     "01-04": {
-      "title": "Uma nova prateleira na loja",
-      "narration": "Após o sucesso do Game Boy, outros fabricantes viram espaço para seus próprios cartões portáteis. A Gamate, de Taiwan, foi uma alternativa que tinha uma biblioteca separada ao invés de compatibilidade com jogos da Nintendo."
+      "title": "Passe a raquete",
+      "narration": "De volta à bolinha. No Gamate de Taiwan, Brick Blaster cabe num cartão fino com a inscrição ©1990. A raquete continua indo para a esquerda e para a direita. Agora as fileiras de tijolos também se mexem. Algumas descem pela tela e reaparecem no alto. Escolheu jogar a dois? No fim da sua vez, passe o aparelho inteiro ao adversário."
     },
     "01-05": {
-      "title": "Uma visão diferente de uma forma familiar",
-      "narration": "O Supervision tem uma silhueta familiar, mas seus próprios cartuchos e tela. Compare-o com o Gamate: um arranjo familiar de botões não implica capacidades idênticas.Os compradores escolheram um mundo de jogo inteiro, não apenas uma caixa."
+      "title": "Privilégio de quem perde",
+      "narration": "Compare os controles com os de Crystball no Supervision. O botão A põe a bolinha em jogo e as setas para a esquerda e para a direita movem a raquete. Mais tarde essas setas escolhem a posição de cada letra do seu nome. O colecionador Brandon Cobb reparou num detalhe. Perdeu todas as vidas? Pode assinar. Venceu as trinta fases? Volta direto à tela de abertura."
     },
     "01-06": {
-      "title": "O bolso se torna um laboratório novamente",
-      "narration": "Décadas depois, a Playdate fez com que uma pequena tela monocromática e controles não convencionais voltassem a ser a base de um sistema de jogos. A história dos consoles portáteis não é apenas uma corrida pelo poder, às vezes as limitações são a própria razão da existência de um dispositivo."
+      "title": "A curva secreta",
+      "narration": "Lembra do botão de girar do Microvision? Em b360, que a Panic lançou para o Playdate em 2022, você gira a manivela e a raquete dá a volta nos tijolos. O programador Dan Messing revelou um truque. A raquete parece plana, mas nos cálculos do jogo é levemente convexa. Rebata a bola perto de uma das pontas para mudar o ângulo de saída."
     },
     "02-01": {
       "title": "Dois Juniors",
@@ -261,52 +261,52 @@
       "narration": "Gemei A330 e dispositivos da família SPMP8000 nos lembram como é difícil julgar a compatibilidade a partir de uma fotografia. Um pequeno handheld pode esconder uma arquitetura e formato de jogo completamente diferentes."
     },
     "10-01": {
-      "title": "A tradição britânica de computação de bolso",
-      "narration": "O Psion combinava um computador de bolso, um teclado e programação acessível aos proprietários, e sua linhagem EPOC mais tarde se tornou a base para o Symbian. A história dos jogos móveis na Europa começa com mais do que telefones."
+      "title": "O teste do esquilo",
+      "narration": "Vamos começar na Grã-Bretanha com um teste que você pode fazer sem se levantar. Abra um Psion Series 3 sobre a mesa. O compartimento das duas pilhas AA gira e levanta o teclado. Agora pegue o aparelho. O ressalto na parte de trás serve de apoio para os dedos enquanto você digita com as duas mãos. O designer Martin Riddiford lembrava como os fãs chamavam a manobra. Squirreling, digitar como um esquilo."
     },
     "10-02": {
-      "title": "Um ambiente de jogo em um telefone comum",
-      "narration": "Dispositivos como o T610 da Sony Ericsson testemunharam uma era em que fabricantes e plataformas independentes buscavam seus próprios métodos de entrega de jogos, e a Mophun da Suécia era uma alternativa especializada ao Java."
+      "title": "Quem testa primeiro?",
+      "narration": "Na Suécia, dava para testar um jogo de Mophun sem ter um celular. As ferramentas gratuitas simulavam vários aparelhos no computador. Para chegar a um celular de verdade, os desenvolvedores independentes enviavam o jogo à Synergenix, em Estocolmo. Lá se avaliava até a jogabilidade. O fabricante do aparelho também participava da decisão. Por que tantos testes?"
     },
     "10-03": {
-      "title": "Uma experiência francesa",
-      "narration": "A In-Fusio criou o ExEn como uma tecnologia de jogo móvel distinta. Mesmo quando um título corresponde a uma versão em outro telefone, sua implementação pode ser bem diferente."
+      "title": "Um jogo podia travar o celular",
+      "narration": "Em Bordeaux, Arnaud Storq fez um jogo de quebrar tijolos para o ExEn, sistema da In-Fusio. O que mais o marcou foi o volume de testes. Ele conta que nunca mais viu nada parecido. Um único erro podia travar o celular inteiro e obrigar a operadora e o fabricante a recolher os aparelhos."
     },
     "10-04": {
-      "title": "Olhando para dentro da Siemens",
-      "narration": "Telefones com teclado Siemens lembram um tempo em que firmware e hardware proprietários ajudaram a definir a experiência de jogo.Preservar esses aparelhos nos permite estudar não apenas arquivos Java, mas seu ambiente original."
+      "title": "Um minuto para abrir",
+      "narration": "No Siemens S65, celular alemão voltado para o público empresarial, Eldar Murtazin chegou a esperar um minuto para um aplicativo Java abrir. Ele usou o JBenchmark, um teste que incluía desenhar uma cena de jogo. O Siemens fez 89 pontos no total. O Nokia 6230 fez 292. Mesmo com as queixas sobre a velocidade, Murtazin recomendou com entusiasmo um jogo do S65. Era Worms."
     },
     "10-05": {
-      "title": "A resposta da Finlândia aos dispositivos portáteis",
-      "narration": "A Nokia tentou transformar um smartphone em um sistema de jogos especializado com controles físicos, cartões de memória e recursos de rede, e o N-Gage tornou-se um exemplo particularmente vívido de comunicação móvel e jogos de vídeo."
+      "title": "De novo com as duas mãos",
+      "narration": "Boa parte do desenvolvimento do Nokia N-Gage aconteceu em Tampere, na Finlândia. Segure o aparelho como o Psion, com os polegares na frente e os outros dedos atrás. Ao jogar Tomb Raider, Tony Smith logo esqueceu o formato alto da tela. Dava para sair de um jogo e voltar pelo ícone. Ainda assim, ele aconselhava salvar sempre que possível. Uma falha podia pôr tudo a perder."
     },
     "10-06": {
-      "title": "Um legado que abrange países",
-      "narration": "O Symbian conectou tradições de computação de bolso com telefones de diferentes fabricantes. A história mostra por que a contribuição da Europa não pode ser reduzida a uma única empresa: as tecnologias viajaram entre dispositivos, países e gerações."
+      "title": "O que ficou na memória?",
+      "narration": "Agora interrompa uma partida no Nokia 6600. Mantenha a tecla de menu pressionada para ver os programas abertos. O manual da Nokia avisava que o celular podia fechar alguns deles se faltasse memória. Quem cuidava disso era o Symbian. Sua história nos leva de volta à Grã-Bretanha. Em 1998, Nokia, Ericsson e Psion anunciaram uma empresa conjunta. O ponto de partida era o EPOC, sistema dos computadores de bolso da Psion."
     },
     "11-01": {
-      "title": "Um assistente em vez de um computador",
-      "narration": "O Newton foi a tentativa da Apple de repensar a interação com uma máquina digital. A escrita à mão e uma caneta aproximaram o usuário da tela, e os jogos ganharam novas maneiras de selecionar, desenhar e resolver problemas."
+      "title": "Mais oitenta dólares",
+      "narration": "Quanto custava jogar durante uma viagem nos Estados Unidos? Vamos às compras em Boston em 1993. A Apple esperava que as lojas vendessem o novo Newton MessagePad a partir de 699 dólares. Agora repare no preço de um jogo. Para o cartão de Columbo’s Mystery Capers, o valor sugerido era de 79,95 dólares. Depois de ler a apresentação do caso, você procurava pistas com a caneta no desenho da cena do crime."
     },
     "11-02": {
-      "title": "Menos funções, mais uso diário",
-      "narration": "A Palm tornou-se conhecida pelo seu simples organizador e software de terceiros. Um jogo de bolso podia tornar-se parte da rotina diária do proprietário.Pequenos programas independentes floresceram ao lado de aplicações sérias."
+      "title": "Cinco jogos na caixa",
+      "narration": "Em 1998, a agenda eletrônica Palm III foi anunciada por 399 dólares. Antes de comprar um jogo, dê uma olhada no CD que vinha na caixa. Tem cinco. Escolha Puzzle no computador e use o HotSync para passar o jogo para o Palm. As instruções ficam no menu Game. Quer treinar os traços do alfabeto Graffiti? Inclua Giraffe na lista."
     },
     "11-03": {
-      "title": "Fique sempre conectado",
-      "narration": "O Hiptop, também conhecido como Sidekick, tornou as mensagens móveis e os serviços de rede centrais para o dispositivo. Sua tela e teclado giratórios definiram seu caráter."
+      "title": "Deu para sair do emprego",
+      "narration": "Agora tente vender seu próprio programa. Para entrar na loja do celular Sidekick, era preciso ter a aprovação da Danger e da T-Mobile. A compra vinha na conta de telefone. A Larva Labs fez mais de quarenta aplicativos para o Sidekick. Os fundadores ganharam o suficiente para deixar os empregos e trabalhar por conta própria. O aplicativo mais popular, ScreenPops, exibia uma mensagem que deslizava pela tela de bloqueio."
     },
     "11-04": {
-      "title": "A transportadora como uma vitrine",
-      "narration": "O Qualcomm BREW ofereceu outra maneira de criar e distribuir software móvel, incluindo aplicativos de código nativo. O acesso aos clientes geralmente era feito através da operadora, o que moldou os catálogos que os jogadores podiam ver."
+      "title": "Quanto tempo dura a vontade de jogar boliche?",
+      "narration": "Em 2003, a loja Get It Now da Verizon Wireless usava o BREW, da Qualcomm. Dava para comprar JAMDAT Bowling por 5,99 dólares ou pagar 2,49 dólares por mês. Dois meses saíam mais em conta do que a compra. No terceiro, a vantagem se invertia. A operadora cobrava na conta de telefone, ficava com a sua parte e repassava o restante à editora do jogo."
     },
     "11-05": {
-      "title": "Palm com um personagem de jogo",
-      "narration": "O Tapwave Zodiac transformou a conhecida plataforma Palm OS em um dispositivo com controles de jogos. Produtividade e entretenimento coexistiram, nem todo PDA pretendia parecer uma ferramenta de escritório."
+      "title": "De novo, 399 dólares",
+      "narration": "Era quanto custava um Tapwave Zodiac 2 nos Estados Unidos em 2004. O console e a agenda que vimos antes usavam versões diferentes do Palm OS. Repare onde ficam os polegares agora. À esquerda, uma alavanca. À direita, quatro botões coloridos. Judie, do site The Gadgeteer, ainda preferia tocar nas cartas na tela em Acid Solitaire. Em Stuntcar Extreme, a pista de gelo sempre levava a melhor."
     },
     "11-06": {
-      "title": "Um media player pode jogar também",
-      "narration": "O Zune HD da Microsoft ganhou recursos de jogos através do XNA, e para os entusiastas, era outra tela para criar jogos. Além dessa rota, lembre-se do BlackBerry do Canadá como uma história separada na América do Norte."
+      "title": "Uma Ferrari por alguns segundos do seu tempo",
+      "narration": "Em 2009, o tocador de música Zune HD da Microsoft ganhou Project Gotham Racing. O jogo era grátis e passava um anúncio curto na abertura. Depois, havia doze Ferraris à escolha. Experimente dar uma volta por Nova York. Incline o aparelho para virar e toque na tela para usar os pedais. Para seguir rumo ao norte, procure o BlackBerry. A canadense Research In Motion tinha sua própria loja com uma seção de jogos."
     },
     "12-01": {
       "title": "Preço como parte do design",
@@ -693,28 +693,28 @@
       "narration": "O Symbian permitiu aplicativos nativos mais elaborados. A essência de uma aventura de bolso permanece a mesma: os jogadores fazem escolhas, retornam a uma história e gradualmente descobrem um mundo.O progresso não é medido apenas em pixels."
     },
     "28-01": {
-      "title": "Começando sem preparação",
-      "narration": "No Game & Watch, o jogo é muitas vezes evidente desde as primeiras ações, não há máquina para conectar ou configuração longa para completar. Um jogo de bolso precisa respeitar o pouco tempo que uma pessoa tem."
+      "title": "Quando o último Junior some",
+      "narration": "Quanto tempo temos? Em Donkey Kong II, da Nintendo, apertar TIME no meio da partida não dá direito a uma pausa. Junior segue em frente. Quando o último macaquinho sumir da tela, deixe o jogo de lado. Depois de uns cinco minutos, os números do placar voltam a marcar as horas."
     },
     "28-02": {
-      "title": "Retornando uma hora depois",
-      "narration": "Para um animal de estimação virtual, uma breve visita pode ser mais importante do que uma longa sessão de jogo. Um jogador verifica sua condição, cuida dele e retorna a outras atividades."
+      "title": "Hora de sair do ovo",
+      "narration": "Vamos acertar dois relógios juntos. Assim que o último Junior desaparecer, ajuste a hora na reedição do primeiro Tamagotchi da Bandai. Agora observe o ovo. Quando o aparelho da Nintendo voltar a mostrar as horas, o bichinho já deve estar saindo da casca. Se ele chamar você, confira os corações para ver o tamanho da fome."
     },
     "28-03": {
-      "title": "O ônibus já está chegando",
-      "narration": "Um telefone era frequentemente usado quando o tempo livre apareceu inesperadamente. Objetivos claros e tentativas rápidas tornaram os jogos agradáveis nessas circunstâncias.Lidar com interrupções, como chamadas ou pausas, também era importante."
+      "title": "Espere o jogador",
+      "narration": "E se o telefone tocar? Em 2004, a Nokia recomendava a quem fazia jogos em Java para Series 40 que pausasse a partida sempre que possível nesses casos. A lista de interrupções incluía até a chegada de um cartão de visita eletrônico. E havia um cuidado com quem voltava ao jogo. Mesmo ao selecionar “Continuar”, tudo devia ficar parado até a pessoa apertar outra tecla."
     },
     "28-04": {
-      "title": "Abrindo um único puzzle",
-      "narration": "Um organizador de bolso já estava sentado ao lado de agendas e notas. Um quebra-cabeça poderia preencher alguns minutos entre as tarefas.Um jogo que é fácil de interromper e retomar não requer uma noite inteira."
+      "title": "Uma jogada sem volta",
+      "narration": "No Vexed para Palm, junte dois blocos iguais com a caneta e eles desaparecem. Um U no pé da tela permite desfazer até quinze movimentos. Está na hora de sair? Desfaça a jogada ruim antes de fechar o jogo. Quando abrir o Vexed de novo, o tabuleiro estará como você o deixou, mas o U já terá esquecido os quinze movimentos."
     },
     "28-05": {
-      "title": "Jogando diretamente em um navegador",
-      "narration": "O Flash do navegador também ajudou a circular jogos com loops curtos e tentativas imediatas, o que não era uma cultura exclusivamente móvel, mas seus princípios ressoaram com jogos de bolso. Canabalt é um bom exemplo de uma ação simples com consequências imediatas."
+      "title": "Seis décimos de segundo",
+      "narration": "Deixe a caneta de lado. Vamos correr pelos telhados! Adam Saltsman, o criador de Canabalt, nos dá dois números da versão em Flash. A área visível tem 480 pixels de largura. Na velocidade máxima, o corredor percorre 800 pixels por segundo. Em seis décimos de segundo pode passar uma tela inteira de telhados diante dos seus olhos."
     },
     "28-06": {
-      "title": "Um jogo tem seu próprio ritmo",
-      "narration": "No Playdate, os autores podem criar experimentos breves ou aventuras mais longas. Nem todos os jogos portáteis precisam ser curtos, o importante é que seu ritmo se adapte à maneira como o proprietário usa o dispositivo."
+      "title": "Mais um ovo",
+      "narration": "Sobrou um minuto. É todo o tempo que Joelle Tindall dá a você em Touch Egg para Playdate. A tarefa é tocar num ovo. Gire a manivela para chegar com o dedo até ele. O Homem Ovo percebe movimentos, então é bom saber a hora de ficar imóvel. Lembra do Tamagotchi? Dos cinco minutos de espera, só teria passado um."
     },
     "29-01": {
       "title": "Aumentar em vez de ganhar",

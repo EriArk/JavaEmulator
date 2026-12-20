@@ -5,33 +5,37 @@ Editorial manuscript • 2026-12-11 • EN/RU canonical copy. Each stop has exhi
 ## 01 — Когда игры стали карманными / When games became pocket-sized
 **Route:** microvision → gamewatch → epoch → gamate → supervision → playdate
 
-### 1. microvision — Игрушка с заменяемыми играми / A toy with replaceable games
-В 1979 году Microvision предложила необычный ответ на простой вопрос: зачем покупать новую электронную игрушку для каждой игры? В сменной панели находился даже собственный процессор. Сам экран — всего 16 × 16 точек — оставался общим.
-In 1979, Microvision offered an unusual answer to a simple question: why buy another electronic toy for every game? Each interchangeable game panel even contained its own processor. The tiny 16 × 16 display belonged to the shared unit.
+### 1. microvision — Ручка и три ряда кирпичей / A knob and three rows of bricks
+Вот и наш первый мячик. В Block Buster крутите ручку, чтобы подставить под него ракетку и разбить три ряда кирпичей. Кнопка PADDLE меняет ширину ракетки. Выберете узкую — мяч полетит только по диагонали. А чтобы сменить игру на Microvision фирмы Milton Bradley образца 1979 года, придётся снять почти всю переднюю панель. Это и есть картридж, внутри у него свой процессор.
+Here’s our first ball. In Block Buster, turn the knob to slide a paddle under it and knock down three rows of bricks. The PADDLE button sets the width. Pick the narrower paddle and the ball will only bounce diagonally. For another game on Milton Bradley’s 1979 Microvision, lift off almost the entire front. That’s the cartridge, processor and all.
+**Evidence:** microvision:2 microvision:7 microvision:8
 
-### 2. gamewatch — Игра и часы / A game and a clock
-Годом позже Nintendo начала выпускать Game & Watch. Вместо универсальной машины — тонкий предмет с заранее нарисованной сценой. Он помещался в карман и всегда был готов к короткой игре.
-A year later, Nintendo began releasing Game & Watch. Instead of a universal machine, it offered a slim object with a pre-drawn scene. It fit in a pocket and was always ready for a quick game.
+### 2. gamewatch — Я же поймал! / Did I catch it?
+В апреле 1980 года Nintendo уместила жонглёра и часы в первой игрушке серии Game & Watch под названием Ball. Для рук жонглёра на экране было заготовлено несколько положений. Как обидно услышать сигнал промаха, когда точно знаешь, что поймал мяч! Программист Такэхиро Идзуси вспоминал, что команда дала игроку небольшой запас времени на ловлю мяча.
+In April 1980 Nintendo put a juggler and a clock in the first Game & Watch, Ball. The juggler’s hands had a few fixed positions. How unfair to hear a buzz when you’re sure you’ve caught the ball! Programmer Takehiro Izushi recalled that the team allowed a little leeway in the timing.
 **Play:** Donkey Kong II; compare a fixed scene with a pixel display if a suitable copy is present.
+**Evidence:** gamewatch:5 gamewatch:6 gamewatch:7
 
-### 3. epoch — Картриджи возвращаются / Cartridges return
-В 1984 году японская Epoch выпустила Game Pocket Computer. Матрица экрана позволяла рисовать произвольные изображения, а картриджи менять правила игры. До Game Boy оставалось ещё пять лет.
-In 1984 Japan's Epoch released the Game Pocket Computer. A dot-matrix screen could draw changing images and cartridges could change the game's rules. The Game Boy was still five years away.
+### 3. epoch — Ударьте по стене / Kick the wall
+В 1984 году на одном из первых картриджей для Game Pocket Computer японской фирмы Epoch появился лабиринт из блоков. В Block Maze можно пнуть блок и приплюснуть им чудовище. Налетит блок на батут — сменит направление. А теперь попробуйте пнуть стену. По ту сторону разлетится сразу несколько блоков.
+In 1984 Japan’s Epoch offered a whole maze of blocks on a cartridge for its Game Pocket Computer. In Block Maze you can kick a block to squash a monster. Let it hit a trampoline and it changes direction. Now try kicking a wall. You can send a whole group of blocks flying on the other side.
+**Evidence:** epoch:1 epoch:2 epoch:7
 
-### 4. gamate — Новая полка в магазине / A new shelf in the shop
-После успеха Game Boy другие производители увидели рынок для собственных картриджных портативок. Тайваньская Gamate стала одной из альтернатив. У неё был отдельный каталог, а не совместимость с играми Nintendo.
-Following the Game Boy's success, other manufacturers saw room for their own cartridge handhelds. Taiwan's Gamate was one alternative. It had a separate library rather than compatibility with Nintendo games.
+### 4. gamate — Передайте ракетку / Pass the paddle
+Вернёмся к мячику. Для тайваньской Gamate игра Brick Blaster вышла на тонкой карточке с пометкой ©1990. Ракетка по-прежнему ходит влево и вправо. Теперь движутся и ряды кирпичей. Иногда они спускаются по экрану и снова появляются сверху. Выбрали игру на двоих? В конце своего хода передайте сопернику всю приставку.
+Back to the ball. On Taiwan’s Gamate, Brick Blaster fits on a thin card marked ©1990. Your paddle still goes left and right. Now the rows of bricks move too. Some travel down the screen and come round again at the top. Pick the two-player option and when your turn ends, hand the whole machine to your opponent.
+**Evidence:** gamate:4 tour-01:1 tour-01:2 tour-01:3
 
-### 5. supervision — Свой взгляд на знакомую форму / A different take on a familiar shape
-У Supervision узнаваемый силуэт, но собственные картриджи и экран. Сравните её с Gamate: знакомое расположение кнопок не означает одинаковых возможностей. Покупатель выбирал не только корпус, но и целый игровой мир.
-Supervision has a familiar silhouette but its own cartridges and display. Compare it with Gamate: a familiar button arrangement does not imply identical capabilities. Buyers chose an entire game world, not just a case.
+### 5. supervision — Привилегия проигравших / A privilege for losers
+Сравните управление в Crystball на Supervision. Кнопкой A подают мяч, стрелками влево и вправо двигают ракетку. Позже теми же стрелками выбирают место для очередной буквы своего имени. Коллекционер Брэндон Кобб заметил одну странность. Потеряете все жизни — сможете оставить своё имя. Пройдёте все тридцать уровней — сразу вернётесь на заставку.
+Compare the controls in Crystball on the Supervision. A serves the ball, left and right move the paddle. Later those same directions let you pick a place to put a letter of your name. Collector Brandon Cobb found a catch. Lose all your lives and you can sign your name. Beat all thirty levels and you’re back at the title screen.
 **Play:** compare a locally available Supervision cartridge game with a Gamate title; observe screen and controls.
+**Evidence:** supervision:1 supervision:7
 
-### 6. playdate — Карман снова становится лабораторией / The pocket becomes a laboratory again
-Десятилетия спустя Playdate снова сделала небольшой монохромный экран и необычное управление основой игровой системы. История портативок — не просто гонка за мощностью. Иногда ограничения сами становятся причиной существования устройства.
-Decades later, Playdate made a small monochrome display and unconventional controls the basis of a game system again. Handheld history is not merely a race for power. Sometimes limitations are the very reason for a device's existence.
-
-**Additional sources:** https://www.pcworld.com/article/515286/evolution_of_portable_gaming.html ; https://interfacemuseum.com/exhibits/milton-bradley-microvision/
+### 6. playdate — Секрет ракетки / The secret curve
+Помните ручку у Microvision? В игре b360, которую Panic выпустила для Playdate в 2022 году, стоит покрутить рукоятку, и ракетка обойдёт кирпичи по кругу. Программист Дэн Мессинг раскрыл одну хитрость. С виду ракетка плоская, а в расчётах у неё слегка выпуклая поверхность. Отбейте мяч краем ракетки, и вы измените угол отскока.
+Remember the knob on the Microvision? Turn the crank on the Playdate in Panic’s 2022 game b360 and the paddle goes all the way round the bricks. Programmer Dan Messing let us in on a trick. The paddle looks flat, but the game treats it as slightly curved. Catch the ball near an end and you can steer the rebound.
+**Evidence:** tour-01:4 tour-01:5 microvision:7
 
 ## 02 — От силуэта до пикселя / From poses to pixels
 **Route:** gamewatch → tigerlcd → rzone → brick → tamagotchi → microvision

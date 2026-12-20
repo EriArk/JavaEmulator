@@ -1,0 +1,93 @@
+{
+  "id": "tour-11",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "11-01": {
+      "sources": [
+        "newton:2",
+        "newton:5",
+        "newton:6"
+      ],
+      "supports": "Apple’s anticipated low end of the dealer range in 1993, Starcore’s suggested price for the game and the stylus action, with the card format confirmed by COMPUTE! Amounts are not universal retail prices."
+    },
+    "11-02": {
+      "sources": [
+        "palm-os:12",
+        "palm-os:1"
+      ],
+      "supports": "TidBITS gives the year and announced price. The Palm III handbook, pp. 40–42, lists the five games on CD, installation, HotSync, the Game menu and Giraffe’s role. No assumption about the current availability of Puzzle."
+    },
+    "11-03": {
+      "sources": [
+        "danger:1",
+        "danger:2"
+      ],
+      "supports": "The studio on the two approvals, 40-plus apps, leaving day jobs, carrier billing and ScreenPops as its most popular title. No earnings figure or claim that a single app paid for the move."
+    },
+    "11-04": {
+      "sources": [
+        "brew:7",
+        "brew:8",
+        "tour-11:1"
+      ],
+      "supports": "Qualcomm on Verizon Wireless and BREW, the FCC on its specific 2003 offers for JAMDAT Bowling, and the publisher on billing and the operator’s share. Two or three months at $2.49 cost $4.98 and $7.47 before any other charges."
+    },
+    "11-05": {
+      "sources": [
+        "zodiac:7",
+        "zodiac:10",
+        "zodiac:1"
+      ],
+      "supports": "PalmInfocenter’s 2004 US price for Zodiac 2 and Palm OS, Tony Smith on the controls, Judie in The Gadgeteer on choosing screen taps in Acid Solitaire and repeatedly losing on the icy course. Her response to the games was personal."
+    },
+    "11-06": {
+      "sources": [
+        "zune:1",
+        "zune:8",
+        "zune:7",
+        "blackberry:2"
+      ],
+      "supports": "US player and launch year from Microsoft. Shacknews gives the ad, price, title, cars and cities. Kotaku describes steering and pedals. RIM’s Waterloo address and the Bold 9700’s App World listings anchor the separate Canadian story."
+    }
+  },
+  "thread": "Retain the American dream and follow the money from a Boston launch through the price of a stylus game, bundled software and the chance to earn a living with an app, to choosing a billing plan and watching a short ad. BlackBerry remains a Canadian detour.",
+  "limits": [
+    "The FCC report compares offers available in 2003. Arithmetic compares game prices only. It excludes possible taxes, plans or other charges. No assumption about later fees, transfer to another handset, or the terms of a sequel."
+  ],
+  "references": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-03-150A1.pdf#page=69",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-07-14",
+      "by": "Federal Communications Commission",
+      "title": "Annual Report and Analysis of Competitive Market Conditions With Respect to Commercial Mobile Services, Eighth Report",
+      "locator": "FCC 03-150, p. 69, paragraph 154 and note 501",
+      "supports": "Two Verizon Wireless prices for Bowling by JAMDAT, unlimited use at $5.99 and monthly use at $2.49.",
+      "topics": {
+        "en": "Two prices for JAMDAT Bowling",
+        "ru": "Две цены на JAMDAT Bowling",
+        "es": "Dos precios para JAMDAT Bowling",
+        "pt-BR": "Dois preços para JAMDAT Bowling",
+        "fr": "Deux tarifs pour JAMDAT Bowling",
+        "de": "Zwei Preise für JAMDAT Bowling",
+        "ja": "JAMDAT Bowlingの2つの料金",
+        "zh-CN": "JAMDAT Bowling 的两种收费方式",
+        "ar": "سعران للعبة JAMDAT Bowling",
+        "he": "שני מחירים למשחק JAMDAT Bowling"
+      }
+    }
+  ]
+}

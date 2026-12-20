@@ -1,0 +1,61 @@
+{
+  "id": "tour-10",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "10-01": {
+      "sources": [
+        "psion3:5",
+        "psion3:10"
+      ],
+      "supports": "British Series 3 and standard AA power. Designer’s oral history, pp. 17–18, on the moving battery compartment, its dual use and the enthusiasts’ nickname for typing with two hands. Only that single word is quoted."
+    },
+    "10-02": {
+      "sources": [
+        "mophun:4",
+        "mophun:7"
+      ],
+      "supports": "Stockholm and approval sequence reported in The Guardian, with Sony Ericsson’s explanation of the free PC tools, profiles and gameplay review on pp. 17–18 of the Z600 white paper. General Mophun workflow only."
+    },
+    "10-03": {
+      "sources": [
+        "exen:4",
+        "exen:5"
+      ],
+      "supports": "Storq’s edited interview, §4, plus the ExEn Archive for name and location. A possible phone recall was his description of the risk that justified extensive testing, not an event asserted here."
+    },
+    "10-04": {
+      "sources": [
+        "pmb887x:2",
+        "pmb887x:9"
+      ],
+      "supports": "Murtazin's S65 performance section. Overall JBenchmark 2.0.2 scores and his comparison with the Nokia 6230, not measured game speed or a loading time for Worms. German business positioning from teltarif."
+    },
+    "10-05": {
+      "sources": [
+        "n-gage:4",
+        "n-gage:11"
+      ],
+      "supports": "Yle locates most development in Tampere. Smith describes Tomb Raider, grip, portrait orientation, resuming from an icon, and a precaution about saving in games with that option. No specific crash attributed to Tomb Raider."
+    },
+    "10-06": {
+      "sources": [
+        "symbian:5",
+        "symbian:6"
+      ],
+      "supports": "Nokia’s 6600 manual, p. 11, describes switching programs and possible closure under memory pressure. Reuters on the three partners in 1998 and the EPOC starting point. No assertion that a Series 3 could run Symbian software."
+    }
+  },
+  "thread": "Keep European experiments and tour a series of real tests in Britain, Sweden, France, Germany and Finland. The grip that opens the story returns with Nokia, and a software connection brings the tour back to Psion."
+}
