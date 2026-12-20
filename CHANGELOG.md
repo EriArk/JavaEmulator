@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-19**. This is not a claim that all
+local/private build records through **2026-12-20**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,12 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-20 — Museum research and edition checks
+
+**Public source.** [The opening audit](archive/editorial/PROGRESS.md) compares
+the app, deployed museum and signed catalogue. It records the 90 exhibits,
+36 routes, 216 stops and 45 game editions before revision.
 
 ## 2026-12-19 — Save controls from the editor
 

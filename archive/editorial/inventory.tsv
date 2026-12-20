@@ -1,0 +1,412 @@
+type	id	subject	locales_at_intake	web_differences_at_intake
+exhibit	java-me	Nokia 6230	en es pt-BR ru fr de ja zh-CN
+exhibit	mophun	Sony Ericsson T610	en es pt-BR ru fr de ja zh-CN
+exhibit	symbian	Nokia 6600	en es pt-BR ru fr de ja zh-CN
+exhibit	n-gage	Nokia N-Gage	en es pt-BR ru fr de ja zh-CN
+exhibit	wipi-skvm	Samsung Anycall Yuna's Haptic (representative)	en es pt-BR ru fr de ja zh-CN
+exhibit	mre	Nokia 215 (representative handset)	en es pt-BR ru fr de ja zh-CN
+exhibit	flash-lite	Nokia 6300	en es pt-BR ru fr de ja zh-CN
+exhibit	palm-webos	Palm Pre	en es pt-BR ru fr de ja zh-CN
+exhibit	firefox-os	ZTE Open	en es pt-BR ru fr de ja zh-CN
+exhibit	kaios	Nokia 8110 4G	en es pt-BR ru fr de ja zh-CN
+exhibit	jsky	Sharp J-SH51	en ru es pt-BR fr de ja zh-CN	sources copy.en copy.ru copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	doja	NEC N503i	en ru de es fr pt-BR ja zh-CN	sources copy.en copy.ru copy.de copy.es copy.fr copy.pt-BR copy.ja copy.zh-CN
+exhibit	tizen	Samsung Z1	en ru fr de es pt-BR ja zh-CN
+exhibit	star	Fujitsu F-01A	en ru es pt-BR fr de ja zh-CN	copy.en copy.ru copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	ezplus	Casio A3012CA	en ru es pt-BR fr de ja zh-CN	sources copy.en copy.ru copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	brew	HTC Smart	en ru es pt-BR fr de ja zh-CN
+exhibit	blackberry	BlackBerry Bold 9700	en ru es pt-BR de fr ja zh-CN
+exhibit	pmb887x	Siemens S65	en ru es pt-BR de fr ja zh-CN
+exhibit	wp7	Nokia Lumia 800	ru en es pt-BR fr de ja zh-CN
+exhibit	bada	Samsung Wave S8500	ru en es pt-BR fr de ja zh-CN
+exhibit	danger	T-Mobile Sidekick II	en es pt-BR ru fr de ja zh-CN
+exhibit	snowfish	SnowFish / STEP	ru en es pt-BR fr de ja zh-CN	sources copy.ru copy.en copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	mrp	Mythroad / Sky-Mobi MRP	ru en es pt-BR fr de ja zh-CN	sources copy.ru copy.en copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	coolbar	Coolbar / CBE	ru en fr de pt-BR es ja zh-CN	copy.ru copy.en copy.fr copy.de copy.pt-BR copy.es copy.ja copy.zh-CN
+exhibit	exen	In-Fusio ExEn	ru en fr es pt-BR de ja zh-CN	sources copy.ru copy.en copy.fr copy.es copy.pt-BR copy.de copy.ja copy.zh-CN
+exhibit	bb10	BlackBerry Z10	ru en es pt-BR fr de ja zh-CN	sources copy.ru copy.en copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	adobe-flash	Adobe Flash Player	ru en es pt-BR fr de ja zh-CN
+exhibit	motoezx	Motorola MotoEZX	ru en es pt-BR fr de ja zh-CN	sources copy.ru copy.en copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	motomagx	Motorola MotoMAGX	ru en es pt-BR fr de ja zh-CN	sources copy.ru copy.en copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	palm-os	Palm III	en es pt-BR ru fr de ja zh-CN
+exhibit	pocket-pc	HP iPAQ h4150	en es pt-BR ru fr de ja zh-CN
+exhibit	iphone-os	Apple iPhone (first generation)	en es pt-BR ru fr de ja zh-CN
+exhibit	atari-portfolio	Atari Portfolio	en es pt-BR ru fr de ja zh-CN
+exhibit	psion3	Psion Series 3	en ru es pt-BR de fr ja zh-CN
+exhibit	newton	Newton MessagePad	en es pt-BR ru fr de ja zh-CN
+exhibit	zodiac	Zodiac	en es pt-BR ru fr de ja zh-CN
+exhibit	nokiageos	Nokia 9000 Communicator	en ru es pt-BR fr de ja zh-CN
+exhibit	maemo	Nokia N900	es pt-BR de fr ja zh-CN ru en
+exhibit	meego	Nokia N9	es pt-BR de fr ja zh-CN ru en
+exhibit	sailfish	Jolla Phone	ru en de fr es pt-BR ja zh-CN
+exhibit	bbk	BBK A-Series	en ru fr de es pt-BR ja zh-CN
+exhibit	wqx	Wenquxing NC1020	en ru fr de es pt-BR ja zh-CN
+exhibit	zaurus	Sharp Zaurus SL-C3000	en ru fr de es pt-BR ja zh-CN	copy.en copy.ru copy.fr copy.de copy.es copy.pt-BR copy.ja copy.zh-CN
+exhibit	casio-fx9860g	Casio fx-9860G	ru en es pt-BR fr de ja zh-CN	sources copy.ru copy.en copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	casio-prizm	Casio fx-CG50 (Prizm family)	ru en es pt-BR fr de ja zh-CN	device specs sources copy.ru copy.en copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	nspire	TI-Nspire CX II CAS	en ru es pt-BR fr de ja zh-CN
+exhibit	lavax	Wenquxing NC3000	en ru es pt-BR fr de ja zh-CN	device year maker country specs sources copy.en copy.ru copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	dingoo-a320	Dingoo A320	en es pt-BR ru fr de ja zh-CN
+exhibit	gemei-a330	Gemei A330	en es pt-BR ru fr de ja zh-CN
+exhibit	piece	Aquaplus P/ECE	en es pt-BR ru fr de ja zh-CN
+exhibit	gp32	GamePark GP32	en es pt-BR ru fr de ja zh-CN
+exhibit	supervision	Watara Supervision	en es pt-BR ru fr de ja zh-CN
+exhibit	mega-duck	Mega Duck / Cougar Boy	en es pt-BR ru fr de ja zh-CN
+exhibit	gp2x	GP2X F100	en es pt-BR ru fr de ja zh-CN
+exhibit	wiz	GP2X Wiz	en es pt-BR ru fr de ja zh-CN
+exhibit	caanoo	Caanoo	en ru es pt-BR fr de ja zh-CN
+exhibit	gnex	GVM / GNEX	en ru es pt-BR fr de ja zh-CN
+exhibit	spmp8000	Letcool N350JP	en es pt-BR ru fr de ja zh-CN
+exhibit	cybiko	Cybiko Classic	en es pt-BR ru fr de ja zh-CN
+exhibit	gamate	Bit Corporation Gamate	en es pt-BR ru fr de ja zh-CN
+exhibit	gameking	TimeTop GameKing	en es pt-BR ru fr de ja zh-CN
+exhibit	gizmondo	Tiger Telematics Gizmondo	en es pt-BR ru fr de ja zh-CN
+exhibit	hartung	Hartung Game Master	en es pt-BR ru fr de ja zh-CN
+exhibit	epoch	Epoch Game Pocket Computer	en es pt-BR ru fr de ja zh-CN
+exhibit	microvision	Milton Bradley Microvision	en ru es pt-BR fr de ja zh-CN
+exhibit	brick	E-23 Plus Mark II	en ru es pt-BR fr de ja zh-CN
+exhibit	tamagotchi	Tamagotchi P1 / P2	en ru es pt-BR fr de ja zh-CN
+exhibit	gamewatch	Game & Watch Donkey Kong II	en ru es pt-BR fr de ja zh-CN
+exhibit	tigerlcd	Batman: The Animated Series	en ru es pt-BR fr de ja zh-CN
+exhibit	rzone	R-Zone HeadGear	en ru es pt-BR fr de ja zh-CN
+exhibit	gamecom	Game.com	en ru es pt-BR fr de ja zh-CN
+exhibit	playdate	Playdate	en ru es pt-BR fr de ja zh-CN
+exhibit	vsmile	VTech V.Smile Cyber Pocket	en ru es pt-BR fr de ja zh-CN
+exhibit	leapster	LeapFrog Leapster	en ru es pt-BR fr de ja zh-CN
+exhibit	zeebo	Zeebo	en ru es pt-BR fr de ja zh-CN
+exhibit	didj	LeapFrog Didj	en ru es pt-BR fr de ja zh-CN
+exhibit	explorer	Leapster Explorer	en ru fr es de pt-BR ja zh-CN
+exhibit	zune	Microsoft Zune HD	ru en es pt-BR fr de ja zh-CN	sources copy.ru copy.en copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	arduboy	Arduboy / Arduboy FX	en es pt-BR ru fr de ja zh-CN
+exhibit	gamebuino	Gamebuino Classic	en es pt-BR ru fr de ja zh-CN
+exhibit	pokitto	Pokitto	en es pt-BR ru fr de ja zh-CN
+exhibit	thumby	Original Thumby	en es pt-BR ru fr de ja zh-CN
+exhibit	thumby-color	Thumby Color	en es pt-BR ru fr de ja zh-CN	sources copy.en copy.es copy.pt-BR copy.ru copy.fr copy.de copy.ja copy.zh-CN
+exhibit	espboy	ESPboy (Little Game Engine)	en es pt-BR ru fr de ja zh-CN
+exhibit	makecode	Adafruit PyBadge	en ru es pt-BR fr de ja zh-CN
+exhibit	pewpew	PewPew Lite FeatherWing	en ru es pt-BR fr de ja zh-CN	copy.en copy.ru copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	picopad	PicoPad	en ru es pt-BR de fr ja zh-CN	copy.en copy.ru copy.es copy.pt-BR copy.de copy.fr copy.ja copy.zh-CN
+exhibit	picosystem	Pimoroni PicoSystem	en es pt-BR ru fr de ja zh-CN	sources copy.en copy.es copy.pt-BR copy.ru copy.fr copy.de copy.ja copy.zh-CN
+exhibit	gamebuino-meta	Gamebuino META	ru en es pt-BR fr de ja zh-CN	year sources copy.ru copy.en copy.es copy.pt-BR copy.fr copy.de copy.ja copy.zh-CN
+exhibit	tiny-arcade	Tiny Arcade	ru en es pt-BR fr de ja zh-CN
+hall	phones	java-me,mophun,wipi-skvm,mre,flash-lite,kaios,jsky,doja,star,ezplus,brew,pmb887x,snowfish,mrp,coolbar,exen,gnex	en ru es pt-BR fr de ja zh-CN
+hall	smartphones	symbian,n-gage,palm-webos,firefox-os,tizen,blackberry,wp7,bada,danger,bb10,motoezx,motomagx,iphone-os,nokiageos,maemo,meego,sailfish	en ru es pt-BR fr de ja zh-CN
+hall	pocket	palm-os,pocket-pc,atari-portfolio,psion3,newton,zodiac,zaurus,cybiko	en ru es pt-BR fr de ja zh-CN
+hall	calculators	bbk,wqx,casio-fx9860g,casio-prizm,nspire,lavax	en ru es pt-BR fr de ja zh-CN
+hall	consoles	dingoo-a320,gemei-a330,gp32,supervision,mega-duck,gp2x,wiz,caanoo,spmp8000,gamate,gameking,gizmondo,hartung,epoch,microvision,gamecom,zeebo	en ru es pt-BR fr de ja zh-CN
+hall	lcd	brick,tamagotchi,gamewatch,tigerlcd,rzone	en ru es pt-BR fr de ja zh-CN
+hall	education	vsmile,leapster,didj,explorer	en ru es pt-BR fr de ja zh-CN
+hall	makers	piece,playdate,arduboy,gamebuino,pokitto,thumby,thumby-color,espboy,makecode,pewpew,picopad,picosystem,gamebuino-meta,tiny-arcade	en ru es pt-BR fr de ja zh-CN
+hall	media	adobe-flash,zune	en ru es pt-BR fr de ja zh-CN
+theme	01-through-time	Through time	en ru es pt-BR fr de ja zh-CN
+theme	02-geography	Gaming geography	en ru es pt-BR fr de ja zh-CN
+theme	03-alternative-futures	Futures that might have been	en ru es pt-BR fr de ja zh-CN
+theme	04-game-engineering	Game engineering	en ru es pt-BR fr de ja zh-CN
+theme	05-pocket-culture	The culture of pocket games	en ru es pt-BR fr de ja zh-CN
+theme	06-games-against-the-odds	Games against the odds	en ru es pt-BR fr de ja zh-CN
+tour	tour-01	When games became pocket-sized	en ru es pt-BR fr de ja zh-CN
+stop	01-01	microvision	en ru es pt-BR fr de ja zh-CN
+stop	01-02	gamewatch	en ru es pt-BR fr de ja zh-CN
+stop	01-03	epoch	en ru es pt-BR fr de ja zh-CN
+stop	01-04	gamate	en ru es pt-BR fr de ja zh-CN
+stop	01-05	supervision	en ru es pt-BR fr de ja zh-CN
+stop	01-06	playdate	en ru es pt-BR fr de ja zh-CN
+tour	tour-02	A world without pixels	en ru es pt-BR fr de ja zh-CN
+stop	02-01	gamewatch	en ru es pt-BR fr de ja zh-CN
+stop	02-02	tigerlcd	en ru es pt-BR fr de ja zh-CN
+stop	02-03	rzone	en ru es pt-BR fr de ja zh-CN
+stop	02-04	brick	en ru es pt-BR fr de ja zh-CN
+stop	02-05	tamagotchi	en ru es pt-BR fr de ja zh-CN
+stop	02-06	microvision	en ru es pt-BR fr de ja zh-CN
+tour	tour-03	The birth of mobile gaming	en ru es pt-BR fr de ja zh-CN
+stop	03-01	java-me	en ru es pt-BR fr de ja zh-CN
+stop	03-02	java-me	en ru es pt-BR fr de ja zh-CN
+stop	03-03	mophun	en ru es pt-BR fr de ja zh-CN
+stop	03-04	doja,brew	en ru es pt-BR fr de ja zh-CN
+stop	03-05	symbian	en ru es pt-BR fr de ja zh-CN
+stop	03-06	iphone-os	en ru es pt-BR fr de ja zh-CN
+tour	tour-04	A computer that fit in a pocket	en ru es pt-BR fr de ja zh-CN
+stop	04-01	atari-portfolio	en ru es pt-BR fr de ja zh-CN
+stop	04-02	psion3	en ru es pt-BR fr de ja zh-CN
+stop	04-03	newton	en ru es pt-BR fr de ja zh-CN
+stop	04-04	palm-os	en ru es pt-BR fr de ja zh-CN
+stop	04-05	pocket-pc	en ru es pt-BR fr de ja zh-CN
+stop	04-06	nokiageos	en ru es pt-BR fr de ja zh-CN
+tour	tour-05	The last years of the keypad	en ru es pt-BR fr de ja zh-CN
+stop	05-01	java-me	en ru es pt-BR fr de ja zh-CN
+stop	05-02	jsky	en ru es pt-BR fr de ja zh-CN
+stop	05-03	star	en ru es pt-BR fr de ja zh-CN
+stop	05-04	blackberry	en ru es pt-BR fr de ja zh-CN
+stop	05-05	symbian	en ru es pt-BR fr de ja zh-CN
+stop	05-06	kaios	en ru es pt-BR fr de ja zh-CN
+tour	tour-06	The road to the modern phone	en ru es pt-BR fr de ja zh-CN
+stop	06-01	symbian	en ru es pt-BR fr de ja zh-CN
+stop	06-02	palm-os	en ru es pt-BR fr de ja zh-CN
+stop	06-03	pocket-pc	en ru es pt-BR fr de ja zh-CN
+stop	06-04	blackberry	en ru es pt-BR fr de ja zh-CN
+stop	06-05	iphone-os	en ru es pt-BR fr de ja zh-CN
+stop	06-06	palm-webos	en ru es pt-BR fr de ja zh-CN
+tour	tour-07	The Japan we missed	en ru es pt-BR fr de ja zh-CN
+stop	07-01	doja	en ru es pt-BR fr de ja zh-CN
+stop	07-02	doja	en ru es pt-BR fr de ja zh-CN
+stop	07-03	jsky	en ru es pt-BR fr de ja zh-CN
+stop	07-04	ezplus	en ru es pt-BR fr de ja zh-CN
+stop	07-05	star	en ru es pt-BR fr de ja zh-CN
+stop	07-06	piece,zaurus	en ru es pt-BR fr de ja zh-CN
+tour	tour-08	The Korean path	en ru es pt-BR fr de ja zh-CN
+stop	08-01	wipi-skvm	en ru es pt-BR fr de ja zh-CN
+stop	08-02	gnex	en ru es pt-BR fr de ja zh-CN
+stop	08-03	gp32	en ru es pt-BR fr de ja zh-CN
+stop	08-04	gp2x	en ru es pt-BR fr de ja zh-CN
+stop	08-05	wiz	en ru es pt-BR fr de ja zh-CN
+stop	08-06	caanoo	en ru es pt-BR fr de ja zh-CN
+tour	tour-09	China's pocket worlds	en ru es pt-BR fr de ja zh-CN
+stop	09-01	mrp	en ru es pt-BR fr de ja zh-CN
+stop	09-02	snowfish,coolbar	en ru es pt-BR fr de ja zh-CN
+stop	09-03	bbk	en ru es pt-BR fr de ja zh-CN
+stop	09-04	wqx	en ru es pt-BR fr de ja zh-CN
+stop	09-05	dingoo-a320	en ru es pt-BR fr de ja zh-CN
+stop	09-06	gemei-a330,spmp8000	en ru es pt-BR fr de ja zh-CN
+tour	tour-10	European experiments	en ru es pt-BR fr de ja zh-CN
+stop	10-01	psion3	en ru es pt-BR fr de ja zh-CN
+stop	10-02	mophun	en ru es pt-BR fr de ja zh-CN
+stop	10-03	exen	en ru es pt-BR fr de ja zh-CN
+stop	10-04	pmb887x	en ru es pt-BR fr de ja zh-CN
+stop	10-05	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	10-06	symbian	en ru es pt-BR fr de ja zh-CN
+tour	tour-11	The pocket-sized American dream	en ru es pt-BR fr de ja zh-CN
+stop	11-01	newton	en ru es pt-BR fr de ja zh-CN
+stop	11-02	palm-os	en ru es pt-BR fr de ja zh-CN
+stop	11-03	danger	en ru es pt-BR fr de ja zh-CN
+stop	11-04	brew	en ru es pt-BR fr de ja zh-CN
+stop	11-05	zodiac	en ru es pt-BR fr de ja zh-CN
+stop	11-06	zune	en ru es pt-BR fr de ja zh-CN
+tour	tour-12	Games for a different market	en ru es pt-BR fr de ja zh-CN
+stop	12-01	supervision	en ru es pt-BR fr de ja zh-CN
+stop	12-02	mega-duck	en ru es pt-BR fr de ja zh-CN
+stop	12-03	gamate	en ru es pt-BR fr de ja zh-CN
+stop	12-04	mrp	en ru es pt-BR fr de ja zh-CN
+stop	12-05	mre	en ru es pt-BR fr de ja zh-CN
+stop	12-06	zeebo	en ru es pt-BR fr de ja zh-CN
+tour	tour-13	A phone or a game console?	en ru es pt-BR fr de ja zh-CN
+stop	13-01	symbian	en ru es pt-BR fr de ja zh-CN
+stop	13-02	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	13-03	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	13-04	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	13-05	zodiac	en ru es pt-BR fr de ja zh-CN
+stop	13-06	iphone-os	en ru es pt-BR fr de ja zh-CN
+tour	tour-14	The challengers to Game Boy	en ru es pt-BR fr de ja zh-CN
+stop	14-01	gamate	en ru es pt-BR fr de ja zh-CN
+stop	14-02	supervision	en ru es pt-BR fr de ja zh-CN
+stop	14-03	mega-duck	en ru es pt-BR fr de ja zh-CN
+stop	14-04	hartung	en ru es pt-BR fr de ja zh-CN
+stop	14-05	gameking	en ru es pt-BR fr de ja zh-CN
+stop	14-06	epoch	en ru es pt-BR fr de ja zh-CN
+tour	tour-15	Too much ambition	en ru es pt-BR fr de ja zh-CN
+stop	15-01	gamecom	en ru es pt-BR fr de ja zh-CN
+stop	15-02	gamecom	en ru es pt-BR fr de ja zh-CN
+stop	15-03	zodiac	en ru es pt-BR fr de ja zh-CN
+stop	15-04	gizmondo	en ru es pt-BR fr de ja zh-CN
+stop	15-05	gizmondo	en ru es pt-BR fr de ja zh-CN
+stop	15-06	n-gage	en ru es pt-BR fr de ja zh-CN
+tour	tour-16	The mobile operating system wars	en ru es pt-BR fr de ja zh-CN
+stop	16-01	palm-webos	en ru es pt-BR fr de ja zh-CN
+stop	16-02	bb10	en ru es pt-BR fr de ja zh-CN
+stop	16-03	bada	en ru es pt-BR fr de ja zh-CN
+stop	16-04	tizen,firefox-os	en ru es pt-BR fr de ja zh-CN
+stop	16-05	maemo,meego,sailfish	en ru es pt-BR fr de ja zh-CN
+stop	16-06	wp7	en ru es pt-BR fr de ja zh-CN
+tour	tour-17	Freedom in a pocket	en ru es pt-BR fr de ja zh-CN
+stop	17-01	gp32	en ru es pt-BR fr de ja zh-CN
+stop	17-02	gp2x	en ru es pt-BR fr de ja zh-CN
+stop	17-03	wiz	en ru es pt-BR fr de ja zh-CN
+stop	17-04	caanoo	en ru es pt-BR fr de ja zh-CN
+stop	17-05	dingoo-a320	en ru es pt-BR fr de ja zh-CN
+stop	17-06	zaurus	en ru es pt-BR fr de ja zh-CN
+tour	tour-18	More than music	en ru es pt-BR fr de ja zh-CN
+stop	18-01	zune	en ru es pt-BR fr de ja zh-CN
+stop	18-02	zune	en ru es pt-BR fr de ja zh-CN
+stop	18-03	zune	en ru es pt-BR fr de ja zh-CN
+stop	18-04	wp7	en ru es pt-BR fr de ja zh-CN
+stop	18-05	iphone-os	en ru es pt-BR fr de ja zh-CN
+stop	18-06	playdate	en ru es pt-BR fr de ja zh-CN
+tour	tour-19	Fewer pixels, more imagination	en ru es pt-BR fr de ja zh-CN
+stop	19-01	microvision	en ru es pt-BR fr de ja zh-CN
+stop	19-02	gameking	en ru es pt-BR fr de ja zh-CN
+stop	19-03	pewpew	en ru es pt-BR fr de ja zh-CN
+stop	19-04	thumby	en ru es pt-BR fr de ja zh-CN
+stop	19-05	arduboy	en ru es pt-BR fr de ja zh-CN
+stop	19-06	playdate	en ru es pt-BR fr de ja zh-CN
+tour	tour-20	The magic of a few kilobytes	en ru es pt-BR fr de ja zh-CN
+stop	20-01	microvision	en ru es pt-BR fr de ja zh-CN
+stop	20-02	java-me	en ru es pt-BR fr de ja zh-CN
+stop	20-03	psion3	en ru es pt-BR fr de ja zh-CN
+stop	20-04	brick	en ru es pt-BR fr de ja zh-CN
+stop	20-05	arduboy	en ru es pt-BR fr de ja zh-CN
+stop	20-06	pewpew	en ru es pt-BR fr de ja zh-CN
+tour	tour-21	A third dimension in your pocket	en ru es pt-BR fr de ja zh-CN
+stop	21-01	mophun	en ru es pt-BR fr de ja zh-CN
+stop	21-02	java-me	en ru es pt-BR fr de ja zh-CN
+stop	21-03	brew	en ru es pt-BR fr de ja zh-CN
+stop	21-04	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	21-05	symbian	en ru es pt-BR fr de ja zh-CN
+stop	21-06	iphone-os	en ru es pt-BR fr de ja zh-CN
+tour	tour-22	The art of awkward controls	en ru es pt-BR fr de ja zh-CN
+stop	22-01	java-me	en ru es pt-BR fr de ja zh-CN
+stop	22-02	psion3	en ru es pt-BR fr de ja zh-CN
+stop	22-03	newton	en ru es pt-BR fr de ja zh-CN
+stop	22-04	palm-os	en ru es pt-BR fr de ja zh-CN
+stop	22-05	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	22-06	playdate	en ru es pt-BR fr de ja zh-CN
+tour	tour-23	Games that sounded different	en ru es pt-BR fr de ja zh-CN
+stop	23-01	gamewatch	en ru es pt-BR fr de ja zh-CN
+stop	23-02	tigerlcd	en ru es pt-BR fr de ja zh-CN
+stop	23-03	java-me	en ru es pt-BR fr de ja zh-CN
+stop	23-04	mophun	en ru es pt-BR fr de ja zh-CN
+stop	23-05	symbian	en ru es pt-BR fr de ja zh-CN
+stop	23-06	arduboy	en ru es pt-BR fr de ja zh-CN
+tour	tour-24	One game, ten devices	en ru es pt-BR fr de ja zh-CN
+stop	24-01	java-me	en ru es pt-BR fr de ja zh-CN
+stop	24-02	doja	en ru es pt-BR fr de ja zh-CN
+stop	24-03	brew	en ru es pt-BR fr de ja zh-CN
+stop	24-04	blackberry	en ru es pt-BR fr de ja zh-CN
+stop	24-05	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	24-06	gp2x,caanoo	en ru es pt-BR fr de ja zh-CN
+tour	tour-25	Before app stores	en ru es pt-BR fr de ja zh-CN
+stop	25-01	palm-os	en ru es pt-BR fr de ja zh-CN
+stop	25-02	java-me	en ru es pt-BR fr de ja zh-CN
+stop	25-03	doja	en ru es pt-BR fr de ja zh-CN
+stop	25-04	brew	en ru es pt-BR fr de ja zh-CN
+stop	25-05	gp32	en ru es pt-BR fr de ja zh-CN
+stop	25-06	iphone-os	en ru es pt-BR fr de ja zh-CN
+tour	tour-26	Shall we play over Bluetooth?	en ru es pt-BR fr de ja zh-CN
+stop	26-01	palm-os	en ru es pt-BR fr de ja zh-CN
+stop	26-02	cybiko	en ru es pt-BR fr de ja zh-CN
+stop	26-03	java-me	en ru es pt-BR fr de ja zh-CN
+stop	26-04	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	26-05	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	26-06	danger	en ru es pt-BR fr de ja zh-CN
+tour	tour-27	Big adventures on small screens	en ru es pt-BR fr de ja zh-CN
+stop	27-01	java-me	en ru es pt-BR fr de ja zh-CN
+stop	27-02	doja	en ru es pt-BR fr de ja zh-CN
+stop	27-03	wqx	en ru es pt-BR fr de ja zh-CN
+stop	27-04	bbk	en ru es pt-BR fr de ja zh-CN
+stop	27-05	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	27-06	symbian	en ru es pt-BR fr de ja zh-CN
+tour	tour-28	Just five minutes	en ru es pt-BR fr de ja zh-CN
+stop	28-01	gamewatch	en ru es pt-BR fr de ja zh-CN
+stop	28-02	tamagotchi	en ru es pt-BR fr de ja zh-CN
+stop	28-03	java-me	en ru es pt-BR fr de ja zh-CN
+stop	28-04	palm-os	en ru es pt-BR fr de ja zh-CN
+stop	28-05	adobe-flash	en ru es pt-BR fr de ja zh-CN
+stop	28-06	playdate	en ru es pt-BR fr de ja zh-CN
+tour	tour-29	A pocket pet	en ru es pt-BR fr de ja zh-CN
+stop	29-01	tamagotchi	en ru es pt-BR fr de ja zh-CN
+stop	29-02	tamagotchi	en ru es pt-BR fr de ja zh-CN
+stop	29-03	tamagotchi	en ru es pt-BR fr de ja zh-CN
+stop	29-04	gamewatch	en ru es pt-BR fr de ja zh-CN
+stop	29-05	java-me	en ru es pt-BR fr de ja zh-CN
+stop	29-06	tamagotchi	en ru es pt-BR fr de ja zh-CN
+tour	tour-30	Lost digital worlds	en ru es pt-BR fr de ja zh-CN
+stop	30-01	doja	en ru es pt-BR fr de ja zh-CN
+stop	30-02	brew	en ru es pt-BR fr de ja zh-CN
+stop	30-03	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	30-04	adobe-flash	en ru es pt-BR fr de ja zh-CN
+stop	30-05	mrp	en ru es pt-BR fr de ja zh-CN
+stop	30-06	gp2x	en ru es pt-BR fr de ja zh-CN
+tour	tour-31	Don't let the teacher find out	en ru es pt-BR fr de ja zh-CN
+stop	31-01	casio-fx9860g	en ru es pt-BR fr de ja zh-CN
+stop	31-02	casio-fx9860g	en ru es pt-BR fr de ja zh-CN
+stop	31-03	casio-prizm	en ru es pt-BR fr de ja zh-CN
+stop	31-04	nspire	en ru es pt-BR fr de ja zh-CN
+stop	31-05	psion3	en ru es pt-BR fr de ja zh-CN
+stop	31-06	makecode	en ru es pt-BR fr de ja zh-CN
+tour	tour-32	Adventures inside a dictionary	en ru es pt-BR fr de ja zh-CN
+stop	32-01	bbk	en ru es pt-BR fr de ja zh-CN
+stop	32-02	wqx	en ru es pt-BR fr de ja zh-CN
+stop	32-03	wqx	en ru es pt-BR fr de ja zh-CN
+stop	32-04	bbk	en ru es pt-BR fr de ja zh-CN
+stop	32-05	bbk,wqx	en ru es pt-BR fr de ja zh-CN
+stop	32-06	wqx	en ru es pt-BR fr de ja zh-CN
+tour	tour-33	Learning through play	en ru es pt-BR fr de ja zh-CN
+stop	33-01	leapster	en ru es pt-BR fr de ja zh-CN
+stop	33-02	vsmile	en ru es pt-BR fr de ja zh-CN
+stop	33-03	didj	en ru es pt-BR fr de ja zh-CN
+stop	33-04	explorer	en ru es pt-BR fr de ja zh-CN
+stop	33-05	makecode	en ru es pt-BR fr de ja zh-CN
+stop	33-06	pewpew	en ru es pt-BR fr de ja zh-CN
+tour	tour-34	Make your own console	en ru es pt-BR fr de ja zh-CN
+stop	34-01	gamebuino	en ru es pt-BR fr de ja zh-CN
+stop	34-02	arduboy	en ru es pt-BR fr de ja zh-CN
+stop	34-03	pokitto	en ru es pt-BR fr de ja zh-CN
+stop	34-04	espboy	en ru es pt-BR fr de ja zh-CN
+stop	34-05	makecode	en ru es pt-BR fr de ja zh-CN
+stop	34-06	picopad,picosystem,gamebuino-meta	en ru es pt-BR fr de ja zh-CN
+tour	tour-35	The tiniest game worlds	en ru es pt-BR fr de ja zh-CN
+stop	35-01	tiny-arcade	en ru es pt-BR fr de ja zh-CN
+stop	35-02	thumby	en ru es pt-BR fr de ja zh-CN
+stop	35-03	thumby	en ru es pt-BR fr de ja zh-CN
+stop	35-04	thumby-color	en ru es pt-BR fr de ja zh-CN
+stop	35-05	pewpew	en ru es pt-BR fr de ja zh-CN
+stop	35-06	arduboy	en ru es pt-BR fr de ja zh-CN
+tour	tour-36	The old rules no longer apply	en ru es pt-BR fr de ja zh-CN
+stop	36-01	rzone	en ru es pt-BR fr de ja zh-CN
+stop	36-02	cybiko	en ru es pt-BR fr de ja zh-CN
+stop	36-03	n-gage	en ru es pt-BR fr de ja zh-CN
+stop	36-04	playdate	en ru es pt-BR fr de ja zh-CN
+stop	36-05	playdate	en ru es pt-BR fr de ja zh-CN
+stop	36-06	makecode,arduboy	en ru es pt-BR fr de ja zh-CN
+game	netpress.sudoku-j2me	Sudoku J2ME 0.1	en ru es pt-BR fr de ja zh-CN	Android catalogue
+game	abyssme.pocket-lights	Pocket Lights 1.0.0	en ru es pt-BR fr de ja zh-CN	Android catalogue
+game	beepydev.donut-clicker	Donut Clicker 2.5	en ru es pt-BR fr de ja zh-CN	Android catalogue
+game	agneay.retro-snake	Retro Snake 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	agneay.lost-keep	Lost Keep 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.beacon-run	Beacon Run 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	tinycircuits.annelid	Tiny Annelid 2021-09-09	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.sky-drop	SkyDrop 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.step-tower	StepTower 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.lamp-grid	LampGrid 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.moon-vault	MoonVault 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.prism-pass	PrismPass 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.petal-pairs	PetalPairs 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.tide-lock	TideLock 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.sun-dial	SunDial 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	makerclass.picoracer	PicoRacer 11c4a657f649	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	makerclass.picowing	Pico Wing 11c4a657f649	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	microsoft.memory	Memory d33d588c5969	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	microsoft.space-destroyer	Space Destroyer 0642e6159d3f	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.dock-push	DockPush 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.switch-rail	SwitchRail 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.bat-bay	BatBay 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.gem-trail	GemTrail 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.ink-tide	InkTide 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.orbit-stop	OrbitStop 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	pypewpew.pew-frog	Frog a676f1ff2a88	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	pypewpew.pew-snake	Snake f7df821143f1	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.coral-shift	CoralShift 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.firefly	Firefly 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.cloud-sort	CloudSort 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.harbour-hop	HarbourHop 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.bloom-loop	BloomLoop 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.ice-rink	IceRink 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.night-vault	NightVault 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.pixel-weave	PixelWeave 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	tizenteam.tizen-2048	2048 (Tizen) ad1179bad10c	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.comet-line	CometLine 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.mole-pop	MolePop 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.three-marks	ThreeMarks 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.star-lift	StarLift 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.pulse-ring	PulseRing 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.flag-drop	FlagDrop 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.tile-twins	TileTwins 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.brick-bend	BrickBend 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+game	abyssme.ruby-rush	RubyRush 1.0.0	en ru de es fr pt-BR ja zh-CN	Android catalogue
+note	playdate	Playdate	en ru es pt-BR fr de ja zh-CN
+terms	labels	localization.json	en ru es pt-BR fr de ja zh-CN
+terms	countries	localization.json	en ru es pt-BR fr de ja zh-CN
+terms	specValues	localization.json	en ru es pt-BR fr de ja zh-CN
+terms	periods	localization.json	en ru es pt-BR fr de ja zh-CN
+site	strings	strings.json	ru en de es fr pt he ar zh ja	site only
+site	edition	edition.json	ru en de es fr pt he ar zh ja	site only
+site	technical	technical.json	ru en de es fr pt he ar zh ja	site only
+site	share-titles	share-titles.json	he ar	site only

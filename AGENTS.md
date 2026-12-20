@@ -59,3 +59,14 @@ a narrow phone, square handheld and landscape layout when geometry changes.
 Check artwork proportions, text wrapping, spacing, contrast and controller
 focus. Exercise the main action by touch and controller where supported, and
 correct visible defects before recording the result.
+
+## Museum history
+
+For museum changes read `archive/editorial/README.md` and the running
+`archive/editorial/PROGRESS.md` first. Keep case labels, long readings,
+stop evidence and picture credits distinct. Verify original-language
+sources and the exact model or game edition. Record gaps and localized
+review by ID. Preserve stable navigation IDs, update both manuscripts
+and all editions together, and check the Android assets, signed update
+and rendered showcase against the same revision before claiming parity.
+Do not regenerate copy from earlier editorial snapshots.

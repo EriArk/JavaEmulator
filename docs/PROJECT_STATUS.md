@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-19.** Verification dates are recorded per section.
+**Last updated: 2026-12-20.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,13 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## Museum editorial revision (2026-12-20)
+
+[Research log and inventory](../archive/editorial/PROGRESS.md) for #192 and
+#195. The deployed showcase and the app source have different historical
+copy for 21 exhibits. The signed package catalogue matched the live feed
+at intake. Editorial work in source is tracked separately from delivery.
 
 ## Per-game saving and settings navigation (2026-12-19)
 
