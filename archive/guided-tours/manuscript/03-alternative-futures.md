@@ -152,29 +152,35 @@ The Linux-based Sharp Zaurus PDA was primarily a productivity device but also at
 ## 18 — Не только музыка / More than music
 **Route:** zune → zune → zune → wp7 → iphone-os → playdate
 
-### 1. zune — В кармане уже есть экран / There is already a screen in the pocket
-Портативный медиаплеер создан для музыки и видео, но его процессор и экран могут служить и играм. Zune HD показывает, как границы между бытовыми электронными устройствами становились подвижными.
-A portable media player is made for music and video, but its processor and display can also serve games. Zune HD shows how the boundaries between consumer electronics were becoming fluid.
+### 1. zune — Поймать песню по радио / Catch it on the radio
+Поищем, что послушать. В 2009 году в США на плеере Zune HD можно было отметить понравившуюся песню прямо во время радиопередачи. Главное, чтобы станция поддерживала эту функцию. Есть поблизости Wi-Fi — покупаете песню сразу. Нет — завершаете покупку дома за компьютером.
+Let’s find something to play. In the US in 2009 you could hear a song on the radio and tag it on your Zune HD. The station had to support the feature. If there was Wi-Fi nearby you could buy the song on the spot. Otherwise you could finish the purchase on a computer when you got home.
+**Evidence:** zune:1
 
-### 2. zune — Сенсор вместо джойстика / Touch instead of a joystick
-У Zune HD не было традиционного набора игровых кнопок. Авторам приходилось строить взаимодействие вокруг сенсорного экрана и доступных датчиков. Хорошая игра начиналась с понимания реального устройства.
-Zune HD lacked a traditional set of game buttons. Authors had to build interaction around the touchscreen and available sensors. A good game began with understanding the actual device.
+### 2. zune — Поворот посреди песни / Take a bend in a song
+Теперь выберем запись из коллекции на плеере. Несколько секунд, и Audiosurf Tilt проложит по ней дорогу. От песни зависят и скорость, и крутизна горок. Рулите наклонами плеера. А если проехать ту же песню ещё раз, кое-что можно поменять. Заработанные очки можно потратить на украшения для трассы.
+Now pick a recording from the player’s library. Audiosurf Tilt took a few seconds to turn the music into a road. The song set the pace and the slopes. You steered by tilting the Zune. Play the same song again and something could still look different. You spent the points you earned on decorations for the track.
 **Play:** a verified locally imported Zune HD XNA homebrew title.
+**Evidence:** zune:7 zune:9
 
-### 3. zune — Маленький мир XNA / A small XNA world
-XNA дала возможность создавать игры для медиаплееров Microsoft, хотя доступные функции различались по устройствам. Независимые проекты особенно интересны как следы сообщества. Они напоминают, что не все игры приходили через официальный каталог.
-XNA made it possible to create games for Microsoft's media players, although available functions varied by device. Independent projects are especially interesting traces of a community. Not every game came through an official catalogue.
+### 3. zune — Поймать обложку / Catch the album cover
+Роб Майлз нашёл ещё одно применение музыкальной коллекции. С помощью инструментов Microsoft XNA он добрался до всех обложек альбомов на Zune HD. В октябре 2009 года Майлз показал Album Shaker. Обложки скачут по экрану. Хотите послушать альбом — коснитесь его обложки. А читателям Майлз предложил назвать всех исполнителей и все песни из ролика.
+Rob Miles found another use for a music collection. Microsoft’s XNA tools let his program get at all the album covers on a Zune HD. In his October 2009 demo Album Shaker they bounced around the screen. Touch one to play the album. Miles set his readers a challenge. Could they name every artist and track?
+**Evidence:** tour-18:1 zune:4
 
-### 4. wp7 — Знакомый инструмент, другой аппарат / A familiar tool, a different device
-XNA также использовалась на Windows Phone 7. Но смена целевого устройства означала новые требования к вводу, экрану и системным службам. Название технологии само по себе не обещало переносимость готового файла.
-XNA was also used on Windows Phone 7. Changing the target device introduced new input, display and service requirements. The technology's name alone did not promise portability of a finished file.
+### 4. wp7 — Две песни сразу / Two songs at once
+В декабре 2010 года в магазине Windows Phone появилась Album Shower того же Майлза. Чтобы услышать запись, нужно было коснуться движущейся обложки. А год спустя у студента Майлза игра на XNA провалила проверку для магазина. Музыка игры звучала поверх той, которую слушал хозяин телефона. Майлз посоветовал сперва проверять, остановлен ли плеер.
+In December 2010 Miles put Album Shower on the Windows Phone Marketplace. You could tap a moving cover to play the record. A year later, music kept a student’s XNA game from passing review. The soundtrack played over the owner’s music. Miles suggested checking whether the player had stopped before starting the game music.
 **Play:** compare Zune HD and WP7 homebrew designs using compatible local titles.
+**Evidence:** tour-18:2 tour-18:3 wp7:5
 
-### 5. iphone-os — Когда музыка и игры встретились в магазине / When music and games met in the store
-iPod touch и iPhone получили общий App Store. Старые игры для iPod с колесом управления, однако, относились к другой аппаратной традиции. Медиаплееры не образовывали единую игровую платформу.
-iPod touch and iPhone gained a shared App Store. Earlier games for click-wheel iPods, however, belonged to a different hardware tradition. Media players did not constitute a single gaming platform.
+### 5. iphone-os — А свою можно? / Can I use my songs?
+На iPod classic вы собирали плейлист Phase Music. Игра Phase превращала ваши песни в ноты, которые надо было ловить на колесе управления. В июле 2008 года Питер Коэн попробовал другую ритм-игру, Tap Tap Revenge для iPhone и iPod touch. Лопать пузырьки в такт музыке можно было прямо на экране. Выбрать песню из своей коллекции у него не получилось.
+On an iPod classic you filled a playlist called Phase Music. The game Phase turned those songs into notes to catch on the click wheel. In July 2008 Peter Cohen tried another rhythm game, Tap Tap Revenge, for iPhone and iPod touch. He could pop bubbles to the beat on the screen. He couldn’t pick a song from his own collection.
 **Exhibit note:** Click-wheel iPod is a roadmap comparison, not a currently resolved exhibit or runnable target. Add a verified link only after its record exists.
+**Evidence:** tour-18:4 tour-18:5
 
-### 6. playdate — Устройство определяется не одной функцией / A device is not defined by one function
-Playdate создавалась специально для игр, но её пример помогает понять медиаплееры: необычный способ ввода или доставки софта сам может стать поводом для новой игры. Назначение устройства и творческое применение не всегда совпадают.
-Playdate was built specifically for games, yet it helps explain media players: an unusual input or delivery method can itself inspire a new game. A device's intended purpose and creative use do not always coincide.
+### 6. playdate — Последнюю мелодию напишем сами / Write the last tune
+Возьмём под конец игровую консоль. В музыкальной шкатулке Music Box Тициана Цельтнера для Playdate вы расставляете ноты на барабане. Покрутите рукоятку в другую сторону, и мелодия прозвучит задом наперёд. Цельтнер представил шкатулку 27 декабря 2022 года, а уже 5 января один из читателей выложил на форуме собственную мелодию.
+Let’s finish with a games console and make our own music. In Tizian Zeltner’s Music Box for Playdate, you place notes on a cylinder. Turn the crank backwards and you’ll hear your tune in reverse. The author announced his music box on 27 December 2022. By 5 January a reader had posted a tune for everyone to try.
+**Evidence:** tour-18:6 tour-18:7

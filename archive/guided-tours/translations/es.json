@@ -26,7 +26,7 @@
     "tour-18": "Más que música",
     "tour-19": "Menos píxeles, más imaginación",
     "tour-20": "La magia de unos pocos kilobytes",
-    "tour-21": "Una tercera dimensión en el bolsillo",
+    "tour-21": "La tercera dimensión en el bolsillo",
     "tour-22": "El arte de jugar con mandos incómodos",
     "tour-23": "Juegos que sonaban distinto",
     "tour-24": "Un juego, diez dispositivos",
@@ -453,28 +453,28 @@
       "narration": "Lo que conecta a los sistemas portátiles abiertos no es el hardware idéntico, sino la capacidad del propietario de participar en la vida del dispositivo, lo que hace que sea más fácil para los desarrolladores de software independientes desarrollar aplicaciones para dispositivos móviles."
     },
     "18-01": {
-      "title": "Ya hay una pantalla en el bolsillo",
-      "narration": "Un reproductor multimedia portátil está hecho para música y video, pero su procesador y pantalla también pueden servir para juegos, Zune HD muestra cómo los límites entre la electrónica de consumo se estaban volviendo fluidos."
+      "title": "Una canción en la radio",
+      "narration": "Busquemos algo que escuchar. En Estados Unidos, en 2009, podías marcar una canción en el Zune HD mientras sonaba en la radio. La emisora tenía que ofrecer esa función. Si había wifi cerca, podías comprar la canción en el momento. Si no, terminabas la compra en el ordenador al llegar a casa."
     },
     "18-02": {
-      "title": "Touch en lugar de joystick",
-      "narration": "Zune HD carecía de un conjunto tradicional de botones de juego, los creadores tuvieron que construir la interacción alrededor de la pantalla táctil y los sensores disponibles. Un buen juego comenzó con la comprensión del dispositivo real."
+      "title": "Una curva en mitad de la canción",
+      "narration": "Ahora elige una grabación del reproductor. Audiosurf Tilt tardaba unos segundos en convertir la canción en carretera. La música marcaba la velocidad y las pendientes. Inclinabas el Zune para conducir. Hasta con la misma canción podías cambiar de paisaje en la siguiente partida. Los puntos que ganabas servían para decorar la pista."
     },
     "18-03": {
-      "title": "Un pequeño mundo XNA",
-      "narration": "XNA hizo posible crear juegos para los reproductores multimedia de Microsoft, aunque las funciones disponibles variaban según el dispositivo. Los proyectos independientes son especialmente interesantes huellas de una comunidad, no todos los juegos llegaron a través de un catálogo oficial."
+      "title": "Atrapa la carátula",
+      "narration": "Rob Miles encontró otro uso para su colección de música. Las herramientas XNA de Microsoft le daban acceso a todas las carátulas de los discos del Zune HD. En su demo Album Shaker, de octubre de 2009, rebotaban por la pantalla. Bastaba tocar una para escuchar el álbum. Miles retó a sus lectores a identificar a todos los artistas y los temas del vídeo."
     },
     "18-04": {
-      "title": "Una herramienta familiar, un dispositivo diferente",
-      "narration": "XNA también se utilizó en Windows Phone 7. Cambiar el dispositivo de destino introdujo nuevos requisitos de entrada, visualización y servicio. El nombre de la tecnología por sí solo no prometía la portabilidad de un archivo terminado."
+      "title": "Dos canciones a la vez",
+      "narration": "En diciembre de 2010, Miles publicó Album Shower en el Windows Phone Marketplace. Tocando una carátula en movimiento se escuchaba el disco. Un año después, un alumno suyo presentó un juego en XNA que no pasó la revisión de la tienda. Su banda sonora se superponía a lo que escuchaba el dueño del móvil. Miles aconsejó comprobar primero si el reproductor estaba parado."
     },
     "18-05": {
-      "title": "Cuando la música y los juegos se encontraron en la tienda",
-      "narration": "El iPod touch y el iPhone ganaron una App Store compartida. Los juegos anteriores para iPods con rueda de clic, sin embargo, pertenecían a una tradición de hardware diferente: los reproductores multimedia no constituían una única plataforma de juegos."
+      "title": "¿Y mis canciones?",
+      "narration": "En el iPod classic llenabas una lista llamada Phase Music. El juego Phase convertía tus canciones en notas que atrapabas con la rueda de control. En julio de 2008, Peter Cohen probó otro juego de ritmo, Tap Tap Revenge para iPhone y iPod touch. Podía hacer estallar burbujas en la pantalla al compás de la música. No podía elegir una canción de su propia colección."
     },
     "18-06": {
-      "title": "Un dispositivo no está definido por una función",
-      "narration": "Playdate fue construido específicamente para juegos, pero ayuda a explicar los reproductores multimedia: un método de entrada o entrega inusual puede inspirar un nuevo juego.El propósito previsto de un dispositivo y su uso creativo no siempre coinciden."
+      "title": "La última melodía la componemos nosotros",
+      "narration": "Para terminar, tomemos una consola de juegos. En Music Box, de Tizian Zeltner para Playdate, colocas las notas en un cilindro. Gira la manivela en sentido contrario y oirás tu melodía al revés. Zeltner presentó su caja de música el 27 de diciembre de 2022. El 5 de enero un lector ya había compartido su propia melodía en el foro."
     },
     "19-01": {
       "title": "¿Cuál de los cuadrados soy yo?",
@@ -525,28 +525,28 @@
       "narration": "El 18 de octubre de 2017 Radomir Dopieralski pasó un juego del ordenador a una PewPew de verdad. Su héroe era un punto en un mapa que se desplazaba. La consola se quedó sin memoria. El programador reorganizó los objetos del juego y reservó en cada uno un número fijo de espacios para los datos. Al día siguiente el juego funcionaba. Cargar el mapa por partes podía esperar."
     },
     "21-01": {
-      "title": "Profundidad sin un ordenador grande",
-      "narration": "Los juegos para móviles representaban la perspectiva mucho antes de los potentes smartphones: carreteras, objetos encogiéndose y gráficos preparados podían crear una sensación de profundidad. No todas las impresiones tridimensionales implican una geometría 3D completa."
+      "title": "Dos rallies",
+      "narration": "En septiembre de 2002, los lectores de la revista sueca Mobil podían probar Rally, de Synergenix, en la web de Mophun. Una imagen del Sony Ericsson T300 enmarcaba el juego. Fíjate en los nombres. En mayo del año siguiente el estudio presentó su motor Mophun 3D. En diciembre, Rally Pro Contest ofrecía doce circuitos en cuatro paisajes. Miremos al borde de la carretera."
     },
     "21-02": {
-      "title": "Geometría en una pantalla pequeña",
-      "narration": "Java ME ganó interfaces opcionales para gráficos 3D, incluyendo JSR-184. El soporte dependía del modelo del teléfono, una versión de un juego podría necesitar modelos más simples o un enfoque de renderizado diferente."
+      "title": "Un árbol siempre de frente",
+      "narration": "Pon el dibujo plano de un árbol junto a la carretera. Haz que mire siempre hacia la pantalla y que crezca al acercarse el coche. En un móvil Java con la biblioteca gráfica opcional JSR 184 se podía usar un Sprite3D para eso. Con la misma herramienta, el nombre del piloto podía verse siempre del mismo tamaño sobre su coche."
     },
     "21-03": {
-      "title": "Más cerca de las capacidades del dispositivo",
-      "narration": "BREW permitió aplicaciones de código nativo para teléfonos compatibles, lo que proporcionó una ruta diferente a las capacidades gráficas. Las características disponibles todavía dependían del entorno de hardware y software en particular."
+      "title": "Sentir el derrape",
+      "narration": "Para llevar Ridge Racer al móvil japonés J-SH53, los desarrolladores tuvieron que elegir entre la música y el chirrido de los neumáticos. Conservaron la música e hicieron vibrar el móvil. En agosto de 2005 llegó la edición para BREW, al principio solo para el W31SA. Aquí podías dejar que el coche acelerara solo y concentrarte en la siguiente curva."
     },
     "21-04": {
-      "title": "Expectativas de la consola",
-      "narration": "N-Gage trajo algunos géneros familiares de consola a un teléfono móvil. Las escenas tridimensionales debían seguir siendo legibles en una pequeña pantalla vertical.La escala mundial y la comodidad de control debían reconciliarse."
+      "title": "El 9 para mirar",
+      "narration": "Acerca a Lara Croft a un precipicio en Tomb Raider para N-Gage. Con los controles predeterminados, mantén pulsado el 7 y podrás caminar hasta el borde sin caer. Detente. Un toque en el 9 coloca la cámara detrás de Lara. Viene bien para preparar un salto. Mantén pulsado el 9 y usa la cruceta para mirar alrededor."
     },
     "21-05": {
-      "title": "Un mercado, muchas configuraciones",
-      "narration": "Los dispositivos Symbian llegaron en diferentes generaciones con diferentes capacidades gráficas, por lo que una etiqueta “3D” no describe el rendimiento o la compatibilidad. Importa el modelo al que se dirigía un autor de juegos."
+      "title": "Un mundo plano a vista de pájaro",
+      "narration": "¿Recuerdas el árbol plano en un paisaje con profundidad? Sobrevolemos el campo de batalla de Sky Force, que salió para Symbian en 2004. El estudio polaco Infinite Dreams hizo lo contrario. Bajo el avión se desliza un dibujo plano. Encima hay objetos en tres dimensiones con imágenes sobre sus superficies. Puedes hacer saltar por los aires algunos de ellos."
     },
     "21-06": {
-      "title": "Control de profundidad a través del tacto",
-      "narration": "Los primeros iPhone combinaban gráficos acelerados con una pantalla táctil y sensores. Los desarrolladores reconsideraron cómo moverse por un mundo tridimensional sin un gamepad tradicional, y la potencia de cálculo era solo la mitad del desafío."
+      "title": "Cuesta abajo",
+      "narration": "En Super Monkey Ball, de Sega, inclinabas el iPhone para hacer rodar cuesta abajo una bola con un mono dentro. Así tenías que recorrer los 110 niveles de la edición de 2008. Ethan Einhorn, de Sega, recordó que a muchos jugadores el control les parecía demasiado sensible. El equipo había pensado en una palanca virtual en pantalla. No hubo tiempo de añadirla."
     },
     "22-01": {
       "title": "Teclas 2, 4, 6, 8",

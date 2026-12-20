@@ -23,10 +23,10 @@
     "tour-15": "Trop d’ambition",
     "tour-16": "La guerre des systèmes d’exploitation mobiles",
     "tour-17": "La liberté en poche",
-    "tour-18": "Bien plus que de la musique",
+    "tour-18": "Au-delà de la musique",
     "tour-19": "Moins de pixels, plus d’imagination",
     "tour-20": "La magie de quelques kilooctets",
-    "tour-21": "La troisième dimension en poche",
+    "tour-21": "La troisième dimension dans la poche",
     "tour-22": "L’art de jouer avec des commandes malcommodes",
     "tour-23": "Des jeux qui sonnaient autrement",
     "tour-24": "Un jeu, dix appareils",
@@ -453,28 +453,28 @@
       "narration": "Le Sharp Zaurus, un assistant personnel sous Linux destiné avant tout au travail, a aussi séduit les passionnés de logiciels indépendants. Ce qui rapproche les portables ouverts, c’est la possibilité pour leurs propriétaires de participer à la vie de la machine, même lorsque le matériel diffère."
     },
     "18-01": {
-      "title": "Il y a déjà un écran dans la poche",
-      "narration": "Un lecteur multimédia portable est fait pour la musique et la vidéo, mais son processeur et son écran peuvent également servir aux jeux.Le Zune HD montre comment les frontières entre l'électronique grand public deviennent fluides."
+      "title": "Un air entendu à la radio",
+      "narration": "Cherchons quelque chose à écouter. En 2009, aux États-Unis, on pouvait marquer une chanson sur son Zune HD pendant qu’elle passait à la radio. Il fallait que la station propose ce service. Avec du Wi-Fi à proximité, on pouvait acheter la chanson aussitôt. Sinon, on terminait l’achat chez soi sur l’ordinateur."
     },
     "18-02": {
-      "title": "Touchez au lieu d'un joystick",
-      "narration": "La Zune HD manquait d'un ensemble traditionnel de boutons de jeu, et les créateurs devaient construire l'interaction autour de l'écran tactile et des capteurs disponibles. Un bon jeu commence par comprendre l'appareil lui-même."
+      "title": "Un virage au milieu du morceau",
+      "narration": "Prenons un morceau dans la mémoire du baladeur. En quelques secondes, Audiosurf Tilt en faisait une route. La musique dictait l’allure et les pentes. On pilotait en inclinant le Zune. Même en reprenant le même morceau, on pouvait changer de décor. Les points gagnés permettaient d’acheter des ornements pour la piste."
     },
     "18-03": {
-      "title": "Un petit monde XNA",
-      "narration": "XNA a permis de créer des jeux pour les lecteurs multimédia de Microsoft, bien que les fonctionnalités disponibles varient selon l'appareil. Les projets indépendants sont particulièrement intéressants comme traces d'une communauté, car tous les jeux n'ont pas été publiés dans un catalogue officiel."
+      "title": "Attrapez la pochette",
+      "narration": "Rob Miles a trouvé un autre usage à sa collection de disques. Les outils XNA de Microsoft lui donnaient accès à toutes les pochettes du Zune HD. Dans sa démo Album Shaker d’octobre 2009, elles rebondissaient à travers l’écran. Il suffisait d’en toucher une pour écouter l’album. Miles a mis ses lecteurs au défi de retrouver tous les artistes et les titres de la vidéo."
     },
     "18-04": {
-      "title": "Un outil familier, un appareil différent",
-      "narration": "XNA a également été utilisé sur Windows Phone 7. Le changement de l'appareil cible a introduit de nouvelles exigences d'entrée, d'affichage et de service.Le nom de la technologie à lui seul ne promettait pas la portabilité d'un fichier fini."
+      "title": "Deux chansons à la fois",
+      "narration": "En décembre 2010, Miles proposait Album Shower sur le Windows Phone Marketplace. Il suffisait de toucher une pochette en mouvement pour écouter le disque. Un an après, la musique a valu au jeu XNA d’un de ses étudiants un refus à la certification. Elle se superposait à celle qu’écoutait le propriétaire du téléphone. Miles a conseillé de vérifier d’abord si le lecteur était arrêté."
     },
     "18-05": {
-      "title": "Quand la musique et les jeux se sont rencontrés dans le magasin",
-      "narration": "L'iPod touch et l'iPhone ont obtenu un App Store commun. Les premiers jeux pour iPod à molette de clic appartenaient toutefois à une tradition matérielle différente.Les lecteurs multimédias ne constituaient pas une plate-forme de jeu unique."
+      "title": "Et mes chansons ?",
+      "narration": "Sur un iPod classic, vous remplissiez la liste Phase Music. Le jeu Phase transformait vos chansons en notes à attraper avec la molette. En juillet 2008, Peter Cohen a essayé un autre jeu de rythme, Tap Tap Revenge pour iPhone et iPod touch. Il pouvait faire éclater des bulles en rythme sur l’écran. Impossible en revanche de choisir une chanson dans sa propre collection."
     },
     "18-06": {
-      "title": "Un appareil n'est pas défini par une fonction",
-      "narration": "Playdate a été conçu spécifiquement pour les jeux, mais il aide à expliquer les lecteurs multimédias: une méthode d'entrée ou de diffusion inhabituelle peut elle-même inspirer un nouveau jeu.Le but prévu d'un appareil et son utilisation créative ne coïncident pas toujours."
+      "title": "À nous de composer",
+      "narration": "Pour finir, prenons une console de jeux. Dans Music Box de Tizian Zeltner sur Playdate, on place des notes sur un cylindre. Tournez la manivelle dans l’autre sens et vous entendrez votre air à l’envers. Zeltner a présenté sa boîte à musique le 27 décembre 2022. Dès le 5 janvier, un lecteur partageait sa mélodie sur le forum."
     },
     "19-01": {
       "title": "Lequel de ces carrés, c’est moi ?",
@@ -525,28 +525,28 @@
       "narration": "Le 18 octobre 2017, Radomir Dopieralski passe son jeu de l’ordinateur à une vraie PewPew. Le héros est un point sur une carte qui défile. La console manque de mémoire. Le programmeur réorganise les objets du jeu en réservant à chacun un nombre fixe de cases pour ses données. Le lendemain, le jeu tourne. Son projet de charger la carte par morceaux peut attendre."
     },
     "21-01": {
-      "title": "Profondeur sans grand ordinateur",
-      "narration": "Les jeux mobiles représentaient la perspective bien avant les smartphones puissants. Les routes, les objets en rétrécissement et les graphismes préparés pouvaient créer un sentiment de profondeur.Toute impression tridimensionnelle n'implique pas une géométrie 3D complète."
+      "title": "Deux rallyes",
+      "narration": "En septembre 2002, les lecteurs du magazine suédois Mobil pouvaient essayer Rally de Synergenix sur le site de Mophun. L’image d’un Sony Ericsson T300 encadrait le jeu. Retenez les noms. En mai suivant, le studio a présenté son moteur Mophun 3D. En décembre, Rally Pro Contest proposait douze circuits dans quatre décors. Regardons le bord de la route."
     },
     "21-02": {
-      "title": "Géométrie sur un petit écran",
-      "narration": "Java ME a gagné des interfaces optionnelles pour les graphismes 3D, y compris JSR-184. Le support dépend du modèle du téléphone, une version d'un jeu peut avoir besoin de modèles plus simples ou d'une approche de rendu différente."
+      "title": "Un arbre toujours de face",
+      "narration": "Plantons un arbre au bord de la route. Prenez un dessin tout plat, toujours face à l’écran. Agrandissez-le à mesure que la voiture approche. Sur un téléphone Java équipé de la bibliothèque graphique facultative JSR 184, on pouvait employer un Sprite3D pour cela. Le même outil pouvait garder le nom d’un pilote de taille constante au-dessus de sa voiture."
     },
     "21-03": {
-      "title": "Plus proche des capacités de l'appareil",
-      "narration": "BREW permettait la création d'applications en code natif pour les téléphones compatibles, ce qui offrait une autre voie vers les capacités graphiques. Les fonctionnalités disponibles dépendaient encore de l'environnement matériel et logiciel particulier."
+      "title": "Sentir le dérapage",
+      "narration": "Pour Ridge Racer sur le téléphone japonais J-SH53, les développeurs devaient choisir entre la musique et le crissement des pneus. Ils ont gardé la musique et fait vibrer le téléphone. La version BREW est sortie en août 2005, sur le seul W31SA au départ. L’accélération automatique permettait de se concentrer sur le virage suivant."
     },
     "21-04": {
-      "title": "Attentes concernant la console",
-      "narration": "N-Gage a apporté certains genres de console familiers à un téléphone mobile. Les scènes tridimensionnelles devaient rester lisibles sur un petit écran portrait.L'échelle mondiale et la commodité de contrôle devaient être conciliées."
+      "title": "Le 9 pour mieux voir",
+      "narration": "Dans Tomb Raider sur N-Gage, approchons Lara Croft du précipice. Avec les commandes par défaut, maintenez le 7 pour la faire marcher jusqu’au bord sans tomber. Arrêtez-vous. Une pression sur le 9 ramène la caméra derrière elle, bien pratique pour préparer un saut. Gardez le 9 enfoncé et utilisez la croix pour regarder autour de vous."
     },
     "21-05": {
-      "title": "Un marché, de nombreuses configurations",
-      "narration": "Les appareils Symbian sont venus dans différentes générations avec des capacités graphiques différentes. Un label « 3D » ne décrit donc pas les performances ou la compatibilité."
+      "title": "Un monde plat vu du ciel",
+      "narration": "Vous vous souvenez de notre arbre plat dans un décor en relief ? Survolons le champ de bataille de Sky Force, sorti sur Symbian en 2004. Le studio polonais Infinite Dreams a fait le chemin inverse. Sous l’avion défile un dessin en deux dimensions. Dessus, des objets en volume habillés d’images. On peut même en faire exploser certains."
     },
     "21-06": {
-      "title": "Contrôle de la profondeur par le toucher",
-      "narration": "Les premiers iPhone associaient des graphismes accélérés à un écran tactile et à des capteurs. Les développeurs ont repensé à la manière de se déplacer dans un monde en trois dimensions sans manette de jeu traditionnelle, la puissance de calcul n’étant que la moitié du défi."
+      "title": "Dans la pente",
+      "narration": "Pour faire dévaler une pente à un singe enfermé dans une boule dans Super Monkey Ball de Sega, on inclinait l’iPhone. C’est ainsi qu’on parcourait les 110 niveaux en 2008. Ethan Einhorn, chez Sega, se souvient que beaucoup de joueurs trouvaient les commandes trop sensibles. L’équipe avait envisagé un manche virtuel à l’écran. Le temps a manqué pour l’ajouter."
     },
     "22-01": {
       "title": "Touches 2, 4, 6, 8",

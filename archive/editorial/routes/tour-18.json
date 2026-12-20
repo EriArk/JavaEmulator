@@ -1,0 +1,220 @@
+{
+  "id": "tour-18",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "18-01": {
+      "sources": [
+        "zune:1"
+      ],
+      "supports": "Microsoft specifies which HD Radio stations permit tagging and contrasts immediate Wi-Fi purchases with the PC purchase option."
+    },
+    "18-02": {
+      "sources": [
+        "zune:7",
+        "zune:9"
+      ],
+      "supports": "The reviews connect song analysis, steering and the decorations purchased with points."
+    },
+    "18-03": {
+      "sources": [
+        "tour-18:1",
+        "zune:4"
+      ],
+      "supports": "Miles on his demo, the album art interface and his reader challenge. Microsoft’s XNA team confirms the Zune HD extension."
+    },
+    "18-04": {
+      "sources": [
+        "tour-18:2",
+        "tour-18:3",
+        "wp7:5"
+      ],
+      "supports": "Miles on the separately named Windows Phone app and XNA soundtrack rejection of a student game a year later. Microsoft announced XNA Game Studio 4.0 for Windows Phone 7."
+    },
+    "18-05": {
+      "sources": [
+        "tour-18:4",
+        "tour-18:5"
+      ],
+      "supports": "Cohen contrasts custom Phase playlists for click-wheel models with the tracks in the July 2008 App Store game, including iPod touch support. No platform-wide rule inferred."
+    },
+    "18-06": {
+      "sources": [
+        "tour-18:6",
+        "tour-18:7"
+      ],
+      "supports": "Original forum announcement and the dated reply with a melody. The author’s instructions establish the editor and reverse playback."
+    }
+  },
+  "thread": "A song passes between a radio, a game and a programmer before the visitor can write a tune. Keep the click-wheel comparison and avoid promising a runnable target.",
+  "limits": [
+    "The radio feature required a participating US station. No implication that every protected download worked in every game. Rob Miles’s titles are different projects. His student’s XNA game is unnamed. The iPod classic is context only. No change to supported software or actual game offerings."
+  ],
+  "references": [
+    {
+      "url": "https://www.robmiles.com/journal/2009/10/30/album-shaker-for-zune-hd.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2009-10-30",
+      "by": "Rob Miles",
+      "title": "Album Shaker for Zune HD",
+      "locator": "Opening, TechEd and challenge",
+      "supports": "XNA album art bouncing on the screen. Select by touch. The invitation to name the tracks and artists.",
+      "topics": {
+        "en": "Bouncing album covers",
+        "ru": "Прыгающие обложки",
+        "es": "Carátulas que rebotan",
+        "pt-BR": "Capas que pulam",
+        "fr": "Pochettes qui rebondissent",
+        "de": "Hüpfende Plattencover",
+        "ja": "跳ねるジャケット",
+        "zh-CN": "跳动的专辑封面",
+        "ar": "أغلفة ألبومات تقفز",
+        "he": "עטיפות מקפצות"
+      }
+    },
+    {
+      "url": "https://www.robmiles.com/journal/2010/12/6/album-shower-on-marketplace.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2010-12-06",
+      "by": "Rob Miles",
+      "title": "Album Shower on Marketplace",
+      "locator": "Only paragraph",
+      "supports": "Miles’s second Windows Phone application. Moving album art and tap to play. Distinct name from his Zune demo.",
+      "topics": {
+        "en": "A tap on an album",
+        "ru": "Касание обложки",
+        "es": "Tocar la portada",
+        "pt-BR": "Um toque na capa",
+        "fr": "Toucher une pochette",
+        "de": "Ein Tipp aufs Cover",
+        "ja": "ジャケットにタッチ",
+        "zh-CN": "点按封面",
+        "ar": "لمسة على الغلاف",
+        "he": "נגיעה בעטיפה"
+      }
+    },
+    {
+      "url": "https://www.robmiles.com/journal/2011/12/13/media-player-and-marketplace-certification-with-windows-phon.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2011-12-13",
+      "by": "Rob Miles",
+      "title": "Media Player and Marketplace Certification with Windows Phone",
+      "locator": "Student’s case and code sample",
+      "supports": "A game mixed its background music over the user’s. Failed certification. Test for a stopped media player before starting a soundtrack.",
+      "topics": {
+        "en": "Two songs at once",
+        "ru": "Две песни сразу",
+        "es": "Dos canciones a la vez",
+        "pt-BR": "Duas músicas de uma vez",
+        "fr": "Deux morceaux à la fois",
+        "de": "Zwei Lieder zugleich",
+        "ja": "2曲が同時に鳴る",
+        "zh-CN": "两首歌同时播放",
+        "ar": "أغنيتان معًا",
+        "he": "שני שירים יחד"
+      }
+    },
+    {
+      "url": "https://www.macworld.com/article/188037/phase.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2007-11-05",
+      "by": "Peter Cohen / Macworld",
+      "title": "Guitar Hero makers bring music game to iPod",
+      "locator": "iTunes 7.5, compatible devices and coloured notes",
+      "supports": "Click Wheel on selected iPods, including iPod classic. Phase Music playlist as input. Tapping and sliding controls.",
+      "topics": {
+        "en": "The Phase playlist",
+        "ru": "Плейлист для Phase",
+        "es": "La lista de Phase",
+        "pt-BR": "A lista de Phase",
+        "fr": "La liste de Phase",
+        "de": "Die Phase-Playlist",
+        "ja": "Phaseのプレイリスト",
+        "zh-CN": "Phase 的播放列表",
+        "ar": "قائمة أغاني Phase",
+        "he": "רשימת השירים של Phase"
+      }
+    },
+    {
+      "url": "https://www.macworld.com/article/191460/taptaprevenge.html",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2008-07-11",
+      "by": "Peter Cohen / Macworld",
+      "title": "Review: Tap Tap Revenge for iPhone",
+      "locator": "Goal and final paragraphs",
+      "supports": "The App Store version tested on release. Bubbles in three lanes, supplied tracks and no local iTunes songs. For iPhone and iPod touch.",
+      "topics": {
+        "en": "Bubbles to the beat",
+        "ru": "Пузырьки в такт",
+        "es": "Burbujas al compás",
+        "pt-BR": "Bolhas no ritmo",
+        "fr": "Bulles en rythme",
+        "de": "Blasen im Takt",
+        "ja": "リズムに乗る泡",
+        "zh-CN": "跟着节拍点气泡",
+        "ar": "فقاعات على الإيقاع",
+        "he": "בועות בקצב"
+      }
+    },
+    {
+      "url": "https://devforum.play.date/t/release-music-box-for-playdate/9753",
+      "type": "developer",
+      "language": "en",
+      "date": "2022-12-27",
+      "by": "Tizian Zeltner / Playdate Developer Forum",
+      "title": "Release: Music Box for Playdate",
+      "locator": "Announcement and replies 1–4",
+      "supports": "In 2022 a crank advanced the melody and users could write a short one. On 5 January 2023 a reader offered a tune.",
+      "topics": {
+        "en": "A tune from a reader",
+        "ru": "Мелодия от читателя",
+        "es": "La melodía de un lector",
+        "pt-BR": "A melodia de um leitor",
+        "fr": "L’air d’un lecteur",
+        "de": "Melodie aus dem Forum",
+        "ja": "読者のメロディー",
+        "zh-CN": "读者的曲子",
+        "ar": "لحن من أحد القرّاء",
+        "he": "מנגינה מאחד הקוראים"
+      }
+    },
+    {
+      "url": "https://tizian.itch.io/playdate-music-box",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Tizian Zeltner",
+      "title": "Music Box for Playdate",
+      "locator": "Manual crank, Wind-up crank and composition",
+      "supports": "The editor toggles notes on a cylinder. Manual mode goes in both directions and wind-up advances the tune for a while. Current feature list.",
+      "topics": {
+        "en": "A cylinder of notes",
+        "ru": "Барабан с нотами",
+        "es": "Notas en el cilindro",
+        "pt-BR": "Notas no cilindro",
+        "fr": "Notes sur le cylindre",
+        "de": "Noten auf der Walze",
+        "ja": "筒に音を並べる",
+        "zh-CN": "滚筒上的音符",
+        "ar": "نوتات على الأسطوانة",
+        "he": "תווים על הגליל"
+      }
+    }
+  ]
+}

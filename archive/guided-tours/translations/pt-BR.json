@@ -23,7 +23,7 @@
     "tour-15": "Ambição demais",
     "tour-16": "A disputa dos sistemas operacionais móveis",
     "tour-17": "Liberdade no bolso",
-    "tour-18": "Mais do que música",
+    "tour-18": "Além da música",
     "tour-19": "Menos pixels, mais imaginação",
     "tour-20": "A magia de uns poucos quilobytes",
     "tour-21": "A terceira dimensão no bolso",
@@ -453,28 +453,28 @@
       "narration": "O Sharp Zaurus, um PDA baseado em Linux, servia principalmente para trabalhar, mas também atraiu entusiastas de software independente. O que une os portáteis abertos é a possibilidade de seus donos participarem da evolução do aparelho, mesmo quando o hardware é diferente."
     },
     "18-01": {
-      "title": "Já há uma tela no bolso",
-      "narration": "Um leitor de mídia portátil é feito para música e vídeo, mas seu processador e tela também podem servir jogos.O Zune HD mostra como as fronteiras entre eletrônicos de consumo estavam se tornando fluidas."
+      "title": "Uma canção no rádio",
+      "narration": "Vamos procurar algo para ouvir. Em 2009, nos Estados Unidos, dava para marcar uma música no Zune HD enquanto ela tocava no rádio. A emissora precisava oferecer esse recurso. Se houvesse Wi-Fi por perto, você podia comprar a música na hora. Senão, concluía a compra no computador ao chegar em casa."
     },
     "18-02": {
-      "title": "Toque em vez de um joystick",
-      "narration": "O Zune HD não tinha um conjunto tradicional de botões de jogo, e os criadores tiveram que construir a interação em torno da tela sensível ao toque e sensores disponíveis. Um bom jogo começou com a compreensão do dispositivo real."
+      "title": "Uma curva no meio da música",
+      "narration": "Agora escolha uma faixa da sua coleção no aparelho. Em poucos segundos, Audiosurf Tilt transformava a música em estrada. A gravação ditava a velocidade e as ladeiras. Para dirigir, você inclinava o Zune. Até na mesma música dava para mudar o visual na partida seguinte. Com os pontos ganhos, você comprava enfeites para a pista."
     },
     "18-03": {
-      "title": "Um pequeno mundo XNA",
-      "narration": "O XNA possibilitou a criação de jogos para os media players da Microsoft, embora as funções disponíveis variassem de acordo com o dispositivo. Projetos independentes são traços especialmente interessantes de uma comunidade, nem todos os jogos passaram por um catálogo oficial."
+      "title": "Pegue a capa",
+      "narration": "Rob Miles achou outra utilidade para sua coleção de música. As ferramentas XNA da Microsoft davam acesso às capas de todos os álbuns no Zune HD. Na demonstração do Album Shaker, em outubro de 2009, elas pulavam pela tela. Bastava tocar em uma para ouvir o álbum. Miles desafiou os leitores a identificar todos os artistas e músicas do vídeo."
     },
     "18-04": {
-      "title": "Uma ferramenta familiar, um dispositivo diferente",
-      "narration": "O XNA também foi usado no Windows Phone 7. Mudar o dispositivo de destino introduziu novos requisitos de entrada, exibição e serviço. O nome da tecnologia por si só não prometia a portabilidade de um arquivo acabado."
+      "title": "Duas músicas ao mesmo tempo",
+      "narration": "Em dezembro de 2010, Miles lançou Album Shower no Windows Phone Marketplace. Um toque numa capa em movimento fazia o disco tocar. Um ano depois, o jogo em XNA de um aluno dele foi reprovado pela loja. A trilha sonora tocava por cima da música que o dono do celular estava ouvindo. Miles sugeriu verificar primeiro se o tocador estava parado."
     },
     "18-05": {
-      "title": "Quando música e jogos se encontraram na loja",
-      "narration": "O iPod touch e o iPhone ganharam uma App Store compartilhada. Jogos anteriores para iPods com roda de clique, no entanto, pertenciam a uma tradição de hardware diferente."
+      "title": "Pode ser uma das minhas?",
+      "narration": "No iPod classic, você montava uma lista chamada Phase Music. O jogo Phase transformava as músicas em notas que você pegava com a roda de controle. Em julho de 2008, Peter Cohen testou outro jogo de ritmo, Tap Tap Revenge, para iPhone e iPod touch. Dava para estourar bolhas na tela no ritmo da música. Escolher uma faixa da própria coleção, ele não conseguiu."
     },
     "18-06": {
-      "title": "Um dispositivo não é definido por uma função",
-      "narration": "O Playdate foi construído especificamente para jogos, mas ajuda a explicar os players de mídia: um método de entrada ou entrega incomum pode inspirar um novo jogo.O propósito pretendido de um dispositivo e o uso criativo nem sempre coincidem."
+      "title": "A última melodia é nossa",
+      "narration": "Vamos terminar com um videogame portátil. Em Music Box, de Tizian Zeltner para Playdate, você coloca notas num cilindro. Gire a manivela no outro sentido e ouça a melodia de trás para a frente. Zeltner apresentou sua caixinha de música em 27 de dezembro de 2022. Em 5 de janeiro um leitor já tinha publicado sua própria melodia no fórum."
     },
     "19-01": {
       "title": "Qual desses quadrados sou eu?",
@@ -525,28 +525,28 @@
       "narration": "Em 18 de outubro de 2017, Radomir Dopieralski passou um jogo do computador para um PewPew de verdade. O herói era um ponto num mapa que se deslocava. Faltou memória. O programador reorganizou os objetos do jogo, reservando em cada um um número fixo de espaços para os dados. No dia seguinte, o jogo rodou. A ideia de carregar o mapa aos poucos podia esperar."
     },
     "21-01": {
-      "title": "Profundidade sem um grande computador",
-      "narration": "Os jogos para dispositivos móveis retratavam a perspectiva muito antes dos smartphones poderosos. Estradas, objetos encolhidos e gráficos preparados podiam criar uma sensação de profundidade. Nem toda impressão tridimensional implica geometria 3D completa."
+      "title": "Dois ralis",
+      "narration": "Em setembro de 2002, os leitores da revista sueca Mobil podiam experimentar Rally, da Synergenix, no site do Mophun. A imagem de um Sony Ericsson T300 emoldurava o jogo. Repare nos nomes. Em maio do ano seguinte, o estúdio apresentou seu novo motor Mophun 3D. Em dezembro, Rally Pro Contest já tinha doze pistas em quatro cenários. Vamos olhar para a beira da estrada."
     },
     "21-02": {
-      "title": "Geometria em um display pequeno",
-      "narration": "O Java ME ganhou interfaces opcionais para gráficos 3D, incluindo JSR-184. O suporte dependia do modelo do aparelho. Uma versão de um jogo pode precisar de modelos mais simples ou uma abordagem de renderização diferente."
+      "title": "Uma árvore sempre de frente",
+      "narration": "Ponha o desenho plano de uma árvore à beira da estrada. Mantenha a imagem de frente para a tela e aumente seu tamanho conforme o carro se aproxima. Num celular Java com a biblioteca gráfica opcional JSR 184, dava para usar um Sprite3D para isso. Com o mesmo recurso, o nome do piloto acima do carro podia ficar sempre do mesmo tamanho."
     },
     "21-03": {
-      "title": "Mais perto das capacidades do dispositivo",
-      "narration": "O BREW permitia aplicativos de código nativo para telefones compatíveis, o que proporcionou um caminho diferente para os recursos gráficos. Os recursos disponíveis ainda dependiam do ambiente de hardware e software em particular."
+      "title": "Dá para sentir a derrapagem",
+      "narration": "Ao adaptar Ridge Racer para o celular japonês J-SH53, os desenvolvedores precisaram escolher entre a música e o som dos pneus cantando. Ficaram com a música e fizeram o celular vibrar. Em agosto de 2005 chegou a edição para BREW, a princípio só no W31SA. Nela o carro podia acelerar sozinho e você se concentrava na próxima curva."
     },
     "21-04": {
-      "title": "Expectativas do console",
-      "narration": "O N-Gage trouxe alguns gêneros de consoles familiares para um telefone celular. Cenas tridimensionais tinham que permanecer legíveis em uma pequena tela vertical.A escala mundial e a conveniência de controle precisavam ser reconciliadas."
+      "title": "A tecla 9 para olhar",
+      "narration": "Leve Lara Croft até um precipício em Tomb Raider para N-Gage. Com os controles padrão, segure o 7 e ela vai caminhar até a beirada sem cair. Pare. Um toque no 9 põe a câmera atrás de Lara e facilita a preparação do salto. Segure o 9 e use o direcional para olhar ao redor."
     },
     "21-05": {
-      "title": "Um mercado, muitas configurações",
-      "narration": "Os dispositivos Symbian vieram em diferentes gerações com diferentes capacidades gráficas. Um rótulo \"3D\", portanto, não descreve o desempenho ou compatibilidade."
+      "title": "Um mundo plano visto do alto",
+      "narration": "Lembra da árvore plana num cenário com profundidade? Vamos sobrevoar o campo de batalha de Sky Force, lançado para Symbian em 2004. O estúdio polonês Infinite Dreams fez o caminho inverso. Sob o avião passa um desenho plano. Sobre ele há objetos tridimensionais com imagens aplicadas à superfície. Você pode até explodir alguns deles."
     },
     "21-06": {
-      "title": "Controlando a profundidade através do toque",
-      "narration": "O iPhone inicial combinava gráficos acelerados com uma tela sensível ao toque e sensores. Os desenvolvedores repensaram como se mover em um mundo tridimensional sem um gamepad tradicional.O poder de computação era apenas metade do desafio."
+      "title": "Descendo a ladeira",
+      "narration": "Em Super Monkey Ball, da Sega, você inclinava o iPhone para rolar ladeira abaixo uma bola com um macaco dentro. Assim era preciso vencer as 110 fases da versão de 2008. Ethan Einhorn, da Sega, lembrou que muitos jogadores acharam o controle sensível demais. A equipe chegou a pensar num direcional analógico na tela. Faltou tempo para implementá-lo."
     },
     "22-01": {
       "title": "Teclas 2, 4, 6, 8",

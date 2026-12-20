@@ -1,0 +1,268 @@
+{
+  "id": "tour-21",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "21-01": {
+      "sources": [
+        "mophun:6",
+        "mophun:8",
+        "tour-21:1"
+      ],
+      "supports": "September 2002 Swedish preview on Mophun’s site, May 2003 engine announcement and December 2003 confirmation of twelve tracks in four environments in Rally Pro Contest."
+    },
+    "21-02": {
+      "sources": [
+        "tour-21:2",
+        "tour-21:3",
+        "tour-21:9"
+      ],
+      "supports": "A worked example of two documented Sprite3D settings. Tree and name label illustrate the option, with no claim of how Synergenix implemented a particular racer."
+    },
+    "21-03": {
+      "sources": [
+        "tour-21:4",
+        "tour-21:5"
+      ],
+      "supports": "Two different Japanese editions. J-SH53 development choices according to Ishii and Takeda. BREW release and automatic throttle on W31SA in 2005."
+    },
+    "21-04": {
+      "sources": [
+        "tour-21:6"
+      ],
+      "supports": "2003 N-Gage manual §§ Walking and Looking around. The stop specifies the default controls."
+    },
+    "21-05": {
+      "sources": [
+        "symbian:7",
+        "symbian:8"
+      ],
+      "supports": "The studio dates its Symbian release in the Polish interview and explains the combination of flat backgrounds, textured models and destructible objects on its game page."
+    },
+    "21-06": {
+      "sources": [
+        "tour-21:7",
+        "tour-21:8"
+      ],
+      "supports": "110 stages and accelerometer control on iPhone in July 2008. Einhorn discussed sensitivity, time pressure and the stick option five years later.",
+      "earlierLeads": [
+        "**Additional source:** https://jcp.org/en/jsr/detail?id=184"
+      ]
+    }
+  },
+  "thread": "Ask what is actually flat or three-dimensional, and how a player might line up the next turn, shot or jump. The visual analogy runs both ways between stops two and five. Game prompts still point to the original same-platform action.",
+  "limits": [
+    "The two rally titles are identified by name and source with no inference about the graphics method of the first. The tree is a hypothetical example of M3G, not evidence for its use in any specific game. No transfer of features between the J-SH53 and W31SA. The developer’s Sky Force page alternates between seven stages and four large bosses without explaining the count. Avoid using the latter as a count of stages."
+  ],
+  "references": [
+    {
+      "url": "https://www.gamedeveloper.com/game-platforms/synergenix-announces-mophun-3d",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2003-05-19",
+      "by": "Game Developer staff",
+      "title": "Synergenix announces mophun 3D",
+      "locator": "Launch paragraph",
+      "supports": "Synergenix announced a new version intended to play older Mophun titles as well as providing 3D capabilities. Compatibility as an announced goal.",
+      "topics": {
+        "en": "Mophun 3D announced",
+        "ru": "Анонс Mophun 3D",
+        "es": "Anuncio de Mophun 3D",
+        "pt-BR": "Anúncio do Mophun 3D",
+        "fr": "Annonce de Mophun 3D",
+        "de": "Ankündigung von Mophun 3D",
+        "ja": "Mophun 3Dの発表",
+        "zh-CN": "Mophun 3D 发布",
+        "ar": "الإعلان عن Mophun 3D",
+        "he": "הכרזת Mophun 3D"
+      }
+    },
+    {
+      "url": "https://www.oracle.com/technical-resources/articles/javame/3dgraphics.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2004-09-21",
+      "by": "Qusay H. Mahmoud / Sun, now Oracle",
+      "title": "Getting Started With the Mobile 3D Graphics API for J2ME (JSR 184)",
+      "locator": "Introduction and overview",
+      "supports": "JSR 184 as an optional addition to MIDP. Nokia was specification lead.",
+      "topics": {
+        "en": "3D on Java phones",
+        "ru": "Объёмная графика в Java",
+        "es": "Gráficos 3D en Java",
+        "pt-BR": "Gráficos 3D em Java",
+        "fr": "La 3D en Java",
+        "de": "3D auf Java-Handys",
+        "ja": "Javaの3D機能",
+        "zh-CN": "Java 手机的三维图形",
+        "ar": "رسوم جافا ثلاثية الأبعاد",
+        "he": "גרפיקה תלת־ממדית בג׳אווה"
+      }
+    },
+    {
+      "url": "https://nikita36078.github.io/J2ME_Docs/docs/jsr184/javax/microedition/m3g/Sprite3D.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2005",
+      "by": "Nokia / Mobile 3D Graphics API, documentation mirror",
+      "title": "Sprite3D",
+      "locator": "First paragraphs, scaled and unscaled sprites and implementation notes",
+      "supports": "A rectangular, screen-aligned image in 3D. Projection can be used to get the apparent size, or a fixed pixel size can be retained, e.g. for labels.",
+      "topics": {
+        "en": "Picture or label",
+        "ru": "Рисунок и подпись",
+        "es": "Imagen y rótulo",
+        "pt-BR": "Imagem e legenda",
+        "fr": "Image et légende",
+        "de": "Bild und Beschriftung",
+        "ja": "絵とラベル",
+        "zh-CN": "图像和标签",
+        "ar": "صورة وتسمية",
+        "he": "תמונה ותווית"
+      }
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0309/16/n_namco.html",
+      "type": "interview",
+      "language": "ja",
+      "date": "2003-09-16",
+      "by": "石井岳 and 武田政樹 with 後藤祥子 / ITmedia",
+      "title": "リッジレーサー、携帯版開発の舞台裏",
+      "locator": "J-SH53, last paragraphs on engine and tyre sounds",
+      "supports": "The J-SH53 team describes the choice of music over the sound of skidding. Vibration signalled the car’s behaviour. This interview concerns that early mobile version.",
+      "topics": {
+        "en": "Tyres on the J-SH53",
+        "ru": "Шины на J-SH53",
+        "es": "Derrapes en el J-SH53",
+        "pt-BR": "Derrapagens no J-SH53",
+        "fr": "Dérapage sur J-SH53",
+        "de": "Reifen auf dem J-SH53",
+        "ja": "J-SH53の振動",
+        "zh-CN": "J-SH53 上的打滑提示",
+        "ar": "الانزلاق على J-SH53",
+        "he": "החלקה ב־J-SH53"
+      }
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/25243.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2005-08-11",
+      "by": "関口聖 / ケータイ Watch",
+      "title": "ナムコ、BREW版「リッジレーサー」配信開始",
+      "locator": "First three paragraphs",
+      "supports": "The Japanese BREW version of the 1993 arcade game. Automatic throttle option. W31SA alone at the start of distribution.",
+      "topics": {
+        "en": "Throttle on the W31SA",
+        "ru": "Газ на W31SA",
+        "es": "Acelerador del W31SA",
+        "pt-BR": "Acelerador no W31SA",
+        "fr": "Accélérateur sur W31SA",
+        "de": "Gas geben auf dem W31SA",
+        "ja": "W31SAのアクセル",
+        "zh-CN": "W31SA 上的油门",
+        "ar": "التسارع على W31SA",
+        "he": "האצה ב־W31SA"
+      }
+    },
+    {
+      "url": "https://www.allgamestaff.it/wp-content/uploads/2022/04/tr1_nokia_n-gage_manual.pdf#page=4",
+      "type": "manual",
+      "language": "en",
+      "date": "2003",
+      "by": "Nokia and Eidos / Ideaworks3D",
+      "title": "Tomb Raider Starring Lara Croft, N-Gage",
+      "locator": "PDF pp. 4 and 6, Tomb Raider game controls, Walking and Looking around",
+      "supports": "Default bindings for Walk and Look and differences between tapping and holding 9 while stationary. The jump alignment advice is from the game manual.",
+      "topics": {
+        "en": "Looking around",
+        "ru": "Как осмотреться",
+        "es": "Mirar alrededor",
+        "pt-BR": "Olhar ao redor",
+        "fr": "Regarder autour de soi",
+        "de": "Sich umsehen",
+        "ja": "周りを見回す",
+        "zh-CN": "环顾四周",
+        "ar": "النظر من حولك",
+        "he": "מבט מסביב"
+      }
+    },
+    {
+      "url": "https://game.watch.impress.co.jp/docs/20080711/smb.htm",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2008-07-11",
+      "by": "滝沢修 / GAME Watch",
+      "title": "セガ、iPhone 3G/iPod touch用「スーパーモンキーボール」",
+      "locator": "First three paragraphs and caption",
+      "supports": "Accelerometer, tilting the device, time limit, slopes, 110 stages and five worlds. Japanese release announcement for the launch edition.",
+      "topics": {
+        "en": "Rolling a ball",
+        "ru": "Как катить шар",
+        "es": "Cómo hacer rodar la bola",
+        "pt-BR": "Como rolar a bola",
+        "fr": "Faire rouler la boule",
+        "de": "Die Kugel rollen lassen",
+        "ja": "ボールの転がし方",
+        "zh-CN": "滚动小球",
+        "ar": "دحرجة الكرة",
+        "he": "גלגול הכדור"
+      }
+    },
+    {
+      "url": "https://www.148apps.com/super-monkey-ball-iphone/app-store-insiders-ethan-einhorn-directory-online-services-sega/",
+      "type": "interview",
+      "language": "en",
+      "date": "2013-07-11",
+      "by": "Ethan Einhorn with Jeff Scott / 148Apps",
+      "title": "App Store Insiders: Ethan Einhorn, Directory of Online Services, Sega",
+      "locator": "Question on other ways to control Super Monkey Ball",
+      "supports": "Over-sensitive controls for many players. On-screen stick considered but not implemented in time for the first release.",
+      "topics": {
+        "en": "A stick for the screen",
+        "ru": "Джойстик на экране",
+        "es": "Palanca en pantalla",
+        "pt-BR": "Analógico na tela",
+        "fr": "Le stick à l’écran",
+        "de": "Ein Stick fürs Display",
+        "ja": "画面上のスティック",
+        "zh-CN": "虚拟摇杆",
+        "ar": "عصا على الشاشة",
+        "he": "מוט היגוי על המסך"
+      }
+    },
+    {
+      "url": "https://jcp.org/en/jsr/detail?id=184",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-12-22",
+      "by": "Java Community Process",
+      "title": "JSR 184: Mobile 3D Graphics API for J2ME",
+      "locator": "Final Release, stage table and initial request",
+      "supports": "Optional 3D API and final release date. Separate from the later maintenance release.",
+      "topics": {
+        "en": "The JSR 184 standard",
+        "ru": "Стандарт JSR 184",
+        "es": "El estándar JSR 184",
+        "pt-BR": "A norma JSR 184",
+        "fr": "La norme JSR 184",
+        "de": "Der Standard JSR 184",
+        "ja": "JSR 184の仕様",
+        "zh-CN": "JSR 184 标准",
+        "ar": "معيار JSR 184",
+        "he": "תקן JSR 184"
+      }
+    }
+  ]
+}

@@ -75,32 +75,37 @@ On 18 October 2017, Radomir Dopieralski tried moving a game from his computer to
 ## 21 — Третье измерение в кармане / A third dimension in your pocket
 **Route:** mophun → java-me → brew → n-gage → symbian → iphone-os
 
-### 1. mophun — Глубина без огромного компьютера / Depth without a large computer
-Мобильные игры изображали перспективу задолго до мощных смартфонов. Дорога, уменьшающиеся объекты и заранее подготовленные изображения могли создавать ощущение глубины. Не каждое трёхмерное впечатление означает полноценную геометрию.
-Mobile games depicted perspective long before powerful smartphones. Roads, shrinking objects and prepared graphics could create a sense of depth. Not every three-dimensional impression implies full 3D geometry.
+### 1. mophun — Два ралли / Two rallies
+В сентябре 2002 года читатели шведского журнала Mobil могли сыграть в Rally от Synergenix прямо на сайте Mophun. Вокруг игры красовался нарисованный Sony Ericsson T300. Обратите внимание на названия. В мае следующего года студия представила движок Mophun 3D, а к декабрю на нём вышла Rally Pro Contest. Двенадцать трасс и четыре пейзажа. Приглядимся к обочине.
+In September 2002 a Swedish reader could try Synergenix’s Rally on the web, framed by a picture of a Sony Ericsson T300. Watch the names. The studio announced its new Mophun 3D engine the next May. By December it had a game called Rally Pro Contest, with twelve tracks in four different settings. Let’s have a look at what goes into a roadside view.
+**Evidence:** mophun:6 mophun:8 tour-21:1
 
-### 2. java-me — Геометрия на маленьком экране / Geometry on a small display
-В Java ME появились дополнительные интерфейсы для трёхмерной графики, включая JSR-184. Но поддержка зависела от модели телефона. Одной версии игры иногда требовались упрощённые модели или иной способ отображения.
-Java ME gained optional interfaces for 3D graphics, including JSR-184. Support depended on the handset model. A version of a game might need simpler models or a different rendering approach.
+### 2. java-me — Дерево всегда к нам лицом / A tree that always faces you
+Поставим у дороги плоский рисунок дерева. Повернём его к зрителю и будем увеличивать по мере приближения машины. На телефонах с дополнительной библиотекой Java для трёхмерной графики, JSR 184, так мог работать объект Sprite3D. А можно было тем же способом подписать имя гонщика над машиной и оставить буквы одного размера на любом расстоянии.
+Imagine a tree beside the road. Give it a perfectly flat picture and keep that picture facing the screen. As you drive closer, let the picture grow. On a Java phone with the optional JSR 184 graphics package, a programmer could use a Sprite3D for this. For the driver’s name above a car, the very same tool could keep the lettering a constant size.
 **Play:** a verified local JSR-184 Java ME title; compare with a 2D Java game.
+**Evidence:** tour-21:2 tour-21:3 tour-21:9
 
-### 3. brew — Ближе к возможностям аппарата / Closer to the device's capabilities
-BREW позволяла создавать приложения с нативным кодом для совместимых телефонов. Это открывало другой путь к использованию графических ресурсов. Однако набор доступных возможностей оставался связан с конкретным железом и программным окружением.
-BREW allowed native-code applications for compatible phones. This provided a different route to graphics capabilities. Available features still depended on the particular hardware and software environment.
+### 3. brew — Занос на ощупь / A skid you could feel
+В японской версии Ridge Racer для J-SH53 разработчикам пришлось выбирать между музыкой и визгом шин. Оставили музыку, а о заносе предупреждала вибрация. В августе 2005 года вышла версия для BREW, поначалу только на W31SA. В ней можно было доверить газ автоматике и сосредоточиться на следующем повороте.
+For the Japanese J-SH53 edition of Ridge Racer, the developers had to choose between music and the squeal of tyres. They kept the music and let the phone vibrate. In August 2005 the BREW edition arrived, initially for the W31SA alone. Here you could let the car accelerate on its own and concentrate on the next bend.
+**Evidence:** tour-21:4 tour-21:5
 
-### 4. n-gage — Консольные ожидания / Console expectations
-N-Gage приблизила некоторые привычные консольные жанры к мобильному телефону. Трёхмерные сцены должны были оставаться читаемыми на небольшом портретном экране. Объём мира и удобство управления приходилось согласовывать.
-N-Gage brought some familiar console genres to a mobile phone. Three-dimensional scenes had to remain readable on a small portrait display. World scale and control convenience needed to be reconciled.
+### 4. n-gage — Обзор на девятке / Nine for a better view
+Подведём Лару Крофт к обрыву в Tomb Raider для N-Gage. Со стандартной раскладкой зажмите семёрку, и Лара шагом дойдёт до самого края, не сорвётся. Остановитесь. Короткое нажатие на девятку поставит камеру у неё за спиной. Так удобнее наметить прыжок. Если удерживать девятку, крестовиной можно осмотреться.
+Stand Lara Croft near a drop in Tomb Raider for N-Gage. With the original controls, holding 7 lets you walk her right up to the edge without falling. Stop. A tap on 9 puts the camera behind her, handy for lining up a jump. Hold 9 and use the direction pad to look around.
 **Play:** a local original N-Gage 3D title, such as Tomb Raider if the exact edition is available.
+**Evidence:** tour-21:6
 
-### 5. symbian — Один рынок, много конфигураций / One market, many configurations
-На Symbian существовали аппараты разных поколений, с разными графическими возможностями. Поэтому надпись «3D» не описывает производительность и совместимость. Важно знать, какую именно модель имел в виду автор игры.
-Symbian devices came in different generations with different graphics capabilities. A “3D” label therefore does not describe performance or compatibility. It matters which model a game author was targeting.
+### 5. symbian — Плоский мир с высоты / A flat world seen from above
+Помните наше плоское дерево в объёмном мире? Взглянем сверху на поле боя в Sky Force, которую польская студия Infinite Dreams выпустила для Symbian в 2004 году. Здесь многое устроено наоборот. Под самолётом проплывает плоский рисунок. На нём расставлены объёмные предметы, на поверхности которых натянуты картинки. Некоторые из этих предметов можно взорвать.
+Look down on the battlefield in the 2004 Symbian game Sky Force. Much of what you’re flying over is a flat drawing. The Polish team at Infinite Dreams put three-dimensional objects on top, covering their surfaces with pictures. Some of those objects you could blow up. Now think back to our flat tree standing in a world with depth.
+**Evidence:** symbian:7 symbian:8
 
-### 6. iphone-os — Управлять объёмом касанием / Controlling depth through touch
-На раннем iPhone аппаратная графика сочеталась с сенсорным экраном и датчиками. Разработчики заново решали, как двигаться в трёхмерном мире без традиционного геймпада. Вычислительная мощность была лишь половиной задачи.
-Early iPhone combined accelerated graphics with a touchscreen and sensors. Developers reconsidered how to move through a three-dimensional world without a traditional gamepad. Computing power was only half the challenge.
-**Additional source:** https://jcp.org/en/jsr/detail?id=184
+### 6. iphone-os — Под горку / Rolling downhill
+Чтобы скатить с горки шар с обезьянкой в Super Monkey Ball от Sega, надо было наклонить iPhone. И так на 110 трассах. Итан Айнхорн из Sega вспоминал, что для многих игроков управление оказалось слишком чувствительным. Обсуждали в команде и экранный джойстик. К выходу игры в 2008 году его сделать не успели.
+To get a monkey in a ball down a slope in Sega’s Super Monkey Ball, you tilted the iPhone. On the original 2008 release there were 110 courses to negotiate this way. Sega’s Ethan Einhorn recalled that many players found the steering too sensitive. The team had considered a joystick on the screen. There wasn’t time to put it in.
+**Evidence:** tour-21:7 tour-21:8
 
 ## 22 — Искусство неудобного управления / The art of awkward controls
 **Route:** java-me → psion3 → newton → palm-os → n-gage → playdate

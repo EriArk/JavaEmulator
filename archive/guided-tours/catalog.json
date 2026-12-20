@@ -2241,16 +2241,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "В кармане уже есть экран",
-              "narration": "Портативный медиаплеер создан для музыки и видео, но его процессор и экран могут служить и играм. Zune HD показывает, как границы между бытовыми электронными устройствами становились подвижными."
+              "title": "Поймать песню по радио",
+              "narration": "Поищем, что послушать. В 2009 году в США на плеере Zune HD можно было отметить понравившуюся песню прямо во время радиопередачи. Главное, чтобы станция поддерживала эту функцию. Есть поблизости Wi-Fi — покупаете песню сразу. Нет — завершаете покупку дома за компьютером."
             },
             "en": {
-              "title": "There is already a screen in the pocket",
-              "narration": "A portable media player is made for music and video, but its processor and display can also serve games. Zune HD shows how the boundaries between consumer electronics were becoming fluid."
+              "title": "Catch it on the radio",
+              "narration": "Let’s find something to play. In the US in 2009 you could hear a song on the radio and tag it on your Zune HD. The station had to support the feature. If there was Wi-Fi nearby you could buy the song on the spot. Otherwise you could finish the purchase on a computer when you got home."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "zune:1"
+          ]
         },
         {
           "id": "18-02",
@@ -2259,18 +2262,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Сенсор вместо джойстика",
-              "narration": "У Zune HD не было традиционного набора игровых кнопок. Авторам приходилось строить взаимодействие вокруг сенсорного экрана и доступных датчиков. Хорошая игра начиналась с понимания реального устройства."
+              "title": "Поворот посреди песни",
+              "narration": "Теперь выберем запись из коллекции на плеере. Несколько секунд, и Audiosurf Tilt проложит по ней дорогу. От песни зависят и скорость, и крутизна горок. Рулите наклонами плеера. А если проехать ту же песню ещё раз, кое-что можно поменять. Заработанные очки можно потратить на украшения для трассы."
             },
             "en": {
-              "title": "Touch instead of a joystick",
-              "narration": "Zune HD lacked a traditional set of game buttons. Authors had to build interaction around the touchscreen and available sensors. A good game began with understanding the actual device."
+              "title": "Take a bend in a song",
+              "narration": "Now pick a recording from the player’s library. Audiosurf Tilt took a few seconds to turn the music into a road. The song set the pace and the slopes. You steered by tilting the Zune. Play the same song again and something could still look different. You spent the points you earned on decorations for the track."
             }
           },
           "playPromptEditorial": [
             "a verified locally imported Zune HD XNA homebrew title."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "zune:7",
+            "zune:9"
+          ]
         },
         {
           "id": "18-03",
@@ -2279,16 +2286,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Маленький мир XNA",
-              "narration": "XNA дала возможность создавать игры для медиаплееров Microsoft, хотя доступные функции различались по устройствам. Независимые проекты особенно интересны как следы сообщества. Они напоминают, что не все игры приходили через официальный каталог."
+              "title": "Поймать обложку",
+              "narration": "Роб Майлз нашёл ещё одно применение музыкальной коллекции. С помощью инструментов Microsoft XNA он добрался до всех обложек альбомов на Zune HD. В октябре 2009 года Майлз показал Album Shaker. Обложки скачут по экрану. Хотите послушать альбом — коснитесь его обложки. А читателям Майлз предложил назвать всех исполнителей и все песни из ролика."
             },
             "en": {
-              "title": "A small XNA world",
-              "narration": "XNA made it possible to create games for Microsoft's media players, although available functions varied by device. Independent projects are especially interesting traces of a community. Not every game came through an official catalogue."
+              "title": "Catch the album cover",
+              "narration": "Rob Miles found another use for a music collection. Microsoft’s XNA tools let his program get at all the album covers on a Zune HD. In his October 2009 demo Album Shaker they bounced around the screen. Touch one to play the album. Miles set his readers a challenge. Could they name every artist and track?"
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-18:1",
+            "zune:4"
+          ]
         },
         {
           "id": "18-04",
@@ -2297,18 +2308,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Знакомый инструмент, другой аппарат",
-              "narration": "XNA также использовалась на Windows Phone 7. Но смена целевого устройства означала новые требования к вводу, экрану и системным службам. Название технологии само по себе не обещало переносимость готового файла."
+              "title": "Две песни сразу",
+              "narration": "В декабре 2010 года в магазине Windows Phone появилась Album Shower того же Майлза. Чтобы услышать запись, нужно было коснуться движущейся обложки. А год спустя у студента Майлза игра на XNA провалила проверку для магазина. Музыка игры звучала поверх той, которую слушал хозяин телефона. Майлз посоветовал сперва проверять, остановлен ли плеер."
             },
             "en": {
-              "title": "A familiar tool, a different device",
-              "narration": "XNA was also used on Windows Phone 7. Changing the target device introduced new input, display and service requirements. The technology's name alone did not promise portability of a finished file."
+              "title": "Two songs at once",
+              "narration": "In December 2010 Miles put Album Shower on the Windows Phone Marketplace. You could tap a moving cover to play the record. A year later, music kept a student’s XNA game from passing review. The soundtrack played over the owner’s music. Miles suggested checking whether the player had stopped before starting the game music."
             }
           },
           "playPromptEditorial": [
             "compare Zune HD and WP7 homebrew designs using compatible local titles."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-18:2",
+            "tour-18:3",
+            "wp7:5"
+          ]
         },
         {
           "id": "18-05",
@@ -2317,17 +2333,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Когда музыка и игры встретились в магазине",
-              "narration": "iPod touch и iPhone получили общий App Store. Старые игры для iPod с колесом управления, однако, относились к другой аппаратной традиции. Медиаплееры не образовывали единую игровую платформу."
+              "title": "А свою можно?",
+              "narration": "На iPod classic вы собирали плейлист Phase Music. Игра Phase превращала ваши песни в ноты, которые надо было ловить на колесе управления. В июле 2008 года Питер Коэн попробовал другую ритм-игру, Tap Tap Revenge для iPhone и iPod touch. Лопать пузырьки в такт музыке можно было прямо на экране. Выбрать песню из своей коллекции у него не получилось."
             },
             "en": {
-              "title": "When music and games met in the store",
-              "narration": "iPod touch and iPhone gained a shared App Store. Earlier games for click-wheel iPods, however, belonged to a different hardware tradition. Media players did not constitute a single gaming platform."
+              "title": "Can I use my songs?",
+              "narration": "On an iPod classic you filled a playlist called Phase Music. The game Phase turned those songs into notes to catch on the click wheel. In July 2008 Peter Cohen tried another rhythm game, Tap Tap Revenge, for iPhone and iPod touch. He could pop bubbles to the beat on the screen. He couldn’t pick a song from his own collection."
             }
           },
           "playPromptEditorial": [],
           "editorialNotes": [
             "**Exhibit note:** Click-wheel iPod is a roadmap comparison, not a currently resolved exhibit or runnable target. Add a verified link only after its record exists."
+          ],
+          "citations": [
+            "tour-18:4",
+            "tour-18:5"
           ]
         },
         {
@@ -2337,16 +2357,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Устройство определяется не одной функцией",
-              "narration": "Playdate создавалась специально для игр, но её пример помогает понять медиаплееры: необычный способ ввода или доставки софта сам может стать поводом для новой игры. Назначение устройства и творческое применение не всегда совпадают."
+              "title": "Последнюю мелодию напишем сами",
+              "narration": "Возьмём под конец игровую консоль. В музыкальной шкатулке Music Box Тициана Цельтнера для Playdate вы расставляете ноты на барабане. Покрутите рукоятку в другую сторону, и мелодия прозвучит задом наперёд. Цельтнер представил шкатулку 27 декабря 2022 года, а уже 5 января один из читателей выложил на форуме собственную мелодию."
             },
             "en": {
-              "title": "A device is not defined by one function",
-              "narration": "Playdate was built specifically for games, yet it helps explain media players: an unusual input or delivery method can itself inspire a new game. A device's intended purpose and creative use do not always coincide."
+              "title": "Write the last tune",
+              "narration": "Let’s finish with a games console and make our own music. In Tizian Zeltner’s Music Box for Playdate, you place notes on a cylinder. Turn the crank backwards and you’ll hear your tune in reverse. The author announced his music box on 27 December 2022. By 5 January a reader had posted a tune for everyone to try."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-18:6",
+            "tour-18:7"
+          ]
         }
       ]
     },
@@ -2661,16 +2685,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Глубина без огромного компьютера",
-              "narration": "Мобильные игры изображали перспективу задолго до мощных смартфонов. Дорога, уменьшающиеся объекты и заранее подготовленные изображения могли создавать ощущение глубины. Не каждое трёхмерное впечатление означает полноценную геометрию."
+              "title": "Два ралли",
+              "narration": "В сентябре 2002 года читатели шведского журнала Mobil могли сыграть в Rally от Synergenix прямо на сайте Mophun. Вокруг игры красовался нарисованный Sony Ericsson T300. Обратите внимание на названия. В мае следующего года студия представила движок Mophun 3D, а к декабрю на нём вышла Rally Pro Contest. Двенадцать трасс и четыре пейзажа. Приглядимся к обочине."
             },
             "en": {
-              "title": "Depth without a large computer",
-              "narration": "Mobile games depicted perspective long before powerful smartphones. Roads, shrinking objects and prepared graphics could create a sense of depth. Not every three-dimensional impression implies full 3D geometry."
+              "title": "Two rallies",
+              "narration": "In September 2002 a Swedish reader could try Synergenix’s Rally on the web, framed by a picture of a Sony Ericsson T300. Watch the names. The studio announced its new Mophun 3D engine the next May. By December it had a game called Rally Pro Contest, with twelve tracks in four different settings. Let’s have a look at what goes into a roadside view."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mophun:6",
+            "mophun:8",
+            "tour-21:1"
+          ]
         },
         {
           "id": "21-02",
@@ -2679,18 +2708,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Геометрия на маленьком экране",
-              "narration": "В Java ME появились дополнительные интерфейсы для трёхмерной графики, включая JSR-184. Но поддержка зависела от модели телефона. Одной версии игры иногда требовались упрощённые модели или иной способ отображения."
+              "title": "Дерево всегда к нам лицом",
+              "narration": "Поставим у дороги плоский рисунок дерева. Повернём его к зрителю и будем увеличивать по мере приближения машины. На телефонах с дополнительной библиотекой Java для трёхмерной графики, JSR 184, так мог работать объект Sprite3D. А можно было тем же способом подписать имя гонщика над машиной и оставить буквы одного размера на любом расстоянии."
             },
             "en": {
-              "title": "Geometry on a small display",
-              "narration": "Java ME gained optional interfaces for 3D graphics, including JSR-184. Support depended on the handset model. A version of a game might need simpler models or a different rendering approach."
+              "title": "A tree that always faces you",
+              "narration": "Imagine a tree beside the road. Give it a perfectly flat picture and keep that picture facing the screen. As you drive closer, let the picture grow. On a Java phone with the optional JSR 184 graphics package, a programmer could use a Sprite3D for this. For the driver’s name above a car, the very same tool could keep the lettering a constant size."
             }
           },
           "playPromptEditorial": [
             "a verified local JSR-184 Java ME title; compare with a 2D Java game."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-21:2",
+            "tour-21:3",
+            "tour-21:9"
+          ]
         },
         {
           "id": "21-03",
@@ -2699,16 +2733,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Ближе к возможностям аппарата",
-              "narration": "BREW позволяла создавать приложения с нативным кодом для совместимых телефонов. Это открывало другой путь к использованию графических ресурсов. Однако набор доступных возможностей оставался связан с конкретным железом и программным окружением."
+              "title": "Занос на ощупь",
+              "narration": "В японской версии Ridge Racer для J-SH53 разработчикам пришлось выбирать между музыкой и визгом шин. Оставили музыку, а о заносе предупреждала вибрация. В августе 2005 года вышла версия для BREW, поначалу только на W31SA. В ней можно было доверить газ автоматике и сосредоточиться на следующем повороте."
             },
             "en": {
-              "title": "Closer to the device's capabilities",
-              "narration": "BREW allowed native-code applications for compatible phones. This provided a different route to graphics capabilities. Available features still depended on the particular hardware and software environment."
+              "title": "A skid you could feel",
+              "narration": "For the Japanese J-SH53 edition of Ridge Racer, the developers had to choose between music and the squeal of tyres. They kept the music and let the phone vibrate. In August 2005 the BREW edition arrived, initially for the W31SA alone. Here you could let the car accelerate on its own and concentrate on the next bend."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-21:4",
+            "tour-21:5"
+          ]
         },
         {
           "id": "21-04",
@@ -2717,18 +2755,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Консольные ожидания",
-              "narration": "N-Gage приблизила некоторые привычные консольные жанры к мобильному телефону. Трёхмерные сцены должны были оставаться читаемыми на небольшом портретном экране. Объём мира и удобство управления приходилось согласовывать."
+              "title": "Обзор на девятке",
+              "narration": "Подведём Лару Крофт к обрыву в Tomb Raider для N-Gage. Со стандартной раскладкой зажмите семёрку, и Лара шагом дойдёт до самого края, не сорвётся. Остановитесь. Короткое нажатие на девятку поставит камеру у неё за спиной. Так удобнее наметить прыжок. Если удерживать девятку, крестовиной можно осмотреться."
             },
             "en": {
-              "title": "Console expectations",
-              "narration": "N-Gage brought some familiar console genres to a mobile phone. Three-dimensional scenes had to remain readable on a small portrait display. World scale and control convenience needed to be reconciled."
+              "title": "Nine for a better view",
+              "narration": "Stand Lara Croft near a drop in Tomb Raider for N-Gage. With the original controls, holding 7 lets you walk her right up to the edge without falling. Stop. A tap on 9 puts the camera behind her, handy for lining up a jump. Hold 9 and use the direction pad to look around."
             }
           },
           "playPromptEditorial": [
             "a local original N-Gage 3D title, such as Tomb Raider if the exact edition is available."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-21:6"
+          ]
         },
         {
           "id": "21-05",
@@ -2737,16 +2778,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Один рынок, много конфигураций",
-              "narration": "На Symbian существовали аппараты разных поколений, с разными графическими возможностями. Поэтому надпись «3D» не описывает производительность и совместимость. Важно знать, какую именно модель имел в виду автор игры."
+              "title": "Плоский мир с высоты",
+              "narration": "Помните наше плоское дерево в объёмном мире? Взглянем сверху на поле боя в Sky Force, которую польская студия Infinite Dreams выпустила для Symbian в 2004 году. Здесь многое устроено наоборот. Под самолётом проплывает плоский рисунок. На нём расставлены объёмные предметы, на поверхности которых натянуты картинки. Некоторые из этих предметов можно взорвать."
             },
             "en": {
-              "title": "One market, many configurations",
-              "narration": "Symbian devices came in different generations with different graphics capabilities. A “3D” label therefore does not describe performance or compatibility. It matters which model a game author was targeting."
+              "title": "A flat world seen from above",
+              "narration": "Look down on the battlefield in the 2004 Symbian game Sky Force. Much of what you’re flying over is a flat drawing. The Polish team at Infinite Dreams put three-dimensional objects on top, covering their surfaces with pictures. Some of those objects you could blow up. Now think back to our flat tree standing in a world with depth."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "symbian:7",
+            "symbian:8"
+          ]
         },
         {
           "id": "21-06",
@@ -2755,17 +2800,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Управлять объёмом касанием",
-              "narration": "На раннем iPhone аппаратная графика сочеталась с сенсорным экраном и датчиками. Разработчики заново решали, как двигаться в трёхмерном мире без традиционного геймпада. Вычислительная мощность была лишь половиной задачи."
+              "title": "Под горку",
+              "narration": "Чтобы скатить с горки шар с обезьянкой в Super Monkey Ball от Sega, надо было наклонить iPhone. И так на 110 трассах. Итан Айнхорн из Sega вспоминал, что для многих игроков управление оказалось слишком чувствительным. Обсуждали в команде и экранный джойстик. К выходу игры в 2008 году его сделать не успели."
             },
             "en": {
-              "title": "Controlling depth through touch",
-              "narration": "Early iPhone combined accelerated graphics with a touchscreen and sensors. Developers reconsidered how to move through a three-dimensional world without a traditional gamepad. Computing power was only half the challenge."
+              "title": "Rolling downhill",
+              "narration": "To get a monkey in a ball down a slope in Sega’s Super Monkey Ball, you tilted the iPhone. On the original 2008 release there were 110 courses to negotiate this way. Sega’s Ethan Einhorn recalled that many players found the steering too sensitive. The team had considered a joystick on the screen. There wasn’t time to put it in."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional source:** https://jcp.org/en/jsr/detail?id=184"
+          "editorialNotes": [],
+          "citations": [
+            "tour-21:7",
+            "tour-21:8"
           ]
         }
       ]
