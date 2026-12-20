@@ -1,0 +1,133 @@
+{
+  "id": "tour-31",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "31-01": {
+      "sources": [
+        "tour-31:1"
+      ],
+      "supports": "Casio’s pixel commands take row then column. Our 7,12 to 7,13 illustration moves a dot one column to the right by erasing and redrawing."
+    },
+    "31-02": {
+      "sources": [
+        "casio-fx9860g:12",
+        "casio-fx9860g:6"
+      ],
+      "supports": "Yasu’s Casio Basic game WHACKAMO, nine mole positions, default fund 20 less our example cost 3. Contrast with add-ins compiled from C on a computer."
+    },
+    "31-03": {
+      "sources": [
+        "casio-prizm:14",
+        "casio-prizm:16"
+      ],
+      "supports": "Calamari’s rules, number of puzzles, mirrors, beam splitters and March 2025 version 1.3 announcement for colour hardware. The French stop names the Graph 90+E model."
+    },
+    "31-04": {
+      "sources": [
+        "nspire:9",
+        "tour-31:2"
+      ],
+      "supports": "Stranz’s classical snake.tns and Lua. Inside classicalsnake.zip, code.lua lines 33–43, 65–76 and 127–139 draw 1–30 and 1–17 at random, retrying if a segment occupies the spot. 510 possible pairs before testing."
+    },
+    "31-05": {
+      "sources": [
+        "psion3:1",
+        "psion3:4"
+      ],
+      "supports": "O’Regan’s Scrabble Scorer on p. 73 of the November 1991 newsletter, its OPL listing and Psion Program editor. CAT, CCAT and CAT2 are our examples from the English letter values and doubling rules in the code."
+    },
+    "31-06": {
+      "sources": [
+        "tour-31:3"
+      ],
+      "supports": "Microsoft’s Coordinate Walker exercise for two pupils, coordinate readout on A and two permitted directions to bring a sprite back on screen.",
+      "earlierLeads": [
+        "**Additional sources:** https://www.ticalc.org/pub/nspire/lua/games/ ; https://arcade.makecode.com/"
+      ]
+    }
+  },
+  "thread": "Retain the classroom joke and let visitors work through little problems of their own. Start with a dot that vanishes and finish with a school assignment to find a missing character.",
+  "limits": [
+    "The calculator pixel exercise is our illustration. Microsoft’s pair exercise is a published classroom activity. Neither is advice about school rules."
+  ],
+  "references": [
+    {
+      "url": "https://support.casio.com/pdf/004/fx-9860GII_Soft_E.pdf#page=234",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Casio Computer Co., Ltd.",
+      "title": "fx-9860GII Software Version 2.0 User’s Guide",
+      "locator": "SA1102-B, p. 8-23 (PDF p. 234), Sketch",
+      "supports": "PxlOn and PxlOff take the line and column numbers in that order. PlotOn takes X, Y graph coordinates.",
+      "topics": {
+        "en": "Turning a pixel on and off",
+        "ru": "Как включить и выключить пиксель",
+        "es": "Encender y apagar un píxel",
+        "pt-BR": "Como acender e apagar um pixel",
+        "fr": "Allumer et éteindre un pixel",
+        "de": "Einen Pixel ein- und ausschalten",
+        "ja": "ピクセルの点灯と消灯",
+        "zh-CN": "点亮和熄灭像素",
+        "ar": "إضاءة بكسل وإطفاؤه",
+        "he": "הדלקה וכיבוי של פיקסל"
+      }
+    },
+    {
+      "url": "https://education.ti.com/-/media/B1DE05AA59014EEA804B594C2ADE51D4#page=1",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Texas Instruments",
+      "title": "TI-Nspire Script Samples",
+      "locator": "Section 2, TI-Nspire Scripting, pp. 1–2",
+      "supports": "Lua scripts delivered in TNS documents, including on CX handhelds.",
+      "topics": {
+        "en": "Lua scripts in TNS documents",
+        "ru": "Сценарии Lua в документах TNS",
+        "es": "Scripts de Lua en documentos TNS",
+        "pt-BR": "Scripts Lua em documentos TNS",
+        "fr": "Scripts Lua dans les documents TNS",
+        "de": "Lua-Skripte in TNS-Dokumenten",
+        "ja": "TNS文書内のLuaスクリプト",
+        "zh-CN": "TNS文档中的Lua脚本",
+        "ar": "برامج Lua في مستندات TNS",
+        "he": "סקריפטים של Lua במסמכי TNS"
+      }
+    },
+    {
+      "url": "https://arcade.makecode.com/courses/csintro1/sprites/coordinate-walker",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Microsoft",
+      "title": "Activity: Coordinate Walker",
+      "locator": "Student Task 2, Map Game Screen, and the challenge using two direction keys",
+      "supports": "A button for coordinates, four corners and a partner exercise to return a hidden sprite with one vertical and one horizontal direction.",
+      "topics": {
+        "en": "Finding a hidden sprite",
+        "ru": "Поиски спрятанного персонажа",
+        "es": "Cómo encontrar un personaje oculto",
+        "pt-BR": "Como encontrar um personagem escondido",
+        "fr": "Retrouver un personnage caché",
+        "de": "Eine versteckte Spielfigur suchen",
+        "ja": "隠れたキャラクター探し",
+        "zh-CN": "寻找藏起来的角色",
+        "ar": "البحث عن شخصية مخفية",
+        "he": "חיפוש דמות מוסתרת"
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "tour-33",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "33-01": {
+      "sources": [
+        "leapster:10"
+      ],
+      "supports": "Printed p. 5, Rabbit River Math, level four and illustration of 3 × 5 with a 15 either side. Arrow keys in How to Play. The guide shows representative artwork."
+    },
+    "33-02": {
+      "sources": [
+        "vsmile:7"
+      ],
+      "supports": "2008 Thomas & Friends: Engines Working Together manual, settings note on Pocket and Cyber Pocket, Learning Zone 2 and printed p. 11, Count the Engines. ENTER, replay and increased speed."
+    },
+    "33-03": {
+      "sources": [
+        "didj:1",
+        "tour-33:1"
+      ],
+      "supports": "The Didj guide shows the cartridge box on PDF sheet 3. Goldberg reviewed the Didj edition, including twelve levels, a flight, maths interludes and the long gaps between saves."
+    },
+    "33-04": {
+      "sources": [
+        "tour-33:2"
+      ],
+      "supports": "LeapFrog expressly lists the Leapster Explorer. Catalogue image 39121_6.jpg shows the spyglass, dotted sail contours and the three pieces, while Shipshape identifies the race."
+    },
+    "33-05": {
+      "sources": [
+        "tour-33:3"
+      ],
+      "supports": "The lesson sets one point for an overlap and deliberately lets the learner see repeated scoring at step 11. Step 12 moves the pizza randomly. Touch refers to the character and pizza overlapping."
+    },
+    "33-06": {
+      "sources": [
+        "pewpew:1",
+        "pewpew:2",
+        "pewpew:14"
+      ],
+      "supports": "In the last two examples of the German Gummiball-Tutorial a 2 by 2 image replaces a point. The x bound becomes 6 and the origin is at the upper left. PewPew documentation verifies the 8 × 8 display and blit offsets."
+    }
+  },
+  "thread": "Keep the original title. Count, calculate and match a shape in four commercial games, then let the visitor look for the rule behind a programming exercise and a bounce.",
+  "limits": [
+    "The illustrations in LeapFrog’s manuals and catalogue are teaching examples. They are not screenshots captured from the specific handhelds on display. No new claim about touch input for the V.Smile Cyber Pocket is made. The Didj reviewer does not specify a particular exercise for the starfighter sequence. The MakeCode lesson is a separate example from the game in the Archive. The position calculation for PewPew follows the source and assumes the tutorial’s eight-column display."
+  ],
+  "references": [
+    {
+      "url": "https://www.commonsensemedia.org/game-reviews/didj-star-wars-the-clone-wars",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2023-07-10",
+      "by": "Harold Goldberg / Common Sense Media",
+      "title": "Didj Star Wars: The Clone Wars",
+      "locator": "What’s It About?, Is It Any Good? and Game Details",
+      "supports": "Didj edition, twelve levels, starfighter and asteroid field, maths problems and distance between saves. The date is the last page update. The listing dates the game to 2008.",
+      "topics": {
+        "en": "Maths in The Clone Wars",
+        "ru": "Математика в «Войнах клонов»",
+        "es": "Las matemáticas de The Clone Wars",
+        "pt-BR": "A matemática de The Clone Wars",
+        "fr": "Les maths dans The Clone Wars",
+        "de": "Mathe in The Clone Wars",
+        "ja": "『クローン・ウォーズ』の算数",
+        "zh-CN": "《克隆人战争》里的数学",
+        "ar": "الرياضيات في حرب المستنسخين",
+        "he": "חשבון במלחמת המשובטים"
+      }
+    },
+    {
+      "url": "https://store.leapfrog.com/en-ca/store/p/disney-jake-and-the-never-land-pirates/_/A-prod39121",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "LeapFrog Canada",
+      "title": "Disney Jake and the Never Land Pirates",
+      "locator": "Product 39121. Works With, Shipshape and gallery, file 39121_6.jpg",
+      "supports": "Leapster Explorer compatibility, shape matching for Bucky, dotted outlines and the shape choices in the spyglass scene.",
+      "topics": {
+        "en": "A sail for Jake’s ship",
+        "ru": "Парус для корабля Джейка",
+        "es": "Una vela para el barco de Jake",
+        "pt-BR": "Uma vela para o navio de Jake",
+        "fr": "Une voile pour le bateau de Jake",
+        "de": "Ein Segel für Jakes Schiff",
+        "ja": "ジェイクの船の帆",
+        "zh-CN": "杰克的海盗船帆",
+        "ar": "شراع لسفينة جيك",
+        "he": "מפרש לספינה של ג׳ייק"
+      }
+    },
+    {
+      "url": "https://github.com/microsoft/pxt-arcade/blob/0642e6159d3fdb652fb1465a0aff73c5b8188578/docs/tutorials/chase-the-pizza.md",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Microsoft",
+      "title": "Chase the Pizza",
+      "locator": "MakeCode Arcade tutorial, steps 9–13 at revision 0642e61",
+      "supports": "The tutorial asks the player to notice repeated scoring, then adds a random position and three-second countdown to the overlap event.",
+      "topics": {
+        "en": "One point for a pizza",
+        "ru": "Одно очко за пиццу",
+        "es": "Un punto por la pizza",
+        "pt-BR": "Um ponto pela pizza",
+        "fr": "Un point pour la pizza",
+        "de": "Ein Punkt für die Pizza",
+        "ja": "ピザで1点",
+        "zh-CN": "吃一块比萨得一分",
+        "ar": "نقطة مقابل البيتزا",
+        "he": "נקודה על הפיצה"
+      }
+    }
+  ]
+}

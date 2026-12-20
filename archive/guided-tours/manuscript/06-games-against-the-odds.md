@@ -2,35 +2,40 @@
 
 Editorial manuscript • 2026-12-11 • EN/RU canonical copy. See ../README.md for source, media and gameplay rules.
 
-## 31 — Учитель не должен узнать / Don't let the teacher find out
+## 31 — Учитель не должен узнать / Don’t let the teacher find out
 **Route:** casio-fx9860g → casio-fx9860g → casio-prizm → nspire → psion3 → makecode
 
-### 1. casio-fx9860g — Машина для математики / A machine for mathematics
-Графический калькулятор умеет строить линии, вычислять координаты и хранить программы. Для автора игры это уже набор полезных инструментов. Идея спрятать маленький игровой мир в учебном приборе возникает почти сама собой.
-A graphing calculator can draw lines, calculate coordinates and store programs. For a game author, these are already useful tools. The idea of putting a little game world into an educational instrument almost suggests itself.
+### 1. casio-fx9860g — Исчезающая точка / Make a dot disappear
+Попробуем нарисовать на Casio fx-9860GII простейший мультфильм. Команда PxlOn 7,12 зажигает точку в седьмой строке, в двенадцатом столбце. Поставьте те же числа после PxlOff, и точка погаснет. А теперь дайте команду PxlOn 7,13. Точка сдвинулась на один шаг вправо.
+On a Casio fx-9860GII, try a little exercise in animation. PxlOn 7,12 lights up a dot in row 7, column 12. Put the same numbers after PxlOff and it vanishes. Now bring it back with PxlOn 7,13. You’ve just moved a dot one step to the right.
+**Evidence:** tour-31:1
 
-### 2. casio-fx9860g — Программирование становится увлечением / Programming becomes a hobby
-На Casio fx-9860G пользователи могли устанавливать дополнительные программы и создавать собственные. Задачи графического редактора или лабиринта неожиданно требуют тех же навыков, что и работа с координатами. Игра становится практикой программирования.
-Casio fx-9860G users could install additional programs and create their own. A graphics editor or maze calls for some of the same skills as working with coordinates. A game becomes programming practice.
+### 2. casio-fx9860g — Семнадцать за крота / Seventeen for a mole
+Для калькулятора можно было собрать на компьютере приложение из кода на языке Си. А свою игру про кротов Ясу написал на Casio Basic. Девяти норкам на экране соответствуют клавиши от 1 до 9. Чем дольше ловишь крота, тем дороже обходится поимка. По умолчанию на каждого дают 20. Потратили всего 3? Ваша прибыль — 17.
+You could compile an add-in from C on a computer. Yasu wrote his mole game in Casio Basic. Nine holes on the screen match keys 1 to 9. The longer a mole waits for a whack, the more it costs to catch. At the default rate of 20 per mole, a quick hit costing 3 earns you 17.
 **Play:** an authorized local fx-9860G game; distinguish BASIC programs and native add-ins.
+**Evidence:** casio-fx9860g:12 casio-fx9860g:6
 
-### 3. casio-prizm — Цвет в формулах / Colour among the equations
-Семейство Prizm добавило цветную графику к привычной идее графического калькулятора. Цвет помогал различать объекты и создавать более выразительные сцены. Но управление оставалось калькуляторным, не консольным.
-The Prizm family added colour graphics to the familiar graphing calculator idea. Colour helped distinguish objects and create more expressive scenes. Controls remained those of a calculator rather than a game console.
+### 3. casio-prizm — Красный луч / A red beam
+Как одним лазером попасть сразу в несколько мишеней? В игре Laser Logic есть зеркала, чтобы повернуть луч, и делители, чтобы пустить его в двух направлениях. В каждой из 60 головоломок задано, сколько мишеней надо поразить. Сначала игра была чёрно-белой. В марте 2025 года автор под именем Calamari подарил владельцам цветной модели fx-CG50 красный лазер.
+How can a single laser hit several targets at once? In Laser Logic you have mirrors to change the beam’s direction and splitters to send it two ways. Each of the 60 puzzles specifies how many targets to hit. The monochrome game came first. In March 2025 Calamari gave players on the colour fx-CG50 a red laser.
+**Evidence:** casio-prizm:14 casio-prizm:16
 
-### 4. nspire — Документ, в котором живёт игра / A document that contains a game
-TI-Nspire поддерживает документы и программируемые элементы. Некоторые авторы создают игры внутри формата документа, используя Lua. Внешне файл может принадлежать учебной среде, хотя его содержимое — настоящий игровой проект.
-TI-Nspire supports documents and programmable elements. Some authors create games inside the document format using Lua. A file may look like part of an educational environment while containing a genuine game project.
+### 4. nspire — Где покормить змейку / Where to feed a snake
+В документе TI-Nspire может лежать программа на языке Lua. Винсент Штранц, автор игры Classical Snake, решал такую задачу. Куда положить еду? Выберем наугад один из 30 столбцов и одну из 17 строк. Получается 510 возможных мест. Если в этой клетке уже лежит кусочек змейки, придётся бросить жребий ещё раз.
+A TI-Nspire document can hold a program in Lua. For his game Classical Snake, Vincent Stranz had to find a place to put the food. Pick one of 30 columns and one of 17 rows at random. That makes 510 possible spots. If a bit of the snake is sitting there, draw again.
 **Play:** a legally obtained TI-Nspire Lua game such as a matching colour falling-block title; compare its interface with Casio.
+**Evidence:** nspire:9 tour-31:2
 
-### 5. psion3 — Программа как самостоятельный предмет / A program as a thing of its own
-Psion тоже позволяла владельцам создавать игры на устройстве, не предназначенном прежде всего для них. Здесь полезно увидеть общую культуру карманного программирования. Тот, кто раньше только играл, мог стать автором.
-Psion also let owners create games on a device not primarily designed for them. Here we can see a shared culture of pocket programming. Someone who previously only played could become an author.
+### 5. psion3 — Сколько стоит кот? / How much is a cat worth?
+В ноябре 1991 года в бюллетене пользователей Psion напечатали программу Майка О’Ригана для подсчёта очков в «Скрэббле». Её можно было набрать на самом Series 3 на языке OPL. Английское слово CAT, «кот», даёт пять очков. Удваивается цена буквы C? Наберите CCAT, получится восемь. А если удваивается всё слово, наберите CAT2. Получите десять.
+In November 1991 a Psion users’ newsletter printed Mike O’Regan’s Scrabble scorer. You could type it into the Series 3 in OPL. Try the English word CAT. Five points. Double letter score on the C? Enter CCAT for eight. If the whole word scores double instead, CAT2 gives you ten.
+**Evidence:** psion3:1 psion3:4
 
-### 6. makecode — От тайного увлечения к учебному проекту / From a private hobby to a learning project
-MakeCode Arcade открыто использует создание игр как способ учиться программированию. То, что когда-то было неожиданным применением калькулятора, становится самостоятельной образовательной практикой. Урок — не об обходе правил школы, а о любопытстве к устройству.
-MakeCode Arcade openly uses game creation to teach programming. What was once an unexpected use of a calculator becomes an educational activity in its own right. The lesson is curiosity about a device, not evading school rules.
-**Additional sources:** https://www.ticalc.org/pub/nspire/lua/games/ ; https://arcade.makecode.com/
+### 6. makecode — Задание учителя / The teacher set this one
+На уроке программирования в Microsoft MakeCode Arcade проведите персонажа по всем четырём углам экрана и запишите координаты. Пора разбиться на пары. Один из вас прячет героя за краем экрана. Второй нажимает A, чтобы узнать его координаты. Вернуть беглеца можно с помощью всего двух направлений. Выберите одно по вертикали и одно по горизонтали.
+In Microsoft’s MakeCode Arcade lesson, take a character to all four corners of the screen and note the coordinates. Now work in pairs. One of you moves the character just out of sight. The other presses A to read its position and must bring it back using just two directions, one vertical and one horizontal.
+**Evidence:** tour-31:3
 
 ## 32 — Приключения внутри словаря / Adventures inside a dictionary
 **Route:** bbk → wqx → wqx → bbk → lavax (unresolved) → wqx
@@ -65,31 +70,37 @@ A dictionary owner could create or discover a game without buying another device
 ## 33 — Играя, учись / Learning through play
 **Route:** leapster → vsmile → didj → explorer → makecode → pewpew
 
-### 1. leapster — Игра как часть обучения / Play as part of learning
-Leapster предлагала детям портативное устройство, где обучение и развлечения существовали вместе. Прикосновение стилусом позволяло отвечать прямо на экране. Образовательное содержание становилось частью действий игрока.
-Leapster offered children a portable device where learning and entertainment coexisted. Touch with a stylus allowed answers directly on the display. Educational content became part of the player's actions.
+### 1. leapster — Два верных ответа / Two correct answers
+На какое бревно прыгнуть кролику? Откроем на пятой странице инструкцию к Leapster 2005 года. На рисунке четвёртый уровень игры Rabbit River Math. Над рекой написано «3 × 5 =». Сколько получится? На брёвнах внизу ответ встречается дважды. Одна пятнашка слева от кролика, другая справа. Остаётся выбрать направление кнопками со стрелками.
+Which log should the rabbit jump to? Look at the picture on page five of LeapFrog’s 2005 Leapster guide. It’s the fourth level of Rabbit River Math. Three times five appears above the river. On the logs below, the answer appears twice. There’s a 15 to the left and another to the right. Use the arrow buttons to steer.
 **Play:** a locally available matching Leapster educational game; note how it presents feedback.
+**Evidence:** leapster:10
 
-### 2. vsmile — Знакомый герой объясняет правило / A familiar character explains a rule
-VTech V.Smile использовала игры и персонажей для знакомства детей с учебными задачами. Портативные варианты переносили такой опыт в дорогу. Удобство интерфейса здесь особенно важно: ребёнок должен понимать задачу без постоянной помощи взрослого.
-VTech V.Smile used games and characters to introduce children to learning tasks. Portable versions brought that experience on the move. Interface clarity matters particularly here: a child should understand the task without continual adult assistance.
+### 2. vsmile — Паровозы набирают скорость / Counting engines at speed
+На V.Smile Cyber Pocket от VTech паровозик Томас и его друзья предлагают поработать на станции. В игре Count the Engines нужно нажимать ENTER каждый раз, когда мимо проходит паровоз. Потом можно посмотреть повтор и проверить, не сбились ли вы со счёта. А что изменится, если повысить сложность? Паровозы поедут быстрее.
+On VTech’s V.Smile Cyber Pocket, Thomas and his friends have a job for you at the station. In the game Count the Engines, press ENTER each time an engine goes by. Watch the replay to check your count. What changes when you choose the harder level? The engines go faster.
+**Evidence:** vsmile:7
 
-### 3. didj — Учебное содержание внутри приключения / Learning inside an adventure
-LeapFrog Didj обращалась к детям, которым уже интересны более привычные игровые жанры. Учебные задачи могли быть встроены в прохождение. Такой подход интересен вопросом баланса между собственно игрой и учебной частью.
-LeapFrog Didj addressed children interested in more familiar game genres. Learning tasks could be incorporated into progression. This raises an interesting question about the balance between the game and educational content.
+### 3. didj — Дроби и астероиды / Fractions and asteroids
+В игре Star Wars: The Clone Wars для приставки Didj двенадцать уровней. Тут можно помахать световым мечом и даже провести истребитель сквозь поле астероидов. Время от времени, чтобы пройти дальше, приходится останавливаться и решать задачки, например на дроби или по геометрии. Обозревателю Гарольду Голдбергу задачи понравились. А вот сохранять игру ему хотелось бы почаще.
+On the Didj, Star Wars: The Clone Wars put maths problems between bouts of action. Across twelve levels you could swing a lightsaber and even pilot a starfighter through an asteroid field. To move on you sometimes had to stop for fractions or geometry. Reviewer Harold Goldberg liked the puzzles. He wished the game let him save more often.
+**Evidence:** didj:1 tour-33:1
 
-### 4. explorer — Продолжение традиции / Continuing the tradition
-Leapster Explorer развивала идею электронного учебного устройства с собственным игровым каталогом. Как и в обычных консолях, для истории важны конкретные издания и отличия поколений. Образовательная марка не обозначает одну универсальную систему.
-Leapster Explorer developed the idea of an electronic learning device with its own game catalogue. As with ordinary consoles, specific editions and differences between generations matter. An educational brand does not identify one universal system.
+### 4. explorer — Парус в подзорной трубе / A sail in the spyglass
+Взгляните в подзорную трубу на картинке из каталога LeapFrog. Это игра Jake and the Never Land Pirates для Leapster Explorer. Полосатый парус уже на месте. Над ним пунктиром обведены две фигуры. Справа на выбор синий прямоугольник, оранжевый треугольник и трапеция. Чтобы подготовить корабль к гонке, найдите деталь с четырьмя сторонами. Верхняя должна быть короче нижней.
+Look through the spyglass in LeapFrog’s picture for Jake and the Never Land Pirates, a game for the Leapster Explorer. The striped sail is in place. Above it are two dotted outlines. On the right you have a blue rectangle, an orange triangle and a trapezoid. To get the ship ready for the race, find a piece with four sides, the top shorter than the bottom.
 **Play:** a matching local Explorer title; compare the feedback with Leapster or Didj.
+**Evidence:** tour-33:2
 
-### 5. makecode — Создать правила самому / Creating the rules yourself
-MakeCode Arcade предлагает учиться уже не только внутри готовой игры, но и через её создание. Блоки, код и мгновенная проверка результата связывают действие с причиной. Игрок может стать автором собственного правила.
-MakeCode Arcade offers learning not merely within a finished game but through making one. Blocks, code and immediate feedback connect actions with causes. A player can become the author of a rule.
+### 5. makecode — Сколько очков за одну пиццу? / Too many points for one pizza
+Теперь задача для автора игры. На уроке Chase the Pizza в MakeCode Arcade от Microsoft вы собираете игру из блоков. Как только ваш герой касается пиццы, вы получаете очко. На одиннадцатом шаге обнаруживается, что счёт растёт, пока персонаж стоит на пицце. Что бы вы изменили? В следующем блоке авторы урока переносят пиццу в случайное место.
+Now you decide when to award a point. In Microsoft’s Chase the Pizza lesson for MakeCode Arcade, you build a game with blocks. Your character touches the pizza and you score one point. At step eleven the score keeps rising as long as your character stays on the pizza. What would you change? The next block sends the pizza to a random spot.
+**Evidence:** tour-33:3
 
-### 6. pewpew — Понять машину через маленькую игру / Understanding a machine through a tiny game
-PewPew помогает увидеть, что программа состоит из простых шагов: прочитать ввод, изменить состояние и зажечь нужные точки. Маленькое устройство делает эту связь наглядной. Игра может учить не только предмету, но и тому, как работают сами игры.
-PewPew makes it possible to see a program as simple steps: read input, change state and illuminate the right dots. A tiny device makes that connection visible. Games can teach not only a subject but how games themselves work.
+### 6. pewpew — Почему вместо семёрки шестёрка? / Why does seven become six?
+Пронумеруем восемь столбцов на экране PewPew от нуля до семи. В немецком уроке программирования мячик сначала занимает одну точку. Увеличим его до квадратика два на два. Теперь в программе вместо семёрки нужна шестёрка. Когда левый край мяча попадает в столбец номер шесть, правый уже в столбце номер семь. Пора отскакивать.
+Number the eight columns of the PewPew display from zero to seven. In the German programming lesson, a bouncing ball starts as one dot. Enlarge it to a square two dots across and the program changes a seven to a six. Here’s why. When the left side reaches column six, the right side is already in column seven. Time to bounce.
+**Evidence:** pewpew:1 pewpew:2 pewpew:14
 
 ## 34 — Сделай свою консоль / Make your own console
 **Route:** gamebuino → arduboy → pokitto → espboy → makecode → picopad, picosystem, gamebuino-meta

@@ -75,32 +75,38 @@ Let’s end with a little music. On the Sidekick, Kick Drum let you make a beat 
 ## 27 — Большие приключения на маленьких экранах / Big adventures on small screens
 **Route:** java-me → doja → wqx → bbk → n-gage → symbian
 
-### 1. java-me — Мир из маленьких квадратов / A world made of little squares
-Карманная RPG может построить деревню из повторяющихся плиток, а приключение — из коротких диалогов и сражений. Ограниченные ресурсы не мешают создать ощущение путешествия. Игрок достраивает мир в воображении.
-A pocket RPG can construct a village from repeating tiles and an adventure from short conversations and battles. Limited resources do not prevent a sense of travel. The player completes the world in their imagination.
+### 1. java-me — Чего не видно на карте / A dot won’t tell you everything
+Начнём с Dawnstar из серии The Elder Scrolls Travels. В версии для Java нажмите звёздочку, чтобы вместо маленькой карты увидеть весь этаж подземелья. Красные точки обозначают врагов. А кто предал город? В самой большой версии, например для Nokia 3650, это один из четырёх ваших наставников. Сравнивайте их ответы. У предателя вам, возможно, ещё придётся учиться.
+Start with Dawnstar in the Elder Scrolls Travels series. In the Java version, press the star key to switch from a little map to the whole dungeon floor. Red dots mark enemies. But who’s betraying the town? In the largest version, available on phones such as the Nokia 3650, it’s one of your four teachers. Compare their answers. You might still need a lesson from the traitor.
 **Play:** an imported Java ME RPG, such as a verified mobile edition of The Elder Scrolls Travels: Dawnstar; observe the map and interface.
+**Evidence:** tour-27:1 tour-27:2
 
-### 2. doja — Приключения по расписанию телефона / Adventures on a telephone's schedule
-Японские операторские платформы привлекали издателей уже знакомых игровых серий и новых авторов. Приключение могло быть самостоятельной мобильной игрой, адаптацией или частью сервиса. Важно не смешивать эти разные формы.
-Japanese carrier platforms attracted publishers of established game series and new creators. An adventure might be an independent mobile game, an adaptation or part of a service. These different forms should not be confused.
+### 2. doja — Какое королевство в коробке? / Which kingdom comes with the phone?
+В Японии поклонники Dragon Quest уже могли через i-mode заглянуть в казино или собрать коллекцию чудовищ. В 2004 году у оператора NTT DoCoMo можно было получить с телефоном целое приключение. На N900i вас ждала первая Dragon Quest. Пора вернуть мир в Алефгард. А тем, кто выбрал P900i, досталась Final Fantasy.
+In Japan, fans of Dragon Quest could already visit the casino or collect monsters on i-mode. In 2004 NTT DoCoMo put a whole adventure in the box. Buy an N900i and the first Dragon Quest was there, ready for you to restore peace to Alefgard. Pick the P900i and you got Final Fantasy instead.
+**Evidence:** tour-27:3 tour-27:4 doja:9
 
-### 3. wqx — Герои из электронного словаря / Heroes from an electronic dictionary
-Wenquxing NC1020 — особенно неожиданный дом для RPG. Golden Heroes демонстрирует, что игровой жанр не обязан жить в специальной приставке. Диалоги и пошаговые действия прекрасно работают и на скромном дисплее.
-Wenquxing NC1020 is an especially unexpected home for RPGs. Golden Heroes demonstrates that a genre need not live on a dedicated console. Dialogue and turn-based actions work well on a modest display.
+### 3. wqx — Дом в Пинъане / A home in Ping’an
+Перенесёмся в Китай и раскроем словарь Wenquxing. В игре «Инсюн таньшо» можно было прогуляться по городку Пинъань, заговорить с жителем или вызвать его на поединок. Добрые и злые поступки меняли ход приключения. В золотом издании, в которое играли на NC1020, появились причины задержаться. Здесь можно было ковать оружие, обзавестись домом и даже пожениться.
+Cross over to China and open a Wenquxing electronic dictionary. In Yingxiong Tanshuo you could walk through the town of Ping’an, talk to a resident or challenge one to a duel. Good and bad deeds changed your path. Golden Heroes, the edition played on the NC1020, added other reasons to stay. You could forge weapons, set up house and even marry.
 **Play:** Golden Heroes on the matching platform if imported.
+**Evidence:** wqx:2 wqx:3
 
-### 4. bbk — Приключение рядом с учебником / An adventure beside a textbook
-Словари BBK также получили собственные программы и игры. В маленьком устройстве, которое человек носил для учёбы, появлялось пространство для фантазии. История таких проектов часто сохранилась в архивах энтузиастов.
-BBK dictionaries also acquired software and games of their own. A small device carried for study gained space for imagination. The history of such projects often survives through enthusiast archives.
+### 4. bbk — Что вы пропустили? / What did you miss?
+На словаре BBK в игре «Фумо цзи» Лю Цинфэн спускается с горы Саньциншань по поручению учителя. События главной истории идут в заданном порядке. А чтобы найти побочные сюжеты, придётся исследовать окрестности и решать головоломки. Один из авторов, Наньфан Сяогуй, полагал, что большинство игроков даже за несколько прохождений откроют далеко не всё.
+On a BBK dictionary the adventure Fu Mo Ji sends Liu Qingfeng down from Mount Sanqing on his master’s errand. There’s a clear path through the main story. The side stories take some exploring and puzzle solving to uncover. Nanfang Xiaogui, one of the authors, reckoned most people could play through several times and still miss some.
+**Evidence:** bbk:1 bbk:5
 
-### 5. n-gage — Ролевая игра становится похожей на консольную / An RPG takes on a console-like form
-На N-Gage некоторые авторы использовали более сложную графику и длительные кампании. Но маленький экран по-прежнему требовал читаемых меню и понятных целей. Размер игрового мира не обязан совпадать с размером устройства.
-On N-Gage some authors used more elaborate graphics and longer campaigns. A small screen still required legible menus and clear objectives. The size of a game world need not match the size of its device.
+### 5. n-gage — Куда делись два уровня? / Two levels left behind
+Возвращаемся к серии The Elder Scrolls Travels, теперь на N-Gage. Задания для трёхмерного приключения Shadowkey придумывал Грег Горден. Два небольших бонусных уровня пришлось убрать, несколько заданий сократить. Кое-где стало меньше чудовищ и предметов. Зато, по воспоминаниям Гордена, в игру попали все заклинания и все герои сюжета.
+Back to The Elder Scrolls Travels, this time on the N-Gage. Greg Gorden designed the quests in the 3D adventure Shadowkey. Two small bonus levels had to go. Some quests got shorter. In a few places the team thinned out the monsters and items. But Gorden remembered keeping every spell and every character in the story.
 **Play:** a matching locally owned edition of The Elder Scrolls Travels: Shadowkey, if available.
+**Evidence:** tour-27:5 tour-27:6
 
-### 6. symbian — Что остаётся неизменным / What remains unchanged
-Symbian позволяла создавать более сложные нативные программы. Но суть карманного приключения всё та же: игрок принимает решения, возвращается к истории и постепенно узнаёт мир. Прогресс измеряется не только числом пикселей.
-Symbian enabled more elaborate native applications. The essence of a pocket adventure remains the same: players make choices, return to a story and gradually discover a world. Progress is not measured only in pixels.
+### 6. symbian — Загляните через десять лет / Come back in ten years
+Сетевую игру TibiaME в компании CipSoft начали разрабатывать на телефонах с Java и чёрно-белым экраном. А 12 мая 2003 года она вышла на телефонах с Symbian. Игроки могли вместе исследовать острова. К десятилетию игры CipSoft объявила о десяти днях боёв с боссами. Чудовищам обещали дать имена сотрудников компании.
+CipSoft began work on the online adventure TibiaME on Java phones with black-and-white screens. It went live on 12 May 2003 on Symbian phones. Players could explore islands together. By the tenth birthday the people behind the game had found a way to join them. CipSoft announced ten days of boss battles with monsters named after its staff.
+**Evidence:** tour-27:7 tour-27:8
 
 ## 28 — Всего пять минут / Just five minutes
 **Route:** gamewatch → tamagotchi → java-me → palm-os → adobe-flash → playdate

@@ -3935,18 +3935,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Мир из маленьких квадратов",
-              "narration": "Карманная RPG может построить деревню из повторяющихся плиток, а приключение — из коротких диалогов и сражений. Ограниченные ресурсы не мешают создать ощущение путешествия. Игрок достраивает мир в воображении."
+              "title": "Чего не видно на карте",
+              "narration": "Начнём с Dawnstar из серии The Elder Scrolls Travels. В версии для Java нажмите звёздочку, чтобы вместо маленькой карты увидеть весь этаж подземелья. Красные точки обозначают врагов. А кто предал город? В самой большой версии, например для Nokia 3650, это один из четырёх ваших наставников. Сравнивайте их ответы. У предателя вам, возможно, ещё придётся учиться."
             },
             "en": {
-              "title": "A world made of little squares",
-              "narration": "A pocket RPG can construct a village from repeating tiles and an adventure from short conversations and battles. Limited resources do not prevent a sense of travel. The player completes the world in their imagination."
+              "title": "A dot won’t tell you everything",
+              "narration": "Start with Dawnstar in the Elder Scrolls Travels series. In the Java version, press the star key to switch from a little map to the whole dungeon floor. Red dots mark enemies. But who’s betraying the town? In the largest version, available on phones such as the Nokia 3650, it’s one of your four teachers. Compare their answers. You might still need a lesson from the traitor."
             }
           },
           "playPromptEditorial": [
             "an imported Java ME RPG, such as a verified mobile edition of The Elder Scrolls Travels: Dawnstar; observe the map and interface."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-27:1",
+            "tour-27:2"
+          ]
         },
         {
           "id": "27-02",
@@ -3955,16 +3959,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Приключения по расписанию телефона",
-              "narration": "Японские операторские платформы привлекали издателей уже знакомых игровых серий и новых авторов. Приключение могло быть самостоятельной мобильной игрой, адаптацией или частью сервиса. Важно не смешивать эти разные формы."
+              "title": "Какое королевство в коробке?",
+              "narration": "В Японии поклонники Dragon Quest уже могли через i-mode заглянуть в казино или собрать коллекцию чудовищ. В 2004 году у оператора NTT DoCoMo можно было получить с телефоном целое приключение. На N900i вас ждала первая Dragon Quest. Пора вернуть мир в Алефгард. А тем, кто выбрал P900i, досталась Final Fantasy."
             },
             "en": {
-              "title": "Adventures on a telephone's schedule",
-              "narration": "Japanese carrier platforms attracted publishers of established game series and new creators. An adventure might be an independent mobile game, an adaptation or part of a service. These different forms should not be confused."
+              "title": "Which kingdom comes with the phone?",
+              "narration": "In Japan, fans of Dragon Quest could already visit the casino or collect monsters on i-mode. In 2004 NTT DoCoMo put a whole adventure in the box. Buy an N900i and the first Dragon Quest was there, ready for you to restore peace to Alefgard. Pick the P900i and you got Final Fantasy instead."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-27:3",
+            "tour-27:4",
+            "doja:9"
+          ]
         },
         {
           "id": "27-03",
@@ -3973,18 +3982,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Герои из электронного словаря",
-              "narration": "Wenquxing NC1020 — особенно неожиданный дом для RPG. Golden Heroes демонстрирует, что игровой жанр не обязан жить в специальной приставке. Диалоги и пошаговые действия прекрасно работают и на скромном дисплее."
+              "title": "Дом в Пинъане",
+              "narration": "Перенесёмся в Китай и раскроем словарь Wenquxing. В игре «Инсюн таньшо» можно было прогуляться по городку Пинъань, заговорить с жителем или вызвать его на поединок. Добрые и злые поступки меняли ход приключения. В золотом издании, в которое играли на NC1020, появились причины задержаться. Здесь можно было ковать оружие, обзавестись домом и даже пожениться."
             },
             "en": {
-              "title": "Heroes from an electronic dictionary",
-              "narration": "Wenquxing NC1020 is an especially unexpected home for RPGs. Golden Heroes demonstrates that a genre need not live on a dedicated console. Dialogue and turn-based actions work well on a modest display."
+              "title": "A home in Ping’an",
+              "narration": "Cross over to China and open a Wenquxing electronic dictionary. In Yingxiong Tanshuo you could walk through the town of Ping’an, talk to a resident or challenge one to a duel. Good and bad deeds changed your path. Golden Heroes, the edition played on the NC1020, added other reasons to stay. You could forge weapons, set up house and even marry."
             }
           },
           "playPromptEditorial": [
             "Golden Heroes on the matching platform if imported."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "wqx:2",
+            "wqx:3"
+          ]
         },
         {
           "id": "27-04",
@@ -3993,16 +4006,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Приключение рядом с учебником",
-              "narration": "Словари BBK также получили собственные программы и игры. В маленьком устройстве, которое человек носил для учёбы, появлялось пространство для фантазии. История таких проектов часто сохранилась в архивах энтузиастов."
+              "title": "Что вы пропустили?",
+              "narration": "На словаре BBK в игре «Фумо цзи» Лю Цинфэн спускается с горы Саньциншань по поручению учителя. События главной истории идут в заданном порядке. А чтобы найти побочные сюжеты, придётся исследовать окрестности и решать головоломки. Один из авторов, Наньфан Сяогуй, полагал, что большинство игроков даже за несколько прохождений откроют далеко не всё."
             },
             "en": {
-              "title": "An adventure beside a textbook",
-              "narration": "BBK dictionaries also acquired software and games of their own. A small device carried for study gained space for imagination. The history of such projects often survives through enthusiast archives."
+              "title": "What did you miss?",
+              "narration": "On a BBK dictionary the adventure Fu Mo Ji sends Liu Qingfeng down from Mount Sanqing on his master’s errand. There’s a clear path through the main story. The side stories take some exploring and puzzle solving to uncover. Nanfang Xiaogui, one of the authors, reckoned most people could play through several times and still miss some."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "bbk:1",
+            "bbk:5"
+          ]
         },
         {
           "id": "27-05",
@@ -4011,18 +4028,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Ролевая игра становится похожей на консольную",
-              "narration": "На N-Gage некоторые авторы использовали более сложную графику и длительные кампании. Но маленький экран по-прежнему требовал читаемых меню и понятных целей. Размер игрового мира не обязан совпадать с размером устройства."
+              "title": "Куда делись два уровня?",
+              "narration": "Возвращаемся к серии The Elder Scrolls Travels, теперь на N-Gage. Задания для трёхмерного приключения Shadowkey придумывал Грег Горден. Два небольших бонусных уровня пришлось убрать, несколько заданий сократить. Кое-где стало меньше чудовищ и предметов. Зато, по воспоминаниям Гордена, в игру попали все заклинания и все герои сюжета."
             },
             "en": {
-              "title": "An RPG takes on a console-like form",
-              "narration": "On N-Gage some authors used more elaborate graphics and longer campaigns. A small screen still required legible menus and clear objectives. The size of a game world need not match the size of its device."
+              "title": "Two levels left behind",
+              "narration": "Back to The Elder Scrolls Travels, this time on the N-Gage. Greg Gorden designed the quests in the 3D adventure Shadowkey. Two small bonus levels had to go. Some quests got shorter. In a few places the team thinned out the monsters and items. But Gorden remembered keeping every spell and every character in the story."
             }
           },
           "playPromptEditorial": [
             "a matching locally owned edition of The Elder Scrolls Travels: Shadowkey, if available."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-27:5",
+            "tour-27:6"
+          ]
         },
         {
           "id": "27-06",
@@ -4031,16 +4052,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Что остаётся неизменным",
-              "narration": "Symbian позволяла создавать более сложные нативные программы. Но суть карманного приключения всё та же: игрок принимает решения, возвращается к истории и постепенно узнаёт мир. Прогресс измеряется не только числом пикселей."
+              "title": "Загляните через десять лет",
+              "narration": "Сетевую игру TibiaME в компании CipSoft начали разрабатывать на телефонах с Java и чёрно-белым экраном. А 12 мая 2003 года она вышла на телефонах с Symbian. Игроки могли вместе исследовать острова. К десятилетию игры CipSoft объявила о десяти днях боёв с боссами. Чудовищам обещали дать имена сотрудников компании."
             },
             "en": {
-              "title": "What remains unchanged",
-              "narration": "Symbian enabled more elaborate native applications. The essence of a pocket adventure remains the same: players make choices, return to a story and gradually discover a world. Progress is not measured only in pixels."
+              "title": "Come back in ten years",
+              "narration": "CipSoft began work on the online adventure TibiaME on Java phones with black-and-white screens. It went live on 12 May 2003 on Symbian phones. Players could explore islands together. By the tenth birthday the people behind the game had found a way to join them. CipSoft announced ten days of boss battles with monsters named after its staff."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-27:7",
+            "tour-27:8"
+          ]
         }
       ]
     },
@@ -4491,7 +4516,7 @@
       "group": "06-games-against-the-odds",
       "title": {
         "ru": "Учитель не должен узнать",
-        "en": "Don't let the teacher find out"
+        "en": "Don’t let the teacher find out"
       },
       "manuscript": "archive/guided-tours/manuscript/06-games-against-the-odds.md",
       "stops": [
@@ -4502,16 +4527,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Машина для математики",
-              "narration": "Графический калькулятор умеет строить линии, вычислять координаты и хранить программы. Для автора игры это уже набор полезных инструментов. Идея спрятать маленький игровой мир в учебном приборе возникает почти сама собой."
+              "title": "Исчезающая точка",
+              "narration": "Попробуем нарисовать на Casio fx-9860GII простейший мультфильм. Команда PxlOn 7,12 зажигает точку в седьмой строке, в двенадцатом столбце. Поставьте те же числа после PxlOff, и точка погаснет. А теперь дайте команду PxlOn 7,13. Точка сдвинулась на один шаг вправо."
             },
             "en": {
-              "title": "A machine for mathematics",
-              "narration": "A graphing calculator can draw lines, calculate coordinates and store programs. For a game author, these are already useful tools. The idea of putting a little game world into an educational instrument almost suggests itself."
+              "title": "Make a dot disappear",
+              "narration": "On a Casio fx-9860GII, try a little exercise in animation. PxlOn 7,12 lights up a dot in row 7, column 12. Put the same numbers after PxlOff and it vanishes. Now bring it back with PxlOn 7,13. You’ve just moved a dot one step to the right."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-31:1"
+          ]
         },
         {
           "id": "31-02",
@@ -4520,18 +4548,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Программирование становится увлечением",
-              "narration": "На Casio fx-9860G пользователи могли устанавливать дополнительные программы и создавать собственные. Задачи графического редактора или лабиринта неожиданно требуют тех же навыков, что и работа с координатами. Игра становится практикой программирования."
+              "title": "Семнадцать за крота",
+              "narration": "Для калькулятора можно было собрать на компьютере приложение из кода на языке Си. А свою игру про кротов Ясу написал на Casio Basic. Девяти норкам на экране соответствуют клавиши от 1 до 9. Чем дольше ловишь крота, тем дороже обходится поимка. По умолчанию на каждого дают 20. Потратили всего 3? Ваша прибыль — 17."
             },
             "en": {
-              "title": "Programming becomes a hobby",
-              "narration": "Casio fx-9860G users could install additional programs and create their own. A graphics editor or maze calls for some of the same skills as working with coordinates. A game becomes programming practice."
+              "title": "Seventeen for a mole",
+              "narration": "You could compile an add-in from C on a computer. Yasu wrote his mole game in Casio Basic. Nine holes on the screen match keys 1 to 9. The longer a mole waits for a whack, the more it costs to catch. At the default rate of 20 per mole, a quick hit costing 3 earns you 17."
             }
           },
           "playPromptEditorial": [
             "an authorized local fx-9860G game; distinguish BASIC programs and native add-ins."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "casio-fx9860g:12",
+            "casio-fx9860g:6"
+          ]
         },
         {
           "id": "31-03",
@@ -4540,16 +4572,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Цвет в формулах",
-              "narration": "Семейство Prizm добавило цветную графику к привычной идее графического калькулятора. Цвет помогал различать объекты и создавать более выразительные сцены. Но управление оставалось калькуляторным, не консольным."
+              "title": "Красный луч",
+              "narration": "Как одним лазером попасть сразу в несколько мишеней? В игре Laser Logic есть зеркала, чтобы повернуть луч, и делители, чтобы пустить его в двух направлениях. В каждой из 60 головоломок задано, сколько мишеней надо поразить. Сначала игра была чёрно-белой. В марте 2025 года автор под именем Calamari подарил владельцам цветной модели fx-CG50 красный лазер."
             },
             "en": {
-              "title": "Colour among the equations",
-              "narration": "The Prizm family added colour graphics to the familiar graphing calculator idea. Colour helped distinguish objects and create more expressive scenes. Controls remained those of a calculator rather than a game console."
+              "title": "A red beam",
+              "narration": "How can a single laser hit several targets at once? In Laser Logic you have mirrors to change the beam’s direction and splitters to send it two ways. Each of the 60 puzzles specifies how many targets to hit. The monochrome game came first. In March 2025 Calamari gave players on the colour fx-CG50 a red laser."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "casio-prizm:14",
+            "casio-prizm:16"
+          ]
         },
         {
           "id": "31-04",
@@ -4558,18 +4594,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Документ, в котором живёт игра",
-              "narration": "TI-Nspire поддерживает документы и программируемые элементы. Некоторые авторы создают игры внутри формата документа, используя Lua. Внешне файл может принадлежать учебной среде, хотя его содержимое — настоящий игровой проект."
+              "title": "Где покормить змейку",
+              "narration": "В документе TI-Nspire может лежать программа на языке Lua. Винсент Штранц, автор игры Classical Snake, решал такую задачу. Куда положить еду? Выберем наугад один из 30 столбцов и одну из 17 строк. Получается 510 возможных мест. Если в этой клетке уже лежит кусочек змейки, придётся бросить жребий ещё раз."
             },
             "en": {
-              "title": "A document that contains a game",
-              "narration": "TI-Nspire supports documents and programmable elements. Some authors create games inside the document format using Lua. A file may look like part of an educational environment while containing a genuine game project."
+              "title": "Where to feed a snake",
+              "narration": "A TI-Nspire document can hold a program in Lua. For his game Classical Snake, Vincent Stranz had to find a place to put the food. Pick one of 30 columns and one of 17 rows at random. That makes 510 possible spots. If a bit of the snake is sitting there, draw again."
             }
           },
           "playPromptEditorial": [
             "a legally obtained TI-Nspire Lua game such as a matching colour falling-block title; compare its interface with Casio."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "nspire:9",
+            "tour-31:2"
+          ]
         },
         {
           "id": "31-05",
@@ -4578,16 +4618,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Программа как самостоятельный предмет",
-              "narration": "Psion тоже позволяла владельцам создавать игры на устройстве, не предназначенном прежде всего для них. Здесь полезно увидеть общую культуру карманного программирования. Тот, кто раньше только играл, мог стать автором."
+              "title": "Сколько стоит кот?",
+              "narration": "В ноябре 1991 года в бюллетене пользователей Psion напечатали программу Майка О’Ригана для подсчёта очков в «Скрэббле». Её можно было набрать на самом Series 3 на языке OPL. Английское слово CAT, «кот», даёт пять очков. Удваивается цена буквы C? Наберите CCAT, получится восемь. А если удваивается всё слово, наберите CAT2. Получите десять."
             },
             "en": {
-              "title": "A program as a thing of its own",
-              "narration": "Psion also let owners create games on a device not primarily designed for them. Here we can see a shared culture of pocket programming. Someone who previously only played could become an author."
+              "title": "How much is a cat worth?",
+              "narration": "In November 1991 a Psion users’ newsletter printed Mike O’Regan’s Scrabble scorer. You could type it into the Series 3 in OPL. Try the English word CAT. Five points. Double letter score on the C? Enter CCAT for eight. If the whole word scores double instead, CAT2 gives you ten."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "psion3:1",
+            "psion3:4"
+          ]
         },
         {
           "id": "31-06",
@@ -4596,17 +4640,18 @@
           ],
           "copy": {
             "ru": {
-              "title": "От тайного увлечения к учебному проекту",
-              "narration": "MakeCode Arcade открыто использует создание игр как способ учиться программированию. То, что когда-то было неожиданным применением калькулятора, становится самостоятельной образовательной практикой. Урок — не об обходе правил школы, а о любопытстве к устройству."
+              "title": "Задание учителя",
+              "narration": "На уроке программирования в Microsoft MakeCode Arcade проведите персонажа по всем четырём углам экрана и запишите координаты. Пора разбиться на пары. Один из вас прячет героя за краем экрана. Второй нажимает A, чтобы узнать его координаты. Вернуть беглеца можно с помощью всего двух направлений. Выберите одно по вертикали и одно по горизонтали."
             },
             "en": {
-              "title": "From a private hobby to a learning project",
-              "narration": "MakeCode Arcade openly uses game creation to teach programming. What was once an unexpected use of a calculator becomes an educational activity in its own right. The lesson is curiosity about a device, not evading school rules."
+              "title": "The teacher set this one",
+              "narration": "In Microsoft’s MakeCode Arcade lesson, take a character to all four corners of the screen and note the coordinates. Now work in pairs. One of you moves the character just out of sight. The other presses A to read its position and must bring it back using just two directions, one vertical and one horizontal."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional sources:** https://www.ticalc.org/pub/nspire/lua/games/ ; https://arcade.makecode.com/"
+          "editorialNotes": [],
+          "citations": [
+            "tour-31:3"
           ]
         }
       ]
@@ -4753,18 +4798,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Игра как часть обучения",
-              "narration": "Leapster предлагала детям портативное устройство, где обучение и развлечения существовали вместе. Прикосновение стилусом позволяло отвечать прямо на экране. Образовательное содержание становилось частью действий игрока."
+              "title": "Два верных ответа",
+              "narration": "На какое бревно прыгнуть кролику? Откроем на пятой странице инструкцию к Leapster 2005 года. На рисунке четвёртый уровень игры Rabbit River Math. Над рекой написано «3 × 5 =». Сколько получится? На брёвнах внизу ответ встречается дважды. Одна пятнашка слева от кролика, другая справа. Остаётся выбрать направление кнопками со стрелками."
             },
             "en": {
-              "title": "Play as part of learning",
-              "narration": "Leapster offered children a portable device where learning and entertainment coexisted. Touch with a stylus allowed answers directly on the display. Educational content became part of the player's actions."
+              "title": "Two correct answers",
+              "narration": "Which log should the rabbit jump to? Look at the picture on page five of LeapFrog’s 2005 Leapster guide. It’s the fourth level of Rabbit River Math. Three times five appears above the river. On the logs below, the answer appears twice. There’s a 15 to the left and another to the right. Use the arrow buttons to steer."
             }
           },
           "playPromptEditorial": [
             "a locally available matching Leapster educational game; note how it presents feedback."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "leapster:10"
+          ]
         },
         {
           "id": "33-02",
@@ -4773,16 +4821,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Знакомый герой объясняет правило",
-              "narration": "VTech V.Smile использовала игры и персонажей для знакомства детей с учебными задачами. Портативные варианты переносили такой опыт в дорогу. Удобство интерфейса здесь особенно важно: ребёнок должен понимать задачу без постоянной помощи взрослого."
+              "title": "Паровозы набирают скорость",
+              "narration": "На V.Smile Cyber Pocket от VTech паровозик Томас и его друзья предлагают поработать на станции. В игре Count the Engines нужно нажимать ENTER каждый раз, когда мимо проходит паровоз. Потом можно посмотреть повтор и проверить, не сбились ли вы со счёта. А что изменится, если повысить сложность? Паровозы поедут быстрее."
             },
             "en": {
-              "title": "A familiar character explains a rule",
-              "narration": "VTech V.Smile used games and characters to introduce children to learning tasks. Portable versions brought that experience on the move. Interface clarity matters particularly here: a child should understand the task without continual adult assistance."
+              "title": "Counting engines at speed",
+              "narration": "On VTech’s V.Smile Cyber Pocket, Thomas and his friends have a job for you at the station. In the game Count the Engines, press ENTER each time an engine goes by. Watch the replay to check your count. What changes when you choose the harder level? The engines go faster."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "vsmile:7"
+          ]
         },
         {
           "id": "33-03",
@@ -4791,16 +4842,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Учебное содержание внутри приключения",
-              "narration": "LeapFrog Didj обращалась к детям, которым уже интересны более привычные игровые жанры. Учебные задачи могли быть встроены в прохождение. Такой подход интересен вопросом баланса между собственно игрой и учебной частью."
+              "title": "Дроби и астероиды",
+              "narration": "В игре Star Wars: The Clone Wars для приставки Didj двенадцать уровней. Тут можно помахать световым мечом и даже провести истребитель сквозь поле астероидов. Время от времени, чтобы пройти дальше, приходится останавливаться и решать задачки, например на дроби или по геометрии. Обозревателю Гарольду Голдбергу задачи понравились. А вот сохранять игру ему хотелось бы почаще."
             },
             "en": {
-              "title": "Learning inside an adventure",
-              "narration": "LeapFrog Didj addressed children interested in more familiar game genres. Learning tasks could be incorporated into progression. This raises an interesting question about the balance between the game and educational content."
+              "title": "Fractions and asteroids",
+              "narration": "On the Didj, Star Wars: The Clone Wars put maths problems between bouts of action. Across twelve levels you could swing a lightsaber and even pilot a starfighter through an asteroid field. To move on you sometimes had to stop for fractions or geometry. Reviewer Harold Goldberg liked the puzzles. He wished the game let him save more often."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "didj:1",
+            "tour-33:1"
+          ]
         },
         {
           "id": "33-04",
@@ -4809,18 +4864,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Продолжение традиции",
-              "narration": "Leapster Explorer развивала идею электронного учебного устройства с собственным игровым каталогом. Как и в обычных консолях, для истории важны конкретные издания и отличия поколений. Образовательная марка не обозначает одну универсальную систему."
+              "title": "Парус в подзорной трубе",
+              "narration": "Взгляните в подзорную трубу на картинке из каталога LeapFrog. Это игра Jake and the Never Land Pirates для Leapster Explorer. Полосатый парус уже на месте. Над ним пунктиром обведены две фигуры. Справа на выбор синий прямоугольник, оранжевый треугольник и трапеция. Чтобы подготовить корабль к гонке, найдите деталь с четырьмя сторонами. Верхняя должна быть короче нижней."
             },
             "en": {
-              "title": "Continuing the tradition",
-              "narration": "Leapster Explorer developed the idea of an electronic learning device with its own game catalogue. As with ordinary consoles, specific editions and differences between generations matter. An educational brand does not identify one universal system."
+              "title": "A sail in the spyglass",
+              "narration": "Look through the spyglass in LeapFrog’s picture for Jake and the Never Land Pirates, a game for the Leapster Explorer. The striped sail is in place. Above it are two dotted outlines. On the right you have a blue rectangle, an orange triangle and a trapezoid. To get the ship ready for the race, find a piece with four sides, the top shorter than the bottom."
             }
           },
           "playPromptEditorial": [
             "a matching local Explorer title; compare the feedback with Leapster or Didj."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-33:2"
+          ]
         },
         {
           "id": "33-05",
@@ -4829,16 +4887,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Создать правила самому",
-              "narration": "MakeCode Arcade предлагает учиться уже не только внутри готовой игры, но и через её создание. Блоки, код и мгновенная проверка результата связывают действие с причиной. Игрок может стать автором собственного правила."
+              "title": "Сколько очков за одну пиццу?",
+              "narration": "Теперь задача для автора игры. На уроке Chase the Pizza в MakeCode Arcade от Microsoft вы собираете игру из блоков. Как только ваш герой касается пиццы, вы получаете очко. На одиннадцатом шаге обнаруживается, что счёт растёт, пока персонаж стоит на пицце. Что бы вы изменили? В следующем блоке авторы урока переносят пиццу в случайное место."
             },
             "en": {
-              "title": "Creating the rules yourself",
-              "narration": "MakeCode Arcade offers learning not merely within a finished game but through making one. Blocks, code and immediate feedback connect actions with causes. A player can become the author of a rule."
+              "title": "Too many points for one pizza",
+              "narration": "Now you decide when to award a point. In Microsoft’s Chase the Pizza lesson for MakeCode Arcade, you build a game with blocks. Your character touches the pizza and you score one point. At step eleven the score keeps rising as long as your character stays on the pizza. What would you change? The next block sends the pizza to a random spot."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-33:3"
+          ]
         },
         {
           "id": "33-06",
@@ -4847,16 +4908,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Понять машину через маленькую игру",
-              "narration": "PewPew помогает увидеть, что программа состоит из простых шагов: прочитать ввод, изменить состояние и зажечь нужные точки. Маленькое устройство делает эту связь наглядной. Игра может учить не только предмету, но и тому, как работают сами игры."
+              "title": "Почему вместо семёрки шестёрка?",
+              "narration": "Пронумеруем восемь столбцов на экране PewPew от нуля до семи. В немецком уроке программирования мячик сначала занимает одну точку. Увеличим его до квадратика два на два. Теперь в программе вместо семёрки нужна шестёрка. Когда левый край мяча попадает в столбец номер шесть, правый уже в столбце номер семь. Пора отскакивать."
             },
             "en": {
-              "title": "Understanding a machine through a tiny game",
-              "narration": "PewPew makes it possible to see a program as simple steps: read input, change state and illuminate the right dots. A tiny device makes that connection visible. Games can teach not only a subject but how games themselves work."
+              "title": "Why does seven become six?",
+              "narration": "Number the eight columns of the PewPew display from zero to seven. In the German programming lesson, a bouncing ball starts as one dot. Enlarge it to a square two dots across and the program changes a seven to a six. Here’s why. When the left side reaches column six, the right side is already in column seven. Time to bounce."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "pewpew:1",
+            "pewpew:2",
+            "pewpew:14"
+          ]
         }
       ]
     },

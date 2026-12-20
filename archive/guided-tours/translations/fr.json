@@ -32,11 +32,11 @@
     "tour-24": "Un jeu, dix machines",
     "tour-25": "Acheter des jeux avant l’App Store",
     "tour-26": "On joue en Bluetooth ?",
-    "tour-27": "De grandes aventures sur de petits écrans",
+    "tour-27": "Grandes aventures sur petits écrans",
     "tour-28": "Juste cinq minutes",
     "tour-29": "Un compagnon de poche",
     "tour-30": "Mondes numériques disparus",
-    "tour-31": "Pourvu que le prof ne voie rien",
+    "tour-31": "Pourvu que le prof ne l’apprenne pas",
     "tour-32": "Aventures dans un dictionnaire",
     "tour-33": "Apprendre en jouant",
     "tour-34": "Fabriquez votre console",
@@ -669,28 +669,28 @@
       "narration": "Finissons en musique. Sur le téléphone Sidekick, Kick Drum permettait de composer un rythme sur six pistes et de l’envoyer à un ami par courriel. Il pouvait le modifier et le renvoyer. Quand T-Mobile a annoncé que le service de données de Danger cesserait après le 31 mai 2011, l’opérateur a proposé un outil pour exporter contacts, photos et notes. Pour écouter ce que les deux amis ont composé ensemble, mieux vaut garder les deux enregistrements avec l’application."
     },
     "27-01": {
-      "title": "Un monde fait de petits carrés",
-      "narration": "Un RPG de poche peut construire un village à partir de tuiles répétitives et une aventure à partir de conversations et de batailles courtes. Les ressources limitées n'empêchent pas un sens du voyage, le joueur complète le monde dans son imagination."
+      "title": "Ce que la carte ne dit pas",
+      "narration": "Commençons par Dawnstar, dans la série The Elder Scrolls Travels. Sur Java, appuyez sur l’astérisque pour passer de la petite carte au plan de tout l’étage du donjon. Les points rouges signalent les ennemis. Mais qui trahit la ville ? Dans la version la plus étoffée, sur le Nokia 3650 par exemple, c’est un de vos quatre maîtres. Comparez leurs réponses. Le traître a peut-être encore des choses à vous apprendre."
     },
     "27-02": {
-      "title": "Aventures sur un agenda téléphonique",
-      "narration": "Les plateformes japonaises ont attiré des éditeurs de séries de jeux établies et de nouveaux créateurs. Une aventure peut être un jeu mobile indépendant, une adaptation ou une partie d’un service, ces différentes formes ne doivent pas être confondues."
+      "title": "Quel royaume dans la boîte ?",
+      "narration": "Au Japon, les amateurs de Dragon Quest pouvaient déjà aller au casino ou collectionner les monstres sur i-mode. En 2004, l’opérateur NTT DoCoMo proposait une aventure entière avec le téléphone. Le premier Dragon Quest vous attendait sur le N900i. À vous de rétablir la paix en Alefgard. En choisissant le P900i, vous repartiez avec Final Fantasy."
     },
     "27-03": {
-      "title": "Héros d'un dictionnaire électronique",
-      "narration": "La Wenquxing NC1020 est une maison particulièrement inattendue pour les RPG. Golden Heroes démontre qu'un genre n'a pas besoin de vivre sur une console dédiée.Les dialogues et les actions tour par tour fonctionnent bien sur un écran modeste."
+      "title": "Une maison à Ping’an",
+      "narration": "Passons en Chine et ouvrons un dictionnaire électronique Wenquxing. Dans Yingxiong Tanshuo, on pouvait arpenter Ping’an, parler à un habitant ou le provoquer en duel. Bonnes et mauvaises actions influaient sur la suite. Golden Heroes, l’édition à laquelle on jouait sur le NC1020, ajoutait des raisons de rester. On pouvait forger des armes, avoir sa maison et même se marier."
     },
     "27-04": {
-      "title": "Une aventure à côté d'un manuel",
-      "narration": "Les dictionnaires BBK ont également acquis des logiciels et des jeux propres. Un petit appareil transporté pour l'étude a gagné de l'espace pour l'imagination.L'histoire de tels projets survive souvent à travers les archives des passionnés."
+      "title": "Qu’avez-vous manqué ?",
+      "narration": "Dans Fu Mo Ji, sur les dictionnaires BBK, Liu Qingfeng descend du mont Sanqing en mission pour son maître. L’intrigue principale suit un ordre précis. Pour découvrir les histoires secondaires, il faut explorer et résoudre des énigmes. Selon Nanfang Xiaogui, l’un des auteurs, la plupart des joueurs risquaient d’en manquer même après avoir terminé le jeu plusieurs fois."
     },
     "27-05": {
-      "title": "Un RPG prend une forme de console",
-      "narration": "Sur N-Gage, certains auteurs ont utilisé des graphismes plus élaborés et des campagnes plus longues, mais un petit écran nécessitait toujours des menus lisibles et des objectifs clairs. La taille d'un monde de jeu ne doit pas nécessairement correspondre à la taille de son appareil."
+      "title": "Deux niveaux en moins",
+      "narration": "Retrouvons la série The Elder Scrolls Travels sur N-Gage. Greg Gorden a conçu les quêtes de Shadowkey, une aventure en trois dimensions. L’équipe a dû supprimer deux petits niveaux bonus et raccourcir certaines quêtes. Par endroits, elle a réduit le nombre de monstres et d’objets. Gorden se souvenait d’avoir conservé tous les sorts et tous les personnages de l’histoire."
     },
     "27-06": {
-      "title": "Ce qui reste inchangé",
-      "narration": "Symbian a permis de développer des applications natives plus élaborées. L'essence d'une aventure de poche reste la même : les joueurs font des choix, reviennent à une histoire et découvrent progressivement un monde.La progression n'est pas seulement mesurée en pixels."
+      "title": "Revenez dans dix ans",
+      "narration": "CipSoft a commencé à développer son jeu de rôle en ligne TibiaME sur des téléphones Java à écran noir et blanc. Il a ouvert le 12 mai 2003 sur des téléphones sous Symbian. On pouvait explorer des îles ensemble. Pour les dix ans du jeu, CipSoft a annoncé dix jours de combats contre des boss. Les monstres porteraient le nom de ses employés."
     },
     "28-01": {
       "title": "Quand le dernier Junior disparaît",
@@ -765,28 +765,28 @@
       "narration": "Le micrologiciel 2.0 de la GP2X comprenait une démo de la version commerciale de Vektar, un jeu de tir. Où trouver la version gratuite ? Ouvrez le fil de discussion intitulé Vektar 0.9 et passez à la troisième page. C’est là que Dzz, le développeur, a annoncé la version 1.0. Un fichier nommé vektar.cfg placé à côté du jeu permettait de modifier les commandes. Un joueur du nom de scorpio a passé plus de temps à les régler qu’à jouer."
     },
     "31-01": {
-      "title": "Une machine pour les mathématiques",
-      "narration": "Une calculatrice graphique peut dessiner des lignes, calculer des coordonnées et stocker des programmes. Pour un auteur de jeu, ce sont déjà des outils utiles.L'idée de mettre un petit monde de jeu dans un instrument éducatif se suggère presque."
+      "title": "Faire disparaître un point",
+      "narration": "Essayez de créer une petite animation sur la Casio fx-9860GII. La commande PxlOn 7,12 allume un point à la ligne 7, colonne 12. Mettez les mêmes nombres après PxlOff et il s’éteindra. Tapez maintenant PxlOn 7,13. Vous venez de déplacer un point d’un cran vers la droite."
     },
     "31-02": {
-      "title": "La programmation devient un passe-temps",
-      "narration": "Les utilisateurs du Casio fx-9860G pouvaient installer des programmes supplémentaires et créer leurs propres programmes. Un éditeur graphique ou un labyrinthe nécessite les mêmes compétences que le travail avec des coordonnées."
+      "title": "Dix-sept pour une taupe",
+      "narration": "Sur ordinateur, on pouvait compiler une application pour la calculatrice à partir de code en C. Yasu a écrit son jeu des taupes en Casio Basic. Les touches de 1 à 9 correspondent aux neuf trous à l’écran. Plus vous tardez à frapper la taupe, plus elle vous coûte cher. Avec le budget par défaut de 20 par taupe, si vous dépensez 3, il vous reste 17."
     },
     "31-03": {
-      "title": "Couleur parmi les équations",
-      "narration": "La famille Prizm a ajouté des graphismes en couleur à l'idée familière de calculatrice graphique. La couleur a aidé à distinguer les objets et à créer des scènes plus expressives.Les commandes sont restées celles d'une calculatrice plutôt que d'une console de jeu."
+      "title": "Un rayon rouge",
+      "narration": "Comment atteindre plusieurs cibles à la fois avec un seul laser ? Dans Laser Logic, vous avez des miroirs pour dévier le faisceau et des séparateurs pour l’envoyer dans deux directions. Chacune des 60 énigmes indique combien de cibles il faut toucher. Le jeu était d’abord en noir et blanc. En mars 2025, Calamari a offert un laser rouge aux joueurs sur Graph 90+E, modèle français de la famille fx-CG50."
     },
     "31-04": {
-      "title": "Un document qui contient un jeu",
-      "narration": "TI-Nspire prend en charge les documents et les éléments programmables. Certains auteurs créent des jeux dans le format de document en utilisant Lua. Un fichier peut ressembler à une partie d'un environnement éducatif tout en contenant un véritable projet de jeu."
+      "title": "Où nourrir le serpent ?",
+      "narration": "Un document TI-Nspire peut contenir un programme en Lua. Pour son jeu Classical Snake, Vincent Stranz a dû trouver où déposer la nourriture. Tirez au sort une des 30 colonnes et une des 17 lignes. Cela fait 510 emplacements possibles. Si une partie du serpent occupe déjà la case, recommencez le tirage."
     },
     "31-05": {
-      "title": "Un programme comme une chose à part entière",
-      "narration": "Psion permet également aux propriétaires de créer des jeux sur un appareil qui n’est pas conçu pour eux. Ici, nous pouvons voir une culture partagée de la programmation de poche, quelqu’un qui auparavant ne jouait qu’aux jeux pouvait devenir un auteur."
+      "title": "Combien vaut un chat ?",
+      "narration": "En novembre 1991, un bulletin d’utilisateurs de Psion a publié le programme de Mike O’Regan pour compter les points au Scrabble. On pouvait saisir le code en OPL sur le Series 3. En anglais, CAT, « chat », vaut cinq points. Le C est sur une case lettre compte double ? Tapez CCAT pour obtenir huit points. Si le mot entier compte double, CAT2 vous en donnera dix."
     },
     "31-06": {
-      "title": "D’un passe-temps privé à un projet d’apprentissage",
-      "narration": "MakeCode Arcade utilise ouvertement la création de jeux pour enseigner la programmation. Ce qui était autrefois une utilisation inattendue d'une calculatrice devient une activité éducative à part entière.La leçon est la curiosité sur un appareil, pas l'évasion des règles scolaires."
+      "title": "C’est le prof qui le demande",
+      "narration": "Dans une leçon de Microsoft MakeCode Arcade, conduisez un personnage aux quatre coins de l’écran et notez les coordonnées. À présent, mettez-vous par deux. L’un fait tout juste sortir le personnage de l’écran. L’autre appuie sur A pour connaître sa position et doit le ramener en utilisant seulement deux directions, une verticale et une horizontale."
     },
     "32-01": {
       "title": "Quelque chose déjà dans le cartable",
@@ -813,28 +813,28 @@
       "narration": "Un possesseur de dictionnaire pourrait créer ou découvrir un jeu sans acheter un autre appareil, ce qui est particulièrement précieux pour un musée : la culture du jeu de poche se développe partout où les gens ont accès à des objets programmables, et pas seulement là où le marché des consoles l’attend."
     },
     "33-01": {
-      "title": "Le jeu dans le cadre de l’apprentissage",
-      "narration": "Leapster offrait aux enfants un appareil portable où apprentissage et divertissement coexistaient. Le toucher avec un stylet permettait de répondre directement sur l'écran, le contenu éducatif devenait partie intégrante des actions du joueur."
+      "title": "Deux bonnes réponses",
+      "narration": "Sur quel rondin le lapin doit-il sauter ? Ouvrez le guide de la Leapster de 2005 à la page cinq. L’illustration montre le quatrième niveau de Rabbit River Math. Au-dessus de la rivière, on lit « 3 × 5 = ». La réponse figure deux fois sur les rondins du bas. Il y a un 15 à gauche et un autre à droite. Servez-vous des flèches pour diriger le lapin."
     },
     "33-02": {
-      "title": "Un personnage familier explique une règle",
-      "narration": "VTech V.Smile utilise des jeux et des personnages pour introduire les enfants aux tâches d’apprentissage, et les versions portables apportent cette expérience en déplacement. La clarté de l’interface est particulièrement importante ici : un enfant doit comprendre la tâche sans l’aide continue d’un adulte."
+      "title": "Les locomotives accélèrent",
+      "narration": "Sur la V.Smile Cyber Pocket de VTech, Thomas et ses amis ont du travail pour vous à la gare. Dans Count the Engines, appuyez sur ENTER chaque fois qu’une locomotive passe. Regardez ensuite la scène une deuxième fois pour vérifier votre compte. Et si vous choisissez le niveau difficile ? Les locomotives passent plus vite."
     },
     "33-03": {
-      "title": "Apprendre à l'intérieur d'une aventure",
-      "narration": "LeapFrog Didj s’adressait aux enfants intéressés par des genres de jeux plus familiers. Les tâches d’apprentissage pouvaient être intégrées dans la progression, ce qui soulève une question intéressante sur l’équilibre entre le jeu et le contenu éducatif."
+      "title": "Fractions et astéroïdes",
+      "narration": "Au fil des douze niveaux de Star Wars: The Clone Wars sur Didj, on pouvait manier le sabre laser et même piloter un chasseur dans un champ d’astéroïdes. Pour progresser, il fallait parfois s’arrêter et résoudre un problème de fractions ou de géométrie. Dans son test, Harold Goldberg a apprécié les exercices. Il aurait aimé pouvoir sauvegarder sa partie plus souvent."
     },
     "33-04": {
-      "title": "Poursuivre la tradition",
-      "narration": "Leapster Explorer a développé l'idée d'un appareil électronique d'apprentissage avec son propre catalogue de jeux. Comme pour les consoles ordinaires, les éditions spécifiques et les différences entre les générations sont importantes. Une marque éducative n'identifie pas un système universel."
+      "title": "Une voile à la longue-vue",
+      "narration": "Regardez à travers la longue-vue sur l’image de Jake and the Never Land Pirates, un jeu pour Leapster Explorer du catalogue de LeapFrog. La voile rayée est en place. Au-dessus, deux contours en pointillés. À droite, un rectangle bleu, un triangle orange et un trapèze. Pour préparer le bateau à la course, trouvez une pièce à quatre côtés, plus courte en haut qu’en bas."
     },
     "33-05": {
-      "title": "Créer les règles vous-même",
-      "narration": "MakeCode Arcade offre un apprentissage non seulement dans un jeu fini, mais en en créant un. Les blocs, le code et le retour immédiat relient les actions aux causes.Un joueur peut devenir l'auteur d'une règle."
+      "title": "Trop de points pour une pizza",
+      "narration": "À vous de décider quand accorder un point. Dans la leçon Chase the Pizza de MakeCode Arcade, chez Microsoft, vous assemblez un jeu avec des blocs. Votre personnage touche la pizza et gagne un point. À l’étape onze, le score continue à monter tant que le personnage reste sur la pizza. Que changeriez-vous ? Le bloc suivant déplace la pizza au hasard."
     },
     "33-06": {
-      "title": "Comprendre une machine à travers un petit jeu",
-      "narration": "PewPew permet de voir un programme comme des étapes simples: lire l'entrée, changer l'état et éclairer les bons points. Un petit appareil rend cette connexion visible.Les jeux peuvent enseigner non seulement un sujet, mais comment les jeux eux-mêmes fonctionnent."
+      "title": "Pourquoi remplacer le sept par un six ?",
+      "narration": "Numérotez les huit colonnes de l’écran du PewPew de zéro à sept. Dans le tutoriel de programmation en allemand, la balle rebondissante tient d’abord dans un point. Agrandissez-la en un carré de deux points sur deux. Dans le programme, le sept devient un six. Quand le bord gauche arrive à la colonne six, le bord droit est déjà à la colonne sept. Il est temps de rebondir."
     },
     "34-01": {
       "title": "Une feuille à carreaux",

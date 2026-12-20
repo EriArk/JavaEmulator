@@ -201,3 +201,7 @@ Compared five accounts across languages. A web preview of the T300 ran on the pu
 ## 2026-12-20 · 12:55 UTC · The 45 distributed games
 
 The 45 real packages on 22 shelves match their respective catalogue SHA-256 digests. All 90 frame records and 63 source assignments are accounted for. The last set distinguishes the actual numeric bindings, win conditions and screen rules of eight phone games and verifies the gesture and merge handlers in the Tizen 2048 package against TizenTeam’s source. All 450 localized descriptions are staged off the signed catalogue. A field comparison found no change to edition identifiers, package URLs, sizes, credits, licences, genres, media, firmware or app update offers.
+
+## 2026-12-20 · 12:57 UTC · Two versions of a kingdom and two uses for a calculator
+
+Follow the mystery in Dawnstar, compare the N900i and P900i adventures, visit a town on a Chinese dictionary and meet bosses named for CipSoft staff. Calculator stops invite a reader to run a three-line graphic experiment or work out how a BASIC game prices a mole. School handhelds lead from two possible answers on the printed page to a MakeCode scoring bug. Source links and translated narration for eighteen stops checked and integrated.

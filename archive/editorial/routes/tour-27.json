@@ -1,0 +1,243 @@
+{
+  "id": "tour-27",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "27-01": {
+      "sources": [
+        "tour-27:1",
+        "tour-27:2"
+      ],
+      "supports": "Dawnstar’s map and the star key. The traitor plot belongs to the largest version. The Nokia 3650 is an example from the manual, not the Java ME exhibit’s 6230."
+    },
+    "27-02": {
+      "sources": [
+        "tour-27:3",
+        "tour-27:4",
+        "doja:9"
+      ],
+      "supports": "NTT DoCoMo’s separate February 2004 announcements. The N900i with Dragon Quest and the P900i with Final Fantasy are later models. Ito describes the early diversions and Alefgard."
+    },
+    "27-03": {
+      "sources": [
+        "wqx:2",
+        "wqx:3"
+      ],
+      "supports": "Original Yingxiong Tanshuo morality and interactions in Ping’an. The Gold edition added smithing, a home and marriage. MrFang identifies this edition on an NC1020. No assertion that every version supported a linked game."
+    },
+    "27-04": {
+      "sources": [
+        "bbk:1",
+        "bbk:5"
+      ],
+      "supports": "Liu Qingfeng, the master’s errand and a linear main story. In section 4 of the developer interview, Nanfang Xiaogui on the chance of still missing optional stories on repeat play."
+    },
+    "27-05": {
+      "sources": [
+        "tour-27:5",
+        "tour-27:6"
+      ],
+      "supports": "Shadowkey is the 3D N-Gage adventure. Greg Gorden’s account of what his team left out, shortened and managed to keep. The numbers cover cuts, not the total levels."
+    },
+    "27-06": {
+      "sources": [
+        "tour-27:7",
+        "tour-27:8"
+      ],
+      "supports": "CipSoft’s retrospective on early Java development versus initial Symbian release and exploration of islands. Tenth anniversary announcement, ten days of boss fights. No implication that original Symbian binaries still connect."
+    }
+  },
+  "thread": "Retain the title. Ask how much of an adventure would fit by following a problem at a time, from discovering a traitor to saving whole characters when the designers had to cut levels. Two distinct Elder Scrolls Travels games enclose a detour through Japan and China.",
+  "limits": [
+    "Dates for Dawnstar are from the publisher’s archived advertising and manual, not a release date. Versions differ by handset. The Shadowkey interview has no publication date in its text. Avoid Nokia’s early multiplayer count and forecasts. Anniversary events are announced plans, not claims of results observed in-game."
+  ],
+  "references": [
+    {
+      "url": "https://web.archive.org/web/20031009024442/http://www.vir2l.com/v6/game-dawnstar.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2003",
+      "by": "Vir2L Studios",
+      "title": "The Elder Scrolls Travels: Dawnstar",
+      "locator": "Java & Brew, the governor’s assignment and features by handset, preserved 9 October 2003",
+      "supports": "The publisher advertised Java and BREW versions, a first-person game under threat from glacier tribes and different content by model.",
+      "topics": {
+        "en": "Dawnstar on different phones",
+        "ru": "Dawnstar на разных телефонах",
+        "es": "Dawnstar según el teléfono",
+        "pt-BR": "Dawnstar em diferentes celulares",
+        "fr": "Dawnstar selon le téléphone",
+        "de": "Dawnstar auf verschiedenen Handys",
+        "ja": "機種別のDawnstar",
+        "zh-CN": "不同手机上的Dawnstar",
+        "ar": "نسخ دونستار على الهواتف",
+        "he": "גרסאות דונסטאר לטלפונים שונים"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20041215194230/http://www.elderscrolls.com/games/dawnstar_htp.htm",
+      "type": "manual",
+      "language": "en",
+      "date": "2004",
+      "by": "Bethesda Softworks",
+      "title": "The Elder Scrolls: Dawnstar — How To Play",
+      "locator": "Introduction, Maps, Trainers and Traitor. Archived 15 December 2004",
+      "supports": "Red dots for foes and blue for treasure or points of interest, star key for map modes. The four trainers, one traitor and the size restriction including Nokia 3650 and 7650 examples.",
+      "topics": {
+        "en": "Four trainers in Dawnstar",
+        "ru": "Четыре наставника в Dawnstar",
+        "es": "Cuatro maestros en Dawnstar",
+        "pt-BR": "Quatro mestres em Dawnstar",
+        "fr": "Quatre maîtres à Dawnstar",
+        "de": "Vier Lehrmeister in Dawnstar",
+        "ja": "Dawnstarの4人の師匠",
+        "zh-CN": "Dawnstar里的四位导师",
+        "ar": "أربعة مدرّبين في دونستار",
+        "he": "ארבעה מדריכים בדונסטאר"
+      }
+    },
+    {
+      "url": "https://www.docomo.ne.jp/info/news_release/page/20040219a.html",
+      "type": "primary",
+      "language": "ja",
+      "date": "2004-02-19",
+      "by": "NTTドコモ",
+      "title": "ＦＯＭＡ「Ｎ９００ｉ」を発売",
+      "locator": "Item 3",
+      "supports": "Full Dragon Quest port preinstalled on the N900i. Distinct from the earlier NEC 503i and the P900i.",
+      "topics": {
+        "en": "Dragon Quest on the N900i",
+        "ru": "Dragon Quest на N900i",
+        "es": "Dragon Quest en el N900i",
+        "pt-BR": "Dragon Quest no N900i",
+        "fr": "Dragon Quest sur le N900i",
+        "de": "Dragon Quest auf dem N900i",
+        "ja": "N900iのドラゴンクエスト",
+        "zh-CN": "N900i上的《勇者斗恶龙》",
+        "ar": "دراغون كويست على هاتف N900i",
+        "he": "דרגון קווסט על N900i"
+      }
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/review/17968.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2004-03-09",
+      "by": "伊藤大地 / ケータイ Watch",
+      "title": "年末年始短期集中連載「ケータイJavaゲームで遊ぼう!!」 第3回：NTTドコモ/iアプリ",
+      "locator": "ついにドラクエのフルバージョンがケータイに！ and FOMA N900i",
+      "supports": "Earlier casino and monster collection diversions, full first game on the FOMA 900i series and mission to restore peace to Alefgard. Mentions both preinstalled games.",
+      "topics": {
+        "en": "The road back to Alefgard",
+        "ru": "Возвращение в Алефгард",
+        "es": "Regreso a Alefgard",
+        "pt-BR": "De volta a Alefgard",
+        "fr": "Retour en Alefgard",
+        "de": "Zurück nach Alefgard",
+        "ja": "再びアレフガルドへ",
+        "zh-CN": "重返阿雷夫加尔德",
+        "ar": "العودة إلى ألفغارد",
+        "he": "בחזרה לאלףגארד"
+      }
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2004/05/03/1847046/0/en/the-elder-scrolls-travels-shadowkey-tm-comes-to-the-n-gage-platform.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2004-05-03",
+      "by": "Nokia",
+      "title": "The Elder Scrolls Travels: Shadowkey Comes To The N-Gage Platform",
+      "locator": "Espoo announcement and Todd Howard’s comment",
+      "supports": "Nokia and Vir2L’s N-Gage game, temples and caverns in a first-person 3D campaign. Preview, not a list of final features.",
+      "topics": {
+        "en": "Shadowkey for N-Gage",
+        "ru": "Shadowkey для N-Gage",
+        "es": "Shadowkey para N-Gage",
+        "pt-BR": "Shadowkey para N-Gage",
+        "fr": "Shadowkey sur N-Gage",
+        "de": "Shadowkey fürs N-Gage",
+        "ja": "N-GageのShadowkey",
+        "zh-CN": "N-Gage版Shadowkey",
+        "ar": "شادوكي لجهاز N-Gage",
+        "he": "שאדוקי ל־N-Gage"
+      }
+    },
+    {
+      "url": "https://www.elderscrolls.net/docs/shadowkey_interview_eng.php",
+      "type": "interview",
+      "language": "en",
+      "date": null,
+      "by": "The Elder Scrolls.net / Greg Gorden",
+      "title": "ESN interview with Greg Gorden, Shadowkey designer",
+      "locator": "Second through fourth questions on his work, cuts and the technology",
+      "supports": "Design of quests, levels, monsters and spells, two small bonus levels cut, shortened quests, story characters and all spells retained in his account.",
+      "topics": {
+        "en": "What Gorden kept in Shadowkey",
+        "ru": "Что Горден сохранил в Shadowkey",
+        "es": "Lo que Gorden conservó en Shadowkey",
+        "pt-BR": "O que Gorden manteve em Shadowkey",
+        "fr": "Ce que Gorden a gardé dans Shadowkey",
+        "de": "Was Gorden in Shadowkey behielt",
+        "ja": "ゴーデンがShadowkeyに残したもの",
+        "zh-CN": "戈登在Shadowkey里保留了什么",
+        "ar": "ما أبقاه غوردن في شادوكي",
+        "he": "מה השאיר גורדן בשאדוקי"
+      }
+    },
+    {
+      "url": "https://www.cipsoft.com/de/presse/pressemitteilungen/302-tibiame-wird-20",
+      "type": "primary",
+      "language": "de",
+      "date": "2023-05-12",
+      "by": "CipSoft",
+      "title": "Mobiles Spielen, bevor es Apps gab: TibiaME wird 20",
+      "locator": "Opening two paragraphs and final paragraph on the anniversary island",
+      "supports": "Early development on monochrome Java phones. Official online launch with T-Mobile on Symbian on 12 May 2003 and exploring islands together.",
+      "topics": {
+        "en": "From Java to Symbian with TibiaME",
+        "ru": "Путь TibiaME от Java до Symbian",
+        "es": "TibiaME de Java a Symbian",
+        "pt-BR": "TibiaME do Java ao Symbian",
+        "fr": "TibiaME de Java à Symbian",
+        "de": "TibiaME von Java bis Symbian",
+        "ja": "TibiaMEがJavaからSymbianへ",
+        "zh-CN": "TibiaME从Java到塞班",
+        "ar": "رحلة تيبيا إم إي من جافا إلى سيمبيان",
+        "he": "הדרך של TibiaME מג׳אווה לסימביאן"
+      }
+    },
+    {
+      "url": "https://www.cipsoft.com/en/33-tibiame-celebrates-10th-anniversary",
+      "type": "primary",
+      "language": "en",
+      "date": "2013-05-13",
+      "by": "CipSoft",
+      "title": "TibiaME celebrates 10th anniversary",
+      "locator": "Launch month and planned events",
+      "supports": "Ten days of boss battles announced in which monsters would be named after employees.",
+      "topics": {
+        "en": "The bosses at TibiaME’s tenth birthday",
+        "ru": "Боссы на десятилетии TibiaME",
+        "es": "Los jefes del décimo aniversario de TibiaME",
+        "pt-BR": "Os chefes dos dez anos de TibiaME",
+        "fr": "Les boss des dix ans de TibiaME",
+        "de": "Bosse zum zehnten Geburtstag von TibiaME",
+        "ja": "TibiaMEの10周年のボス",
+        "zh-CN": "TibiaME十周年的首领",
+        "ar": "زعماء الذكرى العاشرة لتيبيا إم إي",
+        "he": "הבוסים בחגיגות העשור של TibiaME"
+      }
+    }
+  ]
+}
