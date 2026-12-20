@@ -1,0 +1,223 @@
+{
+  "id": "gameking",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.obsoleteworlds.com/2003.html",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Obsolete Worlds",
+      "title": "Review: 2003",
+      "locator": "Flight, landing strip, upgrades and B button",
+      "supports": "Built-in vertical shooter, carrier, nine stages, B loop avoids fire.",
+      "passages": [
+        "card",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.obsoleteworlds.com/2004.html",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Obsolete Worlds",
+      "title": "Review: 2004",
+      "locator": "Opening animation, lightning attacks, gunboats and last paragraph",
+      "supports": "Cartridge sequel, automatic loop, three attacks per game on B, ship guns, nine stages and landing after defeating bosses.",
+      "passages": [
+        "card",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://pyra-handheld.com/boards/threads/gameking-first-impressions.13796/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2004-09-22",
+      "by": "Gruntfuggly, yaustar and craigix / GP32 forum, now Pyra",
+      "title": "Gameking: First Impressions",
+      "locator": "Posts 1, 7–9 and 11–12, September 22",
+      "supports": "Unit received, three games on board, 2004 in the list, contrasting supplies and box art, GBAX response, shoulder mouldings and lighting difficulties. Forum impressions, not a manufacturer list.",
+      "passages": [
+        "card",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://padandpixel.com/gameking-2003/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2020-08-23",
+      "by": "Brian Crecente / Pad & Pixel",
+      "title": "Examining Hong Kong’s 2003 GameKing",
+      "locator": "GM-218 text and gallery, clear case from front and bottom",
+      "supports": "Model, brand, 2003 attribution, buttons, single speaker and two grilles, bottom dials, menu, Miner and Drifter. Later hands-on account.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "3.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20040923041022/http://www.timetopcn.com:80/company.asp",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2004-09-23",
+      "by": "广州代代星电子科技有限公司 / Internet Archive",
+      "title": "欢迎来到代代星电子科技有限公司网站！",
+      "locator": "company.asp, first paragraph, product lines and production processes, archive date",
+      "supports": "Panyu in Guangzhou, registration following restructuring in August 2002, children’s educational products, moulds, soldering and assembly. The company page does not date GameKing.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.famicn.com/index.html",
+      "type": "secondary",
+      "language": "zh-CN",
+      "date": null,
+      "by": "中文家用游戏博物馆",
+      "title": "GameKing: 代代星游戏王",
+      "locator": "GameKing and GameKing III entries",
+      "supports": "Guangzhou Daidaixing, development dated 2003, GM-218, 48 by 32, coloured GM-220 and Galaxy Crisis.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2",
+        "3.2",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.zhangjiquan.com/handheld/gameking",
+      "type": "secondary",
+      "language": "zh-CN",
+      "date": null,
+      "by": "掌机圈",
+      "title": "代代星 GameKing掌机硬件参数和配置",
+      "locator": "发布时间 and 屏幕分辨率",
+      "supports": "September 2004 listed for release. Contrasts with August UK offer. Second Chinese account of 48 by 32.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20041128110247/http://www.gbax.com:80/",
+      "type": "primary",
+      "language": "en",
+      "date": "2004-11-28",
+      "by": "GBAX.com / Internet Archive",
+      "title": "GBAX.com - GBA, GP32 & Zodiac",
+      "locator": "Archived news, August 21, 25 and 27 and VAT notice",
+      "supports": "£19.98 offer for the console and thirteen titles. Store reports sold out then restocked. No volume stated. Date is the capture.",
+      "passages": [
+        "facts",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20041122031909/http://www.gbax.com/new/retro.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2004-11-22",
+      "by": "GBAX.com / Internet Archive",
+      "title": "GBAX.com - Treamcast Console and other Retro portables",
+      "locator": "Archived Gameking Handheld and Gameking Gamepack rows, VAT notice",
+      "supports": "£9.99 machine with three games, £12.99 separate boxed pack of thirteen, VAT extra in EU. Date is the capture.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://lofi-gaming.org.uk/articles/gameking/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "deKay / Lofi Gaming",
+      "title": "Gameking – Best Handheld Evaar",
+      "locator": "Opening and the three included games",
+      "supports": "Owner’s UK order dated November 10, 2004, delivery, launch without cartridge, planes and loop. Date of recollection not established.",
+      "passages": [
+        "2.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.obsoleteworlds.com/drifter.html",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Obsolete Worlds",
+      "title": "Review: Drifter (3-in-1)",
+      "locator": "Character and stages",
+      "supports": "Mouse-like sprite, fruit, boomerang and snails.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.obsoleteworlds.com/minermine-battle.html",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "Obsolete Worlds",
+      "title": "Review: Miner/Mine Battle",
+      "locator": "Title screen, maze and timer",
+      "supports": "Miner and Mine Battle naming, bomb placement, enemies and hidden exit.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://blog.12bit.club/?post=2",
+      "type": "collection",
+      "language": "en",
+      "date": "2014-02-08",
+      "by": "taizou / 12bit Blog",
+      "title": "Game King GM-222",
+      "locator": "First paragraphs, reverse of the box and bare unit photos",
+      "supports": "Chinese and English stories on GM-222 package read directly from the linked full-size second photograph, Game King 2 marking, separated directions, no illumination. Earlier model had a fixed colour backdrop.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://github.com/mamedev/mame/blob/774a180df2b6ef9c53e48337792256817c50f768/src/mame/handheld/gameking.cpp",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-08-02",
+      "by": "Peter Trauner & AJR / MAME",
+      "title": "gameking.cpp",
+      "locator": "gameking_state::gameking, cart_load, machine_start and GM-218 declaration",
+      "supports": "48 by 32 display, cartridge ROM, GM-218 designation. Date is the version checked, MAME year is not launch evidence.",
+      "passages": [
+        "facts"
+      ]
+    }
+  ],
+  "limits": [
+    "2003–2004 spans the reported development year and documented availability, not a production run. The August 2004 shop notices predate the September date given in some later accounts. Early Chinese company pages and GBAX survive, but no dated factory release announcement, audited sales total or individual credits for the built-in games were established.",
+    "The August offer and November separate prices are dated independently. The customer’s November receipt total is unknown. The public manufacturer catalogue’s handheld category was visible, but the item page was not recovered. Avoid extrapolating sales in Hong Kong or mainland China from UK stock notices.",
+    "Use the 48 × 32 common to both Chinese records, Crecente and the MAME source. The 46 × 32 in Obsolete Tears and rough estimates in early player accounts disagree. Power-cell sizes also differ between accounts, so they are omitted. GM-222 box text and controls do not describe GM-218."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

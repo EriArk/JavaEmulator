@@ -1,0 +1,174 @@
+{
+  "id": "gp2x",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.cl.cam.ac.uk/~mr10/GP2X.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2006-07-06",
+      "by": "Martin Richards / University of Cambridge",
+      "title": "GP2X Software",
+      "locator": "First two paragraphs and update line",
+      "supports": "Linux machine, display, stick, 2 GB SD card moved via laptop, Joyterm and BCPL.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.cl.cam.ac.uk/~mr10/GP2X/JT_README",
+      "type": "developer",
+      "language": "en",
+      "date": "2006-07",
+      "by": "Martin Richards / University of Cambridge",
+      "title": "JOYTERM v 1.1",
+      "locator": "Installation, display, controls, joystick input, appendix row 000 01",
+      "supports": "Writing commands with shoulders, lower-case a on page 11, Select and two movements, B correction, author preference and launch routes. Credits sterm by Chih-Chung Chang.",
+      "passages": [
+        "card",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.etnews.com/200510180201",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2005-10-19",
+      "by": "이진호 / 전자신문",
+      "title": "“PSP 게 섰거라”…국산 휴대형 엔터테인기기 첫선",
+      "locator": "Print p. 1, last two paragraphs",
+      "supports": "GamePark Holdings announcement, multimedia and stated policy for independently made games.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.gamemeca.com/view.php?gid=69823",
+      "type": "interview",
+      "language": "ko",
+      "date": "2008-02-03",
+      "by": "김시소 / 게임메카",
+      "title": "국산 휴대용게임기, 올해가 기회다. GPH 이범홍 대표",
+      "locator": "Introduction, first two questions to 이범홍",
+      "supports": "November 2005 debut, series sales estimate, exports, Linux, model sequence, Korean educational bundles and annual figures.",
+      "passages": [
+        "facts",
+        "1.1",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.com/features/a-beginners-guide-to-the-gp2x/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2008-08-15",
+      "by": "Damien McFerran / Pocket Gamer",
+      "title": "A beginner's guide to the GP2X",
+      "locator": "Step 1, F100 and F200 comparison",
+      "supports": "Black joystick F100 without touch distinguished from white touch F200.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.pelit.fi/artikkelit/gp2x-f100-kasikonsoli-muropakettimiehille/",
+      "type": "contemporary review",
+      "language": "fi",
+      "date": "2006-11-01",
+      "by": "nnirvi / Pelit",
+      "title": "GP2X-F100 - Käsikonsoli muropakettimiehille",
+      "locator": "Price and specifications, Hippikonsoli",
+      "supports": "Finnish unit and list price, SD, 3.5-inch 320 × 240, digital stick travel, display and volume as weapon control in Doom.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.vintagecomputing.com/index.php/archives/70/the-gp2x-portable-emulation-powerhouse",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2006-03-19",
+      "by": "Procyon & RedWolf / Vintage Computing and Gaming",
+      "title": "The GP2X: Portable Emulation Powerhouse",
+      "locator": "Second paragraph of review",
+      "supports": "Two AA cells and transferring programs to SD by USB or using a PC card writer.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://magazine.hankyung.com/business/amp/202103024542b",
+      "type": "interview",
+      "language": "ko",
+      "date": "2008-09-02",
+      "by": "우종국 / 한경BUSINESS",
+      "title": "‘깜빡이로 16년 간직한 꿈 이뤄냈죠’",
+      "locator": "Opening, 임형택 on the library and the 1992 prototype",
+      "supports": "Voca Master GP2X name and word timing, recollection of a 386, monochrome screen, 500-word trial.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://dl.openhandhelds.org/gp2x/uploads/Home/gp2x%20-%20Magazines/gpx1.pdf#page=7",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2007",
+      "by": "peter / GPXile 1",
+      "title": "Vektar (free version)",
+      "locator": "Spring 2007, pp. 7–8, Gameplay",
+      "supports": "Dzz’s shooter, inertia, rebound and enemy behaviour in the free game. No precise revision assigned.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://pyra-handheld.com/boards/threads/vektar-on-the-2-0-firmware-nand.26402/",
+      "type": "developer",
+      "language": "en",
+      "date": "2006-04-28",
+      "by": "Dzz / GP2X community forum",
+      "title": "Vektar On The 2.0 Firmware Nand",
+      "locator": "Opening post, no. 1",
+      "supports": "Developer distinguishes enhanced commercial project licensed to Craigix and its demo in the firmware distribution.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://pyra-handheld.com/boards/threads/vektar-0-9.25380/page-3#post-362704",
+      "type": "developer",
+      "language": "en",
+      "date": "2006-05-06",
+      "by": "Dzz & scorpio / GP2X community forum",
+      "title": "Vektar 0.9",
+      "locator": "Page 3 posts 45 and 52, 6 and 7 May",
+      "supports": "Free version 1.0 announcement despite earlier thread name, vektar.cfg with Vektar.gpe and a reader’s response.",
+      "passages": [
+        "3.2"
+      ]
+    }
+  ],
+  "limits": [
+    "This exhibit concerns the original black F100, not one specific production run. Annual and export estimates in the 2008 interview cover the GP2X family and cannot establish F100 sales. A language bundle is not evidence of which software was preinstalled on every console or how much anyone learned. The 1992 story is the founder’s recollection. No inference from projected launch titles.",
+    "The short label’s five presses follow Richards’s table for the lowercase page. His July 2006 article names the GP2X, not a board revision. His installation notes distinguish a utility from a game-menu script. The Vektar review identifies the free game without a version number. Distribution of a commercial demo establishes neither retail delivery nor the inclusion of free 1.0."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

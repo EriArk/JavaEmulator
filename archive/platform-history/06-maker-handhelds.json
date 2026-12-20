@@ -607,47 +607,592 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://gamebuino.com/gamebuino-classic",
-        "https://github.com/Gamebuino/Gamebuino-Classic"
+        "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/3.Advanced/PongMulti/PongMulti.ino",
+        "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/3.Advanced/PongMulti/slave.ino",
+        "https://shop.gamebuino.com/fr/consoles/8-gamebuino-console-3770023699013.html",
+        "https://forum.arduino.cc/t/gamebuino-now-on-indiegogo-make-your-own-8-bit-games/219727",
+        "https://www.loire.fr/upload/docs/application/pdf/2017-02/lm122_web.pdf#page=28",
+        "https://www.leparisien.fr/etudiant/jobs-stages/gamebuino-un-etudiant-cree-la-console-de-jeux-a-petit-prix-HSPRHWQEYNNLLJKIELBPPOJF34.php",
+        "https://mag.mo5.com/49090/gamebuino-une-console-arduino-sur-indiegogo/",
+        "https://platis.solutions/blog/2014/07/30/gamebuino/",
+        "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/4.Utilities/Loader/Loader.ino",
+        "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/4.Utilities/Loader/displayGameScreen.ino",
+        "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/3.Advanced/PongMulti/master.ino",
+        "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/3.Advanced/PongMulti/updateGame.ino",
+        "https://www.leprogres.fr/loire-42-edition-saint-etienne-metropole/2017/12/09/la-console-made-in-sainte-repart-a-la-conquete-du-monde",
+        "https://gamebuino.com/fr/press"
       ],
       "specs": {
         "display": "84 × 48 LCD",
-        "processor": "Arduino-compatible AVR",
-        "media": "microSD"
+        "processor": "ATmega328",
+        "media": "microSD",
+        "connectivity": "2 × I²C / micro USB"
       },
       "copy": {
         "en": {
-          "headline": "Play a game, then write one",
-          "article": "French creator Aurélien Rodot launched Gamebuino Classic in 2014 to make game development feel approachable. The little Arduino-based handheld used a simple monochrome screen, physical buttons and a microSD card. Owners could download open-source games, inspect their code and write something of their own. Its limits were part of the lesson: with only a few pixels and modest processing power, careful design mattered more than spectacle."
+          "headline": "Both players on the left",
+          "article": "In the two-player Pong example for the original Gamebuino, both players defend the left side of the screen. You need two consoles and a cable to see how it works. Choose Host on one and Join on the other. The first machine sends the position of the ball to the second. A line in the program flips that position across the screen. When you hit the ball to the right, your opponent sees it coming from the right."
         },
         "es": {
-          "headline": "Juega y luego crea",
-          "article": "El francés Aurélien Rodot lanzó Gamebuino Classic en 2014 para acercar el desarrollo de juegos a cualquiera. La pequeña portátil basada en Arduino tenía pantalla monocroma, botones físicos y tarjeta microSD. Se podían descargar juegos de código abierto, estudiar su código y crear otros nuevos. Sus limitaciones eran parte del aprendizaje: con pocos píxeles y poca potencia, el diseño cuidadoso importaba más que los efectos espectaculares."
+          "headline": "Los dos a la izquierda",
+          "article": "Entre los ejemplos de programación de la primera Gamebuino hay un Pong para dos. Ambos jugadores defienden el lado izquierdo de la pantalla. Para ver el truco se necesitan dos consolas y un cable. Elige Host en una y Join en la otra. La primera envía la posición de la pelota a la segunda. Una línea del programa invierte esa posición en la pantalla. Tú golpeas la pelota hacia la derecha y tu rival la ve llegar por la derecha."
         },
         "pt-BR": {
-          "headline": "Jogue e depois crie",
-          "article": "O francês Aurélien Rodot lançou o Gamebuino Classic em 2014 para tornar o desenvolvimento de jogos mais acessível. O pequeno portátil baseado em Arduino tinha tela monocromática, botões físicos e cartão microSD. Era possível baixar jogos de código aberto, estudar seu código e criar outros. Os limites faziam parte da lição: com poucos pixels e processamento modesto, o bom design valia mais que grandes efeitos."
+          "headline": "Os dois à esquerda",
+          "article": "Nos exemplos de programação do primeiro Gamebuino há um Pong para duas pessoas. Os dois jogadores defendem o lado esquerdo da tela. Para ver o truque são necessários dois consoles e um cabo. Escolha Host em um e Join no outro. O primeiro manda a posição da bola para o segundo. Uma linha de código espelha essa posição na tela. Você rebate a bola para a direita e seu adversário vê a bola chegar pela direita."
         },
         "ru": {
-          "headline": "Сначала сыграй, потом создай",
-          "article": "Француз Орельен Родо выпустил Gamebuino Classic в 2014 году, чтобы сделать разработку игр доступнее. Маленькая портативка на базе Arduino получила монохромный экран, кнопки и microSD. Владельцы могли скачивать открытые игры, изучать их код и создавать собственные. Ограничения железа стали частью урока: при небольшом числе пикселей и скромной мощности важнее продуманный дизайн, а не спецэффекты."
+          "headline": "Оба игрока слева",
+          "article": "В наборе примеров для первой Gamebuino есть Pong на двоих. Оба игрока защищают левую сторону экрана. Чтобы понять, как так вышло, понадобятся две приставки и кабель. На одной выберите Host, на другой — Join. Первая приставка передаёт второй координаты мяча. Одна строчка программы зеркально меняет его положение на втором экране. Вы отбиваете мяч вправо, а соперник видит, что мяч летит на него справа."
         },
         "fr": {
-          "headline": "Jouer, puis créer",
-          "article": "Le Français Aurélien Rodot lance la Gamebuino Classic en 2014 pour rendre la création de jeux accessible. Cette petite console fondée sur Arduino possède écran monochrome, boutons et carte microSD. Les utilisateurs peuvent télécharger des jeux libres, étudier leur code et en fabriquer de nouveaux. Ses limites font partie de l'apprentissage : avec peu de pixels et de puissance, une bonne idée compte davantage que les effets spectaculaires."
+          "headline": "Tous les deux à gauche",
+          "article": "Parmi les exemples de programmation de la première Gamebuino figure un Pong à deux. Les deux joueurs défendent le bord gauche de leur écran. Pour comprendre l’astuce, il faut deux consoles et un câble. Choisissez Host sur l’une et Join sur l’autre. La première envoie la position de la balle à la seconde. Une ligne de code inverse cette position à l’écran. Vous renvoyez la balle vers la droite et votre adversaire la voit arriver de la droite."
         },
         "de": {
-          "headline": "Erst spielen, dann selbst entwickeln",
-          "article": "Der Franzose Aurélien Rodot brachte Gamebuino Classic 2014 heraus, um Spieleentwicklung zugänglich zu machen. Der kleine Arduino-basierte Handheld besaß Monochromdisplay, Tasten und microSD-Karte. Besitzer konnten Open-Source-Spiele laden, ihren Code ansehen und eigene Projekte schreiben. Die Grenzen gehörten zum Lernprozess: Bei wenigen Pixeln und bescheidener Leistung zählte gutes Design mehr als Effekte."
+          "headline": "Beide spielen links",
+          "article": "In den Programmierbeispielen für den ersten Gamebuino findet sich ein Pong für zwei. Beide Spieler verteidigen den linken Bildschirmrand. Um den Trick zu sehen, braucht man zwei Konsolen und ein Kabel. Auf einer wählt man Host, auf der anderen Join. Die erste schickt die Position des Balls an die zweite. Eine Zeile im Programm spiegelt diese Position auf dem Bildschirm. Wer den Ball nach rechts schlägt, schickt ihn dem Gegner von rechts entgegen."
         },
         "ja": {
-          "headline": "遊んだら、自分でも作ろう",
-          "article": "フランスのオーレリアン・ロドは2014年、ゲーム作りを身近にするためGamebuino Classicを発表した。Arduinoベースの小さな携帯機にはモノクロ画面、物理ボタン、microSDカードがある。公開ゲームを遊び、コードを読み、自分の作品を作れる。少ないドットと限られた性能は欠点であると同時に教材でもあり、派手な演出より工夫が大切になる。"
+          "headline": "二人とも左側",
+          "article": "初代Gamebuinoのサンプルプログラムに、二人用の『Pong』がある。プレイヤーは二人とも画面の左側を守る。種明かしには本体が2台とケーブルが1本要る。片方でHost、もう片方でJoinを選ぶ。1台目がボールの位置を2台目に送ると、プログラムのある一行が左右を反転させる。自分が右へ打ち返した球が、相手から見ると右から飛んでくるのだ。"
         },
         "zh-CN": {
-          "headline": "玩过之后，自己也来做",
-          "article": "法国创作者 Aurélien Rodot 于 2014 年推出 Gamebuino Classic，希望让游戏开发更容易上手。这台基于 Arduino 的小掌机配备黑白屏幕、实体按键和 microSD 卡。用户可以下载开源游戏、阅读代码并制作自己的作品。有限的像素与性能也是学习的一部分：精心设计往往比华丽特效更重要。"
+          "headline": "两人都守左边",
+          "article": "初代 Gamebuino 的编程示例里有个双人版《Pong》。两位玩家都守着屏幕左边。要看出其中的门道，需要两台机器和一根线。一台选 Host，另一台选 Join。第一台把球的位置传给第二台，第二台的程序用一行代码把位置左右翻转。你把球往右打了回去，对手看见球从右边飞来。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Gamebuino · Gamebuino Classic",
+        "GitHub · PongMulti.ino · 2018-03-03",
+        "GitHub · PongMulti, slave.ino · 2018-03-03",
+        "Gamebuino · Gamebuino Classic",
+        "Arduino Forum · Gamebuino now on Indiegogo — make your own 8-bit games · 2014-03-14",
+        "Loire Magazine 122 · Gamebuino, la console qui cartonne · 2017-03",
+        "Le Parisien Étudiant · Gamebuino, un étudiant crée la console de jeux à petit prix · 2014-10-13",
+        "Le Mag de MO5.COM · Gamebuino, une console Arduino sur Indiegogo · 2014-03-22",
+        "Dimitris Platis · Gamebuino: An über-cool open source gaming console · 2014-07-30",
+        "GitHub · Loader.ino · 2018-03-03",
+        "GitHub · Loader, displayGameScreen.ino · 2018-03-03",
+        "GitHub · PongMulti, master.ino · 2018-03-03",
+        "GitHub · PongMulti, updateGame.ino · 2018-03-03",
+        "Le Progrès · La console « made in Sainté » repart à la conquête du monde · 2017-12-09",
+        "Gamebuino · Presse · 2017-11-17"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The Classic’s two sockets",
+          "Pong for two consoles",
+          "The mirror calculation",
+          "The monochrome panel",
+          "Rodot’s answer on colour",
+          "Mechanical engineering in Saint-Étienne",
+          "The first 45 days",
+          "The €6,666 target",
+          "A backer opens his package",
+          "Picking a HEX file",
+          "The save icon and confirmation",
+          "Sending the score",
+          "Bounces and the tenth point",
+          "Le Progrès on sales",
+          "The maker’s buyer count"
+        ],
+        "ru": [
+          "Два разъёма Classic",
+          "Pong на двух приставках",
+          "Зеркальная координата",
+          "Чёрно-белый дисплей",
+          "Ответ Родо о цвете",
+          "Механика в Сент-Этьене",
+          "Первые 45 дней",
+          "Цель в 6666 евро",
+          "Посылка Платиса",
+          "Выбор файла HEX",
+          "Значок и удаление сохранения",
+          "Передача счёта",
+          "Отскоки и десятое очко",
+          "Продажи по данным Le Progrès",
+          "Покупатели по подсчётам компании"
+        ],
+        "es": [
+          "Los dos puertos de la Classic",
+          "Pong en dos consolas",
+          "El cálculo del reflejo",
+          "La pantalla monocroma",
+          "Rodot responde sobre el color",
+          "Ingeniería en Saint-Étienne",
+          "Los primeros 45 días",
+          "La meta de 6.666 euros",
+          "Platis abre su paquete",
+          "Elegir un archivo HEX",
+          "Icono y borrado de partida",
+          "Enviar la puntuación",
+          "Rebotes y décimo punto",
+          "Ventas según Le Progrès",
+          "Compradores según la empresa"
+        ],
+        "pt-BR": [
+          "As duas portas do Classic",
+          "Pong em dois consoles",
+          "O cálculo do reflexo",
+          "Tela monocromática",
+          "Rodot responde sobre as cores",
+          "Engenharia em Saint-Étienne",
+          "Os primeiros 45 dias",
+          "A meta de 6.666 euros",
+          "Platis abre a encomenda",
+          "Escolha do arquivo HEX",
+          "Ícone e exclusão da partida",
+          "Envio do placar",
+          "Rebotes e décimo ponto",
+          "Vendas segundo o Le Progrès",
+          "Compradores segundo a empresa"
+        ],
+        "fr": [
+          "Les deux ports de la Classic",
+          "Pong sur deux consoles",
+          "Le calcul du reflet",
+          "L’afficheur monochrome",
+          "Rodot répond à propos de la couleur",
+          "Élève ingénieur à Saint-Étienne",
+          "Les 45 premiers jours",
+          "Le palier des 6 666 euros",
+          "Le colis de Platis",
+          "Choisir un fichier HEX",
+          "Icône et effacement des sauvegardes",
+          "Transmission du score",
+          "Rebonds et dixième point",
+          "Les ventes selon Le Progrès",
+          "Les acheteurs selon le fabricant"
+        ],
+        "de": [
+          "Die beiden Anschlüsse des Classic",
+          "Pong auf zwei Geräten",
+          "Berechnung der Spiegelung",
+          "Das Schwarz-Weiß-Display",
+          "Rodots Antwort zur Farbfrage",
+          "Studium in Saint-Étienne",
+          "Die ersten 45 Tage",
+          "Das Ziel von 6.666 Euro",
+          "Platis öffnet sein Paket",
+          "Eine HEX-Datei auswählen",
+          "Symbol und Löschbestätigung",
+          "Spielstand übertragen",
+          "Abpraller und zehnter Punkt",
+          "Verkäufe laut Le Progrès",
+          "Käuferzahl laut Hersteller"
+        ],
+        "ja": [
+          "Classicの二つの端子",
+          "2台で遊ぶPong",
+          "左右反転の計算",
+          "モノクロ画面の仕様",
+          "ロドが色について回答",
+          "サンテティエンヌでの学生時代",
+          "最初の45日間",
+          "6,666ユーロの目標",
+          "支援者が開封した小包",
+          "HEXファイルの選択",
+          "セーブの印と削除確認",
+          "得点の送信",
+          "跳ね返りと10点目",
+          "地元紙の販売台数",
+          "メーカー発表の購入者数"
+        ],
+        "zh-CN": [
+          "Classic 的两个接口",
+          "两台机器上的 Pong",
+          "镜像坐标的算法",
+          "单色屏规格",
+          "罗多回应彩屏之问",
+          "在圣艾蒂安学机械",
+          "最初的45天",
+          "6,666欧元的目标",
+          "支持者的开箱记录",
+          "选择 HEX 文件",
+          "存档图标与删除确认",
+          "传输比分",
+          "反弹与第十分",
+          "当地报纸报道的销量",
+          "厂商公布的买家数"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          8
+        ],
+        "facts": [
+          1,
+          4,
+          6
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              5
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The price of colour",
+              "paragraphs": [
+                "On 14 March 2014 Aurélien Rodot told the Arduino forum he had put his pocket console on Indiegogo. The first reply took issue with the screen. Who wanted monochrome in 2014 when a colour panel cost six dollars on eBay?",
+                "Rodot had spent hours playing on a Nokia 3310. He wanted to see if he could make better games himself. His audience was people like him who tinkered at weekends and wanted to keep things simple and cheap. A mechanical engineering student in Saint-Étienne, he had settled on a backlit display just 84 dots across and 48 high."
+              ]
+            },
+            "ru": {
+              "heading": "Цена цвета",
+              "paragraphs": [
+                "14 марта 2014 года Орельен Родо объявил на форуме Arduino, что открыл сбор денег на свою карманную приставку на сайте Indiegogo. В первом же отклике досталось экрану. Кому в 2014 году нужен чёрно-белый, когда на eBay за шесть долларов можно купить цветной?",
+                "Родо вспомнил, сколько часов он провёл за играми на Nokia 3310. Ему хотелось самому придумать игры получше. Он рассчитывал на таких же любителей мастерить по выходным, которым важно, чтобы всё было просто и недорого. Студент из Сент-Этьена, будущий инженер-механик, остановился на экране с подсветкой шириной в 84 точки и высотой в 48."
+              ]
+            },
+            "es": {
+              "heading": "El precio del color",
+              "paragraphs": [
+                "El 14 de marzo de 2014 Aurélien Rodot anunció en el foro de Arduino que acababa de lanzar su consola de bolsillo en Indiegogo. La primera respuesta criticaba la pantalla. ¿Quién quería blanco y negro en 2014 si una pantalla en color costaba seis dólares en eBay?",
+                "Rodot recordó las horas que había pasado jugando en su Nokia 3310. Quería ver si era capaz de hacer juegos mejores que los del teléfono. Pensaba en gente como él, que se dedicaba a trastear los fines de semana y buscaba algo sencillo y barato. Estudiaba ingeniería mecánica en Saint-Étienne y se había decidido por una pantalla retroiluminada de 84 por 48 puntos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O preço da cor",
+              "paragraphs": [
+                "Em 14 de março de 2014, Aurélien Rodot anunciou no fórum do Arduino que acabara de lançar seu console de bolso no Indiegogo. A primeira resposta criticava a tela. Quem ia querer preto e branco em 2014 se uma tela colorida custava seis dólares no eBay?",
+                "Rodot lembrou das horas que passou jogando no Nokia 3310. Queria ver se conseguia criar jogos melhores do que os do celular. Pensava em gente como ele, que gostava de montar coisas no fim de semana e queria manter tudo simples e barato. Estudante de engenharia mecânica em Saint-Étienne, ele escolheu uma tela com iluminação de fundo de 84 por 48 pontos."
+              ]
+            },
+            "fr": {
+              "heading": "Le prix de la couleur",
+              "paragraphs": [
+                "Le 14 mars 2014, Aurélien Rodot annonce sur le forum Arduino qu’il vient de lancer sa console de poche sur Indiegogo. La première réponse s’en prend à l’écran. Qui voudrait encore du noir et blanc en 2014 quand une dalle couleur vaut six dollars sur eBay ?",
+                "Rodot se souvient des heures passées à jouer sur son Nokia 3310. À lui, maintenant, d’essayer de faire mieux que les jeux du téléphone. Il s’adresse à des bricoleurs du dimanche comme lui, qui veulent faire simple et bon marché. Étudiant en génie mécanique à Saint-Étienne, il a retenu un écran rétroéclairé de 84 points sur 48."
+              ]
+            },
+            "de": {
+              "heading": "Der Preis der Farbe",
+              "paragraphs": [
+                "Am 14. März 2014 gab Aurélien Rodot im Arduino-Forum bekannt, dass er seine Taschenkonsole auf Indiegogo vorgestellt hatte. Schon die erste Antwort galt dem Bildschirm. Wer wollte 2014 noch Schwarz-Weiß, wenn ein Farbdisplay bei eBay sechs Dollar kostete?",
+                "Rodot erinnerte sich, wie viele Stunden er auf seinem Nokia 3310 gespielt hatte. Jetzt wollte er versuchen, selbst bessere Spiele zu schreiben. Er dachte an Leute wie ihn, die am Wochenende bastelten und es gern einfach und preiswert hatten. Der Maschinenbaustudent aus Saint-Étienne hatte sich für eine beleuchtete Anzeige mit 84 mal 48 Punkten entschieden."
+              ]
+            },
+            "ja": {
+              "heading": "カラーの値段",
+              "paragraphs": [
+                "2014年3月14日、オレリアン・ロドはArduinoのフォーラムで、携帯ゲーム機の資金集めをIndiegogoで始めたと報告した。最初の返信は画面への苦言だった。eBayで6ドルも出せばカラーのパネルが買える2014年に、誰が白黒を欲しがるのか。",
+                "ロドはNokia 3310で何時間も遊んだことを思い出していた。今度は自分で携帯電話に入っていたゲームを超えるものを作ってみたい。使い手に想定したのは、週末に電子工作を楽しみ、簡単で安上がりなものを求める自分のような人だった。サンテティエンヌで機械工学を学ぶ学生が選んだのは、横84、縦48ドットのバックライト付き画面だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "彩色的代价",
+              "paragraphs": [
+                "2014年3月14日，奥雷利安·罗多在 Arduino 论坛宣布，自己的掌机已经在 Indiegogo 发起众筹。第一条回复就挑起了屏幕的毛病。都2014年了，eBay 上花六美元就能买块彩屏，谁还要黑白的？",
+                "罗多想起自己曾在诺基亚3310上玩过多少个小时。他想试试自己能不能做出比手机里那些更好玩的游戏。他想到的用户是和他一样趁周末动手摆弄、图个简单又便宜的人。这位在圣艾蒂安学机械工程的学生选了块带背光的屏幕，横向84个点，纵向48个点。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              7,
+              8,
+              14
+            ],
+            [
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What came in the bag",
+              "paragraphs": [
+                "Rodot hoped to raise €3,000. A pledge of €35 paid for the console and postage. If the total reached €6,666 everyone would get a microSD card too. The local paper Le Progrès later put the proceeds at close to €33,000.",
+                "On 30 July Dimitris Platis, one of the backers, opened his parcel. Along with the card he found a reader, a USB cable and a bag for his Gamebuino. He had plans for the two expansion ports. He worked on remote controls and thought he could use the console in one of his projects. First he played Snake and Pong."
+              ]
+            },
+            "ru": {
+              "heading": "Что было в посылке",
+              "paragraphs": [
+                "Родо надеялся собрать три тысячи евро. За 35 евро можно было получить приставку с доставкой. Если сборы достигнут 6666 евро, к каждой приставке обещали приложить ещё и карту microSD. По оценке местной газеты Le Progrès, в итоге набралось около 33 тысяч евро.",
+                "30 июля один из участников сбора, Димитрис Платис, распаковал свою посылку. Вместе с картой пришли устройство для её чтения, кабель USB и мешочек для приставки. На два разъёма расширения у Платиса уже были планы. Он занимался дистанционным управлением и прикидывал, в каком проекте пригодится Gamebuino. А пока сыграл в «Змейку» и Pong."
+              ]
+            },
+            "es": {
+              "heading": "El contenido del paquete",
+              "paragraphs": [
+                "Rodot esperaba recaudar 3.000 euros. Una aportación de 35 euros daba derecho a la consola con envío incluido. Si el total llegaba a 6.666 euros, todos recibirían además una tarjeta microSD. El diario local Le Progrès cifró después la recaudación en cerca de 33.000 euros.",
+                "El 30 de julio, uno de los participantes, Dimitris Platis, abrió su paquete. Junto a la tarjeta encontró un lector, un cable USB y una funda para la Gamebuino. Platis ya tenía planes para los dos puertos de expansión. Trabajaba en mandos a distancia y pensaba aprovechar la consola en algún proyecto. De momento se puso a jugar a Snake y a Pong."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que vinha na encomenda",
+              "paragraphs": [
+                "Rodot esperava arrecadar 3 mil euros. Por 35 euros, o apoiador recebia o console com frete incluso. Se a soma chegasse a 6.666 euros, todos ganhariam também um cartão microSD. O jornal local Le Progrès estimou mais tarde a arrecadação em quase 33 mil euros.",
+                "Em 30 de julho, um dos apoiadores, Dimitris Platis, abriu a encomenda. Junto com o cartão vieram um leitor, um cabo USB e uma bolsa para o Gamebuino. Platis já tinha planos para as duas portas de expansão. Trabalhava com controles remotos e imaginava usar o console em um dos projetos. Por enquanto, foi jogar Snake e Pong."
+              ]
+            },
+            "fr": {
+              "heading": "Dans le colis",
+              "paragraphs": [
+                "Rodot espère réunir 3 000 euros. Pour 35 euros, on reçoit la console, port compris. Si la collecte atteint 6 666 euros, tout le monde aura droit en prime à une carte microSD. Le quotidien local Le Progrès fera état d’une somme proche de 33 000 euros.",
+                "Le 30 juillet, l’un des contributeurs, Dimitris Platis, déballe sa commande. La carte est là, avec un lecteur, un câble USB et une pochette pour la Gamebuino. Platis a déjà des vues sur les deux ports d’extension. Il travaille sur des télécommandes et se verrait bien intégrer la console à l’un de ses projets. En attendant, il joue à Snake et à Pong."
+              ]
+            },
+            "de": {
+              "heading": "Das Paket",
+              "paragraphs": [
+                "Rodot hoffte auf 3.000 Euro. Für 35 Euro bekam man die Konsole samt Versand. Ab 6.666 Euro sollte für alle eine microSD-Karte dabei sein. Laut der Lokalzeitung Le Progrès kamen am Ende knapp 33.000 Euro zusammen.",
+                "Am 30. Juli öffnete einer der Unterstützer, Dimitris Platis, sein Paket. Neben der Karte lagen ein Lesegerät, ein USB-Kabel und ein Beutel für den Gamebuino. Für die beiden Erweiterungsanschlüsse hatte Platis schon Ideen. Er arbeitete an Fernsteuerungen und überlegte, die Konsole in eines seiner Projekte einzubauen. Erst einmal spielte er Snake und Pong."
+              ]
+            },
+            "ja": {
+              "heading": "小包の中身",
+              "paragraphs": [
+                "目標額は3,000ユーロ。35ユーロを出せば送料込みで本体が手に入る。総額が6,666ユーロに達すれば全員にmicroSDカードも付く。地元紙『Le Progrès』によると、最終的に集まったのは3万3千ユーロ近くだった。",
+                "7月30日、支援者の一人ディミトリス・プラティスが届いた小包を開けた。カードのほかにリーダー、USBケーブル、収納袋が入っていた。リモコンの開発を手がけるプラティスには、二つの拡張端子の使い道がもう思い浮かんでいた。自分のプロジェクトに組み込めそうだ。まずは『Snake』と『Pong』を遊んだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "包裹里装了什么",
+              "paragraphs": [
+                "罗多原本希望筹到3,000欧元。出35欧元可以拿到一台机器，还包邮。要是总额达到6,666欧元，每人还能多得一张 microSD 卡。据当地报纸《Le Progrès》后来报道，最终筹款接近3.3万欧元。",
+                "7月30日，众筹支持者迪米特里斯·普拉蒂斯拆开了包裹。除了卡，还有读卡器、USB 线和掌机收纳袋。普拉蒂斯已经在琢磨怎么用那两个扩展接口。他做遥控方面的项目，觉得这台机器正好派得上用场。眼下他先玩起了《贪吃蛇》和《Pong》。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A floppy disk on a memory card",
+              "paragraphs": [
+                "To see what a change of game involved, open the program called Loader in the Classic collection. Move the cursor to a title and press A. The next screen offers to run the game. A tiny floppy disk in the corner means you already have a save.",
+                "Pressing A again loads the program from a file ending in .HEX. To start from scratch you can delete just the .SAV file. Here the authors put in a safeguard. A quick tap brings up a request for confirmation. To erase the save you have to hold the button down."
+              ]
+            },
+            "ru": {
+              "heading": "Дискета на карте памяти",
+              "paragraphs": [
+                "О том, как меняли игры, рассказывает программа Loader из набора для Classic. Подведите курсор к названию и нажмите A. На следующем экране вам предложат запустить игру. Крошечная дискета в углу означает, что у вас уже есть сохранение.",
+                "Ещё одно нажатие на A загружает программу из файла с расширением .HEX. Чтобы начать с чистого листа, можно удалить один только файл .SAV. Тут авторы предусмотрели страховку. На короткое нажатие приставка ответит просьбой подтвердить выбор. Для удаления придётся удерживать кнопку."
+              ]
+            },
+            "es": {
+              "heading": "Un disquete en la tarjeta de memoria",
+              "paragraphs": [
+                "Para ver cómo se cambiaba de juego, abramos el programa Loader de la colección de la Classic. Pon el cursor sobre un título y pulsa A. La pantalla siguiente te da la opción de jugar. Un diminuto disquete en una esquina indica que ya tienes una partida guardada.",
+                "Otra pulsación de A carga el programa desde un archivo con extensión .HEX. Para empezar de cero puedes borrar solo el archivo .SAV. Aquí los autores tomaron una precaución. Un toque breve abre una petición de confirmación. Para borrar la partida tienes que mantener el botón pulsado."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um disquete no cartão de memória",
+              "paragraphs": [
+                "Para ver como se trocava de jogo, vamos abrir o programa Loader na coleção do Classic. Mova o cursor até um título e aperte A. Na tela seguinte aparece a opção de jogar. Um pequeno disquete no canto indica que já existe uma partida salva.",
+                "Aperte A de novo para carregar o programa de um arquivo com extensão .HEX. Para começar do zero, dá para apagar só o arquivo .SAV. Os autores tomaram um cuidado aqui. Um toque rápido abre um pedido de confirmação. Para apagar a partida é preciso manter o botão pressionado."
+              ]
+            },
+            "fr": {
+              "heading": "Une disquette sur la carte mémoire",
+              "paragraphs": [
+                "Pour voir comment on passe d’un jeu à l’autre, ouvrons le programme Loader dans les exemples de la Classic. Placez le curseur sur un titre et appuyez sur A. L’écran suivant propose de lancer la partie. Une minuscule disquette dans un coin signale qu’une sauvegarde existe déjà.",
+                "Un deuxième appui sur A charge le programme à partir d’un fichier .HEX. Pour repartir de zéro, on peut effacer le seul fichier .SAV. Les auteurs ont pris une précaution. Un appui bref fait apparaître une demande de confirmation. Pour effacer la sauvegarde, il faut maintenir la touche enfoncée."
+              ]
+            },
+            "de": {
+              "heading": "Eine Diskette auf der Speicherkarte",
+              "paragraphs": [
+                "Wie man das Spiel wechselt, verrät das Programm Loader in der Beispielsammlung des Classic. Den Cursor auf einen Titel setzen und A drücken. Auf der nächsten Seite kann man das Spiel starten. Eine winzige Diskette in der Ecke zeigt an, dass es bereits einen Spielstand gibt.",
+                "Ein weiterer Druck auf A lädt das Programm aus einer Datei mit der Endung .HEX. Wer von vorn beginnen will, kann die .SAV-Datei einzeln löschen. Hier haben die Entwickler eine Sicherung eingebaut. Ein kurzer Tastendruck ruft eine Rückfrage auf. Erst wenn man die Taste gedrückt hält, wird der Spielstand gelöscht."
+              ]
+            },
+            "ja": {
+              "heading": "メモリーカードにフロッピーの絵",
+              "paragraphs": [
+                "ゲームの入れ替え方はClassicのプログラム集にあるLoaderを見ると分かる。タイトルにカーソルを合わせてAを押す。次の画面でゲームを起動できる。隅に小さなフロッピーディスクが出ていれば、セーブデータがある印だ。",
+                "もう一度Aを押すと、拡張子が.HEXのファイルからプログラムを読み込む。最初からやり直したければ.SAVファイルだけを消せる。ここにはうっかり消さないための工夫がある。軽く押すと確認の表示が出る。実際に消すにはボタンを長押ししなければならない。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "存储卡上的软盘",
+              "paragraphs": [
+                "想知道怎么换游戏，可以看看 Classic 程序集里的 Loader。把光标移到游戏名上，按 A。下一个画面就能选择启动游戏。角落里如果有个小软盘图标，说明这款游戏已经有存档了。",
+                "再按一次 A，就会从扩展名为 .HEX 的文件中加载程序。想从头开始，可以只删 .SAV 文件。程序特意加了一道保险。轻按一下只会弹出确认提示，要按住按钮才会删除存档。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2,
+              3,
+              8,
+              12,
+              13
+            ],
+            [
+              2,
+              3,
+              4,
+              12,
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A ball six pixels wide",
+              "paragraphs": [
+                "The project’s Arduino examples include a game called Pong Multiplayer. A cable links the consoles through their I²C ports. Each player moves a paddle with up and down. The second machine tells the first how high its paddle is. The first takes care of the bounces and keeps score.",
+                "For the mirror trick the second console has to allow for the width of the ball. It takes the 84 dots of the display, subtracts six for the ball and then subtracts the position it received. Both scores go back to zero as soon as either player reaches ten."
+              ]
+            },
+            "ru": {
+              "heading": "Мяч шириной в шесть точек",
+              "paragraphs": [
+                "В примерах для среды Arduino эта игра называется Pong Multiplayer. Кабель соединяет приставки через разъёмы I²C. Каждый игрок двигает ракетку кнопками вверх и вниз. Вторая приставка сообщает первой, на какой высоте находится её ракетка. Первая рассчитывает отскоки и ведёт счёт.",
+                "Чтобы правильно отразить картинку, вторая приставка учитывает ширину мяча. Из 84 точек по ширине экрана вычитает шесть, которые занимает мяч, а затем ещё и полученную координату. Стоит одному из игроков набрать десять очков, как оба счётчика обнуляются."
+              ]
+            },
+            "es": {
+              "heading": "Una pelota de seis píxeles de ancho",
+              "paragraphs": [
+                "En los ejemplos de Arduino, el juego para dos se llama Pong Multiplayer. Un cable une las consolas por los puertos I²C. Cada jugador mueve su pala con los botones de arriba y abajo. La segunda máquina comunica a la primera a qué altura está su pala. La primera calcula los rebotes y lleva la cuenta de los puntos.",
+                "Para obtener el efecto de espejo, la segunda consola tiene en cuenta el ancho de la pelota. A los 84 puntos de la pantalla les resta los seis que ocupa la pelota y luego la posición que ha recibido. En cuanto uno de los jugadores llega a diez, los dos marcadores vuelven a cero."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma bola com seis pixels de largura",
+              "paragraphs": [
+                "Nos exemplos para Arduino, o jogo para dois se chama Pong Multiplayer. Um cabo liga os consoles pelas portas I²C. Cada jogador move a raquete com os botões para cima e para baixo. O segundo aparelho informa ao primeiro a altura da sua raquete. O primeiro calcula os rebotes e marca os pontos.",
+                "Para produzir o efeito de espelho, o segundo console leva em conta a largura da bola. Dos 84 pontos da tela, ele subtrai os seis que a bola ocupa e depois a coordenada que recebeu. Assim que um dos jogadores faz dez pontos, os dois placares voltam a zero."
+              ]
+            },
+            "fr": {
+              "heading": "Une balle de six pixels de large",
+              "paragraphs": [
+                "Dans les exemples fournis pour Arduino, le jeu à deux s’appelle Pong Multiplayer. Un câble relie les ports I²C des deux consoles. Chaque joueur déplace sa raquette avec les touches haut et bas. La seconde machine indique à la première à quelle hauteur se trouve sa raquette. La première calcule les rebonds et tient le score.",
+                "Pour obtenir l’effet miroir, la seconde console tient compte de la largeur de la balle. Des 84 points de l’écran, elle retranche les six qu’occupe la balle, puis la coordonnée reçue. Dès qu’un des joueurs arrive à dix, les deux compteurs reviennent à zéro."
+              ]
+            },
+            "de": {
+              "heading": "Ein Ball von sechs Pixeln Breite",
+              "paragraphs": [
+                "Unter den Beispielen für Arduino heißt das Spiel für zwei Pong Multiplayer. Ein Kabel verbindet die Konsolen über ihre I²C-Anschlüsse. Die Spieler bewegen ihre Schläger mit den Richtungstasten nach oben und unten. Die zweite Konsole teilt der ersten die Höhe ihres Schlägers mit. Die erste berechnet, wie der Ball abprallt, und zählt die Punkte.",
+                "Für den Spiegeleffekt muss die zweite Konsole die Breite des Balls berücksichtigen. Von den 84 Punkten der Anzeige zieht sie die sechs des Balls und dann die empfangene Koordinate ab. Sobald jemand zehn Punkte erreicht, springen beide Zähler auf null."
+              ]
+            },
+            "ja": {
+              "heading": "幅6ドットのボール",
+              "paragraphs": [
+                "Arduino用のサンプルでは二人用のゲームに『Pong Multiplayer』という名前がついている。双方のI²C端子をケーブルで結び、上下のボタンでそれぞれのラケットを動かす。2台目から1台目にラケットの高さを伝える。ボールの跳ね返りの計算と得点の管理は1台目が引き受ける。",
+                "左右を反転させるにはボールの幅も計算に入れる必要がある。2台目は画面の幅84ドットからボールの幅6ドットを引き、さらに受け取った座標を引く。どちらかが10点を取ると両方の得点がゼロに戻る。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "六像素宽的球",
+              "paragraphs": [
+                "在 Arduino 示例里，那款双人游戏叫《Pong Multiplayer》。用线把两台机器的 I²C 接口连起来，双方各用上下键移动球拍。第二台把自己这边球拍的高度告诉第一台。计算球的反弹和记分都归第一台管。",
+                "第二台在翻转画面时还得考虑球的宽度。把屏幕宽度84减去球占的6个像素，再减去收到的坐标，就是球在这块屏幕上的横坐标。任何一方拿到10分，双方的分数就都归零。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              7
+            ],
+            [
+              14,
+              15
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "How many left France?",
+              "paragraphs": [
+                "In October 2014 Le Parisien reported a thousand consoles sold in 45 days. Rodot put France’s share at ten per cent. Many of the others went to the United States.",
+                "By late 2017 the machine had acquired a surname, Classic, to distinguish it from the new Gamebuino META. Even then the figures differed. The company spoke of 5,000 buyers. A few weeks later Le Progrès reported 4,000 machines sold."
+              ]
+            },
+            "ru": {
+              "heading": "Сколько приставок уехало из Франции",
+              "paragraphs": [
+                "В октябре 2014 года Le Parisien сообщила, что за 45 дней продана тысяча приставок. По словам Родо, десятая часть продаж пришлась на Францию. Много приставок отправили в США.",
+                "К концу 2017 года у первой Gamebuino появилось уточнение к имени — Classic. Так её отличали от новой Gamebuino META. Цифры расходились уже тогда. Компания говорила о пяти тысячах покупателей. Через несколько недель Le Progrès написала о четырёх тысячах проданных приставок."
+              ]
+            },
+            "es": {
+              "heading": "¿Cuántas salieron de Francia?",
+              "paragraphs": [
+                "En octubre de 2014 Le Parisien informó de mil consolas vendidas en 45 días. Rodot atribuyó a Francia un diez por ciento de las ventas. Muchas unidades viajaron a Estados Unidos.",
+                "A finales de 2017, la Gamebuino original ya llevaba el apellido Classic para distinguirla de la nueva Gamebuino META. Por entonces las cifras ya diferían. La empresa hablaba de 5.000 compradores. Unas semanas más tarde, Le Progrès informó de 4.000 consolas vendidas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quantos saíram da França?",
+              "paragraphs": [
+                "Em outubro de 2014, o jornal Le Parisien informou que mil consoles haviam sido vendidos em 45 dias. Segundo Rodot, a França respondia por dez por cento das vendas. Muitos aparelhos foram para os Estados Unidos.",
+                "No fim de 2017, o primeiro Gamebuino já tinha ganhado o sobrenome Classic para distingui-lo do novo Gamebuino META. Os números já divergiam. A empresa falava em 5 mil compradores. Algumas semanas depois, o Le Progrès noticiou a venda de 4 mil aparelhos."
+              ]
+            },
+            "fr": {
+              "heading": "Combien ont quitté la France ?",
+              "paragraphs": [
+                "En octobre 2014, Le Parisien fait état de mille consoles vendues en 45 jours. Selon Rodot, la France représente 10 % des ventes. Une bonne partie des machines est partie aux États-Unis.",
+                "Fin 2017, la Gamebuino a pris le nom de Classic pour la distinguer de la nouvelle Gamebuino META. Déjà, les chiffres divergent. L’entreprise évoque 5 000 acheteurs. Quelques semaines plus tard, Le Progrès parle de 4 000 consoles vendues."
+              ]
+            },
+            "de": {
+              "heading": "Wie viele gingen ins Ausland?",
+              "paragraphs": [
+                "Im Oktober 2014 berichtete Le Parisien von tausend verkauften Konsolen in 45 Tagen. Rodot zufolge entfielen zehn Prozent der Verkäufe auf Frankreich. Viele Geräte gingen in die USA.",
+                "Ende 2017 trug der erste Gamebuino den Zusatz Classic, um ihn vom neuen Gamebuino META zu unterscheiden. Schon damals wichen die Zahlen voneinander ab. Das Unternehmen sprach von 5.000 Käufern. Ein paar Wochen später meldete Le Progrès 4.000 verkaufte Geräte."
+              ]
+            },
+            "ja": {
+              "heading": "何台がフランスを出たか",
+              "paragraphs": [
+                "2014年10月、『Le Parisien』は45日間で1,000台売れたと報じた。ロドによるとフランス国内で売れたのは1割で、米国にも数多く渡った。",
+                "2017年末には新型のGamebuino METAと区別するため、初代にはClassicという呼び名がついていた。この頃にもすでに数字に食い違いがある。メーカー発表の購入者は5,000人。数週間後に『Le Progrès』が報じた販売台数は4,000台だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "有多少台出了法国？",
+              "paragraphs": [
+                "2014年10月，《巴黎人报》报道，这款掌机45天内卖出了一千台。罗多说，法国只占销量的一成，有不少机器去了美国。",
+                "到2017年底，为了跟新机 Gamebuino META 区分，初代已经有了 Classic 这个称呼。当时的数字就有出入。厂商说有五千名买家，几周后《Le Progrès》报道的销量则是四千台。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "pokitto",

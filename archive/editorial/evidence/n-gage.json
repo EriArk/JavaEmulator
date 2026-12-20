@@ -1,0 +1,222 @@
+{
+  "id": "n-gage",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://allaboutsymbian.com/images/ngage/manuals/User%20Manual%20TonyHawksProSkater.pdf#page=16",
+      "type": "manual",
+      "language": "en",
+      "date": "2003",
+      "by": "Nokia & Activision",
+      "title": "Tony Hawk’s Pro Skater for N-Gage, 9356951, issue 02",
+      "locator": "pp. 3–7, 13 and 16",
+      "supports": "Original battery and SIM procedure, one card per participant over Bluetooth, keys, Horse Play, Graffiti and camera editing, GPRS for Arena. Ideaworks3D team for this edition.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2",
+        "2.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://db.hfsplay.fr/files/2019/09/11/nokia-n-gage_O75pEQx.pdf#page=26",
+      "type": "manual",
+      "language": "en",
+      "date": "2003",
+      "by": "Nokia",
+      "title": "Nokia N-Gage, NEM-4, 9361488, issue 2 EN",
+      "locator": "pp. 25–26, Memory card",
+      "supports": "MultiMediaCard, device off, cover, lift battery, contacts down.",
+      "passages": [
+        "card",
+        "facts"
+      ]
+    },
+    {
+      "url": "https://www.wired.com/2003/10/nokias-n-gage-hits-the-streets/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2003-10-07",
+      "by": "Reuters / Wired",
+      "title": "Nokia’s N-Gage Hits the Streets",
+      "locator": "Helsinki and Los Angeles report, launch, Shuster and price check",
+      "supports": "Opening day. Prices observed in Finland and Italy, contract offer in the Netherlands, six to nine million goal and Helsinki retail reports.",
+      "passages": [
+        "facts",
+        "4.1",
+        "6.1"
+      ]
+    },
+    {
+      "url": "https://www.theregister.com/on-prem/2003/12/05/nokia-n-gage/1224470?page=2",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2003-12-05",
+      "by": "Tony Smith / The Register",
+      "title": "Nokia N-Gage",
+      "locator": "SIM requirement, LCD and controls, Coming out to play",
+      "supports": "176 × 208, direction pad and numeric keys. His Tomb Raider test, grip, awkward calling, resuming after switching and warning about lost progress.",
+      "passages": [
+        "facts",
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/fr/news-release/2003/08/20/1847063/0/en/play-share-and-compete-via-the-n-gage-tm-arena.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-08-20",
+      "by": "Nokia",
+      "title": "Play, share and compete via the N-Gage(TM) Arena!",
+      "locator": "Opening, Ilkka Raiskinen and feature list",
+      "supports": "Planned launch alongside the deck, playing against a recorded shadow, clips, trial and separate data charges.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.biz/n-gage-is-live/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2008-04-03",
+      "by": "Stuart Dredge / PocketGamer.biz",
+      "title": "N-Gage is live!",
+      "locator": "Opening and Nokia showroom check",
+      "supports": "Dredge describes finding the live site via a Facebook status and seeing four titles, including Creatures of the Deep.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/de/news-release/2008/04/07/1848799/0/en/n-gage-goes-live-with-new-games-devices.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2008-04-07",
+      "by": "Nokia",
+      "title": "N-Gage goes live with new games, devices",
+      "locator": "Espoo announcement, compatible devices and price paragraph",
+      "supports": "Global launch announcement for the download service, N81 and N95 among supported devices, free trials and expected price range.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://allaboutsymbian.com/features/item/Nokia_Next_Generation_N-Gage_FAQ.php",
+      "type": "secondary",
+      "language": "en",
+      "date": "2007-08-27",
+      "by": "Tzer2 / All About Symbian",
+      "title": "Nokia N-Gage (Next Generation / 2.0) FAQ",
+      "locator": "Where do I buy, pricing, original game cards, Symbian S60",
+      "supports": "Revised FAQ. Downloads, rental for a day or week, buying from trial, Symbian editions and card incompatibility.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://allaboutsymbian.com/news/item/10673_Farewell_N-Gage-Nokia_to_shutt.php",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2009-10-30",
+      "by": "Rafe Blandford / All About Symbian",
+      "title": "Farewell N-Gage - Nokia to shutter gaming service",
+      "locator": "Key points",
+      "supports": "What Nokia said it would stop publishing and its planned move to Ovi Store. Purchases and Arena scheduled separately.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2009/11/02/ovi-store-the-new-home-for-mobile-gaming/",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-11-02",
+      "by": "Nokia / Devices Blog",
+      "title": "Ovi Store – the new home for mobile gaming",
+      "locator": "Opening",
+      "supports": "Nokia’s account of the transition to common distribution through Ovi Store.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://yle.fi/a/74-20053557",
+      "type": "interview",
+      "language": "fi",
+      "date": "2023-10-07",
+      "by": "Pekka Ruissalo / Yle",
+      "title": "Nokia kaupitteli aikoinaan pelipuhelinta vähäpukeisten naisten avulla – seurauksena oli miljoonia maksanut katastrofi",
+      "locator": "Opening, Soitellen sotaan and interview with Niklas Nylund",
+      "supports": "Tampere development, earpiece placement and Vapriikki researcher’s account of haste and the narrow marketing audience.",
+      "passages": [
+        "4.1",
+        "5.2",
+        "6.2"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2004/04/14/1846966/0/en/Nokia-Welcomes-The-N-Gage-QD-Game-Deck-To-The-Mobile-Gaming-Family.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2004-04-14",
+      "by": "Nokia",
+      "title": "Nokia Welcomes The N-Gage QD Game Deck To The Mobile Gaming Family!",
+      "locator": "Opening and Ilkka Raiskinen’s remarks",
+      "supports": "QD announcement, hot swap, repositioned speaker and microphone, compatibility with earlier titles.",
+      "passages": [
+        "card",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2004/05/26/1847243/0/en/N-Gage-QD-game-deck-starts-shipping-in-Europe-Africa-and-Asia-Pacific.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2004-05-26",
+      "by": "Nokia",
+      "title": "N-Gage QD game deck starts shipping in Europe, Africa and Asia Pacific",
+      "locator": "First three paragraphs",
+      "supports": "Shipment date and regions, game shops, operator outlets and existing titles.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.vuosikertomukset.net/resources/Nokia/fin/osavuosikatsaukset/Nokia_tilinpaatostiedote_2004.pdf#page=17",
+      "type": "primary",
+      "language": "fi",
+      "date": "2005-01-27",
+      "by": "Nokia",
+      "title": "Nokian vuoden 2004 viimeisen neljänneksen liikevaihto 9,1 miljardia euroa, osakekohtainen tulos 0,23 euroa",
+      "locator": "p. 9, Multimedia, immediately before Enterprise Solutions",
+      "supports": "Company reports 1.3 million cumulative N-Gage devices by the end of 2004, not a breakdown by revision.",
+      "passages": [
+        "6.1"
+      ]
+    }
+  ],
+  "limits": [
+    "Figures are Nokia’s early goal and reported cumulative device sales. No inference about retail sell-through, regional share or lifetime totals. The speculative loss estimate in Yle is not used. Dated comments by Nylund are a later interpretation.",
+    "The Tony Hawk guide describes both local modes and supports editing clips. The shadow example comes from Nokia’s general Arena presentation, not a claim about that particular game. Smith’s experience of resuming a game is not a save guarantee.",
+    "Nokia’s releases were read through indexed copies following direct 403 responses. Dredge saw a live website before the formal announcement. The evolving FAQ retains its original 2007 dateline despite later edits. Its lower price bound differs from Nokia’s launch projection, so use Nokia’s projection. The 2009 transition plan does not date a server shutdown."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

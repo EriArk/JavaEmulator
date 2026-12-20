@@ -1,0 +1,235 @@
+{
+  "id": "symbian",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://gsmonline.pl/artykuly/nokia-6600-test-recenzja",
+      "type": "contemporary review",
+      "language": "pl",
+      "date": "2003-11-27",
+      "by": "GSMONLINE.PL",
+      "title": "Test Nokia 6600",
+      "locator": "Wygląd telefonu, startup and storage, Try & Buy, then archived comment by adam, 28 November 16:54",
+      "supports": "Symbian 7.0s, Series 60, 176 × 208, 32 MB MMC under battery, 12 seconds to PIN in this test. Three launches, Rocket Pinball and Lemonade Tycoon. €15.90 for the latter. A reader’s rough conversion and objection to paying again.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.3"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2003/10/27/1846262/0/en/Shipments-of-the-Nokia-6600-smartphone-begin.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-10-27",
+      "by": "Nokia",
+      "title": "Shipments of the Nokia 6600 smartphone begin",
+      "locator": "Opening, Try and buy applications, other key features and note marked *",
+      "supports": "Europe and Africa, removable card, three trials, purchase outlets, Pinball and explicit market and channel variation. Series 60 and MIDP 2.0.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2003/10/27/1846263/0/fi/Nokia-6600-%C3%A4lypuhelimen-toimitukset-alkavat.html",
+      "type": "primary",
+      "language": "fi",
+      "date": "2003-10-27",
+      "by": "Nokia",
+      "title": "Nokia 6600 -älypuhelimen toimitukset alkavat",
+      "locator": "Opening, Try&Buy and Wayfinder Mobile MapGuide paragraph",
+      "supports": "Start of shipments, 32 MB card, Software Market and the placement of Pinball after a map application.",
+      "passages": [
+        "card",
+        "4.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.theregister.com/on-prem/2004/07/21/symbian-founder-on-mobile-past-present-and-future/1047186",
+      "type": "interview",
+      "language": "en",
+      "date": "2004-07-21",
+      "by": "Andrew Orlowski / The Register",
+      "title": "Symbian founder on mobile past, present and future",
+      "locator": "Opening, Software is a service and first exchange",
+      "supports": "Colly Myers, Psion and the kernel team. His reply about Symbian applications on his 6600, his views on selling software and services.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.wired.com/1998/06/big-allies-push-tiny-device/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1998-06-24",
+      "by": "Reuters / Wired",
+      "title": "Big Allies Push Tiny Device",
+      "locator": "Helsinki dispatch, opening and Potter’s proposal",
+      "supports": "Psion, Nokia and Ericsson announced Symbian around Psion’s EPOC. Motorola was to join later.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.instructionsmanuals.com/sites/default/files/2019-05/Nokia-6600-en.pdf#page=102",
+      "type": "manual",
+      "language": "en",
+      "date": "2004",
+      "by": "Nokia",
+      "title": "Nokia 6600 User Guide, 9231475, issue 2",
+      "locator": "pp. 11, 96–98 (PDF pp. 24 and 109–111)",
+      "supports": "Hold Menu to switch, memory pressure. Application manager, Symbian SIS and Java JAR installation, Bluetooth, mail and PC Suite Installs folder.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://polygamia.pl/polscy-tworcy-gier-od-a-do-z-infinite-dreams%2C6561893984106113a",
+      "type": "interview",
+      "language": "pl",
+      "date": "2013-09-14",
+      "by": "Infinite Dreams / Polygamia, marcindmjqtx",
+      "title": "Polscy twórcy gier od A do Z: Infinite Dreams",
+      "locator": "Questions 3 to 5",
+      "supports": "The studio identifies Gliwice and dates its Symbian games Sky Force, Super Miners and K-Rally. List spelling KRally.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.idreams.pl/sky_force.html",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Infinite Dreams",
+      "title": "Sky Force",
+      "locator": "Game description and Unique features",
+      "supports": "Seven levels, textured 3D objects on 2D backgrounds, weapons and weather. Later catalogue page for the original game.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.ifanzine.com/interview-with-infinite-dreams-2/",
+      "type": "interview",
+      "language": "en",
+      "date": "2011-10-27",
+      "by": "Sean Koch / iFanzine",
+      "title": "Interview with Infinite Dreams",
+      "locator": "First question, K-Rally and closing credits",
+      "supports": "Marek Wyszyński on the move from Game Boy Advance games to smartphones around 2004 and the first iPhone port. K-Rally spelling.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.nokia.com/newsroom/nokia-acquires-symbian-limited/",
+      "type": "primary",
+      "language": "en",
+      "date": "2008-12-02",
+      "by": "Nokia",
+      "title": "Nokia acquires Symbian Limited",
+      "locator": "First paragraph",
+      "supports": "Completion of the offer for the operating system company.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.nokia.com/system/files/files/04-11022011-nokia-outlines-new-strategy-introduces-new-leadership-operational-structure-pdf.pdf#page=2",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-02-11",
+      "by": "Nokia",
+      "title": "Nokia outlines new strategy, introduces new leadership, operational structure",
+      "locator": "pp. 1–2, planned move to Windows Phone",
+      "supports": "Planned change of primary smartphone platform and continued use of Symbian.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.theregister.com/on-prem/2004/04/02/nokia-6600-smart-phone/715181?page=2",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2004-04-02",
+      "by": "Tony Smith / The Register",
+      "title": "Nokia 6600 smart phone",
+      "locator": "Screen and keypad, paragraphs before the calendar view",
+      "supports": "Series 60 as interface, Symbian as OS, thumb typing, five-way joystick and volume during calls.",
+      "passages": [
+        "facts",
+        "2.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2004/02/23/1846653/0/en/Nokia-at-the-3GSM-World-Congress-in-Cannes-2004-Multimedia-Enterprise-and-3G-key-drivers-in-the-expanding-Mobility-era.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2004-02-23",
+      "by": "Nokia",
+      "title": "Nokia at the 3GSM World Congress in Cannes 2004: Multimedia, Enterprise and 3G - key drivers in the expanding Mobility era",
+      "locator": "Mobile multimedia paragraph",
+      "supports": "Over two million Nokia 6600 units shipped since October 2003 by the February announcement.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://allaboutsymbian.com/reviews/item/Lemonade_Tycoon.php",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2004-04-27",
+      "by": "Ewan Spence / All About Symbian",
+      "title": "Review: Lemonade Tycoon",
+      "locator": "Version 1.0.24, recipe, pricing, controls and locations",
+      "supports": "Series 60 test. Ice versus flavour, recipe and price experiment, numerical shortcuts, $100 beach rent.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.theregister.com/off-prem/2003/06/16/nokia-launches-mass-market-smartphone/1267266",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2003-06-16",
+      "by": "Andrew Orlowski / The Register",
+      "title": "Nokia launches mass market smartphone",
+      "locator": "Helsinki introduction and Anssi Vanjoki’s comments",
+      "supports": "June unveiling, absence of sliding keyboard, Vanjoki’s account of bulk.",
+      "passages": [
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "Nokia’s Finnish and English notices are two editions of one release. They name Pinball generically. The Polish review identifies two games. Do not assume its bundle or euro prices worldwide. The activation comment records one reader’s rounded arithmetic, not an official zloty price. Nothing here verifies the exact binary on that card against Spence’s later Series 60 review.",
+    "Myers’s answer refers to applications he was running, not an inventory of every program ever installed or a consumer survey. The studio’s first iPhone game was a port. Its later product page is not evidence for a 2004 distribution channel or for compatibility with this individual 6600. Shipment volume does not measure retail sales or active players.",
+    "Nokia’s three GlobeNewswire notices and iFanzine were read via indexed articles when direct scripted requests returned 403. The US edition of the Nokia guide supports operating procedures only, not European or African bundle contents."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

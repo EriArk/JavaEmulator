@@ -1,0 +1,235 @@
+{
+  "id": "gamebuino",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://gamebuino.com/gamebuino-classic",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Gamebuino",
+      "title": "Gamebuino Classic",
+      "locator": "What is Gamebuino? and Specifications",
+      "supports": "2014 Classic, 84 × 48, automatic backlight, storage, micro USB and two I²C expansion sockets to link consoles.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/3.Advanced/PongMulti/PongMulti.ino",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-03-03",
+      "by": "Gamebuino / GitHub",
+      "title": "PongMulti.ino",
+      "locator": "Declarations for the two paddles and ball, setup and loop",
+      "supports": "Host and Join menu, local paddle at zero, remote one at display width minus its width, six-pixel ball and up and down. Dates on code records identify the snapshot ab82e57e.",
+      "passages": [
+        "card",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/3.Advanced/PongMulti/slave.ino",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-03-03",
+      "by": "Gamebuino / GitHub",
+      "title": "PongMulti, slave.ino",
+      "locator": "requestEvent and receiveEvent",
+      "supports": "Player height report, mirrored ball position on receipt and assignment of the two scores.",
+      "passages": [
+        "card",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://shop.gamebuino.com/fr/consoles/8-gamebuino-console-3770023699013.html",
+      "type": "primary",
+      "language": "fr",
+      "date": null,
+      "by": "Gamebuino",
+      "title": "Gamebuino Classic",
+      "locator": "Description, matériel et programmation",
+      "supports": "France, Arduino Uno architecture, ATmega328, 2 KB RAM, Nokia 5110-type LCD with LED backlight, microSD. The bundle available now differs from 2014.",
+      "passages": [
+        "facts",
+        "1.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://forum.arduino.cc/t/gamebuino-now-on-indiegogo-make-your-own-8-bit-games/219727",
+      "type": "developer",
+      "language": "en",
+      "date": "2014-03-14",
+      "by": "Aurélien Rodot and janost / Arduino Forum",
+      "title": "Gamebuino now on Indiegogo — make your own 8-bit games",
+      "locator": "Posts 1–3, 14–15 March 2014",
+      "supports": "Colour-screen objection, Rodot’s reply about ease of tinkering, low cost and time spent on a Nokia 3310.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.loire.fr/upload/docs/application/pdf/2017-02/lm122_web.pdf#page=28",
+      "type": "contemporary report",
+      "language": "fr",
+      "date": "2017-03",
+      "by": "Département de la Loire / Loire Magazine 122",
+      "title": "Gamebuino, la console qui cartonne",
+      "locator": "Made in Loire, p. 28, March–April issue",
+      "supports": "Rodot studied mechanical engineering at ENISE in Saint-Étienne. His account of 90% of customers abroad.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.leparisien.fr/etudiant/jobs-stages/gamebuino-un-etudiant-cree-la-console-de-jeux-a-petit-prix-HSPRHWQEYNNLLJKIELBPPOJF34.php",
+      "type": "interview",
+      "language": "fr",
+      "date": "2014-10-13",
+      "by": "Le Parisien Étudiant",
+      "title": "Gamebuino, un étudiant crée la console de jeux à petit prix",
+      "locator": "Campaign target, first 45 days and Rodot’s comments on destinations",
+      "supports": "€3,000 sought, 1,000 consoles reported, 10% in France according to Rodot, US buyers. Contemporary reporting with direct quotes.",
+      "passages": [
+        "2.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://mag.mo5.com/49090/gamebuino-une-console-arduino-sur-indiegogo/",
+      "type": "contemporary report",
+      "language": "fr",
+      "date": "2014-03-22",
+      "by": "Guillaume Verdin / Le Mag de MO5.COM",
+      "title": "Gamebuino, une console Arduino sur Indiegogo",
+      "locator": "Paragraph ending in the €6,666 stretch target",
+      "supports": "€35 with postage and conditional microSD offer. I²C accessories, link cable. No test of simultaneous player limit.",
+      "passages": [
+        "card",
+        "2.1",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://platis.solutions/blog/2014/07/30/gamebuino/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2014-07-30",
+      "by": "Dimitris Platis",
+      "title": "Gamebuino: An über-cool open source gaming console",
+      "locator": "First day, package and possible projects",
+      "supports": "Backer’s date of receipt, Snake and Pong, bag, cable, reader and card. Proposed remote control use.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/4.Utilities/Loader/Loader.ino",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-03-03",
+      "by": "Gamebuino / GitHub",
+      "title": "Loader.ino",
+      "locator": "loop, loadSelectedFile",
+      "supports": "First press of A after selecting a title. Search for HEX programs, saving the program name and restoring data before loading.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/4.Utilities/Loader/displayGameScreen.ino",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-03-03",
+      "by": "Gamebuino / GitHub",
+      "title": "Loader, displayGameScreen.ino",
+      "locator": "MENU_PLAY, confirmation branch, floppy8x8, initDisplayGameScreen",
+      "supports": "A to play by default, disk icon for a save, removal of the SAV alone or the program and information files, hold to confirm.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/3.Advanced/PongMulti/master.ino",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-03-03",
+      "by": "Gamebuino / GitHub",
+      "title": "PongMulti, master.ino",
+      "locator": "updateMaster, masterRead and masterWrite",
+      "supports": "Receives paddle position, tracks disconnection, sends scores and ball coordinates to the second handheld.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://github.com/Gamebuino/Gamebuino-Classic/blob/ab82e57ec2efd280f7ad193be81ec8b88fd38c0b/examples/3.Advanced/PongMulti/updateGame.ino",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-03-03",
+      "by": "Gamebuino / GitHub",
+      "title": "PongMulti, updateGame.ino",
+      "locator": "Collision branches and final score reset",
+      "supports": "Host updates position, bounces, scoring. Both counters zeroed on a score greater than nine.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.leprogres.fr/loire-42-edition-saint-etienne-metropole/2017/12/09/la-console-made-in-sainte-repart-a-la-conquete-du-monde",
+      "type": "contemporary report",
+      "language": "fr",
+      "date": "2017-12-09",
+      "by": "C. G. / Le Progrès",
+      "title": "La console « made in Sainté » repart à la conquête du monde",
+      "locator": "Opening of the Saint-Étienne report",
+      "supports": "Retrospective campaign estimate near €33,000, roughly 1,000 contributors and 4,000 consoles. No reliance on the rest of the story behind the subscription prompt.",
+      "passages": [
+        "2.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://gamebuino.com/fr/press",
+      "type": "primary",
+      "language": "fr",
+      "date": "2017-11-17",
+      "by": "Aadalie / Gamebuino",
+      "title": "Presse",
+      "locator": "Communiqué de Saint-Étienne, Gamebuino Classic and META",
+      "supports": "Later company figure of 5,000 buyers, introduction of the successor. Distinct from the contemporaneous article’s first 45 days.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Rodot recalled his Nokia 3310. The shop compares the panel to a 5110. Both descriptions refer to the small monochrome format, not evidence of salvaged parts. A 2012 Arduino forum prototype is not identified here as a retail Classic. The legacy wiki had an invalid certificate. Menus are taken from the project’s own code at a named revision.",
+    "Platis calls a game Pong. It could have been the solo version. The two-console example is treated separately and examined as code, not a report of an actual cable test or current emulator support. A company number for buyers and a newspaper estimate for units diverge. Neither is a lifetime total. No standard microSD contents inferred from a later shop listing."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

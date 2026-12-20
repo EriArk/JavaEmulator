@@ -1093,55 +1093,588 @@
     },
     {
       "id": "gameking",
-      "device": "TimeTop GameKing",
-      "year": "2003",
-      "maker": "TimeTop",
+      "device": "TimeTop GameKing GM-218",
+      "year": "2003–2004",
+      "maker": "Guangzhou Daidaixing (TimeTop)",
       "country": "CN",
       "image": "design-concepts/platform-stickers/gameking.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=gameking",
-        "https://github.com/mamedev/mame/blob/master/src/mame/handheld/gameking.cpp"
+        "https://www.obsoleteworlds.com/2003.html",
+        "https://www.obsoleteworlds.com/2004.html",
+        "https://pyra-handheld.com/boards/threads/gameking-first-impressions.13796/",
+        "https://padandpixel.com/gameking-2003/",
+        "https://web.archive.org/web/20040923041022/http://www.timetopcn.com:80/company.asp",
+        "https://www.famicn.com/index.html",
+        "https://www.zhangjiquan.com/handheld/gameking",
+        "https://web.archive.org/web/20041128110247/http://www.gbax.com:80/",
+        "https://web.archive.org/web/20041122031909/http://www.gbax.com/new/retro.html",
+        "https://lofi-gaming.org.uk/articles/gameking/",
+        "https://www.obsoleteworlds.com/drifter.html",
+        "https://www.obsoleteworlds.com/minermine-battle.html",
+        "https://blog.12bit.club/?post=2",
+        "https://github.com/mamedev/mame/blob/774a180df2b6ef9c53e48337792256817c50f768/src/mame/handheld/gameking.cpp"
       ],
       "specs": {
-        "display": "48 × 32 px (original)",
+        "display": "LCD · 48 × 32 px",
         "media": "ROM cartridges",
-        "input": "D-pad / buttons"
+        "input": "D-pad / A / B"
       },
       "copy": {
         "en": {
-          "headline": "A tiny screen with big ambition",
-          "article": "TimeTop's GameKing arrived in 2003 with an extraordinary limitation: the first model drew games on just 48 by 32 monochrome pixels. Rather than matching the screens of larger handhelds, its developers made recognizable action and puzzle games out of blocks and movement. Later GameKing models experimented with color and different displays. It is an unusual reminder that a game can still feel alive when the picture is almost impossibly small."
+          "headline": "What B did in 2003",
+          "article": "On the GameKing, 2003 and 2004 were two games you could play on the same afternoon. Switch on without a cartridge, choose 2003 and press B to loop your plane out of the line of fire. Insert the 2004 cartridge and the pilot still does a loop at the start of a stage. Try B now and lightning sweeps the screen. You get three of those attacks per game."
         },
         "es": {
-          "headline": "Una pantalla mínima, grandes ideas",
-          "article": "El GameKing de TimeTop apareció en 2003 con una limitación extraordinaria: el primer modelo dibujaba juegos en solo 48 por 32 píxeles monocromos. En vez de igualar las pantallas de otras portátiles, sus creadores construyeron juegos de acción y puzles reconocibles con bloques y movimiento. Los modelos posteriores probaron pantallas distintas y color. Demostró que un juego puede sentirse vivo incluso con una imagen diminuta."
+          "headline": "Para qué servía B en 2003",
+          "article": "Con la GameKing podías jugar a 2003 y a 2004 en una misma tarde. Enciende la consola sin cartucho, elige 2003 y pulsa B. El avión hace un rizo para esquivar los disparos. Pon el cartucho de 2004. Al empezar la fase, el piloto sigue haciendo un rizo. Pero ahora, al pulsar B, una descarga de rayos barre la pantalla. Tienes tres ataques así por partida."
         },
         "pt-BR": {
-          "headline": "Tela mínima, ideias enormes",
-          "article": "O GameKing da TimeTop chegou em 2003 com uma limitação incrível: o primeiro modelo desenhava jogos em apenas 48 por 32 pixels monocromáticos. Em vez de competir com telas maiores, os criadores fizeram jogos de ação e quebra-cabeças reconhecíveis usando blocos e movimento. Modelos posteriores exploraram outras telas e cores. A história mostra que um jogo pode ganhar vida mesmo com uma imagem minúscula."
+          "headline": "Para que servia o botão B em 2003",
+          "article": "No GameKing, dava para jogar 2003 e 2004 na mesma tarde. Ligue o portátil sem cartucho, escolha 2003 e aperte B. Seu avião dá um looping para fugir dos tiros. Coloque o cartucho de 2004. O piloto ainda faz a manobra no começo de cada fase. Só que agora, ao apertar B, uma descarga de raios varre a tela. São três ataques desses por partida."
         },
         "ru": {
-          "headline": "Большие идеи на крошечном экране",
-          "article": "GameKing от TimeTop вышла в 2003 году с почти невероятным ограничением: экран первой модели показывал всего 48 × 32 монохромных пикселя. Вместо гонки за качеством изображения разработчики создавали узнаваемые аркады и головоломки из крупных блоков и движения. Поздние версии GameKing экспериментировали с цветом и другими дисплеями. Эта приставка напоминает, что игра может оставаться живой даже на почти невозможном разрешении."
+          "headline": "Как работала кнопка B в «2003»",
+          "article": "На GameKing за один вечер можно было сыграть и в «2003», и в «2004». Включите приставку без картриджа, выберите «2003» и нажмите B. Самолёт уйдёт из-под огня, сделав мёртвую петлю. Вставьте картридж с «2004». В начале уровня лётчик по-прежнему выписывает петлю. Зато теперь от нажатия на B весь экран заливают молнии. На игру даётся три таких удара."
         },
         "fr": {
-          "headline": "Un tout petit écran, de grandes idées",
-          "article": "La GameKing de TimeTop arrive en 2003 avec une limite étonnante : le premier modèle affiche seulement 48 × 32 pixels monochromes. Au lieu de rivaliser avec les grands écrans, ses créateurs composent des jeux d'action et de réflexion reconnaissables à partir de blocs et de mouvements. Les versions suivantes tentent d'autres écrans et la couleur. Même une image minuscule peut faire vivre un jeu."
+          "headline": "À quoi servait le bouton B dans 2003",
+          "article": "Sur la GameKing, on pouvait jouer à 2003 et à 2004 dans le même après-midi. Allumez la console sans cartouche, choisissez 2003 et appuyez sur B. Votre avion fait un looping pour échapper aux tirs. Insérez la cartouche de 2004. Le pilote exécute encore un looping en début de niveau. Mais si vous appuyez sur B, des éclairs balaient l’écran. Vous avez droit à trois attaques de ce genre par partie."
         },
         "de": {
-          "headline": "Winziges Bild, große Ideen",
-          "article": "Der GameKing von TimeTop erschien 2003 mit einer ungewöhnlichen Grenze: Das erste Modell zeichnete Spiele auf nur 48 mal 32 monochromen Pixeln. Statt mit größeren Bildschirmen zu konkurrieren, entwickelten die Macher erkennbare Action- und Rätselspiele aus Blöcken und Bewegung. Spätere Modelle experimentierten mit Farbe und anderen Displays. Die Konsole zeigt, dass ein Spiel selbst auf kaum vorstellbar kleiner Auflösung lebendig wirken kann."
+          "headline": "Was die Taste B in „2003“ bewirkte",
+          "article": "Auf dem GameKing konnte man „2003“ und „2004“ an einem Nachmittag spielen. Schaltet man ihn ohne Modul ein, wählt „2003“ und drückt B, entkommt der Flieger dem Beschuss mit einem Looping. Dann kommt das Modul „2004“ ins Gerät. Zu Beginn eines Levels fliegt der Pilot immer noch einen Looping. Doch drückt man jetzt B, fegen Blitze über den Bildschirm. Pro Spiel hat man drei solcher Angriffe."
         },
         "ja": {
-          "headline": "小さな画面に大きな発想",
-          "article": "TimeTopのGameKingは2003年、驚くほど厳しい制約とともに登場した。初代の画面はわずか48×32ドットのモノクロ表示だ。開発者は大きな画面を追う代わりに、ブロックと動きだけでアクションやパズルを成立させた。後継機ではカラーや異なる表示方式も試みられた。どれほど小さな映像でもゲームは生き生きと動ける、と教えてくれる機械だ。"
+          "headline": "『2003』でBを押すと",
+          "article": "GameKingなら午後のひとときに『2003』と『2004』の両方を遊べる。カートリッジを挿さずに電源を入れ、『2003』を選んでBボタンを押す。自機が宙返りして弾をかわす。次に『2004』のカートリッジを挿す。ステージの冒頭ではやはり宙返りを見せるが、今度はBを押すと画面中を稲妻が走る。この攻撃は1ゲームにつき3回使える。"
         },
         "zh-CN": {
-          "headline": "微小屏幕，大胆想象",
-          "article": "TimeTop 的 GameKing 于 2003 年推出，初代机型只有惊人的 48×32 像素黑白屏幕。开发者没有追逐更大的显示面积，而是用方块和运动构成可以辨认的动作与益智游戏。后续 GameKing 又尝试彩色及不同显示技术。它提醒我们：即使画面小得难以置信，游戏仍然可以充满生命力。"
+          "headline": "《2003》里的 B 键",
+          "article": "一台代代星游戏王，一个下午就能玩到《2003》和《2004》。不插卡开机，选《2003》，按下 B 键，飞机会翻个筋斗躲开炮火。换上《2004》的卡带，每关开头飞行员还是会表演一次筋斗。这时再按 B 键，扫过整个屏幕的是一道道闪电。每局能使三次这招。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Obsolete Worlds · Review: 2003",
+        "Obsolete Worlds · Review: 2004",
+        "GP32 forum, now Pyra · Gameking: First Impressions · 2004-09-22",
+        "Pad & Pixel · Examining Hong Kong’s 2003 GameKing · 2020-08-23",
+        "Internet Archive · 欢迎来到代代星电子科技有限公司网站！ · 2004-09-23",
+        "中文家用游戏博物馆 · GameKing: 代代星游戏王",
+        "掌机圈 · 代代星 GameKing掌机硬件参数和配置",
+        "Internet Archive · GBAX.com - GBA, GP32 & Zodiac · 2004-11-28",
+        "Internet Archive · GBAX.com - Treamcast Console and other Retro portables · 2004-11-22",
+        "Lofi Gaming · Gameking – Best Handheld Evaar",
+        "Obsolete Worlds · Review: Drifter (3-in-1)",
+        "Obsolete Worlds · Review: Miner/Mine Battle",
+        "12bit Blog · Game King GM-222 · 2014-02-08",
+        "MAME · gameking.cpp · 2026-08-02"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The loop in 2003",
+          "The lightning in 2004",
+          "The Brighton buyer’s first try",
+          "Crecente’s translucent GM-218",
+          "The Panyu factory",
+          "The first GameKing in China",
+          "A conflicting September date",
+          "The August GBAX offer",
+          "The November price list",
+          "deKay’s order",
+          "Snails in Drifter",
+          "The exit in Miner",
+          "The GM-222 box in Chinese",
+          "Display and cartridge in MAME"
+        ],
+        "ru": [
+          "Мёртвая петля в «2003»",
+          "Молнии в «2004»",
+          "Первая проба в Брайтоне",
+          "Полупрозрачная GM-218 у Кресенте",
+          "Фабрика в Паньюе",
+          "Первая GameKing в Китае",
+          "Спорная сентябрьская дата",
+          "Августовское предложение GBAX",
+          "Цены в ноябре",
+          "Заказ deKay",
+          "Улитки в Drifter",
+          "Выход из лабиринта в Miner",
+          "Китайский текст на коробке GM-222",
+          "Экран и картридж в MAME"
+        ],
+        "es": [
+          "El rizo en 2003",
+          "Los rayos en 2004",
+          "Primera partida en Brighton",
+          "La GM-218 translúcida de Crecente",
+          "La fábrica de Panyu",
+          "La primera GameKing en China",
+          "La fecha de septiembre en duda",
+          "La oferta de GBAX en agosto",
+          "La lista de precios de noviembre",
+          "El pedido de deKay",
+          "Caracoles en Drifter",
+          "La salida de Miner",
+          "El chino de la caja de la GM-222",
+          "Pantalla y cartucho en MAME"
+        ],
+        "pt-BR": [
+          "O looping em 2003",
+          "Os raios em 2004",
+          "Primeiro teste em Brighton",
+          "O GM-218 translúcido de Crecente",
+          "A fábrica de Panyu",
+          "O primeiro GameKing na China",
+          "Uma data controversa em setembro",
+          "A oferta de agosto da GBAX",
+          "Os preços de novembro",
+          "A encomenda de deKay",
+          "Caracóis em Drifter",
+          "A saída de Miner",
+          "O texto em chinês na caixa do GM-222",
+          "Tela e cartucho no MAME"
+        ],
+        "fr": [
+          "Le looping dans 2003",
+          "Les éclairs dans 2004",
+          "Premier essai à Brighton",
+          "La GM-218 translucide de Crecente",
+          "L’usine de Panyu",
+          "La première GameKing en Chine",
+          "La date de septembre en question",
+          "L’offre de GBAX en août",
+          "Les tarifs de novembre",
+          "La commande de deKay",
+          "Les escargots de Drifter",
+          "La sortie dans Miner",
+          "Le texte chinois sur la boîte GM-222",
+          "Écran et cartouche dans MAME"
+        ],
+        "de": [
+          "Der Looping in „2003“",
+          "Die Blitze in „2004“",
+          "Erster Versuch in Brighton",
+          "Crecentes durchscheinender GM-218",
+          "Das Werk in Panyu",
+          "Der erste GameKing in China",
+          "Die fragliche Septemberangabe",
+          "Das Augustangebot von GBAX",
+          "Die Preisliste vom November",
+          "Die Bestellung von deKay",
+          "Schnecken in Drifter",
+          "Der Ausgang in Miner",
+          "Chinesischer Text auf der GM-222-Packung",
+          "Display und Modul in MAME"
+        ],
+        "ja": [
+          "『2003』の宙返り",
+          "『2004』の稲妻",
+          "ブライトンの購入者の初プレイ",
+          "クレセンテが調べた半透明のGM-218",
+          "番禺の工場",
+          "中国の初代GameKing",
+          "食い違う9月の発売記録",
+          "GBAXの8月のセット販売",
+          "11月の価格表",
+          "deKayの注文",
+          "『Drifter』のカタツムリ",
+          "『Miner』の出口",
+          "GM-222の箱の中国語",
+          "MAMEでの画面とカートリッジ"
+        ],
+        "zh-CN": [
+          "《2003》里的筋斗",
+          "《2004》里的闪电",
+          "布赖顿买家的试玩感受",
+          "克雷森特手里的半透明 GM-218",
+          "番禺的工厂",
+          "初代游戏王",
+          "有出入的九月发售记录",
+          "GBAX 八月的套装报价",
+          "十一月价目表",
+          "deKay 的订单",
+          "《Drifter》里的蜗牛",
+          "《Miner》里的出口",
+          "GM-222 盒背的中文",
+          "MAME 中的屏幕和卡带"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "facts": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          14
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              5,
+              6
+            ],
+            [
+              4,
+              6,
+              7,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "From a factory in Panyu",
+              "paragraphs": [
+                "TimeTop was the name Guangzhou Daidaixing put on the GameKing. The company, registered in August 2002 after a reorganisation, made educational electronics for children in Panyu, a district of Guangzhou. It described a factory that could make the moulds for plastic parts, solder the electronics and assemble the finished product.",
+                "The Chinese Home Video Game Museum dates development of the original GM-218 to 2003. Journalist Brian Crecente also puts the release in 2003. One Chinese catalogue gives September 2004. A British shop already had the machine on offer in August."
+              ]
+            },
+            "ru": {
+              "heading": "Фабрика в районе Паньюй",
+              "paragraphs": [
+                "Под маркой TimeTop приставку выпускала компания «Дайдайсин» из Гуанчжоу. После реорганизации в августе 2002 года она зарегистрировалась под новым именем. В районе Паньюй компания делала детскую обучающую электронику. На своём сайте она рассказывала, что на фабрике могут и изготовить формы для пластмассовых деталей, и спаять электронику, и собрать готовое изделие.",
+                "Китайский музей домашних видеоигр относит разработку первой модели GM-218 к 2003 году. Журналист Брайан Кресенте тем же годом датирует и выход приставки. В одном китайском каталоге указан сентябрь 2004-го. А в Великобритании приставку уже предлагали в августе."
+              ]
+            },
+            "es": {
+              "heading": "Una fábrica de Panyu",
+              "paragraphs": [
+                "TimeTop era la marca con la que Guangzhou Daidaixing vendía la GameKing. La empresa se registró en agosto de 2002, tras una reorganización. Fabricaba aparatos electrónicos educativos para niños en Panyu, un distrito de Cantón. En su web explicaba que en la fábrica se hacían los moldes para las piezas de plástico, se soldaban los componentes y se montaba el producto final.",
+                "El Museo Chino de Videojuegos Domésticos sitúa en 2003 el desarrollo del primer modelo, el GM-218. El periodista Brian Crecente fecha el lanzamiento también en 2003. Un catálogo chino indica septiembre de 2004. En Gran Bretaña ya se anunciaba en agosto."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A fábrica de Panyu",
+              "paragraphs": [
+                "TimeTop era a marca que a Guangzhou Daidaixing usava no GameKing. Registrada em agosto de 2002 após uma reorganização, a empresa fabricava aparelhos eletrônicos educativos para crianças em Panyu, distrito de Guangzhou. No site, explicava que a fábrica tinha estrutura para produzir os moldes das peças plásticas, soldar os componentes e montar o produto final.",
+                "O Museu Chinês de Videogames Domésticos situa o desenvolvimento do primeiro modelo, o GM-218, em 2003. O jornalista Brian Crecente também data o lançamento de 2003. Um catálogo chinês indica setembro de 2004. Na Grã-Bretanha, uma loja já oferecia o aparelho em agosto."
+              ]
+            },
+            "fr": {
+              "heading": "Une usine à Panyu",
+              "paragraphs": [
+                "TimeTop était la marque sous laquelle Guangzhou Daidaixing commercialisait la GameKing. Immatriculée en août 2002 à la suite d’une réorganisation, l’entreprise fabriquait des appareils électroniques éducatifs pour enfants à Panyu, un district de Canton. Sur son site, elle expliquait que son usine pouvait réaliser les moules des pièces en plastique, souder les composants et assembler le produit fini.",
+                "Le Musée chinois du jeu vidéo domestique situe en 2003 la mise au point du premier modèle, la GM-218. Le journaliste Brian Crecente date aussi sa sortie de 2003. Un catalogue chinois indique septembre 2004. Or une boutique britannique proposait déjà la console en août."
+              ]
+            },
+            "de": {
+              "heading": "Aus einer Fabrik in Panyu",
+              "paragraphs": [
+                "Unter der Marke TimeTop vertrieb die Firma Guangzhou Daidaixing den GameKing. Das Unternehmen, nach einer Umstrukturierung im August 2002 eingetragen, stellte in Panyu, einem Bezirk von Guangzhou, elektronische Lernhilfen für Kinder her. Laut Firmenwebsite konnte das Werk die Formen für die Kunststoffteile fertigen, die Bauteile verlöten und die Geräte montieren.",
+                "Das chinesische Museum für Heimvideospiele datiert die Entwicklung des ersten Modells GM-218 auf 2003. Der Journalist Brian Crecente gibt auch als Erscheinungsjahr 2003 an. Ein chinesischer Katalog nennt September 2004. Ein britischer Händler bot das Gerät bereits im August an."
+              ]
+            },
+            "ja": {
+              "heading": "広州の番禺にある工場から",
+              "paragraphs": [
+                "GameKingをTimeTopのブランドで売り出したのは、広州の代代星という会社だった。2002年8月に事業の再編を経て設立登記し、広州市番禺区で子ども向けの電子教材を製造していた。会社案内によると、工場ではプラスチック部品の金型作りから部品のはんだ付け、製品の組み立てまでできた。",
+                "「中文家用游戏博物馆」によれば、初代GM-218が開発されたのは2003年。記者のブライアン・クレセンテは発売も2003年としている。中国の機種別カタログ「掌机圈」には2004年9月とあるが、英国の店ではすでにその年の8月に売りに出していた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "番禺的工厂",
+              "paragraphs": [
+                "推出游戏王的广州代代星用的是 TimeTop 这个英文品牌。公司于 2002 年 8 月重组后注册成立，在广州番禺生产儿童电子教育产品。按公司网站的介绍，从为塑料零件开模到焊接元件、组装成品，厂里都能做。",
+                "中文家用游戏博物馆将初代 GM-218 的开发时间记为 2003 年。记者布赖恩·克雷森特认为，掌机也是在 2003 年上市的。掌机圈的资料页写的是 2004 年 9 月，但当年 8 月英国就有商家开卖了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              8
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Thirteen games by post",
+              "paragraphs": [
+                "On 21 August 2004 GBAX advertised the handheld and thirteen games together for £19.98, before VAT. On the 25th the shop reported it had sold out. Two days later it announced that the GameKing was back. The notices give no indication of how many units changed hands.",
+                "In November the price list separated the two purchases. The machine with three built-in games was £9.99. The pack of thirteen boxed games cost £12.99. The writer who signs as deKay remembers ordering both from GBAX on 10 November. A couple of days later the parcel arrived."
+              ]
+            },
+            "ru": {
+              "heading": "Тринадцать игр по почте",
+              "paragraphs": [
+                "21 августа 2004 года британский магазин GBAX предложил приставку с тринадцатью играми за 19,98 фунта без НДС. 25 августа на сайте сообщили, что весь запас разошёлся. Через два дня GameKing снова была в продаже. Сколько аппаратов удалось продать, в объявлениях не сказано.",
+                "В ноябрьском прайс-листе цены уже стояли отдельно. Сама приставка с тремя встроенными играми стоила 9,99 фунта. Комплект из тринадцати игр в коробках обходился в 12,99 фунта. Автор блога под псевдонимом deKay вспоминал, что 10 ноября заказал в GBAX и то и другое. Через пару дней пришла посылка."
+              ]
+            },
+            "es": {
+              "heading": "Trece juegos por correo",
+              "paragraphs": [
+                "El 21 de agosto de 2004 la tienda británica GBAX ofreció la consola con trece juegos por 19,98 libras sin IVA. El día 25 anunció que se le habían agotado las existencias. Dos días después volvía a tener la GameKing. Los avisos no indicaban cuántas unidades había vendido.",
+                "En noviembre ya había dos precios por separado. La consola con tres juegos integrados costaba 9,99 libras. El lote de trece juegos en caja salía por 12,99. El autor del blog Lofi Gaming, que firma como deKay, recuerda haber pedido las dos cosas a GBAX el 10 de noviembre. A los dos días llegó el paquete."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Treze jogos pelo correio",
+              "paragraphs": [
+                "Em 21 de agosto de 2004, a loja britânica GBAX anunciou o portátil com treze jogos por 19,98 libras antes do imposto sobre valor agregado. No dia 25, avisou que o estoque tinha acabado. Dois dias depois, o GameKing estava de volta. Os anúncios não diziam quantas unidades a loja havia vendido.",
+                "Em novembro, a tabela já trazia preços separados. O aparelho com três jogos na memória custava 9,99 libras. O pacote com treze jogos em caixas saía por 12,99. O autor do blog Lofi Gaming, que assina como deKay, lembra que no dia 10 de novembro encomendou as duas coisas na GBAX. O pacote chegou uns dois dias depois."
+              ]
+            },
+            "fr": {
+              "heading": "Treize jeux par la poste",
+              "paragraphs": [
+                "Le 21 août 2004, la boutique britannique GBAX proposait la console et treize jeux pour 19,98 livres hors TVA. Le 25, elle annonçait une rupture de stock. Deux jours plus tard, la GameKing était de retour. Les annonces ne précisent pas le nombre d’exemplaires vendus.",
+                "En novembre, le tarif distinguait les deux achats. La console avec ses trois jeux intégrés coûtait 9,99 livres. Le lot de treize jeux en boîte revenait à 12,99 livres. L’auteur du blog Lofi Gaming, qui signe deKay, se souvient d’avoir commandé les deux chez GBAX le 10 novembre. Le colis est arrivé deux jours plus tard."
+              ]
+            },
+            "de": {
+              "heading": "Dreizehn Spiele per Post",
+              "paragraphs": [
+                "Am 21. August 2004 bot der britische Händler GBAX den Handheld mit dreizehn Spielen für 19,98 Pfund zuzüglich Mehrwertsteuer an. Am 25. meldete der Laden, das Gerät sei ausverkauft. Zwei Tage später war der GameKing wieder lieferbar. Wie viele Exemplare verkauft wurden, verraten die Meldungen nicht.",
+                "Die Preisliste vom November führte zwei Posten auf. Das Gerät mit drei eingebauten Spielen kostete 9,99 Pfund. Das Paket mit dreizehn Spielen in Schachteln kostete 12,99 Pfund. Der Blogger deKay erinnert sich, dass er am 10. November beides bei GBAX bestellte. Zwei Tage später kam das Paket an."
+              ]
+            },
+            "ja": {
+              "heading": "通信販売で13本",
+              "paragraphs": [
+                "2004年8月21日、英国の通販店GBAXは本体とゲーム13本のセットを付加価値税別19.98ポンドで売り出した。25日に売り切れを告知し、2日後には再入荷を知らせた。何台売れたかは書いていない。",
+                "11月の価格表では値段が別々になっている。ゲーム3本を内蔵した本体が9.99ポンド、箱入りゲーム13本のセットは12.99ポンド。ブログでdeKayと名乗る書き手は11月10日にGBAXで両方を注文し、2日ほどで届いたと振り返っている。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "邮购十三款游戏",
+              "paragraphs": [
+                "2004 年 8 月 21 日，英国网店 GBAX 把掌机和十三款游戏打包出售，不含增值税的价格是 19.98 英镑。25 日，店家发消息说已经卖完了。两天后又宣布到货。店里究竟卖出了多少台，公告中并没有说。",
+                "到了 11 月，价目表上两项已经分开列出。内置三款游戏的掌机卖 9.99 英镑，十三款盒装游戏合售 12.99 英镑。署名 deKay 的博主回忆，11 月 10 日他在 GBAX 两样都订了，过了两天左右就收到了包裹。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3
+            ],
+            [
+              3,
+              4,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The buttons that stayed put",
+              "paragraphs": [
+                "A buyer in Brighton posting as Gruntfuggly had already tried a few games at work in September. The sound made a good impression. The two shoulder buttons refused to budge. With no light behind the screen, the owner had to tilt the machine carefully to follow the scrolling picture.",
+                "On the translucent GM-218 examined by journalist Brian Crecente the two buttons had no wiring. The two speaker grilles also promised more than they delivered. Only the one on the right had a speaker behind it. Along the bottom edge were two working wheels, one for volume and one for contrast on a screen just 48 pixels wide and 32 high."
+              ]
+            },
+            "ru": {
+              "heading": "Кнопки, которые не нажимались",
+              "paragraphs": [
+                "Ещё в сентябре покупатель из Брайтона под именем Gruntfuggly успел попробовать несколько игр прямо на работе. Звук ему понравился. А вот две кнопки сверху даже не шевелились. Подсветки не было. Чтобы разглядеть, что происходит при прокрутке экрана, нужно было тщательно подобрать угол наклона.",
+                "Журналист Брайан Кресенте осмотрел полупрозрачную GM-218. К верхним кнопкам даже не подвели провода. Решёток оказалось две, а динамик — один, за правой. Зато оба колёсика на нижнем ребре работали. Одно регулировало громкость, другое — контрастность экрана размером 48 на 32 точки."
+              ]
+            },
+            "es": {
+              "heading": "Los botones que no se movían",
+              "paragraphs": [
+                "En septiembre, un comprador de Brighton que escribía en un foro como Gruntfuggly ya había probado varios juegos en el trabajo. Le gustó el sonido. Los dos botones superiores ni se movían. Como la pantalla carecía de iluminación, había que buscar el ángulo preciso para distinguir lo que ocurría al desplazarse la imagen.",
+                "En la GM-218 translúcida que examinó Brian Crecente, los botones superiores ni siquiera tenían cables. Había dos rejillas, pero solo tras la derecha había un altavoz. En el borde inferior sí funcionaban las dos ruedecillas. Una controlaba el volumen y la otra el contraste de la pantalla de 48 por 32 píxeles."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Os botões que não se mexiam",
+              "paragraphs": [
+                "Em setembro, um comprador de Brighton que usava o nome Gruntfuggly num fórum já tinha testado alguns jogos no trabalho. Gostou do som. Os dois botões de cima nem se mexiam. Sem iluminação na tela, era preciso achar o ângulo certo para enxergar o que estava acontecendo quando a imagem se deslocava.",
+                "No GM-218 translúcido que Brian Crecente examinou, os botões superiores nem sequer tinham fios. Havia duas grades, mas só a da direita tinha um alto-falante atrás. Na borda de baixo, as duas rodinhas funcionavam. Uma controlava o volume, a outra regulava o contraste da tela de 48 por 32 pixels."
+              ]
+            },
+            "fr": {
+              "heading": "Les boutons qui ne bougeaient pas",
+              "paragraphs": [
+                "En septembre, un acheteur de Brighton qui signait Gruntfuggly sur un forum avait déjà essayé quelques jeux au travail. Le son lui avait plu. Les deux boutons sur la tranche supérieure ne bougeaient pas d’un millimètre. L’écran n’étant pas éclairé, il fallait trouver la bonne inclinaison pour suivre le défilement de l’image.",
+                "Sur la GM-218 translucide examinée par Brian Crecente, aucun fil ne reliait ces deux boutons au circuit. Des deux grilles, seule celle de droite cachait un haut-parleur. Les deux molettes du bas fonctionnaient, l’une pour le volume, l’autre pour le contraste de l’écran de 48 pixels sur 32."
+              ]
+            },
+            "de": {
+              "heading": "Tasten, die sich nicht rührten",
+              "paragraphs": [
+                "Ein Käufer aus Brighton, der im Forum als Gruntfuggly schrieb, hatte schon im September einige Spiele bei der Arbeit ausprobiert. Der Klang gefiel ihm. Die beiden Schultertasten rührten sich keinen Millimeter. Da der Bildschirm unbeleuchtet war, musste er das Gerät im richtigen Winkel halten, um dem Bildlauf folgen zu können.",
+                "Beim durchscheinenden GM-218, den Brian Crecente untersuchte, waren die Schultertasten nicht einmal verkabelt. Von den beiden Lautsprechergittern verbarg nur das rechte einen Lautsprecher. Die zwei Rädchen an der Unterkante funktionierten beide. Eines regelte die Lautstärke, das andere den Kontrast des Displays mit 48 mal 32 Bildpunkten."
+              ]
+            },
+            "ja": {
+              "heading": "押しても動かないボタン",
+              "paragraphs": [
+                "9月には、英国ブライトンの購入者がGruntfugglyの名で掲示板に感想を寄せていた。職場で早速何本か遊んでみたところ、音は気に入ったが、上部の二つのボタンはびくともしない。画面に照明がなく、スクロールする絵を追うには、本体の傾きをうまく調節する必要があったという。",
+                "クレセンテが調べた半透明のGM-218では、上のボタンには配線すらなかった。スピーカー用の穴も左右にあるが、中にスピーカーが入っていたのは右側だけ。下の縁の二つのダイヤルはどちらも使えた。一つは音量、もう一つは48×32ドットの画面のコントラストを調節する。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "按不动的肩键",
+              "paragraphs": [
+                "早在 9 月，英国布赖顿的一位买家就在论坛上用 Gruntfuggly 这个网名发了帖。机器刚到手，他在上班的地方试了几款游戏。声音给他的印象不错，两枚肩键却纹丝不动。屏幕没有照明，画面滚动时得仔细找个合适的角度才能看清。",
+                "克雷森特检查过一台半透明的 GM-218，发现肩键根本没接线。两边都有扬声器开孔，只有右边装了喇叭。底边的两个拨轮倒是都能用，一个调音量，一个调那块 48 × 32 像素屏幕的对比度。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              4,
+              11,
+              12
+            ],
+            [
+              1,
+              2,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The crosses are planes",
+              "paragraphs": [
+                "After the TimeTop logo came a choice of three games. In Drifter a little figure resembling a mouse jumps for fruit and flings a boomerang at snails. In Miner the title screen reads Mine Battle. You blast passages through a maze, kill the enemies and look for a hidden exit while a timer counts down.",
+                "In 2003 deKay identified the little crosses on the screen as planes. At the end of a stretch of flying you landed on an aircraft carrier. The sequel also had nine stages and an aircraft carrier, but now you had to defeat a boss before you could land."
+              ]
+            },
+            "ru": {
+              "heading": "Крестики оказались самолётами",
+              "paragraphs": [
+                "После заставки TimeTop появлялось меню из трёх игр. В Drifter зверёк, похожий на мышь, подпрыгивал за фруктами и швырял бумеранг в улиток. У игры Miner на заставке было другое имя — Mine Battle. Нужно было взрывами пробить путь через лабиринт, уничтожить врагов и найти потайной выход, пока не вышло время.",
+                "В «2003», по словам deKay, крестики на экране оказались самолётами. В конце полёта предстояло сесть на авианосец. В продолжении тоже было девять уровней и авианосец, только теперь перед посадкой нужно было одолеть босса."
+              ]
+            },
+            "es": {
+              "heading": "Las cruces eran aviones",
+              "paragraphs": [
+                "Tras el logotipo de TimeTop aparecía un menú con tres juegos. En Drifter, un animalito parecido a un ratón saltaba para recoger fruta y lanzaba un bumerán a los caracoles. En la pantalla inicial de Miner se leía Mine Battle. Había que abrirse paso por un laberinto a golpe de bomba, acabar con los enemigos y encontrar la salida secreta antes de que se agotara el tiempo.",
+                "En 2003, según contaba deKay, las pequeñas cruces de la pantalla eran aviones. Al final del vuelo tocaba aterrizar en un portaaviones. La secuela también tenía nueve fases y un portaaviones, aunque ahora había que vencer a un jefe antes de aterrizar."
+              ]
+            },
+            "pt-BR": {
+              "heading": "As cruzes eram aviões",
+              "paragraphs": [
+                "Depois do logotipo da TimeTop, aparecia um menu com três jogos. Em Drifter, um bichinho parecido com um rato pulava para pegar frutas e atirava um bumerangue nos caracóis. Em Miner, a tela de abertura dizia Mine Battle. Era preciso abrir caminho num labirinto com bombas, eliminar os inimigos e encontrar uma saída secreta antes que o tempo acabasse.",
+                "Em 2003, contava deKay, as cruzinhas na tela eram aviões. No fim do voo vinha a hora de pousar num porta-aviões. A continuação também tinha nove fases e um porta-aviões, mas agora era preciso derrotar um chefe antes de pousar."
+              ]
+            },
+            "fr": {
+              "heading": "Les croix étaient des avions",
+              "paragraphs": [
+                "Après le logo de TimeTop, un menu proposait trois jeux. Dans Drifter, un petit animal aux allures de souris sautait pour attraper des fruits et lançait un boomerang sur des escargots. Dans Miner, l’écran titre affichait Mine Battle. Il fallait se frayer un chemin à coups de bombes dans un labyrinthe, éliminer les ennemis et trouver la sortie secrète avant la fin du compte à rebours.",
+                "Dans 2003, expliquait deKay, les petites croix à l’écran étaient des avions. En fin de vol, on se posait sur un porte-avions. La suite comptait elle aussi neuf niveaux et on y retrouvait le porte-avions, mais il fallait cette fois vaincre un boss avant d’apponter."
+              ]
+            },
+            "de": {
+              "heading": "Die Kreuze waren Flugzeuge",
+              "paragraphs": [
+                "Auf das TimeTop-Logo folgte ein Menü mit drei Spielen. In Drifter sprang ein mausähnliches Tierchen nach Früchten und schleuderte einen Bumerang auf Schnecken. Miner meldete sich auf dem Titelbildschirm als Mine Battle. Man musste sich den Weg durch ein Labyrinth freisprengen, die Gegner ausschalten und den versteckten Ausgang finden, bevor die Zeit ablief.",
+                "In „2003“ waren die kleinen Kreuze auf dem Bildschirm Flugzeuge, wie deKay berichtete. Am Ende eines Fluges landete man auf einem Flugzeugträger. Auch der Nachfolger hatte neun Level und einen Flugzeugträger. Vor der Landung musste man nun einen Endgegner besiegen."
+              ]
+            },
+            "ja": {
+              "heading": "十字の正体は飛行機",
+              "paragraphs": [
+                "TimeTopのロゴが消えると3本のゲームが並んだ。『Drifter』ではネズミに似た小さな主人公が跳び上がって果物を取り、カタツムリにブーメランを投げる。『Miner』を選ぶとタイトル画面には『Mine Battle』と出た。迷路で爆弾を使って道を開き、敵を倒して、制限時間内に隠し出口を探し当てる。",
+                "『2003』の画面上の小さな十字は飛行機だとdeKayは書いている。飛行を終えると空母に着艦する。続編でも全9面で空母は健在。ただし着艦前にボスを倒す必要があった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "小十字是飞机",
+              "paragraphs": [
+                "开机闪过 TimeTop 标志，菜单上出现三款游戏。《Drifter》里，像小老鼠一样的主角跳起来摘水果，朝蜗牛扔回旋镖。选《Miner》，标题画面写的却是《Mine Battle》。玩家要在迷宫里用炸弹开路，消灭敌人，赶在倒计时结束前找到隐藏的出口。",
+                "据 deKay 介绍，《2003》里屏幕上的小十字其实是飞机。一段飞行结束后，要在航空母舰上降落。续作同样有九关，也有航母，只是这回着舰前还得干掉关底的大敌。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              13
+            ],
+            [
+              13,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What the box called Drifter",
+              "paragraphs": [
+                "In 2014 the collector taizou photographed a different model, the GM-222, sold as Game King 2. It had four separate direction buttons. The light and fixed colour scenery of an earlier Game King 2 had disappeared.",
+                "On the back of the box the Chinese heading paired Drifter with a hunt for treasure on a lonely island. In English it said just Drifter. Underneath, where the English heading was 2003, the Chinese one read 海峡空战, an air battle over the strait."
+              ]
+            },
+            "ru": {
+              "heading": "Что написали на коробке про Drifter",
+              "paragraphs": [
+                "В 2014 году коллекционер taizou сфотографировал другую модель, GM-222. На коробке значилось Game King 2. Вместо крестовины здесь были четыре отдельные кнопки. Подсветка и неподвижная цветная декорация, знакомые по более ранней Game King 2, исчезли.",
+                "На обороте коробки у рассказа об игре Drifter был двойной китайский заголовок — «Скиталец и поиски сокровищ на уединённом острове». По-английски осталось одно слово Drifter. Ниже напротив «2003» стояло 海峡空战 — «Воздушный бой над проливом»."
+              ]
+            },
+            "es": {
+              "heading": "El nombre de Drifter en la caja",
+              "paragraphs": [
+                "En 2014 el coleccionista taizou fotografió otro modelo, el GM-222, que se vendía como Game King 2. Tenía cuatro botones de dirección independientes. Habían desaparecido la iluminación y el fondo fijo de colores de una Game King 2 anterior.",
+                "En el dorso de la caja, el encabezado chino de Drifter unía la figura del vagabundo a la búsqueda de un tesoro en una isla solitaria. En inglés solo decía Drifter. Debajo, frente al título inglés 2003, aparecía 海峡空战, un combate aéreo sobre el estrecho."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O nome de Drifter na caixa",
+              "paragraphs": [
+                "Em 2014, o colecionador taizou fotografou outro modelo, o GM-222, vendido como Game King 2. Havia quatro botões de direção separados. A iluminação e o cenário fixo colorido de uma versão anterior do Game King 2 tinham desaparecido.",
+                "No verso da caixa, o título chinês juntava a figura do andarilho à busca por um tesouro numa ilha isolada. Em inglês, só se lia Drifter. Logo abaixo, ao lado do título inglês 2003, aparecia 海峡空战, uma batalha aérea sobre o estreito."
+              ]
+            },
+            "fr": {
+              "heading": "Drifter au dos de la boîte",
+              "paragraphs": [
+                "En 2014, le collectionneur taizou a photographié un autre modèle, la GM-222, vendue sous le nom de Game King 2. Elle avait quatre touches de direction séparées. L’éclairage et le décor fixe en couleur d’une précédente Game King 2 avaient disparu.",
+                "Au dos de la boîte, le titre chinois de Drifter associait le vagabond à une chasse au trésor sur une île isolée. L’anglais tenait en un mot, Drifter. Juste en dessous, en regard du titre anglais 2003, on lisait 海峡空战, une bataille aérienne au-dessus du détroit."
+              ]
+            },
+            "de": {
+              "heading": "Drifter auf der Rückseite der Schachtel",
+              "paragraphs": [
+                "2014 fotografierte der Sammler taizou ein anderes Modell, den GM-222. Auf der Schachtel stand Game King 2. Die vier Richtungstasten waren voneinander getrennt. Die Beleuchtung und das farbige, unbewegliche Hintergrundbild eines früheren Game King 2 fehlten.",
+                "Auf der Packungsrückseite verband die chinesische Überschrift den Landstreicher mit einer Schatzsuche auf einer einsamen Insel. Auf Englisch stand da nur Drifter. Darunter las man neben dem englischen Titel „2003“ die Zeichen 海峡空战, Luftkampf über der Meerenge."
+              ]
+            },
+            "ja": {
+              "heading": "箱に書かれた『Drifter』の名前",
+              "paragraphs": [
+                "2014年、コレクターのtaizouが別の機種GM-222を写真に収めた。箱には「Game King 2」とある。上下左右のボタンは一つずつ独立している。以前のGame King 2にあった照明と固定のカラー背景は消えていた。",
+                "裏面の中国語の見出しは「流浪者＆孤岛寻宝」。放浪者と孤島の宝探しが並ぶ。英語では『Drifter』の一語だけだ。下の段で英語の『2003』に対応する中国語は「海峡空战」、海峡の上空での戦いだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "《Drifter》在包装盒上叫什么",
+              "paragraphs": [
+                "2014 年，收藏者 taizou 拍下了另一个型号 GM-222。包装盒上写着 Game King 2。它的四个方向键彼此独立，较早一款 Game King 2 上的屏幕照明和固定彩色背景都不见了。",
+                "翻到盒背，游戏简介的中文标题是“流浪者＆孤岛寻宝”，旁边的英文只有 Drifter 一个词。下一行，英文标题《2003》对应的中文则是《海峡空战》。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "gizmondo",

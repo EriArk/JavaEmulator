@@ -49,3 +49,7 @@ The 6230 instructions describe where a downloaded game can disappear. A Reuters 
 ## 2026-12-20 · 09:18 UTC · The first Arduboy, Mophun, GP32 and Gamate
 
 For Arduboy the campaign page counts 7,221 backers. Compare the manufacturer’s Christmas tooling notes with the October target and a Japanese owner’s first upload. The T610 evidence separates the Taiwan announcement, Swedish service menu and individual tests. Two Korean GP32 offers differ on price and format. The Gamate chapter checks both sides of the Yeno foldout against the UK office tournament report. The case label gives the measured screen size and documents why the pixel counts disagree. All four have ten editions. The Nokia entry in the log now distinguishes the Reuters price sample from the quarterly shipment and ranking evidence.
+
+## 2026-12-20 · 09:28 UTC · A shared N-Gage, a mirrored ball and a word list
+
+The 6600 trial count comes from Nokia. Its Polish review identifies the two games and gives the price for Lemonade Tycoon. A separate N-Gage manual explains Horse Play and Bluetooth. For GameKing, the first retail listing predates a later catalogue date. GP2X follows a Korean vocabulary program and the two editions of Vektar. Gamebuino Classic’s Pong example shows why both players defend the left edge. Its two late sales estimates remain separate. Ten editions per entry. These five are in source only.

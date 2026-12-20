@@ -1136,48 +1136,601 @@
       "image": "app/src/main/res/drawable-nodpi/sticker_symbian.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://museumofeveryth.ing/mobilephones/nokia-6600-2003/",
-        "https://www.nokiamuseum.net/nokia-6600---2003"
+        "https://gsmonline.pl/artykuly/nokia-6600-test-recenzja",
+        "https://www.globenewswire.com/news-release/2003/10/27/1846262/0/en/Shipments-of-the-Nokia-6600-smartphone-begin.html",
+        "https://www.globenewswire.com/news-release/2003/10/27/1846263/0/fi/Nokia-6600-%C3%A4lypuhelimen-toimitukset-alkavat.html",
+        "https://www.theregister.com/on-prem/2004/07/21/symbian-founder-on-mobile-past-present-and-future/1047186",
+        "https://www.wired.com/1998/06/big-allies-push-tiny-device/",
+        "https://www.instructionsmanuals.com/sites/default/files/2019-05/Nokia-6600-en.pdf#page=102",
+        "https://polygamia.pl/polscy-tworcy-gier-od-a-do-z-infinite-dreams%2C6561893984106113a",
+        "https://www.idreams.pl/sky_force.html",
+        "https://www.ifanzine.com/interview-with-infinite-dreams-2/",
+        "https://www.nokia.com/newsroom/nokia-acquires-symbian-limited/",
+        "https://www.nokia.com/system/files/files/04-11022011-nokia-outlines-new-strategy-introduces-new-leadership-operational-structure-pdf.pdf#page=2",
+        "https://www.theregister.com/on-prem/2004/04/02/nokia-6600-smart-phone/715181?page=2",
+        "https://www.globenewswire.com/news-release/2004/02/23/1846653/0/en/Nokia-at-the-3GSM-World-Congress-in-Cannes-2004-Multimedia-Enterprise-and-3G-key-drivers-in-the-expanding-Mobility-era.html",
+        "https://allaboutsymbian.com/reviews/item/Lemonade_Tycoon.php",
+        "https://www.theregister.com/off-prem/2003/06/16/nokia-launches-mass-market-smartphone/1267266"
       ],
       "specs": {
         "display": "176 × 208 px",
-        "software": "Symbian / Series 60",
+        "software": "Symbian OS 7.0s / Series 60",
         "media": "MMC"
       },
       "copy": {
         "en": {
-          "headline": "A computer in your pocket",
-          "article": "The Nokia 6600 arrived in 2003, when a smartphone still looked much like a regular mobile phone. Behind its rounded keypad was Symbian OS and Nokia's Series 60 interface, capable of running installed applications as well as games. Memory cards, Bluetooth and a color screen made it unusually flexible for its day. Symbian would power many different phones before touchscreen smartphones changed the direction of the industry."
+          "headline": "Three chances to sell lemonade",
+          "article": "Nokia’s Try&Buy offer gave you three chances to open a program before deciding whether to pay for it. The 6600 came with a 32 MB memory card in Europe and Africa. What you got to try depended on where you bought it. A Polish reviewer in November 2003 found a dictionary, a map of Western Europe and a chance to go into the lemonade business. The activation price listed for Lemonade Tycoon was €15.90."
         },
         "es": {
-          "headline": "Un ordenador de bolsillo",
-          "article": "El Nokia 6600 llegó en 2003, cuando un smartphone aún parecía un teléfono corriente. Tras su teclado curvado se escondían Symbian OS y la interfaz Series 60, capaces de ejecutar aplicaciones y juegos. Las tarjetas de memoria, Bluetooth y la pantalla en color lo hacían muy flexible para su época. Symbian impulsaría numerosos modelos antes de que los teléfonos táctiles cambiaran el rumbo del sector."
+          "headline": "Tres oportunidades para vender limonada",
+          "article": "Con la oferta Try&Buy de Nokia se podía abrir un programa tres veces antes de decidir si merecía la pena pagarlo. En Europa y África, el 6600 venía con una tarjeta de memoria de 32 MB. La selección dependía del lugar de compra. En noviembre de 2003, la revista polaca GSMONLINE.PL encontró un diccionario, un mapa de Europa occidental y la oportunidad de montar un puesto de limonada. Activar Lemonade Tycoon costaba 15,90 euros."
         },
         "pt-BR": {
-          "headline": "Um computador no bolso",
-          "article": "O Nokia 6600 chegou em 2003, quando um smartphone ainda se parecia com um celular comum. Atrás do teclado arredondado estavam o Symbian OS e a interface Series 60, capazes de executar aplicativos e jogos. Cartões de memória, Bluetooth e tela colorida ofereciam muita liberdade para a época. O Symbian equiparia muitos outros aparelhos antes que os smartphones com toque mudassem o mercado."
+          "headline": "Três chances de vender limonada",
+          "article": "Na oferta Try&Buy da Nokia, dava para abrir um programa três vezes antes de decidir se valia a pena comprá-lo. Na Europa e na África, o 6600 vinha com um cartão de memória de 32 MB. A seleção dependia do local da compra. Em novembro de 2003, a equipe do site polonês GSMONLINE.PL encontrou um dicionário, um mapa da Europa Ocidental e a oportunidade de abrir uma barraca de limonada. A ativação de Lemonade Tycoon custava 15,90 euros."
         },
         "ru": {
-          "headline": "Компьютер в кармане",
-          "article": "Nokia 6600 появилась в 2003 году, когда смартфон ещё выглядел почти как обычный телефон. За округлой клавиатурой скрывались Symbian OS и интерфейс Series 60, позволявшие устанавливать приложения и игры. Карты памяти, Bluetooth и цветной экран делали устройство необычно гибким для своего времени. Позже Symbian поселилась во множестве моделей, пока сенсорные смартфоны не изменили направление всей индустрии."
+          "headline": "Три попытки продать лимонад",
+          "article": "По условиям акции Nokia Try&Buy программу можно было открыть три раза, а потом решить, стоит ли за неё платить. В Европе и Африке к Nokia 6600 прилагалась карта памяти на 32 МБ. Что именно давали попробовать, зависело от места покупки. В ноябре 2003 года польская редакция GSMONLINE.PL обнаружила в наборе словарь, карту Западной Европы и возможность заняться производством лимонада. За активацию игры Lemonade Tycoon просили 15,90 евро."
         },
         "fr": {
-          "headline": "Un ordinateur dans la poche",
-          "article": "Le Nokia 6600 est arrivé en 2003, à une époque où un smartphone ressemblait encore à un téléphone ordinaire. Derrière son clavier arrondi se trouvaient Symbian OS et l'interface Series 60, capables de lancer des applications et des jeux. Carte mémoire, Bluetooth et écran couleur lui offraient une rare souplesse. Symbian allait équiper bien d'autres mobiles avant la révolution des smartphones tactiles."
+          "headline": "Trois essais pour vendre sa limonade",
+          "article": "Avec l’offre Try&Buy de Nokia, on pouvait ouvrir un programme trois fois avant de décider de l’acheter. En Europe et en Afrique, le 6600 était livré avec une carte mémoire de 32 Mo. Le choix variait selon le point de vente. En novembre 2003, le site polonais GSMONLINE.PL y a trouvé un dictionnaire, une carte de l’Europe occidentale et l’occasion de se lancer dans la limonade. L’activation de Lemonade Tycoon coûtait 15,90 euros."
         },
         "de": {
-          "headline": "Ein Computer in der Tasche",
-          "article": "Das Nokia 6600 erschien 2003, als ein Smartphone noch wie ein gewöhnliches Handy aussah. Hinter der abgerundeten Tastatur arbeiteten Symbian OS und Nokias Series 60: Anwendungen und Spiele ließen sich installieren. Speicherkarte, Bluetooth und Farbdisplay boten damals ungewöhnlich viel Freiheit. Symbian sollte viele weitere Mobiltelefone antreiben, bevor Touchscreen-Smartphones die Branche veränderten."
+          "headline": "Drei Versuche, Limonade zu verkaufen",
+          "article": "Mit Nokias Angebot Try&Buy durfte man ein Programm dreimal öffnen, bevor man sich für oder gegen den Kauf entschied. In Europa und Afrika lag dem 6600 eine 32-MB-Speicherkarte bei. Die Auswahl hing davon ab, wo man das Gerät kaufte. Die polnische Redaktion von GSMONLINE.PL fand im November 2003 ein Wörterbuch, eine Westeuropakarte und die Gelegenheit, ins Limonadengeschäft einzusteigen. Die Freischaltung von Lemonade Tycoon kostete 15,90 Euro."
         },
         "ja": {
-          "headline": "ポケットの中のコンピューター",
-          "article": "Nokia 6600が登場した2003年、スマートフォンの姿はまだ普通の携帯電話に近かった。丸みを帯びたキーの奥にはSymbian OSとNokiaのSeries 60があり、アプリもゲームもインストールして動かせた。メモリーカード、Bluetooth、カラー画面は当時としては大きな自由をもたらした。Symbianはその後多くの端末を支え、タッチ式スマートフォンの時代へとつながっていく。"
+          "headline": "レモネードを売るチャンスは3回",
+          "article": "ノキアのTry&Buyでは、ひとつのアプリを3回まで起動してから、買うかどうかを決められた。欧州とアフリカ向けの6600には32MBのメモリーカードが付いた。試せるものは買う場所によって違った。2003年11月、ポーランドのGSMONLINE.PL編集部が見つけたのは辞書に西欧の地図、それにレモネード屋を開く機会だった。『Lemonade Tycoon』の利用制限を解除するには15.90ユーロかかった。"
         },
         "zh-CN": {
-          "headline": "口袋里的电脑",
-          "article": "2003 年 Nokia 6600 登场时，智能手机看起来还像普通手机。圆润的键盘背后运行着 Symbian OS 和 Nokia 的 Series 60 界面，用户可以安装应用和游戏。存储卡、蓝牙和彩色屏幕让它在当时格外灵活。此后 Symbian 走进了众多机型，直到触屏智能手机改变整个行业的方向。"
+          "headline": "卖柠檬水的三次机会",
+          "article": "诺基亚的 Try&Buy 允许用户把一个程序打开三次，再决定要不要付费。欧洲和非洲市场的 6600 随机附送一张 32 MB 存储卡。能试用哪些程序，要看在哪里买手机。2003 年 11 月，波兰网站 GSMONLINE.PL 的编辑找到一本词典、一张西欧地图，还有个卖柠檬水的机会。游戏《Lemonade Tycoon》的激活价是 15.90 欧元。"
         }
-      }
+      },
+      "sourceLabels": [
+        "GSMONLINE.PL · Test Nokia 6600 · 2003-11-27",
+        "Nokia · Shipments of the Nokia 6600 smartphone begin · 2003-10-27",
+        "Nokia · Nokia 6600 -älypuhelimen toimitukset alkavat · 2003-10-27",
+        "The Register · Symbian founder on mobile past, present and future · 2004-07-21",
+        "Wired · Big Allies Push Tiny Device · 1998-06-24",
+        "Nokia · Nokia 6600 User Guide, 9231475, issue 2 · 2004",
+        "Polygamia, marcindmjqtx · Polscy twórcy gier od A do Z: Infinite Dreams · 2013-09-14",
+        "Infinite Dreams · Sky Force",
+        "iFanzine · Interview with Infinite Dreams · 2011-10-27",
+        "Nokia · Nokia acquires Symbian Limited · 2008-12-02",
+        "Nokia · Nokia outlines new strategy, introduces new leadership, operational structure · 2011-02-11",
+        "The Register · Nokia 6600 smart phone · 2004-04-02",
+        "Nokia · Nokia at the 3GSM World Congress in Cannes 2004: Multimedia, Enterprise and 3G - key drivers in the expanding Mobility era · 2004-02-23",
+        "All About Symbian · Review: Lemonade Tycoon · 2004-04-27",
+        "The Register · Nokia launches mass market smartphone · 2003-06-16"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Poland’s lemonade price",
+          "Trial terms by market",
+          "Pinball on the card",
+          "Myers on his 6600",
+          "The Symbian partners",
+          "Switching and installing",
+          "The Gliwice studio’s games",
+          "Sky Force graphics",
+          "Wyszyński on changing platforms",
+          "Nokia’s takeover bid",
+          "The Windows Phone plan",
+          "Smith’s thumb test",
+          "Two million shipped",
+          "Spence on ice and rent",
+          "Vanjoki on the sliding keyboard"
+        ],
+        "ru": [
+          "Цена лимонада в Польше",
+          "Условия пробных версий по рынкам",
+          "Пинбол на карте памяти",
+          "Майерс о своём 6600",
+          "Учредители Symbian",
+          "Переключение и установка",
+          "Игры команды из Гливице",
+          "Графика Sky Force",
+          "Вышиньский о смене платформ",
+          "Покупка Symbian",
+          "Планы на Windows Phone",
+          "Как Смит управлялся одним пальцем",
+          "Два миллиона аппаратов",
+          "Спенс о льде и аренде",
+          "Ванйоки о выдвижной клавиатуре"
+        ],
+        "es": [
+          "La limonada en Polonia",
+          "Condiciones según el mercado",
+          "Pinball en la tarjeta",
+          "Myers y su 6600",
+          "Los socios de Symbian",
+          "Alternar e instalar programas",
+          "Los juegos del equipo de Gliwice",
+          "Los gráficos de Sky Force",
+          "Wyszyński y el cambio de plataforma",
+          "La oferta de compra de Nokia",
+          "El plan para Windows Phone",
+          "Smith y el control con el pulgar",
+          "Dos millones de unidades enviadas",
+          "Spence sobre el hielo y el alquiler",
+          "Vanjoki y el teclado deslizante"
+        ],
+        "pt-BR": [
+          "O preço da limonada na Polônia",
+          "Condições por mercado",
+          "Pinball no cartão",
+          "Myers e seu 6600",
+          "Os sócios da Symbian",
+          "Alternar e instalar aplicativos",
+          "Os jogos da equipe de Gliwice",
+          "Os gráficos de Sky Force",
+          "Wyszyński e a troca de plataforma",
+          "A oferta de compra da Nokia",
+          "Os planos para o Windows Phone",
+          "O teste de Smith com o polegar",
+          "Dois milhões de unidades enviadas",
+          "Spence sobre o gelo e o aluguel",
+          "Vanjoki e o teclado deslizante"
+        ],
+        "fr": [
+          "Le prix de la limonade en Pologne",
+          "Conditions selon le marché",
+          "Pinball sur la carte",
+          "Myers et son 6600",
+          "Les partenaires de Symbian",
+          "Changer d’application et en installer",
+          "Les jeux de l’équipe de Gliwice",
+          "Le graphisme de Sky Force",
+          "Changer de plateforme selon Wyszyński",
+          "L’offre de rachat de Nokia",
+          "Le projet Windows Phone",
+          "Le test du pouce de Smith",
+          "Deux millions d’exemplaires expédiés",
+          "Spence, les glaçons et le loyer",
+          "Vanjoki et le clavier coulissant"
+        ],
+        "de": [
+          "Limonadenpreis in Polen",
+          "Testbedingungen je nach Markt",
+          "Pinball auf der Karte",
+          "Myers über sein 6600",
+          "Die Symbian-Partner",
+          "Wechsel und Installation",
+          "Spiele aus Gliwice",
+          "Die Grafik von Sky Force",
+          "Wyszyński über den Plattformwechsel",
+          "Nokias Übernahmeangebot",
+          "Der Plan für Windows Phone",
+          "Smiths Daumentest",
+          "Zwei Millionen Geräte ausgeliefert",
+          "Spence über Eis und Miete",
+          "Vanjoki über die Schiebetastatur"
+        ],
+        "ja": [
+          "ポーランドのレモネードの値段",
+          "市場ごとの試用条件",
+          "カードの『Pinball』",
+          "マイヤーズと愛用の6600",
+          "シンビアンの提携各社",
+          "アプリの切り替えと導入",
+          "グリヴィツェの作品一覧",
+          "『Sky Force』の描画",
+          "ヴィシンスキと機種転換",
+          "ノキアの買収手続き",
+          "Windows Phoneへの移行計画",
+          "スミスの親指テスト",
+          "出荷200万台",
+          "スペンスの氷と場所代の話",
+          "ヴァンヨキとスライド式キーボード"
+        ],
+        "zh-CN": [
+          "波兰的柠檬水价格",
+          "各地的试用条款",
+          "存储卡上的《Pinball》",
+          "迈尔斯谈自己的 6600",
+          "Symbian 的合作伙伴",
+          "切换与安装应用",
+          "格利维采团队的游戏",
+          "《Sky Force》的画面",
+          "维申斯基谈平台转型",
+          "诺基亚的收购要约",
+          "Windows Phone 计划",
+          "史密斯的拇指测试",
+          "出货两百万部",
+          "斯彭斯谈冰块和租金",
+          "万约基谈滑盖键盘"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          1,
+          2,
+          12
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The man who answered zero",
+              "paragraphs": [
+                "In July 2004 The Register published an interview with Colly Myers. The reporter asked how many Symbian applications he was running on his Nokia 6600. None, Myers replied. He thought people would be more willing to pay for services delivered through their phones than to buy programs written for a particular operating system.",
+                "Myers had led the team building the very core of that system at Psion. He had worked on mainframes and wanted an operating system of that calibre for a computer you could hold in your hand. On 24 June 1998 Psion, Nokia and Ericsson announced a joint venture called Symbian. Their starting point was EPOC, the software behind Psion’s pocket computers. Motorola was to join them later."
+              ]
+            },
+            "ru": {
+              "heading": "Ответ Майерса",
+              "paragraphs": [
+                "В июле 2004 года издание The Register опубликовало интервью с Колли Майерсом. Журналист спросил, сколько приложений для Symbian работает на его Nokia 6600. Ни одного, ответил Майерс. По его мнению, люди охотнее заплатят за услуги, которые можно получить по телефону, чем за программы для конкретной операционной системы.",
+                "В компании Psion Майерс сам руководил группой, которая писала ядро этой системы. Прежде он работал с большими вычислительными машинами и мечтал о системе такого же класса для компьютера, который умещается на ладони. 24 июня 1998 года Psion, Nokia и Ericsson объявили о создании совместного предприятия Symbian. За основу взяли EPOC, систему карманных компьютеров Psion. Позже к партнёрам собиралась присоединиться Motorola."
+              ]
+            },
+            "es": {
+              "heading": "El hombre que contestó «ninguna»",
+              "paragraphs": [
+                "En julio de 2004 The Register publicó una entrevista con Colly Myers. El periodista le preguntó cuántas aplicaciones de Symbian tenía en marcha en su Nokia 6600. Ninguna, contestó Myers. Creía que la gente estaría más dispuesta a pagar por servicios prestados a través del móvil que a comprar programas para un sistema operativo concreto.",
+                "El propio Myers había dirigido en Psion el equipo que creó el núcleo de aquel sistema. Había trabajado con grandes ordenadores y quería un sistema operativo de esa categoría para un equipo que cupiera en la mano. El 24 de junio de 1998 Psion, Nokia y Ericsson anunciaron una empresa conjunta llamada Symbian. Partían de EPOC, el sistema de los ordenadores de bolsillo de Psion. Motorola tenía previsto sumarse más adelante."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O homem que respondeu “nenhum”",
+              "paragraphs": [
+                "Em julho de 2004, o site The Register publicou uma entrevista com Colly Myers. O repórter perguntou quantos aplicativos para Symbian estavam rodando em seu Nokia 6600. Nenhum, respondeu Myers. Ele achava que as pessoas estariam mais dispostas a pagar por serviços prestados pelo celular do que a comprar programas para um sistema operacional específico.",
+                "O próprio Myers tinha chefiado na Psion a equipe que criou o núcleo daquele sistema. Ele havia trabalhado com computadores de grande porte e queria um sistema operacional daquele nível em uma máquina que coubesse na mão. Em 24 de junho de 1998, Psion, Nokia e Ericsson anunciaram a criação de uma empresa em conjunto, a Symbian. O ponto de partida era o EPOC, sistema dos computadores de bolso da Psion. A Motorola pretendia entrar mais tarde."
+              ]
+            },
+            "fr": {
+              "heading": "L’homme qui a répondu « aucune »",
+              "paragraphs": [
+                "En juillet 2004, The Register publiait un entretien avec Colly Myers. Le journaliste lui avait demandé combien d’applications Symbian tournaient sur son Nokia 6600. Aucune, avait répondu Myers. À son avis, les gens paieraient plus volontiers des services accessibles sur leur téléphone que des logiciels écrits pour un système d’exploitation particulier.",
+                "Chez Psion, Myers avait lui-même dirigé l’équipe chargée du noyau de ce système. Il avait travaillé sur de gros ordinateurs et rêvait d’un système de ce calibre pour une machine qui tienne dans la main. Le 24 juin 1998, Psion, Nokia et Ericsson ont annoncé la création d’une entreprise commune, Symbian. Ils partaient d’EPOC, le système des ordinateurs de poche de Psion. Motorola devait les rejoindre plus tard."
+              ]
+            },
+            "de": {
+              "heading": "Der Mann, der mit „keine“ antwortete",
+              "paragraphs": [
+                "Im Juli 2004 veröffentlichte The Register ein Interview mit Colly Myers. Wie viele Symbian-Anwendungen auf seinem Nokia 6600 liefen, wollte der Reporter wissen. Keine, antwortete Myers. Er glaubte, die Leute würden eher für Dienste auf ihrem Handy bezahlen als für Programme, die eigens für ein bestimmtes Betriebssystem geschrieben waren.",
+                "Dabei hatte Myers bei Psion das Team geleitet, das den Kern dieses Betriebssystems entwickelte. Er hatte an Großrechnern gearbeitet und wünschte sich ein System dieser Klasse für einen Computer, der in eine Hand passte. Am 24. Juni 1998 kündigten Psion, Nokia und Ericsson ein gemeinsames Unternehmen namens Symbian an. Ausgangspunkt war EPOC, das Betriebssystem von Psions Taschencomputern. Motorola wollte später hinzukommen."
+              ]
+            },
+            "ja": {
+              "heading": "「ゼロ」と答えた人",
+              "paragraphs": [
+                "2004年7月、英誌『The Register』がコリー・マイヤーズのインタビューを掲載した。自分のNokia 6600でいくつのSymbianアプリを動かしているか。そう尋ねられたマイヤーズの答えはゼロだった。特定の基本ソフト用に書かれたプログラムを買うより、携帯で受けられるサービスにお金を払う人のほうが多いだろうと考えていた。",
+                "その基本ソフトの中核を作ったのが、サイオンでマイヤーズの率いたチームだった。大型コンピューターを扱っていた彼は、同じ水準の基本ソフトを手のひらに載るコンピューターで使いたかった。1998年6月24日、サイオン、ノキア、エリクソンは合弁会社シンビアンを発表した。出発点はサイオンの携帯情報端末で使われていたEPOC。モトローラも後から加わる予定だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "回答“零”的人",
+              "paragraphs": [
+                "2004 年 7 月，英国网站 The Register 刊登了对科利·迈尔斯的采访。记者问他的诺基亚 6600 上运行着多少个 Symbian 应用。迈尔斯回答，一个也没有。他认为，比起购买专为某种操作系统编写的程序，人们更愿意为手机上能获得的服务付钱。",
+                "恰恰是迈尔斯在 Psion 带队开发了这个系统的内核。他曾在大型计算机上编程，一直想把同等级别的操作系统用到一手就能托住的电脑上。1998 年 6 月 24 日，Psion、诺基亚和爱立信宣布合资成立 Symbian 公司，技术基础是 Psion 掌上电脑的操作系统 EPOC。摩托罗拉打算稍后加入。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              6,
+              12
+            ],
+            [
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Hold down Menu",
+              "paragraphs": [
+                "On the 6600, Symbian OS 7.0s kept track of open programs. Nokia’s Series 60 interface let you see the list by holding down the Menu key. Choose an icon and you were back inside the program. If memory ran low, the phone could close applications on its own.",
+                "You could receive a game by Bluetooth, find it attached to an email or use Nokia PC Suite to put it in the Installs folder. The application manager handled two kinds of software. A program written for Symbian came in a file ending in .sis. A Java game needed a .jar archive."
+              ]
+            },
+            "ru": {
+              "heading": "Удерживайте клавишу меню",
+              "paragraphs": [
+                "На Nokia 6600 за открытыми программами следила Symbian OS 7.0s. Чтобы увидеть их список, в интерфейсе Nokia Series 60 достаточно было удерживать клавишу меню. Выбираешь значок и возвращаешься в нужную программу. Если свободной памяти оставалось мало, телефон мог сам закрыть некоторые приложения.",
+                "Игру можно было получить по Bluetooth, найти во вложении к письму или с компьютера положить в папку Installs через Nokia PC Suite. Устанавливал программы один диспетчер. Если игру написали для Symbian, ему нужен был файл с расширением .sis, а если на Java — архив .jar."
+              ]
+            },
+            "es": {
+              "heading": "Mantener pulsada la tecla de menú",
+              "paragraphs": [
+                "En el 6600, Symbian OS 7.0s llevaba la cuenta de los programas abiertos. Con la interfaz Series 60 de Nokia, bastaba mantener pulsada la tecla de menú para ver la lista. Se elegía un icono y se volvía al programa. Si escaseaba la memoria, el teléfono podía cerrar aplicaciones por su cuenta.",
+                "Un juego podía llegar por Bluetooth, venir adjunto a un correo o pasar del ordenador a la carpeta Installs mediante Nokia PC Suite. El gestor de aplicaciones se encargaba de dos tipos de programas. Para uno escrito para Symbian necesitaba un archivo con extensión .sis. Para un juego en Java, un archivo .jar."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Segure a tecla de menu",
+              "paragraphs": [
+                "No 6600, o Symbian OS 7.0s mantinha o controle dos programas abertos. Na interface Series 60 da Nokia, bastava manter a tecla de menu pressionada para ver a lista. Era só escolher um ícone para voltar ao programa. Se a memória ficasse curta, o celular podia fechar aplicativos por conta própria.",
+                "O jogo podia chegar por Bluetooth, vir anexado a um e-mail ou ser copiado do computador para a pasta Installs pelo Nokia PC Suite. O gerenciador de aplicativos cuidava de dois tipos de programa. Para um jogo feito para Symbian, precisava de um arquivo com a extensão .sis. Para um jogo em Java, de um arquivo .jar."
+              ]
+            },
+            "fr": {
+              "heading": "Maintenir la touche Menu enfoncée",
+              "paragraphs": [
+                "Sur le 6600, Symbian OS 7.0s gardait la trace des programmes ouverts. Avec l’interface Series 60 de Nokia, il suffisait de maintenir la touche Menu enfoncée pour en voir la liste. On choisissait une icône pour revenir au programme. Si la mémoire venait à manquer, le téléphone pouvait fermer des applications de lui-même.",
+                "On pouvait recevoir un jeu par Bluetooth ou en pièce jointe d’un courriel, ou encore le copier depuis un ordinateur dans le dossier Installs avec Nokia PC Suite. Le gestionnaire d’applications s’occupait de deux types de logiciels. Pour un programme écrit pour Symbian, il lui fallait un fichier portant l’extension .sis. Pour un jeu Java, une archive .jar."
+              ]
+            },
+            "de": {
+              "heading": "Die Menütaste gedrückt halten",
+              "paragraphs": [
+                "Auf dem 6600 behielt Symbian OS 7.0s den Überblick über die offenen Programme. In Nokias Bedienoberfläche Series 60 genügte ein langer Druck auf die Menütaste, um die Liste zu sehen. Man wählte ein Symbol und war wieder im Programm. Wurde der Speicher knapp, konnte das Handy selbst Anwendungen schließen.",
+                "Ein Spiel konnte per Bluetooth oder als E-Mail-Anhang eintreffen. Mit der Nokia PC Suite ließ es sich vom Rechner in den Ordner Installs kopieren. Die Programmverwaltung kümmerte sich um zwei Arten von Software. Für ein Symbian-Programm brauchte sie eine Datei mit der Endung .sis, für ein Java-Spiel ein .jar-Archiv."
+              ]
+            },
+            "ja": {
+              "heading": "メニューキーを長押し",
+              "paragraphs": [
+                "6600で起動中のアプリを管理したのはSymbian OS 7.0s。ノキアの操作画面Series 60では、メニューキーを押し続けると一覧が出た。アイコンを選べばそのアプリに戻れる。メモリーが足りなくなると、携帯が自動的にアプリを閉じることもあった。",
+                "ゲームはBluetoothやメールの添付ファイルで受け取れた。パソコンからNokia PC SuiteでInstallsフォルダーに入れてもいい。アプリケーションマネージャーは2種類のソフトを扱った。Symbian用のプログラムなら拡張子が.sisのファイル、Javaのゲームなら.jarという書庫が必要だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "长按菜单键",
+              "paragraphs": [
+                "6600 上有哪些程序正开着，由 Symbian OS 7.0s 管理。在诺基亚的 Series 60 界面中，长按菜单键就能看到列表。选中一个图标，就能回到相应的程序。内存吃紧时，手机也可能自行关闭一些应用。",
+                "游戏可以用蓝牙接收，也可以随邮件附件发来，或从电脑上用 Nokia PC Suite 复制到 Installs 文件夹。应用程序管理器能安装两类软件。为 Symbian 编写的程序用后缀为 .sis 的文件，Java 游戏则需要 .jar 压缩包。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              8,
+              9
+            ],
+            [
+              7,
+              9,
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Weather over a tiny battlefield",
+              "paragraphs": [
+                "Around 2004 the Polish studio Infinite Dreams was moving from Game Boy Advance development to smartphones, recalled Marek Wyszyński. That year the team in Gliwice released Sky Force for Symbian. Across seven stages you could upgrade your weapons while clouds and rain passed over the battlefield. The scenery was flat, with textured three-dimensional objects drawn over it.",
+                "Super Miners followed in 2005 and K-Rally in 2006. Nokia completed its takeover bid for Symbian in December 2008. In February 2011 it announced plans to make Windows Phone its main smartphone platform. When Wyszyński looked back that autumn, his studio’s first game for the iPhone was already a familiar one. It was a port of Sky Force."
+              ]
+            },
+            "ru": {
+              "heading": "Погода над маленьким полем боя",
+              "paragraphs": [
+                "Примерно в 2004 году, вспоминал Марек Вышиньский, польская студия Infinite Dreams переключилась с игр для Game Boy Advance на смартфоны. В том же году команда из Гливице выпустила для Symbian игру Sky Force. На семи уровнях игрок мог улучшать вооружение. Над полем боя плыли облака, шёл дождь. Поверх плоского фона игра рисовала объёмные объекты с текстурами.",
+                "В 2005 году вышла Super Miners, в 2006-м — K-Rally. В декабре 2008 года Nokia завершила сделку по покупке Symbian, а в феврале 2011-го объявила, что собирается сделать Windows Phone основной системой для своих смартфонов. Осенью того же года Вышиньский рассказал, с какой игры его студия начала работу на iPhone. Это была всё та же Sky Force, перенесённая на новую платформу."
+              ]
+            },
+            "es": {
+              "heading": "Lluvia en un campo de batalla diminuto",
+              "paragraphs": [
+                "Según recordaba Marek Wyszyński, hacia 2004 el estudio polaco Infinite Dreams pasó de desarrollar para Game Boy Advance a centrarse en los teléfonos inteligentes. Aquel año el equipo de Gliwice publicó Sky Force para Symbian. A lo largo de siete niveles se podían mejorar las armas mientras nubes y lluvia atravesaban el campo de batalla. Sobre un fondo plano, el juego dibujaba objetos tridimensionales con texturas.",
+                "Le siguieron Super Miners en 2005 y K-Rally en 2006. En diciembre de 2008 Nokia concluyó su oferta de compra de Symbian. En febrero de 2011 anunció su intención de adoptar Windows Phone como plataforma principal para sus teléfonos inteligentes. Aquel otoño Wyszyński contó con qué juego se había estrenado su estudio en el iPhone. Era una adaptación de Sky Force."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Chuva no campo de batalha em miniatura",
+              "paragraphs": [
+                "Segundo Marek Wyszyński, por volta de 2004 o estúdio polonês Infinite Dreams passou do desenvolvimento para o Game Boy Advance aos smartphones. Naquele ano, a equipe de Gliwice lançou Sky Force para Symbian. Ao longo de sete fases, o jogador podia melhorar as armas enquanto nuvens e chuva atravessavam o campo de batalha. Sobre um fundo plano, o jogo desenhava objetos tridimensionais com texturas.",
+                "Vieram depois Super Miners, em 2005, e K-Rally, em 2006. Em dezembro de 2008 a Nokia concluiu a oferta de compra da Symbian. Em fevereiro de 2011 anunciou que pretendia adotar o Windows Phone como principal plataforma para smartphones. Em outubro daquele ano, Wyszyński contou com qual jogo o estúdio tinha estreado no iPhone. Era uma adaptação de Sky Force."
+              ]
+            },
+            "fr": {
+              "heading": "La pluie sur un champ de bataille miniature",
+              "paragraphs": [
+                "Vers 2004, se souvient Marek Wyszyński, le studio polonais Infinite Dreams est passé de la Game Boy Advance aux smartphones. Cette année-là, l’équipe de Gliwice a sorti Sky Force sur Symbian. Au fil des sept niveaux, on améliorait son armement tandis que les nuages et la pluie balayaient le champ de bataille. Sur un décor plat venaient se superposer des objets en trois dimensions habillés de textures.",
+                "Super Miners a suivi en 2005, puis K-Rally en 2006. Nokia a bouclé son offre de rachat de Symbian en décembre 2008. En février 2011, le constructeur a annoncé son intention de faire de Windows Phone sa principale plateforme pour smartphones. Cet automne-là, Wyszyński a raconté les débuts de son studio sur l’iPhone. Le premier jeu était une adaptation de Sky Force."
+              ]
+            },
+            "de": {
+              "heading": "Regen über dem winzigen Schlachtfeld",
+              "paragraphs": [
+                "Um 2004 wechselte das polnische Studio Infinite Dreams von der Entwicklung für den Game Boy Advance zu Smartphones, erinnerte sich Marek Wyszyński. In jenem Jahr veröffentlichte das Team aus Gliwice Sky Force für Symbian. Auf sieben Ebenen konnte man seine Waffen aufrüsten, während Wolken und Regen über das Schlachtfeld zogen. Über dem flachen Hintergrund zeichnete das Spiel dreidimensionale Objekte mit Texturen.",
+                "2005 folgte Super Miners, 2006 K-Rally. Im Dezember 2008 schloss Nokia sein Übernahmeangebot für Symbian ab. Im Februar 2011 kündigte Nokia an, Windows Phone zur wichtigsten Plattform seiner Smartphones machen zu wollen. Als Wyszyński im Herbst auf die Anfänge des Studios auf dem iPhone zurückblickte, war der erste Titel ein alter Bekannter. Es war eine Umsetzung von Sky Force."
+              ]
+            },
+            "ja": {
+              "heading": "小さな戦場に降る雨",
+              "paragraphs": [
+                "マレク・ヴィシンスキによると、ポーランドの開発会社Infinite Dreamsがゲームボーイアドバンスからスマートフォンに軸足を移したのは2004年ごろ。グリヴィツェのチームはその年、Symbian用の『Sky Force』を発売した。全7ステージで武装を強化していく。戦場には雲が流れ、雨が降る。平面の背景に、テクスチャーを貼った立体を重ねて描いていた。",
+                "2005年に『Super Miners』、2006年に『K-Rally』が続いた。2008年12月にノキアはシンビアンの買収手続きを終え、2011年2月にはスマートフォンの主力をWindows Phoneに移す計画を発表した。その年の秋、ヴィシンスキが明かした同社初のiPhone向けゲームは、おなじみの『Sky Force』の移植版だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "小小战场上的风雨",
+              "paragraphs": [
+                "马雷克·维申斯基回忆，波兰工作室 Infinite Dreams 在 2004 年前后把开发重心从 Game Boy Advance 转向了智能手机。就在那一年，格利维采的团队推出了 Symbian 版《Sky Force》。七个关卡里，玩家可以升级武器。战场上云团飘过，雨水落下。游戏在平面背景上叠加了带有贴图的立体物件。",
+                "接着是 2005 年的《Super Miners》和 2006 年的《K-Rally》。2008 年 12 月，诺基亚完成了对 Symbian 公司的收购要约。2011 年 2 月，诺基亚宣布计划将智能手机的主力平台改为 Windows Phone。当年秋天，维申斯基谈起工作室在 iPhone 上推出的第一款游戏，还是那个熟悉的名字。那是《Sky Force》的移植版。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              1,
+              2,
+              3,
+              13,
+              15
+            ],
+            [
+              1,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Twelve seconds to the PIN",
+              "paragraphs": [
+                "At the 6600 unveiling in Helsinki in June 2003, Nokia’s Anssi Vanjoki explained why the sliding keyboard was gone. Moving parts added bulk. Shipments began in October. The Polish testers timed twelve seconds from switching on to the request for a PIN. By 23 February 2004 Nokia reported more than two million phones shipped.",
+                "Below the 176 by 208 pixel screen, Tony Smith struggled to tell one number key from another by touch. His thumb took readily to the five-way joystick, which doubled as a volume control during calls. The Polish reviewer worried what a keen Rocket Pinball player might do to it."
+              ]
+            },
+            "ru": {
+              "heading": "Двенадцать секунд до запроса PIN-кода",
+              "paragraphs": [
+                "На презентации Nokia 6600 в Хельсинки в июне 2003 года Ансси Ванйоки объяснил, почему отказались от выдвижной клавиатуры. Подвижные детали увеличивали габариты телефона. Поставки начались в октябре. Польские обозреватели засекли, что от включения до запроса PIN-кода проходит двенадцать секунд. К 23 февраля 2004 года, по данным Nokia, компания отгрузила больше двух миллионов аппаратов.",
+                "Под экраном размером 176 на 208 точек кнопки с цифрами сидели так тесно, что Тони Смит с трудом различал их на ощупь. Зато с пятипозиционным джойстиком он легко управлялся большим пальцем. Во время разговора джойстиком регулировали громкость. Польский обозреватель опасался за судьбу этой детали в руках заядлого игрока в Rocket Pinball."
+              ]
+            },
+            "es": {
+              "heading": "Doce segundos hasta el PIN",
+              "paragraphs": [
+                "En la presentación del 6600 en Helsinki en junio de 2003, Anssi Vanjoki, de Nokia, explicó por qué habían prescindido del teclado deslizante. Las piezas móviles añadían volumen. Los envíos empezaron en octubre. En la prueba polaca transcurrieron doce segundos desde el encendido hasta la petición del PIN. El 23 de febrero de 2004 Nokia anunció que ya había enviado más de dos millones de unidades.",
+                "Debajo de la pantalla de 176 por 208 píxeles, a Tony Smith le costaba distinguir las teclas numéricas al tacto. En cambio, manejaba muy bien con el pulgar la palanca de cinco posiciones, que también servía para regular el volumen durante una llamada. Al autor de la prueba polaca le preocupaba lo que un apasionado de Rocket Pinball pudiera hacerle a la palanca."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Doze segundos até o PIN",
+              "paragraphs": [
+                "Na apresentação do 6600 em Helsinque, em junho de 2003, Anssi Vanjoki, da Nokia, explicou por que o teclado deslizante tinha saído de cena. As peças móveis aumentavam o volume do aparelho. As remessas começaram em outubro. No teste polonês, foram doze segundos entre ligar o celular e aparecer o pedido de PIN. Em 23 de fevereiro de 2004 a Nokia informou que já havia enviado mais de dois milhões de unidades.",
+                "Abaixo da tela de 176 por 208 pixels, Tony Smith mal conseguia distinguir as teclas numéricas pelo tato. Já o joystick de cinco posições, que também regulava o volume das chamadas, era fácil de usar com o polegar. O autor da análise polonesa se preocupou com o destino do joystick nas mãos de um fanático por Rocket Pinball."
+              ]
+            },
+            "fr": {
+              "heading": "Douze secondes avant le code PIN",
+              "paragraphs": [
+                "À la présentation du 6600 à Helsinki, en juin 2003, Anssi Vanjoki, de Nokia, a expliqué la disparition du clavier coulissant. Les pièces mobiles prenaient trop de place. Les livraisons ont commencé en octobre. Les testeurs polonais ont chronométré douze secondes entre l’allumage et la demande du code PIN. Au 23 février 2004, Nokia annonçait plus de deux millions d’exemplaires expédiés.",
+                "Sous l’écran de 176 pixels sur 208, Tony Smith distinguait mal les touches numériques au toucher. Son pouce maniait en revanche très bien le joystick à cinq positions, qui servait aussi à régler le volume en cours d’appel. L’auteur du test polonais s’inquiétait du sort de cette pièce entre les mains d’un passionné de Rocket Pinball."
+              ]
+            },
+            "de": {
+              "heading": "Zwölf Sekunden bis zur PIN",
+              "paragraphs": [
+                "Bei der Vorstellung des 6600 im Juni 2003 in Helsinki erklärte Anssi Vanjoki von Nokia, warum die Schiebetastatur verschwunden war. Bewegliche Teile machten das Gerät größer. Die Auslieferung begann im Oktober. Im polnischen Test vergingen vom Einschalten bis zur PIN-Abfrage zwölf Sekunden. Am 23. Februar 2004 meldete Nokia über zwei Millionen ausgelieferte Geräte.",
+                "Unter dem Bildschirm mit 176 mal 208 Pixeln konnte Tony Smith die einzelnen Zifferntasten kaum ertasten. Mit dem Daumen kam er dagegen am Fünf-Wege-Joystick gut zurecht. Beim Telefonieren regelte dieser auch die Lautstärke. Der polnische Tester fragte sich besorgt, wie der Joystick eine Partie Rocket Pinball in den Händen eines begeisterten Flipperspielers überstehen würde."
+              ]
+            },
+            "ja": {
+              "heading": "暗証番号を聞かれるまで12秒",
+              "paragraphs": [
+                "2003年6月のヘルシンキでの発表会で、ノキアのアンシ・ヴァンヨキは6600のキーボードをスライド式にしなかった理由を、可動部があると本体が大きくなるからだと説明した。出荷は10月に始まった。ポーランドのテストでは、電源を入れてからPINの入力を求められるまで12秒。2004年2月23日にはノキアが出荷台数200万台突破を伝えた。",
+                "176×208画素の画面の下で、数字キーを手探りで押し分けるのはトニー・スミスには難しかった。一方、5方向ジョイスティックは親指で扱いやすく、通話中は音量調節もできた。ポーランドの評者は、『Rocket Pinball』に夢中になった人の手にかかってこのスティックが無事で済むかを心配した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "等十二秒才输 PIN 码",
+              "paragraphs": [
+                "2003 年 6 月在赫尔辛基发布 6600 时，诺基亚的安西·万约基解释了取消滑盖键盘的原因。活动部件会增大机身。手机于 10 月开始出货。波兰评测人员计了时，从开机到要求输入 PIN 码用了十二秒。到 2004 年 2 月 23 日，诺基亚宣布出货量已超过两百万部。",
+                "在 176×208 像素的屏幕下方，数字键挨得太紧，托尼·史密斯很难凭手感分辨。不过五向摇杆用拇指就能轻松操作，通话时还兼管音量。波兰评测者倒是有点担心，这根摇杆落到《Rocket Pinball》狂热玩家手里能撑多久。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              14
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The cost of keeping cool",
+              "paragraphs": [
+                "In Nokia’s Finnish announcement, Pinball got one sentence after the description of a map service. In Poland the same business phone offered a business of your own. The place to buy an activation code was Nokia Software Market.",
+                "In the Series 60 edition of Lemonade Tycoon that Ewan Spence reviewed the next spring, ice chilled the drink and weakened it. Spence suggested keeping the recipe steady while trying different prices. He never needed the number shortcuts. A little table outside the house would get you started. A spot on the beach cost a hundred dollars a day in rent.",
+                "Under the Polish test a reader called adam had already done a calculation in real money. He reckoned sixteen euros came to 64 złoty and wondered why, after paying so much for the phone, he had to pay again for the software."
+              ]
+            },
+            "ru": {
+              "heading": "Цена прохлады",
+              "paragraphs": [
+                "В финском анонсе Nokia пинболу досталась одна фраза сразу после описания навигационной службы. В Польше в придачу к пинболу владельцу делового телефона предлагали открыть собственное дело. Коды активации продавались на сайте Nokia Software Market.",
+                "В версии Lemonade Tycoon для Series 60, которую следующей весной испытал Юэн Спенс, лёд охлаждал напиток, но разбавлял его. Спенс советовал для начала оставить рецепт в покое и поэкспериментировать с ценой. Цифровые клавиши для быстрых команд ему так и не пригодились. Начинали со столика у собственного дома. За место на пляже приходилось отдавать по сто игровых долларов в день.",
+                "А под польским обзором читатель с ником adam уже подсчитал расходы в настоящих деньгах. Шестнадцать евро он прикинул в 64 злотых и возмутился. Столько заплатить за телефон и ещё доплачивать за программы?"
+              ]
+            },
+            "es": {
+              "heading": "El precio de un refresco",
+              "paragraphs": [
+                "En el anuncio finlandés de Nokia, Pinball ocupaba una frase después de la descripción de un servicio de mapas. En Polonia, aquel móvil para profesionales permitía además montar un negocio propio. El código de activación se compraba en Nokia Software Market.",
+                "En la versión de Lemonade Tycoon para Series 60 que probó Ewan Spence la primavera siguiente, el hielo enfriaba la bebida y la aguaba. Spence recomendaba mantener la receta y probar distintos precios. Nunca necesitó los atajos del teclado numérico. Bastaba una mesita delante de casa para empezar. Alquilar un puesto en la playa costaba cien dólares al día dentro del juego.",
+                "En los comentarios de la prueba polaca, un lector llamado adam ya había hecho sus cuentas en dinero real. Dieciséis euros, calculaba, eran 64 eslotis. ¿Después de pagar tanto por el móvil había que volver a pagar por los programas?"
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quanto custa refrescar a bebida",
+              "paragraphs": [
+                "No anúncio finlandês da Nokia, Pinball ganhou uma frase logo depois da descrição de um serviço de mapas. Na Polônia, o celular para negócios também oferecia a chance de abrir um negócio próprio. O código de ativação era vendido no Nokia Software Market.",
+                "Na edição de Lemonade Tycoon para Series 60 que Ewan Spence testou em abril de 2004, o gelo esfriava a bebida e a deixava aguada. Spence sugeriu manter a receita e experimentar preços diferentes. Ele nem precisou dos atalhos do teclado numérico. Para começar, bastava uma mesinha na frente de casa. Alugar um ponto na praia custava cem dólares por dia no jogo.",
+                "Nos comentários do teste polonês, um leitor que assinava como adam já tinha feito as contas em dinheiro de verdade. Dezesseis euros davam uns 64 zlotys. Depois de pagar tanto pelo celular, ainda era preciso pagar pelos programas?"
+              ]
+            },
+            "fr": {
+              "heading": "Le prix de la fraîcheur",
+              "paragraphs": [
+                "Dans le communiqué finlandais de Nokia, Pinball tenait en une phrase à la suite d’un service de cartographie. En Pologne, ce téléphone destiné aux professionnels offrait aussi la possibilité de monter sa petite entreprise. On achetait le code d’activation sur Nokia Software Market.",
+                "Dans l’édition Series 60 de Lemonade Tycoon testée par Ewan Spence au printemps suivant, les glaçons rafraîchissaient la boisson tout en la diluant. Spence conseillait d’essayer plusieurs prix sans toucher à la recette. Il ne s’était jamais servi des raccourcis numériques. Une petite table devant chez soi suffisait pour démarrer. Sur la plage, l’emplacement coûtait cent dollars par jour dans le jeu.",
+                "Sous l’article polonais, un lecteur du nom d’adam avait déjà fait ses comptes en argent bien réel. Seize euros, cela faisait pour lui 64 zlotys. Après avoir payé le téléphone si cher, il fallait encore payer les logiciels ?"
+              ]
+            },
+            "de": {
+              "heading": "Was die Kühlung kostet",
+              "paragraphs": [
+                "In Nokias finnischer Mitteilung bekam Pinball einen Satz im Anschluss an einen Kartendienst. In Polen bot das Geschäftshandy auch die Gelegenheit, selbst ins Geschäft einzusteigen. Den Freischaltcode gab es im Nokia Software Market.",
+                "In der Series-60-Fassung von Lemonade Tycoon, die Ewan Spence im folgenden Frühjahr testete, kühlten Eiswürfel das Getränk und verwässerten es zugleich. Spence empfahl, das Rezept zunächst gleich zu lassen und mit den Preisen zu spielen. Die Kurzbefehle auf den Zifferntasten brauchte er nie. Für den Anfang reichte ein Tischchen vor dem Haus. Ein Platz am Strand kostete im Spiel hundert Dollar Miete am Tag.",
+                "Unter dem polnischen Test hatte ein Leser namens adam schon mit echtem Geld gerechnet. Sechzehn Euro waren für ihn rund 64 Złoty. Nach dem teuren Telefon sollte er jetzt auch noch die Programme bezahlen?"
+              ]
+            },
+            "ja": {
+              "heading": "冷たい一杯の値段",
+              "paragraphs": [
+                "ノキアのフィンランド語の発表で『Pinball』に割かれたのは、地図サービスの説明に続く1文だった。ポーランドではこの仕事用の電話で、自分の商売を始めることもできた。利用制限を解除するコードはNokia Software Marketで買えた。",
+                "翌春、ユアン・スペンスが試したSeries 60版『Lemonade Tycoon』では、氷を入れるとレモネードが冷える半面、味が薄まった。彼のお勧めはまず配合を固定して、いろいろな値段を試すこと。数字キーのショートカットは一度も使わなかった。最初は家の前の小さなテーブルで十分だが、海岸に出店するとゲーム内で1日100ドルの場所代がかかった。",
+                "ポーランドの記事の下では、adamという読者が本物のお金で計算していた。16ユーロなら約64ズウォティ。電話にあれだけ払ったうえに、ソフトにもお金を払うのかとこぼしている。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一杯冰饮的成本",
+              "paragraphs": [
+                "诺基亚的芬兰语公告只在地图服务后面用一句话介绍了《Pinball》。在波兰，这部商务手机还给了用户一个自己做生意的机会。激活码可以在 Nokia Software Market 购买。",
+                "次年春天，尤安·斯彭斯测试了 Series 60 版《Lemonade Tycoon》。往柠檬水里加冰，饮料会变凉，味道也会变淡。斯彭斯建议先别动配方，试试不同的价格。数字键快捷操作他一次也没用过。开张时在家门口摆张小桌子就行，要到海滩上摆摊，游戏里一天的租金就要一百美元。",
+                "在波兰评测的评论区，署名 adam 的读者早就拿真钱算过一笔账。按他的算法，16 欧元约合 64 兹罗提。手机都花了这么多钱，怎么还得再掏钱买软件？"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "n-gage",
@@ -1188,8 +1741,20 @@
       "image": "app/src/main/res/drawable-nodpi/sticker_ngage.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://wakkatobakka.github.io/ngage-archive/history/index.html",
-        "https://www.rcrwireless.com/20040414/archived-articles/nokia-releases-n-gage-qd"
+        "https://allaboutsymbian.com/images/ngage/manuals/User%20Manual%20TonyHawksProSkater.pdf#page=16",
+        "https://db.hfsplay.fr/files/2019/09/11/nokia-n-gage_O75pEQx.pdf#page=26",
+        "https://www.wired.com/2003/10/nokias-n-gage-hits-the-streets/",
+        "https://www.theregister.com/on-prem/2003/12/05/nokia-n-gage/1224470?page=2",
+        "https://www.globenewswire.com/fr/news-release/2003/08/20/1847063/0/en/play-share-and-compete-via-the-n-gage-tm-arena.html",
+        "https://www.pocketgamer.biz/n-gage-is-live/",
+        "https://www.globenewswire.com/de/news-release/2008/04/07/1848799/0/en/n-gage-goes-live-with-new-games-devices.html",
+        "https://allaboutsymbian.com/features/item/Nokia_Next_Generation_N-Gage_FAQ.php",
+        "https://allaboutsymbian.com/news/item/10673_Farewell_N-Gage-Nokia_to_shutt.php",
+        "https://blogs.windows.com/devices/2009/11/02/ovi-store-the-new-home-for-mobile-gaming/",
+        "https://yle.fi/a/74-20053557",
+        "https://www.globenewswire.com/news-release/2004/04/14/1846966/0/en/Nokia-Welcomes-The-N-Gage-QD-Game-Deck-To-The-Mobile-Gaming-Family.html",
+        "https://www.globenewswire.com/news-release/2004/05/26/1847243/0/en/N-Gage-QD-game-deck-starts-shipping-in-Europe-Africa-and-Asia-Pacific.html",
+        "https://www.vuosikertomukset.net/resources/Nokia/fin/osavuosikatsaukset/Nokia_tilinpaatostiedote_2004.pdf#page=17"
       ],
       "specs": {
         "display": "176 × 208 px",
@@ -1198,38 +1763,625 @@
       },
       "copy": {
         "en": {
-          "headline": "The phone that wanted to be a console",
-          "article": "Nokia launched the N-Gage in 2003, combining a mobile phone with cartridge-based games and Bluetooth multiplayer. The original model was memorable for its unusual shape—and for hiding the memory-card slot beneath the battery. Nokia improved the design with the N-Gage QD in 2004. Later, the name returned as a gaming service on other Symbian phones. One name, two distinct generations, and a bold experiment in pocket gaming."
+          "headline": "Pass the phone or buy another card",
+          "article": "Two skaters could share one Nokia N-Gage. In Horse Play, a mode in Tony Hawk’s Pro Skater, you did a trick and handed the phone to a friend to beat your score at the same spot. For a Bluetooth match each player needed a game card. On the original N-Gage you switched off, slid the back off and lifted out the battery to change cards. In 2004 the N-Gage QD let you change cards with the power on."
         },
         "es": {
-          "headline": "El teléfono que quería ser consola",
-          "article": "Nokia lanzó N-Gage en 2003: un teléfono con juegos en tarjetas y multijugador por Bluetooth. El primer modelo destacó por su forma poco común y por esconder la ranura de juego bajo la batería. Nokia mejoró el diseño con N-Gage QD en 2004. Más tarde, el nombre volvió como servicio de juegos para otros teléfonos Symbian. Un nombre, dos generaciones distintas y un experimento muy atrevido en el juego portátil."
+          "headline": "Pasar el móvil o comprar otra tarjeta",
+          "article": "Dos patinadores podían compartir una sola Nokia N-Gage. En el modo Horse Play de Tony Hawk’s Pro Skater hacías un truco y pasabas el móvil a un amigo para que superase tu puntuación en el mismo sitio. Para jugar por Bluetooth cada uno necesitaba su propia tarjeta de juego. Cambiarla en la N-Gage original requería apagar el aparato, deslizar la tapa trasera y sacar la batería. En 2004, la N-Gage QD ya permitía cambiarla sin apagar el teléfono."
         },
         "pt-BR": {
-          "headline": "O celular que queria ser console",
-          "article": "A Nokia lançou o N-Gage em 2003, juntando telefone, jogos em cartões e multiplayer por Bluetooth. O primeiro modelo chamou atenção pelo formato estranho e pelo slot do jogo escondido sob a bateria. A Nokia melhorou o projeto com o N-Gage QD em 2004. Depois, o nome voltou como serviço de jogos para outros celulares Symbian. Um nome, duas gerações diferentes e uma experiência ousada nos jogos de bolso."
+          "headline": "Passar o celular ou comprar outro cartão",
+          "article": "Dois skatistas podiam dividir um Nokia N-Gage. No modo Horse Play de Tony Hawk’s Pro Skater, você fazia uma manobra e passava o celular a um amigo para ele superar sua pontuação no mesmo lugar. Por Bluetooth, cada um precisava de um cartão do jogo. Para trocar o cartão no N-Gage original, era preciso desligar o aparelho, deslizar a tampa traseira e tirar a bateria. Em 2004, o N-Gage QD já permitia a troca com o aparelho ligado."
         },
         "ru": {
-          "headline": "Телефон, мечтавший стать приставкой",
-          "article": "В 2003 году Nokia выпустила N-Gage — телефон с играми на картах памяти и мультиплеером по Bluetooth. Первая модель прославилась необычной формой и слотом для игр, спрятанным под аккумулятором. В 2004-м появилась исправленная N-Gage QD. Позднее имя N-Gage вернулось как игровой сервис для других телефонов Symbian. Одно название, два разных поколения и смелый эксперимент в истории портативных игр."
+          "headline": "Передать телефон или купить вторую карту",
+          "article": "Двое скейтеров могли обойтись одной Nokia N-Gage. В режиме Horse Play игры Tony Hawk’s Pro Skater выполняешь трюк и передаёшь телефон приятелю, чтобы тот на том же месте набрал больше очков. Для поединка по Bluetooth каждому требовалась своя карта с игрой. Чтобы сменить карту на первой N-Gage, нужно было выключить аппарат, сдвинуть заднюю крышку и вынуть аккумулятор. В 2004 году на N-Gage QD карты уже меняли на ходу."
         },
         "fr": {
-          "headline": "Le téléphone qui rêvait d'être console",
-          "article": "En 2003, Nokia lançait la N-Gage : un téléphone capable de lire des jeux sur carte et de jouer en multijoueur par Bluetooth. Son premier modèle se distinguait par sa forme étrange et son logement de carte sous la batterie. La N-Gage QD corrigea ce détail en 2004. Le nom revint ensuite pour un service de jeux sur d'autres téléphones Symbian. Une marque, deux générations et une expérience audacieuse du jeu de poche."
+          "headline": "Passer le téléphone ou acheter une seconde carte",
+          "article": "Deux skateurs pouvaient se partager une seule Nokia N-Gage. En mode Horse Play dans Tony Hawk’s Pro Skater, on réussissait une figure et on passait le téléphone à un ami pour qu’il batte le score au même endroit. En Bluetooth, il fallait une carte de jeu par personne. Sur la première N-Gage, pour en changer, il fallait éteindre l’appareil, faire coulisser le couvercle et retirer la batterie. En 2004, la N-Gage QD permettait de changer de carte sans éteindre l’appareil."
         },
         "de": {
-          "headline": "Das Handy, das Konsole sein wollte",
-          "article": "2003 verband Nokia mit dem N-Gage ein Telefon, Spiele auf Speicherkarten und Bluetooth-Mehrspielerpartien. Das erste Modell blieb wegen seiner seltsamen Form und des Kartenschachts unter dem Akku in Erinnerung. 2004 folgte das verbesserte N-Gage QD. Später nutzte Nokia den Namen erneut für einen Spieledienst auf anderen Symbian-Handys. Ein Name, zwei unterschiedliche Generationen und ein mutiger Versuch im mobilen Spielen."
+          "headline": "Handy weiterreichen oder zweite Karte kaufen",
+          "article": "Zwei Skater konnten sich ein Nokia N-Gage teilen. Im Modus Horse Play von Tony Hawk’s Pro Skater zeigte man einen Trick und reichte das Handy einem Freund, der an derselben Stelle mehr Punkte holen sollte. Über Bluetooth brauchte jeder eine eigene Spielkarte. Für den Kartenwechsel musste man das erste N-Gage ausschalten, die Rückwand aufschieben und den Akku herausnehmen. Beim N-Gage QD von 2004 konnte das Gerät eingeschaltet bleiben."
         },
         "ja": {
-          "headline": "ゲーム機になりたかった電話",
-          "article": "2003年、Nokiaは携帯電話にカード式ゲームとBluetooth対戦を組み合わせたN-Gageを発売した。初代は独特の形と、電池の下に隠れたゲームカードスロットで知られる。2004年のN-Gage QDでは設計が見直された。その後、N-Gageの名は別のSymbian端末向けゲームサービスとして復活する。一つの名前に二つの世代がある、携帯ゲーム史の大胆な挑戦だった。"
+          "headline": "携帯を渡すか、もう1枚買うか",
+          "article": "ノキアのN-Gageが1台あれば、2人でスケートボードの腕を競えた。『Tony Hawk’s Pro Skater』のHorse Playでは、技を決めたら相手に携帯を渡す。同じ場所でこちらの得点を超えてもらうのだ。Bluetooth対戦ならゲームカードは1人1枚。初代でカードを替えるには、電源を切り、裏ぶたをずらして電池を外した。2004年のN-Gage QDでは電源を入れたまま交換できた。"
         },
         "zh-CN": {
-          "headline": "想成为游戏机的手机",
-          "article": "2003 年，Nokia 推出 N-Gage，把手机、存储卡游戏和蓝牙多人游戏结合在一起。初代机型因奇特外形和藏在电池下方的游戏卡槽而出名。2004 年的 N-Gage QD 改进了设计。后来，这个名字又成为其他 Symbian 手机上的游戏服务。同一个名字，两代不同的体验，也是一场大胆的掌上游戏实验。"
+          "headline": "把手机递过去，还是再买一张卡？",
+          "article": "两个滑手可以共用一台诺基亚 N-Gage。在《Tony Hawk’s Pro Skater》的 Horse Play 模式里，做完一个动作，就把手机递给朋友，看他能否在同一地点超过你的分数。要用蓝牙对战，每个人都得有一张游戏卡。初代 N-Gage 换卡得先关机，推开后盖，取出电池。到 2004 年的 N-Gage QD，开着机也能换卡了。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Nokia & Activision · Tony Hawk’s Pro Skater for N-Gage, 9356951, issue 02 · 2003",
+        "Nokia · Nokia N-Gage, NEM-4, 9361488, issue 2 EN · 2003",
+        "Wired · Nokia’s N-Gage Hits the Streets · 2003-10-07",
+        "The Register · Nokia N-Gage · 2003-12-05",
+        "Nokia · Play, share and compete via the N-Gage(TM) Arena! · 2003-08-20",
+        "PocketGamer.biz · N-Gage is live! · 2008-04-03",
+        "Nokia · N-Gage goes live with new games, devices · 2008-04-07",
+        "All About Symbian · Nokia N-Gage (Next Generation / 2.0) FAQ · 2007-08-27",
+        "All About Symbian · Farewell N-Gage - Nokia to shutter gaming service · 2009-10-30",
+        "Devices Blog · Ovi Store – the new home for mobile gaming · 2009-11-02",
+        "Yle · Nokia kaupitteli aikoinaan pelipuhelinta vähäpukeisten naisten avulla – seurauksena oli miljoonia maksanut katastrofi · 2023-10-07",
+        "Nokia · Nokia Welcomes The N-Gage QD Game Deck To The Mobile Gaming Family! · 2004-04-14",
+        "Nokia · N-Gage QD game deck starts shipping in Europe, Africa and Asia Pacific · 2004-05-26",
+        "Nokia · Nokian vuoden 2004 viimeisen neljänneksen liikevaihto 9,1 miljardia euroa, osakekohtainen tulos 0,23 euroa · 2005-01-27"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Skating rules and credits",
+          "Inside the original deck",
+          "Launch prices and shops",
+          "Smith plays Tomb Raider",
+          "Racing a shadow in Arena",
+          "Four games in the showroom",
+          "The April 2008 launch",
+          "Rental and compatibility",
+          "The end of new releases",
+          "Moving to Ovi Store",
+          "Nylund’s Tampere exhibition",
+          "A new speaker position",
+          "First QD shipments",
+          "Nokia’s year-end count"
+        ],
+        "ru": [
+          "Правила и авторы игры о скейте",
+          "Под крышкой первой N-Gage",
+          "Цены и магазины в день старта",
+          "Смит играет в Tomb Raider",
+          "Наперегонки с тенью в Arena",
+          "Четыре игры на витрине",
+          "Открытие в апреле 2008 года",
+          "Аренда и совместимость",
+          "Прекращение выпуска игр",
+          "Переход в Ovi Store",
+          "Выставка Нюлунда в Тампере",
+          "Новое место для динамика",
+          "Первые поставки QD",
+          "Итоги года у Nokia"
+        ],
+        "es": [
+          "Reglas y créditos del juego de skate",
+          "Dentro de la primera N-Gage",
+          "Precios y tiendas del primer día",
+          "Smith juega a Tomb Raider",
+          "Una carrera con una sombra en Arena",
+          "Cuatro juegos en el escaparate",
+          "El estreno de abril de 2008",
+          "Alquiler y compatibilidad",
+          "El fin de los estrenos",
+          "El paso a Ovi Store",
+          "La exposición de Nylund en Tampere",
+          "Nueva posición del altavoz",
+          "Primeros envíos de la QD",
+          "El balance anual de Nokia"
+        ],
+        "pt-BR": [
+          "Regras e créditos do jogo de skate",
+          "Dentro do N-Gage original",
+          "Preços e lojas no lançamento",
+          "Smith joga Tomb Raider",
+          "Corrida contra uma sombra no Arena",
+          "Quatro jogos na vitrine",
+          "Lançamento em abril de 2008",
+          "Aluguel e compatibilidade",
+          "O fim dos lançamentos",
+          "A mudança para a Ovi Store",
+          "A exposição de Nylund em Tampere",
+          "A nova posição do alto-falante",
+          "Primeiras remessas do QD",
+          "O balanço anual da Nokia"
+        ],
+        "fr": [
+          "Règles et générique du jeu de skate",
+          "Sous le capot de la première N-Gage",
+          "Prix et magasins au lancement",
+          "Smith joue à Tomb Raider",
+          "Une course contre une ombre sur Arena",
+          "Quatre jeux en vitrine",
+          "Le lancement d’avril 2008",
+          "Location et compatibilité",
+          "La fin des nouveautés",
+          "Le passage à Ovi Store",
+          "L’exposition de Nylund à Tampere",
+          "L’écouteur change de place",
+          "Premières livraisons de la QD",
+          "Le bilan annuel de Nokia"
+        ],
+        "de": [
+          "Skate-Regeln und Mitwirkende",
+          "Im Innern des ersten N-Gage",
+          "Preise und Händler am ersten Tag",
+          "Smith spielt Tomb Raider",
+          "Schattenrennen in der Arena",
+          "Vier Spiele im Schaufenster",
+          "Der Start im April 2008",
+          "Miete und Kompatibilität",
+          "Ende der Neuerscheinungen",
+          "Wechsel zum Ovi Store",
+          "Nylunds Ausstellung in Tampere",
+          "Neue Position für den Lautsprecher",
+          "Auslieferung des QD",
+          "Nokias Jahresbilanz"
+        ],
+        "ja": [
+          "スケートのルールと制作陣",
+          "初代のカード交換",
+          "発売日の価格と店頭の反応",
+          "スミスと『Tomb Raider』",
+          "Arenaで影を追う",
+          "サイトに並んだ4本",
+          "2008年4月のサービス開始",
+          "レンタルと互換性",
+          "新作発売の終了",
+          "Ovi Storeへの移行",
+          "ニュールンドとタンペレの展示",
+          "受話口の移動",
+          "QDの出荷開始",
+          "ノキアの年末集計"
+        ],
+        "zh-CN": [
+          "滑板游戏规则与制作名单",
+          "初代机身内部",
+          "首日售价与门店反应",
+          "史密斯试玩《Tomb Raider》",
+          "在 Arena 追赶影子",
+          "橱窗里的四款游戏",
+          "2008 年 4 月上线",
+          "租用与兼容性",
+          "停止发行新作",
+          "转到 Ovi Store",
+          "尼隆德与坦佩雷展览",
+          "听筒换了位置",
+          "QD 开始出货",
+          "诺基亚的年终统计"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          12
+        ],
+        "facts": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two minutes to paint a skatepark",
+              "paragraphs": [
+                "The N-Gage edition of Tony Hawk’s Pro Skater was the work of Ideaworks3D. Its credits name Dave Poston as lead programmer and Kevin Wafer as lead artist. On the number pad, 5 was your jump, 4 flipped the board and 6 let you grab it. You could change those assignments.",
+                "In Graffiti, one of the Bluetooth games, land a trick on an obstacle and you painted it your colour. A better trick by your opponent took it away. When the two minutes ran out the winner was the skater who owned the most objects. In a replay you could move the camera and edit your own skate video."
+              ]
+            },
+            "ru": {
+              "heading": "Две минуты, чтобы раскрасить скейт-парк",
+              "paragraphs": [
+                "Версию Tony Hawk’s Pro Skater для N-Gage сделала студия Ideaworks3D. В титрах ведущим программистом указан Дейв Постон, главным художником — Кевин Уэйфер. На цифровой клавиатуре пятёрка отвечала за прыжок, четвёрка позволяла крутануть доску, а шестёрка — схватить её рукой. Назначение кнопок можно было менять.",
+                "В одном из режимов для игры по Bluetooth, Graffiti, стоило удачно выполнить трюк на препятствии, как оно окрашивалось в твой цвет. Соперник мог перекрасить его трюком, за который давали больше очков. Через две минуты побеждал тот, у кого оказывалось больше всего закрашенных препятствий. А на повторе можно было выбрать ракурс съёмки и смонтировать свой ролик о скейтбординге."
+              ]
+            },
+            "es": {
+              "heading": "Dos minutos para pintar la pista",
+              "paragraphs": [
+                "La versión de Tony Hawk’s Pro Skater para N-Gage fue obra de Ideaworks3D. Los créditos señalan a Dave Poston como programador principal y a Kevin Wafer como responsable artístico. Con el 5 se saltaba, con el 4 se hacía girar la tabla y con el 6 se agarraba con la mano. Se podían reasignar las teclas.",
+                "En Graffiti, uno de los modos por Bluetooth, un truco bien ejecutado sobre un obstáculo lo pintaba de tu color. Tu rival podía arrebatártelo con un truco mejor. A los dos minutos ganaba quien tuviera más objetos de su color. En la repetición podías mover la cámara y montar tu propio vídeo de patinaje."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois minutos para pintar a pista",
+              "paragraphs": [
+                "A versão de Tony Hawk’s Pro Skater para o N-Gage foi obra da Ideaworks3D. Os créditos identificam Dave Poston como programador principal e Kevin Wafer como artista principal. No teclado numérico, o 5 fazia o skatista pular, o 4 girava a prancha e o 6 permitia agarrá-la com a mão. Dava para mudar a função das teclas.",
+                "Em Graffiti, um dos modos por Bluetooth, acertar uma manobra num obstáculo pintava o objeto da sua cor. O adversário podia tomá-lo com uma manobra melhor. Ao fim dos dois minutos, ganhava quem tivesse mais objetos da sua cor. Na reprise, dava para mudar a câmera de lugar e editar o próprio vídeo de skate."
+              ]
+            },
+            "fr": {
+              "heading": "Deux minutes pour repeindre le skatepark",
+              "paragraphs": [
+                "La version N-Gage de Tony Hawk’s Pro Skater est signée Ideaworks3D. Le générique donne Dave Poston comme programmeur principal et Kevin Wafer comme responsable graphique. Le 5 servait à sauter, le 4 à faire tourner la planche et le 6 à l’attraper à la main. On pouvait changer l’affectation des touches.",
+                "Dans Graffiti, un des modes en Bluetooth, réussir une figure sur un obstacle le peignait de votre couleur. Une meilleure figure et l’adversaire vous le reprenait. Au bout de deux minutes, la victoire revenait au skateur qui possédait le plus d’objets. En repassant l’enregistrement, on pouvait déplacer la caméra et monter sa propre vidéo de skate."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Minuten für einen bunten Skatepark",
+              "paragraphs": [
+                "Die N-Gage-Fassung von Tony Hawk’s Pro Skater stammte von Ideaworks3D. Im Abspann stehen Dave Poston als leitender Programmierer und Kevin Wafer als leitender Grafiker. Mit der 5 sprang man, mit der 4 drehte man das Brett, mit der 6 griff man es mit der Hand. Die Tasten ließen sich umbelegen.",
+                "Bei Graffiti, einem der Bluetooth-Spiele, bekam jedes Hindernis, an dem dir ein Trick gelang, deine Farbe. Mit einem besseren Trick konnte dein Gegner es zurückerobern. Wer nach zwei Minuten die meisten Objekte besaß, hatte gewonnen. In der Wiederholung konnte man die Kamera bewegen und sein eigenes Skatevideo schneiden."
+              ]
+            },
+            "ja": {
+              "heading": "2分でスケートパークを塗り替える",
+              "paragraphs": [
+                "N-Gage版『Tony Hawk’s Pro Skater』を開発したのはIdeaworks3D。スタッフ欄には主任プログラマーとしてデイブ・ポストン、美術責任者としてケビン・ウェイファーの名が載る。数字キーの5でジャンプ、4でボードを回し、6でつかむ。割り当ては変更できた。",
+                "Bluetooth対戦のひとつ、Graffitiでは、障害物で技を決めるとその物が自分の色に染まった。相手がもっと大きな技を決めれば奪い返される。2分が過ぎたときに自分の色の物が多いほうが勝ち。リプレイではカメラを動かし、自分のスケートビデオを編集できた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "两分钟给滑板场上色",
+              "paragraphs": [
+                "N-Gage 版《Tony Hawk’s Pro Skater》由 Ideaworks3D 开发。制作名单里的主程序员是戴夫·波斯顿，主美术是凯文·韦弗。数字键 5 用来起跳，4 用来翻板，6 用手抓板。按键分工可以自己改。",
+                "在蓝牙对战模式 Graffiti 中，只要在一处障碍物上成功做出动作，就能把它染成自己的颜色。对方使出更高分的动作，就能把地盘抢回去。两分钟结束，谁占的物件多谁赢。看回放时还能移动镜头，剪辑自己的滑板短片。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A shadow from Singapore",
+              "paragraphs": [
+                "For the launch of N-Gage Arena in 2003, Nokia’s Ilkka Raiskinen pictured someone in a London park racing a player from Singapore. They needn’t be awake at the same time. The second player could leave a recording of a run, a shadow for the first to chase.",
+                "Nokia offered a free trial of the Arena content. The operator could still charge for the traffic. Before sending players online, the Tony Hawk manual told them to check that their plan included GPRS, the mobile data service."
+              ]
+            },
+            "ru": {
+              "heading": "Тень из Сингапура",
+              "paragraphs": [
+                "В 2003 году, представляя сетевую службу N-Gage Arena, Илкка Райскинен из Nokia предложил вообразить гонку между человеком в лондонском парке и игроком из Сингапура. Им даже не обязательно было бодрствовать в одни и те же часы. Сингапурец мог оставить запись своего заезда, своего рода тень, за которой предстояло погнаться лондонцу.",
+                "На время знакомства с Arena компания Nokia открывала бесплатный доступ к её материалам. Оператор по-прежнему мог брать деньги за передачу данных. Перед выходом в сеть инструкция к Tony Hawk’s Pro Skater предлагала проверить, подключена ли у игрока услуга мобильного интернета GPRS."
+              ]
+            },
+            "es": {
+              "heading": "Una sombra de Singapur",
+              "paragraphs": [
+                "Al presentar N-Gage Arena en 2003, Ilkka Raiskinen, de Nokia, imaginó a alguien en un parque de Londres compitiendo en una carrera con un jugador de Singapur. Ni siquiera tenían que estar despiertos a la vez. El segundo podía dejar una grabación de su recorrido, una sombra a la que perseguir.",
+                "Nokia ofreció un periodo de prueba gratuito para los contenidos de Arena. La operadora podía seguir cobrando por los datos. Antes de conectarse, el manual de Tony Hawk’s Pro Skater aconsejaba comprobar que se tuviera contratado el servicio de datos móviles GPRS."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma sombra de Singapura",
+              "paragraphs": [
+                "Ao apresentar o N-Gage Arena em 2003, Ilkka Raiskinen, da Nokia, imaginou uma pessoa num parque de Londres disputando uma corrida com alguém de Singapura. Nem precisavam estar acordados ao mesmo tempo. O segundo jogador podia deixar uma gravação de seu percurso, uma sombra para o primeiro perseguir.",
+                "A Nokia ofereceu um período gratuito de teste dos conteúdos do Arena. A operadora ainda podia cobrar pelo tráfego de dados. Antes de entrar na rede, o manual de Tony Hawk’s Pro Skater recomendava conferir se o plano incluía GPRS, o serviço de dados móveis."
+              ]
+            },
+            "fr": {
+              "heading": "Une ombre venue de Singapour",
+              "paragraphs": [
+                "En présentant N-Gage Arena en 2003, Ilkka Raiskinen, de Nokia, imaginait quelqu’un dans un parc de Londres faisant la course avec un joueur de Singapour. Nul besoin d’être réveillés en même temps. Le second pouvait laisser un enregistrement de son parcours, une ombre à poursuivre pour le premier.",
+                "Nokia proposait une période d’essai gratuite pour les contenus d’Arena. L’opérateur pouvait toujours facturer les données. Avant de se connecter, le manuel de Tony Hawk’s Pro Skater invitait à vérifier que le forfait comprenait le GPRS, le service de données mobiles."
+              ]
+            },
+            "de": {
+              "heading": "Ein Schatten aus Singapur",
+              "paragraphs": [
+                "Zur Vorstellung der N-Gage Arena 2003 beschrieb Ilkka Raiskinen von Nokia ein Rennen zwischen einem Spieler in einem Londoner Park und einem in Singapur. Die beiden mussten nicht einmal zur selben Zeit wach sein. Der zweite konnte eine Aufzeichnung seines Laufs hinterlassen, einen Schatten, den der erste verfolgte.",
+                "Die Inhalte der Arena bot Nokia zum kostenlosen Ausprobieren an. Die Datenübertragung konnte der Netzbetreiber trotzdem berechnen. Das Handbuch zu Tony Hawk’s Pro Skater empfahl vor der ersten Verbindung zu prüfen, ob der Mobilfunkvertrag den Datendienst GPRS umfasste."
+              ]
+            },
+            "ja": {
+              "heading": "シンガポールから来た影",
+              "paragraphs": [
+                "2003年にN-Gage Arenaを発表した際、ノキアのイルッカ・ライスキネンは、ロンドンの公園にいる人がシンガポールのプレイヤーと競走する例を挙げた。2人が同じ時間に起きている必要さえない。シンガポール側が走行記録を残せば、ロンドン側はその影を追いかけられる。",
+                "ノキアはArenaのコンテンツを無料で試せる期間を設けた。通信料は契約に従ってかかる。『Tony Hawk’s Pro Skater』の説明書も、接続前に携帯データ通信サービスのGPRSを契約しているか確認するよう促していた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "新加坡来的影子",
+              "paragraphs": [
+                "2003 年介绍 N-Gage Arena 时，诺基亚的伊尔卡·赖斯基宁举了个例子。坐在伦敦公园里的人，可以和新加坡的玩家赛跑。两人甚至不用同时醒着。新加坡的玩家留下自己的比赛记录，伦敦的对手就能追赶他的影子。",
+                "诺基亚给 Arena 的内容设了免费试用期。运营商仍可以收取流量费。《Tony Hawk’s Pro Skater》的说明书提醒玩家，上网之前要先确认自己开通了 GPRS 移动数据服务。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              6,
+              7,
+              8
+            ],
+            [
+              7,
+              8,
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The news was on Facebook",
+              "paragraphs": [
+                "On 3 April 2008 Stuart Dredge reported seeing a Nokia contact’s Facebook update. He checked the N-Gage website and found four games on display, including Creatures of the Deep. Nokia formally announced the service on 7 April. This time N-Gage was an application for Symbian smartphones such as the N81 and N95. The old game cards wouldn’t work in them.",
+                "A player could start with a free demo and buy the game from within it. Nokia expected prices of six to ten euros. Day and week passes were also available. In October 2009 Nokia said it would stop publishing new games for N-Gage and direct its games business to Ovi Store."
+              ]
+            },
+            "ru": {
+              "heading": "Новость из Facebook",
+              "paragraphs": [
+                "3 апреля 2008 года Стюарт Дредж рассказал, как заметил в Facebook новый статус знакомого из Nokia. Он заглянул на сайт N-Gage и увидел на витрине четыре игры, в том числе Creatures of the Deep. Официально Nokia объявила об открытии сервиса 7 апреля. На этот раз N-Gage была приложением для смартфонов на Symbian, в числе которых были N81 и N95. Старые карты с играми им не подходили.",
+                "Для начала можно было взять бесплатную пробную версию, а из неё перейти к покупке игры. Nokia рассчитывала на цены от шести до десяти евро. Можно было взять игру и на день или неделю. В октябре 2009 года Nokia сообщила, что перестанет выпускать новые игры для N-Gage и сосредоточится на их продаже через Ovi Store."
+              ]
+            },
+            "es": {
+              "heading": "La noticia estaba en Facebook",
+              "paragraphs": [
+                "El 3 de abril de 2008 Stuart Dredge contó que había visto un cambio de estado de un contacto de Nokia en Facebook. Entró en la web de N-Gage y encontró cuatro juegos en el escaparate, entre ellos Creatures of the Deep. Nokia anunció oficialmente el servicio el 7 de abril. Esta vez N-Gage era una aplicación para teléfonos con Symbian como el N81 y el N95. Las tarjetas antiguas ya no servían en ellos.",
+                "Se podía empezar con una demo gratuita y comprar el juego desde ella. Nokia calculaba que los precios oscilarían entre seis y diez euros. También se podía alquilar el juego por un día o una semana. En octubre de 2009 Nokia informó de que dejaría de publicar novedades para N-Gage y concentraría la distribución de juegos en Ovi Store."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A notícia veio pelo Facebook",
+              "paragraphs": [
+                "Em 3 de abril de 2008, Stuart Dredge contou que tinha visto uma atualização de status de um contato da Nokia no Facebook. Entrou no site do N-Gage e encontrou quatro jogos na vitrine, entre eles Creatures of the Deep. A Nokia anunciou oficialmente o serviço em 7 de abril. Dessa vez, N-Gage era um aplicativo para smartphones com Symbian, como o N81 e o N95. Os cartões antigos não funcionavam neles.",
+                "Dava para começar com uma demonstração gratuita e comprar o jogo por ali mesmo. A Nokia previa preços entre seis e dez euros. Também havia a opção de alugar por um dia ou uma semana. Em outubro de 2009, a Nokia informou que deixaria de lançar novos jogos para o N-Gage e concentraria a distribuição de jogos na Ovi Store."
+              ]
+            },
+            "fr": {
+              "heading": "La nouvelle était sur Facebook",
+              "paragraphs": [
+                "Le 3 avril 2008, Stuart Dredge racontait avoir vu un changement de statut sur le profil Facebook d’un contact chez Nokia. Sur le site N-Gage, il découvrit quatre jeux en vitrine, dont Creatures of the Deep. Nokia a annoncé officiellement le service le 7 avril. Cette fois, N-Gage était une application pour smartphones Symbian comme le N81 et le N95. Les anciennes cartes de jeu ne fonctionnaient pas sur ces appareils.",
+                "On pouvait commencer par une démo gratuite et acheter le jeu depuis celle-ci. Nokia tablait sur des prix de six à dix euros. On pouvait aussi le louer à la journée ou à la semaine. En octobre 2009, Nokia a annoncé qu’il cesserait de publier de nouveaux jeux pour N-Gage et concentrerait la distribution sur Ovi Store."
+              ]
+            },
+            "de": {
+              "heading": "Die Nachricht kam über Facebook",
+              "paragraphs": [
+                "Am 3. April 2008 berichtete Stuart Dredge von einer Statusmeldung eines Nokia-Kontakts auf Facebook. Auf der N-Gage-Website fand er vier Spiele in der Auslage, darunter Creatures of the Deep. Nokia gab den Start des Dienstes am 7. April offiziell bekannt. Diesmal war N-Gage eine Anwendung für Symbian-Smartphones wie das N81 und das N95. Die alten Spielkarten funktionierten darin nicht.",
+                "Man konnte eine kostenlose Demo ausprobieren und direkt daraus das Spiel kaufen. Nokia rechnete mit Preisen von sechs bis zehn Euro. Man konnte ein Spiel auch für einen Tag oder eine Woche mieten. Im Oktober 2009 teilte Nokia mit, keine neuen Spiele mehr für N-Gage zu veröffentlichen und den Spielevertrieb auf den Ovi Store zu verlagern."
+              ]
+            },
+            "ja": {
+              "heading": "きっかけはFacebook",
+              "paragraphs": [
+                "2008年4月3日、スチュアート・ドレッジはノキアの知人のFacebookの近況欄を見て、N-Gageのサイトを開いたと報じた。そこには『Creatures of the Deep』など4本が並んでいた。ノキアがサービス開始を正式に発表したのは4月7日。今度のN-GageはN81やN95などSymbian搭載スマートフォン用のアプリだった。昔のゲームカードは使えない。",
+                "無料の体験版からそのままゲームを買えた。ノキアの想定価格は6～10ユーロ。1日や1週間だけ借りることもできた。2009年10月、ノキアはN-Gage向けの新作の発売をやめ、ゲームの配信をOvi Storeに移す方針を明らかにした。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "消息来自 Facebook",
+              "paragraphs": [
+                "2008 年 4 月 3 日，斯图尔特·德雷奇写道，他看到一位在诺基亚工作的熟人更新了 Facebook 状态，便去查看 N-Gage 网站。橱窗里摆出了四款游戏，包括《Creatures of the Deep》。诺基亚在 4 月 7 日正式宣布服务上线。这次 N-Gage 是一款给 N81、N95 等 Symbian 智能手机用的应用。旧游戏卡在这些手机上用不了。",
+                "玩家可以免费试玩，再从试玩版里直接购买游戏。诺基亚预计售价在 6 到 10 欧元之间。也可以只租一天或一周。2009 年 10 月，诺基亚表示将停止为 N-Gage 发行新游戏，把游戏分发转到 Ovi Store。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              3,
+              11
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Stockmann and Elisa",
+              "paragraphs": [
+                "Much of the original N-Gage was developed in Tampere, Finland. On launch day, 7 October 2003, Reuters found a price of €299 in Finland and €360 in Italy. Helsinki’s Stockmann department store reported steady sales. At a large outlet of the Finnish operator Elisa, staff wanted to see how it sold elsewhere before stocking it.",
+                "Once the card was in, gold contacts down, you still needed a SIM to play. The direction pad sat on the left and the number keys on the right. Between them was a 176 by 208 pixel screen. Tony Smith of The Register found it odd to play Tomb Raider on a screen taller than it was wide. Before long, he stopped noticing."
+              ]
+            },
+            "ru": {
+              "heading": "Универмаг и салон связи",
+              "paragraphs": [
+                "Большую часть работы над первой N-Gage выполнили в финском Тампере. В день старта продаж, 7 октября 2003 года, корреспонденты Reuters видели аппарат в Финляндии за 299 евро, в Италии за 360. В хельсинкском универмаге Stockmann сообщали, что продажи идут ровно. В одном из крупных салонов финского оператора Elisa решили сначала посмотреть, как пойдёт торговля у других.",
+                "Карту с игрой ставили контактами вниз. Чтобы начать играть, требовалась ещё и сим-карта. Слева находилась крестовина, справа цифровая клавиатура. Между ними был экран размером 176 на 208 точек. Тони Смиту из The Register поначалу было странно играть в Tomb Raider на вытянутом вверх экране. Вскоре он перестал это замечать."
+              ]
+            },
+            "es": {
+              "heading": "Unos grandes almacenes y una tienda de telefonía",
+              "paragraphs": [
+                "Gran parte del trabajo de desarrollo de la primera N-Gage se hizo en Tampere, Finlandia. El día de su lanzamiento, el 7 de octubre de 2003, los corresponsales de Reuters la vieron a 299 euros en Finlandia y a 360 en Italia. Los grandes almacenes Stockmann de Helsinki hablaban de ventas regulares. En una de las tiendas más grandes de la operadora finlandesa Elisa preferían ver cómo se vendía en otros sitios antes de ofrecerla.",
+                "Una vez puesta la tarjeta de juego con los contactos dorados hacia abajo, aún hacía falta una SIM para jugar. A la izquierda estaba la cruceta y a la derecha el teclado numérico. En medio, una pantalla de 176 por 208 píxeles. A Tony Smith, de The Register, se le hizo raro jugar a Tomb Raider en una pantalla más alta que ancha. Pronto dejó de fijarse en ello."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma loja de departamentos e uma operadora",
+              "paragraphs": [
+                "Boa parte do desenvolvimento do N-Gage original ocorreu em Tampere, na Finlândia. No lançamento, em 7 de outubro de 2003, os repórteres da Reuters encontraram o aparelho por 299 euros na Finlândia e 360 na Itália. A loja de departamentos Stockmann, em Helsinque, relatou vendas constantes. Numa das grandes lojas da operadora finlandesa Elisa, a equipe preferia ver como seriam as vendas em outros lugares antes de encomendar o aparelho.",
+                "Mesmo com o cartão do jogo encaixado, com os contatos dourados para baixo, ainda era preciso um chip SIM para jogar. O direcional ficava à esquerda e o teclado numérico à direita. Entre eles havia uma tela de 176 por 208 pixels. Tony Smith, do The Register, estranhou jogar Tomb Raider numa tela mais alta que larga. Logo deixou de reparar nisso."
+              ]
+            },
+            "fr": {
+              "heading": "Un grand magasin et une boutique de téléphonie",
+              "paragraphs": [
+                "La première N-Gage a été en grande partie développée à Tampere, en Finlande. Le jour du lancement, le 7 octobre 2003, les journalistes de Reuters l’ont vue à 299 euros en Finlande et à 360 euros en Italie. Le grand magasin Stockmann d’Helsinki signalait des ventes régulières. Dans une grande boutique de l’opérateur finlandais Elisa, on attendait de voir comment elle se vendait ailleurs avant de la proposer.",
+                "Une fois la carte de jeu en place, contacts dorés vers le bas, il fallait encore une carte SIM pour jouer. La croix directionnelle était à gauche et les touches numériques à droite. Entre les deux, un écran de 176 pixels sur 208. Tony Smith, de The Register, a trouvé curieux de jouer à Tomb Raider sur un écran plus haut que large. Il l’a vite oublié."
+              ]
+            },
+            "de": {
+              "heading": "Ein Kaufhaus und ein Handyladen",
+              "paragraphs": [
+                "Ein Großteil der Entwicklung des ersten N-Gage fand in Tampere in Finnland statt. Am ersten Verkaufstag, dem 7. Oktober 2003, sahen Reuters-Reporter das Gerät in Finnland für 299 Euro und in Italien für 360 Euro. Das Kaufhaus Stockmann in Helsinki meldete stetigen Absatz. In einer großen Filiale des finnischen Netzbetreibers Elisa wollte man erst sehen, wie das Gerät anderswo ankam.",
+                "Lag die Spielkarte mit den goldenen Kontakten nach unten im Gerät, brauchte man zum Spielen noch eine SIM-Karte. Links saß das Steuerkreuz, rechts der Ziffernblock. Dazwischen lag ein Display mit 176 mal 208 Pixeln. Für Tony Smith von The Register war es ungewohnt, Tomb Raider auf einem hochkant stehenden Bildschirm zu spielen. Bald merkte er es nicht mehr."
+              ]
+            },
+            "ja": {
+              "heading": "百貨店と携帯ショップ",
+              "paragraphs": [
+                "初代N-Gageの開発の多くはフィンランドのタンペレで行われた。発売日の2003年10月7日、ロイターの記者が確認した価格はフィンランドで299ユーロ、イタリアで360ユーロ。ヘルシンキのストックマン百貨店は順調に売れていると答えた。一方、フィンランドの通信会社エリサのある大型店は、ほかでの売れ行きを見てから仕入れるつもりだった。",
+                "金色の接点を下にしてゲームカードを差し込んでも、遊ぶにはさらにSIMカードが必要だった。左に十字キー、右に数字キー。その間に176×208画素の画面がある。『The Register』のトニー・スミスは縦長の画面で『Tomb Raider』を遊ぶのに違和感を覚えたが、じきに気にならなくなった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "百货商店与手机营业厅",
+              "paragraphs": [
+                "初代 N-Gage 的开发工作大多在芬兰坦佩雷完成。2003 年 10 月 7 日开卖当天，路透社记者在芬兰看到的价格是 299 欧元，在意大利是 360 欧元。赫尔辛基的斯托克曼百货称销售平稳。芬兰运营商 Elisa 的一家大门店则想先看看其他地方卖得怎么样，再决定是否进货。",
+                "把游戏卡的金色触点朝下装好，还得有张 SIM 卡才能玩。左边是方向键，右边是数字键，中间夹着一块 176×208 像素的屏幕。英国网站 The Register 的托尼·史密斯起初觉得用竖屏玩《Tomb Raider》有点怪，没多久就顾不上想这个了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              4
+            ],
+            [
+              4,
+              11,
+              12,
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Which way up for a call?",
+              "paragraphs": [
+                "Smith could press a phone key, leave a game and return through its icon as if he had paused it. He advised saving anyway. A crash could cost you your progress. He liked the way the N-Gage sat in both hands but had trouble working out which way to hold it to his ear.",
+                "The earpiece was on the narrow edge. For the QD Nokia moved the speaker and microphone and provided a card slot you could use without shutting down. The QD still played the earlier games. Shipments to Europe, Africa and Asia Pacific began on 26 May 2004."
+              ]
+            },
+            "ru": {
+              "heading": "Какой стороной приложить к уху",
+              "paragraphs": [
+                "Смиту удавалось выйти из игры нажатием телефонной кнопки, а потом выбрать значок и вернуться, словно после паузы. Сохраняться он всё же советовал. При сбое можно было потерять пройденное. В обеих руках аппарат лежал удобно, зато Смит не сразу сообразил, как поднести его к уху.",
+                "Разговорный динамик был на узкой грани корпуса. В модели QD компания Nokia переместила динамик и микрофон и поставила разъём, позволяющий менять карты без выключения аппарата. Прежние игры подходили и для QD. Поставки в Европу, Африку и Азиатско-Тихоокеанский регион начались 26 мая 2004 года."
+              ]
+            },
+            "es": {
+              "heading": "¿Qué lado se acerca al oído?",
+              "paragraphs": [
+                "Smith podía salir de un juego pulsando una tecla de teléfono y volver desde el icono como si lo hubiera dejado en pausa. Aun así recomendaba guardar la partida. Un fallo podía costarte los progresos. La máquina se acomodaba bien en sus manos, pero le costó saber cómo acercársela al oído.",
+                "El auricular estaba en el canto estrecho. En la QD, Nokia cambió de sitio el altavoz y el micrófono y puso una ranura que permitía cambiar de tarjeta sin apagar el aparato. Seguía admitiendo los juegos anteriores. Los envíos a Europa, África y Asia-Pacífico empezaron el 26 de mayo de 2004."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Qual lado vai na orelha?",
+              "paragraphs": [
+                "Smith podia sair de um jogo apertando uma tecla do telefone e voltar pelo ícone como se tivesse dado uma pausa. Mesmo assim recomendava salvar a partida. Um travamento podia pôr a perder o progresso. O N-Gage se encaixava bem nas duas mãos, mas ele teve dificuldade de descobrir como levá-lo ao ouvido.",
+                "O alto-falante das chamadas ficava na borda estreita. No QD, a Nokia reposicionou o alto-falante e o microfone e pôs uma entrada que permitia trocar o cartão sem desligar o aparelho. Os jogos anteriores continuavam funcionando. As remessas para a Europa, a África e a região da Ásia-Pacífico começaram em 26 de maio de 2004."
+              ]
+            },
+            "fr": {
+              "heading": "Quel côté porter à l’oreille ?",
+              "paragraphs": [
+                "Smith pouvait quitter un jeu en appuyant sur une touche du téléphone et y revenir par son icône comme après une pause. Il conseillait tout de même de sauvegarder. Un plantage pouvait coûter une partie. L’appareil tenait bien entre ses deux mains, mais il avait du mal à savoir dans quel sens le porter à l’oreille.",
+                "L’écouteur était sur la tranche. Sur la QD, Nokia a déplacé le haut-parleur et le micro et ajouté un logement qui permettait de changer de carte sans éteindre la machine. Les anciens jeux fonctionnaient toujours. Les livraisons en Europe, en Afrique et en Asie-Pacifique ont débuté le 26 mai 2004."
+              ]
+            },
+            "de": {
+              "heading": "Wie herum ans Ohr?",
+              "paragraphs": [
+                "Smith konnte ein Spiel mit einer Telefontaste verlassen und über das Symbol zurückkehren wie nach einer Pause. Er riet dennoch zum Speichern, weil bei einem Absturz der Spielstand verloren gehen konnte. Das N-Gage lag gut in beiden Händen. Wie er es ans Ohr halten sollte, war ihm weniger klar.",
+                "Die Hörmuschel befand sich an der schmalen Kante. Beim QD versetzte Nokia Lautsprecher und Mikrofon. Der neue Schacht erlaubte den Kartenwechsel bei laufendem Gerät und die bisherigen Spiele liefen weiterhin. Am 26. Mai 2004 begann die Auslieferung nach Europa, Afrika und in den asiatisch-pazifischen Raum."
+              ]
+            },
+            "ja": {
+              "heading": "どちらを耳に当てる？",
+              "paragraphs": [
+                "スミスは電話のキーを押してゲームを離れ、アイコンから戻ると、一時停止していたかのように続けられた。それでも保存しておくように勧めた。動作が止まると進行状況を失いかねない。両手にはしっくりきたのに、耳に当てる向きには迷った。",
+                "受話口は本体の薄い側面にあった。QDではスピーカーとマイクの位置を変え、電源を切らずに使えるカードスロットを設けた。従来のゲームも動いた。欧州、アフリカ、アジア太平洋地域向けの出荷は2004年5月26日に始まった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "哪边贴耳朵？",
+              "paragraphs": [
+                "史密斯可以按电话键离开游戏，再点选图标回去，就像按过暂停一样。不过他还是建议存档，死机可能让进度丢失。两手握着这台机器很舒服，轮到接电话，他却弄不清该把哪一边贴在耳朵上。",
+                "听筒在窄窄的机身侧边。到了 QD，诺基亚调整了扬声器和麦克风的位置，新卡槽也允许开机换卡。原有游戏照样能玩。面向欧洲、非洲和亚太地区的出货从 2004 年 5 月 26 日开始。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              3,
+              14
+            ],
+            [
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The target on launch day",
+              "paragraphs": [
+                "Nokia’s original goal was six to nine million units by the end of 2004. In its results for that year the company put cumulative sales of N-Gage devices at 1.3 million.",
+                "Twenty years after launch, Niklas Nylund helped mount an exhibition in Tampere. The Vapriikki museum researcher thought Nokia had rushed unfinished products to market and imagined too narrow an audience of young men."
+              ]
+            },
+            "ru": {
+              "heading": "Прогноз в день премьеры",
+              "paragraphs": [
+                "К концу 2004 года Nokia рассчитывала продать от шести до девяти миллионов аппаратов. В отчёте за этот год компания указала, что с начала продаж реализовала 1,3 миллиона устройств N-Gage.",
+                "Двадцать лет спустя исследователь музейного центра «Ваприикки» Никлас Нюлунд участвовал в подготовке выставки в Тампере. По его мнению, Nokia поторопилась вывести на рынок недоработанные устройства и слишком узко представляла себе будущего покупателя, ориентируясь на молодых мужчин."
+              ]
+            },
+            "es": {
+              "heading": "Las previsiones del primer día",
+              "paragraphs": [
+                "Nokia aspiraba a vender entre seis y nueve millones de unidades antes de terminar 2004. En los resultados de aquel año cifró en 1,3 millones las ventas acumuladas de dispositivos N-Gage.",
+                "Veinte años después del lanzamiento, Niklas Nylund colaboró en una exposición en Tampere. Para este investigador del centro museístico Vapriikki, Nokia se había precipitado al sacar al mercado productos sin terminar y había acotado demasiado su público al centrarse en los varones jóvenes."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A meta do primeiro dia",
+              "paragraphs": [
+                "A Nokia esperava vender de seis a nove milhões de unidades até o fim de 2004. No balanço daquele ano, a empresa informou vendas acumuladas de 1,3 milhão de aparelhos N-Gage.",
+                "Vinte anos depois do lançamento, Niklas Nylund ajudou a montar uma exposição em Tampere. Para o pesquisador do centro de museus Vapriikki, a Nokia tinha se apressado em lançar produtos inacabados e limitado demais o público ao se concentrar nos homens jovens."
+              ]
+            },
+            "fr": {
+              "heading": "L’objectif du premier jour",
+              "paragraphs": [
+                "Nokia visait six à neuf millions d’appareils vendus d’ici à la fin de 2004. Dans ses résultats pour cette année-là, l’entreprise faisait état de ventes cumulées de 1,3 million de N-Gage.",
+                "Vingt ans après le lancement, Niklas Nylund a participé à la préparation d’une exposition à Tampere. Pour ce chercheur du centre muséal Vapriikki, Nokia avait sorti à la hâte des produits inachevés et visé un public trop restreint en se concentrant sur les jeunes hommes."
+              ]
+            },
+            "de": {
+              "heading": "Das Ziel am ersten Verkaufstag",
+              "paragraphs": [
+                "Sechs bis neun Millionen Geräte wollte Nokia bis Ende 2004 verkaufen. Im Bericht für dieses Jahr bezifferte das Unternehmen den Gesamtabsatz seit dem Verkaufsstart auf 1,3 Millionen N-Gage-Geräte.",
+                "Zwanzig Jahre nach dem Start gestaltete Niklas Nylund eine Ausstellung in Tampere mit. Nach Ansicht des Forschers am Museumszentrum Vapriikki hatte Nokia unfertige Produkte überstürzt auf den Markt gebracht und die Zielgruppe mit dem Fokus auf junge Männer zu eng gefasst."
+              ]
+            },
+            "ja": {
+              "heading": "発売日に掲げた目標",
+              "paragraphs": [
+                "ノキアの当初の販売目標は、2004年末までに600万～900万台。同年の決算報告によれば、発売以来のN-Gageの累計販売台数は130万台だった。",
+                "発売から20年後、タンペレの博物館センター、ヴァプリイッキの研究員ニクラス・ニュールンドは展示の準備に携わった。ノキアは未完成の製品を急いで市場に出し、若い男性に狙いを絞りすぎたというのが彼の見立てだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "开卖那天的目标",
+              "paragraphs": [
+                "诺基亚原来的目标是到 2004 年底卖出 600 万至 900 万台。该公司当年的财报显示，N-Gage 系列设备自发售以来累计售出 130 万台。",
+                "二十年后，坦佩雷的瓦普里基博物馆中心研究员尼克拉斯·尼隆德参与筹办了一场展览。在他看来，诺基亚急于把尚未完善的产品推向市场，又把用户群过于狭窄地限定在年轻男性身上。"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

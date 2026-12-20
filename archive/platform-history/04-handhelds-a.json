@@ -1225,7 +1225,7 @@
     },
     {
       "id": "gp2x",
-      "device": "GP2X F100",
+      "device": "GP2X F-100",
       "year": "2005",
       "maker": "GamePark Holdings",
       "country": "KR",
@@ -1233,48 +1233,471 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://www.cl.cam.ac.uk/~mr10/GP2X.html",
-        "https://www.gp2x.dev/",
-        "https://www.retroguru.com/xump/"
+        "https://www.cl.cam.ac.uk/~mr10/GP2X/JT_README",
+        "https://www.etnews.com/200510180201",
+        "https://www.gamemeca.com/view.php?gid=69823",
+        "https://www.pocketgamer.com/features/a-beginners-guide-to-the-gp2x/",
+        "https://www.pelit.fi/artikkelit/gp2x-f100-kasikonsoli-muropakettimiehille/",
+        "https://www.vintagecomputing.com/index.php/archives/70/the-gp2x-portable-emulation-powerhouse",
+        "https://magazine.hankyung.com/business/amp/202103024542b",
+        "https://dl.openhandhelds.org/gp2x/uploads/Home/gp2x%20-%20Magazines/gpx1.pdf#page=7",
+        "https://pyra-handheld.com/boards/threads/vektar-on-the-2-0-firmware-nand.26402/",
+        "https://pyra-handheld.com/boards/threads/vektar-0-9.25380/page-3#post-362704"
       ],
       "specs": {
         "display": "320 × 240 px",
         "software": "Linux",
-        "formats": "GPE / ELF"
+        "media": "SD"
       },
       "copy": {
         "en": {
-          "headline": "Linux for handheld gaming",
-          "article": "In 2005, South Korea's GamePark Holdings released the GP2X, a Linux handheld that gave independent developers considerable room to experiment. Games, emulators, utilities and unusual programs circulated among enthusiasts, with an ordinary SD card serving as a convenient bridge between computer and console. Its attraction was not limited to a finished catalogue: owners could help determine what their machine would become. Devices like the GP2X helped establish the culture of open gaming handhelds."
+          "headline": "Five presses for a lowercase a",
+          "article": "Press the left shoulder button four times, then the right once. On the lowercase page of Martin Richards’s Joyterm that typed an a. In 2006 Richards turned a Linux game console into a terminal where he could enter commands with his thumbs and forefingers. The bottom line of the GP2X screen showed which characters were still possible. Every press of a shoulder button cut the choice in half."
         },
         "es": {
-          "headline": "Linux para juegos portátiles",
-          "article": "En 2005, GamePark Holdings de Corea del Sur lanzó GP2X, una computadora de mano Linux que dio a los desarrolladores independientes un espacio considerable para experimentar. Entre los entusiastas circularon juegos, emuladores, utilidades y programas inusuales, y una tarjeta SD común y corriente servía como un cómodo puente entre la computadora y la consola. Su atractivo no se limitaba a un catálogo terminado: los propietarios podían ayudar a determinar en qué se convertiría su máquina. Dispositivos como el GP2X ayudaron a establecer la cultura de las computadoras portátiles de juegos abiertas."
+          "headline": "Cinco pulsaciones para una a",
+          "article": "Cuatro pulsaciones del botón superior izquierdo y una del derecho. Así se escribía una a en la página de minúsculas de Joyterm, de Martin Richards. En 2006 Richards convirtió una consola con Linux en un terminal donde podía introducir órdenes con los pulgares y los índices. La última línea de la pantalla de la GP2X mostraba los caracteres que aún se podían elegir. Cada pulsación de uno de esos dos botones reducía las opciones a la mitad."
         },
         "pt-BR": {
-          "headline": "Linux para jogos portáteis",
-          "article": "Em 2005, a GamePark Holdings da Coreia do Sul lançou o GP2X, um portátil Linux que deu aos desenvolvedores independentes um espaço considerável para experimentar. Jogos, emuladores, utilitários e programas inusitados circularam entre os entusiastas, com um cartão SD comum servindo como uma ponte conveniente entre o computador e o console. A sua atracção não se limitava a um catálogo acabado: os proprietários podiam ajudar a determinar o que a sua máquina se tornaria. Dispositivos como o GP2X ajudaram a estabelecer a cultura de dispositivos portáteis para jogos abertos."
+          "headline": "Cinco apertos para escrever a letra a",
+          "article": "Aperte o botão superior esquerdo quatro vezes e o direito uma vez. Na página de minúsculas do Joyterm, de Martin Richards, era assim que se digitava um a. Em 2006, Richards transformou um videogame portátil com Linux num terminal em que podia digitar comandos com os polegares e indicadores. A última linha da tela do GP2X mostrava os caracteres que ainda podiam ser escolhidos. Cada toque num dos dois botões cortava as opções pela metade."
         },
         "ru": {
-          "headline": "Linux для карманных игр",
-          "article": "В 2005 году южнокорейская GamePark Holdings выпустила GP2X — портативную систему на Linux, открывшую широкие возможности для независимых разработчиков. Игры, эмуляторы, утилиты и экспериментальные программы распространялись среди энтузиастов, а обычная SD-карта служила удобным мостом между компьютером и приставкой. GP2X привлекала не только готовым каталогом, но и возможностью самостоятельно определять, чем станет устройство. Именно такие проекты заложили культурную основу открытых игровых портативок."
+          "headline": "Пять нажатий для буквы a",
+          "article": "Четыре раза нажать левую кнопку на верхнем торце, один раз правую. В программе Joyterm Мартина Ричардса на странице строчных букв так набиралась латинская a. В 2006 году Ричардс превратил игровую приставку на базе Linux в терминал, где можно было вводить команды большими и указательными пальцами. В нижней строке экрана GP2X было видно, какие символы ещё можно получить. Каждое нажатие одной из двух кнопок сокращало выбор вдвое."
         },
         "fr": {
-          "headline": "Linux pour les jeux portables",
-          "article": "En 2005, la société sud-coréenne GamePark Holdings a lancé le GP2X, un ordinateur de poche Linux qui a donné aux développeurs indépendants une marge d'expérimentation considérable. Jeux, émulateurs, utilitaires et programmes insolites circulaient parmi les passionnés, une simple carte SD servant de pont pratique entre l'ordinateur et la console. Son attrait ne se limitait pas à un catalogue fini : les propriétaires pouvaient contribuer à déterminer ce que deviendrait leur machine. Des appareils comme le GP2X ont contribué à établir la culture des ordinateurs de poche de jeu ouverts."
+          "headline": "Cinq pressions pour un a",
+          "article": "Quatre pressions sur le bouton de tranche gauche, une sur celui de droite. Sur la page des minuscules de Joyterm, le logiciel de Martin Richards, on venait de taper un a. En 2006, Richards a transformé une console sous Linux en terminal pour y saisir des commandes avec les pouces et les index. La dernière ligne de l’écran de la GP2X montrait les caractères encore possibles. Chaque pression sur l’un des deux boutons réduisait le choix de moitié."
         },
         "de": {
-          "headline": "Linux für Handheld-Spiele",
-          "article": "Im Jahr 2005 veröffentlichte die südkoreanische GamePark Holdings den GP2X, einen Linux-Handheld, der unabhängigen Entwicklern viel Raum zum Experimentieren gab. Spiele, Emulatoren, Dienstprogramme und ungewöhnliche Programme kursierten unter Enthusiasten, wobei eine gewöhnliche SD-Karte als praktische Brücke zwischen Computer und Konsole diente. Der Reiz beschränkte sich nicht nur auf einen fertigen Katalog: Besitzer konnten mitbestimmen, was aus ihrer Maschine werden würde. Geräte wie das GP2X haben dazu beigetragen, die Kultur offener Gaming-Handhelds zu etablieren."
+          "headline": "Fünf Tastendrücke für ein a",
+          "article": "Viermal auf die linke Schultertaste drücken, einmal auf die rechte. Auf der Seite für Kleinbuchstaben in Martin Richards’ Joyterm ergab das ein a. Richards machte 2006 aus einer Linux-Spielkonsole ein Terminal, an dem er mit Daumen und Zeigefingern Befehle eingeben konnte. Die unterste Zeile auf dem Bildschirm des GP2X zeigte die noch möglichen Zeichen. Jeder Druck auf eine der Schultertasten halbierte die Auswahl."
         },
         "ja": {
-          "headline": "ハンドヘルドゲーム用の Linux",
-          "article": "2005 年、韓国の GamePark Holdings は、独立系開発者に実験の余地を与えた Linux ハンドヘルドである GP2X をリリースしました。ゲーム、エミュレータ、ユーティリティ、珍しいプログラムが愛好家の間で流通し、通常の SD カードがコンピュータとコンソールの間の便利な橋渡しとして機能しました。その魅力は完成したカタログに限定されませんでした。所有者は自分のマシンがどのようなものになるかを決定するのに役立ちました。 GP2X のようなデバイスは、オープン ゲーム ハンドヘルドの文化の確立に貢献しました。"
+          "headline": "「a」の入力に5回",
+          "article": "本体上部の左ボタンを4回、右を1回押す。マーティン・リチャーズのJoytermで小文字のページを選んでいれば、これで「a」が入力できた。2006年、リチャーズはLinuxで動く携帯ゲーム機を、親指と人さし指でコマンドを入力できる端末に仕立てた。GP2Xの画面の最下行には、まだ選べる文字が表示される。左右どちらかのボタンを押すたびに候補が半分になる。"
         },
         "zh-CN": {
-          "headline": "用 Linux 玩掌机游戏",
-          "article": "2005 年，韩国 GamePark Holdings 推出 Linux 掌机 GP2X，为独立开发者留下了广阔的实验空间。爱好者彼此分享游戏、模拟器、实用工具和各种奇特的程序，用普通 SD 卡就能在电脑与掌机之间传递文件。它的吸引力不只来自现成的游戏，用户也能参与决定手中的机器会变成什么样。GP2X 这样的设备推动了开放式掌机文化的形成。"
+          "headline": "按五次键，打一个 a",
+          "article": "左肩键按四次，右肩键按一次。在马丁·理查兹的 Joyterm 里选中小写字母页，这样就能打出一个 a。2006 年，理查兹把一台运行 Linux 的掌机变成了可以用拇指和食指输入命令的终端。GP2X 屏幕底行会显示还能选哪些字符。每按一下肩键，候选字符就少一半。"
         }
-      }
+      },
+      "sourceLabels": [
+        "University of Cambridge · GP2X Software · 2006-07-06",
+        "University of Cambridge · JOYTERM v 1.1 · 2006-07",
+        "전자신문 · “PSP 게 섰거라”…국산 휴대형 엔터테인기기 첫선 · 2005-10-19",
+        "게임메카 · 국산 휴대용게임기, 올해가 기회다. GPH 이범홍 대표 · 2008-02-03",
+        "Pocket Gamer · A beginner's guide to the GP2X · 2008-08-15",
+        "Pelit · GP2X-F100 - Käsikonsoli muropakettimiehille · 2006-11-01",
+        "Vintage Computing and Gaming · The GP2X: Portable Emulation Powerhouse · 2006-03-19",
+        "한경BUSINESS · ‘깜빡이로 16년 간직한 꿈 이뤄냈죠’ · 2008-09-02",
+        "GPXile 1 · Vektar (free version) · 2007",
+        "GP2X community forum · Vektar On The 2.0 Firmware Nand · 2006-04-28",
+        "GP2X community forum · Vektar 0.9 · 2006-05-06"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Richards’s SD card",
+          "Joyterm’s character table",
+          "The Korean announcement",
+          "Lee on bundles and sales",
+          "Black F-100 and white F-200",
+          "The Finnish stick test",
+          "Two ways to load the card",
+          "Im’s 500-word experiment",
+          "Flying in free Vektar",
+          "Dzz explains the demo",
+          "Remapping Vektar 1.0"
+        ],
+        "ru": [
+          "Карта SD Ричардса",
+          "Таблица символов Joyterm",
+          "Анонс в Корее",
+          "Ли о комплектах и продажах",
+          "Чёрная F-100 и белая F-200",
+          "Проверка джойстика в Финляндии",
+          "Два способа записи на карту",
+          "Опыт Има с 500 словами",
+          "Полёт в бесплатной Vektar",
+          "Dzz о демоверсии",
+          "Переназначение кнопок в Vektar 1.0"
+        ],
+        "es": [
+          "La tarjeta SD de Richards",
+          "La tabla de caracteres de Joyterm",
+          "El anuncio en Corea",
+          "Lee habla de paquetes y ventas",
+          "F-100 negra y F-200 blanca",
+          "Prueba de la palanca en Finlandia",
+          "Dos formas de cargar la tarjeta",
+          "Las 500 palabras de Im",
+          "Volar en Vektar gratis",
+          "Dzz explica la demo",
+          "Configurar Vektar 1.0"
+        ],
+        "pt-BR": [
+          "O cartão SD de Richards",
+          "A tabela de caracteres do Joyterm",
+          "O anúncio na Coreia",
+          "Lee fala de pacotes e vendas",
+          "F-100 preto e F-200 branco",
+          "Teste da alavanca na Finlândia",
+          "Duas maneiras de gravar no cartão",
+          "O experimento de Im com 500 palavras",
+          "Voo na edição gratuita de Vektar",
+          "Dzz explica a demonstração",
+          "Remapear os botões de Vektar 1.0"
+        ],
+        "fr": [
+          "La carte SD de Richards",
+          "La table des caractères de Joyterm",
+          "L’annonce en Corée",
+          "Lee sur les offres groupées et les ventes",
+          "F-100 noire et F-200 blanche",
+          "Essai du manche en Finlande",
+          "Deux moyens de remplir la carte",
+          "Les 500 mots de l’expérience d’Im",
+          "Piloter dans Vektar gratuit",
+          "Dzz explique la démo",
+          "Modifier les commandes de Vektar 1.0"
+        ],
+        "de": [
+          "Richards’ SD-Karte",
+          "Joyterms Zeichentabelle",
+          "Ankündigung in Korea",
+          "Lee über Pakete und Verkäufe",
+          "Schwarzer F-100 und weißer F-200",
+          "Finnischer Stick-Test",
+          "Zwei Wege auf die Karte",
+          "Ims Versuch mit 500 Wörtern",
+          "Flug in der Gratisversion von Vektar",
+          "Dzz über die Demo",
+          "Tastenbelegung in Vektar 1.0"
+        ],
+        "ja": [
+          "リチャーズのSDカード",
+          "Joytermの文字表",
+          "韓国での発表",
+          "イ社長が語るセット販売と台数",
+          "黒いF-100と白いF-200",
+          "フィンランド誌のスティック評",
+          "カードへの二つの転送方法",
+          "イムの500語の実験",
+          "無料版『Vektar』の操縦",
+          "Dzzが説明する体験版",
+          "『Vektar』1.0のキー設定"
+        ],
+        "zh-CN": [
+          "理查兹的 SD 卡",
+          "Joyterm 字符表",
+          "韩国发布消息",
+          "Lee 谈捆绑销售和销量",
+          "黑色 F-100 与白色 F-200",
+          "芬兰杂志测试摇杆",
+          "向卡中写入程序的两种方式",
+          "Im 的 500 个单词实验",
+          "免费版《Vektar》的飞行操作",
+          "Dzz 解释试玩版的来历",
+          "《Vektar》1.0 的改键功能"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The volume buttons change weapons",
+              "paragraphs": [
+                "When GamePark Holdings announced the GP2X in South Korea in October 2005, the company promised to keep taking games made by players. The handheld went on sale in November. The black F-100 had a stick under the left thumb. The white F-200 with a touchscreen came later.",
+                "In Finland, Pelit listed the F-100 at €189 in November 2006. Its reviewer liked the sharp 3.5-inch screen but found that the digital stick travelled a long way and ignored small movements. Even the volume controls could take on a different job in a game. In the version of Doom the reviewer played, they changed weapons. The handheld took two AA cells. You could copy programs onto an SD card over USB or fill it in a card reader."
+              ]
+            },
+            "ru": {
+              "heading": "Кнопки громкости меняют оружие",
+              "paragraphs": [
+                "В октябре 2005 года при анонсе GP2X в Южной Корее компания GamePark Holdings пообещала и впредь принимать игры, которые пишут сами игроки. В ноябре приставка поступила в продажу. У чёрной модели F-100 под большим пальцем левой руки был джойстик. Белая F-200 с сенсорным экраном появилась позже.",
+                "В ноябре 2006 года финский журнал Pelit указал цену F-100 в 189 евро. Обозревателю понравился чёткий экран в три с половиной дюйма. А вот ход у цифрового джойстика был слишком большой, и на лёгкие движения тот не реагировал. Даже регулятору громкости в игре можно было дать другую работу. В версии Doom, которую опробовал журналист, им меняли оружие. Приставке требовались две батарейки AA. Программы на карту SD можно было скопировать через USB или записать при помощи картридера."
+              ]
+            },
+            "es": {
+              "heading": "El volumen cambia de arma",
+              "paragraphs": [
+                "Cuando GamePark Holdings anunció la GP2X en Corea del Sur en octubre de 2005, prometió seguir aceptando juegos creados por los propios jugadores. La portátil salió a la venta en noviembre. La F-100 negra tenía una palanca bajo el pulgar izquierdo. La F-200 blanca con pantalla táctil llegó después.",
+                "En noviembre de 2006 la revista finlandesa Pelit situaba el precio de la F-100 en 189 euros. En la reseña elogiaba la nitidez de la pantalla de 3,5 pulgadas, pero señalaba que la palanca digital tenía demasiado recorrido e ignoraba los movimientos cortos. Hasta los controles de volumen podían hacer otra cosa en un juego. En la versión de Doom que probó la revista servían para cambiar de arma. La consola funcionaba con dos pilas AA. Se podían copiar programas en una tarjeta SD por USB o con un lector de tarjetas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Os botões de volume trocam de arma",
+              "paragraphs": [
+                "Ao anunciar o GP2X na Coreia do Sul em outubro de 2005, a GamePark Holdings prometeu continuar aceitando jogos criados pelos próprios jogadores. O portátil chegou às lojas em novembro. O F-100 preto tinha uma alavanca sob o polegar esquerdo. O F-200 branco com tela sensível ao toque veio depois.",
+                "Em novembro de 2006, a revista finlandesa Pelit indicava o preço de 189 euros para o F-100. A análise elogiava a nitidez da tela de 3,5 polegadas, mas apontava que a alavanca digital tinha curso longo e ignorava movimentos curtos. Até os botões de volume podiam ganhar outra função num jogo. Na versão de Doom testada pela revista, serviam para trocar de arma. O portátil usava duas pilhas AA. Dava para copiar programas para o cartão SD por USB ou com um leitor de cartões."
+              ]
+            },
+            "fr": {
+              "heading": "Changer d’arme avec le volume",
+              "paragraphs": [
+                "En annonçant la GP2X en Corée du Sud en octobre 2005, GamePark Holdings a promis de continuer à accueillir des jeux créés par les joueurs. La portable est sortie en novembre. La F-100 noire avait un petit manche sous le pouce gauche. La F-200 blanche à écran tactile est arrivée plus tard.",
+                "En novembre 2006, le magazine finlandais Pelit indiquait un prix de 189 euros pour la F-100. Son essai saluait la netteté de l’écran de 3,5 pouces, mais regrettait la longue course du manche numérique, insensible aux petits mouvements. Même les boutons de volume pouvaient changer de fonction dans un jeu. Dans la version de Doom testée, ils servaient à changer d’arme. La console fonctionnait avec deux piles AA. On pouvait copier les programmes sur une carte SD par USB ou à l’aide d’un lecteur de cartes."
+              ]
+            },
+            "de": {
+              "heading": "Mit den Lautstärketasten die Waffe wechseln",
+              "paragraphs": [
+                "Als GamePark Holdings im Oktober 2005 den GP2X in Südkorea ankündigte, versprach die Firma, weiter Spiele aus der Spielergemeinschaft aufzunehmen. Im November kam der Handheld in die Läden. Der schwarze F-100 hatte einen Stick unter dem linken Daumen. Der weiße F-200 mit Touchscreen folgte später.",
+                "Das finnische Magazin Pelit gab den Preis des F-100 im November 2006 mit 189 Euro an. Im Test gefiel das scharfe 3,5-Zoll-Display. Der digitale Stick hatte allerdings einen langen Weg und reagierte nicht auf kleine Bewegungen. Selbst die Lautstärketasten konnten im Spiel andere Aufgaben übernehmen. In der getesteten Fassung von Doom wechselte man damit die Waffe. Der Handheld lief mit zwei AA-Batterien. Programme kopierte man per USB oder mit einem Kartenleser auf eine SD-Karte."
+              ]
+            },
+            "ja": {
+              "heading": "音量ボタンで武器を持ち替える",
+              "paragraphs": [
+                "2005年10月、韓国でGP2Xを発表したゲームパークホールディングスは、これからもプレイヤー自身が作ったゲームを採り入れていくと表明した。発売は11月。黒いF-100は左手の親指の下にスティックがある。タッチパネルを搭載した白いF-200は後の機種だ。",
+                "フィンランドの雑誌『Pelit』が2006年11月に掲載したF-100の価格は189ユーロ。評者は3.5インチ画面の鮮明さを気に入ったが、デジタル式のスティックはストロークが長く、少し動かしたくらいでは反応しないと指摘した。ゲームの中では音量ボタンにも別の役割を持たせられた。試した『Doom』では武器の切り替えに使う。電源は単3電池2本。SDカードにプログラムを移すには、USB接続かカードリーダーを使えた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "音量键能换武器",
+              "paragraphs": [
+                "2005 年 10 月，GamePark Holdings 在韩国公布 GP2X 时，承诺会继续接纳玩家自己开发的游戏。掌机于 11 月上市。黑色 F-100 的左手拇指下方是摇杆，配有触摸屏的白色 F-200 是后来的机型。",
+                "2006 年 11 月，芬兰杂志《Pelit》给出的 F-100 售价是 189 欧元。评测者喜欢那块清晰的 3.5 英寸屏幕，但也指出数字摇杆行程太长，稍微拨动一下没反应。就连音量键在游戏里也可以另有用途。在杂志测试的《Doom》版本里，音量键能切换武器。掌机使用两节五号电池。通过 USB 连接或使用读卡器，都能把程序写入 SD 卡。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              4
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two seconds of English",
+              "paragraphs": [
+                "By early 2008 Game Meca put annual GP2X sales at around 20,000, three quarters abroad, mostly in Europe. Company head Lee Beom-hong had a surprise for anyone counting players. Of about 5,000 units a year sold in Korea across the series, he reckoned only 1,500 to 2,000 went as games machines alone. The rest came bundled with an English vocabulary program called 깜빡이.",
+                "An English word appeared for two seconds, its Korean meaning for one. The man behind Voca Master GP2X, Im Hyeong-taek, traced the idea back to a frustrating winter break spent with a vocabulary book at the university library. In 1992 he programmed a 386 with a monochrome monitor to show 500 words. A run through the list took 25 minutes."
+              ]
+            },
+            "ru": {
+              "heading": "Две секунды на английский",
+              "paragraphs": [
+                "В начале 2008 года издание Game Meca оценивало годовые продажи семейства GP2X примерно в 20 тысяч штук. Три четверти уходили за рубеж, в основном в Европу. Для тех, кто взялся бы подсчитывать игроков, у главы компании Ли Бом Хона нашёлся сюрприз. Из пяти тысяч аппаратов в год, проданных в Корее, по его оценке, только полторы-две тысячи продавались просто как игровые приставки. Остальные шли в комплекте с программой «깜빡이» для заучивания английских слов.",
+                "На две секунды на экране появлялось английское слово, на одну — его корейский перевод. Создатель Voca Master GP2X Им Хён Тхэк вспоминал зимние каникулы, когда без особого успеха зубрил слова по книжке в университетской библиотеке. Тогда и пришла идея. В 1992 году он запрограммировал компьютер с процессором 386 и монохромным монитором на показ пятисот слов. Весь список проходил перед глазами за 25 минут."
+              ]
+            },
+            "es": {
+              "heading": "Dos segundos de inglés",
+              "paragraphs": [
+                "A principios de 2008 Game Meca estimaba las ventas anuales de la familia GP2X en unas 20 000 unidades. Tres cuartas partes se vendían en el extranjero, sobre todo en Europa. Lee Beom-hong, máximo responsable de la empresa, tenía una sorpresa para quien quisiera contar jugadores. Calculaba que de las 5000 unidades anuales vendidas en Corea, solo entre 1500 y 2000 se vendían exclusivamente como consolas. El resto incluía un programa para memorizar vocabulario inglés llamado 깜빡이.",
+                "La palabra en inglés aparecía dos segundos y su significado en coreano, uno. Im Hyeong-taek, creador de Voca Master GP2X, remontaba la idea a unas frustrantes vacaciones de invierno con un libro de vocabulario en la biblioteca de la universidad. En 1992 programó un 386 con monitor monocromo para que mostrara 500 palabras. Recorrer la lista llevaba 25 minutos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois segundos de inglês",
+              "paragraphs": [
+                "No início de 2008, o site Game Meca estimava as vendas anuais da família GP2X em cerca de 20 mil unidades. Três quartos das vendas eram no exterior, principalmente na Europa. Lee Beom-hong, presidente da empresa, tinha uma surpresa para quem quisesse contar jogadores. Das cerca de 5 mil unidades vendidas por ano na Coreia, calculava que só entre 1.500 e 2 mil saíam apenas como videogames. As demais vinham com um programa para memorizar palavras em inglês chamado 깜빡이.",
+                "A palavra em inglês aparecia por dois segundos e o significado em coreano, por um. Im Hyeong-taek, criador do Voca Master GP2X, contou que a ideia nasceu durante umas férias de inverno frustrantes, passadas na biblioteca da universidade com um livro de vocabulário. Em 1992, ele programou um 386 com monitor monocromático para exibir 500 palavras. Percorrer a lista levava 25 minutos."
+              ]
+            },
+            "fr": {
+              "heading": "Deux secondes d’anglais",
+              "paragraphs": [
+                "Début 2008, Game Meca estimait les ventes annuelles de la famille GP2X à environ 20 000 exemplaires, dont les trois quarts à l’étranger, surtout en Europe. Le dirigeant de la société, Lee Beom-hong, réservait une surprise à qui voulait compter les joueurs. Sur les quelque 5 000 appareils vendus chaque année en Corée, il estimait que seuls 1 500 à 2 000 se vendaient comme simples consoles. Les autres étaient livrés avec 깜빡이, un logiciel de mémorisation du vocabulaire anglais.",
+                "Un mot anglais s’affichait deux secondes, sa traduction coréenne une seconde. Im Hyeong-taek, à l’origine de Voca Master GP2X, faisait remonter son idée à de pénibles vacances d’hiver passées avec un livre de vocabulaire à la bibliothèque universitaire. En 1992, il avait programmé un 386 à écran monochrome pour afficher 500 mots. Il fallait 25 minutes pour parcourir la liste."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Sekunden Englisch",
+              "paragraphs": [
+                "Anfang 2008 schätzte Game Meca den Jahresabsatz der GP2X-Reihe auf rund 20 000 Geräte. Drei Viertel gingen ins Ausland, vor allem nach Europa. Für alle, die Spieler zählen wollten, hatte Firmenchef Lee Beom-hong eine Überraschung. Von den rund 5 000 Geräten, die jährlich in Korea verkauft wurden, gingen seiner Schätzung nach nur 1 500 bis 2 000 als reine Spielkonsolen über den Ladentisch. Den übrigen lag ein Englisch-Vokabeltrainer namens 깜빡이 bei.",
+                "Zwei Sekunden lang erschien ein englisches Wort, eine Sekunde lang seine koreanische Bedeutung. Im Hyeong-taek, der Mann hinter Voca Master GP2X, erinnerte sich an frustrierende Winterferien mit einem Vokabelbuch in der Universitätsbibliothek. Dort kam ihm die Idee. 1992 programmierte er einen 386er mit Monochrombildschirm so, dass er 500 Wörter anzeigte. Ein Durchlauf dauerte 25 Minuten."
+              ]
+            },
+            "ja": {
+              "heading": "英語は2秒間",
+              "paragraphs": [
+                "2008年初め、『ゲームメカ』はGP2Xシリーズの年間販売台数を約2万台とし、4分の3が海外、主に欧州で売れたと報じた。プレイヤーの数を知りたい人には、イ・ボムホン社長の話は意外だろう。韓国で年に約5千台売れるうち、ゲーム機単体で売れたのは1,500〜2千台ほど。残りには英単語暗記ソフト『깜빡이』がついていたという。",
+                "英単語を2秒間、韓国語の意味を1秒間表示する。Voca Master GP2Xの考案者イム・ヒョンテクは、大学の図書館で単語帳と格闘した冬休みに思いついたと振り返っている。1992年、モノクロ画面の386パソコンに500語を表示するプログラムを書いた。一巡するのに25分かかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "英语占两秒",
+              "paragraphs": [
+                "2008 年初，Game Meca 估计 GP2X 系列每年售出约 2 万台，四分之三销往海外，主要是欧洲。要是想据此估算玩家人数，公司负责人 Lee Beom-hong（이범홍）还提供了一个意外的数字。他估计，在韩国每年售出的约 5000 台机器中，只有 1500 至 2000 台是单独作为游戏机卖出的。其余的都搭售了一款名为《깜빡이》的英语背单词软件。",
+                "屏幕先显示两秒钟英语单词，再显示一秒钟韩语释义。Voca Master GP2X 的设计者 Im Hyeong-taek（임형택）回忆说，这个点子来自一个让他备受挫折的寒假。当时他正在大学图书馆里抱着单词书苦读。1992 年，他在一台配单色显示器的 386 电脑上编程，让屏幕轮流显示 500 个单词，一轮用时 25 分钟。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              9
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A shooter in two editions",
+              "paragraphs": [
+                "In the free edition of Dzz’s Vektar, the ship keeps drifting after you fire the thrusters. Hit the edge of the screen and you bounce back, sometimes straight into the shapes chasing you. Some of them shoot back.",
+                "In April 2006 Dzz explained why a demo had turned up in the GP2X 2.0 firmware. Craigix of gp2x.co.uk had licensed the code for a commercial edition. In May Dzz released free version 1.0. Put a file called vektar.cfg next to Vektar.gpe and you could change the controls. A player called scorpio reported spending more time playing with the settings than with the game."
+              ]
+            },
+            "ru": {
+              "heading": "Две версии одной стрелялки",
+              "paragraphs": [
+                "В бесплатной версии игры Vektar от разработчика Dzz корабль после включения двигателей продолжает лететь по инерции. На краю экрана он отскакивает обратно, иногда прямо на преследующие его геометрические фигуры. Некоторые ведут ответный огонь.",
+                "В апреле 2006 года Dzz объяснил, откуда в прошивке GP2X 2.0 взялась демонстрационная версия игры. Craigix с сайта gp2x.co.uk приобрёл лицензию на код для коммерческого издания. В мае Dzz выпустил бесплатную версию 1.0. Стоило положить файл vektar.cfg рядом с Vektar.gpe, и можно было менять управление. Игрок под ником scorpio написал, что с настройками провозился дольше, чем с самой игрой."
+              ]
+            },
+            "es": {
+              "heading": "Dos ediciones de un juego de disparos",
+              "paragraphs": [
+                "En la edición gratuita de Vektar, de Dzz, la nave sigue avanzando por inercia tras el impulso de los motores. Al chocar con el borde de la pantalla rebota, a veces hacia las mismas figuras que la persiguen. Algunas devuelven el fuego.",
+                "En abril de 2006 Dzz explicó por qué había una demo en el firmware 2.0 de la GP2X. Craigix, de gp2x.co.uk, había obtenido una licencia del código para una edición comercial. En mayo Dzz publicó la versión gratuita 1.0. Al colocar un archivo llamado vektar.cfg junto a Vektar.gpe, se podían cambiar los controles. Un jugador que firmaba como scorpio contó que había pasado más tiempo jugando con los ajustes que con el juego."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um jogo de tiro em duas edições",
+              "paragraphs": [
+                "Na edição gratuita de Vektar, criada por Dzz, a nave continua se deslocando por inércia após o impulso dos motores. Quando bate na borda da tela, ela volta, às vezes direto para cima das formas geométricas que a perseguem. Algumas revidam os tiros.",
+                "Em abril de 2006, Dzz explicou por que uma demonstração tinha aparecido no firmware 2.0 do GP2X. Craigix, do site gp2x.co.uk, havia licenciado o código para criar uma edição comercial. Em maio, Dzz lançou a versão gratuita 1.0. Bastava colocar um arquivo chamado vektar.cfg ao lado de Vektar.gpe para poder mudar os controles. Um jogador que assinava como scorpio contou que passou mais tempo brincando com as configurações do que com o jogo."
+              ]
+            },
+            "fr": {
+              "heading": "Deux éditions d’un jeu de tir",
+              "paragraphs": [
+                "Dans l’édition gratuite de Vektar, de Dzz, le vaisseau continue sur sa lancée après une poussée des moteurs. Au bord de l’écran il rebondit, parfois en plein sur les formes géométriques qui le poursuivent. Certaines ripostent.",
+                "En avril 2006, Dzz a expliqué la présence d’une démo dans la version 2.0 du logiciel système de la GP2X. Craigix, du site gp2x.co.uk, avait obtenu une licence du code pour une édition commerciale. En mai, Dzz a publié la version gratuite 1.0. En plaçant un fichier vektar.cfg à côté de Vektar.gpe, on pouvait modifier les commandes. Un joueur du nom de scorpio a raconté avoir passé plus de temps à jouer avec les réglages qu’avec le jeu."
+              ]
+            },
+            "de": {
+              "heading": "Ein Weltraumspiel in zwei Fassungen",
+              "paragraphs": [
+                "In der kostenlosen Ausgabe von Dzz’ Vektar treibt das Raumschiff nach einem Schub weiter. Am Bildschirmrand prallt es zurück, manchmal direkt in die geometrischen Figuren, die es verfolgen. Einige schießen zurück.",
+                "Im April 2006 erklärte Dzz, wie eine Demo in die Firmware 2.0 des GP2X gekommen war. Craigix von gp2x.co.uk hatte den Code für eine kommerzielle Ausgabe lizenziert. Im Mai veröffentlichte Dzz die kostenlose Version 1.0. Legte man eine Datei namens vektar.cfg neben Vektar.gpe ab, konnte man die Steuerung ändern. Ein Spieler namens scorpio berichtete, er habe länger mit den Einstellungen gespielt als mit dem Spiel selbst."
+              ]
+            },
+            "ja": {
+              "heading": "二つの版があるシューティング",
+              "paragraphs": [
+                "Dzzが作った『Vektar』の無料版では、エンジンをふかした後も宇宙船が慣性で進む。画面の端にぶつかると跳ね返り、追いかけてくる図形の群れに突っ込むこともある。撃ち返してくる相手もいる。",
+                "2006年4月、DzzはGP2Xのファームウェア2.0に体験版が入った経緯を説明した。gp2x.co.ukのCraigixが市販版を作るため、コードの使用許諾を得ていたのだ。5月にDzzは無料版の1.0を公開。Vektar.gpeと同じ場所にvektar.cfgというファイルを置けば、操作方法を変更できた。scorpioというプレイヤーは、ゲームで遊ぶより設定をいじって遊ぶ時間の方が長くなったと書き込んでいる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一款射击游戏的两个版本",
+              "paragraphs": [
+                "在 Dzz 制作的《Vektar》免费版里，飞船加速后还会靠惯性继续漂移。碰到屏幕边缘就会弹回来，有时正好撞进追赶你的几何图形当中。有些图形还会开火还击。",
+                "2006 年 4 月，Dzz 解释了为什么 GP2X 的 2.0 版固件里会有一份试玩版。gp2x.co.uk 的 Craigix 已经取得代码授权，准备制作商业版。5 月，Dzz 发布了免费版 1.0。把名叫 vektar.cfg 的文件放在 Vektar.gpe 旁边，就能改键。一位网名叫 scorpio 的玩家留言说，自己摆弄设置的时间比玩游戏的时间还长。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Typing with the stick",
+              "paragraphs": [
+                "What you put on the card was up to you. Martin Richards used a laptop to load a 2 GB card with his own software. Joyterm let him send commands to Linux and read the replies. He could open it from Utilities or write a little script to start it from Games.",
+                "There was a shortcut to that lowercase a. Hold Select and move the stick up to pick a group of four characters, then right to choose the letter. A wrong first move could be undone with B. Richards still found the two shoulder buttons more reliable."
+              ]
+            },
+            "ru": {
+              "heading": "Джойстик вместо клавиатуры",
+              "paragraphs": [
+                "Чем заполнить карту, решал владелец. Мартин Ричардс с ноутбука записал собственные программы на карту объёмом 2 ГБ. Через Joyterm он мог посылать команды в Linux и читать ответы. Программу можно было открыть из меню утилит или написать короткий сценарий для запуска из меню игр.",
+                "Для той самой строчной a был путь покороче. Удерживая Select, двинуть джойстик вверх, чтобы выбрать группу из четырёх символов, затем вправо, чтобы выбрать букву. Ошибочное первое движение отменялось кнопкой B. Сам Ричардс всё же считал кнопки на верхнем торце надёжнее."
+              ]
+            },
+            "es": {
+              "heading": "Escribir con la palanca",
+              "paragraphs": [
+                "Cada cual elegía cómo llenar la tarjeta. Martin Richards usó un portátil para copiar sus propios programas en una tarjeta de 2 GB. Joyterm le permitía enviar órdenes a Linux y leer las respuestas. Podía abrirlo desde Utilidades o escribir un pequeño guion para iniciarlo desde Juegos.",
+                "Había un atajo para aquella a minúscula. Manteniendo pulsado Select, había que mover la palanca hacia arriba para elegir un grupo de cuatro caracteres y luego a la derecha para seleccionar la letra. B permitía deshacer el primer movimiento si era incorrecto. A Richards le seguían pareciendo más fiables los dos botones superiores."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Digitar com a alavanca",
+              "paragraphs": [
+                "Cada um decidia o que pôr no cartão. Martin Richards usou um notebook para copiar os próprios programas para um cartão de 2 GB. O Joyterm permitia enviar comandos ao Linux e ler as respostas. Richards podia abri-lo pelo menu de utilitários ou escrever um pequeno script para iniciá-lo pelo menu de jogos.",
+                "Havia um atalho para aquele a minúsculo. Com Select pressionado, era só mover a alavanca para cima para escolher um grupo de quatro caracteres e depois para a direita para selecionar a letra. Em caso de erro, B desfazia o primeiro movimento. Richards ainda achava os dois botões superiores mais confiáveis."
+              ]
+            },
+            "fr": {
+              "heading": "Écrire au joystick",
+              "paragraphs": [
+                "Chacun choisissait ce qu’il mettait sur la carte. Martin Richards a utilisé un ordinateur portable pour copier ses propres programmes sur une carte de 2 Go. Joyterm lui permettait d’envoyer des commandes à Linux et de lire les réponses. Il pouvait l’ouvrir dans le menu des utilitaires ou écrire un petit script pour le lancer depuis celui des jeux.",
+                "Il y avait un raccourci pour le a minuscule. En maintenant Select enfoncé, on poussait le manche vers le haut pour choisir un groupe de quatre caractères, puis vers la droite pour sélectionner la lettre. En cas d’erreur, B annulait le premier mouvement. Richards trouvait tout de même les deux boutons de tranche plus fiables."
+              ]
+            },
+            "de": {
+              "heading": "Tippen mit dem Stick",
+              "paragraphs": [
+                "Was auf die Karte kam, entschied jeder selbst. Martin Richards übertrug seine eigenen Programme vom Laptop auf eine 2-GB-Karte. Mit Joyterm konnte er Befehle an Linux schicken und die Antworten lesen. Er konnte das Programm im Menü für Hilfsprogramme öffnen oder ein kurzes Skript schreiben, um es über das Spielemenü zu starten.",
+                "Für das kleine a gab es eine Abkürzung. Select gedrückt halten und den Stick nach oben bewegen, um eine Gruppe von vier Zeichen auszuwählen. Dann nach rechts für den Buchstaben. Einen falschen ersten Schritt machte B rückgängig. Richards selbst fand die beiden Schultertasten immer noch zuverlässiger."
+              ]
+            },
+            "ja": {
+              "heading": "スティックで文字を打つ",
+              "paragraphs": [
+                "カードに何を入れるかは持ち主次第だ。マーティン・リチャーズはノートパソコンから2 GBのカードに自作のプログラムを移した。Joytermを使えばLinuxにコマンドを送り、返事が読める。ユーティリティのメニューからでも、短いスクリプトを書いてゲームのメニューからでも起動できた。",
+                "あの小文字の「a」をもっと手早く打つ方法もあった。Selectを押しながらスティックを上に動かして4文字の組を選び、続いて右に動かすと文字が決まる。最初の操作を誤ったらBで取り消せる。それでもリチャーズは本体上部の二つのボタンの方が確実だと感じていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "用摇杆打字",
+              "paragraphs": [
+                "卡里装什么由机主决定。马丁·理查兹用笔记本电脑把自己写的程序复制到一张 2 GB 的卡上。用 Joyterm，他可以向 Linux 发送命令并查看回应。他可以从实用工具菜单打开 Joyterm，也可以写一小段脚本从游戏菜单启动它。",
+                "打出那个小写的 a 还有一条捷径。按住 Select，先向上拨动摇杆，选出一组四个字符，再向右拨动，选定字母。第一下拨错了可以按 B 撤销。不过理查兹还是觉得用两个肩键更可靠。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "wiz",
