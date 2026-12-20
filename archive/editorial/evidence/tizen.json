@@ -1,0 +1,223 @@
+{
+  "id": "tizen",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%9D%B8%EB%8F%84%EC%84%9C-%ED%83%80%EC%9D%B4%EC%A0%A0-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8F%B0-%EC%82%BC%EC%84%B1-z1-%EC%B6%9C%EC%8B%9C",
+      "type": "primary",
+      "language": "ko",
+      "date": "2015-01-14",
+      "by": "Samsung Electronics / 삼성전자 뉴스룸",
+      "title": "삼성전자, 인도서 타이젠 스마트폰 ‘삼성 Z1’ 출시",
+      "locator": "Opening, first-time users and final price",
+      "supports": "14 January New Delhi launch, price in rupees, dual SIM, target audience.",
+      "passages": [
+        "card",
+        "facts",
+        "3.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.fonearena.com/blog/131070/samsung-z1-review.html",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2015-02-12",
+      "by": "Srivatsan Sridhar / FoneArena",
+      "title": "Samsung Z1 Review",
+      "locator": "Introduction, Display, Hardware and Design, Software and Apps",
+      "supports": "Z versus Z1 (Z130H), display, outdoor mode duration, unlit controls, SIM access, home and app grids, storage, cricket and holiday wallpaper. Page time metadata gives 12 February and a 16 March update.",
+      "passages": [
+        "card",
+        "facts",
+        "3.1",
+        "4.1",
+        "5.1",
+        "5.2",
+        "6.1",
+        "6.2"
+      ]
+    },
+    {
+      "url": "https://sammyhub.com/2015/01/28/samsung-z1-tizen-review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2015-01-28",
+      "by": "kunal / Sammy Hub",
+      "title": "Samsung Z1 Review",
+      "locator": "Lock screen, application drawer, store, WhatsApp and performance",
+      "supports": "Republic Day example, gesture, ACL behaviour, Tizen 2.3, Minion Rush and Uno play impressions.",
+      "passages": [
+        "card",
+        "3.2",
+        "4.1",
+        "5.2",
+        "6.2"
+      ]
+    },
+    {
+      "url": "https://news.samsung.com/global/samsung-unveils-the-samsung-z1-the-first-tizen-powered-smartphone-for-indian-consumers",
+      "type": "primary",
+      "language": "en",
+      "date": "2015-01-14",
+      "by": "Samsung Electronics / Samsung Global Newsroom",
+      "title": "Samsung Unveils the Samsung Z1, the First Tizen Powered Smartphone for Indian Consumers",
+      "locator": "Price and Availability, product specifications",
+      "supports": "India, price and date, 4-inch PLS, Tizen 2.3 and 4 GB, dual SIM.",
+      "passages": [
+        "card",
+        "facts",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.linuxfoundation.org/press/press-release/limo-foundation-and-linux-foundation-announce-new-open-source-software-platform-tizen",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-09-28",
+      "by": "LiMo Foundation and The Linux Foundation / The Linux Foundation",
+      "title": "LiMo Foundation and Linux Foundation Announce New Open Source Software Platform, Tizen™",
+      "locator": "Press release dated 27 September, first three paragraphs",
+      "supports": "Open Linux platform, types of device, HTML5, original schedule. Host dates the post one day later.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://sammyhub.com/2011/09/28/samsung-and-intel-to-spearhead-development-of-tizen-os/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2011-09-28",
+      "by": "kunal / Sammy Hub",
+      "title": "Samsung and Intel to spearhead development of Tizen OS",
+      "locator": "Second paragraph",
+      "supports": "Samsung and Intel to lead the technical steering team.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://download.tizen.org/misc/media/conference2013/slides/TDC2013-Highly_Portable_HTML5_Games_on_Tizen.pdf#page=2",
+      "type": "developer",
+      "language": "en",
+      "date": "2013-05",
+      "by": "Tomasz Ścisło / Samsung R&D Center Poland",
+      "title": "Highly portable HTML5 games on Tizen",
+      "locator": "Tizen Developer Conference, San Francisco, slides 2–5, 7–10",
+      "supports": "Earth Guard as example, scale canvas and fonts, key and mouse events on desktops, touch, reference orientation and rotation on mobile.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://download.tizen.org/misc/media/tds2014/slides/Tizen%202.3%20API%20Overview_HobumKwon_en.pdf#page=6",
+      "type": "developer",
+      "language": "en",
+      "date": "2014",
+      "by": "Hobum Kwon / Samsung Electronics",
+      "title": "Tizen 2.3 API Overview",
+      "locator": "2014 Tizen Developer Summit, slides 2–4",
+      "supports": "Linux and HTML5 architecture alongside native and hybrid development options during 2.3 beta.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.com/tasty-tadpoles/review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2013-05-13",
+      "by": "Rob Hearn / Pocket Gamer",
+      "title": "Tasty Tadpoles Review",
+      "locator": "iOS review, first five paragraphs and Puzzle mode",
+      "supports": "Original version’s straight dashes, green and yellow behaviour and move limit. No Z1 gameplay inferred.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.smartcompany.com.au/startupsmart/australian-game-developer-picks-up-150000-at-samsung-app-challenge-in-the-us/",
+      "type": "interview",
+      "language": "en",
+      "date": "2014-03-14",
+      "by": "Rose Powell / StartupSmart, via SmartCompany",
+      "title": "Australian game developer picks up $150,000 at Samsung app challenge in the US",
+      "locator": "Interview with Mark White",
+      "supports": "Two years around an advertising job, original iOS release, port and intended three-day working week. Location in the headline conflicts with the official results notice.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.newswire.co.kr/newsRead.php?no=738874",
+      "type": "primary",
+      "language": "en",
+      "date": "2014-02-25",
+      "by": "Tizen Project / Korea Newswire",
+      "title": "Tizen App Challenge Announces Winners of $4+ Million in Prizes",
+      "locator": "Barcelona announcement, game category, HTML5 list and eligibility paragraph",
+      "supports": "Two separate prizes for Mark White, Tizen Store certification requirement and judging criteria.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%B5%9C%EC%B4%88-%ED%83%80%EC%9D%B4%EC%A0%A0-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8F%B0-%EC%82%BC%EC%84%B1-z-%EA%B3%B5%EA%B0%9C",
+      "type": "primary",
+      "language": "ko",
+      "date": "2014-06-02",
+      "by": "Samsung Electronics / 삼성전자 뉴스룸",
+      "title": "삼성전자, 최초 타이젠 스마트폰 ‘삼성 Z’ 공개",
+      "locator": "Opening, hardware and planned Russian release",
+      "supports": "Samsung Z announcement, 4.8-inch screen, Russian plan and distinction from later Z1.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://news.samsung.com/global/samsung-z1-makes-strong-statement-in-indian-market",
+      "type": "primary",
+      "language": "en",
+      "date": "2015-02-06",
+      "by": "Samsung Electronics / Samsung Global Newsroom",
+      "title": "Samsung Z1 Makes Strong Statement in Indian Market",
+      "locator": "Opening, Localization from top to bottom and Strengthening the Tizen eco system",
+      "supports": "Bangladesh date, local languages, 17 special days, first smartphone buyers, yearlong net revenue offer.",
+      "passages": [
+        "3.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://biz.chosun.com/it-science/ict/2022/01/12/VLNGYQNABRAHZDHAMBVBEGTLUQ/?outputType=amp",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2022-01-12",
+      "by": "장우정 / 조선비즈",
+      "title": "삼성 ‘OS 독립’의 꿈 저물다… 스마트폰서도 ‘타이젠’ 접어",
+      "locator": "Opening and product categories",
+      "supports": "31 December 2021 closure, end of downloads and updates for mobile phones, continued use in televisions.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Sources concern the handset profile. The Samsung Z was a proposed Russian launch, whereas the Indian retail device reviewed here is the Z1. Tizen apps, individual Android ports through ACL and web links are distinct. The Z1 developer offer is Samsung’s promise, not a revenue audit. The phone store closure does not date the end of apps already installed or other device markets.",
+    "The Tizen Project announcement in Barcelona is authoritative for the contest results and dates. The later Australian article is used for the developer’s account alone. The game controls refer to the original iOS edition, the developer presentation to a separate Earth Guard demonstration. Neither is claimed to have shipped on a Z1. FoneArena’s label Cricket Game does not establish its studio or edition. Early Indian reviews are snapshots, not universal bundles. TizenTeam’s 2048 repository identifies Tizen 3 profiles and was not used to reconstruct this Tizen 2.3 phone."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

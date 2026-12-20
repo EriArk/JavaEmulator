@@ -1,0 +1,255 @@
+{
+  "id": "iphone-os",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.gamedeveloper.com/game-platforms/q-a-demiforce-on-touching-tilting-iphone-s-i-trism-i-",
+      "type": "interview",
+      "language": "en",
+      "date": "2008-03-05",
+      "by": "Gamasutra / Game Developer",
+      "title": "Q&A: Demiforce On Touching, Tilting iPhone's Trism",
+      "locator": "Questions on day job, unofficial build, spreadsheet and time to prototype",
+      "supports": "Steve D. of Demiforce describes ATM work, jailbroken hardware, Excel exercise, tilt and single-touch choice, prototype from February 8 to 18. His prediction of SDK timing preceded Apple's announcement.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://toucharcade.com/2008/07/16/gravity-based-puzzler-trism-from-demiforce/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2008-07-16",
+      "by": "Blake Patterson / TouchArcade",
+      "title": "Gravity-based Puzzler ‘Trism’ from Demiforce",
+      "locator": "Opening, matching, six directions, gravity and verdict, updated August 4",
+      "supports": "Released store edition cost $4.99. Sliding rows and tilting affect play differently.",
+      "passages": [
+        "card",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.wired.com/2008/09/indie-developer/",
+      "type": "interview",
+      "language": "en",
+      "date": "2008-09-19",
+      "by": "Brian X Chen / Wired",
+      "title": "iPhone Developers Go From Rags to Riches",
+      "locator": "Telephone interview with Steve Demeter, first six paragraphs",
+      "supports": "Full name, game, free early release for modified phones, accelerometer, player email and developer's claim of $250,000 profit in two months.",
+      "passages": [
+        "card",
+        "2.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.apple.com/newsroom/2007/06/11iPhone-to-Support-Third-Party-Web-2-0-Applications/",
+      "type": "primary",
+      "language": "en",
+      "date": "2007-06-11",
+      "by": "Apple",
+      "title": "iPhone to Support Third-Party Web 2.0 Applications",
+      "locator": "WWDC announcement and Safari",
+      "supports": "Third-party software route publicly offered before launch.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.macrumors.com/2007/07/30/bejeweled-for-iphone/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2007-07-30",
+      "by": "Arnold Kim / MacRumors",
+      "title": "Bejeweled for iPhone [Updated]",
+      "locator": "Update quoting Młynarczyk",
+      "supports": "Earlier Diamenty, developer spelling, collaboration with PopCap, official free iPhone web version.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/news/article/0707/31/1070731013/",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2007-07-31",
+      "by": "ITmedia",
+      "title": "iPod用パズルゲーム、iPhoneに移植",
+      "locator": "PopCap announcement, updated August 3",
+      "supports": "Polish developer and July 30 release for Safari at PopCap's site.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.com/bejeweled/hands-on-with-bejeweled-for-iphone/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2007-11-20",
+      "by": "Stuart Dredge / Pocket Gamer",
+      "title": "Hands on with Bejeweled for iPhone",
+      "locator": "Swapping adjacent gems and first-hand impressions",
+      "supports": "Two taps, desired drag, lines of three or more, no store download involved in this edition.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.apple.com/newsroom/2008/03/06Apple-Announces-iPhone-2-0-Software-Beta/",
+      "type": "primary",
+      "language": "en",
+      "date": "2008-03-06",
+      "by": "Apple",
+      "title": "Apple Announces iPhone 2.0 Software Beta",
+      "locator": "SDK, App Store and pricing",
+      "supports": "Native iPhone OS development tools, review by Apple, choice of pricing, developer keeps 70 percent of sales revenues.",
+      "passages": [
+        "facts",
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.macworld.com/article/191442/iphone2_official.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2008-07-11",
+      "by": "Dan Moren / Macworld",
+      "title": "Apple officially releases iPhone OS 2.0 update",
+      "locator": "Opening and App Store",
+      "supports": "Free 225 MB download via iTunes for owners of original phone. Distinct from iPhone 3G and iPod touch offers.",
+      "passages": [
+        "facts",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/",
+      "type": "primary",
+      "language": "en",
+      "date": "2008-07-14",
+      "by": "Apple",
+      "title": "iPhone App Store Downloads Top 10 Million in First Weekend",
+      "locator": "First three days and access methods",
+      "supports": "Worldwide iPhone and iPod touch download total, more than 800 native apps by July 14, cellular and Wi-Fi, purchases charged to iTunes.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2007-01-09",
+      "by": "Apple",
+      "title": "Apple Reinvents the Phone with iPhone",
+      "locator": "Macworld San Francisco introduction, widescreen iPod and advanced sensors",
+      "supports": "3.5-inch display, multi-touch, rotating photos and web pages using the accelerometer.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.macworld.com/article/186335/original-iphone-review-2.html",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2007-09",
+      "by": "Jason Snell / Macworld",
+      "title": "iPhone (2007) review: A game-changer years in the making",
+      "locator": "September 2007 print review, republished June 29, 2022, physical design and video",
+      "supports": "Glass face, single front Home button, recessed 3.5 mm jack and 480 × 320 display in landscape.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.apple.com/newsroom/2007/06/28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores/",
+      "type": "primary",
+      "language": "en",
+      "date": "2007-06-28",
+      "by": "Apple",
+      "title": "iPhone Premieres This Friday Night at Apple Retail Stores",
+      "locator": "Opening and pricing",
+      "supports": "US sale June 29 at 6 p.m. local time, 4 GB for $499, 8 GB for $599, shops and two-phone limit.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.apple.com/newsroom/2007/06/26Apple-and-AT-T-Announce-iTunes-Activation-and-Sync-for-iPhone/",
+      "type": "primary",
+      "language": "en",
+      "date": "2007-06-26",
+      "by": "Apple and AT&T",
+      "title": "Apple and AT&T Announce iTunes Activation and Sync for iPhone",
+      "locator": "Opening and requirements",
+      "supports": "PC or Mac with iTunes, internet and account or card for activation.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.engadget.com/2007-07-01-iphone-experience-real-world-testing.html",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2007-07-01",
+      "by": "Dave Caolo / Engadget",
+      "title": "iPhone Experience: Real-world testing",
+      "locator": "The Killer App: Making Calls",
+      "supports": "Outdoor call to his sister while listening to My Morning Jacket, headset microphone, fade, impression of landline and changing audio modes.",
+      "passages": [
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.apple.com/newsroom/2007/09/05Apple-Sets-iPhone-Price-at-399-for-this-Holiday-Season/",
+      "type": "primary",
+      "language": "en",
+      "date": "2007-09-05",
+      "by": "Apple",
+      "title": "Apple Sets iPhone Price at $399 for this Holiday Season",
+      "locator": "Opening and availability",
+      "supports": "US 8 GB cut from $599 to $399, 4 GB sold while supplies lasted.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.apple.com/newsroom/2007/09/10Apple-Sells-One-Millionth-iPhone/",
+      "type": "primary",
+      "language": "en",
+      "date": "2007-09-10",
+      "by": "Apple",
+      "title": "Apple Sells One Millionth iPhone",
+      "locator": "Opening",
+      "supports": "Company says it sold its millionth phone the previous day.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Macworld's review is the September 2007 print text in a 2022 presentation. Trism's early free native build required an unofficially modified phone. The price refers to the July store review. Wired relays Demeter’s own profit claim without an audit. The ten million figure includes all applications, both device families, free and paid. No claim of a specific App Store opening hour or current playability. No surviving original Polish announcement located for Młynarczyk's edition. His quoted statement and contemporary Japanese coverage corroborate the credit."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

@@ -65,3 +65,7 @@ Across the first 24 exhibits the ledger has 298 reference rows. This counts appe
 ## 2026-12-20 · 09:44 UTC · A sailing game, an organiser, a puzzle cartridge and a Finnish kit
 
 For bada the Wave’s sailing game leads to its two Polish authors. A Microsoft stage transcript and the developer’s own news trace the games in the Pocket PC offer. The German Game Master account separates surviving Spanish instructions and a patent drawing from uncertain retail details. A Finnish magazine and a Toronto owner describe the tabs on a Pokitto. The Squiddy authors compare the seventh level with its PICO-8 original, including an experiment with the turn per frame. Ten languages each, awaiting build and publication.
+
+## 2026-12-20 · 09:51 UTC · A cartridge window, two phone launches and a misplaced keychain
+
+The Epoch account checks the window in the case and the purpose of its white insert. The first iPhone has separate stories for web games and motion controls. The Tizen text follows Samsung’s Z announcement and the Z1 that went on sale in India. TinyCircuits reported shipping early Thumby orders in December 2021. Two Thumby game files matched the catalogue hashes and the Tiny Annelid code explains the pacing. The four articles have ten editions. Public downloads have not been replaced.

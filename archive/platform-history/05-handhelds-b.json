@@ -2842,8 +2842,20 @@
       "image": "design-concepts/platform-stickers/epoch.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://miniarcade.com/epoch/pgc.php",
-        "https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=gamepock"
+        "https://classicgameworldmuseum.com/hontai/%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%9D%E3%82%B1%E3%82%B3%E3%83%B3/",
+        "https://media.gamemedium.com/Epoch-Game-Pocket-Computer-Manual.pdf",
+        "https://gameforest.client.jp/TVGameHistory/TVGameHistory1_GamePocketComputer.htm",
+        "https://akiba-pc.watch.impress.co.jp/docs/wakiba/find/1375349.html",
+        "https://classicgameworldmuseum.com/hontai/%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%9D%E3%82%B1%E3%82%B3%E3%83%B3-2/",
+        "https://classicgameworldmuseum.com/kobetsu/%E3%82%A2%E3%82%B9%E3%83%88%E3%83%AD%E3%83%9C%E3%83%B3%E3%83%90%E3%83%BC/",
+        "https://classicgameworldmuseum.com/kobetsu/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%83%A1%E3%82%A4%E3%82%BA/",
+        "https://web.archive.org/web/20231207040136/http://blog.crosssoft.jp/archives/2006_8_26_87.html",
+        "https://web.archive.org/web/20251205050958/http://crosssoft.jp/career.html",
+        "https://web.archive.org/web/20260309235337/http://www.crosssoft.jp/gamepokekon.html",
+        "https://web.archive.org/web/20260218141009/http://www.crosssoft.jp/profile.html",
+        "https://www.sokoban.jp/greeting.html",
+        "https://sokoban.jp/history.html",
+        "https://classicgameworldmuseum.com/kobetsu/%e5%80%89%e5%ba%ab%e7%95%aa/"
       ],
       "specs": {
         "display": "75 × 64 px",
@@ -2852,38 +2864,560 @@
       },
       "copy": {
         "en": {
-          "headline": "An early window into portable games",
-          "article": "In 1984, years before the Game Boy, Japan's Epoch released the Game Pocket Computer. Its 75-by-64-pixel monochrome display could show far more than simple fixed LCD segments, while removable cartridges offered new games. A drawing program and puzzle were built in. The commercial catalog remained tiny, and the machine never found a mass audience. Today it offers a rare glimpse of the different paths handheld gaming might have taken."
+          "headline": "The window beside the screen",
+          "article": "Slide a game into Epoch’s Game Pocket Computer from the right and a tiny instruction chart appears beside the screen. It’s printed on the cartridge, visible through a clear window. The white insert that came with the machine listed a puzzle and a drawing program. Take it out and both still work. Its real job was to keep dust off the contacts."
         },
         "es": {
-          "headline": "Una ventana temprana al juego portátil",
-          "article": "En 1984, años antes de Game Boy, la japonesa Epoch lanzó Game Pocket Computer. Su pantalla monocroma de 75 por 64 píxeles podía mostrar gráficos más complejos que los segmentos LCD fijos, mientras que los cartuchos añadían juegos. Incluía un programa de dibujo y un puzle. El catálogo comercial fue muy pequeño y nunca alcanzó al gran público. Hoy permite imaginar otros caminos que pudo seguir el juego portátil."
+          "headline": "La ventanita junto a la pantalla",
+          "article": "Al introducir un juego por la derecha de la Game Pocket Computer de Epoch, junto a la pantalla aparecía un esquema de los mandos. Estaba impreso en el cartucho y se veía por una ventanita transparente. La pieza blanca que venía puesta anunciaba un rompecabezas y un programa de dibujo. Si la quitabas, ambos seguían funcionando. Su cometido era proteger los contactos del polvo."
         },
         "pt-BR": {
-          "headline": "Uma janela antiga dos jogos portáteis",
-          "article": "Em 1984, anos antes do Game Boy, a japonesa Epoch lançou o Game Pocket Computer. A tela monocromática de 75 por 64 pixels exibia mais que os segmentos fixos de LCD, e os cartuchos traziam novos jogos. Havia até um programa de desenho e um quebra-cabeça internos. A biblioteca comercial ficou pequena e o aparelho não virou sucesso. Hoje ele mostra caminhos alternativos que os jogos portáteis poderiam ter seguido."
+          "headline": "A janelinha ao lado da tela",
+          "article": "Ao encaixar um jogo pelo lado direito do Game Pocket Computer da Epoch, aparecia ao lado da tela um pequeno diagrama dos controles. Ele vinha impresso no cartucho e ficava visível por uma janela transparente. A peça branca que já vinha encaixada anunciava um quebra-cabeça e um programa de desenho. Mesmo sem ela, os dois funcionavam. A peça servia para proteger os contatos da poeira."
         },
         "ru": {
-          "headline": "Ранний взгляд на портативные игры",
-          "article": "В 1984 году, задолго до Game Boy, японская Epoch выпустила Game Pocket Computer. Монохромный экран 75 × 64 пикселя позволял показывать куда больше, чем привычные фиксированные сегменты LCD, а картриджи приносили новые игры. Внутри уже были программа рисования и головоломка. Коммерческий каталог остался крошечным, массового успеха не случилось. Сегодня устройство показывает, по каким ещё путям могла пойти история портативного гейминга."
+          "headline": "Окошко рядом с экраном",
+          "article": "Вставляешь справа в Game Pocket Computer картридж, и рядом с экраном появляется маленькая схема управления. Её напечатали прямо на картридже, а в корпусе оставили прозрачное окошко. На белой вставке, с которой приставка продавалась, значились головоломка и программа для рисования. Вынешь вставку, а обе по-прежнему работают. На самом деле эта деталь защищала контакты от пыли."
         },
         "fr": {
-          "headline": "Une autre voie du jeu portable",
-          "article": "En 1984, bien avant la Game Boy, la société japonaise Epoch lance la Game Pocket Computer. Son écran monochrome de 75 × 64 pixels affiche bien plus que les segments LCD fixes habituels, tandis que des cartouches apportent de nouveaux jeux. Un logiciel de dessin et un puzzle sont intégrés. Le catalogue commercial reste minuscule et la machine ne devient jamais populaire. Elle révèle aujourd'hui une voie possible du jeu portable."
+          "headline": "La fenêtre à côté de l’écran",
+          "article": "Glissez un jeu par le côté droit de la Game Pocket Computer d’Epoch. Un petit schéma des commandes apparaît à côté de l’écran. Il est imprimé sur la cartouche, derrière une fenêtre transparente. La pièce blanche livrée dans la fente annonçait un jeu de réflexion et un logiciel de dessin. Retirez-la, les deux fonctionnent toujours. Elle servait à protéger les contacts de la poussière."
         },
         "de": {
-          "headline": "Ein früher Blick auf tragbare Spiele",
-          "article": "1984, lange vor dem Game Boy, erschien in Japan Epochs Game Pocket Computer. Das monochrome Display mit 75 × 64 Pixeln konnte deutlich mehr als starre LCD-Segmente zeigen; Module brachten neue Spiele. Ein Zeichenprogramm und ein Rätsel waren bereits eingebaut. Die kommerzielle Bibliothek blieb sehr klein, und ein Massenerfolg wurde daraus nicht. Heute zeigt das Gerät, welche anderen Wege Handheld-Spiele hätten nehmen können."
+          "headline": "Das Fenster neben dem Bildschirm",
+          "article": "Schiebt man ein Spiel von rechts in Epochs Game Pocket Computer, erscheint neben dem Bildschirm eine kleine Anleitung zur Tastenbelegung. Sie ist auf das Modul gedruckt und durch ein Fenster zu sehen. Auf dem mitgelieferten weißen Einsatz waren ein Schiebepuzzle und ein Zeichenprogramm vermerkt. Zog man ihn heraus, funktionierten beide weiter. Der Einsatz sollte die Kontakte vor Staub schützen."
         },
         "ja": {
-          "headline": "携帯ゲームのもう一つの未来",
-          "article": "1984年、ゲームボーイよりずっと前に、日本のエポック社はゲームポケコンを発売した。75×64ドットのモノクロ画面は固定セグメント式液晶より自由な描画が可能で、交換式カートリッジでゲームを増やせた。お絵描きソフトとパズルも内蔵していた。しかし市販作品はごく少なく、大きな成功には至らなかった。携帯ゲームが進み得た別の道を示す貴重な一台だ。"
+          "headline": "画面の横の小窓",
+          "article": "エポック社のゲームポケコンに右からカセットを差し込むと、画面の横に小さな操作図が現れる。カセットに印刷された図が透明な窓から見える仕掛けだ。買った時に入っている白いカセットには「パズルゲーム」「グラフィック機能」と書いてある。ところが、抜いても両方とも使える。このカセットの役目は端子にほこりが入るのを防ぐことだった。"
         },
         "zh-CN": {
-          "headline": "掌上游戏的另一种未来",
-          "article": "1984 年，远早于 Game Boy，日本 Epoch 推出了 Game Pocket Computer。75×64 像素的黑白屏幕可以呈现比固定液晶段丰富得多的画面，卡带则能带来新游戏。机内还预装绘图程序和拼图游戏。商业游戏目录始终很小，机器也未能大众化。今天，它让我们窥见掌机历史本可能走向的另一条道路。"
+          "headline": "屏幕旁的小窗",
+          "article": "从右侧插入一张游戏卡，Epoch 的 Game Pocket Computer 屏幕旁就会出现一幅小小的按键示意图。图印在卡带上，透过透明小窗就能看见。新机里插着一张白卡，写着“拼图游戏”和“绘图功能”。拔出白卡，两项功能照样能用。它的实际用途是给触点挡灰。"
         }
-      }
+      },
+      "sourceLabels": [
+        "クラシックゲーム ワールドミュージアム · ゲームポケコン · 2024-07-17",
+        "GameMedium · ゲームポケコン 取り扱い説明書",
+        "GameForest · TVゲームの歴史 - ゲームポケコン · 2006-12-14",
+        "AKIBA PC Hotline! · ゲームボーイよりも先に世に出たロムカセット式携帯ゲーム機「ゲームポケコン」、BEEPに入荷 · 2021-12-18",
+        "クラシックゲーム ワールドミュージアム · ゲームポケコン カートリッジ",
+        "クラシックゲーム ワールドミュージアム · 【1】アストロボンバー",
+        "クラシックゲーム ワールドミュージアム · 【2】ブロックメイズ",
+        "ソフト屋な日常 · サーバー変え検討中 · 2006-08-26",
+        "Internet Archive · キャリア スキル",
+        "Internet Archive · ゲームポケコン",
+        "Internet Archive · プロフィール",
+        "倉庫番 公式サイト · ごあいさつ",
+        "ファルコン · 倉庫番の歴史",
+        "クラシックゲーム ワールドミュージアム · 【5】倉庫番"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Epoch confirms date and price",
+          "Buttons and reply postcard",
+          "An earlier catalogue date",
+          "A boxed unit in Akihabara",
+          "The five cartridges",
+          "Refuelling in Astro Bomber",
+          "Monsters kick back",
+          "A programmer remembers",
+          "Assembly language work",
+          "Two cartridge boxes",
+          "When CROSS began",
+          "Imabayashi’s first rooms",
+          "Sokoban editions and dates",
+          "Sokoban’s room editor"
+        ],
+        "ru": [
+          "Epoch уточняет дату и цену",
+          "Кнопки и почтовая открытка",
+          "Дата из старого справочника",
+          "Приставка с коробкой в Акихабаре",
+          "Пять картриджей",
+          "Заправка в Astro Bomber",
+          "Ответный удар в Block Maze",
+          "Воспоминания программиста",
+          "Работа на ассемблере",
+          "Коробки двух игр",
+          "Когда появилась CROSS",
+          "Первые комнаты Имабаяси",
+          "Версии Sokoban и даты выхода",
+          "Редактор комнат в Sokoban"
+        ],
+        "es": [
+          "Epoch confirma fecha y precio",
+          "Botones y tarjeta de respuesta",
+          "Fecha en un catálogo antiguo",
+          "Consola con caja en Akihabara",
+          "Los cinco cartuchos",
+          "Repostar en Astro Bomber",
+          "Monstruos que devuelven la patada",
+          "Recuerdos de programación",
+          "Trabajo en ensamblador",
+          "Dos cajas de cartuchos",
+          "Fundación de CROSS",
+          "Primeras salas de Imabayashi",
+          "Ediciones y fechas de Sokoban",
+          "Editor de salas de Sokoban"
+        ],
+        "pt-BR": [
+          "Data e preço segundo a Epoch",
+          "Botões e cartão-resposta",
+          "Data de um catálogo antigo",
+          "Aparelho na caixa em Akihabara",
+          "Os cinco cartuchos",
+          "Reabastecimento em Astro Bomber",
+          "Monstros que revidam o chute",
+          "Lembranças de programação",
+          "Programação em linguagem de montagem",
+          "Duas caixas de cartuchos",
+          "Início da CROSS",
+          "Primeiras salas de Imabayashi",
+          "Edições e datas de Sokoban",
+          "Editor de salas de Sokoban"
+        ],
+        "fr": [
+          "Date et prix confirmés par Epoch",
+          "Boutons et carte-réponse",
+          "Date d’un ancien catalogue",
+          "Console en boîte à Akihabara",
+          "Les cinq cartouches",
+          "Le plein dans Astro Bomber",
+          "Les monstres ripostent",
+          "Souvenirs d’un programmeur",
+          "Travail en assembleur",
+          "Deux boîtes de jeux",
+          "Création de CROSS",
+          "Premières salles d’Imabayashi",
+          "Éditions et dates de Sokoban",
+          "Éditeur de salles de Sokoban"
+        ],
+        "de": [
+          "Datum und Preis laut Epoch",
+          "Tasten und Antwortkarte",
+          "Datierung im älteren Katalog",
+          "Gerät mit Schachtel in Akihabara",
+          "Die fünf Spielmodule",
+          "Auftanken in Astro Bomber",
+          "Monster treten zurück",
+          "Erinnerungen eines Programmierers",
+          "Programmierung in Assembler",
+          "Zwei Modulschachteln",
+          "Gründung von CROSS",
+          "Imabayashis erste Räume",
+          "Sokoban-Ausgaben und Termine",
+          "Raumeditor in Sokoban"
+        ],
+        "ja": [
+          "エポック社に確認した発売時期と価格",
+          "操作ボタンと返信はがき",
+          "以前の資料の発売年",
+          "秋葉原で見つかった箱付き本体",
+          "全5本のカセット",
+          "『アストロボンバー』の燃料補給",
+          "蹴り返すモンスター",
+          "プログラマーの回想",
+          "アセンブリ言語での開発",
+          "カセット2本の箱",
+          "クロスソフトサービスの設立",
+          "今林宏行が作った最初の面",
+          "『倉庫番』機種別発売時期",
+          "『倉庫番』の面エディター"
+        ],
+        "zh-CN": [
+          "Epoch 确认的日期和价格",
+          "按键和回邮明信片",
+          "旧资料中的年份",
+          "秋叶原的带盒掌机",
+          "五张卡带",
+          "《Astro Bomber》的燃料补给",
+          "把方块踢回来的怪物",
+          "程序员的回忆",
+          "汇编语言开发经历",
+          "两张卡带的包装",
+          "CROSS 创办时间",
+          "今林宏行设计的早期关卡",
+          "《仓库番》各版本发售时间",
+          "《仓库番》的关卡编辑器"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          1,
+          2,
+          3,
+          13
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What does Start do?",
+              "paragraphs": [
+                "With the slot empty, turn on the machine and watch a spiral form on the 75 by 64 dot display. Select the puzzle and press Start. Eleven letter tiles shuffle and the clock starts ticking. Slide the tiles into order from A to K, leaving the bottom right corner empty.",
+                "In drawing mode Start does something quite different. It wipes the picture. The manual shows a mountain reflected in water, with the cursor coordinates above it. Steer with the eight-way pad, hold a lower button to draw and use an upper one to erase a single dot."
+              ]
+            },
+            "ru": {
+              "heading": "Что делает кнопка Start?",
+              "paragraphs": [
+                "Включите приставку без картриджа. На экране размером 75 на 64 точки начнёт раскручиваться спираль. Выберите головоломку и нажмите Start. Одиннадцать плиток с буквами перемешаются, и пойдёт отсчёт времени. Нужно сдвигать плитки, пока буквы не выстроятся по порядку от A до K, а в правом нижнем углу не останется пустая клетка.",
+                "В режиме рисования Start стирает всю картинку. В инструкции нарисована гора с отражением в воде, а над ней показаны координаты курсора. Его можно двигать в восьми направлениях. Зажмите одну из нижних кнопок, чтобы провести линию. Верхней можно стереть одну точку."
+              ]
+            },
+            "es": {
+              "heading": "¿Para qué sirve Start?",
+              "paragraphs": [
+                "Enciende la consola con la ranura vacía y verás una espiral en la pantalla de 75 por 64 puntos. Elige el rompecabezas y pulsa Start. Se mezclan once fichas con letras y empieza a correr el tiempo. Hay que deslizarlas hasta ordenarlas de la A a la K dejando libre la esquina inferior derecha.",
+                "En el programa de dibujo, Start borra toda la imagen. El manual muestra una montaña reflejada en el agua con las coordenadas del cursor encima. Puedes moverlo en ocho direcciones. Mantén pulsado uno de los botones inferiores para trazar una línea. Con uno de los superiores puedes borrar un solo punto."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Para que serve Start?",
+              "paragraphs": [
+                "Ligue o aparelho sem cartucho e veja uma espiral se formar na tela de 75 por 64 pontos. Escolha o quebra-cabeça e aperte Start. As onze peças com letras se embaralham e o cronômetro dispara. Deslize as peças para colocá-las em ordem de A a K, deixando o canto inferior direito vazio.",
+                "No modo de desenho, Start apaga a imagem inteira. O manual mostra uma montanha refletida na água, com as coordenadas do cursor logo acima. Dá para movê-lo em oito direções. Segure um dos botões de baixo para traçar uma linha. Com um dos de cima, você apaga um ponto só."
+              ]
+            },
+            "fr": {
+              "heading": "À quoi sert la touche Start ?",
+              "paragraphs": [
+                "Allumez la console sans cartouche et regardez la spirale se former sur l’écran de 75 points sur 64. Choisissez le jeu de taquin et appuyez sur Start. Les onze lettres se mélangent et le chronomètre démarre. Faites glisser les cases pour ranger les lettres de A à K en laissant vide le coin inférieur droit.",
+                "En mode dessin, Start efface toute l’image. La notice montre une montagne qui se reflète dans l’eau, surmontée des coordonnées du curseur. On déplace ce dernier dans huit directions. Pour tracer un trait, on maintient enfoncé un des boutons du bas. Un bouton du haut permet d’effacer un seul point."
+              ]
+            },
+            "de": {
+              "heading": "Was macht die Starttaste?",
+              "paragraphs": [
+                "Schalten Sie das Gerät ohne Modul ein. Auf dem Bildschirm mit 75 mal 64 Punkten entsteht eine Spirale. Wählen Sie das Puzzle und drücken Sie Start. Elf Buchstabentäfelchen geraten durcheinander, die Zeit läuft. Schieben Sie die Buchstaben in die Reihenfolge von A bis K. Die Ecke unten rechts bleibt frei.",
+                "Im Zeichenprogramm löscht Start das ganze Bild. Die Anleitung zeigt einen Berg, der sich im Wasser spiegelt. Darüber stehen die Koordinaten des Cursors. Er lässt sich in acht Richtungen bewegen. Mit einer gedrückten unteren Taste zeichnet man eine Linie, mit einer oberen löscht man einen einzelnen Punkt."
+              ]
+            },
+            "ja": {
+              "heading": "スタートキーを押すと？",
+              "paragraphs": [
+                "カセットを抜いて電源を入れると、横75ドット、縦64ドットの画面に渦巻きが描かれる。パズルゲームを選んでスタートキーを押すと、11枚のパネルがばらばらになり、時計が動き始める。パネルを滑らせてAからKまで順番に並べ、右下を空ければ完成だ。",
+                "グラフィック機能でスタートキーを押すと、描いた絵が全部消えてしまう。説明書には水面に映る山の絵があり、その上にカーソルの座標が出ている。カーソルは8方向に動く。下段のボタンを押しながら動かすと線が引ける。上段のボタンなら1点だけ消せる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "按下 Start 会怎样？",
+              "paragraphs": [
+                "空着卡槽开机，宽 75 点、高 64 点的屏幕上就会画出一道螺旋。选中拼图游戏，按下 Start，十一块字母滑块被打乱，计时开始。滑动这些方块，把字母从 A 排到 K，右下角留空，就算完成。",
+                "在绘图模式下，按 Start 会清空整幅画。说明书里画着一座山和水中的倒影，图上方显示光标的坐标。光标能朝八个方向移动。按住下排的一个键移动光标就能画线，用上排的键可以只擦掉一个点。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              2,
+              6,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Four pictures on the box",
+              "paragraphs": [
+                "The Japanese box asked which game you wanted next. Four little icons stood for the four cartridges available in September 1984. Two of them let you play mahjong and Reversi. The other two rewarded good aim.",
+                "In Astro Bomber, shooting an energy tank replenished your own fuel on the way to the enemy mothership. In Block Maze, Pushman could kick marked blocks into the matching corners or flatten monsters with them. Choose Game 2 and some monsters could kick blocks back."
+              ]
+            },
+            "ru": {
+              "heading": "Четыре картинки на коробке",
+              "paragraphs": [
+                "На японской коробке у покупателя спрашивали, какую игру он выберет следующей. Четыре значка обозначали четыре картриджа, поступивших в продажу в сентябре 1984 года. Два из них предлагали сыграть в маджонг и реверси. На двух других требовалось метко целиться.",
+                "В Astro Bomber по пути к вражескому флагману нужно было стрелять по цистернам. За попадание корабль получал топливо. В Block Maze герой по имени Пушмен пинками загонял блоки в углы с такими же значками или давил ими чудовищ. В режиме Game 2 некоторые чудовища умели отправить блок обратно."
+              ]
+            },
+            "es": {
+              "heading": "Cuatro dibujos en la caja",
+              "paragraphs": [
+                "La caja japonesa preguntaba qué juego elegirías después. Cuatro iconos representaban los cuatro cartuchos que salieron a la venta en septiembre de 1984. Dos permitían jugar al mahjong y al reversi. Los otros dos premiaban la puntería.",
+                "En Astro Bomber podías reponer combustible disparando a un depósito de energía de camino a la nave nodriza enemiga. En Block Maze, Pushman daba patadas a los bloques para llevarlos a las esquinas con el mismo símbolo o aplastar monstruos. En Game 2 algunos monstruos podían devolverte el bloque de una patada."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quatro figuras na caixa",
+              "paragraphs": [
+                "Na caixa japonesa, uma pergunta convidava o comprador a escolher o próximo jogo. Quatro ícones representavam os quatro cartuchos disponíveis em setembro de 1984. Dois permitiam jogar mahjong e reversi. Os outros dois exigiam boa pontaria.",
+                "Em Astro Bomber, atirar num tanque de energia reabastecia sua nave a caminho da nave-mãe inimiga. Em Block Maze, Pushman chutava blocos para os cantos com o símbolo correspondente ou esmagava monstros com eles. Na opção Game 2, alguns monstros podiam chutar os blocos de volta."
+              ]
+            },
+            "fr": {
+              "heading": "Quatre dessins sur la boîte",
+              "paragraphs": [
+                "La boîte japonaise demandait à l’acheteur quel serait son prochain jeu. Quatre pictogrammes représentaient les quatre cartouches disponibles en septembre 1984. Deux permettaient de jouer au mah-jong et au reversi. Les deux autres demandaient de savoir viser.",
+                "Dans Astro Bomber, tirer sur un réservoir d’énergie permettait de refaire le plein en route vers le vaisseau mère ennemi. Dans Block Maze, Pushman expédiait les blocs d’un coup de pied vers les coins portant le même symbole ou s’en servait pour écraser des monstres. En mode Game 2, certains monstres pouvaient lui renvoyer les blocs."
+              ]
+            },
+            "de": {
+              "heading": "Vier Bilder auf der Schachtel",
+              "paragraphs": [
+                "Auf der japanischen Packung stand die Frage, welches Spiel als Nächstes dran sei. Vier Symbole zeigten die vier im September 1984 erhältlichen Module. Mit zweien konnte man Mahjong und Reversi spielen. Die anderen beiden verlangten Zielsicherheit.",
+                "In Astro Bomber füllte man auf dem Weg zum feindlichen Mutterschiff den eigenen Treibstoffvorrat auf, indem man auf einen Energietank schoss. In Block Maze kickte Pushman markierte Blöcke in die Ecken mit den passenden Symbolen oder zerquetschte damit Monster. Bei Game 2 konnten manche Monster die Blöcke zurückkicken."
+              ]
+            },
+            "ja": {
+              "heading": "箱に並んだ四つの絵",
+              "paragraphs": [
+                "外箱には「次はどのゲーム？」とある。四つの小さな絵は、1984年9月に本体と同時に発売された4本のカセットを表す。うち2本は『ポケコンマージャン』と『ポケコンリバーシ』。あとの2本は狙いを定める腕がものをいう。",
+                "『アストロボンバー』では、敵の母艦を目指す途中でエネルギータンクを撃つと自機の燃料が補給される。『ブロックメイズ』のプッシュマンは、ブロックを蹴って同じ記号の隅に入れたり、モンスターを押しつぶしたりできる。ゲーム2を選ぶと蹴り返してくる敵もいる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "盒子上的四幅小图",
+              "paragraphs": [
+                "日本包装盒上问买家，下一个想玩什么游戏？四个小图标代表 1984 年 9 月随主机上市的四张卡带。其中两张能打麻将、下黑白棋，另外两张则考验准头。",
+                "在《Astro Bomber》里，飞往敌方母舰的途中，击毁能量罐就能给自己的飞机补充燃料。在《Block Maze》里，主角 Pushman 能把方块踢到带有相同标记的角落，也能用它压扁怪物。选 Game 2，有些怪物还会把方块踢回来。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              5,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A postcard to Tokyo",
+              "paragraphs": [
+                "What should Epoch make next? A detachable postcard invited suggestions for space adventures, racing games, comedy and more. You could write out an idea of your own and post it without a stamp until 31 August 1985.",
+                "A Doraemon toy from Epoch brought those cartridges back to mind for a programmer writing as cross in 2006. The programmer recalled making about three. A later portfolio at CROSS Soft service lists the work under assembly language and shows the boxes of Astro Bomber and Block Maze. The third title goes unnamed."
+              ]
+            },
+            "ru": {
+              "heading": "Открытка в Токио",
+              "paragraphs": [
+                "Что ещё выпустить компании Epoch? На отрывной открытке предлагали выбрать между играми про космос, гонками, юмористическими играми и другими вариантами. Можно было подробно описать и собственную задумку. До 31 августа 1985 года марку клеить не требовалось.",
+                "В 2006 году игрушка Epoch с Дораэмоном напомнила об этих картриджах программисту, который вёл блог под именем cross. Он припомнил, что сделал около трёх игр. В списке работ созданной позднее фирмы CROSS Soft service рядом с названием приставки указан язык ассемблера. На фотографиях видны коробки Astro Bomber и Block Maze. Третья игра осталась безымянной."
+              ]
+            },
+            "es": {
+              "heading": "Una postal a Tokio",
+              "paragraphs": [
+                "¿Qué más debía lanzar Epoch? Una postal recortable invitaba a elegir entre juegos espaciales, carreras, humor y otras opciones. También se podía explicar una idea propia y echar la postal al buzón sin sello hasta el 31 de agosto de 1985.",
+                "En 2006, un juguete de Doraemon de Epoch le trajo a la memoria aquellos cartuchos a quien firmaba como cross en un blog de programación. Recordaba haber hecho unos tres. Su historial profesional, publicado más tarde por CROSS Soft service, menciona el lenguaje ensamblador y muestra las cajas de Astro Bomber y Block Maze. Falta el nombre del tercer juego."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um cartão-postal para Tóquio",
+              "paragraphs": [
+                "O que a Epoch deveria lançar em seguida? Um cartão destacável sugeria jogos espaciais, de corrida, de humor e outras opções. Dava até para detalhar uma ideia própria e enviar o cartão sem selo até 31 de agosto de 1985.",
+                "Em 2006, um brinquedo do Doraemon lançado pela Epoch trouxe aqueles cartuchos de volta à memória de quem escrevia um blog de programação com o nome de cross. A lembrança era de ter feito uns três. O histórico profissional publicado mais tarde pela CROSS Soft service menciona o uso de linguagem de montagem e mostra as caixas de Astro Bomber e Block Maze. Falta o nome do terceiro jogo."
+              ]
+            },
+            "fr": {
+              "heading": "Une carte postale pour Tokyo",
+              "paragraphs": [
+                "Que devait sortir Epoch ensuite ? Une carte détachable proposait plusieurs pistes, du jeu de course à l’aventure spatiale en passant par l’humour. On pouvait détailler sa propre idée et poster la carte sans timbre jusqu’au 31 août 1985.",
+                "En 2006, un jouet Doraemon d’Epoch a rappelé ces cartouches à l’auteur d’un blog de programmation qui signait cross. Il se souvenait d’en avoir réalisé environ trois. Son parcours professionnel, publié plus tard par CROSS Soft service, mentionne l’assembleur et montre les boîtes d’Astro Bomber et de Block Maze. Le troisième titre reste inconnu."
+              ]
+            },
+            "de": {
+              "heading": "Eine Postkarte nach Tokio",
+              "paragraphs": [
+                "Was sollte Epoch als Nächstes herausbringen? Auf einer abtrennbaren Postkarte standen unter anderem Weltraumabenteuer, Rennspiele und humorvolle Spiele zur Auswahl. Man konnte auch eine eigene Idee beschreiben und die Karte bis zum 31. August 1985 ohne Briefmarke abschicken.",
+                "2006 weckte ein Doraemon-Spielzeug von Epoch bei einem Programmierer mit dem Kürzel cross Erinnerungen an diese Module. Etwa drei habe er entwickelt, schrieb er in seinem Blog. Sein später bei CROSS Soft service veröffentlichter Tätigkeitsnachweis nennt Assembler als Programmiersprache und zeigt die Schachteln von Astro Bomber und Block Maze. Der dritte Titel bleibt ungenannt."
+              ]
+            },
+            "ja": {
+              "heading": "東京へ送るはがき",
+              "paragraphs": [
+                "次にどんなゲームを出してほしいか。切り取り式のはがきには宇宙もの、レース、ユーモア・コミックなどの選択肢があり、欲しいゲームの内容を自分で書き込める欄もあった。昭和60年、つまり1985年8月31日までは切手を貼らずに出せた。",
+                "2006年、エポック社のドラえもんのおもちゃをきっかけに、プログラマーのcrossがブログで当時の仕事を振り返った。ゲームポケコンのカセットを3本ほど作ったという。のちに開業したクロスソフトサービスの事業経歴にはアセンブリ言語を使ったとあり、『アストロボンバー』と『ブロックメイズ』の箱の写真が載る。3本目の題名は分からない。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "寄往东京的明信片",
+              "paragraphs": [
+                "希望 Epoch 接下来出什么游戏？随盒附送的明信片可以剪下来，勾选太空、赛车、幽默搞笑等类型。上面还留了空行，让玩家详细描述自己的点子。到 1985 年 8 月 31 日为止，寄这张卡都不用贴邮票。",
+                "2006 年，Epoch 的一款哆啦A梦玩具让署名 cross 的程序员想起了这些卡带。这位程序员在博客里回忆，自己当时做过约三款游戏。后来创办的 CROSS Soft service 在项目履历中注明用了汇编语言，还展示了《Astro Bomber》和《Block Maze》的包装盒。第三款的名字没有提到。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              12,
+              13
+            ],
+            [
+              5,
+              13,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One more cartridge",
+              "paragraphs": [
+                "Hiroyuki Imabayashi wanted the very crates you had to put away to get in your way. In 1981 he wrote a puzzle in BASIC. Designing good rooms proved harder than writing the program. He invited friends over to watch them wrestle with the results. His firm Thinking Rabbit published Sokoban in 1982.",
+                "In April 1985 Sokoban became Epoch’s fifth and last cartridge for the handheld. For ¥3,800 you could try any of 65 rooms. You could only push one crate at a time. The editor let you build a room of your own, though there was no way to save it."
+              ]
+            },
+            "ru": {
+              "heading": "Ещё один картридж",
+              "paragraphs": [
+                "Хироюки Имабаяси придумал, что расставлять ящики по местам будут мешать сами ящики. В 1981 году он написал головоломку на Бейсике. Придумать интересные комнаты оказалось труднее, чем написать программу. Он звал друзей домой и с удовольствием смотрел, как они ломают голову. В 1982 году его фирма Thinking Rabbit выпустила игру под названием Sokoban.",
+                "В апреле 1985 года Sokoban стала пятой и последней игрой на картридже для этой приставки. За 3800 иен покупатель получал 65 комнат и мог начать с любой. Ящики разрешалось только толкать, по одному за раз. В редакторе можно было построить собственную комнату, но сохранить её было нельзя."
+              ]
+            },
+            "es": {
+              "heading": "Un cartucho más",
+              "paragraphs": [
+                "Hiroyuki Imabayashi quería que las propias cajas que había que colocar estorbaran a la hora de hacerlo. En 1981 programó un rompecabezas en BASIC. Diseñar buenas salas resultó más difícil que escribir el programa. Invitaba a sus amigos a casa y disfrutaba viendo cómo se devanaban los sesos. En 1982, su empresa Thinking Rabbit publicó Sokoban.",
+                "En abril de 1985, Sokoban se convirtió en el quinto y último cartucho de la consola. Por 3.800 yenes se podía empezar por cualquiera de las 65 salas. Las cajas solo se podían empujar, de una en una. El editor permitía crear una sala propia, aunque no se podía guardar."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Mais um cartucho",
+              "paragraphs": [
+                "Hiroyuki Imabayashi queria que as próprias caixas a arrumar atrapalhassem a arrumação. Em 1981, programou um quebra-cabeça em BASIC. Criar boas salas acabou sendo mais difícil que escrever o programa. Ele chamava os amigos para casa e se divertia vendo todos quebrarem a cabeça. Em 1982, sua empresa Thinking Rabbit lançou Sokoban.",
+                "Em abril de 1985, Sokoban se tornou o quinto e último cartucho do portátil. Por 3.800 ienes, o jogador podia começar por qualquer uma das 65 salas. Só dava para empurrar uma caixa de cada vez. O editor permitia criar uma sala própria, mas não havia como salvá-la."
+              ]
+            },
+            "fr": {
+              "heading": "Une cartouche de plus",
+              "paragraphs": [
+                "Hiroyuki Imabayashi voulait que les caisses à ranger gênent elles-mêmes le rangement. En 1981, il a programmé un casse-tête en BASIC. Concevoir de bonnes salles s’est avéré plus difficile que d’écrire le programme. Il invitait ses amis chez lui et s’amusait à les voir chercher la solution. En 1982, sa société Thinking Rabbit a publié Sokoban.",
+                "En avril 1985, Sokoban est devenu la cinquième et dernière cartouche de la console. Pour 3 800 yens, on pouvait commencer par n’importe laquelle des 65 salles. On pouvait seulement pousser les caisses, une par une. L’éditeur permettait de créer sa propre salle, mais pas de la sauvegarder."
+              ]
+            },
+            "de": {
+              "heading": "Noch ein Spielmodul",
+              "paragraphs": [
+                "Hiroyuki Imabayashi wollte, dass beim Aufräumen ausgerechnet die Kisten im Weg stehen, die man wegräumen soll. 1981 schrieb er ein Rätselspiel in BASIC. Gute Räume zu entwerfen war schwieriger als das Programmieren. Er lud Freunde ein und sah vergnügt zu, wie sie sich den Kopf zerbrachen. 1982 veröffentlichte seine Firma Thinking Rabbit das Spiel unter dem Namen Sokoban.",
+                "Im April 1985 erschien Sokoban als fünftes und letztes Spielmodul für das Gerät. Für 3.800 Yen konnte man in einem beliebigen der 65 Räume beginnen. Die Kisten ließen sich nur einzeln schieben. Im Editor konnte man selbst einen Raum bauen, aber nicht speichern."
+              ]
+            },
+            "ja": {
+              "heading": "もう1本のカセット",
+              "paragraphs": [
+                "片づける荷物そのものが、片づけの邪魔をする。そんな仕掛けを思いついた今林宏行は、1981年にBASICでパズルを作った。プログラムを書くよりも、面を考えるほうが難しかった。友人たちを家に招き、頭をひねる姿を見て楽しんだという。1982年にシンキングラビットを設立し、『倉庫番』を発売した。",
+                "1985年4月、『倉庫番』はゲームポケコンの5本目にして最後のカセットとなった。価格は3,800円。全65面の好きな面から始められた。荷物は1個ずつ、押すことしかできない。エディターで自分の面も作れたが、保存はできなかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "又一张卡带",
+              "paragraphs": [
+                "今林宏行想让要收拾的箱子本身成为收拾时的障碍。1981 年，他用 BASIC 写了个解谜游戏。设计好玩的房间比写程序还难。他请朋友来家里试玩，乐于看他们绞尽脑汁。1982 年，他创办了 Thinking Rabbit，推出《仓库番》。",
+                "1985 年 4 月，《仓库番》成为这台掌机的第五张，也是最后一张卡带。花 3,800 日元就能从 65 个房间中任选一间开始。箱子只能往前推，一次推一个。玩家可以用编辑器自己设计房间，只是没法保存。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The year on the back",
+              "paragraphs": [
+                "Some catalogues put the handheld’s debut in 1985 at ¥12,000. A researcher at Japan’s Classic Game World Museum found ©1984 on the back of the machine and a ¥12,800 sticker on the box.",
+                "In 2024 the museum reported Epoch’s answer to its enquiry. The Game Pocket Computer went on sale in September 1984 at ¥12,800. In 2021 the BEEP shop in Tokyo’s Akihabara district was asking ¥19,800 for a working example with its box and manual."
+              ]
+            },
+            "ru": {
+              "heading": "Дата на обороте",
+              "paragraphs": [
+                "В некоторых справочниках годом выхода приставки значился 1985-й, а ценой называли 12 000 иен. Сотрудник японского музея Classic Game World Museum разглядел на обороте приставки надпись ©1984, а на коробке нашёл ценник на 12 800 иен.",
+                "В 2024 году музей опубликовал ответ Epoch на свой запрос. Game Pocket Computer поступила в продажу в сентябре 1984 года по цене 12 800 иен. В 2021 году в токийском квартале Акихабара такую приставку предлагали заметно дороже. Магазин BEEP просил за рабочий экземпляр с коробкой и инструкцией 19 800 иен."
+              ]
+            },
+            "es": {
+              "heading": "El año en el dorso",
+              "paragraphs": [
+                "Algunos catálogos situaban el lanzamiento en 1985 a un precio de 12.000 yenes. Al investigar la consola, el Classic Game World Museum de Japón encontró la inscripción ©1984 en el dorso y una etiqueta de 12.800 yenes en la caja.",
+                "En 2024 el museo dio a conocer la respuesta de Epoch a su consulta. La Game Pocket Computer salió a la venta en septiembre de 1984 por 12.800 yenes. En 2021, la tienda BEEP del barrio tokiota de Akihabara pedía 19.800 yenes por una unidad en funcionamiento con caja y manual."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O ano na parte de trás",
+              "paragraphs": [
+                "Alguns catálogos davam 1985 como o ano de lançamento e 12.000 ienes como preço. Ao examinar o aparelho, o Classic Game World Museum do Japão encontrou a inscrição ©1984 na parte de trás e uma etiqueta de 12.800 ienes na caixa.",
+                "Em 2024, o museu divulgou a resposta da Epoch à sua consulta. O Game Pocket Computer chegou às lojas em setembro de 1984 por 12.800 ienes. Em 2021, a loja BEEP de Akihabara, em Tóquio, pedia 19.800 ienes por um exemplar funcionando, com caixa e manual."
+              ]
+            },
+            "fr": {
+              "heading": "L’année au dos du boîtier",
+              "paragraphs": [
+                "Certains catalogues dataient la sortie de 1985 et indiquaient un prix de 12 000 yens. Au Japon, le Classic Game World Museum a relevé la mention ©1984 au dos de la console et une étiquette de 12 800 yens sur la boîte.",
+                "En 2024, le musée a publié la réponse d’Epoch à sa demande de précisions. La Game Pocket Computer avait été commercialisée en septembre 1984 à 12 800 yens. En 2021, le magasin BEEP du quartier d’Akihabara à Tokyo demandait 19 800 yens pour un exemplaire en état de marche avec sa boîte et sa notice."
+              ]
+            },
+            "de": {
+              "heading": "Die Jahreszahl auf der Rückseite",
+              "paragraphs": [
+                "Manche Verzeichnisse nennen 1985 als Erscheinungsjahr und 12.000 Yen als Preis. Das japanische Classic Game World Museum fand auf der Rückseite des Geräts den Vermerk ©1984 und auf der Schachtel ein Preisschild über 12.800 Yen.",
+                "2024 veröffentlichte das Museum die Antwort von Epoch auf seine Nachfrage. Der Game Pocket Computer kam im September 1984 für 12.800 Yen auf den Markt. Im Tokioter Stadtviertel Akihabara verlangte das Geschäft BEEP 2021 für ein funktionierendes Exemplar mit Schachtel und Anleitung 19.800 Yen."
+              ]
+            },
+            "ja": {
+              "heading": "本体の裏に刻まれた年",
+              "paragraphs": [
+                "ゲームポケコンは1985年発売、価格は12,000円。そう記載した資料がいくつかある。ところがクラシックゲーム ワールドミュージアムが実物を調べると、本体の裏には©1984と刻まれ、外箱には12,800円の値札が付いていた。",
+                "2024年、同ミュージアムはエポック社に問い合わせた結果を公表した。発売は1984年9月、価格は12,800円だった。2021年に東京のBEEP秋葉原店に入荷した中古品は、箱と説明書がそろい動作も確認済みで、19,800円の値が付いた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "机背上的年份",
+              "paragraphs": [
+                "有些资料把这台掌机的上市年份写成 1985 年，标价 12,000 日元。日本 Classic Game World Museum 检查实物时，却在机背上发现了 ©1984 的字样，在盒子上看到了 12,800 日元的价签。",
+                "2024 年，博物馆公布了向 Epoch 查询的结果。Game Pocket Computer 的上市时间是 1984 年 9 月，售价 12,800 日元。2021 年，东京秋叶原的 BEEP 商店曾给一台经测试能正常运作、附带包装盒和说明书的二手机标出 19,800 日元的价格。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "microvision",

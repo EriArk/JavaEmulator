@@ -1,0 +1,148 @@
+{
+  "id": "thumby",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.inverse.com/input/reviews/thumby-worlds-tiniest-game-boy-is-actually-playable/amp",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2021-09-28",
+      "by": "Raymond Wong / Input",
+      "title": "World’s tiniest Game Boy is actually playable",
+      "locator": "Photographs and text from the opening through the five games",
+      "supports": "Misplacing it while taking pictures. September prices, click of the buttons, use of fingernails and five games.",
+      "passages": [
+        "card",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://tinycircuits.com/products/thumby",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "Thumby – The Tiny Playable, Programmable Keychain",
+      "locator": "Features, specifications, dimensions and weight",
+      "supports": "29.5 × 18 × 8.5 mm, mass including chain, 72 × 40 OLED, controls, micro USB and RP2040.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://spectrumnews1.com/oh/columbus/news/2021/10/26/tiny-tech-toys-play-big-role-in-akron-company",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2021-10-26",
+      "by": "Jenna Jordan / Spectrum News 1 Ohio",
+      "title": "Tiny tech toys play big role in Akron company",
+      "locator": "At Ben Rose’s bench and Ken Burns interview",
+      "supports": "Akron, founder and principal engineer, design of the board, microscope and space constraint.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://thumby.backerkit.com/hosted_preorders/project_updates?page=2",
+      "type": "primary",
+      "language": "en",
+      "date": "2022-01-07",
+      "by": "Ken Burns and TinyCircuits / BackerKit",
+      "title": "Thumby is Shipping!",
+      "locator": "Early Bird Units, Colors and order priority",
+      "supports": "Most early-bird units sent in the last two weeks of December 2021. Combined orders waited. February expectation.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://thumby.backerkit.com/hosted_preorders/project_updates?page=1",
+      "type": "primary",
+      "language": "en",
+      "date": "2022-03-01",
+      "by": "TinyCircuits / BackerKit",
+      "title": "Shipping Update & New Website Launched",
+      "locator": "Magenta / Pink Thumby Color",
+      "supports": "Injection moulding pigment caused delay. Choice to switch colour after seeing the results.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://thumby.backerkit.com/hosted_preorders/project_updates",
+      "type": "primary",
+      "language": "en",
+      "date": "2022-10-18",
+      "by": "TinyCircuits / BackerKit",
+      "title": "Thumby Kickstarter Fulfilled and Now Available at TinyCircuits.com",
+      "locator": "First paragraph, survey offer and shop notice",
+      "supports": "Over 10,000 units sent to over 6,000 backers across two campaigns. Store price of $29.95.",
+      "passages": [
+        "1.3"
+      ]
+    },
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Games/blob/486613e834e8199e6b304f57479585b231adf49e/Annelid/Annelid.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2021-09-09",
+      "by": "Mason Watmough / TinyCircuits",
+      "title": "Tiny Annelid",
+      "locator": "File header, blockSize, drawWorm, updateWorm and final loop",
+      "supports": "Intended to teach. A or B to start, four-pixel blocks on 72 × 40 field yield 18 columns and ten rows. Food alternates 4 × 4 and 2 × 2 every half second. Growth, pitch, collision, three fps and increase by one every ten seconds.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://thumby.us/FAQ/",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "Thumby FAQ",
+      "locator": "Thumby Credits, Playing and Adding More Games and Multiplayer Link",
+      "supports": "Games menu, power cycle, Start repeats last game, roll of four names at once, 16-character special edition contributions.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://thumby.us/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "Thumby, a Tiny Playable Keychain",
+      "locator": "Programming and technical specifications",
+      "supports": "MicroPython in a web editor, micro USB, six tactile switches, buzzer and multiplayer cable.",
+      "passages": [
+        "3.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The September price in Input is a campaign offer, not a universal launch price. A January dispatch documents the preceding December. October’s figure is a cumulative shipping report across Kickstarter and Indiegogo. The maker’s homepage lists 4,502 Kickstarter backers and the March dispatch counts 4,437. They are not treated as interchangeable.",
+    "A .py file of 4,727 bytes in the catalogue matched the historical source and published SHA-256 during the audit. Frame timing and pitch refer to code requests rather than a measurement on the board. Credits scroll on original hardware. They do not establish who programmed the games."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
