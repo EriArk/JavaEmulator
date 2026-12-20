@@ -6,7 +6,7 @@ from pathlib import Path
 import runpy
 import unittest
 
-from museum_edition import assemble, assets, check_sections, cite_stop, encode
+from museum_edition import assemble, assets, check_sections, cite_stop, encode, website, WEB_LANGUAGES
 
 
 class MuseumEditionTest(unittest.TestCase):
@@ -19,6 +19,21 @@ class MuseumEditionTest(unittest.TestCase):
 
     def test_reproducible(self):
         self.assertEqual(encode(self.book), encode(assemble()))
+
+    def test_web_only_translations_preserve_the_app_and_its_evidence(self):
+        before = encode(self.book)
+        web = website(self.book)
+        self.assertEqual(before, encode(self.book))
+        self.assertEqual(web['edition'], self.book['edition'])
+        self.assertNotEqual(web['edition'], web['webEdition'])
+        self.assertEqual(web['webEdition'], website(self.book)['webEdition'])
+        stop = next(r['stops'][1] for r in web['catalog']['tours'] if r['id'] == 'tour-07')
+        for lang in WEB_LANGUAGES:
+            self.assertNotIn(lang, self.languages)
+            self.assertNotEqual(stop['copy']['en'], stop['copy'][lang])
+            for i, ref in enumerate(stop['citations']):
+                key, num = ref.split(':')
+                self.assertEqual(stop['sourceTopics'][lang][i], web['cards'][key]['sourceTopics'][lang][int(num)-1])
 
     def test_packaged_and_downloaded_articles(self):
         bundle = dict(assets(self.book))

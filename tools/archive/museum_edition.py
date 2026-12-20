@@ -6,6 +6,7 @@ No network, Git, timestamps or machine-dependent paths enter the edition ID.
 Only the explicitly listed public texts and seven credited images are packaged.
 """
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import re
@@ -18,6 +19,7 @@ CARD_FIELDS = ('device', 'year', 'maker', 'country', 'specs', 'copy', 'sources',
                'sourceLabels', 'sourceTopics', 'citations', 'sections', 'edition')
 GAME_FIELDS = ('id', 'platform', 'version', 'title', 'author', 'license', 'source', 'sha256',
                'description', 'sources', 'sourceLabels', 'sourceTopics', 'imageCredit', 'notice', 'file')
+WEB_LANGUAGES = ('ar', 'he')
 
 
 def read(path):
@@ -160,8 +162,6 @@ def credit_index(root):
             entries[Path(image[1]).name] = (source[1], cols[4].strip())
     return entries
 
-
-
 def shelf_names(root, languages, halls):
     """Keep the display names in Android resources. Include them in the edition fingerprint."""
     labels = {}
@@ -172,6 +172,7 @@ def shelf_names(root, languages, halls):
         shelf = {key: values['museum_' + key] for key in ['tours', 'halls', *['hall_' + h for h in halls]]}
         labels[lang] = dict(shelf, games=values['archive_games'])
     return labels
+
 
 def assemble(root=ROOT, complete=False):
     history = root / 'archive/platform-history'
@@ -227,6 +228,8 @@ def assemble(root=ROOT, complete=False):
              for game in read(root / 'archive/packages/baseline.json')['games']]
     for game in index(games).values():
         check_copy(game['id'], game['description'], languages, [None])
+        if complete:
+            require('sources' in game, f"Unaudited game: {game['id']}")
         if 'sources' in game:
             sources(game)
             check_topics(game, languages)
@@ -236,6 +239,62 @@ def assemble(root=ROOT, complete=False):
     for doc in [catalog, vocabulary, *catalog['tours'], *cards.values()]:
         doc['edition'] = digest
     return edition
+
+
+def web_translations(directory, kind, expected, complete):
+    files = {path.stem: path for path in (directory / kind).glob('*.json')}
+    require(files.keys() <= expected.keys(), f'Unknown {kind} in {directory.name}')
+    if complete:
+        missing = sorted(expected.keys() - files.keys())
+        require(not missing, f'{directory.name}: missing {kind} {missing}')
+    for key in sorted(files):
+        yield key, expected[key], read(files[key])
+
+
+def website(edition, root=ROOT, complete=False):
+    """Extend a copy. App assets and the shared digest must never depend on web-only prose."""
+    book = deepcopy(edition)
+    vocabulary, catalog = book['vocabulary'], book['catalog']
+    groups, routes, games = index(catalog['groups']), index(catalog['tours']), index(book['games'])
+    for lang in WEB_LANGUAGES:
+        directory = root / 'archive/editorial/web' / lang
+        terms = read(directory / 'terms.json')
+        for key in ('shelves', 'periods', 'labels', 'countries', 'specValues', 'groups'):
+            expected = groups if key == 'groups' else vocabulary[key]['en']
+            check_copy(key, terms[key], expected.keys(), [None])
+            if key != 'groups':
+                vocabulary[key][lang] = terms[key]
+        for key, group in groups.items():
+            group['title'][lang] = terms['groups'][key]
+        vocabulary['locales'].append(lang)
+        catalog['locales'].append(lang)
+        catalog['targetLocales'].append(lang)
+        for key, card, local in web_translations(directory, 'exhibits', book['cards'], complete):
+            require(key == local['id'] and len(card['sections']) == len(local['sections']),
+                    f'{lang}: chapter mismatch at {key}')
+            card['copy'][lang] = local['copy']
+            card['sourceTopics'][lang] = local['sourceTopics']
+            for section, copy in zip(card['sections'], local['sections']):
+                section['copy'][lang] = copy
+            check_copy(key, card['copy'], card['copy'].keys(), ['headline', 'article'])
+            check_sections(card, card['copy'].keys())
+        for key, route, local in web_translations(directory, 'tours', routes, complete):
+            require(local['titles'].keys() == {key} and index(route['stops']).keys() == local['stops'].keys(),
+                    f'{lang}: route mismatch at {key}')
+            route['title'][lang] = local['titles'][key]
+            check_copy(key, route['title'], route['title'].keys(), [None])
+            for stop in route['stops']:
+                stop['copy'][lang] = local['stops'][stop['id']]
+                check_copy(stop['id'], stop['copy'], route['title'].keys(), ['title', 'narration'])
+                cite_stop(stop, book['cards'])
+        for key, game, local in web_translations(directory, 'games', games, complete):
+            require(local['id'] == key, f'{lang}: game mismatch at {key}')
+            game['description'][lang] = local['description']
+            game['sourceTopics'][lang] = local['sourceTopics']
+            check_copy(key, game['description'], game['description'].keys(), [None])
+            check_topics(game, game['description'].keys())
+    book['webEdition'] = hashlib.sha256(encode(book, canonical=True)).hexdigest()
+    return book
 
 
 def assets(edition, root=ROOT):
@@ -254,6 +313,7 @@ def main():
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--assets', type=Path, help='Empty Gradle asset destination')
     parser.add_argument('--json', type=Path, help='Lossless website import')
+    parser.add_argument('--web', action='store_true', help='Include web-only locales in the JSON export')
     parser.add_argument('--complete', action='store_true', help='Require the full editorial review')
     args = parser.parse_args()
     edition = assemble(args.root, args.complete)
@@ -263,7 +323,10 @@ def main():
             path.parent.mkdir(exist_ok=True, parents=True)
             path.write_bytes(data)
     if args.json:
-        args.json.write_bytes(encode(edition) + b'\n')
+        book = website(edition, args.root, args.complete) if args.web else edition
+        args.json.write_bytes(encode(book) + b'\n')
+        if args.web:
+            print('Web', book['webEdition'], *book['vocabulary']['locales'])
     print('Museum', edition['edition'], len(edition['cards']), 'exhibits,',
           len(edition['catalog']['tours']), 'tours,', len(edition['games']), 'game editions')
 

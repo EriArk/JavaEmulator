@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
-from museum_edition import ROOT, assemble, assets, read, require
+from museum_edition import ROOT, assemble, assets, read, require, website
 
 
 def compare_apk(book, path):
@@ -29,6 +29,7 @@ def compare_web(book, path):
     snapshot, routes = (read(path / p) for p in ['snapshot.json', 'routes.json'])
     for obj in (snapshot, routes):
         require(obj['edition'] == book['edition'], 'Imported web revision mismatch')
+        require(obj['webEdition'] == book['webEdition'], 'Imported translation revision mismatch')
     require(snapshot['vocabulary'] == book['vocabulary'], 'Web Museum vocabulary mismatch')
     require(routes['labels'] == book['vocabulary']['shelves'], 'Web hall labels mismatch')
     require(routes['halls'] == book['halls'], 'Web hall membership mismatch')
@@ -45,7 +46,11 @@ def compare_web(book, path):
             require(item.get(field) == card.get(field), f'Web mismatch for {key}.{field}')
         expected = [game for game in book['games'] if game['platform'] == number]
         require(item['games'] == expected, 'Game editions mismatch for ' + key)
-    print(len(items), 'web records including all locales, facts, sources, routes and games')
+    for lang in book['vocabulary']['locales']:
+        print(lang, sum(lang in c['copy'] for c in items), 'exhibits,',
+              sum(lang in t['title'] for t in routes['tours']), 'tours,',
+              sum(lang in g['description'] for g in book['games']), 'game descriptions')
+    print(len(items), 'web records matched, including facts, sources, routes and games')
 
 
 def main():
@@ -61,7 +66,7 @@ def main():
     if args.apk:
         compare_apk(book, args.apk)
     if args.web:
-        compare_web(book, args.web)
+        compare_web(website(book, complete=args.complete), args.web)
 
 
 if __name__ == '__main__':

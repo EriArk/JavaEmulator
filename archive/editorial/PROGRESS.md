@@ -37,3 +37,7 @@ At 66ff6d3f the remote combined build and instrumentation compiled. In the packa
 ## 2026-12-20 · 09:05 UTC · Reading the Japan route and its sources
 
 At 3653eccc the private build matched 101 Museum assets, catalogue 24 and the staged eight-language edition. On an API 30 emulator the touch and controller journey from 07-01 to 07-02, the NEC text and its sources, back to 07-02 and on to 07-03 and the game prompt passed in all eight Android languages. The captures ranged from a 320 dp phone to square, 4:3 and 16:9 windows. The new subject lines for sources and Arabic and Hebrew readings for the website came after this test. They are not deployed.
+
+## 2026-12-20 · 09:08 UTC · A second fingerprint for the two additional web languages
+
+Arabic and Hebrew use the same chapter boundaries and references as the Android edition. The import verifies both the shared revision and a second digest including the web texts and terms. Five compiler tests passed, including a comparison of the original Android export before and after preparing the website. Live pages have not changed.
