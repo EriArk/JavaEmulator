@@ -1,0 +1,213 @@
+{
+  "id": "sailfish",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.sttinfo.fi/tiedote/9931906/dna-myi-maailman-ensimmaiset-jolla-puhelimet",
+      "type": "primary",
+      "language": "fi",
+      "date": "2013-11-27",
+      "by": "DNA Oyj",
+      "title": "DNA myi maailman ensimmäiset Jolla-puhelimet",
+      "locator": "Opening and remarks by Henri Huttunen and Marc Dillon",
+      "supports": "First customer, age and home town, queue after 12.30, first sale 19.00, ten tills, 450 reserved units and intended first call.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://yle.fi/a/3-6957553",
+      "type": "contemporary report",
+      "language": "fi",
+      "date": "2013-11-27",
+      "by": "Paula Tapiola / Yle",
+      "title": "Maailman ensimmäiset Jollat saivat omistajansa",
+      "locator": "Opening on Narinkkatori",
+      "supports": "450 phones handed out in Helsinki to people with reservations. Henri Huttunen first.",
+      "passages": [
+        "card"
+      ]
+    },
+    {
+      "url": "https://yle.fi/a/3-6649946",
+      "type": "contemporary report",
+      "language": "fi",
+      "date": "2013-05-20",
+      "by": "Lassi Lapintie / Yle",
+      "title": "Jolla julkisti ensimmäisen älypuhelimensa – markkinoilla vuoden lopussa",
+      "locator": "Company background and specification paragraphs",
+      "supports": "Former Nokia staff, MeeGo, Mer and Linux roots, 4.5 inches and May unveiling.",
+      "passages": [
+        "facts",
+        "1.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://sailfishos.org/info/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Jolla",
+      "title": "Info – Sailfish OS",
+      "locator": "Sailfish OS history and OS architecture",
+      "supports": "MeeGo lineage and Jolla’s gesture interface developed with Qt and QML on Linux.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://jolla.com/content/uploads/2017/02/22_20131311_PRESS_RELEASE.pdf?x62051=#page=1",
+      "type": "primary",
+      "language": "en",
+      "date": "2013-11-13",
+      "by": "Jolla",
+      "title": "Jolla smartphones to feature HERE’s maps and thousands of Android apps",
+      "locator": "Android compatibility and Application developers can start to submit apps to Jolla Store",
+      "supports": "Myriad collaboration, Yandex.Store, free development kit and Jolla Harbour accepting both native and Android software.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.killiankemps.fr/en/blog/one-year-later-how-is-the-open-source-jolla-phone/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2015-03-29",
+      "by": "Killian Kemps",
+      "title": "One year later, how is the Open Source Jolla phone?",
+      "locator": "Design, Multi-tasking and Application’s technologies",
+      "supports": "Borrowed phone. Half an hour to learn swipes, music controls on cover, Android Minecraft and one freeze of about five seconds while opening another app.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://github.com/monich/harbour-lines",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Slava Monich",
+      "title": "Lines for Sailfish OS",
+      "locator": "README, playing rules",
+      "supports": "Tap source and destination. Lines of five or more in any of three directions, bonus move before the next three balls.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://github.com/monich/harbour-lines/blob/master/rpm/harbour-lines.spec",
+      "type": "developer",
+      "language": "en",
+      "date": "2015–2016",
+      "by": "Slava Monich",
+      "title": "harbour-lines.spec",
+      "locator": "Sailfish Silica and Qt requirements, changelog entries 1.0.0, 1.0.1 and 1.0.2",
+      "supports": "First version dated 21 February 2015, colour pairs adjusted a week later, optional shape differentiation 3 April 2016.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://forum.sailfishos.org/t/sailfish-community-news-24-march-games/10779",
+      "type": "interview",
+      "language": "en",
+      "date": "2022-03-24",
+      "by": "flypig and Ville Nummela / Sailfish OS Forum",
+      "title": "Sailfish Community News, 24 March, Games",
+      "locator": "Lines, Ville Nummela’s recommendation",
+      "supports": "Sailfish native game, saved position, Jolla Store, OpenRepos and Chum.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://jolla.com/content/uploads/2017/02/53_JOLLA_COMPANY_STRUCTURE_JULY2015_FINAL.pdf?x80445=#page=2",
+      "type": "primary",
+      "language": "en",
+      "date": "2015-07-07",
+      "by": "Jolla",
+      "title": "Jolla strengthens focus on Sailfish OS licensing and development",
+      "locator": "First page, management and focus",
+      "supports": "Announced plans to focus on software and licensing, with a separate company intended for hardware.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://jolla.com/content/uploads/2017/02/23_131219_PRESS_RELEASE.pdf?x97614=#page=1",
+      "type": "primary",
+      "language": "en",
+      "date": "2013-12-19",
+      "by": "Jolla",
+      "title": "Jolla smartphones now available to order online across Europe",
+      "locator": "Opening and Tomi Pienimäki quotation",
+      "supports": "Online offer in EU, Switzerland and Norway at €399 including VAT. OS still beta.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://mobiili.fi/2013/12/10/jolla-sailfish-arvostelu/",
+      "type": "contemporary review",
+      "language": "fi",
+      "date": "2013-12-10",
+      "by": "Markus Lehtiniitty / Mobiili.fi",
+      "title": "Jolla mega-arvostelussa – tällainen se oikeasti on",
+      "locator": "Itse Jolla-puhelin, laatutuntuma ja toinen puolikas -konsepti and screen section",
+      "supports": "Launch buyer, red and white covers, colour and sound settings, data and power contacts, 960 × 540 panel.",
+      "passages": [
+        "facts",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://blog.jolla.com/happy-birthday-jolla-phone/",
+      "type": "primary",
+      "language": "en",
+      "date": "2018-11-27",
+      "by": "James Noori / Jolla",
+      "title": "Happy Birthday Jolla Phone",
+      "locator": "The Other Half and Jolla phone, after 5 years",
+      "supports": "Community keyboard and display covers, estimate of approximately 10,000 active users of the 2013 device after five years.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://blog.jolla.com/jolla7/",
+      "type": "primary",
+      "language": "en",
+      "date": "2020-11-26",
+      "by": "Sami Pienimäki / Jolla",
+      "title": "The Original Jolla Phone turns 7 today",
+      "locator": "Well-deserved retirement plan for the Jolla phone",
+      "supports": "Founder counts 34 updates, 3.4.0 Pallas-Yllästunturi as last supported release and legacy kernel and Bluetooth constraints.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The first call was Huttunen’s stated intention. DNA and Yle agree on 450 phones. Jolla’s later estimate of nearly 500 people in line and the 500-cover edition concern different things. No verified total sales. The 2015 review records a single hang on a borrowed phone and does not isolate a cause. Lines is a later Sailfish-native title. No launch bundle or claim of testing the 2022 package on the 2013 handset. Active users are Jolla’s own estimate. Device support does not date the end of the operating system."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

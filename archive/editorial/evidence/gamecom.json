@@ -1,0 +1,178 @@
+{
+  "id": "gamecom",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.sfgate.com/business/article/kids-fighting-means-game-is-a-winner-2817012.php",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1997-12-16",
+      "by": "Jon Swartz / San Francisco Chronicle",
+      "title": "Kids' Fighting Means Game Is a Winner / Youngsters can't get enough of game.com",
+      "locator": "Living room trial, organiser and cost of access",
+      "supports": "Angela and Timothy, ages, favourite cartridge, phone book, price of Internet cartridge and modem.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/gamecom/scans/gamecom-instructions.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1997",
+      "by": "Tiger Electronics / scans by Brandon Cobb",
+      "title": "game.com",
+      "locator": "Model 71-516, pp. 5–15, imprint on p. 32",
+      "supports": "Four AA cells, voice at startup, menu, cartridge selection, stylus keyboard, phone book, calendar limits.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.wired.com/1997/09/tiger-electronics-enters-handheld-killing-field/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1997-09-17",
+      "by": "Mike Tanner / Wired",
+      "title": "Tiger Electronics Enters Handheld Killing Field",
+      "locator": "Interviews with Lana Simon and Allen Richardson",
+      "supports": "Price, role of extra features, five launch titles available by September, calendar and upcoming plans.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/gamecom/scans/gamecom-box-Lights_Out.pdf",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Tiger Electronics / scans by Brandon Cobb",
+      "title": "game.com",
+      "locator": "US box, model 71-516, front and side",
+      "supports": "Original two-tone body, cartridge included, model and stylus.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/gamecom/gcom.htm",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Brandon Cobb / The end of the game.com",
+      "title": "game.com",
+      "locator": "Models and specifications",
+      "supports": "Original model with two slots, 200 by 160 LCD, smaller Pocket Pro and single slot.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/tiger/gamecom.cpp",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "Wilbert Pol and Robbbert / MAME",
+      "title": "gamecom.cpp",
+      "locator": "Machine configuration and visible area, lines 237–244",
+      "supports": "Reconstructed full LCD size of 200 by 160.",
+      "passages": [
+        "facts"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/gamecom/scans/Wheel_of_Fortune-gamecom_instructions.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1997",
+      "by": "Tiger Electronics / scans by Brandon Cobb",
+      "title": "Wheel of Fortune",
+      "locator": "Game.com cartridge 71-523, pp. 3–5 and back cover",
+      "supports": "SPIN, BUY, SOLVE, virtual keyboard, price of a vowel and turn ending.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/gamecom/scans/gamecom_Internet-instructions.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1997",
+      "by": "Tiger Electronics / scans by Brandon Cobb",
+      "title": "game.com Internet",
+      "locator": "US cartridge 71-529, pp. 3–6 and back cover",
+      "supports": "Slot 1, phone line, external modem, subscription, Delphi terminal choices and plain text.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/gamecom/scans/gamecom_Internet_and_Tiger_Web_Link_boxes.pdf",
+      "type": "primary",
+      "language": "en",
+      "date": "1997",
+      "by": "Tiger Electronics / scans by Brandon Cobb",
+      "title": "Tiger Web Link",
+      "locator": "Web Link box, model 71-747, final two scans",
+      "supports": "Windows 95, cable, interface cartridge and software, top 25 per game, unlockable characters. Imprint date.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/gamecom/brianrubash.htm",
+      "type": "interview",
+      "language": "en",
+      "date": "2019",
+      "by": "Brandon Cobb / The end of the game.com",
+      "title": "Interview: Brian Rubash",
+      "locator": "Origins, merchandising, modem and Web Link",
+      "supports": "Director of Web Marketing on toy distribution, conflicting Kmart anecdote from interviewer, little data on use.",
+      "passages": [
+        "3.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/gamecom/albaker.htm",
+      "type": "interview",
+      "language": "en",
+      "date": "2010",
+      "by": "Brandon Cobb / The end of the game.com",
+      "title": "Interview: Al Baker",
+      "locator": "Making Frogger, the second slot",
+      "supports": "Programmer on level editor with Thomas Fessler. Interviewer’s slowdown report was news to Baker.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Two slots here identify the original model. MAME and the collector agree on the display. Five titles were reported by September. Neither the exact first sale day nor launch stock is established. US prices differ slightly by account and date.",
+    "The 1997 manual and Wired show a calendar with no appointment entry despite Swartz reporting reminders. The report also calls the control a trackball, which the illustrated manual does not support. Only the family account and costs are used. No measured modem or Web Link adoption figures. Cobb’s Frogger observation is attributed and has not been reproduced. Manual dates refer to imprints."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

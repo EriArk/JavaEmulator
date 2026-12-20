@@ -6721,16 +6721,24 @@
     },
     {
       "id": "gamecom",
-      "device": "Game.com",
+      "device": "Game.com (71-516)",
       "maker": "Tiger Electronics",
       "year": "1997",
       "country": "US",
       "image": "design-concepts/platform-stickers/gamecom.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://www.sfgate.com/business/article/kids-fighting-means-game-is-a-winner-2817012.php",
+        "https://www.diskman.com/presents/gamecom/scans/gamecom-instructions.pdf",
+        "https://www.wired.com/1997/09/tiger-electronics-enters-handheld-killing-field/",
+        "https://www.diskman.com/presents/gamecom/scans/gamecom-box-Lights_Out.pdf",
+        "https://www.diskman.com/presents/gamecom/gcom.htm",
         "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/tiger/gamecom.cpp",
-        "https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg",
-        "https://obsoletemedia.org/game-com/"
+        "https://www.diskman.com/presents/gamecom/scans/Wheel_of_Fortune-gamecom_instructions.pdf",
+        "https://www.diskman.com/presents/gamecom/scans/gamecom_Internet-instructions.pdf",
+        "https://www.diskman.com/presents/gamecom/scans/gamecom_Internet_and_Tiger_Web_Link_boxes.pdf",
+        "https://www.diskman.com/presents/gamecom/brianrubash.htm",
+        "https://www.diskman.com/presents/gamecom/albaker.htm"
       ],
       "specs": {
         "display": "200 × 160 LCD",
@@ -6738,38 +6746,457 @@
       },
       "copy": {
         "en": {
-          "headline": "A touchscreen console with internet access",
-          "article": "In 1997, Tiger Electronics released the Game.com, an attempt to combine a portable games console with a pocket organiser. A touchscreen, two cartridge slots and optional dial-up internet access were ambitious features for the time. Familiar game series shared the machine with a calendar and address book. The console never became a major rival to the Game Boy, yet its combination of games, touch input and online functions anticipated ideas that would later become familiar in mobile devices."
+          "headline": "Two slots, one turn",
+          "article": "In December 1997 San Francisco Chronicle reporter Jon Swartz had an argument to settle at home. Timothy, ten, and Angela, seven, both wanted the Game.com. Tiger Electronics had made room for two cartridges in its handheld. But when you touched the cartridge icon with the stylus, the machine asked you to choose. The children agreed on Wheel of Fortune. Whose turn it was took a little longer."
         },
         "ru": {
-          "headline": "Сенсорная приставка с интернетом",
-          "article": "В 1997 году Tiger Electronics выпустила Game.com — попытку объединить портативную приставку и карманный органайзер. Сенсорный экран, два разъёма для картриджей и возможность подключения к интернету через дополнительный модем выглядели смело для своего времени. Знакомые игровые серии соседствовали с календарём и записной книжкой. Консоль не смогла стать серьёзным конкурентом Game Boy, но её сочетание игр, сенсорного управления и сетевых возможностей удивительно близко к идеям последующих мобильных устройств."
+          "headline": "Два гнезда, а очередь одна",
+          "article": "В декабре 1997 года журналисту San Francisco Chronicle Джону Суорцу пришлось дома разнимать детей. Десятилетний Тимоти и семилетняя Анджела не поделили Game.com. В карманной приставке Tiger Electronics нашлось место для двух картриджей. Но стоило коснуться стилусом их значка на экране, как приставка предлагала выбрать один. Оба хотели играть в Wheel of Fortune. Оставалось решить, кто первый."
         },
         "es": {
-          "headline": "Una consola táctil con acceso a Internet",
-          "article": "En 1997, Tiger Electronics lanzó Game.com, un intento de combinar una consola de juegos portátil con un organizador de bolsillo. Una pantalla táctil, dos ranuras para cartuchos y acceso telefónico a Internet opcional eran características ambiciosas para la época. La serie de juegos familiares compartía la máquina con un calendario y una libreta de direcciones. La consola nunca se convirtió en un rival importante de Game Boy, pero su combinación de juegos, entrada táctil y funciones en línea anticipó ideas que luego se volverían familiares en los dispositivos móviles."
+          "headline": "Dos ranuras y un solo turno",
+          "article": "En diciembre de 1997, Jon Swartz, periodista del San Francisco Chronicle, tuvo que mediar en una disputa en casa. Timothy, de diez años, y Angela, de siete, se peleaban por la Game.com. Tiger Electronics había dejado sitio para dos cartuchos en la portátil. Al tocar el icono con el lápiz, la consola pedía elegir uno. Los niños coincidían en jugar a Wheel of Fortune. Faltaba decidir quién empezaba."
         },
         "pt-BR": {
-          "headline": "Um console com tela sensível ao toque e acesso à internet",
-          "article": "Em 1997, a Tiger Electronics lançou o Game.com, uma tentativa de combinar um console de jogos portátil com um organizador de bolso. Uma tela sensível ao toque, dois slots para cartuchos e acesso discado opcional à Internet eram recursos ambiciosos para a época. Séries de jogos familiares compartilhavam a máquina com um calendário e uma agenda de endereços. O console nunca se tornou um grande rival do Game Boy, mas sua combinação de jogos, entrada por toque e funções online antecipou ideias que mais tarde se tornariam familiares em dispositivos móveis."
+          "headline": "Dois cartuchos, um de cada vez",
+          "article": "Em dezembro de 1997, Jon Swartz, repórter do San Francisco Chronicle, teve de apartar uma briga em casa. Timothy, de dez anos, e Angela, de sete, disputavam o Game.com. A Tiger Electronics tinha arranjado espaço para dois cartuchos no portátil. Ao tocar no ícone com a caneta, era preciso escolher um. Os dois queriam jogar Wheel of Fortune. Faltava decidir de quem era a vez."
         },
         "fr": {
-          "headline": "Une console tactile connectée à Internet",
-          "article": "En 1997, Tiger Electronics a lancé Game.com, une tentative de combiner une console de jeux portable avec un organiseur de poche. Un écran tactile, deux emplacements pour cartouches et un accès Internet commuté en option étaient des fonctionnalités ambitieuses pour l'époque. Les séries de jeux familières partageaient la machine avec un calendrier et un carnet d'adresses. La console n'est jamais devenue une rivale majeure de la Game Boy, mais sa combinaison de jeux, de saisie tactile et de fonctions en ligne anticipait des idées qui deviendront plus tard familières sur les appareils mobiles."
+          "headline": "Deux cartouches, chacun son tour",
+          "article": "En décembre 1997, Jon Swartz, journaliste au San Francisco Chronicle, doit arbitrer une querelle à la maison. Timothy, dix ans, et Angela, sept ans, se disputent la Game.com. Tiger Electronics a prévu deux logements pour cartouches dans sa console de poche. Mais dès qu’on touche l’icône avec le stylet, il faut choisir. Les enfants sont d’accord pour jouer à Wheel of Fortune. Reste à savoir qui commence."
         },
         "de": {
-          "headline": "Eine Touchscreen-Konsole mit Internetzugang",
-          "article": "1997 veröffentlichte Tiger Electronics Game.com, einen Versuch, eine tragbare Spielekonsole mit einem Taschen-Organizer zu kombinieren. Ein Touchscreen, zwei Kassettenschächte und optionaler DFÜ-Internetzugang waren für die damalige Zeit anspruchsvolle Ausstattungsmerkmale. Bekannte Spieleserien teilten den Automaten mit Kalender und Adressbuch. Die Konsole wurde nie zu einem großen Konkurrenten des Game Boy, doch ihre Kombination aus Spielen, Touch-Eingabe und Online-Funktionen nahm Ideen vorweg, die später auf mobilen Geräten bekannt werden sollten."
+          "headline": "Zwei Schächte, wer ist dran?",
+          "article": "Im Dezember 1997 musste Jon Swartz, Reporter des San Francisco Chronicle, zu Hause einen Streit schlichten. Timothy, zehn, und Angela, sieben, wollten beide an den Game.com. Tiger Electronics hatte im Handheld Platz für zwei Spielmodule geschaffen. Doch wer mit dem Stift das Modulsymbol antippte, musste sich für eines entscheiden. Die Kinder waren sich über Wheel of Fortune einig. Nur wer durfte anfangen?"
         },
         "ja": {
-          "headline": "インターネットにつながるタッチ式携帯ゲーム機",
-          "article": "1997 年、Tiger Electronics は、ポータブル ゲーム コンソールとポケット オーガナイザーを組み合わせる試みである Game.com をリリースしました。タッチスクリーン、2 つのカートリッジ スロット、およびオプションのダイヤルアップ インターネット アクセスは、当時としては野心的な機能でした。おなじみのゲームシリーズは、カレンダーとアドレス帳を備えたマシンを共有しました。このコンソールはゲームボーイの大きなライバルになることはありませんでしたが、ゲーム、タッチ入力、オンライン機能の組み合わせは、後にモバイル機器でおなじみになるアイデアを先取りしていました。"
+          "headline": "差し込み口は二つ、遊ぶのはどっち？",
+          "article": "1997年12月、『サンフランシスコ・クロニクル』紙のジョン・スウォーツ記者は自宅でけんかの仲裁をする羽目になった。10歳のティモシーと7歳のアンジェラが Game.com を取り合ったのだ。タイガー・エレクトロニクスのこの携帯機にはカートリッジが2本入る。ところがペンでアイコンに触れると、どちらかを選ぶように言われる。遊びたいのは二人とも『Wheel of Fortune』。あとは順番だ。"
         },
         "zh-CN": {
-          "headline": "能上网的触屏掌机",
-          "article": "1997 年，Tiger Electronics 推出 Game.com，试着把游戏掌机与电子记事本合为一体。触摸屏、双卡带插槽和可选的拨号上网功能，在当时都相当前卫。熟悉的游戏系列与日历、通讯录共处一机。它最终没有成为 Game Boy 的主要对手，但把游戏、触控和联网放在一起的想法，后来在移动设备上变得习以为常。"
+          "headline": "两个卡槽，谁先玩？",
+          "article": "1997年12月，《旧金山纪事报》记者乔恩·斯沃茨在家里当起了调解员。十岁的蒂莫西和七岁的安杰拉正争抢一台 Game.com。老虎电子给这台掌机留了两个卡槽。可一用触控笔点卡带图标，屏幕就提示要从中选一张。两个孩子都想玩《Wheel of Fortune》，就差定下来谁先玩了。"
         }
-      }
+      },
+      "sourceLabels": [
+        "San Francisco Chronicle · Kids' Fighting Means Game Is a Winner / Youngsters can't get enough of game.com · 1997-12-16",
+        "scans by Brandon Cobb · game.com · 1997",
+        "Wired · Tiger Electronics Enters Handheld Killing Field · 1997-09-17",
+        "scans by Brandon Cobb · game.com",
+        "The end of the game.com · game.com",
+        "MAME · gamecom.cpp",
+        "scans by Brandon Cobb · Wheel of Fortune · 1997",
+        "scans by Brandon Cobb · game.com Internet · 1997",
+        "scans by Brandon Cobb · Tiger Web Link · 1997",
+        "The end of the game.com · Interview: Brian Rubash · 2019",
+        "The end of the game.com · Interview: Al Baker · 2010"
+      ],
+      "sourceTopics": {
+        "en": [
+          "A Saturday at the Swartzes’",
+          "The phone book and the two slots",
+          "Five games in September",
+          "The Lights Out bundle",
+          "Original and Pocket Pro",
+          "Visible LCD area",
+          "Buying vowels on Game.com",
+          "Email by modem",
+          "The top 25 by PC",
+          "Rubash on the toy aisle",
+          "Baker on the Frogger editor"
+        ],
+        "ru": [
+          "Суббота дома у Суорцев",
+          "Телефонная книжка и два гнезда",
+          "Пять игр в сентябре",
+          "Комплект с Lights Out",
+          "Первый выпуск и Pocket Pro",
+          "Видимая область ЖК-экрана",
+          "Покупка гласных на Game.com",
+          "Почта через модем",
+          "Через компьютер в число 25 лучших",
+          "Рубаш об отделе игрушек",
+          "Бейкер о редакторе для Frogger"
+        ],
+        "es": [
+          "Un sábado en casa de los Swartz",
+          "La agenda y las dos ranuras",
+          "Cinco juegos en septiembre",
+          "El paquete con Lights Out",
+          "Modelo original y Pocket Pro",
+          "Área visible de la pantalla LCD",
+          "Comprar vocales en Game.com",
+          "Correo por módem",
+          "Entre los 25 mejores por PC",
+          "Rubash y la sección de juguetes",
+          "Baker y el editor de Frogger"
+        ],
+        "pt-BR": [
+          "Um sábado na casa dos Swartz",
+          "A agenda e as duas entradas",
+          "Cinco jogos em setembro",
+          "A caixa com Lights Out",
+          "Modelo original e Pocket Pro",
+          "Área visível da tela LCD",
+          "Como comprar vogais no Game.com",
+          "E-mail pelo modem",
+          "Os 25 melhores pelo PC",
+          "Rubash e a seção de brinquedos",
+          "Baker e o editor de Frogger"
+        ],
+        "fr": [
+          "Un samedi chez les Swartz",
+          "Le répertoire et les deux logements",
+          "Cinq jeux en septembre",
+          "Le coffret avec Lights Out",
+          "Modèle original et Pocket Pro",
+          "Zone visible de l’écran LCD",
+          "Acheter des voyelles sur Game.com",
+          "Courriel par modem",
+          "Le palmarès des 25 sur PC",
+          "Rubash et le rayon jouets",
+          "Baker et l’éditeur de Frogger"
+        ],
+        "de": [
+          "Ein Samstag bei Familie Swartz",
+          "Telefonbuch und Modulschächte",
+          "Fünf Spiele im September",
+          "Paket mit Lights Out",
+          "Original und Pocket Pro",
+          "Sichtbarer LCD-Bereich",
+          "Vokale kaufen auf dem Game.com",
+          "E-Mail per Modem",
+          "Per PC unter die besten 25",
+          "Rubash über die Spielwarenabteilung",
+          "Baker über den Editor für Frogger"
+        ],
+        "ja": [
+          "スウォーツ家の土曜日",
+          "電話帳と二つの差し込み口",
+          "9月の5本",
+          "『Lights Out』同梱版",
+          "初代と Pocket Pro",
+          "液晶の表示領域",
+          "Game.com で母音を買う",
+          "モデムでメール",
+          "パソコンで上位25人入り",
+          "ルバッシュが語る玩具売り場",
+          "ベイカーと『Frogger』のエディター"
+        ],
+        "zh-CN": [
+          "斯沃茨家的周六",
+          "电话簿与两个卡槽",
+          "九月的五款游戏",
+          "附赠 Lights Out 的套装",
+          "初代与 Pocket Pro",
+          "液晶屏可视范围",
+          "在 Game.com 上买元音",
+          "用调制解调器收发邮件",
+          "用电脑冲击前25名",
+          "鲁巴什谈玩具区",
+          "贝克谈 Frogger 编辑器"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4,
+              2
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A vowel for $250",
+              "paragraphs": [
+                "On 17 September Wired counted five games on sale for Tiger’s $69.95 machine, including Batman & Robin and Indy 500. A box marked 71-516 came with Lights Out. Put in four AA batteries and a voice announced “game.com ACTIVE!” Six pictures appeared, including a telephone, a calendar and a hand of cards.",
+                "The stylus that picked a game could also spin a wheel. On the Game.com version of Wheel of Fortune, tap SPIN and try a consonant on the little keyboard. A mistake costs a turn. A vowel costs $250 of your winnings. Think you know the answer? Tap SOLVE and race the clock to fill the blanks."
+              ]
+            },
+            "ru": {
+              "heading": "Гласная за 250 долларов",
+              "paragraphs": [
+                "17 сентября журнал Wired насчитал в продаже пять игр для новой приставки Tiger за 69,95 доллара. Среди них были Batman & Robin и Indy 500. В коробку с номером 71-516 положили головоломку Lights Out. Вставляешь четыре батарейки AA, включаешь, и приставка произносит «game.com ACTIVE!». На экране шесть картинок, в том числе телефон, календарь и веер карт.",
+                "Тем же стилусом, которым выбирали игру, можно было крутить барабан. В версии Wheel of Fortune для Game.com нажимаешь SPIN и выбираешь на маленькой клавиатуре согласную. Ошибёшься и пропустишь ход. За гласную придётся отдать 250 долларов из выигрыша. Знаешь ответ? Нажимай SOLVE и успей вписать недостающие буквы, пока идёт отсчёт."
+              ]
+            },
+            "es": {
+              "heading": "Una vocal por 250 dólares",
+              "paragraphs": [
+                "El 17 de septiembre, Wired contaba cinco juegos a la venta para la consola de Tiger, que costaba 69,95 dólares. Entre ellos estaban Batman & Robin e Indy 500. En la caja con el número 71-516 venía Lights Out. Ponías cuatro pilas AA, encendías la consola y una voz anunciaba «game.com ACTIVE!». Aparecían seis dibujos, entre ellos un teléfono, un calendario y un abanico de naipes.",
+                "El mismo lápiz con el que elegías el juego servía para girar la ruleta. En la versión de Wheel of Fortune para Game.com tocabas SPIN y elegías una consonante en el diminuto teclado. Si fallabas, perdías el turno. Una vocal te costaba 250 dólares de las ganancias. ¿Sabías la respuesta? Tocaba pulsar SOLVE y rellenar los huecos a contrarreloj."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma vogal por 250 dólares",
+              "paragraphs": [
+                "Em 17 de setembro, a Wired contou cinco jogos à venda para o aparelho de US$ 69,95 da Tiger, entre eles Batman & Robin e Indy 500. A caixa com o número 71-516 trazia o jogo Lights Out. Era só colocar quatro pilhas AA e ligar para ouvir “game.com ACTIVE!”. Surgiam seis desenhos, entre eles um telefone, um calendário e um leque de cartas.",
+                "A mesma caneta que escolhia o jogo girava a roleta. Em Wheel of Fortune para Game.com, você tocava em SPIN e escolhia uma consoante no teclado minúsculo. Um erro custava a vez. Uma vogal custava 250 dólares do prêmio acumulado. Já sabe a resposta? Toque em SOLVE e preencha as lacunas antes que o tempo acabe."
+              ]
+            },
+            "fr": {
+              "heading": "Une voyelle à 250 dollars",
+              "paragraphs": [
+                "Le 17 septembre, Wired recense cinq jeux en vente pour la console de Tiger à 69,95 dollars, dont Batman & Robin et Indy 500. La boîte qui porte le numéro 71-516 contient Lights Out. Quatre piles AA, une pression sur le bouton de mise en marche et une voix annonce « game.com ACTIVE! ». Six dessins apparaissent, dont un téléphone, un calendrier et un éventail de cartes.",
+                "Le stylet qui sert à choisir le jeu fait aussi tourner la roue. Dans la version de Wheel of Fortune pour Game.com, on touche SPIN et on tente une consonne sur le petit clavier. Une erreur coûte un tour. Une voyelle coûte 250 dollars, à déduire de ses gains. Trouvé ? Une pression sur SOLVE et il faut remplir les blancs avant la fin du compte à rebours."
+              ]
+            },
+            "de": {
+              "heading": "Ein Vokal für 250 Dollar",
+              "paragraphs": [
+                "Am 17. September zählte Wired fünf lieferbare Spiele für das 69,95 Dollar teure Gerät von Tiger, darunter Batman & Robin und Indy 500. In der Packung mit der Nummer 71-516 steckte Lights Out. Vier AA-Batterien einlegen, einschalten und schon meldete eine Stimme „game.com ACTIVE!“. Es erschienen sechs Bilder, darunter ein Telefon, ein Kalender und ein Fächer aus Spielkarten.",
+                "Mit dem Stift zur Spielauswahl ließ sich auch das Glücksrad drehen. Bei Wheel of Fortune für den Game.com tippte man auf SPIN und wählte auf der kleinen Tastatur einen Konsonanten. Wer danebenlag, musste aussetzen. Ein Vokal kostete 250 Dollar vom Gewinn. Lösung gefunden? Auf SOLVE tippen und die Lücken füllen, ehe die Zeit abläuft."
+              ]
+            },
+            "ja": {
+              "heading": "母音は1文字250ドル",
+              "paragraphs": [
+                "9月17日付の『Wired』によると、本体は69.95ドル。『Batman & Robin』や『Indy 500』など5本がすでに店頭に並んでいた。型番71-516の箱には『Lights Out』が入っている。単3電池を4本入れて電源を入れると「game.com ACTIVE!」という声がして、電話やカレンダー、扇形に広げたトランプなど六つの絵が現れる。",
+                "ゲームを選んだペンで、今度はルーレットを回す。Game.com 版『Wheel of Fortune』では、SPIN に触れ、小さなキーボードで子音を一つ選ぶ。外せば相手の番。母音なら賞金から250ドル払って買わなければならない。答えがわかったら SOLVE に触れて、時間内に空欄を埋める。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一个元音250美元",
+              "paragraphs": [
+                "据《连线》9月17日报道，这款售价69.95美元的掌机已有五款游戏上市，包括《Batman & Robin》和《Indy 500》。印着71-516的包装盒里还有一份《Lights Out》。装上四节五号电池，按下电源键，掌机会喊一声“game.com ACTIVE!”。屏幕上出现六幅小图，其中有一部电话、一本日历和一把扇形展开的扑克牌。",
+                "选游戏的那支笔还能转动轮盘。在 Game.com 版《Wheel of Fortune》里，点 SPIN 转盘，再从小键盘上猜一个辅音字母。猜错就轮到别人了。元音则得从赢来的奖金里掏出250美元买。知道答案了？点 SOLVE，赶在倒计时结束前填完空格。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The same keyboard after school",
+              "paragraphs": [
+                "Swartz watched his children discover the phone book and start entering friends’ numbers. The instruction book shows how to type in a friend called Roger. There was room for his address, too. You could look up a month as far ahead as December 2099 on the calendar, though you couldn’t enter an appointment.",
+                "To write Roger an email you needed the Internet cartridge in the first slot, an external modem, a telephone line and a subscription. Swartz priced the cartridge at $20 and the modem at $50. Once connected, you could read text. Pictures stayed out of reach."
+              ]
+            },
+            "ru": {
+              "heading": "После уроков",
+              "paragraphs": [
+                "Суорц заметил, как дети нашли телефонную книжку и принялись вносить туда номера друзей. В инструкции показывали, как набрать на экранной клавиатуре имя приятеля Роджера. Для его адреса тоже нашлось место. В календаре можно было заглянуть хоть в декабрь 2099 года. А вот записать дату встречи было негде.",
+                "Чтобы отправить Роджеру электронное письмо, в первое гнездо вставляли картридж Internet. Ещё требовались внешний модем, телефонная линия и подписка у провайдера. По подсчётам Суорца, картридж обходился в 20 долларов, модем ещё в 50. В сети можно было читать текст. Картинки на экран не попадали."
+              ]
+            },
+            "es": {
+              "heading": "El teclado después de clase",
+              "paragraphs": [
+                "Swartz vio cómo sus hijos descubrían la agenda telefónica y se ponían a guardar los números de sus amigos. El manual enseñaba a teclear el nombre de un tal Roger. También cabía su dirección. En el calendario podías consultar hasta diciembre de 2099, aunque no había dónde anotar una cita.",
+                "Para mandarle un correo a Roger hacían falta el cartucho Internet en la primera ranura, un módem externo, una línea de teléfono y un abono a un proveedor. Swartz calculó 20 dólares para el cartucho y otros 50 para el módem. La conexión daba acceso a textos. Las imágenes quedaban fuera."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O teclado depois da aula",
+              "paragraphs": [
+                "Swartz viu os filhos descobrirem a agenda telefônica e começarem a cadastrar os números dos amigos. O manual ensinava a digitar o nome de um tal de Roger. Também cabia o endereço dele. No calendário dava para consultar até dezembro de 2099, embora não houvesse onde anotar um compromisso.",
+                "Para mandar um e-mail ao Roger era preciso ter o cartucho Internet na primeira entrada, um modem externo, uma linha telefônica e uma assinatura de provedor. Pelas contas de Swartz, o cartucho saía por 20 dólares e o modem por mais 50. A conexão permitia ler textos. As imagens ficavam de fora."
+              ]
+            },
+            "fr": {
+              "heading": "Le clavier après l’école",
+              "paragraphs": [
+                "Swartz voit ses enfants découvrir le répertoire téléphonique et se mettre à saisir les numéros de leurs amis. La notice montre comment taper le prénom d’un certain Roger. Il y a aussi de la place pour son adresse. Le calendrier permet de consulter les mois jusqu’en décembre 2099, sans toutefois pouvoir y noter un rendez-vous.",
+                "Pour envoyer un courriel à Roger, il faut la cartouche Internet dans le premier logement, un modem externe, une ligne téléphonique et un abonnement. Swartz compte 20 dollars pour la cartouche et 50 de plus pour le modem. Une fois en ligne, on peut lire du texte. Les images restent hors de portée."
+              ]
+            },
+            "de": {
+              "heading": "Die Tastatur nach der Schule",
+              "paragraphs": [
+                "Swartz sah zu, wie seine Kinder das Telefonbuch entdeckten und die Nummern ihrer Freunde eintippten. Die Anleitung zeigt, wie man einen gewissen Roger einträgt. Auch seine Adresse hatte Platz. Im Kalender konnte man bis zum Dezember 2099 vorblättern. Einen Termin eintragen konnte man allerdings nicht.",
+                "Für eine E-Mail an Roger brauchte man das Internetmodul im ersten Schacht, ein externes Modem, eine Telefonleitung und einen Vertrag mit einem Anbieter. Swartz veranschlagte 20 Dollar für das Modul und weitere 50 für das Modem. Online ließ sich Text lesen. Bilder blieben außen vor."
+              ]
+            },
+            "ja": {
+              "heading": "放課後のキーボード",
+              "paragraphs": [
+                "スウォーツ記者の目の前で、子どもたちは電話帳を見つけ、友達の番号を次々に登録し始めた。説明書にはロジャーという人の名前を入力する例が載っている。住所を書く欄もある。カレンダーは2099年12月までめくれるが、約束を書き込む欄はない。",
+                "ロジャーにメールを送るには、1番の差し込み口に Internet カートリッジを挿し、外付けモデムと電話回線、それにプロバイダーとの契約を用意する。記者の計算ではカートリッジが20ドル、モデムがさらに50ドル。つながると文字は読める。画像は出なかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "放学后的键盘",
+              "paragraphs": [
+                "斯沃茨看着孩子们发现了电话簿，开始往里存朋友的电话号码。说明书用一位叫罗杰的朋友做示范，教人输入姓名，还有地方填地址。日历能一直翻到2099年12月，可惜没地方记下约会。",
+                "想给罗杰发封电子邮件，就得把 Internet 卡带插进第一个卡槽，备好外置调制解调器和电话线，再向服务商订购上网服务。斯沃茨算了一笔账，卡带20美元，调制解调器还得花50美元。上网后能读文字，看不到图片。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              9
+            ],
+            [
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "An audience for your best score",
+              "paragraphs": [
+                "A different kit called Tiger Web Link gave you a shot at a place among the top 25 players of each game. Its cable ran to a Windows 95 PC. The box promised that on the return trip you could bring back new characters to play.",
+                "Brian Rubash, who ran web marketing for Tiger, remembered more people using Web Link than the modem. How many was hard to say. Scores from several of Tiger’s products went into the same pot."
+              ]
+            },
+            "ru": {
+              "heading": "Кому показать рекорд",
+              "paragraphs": [
+                "С другим комплектом, Tiger Web Link, можно было попасть в число 25 лучших игроков по каждой игре. Кабель тянулся к компьютеру с Windows 95. Судя по обещанию на коробке, на обратном пути с сайта можно было прихватить новых игровых персонажей.",
+                "Брайану Рубашу, который отвечал в Tiger за продвижение в интернете, запомнилось, что Web Link пользовались охотнее, чем модемом. Оценить, насколько охотнее, он затруднялся. В общую таблицу стекались результаты с нескольких устройств Tiger."
+              ]
+            },
+            "es": {
+              "heading": "Un público para tu récord",
+              "paragraphs": [
+                "Otro paquete, Tiger Web Link, te daba la oportunidad de figurar entre los 25 mejores jugadores de cada título. El cable llegaba hasta un PC con Windows 95. Según la caja, del viaje de vuelta podías traerte personajes nuevos para jugar.",
+                "Brian Rubash, responsable de marketing en internet de Tiger, recordaba que Web Link tenía más adeptos que el módem. ¿Cuántos más? Difícil saberlo. Las puntuaciones de varios productos de Tiger se mezclaban en la misma lista."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma plateia para o seu recorde",
+              "paragraphs": [
+                "Com outro kit, o Tiger Web Link, dava para disputar um lugar entre os 25 melhores em cada jogo. O cabo ia até um PC com Windows 95. Segundo a caixa, na volta do passeio pelo site você podia trazer novos personagens para jogar.",
+                "Brian Rubash, responsável pelo marketing da Tiger na internet, lembrava que mais gente usava o Web Link do que o modem. Quanta gente a mais, era difícil dizer. Os resultados de vários produtos da Tiger iam parar na mesma lista."
+              ]
+            },
+            "fr": {
+              "heading": "Un public pour son record",
+              "paragraphs": [
+                "Un autre coffret, Tiger Web Link, permet de briguer une place parmi les 25 meilleurs de chaque jeu. Le câble rejoint un PC sous Windows 95. Au retour de la visite sur le site, on peut repartir avec de nouveaux personnages à incarner, promet la boîte.",
+                "Brian Rubash, responsable du marketing en ligne de Tiger, se souvient que le Web Link avait plus d’adeptes que le modem. Combien de plus ? Difficile à dire. Les scores de plusieurs produits Tiger se retrouvaient pêle-mêle dans le classement."
+              ]
+            },
+            "de": {
+              "heading": "Ein Publikum für den Rekord",
+              "paragraphs": [
+                "Mit einem anderen Paket, dem Tiger Web Link, konnte man sich in jedem Spiel einen Platz unter den besten 25 sichern. Das Kabel führte zu einem PC mit Windows 95. Vom Besuch der Website konnte man laut Verpackung neue Spielfiguren mitbringen.",
+                "Brian Rubash, bei Tiger fürs Onlinemarketing zuständig, erinnerte sich an mehr Nutzer beim Web Link als beim Modem. Wie viel mehr, konnte er kaum sagen. In die Rangliste flossen Ergebnisse von mehreren Tiger-Produkten ein."
+              ]
+            },
+            "ja": {
+              "heading": "記録を見せる相手",
+              "paragraphs": [
+                "別売の Tiger Web Link を使うと、ゲームごとに上位25人のランキング入りを狙えた。ケーブルの先は Windows 95 のパソコンだ。箱のうたい文句によれば、サイトに立ち寄った帰りには新たに使えるキャラクターを連れ帰ることもできた。",
+                "タイガーでウェブマーケティングを担当したブライアン・ルバッシュの記憶では、モデムより Web Link を使う人のほうが多かった。どれほど多かったかはわからない。タイガーの複数の製品から届いた得点が一緒に集計されていたのだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "让人瞧瞧你的高分",
+              "paragraphs": [
+                "另一套配件 Tiger Web Link 能让玩家争夺各款游戏排行榜的前25名。线缆另一头接的是一台装有 Windows 95 的电脑。按盒上的说法，去网站逛一趟，回程还能带上新解锁的游戏角色。",
+                "当年负责老虎电子网络营销的布赖恩·鲁巴什记得，用 Web Link 的人比用调制解调器的多。多多少，他说不准。公司几种产品传来的分数都混在了一起。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              11
+            ],
+            [
+              5,
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The other cartridge",
+              "paragraphs": [
+                "For Frogger, programmer Al Baker and Thomas Fessler devised a tool so they could keep changing the levels without rewriting the code. Years later interviewer Brandon Cobb asked Baker why the frog slowed down when there was a second cartridge in the machine. It was the first Baker had heard of the problem.",
+                "On the smaller Pocket Pro there was only one slot. Where would you find either machine in a shop? Rubash remembered trying to sell a console through the toy aisle, among the board games. Cobb remembered one store that did things differently. His local Kmart had locked the Game.com in a display case with the Game Boy."
+              ]
+            },
+            "ru": {
+              "heading": "Второй картридж",
+              "paragraphs": [
+                "Для Frogger программист Эл Бейкер и Томас Фесслер придумали редактор, чтобы переделывать уровни сколько угодно, не переписывая код. Спустя годы в интервью Брэндон Кобб спросил Бейкера, почему лягушка замедляется, если в соседнее гнездо вставить ещё один картридж. О такой неприятности Бейкер услышал впервые.",
+                "У уменьшенной Pocket Pro осталось одно гнездо. А где в магазине искать саму приставку? Рубаш вспоминал, как Game.com пытались продавать в отделе игрушек, рядом с настольными играми. Кобб вспомнил исключение. У него в ближайшем магазине Kmart приставку заперли в одной витрине с Game Boy."
+              ]
+            },
+            "es": {
+              "heading": "El otro cartucho",
+              "paragraphs": [
+                "Para Frogger, el programador Al Baker y Thomas Fessler idearon un editor que permitía retocar los niveles sin reescribir el código. Años después, Brandon Cobb le preguntó a Baker en una entrevista por qué la rana iba más despacio cuando había otro cartucho en la consola. Era la primera noticia que tenía Baker del problema.",
+                "La Pocket Pro, más pequeña, tenía una sola ranura. ¿Y dónde había que buscar la consola en una tienda? Rubash recordaba los intentos de vender la Game.com en la sección de juguetes, entre los juegos de mesa. Cobb conocía una excepción. En el Kmart de su barrio la tenían bajo llave en la misma vitrina que la Game Boy."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O outro cartucho",
+              "paragraphs": [
+                "Para Frogger, o programador Al Baker e Thomas Fessler criaram um editor que permitia refazer as fases à vontade sem reescrever o código. Anos depois, numa entrevista, Brandon Cobb perguntou a Baker por que o sapo ficava mais lento quando havia outro cartucho no aparelho. Era a primeira vez que Baker ouvia falar disso.",
+                "O Pocket Pro, menor, tinha só uma entrada. E em que seção da loja procurar o aparelho? Rubash se lembrava das tentativas de vender o Game.com entre os jogos de tabuleiro, na seção de brinquedos. Cobb se lembrava de uma exceção. No Kmart do bairro dele, o Game.com ficava trancado na mesma vitrine que o Game Boy."
+              ]
+            },
+            "fr": {
+              "heading": "L’autre cartouche",
+              "paragraphs": [
+                "Pour Frogger, le programmeur Al Baker et Thomas Fessler ont conçu un éditeur qui permettait de remanier les niveaux à volonté sans réécrire le code. Des années plus tard, au cours d’un entretien, Brandon Cobb a demandé à Baker pourquoi la grenouille ralentissait en présence d’une seconde cartouche. C’était la première fois que Baker entendait parler du problème.",
+                "La Pocket Pro, plus petite, n’avait qu’un logement. Et dans quel rayon fallait-il chercher la console ? Rubash se souvient des tentatives de vendre la Game.com au rayon jouets, parmi les jeux de société. Cobb se rappelle une exception. Au Kmart de son quartier, elle était sous clé dans la même vitrine que la Game Boy."
+              ]
+            },
+            "de": {
+              "heading": "Das andere Modul",
+              "paragraphs": [
+                "Für Frogger entwarfen der Programmierer Al Baker und Thomas Fessler einen Editor. So konnten sie an den Levels feilen, ohne den Code umzuschreiben. Jahre später fragte Brandon Cobb im Interview, warum der Frosch langsamer werde, sobald ein zweites Modul im Gerät stecke. Baker hörte zum ersten Mal davon.",
+                "Der kleinere Pocket Pro hatte nur noch einen Modulschacht. Und in welchem Regal sollte man nach dem Gerät suchen? Rubash erinnerte sich an Versuche, den Game.com in der Spielwarenabteilung zwischen den Brettspielen zu verkaufen. Cobb kannte eine Ausnahme. In seiner Kmart-Filiale stand er mit dem Game Boy in einer verschlossenen Vitrine."
+              ]
+            },
+            "ja": {
+              "heading": "もう1本のカートリッジ",
+              "paragraphs": [
+                "プログラマーのアル・ベイカーはトーマス・フェスラーと、コードを書き直さずに『Frogger』の面を何度でも手直しできるエディターを作った。何年もたってから、ブランドン・コブが取材で、もう1本カートリッジを挿すとなぜカエルが遅くなるのかと尋ねた。ベイカーには初耳だった。",
+                "小型版の Pocket Pro では差し込み口が一つになった。そもそも店のどこへ行けば本体を買えたのか。ルバッシュは、玩具売り場でボードゲームと並べて Game.com を売ろうとしたと振り返る。コブは例外を覚えていた。近所の Kmart ではゲームボーイと同じ鍵付きの陳列ケースに入っていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "另一张卡带",
+              "paragraphs": [
+                "程序员阿尔·贝克和托马斯·费斯勒为《Frogger》做了个编辑器，不用重写代码就能反复调整关卡。多年后，布兰登·科布采访贝克，问他为什么插上第二张卡带，青蛙的动作就会慢下来。贝克还是头一回听说这件事。",
+                "小一号的 Pocket Pro 只留下一个卡槽。可去商店哪个货架找这台掌机呢？鲁巴什记得，公司当年试着把 Game.com 摆到玩具区，跟桌游放在一起。科布倒记得一家例外。他家附近的 Kmart 把它和 Game Boy 锁在同一个玻璃柜里。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "playdate",
@@ -6780,9 +7207,20 @@
       "image": "design-concepts/platform-stickers/playdate.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://play.date/",
+        "https://news.play.date/news/now-shipping/",
+        "https://www.famitsu.com/news/202204/19258577.html",
+        "https://help.play.date/games/season/",
+        "https://panic.com/blog/the-story-of-playdate/",
+        "https://teenage.engineering/store/playdate",
+        "https://help.play.date/hardware/manual/",
         "https://sdk.play.date/inside-playdate/",
-        "https://panic.com/blog/playdate/"
+        "https://techcrunch.com/2022/04/18/playdate-review-indie-gaming-handheld/",
+        "https://play.date/games/flipper-lifter/",
+        "https://wired.jp/2019/07/21/keita-takahashi-wattam-crankin/",
+        "https://podcast.play.date/episodes/s01e04/transcript/",
+        "https://play.date/games/crankin/",
+        "https://news.play.date/news/catalog-report-2024/",
+        "https://podcast.play.date/episodes/s01e25/transcript/"
       ],
       "specs": {
         "display": "400 × 240 monochrome LCD",
@@ -6790,38 +7228,484 @@
       },
       "copy": {
         "en": {
-          "headline": "Against the current",
-          "article": "As portable consoles increasingly pursued the power of their living-room counterparts, Panic chose another direction. Released in 2022, the Playdate paired a monochrome screen and a compact body with an unusual rotating crank. Its initial games arrived in a season, gradually introducing owners to new experiments. Rather than competing through specifications, Playdate offered creators a fresh set of constraints. It demonstrated that even in a mature gaming industry, an unfamiliar idea can begin with a single new control."
+          "headline": "Two presents on Monday",
+          "article": "When Panic began shipping its little yellow Playdate on 18 April 2022, it had 24 games lined up for the new owners. They came two at a time. Each player started a twelve-week season when they set up the handheld. Monday was delivery day. A new game arrived on the black-and-white screen wrapped like a present. You had to open it to see what you’d got."
         },
         "ru": {
-          "headline": "Против течения",
-          "article": "Когда портативные приставки вновь стремились приблизиться к мощности домашних консолей, компания Panic выбрала другой путь. Вышедшая в 2022 году Playdate сочетала монохромный экран с необычной вращающейся ручкой и компактным корпусом. Первые игры распространялись сезонами, постепенно открывая владельцам новые эксперименты. Playdate предложила авторам не гонку за техническими характеристиками, а новые творческие ограничения. Она напомнила, что даже в зрелой игровой индустрии совершенно свежая идея может начаться с одной дополнительной ручки."
+          "headline": "Два подарка по понедельникам",
+          "article": "18 апреля 2022 года компания Panic начала рассылать покупателям маленькую жёлтую приставку Playdate. Для неё приготовили 24 игры и выдавали их по две в неделю. У каждого владельца свой двенадцатинедельный сезон начинался при настройке приставки. Днём доставки был понедельник. На чёрно-белом экране появлялась игра в подарочной упаковке. Чтобы узнать, что досталось на этот раз, нужно было развернуть подарок."
         },
         "es": {
-          "headline": "Contra la corriente",
-          "article": "Mientras las portátiles intentaban acercarse a la potencia de las consolas de sobremesa, Panic tomó otro rumbo. Lanzada en 2022, Playdate reunía una pantalla monocroma, una carcasa compacta y una insólita manivela. Sus primeros juegos se distribuyeron a lo largo de una temporada, y los jugadores descubrían poco a poco cada nueva propuesta. En lugar de competir en prestaciones, Playdate invitaba a los creadores a trabajar con otras limitaciones. Incluso en una industria madura, un solo mando inusual podía ser el punto de partida de una idea nueva."
+          "headline": "Dos regalos los lunes",
+          "article": "El 18 de abril de 2022, Panic empezó a enviar sus pequeñas consolas amarillas Playdate. Tenía 24 juegos preparados para sus nuevos dueños y los entregaba de dos en dos. Para cada jugador, la temporada de doce semanas comenzaba al configurar la portátil. El lunes era día de reparto. Cada juego aparecía en la pantalla en blanco y negro envuelto para regalo. Había que abrirlo para ver qué había tocado."
         },
         "pt-BR": {
-          "headline": "Contra a corrente",
-          "article": "Enquanto os portáteis buscavam alcançar a potência dos consoles de mesa, a Panic seguiu outro caminho. Lançado em 2022, o Playdate combinava tela monocromática, corpo compacto e uma manivela pouco comum. Os jogos da primeira temporada chegavam aos poucos, dando aos jogadores tempo para descobrir cada experiência. Em vez de disputar especificações técnicas, o Playdate propunha aos criadores um novo conjunto de limitações. Mesmo em uma indústria madura, bastava um controle diferente para abrir caminho a uma ideia nova."
+          "headline": "Dois presentes na segunda-feira",
+          "article": "Em 18 de abril de 2022, a Panic começou a enviar aos compradores o Playdate, seu pequeno portátil amarelo. Havia 24 jogos à espera dos donos, entregues de dois em dois. A temporada de doze semanas começava para cada um ao configurar o aparelho. Segunda-feira era dia de entrega. O jogo aparecia na tela em preto e branco embrulhado para presente. Só abrindo para descobrir o que tinha vindo."
         },
         "fr": {
-          "headline": "À contre-courant",
-          "article": "À mesure que les consoles portables se rapprochaient de la puissance des consoles de salon, Panic prenait une autre voie. Sortie en 2022, la Playdate associait un écran monochrome et un boîtier compact à une étonnante manivelle. Ses premiers jeux arrivaient au fil d’une saison, laissant aux joueurs le temps de découvrir chaque nouvelle expérience. Plutôt que de rivaliser sur les performances, Panic proposait aux créateurs d’autres contraintes. Même dans une industrie bien établie, une commande inhabituelle pouvait encore faire naître une idée neuve."
+          "headline": "Deux cadeaux le lundi",
+          "article": "Le 18 avril 2022, Panic commence à expédier sa petite console jaune, la Playdate. Pour ses nouveaux propriétaires, 24 jeux sont prêts. Ils arriveront deux par deux. La saison de douze semaines commence pour chacun au moment de configurer sa console. Le lundi, c’est jour de livraison. Chaque jeu apparaît sur l’écran noir et blanc dans du papier cadeau. Pour savoir ce qui vous attend, il faut le déballer."
         },
         "de": {
-          "headline": "Gegen den Strom",
-          "article": "Während tragbare Konsolen ihren Verwandten im Wohnzimmer in der Leistung immer näher kommen wollten, schlug Panic einen anderen Weg ein. Die 2022 erschienene Playdate verband einen monochromen Bildschirm und ein kompaktes Gehäuse mit einer ungewöhnlichen Handkurbel. Die ersten Spiele erschienen nach und nach im Rahmen einer Staffel. So konnten die Spieler jedes Experiment für sich entdecken. Statt um technische Bestwerte zu wetteifern, gab Playdate den Entwicklern neue gestalterische Grenzen. Selbst in einer etablierten Branche konnte ein einziges neues Bedienelement eine ungewohnte Spielidee anstoßen."
+          "headline": "Montags zwei Geschenke",
+          "article": "Als Panic am 18. April 2022 die ersten kleinen gelben Playdates verschickte, standen für die Käufer schon 24 Spiele bereit. Sie kamen paarweise. Die zwölfwöchige Saison begann für jeden mit dem Einrichten des Handhelds. Montag war Liefertag. Jedes neue Spiel erschien in Geschenkpapier verpackt auf dem Schwarz-Weiß-Bildschirm. Wer wissen wollte, was diesmal drin war, musste es auspacken."
         },
         "ja": {
-          "headline": "流れに逆らって",
-          "article": "携帯ゲーム機が据え置き機の性能に近づこうとするなか、Panicは別の道を選んだ。2022年に発売したPlaydateは、小さな本体にモノクロ画面と一風変わった手回しクランクを備えていた。最初のゲームは一つのシーズンを通じて順次配信され、持ち主は新しい試みを一作ずつ味わえた。性能を競う代わりに、作り手に新たな制約を与える。成熟したゲーム業界でも、たった一つの新しい操作方法から今までにない発想が生まれることを、Playdateは示した。"
+          "headline": "月曜日のプレゼントは二つ",
+          "article": "2022年4月18日、Panic は小さな黄色い携帯ゲーム機 Playdate の出荷を始めた。用意したゲームは24本。2本ずつ届く仕組みだ。持ち主が初期設定を済ませたところから、その人の12週間のシーズンが始まる。配達日は月曜日。モノクロの画面にプレゼントの包みが現れる。今度はどんなゲームが入っているか、開けてのお楽しみだ。"
         },
         "zh-CN": {
-          "headline": "逆流而行",
-          "article": "当许多游戏掌机都在追赶客厅主机的性能时，Panic 选择了另一条路。2022 年推出的 Playdate 机身小巧，配有单色屏和一支少见的旋转摇柄。首批游戏按季陆续送达，让玩家逐步体验不同的尝试。Playdate 把一组新的设计限制交给创作者，而没有加入硬件参数的竞赛。即使在已相当成熟的游戏行业里，一种新玩法也可能始于一个陌生的控制装置。"
+          "headline": "星期一有两份礼物",
+          "article": "2022年4月18日，Panic 开始寄出第一批小巧的黄色掌机 Playdate。为新主人准备的24款游戏，每次送来两款。各人完成掌机初始设置时，属于自己的12周游戏季就开始了。星期一是送货的日子。新游戏裹着礼品包装出现在黑白屏幕上。想知道这回拿到了什么，得亲手拆开。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Panic · Playdate is now shipping · 2022-04-18",
+        "ファミ通.com · クランク付き携帯ゲーム機“Playdate”レビュー。尖ったコンセプトが話題を呼んだインディー色の強いゲームハードがついに順次発送開始 · 2022-04-19",
+        "Panic · How do game seasons work?",
+        "Panic · The Story of Playdate · 2021-08-24",
+        "Teenage Engineering · buy playdate",
+        "Panic · Playdate Manual",
+        "Panic · Inside Playdate",
+        "TechCrunch · Review: Playdate is a refreshing and unique gaming handheld, but keep your expectations weird · 2022-04-18",
+        "Panic · Flipper Lifter · 2022-05-09",
+        "WIRED.jp · ゲームには、まだ再現できていない感情がある：「塊魂」「Wattam」を生んだ高橋慶太の頭のなか · 2019-07-21",
+        "Playdate Podcast · Crankin’s Time Travel Adventure · 2022-05-24",
+        "Panic · Crankin’s Time Travel Adventure · 2024-09-11",
+        "Panic · Catalog One-year Anniversary Report · 2024-05-02",
+        "Playdate Podcast · Catalog · 2023-03-14"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The first batch goes out",
+          "A butterfly in Famitsu",
+          "Monday in Season One",
+          "The clock and the yellow disk",
+          "Screen and controls",
+          "Clock in sleep mode",
+          "Reading the crank angle",
+          "Twenty minutes in a lift",
+          "Serenity Forge’s penguins",
+          "Takahashi’s projector",
+          "How Crankin moves",
+          "Crankette is waiting",
+          "Opening the shop",
+          "Frank on clicks and resistance"
+        ],
+        "ru": [
+          "Отправка первой партии",
+          "Бабочка на страницах Famitsu",
+          "Понедельник первого сезона",
+          "Часы и жёлтая дискета",
+          "Экран и управление",
+          "Часы в спящем режиме",
+          "Как узнать угол поворота",
+          "Двадцать минут в лифте",
+          "Пингвины Serenity Forge",
+          "Кинопроектор Такахаси",
+          "Как движется Кранкин",
+          "Кранкетт ждёт",
+          "Открытие магазина",
+          "Фрэнк о щелчках и сопротивлении"
+        ],
+        "es": [
+          "Sale el primer lote",
+          "Una mariposa en Famitsu",
+          "Lunes de la primera temporada",
+          "El reloj y el disquete amarillo",
+          "Pantalla y controles",
+          "El reloj en reposo",
+          "Lectura del ángulo de giro",
+          "Veinte minutos en el ascensor",
+          "Los pingüinos de Serenity Forge",
+          "El proyector de Takahashi",
+          "Cómo se mueve Crankin",
+          "Crankette espera",
+          "Apertura de la tienda",
+          "Frank y los clics de la manivela"
+        ],
+        "pt-BR": [
+          "Envio do primeiro lote",
+          "Uma borboleta na Famitsu",
+          "A segunda-feira da primeira temporada",
+          "O relógio e o disquete amarelo",
+          "Tela e controles",
+          "Relógio em repouso",
+          "Leitura do ângulo da manivela",
+          "Vinte minutos no elevador",
+          "Pinguins da Serenity Forge",
+          "O projetor de Takahashi",
+          "Os movimentos de Crankin",
+          "Crankette está esperando",
+          "Abertura da loja",
+          "Frank e os cliques da manivela"
+        ],
+        "fr": [
+          "Départ du premier lot",
+          "Un papillon dans Famitsu",
+          "Le lundi de la saison 1",
+          "L’horloge et la disquette jaune",
+          "Écran et commandes",
+          "L’horloge en veille",
+          "Lire l’angle de la manivelle",
+          "Vingt minutes en ascenseur",
+          "Les manchots de Serenity Forge",
+          "Le projecteur de Takahashi",
+          "Les mouvements de Crankin",
+          "Crankette attend",
+          "Ouverture de la boutique",
+          "Frank et les cliquetis"
+        ],
+        "de": [
+          "Die erste Lieferung",
+          "Ein Schmetterling in Famitsu",
+          "Montag in der ersten Saison",
+          "Uhr und gelbe Diskette",
+          "Bildschirm und Steuerung",
+          "Uhr im Ruhezustand",
+          "Winkel der Kurbel ablesen",
+          "Zwanzig Minuten im Aufzug",
+          "Pinguine von Serenity Forge",
+          "Takahashis Filmprojektor",
+          "Wie sich Crankin bewegt",
+          "Crankette wartet",
+          "Ladeneröffnung",
+          "Frank über Klicks und Widerstand"
+        ],
+        "ja": [
+          "初回出荷",
+          "ファミ通とチョウの避け方",
+          "シーズン1の月曜日",
+          "時計と黄色いディスクカード",
+          "画面と操作部",
+          "スリープ時の時計",
+          "クランクの角度の読み取り",
+          "エレベーターで20分",
+          "Serenity Forge のペンギン",
+          "高橋慶太が想像した映写機",
+          "クランキンの動き",
+          "待っているクランケット",
+          "ストアの開店",
+          "フランクが語るクリック音と抵抗感"
+        ],
+        "zh-CN": [
+          "首批发货",
+          "《Fami通》里的蝴蝶",
+          "第一季的星期一",
+          "钟与黄色磁碟",
+          "屏幕与按键",
+          "休眠时的钟",
+          "读取摇柄角度",
+          "电梯里的20分钟",
+          "Serenity Forge 的企鹅",
+          "高桥庆太的放映机",
+          "克兰金的动作",
+          "克兰凯特在等候",
+          "商店开张",
+          "弗兰克谈咔嗒声与阻力"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A disk on the desk",
+              "paragraphs": [
+                "Around 2011 the makers of Mac software at Panic were wondering what to send 150 favourite customers for the company’s fifteenth anniversary. Co-founder Cabel Sasser imagined a porcelain clock whose case would chime. While looking at displays he came across a reflective Sharp LCD that reminded him of Nintendo’s Game & Watch.",
+                "Designer Neven Mrgan remembered another piece of Nintendo hardware on Sasser’s desk. A Famicom Disk System disk was square, plastic and just the shade of yellow they wanted. The clock survived too. It appeared when you put the Playdate to sleep."
+              ]
+            },
+            "ru": {
+              "heading": "Дискета на столе",
+              "paragraphs": [
+                "Примерно в 2011 году разработчики программ для Mac из компании Panic задумались, что подарить к её пятнадцатилетию 150 любимым клиентам. Одному из основателей, Кейбелу Сассеру, представлялись часы с боем, у которых звенел бы сам фарфоровый корпус. Перебирая варианты дисплеев, он наткнулся на ЖК-экран Sharp, работающий в отражённом свете. Тот напомнил ему карманные игры Nintendo Game & Watch.",
+                "Дизайнер Невен Мрган вспомнил ещё одну вещицу от Nintendo на столе Сассера. Дискета для Famicom Disk System была квадратной, пластмассовой и как раз того оттенка жёлтого, который им хотелось. Часы тоже уцелели. Они появлялись, когда приставку отправляли спать."
+              ]
+            },
+            "es": {
+              "heading": "Un disquete en la mesa",
+              "paragraphs": [
+                "Hacia 2011, los desarrolladores de aplicaciones para Mac de Panic buscaban un regalo para sus 150 clientes predilectos con motivo del decimoquinto aniversario de la empresa. Cabel Sasser, uno de los fundadores, imaginó un reloj de porcelana cuya propia caja diera las horas. Buscando pantallas se topó con una LCD reflectante de Sharp que le recordó las Game & Watch de Nintendo.",
+                "El diseñador Neven Mrgan recordaba otro objeto de Nintendo en la mesa de Sasser. Un disquete de Famicom Disk System, cuadrado, de plástico y del tono de amarillo que buscaban. El reloj también sobrevivió. Aparecía al poner la Playdate en reposo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um disquete na mesa",
+              "paragraphs": [
+                "Por volta de 2011, a equipe da Panic, que criava programas para Mac, pensava no que dar a 150 clientes especiais pelos quinze anos da empresa. Um dos fundadores, Cabel Sasser, imaginou um relógio de porcelana cuja própria caixa soasse a cada hora. Ao pesquisar telas, encontrou um LCD refletivo da Sharp que o fez lembrar da linha Game & Watch da Nintendo.",
+                "O designer Neven Mrgan se lembrava de outro objeto da Nintendo na mesa de Sasser. Um disquete do Famicom Disk System, quadrado, de plástico e exatamente no tom de amarelo que eles queriam. O relógio também sobreviveu. Aparecia quando o Playdate entrava em repouso."
+              ]
+            },
+            "fr": {
+              "heading": "Une disquette sur le bureau",
+              "paragraphs": [
+                "Vers 2011, chez Panic, on développe des logiciels pour Mac et on cherche quoi offrir à 150 clients de choix pour les quinze ans de la société. Cabel Sasser, l’un des fondateurs, imagine une horloge dont le boîtier en porcelaine sonnerait lui-même les heures. En cherchant des écrans, il tombe sur un LCD réflectif de Sharp qui lui rappelle les Game & Watch de Nintendo.",
+                "Le designer Neven Mrgan se souvient d’un autre objet de Nintendo sur le bureau de Sasser. Une disquette du Famicom Disk System, carrée, en plastique et de la nuance de jaune qu’ils cherchaient. L’horloge a survécu, elle aussi. Elle s’affiche quand on met la Playdate en veille."
+              ]
+            },
+            "de": {
+              "heading": "Eine Diskette auf dem Schreibtisch",
+              "paragraphs": [
+                "Um 2011 überlegte der Mac-Softwarehersteller Panic, was man 150 besonders geschätzten Kunden zum fünfzehnjährigen Firmenjubiläum schicken könnte. Mitgründer Cabel Sasser schwebte eine Uhr vor, deren Porzellangehäuse selbst die Stunden läutete. Auf der Suche nach Displays stieß er auf ein reflektierendes LCD von Sharp, das ihn an Nintendos Game & Watch erinnerte.",
+                "Designer Neven Mrgan erinnerte sich an ein weiteres Stück Nintendo auf Sassers Schreibtisch. Eine Diskette für das Famicom Disk System, quadratisch, aus Kunststoff und genau in dem Gelbton, den sie suchten. Auch die Uhr hat überlebt. Sie erscheint, wenn man die Playdate schlafen schickt."
+              ]
+            },
+            "ja": {
+              "heading": "机の上のディスクカード",
+              "paragraphs": [
+                "2011年ごろ、Mac 用ソフトを手がける Panic は創業15周年にお得意さん150人に何を贈ろうかと考えていた。共同創業者のケイベル・サッサーが思い描いたのは磁器の時計。ケース自体が鳴って時を告げる。ディスプレイを探すうち、任天堂のゲーム＆ウオッチを思わせるシャープの反射型液晶に出会った。",
+                "デザイナーのネヴェン・マーガンの記憶には、サッサーの机の上にあったもう一つの任天堂製品が残っている。ファミコンのディスクシステム用ディスクカードだ。四角いプラスチックの、まさに欲しかったあの黄色。時計もちゃんと生き残った。Playdate をスリープさせると現れる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "桌上的磁碟",
+              "paragraphs": [
+                "2011年前后，开发 Mac 软件的 Panic 正在琢磨，公司成立15周年该送点什么给150位老主顾。联合创始人凯贝尔·萨瑟想过做一座瓷钟，让瓷壳自己发声报时。寻找显示屏时，他碰上了一块夏普的反射式液晶屏，想起了任天堂的 Game & Watch。",
+                "设计师内文·默根还记得萨瑟桌上的另一件任天堂产品。那是一张红白机磁碟系统用的塑料磁碟，方方正正，黄得恰到好处。钟也留了下来。让 Playdate 进入休眠，钟就出现了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              5,
+              7
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Going up",
+              "paragraphs": [
+                "Teenage Engineering proposed several controls, including a spring like a pinball plunger. The one that joined the direction pad and A and B buttons was a folding crank. A game can tell which way it points, with zero degrees straight up. It can even tell when you tuck it away.",
+                "In Serenity Forge’s Flipper Lifter the crank operates a lift for impatient penguins. Devin Coldewey of TechCrunch unwrapped it intending to try the controls for a moment. Twenty minutes later he was still on the first level."
+              ]
+            },
+            "ru": {
+              "heading": "Вам на какой этаж?",
+              "paragraphs": [
+                "Среди предложений дизайнеров Teenage Engineering была пружина, которую оттягиваешь, как при запуске шара в пинболе. В итоге к крестовине и кнопкам A и B добавили складную рукоятку. Игра умеет определять угол её поворота. Ноль градусов соответствует положению строго вверх. Можно узнать даже то, что игрок убрал рукоятку в корпус.",
+                "В игре Flipper Lifter студии Serenity Forge рукоятка управляет лифтом для нетерпеливых пингвинов. Обозреватель TechCrunch Девин Колдуэй развернул этот подарок, чтобы на минутку попробовать управление. Через двадцать минут он всё ещё играл на первом уровне."
+              ]
+            },
+            "es": {
+              "heading": "¿A qué piso va?",
+              "paragraphs": [
+                "Entre los mandos propuestos por Teenage Engineering había un muelle para tirar de él como al lanzar la bola en un pinball. El elegido para acompañar a la cruceta y los botones A y B fue una manivela plegable. El juego puede leer su ángulo de giro. Cero grados es hacia arriba. Hasta sabe cuándo la guardas.",
+                "En Flipper Lifter, de Serenity Forge, la manivela mueve un ascensor para pingüinos impacientes. Devin Coldewey, de TechCrunch, abrió el regalo con la idea de probar un momento el manejo. Veinte minutos después seguía jugando en el primer nivel."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Qual é o seu andar?",
+              "paragraphs": [
+                "Entre os controles sugeridos pela Teenage Engineering havia uma mola para puxar como o lançador de uma mesa de pinball. Quem ganhou lugar ao lado do direcional e dos botões A e B foi uma manivela dobrável. O jogo consegue ler seu ângulo de rotação. Zero grau é para cima. Até dá para saber quando você guarda a manivela.",
+                "Em Flipper Lifter, da Serenity Forge, a manivela comanda um elevador para pinguins impacientes. Devin Coldewey, do TechCrunch, abriu o presente com a intenção de testar o controle por um instante. Vinte minutos depois ainda estava na primeira fase."
+              ]
+            },
+            "fr": {
+              "heading": "Vous montez à quel étage ?",
+              "paragraphs": [
+                "Parmi les commandes proposées par Teenage Engineering figure un ressort à tirer comme le lance-bille d’un flipper. C’est une manivelle escamotable qui rejoint la croix directionnelle et les boutons A et B. Un jeu peut lire son angle de rotation. À zéro degré, elle pointe vers le haut. Il sait même quand on la range.",
+                "Dans Flipper Lifter de Serenity Forge, la manivelle pilote un ascenseur pour manchots impatients. Devin Coldewey, de TechCrunch, déballe le jeu pour essayer les commandes un instant. Vingt minutes plus tard, il joue encore au premier niveau."
+              ]
+            },
+            "de": {
+              "heading": "In welchen Stock?",
+              "paragraphs": [
+                "Unter den Vorschlägen von Teenage Engineering war eine Feder zum Aufziehen wie der Kugelabschuss beim Flipper. Zu Steuerkreuz und den Tasten A und B gesellte sich schließlich eine ausklappbare Kurbel. Ein Spiel kann ihren Winkel ablesen. Null Grad heißt senkrecht nach oben. Es merkt sogar, wenn man die Kurbel einklappt.",
+                "In Flipper Lifter von Serenity Forge bedient die Kurbel einen Aufzug für ungeduldige Pinguine. Devin Coldewey von TechCrunch packte das Spiel aus, um kurz die Steuerung zu probieren. Zwanzig Minuten später spielte er immer noch im ersten Level."
+              ]
+            },
+            "ja": {
+              "heading": "何階ですか",
+              "paragraphs": [
+                "Teenage Engineering の操作方法の案には、ピンボールの球を打ち出すようにバネを引っ張るものもあった。十字キーと A、B ボタンの仲間に選ばれたのは折り畳み式のクランクだ。ゲームは真上を0度として回転角度を読み取れる。収納したかどうかもわかる。",
+                "Serenity Forge の『Flipper Lifter』では、せっかちなペンギンを運ぶエレベーターをクランクで操る。TechCrunch のデビン・コールドウェイは操作をちょっと試すつもりで包みを開けた。20分後、まだ最初のステージで遊んでいた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "您上几楼？",
+              "paragraphs": [
+                "Teenage Engineering 提的几种操控方案里，有一根像弹珠台发射杆那样往后拉的弹簧。最后与方向键、A 键和 B 键搭档的是一支折叠摇柄。游戏能读出摇柄的转角，指向正上方就是零度。连你有没有把摇柄收起来，它都知道。",
+                "在 Serenity Forge 的《Flipper Lifter》里，摇柄控制着一部载满急性子企鹅的电梯。TechCrunch 的德文·科尔德韦拆开礼物，本想试一下手感。20分钟过去了，他还在玩第一关。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              10,
+              11,
+              12
+            ],
+            [
+              2,
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The butterfly keeps going",
+              "paragraphs": [
+                "When Keita Takahashi heard about the crank he pictured an old film projector. What if you ran the film backwards? He decided to make a game that would never need the buttons. In Crankin’s Time Travel Adventure, a robot wakes from a nap to discover he should already be on a date with Crankette.",
+                "Turn the crank and he hurries along, then bends to smell a flower. A butterfly is coming straight for him. Wind back until his nose is in the flower again and wait. You control the robot’s time. The butterfly flies on over his head."
+              ]
+            },
+            "ru": {
+              "heading": "Бабочка летит дальше",
+              "paragraphs": [
+                "Услышав о рукоятке, Кэйта Такахаси представил себе старый кинопроектор. Что, если прокрутить плёнку назад? Он решил сделать игру, в которой кнопки вообще не понадобятся. В Crankin’s Time Travel Adventure робот просыпается после дневного сна и обнаруживает, что ему уже пора быть на свидании с Кранкетт.",
+                "Крутишь рукоятку, и робот спешит вперёд, а по пути нагибается понюхать цветок. Прямо на него летит бабочка. Отмотай назад до того мгновения, когда робот снова уткнётся носом в цветок, и подожди. Тебе подвластно время робота. Бабочка летит дальше, над его головой."
+              ]
+            },
+            "es": {
+              "heading": "La mariposa sigue volando",
+              "paragraphs": [
+                "Al oír hablar de la manivela, Keita Takahashi se imaginó un viejo proyector de cine. ¿Y si pasara la película al revés? Decidió hacer un juego que prescindiera de los botones. En Crankin’s Time Travel Adventure un robot se despierta de la siesta y descubre que ya debería estar en su cita con Crankette.",
+                "Gira la manivela y el robot sale a toda prisa. Por el camino se agacha a oler una flor. Una mariposa vuela hacia él. Rebobina hasta que el robot vuelva a meter la nariz en la flor y espera. Controlas el tiempo del robot. La mariposa sigue su curso por encima de su cabeza."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A borboleta continua voando",
+              "paragraphs": [
+                "Ao ouvir falar da manivela, Keita Takahashi imaginou um projetor de cinema antigo. E se rodasse o filme ao contrário? Resolveu fazer um jogo que dispensasse por completo os botões. Em Crankin’s Time Travel Adventure, um robô acorda de um cochilo e descobre que já devia estar no encontro com Crankette.",
+                "Gire a manivela e o robô sai apressado. No caminho se abaixa para cheirar uma flor. Uma borboleta vem bem na direção dele. Volte a cena até o robô enfiar o nariz na flor de novo e espere. Você controla o tempo do robô. A borboleta segue voando por cima da cabeça dele."
+              ]
+            },
+            "fr": {
+              "heading": "Le papillon poursuit son vol",
+              "paragraphs": [
+                "En entendant parler de la manivelle, Keita Takahashi imagine un vieux projecteur de cinéma. Et si on passait la pellicule à l’envers ? Il décide de se passer entièrement des boutons. Dans Crankin’s Time Travel Adventure, un robot sort de sa sieste et découvre qu’il devrait déjà être à son rendez-vous avec Crankette.",
+                "Tournez la manivelle. Le robot se hâte, puis se penche pour sentir une fleur. Un papillon lui fonce dessus. Rembobinez jusqu’à ce que le robot ait de nouveau le nez dans la fleur et attendez. C’est le temps du robot que vous commandez. Le papillon poursuit son vol au-dessus de sa tête."
+              ]
+            },
+            "de": {
+              "heading": "Der Schmetterling fliegt weiter",
+              "paragraphs": [
+                "Als Keita Takahashi von der Kurbel hörte, stellte er sich einen alten Filmprojektor vor. Was, wenn man den Film rückwärts laufen ließe? Er nahm sich vor, ein Spiel ganz ohne Tasten zu machen. In Crankin’s Time Travel Adventure erwacht ein Roboter aus einem Nickerchen. Er müsste längst bei seiner Verabredung mit Crankette sein.",
+                "Dreh an der Kurbel. Der Roboter eilt los und bückt sich unterwegs, um an einer Blume zu schnuppern. Ein Schmetterling fliegt direkt auf ihn zu. Spul zurück, bis der Roboter die Nase wieder in der Blüte hat, und warte. Du bestimmst die Zeit des Roboters. Der Schmetterling fliegt weiter, über seinen Kopf hinweg."
+              ]
+            },
+            "ja": {
+              "heading": "チョウは飛び続ける",
+              "paragraphs": [
+                "クランクの話を聞いた高橋慶太が想像したのは昔の映画館の映写機だった。逆に回せば映画も逆再生できるのでは。ボタンは一切使わないと決めた。『Crankin’s Time Travel Adventure』でロボットが昼寝から目覚めると、もうクランケットとのデートの時間だ。",
+                "クランクを回すと、急いで出かけたロボットが道端の花の香りをかごうとかがむ。正面からチョウが飛んでくる。もう一度ロボットの鼻が花に近づくまで巻き戻して待つ。こちらが操れるのはロボットの時間だ。チョウはそのまま頭上を飛んでいく。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "蝴蝶接着飞",
+              "paragraphs": [
+                "听到摇柄的点子，高桥庆太想起了老式电影放映机。要是把胶片倒着放呢？他决定做一款完全用不着按键的游戏。在《Crankin’s Time Travel Adventure》里，机器人午睡醒来，发现已经到了和克兰凯特约会的时间。",
+                "转动摇柄，机器人匆匆出门，路上弯下腰去闻一朵花。一只蝴蝶正朝他飞来。往回摇，等他的鼻子重新埋进花里就停住。你能控制的是机器人的时间。蝴蝶照旧往前飞，从他头顶掠过。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              13,
+              14
+            ],
+            [
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A little resistance at the till",
+              "paragraphs": [
+                "On 7 March 2023 Panic opened Catalog, an on-device shop with 16 titles. You could confirm a purchase with the buttons or turn the crank. Panic co-founder Steven Frank wanted to give anyone idly playing with the purchase meter time to reconsider.",
+                "In his prototype the bar filled up as you turned. Near the end it took more effort to make it move. The clicks grew further apart. The crank seemed to be getting stiffer. Nothing inside it had changed."
+              ]
+            },
+            "ru": {
+              "heading": "Сопротивление на кассе",
+              "paragraphs": [
+                "7 марта 2023 года Panic открыла прямо на приставке магазин Catalog. На полках было 16 игр. Подтвердить покупку можно было кнопками или вращением рукоятки. Сооснователь Panic Стивен Фрэнк хотел дать время одуматься тому, кто крутит ручку просто ради забавы.",
+                "В его прототипе по мере вращения заполнялась полоска на экране. К концу приходилось крутить усерднее. Щелчки раздавались всё реже. Казалось, рукоятка поддаётся всё туже. В самом механизме при этом ничего не менялось."
+              ]
+            },
+            "es": {
+              "heading": "Un poco de resistencia al pagar",
+              "paragraphs": [
+                "El 7 de marzo de 2023, Panic abrió Catalog, una tienda en la propia consola con 16 títulos. Se podía confirmar la compra con los botones o girando la manivela. Steven Frank, cofundador de Panic, quería dar tiempo a arrepentirse a quien jugara con el indicador de compra por pura curiosidad.",
+                "En su prototipo la barra se llenaba al girar. Hacia el final costaba cada vez más hacerla avanzar. Los clics se iban espaciando. Parecía que la manivela se endurecía. Nada había cambiado en el mecanismo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma resistência na hora de pagar",
+              "paragraphs": [
+                "Em 7 de março de 2023, a Panic abriu no próprio aparelho a loja Catalog, com 16 títulos. Dava para confirmar a compra com os botões ou girando a manivela. Steven Frank, cofundador da Panic, queria dar tempo para quem estivesse só brincando com o indicador de compra pensar melhor.",
+                "No protótipo dele, a barra ia se enchendo a cada volta. Perto do fim, era preciso girar com mais empenho. Os cliques ficavam cada vez mais espaçados. A manivela parecia ficar mais dura. Nada havia mudado no mecanismo."
+              ]
+            },
+            "fr": {
+              "heading": "Une résistance à la caisse",
+              "paragraphs": [
+                "Le 7 mars 2023, Panic ouvre Catalog, une boutique de 16 titres sur la console. On peut confirmer l’achat avec les boutons ou à la manivelle. Steven Frank, cofondateur de Panic, veut laisser à qui s’amuse avec la jauge d’achat le temps de se raviser.",
+                "Dans son prototype, la barre se remplit à mesure qu’on tourne. Vers la fin, il faut redoubler d’efforts pour la faire avancer. Les cliquetis s’espacent. La manivelle semble de plus en plus dure à tourner. Rien n’a changé dans le mécanisme."
+              ]
+            },
+            "de": {
+              "heading": "Widerstand an der Kasse",
+              "paragraphs": [
+                "Am 7. März 2023 eröffnete Panic auf dem Gerät den Laden Catalog mit 16 Titeln. Den Kauf konnte man per Tastendruck oder mit der Kurbel bestätigen. Panic-Mitgründer Steven Frank wollte allen, die nur mit der Kaufanzeige herumspielten, Zeit zum Innehalten lassen.",
+                "In seinem Prototyp füllte sich beim Kurbeln ein Balken. Gegen Ende kostete es mehr Mühe, ihn weiterzubewegen. Die Abstände zwischen den Klicks wurden länger. Die Kurbel schien immer schwergängiger zu werden. An der Mechanik hatte sich nichts geändert."
+              ]
+            },
+            "ja": {
+              "heading": "レジで感じる手応え",
+              "paragraphs": [
+                "2023年3月7日、本体からゲームを買えるストア Catalog が16本をそろえて開店した。購入の確定はボタンでもクランクでもできた。Panic の共同創業者スティーブン・フランクは、面白半分に購入ゲージを動かしている人が思いとどまれるようにしたかった。",
+                "試作品では回すとゲージが伸びる。終わりに近づくと、それまでより頑張って回さないと伸びない。カチカチという音の間隔も開いていく。だんだんクランクが重くなったように感じる。中の機構は何も変わっていない。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "结账时的阻力",
+              "paragraphs": [
+                "2023年3月7日，Panic 在掌机上开了家叫 Catalog 的商店，首批有16款游戏。确认购买可以按键，也可以转摇柄。联合创始人史蒂文·弗兰克想给那些只顾着拨动购买进度条玩的人留点反悔的时间。",
+                "在他做的原型里，摇柄一转，进度条就往前走。快到尽头时，得更卖力地摇才能让它前进，咔嗒声的间隔也越来越长。摇柄似乎越来越沉。里面的机械结构却没有丝毫变化。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "vsmile",

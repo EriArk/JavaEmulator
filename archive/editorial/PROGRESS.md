@@ -105,3 +105,7 @@ Give the Bold and Z10 separate accounts, from a BrickBreaker paddle to the launc
 ## 2026-12-20 · 10:49 UTC · Sources for the guide’s own stories
 
 At 304e1c93, 60 of 90 exhibits had 288 sections and 730 reference entries. All 12 maker devices now have compact readings, longer accounts and source topics in ten languages. Checked lengths in the maker group (47–65 words for Russian labels, 296–469 for the chapters). Added a separate route source option, tied to explicit citations only. Six tests passed including missing attribution, unused extra evidence, stage-specific topic labels and isolation of the following stop. A pinned import for 304e1c93 matched all 90 records including unrevised texts. Shared digest 2b8aa6c36bdc3ab9ef60798d58f44ecd1405da23e216df8953249519bc0b4d73. Arabic and Hebrew coverage is currently 60 exhibits and one tour each. Source and staging only.
+
+## 2026-12-20 · 10:56 UTC · Danger, Tiger, Panic and Jolla
+
+A beat sent by email, two siblings waiting for a turn at Wheel of Fortune, the pace of a crank and a call planned in the Helsinki queue. These four records pair contemporary coverage with hardware and developer accounts. The Playdate article separates the 2022 season from later offers. Validated in ten languages at source, pending publication.

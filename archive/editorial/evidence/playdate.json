@@ -1,0 +1,214 @@
+{
+  "id": "playdate",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://news.play.date/news/now-shipping/",
+      "type": "primary",
+      "language": "en",
+      "date": "2022-04-18",
+      "by": "Panic",
+      "title": "Playdate is now shipping",
+      "locator": "Group One",
+      "supports": "Start of the first shipments, separate from preorders.",
+      "passages": [
+        "card",
+        "facts"
+      ]
+    },
+    {
+      "url": "https://www.famitsu.com/news/202204/19258577.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2022-04-19",
+      "by": "ミル☆吉村 / ファミ通.com",
+      "title": "クランク付き携帯ゲーム機“Playdate”レビュー。尖ったコンセプトが話題を呼んだインディー色の強いゲームハードがついに順次発送開始",
+      "locator": "操作系、ディスプレイ、シーズン1、高橋慶太氏の新作",
+      "supports": "Controls, light and resolution, two weekly titles on registration, gift wrapping, flower and butterfly in the game.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://help.play.date/games/season/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Panic",
+      "title": "How do game seasons work?",
+      "locator": "Season One schedule and questions",
+      "supports": "Original included season, Monday, two titles per week over twelve weeks, purchases before December 2026 distinguished.",
+      "passages": [
+        "card"
+      ]
+    },
+    {
+      "url": "https://panic.com/blog/the-story-of-playdate/",
+      "type": "interview",
+      "language": "en",
+      "date": "2021-08-24",
+      "by": "Christa Mrgan / Panic",
+      "title": "The Story of Playdate",
+      "locator": "Opening email, Game & Watch concept, Little. Yellow. Different",
+      "supports": "Customer gift, 15th anniversary, clock, Sharp, Teenage Engineering input proposals and Famicom disk colour.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://teenage.engineering/store/playdate",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Teenage Engineering",
+      "title": "buy playdate",
+      "locator": "Details and opening description",
+      "supports": "Co-design, reflective Memory LCD, 400 by 240, direction pad, two buttons, folding crank. Current game bundle differs.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://help.play.date/hardware/manual/",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Panic",
+      "title": "Playdate Manual",
+      "locator": "Tips and Sleep Mode",
+      "supports": "Crank operation, charging, lock screen clock.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://sdk.play.date/inside-playdate/",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Panic",
+      "title": "Inside Playdate",
+      "locator": "playdate.getCrankPosition() and playdate.isCrankDocked()",
+      "supports": "The upright crank gives zero degrees, reading position versus detecting a stowed crank.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://techcrunch.com/2022/04/18/playdate-review-indie-gaming-handheld/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2022-04-18",
+      "by": "Devin Coldewey / TechCrunch",
+      "title": "Review: Playdate is a refreshing and unique gaming handheld, but keep your expectations weird",
+      "locator": "But is it fun?",
+      "supports": "Penguin lift, first-level duration and unwrapping, accelerated review schedule.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://play.date/games/flipper-lifter/",
+      "type": "developer",
+      "language": "en",
+      "date": "2022-05-09",
+      "by": "Serenity Forge / Panic",
+      "title": "Flipper Lifter",
+      "locator": "Credits and description",
+      "supports": "Serenity Forge, penguin transport by crank. Date of game page, not an availability claim.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://wired.jp/2019/07/21/keita-takahashi-wattam-crankin/",
+      "type": "interview",
+      "language": "ja",
+      "date": "2019-07-21",
+      "by": "Asuka Kawanabe / WIRED.jp",
+      "title": "ゲームには、まだ再現できていない感情がある：「塊魂」「Wattam」を生んだ高橋慶太の頭のなか",
+      "locator": "クランクの話を聞いて",
+      "supports": "Keita Takahashi on working before seeing the device, imagined projector in reverse and crank-only challenge.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://podcast.play.date/episodes/s01e04/transcript/",
+      "type": "interview",
+      "language": "en",
+      "date": "2022-05-24",
+      "by": "Christa Mrgan / Playdate Podcast",
+      "title": "Crankin’s Time Travel Adventure",
+      "locator": "Episode 4, opening and Ryan Mohler on animation",
+      "supports": "Crankin, Crankette, time model, independent obstacles and rendering 3D figures as a sequence of flat images.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://play.date/games/crankin/",
+      "type": "developer",
+      "language": "en",
+      "date": "2024-09-11",
+      "by": "uvula / Panic",
+      "title": "Crankin’s Time Travel Adventure",
+      "locator": "Game page, update and credits",
+      "supports": "Title, nap at the appointed hour, controls and credits including Matthew Grimm and Shaun Inman. Last update date.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://news.play.date/news/catalog-report-2024/",
+      "type": "primary",
+      "language": "en",
+      "date": "2024-05-02",
+      "by": "Panic",
+      "title": "Catalog One-year Anniversary Report",
+      "locator": "Opening account",
+      "supports": "Store launch date and initial 16 titles. Confirmation of first hardware shipments.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://podcast.play.date/episodes/s01e25/transcript/",
+      "type": "interview",
+      "language": "en",
+      "date": "2023-03-14",
+      "by": "Christa Mrgan / Playdate Podcast",
+      "title": "Catalog",
+      "locator": "Episode 25, Steven Frank on Crank to Buy",
+      "supports": "Frank’s prototype, button alternative, easing off, artificial resistance, click spacing and Wade Cosgrove’s final work.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The shipment date marks dispatch of the first group. Review units had accelerated schedules or early access. The weekly 24-game offer here is the 2022 bundle. Panic now lists a different season with new devices. The anniversary discussion is dated approximately by its authors. The disk is Neven Mrgan’s recollection of a colour influence.",
+    "The game page gives Crankin's wake-up at the appointed time. Podcast narration describes the following minute. Exact clock reading omitted. The shop effect is Frank’s account of his prototype and is not attributed to the hardware. No promise of present store terms."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
