@@ -245,3 +245,7 @@ Applied the final 24 comparison reports. Checked 10 and 50 KB for the N503i, the
 ## 2026-12-20 · 13:40 UTC · A route back to the same stop
 
 Checked the 36 routes and 45 editions against their evidence in [the comparison log](route-game-review.tsv). Corrected the July wording for KTF, obstacle count in MoonVault and relative crank movement in TideLock. Exported 127 reading files (4,370,217 bytes) for the catalogue before pinning their download URLs. The new game copy is still staged for signing. No public APK release.
+
+## 2026-12-20 · 13:41 UTC · Catalogue 25 staged for delivery
+
+At 6227c261 all 127 HTTPS downloads matched the new APK index. The signature validates against the embedded public key. The 45 translated game records preserve all package and licensing fields. Eight compiler, two coverage and two endpoint tests passed. The previous signed feed is still live.

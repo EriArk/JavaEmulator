@@ -64,6 +64,14 @@ two separate Playdate reference lists and return path passed in Russian
 on a narrow phone, Japanese on a square and German in landscape.
 These are test results for the new reader with catalogue 24.
 
+The [ten-language comparison](archive/editorial/route-game-review.tsv)
+covers every tour and game description. Catalogue 25 includes 45 revised
+game cards, 90 exhibit files, 36 tours and the Playdate note. The 127
+downloads from 6227c261 matched the exact package index, and signature
+verification and the two service endpoint tests passed. Game downloads,
+licences, APK records and system packages retain their previous identifiers,
+URLs and checksums. The catalogue is staged at this checkpoint.
+
 ## 2026-12-19 — Save controls from the editor
 
 **[1.0.0 RC 10](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.10) (build 353).** A game’s layout can be saved from its
