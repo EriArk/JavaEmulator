@@ -5,60 +5,72 @@ Editorial manuscript • 2026-12-11 • EN/RU canonical copy. See ../README.md f
 ## 19 — Меньше пикселей — больше фантазии / Fewer pixels, more imagination
 **Route:** microvision → gameking → pewpew → thumby → arduboy → playdate
 
-### 1. microvision — 256 точек для целого мира / 256 dots for an entire world
-На экране Microvision всего 16 × 16 точек. В такой сетке нельзя нарисовать подробный пейзаж, зато можно показать мяч, препятствие и направление. Игроку требуется не фотография события, а понятный знак.
-Microvision's display has just 16 × 16 dots. Such a grid cannot show a detailed landscape, but it can show a ball, an obstacle and direction. A player needs a readable sign, not a photograph of an event.
+### 1. microvision — Который из них я? / Which square am I?
+Дайте глазам секунду привыкнуть к экрану Microvision. В игре Cosmic Hunter мигающий чёрный квадрат — это вы. Тот, что быстро носится по полю, — ваша добыча. А двадцать два неподвижных квадрата — преграды. Поймали зверя? Взгляните на преграды ещё раз. Одна из них пустилась наутёк.
+Give the Microvision display a moment. In Cosmic Hunter the black square that blinks is you. The one rushing about is your prey. The twenty-two that stay put are obstacles. Catch the creature and watch the obstacles again. One of them has just made a run for it.
+**Evidence:** microvision:13
 
-### 2. gameking — Фигура важнее деталей / Shapes matter more than details
-GameKing показывает, как крупный контрастный силуэт заменяет множество деталей. Если игрок должен мгновенно отличить героя от врага, лишний пиксель иногда только мешает. Это урок визуальной ясности, полезный и на больших экранах.
-GameKing shows how a large, contrasting silhouette can replace abundant detail. If the player must instantly tell hero from enemy, an extra pixel can sometimes get in the way. This lesson in visual clarity also applies to large displays.
+### 2. gameking — Взлётная полоса из точек / Landing on a strip of dots
+На экране GameKing 48 точек в ширину и 32 в высоту. Во встроенной игре с названием «2003» присмотритесь к самым маленьким самолётам. Их легко сбить. По крупным реактивным придётся стрелять подольше. А вот палубе авианосца вы обрадуетесь. Там можно заправиться.
+The GameKing has 48 dots across and 32 down. In its built-in game called 2003, look for the smallest aircraft. Those go down easily. The big jets take much longer to bring down. And when the deck of an aircraft carrier comes into view, it’s a welcome sight. That’s where you refuel.
+**Evidence:** gameking:6 gameking:1
 
-### 3. pewpew — Восемь на восемь / Eight by eight
-В PewPew игровое поле умещается в матрицу 8 × 8. Здесь одна светящаяся точка уже занимает заметную часть мира. Змейка или лабиринт читаются как система правил, а не как сложная иллюстрация.
-On PewPew a game field fits inside an 8 × 8 matrix. One illuminated dot occupies a significant part of the world. A snake or maze reads as a system of rules rather than an elaborate illustration.
+### 3. pewpew — Три огонька / Three lights to follow
+Теперь у нас восемь рядов по восемь огоньков. В игре Snake Радомира Доперальского на PewPew Lite голова змейки светится одним цветом, яблоко — другим. Съешьте яблоко и следите за клеткой, которую только что покинули. Она загорится третьим цветом. У змейки вырос первый кусочек хвоста.
+Now we have just eight rows of eight lights. On a PewPew Lite, the head of the snake in Radomir Dopieralski’s Snake is one colour, the apple another. Eat the apple and keep an eye on the square you’re leaving. It takes on a third colour. Your snake has grown its first bit of tail.
 **Play:** pypewpew/game-snake, if a matching authorized copy is available.
+**Evidence:** pewpew:2 pewpew:12
 
-### 4. thumby — Карман в кармане / A pocket inside a pocket
-Оригинальная Thumby имеет монохромный экран 72 × 40 и миниатюрные кнопки. У автора мало места даже для надписей. Поэтому понятные движения и короткие циклы игры становятся особенно важны.
-The original Thumby has a 72 × 40 monochrome display and miniature buttons. An author has little space even for labels. Readable motion and short game loops become particularly important.
+### 4. thumby — Как червячку найти обед? / How does a worm find lunch?
+На первой Thumby цвета исчезли. В Tiny Annelid Мейсон Уотмо нарисовал червячка цепочкой пустых квадратиков. Еда — закрашенный квадрат. Следите за ним. На полсекунды он сжимается до четырёх точек в центре. Ещё на полсекунды заполняет клетку целиком.
+On the first Thumby we’ve lost the colours. Mason Watmough drew the worm in Tiny Annelid as a string of hollow squares. Its food is a solid one. Keep watching. For half a second it shrinks to four little dots in the centre. For the next half second it fills the whole square.
+**Evidence:** thumby:7
 
-### 5. arduboy — Художник с одним цветом / An artist with one colour
-Arduboy даёт больше пространства, но сохраняет монохромную эстетику. Анимация, отрицательное пространство и расположение объектов помогают передать настроение. Ограниченная палитра превращается в осознанный стиль.
-Arduboy gives authors more room while retaining a monochrome aesthetic. Animation, negative space and object placement can convey atmosphere. A restricted palette becomes a deliberate style.
+### 5. arduboy — Шесть рисунков кошки / Six drawings of a cat
+В 2019 году программист под ником Fieel учил белую кошку ходить по экрану Arduboy. Кошка на рисунках ShepardSkin занимала по высоте половину экрана. В этом прототипе легко разглядеть её походку. Каждые двенадцать кадров кошка меняет позу и сдвигается на точку влево. После шестого рисунка в ход опять идёт первый.
+In 2019 a programmer called Fieel was trying to get a white cat to walk across an Arduboy. The cat, drawn by ShepardSkin, took up half the height of the screen. The prototype gives us a slow look at its walk. Every twelve frames the cat changes pose and moves one dot to the left. After the sixth drawing we’re back at the first.
 **Play:** a locally available Arduboy game; compare silhouette readability with Thumby.
+**Evidence:** tour-19:1 tour-19:2 arduboy:8
 
-### 6. playdate — Не обязательно добавлять цвет / Colour is not obligatory
-Playdate использует чёткий монохромный экран уже в эпоху мощных цветных устройств. Здесь ограничение выбрано, а не навязано прошлым. Игровая графика — это способ передать информацию и эмоции, а не только число цветов.
-Playdate uses a crisp monochrome display in an age of powerful colour devices. Here the constraint is chosen rather than imposed by the past. Game graphics communicate information and emotion, not merely a number of colours.
+### 6. playdate — Целый лист носов / A sheet full of noses
+В игре Mars After Midnight для Playdate вы встречаете посетителей центра помощи марсианам. Откуда столько разных лиц? В 2021 году Лукас Поуп показал свои первые опыты. Он рисовал носы, глаза и рты на бумаге в бледно-голубую клетку. После сканирования программа убирала разлиновку, выстраивала черты лица рядами и даже умела растянуть рот в улыбке.
+In Mars After Midnight for Playdate, you check the visitors at a Martian support centre. Where did all those faces come from? In 2021 Lucas Pope showed his first experiments. He drew noses, eyes and mouths on paper with a pale blue grid. His program wiped the grid away after scanning, assembled the features in rows and could even bend a mouth into a smile.
+**Evidence:** tour-19:3 tour-19:4
 
 ## 20 — Магия нескольких килобайт / The magic of a few kilobytes
 **Route:** microvision → java-me → psion3 → brick → arduboy → pewpew
 
-### 1. microvision — Программа внутри картриджа / A program inside the cartridge
-В Microvision каждый игровой модуль содержал вычислительную часть и программу. Ограниченный объём памяти определял количество правил и состояний. Автору приходилось думать о том, что можно повторно использовать.
-In Microvision each game module contained its computing element and program. Limited memory shaped the number of rules and states. The author had to think about what could be reused.
+### 1. microvision — Два ответа на один вопрос / Two sizes for one game
+Сколько места занимала игра Connect Four для Microvision? Тут даже номер картриджа не поможет. В 1979 году под номером 4971 у Milton Bradley вышли две версии. У каждой внутри свой процессор. В каталоге MAME программа для Intel 8021 занимает 1024 байта. Для Texas Instruments TMS1100 — вдвое больше.
+How big was Connect Four on the Microvision? Even the number on the cartridge won’t settle it. In 1979 Milton Bradley used 4971 for two versions. Each carried its own processor. In the MAME catalogue the program for the Intel 8021 takes up 1,024 bytes. The one for the Texas Instruments TMS1100 takes twice as much.
+**Evidence:** microvision:9 microvision:10
 
-### 2. java-me — Загрузка тоже стоила ресурсов / Downloading also cost resources
-Небольшой JAR был важен не только из-за памяти телефона. В эпоху медленных соединений размер влиял на время загрузки и иногда на её стоимость. Один хорошо упакованный набор изображений мог служить десяткам сцен.
-A small JAR mattered for more than the phone's memory. In an era of slow connections, size affected download time and sometimes cost. One well-packed set of graphics could serve dozens of scenes.
+### 2. java-me — Значок тяжелее восьмидесяти головоломок / An icon bigger than eighty puzzles
+Откроем файл JAR с игрой Джона Вуделла Sudoku J2ME версии 0.1. Размер загрузки — 40 166 байт. Как думаете, что занимает больше места, сами головоломки или значок? Распакуем и посчитаем. Четыре текстовых файла с восемьюдесятью судоку вместе занимают 6560 байт. А картинка со стороной всего в сорок точек — 10 973.
+Let’s open the JAR file for John Woodell’s Sudoku J2ME 0.1. The download is 40,166 bytes. Which takes up more space inside, the puzzles or the icon? Take them out and measure. The four text files with eighty puzzles together weigh in at 6,560 bytes. The little picture, forty dots on a side, takes 10,973.
 **Play:** inspect the actual file size of a locally imported Java ME game; play long enough to see reused tiles or sprites.
+**Evidence:** tour-20:1 tour-20:2 java-me:9
 
-### 3. psion3 — Правила вместо огромных ресурсов / Rules instead of enormous assets
-На Psion игры могли строиться вокруг текста, чисел и небольших изображений. Описать комнату словами или собрать лабиринт из простых элементов дешевле, чем хранить уникальную картинку каждого места.
-On Psion games could be built around text, numbers and small graphics. Describing a room in words or constructing a maze from simple elements costs less storage than keeping a unique picture of every place.
+### 3. psion3 — Как сохранить двенадцать городов / Saving twelve cities
+В игре Barbarians Дамиана Уокера нужно оборонять двенадцать городов и платить жалованье солдатам. Сколько места для этого отвести на Psion Series 3? Около 32 КБ под файлы игры и ещё столько же оперативной памяти на время партии. Чтобы вернуться к своей империи завтра, хватит сохранения размером примерно в полкилобайта.
+In Damian Walker’s Barbarians you have twelve cities to defend and armies to pay. Where does all that fit on a Psion Series 3? About 32 KB for the game files, another 32 KB of working memory while you play. And the file that will let you come back to your empire tomorrow? About half a kilobyte.
+**Evidence:** psion3:8 psion3:9
 
-### 4. brick — Один движок, множество вариантов / One engine, many variations
-Brick Game наглядно показывает, как один экран и несколько правил дают множество режимов. Изменить скорость, набор фигур или условия проигрыша иногда достаточно, чтобы игра ощущалась иначе. Это экономия не только памяти, но и сложности.
-Brick Game illustrates how one display and a few rules can produce many modes. Changing speed, shapes or losing conditions can make a game feel different. This saves complexity as well as memory.
+### 4. brick — Откуда такой большой файл? / The biggest file of the three
+Загадка из каталога MAME для этой модели Brick Game. Программа занимает 4096 байт, музыка — ещё 640. На что же понадобилось 160 500 байт? Присмотритесь к контурам клеток. В большом файле хранится рисунок, который понадобился для воспроизведения экрана на компьютере. У самой игрушки экран уже был.
+Here’s a puzzle from the MAME catalogue for this Brick Game. The program occupies 4,096 bytes and the music another 640. What could possibly need 160,500 bytes? Look at the outlines of the little cells. That big file is the drawing used to reproduce the display on a computer. The toy already had a screen.
+**Evidence:** brick:3 brick:4 brick:9
 
-### 5. arduboy — Считать каждый байт / Counting every byte
-На небольших микроконтроллерах Arduboy приходится учитывать объём программы и рабочей памяти. Графику можно хранить компактно, а повторяющиеся действия описывать общими функциями. Изобретательность становится частью инженерии.
-On Arduboy's small microcontrollers, program size and working memory matter. Graphics can be stored compactly and recurring actions described by shared functions. Ingenuity becomes part of the engineering.
+### 5. arduboy — Почём один поворот / The price of a turn
+Мэтту Гриру нужно было уместить приключенческую игру Ardynia для Arduboy в 28 672 байта. Чтобы показать вращение бумеранга, требовалось четыре рисунка. Грир оставил один. Остальные процессор получал, отражая картинку по горизонтали, по вертикали или по обеим осям сразу. На рисунках сэкономили 48 байт. Зато при каждом броске процессору прибавлялось работы.
+Matt Greer had 28,672 bytes to fit his adventure Ardynia on an Arduboy. A spinning boomerang took four drawings. Greer kept just one and let the processor flip it horizontally, vertically or both. That saved 48 bytes of pictures. The processor had a little more work to do every time the boomerang flew.
 **Play:** an authorized Arduboy title; inspect its actual package size separately from device ROM/RAM capacities.
+**Evidence:** tour-20:3
 
-### 6. pewpew — Сколько игры нужно человеку? / How much game does a person need?
-В PewPew крошечная сцена может генерироваться из нескольких координат и правил. Задайте себе вопрос: что создаёт удовольствие — объём файла или то, как действия меняют мир? История маленьких игр помогает разделить эти вещи.
-On PewPew a tiny scene can be generated from a few coordinates and rules. Ask yourself what creates enjoyment: file size, or the way actions change a world? The history of small games helps separate those things.
+### 6. pewpew — Карта подождёт / The map can wait
+18 октября 2017 года Радомир Доперальский перенёс игру с компьютера на настоящую PewPew. Герой, крошечная точка, бегал по карте, а та прокручивалась следом. У приставки закончилась память. Программист переделал устройство игровых объектов. Заранее отвёл в каждом строго определённое число ячеек для данных. На следующий день игра заработала. Затею подгружать карту по частям можно было пока отложить.
+On 18 October 2017, Radomir Dopieralski tried moving a game from his computer to a real PewPew. His hero was a dot on a scrolling map. The handheld ran out of memory. He changed how the program organised its objects, giving each a fixed set of places to store its data. The next day he had the game running. His plan to load the map a little at a time could wait.
+**Evidence:** pewpew:8 pewpew:9 pewpew:10
 
 ## 21 — Третье измерение в кармане / A third dimension in your pocket
 **Route:** mophun → java-me → brew → n-gage → symbian → iphone-os

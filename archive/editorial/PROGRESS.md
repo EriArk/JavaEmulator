@@ -121,3 +121,7 @@ Two Chinese dictionaries, V.Smile Cyber Pocket, Firefox OS and Windows Phone 7 a
 ## 2026-12-20 · 11:17 UTC · Two generations on the same shelf
 
 The fx-9860GII shown here now carries its 2009 date, with the first fx-9860G in 2005 and an early game from 2007 treated separately. Records for Leapster, Nokia 8110 4G and Zeebo include accounts of play and purchase in the relevant markets. The published identifiers and image licences are preserved. Ten-language source check, no deployment yet.
+
+## 2026-12-20 · 11:20 UTC · Where a dot goes and what a byte buys
+
+Two walks, twelve stops. Milton Bradley’s instructions, an unfinished virtual cat and Pope’s prototype point to the details that give movement away. For the next walk the numbered Sudoku J2ME 0.1 package was verified by hash and its 80 distinct puzzle lines counted before comparing the icon. The memory figures for Connect Four, Barbarians, Brick Game and Ardynia are scoped to their editions. Ten languages checked in source.

@@ -1,0 +1,153 @@
+{
+  "id": "tour-19",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "19-01": {
+      "sources": [
+        "microvision:13"
+      ],
+      "supports": "Milton Bradley's US instructions, page 3. Blinking hunter, moving quarry and 22 stationary barriers, one of which starts moving after a capture."
+    },
+    "19-02": {
+      "sources": [
+        "gameking:6",
+        "gameking:1"
+      ],
+      "supports": "The Chinese museum’s GM-218 measurements. Obsolete Worlds distinguishes small and large aircraft in the built-in shooter 2003 and identifies the carrier as a refuelling stop."
+    },
+    "19-03": {
+      "sources": [
+        "pewpew:2",
+        "pewpew:12"
+      ],
+      "supports": "Explicitly limited to the two-colour Lite hardware with three lit states. In snake.py the apple is 2 and the head 3. After growing, the penultimate pixel is set to 1."
+    },
+    "19-04": {
+      "sources": [
+        "thumby:7"
+      ],
+      "supports": "Watmough’s lesson. Each segment has only an outline. Food is filled and alternates between a four-by-four and a centred two-by-two shape using a 500 ms phase."
+    },
+    "19-05": {
+      "sources": [
+        "tour-19:1",
+        "tour-19:2",
+        "arduboy:8"
+      ],
+      "supports": "The developer credits ShepardSkin. The 32-pixel drawing occupies half a 64-row screen. The walking animation in the stored prototype cycles six poses."
+    },
+    "19-06": {
+      "sources": [
+        "tour-19:3",
+        "tour-19:4"
+      ],
+      "supports": "Pope’s 2021 paper, scan and Python experiment, separately from the later Playdate shop account of admitting visitors."
+    }
+  },
+  "thread": "Find the smallest clue that makes a shape come alive, starting with a single blink and ending with the bend of a Martian mouth.",
+  "limits": [
+    "The Arduboy example is an unfinished virtual pet. No new art was copied into AbyssME. The fixed prototype date is a source snapshot. Date of Pope’s article from https://dukope.itch.io/mars-after-midnight/devlog. His method changed over time, so the early generator is not attributed to the released program."
+  ],
+  "references": [
+    {
+      "url": "https://github.com/Fieel/arduboy-virtualpet/blob/02ea73054295a769e3eaa85c98ad0e0ebb59a9b5/README.md#sprites",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-04-01",
+      "by": "Fieel",
+      "title": "arduboy-virtualpet · Sprites",
+      "locator": "Sprites, original credit and linked files, planned animations",
+      "supports": "The prototype adapted ShepardSkin’s cat, converted its artwork for a 128 by 64 display and chose the white figure with transparency.",
+      "topics": {
+        "en": "A white cat",
+        "ru": "Белая кошка",
+        "es": "Un gato blanco",
+        "pt-BR": "Um gato branco",
+        "fr": "Un chat blanc",
+        "de": "Eine weiße Katze",
+        "ja": "白い猫の絵",
+        "zh-CN": "白猫的画法",
+        "ar": "رسمة القط الأبيض",
+        "he": "ציור של חתול לבן"
+      }
+    },
+    {
+      "url": "https://github.com/Fieel/arduboy-virtualpet/blob/02ea73054295a769e3eaa85c98ad0e0ebb59a9b5/virtual-pet/virtual-pet.ino#L159",
+      "type": "developer",
+      "language": "it",
+      "date": "2019-04-01",
+      "by": "Fieel",
+      "title": "virtual-pet.ino",
+      "locator": "Animazioni, walking sprite lines 35–100 and main animation loop lines 159–178",
+      "supports": "Six drawings, 44 by 32 each. Change the pose and decrement the horizontal coordinate every twelve frames while walking. Frame resets after 5. Comments in Italian and English.",
+      "topics": {
+        "en": "Six poses",
+        "ru": "Шесть поз",
+        "es": "Seis posturas",
+        "pt-BR": "Seis poses",
+        "fr": "Six poses",
+        "de": "Sechs Posen",
+        "ja": "6通りのポーズ",
+        "zh-CN": "六种姿势",
+        "ar": "ستّ وضعيات",
+        "he": "שש תנוחות"
+      }
+    },
+    {
+      "url": "https://dukope.itch.io/mars-after-midnight/devlog/263965/making-martian-faces",
+      "type": "developer",
+      "language": "en",
+      "date": "2021-06-18",
+      "by": "Lucas Pope",
+      "title": "Making Martian Faces",
+      "locator": "Facial Features. Date from the development log index",
+      "supports": "Pale cyan graph paper, hand drawings and colour filtering after scanning, stacked features, curving the mouths. This is a prototype described by its author.",
+      "topics": {
+        "en": "Drawing Martians",
+        "ru": "Как рисовали марсиан",
+        "es": "Dibujar marcianos",
+        "pt-BR": "Como desenhar marcianos",
+        "fr": "Le dessin des Martiens",
+        "de": "Marsgesichter zeichnen",
+        "ja": "火星人の描き方",
+        "zh-CN": "画火星人的脸",
+        "ar": "رسم وجوه المريخيين",
+        "he": "ציור פני המאדים"
+      }
+    },
+    {
+      "url": "https://play.date/games/mars-after-midnight/",
+      "type": "primary",
+      "language": "en",
+      "date": "2024-03-12",
+      "by": "Panic / Playdate",
+      "title": "Mars After Midnight",
+      "locator": "Made by, game description and First published",
+      "supports": "By Lucas Pope. Screening visitors for sessions at a Martian support centre. Store date for the published Playdate game.",
+      "topics": {
+        "en": "At the door on Mars",
+        "ru": "У двери на Марсе",
+        "es": "A la puerta en Marte",
+        "pt-BR": "Na porta em Marte",
+        "fr": "À la porte sur Mars",
+        "de": "Einlass auf dem Mars",
+        "ja": "火星の受付",
+        "zh-CN": "火星接待处",
+        "ar": "عند الباب على المريخ",
+        "he": "בדלת הכניסה במאדים"
+      }
+    }
+  ]
+}

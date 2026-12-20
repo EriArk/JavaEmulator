@@ -25,7 +25,7 @@
     "tour-17": "La liberté en poche",
     "tour-18": "Bien plus que de la musique",
     "tour-19": "Moins de pixels, plus d’imagination",
-    "tour-20": "La magie de quelques kilo-octets",
+    "tour-20": "La magie de quelques kilooctets",
     "tour-21": "La troisième dimension en poche",
     "tour-22": "L’art de jouer avec des commandes malcommodes",
     "tour-23": "Des jeux qui sonnaient autrement",
@@ -477,52 +477,52 @@
       "narration": "Playdate a été conçu spécifiquement pour les jeux, mais il aide à expliquer les lecteurs multimédias: une méthode d'entrée ou de diffusion inhabituelle peut elle-même inspirer un nouveau jeu.Le but prévu d'un appareil et son utilisation créative ne coïncident pas toujours."
     },
     "19-01": {
-      "title": "256 points pour un monde entier",
-      "narration": "L'écran de Microvision a seulement 16 × 16 points. Une telle grille ne peut pas montrer un paysage détaillé, mais il peut montrer une balle, un obstacle et la direction.Un joueur a besoin d'un signe lisible, pas une photographie d'un événement."
+      "title": "Lequel de ces carrés, c’est moi ?",
+      "narration": "Laissez à vos yeux le temps de s’habituer à l’écran de la Microvision. Dans Cosmic Hunter, le carré noir qui clignote, c’est vous. Celui qui file dans tous les sens, c’est votre proie. Les vingt-deux carrés immobiles sont des obstacles. Une fois la bête capturée, regardez-les à nouveau. L’un d’eux a pris la fuite !"
     },
     "19-02": {
-      "title": "Les formes comptent plus que les détails",
-      "narration": "GameKing montre comment une grande silhouette contrastée peut remplacer les détails abondants. Si le joueur doit instantanément distinguer le héros de l'ennemi, un pixel supplémentaire peut parfois gêner.Cette leçon de clarté visuelle s'applique également aux grands écrans."
+      "title": "Une piste en pointillé",
+      "narration": "L’écran de la GameKing fait 48 points de large sur 32 de haut. Dans le jeu intégré qui s’appelle 2003, repérez les plus petits avions. Ils sont faciles à abattre. Les gros jets résistent bien plus longtemps. Et quand le pont du porte-avions apparaît, quel soulagement ! C’est là qu’on refait le plein."
     },
     "19-03": {
-      "title": "Huit par huit",
-      "narration": "Sur PewPew, un terrain de jeu s’intègre dans une matrice 8 × 8. Un point lumineux occupe une partie significative du monde. Un serpent ou un labyrinthe se lit comme un système de règles plutôt qu’une illustration élaborée."
+      "title": "Trois lumières à suivre",
+      "narration": "Nous voici avec huit rangées de huit lumières. Sur la PewPew Lite, dans Snake de Radomir Dopieralski, la tête du serpent a une couleur et la pomme une autre. Avalez la pomme et regardez la case que vous quittez. Une troisième couleur apparaît. Voilà le premier bout de queue de votre serpent."
     },
     "19-04": {
-      "title": "Une poche à l'intérieur d'une poche",
-      "narration": "Le Thumby original a un écran monochrome 72 × 40 et des boutons miniatures. Un auteur a peu d'espace même pour les étiquettes, le mouvement lisible et les boucles de jeu courtes deviennent particulièrement importants."
+      "title": "Comment le ver trouve-t-il son repas ?",
+      "narration": "Sur la première Thumby, les couleurs ont disparu. Dans Tiny Annelid, Mason Watmough a dessiné le ver en alignant des carrés vides. Sa nourriture est un carré plein. Observez-le. Pendant une demi-seconde, il se réduit à quatre points au centre. La demi-seconde suivante, il occupe toute la case."
     },
     "19-05": {
-      "title": "Un artiste avec une couleur",
-      "narration": "Arduboy donne plus d’espace aux auteurs tout en conservant une esthétique monochrome. L’animation, l’espace négatif et le placement des objets peuvent transmettre une atmosphère.Une palette restreinte devient un style délibéré."
+      "title": "Six dessins d’un chat",
+      "narration": "En 2019, un programmeur du nom de Fieel cherchait à faire marcher un chat blanc sur l’écran de l’Arduboy. Le chat de ShepardSkin prend la moitié de la hauteur de l’écran. Dans ce prototype on voit bien sa démarche. Toutes les douze images, il change de pose et avance d’un point vers la gauche. Après le sixième dessin, on revient au premier."
     },
     "19-06": {
-      "title": "La couleur n'est pas obligatoire",
-      "narration": "Playdate utilise un écran monochrome net à l’ère des puissants appareils couleur. Ici, la contrainte est choisie plutôt que imposée par le passé, les graphismes des jeux communiquent des informations et des émotions, pas seulement un certain nombre de couleurs."
+      "title": "Une feuille pleine de nez",
+      "narration": "Dans Mars After Midnight sur Playdate, on accueille les visiteurs d’un centre d’aide aux Martiens. D’où viennent tous ces visages ? En 2021, Lucas Pope a montré ses premiers essais. Il dessinait des nez, des yeux et des bouches sur du papier quadrillé bleu pâle. Après numérisation, son programme effaçait le quadrillage, assemblait les traits par rangées et pouvait même courber une bouche en un sourire."
     },
     "20-01": {
-      "title": "Un programme à l'intérieur de la cartouche",
-      "narration": "Dans Microvision, chaque module de jeu contenait son élément de calcul et son programme. La mémoire limitée déterminait le nombre de règles et d'états, et l'auteur devait réfléchir à ce qui pouvait être réutilisé."
+      "title": "Deux tailles pour un seul jeu",
+      "narration": "Quelle place prenait Connect Four sur la Microvision ? Même le numéro de la cartouche ne suffit pas pour répondre. En 1979, Milton Bradley a donné le numéro 4971 à deux versions. Chacune avait son propre processeur. Dans le catalogue de MAME, le programme pour l’Intel 8021 tient en 1 024 octets. Celui du Texas Instruments TMS1100 en prend le double."
     },
     "20-02": {
-      "title": "Le téléchargement coûte également des ressources",
-      "narration": "Un petit fichier JAR était plus important que la mémoire du téléphone. À l'époque des connexions lentes, la taille affectait le temps de téléchargement et parfois le coût.Un ensemble bien emballé de graphiques pouvait servir des dizaines de scènes."
+      "title": "Une icône plus lourde que quatre-vingts grilles",
+      "narration": "Ouvrons le fichier JAR de Sudoku J2ME 0.1 de John Woodell. Le téléchargement pèse 40 166 octets. Les grilles prennent-elles plus de place que l’icône ? Décompressons le tout. Les quatre fichiers texte contenant les quatre-vingts grilles occupent ensemble 6 560 octets. La petite image de quarante points de côté en prend 10 973."
     },
     "20-03": {
-      "title": "Des règles au lieu d’énormes actifs",
-      "narration": "Sur Psion, les jeux pouvaient être construits autour de textes, de chiffres et de petits graphiques.Décrire une pièce en mots ou construire un labyrinthe à partir d'éléments simples coûte moins de stockage que de garder une image unique de chaque endroit."
+      "title": "Sauvegarder douze villes",
+      "narration": "Dans Barbarians de Damian Walker, vous avez douze villes à défendre et des soldats à payer. Quelle place prévoir sur le Psion Series 3 ? Environ 32 Ko pour les fichiers du jeu et autant de mémoire vive pendant la partie. Et la sauvegarde qui vous permettra de retrouver votre empire demain ? À peu près un demi-kilooctet."
     },
     "20-04": {
-      "title": "Un moteur, de nombreuses variantes",
-      "narration": "Brick Game illustre comment un affichage et quelques règles peuvent produire de nombreux modes. Changer la vitesse, les formes ou les conditions de perte peut rendre un jeu différent, ce qui économise la complexité ainsi que la mémoire."
+      "title": "Le plus gros des trois fichiers",
+      "narration": "Une énigme tirée du catalogue de MAME pour ce modèle de Brick Game. Le programme occupe 4 096 octets et la musique 640 de plus. À quoi servent donc 160 500 octets ? Regardez le contour des petites cases. Le gros fichier contient le dessin qui reproduit l’écran sur ordinateur. Le jouet avait déjà son propre écran."
     },
     "20-05": {
-      "title": "Compter chaque octet",
-      "narration": "Sur les petits microcontrôleurs d'Arduboy, la taille du programme et la mémoire de travail n'ont pas d'importance. Les graphiques peuvent être stockés de manière compacte et les actions récurrentes décrites par des fonctions partagées."
+      "title": "Le prix d’un tour",
+      "narration": "Matt Greer disposait de 28 672 octets pour faire tenir son jeu d’aventure Ardynia sur l’Arduboy. Pour faire tourner un boomerang, il lui fallait quatre dessins. Il n’en a gardé qu’un, que le processeur retournait horizontalement, verticalement ou les deux à la fois. Un gain de 48 octets sur les images. Et un peu plus de travail pour le processeur à chaque lancer."
     },
     "20-06": {
-      "title": "De combien de gibier une personne a-t-elle besoin?",
-      "narration": "Sur PewPew, une scène minuscule peut être générée à partir de quelques coordonnées et règles. Demandez-vous ce qui crée le plaisir : la taille du fichier ou la façon dont les actions changent un monde ? L'histoire des petits jeux aide à séparer ces choses."
+      "title": "La carte attendra",
+      "narration": "Le 18 octobre 2017, Radomir Dopieralski passe son jeu de l’ordinateur à une vraie PewPew. Le héros est un point sur une carte qui défile. La console manque de mémoire. Le programmeur réorganise les objets du jeu en réservant à chacun un nombre fixe de cases pour ses données. Le lendemain, le jeu tourne. Son projet de charger la carte par morceaux peut attendre."
     },
     "21-01": {
       "title": "Profondeur sans grand ordinateur",

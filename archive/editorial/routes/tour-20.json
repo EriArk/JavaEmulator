@@ -1,0 +1,134 @@
+{
+  "id": "tour-20",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "20-01": {
+      "sources": [
+        "microvision:9",
+        "microvision:10"
+      ],
+      "supports": "Handheld Museum’s two chip families. MAME microvision.xml, Connect Four serial 4971, both marked 1979. 0x400 and 0x800 ROM entries only. No comparison of efficiency or cartridge production volumes."
+    },
+    "20-02": {
+      "sources": [
+        "tour-20:1",
+        "tour-20:2",
+        "java-me:9"
+      ],
+      "supports": "Numbered 0.1 JAR, checked against the JAD and extracted entries. Four distinct 20-line files, 80 distinct 81-character lines. Icon size compared with total text after extraction."
+    },
+    "20-03": {
+      "sources": [
+        "psion3:8",
+        "psion3:9"
+      ],
+      "supports": "Retro Isle’s estimates for Barbarians on the original Series 3. The storage, runtime allocation and one save are distinct. The setting and wages are in Walker’s manual."
+    },
+    "20-04": {
+      "sources": [
+        "brick:3",
+        "brick:4",
+        "brick:9"
+      ],
+      "supports": "Mark II identification, ROM_LOAD lines for brke23p2 in MAME, including the much larger screen SVG for emulation and contemporary account of permission to use Azya’s drawing."
+    },
+    "20-05": {
+      "sources": [
+        "tour-20:3"
+      ],
+      "supports": "Greer describes a choice in the 2018 Ardynia project. Four possible poses for one 16-byte pair of picture and mask. 48 bytes refers to graphics, not the net size of the executable."
+    },
+    "20-06": {
+      "sources": [
+        "pewpew:8",
+        "pewpew:9",
+        "pewpew:10"
+      ],
+      "supports": "Dopieralski’s PyWeek diary, 18–19 October 2017. Removing inheritance and declaring __slots__ together got the limited prototype onto the board. The live file idea remained a plan in the diary."
+    }
+  },
+  "thread": "Measure a game six ways. Follow the difference between program, compressed download, storage, working memory, preservation image and the work a processor does in exchange for space.",
+  "limits": [
+    "Sudoku figures distinguish a complete JAR including metadata from two groups of resources measured after unpacking. Dates refer to the source revision. Different games and processor architectures are not benchmarked against each other. The Brick Game SVG file describes the screen in a reconstruction. Greer’s data figure excludes drawing code."
+  ],
+  "references": [
+    {
+      "url": "https://github.com/woodie/Sudoku-J2ME/blob/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68/dist/SudokuJ2ME-0.1.jad",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-07-03",
+      "by": "John Woodell / Netpress.com",
+      "title": "SudokuJ2ME-0.1.jad",
+      "locator": "MIDlet-Version, MIDlet-Icon, MIDlet-Jar-URL and MIDlet-Jar-Size at revision 2f31ba6",
+      "supports": "0.1, icon name, package name and length 40,166 bytes. The Archive game netpress.sudoku-j2me uses this exact numbered JAR.",
+      "topics": {
+        "en": "Download size",
+        "ru": "Размер загрузки",
+        "es": "Tamaño de la descarga",
+        "pt-BR": "Tamanho do download",
+        "fr": "Taille du téléchargement",
+        "de": "Größe des Downloads",
+        "ja": "ダウンロード容量",
+        "zh-CN": "下载大小",
+        "ar": "حجم التنزيل",
+        "he": "גודל ההורדה"
+      }
+    },
+    {
+      "url": "https://github.com/woodie/Sudoku-J2ME/tree/2f31ba6d1d8b3ebf03b5526641b28566f0cf2d68/res",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-07-03",
+      "by": "John Woodell / Netpress.com",
+      "title": "Sudoku J2ME · res",
+      "locator": "icon40x40.png and the four puzzles_*.txt files in this revision, checked inside dist/SudokuJ2ME-0.1.jar",
+      "supports": "The 40 by 40 PNG matches the embedded file byte for byte and occupies 10,973 bytes outside the archive. Each of four plain-text files has 20 rows in 1,640 bytes for a combined 6,560. JAR SHA-256 642458b610215810cbf30df5403364129f456ea8074c9cd9128b811bacc0337e.",
+      "topics": {
+        "en": "Icon and puzzles",
+        "ru": "Значок и головоломки",
+        "es": "Icono y pasatiempos",
+        "pt-BR": "Ícone e desafios",
+        "fr": "Icône et grilles",
+        "de": "Symbol und Rätsel",
+        "ja": "アイコンと問題",
+        "zh-CN": "图标和题目",
+        "ar": "الأيقونة والألغاز",
+        "he": "הסמל והחידות"
+      }
+    },
+    {
+      "url": "https://mattgreer.dev/blog/squeezing-the-arduboy-for-every-byte/",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-09-10",
+      "by": "Matt Greer",
+      "title": "Squeezing the Arduboy For Every Byte",
+      "locator": "Opening, Drawing Graphics and Mirroring",
+      "supports": "Ardynia. 28,672 bytes for the application. The boomerang is 8 by 8. One 8-byte image and 8-byte mask, the three other views by reflection. 48 bytes of storage avoided. Processor time is a separate cost.",
+      "topics": {
+        "en": "The spinning boomerang",
+        "ru": "Вращение бумеранга",
+        "es": "El giro del bumerán",
+        "pt-BR": "O giro do bumerangue",
+        "fr": "Le boomerang qui tourne",
+        "de": "Der kreisende Bumerang",
+        "ja": "回転するブーメラン",
+        "zh-CN": "旋转的回旋镖",
+        "ar": "دوران البوميرانغ",
+        "he": "הבומרנג המסתובב"
+      }
+    }
+  ]
+}

@@ -25,7 +25,7 @@
     "tour-17": "Liberdade no bolso",
     "tour-18": "Mais do que música",
     "tour-19": "Menos pixels, mais imaginação",
-    "tour-20": "A magia de alguns quilobytes",
+    "tour-20": "A magia de uns poucos quilobytes",
     "tour-21": "A terceira dimensão no bolso",
     "tour-22": "A arte de jogar com controles difíceis",
     "tour-23": "Jogos que soavam diferentes",
@@ -477,52 +477,52 @@
       "narration": "O Playdate foi construído especificamente para jogos, mas ajuda a explicar os players de mídia: um método de entrada ou entrega incomum pode inspirar um novo jogo.O propósito pretendido de um dispositivo e o uso criativo nem sempre coincidem."
     },
     "19-01": {
-      "title": "256 pontos para um mundo inteiro",
-      "narration": "A tela da Microvision tem apenas 16 × 16 pontos. Tal grade não pode mostrar uma paisagem detalhada, mas pode mostrar uma bola, um obstáculo e direção.Um jogador precisa de um sinal legível, não uma fotografia de um evento."
+      "title": "Qual desses quadrados sou eu?",
+      "narration": "Dê um instante para a vista se acostumar com a tela do Microvision. Em Cosmic Hunter, você é o quadrado preto que pisca. O que corre de um lado para o outro é a sua presa. Os 22 que ficam parados são obstáculos. Depois de capturar a criatura, olhe de novo para eles. Um acabou de sair correndo."
     },
     "19-02": {
-      "title": "As formas importam mais do que os detalhes",
-      "narration": "O GameKing mostra como uma silhueta grande e contrastante pode substituir detalhes abundantes. Se o jogador precisa identificar instantaneamente o herói do inimigo, um pixel extra às vezes pode ficar no caminho.Esta lição de clareza visual também se aplica a telas grandes."
+      "title": "Uma pista feita de pontos",
+      "narration": "A tela do GameKing tem 48 pontos de largura e 32 de altura. No jogo que vem na memória com o nome de 2003, repare nos aviões menores. São fáceis de derrubar. Os grandes jatos aguentam muito mais tiros. E que alívio quando aparece o convés do porta-aviões! É lá que dá para abastecer."
     },
     "19-03": {
-      "title": "Oito por oito",
-      "narration": "No PewPew, um campo de jogo cabe dentro de uma matriz de 8 × 8. Um ponto iluminado ocupa uma parte significativa do mundo. Uma cobra ou labirinto lê-se como um sistema de regras, em vez de uma ilustração elaborada."
+      "title": "Três luzes",
+      "narration": "Agora temos oito fileiras de oito luzes. Em Snake, de Radomir Dopieralski, no PewPew Lite, a cabeça da cobra brilha de uma cor e a maçã de outra. Coma a maçã e olhe para a casa de onde você acabou de sair. Ela se acende com uma terceira cor. É o primeiro pedacinho da cauda que cresceu."
     },
     "19-04": {
-      "title": "Um bolso dentro de um bolso",
-      "narration": "O Thumby original tem uma tela monocromática de 72 × 40 e botões em miniatura. Um autor tem pouco espaço, mesmo para rótulos, movimento legível e loops de jogo curtos tornam-se particularmente importantes."
+      "title": "Como a minhoca acha o almoço?",
+      "narration": "No primeiro Thumby, as cores somem. Em Tiny Annelid, Mason Watmough desenhou a minhoca como uma fileira de quadradinhos vazios. A comida é um quadrado cheio. Fique de olho nele. Por meio segundo, encolhe até virar quatro pontinhos no centro. No meio segundo seguinte, volta a ocupar a casa toda."
     },
     "19-05": {
-      "title": "Um artista com uma cor",
-      "narration": "Arduboy dá aos autores mais espaço, mantendo uma estética monocromática. Animação, espaço negativo e colocação de objetos podem transmitir atmosfera. Uma paleta restrita torna-se um estilo deliberado."
+      "title": "Seis desenhos de um gato",
+      "narration": "Em 2019, o programador Fieel queria fazer um gato branco andar pela tela do Arduboy. O gato desenhado por ShepardSkin ocupa metade da altura da tela. No protótipo dá para observar bem o jeito como ele anda. A cada doze quadros, ele muda de pose e avança um ponto para a esquerda. Depois do sexto desenho, voltamos ao primeiro."
     },
     "19-06": {
-      "title": "A cor não é obrigatória",
-      "narration": "O Playdate utiliza um ecrã monocromático nítido numa era de dispositivos a cores potentes, onde a restrição é escolhida e não imposta pelo passado. Os gráficos dos jogos comunicam informação e emoção, não apenas um número de cores."
+      "title": "Uma folha cheia de narizes",
+      "narration": "Em Mars After Midnight para Playdate, você recebe os visitantes de um centro de apoio a marcianos. De onde vieram tantos rostos? Em 2021, Lucas Pope mostrou os primeiros testes. Ele desenhou narizes, olhos e bocas em papel quadriculado com linhas azul-claras. Depois de digitalizar a folha, seu programa apagava as linhas, dispunha os traços em fileiras e até curvava uma boca para formar um sorriso."
     },
     "20-01": {
-      "title": "Um programa dentro do cartucho",
-      "narration": "No Microvision, cada módulo de jogo continha seu elemento computacional e programa. Memória limitada moldou o número de regras e estados, o autor teve que pensar sobre o que poderia ser reutilizado."
+      "title": "Dois tamanhos para o mesmo jogo",
+      "narration": "Quanto espaço ocupava Connect Four no Microvision? Nem o número do cartucho resolve a dúvida. Em 1979, a Milton Bradley usou o número 4971 em duas versões. Cada uma trazia seu próprio processador. No catálogo do MAME, o programa para o Intel 8021 ocupa 1.024 bytes. O do Texas Instruments TMS1100 ocupa o dobro."
     },
     "20-02": {
-      "title": "Baixar também custa recursos",
-      "narration": "Um pequeno JAR era mais importante do que a memória do telefone. Em uma era de conexões lentas, o tamanho afetava o tempo de download e, às vezes, o custo."
+      "title": "Um ícone maior que oitenta desafios",
+      "narration": "Vamos abrir o arquivo JAR de Sudoku J2ME 0.1, de John Woodell. O download tem 40.166 bytes. O que ocupa mais espaço, os desafios ou o ícone? Vamos extrair os arquivos e medir. Os quatro arquivos de texto com os oitenta desafios somam 6.560 bytes. A imagem de quarenta pontos de lado ocupa 10.973."
     },
     "20-03": {
-      "title": "Regras em vez de enormes ativos",
-      "narration": "No Psion os jogos podiam ser construídos em torno de texto, números e pequenos gráficos, descrever uma sala em palavras ou construir um labirinto a partir de elementos simples custa menos armazenamento do que manter uma imagem única de cada lugar."
+      "title": "Como salvar doze cidades",
+      "narration": "Em Barbarians, de Damian Walker, você tem doze cidades para defender e soldados para pagar. Quanto espaço reservar no Psion Series 3? Cerca de 32 KB para os arquivos do jogo e outros 32 KB de memória durante a partida. E o arquivo que permite voltar amanhã ao seu império? Cerca de meio quilobyte."
     },
     "20-04": {
-      "title": "Um motor, muitas variações",
-      "narration": "O Brick Game ilustra como uma tela e algumas regras podem produzir muitos modos. Mudar a velocidade, formas ou condições de perda pode fazer um jogo parecer diferente, o que economiza complexidade e memória."
+      "title": "O maior dos três arquivos",
+      "narration": "Uma charada do catálogo do MAME para este Brick Game. O programa ocupa 4.096 bytes e a música mais 640. Para que seriam necessários 160.500 bytes? Repare no contorno dos quadradinhos. O arquivo grande contém o desenho que reproduz a tela no computador. O brinquedo já tinha sua própria tela."
     },
     "20-05": {
-      "title": "Contando cada byte",
-      "narration": "Nos pequenos microcontroladores da Arduboy, o tamanho do programa e a memória de trabalho importam. Os gráficos podem ser armazenados de forma compacta e as ações recorrentes descritas por funções compartilhadas."
+      "title": "Quanto custa uma volta",
+      "narration": "Matt Greer tinha 28.672 bytes para acomodar sua aventura Ardynia no Arduboy. Um bumerangue girando exigia quatro desenhos. Greer guardou só um. O processador espelhava a imagem na horizontal, na vertical ou nas duas direções. A economia nas imagens foi de 48 bytes. Em compensação, cada lançamento dava um pouco mais de trabalho ao processador."
     },
     "20-06": {
-      "title": "Quanto jogo uma pessoa precisa?",
-      "narration": "No PewPew, uma cena minúscula pode ser gerada a partir de algumas coordenadas e regras. Pergunte a si mesmo o que cria prazer: tamanho do arquivo, ou a maneira como as ações mudam um mundo?"
+      "title": "O mapa pode esperar",
+      "narration": "Em 18 de outubro de 2017, Radomir Dopieralski passou um jogo do computador para um PewPew de verdade. O herói era um ponto num mapa que se deslocava. Faltou memória. O programador reorganizou os objetos do jogo, reservando em cada um um número fixo de espaços para os dados. No dia seguinte, o jogo rodou. A ideia de carregar o mapa aos poucos podia esperar."
     },
     "21-01": {
       "title": "Profundidade sem um grande computador",

@@ -477,52 +477,52 @@
       "narration": "Playdate fue construido específicamente para juegos, pero ayuda a explicar los reproductores multimedia: un método de entrada o entrega inusual puede inspirar un nuevo juego.El propósito previsto de un dispositivo y su uso creativo no siempre coinciden."
     },
     "19-01": {
-      "title": "256 puntos para un mundo entero",
-      "narration": "La pantalla de Microvision tiene solo 16 × 16 puntos, una cuadrícula que no puede mostrar un paisaje detallado, pero puede mostrar una pelota, un obstáculo y la dirección. Un jugador necesita una señal legible, no una fotografía de un evento."
+      "title": "¿Cuál de los cuadrados soy yo?",
+      "narration": "Dale un momento a la vista para que se acostumbre a la pantalla de la Microvision. En Cosmic Hunter eres el cuadrado negro que parpadea. El que corre de un lado a otro es tu presa. Los veintidós que no se mueven son obstáculos. Cuando atrapes a la criatura, vuelve a mirarlos. Uno ha salido corriendo."
     },
     "19-02": {
-      "title": "Las formas importan más que los detalles",
-      "narration": "GameKing muestra cómo una silueta grande y contrastada puede reemplazar los detalles abundantes. Si el jugador tiene que distinguir instantáneamente al héroe del enemigo, un píxel extra a veces puede interponerse en el camino.Esta lección de claridad visual también se aplica a las pantallas grandes."
+      "title": "Una pista hecha de puntos",
+      "narration": "La pantalla de la GameKing tiene 48 puntos de ancho y 32 de alto. En el juego que viene de serie con el nombre de 2003, fíjate en los aviones más pequeños. Son fáciles de derribar. Los grandes reactores aguantan mucho más. Y qué alivio cuando asoma la cubierta del portaaviones. Ahí puedes repostar."
     },
     "19-03": {
-      "title": "Ocho por ocho",
-      "narration": "En PewPew, un campo de juego encaja dentro de una matriz de 8 × 8. Un punto iluminado ocupa una parte significativa del mundo. Una serpiente o un laberinto se lee como un sistema de reglas en lugar de una ilustración elaborada."
+      "title": "Tres luces",
+      "narration": "Ahora tenemos ocho filas de ocho luces. En la versión para PewPew Lite de Snake, de Radomir Dopieralski, la cabeza de la serpiente es de un color y la manzana de otro. Cómete la manzana y mira la casilla que acabas de dejar. Se enciende en un tercer color. A tu serpiente le ha empezado a crecer la cola."
     },
     "19-04": {
-      "title": "Un bolsillo dentro de un bolsillo",
-      "narration": "El Thumby original tiene una pantalla monocroma de 72 × 40 y botones en miniatura. Un autor tiene poco espacio incluso para las etiquetas, el movimiento legible y los bucles de juego cortos se vuelven particularmente importantes."
+      "title": "¿Cómo encuentra el gusano su comida?",
+      "narration": "En la primera Thumby ya no hay colores. En Tiny Annelid, Mason Watmough dibujó el gusano con una cadena de cuadrados huecos. La comida es un cuadrado relleno. No le quites ojo. Durante medio segundo se reduce a cuatro puntos en el centro. El medio segundo siguiente llena la casilla entera."
     },
     "19-05": {
-      "title": "Un artista con un color",
-      "narration": "Arduboy da a los autores más espacio, manteniendo una estética monocroma. La animación, el espacio negativo y la colocación de objetos pueden transmitir la atmósfera, una paleta restringida se convierte en un estilo deliberado."
+      "title": "Seis dibujos de un gato",
+      "narration": "En 2019, un programador llamado Fieel quería hacer andar a un gato blanco por la pantalla de la Arduboy. El gato que dibujó ShepardSkin ocupa la mitad de la altura de la pantalla. En el prototipo se aprecia bien su andar. Cada doce fotogramas cambia de postura y avanza un punto a la izquierda. Tras el sexto dibujo se vuelve al primero."
     },
     "19-06": {
-      "title": "El color no es obligatorio",
-      "narration": "Playdate utiliza una pantalla monocroma nítida en la era de los potentes dispositivos de color. Aquí la restricción es elegida en lugar de ser impuesta por el pasado. Los gráficos del juego comunican información y emoción, no solo un número de colores."
+      "title": "Una hoja llena de narices",
+      "narration": "En Mars After Midnight para Playdate recibes a quienes acuden a un centro de ayuda para marcianos. ¿De dónde salieron tantas caras? En 2021 Lucas Pope mostró sus primeros ensayos. Dibujó narices, ojos y bocas en papel cuadriculado en azul claro. Tras el escaneado, su programa borraba la cuadrícula, colocaba los rasgos en filas y hasta podía curvar una boca para dibujar una sonrisa."
     },
     "20-01": {
-      "title": "Un programa dentro del cartucho",
-      "narration": "En Microvision cada módulo de juego contenía su elemento computacional y programa. La memoria limitada dio forma al número de reglas y estados, el autor tuvo que pensar en lo que se podía reutilizar."
+      "title": "Dos tamaños para el mismo juego",
+      "narration": "¿Cuánto ocupaba Connect Four en la Microvision? Ni el número del cartucho resuelve la duda. En 1979 Milton Bradley usó el 4971 para dos versiones. Cada una llevaba su propio procesador. En el catálogo de MAME, el programa para el Intel 8021 ocupa 1024 bytes. El del Texas Instruments TMS1100, el doble."
     },
     "20-02": {
-      "title": "La descarga también cuesta recursos",
-      "narration": "Un pequeño archivo JAR importaba más que la memoria del teléfono. En una era de conexiones lentas, el tamaño afectaba el tiempo de descarga y a veces el costo.Un conjunto bien empaquetado de gráficos podía servir a docenas de escenas."
+      "title": "Un icono mayor que ochenta sudokus",
+      "narration": "Abramos el archivo JAR de Sudoku J2ME 0.1, de John Woodell. La descarga ocupa 40 166 bytes. ¿Qué ocupa más, los sudokus o el icono? Descomprimamos los archivos. Los cuatro de texto con los ochenta sudokus suman 6560 bytes. La pequeña imagen, de cuarenta puntos de lado, ocupa 10 973."
     },
     "20-03": {
-      "title": "Reglas en lugar de enormes activos",
-      "narration": "En Psion los juegos se podían construir en torno a texto, números y pequeños gráficos; describir una habitación en palabras o construir un laberinto a partir de elementos simples costaba menos almacenamiento que mantener una imagen única de cada lugar."
+      "title": "Guardar doce ciudades",
+      "narration": "En Barbarians, de Damian Walker, tienes doce ciudades que defender y soldados a los que pagar. ¿Cuánto espacio necesitas en un Psion Series 3? Unos 32 KB para los archivos del juego y otros 32 KB de memoria mientras juegas. ¿Y el archivo que te permitirá volver mañana a tu imperio? Alrededor de medio kilobyte."
     },
     "20-04": {
-      "title": "Un motor, muchas variantes",
-      "narration": "Brick Game ilustra cómo una pantalla y unas pocas reglas pueden producir muchos modos. Cambiar la velocidad, las formas o las condiciones de pérdida puede hacer que un juego se sienta diferente, lo que ahorra complejidad y memoria."
+      "title": "El mayor de los tres archivos",
+      "narration": "Un acertijo del catálogo de MAME para este modelo de Brick Game. El programa ocupa 4096 bytes y la música otros 640. ¿Para qué hacen falta 160 500 bytes? Fíjate en el contorno de las casillas. El archivo grande contiene el dibujo que permite reproducir la pantalla en un ordenador. El juguete ya tenía su propia pantalla."
     },
     "20-05": {
-      "title": "Contando cada byte",
-      "narration": "En los pequeños microcontroladores de Arduboy, el tamaño del programa y la memoria de trabajo importan. Los gráficos se pueden almacenar de forma compacta y las acciones recurrentes se describen mediante funciones compartidas."
+      "title": "El precio de un giro",
+      "narration": "Matt Greer tenía 28 672 bytes para su aventura Ardynia en la Arduboy. Hacían falta cuatro dibujos para que girara un bumerán. Greer solo guardó uno. El procesador lo reflejaba en horizontal, en vertical o en ambas direcciones. Ahorró 48 bytes en imágenes. A cambio, el procesador tenía algo más de trabajo en cada lanzamiento."
     },
     "20-06": {
-      "title": "¿Cuánto juego necesita una persona?",
-      "narration": "En PewPew se puede generar una pequeña escena a partir de unas pocas coordenadas y reglas. Pregúntate qué es lo que crea disfrute: el tamaño del archivo o la forma en que las acciones cambian un mundo? La historia de los pequeños juegos ayuda a separar esas cosas."
+      "title": "El mapa puede esperar",
+      "narration": "El 18 de octubre de 2017 Radomir Dopieralski pasó un juego del ordenador a una PewPew de verdad. Su héroe era un punto en un mapa que se desplazaba. La consola se quedó sin memoria. El programador reorganizó los objetos del juego y reservó en cada uno un número fijo de espacios para los datos. Al día siguiente el juego funcionaba. Cargar el mapa por partes podía esperar."
     },
     "21-01": {
       "title": "Profundidad sin un ordenador grande",
