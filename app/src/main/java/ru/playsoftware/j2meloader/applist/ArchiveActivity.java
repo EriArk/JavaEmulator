@@ -1539,6 +1539,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         String credits = game.optString("author") + " · " + game.optString("license");
         String medium = catalogue.museumLabels.optString(game.optString("imageCredit"));
         if (!medium.isEmpty()) credits += "\n" + medium;
+        if (game.has("imageAttribution")) credits += "\n" + game.optString("imageAttribution");
         MuseumReferences.list(this, catalogue.museumLabels, game, -1, credits,
                 url -> openWebSource(Uri.parse(url))).show();
     }

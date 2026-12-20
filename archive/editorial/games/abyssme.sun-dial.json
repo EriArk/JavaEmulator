@@ -1,0 +1,58 @@
+{
+  "id": "abyssme.sun-dial",
+  "platform": 44,
+  "title": "SunDial",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "sun-dial.pdx.zip",
+  "sha256": "ef9d440cca3b1b2fe3a3b0ec3ba4c239984f3b02d71136e400b2afef3086cfcd",
+  "size": 1385,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sun-dial/sun-dial.pdx.zip",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sun-dial",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sun-dial/Source/main.lua",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "SunDial · main.lua",
+      "locator": "playdate.update, window = 18 − level × 4, modular angular distance, marks and misses",
+      "supports": "Turning the crank rotates a pointer. A checks the bearing. Accepted deviations on three marks are 14, 10 and 6 degrees on either side of the target. A miss increments the counter, preserving the current mark."
+    }
+  ],
+  "limits": [
+    "The tolerance is the allowed error on either side, not the arc’s full width. The title refers to the game and does not imply a working clock."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_sun_dial.png",
+      "sha256": "01e969fb82c8e0b1ae47f4ab470d89e85be0f134a8e32bebab978038b838d04b"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/ef9d440cca3b1b2fe3a3b0ec3ba4c239984f3b02d71136e400b2afef3086cfcd/01.png",
+        "sha256": "716426db6d79906c6994ff3010dad0918bf5d49e7b76a97a22948170e9a9fe90"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/ef9d440cca3b1b2fe3a3b0ec3ba4c239984f3b02d71136e400b2afef3086cfcd/02.png",
+        "sha256": "a8dc7baa12233e4cda8449a39f3dc7a9f6586d4e6d88d813a9a45d7fc6e89f6d"
+      }
+    ]
+  }
+}

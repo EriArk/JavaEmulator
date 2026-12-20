@@ -1,0 +1,58 @@
+{
+  "id": "abyssme.sky-drop",
+  "platform": 25,
+  "title": "SkyDrop",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "SkyDrop.hex",
+  "sha256": "546a9d4bb42ec1d6090afa59eac6fe7126a72848d8fe3feef954b60f6a4379d5",
+  "size": 6031,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sky-drop/SkyDrop.hex",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sky-drop",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/sky-drop/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "SkyDrop · game.c",
+      "locator": "main, basket controls, bad and caught tests, y and score",
+      "supports": "A starts with three lives. Move left and right to catch the crosses and let hollow squares go by. Each correct decision adds a point. Falling speed increases at six and fifteen."
+    }
+  ],
+  "limits": [
+    "Scores for missed hazards and caught stars are identical. The changes in movement per tick make no prediction of the actual frame rate."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_sky_drop.png",
+      "sha256": "1f79f2d267afcfa901d7de7464c920c21702651bf28a44438550733206b2b65b"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/546a9d4bb42ec1d6090afa59eac6fe7126a72848d8fe3feef954b60f6a4379d5/01.png",
+        "sha256": "3c0cdfef8b4701692b1efdbb50c109a0a3943888b6855c4ec364037280049489"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/546a9d4bb42ec1d6090afa59eac6fe7126a72848d8fe3feef954b60f6a4379d5/02.png",
+        "sha256": "a22266836afb5e7bca673e3fe3fbf6112d4f3a94293f3fd4be4fccde131e74fa"
+      }
+    ]
+  }
+}

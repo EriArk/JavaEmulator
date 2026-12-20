@@ -1,0 +1,57 @@
+{
+  "id": "microsoft.memory",
+  "platform": 36,
+  "title": "Memory",
+  "version": "d33d588c5969",
+  "author": "Microsoft",
+  "license": "MIT",
+  "file": "Memory.mkcd-arcade",
+  "sha256": "2f98e151492d45097721464acd5d3985ad9c3497347228a8448a8f1e1e434b2e",
+  "size": 1844,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/memory/Memory.mkcd-arcade",
+  "source": "https://github.com/microsoft/pxt-arcade/blob/d33d588c5969b2d378dfbd071a603c3f067e2b13/docs/blocks-games/memory.md",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/microsoft/pxt-arcade/blob/d33d588c5969b2d378dfbd071a603c3f067e2b13/docs/blocks-games/memory.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-11-24",
+      "by": "Microsoft",
+      "title": "Sorting Algorithms · memory.md",
+      "locator": "MakeCode Arcade blocks example. InitSequence, PlaySequence, AddToSequence, controller.A and NextLevel",
+      "supports": "Three random symbols open the game, each with a tone. The cursor moves over six choices. Pressing A checks one selection. Each completed round appends one more symbol to the existing sequence."
+    }
+  ],
+  "limits": [
+    "Despite its heading, the pinned memory.md contains the sequence game. Its code block matches the catalogue project's main.ts after stripping surrounding whitespace. The catalogue revision names the commit, not a retail game release. The code calls playTone. No audio result on particular hardware is inferred."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/memory/frames/01.png",
+        "size": 1049,
+        "sha256": "b6c3c682f145eb5548881302c457dc49d6c74de5116c795e09729c79c904ca28"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/memory/frames/02.png",
+        "size": 886,
+        "sha256": "25b932ba3c0c3ab390ad6d35249570115acf9806475674e884b4e61217d83461"
+      }
+    ],
+    "thumbnailSHA256": "e853658e31c5bfeb0610c0216ce0812b0a3bcf9cde8bfc49a17f6a36a896a6ca"
+  }
+}

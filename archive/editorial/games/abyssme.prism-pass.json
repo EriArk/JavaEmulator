@@ -1,0 +1,58 @@
+{
+  "id": "abyssme.prism-pass",
+  "platform": 27,
+  "title": "PrismPass",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "PrismPass.bin",
+  "sha256": "3cab9d18e596e609916f98d199d06f29871afaf9b1a25f4c8ff5f5d00fbdb1a8",
+  "size": 1378,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/prism-pass/PrismPass.bin",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/prism-pass",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/prism-pass/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "PrismPass · game.c",
+      "locator": "start, gate and hole updates, y limits, collision test",
+      "supports": "A begins with the craft inside the first gap’s range. Up and Down change its height. At seven points the per-tick gate movement doubles and the opening stays 29 logical pixels high."
+    }
+  ],
+  "limits": [
+    "The repeated gate is drawn in a reduced game buffer and enlarged. No inference about full LCD pixels or real-time frame rate."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_prism_pass.png",
+      "sha256": "613f5da426bc02be5420577e8d9210094d3a335ba59cd36a5b24681d4732a324"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/3cab9d18e596e609916f98d199d06f29871afaf9b1a25f4c8ff5f5d00fbdb1a8/01.png",
+        "sha256": "4e4313840e6952ae912c1e8f1a59e0033b2c453880d166cb1bce85e4c0d36c82"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/3cab9d18e596e609916f98d199d06f29871afaf9b1a25f4c8ff5f5d00fbdb1a8/02.png",
+        "sha256": "42b4ed41fb96035de0b22cbe07e856e26b15c93ba2094fd57f0ec7d4678699f0"
+      }
+    ]
+  }
+}

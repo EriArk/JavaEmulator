@@ -1,0 +1,58 @@
+{
+  "id": "abyssme.tide-lock",
+  "platform": 44,
+  "title": "TideLock",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "tide-lock.pdx.zip",
+  "sha256": "8bc06c714242530dd977b3d9f5ed53620c1e1114fabb68b176ba4fc4f42645d4",
+  "size": 1530,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/tide-lock/tide-lock.pdx.zip",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/tide-lock",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/tide-lock/Source/main.lua",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "TideLock · main.lua",
+      "locator": "playdate.update, getCrankChange, depth, reef and points",
+      "supports": "A starts the boat. The crank moves the anchor vertically. Reef passages change depth and the reefs approach faster as gates are cleared, up to a cap."
+    }
+  ],
+  "limits": [
+    "Playdate Lua edition for crank input. The Archive does not distribute the Playdate SDK or the separate companion."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_tide_lock.png",
+      "sha256": "b9a61860928e11fd7251cf95a1b336390378d5dea85fc351f92742f50067c315"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/8bc06c714242530dd977b3d9f5ed53620c1e1114fabb68b176ba4fc4f42645d4/01.png",
+        "sha256": "0edb407afc5c3e375c139a0f1d149b6116d6c9af5e8c4154a48c4d686a7b3425"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/8bc06c714242530dd977b3d9f5ed53620c1e1114fabb68b176ba4fc4f42645d4/02.png",
+        "sha256": "82ceab384af1b2f326780daff7ef8d5f1489e2b5e8b92c429a38cb846f36c635"
+      }
+    ]
+  }
+}

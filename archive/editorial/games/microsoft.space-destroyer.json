@@ -1,0 +1,57 @@
+{
+  "id": "microsoft.space-destroyer",
+  "platform": 36,
+  "title": "Space Destroyer",
+  "version": "0642e6159d3f",
+  "author": "Microsoft",
+  "license": "MIT",
+  "file": "SpaceDestroyer.zip",
+  "sha256": "4be7c519f606141b9d5cd18fe36be31cfd2bc155924a7244d33f0007350a47f4",
+  "size": 909,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/space-destroyer/SpaceDestroyer.zip",
+  "source": "https://github.com/microsoft/pxt-arcade/blob/0642e6159d3fdb652fb1465a0aff73c5b8188578/docs/blocks-games/space-destroyer.md",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/microsoft/pxt-arcade/blob/0642e6159d3fdb652fb1465a0aff73c5b8188578/docs/blocks-games/space-destroyer.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-11-19",
+      "by": "Microsoft",
+      "title": "Space Destroyer",
+      "locator": "MakeCode Arcade example, onOverlap, A pressed, createProjectileFromSprite, moveSprite and onUpdateInterval",
+      "supports": "A fires straight up, a hit adds a point. An asteroid spawns every 500 ms. A ship collision costs one of three lives. No penalty for a missed asteroid leaving the screen."
+    }
+  ],
+  "limits": [
+    "The example's main.ts matches the blocks listing after surrounding whitespace is stripped. Half a second is the programmed interval. No timer or frame-rate measurement is implied."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/space-destroyer/frames/01.png",
+        "size": 702,
+        "sha256": "7dec1e0268566db34575b3d0221e4684188d45b852d78fc42426a2e37f98927e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/space-destroyer/frames/02.png",
+        "size": 802,
+        "sha256": "98d4f3de38702ebb331d96558b88457961942113be9017a4a17ec2988d0574c0"
+      }
+    ],
+    "thumbnailSHA256": "1fe401bf815c6af0a3499b954a0bbf81513eae5aa6833eb99b207813fae6931c"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "abyssme.moon-vault",
+  "platform": 26,
+  "title": "MoonVault",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "MoonVault.hex",
+  "sha256": "fc3fb80caa3aef0a9f6735112181bdc7eb2d50684d120d48e3a1e65c924d5ea6",
+  "size": 4661,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/moon-vault/MoonVault.hex",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/moon-vault",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/moon-vault/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "MoonVault · game.c",
+      "locator": "main, A transitions, vertical velocity and score > 5",
+      "supports": "First press starts the run. Further presses cause a jump only at ground level. The obstacle advances two pixels per tick until six have passed, then three. Jump parameters stay fixed."
+    }
+  ],
+  "limits": [
+    "The illustration includes a crescent and a suited runner. No simulated lunar gravity or physical speed is inferred from the sprite."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_moon_vault.png",
+      "sha256": "53df047abdaf284cd613026adfcfde5e74466bc3210ef004472eb39500ed48cc"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/fc3fb80caa3aef0a9f6735112181bdc7eb2d50684d120d48e3a1e65c924d5ea6/01.png",
+        "sha256": "50b1fa76b07b62dcb915e39b12bda501f3e9cfa656e6dbece4138fd2419c259a"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/fc3fb80caa3aef0a9f6735112181bdc7eb2d50684d120d48e3a1e65c924d5ea6/02.png",
+        "sha256": "a996be644067fe631bc207ec34237a70474b6220c95cdf40540773af25c809dd"
+      }
+    ]
+  }
+}

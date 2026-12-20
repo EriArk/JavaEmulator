@@ -1,0 +1,58 @@
+{
+  "id": "abyssme.step-tower",
+  "platform": 25,
+  "title": "StepTower",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "StepTower.hex",
+  "sha256": "6e22054c0b5d153af943c6b72bcb4618ff5c825c8787e4a939c8ce2d94282867",
+  "size": 5152,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/step-tower/StepTower.hex",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/step-tower",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/step-tower/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "StepTower · game.c",
+      "locator": "main, intersection of left and width, reset and movement",
+      "supports": "A drops the moving block. Only the overlap becomes the next floor. No overlap ends the game. Width never recovers without a restart."
+    }
+  ],
+  "limits": [
+    "The eight visible floors form a scrolling window. Eight is not a height limit."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_step_tower.png",
+      "sha256": "cbb7bbe22cccac08f522112076e3b5e6327c2bc21a86983623332844402f9caa"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/6e22054c0b5d153af943c6b72bcb4618ff5c825c8787e4a939c8ce2d94282867/01.png",
+        "sha256": "08a0b9b0cc338a520b4ffcbd600a4ae815a791fb3f4c1272e02a817caa3c4f7d"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/6e22054c0b5d153af943c6b72bcb4618ff5c825c8787e4a939c8ce2d94282867/02.png",
+        "sha256": "d263e8f1691a807c2426053d9099dca242ba4a02a59a5c85d5d6ac61672bfdd8"
+      }
+    ]
+  }
+}

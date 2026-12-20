@@ -1,0 +1,58 @@
+{
+  "id": "abyssme.petal-pairs",
+  "platform": 27,
+  "title": "PetalPairs",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "PetalPairs.bin",
+  "sha256": "c4f73698a5823666222977098ae96f09addd6a43ce56c04ee6c2d093d524429a",
+  "size": 1502,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/petal-pairs/PetalPairs.bin",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/petal-pairs",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/petal-pairs/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "PetalPairs · game.c",
+      "locator": "card, deck initialisation, second and found masks",
+      "supports": "Twelve cards in six pairs. Shapes are distinguished by both colour and the number of dark marks. A reveals a card. A mismatched pair stays face up until the next key press."
+    }
+  ],
+  "limits": [
+    "Dark marks are a second cue drawn in the actual build. There is no claim about specific flowers, despite the title."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_petal_pairs.png",
+      "sha256": "a9d5e62a4283866d7e1c0382391b3a0dff2b942625b93991e633977f04ccbdc1"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/c4f73698a5823666222977098ae96f09addd6a43ce56c04ee6c2d093d524429a/01.png",
+        "sha256": "eacb5f0baeda886f410a76442d081ffe628ebd20f6533c59009ef74bb9f4884d"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/c4f73698a5823666222977098ae96f09addd6a43ce56c04ee6c2d093d524429a/02.png",
+        "sha256": "25391aeb865aefb0162d96cfaf008007372d7acd6e30ab1b2f2c7f299453c93a"
+      }
+    ]
+  }
+}

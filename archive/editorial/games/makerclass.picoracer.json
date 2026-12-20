@@ -1,0 +1,69 @@
+{
+  "id": "makerclass.picoracer",
+  "platform": 46,
+  "title": "PicoRacer",
+  "version": "11c4a657f649",
+  "author": "Vladimir Smitka / Maker Class",
+  "license": "MIT",
+  "file": "PicoRacer.zip",
+  "sha256": "3dc84c43089127e92b04094b6c94c48aed282ce5291b425483e04c0d4f9cc93f",
+  "size": 14668,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/picoracer/PicoRacer.zip",
+  "source": "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picoracer",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/MakerClassCZ/picogame/blob/11c4a657f649314aa88590c696cc36aa2460221a/games/picoracer/code.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-09-24",
+      "by": "Vladimir Smitka / Maker Class",
+      "title": "PicoRacer · code.py",
+      "locator": "Controls, NLAPS, NGHOST and recording arrays, heading and car sprites",
+      "supports": "B starts and accelerates. A brakes and reverses. The player drives red. Four looping ghosts replay recorded positions from earlier laps. Kenney’s Racing Pack supplies the track and cars."
+    },
+    {
+      "url": "https://github.com/MakerClassCZ/picogame/blob/11c4a657f649314aa88590c696cc36aa2460221a/games/picoracer/metadata.json",
+      "type": "developer",
+      "language": "cs",
+      "date": "2026-09-24",
+      "by": "Vladimir Smitka / Maker Class",
+      "title": "PicoRacer · metadata.json",
+      "locator": "Czech desc field and author, in the packaged ZIP and the corresponding source tree",
+      "supports": "Maker Class describes a top-down race with a moving camera, a lap ghost and a Kenney CC0 track."
+    }
+  ],
+  "limits": [
+    "The ghost records samples and can loop. REC_MAX stores about 31 seconds, so no unbounded or exact real-time replay is promised. Archive version is the prefix of the upstream revision. Track and car art credited separately from the MIT program."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "imageAttribution": "Kenney · Racing Pack · CC0",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_picoracer.png",
+      "sha256": "b22878ba138a2efb4933e2b3182f036328c5a522a81aed7fe77e9e0aaecb514a"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/3dc84c43089127e92b04094b6c94c48aed282ce5291b425483e04c0d4f9cc93f/01.png",
+        "sha256": "04e184d954777ee3eefd7f9e3ac6909d7fe379548104c6aa03d179556c636b21"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/3dc84c43089127e92b04094b6c94c48aed282ce5291b425483e04c0d4f9cc93f/02.png",
+        "sha256": "7c1e42ca9ef72ad27fb995014bbe57e0d9aabc5551b69b0fa25eb3ce53d880fa"
+      }
+    ]
+  }
+}

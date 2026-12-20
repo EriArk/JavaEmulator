@@ -1,0 +1,69 @@
+{
+  "id": "makerclass.picowing",
+  "platform": 46,
+  "title": "Pico Wing",
+  "version": "11c4a657f649",
+  "author": "Vladimir Smitka / Maker Class",
+  "license": "MIT",
+  "file": "PicoWing.zip",
+  "sha256": "e03ce021f68c3051f4fedf444dcdbfad5a809c3ce113019319e18eb5fbb27d73",
+  "size": 16520,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/picowing/PicoWing.zip",
+  "source": "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picowing",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/MakerClassCZ/picogame/blob/11c4a657f649314aa88590c696cc36aa2460221a/games/picowing/code.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-09-24",
+      "by": "Vladimir Smitka / Maker Class",
+      "title": "Pico Wing · code.py",
+      "locator": "Gun heat and reset, firing and cooling, bomb, chain reset when a raider passes. Lines 35–36 credit the art.",
+      "supports": "A fires automatically but overheating locks the gun. B spends a bomb. An escape resets the chain. Player and enemy art are credited to Kenney Pixel Shmup, CC0."
+    },
+    {
+      "url": "https://github.com/MakerClassCZ/picogame/blob/11c4a657f649314aa88590c696cc36aa2460221a/games/picowing/metadata.json",
+      "type": "developer",
+      "language": "cs",
+      "date": "2026-09-24",
+      "by": "Vladimir Smitka / Maker Class",
+      "title": "Pico Wing · metadata.json",
+      "locator": "Czech desc field and author in the ZIP",
+      "supports": "Maker Class identifies a vertical shooter, autofire, a panic bomb and the kill-chain multiplier."
+    }
+  ],
+  "limits": [
+    "The irregular spelling PicoWing in the package filename is preserved. The game displays Pico Wing. The example assumes a bomb is still in reserve."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "imageAttribution": "Kenney · Pixel Shmup · CC0",
+    "cover": {
+      "path": "app/src/main/res/drawable-nodpi/archive_picowing.png",
+      "sha256": "3220b4662ebaa5e490af460f9744424f10974b32465f7a260012292967fdd807"
+    },
+    "frames": [
+      {
+        "path": "app/src/main/assets/archive/edition-frames/e03ce021f68c3051f4fedf444dcdbfad5a809c3ce113019319e18eb5fbb27d73/01.png",
+        "sha256": "b42939ee1912c843b01d70524b0f9098f5187963fdd3b2328e8fd4a808096f84"
+      },
+      {
+        "path": "app/src/main/assets/archive/edition-frames/e03ce021f68c3051f4fedf444dcdbfad5a809c3ce113019319e18eb5fbb27d73/02.png",
+        "sha256": "716d11875b98ed752c04a6f726c98c9125bee52d69f5ec339595c81f5536136f"
+      }
+    ]
+  }
+}

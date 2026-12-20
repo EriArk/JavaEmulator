@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.dock-push",
+  "platform": 82,
+  "title": "DockPush",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "DockPush.bin",
+  "sha256": "6050bfa9de4add5604f788cd0eb45a199338b1c5ccced2bdecd0f70b617d6dd4",
+  "size": 1342,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push/DockPush.bin",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "DockPush · game.c",
+      "locator": "startAt, cargo, dock, walls, direction input and stage counter",
+      "supports": "Each of three stages has a target and one pushable crate. Movement into the crate pushes it if space permits. B resets that stage, A on the goal advances."
+    }
+  ],
+  "limits": [
+    "The third goal cycles back to the first. No additional stages, counter for time or pulling action."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push/frames/01.png",
+        "size": 363,
+        "sha256": "a7ed391e6f4bbef053d46a3f70d4963a011648a8063ed6fa93338fb9af36b926"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/dock-push/frames/02.png",
+        "size": 354,
+        "sha256": "eb05579e79388a21b17ce3d30b8496372d5317beb40bc2c0c845c98b4b2ecce9"
+      }
+    ],
+    "thumbnailSHA256": "76662423faec9a12e2da1859ef98608ce25846fcc2a253833c4274e623bc9065"
+  }
+}

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CARD_FIELDS = ('device', 'year', 'maker', 'country', 'specs', 'copy', 'sources',
                'sourceLabels', 'sourceTopics', 'citations', 'sections', 'edition')
 GAME_FIELDS = ('id', 'platform', 'version', 'title', 'author', 'license', 'source', 'sha256',
-               'description', 'sources', 'sourceLabels', 'sourceTopics', 'imageCredit', 'notice', 'file')
+               'description', 'sources', 'sourceLabels', 'sourceTopics', 'imageCredit', 'imageAttribution', 'notice', 'file')
 WEB_LANGUAGES = ('ar', 'he')
 
 
