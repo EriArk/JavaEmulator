@@ -18,13 +18,14 @@ now tells 90 platform and device stories in ten languages. From an exhibit
 visitors can read on, follow a source for an individual chapter or propose
 a correction. All 216 stops in 36 tours have their own narration and evidence.
 Catalogue 25 refreshes 45 downloadable game descriptions and the Playdate
-note. The downloadable game packages and public APK offers are unchanged.
+note. The game packages remain separate downloads.
 
-**Public source and private Android build.** The eight-language reader
-keeps the short article, adds 428 chapters and returns visitors to their
-place on a tour. Existing RC 10 users can download the revised short
-readings from Museum content. The full reader requires a new APK.
-[Checks and availability](docs/checks/2026-12-20-museum.md) ·
+**[1.0.0 RC 11](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11) (build 354).** The eight-language reader now ships on public ARM64 and
+ARMv7 and in the separate experimental ARM64 build. It keeps the short
+article, adds 428 chapters and returns visitors to their place on a tour.
+RC 10 can download the short readings. Upgrade for the full chapters
+and sources. Catalogue 26 offers both public APKs.
+[Release checks](docs/checks/2026-12-20-rc11.md) · [Checks and availability](docs/checks/2026-12-20-museum.md) ·
 [Research and earlier checkpoints](archive/editorial/PROGRESS.md).
 
 ## 2026-12-19 — Save controls from the editor

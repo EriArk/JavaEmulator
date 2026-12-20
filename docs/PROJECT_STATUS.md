@@ -25,10 +25,10 @@ note share the same edition. Android carries eight languages. The website
 adds Arabic and Hebrew. The [research log](../archive/editorial/PROGRESS.md)
 records changes from the original 21 differing exhibit translations.
 
-**Android availability.** A public RC 10 install accepted the update and
-opened the new short Nokia 6230 reading. The chapters and section-specific
-references are in the private test build. No new APK was distributed.
-[Verification and limits](checks/2026-12-20-museum.md) include the API 30
+**[1.0.0 RC 11](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11) (build 354).** The chapters and sources are now in both public APKs
+and the separate tester APK. Signed public catalogue 26 and tester feed 21
+offer the matching builds. [Release and in-app upgrade checks](checks/2026-12-20-rc11.md).
+The earlier [museum checks](checks/2026-12-20-museum.md) cover the API 30
 emulator, all 127 signed downloads and the ten public language versions.
 See the [register](../archive/editorial/review.tsv) for individual records.
 

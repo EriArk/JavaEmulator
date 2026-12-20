@@ -257,3 +257,7 @@ The site can now import directions for all 59 public ARM64 players from the same
 ## 2026-12-20 · 14:07 UTC · Published website and signed catalogue 25
 
 The [acceptance report](../../docs/checks/2026-12-20-museum.md) records the ten published languages, 102 matching Android assets, all 127 verified reading downloads and public RC 10 opening the new Nokia label. The full reader is in a private APK. The public site at main-sites 96789e1 and the shared import at 0b1cd01c agree. The media index now points to the reviewed evidence for the 86 exhibits used in tours. All nine edition tests passed. The register marks private-apk for the full Android edition and web-live for the deployed website.
+
+## 2026-12-20 · RC 11 distribution
+
+The [release record](../../docs/checks/2026-12-20-rc11.md) covers both public APKs, the separate tester build, public catalogue 26 and the in-app upgrades. All 352 register entries now mark the released Android edition. The museum content is unchanged from catalogue 25. The website update only changed download information.
