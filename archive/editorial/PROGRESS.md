@@ -13,3 +13,7 @@ The starting Android checkout is [e727721b](https://github.com/EriArk/JavaEmulat
 ## 2026-12-20 · 07:49 UTC · DoJa and the N503i
 
 The [review register](review.tsv) tracks individual edits against the [intake](inventory.tsv). Source means edited text awaiting a build and a site import. [DoJa evidence](evidence/doja.json) links 19 publications to the label, facts and individual paragraphs by one-based section and paragraph number. Japanese interviews, tests and operator notices distinguish the compressed size limit from phone storage, late-night play from a market survey, and directory closure from the end of i-mode. The first two long readings are 440 and 203 Russian words. The English label is 85 words. All eight language texts were written against those passages. No native-speaker certification. The existing platform-history validator passed.
+
+## 2026-12-20 · 08:00 UTC · J-SKY and ezplus
+
+Readings for the Sharp J-SH51 and Casio A3012CA distinguish the first Java services from the later pictured handsets. The JSCL exercise is checked against the linked April 2002 Java file. Contemporary tests document separate key assignments and SD storage exceptions. The au card distinguishes a free preview from the charge to exchange moves. The evidence records link each paragraph to a source in all eight editions. Source stage only.

@@ -1,2 +1,4 @@
 type	id	locales_read_against_evidence	references	sections	RU_reading_words	EN_card_words	Android	web
+exhibit	jsky	en ru es pt-BR fr de ja zh-CN	13	5	470	68	source	source
 exhibit	doja	en ru es pt-BR fr de ja zh-CN	19	8	643	85	source	source
+exhibit	ezplus	en ru es pt-BR fr de ja zh-CN	12	5	452	64	source	source

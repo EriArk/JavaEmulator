@@ -1,0 +1,203 @@
+{
+  "id": "jsky",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/3434.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2001-04-17",
+      "by": "白根雅彦 / ケータイ Watch",
+      "title": "セガ、J-フォンとJavaサービスで技術提携",
+      "locator": "API paragraph",
+      "supports": "Smilebit’s work on JSCL sprite functions, distinct from Sega’s general content agreement.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://game.watch.impress.co.jp/docs/20010417/jphone.htm",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2001-04-17",
+      "by": "船津稔 / GAME Watch",
+      "title": "J-PHONE、JAVAサービスの提供を6月より開始",
+      "locator": "J-Sky, CLDC + MIDP, JSCL and Sega",
+      "supports": "June plans, base profile, extension name, 30 KB compressed, division of labour.",
+      "passages": [
+        "facts",
+        "1.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/4956.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2001-06-19",
+      "by": "松下麻利 / ケータイ Watch",
+      "title": "J-フォンのJavaサービスが22日スタート",
+      "locator": "Opening and game list",
+      "supports": "29 listings and 57 apps announced. Regional J-SH07 rollout, Pengo and Konami baseball.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/news/0106/21/jjava_m.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2001-06-21",
+      "by": "ITmedia",
+      "title": "マルチメディアに特化するJ-フォンのJava",
+      "locator": "赤川光慶 on graphics, p. 1",
+      "supports": "Reuse of older games and drawing small movable pictures with the added library.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0203/08/n_j1.html",
+      "type": "developer",
+      "language": "ja",
+      "date": "2002-03-08",
+      "by": "伊藤広明 / ITmedia",
+      "title": "J-フォン Javaアプリがやってきた！",
+      "locator": "JDP launch and Javaアプリのおさらい",
+      "supports": "Specifications, public SDK and registration. MIDP and JSCL. 80 KB application limit within the 100 KB allowance.",
+      "passages": [
+        "2.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/8532.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2002-03-05",
+      "by": "湯野康隆 / ケータイ Watch",
+      "title": "一般プログラマーがJ-フォンのJavaアプリを公開できるサイト",
+      "locator": "Jアプリ★ゲット",
+      "supports": "Menu path and ten submissions visible on 5 March, examples.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0204/12/n_jjava_3.html",
+      "type": "developer",
+      "language": "ja",
+      "date": "2002-04-12",
+      "by": "伊藤広明 / ITmedia",
+      "title": "2Dグラフィックスしよう その2",
+      "locator": "Page 3, 2Dグラフィックスを使ったゲームサンプル",
+      "supports": "Two poses made from four tiles each, ninth pattern reused with palettes, triangle, steering and scoring.",
+      "passages": [
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0204/12/Sample2Ds.java",
+      "type": "primary",
+      "language": "ja",
+      "date": "2002-04-09",
+      "by": "K. Iguchi / ITmedia",
+      "title": "Sample2Ds.java",
+      "locator": "File header, SpriteCanvas, drawSpriteChar and collision branch",
+      "supports": "Target MIDP (JSCL1.0). Single ball graphic 8 drawn with different attributes. Collision ends play or increments score.",
+      "passages": [
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/showcase_top/8429.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2002-03-01",
+      "by": "白根雅彦 et al. / ケータイ Watch",
+      "title": "J-SH51（アストロネイビー）",
+      "locator": "Photos and technical table",
+      "supports": "Display, card slot on right, 500 KB, recording from a CD player.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0203/02/n_jsh.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2002-03-01",
+      "by": "斎藤健二 / ITmedia",
+      "title": "パケット対応「J-SH51」発売",
+      "locator": "Page 1, launch and colours",
+      "supports": "Sharp, launch date, shop price with new contract in Tokyo, white restricted to Tokai, prior June launch.",
+      "passages": [
+        "facts",
+        "1.1",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0203/02/n_jsh_3.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2002-03-01",
+      "by": "斎藤健二 / ITmedia",
+      "title": "公式以外の無料アプリも使える，Javaアプリ",
+      "locator": "Page 3, Java and SD",
+      "supports": "Generational change from 30 to 100 KB, execution from SD and reaction of Ulala.",
+      "passages": [
+        "3.2",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0203/08/n_game.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2002-03-08",
+      "by": "西尾ゆき / ITmedia",
+      "title": "特捜J-SH51（5）・ゼビウス",
+      "locator": "Page 1, memory, service path, controls and test",
+      "supports": "Xevious, Space Harrier restrictions, Tokyo-era Japanese service fee, aircraft, air and ground fire, remapping, F key and hidden Sol.",
+      "passages": [
+        "card",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0203/08/n_game_2.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2002-03-08",
+      "by": "西尾ゆき / ITmedia",
+      "title": "特捜J-SH51（5）・飛行中毒",
+      "locator": "Page 2, 3D typing game",
+      "supports": "Sega and UGA credits, numbered letters, spell, climb, timer and missed inputs.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The 57 announced programs include utilities. Do not count them as games or units sold. An SD-compatible phone did not make every title transferable. The shop quote is not a suggested nationwide price. No audited model total found in these launch and subscription reports.",
+    "The code file linked under Sample2Ds.java says Sample2Db.java internally. Its header credits K. Iguchi and a drawing by H.End. The accompanying explanation is signed 伊藤広明. Neither is attributed to Smilebit. A blocked Namco press page is not a source."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN"
+  ]
+}

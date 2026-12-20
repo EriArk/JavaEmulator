@@ -333,49 +333,444 @@
       "image": "design-concepts/platform-stickers/jsky.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/3434.html",
+        "https://game.watch.impress.co.jp/docs/20010417/jphone.htm",
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/4956.html",
+        "https://www.itmedia.co.jp/mobile/news/0106/21/jjava_m.html",
         "https://www.itmedia.co.jp/mobile/0203/08/n_j1.html",
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/8532.html",
         "https://www.itmedia.co.jp/mobile/0204/12/n_jjava_3.html",
-        "https://k-tai.watch.impress.co.jp/static/data/catalog/2002/04/jphone/index.htm",
-        "https://www.jstage.jst.go.jp/article/iieej/35/6/35_6_926/_article/-char/ja/"
+        "https://www.itmedia.co.jp/mobile/0204/12/Sample2Ds.java",
+        "https://k-tai.watch.impress.co.jp/cda/article/showcase_top/8429.html",
+        "https://www.itmedia.co.jp/mobile/0203/02/n_jsh.html",
+        "https://www.itmedia.co.jp/mobile/0203/02/n_jsh_3.html",
+        "https://www.itmedia.co.jp/mobile/0203/08/n_game.html",
+        "https://www.itmedia.co.jp/mobile/0203/08/n_game_2.html"
       ],
       "specs": {
-        "software": "J-SKY Java",
-        "region": "Japan"
+        "display": "120 × 160 px",
+        "software": "J-SKY Java / JSCL",
+        "media": "SD"
       },
       "copy": {
         "en": {
-          "headline": "Arcade sprites on a phone",
-          "article": "When J-PHONE introduced its own Java service in 2001, it gave developers dedicated sprite and graphics functions instead of relying solely on standard mobile Java. The Sharp J-SH51 of 2002 belonged to the next generation of these handsets, with a color screen and packet communication. J-PHONE's support for sprite graphics attracted arcade-style games, while its early work with MascotCapsule brought three-dimensional characters to tiny displays. A mobile phone was beginning to resemble a miniature arcade cabinet."
+          "headline": "A shorter trip for the thumb",
+          "article": "Playing Xevious on Sharp’s J-SH51, ITmedia reviewer Yuki Nishio moved the two fire buttons. By default the star key shot at aircraft and zero bombed the ground. She put them on 3 and 6 instead. Her thumb had less ground to cover going up and down one column. On the directional pad she could lean on the centre key as much as she liked. The game ignored it."
         },
         "ru": {
-          "headline": "Аркады на японском телефоне",
-          "article": "В 2001 году J-PHONE запустила собственный Java-сервис, предоставив разработчикам специальные средства работы со спрайтами и графикой. Sharp J-SH51, появившийся в 2002-м, относился уже к следующему поколению таких аппаратов, с цветным экраном и пакетной передачей данных. Поддержка спрайтов привлекла создателей аркад, а сотрудничество с разработчиками MascotCapsule позволило вывести на крошечные экраны трёхмерных персонажей. Мобильный телефон начинал напоминать миниатюрный игровой автомат."
+          "headline": "Большому пальцу так ближе",
+          "article": "Взявшись за Xevious на Sharp J-SH51, обозревательница ITmedia Юки Нисио переназначила клавиши стрельбы. По умолчанию звёздочка отвечала за огонь по самолётам, ноль за бомбы. Нисио перенесла их на тройку и шестёрку. Большому пальцу оказалось ближе ходить вверх и вниз по одному столбцу. А на клавишу в центре крестовины можно было наваливаться всем пальцем. Во время полёта игра на неё не реагировала."
         },
         "es": {
-          "headline": "Sprites de recreativa en un teléfono",
-          "article": "En 2001, J-PHONE estrenó un servicio Java con funciones propias para dibujar gráficos y mover sprites. Los programadores podían ir más allá de lo que ofrecía Java móvil de serie. El Sharp J-SH51, de 2002, ya tenía pantalla en color y comunicación por paquetes. Los sprites atrajeron juegos de estilo recreativo, y los primeros trabajos con MascotCapsule llevaron personajes tridimensionales a esas pantallas diminutas. El teléfono empezaba a parecerse a una recreativa de bolsillo."
+          "headline": "Menos recorrido para el pulgar",
+          "article": "Al probar Xevious en el Sharp J-SH51, Yuki Nishio, de ITmedia, cambió los dos botones de disparo. En la configuración inicial se pulsaba el asterisco para derribar aviones y el cero para bombardear el suelo. Los trasladó al 3 y al 6. Al subir y bajar por la misma columna, el pulgar recorría menos distancia. En la cruceta podía apoyar el dedo entero. El juego ignoraba la tecla central."
         },
         "pt-BR": {
-          "headline": "Sprites de fliperama no celular",
-          "article": "Em 2001, a J-PHONE lançou um serviço Java com funções próprias para desenhar gráficos e movimentar sprites. Os desenvolvedores podiam ir além dos recursos do Java móvel padrão. O Sharp J-SH51, de 2002, já trazia tela colorida e comunicação por pacotes. Os sprites atraíram jogos no estilo dos fliperamas. Com as primeiras experiências da J-PHONE com o MascotCapsule, personagens tridimensionais chegaram à telinha. O celular começava a lembrar um fliperama em miniatura."
+          "headline": "Um atalho para o polegar",
+          "article": "Ao testar Xevious no Sharp J-SH51, Yuki Nishio, da ITmedia, mudou os dois botões de tiro. Na configuração original, o asterisco servia para atingir aviões e o zero para bombardear o solo. Ela transferiu os comandos para o 3 e o 6. Subindo e descendo pela mesma coluna, o polegar percorria uma distância menor. No direcional, dava para apoiar o dedo inteiro. O jogo ignorava a tecla central."
         },
         "fr": {
-          "headline": "Des sprites d’arcade sur téléphone",
-          "article": "En 2001, J-PHONE a lancé son propre service Java. Des fonctions graphiques dédiées, notamment pour les sprites, permettaient d’aller au-delà du Java mobile standard. Le Sharp J-SH51 de 2002 appartenait à la génération suivante, avec écran couleur et transmission par paquets. Les sprites ont attiré les jeux de type arcade. Les premiers travaux de J-PHONE avec MascotCapsule ont même amené des personnages en trois dimensions sur ces petits écrans. Le téléphone commençait à ressembler à une borne d’arcade miniature."
+          "headline": "Un raccourci pour le pouce",
+          "article": "En essayant Xevious sur le Sharp J-SH51, Yuki Nishio, d’ITmedia, a déplacé les deux commandes de tir. Au départ, l’étoile servait à abattre les avions et le zéro à bombarder le sol. Elle a choisi le 3 et le 6. Le pouce avait moins de chemin à faire en montant et en descendant le long d’une colonne. Sur la croix directionnelle, elle pouvait appuyer à plat. Le jeu ignorait la touche centrale."
         },
         "de": {
-          "headline": "Arcade-Sprites auf dem Handy",
-          "article": "Als J-PHONE 2001 seinen Java-Dienst einführte, konnten Entwickler neben den üblichen Funktionen von mobilem Java auch eigene Grafik- und Sprite-Funktionen des Anbieters nutzen. Das Sharp J-SH51 von 2002 gehörte bereits zur nächsten Generation mit Farbdisplay und paketbasierter Datenübertragung. Die Sprites machten das Telefon für Arcade-Spiele interessant. Aus der frühen Arbeit mit MascotCapsule kamen sogar dreidimensionale Figuren auf die kleinen Bildschirme. Das Handy begann, einem winzigen Spielautomaten zu ähneln."
+          "headline": "Der kürzere Weg für den Daumen",
+          "article": "Als Yuki Nishio von ITmedia auf dem Sharp J-SH51 Xevious spielte, verlegte sie die beiden Feuertasten. Ab Werk schoss man mit der Sterntaste auf Flugzeuge und warf mit der Null Bomben ab. Nishio wählte die 3 und die 6. In derselben Spalte auf und ab war der Weg für den Daumen kürzer. Auf dem Steuerkreuz konnte sie den Finger flach auflegen. Die Taste in der Mitte ignorierte das Spiel."
         },
         "ja": {
-          "headline": "携帯電話でアーケードのスプライトを",
-          "article": "2001年にJ-PHONEが始めたJavaサービスでは、標準的な携帯向けJavaに加え、スプライトや描画の専用機能が使えた。2002年のシャープ製J-SH51は、カラー画面とパケット通信を備えた次世代の端末だった。スプライト機能はアーケード風のゲームを呼び込み、MascotCapsuleの早期採用で小さな画面に立体的なキャラクターも登場した。携帯電話が、手のひらサイズのゲーム筐体に近づいていた。"
+          "headline": "親指の移動距離",
+          "article": "シャープのJ-SH51で「ゼビウス」を試したITmediaの西尾ゆきは、攻撃ボタンの配置を変えた。初期設定では対空攻撃が「＊」、対地攻撃が「0」。これを「3」と「6」に割り当て、横並びから縦並びにすると、親指の移動距離が短くなった。方向パッドは親指全体で押さえて動かせた。ゲーム中は中央のFキーが反応しないからだ。"
         },
         "zh-CN": {
-          "headline": "手机上的街机精灵",
-          "article": "2001 年，J-PHONE 推出了自己的 Java 服务。开发者除了标准移动 Java 的功能，还能调用专门的精灵和绘图函数。2002 年的夏普 J-SH51 属于下一代机型，配有彩屏，支持分组通信。精灵绘图吸引了街机风格的游戏，而 J-PHONE 对 MascotCapsule 的早期应用，让立体角色也登上了小小的屏幕。手机开始有了迷你街机的模样。"
+          "headline": "拇指少走了一段路",
+          "article": "ITmedia的西尾由纪用夏普J-SH51玩《铁板阵》时，改了两个开火键的位置。默认设置是按星号键打飞机，按0键轰炸地面。她改用同一列的3和6，拇指上下移动的距离比左右移动短。另一只拇指可以整个压在方向键上转动。飞行时，方向键正中的F键不起作用。"
         }
-      }
+      },
+      "sourceLabels": [
+        "ケータイ Watch · セガ、J-フォンとJavaサービスで技術提携 · 2001-04-17",
+        "GAME Watch · J-PHONE、JAVAサービスの提供を6月より開始 · 2001-04-17",
+        "ケータイ Watch · J-フォンのJavaサービスが22日スタート · 2001-06-19",
+        "ITmedia · マルチメディアに特化するJ-フォンのJava · 2001-06-21",
+        "ITmedia · J-フォン Javaアプリがやってきた！ · 2002-03-08",
+        "ケータイ Watch · 一般プログラマーがJ-フォンのJavaアプリを公開できるサイト · 2002-03-05",
+        "ITmedia · 2Dグラフィックスしよう その2 · 2002-04-12",
+        "ITmedia · Sample2Ds.java · 2002-04-09",
+        "ケータイ Watch · J-SH51（アストロネイビー） · 2002-03-01",
+        "ITmedia · パケット対応「J-SH51」発売 · 2002-03-01",
+        "ITmedia · 公式以外の無料アプリも使える，Javaアプリ · 2002-03-01",
+        "ITmedia · 特捜J-SH51（5）・ゼビウス · 2002-03-08",
+        "ITmedia · 特捜J-SH51（5）・飛行中毒 · 2002-03-08"
+      ],
+      "citations": {
+        "card": [
+          12
+        ],
+        "facts": [
+          2,
+          9,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              10
+            ],
+            [
+              1,
+              2,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The arcade in the phone menu",
+              "paragraphs": [
+                "On 22 June 2001 the first customers in the Tokyo region could buy Sharp’s J-SH07 and try J-PHONE’s Java service. The operator announced 57 applications under 29 menu entries. Sega offered Pengo. Konami brought a version of its baseball game. In Hokkaido the new handset was due the next day.",
+                "How much work would it take to bring over an old game? J-PHONE’s Akagawa talked about drawing the characters. The standard set of phone Java tools, MIDP, could draw lines and fill shapes. Arcade programmers knew another way to work. Put a small picture called a sprite over the scenery and move it around. Sega’s studio Smilebit helped build the sprite functions for J-PHONE’s own extra library, JSCL."
+              ]
+            },
+            "ru": {
+              "heading": "Игровой автомат в меню телефона",
+              "paragraphs": [
+                "22 июня 2001 года первые покупатели в окрестностях Токио могли взять в руки Sharp J-SH07 и опробовать сервис Java от J-PHONE. Под 29 пунктами меню оператор обещал 57 программ. У Sega нашлась Pengo, у Konami версия её бейсбольной игры. На Хоккайдо поставку телефона ждали днём позже.",
+                "Сколько труда стоило перенести старую игру на телефон? Акагава из J-PHONE объяснял это на примере отрисовки персонажей. В стандартный набор средств Java для мобильников, MIDP, входили функции для рисования линий и закрашивания фигур. У программистов игровых автоматов был привычный приём. Поверх фона накладывали маленькую картинку, спрайт, и двигали её по экрану. Студия Smilebit из группы Sega помогла разработать функции для работы со спрайтами, которые вошли в дополнительную библиотеку J-PHONE под названием JSCL."
+              ]
+            },
+            "es": {
+              "heading": "Un salón recreativo en el menú",
+              "paragraphs": [
+                "El 22 de junio de 2001 los primeros clientes de la región de Tokio pudieron comprar el Sharp J-SH07 y probar el servicio Java de J-PHONE. El operador anunció 57 aplicaciones repartidas en 29 entradas del menú. Sega ofrecía Pengo y Konami una versión de su juego de béisbol. En Hokkaido se esperaba el teléfono para el día siguiente.",
+                "¿Cuánto trabajo suponía adaptar un juego antiguo? Akagawa, de J-PHONE, puso el ejemplo de los personajes. MIDP, el conjunto estándar de herramientas Java para móviles, permitía dibujar líneas y rellenar formas. Los programadores de recreativas conocían otra técnica. Superponían una imagen pequeña, llamada sprite, al escenario y la movían. El estudio Smilebit de Sega colaboró en las funciones de sprites de JSCL, la biblioteca adicional de J-PHONE."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O fliperama no menu do celular",
+              "paragraphs": [
+                "Em 22 de junho de 2001, os primeiros clientes da região de Tóquio puderam comprar o Sharp J-SH07 e experimentar o serviço Java da J-PHONE. A operadora anunciou 57 aplicativos distribuídos por 29 itens de menu. A Sega oferecia Pengo e a Konami, uma versão de seu jogo de beisebol. Em Hokkaido, a chegada do aparelho estava prevista para o dia seguinte.",
+                "Quanto trabalho dava adaptar um jogo antigo? Akagawa, da J-PHONE, deu o exemplo dos personagens. O conjunto padrão de recursos Java para celulares, o MIDP, permitia traçar linhas e preencher formas. Os programadores de fliperamas conheciam outro jeito. Sobrepunham ao cenário uma pequena figura, o sprite, e a moviam pela tela. O estúdio Smilebit, da Sega, ajudou a criar as funções de sprites da JSCL, a biblioteca adicional da J-PHONE."
+              ]
+            },
+            "fr": {
+              "heading": "La salle d’arcade dans le menu",
+              "paragraphs": [
+                "Le 22 juin 2001, les premiers clients de la région de Tokyo peuvent acheter le Sharp J-SH07 et essayer le service Java de J-PHONE. L’opérateur annonce 57 applications réparties sous 29 entrées du menu. Sega propose Pengo et Konami une adaptation de son jeu de base-ball. À Hokkaidō, le téléphone est attendu le lendemain.",
+                "Quel travail demande l’adaptation d’un ancien jeu ? Chez J-PHONE, Akagawa prend l’exemple des personnages. MIDP, la boîte à outils standard de Java pour téléphones, permet de tracer des lignes et de remplir des formes. Les programmeurs de jeux d’arcade ont une autre habitude. Ils posent une petite image, le sprite, sur le décor et la déplacent. Smilebit, un studio de Sega, participe à la création des fonctions de gestion des sprites de JSCL, la bibliothèque complémentaire de J-PHONE."
+              ]
+            },
+            "de": {
+              "heading": "Die Spielhalle im Telefonmenü",
+              "paragraphs": [
+                "Am 22. Juni 2001 konnten die ersten Kunden im Raum Tokio das Sharp J-SH07 kaufen und den Java-Dienst von J-PHONE ausprobieren. Der Betreiber kündigte 57 Anwendungen unter 29 Menüeinträgen an. Sega steuerte Pengo bei, Konami eine Fassung seines Baseballspiels. Auf Hokkaidō erwartete man das Telefon einen Tag später.",
+                "Wie viel Arbeit machte die Umsetzung eines alten Spiels? Akagawa von J-PHONE erklärte es am Beispiel der Spielfiguren. Mit MIDP, dem Standardwerkzeug für Java auf Handys, konnte man Linien ziehen und Flächen füllen. Die Programmierer von Spielhallenspielen kannten ein anderes Verfahren. Sie legten ein kleines Bild, ein sogenanntes Sprite, über die Kulisse und bewegten es. Segas Studio Smilebit wirkte an den Sprite-Funktionen von JSCL mit, der zusätzlichen Programmbibliothek von J-PHONE."
+              ]
+            },
+            "ja": {
+              "heading": "携帯のメニューにアーケードゲーム",
+              "paragraphs": [
+                "2001年6月22日、関東・甲信越ではシャープのJ-SH07が店頭に並び、J-フォンのJavaサービスを試せるようになった。開始にあたって発表されたのは29のメニュー項目に計57本のアプリ。セガの「ペンゴ」もあれば、コナミの「パワフルプロ野球」の携帯版もあった。北海道での端末発売は翌日の予定だった。",
+                "昔のゲームを携帯に移すには、どれほど手がかかるのか。J-フォン東日本の赤川光慶が挙げたのは、キャラクターを描く仕組みだ。携帯向けJavaの標準仕様MIDPでは、線を引いたり図形を塗ったりする機能が中心だった。ゲーム開発者には背景に小さな絵を重ねて動かすスプライトというおなじみの手法がある。J-フォン独自の追加ライブラリJSCLで、この2Dスプライト関連の機能を開発したのがセガ傘下のスマイルビットだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "手机菜单里的街机",
+              "paragraphs": [
+                "2001年6月22日，日本关东和甲信越的第一批顾客买到了夏普J-SH07，可以试试J-PHONE的Java服务了。运营商公布的29个菜单项目里共有57个程序，有世嘉的《Pengo》，还有科乐美的棒球游戏手机版。北海道预计要晚一天才开卖这款手机。",
+                "把老游戏搬上手机有多费事？J-PHONE东日本的赤川光庆谈到了画角色的办法。手机Java的标准规格MIDP提供的绘图功能多半是画线、填色。街机开发者熟悉另一种办法，在背景上叠一张能移动的小图，叫做精灵。世嘉旗下的Smilebit工作室参与开发了J-PHONE扩展库JSCL里的二维精灵功能。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5,
+              6
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A door for hobbyists",
+              "paragraphs": [
+                "In November 2001 J-PHONE published specifications. By February it also offered registered developers a kit for making applications. In March, on the new 51 series, the Creators’ Apps menu led to Jアプリ★ゲット. On 5 March a reporter counted ten programs from independent authors there, including action games and a notepad.",
+                "In April a programming column showed readers what they could do with nine little drawings. Four squares of eight by eight pixels made a runner. Four more made a second pose. Alternating the two sets put the runner in motion."
+              ]
+            },
+            "ru": {
+              "heading": "Вход для любителей",
+              "paragraphs": [
+                "В ноябре 2001 года J-PHONE опубликовал документацию. В феврале зарегистрированным разработчикам дали и инструменты для создания программ. В марте на новых аппаратах серии 51 через пункт «Программы авторов» можно было попасть на сайт «Jアプリ★ゲット». 5 марта журналист насчитал там десять работ независимых авторов, от боевиков до записной книжки.",
+                "В апреле читателям рубрики о программировании показали, что можно сделать из девяти крохотных рисунков. Четыре квадратика по восемь на восемь точек складывались в человечка. Ещё четыре изображали его в другой позе. Стоило начать чередовать эти две картинки, и человечек бежал."
+              ]
+            },
+            "es": {
+              "heading": "La puerta de los aficionados",
+              "paragraphs": [
+                "J-PHONE publicó las especificaciones en noviembre de 2001. En febrero ya ofrecía herramientas de creación a los desarrolladores registrados. En marzo, desde el menú de aplicaciones de autor de la nueva serie 51, se accedía a Jアプリ★ゲット. El 5 de marzo un periodista contó allí diez obras de programadores independientes, desde juegos de acción hasta un bloc de notas.",
+                "En abril una columna de programación enseñó a hacer un juego con nueve dibujos diminutos. Cuatro cuadrados de ocho píxeles de lado componían la figura de un corredor. Otros cuatro lo mostraban en otra postura. Al alternar las dos imágenes, el personaje corría."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Espaço para quem programava por conta própria",
+              "paragraphs": [
+                "Em novembro de 2001, a J-PHONE publicou as especificações. Em fevereiro já oferecia ferramentas de criação a quem se cadastrasse. Em março, o menu de aplicativos de autor da nova série 51 levava ao site Jアプリ★ゲット. Em 5 de março, um repórter contou ali dez programas de autores independentes, de jogos de ação a um bloco de notas.",
+                "Em abril, uma coluna de programação ensinou a fazer um jogo com nove desenhos minúsculos. Quatro quadrados de oito por oito pixels formavam um corredor. Outros quatro mostravam o personagem em outra posição. Alternando as duas imagens, ele saía correndo."
+              ]
+            },
+            "fr": {
+              "heading": "Une place pour les amateurs",
+              "paragraphs": [
+                "En novembre 2001, J-PHONE publie ses spécifications. En février, les développeurs inscrits disposent aussi d’un kit de création. En mars, sur les nouveaux appareils de la série 51, le menu des applications de créateurs mène à Jアプリ★ゲット. Le 5 mars, un journaliste y compte dix programmes d’auteurs indépendants, du jeu d’action au bloc-notes.",
+                "En avril, une rubrique de programmation montre comment faire un jeu avec neuf petits dessins. Quatre carrés de huit pixels de côté composent un coureur. Quatre autres le représentent dans une deuxième posture. Il suffit d’alterner les deux images pour le voir courir."
+              ]
+            },
+            "de": {
+              "heading": "Zugang für Hobbyentwickler",
+              "paragraphs": [
+                "Im November 2001 veröffentlichte J-PHONE die technischen Vorgaben. Im Februar bekamen registrierte Entwickler auch die Werkzeuge zum Programmieren. Im März führte im Menü der neuen 51er-Serie der Eintrag für selbst geschriebene Anwendungen zu Jアプリ★ゲット. Am 5. März zählte ein Reporter dort zehn Programme unabhängiger Autoren, von Actionspielen bis zum Notizblock.",
+                "Im April zeigte eine Programmierkolumne, was sich aus neun winzigen Zeichnungen machen ließ. Vier Quadrate mit je acht mal acht Bildpunkten ergaben einen Läufer. Vier weitere zeigten ihn in einer zweiten Haltung. Ließ man die beiden Bilder abwechselnd erscheinen, lief die Figur los."
+              ]
+            },
+            "ja": {
+              "heading": "個人で作ったアプリの行き先",
+              "paragraphs": [
+                "2001年11月、J-フォンは仕様書を一般に公開。翌2月には登録すれば開発キットも手に入るようになった。3月、新しい51シリーズの「クリエータアプリ」から「Jアプリ★ゲット」を開くと、5日の取材時点でアクションゲームからメモ帳まで、一般の開発者の作品が10本並んでいた。",
+                "4月のプログラミング講座に、たった九つの小さな絵を使ったゲームが登場した。縦横8ドットの絵を四つ組み合わせてキャラクターの「づけ」を作る。別の四つで、もう一つのポーズを作る。交互に表示すれば走り出す。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "个人作品有了去处",
+              "paragraphs": [
+                "2001年11月，J-PHONE公开了规格说明。次年2月，注册后还能拿到开发工具。到了3月，从新款51系列手机的“创作者应用”菜单能进入“Jアプリ★ゲット”。3月5日，记者在这里数到了十个个人作品，既有动作游戏，也有记事本。",
+                "4月，一篇编程教程用九张小图做了个游戏。把四块8×8像素的方块拼成一个小人，再用四块拼出另一个姿势。来回切换这两幅图，小人就跑起来了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              8
+            ],
+            [
+              2,
+              5,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One ball, two colours",
+              "paragraphs": [
+                "Drawing number nine was a solid circle. Change the colours assigned to its pixels and the same ball appeared in red or black. The runner swung from side to side around a triangle you could steer. Touch a red ball to score a point. Touch a black one and the runner tipped over. The program for that lesson is still linked below the article.",
+                "The first J-PHONE service had allowed 30 KB per compressed download. The 51 series advertised 100 KB. The fine print mattered if you were writing a game. The application itself could take up to 80 KB. Its description file and the space for saved data had to fit inside the total too."
+              ]
+            },
+            "ru": {
+              "heading": "Один мяч двух цветов",
+              "paragraphs": [
+                "Девятым рисунком был закрашенный круг. Если поменять цвета, назначенные его точкам, один и тот же мяч можно было показывать то красным, то чёрным. Игрок двигал треугольник, вокруг которого бегун метался из стороны в сторону. Коснулся красного мяча — заработал очко. Задел чёрный — упал. Под статьёй всё ещё есть ссылка на программу из этого урока.",
+                "Вначале J-PHONE позволял загружать до 30 КБ в сжатом виде. У серии 51 красовалась цифра 100 КБ. Автору игры стоило вчитаться в условия. Самой программе полагалось не больше 80 КБ. В общий объём ещё нужно было вместить файл с её описанием и место для сохранений."
+              ]
+            },
+            "es": {
+              "heading": "Una pelota de dos colores",
+              "paragraphs": [
+                "El noveno dibujo era un círculo macizo. Al cambiar los colores asignados a sus píxeles, la misma pelota se veía roja o negra. El jugador desplazaba un triángulo y el corredor oscilaba a su alrededor. Tocar una pelota roja daba un punto. Al tocar una negra, el corredor se caía. Al pie del artículo sigue el enlace al programa.",
+                "Al principio, J-PHONE admitía descargas de hasta 30 KB comprimidos. La serie 51 anunciaba 100 KB. A quien escribía un juego le convenía leer la letra pequeña. La aplicación ocupaba como máximo 80 KB. En el total también debían caber el archivo de descripción y el espacio para guardar datos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma bola, duas cores",
+              "paragraphs": [
+                "O nono desenho era um círculo preenchido. Bastava trocar as cores atribuídas aos pixels para a mesma bola aparecer vermelha ou preta. O jogador movia um triângulo e o corredor ia de um lado para o outro em torno dele. Encostar na bola vermelha valia um ponto. Na preta, o corredor caía. O link para o programa ainda está no fim do artigo.",
+                "No início a J-PHONE permitia downloads de até 30 KB após a compactação. A série 51 anunciava 100 KB. Para quem escrevia um jogo, os detalhes faziam diferença. O aplicativo em si podia ocupar até 80 KB. O arquivo de descrição e a área para salvar dados também entravam na conta."
+              ]
+            },
+            "fr": {
+              "heading": "Une balle, deux couleurs",
+              "paragraphs": [
+                "Le neuvième dessin est un disque plein. En changeant les couleurs attribuées à ses pixels, on obtient une balle rouge ou noire. On déplace un triangle autour duquel le coureur oscille de gauche à droite. Une balle rouge rapporte un point. Une noire fait trébucher le coureur. Le lien vers le programme figure toujours au pied de l’article.",
+                "Au départ, J-PHONE accepte jusqu’à 30 Ko par téléchargement après compression. La série 51 en annonce 100. Pour l’auteur d’un jeu, le détail compte. L’application elle-même peut peser au maximum 80 Ko. Le fichier descriptif et la place réservée aux sauvegardes entrent aussi dans le total."
+              ]
+            },
+            "de": {
+              "heading": "Ein Ball, zwei Farben",
+              "paragraphs": [
+                "Die neunte Zeichnung war ein ausgefüllter Kreis. Je nachdem, welche Farben man den Bildpunkten zuwies, erschien derselbe Ball rot oder schwarz. Man steuerte ein Dreieck, um das der Läufer hin und her pendelte. Für einen roten Ball gab es einen Punkt. Bei einem schwarzen stürzte der Läufer. Unter dem Beitrag ist das Programm noch heute verlinkt.",
+                "Anfangs erlaubte J-PHONE komprimierte Downloads bis 30 KB. Die 51er-Serie warb mit 100 KB. Wer ein Spiel schrieb, musste genau hinsehen. Die Anwendung selbst durfte bis zu 80 KB belegen. In das Gesamtvolumen mussten auch die Beschreibungsdatei und der Platz für gespeicherte Daten passen."
+              ]
+            },
+            "ja": {
+              "heading": "一つの丸で二色のボール",
+              "paragraphs": [
+                "九つ目の絵は塗りつぶした丸。画素に割り当てる色を切り替えて赤い球と黒い球に使い回す。左右のキーで三角印を動かすと、「づけ」はその印を中心に左右に揺れる。赤い球に触れると1点。黒い球なら転んでゲームが終わる。講座の末尾から今もプログラムが読める。",
+                "当初のJ-フォンでは圧縮して30KBまでだったアプリが、51シリーズでは100KBをうたうようになった。ゲームを作るならその内訳が肝心だ。アプリ本体は最大80KB。アプリの情報ファイルとデータを保存する領域を合わせて100KBに収める必要があった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一个圆，两种球",
+              "paragraphs": [
+                "第九张图只是个实心圆。换一下像素对应的颜色，同一个圆就能画出红球和黑球。玩家用方向键移动三角标记，小人以它为中心左右摆动。碰到红球加一分，碰到黑球就栽倒了。今天仍能从教程末尾的链接读到这段程序。",
+                "J-PHONE最初允许下载的程序压缩后最大30 KB。51系列打出了100 KB的招牌。写游戏的人得看仔细，程序本身最多80 KB，说明文件和存档用的空间也要算进这100 KB里。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              9,
+              10,
+              11
+            ],
+            [
+              9,
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "An SD card with exceptions",
+              "paragraphs": [
+                "At the Tokyo shops Kenji Saitō visited on 1 March 2002, a new contract brought the price of the J-SH51 to about ¥29,800. White was reserved for the Tokai region. On the right of the keypad was a slot for an SD card. You could record music onto it straight from a CD player and even start Java applications from it.",
+                "Try that with Xevious or Space Harrier and you ran into a restriction. Neither could be moved to the card. They competed for 500 KB of internal storage. The listing for Xevious led through Games and Game Packs to Namco’s service at ¥300 a month."
+              ]
+            },
+            "ru": {
+              "heading": "Что не поместилось на SD",
+              "paragraphs": [
+                "1 марта 2002 года, по данным Кэндзи Сайто, в крупных магазинах Токио за J-SH51 с новым контрактом просили около 29 800 иен. Белую модель продавали только в регионе Токай. Справа от клавиатуры был разъём для карты SD. На карту записывали музыку прямо с проигрывателя компакт-дисков. С неё даже запускали программы Java.",
+                "С Xevious или Space Harrier этот фокус не проходил. Обе игры запрещалось переносить на карту. Им приходилось делить 500 КБ внутренней памяти. За Xevious шли через «Игры» в «Наборы игр», к сервису Namco за 300 иен в месяц."
+              ]
+            },
+            "es": {
+              "heading": "Excepciones en la tarjeta SD",
+              "paragraphs": [
+                "El 1 de marzo de 2002, Kenji Saitō situaba el precio del J-SH51 con un contrato nuevo en unos 29 800 yenes en las grandes tiendas de Tokio. El blanco se reservaba para la región de Tokai. A la derecha del teclado había una ranura para tarjetas SD. Se podía grabar música en la tarjeta directamente desde un lector de CD e incluso ejecutar aplicaciones Java desde ella.",
+                "Xevious y Space Harrier se quedaban fuera. Ninguno se podía trasladar a la tarjeta. Ambos se disputaban los 500 KB internos. Para llegar a Xevious había que abrir «Juegos» y «Paquetes de juegos» y entrar en el servicio de Namco, a 300 yenes al mes."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que ficava fora do cartão SD",
+              "paragraphs": [
+                "Em 1º de março de 2002, segundo Kenji Saitō, o J-SH51 custava cerca de 29.800 ienes com uma linha nova nas grandes lojas de Tóquio. O branco era exclusivo da região de Tokai. À direita do teclado ficava a entrada para cartão SD. Dava para gravar músicas no cartão direto de um aparelho de CD e até abrir aplicativos Java a partir dele.",
+                "Xevious e Space Harrier eram exceções. Nenhum dos dois podia ser transferido para o cartão. Disputavam os 500 KB da memória interna. Para chegar a Xevious era preciso entrar em “Jogos”, depois em “Pacotes de jogos” e, por fim, no serviço da Namco, a 300 ienes por mês."
+              ]
+            },
+            "fr": {
+              "heading": "Les exceptions de la carte SD",
+              "paragraphs": [
+                "Le 1er mars 2002, Kenji Saitō relève un prix d’environ 29 800 yens pour un J-SH51 avec un nouvel abonnement dans les grandes enseignes de Tokyo. Le blanc est réservé à la région du Tōkai. À droite du clavier, un logement accueille une carte SD. On peut y enregistrer de la musique directement depuis un lecteur de CD et même lancer des applications Java depuis la carte.",
+                "Xevious et Space Harrier échappent à la règle. Impossible de les transférer sur la carte. Ils se disputent les 500 Ko de mémoire interne. Pour trouver Xevious, on passe par « Jeux » puis « Lots de jeux » avant d’arriver au service de Namco, à 300 yens par mois."
+              ]
+            },
+            "de": {
+              "heading": "Ausnahmen bei der SD-Karte",
+              "paragraphs": [
+                "Am 1. März 2002 kostete das J-SH51 laut Kenji Saitō bei großen Tokioter Händlern mit Neuvertrag rund 29.800 Yen. Weiß gab es nur in der Region Tōkai. Rechts neben der Tastatur saß ein SD-Kartenfach. Man konnte Musik direkt vom CD-Spieler auf die Karte aufnehmen und sogar Java-Programme von ihr starten.",
+                "Mit Xevious und Space Harrier ging das nicht. Beide Spiele ließen sich nicht auf die Karte verschieben und mussten sich 500 KB internen Speicher teilen. Zu Xevious gelangte man über „Spiele“ und „Spielepakete“ beim Dienst von Namco für 300 Yen im Monat."
+              ]
+            },
+            "ja": {
+              "heading": "SDカードにも例外あり",
+              "paragraphs": [
+                "2002年3月1日、斎藤健二が伝えた都内量販店でのJ-SH51の新規契約価格は約2万9800円。白は東海限定だった。ボタン部の右側にSDカードの差し込み口がある。CDプレーヤーから直接録音でき、カードからJavaアプリを起動することもできた。",
+                "ところが「ゼビウス」と「スペースハリアー」はカードに移せない。どちらも本体の500KBを使う。「ゼビウス」へは「ゲーム」から「ゲームパック」を経て月額300円の「ナムコアプリキャットJ」に進んだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "有了SD卡也装不下",
+              "paragraphs": [
+                "据斋藤健二报道，2002年3月1日，在东京的大型商店新签合约购买J-SH51约需29,800日元。白色款只在东海地区出售。键盘右侧有个SD卡槽，可以直接从CD播放机录音乐到卡上，也能从卡上启动Java程序。",
+                "《铁板阵》和《太空哈利》却不能移到卡上，两款游戏得挤在机身的500 KB空间里。找《铁板阵》要先选“游戏”，再选“游戏包”，进入南梦宫每月收费300日元的服务。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              12,
+              13
+            ],
+            [
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Aim at empty ground",
+              "paragraphs": [
+                "In Xevious, you could still uncover a hidden target called Sol by aiming at a particular piece of ground and firing. Elsewhere in the menu, Sega and United Game Artists turned the number keys into a typing test.",
+                "In 飛行中毒 a man who had sold his soul was climbing into the sky. You picked out letters with the corresponding numbers to spell the words the devil wanted. Each spell sent the man leaping higher. With the clock running, Nishio sometimes felt a keypress had gone entirely unheeded."
+              ]
+            },
+            "ru": {
+              "heading": "Выстрел по пустому месту",
+              "paragraphs": [
+                "В телефонной Xevious тоже можно было обнаружить спрятанную цель под названием Sol, если навести прицел на определённое место на земле и выстрелить. А в соседнем разделе меню Sega и United Game Artists устроили на цифровых клавишах экзамен по машинописи.",
+                "В игре «飛行中毒» человек, продавший душу дьяволу, поднимался в небо. Цифрами нужно было выбирать буквы, составляя заданные дьяволом заклинания. Каждое заклинание подбрасывало героя ещё выше. Время уходило, а Нисио порой казалось, что игра вообще пропустила нажатие."
+              ]
+            },
+            "es": {
+              "heading": "Disparar al suelo vacío",
+              "paragraphs": [
+                "En esta versión de Xevious también se podía descubrir un objetivo oculto llamado Sol disparando a un punto concreto del suelo. En otro rincón del menú, Sega y United Game Artists habían convertido las teclas numéricas en una prueba de mecanografía.",
+                "En 飛行中毒, un hombre que había vendido su alma al diablo ascendía por el cielo. Se elegían las letras con los números correspondientes para formar los conjuros que pedía el diablo. Cada conjuro impulsaba al hombre un poco más arriba. El tiempo corría y Nishio a veces tenía la impresión de que el juego ignoraba alguna pulsación."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Atirar no chão vazio",
+              "paragraphs": [
+                "No Xevious de celular também dava para revelar um alvo escondido chamado Sol, mirando em determinado ponto do chão e atirando. Em outro canto do menu, a Sega e a United Game Artists transformaram as teclas numéricas em um teste de digitação.",
+                "Em 飛行中毒, um homem que vendera a alma ao diabo subia pelo céu. Era preciso escolher letras com os números correspondentes para formar os feitiços pedidos pelo diabo. A cada feitiço o homem saltava mais alto. Com o tempo correndo, Nishio às vezes tinha a impressão de que o jogo nem percebia que ela havia apertado a tecla."
+              ]
+            },
+            "fr": {
+              "heading": "Tirer sur un terrain vide",
+              "paragraphs": [
+                "Dans cette version de Xevious aussi, il suffit de viser un endroit précis au sol et de tirer pour révéler une cible cachée, Sol. Ailleurs dans le menu, Sega et United Game Artists transforment le pavé numérique en épreuve de dactylographie.",
+                "Dans 飛行中毒, un homme qui a vendu son âme au diable s’élève dans le ciel. On choisit les lettres à l’aide des chiffres correspondants pour composer les formules dictées par le diable. Chaque formule fait bondir le personnage plus haut. Le temps presse et Nishio a parfois l’impression que le jeu ne tient aucun compte de la touche qu’elle vient d’enfoncer."
+              ]
+            },
+            "de": {
+              "heading": "Ins Leere zielen",
+              "paragraphs": [
+                "Auch in der Handyfassung von Xevious konnte man das versteckte Ziel Sol aufdecken, indem man eine bestimmte Stelle am Boden anvisierte und feuerte. An anderer Stelle im Menü machten Sega und United Game Artists aus den Zifferntasten einen Schreibmaschinentest.",
+                "In 飛行中毒 stieg ein Mann, der dem Teufel seine Seele verkauft hatte, in den Himmel. Mit den passenden Ziffern wählte man die Buchstaben für die vom Teufel geforderten Zaubersprüche. Jeder fertige Spruch ließ den Mann höher springen. Die Uhr lief und Nishio hatte bisweilen den Eindruck, das Spiel habe ihren Tastendruck glatt übergangen."
+              ]
+            },
+            "ja": {
+              "heading": "何もない地面を撃つ",
+              "paragraphs": [
+                "携帯版の「ゼビウス」にも隠れキャラの「ソル」がいた。決まった場所に照準を合わせ、地面を撃つと姿を現す。メニューの別のところでは、セガとユナイテッド・ゲーム・アーティスツが数字キーを使ったタイピングゲームを用意していた。",
+                "「飛行中毒」では悪魔に魂を売った男が空を昇っていく。文字に対応する数字を押し、悪魔の指定する呪文を組み立てる。一つ完成するたびに男が跳ね上がる。制限時間が迫る中、押したはずのキーに反応がないことが時々あったと西尾は書いている。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "朝空地开火",
+              "paragraphs": [
+                "在手机版《铁板阵》里，瞄准特定地点，向地面开火，隐藏的Sol也会现身。菜单的另一个角落里，世嘉和United Game Artists用数字键出了道打字考题。",
+                "在《飛行中毒》中，一个把灵魂卖给魔鬼的男人正往天上爬。玩家按数字选择对应的字母，拼出魔鬼指定的咒语。每拼完一句，男人就往上蹦一截。时间在倒数，西尾有时明明按了键，游戏却好像没收到。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "doja",
@@ -1150,48 +1545,440 @@
       "image": "design-concepts/platform-stickers/ezplus.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.kddi.com/english/corporate/news_release/archive/2001/0625/",
-        "https://www.kddi.com/english/corporate/news_release/archive/2002/0311/index2.html",
-        "https://hitsave.org/the-state-of-japanese-feature-phone-preservation-in-2023/"
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/9778.html",
+        "https://www.itmedia.co.jp/mobile/0206/12/n_s05.html",
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/5167.html",
+        "https://game.watch.impress.co.jp/docs/20010703/taito.htm",
+        "https://www.itmedia.co.jp/mobile/news/0107/05/ezplus.html",
+        "https://www.hitachihyoron.com/jp/pdf/2001/11/2001_11_06.pdf#page=4",
+        "https://k-tai.watch.impress.co.jp/cda/article/showcase_top/8881.html",
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/8607.html",
+        "https://www.itmedia.co.jp/mobile/0204/01/n_ca.html",
+        "https://www.itmedia.co.jp/mobile/0204/04/n_camera.html",
+        "https://www.itmedia.co.jp/mobile/0204/01/n_kakaku.html",
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/9796.html"
       ],
       "specs": {
+        "display": "132 × 176 px",
         "software": "EZplus (Java)",
-        "region": "Japan"
+        "connectivity": "GPS / CDMA2000 1x"
       },
       "copy": {
         "en": {
-          "headline": "Before au switched to BREW",
-          "article": "KDDI launched EZplus for its Japanese au network in 2001. Its Java implementation added carrier-specific features to the standard mobile environment; a game written for another Japanese operator could not simply be assumed to work here. Casio's A3012CA was among the handsets of that period. The Java era on au was relatively brief: KDDI moved toward Qualcomm BREW in the following years. EZplus games belong to the earlier, less familiar part of the network's gaming history."
+          "headline": "The bill for a free game",
+          "article": "In June 2002 owners of Casio’s A3012CA could try G-MODE’s card game Daifugō for free. The game watched the cost of the connection. If it passed a threshold, a warning appeared. Two people played a shortened match in about ten minutes, enough to run up an estimated ¥30 to ¥60 in traffic charges. What G-MODE had waived for the opening month was the subscription."
         },
         "ru": {
-          "headline": "До перехода au на BREW",
-          "article": "В 2001 году KDDI запустила EZplus для японской сети au. Её вариант Java дополнял стандартную мобильную среду собственными операторскими функциями: игра, написанная для другого японского оператора, не обязательно работала на таком телефоне. К аппаратам той эпохи относится Casio A3012CA. Период Java в сети au оказался сравнительно коротким — в последующие годы KDDI перешла на Qualcomm BREW. Игры EZplus относятся к более ранней и малоизвестной части истории этой сети."
+          "headline": "Счёт за бесплатную игру",
+          "article": "В июне 2002 года владельцам Casio A3012CA предложили бесплатно попробовать карточную игру «Дайфуго» от G-MODE. Стоило расходам на связь перейти определённый порог, как на экране появлялось предупреждение. За короткую партию на двоих, минут за десять, по оценке компании, набегало от 30 до 60 иен. На первый месяц G-MODE отменила плату за подписку."
         },
         "es": {
-          "headline": "Antes de que au adoptara BREW",
-          "article": "KDDI lanzó EZplus para su red au japonesa en 2001. Su implementación de Java añadió características específicas del operador al entorno móvil estándar; un juego escrito para otro operador japonés no se podía simplemente suponer que funcionara aquí. Casio A3012CA estaba entre los teléfonos de ese período. La era de Java en au fue relativamente breve: KDDI se movió hacia Qualcomm BREW en los años siguientes. Los juegos EZplus pertenecen a la parte anterior, menos familiar de la historia de los juegos de la red."
+          "headline": "La factura de una partida gratis",
+          "article": "En junio de 2002, los dueños del Casio A3012CA podían probar gratis Daifugō, el juego de cartas de G-MODE. Si el gasto en comunicaciones superaba cierto umbral, aparecía un aviso en pantalla. Una partida abreviada entre dos personas duraba unos diez minutos. Según la empresa, en ese tiempo se gastaban de 30 a 60 yenes en tráfico de datos. Lo que G-MODE regalaba el primer mes era la suscripción."
         },
         "pt-BR": {
-          "headline": "Antes de a au adotar o BREW",
-          "article": "A KDDI lançou o EZplus para sua rede au japonesa em 2001. Sua implementação Java adicionou recursos específicos da operadora para o ambiente móvel padrão; um jogo escrito para outro operador japonês não poderia simplesmente ser assumido para funcionar aqui. O A3012CA da Casio estava entre os telefones daquele período. A era Java na au foi relativamente breve: a KDDI mudou-se para Qualcomm BREW nos anos seguintes. Os jogos EZplus pertencem à parte anterior, menos familiar da história de jogos da rede."
+          "headline": "A conta de uma partida grátis",
+          "article": "Em junho de 2002, quem tinha um Casio A3012CA podia experimentar de graça o jogo de cartas Daifugō, da G-MODE. Quando o gasto com a conexão passava de certo valor, aparecia um aviso. Uma partida com regras encurtadas, para duas pessoas, levava cerca de dez minutos. Segundo a empresa, dava tempo de gastar de 30 a 60 ienes em tráfego de dados. A gratuidade no mês de estreia valia para a assinatura."
         },
         "fr": {
-          "headline": "Avant le passage d’au à BREW",
-          "article": "KDDI a lancé EZplus pour son réseau japonais au en 2001. Son implémentation Java a ajouté des fonctionnalités spécifiques à l'opérateur à l'environnement mobile standard; un jeu écrit pour un autre opérateur japonais ne pouvait pas simplement être supposé fonctionner ici. Casio A3012CA était parmi les téléphones portables de cette période. L'ère Java sur au était relativement courte: KDDI a déménagé vers Qualcomm BREW dans les années suivantes. Les jeux EZplus appartiennent à la partie antérieure, moins connue de l'histoire du jeu du réseau."
+          "headline": "La facture d’une partie gratuite",
+          "article": "En juin 2002, les propriétaires du Casio A3012CA peuvent essayer gratuitement Daifugō, un jeu de cartes de G-MODE. Dès que les frais de connexion dépassent un certain seuil, un avertissement s’affiche. Une partie abrégée à deux dure une dizaine de minutes. De quoi dépenser 30 à 60 yens en communications, selon l’éditeur. Ce que G-MODE offre le premier mois, c’est l’abonnement."
         },
         "de": {
-          "headline": "Bevor au auf BREW umstieg",
-          "article": "KDDI startete EZplus für sein japanische Au-Netz im Jahr 2001. Seine Java-Implementierung fügte Carrier-spezifische Funktionen zu der Standard-mobilen Umgebung hinzu; ein Spiel, das für einen anderen japanischen Betreiber geschrieben wurde, konnte nicht einfach davon ausgegangen werden, dass es hier funktioniert. Casios A3012CA gehörte zu den Handys dieser Zeit. Die Java-Ära auf au war relativ kurz: KDDI wechselte in den folgenden Jahren zu Qualcomm BREW. EZplus-Spiele gehören zum früheren, weniger bekannten Teil der Spielgeschichte des Netzwerks."
+          "headline": "Die Rechnung für ein Gratisspiel",
+          "article": "Im Juni 2002 konnten Besitzer eines Casio A3012CA das Kartenspiel Daifugō von G-MODE kostenlos ausprobieren. Stiegen die Verbindungskosten über einen bestimmten Betrag, erschien eine Warnung. Eine verkürzte Partie zu zweit dauerte etwa zehn Minuten. Dabei kamen laut Anbieter 30 bis 60 Yen für die Datenübertragung zusammen. Was G-MODE den Spielern im ersten Monat erließ, war die Abogebühr."
         },
         "ja": {
-          "headline": "auがBREWに移行する前",
-          "article": "KDDIは2001年に日本のauネットワーク向けにEZplusをリリースした。そのJava実装は携帯電話会社特有の機能を標準的なモバイル環境に追加した。他の日本のオペレータ向けに書かれたゲームはここで動作するとは思えなかった。カシオのA3012CAはその時代のハンドセットの一つでした。au上のJava時代は比較的短かった。KDDIはその後の数年間でQualcomm BREWに移行した。EZplusゲームはネットワークのゲーム歴史の初期の、知られていない部分に属します。"
+          "headline": "無料のはずの対戦にいくらかかるか",
+          "article": "2002年6月、カシオのA3012CAではジー・モードの「対戦大富豪」を無料で試せた。ところが遊んでいると、通信費が一定額を超えたところで警告が出る仕掛けがあった。携帯向けにルールを調整した2人用で、1回約10分。ジー・モードの見積もりでは、その間の通信料が30～60円ほど。6月いっぱい無料だったのはサイトの利用料だった。"
         },
         "zh-CN": {
-          "headline": "au 改用 BREW 之前",
-          "article": "2001年,KDDI在日本au网络上推出了EZplus,它的Java实现为标准移动环境增加了运营商特定的功能,为另一家日本运营商开发的游戏不能简单地假设在这里运行。 Casio的A3012CA是这一时期的手机之一。 au上的Java时代相对较短,KDDI随后几年转向Qualcomm BREW。 EZplus游戏属于早期的,不太熟悉的部分网络游戏历史。"
+          "headline": "免费游戏的账单",
+          "article": "2002年6月，卡西欧A3012CA的用户可以免费试玩G-MODE的纸牌游戏《対戦大富豪》。玩着玩着，通信费超过一定金额，屏幕上就会跳出警告。游戏为两人对战简化了规则，一局约十分钟。据公司估算，这点时间就要花掉30到60日元的通信费。开张当月免掉的是订阅费。"
         }
-      }
+      },
+      "sourceLabels": [
+        "ケータイ Watch · ジー・モード、ａｕ向けネットワーク対戦ゲーム配信サイト · 2002-06-12",
+        "ITmedia · au向けネット対戦ゲーム専門サイト · 2002-06-12",
+        "ケータイ Watch · タイトー、ezplus向けに麻雀や釣りなどのゲームを配信 · 2001-07-03",
+        "GAME Watch · タイトー、Java対応ezplus用ゲーム · 2001-07-03",
+        "ITmedia · auのJavaってiアプリとどこが違うの？ · 2001-07-05",
+        "日立評論 · 高速携帯通信とその応用サービス · 2001-11",
+        "ケータイ Watch · A3012CA（ホワイト） · 2002-04-01",
+        "ケータイ Watch · カメラ搭載「A3012CA」などCDMA2000 1x対応のGPSケータイ · 2002-03-11",
+        "ITmedia · カタログには載っていない“カメラ付きGPSケータイ”「A3012CA」情報 · 2002-04-01",
+        "ITmedia · 「A3012CA」のカメラ機能を徹底チェックする · 2002-04-04",
+        "ITmedia · CDMA2000 1x端末発売。価格は抑えめ · 2002-04-01",
+        "ケータイ Watch · コンポジット、ezplus向けゲーム配信サイト「ドワンゴゲームアリーナ」 · 2002-06-13"
+      ],
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          7,
+          8,
+          9
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              3
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two prices that looked the same",
+              "paragraphs": [
+                "In the list of games for the launch of KDDI’s ezplus service in Japan, Taito quoted ¥315 twice. For that sum you could download the introductory edition of Saikyō Mahjong and play the computer. You chose how strong an opponent you wanted and how many hands to play. Further down the list, ¥315 bought a month at Taito Retro Expo. It advertised Space Invaders, Puzzle Bobble and Arkanoid.",
+                "A third offer cost ¥210 a month. In きらくにフィッシング you cast a line, watched the float and pressed a button when it moved. Beat the angler played by the phone and you got bait, a rod or line. You could take a different combination into the next contest."
+              ]
+            },
+            "ru": {
+              "heading": "Две одинаковые цены",
+              "paragraphs": [
+                "В списке игр к открытию японского сервиса ezplus оператора KDDI у Taito дважды стояла цена в 315 иен. За эти деньги можно было скачать начальный выпуск «Самый сильный маджонг» (最強麻雀) и играть с телефоном. Силу противника и число раздач игрок выбирал сам. Чуть ниже те же 315 иен давали месяц доступа к коллекции Taito Retro Expo. В ней обещали Space Invaders, Puzzle Bobble и Arkanoid.",
+                "За рыбалку просили 210 иен в месяц. В «きらくにフィッシング» нужно было забросить удочку, следить за поплавком и вовремя нажать кнопку. Выиграв у рыбака, которым управлял телефон, можно было получить наживку, удилище или леску. На следующее состязание выходили уже с другой снастью."
+              ]
+            },
+            "es": {
+              "heading": "Dos precios iguales",
+              "paragraphs": [
+                "En la lista de juegos que preparó la operadora japonesa KDDI para el estreno de ezplus, Taito anunciaba dos veces el mismo precio, 315 yenes. Por esa suma se podía descargar la edición de iniciación de Saikyō Mahjong y jugar contra el teléfono. Uno elegía la dificultad y el número de manos. Un poco más abajo, 315 yenes daban acceso durante un mes a Taito Retro Expo. Se anunciaban Space Invaders, Puzzle Bobble y Arkanoid.",
+                "Por 210 yenes al mes estaba きらくにフィッシング. Había que lanzar el sedal, vigilar la boya y pulsar un botón cuando se moviera. Al vencer al pescador controlado por el teléfono se recibía cebo, una caña o sedal. En la siguiente competición se podía probar otra combinación."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois preços iguais",
+              "paragraphs": [
+                "Na lista de jogos que a operadora japonesa KDDI preparou para a estreia do ezplus, a Taito anunciou duas ofertas de 315 ienes. Por esse valor dava para baixar a edição para iniciantes de Saikyō Mahjong e jogar contra o celular. A pessoa escolhia o nível do adversário e quantas mãos queria jogar. Mais abaixo, os mesmos 315 ienes pagavam um mês de Taito Retro Expo. A lista anunciava Space Invaders, Puzzle Bobble e Arkanoid.",
+                "Já きらくにフィッシング custava 210 ienes por mês. Era preciso lançar a linha, ficar de olho na boia e apertar um botão quando ela se mexesse. Quem vencesse o pescador controlado pelo celular ganhava isca, vara ou linha. Na próxima disputa, dava para experimentar outra combinação."
+              ]
+            },
+            "fr": {
+              "heading": "Deux fois le même prix",
+              "paragraphs": [
+                "Sur la liste des jeux que l’opérateur japonais KDDI prépare pour le lancement d’ezplus, Taito affiche deux fois le prix de 315 yens. Pour cette somme, on peut télécharger l’édition d’initiation de Saikyō Mahjong et affronter le téléphone. On choisit la force de l’adversaire et le nombre de donnes. Quelques lignes plus bas, 315 yens paient un mois de Taito Retro Expo. Au programme, Space Invaders, Puzzle Bobble et Arkanoid.",
+                "Pour 210 yens par mois, on a droit à きらくにフィッシング. On lance sa ligne, on surveille le flotteur et on appuie sur une touche quand il bouge. Battre le pêcheur que dirige le téléphone rapporte un appât, une canne ou du fil. De quoi tenter un autre assemblage au concours suivant."
+              ]
+            },
+            "de": {
+              "heading": "Zweimal derselbe Preis",
+              "paragraphs": [
+                "In der Liste zum Start des japanischen Dienstes ezplus von KDDI tauchte bei Taito zweimal der Preis von 315 Yen auf. Dafür konnte man die Einsteigerausgabe von Saikyō Mahjong einmal herunterladen und gegen das Handy spielen. Die Stärke des Gegners und die Zahl der Runden wählte man selbst. Ein paar Zeilen weiter reichten 315 Yen für einen Monat Taito Retro Expo. Angekündigt waren Space Invaders, Puzzle Bobble und Arkanoid.",
+                "Für 210 Yen im Monat gab es きらくにフィッシング. Man warf die Angel aus, behielt den Schwimmer im Auge und drückte eine Taste, sobald er sich bewegte. Wer den Angler des Computers schlug, bekam Köder, Rute oder Schnur. Beim nächsten Wettkampf ließ sich eine neue Kombination ausprobieren."
+              ]
+            },
+            "ja": {
+              "heading": "同じ315円でも",
+              "paragraphs": [
+                "KDDIがezplus開始にあたって公表したゲームの一覧には、タイトーのところに315円という値段が二度出てくる。「最強麻雀」は入門編を1回ダウンロードするのに315円。相手の強さや対局数を決めて、端末だけで遊べた。少し下にある「タイトーレトロエキスポ」の315円は1カ月分。「スペースインベーダー」「パズルボブル」「アルカノイド」の3本が予告されていた。",
+                "月額210円で遊べるのが「きらくにフィッシング」。仕掛けを投げ、浮きの動きに合わせてボタンを押す。コンピューターの釣り人に勝つと、餌、竿、糸のどれかが手に入り、組み合わせを変えて次の勝負に挑めた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "两个315日元",
+              "paragraphs": [
+                "日本运营商KDDI为ezplus开通准备的游戏清单上，太东有两处标价都是315日元。花这笔钱，可以下载一次《最強麻雀》入门篇，自己设定对手的水平和对局数，跟手机打牌。再往下看，同样的315日元能订阅一个月的“太东怀旧游戏展”。预告的三款游戏是《太空侵略者》《泡泡龙》和《打砖块》（Arkanoid）。",
+                "另有一款《きらくにフィッシング》，月费210日元。抛下鱼线，盯着浮漂的动静按键。赢过电脑扮演的钓手，就能拿到鱼饵、鱼竿或鱼线，下次比赛可以换一套搭配。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Half a minute at the counter",
+              "paragraphs": [
+                "The service opened on 4 July 2001. On Hitachi’s C451H the route went from the EZ key through the top menu to EZ Internet. The catalogue promised 92 applications in 32 listings. When ITmedia tried it that week many sites still offered only samples. One download of about 38 KB took roughly thirty seconds. Afterwards the program was in the phone’s Direct Menu.",
+                "An early ezplus game could weigh up to 50 KB. Once downloaded, it could run locally. For a match between phones there was a way to exchange messages through au’s C-Mail. Hitachi engineers illustrated their account of the technology with a game that combined sound effects and vibration."
+              ]
+            },
+            "ru": {
+              "heading": "Полминуты на загрузку",
+              "paragraphs": [
+                "Сервис открылся 4 июля 2001 года. На Hitachi C451H нажимали клавишу EZ и из главного меню шли в EZ Internet. В 32 разделах каталога обещали 92 приложения. Когда на той неделе за дело взялся обозреватель ITmedia, на многих сайтах ещё лежали одни пробные версии. Программу объёмом около 38 КБ он скачал примерно за полминуты. Теперь её можно было запускать из меню быстрого доступа.",
+                "На ранних аппаратах с ezplus под игру отводилось до 50 КБ. Скачав её, можно было играть без сети. Чтобы устроить поединок между двумя телефонами, разработчики могли наладить обмен сообщениями через службу C-Mail оператора au. Инженеры Hitachi проиллюстрировали рассказ об этой технологии игрой со звуковыми эффектами и вибрацией."
+              ]
+            },
+            "es": {
+              "heading": "Medio minuto de espera",
+              "paragraphs": [
+                "El servicio abrió el 4 de julio de 2001. En el Hitachi C451H se pulsaba la tecla EZ y se entraba en EZ Internet desde el menú principal. El catálogo anunciaba 92 aplicaciones en 32 entradas. Cuando ITmedia hizo la prueba esa semana, muchos sitios aún solo ofrecían muestras. Descargar un programa de unos 38 KB llevó cerca de medio minuto. En adelante se abría desde el menú de acceso directo.",
+                "Al principio un juego de ezplus podía ocupar hasta 50 KB. Una vez descargado, podía funcionar sin conexión. Para jugar entre dos teléfonos se podían intercambiar mensajes mediante C-Mail de au. Los ingenieros de Hitachi ilustraron su explicación de esta tecnología con un juego que combinaba sonido y vibración."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Meio minuto de espera",
+              "paragraphs": [
+                "O serviço estreou em 4 de julho de 2001. No Hitachi C451H, a tecla EZ levava ao menu principal e dali ao EZ Internet. O catálogo anunciava 92 aplicativos em 32 opções. Quando a ITmedia fez o teste naquela semana, muitos sites ainda só tinham amostras. O download de um programa de cerca de 38 KB levou meio minuto. Depois, bastava abri-lo pelo menu de acesso direto.",
+                "No início, um jogo de ezplus podia ocupar até 50 KB. Depois de baixado, podia rodar sem conexão. Para partidas entre dois celulares, havia um jeito de trocar mensagens pelo C-Mail da au. Os engenheiros da Hitachi ilustraram a tecnologia com um jogo que combinava efeitos sonoros e vibração."
+              ]
+            },
+            "fr": {
+              "heading": "Trente secondes d’attente",
+              "paragraphs": [
+                "Le service ouvre le 4 juillet 2001. Sur le Hitachi C451H, on appuie sur la touche EZ et on passe par le menu principal pour atteindre EZ Internet. Le catalogue annonce 92 applications sous 32 entrées. Quand ITmedia fait l’essai cette semaine-là, bien des sites ne proposent encore que des démos. Le téléchargement d’un programme d’environ 38 Ko prend une trentaine de secondes. Ensuite, il suffit d’ouvrir le menu d’accès direct.",
+                "Les premiers jeux ezplus peuvent peser jusqu’à 50 Ko. Une fois téléchargés, ils peuvent tourner sans connexion. Pour jouer entre téléphones, il existe un moyen d’échanger des messages par C-Mail, la messagerie d’au. Les ingénieurs de Hitachi illustrent cette technique par un jeu qui mêle bruitages et vibrations."
+              ]
+            },
+            "de": {
+              "heading": "Eine halbe Minute warten",
+              "paragraphs": [
+                "Der Dienst startete am 4. Juli 2001. Auf dem Hitachi C451H gelangte man über die EZ-Taste und das Hauptmenü zu EZ Internet. Das Verzeichnis versprach unter 32 Einträgen 92 Anwendungen. Als ITmedia in jener Woche den Dienst testete, boten viele Seiten erst Kostproben an. Der Download eines Programms von rund 38 KB dauerte etwa eine halbe Minute. Danach ließ es sich im Schnellzugriffsmenü starten.",
+                "Ein frühes ezplus-Spiel durfte bis zu 50 KB groß sein. Einmal heruntergeladen, konnte es ohne Netz laufen. Für Partien zwischen zwei Telefonen ließen sich über den Nachrichtendienst C-Mail von au Mitteilungen austauschen. Die Ingenieure von Hitachi zeigten dazu ein Spiel mit Klangeffekten und Vibration."
+              ]
+            },
+            "ja": {
+              "heading": "ダウンロードに約30秒",
+              "paragraphs": [
+                "サービス開始は2001年7月4日。日立のC451HならEZボタンからトップメニューを経て「EZインターネット」に進む。32コンテンツに計92本という案内だったが、その週にITmediaが試した時点では無料サンプルだけのサイトも多かった。約38KBのアプリにかかった時間はおよそ30秒。あとは端末の「ダイレクトメニュー」から起動できた。",
+                "初期のezplusでは1本最大50KB。ダウンロードしてしまえば端末内で実行できる。携帯同士で対戦するにはauのCメールを使ってやり取りする仕組みがあった。日立の技術者たちはこの技術の解説に、効果音と振動を組み合わせた対戦ゲームの画面を添えた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "等上半分钟",
+              "paragraphs": [
+                "2001年7月4日服务开通。用日立C451H，按EZ键，从主菜单进入“EZ互联网”。目录列出32个项目、共92款程序。ITmedia的记者当周试用时，许多网站还只有试玩版。他下载一个约38 KB的程序花了约半分钟。以后就能从手机的快捷菜单直接启动。",
+                "早期ezplus游戏最大50 KB，下载后可以在本机运行。两部手机要对战，可以通过au的C-Mail互发消息。日立工程师介绍这项技术时，配了一张对战游戏的画面，游戏还有音效和振动。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5,
+              6
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Finding someone to play",
+              "paragraphs": [
+                "That first week the reviewer saw a practical obstacle. Who among your friends already owned the right phone? And when the same software ran on a DoCoMo N503i, a J-PHONE J-SH07 and the Hitachi, fast action felt sluggish on the Hitachi.",
+                "A year later G-MODE listed eight models for Daifugō. Under EZ Internet, subscribers followed ezplus, Games, then 対戦やろうよ！. After the June preview the company planned to charge ¥10 a month in July and ¥300 from September."
+              ]
+            },
+            "ru": {
+              "heading": "С кем сыграть",
+              "paragraphs": [
+                "В первую неделю обозреватель обнаружил житейское препятствие. У кого из знакомых уже есть подходящий аппарат? А когда одну и ту же программу запустили на DoCoMo N503i, J-PHONE J-SH07 и Hitachi, на последнем быстрые сцены шли заметно медленнее.",
+                "Год спустя в перечне совместимых с «Дайфуго» телефонов у G-MODE было восемь моделей. В EZ Internet выбирали ezplus, затем «Игры» и «対戦やろうよ！». После июньского знакомства с игрой компания собиралась в июле брать за подписку 10 иен в месяц, а с сентября уже 300."
+              ]
+            },
+            "es": {
+              "heading": "Encontrar un rival",
+              "paragraphs": [
+                "La primera semana, el periodista tropezó con un problema práctico. ¿Quién de sus amigos tenía ya un teléfono compatible? Además, al comparar el mismo programa en un N503i de DoCoMo, un J-SH07 de J-PHONE y el Hitachi, notó cierta lentitud en este último en las escenas rápidas.",
+                "Al año siguiente, G-MODE enumeraba ocho modelos para Daifugō. Desde EZ Internet se pasaba por ezplus y «Juegos» hasta llegar a 対戦やろうよ！. Tras la prueba de junio, la empresa tenía previsto cobrar 10 yenes al mes desde julio y 300 a partir de septiembre."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Com quem jogar?",
+              "paragraphs": [
+                "Logo na primeira semana, o repórter percebeu um obstáculo. Quem entre os amigos já tinha um celular compatível? Ao comparar o mesmo programa no N503i da DoCoMo, no J-SH07 da J-PHONE e no Hitachi, também achou que o último ficava lento nas cenas de ação rápida.",
+                "No ano seguinte, a G-MODE já listava oito modelos para Daifugō. No EZ Internet, o caminho passava por ezplus e “Jogos” até chegar a 対戦やろうよ！. Depois do período de experiência em junho, a empresa planejava cobrar 10 ienes mensais a partir de julho e 300 em setembro."
+              ]
+            },
+            "fr": {
+              "heading": "Trouver un adversaire",
+              "paragraphs": [
+                "La première semaine, le journaliste relève une difficulté pratique. Lequel de ses amis a déjà un appareil compatible ? Il compare aussi le même programme sur un N503i de DoCoMo, un J-SH07 de J-PHONE et le Hitachi. Ce dernier lui paraît lent dans les scènes d’action rapide.",
+                "L’année suivante, G-MODE cite huit modèles pour Daifugō. Depuis EZ Internet, les abonnés passent par ezplus et « Jeux » pour trouver 対戦やろうよ！. Après l’essai de juin, l’entreprise prévoit un abonnement mensuel de 10 yens à partir de juillet et de 300 yens en septembre."
+              ]
+            },
+            "de": {
+              "heading": "Wer spielt mit?",
+              "paragraphs": [
+                "In der ersten Woche fiel dem Tester ein praktisches Hindernis auf. Wer im Freundeskreis besaß bereits ein passendes Handy? Beim Vergleich derselben Software auf einem N503i von DoCoMo, einem J-SH07 von J-PHONE und dem Hitachi kam ihm das letzte Gerät bei schnellen Spielszenen träge vor.",
+                "Im Jahr darauf nannte G-MODE für Daifugō acht Modelle. In EZ Internet ging es über ezplus und „Spiele“ zu 対戦やろうよ！. Nach der Probezeit im Juni plante der Anbieter ab Juli eine Monatsgebühr von 10 Yen und ab September von 300 Yen."
+              ]
+            },
+            "ja": {
+              "heading": "相手をどう探すか",
+              "paragraphs": [
+                "最初の週に記者が気づいたのは、そもそも友人の中に対応端末の持ち主を見つけるのが難しいことだった。また、ドコモのN503i、J-フォンのJ-SH07、日立のC451Hで同じソフトを比べると、動きの激しい場面ではC451Hの遅さが気になったという。",
+                "翌年、ジー・モードが「対戦大富豪」の対応機種に挙げたのは8機種。「EZインターネット」から「ezplus」「ゲーム」「対戦やろうよ！」とたどる。6月のプレオープンを経て、7月から月額10円、9月からは月額300円にする計画だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "找谁来对战",
+              "paragraphs": [
+                "头一个星期，记者就发现一个很现实的问题。朋友当中，有谁已经买了能玩的手机？他还用DoCoMo N503i、J-PHONE J-SH07和日立C451H运行同一款软件。碰到动作快的场面，日立这款就显得迟缓。",
+                "第二年，G-MODE公布的《対戦大富豪》支持名单上已有八款手机。从“EZ互联网”依次进入ezplus、“游戏”和“対戦やろうよ！”。公司计划在6月试营业结束后，7月起每月收10日元，9月起涨到每月300日元。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              7,
+              8,
+              9,
+              11
+            ],
+            [
+              7,
+              8,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A narrow window for calls",
+              "paragraphs": [
+                "Casio’s first clamshell, the A3012CA, went on sale on 1 April 2002. A new contract in Tokyo shops put it at about ¥14,800. The outside display was only 24 pixels wide and 96 high. You could see who was calling and press the side Memo key to let the phone take a message without opening it.",
+                "Here was au’s first phone with a built-in camera. The same keys you used to navigate now offered seven zoom positions up and down and eleven sensitivity settings left and right. You could send a photograph with its GPS location."
+              ]
+            },
+            "ru": {
+              "heading": "Узкое окошко для звонков",
+              "paragraphs": [
+                "Первая раскладушка Casio, модель A3012CA, поступила в продажу 1 апреля 2002 года. В магазинах Токио с новым контрактом она стоила около 14 800 иен. Наружный экран был шириной всего 24 точки при высоте 96. Можно было посмотреть, кто звонит, и боковой клавишей Memo включить запись сообщения, даже не открывая телефон.",
+                "Впервые у оператора au появился аппарат со встроенной камерой. Стрелки вверх и вниз теперь давали семь ступеней приближения, влево и вправо — одиннадцать настроек чувствительности. Вместе со снимком можно было отправить координаты места съёмки, полученные по GPS."
+              ]
+            },
+            "es": {
+              "heading": "Una ventanita para las llamadas",
+              "paragraphs": [
+                "El A3012CA, primer teléfono de tapa de Casio, salió a la venta el 1 de abril de 2002. En las tiendas de Tokio costaba unos 14 800 yenes con un contrato nuevo. La pantalla exterior medía solo 24 píxeles de ancho por 96 de alto. Sin abrir el teléfono se veía quién llamaba y con la tecla lateral Memo se podía dejar que grabara un mensaje.",
+                "Fue el primer teléfono de au con cámara integrada. Las mismas flechas del menú permitían seleccionar siete niveles de zoom con arriba y abajo y once ajustes de sensibilidad con izquierda y derecha. Al enviar una foto se podían adjuntar las coordenadas GPS del lugar."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma janelinha para as ligações",
+              "paragraphs": [
+                "O A3012CA, primeiro celular de flip da Casio, chegou às lojas em 1º de abril de 2002. Em Tóquio, com uma linha nova, saía por cerca de 14.800 ienes. A tela de fora tinha só 24 pixels de largura e 96 de altura. Sem abrir o aparelho, dava para ver quem estava ligando e apertar o botão lateral Memo para gravar o recado.",
+                "Foi o primeiro celular da au com câmera embutida. As setas do menu passavam a controlar sete níveis de zoom para cima e para baixo e onze ajustes de sensibilidade para a esquerda e a direita. A foto podia seguir com a localização obtida por GPS."
+              ]
+            },
+            "fr": {
+              "heading": "Une fenêtre sur les appels",
+              "paragraphs": [
+                "Le premier téléphone à clapet de Casio, l’A3012CA, arrive en magasin le 1er avril 2002. À Tokyo, il coûte environ 14 800 yens avec un nouvel abonnement. L’écran extérieur ne fait que 24 pixels de large sur 96 de haut. Sans ouvrir le téléphone, on peut voir qui appelle et appuyer sur la touche latérale Memo pour déclencher le répondeur.",
+                "C’est le premier modèle d’au à intégrer un appareil photo. Les flèches du menu permettent de choisir entre sept positions du zoom avec haut et bas, et onze réglages de sensibilité avec gauche et droite. On peut joindre à la photo les coordonnées GPS du lieu."
+              ]
+            },
+            "de": {
+              "heading": "Ein schmales Fenster für Anrufe",
+              "paragraphs": [
+                "Das A3012CA, Casios erstes Klapphandy, kam am 1. April 2002 in den Handel. In Tokioter Geschäften kostete es mit Neuvertrag rund 14.800 Yen. Das äußere Display war nur 24 Pixel breit und 96 hoch. Man konnte nachsehen, wer anrief, und mit der seitlichen Memo-Taste den Anrufbeantworter einschalten, ohne das Telefon aufzuklappen.",
+                "Es war das erste Handy von au mit eingebauter Kamera. Die Pfeiltasten des Menüs boten nun nach oben und unten sieben Zoomstufen, nach links und rechts elf Einstellungen für die Empfindlichkeit. Beim Versand ließ sich dem Bild der per GPS ermittelte Aufnahmeort beifügen."
+              ]
+            },
+            "ja": {
+              "heading": "着信を知らせる縦長の窓",
+              "paragraphs": [
+                "カシオ初の折りたたみ端末A3012CAは2002年4月1日発売。都内量販店での新規契約価格は約1万4800円だった。背面の液晶は横24ドット、縦96ドット。閉じたまま相手を確かめ、側面のメモボタンで伝言メモを起動できる。",
+                "auで初めてカメラを内蔵した機種でもあった。メニューをたどるのに使うキーが、撮影時には上下で7段階のズーム、左右で11段階の感度調整に変わる。写真にGPSで取得した撮影場所の情報を添えて送ることもできた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "看来电的小窗",
+              "paragraphs": [
+                "卡西欧第一款翻盖手机A3012CA于2002年4月1日上市。东京大型商店新签合约的售价约为14,800日元。外屏只有24像素宽、96像素高。不用翻盖就能看清谁打来的电话，再按侧面的Memo键让对方留言。",
+                "这也是au第一款内置相机的手机。平时用来选菜单的方向键，拍照时上下调七档变焦，左右调十一档感光度。发送照片时还可以附上GPS测出的拍摄地点。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              7,
+              8
+            ],
+            [
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Sharing a folder with the camera",
+              "paragraphs": [
+                "The two-inch screen showed 132 by 176 pixels. The camera could capture 640 by 480. Shots and ezplus programs shared a data folder of about 12.8 MB.",
+                "In June the Casio was one of eight phones listed for Dwango Game Arena. Composite had adapted the i-appli service Dwango 7 for ezplus. A monthly ¥315 gave players access to the new collection, including network matches of Reversi and chess."
+              ]
+            },
+            "ru": {
+              "heading": "Игры в одной папке с фотографиями",
+              "paragraphs": [
+                "На двухдюймовом экране помещалось 132 на 176 точек. Камера снимала в разрешении 640 на 480. Фотографии и программы ezplus делили одну папку объёмом около 12,8 МБ.",
+                "В июне модель Casio вошла в восьмёрку аппаратов, для которых открылся сервис Dwango Game Arena. Компания Composite приспособила для ezplus коллекцию Dwango 7, прежде доступную в i-appli. За 315 иен в месяц в числе прочего предлагали сыграть по сети в реверси и шахматы."
+              ]
+            },
+            "es": {
+              "heading": "Una carpeta compartida con la cámara",
+              "paragraphs": [
+                "En las dos pulgadas de la pantalla cabían 132 por 176 píxeles. La cámara hacía fotos de 640 por 480. Las imágenes y los programas de ezplus compartían una carpeta de unos 12,8 MB.",
+                "En junio el Casio figuraba entre los ocho teléfonos compatibles con Dwango Game Arena. Composite había adaptado para ezplus el servicio de i-appli Dwango 7. Por 315 yenes al mes la colección permitía, entre otras cosas, jugar al Reversi y al ajedrez en red."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Na mesma pasta que as fotos",
+              "paragraphs": [
+                "A tela de duas polegadas exibia 132 por 176 pixels. A câmera tirava fotos de 640 por 480. As imagens e os programas do ezplus dividiam uma pasta de cerca de 12,8 MB.",
+                "Em junho, o Casio apareceu na lista de oito celulares compatíveis com o Dwango Game Arena. A Composite havia adaptado o serviço Dwango 7 do i-appli para o ezplus. Por 315 ienes mensais, a coleção oferecia, entre outras opções, partidas de Reversi e xadrez em rede."
+              ]
+            },
+            "fr": {
+              "heading": "Dans le même dossier que les photos",
+              "paragraphs": [
+                "L’écran de deux pouces affiche 132 pixels sur 176. L’appareil photo prend des clichés de 640 sur 480. Les photos et les programmes ezplus se partagent un dossier d’environ 12,8 Mo.",
+                "En juin, le Casio figure parmi les huit téléphones compatibles avec Dwango Game Arena. Composite a adapté à ezplus le service Dwango 7 d’i-appli. Pour 315 yens par mois, la collection propose entre autres des parties de Reversi et d’échecs en réseau."
+              ]
+            },
+            "de": {
+              "heading": "Ein Ordner für Fotos und Spiele",
+              "paragraphs": [
+                "Der Zwei-Zoll-Bildschirm zeigte 132 mal 176 Pixel. Die Kamera nahm Fotos mit 640 mal 480 Pixeln auf. Bilder und ezplus-Programme teilten sich einen Datenordner von rund 12,8 MB.",
+                "Im Juni gehörte das Casio zu den acht Geräten für die Dwango Game Arena. Composite hatte den i-appli-Dienst Dwango 7 für ezplus umgesetzt. Für 315 Yen im Monat konnte man in dieser Sammlung unter anderem über das Netz Reversi und Schach spielen."
+              ]
+            },
+            "ja": {
+              "heading": "写真とゲームが同じフォルダに",
+              "paragraphs": [
+                "2インチの画面は横132、縦176ドット。カメラでは横640、縦480ドットの写真が撮れた。写真もezplusのアプリも容量約12.8MBのデータフォルダに保存する。",
+                "6月には「ドワンゴゲームアリーナ」の対応8機種にこのカシオも入った。コンポジットがiアプリ向けの「ドワンゴ7」をezplus用に移植したサービスだ。月額315円でリバーシやチェスの通信対戦も楽しめた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "照片和游戏挤在一起",
+              "paragraphs": [
+                "两英寸的屏幕有132×176个像素，相机却能拍出640×480像素的照片。照片和ezplus程序都存在同一个约12.8 MB的数据文件夹里。",
+                "6月，“Dwango游戏竞技场”公布八款支持的手机，这款卡西欧也在其中。Composite把原来面向i-appli的Dwango 7移植到了ezplus。每月315日元，玩家可以在这里联网下黑白棋和国际象棋。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "brew",

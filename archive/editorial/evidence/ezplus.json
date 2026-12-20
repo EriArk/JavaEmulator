@@ -1,0 +1,189 @@
+{
+  "id": "ezplus",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/9778.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2002-06-12",
+      "by": "関口聖 / ケータイ Watch",
+      "title": "ジー・モード、ａｕ向けネットワーク対戦ゲーム配信サイト",
+      "locator": "対戦大富豪, second paragraph and handset list",
+      "supports": "Two players, adapted rules, duration, estimated data charge and warning. A3012CA listed.",
+      "passages": [
+        "card",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0206/12/n_s05.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2002-06-12",
+      "by": "ITmedia",
+      "title": "au向けネット対戦ゲーム専門サイト",
+      "locator": "Preview, fees, models and menu",
+      "supports": "Menu path via EZ Internet, free preview, July and September plan. A3012CA supported.",
+      "passages": [
+        "card",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/5167.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2001-07-03",
+      "by": "白根雅彦 / ケータイ Watch",
+      "title": "タイトー、ezplus向けに麻雀や釣りなどのゲームを配信",
+      "locator": "Three offers and last paragraph",
+      "supports": "Mahjong purchase, fishing controls and rewards, retro subscription and graphics budget.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://game.watch.impress.co.jp/docs/20010703/taito.htm",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2001-07-03",
+      "by": "北村孝和 / GAME Watch",
+      "title": "タイトー、Java対応ezplus用ゲーム",
+      "locator": "Opening and price lines",
+      "supports": "Planned 4 July releases, tax-inclusive pricing and three listed arcade titles.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/news/0107/05/ezplus.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2001-07-05",
+      "by": "杉浦正武 / ITmedia",
+      "title": "auのJavaってiアプリとどこが違うの？",
+      "locator": "Direct menu, speed test and final section",
+      "supports": "Service on July 4, 32 listings and 92 planned applications, samples, one timed 38 KB transfer, three-phone comparison, 50 KB download limit, C-Mail and finding partners.",
+      "passages": [
+        "2.1",
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.hitachihyoron.com/jp/pdf/2001/11/2001_11_06.pdf#page=4",
+      "type": "primary",
+      "language": "ja",
+      "date": "2001-11",
+      "by": "染矢隆一, 高橋徳和 & 須藤茂幸 / 日立評論",
+      "title": "高速携帯通信とその応用サービス",
+      "locator": "§4.2 and figure 2, PDF p. 4",
+      "supports": "EZweb download of Java programs, messaging between phones, demonstration including vibration and sound.",
+      "passages": [
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/showcase_top/8881.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2002-04-01",
+      "by": "湯野 et al. / ケータイ Watch",
+      "title": "A3012CA（ホワイト）",
+      "locator": "Specifications, ezplus and staff comments",
+      "supports": "Casio, April 1 launch, first camera on au, VGA, GPS, position with image, storage shared with ezplus.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/8607.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2002-03-11",
+      "by": "白根雅彦 / ケータイ Watch",
+      "title": "カメラ搭載「A3012CA」などCDMA2000 1x対応のGPSケータイ",
+      "locator": "A3012CA and spec table",
+      "supports": "132 × 176 internal and 24 × 96 rear displays, 350,000-pixel sensor, 12.8 MB.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0204/01/n_ca.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2002-04-01",
+      "by": "斎藤健二 / ITmedia",
+      "title": "カタログには載っていない“カメラ付きGPSケータイ”「A3012CA」情報",
+      "locator": "Body and outer display",
+      "supports": "First Casio clamshell, Memo key and viewing caller while shut.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0204/04/n_camera.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2002-04-04",
+      "by": "斎藤健二 / ITmedia",
+      "title": "「A3012CA」のカメラ機能を徹底チェックする",
+      "locator": "Page 1, zoom and sensitivity",
+      "supports": "Keys, seven zoom positions and eleven sensitivity settings.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0204/01/n_kakaku.html",
+      "type": "contemporary review",
+      "language": "ja",
+      "date": "2002-04-01",
+      "by": "斎藤健二 / ITmedia",
+      "title": "CDMA2000 1x端末発売。価格は抑えめ",
+      "locator": "Tokyo table for new subscriptions",
+      "supports": "Launch price around 14,800 yen observed with new contract.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/9796.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2002-06-13",
+      "by": "関口聖 / ケータイ Watch",
+      "title": "コンポジット、ezplus向けゲーム配信サイト「ドワンゴゲームアリーナ」",
+      "locator": "Port, titles and eight-model compatibility list",
+      "supports": "Dwango 7 adaptation, network Reversi and chess, monthly price, named Casio.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "KDDI’s 25 June 2001 sheet lists Taito’s two billing units. Its old URL returned 404 outside an indexed copy, so the visitor links use the two contemporary reports. The C451H test dates the service and handset separately. Its game performance is not attributed to the pictured Casio.",
+    "No nationwide unit count established. Retail quotes are for new contracts. G-MODE’s scheduled price increases and prospective cross-network matches are not evidence that those changes happened."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN"
+  ]
+}
