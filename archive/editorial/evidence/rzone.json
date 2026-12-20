@@ -1,0 +1,190 @@
+{
+  "id": "rzone",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://media.gamemedium.com/Tiger-R-Zone-Manual-Consall.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Tiger Electronics / Game Medium",
+      "title": "R-Zone How to Use",
+      "locator": "Sheet 71201ITIE-2, front and reverse",
+      "supports": "Right eyebrow, visor, apparent distance, wall, lighting, control adjustments and storage.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.vintagecomputing.com/index.php/archives/190/retro-scan-of-the-week-tigers-r-zone-a-lesson-in-how-to-look-dumb",
+      "type": "primary",
+      "language": "en",
+      "date": "2006-09-11",
+      "by": "Benj Edwards / Vintage Computing and Gaming",
+      "title": "Retro Scan of the Week: Tiger’s R-Zone — the Ultimate Eye Strain Device",
+      "locator": "Original owner’s 1995 blister insert and account",
+      "supports": "Model 71-201 bundle and original owner’s account of red display and battery compartment.",
+      "passages": [
+        "card",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.vintagecomputing.com/wp-content/images/retroscan/rzone_large.jpg",
+      "type": "primary",
+      "language": "en",
+      "date": "1995",
+      "by": "Tiger Electronics / scan by Benj Edwards",
+      "title": "R-Zone Batman Forever",
+      "locator": "US packaging, 71-201, back panel AL2075",
+      "supports": "Model, red characters, game included, hand control diagram and four AAA cells. Date from printed copyright.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/rzone.cpp",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-10-09",
+      "by": "hap / MAME",
+      "title": "rzone.cpp",
+      "locator": "Hardware description, console family and rzbatfor",
+      "supports": "Right eye, translucent LCD and processor per game, sound and light source, Super Screen and Batman Forever.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://patents.google.com/patent/US5683297A/en",
+      "type": "primary",
+      "language": "en",
+      "date": "1997-11-04",
+      "by": "Roni Raviv and Omri Rothschild",
+      "title": "Head mounted modular electronic game system",
+      "locator": "US5683297A, cover and figures 1–3",
+      "supports": "Inventors, Israeli locations, 16 December 1994 filing, head unit, separate keys, light path and cassette display.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://patents.google.com/patent/US5795227A/en",
+      "type": "primary",
+      "language": "en",
+      "date": "1998-08-18",
+      "by": "Roni Raviv and Omri Rothschild",
+      "title": "Electronic game system",
+      "locator": "US5795227A, background naming R-Zone",
+      "supports": "Inventors explicitly link Tiger’s headset to their earlier application 08/358,011.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.chicagotribune.com/1995/02/28/the-noise-on-toys/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1995-02-28",
+      "by": "Chicago Tribune",
+      "title": "The Noise on Toys",
+      "locator": "American International Toy Fair, Heads up paragraph",
+      "supports": "First demonstration in the February report and games announced including Spawn.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.transformertoys.co.uk/images/instruction-scans/hasbro/R_Zone_Batman_Forever.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1995",
+      "by": "Tiger Electronics / Transformers at the Moon",
+      "title": "R-Zone Batman Forever LCD Video Game",
+      "locator": "Model 71-201, sections 2 through 6",
+      "supports": "Five stages, glide, SELECT, Batmobile transformation, final stage, four AAA batteries. Date from imprint.",
+      "passages": [
+        "facts",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.chicagotribune.com/1995/11/28/save-for-x-mas-skip-the-r-zone/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1995-11-28",
+      "by": "David Jones / Chicago Tribune",
+      "title": "Save for X-mas, Skip the R-Zone",
+      "locator": "Opening review",
+      "supports": "Visibility complaint, headband marks, alternative Christmas purchases.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://retrocdn.net/images/8/80/EGM_US_077.pdf#page=26",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1995-12",
+      "by": "Electronic Gaming Monthly",
+      "title": "In the Zone: A Miniature Virtual-Reality System for $30?",
+      "locator": "Issue 77, Press Start, p. 26",
+      "supports": "US price with one game, four AAA cells, travel and onlookers.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.transformertoys.co.uk/images/instruction-scans/hasbro/R_Zone_Super_Screen.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Tiger Electronics / Transformers at the Moon",
+      "title": "R-Zone Super Screen",
+      "locator": "Front, Using Your Cartridge and Setting Up Your Super Screen",
+      "supports": "Adaptation to handheld format, detachable background slide and compatibility with Head Gear.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.virtual-boy.com/forums/t/collecting-tiger-r-zone/page/8/#post-1050488",
+      "type": "primary",
+      "language": "en",
+      "date": "2022-07-01",
+      "by": "jgkspsx / Planet Virtual Boy",
+      "title": "Collecting Tiger R-Zone",
+      "locator": "Post 1050488, capturing the reflected display",
+      "supports": "Recording the red reflection, bean bags and the camera in the player’s line of sight.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The 71-201 Batman Forever insert, instructions and magazine all show four AAA cells. The 1998 and 1999 collector lists describe a 71-212 set with two. Those figures are not used for this exhibit. Announcement of Spawn is not evidence it shipped. US sale day is unresolved. A later patent suggests earlier sales than some retrospective autumn accounts.",
+    "The patents cover possible configurations as well as the model sold. The wall is a focusing aid. Eight to ten feet is an apparent distance. The 2022 collector did not identify the exact mirror unit used. The manual host may add a server message ahead of its PDF scans. Both game sheets were read directly."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

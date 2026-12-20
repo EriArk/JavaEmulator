@@ -24,6 +24,8 @@ exhibit	psion3	en ru es pt-BR fr de ja zh-CN ar he	10	5	481	72	source	source
 exhibit	newton	en ru es pt-BR fr de ja zh-CN ar he	11	5	464	76	source	source
 exhibit	zodiac	en ru es pt-BR fr de ja zh-CN ar he	12	5	477	73	source	source
 exhibit	nokiageos	en ru es pt-BR fr de ja zh-CN ar he	15	5	461	70	source	source
+exhibit	maemo	en ru es pt-BR fr de ja zh-CN ar he	13	5	431	65	source	source
+exhibit	meego	en ru es pt-BR fr de ja zh-CN ar he	14	5	415	63	source	source
 exhibit	zaurus	en ru es pt-BR fr de ja zh-CN ar he	14	5	437	72	source	source
 exhibit	piece	en ru es pt-BR fr de ja zh-CN ar he	9	4	366	69	source	source
 exhibit	gp32	en ru es pt-BR fr de ja zh-CN ar he	11	5	467	66	source	source
@@ -42,6 +44,7 @@ exhibit	brick	en ru es pt-BR fr de ja zh-CN ar he	11	5	368	64	source	source
 exhibit	tamagotchi	en ru es pt-BR fr de ja zh-CN ar he	16	5	428	65	source	source
 exhibit	gamewatch	en ru es pt-BR fr de ja zh-CN ar he	12	5	398	61	source	source
 exhibit	tigerlcd	en ru es pt-BR fr de ja zh-CN ar he	13	4	335	60	source	source
+exhibit	rzone	en ru es pt-BR fr de ja zh-CN ar he	12	4	341	64	source	source
 exhibit	arduboy	en ru es pt-BR fr de ja zh-CN ar he	14	5	469	75	source	source
 exhibit	gamebuino	en ru es pt-BR fr de ja zh-CN ar he	15	5	411	78	source	source
 exhibit	pokitto	en ru es pt-BR fr de ja zh-CN ar he	10	4	383	72	source	source
@@ -51,6 +54,7 @@ exhibit	espboy	en ru es pt-BR fr de ja zh-CN ar he	8	4	383	71	source	source
 exhibit	makecode	en ru es pt-BR fr de ja zh-CN ar he	13	4	400	66	source	source
 exhibit	pewpew	en ru es pt-BR fr de ja zh-CN ar he	16	4	340	67	source	source
 exhibit	picopad	en ru es pt-BR fr de ja zh-CN ar he	10	4	323	60	source	source
+exhibit	picosystem	en ru es pt-BR fr de ja zh-CN ar he	12	4	296	60	source	source
 exhibit	gamebuino-meta	en ru es pt-BR fr de ja zh-CN ar he	15	4	379	77	source	source
 stop	07-01	en ru es pt-BR fr de ja zh-CN ar he	2	1	57	-	source	source
 stop	07-02	en ru es pt-BR fr de ja zh-CN ar he	2	1	51	-	source	source

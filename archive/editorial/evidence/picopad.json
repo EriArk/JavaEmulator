@@ -67,7 +67,7 @@
       "url": "https://github.com/Panda381/PicoLibSDK/blob/3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51/PicoPad/GAME/TRAIN/src/levels.h",
       "type": "developer",
       "language": "en",
-      "date": null,
+      "date": "2026-09-21",
       "by": "Miroslav Němeček / PicoLibSDK",
       "title": "TRAIN · levels.h · 3fdc771",
       "locator": "LEVNUM, CRY, EMP, WAL, LOC and GAT",
@@ -80,7 +80,7 @@
       "url": "https://github.com/Panda381/PicoLibSDK/blob/3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51/PicoPad/GAME/TRAIN/src/levels.cpp",
       "type": "developer",
       "language": "en",
-      "date": null,
+      "date": "2026-09-21",
       "by": "Miroslav Němeček / PicoLibSDK",
       "title": "TRAIN · levels.cpp · 3fdc771",
       "locator": "Levels[1] lines 26–38, Solution[1] lines 786–788",
@@ -94,7 +94,7 @@
       "url": "https://github.com/Panda381/PicoLibSDK/blob/3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51/PicoPad/GAME/TRAIN/src/game.cpp",
       "type": "developer",
       "language": "en",
-      "date": null,
+      "date": "2026-09-21",
       "by": "Miroslav Němeček / PicoLibSDK",
       "title": "TRAIN · game.cpp · 3fdc771",
       "locator": "Collect item, HelpLevel and KEY_X, lines 470–504 and 597–711",
@@ -122,7 +122,7 @@
       "url": "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picoracer",
       "type": "developer",
       "language": "en",
-      "date": null,
+      "date": "2026-09-24",
       "by": "Maker Class",
       "title": "PicoRacer · 11c4a65",
       "locator": "Quick rules, metadata.json and code.py, lap replay and drawing",
@@ -135,7 +135,7 @@
       "url": "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picowing",
       "type": "developer",
       "language": "en",
-      "date": null,
+      "date": "2026-09-24",
       "by": "Maker Class",
       "title": "Pico Wing · 11c4a65",
       "locator": "Quick rules, metadata.json and code.py, shooting and cooling",
@@ -147,7 +147,7 @@
   ],
   "limits": [
     "The March date is a software release. The June reports show that kits could be bought by then. No date for a first retail shipment is inferred. The two-inch panel is specified in portrait order by the hardware guide and in landscape order by the game developer. The latter’s detailed DOS section and 2.20 port notes take precedence over the 320 × 240 caption at the top of his page. The creator explicitly describes x86 assembly for DOS 1.00, contrary to a remark in Lupa about a home-made language.",
-    "The train example reads release notes and a pinned SDK tree, not a dump of the exact multiprogram in a customer’s unit. The 24 crystals were counted on the first playable map. The two Maker Class ZIP packages match the signed catalogue digests. Their files were compared against the pinned source tree. They do not establish Vlak availability in the Archive."
+    "Dates for repositories identify the pinned commits and are not launch dates. The train example reads release notes and a pinned SDK tree, not a dump of the exact multiprogram in a customer’s unit. The 24 crystals were counted on the first playable map. The two Maker Class ZIP packages match the signed catalogue digests. Their files were compared against the pinned source tree. They do not establish Vlak availability in the Archive."
   ],
   "locales": [
     "en",

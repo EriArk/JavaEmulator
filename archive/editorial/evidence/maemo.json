@@ -1,0 +1,201 @@
+{
+  "id": "maemo",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.puhelinvertailu.com/uutiset/2009/11/30/testissa_nokia_n900_aito_mobiilitietokone_seka_hyvassa_etta_pahassa",
+      "type": "contemporary review",
+      "language": "fi",
+      "date": "2009-11-30",
+      "by": "Markus Lehtiniitty / Puhelinvertailu",
+      "title": "Testissä Nokia N900 – aito mobiilitietokone, sekä hyvässä että pahassa",
+      "locator": "Hinta ja saatavuus, Näyttö, Täysnäppäimistö ja tekstinsyöttö, Mukana tulevat pelit",
+      "supports": "Finnish retail channels and approximate price, 800 × 480, three rows, Finnish letter keys, secondary left, right and comma, assessment after two weeks, four games and preference for Blocks.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.manualslib.com/manual/929831/Nokia-N900.html?page=117",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Nokia",
+      "title": "Nokia N900 User Guide",
+      "locator": "Play games, p. 117, Blocks",
+      "supports": "Rotate with a tap or Enter, move by dragging or using arrows, row removal.",
+      "passages": [
+        "card",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.linuxjournal.com/article/8351",
+      "type": "interview",
+      "language": "en",
+      "date": "2005-06-07",
+      "by": "Ari Jaaksi interviewed by Jeffrey Bianchine / Linux Journal",
+      "title": "An Interview with Dr. Ari Jaaksi of Nokia",
+      "locator": "Opening questions about the 770 and desktop Linux",
+      "supports": "Why the first tablet focused on broadband and Wi-Fi, preference for mature components.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://dl.ifip.org/db/conf/oss/oss2007/Jaaksi07.pdf#page=1",
+      "type": "developer",
+      "language": "en",
+      "date": "2007",
+      "by": "Ari Jaaksi / Nokia",
+      "title": "Experiences on Product Development with Open Source Software",
+      "locator": "OSS 2007, pp. 85–86, Introduction and Software Architecture",
+      "supports": "Platform described for 770 and N800, 428 packages, unmodified GNU Chess, changes to open components, closed charging software.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://lwn.net/Articles/356825/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2009-10-14",
+      "by": "Nathan Willis / LWN.net",
+      "title": "Maemo Summit 2009 – Fremantle, Harmattan, and N900",
+      "locator": "Opening and Meet 5, meet 6",
+      "supports": "Amsterdam meeting, lineage, mobile phone support, Maemo 5 and six-month loans of 300 pre-production units, community programs and repositories.",
+      "passages": [
+        "facts",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://wiki.maemo.org/Help_testing_software",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Maemo community",
+      "title": "Help testing software",
+      "locator": "Finding an App to Test, Testing process, QA Checklist",
+      "supports": "Oldest first, separate vote per version of a package, feature, performance and power checks before Extras.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.biz/rovio-mobile-on-being-a-launch-game-developer-for-maemo-and-nokia-n900/",
+      "type": "interview",
+      "language": "en",
+      "date": "2010-01-21",
+      "by": "Mikael Hed and Miika Virtanen interviewed by Jon Jordan / PocketGamer.biz",
+      "title": "Rovio Mobile on being a launch game developer for Maemo and Nokia N900",
+      "locator": "First three questions",
+      "supports": "Bounce Evolution as joint performance test, parallel Angry Birds work, Hed’s download comparison, Virtanen’s wireless deployment.",
+      "passages": [
+        "3.1",
+        "3.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2010/01/18/mydailyapp-highlights-bounce-evolution-pixelpipe-and-forecaweather-widget/",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-01-18",
+      "by": "Nokia Conversations, archived on Microsoft Devices Blog",
+      "title": "MyDailyApp highlights – Bounce Evolution, Pixelpipe and ForecaWeather Widget",
+      "locator": "First selection",
+      "supports": "Free beta of Bounce Evolution in Ovi Store, motion control, red ball and forest or rollercoaster tracks.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.biz/rovio-weve-had-almost-as-many-angry-birds-downloads-via-ovi-store-in-a-week-than-in-six-on-app-store/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2010-01-21",
+      "by": "Jon Jordan / PocketGamer.biz",
+      "title": "Rovio – We’ve had almost as many Angry Birds downloads via Ovi Store in a week than in six on App Store",
+      "locator": "Paragraph after Mikael Hed’s comments",
+      "supports": "Ovi download was free at the time, iPhone price 99 cents.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2009/08/27/finding-maemo-the-new-nokia-n900/",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-08-27",
+      "by": "Nokia Conversations, archived on Microsoft Devices Blog",
+      "title": "Finding Maemo – the new Nokia N900",
+      "locator": "In brief and Anssi Vanjoki comment",
+      "supports": "Announcement, Maemo handset, slide-out keyboard, Mozilla browser and touch display.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.puhelinvertailu.com/amp/uutiset/2009/11/10/tata_on_odotettu_nokia_n900_n_toimitukset_alkaneet",
+      "type": "contemporary report",
+      "language": "fi",
+      "date": "2009-11-10",
+      "by": "Markus Lehtiniitty / Puhelinvertailu",
+      "title": "Tätä on odotettu – Nokia N900:n toimitukset alkaneet",
+      "locator": "Opening paragraphs, reporting Olli-Pekka Kallasvuo’s announcement via Reuters",
+      "supports": "Start of shipments on 10 November, distinct from customer availability.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2009/11/18/nokia-n900-lands-in-the-usa/",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-11-18",
+      "by": "Nokia Conversations, archived on Microsoft Devices Blog",
+      "title": "Nokia N900 lands in the USA",
+      "locator": "White Plains announcement",
+      "supports": "US offer of $649 through flagship stores and other sellers.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2010/05/25/nokia-n900-software-update-release-1-2/",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-05-25",
+      "by": "Nokia Conversations, archived on Microsoft Devices Blog",
+      "title": "Nokia N900 software update release 1.2",
+      "locator": "Ovi store and final MeeGo paragraph",
+      "supports": "Level pack listed for store switchover, N900 used by MeeGo developers, no planned commercial upgrade.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Jaaksi’s software count concerns the earlier tablets, not the N900. Summit units were loans. The Finnish keyboard differs from other layouts. The Finnish retail estimate and US offer are market-specific. Hed’s claim compares downloads at different prices and over different periods. No independent count of sales or active devices. The software testing guide documents procedure, not a pinned date or guaranteed release. The level pack is an announcement, not proof of download."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

@@ -4588,9 +4588,19 @@
       "image": "design-concepts/platform-stickers/maemo.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://wiki.maemo.org/Nokia_N900",
-        "https://sailfishos.org/info/",
-        "https://github.com/EriArk/JavaEmulator/issues/78"
+        "https://www.puhelinvertailu.com/uutiset/2009/11/30/testissa_nokia_n900_aito_mobiilitietokone_seka_hyvassa_etta_pahassa",
+        "https://www.manualslib.com/manual/929831/Nokia-N900.html?page=117",
+        "https://www.linuxjournal.com/article/8351",
+        "https://dl.ifip.org/db/conf/oss/oss2007/Jaaksi07.pdf#page=1",
+        "https://lwn.net/Articles/356825/",
+        "https://wiki.maemo.org/Help_testing_software",
+        "https://www.pocketgamer.biz/rovio-mobile-on-being-a-launch-game-developer-for-maemo-and-nokia-n900/",
+        "https://blogs.windows.com/devices/2010/01/18/mydailyapp-highlights-bounce-evolution-pixelpipe-and-forecaweather-widget/",
+        "https://www.pocketgamer.biz/rovio-weve-had-almost-as-many-angry-birds-downloads-via-ovi-store-in-a-week-than-in-six-on-app-store/",
+        "https://blogs.windows.com/devices/2009/08/27/finding-maemo-the-new-nokia-n900/",
+        "https://www.puhelinvertailu.com/amp/uutiset/2009/11/10/tata_on_odotettu_nokia_n900_n_toimitukset_alkaneet",
+        "https://blogs.windows.com/devices/2009/11/18/nokia-n900-lands-in-the-usa/",
+        "https://blogs.windows.com/devices/2010/05/25/nokia-n900-software-update-release-1-2/"
       ],
       "specs": {
         "display": "800 × 480",
@@ -4598,38 +4608,542 @@
       },
       "copy": {
         "es": {
-          "headline": "Un ordenador de bolsillo que también era teléfono",
-          "article": "En 2009, Nokia presentó el N900, heredero de sus tabletas de Internet con Maemo. En lugar de un sistema telefónico convencional, ofrecía un ordenador de bolsillo con Linux, teclado deslizante y programas creados por la comunidad que cada cual podía instalar. Para los aficionados a los juegos, esto abría las puertas a títulos nativos, adaptaciones y experimentos de código abierto. A medio camino entre teléfono y ordenador en miniatura, el N900 era una máquina que sus dueños podían transformar."
+          "headline": "Tres letras desplazan dos flechas",
+          "article": "En el Nokia N900 finlandés, las letras ä, ö y å tenían teclas propias. Para hacerles sitio, Nokia trasladó la coma y las flechas izquierda y derecha a otras teclas. Las flechas venían bien en Blocks, el favorito del periodista Markus Lehtiniitty entre los cuatro juegos incluidos. En un apuro se podía arrastrar la pieza que caía por la pantalla y tocarla para girarla."
         },
         "pt-BR": {
-          "headline": "Um computador de bolso com telefone",
-          "article": "Em 2009, a Nokia lançou o N900, dando continuidade aos seus tablets de internet com Maemo. Em vez de um sistema de telefone convencional, o aparelho trazia um computador Linux de bolso com teclado deslizante e a possibilidade de instalar programas feitos pela comunidade. Para quem gostava de jogos, havia títulos nativos, conversões e experiências com software livre. Entre o smartphone e o computador em miniatura, o N900 era uma máquina que seus donos podiam usar e também transformar."
+          "headline": "Três letras tomam o lugar de duas setas",
+          "article": "No Nokia N900 finlandês, as letras ä, ö e å tinham teclas próprias. Para abrir espaço, a Nokia transferiu a vírgula e as setas para a esquerda e a direita para outras teclas. As setas faziam falta em Blocks, o preferido do jornalista Markus Lehtiniitty entre os quatro jogos incluídos. Na hora do aperto dava para arrastar a peça pela tela e girá-la com um toque."
         },
         "de": {
-          "headline": "Ein Taschencomputer mit Telefonfunktion",
-          "article": "2009 brachte Nokia das N900 heraus und knüpfte damit an seine Internet-Tablets mit Maemo an. Statt eines herkömmlichen Telefonsystems bot es einen Linux-Rechner für die Hosentasche mit ausziehbarer Tastatur, auf dem sich Programme aus der Community installieren ließen. Für Spielefans waren vor allem native Spiele, Portierungen und Experimente mit freier Software interessant. Das N900 stand zwischen Smartphone und Miniaturcomputer. Seine Besitzer konnten es nutzen und selbst umgestalten."
+          "headline": "Drei Buchstaben verdrängen zwei Pfeile",
+          "article": "Beim finnischen Nokia N900 hatten ä, ö und å eigene Tasten. Dafür verlegte Nokia das Komma und die Pfeile nach links und rechts auf andere Tasten. Genau diese Pfeile brauchte man in Blocks, dem Favoriten des Testers Markus Lehtiniitty unter den vier mitgelieferten Spielen. Im Gedränge konnte man den fallenden Stein mit dem Finger über den Bildschirm ziehen und durch Antippen drehen."
         },
         "fr": {
-          "headline": "Un ordinateur de poche qui savait téléphoner",
-          "article": "En 2009, Nokia lance le N900 dans la lignée de ses tablettes Internet Maemo. À la place d’un système téléphonique classique, on découvre un ordinateur de poche sous Linux, doté d’un clavier coulissant et ouvert aux logiciels de la communauté. Les joueurs y trouvent des créations natives, des portages et des expériences menées avec des logiciels libres. À mi-chemin entre smartphone et ordinateur miniature, le N900 est une machine que ses propriétaires peuvent utiliser, mais aussi transformer."
+          "headline": "Trois lettres déplacent deux flèches",
+          "article": "Sur le Nokia N900 finlandais, les lettres ä, ö et å avaient chacune leur touche. Pour leur faire de la place, Nokia a reporté la virgule et les flèches gauche et droite sur d’autres touches. Or ces flèches servaient dans Blocks, le préféré du journaliste Markus Lehtiniitty parmi les quatre jeux fournis. Au besoin, on pouvait faire glisser la pièce à l’écran et la toucher pour la faire pivoter."
         },
         "ja": {
-          "headline": "電話にもなるポケットコンピューター",
-          "article": "2009年、ノキアはMaemoを搭載したインターネットタブレットの流れをくむN900を発売した。従来の電話用OSに代わり、スライド式キーボードを備え、コミュニティが作ったソフトを自由に追加できるポケットサイズのLinuxコンピューターだった。ゲーム好きには、この端末向けの作品や移植、オープンソースを使った実験も魅力だった。スマートフォンと小型パソコンの間に立つN900は、持ち主が自分の手で作り変えられる機械でもあった。"
+          "headline": "3文字に場所を譲った矢印キー",
+          "article": "フィンランド版の Nokia N900 には ä、ö、å の専用キーがあった。場所を空けるため、コンマと左右の矢印は他のキーの副機能に回った。この矢印が役に立つのが、付属ゲーム4本の中で記者のマルクス・レフティニッティが一番気に入った『Blocks』だ。とっさの時には落ちてくるブロックを指で動かし、画面をたたいて回すこともできた。"
         },
         "zh-CN": {
-          "headline": "能打电话的掌上电脑",
-          "article": "2009 年，诺基亚推出了 N900，延续了 Maemo 互联网平板的设计路线。用户拿到的是一台带滑盖键盘的掌上 Linux 电脑，可以安装社区编写的软件。原生游戏、移植作品和各种开源实验尤其吸引游戏爱好者。N900 介于智能手机与微型电脑之间，机主除了日常使用，还能亲手改变它。"
+          "headline": "三个字母挤走两个方向键",
+          "article": "芬兰版诺基亚 N900 给 ä、ö 和 å 各留了一个专用键。为了腾出地方，逗号和左右方向键都成了其他键的第二功能。评测作者马库斯·莱赫蒂尼蒂在四款预装游戏里最喜欢《Blocks》，偏偏就用得上左右键。情急之下，还能在屏幕上用手指拖动下落的方块，点一下让它旋转。"
         },
         "ru": {
-          "headline": "Карманный компьютер с функцией телефона",
-          "article": "В 2009 году Nokia выпустила N900, продолжив линию интернет-планшетов Maemo. Вместо привычной телефонной системы пользователь получил карманный Linux-компьютер с выдвижной клавиатурой и возможностью устанавливать программы, созданные сообществом. Для любителей игр особенно интересны нативные проекты, порты и эксперименты с открытым программным обеспечением. N900 занимала промежуточное положение между смартфоном и миниатюрным компьютером — устройством, которое владельцы могли не только использовать, но и самостоятельно переделывать."
+          "headline": "Три буквы потеснили две стрелки",
+          "article": "На финской Nokia N900 у букв ä, ö и å были собственные клавиши. Ради них запятую и стрелки влево и вправо пришлось поселить на соседних кнопках. А без стрелок как раз трудно в Blocks. Из четырёх игр в комплекте именно её выбрал своей любимой обозреватель Маркус Лехтинииттю. В трудную минуту падающую фигуру можно перетащить пальцем по экрану и повернуть касанием."
         },
         "en": {
-          "headline": "A pocket computer that could make calls",
-          "article": "In 2009, Nokia released the N900, extending the Maemo internet tablet lineage into a cellular device. Instead of a conventional phone operating system, owners received a pocket Linux computer with a sliding keyboard and access to community-developed applications. Native games, ports and experiments with open software were especially interesting parts of its culture. The N900 occupied a space between smartphone and miniature computer: a machine its owners could not only use, but also actively change."
+          "headline": "Three letters displace two arrows",
+          "article": "On the Finnish Nokia N900, three letters had keys of their own. To make room for ä, ö and å, Nokia moved the comma and the left and right arrows onto other keys. Those arrows mattered in Blocks, reviewer Markus Lehtiniitty’s favourite of the four games supplied. In a tight spot you could drag a falling piece across the screen and tap to turn it."
         }
-      }
+      },
+      "sourceLabels": [
+        "Puhelinvertailu · Testissä Nokia N900 – aito mobiilitietokone, sekä hyvässä että pahassa · 2009-11-30",
+        "Nokia · Nokia N900 User Guide",
+        "Linux Journal · An Interview with Dr. Ari Jaaksi of Nokia · 2005-06-07",
+        "Nokia · Experiences on Product Development with Open Source Software · 2007",
+        "LWN.net · Maemo Summit 2009 – Fremantle, Harmattan, and N900 · 2009-10-14",
+        "Maemo community · Help testing software",
+        "PocketGamer.biz · Rovio Mobile on being a launch game developer for Maemo and Nokia N900 · 2010-01-21",
+        "Nokia Conversations, archived on Microsoft Devices Blog · MyDailyApp highlights – Bounce Evolution, Pixelpipe and ForecaWeather Widget · 2010-01-18",
+        "PocketGamer.biz · Rovio – We’ve had almost as many Angry Birds downloads via Ovi Store in a week than in six on App Store · 2010-01-21",
+        "Nokia Conversations, archived on Microsoft Devices Blog · Finding Maemo – the new Nokia N900 · 2009-08-27",
+        "Puhelinvertailu · Tätä on odotettu – Nokia N900:n toimitukset alkaneet · 2009-11-10",
+        "Nokia Conversations, archived on Microsoft Devices Blog · Nokia N900 lands in the USA · 2009-11-18",
+        "Nokia Conversations, archived on Microsoft Devices Blog · Nokia N900 software update release 1.2 · 2010-05-25"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Lehtiniitty’s Finnish keys",
+          "Two ways to play Blocks",
+          "Jaaksi on the 770",
+          "The tablets’ 428 packages",
+          "Amsterdam loans",
+          "Voting for Extras",
+          "Hed and Virtanen on Rovio",
+          "Bounce Evolution beta",
+          "Free and paid downloads",
+          "August unveiling",
+          "November shipments",
+          "The US price",
+          "Levels and the MeeGo decision"
+        ],
+        "ru": [
+          "Финские клавиши у Лехтинииттю",
+          "Два способа играть в Blocks",
+          "Яакси о планшете 770",
+          "428 пакетов планшетной системы",
+          "Выдача аппаратов в Амстердаме",
+          "Голосование для Extras",
+          "Хед и Виртанен о работе Rovio",
+          "Бета-версия Bounce Evolution",
+          "Бесплатные и платные загрузки",
+          "Августовский анонс",
+          "Ноябрьские отгрузки",
+          "Цена в США",
+          "Уровни и решение о MeeGo"
+        ],
+        "es": [
+          "Teclas finlandesas de Lehtiniitty",
+          "Dos formas de jugar a Blocks",
+          "Jaaksi y la 770",
+          "Los 428 paquetes de las tabletas",
+          "Préstamos en Ámsterdam",
+          "Votaciones para Extras",
+          "Hed y Virtanen sobre Rovio",
+          "Beta de Bounce Evolution",
+          "Descargas gratis y de pago",
+          "Anuncio de agosto",
+          "Envíos de noviembre",
+          "Precio en Estados Unidos",
+          "Niveles y decisión sobre MeeGo"
+        ],
+        "pt-BR": [
+          "Teclas finlandesas de Lehtiniitty",
+          "Dois modos de jogar Blocks",
+          "Jaaksi e o 770",
+          "Os 428 pacotes dos tablets",
+          "Empréstimos em Amsterdã",
+          "Votação para o Extras",
+          "Hed e Virtanen sobre a Rovio",
+          "Beta de Bounce Evolution",
+          "Downloads gratuitos e pagos",
+          "Anúncio de agosto",
+          "Remessas de novembro",
+          "Preço nos EUA",
+          "Fases e decisão sobre o MeeGo"
+        ],
+        "fr": [
+          "Les touches finlandaises de Lehtiniitty",
+          "Deux façons de jouer à Blocks",
+          "Jaaksi et la 770",
+          "Les 428 paquets des tablettes",
+          "Les prêts à Amsterdam",
+          "Votes pour Extras",
+          "Hed et Virtanen chez Rovio",
+          "Bêta de Bounce Evolution",
+          "Téléchargements gratuits et payants",
+          "Annonce d’août",
+          "Livraisons de novembre",
+          "Le prix américain",
+          "Niveaux et décision sur MeeGo"
+        ],
+        "de": [
+          "Lehtiniittys finnische Tasten",
+          "Zwei Arten, Blocks zu spielen",
+          "Jaaksi über das 770",
+          "428 Pakete für die Tablets",
+          "Leihgeräte in Amsterdam",
+          "Abstimmung für Extras",
+          "Hed und Virtanen über Rovio",
+          "Betaversion von Bounce Evolution",
+          "Kostenlose und bezahlte Downloads",
+          "Ankündigung im August",
+          "Lieferungen im November",
+          "US-Preis",
+          "Neue Level und die MeeGo-Entscheidung"
+        ],
+        "ja": [
+          "レフティニッティが試したフィンランド版",
+          "Blocks の2通りの操作",
+          "ヤークシが語る 770",
+          "タブレットの428パッケージ",
+          "アムステルダムでの貸し出し",
+          "Extras への投票",
+          "ヘドとヴィルタネンが語る Rovio",
+          "Bounce Evolution ベータ版",
+          "無料と有料のダウンロード",
+          "8月の発表",
+          "11月の出荷",
+          "米国価格",
+          "追加ステージと MeeGo の方針"
+        ],
+        "zh-CN": [
+          "莱赫蒂尼蒂试用芬兰版键盘",
+          "《Blocks》的两种操作方式",
+          "亚克西谈 770",
+          "平板的 428 个软件包",
+          "阿姆斯特丹借机活动",
+          "Extras 软件投票",
+          "赫德和维尔塔宁谈 Rovio",
+          "《Bounce Evolution》测试版",
+          "免费和付费下载",
+          "八月发布",
+          "十一月出货",
+          "美国售价",
+          "新增关卡与 MeeGo 决定"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          1,
+          5,
+          10,
+          11
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A tablet before the telephone",
+              "paragraphs": [
+                "In 2005 Linux Journal asked Nokia’s Ari Jaaksi why a phone maker was building the 770 Internet Tablet. Jaaksi pointed to the spread of broadband and Wi-Fi. For the software, Nokia’s engineers went looking for mature projects in the world of desktop Linux.",
+                "In a paper on the 770 and N800, Jaaksi counted 428 software packages. About a quarter came straight from open projects. The GNU Chess engine was one. Nokia adapted roughly half the packages and kept others closed, including the code that handled battery charging."
+              ]
+            },
+            "ru": {
+              "heading": "Сначала планшет",
+              "paragraphs": [
+                "В 2005 году журнал Linux Journal спросил Ари Яакси из Nokia, зачем производителю телефонов понадобился интернет-планшет 770. Яакси указал на то, как быстро распространяются широкополосный доступ в интернет и Wi-Fi. За программами инженеры Nokia пошли к разработчикам уже обкатанных решений для настольных компьютеров с Linux.",
+                "В статье о планшетах 770 и N800 Яакси насчитал в системе 428 пакетов программ. Около четверти взяли из открытых проектов как есть. В их числе был шахматный движок GNU Chess. Примерно половину пакетов Nokia доработала. Были и закрытые части, например программа, которая ведала зарядкой аккумулятора."
+              ]
+            },
+            "es": {
+              "heading": "Primero fue la tableta",
+              "paragraphs": [
+                "En 2005 Linux Journal preguntó a Ari Jaaksi, de Nokia, para qué quería un fabricante de teléfonos crear la tableta de internet 770. Jaaksi señaló la rápida difusión de la banda ancha y el wifi. Para el software, los ingenieros de Nokia buscaron proyectos maduros en el mundo de Linux de escritorio.",
+                "En un artículo sobre las tabletas 770 y N800, Jaaksi contó 428 paquetes de software. Alrededor de una cuarta parte procedía de proyectos abiertos y se usó sin cambios. Entre ellos estaba el motor de ajedrez GNU Chess. Nokia adaptó cerca de la mitad de los paquetes y mantuvo cerradas otras partes, como el código que controlaba la carga de la batería."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Primeiro veio o tablet",
+              "paragraphs": [
+                "Em 2005, a Linux Journal perguntou a Ari Jaaksi, da Nokia, por que uma fabricante de telefones queria fazer o tablet de internet 770. Jaaksi apontou o rápido avanço da banda larga e do Wi-Fi. Para o software, os engenheiros da Nokia procuraram projetos já maduros no universo do Linux para computadores de mesa.",
+                "Em um artigo sobre os tablets 770 e N800, Jaaksi contou 428 pacotes de software. Cerca de um quarto veio de projetos abertos sem sofrer alterações. Entre eles estava o motor de xadrez GNU Chess. A Nokia adaptou cerca de metade dos pacotes e manteve outras partes fechadas, como o código que controlava a carga da bateria."
+              ]
+            },
+            "fr": {
+              "heading": "D’abord la tablette",
+              "paragraphs": [
+                "En 2005, Linux Journal demande à Ari Jaaksi, de Nokia, ce qui pousse un fabricant de téléphones à créer la tablette Internet 770. Jaaksi évoque la progression rapide du haut débit et du Wi-Fi. Pour les logiciels, les ingénieurs de Nokia se tournent vers des projets éprouvés du monde de Linux sur ordinateur de bureau.",
+                "Dans un article sur les tablettes 770 et N800, Jaaksi dénombre 428 paquets logiciels. Un quart environ provient de projets libres et s’utilise tel quel. Le moteur d’échecs GNU Chess en fait partie. Nokia adapte près de la moitié des paquets. D’autres parties restent fermées, comme le code qui gère la recharge de la batterie."
+              ]
+            },
+            "de": {
+              "heading": "Zuerst kam das Tablet",
+              "paragraphs": [
+                "2005 fragte das Linux Journal Ari Jaaksi von Nokia, warum ein Telefonhersteller das Internet Tablet 770 entwickelte. Jaaksi verwies auf die schnelle Verbreitung von Breitbandanschlüssen und WLAN. Für die Software suchten Nokias Ingenieure nach ausgereiften Projekten aus der Welt des Desktop-Linux.",
+                "In einem Aufsatz über das 770 und das N800 zählte Jaaksi 428 Softwarepakete. Rund ein Viertel stammte unverändert aus freien Projekten. Darunter war das Schachprogramm GNU Chess. Etwa die Hälfte der Pakete passte Nokia an. Andere Teile blieben unter Verschluss, etwa der Code für die Akkuladung."
+              ]
+            },
+            "ja": {
+              "heading": "先に生まれたのはタブレット",
+              "paragraphs": [
+                "2005年、Linux Journal はノキアのアリ・ヤークシに、電話のメーカーがなぜ 770 Internet Tablet を作るのかと尋ねた。ヤークシはブロードバンドと無線 LAN の急速な普及を挙げた。ソフトを探す技術者たちが目をつけたのは、デスクトップ用 Linux の世界で実績を積んだプロジェクトだった。",
+                "770 と N800 を扱った論文で、ヤークシはソフトのパッケージを428本と数えた。約4分の1は公開プロジェクトから手を加えずに取り入れた。チェスの思考エンジン GNU Chess もその一つ。約半数はノキアが手を入れた。電池の充電を制御するコードなど、非公開の部分もあった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "先有平板电脑",
+              "paragraphs": [
+                "2005 年，《Linux Journal》问诺基亚的阿里·亚克西，做手机的厂商为什么要造 770 网络平板电脑。亚克西提到了宽带和无线网络的迅速普及。寻找软件时，诺基亚工程师看中了桌面 Linux 领域中已经成熟的项目。",
+                "在一篇谈 770 和 N800 的论文里，亚克西数出了 428 个软件包。约四分之一直接取自开源项目，原样使用，国际象棋引擎 GNU Chess 就在其中。诺基亚改动了约一半的软件包。还有些部分没有开放源代码，比如管理电池充电的程序。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Six months on loan",
+              "paragraphs": [
+                "The N810 followed. With the N900, the family gained cellular calling and Maemo 5, code-named Fremantle. At the Maemo Summit in Amsterdam in October 2009, Nokia lent 300 people pre-production N900s for six months. That Sunday the audience saw programs written by the community, including the mapping tool OSM2Go.",
+                "Owners could help decide which programs reached the Extras collection. The waiting list put the oldest submission first. Testers checked whether promised features worked, whether a program ran slowly or wasted power. Each new version had to earn its own votes."
+              ]
+            },
+            "ru": {
+              "heading": "На полгода в одни руки",
+              "paragraphs": [
+                "За ними вышел N810. А с моделью N900 семейство получило сотовую связь и систему Maemo 5 под кодовым именем Fremantle. В октябре 2009 года на встрече Maemo Summit в Амстердаме Nokia одолжила трём сотням участников предсерийные N900 на полгода. В воскресенье публике показали программы, написанные сообществом, в том числе редактор карт OSM2Go.",
+                "Владельцы могли решать, какие программы попадут в коллекцию Extras. В начале очереди на проверку стояла самая давняя заявка. Испытатели проверяли, все ли обещанные функции на месте, не тормозит ли программа и не расходует ли зря заряд батареи. За каждую новую версию голосовали заново."
+              ]
+            },
+            "es": {
+              "heading": "Un préstamo de seis meses",
+              "paragraphs": [
+                "Después vino la N810. Con el N900 llegaron las llamadas por la red móvil y Maemo 5, de nombre en clave Fremantle. En octubre de 2009, durante la Maemo Summit de Ámsterdam, Nokia prestó a 300 asistentes sendos N900 de preserie por seis meses. El domingo se mostraron programas creados por la comunidad, entre ellos la herramienta cartográfica OSM2Go.",
+                "Los usuarios podían ayudar a decidir qué programas entraban en el catálogo Extras. Al frente de la cola de pruebas estaba la solicitud más antigua. Se comprobaba que funcionaran las prestaciones anunciadas, que el programa no fuera lento ni derrochara batería. Cada nueva versión tenía que ganarse sus propios votos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um empréstimo de seis meses",
+              "paragraphs": [
+                "Depois veio o N810. Com o N900, a família ganhou chamadas pela rede celular e o Maemo 5, de codinome Fremantle. Em outubro de 2009, no Maemo Summit em Amsterdã, a Nokia emprestou unidades de pré-produção do N900 a 300 participantes por seis meses. No domingo, o público conheceu programas criados pela comunidade, entre eles a ferramenta de mapas OSM2Go.",
+                "Os usuários podiam ajudar a decidir quais programas entrariam no catálogo Extras. A fila de testes começava pelo pedido mais antigo. Os voluntários verificavam se os recursos prometidos funcionavam, se o programa era lento ou gastava bateria à toa. Cada versão nova precisava conquistar seus próprios votos."
+              ]
+            },
+            "fr": {
+              "heading": "Un prêt de six mois",
+              "paragraphs": [
+                "Vient ensuite la N810. Avec le N900, la famille gagne la téléphonie mobile et Maemo 5, nom de code Fremantle. En octobre 2009, au Maemo Summit d’Amsterdam, Nokia prête des N900 de présérie à 300 participants pour six mois. Le dimanche, le public découvre des logiciels créés par la communauté, dont l’outil cartographique OSM2Go.",
+                "Les utilisateurs peuvent aider à choisir les logiciels qui rejoindront le catalogue Extras. En tête de la file d’attente des tests figure la demande la plus ancienne. Les bénévoles vérifient que les fonctions promises marchent, que le programme tourne sans lenteur et ménage la batterie. Chaque nouvelle version doit recueillir ses propres votes."
+              ]
+            },
+            "de": {
+              "heading": "Sechs Monate zur Leihe",
+              "paragraphs": [
+                "Es folgte das N810. Mit dem N900 kamen Mobiltelefonie und Maemo 5 mit dem Codenamen Fremantle in die Familie. Beim Maemo Summit im Oktober 2009 in Amsterdam lieh Nokia 300 Teilnehmern für sechs Monate Vorseriengeräte des N900. Am Sonntag bekam das Publikum Programme aus der Gemeinschaft zu sehen, darunter das Kartenwerkzeug OSM2Go.",
+                "Besitzer konnten mitentscheiden, welche Programme in die Sammlung Extras gelangten. Die älteste Einreichung stand ganz oben auf der Warteliste. Die Tester prüften, ob die versprochenen Funktionen arbeiteten, das Programm langsam lief oder unnötig viel Strom verbrauchte. Jede neue Version musste sich ihre Stimmen erneut verdienen."
+              ]
+            },
+            "ja": {
+              "heading": "半年間の貸し出し",
+              "paragraphs": [
+                "N810 に続く N900 で、携帯電話の通話機能と開発名 Fremantle の Maemo 5 が加わった。2009年10月、アムステルダムで開かれた Maemo Summit で、ノキアは参加者300人に量産前の N900 を半年間貸し出した。日曜日には地図を扱う OSM2Go など、利用者が作ったソフトが披露された。",
+                "利用者はどのソフトを Extras のカタログに載せるかにも一役買った。試験待ちの列は申請の古い順。説明どおりの機能が動くか、動作が遅くないか、電池を無駄に使わないかを調べた。新しい版が出るたびに投票をやり直した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一借就是半年",
+              "paragraphs": [
+                "接下来是 N810。到了 N900，这个家族有了移动电话功能和代号 Fremantle 的 Maemo 5。2009 年 10 月，诺基亚在阿姆斯特丹的 Maemo 峰会上把 300 台量产前的 N900 借给参会者，借期半年。星期日，大家看到了社区开发的软件，包括地图工具 OSM2Go。",
+                "机主也可以参与决定哪些程序能进入 Extras 软件库。测试队列里排在最前面的是最早提交的申请。测试者要检查承诺的功能是否正常，程序跑得慢不慢，有没有白白消耗电量。每个新版本都要重新投票。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A red ball goes first",
+              "paragraphs": [
+                "Nokia and the Finnish studio Rovio set out to test how much the N900 could do. The result was Bounce Evolution. Tilt the phone and steer a red ball through woods or along a rollercoaster track. In January 2010 the Ovi Store offered the beta free.",
+                "The experience helped Rovio develop Angry Birds for Maemo alongside the iPhone version. Chief executive Mikael Hed said a week on Ovi had brought nearly as many downloads as six weeks on the iPhone. Reporter Jon Jordan pointed out one difference. The N900 game was free then. The iPhone game cost 99 cents."
+              ]
+            },
+            "ru": {
+              "heading": "Первым покатился красный мяч",
+              "paragraphs": [
+                "Nokia и финская студия Rovio взялись проверить, на что способен N900. Получилась игра Bounce Evolution. Наклоняя телефон, игрок вёл красный мяч через лес или по рельсам американских горок. В январе 2010 года магазин Ovi предлагал бета-версию бесплатно.",
+                "Опыт пригодился, когда Rovio параллельно делала Angry Birds для Maemo и iPhone. По словам главы студии Микаэля Хеда, за неделю в Ovi игру скачали почти столько же раз, сколько за шесть недель на iPhone. Журналист Джон Джордан отметил одну разницу. Владельцам N900 игра тогда доставалась бесплатно, а на iPhone стоила 99 центов."
+              ]
+            },
+            "es": {
+              "heading": "Primero rodó una pelota roja",
+              "paragraphs": [
+                "Nokia y el estudio finlandés Rovio se propusieron poner a prueba el N900. El resultado fue Bounce Evolution. Inclinando el teléfono se guiaba una pelota roja por un bosque o por los raíles de una montaña rusa. En enero de 2010 la tienda Ovi ofrecía la beta gratis.",
+                "La experiencia le sirvió a Rovio para desarrollar Angry Birds para Maemo a la vez que la versión de iPhone. Según Mikael Hed, director de la empresa, en una semana en Ovi casi alcanzaron las descargas de seis semanas en el iPhone. El periodista Jon Jordan señaló una diferencia. Entonces el juego era gratis para el N900 y costaba 99 centavos para el iPhone."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Primeiro rolou a bola vermelha",
+              "paragraphs": [
+                "A Nokia e o estúdio finlandês Rovio quiseram testar os limites do N900. Daí nasceu Bounce Evolution. Inclinando o telefone, o jogador guiava uma bola vermelha pela mata ou pelos trilhos de uma montanha-russa. Em janeiro de 2010, a loja Ovi oferecia a versão beta de graça.",
+                "A experiência ajudou a Rovio a desenvolver Angry Birds para Maemo em paralelo com a versão para iPhone. Segundo Mikael Hed, presidente do estúdio, em uma semana na Ovi o jogo quase alcançou o número de downloads de seis semanas no iPhone. O jornalista Jon Jordan apontou uma diferença. Na época o jogo era grátis no N900 e custava 99 centavos de dólar no iPhone."
+              ]
+            },
+            "fr": {
+              "heading": "La balle rouge ouvre la voie",
+              "paragraphs": [
+                "Nokia et le studio finlandais Rovio veulent éprouver les capacités du N900. De là naît Bounce Evolution. En inclinant le téléphone, on guide une balle rouge dans les bois ou sur les rails de montagnes russes. En janvier 2010, la boutique Ovi propose gratuitement la version bêta.",
+                "Cette expérience aide Rovio à développer Angry Birds pour Maemo en parallèle avec la version iPhone. Selon Mikael Hed, patron du studio, une semaine sur Ovi rapporte presque autant de téléchargements que six semaines sur iPhone. Le journaliste Jon Jordan souligne une différence. Le jeu est alors gratuit sur le N900 et coûte 99 cents sur l’iPhone."
+              ]
+            },
+            "de": {
+              "heading": "Ein roter Ball rollt voraus",
+              "paragraphs": [
+                "Nokia und das finnische Studio Rovio wollten die Leistungsfähigkeit des N900 erproben. Daraus wurde Bounce Evolution. Durch Neigen des Telefons steuerte man einen roten Ball durch einen Wald oder über die Schienen einer Achterbahn. Im Januar 2010 gab es die Betaversion kostenlos im Ovi Store.",
+                "Die Erfahrung half Rovio, Angry Birds für Maemo parallel zur iPhone-Fassung zu entwickeln. Laut Firmenchef Mikael Hed kam das Spiel bei Ovi in einer Woche auf fast so viele Downloads wie auf dem iPhone in sechs Wochen. Der Journalist Jon Jordan wies auf einen Unterschied hin. Auf dem N900 war das Spiel damals kostenlos, auf dem iPhone kostete es 99 Cent."
+              ]
+            },
+            "ja": {
+              "heading": "先に転がった赤いボール",
+              "paragraphs": [
+                "ノキアとフィンランドのゲームスタジオ Rovio は N900 の実力を試そうとした。そこから生まれた『Bounce Evolution』では、本体を傾けて、森の中やジェットコースターのレールに沿って赤いボールを転がす。2010年1月、Ovi Store でベータ版が無料配信された。",
+                "この経験を生かし、Rovio は『Angry Birds』の Maemo 版を iPhone 版と並行して開発した。ミカエル・ヘド社長によれば、Ovi では1週間で iPhone 版の6週間分に近いダウンロード数に達した。記者のジョン・ジョーダンは一つの違いに注目した。当時 N900 版は無料で、iPhone 版は99セントだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "先滚起来的是个红球",
+              "paragraphs": [
+                "诺基亚和芬兰游戏工作室 Rovio 想试试 N900 的本事，结果做出了《Bounce Evolution》。玩家倾斜手机，让红球穿过树林或沿着过山车的轨道前进。2010 年 1 月，Ovi 商店免费提供测试版。",
+                "有了这段经验，Rovio 可以同时开发《愤怒的小鸟》的 Maemo 版和 iPhone 版。公司负责人米卡埃尔·赫德说，Ovi 版一周的下载量就接近 iPhone 版六周的总量。记者乔恩·乔丹指出了一处区别，当时 N900 版免费，iPhone 版卖 99 美分。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              1,
+              10,
+              11,
+              12
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Three rows under the screen",
+              "paragraphs": [
+                "Nokia showed the N900 in August 2009 and started shipments on 10 November. It quoted $649 in the US. In Finland, Lehtiniitty reckoned on about €550. Even after two weeks the three rows of keys under the sliding 800 × 480 display felt cramped to him.",
+                "In Blocks you could use the keyboard throughout, steering with the arrows and turning with Enter. A complete row vanished and the pieces above dropped a step. For a different pace there were Chess, Mahjong and Marbles."
+              ]
+            },
+            "ru": {
+              "heading": "Три ряда под экраном",
+              "paragraphs": [
+                "Nokia показала N900 в августе 2009 года и начала отгрузки 10 ноября. В США компания назвала цену в 649 долларов. В Финляндии Лехтинииттю ориентировался на 550 евро. Даже за две недели он так и не привык к тесноте трёх рядов клавиш под сдвижным экраном на 800 × 480 точек.",
+                "В Blocks можно было всю партию играть с клавиатуры. Стрелками двигаешь фигуру, клавишей Enter поворачиваешь. Заполненный ряд исчезает, и всё, что выше, опускается на клетку. Для перемены темпа оставались Chess, Mahjong и Marbles."
+              ]
+            },
+            "es": {
+              "heading": "Tres filas bajo la pantalla",
+              "paragraphs": [
+                "Nokia presentó el N900 en agosto de 2009 y empezó los envíos el 10 de noviembre. Anunció un precio de 649 dólares en Estados Unidos. En Finlandia, Lehtiniitty calculaba unos 550 euros. Al cabo de dos semanas seguían pareciéndole demasiado juntas las tres filas de teclas bajo la pantalla deslizante de 800 × 480 píxeles.",
+                "En Blocks se podía jugar toda la partida con el teclado. Las flechas desplazaban la pieza y la tecla Intro la giraba. Al completar una fila, desaparecía y las piezas de encima bajaban un puesto. Para cambiar de ritmo quedaban Chess, Mahjong y Marbles."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Três fileiras sob a tela",
+              "paragraphs": [
+                "A Nokia apresentou o N900 em agosto de 2009 e iniciou as remessas em 10 de novembro. Anunciou um preço de US$ 649 nos Estados Unidos. Na Finlândia, Lehtiniitty estimava cerca de 550 euros. Mesmo após duas semanas de uso, ainda achava apertadas as três fileiras de teclas sob a tela deslizante de 800 × 480 pixels.",
+                "Em Blocks dava para jogar a partida inteira no teclado. As setas moviam a peça e a tecla Enter a girava. Uma linha completa sumia e as peças acima desciam uma casa. Para mudar de ritmo havia Chess, Mahjong e Marbles."
+              ]
+            },
+            "fr": {
+              "heading": "Trois rangées sous l’écran",
+              "paragraphs": [
+                "Nokia présente le N900 en août 2009 et commence les livraisons le 10 novembre. Aux États-Unis, le prix annoncé est de 649 dollars. En Finlande, Lehtiniitty l’estime à environ 550 euros. Après deux semaines d’essai, il trouve encore bien serrées les trois rangées de touches sous l’écran coulissant de 800 × 480 pixels.",
+                "Dans Blocks, on peut jouer toute la partie au clavier. Les flèches déplacent la pièce et la touche Entrée la fait pivoter. Une ligne complète disparaît et les pièces du dessus descendent d’un cran. Pour changer de rythme, il reste Chess, Mahjong et Marbles."
+              ]
+            },
+            "de": {
+              "heading": "Drei Reihen unter dem Bildschirm",
+              "paragraphs": [
+                "Nokia stellte das N900 im August 2009 vor und begann am 10. November mit der Auslieferung. Für die USA nannte Nokia 649 Dollar. In Finnland rechnete Lehtiniitty mit rund 550 Euro. Auch nach zwei Wochen lagen ihm die Tasten in den drei Reihen unter dem aufschiebbaren Bildschirm mit 800 × 480 Pixeln zu dicht beieinander.",
+                "Bei Blocks konnte man die ganze Partie auf der Tastatur spielen. Die Pfeile bewegten den Stein, die Eingabetaste drehte ihn. Eine volle Reihe verschwand und die Steine darüber rutschten eine Reihe nach unten. Zur Abwechslung gab es Chess, Mahjong und Marbles."
+              ]
+            },
+            "ja": {
+              "heading": "画面の下の3列",
+              "paragraphs": [
+                "ノキアは2009年8月に N900 を発表し、11月10日に出荷を始めた。米国での価格は649ドル。フィンランドではレフティニッティが約550ユーロと見積もった。800 × 480 ドットの画面をスライドさせると現れる3列のキーは、2週間たっても窮屈に感じたという。",
+                "『Blocks』では最後までキーボードで遊べた。矢印で動かし、Enter で回す。横一列がそろうと消え、上のブロックが一段落ちた。気分を変えるなら『Chess』『Mahjong』『Marbles』も入っていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "屏幕下的三排按键",
+              "paragraphs": [
+                "诺基亚于 2009 年 8 月公布 N900，11 月 10 日开始出货。美国报价 649 美元。莱赫蒂尼蒂估计在芬兰卖约 550 欧元。滑开 800 × 480 像素的屏幕，下面露出三排按键。用了两周，他还是觉得挤。",
+                "《Blocks》可以全程用键盘玩。方向键移动，回车键旋转。填满一行，这行就消失，上面的方块落下一格。想换个节奏，还有《Chess》《Mahjong》和《Marbles》。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              7
+            ],
+            [
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "From the workshop to the store",
+              "paragraphs": [
+                "Rovio engineer Miika Virtanen described getting a game onto his N900. He ran one script. It built the game, sent it over the air and installed it on the chosen phone.",
+                "In May 2010 Nokia announced an Angry Birds level pack for the store alongside its Maemo 5 update. The same notice answered a question from owners. Developers were already using N900s to work on MeeGo, but Nokia had no plans to offer it as a commercial upgrade."
+              ]
+            },
+            "ru": {
+              "heading": "Из мастерской в магазин",
+              "paragraphs": [
+                "Инженер Rovio Миика Виртанен рассказал, как отправлял игру на свой N900. Достаточно было запустить один сценарий. Он собирал игру, передавал по беспроводной сети и устанавливал на выбранный телефон.",
+                "В мае 2010 года вместе с обновлением Maemo 5 компания Nokia анонсировала для магазина набор уровней Angry Birds. В том же сообщении ответила на вопрос владельцев. Разработчики уже использовали N900 для работы над системой MeeGo, но выпускать её как коммерческое обновление для этой модели Nokia не собиралась."
+              ]
+            },
+            "es": {
+              "heading": "Del taller a la tienda",
+              "paragraphs": [
+                "Miika Virtanen, ingeniero de Rovio, explicó cómo pasaba un juego al N900. Le bastaba con ejecutar un guion de órdenes. Compilaba el juego, lo enviaba por la red inalámbrica y lo instalaba en el teléfono elegido.",
+                "En mayo de 2010 Nokia anunció un paquete de niveles de Angry Birds para la tienda junto con la actualización de Maemo 5. La misma nota respondía a una pregunta de los usuarios. Los desarrolladores ya trabajaban en MeeGo con el N900, pero Nokia no tenía previsto ofrecerlo como actualización comercial."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Da oficina à loja",
+              "paragraphs": [
+                "Miika Virtanen, engenheiro da Rovio, contou como passava um jogo para o N900. Bastava rodar um único script. Ele compilava o jogo, enviava pela rede sem fio e instalava no telefone escolhido.",
+                "Em maio de 2010, junto com a atualização do Maemo 5, a Nokia anunciou um pacote de fases de Angry Birds para a loja. A mesma nota respondia a uma pergunta dos usuários. Os desenvolvedores já usavam o N900 para trabalhar no MeeGo, mas a Nokia não planejava oferecê-lo como atualização comercial."
+              ]
+            },
+            "fr": {
+              "heading": "De l’atelier à la boutique",
+              "paragraphs": [
+                "Miika Virtanen, ingénieur chez Rovio, raconte comment il envoie un jeu sur son N900. Il lance un seul script qui compile le jeu, le transfère par liaison sans fil et l’installe sur le téléphone choisi.",
+                "En mai 2010, avec la mise à jour de Maemo 5, Nokia annonce un lot de niveaux pour Angry Birds dans la boutique. Le même communiqué répond à une question des utilisateurs. Les développeurs travaillent déjà sur MeeGo avec le N900, mais Nokia ne prévoit pas d’en faire une mise à jour commerciale."
+              ]
+            },
+            "de": {
+              "heading": "Aus der Werkstatt in den Laden",
+              "paragraphs": [
+                "Rovio-Ingenieur Miika Virtanen beschrieb, wie er ein Spiel auf sein N900 brachte. Er startete ein einziges Skript. Es kompilierte das Spiel, übertrug es per Funk und installierte es auf dem ausgewählten Telefon.",
+                "Im Mai 2010 kündigte Nokia zusammen mit der Aktualisierung für Maemo 5 ein Levelpaket für Angry Birds im Ovi Store an. In derselben Mitteilung beantwortete Nokia eine Frage der Besitzer. Entwickler nutzten das N900 bereits für die Arbeit an MeeGo. Eine kommerzielle Aktualisierung auf dieses System plante Nokia für das Gerät nicht."
+              ]
+            },
+            "ja": {
+              "heading": "開発現場から店頭へ",
+              "paragraphs": [
+                "Rovio の技術者ミーカ・ヴィルタネンは、N900 にゲームを入れる手順を語った。スクリプトを1本実行する。それだけでゲームをビルドし、無線で指定の端末へ送り、インストールまで済ませてくれた。",
+                "2010年5月、ノキアは Maemo 5 の更新に合わせて、ストアに『Angry Birds』の追加ステージを用意すると発表した。同じ記事で利用者の質問にも答えた。開発者はすでに N900 で MeeGo を試していたが、この機種向けの商用アップグレードを提供する予定はなかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "从工作间到商店",
+              "paragraphs": [
+                "Rovio 的工程师米卡·维尔塔宁讲过他怎么往 N900 上装游戏。只要运行一个脚本，就能编译游戏，通过无线网络发送到选定的手机上，再自动安装好。",
+                "2010 年 5 月，诺基亚在公布 Maemo 5 更新时，也预告商店将推出《愤怒的小鸟》关卡包。同一份公告还回答了机主的疑问。开发者已经用 N900 研究 MeeGo，但诺基亚没有计划为这款手机提供正式的商业升级。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "meego",
@@ -4640,9 +5154,20 @@
       "image": "design-concepts/platform-stickers/meego.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://wiki.maemo.org/Nokia_N9",
-        "https://sailfishos.org/info/",
-        "https://github.com/EriArk/JavaEmulator/issues/78"
+        "https://blogs.windows.com/devices/2011/06/22/nokia-n9-the-designers-story/",
+        "https://blogs.windows.com/devices/2011/06/21/introducing-the-nokia-n9-all-it-takes-is-a-swipe/",
+        "https://muropaketti.com/mobiili/ensikokeilu-nokia-n9-meego-1-2-harmattan/",
+        "https://www.linuxfoundation.org/press/press-release/linux-foundation-to-host-meego-project",
+        "https://news.microsoft.com/source/2011/02/10/nokia-and-microsoft-announce-plans-for-a-broad-strategic-partnership-to-build-a-new-global-mobile-ecosystem/",
+        "https://www.qt.io/blog/2011/06/21/nokian9",
+        "https://www.qt.io/blog/2011/09/29/qt-sdk-update-and-the-nokia-n9",
+        "https://n9.dy.fi/meego/html/guide/html/Developer_Library_Harmattan_overview.html",
+        "https://blogs.windows.com/devices/2011/09/27/nokia-n9-is-heading-to-the-shops/",
+        "https://www.linuxfoundation.org/blog/blog/welcome-tizen-to-the-linux-foundation",
+        "https://blogs.windows.com/devices/2012/07/11/nokia-n9-software-update-pr1-3/",
+        "https://www.engadget.com/2011-10-22-nokia-n9-review.html?a_dgi=aolshare_twitter",
+        "https://lesterchan.net/blog/2011/09/09/nokia-n9-blogger-event/",
+        "https://mobilenet.cz/clanky/recenze-nokia-n9-prvni-a-posledni-8012"
       ],
       "specs": {
         "display": "854 × 480",
@@ -4650,38 +5175,552 @@
       },
       "copy": {
         "es": {
-          "headline": "El Nokia N9 y su peculiar interfaz",
-          "article": "El Nokia N9 llegó en 2011 con una interfaz poco habitual para su época. Los gestos desde los bordes de la pantalla sustituían al botón de inicio. Funcionaba con MeeGo Harmattan, un sistema basado en Linux cuyas herramientas Qt permitían crear aplicaciones y juegos nativos. Nokia ya había elegido otro rumbo y el N9 no dio origen a una gran familia. El software que se conserva permite imaginar cómo podrían haber sido sus teléfonos si la empresa hubiera seguido ese camino."
+          "headline": "Lo difícil de dibujar una almohada",
+          "article": "Anton Fahlgren, jefe de diseño del Nokia N9, comparaba el teléfono con una almohada. Cualquiera podía imaginar la forma. Al dibujarla en el ordenador, cada superficie se curvaba hasta unirse con la siguiente. Su equipo probó diseños deslizantes e inclinables. El N9 que llegó al público en 2011 tenía cristal curvo y el frontal sin botones. Fahlgren se sorprendía intentando hacer el mismo gesto en otros teléfonos."
         },
         "pt-BR": {
-          "headline": "O Nokia N9 e sua interface incomum",
-          "article": "O Nokia N9 chegou em 2011 com uma interface incomum para a época. Gestos a partir das bordas da tela faziam o papel do botão de início. Por dentro, rodava o MeeGo Harmattan, baseado em Linux, com ferramentas Qt para criar aplicativos e jogos nativos. A Nokia já havia escolhido outro rumo, e o N9 não se tornou o primeiro de uma grande família. O software que sobreviveu dá uma ideia do caminho que os smartphones da empresa poderiam ter seguido."
+          "headline": "A dificuldade de desenhar um travesseiro",
+          "article": "Anton Fahlgren, responsável pelo design do Nokia N9, comparava o telefone a um travesseiro. Qualquer pessoa imaginava a forma. Ao desenhá-la no computador, cada superfície se curvava até encontrar a seguinte. A equipe tinha experimentado modelos deslizantes e inclináveis. O N9 que chegou ao público em 2011 tinha vidro curvo e nenhum botão na frente. Fahlgren se pegava tentando repetir o mesmo gesto em outros telefones."
         },
         "de": {
-          "headline": "Das Nokia N9 und seine ungewöhnliche Bedienung",
-          "article": "Das Nokia N9 erschien 2011 mit einer damals ungewöhnlichen Bedienung. Wischgesten vom Bildschirmrand ersetzten die vertraute Home-Taste. Im Inneren lief das Linux-basierte MeeGo Harmattan, dessen Qt-Werkzeuge die Entwicklung nativer Programme und Spiele ermöglichten. Nokia hatte sich bereits für eine andere Strategie entschieden, und das N9 begründete keine große Gerätefamilie. Die erhaltene Software lässt erahnen, wie sich Nokias Smartphones auf diesem eigenen Weg hätten entwickeln können."
+          "headline": "Wie zeichnet man ein Kissen?",
+          "article": "Anton Fahlgren, Chefdesigner des Nokia N9, verglich sein Telefon mit einem Kissen. Die Form kann sich jeder vorstellen. Am Computer muss man erst einmal all die gewölbten Flächen ineinander übergehen lassen. Sein Team hatte auch Schiebe- und Kippmechanismen ausprobiert. Das N9 kam 2011 mit gewölbtem Glas und ganz ohne Tasten auf der Vorderseite in die Läden. Fahlgren ertappte sich dabei, wie er auf anderen Telefonen dieselbe Wischgeste versuchte."
         },
         "fr": {
-          "headline": "Le Nokia N9 et son interface singulière",
-          "article": "Sorti en 2011, le Nokia N9 proposait une interface inhabituelle à l’époque. Un geste depuis le bord de l’écran remplaçait le bouton d’accueil. Le téléphone tournait sous MeeGo Harmattan, un environnement Linux dont les outils Qt permettaient de créer des applications et des jeux natifs. Nokia avait déjà choisi une autre stratégie et le N9 n’a pas donné naissance à une grande famille. Les logiciels préservés donnent un aperçu de ce qu’auraient pu devenir ses smartphones si l’entreprise avait poursuivi cette voie."
+          "headline": "La difficulté de dessiner un oreiller",
+          "article": "Anton Fahlgren, responsable du design du Nokia N9, comparait son téléphone à un oreiller. Chacun imagine la forme. Mais pour la dessiner sur ordinateur, il faut raccorder toutes ces surfaces courbes. Son équipe avait essayé des modèles coulissants et inclinables. Le N9 vendu en 2011 avait un verre bombé et aucun bouton en façade. Fahlgren se surprenait à reproduire le geste de balayage sur d’autres téléphones."
         },
         "ja": {
-          "headline": "Nokia N9の独特な操作方法",
-          "article": "2011年に登場したNokia N9は、当時としては珍しい操作方法を採用した。ホームボタンに代わり、画面の端から指を滑らせるジェスチャーを使う。内部ではLinuxベースのMeeGo Harmattanが動き、Qtの開発ツールで端末向けのアプリやゲームを作ることができた。ノキアはすでに別の戦略に舵を切っており、N9が大きなシリーズに育つことはなかった。今も残るソフトからは、ノキアが独自路線を続けていたらどんなスマートフォンが生まれたかを想像できる。"
+          "headline": "枕を描くのは難しい",
+          "article": "Nokia N9 のデザインを率いたアントン・ファールグレンは、電話の形を枕にたとえた。誰にでも思い浮かぶ形だ。だがコンピューターで描くとなると、一つ一つの曲面が次の曲面へと続いていく。チームはスライド式や画面の起き上がる案も試した。2011年に店頭に並んだ N9 は曲面ガラスをまとい、正面にボタンが一つもない。ファールグレンは別の電話でもつい同じようにスワイプしてしまったという。"
         },
         "zh-CN": {
-          "headline": "诺基亚 N9 与它独特的界面",
-          "article": "诺基亚 N9 于 2011 年问世，采用了当时少见的操作方式：从屏幕边缘滑动，就能代替熟悉的主屏键。机内运行基于 Linux 的 MeeGo Harmattan，开发者可以借助 Qt 工具制作原生应用和游戏。诺基亚当时已经选择了另一个方向，N9 没能发展成庞大的产品家族。今天留存的软件，让人得以想象诺基亚如果沿着自己的路线继续前进，智能手机会是什么模样。"
+          "headline": "画个枕头有多难",
+          "article": "诺基亚 N9 的首席设计师安东·法尔格伦把手机比作枕头。谁都想得出它的形状，可在电脑上画起来，一片曲面连着另一片曲面。团队还试过滑盖和能翘起屏幕的设计。2011 年买家拿到的 N9 覆着曲面玻璃，正面一个按钮也没有。法尔格伦发现，自己换了别的手机也忍不住用同样的手势去滑。"
         },
         "ru": {
-          "headline": "Nokia N9 и её необычный интерфейс",
-          "article": "Nokia N9 вышла в 2011 году с необычным для своего времени интерфейсом: привычную кнопку возврата домой заменили жесты от краёв экрана. Внутри работала Linux-система MeeGo Harmattan, а инструменты Qt позволяли создавать собственные приложения и игры. Nokia уже выбрала другое направление развития, поэтому N9 не стала началом большого семейства. Её программное наследие особенно интересно именно этим: оно показывает, каким мог стать смартфон Nokia, если бы компания продолжила собственный путь."
+          "headline": "Как трудно нарисовать подушку",
+          "article": "Ведущий дизайнер Nokia N9 Антон Фальгрен сравнивал свой телефон с подушкой. Форму всякий представит. А попробуй вычертить на компьютере, когда одна кривая поверхность переходит в другую. Команда Фальгрена пробовала и раздвижные конструкции с наклонным экраном. До покупателей в 2011 году дошёл N9 с гнутым стеклом без единой кнопки на лицевой стороне. Фальгрен ловил себя на том, что пытается листать так же и другие телефоны."
         },
         "en": {
-          "headline": "The Nokia N9 and its unusual interface",
-          "article": "Nokia's N9 arrived in 2011 with an interface unusual for its time, replacing the familiar home button with gestures from the edges of the display. Inside was the Linux-based MeeGo Harmattan environment, where Qt tools provided a path to native applications and games. Nokia had already chosen another strategic direction, so the N9 never became the start of a large family. Its surviving software offers a glimpse of the smartphone future Nokia might have pursued."
+          "headline": "The trouble with a pillow",
+          "article": "Nokia N9 lead designer Anton Fahlgren compared his phone to a pillow. Anyone could picture the shape. Try drawing it on a computer and every surface curved into another. His team had tried designs that slid and tilted. The N9 that reached buyers in 2011 had curved glass and no buttons on its face. Fahlgren caught himself trying to swipe on other phones."
         }
-      }
+      },
+      "sourceLabels": [
+        "Nokia Conversations, archived on Microsoft Devices Blog · Nokia N9 – the designer’s story · 2011-06-22",
+        "Nokia Conversations, archived on Microsoft Devices Blog · Introducing the Nokia N9 – all it takes is a swipe! · 2011-06-21",
+        "Muropaketti · Ensikokeilu – Nokia N9 (MeeGo 1.2 + Harmattan) · 2011-06-26",
+        "Linux Foundation · Linux Foundation to Host MeeGo Project · 2010-02-15",
+        "Nokia and Microsoft · Nokia and Microsoft Announce Plans for a Broad Strategic Partnership to Build a New Global Mobile Ecosystem · 2011-02-11",
+        "Qt · Nokia N9. Great Qt-powered Linux phone to target using the Qt SDK · 2011-06-21",
+        "Qt project · Qt SDK update and the Nokia N9 · 2011-09-29",
+        "Nokia Developer Library, preserved at n9.dy.fi · Harmattan overview",
+        "Nokia Conversations, archived on Microsoft Devices Blog · Nokia N9 is heading to the shops · 2011-09-27",
+        "Linux Foundation · Welcome Tizen to The Linux Foundation · 2011-09-27",
+        "Nokia Conversations, archived on Microsoft Devices Blog · Nokia N9 software update – PR1.3 · 2012-07-11",
+        "Engadget · Nokia N9 review · 2011-10-22",
+        "Lester Chan · Nokia N9 Blogger Event · 2011-09-09",
+        "mobilenet.cz · Recenze Nokia N9 – První a poslední · 2011-11-17"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Fahlgren’s design team",
+          "Singapore unveiling",
+          "Kurri tries the N9",
+          "Moblin and Maemo",
+          "Nokia’s Windows Phone plan",
+          "Kozak on Harmattan",
+          "Fourteen Qt examples",
+          "Developer tools and store",
+          "Shipment and prices",
+          "Tizen joins the Foundation",
+          "Calendar repair in PR1.3",
+          "Joire tries the gestures",
+          "Chan shows NFC in play",
+          "Games on the Czech test unit"
+        ],
+        "ru": [
+          "Команда Фальгрена",
+          "Премьера в Сингапуре",
+          "Курри пробует N9",
+          "Moblin и Maemo",
+          "Планы Nokia на Windows Phone",
+          "Козак о Harmattan",
+          "Четырнадцать примеров Qt",
+          "Инструменты и магазин",
+          "Поставки и цены",
+          "Tizen в Linux Foundation",
+          "Починка календаря в PR1.3",
+          "Жуар проверяет жесты",
+          "Чан показывает NFC в игре",
+          "Игры на чешском тестовом аппарате"
+        ],
+        "es": [
+          "El equipo de Fahlgren",
+          "Presentación en Singapur",
+          "Kurri prueba el N9",
+          "Moblin y Maemo",
+          "Los planes de Nokia para Windows Phone",
+          "Kozak y Harmattan",
+          "Catorce ejemplos de Qt",
+          "Herramientas y tienda",
+          "Envíos y precios",
+          "Tizen llega a la Fundación",
+          "Arreglo del calendario en PR1.3",
+          "Joire prueba los gestos",
+          "Chan muestra el NFC en juego",
+          "Juegos de la unidad checa"
+        ],
+        "pt-BR": [
+          "A equipe de Fahlgren",
+          "Apresentação em Singapura",
+          "Kurri testa o N9",
+          "Moblin e Maemo",
+          "Os planos da Nokia para o Windows Phone",
+          "Kozak fala do Harmattan",
+          "Catorze exemplos de Qt",
+          "Ferramentas e loja",
+          "Remessas e preços",
+          "A chegada do Tizen à fundação",
+          "Correção do calendário na PR1.3",
+          "Joire testa os gestos",
+          "Chan demonstra o NFC no jogo",
+          "Jogos do aparelho tcheco"
+        ],
+        "fr": [
+          "L’équipe de Fahlgren",
+          "Présentation à Singapour",
+          "Kurri essaie le N9",
+          "Moblin et Maemo",
+          "Le projet Windows Phone de Nokia",
+          "Kozak et Harmattan",
+          "Quatorze exemples Qt",
+          "Outils et boutique",
+          "Livraisons et prix",
+          "Tizen rejoint la fondation",
+          "Calendrier corrigé avec PR1.3",
+          "Joire essaie les gestes",
+          "Chan montre le NFC en jeu",
+          "Jeux de l’exemplaire tchèque"
+        ],
+        "de": [
+          "Fahlgrens Designteam",
+          "Vorstellung in Singapur",
+          "Kurri testet das N9",
+          "Moblin und Maemo",
+          "Nokias Pläne für Windows Phone",
+          "Kozak über Harmattan",
+          "Vierzehn Qt-Beispiele",
+          "Werkzeuge und Vertrieb",
+          "Auslieferung und Preise",
+          "Tizen bei der Stiftung",
+          "Kalenderkorrektur in PR1.3",
+          "Joire testet die Gesten",
+          "Chan zeigt NFC im Spiel",
+          "Spiele im tschechischen Test"
+        ],
+        "ja": [
+          "ファールグレンのチーム",
+          "シンガポールでの発表",
+          "クリが試した N9",
+          "Moblin と Maemo",
+          "ノキアの Windows Phone 計画",
+          "コザックが語る Harmattan",
+          "Qt の作例14本",
+          "開発ツールとストア",
+          "出荷と価格",
+          "財団が Tizen を受け入れる",
+          "PR1.3 でのカレンダー修正",
+          "ジョアが操作を試す",
+          "チャンが紹介するゲームの NFC",
+          "チェコの試用機にあるゲーム"
+        ],
+        "zh-CN": [
+          "法尔格伦的设计团队",
+          "新加坡发布会",
+          "库里试用 N9",
+          "Moblin 与 Maemo",
+          "诺基亚的 Windows Phone 计划",
+          "科扎克谈 Harmattan",
+          "十四个 Qt 示例",
+          "开发工具和商店",
+          "出货与价格",
+          "基金会迎来 Tizen",
+          "PR1.3 的日历修复",
+          "乔尔试用手势",
+          "陈展示游戏里的 NFC",
+          "捷克评测机的游戏"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          2,
+          3,
+          6,
+          9
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A project with two parents",
+              "paragraphs": [
+                "In February 2010 the Linux Foundation announced that it would host MeeGo. The project brought Intel’s Moblin and Nokia’s Maemo together on Linux. A year later, before Nokia had shown its MeeGo handset, the company and Microsoft announced plans to make Windows Phone Nokia’s main smartphone platform.",
+                "At the N9 unveiling in Singapore on 21 June 2011 the software had a longer name, MeeGo 1.2 Harmattan. Finnish journalist Sampsa Kurri traced its roots to Maemo 5 on the N900. Developers had a practical way to tell the systems apart. The main MeeGo project used RPM packages. The phone still took Debian packages with the .deb extension."
+              ]
+            },
+            "ru": {
+              "heading": "Два родителя одной системы",
+              "paragraphs": [
+                "В феврале 2010 года организация Linux Foundation объявила, что берёт под своё крыло проект MeeGo. На общей основе Linux предстояло объединить две разработки, Moblin компании Intel и Maemo компании Nokia. Через год, ещё до показа телефона с MeeGo, Nokia и Microsoft объявили о планах сделать Windows Phone основной системой для смартфонов Nokia.",
+                "На премьере N9 в Сингапуре 21 июня 2011 года у системы было длинное имя MeeGo 1.2 Harmattan. Финский журналист Сампса Курри проследил её родословную до Maemo 5 с модели N900. Для разработчика разница была видна прямо по установочному файлу. В основном проекте MeeGo приняли формат RPM. А телефон по-прежнему ждал пакетов Debian с расширением .deb."
+              ]
+            },
+            "es": {
+              "heading": "Dos proyectos en uno",
+              "paragraphs": [
+                "En febrero de 2010 la Linux Foundation anunció que acogería el proyecto MeeGo. La idea era reunir Moblin, de Intel, y Maemo, de Nokia, sobre una base Linux común. Un año después, antes de enseñar el teléfono con MeeGo, Nokia y Microsoft anunciaron su intención de hacer de Windows Phone la plataforma principal de Nokia para sus teléfonos inteligentes.",
+                "El 21 de junio de 2011, en la presentación del N9 en Singapur, el sistema tenía un nombre más largo, MeeGo 1.2 Harmattan. El periodista finlandés Sampsa Kurri rastreó su origen hasta Maemo 5 en el N900. Para los desarrolladores había una distinción práctica. El proyecto principal de MeeGo usaba paquetes RPM. El teléfono seguía aceptando paquetes Debian con extensión .deb."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois projetos em um",
+              "paragraphs": [
+                "Em fevereiro de 2010, a Linux Foundation anunciou que abrigaria o projeto MeeGo. A ideia era reunir o Moblin da Intel e o Maemo da Nokia sobre uma base Linux comum. Um ano depois, antes de mostrar o telefone com MeeGo, a Nokia e a Microsoft anunciaram planos de fazer do Windows Phone a plataforma principal dos smartphones da Nokia.",
+                "Na apresentação do N9 em Singapura, em 21 de junho de 2011, o sistema tinha um nome mais comprido, MeeGo 1.2 Harmattan. O jornalista finlandês Sampsa Kurri rastreou sua origem até o Maemo 5 do N900. Para os desenvolvedores havia uma distinção prática. O projeto principal do MeeGo usava pacotes RPM. O telefone continuava a receber pacotes Debian com a extensão .deb."
+              ]
+            },
+            "fr": {
+              "heading": "Deux projets en un",
+              "paragraphs": [
+                "En février 2010, la Linux Foundation annonce qu’elle hébergera le projet MeeGo. Il s’agit de réunir Moblin d’Intel et Maemo de Nokia sur une base Linux commune. Un an plus tard, avant même la présentation du téléphone sous MeeGo, Nokia et Microsoft annoncent leur intention de faire de Windows Phone la plateforme principale des smartphones Nokia.",
+                "À la présentation du N9 à Singapour le 21 juin 2011, le système porte un nom plus long, MeeGo 1.2 Harmattan. Le journaliste finlandais Sampsa Kurri remonte jusqu’à Maemo 5 sur le N900 pour en expliquer l’origine. La différence se voit dans les fichiers d’installation. Le projet MeeGo utilise des paquets RPM. Le téléphone attend toujours des paquets Debian à l’extension .deb."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Projekte werden eins",
+              "paragraphs": [
+                "Im Februar 2010 kündigte die Linux Foundation an, das Projekt MeeGo aufzunehmen. Es sollte Intels Moblin und Nokias Maemo auf einer gemeinsamen Linux-Grundlage zusammenführen. Ein Jahr später, noch vor der Vorstellung des MeeGo-Telefons, gaben Nokia und Microsoft bekannt, dass Windows Phone zur wichtigsten Smartphone-Plattform von Nokia werden sollte.",
+                "Bei der Vorstellung des N9 in Singapur am 21. Juni 2011 trug das System einen längeren Namen, MeeGo 1.2 Harmattan. Der finnische Journalist Sampsa Kurri verfolgte die Wurzeln bis zu Maemo 5 auf dem N900 zurück. Entwickler erkannten den Unterschied schon an der Installationsdatei. Das Hauptprojekt MeeGo setzte auf RPM-Pakete. Das Telefon erwartete weiterhin Debian-Pakete mit der Endung .deb."
+              ]
+            },
+            "ja": {
+              "heading": "二つの親を持つプロジェクト",
+              "paragraphs": [
+                "2010年2月、Linux Foundation は MeeGo プロジェクトを受け入れると発表した。インテルの Moblin とノキアの Maemo を Linux 上で一つにする試みだった。1年後、MeeGo 搭載機の発表を待たずに、ノキアとマイクロソフトはノキアのスマートフォンの主力を Windows Phone にする計画を公表した。",
+                "2011年6月21日、シンガポールで発表された N9 のシステムには MeeGo 1.2 Harmattan という長い名前が付いていた。フィンランドの記者サンプサ・クリはその系譜を N900 の Maemo 5 にたどった。開発者にはインストール用ファイルで違いがわかった。本家 MeeGo は RPM 形式で、電話のほうは引き続き拡張子 .deb の Debian パッケージを使っていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "两个项目合而为一",
+              "paragraphs": [
+                "2010 年 2 月，Linux 基金会宣布接纳 MeeGo 项目。它想在 Linux 的基础上把英特尔的 Moblin 和诺基亚的 Maemo 合在一起。一年后，搭载 MeeGo 的手机还没亮相，诺基亚和微软就宣布计划把 Windows Phone 定为诺基亚的主力智能手机平台。",
+                "2011 年 6 月 21 日，N9 在新加坡发布，系统有个更长的名字，叫 MeeGo 1.2 Harmattan。芬兰记者萨姆普萨·库里把它的来历追溯到 N900 上的 Maemo 5。开发者看安装文件就能分辨两者。MeeGo 主项目用 RPM 包，这台手机仍用扩展名为 .deb 的 Debian 软件包。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              6,
+              7,
+              8
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A second phone on the workbench",
+              "paragraphs": [
+                "Nokia recommended Qt for building applications and offered distribution through Nokia Store. In September the Qt team pointed developers to fourteen examples with source code. The tools for building N9 programs were still experimental. They followed the software on a different phone, the N950 issued to developers.",
+                "On 27 September Nokia announced that N9s were on their way to shops and customers. On the very same date the Linux Foundation welcomed a new project called Tizen. It would keep hosting MeeGo, it said, while industry support was gathering behind Tizen."
+              ]
+            },
+            "ru": {
+              "heading": "На рабочем столе другой телефон",
+              "paragraphs": [
+                "Писать программы Nokia советовала с помощью инструментов Qt, а распространять предлагала через Nokia Store. В сентябре команда Qt указала разработчикам на четырнадцать примеров с исходным кодом. Средства сборки для N9 ещё считались экспериментальными. Их подгоняли под прошивку другого аппарата, N950, который выдавали разработчикам.",
+                "27 сентября Nokia сообщила, что первые N9 отправились в магазины и к покупателям. Тем же числом датирована новость Linux Foundation о новом проекте Tizen. Организация оставляла у себя MeeGo, но отметила, что компании отрасли собираются уже вокруг Tizen."
+              ]
+            },
+            "es": {
+              "heading": "Otro teléfono en la mesa de trabajo",
+              "paragraphs": [
+                "Nokia recomendaba Qt para crear aplicaciones y ofrecía distribuirlas en Nokia Store. En septiembre el equipo de Qt señaló a los programadores catorce ejemplos con código fuente. Las herramientas para compilar programas para el N9 seguían en fase experimental. Se ajustaban al software de otro teléfono, el N950 que Nokia entregaba a los desarrolladores.",
+                "El 27 de septiembre Nokia anunció que los N9 iban camino de las tiendas y los compradores. Ese mismo día la Linux Foundation dio la bienvenida a un nuevo proyecto llamado Tizen. Seguiría acogiendo a MeeGo, dijo, mientras el apoyo del sector se iba concentrando en Tizen."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Outro telefone na bancada",
+              "paragraphs": [
+                "A Nokia recomendava o Qt para criar aplicativos e oferecia distribuição pela Nokia Store. Em setembro, a equipe do Qt indicou aos desenvolvedores catorze exemplos com código-fonte. As ferramentas para compilar programas para o N9 ainda eram experimentais. Elas acompanhavam o software de outro aparelho, o N950 que a Nokia fornecia aos desenvolvedores.",
+                "Em 27 de setembro, a Nokia anunciou que os N9 já estavam a caminho das lojas e dos compradores. Na mesmíssima data, a Linux Foundation deu as boas-vindas a um novo projeto chamado Tizen. Disse que continuaria a abrigar o MeeGo enquanto a indústria se mobilizava em apoio ao Tizen."
+              ]
+            },
+            "fr": {
+              "heading": "Un autre téléphone sur l’établi",
+              "paragraphs": [
+                "Nokia recommande Qt pour créer les applications et propose de les distribuer sur le Nokia Store. En septembre, l’équipe de Qt signale aux développeurs quatorze exemples avec leur code source. Les outils de compilation pour le N9 sont encore expérimentaux. Ils suivent le logiciel d’un autre téléphone, le N950 fourni aux développeurs.",
+                "Le 27 septembre, Nokia annonce que les N9 sont en route vers les magasins et les clients. Le jour même, la Linux Foundation accueille un nouveau projet baptisé Tizen. Elle précise qu’elle continuera d’héberger MeeGo, tout en constatant que les industriels se rallient à Tizen."
+              ]
+            },
+            "de": {
+              "heading": "Ein anderes Telefon auf der Werkbank",
+              "paragraphs": [
+                "Nokia empfahl Qt für die Entwicklung von Anwendungen und bot den Vertrieb über den Nokia Store an. Im September verwies das Qt-Team auf vierzehn Beispiele samt Quelltext. Die Werkzeuge zum Erstellen von N9-Programmen galten noch als experimentell. Sie orientierten sich an der Software eines anderen Telefons, des an Entwickler ausgegebenen N950.",
+                "Am 27. September meldete Nokia, die N9 seien unterwegs zu Händlern und Kunden. Am selben Tag begrüßte die Linux Foundation ein neues Projekt namens Tizen. MeeGo bleibe bei der Stiftung, hieß es, während sich die Industrie zunehmend hinter Tizen versammle."
+              ]
+            },
+            "ja": {
+              "heading": "作業台には別の電話",
+              "paragraphs": [
+                "ノキアはアプリ作りに Qt を推奨し、Nokia Store で配布する道を用意した。9月、Qt チームは開発者にソースコード付きの作例を14本紹介した。N9 用ソフトをビルドするツールはまだ実験段階。基準にしたのは別の電話、開発者に配られた N950 のソフトだった。",
+                "9月27日、ノキアは N9 を店や購入者に向けて出荷したと発表した。くしくも同じ日、Linux Foundation は Tizen という新プロジェクトを迎え入れた。MeeGo の受け入れも続けるが、業界の支持は Tizen に集まりつつあると伝えた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "工作台上是另一款手机",
+              "paragraphs": [
+                "诺基亚推荐用 Qt 编写应用，并提供 Nokia Store 作为发行渠道。9 月，Qt 团队向开发者介绍了十四个附有源代码的示例。为 N9 编译程序的工具仍处在试验阶段，参照的是另一款手机的软件，那就是发给开发者的 N950。",
+                "9 月 27 日，诺基亚宣布 N9 已发往商店和买家手中。恰好同一天，Linux 基金会迎来了一个叫 Tizen 的新项目。基金会说会继续容纳 MeeGo，同时也注意到业界正纷纷转向支持 Tizen。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              9
+            ],
+            [
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What reached the buyer",
+              "paragraphs": [
+                "Nokia estimated €480 for the 16 GB N9 and €560 for 64 GB, before taxes or subsidies. Buyers could choose black, cyan or magenta.",
+                "Software work continued. In July 2012 Nokia listed some very ordinary repairs in update PR1.3. The weather widget fetched fresh readings again. The calendar now let owners change which day began the week."
+              ]
+            },
+            "ru": {
+              "heading": "Что досталось покупателям",
+              "paragraphs": [
+                "Модель с 16 ГБ Nokia оценила в 480 евро, с 64 ГБ в 560. Обе цены без налогов и субсидий. В продаже были чёрные, голубые и пурпурные телефоны.",
+                "Работа над системой продолжалась. В июле 2012 года в списке исправлений для обновления PR1.3 нашлись вполне житейские вещи. Виджет погоды снова получал свежие сводки. А в календаре наконец можно было сменить день, с которого начинается неделя."
+              ]
+            },
+            "es": {
+              "heading": "Qué recibían los compradores",
+              "paragraphs": [
+                "Nokia estimó un precio de 480 euros para el N9 de 16 GB y de 560 para el de 64 GB antes de impuestos o subvenciones. Se podía elegir entre negro, cian y magenta.",
+                "El trabajo en el software continuó. En julio de 2012 Nokia enumeró algunos arreglos muy cotidianos en la actualización PR1.3. El indicador del tiempo volvía a recibir datos recientes. En el calendario ya se podía cambiar el día de inicio de la semana."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que chegou ao comprador",
+              "paragraphs": [
+                "A Nokia estimou o preço do N9 de 16 GB em 480 euros e o de 64 GB em 560 euros, antes de impostos ou subsídios. Dava para escolher entre preto, ciano e magenta.",
+                "O trabalho no software continuou. Em julho de 2012, a Nokia listou alguns consertos bem cotidianos na atualização PR1.3. O widget de previsão do tempo voltou a receber dados recentes. O calendário passou a deixar o usuário mudar o dia de início da semana."
+              ]
+            },
+            "fr": {
+              "heading": "Ce que reçoit l’acheteur",
+              "paragraphs": [
+                "Nokia estime le prix du N9 de 16 Go à 480 euros et celui du modèle de 64 Go à 560 euros, avant taxes et subventions. Trois couleurs sont proposées, noir, cyan et magenta.",
+                "Le travail sur le logiciel se poursuit. En juillet 2012, Nokia énumère des réparations très quotidiennes dans la mise à jour PR1.3. Le widget météo reçoit à nouveau des données fraîches. Dans le calendrier, on peut enfin changer le jour de début de semaine."
+              ]
+            },
+            "de": {
+              "heading": "Was beim Käufer ankam",
+              "paragraphs": [
+                "Nokia veranschlagte für das N9 mit 16 GB rund 480 Euro und für 64 GB rund 560 Euro, jeweils vor Steuern und Zuschüssen. Zur Wahl standen Schwarz, Cyan und Magenta.",
+                "Die Arbeit an der Software ging weiter. Im Juli 2012 nannte Nokia einige ganz alltägliche Reparaturen im Update PR1.3. Das Wetter-Widget holte wieder frische Daten. Im Kalender ließ sich nun der Wochentag ändern, mit dem die Woche begann."
+              ]
+            },
+            "ja": {
+              "heading": "購入者の手に届いたもの",
+              "paragraphs": [
+                "ノキアの税や補助を含まない予想価格は、16 GB 版で480ユーロ、64 GB 版で560ユーロ。色は黒、シアン、マゼンタから選べた。",
+                "ソフトの作業は続いた。2012年7月、ノキアが更新版 PR1.3 の修正一覧に載せたのは身近な不具合だった。天気ウィジェットがまた最新情報を取得できるようになり、カレンダーで週の始まりの曜日を変更できるようになった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "买家拿到了什么",
+              "paragraphs": [
+                "诺基亚估计，税费和补贴计算在外，16 GB 版 N9 卖 480 欧元，64 GB 版卖 560 欧元。颜色有黑色、青色和品红色。",
+                "软件工作还在继续。2012 年 7 月，诺基亚列出了 PR1.3 更新中修复的几个日常问题。天气小工具又能获取最新预报了，日历也终于能修改一周从星期几开始。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              2,
+              3
+            ],
+            [
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One sheet of curved glass",
+              "paragraphs": [
+                "The 3.9-inch screen put 854 × 480 pixels under glass that curved towards a one-piece polycarbonate body. At a briefing in Espoo, Kurri asked a Nokia representative to drop an N9 from about a metre and a half. That particular phone survived.",
+                "In Myriam Joire’s test the sleeping screen still showed the time. Two taps brought up the lock screen. After unlocking, a sideways sweep took her between applications, events and a grid of cards for running programs. Even two windows in the browser got separate cards."
+              ]
+            },
+            "ru": {
+              "heading": "Под гнутым стеклом",
+              "paragraphs": [
+                "Экран диагональю 3,9 дюйма и разрешением 854 × 480 точек прикрыли стеклом, которое изгибалось к краям цельного корпуса из поликарбоната. На встрече в Эспоо Курри попросил представителя Nokia уронить N9 на пол с высоты около полутора метров. Тот экземпляр уцелел.",
+                "Когда обозревательница Мириам Жуар испытывала N9, на спящем экране по-прежнему виднелись часы. Два касания вызывали экран блокировки. После разблокировки движением вбок можно было листать три страницы с программами, событиями и карточками запущенных приложений. Даже два окна браузера получали каждое свою карточку."
+              ]
+            },
+            "es": {
+              "heading": "Bajo el cristal curvo",
+              "paragraphs": [
+                "Sobre los 854 × 480 píxeles de la pantalla de 3,9 pulgadas, el cristal se curvaba hacia una carcasa de policarbonato de una sola pieza. En una presentación en Espoo, Kurri pidió a un representante de Nokia que dejara caer un N9 desde un metro y medio. Aquel ejemplar sobrevivió.",
+                "En la prueba de Myriam Joire, la pantalla en reposo seguía dando la hora. Dos toques mostraban la pantalla de bloqueo. Una vez desbloqueado el móvil, un gesto lateral permitía pasar de las aplicaciones a los eventos y a un mosaico de tarjetas de programas abiertos. Hasta dos ventanas del navegador tenían tarjetas distintas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Sob o vidro curvo",
+              "paragraphs": [
+                "Na tela de 3,9 polegadas, o vidro cobria 854 × 480 pixels e se curvava em direção à carcaça de policarbonato inteiriça. Em uma apresentação em Espoo, Kurri pediu a um representante da Nokia que deixasse cair um N9 de cerca de um metro e meio. Aquele aparelho sobreviveu.",
+                "No teste de Myriam Joire, a tela em repouso continuava mostrando as horas. Dois toques chamavam a tela de bloqueio. Depois de desbloquear, um gesto lateral alternava entre os aplicativos, os eventos e uma grade de cartões dos programas abertos. Até duas janelas do navegador ganhavam cartões separados."
+              ]
+            },
+            "fr": {
+              "heading": "Sous le verre bombé",
+              "paragraphs": [
+                "Sur les 3,9 pouces de l’écran, le verre recouvre 854 × 480 pixels et s’incurve vers la coque en polycarbonate d’un seul tenant. Lors d’une présentation à Espoo, Kurri demande à un représentant de Nokia de lâcher un N9 d’environ un mètre et demi. Cet exemplaire survit à la chute.",
+                "Lors de l’essai de Myriam Joire, l’écran en veille donne toujours l’heure. Deux petites tapes font apparaître l’écran de verrouillage. Une fois le téléphone déverrouillé, un geste latéral fait défiler les applications, les événements et une grille de cartes des programmes ouverts. Même les fenêtres du navigateur ont chacune leur carte."
+              ]
+            },
+            "de": {
+              "heading": "Unter gewölbtem Glas",
+              "paragraphs": [
+                "Das Glas über dem 3,9-Zoll-Bildschirm mit 854 × 480 Pixeln wölbte sich zum einteiligen Polycarbonatgehäuse hin. Bei einer Vorführung in Espoo bat Kurri einen Nokia-Mitarbeiter, ein N9 aus rund anderthalb Metern Höhe fallen zu lassen. Dieses Exemplar überstand den Sturz.",
+                "Bei Myriam Joires Test zeigte das Display auch im Ruhezustand die Uhrzeit. Zweimaliges Tippen rief den Sperrbildschirm auf. Nach dem Entsperren wechselte sie durch seitliches Wischen zwischen Anwendungen, Ereignissen und einem Raster aus Karten für laufende Programme. Selbst zwei Fenster des Browsers bekamen eigene Karten."
+              ]
+            },
+            "ja": {
+              "heading": "曲面ガラスの下",
+              "paragraphs": [
+                "3.9インチ、854 × 480 ドットの画面を覆うガラスは、ポリカーボネート一体成形のボディに向かってカーブしていた。エスポーでの説明会で、クリはノキアの担当者に N9 を約1.5メートルの高さから落としてほしいと頼んだ。その一台は無事だった。",
+                "ミリアム・ジョアの試用記事によると、スリープ中も時刻は見えた。2度たたくとロック画面が出る。解除後に横へ払うと、アプリ、イベント、実行中のプログラムをカードで並べた一覧と、三つの画面を行き来できた。ブラウザーで窓を二つ開けば別々のカードになった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "曲面玻璃下",
+              "paragraphs": [
+                "3.9 英寸屏幕有 854 × 480 个像素。玻璃从屏幕向一体式聚碳酸酯机身弯去。在埃斯波的一场说明会上，库里请诺基亚代表从约一米半高处松手，让一台 N9 掉在地上。那台机器经受住了这次跌落。",
+                "米丽亚姆·乔尔评测时发现，休眠中的屏幕依然显示时间。轻点两下就会出现锁屏界面。解锁后横向一划，便能在应用、事件和运行中程序的卡片网格之间切换。就连浏览器打开的两个窗口也各有一张卡片。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              12
+            ],
+            [
+              12,
+              13,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A reason to find a second N9",
+              "paragraphs": [
+                "From inside an application a swipe in from the edge led home. Tapping its card brought it back. Closing it with a downward swipe took a change in settings on Joire’s unit.",
+                "Among her games were Galaxy on Fire 2, Need for Speed Shift, Real Golf 2011 and Rovio’s Angry Birds Magic. The last one gave owners a reason to meet. At a Singapore preview Lester Chan showed how bringing two N9s together let the phones exchange a signal over NFC and unlock more levels."
+              ]
+            },
+            "ru": {
+              "heading": "Повод найти второй N9",
+              "paragraphs": [
+                "Движение от края экрана внутрь выводило из программы на домашнюю страницу. Касание её карточки возвращало обратно. А чтобы закрывать программу движением сверху вниз, на аппарате Жуар требовалось изменить настройку.",
+                "Среди игр у неё были Galaxy on Fire 2, Need for Speed Shift, Real Golf 2011 и Angry Birds Magic студии Rovio. Последняя давала владельцам повод встретиться. На показе в Сингапуре Лестер Чан продемонстрировал, как открыть новые уровни. Два N9 подносили друг к другу, и аппараты обменивались сигналом по радиосвязи ближнего действия NFC."
+              ]
+            },
+            "es": {
+              "heading": "Un motivo para buscar otro N9",
+              "paragraphs": [
+                "Deslizar el dedo desde el borde hacia dentro llevaba de la aplicación al inicio. Al tocar su tarjeta, se volvía a la aplicación. En la unidad de Joire había que cambiar un ajuste para cerrarla con un gesto hacia abajo.",
+                "Entre sus juegos estaban Galaxy on Fire 2, Need for Speed Shift, Real Golf 2011 y Angry Birds Magic, de Rovio. El último daba a sus dueños un motivo para reunirse. En una presentación en Singapur, Lester Chan mostró cómo al acercar dos N9 los teléfonos intercambiaban una señal por NFC y desbloqueaban más niveles."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um motivo para procurar outro N9",
+              "paragraphs": [
+                "Dentro de um aplicativo, deslizar o dedo da borda para dentro levava à tela inicial. Tocar no cartão trazia o programa de volta. Para fechá-lo com um gesto para baixo, no aparelho de Joire era preciso mudar uma configuração.",
+                "Entre os jogos dela estavam Galaxy on Fire 2, Need for Speed Shift, Real Golf 2011 e Angry Birds Magic, da Rovio. O último dava aos donos do telefone um motivo para se encontrar. Em uma prévia em Singapura, Lester Chan mostrou como, ao aproximar dois N9, os aparelhos trocavam um sinal por NFC e liberavam mais fases."
+              ]
+            },
+            "fr": {
+              "heading": "Une raison de chercher un second N9",
+              "paragraphs": [
+                "Faire glisser le doigt depuis le bord vers l’intérieur ramène à l’accueil. On touche la carte du programme pour le retrouver. Pour le fermer en balayant vers le bas, il faut changer un réglage sur l’appareil de Joire.",
+                "Parmi ses jeux figurent Galaxy on Fire 2, Need for Speed Shift, Real Golf 2011 et Angry Birds Magic de Rovio. Ce dernier donne aux propriétaires une raison de se rencontrer. Lors d’une avant-première à Singapour, Lester Chan montre comment deux N9 rapprochés échangent un signal par NFC et débloquent des niveaux supplémentaires."
+              ]
+            },
+            "de": {
+              "heading": "Ein Grund, ein zweites N9 zu suchen",
+              "paragraphs": [
+                "Eine Wischbewegung vom Rand nach innen führte aus einem Programm zum Startbildschirm. Ein Tipp auf die Karte holte es zurück. Um es mit einem Wisch nach unten zu schließen, musste Joire auf ihrem Gerät erst eine Einstellung ändern.",
+                "Unter ihren Spielen waren Galaxy on Fire 2, Need for Speed Shift, Real Golf 2011 und Rovios Angry Birds Magic. Letzteres gab den Besitzern einen Anlass, sich zu treffen. Bei einer Vorführung in Singapur zeigte Lester Chan, wie zwei dicht aneinander gehaltene N9 per NFC ein Signal austauschten und weitere Levels freischalteten."
+              ]
+            },
+            "ja": {
+              "heading": "もう一台の N9 を探す理由",
+              "paragraphs": [
+                "アプリを使っている時は画面の縁から内側へ指を滑らせるとホームに戻る。カードをたたけば作業を再開できた。下向きのスワイプでアプリを終了するには、ジョアの端末では設定の変更が必要だった。",
+                "収録ゲームには『Galaxy on Fire 2』『Need for Speed Shift』『Real Golf 2011』と Rovio の『Angry Birds Magic』があった。最後の1本は持ち主同士が集まるきっかけになった。シンガポールの体験会でレスター・チャンは、N9 同士を近づけて NFC で信号をやりとりすると、新しいステージが開く様子を紹介した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "找另一台 N9 的理由",
+              "paragraphs": [
+                "在应用里，从屏幕边缘向内滑就能回到主屏幕。点一下卡片，又能接着用。在乔尔那台机器上，要想往下滑动关闭程序，需要先改一项设置。",
+                "她的手机里有《Galaxy on Fire 2》《Need for Speed Shift》《Real Golf 2011》和 Rovio 的《Angry Birds Magic》。最后这款游戏给机主们提供了见面的理由。莱斯特·陈在新加坡的体验会上展示了如何让两台 N9 互相靠近，通过 NFC 交换信号，解锁更多关卡。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "sailfish",

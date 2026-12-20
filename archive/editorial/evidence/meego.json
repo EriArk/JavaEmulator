@@ -1,0 +1,214 @@
+{
+  "id": "meego",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://blogs.windows.com/devices/2011/06/22/nokia-n9-the-designers-story/",
+      "type": "interview",
+      "language": "en",
+      "date": "2011-06-22",
+      "by": "Anton Fahlgren / Nokia Conversations, archived on Microsoft Devices Blog",
+      "title": "Nokia N9 – the designer’s story",
+      "locator": "Team in Copenhagen, shape of the glass, the CAD problem and the question about buttons",
+      "supports": "Designer’s summer 2009 start, sliding and tilting ideas, pillow simile, difficulty modelling curves, attempts at swiping other phones.",
+      "passages": [
+        "card"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2011/06/21/introducing-the-nokia-n9-all-it-takes-is-a-swipe/",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-06-21",
+      "by": "Nokia Conversations, archived on Microsoft Devices Blog",
+      "title": "Introducing the Nokia N9 – all it takes is a swipe!",
+      "locator": "Singapore introduction, Unibody design, No buttons and Three home views",
+      "supports": "Announcement date, curved glass, 3.9-inch AMOLED display, lack of front buttons, edge gesture and NFC.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://muropaketti.com/mobiili/ensikokeilu-nokia-n9-meego-1-2-harmattan/",
+      "type": "contemporary review",
+      "language": "fi",
+      "date": "2011-06-26",
+      "by": "Sampsa Kurri / Muropaketti",
+      "title": "Ensikokeilu – Nokia N9 (MeeGo 1.2 + Harmattan)",
+      "locator": "Espoo hands-on, screen paragraph and Harmattan package comparison",
+      "supports": "854 × 480, one-piece polycarbonate, observed drop of about 1.5 metres, N900’s Maemo 5 lineage, Debian packages versus upstream RPM.",
+      "passages": [
+        "facts",
+        "1.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.linuxfoundation.org/press/press-release/linux-foundation-to-host-meego-project",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-02-15",
+      "by": "Linux Foundation",
+      "title": "Linux Foundation to Host MeeGo Project",
+      "locator": "San Francisco announcement",
+      "supports": "Combining Nokia’s Maemo with Intel’s Moblin on Linux.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://news.microsoft.com/source/2011/02/10/nokia-and-microsoft-announce-plans-for-a-broad-strategic-partnership-to-build-a-new-global-mobile-ecosystem/",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-02-11",
+      "by": "Nokia and Microsoft",
+      "title": "Nokia and Microsoft Announce Plans for a Broad Strategic Partnership to Build a New Global Mobile Ecosystem",
+      "locator": "London dateline, first bullet under the proposed partnership",
+      "supports": "Plans to adopt Windows Phone as Nokia’s principal smartphone strategy. Archive header dated 10 February.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.qt.io/blog/2011/06/21/nokian9",
+      "type": "developer",
+      "language": "en",
+      "date": "2011-06-21",
+      "by": "Aron Kozak / Qt",
+      "title": "Nokia N9. Great Qt-powered Linux phone to target using the Qt SDK",
+      "locator": "Singapore launch and initial experimental target",
+      "supports": "Linux, official MeeGo 1.2 Harmattan designation and Qt porting.",
+      "passages": [
+        "facts",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.qt.io/blog/2011/09/29/qt-sdk-update-and-the-nokia-n9",
+      "type": "developer",
+      "language": "en",
+      "date": "2011-09-29",
+      "by": "Qt project",
+      "title": "Qt SDK update and the Nokia N9",
+      "locator": "SDK update and Example apps, updated 27 November 2019",
+      "supports": "N950 developer device firmware, experimental Harmattan Beta2 for N9 work, 14 source examples.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://n9.dy.fi/meego/html/guide/html/Developer_Library_Harmattan_overview.html",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Nokia Developer Library, preserved at n9.dy.fi",
+      "title": "Harmattan overview",
+      "locator": "Wide range of tools",
+      "supports": "Qt SDK, Linux development tools and Nokia Store distribution.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2011/09/27/nokia-n9-is-heading-to-the-shops/",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-09-27",
+      "by": "Nokia Conversations, archived on Microsoft Devices Blog",
+      "title": "Nokia N9 is heading to the shops",
+      "locator": "Shipping statement, capacities and estimated prices",
+      "supports": "Dispatches to customers and shops, estimates for 16 GB and 64 GB before taxes or subsidies.",
+      "passages": [
+        "facts",
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.linuxfoundation.org/blog/blog/welcome-tizen-to-the-linux-foundation",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-09-27",
+      "by": "Linux Foundation",
+      "title": "Welcome Tizen to The Linux Foundation",
+      "locator": "Second paragraph",
+      "supports": "MeeGo remained hosted, increasing industry support for Tizen.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://blogs.windows.com/devices/2012/07/11/nokia-n9-software-update-pr1-3/",
+      "type": "primary",
+      "language": "en",
+      "date": "2012-07-11",
+      "by": "Nokia Conversations, archived on Microsoft Devices Blog",
+      "title": "Nokia N9 software update – PR1.3",
+      "locator": "General updates",
+      "supports": "Weather widget, Skype and Google Talk calls on wireless LAN in flight mode and week start preference.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.engadget.com/2011-10-22-nokia-n9-review.html?a_dgi=aolshare_twitter",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2011-10-22",
+      "by": "Myriam Joire / Engadget",
+      "title": "Nokia N9 review",
+      "locator": "Software and browser sections",
+      "supports": "Clock, double tap, three views, individual browser cards, tap to resume, side-to-home and optional swipe down. Four games supplied.",
+      "passages": [
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://lesterchan.net/blog/2011/09/09/nokia-n9-blogger-event/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2011-09-09",
+      "by": "Lester Chan",
+      "title": "Nokia N9 Blogger Event",
+      "locator": "Angry Birds Magic and Unlocking Levels In Angry Birds Magic Using NFC",
+      "supports": "Singapore demonstration of reaching further levels by pairing N9s.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://mobilenet.cz/clanky/recenze-nokia-n9-prvni-a-posledni-8012",
+      "type": "contemporary review",
+      "language": "cs",
+      "date": "2011-11-17",
+      "by": "Vojtěch Dalekorej / mobilenet.cz",
+      "title": "Recenze Nokia N9 – První a poslední",
+      "locator": "Games section beginning Nalezneme zde speciální verzi",
+      "supports": "Rovio’s NFC edition, requirement for a second phone and four game titles on the review handset.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The Linux Foundation and Nokia releases carry the same date. The Windows Phone strategy follows the joint statement’s London dateline. Harmattan’s software heritage is distinct from the upstream distribution. The test drop was one journalist’s observation, not a durability rating. The N950 was for developers. No claim that every market received the same games, no universal phone or level count for Magic, and no verified retail sales volume. July 2012 is evidence of maintenance, not a final support date."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

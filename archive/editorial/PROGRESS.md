@@ -93,3 +93,7 @@ Read the JR-55 alarm instructions in the context of the game. Compare one Nokia 
 ## 2026-12-20 · 10:34 UTC · From a phone tariff to a train demonstration
 
 Separate the French SFR review from the pictured Orange handset, early KTF service from the HTC Smart, and the Norwegian delivery report from the 9000 announcement. Trace a level of Vlak through the Czech developer’s code and identify Tiger’s blue Batman unit by its model number. All five exhibits include ten readings and per-passage evidence. Checked source assembly and attribution. No new device or publication claim.
+
+## 2026-12-20 · 10:42 UTC · Which key moves the piece?
+
+Read Finnish N900 keyboard coverage alongside the Blocks controls, distinguish the N9 demonstration from general MeeGo support, identify Tiger set 71-201 and trace PicoSystem’s shorter labels to the actual game source. Added commit dates for the Picopad code snapshots, distinct from software release dates. Verified source assembly with ten readings per record.

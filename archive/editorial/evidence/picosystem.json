@@ -1,0 +1,189 @@
+{
+  "id": "picosystem",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://shop.pimoroni.com/products/picosystem",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Pimoroni",
+      "title": "PicoSystem",
+      "locator": "Features, Games and Software",
+      "supports": "Aluminium case, 240 × 240 IPS, RP2040, 16 MB, D-pad and buttons. Super Square Bros. supplied. Other games offered separately. Boot procedure.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://github.com/ThePythonator/Super-Square-Bros/blob/bef515a1d52cb356d6df95e2c7dbd5a0ffccdde6/SuperSquareBros.cpp",
+      "type": "developer",
+      "language": "en",
+      "date": "2024-03-23",
+      "by": "ThePythonator / Scorpion Games",
+      "title": "SuperSquareBros.cpp · bef515a",
+      "locator": "Lines 17–31, 282–302, 3482–91, display_stats, 4301, 4424, 4887–4925 and 5904",
+      "supports": "Square 120 × 120 logical surface, short labels, A release reduces upward velocity, menu, drawing and checkpoint defaults. The other build uses 160 × 120.",
+      "passages": [
+        "card",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://blog.pimoroni.com/pico/",
+      "type": "primary",
+      "language": "en",
+      "date": "2021-01-21",
+      "by": "Paul Beech / Pimoroni",
+      "title": "Happy Pico/RP2040 Day!",
+      "locator": "2040, PicoSystem",
+      "supports": "Announcement with RP2040, milled layers and relationship to 32blit.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.raspberrypi.com/app/uploads/2022/07/Pimoroni-PicoSystem-success-story.pdf",
+      "type": "interview",
+      "language": "en",
+      "date": null,
+      "by": "Raspberry Pi with Paul Beech",
+      "title": "Pimoroni PicoSystem",
+      "locator": "Customer story, pp. 1–2, The challenge and The solution",
+      "supports": "Company in Sheffield. Beech reports an earlier part’s price from about $5 list to over $20 during shortages. Awareness of RP2040 ahead of public announcement.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.robmiles.com/journal/2021/10/8/a-first-look-at-the-pimoroni-picosystem",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2021-10-08",
+      "by": "Rob Miles",
+      "title": "A first look at the Pimoroni PicoSystem",
+      "locator": "First two paragraphs",
+      "supports": "An actual purchase arrived earlier that week. Aluminium body, screen, feel of the controls and a game supplied.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.tomshardware.com/reviews/pimoroni-picosystem-review-tiny-console-for-big-ideas",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2021-10-23",
+      "by": "Les Pounder / Tom’s Hardware",
+      "title": "Pimoroni PicoSystem Review: Tiny Console for Big Ideas",
+      "locator": "Specifications, handling, opening the case and SWD",
+      "supports": "Four screws, D-pad and four buttons, two boards 3 mm total, 525 mAh battery, 16 MB chip, debug interface. UF2 procedure.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://scorpion-games-uk.itch.io/",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Scorpion Games",
+      "title": "Scorpion Games",
+      "locator": "Profile, account of receiving a 32blit",
+      "supports": "32blit received in 2020, small games and Super Square Bros. for that machine. Also available for PicoSystem.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://scorpion-games-uk.itch.io/super-square-bros",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Scorpion Games",
+      "title": "Super Square Bros.",
+      "locator": "Introduction, settings, downloadable files and code link",
+      "supports": "32blit SDK origin, controls, optional checkpoints and a distinct PicoSystem download.",
+      "passages": [
+        "2.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://scorpion-games-uk.itch.io/super-square-bros#post-5418214",
+      "type": "developer",
+      "language": "en",
+      "date": "2022-02-20",
+      "by": "Scorpion Games / itch.io",
+      "title": "Reply to cdht",
+      "locator": "Question about the level count",
+      "supports": "Developer describes the large bonus level split in two on PicoSystem.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://github.com/ThePythonator/Super-Square-Bros/blob/bef515a1d52cb356d6df95e2c7dbd5a0ffccdde6/hackyFastMode_docs.txt",
+      "type": "developer",
+      "language": "en",
+      "date": "2024-03-23",
+      "by": "ThePythonator / Scorpion Games",
+      "title": "hackyFastMode · bef515a",
+      "locator": "Settings 0–2, cross-checked against level loader",
+      "supports": "Cloud parallax omitted at 1, background tiles also omitted at 2.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://scorpion-games-uk.itch.io/super-square-bros#post-7603734",
+      "type": "developer",
+      "language": "en",
+      "date": "2023-04-09",
+      "by": "Scorpion Games and sitebender / itch.io",
+      "title": "Jumping over spikes",
+      "locator": "Posts 7602504 and 7603734",
+      "supports": "Question about area 7, jump timing and one or two blocks of run-up. No claim that the commenter played a particular build.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://github.com/pimoroni/picosystem",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Pimoroni",
+      "title": "PicoSystem libraries and examples",
+      "locator": "Booting PicoSystem into DFU mode, build examples and hardware",
+      "supports": "Hold X while switching on, drop UF2 on the drive to launch a different game. Snake example.",
+      "passages": [
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "January was the announcement. A dated purchaser account and the October teardown establish hardware in hand by October, without assuming a specific day of first retail shipment. The PCB description in January does not exclude the aluminium case. The source on the older chip never names that part or game product. It is vendor publicity and a direct recollection about cost, not an independent market price series.",
+    "The developer’s comments are dated from the timestamps embedded on the game page. The dates on the code links refer to a pinned revision, not to the first copy installed at the factory. Level counts in the code include internal indices. Only the split explicitly confirmed by the author is described. The jump question was posted publicly and may concern a browser session."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

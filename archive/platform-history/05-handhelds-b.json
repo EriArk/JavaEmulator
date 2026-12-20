@@ -6232,15 +6232,25 @@
     },
     {
       "id": "rzone",
-      "device": "R-Zone HeadGear",
+      "device": "R-Zone HeadGear (71-201)",
       "maker": "Tiger Electronics",
       "year": "1995",
       "country": "US",
       "image": "design-concepts/platform-stickers/rzone.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://media.gamemedium.com/Tiger-R-Zone-Manual-Consall.pdf",
+        "https://www.vintagecomputing.com/index.php/archives/190/retro-scan-of-the-week-tigers-r-zone-a-lesson-in-how-to-look-dumb",
+        "https://www.vintagecomputing.com/wp-content/images/retroscan/rzone_large.jpg",
         "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/rzone.cpp",
-        "https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg"
+        "https://patents.google.com/patent/US5683297A/en",
+        "https://patents.google.com/patent/US5795227A/en",
+        "https://www.chicagotribune.com/1995/02/28/the-noise-on-toys/",
+        "https://www.transformertoys.co.uk/images/instruction-scans/hasbro/R_Zone_Batman_Forever.pdf",
+        "https://www.chicagotribune.com/1995/11/28/save-for-x-mas-skip-the-r-zone/",
+        "https://retrocdn.net/images/8/80/EGM_US_077.pdf#page=26",
+        "https://www.transformertoys.co.uk/images/instruction-scans/hasbro/R_Zone_Super_Screen.pdf",
+        "https://www.virtual-boy.com/forums/t/collecting-tiger-r-zone/page/8/#post-1050488"
       ],
       "specs": {
         "display": "LCD",
@@ -6248,38 +6258,466 @@
       },
       "copy": {
         "en": {
-          "headline": "A console you could wear",
-          "article": "In 1995, Tiger Electronics tried to give its familiar LCD games an entirely different form. The R-Zone HeadGear directed a red image from a cartridge towards a reflector in front of one eye, leaving the controls in the player's hands. It was not stereoscopic virtual reality, but the unusual construction captured the decade's fascination with new ways of entering a game. R-Zone sits somewhere between simple electronic toys and the ambitious dreams of future gaming displays."
+          "headline": "Face a wall to play",
+          "article": "Tiger’s instructions for the 1995 R-Zone suggested finding a spot in front of a wall. Buckle the band just above your right eyebrow and lower the little visor. Look at the wall while you adjust the picture. The red figures should seem to float eight to ten feet away. The wall can stay perfectly blank. Only the person wearing the headset sees the game."
         },
         "ru": {
-          "headline": "Игровая приставка на голове",
-          "article": "В 1995 году Tiger Electronics попробовала придать привычным LCD-играм совершенно новый облик. R-Zone HeadGear переносила красное изображение с картриджа на отражатель перед одним глазом игрока, а управление оставалось в руках. Это не было стереоскопической виртуальной реальностью, но необычная конструкция отражала интерес девяностых к новым способам погружения в игру. R-Zone осталась причудливым мостом между простыми электронными игрушками и мечтами о будущем игровых дисплеев."
+          "headline": "Чтобы играть, посмотрите на стену",
+          "article": "Инструкция к R-Zone 1995 года предлагала устроиться перед стеной. Застегните ремешок чуть выше правой брови, опустите маленький козырёк и, глядя на стену, подстройте картинку. Красные фигурки должны повиснуть в воздухе метрах в двух с половиной или трёх от вас. На самой стене ничего не появится. Игру видит только тот, у кого на голове R-Zone."
         },
         "es": {
-          "headline": "Una consola que se llevaba puesta",
-          "article": "En 1995, Tiger Electronics intentó darle a sus conocidos juegos LCD una forma completamente diferente. El R-Zone HeadGear dirigió una imagen roja de un cartucho hacia un reflector frente a un ojo, dejando los controles en las manos del jugador. No era realidad virtual estereoscópica, pero la construcción inusual capturó la fascinación de la década por las nuevas formas de entrar en un juego. R-Zone se encuentra en algún lugar entre los simples juguetes electrónicos y los ambiciosos sueños de futuras pantallas de juegos."
+          "headline": "Para jugar, mira a la pared",
+          "article": "Las instrucciones de la R-Zone de 1995 sugerían ponerse frente a una pared. Ajústate la cinta justo encima de la ceja derecha, baja el visor y mira a la pared mientras regulas la imagen. Las figuras rojas parecen flotar a unos dos metros y medio o tres de distancia. La pared sigue en blanco. Solo ve la partida quien lleva el visor."
         },
         "pt-BR": {
-          "headline": "Um console de vestir",
-          "article": "Em 1995, a Tiger Electronics tentou dar aos seus familiares jogos LCD uma forma totalmente diferente. O R-Zone HeadGear direcionou uma imagem vermelha de um cartucho para um refletor na frente de um olho, deixando os controles nas mãos do jogador. Não era realidade virtual estereoscópica, mas a construção incomum capturou o fascínio da década por novas formas de entrar em um jogo. R-Zone fica em algum lugar entre simples brinquedos eletrônicos e os sonhos ambiciosos de futuros monitores de jogos."
+          "headline": "Para jogar, olhe para a parede",
+          "article": "As instruções do R-Zone de 1995 sugeriam ficar de frente para uma parede. Ajuste a faixa logo acima da sobrancelha direita, abaixe a viseira e olhe para a parede enquanto regula a imagem. As figuras vermelhas parecem flutuar a uns dois metros e meio ou três de distância. A parede continua em branco. Só quem usa a viseira vê a partida."
         },
         "fr": {
-          "headline": "Une console à porter sur soi",
-          "article": "En 1995, Tiger Electronics a tenté de donner à ses jeux LCD familiers une forme totalement différente. Le R-Zone HeadGear dirigeait une image rouge d'une cartouche vers un réflecteur devant un œil, laissant les commandes entre les mains du joueur. Il ne s’agissait pas d’une réalité virtuelle stéréoscopique, mais la construction inhabituelle reflétait la fascination de la décennie pour les nouvelles façons d’entrer dans un jeu. R-Zone se situe quelque part entre les simples jouets électroniques et les rêves ambitieux des futurs écrans de jeux."
+          "headline": "Pour jouer, regardez le mur",
+          "article": "La notice de la R-Zone de 1995 propose de se placer devant un mur. Serrez le bandeau juste au-dessus du sourcil droit et abaissez la visière. Regardez le mur pendant que vous réglez l’image. Les personnages rouges doivent sembler flotter à deux mètres et demi ou trois mètres de vous. Le mur reste nu. Seule la personne qui porte la visière voit le jeu."
         },
         "de": {
-          "headline": "Eine Konsole zum Aufsetzen",
-          "article": "1995 versuchte Tiger Electronics, seinen bekannten LCD-Spielen eine ganz andere Form zu geben. Das R-Zone HeadGear richtete ein rotes Bild von einer Patrone auf einen Reflektor vor einem Auge, sodass die Steuerung in den Händen des Spielers blieb. Es war keine stereoskopische virtuelle Realität, aber die ungewöhnliche Konstruktion spiegelte die Faszination des Jahrzehnts für neue Einstiegsmöglichkeiten in ein Spiel wider. R-Zone liegt irgendwo zwischen einfachem elektronischem Spielzeug und den ehrgeizigen Träumen zukünftiger Gaming-Displays."
+          "headline": "Zum Spielen auf die Wand schauen",
+          "article": "Die Anleitung zum R-Zone von 1995 empfiehlt einen Platz vor einer Wand. Das Stirnband knapp über der rechten Augenbraue befestigen, das kleine Visier herunterklappen und beim Einstellen des Bildes zur Wand schauen. Die roten Figuren sollen zweieinhalb bis drei Meter vor einem zu schweben scheinen. Die Wand bleibt leer. Nur wer das Visier trägt, sieht das Spiel."
         },
         "ja": {
-          "headline": "身に着けるゲーム機",
-          "article": "1995 年、タイガー エレクトロニクスは、おなじみの LCD ゲームにまったく異なる形を与えようとしました。 R ゾーン ヘッドギアは、カートリッジからの赤いイメージを片目の前の反射板に向け、コントロールをプレーヤーの手に残しました。それは立体的な仮想現実ではありませんでしたが、その珍しい構造は、ゲームに参加する新しい方法で 10 年間の魅力を捉えていました。 R-Zone は、単純な電子玩具と将来のゲーム ディスプレイの野心的な夢の間のどこかに位置します。"
+          "headline": "まず壁を見る",
+          "article": "1995年のR-Zoneの説明書は、壁の前で試すことを勧めている。右の眉のすぐ上でバンドを締め、小さなバイザーを下ろす。壁を見ながら映像を調整すると、赤いキャラクターが約2.5～3メートル先に浮かんで見える。壁そのものには何も映らない。ゲームが見えるのは、バイザーを着けた本人だけだ。"
         },
         "zh-CN": {
-          "headline": "戴在头上的游戏机",
-          "article": "1995 年，Tiger Electronics 试着给自家的液晶游戏换一种截然不同的形式。R-Zone HeadGear 将卡带中的红色画面投向一只眼睛前的反射片，玩家仍用手里的控制器操作。它并不具备立体虚拟现实效果，却以独特的结构体现了那个年代对游戏体验新形式的想象。R-Zone 正处在简单的电子玩具和人们对未来游戏显示设备的大胆憧憬之间。"
+          "headline": "想玩游戏，先看墙",
+          "article": "1995年，Tiger 在 R-Zone 说明书里建议玩家找一面墙。把头带扣在右眉上方，放下小目镜，望着墙调节画面。红色人物看上去应该悬浮在前方约两米半到三米的地方。墙上依然空空如也。只有戴着目镜的人看得见游戏。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Game Medium · R-Zone How to Use",
+        "Vintage Computing and Gaming · Retro Scan of the Week: Tiger’s R-Zone — the Ultimate Eye Strain Device · 2006-09-11",
+        "scan by Benj Edwards · R-Zone Batman Forever · 1995",
+        "MAME · rzone.cpp · 2026-10-09",
+        "Roni Raviv and Omri Rothschild · Head mounted modular electronic game system · 1997-11-04",
+        "Roni Raviv and Omri Rothschild · Electronic game system · 1998-08-18",
+        "Chicago Tribune · The Noise on Toys · 1995-02-28",
+        "Transformers at the Moon · R-Zone Batman Forever LCD Video Game · 1995",
+        "Chicago Tribune · Save for X-mas, Skip the R-Zone · 1995-11-28",
+        "Electronic Gaming Monthly · In the Zone: A Miniature Virtual-Reality System for $30? · 1995-12",
+        "Transformers at the Moon · R-Zone Super Screen",
+        "Planet Virtual Boy · Collecting Tiger R-Zone · 2022-07-01"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Focusing on the wall",
+          "Edwards remembers his headset",
+          "The 71-201 package",
+          "Inside a cartridge",
+          "Raviv and Rothschild’s design",
+          "The inventors name R-Zone",
+          "The February toy fair",
+          "Driving the Batmobile",
+          "Jones’s Christmas verdict",
+          "A travelling companion for $29.99",
+          "Removing the Super Screen slide",
+          "Filming the red reflection"
+        ],
+        "ru": [
+          "Настройка у стены",
+          "Эдвардс о своей R-Zone",
+          "Упаковка 71-201",
+          "Внутри картриджа",
+          "Конструкция Равива и Ротшильда",
+          "Изобретатели о R-Zone",
+          "Февральская ярмарка игрушек",
+          "За рулём бэтмобиля",
+          "Джонс о подарках на Рождество",
+          "Попутчик за 29,99 доллара",
+          "Как снять слайд Super Screen",
+          "Как снять красное отражение"
+        ],
+        "es": [
+          "Enfocar mirando a la pared",
+          "Edwards recuerda su visor",
+          "Envase del 71-201",
+          "Dentro de un cartucho",
+          "Diseño de Raviv y Rothschild",
+          "Los inventores citan R-Zone",
+          "Feria del juguete de febrero",
+          "Al volante del Batmóvil",
+          "El veredicto navideño de Jones",
+          "Compañera de viaje por 29,99 dólares",
+          "Quitar la diapositiva de Super Screen",
+          "Grabar el reflejo rojo"
+        ],
+        "pt-BR": [
+          "Ajuste de frente para a parede",
+          "Edwards relembra seu visor",
+          "Embalagem do 71-201",
+          "Dentro do cartucho",
+          "Projeto de Raviv e Rothschild",
+          "Os inventores citam o R-Zone",
+          "Feira de brinquedos de fevereiro",
+          "Ao volante do Batmóvel",
+          "O veredicto de Natal de Jones",
+          "Companheiro de viagem por US$ 29,99",
+          "Como tirar a transparência do Super Screen",
+          "Filmando o reflexo vermelho"
+        ],
+        "fr": [
+          "Réglage face au mur",
+          "Le casque d’Edwards",
+          "Emballage du 71-201",
+          "Dans la cartouche",
+          "Le projet de Raviv et Rothschild",
+          "Les inventeurs citent la R-Zone",
+          "Salon du jouet de février",
+          "Au volant de la Batmobile",
+          "Le verdict de Noël de Jones",
+          "Compagne de voyage à 29,99 dollars",
+          "Retirer la diapositive de la Super Screen",
+          "Filmer le reflet rouge"
+        ],
+        "de": [
+          "Einstellen vor der Wand",
+          "Edwards über sein Stirnband",
+          "Verpackung 71-201",
+          "Im Inneren des Moduls",
+          "Entwurf von Raviv und Rothschild",
+          "Die Erfinder nennen R-Zone",
+          "Spielwarenmesse im Februar",
+          "Am Steuer des Batmobils",
+          "Jones’ Weihnachtsurteil",
+          "Reisebegleiter für 29,99 Dollar",
+          "Das Dia des Super Screen abziehen",
+          "Das rote Spiegelbild filmen"
+        ],
+        "ja": [
+          "壁を見て調整する",
+          "エドワーズのヘッドセット",
+          "71-201の台紙",
+          "カートリッジの中身",
+          "ラビブとロスチャイルドの設計",
+          "発明者が記したR-Zoneの名",
+          "2月の玩具見本市",
+          "バットモービルの操作",
+          "ジョーンズのクリスマス評",
+          "29.99ドルの旅のお供",
+          "Super Screenのスライドの外し方",
+          "赤い反射像の撮影"
+        ],
+        "zh-CN": [
+          "对着墙调焦",
+          "爱德华兹的头戴机",
+          "71-201 包装背卡",
+          "卡带内部",
+          "拉维夫和罗斯柴尔德的设计",
+          "发明人提到 R-Zone",
+          "二月玩具展",
+          "驾驶蝙蝠车",
+          "琼斯的圣诞评价",
+          "29.99美元的旅伴",
+          "抽出 Super Screen 的背景片",
+          "拍摄红色反射画面"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "facts": [
+          1,
+          3,
+          4,
+          8
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              5,
+              6,
+              7
+            ],
+            [
+              1,
+              3,
+              4,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A screen in every cartridge",
+              "paragraphs": [
+                "On 16 December 1994 Roni Raviv and Omri Rothschild, both based in Israel, filed a US patent application for a game in two parts. The controls went in the hands, the picture on the head. In February the Chicago Tribune reported from the 1995 toy fair that Tiger was showing just such a machine, with Batman Forever among the games promised.",
+                "Take the cartridge out and the screen comes with it. The clear window holds a liquid crystal display. A chip in the same little case runs the game. Light passes through the display and the visor reflects the image into the right eye. A spare cartridge fits inside the controller."
+              ]
+            },
+            "ru": {
+              "heading": "У каждого картриджа свой экран",
+              "paragraphs": [
+                "16 декабря 1994 года Рони Равив и Омри Ротшильд из Израиля подали в США заявку на патент. Игрушка состояла из двух частей. Пульт держали в руках, а устройство для показа картинки носили на голове. В феврале 1995 года газета Chicago Tribune рассказала о такой новинке Tiger на ярмарке игрушек. Среди обещанных игр значилась Batman Forever.",
+                "Выньте картридж, и вместе с ним вы достанете экран. В прозрачное окошко встроен жидкокристаллический дисплей. Тут же, внутри картриджа, работает микросхема с игрой. Свет проходит сквозь экран, а козырёк отражает изображение в правый глаз. В пульте предусмотрено гнездо для запасного картриджа."
+              ]
+            },
+            "es": {
+              "heading": "Una pantalla en cada cartucho",
+              "paragraphs": [
+                "El 16 de diciembre de 1994 Roni Raviv y Omri Rothschild, ambos residentes en Israel, solicitaron en Estados Unidos la patente de un juego de dos piezas. Los mandos iban en las manos y la imagen en la cabeza. En febrero de 1995 el Chicago Tribune informó desde la feria del juguete de que Tiger presentaba un aparato así. Entre los juegos anunciados estaba Batman Forever.",
+                "Saca el cartucho y te llevarás la pantalla. La ventanilla transparente contiene un visor de cristal líquido. En el mismo cartucho, un chip ejecuta el juego. La luz atraviesa la pantalla y el visor refleja la imagen hacia el ojo derecho. El mando tiene sitio para un cartucho de repuesto."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma tela em cada cartucho",
+              "paragraphs": [
+                "Em 16 de dezembro de 1994 Roni Raviv e Omri Rothschild, ambos moradores de Israel, solicitaram nos Estados Unidos a patente de um jogo em duas partes. O controle ia nas mãos e a imagem na cabeça. Em fevereiro de 1995 o Chicago Tribune noticiou que a Tiger estava mostrando um aparelho assim na feira de brinquedos. Entre os jogos anunciados estava Batman Forever.",
+                "Tire o cartucho e a tela sai junto. A janelinha transparente contém uma tela de cristal líquido. Um chip dentro do próprio cartucho executa o jogo. A luz atravessa a tela e a viseira reflete a imagem para o olho direito. No controle ainda cabe um cartucho de reserva."
+              ]
+            },
+            "fr": {
+              "heading": "Un écran par cartouche",
+              "paragraphs": [
+                "Le 16 décembre 1994, Roni Raviv et Omri Rothschild, tous deux établis en Israël, ont déposé aux États-Unis une demande de brevet pour un jeu en deux parties. Les commandes tenaient dans les mains, l’image se portait sur la tête. En février 1995, le Chicago Tribune signalait que Tiger présentait un tel appareil au salon du jouet. Batman Forever figurait parmi les jeux annoncés.",
+                "Retirez la cartouche, l’écran vient avec. La fenêtre transparente contient un afficheur à cristaux liquides. Une puce dans la même cartouche exécute le jeu. La lumière traverse l’écran et la visière renvoie l’image vers l’œil droit. La manette contient un logement pour une cartouche de rechange."
+              ]
+            },
+            "de": {
+              "heading": "Jedes Modul hat einen Bildschirm",
+              "paragraphs": [
+                "Am 16. Dezember 1994 meldeten Roni Raviv und Omri Rothschild aus Israel in den USA ein zweiteiliges Spiel zum Patent an. Die Steuerung hielt man in den Händen, das Bild trug man am Kopf. Im Februar 1995 berichtete die Chicago Tribune von der Spielwarenmesse, auf der Tiger ein solches Gerät zeigte. Unter den angekündigten Spielen war Batman Forever.",
+                "Zieht man das Modul heraus, kommt der Bildschirm mit. In dem durchsichtigen Fenster steckt eine Flüssigkristallanzeige. Ein Chip im selben Modul führt das Spiel aus. Licht fällt durch die Anzeige und das Visier spiegelt das Bild ins rechte Auge. Im Controller ist Platz für ein Ersatzmodul."
+              ]
+            },
+            "ja": {
+              "heading": "カートリッジごとに画面がある",
+              "paragraphs": [
+                "1994年12月16日、イスラエル在住のロニ・ラビブとオムリ・ロスチャイルドが二つの部分からなるゲーム機の特許を米国で出願した。操作部は両手に、映像を見せる部分は頭に付ける。1995年2月の『シカゴ・トリビューン』紙は、タイガーが玩具見本市に出したこんな装置を紹介した。発売予定のゲームに『バットマン フォーエヴァー』があった。",
+                "カートリッジを抜くと画面も一緒に抜ける。透明な窓が液晶画面で、ゲームを動かすチップも中に入っている。液晶を通った光がバイザーで反射して右目に届く。コントローラーには予備のカートリッジが1個入る。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "每张卡带都有一块屏幕",
+              "paragraphs": [
+                "1994年12月16日，住在以色列的罗尼·拉维夫和奥姆里·罗斯柴尔德在美国提交了一份专利申请。游戏机分成两部分，手里握着控制器，头上戴着显示装置。1995年2月，《芝加哥论坛报》报道了 Tiger 在玩具展上展出的这样一款机器。《永远的蝙蝠侠》就在预告的游戏之列。",
+                "拔出卡带，屏幕也跟着出来了。透明小窗里嵌着液晶屏，运行游戏的芯片也在卡带里。光线穿过液晶屏，目镜把图像反射到右眼。手柄里还能收纳一张备用卡带。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              3,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The car must float",
+              "paragraphs": [
+                "Benj Edwards kept the backing card from the R-Zone he got in 1995. In the top right corner of that card is the number 71-201. His set came with Batman Forever. Its instructions give the SELECT button no job at all, but either A or B can save the Batmobile.",
+                "On the first of five stages you chase Two-Face over the roofs of Gotham. Press up and then right to glide. On the next stage you drive through the streets. At the dead end, tap A or B to turn the car into the Batboat. Wait too long and the Batmobile sinks in the harbour."
+              ]
+            },
+            "ru": {
+              "heading": "Машина должна поплыть",
+              "paragraphs": [
+                "Бендж Эдвардс сохранил картонку от упаковки своей R-Zone 1995 года. В правом верхнем углу напечатан номер 71-201. В комплект входила Batman Forever. Согласно инструкции, кнопка SELECT в этой игре вообще ничего не делает. Зато спасти бэтмобиль можно любой из двух кнопок, A или B.",
+                "На первом из пяти этапов вы гонитесь за Двуликим по крышам Готэма. Нажмите вверх, затем вправо, чтобы спланировать в прыжке. На втором этапе вы уже мчитесь по улицам за рулём. Когда дорога оборвётся, успейте нажать A или B, и машина превратится в катер. Промедлите, и бэтмобиль пойдёт ко дну в гавани."
+              ]
+            },
+            "es": {
+              "heading": "El coche tiene que flotar",
+              "paragraphs": [
+                "Benj Edwards conservó el cartón del envase de la R-Zone que consiguió en 1995. En la esquina superior derecha se lee 71-201. El lote incluía Batman Forever. Según las instrucciones, el botón SELECT no tiene ninguna función en este juego. En cambio, tanto A como B pueden salvar el Batmóvil.",
+                "En la primera de cinco fases persigues a Dos Caras por los tejados de Gotham. Pulsa arriba y luego derecha para planear. En la segunda conduces por las calles. Cuando se acabe la carretera, pulsa A o B para transformar el coche en la Batlancha. Si tardas demasiado, el Batmóvil se irá al fondo del puerto."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O carro precisa flutuar",
+              "paragraphs": [
+                "Benj Edwards guardou o cartão da embalagem do R-Zone que adquiriu em 1995. No canto superior direito está o número 71-201. O conjunto vinha com Batman Forever. Segundo o manual, o botão SELECT não faz nada nesse jogo. Já o A e o B podem, cada um por si, salvar o Batmóvel.",
+                "Na primeira das cinco fases você persegue o Duas-Caras pelos telhados de Gotham. Aperte para cima e depois para a direita para planar. Na segunda fase você dirige pelas ruas. Quando a estrada acabar, aperte A ou B para transformar o carro na Batlancha. Se demorar demais, o Batmóvel afunda no porto."
+              ]
+            },
+            "fr": {
+              "heading": "La voiture doit flotter",
+              "paragraphs": [
+                "Benj Edwards a gardé le carton d’emballage de la R-Zone qu’il a eue en 1995. En haut à droite figure le numéro 71-201. Ce coffret comprenait Batman Forever. D’après la notice, le bouton SELECT ne sert à rien dans ce jeu. En revanche, A et B peuvent chacun sauver la Batmobile.",
+                "Dans le premier des cinq niveaux, vous poursuivez Double-Face sur les toits de Gotham. Appuyez en haut puis à droite pour planer. Au niveau suivant, vous roulez dans les rues. Au bout de la route, appuyez sur A ou B pour transformer la voiture en Batboat. Si vous tardez, la Batmobile coule dans le port."
+              ]
+            },
+            "de": {
+              "heading": "Das Auto muss schwimmen",
+              "paragraphs": [
+                "Benj Edwards hob die Rückpappe der Verpackung seines R-Zone von 1995 auf. Rechts oben steht die Nummer 71-201. Zu seinem Set gehörte Batman Forever. Laut Anleitung hat die SELECT-Taste in diesem Spiel keinerlei Funktion. Dafür lässt sich das Batmobil sowohl mit A als auch mit B retten.",
+                "Im ersten von fünf Abschnitten jagst du Two-Face über die Dächer von Gotham. Drück oben und dann rechts, um im Sprung zu gleiten. Im zweiten Abschnitt fährst du durch die Straßen. Wo die Straße endet, verwandelt ein Druck auf A oder B das Auto ins Batboot. Wartest du zu lange, versinkt das Batmobil im Hafen."
+              ]
+            },
+            "ja": {
+              "heading": "車を浮かせるには",
+              "paragraphs": [
+                "ベンジ・エドワーズは1995年に手に入れたR-Zoneのパッケージの台紙を取っておいた。右上には71-201とある。このセットに付いていたのが『バットマン フォーエヴァー』だ。説明書によると、このゲームではSELECTボタンに何の役目もない。一方、バットモービルを救うにはAとBのどちらを押してもいい。",
+                "全5ステージの最初はゴッサムの屋根づたいにトゥーフェイスを追う。上、右の順に押して滑空する。次は車で街を走る。道が途切れたところでAかBを押し、車をバットボートに変える。遅れるとバットモービルは港に沈んでしまう。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "车得能浮起来",
+              "paragraphs": [
+                "本杰·爱德华兹保留了1995年拿到的 R-Zone 的包装背卡。右上角印着71-201。这套机器附送《永远的蝙蝠侠》。说明书写得很清楚，SELECT 键在这款游戏里没有任何作用。倒是 A 和 B，按哪个都能救蝙蝠车。",
+                "游戏共五关。第一关在哥谭的屋顶上追双面人，先按上再按右就能滑翔。第二关开车穿过街道。到了路的尽头，赶紧按 A 或 B 把车变成蝙蝠艇。慢一步，蝙蝠车就会沉到港底。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              9
+            ],
+            [
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two marks on the forehead",
+              "paragraphs": [
+                "On 28 November 1995 the Chicago Tribune printed David Jones’s verdict. He could barely see the action and complained that five minutes under the band left two deep lines on his forehead. He would spend his Christmas money on sweets and baseball cards.",
+                "The December issue of Electronic Gaming Monthly saw a good travelling companion in a $29.99 machine with one game included. The editors warned the traveller to expect an audience."
+              ]
+            },
+            "ru": {
+              "heading": "Две полосы на лбу",
+              "paragraphs": [
+                "28 ноября 1995 года Chicago Tribune напечатала отзыв Дэвида Джонса. Он с трудом различал, что творится на экране, и жаловался, что через пять минут ремешок оставляет на лбу две глубокие борозды. Рождественские деньги Джонс предпочёл бы потратить на конфеты и бейсбольные карточки.",
+                "А в декабрьском номере журнала Electronic Gaming Monthly в устройстве за 29,99 доллара с одной игрой в комплекте разглядели хорошего спутника в дороге. Будущего путешественника предупредили, что зрителей соберётся немало."
+              ]
+            },
+            "es": {
+              "heading": "Dos marcas en la frente",
+              "paragraphs": [
+                "El 28 de noviembre de 1995 el Chicago Tribune publicó el veredicto de David Jones. Apenas distinguía la acción y se quejaba de que en cinco minutos la cinta le dejaba dos surcos en la frente. Prefería gastarse el dinero de Navidad en golosinas y cromos de béisbol.",
+                "El número de diciembre de Electronic Gaming Monthly veía en aquella máquina de 29,99 dólares con un juego incluido una buena compañera de viaje. La redacción avisaba al viajero de que no le faltarían espectadores."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Duas marcas na testa",
+              "paragraphs": [
+                "Em 28 de novembro de 1995 o Chicago Tribune publicou a avaliação de David Jones. Ele mal enxergava a ação e reclamou que em cinco minutos a faixa deixava dois sulcos na testa. Preferia gastar o dinheiro do Natal em doces e figurinhas de beisebol.",
+                "A edição de dezembro da Electronic Gaming Monthly viu no aparelho de 29,99 dólares com um jogo incluído um bom companheiro de viagem. A redação avisou ao viajante que não faltariam espectadores."
+              ]
+            },
+            "fr": {
+              "heading": "Deux marques sur le front",
+              "paragraphs": [
+                "Le 28 novembre 1995, le Chicago Tribune a publié le verdict de David Jones. Il distinguait à peine l’action et se plaignait qu’au bout de cinq minutes le bandeau lui creusait deux sillons sur le front. Il préférait dépenser son argent de Noël en bonbons et en cartes de baseball.",
+                "Le numéro de décembre d’Electronic Gaming Monthly voyait dans cette machine à 29,99 dollars, jeu compris, une bonne compagne de voyage. La rédaction prévenait le voyageur qu’il aurait du public."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Striemen auf der Stirn",
+              "paragraphs": [
+                "Am 28. November 1995 druckte die Chicago Tribune das Urteil von David Jones. Er konnte das Spielgeschehen kaum erkennen und klagte, dass das Band schon nach fünf Minuten zwei tiefe Furchen auf seiner Stirn hinterließ. Sein Weihnachtsgeld würde er lieber für Süßigkeiten und Baseballkarten ausgeben.",
+                "Die Dezemberausgabe von Electronic Gaming Monthly sah in dem Gerät für 29,99 Dollar samt einem Spiel einen guten Reisebegleiter. Die Redaktion warnte Reisende schon mal vor neugierigen Zuschauern."
+              ]
+            },
+            "ja": {
+              "heading": "額に残る2本の跡",
+              "paragraphs": [
+                "1995年11月28日、『シカゴ・トリビューン』紙にデイヴィッド・ジョーンズの感想が載った。画面は見えづらく、5分も着けていると額にバンドの跡が深く2本残る。クリスマスのお小遣いはお菓子と野球カードに使いたいと書いた。",
+                "『Electronic Gaming Monthly』12月号では、ゲーム1本付きで29.99ドルのこの機械を旅のお供に勧めた。もっとも、見物人が集まる覚悟はしておいたほうがいいという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "额头上的两道印",
+              "paragraphs": [
+                "1995年11月28日，《芝加哥论坛报》刊出了戴维·琼斯的评价。他很难看清游戏画面，还抱怨戴上五分钟，头带就会在额头勒出两道深印子。他宁愿拿圣诞节的零花钱去买糖果和棒球卡。",
+                "《Electronic Gaming Monthly》12月号倒觉得这套附送一款游戏、售价29.99美元的机器很适合带去旅行。编辑提醒读者，路上可得做好被人围观的准备。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              4,
+              11
+            ],
+            [
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The best seat in the house",
+              "paragraphs": [
+                "In 1996 the R-Zone Super Screen put the picture back in the player’s hands. Its cartridges came with a colour slide for the background. Slide it off and the game would fit the headset too.",
+                "In 2022 a collector called jgkspsx tried to film R-Zone games in their original reflected red. A heavier table and little beanbags might keep the picture steady. One problem remained. Put the camera where it could see the game best and the player couldn’t see it."
+              ]
+            },
+            "ru": {
+              "heading": "Лучшее место для зрителя",
+              "paragraphs": [
+                "В 1996 году R-Zone Super Screen вернула экран в руки игрока. К её картриджам крепился цветной слайд с фоном. Его можно было сдвинуть и снять, а сам картридж вставить в налобную R-Zone.",
+                "В 2022 году коллекционер под псевдонимом jgkspsx взялся снять на видео игры R-Zone с их красным отражением. От дрожания картинки могли помочь стол потяжелее и мешочки с наполнителем. Оставалась одна трудность. Стоило поставить камеру туда, откуда игру лучше всего видно, как сам игрок переставал её видеть."
+              ]
+            },
+            "es": {
+              "heading": "El mejor sitio para mirar",
+              "paragraphs": [
+                "En 1996 la R-Zone Super Screen volvió a poner la pantalla en manos del jugador. Sus cartuchos llevaban una diapositiva en color para el fondo. Bastaba con deslizarla y retirarla para usar el cartucho en el visor de cabeza.",
+                "En 2022 un coleccionista llamado jgkspsx intentó grabar los juegos de R-Zone con su característico reflejo rojo. Una mesa más pesada y pequeños saquitos de relleno podían estabilizar la imagen. Quedaba un problema. Si ponía la cámara donde mejor se veía la partida, él dejaba de verla."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O melhor lugar para assistir",
+              "paragraphs": [
+                "Em 1996 o R-Zone Super Screen devolveu a tela às mãos do jogador. Seus cartuchos traziam uma transparência colorida para o cenário de fundo. Era só deslizá-la para fora e o jogo também cabia no visor de cabeça.",
+                "Em 2022 um colecionador chamado jgkspsx tentou filmar os jogos do R-Zone com seu característico reflexo vermelho. Uma mesa mais pesada e saquinhos com enchimento podiam estabilizar a imagem. Restava uma dificuldade. Quando a câmera ficava na melhor posição para enxergar a partida, o jogador não conseguia mais vê-la."
+              ]
+            },
+            "fr": {
+              "heading": "La meilleure place",
+              "paragraphs": [
+                "En 1996 la R-Zone Super Screen a remis l’écran entre les mains du joueur. Une diapositive en couleur fixée à la cartouche servait de décor. Il suffisait de la faire glisser pour la retirer et utiliser la cartouche avec le casque.",
+                "En 2022 un collectionneur du nom de jgkspsx a voulu filmer les jeux R-Zone avec leur reflet rouge d’origine. Une table plus lourde et de petits coussins lestés pouvaient stabiliser l’image. Restait un problème. Quand la caméra occupait la meilleure place pour voir la partie, le joueur ne la voyait plus."
+              ]
+            },
+            "de": {
+              "heading": "Der beste Platz zum Zuschauen",
+              "paragraphs": [
+                "1996 legte der R-Zone Super Screen den Bildschirm wieder in die Hände des Spielers. Seine Module hatten ein farbiges Dia als Hintergrund. Zog man es ab, passte das Spiel auch ins Kopfgerät.",
+                "2022 versuchte ein Sammler namens jgkspsx, R-Zone-Spiele mit ihrem typischen roten Spiegelbild zu filmen. Ein schwererer Tisch und kleine Bohnensäckchen sollten das Bild stabilisieren. Ein Problem blieb. Stand die Kamera an der Stelle mit der besten Sicht aufs Spiel, konnte der Spieler selbst nichts mehr sehen."
+              ]
+            },
+            "ja": {
+              "heading": "いちばんよく見える場所",
+              "paragraphs": [
+                "1996年のR-Zone Super Screenでは画面がプレイヤーの手元に戻った。カートリッジには背景用のカラースライドが付いていた。これを引き抜けば、頭に着けるタイプにもカートリッジを挿せる。",
+                "2022年、jgkspsxという収集家が、R-Zoneのゲームを鏡に映った赤い姿のまま撮影しようとした。重いテーブルや小さなビーズ袋で揺れは抑えられそうだ。問題はもう一つ。いちばんよく見える場所にカメラを置くと、遊んでいる本人からは見えなくなるのだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "看得最清楚的位置",
+              "paragraphs": [
+                "1996年的 R-Zone Super Screen 又把屏幕放回玩家手上。卡带附带一张彩色背景片，抽掉它，同一张卡带就能装进头戴式机器。",
+                "2022年，网名 jgkspsx 的收藏者想把 R-Zone 游戏在镜中反射出的红色画面拍下来。换张重一点的桌子，在机器底下垫几个小豆袋，或许能减轻抖动。可还有个难题。摄像机一旦占了看得最清楚的位置，玩的人自己就看不见了。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "gamecom",
