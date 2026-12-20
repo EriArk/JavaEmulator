@@ -97,3 +97,7 @@ Separate the French SFR review from the pictured Orange handset, early KTF servi
 ## 2026-12-20 · 10:42 UTC · Which key moves the piece?
 
 Read Finnish N900 keyboard coverage alongside the Blocks controls, distinguish the N9 demonstration from general MeeGo support, identify Tiger set 71-201 and trace PicoSystem’s shorter labels to the actual game source. Added commit dates for the Picopad code snapshots, distinct from software release dates. Verified source assembly with ten readings per record.
+
+## 2026-12-20 · 10:47 UTC · Two different BlackBerry keyboards and a miniature cabinet
+
+Give the Bold and Z10 separate accounts, from a BrickBreaker paddle to the launch demonstration and a timed game test. Follow Tiny Arcade assembly from the first backers to a later kit, and verify which inputs move the two animals in Jumprope. The twelve maker handhelds now have ten complete editorial editions in source. No new public build.

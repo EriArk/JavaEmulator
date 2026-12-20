@@ -11,11 +11,13 @@ exhibit	tizen	en ru es pt-BR fr de ja zh-CN ar he	14	6	560	61	source	source
 exhibit	star	en ru es pt-BR fr de ja zh-CN ar he	7	5	451	69	source	source
 exhibit	ezplus	en ru es pt-BR fr de ja zh-CN ar he	12	5	452	64	source	source
 exhibit	brew	en ru es pt-BR fr de ja zh-CN ar he	12	5	409	63	source	source
+exhibit	blackberry	en ru es pt-BR fr de ja zh-CN ar he	11	5	421	65	source	source
 exhibit	bada	en ru es pt-BR fr de ja zh-CN ar he	14	6	556	63	source	source
 exhibit	snowfish	en ru es pt-BR fr de ja zh-CN ar he	7	4	384	70	source	source
 exhibit	mrp	en ru es pt-BR fr de ja zh-CN ar he	10	5	440	73	source	source
 exhibit	coolbar	en ru es pt-BR fr de ja zh-CN ar he	10	6	515	73	source	source
 exhibit	exen	en ru es pt-BR fr de ja zh-CN ar he	11	5	468	67	source	source
+exhibit	bb10	en ru es pt-BR fr de ja zh-CN ar he	8	5	385	64	source	source
 exhibit	palm-os	en ru es pt-BR fr de ja zh-CN ar he	14	5	472	75	source	source
 exhibit	pocket-pc	en ru es pt-BR fr de ja zh-CN ar he	14	5	488	75	source	source
 exhibit	iphone-os	en ru es pt-BR fr de ja zh-CN ar he	17	5	490	73	source	source
@@ -56,6 +58,7 @@ exhibit	pewpew	en ru es pt-BR fr de ja zh-CN ar he	16	4	340	67	source	source
 exhibit	picopad	en ru es pt-BR fr de ja zh-CN ar he	10	4	323	60	source	source
 exhibit	picosystem	en ru es pt-BR fr de ja zh-CN ar he	12	4	296	60	source	source
 exhibit	gamebuino-meta	en ru es pt-BR fr de ja zh-CN ar he	15	4	379	77	source	source
+exhibit	tiny-arcade	en ru es pt-BR fr de ja zh-CN ar he	12	4	359	62	source	source
 stop	07-01	en ru es pt-BR fr de ja zh-CN ar he	2	1	57	-	source	source
 stop	07-02	en ru es pt-BR fr de ja zh-CN ar he	2	1	51	-	source	source
 stop	07-03	en ru es pt-BR fr de ja zh-CN ar he	3	1	45	-	source	source

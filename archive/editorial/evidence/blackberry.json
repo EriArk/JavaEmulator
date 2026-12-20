@@ -1,0 +1,175 @@
+{
+  "id": "blackberry",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://files.customersaas.com/files/Manual/BlackBerry_9700_Bold_User_manual.pdf#page=313",
+      "type": "manual",
+      "language": "en",
+      "date": "2010",
+      "by": "Research In Motion / CustomerSaas",
+      "title": "BlackBerry Bold 9700 Smartphone. Version 5.0 User Guide",
+      "locator": "PDF pp. 313–315, BrickBreaker. Copyright p. 326",
+      "supports": "Fifty contacts rule, descending bricks, capsules, paddle speed and acceleration, trackpad, space bar, 10/5/50 scoring and Send High Score command. Year from the copyright notice.",
+      "passages": [
+        "card",
+        "facts",
+        "2.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000062/pr102109.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-10-21",
+      "by": "Research In Motion / US SEC",
+      "title": "RIM Introduces the New BlackBerry Bold 9700 Smartphone",
+      "locator": "Waterloo announcement and feature list",
+      "supports": "October announcement, keyboard, trackpad, 480 × 360 display, 624 MHz and access to BlackBerry App World.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.linkedin.com/posts/aliasaria_22-years-ago-i-was-goofing-around-on-my-spare-activity-7254888059643572225-lg-q",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Ali Asaria / LinkedIn",
+      "title": "Recollections of making Brickbreaker at BlackBerry",
+      "locator": "Original author’s post, paragraphs 1–4. Descriptive title, no fixed date displayed",
+      "supports": "Spare-time project in C, monochrome loading screen space, collision logic, previous ball position, brick corners and individual pixels.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://builders.mozilla.org/profile/ali-asaria/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Mozilla Builders",
+      "title": "Ali Asaria",
+      "locator": "About",
+      "supports": "Creator attribution for BrickBreaker.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.washingtonpost.com/archive/lifestyle/magazine/2005/11/27/another-brick-in-the-wall/2758812f-28ac-4d0d-9985-ee25a90fd4a4/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2005-11-27",
+      "by": "Jeanne Marie Laskas / The Washington Post Magazine",
+      "title": "Another Brick in the Wall",
+      "locator": "Level 6 and the phone call to Claire",
+      "supports": "Player’s account of the family rivalry. Scores are anecdotal, not verified records.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.brickbreakerguide.com/brick-breaker-high-score/",
+      "type": "archive",
+      "language": "en",
+      "date": "2010-02-22",
+      "by": "Pierre / BrickBreaker Guide",
+      "title": "All-Time BrickBreaker High Score",
+      "locator": "Entry and undated first update",
+      "supports": "Suggestion of photographing a six- or seven-figure score with a friend’s phone for a separate unofficial table.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://device.report/m/a27e96fdbc4f8b0d015ed657ff0e1c27720d27ebee4dde683e72429395eef4b2.pdf#page=9",
+      "type": "manual",
+      "language": "en",
+      "date": "2004-11-26",
+      "by": "Research In Motion / device.report",
+      "title": "BlackBerry Java Development Environment Version 4.0. BlackBerry Application Developer Guide",
+      "locator": "Title page and last modified notice, PDF p. 9 definition of .cod",
+      "supports": "A compiled BlackBerry Java application file for the handheld. No inference about Asaria’s early implementation.",
+      "passages": [
+        "facts",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000021/pr040109.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-04-01",
+      "by": "Research In Motion / US SEC",
+      "title": "RIM Launches BlackBerry App World",
+      "locator": "Availability, catalogue by handset, category list, Reviews and Recommend",
+      "supports": "First three markets, April date, device-specific catalogue, Games, screenshots, ratings and recommendations by message.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.gamedeveloper.com/programming/developing-video-games-for-blackberry",
+      "type": "developer",
+      "language": "en",
+      "date": "2010-01-01",
+      "by": "Eric Harty / Game Developer",
+      "title": "Developing Video Games for BlackBerry",
+      "locator": "Account before the release of Harty’s second BlackBerry game",
+      "supports": "MobiHand, six device forms by his count, screen and operating system differences, Storm touch input and evidence of older Java ME games adapted to BlackBerry.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://mobilesyrup.com/2009/11/13/bell-blackberry-bold-9700-unboxed-video/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-11-13",
+      "by": "Ian Hardy / MobileSyrup",
+      "title": "Bell BlackBerry Bold 9700 unboxed (Video)",
+      "locator": "Written report, paragraphs 2–3 and four price plans",
+      "supports": "Price through Bell Canada, 2 GB card with 2008–09 NHL highlights, goals and saves, replacing the trackball.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://techcrunch.com/2009/11/09/review-blackberry-bold-9700/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-11-09",
+      "by": "TechCrunch",
+      "title": "Review: BlackBerry Bold 9700",
+      "locator": "Control surface paragraph",
+      "supports": "Reviewer’s impressions of the optical trackpad and the replacement of the trackball. Byline reads Contributor.",
+      "passages": [
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The device manual covers software 5.0, not necessarily every operator build. Asaria’s early C game is separate from the later BlackBerry Java platform. Do not infer a specific year, handset or compiled size for that first version from the relative date or ambiguous unit in his reminiscence. The players’ stories concern their own phones, not necessarily a 9700.",
+    "Bell’s price and hockey package are Canadian examples from the written account accompanying an unboxing. No independent verification of submitted scores, of in-game connectivity today or of game completion. App World facts concern the 2009 launch. The guide’s date is the copyright year, not the 9700 announcement."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

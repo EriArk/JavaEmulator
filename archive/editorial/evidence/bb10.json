@@ -1,0 +1,137 @@
+{
+  "id": "bb10",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.pocketgamer.biz/devs-on-bb10-blackberry-now-serious-competition-for-iphone-says-paw-print-games/",
+      "type": "interview",
+      "language": "en",
+      "date": "2013-02-01",
+      "by": "Keith Andrew / PocketGamer.biz",
+      "title": "Devs on BB10: BlackBerry now ‘serious competition’ for iPhone, says Paw Print Games",
+      "locator": "Antony White, first two answers",
+      "supports": "Vivek Bhardwaj’s keyboard demonstration and audience reaction. One studio’s timings for the PlayBook engine and Scoreloop, subsequent BB10 build and high-resolution graphics.",
+      "passages": [
+        "card",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023513000017/pr013013.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2013-01-30",
+      "by": "BlackBerry / US SEC",
+      "title": "BlackBerry 10 Platform Launches on Two New Smartphones",
+      "locator": "Third announcement in filing, feature list and Pricing and Availability",
+      "supports": "Z10 and Q10 input, 70,000 applications claimed at launch, Canadian date and approximate contract price.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "2.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1070235/000119312513132586/d468052dex11.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2013-03-28",
+      "by": "Research In Motion Limited / US SEC",
+      "title": "Annual Information Form for the fiscal year ended March 2, 2013",
+      "locator": "Corporate history, QNX acquisition and reference to the PlayBook OS 2.0",
+      "supports": "QNX technology underlies the PlayBook OS 2.0 and BlackBerry 10.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023512000097/pr121112.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2012-12-11",
+      "by": "Research In Motion / US SEC",
+      "title": "BlackBerry 10 SDK Toolkit Goes “Gold”",
+      "locator": "Opening and developer tools overview",
+      "supports": "C and C++, WebWorks for HTML5, Adobe AIR and Android ports before launch.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://mobilesyrup.com/2013/02/05/blackberry-10-software-review-video/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2013-02-06",
+      "by": "Daniel Bader / MobileSyrup",
+      "title": "BlackBerry 10 Software Review",
+      "locator": "Gestures, keyboard and BlackBerry World. Date on byline, URL says 5 February",
+      "supports": "Peek gesture, Hub, delete word, limits of identifying Android ports in store and Android runtime, CBC application examples.",
+      "passages": [
+        "2.2",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.pocketgamer.com/previews/blackberry-z10-first-impressions/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2013-01-30",
+      "by": "Jonathan Morris / Pocket Gamer",
+      "title": "BlackBerry Z10 First Impressions",
+      "locator": "All in HD and Gaming potential, captions",
+      "supports": "Launch demonstration of beta Asphalt 7 and N.O.V.A. 3 on a larger display, HDMI output.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.ixbt.com/mobile/blackberry-z10.shtml",
+      "type": "contemporary review",
+      "language": "ru",
+      "date": "2013-03-11",
+      "by": "Сергей Уваров and Алексей Кудрявцев / iXBT.com",
+      "title": "Обзор и тестирование смартфона BlackBerry Z10",
+      "locator": "Платформа и производительность and Автономная работа. Bylines and publication date in article metadata",
+      "supports": "Installation and play of Asphalt 7 and N.O.V.A. 3, heat and runtime just over two hours in an Asphalt 7 test at medium brightness.",
+      "passages": [
+        "3.2",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://mobilesyrup.com/2013/01/30/blackberry-z10-hardware-review-video/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2013-01-30",
+      "by": "Daniel Bader / MobileSyrup",
+      "title": "BlackBerry Z10 Review",
+      "locator": "Toronto opening, specs and early hardware observations",
+      "supports": "4.2-inch 1280 × 768 panel, removable battery, ribbed back, HDMI output.",
+      "passages": [
+        "facts",
+        "5.1"
+      ]
+    }
+  ],
+  "limits": [
+    "Keyboard story and development times are the recollections of one developer about a particular presentation and his team. The two days refer to separate PlayBook tasks, not to a complete conversion of every game to BlackBerry 10. The Canadian price and store count are announcement figures, not a census of games or an unlocked price. The CBC example reflects the reviewer's assessment at that time.",
+    "Morris labelled the demonstration version of Asphalt 7 a beta. The Russian writers subsequently installed games by the same names, with no build identity established. Their battery and heat observations describe one test. No claim about a particular frame rate, game completion, our own handset test or current network services."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "tiny-arcade",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://github.com/aksommerville/tinyarcade-jumprope/blob/e39a3de1d2c6d55f8436313454b7e42e20fac1a0/src/main.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2021-10-10",
+      "by": "aksommerville",
+      "title": "Jumprope · main.c",
+      "locator": "ROPE_INCREASE_INTERVAL, init_jumpers, update_game and draw_sprites",
+      "supports": "Lion on left, raccoon on right, directional input and either button respectively. Shared score and loss condition when rope taps the ground. First speed increase after ten.",
+      "passages": [
+        "card",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://github.com/aksommerville/tinyarcade-jumprope",
+      "type": "developer",
+      "language": "en",
+      "date": "2021-10-10",
+      "by": "aksommerville",
+      "title": "tinyarcade-jumprope",
+      "locator": "README, overview and TinyArcade hardware",
+      "supports": "Two people or two fingers. USB launch replaces the menu. Date of the release commit.",
+      "passages": [
+        "card",
+        "3.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://learn.tinycircuits.com/Kits/Tiny-Arcade-All-Games/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "All the games!",
+      "locator": "Jumprope and Radical Racing: Rivalry Refueled",
+      "supports": "Catalogue credits, downloads, dates of 10 October 2021 and 28 October 2019. Jumprope button entries are imprecise, so the actual input code is used.",
+      "passages": [
+        "card",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://tinycircuits.com/blogs/news/153764999-tiny-arcade-launch-on-kickstarter",
+      "type": "primary",
+      "language": "en",
+      "date": "2015-11-17",
+      "by": "Ken Burns / TinyCircuits",
+      "title": "Tiny Arcade Launch on Kickstarter!",
+      "locator": "Overview and Kickstarter",
+      "supports": "Fundraising for a bulk OLED order, pushbuttons, stick, supplied stickers, acrylic, wood and printed shells.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://laughingsquid.com/tiny-arcade-a-mini-retro-playable-game-cabinet-that-fits-in-the-palm-of-your-hand/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2015-11-18",
+      "by": "Justin Page / Laughing Squid",
+      "title": "Tiny Arcade, A Mini Retro Playable Game Cabinet That Fits in the Palm of Your Hand",
+      "locator": "Opening paragraph",
+      "supports": "Name, place, team and fundraising, contemporary coverage.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://tinycircuits.com/blogs/news/153780167-tiny-arcade-update",
+      "type": "primary",
+      "language": "en",
+      "date": "2016-03-15",
+      "by": "Ken Burns / TinyCircuits",
+      "title": "Tiny Arcade Update",
+      "locator": "Software, TinyScreen+ and Flex Board Status",
+      "supports": "Developer units already out, about 1,200 boards made in Akron. Joystick stock above 100 and supplier delay linked by Burns to Chinese New Year. Parts on flex.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://tinyarcade.backerkit.com/hosted_preorders/project_updates",
+      "type": "primary",
+      "language": "en",
+      "date": "2016-05-19",
+      "by": "Ken Burns / TinyCircuits",
+      "title": "Shipping in Progress / Updates",
+      "locator": "19 May dispatch report, Acrylic / Wood breaking, MicroSD Card Not Found and Sound. Also 17 August, Shipping Notes",
+      "supports": "Initial hundreds, mostly US DIY. Parts cracking, planned numbers and test fitting, replacements, firmware fix, sound test and shipping exceptions.",
+      "passages": [
+        "facts",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://learn.tinycircuits.com/Kits/Tiny-Arcade-DIY-Kit-KICKSTARTER_Tutorial/",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "Tiny Arcade Assembly Instructions (Kickstarter Version)",
+      "locator": "Overview, Assembly, steps 4, 6, 10, 14 and Gameplay",
+      "supports": "Tapered tabs, original numbered parts including 12, TinyScreen+ and game selection.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://tinycircuits.com/products/tinyscreenplus",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "TinyScreen+",
+      "locator": "Features and technical details",
+      "supports": "Processor model ATSAMD21G18A and 96 × 64 OLED panel.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://fabacademy.org/2024/labs/charlotte/students/richard-shan/lessons/prefab/arcade/",
+      "type": "primary",
+      "language": "en",
+      "date": "2024",
+      "by": "Richard Shan / Fab Academy Charlotte",
+      "title": "Tiny Arcade",
+      "locator": "Assembly and Adding Games",
+      "supports": "Different contemporary kit with screws, stickers, three built-in games, second computer needed for card slot and result in menu. Cohort year.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://learn.tinycircuits.com/Help/Load-Games-and-Video-to-SD-Tutorial/",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "Loading Tiny Arcade Games and Videos to an SD Card",
+      "locator": "Loading Games onto an SD Card and Loading Games Directly",
+      "supports": "Game folders on removable storage, boot menu and different USB development procedure.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/NK0d3R/radical_racing_rivalry_refueled/blob/4a7a5f583c1ce835e4f751cf49b6b3a71a94ba31/README.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-10-28",
+      "by": "NK0d3R / Skull on a Stick",
+      "title": "Radical Racing: Rivalry Refueled v1.0.0",
+      "locator": "Synopsis, Tiny Arcade exclusive features, Time Attack, Duel and Controls",
+      "supports": "Arduboy origins, car lights, 2 km, separate clutch, easy shift and red indicator. Consequence of early release.",
+      "passages": [
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "A date of 2016 reflects the first regular crowdfunding shipments. Developer sets went out earlier. Backer reports are known via the maker’s dispatch, not direct customer quotes. The maker’s account, not the dates of the targets, is used for fulfilment. The August report excludes a few premium orders and missing responses.",
+    "Current user account and original manual describe different revisions. The 2023 Make article refers to MicroCade despite its title and was excluded. The stick/button game controls are those of the individual downloadable homebrew releases. They are not a list of factory titles or an assertion of current Archive distribution."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

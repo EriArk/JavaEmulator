@@ -4977,47 +4977,541 @@
       "image": "design-concepts/platform-stickers/blackberry.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://files.customersaas.com/files/Manual/BlackBerry_9700_Bold_User_manual.pdf#page=313",
         "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000062/pr102109.htm",
-        "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000021/pr040109.htm"
+        "https://www.linkedin.com/posts/aliasaria_22-years-ago-i-was-goofing-around-on-my-spare-activity-7254888059643572225-lg-q",
+        "https://builders.mozilla.org/profile/ali-asaria/",
+        "https://www.washingtonpost.com/archive/lifestyle/magazine/2005/11/27/another-brick-in-the-wall/2758812f-28ac-4d0d-9985-ee25a90fd4a4/",
+        "https://www.brickbreakerguide.com/brick-breaker-high-score/",
+        "https://device.report/m/a27e96fdbc4f8b0d015ed657ff0e1c27720d27ebee4dde683e72429395eef4b2.pdf#page=9",
+        "https://www.sec.gov/Archives/edgar/data/1070235/000107023509000021/pr040109.htm",
+        "https://www.gamedeveloper.com/programming/developing-video-games-for-blackberry",
+        "https://mobilesyrup.com/2009/11/13/bell-blackberry-bold-9700-unboxed-video/",
+        "https://techcrunch.com/2009/11/09/review-blackberry-bold-9700/"
       ],
       "specs": {
-        "display": "480 × 360",
-        "input": "QWERTY + trackpad"
+        "display": "480 × 360 px",
+        "input": "QWERTY + trackpad",
+        "processor": "624 MHz",
+        "package": ".cod"
       },
       "copy": {
         "en": {
-          "headline": "The gaming side of BlackBerry",
-          "article": "Research In Motion's BlackBerry became a symbol of mobile email and business communication. Behind that sober exterior, however, lay a distinct world of entertainment. RIM's Java platform and COD format gave developers a way to create games for the characteristic keyboards and navigation controls of BlackBerry handsets. BlackBerry App World arrived in 2009, bringing software discovery onto the device. As the classic operating system receded, this unusual chapter of mobile gaming was overshadowed by better-known platforms."
+          "headline": "Fifty bounces before the wall moves",
+          "article": "In BrickBreaker on the BlackBerry Bold 9700, even a perfect defence could bring the wall closer. Once the ball had hit the paddle, a brick or the top of the board fifty times in one level, the rules changed. Every return off the paddle moved the bricks down one row. That little optical pad above the keyboard suddenly had a lot of work to do."
         },
         "ru": {
-          "headline": "Игровая сторона BlackBerry",
-          "article": "BlackBerry канадской компании Research In Motion стала символом мобильной почты и делового общения. Однако за строгим обликом этих аппаратов скрывался и самостоятельный мир развлечений. Собственная Java-платформа RIM и формат COD позволяли создавать игры, рассчитанные на характерные клавиатуры и средства навигации BlackBerry. В 2009 году появился магазин BlackBerry App World. С уходом классической системы этот необычный пласт мобильного гейминга остался в тени гораздо более известных платформ."
+          "headline": "Пятьдесят отскоков до первого сдвига стены",
+          "article": "В BrickBreaker на BlackBerry Bold 9700 стена могла подступить вплотную даже к игроку, который отбивал все мячи. Как только за один уровень набиралось пятьдесят ударов о ракетку, кирпичи или верхнюю границу поля, правила менялись. Теперь после каждого удара ракеткой кирпичи опускались на ряд. Тут и начиналась настоящая работа для маленькой сенсорной площадки над клавиатурой."
         },
         "es": {
-          "headline": "Los juegos de BlackBerry",
-          "article": "El BlackBerry de Research In Motion se convirtió en un símbolo del correo electrónico móvil y la comunicación empresarial. Sin embargo, detrás de ese exterior sobrio se esconde un mundo distinto de entretenimiento. La plataforma Java de RIM y el formato COD brindaron a los desarrolladores una forma de crear juegos para los teclados y controles de navegación característicos de los teléfonos BlackBerry. BlackBerry App World llegó en 2009, incorporando el descubrimiento de software al dispositivo. A medida que el sistema operativo clásico retrocedió, este capítulo inusual de los juegos móviles fue eclipsado por plataformas más conocidas."
+          "headline": "Cincuenta rebotes antes de que se mueva el muro",
+          "article": "En BrickBreaker para el BlackBerry Bold 9700, el muro podía acercarse incluso con una defensa impecable. En cuanto la pelota acumulaba cincuenta golpes contra la pala, los ladrillos o el techo en el mismo nivel, cambiaban las reglas. A partir de ahí, cada devolución con la pala hacía bajar los ladrillos una fila. El pequeño panel óptico situado encima del teclado tenía mucho trabajo por delante."
         },
         "pt-BR": {
-          "headline": "O lado dos jogos do BlackBerry",
-          "article": "O BlackBerry da Research In Motion tornou-se um símbolo do e-mail móvel e da comunicação empresarial. Por trás desse exterior sóbrio, porém, havia um mundo distinto de entretenimento. A plataforma Java e o formato COD da RIM deram aos desenvolvedores uma maneira de criar jogos para os teclados e controles de navegação característicos dos aparelhos BlackBerry. O BlackBerry App World chegou em 2009, trazendo a descoberta de software para o dispositivo. À medida que o sistema operacional clássico retrocedia, este capítulo incomum dos jogos móveis foi ofuscado por plataformas mais conhecidas."
+          "headline": "Cinquenta batidas até o muro se mover",
+          "article": "Em BrickBreaker no BlackBerry Bold 9700, o muro podia se aproximar mesmo com uma defesa perfeita. Quando a bola completava cinquenta batidas na raquete, nos tijolos ou no teto na mesma fase, as regras mudavam. A partir daí, a cada rebatida da raquete os tijolos desciam uma fileira. O pequeno sensor óptico acima do teclado passava a ter muito trabalho."
         },
         "de": {
-          "headline": "Die Spielewelt des BlackBerry",
-          "article": "Der BlackBerry von Research In Motion wurde zum Symbol für mobile E-Mail und Geschäftskommunikation. Hinter diesem nüchternen Äußeren verbirgt sich jedoch eine eigene Welt der Unterhaltung. Die Java-Plattform und das COD-Format von RIM gaben Entwicklern die Möglichkeit, Spiele für die charakteristischen Tastaturen und Navigationssteuerungen von BlackBerry-Handys zu erstellen. BlackBerry App World kam 2009 auf den Markt und brachte die Softwareerkennung auf das Gerät. Mit dem Verschwinden des klassischen Betriebssystems wurde dieses ungewöhnliche Kapitel des mobilen Gamings von bekannteren Plattformen überschattet."
+          "headline": "Fünfzig Treffer, dann rückt die Wand vor",
+          "article": "In BrickBreaker auf dem BlackBerry Bold 9700 konnte die Mauer selbst bei fehlerfreier Abwehr näher kommen. Sobald der Ball in einem Level insgesamt fünfzigmal den Schläger, einen Ziegel oder den oberen Spielfeldrand berührt hatte, änderten sich die Regeln. Mit jedem Rückschlag rückten die Ziegel nun eine Reihe nach unten. Für das kleine optische Touchpad über der Tastatur gab es plötzlich viel zu tun."
         },
         "fr": {
-          "headline": "BlackBerry côté jeux",
-          "article": "Le BlackBerry de Research In Motion est devenu un symbole du courrier électronique mobile et de la communication professionnelle. Mais derrière cet extérieur sobre se cache un monde de divertissement distinct. La plate-forme Java et le format COD de RIM ont permis aux développeurs de créer des jeux pour les claviers et les commandes de navigation caractéristiques des combinés BlackBerry. BlackBerry App World est arrivé en 2009, apportant la découverte de logiciels sur l'appareil. À mesure que le système d’exploitation classique reculait, ce chapitre inhabituel du jeu mobile a été éclipsé par des plateformes plus connues."
+          "headline": "Cinquante rebonds avant que le mur avance",
+          "article": "Dans BrickBreaker sur le BlackBerry Bold 9700, même une défense parfaite pouvait laisser le mur se rapprocher. Dès que la balle avait cumulé cinquante chocs contre la raquette, les briques ou le plafond au cours d’un niveau, la règle changeait. Chaque renvoi de la raquette faisait alors descendre les briques d’un rang. Le petit pavé optique au-dessus du clavier avait soudain fort à faire."
         },
         "ja": {
-          "headline": "ゲーム機としてのBlackBerry",
-          "article": "Research In Motion の BlackBerry は、モバイル電子メールとビジネス コミュニケーションの象徴となりました。しかし、その地味な外観の裏側には、独特のエンターテイメントの世界が隠されていました。 RIM の Java プラットフォームと COD 形式により、開発者は BlackBerry ハンドセットの特徴的なキーボードとナビゲーション コントロール用のゲームを作成する方法が得られました。 BlackBerry App World は 2009 年に登場し、デバイスにソフトウェアの検出をもたらしました。古典的なオペレーティング システムが後退するにつれて、モバイル ゲームのこの異例の章は、よく知られたプラットフォームの影に隠れてしまいました。"
+          "headline": "50回弾むと壁が動く",
+          "article": "BlackBerry Bold 9700の『BrickBreaker』では、一度も打ち損じていないのに壁が迫ってくることがある。一つのステージでボールがパドル、ブロック、上の壁に当たった回数が合計50回に達すると、ルールが変わるのだ。そこからはパドルで打ち返すたびにブロックが一段下がる。キーボードの上の小さな光学式パッドが急に忙しくなる。"
         },
         "zh-CN": {
-          "headline": "黑莓也能玩游戏",
-          "article": "Research In Motion 的黑莓手机曾是移动邮件和商务通信的象征。严肃的外表下，其实也藏着独特的娱乐天地。开发者借助 RIM 的 Java 平台和 COD 格式，为黑莓特有的键盘和导航装置设计游戏。2009 年问世的 BlackBerry App World 让用户可以直接在手机上发现软件。随着经典黑莓系统淡出，这段游戏史也逐渐被更知名的平台盖过。"
+          "headline": "弹够五十次，砖墙就往下移",
+          "article": "在黑莓 Bold 9700 的《BrickBreaker》里，就算一个球都没漏，砖墙也会步步逼近。同一关里，球碰到挡板、砖块或场地上边界的次数合计达到五十次，规则就变了。此后，挡板每把球弹回去一次，砖块就往下移一行。键盘上方那小小的光学触控板一下子就忙起来了。"
         }
-      }
+      },
+      "sourceLabels": [
+        "CustomerSaas · BlackBerry Bold 9700 Smartphone. Version 5.0 User Guide · 2010",
+        "US SEC · RIM Introduces the New BlackBerry Bold 9700 Smartphone · 2009-10-21",
+        "LinkedIn · Recollections of making Brickbreaker at BlackBerry",
+        "Mozilla Builders · Ali Asaria",
+        "The Washington Post Magazine · Another Brick in the Wall · 2005-11-27",
+        "BrickBreaker Guide · All-Time BrickBreaker High Score · 2010-02-22",
+        "device.report · BlackBerry Java Development Environment Version 4.0. BlackBerry Application Developer Guide · 2004-11-26",
+        "US SEC · RIM Launches BlackBerry App World · 2009-04-01",
+        "Game Developer · Developing Video Games for BlackBerry · 2010-01-01",
+        "MobileSyrup · Bell BlackBerry Bold 9700 unboxed (Video) · 2009-11-13",
+        "TechCrunch · Review: BlackBerry Bold 9700 · 2009-11-09"
+      ],
+      "sourceTopics": {
+        "en": [
+          "BrickBreaker on the Bold 9700",
+          "RIM presents the Bold 9700",
+          "Asaria on calculating a bounce",
+          "The creator of BrickBreaker",
+          "Laskas at level six",
+          "Pierre’s unofficial leaderboard",
+          "Java applications in COD files",
+          "App World opens in three countries",
+          "Harty on adapting games",
+          "Bell’s hockey highlights",
+          "Trying the optical trackpad"
+        ],
+        "ru": [
+          "BrickBreaker на Bold 9700",
+          "RIM представляет Bold 9700",
+          "Асария о расчёте отскока",
+          "Автор BrickBreaker",
+          "Ласкас на шестом уровне",
+          "Неофициальная таблица Пьера",
+          "Java-приложения в файлах COD",
+          "Открытие App World в трёх странах",
+          "Харти об адаптации игр",
+          "Хоккейная подборка от Bell",
+          "Первые впечатления от трекпада"
+        ],
+        "es": [
+          "BrickBreaker en el Bold 9700",
+          "RIM presenta el Bold 9700",
+          "Asaria explica el rebote",
+          "El creador de BrickBreaker",
+          "Laskas en el nivel seis",
+          "La clasificación extraoficial de Pierre",
+          "Aplicaciones Java en archivos COD",
+          "App World abre en tres países",
+          "Harty explica la adaptación de juegos",
+          "El hockey que regalaba Bell",
+          "La prueba del panel óptico"
+        ],
+        "pt-BR": [
+          "BrickBreaker no Bold 9700",
+          "A RIM apresenta o Bold 9700",
+          "Asaria explica o cálculo do rebote",
+          "O criador de BrickBreaker",
+          "Laskas na sexta fase",
+          "O placar não oficial de Pierre",
+          "Aplicativos Java em arquivos COD",
+          "App World abre em três países",
+          "Harty fala da adaptação de jogos",
+          "Os destaques de hóquei da Bell",
+          "O teste do painel óptico"
+        ],
+        "fr": [
+          "BrickBreaker sur le Bold 9700",
+          "RIM présente le Bold 9700",
+          "Asaria et le calcul du rebond",
+          "Le créateur de BrickBreaker",
+          "Laskas au niveau six",
+          "Le classement officieux de Pierre",
+          "Applications Java et fichiers COD",
+          "App World ouvre dans trois pays",
+          "Harty et l’adaptation des jeux",
+          "Les temps forts du hockey chez Bell",
+          "Essai du pavé optique"
+        ],
+        "de": [
+          "BrickBreaker auf dem Bold 9700",
+          "RIM stellt das Bold 9700 vor",
+          "Asaria über die Berechnung des Abpralls",
+          "Der Entwickler von BrickBreaker",
+          "Laskas in Level sechs",
+          "Pierres inoffizielle Rangliste",
+          "Java-Anwendungen in COD-Dateien",
+          "App World startet in drei Ländern",
+          "Harty über die Anpassung von Spielen",
+          "Bells Eishockey-Höhepunkte",
+          "Das optische Touchpad im Test"
+        ],
+        "ja": [
+          "Bold 9700のBrickBreaker",
+          "RIMのBold 9700発表",
+          "アサリアが語る反射の計算",
+          "BrickBreakerの作者",
+          "ラスカスのステージ6",
+          "ピエールの非公式ランキング",
+          "JavaアプリとCODファイル",
+          "3か国で開店したApp World",
+          "ハーティが語るゲーム移植",
+          "ベルのアイスホッケー名場面集",
+          "光学式パッドの使用感"
+        ],
+        "zh-CN": [
+          "Bold 9700 上的 BrickBreaker",
+          "RIM 发布 Bold 9700",
+          "阿萨里亚谈反弹计算",
+          "BrickBreaker 的作者",
+          "拉斯卡斯的第六关",
+          "皮埃尔的非官方排行榜",
+          "COD 文件中的 Java 应用",
+          "App World 在三国上线",
+          "哈蒂谈移植游戏",
+          "Bell 附送的冰球集锦",
+          "试用光学触控板"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          1,
+          2,
+          7,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              3
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Which way should the ball go?",
+              "paragraphs": [
+                "Ali Asaria wrote an early version of BrickBreaker in his spare time at Research In Motion. The game was written in C. Asaria remembers that the black-and-white pictures for the loading screen took up half the space in the finished program.",
+                "The hardest part was the bounce. Between one frame and the next, the ball could end up deep inside a brick. Asaria used its previous position to work out where it had crossed the edge. A corner made the decision harder still. Was it an exposed corner or part of a solid wall?"
+              ]
+            },
+            "ru": {
+              "heading": "Куда отскочит мяч",
+              "paragraphs": [
+                "Одну из первых версий BrickBreaker написал в свободное от работы время сотрудник Research In Motion Али Асария. Игру он делал на языке C. По воспоминаниям Асарии, чёрно-белые картинки для заставки при загрузке заняли половину места в готовой программе.",
+                "Труднее всего оказалось рассчитать отскок. За время между двумя кадрами мяч мог оказаться глубоко внутри кирпича. Асария брал предыдущие координаты мяча и выяснял, где тот пересёк границу. Особенно трудно было с попаданием в угол. Одно дело, когда угол выдаётся наружу, другое — когда он часть сплошной стены."
+              ]
+            },
+            "es": {
+              "heading": "¿Por dónde saldrá la pelota?",
+              "paragraphs": [
+                "Ali Asaria escribió una de las primeras versiones de BrickBreaker en sus ratos libres cuando trabajaba en Research In Motion. Programó el juego en C. Según recuerda, las imágenes en blanco y negro de la pantalla de carga ocupaban la mitad del espacio del programa terminado.",
+                "Lo más difícil fue calcular el rebote. De un fotograma al siguiente, la pelota podía quedar hundida en un ladrillo. Asaria se valía de la posición anterior para averiguar por dónde había cruzado el borde. Una esquina complicaba aún más la decisión. ¿Sobresalía o formaba parte de un muro continuo?"
+              ]
+            },
+            "pt-BR": {
+              "heading": "Para onde vai a bola?",
+              "paragraphs": [
+                "Ali Asaria escreveu uma das primeiras versões de BrickBreaker nas horas vagas, quando trabalhava na Research In Motion. Programou o jogo em C. Segundo ele, as imagens em preto e branco da tela de carregamento ocupavam metade do espaço do programa pronto.",
+                "A parte mais difícil era calcular o rebote. De um quadro para o outro, a bola podia acabar bem dentro de um tijolo. Asaria usava a posição anterior da bola para descobrir por onde ela tinha passado. Quando acertava uma quina, a decisão ficava ainda mais difícil. A quina ficava exposta ou fazia parte de um muro contínuo?"
+              ]
+            },
+            "fr": {
+              "heading": "Où repartira la balle ?",
+              "paragraphs": [
+                "Ali Asaria a écrit l’une des premières versions de BrickBreaker sur son temps libre, alors qu’il travaillait chez Research In Motion. Il a programmé le jeu en C. Dans son souvenir, les images en noir et blanc de l’écran de chargement occupaient la moitié de la place dans le programme terminé.",
+                "Le plus difficile était de calculer le rebond. D’une image à l’autre, la balle pouvait se retrouver en plein milieu d’une brique. Asaria utilisait sa position précédente pour déterminer par où elle était entrée. Lorsqu’elle touchait un coin, la décision se compliquait encore. Était-ce un angle saillant ou le coin d’une brique au milieu d’un mur plein ?"
+              ]
+            },
+            "de": {
+              "heading": "Wohin springt der Ball?",
+              "paragraphs": [
+                "Ali Asaria schrieb eine frühe Fassung von BrickBreaker in seiner Freizeit, als er bei Research In Motion arbeitete. Er programmierte das Spiel in C. Die Schwarzweißbilder für den Ladebildschirm belegten nach seiner Erinnerung die Hälfte des Speicherplatzes im fertigen Programm.",
+                "Am schwierigsten war es, den Abprall zu berechnen. Von einem Bild zum nächsten konnte der Ball schon tief in einem Ziegel stecken. Anhand seiner vorherigen Position bestimmte Asaria, wo er die Kante überquert hatte. Noch kniffliger war ein Treffer auf eine Ecke. Stand die Ecke frei oder gehörte sie zu einer geschlossenen Wand?"
+              ]
+            },
+            "ja": {
+              "heading": "ボールはどちらに跳ね返る？",
+              "paragraphs": [
+                "アリ・アサリアはリサーチ・イン・モーションに勤めていた頃、余暇を使って初期の『BrickBreaker』を作った。使ったのはC言語。完成したプログラムの容量の半分を、読み込み画面用の白黒画像が占めていたと振り返っている。",
+                "一番難しかったのは、ボールの跳ね返りを計算することだった。画面が次のコマに進んだときには、ボールがブロックに深くめり込んでいることがある。アサリアは直前の位置からどの辺を通ってきたかを求めた。角に当たるとさらに難しい。そこは突き出した角なのか、それとも隙間なく並ぶ壁の一部なのか。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "球该往哪边弹？",
+              "paragraphs": [
+                "阿里·阿萨里亚在 Research In Motion 工作时，利用业余时间用 C 语言写出了早期的《BrickBreaker》。他回忆，程序编译好以后，光是加载画面用的几张黑白图片，就占去了一半空间。",
+                "最难算的是反弹方向。从一帧画面到下一帧，球可能已经钻到砖块里面去了。阿萨里亚要根据球上一帧的位置，判断它是从哪条边穿过去的。碰到角就更难决定了。这个角是露在外面的，还是整面砖墙的一部分？"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A second phone for the photograph",
+              "paragraphs": [
+                "In 2005 writer Jeanne Marie Laskas was stuck on level six. Her brother-in-law had scored 10,800 to her 4,630.",
+                "Later BlackBerrys offered a command called Send High Score. Pierre, who ran the BrickBreaker Guide, kept a separate table for readers. For a six- or seven-figure score, he suggested borrowing a friend’s phone to take a picture of the screen."
+              ]
+            },
+            "ru": {
+              "heading": "Второй телефон для фотографии",
+              "paragraphs": [
+                "В 2005 году американская журналистка Джин Мари Ласкас застряла на шестом уровне. У неё было 4630 очков, а у мужа сестры — 10 800.",
+                "На более поздних BlackBerry в меню игры была команда Send High Score, «Отправить рекорд». А Пьер, автор сайта BrickBreaker Guide, завёл для читателей отдельную таблицу. Тем, кто набрал шести- или семизначное число очков, он советовал одолжить у друга телефон и сфотографировать свой экран."
+              ]
+            },
+            "es": {
+              "heading": "Otro teléfono para la foto",
+              "paragraphs": [
+                "En 2005 la escritora Jeanne Marie Laskas seguía atascada en el nivel seis. Su cuñado había conseguido 10.800 puntos y ella 4630.",
+                "Modelos posteriores de BlackBerry ofrecían la opción Send High Score, «Enviar récord». Pierre, autor de la web BrickBreaker Guide, llevaba otra clasificación para sus lectores. A quienes conseguían una puntuación de seis o siete cifras les aconsejaba pedirle el móvil a un amigo para fotografiar la pantalla."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um segundo celular para tirar a foto",
+              "paragraphs": [
+                "Em 2005 a escritora Jeanne Marie Laskas não conseguia passar da sexta fase. O cunhado dela tinha feito 10.800 pontos e ela, 4.630.",
+                "Modelos posteriores do BlackBerry ofereciam a opção Send High Score, para enviar o recorde. Pierre, autor do site BrickBreaker Guide, mantinha uma tabela à parte para os leitores. Para registrar uma pontuação de seis ou sete dígitos, ele sugeria pedir o celular de um amigo emprestado e tirar uma foto da tela."
+              ]
+            },
+            "fr": {
+              "heading": "Un deuxième téléphone pour la photo",
+              "paragraphs": [
+                "En 2005, la journaliste Jeanne Marie Laskas restait bloquée au sixième niveau. Son beau-frère avait marqué 10 800 points, elle 4 630.",
+                "Des modèles ultérieurs de BlackBerry proposaient la commande Send High Score pour envoyer son record. Pierre, l’auteur du site BrickBreaker Guide, tenait un classement à part pour ses lecteurs. Pour un score à six ou sept chiffres, il suggérait d’emprunter le téléphone d’un ami et de photographier l’écran."
+              ]
+            },
+            "de": {
+              "heading": "Ein zweites Handy fürs Foto",
+              "paragraphs": [
+                "2005 kam die Journalistin Jeanne Marie Laskas über Level sechs nicht hinaus. Ihr Schwager hatte 10.800 Punkte, sie 4.630.",
+                "Auf späteren BlackBerrys gab es den Befehl Send High Score zum Einsenden des eigenen Rekords. Pierre, der Betreiber der Website BrickBreaker Guide, führte eine eigene Rangliste für seine Leser. Bei einer sechs- oder siebenstelligen Punktzahl empfahl er, sich das Handy eines Freundes zu leihen und den Bildschirm zu fotografieren."
+              ]
+            },
+            "ja": {
+              "heading": "撮影用にもう一台",
+              "paragraphs": [
+                "2005年、作家のジーン・マリー・ラスカスはステージ6で足踏みしていた。姉妹のクレアの夫が10,800点を出したのに対し、彼女は4,630点だった。",
+                "後のBlackBerryには得点を送信する「Send High Score」という項目があった。攻略サイト「BrickBreaker Guide」を運営していたピエールは、読者向けのランキングも別に作った。6桁、7桁の得点が出たら、友達の携帯を借りて画面を撮影してはどうかと勧めていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "再借部手机拍张照",
+              "paragraphs": [
+                "2005年，作家珍妮·玛丽·拉斯卡斯卡在了第六关。她得了4630分，她的姐妹克莱尔的丈夫却拿到了10800分。",
+                "后来的黑莓手机上有个 Send High Score 选项，可以上传自己的最高分。经营 BrickBreaker Guide 攻略网站的皮埃尔另给读者设了一张排行榜。他建议，打出六位数或七位数的分数时，可以借朋友的手机给屏幕拍张照。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              8
+            ],
+            [
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Six shapes of BlackBerry",
+              "paragraphs": [
+                "By 2004 Research In Motion had a Java development kit that produced application files ending in .cod. In April 2009 BlackBerry App World opened in Canada, the US and the UK. It showed a catalogue tailored to the phone. Players could look at screenshots and star ratings and recommend games to friends by message.",
+                "Eric Harty was about to release his second BlackBerry game when he counted six distinct shapes of handset to consider. Screens and software versions differed. The Storm had a touchscreen. In some games Harty recognised earlier Java phone titles at a glance. The fonts and menus gave them away."
+              ]
+            },
+            "ru": {
+              "heading": "Шесть разных форм корпуса",
+              "paragraphs": [
+                "В 2004 году у Research In Motion уже был набор инструментов для разработчиков на Java. Приложение для телефона собиралось в файл с расширением .cod. В апреле 2009 года в Канаде, США и Великобритании открылся магазин BlackBerry App World. Каталог подбирался под модель телефона. Можно было посмотреть снимки экрана, оценки в звёздах и посоветовать игру другу в сообщении.",
+                "Готовясь выпустить свою вторую игру для BlackBerry, Эрик Харти насчитал шесть разных форм корпуса, которые стоило учитывать. Различались размеры экранов и версии системы. У модели Storm экран был сенсорным. Среди игр Харти с первого взгляда узнавал старые Java-игры с других телефонов. Их выдавали шрифты и меню."
+              ]
+            },
+            "es": {
+              "heading": "Seis formas de BlackBerry",
+              "paragraphs": [
+                "En 2004 Research In Motion ya tenía un kit de desarrollo en Java que generaba archivos de aplicación con la extensión .cod. En abril de 2009 se inauguró BlackBerry App World en Canadá, Estados Unidos y el Reino Unido. La tienda mostraba un catálogo adaptado al modelo. Se podían ver capturas de pantalla y valoraciones por estrellas y recomendar juegos a los amigos por mensaje.",
+                "A punto de publicar su segundo juego para BlackBerry, Eric Harty contó seis formatos distintos de teléfono que había que tener en cuenta. Variaban las pantallas y las versiones del sistema. El Storm tenía pantalla táctil. Harty reconocía de un vistazo algunos juegos antiguos en Java de otros móviles. Los delataban las letras y los menús."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Seis formatos de BlackBerry",
+              "paragraphs": [
+                "Em 2004 a Research In Motion já tinha um kit de desenvolvimento em Java que gerava arquivos de aplicativos com extensão .cod. Em abril de 2009 a BlackBerry App World abriu no Canadá, nos Estados Unidos e no Reino Unido. A loja mostrava um catálogo adaptado ao modelo do celular. Dava para ver capturas de tela e avaliações em estrelas e recomendar jogos aos amigos por mensagem.",
+                "Prestes a lançar seu segundo jogo para BlackBerry, Eric Harty contou seis formatos diferentes de aparelho a considerar. As telas e as versões do sistema variavam. O Storm tinha tela de toque. Harty reconhecia de cara certos jogos antigos em Java vindos de outros celulares. As fontes e os menus entregavam a origem."
+              ]
+            },
+            "fr": {
+              "heading": "Six formes de BlackBerry",
+              "paragraphs": [
+                "En 2004, Research In Motion disposait déjà d’un kit de développement Java qui produisait des fichiers d’application portant l’extension .cod. En avril 2009, BlackBerry App World ouvrait au Canada, aux États-Unis et au Royaume-Uni. La boutique affichait un catalogue adapté au modèle. On pouvait consulter des captures d’écran, lire les notes en étoiles et recommander des jeux à des amis par message.",
+                "Au moment de sortir son deuxième jeu sur BlackBerry, Eric Harty comptait six formats de téléphone à prendre en compte. Les écrans et les versions du système variaient. Le Storm avait un écran tactile. Harty reconnaissait au premier coup d’œil certains jeux Java venus d’autres téléphones. Les polices de caractères et les menus les trahissaient."
+              ]
+            },
+            "de": {
+              "heading": "Sechs verschiedene Gehäuseformen",
+              "paragraphs": [
+                "2004 hatte Research In Motion bereits ein Java-Entwicklungspaket, das Anwendungsdateien mit der Endung .cod erzeugte. Im April 2009 eröffnete die BlackBerry App World in Kanada, den USA und Großbritannien. Der Shop zeigte einen zum Gerät passenden Katalog. Man konnte Bildschirmfotos und Sternebewertungen ansehen und Freunden per Nachricht Spiele empfehlen.",
+                "Kurz vor der Veröffentlichung seines zweiten BlackBerry-Spiels zählte Eric Harty sechs verschiedene Geräteformen, die er berücksichtigen musste. Bildschirme und Systemversionen unterschieden sich. Das Storm hatte einen Touchscreen. Manche älteren Java-Spiele von anderen Handys erkannte Harty auf Anhieb wieder. Die Schriftarten und Menüs verrieten sie."
+              ]
+            },
+            "ja": {
+              "heading": "形の違う6種類のBlackBerry",
+              "paragraphs": [
+                "2004年にはすでにリサーチ・イン・モーションのJava開発キットで拡張子が.codのアプリファイルを作れた。2009年4月、カナダ、米国、英国でBlackBerry App Worldが開店。機種に合ったカタログが表示され、ゲーム画面や星の数で示す評価を見たり、友人にメッセージでゲームを勧めたりできた。",
+                "エリック・ハーティがBlackBerry向けゲームの2作目を発表しようとしていた頃、考慮すべき本体の形だけで6種類あったという。画面やOSのバージョンにも違いがあった。Stormはタッチパネル式だ。ほかの携帯から移植された古いJavaゲームの中には、フォントやメニューでひと目でそれとわかるものもあった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "六种外形的黑莓手机",
+              "paragraphs": [
+                "到2004年，Research In Motion 已经有了一套 Java 开发工具，能生成扩展名为 .cod 的应用文件。2009年4月，黑莓应用商店 BlackBerry App World 在加拿大、美国和英国上线。商店按手机型号显示目录。玩家可以看游戏截图和星级评分，还能发消息给朋友推荐游戏。",
+                "埃里克·哈蒂准备发布自己的第二款黑莓游戏时，算了一下，光是需要考虑的机身外形就有六种。屏幕和系统版本也不一样。Storm 用的是触摸屏。有些游戏从别的手机上移植过来，哈蒂一眼就看出是旧版 Java 游戏，字体和菜单露了底。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              2,
+              10,
+              11
+            ],
+            [
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Hockey in the box",
+              "paragraphs": [
+                "In October 2009 Research In Motion introduced the Bold 9700. Between its 480 × 360 screen and its rows of letter keys, an optical pad replaced the rolling ball of earlier models. The TechCrunch reviewer found the pad smoother and more precise.",
+                "In Canada, Bell charged C$229.95 with a three-year contract or C$599.95 without one. Ian Hardy found a bonus in the box. A 2 GB memory card held highlights of the previous NHL season, including a selection of the ten best goals and ten best saves."
+              ]
+            },
+            "ru": {
+              "heading": "Хоккей в коробке",
+              "paragraphs": [
+                "В октябре 2009 года Research In Motion представила Bold 9700. Между экраном на 480 × 360 точек и рядами буквенных клавиш вместо шарика, который крутили пальцем на прежних моделях, появилась оптическая сенсорная площадка. Обозревателю TechCrunch новое управление показалось более плавным и точным.",
+                "В Канаде оператор Bell просил за телефон 229,95 канадского доллара с контрактом на три года и 599,95 без контракта. В коробке Иэн Харди обнаружил подарок. На карте памяти объёмом 2 ГБ были записаны лучшие моменты минувшего сезона НХЛ, в том числе десятка лучших голов и десятка лучших спасений ворот."
+              ]
+            },
+            "es": {
+              "heading": "Hockey en la caja",
+              "paragraphs": [
+                "En octubre de 2009 Research In Motion presentó el Bold 9700. Entre su pantalla de 480 × 360 píxeles y las filas de teclas con letras, un panel óptico sustituyó a la bolita que se hacía rodar en los modelos anteriores. Al crítico de TechCrunch le pareció más suave y preciso.",
+                "En Canadá, la operadora Bell cobraba 229,95 dólares canadienses con contrato de tres años o 599,95 sin contrato. Ian Hardy encontró un regalo en la caja. Una tarjeta de memoria de 2 GB traía los mejores momentos de la temporada anterior de la NHL, incluidos los diez mejores goles y las diez mejores paradas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Hóquei na caixa",
+              "paragraphs": [
+                "Em outubro de 2009 a Research In Motion apresentou o Bold 9700. Entre a tela de 480 × 360 pixels e as fileiras de teclas com letras, um painel óptico substituiu a bolinha que se girava nos modelos anteriores. O responsável pela análise do TechCrunch achou o novo controle mais suave e preciso.",
+                "No Canadá a operadora Bell cobrava 229,95 dólares canadenses com contrato de três anos ou 599,95 sem contrato. Ian Hardy encontrou um presente na caixa. Um cartão de memória de 2 GB trazia os melhores momentos da temporada anterior da NHL, com os dez melhores gols e as dez melhores defesas."
+              ]
+            },
+            "fr": {
+              "heading": "Du hockey dans la boîte",
+              "paragraphs": [
+                "En octobre 2009, Research In Motion a présenté le Bold 9700. Entre son écran de 480 × 360 pixels et les rangées de touches alphabétiques, un pavé optique remplaçait la petite boule des modèles précédents. Le journaliste de TechCrunch a trouvé la commande plus fluide et plus précise.",
+                "Au Canada, Bell demandait 229,95 dollars canadiens avec un contrat de trois ans ou 599,95 sans contrat. Ian Hardy a trouvé un cadeau dans la boîte. Une carte mémoire de 2 Go contenait les temps forts de la saison précédente de la LNH, dont les dix plus beaux buts et les dix plus beaux arrêts."
+              ]
+            },
+            "de": {
+              "heading": "Eishockey im Karton",
+              "paragraphs": [
+                "Im Oktober 2009 stellte Research In Motion das Bold 9700 vor. Zwischen dem Display mit 480 × 360 Pixeln und den Buchstabenreihen der Tastatur ersetzte ein optisches Touchpad die kleine Rollkugel früherer Modelle. Der Tester von TechCrunch fand die Steuerung damit flüssiger und präziser.",
+                "In Kanada verlangte Bell mit Dreijahresvertrag 229,95 kanadische Dollar, ohne Vertrag 599,95. Ian Hardy entdeckte eine Zugabe im Karton. Auf einer 2-GB-Speicherkarte waren Höhepunkte der vergangenen NHL-Saison zu sehen, darunter die zehn schönsten Tore und die zehn besten Paraden."
+              ]
+            },
+            "ja": {
+              "heading": "箱の中にアイスホッケー",
+              "paragraphs": [
+                "リサーチ・イン・モーションは2009年10月、Bold 9700を発表した。480×360画素の画面とアルファベットが並ぶキーボードの間には、従来の指で転がすボールに代わり、光学式パッドが収まった。TechCrunchのレビュアーは操作がより滑らかで正確になったと感じた。",
+                "カナダのベルでの価格は3年契約で229.95カナダドル、契約なしで599.95カナダドルだった。イアン・ハーディは箱の中におまけを見つけた。2GBのメモリーカードに、ゴールとセーブの名場面各10本を含む前シーズンのNHLのハイライトが入っていたのだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "盒子里的冰球比赛",
+              "paragraphs": [
+                "2009年10月，Research In Motion 发布了 Bold 9700。在480 × 360像素的屏幕和几排字母键之间，光学触控板取代了过去用手指拨动的轨迹球。TechCrunch 的评测者觉得新操作更流畅、更精准。",
+                "在加拿大运营商 Bell，签三年合约的价格是229.95加元，单买手机则要599.95加元。伊恩·哈迪在盒子里发现了一份赠品。2 GB 存储卡上录着上一赛季北美职业冰球联赛的精彩片段，包括十佳进球和十佳扑救。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One space bar, three jobs",
+              "paragraphs": [
+                "In BrickBreaker, sliding a finger across the pad moved the paddle. Players could change its speed and turn on acceleration. Catch the right falling capsule and the paddle could hold the ball. Press the space bar to let it go.",
+                "After picking up a laser or a gun, that same key fired the weapon. The Bold’s manual gave a hit with the ball ten points. A laser hit earned five. Shooting a brick with the gun was worth fifty."
+              ]
+            },
+            "ru": {
+              "heading": "Три роли пробела",
+              "paragraphs": [
+                "Чтобы сдвинуть ракетку в BrickBreaker, надо было провести пальцем по сенсорной площадке. В настройках можно было выбрать скорость ракетки и включить ускорение. Если подхватить нужную капсулу, выпавшую из кирпича, ракетка могла удержать мяч. Чтобы отпустить его, нажимали пробел.",
+                "А стоило подобрать лазер или пистолет, как пробел превращался в спусковой крючок. В инструкции к Bold за удар мячом по кирпичу полагалось десять очков. За попадание лазером — пять. Выстрел из пистолета по кирпичу приносил все пятьдесят."
+              ]
+            },
+            "es": {
+              "heading": "Tres usos para la barra espaciadora",
+              "paragraphs": [
+                "En BrickBreaker se movía la pala deslizando un dedo sobre el panel. Se podía cambiar la velocidad y activar la aceleración. Si se recogía la cápsula adecuada al caer de un ladrillo, la pala podía retener la pelota. Para soltarla bastaba con pulsar la barra espaciadora.",
+                "Al recoger un láser o una pistola, esa misma tecla servía para disparar. El manual del Bold concedía diez puntos por golpear un ladrillo con la pelota. Acertar con el láser daba cinco. Un disparo de pistola en el ladrillo valía cincuenta."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Três funções para a barra de espaço",
+              "paragraphs": [
+                "Em BrickBreaker, para mover a raquete era só deslizar o dedo pelo painel. Dava para mudar a velocidade da raquete e ativar a aceleração. Ao pegar a cápsula certa que caía de um tijolo, a raquete ganhava a capacidade de segurar a bola. A barra de espaço soltava a bola.",
+                "Depois de pegar um laser ou uma pistola, a mesma tecla disparava a arma. Segundo o manual do Bold, acertar um tijolo com a bola rendia dez pontos. Com o laser, cinco. Um tiro de pistola no tijolo valia cinquenta."
+              ]
+            },
+            "fr": {
+              "heading": "Trois rôles pour la barre d’espace",
+              "paragraphs": [
+                "Dans BrickBreaker, on déplaçait la raquette en faisant glisser le doigt sur le pavé. On pouvait régler sa vitesse et activer l’accélération. En attrapant la bonne capsule tombée d’une brique, la raquette pouvait retenir la balle. Une pression sur la barre d’espace la libérait.",
+                "Après avoir récupéré un laser ou un pistolet, on tirait avec cette même touche. Dans le manuel du Bold, toucher une brique avec la balle rapportait dix points. Avec le laser, on en gagnait cinq. Un coup de pistolet dans la brique en valait cinquante."
+              ]
+            },
+            "de": {
+              "heading": "Drei Aufgaben für die Leertaste",
+              "paragraphs": [
+                "In BrickBreaker bewegte man den Schläger mit dem Finger auf dem Touchpad. In den Einstellungen ließ sich das Tempo ändern und die Beschleunigung einschalten. Fing man die richtige Kapsel auf, die aus einem Ziegel fiel, konnte der Schläger den Ball festhalten. Die Leertaste gab ihn wieder frei.",
+                "Hatte man einen Laser oder eine Pistole eingesammelt, wurde dieselbe Taste zum Abzug. Laut Handbuch des Bold brachte ein Treffer mit dem Ball zehn Punkte. Mit dem Laser waren es fünf. Ein Pistolenschuss auf den Ziegel zählte fünfzig Punkte."
+              ]
+            },
+            "ja": {
+              "heading": "スペースキーの三つの役目",
+              "paragraphs": [
+                "『BrickBreaker』ではパッドを指でなぞってパドルを動かした。速さを調節したり、加速を有効にしたりできた。ブロックから落ちてくるカプセルの中には、取るとパドルでボールを受け止められるものがある。スペースキーを押すとボールが離れた。",
+                "レーザーや銃を手に入れると、同じキーが発射ボタンになった。Boldの取扱説明書によれば、ブロックにボールを当てると10点、レーザーなら5点。銃で撃ち抜くと50点もらえた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "空格键的三种用途",
+              "paragraphs": [
+                "在《BrickBreaker》里，手指在触控板上一滑，挡板就跟着移动。玩家可以调节挡板速度，还能开启加速。砖块里掉下的胶囊中有一种能让挡板把球接住。按一下空格键，球就飞出去了。",
+                "捡到激光器或手枪后，空格键又成了扳机。按 Bold 说明书里的计分规则，用球打中砖块得十分，激光打中得五分，手枪打中能拿五十分。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "pmb887x",
@@ -7961,48 +8455,508 @@
       "image": "design-concepts/platform-stickers/bb10.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://github.com/blackberry/BB10-WebWorks-Framework",
-        "https://github.com/blackberry/BB10-WebWorks-Samples",
-        "https://www.ixbt.com/mobile/blackberry-z10.shtml"
+        "https://www.pocketgamer.biz/devs-on-bb10-blackberry-now-serious-competition-for-iphone-says-paw-print-games/",
+        "https://www.sec.gov/Archives/edgar/data/1070235/000107023513000017/pr013013.htm",
+        "https://www.sec.gov/Archives/edgar/data/1070235/000119312513132586/d468052dex11.htm",
+        "https://www.sec.gov/Archives/edgar/data/1070235/000107023512000097/pr121112.htm",
+        "https://mobilesyrup.com/2013/02/05/blackberry-10-software-review-video/",
+        "https://www.pocketgamer.com/previews/blackberry-z10-first-impressions/",
+        "https://www.ixbt.com/mobile/blackberry-z10.shtml",
+        "https://mobilesyrup.com/2013/01/30/blackberry-z10-hardware-review-video/"
       ],
       "specs": {
-        "display": "768 × 1280",
-        "input": "Touch"
+        "display": "768 × 1280 px",
+        "software": "BlackBerry 10",
+        "input": "Touchscreen"
       },
       "copy": {
         "ru": {
-          "headline": "BlackBerry без клавиатуры",
-          "article": "В 2013 году BlackBerry выпустила Z10 с новой системой на основе QNX и сенсорным интерфейсом с жестами вместо привычной физической клавиатуры. На нём появились Asphalt 7 и N.O.V.A. 3 — игры, совсем не похожие на небольшие Java-программы прежних аппаратов. Разработчики могли создавать приложения специально для BlackBerry 10, а сама система также предлагала среду совместимости с Android. Для марки, которую многие связывали прежде всего с деловой перепиской, это был резкий поворот."
+          "headline": "Аплодисменты за опечатку",
+          "article": "Разработчику игр Энтони Уайту запомнился момент на презентации BlackBerry 10 в январе 2013 года, когда зал зааплодировал. Новая клавиатура разобрала длинную фразу, набранную с ошибками и без пробелов. Сама клавиатура была нарисована на экране. В тот день BlackBerry представила два телефона. У Q10 сохранились настоящие клавиши, а у Z10 их место занял экран."
         },
         "en": {
-          "headline": "BlackBerry without the keyboard",
-          "article": "The BlackBerry Z10 arrived in 2013 with a new QNX-based operating system and a gesture-driven touchscreen instead of the company's familiar physical keyboard. Its catalogue included titles such as Asphalt 7 and N.O.V.A. 3, which showed how far BlackBerry gaming had moved beyond the small Java applications of earlier models. Developers could target BlackBerry 10 directly, and the system also offered an Android compatibility environment. For a brand associated with business email, it was a dramatic change of direction."
+          "headline": "Applause for a typing mistake",
+          "article": "Game developer Antony White remembered a moment at the BlackBerry 10 launch in January 2013 when the audience broke into applause. The new keyboard had made sense of a long, misspelled sentence typed without spaces. It was a keyboard made of pixels. BlackBerry announced two phones that day. The Q10 kept a physical keyboard and the Z10 used that space for a larger screen."
         },
         "es": {
-          "headline": "Una BlackBerry sin teclado",
-          "article": "El BlackBerry Z10 llegó en 2013 con un nuevo sistema operativo basado en QNX y una pantalla táctil controlada por gestos en lugar del conocido teclado físico de la compañía. Su catálogo incluía títulos como Asphalt 7 y N.O.V.A. 3, que mostraban hasta qué punto los juegos de BlackBerry habían ido más allá de las pequeñas aplicaciones Java de los modelos anteriores. Los desarrolladores podían apuntar directamente a BlackBerry 10, y el sistema también ofrecía un entorno de compatibilidad con Android. Para una marca asociada con el correo electrónico empresarial, fue un cambio dramático de dirección."
+          "headline": "Aplausos por una errata",
+          "article": "El desarrollador de juegos Antony White recordaba el momento en que el público rompió a aplaudir durante la presentación de BlackBerry 10 en enero de 2013. El nuevo teclado había descifrado una frase larga, mal escrita y sin espacios. Era un teclado hecho de píxeles. BlackBerry presentó dos teléfonos aquel día. El Q10 conservó las teclas físicas y el Z10 cedió ese espacio a la pantalla."
         },
         "pt-BR": {
-          "headline": "Um BlackBerry sem teclado",
-          "article": "O BlackBerry Z10 chegou em 2013 com um novo sistema operacional baseado em QNX e uma tela sensível ao toque controlada por gestos em vez do teclado físico familiar da empresa. Seu catálogo incluía títulos como Asphalt 7 e N.O.V.A. 3, que mostrou o quanto os jogos da BlackBerry haviam avançado além dos pequenos aplicativos Java dos modelos anteriores. Os desenvolvedores podiam direcionar o BlackBerry 10 diretamente, e o sistema também oferecia um ambiente de compatibilidade com o Android. Para uma marca associada ao e-mail empresarial, foi uma mudança dramática de direção."
+          "headline": "Aplausos por um erro de digitação",
+          "article": "O desenvolvedor de jogos Antony White se lembrava de um momento do lançamento do BlackBerry 10 em janeiro de 2013 em que a plateia caiu em aplausos. O novo teclado tinha decifrado uma frase longa, com erros e sem espaços. Era um teclado feito de pixels. Naquele dia a BlackBerry apresentou dois aparelhos. O Q10 manteve o teclado físico e o Z10 cedeu o espaço das teclas à tela."
         },
         "fr": {
-          "headline": "Un BlackBerry sans clavier",
-          "article": "Le BlackBerry Z10 est arrivé en 2013 avec un nouveau système d'exploitation basé sur QNX et un écran tactile gestuel au lieu du clavier physique familier de l'entreprise. Son catalogue comprenait des titres tels que Asphalt 7 et N.O.V.A. 3, ce qui montrait à quel point le gaming BlackBerry avait dépassé les petites applications Java des modèles précédents. Les développeurs pouvaient cibler directement BlackBerry 10, et le système offrait également un environnement de compatibilité Android. Pour une marque associée à la messagerie professionnelle, c'était un changement de direction spectaculaire."
+          "headline": "Des applaudissements pour une faute de frappe",
+          "article": "Le développeur de jeux Antony White se rappelle le moment où la salle a applaudi lors du lancement de BlackBerry 10 en janvier 2013. Le nouveau clavier venait de déchiffrer une longue phrase truffée de fautes et tapée sans espaces. C’était un clavier fait de pixels. BlackBerry présentait deux téléphones ce jour-là. Le Q10 conservait ses touches physiques. Sur le Z10, l’écran prenait leur place."
         },
         "de": {
-          "headline": "Ein BlackBerry ohne Tastatur",
-          "article": "Das BlackBerry Z10 kam 2013 mit einem neuen QNX-basierten Betriebssystem und einem gestgesteuerten Touchscreen anstelle der gewohnten physischen Tastatur des Unternehmens auf den Markt. Sein Katalog enthielt Titel wie Asphalt 7 und N.O.V.A. 3, die zeigten, wie weit BlackBerry Gaming über die kleinen Java-Anwendungen früherer Modelle hinausgegangen war. Entwickler konnten direkt auf BlackBerry 10 abzielen, und das System bot auch eine Android-kompatible Umgebung. Für eine Marke, die mit geschäftlichen E-Mails verbunden ist, war dies ein dramatischer Richtungswechsel."
+          "headline": "Applaus für einen Tippfehler",
+          "article": "Spieleentwickler Antony White erinnerte sich an einen Moment bei der Vorstellung von BlackBerry 10 im Januar 2013, als das Publikum applaudierte. Die neue Tastatur hatte einen langen, fehlerhaften Satz ohne Leerzeichen entziffert. Es war eine Tastatur aus Pixeln. BlackBerry stellte an diesem Tag zwei Telefone vor. Das Q10 behielt die physischen Tasten, beim Z10 bekam das Display den Platz."
         },
         "ja": {
-          "headline": "キーボードのないBlackBerry",
-          "article": "2013年に登場したBlackBerry Z10は、QNXベースの新しいオペレーティングシステムと、従来の物理キーボードに代わるジェスチャー駆動タッチスクリーンを搭載し、Asphalt 7やN.O.V.A. 3などのタイトルがカタログに含まれており、BlackBerryゲームが以前のモデルの小さなJavaアプリケーションを超えたことを示している。開発者はBlackBerry 10を直接ターゲットにすることができ、システムはAndroid互換環境も提供している。ビジネスメールに関連するブランドにとって、これは劇的な方向転換であった。"
+          "headline": "打ち間違いに拍手",
+          "article": "ゲーム開発者のアントニー・ホワイトは、2013年1月のBlackBerry 10発表会で会場から拍手が起きた瞬間を覚えていた。新しいキーボードが、スペースを入れずにつづりも間違えて打った長い文を読み解いたのだ。キーは画面上のピクセルでできている。この日発表された2機種のうち、Q10には物理キーが残り、Z10ではその場所まで画面が広がった。"
         },
         "zh-CN": {
-          "headline": "没有键盘的 BlackBerry",
-          "article": "2013年,BlackBerry Z10推出了基于QNX的新操作系统和手势驱动触摸屏,取代了公司熟悉的物理键盘。 其产品目录包括Asphalt 7和N.O.V.A. 3等游戏,显示了BlackBerry游戏已经超越了早期型号的小型Java应用程序。 开发者可以直接针对BlackBerry 10,系统还提供了Android兼容环境。 对于一个与商业电子邮件相关的品牌来说,这是一个巨大的方向转变。"
+          "headline": "为打错字鼓掌",
+          "article": "游戏开发者安东尼·怀特记得，2013年1月的黑莓10发布会上，台下有一刻响起了掌声。新键盘刚刚认出了一长句拼错好几个词、连空格都没打的话。这副键盘由屏幕上的像素组成。黑莓当天发布了两部手机，Q10 保留实体键盘，Z10 把那块地方也让给了屏幕。"
         }
-      }
+      },
+      "sourceLabels": [
+        "PocketGamer.biz · Devs on BB10: BlackBerry now ‘serious competition’ for iPhone, says Paw Print Games · 2013-02-01",
+        "US SEC · BlackBerry 10 Platform Launches on Two New Smartphones · 2013-01-30",
+        "US SEC · Annual Information Form for the fiscal year ended March 2, 2013 · 2013-03-28",
+        "US SEC · BlackBerry 10 SDK Toolkit Goes “Gold” · 2012-12-11",
+        "MobileSyrup · BlackBerry 10 Software Review · 2013-02-06",
+        "Pocket Gamer · BlackBerry Z10 First Impressions · 2013-01-30",
+        "iXBT.com · Обзор и тестирование смартфона BlackBerry Z10 · 2013-03-11",
+        "MobileSyrup · BlackBerry Z10 Review · 2013-01-30"
+      ],
+      "sourceTopics": {
+        "en": [
+          "White on porting games from PlayBook",
+          "Two phones at launch",
+          "The QNX connection",
+          "Tools for developers in December",
+          "Bader tests gestures and Android apps",
+          "N.O.V.A. 3 on a big screen",
+          "The Asphalt 7 battery test",
+          "The Z10’s screen and back cover"
+        ],
+        "ru": [
+          "Уайт о переносе игр с PlayBook",
+          "Два телефона на презентации",
+          "Связь с QNX",
+          "Декабрьский выпуск инструментов разработки",
+          "Бейдер проверяет жесты и приложения Android",
+          "N.O.V.A. 3 на большом экране",
+          "Проверка батареи в Asphalt 7",
+          "Экран и крышка Z10"
+        ],
+        "es": [
+          "White y la adaptación de juegos de PlayBook",
+          "Dos teléfonos en la presentación",
+          "El vínculo con QNX",
+          "Herramientas de desarrollo en diciembre",
+          "Bader prueba gestos y aplicaciones de Android",
+          "N.O.V.A. 3 en pantalla grande",
+          "La prueba de batería con Asphalt 7",
+          "Pantalla y tapa trasera del Z10"
+        ],
+        "pt-BR": [
+          "White fala da adaptação dos jogos do PlayBook",
+          "Dois celulares no lançamento",
+          "A ligação com a QNX",
+          "Ferramentas de desenvolvimento em dezembro",
+          "Bader testa gestos e aplicativos de Android",
+          "N.O.V.A. 3 na tela grande",
+          "Teste de bateria com Asphalt 7",
+          "Tela e tampa traseira do Z10"
+        ],
+        "fr": [
+          "White et le portage des jeux de la PlayBook",
+          "Deux téléphones au lancement",
+          "Le lien avec QNX",
+          "Les outils de développement de décembre",
+          "Bader teste les gestes et les applis Android",
+          "N.O.V.A. 3 sur grand écran",
+          "Test d’autonomie avec Asphalt 7",
+          "Écran et coque arrière du Z10"
+        ],
+        "de": [
+          "White über die Portierung vom PlayBook",
+          "Zwei Telefone zur Premiere",
+          "Die Verbindung zu QNX",
+          "Entwicklungswerkzeuge im Dezember",
+          "Bader testet Gesten und Android-Apps",
+          "N.O.V.A. 3 auf dem großen Bildschirm",
+          "Akkutest mit Asphalt 7",
+          "Display und Rückdeckel des Z10"
+        ],
+        "ja": [
+          "ホワイトが語るPlayBookからの移植",
+          "発表された2機種",
+          "QNXとの関係",
+          "12月の開発ツール",
+          "ベイダーのジェスチャーとAndroidアプリのテスト",
+          "大画面でのN.O.V.A. 3",
+          "アスファルト7で電池をテスト",
+          "Z10の画面と背面カバー"
+        ],
+        "zh-CN": [
+          "怀特谈从 PlayBook 移植游戏",
+          "同时发布的两款手机",
+          "与 QNX 的关系",
+          "十二月发布的开发工具",
+          "贝德测试手势和安卓应用",
+          "大屏幕演示 N.O.V.A. 3",
+          "用《狂野飙车7》测试续航",
+          "Z10 的屏幕和后盖"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          2,
+          3,
+          8
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The tablet came first",
+              "paragraphs": [
+                "BlackBerry 10 shared its QNX foundations with the PlayBook tablet. In December 2012, before either phone went on sale, developers got tools for writing applications in C and C++, building them with web technology or adapting Android software.",
+                "At the British studio Paw Print Games, the tablet had already done much of the work for the phone. According to co-founder Antony White, it took his team about a day to get their game engine running on the PlayBook. Another day went into adding leaderboards and achievements with a service called Scoreloop."
+              ]
+            },
+            "ru": {
+              "heading": "Сначала был планшет",
+              "paragraphs": [
+                "В основе новой операционной системы BlackBerry 10 лежали технологии QNX, уже знакомые разработчикам по планшету PlayBook. В декабре 2012 года, ещё до начала продаж обоих телефонов, компания выпустила инструменты для создания приложений на языках C и C++. Можно было также использовать веб-технологии или переносить программы с Android.",
+                "Британской студии Paw Print Games пригодилась работа, которую она уже проделала для планшета. По словам одного из основателей студии Энтони Уайта, на то, чтобы запустить свой игровой движок на PlayBook, команде хватило примерно дня. Ещё день заняло подключение таблиц рекордов и достижений через службу Scoreloop."
+              ]
+            },
+            "es": {
+              "heading": "Primero fue la tableta",
+              "paragraphs": [
+                "BlackBerry 10 compartía con la tableta PlayBook la tecnología de base de QNX. En diciembre de 2012, antes de que saliera a la venta ninguno de los dos teléfonos, los desarrolladores recibieron herramientas para escribir aplicaciones en C y C++, crearlas con tecnologías web o adaptar programas de Android.",
+                "En el estudio británico Paw Print Games, el trabajo realizado para la tableta allanó el camino al teléfono. Según su cofundador Antony White, el equipo tardó alrededor de un día en poner en marcha su motor de juegos en la PlayBook. Otro día les llevó añadir las clasificaciones y los logros con un servicio llamado Scoreloop."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Primeiro veio o tablet",
+              "paragraphs": [
+                "O BlackBerry 10 compartilhava com o tablet PlayBook a tecnologia de base da QNX. Em dezembro de 2012, antes de os dois celulares chegarem às lojas, os desenvolvedores receberam ferramentas para escrever aplicativos em C e C++, usar tecnologias da web ou adaptar programas de Android.",
+                "No estúdio britânico Paw Print Games, o trabalho com o tablet já tinha adiantado boa parte do serviço. Segundo o cofundador Antony White, a equipe levou cerca de um dia para colocar o motor dos jogos em funcionamento no PlayBook. Foi mais um dia para acrescentar os placares e as conquistas com um serviço chamado Scoreloop."
+              ]
+            },
+            "fr": {
+              "heading": "La tablette d’abord",
+              "paragraphs": [
+                "BlackBerry 10 reposait sur les mêmes technologies de QNX que la tablette PlayBook. En décembre 2012, avant la commercialisation des deux téléphones, les développeurs ont reçu des outils pour écrire des applications en C et C++, en créer avec les technologies du Web ou adapter des logiciels Android.",
+                "Au studio britannique Paw Print Games, le travail réalisé sur la tablette avait déjà bien préparé le terrain. Selon le cofondateur Antony White, l’équipe a mis environ une journée à faire tourner son moteur de jeu sur la PlayBook. Il lui en a fallu une de plus pour ajouter classements et trophées avec le service Scoreloop."
+              ]
+            },
+            "de": {
+              "heading": "Das Tablet kam zuerst",
+              "paragraphs": [
+                "BlackBerry 10 und das PlayBook-Tablet hatten eine gemeinsame technische Grundlage von QNX. Im Dezember 2012, noch vor dem Verkaufsstart der beiden Telefone, bekamen die Entwickler Werkzeuge, mit denen sie Anwendungen in C und C++ schreiben, mit Webtechniken erstellen oder von Android übertragen konnten.",
+                "Beim britischen Studio Paw Print Games kam dem Telefon die Vorarbeit für das Tablet zugute. Mitgründer Antony White zufolge brauchte sein Team etwa einen Tag, um seine Spiele-Engine auf dem PlayBook zum Laufen zu bringen. Einen weiteren Tag kostete es, über den Dienst Scoreloop Ranglisten und Spielerfolge einzubinden."
+              ]
+            },
+            "ja": {
+              "heading": "先にあったのはタブレット",
+              "paragraphs": [
+                "BlackBerry 10は、タブレットのPlayBookと同じくQNXの技術を土台にしていた。どちらの携帯もまだ発売されていない2012年12月に、開発者にはCやC++でアプリを書くためのツールが届いた。ウェブ技術を使って作ったり、Androidから移植したりする道も用意された。",
+                "英国のスタジオ、Paw Print Gamesでは、タブレット用の作業が携帯への移植にも役立った。共同創業者のアントニー・ホワイトによれば、自社のゲームエンジンをPlayBookで動かすのにかかったのは約1日。Scoreloopというサービスを使ってランキングと実績機能を組み込むのにもう1日かかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "先有平板电脑",
+              "paragraphs": [
+                "黑莓10和平板电脑 PlayBook 的操作系统都以 QNX 的技术为基础。2012年12月，两部手机都还没开卖，开发者已经拿到了工具，可以用 C 和 C++ 写应用，也能用网页技术开发，或是从安卓移植程序。",
+                "英国工作室 Paw Print Games 为平板做的工作，到了手机上就派上了用场。据联合创始人安东尼·怀特介绍，团队花了大约一天让自家的游戏引擎在 PlayBook 上跑起来，又花了一天接入 Scoreloop 服务，加入排行榜和成就功能。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What was in the shop?",
+              "paragraphs": [
+                "For the phone, the team built the games again with the BlackBerry 10 tools and included artwork for a screen 1,280 pixels wide in landscape. The games were ready to run.",
+                "BlackBerry counted 70,000 applications in its shop at launch. A customer could hardly tell which used the system’s built-in support for Android apps. Canadian reviewer Daniel Bader found examples of both approaches from one broadcaster. CBC had its news and radio apps made for BlackBerry 10, while its music app came from Android."
+              ]
+            },
+            "ru": {
+              "heading": "Что лежало на прилавке",
+              "paragraphs": [
+                "Для телефона команда заново собрала игры с помощью инструментов BlackBerry 10 и добавила графику под экран шириной 1280 точек в горизонтальном положении. После этого игры уже можно было запускать.",
+                "К выходу BlackBerry 10 компания насчитала в магазине 70 тысяч приложений. Покупателю было трудно понять, какие из них используют встроенную в систему поддержку программ для Android. Канадский обозреватель Дэниэл Бейдер нашёл оба подхода у одной телерадиокомпании. Для новостей и радиопередач CBC заказала приложения под BlackBerry 10, а вот музыкальное приложение перенесла с Android."
+              ]
+            },
+            "es": {
+              "heading": "¿Qué había en la tienda?",
+              "paragraphs": [
+                "Para el teléfono volvieron a compilar los juegos con las herramientas de BlackBerry 10 e incluyeron gráficos para una pantalla de 1280 píxeles de ancho en horizontal. Con eso ya podían ejecutarlos.",
+                "En el lanzamiento, BlackBerry contaba 70.000 aplicaciones en su tienda. Al cliente le costaba distinguir cuáles utilizaban la compatibilidad con aplicaciones Android que ofrecía el sistema. El crítico canadiense Daniel Bader encontró ejemplos de las dos opciones en la misma cadena. CBC tenía aplicaciones de noticias y radio hechas para BlackBerry 10 y una de música traída de Android."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que havia na loja?",
+              "paragraphs": [
+                "Para o celular, a equipe compilou os jogos novamente com as ferramentas do BlackBerry 10 e incluiu imagens para uma tela de 1.280 pixels de largura na horizontal. Os jogos já podiam rodar.",
+                "No lançamento a BlackBerry contava 70 mil aplicativos na loja. Para o cliente, era difícil saber quais usavam o suporte a aplicativos Android embutido no sistema. O jornalista canadense Daniel Bader encontrou as duas soluções na mesma emissora. A CBC tinha aplicativos de notícias e rádio feitos para o BlackBerry 10, enquanto o de música veio do Android."
+              ]
+            },
+            "fr": {
+              "heading": "Qu’y avait-il en boutique ?",
+              "paragraphs": [
+                "Pour le téléphone, l’équipe a recompilé les jeux avec les outils de BlackBerry 10, en y joignant les graphismes pour un écran de 1 280 pixels de large en mode paysage. Les jeux étaient prêts à tourner.",
+                "À la sortie de BlackBerry 10, le constructeur comptait 70 000 applications en boutique. Le client distinguait difficilement celles qui passaient par l’environnement Android intégré au système. Le journaliste canadien Daniel Bader a trouvé les deux approches chez un même diffuseur. Les applications d’information et de radio de CBC avaient été conçues pour BlackBerry 10, tandis que son application musicale venait d’Android."
+              ]
+            },
+            "de": {
+              "heading": "Was gab es im Shop?",
+              "paragraphs": [
+                "Für das Telefon kompilierte das Team die Spiele mit den Werkzeugen von BlackBerry 10 neu und packte die Grafik für ein im Querformat 1.280 Pixel breites Display dazu. Damit liefen die Spiele.",
+                "Zum Start zählte BlackBerry 70.000 Anwendungen im Shop. Für Kunden war kaum zu erkennen, welche die eingebaute Laufzeitumgebung für Android-Apps nutzten. Der kanadische Tester Daniel Bader fand beide Ansätze beim selben Sender. Die Nachrichten- und Radio-Apps von CBC waren eigens für BlackBerry 10 entwickelt worden, die Musik-App stammte von Android."
+              ]
+            },
+            "ja": {
+              "heading": "店には何が並んだか",
+              "paragraphs": [
+                "携帯用にはBlackBerry 10の開発ツールでゲームをコンパイルし直し、横向きで幅1,280画素の画面用に画像を用意して同梱した。それでゲームが動いたという。",
+                "新機種発表時にブラックベリーがストアに数えたアプリは7万本。どのアプリが内蔵のAndroid実行環境を使っているか、買う側には見分けにくかった。カナダのレビュアー、ダニエル・ベイダーは同じ放送局のアプリに両方の例を見つけた。CBCのニュースとラジオのアプリはBlackBerry 10用に作られ、音楽アプリはAndroidからの移植だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "商店里有什么？",
+              "paragraphs": [
+                "轮到手机，团队用黑莓10的开发工具重新编译游戏，再把适合横屏宽度1280像素的图像素材一起打包，游戏就能运行了。",
+                "黑莓在发布时统计，商店里已有七万款应用。哪些借助系统内置的安卓运行环境，顾客很难分辨。加拿大评测人丹尼尔·贝德在同一家广播公司的应用中找到了两种做法。CBC 的新闻和广播应用为黑莓10专门开发，音乐应用则从安卓移植而来。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Racing on a small screen",
+              "paragraphs": [
+                "At the launch, Pocket Gamer’s Jonathan Morris saw a test version of the racing game Asphalt 7. For the science fiction shooter N.O.V.A. 3, the phone sent the picture to a large display through its HDMI port.",
+                "In March, the Russian magazine iXBT reported on installing both games on a Z10. Sergei Uvarov and Alexei Kudryavtsev found that both played without trouble. They also tried a longer run to see what a race would cost in battery power."
+              ]
+            },
+            "ru": {
+              "heading": "Гонки на маленьком экране",
+              "paragraphs": [
+                "На презентации Джонатан Моррис из Pocket Gamer увидел пробную сборку автогонок Asphalt 7. А для показа фантастического боевика N.O.V.A. 3 телефон подключили к большому экрану. Изображение шло через разъём HDMI.",
+                "В марте в российском издании iXBT вышел обзор Z10. Сергей Уваров и Алексей Кудрявцев установили на телефон обе игры. По их наблюдениям, с обеими аппарат справлялся без проблем. Тогда авторы решили проверить, на сколько хватит батареи, если гонка затянется."
+              ]
+            },
+            "es": {
+              "heading": "Carreras en una pantalla pequeña",
+              "paragraphs": [
+                "En la presentación, Jonathan Morris, de Pocket Gamer, vio una versión de prueba del juego de carreras Asphalt 7. Para mostrar el juego de disparos de ciencia ficción N.O.V.A. 3 conectaron el teléfono a una pantalla grande por el puerto HDMI.",
+                "En marzo, la revista rusa iXBT contó cómo había instalado los dos juegos en un Z10. Serguéi Uvárov y Alekséi Kudriávtsev comprobaron que ambos funcionaban sin problemas. También hicieron una prueba más larga para ver cuánta batería consumía una carrera."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Corridas na tela pequena",
+              "paragraphs": [
+                "Na apresentação, Jonathan Morris, do Pocket Gamer, viu uma versão de teste do jogo de corrida Asphalt 7. Para mostrar o jogo de tiro e ficção científica N.O.V.A. 3, ligaram o celular a uma tela grande pela saída HDMI.",
+                "Em março, a revista russa iXBT relatou a instalação dos dois jogos num Z10. Serguei Uvarov e Alexei Kudriavtsev constataram que ambos rodavam sem problemas. Também fizeram um teste mais longo para ver quanta bateria uma corrida consumiria."
+              ]
+            },
+            "fr": {
+              "heading": "Des courses sur petit écran",
+              "paragraphs": [
+                "Lors de la présentation, Jonathan Morris de Pocket Gamer a vu une version d’essai du jeu de course Asphalt 7. Pour la démonstration du jeu de tir de science-fiction N.O.V.A. 3, le téléphone transmettait l’image à un grand écran par sa sortie HDMI.",
+                "En mars, le magazine russe iXBT a rendu compte de l’installation des deux jeux sur un Z10. Sergueï Ouvarov et Alexeï Koudriavtsev les ont vus fonctionner sans difficulté. Ils ont aussi prolongé l’essai pour savoir ce qu’une course coûtait à la batterie."
+              ]
+            },
+            "de": {
+              "heading": "Rennen auf dem kleinen Bildschirm",
+              "paragraphs": [
+                "Bei der Vorstellung sah Jonathan Morris von Pocket Gamer eine Testversion des Rennspiels Asphalt 7. Für die Vorführung des Science-Fiction-Shooters N.O.V.A. 3 übertrug das Telefon das Bild über seinen HDMI-Anschluss auf einen großen Bildschirm.",
+                "Im März berichtete das russische Magazin iXBT von der Installation beider Spiele auf einem Z10. Sergei Uwarow und Alexei Kudrjawzew stellten fest, dass beide problemlos liefen. Sie ließen das Rennen auch länger laufen, um zu sehen, wie lange der Akku durchhielt."
+              ]
+            },
+            "ja": {
+              "heading": "小さな画面でレース",
+              "paragraphs": [
+                "発表会で『Pocket Gamer』のジョナサン・モリスが目にしたのは、レースゲーム『アスファルト7』のベータ版だ。SFシューティング『N.O.V.A. 3』の実演では、携帯のHDMI端子から大型ディスプレイに映像を送っていた。",
+                "3月にはロシアの媒体『iXBT』が、Z10に両方のゲームを入れて試した結果を掲載した。セルゲイ・ウバロフとアレクセイ・クドリャフツェフの報告では、どちらも問題なく遊べた。さらにレースを続けて、電池がどれだけもつかも調べた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "小屏幕上开赛车",
+              "paragraphs": [
+                "在发布会现场，Pocket Gamer 的乔纳森·莫里斯看到了赛车游戏《狂野飙车7》的测试版。演示科幻射击游戏《N.O.V.A. 3》时，手机通过 HDMI 接口把画面传到了大屏幕上。",
+                "三月，俄罗斯科技媒体 iXBT 报道了在 Z10 上安装这两款游戏的体验。谢尔盖·乌瓦罗夫和阿列克谢·库德里亚夫采夫发现，两款游戏都能顺利运行。他们还让赛车游戏多跑了一阵，想看看电池能撑多久。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A glance from the bottom edge",
+              "paragraphs": [
+                "From inside an application, sliding a finger up from the bottom edge gave a glimpse of notifications. Turn right without lifting the finger and the BlackBerry Hub came into view, with messages from different accounts in one place.",
+                "On the keyboard, sliding left erased the last word. A quick downward swipe opened the symbols. Bader found himself quite happy to write long emails on a BlackBerry that had lost its rows of letter keys."
+              ]
+            },
+            "ru": {
+              "heading": "Взгляд от нижнего края",
+              "paragraphs": [
+                "Прямо из открытого приложения можно было одним движением заглянуть в уведомления. Для этого вели пальцем от нижнего края экрана вверх. Повернёшь вправо, не отрывая пальца, и откроется BlackBerry Hub, где собраны сообщения из разных учётных записей.",
+                "На клавиатуре движение влево стирало последнее слово. Быстрый взмах вниз открывал набор символов. Бейдеру оказалось на удивление удобно писать длинные письма на BlackBerry, лишившемся привычных рядов буквенных клавиш."
+              ]
+            },
+            "es": {
+              "heading": "Un vistazo desde el borde inferior",
+              "paragraphs": [
+                "Desde cualquier aplicación, al deslizar un dedo hacia arriba desde el borde inferior de la pantalla se podían consultar las notificaciones. Si el dedo giraba a la derecha sin despegarse, se abría BlackBerry Hub con los mensajes de distintas cuentas reunidos en un solo lugar.",
+                "En el teclado, un deslizamiento hacia la izquierda borraba la última palabra. Un gesto rápido hacia abajo abría los símbolos. Bader descubrió que le resultaba muy cómodo escribir correos largos en una BlackBerry que había perdido las filas de teclas con letras."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma espiada pela borda de baixo",
+              "paragraphs": [
+                "Com um aplicativo aberto, bastava deslizar o dedo para cima a partir da borda inferior da tela para espiar as notificações. Virando à direita sem tirar o dedo, abria-se o BlackBerry Hub, que reunia as mensagens de várias contas.",
+                "No teclado, deslizar para a esquerda apagava a última palavra. Um gesto rápido para baixo abria os símbolos. Bader descobriu que se sentia bem à vontade para escrever e-mails longos num BlackBerry que tinha perdido as fileiras de teclas com letras."
+              ]
+            },
+            "fr": {
+              "heading": "Un coup d’œil depuis le bas de l’écran",
+              "paragraphs": [
+                "Dans une application, on pouvait jeter un coup d’œil aux notifications en faisant glisser le doigt vers le haut depuis le bord inférieur de l’écran. En bifurquant vers la droite sans lever le doigt, on ouvrait le BlackBerry Hub, qui regroupait les messages de plusieurs comptes.",
+                "Sur le clavier, un glissement vers la gauche effaçait le dernier mot. Un geste rapide vers le bas affichait les symboles. Bader s’est trouvé très à l’aise pour écrire de longs courriels sur un BlackBerry privé de ses rangées de touches alphabétiques."
+              ]
+            },
+            "de": {
+              "heading": "Ein Blick vom unteren Rand",
+              "paragraphs": [
+                "Mit einem Wisch vom unteren Bildschirmrand nach oben konnte man aus einer laufenden Anwendung heraus einen Blick auf die Benachrichtigungen werfen. Bog man mit dem Finger nach rechts ab, ohne ihn anzuheben, öffnete sich der BlackBerry Hub mit den Nachrichten verschiedener Konten.",
+                "Auf der Tastatur löschte ein Wisch nach links das letzte Wort. Eine schnelle Bewegung nach unten brachte die Sonderzeichen zum Vorschein. Bader fiel es überraschend leicht, lange E-Mails auf einem BlackBerry zu schreiben, dem die vertrauten Reihen von Buchstabentasten fehlten."
+              ]
+            },
+            "ja": {
+              "heading": "画面の下からのぞき見る",
+              "paragraphs": [
+                "アプリを使っている最中に画面下端から指を上に滑らせると、通知をのぞき見できた。指を離さず右に曲がると、複数のアカウントのメッセージを一か所にまとめたBlackBerry Hubが開く。",
+                "キーボードを左になぞると直前の単語が消え、下にさっと払うと記号が並んだ。ベイダーは慣れ親しんだ文字キーの列が消えたBlackBerryで、思いのほか快適に長文メールが書けたという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "从屏幕底部瞄一眼",
+              "paragraphs": [
+                "在应用里，从屏幕下边缘向上滑动手指，就能瞄一眼通知。手指不离开屏幕，拐个弯向右滑，BlackBerry Hub 就出现了，几个账号的消息都汇集在这里。",
+                "在键盘上向左滑，会删掉刚输入的一个词。快速向下一划，就能调出符号。贝德发现，少了那几排熟悉的字母键，在这部黑莓上写长邮件居然也很顺手。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              2,
+              8
+            ],
+            [
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A battery under the cover",
+              "paragraphs": [
+                "BlackBerry announced a Canadian launch for 5 February at about C$150 with a three-year contract. Behind the 4.2-inch screen, the Z10 had a ribbed plastic back that helped with grip. The cover came off, giving access to a replaceable battery.",
+                "The battery was a different matter in a game. With the screen set to medium brightness and Asphalt 7 running, the Z10 at iXBT lasted just over two hours. The reviewers also found that the phone got very hot."
+              ]
+            },
+            "ru": {
+              "heading": "Батарея под крышкой",
+              "paragraphs": [
+                "В Канаде начало продаж Z10 наметили на 5 февраля. С контрактом на три года телефон должен был стоить около 150 канадских долларов. В руке аппарат с экраном диагональю 4,2 дюйма хорошо держался благодаря ребристой пластиковой спинке. Крышку можно было снять, а батарею заменить.",
+                "А вот сколько времени оставалось на игры, показал опыт iXBT. Со средней яркостью экрана и запущенной Asphalt 7 смартфон проработал чуть больше двух часов. По словам авторов обзора, за время игры он успел сильно нагреться."
+              ]
+            },
+            "es": {
+              "heading": "Una batería bajo la tapa",
+              "paragraphs": [
+                "BlackBerry anunció que el Z10 saldría a la venta en Canadá el 5 de febrero por unos 150 dólares canadienses con contrato de tres años. Detrás de la pantalla de 4,2 pulgadas, la carcasa de plástico estriado facilitaba el agarre. Se podía quitar la tapa para cambiar la batería.",
+                "En la prueba de iXBT, con la pantalla a brillo medio y Asphalt 7 en marcha, el Z10 aguantó poco más de dos horas. Los autores también observaron que el teléfono se calentaba mucho mientras jugaban."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma bateria debaixo da tampa",
+              "paragraphs": [
+                "A BlackBerry anunciou o lançamento do Z10 no Canadá para 5 de fevereiro por cerca de 150 dólares canadenses com contrato de três anos. Atrás da tela de 4,2 polegadas, o plástico com ranhuras ajudava a segurar o celular. A tampa saía e dava acesso à bateria substituível.",
+                "No teste da iXBT, com a tela em brilho médio e Asphalt 7 rodando, o Z10 aguentou pouco mais de duas horas. Os autores observaram também que o aparelho esquentou muito durante o jogo."
+              ]
+            },
+            "fr": {
+              "heading": "Une batterie sous le couvercle",
+              "paragraphs": [
+                "BlackBerry annonçait la sortie canadienne du Z10 pour le 5 février, à environ 150 dollars canadiens avec un contrat de trois ans. Au dos de l’appareil doté d’un écran de 4,2 pouces, le plastique strié assurait une bonne prise en main. La coque se retirait pour permettre le remplacement de la batterie.",
+                "Chez iXBT, avec la luminosité réglée à mi-course et Asphalt 7 en marche, le Z10 a tenu un peu plus de deux heures. Les testeurs ont aussi constaté que l’appareil chauffait beaucoup en cours de partie."
+              ]
+            },
+            "de": {
+              "heading": "Ein Akku unter dem Deckel",
+              "paragraphs": [
+                "BlackBerry kündigte den Verkaufsstart des Z10 in Kanada für den 5. Februar an. Mit Dreijahresvertrag sollte es rund 150 kanadische Dollar kosten. Die geriffelte Kunststoffrückseite gab dem Gerät mit 4,2-Zoll-Display Halt in der Hand. Der Deckel ließ sich abnehmen und der Akku auswechseln.",
+                "Bei mittlerer Bildschirmhelligkeit und laufendem Asphalt 7 hielt das Z10 im Test von iXBT gut zwei Stunden durch. Die Tester beobachteten außerdem, dass das Handy beim Spielen sehr heiß wurde."
+              ]
+            },
+            "ja": {
+              "heading": "ふたの下の電池",
+              "paragraphs": [
+                "カナダでのZ10の発売予定日は2月5日で、3年契約なら約150カナダドルと発表された。4.2インチの画面を備えた端末は、背面の樹脂に細かな溝があって握りやすい。ふたを開ければ電池を交換できた。",
+                "『iXBT』で画面の明るさを中程度にして『アスファルト7』を動かすと、Z10の電池は2時間余りもった。プレイ中には本体がかなり熱くなったとも報告されている。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "后盖下的电池",
+              "paragraphs": [
+                "黑莓宣布 Z10 将于2月5日在加拿大开卖，签三年合约约需150加元。这部手机有一块4.2英寸屏幕，塑料后盖的细纹方便握持。取下盖子，还能更换电池。",
+                "在 iXBT 的测试中，屏幕调到中等亮度，运行《狂野飙车7》，Z10 坚持了两个多小时。评测者还发现，游戏过程中机身发热很厉害。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "adobe-flash",
