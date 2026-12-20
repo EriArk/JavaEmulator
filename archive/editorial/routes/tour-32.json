@@ -1,0 +1,111 @@
+{
+  "id": "tour-32",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "32-01": {
+      "sources": [
+        "bbk:7",
+        "bbk:2",
+        "bbk:8"
+      ],
+      "supports": "ZOL’s BBK 4988 package list, two Longman dictionaries, middle school English audio materials and serial port. Recollections on the folding keyboard, PC Link and Fu Mo Ji on 4988."
+    },
+    "32-02": {
+      "sources": [
+        "wqx:2",
+        "wqx:3",
+        "wqx:7"
+      ],
+      "supports": "MrFang describes the purple top row on his NC1020. The 2003 listing gives 160 × 80. Interview with Diannao Wawa on a Wenquxing game on a display that size, cards and a PC map editor. No claim about a particular build for the pictured model."
+    },
+    "32-03": {
+      "sources": [
+        "tour-32:1"
+      ],
+      "supports": "The player’s own account of the Gold edition on an NC1020 in 2002. The second Wenquxing bought 22 years later is not identified as the same model or revision."
+    },
+    "32-04": {
+      "sources": [
+        "bbk:1",
+        "bbk:4"
+      ],
+      "supports": "The BBK developers on a June 2004 release and BBKRPG editors made public a month later. The archival list shows separate GAM entries for Fu Mo Ji and a sound edition. No Wenquxing build inferred."
+    },
+    "32-05": {
+      "sources": [
+        "lavax:8",
+        "lavax:1"
+      ],
+      "supports": "A forum repost in July 2005 lists differing LavaX 1.4 RAM classes. TOXIN’s 2004 notice requires Lava 20k and names NC3000. No total RAM claim or presumption that all Lava and LavaX versions were interchangeable."
+    },
+    "32-06": {
+      "sources": [
+        "tour-32:2",
+        "wqx:2"
+      ],
+      "supports": "Raymond links to the 2013 post by MrFang. He names a different Wenquxing, the NC2600C, and describes his unfinished adventure and the falling dot game written with GVBASIC."
+    }
+  },
+  "thread": "Keep the title and the original six stops. Follow pupils from vocabulary practice into making a map or inventing a game. The fifth stop uses surviving LavaX and game documentation while retaining precisely the two original case links.",
+  "limits": [
+    "First-person memories, not aggregate evidence about players or formal titles for anonymous games. The second-hand model and game revision in the Sina account are unspecified. Raymond’s memoir names the NC2600C rather than the NC1020."
+  ],
+  "references": [
+    {
+      "url": "https://www.sina.cn/news/detail/5109694108799832.html",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2024-12-09",
+      "by": "苍盐海麻辣烫 / 新浪",
+      "title": "2002年的时候，别人家的孩子都在认真学习…",
+      "locator": "Personal account posted at 15:31, opening and return to the game 22 years later",
+      "supports": "Wudang, tai chi with and without a sword in 黄金英雄坛说 on an NC1020. The owner recalls a second-hand Wenquxing, ten minutes of play and a drawer.",
+      "topics": {
+        "en": "Returning to Golden Heroes",
+        "ru": "Возвращение к золотому изданию «Инсюн таньшо»",
+        "es": "El regreso a la edición de oro de Yingxiong Tanshuo",
+        "pt-BR": "De volta à edição de ouro de Yingxiong Tanshuo",
+        "fr": "Retour à l’édition or de Yingxiong Tanshuo",
+        "de": "Zurück zur Goldausgabe von Yingxiong Tanshuo",
+        "ja": "再び『黄金英雄壇說』を遊ぶ",
+        "zh-CN": "重玩《黄金英雄坛说》",
+        "ar": "العودة إلى النسخة الذهبية من يينغ شيونغ تان شو",
+        "he": "חזרה למהדורת הזהב של יינגשיונג טאנשואו"
+      }
+    },
+    {
+      "url": "https://beamnote.com/2013/wenquxing-1/",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2013-11-02",
+      "by": "Raymond / 光线誌",
+      "title": "关于「文曲星」的一些记忆 (一)",
+      "locator": "Opening, photographs of the NC2600C, GVBASIC section, paragraph beginning 此外",
+      "supports": "Prompted by the Wenquxing post on 什么值得买. School purchase, GVBASIC on the dictionary, abandoned adventure, a falling dot that had to avoid its own trail.",
+      "topics": {
+        "en": "A schoolboy’s game on the NC2600C",
+        "ru": "Игра школьника на NC2600C",
+        "es": "El juego de un estudiante en el NC2600C",
+        "pt-BR": "O jogo de um estudante no NC2600C",
+        "fr": "Le jeu d’un écolier sur NC2600C",
+        "de": "Ein Schüler programmiert ein Spiel auf dem NC2600C",
+        "ja": "NC2600Cで中学生が作ったゲーム",
+        "zh-CN": "学生在NC2600C上写的游戏",
+        "ar": "لعبة كتبها تلميذ على NC2600C",
+        "he": "משחק שתלמיד כתב על NC2600C"
+      }
+    }
+  ]
+}

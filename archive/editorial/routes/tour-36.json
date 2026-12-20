@@ -1,0 +1,226 @@
+{
+  "id": "tour-36",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "36-01": {
+      "sources": [
+        "rzone:1",
+        "rzone:4",
+        "tour-36:1"
+      ],
+      "supports": "Tiger’s headset leaflet, sections 1–3, and the R-Zone hardware description cover the visor and right eye. Indy 500, section 3, explains the repair sequence and the seventh crash. The original headset is meant here."
+    },
+    "36-02": {
+      "sources": [
+        "cybiko:1"
+      ],
+      "supports": "The linked guide, pp. 39–40, Uploader & File Manager. Games can travel by local radio. How to send files to your friend describes two causes of rejection and the separate notice to the recipient about space."
+    },
+    "36-03": {
+      "sources": [
+        "n-gage:7",
+        "tour-36:2",
+        "tour-36:3"
+      ],
+      "supports": "Nokia announced the service in April 2008. The revised N95 review identifies A and B. The 3 June account specifies N95-1 and no remapping. No assumption about each regional variant or the 8GB."
+    },
+    "36-04": {
+      "sources": [
+        "playdate:11",
+        "playdate:12"
+      ],
+      "supports": "The game listing specifies the crank as sole control. In Panic’s podcast Grimm describes his voice, backwards sound and Inman’s two sets of timing videos. Playback speed is set when a sample starts."
+    },
+    "36-05": {
+      "sources": [
+        "playdate:3",
+        "tour-36:4",
+        "tour-36:5"
+      ],
+      "supports": "Season One delivered in pairs. Dennis records the A button, arms, bow and confetti. Panic explicitly invites game authors to hint at the game in their wrapping pattern."
+    },
+    "36-06": {
+      "sources": [
+        "makecode:4",
+        "tour-36:6",
+        "tour-36:7"
+      ],
+      "supports": "Space Destroyer fires upwards on A. In StepTower for the original Arduboy, width becomes the width of the overlap with the top piece. Zero overlap sets up a restart on A. Restoring width during play is a question for the visitor.",
+      "earlierLeads": [
+        "**Additional sources:** https://play.date/ ; https://sdk.play.date/inside-playdate/"
+      ]
+    }
+  },
+  "thread": "Keep the changing rules as the theme. Follow one button from a racetrack to a phone, to a machine where a crank can do all the work, then let the visitor propose a rule for the next block.",
+  "limits": [
+    "The Indy 500 manual is dated by its imprint, not a verified release date. Its host may prepend a server warning to the scan. The first N95 review is labelled 2007 despite later additions. For the June 2008 test the author names the unit. No claim about the N95 8GB, all markets, or the exact order of A and B. The Playdate animation is described as seen by Dennis in 2023. The two code examples refer to the linked revisions only. No local availability or hardware test inferred."
+  ],
+  "references": [
+    {
+      "url": "https://www.transformertoys.co.uk/images/instruction-scans/hasbro/R_Zone_Indy_500.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1996",
+      "by": "Tiger Electronics / Transformers at the Moon",
+      "title": "R-Zone Indy 500 LCD Video Game",
+      "locator": "Model 71-217, sections 3 and 6. Imprint on last sheet",
+      "supports": "Controller layout and headgear cartridge. A to accelerate, B to brake or enter the pits from the right lane when P appears. Seventh crash before repairs ends a run.",
+      "topics": {
+        "en": "Braking for the pits",
+        "ru": "Как затормозить у боксов",
+        "es": "Frenar para entrar en boxes",
+        "pt-BR": "Freando para entrar nos boxes",
+        "fr": "Freiner pour rentrer aux stands",
+        "de": "Bremsen vor der Boxengasse",
+        "ja": "ブレーキをかけてピットへ",
+        "zh-CN": "刹车进站",
+        "ar": "الفرملة لدخول منطقة الصيانة",
+        "he": "בלימה בכניסה לרחבת הטיפולים"
+      }
+    },
+    {
+      "url": "https://allaboutsymbian.com/reviews/item/Nokia_N95_Review_Round-up.php",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2007-09-04",
+      "by": "Tzer2 / All About Symbian",
+      "title": "Nokia N95 Review",
+      "locator": "The original Nokia N95 smartphone and the paragraph after the Hooked On photograph",
+      "supports": "Horizontal play, middle two media buttons act as A and B in N-Gage games. Cable for television exits at the side. Date displayed on a revised page.",
+      "topics": {
+        "en": "Finding A and B on the N95",
+        "ru": "Где у N95 кнопки A и B",
+        "es": "Dónde están A y B en el N95",
+        "pt-BR": "Onde ficam A e B no N95",
+        "fr": "Où sont A et B sur le N95",
+        "de": "Wo A und B beim N95 stecken",
+        "ja": "N95のA・Bボタンの場所",
+        "zh-CN": "N95 上的 A、B 键在哪里",
+        "ar": "مكان الزرين A وB في هاتف N95",
+        "he": "איפה A ו־B ב־N95"
+      }
+    },
+    {
+      "url": "https://allaboutsymbian.com/news/item/7413_Yes_the_Nokia_N95_DOES_have_ga.php",
+      "type": "primary",
+      "language": "en",
+      "date": "2008-06-03",
+      "by": "Tzer2 / All About Symbian",
+      "title": "Yes, the Nokia N95 DOES have gaming keys",
+      "locator": "Author’s account of the demonstration, N95-1 / RM-159",
+      "supports": "Multimedia buttons work automatically through the N-Gage application on the original N95 in the demonstration. No reassignment. Uncertainty about the 8GB.",
+      "topics": {
+        "en": "A test on the original N95",
+        "ru": "Проверка на первой модели N95",
+        "es": "Prueba con el N95 original",
+        "pt-BR": "Teste com o N95 original",
+        "fr": "Essai du premier N95",
+        "de": "Test mit dem ersten N95",
+        "ja": "初代N95で実演",
+        "zh-CN": "初代 N95 实测",
+        "ar": "تجربة على طراز N95 الأول",
+        "he": "בדיקה בדגם הראשון של N95"
+      }
+    },
+    {
+      "url": "https://help.play.date/developer/designing-for-playdate/",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Panic",
+      "title": "Designing for Playdate",
+      "locator": "Launcher card and Wrapping paper pattern",
+      "supports": "Games appear as wrapped presents. A developer may customise the paper to hint at what is inside.",
+      "topics": {
+        "en": "Designing the wrapping paper",
+        "ru": "Как оформить обёртку игры",
+        "es": "Diseñar el papel de regalo",
+        "pt-BR": "Como criar o papel de presente",
+        "fr": "Dessiner le papier cadeau",
+        "de": "Geschenkpapier gestalten",
+        "ja": "ゲームの包装紙をデザインする",
+        "zh-CN": "设计游戏包装纸",
+        "ar": "تصميم ورق التغليف",
+        "he": "עיצוב נייר העטיפה"
+      }
+    },
+    {
+      "url": "https://clipcontent.substack.com/p/the-playful-design-details-of-the",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2023-03-13",
+      "by": "Steve Dennis / Clip Content",
+      "title": "The playful design details of the Playdate console",
+      "locator": "Issue 16, Christmas morning, third paragraph",
+      "supports": "First season. Pressing A brings out two small robot arms to undo the bow. The game artwork appears in a shower of confetti.",
+      "topics": {
+        "en": "Two arms untie the bow",
+        "ru": "Две руки развязывают бант",
+        "es": "Dos brazos desatan el lazo",
+        "pt-BR": "Dois braços desfazem o laço",
+        "fr": "Deux bras défont le nœud",
+        "de": "Zwei Arme lösen die Schleife",
+        "ja": "リボンをほどく2本の腕",
+        "zh-CN": "两条机械臂解开蝴蝶结",
+        "ar": "ذراعان تفكّان عقدة الشريط",
+        "he": "שתי זרועות מתירות את הסרט"
+      }
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/step-tower/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "StepTower · game.c",
+      "locator": "Revision 623a9b8, main loop, A DROP ON BASE and A RETRY",
+      "supports": "Each A press places the moving block. The program retains the overlap, sets the next width accordingly and awards a point. No overlap sets width to zero. A then restarts.",
+      "topics": {
+        "en": "The width of the next block",
+        "ru": "Ширина следующего блока",
+        "es": "El ancho del siguiente bloque",
+        "pt-BR": "A largura do próximo bloco",
+        "fr": "La largeur du bloc suivant",
+        "de": "Die Breite des nächsten Blocks",
+        "ja": "次のブロックの幅",
+        "zh-CN": "下一块的宽度",
+        "ar": "عرض القطعة التالية",
+        "he": "רוחב הלבנה הבאה"
+      }
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/623a9b86d2634d0258e2162e6b101b13430af58d/archive/games/EDITION_SOURCES.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "Museum edition sources",
+      "locator": "Revision 623a9b8, Portable arcade batch, lines 20–24",
+      "supports": "StepTower is an original project for the ATmega32U4 in the first Arduboy.",
+      "topics": {
+        "en": "StepTower for Arduboy",
+        "ru": "StepTower для Arduboy",
+        "es": "StepTower para Arduboy",
+        "pt-BR": "StepTower para Arduboy",
+        "fr": "StepTower sur Arduboy",
+        "de": "StepTower für den Arduboy",
+        "ja": "Arduboy用『StepTower』",
+        "zh-CN": "为 Arduboy 制作的《StepTower》",
+        "ar": "لعبة StepTower لجهاز Arduboy",
+        "he": "המשחק StepTower ל־Arduboy"
+      }
+    }
+  ]
+}

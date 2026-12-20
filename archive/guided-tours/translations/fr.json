@@ -41,7 +41,7 @@
     "tour-33": "Apprendre en jouant",
     "tour-34": "Fabriquez votre console",
     "tour-35": "Les plus petits mondes du jeu",
-    "tour-36": "Les anciennes règles ne tiennent plus"
+    "tour-36": "Les règles changent"
   },
   "stops": {
     "01-01": {
@@ -789,28 +789,28 @@
       "narration": "Dans une leçon de Microsoft MakeCode Arcade, conduisez un personnage aux quatre coins de l’écran et notez les coordonnées. À présent, mettez-vous par deux. L’un fait tout juste sortir le personnage de l’écran. L’autre appuie sur A pour connaître sa position et doit le ramener en utilisant seulement deux directions, une verticale et une horizontale."
     },
     "32-01": {
-      "title": "Quelque chose déjà dans le cartable",
-      "narration": "Un dictionnaire électronique aide à trouver des mots, à stocker du matériel d'apprentissage et à travailler avec un petit écran. Il a un processeur et des touches.Pour un auteur de logiciel, c'est une base fonctionnelle pour une petite machine de jeu."
+      "title": "À quoi sert le câble ?",
+      "narration": "Ouvrons la boîte d’un BBK 4988, dictionnaire électronique destiné aux écoliers chinois. Les écouteurs serviront pour les leçons d’anglais. L’appareil contient deux dictionnaires Longman. Le couvercle se rabat sur un clavier comme celui d’un ordinateur portable. Et le câble ? Branchez-le sur un ordinateur. Avec le logiciel PC Link de BBK, toute une aventure, Fu Mo Ji, tenait dans le cartable."
     },
     "32-02": {
-      "title": "Mécanique familière dans un cas inattendu",
-      "narration": "Wenquxing pouvait accueillir des puzzles et des aventures de jeu de rôle. Pour leurs créateurs, un affichage modeste n'était pas une raison d'abandonner un genre, mais une condition de conception.Les mondes peuvent être construits à partir de texte, de grilles et de petites images."
+      "title": "Dessinez votre ville",
+      "narration": "Sur son Wenquxing NC1020, MrFang passait du dictionnaire aux exercices de vocabulaire à l’aide des touches violettes de la rangée du haut. L’écran mesurait 160 points de large sur 80 de haut. Pour un écran de cette taille, Diannao Wawa a conçu un jeu de transactions immobilières avec des cartes à jouer et un éditeur pour dessiner ses propres plans sur ordinateur."
     },
     "32-03": {
-      "title": "Les héros d'or",
-      "narration": "Golden Heroes est un exemple de jeu de rôle de cette culture. Interface, dialogue et actions au tour par tour forment une aventure où un étranger pourrait attendre seulement la traduction de mots. Essayez de voir l'appareil comme un système de jeu."
+      "title": "Dix minutes de retrouvailles",
+      "narration": "Un joueur chinois raconte qu’en 2002, il a rejoint l’école d’arts martiaux de Wudang dans l’édition or de Yingxiong Tanshuo sur NC1020. Son héros s’exerçait au taï-chi à mains nues et à l’épée. Vingt-deux ans plus tard, il a acheté un Wenquxing d’occasion. Il pensait passer des nuits à finir l’aventure. Au bout de dix minutes, le dictionnaire était dans un tiroir."
     },
     "32-04": {
-      "title": "Pas un dictionnaire universel",
-      "narration": "Les différents modèles et familles de dictionnaires électroniques utilisaient des environnements d'exécution différents. Les jeux BBK et Wenquxing ne peuvent pas être considérés comme interchangeables, le format et la génération matérielle étant aussi importants que le titre sur l'écran."
+      "title": "Inventez un sort",
+      "narration": "Retour chez BBK. Le jeu Fu Mo Ji tenait dans un fichier GAM. Le catalogue réserve une ligne à part à la version sonore. Le jeu est sorti en juin 2004. Un mois plus tard, les deux auteurs ont partagé leurs outils avec les joueurs. Le kit BBKRPG comportait des éditeurs de personnages, d’objets et de sorts pour créer sa propre aventure."
     },
     "32-05": {
-      "title": "Une archive commence parfois par une question",
-      "narration": "La documentation pour certains environnements, y compris ceux associés au nom LavaX, est incomplète. Un seul fichier récupéré ne suffit pas à inventer l'origine d'une technologie, un honnête « non encore connu » aide les chercheurs futurs plus qu'une belle légende."
+      "title": "Quel dictionnaire au juste ?",
+      "narration": "L’inscription Wenquxing sur le couvercle suffit-elle pour savoir si le jeu Shenzhou pourra tourner ? Les auteurs demandaient une certification Lava de 20 Ko et citaient le NC3000. Consultons un tableau publié par des utilisateurs sur un forum en 2005. Sur ce modèle, les programmes sous LavaX 1.4 disposaient de 20 Ko de mémoire vive. Sur le NC1020, seulement huit."
     },
     "32-06": {
-      "title": "Les jeux n'appartiennent pas seulement aux consoles",
-      "narration": "Un possesseur de dictionnaire pourrait créer ou découvrir un jeu sans acheter un autre appareil, ce qui est particulièrement précieux pour un musée : la culture du jeu de poche se développe partout où les gens ont accès à des objets programmables, et pas seulement là où le marché des consoles l’attend."
+      "title": "Un point en chute libre",
+      "narration": "Le récit de MrFang a rappelé à Raymond ses années d’école, quand il écrivait des jeux en GVBASIC sur son Wenquxing NC2600C. Il a renoncé à un jeu d’aventure devant la difficulté de faire défiler le décor. Dans son jeu le plus réussi, il fallait amener un point en chute libre au but sans toucher les bords, les obstacles ni sa propre trace."
     },
     "33-01": {
       "title": "Deux bonnes réponses",
@@ -885,28 +885,28 @@
       "narration": "Revenons à la course de l’entrée. La première version, Radical Racing: Rivalry, tournait sur l’écran monochrome de l’Arduboy. Quand passer la vitesse supérieure ? À l’oreille, impossible. Pour gagner de la place en mémoire, NK0d3R a renoncé au son. Gardez un œil sur la jauge de surchauffe. Quand elle est pleine, le moteur explose."
     },
     "36-01": {
-      "title": "Une tentative de changer l'écran lui-même",
-      "narration": "R-Zone a proposé de mettre une image devant l’œil sans devenir un système moderne de réalité virtuelle complète. Il rappelle des expériences audacieuses et parfois imparfaites. La nouveauté ne devient utile que si elle produit un jeu intéressant."
+      "title": "A pour accélérer",
+      "narration": "Dans Indy 500 sur la R-Zone de Tiger, vous avez la manette en main et le circuit sur la tête. La visière renvoie l’image vers votre œil droit. A pour accélérer, B pour freiner. Après un choc, guettez le P. Placez-vous à droite et appuyez sur B pour rentrer aux stands. Au septième choc sans réparation, la course est finie."
     },
     "36-02": {
-      "title": "Jouer aux côtés d'autres propriétaires",
-      "narration": "Cybiko a relié le jeu de poche à la communication et à la recherche d'appareils à proximité. Il a posé une question inhabituelle : et si la présence d'autres personnes faisait partie de l'espace de jeu ?Cette question a survécu à la plateforme matérielle particulière."
+      "title": "Qui a dit non ?",
+      "narration": "Avec le Cybiko, on pouvait envoyer un jeu à un ami assis tout près. Vous choisissiez le fichier, la commande Upload, puis le nom de votre ami avant d’appuyer sur Entrée. Un message vous annonçait que le transfert avait été refusé. Le jeu ne lui plaisait pas ? Son Cybiko pouvait très bien refuser tout seul. Seul le destinataire voyait le message signalant le manque de place."
     },
     "36-03": {
-      "title": "Traverser la frontière entre les appareils",
-      "narration": "N-Gage a essayé de combiner une console de jeu et un téléphone, puis de transformer le nom de la console en un service. Il s'agissait de deux expériences différentes avec la frontière de la plate-forme."
+      "title": "Où sont passés A et B ?",
+      "narration": "En 2008, Nokia lance un service pour plusieurs modèles de téléphones. Son nom, N-Gage, reprend celui de son téléphone de jeu. Tenez un Nokia N95 de première génération à l’horizontale. Où sont les boutons de jeu ? Lors de l’essai d’All About Symbian, les deux touches centrales du lecteur de musique se sont changées en boutons A et B dès le lancement d’un jeu N-Gage. Aucun réglage à faire."
     },
     "36-04": {
-      "title": "La manivelle comme partie intégrante de la conception",
-      "narration": "Playdate a introduit une entrée analogique inhabituelle : une manivelle qui peut être tournée à différentes vitesses et dans les deux sens. Elle invite à une mécanique construite autour du mouvement plutôt que de simplement mettre les anciennes actions sur un nouveau bouton."
+      "title": "Des pas à l’envers",
+      "narration": "Sur la Playdate, la manivelle suffit pour jouer à Crankin’s Time Travel Adventure. Tournez-la dans l’autre sens et écoutez le robot revenir sur ses pas. Le créateur sonore Matthew Grimm a même imité les bruits de pas avec sa voix. Il fallait qu’on les reconnaisse à l’envers aussi. Pour l’aider à synchroniser les sons, le programmeur Shaun Inman lui envoyait des vidéos à vitesse normale et au ralenti, à mi-vitesse."
     },
     "36-05": {
-      "title": "Les jeux comme une série de découvertes",
-      "narration": "La première saison de Playdate s'est construite autour de l'arrivée progressive des jeux, l'anticipation du prochain travail est devenue partie intégrante de la connaissance de l'appareil. La distribution des logiciels peut elle-même être une décision créative."
+      "title": "Deux petits bras",
+      "narration": "De retour au menu de la Playdate, le bouton A reprend du service. La première saison, deux jeux arrivaient chaque semaine dans du papier cadeau. Steve Dennis a raconté ce qui se passait quand on appuyait sur A. Deux petits bras mécaniques défaisaient le nœud et le jeu apparaissait sous une pluie de confettis. Avant de déballer le cadeau, observez le papier. Le créateur du jeu peut glisser un indice dans le motif."
     },
     "36-06": {
-      "title": "L'histoire continue",
-      "narration": "Les appareils indépendants modernes permettent aux auteurs d'expérimenter les règles, le matériel et la façon dont les jeux sont créés, sans avoir à imiter la forme de la console la plus réussie. L'histoire du jeu de poche n'est pas terminée : n'importe qui peut créer le prochain monde de jeu inhabituel."
+      "title": "Un bouton, deux règles",
+      "narration": "Dans Space Destroyer pour MakeCode Arcade, appuyez sur A et votre vaisseau tire vers le haut. Dans StepTower sur Arduboy, A lâche un bloc en mouvement au-dessus d’une tour. Tout ce qui dépasse est coupé. Le prochain bloc perd autant en largeur. Vous avez raté la tour ? A permet désormais de recommencer. Si vous écriviez le jeu, comment donneriez-vous au joueur une chance de retrouver la largeur perdue ?"
     }
   }
 }

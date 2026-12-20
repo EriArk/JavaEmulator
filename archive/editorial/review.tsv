@@ -275,6 +275,12 @@ stop	31-03	en ru es pt-BR fr de ja zh-CN ar he	2	1	54	-	source	source
 stop	31-04	en ru es pt-BR fr de ja zh-CN ar he	2	1	49	-	source	source
 stop	31-05	en ru es pt-BR fr de ja zh-CN ar he	2	1	52	-	source	source
 stop	31-06	en ru es pt-BR fr de ja zh-CN ar he	1	1	52	-	source	source
+stop	32-01	en ru es pt-BR fr de ja zh-CN ar he	3	1	50	-	source	source
+stop	32-02	en ru es pt-BR fr de ja zh-CN ar he	3	1	59	-	source	source
+stop	32-03	en ru es pt-BR fr de ja zh-CN ar he	1	1	51	-	source	source
+stop	32-04	en ru es pt-BR fr de ja zh-CN ar he	2	1	50	-	source	source
+stop	32-05	en ru es pt-BR fr de ja zh-CN ar he	2	1	53	-	source	source
+stop	32-06	en ru es pt-BR fr de ja zh-CN ar he	2	1	50	-	source	source
 stop	33-01	en ru es pt-BR fr de ja zh-CN ar he	1	1	50	-	source	source
 stop	33-02	en ru es pt-BR fr de ja zh-CN ar he	1	1	50	-	source	source
 stop	33-03	en ru es pt-BR fr de ja zh-CN ar he	2	1	54	-	source	source
@@ -293,6 +299,12 @@ stop	35-03	en ru es pt-BR fr de ja zh-CN ar he	2	1	50	-	source	source
 stop	35-04	en ru es pt-BR fr de ja zh-CN ar he	2	1	47	-	source	source
 stop	35-05	en ru es pt-BR fr de ja zh-CN ar he	2	1	44	-	source	source
 stop	35-06	en ru es pt-BR fr de ja zh-CN ar he	3	1	45	-	source	source
+stop	36-01	en ru es pt-BR fr de ja zh-CN ar he	3	1	60	-	source	source
+stop	36-02	en ru es pt-BR fr de ja zh-CN ar he	1	1	53	-	source	source
+stop	36-03	en ru es pt-BR fr de ja zh-CN ar he	3	1	56	-	source	source
+stop	36-04	en ru es pt-BR fr de ja zh-CN ar he	2	1	57	-	source	source
+stop	36-05	en ru es pt-BR fr de ja zh-CN ar he	3	1	57	-	source	source
+stop	36-06	en ru es pt-BR fr de ja zh-CN ar he	3	1	57	-	source	source
 note	playdate	en ru es pt-BR fr de ja zh-CN ar he	3	1	49	59	source	source
 game	netpress.sudoku-j2me	en ru es pt-BR fr de ja zh-CN ar he	2	1	27	34	draft-copy	draft-copy
 game	abyssme.pocket-lights	en ru es pt-BR fr de ja zh-CN ar he	1	1	24	27	draft-copy	draft-copy

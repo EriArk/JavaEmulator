@@ -41,7 +41,7 @@
     "tour-33": "Spielend lernen",
     "tour-34": "Bau deine eigene Konsole",
     "tour-35": "Die kleinsten Spielwelten",
-    "tour-36": "Die alten Regeln gelten nicht mehr"
+    "tour-36": "Die Regeln ändern sich"
   },
   "stops": {
     "01-01": {
@@ -789,28 +789,28 @@
       "narration": "In einer Lektion von Microsoft MakeCode Arcade steuerst du eine Figur in alle vier Bildschirmecken und notierst die Koordinaten. Dann geht es zu zweit weiter. Einer bewegt die Figur gerade so weit über den Rand, dass sie verschwindet. Der andere drückt A, um die Position abzulesen. Zum Zurückholen darf er nur zwei Richtungen benutzen, eine senkrechte und eine waagerechte."
     },
     "32-01": {
-      "title": "Etwas schon in der Schultasche",
-      "narration": "Ein elektronisches Wörterbuch hilft, Wörter zu finden, Lernmaterial zu speichern und mit einem kleinen Display zu arbeiten. Es hat einen Prozessor und Tasten. Für einen Softwareautor ist es eine funktionierende Grundlage für eine winzige Spielmaschine."
+      "title": "Wozu das Kabel?",
+      "narration": "Pack ein BBK 4988 aus, ein elektronisches Wörterbuch für Schulkinder in China. Die Kopfhörer sind für den Englischunterricht praktisch. Das Gerät enthält zwei Longman-Wörterbücher. Unter dem Deckel sitzt eine Tastatur wie bei einem Laptop. Und das Kabel? Damit schließt du das Gerät an den Computer an. Mit der BBK-Software PC Link fand ein ganzes Abenteuer namens Fu Mo Ji im Schulranzen Platz."
     },
     "32-02": {
-      "title": "Vertraute Mechanik in einem unerwarteten Fall",
-      "narration": "Wenquxing konnte Rätsel und Rollenspiel-Abenteuer beherbergen. Für ihre Schöpfer war eine bescheidene Darstellung kein Grund, ein Genre aufzugeben, sondern eine Gestaltungsbedingung: Welten lassen sich aus Text, Rastern und kleinen Bildern aufbauen."
+      "title": "Zeichne deine eigene Stadt",
+      "narration": "Auf seinem Wenquxing NC1020 wechselte MrFang mit den violetten Tasten in der obersten Reihe vom Wörterbuch zu den Vokabelübungen. Das Display war 160 Punkte breit und 80 hoch. Für einen Bildschirm dieser Größe entwickelte Diannao Wawa ein Spiel rund um den Immobilienhandel. Dazu gab es Spielkarten und einen Editor, mit dem du am PC eigene Stadtpläne zeichnen konntest."
     },
     "32-03": {
-      "title": "Golden Heroes",
-      "narration": "Golden Heroes ist ein Beispiel für ein Rollenspiel aus dieser Kultur: Interface, Dialoge und rundenbasierte Aktionen bilden ein Abenteuer, bei dem ein Außenstehender nur Wortübersetzungen erwarten könnte. Versuchen Sie, das Gerät als Spielsystem zu betrachten."
+      "title": "Zehn Minuten Wiedersehen",
+      "narration": "Ein Spieler aus China erinnert sich, wie er 2002 in der Goldausgabe von Yingxiong Tanshuo auf dem NC1020 der Wudang-Schule beitrat. Sein Held übte Tai-Chi mit und ohne Schwert. Zweiundzwanzig Jahre später kaufte der Spieler ein gebrauchtes Wenquxing. Er dachte, er würde sich Nächte um die Ohren schlagen, um das Abenteuer zu Ende zu spielen. Nach zehn Minuten lag das Wörterbuch in der Schublade."
     },
     "32-04": {
-      "title": "Kein universelles Wörterbuch",
-      "narration": "Verschiedene elektronische Wörterbuchmodelle und Familien verwendeten unterschiedliche Ausführungsumgebungen. BBK und Wenquxing Spiele können nicht als austauschbar angesehen werden, da das Format und die Hardwaregenerierung genauso wichtig sind wie der Titel auf dem Display."
+      "title": "Erfinde einen Zauberspruch",
+      "narration": "Zurück bei BBK. Das Spiel Fu Mo Ji steckte in einer GAM-Datei. Im Archiv hat die Fassung mit Ton einen eigenen Eintrag. Einen Monat nach dem Erscheinen des Spiels im Juni 2004 veröffentlichten die beiden Autoren ihre Werkzeuge. Der Baukasten BBKRPG enthielt Editoren für Figuren, Gegenstände und Zaubersprüche. Damit konntest du dein eigenes Abenteuer entwickeln."
     },
     "32-05": {
-      "title": "Ein Archiv beginnt manchmal mit einer Frage",
-      "narration": "Die Dokumentation für einige Umgebungen, einschließlich derjenigen, die mit dem Namen LavaX verbunden sind, ist unvollständig. Eine einzelne wiederhergestellte Datei reicht nicht aus, um den Ursprung einer Technologie zu erfinden. Ein ehrliches \"noch nicht bekannt\" hilft zukünftigen Forschern mehr als eine schöne Legende."
+      "title": "Welches Wörterbuch genau?",
+      "narration": "Auf dem Deckel steht Wenquxing. Läuft darauf das Spiel Shenzhou? Die Autoren verlangten die Lava-Zertifizierung für 20 KB und nannten das NC3000. Sehen wir in einer Tabelle nach, die Nutzer 2005 in einem Forum teilten. Auf diesem Modell standen Programmen unter LavaX 1.4 genau 20 KB Arbeitsspeicher zur Verfügung. Auf dem NC1020 nur acht."
     },
     "32-06": {
-      "title": "Spiele gehören nicht nur zu Konsolen",
-      "narration": "Ein Wörterbuchbesitzer könnte ein Spiel erschaffen oder entdecken, ohne ein weiteres Gerät zu kaufen, was für ein Museum besonders wertvoll ist: Die Taschenspielkultur entwickelt sich überall dort, wo Menschen Zugang zu programmierbaren Objekten haben, nicht nur dort, wo der Konsolenmarkt sie erwartet."
+      "title": "Ein Punkt im freien Fall",
+      "narration": "MrFangs Bericht erinnerte Raymond daran, wie er als Schüler Spiele in GVBASIC direkt auf seinem Wenquxing NC2600C schrieb. Ein Abenteuer gab er auf, weil das Scrollen zu knifflig wurde. Am besten gelang ihm ein Spiel mit einem Punkt im freien Fall. Bring ihn ans Ziel, ohne den Rand, Hindernisse oder seine eigene Spur zu berühren."
     },
     "33-01": {
       "title": "Zwei richtige Antworten",
@@ -885,28 +885,28 @@
       "narration": "Zurück zum Rennen vom Eingang. Die frühere Fassung Radical Racing: Rivalry lief auf dem Schwarz-Weiß-Bildschirm des Arduboy. Wann muss man hochschalten? Nach Gehör geht es nicht. NK0d3R hat auf den Ton verzichtet, um Speicherplatz zu sparen. Behalte die Warnanzeige für Überhitzung im Auge. Ist sie voll, fliegt der Motor in die Luft."
     },
     "36-01": {
-      "title": "Ein Versuch, den Bildschirm selbst zu ändern",
-      "narration": "R-Zone schlug vor, ein Bild vor das Auge zu stellen, ohne ein modernes vollständiges Virtual-Reality-System zu werden. Es erinnert an kühne und manchmal unvollkommene Experimente. Neuheit wird nur dann nützlich, wenn sie ein interessantes Spiel hervorbringt."
+      "title": "A gibt Gas",
+      "narration": "Bei Indy 500 für Tigers R-Zone hältst du den Controller in den Händen und trägst die Rennstrecke auf dem Kopf. Das kleine Visier spiegelt das Bild ins rechte Auge. Mit A gibst du Gas, mit B bremst du. Achte nach einem Unfall auf das P. Fahr rechts und drück B, um zur Reparatur an die Box zu fahren. Der siebte Unfall ohne Reparatur beendet dein Rennen."
     },
     "36-02": {
-      "title": "Spielen neben anderen Besitzern",
-      "narration": "Cybiko verband Pocket-Gaming mit Kommunikation und der Suche nach Geräten in der Nähe und stellte eine ungewöhnliche Frage: Was wäre, wenn die Anwesenheit anderer Menschen Teil des Spielraums werden würde? Diese Frage überlebte die Hardware-Plattform."
+      "title": "Wer hat abgelehnt?",
+      "narration": "Mit dem Cybiko konntest du einem Freund neben dir ein Spiel schicken. Dazu hast du die Datei, den Befehl Upload und den Namen deines Freundes ausgewählt und Enter gedrückt. Dann kam die Meldung, die Übertragung sei abgelehnt worden. Hatte dein Freund keine Lust auf das Spiel? Auch sein Cybiko konnte von sich aus ablehnen. Den Hinweis auf den fehlenden Speicherplatz bekam nur der Empfänger."
     },
     "36-03": {
-      "title": "Überschreiten der Grenze zwischen Geräten",
-      "narration": "N-Gage versuchte, eine Spielkonsole und ein Telefon zu kombinieren, später wurde der Name der Konsole in einen Dienst umgewandelt. Das waren zwei verschiedene Experimente mit der Grenze der Plattform. Vielleicht ist der Zugang zu Spielen wichtiger als ein einheitliches Stück Hardware."
+      "title": "Wo sind A und B geblieben?",
+      "narration": "2008 startete Nokia einen Dienst für mehrere Handys unter einem vertrauten Namen. N-Gage hieß schon das Spielehandy der Firma. Halt das erste Modell des Nokia N95 quer. Siehst du die Spieltasten? Als die Redaktion von All About Symbian ein N-Gage-Spiel startete, wurden die beiden mittleren Tasten für die Musikwiedergabe zu A und B. Das ging ganz ohne Umstellen."
     },
     "36-04": {
-      "title": "Die Kurbel als Teil des Designs",
-      "narration": "Playdate führte einen ungewöhnlichen analogen Eingang ein: eine Kurbel, die mit verschiedenen Geschwindigkeiten und in beide Richtungen gedreht werden kann. Sie lädt dazu ein, Mechaniken zu entwickeln, die auf Bewegung basieren, anstatt nur alte Aktionen auf einen neuen Knopf zu übertragen."
+      "title": "Schritte rückwärts",
+      "narration": "Für Crankin’s Time Travel Adventure auf der Playdate brauchst du nur die Kurbel. Dreh sie zurück und hör dir an, wie der Roboter rückwärts läuft. Sounddesigner Matthew Grimm hat sogar das Geräusch der Schritte mit seiner Stimme erzeugt. Auch rückwärts abgespielt mussten sie als Schritte erkennbar sein. Damit Grimm den Ton genau abstimmen konnte, schickte ihm Programmierer Shaun Inman Videos in normaler und halber Geschwindigkeit."
     },
     "36-05": {
-      "title": "Spiele als eine Reihe von Entdeckungen",
-      "narration": "Die erste Playdate-Saison wurde um Spiele aufgebaut, die nach und nach auf den Markt kamen. Die Antizipation der nächsten Arbeit wurde Teil des Kennenlernens des Geräts, der Softwarevertrieb selbst kann eine kreative Entscheidung sein."
+      "title": "Zwei kleine Arme",
+      "narration": "Zurück im Menü der Playdate hat die Taste A wieder etwas zu tun. In der ersten Saison kamen jede Woche zwei Spiele in Geschenkpapier an. Steve Dennis beschrieb, was beim Druck auf A passierte. Zwei kleine Roboterarme öffneten die Schleife und im Konfettiregen erschien das Spiel. Schau dir vor dem Auspacken das Papier an. Wer das Spiel entwickelt hat, kann im Muster einen Hinweis verstecken."
     },
     "36-06": {
-      "title": "Die Geschichte geht weiter",
-      "narration": "Moderne unabhängige Geräte ermöglichen es Autoren, mit Regeln, Hardware und der Art und Weise, wie Spiele gemacht werden, zu experimentieren, ohne die Form der erfolgreichsten Konsolen zu imitieren. Die Geschichte des Pocket-Gaming ist nicht vorbei: Jeder kann die nächste ungewöhnliche Spielwelt erschaffen."
+      "title": "Eine Taste, zwei Regeln",
+      "narration": "In Space Destroyer für MakeCode Arcade schießt dein Raumschiff mit A nach oben. In StepTower für den Arduboy lässt du mit A einen beweglichen Block auf einen Turm fallen. Was übersteht, wird abgeschnitten. Um genau dieses Stück wird der nächste Block schmaler. Turm ganz verfehlt? Jetzt startet A das Spiel neu. Wie würdest du das Spiel programmieren, damit man sich die verlorene Breite zurückholen kann?"
     }
   }
 }

@@ -40,32 +40,38 @@ In Microsoft’s MakeCode Arcade lesson, take a character to all four corners of
 ## 32 — Приключения внутри словаря / Adventures inside a dictionary
 **Route:** bbk → wqx → wqx → bbk → lavax (unresolved) → wqx
 
-### 1. bbk — Предмет, который уже лежит в рюкзаке / Something already in the schoolbag
-Электронный словарь помогает находить слова, хранить учебные материалы и работать с небольшим экраном. У него есть процессор и клавиши. Для автора программ это вполне пригодная основа маленькой игровой машины.
-An electronic dictionary helps find words, store learning material and work with a small display. It has a processor and keys. For a software author, it is a workable foundation for a tiny game machine.
+### 1. bbk — А провод зачем? / What’s the cable for?
+Откроем коробку с электронным словарём BBK 4988 для китайских школьников. Наушники пригодятся на уроках английского. В самом словаре два справочника Longman. Под крышкой клавиатура, как у ноутбука. А провод зачем? Подключите словарь к компьютеру. С помощью программы PC Link от BBK в портфель можно было положить целое приключение «Фумо цзи».
+Unpack a BBK 4988, an electronic dictionary sold to pupils in China. The earphones go with the English lessons. The device holds two Longman dictionaries. Under the lid is a keyboard like a laptop’s. The cable connects it to a computer. With BBK’s PC Link software, you could pack a whole adventure called Fu Mo Ji in your schoolbag.
+**Evidence:** bbk:7 bbk:2 bbk:8
 
-### 2. wqx — Знакомые механики в неожиданном корпусе / Familiar mechanics in an unexpected case
-На Wenquxing могли появляться головоломки и ролевые приключения. Для их создателей скромный экран был не поводом отказаться от жанра, а условием проектирования. Мир можно строить из текста, клеток и небольших изображений.
-Wenquxing could host puzzles and role-playing adventures. For their creators a modest display was not a reason to abandon a genre, but a design condition. Worlds can be built from text, grids and small images.
+### 2. wqx — Нарисуйте свой город / Design a town
+На словаре Wenquxing NC1020 у студента под псевдонимом MrFang верхний ряд клавиш был фиолетовым. Можно было перейти от словаря к упражнениям со словами. На экране 160 точек в ширину и 80 в высоту. Для такого экрана программист Дяньнао Вава придумал игру о торговле недвижимостью. В ней были карточки, а к игре прилагался редактор, чтобы рисовать на компьютере собственные карты.
+On his Wenquxing NC1020, MrFang used the purple keys along the top to switch between the dictionary, vocabulary drills and other tools. There were 160 dots across the screen and 80 down. On a Wenquxing screen that size, Diannao Wawa built a property trading game with events and cards, plus an editor for drawing your own maps on a computer.
+**Evidence:** wqx:2 wqx:3 wqx:7
 
-### 3. wqx — Золотые герои / Golden heroes
-Golden Heroes — пример ролевой игры из этой культуры. Интерфейс, диалог и пошаговые действия образуют приключение там, где сторонний наблюдатель мог ожидать только перевод слов. Попробуйте воспринимать устройство как игровую систему.
-Golden Heroes is an example of a role-playing game from this culture. Interface, dialogue and turn-based actions form an adventure where an outsider might expect only word translation. Try seeing the device as a game system.
+### 3. wqx — Встреча на десять минут / A ten-minute reunion
+В 2002 году один китайский школьник вступил в школу боевых искусств Удан. Дело было в золотом издании «Инсюн таньшо» на NC1020. Герой осваивал тайцзи с мечом и без него. Через 22 года игрок купил подержанный Wenquxing. Думал, несколько ночей просидит, пока не пройдёт игру. Через десять минут убрал словарь в ящик.
+A player in China remembered joining the Wudang school in Golden Heroes on an NC1020 in 2002. The young hero practised tai chi with bare hands and with a sword. Twenty-two years later the player bought a second-hand Wenquxing, expecting to spend nights finishing the adventure. After ten minutes the dictionary went into a drawer.
 **Play:** matching local Golden Heroes; inspect the dialogue and navigation.
+**Evidence:** tour-32:1
 
-### 4. bbk — Не один универсальный словарь / Not one universal dictionary
-Разные модели и семейства электронных словарей использовали разные среды исполнения. Игры для BBK и Wenquxing нельзя считать взаимозаменяемыми. Подходящий формат и поколение аппарата важны не меньше, чем название на экране.
-Different electronic dictionary models and families used different execution environments. BBK and Wenquxing games cannot be assumed interchangeable. The format and hardware generation matter as much as the title on the display.
+### 4. bbk — Придумайте заклинание / Write your own spells
+Вернёмся к BBK. Игра «Фумо цзи» хранилась в файле GAM. В архиве есть отдельная строка для издания со звуком. Игра вышла в июне 2004 года. Спустя месяц оба автора поделились с игроками своими инструментами. В наборе BBKRPG нашлось по редактору для персонажей, предметов и заклинаний. Можно было затевать собственное приключение.
+Back at BBK, the adventure Fu Mo Ji came in a GAM file. Even the edition with sound had a separate entry in the archives. A month after the game appeared in June 2004, its two authors released their own tools. Open the BBKRPG kit and you could invent characters, objects and spells for a new adventure.
 **Play:** a verified local BBK game; compare controls with Wenquxing.
+**Evidence:** bbk:1 bbk:4
 
-### 5. bbk, wqx — Архив иногда начинается с вопроса / An archive sometimes begins with a question
-О некоторых средах, в том числе связанных с названием LavaX, сохранилась неполная документация. Не стоит придумывать происхождение технологии по одному найденному файлу. Честное «пока неизвестно» помогает будущему исследователю больше красивой легенды.
-Documentation for some environments, including ones associated with the name LavaX, is incomplete. A single recovered file is not enough to invent a technology's origin. An honest “not yet known” helps future researchers more than a beautiful legend.
+### 5. bbk, wqx — Какой именно словарь? / Which dictionary?
+Даже зная, что на крышке написано Wenquxing, трудно угадать, пойдёт ли игра «Шэньчжоу». Авторы указали в требованиях Lava 20 КБ и назвали модель NC3000. Сверимся с таблицей, которой владельцы словарей поделились на форуме в 2005 году. На NC3000 программам под LavaX 1.4 было доступно 20 КБ оперативной памяти. На NC1020 — всего восемь.
+Even the name Wenquxing on the lid leaves a question. Would the game Shenzhou run? Its authors specified a Lava rating of 20 KB and listed the NC3000. A table shared by users in 2005 gives games running under LavaX 1.4 on that model 20 KB of working memory. On the NC1020 the figure drops to eight.
 **Exhibit note:** do not link an unresolved LavaX ID until the actual archive record and representative hardware are verified; the BBK and WQX links are valid contextual exhibits.
+**Evidence:** lavax:8 lavax:1
 
-### 6. wqx — Игры принадлежат не только консолям / Games do not belong only to consoles
-Владелец словаря мог создать или открыть игру без покупки ещё одного устройства. Для музея это особенно ценно: карманная игровая культура развивается там, где у людей есть доступ к программируемым предметам. Не только там, где их ждёт рынок консолей.
-A dictionary owner could create or discover a game without buying another device. That is especially valuable to a museum: pocket game culture develops wherever people have access to programmable objects, not only where the console market expects it.
+### 6. wqx — Точка в свободном падении / A dot in free fall
+Прочитав рассказ MrFang, блогер Рэймонд вспомнил, как в школе писал игры на языке GVBASIC прямо на своём Wenquxing NC2600C. Приключение забросил, когда не заладилась прокрутка экрана. А самой удачной своей игрой считал ту, где надо было довести падающую точку до цели. Нельзя касаться краёв экрана, препятствий и даже собственного следа.
+MrFang’s account prompted another former pupil, Raymond, to write about his own Wenquxing, an NC2600C. He could write and run games in GVBASIC right on the dictionary. He abandoned an adventure when scrolling got too tricky. His biggest success was a falling dot. Get it to the finish without touching the edges, obstacles or its own trail.
+**Evidence:** tour-32:2 wqx:2
 
 ## 33 — Играя, учись / Learning through play
 **Route:** leapster → vsmile → didj → explorer → makecode → pewpew
@@ -173,32 +179,37 @@ In Frog, Radomir Dopieralski found room for two crossings on the PewPew’s eigh
 Back to the race we saw at the door. Its earlier version, Radical Racing: Rivalry, ran on the monochrome Arduboy. How do you know when to change up? You can’t hear the revs. NK0d3R deliberately saved space by leaving out the sound. Watch the warning gauge. Let it fill and the engine blows.
 **Evidence:** tour-35:5 tiny-arcade:12 arduboy:8
 
-## 36 — Правила больше не действуют / The old rules no longer apply
+## 36 — Правила меняются / The rules keep changing
 **Route:** rzone → cybiko → n-gage → playdate → playdate → makecode, arduboy
 
-### 1. rzone — Попытка изменить сам экран / An attempt to change the screen itself
-R-Zone предложила разместить изображение перед глазом, не превращая устройство в полноценную современную VR-систему. Это напоминание о смелых, порой несовершенных экспериментах. Новизна становится полезной, только если с ней интересно играть.
-R-Zone proposed putting an image before the eye without becoming a modern full virtual reality system. It recalls bold and sometimes imperfect experiments. Novelty becomes useful only if it produces interesting play.
+### 1. rzone — Кнопка газа / A is for accelerate
+В гонках Indy 500 для R-Zone от Tiger пульт держат в руках, а трассу носят на голове. Козырёк отражает картинку в правый глаз. Кнопка A прибавляет скорость, B тормозит. После аварии дождитесь буквы P. Перестройтесь в правый ряд и нажмите B, чтобы заехать в боксы на ремонт. Если до ремонта успеете разбить машину в седьмой раз, гонка для вас закончится.
+In Indy 500 for Tiger’s R-Zone, you hold the controller in your hands and wear the racetrack on your head. The little visor reflects the picture into your right eye. A makes you go faster and B slows you down. After a crash, look for a P. Get in the right lane and press B to pull in for repairs. A seventh crash before you get there ends the race.
+**Evidence:** rzone:1 rzone:4 tour-36:1
 
-### 2. cybiko — Играть рядом с другими владельцами / Playing beside other owners
-Cybiko связала портативную игру с общением и обнаружением других устройств. Она задавала необычный вопрос: что, если само присутствие других людей станет частью игрового пространства? Такой вопрос пережил конкретную аппаратную платформу.
-Cybiko connected pocket gaming with communication and finding nearby devices. It posed an unusual question: what if other people's presence became part of the game space? That question outlived the particular hardware platform.
+### 2. cybiko — Кто отказался? / Who said no?
+С карманного компьютера Cybiko можно было отправить игру товарищу, который сидит рядом. Выберите файл, затем команду Upload, найдите в списке имя друга и нажмите Enter. В ответ приходит отказ. Другу неинтересна игра? Не спешите с выводами. Отказ мог прислать сам Cybiko. Сообщение о том, что в памяти не хватает места, видел только получатель.
+On a Cybiko you could send a game to a friend nearby. Pick a file, choose Upload, select a name and press Enter. If a message came back saying the transfer had been turned down, what did that tell you about your friend? Very little. Their Cybiko could refuse on its own. Only the recipient saw the message about running out of space.
+**Evidence:** cybiko:1
 
-### 3. n-gage — Нарушить границу между устройствами / Crossing the boundary between devices
-N-Gage пыталась объединить игровую консоль и телефон, а позднее превратить имя консоли в сервис. Это два разных эксперимента с границей платформы. Может быть, важнее не единое железо, а то, как человек получает и запускает игры.
-N-Gage tried combining a game console and a telephone, then later turning the console's name into a service. These were two different experiments with the platform's boundary. Perhaps access to games matters more than one uniform piece of hardware.
+### 3. n-gage — Куда делись A и B? / Where did A and B go?
+В 2008 году Nokia запустила сервис для нескольких моделей под знакомым именем N-Gage. Так назывался её игровой телефон. Попробуйте найти игровые кнопки на первой модели Nokia N95. Для начала поверните телефон горизонтально. Когда в редакции All About Symbian запустили игру для N-Gage, две средние клавиши управления музыкой превратились в A и B. Настраивать ничего не пришлось.
+In 2008 Nokia launched a service for several phones under a familiar name. N-Gage had been its gaming phone. Try spotting the game buttons on an original Nokia N95 held sideways. In a test by All About Symbian, the two middle keys for playing music became A and B as soon as an N-Gage game was running. No setup required.
+**Evidence:** n-gage:7 tour-36:2 tour-36:3
 
-### 4. playdate — Кривошип как часть дизайна / The crank as part of design
-У Playdate появился необычный аналоговый орган управления — кривошип. Его можно вращать с разной скоростью и в разные стороны. Он приглашает придумать механику вокруг движения, а не просто перенести старые действия на новую кнопку.
-Playdate introduced an unusual analogue input: a crank. It can be turned at different speeds and in either direction. It invites mechanics built around movement rather than merely putting old actions on a new button.
+### 4. playdate — Шаги задом наперёд / Footsteps in reverse
+В Crankin’s Time Travel Adventure на Playdate можно играть одной рукояткой. Покрутите её в обратную сторону и послушайте, как робот пятится. Даже стук его шагов звукорежиссёр Мэттью Гримм изобразил голосом. Шаги должны были узнаваться и при обратной прокрутке. Чтобы Гримм мог точно подогнать звук, программист Шон Инман присылал ему две версии записи игры, обычную и замедленную вдвое.
+You can play Crankin’s Time Travel Adventure on Playdate with the crank alone. Turn it back and listen to the robot retrace his steps. Sound designer Matthew Grimm made even those footsteps with his voice. They had to sound like footsteps backwards too. To help him get the timing right, programmer Shaun Inman sent him videos at normal speed and half speed.
 **Play:** a locally owned crank-focused Playdate title such as Crankin's Time Travel Adventure if available and compatible.
+**Evidence:** playdate:11 playdate:12
 
-### 5. playdate — Игры как серия открытий / Games as a series of discoveries
-Первый сезон Playdate строился вокруг постепенного появления игр. Само ожидание следующего произведения стало частью знакомства с устройством. Распространение софта тоже может быть творческим решением.
-Playdate's first season was built around games arriving gradually. Anticipating the next work became part of getting to know the device. Software distribution can itself be a creative decision.
+### 5. playdate — Две маленькие руки / Two little arms
+Вернёмся в меню Playdate. Здесь для кнопки A есть работа. В первом сезоне каждую неделю приходили две игры в подарочной упаковке. Стив Деннис описал, что происходило при нажатии на A. Две крошечные механические руки развязывали бант, и в облаке конфетти появлялась игра. Перед тем как открыть подарок, присмотритесь к обёртке. Автор игры может спрятать в узоре подсказку.
+Back in the Playdate menu, A has a job to do. In the first season, two games arrived each week wrapped like presents. Steve Dennis described what happened when you pressed A. Two little robot arms undid the bow and the game appeared in a shower of confetti. Look closely at the paper before you unwrap it. The game’s creator can put a clue in the pattern.
+**Evidence:** playdate:3 tour-36:4 tour-36:5
 
-### 6. makecode, arduboy — История продолжается / The story continues
-Современные независимые устройства позволяют автору экспериментировать с правилами, железом и способом создания игры. Не нужно повторять форму самой успешной консоли. История карманного гейминга ещё не закончилась: следующий необычный игровой мир может создать кто угодно.
-Modern independent devices let authors experiment with rules, hardware and the way games are made. They need not imitate the most successful console's shape. Pocket gaming history is not over: anyone could create the next unusual game world.
+### 6. makecode, arduboy — Одна кнопка, два правила / One button, two rules
+В Space Destroyer для MakeCode Arcade нажмите A, и ваш корабль выстрелит вверх. В StepTower для Arduboy кнопкой A сбрасывают на башню движущийся блок. Всё, что выступает за край, отсекается. На столько же сузится и следующий блок. Промахнулись совсем? Теперь A начинает игру заново. Как бы вы на месте автора дали игроку шанс вернуть блоку прежнюю ширину?
+In MakeCode Arcade’s Space Destroyer, press A and a shot flies up from your ship. In StepTower for Arduboy, A drops a moving block onto a tower. Any part that sticks out gets cut off. The next block is that much narrower. Miss the tower completely and A means start again. If you wrote the game, how would you let the player earn that width back?
 **Play:** compare a locally available original MakeCode game with an Arduboy homebrew title; identify one design decision shaped by each device.
-**Additional sources:** https://play.date/ ; https://sdk.play.date/inside-playdate/
+**Evidence:** makecode:4 tour-36:6 tour-36:7

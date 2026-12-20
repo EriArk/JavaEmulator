@@ -41,7 +41,7 @@
     "tour-33": "Aprender brincando",
     "tour-34": "Monte seu próprio videogame",
     "tour-35": "Os menores mundos dos jogos",
-    "tour-36": "As velhas regras já não valem"
+    "tour-36": "As regras mudam"
   },
   "stops": {
     "01-01": {
@@ -789,28 +789,28 @@
       "narration": "Em uma aula do Microsoft MakeCode Arcade, leve um personagem aos quatro cantos da tela e anote as coordenadas. Agora é hora de trabalhar em dupla. Um dos alunos move o personagem até ele sumir da tela. O outro aperta A para consultar a posição e precisa trazê-lo de volta usando só duas direções, uma na vertical e outra na horizontal."
     },
     "32-01": {
-      "title": "Algo já na mochila",
-      "narration": "Um dicionário eletrônico ajuda a encontrar palavras, armazenar material de aprendizagem e trabalhar com uma pequena tela. Ele tem um processador e teclas.Para um autor de software, é uma base viável para uma pequena máquina de jogo."
+      "title": "Para que serve o cabo?",
+      "narration": "Abra a caixa do BBK 4988, um dicionário eletrônico para estudantes chineses. Os fones de ouvido servem para as aulas de inglês. O aparelho traz dois dicionários Longman e um teclado sob a tampa, como num notebook. E o cabo? Ele conecta o aparelho ao computador. Com o programa PC Link da BBK, cabia na mochila uma aventura inteira chamada Fu Mo Ji."
     },
     "32-02": {
-      "title": "Mecânica familiar em um caso inesperado",
-      "narration": "Wenquxing poderia hospedar quebra-cabeças e aventuras de role-playing. Para seus criadores, uma exibição modesta não era uma razão para abandonar um gênero, mas uma condição de design."
+      "title": "Desenhe sua cidade",
+      "narration": "No Wenquxing NC1020 de MrFang, as teclas roxas da primeira fileira permitiam passar do dicionário aos exercícios de vocabulário. A tela tinha 160 pontos de largura por 80 de altura. Para uma tela desse tamanho, Diannao Wawa criou um jogo de compra e venda de imóveis com cartas e um editor para desenhar mapas no computador."
     },
     "32-03": {
-      "title": "Heróis de ouro",
-      "narration": "Golden Heroes é um exemplo de um jogo de RPG desta cultura, interface, diálogo e ações baseadas em turnos formam uma aventura onde um estranho poderia esperar apenas tradução de palavras. Tente ver o dispositivo como um sistema de jogo."
+      "title": "Um reencontro de dez minutos",
+      "narration": "Um jogador chinês contou que em 2002 entrou para a escola de artes marciais de Wudang na edição de ouro de Yingxiong Tanshuo para o NC1020. O herói treinava tai chi com e sem espada. Vinte e dois anos depois, o jogador comprou um Wenquxing usado. Pensou que passaria noites até terminar a aventura. Em dez minutos, guardou o dicionário na gaveta."
     },
     "32-04": {
-      "title": "Não um dicionário universal",
-      "narration": "Diferentes modelos e famílias de dicionários eletrônicos usavam diferentes ambientes de execução. Os jogos BBK e Wenquxing não podem ser considerados intercambiáveis, pois o formato e a geração de hardware são tão importantes quanto o título na tela."
+      "title": "Invente um feitiço",
+      "narration": "De volta à BBK, o jogo Fu Mo Ji vinha em um arquivo GAM. No catálogo, a edição com som aparece em uma linha separada. O jogo saiu em junho de 2004. Um mês depois, os dois autores divulgaram as ferramentas que usaram. O kit BBKRPG trazia editores de personagens, objetos e feitiços para você criar sua própria aventura."
     },
     "32-05": {
-      "title": "Um arquivo às vezes começa com uma pergunta",
-      "narration": "A documentação para alguns ambientes, incluindo aqueles associados ao nome LavaX, está incompleta. Um único arquivo recuperado não é suficiente para inventar a origem de uma tecnologia. Um honesto \"ainda não conhecido\" ajuda futuros pesquisadores mais do que uma bela lenda."
+      "title": "Qual é o modelo?",
+      "narration": "A tampa diz Wenquxing. Será que o jogo Shenzhou roda nele? Os autores pediam certificação Lava de 20 KB e citavam o NC3000. Veja uma tabela que os usuários compartilharam em um fórum em 2005. Nesse modelo, os programas em LavaX 1.4 tinham 20 KB de memória de trabalho à disposição. No NC1020, só oito."
     },
     "32-06": {
-      "title": "Os jogos não pertencem apenas aos consoles",
-      "narration": "Um proprietário de dicionário poderia criar ou descobrir um jogo sem comprar outro aparelho, o que é especialmente valioso para um museu: a cultura de jogos de bolso se desenvolve onde as pessoas têm acesso a objetos programáveis, não apenas onde o mercado de consoles espera."
+      "title": "Um ponto em queda livre",
+      "narration": "O relato de MrFang levou Raymond a se lembrar de quando escrevia jogos em GVBASIC no próprio Wenquxing NC2600C, nos tempos de escola. Abandonou uma aventura quando a rolagem da tela ficou complicada. No jogo que considerava seu melhor trabalho, era preciso guiar um ponto em queda livre até a meta sem tocar nas bordas, nos obstáculos nem no próprio rastro."
     },
     "33-01": {
       "title": "Duas respostas certas",
@@ -885,28 +885,28 @@
       "narration": "Vamos voltar à corrida da entrada. A versão anterior, Radical Racing: Rivalry, rodava na tela monocromática do Arduboy. Como saber a hora de subir a marcha? De ouvido não dá. NK0d3R abriu mão do som para poupar memória. Fique de olho no indicador de superaquecimento. Se a barra encher, o motor explode."
     },
     "36-01": {
-      "title": "Uma tentativa de mudar a tela em si",
-      "narration": "O R-Zone propôs colocar uma imagem diante dos olhos sem se tornar um moderno sistema de realidade virtual completa, lembrando experimentos ousados e às vezes imperfeitos. A novidade só se torna útil se produzir uma brincadeira interessante."
+      "title": "A de acelerar",
+      "narration": "Em Indy 500 para o R-Zone da Tiger, você segura o controle nas mãos e leva a pista na cabeça. A viseira reflete a imagem para o olho direito. A acelera e B freia. Depois de uma batida, fique de olho na letra P. Entre na faixa da direita e aperte B para parar nos boxes. Se bater pela sétima vez antes do conserto, acabou a corrida."
     },
     "36-02": {
-      "title": "Jogando ao lado de outros proprietários",
-      "narration": "A Cybiko conectou jogos de bolso com comunicação e localização de dispositivos próximos, colocando uma questão incomum: e se a presença de outras pessoas se tornasse parte do espaço do jogo? Essa questão sobreviveu à plataforma de hardware em particular."
+      "title": "Quem disse não?",
+      "narration": "Com um Cybiko, dava para mandar um jogo para um amigo que estivesse por perto. Você escolhia o arquivo, a opção Upload e o nome do amigo e apertava Enter. Se aparecesse um aviso de que a transferência tinha sido recusada, será que o amigo não queria o jogo? O próprio Cybiko podia recusar a transferência. Só quem ia receber o arquivo via o aviso de falta de espaço."
     },
     "36-03": {
-      "title": "Atravessando a fronteira entre dispositivos",
-      "narration": "O N-Gage tentou combinar um console de jogos e um telefone, e mais tarde transformou o nome do console em um serviço. Essas foram duas experiências diferentes com o limite da plataforma.Talvez o acesso a jogos seja mais importante do que uma peça uniforme de hardware."
+      "title": "Cadê o A e o B?",
+      "narration": "Em 2008, a Nokia lançou um serviço para vários celulares com um nome conhecido, N-Gage. Era o nome do seu celular para jogos. Vire um Nokia N95 da primeira versão na horizontal. Achou os botões de jogo? No teste do site All About Symbian, as duas teclas centrais do controle de música viraram A e B ao iniciar um jogo do N-Gage. Sem precisar configurar nada."
     },
     "36-04": {
-      "title": "A manivela como parte do design",
-      "narration": "Playdate introduziu uma entrada analógica incomum: uma manivela, que pode ser girada em diferentes velocidades e em qualquer direção. Ela convida a mecânica construída em torno do movimento, em vez de simplesmente colocar ações antigas em um novo botão."
+      "title": "Passos de trás para a frente",
+      "narration": "Para jogar Crankin’s Time Travel Adventure no Playdate, basta a manivela. Gire no sentido contrário e ouça o robô voltar pelo mesmo caminho. O designer de som Matthew Grimm fez até o barulho dos passos com a própria voz. Era preciso reconhecer os passos mesmo ouvindo a gravação de trás para a frente. Para ajudar a sincronizar o som, o programador Shaun Inman mandava vídeos na velocidade normal e na metade da velocidade."
     },
     "36-05": {
-      "title": "Jogos como uma série de descobertas",
-      "narration": "A primeira temporada do Playdate foi construída em torno de jogos que chegaram gradualmente. Antecipar o próximo trabalho tornou-se parte do conhecimento do dispositivo.A distribuição de software pode ser uma decisão criativa."
+      "title": "Dois bracinhos",
+      "narration": "De volta ao menu do Playdate, o botão A tem uma tarefa. Na primeira temporada, chegavam dois jogos por semana, embrulhados para presente. Steve Dennis contou o que acontecia quando se apertava A. Dois bracinhos mecânicos desatavam o laço e o jogo aparecia numa chuva de confetes. Antes de abrir o presente, repare no papel. Quem fez o jogo pode ter escondido uma pista na estampa."
     },
     "36-06": {
-      "title": "A história continua",
-      "narration": "Os dispositivos independentes modernos permitem que os criadores experimentem regras, hardware e a forma como os jogos são feitos, sem precisar imitar a forma dos consoles mais bem sucedidos. A história dos jogos de bolso não acabou: qualquer um pode criar o próximo mundo de jogo incomum."
+      "title": "Um botão, duas regras",
+      "narration": "Em Space Destroyer para MakeCode Arcade, aperte A e sua nave vai atirar para cima. Em StepTower para Arduboy, A solta um bloco em movimento sobre uma torre. A parte que fica para fora é cortada. O próximo bloco perde essa mesma largura. Errou a torre por completo? Agora A serve para recomeçar. Se você criasse o jogo, como o jogador poderia recuperar a largura perdida?"
     }
   }
 }
