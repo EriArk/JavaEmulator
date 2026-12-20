@@ -189,28 +189,28 @@
       "narration": "Palm Pre ofrecía multitarea basada en tarjetas y tecnologías web para aplicaciones. Nos recuerda que el smartphone moderno no fue el resultado inevitable de una idea ganadora. Varios proyectos exploraron diferentes respuestas."
     },
     "07-01": {
-      "title": "Internet en el bolsillo",
-      "narration": "Antes de la era de los teléfonos inteligentes, el i-mode japonés ya conectaba los teléfonos a un mundo de servicios. En 2001, i-appli añadió aplicaciones Java descargables y surgió un mercado de juegos que muchos propietarios de teléfonos en el extranjero rara vez veían."
+      "title": "Juegos y adivinación",
+      "narration": "En abril de 2001, para jugar al mahjong con un amigo en la red japonesa de NTT DoCoMo, abrías el menú i-appli. De «Juegos y adivinación» pasabas a «Juegos en red». Allí, por 300 yenes al mes, podías suscribirte a cuatro juegos de G-MODE. Con el mahjong venían Tetris, Othello y un juego de cartas llamado Daifugō."
     },
     "07-02": {
-      "title": "Java familiar, reglas desconocidas",
-      "narration": "DoJa proporcionó sus propias interfaces para gráficos, sonido y datos, por lo que la palabra Java en un teléfono no garantizaba que un MIDlet europeo funcionara. El lenguaje de programación importaba, pero también el perfil."
+      "title": "Hasta los fantasmas corrían más",
+      "narration": "El periodista Kenji Saito probó Pac-Man en este móvil de tapa. En el nuevo NEC hasta los fantasmas corrían más, observó. Dentro de la misma red, el ritmo de un juego podía cambiar de un móvil a otro. En J-PHONE, rival de DoCoMo, la propia Sega participó en la creación de herramientas para juegos. Veamos qué aportó."
     },
     "07-03": {
-      "title": "Su propia red, sus propios juegos",
-      "narration": "J-PHONE desarrolló J-SKY y su propia variedad de aplicaciones Java. En los coloridos teléfonos Sharp, los autores podían usar características gráficas distintivas.Cambiar de operador a veces significaba entrar en otro mundo de software."
+      "title": "El noveno dibujo",
+      "narration": "Smilebit, un estudio de Sega, ayudó a J-PHONE a incorporar a su biblioteca JSCL los sprites, esas pequeñas imágenes que se mueven. En una lección de programación hicieron falta ocho dibujos para darle dos posturas a un corredor. El noveno era una pelota con dos variantes de color. Si tocas una roja, sumas un punto. Esquiva las negras."
     },
     "07-04": {
-      "title": "Un tercer camino",
-      "narration": "KDDI introdujo EZplus para los suscriptores au en 2001. Diferentes bibliotecas y sistemas de entrega existían lado a lado en lugar de una tienda japonesa. Para un investigador, el operador, la generación y el formato de juego en particular son importantes."
+      "title": "¿Quién paga la partida?",
+      "narration": "¿Recuerdas el Daifugō de la primera parada? En junio de 2002 G-MODE ofreció a los abonados de au una versión para dos jugadores. Durante la prueba se ahorraban la cuota de suscripción. Aun así, diez minutos de juego podían costar entre 30 y 60 yenes en datos. El propio juego te avisaba cuando subía la cuenta."
     },
     "07-05": {
-      "title": "Una floración tardía",
-      "narration": "Star llevó i-appli hacia adelante a finales de la década de 2000, extendiendo Java japonés.La era de los teléfonos inteligentes estaba comenzando, pero los teléfonos con teclado aquí seguían siendo una plataforma distinta para juegos ambiciosos."
+      "title": "Una partida perdida",
+      "narration": "¿Cómo quedas con un amigo para jugar? En 2008 DOCOMO te dejaba elegir un rival en la agenda del teléfono e invitarlo desde el juego. ¿Aún no lo tenía? La invitación llevaba a la página de descarga. ¿Se había perdido el comienzo? En algunos juegos podía entrar desde el historial de invitaciones."
     },
     "07-06": {
-      "title": "Más allá de los transportistas",
-      "narration": "La historia de Japón se extiende más allá de los teléfonos: Aquaplus P/ECE ofreció un sistema de bolsillo programable, mientras que el Sharp Zaurus basado en Linux ofreció otra vía para el software de entusiastas. Juntos muestran la variedad de la experimentación local."
+      "title": "Para llevar",
+      "narration": "Vamos a asomarnos a dos escritorios. En uno, una P/ECE recibe un juego por USB. Quizá lo programó su dueño. Las herramientas para escribir en C venían en la caja. En el otro hay un Zaurus. Su dueño acaba de copiar un archivo .ipk desde el ordenador. Una vez instalado el juego, puede borrar el archivo. Ya puede desconectar el cable."
     },
     "08-01": {
       "title": "Una base común para diferentes teléfonos",

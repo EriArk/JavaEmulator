@@ -21,3 +21,7 @@ Readings for the Sharp J-SH51 and Casio A3012CA distinguish the first Java servi
 ## 2026-12-20 · 08:15 UTC · Star and the P/ECE contest
 
 The F-01A manual and the i-appli team interview describe different software. The P/ECE account separates a prototype review from the retail list and checks the prizewinner’s controls against the Japanese instructions inside the original March 2002 competition archive. Eight editions pass structure checks. No binary from the competition was run or added.
+
+## 2026-12-20 · 08:24 UTC · Sharp Zaurus and tour 07, The Japan we missed
+
+The SL-C3000 sources distinguish trials on the supplied disc from programs in internal storage. A separate developer diary describes an earlier model. Six stops in the [Japan route](routes/tour-07.json) now point to the specific exhibit references they use, including a cross-reference for the Sega transition. Both first Russian passages follow the supplied text. The catalogue, bilingual manuscript and six translation books agree on the revised sequence. The exhibit IDs and two editorial play prompts are unchanged. Android and website rendering still pending.

@@ -1,0 +1,63 @@
+{
+  "id": "tour-07",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN"
+  ],
+  "stops": {
+    "07-01": {
+      "sources": [
+        "doja:4",
+        "doja:5"
+      ],
+      "supports": "The two contemporary G-MODE reports give the path, subscription and titles. The date is anchored in the operator rollout."
+    },
+    "07-02": {
+      "sources": [
+        "doja:16",
+        "jsky:1"
+      ],
+      "supports": "Saito's Pac-Man observation, not a benchmark. Cross-reference to Sega prepares the next stop."
+    },
+    "07-03": {
+      "sources": [
+        "jsky:1",
+        "jsky:7",
+        "jsky:8"
+      ],
+      "supports": "Smilebit and JSCL. Separate tutorial by a different author demonstrates palette reuse and scoring. No claim that Smilebit wrote the lesson."
+    },
+    "07-04": {
+      "sources": [
+        "ezplus:1",
+        "ezplus:2",
+        "doja:4"
+      ],
+      "supports": "Same traditional card game and company on two services. The au version's special rules, June preview, warning and reported traffic estimate."
+    },
+    "07-05": {
+      "sources": [
+        "star:3"
+      ],
+      "supports": "DOCOMO planning staff on handling invitations, download referrals and joining from history."
+    },
+    "07-06": {
+      "sources": [
+        "piece:1",
+        "piece:2",
+        "piece:3",
+        "piece:5",
+        "zaurus:3"
+      ],
+      "supports": "Physical transfer and IPK installation, program authorship and contest. The two machines used different packages."
+    }
+  },
+  "thread": "Follow an invitation to play from an operator’s menu to a friend’s phone. Then leave the network for two ways to take a program from a computer. The first two Russian stops retain the owner’s example in issue 195 after checking the underlying sources."
+}

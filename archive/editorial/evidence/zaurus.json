@@ -1,0 +1,213 @@
+{
+  "id": "zaurus",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://ascii.jp/elem/000/000/344/344701/",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2004-10-15",
+      "by": "小西利明 / ASCII.jp",
+      "title": "SL-C3000の発表会",
+      "locator": "Demonstration by the mobile project team, dictionary paragraph",
+      "supports": "Bach entry played music, images in Kōjien and pronunciation in the English dictionary.",
+      "passages": [
+        "card"
+      ]
+    },
+    {
+      "url": "https://ascii.jp/elem/000/000/345/345070/",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2004-11-10",
+      "by": "水野 / ASCII.jp",
+      "title": "「SL-C3000」販売開始",
+      "locator": "Opening and price paragraph",
+      "supports": "Launch day at Plat’Home, 79,800 yen, one-inch hard disk, weight and changes to keyboard, included dictionaries.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://jp.sharp/support/zaurus/doc/slc3000_mn.pdf?productId=SL-C3000#page=188",
+      "type": "manual",
+      "language": "ja",
+      "date": "2004-10",
+      "by": "Sharp",
+      "title": "SL-C3000 取扱説明書 · ソフトウェアの追加／削除",
+      "locator": "Printed pp. 186–189 and 197, PDF pp. 188–191 and 199",
+      "supports": "Software websites, CD-ROM, Install_Files and settings menu. Package can be removed after installation.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://jp.sharp/support/zaurus/doc/slc3000_mn.pdf?productId=SL-C3000#page=202",
+      "type": "manual",
+      "language": "ja",
+      "date": "2004-10",
+      "by": "Sharp",
+      "title": "SL-C3000 取扱説明書 · ゲーム",
+      "locator": "Printed p. 200, list of other applications on install CD",
+      "supports": "Shanghai and 麻雀～蒼天牌～ are trial editions supplied on CD, separate from preinstalled software.",
+      "passages": [
+        "card",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://corporate.jp.sharp/corporate/info/history/only_one/item/t31.html",
+      "type": "primary",
+      "language": "ja",
+      "date": null,
+      "by": "Sharp",
+      "title": "液晶ペンコム「ザウルス」",
+      "locator": "Corporate history, PI-3000",
+      "supports": "1993 pen-based business device and later addition of communications.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://ascii.jp/elem/000/000/332/332640/",
+      "type": "interview",
+      "language": "ja",
+      "date": "2002-08-04",
+      "by": "阿蘇直樹 / ASCII.jp",
+      "title": "SL-A300 発売直前インタビュー",
+      "locator": "Page 1, オープンで自由なOS",
+      "supports": "Planning manager 藤原齋光 explains choice in 2001, reuse of Linux resources, perceived openness and schedule.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://pc.watch.impress.co.jp/docs/2002/1112/sharp1.htm",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2002-11-12",
+      "by": "PC Watch",
+      "title": "「2Wayスタイル」ザウルスSL-C700",
+      "locator": "SL-C700 description and photographs",
+      "supports": "VGA LCD, QWERTY keys and reversible display on 2002 model.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://ogapee.github.io/www/zaurus/",
+      "type": "developer",
+      "language": "ja",
+      "date": "2012-02-04",
+      "by": "ogapee",
+      "title": "SDL on Zaurus",
+      "locator": "Introduction, launcher instructions, diary for 2 and 26 Jan and 22 Jun 2003",
+      "supports": "Buttons and pen, Qtopia games tab, icons for different resolutions, SDL input fix, memory pressure during a test. Page last updated 2012.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://ogapee.github.io/www/onscripter.html",
+      "type": "developer",
+      "language": "ja",
+      "date": null,
+      "by": "ogapee",
+      "title": "ONScripter のページ",
+      "locator": "はじめに",
+      "supports": "Independent interpreter for NScripter game scripts and original data.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://jp.sharp/products/slc3000/index.html",
+      "type": "primary",
+      "language": "ja",
+      "date": "2004",
+      "by": "Sharp",
+      "title": "SL-C3000 パーソナルモバイルツール",
+      "locator": "Specifications and footnote",
+      "supports": "Lineo uLinux, PXA270, 64 MB, display, 4 GB, 298 g and conditions for seven hours.",
+      "passages": [
+        "facts",
+        "4.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://jp.sharp/products/slc3000/text/4gbhd.html",
+      "type": "primary",
+      "language": "ja",
+      "date": "2004",
+      "by": "Sharp",
+      "title": "約4GBハードディスク搭載",
+      "locator": "First two notes, USB drive",
+      "supports": "No special driver for storage, 2.9 GB free at shipment.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/20994.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2004-10-15",
+      "by": "津田啓夢 / ケータイ Watch",
+      "title": "4GB HDD搭載の新ザウルス",
+      "locator": "User area paragraph and question to 中川博英",
+      "supports": "Capacity breakdown, shock absorption and projected production, not actual sales.",
+      "passages": [
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://jp.sharp/support/zaurus/doc/slc3000_mn.pdf?productId=SL-C3000#page=18",
+      "type": "manual",
+      "language": "ja",
+      "date": "2004-10",
+      "by": "Sharp",
+      "title": "SL-C3000 取扱説明書 · 本体について",
+      "locator": "Printed pp. 15–16, hard disk lamp and crowded train warnings",
+      "supports": "Avoid jolting the drive and strong pressure on a crowded train.",
+      "passages": [
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://pc.watch.impress.co.jp/docs/2004/1015/sharp.htm",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2004-10-15",
+      "by": "PC Watch",
+      "title": "新ザウルス「SL-C3000」",
+      "locator": "Modes, specifications and captions",
+      "supports": "Rotating display, slot and 640 × 480 resolution.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The ONScripter diary concerns earlier Zaurus models. It does not establish playability of particular novels on the pictured SL-C3000. No model name for the game in the January 26 entry. No evidence for the same collection of programs on the PI series.",
+    "Sharp describes a hard disk. The launch report specifies one inch. Removed the more specific drive brand from the label. Initial free space, total user area and physical capacity are three different numbers. The production plan does not measure sales."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN"
+  ]
+}

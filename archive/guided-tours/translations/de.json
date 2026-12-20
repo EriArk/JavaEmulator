@@ -12,7 +12,7 @@
     "tour-04": "Ein Computer für die Hosentasche",
     "tour-05": "Die letzten Jahre der Zifferntastatur",
     "tour-06": "Der Weg zum heutigen Handy",
-    "tour-07": "Das Japan, das wir verpasst haben",
+    "tour-07": "Das Japan, das uns entging",
     "tour-08": "Der koreanische Weg",
     "tour-09": "Chinas Taschenwelten",
     "tour-10": "Europäische Experimente",
@@ -189,28 +189,28 @@
       "narration": "Palm Pre bot kartenbasiertes Multitasking und Web-Technologien für Anwendungen. Es erinnert uns daran, dass das moderne Smartphone nicht das unvermeidliche Ergebnis einer einzigen Gewinneridee war. Mehrere Projekte untersuchten verschiedene Antworten."
     },
     "07-01": {
-      "title": "Das Internet in der Tasche",
-      "narration": "Schon vor dem Smartphone-Zeitalter vernetzte Japans i-mode Handys mit einer Welt von Dienstleistungen. 2001 ergänzte i-appli das Angebot um herunterladbare Java-Anwendungen. Ein Spielemarkt entstand, den viele Handybesitzer im Ausland selten sahen."
+      "title": "Spiele und Wahrsagerei",
+      "narration": "Im April 2001 begann eine Partie Mahjong mit einem Freund beim japanischen Netzbetreiber NTT DoCoMo im i-appli-Menü. Über „Spiele und Wahrsagerei“ kam man zu „Netzwerkspiele“. Dort gab es für 300 Yen im Monat vier Spiele von G-MODE im Abo. Zu Mahjong kamen Tetris, Othello und das Kartenspiel Daifugō."
     },
     "07-02": {
-      "title": "Vertrautes Java, unbekannte Regeln",
-      "narration": "DoJa stellte eigene Schnittstellen für Grafik, Ton und Daten zur Verfügung. Das Wort Java auf einem Handy war also keine Garantie dafür, dass ein europäisches MIDlet funktionieren würde: Die Programmiersprache war wichtig, aber das Profil auch."
+      "title": "Sogar die Geister wurden schneller",
+      "narration": "Der Journalist Kenji Saito probierte Pac-Man auf diesem Klapphandy aus. Auf dem neuen NEC rannten sogar die Geister schneller, fiel ihm auf. Im selben Netz konnte sich das Spieltempo von Handy zu Handy ändern. Beim Konkurrenten J-PHONE arbeitete Sega selbst an den Werkzeugen für Spiele. Sehen wir uns den Beitrag genauer an."
     },
     "07-03": {
-      "title": "Ein eigenes Netzwerk, eigene Spiele",
-      "narration": "J-PHONE entwickelte J-SKY und eine Vielzahl eigener Java-Anwendungen. Auf farbenfrohen Sharp-Handys konnten Autoren unverwechselbare Grafikfunktionen verwenden, ein Betreiberwechsel bedeutete manchmal den Einstieg in eine andere Softwarewelt."
+      "title": "Die neunte Zeichnung",
+      "narration": "Das Sega-Studio Smilebit half J-PHONE dabei, die Bibliothek JSCL um Sprites zu erweitern, kleine bewegliche Bilder. In einer Programmierlektion brauchte der Läufer für zwei Posen acht Zeichnungen. Die neunte war ein Ball. Eine Zeichnung, zwei Farben. Wer einen roten Ball berührt, bekommt einen Punkt. Den schwarzen weicht man besser aus."
     },
     "07-04": {
-      "title": "Ein dritter Weg",
-      "narration": "KDDI führte 2001 EZplus für Au-Abonnenten ein, wobei verschiedene Bibliotheken und Liefersysteme nebeneinander bestanden, anstatt eines japanischen Stores. Für einen Forscher spielt der jeweilige Carrier, die Generation und das Spielformat eine Rolle."
+      "title": "Wer zahlt die Partie?",
+      "narration": "Erinnern Sie sich an Daifugō von der ersten Station? Im Juni 2002 bot G-MODE den Kunden von au eine Fassung für zwei Spieler an. In der Probezeit entfiel die Abogebühr. Zehn Minuten Spielzeit konnten trotzdem 30 bis 60 Yen für die Datenübertragung kosten. Das Spiel warnte sogar, wenn die Rechnung stieg."
     },
     "07-05": {
-      "title": "Eine späte Blüte",
-      "narration": "Star führte i-appli in den späten 2000er Jahren weiter und erweiterte japanischen Java. Die Smartphone-Ära begann, aber Tastatur-Handys blieben hier eine eigenständige Plattform für ehrgeizige Spiele."
+      "title": "Eine Partie verpasst",
+      "narration": "Wie einigen Sie sich mit einem Freund auf ein Spiel? 2008 konnte man bei DOCOMO mitten im Spiel einen Gegner im Telefonbuch auswählen und einladen. Der Freund besaß das Spiel noch gar nicht? Die Einladung führte zum Download. Den Anfang verpasst? Bei manchen Spielen konnte man aus der Liste verpasster Einladungen noch einsteigen."
     },
     "07-06": {
-      "title": "Jenseits der Träger",
-      "narration": "Japans Geschichte geht über Telefone hinaus: Aquaplus P/ECE bot ein programmierbares Pocket-System, während das Linux-basierte Sharp Zaurus einen weiteren Weg zu Enthusiastensoftware bot. Zusammen zeigen sie die Vielfalt der lokalen Experimente."
+      "title": "Zum Mitnehmen",
+      "narration": "Schauen wir uns zwei Schreibtische an. Auf dem ersten empfängt ein P/ECE ein Spiel über USB. Vielleicht hat der Besitzer es selbst geschrieben. Das Werkzeug zum Programmieren in C lag bei. Auf dem zweiten steht ein Zaurus. Sein Besitzer hat eine .ipk-Datei vom PC kopiert. Sobald das Spiel installiert ist, kann die Datei weg. Stecker ziehen und los!"
     },
     "08-01": {
       "title": "Eine gemeinsame Grundlage für verschiedene Telefone",

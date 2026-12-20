@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "editorialStatus": "draft-for-review",
-  "snapshot": "2026-11-22",
+  "editorialStatus": "See archive/editorial/PROGRESS.md for per-record evidence and delivery status",
+  "snapshot": "2026-12-20",
   "group": "pocket-computers",
   "locales": [
     "en",
@@ -700,48 +700,444 @@
       "image": "design-concepts/platform-stickers/zaurus.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.trisoft.de/en_slc3000.htm",
-        "https://www.trisoft.de/en_c3000howto.htm",
-        "https://github.com/roge-rm/frond/tree/v0.21.0"
+        "https://ascii.jp/elem/000/000/344/344701/",
+        "https://ascii.jp/elem/000/000/345/345070/",
+        "https://jp.sharp/support/zaurus/doc/slc3000_mn.pdf?productId=SL-C3000#page=188",
+        "https://jp.sharp/support/zaurus/doc/slc3000_mn.pdf?productId=SL-C3000#page=202",
+        "https://corporate.jp.sharp/corporate/info/history/only_one/item/t31.html",
+        "https://ascii.jp/elem/000/000/332/332640/",
+        "https://pc.watch.impress.co.jp/docs/2002/1112/sharp1.htm",
+        "https://ogapee.github.io/www/zaurus/",
+        "https://ogapee.github.io/www/onscripter.html",
+        "https://jp.sharp/products/slc3000/index.html",
+        "https://jp.sharp/products/slc3000/text/4gbhd.html",
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/20994.html",
+        "https://jp.sharp/support/zaurus/doc/slc3000_mn.pdf?productId=SL-C3000#page=18",
+        "https://pc.watch.impress.co.jp/docs/2004/1015/sharp.htm"
       ],
       "specs": {
         "display": "640 × 480 px",
-        "media": "4 GB Microdrive"
+        "media": "4 GB HDD",
+        "processor": "Intel PXA270 · 416 MHz"
       },
       "copy": {
         "en": {
-          "headline": "Linux with a folding screen",
-          "article": "Sharp's SL-C3000 appeared in 2004 with a miniature keyboard and a display that could swivel around and fold into a stylus-operated tablet. A four-gigabyte Microdrive inside gave the pocket computer unusually generous storage. Its Linux-based Qtopia interface could install applications from IPK packages, including games. Unlike a dedicated handheld console, the Zaurus could accommodate documents, development tools and entertainment side by side, in a machine that looked like a notebook reduced to pocket size."
+          "headline": "Bach in a pocket dictionary",
+          "article": "Look up Bach in the dictionary on Sharp’s SL-C3000 and you could hear his music. A reporter at the October 2004 presentation in Japan singled out that demonstration. The fifth edition of Kōjien sat on the hard disk, along with a pair of English and Japanese dictionaries. To find the games you had to look in the box. The installation CD held trial editions of Shanghai and a mahjong game called 麻雀～蒼天牌～."
         },
         "ru": {
-          "headline": "Linux под откидным экраном",
-          "article": "В 2004 году Sharp выпустила SL-C3000 с миниатюрной клавиатурой и экраном, который можно было развернуть и сложить в планшет для работы стилусом. Внутри находился четырёхгигабайтный Microdrive — внушительный накопитель для карманного компьютера тех лет. Интерфейс Qtopia на основе Linux позволял устанавливать приложения из пакетов IPK, в том числе игры. В отличие от обычной портативной приставки, Zaurus вмещал документы, инструменты разработки и развлечения, оставаясь похожим на уменьшенный до карманных размеров ноутбук."
+          "headline": "Бах в карманном словаре",
+          "article": "Стоило найти в словаре на Sharp SL-C3000 статью о Бахе, и можно было послушать его музыку. Эту сцену особо отметил корреспондент, побывавший на японской презентации в октябре 2004 года. На жёстком диске лежало пятое издание «Кодзиэн», а рядом англо-японский и японско-английский словари. За играми следовало заглянуть в коробку. На установочном диске были пробные версии «Шанхая» и маджонга 麻雀～蒼天牌～."
         },
         "fr": {
-          "headline": "Linux sur une machine à clapet",
-          "article": "Le SL-C3000 de Sharp est apparu en 2004 avec un clavier miniature et un écran qui pouvait pivoter et se plier en une tablette actionnée par un stylet. Un microdrive de quatre gigaoctets à l'intérieur donnait à l'ordinateur de poche un stockage exceptionnellement généreux. Son interface Qtopia basée sur Linux pouvait installer des applications à partir de paquets IPK, y compris des jeux. Contrairement à une console portative dédiée, le Zaurus pouvait accueillir des documents, des outils de développement et des divertissements côte à côte, dans une machine qui ressemblait à un ordinateur portable réduit à la taille d'une poche."
+          "headline": "Bach dans un dictionnaire de poche",
+          "article": "À l’article Bach du dictionnaire du Sharp SL-C3000, on pouvait écouter sa musique. Un journaliste présent à la démonstration d’octobre 2004 au Japon en a fait le point fort de son compte rendu. Le disque dur contenait la cinquième édition du Kōjien et deux dictionnaires bilingues anglais et japonais. Pour trouver les jeux, il fallait fouiller la boîte. Le CD d’installation proposait les versions d’essai de Shanghai et du jeu de mah-jong 麻雀～蒼天牌～."
         },
         "de": {
-          "headline": "Linux mit Klappdisplay",
-          "article": "Sharps SL-C3000 erschien 2004 mit einer Miniatur-Tastatur und einem Display, das sich drehen und zu einem Tablet mit Stiftbedienung falten ließ. Ein vier Gigabyte Microdrive im Inneren gab dem Pocket-Computer ungewöhnlich großzügigen Speicherplatz. Seine Linux-basierte Qtopia-Schnittstelle konnte Anwendungen aus IPK-Paketen installieren, einschließlich Spiele. Im Gegensatz zu einer dedizierten Handheld-Konsole konnte der Zaurus Dokumente, Entwicklungstools und Unterhaltung nebeneinander aufnehmen, in einem Gerät, das wie ein Notebook in Taschengröße aussah."
+          "headline": "Bach im Taschenwörterbuch",
+          "article": "Wer im Wörterbuch des Sharp SL-C3000 unter Bach nachschlug, konnte seine Musik hören. Ein Reporter hob diese Vorführung bei der Präsentation im Oktober 2004 in Japan eigens hervor. Auf der Festplatte lagen die fünfte Ausgabe des Kōjien und zwei Wörterbücher für Englisch und Japanisch. Die Spiele fand man in der Schachtel. Auf der Installations-CD gab es Testversionen von Shanghai und dem Mahjong-Spiel 麻雀～蒼天牌～."
         },
         "es": {
-          "headline": "Linux con pantalla abatible",
-          "article": "El SL-C3000 de Sharp apareció en 2004 con un teclado en miniatura y una pantalla que podía girar y doblarse en una tableta operada por lápiz óptico. Una unidad microdrive de cuatro gigabytes dentro de la computadora de bolsillo le dio un almacenamiento inusualmente generoso. Su interfaz Qtopia basada en Linux podía instalar aplicaciones de paquetes IPK, incluidos juegos. A diferencia de una consola de mano dedicada, el Zaurus podía acomodar documentos, herramientas de desarrollo y entretenimiento lado a lado, en una máquina que parecía un cuaderno reducido al tamaño de un bolsillo."
+          "headline": "Bach en un diccionario de bolsillo",
+          "article": "Al buscar a Bach en el diccionario del Sharp SL-C3000 se podía escuchar su música. Un periodista que asistió a la presentación japonesa de octubre de 2004 destacó esa demostración. El disco duro contenía la quinta edición del Kōjien y dos diccionarios bilingües de inglés y japonés. Los juegos había que buscarlos en la caja. El CD de instalación traía versiones de prueba de Shanghai y del juego de mahjong 麻雀～蒼天牌～."
         },
         "pt-BR": {
-          "headline": "Linux com tela dobrável",
-          "article": "O SL-C3000 da Sharp apareceu em 2004 com um teclado em miniatura e uma tela que podia girar e dobrar em um tablet operado por caneta. Um microdrive de quatro gigabytes dentro deu ao computador de bolso um armazenamento incomumente generoso. Sua interface Qtopia baseada em Linux podia instalar aplicativos de pacotes IPK, incluindo jogos. Diferente de um console portátil dedicado, o Zaurus podia acomodar documentos, ferramentas de desenvolvimento e entretenimento lado a lado, em uma máquina que parecia um notebook reduzido ao tamanho de bolso."
+          "headline": "Bach no dicionário de bolso",
+          "article": "Quem procurava Bach no dicionário do Sharp SL-C3000 podia ouvir a música dele. Um jornalista que assistiu à apresentação no Japão em outubro de 2004 destacou essa demonstração. No disco rígido estavam a quinta edição do Kōjien e dois dicionários bilíngues de inglês e japonês. Para achar os jogos, era preciso olhar dentro da caixa. O CD de instalação trazia versões de demonstração de Shanghai e do jogo de mahjong 麻雀～蒼天牌～."
         },
         "ja": {
-          "headline": "折りたたみ式の画面でLinuxを",
-          "article": "シャープのSL-C3000は2004年に小型キーボードとスタイラス操作のタブレットに折り畳めるディスプレイで登場した。4ギガバイトのマイクロドライブはポケットコンピュータに異常に豊富なストレージを与えた。LinuxベースのQtopiaインターフェースはゲームを含むIPKパッケージからアプリケーションをインストールできた。専用のハンドヘルドコンソールとは異なり、ザウラスは文書、開発ツール、エンターテインメントをポケットサイズに縮小したノートパソコンのように見えるマシンに並行して収容できた。"
+          "headline": "ポケットの辞書で聴くバッハ",
+          "article": "シャープのSL-C3000で『広辞苑』の「バッハ」を引くと、曲まで聴けた。2004年10月の発表会で、この実演に注目した記者がいた。ハードディスクには『広辞苑 第五版』と『ジーニアス英和辞典』『ジーニアス和英辞典』が入っていた。ゲームを探すなら箱の中だ。付属のインストールCD-ROMには『上海』と『麻雀～蒼天牌～』の体験版が収められていた。"
         },
         "zh-CN": {
-          "headline": "翻盖屏幕上的 Linux",
-          "article": "夏普SL-C3000于2004年推出,具有微型键盘和可旋转并折叠成笔式平板电脑的显示屏,内置4GB Microdrive 存储器,可安装 IPK 软件包中的应用程序,包括游戏。 与专用的手持式游戏机不同,Zaurus 能够同时容纳文档、开发工具和娱乐,看起来就像一台缩小到口袋尺寸的笔记本电脑。"
+          "headline": "在口袋辞典里听巴赫",
+          "article": "用夏普 SL-C3000 查《广辞苑》的巴赫词条，还能听到他的音乐。2004 年 10 月，一位到日本发布会现场的记者特意记下了这段演示。硬盘里装着第五版《广辞苑》和一对英日、日英辞典。游戏则得去包装盒里找。随附的安装光盘收录了《上海》和《麻雀～蒼天牌～》的试玩版。"
         }
-      }
+      },
+      "sourceLabels": [
+        "ASCII.jp · SL-C3000の発表会 · 2004-10-15",
+        "ASCII.jp · 「SL-C3000」販売開始 · 2004-11-10",
+        "Sharp · SL-C3000 取扱説明書 · ソフトウェアの追加／削除 · 2004-10",
+        "Sharp · SL-C3000 取扱説明書 · ゲーム · 2004-10",
+        "Sharp · 液晶ペンコム「ザウルス」",
+        "ASCII.jp · SL-A300 発売直前インタビュー · 2002-08-04",
+        "PC Watch · 「2Wayスタイル」ザウルスSL-C700 · 2002-11-12",
+        "ogapee · SDL on Zaurus · 2012-02-04",
+        "ogapee · ONScripter のページ",
+        "Sharp · SL-C3000 パーソナルモバイルツール · 2004",
+        "Sharp · 約4GBハードディスク搭載 · 2004",
+        "ケータイ Watch · 4GB HDD搭載の新ザウルス · 2004-10-15",
+        "Sharp · SL-C3000 取扱説明書 · 本体について · 2004-10",
+        "PC Watch · 新ザウルス「SL-C3000」 · 2004-10-15"
+      ],
+      "citations": {
+        "card": [
+          1,
+          2,
+          4
+        ],
+        "facts": [
+          2,
+          10,
+          14
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What Sharp wanted from Linux",
+              "paragraphs": [
+                "In 1993 Sharp introduced a pen computer for business under the name Zaurus. The model number was PI-3000. Fax, computer communications and Internet access joined the line over the years. When work on a new generation began in early 2001, the engineers had an unusual freedom. According to product planning chief Fujiwara, the choice of operating system was open.",
+                "Sharp had shared technical information about its own system with programmers, yet customers still thought of it as closed. With Linux the team could reuse software and set its own timetable. Fujiwara discussed the choice in 2002 on the eve of the Japanese SL-A300 launch. That November Sharp showed the SL-C700, with a 640 by 480 screen that folded over the keyboard."
+              ]
+            },
+            "ru": {
+              "heading": "Зачем Sharp понадобился Linux",
+              "paragraphs": [
+                "В 1993 году под именем Zaurus вышел деловой карманный компьютер с пером. Его индекс был PI-3000. Со временем аппараты этой серии научились работать с факсом, связываться с компьютерными сетями, выходить в интернет. Когда в начале 2001 года инженеры взялись за очередное поколение, у них была редкая свобода выбора. По словам начальника отдела планирования Фудзивары, годилась любая операционная система, на которой удастся осуществить задуманное.",
+                "Sharp уже делилась с программистами техническими сведениями о собственной системе. У покупателей всё равно оставалось впечатление, что она закрытая. На Linux можно было брать готовые программы и самим решать, что и когда выпускать. Фудзивара рассказал об этом в 2002 году перед японской премьерой SL-A300. В ноябре того же года Sharp показала SL-C700 с поворотным экраном на 640 × 480 точек. Экраном можно было накрыть клавиатуру."
+              ]
+            },
+            "es": {
+              "heading": "Por qué Sharp eligió Linux",
+              "paragraphs": [
+                "En 1993 Sharp presentó con el nombre de Zaurus un ordenador de bolsillo con lápiz para uso profesional. Llevaba la referencia PI-3000. Con los años llegaron a la familia el fax, la comunicación entre ordenadores y el acceso a internet. Al empezar el desarrollo de una nueva generación a principios de 2001, los ingenieros tenían libertad para elegir el sistema operativo, según recordaba Fujiwara, jefe de planificación de producto.",
+                "Sharp ya compartía con los programadores información técnica sobre su propio sistema. Los clientes seguían viéndolo como un entorno cerrado. Linux permitía aprovechar programas existentes y marcar el ritmo del desarrollo. Fujiwara lo explicó en 2002, en vísperas del lanzamiento japonés del SL-A300. Ese noviembre Sharp presentó el SL-C700, con una pantalla giratoria de 640 × 480 puntos que se abatía sobre el teclado."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Por que a Sharp escolheu o Linux",
+              "paragraphs": [
+                "Em 1993 a Sharp lançou com o nome Zaurus um computador de bolso com caneta para uso profissional. Era o PI-3000. Com o passar dos anos, a linha ganhou fax, comunicação entre computadores e acesso à internet. Quando começou o desenvolvimento da nova geração, no início de 2001, os engenheiros tinham liberdade para escolher o sistema operacional, segundo Fujiwara, chefe de planejamento de produtos.",
+                "A Sharp já fornecia informações técnicas sobre o sistema próprio aos programadores. Mesmo assim, os clientes viam nele um ambiente fechado. Com o Linux, a equipe podia aproveitar programas existentes e estabelecer o próprio cronograma. Fujiwara explicou a escolha em 2002, às vésperas da estreia japonesa do SL-A300. Em novembro, a Sharp apresentou o SL-C700. A tela giratória de 640 × 480 pontos se dobrava sobre o teclado."
+              ]
+            },
+            "fr": {
+              "heading": "Pourquoi Sharp a choisi Linux",
+              "paragraphs": [
+                "En 1993, Sharp lance sous le nom de Zaurus un ordinateur de poche à stylet pour les professionnels. Il porte la référence PI-3000. Au fil des ans, la gamme accueille la télécopie, la communication avec des ordinateurs et l’accès à Internet. Quand le chantier d’une nouvelle génération s’ouvre début 2001, le choix du système d’exploitation reste libre, se souvient Fujiwara, responsable de la planification des produits.",
+                "Sharp avait communiqué aux développeurs des informations sur son propre système. Le public continuait pourtant de le juger fermé. Linux permettait de réutiliser des logiciels et de décider du calendrier de développement. Fujiwara s’en est expliqué en 2002 à la veille de la sortie japonaise du SL-A300. En novembre, Sharp présentait le SL-C700 dont l’écran orientable de 640 × 480 points se rabattait sur le clavier."
+              ]
+            },
+            "de": {
+              "heading": "Warum Sharp Linux wählte",
+              "paragraphs": [
+                "1993 brachte Sharp unter dem Namen Zaurus einen Stiftcomputer für Geschäftsleute heraus. Die Modellnummer lautete PI-3000. Mit den Jahren kamen Fax, Datenfernübertragung und Internetzugang dazu. Als Anfang 2001 die Arbeit an einer neuen Generation begann, hatten die Entwickler beim Betriebssystem freie Wahl, erinnerte sich Fujiwara, der Leiter der Produktplanung.",
+                "Sharp hatte Programmierern technische Informationen zum eigenen System gegeben. Dennoch galt es bei den Kunden als verschlossen. Mit Linux konnte das Team vorhandene Software nutzen und seinen Zeitplan selbst bestimmen. Fujiwara erläuterte die Entscheidung 2002 kurz vor dem japanischen Verkaufsstart des SL-A300. Im November stellte Sharp den SL-C700 vor. Sein drehbarer Bildschirm mit 640 × 480 Punkten ließ sich über die Tastatur klappen."
+              ]
+            },
+            "ja": {
+              "heading": "シャープがLinuxを選んだわけ",
+              "paragraphs": [
+                "1993年、ビジネスの道具としてペンで操作する「ザウルス」PI-3000が登場した。シリーズが続くにつれ、ファクシミリ、パソコン通信、インターネット接続が加わる。2001年初め、次の世代の開発に取りかかった時点では、目的さえ果たせればOSは何でもよかったと、商品企画部長の藤原齋光は振り返っている。",
+                "自社のOSについても開発者に情報を出してきたつもりが、利用者には閉じた環境だと思われていた。Linuxなら既存の資産を利用でき、開発の日程も自分たちで決められる。藤原がこの経緯を語ったのは2002年、国内向けSL-A300の発売直前のことだ。その11月には、640×480ドットの画面を回転させてキーボードの上に折りたためるSL-C700が発表された。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "夏普为什么选 Linux",
+              "paragraphs": [
+                "1993 年，夏普推出了名叫 Zaurus 的笔控商务掌上电脑 PI-3000。此后，这个系列陆续加入了传真、电脑通信和上网功能。2001 年初，新一代产品开始研发。据当时的产品企划部长藤原齋光回忆，只要能实现预定的功能，操作系统选哪一种都可以。",
+                "夏普已经向开发者公开过自家系统的技术资料，但用户仍觉得这个环境很封闭。选用 Linux 可以沿用现成的软件，团队也能自己掌握开发进度。藤原是在 2002 年日本版 SL-A300 上市前讲起这段经历的。同年 11 月，夏普又发布了 SL-C700，分辨率为 640 × 480 的屏幕可以转过来，朝上盖在键盘上。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              8,
+              9
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "New Year’s Eve at the keyboard",
+              "paragraphs": [
+                "One person trying to get a game running on the SL-C700 was the programmer behind ONScripter. It read scripts written for the PC game engine NScripter. You could use the pen together with buttons or keys. Occasionally the machine stopped accepting input. In a diary entry on 2 January 2003 the author reported finally fixing it on New Year’s Eve with a change to the SDL library.",
+                "Later that month a test game at full resolution barely fitted on a 512 MB CompactFlash card. It ran with 64 MB of disk space set aside to help the working memory. Warnings about running out of memory kept popping up. The diary leaves the game unnamed."
+              ]
+            },
+            "ru": {
+              "heading": "За клавиатурой в канун Нового года",
+              "paragraphs": [
+                "Среди тех, кто взялся запускать игры на SL-C700, был автор ONScripter. Его программа читала сценарии, написанные для компьютерного движка NScripter. Пером можно было пользоваться вместе с кнопками или клавиатурой. Была одна неприятность. Временами аппарат переставал реагировать на команды. В записи от 2 января 2003 года автор сообщил, что в последний день ушедшего года наконец устранил сбой, поправив библиотеку SDL.",
+                "В конце января он попробовал игру, которая при полном разрешении едва умещалась на карте CompactFlash объёмом 512 МБ. Пришлось отвести 64 МБ под подкачку в помощь оперативной памяти. Игра шла, но то и дело всплывало предупреждение о нехватке памяти. Названия игры в дневнике нет."
+              ]
+            },
+            "es": {
+              "heading": "Nochevieja al teclado",
+              "paragraphs": [
+                "Entre quienes intentaron hacer funcionar juegos en el SL-C700 estaba el autor de ONScripter. Su programa interpretaba guiones escritos para el motor de juegos de PC NScripter. Se podía usar el lápiz junto con los botones o el teclado. A veces la máquina dejaba de responder. El 2 de enero de 2003 el autor anotó en su diario que por fin había resuelto el fallo en Nochevieja con un cambio en la biblioteca SDL.",
+                "A finales de enero probó un juego cuyos datos a plena resolución apenas cabían en una tarjeta CompactFlash de 512 MB. Logró que funcionara reservando 64 MB de espacio de intercambio para ayudar a la memoria de trabajo. Los avisos de falta de memoria aparecían una y otra vez. El diario no da el nombre del juego."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Virada do ano ao teclado",
+              "paragraphs": [
+                "Entre os que tentaram rodar jogos no SL-C700 estava o autor do ONScripter. O programa dele interpretava roteiros escritos para o NScripter, um motor de jogos de PC. Dava para usar a caneta junto com os botões ou o teclado. Às vezes a máquina parava de responder. Em 2 de janeiro de 2003, o autor registrou no diário que finalmente resolvera o problema na véspera de Ano-Novo, com uma alteração na biblioteca SDL.",
+                "No fim do mês ele testou um jogo cujos dados em resolução plena mal cabiam num cartão CompactFlash de 512 MB. O jogo rodou depois que ele reservou 64 MB de espaço de troca para ajudar a memória de trabalho. Os avisos de falta de memória pipocavam o tempo todo. O diário não revela o nome do jogo."
+              ]
+            },
+            "fr": {
+              "heading": "Le réveillon au clavier",
+              "paragraphs": [
+                "L’auteur d’ONScripter a tenté de faire tourner des jeux sur le SL-C700. Son logiciel interprétait les scénarios écrits pour le moteur de jeu sur PC NScripter. On utilisait le stylet avec les boutons ou le clavier. Parfois la machine ne répondait plus. Le 2 janvier 2003, le programmeur a consigné dans son journal qu’il avait enfin corrigé le défaut le soir de la Saint-Sylvestre en modifiant la bibliothèque SDL.",
+                "Fin janvier, les données d’un jeu essayé en pleine résolution tenaient de justesse sur une carte CompactFlash de 512 Mo. Avec 64 Mo réservés sur disque en renfort de la mémoire vive, le jeu tournait. Des fenêtres revenaient sans cesse signaler un manque de mémoire. Le journal ne donne pas le titre du jeu."
+              ]
+            },
+            "de": {
+              "heading": "Silvester an der Tastatur",
+              "paragraphs": [
+                "Am SL-C700 versuchte sich auch der Autor von ONScripter. Sein Programm las Skripte für die PC-Spielengine NScripter. Zum Spielen konnte man den Stift mit Tasten oder Tastatur kombinieren. Gelegentlich reagierte das Gerät auf keine Eingabe mehr. Am 2. Januar 2003 berichtete der Programmierer im Tagebuch, dass er den Fehler an Silvester endlich mit einer Änderung an der SDL-Bibliothek behoben hatte.",
+                "Ende Januar passten die Daten eines Spiels in voller Auflösung gerade eben auf eine CompactFlash-Karte mit 512 MB. Mit 64 MB Auslagerungsspeicher lief das Spiel, allerdings erschienen ständig Warnungen wegen Speichermangels. Den Titel verrät das Tagebuch nicht."
+              ]
+            },
+            "ja": {
+              "heading": "大みそかの修正",
+              "paragraphs": [
+                "SL-C700でゲームを動かそうとしていた一人に、ONScripterの作者がいる。パソコン用のNScripter向けに書かれたシナリオを読み込んで実行するソフトだ。ペンとボタン、またはペンとキーボードで遊べたが、操作を受け付けなくなる不具合があった。2003年1月2日付の日誌には、大みそかにSDLというライブラリに手を入れてようやく直ったとある。",
+                "同じ月の下旬に試したゲームは、640×480ドットで表示するデータが512MBのコンパクトフラッシュにぎりぎり収まる大きさだった。メモリーを補うスワップ領域を64MB確保して何とか動いたが、メモリー不足を知らせる窓が何度も開いた。ゲームの名前は記されていない。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "跨年夜修好的故障",
+              "paragraphs": [
+                "设法在 SL-C700 上运行游戏的人里，有一位是 ONScripter 的作者。他的程序可以读取并运行原本为电脑游戏引擎 NScripter 编写的脚本。玩家可以用触控笔配合按键或键盘操作，可机器有时会对输入毫无反应。2003 年 1 月 2 日的开发日记里，作者写道，自己总算赶在去年最后一天修改了 SDL 程序库，解决了这个问题。",
+                "同月下旬，作者又试了一款游戏。按屏幕原分辨率准备的数据，勉强塞进一张 512 MB 的 CompactFlash 卡。划出 64 MB 交换空间补充内存后，游戏总算跑了起来，内存不足的提示窗却频频弹出。日记没提游戏名。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              3
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What to do with an IPK",
+              "paragraphs": [
+                "By 2004 the SL-C3000 manual pointed to a software library called the Zaurus Treasure Box. You could download a package directly or bring it over from a PC. The games on the installation CD needed installing too.",
+                "Put the file in Install_Files, open Settings and choose Add/Remove Software. Once installed, the program would run even if you deleted the original .ipk file to reclaim the space."
+              ]
+            },
+            "ru": {
+              "heading": "Куда положить IPK",
+              "paragraphs": [
+                "В инструкции к SL-C3000 за 2004 год есть адрес хранилища программ «Сундук сокровищ Zaurus». Пакет можно было скачать на сам аппарат или перенести с компьютера. Игры с комплектного диска тоже требовали установки.",
+                "Файл клали в папку Install_Files. Дальше в настройках выбирали добавление и удаление программ. Чтобы освободить место после установки, можно было стереть исходный файл .ipk. Программа продолжала работать."
+              ]
+            },
+            "es": {
+              "heading": "Dónde poner un archivo IPK",
+              "paragraphs": [
+                "En 2004, el manual del SL-C3000 daba la dirección de una biblioteca de programas llamada El cofre del tesoro de Zaurus. Se podía descargar un paquete directamente o pasarlo desde un PC. Los juegos del CD también requerían instalación.",
+                "El archivo se ponía en la carpeta Install_Files. En los ajustes se elegía la opción de añadir o quitar programas. Una vez instalado, el programa seguía funcionando aunque se borrara el archivo .ipk original para recuperar espacio."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Onde colocar um arquivo IPK",
+              "paragraphs": [
+                "Em 2004, o manual do SL-C3000 indicava um acervo de programas chamado Baú do Tesouro do Zaurus. Era possível baixar um pacote direto no aparelho ou transferi-lo de um PC. Os jogos do CD também precisavam de instalação.",
+                "O arquivo ia para a pasta Install_Files. Depois era só entrar nas configurações e escolher a opção de adicionar ou remover programas. Concluída a instalação, dava para apagar o arquivo .ipk original e recuperar o espaço. O programa continuava funcionando."
+              ]
+            },
+            "fr": {
+              "heading": "Où ranger un fichier IPK",
+              "paragraphs": [
+                "En 2004, le manuel du SL-C3000 donnait l’adresse d’une logithèque appelée le Coffre aux trésors du Zaurus. On pouvait récupérer un paquet sur la machine ou le copier depuis un PC. Les jeux du CD fourni exigeaient eux aussi une installation.",
+                "On déposait le fichier dans le dossier Install_Files puis on ouvrait l’outil d’ajout et de suppression de logiciels dans les réglages. Après installation, on pouvait effacer le fichier .ipk pour gagner de la place. Le logiciel continuait à fonctionner."
+              ]
+            },
+            "de": {
+              "heading": "Wohin mit einer IPK-Datei",
+              "paragraphs": [
+                "Im Handbuch des SL-C3000 von 2004 steht die Adresse eines Softwarearchivs namens Zaurus-Schatzkiste. Ein Paket konnte man direkt herunterladen oder vom PC überspielen. Auch die Spiele der beiliegenden CD musste man installieren.",
+                "Die Datei kam in den Ordner Install_Files. Dann wählte man in den Einstellungen den Menüpunkt zum Hinzufügen und Entfernen von Software. Nach der Installation konnte man die ursprüngliche .ipk-Datei löschen, um Platz zu schaffen. Das Programm lief weiter."
+              ]
+            },
+            "ja": {
+              "heading": "ipkファイルの行き先",
+              "paragraphs": [
+                "2004年のSL-C3000の取扱説明書には、追加ソフトの入手先として「ザウルス宝箱」が紹介されている。本体で直接ダウンロードするか、パソコンからコピーする。付属CD-ROMのゲームもインストールが必要だった。",
+                "ファイルを入れる先はInstall_Filesフォルダ。設定ホーム画面から「ソフトウェアの追加／削除」を開く。インストールが済んだら、元のipkファイルを消して空き容量を増やしても、ソフトはそのまま使えた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "IPK 文件放哪儿",
+              "paragraphs": [
+                "2004 年 SL-C3000 的说明书给出了一个叫“Zaurus 宝箱”的软件下载站。可以直接用掌机下载，也可以从电脑拷过来。光盘里的游戏同样需要安装。",
+                "先把文件放进 Install_Files 文件夹，再到设置页打开“添加或删除软件”。装完之后，原来的 .ipk 文件就可以删掉腾地方，程序照常运行。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              2,
+              10,
+              14
+            ],
+            [
+              2,
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A one-inch disk under the keys",
+              "paragraphs": [
+                "On 10 November 2004 the Japanese shop Plat’Home was selling the SL-C3000 for ¥79,800. Sharp gave it a round cursor pad and a Ctrl key. With its swivelling display the machine weighed 298 grams, about 48 more than the SL-C860.",
+                "A one-inch hard disk held 4 GB. Of that, about 3.6 GB belonged to the user area, with 2.9 GB free on delivery. A USB cable made that disk accessible to a PC. You could drag files across without first installing a driver."
+              ]
+            },
+            "ru": {
+              "heading": "Дюймовый диск под клавиатурой",
+              "paragraphs": [
+                "10 ноября 2004 года в японском магазине Plat’Home за SL-C3000 просили 79 800 иен. На клавиатуре появились круглая площадка управления курсором и клавиша Ctrl. Карманный компьютер с поворотным экраном весил 298 граммов, примерно на 48 больше своего предшественника SL-C860.",
+                "На дюймовом жёстком диске помещалось 4 ГБ. Из них пользователю отвели около 3,6 ГБ, а свободными на момент покупки оставались 2,9 ГБ. Стоило подключить Zaurus к компьютеру кабелем USB, и файлы можно было перетаскивать прямо на диск. Ставить драйвер для этого не требовалось."
+              ]
+            },
+            "es": {
+              "heading": "Un disco de una pulgada bajo las teclas",
+              "paragraphs": [
+                "El 10 de noviembre de 2004, la tienda japonesa Plat’Home vendía el SL-C3000 por 79.800 yenes. Sharp había añadido un mando circular para el cursor y una tecla Ctrl. Con su pantalla giratoria, la máquina pesaba 298 gramos, unos 48 más que el SL-C860.",
+                "El disco duro de una pulgada tenía 4 GB. La zona de usuario ocupaba unos 3,6 GB, con 2,9 GB libres de fábrica. Al conectarlo por USB al ordenador se podían arrastrar archivos al disco sin instalar antes un controlador."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um disco de uma polegada sob as teclas",
+              "paragraphs": [
+                "Em 10 de novembro de 2004, a loja japonesa Plat’Home vendia o SL-C3000 por 79.800 ienes. A Sharp havia acrescentado um direcional redondo para mover o cursor e uma tecla Ctrl. Com a tela giratória, o aparelho pesava 298 gramas, cerca de 48 a mais que o SL-C860.",
+                "O disco rígido de uma polegada tinha 4 GB. A área do usuário ocupava cerca de 3,6 GB, dos quais 2,9 GB vinham livres de fábrica. Um cabo USB dava acesso ao disco pelo computador. Era só arrastar os arquivos, sem instalar um driver antes."
+              ]
+            },
+            "fr": {
+              "heading": "Un disque d’un pouce sous les touches",
+              "paragraphs": [
+                "Le 10 novembre 2004, le magasin japonais Plat’Home vendait le SL-C3000 à 79 800 yens. Un pavé de direction rond et une touche Ctrl avaient fait leur apparition. Avec son écran pivotant, l’appareil pesait 298 grammes, environ 48 de plus que le SL-C860.",
+                "Le disque dur d’un pouce contenait 4 Go. La zone utilisateur occupait environ 3,6 Go, dont 2,9 encore libres à l’achat. Un câble USB donnait accès au disque depuis un PC. On pouvait y glisser des fichiers sans installer de pilote."
+              ]
+            },
+            "de": {
+              "heading": "Ein Zoll unter den Tasten",
+              "paragraphs": [
+                "Am 10. November 2004 kostete der SL-C3000 beim japanischen Händler Plat’Home 79.800 Yen. Neu auf der Tastatur waren die runde Cursorwippe und eine Ctrl-Taste. Mit dem drehbaren Bildschirm brachte das Gerät 298 Gramm auf die Waage, rund 48 mehr als der SL-C860.",
+                "Die Ein-Zoll-Festplatte fasste 4 GB. Rund 3,6 GB entfielen auf den Benutzerbereich, davon waren beim Kauf noch 2,9 GB frei. Über ein USB-Kabel ließ sich die Platte am PC ansprechen. Dateien konnte man ohne vorherige Treiberinstallation hinüberziehen."
+              ]
+            },
+            "ja": {
+              "heading": "キーの下の1インチディスク",
+              "paragraphs": [
+                "2004年11月10日、ぷらっとホームのSL-C3000の店頭価格は7万9800円。キーボードには円形のカーソルキーとCtrlキーが付いた。回転式の液晶を備えた本体は298gで、前のSL-C860より約48g重くなった。",
+                "1インチのハードディスクの容量は約4GB。うちユーザーエリアが約3.6GBで、出荷時点で空いているのは約2.9GBだった。USBでパソコンにつなげば、専用ドライバを入れずにドラッグ＆ドロップでファイルを移せた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "键盘下一英寸的硬盘",
+              "paragraphs": [
+                "2004 年 11 月 10 日，日本商店 Plat’Home 给 SL-C3000 标的价是 79,800 日元。键盘上多了圆形方向键和 Ctrl 键。这台带旋转屏的掌上电脑重 298 克，比上一款 SL-C860 重约 48 克。",
+                "一英寸硬盘总容量约 4 GB，划给用户的约有 3.6 GB，出厂时可用空间约为 2.9 GB。用 USB 线连上电脑，不用另装驱动，直接拖放就能把文件存进去。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              12,
+              13
+            ],
+            [
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "On a crowded train",
+              "paragraphs": [
+                "At the presentation a question came up about shocks. Sharp’s Nakagawa pointed to the cushioning around the drive. The manual was more specific about daily travel. It warned against jolts while the disk lamp was lit, and even mentioned being squeezed in a packed train.",
+                "The figure of seven hours on Sharp’s product page came with a useful clue to the test. The screen was showing the calendar, with the brightness turned all the way down."
+              ]
+            },
+            "ru": {
+              "heading": "Испытание часом пик",
+              "paragraphs": [
+                "На презентации прозвучал вопрос о тряске. Накагава из Sharp рассказал об амортизаторах накопителя. Инструкция была конкретнее в том, что касается ежедневных поездок. Владельца просили беречь аппарат от толчков, пока горит лампочка диска, и даже отдельно упоминали давку в переполненном поезде.",
+                "А рядом с обещанием семи часов работы на странице Sharp есть сноска об условиях замера. Все семь часов на экране показывали календарь при минимальной яркости."
+              ]
+            },
+            "es": {
+              "heading": "El tren en hora punta",
+              "paragraphs": [
+                "En la presentación alguien preguntó por los golpes. Nakagawa, de Sharp, mencionó la protección acolchada del disco. El manual era más concreto sobre los desplazamientos cotidianos. Advertía contra las sacudidas cuando estaba encendida la luz del disco y hasta mencionaba los apretones en un tren abarrotado.",
+                "Junto a las siete horas de pantalla encendida que anunciaba Sharp, una nota en la página del producto revelaba las condiciones de la prueba. Durante todo ese tiempo la pantalla mostraba el calendario con el brillo al mínimo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "No trem lotado",
+              "paragraphs": [
+                "Durante a apresentação, alguém perguntou se o disco aguentava solavancos. Nakagawa, da Sharp, mencionou o material que amortecia os impactos. O manual dava orientações bem específicas para o trajeto diário. Recomendava evitar trancos enquanto a luz do disco estivesse acesa e mencionava até o aperto dentro de um trem lotado.",
+                "Ao lado das sete horas de tela ligada anunciadas pela Sharp, uma nota na página do produto explicava as condições da medição. Durante todo o teste, a tela ficou no calendário com o brilho no mínimo."
+              ]
+            },
+            "fr": {
+              "heading": "À l’heure de pointe",
+              "paragraphs": [
+                "Lors de la présentation, un participant s’est inquiété des secousses. Nakagawa, de Sharp, a évoqué les amortisseurs du disque. Le manuel donne des conseils précis pour les trajets quotidiens. Il faut éviter les chocs quand le voyant du disque est allumé. Le texte mentionne même la pression de la foule dans un train bondé.",
+                "Sur la fiche du produit, une note éclaire les sept heures d’affichage continu annoncées par Sharp. Pendant toute la mesure, l’écran affichait le calendrier, luminosité au minimum."
+              ]
+            },
+            "de": {
+              "heading": "Im Berufsverkehr",
+              "paragraphs": [
+                "Bei der Präsentation kam die Frage nach Erschütterungen auf. Nakagawa von Sharp verwies auf die Polsterung der Festplatte. Für Pendler wurde das Handbuch konkreter. Solange das Laufwerkslämpchen leuchtete, sollte man Stöße vermeiden. Sogar der Druck im Gedränge eines vollen Zuges kam zur Sprache.",
+                "Zu den sieben Stunden Anzeigedauer auf Sharps Produktseite gehört eine aufschlussreiche Fußnote. Während der gesamten Messung zeigte das Display den Kalender bei niedrigster Helligkeit."
+              ]
+            },
+            "ja": {
+              "heading": "満員電車にご注意",
+              "paragraphs": [
+                "発表会では、持ち歩く時の衝撃を心配する声が上がった。シャープの中川博英は緩衝材で保護していると説明した。日々の通勤については、取扱説明書の方が具体的だ。ハードディスクランプの点灯中は振動や衝撃を避けるようにとあり、満員電車の中で加わる力にまで言及している。",
+                "シャープの製品ページで連続表示約7時間という数字に付いた注釈を読むと、測定中の画面の様子がわかる。明るさを最低にして、ずっとカレンダーを表示していた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "挤上早高峰的列车",
+              "paragraphs": [
+                "发布会上有人担心硬盘经不经得起颠簸。夏普的中川博英解释说，硬盘周围有缓冲材料。说明书把日常通勤的场景写得更具体。硬盘指示灯亮起时要避免振动和撞击，连在拥挤的列车上受到挤压都特意提到了。",
+                "夏普产品页上标着连续显示约七小时，小字注释交代了测试时屏幕上有什么。亮度调到最低，一直开着日历。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "casio-fx9860g",

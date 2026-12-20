@@ -5,32 +5,37 @@ Editorial manuscript • 2026-12-11 • EN/RU canonical copy. Each stop links ex
 ## 07 — Япония, которую мы пропустили / The Japan we missed
 **Route:** doja → jsky → ezplus → star → piece → zaurus
 
-### 1. doja — Интернет в кармане / The internet in a pocket
-До эпохи смартфонов японский i-mode уже связывал телефоны с огромным миром сервисов. В 2001 году i-appli добавил загружаемые Java-приложения. Открылась площадка для игр, которую иностранные владельцы телефонов почти не видели.
-Before the smartphone era, Japan's i-mode already connected handsets to a world of services. In 2001, i-appli added downloadable Java applications. A gaming market emerged that many phone owners abroad rarely saw.
+### 1. doja — Игры и гадания / Games and fortune telling
+В апреле 2001 года, чтобы сыграть с другом в маджонг, абонент японского оператора NTT DoCoMo открывал на телефоне меню i-appli. Дальше путь лежал через «Игры и гадания» в «Сетевые игры». Там за 300 иен в месяц можно было подписаться сразу на четыре игры от G-MODE. В подписку вместе с маджонгом входили «Тетрис», «Отелло» и карточная игра «Дайфуго».
+In April 2001, to play mahjong with a friend on Japan’s NTT DoCoMo network, you opened the i-appli menu. From Games and Fortune Telling you went to Network Games. There, ¥300 a month bought a subscription to four games from G-MODE. Along with mahjong came Tetris, Othello and a card game called Daifugō.
+**Evidence:** doja:4 doja:5
 
-### 2. doja — Знакомая Java, незнакомые правила / Familiar Java, unfamiliar rules
-DoJa использовала собственные интерфейсы для графики, звука и работы с данными. Поэтому слово Java на телефоне не гарантировало запуск европейской MIDlet-игры. Важным становился не только язык программирования, но и профиль.
-DoJa provided its own interfaces for graphics, sound and data. The word Java on a phone therefore did not guarantee that a European MIDlet would work. The programming language mattered, but so did the profile.
+### 2. doja — Ускорились даже привидения / Even the ghosts sped up
+На этой раскладушке обозреватель Кэндзи Сайто попробовал Pac-Man. Он заметил, что на новом NEC быстрее забегали даже привидения. Даже у одного оператора одна и та же игра могла идти в разном темпе. А у конкурента DoCoMo, компании J-PHONE, в разработке инструментов для игр участвовала сама Sega. Посмотрим, что она помогла сделать.
+Reviewer Kenji Saito tried Pac-Man on this clamshell. He noticed that even the ghosts ran faster on the new NEC. The pace of a game could change from one handset to the next on the same network. Over at DoCoMo’s rival J-PHONE, Sega itself had a hand in making the game tools. Let’s see what it helped build.
 **Play:** DoJa 1942 homebrew if legally available and imported; compare its controls with a Java ME title.
+**Evidence:** doja:16 jsky:1
 
-### 3. jsky — Своя сеть, свои игры / Its own network, its own games
-J-PHONE развивала J-SKY и свой вариант Java-приложений. На аппаратах Sharp с цветными дисплеями авторы могли использовать особые графические возможности. Смена оператора иногда означала переход в другой программный мир.
-J-PHONE developed J-SKY and its own variety of Java applications. On colourful Sharp handsets, authors could use distinctive graphics features. Changing carrier sometimes meant entering another software world.
+### 3. jsky — Девятый рисунок / The ninth drawing
+Студия Smilebit из группы Sega помогла J-PHONE добавить в библиотеку JSCL спрайты, маленькие подвижные картинки. В одном уроке для программистов на две позы бегуна ушло восемь рисунков. Девятым нарисовали мяч. Один рисунок, две раскраски. Заденете красный мяч — получите очко. А от чёрного лучше увернуться.
+Sega’s studio Smilebit helped J-PHONE put sprites, little pictures that move, into its JSCL library. In one programming lesson it took eight drawings to give a runner two poses. The ninth was a ball. One picture, two colour schemes. Touch a red ball and you score a point. Dodge the black ones.
+**Evidence:** jsky:1 jsky:7 jsky:8
 
-### 4. ezplus — Третий путь / A third path
-KDDI предложила EZplus для абонентов au в 2001 году. Рядом существовали разные библиотеки и способы доставки, а не единый японский магазин. Для исследователя важно различать конкретную сеть, поколение и формат игры.
-KDDI introduced EZplus for au subscribers in 2001. Different libraries and delivery systems existed side by side rather than one Japanese store. For a researcher, the particular carrier, generation and game format matter.
+### 4. ezplus — Кто заплатит за партию / Who pays for a match?
+Помните «Дайфуго» из первой остановки? В июне 2002 года G-MODE предложила абонентам au вариант на двоих. На пробу играли без абонентской платы. Но за десять минут партии могло набежать от 30 до 60 иен за передачу данных. В игру даже встроили предупреждение о расходах.
+Remember Daifugō at our first stop? In June 2002 G-MODE offered au subscribers a version for two players. During the trial there was no subscription fee. Ten minutes of play could still cost ¥30 to ¥60 in data charges. The game even warned you when the bill started mounting.
 **Play:** a verified local EZplus title; compare its presentation with DoJa.
+**Evidence:** ezplus:1 ezplus:2 doja:4
 
-### 5. star — Поздний расцвет / A late flowering
-Star продолжила развитие i-appli в конце 2000-х, расширив возможности японской Java. Уже начиналась смартфонная эпоха, но здесь кнопочные аппараты ещё оставались самостоятельной площадкой для сложных игр.
-Star carried i-appli forward in the late 2000s, extending Japanese Java. The smartphone era was beginning, yet keypad handsets here remained a distinct platform for ambitious games.
+### 5. star — Пропущенная партия / A missed match
+А как договориться с другом, во что сыграть? В 2008 году у DOCOMO можно было вызвать соперника прямо из игры, выбрав его в телефонной книжке. У него ещё нет этой игры? С приглашения можно перейти к загрузке. Опоздал к началу? Иногда к партии ещё пускали из журнала пропущенных приглашений.
+How do you agree on a game with a friend? By 2008 DOCOMO let you pick a name from the phone book and invite a rival straight from the game. Your friend didn’t have it yet? The invitation led to a download. Missed the start? Some games let you join from the list of missed invitations.
+**Evidence:** star:3
 
-### 6. piece, zaurus — За пределами операторов / Beyond the carriers
-Японская история не сводится к телефонам. Aquaplus P/ECE предложила программируемую карманную систему, а Linux-КПК Sharp Zaurus — иной путь к любительскому софту. Вместе они показывают богатство местных экспериментов.
-Japan's story extends beyond phones. Aquaplus P/ECE offered a programmable pocket system, while the Linux-based Sharp Zaurus provided another route to enthusiast software. Together they show the variety of local experimentation.
-**Additional sources:** https://www.itmedia.co.jp/mobile/0203/08/n_j1.html ; https://www.kddi.com/english/corporate/news_release/archive/2001/0625/ ; https://aquaplus.jp/piece/spec.html
+### 6. piece, zaurus — Что унести с собой / What to take with you
+Теперь заглянем на два письменных стола. На одном P/ECE принимает по USB игру, которую мог написать сам хозяин. В комплекте были инструменты для программирования на Си. На другом лежит Zaurus. Хозяин скопировал с компьютера файл .ipk. Как только игра установлена, этот файл можно стереть. Пора вынимать кабель.
+Let’s visit two desks. On one, a P/ECE receives a game over USB. Its owner might have written it. The kit to program in C came in the box. On the other sits a Zaurus. Its owner has copied an .ipk file from the computer. Once the game is installed, that file can go. Time to unplug.
+**Evidence:** piece:1 piece:2 piece:3 piece:5 zaurus:3
 
 ## 08 — Корейский путь / The Korean path
 **Route:** wipi-skvm → gnex → gp32 → gp2x → wiz → caanoo
