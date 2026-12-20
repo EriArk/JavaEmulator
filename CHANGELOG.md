@@ -18,7 +18,10 @@ the app, deployed museum and signed catalogue. It records the 90 exhibits,
 36 routes, 216 stops and 45 game editions before revision. Six Japanese
 exhibits and tour 07 have new text in eight languages. The Android reader
 continues below each revised label, with chapter sources, offline addresses
-and a correction form. The exporter now resolves references per stop.
+and a correction form. The exporter now resolves references per stop. A private build
+at 66ff6d3f matched all 100 exported files, including unchanged records.
+Five offline checks passed in the API 30 emulator. Follow-up work adds
+a rendered-frame check and cross-product comparison.
 
 ## 2026-12-19 — Save controls from the editor
 

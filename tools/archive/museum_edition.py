@@ -11,6 +11,7 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 CARD_FIELDS = ('device', 'year', 'maker', 'country', 'specs', 'copy', 'sources',
@@ -146,6 +147,18 @@ def credit_index(root):
     return entries
 
 
+
+def shelf_names(root, languages, halls):
+    """Keep the display names in Android resources. Include them in the edition fingerprint."""
+    labels = {}
+    for lang in languages:
+        folder = 'values' if lang == 'en' else 'values-' + lang.replace('-', '-r')
+        xml = ET.parse(root / 'app/src/main/res' / folder / 'archive.xml')
+        values = {e.get('name'): ''.join(e.itertext()).replace("\\'", "'") for e in xml.findall('string')}
+        shelf = {key: values['museum_' + key] for key in ['tours', 'halls', *['hall_' + h for h in halls]]}
+        labels[lang] = dict(shelf, games=values['archive_games'])
+    return labels
+
 def assemble(root=ROOT, complete=False):
     history = root / 'archive/platform-history'
     tours = root / 'archive/guided-tours'
@@ -155,6 +168,7 @@ def assemble(root=ROOT, complete=False):
     require(set(catalog['targetLocales']) == languages, 'History and tour languages differ')
     translate(catalog, tours / 'translations', languages)
     halls = read(history / 'halls.json')
+    vocabulary['shelves'] = shelf_names(root, vocabulary['locales'], halls)
     assignment = {}
     for hall, members in halls.items():
         for key in members:

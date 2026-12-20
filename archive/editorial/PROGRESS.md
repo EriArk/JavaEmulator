@@ -29,3 +29,7 @@ The SL-C3000 sources distinguish trials on the supplied disc from programs in in
 ## 2026-12-20 · 08:36 UTC · Shared edition compiler and Android reading
 
 Gradle and the individual downloads now use one offline compiler. Four compiler tests covered reproducibility, asset and update values, independent bibliographies at 07-01 and 07-02, and malformed paragraphs and references. The new native and WebView readers expose a continuous account, passage sources, credits and a copyable correction reference. This checkpoint is source only. Separate APK and website checks follow.
+
+## 2026-12-20 · 08:44 UTC · First private APK and a capture regression
+
+At 66ff6d3f the remote combined build and instrumentation compiled. In the packaged APK, all 100 Museum assets matched the compiler byte for byte and the signed game data matched catalogue 24. Five tests passed on the API 30 emulator, including an incomplete paragraph, a dangling reference and the previous valid offline revision. A separate capture test reported success but the first frame still showed the window background. Reversing the stop order moved the problem to the new first capture. Replaced its fixed wait with a compositor callback and pixel test. Added the optional touch and controller journey, hall and game headings to the fingerprint, visible game sources and an APK/web parity checker. Those changes await a second run. No production change.

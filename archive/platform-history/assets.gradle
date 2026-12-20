@@ -6,6 +6,7 @@ def interpreter = providers.gradleProperty('museumPython').orElse(
         System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3')
 def prepareHistory = tasks.register('preparePlatformHistory', Exec) {
     inputs.files(compiler,
+            rootProject.fileTree('app/src/main/res') { include 'values*/archive.xml' },
             rootProject.fileTree('archive/platform-history') { include '0*.json', 'halls.json', 'localization.json' },
             rootProject.fileTree('archive/guided-tours') { include 'catalog.json', 'photos/*', 'translations/*.json' },
             rootProject.file('design-concepts/platform-stickers/README.md'),

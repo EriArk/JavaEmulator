@@ -23,8 +23,9 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 copy for 21 exhibits. The signed package catalogue matched the live feed
 at intake. [Reviewed records](../archive/editorial/review.tsv) track paragraphs
 and references by ID. Android and the website can import the same
-[edition](../tools/archive/museum_edition.py). The reading view and revised
-stories are in source pending build, deployment and parity checks.
+[edition](../tools/archive/museum_edition.py). The private emulator build at
+66ff6d3f contained six revised records and tour 07. The complete collection
+and web deployment are pending. See the [checks](../archive/editorial/PROGRESS.md).
 
 ## Per-game saving and settings navigation (2026-12-19)
 

@@ -68,14 +68,37 @@ public class JapanShowcaseTest {
                         if (!done) SystemClock.sleep(100);
                     } while (!done && SystemClock.uptimeMillis() < until);
                     assertTrue(stop, done);
-                    SystemClock.sleep(500);
-                    Bitmap shot = runner.getUiAutomation().takeScreenshot();
+                    Bitmap shot = rendered(web);
                     try (FileOutputStream out = app.openFileOutput("tour-" + stop + ".png", Context.MODE_PRIVATE)) {
                         assertTrue(shot.compress(Bitmap.CompressFormat.PNG, 100, out));
                     } finally { shot.recycle(); }
                 } finally { runner.runOnMainSync(host::finish); runner.waitForIdleSync(); }
             }
         } finally { assertTrue(restore.commit()); }
+    }
+
+    // On a cold process the DOM may be ready while Android still displays
+    // the window background. Wait for an actual illustrated frame.
+    private Bitmap rendered(WebView web) throws Exception {
+        ArrayBlockingQueue<Boolean> drawn = new ArrayBlockingQueue<>(1);
+        runner.runOnMainSync(() -> web.postVisualStateCallback(0, new WebView.VisualStateCallback() {
+            @Override public void onComplete(long request) { drawn.offer(true); }
+        }));
+        assertEquals(Boolean.TRUE, drawn.poll(8, TimeUnit.SECONDS));
+        long until = SystemClock.uptimeMillis() + 6000;
+        do {
+            runner.waitForIdleSync();
+            SystemClock.sleep(120);
+            Bitmap shot = runner.getUiAutomation().takeScreenshot();
+            if (shot == null) continue;
+            java.util.Set<Integer> colors = new java.util.HashSet<>();
+            for (int y = shot.getHeight()/8; y < shot.getHeight()*3/4; y += 7)
+                for (int x = shot.getWidth()/8; x < shot.getWidth()*7/8; x += 7)
+                    colors.add(shot.getPixel(x, y) & 0xf0f0f0);
+            if (colors.size() > 48) return shot;
+            shot.recycle();
+        } while (SystemClock.uptimeMillis() < until);
+        throw new AssertionError("Tour illustration missing from capture");
     }
 
     private static WebView gallery(View v) {
