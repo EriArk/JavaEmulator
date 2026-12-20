@@ -1493,48 +1493,425 @@
       "image": "design-concepts/platform-stickers/star.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://www.docomo.ne.jp/binary/pdf/support/manual/f01a/F-01A_J_13.pdf#page=7",
+        "https://www.fmworld.net/product/phone/f-01a/info.html",
+        "https://game.watch.impress.co.jp/docs/20081222/docomo.htm",
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/42722.html",
         "https://info.archives.global.fujitsu/jp/news/2008/11/5-1.html",
-        "https://book.mynavi.jp/files/user/support/pc/star/",
-        "https://www.docomo.ne.jp/english/binary/pdf/corporate/technology/rd/technical_journal/bn/vol10_4/vol10_4_051en.pdf"
+        "https://www.itmedia.co.jp/mobile/articles/0811/06/news020.html",
+        "https://www.itmedia.co.jp/mobile/articles/0811/14/news127.html"
       ],
       "specs": {
-        "software": "Star i-appli",
+        "display": "480 × 864 px",
+        "software": "Star / DoJa 5.1",
         "region": "Japan"
       },
       "copy": {
         "en": {
-          "headline": "When i-appli went online",
-          "article": "By 2008, NTT DoCoMo's i-appli service had outgrown the design of its original DoJa profile. Its successor, Star, retained the older foundation while introducing new application capabilities, including online functions and integration with Flash. Handsets such as Fujitsu's F-01A appeared during this transition. For game developers, the change meant more than larger graphics or faster processors: the phone could participate in richer connected experiences, extending a Japanese mobile gaming culture that had begun years before the App Store."
+          "headline": "A costume for the drummer",
+          "article": "The second item on the menu of Taiko no Tatsujin 4 F let you dress up Wada Don, the little drum. The third let you change key assignments, adjust the sound, switch vibration on or off and check your performance history. To play, you picked the first item and chose a song. The available difficulty levels depended on your choice. Fujitsu shipped this edition on the F-01A in Japan."
         },
         "ru": {
-          "headline": "Когда i-appli вышла в онлайн",
-          "article": "К 2008 году сервис i-appli оператора NTT DoCoMo перерос возможности первоначального профиля DoJa. Его наследница Star сохранила прежнюю основу, но добавила новые возможности приложений, включая сетевые функции и взаимодействие с Flash. Во время этого перехода появились аппараты вроде Fujitsu F-01A. Для игровых разработчиков это означало не только более красивую графику и быстрые процессоры: телефон мог участвовать в более сложных сетевых развлечениях, продолжая японскую игровую традицию, возникшую задолго до App Store."
+          "headline": "Во что одеть барабанщика",
+          "article": "Второй пункт меню Taiko no Tatsujin 4 F открывал гардероб маленького барабана Вада Дона. Под третьим прятались назначение клавиш, звук, вибрация и история выступлений. Чтобы сыграть, нужно было выбрать первый пункт и решить, какую мелодию отбивать. От этого зависело, какие уровни сложности предложит игра. В Японии эта версия уже стояла на новом Fujitsu F-01A."
         },
         "es": {
-          "headline": "Cuando i-appli se conectó a la red",
-          "article": "Para 2008, el servicio i-appli de NTT DoCoMo había superado el diseño de su perfil DoJa original. Su sucesor, Star, mantuvo la base antigua mientras introducía nuevas capacidades de aplicación, incluyendo funciones en línea e integración con Flash. Los teléfonos como el F-01A de Fujitsu aparecieron durante esta transición. Para los desarrolladores de juegos, el cambio significaba más que gráficos más grandes o procesadores más rápidos: el teléfono podía participar en experiencias conectadas más ricas, extendiendo una cultura japonesa de juegos móviles que había comenzado años antes de la App Store."
+          "headline": "Un traje para el tambor",
+          "article": "La segunda opción del menú de Taiko no Tatsujin 4 F abría el armario del pequeño tambor Wada Don. La tercera permitía cambiar la función de las teclas, ajustar el sonido, activar la vibración y consultar el historial de actuaciones. Para tocar se elegía la primera opción y luego una canción. Los niveles de dificultad disponibles variaban según la pieza. Fujitsu incluía esta edición en el F-01A japonés."
         },
         "pt-BR": {
-          "headline": "Quando o i-appli entrou na rede",
-          "article": "Em 2008, o serviço i-appli da NTT DoCoMo havia superado o design de seu perfil original DoJa. Seu sucessor, Star, manteve a base mais antiga, introduzindo novos recursos de aplicativos, incluindo funções on-line e integração com o Flash. Telefones como o Fujitsu F-01A apareceram durante essa transição. Para os desenvolvedores de jogos, a mudança significava mais do que gráficos maiores ou processadores mais rápidos: o telefone podia participar de experiências conectadas mais ricas, estendendo uma cultura japonesa de jogos móveis que havia começado anos antes da App Store."
+          "headline": "Uma roupa para o tambor",
+          "article": "A segunda opção do menu de Taiko no Tatsujin 4 F abria o guarda-roupa do tamborzinho Wada Don. A terceira deixava trocar a função das teclas, ajustar o som e a vibração e consultar o histórico de apresentações. Para tocar, bastava escolher a primeira opção e selecionar uma música. As opções de dificuldade dependiam da faixa escolhida. No Japão, o Fujitsu F-01A já vinha com essa edição do jogo."
         },
         "fr": {
-          "headline": "Quand i-appli est passé en ligne",
-          "article": "En 2008, le service i-appli de NTT DoCoMo avait dépassé la conception de son profil DoJa original. Son successeur, Star, a conservé l'ancienne base tout en introduisant de nouvelles capacités d'application, y compris des fonctions en ligne et l'intégration avec Flash. Des téléphones tels que le F-01A de Fujitsu sont apparus au cours de cette transition. Pour les développeurs de jeux, le changement signifiait plus que des graphismes plus grands ou des processeurs plus rapides : le téléphone pouvait participer à des expériences connectées plus riches, prolongeant une culture de jeu mobile japonaise qui avait commencé des années avant l'App Store."
+          "headline": "Un costume pour le tambour",
+          "article": "Dans Taiko no Tatsujin 4 F, la deuxième entrée du menu donnait accès à la garde-robe du petit tambour Wada Don. La troisième permettait de réaffecter les touches, de régler le son et le vibreur ou de consulter la liste de ses prestations. Pour jouer, on prenait la première et on choisissait un morceau. Les niveaux de difficulté proposés variaient selon le morceau. Au Japon, le jeu était livré avec le Fujitsu F-01A."
         },
         "de": {
-          "headline": "Als i-appli online ging",
-          "article": "Bis 2008 war der i-appli-Service von NTT DoCoMo aus dem Design seines ursprünglichen DoJa-Profils gewachsen. Sein Nachfolger, Star, behielt die ältere Grundlage bei und führte neue Anwendungsmöglichkeiten ein, darunter Online-Funktionen und die Integration mit Flash. Handys wie Fujitsus F-01A erschienen während dieses Übergangs. Für Spieleentwickler bedeutete der Wandel mehr als größere Grafiken oder schnellere Prozessoren: Das Telefon konnte an reichhaltigeren vernetzten Erlebnissen teilnehmen und eine japanische mobile Gaming-Kultur erweitern, die Jahre vor dem App Store begonnen hatte."
+          "headline": "Ein Kostüm für die Trommel",
+          "article": "Der zweite Menüpunkt in Taiko no Tatsujin 4 F führte zur Garderobe der kleinen Trommel Wada Don. Unter dem dritten konnte man die Tasten belegen, Ton und Vibration einstellen und frühere Auftritte nachschlagen. Wer gleich spielen wollte, nahm den ersten und wählte ein Lied aus. Welche Schwierigkeitsgrade dann zur Wahl standen, hing vom Lied ab. In Japan lieferte Fujitsu das F-01A mit dieser Ausgabe des Spiels aus."
         },
         "ja": {
-          "headline": "iアプリがネットにつながった頃",
-          "article": "2008年になると、NTTドコモのiアプリは、当初のDoJaプロファイルでは収まりきらなくなっていた。後継のStarは従来の基盤を受け継ぎながら、オンライン機能やFlash連携などを加えた。富士通のF-01Aが登場したのもこの移行期だ。開発者にとっての変化は、画像の大型化や処理速度の向上だけではなかった。App Storeより何年も前から育ってきた日本の携帯ゲームに、通信を生かした新しい遊び方が広がった。"
+          "headline": "和田どんの衣装を選ぶ",
+          "article": "富士通のF-01Aに入っていた『太鼓の達人4 F』。モード選択画面の二番目の項目で、和田どんの着せ替えができる。三番目に進むと、キーの割り当てや音量、振動の有無を変えたり、演奏履歴を見たりできた。さっそく叩いてみたい人は、一番上の「演奏ゲーム」へ。どの難易度が選べるかは、演奏する曲によって違った。"
         },
         "zh-CN": {
-          "headline": "当 i-appli 连上网络",
-          "article": "到2008年,NTT DoCoMo的i-appli服务已经超越了原来的DoJa配置文件的设计,其继任者Star保留了旧的基础,同时引入了新的应用程序功能,包括在线功能和Flash集成。 富士通F-01A等手机在这一过渡期出现。 对于游戏开发者来说,这种变化不仅意味着更大的图形或更快的处理器:手机可以参与更丰富的互联体验,延伸了日本移动游戏文化,这种文化在App Store之前就已经开始了。"
+          "headline": "给和田咚换件衣服",
+          "article": "富士通在日本发售的 F-01A 里预装了《太鼓之达人 4 F》。模式菜单第二项是给小鼓和田咚换衣服，第三项可以改键位、调音量、开关振动，还能翻看演奏记录。想直接开打，就选第一项，挑一首曲子。选曲之后才知道这首曲子有哪些难度可挑。"
         }
-      }
+      },
+      "sourceLabels": [
+        "NTT DOCOMO · F-01A 取扱説明書 · 2008",
+        "Fujitsu · F-01A 製品情報 · 2008",
+        "GAME Watch · NTTドコモ新端末・新機能インタビュー · 2008-12-22",
+        "ケータイ Watch · ドコモ、iアプリの新バージョン「Star」導入 · 2008-11-11",
+        "Fujitsu · ハイスペック防水ケータイ「docomo PRIME series F-01A」新発売 · 2008-11-05",
+        "ITmedia Mobile · 写真で解説する「F-01A」 · 2008-11-06",
+        "ITmedia Mobile · ドコモPRIMEシリーズの予定価格 · 2008-11-14"
+      ],
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          4,
+          5,
+          6
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3
+            ],
+            [
+              3
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A match in the middle of a meeting",
+              "paragraphs": [
+                "Imagine a message on the idle screen of your phone. It names a friend and a game. You can accept or decline. What if you are in a meeting? When GAME Watch asked three NTT DOCOMO planners about i-appli Call in December 2008, Kamiya joked that you could always ignore it. His colleague Onda explained what happened next.",
+                "The phone kept a list of missed invitations. If the game allowed late arrivals you could join from that list. An invitation to a fast match might expire. Even someone who had never installed the game could get an invitation. A link took them to its download page. The sender only had to pick a name from the phone book."
+              ]
+            },
+            "ru": {
+              "heading": "Партия посреди совещания",
+              "paragraphs": [
+                "На экране телефона в режиме ожидания появляется сообщение. В нём имя приятеля и название игры. Можно принять приглашение или отказаться. А если у вас совещание? В декабре 2008 года трое сотрудников NTT DOCOMO рассказали журналу GAME Watch, как устроена служба i-appli Call. Камия со смехом заметил, что вызов можно и проигнорировать. Его коллега Онда объяснил, что будет дальше.",
+                "Как и у пропущенных звонков, у приглашений был свой журнал. Если правила позволяли вступить в игру с опозданием, достаточно было открыть запись в журнале. В быстрой партии приглашение могло уже и сгореть. Позвать можно было даже того, у кого игры ещё не было. Ему давали ссылку на страницу загрузки. Отправителю достаточно было найти товарища в телефонной книжке."
+              ]
+            },
+            "es": {
+              "heading": "Una partida en plena reunión",
+              "paragraphs": [
+                "En la pantalla en reposo aparecen el nombre de un amigo y el título de un juego. Puedes aceptar o rechazar la invitación. ¿Y si estás en una reunión? En diciembre de 2008, tres responsables de NTT DOCOMO explicaron a GAME Watch cómo funcionaba i-appli Call. Kamiya comentó entre risas que siempre podías hacer caso omiso. Su compañero Onda contó qué pasaba después.",
+                "El teléfono guardaba un registro de invitaciones sin responder, como el de llamadas perdidas. Si la partida admitía incorporaciones tardías, podías entrar desde allí. En un duelo rápido, la invitación quizá ya hubiera caducado. Para invitar a alguien bastaba con elegir un nombre en la agenda. Incluso si el amigo aún no tenía el juego, recibía la invitación y podía seguir un enlace a la página de descarga."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma partida no meio da reunião",
+              "paragraphs": [
+                "Na tela de descanso aparecem o nome de um amigo e o de um jogo. Dá para aceitar ou recusar o convite. E se você estiver em uma reunião? Em dezembro de 2008, três integrantes da equipe da NTT DOCOMO explicaram à GAME Watch como funcionava o i-appli Call. Kamiya brincou que dava para ignorar a chamada. O colega Onda contou o que acontecia em seguida.",
+                "Assim como as ligações perdidas, os convites sem resposta ficavam em um histórico. Se a partida aceitasse atrasados, era possível entrar por ali. Em uma disputa rápida, o convite podia perder a validade. Quem convidava só precisava escolher um nome na agenda. Mesmo que o amigo ainda não tivesse instalado o jogo, ele recebia o convite e podia seguir um link até a página de download."
+              ]
+            },
+            "fr": {
+              "heading": "Une partie en pleine réunion",
+              "paragraphs": [
+                "Sur l’écran de veille apparaissent le nom d’un ami et celui d’un jeu. Libre à vous d’accepter ou de refuser la partie. Et si vous êtes en réunion ? En décembre 2008, trois responsables de NTT DOCOMO présentent le service i-appli Call à GAME Watch. Kamiya suggère en riant de faire la sourde oreille. Son collègue Onda explique la suite.",
+                "Les invitations restées sans réponse avaient leur propre journal, comme les appels manqués. Si la partie admettait les retardataires, on pouvait la rejoindre depuis le journal. Pour un jeu rapide, l’invitation risquait d’avoir expiré. Il suffisait à l’expéditeur de choisir un nom dans son répertoire. Même un ami qui n’avait pas encore le jeu pouvait recevoir l’invitation et suivre un lien pour le télécharger."
+              ]
+            },
+            "de": {
+              "heading": "Eine Partie mitten in der Besprechung",
+              "paragraphs": [
+                "Auf dem Ruhebildschirm erscheinen der Name eines Freundes und der Titel eines Spiels. Man kann die Einladung annehmen oder ablehnen. Und wenn man gerade in einer Besprechung sitzt? Im Dezember 2008 erklärten drei Mitarbeiter von NTT DOCOMO der Redaktion von GAME Watch den Dienst i-appli Call. Dann überhöre man den Ruf eben, meinte Kamiya lachend. Sein Kollege Onda erzählte, wie es dann weiterging.",
+                "Wie für verpasste Anrufe gab es auch für Einladungen eine Liste. Ließ das Spiel Nachzügler zu, konnte man von dort aus einsteigen. Bei einer schnellen Partie war die Einladung womöglich schon verfallen. Zum Einladen genügte ein Name aus dem Telefonbuch. Auch wer das Spiel noch gar nicht besaß, konnte eine Einladung bekommen und von dort zur Downloadseite gelangen."
+              ]
+            },
+            "ja": {
+              "heading": "会議中に対戦のお誘い",
+              "paragraphs": [
+                "待受画面に友だちの名前とゲーム名が出る。誘いに応じるか、断るか。ところが今は会議中。2008年12月、GAME Watchの取材にNTTドコモの担当者3人が「iアプリコール」の仕組みを語った。会議中なら無視しておけばいいと笑う神谷大。それを受けて、恩田靖が応答できなかった時の話を続けた。",
+                "電話の着信履歴のように、iアプリコールにも履歴が残る。時間がたっても参加できるゲームなら、そこから起動して合流できた。即座に勝負がつくようなゲームだと、もう間に合わない場合もある。誘う側は電話帳から相手を選べばよかった。相手がまだゲームを持っていなければ、ダウンロードサイトに案内する仕組みまであった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "开会时有人约你对战",
+              "paragraphs": [
+                "待机画面弹出一条消息，上面写着朋友的名字和游戏名。可以接受，也可以拒绝。可要是正在开会呢？2008 年 12 月，NTT DOCOMO 的三位产品策划接受 GAME Watch 采访，谈起 i 应用呼叫（iアプリコール）。神谷大笑说，开会时大可不理。接着，恩田靖讲起错过邀请之后的事。",
+                "手机会留下邀请记录，跟未接来电一样。允许中途加入的游戏，翻出记录就能进去。节奏快的对战，过一会儿邀请可能就失效了。发起挑战的人从电话簿里挑个名字就行。即使对方还没装游戏，收到邀请后也可以顺着提示去下载。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3
+            ],
+            [
+              3
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Four players with bombs",
+              "paragraphs": [
+                "DOCOMO demonstrated a four-player round of Hudson’s 対戦☆ボンバーマン+ at its handset presentation. Murakami described the work behind i-appli Online. Earlier games had exchanged data through Web requests. Developers already had ways to send moves between PCs and consoles. Adapting every exchange to HTTP took work.",
+                "DOCOMO rebuilt parts of its network and servers to let games use TCP and UDP directly. An application could keep four such connections open alongside a Web connection. Phones could now play one another directly. A publisher with a server of its own could bring more players together, and even send out invitations to a tournament."
+              ]
+            },
+            "ru": {
+              "heading": "Четверо с бомбами",
+              "paragraphs": [
+                "На презентации новых телефонов DOCOMO устроила матч на четверых в 対戦☆ボンバーマン+ компании Hudson. Что для этого пришлось изменить, рассказал Мураками. До появления i-appli Online игра обменивалась данными с помощью запросов, какими браузер получает страницы. У разработчиков сетевых игр для компьютеров и приставок уже были свои способы передавать ходы. Каждый раз переделывать их под HTTP было накладно.",
+                "DOCOMO перестроила часть сети и серверов. Игра могла открыть четыре соединения по протоколам TCP и UDP и ещё одно для веб-запросов. Теперь телефоны могли обмениваться ходами напрямую. Если издатель заводил свой сервер, он мог собрать больше участников. А через i-appli Call сам разослать приглашения на турнир."
+              ]
+            },
+            "es": {
+              "heading": "Cuatro jugadores ponen bombas",
+              "paragraphs": [
+                "En la presentación de sus teléfonos, DOCOMO organizó una partida a cuatro de 対戦☆ボンバーマン+ de Hudson. Murakami explicó el trabajo que había detrás de i-appli Online. Antes los juegos intercambiaban datos mediante peticiones como las de un navegador. Los estudios ya tenían sus propios métodos para transmitir jugadas en ordenadores y consolas. Adaptarlos a HTTP llevaba tiempo.",
+                "DOCOMO remodeló parte de la red y los servidores. Una aplicación podía mantener abiertas cuatro conexiones por TCP y UDP además de la conexión web. Los móviles podían enfrentarse directamente. Con un servidor propio, una editora podía reunir a más jugadores e incluso convocarlos a un torneo mediante i-appli Call."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quatro jogadores armados de bombas",
+              "paragraphs": [
+                "Na apresentação de seus celulares, a DOCOMO demonstrou uma partida de 対戦☆ボンバーマン+, da Hudson, com quatro participantes. Murakami explicou o trabalho que deu lançar o i-appli Online. Até então, os jogos trocavam dados por meio de requisições como as de um navegador. Os estúdios já tinham maneiras de transmitir jogadas em computadores e consoles. Adaptar cada uma delas ao HTTP levava tempo.",
+                "A DOCOMO reformulou parte da rede e dos servidores. Cada aplicativo podia manter quatro conexões via TCP e UDP, além de uma conexão web. Os celulares podiam disputar partidas entre si diretamente. Com um servidor próprio, a distribuidora conseguia reunir mais gente e até chamar os jogadores para um torneio pelo i-appli Call."
+              ]
+            },
+            "fr": {
+              "heading": "Quatre poseurs de bombes",
+              "paragraphs": [
+                "Lors de la présentation de ses téléphones, DOCOMO a fait une démonstration à quatre du jeu 対戦☆ボンバーマン+ de Hudson. Murakami a détaillé les travaux qu’avait exigés i-appli Online. Jusque-là, les jeux communiquaient par des requêtes semblables à celles d’un navigateur. Les studios avaient déjà leurs propres moyens de transmettre les coups sur ordinateur et sur console. Les adapter à HTTP demandait du travail.",
+                "DOCOMO a remanié une partie du réseau et des serveurs. Chaque jeu disposait de quatre connexions en TCP ou UDP en plus d’une connexion Web. Deux téléphones pouvaient désormais communiquer directement. Un éditeur doté de son propre serveur pouvait réunir davantage de joueurs et même les convier à un tournoi grâce à i-appli Call."
+              ]
+            },
+            "de": {
+              "heading": "Vier Spieler legen Bomben",
+              "paragraphs": [
+                "Bei der Vorstellung der neuen Handys zeigte DOCOMO eine Viererpartie von Hudsons 対戦☆ボンバーマン+. Murakami beschrieb die Vorarbeiten für i-appli Online. Bisher hatten Spiele ihre Daten über Anfragen wie die eines Webbrowsers ausgetauscht. Auf PC und Konsole hatten die Entwickler längst eigene Verfahren, um Spielzüge zu übermitteln. Die Umstellung jedes solchen Verfahrens auf HTTP kostete Zeit.",
+                "DOCOMO baute Teile des Netzes und der Server um. Neben einer Webverbindung konnte ein Spiel vier Verbindungen über TCP und UDP offen halten. So konnten zwei Telefone unmittelbar gegeneinander antreten. Mit einem eigenen Server konnte ein Anbieter mehr Spieler zusammenbringen und per i-appli Call sogar zu einem Turnier einladen."
+              ]
+            },
+            "ja": {
+              "heading": "4人で爆弾を仕掛ける",
+              "paragraphs": [
+                "ドコモは新端末の発表会で、ハドソンの『対戦☆ボンバーマン+』を使って4人対戦を披露した。「iアプリオンライン」の導入に当たって何が変わったのか。村上圭一によると、それまでiアプリで使えた通信手段はウェブでおなじみのHTTPとHTTPS。パソコンや家庭用ゲーム機で既に動いている対戦の仕組みを、携帯向けにHTTPで組み直す手間がかかっていた。",
+                "ドコモはネットワークやサーバーに手を入れ、TCPとUDPを使えるようにした。一つのアプリでこの二つの方式を合わせて4本、別にHTTPでもう1本の通信ができる。携帯同士で直接対戦できるようになり、配信会社がサーバーを用意すれば参加人数も増やせた。大会を開く時には、配信会社の方からiアプリコールで参加者を募ることもできた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "四个人一起放炸弹",
+              "paragraphs": [
+                "在新机发布会上，DOCOMO 用 Hudson 的《対戦☆ボンバーマン+》演示了四人对战。村上圭一解释了推出 i 应用在线服务时要解决的问题。此前 i 应用只能靠网页常用的 HTTP 和 HTTPS 收发数据。电脑和家用机游戏已经有一套传递对战指令的办法，移植到手机上还得改写成 HTTP 请求。",
+                "DOCOMO 改造了网络和服务器，让游戏直接使用 TCP 和 UDP。一个应用可以用这两种协议建立总共四条连接，另加一条 HTTP 连接。两部手机之间能直接对战。发行商自备服务器还能让更多人加入，办比赛时也可以主动向玩家发出邀请。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two ways to run Java",
+              "paragraphs": [
+                "DOCOMO called the new set of rules for Java applications Star. An author moving a project over from DoJa had to change the code. For customers who had already bought games Fujitsu’s F-01A could still run the older programs in DoJa 5.1 mode.",
+                "One option let a player move an application to external memory. The phone erased its internal copy. To run the game or put it back you needed the FOMA card used for the original download. Keeping the memory card alone could leave you with a game you could no longer open."
+              ]
+            },
+            "ru": {
+              "heading": "Два способа запустить Java",
+              "paragraphs": [
+                "Новый набор правил для программ на Java в DOCOMO назвали Star. Перенос проекта с прежней системы DoJa требовал правки кода. Для тех, кто уже накупил игр, в Fujitsu F-01A оставили возможность запускать старые программы в режиме DoJa 5.1.",
+                "Одно из новшеств позволяло переместить программу на карту памяти. При этом из телефона она исчезала. Чтобы запустить игру с карты или вернуть её обратно, требовалась та самая абонентская карта FOMA, с которой игру скачали. Можно было сберечь карту памяти со всей коллекцией и лишиться возможности в неё играть."
+              ]
+            },
+            "es": {
+              "heading": "Dos formas de ejecutar Java",
+              "paragraphs": [
+                "DOCOMO llamó Star al nuevo conjunto de reglas para las aplicaciones Java. Trasladar un proyecto de DoJa a Star exigía modificar el código. Para quienes ya habían comprado juegos, el Fujitsu F-01A conservaba un modo compatible con DoJa 5.1.",
+                "Una función opcional permitía mover una aplicación a una tarjeta de memoria. El teléfono borraba la copia interna. Para jugar desde la tarjeta o devolver el programa al teléfono hacía falta la tarjeta de abonado FOMA usada en la descarga original. Era posible conservar la tarjeta de memoria con toda la colección y perder el acceso a los juegos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Duas maneiras de rodar Java",
+              "paragraphs": [
+                "A DOCOMO deu o nome de Star às novas regras de desenvolvimento de aplicativos Java. Migrar um projeto do DoJa para o Star exigia mexer no código. Para quem já tinha comprado jogos, o Fujitsu F-01A mantinha um modo compatível com o DoJa 5.1.",
+                "Um recurso opcional permitia mover um aplicativo para o cartão de memória. Nessa operação, o celular apagava a cópia interna. Para rodar o jogo pelo cartão ou trazê-lo de volta, era preciso inserir o chip FOMA usado no download original. Era possível guardar o cartão de memória com a coleção inteira e perder o acesso aos jogos."
+              ]
+            },
+            "fr": {
+              "heading": "Deux façons d’exécuter du Java",
+              "paragraphs": [
+                "DOCOMO a baptisé Star les nouvelles règles de programmation de ses applications Java. Porter un projet DoJa exigeait de retoucher son code. Pour ceux qui avaient déjà acheté des jeux, le F-01A de Fujitsu conservait un mode compatible avec DoJa 5.1.",
+                "Une option permettait de déplacer une application sur une carte mémoire. L’exemplaire présent dans le téléphone était alors effacé. Pour y jouer depuis la carte ou la remettre dans le téléphone, il fallait la carte d’abonné FOMA utilisée lors du téléchargement. On pouvait donc conserver toute sa collection sur une carte mémoire sans pouvoir y jouer."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Betriebsarten für Java",
+              "paragraphs": [
+                "Die neuen Vorgaben für Java-Programme nannte DOCOMO Star. Wer ein DoJa-Projekt auf Star umstellen wollte, musste den Quelltext ändern. Für die bereits gekauften Spiele beherrschte das Fujitsu F-01A noch einen zu DoJa 5.1 kompatiblen Modus.",
+                "Als Zusatzfunktion gab es die Möglichkeit, eine Anwendung auf eine Speicherkarte zu verschieben. Dabei löschte das Telefon das Exemplar im internen Speicher. Um das Spiel zu starten oder zurückzuholen, brauchte man die FOMA-Teilnehmerkarte vom ursprünglichen Download. Selbst mit einer sorgsam gehüteten Speicherkarte voller Spiele konnte einem der Zugriff auf die Sammlung verloren gehen."
+              ]
+            },
+            "ja": {
+              "heading": "Javaを動かす二つの環境",
+              "paragraphs": [
+                "ドコモはJavaでiアプリを作るための新しい仕様を「Star」と名付けた。従来のDoJa向けに書いたソースを移植するには手直しが要る。手元にあるゲームを引き続き遊べるよう、富士通のF-01AにはDoJa 5.1互換の動作モードも用意された。",
+                "iアプリを外部メモリに移す機能もオプションに加わった。移すと端末本体からは消える。外部メモリから起動するにも本体に戻すにも、ダウンロード時に使ったFOMAカードを端末に挿しておく必要があった。ゲームの入ったメモリカードだけを大切にしまっておいても、遊べなくなることがある。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "运行 Java 的两套环境",
+              "paragraphs": [
+                "DOCOMO 给这套新的 Java 应用规范取名 Star。开发者想把原来为 DoJa 编写的项目移过来，需要修改代码。为了让玩家能继续用手里的老游戏，富士通 F-01A 还保留了兼容 DoJa 5.1 的运行模式。",
+                "新规范有一项可选功能，可以把应用移到存储卡上。移走之后，手机里的那份就删掉了。无论是从卡上运行，还是把程序移回手机，都得插着当初下载时用的那张 FOMA 用户卡。哪怕把存满游戏的存储卡保管得再好，也可能一款都打不开。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Buying the F-01A",
+              "paragraphs": [
+                "Fujitsu set 19 November 2008 for the Japanese launch. Ahead of it, Tokyo retailers quoted ¥61,950 on a new Value contract. In instalments that was ¥3,150 at the counter and ¥2,450 a month for two years.",
+                "The waterproof clamshell had a small monochrome display beneath a mirrored panel. Twist the lid round before closing it and the 3.2-inch colour screen faced out instead. While watching mobile television you could slide a finger vertically to adjust the volume. A horizontal stroke brought up the channel controls."
+              ]
+            },
+            "ru": {
+              "heading": "Покупка F-01A",
+              "paragraphs": [
+                "Начало продаж в Японии Fujitsu назначила на 19 ноября 2008 года. Накануне в токийских магазинах за аппарат с новым контрактом по тарифу Value просили 61 950 иен. В рассрочку выходило 3150 иен в кассу и ещё по 2450 каждый месяц два года подряд.",
+                "У водозащищённой раскладушки под зеркальной панелью прятался маленький монохромный дисплей. Если перед закрытием развернуть крышку, снаружи оставался большой цветной экран с диагональю 3,2 дюйма. При просмотре телепередач движением пальца вверх и вниз можно было менять громкость. Горизонтальный жест вызывал панель переключения каналов."
+              ]
+            },
+            "es": {
+              "heading": "El F-01A en las tiendas",
+              "paragraphs": [
+                "Fujitsu fijó el lanzamiento japonés para el 19 de noviembre de 2008. Poco antes, las tiendas de Tokio anunciaban un precio de 61.950 yenes con un contrato nuevo del plan Value. A plazos salía por 3.150 yenes de entrada y 2.450 al mes durante dos años.",
+                "Este móvil de tapa resistente al agua escondía una pequeña pantalla monocroma bajo un panel de espejo. Si se giraba la tapa antes de cerrarla, quedaba fuera la pantalla en color de 3,2 pulgadas. Al ver la televisión se deslizaba el dedo en vertical para regular el volumen y en horizontal para abrir los controles de cambio de canal."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O F-01A nas lojas",
+              "paragraphs": [
+                "A Fujitsu marcou o lançamento japonês para 19 de novembro de 2008. Pouco antes, lojas de Tóquio anunciavam o aparelho por 61.950 ienes com um novo contrato no plano Value. A prazo, eram 3.150 ienes de entrada e 2.450 por mês durante dois anos.",
+                "Sob a superfície espelhada desse celular de flip resistente à água havia uma pequena tela monocromática. Girando a tampa antes de fechar, a tela colorida de 3,2 polegadas ficava para fora. Ao assistir à TV, bastava deslizar o dedo na vertical para ajustar o volume. Na horizontal, o gesto abria os controles de troca de canal."
+              ]
+            },
+            "fr": {
+              "heading": "Le F-01A en vitrine",
+              "paragraphs": [
+                "Fujitsu a fixé la sortie japonaise au 19 novembre 2008. Peu avant, les grandes enseignes de Tokyo affichaient 61 950 yens pour une nouvelle souscription au forfait Value. En échelonnant le paiement sur deux ans, on versait 3 150 yens en magasin puis 2 450 par mois.",
+                "Ce téléphone à clapet étanche cachait un petit écran monochrome sous une surface réfléchissante. Il suffisait de faire pivoter le couvercle avant de le rabattre pour avoir l’écran couleur de 3,2 pouces à l’extérieur. Devant une émission de télévision, on glissait le doigt de haut en bas pour régler le volume. Un geste horizontal faisait apparaître la commande des chaînes."
+              ]
+            },
+            "de": {
+              "heading": "Das F-01A im Laden",
+              "paragraphs": [
+                "Fujitsu setzte den Verkaufsstart in Japan auf den 19. November 2008 fest. Kurz zuvor nannten Tokioter Händler für einen Neuvertrag im Value-Tarif einen Gerätepreis von 61.950 Yen. In Raten waren das 3.150 Yen an der Kasse und zwei Jahre lang 2.450 Yen im Monat.",
+                "Unter der Spiegelfläche des wasserdichten Klapphandys saß ein kleines einfarbiges Display. Drehte man den Deckel vor dem Zuklappen um, lag der 3,2 Zoll große Farbbildschirm außen. Beim Fernsehen regelte ein senkrechter Fingerstrich die Lautstärke. Ein waagerechter rief die Senderwahl auf."
+              ]
+            },
+            "ja": {
+              "heading": "F-01Aを買う",
+              "paragraphs": [
+                "富士通が国内発売日に決めたのは2008年11月19日。発売直前、都内の量販店で案内していたバリューコースの新規契約価格は一括6万1950円。24回払いを選ぶと、頭金3150円で月々2450円の支払いだった。",
+                "防水仕様の折りたたみ端末で、ミラーパネルの下に小さなモノクロ画面がある。ふたを回してから閉じると、今度は3.2インチのカラー液晶が表に出る。この状態でワンセグを見る時には、指を上下に滑らせて音量を調整し、左右に滑らせてチャンネル切り替え用の操作部を呼び出せた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "买一部 F-01A",
+              "paragraphs": [
+                "富士通把日本发售日定在 2008 年 11 月 19 日。上市前夕，东京的卖场为新签 Value 套餐的顾客报出 61,950 日元的全款价。分两年付的话，先交 3,150 日元，接着每月付 2,450 日元。",
+                "这部防水翻盖机的镜面盖板下藏着一块单色小屏。把盖子转过来再合上，朝外的就成了 3.2 英寸彩屏。用这个姿势看手机电视，上下滑动手指可以调音量，左右滑动则会调出换台控件。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              5
+            ],
+            [
+              1,
+              2,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Fingers and keys",
+              "paragraphs": [
+                "To take a portrait, touch a face. As soon as the camera found its focus it released the shutter.",
+                "For the drum game you opened the phone. Fujitsu let you pick one of seven colours for the light behind the number keys. As the drums came past on screen you had to press the key for each kind at just the right instant. The manual sent anyone who had forgotten which key did what straight to the game settings."
+              ]
+            },
+            "ru": {
+              "heading": "Пальцы и клавиши",
+              "paragraphs": [
+                "Для портрета достаточно было коснуться на экране лица человека. Как только камера наводила резкость, затвор срабатывал сам.",
+                "А вот для игры на барабане телефон раскрывали. Подсветку цифровых клавиш можно было настроить, выбрав один из семи цветов. По экрану бежали барабаны. Каждому виду соответствовала своя клавиша, и нажать её нужно было точно в такт. Тех, кто забыл раскладку, инструкция отправляла прямиком в настройки игры."
+              ]
+            },
+            "es": {
+              "heading": "Los dedos y las teclas",
+              "paragraphs": [
+                "Para hacer un retrato se tocaba la cara en la pantalla. En cuanto la cámara lograba enfocarla, disparaba.",
+                "Para tocar el tambor se abría el móvil. Había siete colores de iluminación para el teclado numérico. Cada tipo de tambor que pasaba por la pantalla pedía pulsar una tecla concreta a tiempo con la música. A quien olvidara la correspondencia, el manual lo remitía al ajuste de teclas del juego."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dedos e teclas",
+              "paragraphs": [
+                "Para tirar um retrato, era só tocar no rosto da pessoa na tela. Assim que a câmera acertava o foco, disparava.",
+                "Para tocar tambor, abria-se o celular. A iluminação das teclas numéricas tinha sete opções de cor. Cada tipo de tambor que passava na tela pedia uma tecla específica, bem no ritmo da música. Para quem esquecesse qual era qual, o manual indicava onde conferir a configuração das teclas no jogo."
+              ]
+            },
+            "fr": {
+              "heading": "Du bout des doigts",
+              "paragraphs": [
+                "Pour faire un portrait, on touchait un visage à l’écran. Sitôt la mise au point faite, l’appareil prenait la photo.",
+                "Pour battre le tambour, on ouvrait le téléphone. Le rétroéclairage du pavé numérique offrait sept couleurs au choix. À chaque type de tambour qui défilait à l’écran correspondait une touche, à presser en rythme. En cas de trou de mémoire, le manuel renvoyait tout droit au réglage des touches dans le jeu."
+              ]
+            },
+            "de": {
+              "heading": "Finger und Tasten",
+              "paragraphs": [
+                "Für ein Porträt tippte man das Gesicht auf dem Bildschirm an. Sobald die Kamera scharfgestellt hatte, löste sie aus.",
+                "Zum Trommeln klappte man das Telefon auf. Für die Beleuchtung der Zifferntasten standen sieben Farben zur Wahl. Jede Trommelart, die über den Bildschirm lief, verlangte eine bestimmte Taste genau im Takt. Wer die Belegung vergessen hatte, den verwies die Anleitung direkt auf die Tasteneinstellungen im Spiel."
+              ]
+            },
+            "ja": {
+              "heading": "画面に触れる、キーを叩く",
+              "paragraphs": [
+                "記念写真を撮る時は、写したい人の顔に画面上でタッチする。そこにピントが合うと、自動でシャッターが切れた。",
+                "太鼓を叩く時には端末を開く。ダイヤルキーの照明は7色から好きな色を選べた。画面を流れてくる太鼓の種類を見分けて、タイミングよく対応するキーを押す。どのキーで叩くのか忘れたら、取扱説明書の案内に従って「ゲーム設定」のキー設定を開けばよかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "指尖与按键",
+              "paragraphs": [
+                "拍人像时，在屏幕上点一下要拍的那张脸。相机对准焦点，快门就会自动按下。",
+                "打鼓得把翻盖打开。数字键的背光有七种颜色可选。要看清屏幕上滚来的鼓是哪一种，再踩准拍子按下对应的键。要是忘了键位，手机说明书会指引玩家到游戏设置里查看。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "ezplus",

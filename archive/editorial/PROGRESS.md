@@ -17,3 +17,7 @@ The [review register](review.tsv) tracks individual edits against the [intake](i
 ## 2026-12-20 · 08:00 UTC · J-SKY and ezplus
 
 Readings for the Sharp J-SH51 and Casio A3012CA distinguish the first Java services from the later pictured handsets. The JSCL exercise is checked against the linked April 2002 Java file. Contemporary tests document separate key assignments and SD storage exceptions. The au card distinguishes a free preview from the charge to exchange moves. The evidence records link each paragraph to a source in all eight editions. Source stage only.
+
+## 2026-12-20 · 08:15 UTC · Star and the P/ECE contest
+
+The F-01A manual and the i-appli team interview describe different software. The P/ECE account separates a prototype review from the retail list and checks the prizewinner’s controls against the Japanese instructions inside the original March 2002 competition archive. Eight editions pass structure checks. No binary from the competition was run or added.
