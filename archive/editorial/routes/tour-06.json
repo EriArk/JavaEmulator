@@ -1,0 +1,110 @@
+{
+  "id": "tour-06",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "06-01": {
+      "sources": [
+        "symbian:2",
+        "symbian:3"
+      ],
+      "supports": "Nokia’s October 2003 announcement in English and Finnish. Try&Buy on the 32 MB card, market variation and Pinball. The Finnish note on CNNlive immediately following Pinball offers two weeks before a monthly subscription."
+    },
+    "06-02": {
+      "sources": [
+        "palm-os:1"
+      ],
+      "supports": "Palm III handbook pp. 37–42 including the PRC double-click shortcut on p. 41, HotSync, games on CD and creating or cycling through categories. Games is a suggested label."
+    },
+    "06-03": {
+      "sources": [
+        "pocket-pc:1"
+      ],
+      "supports": "Microsoft’s April 2000 presentation. Built-in Solitaire. Ben Waldman said an emulator was running original arcade code and promised a free Fun Pack on request to that year’s buyers. No claim the offer was universally fulfilled."
+    },
+    "06-04": {
+      "sources": [
+        "blackberry:8"
+      ],
+      "supports": "RIM’s App World opening in April 2009. Recommend by message and the My World download history with reinstall and transfer features. No transfer of a saved game implied."
+    },
+    "06-05": {
+      "sources": [
+        "iphone-os:10",
+        "tour-06:1",
+        "tour-06:2"
+      ],
+      "supports": "App Store billing and July 2008 launch. Sega’s Super Monkey Ball, accelerometer controls, clock and restart in the release Peter Cohen reviewed."
+    },
+    "06-06": {
+      "sources": [
+        "palm-webos:4"
+      ],
+      "supports": "Bell’s 2009 Palm Pre manual, printed pp. 25–26 and 36. App Catalog search by tag and sorting by price, Tap to Launch, Center, tap to reopen the full window and toss upward to close. No claim of game-specific resume behaviour.",
+      "earlierLeads": [
+        "**Additional sources:** https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/ ; https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/"
+      ]
+    }
+  },
+  "thread": "Keep the road to the modern phone, with an explicit smartphone in Russian. Follow a game from trial and installation to keeping a purchase and finding your place after a pause. Dates signal the deliberate steps back in time.",
+  "limits": [
+    "The July 2008 game only. The restart behaviour is from Cohen’s review. No claim about later builds, sequels or a current App Store listing. Japanese page inspected via its pickup link."
+  ],
+  "references": [
+    {
+      "url": "https://www.macworld.com/article/191454/supermonkeyball.html",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2008-07-11",
+      "by": "Peter Cohen / Macworld",
+      "title": "Review: Super Monkey Ball for iPhone",
+      "locator": "Opening, race on suspended tracks, commuters and paragraph on touching the clock",
+      "supports": "At the App Store launch. Angle changes speed, risk of leaving the track. A tap on the clock pauses the game. Cohen reports a restart on exiting and returning.",
+      "topics": {
+        "en": "Cohen tries to pause the race",
+        "ru": "Коэн ставит гонку на паузу",
+        "es": "Cohen pone la carrera en pausa",
+        "pt-BR": "Cohen pausa a corrida",
+        "fr": "Cohen met la course en pause",
+        "de": "Cohen unterbricht das Rennen",
+        "ja": "コーエンがレースを一時停止",
+        "zh-CN": "科恩暂停比赛",
+        "ar": "كوهين يوقف السباق مؤقتًا",
+        "he": "כהן משהה את המירוץ"
+      }
+    },
+    {
+      "url": "https://www.inside-games.jp/article/2008/07/11/30204.html?pickup_list_click1=true",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2008-07-11",
+      "by": "Gpara.com / インサイド",
+      "title": "iPhoneに『スーパーモンキーボール』がやってきた",
+      "locator": "Launch paragraphs on controls and courses",
+      "supports": "Sega release in Japan on July 11, a monkey inside the ball, tilting and an accelerometer. The list of devices in this Japanese report is not exhaustive.",
+      "topics": {
+        "en": "Sega’s tilt controls",
+        "ru": "Игра Sega с управлением наклоном",
+        "es": "El control por inclinación de Sega",
+        "pt-BR": "O controle por inclinação da Sega",
+        "fr": "Les commandes par inclinaison de Sega",
+        "de": "Segas Neigungssteuerung",
+        "ja": "セガの傾き操作",
+        "zh-CN": "世嘉游戏的倾斜操作",
+        "ar": "التحكم بالإمالة في لعبة سيغا",
+        "he": "שליטה בהטיה במשחק של סגה"
+      }
+    }
+  ]
+}

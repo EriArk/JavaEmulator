@@ -165,3 +165,7 @@ The import at 82dbb428 matched all 90 source exhibits and the 14 revised routes 
 ## 2026-12-20 · 12:17 UTC · Balls, phones, prices and five-minute interruptions
 
 Followed brick-breaking controls from Microvision to Playdate, compared two ways of holding a phone, checked American game pricing against an FCC filing and paired the five-minute waits in Donkey Kong II and Tamagotchi. Corrected the Goldnation citation after magnifying the first line. The list prints 9025 next to UPC 751688092053 while the box says 9205. All ten price paragraphs now identify the package by its contents. Half of the routes are revised in source. All 45 current game downloads matched their catalogue hashes. This check identifies the editions, not their playability.
+
+## 2026-12-20 · 12:25 UTC · From a dentist’s number to the price of a cartridge
+
+Follow the Portfolio’s dialler and the 9000 Communicator’s shared contacts, compare trial periods and ways to order software, work out a 1993 US mail order with shipping, and trace the different things that moved across phone operating systems. A photograph identifies the four games on CB035. The Brazilian pack-in and the offer to phone manufacturers in Shanghai went to different customers. Four routes in the eight Android and two further browser languages, including new stop-level evidence. Source checkpoint, no live promotion.

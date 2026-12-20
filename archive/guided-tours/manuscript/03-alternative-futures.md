@@ -93,32 +93,37 @@ Compare Game.com, Zodiac, Gizmondo and N-Gage. Each had distinctive capabilities
 ## 16 — Война мобильных операционных систем / The mobile operating system wars
 **Route:** palm-webos → bb10 → bada → tizen → maemo, meego, sailfish → wp7
 
-### 1. palm-webos — Карточки вместо окон / Cards instead of windows
-Palm Pre с webOS предложил карточный способ переключения между программами и веб-ориентированную среду разработки. Это был самостоятельный взгляд на смартфон, а не попытка скопировать все решения соперников.
-Palm Pre with webOS offered card-based application switching and a web-oriented development environment. It was an independent view of the smartphone rather than an attempt to copy every rival decision.
+### 1. palm-webos — Советы с телефона конкурента / Tips from a rival phone
+Пока производители телефонов боролись за игроков, что могло перейти из одной системы в другую? Проведите пальцем вверх от полоски под экраном Palm Pre. В webOS открытые приложения свернутся в карточки. У одной из таких программ, игры Word Ace, ещё до выхода на iPhone было, по данным студии, 50 тысяч игроков. Подсказки для новичков на iPhone появились благодаря советам владельцев Pre.
+As phone makers competed for players, what could travel from one system to another? On the Palm Pre, flick up from below the screen. In webOS each open app becomes a little card. One of those apps, Word Ace, had already attracted 50,000 players, according to its makers, before it came to the iPhone. The tips new iPhone players saw came from suggestions by Pre owners.
+**Evidence:** palm-webos:3 palm-webos:4 palm-webos:1
 
-### 2. bb10 — Разрыв с прошлым / Breaking with the past
-BlackBerry 10 стала переходом от классической Java-среды BlackBerry к новой системе. WebWorks представляла один из путей создания приложений. Одинаковый бренд не означает совместимость со всем предыдущим каталогом.
-BlackBerry 10 marked a move from the classic BlackBerry Java environment to a new system. WebWorks was one way to create applications. A shared brand does not imply compatibility with the entire previous catalogue.
+### 2. bb10 — Два дня с планшетом / Two days on a tablet
+Для веб-разработчиков у BlackBerry 10 были инструменты WebWorks. А британской студии Paw Print Games помог опыт работы с планшетом. На перенос игрового движка на BlackBerry PlayBook ушёл примерно день. Ещё день заняли таблицы рекордов и достижения. Для телефона студия заново собрала игры новыми инструментами и добавила графику для экрана шириной 1280 точек.
+BlackBerry 10 offered web developers tools called WebWorks. For British studio Paw Print Games, the head start came from a tablet. Getting its game engine onto the BlackBerry PlayBook took about a day. Adding leaderboards and achievements took another. For the phone, the studio rebuilt the games with the new tools and packed in artwork for a screen 1,280 pixels across.
+**Evidence:** bb10:1 bb10:4
 
-### 3. bada — Ставка на собственную систему / Betting on an independent system
-Samsung Wave вышла с bada, собственной смартфонной платформой Samsung. Разработчикам предложили ещё один набор инструментов и канал распространения. Каждый дополнительный рынок означал и возможность, и дополнительную работу.
-Samsung Wave arrived with bada, Samsung's own smartphone platform. Developers were offered another toolset and distribution channel. Each additional market represented both an opportunity and additional work.
+### 3. bada — Яхта на новом экране / From a Palm to the open sea
+Иногда с собой брали идею. Мацей Комосиньский сделал игру о парусном спорте для прежней системы Palm OS. При простенькой плоской графике многое на воде яхтсмену приходилось додумывать. Когда Samsung объявила конкурс для своей платформы bada, польская команда Mooncoder оценила процессор телефона Wave. Он позволял моделировать волны. Трёхмерная регата Little Sailor получила главный приз.
+Sometimes what made the trip was an idea. Maciej Komosiński had made a sailing game for Palm OS, the earlier Palm system. The simple flat graphics left much to a sailor’s imagination. When Samsung held a contest for its bada platform, the Polish team Mooncoder saw what the processor in the Wave phone could do. It could simulate waves. Their 3D sailing game Little Sailor won first prize.
+**Evidence:** bada:2 bada:3
 
-### 4. tizen, firefox-os — Сила веб-технологий / The power of web technologies
-Tizen и Firefox OS по-разному использовали веб-технологии в мобильных приложениях. Веб-игра могла быть переносимой по замыслу, но конкретные API и устройство всё равно имели значение. Общая технология не устраняла все различия.
-Tizen and Firefox OS used web technologies in mobile applications in different ways. A web game might be portable in principle, yet specific APIs and devices still mattered. Shared technology did not remove every difference.
+### 4. tizen, firefox-os — Присмотритесь к буквам / Look at the lettering
+Вот деталь, важная для двух игр на HTML5. На примере Earth Guard для Tizen Tomasz Ścisło показал, как подобрать размер букв под экран. За основу он взял шрифт в 25 пикселей. У Белен Альбесы с Metal vs Hipsters для Firefox OS был другой вопрос. Откуда возьмётся шрифт, если игру впервые откроют без интернета? Она положила файл со шрифтом Bangers прямо в игру.
+Here’s a detail that mattered in two HTML5 games. Demonstrating Earth Guard for Tizen, Tomasz Ścisło started with letters set at 25 pixels and scaled them to suit the screen. Belén Albeza had a different question about Metal vs Hipsters on Firefox OS. Where would the letters come from on a first run without a connection? She put the Bangers font right in the game.
 **Play:** a matching local HTML-based game on Tizen or Firefox OS.
+**Evidence:** tizen:7 firefox-os:1
 
-### 5. maemo, meego, sailfish — Linux в кармане / Linux in a pocket
-Nokia N900, N9 и Jolla представляют связанные, но не тождественные проекты. Они сохраняли идеи Linux и самостоятельного мобильного интерфейса. История переходов здесь интереснее, чем попытка записать все устройства под одной системой.
-Nokia N900, N9 and Jolla represent related but distinct projects. They carried forward ideas of Linux and independent mobile interfaces. Their transitions are more interesting than treating every device as one operating system.
+### 5. maemo, meego, sailfish — Что взяли с собой инженеры / What the engineers took with them
+Проследим судьбу трёх телефонов и одной команды. Nokia N900 работала на Maemo 5. На ней проверяли MeeGo, но предлагать такое обновление покупателям Nokia не планировала. Для N9 взяли близкую родственницу Maemo под названием MeeGo 1.2 Harmattan. Бывшие сотрудники Nokia основали компанию Jolla. Через открытый проект Mer наработки MeeGo на базе Linux перешли в систему телефона Jolla, Sailfish OS.
+Follow three phones and a team of people. Nokia’s N900 ran Maemo 5. Developers used it to test MeeGo, but Nokia had no plans to offer that upgrade to customers. The N9 ran a close relative of Maemo called MeeGo 1.2 Harmattan. Former Nokia staff founded Jolla. Part of the work on Linux for MeeGo lived on through the Mer project in the new phone’s Sailfish OS.
+**Evidence:** maemo:13 meego:3 meego:6 sailfish:3
 
-### 6. wp7 — Другая витрина для игр / A different storefront for games
-Windows Phone 7 связала мобильные игры с XNA и Xbox Live. Это давало разработчикам и игрокам знакомые ориентиры, но требовало самостоятельной экосистемы. В конкуренции систем важен не только интерфейс, но и долгосрочная жизнь приложений.
-Windows Phone 7 linked mobile games with XNA and Xbox Live. This gave developers and players familiar points of reference but required its own ecosystem. Operating system competition involves not just interfaces but the long-term life of applications.
+### 6. wp7 — Очки можно унести домой / A score you could take home
+Nokia выбрала Windows Phone главной системой для смартфонов. У Microsoft уже была игровая приставка. Что могло стать общим? Microsoft показала версию Rocket Riot для Windows Phone 7, в основе которой лежал тот же код, что и на Xbox 360. У разработчиков были инструменты XNA Game Studio. А у игроков был общий счёт Gamerscore. Его пополняли достижения в играх Xbox Live и на телефоне, и на приставке.
+Nokia had picked Windows Phone as its main smartphone platform. Microsoft already had a games console. What could the two share? Microsoft showed a Windows Phone 7 version of Rocket Riot built from the same source code as the Xbox 360 game. Developers had XNA Game Studio. Players had something of their own. Achievements in Xbox Live games on the phone added to their Gamerscore on the console.
 **Play:** a matching local Windows Phone 7 XNA game; do not substitute a WP8 native title.
-**Additional source:** https://news.microsoft.com/source/2010/08/16/with-xbox-live-and-a-blockbuster-title-lineup-windows-phone-7-marks-a-new-era-in-mobile-gaming/
+**Evidence:** meego:5 wp7:4 wp7:2
 
 ## 17 — Свобода в кармане / Freedom in a pocket
 **Route:** gp32 → gp2x → wiz → caanoo → dingoo-a320 → zaurus

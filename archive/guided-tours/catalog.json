@@ -532,16 +532,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Маленький рабочий стол",
-              "narration": "Atari Portfolio перенёс идею DOS-совместимого компьютера в складной корпус. Клавиатура, текстовый экран и программы для работы оказались рядом с карманом владельца. Игры стали естественным побочным применением."
+              "title": "Позвонить зубному врачу",
+              "narration": "В записной книжке из инструкции к Atari Portfolio за 1989 год есть кафе, автомастерская и зубной врач. Чтобы открыть книжку, зажмите клавишу с эмблемой Atari и нажмите A. Если телефон поддерживает тональный набор, поднесите микрофон трубки к компьютеру. Дальше Portfolio сам пропищит нужные цифры."
             },
             "en": {
-              "title": "A small desktop",
-              "narration": "Atari Portfolio brought the idea of a DOS-compatible computer into a folding case. A keyboard, text display and productivity software travelled with their owner. Games became a natural secondary use."
+              "title": "A call to the dentist",
+              "narration": "A café, a garage and a dentist all figure in the sample address book in Atari’s 1989 manual. Hold down the Atari key and press A to open the book. The Portfolio could even dial for you. On a phone with tone dialling, you held the mouthpiece of the receiver up to the computer and let it play the number."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "atari-portfolio:10"
+          ]
         },
         {
           "id": "04-02",
@@ -550,18 +553,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Компьютер, который можно программировать",
-              "narration": "Psion Series 3 имел собственный язык OPL. Владельцы могли сочинять программы, а не только устанавливать чужие. Для игр это означало небольшие сообщества авторов и обмен файлами."
+              "title": "Четыре клавиши для своих",
+              "narration": "Найдите на клавиатуре Psion буквы G, J, U и M. Так Майк О’Риган обозначил в своей программе для подсчёта очков в «Скрэббле» Гарри, Дженни, Уллу и Майка. Чтобы посадить за стол своих друзей, можно было прямо на Series 3 поправить программу на языке OPL. Поменялись инициалы? Тогда придётся переименовать и соответствующие процедуры."
             },
             "en": {
-              "title": "A computer you can program",
-              "narration": "Psion Series 3 had its own OPL language. Owners could write programs rather than merely install someone else's. For games this meant small communities of authors sharing files."
+              "title": "Four keys for four friends",
+              "narration": "Find G, J, U and M on the Psion keyboard. In Mike O’Regan’s Scrabble scoring program they stood for Garry, Jenny, Ulla and Mike. To put your own friends at the table, you edited the OPL program right on the Series 3. If their initials changed, you had to rename the corresponding procedures too."
             }
           },
           "playPromptEditorial": [
             "an authentic locally imported Psion game; examine the keyboard-oriented interface."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "psion3:1",
+            "psion3:4"
+          ]
         },
         {
           "id": "04-03",
@@ -570,16 +577,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Письмо вместо клавиатуры",
-              "narration": "Apple Newton предложил другой способ общения с машиной — стилус и рукописный ввод. Даже игры получили новую поверхность для взаимодействия. Попробуйте представить головоломку, в которой не надо нажимать стрелки."
+              "title": "Достаточно написать «Дэвид»",
+              "narration": "В 1993 году обозреватель Уолт Моссберг дописал от руки в конце записки на Apple Newton «fax to David», то есть «отправить факсом Дэвиду». Коснулся лампочки с подписью Assist. Newton подставил полное имя друга и номер факса. После подтверждения записка попала в исходящие. Для отправки нужен был отдельный факс-модем за 100 долларов."
             },
             "en": {
-              "title": "Writing instead of typing",
-              "narration": "Apple Newton offered a different way to interact with a machine: a stylus and handwriting input. Games gained a new surface for interaction too. Imagine a puzzle that never needs arrow keys."
+              "title": "Just write David",
+              "narration": "In 1993 columnist Walt Mossberg finished a handwritten note on his Apple Newton with the words “fax to David”. He tapped the little light bulb marked Assist. The Newton found his friend’s full name and fax number. One tap of approval put the note in the outbox. Actually sending it took a separate $100 fax modem."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "newton:1"
+          ]
         },
         {
           "id": "04-04",
@@ -588,18 +598,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Один карман, много программ",
-              "narration": "Palm сделал органайзер компактным и простым в ежедневном использовании. У него появилось множество небольших сторонних приложений. Небольшие логические игры отлично вписывались в эту среду."
+              "title": "Визитка за две секунды",
+              "narration": "Выберите в записной книжке Palm III своё имя и пометьте запись как визитку. Направьте инфракрасные порты двух органайзеров друг на друга и подержите кнопку записной книжки около двух секунд. У собеседника визитка попадёт в раздел «Без категории». Передать можно было и программу. Значок замка показывал, какие придётся оставить себе."
             },
             "en": {
-              "title": "One pocket, many programs",
-              "narration": "Palm made the organiser compact and simple to use every day. A wide range of small third-party applications followed. Little puzzle games fit that environment particularly well."
+              "title": "Two seconds for a calling card",
+              "narration": "Pick your own entry in the Palm III address book and mark it as your business card. Line up the infrared ports on two organisers and hold down the address book button for about two seconds. Your card lands under Unfiled on the other Palm. You could send programs too. A little padlock marked the ones that had to stay put."
             }
           },
           "playPromptEditorial": [
             "a Palm OS puzzle, for example Vexed if imported; examine stylus-friendly interactions."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "palm-os:1"
+          ]
         },
         {
           "id": "04-05",
@@ -608,16 +621,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Цветной экран и знакомый компьютер",
-              "narration": "Pocket PC принёс в карман интерфейс, родственный привычному Windows, цветные дисплеи и более мощные программы. Игра могла стать значительно сложнее, но маленький экран и стилус требовали собственного дизайна."
+              "title": "А слабо побить?",
+              "narration": "Откроем таблицу рекордов Bubblets для Pocket PC. В режиме Standard на третьем месте Эрик Смит. Набрал 2416 очков и приписал к имени «Beat This», «А слабо побить?». Строчкой ниже Вэл бросает тот же вызов по-итальянски, «Beccati questo». Чтобы попасть в таблицу, игроки нажимали Codes в окне статистики, а на сайте игры вводили код, имя и адрес электронной почты."
             },
             "en": {
-              "title": "Colour and a familiar computer",
-              "narration": "Pocket PC brought a Windows-related interface, colour displays and more capable software into the pocket. Games could become more complex, but a small screen and stylus called for their own designs."
+              "title": "Beat this",
+              "narration": "Third place in the Standard standings for Bubblets on Pocket PC went to Eric Smith, with 2,416 points and the challenge “Beat This”. Just below him Val issued the same challenge in Italian, “Beccati questo”. To get your own name on the board, you tapped Codes under Statistics and entered the code, your name and your email on the game’s website."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "pocket-pc:5",
+            "pocket-pc:6"
+          ]
         },
         {
           "id": "04-06",
@@ -626,16 +643,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Карманный компьютер становится телефоном",
-              "narration": "Nokia Communicator объединил телефон и складной компьютер. А линия Psion и EPOC привела к Symbian другим путём. Смартфон возник не из одной идеи, а из нескольких пересекающихся традиций."
+              "title": "Закрываем крышку и говорим",
+              "narration": "Помните телефонную трубку, которую мы подносили к Atari? Вернёмся в 1996 год. Раскроем Nokia 9000 Communicator. Перед нами компьютер с полной клавиатурой. Закроем крышку, и телефон уже в руке. У компьютера и телефона общая записная книжка. Даже недавние звонки и факсы можно посмотреть в одном журнале."
             },
             "en": {
-              "title": "A pocket computer becomes a telephone",
-              "narration": "Nokia Communicator combined a phone with a folding computer. The Psion and EPOC lineage led to Symbian along another path. The smartphone emerged from several intersecting traditions rather than one single idea."
+              "title": "Close the lid to talk",
+              "narration": "Remember the telephone receiver we held up to the Atari? Let’s go back to 1996. Open the Nokia 9000 Communicator and there’s a computer with a full keyboard. Close it and the phone is already in your hand. Both sides shared one address book. You could even look back over recent calls and faxes in the same log."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "nokiageos:2",
+            "nokiageos:5",
+            "nokiageos:6",
+            "atari-portfolio:10"
+          ]
         }
       ]
     },
@@ -788,7 +811,7 @@
       "id": "tour-06",
       "group": "01-through-time",
       "title": {
-        "ru": "Дорога к современности",
+        "ru": "Путь к современному смартфону",
         "en": "The road to the modern phone"
       },
       "manuscript": "archive/guided-tours/manuscript/01-through-time.md",
@@ -800,16 +823,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Смартфон до привычного смартфона",
-              "narration": "Nokia 6600 выглядит сегодня как обычный кнопочный телефон. Внутри — операционная система, на которой можно устанавливать нативные программы. Смартфон определялся не только размером экрана."
+              "title": "Три попытки или две недели",
+              "narration": "Сколько времени нужно, чтобы распробовать игру? В 2003 году у Nokia 6600 в Европе и Африке было два варианта ответа. Каждую программу из набора Try&Buy на карте памяти можно было запустить три раза. На некоторых картах был пинбол. А новости CNNlive разрешали читать хоть каждый час, зато только две недели."
             },
             "en": {
-              "title": "A smartphone before the familiar smartphone",
-              "narration": "Nokia 6600 now looks like an ordinary keypad phone. Inside was an operating system capable of installing native software. A smartphone was not defined merely by the size of its screen."
+              "title": "Three tries or two weeks",
+              "narration": "How long do you need to try out a game? In 2003 Nokia offered two kinds of trial on the 6600 in Europe and Africa. You could open each Try&Buy program on the memory card three times. Some cards included Pinball. With the CNNlive news service you could read as often as you liked for two weeks."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "symbian:2",
+            "symbian:3"
+          ]
         },
         {
           "id": "06-02",
@@ -818,18 +845,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Приложения до магазинов",
-              "narration": "Palm-пользователи уже привыкли выбирать дополнительные программы и устанавливать их с компьютера. Для многих это был повседневный карманный программный мир. Современная экосистема унаследовала знакомое желание менять возможности устройства."
+              "title": "Своя полка с играми",
+              "narration": "Заглянем на несколько лет назад. Щёлкните на компьютере дважды по файлу .prc, и откроется программа установки Palm. При следующей синхронизации HotSync игра попадёт на Palm III. Можно завести категорию «Игры» и добавить туда заодно MineHunt с комплектного диска. Каждое касание значка приложений открывает следующую категорию."
             },
             "en": {
-              "title": "Apps before app stores",
-              "narration": "Palm users were already accustomed to choosing additional software and installing it from a computer. For many it was an everyday pocket software world. The modern ecosystem inherited the familiar desire to extend a device."
+              "title": "Your own games shelf",
+              "narration": "A few years earlier, you could double-click a file ending in .prc on your computer to open the Palm installation tool. The game made the trip to the Palm III on the next HotSync. Create a category called Games and put it alongside MineHunt from the CD. Each tap on the applications icon brings up another category."
             }
           },
           "playPromptEditorial": [
             "a Palm game; imagine discovering it from a desktop rather than an on-device store."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "palm-os:1"
+          ]
         },
         {
           "id": "06-03",
@@ -838,16 +868,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Компьютерная традиция",
-              "narration": "Windows Mobile продолжила привычки Pocket PC: программы, файлы, меню, стилус. Это был один из путей к сложным мобильным играм задолго до доминирования сенсорных магазинов."
+              "title": "Игровой автомат на заказ",
+              "narration": "Пасьянс уже был на Pocket PC. За Pac-Man предлагали зайти на сайт Microsoft. В апреле 2000 года на презентации Бен Уолдман показал игру на карманном компьютере. По его словам, эмулятор исполнял тот самый код, что и игровой автомат. По обещанию Уолдмана, у всех, кто купит Pocket PC до конца года, будет право заказать бесплатный сборник Fun Pack с Pac-Man."
             },
             "en": {
-              "title": "The desktop tradition",
-              "narration": "Windows Mobile continued Pocket PC habits: programs, files, menus and a stylus. It was one route towards complex mobile games long before touchscreen stores became dominant."
+              "title": "An arcade game to order",
+              "narration": "Solitaire came with the Pocket PC. For Pac-Man, Microsoft had a different offer. At the launch in April 2000, Ben Waldman showed the game running on the handheld. He said an emulator was running the original arcade code. Buy a Pocket PC that year, he promised, and you could order a free Fun Pack with Pac-Man from Microsoft’s website."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "pocket-pc:1"
+          ]
         },
         {
           "id": "06-04",
@@ -856,16 +889,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Связь прежде всего",
-              "narration": "BlackBerry показала, насколько важны сервисы и удобство связи. Игры существовали рядом с почтой, клавиатурой и отдельной программной средой. App World появился в 2009 году, когда рынок уже менялся."
+              "title": "Покупки при переезде",
+              "narration": "В апреле 2009 года игру можно было найти в магазине BlackBerry App World и тут же посоветовать другу по СМС. А если вы сами решили сменить телефон? Загляните в папку My World. Там хранился список загрузок. Он позволял заново установить игру или перенести покупку на новый BlackBerry."
             },
             "en": {
-              "title": "Communication first",
-              "narration": "BlackBerry demonstrated the importance of services and convenient communication. Games lived alongside email, keyboards and a distinct software environment. App World arrived in 2009 as the market was changing."
+              "title": "A new phone, the same purchase",
+              "narration": "By April 2009 you could find a game in BlackBerry App World and recommend it to a friend by text message. What if you changed phones yourself? Look inside My World. This folder kept track of your downloads so you could reinstall a game or transfer a purchase to a new BlackBerry."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "blackberry:8"
+          ]
         },
         {
           "id": "06-05",
@@ -874,18 +910,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Поверхность становится контроллером",
-              "narration": "Первый iPhone представили в 2007 году, а магазин нативных приложений появился в 2008-м. Большая сенсорная поверхность и акселерометр стали частью игрового языка. Управление перестало быть заранее заданным набором клавиш."
+              "title": "Коснитесь часов",
+              "narration": "А в июле 2008 года за покупки в App Store расплачивались со счёта iTunes. Одной из первых в магазине появилась Super Monkey Ball от Sega. Чуть сильнее наклоните iPhone, и обезьянка в шаре улетит с дорожки. Питер Коэн из Macworld объяснял, как взять паузу. Коснитесь часов. Стоило выйти из игры, и в следующий раз приходилось начинать сначала."
             },
             "en": {
-              "title": "The surface becomes a controller",
-              "narration": "The first iPhone was introduced in 2007; its native application store arrived in 2008. A large touch surface and accelerometer became part of game design. Controls were no longer confined to a predetermined set of keys."
+              "title": "Tap the clock",
+              "narration": "Back in July 2008, Apple’s App Store charged purchases to your iTunes account. One launch game was Sega’s Super Monkey Ball. Tilt the iPhone a little too far and the monkey in its ball rolls straight off the track. Macworld’s Peter Cohen pointed out the value of tapping the clock to pause. If he quit instead, next time he had to start over."
             }
           },
           "playPromptEditorial": [
             "an authentic early iPhone OS game, if installed; compare touchscreen controls with a keypad game."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "iphone-os:10",
+            "tour-06:1",
+            "tour-06:2"
+          ]
         },
         {
           "id": "06-06",
@@ -894,17 +935,18 @@
           ],
           "copy": {
             "ru": {
-              "title": "Будущее могло выглядеть иначе",
-              "narration": "Palm Pre предложил карточки многозадачности и веб-технологии для приложений. Он напоминает, что современный смартфон не был неизбежным результатом одной победившей идеи. Несколько проектов исследовали разные ответы."
+              "title": "Оставьте карточку",
+              "narration": "В 2009 году на Palm Pre можно было выбрать метку в облаке тегов магазина App Catalog, отсортировать результаты по цене, скачать игру и сразу запустить её. Теперь нажмите центральную кнопку. Каждое открытое окно превратится в карточку. Коснитесь карточки, чтобы снова развернуть окно. А вот смахивать её за верхний край стоит только тогда, когда вы действительно хотите выйти."
             },
             "en": {
-              "title": "The future could have looked different",
-              "narration": "Palm Pre offered card-based multitasking and web technologies for applications. It reminds us that the modern smartphone was not the inevitable outcome of one winning idea. Several projects explored different answers."
+              "title": "Keep the card",
+              "narration": "On the Palm Pre in 2009 you could browse a cloud of tags in the App Catalog, sort the results by price and launch a game after downloading it. Now press the centre button. Each open window becomes a card. Tap one to fill the screen again. Save the satisfying flick off the top edge for when you really want to quit."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": [
-            "**Additional sources:** https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/ ; https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/"
+          "editorialNotes": [],
+          "citations": [
+            "palm-webos:4"
           ]
         }
       ]
@@ -1635,8 +1677,8 @@
       "id": "tour-12",
       "group": "02-geography",
       "title": {
-        "ru": "Игры для другого мира",
-        "en": "Games for a different market"
+        "ru": "Сколько стоит ещё одна игра?",
+        "en": "How much for one more game?"
       },
       "manuscript": "archive/guided-tours/manuscript/02-geography.md",
       "stops": [
@@ -1647,16 +1689,19 @@
           ],
           "copy": {
             "ru": {
-              "title": "Цена как часть дизайна",
-              "narration": "Не всем покупателям подходила дорогая популярная консоль. Supervision пыталась предложить альтернативу с собственными играми и устройством. Компромиссы экрана, корпуса и каталога были частью её рыночного замысла."
+              "title": "Доставка почти по цене игры",
+              "narration": "Вы купили Supervision в США. В коробке уже лежала Crystball. Во сколько обойдётся второй картридж? Давайте заполним летний бланк заказа фирмы Goldnation за 1993 год. По акции Olympic Trials стоит 9,99 доллара. Хотите авиапочтой за два дня? Прибавьте ещё семь долларов. С вас 16,99. Жителям Калифорнии осталось вписать налог с продаж."
             },
             "en": {
-              "title": "Price as part of design",
-              "narration": "Not every buyer could justify an expensive popular console. Supervision tried offering an alternative with its own games and hardware. Trade-offs in display, case and catalogue formed part of its market proposition."
+              "title": "Postage nearly doubles the price",
+              "narration": "You’ve bought a Supervision in the United States. Crystball came in the box. How much for a second cartridge? Let’s fill in Goldnation’s summer order form from 1993. Olympic Trials costs $9.99 on special. Add another $7 for delivery by second-day air and you’re up to $16.99. Californians still have to add sales tax."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "supervision:6"
+          ]
         },
         {
           "id": "12-02",
@@ -1665,18 +1710,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Разные имена одного семейства",
-              "narration": "Mega Duck встречалась под именем Cougar Boy на других рынках. Бренд и внешний вид могли меняться, хотя системы оставались родственными. Для музея полезно отличать региональное название от самостоятельной архитектуры."
+              "title": "Четыре игры в придачу",
+              "narration": "В Бразилии Mega Duck продавалась под именем Cougar Boy. Чтобы поиграть во вторую игру, даже вынимать первый картридж не приходилось. Посмотрите на этикетку CB035. Она поделена на четыре части. Сверху поместились Electron World и Dice Block. Внизу плитки с цифрами из Trouble Zone соседствуют с космическим кораблём из Virus Attack."
             },
             "en": {
-              "title": "Different names for one family",
-              "narration": "Mega Duck appeared as Cougar Boy in another market. Branding and appearance could change while systems remained related. A museum must distinguish regional names from independent architectures."
+              "title": "Four games in the box",
+              "narration": "In Brazil the Mega Duck went by the name Cougar Boy. You could play a second game without even taking out the first cartridge. Look at the label on CB035. It’s divided into quarters. Electron World and Dice Block share the top half. Down below, the numbered tiles of Trouble Zone sit alongside the spaceship in Virus Attack."
             }
           },
           "playPromptEditorial": [
             "compare a local Mega Duck game with a Supervision title."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mega-duck:1",
+            "mega-duck:8",
+            "tour-12:1"
+          ]
         },
         {
           "id": "12-03",
@@ -1685,16 +1735,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Не только мировые лидеры",
-              "narration": "Gamate от Bit Corporation напоминает о производителях, которые создавали собственные каталоги вне крупнейших брендов. Малое число сохранившихся копий сегодня не делает опыт их владельцев менее настоящим."
+              "title": "Через Ла-Манш",
+              "narration": "В Британии в 1991 году вместе с Gamate покупатель получал Witty Apee. В журнале CRASH игра Money Maze попала в список тех, что продавались отдельно по 14,99 фунта. На другом берегу Ла-Манша французский журнал Tilt обнаружил Money Maze прямо в коробке от Yeno за 490 франков. Можно было сразу удирать от охранников, переезжая на лифте между двумя этажами лабиринта. Ещё одна карточка стоила около 180 франков."
             },
             "en": {
-              "title": "More than global leaders",
-              "narration": "Bit Corporation's Gamate recalls manufacturers that created their own catalogues beyond the largest brands. The small number of surviving copies today does not make their owners' experience any less real."
+              "title": "A game crosses the Channel",
+              "narration": "In Britain in 1991 the Gamate came with Witty Apee. CRASH listed Money Maze among the games on sale at £14.99 each. Across the Channel, the French magazine Tilt found Money Maze inside Yeno’s 490-franc box. You could start dodging guards and taking lifts between the two floors right away. Another card cost about 180 francs."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gamate:1",
+            "tour-12:2"
+          ]
         },
         {
           "id": "12-04",
@@ -1703,16 +1757,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Играть на том, что уже есть",
-              "narration": "Для владельца массового недорогого телефона отдельная консоль была необязательна. MRP-приложения предлагали развлечения на уже купленном аппарате. Это другой способ сделать игровой рынок доступным."
+              "title": "Игра по СМС",
+              "narration": "В Китае компания Sky-mobi продавала игры в формате MRP для недорогих телефонов. В магазине Maopao вы выбирали игру, отправляли СМС на указанный номер и получали ответ с подробностями покупки. Сумму включали в счёт за телефон. Основатель компании Сун Тао приводил в пример один из вариантов карточной игры «Доудичжу». Заплатив один юань, можно было играть сколько угодно."
             },
             "en": {
-              "title": "Playing on what you already own",
-              "narration": "For an owner of an affordable mass-market phone, a separate console was not essential. MRP applications offered entertainment on a device already purchased. This was another way to make gaming accessible."
+              "title": "A game by text message",
+              "narration": "In China, Sky-mobi sold games in MRP format for inexpensive phones. In its Maopao shop, you’d choose a game, send a text to the number on screen and receive the details by return message. The charge went on your phone bill. Founder Song Tao gave one example. A single yuan bought unlimited play in one version of the card game Dou Dizhu."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mrp:1",
+            "mrp:2",
+            "mrp:4"
+          ]
         },
         {
           "id": "12-05",
@@ -1721,16 +1780,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Новая жизнь простого телефона",
-              "narration": "MediaTek MRE представляла отдельную среду приложений на совместимых аппаратах. Она показывает, что даже при распространении современных смартфонов недорогие кнопочные устройства имели собственные программные возможности."
+              "title": "Четыре игры для производителя",
+              "narration": "Помните четыре игры на картридже Cougar Boy? В 2012 году в Шанхае компания MediaTek показала телефон, на котором игры работали в её программной среде MRE. Производителям телефонов, выбравшим её чип MT6255, без доплаты предлагали четыре игры Gameloft. Гонщикам доставалась Asphalt 6. Три другие игры, в том числе Block Breaker 3, были пробными версиями."
             },
             "en": {
-              "title": "A new life for the simple handset",
-              "narration": "MediaTek MRE represented a distinct application environment on compatible handsets. It shows that affordable keypad devices retained software possibilities of their own even as modern smartphones spread."
+              "title": "Four games for the phone maker",
+              "narration": "Remember the four games on the Cougar Boy cartridge? In Shanghai in 2012, MediaTek showed a phone running games on its MRE software. Phone makers who chose its MT6255 chip could get four Gameloft titles at no extra cost. Fans of racing got Asphalt 6. The three other games, including Block Breaker 3, were trials."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mre:7",
+            "mre:8",
+            "mre:9"
+          ]
         },
         {
           "id": "12-06",
@@ -1739,18 +1803,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Мобильная технология у телевизора",
-              "narration": "Zeebo вышла на рынок Бразилии и Мексики как домашняя консоль с цифровой доставкой игр через мобильную связь. Её родство с BREW объясняет исключение из карманной коллекции AbyssME. Здесь мобильная технология служила другой форме доступности."
+              "title": "В магазин за углом",
+              "narration": "В Мексике в 2010 году можно было зайти в магазин Extra и купить кредиты для Zeebo. За один песо давали десять кредитов. Игры стоили от 70 до 200 песо в пересчёте на деньги. Теми же кредитами оплачивали время в интернете. Дома у телевизора стояла приставка, на которой работала телефонная платформа BREW компании Qualcomm. Игру доставляла мобильная сеть Telcel."
             },
             "en": {
-              "title": "Mobile technology by the television",
-              "narration": "Zeebo reached Brazil and Mexico as a home console with digital delivery over mobile networks. Its relationship with BREW explains the exception in AbyssME's pocket collection. Mobile technology served another form of access."
+              "title": "A trip to the corner shop",
+              "narration": "In Mexico in 2010 you could walk into an Extra store and buy credit for a Zeebo. One peso bought ten credits. Games cost the equivalent of 70 to 200 pesos. The same credits could buy time online. Back home, the console under the TV ran Qualcomm’s BREW software for mobile phones. Telcel’s mobile network delivered the game."
             }
           },
           "playPromptEditorial": [
             "inspect an authorized Zeebo game entry or play a matching local copy; compare delivery with a cartridge title."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "zeebo:4",
+            "zeebo:5",
+            "zeebo:7"
+          ]
         }
       ]
     },
@@ -2141,16 +2210,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Карточки вместо окон",
-              "narration": "Palm Pre с webOS предложил карточный способ переключения между программами и веб-ориентированную среду разработки. Это был самостоятельный взгляд на смартфон, а не попытка скопировать все решения соперников."
+              "title": "Советы с телефона конкурента",
+              "narration": "Пока производители телефонов боролись за игроков, что могло перейти из одной системы в другую? Проведите пальцем вверх от полоски под экраном Palm Pre. В webOS открытые приложения свернутся в карточки. У одной из таких программ, игры Word Ace, ещё до выхода на iPhone было, по данным студии, 50 тысяч игроков. Подсказки для новичков на iPhone появились благодаря советам владельцев Pre."
             },
             "en": {
-              "title": "Cards instead of windows",
-              "narration": "Palm Pre with webOS offered card-based application switching and a web-oriented development environment. It was an independent view of the smartphone rather than an attempt to copy every rival decision."
+              "title": "Tips from a rival phone",
+              "narration": "As phone makers competed for players, what could travel from one system to another? On the Palm Pre, flick up from below the screen. In webOS each open app becomes a little card. One of those apps, Word Ace, had already attracted 50,000 players, according to its makers, before it came to the iPhone. The tips new iPhone players saw came from suggestions by Pre owners."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "palm-webos:3",
+            "palm-webos:4",
+            "palm-webos:1"
+          ]
         },
         {
           "id": "16-02",
@@ -2159,16 +2233,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Разрыв с прошлым",
-              "narration": "BlackBerry 10 стала переходом от классической Java-среды BlackBerry к новой системе. WebWorks представляла один из путей создания приложений. Одинаковый бренд не означает совместимость со всем предыдущим каталогом."
+              "title": "Два дня с планшетом",
+              "narration": "Для веб-разработчиков у BlackBerry 10 были инструменты WebWorks. А британской студии Paw Print Games помог опыт работы с планшетом. На перенос игрового движка на BlackBerry PlayBook ушёл примерно день. Ещё день заняли таблицы рекордов и достижения. Для телефона студия заново собрала игры новыми инструментами и добавила графику для экрана шириной 1280 точек."
             },
             "en": {
-              "title": "Breaking with the past",
-              "narration": "BlackBerry 10 marked a move from the classic BlackBerry Java environment to a new system. WebWorks was one way to create applications. A shared brand does not imply compatibility with the entire previous catalogue."
+              "title": "Two days on a tablet",
+              "narration": "BlackBerry 10 offered web developers tools called WebWorks. For British studio Paw Print Games, the head start came from a tablet. Getting its game engine onto the BlackBerry PlayBook took about a day. Adding leaderboards and achievements took another. For the phone, the studio rebuilt the games with the new tools and packed in artwork for a screen 1,280 pixels across."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "bb10:1",
+            "bb10:4"
+          ]
         },
         {
           "id": "16-03",
@@ -2177,16 +2255,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Ставка на собственную систему",
-              "narration": "Samsung Wave вышла с bada, собственной смартфонной платформой Samsung. Разработчикам предложили ещё один набор инструментов и канал распространения. Каждый дополнительный рынок означал и возможность, и дополнительную работу."
+              "title": "Яхта на новом экране",
+              "narration": "Иногда с собой брали идею. Мацей Комосиньский сделал игру о парусном спорте для прежней системы Palm OS. При простенькой плоской графике многое на воде яхтсмену приходилось додумывать. Когда Samsung объявила конкурс для своей платформы bada, польская команда Mooncoder оценила процессор телефона Wave. Он позволял моделировать волны. Трёхмерная регата Little Sailor получила главный приз."
             },
             "en": {
-              "title": "Betting on an independent system",
-              "narration": "Samsung Wave arrived with bada, Samsung's own smartphone platform. Developers were offered another toolset and distribution channel. Each additional market represented both an opportunity and additional work."
+              "title": "From a Palm to the open sea",
+              "narration": "Sometimes what made the trip was an idea. Maciej Komosiński had made a sailing game for Palm OS, the earlier Palm system. The simple flat graphics left much to a sailor’s imagination. When Samsung held a contest for its bada platform, the Polish team Mooncoder saw what the processor in the Wave phone could do. It could simulate waves. Their 3D sailing game Little Sailor won first prize."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "bada:2",
+            "bada:3"
+          ]
         },
         {
           "id": "16-04",
@@ -2196,18 +2278,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Сила веб-технологий",
-              "narration": "Tizen и Firefox OS по-разному использовали веб-технологии в мобильных приложениях. Веб-игра могла быть переносимой по замыслу, но конкретные API и устройство всё равно имели значение. Общая технология не устраняла все различия."
+              "title": "Присмотритесь к буквам",
+              "narration": "Вот деталь, важная для двух игр на HTML5. На примере Earth Guard для Tizen Tomasz Ścisło показал, как подобрать размер букв под экран. За основу он взял шрифт в 25 пикселей. У Белен Альбесы с Metal vs Hipsters для Firefox OS был другой вопрос. Откуда возьмётся шрифт, если игру впервые откроют без интернета? Она положила файл со шрифтом Bangers прямо в игру."
             },
             "en": {
-              "title": "The power of web technologies",
-              "narration": "Tizen and Firefox OS used web technologies in mobile applications in different ways. A web game might be portable in principle, yet specific APIs and devices still mattered. Shared technology did not remove every difference."
+              "title": "Look at the lettering",
+              "narration": "Here’s a detail that mattered in two HTML5 games. Demonstrating Earth Guard for Tizen, Tomasz Ścisło started with letters set at 25 pixels and scaled them to suit the screen. Belén Albeza had a different question about Metal vs Hipsters on Firefox OS. Where would the letters come from on a first run without a connection? She put the Bangers font right in the game."
             }
           },
           "playPromptEditorial": [
             "a matching local HTML-based game on Tizen or Firefox OS."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tizen:7",
+            "firefox-os:1"
+          ]
         },
         {
           "id": "16-05",
@@ -2218,16 +2304,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Linux в кармане",
-              "narration": "Nokia N900, N9 и Jolla представляют связанные, но не тождественные проекты. Они сохраняли идеи Linux и самостоятельного мобильного интерфейса. История переходов здесь интереснее, чем попытка записать все устройства под одной системой."
+              "title": "Что взяли с собой инженеры",
+              "narration": "Проследим судьбу трёх телефонов и одной команды. Nokia N900 работала на Maemo 5. На ней проверяли MeeGo, но предлагать такое обновление покупателям Nokia не планировала. Для N9 взяли близкую родственницу Maemo под названием MeeGo 1.2 Harmattan. Бывшие сотрудники Nokia основали компанию Jolla. Через открытый проект Mer наработки MeeGo на базе Linux перешли в систему телефона Jolla, Sailfish OS."
             },
             "en": {
-              "title": "Linux in a pocket",
-              "narration": "Nokia N900, N9 and Jolla represent related but distinct projects. They carried forward ideas of Linux and independent mobile interfaces. Their transitions are more interesting than treating every device as one operating system."
+              "title": "What the engineers took with them",
+              "narration": "Follow three phones and a team of people. Nokia’s N900 ran Maemo 5. Developers used it to test MeeGo, but Nokia had no plans to offer that upgrade to customers. The N9 ran a close relative of Maemo called MeeGo 1.2 Harmattan. Former Nokia staff founded Jolla. Part of the work on Linux for MeeGo lived on through the Mer project in the new phone’s Sailfish OS."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "maemo:13",
+            "meego:3",
+            "meego:6",
+            "sailfish:3"
+          ]
         },
         {
           "id": "16-06",
@@ -2236,19 +2328,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Другая витрина для игр",
-              "narration": "Windows Phone 7 связала мобильные игры с XNA и Xbox Live. Это давало разработчикам и игрокам знакомые ориентиры, но требовало самостоятельной экосистемы. В конкуренции систем важен не только интерфейс, но и долгосрочная жизнь приложений."
+              "title": "Очки можно унести домой",
+              "narration": "Nokia выбрала Windows Phone главной системой для смартфонов. У Microsoft уже была игровая приставка. Что могло стать общим? Microsoft показала версию Rocket Riot для Windows Phone 7, в основе которой лежал тот же код, что и на Xbox 360. У разработчиков были инструменты XNA Game Studio. А у игроков был общий счёт Gamerscore. Его пополняли достижения в играх Xbox Live и на телефоне, и на приставке."
             },
             "en": {
-              "title": "A different storefront for games",
-              "narration": "Windows Phone 7 linked mobile games with XNA and Xbox Live. This gave developers and players familiar points of reference but required its own ecosystem. Operating system competition involves not just interfaces but the long-term life of applications."
+              "title": "A score you could take home",
+              "narration": "Nokia had picked Windows Phone as its main smartphone platform. Microsoft already had a games console. What could the two share? Microsoft showed a Windows Phone 7 version of Rocket Riot built from the same source code as the Xbox 360 game. Developers had XNA Game Studio. Players had something of their own. Achievements in Xbox Live games on the phone added to their Gamerscore on the console."
             }
           },
           "playPromptEditorial": [
             "a matching local Windows Phone 7 XNA game; do not substitute a WP8 native title."
           ],
-          "editorialNotes": [
-            "**Additional source:** https://news.microsoft.com/source/2010/08/16/with-xbox-live-and-a-blockbuster-title-lineup-windows-phone-7-marks-a-new-era-in-mobile-gaming/"
+          "editorialNotes": [],
+          "citations": [
+            "meego:5",
+            "wp7:4",
+            "wp7:2"
           ]
         }
       ]

@@ -110,31 +110,37 @@ Back to the coffee table. Set a single iPhone between the two players. In Accele
 ## 04 — Компьютер, который помещался в кармане / A computer that fit in a pocket
 **Route:** atari-portfolio → psion3 → newton → palm-os → pocket-pc → nokiageos
 
-### 1. atari-portfolio — Маленький рабочий стол / A small desktop
-Atari Portfolio перенёс идею DOS-совместимого компьютера в складной корпус. Клавиатура, текстовый экран и программы для работы оказались рядом с карманом владельца. Игры стали естественным побочным применением.
-Atari Portfolio brought the idea of a DOS-compatible computer into a folding case. A keyboard, text display and productivity software travelled with their owner. Games became a natural secondary use.
+### 1. atari-portfolio — Позвонить зубному врачу / A call to the dentist
+В записной книжке из инструкции к Atari Portfolio за 1989 год есть кафе, автомастерская и зубной врач. Чтобы открыть книжку, зажмите клавишу с эмблемой Atari и нажмите A. Если телефон поддерживает тональный набор, поднесите микрофон трубки к компьютеру. Дальше Portfolio сам пропищит нужные цифры.
+A café, a garage and a dentist all figure in the sample address book in Atari’s 1989 manual. Hold down the Atari key and press A to open the book. The Portfolio could even dial for you. On a phone with tone dialling, you held the mouthpiece of the receiver up to the computer and let it play the number.
+**Evidence:** atari-portfolio:10
 
-### 2. psion3 — Компьютер, который можно программировать / A computer you can program
-Psion Series 3 имел собственный язык OPL. Владельцы могли сочинять программы, а не только устанавливать чужие. Для игр это означало небольшие сообщества авторов и обмен файлами.
-Psion Series 3 had its own OPL language. Owners could write programs rather than merely install someone else's. For games this meant small communities of authors sharing files.
+### 2. psion3 — Четыре клавиши для своих / Four keys for four friends
+Найдите на клавиатуре Psion буквы G, J, U и M. Так Майк О’Риган обозначил в своей программе для подсчёта очков в «Скрэббле» Гарри, Дженни, Уллу и Майка. Чтобы посадить за стол своих друзей, можно было прямо на Series 3 поправить программу на языке OPL. Поменялись инициалы? Тогда придётся переименовать и соответствующие процедуры.
+Find G, J, U and M on the Psion keyboard. In Mike O’Regan’s Scrabble scoring program they stood for Garry, Jenny, Ulla and Mike. To put your own friends at the table, you edited the OPL program right on the Series 3. If their initials changed, you had to rename the corresponding procedures too.
 **Play:** an authentic locally imported Psion game; examine the keyboard-oriented interface.
+**Evidence:** psion3:1 psion3:4
 
-### 3. newton — Письмо вместо клавиатуры / Writing instead of typing
-Apple Newton предложил другой способ общения с машиной — стилус и рукописный ввод. Даже игры получили новую поверхность для взаимодействия. Попробуйте представить головоломку, в которой не надо нажимать стрелки.
-Apple Newton offered a different way to interact with a machine: a stylus and handwriting input. Games gained a new surface for interaction too. Imagine a puzzle that never needs arrow keys.
+### 3. newton — Достаточно написать «Дэвид» / Just write David
+В 1993 году обозреватель Уолт Моссберг дописал от руки в конце записки на Apple Newton «fax to David», то есть «отправить факсом Дэвиду». Коснулся лампочки с подписью Assist. Newton подставил полное имя друга и номер факса. После подтверждения записка попала в исходящие. Для отправки нужен был отдельный факс-модем за 100 долларов.
+In 1993 columnist Walt Mossberg finished a handwritten note on his Apple Newton with the words “fax to David”. He tapped the little light bulb marked Assist. The Newton found his friend’s full name and fax number. One tap of approval put the note in the outbox. Actually sending it took a separate $100 fax modem.
+**Evidence:** newton:1
 
-### 4. palm-os — Один карман, много программ / One pocket, many programs
-Palm сделал органайзер компактным и простым в ежедневном использовании. У него появилось множество небольших сторонних приложений. Небольшие логические игры отлично вписывались в эту среду.
-Palm made the organiser compact and simple to use every day. A wide range of small third-party applications followed. Little puzzle games fit that environment particularly well.
+### 4. palm-os — Визитка за две секунды / Two seconds for a calling card
+Выберите в записной книжке Palm III своё имя и пометьте запись как визитку. Направьте инфракрасные порты двух органайзеров друг на друга и подержите кнопку записной книжки около двух секунд. У собеседника визитка попадёт в раздел «Без категории». Передать можно было и программу. Значок замка показывал, какие придётся оставить себе.
+Pick your own entry in the Palm III address book and mark it as your business card. Line up the infrared ports on two organisers and hold down the address book button for about two seconds. Your card lands under Unfiled on the other Palm. You could send programs too. A little padlock marked the ones that had to stay put.
 **Play:** a Palm OS puzzle, for example Vexed if imported; examine stylus-friendly interactions.
+**Evidence:** palm-os:1
 
-### 5. pocket-pc — Цветной экран и знакомый компьютер / Colour and a familiar computer
-Pocket PC принёс в карман интерфейс, родственный привычному Windows, цветные дисплеи и более мощные программы. Игра могла стать значительно сложнее, но маленький экран и стилус требовали собственного дизайна.
-Pocket PC brought a Windows-related interface, colour displays and more capable software into the pocket. Games could become more complex, but a small screen and stylus called for their own designs.
+### 5. pocket-pc — А слабо побить? / Beat this
+Откроем таблицу рекордов Bubblets для Pocket PC. В режиме Standard на третьем месте Эрик Смит. Набрал 2416 очков и приписал к имени «Beat This», «А слабо побить?». Строчкой ниже Вэл бросает тот же вызов по-итальянски, «Beccati questo». Чтобы попасть в таблицу, игроки нажимали Codes в окне статистики, а на сайте игры вводили код, имя и адрес электронной почты.
+Third place in the Standard standings for Bubblets on Pocket PC went to Eric Smith, with 2,416 points and the challenge “Beat This”. Just below him Val issued the same challenge in Italian, “Beccati questo”. To get your own name on the board, you tapped Codes under Statistics and entered the code, your name and your email on the game’s website.
+**Evidence:** pocket-pc:5 pocket-pc:6
 
-### 6. nokiageos — Карманный компьютер становится телефоном / A pocket computer becomes a telephone
-Nokia Communicator объединил телефон и складной компьютер. А линия Psion и EPOC привела к Symbian другим путём. Смартфон возник не из одной идеи, а из нескольких пересекающихся традиций.
-Nokia Communicator combined a phone with a folding computer. The Psion and EPOC lineage led to Symbian along another path. The smartphone emerged from several intersecting traditions rather than one single idea.
+### 6. nokiageos — Закрываем крышку и говорим / Close the lid to talk
+Помните телефонную трубку, которую мы подносили к Atari? Вернёмся в 1996 год. Раскроем Nokia 9000 Communicator. Перед нами компьютер с полной клавиатурой. Закроем крышку, и телефон уже в руке. У компьютера и телефона общая записная книжка. Даже недавние звонки и факсы можно посмотреть в одном журнале.
+Remember the telephone receiver we held up to the Atari? Let’s go back to 1996. Open the Nokia 9000 Communicator and there’s a computer with a full keyboard. Close it and the phone is already in your hand. Both sides shared one address book. You could even look back over recent calls and faxes in the same log.
+**Evidence:** nokiageos:2 nokiageos:5 nokiageos:6 atari-portfolio:10
 
 ## 05 — Под большим пальцем / Where your thumb goes
 **Route:** java-me → jsky → star → blackberry → symbian → kaios
@@ -171,32 +177,37 @@ That steering trick was already on a Symbian phone in 2008. Testing Global Racer
 Ten years later the same reviewer slid open a yellow Nokia 8110 4G. This one ran KaiOS and came with Snake. The number keys touched one another. Lehtiniitty wished the direction pad stood a little higher, so it would be harder to hit the wrong button. Remember that first round without looking? Try picturing it on this keypad.
 **Evidence:** kaios:7 tour-05:3
 
-## 06 — Дорога к современности / The road to the modern phone
+## 06 — Путь к современному смартфону / The road to the modern phone
 **Route:** symbian → palm-os → pocket-pc → blackberry → iphone-os → palm-webos
 
-### 1. symbian — Смартфон до привычного смартфона / A smartphone before the familiar smartphone
-Nokia 6600 выглядит сегодня как обычный кнопочный телефон. Внутри — операционная система, на которой можно устанавливать нативные программы. Смартфон определялся не только размером экрана.
-Nokia 6600 now looks like an ordinary keypad phone. Inside was an operating system capable of installing native software. A smartphone was not defined merely by the size of its screen.
+### 1. symbian — Три попытки или две недели / Three tries or two weeks
+Сколько времени нужно, чтобы распробовать игру? В 2003 году у Nokia 6600 в Европе и Африке было два варианта ответа. Каждую программу из набора Try&Buy на карте памяти можно было запустить три раза. На некоторых картах был пинбол. А новости CNNlive разрешали читать хоть каждый час, зато только две недели.
+How long do you need to try out a game? In 2003 Nokia offered two kinds of trial on the 6600 in Europe and Africa. You could open each Try&Buy program on the memory card three times. Some cards included Pinball. With the CNNlive news service you could read as often as you liked for two weeks.
+**Evidence:** symbian:2 symbian:3
 
-### 2. palm-os — Приложения до магазинов / Apps before app stores
-Palm-пользователи уже привыкли выбирать дополнительные программы и устанавливать их с компьютера. Для многих это был повседневный карманный программный мир. Современная экосистема унаследовала знакомое желание менять возможности устройства.
-Palm users were already accustomed to choosing additional software and installing it from a computer. For many it was an everyday pocket software world. The modern ecosystem inherited the familiar desire to extend a device.
+### 2. palm-os — Своя полка с играми / Your own games shelf
+Заглянем на несколько лет назад. Щёлкните на компьютере дважды по файлу .prc, и откроется программа установки Palm. При следующей синхронизации HotSync игра попадёт на Palm III. Можно завести категорию «Игры» и добавить туда заодно MineHunt с комплектного диска. Каждое касание значка приложений открывает следующую категорию.
+A few years earlier, you could double-click a file ending in .prc on your computer to open the Palm installation tool. The game made the trip to the Palm III on the next HotSync. Create a category called Games and put it alongside MineHunt from the CD. Each tap on the applications icon brings up another category.
 **Play:** a Palm game; imagine discovering it from a desktop rather than an on-device store.
+**Evidence:** palm-os:1
 
-### 3. pocket-pc — Компьютерная традиция / The desktop tradition
-Windows Mobile продолжила привычки Pocket PC: программы, файлы, меню, стилус. Это был один из путей к сложным мобильным играм задолго до доминирования сенсорных магазинов.
-Windows Mobile continued Pocket PC habits: programs, files, menus and a stylus. It was one route towards complex mobile games long before touchscreen stores became dominant.
+### 3. pocket-pc — Игровой автомат на заказ / An arcade game to order
+Пасьянс уже был на Pocket PC. За Pac-Man предлагали зайти на сайт Microsoft. В апреле 2000 года на презентации Бен Уолдман показал игру на карманном компьютере. По его словам, эмулятор исполнял тот самый код, что и игровой автомат. По обещанию Уолдмана, у всех, кто купит Pocket PC до конца года, будет право заказать бесплатный сборник Fun Pack с Pac-Man.
+Solitaire came with the Pocket PC. For Pac-Man, Microsoft had a different offer. At the launch in April 2000, Ben Waldman showed the game running on the handheld. He said an emulator was running the original arcade code. Buy a Pocket PC that year, he promised, and you could order a free Fun Pack with Pac-Man from Microsoft’s website.
+**Evidence:** pocket-pc:1
 
-### 4. blackberry — Связь прежде всего / Communication first
-BlackBerry показала, насколько важны сервисы и удобство связи. Игры существовали рядом с почтой, клавиатурой и отдельной программной средой. App World появился в 2009 году, когда рынок уже менялся.
-BlackBerry demonstrated the importance of services and convenient communication. Games lived alongside email, keyboards and a distinct software environment. App World arrived in 2009 as the market was changing.
+### 4. blackberry — Покупки при переезде / A new phone, the same purchase
+В апреле 2009 года игру можно было найти в магазине BlackBerry App World и тут же посоветовать другу по СМС. А если вы сами решили сменить телефон? Загляните в папку My World. Там хранился список загрузок. Он позволял заново установить игру или перенести покупку на новый BlackBerry.
+By April 2009 you could find a game in BlackBerry App World and recommend it to a friend by text message. What if you changed phones yourself? Look inside My World. This folder kept track of your downloads so you could reinstall a game or transfer a purchase to a new BlackBerry.
+**Evidence:** blackberry:8
 
-### 5. iphone-os — Поверхность становится контроллером / The surface becomes a controller
-Первый iPhone представили в 2007 году, а магазин нативных приложений появился в 2008-м. Большая сенсорная поверхность и акселерометр стали частью игрового языка. Управление перестало быть заранее заданным набором клавиш.
-The first iPhone was introduced in 2007; its native application store arrived in 2008. A large touch surface and accelerometer became part of game design. Controls were no longer confined to a predetermined set of keys.
+### 5. iphone-os — Коснитесь часов / Tap the clock
+А в июле 2008 года за покупки в App Store расплачивались со счёта iTunes. Одной из первых в магазине появилась Super Monkey Ball от Sega. Чуть сильнее наклоните iPhone, и обезьянка в шаре улетит с дорожки. Питер Коэн из Macworld объяснял, как взять паузу. Коснитесь часов. Стоило выйти из игры, и в следующий раз приходилось начинать сначала.
+Back in July 2008, Apple’s App Store charged purchases to your iTunes account. One launch game was Sega’s Super Monkey Ball. Tilt the iPhone a little too far and the monkey in its ball rolls straight off the track. Macworld’s Peter Cohen pointed out the value of tapping the clock to pause. If he quit instead, next time he had to start over.
 **Play:** an authentic early iPhone OS game, if installed; compare touchscreen controls with a keypad game.
+**Evidence:** iphone-os:10 tour-06:1 tour-06:2
 
-### 6. palm-webos — Будущее могло выглядеть иначе / The future could have looked different
-Palm Pre предложил карточки многозадачности и веб-технологии для приложений. Он напоминает, что современный смартфон не был неизбежным результатом одной победившей идеи. Несколько проектов исследовали разные ответы.
-Palm Pre offered card-based multitasking and web technologies for applications. It reminds us that the modern smartphone was not the inevitable outcome of one winning idea. Several projects explored different answers.
-**Additional sources:** https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/ ; https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/
+### 6. palm-webos — Оставьте карточку / Keep the card
+В 2009 году на Palm Pre можно было выбрать метку в облаке тегов магазина App Catalog, отсортировать результаты по цене, скачать игру и сразу запустить её. Теперь нажмите центральную кнопку. Каждое открытое окно превратится в карточку. Коснитесь карточки, чтобы снова развернуть окно. А вот смахивать её за верхний край стоит только тогда, когда вы действительно хотите выйти.
+On the Palm Pre in 2009 you could browse a cloud of tags in the App Catalog, sort the results by price and launch a game after downloading it. Now press the centre button. Each open window becomes a card. Tap one to fill the screen again. Save the satisfying flick off the top edge for when you really want to quit.
+**Evidence:** palm-webos:4

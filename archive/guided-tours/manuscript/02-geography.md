@@ -172,31 +172,37 @@ That was the price of a Tapwave Zodiac 2 in the US in 2004. The old Palm organis
 In 2009 Microsoft’s Zune HD music player got Project Gotham Racing. The game was free, with a short ad at the start. Then came a choice of twelve Ferraris. Try taking one round New York. Tilt to steer, touch the screen for the pedals. For a trip north, look for the BlackBerry. Canada’s Research In Motion had its own shop with a games section.
 **Evidence:** zune:1 zune:8 zune:7 blackberry:2
 
-## 12 — Игры для другого мира / Games for a different market
+## 12 — Сколько стоит ещё одна игра? / How much for one more game?
 **Route:** supervision → mega-duck → gamate → mrp → mre → zeebo
 
-### 1. supervision — Цена как часть дизайна / Price as part of design
-Не всем покупателям подходила дорогая популярная консоль. Supervision пыталась предложить альтернативу с собственными играми и устройством. Компромиссы экрана, корпуса и каталога были частью её рыночного замысла.
-Not every buyer could justify an expensive popular console. Supervision tried offering an alternative with its own games and hardware. Trade-offs in display, case and catalogue formed part of its market proposition.
+### 1. supervision — Доставка почти по цене игры / Postage nearly doubles the price
+Вы купили Supervision в США. В коробке уже лежала Crystball. Во сколько обойдётся второй картридж? Давайте заполним летний бланк заказа фирмы Goldnation за 1993 год. По акции Olympic Trials стоит 9,99 доллара. Хотите авиапочтой за два дня? Прибавьте ещё семь долларов. С вас 16,99. Жителям Калифорнии осталось вписать налог с продаж.
+You’ve bought a Supervision in the United States. Crystball came in the box. How much for a second cartridge? Let’s fill in Goldnation’s summer order form from 1993. Olympic Trials costs $9.99 on special. Add another $7 for delivery by second-day air and you’re up to $16.99. Californians still have to add sales tax.
+**Evidence:** supervision:6
 
-### 2. mega-duck — Разные имена одного семейства / Different names for one family
-Mega Duck встречалась под именем Cougar Boy на других рынках. Бренд и внешний вид могли меняться, хотя системы оставались родственными. Для музея полезно отличать региональное название от самостоятельной архитектуры.
-Mega Duck appeared as Cougar Boy in another market. Branding and appearance could change while systems remained related. A museum must distinguish regional names from independent architectures.
+### 2. mega-duck — Четыре игры в придачу / Four games in the box
+В Бразилии Mega Duck продавалась под именем Cougar Boy. Чтобы поиграть во вторую игру, даже вынимать первый картридж не приходилось. Посмотрите на этикетку CB035. Она поделена на четыре части. Сверху поместились Electron World и Dice Block. Внизу плитки с цифрами из Trouble Zone соседствуют с космическим кораблём из Virus Attack.
+In Brazil the Mega Duck went by the name Cougar Boy. You could play a second game without even taking out the first cartridge. Look at the label on CB035. It’s divided into quarters. Electron World and Dice Block share the top half. Down below, the numbered tiles of Trouble Zone sit alongside the spaceship in Virus Attack.
 **Play:** compare a local Mega Duck game with a Supervision title.
+**Evidence:** mega-duck:1 mega-duck:8 tour-12:1
 
-### 3. gamate — Не только мировые лидеры / More than global leaders
-Gamate от Bit Corporation напоминает о производителях, которые создавали собственные каталоги вне крупнейших брендов. Малое число сохранившихся копий сегодня не делает опыт их владельцев менее настоящим.
-Bit Corporation's Gamate recalls manufacturers that created their own catalogues beyond the largest brands. The small number of surviving copies today does not make their owners' experience any less real.
+### 3. gamate — Через Ла-Манш / A game crosses the Channel
+В Британии в 1991 году вместе с Gamate покупатель получал Witty Apee. В журнале CRASH игра Money Maze попала в список тех, что продавались отдельно по 14,99 фунта. На другом берегу Ла-Манша французский журнал Tilt обнаружил Money Maze прямо в коробке от Yeno за 490 франков. Можно было сразу удирать от охранников, переезжая на лифте между двумя этажами лабиринта. Ещё одна карточка стоила около 180 франков.
+In Britain in 1991 the Gamate came with Witty Apee. CRASH listed Money Maze among the games on sale at £14.99 each. Across the Channel, the French magazine Tilt found Money Maze inside Yeno’s 490-franc box. You could start dodging guards and taking lifts between the two floors right away. Another card cost about 180 francs.
+**Evidence:** gamate:1 tour-12:2
 
-### 4. mrp — Играть на том, что уже есть / Playing on what you already own
-Для владельца массового недорогого телефона отдельная консоль была необязательна. MRP-приложения предлагали развлечения на уже купленном аппарате. Это другой способ сделать игровой рынок доступным.
-For an owner of an affordable mass-market phone, a separate console was not essential. MRP applications offered entertainment on a device already purchased. This was another way to make gaming accessible.
+### 4. mrp — Игра по СМС / A game by text message
+В Китае компания Sky-mobi продавала игры в формате MRP для недорогих телефонов. В магазине Maopao вы выбирали игру, отправляли СМС на указанный номер и получали ответ с подробностями покупки. Сумму включали в счёт за телефон. Основатель компании Сун Тао приводил в пример один из вариантов карточной игры «Доудичжу». Заплатив один юань, можно было играть сколько угодно.
+In China, Sky-mobi sold games in MRP format for inexpensive phones. In its Maopao shop, you’d choose a game, send a text to the number on screen and receive the details by return message. The charge went on your phone bill. Founder Song Tao gave one example. A single yuan bought unlimited play in one version of the card game Dou Dizhu.
+**Evidence:** mrp:1 mrp:2 mrp:4
 
-### 5. mre — Новая жизнь простого телефона / A new life for the simple handset
-MediaTek MRE представляла отдельную среду приложений на совместимых аппаратах. Она показывает, что даже при распространении современных смартфонов недорогие кнопочные устройства имели собственные программные возможности.
-MediaTek MRE represented a distinct application environment on compatible handsets. It shows that affordable keypad devices retained software possibilities of their own even as modern smartphones spread.
+### 5. mre — Четыре игры для производителя / Four games for the phone maker
+Помните четыре игры на картридже Cougar Boy? В 2012 году в Шанхае компания MediaTek показала телефон, на котором игры работали в её программной среде MRE. Производителям телефонов, выбравшим её чип MT6255, без доплаты предлагали четыре игры Gameloft. Гонщикам доставалась Asphalt 6. Три другие игры, в том числе Block Breaker 3, были пробными версиями.
+Remember the four games on the Cougar Boy cartridge? In Shanghai in 2012, MediaTek showed a phone running games on its MRE software. Phone makers who chose its MT6255 chip could get four Gameloft titles at no extra cost. Fans of racing got Asphalt 6. The three other games, including Block Breaker 3, were trials.
+**Evidence:** mre:7 mre:8 mre:9
 
-### 6. zeebo — Мобильная технология у телевизора / Mobile technology by the television
-Zeebo вышла на рынок Бразилии и Мексики как домашняя консоль с цифровой доставкой игр через мобильную связь. Её родство с BREW объясняет исключение из карманной коллекции AbyssME. Здесь мобильная технология служила другой форме доступности.
-Zeebo reached Brazil and Mexico as a home console with digital delivery over mobile networks. Its relationship with BREW explains the exception in AbyssME's pocket collection. Mobile technology served another form of access.
+### 6. zeebo — В магазин за углом / A trip to the corner shop
+В Мексике в 2010 году можно было зайти в магазин Extra и купить кредиты для Zeebo. За один песо давали десять кредитов. Игры стоили от 70 до 200 песо в пересчёте на деньги. Теми же кредитами оплачивали время в интернете. Дома у телевизора стояла приставка, на которой работала телефонная платформа BREW компании Qualcomm. Игру доставляла мобильная сеть Telcel.
+In Mexico in 2010 you could walk into an Extra store and buy credit for a Zeebo. One peso bought ten credits. Games cost the equivalent of 70 to 200 pesos. The same credits could buy time online. Back home, the console under the TV ran Qualcomm’s BREW software for mobile phones. Telcel’s mobile network delivered the game.
 **Play:** inspect an authorized Zeebo game entry or play a matching local copy; compare delivery with a cartridge title.
+**Evidence:** zeebo:4 zeebo:5 zeebo:7

@@ -11,17 +11,17 @@
     "tour-03": "Wie das Spielen auf dem Handy anfing",
     "tour-04": "Ein Computer für die Hosentasche",
     "tour-05": "Der Weg des Daumens",
-    "tour-06": "Der Weg zum heutigen Handy",
+    "tour-06": "Der Weg zum heutigen Smartphone",
     "tour-07": "Das Japan, das uns entging",
     "tour-08": "Der koreanische Weg",
     "tour-09": "Chinas Taschenwelten",
     "tour-10": "Europäische Experimente",
     "tour-11": "Der amerikanische Traum im Taschenformat",
-    "tour-12": "Spiele für einen anderen Markt",
+    "tour-12": "Was kostet ein weiteres Spiel?",
     "tour-13": "Telefon oder Spielkonsole?",
     "tour-14": "Die Herausforderer des Game Boy",
     "tour-15": "Zu viel Ehrgeiz",
-    "tour-16": "Der Wettstreit der mobilen Betriebssysteme",
+    "tour-16": "Der Kampf der mobilen Betriebssysteme",
     "tour-17": "Freiheit im Taschenformat",
     "tour-18": "Mehr als Musik",
     "tour-19": "Weniger Pixel, mehr Fantasie",
@@ -117,28 +117,28 @@
       "narration": "Zurück an den Kaffeetisch. Leg ein einziges iPhone zwischen euch. Bei Air Hockey von Acceleroto verteidigte jeder sein Tor mit einem Finger auf seiner Seite des Displays. Im Februar 2009 gab es schon in der Gratisversion eine Möglichkeit, es beiden schwerer zu machen. Man konnte einen zweiten Puck ins Spiel bringen."
     },
     "04-01": {
-      "title": "Ein kleiner Desktop",
-      "narration": "Atari Portfolio brachte die Idee eines DOS-kompatiblen Computers in ein faltbares Gehäuse: Tastatur, Textanzeige und Produktivitätssoftware reisten mit dem Besitzer. Spiele wurden zu einer natürlichen Nebennutzung."
+      "title": "Ein Anruf beim Zahnarzt",
+      "narration": "Im Adressbuch aus dem Atari-Handbuch von 1989 stehen ein Café, eine Autowerkstatt und ein Zahnarzt. Halte die Atari-Taste gedrückt und tippe auf A, um das Adressbuch zu öffnen. Beherrscht dein Telefon das Tonwahlverfahren? Dann halte die Sprechmuschel des Hörers an den Portfolio. Mit einer Reihe von Pieptönen wählt er die Nummer."
     },
     "04-02": {
-      "title": "Ein Computer, den Sie programmieren können",
-      "narration": "Der Psion Series 3 verfügte über eine eigene OPL-Sprache, mit der Besitzer Programme schreiben konnten, anstatt nur fremde Programme zu installieren. Für Spiele bedeutete dies kleine Gemeinschaften von Autoren, die Dateien austauschten."
+      "title": "Vier Tasten für vier Freunde",
+      "narration": "Such auf der Psion-Tastatur die Buchstaben G, J, U und M. In Mike O’Regans Programm zum Punktezählen beim Scrabble standen sie für Garry, Jenny, Ulla und Mike. Die Namen deiner Freunde konntest du direkt auf dem Series 3 in den OPL-Programmtext eintragen. Bei anderen Anfangsbuchstaben musstest du auch die zugehörigen Prozeduren umbenennen."
     },
     "04-03": {
-      "title": "Schreiben statt Tippen",
-      "narration": "Apple Newton bot eine neue Art, mit einer Maschine zu interagieren: einen Stift und Handschrifteingabe. Auch Spiele erhielten eine neue Oberfläche für die Interaktion. Stellen Sie sich ein Puzzle vor, das keine Pfeiltasten benötigt."
+      "title": "Der Vorname genügt",
+      "narration": "1993 schrieb der Kolumnist Walt Mossberg ans Ende einer handschriftlichen Notiz auf seinem Apple Newton „fax to David“, per Fax an David. Er tippte auf die Glühbirne mit der Aufschrift Assist. Der Newton fand den vollständigen Namen seines Freundes und die Faxnummer. Nach der Bestätigung lag die Notiz im Postausgang. Zum Verschicken brauchte man ein zusätzliches Faxmodem für 100 Dollar."
     },
     "04-04": {
-      "title": "Eine Tasche, viele Programme",
-      "narration": "Palm machte den Organisator kompakt und einfach für den täglichen Gebrauch. Es folgten eine Vielzahl kleiner Drittanbieter-Anwendungen, besonders kleine Puzzle-Spiele fügten sich gut in diese Umgebung ein."
+      "title": "Eine Visitenkarte in zwei Sekunden",
+      "narration": "Markiere im Adressbuch des Palm III deinen eigenen Eintrag als Visitenkarte. Richte die Infrarotschnittstellen zweier Geräte aufeinander und drücke etwa zwei Sekunden lang die Adressbuchtaste. Auf dem anderen Palm landet deine Karte bei den Einträgen ohne Kategorie. Auch Programme ließen sich übertragen. Ein kleines Vorhängeschloss zeigte an, welche du für dich behalten musstest."
     },
     "04-05": {
-      "title": "Farbe und ein vertrauter Computer",
-      "narration": "Der Pocket PC brachte eine Windows-ähnliche Oberfläche, Farbdisplays und leistungsfähigere Software in die Tasche.Spiele konnten komplexer werden, aber ein kleiner Bildschirm und ein Stift erforderten eigene Designs."
+      "title": "Mach das mal nach!",
+      "narration": "In der Bestenliste für Bubblets auf dem Pocket PC steht Eric Smith im Modus Standard mit 2416 Punkten auf Platz drei. Hinter seinem Namen steht „Beat This“, überbiete das mal! Gleich darunter fordert Val die Konkurrenz auf Italienisch heraus, „Beccati questo“. Für einen Eintrag tippte man in der Statistik auf Codes und gab Code, Namen und E-Mail-Adresse auf der Spielwebsite ein."
     },
     "04-06": {
-      "title": "Ein Taschencomputer wird zum Telefon",
-      "narration": "Nokia Communicator kombinierte ein Telefon mit einem faltbaren Computer, die Psion- und EPOC-Linie führte Symbian auf einen anderen Weg. Das Smartphone entstand aus mehreren sich überschneidenden Traditionen und nicht aus einer einzigen Idee."
+      "title": "Zum Telefonieren zuklappen",
+      "narration": "Erinnerst du dich an den Hörer am Atari? Gehen wir zurück ins Jahr 1996. Klapp den Nokia 9000 Communicator auf und du siehst einen Computer mit vollständiger Tastatur. Klapp ihn zu und du hast das Telefon in der Hand. Beide Seiten teilten sich ein Adressbuch. Selbst die letzten Anrufe und Faxe standen im selben Protokoll."
     },
     "05-01": {
       "title": "Lückentext",
@@ -165,28 +165,28 @@
       "narration": "Zehn Jahre später schob derselbe Tester ein gelbes Nokia 8110 4G auf. Darauf lief KaiOS, Snake war schon installiert. Die Zifferntasten lagen direkt aneinander. Lehtiniitty wünschte sich eine etwas höhere Richtungstaste, damit man seltener die Nachbartasten erwischte. Erinnerst du dich an die erste Runde ohne Hinsehen? Stell sie dir auf dieser Tastatur vor."
     },
     "06-01": {
-      "title": "Ein Smartphone vor dem bekannten Smartphone",
-      "narration": "Das Nokia 6600 sieht nun wie ein gewöhnliches Tastentelefon aus, in dem sich ein Betriebssystem befindet, das native Software installieren kann. Ein Smartphone wurde nicht nur durch die Größe seines Bildschirms definiert."
+      "title": "Drei Versuche oder zwei Wochen",
+      "narration": "Wie lange brauchst du, um ein Spiel auszuprobieren? 2003 gab es beim Nokia 6600 in Europa und Afrika zwei Arten von Probeangeboten. Jedes Programm aus der Try&Buy-Auswahl auf der Speicherkarte konntest du dreimal starten. Auf manchen Karten war Pinball dabei. Die Nachrichten von CNNlive hingegen durftest du zwei Wochen lang beliebig oft lesen."
     },
     "06-02": {
-      "title": "Apps vor App Stores",
-      "narration": "Palm-Nutzer waren bereits daran gewöhnt, zusätzliche Software auszuwählen und vom Computer aus zu installieren, für viele war es eine alltägliche Pocket-Software-Welt. Das moderne Ökosystem erbte den bekannten Wunsch, ein Gerät zu erweitern."
+      "title": "Dein eigenes Spieleregal",
+      "narration": "Gehen wir ein paar Jahre zurück. Ein Doppelklick auf eine Datei mit der Endung .prc öffnet am Computer das Installationsprogramm von Palm. Beim nächsten HotSync wandert das Spiel auf den Palm III. Leg eine Kategorie namens Spiele an und ordne den Neuzugang neben MineHunt von der CD ein. Mit jedem Tippen auf das Anwendungssymbol erscheint die nächste Kategorie."
     },
     "06-03": {
-      "title": "Die Desktop-Tradition",
-      "narration": "Windows Mobile setzte die Pocket-PC-Gewohnheiten fort: Programme, Dateien, Menüs und ein Stift – ein Weg zu komplexen mobilen Spielen, lange bevor Touchscreen-Stores dominierten."
+      "title": "Ein Spielautomat auf Bestellung",
+      "narration": "Solitaire war schon auf dem Pocket PC. Für Pac-Man verwies Microsoft auf die eigene Website. Zur Einführung im April 2000 zeigte Ben Waldman das Spiel auf dem Taschencomputer. Ihm zufolge führte ein Emulator den Originalcode des Spielautomaten aus. Wer in jenem Jahr einen Pocket PC kaufe, könne das Fun Pack mit Pac-Man kostenlos bestellen, versprach er."
     },
     "06-04": {
-      "title": "Kommunikation zuerst",
-      "narration": "BlackBerry zeigte die Bedeutung von Dienstleistungen und bequemer Kommunikation: Spiele lebten neben E-Mail, Tastaturen und einer eigenen Softwareumgebung. App World kam 2009, als sich der Markt veränderte."
+      "title": "Die Einkäufe ziehen mit",
+      "narration": "Im April 2009 konntest du in der BlackBerry App World ein Spiel entdecken und es gleich per SMS einem Freund empfehlen. Und wenn du selbst das Telefon wechseln wolltest? Schau in den Ordner My World. Er führte Buch über deine Downloads. So konntest du das Spiel erneut installieren oder deinen Kauf auf ein neues BlackBerry übertragen."
     },
     "06-05": {
-      "title": "Die Oberfläche wird zum Controller",
-      "narration": "Das erste iPhone wurde 2007 vorgestellt. Der App Store für native Anwendungen folgte 2008. Die große berührungsempfindliche Fläche und der Beschleunigungssensor wurden Teil der Spielgestaltung. Die Steuerung war damit nicht mehr an fest vorgegebene Tasten gebunden."
+      "title": "Tipp auf die Uhr",
+      "narration": "Zurück in den Juli 2008. Apple rechnete Käufe im App Store über dein iTunes-Konto ab. Zu den ersten Spielen zählte Super Monkey Ball von Sega. Kipp das iPhone etwas zu weit und der Affe rollt in seiner Kugel von der Bahn. Peter Cohen erklärte in Macworld, wie man mit einem Tipp auf die Uhr pausierte. Nach dem Beenden musste er wieder von vorn anfangen."
     },
     "06-06": {
-      "title": "Die Zukunft hätte anders aussehen können",
-      "narration": "Palm Pre bot kartenbasiertes Multitasking und Web-Technologien für Anwendungen. Es erinnert uns daran, dass das moderne Smartphone nicht das unvermeidliche Ergebnis einer einzigen Gewinneridee war. Mehrere Projekte untersuchten verschiedene Antworten."
+      "title": "Behalte die Karte",
+      "narration": "2009 konntest du auf dem Palm Pre im App Catalog ein Stichwort aus einer Wortwolke wählen, die Treffer nach Preis sortieren und ein Spiel gleich nach dem Download starten. Drück jetzt die mittlere Taste. Jedes offene Fenster wird zur Karte. Ein Tipp vergrößert sie wieder. Wisch die Karte erst über den oberen Bildschirmrand hinaus, wenn du die Anwendung wirklich schließen willst."
     },
     "07-01": {
       "title": "Spiele und Wahrsagerei",
@@ -309,28 +309,28 @@
       "narration": "2009 erschien Project Gotham Racing für Microsofts Musikplayer Zune HD. Das Spiel war kostenlos, zum Start lief ein kurzer Werbespot. Danach standen zwölf Ferraris zur Auswahl. Dreh doch eine Runde durch New York. Neige den Player zum Lenken, die Pedale findest du auf dem Bildschirm. Weiter nach Norden geht’s beim BlackBerry. Die kanadische Firma Research In Motion hatte einen eigenen Laden mit einer Spieleabteilung."
     },
     "12-01": {
-      "title": "Preis als Teil der Gestaltung",
-      "narration": "Nicht jeder Käufer konnte eine teure populäre Konsole rechtfertigen. Supervision versuchte mit eigenen Spielen und Hardware eine Alternative anzubieten, Kompromisse in Display, Gehäuse und Katalog waren Teil des Marktangebots."
+      "title": "Porto fast so teuer wie das Spiel",
+      "narration": "Du hast in den USA einen Supervision gekauft. Crystball lag schon bei. Was kostet das zweite Modul? Füllen wir den Bestellschein von Goldnation vom Sommer 1993 aus. Olympic Trials ist für 9,99 Dollar im Angebot. Dazu sieben Dollar für die Zustellung per Luftpost in zwei Tagen, macht 16,99 Dollar. In Kalifornien kommt noch die Verkaufssteuer dazu."
     },
     "12-02": {
-      "title": "Verschiedene Namen für eine Familie",
-      "narration": "Mega Duck erschien in einem anderen Markt als Cougar Boy. Branding und Erscheinungsbild konnten sich ändern, während Systeme verbunden blieben. Ein Museum muss regionale Namen von unabhängigen Architekturen unterscheiden."
+      "title": "Vier Spiele inklusive",
+      "narration": "In Brasilien kam der Mega Duck als Cougar Boy in den Handel. Für ein zweites Spiel konntest du das erste Modul einfach stecken lassen. Schau dir das viergeteilte Etikett von CB035 an. Oben teilen sich Electron World und Dice Block den Platz. Unten siehst du neben den Zahlensteinen von Trouble Zone das Raumschiff aus Virus Attack."
     },
     "12-03": {
-      "title": "Mehr als globale Marktführer",
-      "narration": "Bit Corporations Gamate erinnert an Hersteller, die über die größten Marken hinaus eigene Kataloge erstellten, und die geringe Anzahl der heute erhaltenen Exemplare macht das Erlebnis ihrer Besitzer nicht weniger real."
+      "title": "Über den Ärmelkanal",
+      "narration": "In Großbritannien lag dem Gamate 1991 Witty Apee bei. Die Zeitschrift CRASH führte Money Maze unter den Spielen für je 14,99 Pfund auf. Auf der anderen Seite des Ärmelkanals fand das französische Magazin Tilt Money Maze in der Schachtel von Yeno für 490 Francs. Du konntest gleich den Wächtern davonlaufen und mit dem Aufzug zwischen den beiden Stockwerken des Labyrinths pendeln. Eine weitere Karte kostete rund 180 Francs."
     },
     "12-04": {
-      "title": "Spielen auf dem, was Sie bereits besitzen",
-      "narration": "Für den Besitzer eines erschwinglichen Massenmarkttelefons war eine separate Konsole nicht unbedingt erforderlich. MRP-Anwendungen boten Unterhaltung auf einem bereits gekauften Gerät an und machten so das Spielen zugänglich."
+      "title": "Ein Spiel per SMS",
+      "narration": "In China verkaufte Sky-mobi Spiele im MRP-Format für günstige Handys. Im Maopao-Shop wähltest du ein Spiel, schicktest eine SMS an die angegebene Nummer und bekamst die Einzelheiten zum Kauf per SMS zurück. Der Betrag stand dann auf deiner Telefonrechnung. Firmengründer Song Tao nannte ein Beispiel. Für einen Yuan konnte man eine Variante des Kartenspiels Dou Dizhu beliebig oft spielen."
     },
     "12-05": {
-      "title": "Ein neues Leben für das einfache Mobilteil",
-      "narration": "Das MediaTek MRE stellte eine eigenständige Anwendungsumgebung auf kompatiblen Handys dar und zeigt, dass erschwingliche Tastaturgeräte auch bei der Verbreitung moderner Smartphones eigene Softwaremöglichkeiten behalten."
+      "title": "Vier Spiele für den Hersteller",
+      "narration": "Erinnerst du dich an die vier Spiele auf dem Modul des Cougar Boy? 2012 zeigte MediaTek in Shanghai ein Handy, auf dem Spiele mit der eigenen MRE-Software liefen. Hersteller, die den MT6255-Chip wählten, konnten vier Spiele von Gameloft ohne Aufpreis bekommen. Für Rennfans gab es Asphalt 6. Die drei anderen Titel, darunter Block Breaker 3, waren Testversionen."
     },
     "12-06": {
-      "title": "Mobile Technologie durch das Fernsehen",
-      "narration": "Zeebo erreichte Brasilien und Mexiko als Heimkonsole mit digitaler Auslieferung über Mobilfunknetze. Seine Beziehung zu BREW erklärt die Ausnahme in der Pocket-Kollektion von AbyssME: Mobile Technologie diente einer anderen Form des Zugriffs."
+      "title": "Zum Laden um die Ecke",
+      "narration": "In Mexiko konntest du 2010 in einer Extra-Filiale Guthaben für den Zeebo kaufen. Für einen Peso gab es zehn Einheiten. Spiele kosteten umgerechnet 70 bis 200 Pesos. Auch Zeit zum Surfen ließ sich damit bezahlen. Zu Hause lief auf der Konsole am Fernseher BREW, die Handyplattform von Qualcomm. Das Spiel kam über das Mobilfunknetz von Telcel."
     },
     "13-01": {
       "title": "Eine Grundlage für ein Experiment",
@@ -405,28 +405,28 @@
       "narration": "Vergleichen Sie Game.com, Zodiac, Gizmondo und N-Gage. Jeder hatte seine eigenen Fähigkeiten, aber ein Spielemarkt braucht auch einen Katalog, Komfort, Entwickler-Support und einen verständlichen Preis. Eine Erfindung und ein nachhaltiges Ökosystem sind unterschiedliche Errungenschaften."
     },
     "16-01": {
-      "title": "Karten statt Fenster",
-      "narration": "Palm Pre mit webOS bot eine kartenbasierte Anwendungsumschaltung und eine weborientierte Entwicklungsumgebung, eine unabhängige Sicht auf das Smartphone und nicht den Versuch, jede rivalisierende Entscheidung zu kopieren."
+      "title": "Tipps vom Konkurrenzhandy",
+      "narration": "Die Hersteller warben um die Gunst der Spieler. Was konnte dabei von einem System zum nächsten wandern? Wisch beim Palm Pre vom Streifen unter dem Bildschirm nach oben. In webOS wird jede offene App zur kleinen Karte. Eine davon, Word Ace, hatte laut Studio schon vor der iPhone-Version 50.000 Spieler. Die Tipps für Einsteiger auf dem iPhone gingen auf Anregungen von Pre-Besitzern zurück."
     },
     "16-02": {
-      "title": "Mit der Vergangenheit brechen",
-      "narration": "BlackBerry 10 markiert den Wechsel von der klassischen BlackBerry Java-Umgebung zu einem neuen System. WebWorks war eine Möglichkeit, Anwendungen zu erstellen, eine gemeinsame Marke bedeutet nicht die Kompatibilität mit dem gesamten bisherigen Katalog."
+      "title": "Zwei Tage am Tablet",
+      "narration": "Für Webentwickler hatte BlackBerry 10 die Werkzeuge von WebWorks. Dem britischen Studio Paw Print Games half die Erfahrung mit einem Tablet. Die eigene Spielengine auf dem BlackBerry PlayBook zum Laufen zu bringen, dauerte etwa einen Tag. Für Bestenlisten und Erfolge brauchte es einen weiteren. Fürs Handy kompilierte das Studio die Spiele mit den neuen Werkzeugen erneut und packte Grafiken für einen 1280 Pixel breiten Bildschirm dazu."
     },
     "16-03": {
-      "title": "Wetten auf ein unabhängiges System",
-      "narration": "Samsung Wave kam mit bada, der Samsung-eigenen Smartphone-Plattform, auf den Markt und bot Entwicklern einen weiteren Toolset und Distributionskanal. Jeder zusätzliche Markt bedeutete eine Chance und zusätzlichen Aufwand."
+      "title": "Ein Segelboot auf einem neuen Bildschirm",
+      "narration": "Manchmal reiste eine Idee mit. Maciej Komosiński hatte ein Segelspiel für das frühere Palm OS entwickelt. Bei der schlichten zweidimensionalen Grafik blieb vieles der Fantasie des Seglers überlassen. Als Samsung einen Wettbewerb für seine Plattform bada ausschrieb, erkannte das polnische Team Mooncoder, dass der Prozessor im Handy Wave sogar Wellen simulieren konnte. Die 3D-Regatta Little Sailor gewann den ersten Preis."
     },
     "16-04": {
-      "title": "Die Kraft der Webtechnologien",
-      "narration": "Tizen und Firefox OS nutzten Web-Technologien in mobilen Anwendungen auf unterschiedliche Weise. Ein Web-Spiel mag im Prinzip portabel sein, aber spezifische APIs und Geräte sind immer noch wichtig."
+      "title": "Schau auf die Schrift",
+      "narration": "Ein Detail, das in zwei HTML5-Spielen wichtig war. Am Beispiel von Earth Guard für Tizen zeigte Tomasz Ścisło, wie man die Schrift an den Bildschirm anpasst. Er ging von einer Größe von 25 Pixeln aus. Belén Albeza hatte bei Metal vs Hipsters auf Firefox OS eine andere Frage. Woher sollte beim ersten Start ohne Internet die Schrift kommen? Sie packte die Schriftdatei Bangers mit ins Spiel."
     },
     "16-05": {
-      "title": "Linux in der Tasche",
-      "narration": "Nokia N900, N9 und Jolla stellen verwandte, aber unterschiedliche Projekte dar, die Ideen von Linux und unabhängigen mobilen Schnittstellen vorangebracht haben. Ihre Übergänge sind interessanter, als jedes Gerät als ein Betriebssystem zu behandeln."
+      "title": "Was die Entwickler mitnahmen",
+      "narration": "Folgen wir drei Handys und einem Team. Auf dem Nokia N900 lief Maemo 5. Entwickler testeten darauf MeeGo, doch Nokia plante kein solches Update für die Käufer. Das N9 nutzte MeeGo 1.2 Harmattan, einen nahen Verwandten von Maemo. Ehemalige Nokia-Mitarbeiter gründeten Jolla. Ein Teil der Linux-Arbeit an MeeGo floss über das Projekt Mer in Sailfish OS ein, das System des Jolla-Handys."
     },
     "16-06": {
-      "title": "Ein anderes Storefront für Spiele",
-      "narration": "Windows Phone 7 vernetzte mobile Spiele mit XNA und Xbox Live, was Entwicklern und Spielern vertraute Bezugspunkte bot, aber ein eigenes Ökosystem benötigte. Im Betriebssystemwettbewerb geht es nicht nur um Schnittstellen, sondern auch um die Langlebigkeit der Anwendungen."
+      "title": "Punkte für zu Hause",
+      "narration": "Nokia hatte sich für Windows Phone als wichtigste Smartphone-Plattform entschieden. Microsoft hatte schon eine Konsole. Was konnten beide gemeinsam nutzen? Microsoft zeigte eine Fassung von Rocket Riot für Windows Phone 7 mit derselben Codebasis wie das Spiel für die Xbox 360. Die Entwickler hatten XNA Game Studio. Die Spieler hatten einen gemeinsamen Punktestand. Erfolge in Xbox-Live-Spielen auf Handy und Konsole zählten zum selben Gamerscore."
     },
     "17-01": {
       "title": "Programme auf Wechseldatenträgern",

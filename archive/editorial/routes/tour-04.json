@@ -1,0 +1,60 @@
+{
+  "id": "tour-04",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "04-01": {
+      "sources": [
+        "atari-portfolio:10"
+      ],
+      "supports": "Atari’s sample Address Book entries, Atari key with A, handset microphone and tone dialling. The separate telephone must support tone dialling."
+    },
+    "04-02": {
+      "sources": [
+        "psion3:1",
+        "psion3:4"
+      ],
+      "supports": "O’Regan’s own four names, letter keys and instructions to change the names and matching procedures in the Scrabble Scorer listing on p. 73. The Series 3 provided its own OPL editor."
+    },
+    "04-03": {
+      "sources": [
+        "newton:1"
+      ],
+      "supports": "Mossberg’s 1993 test with his friend David, English handwriting, Assist, full name and number, confirmation and outbox. The external fax modem cost another $100."
+    },
+    "04-04": {
+      "sources": [
+        "palm-os:1"
+      ],
+      "supports": "Printed pp. 133–134. Designating a business card, holding the Address Book button, facing IR ports, incoming records under Unfiled and the lock icon for programs barred from beaming."
+    },
+    "04-05": {
+      "sources": [
+        "pocket-pc:5",
+        "pocket-pc:6"
+      ],
+      "supports": "Bubblets for Pocket PC, Codes in Statistics and website form. In the preserved Standard table Eric Smith is third and Val fourth. The two multilingual challenges are names on the board, with no implication that the players knew each other."
+    },
+    "04-06": {
+      "sources": [
+        "nokiageos:2",
+        "nokiageos:5",
+        "nokiageos:6",
+        "atari-portfolio:10"
+      ],
+      "supports": "The 1996 Nokia 9000’s two faces, shared contacts and recent voice and fax log, contrasted with the opening Portfolio handset procedure. No claim that Nokia used acoustic dialling."
+    }
+  },
+  "thread": "The familiar title stays. Follow the names in a pocket computer from dialling a local business through keeping score, locating a friend and exchanging calling cards to signing a challenge online. Return to the telephone by stepping back to 1996."
+}

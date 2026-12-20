@@ -1,0 +1,113 @@
+{
+  "id": "tour-12",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "12-01": {
+      "sources": [
+        "supervision:6"
+      ],
+      "supports": "Goldnation scans 1–2. Crystball in set and Olympic Trials at the summer price plus the optional $7 second-day air charge, a worked example before California sales tax."
+    },
+    "12-02": {
+      "sources": [
+        "mega-duck:1",
+        "mega-duck:8",
+        "tour-12:1"
+      ],
+      "supports": "The paired machines and Brazilian package. The four-game pack-in was described in July 1994. Read the four labels from the actual CB035 cartridge photograph."
+    },
+    "12-03": {
+      "sources": [
+        "gamate:1",
+        "tour-12:2"
+      ],
+      "supports": "Cheetah in CRASH, February 1991, compared with Yeno in the March Tilt. Money Maze is the additional card in one market and the included game in the other. The two floors are described by the French reviewer."
+    },
+    "12-04": {
+      "sources": [
+        "mrp:1",
+        "mrp:2",
+        "mrp:4"
+      ],
+      "supports": "Company filing Item 4 under mobile service providers explains the text, confirmation and phone bill. The one-yuan example is Song Tao’s own in the Chinese interview, section 潜伏的问题们. No specific edition, permanent price, access in Indonesia or support on the pictured phone inferred."
+    },
+    "12-05": {
+      "sources": [
+        "mre:7",
+        "mre:8",
+        "mre:9"
+      ],
+      "supports": "May 2012 announcement and reporter at Shanghai showing an MT6255 handset with Asphalt 6 and Block Breaker 3. English terms distinguish the three trials from the racing game. The four-game offer is to manufacturers, independent of the later Nokia 215."
+    },
+    "12-06": {
+      "sources": [
+        "zeebo:4",
+        "zeebo:5",
+        "zeebo:7"
+      ],
+      "supports": "January 2010 Mexican retail example and exchange rate, Telcel 3G, internet purchase option. Source country of chip and platform information kept separate from the Mexican sale. No enduring price or storefront availability claimed."
+    }
+  },
+  "thread": "A shopping tour of six offers, following what came in the box and what it took to buy a second game. Keep prices in their period currencies and distinguish payments by customers from offers to manufacturers.",
+  "limits": [
+    "Bundle contents refer only to the offers and packs described here. The date attached to Four in One in VGDB has not been used for the Brazilian launch. Goldnation’s price table reverses two digits in the model column. Use the summer order form for its offer. The prices, taxes and markets on these stops are independent examples, without currency conversions."
+  ],
+  "references": [
+    {
+      "url": "https://www.vgdb.com.br/cougar-boy/jogos/four-in-one/",
+      "type": "primary",
+      "language": "pt",
+      "date": null,
+      "by": "Cougar / VGDB",
+      "title": "Four in One",
+      "locator": "Original cartridge photograph 105, CB035 and collection entry",
+      "supports": "Four titles and their arrangement on this Brazilian label. The four games share a single cartridge.",
+      "topics": {
+        "en": "The four games on CB035",
+        "ru": "Четыре игры на CB035",
+        "es": "Los cuatro juegos de CB035",
+        "pt-BR": "Os quatro jogos do CB035",
+        "fr": "Les quatre jeux de la CB035",
+        "de": "Vier Spiele auf CB035",
+        "ja": "CB035の４本",
+        "zh-CN": "CB035 上的四款游戏",
+        "ar": "ألعاب الخرطوشة CB035 الأربع",
+        "he": "ארבעת המשחקים במחסנית CB035"
+      }
+    },
+    {
+      "url": "https://amigaland.com/dataz/press_magazine/tilt/PDF_TXT/TILT_Numero_088_mar_1991.pdf#page=38",
+      "type": "contemporary review",
+      "language": "fr",
+      "date": "1991-03",
+      "by": "Alain Huyghues-Lacour / Tilt 88",
+      "title": "Le Gamate sur les traces du Game Boy",
+      "locator": "Tilt Journal, pp. 39–40, Yeno, cards and Money Maze, PDF sheets 37–38",
+      "supports": "French offer with Money Maze for 490 francs, additional cards around 180 francs. Lifts between the two floors, patrolling guards and dots.",
+      "topics": {
+        "en": "Money Maze in the French box",
+        "ru": "Money Maze в коробке из Франции",
+        "es": "Money Maze en la caja francesa",
+        "pt-BR": "Money Maze na caixa francesa",
+        "fr": "Money Maze dans le coffret français",
+        "de": "Money Maze im französischen Paket",
+        "ja": "フランス版に付属の『Money Maze』",
+        "zh-CN": "法国版随附的《Money Maze》",
+        "ar": "لعبة Money Maze في العلبة الفرنسية",
+        "he": "המשחק Money Maze במארז הצרפתי"
+      }
+    }
+  ]
+}

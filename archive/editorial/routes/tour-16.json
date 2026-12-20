@@ -1,0 +1,68 @@
+{
+  "id": "tour-16",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "16-01": {
+      "sources": [
+        "palm-webos:3",
+        "palm-webos:4",
+        "palm-webos:1"
+      ],
+      "supports": "Palm’s first webOS handset, card gesture on pp. 25–26 of the manual, and Self Aware Games on its own Word Ace player count and feedback behind the iPhone tutorial. No claim that Palm software ran on an iPhone."
+    },
+    "16-02": {
+      "sources": [
+        "bb10:1",
+        "bb10:4"
+      ],
+      "supports": "Paw Print Games co-founder Antony White on two days of PlayBook work, the subsequent rebuild and assets for BlackBerry 10. RIM’s toolkit announcement includes WebWorks. The one-day estimate applies only to this studio’s engine on the tablet. No attribution of the studio’s games to WebWorks."
+    },
+    "16-03": {
+      "sources": [
+        "bada:2",
+        "bada:3"
+      ],
+      "supports": "Mooncoder’s account to Samsung’s Korean newsroom of sailing on Palm OS and what the Wave could calculate. Polish coverage confirms the developer’s name, three-dimensional racing and the contest winner. Continuity of an idea only, not a direct port."
+    },
+    "16-04": {
+      "sources": [
+        "tizen:7",
+        "firefox-os:1"
+      ],
+      "supports": "Ścisło’s Tizen conference slides 7–9 use a 25-pixel reference for adapting type size. Albeza’s account of her packaged game replaces a Google Fonts request with a local copy so it works on first launch offline. Distinct HTML5 projects."
+    },
+    "16-05": {
+      "sources": [
+        "maemo:13",
+        "meego:3",
+        "meego:6",
+        "sailfish:3"
+      ],
+      "supports": "Nokia on why testing MeeGo on N900 was distinct from a commercial upgrade, Finnish N9 review and Qt announcement for Harmattan’s lineage and full name. Yle on Mer, MeeGo and former Nokia staff at Jolla. No direct upgrades or universal compatibility implied."
+    },
+    "16-06": {
+      "sources": [
+        "meego:5",
+        "wp7:4",
+        "wp7:2"
+      ],
+      "supports": "Nokia’s proposal to adopt Windows Phone, Unangst’s Rocket Riot demonstration and XNA tools, and Microsoft’s Xbox Live announcement on shared Gamerscore. Common source code, not common binaries or transferred saves. No native WP8 example.",
+      "earlierLeads": [
+        "**Additional source:** https://news.microsoft.com/source/2010/08/16/with-xbox-live-and-a-blockbuster-title-lineup-windows-phone-7-marks-a-new-era-in-mobile-gaming/"
+      ]
+    }
+  },
+  "thread": "Retain the established operating system wars title. Ask what survives when a game or a developer moves to a competing platform. Follow advice from players, an engine, a sailing idea, typefaces, a Linux project and the player’s own score."
+}
