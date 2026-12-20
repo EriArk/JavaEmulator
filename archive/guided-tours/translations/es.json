@@ -19,10 +19,10 @@
     "tour-11": "El sueño americano de bolsillo",
     "tour-12": "¿Cuánto cuesta otro juego?",
     "tour-13": "¿Teléfono o consola?",
-    "tour-14": "Los rivales de Game Boy",
+    "tour-14": "¿Quién podía superar a la Game Boy?",
     "tour-15": "Demasiada ambición",
     "tour-16": "La guerra de los sistemas operativos móviles",
-    "tour-17": "Libertad de bolsillo",
+    "tour-17": "Libertad en el bolsillo",
     "tour-18": "Más que música",
     "tour-19": "Menos píxeles, más imaginación",
     "tour-20": "La magia de unos pocos kilobytes",
@@ -237,28 +237,28 @@
       "narration": "En marzo de 2011, GamePark Holdings ofreció una semana con la Caanoo a las primeras cien personas que se inscribieran en Corea. Pagabas por adelantado y recuperabas el dinero al devolver la consola. Quienes la compraban recibían una tarjeta SD con diez juegos, entre ellos el musical Rhythmos. ¿Y la clase de inglés? La oferta incluía un vale para un diccionario coreano-inglés de YBM."
     },
     "09-01": {
-      "title": "Una tienda dentro de un teléfono asequible",
-      "narration": "Sky-Mobi desarrolló un servicio móvil con aplicaciones MRP para teléfonos de mercado masivo, por lo que un teléfono de aspecto simple podía contener su propio catálogo de entretenimiento, en gran parte desconocido fuera del mercado chino."
+      "title": "Mesa para tres",
+      "narration": "¿Quién juega contigo? En los teléfonos chinos económicos con juegos en formato MRP, la tienda Maopao te podía indicar qué aplicaciones usaban tus amigos. En 2011, su propietaria, Sky-mobi, citaba Happy Dou Di Zhu entre sus juegos para un jugador más populares. Curioso para un juego de cartas en el que suelen enfrentarse dos personas contra un «terrateniente»."
     },
     "09-02": {
-      "title": "Un formato como rompecabezas histórico",
-      "narration": "SnowFish y Coolbar dejaron huellas distintas en los archivos de software y la documentación, y no deberían fusionarse solo porque ambos son oscuros. Cada juego necesita una conexión a su formato original y un dispositivo confirmado."
+      "title": "Un vistazo a tus cartas",
+      "narration": "En una captura de un juego para SnowFish vemos la puja por ser el terrateniente. ¿Uno, dos, tres puntos o pasas? ¿Y si faltan jugadores en línea? En 2010, Coolbar, empresa con su propia plataforma y archivos CBE, propuso que el ordenador ocupara el asiento libre. El proyecto hasta le permitía mirar las cartas de los demás."
     },
     "09-03": {
-      "title": "Una lección se convierte en un juego",
-      "narration": "Los diccionarios electrónicos de BBK fueron diseñados principalmente para el estudio, pero un entorno programable y una pantalla permitieron otros usos. Para un propietario, el diccionario podría convertirse en el dispositivo de juego más accesible."
+      "title": "El programador sale en el juego",
+      "narration": "En China, los compañeros de clase hacían cola en tiendas cercanas al colegio para descargar juegos en sus diccionarios electrónicos. En Fu Mo Ji para BBK podías conocer a uno de los autores, Tongxiaochong. Si le das la carta del insecto, tu héroe Liu Qingfeng aprende un hechizo. Si la conservas, puedes comprar una lujosa túnica gastando hasta la última moneda."
     },
     "09-04": {
-      "title": "Aventuras bajo la tapa de un diccionario",
-      "narration": "Wenquxing desarrolló un mundo de juegos propio, incluyendo juegos de rol. Golden Heroes muestra que un caso inesperado no implica una historia primitiva. La historia del software es tan importante como la historia del dispositivo."
+      "title": "Un héroe con tu nombre",
+      "narration": "El dueño de un diccionario Wenquxing NC1020 que firmaba como MrFang bautizó al protagonista de Golden Heroes con su nombre real. Exploró nuevos mapas y practicó artes marciales. En 2013 aún reconocía la localidad de Ping’an en la pantalla. Había comprado el diccionario en 2001. Podía pasarse la noche jugando y seguía sin quitar el protector de la pantalla."
     },
     "09-05": {
-      "title": "Multimedia y juegos en una tarjeta",
-      "narration": "El Dingoo A320 ofrecía juegos, reproducción multimedia y software adicional. Los entusiastas se interesaron por los juegos nativos y los emuladores por igual.En este museo también valoramos su biblioteca de software original en sus propios términos."
+      "title": "Hay alguien en la casa",
+      "narration": "En 7 Days Salvation para el reproductor Dingoo A320, un escritor se encuentra encerrado en su propia mansión. ¿Dónde se ha metido todo el mundo? De vez en cuando queda claro que hay alguien más en casa y que te persigue. La reseña en francés de SoloGamerTest para esta edición aconseja esconderse incluso si ya tienes una katana."
     },
     "09-06": {
-      "title": "Casos similares, mundos diferentes",
-      "narration": "El Gemei A330 y los dispositivos de la familia SPMP8000 nos recuerdan lo difícil que es juzgar la compatibilidad a partir de una fotografía. Una pequeña consola de mano puede ocultar una arquitectura y un formato de juego completamente diferentes, esas diferencias hacen que la investigación sea interesante."
+      "title": "Un sitio para un amigo",
+      "narration": "Invita a un amigo. Con dos Gemei A330 inalámbricas se podía jugar un combate a dos. Un jugador creaba la partida y el otro la buscaba. Las dos consolas se comunicaban directamente por radio. Con la Letcool N350JP bastaba una sola consola. En la caja venían un cable para conectarla al televisor y dos mandos con cable."
     },
     "10-01": {
       "title": "La prueba de la ardilla",
@@ -357,28 +357,28 @@
       "narration": "El teléfono moderno se convirtió en una plataforma de juegos de mercado masivo sin botones físicos obligatorios o una carcasa dedicada.N-Gage es importante más allá de su experimento comercial: exploró la intersección de software móvil, catálogos de juegos y comunicación desde el principio."
     },
     "14-01": {
-      "title": "Una biblioteca propia",
-      "narration": "A principios de la década de 1990, Gamate buscó un lugar entre las populares consolas portátiles de cartucho, con sus propios juegos y pantalla. Incluso el parecido visual no podía ahorrar a los compradores el riesgo de elegir un pequeño catálogo."
+      "title": "Diez libras menos",
+      "narration": "En Gran Bretaña en 1991, una Gamate costaba diez libras menos que una Game Boy. En Francia, Alain Huyghues-Lacour comparó las dos consolas para la revista Tilt. La pantalla de la Gamate era algo más grande y el altavoz de la Game Boy le gustó más. Lo decisivo fue el catálogo. ¿Qué podía ofrecer la Gamate frente a Mario, Castlevania o Batman?"
     },
     "14-02": {
-      "title": "Una forma familiar, un precio diferente",
-      "narration": "Supervision ofrecía una alternativa asequible con cartuchos intercambiables. Su fabricante también experimentó con el diseño de la caja, una idea original que podía coexistir con compensaciones visibles en la calidad de la pantalla y la selección de juegos."
+      "title": "Dieciséis filas más",
+      "narration": "Lee la línea bajo el logotipo de Supervision en el anuncio italiano de Watary. Promete un maxi schermo, una pantalla grande. Cuenta los puntos en horizontal y te salen 160, los mismos que en la Game Boy. Ahora vamos de arriba abajo. La Supervision tiene 160 filas frente a las 144 de Nintendo. Con esas dieciséis filas más, la imagen queda cuadrada."
     },
     "14-03": {
-      "title": "Un dispositivo con dos nombres",
-      "narration": "Mega Duck, también conocido como Cougar Boy, ilustra el papel de la marca regional. Un sistema relacionado podría venderse bajo otro nombre. La preservación de juegos debe tener en cuenta las familias de hardware en lugar de solo las palabras en las cajas."
+      "title": "Tres tipos de cartucho",
+      "narration": "En septiembre de 1993 llegó de Hong Kong la noticia de una nueva rival para la Game Boy. La Mega Duck, que en Brasil se vendía como Cougar Boy, tenía los mismos 160 por 144 píxeles que la consola de Nintendo. Para distinguir los juegos, cuenta los contactos del cartucho. Los de Game Boy tienen 32, los de Mega Duck 36 y los de Supervision 40."
     },
     "14-04": {
-      "title": "Otro mundo de bolsillo",
-      "narration": "El Game Master de Hartung tenía su propio pequeño catálogo y apareció bajo diferentes marcas, fue otro intento de encontrar un lugar en un mercado joven. La rareza hace que la investigación sea más difícil hoy en día, no menos valiosa."
+      "title": "¿Qué pasa si pulsas B?",
+      "narration": "Hay un hueco a la izquierda y la pieza que cae necesita un giro. En Tetris para Game Boy, con B la giras un cuarto de vuelta en sentido contrario a las agujas del reloj. Haz lo mismo en Falling Block para Game Master y la pieza bajará a toda velocidad. El folleto en español da la solución. Para girar, pulsa A."
     },
     "14-05": {
-      "title": "La estética de la simplicidad extrema",
-      "narration": "GameKing apareció en una década más tarde, pero mantuvo gráficos monocromáticos simples y juegos intercambiables. Su pantalla alentó a los autores a transmitir la acción en algunas formas grandes, es un lenguaje visual distinto, no solo un Game Boy más pequeño."
+      "title": "Sitio para un laberinto",
+      "narration": "En agosto de 2004 ya se podía pedir una GameKing en Gran Bretaña. Su pantalla tenía 48 por 32 píxeles. Al sumar los píxeles de quince pantallas así se obtiene el total de una Game Boy original. En Miner, uno de los juegos integrados, caben un laberinto y un reloj a la derecha. Busca la salida secreta. Un premio permite colocar dos bombas a la vez."
     },
     "14-06": {
-      "title": "La historia comenzó antes del líder",
-      "narration": "Volvemos a Epoch en 1984. La idea de una consola portátil con juegos intercambiables existía mucho antes del famoso éxito de Nintendo, el mercado siempre contenía más posibilidades de las que la memoria popular conserva."
+      "title": "¿Quién llegó primero?",
+      "narration": "Busca el tablero de Reversi en el manual japonés de la Game Pocket Computer de Epoch. Junto a las casillas se ven los dos marcadores y el nivel de la máquina como rival. Puedes elegir entre cinco niveles y hasta deshacer una jugada. Era uno de los cuatro cartuchos a la venta en septiembre de 1984. La Game Boy llegó a las tiendas japonesas el 21 de abril de 1989."
     },
     "15-01": {
       "title": "Toque antes de que estuviera de moda",
@@ -429,28 +429,28 @@
       "narration": "Nokia eligió Windows Phone como sistema principal para sus teléfonos inteligentes. Microsoft ya tenía una consola. ¿Qué podían compartir? Microsoft mostró una versión de Rocket Riot para Windows Phone 7 basada en el mismo código que el juego de Xbox 360. Los desarrolladores contaban con XNA Game Studio. Los jugadores tenían una puntuación común. Los logros de los juegos de Xbox Live en el teléfono y en la consola sumaban puntos al mismo Gamerscore."
     },
     "17-01": {
-      "title": "Programas en almacenamiento extraíble",
-      "narration": "GP32 es interesante por más que sus juegos comerciales, las tarjetas de memoria se convirtieron en una forma de circular software independiente, los propietarios podían descubrir nuevos juegos sin esperar a otro cartucho producido por la fábrica."
+      "title": "Gira el tablero",
+      "narration": "La GP32 usaba tarjetas SmartMedia. Tras registrarla, sus dueños podían usar Freelauncher para jugar a títulos creados por aficionados. Fíjate en la firma de XUMP3D, presentado a un concurso en 2007. Es Thor. Pisa una vez los cubos de color azul claro y dos veces los de azul oscuro. Tienes que terminar en uno gris. ¿No ves el camino de vuelta? Pulsa A o B para girar el tablero. Recuerda el nombre de Thor."
     },
     "17-02": {
-      "title": "Linux como invitación",
-      "narration": "GP2X usaba Linux y permitía a los entusiastas crear su propio software. La documentación, las herramientas y la experiencia compartida se convirtieron en parte de su cultura de juego."
+      "title": "Otra versión de Xump",
+      "narration": "En la GP2X, una consola con Linux y tarjeta SD, el mismo rompecabezas siguió otro camino. Thor había hecho una versión en 3D de Xump, un juego de Psilocybin Development de 2005. El grupo Retroguru también lo reescribió, con música, gráficos y niveles nuevos. Para Xump – The Final Run anuncia 48 niveles y da una pista sobre un secreto. Hay 32 niveles clásicos escondidos."
     },
     "17-03": {
-      "title": "Portar en lugar de copiar",
-      "narration": "El paso a Wiz cambió las capacidades del hardware y los entornos de software, muchos proyectos ganaron compilaciones separadas. El código abierto ayudó a la portabilidad, pero no hizo que las diferentes máquinas fueran idénticas."
+      "title": "Un nombre conocido en los créditos",
+      "narration": "Leamos el historial de versiones de The Final Run desde el final. Antes de la 1.00 salió la 0.90 para el concurso de programación tUM 2013. La primera versión pública era exclusiva de Wiz. Retroguru atribuye esta edición a Rodolphe Boixel. Sigue el enlace a sus proyectos y verás XUMP3D para GP32. Boixel, cofundador de Retroguru, es Thor."
     },
     "17-04": {
-      "title": "Una nueva generación, autores conocidos",
-      "narration": "Caanoo heredó parte de la comunidad abierta de dispositivos portátiles, los autores podían volver a ideas anteriores y adaptarlas para un nuevo dispositivo. Comparar los puertos revela los cambios tan claramente como una tabla de especificaciones."
+      "title": "Detente en una mina",
+      "narration": "Intenta detener al pequeño robot sobre una mina. Si se queda allí un momento, la desactiva. ¿Qué tal te sale con la palanca digital de ocho direcciones de la GP2X original? ¿Y con la palanca analógica de la Caanoo? Las dos versiones llevan el número 1.00 y ambas son obra de Scott Smith, conocido como Pickle."
     },
     "17-05": {
-      "title": "La libertad viene en diferentes formas",
-      "narration": "El Dingoo A320 tenía tanto un entorno de software nativo como proyectos Linux de terceros, esta distinción es importante: la libertad de instalar otro entorno no significa que todos los juegos originales fueron escritos para Linux."
+      "title": "¿Para qué Dingoo?",
+      "narration": "En el menú original de la Dingoo A320, la opción 3D Game servía para abrir programas con la extensión .app. Mira la etiqueta de la versión de Xump de Artur Rojek. Dice OpenDingux. Está hecha para un sistema alternativo basado en Linux que funciona en la misma consola. Según el manual, el robot se mueve con la cruceta. La versión 1.01 incluso corrigió un pequeño error en las puntuaciones máximas."
     },
     "17-06": {
-      "title": "Donde se encuentran PDAs y dispositivos de mano",
-      "narration": "Lo que conecta a los sistemas portátiles abiertos no es el hardware idéntico, sino la capacidad del propietario de participar en la vida del dispositivo, lo que hace que sea más fácil para los desarrolladores de software independientes desarrollar aplicaciones para dispositivos móviles."
+      "title": "La Nochevieja de un programador",
+      "narration": "Dejemos aquí a Xump para seguir a otro programador. En la Sharp Zaurus SL-C700, una computadora de bolsillo con Linux, ONScripter podía leer guiones escritos para juegos de NScripter. Se jugaba con el lápiz y los botones. A veces la máquina dejaba de responder. La entrada del diario del programador del 2 de enero de 2003 cuenta cómo acabó el año. En Nochevieja, un cambio en la biblioteca SDL resolvió por fin el problema."
     },
     "18-01": {
       "title": "Una canción en la radio",

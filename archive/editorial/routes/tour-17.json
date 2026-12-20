@@ -1,0 +1,136 @@
+{
+  "id": "tour-17",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "17-01": {
+      "sources": [
+        "gp32:2",
+        "gp32:10",
+        "tour-17:1"
+      ],
+      "supports": "SmartMedia and the registered Freelauncher route documented on an early GP32, followed by the 2007 competition entry’s own readme. Cube colours and rotation describe XUMP3D specifically."
+    },
+    "17-02": {
+      "sources": [
+        "gp2x:1",
+        "caanoo:9"
+      ],
+      "supports": "Richards identifies his Linux handheld and SD card. Retroguru’s history, features and GP2X listing. The linked GP2X archive, xump/xump.txt, About and Changelog, calls this a rewrite and confirms the hidden classic game. No port of XUMP3D inferred."
+    },
+    "17-03": {
+      "sources": [
+        "caanoo:9",
+        "tour-17:2",
+        "tour-17:3"
+      ],
+      "supports": "The same programmer’s identity is confirmed by the staff link to his portfolio. Retroguru’s Xump page and its linked Wiz 1.00 archive, xump/xump.txt, Changelog and Porting Team, distinguish the first public 0.90 on Wiz for tUM 2013 from the 2014 release."
+    },
+    "17-04": {
+      "sources": [
+        "gp2x:7",
+        "caanoo:7",
+        "caanoo:9"
+      ],
+      "supports": "Eight-direction digital control on original GP2X and analogue input on Caanoo. Retroguru credits Scott Smith for both 1.00 releases. Stopping on a mine is from the game description. Comparing feel is a suggestion, with no claim that speed or accuracy varies."
+    },
+    "17-05": {
+      "sources": [
+        "dingoo-a320:5",
+        "dingoo-a320:13",
+        "caanoo:9"
+      ],
+      "supports": "Built-in 3D Game route for native applications. OpenDingux announcement and Retroguru’s separate A320 entry. Author, D-pad mapping and high score correction from the linked OpenDingux archive, xump/readme.txt, version 1.01, November 2015."
+    },
+    "17-06": {
+      "sources": [
+        "zaurus:8",
+        "zaurus:9"
+      ],
+      "supports": "The author describes running NScripter scripts on Linux Zaurus models using ONScripter, buttons and stylus input, and the SDL fix on the SL-C700 in the diary of 2 January 2003. No claim that Xump ran here or that this test was on the later SL-C3000."
+    }
+  },
+  "thread": "Follow a single puzzle and the names in its credits through five handhelds. Distinguish the GP32 competition remake from Retroguru’s later rewrite, follow the different builds through to OpenDingux, then leave Xump behind to meet a programmer on the Zaurus.",
+  "limits": [
+    "XUMP3D is a 2007 GP32 remake. Xump – The Final Run is Retroguru’s distinct reworking of the same 2005 game. The site dated its release 2014. The readme within the Wiz 1.00 package refers back to a 0.90 competition build for tUM 2013. The GP2X, Wiz, Caanoo and OpenDingux notes have been read through Retroguru’s separate links. No build is shipped or claimed to have been run."
+  ],
+  "references": [
+    {
+      "url": "https://gbax.gp2x.de/gbax2007.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2007",
+      "by": "[SoD]Thor / GBAX 2007",
+      "title": "XUMP3D for GP32",
+      "locator": "Competition listing and linked XUMP3D_GP32_THOR.zip, Distrib_GP32/readme.txt, Credits, Game and Keys",
+      "supports": "Thor’s separate 3D remake of Psilocybin Development’s Xump. Step twice on dark blue cubes, once on light blue, finish on grey. A or B rotates the board.",
+      "topics": {
+        "en": "How to turn the board in XUMP3D",
+        "ru": "Как повернуть поле в XUMP3D",
+        "es": "Cómo girar el tablero de XUMP3D",
+        "pt-BR": "Como girar o tabuleiro em XUMP3D",
+        "fr": "Faire pivoter le plateau de XUMP3D",
+        "de": "Das Spielfeld in XUMP3D drehen",
+        "ja": "XUMP3Dの盤面を回すには",
+        "zh-CN": "在 XUMP3D 中转动棋盘",
+        "ar": "تدوير اللوحة في XUMP3D",
+        "he": "סיבוב הלוח ב־XUMP3D"
+      }
+    },
+    {
+      "url": "https://www.retroguru.com/staff/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Retroguru",
+      "title": "Retroguru Members",
+      "locator": "Thor, profile and personal website link",
+      "supports": "Rodolphe Boixel is the co-founder credited as Thor. The profile links to the Shadow of Dawn website where he lists XUMP3D.",
+      "topics": {
+        "en": "Who signed as Thor?",
+        "ru": "Кто подписывался именем Thor",
+        "es": "¿Quién firmaba como Thor?",
+        "pt-BR": "Quem assinava como Thor?",
+        "fr": "Qui signait Thor ?",
+        "de": "Wer war Thor?",
+        "ja": "Thorの名で活動した人",
+        "zh-CN": "谁署名 Thor",
+        "ar": "من صاحب اسم Thor؟",
+        "he": "מי חתם בשם Thor?"
+      }
+    },
+    {
+      "url": "https://thor.pdroms.de/",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Thor / Shadow of Dawn",
+      "title": "THOR / SHADOW OF DAWN",
+      "locator": "GP32DEV, XUMP3D",
+      "supports": "Thor lists the GP32 remake on his own portfolio. The site also has a separate WIZDEV section.",
+      "topics": {
+        "en": "Thor’s GP32 projects",
+        "ru": "Проекты Thor для GP32",
+        "es": "Proyectos de Thor para GP32",
+        "pt-BR": "Projetos de Thor para GP32",
+        "fr": "Projets de Thor pour GP32",
+        "de": "Thors Projekte für den GP32",
+        "ja": "ThorのGP32向け作品",
+        "zh-CN": "Thor 的 GP32 项目",
+        "ar": "مشاريع Thor لجهاز GP32",
+        "he": "מיזמי GP32 של Thor"
+      }
+    }
+  ]
+}

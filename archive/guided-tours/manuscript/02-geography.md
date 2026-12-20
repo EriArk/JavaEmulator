@@ -72,35 +72,41 @@ On the Wiz, open the Flash games menu and look for IQ Jump! You could take the t
 In March 2011 GamePark Holdings offered the first hundred people to sign up in Korea a week with the Caanoo. Pay first, return the handheld and get your money back. For those who bought one, the offer included ten games on an SD card, among them the rhythm game Rhythmos. And for the English lesson? A voucher for a YBM Korean-English dictionary.
 **Evidence:** caanoo:8
 
-## 09 — Карманный мир Китая / China's pocket worlds
+## 09 — Карманный мир Китая / China’s pocket worlds
 **Route:** mrp → snowfish → bbk → wqx → dingoo-a320 → gemei-a330
 
-### 1. mrp — Магазин внутри недорогого телефона / A shop inside an affordable phone
-Sky-Mobi развивала мобильный сервис с приложениями формата MRP для массовых аппаратов. В результате телефон с простым внешним видом мог обладать собственным каталогом развлечений, почти незаметным за пределами китайского рынка.
-Sky-Mobi developed a mobile service with MRP applications for mass-market handsets. A simple-looking telephone could therefore contain its own entertainment catalogue, largely unfamiliar outside the Chinese market.
+### 1. mrp — За столом трое / A table for three
+Кто с вами играет? В Китае на недорогих телефонах с играми в формате MRP магазин Maopao мог подсказать, какими приложениями пользуются ваши друзья. В 2011 году компания Sky-mobi, хозяйка магазина, назвала в числе популярных одиночных игр Happy Dou Di Zhu. Любопытный выбор. Ведь в доудичжу обычно играют втроём, двое против «помещика».
+Who’s playing with you? On inexpensive Chinese phones with MRP games, a shop called Maopao could tell you which apps your friends used. In 2011 the company behind it, Sky-mobi, listed Happy Dou Di Zhu among its most popular games for one. Curious choice for a card game usually played by three people, two against the landlord.
+**Evidence:** mrp:1 mrp:2 tour-09:1
 
-### 2. snowfish, coolbar — Формат как историческая загадка / A format as a historical puzzle
-SnowFish и Coolbar оставили отдельные следы в архивах программ и документации. Их нельзя объединять лишь потому, что обе среды малоизвестны. Каждую игру важно связывать с исходным форматом и подтверждённым аппаратом.
-SnowFish and Coolbar left distinct traces in software archives and documentation. They should not be merged merely because both are obscure. Each game needs a connection to its original format and a confirmed device.
+### 2. snowfish, coolbar — Подглядеть чужие карты / A peek at your hand
+На сохранившемся кадре игры для SnowFish идут торги за роль «помещика». Ставить одно, два, три очка или пасовать? А если в сети не набралось троих? В 2010 году компания Coolbar, у которой была своя платформа с файлами CBE, предложила посадить на свободное место компьютер. В проекте ему даже разрешалось заглядывать в чужие карты.
+A preserved screen from a SnowFish game shows the bids to become the landlord. Choose one, two, three or pass. What if too few people are online? In 2010 Coolbar, the company behind a different platform with CBE files, proposed letting the computer fill an empty seat. The proposal even allowed it to peek at the other hands.
+**Evidence:** snowfish:1 coolbar:6 coolbar:4
 
-### 3. bbk — Урок превращается в игру / A lesson turns into a game
-Электронные словари BBK создавались прежде всего для учёбы. Но программируемая среда и экран позволяли использовать их по-другому. Для владельца словарь мог оказаться самым доступным игровым устройством.
-BBK electronic dictionaries were designed primarily for study. Yet a programmable environment and display allowed other uses. For an owner, the dictionary could become the most accessible gaming device.
+### 3. bbk — Программист в игре / A programmer in the game
+В Китае за новыми играми для электронных словарей ходили с одноклассниками. В магазинах возле школы выстраивались очереди. В «Фумо цзи» на словаре BBK можно было встретить одного из авторов, Тунсяочуна. Отдадите ему карточку с насекомым, и ваш герой Лю Цинфэн выучит заклинание. Оставите карточку себе? Тогда за все деньги до последней монеты можно купить роскошное одеяние.
+In China, classmates queued together at shops near school to download games to their electronic dictionaries. In Fu Mo Ji on a BBK you could meet one of the authors, Tongxiaochong. Give him the insect card and your hero Liu Qingfeng learns a spell. Keep it and you can trade every last coin for a splendid robe.
 **Play:** inspect a local BBK game or its catalogue entry; compare menus with an ordinary handheld.
+**Evidence:** bbk:1 bbk:5
 
-### 4. wqx — Приключения под крышкой словаря / Adventures under a dictionary's lid
-У Wenquxing сформировался собственный игровой мир, включая RPG. Golden Heroes показывает, что неожиданный корпус вовсе не означает примитивный сюжет. Здесь история программ так же важна, как история самого устройства.
-Wenquxing developed a gaming world of its own, including RPGs. Golden Heroes shows that an unexpected case does not imply a primitive story. Software history matters just as much as the device's history.
+### 4. wqx — Герой с вашим именем / A hero with your name
+Владелец словаря Wenquxing NC1020 под псевдонимом MrFang дал герою золотого издания «Инсюн таньшо» своё настоящее имя. Он осваивал боевые искусства и открывал новые земли. В 2013 году сразу узнал на экране городок Пинъань. Словарь он купил ещё в 2001-м. Мог провести за игрой целую ночь, а защитную плёнку с экрана так и не снял.
+The owner of a Wenquxing NC1020 who wrote as MrFang gave the hero of Golden Heroes his real name. He explored new maps and practised martial arts. One place he still recognised in 2013 was the town of Ping’an. He’d bought the dictionary in 2001. Even after playing all night, he’d never peeled the protective film off the screen.
 **Play:** Golden Heroes on the matching Wenquxing platform, if imported.
+**Evidence:** wqx:2
 
-### 5. dingoo-a320 — Мультимедиа и игры на одной карте / Multimedia and games on one card
-Dingoo A320 предлагала игры, воспроизведение медиа и запуск дополнительных программ. Любители заинтересовались и собственными играми, и эмуляторами. В музее мы отдельно ценим её родную программную библиотеку.
-Dingoo A320 offered games, media playback and additional software. Enthusiasts took an interest in native games and emulators alike. In this museum we also value its original software library on its own terms.
+### 5. dingoo-a320 — В доме кто-то есть / Someone else in the house
+В игре 7 Days Salvation для плеера Dingoo A320 писатель заперт в собственном особняке. Куда все подевались? Время от времени выясняется, что в доме есть ещё кто-то. И этот кто-то гонится за вами. В обзоре этой версии на французском сайте SoloGamerTest советуют спрятаться, даже если вы уже раздобыли катану.
+On the Dingoo A320 media player, the writer in 7 Days Salvation finds himself locked inside his own mansion. Where has everyone gone? Be careful what you wish for. Every so often someone comes after him. A French review of this edition offered a word of advice. Even if you’ve got hold of a katana, hide.
+**Evidence:** dingoo-a320:8 dingoo-a320:3
 
-### 6. gemei-a330, spmp8000 — Похожие корпуса, разные миры / Similar cases, different worlds
-Gemei A330 и устройства семейства SPMP8000 напоминают, как трудно судить о совместимости по фотографии. Небольшая портативка может скрывать совсем другую архитектуру и формат игр. Именно эти различия делают исследование интересным.
-Gemei A330 and devices of the SPMP8000 family remind us how difficult it is to judge compatibility from a photograph. A small handheld may hide an entirely different architecture and game format. Those differences make the research interesting.
+### 6. gemei-a330, spmp8000 — Место для друга / A seat for a friend
+Пора позвать друга. С двумя беспроводными Gemei A330 можно было устроить поединок в файтинге. Один игрок создавал партию, другой находил её через поиск. Приставки связывались напрямую по радио. А в случае с Letcool N350JP хватало одной приставки. В коробке лежали кабель для телевизора и два проводных геймпада.
+This time bring a friend. With two wireless Gemei A330s you could play a fighting game together, one person hosting and the other searching for the match. The handhelds spoke directly by radio. With the Letcool N350JP one machine was enough. Its box held a cable to connect it to a television and two wired controllers.
 **Editorial correction:** GVM/GNEX belongs in the Korean route, not a Chinese runtime list.
+**Evidence:** gemei-a330:1 gemei-a330:3 spmp8000:1 spmp8000:2
 
 ## 10 — Европейские эксперименты / European experiments
 **Route:** psion3 → mophun → exen → pmb887x → n-gage → symbian

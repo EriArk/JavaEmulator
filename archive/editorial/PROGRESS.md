@@ -173,3 +173,7 @@ Follow the Portfolio’s dialler and the 9000 Communicator’s shared contacts, 
 ## 2026-12-20 · 12:32 UTC · Game provenance and a Classic reading path
 
 The first seven game files have edition-specific evidence. The two Sudoku photographs are byte-identical to John Woodell’s files. The Sudoku, Retro Snake and Lost Keep cover pixels match the respective JAR icons. Added separate labels for the author’s photos, the game icons, the enlarged doughnut and captures. Classic can read a signed description and reach the same sources and corrections from its licence sheet. Fixed mixed-script Hebrew device terminology. Copy is in local review until the complete signed payload is prepared. No package, website or feed promotion at this checkpoint.
+
+## 2026-12-20 · 12:33 UTC · Three players at a table, Game Boy challengers and the two Xumps
+
+The Chinese itinerary compares a card game listing, a preserved bidding screen and a proposal for a computer opponent. The cartridge route separates national bundles, screen sizes and the meaning of B in two falling-block games. The Linux route distinguishes XUMP3D, the Wiz contest build, the GP2X and Caanoo versions and the OpenDingux edition using the team’s own credits and readme files. Aligned a Brazilian Portuguese console reference. Ten locale source files per route, checked before integration, no binary publication.

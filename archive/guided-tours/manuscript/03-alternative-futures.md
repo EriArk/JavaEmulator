@@ -31,35 +31,41 @@ Tapwave chose Palm OS rather than a phone operating system and also added dedica
 Современный телефон стал массовой игровой платформой без обязательных физических кнопок или единственного специального корпуса. N-Gage важна не только как коммерческий эксперимент: она заранее исследовала пересечение мобильного софта, игровых каталогов и связи.
 The modern phone became a mass-market game platform without mandatory physical buttons or one dedicated case. N-Gage matters beyond its commercial experiment: it explored the intersection of mobile software, game catalogues and communication early on.
 
-## 14 — Убийцы Game Boy / The challengers to Game Boy
+## 14 — Кто мог потеснить Game Boy? / Could it beat the Game Boy?
 **Route:** gamate → supervision → mega-duck → hartung → gameking → epoch
 
-### 1. gamate — У каждого своя библиотека / A library of its own
-В начале 1990-х Gamate пыталась занять место рядом с популярными картриджными портативками. Она имела собственные игры и экран. Даже внешнее сходство не избавляло покупателя от риска выбрать небольшой каталог.
-In the early 1990s, Gamate sought a place among popular cartridge handhelds. It had its own games and display. Even visual resemblance could not spare buyers the risk of choosing a small catalogue.
+### 1. gamate — На десять фунтов дешевле / Ten pounds cheaper
+В 1991 году в Британии Gamate стоила на десять фунтов дешевле Game Boy. Во Франции обе консоли испытал для журнала Tilt Ален Юиг-Лакур. У Gamate оказался чуть крупнее экран, зато динамик обозревателю больше понравился у Game Boy. Решающим стал выбор игр. Что могла Gamate предложить в ответ на Марио, Castlevania и Бэтмена?
+In Britain in 1991 a Gamate cost ten pounds less than a Game Boy. In France, Alain Huyghues-Lacour compared the two for Tilt. He gave the Gamate a slight edge on screen size and preferred the Game Boy’s speaker. The games settled it for him. Where was the Gamate’s answer to Mario, Castlevania or Batman?
+**Evidence:** gamate:1 tour-14:1
 
-### 2. supervision — Знакомая форма, иная цена / A familiar form, a different price
-Supervision предложила доступную альтернативу со сменными картриджами. Производитель экспериментировал и с конструкцией корпуса. Оригинальная идея могла сосуществовать с заметными компромиссами экрана и игрового ассортимента.
-Supervision offered an affordable alternative with interchangeable cartridges. Its manufacturer also experimented with case design. An original idea could coexist with visible trade-offs in display quality and game selection.
+### 2. supervision — Ещё шестнадцать строк / Sixteen extra rows
+Взгляните на строчку под логотипом Supervision в итальянской рекламе Watary. Там обещают maxi schermo, большой экран. По горизонтали уместилось 160 точек, ровно столько же, сколько у Game Boy. Теперь посчитаем по вертикали. У Nintendo 144 строки, а у Supervision целых 160. Благодаря этим шестнадцати добавочным строкам картинка стала квадратной.
+Look just below the Supervision logo in Watary’s Italian ad. The selling point is a maxi schermo, a big screen. Count the dots across and you get 160, exactly as many as on the Game Boy. Now count down. The Supervision has 160 rows to Nintendo’s 144. Those sixteen extra rows make the picture square.
 **Play:** an authentic Supervision cartridge game.
+**Evidence:** tour-14:2 supervision:2 tour-14:3
 
-### 3. mega-duck — Устройство с двумя именами / A device with two names
-Mega Duck, известная также как Cougar Boy, показывает роль регионального брендинга. Похожая система могла продаваться под другим именем. Сохранение игр требует учитывать аппаратное семейство, а не просто надпись на коробке.
-Mega Duck, also known as Cougar Boy, illustrates the role of regional branding. A related system could be sold under another name. Game preservation needs to account for hardware families rather than just words on boxes.
+### 3. mega-duck — Три разных картриджа / Three kinds of cartridge
+В сентябре 1993 года из Гонконга пришла весть о новом сопернике Game Boy. У Mega Duck, которую в Бразилии продавали под именем Cougar Boy, на экране те же 160 на 144 точки, что и у Nintendo. А как различить игры этих консолей? Посчитайте контакты на картридже. У Game Boy их 32, у Mega Duck 36, у Supervision 40.
+In September 1993 a report from Hong Kong named a new rival to the Game Boy. The Mega Duck, sold in Brazil as the Cougar Boy, matched Nintendo’s 160 by 144 pixels. To tell the machines apart, try counting the contacts on a cartridge. A Game Boy game has 32, a Mega Duck game 36 and a Supervision game 40.
+**Evidence:** mega-duck:4 mega-duck:5 mega-duck:6 tour-14:3
 
-### 4. hartung — Ещё один карманный мир / Another pocket world
-Game Master от Hartung имела собственный небольшой каталог и встречалась под различными марками. Это ещё один пример попытки занять место на молодом рынке. Редкость сегодня затрудняет исследование, но не отменяет его.
-Hartung's Game Master had its own small catalogue and appeared under different brands. It was another attempt to find a place in a young market. Rarity makes research harder today, not less worthwhile.
+### 4. hartung — Что будет, если нажать B? / What happens if you press B?
+Слева в кладке щель, а фигура летит к ней не той стороной. В «Тетрисе» на Game Boy кнопка B повернёт фигуру на четверть оборота против часовой стрелки. Попробуйте проделать то же самое в Falling Block на Game Master, и фигура стремительно полетит вниз. Заглянем в испанскую инструкцию. Для поворота нужна кнопка A.
+There’s a gap on the left and a piece coming down at the wrong angle. In Tetris on Game Boy, B turns the piece a quarter turn anticlockwise. Try that in Falling Block on the Game Master and you’ll send it straight down at speed. The Spanish leaflet has the answer. Use A to turn.
+**Evidence:** tour-14:4 hartung:5
 
-### 5. gameking — Эстетика крайнего упрощения / The aesthetics of extreme simplicity
-GameKing появилась уже в другом десятилетии, но сохранила простую монохромную графику и сменные игры. Её экран заставлял авторов обозначать действие несколькими крупными формами. Это отдельный язык, а не просто уменьшенный Game Boy.
-GameKing appeared in a later decade but retained simple monochrome graphics and interchangeable games. Its screen encouraged authors to convey action in a few large shapes. This is a distinct visual language, not merely a smaller Game Boy.
+### 5. gameking — Место для лабиринта / Room for a maze
+В августе 2004 года в Британии уже можно было заказать GameKing. На экранчике всего 48 на 32 точки. Если сложить все точки с пятнадцати таких экранов, получится ровно столько, сколько на одном Game Boy. Во встроенной игре Miner хватило места для лабиринта и таймера справа. Пока тикают секунды, нужно найти тайный выход. Бонус позволяет ставить сразу две бомбы.
+By August 2004 British customers could order a GameKing. Add up the pixels on fifteen of its little 48 by 32 screens and you have enough for one original Game Boy. In Miner, a game built into the machine, there’s room for a maze and a timer on the right. Find the hidden exit. A bonus lets you plant two bombs at once.
 **Play:** compare a locally available GameKing title with a Gamate or Supervision game.
+**Evidence:** gameking:8 gameking:6 gameking:12 tour-14:3
 
-### 6. epoch — История началась раньше лидера / The story began before the leader
-Вернёмся к Epoch 1984 года. Идея портативки со сменными играми существовала задолго до знаменитого успеха Nintendo. Рынок всегда содержал больше вариантов, чем сохранилось в массовой памяти.
-Return to Epoch in 1984. The idea of a handheld with interchangeable games existed well before Nintendo's famous success. The market always contained more possibilities than popular memory retains.
+### 6. epoch — Кто успел раньше? / Who got there first?
+Посмотрите на доску для реверси в японской инструкции к Game Pocket Computer фирмы Epoch. Справа от клеток видны счёт обоих игроков и уровень компьютерного соперника. Уровней целых пять, да ещё можно взять ход обратно. Картридж с реверси был одним из четырёх, поступивших в продажу в сентябре 1984 года. Game Boy появился в японских магазинах 21 апреля 1989 года.
+Look at the Reversi board in the Japanese manual for Epoch’s Game Pocket Computer. Beside the grid there’s room for both scores and the level of your computer opponent. You can choose from five levels and even take back a move. This was one of four cartridges on sale in September 1984. Nintendo’s Game Boy reached Japanese shops on 21 April 1989.
 **Editorial note:** The playful title is not a claim that every listed machine directly competed with Game Boy at the same time.
+**Evidence:** epoch:2 epoch:1 tour-14:5
 
 ## 15 — Слишком много амбиций / Too much ambition
 **Route:** gamecom → gamecom → zodiac → gizmondo → gizmondo → n-gage
@@ -128,31 +134,37 @@ Nokia had picked Windows Phone as its main smartphone platform. Microsoft alread
 ## 17 — Свобода в кармане / Freedom in a pocket
 **Route:** gp32 → gp2x → wiz → caanoo → dingoo-a320 → zaurus
 
-### 1. gp32 — Программы на сменном носителе / Programs on removable storage
-GP32 интересна не только своими коммерческими играми. Карты памяти стали способом распространять независимые программы. Владельцы могли получить новые игры без ожидания очередного заводского картриджа.
-GP32 is interesting for more than its commercial games. Memory cards became a way to circulate independent software. Owners could discover new games without waiting for another factory-produced cartridge.
+### 1. gp32 — Поверните поле / Turn the board
+В GP32 использовали карты памяти SmartMedia. Зарегистрировав приставку, её владелец мог через Freelauncher запускать игры, сделанные любителями. Обратите внимание на подпись Thor под конкурсной работой 2007 года XUMP3D. На голубой кубик надо наступить один раз, а на синий дважды. Путь должен закончиться на сером. Не видно, как вернуться? Кнопка A или B повернёт поле. Запомните имя Thor.
+The GP32 took SmartMedia cards. Registered owners could use Freelauncher to play games other owners made. Look for the name Thor on a 2007 competition entry, XUMP3D. Step on a light blue cube once, a dark blue one twice. Plan to finish on grey. Can’t see the way back? Press A or B to turn the board. Remember that name, Thor.
+**Evidence:** gp32:2 gp32:10 tour-17:1
 
-### 2. gp2x — Linux как приглашение / Linux as an invitation
-GP2X использовала Linux и позволяла энтузиастам создавать собственное программное обеспечение. Документация, инструменты и обмен опытом стали частью её игровой культуры. Сообщество могло расширять возможности устройства самостоятельно.
-GP2X used Linux and enabled enthusiasts to create their own software. Documentation, tools and shared experience became part of its game culture. A community could extend the device itself.
+### 2. gp2x — Ещё одна версия Xump / Another take on Xump
+На GP2X, приставке под Linux с картой SD, у этой головоломки другая история. Thor сделал трёхмерный вариант Xump, которую в 2005 году выпустила Psilocybin Development. Команда Retroguru тоже написала Xump заново, со своей музыкой, графикой и уровнями. В описании Xump – The Final Run указано 48 уровней. Есть и намёк на секрет. Поищите 32 спрятанных классических уровня.
+On the GP2X, a Linux handheld with an SD card, the same puzzle took a different path. Thor had made a 3D version of Xump, a 2005 game from Psilocybin Development. The group Retroguru rewrote it too, adding new music, graphics and levels. For Xump – The Final Run the team lists 48 levels and hints at a secret. There are 32 classic levels to find.
 **Play:** an authorized GP2X homebrew build such as Xump.
+**Evidence:** gp2x:1 caanoo:9
 
-### 3. wiz — Портировать, а не просто копировать / Porting rather than copying
-С переходом к Wiz менялись аппаратные возможности и программное окружение. У многих проектов появлялись отдельные сборки. Открытый исходный код помогал переносу, но не делал разные машины одинаковыми.
-The move to Wiz changed hardware capabilities and software environments. Many projects gained separate builds. Open source helped portability but did not make different machines identical.
+### 3. wiz — Знакомая подпись / The name in the credits
+Заглянем в историю выпусков The Final Run и прочтём её с конца. До версии 1.00 была 0.90 для конкурса программистов tUM 2013. Поначалу опробовать игру могли только владельцы Wiz. В списке авторов Retroguru за версию для Wiz отвечает Родольф Буаксель. Переходим по ссылке к его собственным проектам и видим XUMP3D для GP32. Буаксель, один из основателей Retroguru, и есть Thor.
+Read the release notes for The Final Run backwards. Before version 1.00 came 0.90, made for the tUM 2013 programming contest. At first only Wiz owners got a public version. Retroguru credits Rodolphe Boixel for the Wiz edition. Follow the link to his own projects and there’s XUMP3D for the GP32. Boixel, a co-founder of Retroguru, is Thor.
+**Evidence:** caanoo:9 tour-17:2 tour-17:3
 
-### 4. caanoo — Новое поколение, прежние авторы / A new generation, familiar authors
-Caanoo унаследовала часть сообщества открытых игровых портативок. Авторы могли возвращаться к старым идеям, перерабатывая их для нового устройства. Сравнение портов показывает изменения не хуже таблицы технических характеристик.
-Caanoo inherited part of the open handheld community. Authors could return to earlier ideas and adapt them for a new device. Comparing ports reveals changes as clearly as a specification table.
+### 4. caanoo — Остановитесь на мине / Stop on a mine
+Попробуйте остановить маленького робота на мине. Если чуть задержаться, он её обезвредит. Как это получается на первой GP2X с цифровым джойстиком на восемь направлений? А с аналоговым джойстиком Caanoo? У этих двух версий один и тот же номер 1.00. Обе подготовил Скотт Смит под именем Pickle.
+Try to bring the little robot to a stop on a mine. Wait just a moment to disarm it. How does that feel with the eight-way digital stick on the original GP2X? And with the analogue stick on the Caanoo? The two separate versions both carry the number 1.00. Both are the work of Scott Smith, known as Pickle.
 **Play:** compare authorized versions of the same homebrew project on GP2X and Caanoo where available.
+**Evidence:** gp2x:7 caanoo:7 caanoo:9
 
-### 5. dingoo-a320 — Свобода бывает разной / Freedom comes in different forms
-У Dingoo A320 существовали родная программная среда и сторонние Linux-проекты. Это важное различие: свобода установки дополнительного окружения не означает, что все родные игры написаны для Linux.
-Dingoo A320 had both a native software environment and third-party Linux projects. This distinction matters: the freedom to install another environment does not mean that all original games were written for Linux.
+### 5. dingoo-a320 — Для какой Dingoo? / Which Dingoo?
+В штатном меню Dingoo A320 для программ с расширением .app был пункт 3D Game. Приглядитесь к подписи на версии Xump, которую подготовил Артур Роек. Там стоит OpenDingux. Это другая система на той же приставке. Она основана на Linux. Судя по инструкции, роботом здесь управляют крестовиной. В версии 1.01 даже поправили небольшую ошибку в таблице рекордов.
+The Dingoo A320’s own menu had an entry called 3D Game for programs with names ending in .app. Look closely at the label on Artur Rojek’s edition of Xump. It says OpenDingux. This one was for an alternative Linux system on the same handheld. Its instructions put movement on the D-pad. Version 1.01 even fixed a small error in the high scores.
+**Evidence:** dingoo-a320:5 dingoo-a320:13 caanoo:9
 
-### 6. zaurus — Когда КПК и портативка пересекаются / Where PDAs and handhelds meet
-Linux-КПК Sharp Zaurus предназначался прежде всего для работы, но также привлекал любителей самостоятельного софта. Открытые портативные системы объединяет не одинаковое железо, а возможность участия владельца в жизни устройства.
-The Linux-based Sharp Zaurus PDA was primarily a productivity device but also attracted independent software enthusiasts. What connects open handheld systems is not identical hardware, but the owner's ability to participate in the device's life.
+### 6. zaurus — Канун Нового года у программиста / A programmer’s New Year’s Eve
+Пора оставить Xump и проследить за работой ещё одного программиста. На карманном компьютере Sharp Zaurus SL-C700 под Linux программа ONScripter читала сценарии игр для движка NScripter. Играть можно было пером и кнопками. Порой компьютер переставал откликаться. В дневнике программиста за 2 января 2003 года читаем, чем закончился год. 31 декабря автор исправил библиотеку SDL, и неполадка наконец исчезла.
+Let’s leave Xump here and follow one more programmer. On Sharp’s Zaurus SL-C700, a pocket computer running Linux, ONScripter could read scripts written for games using NScripter. You could play with the pen and buttons. Sometimes the machine stopped responding. The programmer’s diary for 2 January 2003 tells how the year ended. On New Year’s Eve a change to the SDL library finally fixed the problem.
+**Evidence:** zaurus:8 zaurus:9
 
 ## 18 — Не только музыка / More than music
 **Route:** zune → zune → zune → wp7 → iphone-os → playdate

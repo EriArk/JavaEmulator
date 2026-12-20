@@ -1252,7 +1252,7 @@
       "group": "02-geography",
       "title": {
         "ru": "Карманный мир Китая",
-        "en": "China's pocket worlds"
+        "en": "China’s pocket worlds"
       },
       "manuscript": "archive/guided-tours/manuscript/02-geography.md",
       "stops": [
@@ -1263,16 +1263,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Магазин внутри недорогого телефона",
-              "narration": "Sky-Mobi развивала мобильный сервис с приложениями формата MRP для массовых аппаратов. В результате телефон с простым внешним видом мог обладать собственным каталогом развлечений, почти незаметным за пределами китайского рынка."
+              "title": "За столом трое",
+              "narration": "Кто с вами играет? В Китае на недорогих телефонах с играми в формате MRP магазин Maopao мог подсказать, какими приложениями пользуются ваши друзья. В 2011 году компания Sky-mobi, хозяйка магазина, назвала в числе популярных одиночных игр Happy Dou Di Zhu. Любопытный выбор. Ведь в доудичжу обычно играют втроём, двое против «помещика»."
             },
             "en": {
-              "title": "A shop inside an affordable phone",
-              "narration": "Sky-Mobi developed a mobile service with MRP applications for mass-market handsets. A simple-looking telephone could therefore contain its own entertainment catalogue, largely unfamiliar outside the Chinese market."
+              "title": "A table for three",
+              "narration": "Who’s playing with you? On inexpensive Chinese phones with MRP games, a shop called Maopao could tell you which apps your friends used. In 2011 the company behind it, Sky-mobi, listed Happy Dou Di Zhu among its most popular games for one. Curious choice for a card game usually played by three people, two against the landlord."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mrp:1",
+            "mrp:2",
+            "tour-09:1"
+          ]
         },
         {
           "id": "09-02",
@@ -1282,16 +1287,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Формат как историческая загадка",
-              "narration": "SnowFish и Coolbar оставили отдельные следы в архивах программ и документации. Их нельзя объединять лишь потому, что обе среды малоизвестны. Каждую игру важно связывать с исходным форматом и подтверждённым аппаратом."
+              "title": "Подглядеть чужие карты",
+              "narration": "На сохранившемся кадре игры для SnowFish идут торги за роль «помещика». Ставить одно, два, три очка или пасовать? А если в сети не набралось троих? В 2010 году компания Coolbar, у которой была своя платформа с файлами CBE, предложила посадить на свободное место компьютер. В проекте ему даже разрешалось заглядывать в чужие карты."
             },
             "en": {
-              "title": "A format as a historical puzzle",
-              "narration": "SnowFish and Coolbar left distinct traces in software archives and documentation. They should not be merged merely because both are obscure. Each game needs a connection to its original format and a confirmed device."
+              "title": "A peek at your hand",
+              "narration": "A preserved screen from a SnowFish game shows the bids to become the landlord. Choose one, two, three or pass. What if too few people are online? In 2010 Coolbar, the company behind a different platform with CBE files, proposed letting the computer fill an empty seat. The proposal even allowed it to peek at the other hands."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "snowfish:1",
+            "coolbar:6",
+            "coolbar:4"
+          ]
         },
         {
           "id": "09-03",
@@ -1300,18 +1310,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Урок превращается в игру",
-              "narration": "Электронные словари BBK создавались прежде всего для учёбы. Но программируемая среда и экран позволяли использовать их по-другому. Для владельца словарь мог оказаться самым доступным игровым устройством."
+              "title": "Программист в игре",
+              "narration": "В Китае за новыми играми для электронных словарей ходили с одноклассниками. В магазинах возле школы выстраивались очереди. В «Фумо цзи» на словаре BBK можно было встретить одного из авторов, Тунсяочуна. Отдадите ему карточку с насекомым, и ваш герой Лю Цинфэн выучит заклинание. Оставите карточку себе? Тогда за все деньги до последней монеты можно купить роскошное одеяние."
             },
             "en": {
-              "title": "A lesson turns into a game",
-              "narration": "BBK electronic dictionaries were designed primarily for study. Yet a programmable environment and display allowed other uses. For an owner, the dictionary could become the most accessible gaming device."
+              "title": "A programmer in the game",
+              "narration": "In China, classmates queued together at shops near school to download games to their electronic dictionaries. In Fu Mo Ji on a BBK you could meet one of the authors, Tongxiaochong. Give him the insect card and your hero Liu Qingfeng learns a spell. Keep it and you can trade every last coin for a splendid robe."
             }
           },
           "playPromptEditorial": [
             "inspect a local BBK game or its catalogue entry; compare menus with an ordinary handheld."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "bbk:1",
+            "bbk:5"
+          ]
         },
         {
           "id": "09-04",
@@ -1320,18 +1334,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Приключения под крышкой словаря",
-              "narration": "У Wenquxing сформировался собственный игровой мир, включая RPG. Golden Heroes показывает, что неожиданный корпус вовсе не означает примитивный сюжет. Здесь история программ так же важна, как история самого устройства."
+              "title": "Герой с вашим именем",
+              "narration": "Владелец словаря Wenquxing NC1020 под псевдонимом MrFang дал герою золотого издания «Инсюн таньшо» своё настоящее имя. Он осваивал боевые искусства и открывал новые земли. В 2013 году сразу узнал на экране городок Пинъань. Словарь он купил ещё в 2001-м. Мог провести за игрой целую ночь, а защитную плёнку с экрана так и не снял."
             },
             "en": {
-              "title": "Adventures under a dictionary's lid",
-              "narration": "Wenquxing developed a gaming world of its own, including RPGs. Golden Heroes shows that an unexpected case does not imply a primitive story. Software history matters just as much as the device's history."
+              "title": "A hero with your name",
+              "narration": "The owner of a Wenquxing NC1020 who wrote as MrFang gave the hero of Golden Heroes his real name. He explored new maps and practised martial arts. One place he still recognised in 2013 was the town of Ping’an. He’d bought the dictionary in 2001. Even after playing all night, he’d never peeled the protective film off the screen."
             }
           },
           "playPromptEditorial": [
             "Golden Heroes on the matching Wenquxing platform, if imported."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "wqx:2"
+          ]
         },
         {
           "id": "09-05",
@@ -1340,16 +1357,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Мультимедиа и игры на одной карте",
-              "narration": "Dingoo A320 предлагала игры, воспроизведение медиа и запуск дополнительных программ. Любители заинтересовались и собственными играми, и эмуляторами. В музее мы отдельно ценим её родную программную библиотеку."
+              "title": "В доме кто-то есть",
+              "narration": "В игре 7 Days Salvation для плеера Dingoo A320 писатель заперт в собственном особняке. Куда все подевались? Время от времени выясняется, что в доме есть ещё кто-то. И этот кто-то гонится за вами. В обзоре этой версии на французском сайте SoloGamerTest советуют спрятаться, даже если вы уже раздобыли катану."
             },
             "en": {
-              "title": "Multimedia and games on one card",
-              "narration": "Dingoo A320 offered games, media playback and additional software. Enthusiasts took an interest in native games and emulators alike. In this museum we also value its original software library on its own terms."
+              "title": "Someone else in the house",
+              "narration": "On the Dingoo A320 media player, the writer in 7 Days Salvation finds himself locked inside his own mansion. Where has everyone gone? Be careful what you wish for. Every so often someone comes after him. A French review of this edition offered a word of advice. Even if you’ve got hold of a katana, hide."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "dingoo-a320:8",
+            "dingoo-a320:3"
+          ]
         },
         {
           "id": "09-06",
@@ -1359,17 +1380,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Похожие корпуса, разные миры",
-              "narration": "Gemei A330 и устройства семейства SPMP8000 напоминают, как трудно судить о совместимости по фотографии. Небольшая портативка может скрывать совсем другую архитектуру и формат игр. Именно эти различия делают исследование интересным."
+              "title": "Место для друга",
+              "narration": "Пора позвать друга. С двумя беспроводными Gemei A330 можно было устроить поединок в файтинге. Один игрок создавал партию, другой находил её через поиск. Приставки связывались напрямую по радио. А в случае с Letcool N350JP хватало одной приставки. В коробке лежали кабель для телевизора и два проводных геймпада."
             },
             "en": {
-              "title": "Similar cases, different worlds",
-              "narration": "Gemei A330 and devices of the SPMP8000 family remind us how difficult it is to judge compatibility from a photograph. A small handheld may hide an entirely different architecture and game format. Those differences make the research interesting."
+              "title": "A seat for a friend",
+              "narration": "This time bring a friend. With two wireless Gemei A330s you could play a fighting game together, one person hosting and the other searching for the match. The handhelds spoke directly by radio. With the Letcool N350JP one machine was enough. Its box held a cable to connect it to a television and two wired controllers."
             }
           },
           "playPromptEditorial": [],
           "editorialNotes": [
             "**Editorial correction:** GVM/GNEX belongs in the Korean route, not a Chinese runtime list."
+          ],
+          "citations": [
+            "gemei-a330:1",
+            "gemei-a330:3",
+            "spmp8000:1",
+            "spmp8000:2"
           ]
         }
       ]
@@ -1950,8 +1977,8 @@
       "id": "tour-14",
       "group": "03-alternative-futures",
       "title": {
-        "ru": "Убийцы Game Boy",
-        "en": "The challengers to Game Boy"
+        "ru": "Кто мог потеснить Game Boy?",
+        "en": "Could it beat the Game Boy?"
       },
       "manuscript": "archive/guided-tours/manuscript/03-alternative-futures.md",
       "stops": [
@@ -1962,16 +1989,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "У каждого своя библиотека",
-              "narration": "В начале 1990-х Gamate пыталась занять место рядом с популярными картриджными портативками. Она имела собственные игры и экран. Даже внешнее сходство не избавляло покупателя от риска выбрать небольшой каталог."
+              "title": "На десять фунтов дешевле",
+              "narration": "В 1991 году в Британии Gamate стоила на десять фунтов дешевле Game Boy. Во Франции обе консоли испытал для журнала Tilt Ален Юиг-Лакур. У Gamate оказался чуть крупнее экран, зато динамик обозревателю больше понравился у Game Boy. Решающим стал выбор игр. Что могла Gamate предложить в ответ на Марио, Castlevania и Бэтмена?"
             },
             "en": {
-              "title": "A library of its own",
-              "narration": "In the early 1990s, Gamate sought a place among popular cartridge handhelds. It had its own games and display. Even visual resemblance could not spare buyers the risk of choosing a small catalogue."
+              "title": "Ten pounds cheaper",
+              "narration": "In Britain in 1991 a Gamate cost ten pounds less than a Game Boy. In France, Alain Huyghues-Lacour compared the two for Tilt. He gave the Gamate a slight edge on screen size and preferred the Game Boy’s speaker. The games settled it for him. Where was the Gamate’s answer to Mario, Castlevania or Batman?"
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gamate:1",
+            "tour-14:1"
+          ]
         },
         {
           "id": "14-02",
@@ -1980,18 +2011,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Знакомая форма, иная цена",
-              "narration": "Supervision предложила доступную альтернативу со сменными картриджами. Производитель экспериментировал и с конструкцией корпуса. Оригинальная идея могла сосуществовать с заметными компромиссами экрана и игрового ассортимента."
+              "title": "Ещё шестнадцать строк",
+              "narration": "Взгляните на строчку под логотипом Supervision в итальянской рекламе Watary. Там обещают maxi schermo, большой экран. По горизонтали уместилось 160 точек, ровно столько же, сколько у Game Boy. Теперь посчитаем по вертикали. У Nintendo 144 строки, а у Supervision целых 160. Благодаря этим шестнадцати добавочным строкам картинка стала квадратной."
             },
             "en": {
-              "title": "A familiar form, a different price",
-              "narration": "Supervision offered an affordable alternative with interchangeable cartridges. Its manufacturer also experimented with case design. An original idea could coexist with visible trade-offs in display quality and game selection."
+              "title": "Sixteen extra rows",
+              "narration": "Look just below the Supervision logo in Watary’s Italian ad. The selling point is a maxi schermo, a big screen. Count the dots across and you get 160, exactly as many as on the Game Boy. Now count down. The Supervision has 160 rows to Nintendo’s 144. Those sixteen extra rows make the picture square."
             }
           },
           "playPromptEditorial": [
             "an authentic Supervision cartridge game."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-14:2",
+            "supervision:2",
+            "tour-14:3"
+          ]
         },
         {
           "id": "14-03",
@@ -2000,16 +2036,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Устройство с двумя именами",
-              "narration": "Mega Duck, известная также как Cougar Boy, показывает роль регионального брендинга. Похожая система могла продаваться под другим именем. Сохранение игр требует учитывать аппаратное семейство, а не просто надпись на коробке."
+              "title": "Три разных картриджа",
+              "narration": "В сентябре 1993 года из Гонконга пришла весть о новом сопернике Game Boy. У Mega Duck, которую в Бразилии продавали под именем Cougar Boy, на экране те же 160 на 144 точки, что и у Nintendo. А как различить игры этих консолей? Посчитайте контакты на картридже. У Game Boy их 32, у Mega Duck 36, у Supervision 40."
             },
             "en": {
-              "title": "A device with two names",
-              "narration": "Mega Duck, also known as Cougar Boy, illustrates the role of regional branding. A related system could be sold under another name. Game preservation needs to account for hardware families rather than just words on boxes."
+              "title": "Three kinds of cartridge",
+              "narration": "In September 1993 a report from Hong Kong named a new rival to the Game Boy. The Mega Duck, sold in Brazil as the Cougar Boy, matched Nintendo’s 160 by 144 pixels. To tell the machines apart, try counting the contacts on a cartridge. A Game Boy game has 32, a Mega Duck game 36 and a Supervision game 40."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "mega-duck:4",
+            "mega-duck:5",
+            "mega-duck:6",
+            "tour-14:3"
+          ]
         },
         {
           "id": "14-04",
@@ -2018,16 +2060,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Ещё один карманный мир",
-              "narration": "Game Master от Hartung имела собственный небольшой каталог и встречалась под различными марками. Это ещё один пример попытки занять место на молодом рынке. Редкость сегодня затрудняет исследование, но не отменяет его."
+              "title": "Что будет, если нажать B?",
+              "narration": "Слева в кладке щель, а фигура летит к ней не той стороной. В «Тетрисе» на Game Boy кнопка B повернёт фигуру на четверть оборота против часовой стрелки. Попробуйте проделать то же самое в Falling Block на Game Master, и фигура стремительно полетит вниз. Заглянем в испанскую инструкцию. Для поворота нужна кнопка A."
             },
             "en": {
-              "title": "Another pocket world",
-              "narration": "Hartung's Game Master had its own small catalogue and appeared under different brands. It was another attempt to find a place in a young market. Rarity makes research harder today, not less worthwhile."
+              "title": "What happens if you press B?",
+              "narration": "There’s a gap on the left and a piece coming down at the wrong angle. In Tetris on Game Boy, B turns the piece a quarter turn anticlockwise. Try that in Falling Block on the Game Master and you’ll send it straight down at speed. The Spanish leaflet has the answer. Use A to turn."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "tour-14:4",
+            "hartung:5"
+          ]
         },
         {
           "id": "14-05",
@@ -2036,18 +2082,24 @@
           ],
           "copy": {
             "ru": {
-              "title": "Эстетика крайнего упрощения",
-              "narration": "GameKing появилась уже в другом десятилетии, но сохранила простую монохромную графику и сменные игры. Её экран заставлял авторов обозначать действие несколькими крупными формами. Это отдельный язык, а не просто уменьшенный Game Boy."
+              "title": "Место для лабиринта",
+              "narration": "В августе 2004 года в Британии уже можно было заказать GameKing. На экранчике всего 48 на 32 точки. Если сложить все точки с пятнадцати таких экранов, получится ровно столько, сколько на одном Game Boy. Во встроенной игре Miner хватило места для лабиринта и таймера справа. Пока тикают секунды, нужно найти тайный выход. Бонус позволяет ставить сразу две бомбы."
             },
             "en": {
-              "title": "The aesthetics of extreme simplicity",
-              "narration": "GameKing appeared in a later decade but retained simple monochrome graphics and interchangeable games. Its screen encouraged authors to convey action in a few large shapes. This is a distinct visual language, not merely a smaller Game Boy."
+              "title": "Room for a maze",
+              "narration": "By August 2004 British customers could order a GameKing. Add up the pixels on fifteen of its little 48 by 32 screens and you have enough for one original Game Boy. In Miner, a game built into the machine, there’s room for a maze and a timer on the right. Find the hidden exit. A bonus lets you plant two bombs at once."
             }
           },
           "playPromptEditorial": [
             "compare a locally available GameKing title with a Gamate or Supervision game."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gameking:8",
+            "gameking:6",
+            "gameking:12",
+            "tour-14:3"
+          ]
         },
         {
           "id": "14-06",
@@ -2056,17 +2108,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "История началась раньше лидера",
-              "narration": "Вернёмся к Epoch 1984 года. Идея портативки со сменными играми существовала задолго до знаменитого успеха Nintendo. Рынок всегда содержал больше вариантов, чем сохранилось в массовой памяти."
+              "title": "Кто успел раньше?",
+              "narration": "Посмотрите на доску для реверси в японской инструкции к Game Pocket Computer фирмы Epoch. Справа от клеток видны счёт обоих игроков и уровень компьютерного соперника. Уровней целых пять, да ещё можно взять ход обратно. Картридж с реверси был одним из четырёх, поступивших в продажу в сентябре 1984 года. Game Boy появился в японских магазинах 21 апреля 1989 года."
             },
             "en": {
-              "title": "The story began before the leader",
-              "narration": "Return to Epoch in 1984. The idea of a handheld with interchangeable games existed well before Nintendo's famous success. The market always contained more possibilities than popular memory retains."
+              "title": "Who got there first?",
+              "narration": "Look at the Reversi board in the Japanese manual for Epoch’s Game Pocket Computer. Beside the grid there’s room for both scores and the level of your computer opponent. You can choose from five levels and even take back a move. This was one of four cartridges on sale in September 1984. Nintendo’s Game Boy reached Japanese shops on 21 April 1989."
             }
           },
           "playPromptEditorial": [],
           "editorialNotes": [
             "**Editorial note:** The playful title is not a claim that every listed machine directly competed with Game Boy at the same time."
+          ],
+          "citations": [
+            "epoch:2",
+            "epoch:1",
+            "tour-14:5"
           ]
         }
       ]
@@ -2364,16 +2421,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Программы на сменном носителе",
-              "narration": "GP32 интересна не только своими коммерческими играми. Карты памяти стали способом распространять независимые программы. Владельцы могли получить новые игры без ожидания очередного заводского картриджа."
+              "title": "Поверните поле",
+              "narration": "В GP32 использовали карты памяти SmartMedia. Зарегистрировав приставку, её владелец мог через Freelauncher запускать игры, сделанные любителями. Обратите внимание на подпись Thor под конкурсной работой 2007 года XUMP3D. На голубой кубик надо наступить один раз, а на синий дважды. Путь должен закончиться на сером. Не видно, как вернуться? Кнопка A или B повернёт поле. Запомните имя Thor."
             },
             "en": {
-              "title": "Programs on removable storage",
-              "narration": "GP32 is interesting for more than its commercial games. Memory cards became a way to circulate independent software. Owners could discover new games without waiting for another factory-produced cartridge."
+              "title": "Turn the board",
+              "narration": "The GP32 took SmartMedia cards. Registered owners could use Freelauncher to play games other owners made. Look for the name Thor on a 2007 competition entry, XUMP3D. Step on a light blue cube once, a dark blue one twice. Plan to finish on grey. Can’t see the way back? Press A or B to turn the board. Remember that name, Thor."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gp32:2",
+            "gp32:10",
+            "tour-17:1"
+          ]
         },
         {
           "id": "17-02",
@@ -2382,18 +2444,22 @@
           ],
           "copy": {
             "ru": {
-              "title": "Linux как приглашение",
-              "narration": "GP2X использовала Linux и позволяла энтузиастам создавать собственное программное обеспечение. Документация, инструменты и обмен опытом стали частью её игровой культуры. Сообщество могло расширять возможности устройства самостоятельно."
+              "title": "Ещё одна версия Xump",
+              "narration": "На GP2X, приставке под Linux с картой SD, у этой головоломки другая история. Thor сделал трёхмерный вариант Xump, которую в 2005 году выпустила Psilocybin Development. Команда Retroguru тоже написала Xump заново, со своей музыкой, графикой и уровнями. В описании Xump – The Final Run указано 48 уровней. Есть и намёк на секрет. Поищите 32 спрятанных классических уровня."
             },
             "en": {
-              "title": "Linux as an invitation",
-              "narration": "GP2X used Linux and enabled enthusiasts to create their own software. Documentation, tools and shared experience became part of its game culture. A community could extend the device itself."
+              "title": "Another take on Xump",
+              "narration": "On the GP2X, a Linux handheld with an SD card, the same puzzle took a different path. Thor had made a 3D version of Xump, a 2005 game from Psilocybin Development. The group Retroguru rewrote it too, adding new music, graphics and levels. For Xump – The Final Run the team lists 48 levels and hints at a secret. There are 32 classic levels to find."
             }
           },
           "playPromptEditorial": [
             "an authorized GP2X homebrew build such as Xump."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gp2x:1",
+            "caanoo:9"
+          ]
         },
         {
           "id": "17-03",
@@ -2402,16 +2468,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Портировать, а не просто копировать",
-              "narration": "С переходом к Wiz менялись аппаратные возможности и программное окружение. У многих проектов появлялись отдельные сборки. Открытый исходный код помогал переносу, но не делал разные машины одинаковыми."
+              "title": "Знакомая подпись",
+              "narration": "Заглянем в историю выпусков The Final Run и прочтём её с конца. До версии 1.00 была 0.90 для конкурса программистов tUM 2013. Поначалу опробовать игру могли только владельцы Wiz. В списке авторов Retroguru за версию для Wiz отвечает Родольф Буаксель. Переходим по ссылке к его собственным проектам и видим XUMP3D для GP32. Буаксель, один из основателей Retroguru, и есть Thor."
             },
             "en": {
-              "title": "Porting rather than copying",
-              "narration": "The move to Wiz changed hardware capabilities and software environments. Many projects gained separate builds. Open source helped portability but did not make different machines identical."
+              "title": "The name in the credits",
+              "narration": "Read the release notes for The Final Run backwards. Before version 1.00 came 0.90, made for the tUM 2013 programming contest. At first only Wiz owners got a public version. Retroguru credits Rodolphe Boixel for the Wiz edition. Follow the link to his own projects and there’s XUMP3D for the GP32. Boixel, a co-founder of Retroguru, is Thor."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "caanoo:9",
+            "tour-17:2",
+            "tour-17:3"
+          ]
         },
         {
           "id": "17-04",
@@ -2420,18 +2491,23 @@
           ],
           "copy": {
             "ru": {
-              "title": "Новое поколение, прежние авторы",
-              "narration": "Caanoo унаследовала часть сообщества открытых игровых портативок. Авторы могли возвращаться к старым идеям, перерабатывая их для нового устройства. Сравнение портов показывает изменения не хуже таблицы технических характеристик."
+              "title": "Остановитесь на мине",
+              "narration": "Попробуйте остановить маленького робота на мине. Если чуть задержаться, он её обезвредит. Как это получается на первой GP2X с цифровым джойстиком на восемь направлений? А с аналоговым джойстиком Caanoo? У этих двух версий один и тот же номер 1.00. Обе подготовил Скотт Смит под именем Pickle."
             },
             "en": {
-              "title": "A new generation, familiar authors",
-              "narration": "Caanoo inherited part of the open handheld community. Authors could return to earlier ideas and adapt them for a new device. Comparing ports reveals changes as clearly as a specification table."
+              "title": "Stop on a mine",
+              "narration": "Try to bring the little robot to a stop on a mine. Wait just a moment to disarm it. How does that feel with the eight-way digital stick on the original GP2X? And with the analogue stick on the Caanoo? The two separate versions both carry the number 1.00. Both are the work of Scott Smith, known as Pickle."
             }
           },
           "playPromptEditorial": [
             "compare authorized versions of the same homebrew project on GP2X and Caanoo where available."
           ],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "gp2x:7",
+            "caanoo:7",
+            "caanoo:9"
+          ]
         },
         {
           "id": "17-05",
@@ -2440,16 +2516,21 @@
           ],
           "copy": {
             "ru": {
-              "title": "Свобода бывает разной",
-              "narration": "У Dingoo A320 существовали родная программная среда и сторонние Linux-проекты. Это важное различие: свобода установки дополнительного окружения не означает, что все родные игры написаны для Linux."
+              "title": "Для какой Dingoo?",
+              "narration": "В штатном меню Dingoo A320 для программ с расширением .app был пункт 3D Game. Приглядитесь к подписи на версии Xump, которую подготовил Артур Роек. Там стоит OpenDingux. Это другая система на той же приставке. Она основана на Linux. Судя по инструкции, роботом здесь управляют крестовиной. В версии 1.01 даже поправили небольшую ошибку в таблице рекордов."
             },
             "en": {
-              "title": "Freedom comes in different forms",
-              "narration": "Dingoo A320 had both a native software environment and third-party Linux projects. This distinction matters: the freedom to install another environment does not mean that all original games were written for Linux."
+              "title": "Which Dingoo?",
+              "narration": "The Dingoo A320’s own menu had an entry called 3D Game for programs with names ending in .app. Look closely at the label on Artur Rojek’s edition of Xump. It says OpenDingux. This one was for an alternative Linux system on the same handheld. Its instructions put movement on the D-pad. Version 1.01 even fixed a small error in the high scores."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "dingoo-a320:5",
+            "dingoo-a320:13",
+            "caanoo:9"
+          ]
         },
         {
           "id": "17-06",
@@ -2458,16 +2539,20 @@
           ],
           "copy": {
             "ru": {
-              "title": "Когда КПК и портативка пересекаются",
-              "narration": "Linux-КПК Sharp Zaurus предназначался прежде всего для работы, но также привлекал любителей самостоятельного софта. Открытые портативные системы объединяет не одинаковое железо, а возможность участия владельца в жизни устройства."
+              "title": "Канун Нового года у программиста",
+              "narration": "Пора оставить Xump и проследить за работой ещё одного программиста. На карманном компьютере Sharp Zaurus SL-C700 под Linux программа ONScripter читала сценарии игр для движка NScripter. Играть можно было пером и кнопками. Порой компьютер переставал откликаться. В дневнике программиста за 2 января 2003 года читаем, чем закончился год. 31 декабря автор исправил библиотеку SDL, и неполадка наконец исчезла."
             },
             "en": {
-              "title": "Where PDAs and handhelds meet",
-              "narration": "The Linux-based Sharp Zaurus PDA was primarily a productivity device but also attracted independent software enthusiasts. What connects open handheld systems is not identical hardware, but the owner's ability to participate in the device's life."
+              "title": "A programmer’s New Year’s Eve",
+              "narration": "Let’s leave Xump here and follow one more programmer. On Sharp’s Zaurus SL-C700, a pocket computer running Linux, ONScripter could read scripts written for games using NScripter. You could play with the pen and buttons. Sometimes the machine stopped responding. The programmer’s diary for 2 January 2003 tells how the year ended. On New Year’s Eve a change to the SDL library finally fixed the problem."
             }
           },
           "playPromptEditorial": [],
-          "editorialNotes": []
+          "editorialNotes": [],
+          "citations": [
+            "zaurus:8",
+            "zaurus:9"
+          ]
         }
       ]
     },

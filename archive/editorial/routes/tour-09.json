@@ -1,0 +1,91 @@
+{
+  "id": "tour-09",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "09-01": {
+      "sources": [
+        "mrp:1",
+        "mrp:2",
+        "tour-09:1"
+      ],
+      "supports": "Sky-mobi’s 2011 report, Item 4 including Cross-selling and Single-Player Games. Friend notifications and English catalogue title Happy Dou Di Zhu. MiniJ and MRP on inexpensive phones. Pagat supplies the traditional three-person rule only."
+    },
+    "09-02": {
+      "sources": [
+        "snowfish:1",
+        "coolbar:6",
+        "coolbar:4"
+      ],
+      "supports": "SnowFishEmu’s row 73 and its linked 欢天喜地斗地主 screen at 68d2b926 show the four bid choices. Separately Coolbar’s CBE platform and Guo’s CN101901304A proposal for a computer stand-in that could know other hands. No attribution of the patent method to a released game."
+    },
+    "09-03": {
+      "sources": [
+        "bbk:1",
+        "bbk:5"
+      ],
+      "supports": "Schoolchildren queueing near school in L4ughing’s opening, and the authors of Fu Mo Ji. The Gcores account describes Liu Qingfeng’s two choices when talking to Tongxiaochong, card for spell or all the money for clothing."
+    },
+    "09-04": {
+      "sources": [
+        "wqx:2"
+      ],
+      "supports": "MrFang’s personal account of naming his Golden Heroes character, Ping’an, exploring, martial arts and the film still on the NC1020 screen in October 2013. Purchase date and condition are his own recollection."
+    },
+    "09-05": {
+      "sources": [
+        "dingoo-a320:8",
+        "dingoo-a320:3"
+      ],
+      "supports": "The A320 edition is listed as 七夜 in the Chinese market report. In the French review of 7 Days Salvation, the writer, empty mansion, pursuit and need to hide despite having a katana. No story details carried over from the phone edition."
+    },
+    "09-06": {
+      "sources": [
+        "gemei-a330:1",
+        "gemei-a330:3",
+        "spmp8000:1",
+        "spmp8000:2"
+      ],
+      "supports": "Local 2.4 GHz play between two wireless Gemei A330 units in a fighting game. Separate Letcool N350JP setup with TV cable and two gamepads. No claim of interchangeable software or universal multiplayer."
+    }
+  },
+  "thread": "Retain China's pocket worlds. Follow a search for company from the puzzle of a three-player card game for one, through characters on two school dictionaries and a solitary writer on a media player to a friend holding a second controller. Keep the two phone platforms distinct and the two handheld setups separate.",
+  "limits": [
+    "Describes the common three-player rules, not every local variant or a full test of either digital edition. The bidding screen itself was checked in the linked SnowFishEmu project."
+  ],
+  "references": [
+    {
+      "url": "https://www.pagat.com/climbing/doudizhu.html",
+      "type": "secondary",
+      "language": "en",
+      "date": "2026-12-08",
+      "by": "John McLeod / Pagat",
+      "title": "Dou Dizhu (斗地主)",
+      "locator": "Introduction, Players, Cards and Deal and Auction, three-player game",
+      "supports": "Three participants, 17 cards each plus three in the middle, bids of one, two or three for the role of landlord playing against the other two. Date is last update, not game origin.",
+      "topics": {
+        "en": "Three hands and a landlord",
+        "ru": "Трое за столом в доудичжу",
+        "es": "El terrateniente y sus dos rivales",
+        "pt-BR": "O fazendeiro e seus dois adversários",
+        "fr": "Le propriétaire et ses deux adversaires",
+        "de": "Der Grundherr und seine beiden Gegner",
+        "ja": "3人で遊ぶ闘地主のルール",
+        "zh-CN": "三人斗地主的发牌和叫分",
+        "ar": "قواعد اللعب بثلاثة في دو دي جو",
+        "he": "כללי דו דיז׳ו לשלושה שחקנים"
+      }
+    }
+  ]
+}

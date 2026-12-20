@@ -1,0 +1,182 @@
+{
+  "id": "tour-14",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "stops": {
+    "14-01": {
+      "sources": [
+        "gamate:1",
+        "tour-14:1"
+      ],
+      "supports": "British price difference from CRASH 85. The comparative verdict and title examples are those of Alain Huyghues-Lacour in Tilt 88, pp. 39–40."
+    },
+    "14-02": {
+      "sources": [
+        "tour-14:2",
+        "supervision:2",
+        "tour-14:3"
+      ],
+      "supports": "Watary Italia ad 1, Electronic Gaming Monthly 41 letter reply on 160 × 160, Nintendo on 160 × 144. Sixteen is the difference in rows. No conversion to physical size."
+    },
+    "14-03": {
+      "sources": [
+        "mega-duck:4",
+        "mega-duck:5",
+        "mega-duck:6",
+        "tour-14:3"
+      ],
+      "supports": "Telecompaper expressly mentions a Game Boy rival. Museo del Videojuego covers the Brazilian name and resolution. De Chantal §1.0 lists all three contact counts. No cross-compatibility claim."
+    },
+    "14-04": {
+      "sources": [
+        "tour-14:4",
+        "hartung:5"
+      ],
+      "supports": "A hypothetical move contrasts the Game Boy Tetris B rotation with Falling Block fast descent. The Spanish leaflet specifies 90 degrees on A without giving a direction."
+    },
+    "14-05": {
+      "sources": [
+        "gameking:8",
+        "gameking:6",
+        "gameking:12",
+        "tour-14:3"
+      ],
+      "supports": "GBAX 21 August offer and GM-218 display. 48 × 32 × 15 = 160 × 144. The review of Miner describes the timer on the right, hidden exit and single upgrade. No comparison of physical sizes."
+    },
+    "14-06": {
+      "sources": [
+        "epoch:2",
+        "epoch:1",
+        "tour-14:5"
+      ],
+      "supports": "Epoch manual PDF sheet 10, number 4, board, scores, five opponent levels and undo. September launch based on Epoch’s answer reported by the museum. Nintendo’s Japanese date comes from the reference section of its DS release."
+    }
+  },
+  "thread": "The Game Boy as a familiar yardstick. Follow a contemporary test, the screen, the cartridges and the same button in two games. Finish with two handhelds outside the early 1990s race, turning the original title into a question.",
+  "limits": [
+    "The review of one defective Gamate card cannot establish the failure rate. No TV connection or display dimensions are inferred from the Italian advertisement. Pixel ratios compare the total number of picture elements without inferring the physical size of any screen. The comparison with Game Boy extends beyond its direct competitors in the early 1990s. The British GameKing offer establishes availability rather than the date of first manufacture."
+  ],
+  "references": [
+    {
+      "url": "https://amigaland.com/dataz/press_magazine/tilt/PDF_TXT/TILT_Numero_088_mar_1991.pdf#page=37",
+      "type": "contemporary review",
+      "language": "fr",
+      "date": "1991-03",
+      "by": "Alain Huyghues-Lacour / Tilt 88",
+      "title": "Le Gamate sur les traces du Game Boy",
+      "locator": "Tilt Journal, pp. 39–40, especially L’anti-Game Boy ? on p. 40, PDF sheets 37–38",
+      "supports": "Slightly larger Gamate screen, preference for Game Boy speaker and selection of games, one failed card during the test.",
+      "topics": {
+        "en": "Tilt compares the two handhelds",
+        "ru": "Сравнение двух консолей в Tilt",
+        "es": "La comparativa de Tilt",
+        "pt-BR": "A comparação da revista Tilt",
+        "fr": "Les deux consoles au banc d’essai de Tilt",
+        "de": "Zwei Handhelds im Vergleich bei Tilt",
+        "ja": "『Tilt』の携帯機比較",
+        "zh-CN": "《Tilt》对比两款掌机",
+        "ar": "مقارنة الجهازين في مجلة Tilt",
+        "he": "השוואת המכשירים בכתב העת Tilt"
+      }
+    },
+    {
+      "url": "https://www.diskman.com/presents/supervision/scans/Supervision_advertisements_-_Watary_Italia.pdf",
+      "type": "primary",
+      "language": "it",
+      "date": null,
+      "by": "Watary Italia / Brandon Cobb",
+      "title": "Supervision. Il videogioco portatile con maxi schermo",
+      "locator": "First advertisement, line below logo and picture of console",
+      "supports": "Italian campaign sells the size of the screen, pictured on the model with a flexible joint.",
+      "topics": {
+        "en": "The big screen in Italian ads",
+        "ru": "Большой экран в итальянской рекламе",
+        "es": "La pantalla grande en la publicidad italiana",
+        "pt-BR": "A tela grande nos anúncios italianos",
+        "fr": "Le grand écran dans la publicité italienne",
+        "de": "Der große Bildschirm in der italienischen Werbung",
+        "ja": "イタリアの広告がうたう大画面",
+        "zh-CN": "意大利广告中的大屏幕",
+        "ar": "الشاشة الكبيرة في الإعلان الإيطالي",
+        "he": "המסך הגדול בפרסומת האיטלקית"
+      }
+    },
+    {
+      "url": "https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Game-Boy/Game-Boy-627031.html",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Nintendo UK",
+      "title": "Game Boy",
+      "locator": "Specifications, Screen",
+      "supports": "160 × 144 pixels on the original Game Boy.",
+      "topics": {
+        "en": "The original Game Boy screen",
+        "ru": "Экран первого Game Boy",
+        "es": "La pantalla de la primera Game Boy",
+        "pt-BR": "A tela do primeiro Game Boy",
+        "fr": "L’écran de la première Game Boy",
+        "de": "Das Display des ersten Game Boy",
+        "ja": "初代ゲームボーイの画面",
+        "zh-CN": "初代 Game Boy 的屏幕",
+        "ar": "شاشة أول جهاز Game Boy",
+        "he": "המסך של ה־Game Boy הראשון"
+      }
+    },
+    {
+      "url": "https://www.digitpress.com/library/manuals/gameboy/tetris%20(uk).pdf#page=3",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Nintendo / Digital Press",
+      "title": "Tetris. Instruction Booklet",
+      "locator": "Game Boy booklet DMG-TR-UKV.4, printed p. 4, Using the Controls, PDF sheet 3",
+      "supports": "A and B turn a piece through 90 degrees in opposite directions. Down makes it fall faster.",
+      "topics": {
+        "en": "Rotating pieces in Tetris",
+        "ru": "Поворот фигур в Tetris",
+        "es": "Giros de las piezas de Tetris",
+        "pt-BR": "Rotação das peças em Tetris",
+        "fr": "La rotation des pièces dans Tetris",
+        "de": "Steine drehen in Tetris",
+        "ja": "『テトリス』の回転操作",
+        "zh-CN": "《俄罗斯方块》的旋转操作",
+        "ar": "تدوير القطع في Tetris",
+        "he": "סיבוב החלקים בטטריס"
+      }
+    },
+    {
+      "url": "https://www.nintendo.co.jp/corporate/release/2009/090311.html",
+      "type": "primary",
+      "language": "ja",
+      "date": "2009-03-11",
+      "by": "任天堂株式会社",
+      "title": "ニンテンドーDSシリーズ１億台販売",
+      "locator": "［ご参考］, paragraph one on the Game Boy",
+      "supports": "Japanese release of Game Boy on 21 April 1989.",
+      "topics": {
+        "en": "Game Boy’s Japanese debut",
+        "ru": "День выхода Game Boy в Японии",
+        "es": "El estreno de Game Boy en Japón",
+        "pt-BR": "O lançamento do Game Boy no Japão",
+        "fr": "La sortie de la Game Boy au Japon",
+        "de": "Marktstart des Game Boy in Japan",
+        "ja": "ゲームボーイの国内発売日",
+        "zh-CN": "Game Boy 在日本的发售日",
+        "ar": "إطلاق Game Boy في اليابان",
+        "he": "השקת ה־Game Boy ביפן"
+      }
+    }
+  ]
+}
