@@ -225,3 +225,7 @@ Read fourteen more exhibits across the ten editions. The BBK panel now labels th
 ## 2026-12-20 · 13:17 UTC · Opening the installed edition without a second download
 
 The compiler now compares the exact individual export bytes with the APK reading index. Signed catalogue matches use the packaged text. If a replacement is pending, the reader keeps the last good copy. The Playdate note and the full bibliography have separate link rows. Eight compiler tests and two coverage tests passed. New emulator cases for the upgrade and the two links await the next private build.
+
+## 2026-12-20 · 13:23 UTC · What did a download count?
+
+Revisited fifteen histories in ten languages. Sky-mobi counted requests to download or access a feature. The two fiscal 2011 rows disagree by 0.8 million. Both support the article’s rounded lower bound. Other checks separate the two-minute demos on a Wave, the original and updated Pong speeds and the US and European launch from the second Japanese Tamagotchi. Added the 5c264492 emulator results.

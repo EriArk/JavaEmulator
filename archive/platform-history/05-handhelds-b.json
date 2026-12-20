@@ -2916,7 +2916,7 @@
         "en": [
           "Epoch confirms date and price",
           "Buttons and reply postcard",
-          "An earlier catalogue date",
+          "A catalogue listing 1985",
           "A boxed unit in Akihabara",
           "The five cartridges",
           "Refuelling in Astro Bomber",
@@ -3000,7 +3000,7 @@
           "Gerät mit Schachtel in Akihabara",
           "Die fünf Spielmodule",
           "Auftanken in Astro Bomber",
-          "Monster treten zurück",
+          "Monster kicken Blöcke zurück",
           "Erinnerungen eines Programmierers",
           "Programmierung in Assembler",
           "Zwei Modulschachteln",
@@ -3902,7 +3902,7 @@
               "heading": "Un rival que juega por ti",
               "paragraphs": [
                 "En el Connect Four del programador Robert Hoffberg, la rueda permite elegir una columna. Pulsa DROP y caerá la ficha. ¿Te está ganando la máquina? Pulsa COMP para cambiar de bando y obligarla a jugar desde tu posición.",
-                "En Cosmic Hunter, de 1981, Hoffberg te puso al mando de un cuadrado parpadeante. Podías disparar a una criatura a exactamente dos casillas de distancia, en horizontal o en vertical. Si te acercabas una casilla más, podía atacarte incluso en diagonal. Al capturarla, uno de los obstáculos cobraba vida y ocupaba su lugar."
+                "En Cosmic Hunter, de 1981, Hoffberg te puso al mando de un cuadrado parpadeante. Podías disparar a la criatura cuando estaba justo a dos casillas de distancia, en horizontal o en vertical. Si te acercabas una casilla más, podía atacarte incluso en diagonal. Al capturarla, uno de los obstáculos cobraba vida y ocupaba su lugar."
               ]
             },
             "pt-BR": {
@@ -3957,14 +3957,14 @@
             "en": {
               "heading": "The paddle stops shaking",
               "paragraphs": [
-                "The booklet warned that leaving the game switched on could permanently damage the display. As the machines aged, collectors found screens so dark they couldn’t play. In 2018 a member of the AtariAge forum began taking orders for replacement panels.",
+                "The booklet warned that leaving the game switched on for too long could permanently damage the display. As the machines aged, collectors found screens so dark they couldn’t play. In 2018 a member of the AtariAge forum began taking orders for replacement panels.",
                 "In 2021 a player called Deteacher described hours spent trying to get a picture with a new screen. A repairer found a faulty display chip and replaced it. He also took apart, cleaned and lubricated the control behind the knob. The paddle barely jittered anymore."
               ]
             },
             "ru": {
               "heading": "Ракетка перестаёт дрожать",
               "paragraphs": [
-                "Инструкция предупреждала, что надолго оставленная включённой игра может безвозвратно испортить дисплей. С годами коллекционерам попадались аппараты с настолько потемневшим экраном, что играть было невозможно. В 2018 году участник форума AtariAge начал собирать заказы на новые экраны.",
+                "Инструкция предупреждала, что если надолго оставить игру включённой, экран можно испортить навсегда. С годами коллекционерам попадались аппараты с настолько потемневшим экраном, что играть было невозможно. В 2018 году участник форума AtariAge начал собирать заказы на новые экраны.",
                 "В 2021 году игрок под именем Deteacher рассказал, как часами пытался добиться изображения после замены экрана. Мастер нашёл и заменил неисправную микросхему дисплея. Заодно разобрал, почистил и смазал регулятор под ручкой. Ракетка на экране почти перестала дрожать."
               ]
             },
@@ -4042,35 +4042,35 @@
       "copy": {
         "en": {
           "headline": "How many games make 96?",
-          "article": "A Russian second-hand shop photographed this Brick Game with the power on. The score is still zero. Speed is set to 6, level to 3. A straight piece four squares long waits in the little box marked NEXT. A second close-up shows the sticker below the yellow buttons. It promises 96 games. How many ways can you play on a screen ten squares wide?"
+          "article": "A Russian second-hand shop photographed this Brick Game with the power on. The score is still zero. Speed is set to 6, level to 3. A straight piece four squares long waits in the little box marked NEXT. A second close-up shows the lettering below the yellow buttons. It promises 96 games. How many ways can you play on a screen ten squares wide?"
         },
         "ru": {
           "headline": "Как насчитать 96 игр",
-          "article": "Для витрины российского магазина подержанной техники Brick Game сфотографировали включённым. Счёт пока нулевой, скорость шестая, уровень третий. В окошке NEXT ждёт своей очереди палочка из четырёх клеток. На соседнем снимке крупно видна наклейка под жёлтыми кнопками. Она обещает 96 игр. Во что можно сыграть на поле шириной в десять клеток?"
+          "article": "Для витрины российского магазина подержанной техники Brick Game сфотографировали включённым. Счёт пока нулевой, скорость шестая, уровень третий. В окошке NEXT ждёт своей очереди палочка из четырёх клеток. На соседнем снимке крупно видна надпись под жёлтыми кнопками. Она обещает 96 игр. Во что можно сыграть на поле шириной в десять клеток?"
         },
         "es": {
-          "headline": "¿Cuántos juegos caben en 96?",
-          "article": "Una tienda rusa de segunda mano fotografió esta Brick Game encendida. El marcador sigue a cero, con la velocidad en 6 y el nivel en 3. En la casilla NEXT espera una barra de cuatro cuadrados. En otra foto se lee la pegatina que hay debajo de los botones amarillos. Promete 96 juegos. ¿A cuántas cosas se puede jugar en una pantalla de diez casillas de ancho?"
+          "headline": "¿Cómo se llega a 96 juegos?",
+          "article": "Una tienda rusa de segunda mano fotografió esta Brick Game encendida. El marcador sigue a cero, con la velocidad en 6 y el nivel en 3. En la casilla NEXT espera una barra de cuatro cuadrados. En otra foto se lee la inscripción que hay debajo de los botones amarillos. Promete 96 juegos. ¿A cuántas cosas se puede jugar en una pantalla de diez casillas de ancho?"
         },
         "pt-BR": {
           "headline": "Como chegar a 96 jogos?",
-          "article": "Uma loja russa de usados fotografou este Brick Game ligado. O placar ainda está zerado, a velocidade em 6 e o nível em 3. Uma barra de quatro quadradinhos espera a vez no quadro NEXT. Outra foto mostra de perto o adesivo embaixo dos botões amarelos. A promessa é de 96 jogos. O que dá para jogar numa tela de dez quadradinhos de largura?"
+          "article": "Uma loja russa de usados fotografou este Brick Game ligado. O placar ainda está zerado, a velocidade em 6 e o nível em 3. Uma barra de quatro quadradinhos espera a vez no quadro NEXT. Outra foto mostra de perto a inscrição embaixo dos botões amarelos. A promessa é de 96 jogos. O que dá para jogar numa tela de dez quadradinhos de largura?"
         },
         "fr": {
           "headline": "Comment arriver à 96 jeux ?",
-          "article": "Un magasin d’occasion russe a photographié cette Brick Game en marche. Le compteur est encore à zéro, la vitesse réglée sur 6 et le niveau sur 3. Une barre de quatre carrés attend son tour dans la case NEXT. Un autre gros plan montre l’autocollant sous les boutons jaunes. Il promet 96 jeux. À quoi peut-on jouer sur un écran de dix cases de large ?"
+          "article": "Un magasin d’occasion russe a photographié cette Brick Game en marche. Le compteur est encore à zéro, la vitesse réglée sur 6 et le niveau sur 3. Une barre de quatre carrés attend son tour dans la case NEXT. Un autre gros plan montre l’inscription sous les boutons jaunes. Elle promet 96 jeux. À quoi peut-on jouer sur un écran de dix cases de large ?"
         },
         "de": {
           "headline": "Wie kommt man auf 96 Spiele?",
-          "article": "Ein russischer Gebrauchtwarenladen hat dieses Brick Game eingeschaltet fotografiert. Der Punktestand ist noch null, das Tempo steht auf 6, die Spielstufe auf 3. Im Kästchen NEXT wartet ein Stab aus vier Quadraten auf seinen Einsatz. Eine zweite Nahaufnahme zeigt den Aufkleber unter den gelben Tasten. Er verspricht 96 Spiele. Was lässt sich auf einem Feld von zehn Kästchen Breite alles spielen?"
+          "article": "Ein russischer Gebrauchtwarenladen hat dieses Brick Game eingeschaltet fotografiert. Der Punktestand ist noch null, das Tempo steht auf 6, die Spielstufe auf 3. Im Kästchen NEXT wartet ein Stab aus vier Quadraten auf seinen Einsatz. Eine zweite Nahaufnahme zeigt die Aufschrift unter den gelben Tasten. Sie verspricht 96 Spiele. Was lässt sich auf einem Feld von zehn Kästchen Breite alles spielen?"
         },
         "ja": {
           "headline": "どう数えたら96本？",
-          "article": "ロシアの中古品店が、電源を入れたまま撮影した「Brick Game」。得点はまだゼロで、スピードは6、レベルは3。「NEXT」の枠には正方形を縦に四つ並べた棒が出番を待っている。もう一枚の写真は黄色いボタンの下のシールを大写しにしている。うたい文句は「96 IN 1」。横10マスの画面で、いったい何通りの遊びができるのだろう。"
+          "article": "ロシアの中古品店が、電源を入れたまま撮影した「Brick Game」。得点はまだゼロで、スピードは6、レベルは3。「NEXT」の枠には正方形を縦に四つ並べた棒が出番を待っている。もう一枚の写真は黄色いボタンの下の文字を大写しにしている。うたい文句は「96 IN 1」。横10マスの画面で、いったい何通りの遊びができるのだろう。"
         },
         "zh-CN": {
           "headline": "96种游戏是怎么算出来的？",
-          "article": "俄罗斯一家二手商店给这台 Brick Game 拍照时，机器正开着。得分还是零，速度调到6，等级调到3。标有 NEXT 的小框里，四个方格竖着排成一根长条，正等着上场。另一张照片拍的是黄色按键下的贴纸，上面写着“96合1”。屏幕只有十格宽，能玩出多少花样？"
+          "article": "俄罗斯一家二手商店给这台 Brick Game 拍照时，机器正开着。得分还是零，速度调到6，等级调到3。标有 NEXT 的小框里，四个方格竖着排成一根长条，正等着上场。另一张照片中，黄色按键下方写着“96合1”。屏幕只有十格宽，能玩出多少花样？"
         }
       },
       "sourceLabels": [
@@ -4090,7 +4090,7 @@
         "en": [
           "A used Mark II",
           "Speed 6, level 3",
-          "Sticker and model number",
+          "Lettering and model number",
           "MAME’s model record",
           "Early E-Star models",
           "Haywood counts the modes",
@@ -4103,7 +4103,7 @@
         "ru": [
           "Подержанная Mark II",
           "Скорость 6, уровень 3",
-          "Наклейка и номер модели",
+          "Надпись и номер модели",
           "Описание модели в MAME",
           "Первые модели E-Star",
           "Как Хейвуд считал режимы",
@@ -4116,7 +4116,7 @@
         "es": [
           "Una Mark II de segunda mano",
           "Velocidad 6, nivel 3",
-          "Pegatina y modelo",
+          "Inscripción y modelo",
           "Ficha de MAME",
           "Primeras E-Star",
           "El recuento de Haywood",
@@ -4129,7 +4129,7 @@
         "pt-BR": [
           "Um Mark II usado",
           "Velocidade 6, nível 3",
-          "Adesivo e modelo",
+          "Inscrição e modelo",
           "Ficha no MAME",
           "Primeiros modelos da E-Star",
           "A contagem de Haywood",
@@ -4142,7 +4142,7 @@
         "fr": [
           "Une Mark II d’occasion",
           "Vitesse 6, niveau 3",
-          "Autocollant et référence",
+          "Inscription et référence",
           "La fiche de MAME",
           "Les premières E-Star",
           "Le décompte de Haywood",
@@ -4155,7 +4155,7 @@
         "de": [
           "Ein gebrauchtes Mark II",
           "Tempo 6, Stufe 3",
-          "Aufkleber und Modellnummer",
+          "Aufschrift und Modellnummer",
           "Modelleintrag in MAME",
           "Frühe E-Star-Geräte",
           "Haywood zählt die Spielarten",
@@ -4168,7 +4168,7 @@
         "ja": [
           "中古のMark II",
           "スピード6、レベル3",
-          "シールと型番",
+          "文字と型番",
           "MAMEの機種情報",
           "初期のE-Star製品",
           "ヘイウッドが数えたモード",
@@ -4181,7 +4181,7 @@
         "zh-CN": [
           "二手的 Mark II",
           "速度6，等级3",
-          "贴纸与型号",
+          "机身文字与型号",
           "MAME 的机型记录",
           "E-Star 的早期机型",
           "海伍德数游戏模式",
@@ -4227,28 +4227,28 @@
               "heading": "A second job for each button",
               "paragraphs": [
                 "Look for the smiling face over the characters 机之宝. The small print along the bottom identifies this particular model from Taiwan’s E-Star as the E-23 Plus Mark II.",
-                "Read the second word on each button and the controls make sense before the game even starts. LEFT sets the level, RIGHT the speed and DOWN the mode. Once you’re playing you can steer a snake with those same keys. Two AA batteries power all 200 squares and the little indicators alongside."
+                "Read the second line of each direction button’s label and the controls make sense before the game even starts. LEFT sets the level, RIGHT the speed and DOWN the mode. Once you’re playing you can steer a snake with those same keys. Two AA batteries power all 200 squares and the little indicators alongside."
               ]
             },
             "ru": {
               "heading": "По две работы на кнопку",
               "paragraphs": [
                 "Под улыбающейся рожицей напечатаны иероглифы 机之宝. В самом низу мелким шрифтом набрано название этой модели тайваньской фирмы E-Star. Перед нами E-23 Plus Mark II.",
-                "Если прочесть нижние подписи к кнопкам, станет ясно, что с ними делать ещё до начала партии. Левой выбирают уровень, правой скорость, нижней режим игры. А потом теми же кнопками можно вести змейку. Двух батареек АА хватает на все 200 клеток и рядок индикаторов справа."
+                "Если прочесть нижние подписи к кнопкам, станет ясно, что с ними делать ещё до начала партии. Левой выбирают уровень, правой — скорость, нижней — режим игры. А потом теми же кнопками можно вести змейку. Двух батареек АА хватает на все 200 клеток и рядок индикаторов справа."
               ]
             },
             "es": {
               "heading": "Dos funciones por botón",
               "paragraphs": [
                 "Busca la cara sonriente sobre los caracteres 机之宝. En la parte inferior, en letra pequeña, figura el modelo de la firma taiwanesa E-Star que tenemos delante, la E-23 Plus Mark II.",
-                "La segunda palabra de cada botón indica para qué sirve antes de empezar la partida. Con el izquierdo se elige el nivel, con el derecho la velocidad y con el de abajo el modo de juego. Después, con esos mismos botones puedes guiar a una serpiente. Dos pilas AA alimentan las 200 casillas y los indicadores laterales."
+                "La segunda línea bajo cada botón de dirección indica para qué sirve antes de empezar la partida. Con el izquierdo se elige el nivel, con el derecho la velocidad y con el de abajo el modo de juego. Después, con esos mismos botones puedes guiar a una serpiente. Dos pilas AA alimentan las 200 casillas y los indicadores laterales."
               ]
             },
             "pt-BR": {
               "heading": "Cada botão tem duas funções",
               "paragraphs": [
                 "Procure o rosto sorridente acima dos caracteres 机之宝. As letras miúdas na parte de baixo identificam o modelo da fabricante taiwanesa E-Star, o E-23 Plus Mark II.",
-                "A segunda palavra de cada botão indica o que ele faz antes da partida. O da esquerda escolhe o nível, o da direita a velocidade e o de baixo o modo de jogo. Depois dá para controlar uma cobrinha com os mesmos botões. Duas pilhas AA alimentam os 200 quadradinhos e os indicadores do lado."
+                "A segunda linha sob cada botão de direção indica o que ele faz antes da partida. O da esquerda escolhe o nível, o da direita a velocidade e o de baixo o modo de jogo. Depois dá para controlar uma cobrinha com os mesmos botões. Duas pilhas AA alimentam os 200 quadradinhos e os indicadores do lado."
               ]
             },
             "fr": {
@@ -4385,7 +4385,7 @@
             "pt-BR": {
               "heading": "Mil pesetas em Barcelona",
               "paragraphs": [
-                "Humbert Sanz i Vaqué conta que comprou outro portátil da E-Star em 1995, numa barraca do mercado Encants Vells, em Barcelona. Por mil pesetas levou um E33 Super com apenas dois jogos, Brick Game e Brick Game Plus. Foi o único console que comprou em quase dez anos. Jogou à vontade.",
+                "Humbert Sanz i Vaqué conta que comprou outro portátil da E-Star em 1995, numa barraca do mercado Encants Vells, em Barcelona. Por mil pesetas levou um E33 Super com apenas dois jogos, Brick Game e Brick Game Plus. Foi o único console que comprou em quase dez anos. Jogou muito.",
                 "Em 2010 ele pagou dois euros por um E9999 Super numa loja chinesa de Roquetes, na província de Tarragona. A inscrição na carcaça prometia 9.999 jogos. Sanz listou nove, entre eles uma batalha de tanques, um jogo de memória e o próprio Brick Game, com 19 variações."
               ]
             },
@@ -4848,7 +4848,7 @@
               "heading": "O relógio que ficou no nome",
               "paragraphs": [
                 "Um dos primeiros desenhos mostra uma pulseira rosa e um ovo que se abre e revela um relógio. O nome junta tamago, ovo em japonês, e watch, relógio em inglês. Akihiro Yokoi, da WiZ, e Aki Maita, da Bandai, ajudaram a transformar a ideia num bichinho de levar para todo lado.",
-                "Maita cuidava dos números de vendas. Na hora do chá, conversava com o chefe do departamento sobre o que estava entrando na moda. Em outubro de 1996 levou protótipos a Shibuya, em Tóquio. Cerca de 200 estudantes do ensino médio os experimentaram. O branco foi um dos favoritos. O brinquedo chegou às lojas com uma correntinha de bolinhas, ótima para pendurar na mochila."
+                "Maita cuidava dos números de vendas. Na hora do chá, conversava com o chefe do departamento sobre o que estava entrando na moda. Em outubro de 1996 levou protótipos a Shibuya, em Tóquio. Cerca de 200 alunas do ensino médio os experimentaram. O branco foi um dos favoritos. O brinquedo chegou às lojas com uma correntinha de bolinhas, ótima para pendurar na mochila."
               ]
             },
             "fr": {
@@ -4974,49 +4974,49 @@
               "heading": "Which way will it look?",
               "paragraphs": [
                 "Collectors call the first two versions P1 and P2. In the first, guess whether your pet will look left or right. Get three out of five right to fill a heart on its happiness gauge. In February 1997 Japan got Shinshu Hakken!! Tamagotchi. Now you had to guess whether a hidden number was higher or lower than the one on the screen.",
-                "Sales in the US and Europe began in May. Even lunch changed on the way across the Pacific. Japanese owners served rice in both versions. In the US the P1 ate bread and the P2 ate a hamburger."
+                "Tamagotchi went on sale in the US and Europe in May. Even lunch changed on the way across the Pacific. Japanese owners served rice in both versions. In the US the P1 ate bread and the P2 ate a hamburger."
               ]
             },
             "ru": {
               "heading": "Куда он посмотрит?",
               "paragraphs": [
                 "Первые две версии коллекционеры называют P1 и P2. В первой надо угадать, куда посмотрит питомец, влево или вправо. Три раза угадали из пяти, и на шкале настроения заполнилось сердечко. В феврале 1997 года в Японии вышла Shinshu Hakken!! Tamagotchi. Здесь уже нужно было решить, больше или меньше загаданное число того, что видно на экране.",
-                "В мае начались продажи в США и Европе. По пути через Тихий океан переменилось даже меню. В Японии в обеих версиях на обед подавали рис. В Америке питомец из P1 ел хлеб, а из P2 гамбургер."
+                "В мае тамагочи начали продавать в США и Европе. По пути через Тихий океан переменилось даже меню. В Японии в обеих версиях на обед подавали рис. В Америке питомец из P1 ел хлеб, а из P2 — гамбургер."
               ]
             },
             "es": {
               "heading": "¿Hacia dónde va a mirar?",
               "paragraphs": [
                 "Los coleccionistas llaman P1 y P2 a las dos primeras versiones. En la primera hay que adivinar si la mascota mirará a la izquierda o a la derecha. Tres aciertos de cinco llenan un corazón en el indicador de felicidad. En febrero de 1997 salió en Japón Shinshu Hakken!! Tamagotchi. Ahora había que adivinar si un número oculto era mayor o menor que el de la pantalla.",
-                "En mayo empezaron las ventas en Estados Unidos y Europa. Al cruzar el Pacífico cambió hasta la comida. En Japón ambas versiones comían arroz. En Estados Unidos el P1 comía pan y el P2, una hamburguesa."
+                "En mayo el Tamagotchi salió a la venta en Estados Unidos y Europa. Al cruzar el Pacífico cambió hasta la comida. En Japón ambas versiones comían arroz. En Estados Unidos el P1 comía pan y el P2, una hamburguesa."
               ]
             },
             "pt-BR": {
               "heading": "Para onde ele vai olhar?",
               "paragraphs": [
                 "Os colecionadores chamam as duas primeiras versões de P1 e P2. Na primeira, você tenta adivinhar se o bichinho vai olhar para a esquerda ou para a direita. Três acertos em cinco tentativas enchem um coração no indicador de felicidade. Em fevereiro de 1997 chegou ao Japão o Shinshu Hakken!! Tamagotchi. Agora era preciso adivinhar se um número escondido era maior ou menor que o da tela.",
-                "As vendas nos Estados Unidos e na Europa começaram em maio. Na travessia do Pacífico mudou até o almoço. No Japão as duas versões comiam arroz. Nos Estados Unidos o P1 comia pão e o P2, hambúrguer."
+                "O Tamagotchi chegou às lojas dos Estados Unidos e da Europa em maio. Na travessia do Pacífico mudou até o almoço. No Japão as duas versões comiam arroz. Nos Estados Unidos o P1 comia pão e o P2, hambúrguer."
               ]
             },
             "fr": {
               "heading": "De quel côté va-t-il regarder ?",
               "paragraphs": [
                 "Les collectionneurs appellent les deux premières versions P1 et P2. Dans la première, devinez si l’animal va regarder à gauche ou à droite. Trois bonnes réponses sur cinq remplissent un cœur sur la jauge de bonheur. En février 1997, Shinshu Hakken!! Tamagotchi est sorti au Japon. Il fallait désormais deviner si un chiffre caché était supérieur ou inférieur à celui qu’affichait l’écran.",
-                "La commercialisation aux États-Unis et en Europe a commencé en mai. Même le déjeuner a changé en traversant le Pacifique. Au Japon, les deux versions mangeaient du riz. Aux États-Unis, le P1 mangeait du pain et le P2 un hamburger."
+                "Le Tamagotchi est arrivé en mai aux États-Unis et en Europe. Même le déjeuner a changé en traversant le Pacifique. Au Japon, les deux versions mangeaient du riz. Aux États-Unis, le P1 mangeait du pain et le P2 un hamburger."
               ]
             },
             "de": {
               "heading": "Wohin schaut es gleich?",
               "paragraphs": [
-                "Sammler nennen die beiden ersten Fassungen P1 und P2. Beim ersten muss man erraten, ob das Tier gleich nach links oder rechts schaut. Drei Treffer in fünf Versuchen füllen ein Herz auf der Glücksanzeige. Im Februar 1997 erschien in Japan Shinshu Hakken!! Tamagotchi. Nun galt es zu raten, ob eine verdeckte Zahl größer oder kleiner war als die angezeigte.",
-                "Im Mai begann der Verkauf in den USA und Europa. Auf dem Weg über den Pazifik änderte sich sogar das Mittagessen. In Japan gab es bei beiden Fassungen Reis. In den USA bekam das P1 Brot und das P2 einen Hamburger."
+                "Sammler nennen die beiden ersten Fassungen P1 und P2. Bei der ersten muss man erraten, ob das Tier gleich nach links oder rechts schaut. Drei Treffer in fünf Versuchen füllen ein Herz auf der Glücksanzeige. Im Februar 1997 erschien in Japan Shinshu Hakken!! Tamagotchi. Nun galt es zu raten, ob eine verdeckte Zahl größer oder kleiner war als die angezeigte.",
+                "Im Mai kam das Tamagotchi in den USA und Europa auf den Markt. Auf dem Weg über den Pazifik änderte sich sogar das Mittagessen. In Japan gab es bei beiden Fassungen Reis. In den USA bekam das P1 Brot und das P2 einen Hamburger."
               ]
             },
             "ja": {
               "heading": "どっちを向くかな",
               "paragraphs": [
                 "コレクターは最初の2機種をP1、P2と呼ぶ。初代ではたまごっちが左右どちらを向くか当てる。5回のうち3回当たると、ごきげんのハートが一つ埋まる。1997年2月に日本で発売された「新種発見!!たまごっち」では、隠れた数字が画面の数字より大きいか小さいかを当てる。",
-                "5月には米国と欧州でも発売された。太平洋を渡ると食事まで変わった。日本ではどちらもごはんだが、米国ではP1はパン、P2はハンバーガーを食べた。"
+                "5月には米国と欧州でも「Tamagotchi」が発売された。太平洋を渡ると食事まで変わった。日本ではどちらもごはんだが、米国ではP1はパン、P2はハンバーガーを食べた。"
               ]
             },
             "zh-CN": {
@@ -5128,7 +5128,7 @@
               "heading": "Cuatro despedidas en un turno",
               "paragraphs": [
                 "En noviembre de 1997 Katherine Drake aceptó el reto de criar a doce a la vez. El dorado falló, pero consiguió poner a los otros once juntos en el escáner. Un mes después anotó en su diario cuatro pérdidas en una sola jornada de trabajo.",
-                "El 16 de diciembre a las 17:24 se interrumpió una partida con Mimitchi. Apareció fugazmente una calavera. Drake oyó un corazón, vio un huevo y luego una nave entre las estrellas. Su Mimitchi más longevo había llegado a marcar 24 en el contador de edad. Según la historia había vuelto a casa. Para Drake había muerto. Cerró la entrada para atender a una cría de la que esperaba que saliera otro Mimitchi."
+                "El 16 de diciembre a las 17:24 se interrumpió una partida con Mimitchi. Apareció fugazmente una calavera. Drake oyó latir un corazón, vio un huevo y luego una nave entre las estrellas. Su Mimitchi más longevo había llegado a marcar 24 en el contador de edad. Según la historia había vuelto a casa. Para Drake había muerto. Cerró la entrada para atender a una cría de la que esperaba que saliera otro Mimitchi."
               ]
             },
             "pt-BR": {
@@ -5148,7 +5148,7 @@
             "de": {
               "heading": "Vier Abschiede in einer Schicht",
               "paragraphs": [
-                "Im November 1997 ließ sich Katherine Drake auf eine Wette ein. Sie wollte zwölf Tiere gleichzeitig versorgen. Das goldene Gerät streikte, doch die anderen elf konnte sie einscannen. Einen Monat später verzeichnete sie in ihrem Tagebuch vier Verluste an einem einzigen Arbeitstag.",
+                "Im November 1997 nahm Katherine Drake eine Herausforderung an. Sie wollte zwölf Tiere gleichzeitig versorgen. Das goldene Gerät streikte, doch die anderen elf konnte sie einscannen. Einen Monat später verzeichnete sie in ihrem Tagebuch vier Verluste an einem einzigen Arbeitstag.",
                 "Am 16. Dezember um 17.24 Uhr brach eine Partie mit Mimitchi ab. Kurz blitzte ein Totenkopf auf. Drake hörte ein Herz schlagen, sah ein Ei und dann ein Raumschiff zwischen den Sternen. Die Altersanzeige ihres langlebigsten Mimitchi war auf 24 gestiegen. In der Geschichte war er heimgekehrt. Für Drake war er gestorben. Sie beendete ihren Eintrag, um ein frisch geschlüpftes Wesen zu versorgen. Sie hoffte auf einen neuen Mimitchi."
               ]
             },
@@ -5207,7 +5207,7 @@
         },
         "es": {
           "headline": "La campana muda de Mario",
-          "article": "Si suena la alarma en plena partida de Donkey Kong II, Mario golpea una campana con el martillo. No se oye nada. Deja la misma maquinita en modo reloj y la hará sonar durante un minuto aproximadamente. Este juego de bolsillo de Nintendo de 1983 tiene dos pantallas, cuatro candados y un reloj que sabe cuándo estás jugando."
+          "article": "Si llega la hora de la alarma en plena partida de Donkey Kong II, Mario golpea una campana con el martillo. No se oye nada. Deja la misma maquinita en modo reloj y la hará sonar durante un minuto aproximadamente. Este juego de bolsillo de Nintendo de 1983 tiene dos pantallas, cuatro candados y un reloj que sabe cuándo estás jugando."
         },
         "pt-BR": {
           "headline": "O sino mudo de Mario",
@@ -5532,21 +5532,21 @@
               "heading": "Three Kongs in British shops",
               "paragraphs": [
                 "Collectors date the Japanese release of Donkey Kong II, model JR-55, to 7 March 1983. Beware the family resemblance. A British W. H. Smith advert that May offered the single-screen Donkey Kong Junior for £16.95 and the folding Donkey Kong for £19.95.",
-                "In July, Computer Games Limited advertised Donkey Kong II in the music weekly Number One. Read along and the words turn into pictures. A black key and a white keyhole take the place of two nouns. This time Mario has chained up Donkey Kong, and his son has to free him."
+                "In July, Computer Games Limited advertised Donkey Kong II in the music weekly Number One. Read along and the words turn into pictures. A black key and a white keyhole take the place of two nouns. This time Mario has chained up Donkey Kong. Junior has to free his father."
               ]
             },
             "ru": {
               "heading": "Три Конга в британских магазинах",
               "paragraphs": [
-                "Японский выпуск Donkey Kong II, модели JR-55, коллекционеры датируют 7 марта 1983 года. Родственников легко перепутать. В майской рекламе британской сети W. H. Smith одноэкранная Donkey Kong Junior стоила 16,95 фунта, а раскладная Donkey Kong 19,95 фунта.",
-                "В июле фирма Computer Games Limited поместила рекламу Donkey Kong II в музыкальном еженедельнике Number One. По ходу чтения слова превращаются в картинки. Вместо двух существительных напечатаны чёрный ключик и белая замочная скважина. Теперь Марио заковал в цепи Донки Конга и на выручку отцу спешит сын."
+                "Японский выпуск Donkey Kong II, модели JR-55, коллекционеры датируют 7 марта 1983 года. Родственников легко перепутать. В майской рекламе британской сети W. H. Smith одноэкранная Donkey Kong Junior стоила 16,95 фунта, а раскладная Donkey Kong — 19,95 фунта.",
+                "В июле фирма Computer Games Limited поместила рекламу Donkey Kong II в музыкальном еженедельнике Number One. По ходу чтения слова превращаются в картинки. Вместо двух существительных напечатаны чёрный ключик и белая замочная скважина. Теперь Марио заковал в цепи Донки Конга, и на выручку отцу спешит Джуниор."
               ]
             },
             "es": {
               "heading": "Tres Kong en las tiendas británicas",
               "paragraphs": [
                 "Los coleccionistas fechan el lanzamiento japonés de Donkey Kong II, modelo JR-55, el 7 de marzo de 1983. Es fácil confundir a los parientes. Aquel mes de mayo, un anuncio británico de W. H. Smith ofrecía la Donkey Kong Junior de una pantalla por 16,95 libras y la Donkey Kong plegable por 19,95.",
-                "En julio, Computer Games Limited anunció Donkey Kong II en el semanario musical Number One. A medida que avanza la lectura, las palabras se convierten en dibujos. Una llave negra y un ojo de cerradura blanco sustituyen a dos sustantivos. Esta vez Mario ha encadenado a Donkey Kong y su hijo acude al rescate."
+                "En julio, Computer Games Limited anunció Donkey Kong II en el semanario musical Number One. A medida que avanza la lectura, las palabras se convierten en dibujos. Una llave negra y un ojo de cerradura blanco sustituyen a dos sustantivos. Esta vez Mario ha encadenado a Donkey Kong y Junior acude a rescatar a su padre."
               ]
             },
             "pt-BR": {
@@ -5560,14 +5560,14 @@
               "heading": "Trois Kong dans les magasins britanniques",
               "paragraphs": [
                 "Les collectionneurs datent la sortie japonaise de Donkey Kong II, modèle JR-55, du 7 mars 1983. Attention aux airs de famille. En mai une publicité britannique de W. H. Smith proposait le Donkey Kong Junior à écran unique pour 16,95 livres et le Donkey Kong pliable pour 19,95 livres.",
-                "En juillet, Computer Games Limited a fait paraître une publicité pour Donkey Kong II dans l’hebdomadaire musical Number One. Au fil de la lecture, les mots se changent en dessins. Une clé noire et un trou de serrure blanc remplacent deux noms. Cette fois, Mario a enchaîné Donkey Kong et son fils vole à son secours."
+                "En juillet, Computer Games Limited a fait paraître une publicité pour Donkey Kong II dans l’hebdomadaire musical Number One. Au fil de la lecture, les mots se changent en dessins. Une clé noire et un trou de serrure blanc remplacent deux noms. Cette fois, Mario a enchaîné Donkey Kong et Junior vole au secours de son père."
               ]
             },
             "de": {
               "heading": "Drei Kongs im britischen Handel",
               "paragraphs": [
                 "Sammler datieren den Verkaufsstart von Donkey Kong II, Modell JR-55, in Japan auf den 7. März 1983. Die Verwandtschaft ist leicht zu verwechseln. Im Mai bot W. H. Smith in einer britischen Anzeige Donkey Kong Junior mit einem Bildschirm für 16,95 Pfund an und das aufklappbare Donkey Kong für 19,95 Pfund.",
-                "Im Juli warb Computer Games Limited in der Musikwochenzeitung Number One für Donkey Kong II. Beim Lesen verwandeln sich Wörter in Bilder. Ein schwarzer Schlüssel und ein weißes Schlüsselloch stehen für zwei Substantive. Diesmal hat Mario Donkey Kong angekettet und sein Sohn eilt ihm zu Hilfe."
+                "Im Juli warb Computer Games Limited in der Musikwochenzeitung Number One für Donkey Kong II. Beim Lesen verwandeln sich Wörter in Bilder. Ein schwarzer Schlüssel und ein weißes Schlüsselloch stehen für zwei Substantive. Diesmal hat Mario Donkey Kong angekettet. Junior eilt seinem Vater zu Hilfe."
               ]
             },
             "ja": {
@@ -5630,7 +5630,7 @@
               "heading": "La clé passe devant",
               "paragraphs": [
                 "Appuyez en haut de la croix pour placer Junior au départ. Sautez pour lancer la clé sur une branche de l’écran supérieur. La clé a déjà franchi la charnière. Il vous reste à esquiver étincelles et mâchoires, à sauter pour saisir les lianes et à grimper.",
-                "En haut, sautez à nouveau pour envoyer la clé vers l’un des quatre cadenas. Agrippez une chaîne et grimpez en évitant les oiseaux. Ouvrez le cadenas puis refaites tout le trajet en sens inverse pour chercher la clé. En jeu A, la plupart des ennemis du haut disparaissent dès le premier cadenas ouvert. En jeu B, oiseaux et mâchoires continuent leur ronde."
+                "En haut, sautez à nouveau pour envoyer la clé vers l’un des quatre cadenas. Agrippez une chaîne et grimpez en évitant les oiseaux. Ouvrez le cadenas puis refaites tout le trajet en sens inverse pour chercher la clé. Dans le mode A, la plupart des ennemis du haut disparaissent dès le premier cadenas ouvert. Dans le mode B, oiseaux et mâchoires continuent leur ronde."
               ]
             },
             "de": {

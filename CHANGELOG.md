@@ -58,6 +58,12 @@ build the new text remained available after fetching the older note.
 The [45 game records](archive/editorial/games) document package and
 version checks ahead of the next signed update.
 
+At 5c264492 the private build passed eight API 30 emulator checks, including
+a packaged content match and a pending update. The tour 07 journey,
+two separate Playdate reference lists and return path passed in Russian
+on a narrow phone, Japanese on a square and German in landscape.
+These are test results for the new reader with catalogue 24.
+
 ## 2026-12-19 — Save controls from the editor
 
 **[1.0.0 RC 10](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.10) (build 353).** A game’s layout can be saved from its

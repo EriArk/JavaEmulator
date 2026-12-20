@@ -4670,7 +4670,7 @@
       "copy": {
         "en": {
           "headline": "Cricket in two icons",
-          "article": "In January 2015 Samsung brought the Z1 to India for 5,700 rupees. On the four-inch screen of this first Tizen phone to reach shops, there were two ways to follow cricket. FoneArena found both ESPN Cricinfo and a game simply listed as Cricket Game. A swipe up opened the apps. For more games there was a separate shop, the Tizen Store."
+          "article": "In January 2015 Samsung brought the Z1 to India for 5,700 rupees. On the four-inch screen of this first Tizen phone to reach shops, there were two ways to follow cricket. FoneArena found both ESPN Cricinfo and a game simply listed as Cricket Game. A swipe up revealed the list of apps. For more games there was a separate shop, the Tizen Store."
         },
         "ru": {
           "headline": "Два значка для крикета",
@@ -4690,7 +4690,7 @@
         },
         "pt-BR": {
           "headline": "Dois ícones para o críquete",
-          "article": "Em janeiro de 2015, a Samsung lançou o Z1 na Índia por 5.700 rúpias. Na tela de quatro polegadas do primeiro celular com Tizen a chegar às lojas, o críquete tinha dois ícones. O jornalista do FoneArena encontrou o serviço de notícias ESPN Cricinfo e um jogo que listou simplesmente como Cricket Game. Um deslize para cima abria os aplicativos. Para buscar mais jogos, havia uma loja própria, a Tizen Store."
+          "article": "Em janeiro de 2015, a Samsung lançou o Z1 na Índia por 5.700 rúpias. Na tela de quatro polegadas do primeiro celular com Tizen a chegar às lojas, o críquete tinha dois ícones. O jornalista do FoneArena encontrou o serviço de notícias ESPN Cricinfo e um jogo que listou simplesmente como Cricket Game. Deslizar o dedo para cima abria a lista de aplicativos. Para buscar mais jogos, havia uma loja própria, a Tizen Store."
         },
         "ja": {
           "headline": "クリケットのアイコンが二つ",
@@ -4744,7 +4744,7 @@
           "Earth Guard на двух экранах",
           "Способы писать приложения для Tizen",
           "Первая игра о головастиках",
-          "Марк Уайт о времени на игры",
+          "Как Марк Уайт находил время на разработку",
           "Две награды Tasty Tadpoles",
           "Заявленная ранее модель Samsung Z",
           "Местные языки и магазин",
@@ -4792,7 +4792,7 @@
           "Earth Guard sur deux écrans",
           "Développer pour Tizen",
           "Le jeu de têtards d’origine",
-          "Le temps de Mark White",
+          "Comment Mark White trouvait le temps de créer",
           "Deux prix pour Tasty Tadpoles",
           "Le Samsung Z annoncé avant le Z1",
           "Langues locales et boutique",
@@ -5041,7 +5041,7 @@
             "pt-BR": {
               "heading": "O celular que chegou às lojas",
               "paragraphs": [
-                "Em junho de 2014, a Samsung anunciou um celular de 4,8 polegadas chamado Z, com planos de começar as vendas pela Rússia. Aquele modelo nunca chegou ao mercado. O primeiro aparelho com Tizen que os clientes puderam comprar foi o Z1, menor. A Samsung o lançou em Nova Déli em 14 de janeiro de 2015.",
+                "Em junho de 2014, a Samsung anunciou um celular de 4,8 polegadas chamado Z, com planos de começar as vendas pela Rússia. Aquele modelo nunca chegou ao mercado. O primeiro celular com Tizen que os clientes puderam comprar foi o Z1, menor. A Samsung o lançou em Nova Déli em 14 de janeiro de 2015.",
                 "Para celebrar o lançamento, a Samsung prometeu repassar aos desenvolvedores, por um ano, toda a receita líquida da venda dos aplicativos e das compras feitas dentro deles. Ao visitar a loja em janeiro, o jornalista do Sammy Hub encontrou jogos da Gameloft, da EA e da 11 bit studios."
               ]
             },
@@ -5090,7 +5090,7 @@
             "en": {
               "heading": "What the shop supplied",
               "paragraphs": [
-                "The store could even deliver a version of WhatsApp made for Android. It needed a separate piece of software from OpenMobile called ACL. The reviewers could use it with selected store releases. Copying an arbitrary Android installation file onto the Z1 would not do the trick.",
+                "The store could even deliver a version of WhatsApp made for Android. It needed a separate piece of software from OpenMobile called ACL. ACL worked only with compatible apps from the Tizen Store. Copying an arbitrary Android installation file onto the Z1 would not do the trick.",
                 "On 31 December 2021 the phone store closed. Owners could no longer download games or get updates there. Tizen continued to run on other devices, including Samsung televisions."
               ]
             },
@@ -5214,7 +5214,7 @@
               "heading": "阳光下的十五分钟",
               "paragraphs": [
                 "Z1 运行 Tizen 2.3。拆下电池，可以看到下面的两个 SIM 卡槽。在印度，三星宣传这款手机支持14种当地语言。2月3日，手机也在孟加拉国上市。印度版的锁屏壁纸能在共和国日、排灯节等17个节日自动更换。",
-                "手机没有感应环境亮度的传感器。想在太阳底下玩游戏，可以下拉通知栏，开启户外模式。屏幕会亮上十五分钟，随后恢复平时的亮度。"
+                "手机没有感应环境亮度的传感器。想在太阳底下玩游戏，可以下拉通知栏，开启户外模式。屏幕亮度会提高，十五分钟后恢复正常。"
               ]
             }
           }
@@ -8870,7 +8870,7 @@
               "heading": "Duas visitas à loja",
               "paragraphs": [
                 "Pelo próprio Wave era possível entrar na loja Samsung Apps. Na análise publicada em 1º de junho de 2010, a equipe do GSMArena contou 60 aplicativos nas prateleiras virtuais. Todos gratuitos. Dava para consultar a lista dos mais populares, explorar as categorias ou buscar pelo nome.",
-                "Em 22 de junho, James Richardson contou uma experiência diferente. Ele também encontrou muitos aplicativos gratuitos, mas a maioria dos pagos que viu custava entre 2,50 e 3 libras. Lembrou que a loja da Apple oferecia jogos por 59 ou 79 centavos de libra."
+                "Em 22 de junho, James Richardson contou uma experiência diferente. Ele também encontrou muitos aplicativos gratuitos, mas a maioria dos pagos que viu custava entre 2,50 e 3 libras. Lembrou que a loja da Apple oferecia jogos por 59 ou 79 pence."
               ]
             },
             "fr": {
@@ -9039,7 +9039,7 @@
             "zh-CN": {
               "heading": "比拼下载量",
               "paragraphs": [
-                "2011年，搭载 bada 2.0 的 Wave 3 在法国上市，三星限时免费提供《The Adventures of Tintin: The Game》。新一届比赛看的是下载量。最先突破10万次下载的十款应用，每款能赢得10万美元。法国开发者 Marc Fortin 凭空中竞速游戏《TurboFly HD》率先冲线。",
+                "2011年，搭载 bada 2.0 的 Wave 3 在法国上市，三星限时免费提供《The Adventures of Tintin: The Game》。新一届比赛看的是下载量。下载量最先达到10万次的十款应用，每款能赢得10万美元。法国开发者 Marc Fortin 凭空中竞速游戏《TurboFly HD》率先冲线。",
                 "2013年2月，三星在巴塞罗那宣布将逐步停用 bada，转向 Tizen。三星媒体解决方案中心负责人 Hong Won-pyo 表示，Tizen 手机不会沿用 Wave 这个名字。"
               ]
             }
@@ -9131,42 +9131,42 @@
             "en": {
               "heading": "Where the left hand went",
               "paragraphs": [
-                "On the phone reviewed by GSMArena, tilting the handset steered a car in Asphalt 5 and guided a cube across a platform in space in EDGE. In Parachute Panic, people jumped from planes and needed help opening their parachutes to land on ships. All three were full games. Other titles cut out after about two minutes.",
+                "On the phone reviewed by GSMArena, tilting the handset steered a car in Asphalt 5 and guided a cube across a platform in space in EDGE. In Parachute Panic, people jumped from planes and needed help opening their parachutes to land on ships. All three were full games. The demos of other games allowed about two minutes of play each.",
                 "Richardson liked the way Asphalt 5 responded to tilts and taps. He did have one complaint about playing on the Wave. The loudspeaker grille was on the top edge, exactly where the base of his left index finger came to rest. His grip kept muffling the sound."
               ]
             },
             "ru": {
               "heading": "Куда ложился палец",
               "paragraphs": [
-                "На телефоне, который попал в редакцию GSMArena, наклоном корпуса в Asphalt 5 управляли машиной, а в EDGE вели куб по платформе посреди космоса. В Parachute Panic из самолётов прыгали люди. Игрок помогал им раскрыть парашюты и приземлиться на корабли. Все три игры были полными. Другие обрывались минуты через две.",
+                "На телефоне, который попал в редакцию GSMArena, наклоном корпуса в Asphalt 5 управляли машиной, а в EDGE вели куб по платформе посреди космоса. В Parachute Panic из самолётов прыгали люди. Игрок помогал им раскрыть парашюты и приземлиться на корабли. Все три игры были полными. Демоверсии других игр давали поиграть примерно по две минуты.",
                 "Ричардсону понравилось, как Asphalt 5 откликалась на наклоны и касания. Только одна мелочь мешала играть. Решётка динамика оказалась на верхнем торце, как раз там, куда ложилось основание указательного пальца левой руки. Стоило обхватить телефон, и звук становился глуше."
               ]
             },
             "es": {
               "heading": "La posición de la mano izquierda",
               "paragraphs": [
-                "En el teléfono que probó GSMArena, bastaba inclinar el aparato para conducir un coche en Asphalt 5 o guiar un cubo por una plataforma en el espacio en EDGE. En Parachute Panic había que abrir los paracaídas de quienes saltaban de los aviones para que aterrizaran en los barcos. Los tres eran juegos completos. Otras partidas se interrumpían al cabo de unos dos minutos.",
+                "En el teléfono que probó GSMArena, bastaba inclinar el aparato para conducir un coche en Asphalt 5 o guiar un cubo por una plataforma en el espacio en EDGE. En Parachute Panic había que abrir los paracaídas de quienes saltaban de los aviones para que aterrizaran en los barcos. Los tres eran juegos completos. Las demos de otros juegos dejaban jugar unos dos minutos cada una.",
                 "A Richardson le gustó la respuesta de Asphalt 5 a las inclinaciones y los toques. Solo tenía una queja a la hora de jugar con el Wave. La rejilla del altavoz estaba en el canto superior, justo donde apoyaba la base del índice izquierdo. Su propia mano amortiguaba el sonido."
               ]
             },
             "pt-BR": {
               "heading": "Onde ficava a mão esquerda",
               "paragraphs": [
-                "No celular testado pelo GSMArena, bastava inclinar o aparelho para dirigir um carro em Asphalt 5 ou guiar um cubo por uma plataforma no espaço em EDGE. Em Parachute Panic, o jogador precisava abrir os paraquedas das pessoas que saltavam de aviões para que pousassem nos navios. Os três jogos eram completos. Outros paravam depois de uns dois minutos.",
+                "No celular testado pelo GSMArena, bastava inclinar o aparelho para dirigir um carro em Asphalt 5 ou guiar um cubo por uma plataforma no espaço em EDGE. Em Parachute Panic, o jogador precisava abrir os paraquedas das pessoas que saltavam de aviões para que pousassem nos navios. Os três jogos eram completos. As versões de demonstração de outros jogos permitiam jogar por cerca de dois minutos cada.",
                 "Richardson gostou da resposta de Asphalt 5 às inclinações e aos toques. Só tinha uma queixa sobre jogar no Wave. A grade do alto-falante ficava na borda superior, bem onde se apoiava a base do indicador esquerdo. Ao segurar o aparelho, ele próprio abafava o som."
               ]
             },
             "fr": {
               "heading": "Où se pose la main gauche",
               "paragraphs": [
-                "Sur le téléphone essayé par GSMArena, il suffisait d’incliner l’appareil pour piloter une voiture dans Asphalt 5 ou guider un cube sur une plateforme spatiale dans EDGE. Dans Parachute Panic, il fallait ouvrir les parachutes de personnages qui sautaient d’avion pour les faire atterrir sur des bateaux. Ces trois jeux étaient complets. D’autres s’arrêtaient au bout de deux minutes environ.",
+                "Sur le téléphone essayé par GSMArena, il suffisait d’incliner l’appareil pour piloter une voiture dans Asphalt 5 ou guider un cube sur une plateforme spatiale dans EDGE. Dans Parachute Panic, il fallait ouvrir les parachutes de personnages qui sautaient d’avion pour les faire atterrir sur des bateaux. Ces trois jeux étaient complets. Les démos d’autres jeux offraient chacune environ deux minutes de jeu.",
                 "Richardson appréciait la réactivité d’Asphalt 5 quand il inclinait l’appareil ou touchait l’écran. Un détail le gênait pourtant en jouant sur le Wave. La grille du haut-parleur était sur la tranche supérieure, juste à l’endroit où reposait la base de son index gauche. Sa propre main étouffait le son."
               ]
             },
             "de": {
               "heading": "Wohin mit der linken Hand?",
               "paragraphs": [
-                "Auf dem Testgerät von GSMArena konnte man durch Neigen des Telefons in Asphalt 5 ein Auto lenken und in EDGE einen Würfel über eine Plattform im All steuern. In Parachute Panic sprangen Menschen aus Flugzeugen. Man musste ihre Fallschirme öffnen, damit sie auf Schiffen landeten. Alle drei Spiele waren Vollversionen. Andere brachen nach etwa zwei Minuten ab.",
+                "Auf dem Testgerät von GSMArena konnte man durch Neigen des Telefons in Asphalt 5 ein Auto lenken und in EDGE einen Würfel über eine Plattform im All steuern. In Parachute Panic sprangen Menschen aus Flugzeugen. Man musste ihre Fallschirme öffnen, damit sie auf Schiffen landeten. Alle drei Spiele waren Vollversionen. Die Demoversionen anderer Spiele liefen jeweils etwa zwei Minuten.",
                 "Richardson gefiel, wie Asphalt 5 auf Neigungen und Berührungen reagierte. Eines störte ihn allerdings beim Spielen auf dem Wave. Das Lautsprechergitter lag an der Oberkante, genau dort, wo sein linker Zeigefinger am Ansatz auflag. Beim Festhalten dämpfte er selbst den Ton."
               ]
             },
@@ -9772,7 +9772,7 @@
         },
         "de": {
           "headline": "Fünf Minuten für eine Probeschlacht",
-          "article": "Ein Spiel von SnowFish gab den Spielern fünf Minuten zum Ausprobieren, ein anderes nur eine. Bei einem Emulatortest von 三国危城无双, einem Spiel aus der Zeit der Drei Reiche, lief der Sekundenzähler während der Vorbereitungen zur Schlacht rückwärts. Nach der Einführung rief die Rautetaste die erste Welle von Gegnern auf den Plan. Die Sterntaste öffnete die Karte. Die Firma SnowFish aus Shanghai hatte ihre Plattform STEP im Februar 2008 auf den Markt gebracht."
+          "article": "Ein Spiel von SnowFish gab den Spielern fünf Minuten zum Ausprobieren, ein anderes nur eine. Bei einem Emulatortest von 三国危城无双, einem Spiel, das in der Zeit der Drei Reiche angesiedelt ist, lief der Sekundenzähler während der Vorbereitungen zur Schlacht rückwärts. Nach der Einführung rief die Rautetaste die erste Welle von Gegnern auf den Plan. Die Sterntaste öffnete die Karte. Die Firma SnowFish aus Shanghai hatte ihre Plattform STEP im Februar 2008 auf den Markt gebracht."
         },
         "ja": {
           "headline": "戦いを試せるのは5分間",
@@ -9796,7 +9796,7 @@
         "en": [
           "Timed trials and help screens",
           "The STEP download menu",
-          "Yu Simin’s first games",
+          "Games Yu Simin wrote at university",
           "From Game Village to STEP",
           "A deal with phone makers",
           "The Application folder",
@@ -9805,7 +9805,7 @@
         "ru": [
           "Таймеры и подсказки",
           "Меню загрузки STEP",
-          "Первые игры Юй Сымина",
+          "Студенческие игры Юй Сыминя",
           "От Game Village к STEP",
           "Договорённость с производителями",
           "Папка Application",
@@ -9814,7 +9814,7 @@
         "es": [
           "Pruebas cronometradas y ayudas",
           "Menú de descargas de STEP",
-          "Los primeros juegos de Yu Simin",
+          "Los juegos de Yu Simin en la universidad",
           "De Game Village a STEP",
           "Acuerdo con los fabricantes",
           "Carpeta Application",
@@ -9823,7 +9823,7 @@
         "pt-BR": [
           "Testes com tempo marcado e dicas",
           "Menu de downloads do STEP",
-          "Os primeiros jogos de Yu Simin",
+          "Os jogos de Yu Simin na faculdade",
           "Do Game Village ao STEP",
           "Acordo com os fabricantes",
           "Pasta Application",
@@ -9832,7 +9832,7 @@
         "fr": [
           "Essais chronométrés et aide",
           "Menu de téléchargement de STEP",
-          "Premiers jeux de Yu Simin",
+          "Les jeux de Yu Simin à l’université",
           "De Game Village à STEP",
           "Accord avec les fabricants",
           "Dossier Application",
@@ -9841,7 +9841,7 @@
         "de": [
           "Zeitlimits und Spielhilfen",
           "Downloadmenü von STEP",
-          "Yu Simins erste Spiele",
+          "Yu Simins Spiele aus der Studienzeit",
           "Von Game Village zu STEP",
           "Abmachung mit den Herstellern",
           "Ordner Application",
@@ -10124,14 +10124,14 @@
               "heading": "Un minuto en la mesa de billar",
               "paragraphs": [
                 "La prueba de un minuto era la del juego de billar 公主台球2008. El equipo de SnowFishEmu lo probó sin conexión en su emulador. Antes de elegir personaje había que responder a dos preguntas, una sobre la partida de prueba y otra sobre el sonido.",
-                "Hasta dos ediciones del juego sobre la tumba de Cao Cao daban consejos distintos. En 巨作RPG曹操冢 la ayuda explicaba cómo cavar. Había que equiparse con la pala y mantener pulsada la tecla OK o el 5. En la edición de lujo 曹操冢超豪华版 la barra de ayuda indicaba que el 3 abría el mapa grande."
+                "Las pistas cambiaban de una edición a otra del juego sobre la tumba de Cao Cao. En 巨作RPG曹操冢 la ayuda explicaba cómo cavar. Había que equiparse con la pala y mantener pulsada la tecla OK o el 5. En la edición de lujo 曹操冢超豪华版 la barra de ayuda indicaba que el 3 abría el mapa grande."
               ]
             },
             "pt-BR": {
               "heading": "Um minuto na mesa de sinuca",
               "paragraphs": [
                 "O teste de um minuto era do jogo de sinuca 公主台球2008. A equipe do SnowFishEmu rodou o jogo no emulador sem conexão com a rede. Para chegar à escolha de personagem era preciso responder a duas perguntas, uma sobre a partida de teste e outra sobre o som.",
-                "Até duas edições do jogo sobre a tumba de Cao Cao davam dicas diferentes. Em 巨作RPG曹操冢 a ajuda ensinava a cavar. Era preciso equipar a pá e segurar a tecla OK ou o número 5. Na edição de luxo 曹操冢超豪华版 a barra de dicas informava que a tecla 3 abria o mapa grande."
+                "As dicas mudavam de uma edição para outra do jogo sobre a tumba de Cao Cao. Em 巨作RPG曹操冢 a ajuda ensinava a cavar. Era preciso equipar a pá e segurar a tecla OK ou o número 5. Na edição de luxo 曹操冢超豪华版 a barra de dicas informava que a tecla 3 abria o mapa grande."
               ]
             },
             "fr": {
@@ -10198,7 +10198,7 @@
         },
         "en": {
           "headline": "One item or a whole game?",
-          "article": "On the Chinese phone store Maopao, an item for an online game could cost more than a whole game for one player. In 2011 Sky-mobi put the usual price of a paid single-player download at two to four yuan. Items in Fantasy of the Three Kingdoms ran from one to ten. The store had opened in 2006. A free licence for Sky-mobi’s MiniJ software helped put games in MRP format on inexpensive phones."
+          "article": "In the Chinese mobile app store Maopao, an item for an online game could cost more than a whole game for one player. In 2011 Sky-mobi put the usual price of a paid single-player download at two to four yuan. Items in Fantasy of the Three Kingdoms ran from one to ten. The store had opened in 2006. A free licence for Sky-mobi’s MiniJ software helped put games in MRP format on inexpensive phones."
         },
         "es": {
           "headline": "¿Un objeto o un juego entero?",
@@ -10214,7 +10214,7 @@
         },
         "de": {
           "headline": "Ein Gegenstand oder ein ganzes Spiel?",
-          "article": "Im chinesischen Handyshop Maopao konnte ein einziger Gegenstand für ein Onlinespiel mehr kosten als ein ganzes Spiel für eine Person. Laut Sky-mobi kostete der Download eines kostenpflichtigen Einzelspielertitels 2011 meist zwei bis vier Yuan. Für Gegenstände in Fantasy of the Three Kingdoms zahlte man einen bis zehn Yuan. Der Shop eröffnete 2006. Dank einer kostenlosen Lizenz für die Software MiniJ kamen Spiele im MRP-Format auf preiswerte Handys."
+          "article": "Im chinesischen App-Store Maopao konnte ein einziger Gegenstand für ein Onlinespiel mehr kosten als ein ganzes Spiel für eine Person. Laut Sky-mobi kostete der Download eines kostenpflichtigen Einzelspielertitels 2011 meist zwei bis vier Yuan. Für Gegenstände in Fantasy of the Three Kingdoms zahlte man einen bis zehn Yuan. Der Shop eröffnete 2006. Dank einer kostenlosen Lizenz für die Software MiniJ kamen Spiele im MRP-Format auf preiswerte Handys."
         },
         "ja": {
           "headline": "アイテム一つとゲーム一本、どちらが高い？",
@@ -10292,11 +10292,11 @@
           "La boutique sur 6 600 modèles",
           "Le financement des jeux de Kuwan",
           "La piste du dossier mythroad",
-          "Le E329 au registre des essais indonésiens",
+          "Le modèle E329 au registre des essais indonésiens",
           "L’offre Smart de 2009",
           "Le clavier et les jeux vus par un usager",
           "Reprise de juin à Makassar",
-          "Dossiers de la carte mémoire du E329"
+          "Dossiers de la carte mémoire du modèle E329"
         ],
         "de": [
           "Spiele und Preise bei Maopao",
@@ -10383,14 +10383,14 @@
               "heading": "Tres nombres en un teléfono",
               "paragraphs": [
                 "En los comienzos de Song Tao y sus socios en Hangzhou, quien escribía un juego tenía que adaptarlo a cientos de teléfonos. La empresa ofreció a los fabricantes una plataforma de software común, MiniJ, con licencia gratuita. Los programas se distribuían en formato MRP. Los jugadores conocían la tienda por el nombre de Maopao, en chino 冒泡.",
-                "En un teléfono barato, cada byte contaba. Según Sky-mobi, un juego MRP podía ocupar alrededor de un tercio del espacio que requería uno similar en Java. Al empezar la partida, la diferencia aumentaba. La empresa calculaba que el juego necesitaba apenas la sexta parte de la memoria de trabajo."
+                "En un teléfono barato, cada byte contaba. Según Sky-mobi, un juego MRP podía ocupar alrededor de un tercio del espacio que requería uno similar en Java. Al empezar la partida, la diferencia aumentaba. La empresa calculaba que el juego necesitaba apenas una sexta parte de la memoria RAM que usaba la versión en Java."
               ]
             },
             "pt-BR": {
               "heading": "Três nomes no mesmo celular",
               "paragraphs": [
                 "Quando Song Tao e seus sócios começaram a trabalhar em Hangzhou, quem criava um jogo precisava adaptá-lo a centenas de celulares diferentes. A empresa ofereceu aos fabricantes uma plataforma de software comum, o MiniJ, com licença gratuita. Os programas rodavam no formato MRP. Os jogadores conheciam a loja pelo nome de Maopao, que em chinês se escreve 冒泡.",
-                "Num celular barato, cada byte fazia diferença. Pelas contas da Sky-mobi, um jogo em MRP podia ocupar cerca de um terço do espaço de armazenamento de um jogo parecido em Java. Ao iniciar a partida, a diferença aumentava. A empresa calculava que o jogo usava apenas um sexto da memória de trabalho."
+                "Num celular barato, cada byte fazia diferença. Pelas contas da Sky-mobi, um jogo em MRP podia ocupar cerca de um terço do espaço de armazenamento de um jogo parecido em Java. Ao iniciar a partida, a diferença aumentava. A empresa calculava que o jogo usava apenas um sexto da memória RAM que a versão em Java usava."
               ]
             },
             "fr": {
@@ -10444,7 +10444,7 @@
               ]
             },
             "ru": {
-              "heading": "Два месяца до первых денег",
+              "heading": "Два месяца до своей доли выручки",
               "paragraphs": [
                 "В 2008 году студия «Кувань» из Ханчжоу продавала игры компании Sky-mobi примерно по 30 тысяч юаней за штуку. Её основатель Ли Цзиньсун рассказал журналу «Хуаньцю циэ цзя», как студию выручал аванс от Sky-mobi. Он позволял закончить игру, а свою долю выручки приходилось ждать ещё месяца два после выхода.",
                 "На эти деньги претендовали ещё несколько участников сделки. Платежи шли через сотовых операторов и их поставщиков услуг. Sky-mobi делилась с поставщиками услуг, изготовителями телефонов, авторами игр и других материалов. В марте 2011 года компания сообщила, что её магазин уже ставят более чем на 6600 моделей телефонов."
@@ -10508,56 +10508,56 @@
             "en": {
               "heading": "A card game for one",
               "paragraphs": [
-                "In the year to March 2011 Maopao offered some 826 single-player games. Sky-mobi counted over 1.35 billion downloads in this category alone. Favourites included the card game Happy Dou Di Zhu and the role-playing game Legend of Sky and Swordsman.",
+                "In the year to March 2011 Maopao offered some 826 single-player games. Sky-mobi counted over 1.35 billion requests to download games or unlock features in this category alone. Favourites included the card game Happy Dou Di Zhu and the role-playing game Legend of Sky and Swordsman.",
                 "Players could also make friends, keep a blog and buy presents with a virtual currency called K. A game like Fantasy of the Three Kingdoms connected the phone to a server. Players could start for free and browse more than a hundred items for sale."
               ]
             },
             "ru": {
               "heading": "Карты на одного",
               "paragraphs": [
-                "За год к концу марта 2011-го в Maopao можно было найти около 826 одиночных игр. Только в этом разделе Sky-mobi насчитала свыше 1,35 миллиарда загрузок. Особой любовью пользовались карточная Happy Dou Di Zhu и ролевая Legend of Sky and Swordsman.",
+                "За год к концу марта 2011-го в Maopao можно было найти около 826 одиночных игр. Только в этом разделе Sky-mobi насчитала свыше 1,35 миллиарда запросов на загрузку игр или доступ к отдельным функциям. Особой любовью пользовались карточная Happy Dou Di Zhu и ролевая Legend of Sky and Swordsman.",
                 "В сообществе Maopao можно было заводить друзей, вести дневник и покупать подарки за виртуальные деньги K. В сетевой Fantasy of the Three Kingdoms телефон связывался с сервером. Начать игру можно было бесплатно, а на продажу выставлялось больше сотни разных предметов."
               ]
             },
             "es": {
               "heading": "Una partida de cartas en solitario",
               "paragraphs": [
-                "En los doce meses hasta marzo de 2011, Maopao ofreció unos 826 juegos para un solo jugador. Sky-mobi contó más de 1350 millones de descargas solo en esa categoría. Entre los favoritos estaban el juego de cartas Happy Dou Di Zhu y el juego de rol Legend of Sky and Swordsman.",
+                "En los doce meses hasta marzo de 2011, Maopao ofreció unos 826 juegos para un solo jugador. Sky-mobi contó más de 1350 millones de solicitudes para descargar juegos o desbloquear funciones solo en esa categoría. Entre los favoritos estaban el juego de cartas Happy Dou Di Zhu y el juego de rol Legend of Sky and Swordsman.",
                 "La comunidad de Maopao permitía hacer amigos, llevar un blog y comprar regalos con una moneda virtual llamada K. Al entrar en Fantasy of the Three Kingdoms, el teléfono se conectaba a un servidor. Se podía empezar a jugar gratis y elegir entre más de cien objetos a la venta."
               ]
             },
             "pt-BR": {
               "heading": "Cartas para jogar sozinho",
               "paragraphs": [
-                "Nos doze meses até março de 2011, a Maopao ofereceu cerca de 826 jogos para uma pessoa. A Sky-mobi contabilizou mais de 1,35 bilhão de downloads só nessa categoria. Entre os favoritos estavam o jogo de cartas Happy Dou Di Zhu e o RPG Legend of Sky and Swordsman.",
+                "Nos doze meses até março de 2011, a Maopao ofereceu cerca de 826 jogos para uma pessoa. A Sky-mobi contabilizou mais de 1,35 bilhão de pedidos para baixar jogos ou liberar funções só nessa categoria. Entre os favoritos estavam o jogo de cartas Happy Dou Di Zhu e o RPG Legend of Sky and Swordsman.",
                 "Na comunidade Maopao dava para fazer amigos, manter um blog e comprar presentes com uma moeda virtual chamada K. Ao abrir Fantasy of the Three Kingdoms, o celular se conectava a um servidor. Era possível começar a jogar de graça e escolher entre mais de cem itens à venda."
               ]
             },
             "fr": {
               "heading": "Une partie de cartes en solitaire",
               "paragraphs": [
-                "Sur les douze mois qui s’achèvent en mars 2011, Maopao a proposé quelque 826 jeux solo. Sky-mobi a compté plus de 1,35 milliard de téléchargements pour cette seule catégorie. Parmi les favoris figurent le jeu de cartes Happy Dou Di Zhu et le jeu de rôle Legend of Sky and Swordsman.",
+                "Sur les douze mois qui s’achèvent en mars 2011, Maopao a proposé quelque 826 jeux solo. Sky-mobi a compté plus de 1,35 milliard de demandes de téléchargement de jeux ou d’accès à certaines fonctions pour cette seule catégorie. Parmi les favoris figurent le jeu de cartes Happy Dou Di Zhu et le jeu de rôle Legend of Sky and Swordsman.",
                 "Dans la communauté Maopao, on peut aussi se faire des amis, tenir un blog et acheter des cadeaux avec une monnaie virtuelle, le K. Dans Fantasy of the Three Kingdoms, le téléphone se connecte à un serveur. Les joueurs peuvent commencer gratuitement et faire leur choix parmi plus d’une centaine d’objets en vente."
               ]
             },
             "de": {
               "heading": "Kartenspielen für eine Person",
               "paragraphs": [
-                "In den zwölf Monaten bis Ende März 2011 bot Maopao rund 826 Einzelspielertitel an. Allein in dieser Rubrik zählte Sky-mobi mehr als 1,35 Milliarden Downloads. Besonders beliebt waren das Kartenspiel Happy Dou Di Zhu und das Rollenspiel Legend of Sky and Swordsman.",
+                "In den zwölf Monaten bis Ende März 2011 bot Maopao rund 826 Einzelspielertitel an. Allein in dieser Rubrik zählte Sky-mobi mehr als 1,35 Milliarden Anfragen zum Herunterladen von Spielen oder zum Freischalten einzelner Funktionen. Besonders beliebt waren das Kartenspiel Happy Dou Di Zhu und das Rollenspiel Legend of Sky and Swordsman.",
                 "In der Maopao-Community konnte man Freundschaften schließen, ein Blog führen und mit einer virtuellen Währung namens K Geschenke kaufen. Bei Fantasy of the Three Kingdoms nahm das Handy Verbindung zu einem Server auf. Der Einstieg war kostenlos. Mehr als hundert verschiedene Gegenstände standen zum Verkauf."
               ]
             },
             "ja": {
               "heading": "一人で遊ぶカードゲーム",
               "paragraphs": [
-                "2011年3月までの一年間に、冒泡が扱った一人用ゲームは約826本。この部門だけでダウンロード数は13億5千万回を超えた。人気作として同社の年次報告書には、カードゲーム『Happy Dou Di Zhu』とロールプレイングゲーム『Legend of Sky and Swordsman』が挙がっている。",
+                "2011年3月までの一年間に、冒泡が扱った一人用ゲームは約826本。この部門だけで、ゲームのダウンロードや個別の機能の利用を求めるリクエストは13億5千万件を超えた。人気作として同社の年次報告書には、カードゲーム『Happy Dou Di Zhu』とロールプレイングゲーム『Legend of Sky and Swordsman』が挙がっている。",
                 "冒泡のコミュニティでは、友達を作ったり、ブログを書いたり、仮想通貨Kで贈り物を買ったりできた。『Fantasy of the Three Kingdoms』では端末がサーバーにつながる。無料で遊び始めることができ、売り場には100種類を超すアイテムが並んだ。"
               ]
             },
             "zh-CN": {
               "heading": "一个人也能斗地主",
               "paragraphs": [
-                "截至2011年3月的一年里，冒泡提供了约826款单机游戏。单是这一类，斯凯就统计到超过13.5亿次下载。公司在英文年报中列举了两款热门游戏，分别是纸牌游戏 Happy Dou Di Zhu 和角色扮演游戏 Legend of Sky and Swordsman。",
+                "截至2011年3月的一年里，冒泡提供了约826款单机游戏。单是这一类，斯凯就统计到超过13.5亿次请求，既包括下载游戏，也包括申请开通游戏功能。公司在英文年报中列举了两款热门游戏，分别是纸牌游戏 Happy Dou Di Zhu 和角色扮演游戏 Legend of Sky and Swordsman。",
                 "在冒泡社区，用户还可以交朋友、写博客、用虚拟货币 K 买礼物。玩 Fantasy of the Three Kingdoms 时，手机会连上服务器。玩家可以免费开始游戏，店里另有一百多种道具可供选购。"
               ]
             }
@@ -10609,7 +10609,7 @@
               "heading": "Un téléphone d’occasion qui prend de la valeur",
               "paragraphs": [
                 "En novembre 2009, l’opérateur indonésien Smart propose le K-Touch E329 avec une formule prépayée à 1 360 000 roupies hors taxes. En juin 2010, le blogueur day@rh profite d’une offre de reprise. Pour un ZTE X178 acheté 120 000 roupies, Smart lui en accorde 150 000 sur son nouvel achat.",
-                "Le E329 peut rester joignable sur les réseaux GSM et CDMA à la fois et servir de modem pour un ordinateur. Son écran de 2,4 pouces réagit au doigt et le boîtier dissimule un stylet. Son nouveau propriétaire préfère les touches. Il arrive à tout faire avec le clavier."
+                "Le modèle E329 peut rester joignable sur les réseaux GSM et CDMA à la fois et servir de modem pour un ordinateur. Son écran de 2,4 pouces réagit au doigt et le boîtier dissimule un stylet. Son nouveau propriétaire préfère les touches. Il arrive à tout faire avec le clavier."
               ]
             },
             "de": {
@@ -10801,7 +10801,7 @@
           "Две проверки «僵尸先生»",
           "i9 за 399 юаней",
           "Подсчёт рекламы в Чэнду",
-          "Коробка, меню и копия владельца"
+          "Коробка, меню и резервная копия"
         ],
         "es": [
           "La descarga en el CECT 9928",
@@ -10835,7 +10835,7 @@
           "Dans un fichier CBE",
           "L’ordinateur à la table de jeu",
           "Deux essais de 僵尸先生",
-          "Le i9 à 399 yuans",
+          "L’i9 à 399 yuans",
           "Le décompte des publicités à Chengdu",
           "Boîte, menu et sauvegarde"
         ],
@@ -10903,56 +10903,56 @@
             "en": {
               "heading": "Three letters in a plea for help",
               "paragraphs": [
-                "In May 2010 a player on Baidu Zhidao wanted a copy of the online game 江湖OL. The player already owned a Dopod running Windows Mobile, but wanted to play on another Chinese phone. The crucial detail was the file ending, CBE. The only reply visible today asks whether the phone supported Java.",
+                "A player on Baidu Zhidao wanted a copy of the online game 江湖OL. The player already owned a Dopod running Windows Mobile, but wanted to play on another Chinese phone. The crucial detail was the file ending, CBE. The only reply visible today, dated May 2010, asks whether the phone supported Java.",
                 "Shanghai Coolbar gave phone makers a way to run programs written in C from a memory card without needing Java. A single CBE file could carry game code, pictures, maps, sound and instructions for playing out scenes. The phone still had to supply services such as drawing on the display."
               ]
             },
             "ru": {
               "heading": "Вся надежда на три буквы",
               "paragraphs": [
-                "В мае 2010 года на сайте вопросов и ответов Baidu Zhidao появилась просьба поделиться сетевой игрой «江湖OL». У автора уже был Dopod с Windows Mobile, а поиграть хотелось на другом китайском телефоне. Важнее всего были три буквы в конце имени файла — CBE. В единственном видимом ответе уточняли, есть ли в телефоне Java.",
+                "На сайте вопросов и ответов Baidu Zhidao появилась просьба поделиться сетевой игрой «江湖OL». У автора уже был Dopod с Windows Mobile, а поиграть хотелось на другом китайском телефоне. Важнее всего были три буквы в конце имени файла — CBE. В единственном видимом ответе от мая 2010 года уточняли, есть ли в телефоне Java.",
                 "Шанхайская компания Coolbar предлагала производителям телефонов средства для запуска программ на языке С с карты памяти. Поддержка Java для этого не требовалась. Один файл CBE мог вместить игровой код, картинки, карты, звук и сценарии. Часть работы всё равно оставалась телефону, например вывод изображения на экран."
               ]
             },
             "es": {
               "heading": "Tres letras en una petición de ayuda",
               "paragraphs": [
-                "En mayo de 2010, en el portal de preguntas Baidu Zhidao, alguien pidió una copia del juego en línea 江湖OL. Ya tenía un Dopod con Windows Mobile, pero quería jugar en otro teléfono chino. La clave estaba en las tres últimas letras del archivo, CBE. La única respuesta visible hoy pregunta si el móvil admitía Java.",
+                "En el portal de preguntas Baidu Zhidao, alguien pidió una copia del juego en línea 江湖OL. Ya tenía un Dopod con Windows Mobile, pero quería jugar en otro teléfono chino. La clave estaba en las tres últimas letras del nombre del archivo, CBE. La única respuesta visible hoy, fechada en mayo de 2010, pregunta si el móvil admitía Java.",
                 "La empresa Coolbar de Shanghái ofrecía a los fabricantes de móviles una forma de ejecutar programas escritos en C desde una tarjeta de memoria sin necesidad de Java. Un solo archivo CBE podía contener el código del juego, imágenes, mapas, sonidos y guiones de escenas. Algunas tareas, como dibujar en pantalla, seguían a cargo del teléfono."
               ]
             },
             "pt-BR": {
               "heading": "Três letras num pedido de ajuda",
               "paragraphs": [
-                "Em maio de 2010, alguém pediu uma cópia do jogo on-line 江湖OL no site de perguntas e respostas Baidu Zhidao. Já tinha um Dopod com Windows Mobile, mas queria jogar em outro celular chinês. O detalhe essencial eram as três letras no fim do arquivo, CBE. A única resposta visível hoje pergunta se o telefone tinha suporte a Java.",
+                "Alguém pediu uma cópia do jogo on-line 江湖OL no site de perguntas e respostas Baidu Zhidao. Já tinha um Dopod com Windows Mobile, mas queria jogar em outro celular chinês. O detalhe essencial eram as três letras no fim do nome do arquivo, CBE. A única resposta visível hoje, de maio de 2010, pergunta se o telefone tinha suporte a Java.",
                 "A Coolbar, de Xangai, oferecia aos fabricantes de celulares um jeito de rodar programas escritos em C a partir de um cartão de memória sem precisar de Java. Um único arquivo CBE podia reunir o código do jogo, imagens, mapas, sons e roteiros de cenas. Algumas tarefas, como desenhar na tela, ainda ficavam a cargo do celular."
               ]
             },
             "fr": {
               "heading": "Trois lettres dans un appel à l’aide",
               "paragraphs": [
-                "En mai 2010, sur le site de questions et réponses Baidu Zhidao, un joueur a demandé une copie du jeu en ligne 江湖OL. Il possédait déjà un Dopod sous Windows Mobile, mais voulait jouer sur un autre téléphone chinois. Tout tenait aux trois lettres à la fin du nom de fichier, CBE. La seule réponse encore visible demande si le téléphone prend en charge Java.",
+                "Sur le site de questions et réponses Baidu Zhidao, un joueur a demandé une copie du jeu en ligne 江湖OL. Il possédait déjà un Dopod sous Windows Mobile, mais voulait jouer sur un autre téléphone chinois. Tout tenait aux trois lettres à la fin du nom de fichier, CBE. La seule réponse encore visible, datée de mai 2010, demande si le téléphone prend en charge Java.",
                 "La société Coolbar de Shanghai proposait aux fabricants de téléphones un moyen d’exécuter des programmes écrits en C depuis une carte mémoire sans avoir besoin de Java. Un seul fichier CBE pouvait réunir le code du jeu, les images, les cartes, les sons et les scripts des scènes. Certaines tâches restaient à la charge du téléphone, comme le dessin à l’écran."
               ]
             },
             "de": {
               "heading": "Drei Buchstaben in einem Hilferuf",
               "paragraphs": [
-                "Im Mai 2010 bat jemand auf dem Frageportal Baidu Zhidao um eine Kopie des Onlinespiels 江湖OL. Ein Dopod mit Windows Mobile war schon vorhanden, gespielt werden sollte aber auf einem anderen chinesischen Handy. Entscheidend waren die drei Buchstaben am Ende des Dateinamens, CBE. Die einzige heute sichtbare Antwort fragt, ob das Handy Java unterstütze.",
+                "Auf dem Frageportal Baidu Zhidao bat jemand um eine Kopie des Onlinespiels 江湖OL. Ein Dopod mit Windows Mobile war schon vorhanden, gespielt werden sollte aber auf einem anderen chinesischen Handy. Entscheidend waren die drei Buchstaben am Ende des Dateinamens, CBE. Die einzige heute sichtbare Antwort stammt aus dem Mai 2010 und fragt, ob das Handy Java unterstütze.",
                 "Die Firma Coolbar aus Shanghai bot Handyherstellern die Möglichkeit, in C geschriebene Programme direkt von einer Speicherkarte auszuführen. Java brauchte man dafür nicht. Eine einzige CBE-Datei konnte Programmcode, Bilder, Karten, Ton und Skripte für den Ablauf der Szenen enthalten. Aufgaben wie das Zeichnen auf dem Bildschirm blieben beim Telefon."
               ]
             },
             "ja": {
               "heading": "助けを求める3文字",
               "paragraphs": [
-                "2010年5月、質問サイト「百度知道」にオンラインゲーム『江湖OL』を誰か送ってほしいという投稿があった。投稿者はWindows Mobile搭載のDopodを持っていたが、今度は別の中国製携帯で遊びたいという。肝心なのはファイル名の末尾の3文字、CBEだ。今も見られる唯一の回答は、携帯がJavaに対応しているかと尋ねている。",
+                "質問サイト「百度知道」にオンラインゲーム『江湖OL』を誰か送ってほしいという投稿があった。投稿者はWindows Mobile搭載のDopodを持っていたが、今度は別の中国製携帯で遊びたいという。肝心なのはファイル名の末尾の3文字、CBEだ。今も見られる唯一の回答は2010年5月のもので、携帯がJavaに対応しているかと尋ねている。",
                 "上海のCoolbarは、C言語で書いたプログラムをJavaなしでメモリーカードから実行する仕組みを携帯メーカーに提供していた。CBEファイルにはゲームのプログラム、画像、マップ、音、場面進行用のスクリプトを一緒に収められた。画面への描画などは携帯側の機能を借りる。"
               ]
             },
             "zh-CN": {
               "heading": "求助帖里的三个字母",
               "paragraphs": [
-                "2010年5月，百度知道上有人求一份网游《江湖OL》。提问者手头已经有一部装着 Windows Mobile 的多普达，这回想换另一部国产手机玩。关键是文件名末尾的三个字母，CBE。如今页面上仅有的一条回复，开头就在问手机支不支持 Java。",
+                "百度知道上有人求一份网游《江湖OL》。提问者手头已经有一部装着 Windows Mobile 的多普达，这回想换另一部国产手机玩。关键是文件名末尾的三个字母，CBE。如今页面上仅有的一条回复发于2010年5月，开头就在问手机支不支持 Java。",
                 "上海酷吧给手机厂商提供了一套办法，让用 C 语言编写的程序可以直接从存储卡上运行，无需 Java 支持。一个 CBE 文件里能放下游戏程序、图片、地图、声音和控制场景的脚本。把画面画到屏幕上等工作，仍要借助手机本身提供的功能。"
               ]
             }

@@ -116,7 +116,7 @@ public class MuseumJourneyTest {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             WebView history = gallery(note.getWindow().getDecorView());
             assertNotNull(history);
-            waitFor(history,"document.getElementById('note-refs').offsetWidth > 0 && "
+            waitFor(history,"document.getElementById('note-refs')?.offsetWidth > 0 && "
                     + "document.getElementById('sources').getBoundingClientRect().top > "
                     + "document.getElementById('note-refs').getBoundingClientRect().bottom");
             js(history,"document.getElementById('note-refs').scrollIntoView({block:'center'})");

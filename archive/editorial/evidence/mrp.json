@@ -9,8 +9,8 @@
       "date": "2011-08-17",
       "by": "Sky-mobi Limited / US SEC",
       "title": "Form 20-F for the year ended March 31, 2011",
-      "locator": "Item 4, Maopao, Mobile Social Games and Social Network Functions, Single-Player Games, Our Technology. Signature date",
-      "supports": "Launch in 2006, free SDKs, comparison of MRP storage and runtime memory to Java, catalogue and download counts, named titles, typical prices and K Currency.",
+      "locator": "Item 4, Maopao, Mobile Social Games and Social Network Functions, Single-Player Games, Our Technology. Signature date; introductory definition of Maopao downloads and the revenue analysis table of application and content downloads.",
+      "supports": "Launch in 2006, free SDKs, comparison of MRP storage and runtime memory to Java, catalogue and counts of requests, including repeat requests and access to specific functions, named titles, typical prices and K Currency.",
       "passages": [
         "card",
         "facts",
@@ -154,7 +154,8 @@
   ],
   "limits": [
     "Distinguish MiniJ (software platform), MRP (format) and Maopao (store) in China. Sky-mobi’s estimates of relative size are marketing comparisons, not independent benchmarks. Download events are not unique customers. English game names follow the company’s filing. The price of a paid version does not establish the cost of any specific title.",
-    "The sticker identifies a K-Touch E329, previously catalogued under the platform name. The year is the documented Indonesian sale, not a claim to the first worldwide launch. The owner and mall disagree about tax on the later offer, so only the trade-in value is used for 2010. Indonesian review and Chinese identification guide do not prove MRP execution on this firmware. No local Maopao access or MRP support for the named E329 games inferred."
+    "The sticker identifies a K-Touch E329, previously catalogued under the platform name. The year is the documented Indonesian sale, not a claim to the first worldwide launch. The owner and mall disagree about tax on the later offer, so only the trade-in value is used for 2010. Indonesian review and Chinese identification guide do not prove MRP execution on this firmware. No local Maopao access or MRP support for the named E329 games inferred.",
+    "For the same fiscal year Sky-mobi lists 1,352.6 million single-player downloads in the product table and 1,351.8 million in the revenue analysis. Both support over 1.35 billion requests. The filing does not reconcile them."
   ],
   "locales": [
     "en",

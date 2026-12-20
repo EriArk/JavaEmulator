@@ -4207,7 +4207,7 @@
         },
         "de": {
           "headline": "Die Stimmen aus dem Spiel auf der Bühne",
-          "article": "Als GamePark Holdings am 18. August 2010 in Seoul den Caanoo vorstellte, konnten die Gäste beim Spielen von Rhythmos einen Preis gewinnen. Wenig später erklangen einige der Stimmen aus dem kleinen Handheld live von der Bühne. Die Gesangsparts für das Musikspiel hatte das Unternehmen bei offenen Castings vergeben. Zu Hause konnten die Spieler den Takt sogar in den Handflächen spüren. Im Caanoo steckte ein Vibrationsmotor."
+          "article": "Als GamePark Holdings am 18. August 2010 in Seoul den Caanoo vorstellte, konnten die Gäste beim Spielen von Rhythmos einen Preis gewinnen. Wenig später erklangen einige der Stimmen aus dem kleinen Handheld live von der Bühne. Bei offenen Castings hatte das Unternehmen nach Stimmen für sein Musikspiel gesucht. Zu Hause konnten die Spieler den Takt sogar in den Handflächen spüren. Im Caanoo steckte ein Vibrationsmotor."
         },
         "ja": {
           "headline": "ゲームの歌声がステージに",
@@ -4252,7 +4252,7 @@
           "Из FunGP на приставку",
           "За рулём со стиком",
           "Пробная неделя и карта SD",
-          "Два переноса Xump",
+          "Xump для Caanoo и Wiz",
           "Группа, в которой пела Тиа"
         ],
         "es": [
@@ -4411,8 +4411,8 @@
             "zh-CN": {
               "heading": "楼上的晚餐",
               "paragraphs": [
-                "GamePark 的爱好者一到首尔的 Baekam Art Hall，就拆开了自己预订的掌机。Inven 记者Lee Dong-won 看到，主办方为当晚的来宾在楼上备了点心。掌机则摆在楼下。趁着演出厅还没开门，大家可以在走廊里试用 Caanoo，再比一场《Rhythmos》。",
-                "音乐总监Choi Yong-won 参与了歌手选拔。据 ZDNet Korea 报道，三轮选拔共吸引了约四百人。游戏总监Eom Tae-seop 希望在偶像歌手占据主流的市场里，也给独立乐队一些机会。台上也有熟悉的面孔。韩国组合 Perfume 的前成员 Tia 当晚就登台演唱了。"
+                "GamePark 的爱好者一到首尔的 Baekam Art Hall，就拆开了自己预订的掌机。Inven 记者 Lee Dong-won 看到，主办方为当晚的来宾在楼上备了点心。掌机则摆在楼下。趁着演出厅还没开门，大家可以在走廊里试用 Caanoo，再比一场《Rhythmos》。",
+                "音乐总监 Choi Yong-won 参与了歌手选拔。据 ZDNet Korea 报道，三轮选拔共吸引了约四百人。游戏总监 Eom Tae-seop 希望在偶像歌手占据主流的市场里，也给独立乐队一些机会。台上也有熟悉的面孔。韩国组合 Perfume 的前成员 Tia 当晚就登台演唱了。"
               ]
             }
           }
@@ -4434,56 +4434,56 @@
             "en": {
               "heading": "A thumb on the edge",
               "paragraphs": [
-                "Where the Wiz had a directional pad, the Caanoo had an analogue stick. The reviewer at TGIGreeny could rest a thumb on top or nudge the stick from the side. That little bit of travel made it possible to steer a racing car in MAME with some precision. A plastic stylus slid into the back of the case.",
+                "Where the Wiz had a directional pad, the Caanoo had an analogue stick. The reviewer at TGIGreeny could rest a thumb on top or nudge the stick from the side. In the MAME emulator, the stick gave the reviewer precise control of racing cars. A plastic stylus slid into the back of the case.",
                 "Rhythmos used both the stick and the touch screen. Players could watch an animated music video, then tap along to anything from jazz to rock. The console pulsed in time with the music. Its settings offered three strengths of vibration and the option to switch it off."
               ]
             },
             "ru": {
               "heading": "Слегка подтолкнуть большим пальцем",
               "paragraphs": [
-                "У предыдущей приставки Wiz слева была крестовина. На Caanoo её место занял аналоговый стик. Автор обзора в блоге TGIGreeny мог положить большой палец сверху или подталкивать стик сбоку. Даже небольшого хода хватало, чтобы точно вести гоночную машину в эмуляторе MAME. В паз на спинке корпуса убирался пластиковый стилус.",
+                "У предыдущей приставки Wiz слева была крестовина. На Caanoo её место занял аналоговый стик. Автор обзора в блоге TGIGreeny мог положить большой палец сверху или подталкивать стик сбоку. По его словам, в эмуляторе MAME стик позволял точно управлять гоночной машиной. В паз на спинке корпуса убирался пластиковый стилус.",
                 "В Rhythmos пригодились и стик, и сенсорный экран. Можно было посмотреть рисованный клип, а потом выстукивать ритм под джаз или рок. Приставка дрожала в такт музыке. В настройках можно было выбрать одну из трёх степеней вибрации или вовсе её отключить."
               ]
             },
             "es": {
               "heading": "Un toque con el pulgar",
               "paragraphs": [
-                "Donde la Wiz tenía la cruceta, la Caanoo llevaba una palanca analógica. El autor de la reseña de TGIGreeny podía apoyar el pulgar encima o empujarla de lado. Ese pequeño recorrido bastaba para llevar con precisión un coche de carreras en el emulador MAME. El lápiz de plástico se guardaba en la parte trasera de la carcasa.",
+                "Donde la Wiz tenía la cruceta, la Caanoo llevaba una palanca analógica. El autor de la reseña de TGIGreeny podía apoyar el pulgar encima o empujarla de lado. Según el autor, la palanca permitía conducir con precisión los coches de carreras en el emulador MAME. El lápiz de plástico se guardaba en la parte trasera de la carcasa.",
                 "Rhythmos aprovechaba tanto la palanca como la pantalla táctil. Se podía ver un videoclip de animación y luego marcar el ritmo de temas que iban del jazz al rock. La consola vibraba al compás de la música. El menú de ajustes permitía elegir entre tres intensidades o desactivar la vibración."
               ]
             },
             "pt-BR": {
               "heading": "Um toque de lado",
               "paragraphs": [
-                "No lugar do direcional em cruz do Wiz, o Caanoo trazia uma alavanca analógica. O autor da análise do blog TGIGreeny podia apoiar o polegar em cima ou empurrar a alavanca de lado. O pequeno curso já bastava para guiar um carro de corrida com precisão no emulador MAME. Uma caneta de plástico se encaixava na parte de trás do aparelho.",
+                "No lugar do direcional em cruz do Wiz, o Caanoo trazia uma alavanca analógica. O autor da análise do blog TGIGreeny podia apoiar o polegar em cima ou empurrar a alavanca de lado. Segundo o autor, a alavanca permitia guiar carros de corrida com precisão no emulador MAME. Uma caneta de plástico se encaixava na parte de trás do aparelho.",
                 "Rhythmos usava tanto a alavanca como a tela de toque. Dava para assistir a um clipe de animação e depois marcar o compasso de músicas que iam do jazz ao rock. O console vibrava no ritmo da música. Nas configurações, era possível escolher entre três intensidades ou desligar a vibração."
               ]
             },
             "fr": {
               "heading": "Une poussée du pouce",
               "paragraphs": [
-                "À la place de la croix directionnelle de la Wiz, la Caanoo avait un stick analogique. L’auteur du banc d’essai publié sur le blog TGIGreeny pouvait y poser le pouce ou le pousser par le côté. Sa faible course lui suffisait pour guider avec précision une voiture de course dans l’émulateur MAME. Un stylet en plastique se glissait au dos du boîtier.",
+                "À la place de la croix directionnelle de la Wiz, la Caanoo avait un stick analogique. L’auteur du banc d’essai publié sur le blog TGIGreeny pouvait y poser le pouce ou le pousser par le côté. Avec ce stick, il pouvait piloter une voiture de course avec précision dans l’émulateur MAME. Un stylet en plastique se glissait au dos du boîtier.",
                 "Rhythmos faisait appel au stick et à l’écran tactile. On pouvait regarder un clip d’animation, puis marquer la mesure sur des airs allant du jazz au rock. La console vibrait en rythme. Un réglage permettait de choisir entre trois intensités ou de couper les vibrations."
               ]
             },
             "de": {
               "heading": "Ein Schubs mit dem Daumen",
               "paragraphs": [
-                "Wo beim Wiz das Steuerkreuz saß, hatte der Caanoo einen Analogstick. Der Tester des Blogs TGIGreeny konnte den Daumen oben auflegen oder den Stick von der Seite schieben. Der kurze Weg reichte ihm, um im Emulator MAME einen Rennwagen präzise zu steuern. Auf der Rückseite des Gehäuses ließ sich ein Kunststoffstift verstauen.",
+                "Wo beim Wiz das Steuerkreuz saß, hatte der Caanoo einen Analogstick. Der Tester des Blogs TGIGreeny konnte den Daumen oben auflegen oder den Stick von der Seite schieben. Mit dem Stick konnte er im Emulator MAME einen Rennwagen präzise steuern. Auf der Rückseite des Gehäuses ließ sich ein Kunststoffstift verstauen.",
                 "Rhythmos nutzte sowohl den Stick als auch den Touchscreen. Man konnte sich ein animiertes Musikvideo ansehen und dann im Takt mitklopfen, zu Jazz ebenso wie zu Rock. Der Handheld vibrierte im Rhythmus der Musik. Im Menü ließ sich die Vibration in drei Stufen regeln oder ganz ausschalten."
               ]
             },
             "ja": {
               "heading": "親指で横から押す",
               "paragraphs": [
-                "前の機種Wizで十字キーがあった位置に、Caanooではアナログスティックが付いた。ブログTGIGreenyのレビュアーは、親指を上に載せることも、横から押すこともできると書いている。わずかな傾きでも、エミュレーターのMAMEでレースカーのハンドルを細かく切れたという。プラスチック製のタッチペンは本体の背面に収まった。",
+                "前の機種Wizで十字キーがあった位置に、Caanooではアナログスティックが付いた。ブログTGIGreenyのレビュアーは、親指を上に載せることも、横から押すこともできると書いている。このスティックなら、エミュレーターのMAMEでレースカーのハンドルを細かく切れたという。プラスチック製のタッチペンは本体の背面に収まった。",
                 "『Rhythmos』ではスティックとタッチ画面の両方を使う。アニメーションの音楽ビデオを見てから、ジャズやロックなどの曲に合わせてリズムを刻む。拍子に合わせて本体も震えた。振動の強さは3段階から選べて、切ることもできた。"
               ]
             },
             "zh-CN": {
               "heading": "拇指从侧面轻轻一推",
               "paragraphs": [
-                "上一款掌机 Wiz 安装十字方向键的地方，Caanoo 换上了模拟摇杆。博客 TGIGreeny 的评测者既可以把拇指搭在摇杆顶上，也可以从侧面推动它。摇杆行程虽短，用来在 MAME 模拟器里开赛车，转向却很精准。机身背面还有一道槽，用来收纳塑料触控笔。",
+                "上一款掌机 Wiz 安装十字方向键的地方，Caanoo 换上了模拟摇杆。博客 TGIGreeny 的评测者既可以把拇指搭在摇杆顶上，也可以从侧面推动它。他觉得，用这根摇杆在 MAME 模拟器里开赛车，转向很精准。机身背面还有一道槽，用来收纳塑料触控笔。",
                 "《Rhythmos》里，摇杆和触摸屏都派得上用场。玩家可以先看一段动画音乐短片，再跟着爵士、摇滚等各种风格的曲子打拍子。机器也随节拍振动。设置里有三档振动强度可选，也可以把振动关掉。"
               ]
             }
