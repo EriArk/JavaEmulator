@@ -1,0 +1,175 @@
+{
+  "id": "thumby-color",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Color-Games/blob/d558b87943e04389f775be29fc9cfaffd79b1bbf/BustAThumb/arcade_description.txt",
+      "type": "developer",
+      "language": "en",
+      "date": "2025-01-09",
+      "by": "TinyCircuits / GitHub",
+      "title": "BustAThumb",
+      "locator": "Arcade description and author line at the early tester commit",
+      "supports": "SunnyChowTheGuy’s credit, objective and role as an early tester.",
+      "passages": [
+        "card",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://github.com/TinyCircuits/TinyCircuits-Thumby-Color-Games/blob/d558b87943e04389f775be29fc9cfaffd79b1bbf/BustAThumb/GamePage.py#L341",
+      "type": "developer",
+      "language": "en",
+      "date": "2025-01-09",
+      "by": "SunnyChowTheGuy / TinyCircuits",
+      "title": "BustAThumb, GamePage.py",
+      "locator": "Lines 26–30, 63–107, 129–185, 203–204, 303–365, 391–416 and 441–462",
+      "supports": "Side bounces, inputs, three or more, ten points per direct bubble, bonus n × (n + 1) × 10. Timer, game over motor effect and white texture from bottom up.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://tinycircuits.com/products/thumby-color",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "Thumby Color",
+      "locator": "Games, Rumble Motor and Technical Specifications",
+      "supports": "128 × 128 backlit colour display, size, USB-C, controller layout, RP2350 chip, MicroPython and rumble motor.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.digitec.ch/de/page/endlich-auch-ohne-fingernaegel-steuerbar-thumby-color-im-test-37365",
+      "type": "contemporary review",
+      "language": "de",
+      "date": "2025-06-26",
+      "by": "Martin Jud / Digitec",
+      "title": "Endlich auch ohne Fingernägel steuerbar: Thumby Color im Test",
+      "locator": "Was kann der farbige Däumling and remarks by the Bust a Thumb photograph",
+      "supports": "Button size and subjective feel, visual fatigue and speed of the bubbles on the review unit.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://tinycircuits.com/blogs/news/thumby-color-kickstarter-is-here",
+      "type": "primary",
+      "language": "en",
+      "date": "2024-08-14",
+      "by": "Maddox Graham / TinyCircuits",
+      "title": "The Thumby Color Kickstarter is HERE!",
+      "locator": "Opening paragraphs",
+      "supports": "Dimensions of shell, display, new processor and rumble.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://tinycircuits.com/products/thumby",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "Thumby – The Tiny Playable, Programmable Keychain",
+      "locator": "Dimensions and controls",
+      "supports": "Original’s width and height, six controls to compare with new layout.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.notebookcheck.net/Thumby-Color-launches-as-pocket-sized-retro-gaming-handheld-with-Game-Boy-Advance-looks-for-49.873549.0.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2024-08-09",
+      "by": "Alex Alderson / Notebookcheck",
+      "title": "Thumby Color launches as pocket-sized retro gaming handheld with Game Boy Advance looks for $49",
+      "locator": "Final paragraph before the source credit",
+      "supports": "US dollar pledge on Kickstarter by colour and extra delivery costs.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://thumby-color.backerkit.com/hosted_preorders/project_updates?page=2",
+      "type": "primary",
+      "language": "en",
+      "date": "2024-08-08",
+      "by": "Ken Burns and TinyCircuits / BackerKit",
+      "title": "Thumby Color project updates, page 2",
+      "locator": "8 August and 11 September updates",
+      "supports": "41 minutes according to the campaign, production in Akron, Ohio.",
+      "passages": [
+        "facts",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://thumby-color.backerkit.com/hosted_preorders/project_updates",
+      "type": "primary",
+      "language": "en",
+      "date": "2024-12-26",
+      "by": "Ken Burns and TinyCircuits / BackerKit",
+      "title": "Thumby Color project updates",
+      "locator": "26 December 2024 production and shipping sections and 28 May 2025 production report",
+      "supports": "500 boards, 271 orders and estimated 400 units sent. USB programming workstation, testing each unit and new order for glass in 2025.",
+      "passages": [
+        "3.2",
+        "3.3"
+      ]
+    },
+    {
+      "url": "https://signalakron.org/think-small-win-big-tallmadge-tiny-tech-success-story/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2025-09-08",
+      "by": "Abby Cymerman / Signal Akron",
+      "title": "Think small, win big: Tallmadge’s tiny tech success story",
+      "locator": "The next generation of Thumby",
+      "supports": "Approximate number built by late August 2025.",
+      "passages": [
+        "3.3"
+      ]
+    },
+    {
+      "url": "https://color.thumby.us/FAQ/",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "TinyCircuits",
+      "title": "Thumby Color FAQ",
+      "locator": "How to Play Original Thumby Games, steps 1–5 and the launcher note",
+      "supports": "Thonny, lib from CoreThumbyFiles, game folders in /Games and question mark icons for first-generation titles.",
+      "passages": [
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "A product announcement counts eight buttons while the retail list also names a menu switch. Controls are described individually. Production dimensions follow TinyCircuits. Jud’s report is one person’s experience. A game in the official collection and on his machine is not evidence of every factory bundle. Scores are calculated from the cited revision, not a playtest.",
+    "The campaign page contains several reports on different dates. The 2025 glass order has no direct conversion to units sent or defective. The 4,000 figure is production, not orders or retail sales. The FAQ describes installing libraries, which does not establish compatibility with every old title. The German article and the colour FAQ were read through the indexed editions."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

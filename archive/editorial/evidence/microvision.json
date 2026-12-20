@@ -1,0 +1,235 @@
+{
+  "id": "microvision",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://time.com/archive/6846299/living-those-beeping-thinking-toys/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1979-12-10",
+      "by": "John Skow / TIME",
+      "title": "Living: Those Beeping, Thinking Toys",
+      "locator": "Microvision passage following the Fred Bucy interview",
+      "supports": "Manhattan executive, morning spent playing, 542 display, paddle and wall, about $50 with the game.",
+      "passages": [
+        "card",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://artsandculture.google.com/asset/handheld-video-game-system-handheld-video-game-microvision-programmable-electronic-game-system-milton-bradley-company/jQGaJKrRSvMQOQ?hl=en",
+      "type": "collection",
+      "language": "en",
+      "date": "1979",
+      "by": "The Strong National Museum of Play / Google Arts & Culture",
+      "title": "Microvision Programmable Electronic Game System",
+      "locator": "Handheld system, collection description and dating",
+      "supports": "Milton Bradley, US model, 1979 object, controls and full face cartridge.",
+      "passages": [
+        "card",
+        "facts",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.washingtonpost.com/archive/lifestyle/1979/02/27/zip-zip-zounds/ef031bd6-7349-4b10-a028-e8b4660ee1d5/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1979-02-26",
+      "by": "Tom Zito / The Washington Post",
+      "title": "ZIP! ZIP! ZOUNDS!",
+      "locator": "76th Annual Toy Fair, list following Simon",
+      "supports": "Trade show preview priced it at $30. Public page dated February 26, archive path February 27.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.csmonitor.com/layout/set/amphtml/1980/1126/112651.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1980-11-26",
+      "by": "Lynde McCormick / The Christian Science Monitor",
+      "title": "Computerized Playthings",
+      "locator": "Los Angeles report on Smith Engineering",
+      "supports": "Jay Smith’s electronic football habit, prototype work and relationship with Milton Bradley.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://patents.google.com/patent/US4359222A/en",
+      "type": "primary",
+      "language": "en",
+      "date": "1982-11-16",
+      "by": "Jay Smith III, Gerald S. Karr, Lawrence T. Jones / USPTO",
+      "title": "Hand-held electronic game playing device with replaceable cartridges, US4359222A",
+      "locator": "Filed 30 October 1978, drawing 1, description of base, microprocessor and overlay",
+      "supports": "Three inventors and date, proposed design with a reusable display and processor in the cartridge.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://padandpixel.com/how-the-microvision-inspired-nintendos-game-and-watch/",
+      "type": "secondary",
+      "language": "en",
+      "date": "2021-03-27",
+      "by": "Brian Crecente / Pad & Pixel",
+      "title": "How the Microvision Inspired Nintendo’s Game and Watch",
+      "locator": "Account of Jay Smith’s Retro Gaming RoundUp interview",
+      "supports": "Smith’s retrospective explanation of the cost choice and reuse of the LCD. No reliance on its Nintendo speculation or financial figures.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.handheldmuseum.com/Manuals/MB-Microvision.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1980-05",
+      "by": "Milton Bradley / Handheld Museum",
+      "title": "Block Buster. Microvision Game Booklet",
+      "locator": "US 4952, rev. 5/80, pp. 2–5",
+      "supports": "One working and one spare battery, insertion at angle, GO sequence, paddle, slow serve, scoring per row, 96 per wall, roll-over and LCD warnings.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "3.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://github.com/mamedev/mame/blob/774a180df2b6ef9c53e48337792256817c50f768/src/mame/miltonbradley/microvision.cpp",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-08-02",
+      "by": "Wilbert Pol and hap / MAME",
+      "title": "microvision.cpp",
+      "locator": "Hardware notes and input ports",
+      "supports": "16 by 16 LCD, membrane with twelve buttons, control knob and game processor placement. Date of source revision.",
+      "passages": [
+        "facts",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.handheldmuseum.com/MB/uVUS.htm",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Handheld Museum",
+      "title": "Milton Bradley Microvision (U.S.)",
+      "locator": "Model 4952, chips and battery changes",
+      "supports": "Early and revised battery compartments. Texas Instruments and Intel cartridges. Hoffberg attribution.",
+      "passages": [
+        "facts",
+        "3.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://github.com/mamedev/mame/blob/954def46685cd0276671138fbd032036b1a771fb/hash/microvision.xml",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-09-04",
+      "by": "MAME",
+      "title": "Milton Bradley Microvision cartridges",
+      "locator": "Header 4971, Connect Four versions and Cosmic Hunter entry",
+      "supports": "Two preserved Connect Four processor variants, original years for both games. Date of source revision.",
+      "passages": [
+        "facts",
+        "3.2",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://dadgum.com/giantlist/list.html",
+      "type": "secondary",
+      "language": "en",
+      "date": "2026-12-19",
+      "by": "James Hague",
+      "title": "The Giant List of Classic Game Programmers",
+      "locator": "Hoffberg, Robert. Microvision entries",
+      "supports": "Connect Four and Cosmic Hunter assignments. Date of list update.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.handheldmuseum.com/Manuals/MB-uVConnectFour.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1979",
+      "by": "Milton Bradley / Handheld Museum",
+      "title": "Connect Four",
+      "locator": "US 4971, rules 5–6 and 12",
+      "supports": "Knob selects a column, DROP and COMP buttons, computer assumes the player’s markers.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.handheldmuseum.com/Manuals/MB-uVCosmicHunter.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "1981",
+      "by": "Milton Bradley / Handheld Museum",
+      "title": "Cosmic Hunter",
+      "locator": "US 4177-X1, pp. 2–6, figures 1 and 2",
+      "supports": "Blinking square, distance of two squares, diagonal asymmetry and animated barrier.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://forums.atariage.com/topic/275386-microvision-replacement-screen-project-pre-order-purchase-here/",
+      "type": "primary",
+      "language": "en",
+      "date": "2018-02-10",
+      "by": "5-11under / AtariAge",
+      "title": "Microvision replacement screen project",
+      "locator": "Original 10 February post, status later updated",
+      "supports": "Displays darkening, quotations for replacement LCDs and call for orders.",
+      "passages": [
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://forums.atariage.com/topic/313333-milton-bradley-microvision-lcd-replacement-displays/page/8/",
+      "type": "primary",
+      "language": "en",
+      "date": "2021-03-22",
+      "by": "Deteacher / AtariAge",
+      "title": "Milton Bradley Microvision LCD replacement displays",
+      "locator": "Page 8, post thanking Mr. B, 22 March",
+      "supports": "Replacement panel alone did not solve this repair. Display chip replaced and paddle control serviced.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The toy fair price is a press estimate months before the Christmas report. Neither is a verified national list price. The three-digit readout counts up again after 999. Five walls and 62 points is a minimum if the counter had turned over, not an exact count of the executive’s walls. Title follows the box and booklet rather than TIME’s spelling.",
+    "The patent describes a design, not every detail of the retail unit. Smith’s reasoning comes from a published account of an audio interview. Hague and Handheld Museum agree on the programming credits, which are absent from the printed rules. The two-battery version differs from the 1980 US booklet. The repair is one owner’s report from a separate thread. No sales total or day of US release established."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

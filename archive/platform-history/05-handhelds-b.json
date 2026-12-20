@@ -3428,9 +3428,21 @@
       "image": "design-concepts/platform-stickers/microvision.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://github.com/mamedev/mame/blob/master/src/mame/miltonbradley/microvision.cpp",
-        "https://github.com/mamedev/mame/blob/master/hash/microvision.xml",
-        "https://www.computinghistory.org.uk/det/60105/Microvision/"
+        "https://time.com/archive/6846299/living-those-beeping-thinking-toys/",
+        "https://artsandculture.google.com/asset/handheld-video-game-system-handheld-video-game-microvision-programmable-electronic-game-system-milton-bradley-company/jQGaJKrRSvMQOQ?hl=en",
+        "https://www.washingtonpost.com/archive/lifestyle/1979/02/27/zip-zip-zounds/ef031bd6-7349-4b10-a028-e8b4660ee1d5/",
+        "https://www.csmonitor.com/layout/set/amphtml/1980/1126/112651.html",
+        "https://patents.google.com/patent/US4359222A/en",
+        "https://padandpixel.com/how-the-microvision-inspired-nintendos-game-and-watch/",
+        "https://www.handheldmuseum.com/Manuals/MB-Microvision.pdf",
+        "https://github.com/mamedev/mame/blob/774a180df2b6ef9c53e48337792256817c50f768/src/mame/miltonbradley/microvision.cpp",
+        "https://www.handheldmuseum.com/MB/uVUS.htm",
+        "https://github.com/mamedev/mame/blob/954def46685cd0276671138fbd032036b1a771fb/hash/microvision.xml",
+        "https://dadgum.com/giantlist/list.html",
+        "https://www.handheldmuseum.com/Manuals/MB-uVConnectFour.pdf",
+        "https://www.handheldmuseum.com/Manuals/MB-uVCosmicHunter.pdf",
+        "https://forums.atariage.com/topic/275386-microvision-replacement-screen-project-pre-order-purchase-here/",
+        "https://forums.atariage.com/topic/313333-milton-bradley-microvision-lcd-replacement-displays/page/8/"
       ],
       "specs": {
         "display": "16 × 16 px",
@@ -3438,38 +3450,569 @@
       },
       "copy": {
         "en": {
-          "headline": "A processor in every cartridge",
-          "article": "In 1979, Milton Bradley introduced one of the earliest handheld systems with interchangeable games. The Microvision's remarkable idea was to place the processor inside each cartridge, which also replaced most of the front of the machine. Each game could therefore present its own labelled controls. A modest sixteen-by-sixteen display still supported a distinct catalogue. Long before the Game Boy, Microvision offered an early glimpse of how a single pocket device could become several different gaming worlds."
+          "headline": "A morning worth 542 points",
+          "article": "In December 1979, TIME described a Manhattan executive appalled at having spent the whole morning turning a little knob. Then he wanted to show off his score. The grey screen read 542. He’d been playing Block Buster on Milton Bradley’s Microvision, bouncing a ball against a brick wall with a tiny paddle. It took some work to put those three digits on the screen."
         },
         "ru": {
-          "headline": "Процессор в каждом картридже",
-          "article": "В 1979 году Milton Bradley предложила одну из первых портативных приставок со сменными играми. Необычность Microvision заключалась в том, что процессор находился в каждом картридже, который одновременно заменял почти всю лицевую панель. Для каждой игры можно было подобрать собственную раскладку кнопок. Скромный экран в шестнадцать на шестнадцать точек не помешал появлению самостоятельного каталога. Задолго до Game Boy Microvision показала, что одна карманная игрушка может вмещать несколько игровых миров."
+          "headline": "Утро на 542 очка",
+          "article": "В декабре 1979 года журнал TIME рассказал о менеджере с Манхэттена. Тот с ужасом обнаружил, что всё утро крутил маленькую ручку. А потом тут же похвастался результатом. На сером экранчике было число 542. Он играл в Block Buster на приставке Microvision компании Milton Bradley и крошечной ракеткой отбивал мяч в кирпичную стену. Ради трёх таких цифр на экране стоило потрудиться."
         },
         "es": {
-          "headline": "Un procesador en cada cartucho",
-          "article": "En 1979, Milton Bradley presentó uno de los primeros sistemas portátiles con juegos intercambiables. La notable idea de Microvision fue colocar el procesador dentro de cada cartucho, lo que también reemplazó la mayor parte del frente de la máquina. Por tanto, cada juego podría presentar sus propios controles etiquetados. Una modesta exhibición de dieciséis por dieciséis todavía sostenía un catálogo distinto. Mucho antes de Game Boy, Microvision ofreció una visión temprana de cómo un solo dispositivo de bolsillo podía convertirse en varios mundos de juego diferentes."
+          "headline": "Una mañana de 542 puntos",
+          "article": "En diciembre de 1979, la revista TIME habló de un ejecutivo de Manhattan horrorizado al darse cuenta de que se había pasado la mañana girando una ruedecita. Acto seguido quiso presumir de puntuación. La pantalla gris marcaba 542. Había estado jugando a Block Buster en la Microvision de Milton Bradley, devolviendo una pelota contra un muro de ladrillos con una pala diminuta. Llegar a esas tres cifras tenía su mérito."
         },
         "pt-BR": {
-          "headline": "Um processador em cada cartucho",
-          "article": "Em 1979, Milton Bradley introduziu um dos primeiros sistemas portáteis com jogos intercambiáveis. A ideia notável da Microvision foi colocar o processador dentro de cada cartucho, o que também substituiu a maior parte da frente da máquina. Cada jogo poderia, portanto, apresentar seus próprios controles rotulados. Uma modesta tela de dezesseis por dezesseis ainda sustentava um catálogo distinto. Muito antes do Game Boy, a Microvision ofereceu um vislumbre de como um único dispositivo de bolso poderia se tornar vários mundos de jogos diferentes."
+          "headline": "Uma manhã de 542 pontos",
+          "article": "Em dezembro de 1979, a revista TIME contou a história de um executivo de Manhattan que ficou horrorizado ao se dar conta de que passara a manhã girando um botãozinho. Logo depois quis exibir a pontuação. A tela cinza marcava 542. Ele estava jogando Block Buster no Microvision da Milton Bradley, rebatendo uma bola contra um muro de tijolos com uma raquete minúscula. Chegar àqueles três algarismos dava trabalho."
         },
         "fr": {
-          "headline": "Un processeur dans chaque cartouche",
-          "article": "En 1979, Milton Bradley a présenté l’un des premiers systèmes portables dotés de jeux interchangeables. L'idée remarquable de Microvision était de placer le processeur à l'intérieur de chaque cartouche, qui remplaçait également la majeure partie de la façade de la machine. Chaque jeu pourrait donc présenter ses propres commandes étiquetées. Un modeste présentoir de seize sur seize supportait toujours un catalogue distinct. Bien avant la Game Boy, Microvision offrait un premier aperçu de la façon dont un seul appareil de poche pouvait devenir plusieurs mondes de jeu différents."
+          "headline": "Une matinée à 542 points",
+          "article": "En décembre 1979, le magazine TIME racontait l’histoire d’un cadre de Manhattan effaré d’avoir passé sa matinée à tourner un petit bouton. L’instant d’après, il tenait à montrer son score. L’écran gris affichait 542. Il avait joué à Block Buster sur la Microvision de Milton Bradley, renvoyant une balle contre un mur de briques à l’aide d’une minuscule raquette. Il fallait du métier pour afficher ces trois chiffres."
         },
         "de": {
-          "headline": "Ein Prozessor in jeder Kassette",
-          "article": "1979 stellte Milton Bradley eines der ersten Handheld-Systeme mit austauschbaren Spielen vor. Die bemerkenswerte Idee von Microvision bestand darin, den Prozessor in jeder Kassette zu platzieren, wodurch auch ein Großteil der Vorderseite des Geräts ersetzt wurde. Jedes Spiel könnte daher seine eigenen beschrifteten Steuerelemente aufweisen. Eine bescheidene Ausstellung im Format sechzehn mal sechzehn unterstützte immer noch einen eindeutigen Katalog. Lange vor dem Game Boy bot Microvision einen ersten Einblick, wie aus einem einzigen Taschengerät mehrere verschiedene Spielwelten werden könnten."
+          "headline": "Ein Vormittag für 542 Punkte",
+          "article": "Im Dezember 1979 berichtete das Magazin TIME von einem Manager aus Manhattan, der entsetzt feststellte, dass er den ganzen Vormittag an einem kleinen Knopf gedreht hatte. Gleich darauf wollte er mit seinem Punktestand angeben. Auf dem grauen Bildschirm stand 542. Er hatte auf dem Microvision von Milton Bradley Block Buster gespielt und mit einem winzigen Schläger einen Ball gegen eine Ziegelmauer geschlagen. Für diese drei Ziffern musste man einiges tun."
         },
         "ja": {
-          "headline": "すべてのカートリッジにプロセッサーを搭載",
-          "article": "1979 年に、ミルトン ブラッドリーは、交換可能なゲームを備えた最も初期のハンドヘルド システムの 1 つを導入しました。 Microvision の注目に値するアイデアは、各カートリッジ内にプロセッサーを配置することであり、これによりマシンの前面の大部分も置き換えられました。したがって、各ゲームは独自のラベル付きコントロールを表示できます。控えめな 16 × 16 のディスプレイでも、個別のカタログをサポートしていました。ゲームボーイのずっと前に、マイクロビジョンは、1 つのポケット デバイスがどのようにして複数の異なるゲームの世界になるのかを初期に垣間見せました。"
+          "headline": "午前いっぱいかけて542点",
+          "article": "1979年12月、米誌『タイム』はマンハッタンで働くある会社幹部の話を紹介した。午前中ずっと小さなつまみを回していたことに自分でもあきれた様子だったのに、すぐに得点を自慢し始めた。灰色の画面には542とある。ミルトン・ブラッドリーの携帯ゲーム機Microvisionで『Block Buster』を遊び、小さなパドルでレンガの壁にボールを打ち返し続けたのだ。この3桁を出すのはなかなか大変だ。"
         },
         "zh-CN": {
-          "headline": "每张卡带都有处理器",
-          "article": "1979 年，Milton Bradley 推出了最早一批可更换游戏的掌机之一。Microvision 的巧思在于把处理器放进每张卡带。换上卡带时，机身正面的大部分也随之换掉，因此每款游戏都可以带有自己标好用途的按键。虽然屏幕只有 16×16 像素，它仍拥有一批风格各异的游戏。早在 Game Boy 问世前，Microvision 已展示了一台小小掌机如何容纳多个游戏世界。"
+          "headline": "一上午打出 542 分",
+          "article": "1979 年 12 月，《时代》周刊写到曼哈顿的一位公司高管。他吃惊地发现，自己竟然转了一上午的小旋钮。转眼间，他就忍不住炫耀起成绩来。灰色屏幕上显示着 542。他在米尔顿·布拉德利的 Microvision 掌机上玩《Block Buster》，用一块小挡板把球弹向砖墙。要打出这三个数字可得费点功夫。"
         }
-      }
+      },
+      "sourceLabels": [
+        "TIME · Living: Those Beeping, Thinking Toys · 1979-12-10",
+        "Google Arts & Culture · Microvision Programmable Electronic Game System · 1979",
+        "The Washington Post · ZIP! ZIP! ZOUNDS! · 1979-02-26",
+        "The Christian Science Monitor · Computerized Playthings · 1980-11-26",
+        "USPTO · Hand-held electronic game playing device with replaceable cartridges, US4359222A · 1982-11-16",
+        "Pad & Pixel · How the Microvision Inspired Nintendo’s Game and Watch · 2021-03-27",
+        "Handheld Museum · Block Buster. Microvision Game Booklet · 1980-05",
+        "MAME · microvision.cpp · 2026-08-02",
+        "Handheld Museum · Milton Bradley Microvision (U.S.)",
+        "MAME · Milton Bradley Microvision cartridges · 2026-09-04",
+        "James Hague · The Giant List of Classic Game Programmers · 2026-12-19",
+        "Handheld Museum · Connect Four · 1979",
+        "Handheld Museum · Cosmic Hunter · 1981",
+        "AtariAge · Microvision replacement screen project · 2018-02-10",
+        "AtariAge · Milton Bradley Microvision LCD replacement displays · 2021-03-22"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The 542-point morning",
+          "The Strong’s US unit",
+          "New York Toy Fair preview",
+          "Visiting Smith Engineering",
+          "The three inventors’ patent",
+          "Smith on processor costs",
+          "Block Buster rules and scores",
+          "Screen and membrane switches",
+          "US console revisions",
+          "Two Connect Four chips",
+          "Hoffberg’s two games",
+          "Switching sides in Connect Four",
+          "Cosmic Hunter firing range",
+          "Ordering replacement screens",
+          "Deteacher’s repair report"
+        ],
+        "ru": [
+          "Утро на 542 очка",
+          "Американский экземпляр музея The Strong",
+          "Показ на ярмарке в Нью-Йорке",
+          "В гостях у Smith Engineering",
+          "Патент трёх изобретателей",
+          "Смит о цене процессоров",
+          "Правила и очки в Block Buster",
+          "Экран и мембранные кнопки",
+          "Варианты приставки в США",
+          "Два процессора Connect Four",
+          "Две игры Хоффберга",
+          "Смена сторон в Connect Four",
+          "Дистанция выстрела в Cosmic Hunter",
+          "Заказ новых экранов",
+          "Рассказ Deteacher о ремонте"
+        ],
+        "es": [
+          "La mañana de los 542 puntos",
+          "Unidad estadounidense de The Strong",
+          "Avance en la feria de Nueva York",
+          "Visita a Smith Engineering",
+          "Patente de los tres inventores",
+          "Smith y el coste de los procesadores",
+          "Reglas y puntos en Block Buster",
+          "Pantalla y teclas de membrana",
+          "Versiones de la consola en EE. UU.",
+          "Dos procesadores de Connect Four",
+          "Los dos juegos de Hoffberg",
+          "Cambiar de lado en Connect Four",
+          "Alcance en Cosmic Hunter",
+          "Pedido de pantallas de repuesto",
+          "La reparación según Deteacher"
+        ],
+        "pt-BR": [
+          "A manhã de 542 pontos",
+          "Modelo americano do museu The Strong",
+          "Prévia na feira de Nova York",
+          "Visita à Smith Engineering",
+          "Patente dos três inventores",
+          "Smith e o custo dos processadores",
+          "Regras e pontos em Block Buster",
+          "Tela e teclas de membrana",
+          "Versões americanas do console",
+          "Dois processadores de Connect Four",
+          "Dois jogos de Hoffberg",
+          "Troca de lados em Connect Four",
+          "Distância de tiro em Cosmic Hunter",
+          "Pedido de telas de reposição",
+          "Relato de reparo de Deteacher"
+        ],
+        "fr": [
+          "La matinée à 542 points",
+          "Modèle américain du musée The Strong",
+          "Présentation au salon de New York",
+          "Visite chez Smith Engineering",
+          "Brevet des trois inventeurs",
+          "Smith et le coût des processeurs",
+          "Règles et score de Block Buster",
+          "Écran et touches à membrane",
+          "Variantes de la console américaine",
+          "Deux processeurs pour Connect Four",
+          "Deux jeux de Hoffberg",
+          "Changer de camp dans Connect Four",
+          "Portée du tir dans Cosmic Hunter",
+          "Commande d’écrans de rechange",
+          "La réparation racontée par Deteacher"
+        ],
+        "de": [
+          "Der Vormittag mit 542 Punkten",
+          "US-Gerät im Museum The Strong",
+          "Vorschau auf der New Yorker Spielwarenmesse",
+          "Besuch bei Smith Engineering",
+          "Patent der drei Erfinder",
+          "Smith zu den Prozessorkosten",
+          "Block Buster, Regeln und Punkte",
+          "Anzeige und Folientasten",
+          "US-Gerätevarianten",
+          "Zwei Chips für Connect Four",
+          "Hoffbergs zwei Spiele",
+          "Seitenwechsel bei Connect Four",
+          "Schussweite in Cosmic Hunter",
+          "Bestellung von Ersatzanzeigen",
+          "Deteachers Reparaturbericht"
+        ],
+        "ja": [
+          "午前中に542点",
+          "ストロング博物館の米国版",
+          "ニューヨーク玩具見本市の発表",
+          "スミス・エンジニアリング訪問記",
+          "発明者3人の特許",
+          "スミスが語るプロセッサーの費用",
+          "『Block Buster』のルールと得点",
+          "画面とメンブレンキー",
+          "米国本体の仕様変更",
+          "『Connect Four』の2種類のチップ",
+          "ホフバーグの2作品",
+          "『Connect Four』の陣営交代",
+          "『Cosmic Hunter』の射程",
+          "交換用液晶の注文",
+          "Deteacherの修理体験記"
+        ],
+        "zh-CN": [
+          "一上午的 542 分",
+          "斯特朗博物馆的美版机",
+          "纽约玩具展预告",
+          "走访 Smith Engineering",
+          "三位发明人的专利",
+          "史密斯谈处理器成本",
+          "《Block Buster》的规则与计分",
+          "屏幕与薄膜按键",
+          "美版主机的改动",
+          "《Connect Four》的两种芯片",
+          "霍夫伯格的两款游戏",
+          "《Connect Four》互换阵营",
+          "《Cosmic Hunter》的射程",
+          "订购替换屏幕",
+          "Deteacher 的维修记录"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          7
+        ],
+        "facts": [
+          2,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Five walls and counting",
+              "paragraphs": [
+                "At the New York Toy Fair in February, The Washington Post put the price of the new handheld at $30. By the Christmas shopping season, TIME’s John Skow was quoting about $50 with Block Buster.",
+                "Choose a slow serve and even that game had a surprise. Knock a brick out of the top row and the ball sped up. The three rows paid one, two and three points per brick. Clearing a wall earned 96 points. A score of 542 meant at least five whole walls and another 62 points."
+              ]
+            },
+            "ru": {
+              "heading": "Пять стен с лишним",
+              "paragraphs": [
+                "В феврале в репортаже с нью-йоркской ярмарки игрушек газета The Washington Post оценила новую приставку в 30 долларов. В разгар рождественских покупок Джон Скоу из TIME называл уже около 50 долларов за комплект с Block Buster.",
+                "Даже если выбрать медленную подачу, при первом же попадании в верхний ряд мяч ускорялся. За кирпичи нижнего, среднего и верхнего рядов давали соответственно одно, два и три очка. Целая стена стоила 96 очков. Значит, ради результата в 542 очка пришлось снести как минимум пять стен и набрать ещё 62 очка."
+              ]
+            },
+            "es": {
+              "heading": "Cinco muros y pico",
+              "paragraphs": [
+                "En febrero, en su crónica de la Feria del Juguete de Nueva York, The Washington Post puso precio a la nueva consola portátil, 30 dólares. En plena campaña navideña, John Skow, de TIME, ya hablaba de unos 50 dólares con Block Buster.",
+                "Incluso el saque lento tenía truco. En cuanto rompías un ladrillo de la fila superior, la pelota se aceleraba. Cada ladrillo de abajo valía un punto, los de en medio dos y los de arriba tres. Derribar un muro entero sumaba 96 puntos. Para llegar a 542 había que echar abajo al menos cinco muros y conseguir otros 62 puntos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Cinco muros e mais um pouco",
+              "paragraphs": [
+                "Em fevereiro, na cobertura da Feira de Brinquedos de Nova York, o jornal The Washington Post estimou em 30 dólares o preço do novo portátil. Na época das compras de Natal, John Skow, da TIME, já falava em cerca de 50 dólares com Block Buster.",
+                "Até o saque lento guardava uma surpresa. Bastava acertar um tijolo da fileira de cima para a bola acelerar. Os tijolos de baixo valiam um ponto, os do meio dois e os de cima três. Derrubar um muro inteiro rendia 96 pontos. Para chegar a 542, era preciso destruir pelo menos cinco muros e marcar mais 62 pontos."
+              ]
+            },
+            "fr": {
+              "heading": "Cinq murs et quelques briques",
+              "paragraphs": [
+                "En février, dans son reportage au Salon du jouet de New York, le Washington Post estimait le prix de la nouvelle console portable à 30 dollars. À l’approche de Noël, John Skow, de TIME, parlait d’une cinquantaine de dollars avec Block Buster.",
+                "Même le service lent réservait une surprise. Dès qu’on cassait une brique de la rangée du haut, la balle accélérait. Chaque brique du bas rapportait un point, celles du milieu deux et celles du haut trois. Un mur entier valait 96 points. Pour en marquer 542, il fallait abattre au moins cinq murs et gagner encore 62 points."
+              ]
+            },
+            "de": {
+              "heading": "Fünf Mauern und ein bisschen mehr",
+              "paragraphs": [
+                "Im Februar schätzte die Washington Post in ihrem Bericht von der New Yorker Spielwarenmesse den Preis des neuen Handhelds auf 30 Dollar. Im Weihnachtsgeschäft schrieb John Skow in TIME von rund 50 Dollar einschließlich Block Buster.",
+                "Selbst der langsame Aufschlag hatte es in sich. Sobald man einen Stein aus der obersten Reihe herausschlug, wurde der Ball schneller. Jeder Stein unten brachte einen Punkt, in der Mitte zwei und oben drei. Eine ganze Mauer war 96 Punkte wert. Für 542 Punkte musste man mindestens fünf Mauern abtragen und weitere 62 Punkte sammeln."
+              ]
+            },
+            "ja": {
+              "heading": "壁5枚とあと少し",
+              "paragraphs": [
+                "2月にニューヨークの玩具見本市を取材した『ワシントン・ポスト』紙は、新しい携帯ゲーム機の価格を30ドルと伝えた。クリスマス商戦の頃には『タイム』のジョン・スカウが『Block Buster』付きで約50ドルと書いている。",
+                "サーブの速度を遅く設定しても、最上段のレンガを崩すとボールが加速する。レンガ1個の得点は下段が1点、中段が2点、上段が3点。壁を全部崩すと96点になる。542点取るには少なくとも壁を5枚崩し、さらに62点稼ぐ必要があった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "五面墙还不够",
+              "paragraphs": [
+                "2 月，《华盛顿邮报》在纽约玩具展的报道中估计，这台新掌机售价 30 美元。到了圣诞购物季，《时代》周刊的约翰·斯考给出的价格是含《Block Buster》约 50 美元。",
+                "就算选了慢速发球，打掉最上排的一块砖，球也会突然加速。下排每块砖值一分，中排两分，上排三分。一整面墙共 96 分。要拿到 542 分，至少得拆掉五面墙，再多挣 62 分。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One screen, many processors",
+              "paragraphs": [
+                "Jay Smith sometimes tackled a problem by playing a quick game of electronic football. His team at Smith Engineering built prototypes for toy makers. On 30 October 1978 he filed a US patent application with Gerald Karr and Lawrence Jones for a handheld with interchangeable cartridges.",
+                "Smith later explained why the same display served every game. His team had worked out how to use a grid of liquid crystal dots and wanted to keep using it. Putting a cheap processor in each cartridge cost less, he recalled, than fitting one in the base."
+              ]
+            },
+            "ru": {
+              "heading": "Один экран и много процессоров",
+              "paragraphs": [
+                "Джей Смит, обдумывая задачу, порой успевал сыграть короткую партию в электронный американский футбол. Его команда в Smith Engineering собирала опытные образцы для производителей игрушек. 30 октября 1978 года Смит вместе с Джеральдом Карром и Лоуренсом Джонсом подал в США заявку на патент на портативную игру со сменными картриджами.",
+                "Позднее Смит объяснил, почему дисплей сделали общим для всех игр. Команда научилась выводить изображение на сетку жидкокристаллических точек и хотела использовать её снова и снова. По воспоминаниям Смита, поставить в каждый картридж по дешёвому процессору оказалось выгоднее, чем установить один в самой приставке."
+              ]
+            },
+            "es": {
+              "heading": "Una pantalla y muchos procesadores",
+              "paragraphs": [
+                "Para darle vueltas a un problema, Jay Smith a veces se echaba una partida rápida de fútbol americano electrónico. Su equipo de Smith Engineering hacía prototipos para fabricantes de juguetes. El 30 de octubre de 1978, Smith, Gerald Karr y Lawrence Jones solicitaron en Estados Unidos la patente de un juego portátil con cartuchos intercambiables.",
+                "Smith explicó años después por qué todos los juegos aprovechaban la misma pantalla. Habían aprendido a representar imágenes con una cuadrícula de puntos de cristal líquido y querían reutilizarla. Según recordaba, salía más barato poner un procesador económico en cada cartucho que instalar uno en la consola."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma tela e muitos processadores",
+              "paragraphs": [
+                "Às vezes, para pensar num problema, Jay Smith jogava uma partida rápida de futebol americano eletrônico. Sua equipe na Smith Engineering fazia protótipos para fabricantes de brinquedos. Em 30 de outubro de 1978, Smith, Gerald Karr e Lawrence Jones registraram nos Estados Unidos um pedido de patente de um jogo portátil com cartuchos intercambiáveis.",
+                "Anos depois, Smith explicou por que todos os jogos usavam a mesma tela. A equipe havia descoberto como formar imagens com uma grade de pontos de cristal líquido e queria reaproveitá-la. Segundo ele, saía mais barato pôr um processador simples em cada cartucho do que instalar um no aparelho."
+              ]
+            },
+            "fr": {
+              "heading": "Un écran et plusieurs processeurs",
+              "paragraphs": [
+                "Pour réfléchir à un problème, Jay Smith s’accordait parfois une petite partie de football américain électronique. Son équipe de Smith Engineering fabriquait des prototypes pour les industriels du jouet. Le 30 octobre 1978, Smith, Gerald Karr et Lawrence Jones ont déposé aux États-Unis une demande de brevet pour un jeu portable à cartouches interchangeables.",
+                "Smith a expliqué plus tard pourquoi tous les jeux utilisaient le même écran. Son équipe avait trouvé comment former des images avec une grille de points à cristaux liquides et comptait bien la réutiliser. Dans son souvenir, loger un processeur bon marché dans chaque cartouche coûtait moins cher qu’en installer un dans le boîtier."
+              ]
+            },
+            "de": {
+              "heading": "Ein Bildschirm, viele Prozessoren",
+              "paragraphs": [
+                "Wenn Jay Smith über ein Problem nachdachte, spielte er mitunter eine schnelle Runde elektronischen American Football. Sein Team bei Smith Engineering baute Prototypen für Spielzeughersteller. Am 30. Oktober 1978 meldete Smith zusammen mit Gerald Karr und Lawrence Jones in den USA ein tragbares Spielgerät mit Wechselmodulen zum Patent an.",
+                "Später erklärte Smith, warum sich alle Spiele einen Bildschirm teilten. Sein Team hatte herausgefunden, wie man Bilder auf einem Raster aus Flüssigkristallpunkten darstellt, und wollte es immer wieder nutzen. Nach seiner Erinnerung war ein günstiger Prozessor in jedem Modul billiger als ein einziger im Grundgerät."
+              ]
+            },
+            "ja": {
+              "heading": "一つの画面にいくつもの頭脳",
+              "paragraphs": [
+                "ジェイ・スミスは難題を考える時、電子ゲームのアメリカンフットボールをひと勝負することがあった。スミス・エンジニアリングのチームは玩具メーカー向けの試作機を作っていた。1978年10月30日、スミスはジェラルド・カー、ローレンス・ジョーンズとともにカートリッジ交換式の携帯ゲーム機を米国で特許出願した。",
+                "なぜどのゲームにも同じ画面を使うことにしたのか。スミスは後に、液晶の点を格子状に並べて絵を出す方法が見つかり、その画面を繰り返し使いたかったと説明した。本体にプロセッサーを1個積むよりも、安価なものを各カートリッジに載せるほうが安上がりだったという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一块屏幕，多个处理器",
+              "paragraphs": [
+                "杰伊·史密斯琢磨难题时，有时会先玩一小局美式橄榄球电子游戏。他在 Smith Engineering 的团队为玩具厂商制作样机。1978 年 10 月 30 日，史密斯与杰拉尔德·卡尔、劳伦斯·琼斯一起在美国为一台可更换卡带的掌机申请了专利。",
+                "史密斯后来解释，团队摸索出了用液晶点阵显示图像的办法，便想让同一块屏幕能反复用于不同游戏。据他回忆，给每张卡带装一颗便宜的处理器，成本比把一颗处理器装在主机里还低。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              7,
+              8
+            ],
+            [
+              8,
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A new face with every game",
+              "paragraphs": [
+                "Tilt the top of the cartridge into the slot and press the long panel down until it clicks. A window lines up with the screen, just 16 dots across and 16 down. The game’s own buttons now sit over a membrane with twelve switches underneath.",
+                "Even two copies of Connect Four could run on different processors. The MAME catalogue records one cartridge with an Intel 8021 and another with a Texas Instruments TMS1100. The name on the front stayed the same."
+              ]
+            },
+            "ru": {
+              "heading": "У каждой игры своя панель",
+              "paragraphs": [
+                "Заведите верхний край картриджа под углом в паз и прижмите длинную панель до щелчка. Окошко совпадёт с экраном размером всего 16 на 16 точек. Кнопки с обозначениями для конкретной игры лягут поверх мембраны с двенадцатью контактами.",
+                "Даже два экземпляра Connect Four могли работать на разных процессорах. В каталоге MAME описан один картридж с микросхемой Intel 8021 и другой с Texas Instruments TMS1100. Название игры на лицевой панели оставалось тем же."
+              ]
+            },
+            "es": {
+              "heading": "Una cara nueva con cada juego",
+              "paragraphs": [
+                "Introduce la parte superior del cartucho en ángulo y presiona el panel alargado hasta oír un clic. La ventanita se alinea con la pantalla de apenas 16 puntos por 16. Los botones del juego quedan sobre una membrana con doce interruptores debajo.",
+                "Incluso dos ejemplares de Connect Four podían funcionar con procesadores distintos. El catálogo de MAME registra un cartucho con un Intel 8021 y otro con un Texas Instruments TMS1100. El nombre en el frontal era el mismo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma frente nova a cada jogo",
+              "paragraphs": [
+                "Encaixe a parte de cima do cartucho de viés e pressione o painel comprido até ouvir um clique. A abertura se alinha com a tela de apenas 16 por 16 pontos. Os botões de cada jogo ficam sobre uma membrana com doze interruptores por baixo.",
+                "Até duas cópias de Connect Four podiam rodar em processadores diferentes. O catálogo do MAME registra um cartucho com um Intel 8021 e outro com um Texas Instruments TMS1100. O nome na frente era o mesmo."
+              ]
+            },
+            "fr": {
+              "heading": "Une nouvelle façade à chaque jeu",
+              "paragraphs": [
+                "Engagez le haut de la cartouche de biais dans la fente et rabattez le long panneau jusqu’au déclic. La fenêtre vient encadrer le petit écran de 16 points sur 16. Les boutons propres au jeu se placent sur une membrane qui recouvre douze contacts.",
+                "Deux exemplaires de Connect Four pouvaient même fonctionner avec des processeurs différents. Le catalogue de MAME recense une cartouche équipée d’un Intel 8021 et une autre dotée d’un Texas Instruments TMS1100. Le nom sur la façade restait le même."
+              ]
+            },
+            "de": {
+              "heading": "Für jedes Spiel eine neue Front",
+              "paragraphs": [
+                "Schieben Sie das obere Ende des Moduls schräg in den Schlitz und drücken Sie die lange Blende nach unten, bis sie einrastet. Das Fenster liegt nun über dem nur 16 mal 16 Punkte großen Bildschirm. Die Tasten des Spiels sitzen auf einer Folie mit zwölf Schaltkontakten darunter.",
+                "Selbst zwei Exemplare von Connect Four konnten auf unterschiedlichen Prozessoren laufen. Der MAME-Katalog führt ein Modul mit einem Intel 8021 und ein weiteres mit einem Texas Instruments TMS1100. Der Titel auf der Vorderseite blieb gleich."
+              ]
+            },
+            "ja": {
+              "heading": "ゲームごとに前面が変わる",
+              "paragraphs": [
+                "カートリッジの上端を斜めに差し込み、細長いパネルをカチッと音がするまで押し下げる。窓の下にはわずか縦横16ドットの画面。ゲームごとに違うボタンが、12個の接点を覆うシートに重なる。",
+                "同じ『Connect Four』でもプロセッサーが異なる場合がある。MAMEの目録にはIntel 8021を搭載したものと、テキサス・インスツルメンツのTMS1100を搭載したものがある。表に書いてあるゲーム名は同じだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "每换一款游戏就换一块面板",
+              "paragraphs": [
+                "把卡带上端斜插进槽里，再把长长的面板按下去，直到听见咔嗒一声。窗口正好对准横竖各 16 个点的小屏幕。游戏专用的按键盖在一层薄膜上，下面有十二个开关。",
+                "即使是同名的两张《Connect Four》卡带，也可能用不同的处理器。MAME 的目录里，一款用的是英特尔 8021，另一款用的是德州仪器 TMS1100。面板上的游戏名没有变。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              9,
+              10,
+              11,
+              12
+            ],
+            [
+              10,
+              11,
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "An opponent who plays for you",
+              "paragraphs": [
+                "Programmer Robert Hoffberg’s Connect Four used the knob to pick a column. Press DROP to release your piece. In trouble against the computer? Press COMP to swap sides and make the machine play your position.",
+                "For Cosmic Hunter in 1981, Hoffberg gave the player a blinking square. You could shoot a creature exactly two squares away, across or up and down. Get a square closer and it could attack you, even diagonally. Catch it and one of the obstacles came alive to take its place."
+              ]
+            },
+            "ru": {
+              "heading": "Соперник играет за вас",
+              "paragraphs": [
+                "В игре Connect Four программиста Роберта Хоффберга поворотом ручки выбираешь колонку. Нажимаешь DROP, и фишка падает вниз. Компьютер вот-вот выиграет? Кнопкой COMP можно поменяться с ним местами и заставить его играть за вас.",
+                "В игре Cosmic Hunter 1981 года Хоффберг дал игроку мигающий квадратик. Стрелять в чудовище можно было с расстояния ровно в две клетки по вертикали или горизонтали. Подойдёшь на клетку ближе, и оно может напасть даже по диагонали. Поймаешь его, и одно из препятствий оживёт и станет новым противником."
+              ]
+            },
+            "es": {
+              "heading": "Un rival que juega por ti",
+              "paragraphs": [
+                "En el Connect Four del programador Robert Hoffberg, la rueda permite elegir una columna. Pulsa DROP y caerá la ficha. ¿Te está ganando la máquina? Pulsa COMP para cambiar de bando y obligarla a jugar desde tu posición.",
+                "En Cosmic Hunter, de 1981, Hoffberg te puso al mando de un cuadrado parpadeante. Podías disparar a una criatura a exactamente dos casillas de distancia, en horizontal o en vertical. Si te acercabas una casilla más, podía atacarte incluso en diagonal. Al capturarla, uno de los obstáculos cobraba vida y ocupaba su lugar."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um adversário que joga por você",
+              "paragraphs": [
+                "No Connect Four do programador Robert Hoffberg, você gira o botão para escolher a coluna. Aperte DROP e a peça cai. O computador está levando a melhor? Aperte COMP para trocar de lado e obrigá-lo a jogar na sua posição.",
+                "Em Cosmic Hunter, de 1981, Hoffberg pôs o jogador no comando de um quadrado piscante. Dava para atirar numa criatura a exatas duas casas de distância na horizontal ou na vertical. Chegando uma casa mais perto, ela podia atacar até na diagonal. Ao capturá-la, um dos obstáculos ganhava vida e tomava seu lugar."
+              ]
+            },
+            "fr": {
+              "heading": "Un adversaire qui joue à votre place",
+              "paragraphs": [
+                "Dans le Connect Four du programmeur Robert Hoffberg, le bouton rotatif sert à choisir la colonne. Appuyez sur DROP et le jeton tombe. L’ordinateur a le dessus ? Avec COMP, vous échangez vos pions avec lui et c’est à lui de se tirer d’affaire.",
+                "Dans Cosmic Hunter, en 1981, Hoffberg a confié au joueur un carré clignotant. On pouvait tirer sur une créature à deux cases tout juste, à l’horizontale ou à la verticale. Une case de plus vers elle et elle pouvait attaquer, même en diagonale. Une fois la créature capturée, un obstacle prenait vie pour la remplacer."
+              ]
+            },
+            "de": {
+              "heading": "Ein Gegner, der für Sie spielt",
+              "paragraphs": [
+                "In Robert Hoffbergs Connect Four wählt man mit dem Drehknopf eine Spalte aus. Drücken Sie DROP und der Spielstein fällt hinein. Der Computer gewinnt die Oberhand? Mit COMP wechseln Sie die Seiten und überlassen der Maschine Ihre Stellung.",
+                "Für Cosmic Hunter gab Hoffberg dem Spieler 1981 ein blinkendes Quadrat. Auf eine Kreatur konnte man schießen, wenn sie waagerecht oder senkrecht genau zwei Felder entfernt war. Ein Feld näher und sie konnte sogar diagonal angreifen. Hatte man sie gefangen, erwachte eines der Hindernisse zum Leben und nahm ihren Platz ein."
+              ]
+            },
+            "ja": {
+              "heading": "代わりに指してくれる対戦相手",
+              "paragraphs": [
+                "ロバート・ホフバーグがプログラムした『Connect Four』では、つまみを回して列を選び、DROPを押すと駒が落ちる。コンピューターに負けそうになったら？ COMPを押して陣営を入れ替え、自分の局面を相手に任せることができる。",
+                "1981年の『Cosmic Hunter』でホフバーグがプレイヤーに与えたのは、点滅する四角だ。獲物が縦か横にちょうど2マス離れた時に撃てる。あと1マス近づくと、向こうは斜めからでも襲ってくる。捕獲すると障害物の一つが動き出し、次の獲物になる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "让对手替你下棋",
+              "paragraphs": [
+                "在罗伯特·霍夫伯格编写的《Connect Four》里，转动旋钮选一列，按 DROP 落子。眼看就要输给电脑了？按 COMP 就能互换阵营，让电脑接手你的局面。",
+                "到了 1981 年的《Cosmic Hunter》，霍夫伯格让玩家操纵一个闪烁的方块。猎物刚好在横向或纵向两格外时才能开枪。再靠近一格，它连斜着都能攻击你。抓住它之后，一块障碍物就会活过来，成为下一个猎物。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              7,
+              14
+            ],
+            [
+              15
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The paddle stops shaking",
+              "paragraphs": [
+                "The booklet warned that leaving the game switched on could permanently damage the display. As the machines aged, collectors found screens so dark they couldn’t play. In 2018 a member of the AtariAge forum began taking orders for replacement panels.",
+                "In 2021 a player called Deteacher described hours spent trying to get a picture with a new screen. A repairer found a faulty display chip and replaced it. He also took apart, cleaned and lubricated the control behind the knob. The paddle barely jittered anymore."
+              ]
+            },
+            "ru": {
+              "heading": "Ракетка перестаёт дрожать",
+              "paragraphs": [
+                "Инструкция предупреждала, что надолго оставленная включённой игра может безвозвратно испортить дисплей. С годами коллекционерам попадались аппараты с настолько потемневшим экраном, что играть было невозможно. В 2018 году участник форума AtariAge начал собирать заказы на новые экраны.",
+                "В 2021 году игрок под именем Deteacher рассказал, как часами пытался добиться изображения после замены экрана. Мастер нашёл и заменил неисправную микросхему дисплея. Заодно разобрал, почистил и смазал регулятор под ручкой. Ракетка на экране почти перестала дрожать."
+              ]
+            },
+            "es": {
+              "heading": "La pala deja de temblar",
+              "paragraphs": [
+                "El manual advertía que dejar el juego encendido demasiado tiempo podía dañar la pantalla de forma permanente. Con los años, los coleccionistas se encontraron con pantallas tan oscuras que era imposible jugar. En 2018, un miembro del foro AtariAge empezó a reunir pedidos de pantallas de repuesto.",
+                "En 2021, un jugador llamado Deteacher contó que se había pasado horas intentando obtener una imagen con una pantalla nueva. Un técnico detectó y sustituyó un chip de pantalla averiado. De paso, desmontó, limpió y lubricó el mecanismo de la rueda. La pala apenas temblaba ya."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A raquete para de tremer",
+              "paragraphs": [
+                "O manual avisava que deixar o jogo ligado por muito tempo podia danificar a tela de forma permanente. Com o passar dos anos, colecionadores encontraram telas tão escuras que era impossível jogar. Em 2018, um participante do fórum AtariAge começou a reunir pedidos de telas de reposição.",
+                "Em 2021, o jogador Deteacher contou que passara horas tentando fazer aparecer uma imagem com a tela nova. Um técnico encontrou um chip de vídeo com defeito e fez a troca. Aproveitou para desmontar, limpar e lubrificar o mecanismo do botão giratório. A raquete quase não tremia mais."
+              ]
+            },
+            "fr": {
+              "heading": "La raquette cesse de trembler",
+              "paragraphs": [
+                "La notice prévenait qu’en laissant le jeu allumé trop longtemps on risquait d’endommager l’écran définitivement. Avec les années, des collectionneurs ont vu des écrans si sombres qu’il était impossible de jouer. En 2018, un membre du forum AtariAge a commencé à regrouper des commandes d’écrans de rechange.",
+                "En 2021, un joueur du nom de Deteacher a raconté avoir passé des heures à essayer d’obtenir une image avec un écran neuf. Un réparateur a repéré et remplacé une puce d’affichage défectueuse. Il en a profité pour démonter, nettoyer et lubrifier le mécanisme du bouton rotatif. La raquette ne tremblait presque plus."
+              ]
+            },
+            "de": {
+              "heading": "Der Schläger wackelt kaum noch",
+              "paragraphs": [
+                "Die Anleitung warnte vor bleibenden Schäden am Bildschirm, wenn man das Spiel zu lange eingeschaltet ließ. Mit den Jahren stießen Sammler auf so dunkle Anzeigen, dass man nicht mehr spielen konnte. 2018 sammelte ein Mitglied des AtariAge-Forums Bestellungen für Ersatzdisplays.",
+                "2021 berichtete ein Spieler namens Deteacher, wie er stundenlang versucht hatte, auf einem neuen Display ein Bild zu bekommen. Ein Techniker fand einen defekten Anzeigechip und tauschte ihn aus. Dabei zerlegte, reinigte und schmierte er auch den Regler hinter dem Drehknopf. Der Schläger wackelte danach kaum noch."
+              ]
+            },
+            "ja": {
+              "heading": "パドルの震えが止まる",
+              "paragraphs": [
+                "説明書には、電源を入れたまま長時間放置すると画面に取り返しのつかない損傷が生じるとあった。年月がたつと、画面が黒ずんで遊べない個体がコレクターの手に渡るようになった。2018年、掲示板AtariAgeの会員が交換用液晶の注文を取りまとめ始めた。",
+                "2021年、Deteacherというプレイヤーが、新しい画面に絵を出そうと何時間も格闘した話を投稿した。修理を頼まれた技術者は故障していた表示用チップを交換し、つまみの裏の部品も分解して清掃し、潤滑剤を塗った。パドルの震えはほぼ収まった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "挡板不再发抖",
+              "paragraphs": [
+                "说明书提醒玩家，长时间开着电源可能永久损坏屏幕。多年后，收藏者发现有些机器的屏幕已经黑到没法玩了。2018 年，AtariAge 论坛的一名成员开始为替换屏幕汇总订单。",
+                "2021 年，网名 Deteacher 的玩家写道，自己折腾了好几个小时也没能让新屏幕显示画面。维修师傅查出一枚显示芯片出了故障，换了芯片，还拆开旋钮背后的部件，清洗润滑了一番。屏幕上的挡板几乎不再发抖了。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "brick",

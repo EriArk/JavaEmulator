@@ -1,0 +1,166 @@
+{
+  "id": "coolbar",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://patents.google.com/patent/CN101951592A/zh",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2011-01-19",
+      "by": "元有军 / 上海闻泰电子科技有限公司",
+      "title": "一种基于手机二维码的手机游戏下载的方法",
+      "locator": "CN101951592A, filed 31 August 2010, description and CECT9928 worked example, steps 1–5",
+      "supports": "Wingtech proposal to scan a poster, retrieve a Coolbar link bearing model and application parameters, confirm and install.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://patentimages.storage.googleapis.com/ef/46/f5/5ad99a860f15f8/CN101951592A.pdf#page=6",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2011-01-19",
+      "by": "元有军 / 国家知识产权局",
+      "title": "CN101951592A 说明书附图",
+      "locator": "Original drawing sheet, figure 2 on PDF page 6, title sheet on page 1",
+      "supports": "Flip phone, poster caption and square code in lower left. Inspected the original scan. Same application as the searchable description.",
+      "passages": [
+        "card",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://zhidao.baidu.com/question/152809581?bd_page_type=0&init=middle&pu=",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2010-05-13",
+      "by": "Anonymous question, 落继中1d / 百度知道",
+      "title": "国产手机。酷吧平台的，现在有一个网游—江湖OL。谁发下给我",
+      "locator": "Question with additional details and sole displayed answer",
+      "supports": "Request for CBE despite owning a Windows Mobile Dopod, concern with versions and reply about Java. Date belongs to the response.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://cloud.tencent.com/developer/article/2122482",
+      "type": "archive",
+      "language": "zh-CN",
+      "date": "2022-09-26",
+      "by": "matrix, reposted by HHTjim / 腾讯云开发者社区",
+      "title": "山寨手机游戏平台介绍",
+      "locator": "Attribution at top, section 11, cbe cbd酷吧平台",
+      "supports": "Copy dated 2011-02-03 within the post. Shanghai Coolbar, C programs on removable cards without Java and Coolbar_H_QCIF folder. Later repost, not publisher specifications.",
+      "passages": [
+        "1.2",
+        "6.2"
+      ]
+    },
+    {
+      "url": "https://docs.libretro.com/library/coolbaremu/",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "Libretro / Libretro Docs",
+      "title": "CoolbarEmu – Coolbar / CBE core for RetroArch",
+      "locator": "Background and Compatibility",
+      "supports": "Resources packed with executable code, dependence on phone services, different LCD sizes and unavailability of online services.",
+      "passages": [
+        "1.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://patents.google.com/patent/CN101901304A/zh",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2010-12-01",
+      "by": "郭昭何 / 上海酷吧信息技术有限公司",
+      "title": "斗地主游戏中计算机玩家智能算法的实现方法",
+      "locator": "CN101901304A, filed 5 August 2010, background, invention and example steps 1–8",
+      "supports": "Three-player Dou Dizhu, scarce online partners, role-dependent strategy, scoring legal options, recording performance and optional knowledge of other hands.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/AloysHF/CoolbarEmu/blob/4c270d5d9b98a1e657e8a443e66549a1908e5df7/docs/Game-Compatibility.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-12-20",
+      "by": "AloysHF / CoolbarEmu",
+      "title": "Game Compatibility",
+      "locator": "Commit snapshot 4c270d5d, rows A/11 and B/7, lines 72 and 196",
+      "supports": "Separate CBE builds of 僵尸先生, 400 × 240 sunflower interaction and 50 sun cost, partial verification, 320 × 240 V101 server requirement.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://msn.finance.sina.com.cn/gdxw/20111118/0333452099.html",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2011-11-18",
+      "by": "戴和清 / 潇湘晨报 via 红网 and MSN中国",
+      "title": "“平民手机”尼彩发布升级版",
+      "locator": "Changsha dispatch, final two paragraphs",
+      "supports": "Nicai i9 touchscreen and price of 399 yuan. General manager Lu Hongbo’s direct-sales explanation of the advertised margin.",
+      "passages": [
+        "facts",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://software-archive.tifan.la/%E7%94%B5%E8%84%91%E6%8A%A5/2012/06/0005.html",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2012-02-13",
+      "by": "黄枪 / 电脑报",
+      "title": "煤老板“内蒙军团”的手机营销",
+      "locator": "Issue 6, 比iPhone更“强大”的尼彩 and later cost breakdown",
+      "supports": "Brand campaign, reporter’s count of eight advertisements in roughly ninety minutes on Emei Movie Channel in Chengdu, 399 yuan list price.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://gddhy.net/2021/jiu-ji-bo-wu-guan-ni-cai-i9/",
+      "type": "collection",
+      "language": "zh-CN",
+      "date": "2021-03-26",
+      "by": "gddhy / Gddhy’s Blog",
+      "title": "旧机博物馆 尼彩i9",
+      "locator": "Original photographs pic0 (box), pic6 (menu) and pic7 (store), owner’s CBE/APS and folder notes, final postscript",
+      "supports": "NIECHE on box and MORAL on handset, applications and store icons, Chinese store titles and status labels read in photos, Android-style interface, APS expanding to CBE, backup filenames, separate hidden directories and handset no longer working.",
+      "passages": [
+        "card",
+        "facts",
+        "5.2",
+        "6.1",
+        "6.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Nicai is pinyin for 尼彩. The box has the Latin branding NIECHE, the photographed phone says MORAL. This is the 399-yuan i9, not the similarly priced i8 or later Android phones. The display year and maker refer to this handset and its selling brand. The exhibit artwork is a rendering based on the owner’s material. Neither the advertised margin nor the underlying factory has been audited.",
+    "The 2010 patent applications document proposals only. The drawing is labelled 二维码, so the exact barcode standard is left open. No mass poster campaign, named game for appid 4 or use of the card algorithm in a retail game was verified. The Baidu exchange does not prove successful download. A dated copy of matrix’s platform guide survives on Tencent Cloud, the blog link returned 404 and the instructions cannot be generalized to the i9. No original Coolbar SDK or carrier price sheet was found in Chinese or English searches.",
+    "The owner did not claim universal CBE compatibility. The project’s A and B builds are later test evidence. No byte identity with the i9 backup, complete play, licensing or functioning network service inferred. The only software names taken from the photographs here are printed labels. No files from the owner’s device were used."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

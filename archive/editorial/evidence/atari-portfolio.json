@@ -1,0 +1,182 @@
+{
+  "id": "atari-portfolio",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.idealine.info/portfolio/library/pages/tx-games.html",
+      "type": "archive",
+      "language": "en",
+      "date": "1991 and 1996",
+      "by": "BJ Gleason and Klaus Peichl / The Atari Portfolio Website",
+      "title": "Games library, 2TIC and FoliDash",
+      "locator": "Original manuals inspected at 2tic.zip, 2TIC.DOC, and folidash.zip, FOLIDASH.DOC, August 28, 1996",
+      "supports": "Two machines, serial interfaces, null modem, PowerBASIC, choice of X or O, Q, CompuServe. Beta 0.9, enclosed cave data, scores, controls, joystick, level editor workflow, invitation to authors and registration request. Reference points to catalogue, not to executable downloads.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.computinghistory.org.uk/det/500/Atari-Portfolio/",
+      "type": "collection",
+      "language": "en",
+      "date": "1989",
+      "by": "Centre for Computing History",
+      "title": "Atari Portfolio",
+      "locator": "Object 500, technical specification",
+      "supports": "DIP Pocket PC licensing, 80C88, 128 KB including configurable C drive, graphics, 63 keys, batteries and DIP DOS 2.11.",
+      "passages": [
+        "facts",
+        "1.1",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.theregister.com/on-prem/2007/06/07/ataris-portfolio-the-worlds-first-palmtop/417191",
+      "type": "secondary",
+      "language": "en",
+      "date": "2007-06-07",
+      "by": "Tony Smith / The Register",
+      "title": "Atari's Portfolio: the world's first palmtop",
+      "locator": "DIP and Atari history, hardware, film and names",
+      "supports": "Guildford, three former Psion employees, licence, operating system, drive size and Portfolio on screen. No priority claim adopted.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.atarimuseum.info/hpc004.htm",
+      "type": "collection",
+      "language": "de",
+      "date": null,
+      "by": "Atarimuseum",
+      "title": "Atari Portfolio / Atari PC Folio / DIP Pocket PC",
+      "locator": "Geschichte, Hardware, Trivia und Übersicht der Modellnummern",
+      "supports": "DIP Research, Guildford team, standard memory split, keyboard variations and film attribution. Regional dates and prices treated separately.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.atarimagazines.com/st-log/issue35/52_1_COMDEX.php",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1989-08",
+      "by": "Frank Cohen / ST-Log",
+      "title": "COMDEX, Spring 1989",
+      "locator": "Issue 35, p. 52 onward, MS-DOS pocket portable",
+      "supports": "Chicago announcement by Tramiel, $399.95 list, keyboard, dial tones and language of software. Display line count in this report conflicts with production data.",
+      "passages": [
+        "1.1",
+        "1.2",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://stcarchiv.de/happy-computer/1989/09/atari-portfolio",
+      "type": "contemporary review",
+      "language": "de",
+      "date": "1989-09",
+      "by": "Gregor Neumann / Happy Computer",
+      "title": "Atari Portfolio – Der kleinste PC der Welt",
+      "locator": "09/1989, Kommentar: MS-DOS auf Abwegen and Auf einen Blick",
+      "supports": "German magazine's DM 800 figure and Neumann’s doubts about running desktop software on a small screen.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://retronik.silicium.org/DOCUMENTS/Info/Atari_PC/Atari%20Portfolio%20Technical%20Reference%20Guide%20Ed.1%20%28Atari%201989.09%29.pdf#page=5",
+      "type": "manual",
+      "language": "en",
+      "date": "1989-09",
+      "by": "Atari / DIP",
+      "title": "Atari Portfolio Technical Reference Guide",
+      "locator": "Sections 1, 2.2, 2.8 and 3.1, p. 3-3 and PDF p. 58",
+      "supports": "Hardware differences including timers, keyboard controller, 240 × 64 pixels, 40 × 8 display, 80 × 25 virtual page, Alt plus cursor keys and tracking.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.atarimagazines.com/startv4n3/taveling_computers.php",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1989-10",
+      "by": "Andrew Reese / START",
+      "title": "The Traveling Computers",
+      "locator": "Vol. 4 no. 3, Portfolio, Firing It Up and Touch Typing, Anyone?",
+      "supports": "Five days in July, VHS comparison, initials for built-in applications, three AA cells, RAM disk, drive A, key feel and his wife’s suggestion.",
+      "passages": [
+        "card",
+        "2.1",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://palmtop.cosi.com.pl/2011/09/08/software-for-atari-portfolio/",
+      "type": "secondary",
+      "language": "en",
+      "date": "2011-09-08",
+      "by": "cosi / Vintage Palmtops",
+      "title": "Software for Atari Portfolio",
+      "locator": "Preservation list, Klaus Peichl entry",
+      "supports": "Names Peichl with FoliDash, explains the value of multiple archives and lists collections.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://inverseatascii.info/wp-content/uploads/2015/07/atariportfiliomanual1989.pdf#page=98",
+      "type": "manual",
+      "language": "en",
+      "date": "1989",
+      "by": "Atari",
+      "title": "Portfolio Hand Held Computer Owner’s Manual",
+      "locator": "Chapter 4, pp. 83–84, PDF pp. 97–98",
+      "supports": "Address Book entries including cafe, garage, camera shop and dentist, Atari plus A, handset microphone and tone dialling. Checked on scans.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.mobilephonemuseum.com/phone-detail/portfolio",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Mobile Phone Museum",
+      "title": "Atari – Portfolio",
+      "locator": "Features and film appearance",
+      "supports": "British DIP Research, Atari licence and the young John Connor with a Portfolio at a cash machine in Terminator 2.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The games library is an index. Rules, authors and pricing come from the two original enclosed text manuals. No program was run. 2TIC's first-in-category claim, completed sales of FoliDash 1.0 and any licence to redistribute games are not established. DIP name origin, UK brand rights and exact market dates differ in retrospective sources. Prices are a US show list price and the German magazine's rounded figure. No dependable sales total found. ST-Log gives four lines at COMDEX. Atari’s guide and Reese agree on eight for normal use. The film scene is fictional, not evidence of a working banking function."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

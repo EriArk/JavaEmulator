@@ -69,3 +69,7 @@ For bada the Wave’s sailing game leads to its two Polish authors. A Microsoft 
 ## 2026-12-20 · 09:51 UTC · A cartridge window, two phone launches and a misplaced keychain
 
 The Epoch account checks the window in the case and the purpose of its white insert. The first iPhone has separate stories for web games and motion controls. The Tizen text follows Samsung’s Z announcement and the Z1 that went on sale in India. TinyCircuits reported shipping early Thumby orders in December 2021. Two Thumby game files matched the catalogue hashes and the Tiny Annelid code explains the pacing. The four articles have ten editions. Public downloads have not been replaced.
+
+## 2026-12-20 · 10:01 UTC · Dialling the dentist and changing sides at Connect Four
+
+The Portfolio’s manual, 2TIC, two Chinese patent applications and a surviving CBE backup help distinguish what could be done on the hardware from what was proposed. For Microvision, check the 1979 score against the rule sheet. For Thumby Color, follow the vibration through the loss sequence in Bust a Thumb. Four more exhibits and reference labels in eight shared and two web languages. Verified source structure, no new binary or deployment.

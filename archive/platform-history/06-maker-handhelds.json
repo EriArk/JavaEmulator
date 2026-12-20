@@ -2072,49 +2072,473 @@
       "image": "design-concepts/platform-stickers/thumby_color.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://github.com/TinyCircuits/TinyCircuits-Thumby-Color-Games/blob/d558b87943e04389f775be29fc9cfaffd79b1bbf/BustAThumb/arcade_description.txt",
+        "https://github.com/TinyCircuits/TinyCircuits-Thumby-Color-Games/blob/d558b87943e04389f775be29fc9cfaffd79b1bbf/BustAThumb/GamePage.py#L341",
         "https://tinycircuits.com/products/thumby-color",
+        "https://www.digitec.ch/de/page/endlich-auch-ohne-fingernaegel-steuerbar-thumby-color-im-test-37365",
         "https://tinycircuits.com/blogs/news/thumby-color-kickstarter-is-here",
-        "https://thumby-color.backerkit.com/hosted_preorders/project_updates"
+        "https://tinycircuits.com/products/thumby",
+        "https://www.notebookcheck.net/Thumby-Color-launches-as-pocket-sized-retro-gaming-handheld-with-Game-Boy-Advance-looks-for-49.873549.0.html",
+        "https://thumby-color.backerkit.com/hosted_preorders/project_updates?page=2",
+        "https://thumby-color.backerkit.com/hosted_preorders/project_updates",
+        "https://signalakron.org/think-small-win-big-tallmadge-tiny-tech-success-story/",
+        "https://color.thumby.us/FAQ/"
       ],
       "specs": {
-        "display": "128 × 128 color TFT",
+        "display": "128 × 128 TFT",
         "processor": "Raspberry Pi RP2350",
-        "input": "D-pad / A / B / shoulders"
+        "input": "D-pad / A / B / L / R / Menu"
       },
       "copy": {
         "en": {
-          "headline": "More than a handful of pixels",
-          "article": "TinyCircuits returned to its miniature-console idea in 2024 with Thumby Color. The new hardware used an RP2350 processor, a 128-by-128 color display and shoulder buttons, leaving considerably more room for game design than its monochrome predecessor. Its Python game engine included sprites and two-dimensional physics, while a compatibility layer retained access to older Thumby projects. The first units shipped in late 2024, turning a tiny programmable keychain's successor into a surprisingly capable pocket game system."
+          "headline": "The last bubbles turn white",
+          "article": "When you lose at Bust a Thumb, the little machine shakes in your hands. Look at the bubbles. From the bottom row up, the colours drain away. As soon as the top row goes white, the motor stops and the character at the side breaks into tears. SunnyChowTheGuy, one of the early testers of Thumby Color, put the motor, the colour screen and a short animation to work on the same bad news."
         },
         "es": {
-          "headline": "Más que un puñado de píxeles",
-          "article": "En 2024, TinyCircuits retomó la idea de una consola diminuta con Thumby Color. El procesador RP2350, la pantalla en color de 128 × 128 píxeles y los botones superiores daban más margen a los diseñadores que su antecesora monocroma. Su motor de juegos en Python incluía sprites y física en dos dimensiones. Una capa de compatibilidad permitía seguir usando proyectos del primer Thumby. Las primeras unidades se enviaron a finales de 2024: el sucesor de aquel llavero programable ya era toda una consola de bolsillo."
+          "headline": "Las últimas burbujas se vuelven blancas",
+          "article": "Al perder una partida de Bust a Thumb, la consola tiembla entre las manos. Fíjate en las burbujas. Pierden el color fila a fila, de abajo arriba. En cuanto la última fila se vuelve blanca, el motor se para y el personaje que hay al lado rompe a llorar. SunnyChowTheGuy, una de las primeras personas que probaron la Thumby Color, aprovechó el motor, la pantalla en color y una breve animación para dar la misma mala noticia."
         },
         "pt-BR": {
-          "headline": "Mais que um punhado de pixels",
-          "article": "O novo hardware usava um processador RP2350, uma tela colorida de 128x128 e botões no ombro, deixando consideravelmente mais espaço para o design do jogo do que seu antecessor monocromático. Seu mecanismo de jogo Python incluía sprites e física bidimensional, enquanto uma camada de compatibilidade mantinha o acesso a projetos mais antigos da Thumby. As primeiras unidades foram enviadas no final de 2024, transformando um pequeno sucessor de chaveiro programável em um sistema de jogos de bolso surpreendentemente capaz."
+          "headline": "As últimas bolhas ficam brancas",
+          "article": "Quando você perde uma partida de Bust a Thumb, o aparelho treme nas mãos. Repare nas bolhas. Elas perdem a cor fileira por fileira, de baixo para cima. Assim que a última fica branca, o motor para e o personagem ao lado cai no choro. SunnyChowTheGuy, uma das primeiras pessoas a testar o Thumby Color, usou o motor, a tela colorida e uma breve animação para dar a mesma notícia ruim."
         },
         "ru": {
-          "headline": "Больше, чем горстка пикселей",
-          "article": "В 2024 году TinyCircuits вернулась к идее миниатюрной приставки с Thumby Color. Новый аппарат получил процессор RP2350, цветной экран 128 на 128 пикселей и плечевые кнопки, открыв разработчикам больше возможностей, чем монохромный предшественник. Игровой движок на Python поддерживал спрайты и двумерную физику, а слой совместимости сохранял доступ к старым проектам Thumby. Первые экземпляры отправили покупателям в конце 2024 года: программируемый брелок обзавёлся гораздо более мощным наследником."
+          "headline": "Последние пузыри белеют",
+          "article": "Когда проигрываешь в Bust a Thumb, приставка дрожит в руках. Присмотритесь к пузырям. Они теряют цвет ряд за рядом, снизу вверх. Как только побелеет верхний ряд, моторчик останавливается, а персонаж сбоку заливается слезами. Один из первых испытателей Thumby Color под именем SunnyChowTheGuy уместил в короткую сцену проигрыша и вибрацию, и смену цвета, и маленький мультфильм."
         },
         "fr": {
-          "headline": "Bien plus qu’une poignée de pixels",
-          "article": "En 2024, TinyCircuits reprend son idée de console miniature avec la Thumby Color. Son processeur RP2350, son écran couleur de 128 × 128 pixels et ses boutons de tranche donnent aux créateurs plus de liberté que sur la première Thumby monochrome. Le moteur de jeu en Python gère les sprites et la physique en deux dimensions. Une couche de compatibilité permet de retrouver les anciens projets. Les premiers exemplaires arrivent à la fin de 2024. Ce successeur d’un porte-clés programmable a déjà bien des atouts d’une console de poche."
+          "headline": "Les dernières bulles blanchissent",
+          "article": "À la fin d’une partie perdue de Bust a Thumb, la petite console tremble dans les mains. Observez les bulles. Elles perdent leurs couleurs rangée après rangée, de bas en haut. Dès que la dernière rangée blanchit, le moteur s’arrête et le personnage sur le côté fond en larmes. SunnyChowTheGuy, l’une des premières personnes à tester la Thumby Color, a réuni dans cette courte scène le vibreur, l’écran couleur et un petit dessin animé."
         },
         "de": {
-          "headline": "Mehr als eine Handvoll Pixel",
-          "article": "2024 griff TinyCircuits mit dem Thumby Color die Idee der winzigen Spielkonsole wieder auf. Der RP2350, das Farbdisplay mit 128 × 128 Pixeln und die Schultertasten gaben Entwicklern mehr Spielraum als beim monochromen Vorgänger. Die Python-Spielengine unterstützte Sprites und zweidimensionale Physik. Über eine Kompatibilitätsschicht ließen sich ältere Thumby-Projekte weiter nutzen. Ende 2024 wurden die ersten Geräte ausgeliefert. Aus dem Nachfolger eines programmierbaren Schlüsselanhängers war eine erstaunlich vielseitige Taschenkonsole geworden."
+          "headline": "Die letzten Blasen werden weiß",
+          "article": "Wenn man bei Bust a Thumb verliert, zittert die kleine Konsole in den Händen. Schauen Sie auf die Blasen. Von unten nach oben verlieren sie Reihe für Reihe ihre Farbe. Sobald die oberste Reihe weiß ist, hält der Motor an und die Figur am Rand bricht in Tränen aus. SunnyChowTheGuy gehörte zu den ersten Testern der Thumby Color und nutzte für diese kurze Szene den Motor, das Farbdisplay und eine kleine Animation."
         },
         "ja": {
-          "headline": "ほんの数ピクセルに広がる世界",
-          "article": "2024年、TinyCircuitsはThumby Colorで再び超小型ゲーム機に挑んだ。RP2350プロセッサー、128×128ピクセルのカラー画面、肩のボタンを備え、モノクロの初代よりもゲーム作りの幅が広がった。Pythonのゲームエンジンはスプライトと2次元の物理演算に対応し、互換機能を通じて旧Thumby向けの作品も使えた。最初の製品が出荷されたのは2024年末。プログラムを書き込めるキーホルダーの後継機は、小さいながらも頼もしい携帯ゲーム機になった。"
+          "headline": "最後の泡が白くなる",
+          "article": "『Bust a Thumb』で負けると、小さな本体が手の中で震える。泡に注目してほしい。下から1列ずつ色が抜けていく。一番上の列が白くなるとモーターが止まり、脇にいるキャラクターがわっと泣き出す。Thumby Color をいち早くテストした一人、SunnyChowTheGuy は、負けを伝える短い場面に振動とカラー画面とアニメーションを組み合わせた。"
         },
         "zh-CN": {
-          "headline": "不止寥寥几个像素",
-          "article": "TinyCircuits 于 2024 年推出 Thumby Color,重新回归到其微型游戏机理念。 新硬件采用了 RP2350 处理器、128 x 128 彩色显示屏和肩部按钮,比单色前身为游戏设计留下了更多空间,其 Python 游戏引擎包括精灵和二维物理,同时兼容层保留了对 Thumby 旧项目的访问权限。 第一台设备于 21 世纪 20 年代末发货,将微型可编程钥匙圈的继任者转变为功能惊人的口袋游戏系统。"
+          "headline": "最后一排泡泡变白了",
+          "article": "在《Bust a Thumb》里输掉一局，手里的小机器就会震动。留意那些泡泡，颜色正从最下面一排开始逐行消失。最上面一排刚变白，马达就停下来，旁边的角色哇地哭了。最早参与 Thumby Color 测试的玩家之一 SunnyChowTheGuy 把震动马达、彩屏和一小段动画都用在了这场败仗上。"
         }
-      }
+      },
+      "sourceLabels": [
+        "GitHub · BustAThumb · 2025-01-09",
+        "TinyCircuits · BustAThumb, GamePage.py · 2025-01-09",
+        "TinyCircuits · Thumby Color",
+        "Digitec · Endlich auch ohne Fingernägel steuerbar: Thumby Color im Test · 2025-06-26",
+        "TinyCircuits · The Thumby Color Kickstarter is HERE! · 2024-08-14",
+        "TinyCircuits · Thumby – The Tiny Playable, Programmable Keychain",
+        "Notebookcheck · Thumby Color launches as pocket-sized retro gaming handheld with Game Boy Advance looks for $49 · 2024-08-09",
+        "BackerKit · Thumby Color project updates, page 2 · 2024-08-08",
+        "BackerKit · Thumby Color project updates · 2024-12-26",
+        "Signal Akron · Think small, win big: Tallmadge’s tiny tech success story · 2025-09-08",
+        "TinyCircuits · Thumby Color FAQ"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The early tester",
+          "Scoring and vibration",
+          "Buttons and motor",
+          "Martin Jud’s test",
+          "The new case",
+          "The first model’s width",
+          "Prices by colour",
+          "The first 41 minutes",
+          "Batches and parcels",
+          "Production in Ohio",
+          "Earlier games"
+        ],
+        "ru": [
+          "Автор из группы испытателей",
+          "Очки и вибрация",
+          "Кнопки и мотор",
+          "Обзор Мартина Юда",
+          "Новый корпус",
+          "Ширина первой модели",
+          "Цены по расцветкам",
+          "Сбор за 41 минуту",
+          "Партии и посылки",
+          "Производство в Огайо",
+          "Игры для первой Thumby"
+        ],
+        "es": [
+          "Autor y pruebas",
+          "Puntos y vibración",
+          "Botones y motor",
+          "Prueba de Martin Jud",
+          "Nueva carcasa",
+          "Ancho del primer modelo",
+          "Precio por color",
+          "Primeros 41 minutos",
+          "Lotes y envíos",
+          "Producción en Ohio",
+          "Juegos anteriores"
+        ],
+        "pt-BR": [
+          "Autoria e testes",
+          "Pontos e vibração",
+          "Botões e motor",
+          "Teste de Martin Jud",
+          "Nova carcaça",
+          "Largura do primeiro modelo",
+          "Preço por cor",
+          "Os primeiros 41 minutos",
+          "Lotes e remessas",
+          "Produção em Ohio",
+          "Jogos do primeiro modelo"
+        ],
+        "fr": [
+          "Auteur et premiers essais",
+          "Score et vibrations",
+          "Boutons et moteur",
+          "Essai de Martin Jud",
+          "Nouvelle coque",
+          "Largeur du premier modèle",
+          "Prix par couleur",
+          "Les 41 premières minutes",
+          "Lots et colis",
+          "Fabrication en Ohio",
+          "Jeux du premier modèle"
+        ],
+        "de": [
+          "Früher Spieletest",
+          "Punkte und Vibration",
+          "Tasten und Motor",
+          "Test von Martin Jud",
+          "Neues Gehäuse",
+          "Breite des ersten Modells",
+          "Preis je Farbe",
+          "Die ersten 41 Minuten",
+          "Serien und Pakete",
+          "Fertigung in Ohio",
+          "Ältere Spiele"
+        ],
+        "ja": [
+          "初期テスター",
+          "得点と振動",
+          "ボタンとモーター",
+          "マルティン・ユートの試用記",
+          "新しい本体",
+          "初代の横幅",
+          "色別の価格",
+          "最初の41分",
+          "生産ロットと発送",
+          "オハイオ州での製造",
+          "初代用のゲーム"
+        ],
+        "zh-CN": [
+          "早期测试者",
+          "计分与振动",
+          "按键和马达",
+          "马丁·尤德的评测",
+          "新机身",
+          "初代宽度",
+          "不同颜色的价格",
+          "最初的 41 分钟",
+          "批次和包裹",
+          "俄亥俄州的生产",
+          "初代游戏"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          3,
+          5,
+          8
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              4,
+              5,
+              6
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Room for two thumbs",
+              "paragraphs": [
+                "With the first Thumby held upright you had 18 millimetres of width to share between your thumbs. For the Color, TinyCircuits set the controls on either side of the screen in a case 51.6 millimetres wide. The new display was square, with 128 dots on a side.",
+                "You could still work the directional pad with your left thumb and A and B with your right. Now there were two shoulder buttons, a menu button and a speaker. Martin Jud, testing the machine for Digitec, could just manage without using his fingernails. His eyes tired quickly in longer sessions. Bust a Thumb was one of his favourites, though the bubbles soon got the better of him."
+              ]
+            },
+            "ru": {
+              "heading": "Место для двух больших пальцев",
+              "paragraphs": [
+                "Первую Thumby держали вертикально. На двоих большим пальцам доставалось 18 миллиметров ширины. У Color конструкторы TinyCircuits разнесли органы управления по сторонам экрана. Теперь корпус был шириной 51,6 миллиметра. Новый экран получился квадратным, по 128 точек на сторону.",
+                "Левый большой палец по-прежнему лежал на крестовине, правый на кнопках A и B. Добавились две кнопки на верхнем торце, кнопка меню и динамик. Мартин Юд, испытывавший устройство для Digitec, уже мог обойтись без помощи ногтей, хотя и с трудом. От долгой игры быстро уставали глаза. В число любимых игр попала Bust a Thumb, хотя пузыри довольно скоро брали над ним верх."
+              ]
+            },
+            "es": {
+              "heading": "Sitio para dos pulgares",
+              "paragraphs": [
+                "Con la primera Thumby en vertical, los dos pulgares tenían que repartirse 18 milímetros de ancho. Para la Color, TinyCircuits situó los controles a ambos lados de la pantalla en una carcasa de 51,6 milímetros de ancho. La nueva pantalla era cuadrada, de 128 puntos de lado.",
+                "El pulgar izquierdo seguía en la cruceta y el derecho en A y B. Había dos botones nuevos en el borde superior, un botón de menú y un altavoz. Martin Jud, que probó la consola para Digitec, apenas conseguía manejarla sin las uñas. En las partidas largas se le cansaba pronto la vista. Bust a Thumb era uno de sus juegos preferidos, aunque enseguida lo vencían las burbujas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Espaço para dois polegares",
+              "paragraphs": [
+                "Com o primeiro Thumby na vertical, os dois polegares dividiam 18 milímetros de largura. No Color, a TinyCircuits distribuiu os controles dos dois lados da tela numa carcaça de 51,6 milímetros de largura. A nova tela era quadrada, com 128 pontos de lado.",
+                "O polegar esquerdo continuava no direcional e o direito em A e B. O portátil ganhou dois botões na borda superior, um botão de menu e um alto-falante. Martin Jud, que testou o aparelho para a Digitec, conseguia por pouco jogar sem usar as unhas. Em partidas longas, a vista cansava logo. Bust a Thumb era um dos favoritos dele, embora as bolhas o derrotassem depressa."
+              ]
+            },
+            "fr": {
+              "heading": "De la place pour deux pouces",
+              "paragraphs": [
+                "Sur la première Thumby tenue à la verticale, les deux pouces devaient se partager 18 millimètres de largeur. Pour la Color, TinyCircuits a réparti les commandes de part et d’autre de l’écran dans une coque de 51,6 millimètres de large. Le nouvel écran carré comptait 128 points de côté.",
+                "Le pouce gauche restait sur la croix, le droit sur A et B. Deux gâchettes sur la tranche supérieure, un bouton de menu et un haut-parleur ont fait leur apparition. Martin Jud, qui a essayé la console pour Digitec, arrivait tout juste à se passer de ses ongles. Ses yeux fatiguaient vite quand la partie se prolongeait. Bust a Thumb figurait parmi ses jeux préférés, même si les bulles avaient vite raison de lui."
+              ]
+            },
+            "de": {
+              "heading": "Platz für zwei Daumen",
+              "paragraphs": [
+                "Hielt man die erste Thumby hochkant, mussten sich die Daumen 18 Millimeter Breite teilen. Für die Color verteilte TinyCircuits die Tasten auf beide Seiten des Bildschirms. Das Gehäuse war nun 51,6 Millimeter breit. Die neue Anzeige war quadratisch und hatte 128 Punkte pro Seite.",
+                "Links blieb der Daumen auf dem Steuerkreuz, rechts auf A und B. Hinzu kamen zwei Schultertasten, eine Menütaste und ein Lautsprecher. Martin Jud konnte beim Test für Digitec gerade so auf den Einsatz seiner Fingernägel verzichten. Spielte er länger, ermüdeten die Augen schnell. Bust a Thumb gehörte zu seinen Favoriten, auch wenn die Blasen ihn bald überrollten."
+              ]
+            },
+            "ja": {
+              "heading": "親指2本の置き場所",
+              "paragraphs": [
+                "初代 Thumby は縦に構えると、左右の親指が使える幅は合わせて18ミリ。TinyCircuits は Color で幅51.6ミリの本体の画面を挟んで左右に操作部を配置した。新しい画面は一辺128ドットの正方形になった。",
+                "左手の親指は十字キー、右手は A と B。そこに上部の左右のボタンとメニューボタン、スピーカーが加わった。『Digitec』で試用したマルティン・ユートは、ぎりぎり爪を使わずに操作できたと記している。長く遊ぶとすぐ目が疲れた。お気に入りの一つが『Bust a Thumb』だったが、たちまち泡に押しつぶされてしまったという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "给两只拇指腾地方",
+              "paragraphs": [
+                "初代 Thumby 竖着拿，两只拇指能分到的宽度加起来才 18 毫米。到了 Color，TinyCircuits 把按键分到屏幕左右，机身宽 51.6 毫米。新屏幕是个正方形，每边 128 个像素。",
+                "左拇指还是按十字键，右拇指管 A 和 B。机身上多了两颗肩键、一颗菜单键和一个扬声器。为 Digitec 做评测的马丁·尤德勉强能不用指甲来操作了。玩久了眼睛很容易累。他特别喜欢的游戏里有《Bust a Thumb》，尽管泡泡很快就能把他淹没。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Drop three for 120 points",
+              "paragraphs": [
+                "Press left or right to aim and A to shoot. A bubble bounces off the side wall, so you can get behind a cluster. Join three of one colour and you earn thirty points. If the shot cuts three other bubbles loose from the ceiling, those are worth another 120.",
+                "The bonus grows quickly. Two loose bubbles earn sixty points, four earn two hundred. There is a good reason to go for a difficult shot. A timer keeps adding rows from above, and as the score climbs the intervals get shorter."
+              ]
+            },
+            "ru": {
+              "heading": "За три упавших пузыря — 120 очков",
+              "paragraphs": [
+                "Цельтесь влево и вправо, стреляйте кнопкой A. От боковой стенки пузырь отскакивает, так что можно забросить его за целую гроздь. Соедините три пузыря одного цвета и получите тридцать очков. Если при этом ещё три пузыря потеряют связь с потолком и упадут, они принесут ещё 120.",
+                "Премия за падение растёт быстро. Два пузыря дают шестьдесят очков, четыре уже двести. Есть смысл рискнуть и попробовать сложный бросок. Сверху то и дело надвигается новый ряд, а с ростом счёта промежутки между рядами сокращаются."
+              ]
+            },
+            "es": {
+              "heading": "Tres burbujas que caen, 120 puntos",
+              "paragraphs": [
+                "Apunta a izquierda y derecha y dispara con A. La burbuja rebota en la pared lateral, así que puedes colocarla detrás de un grupo. Junta tres del mismo color y ganas treinta puntos. Si el disparo deja a otras tres sin conexión con el techo, su caída te da 120 más.",
+                "La bonificación crece deprisa. Dos burbujas que caen valen sesenta puntos y cuatro valen doscientos. Merece la pena arriesgarse con un tiro difícil. Por arriba van entrando filas nuevas a intervalos que se acortan al subir la puntuación."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Derrube três e ganhe 120 pontos",
+              "paragraphs": [
+                "Mire para a esquerda ou a direita e atire com A. A bolha bate na parede lateral e volta, o que permite acertar a parte de trás de um grupo. Junte três da mesma cor para ganhar trinta pontos. Se o tiro fizer outras três se soltarem do teto, a queda rende mais 120.",
+                "O bônus cresce depressa. Duas bolhas que caem valem sessenta pontos, quatro valem duzentos. Vale arriscar uma jogada difícil. De tempos em tempos entra uma nova fileira por cima e, conforme a pontuação sobe, o intervalo diminui."
+              ]
+            },
+            "fr": {
+              "heading": "Trois bulles qui tombent, 120 points",
+              "paragraphs": [
+                "On vise à gauche ou à droite et on tire avec A. En faisant rebondir une bulle contre le mur, on peut la glisser derrière une grappe. Réunissez trois bulles d’une même couleur et vous marquez trente points. Si le tir détache trois autres bulles du plafond, leur chute vous en rapporte 120 de plus.",
+                "La prime augmente vite. Deux bulles qui tombent valent soixante points, quatre en valent deux cents. Un tir difficile peut donc valoir le risque. De nouvelles rangées descendent du haut de l’écran à des intervalles qui raccourcissent à mesure que le score monte."
+              ]
+            },
+            "de": {
+              "heading": "Drei fallen lassen für 120 Punkte",
+              "paragraphs": [
+                "Mit links und rechts zielt man, mit A schießt man. Die Blase prallt an der Seitenwand ab. So kommt man hinter eine ganze Traube. Verbinden sich drei gleichfarbige Blasen, gibt das dreißig Punkte. Verlieren dabei drei weitere den Halt an der Decke, gibt es für deren Absturz noch einmal 120.",
+                "Der Bonus steigt rasch. Zwei fallende Blasen zählen sechzig Punkte, vier zweihundert. Ein schwieriger Schuss kann sich also lohnen. Von oben schiebt sich in regelmäßigen Abständen eine neue Reihe nach. Mit höherem Punktestand werden die Abstände kürzer."
+              ]
+            },
+            "ja": {
+              "heading": "三つ落とせば120点",
+              "paragraphs": [
+                "左右で狙いをつけて A で発射。横の壁で跳ね返せば、泡のかたまりの裏にも回り込める。同じ色の泡を三つつなげると30点。その一発で天井とのつながりを失った泡が他に三つあれば、落ちた分でさらに120点が入る。",
+                "落としたときのボーナスは一気に伸びる。二つなら60点、四つなら200点だ。難しい一発を狙う理由がある。時間がたつと上から新しい列が押し寄せ、得点が上がるにつれてその間隔が短くなる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "掉下三个，得 120 分",
+              "paragraphs": [
+                "按左右键瞄准，按 A 发射。泡泡能在侧墙反弹，可以绕到一团泡泡背后。连上三个同色泡泡，得 30 分。要是这一发还让另外三个泡泡断开了与顶部的连接，掉下来就再得 120 分。",
+                "掉落的奖励涨得很快。掉两个值 60 分，四个就值 200 分。冒险打个刁钻的角度是有道理的。每隔一段时间，顶部就会压下来一排新泡泡。分数越高，间隔越短。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              7,
+              8
+            ],
+            [
+              9
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A workbench full of USB cables",
+              "paragraphs": [
+                "On 8 August 2024 Ken Burns and his team in Ohio reported reaching their Kickstarter goal in 41 minutes. A purple Thumby Color cost $49 to back, the other colours $55, before postage.",
+                "The first run amounted to five hundred circuit boards. A Linux computer fitted with extra USB cards loaded the software and games into a whole batch at a time. Each console then went through a test before packing. On 26 December the team counted 271 orders sent out, about four hundred machines.",
+                "In May the company reported having to reorder a thousand sets of glass covers for the screens after a quality problem. By late August 2025 local news outlet Signal Akron put production at about four thousand consoles."
+              ]
+            },
+            "ru": {
+              "heading": "Рабочий стол в проводах",
+              "paragraphs": [
+                "8 августа 2024 года Кен Бёрнс и его команда из Огайо объявили, что набрали нужную сумму на Kickstarter за 41 минуту. Фиолетовая Thumby Color обходилась участникам в 49 долларов, остальные цвета в 55, доставка отдельно.",
+                "В первой партии было пятьсот плат. В компьютер с Linux установили дополнительные платы с разъёмами USB, чтобы загружать программы и игры сразу в несколько приставок. Потом каждую проверяли и упаковывали. К 26 декабря команда отправила 271 заказ, около четырёхсот приставок.",
+                "В мае компания рассказала о проблемах с качеством защитных стёкол для экранов. Пришлось заказать ещё тысячу комплектов. По данным местного издания Signal Akron, к концу августа 2025 года изготовили около четырёх тысяч приставок."
+              ]
+            },
+            "es": {
+              "heading": "Un banco de trabajo lleno de cables USB",
+              "paragraphs": [
+                "El 8 de agosto de 2024 Ken Burns y su equipo de Ohio anunciaron que habían alcanzado la meta de Kickstarter en 41 minutos. La aportación por una Thumby Color morada era de 49 dólares y por los otros colores, de 55, sin contar el envío.",
+                "La primera serie fue de quinientas placas. Un ordenador con Linux y varias tarjetas USB adicionales cargaba los programas y los juegos en todo un lote de consolas a la vez. Luego se comprobaba cada una antes de embalarla. Para el 26 de diciembre el equipo había enviado 271 pedidos, unas cuatrocientas consolas.",
+                "En mayo la empresa explicó que un problema de calidad en los cristales protectores de la pantalla había obligado a pedir otros mil juegos de cristales. A finales de agosto de 2025, según el medio local Signal Akron, se habían fabricado unas cuatro mil consolas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma bancada cheia de cabos USB",
+              "paragraphs": [
+                "Em 8 de agosto de 2024, Ken Burns e a equipe de Ohio anunciaram que tinham atingido a meta no Kickstarter em 41 minutos. Para receber o Thumby Color roxo era preciso contribuir com 49 dólares. As outras cores saíam por 55, fora o frete.",
+                "O primeiro lote tinha quinhentas placas. Um computador com Linux e placas USB extras carregava os programas e os jogos em vários aparelhos de uma vez. Cada um passava por um teste antes de ser embalado. Até 26 de dezembro a equipe tinha enviado 271 pedidos, cerca de quatrocentos consoles.",
+                "Em maio, a empresa contou que precisou encomendar mais mil conjuntos de vidros de proteção para a tela por causa de um problema de qualidade. Segundo o veículo local Signal Akron, até o fim de agosto de 2025 a produção tinha chegado a cerca de quatro mil aparelhos."
+              ]
+            },
+            "fr": {
+              "heading": "Un établi plein de câbles USB",
+              "paragraphs": [
+                "Le 8 août 2024, Ken Burns et son équipe de l’Ohio ont annoncé avoir atteint leur objectif sur Kickstarter en 41 minutes. Il fallait verser 49 dollars pour la Thumby Color violette, 55 pour les autres couleurs, hors port.",
+                "La première série comptait cinq cents circuits imprimés. Un ordinateur sous Linux muni de cartes USB supplémentaires chargeait les logiciels et les jeux sur tout un lot de consoles à la fois. Chacune passait ensuite un test avant l’emballage. Au 26 décembre, l’équipe avait expédié 271 commandes, soit environ quatre cents consoles.",
+                "En mai, l’entreprise a expliqué avoir dû commander un nouveau lot de mille jeux de verres de protection pour l’écran à la suite d’un problème de qualité. Selon le média local Signal Akron, environ quatre mille consoles avaient été fabriquées fin août 2025."
+              ]
+            },
+            "de": {
+              "heading": "Eine Werkbank voller USB-Kabel",
+              "paragraphs": [
+                "Am 8. August 2024 meldeten Ken Burns und sein Team in Ohio, dass die Kickstarter-Kampagne nach 41 Minuten ihr Ziel erreicht hatte. Für eine violette Thumby Color waren 49 Dollar fällig, für die anderen Farben 55 Dollar, jeweils zuzüglich Porto.",
+                "Die erste Serie umfasste fünfhundert Platinen. Ein Linux-Rechner mit zusätzlichen USB-Steckkarten übertrug Programme und Spiele auf eine ganze Gruppe von Konsolen zugleich. Anschließend wurde jede einzeln vor dem Verpacken geprüft. Bis zum 26. Dezember waren 271 Bestellungen mit rund vierhundert Geräten verschickt.",
+                "Im Mai berichtete das Unternehmen, wegen Qualitätsproblemen beim Schutzglas für das Display tausend weitere Sätze Gläser bestellt zu haben. Bis Ende August 2025 waren laut dem Lokalmedium Signal Akron rund viertausend Konsolen gebaut."
+              ]
+            },
+            "ja": {
+              "heading": "USB ケーブルが並ぶ作業台",
+              "paragraphs": [
+                "2024年8月8日、オハイオ州のケン・バーンズらは、Kickstarter の目標額に41分で届いたと発表した。紫の Thumby Color は49ドル、他の色は55ドルの出資で入手できた。送料は別だった。",
+                "最初に作ったのは基板500枚。USB 拡張カードを増設した Linux パソコンで、一度に何台もの本体にソフトとゲームを書き込んだ。それから1台ずつ検査して箱に詰めた。12月26日までに発送したのは注文271件分、約400台だった。",
+                "翌年5月、画面の保護ガラスに品質の問題があり、千組を追加発注したと同社は報告した。地元のニュースサイト『Signal Akron』によると、2025年8月下旬までに約4千台が製造された。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "摆满 USB 线的工作台",
+              "paragraphs": [
+                "2024 年 8 月 8 日，肯·伯恩斯和俄亥俄州的团队宣布，只用了 41 分钟就达到了 Kickstarter 的众筹目标。紫色 Thumby Color 的出资档位为 49 美元，其他颜色 55 美元，邮费另计。",
+                "第一批做了五百块电路板。团队给一台 Linux 电脑加装了多张 USB 扩展卡，一次就能给一批掌机写入软件和游戏。随后逐台测试，再装箱。截至 12 月 26 日，团队发出了 271 份订单，约四百台机器。",
+                "次年 5 月，公司说屏幕保护玻璃出了质量问题，不得不再订一千套。当地媒体 Signal Akron 报道，到 2025 年 8 月下旬，产量约为四千台。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The question mark in the menu",
+              "paragraphs": [
+                "For new games TinyCircuits offered MicroPython on the Raspberry Pi RP2350. For a game from the original Thumby, its instructions called for an extra step. Use the program Thonny on a computer to copy a folder of libraries to the console. Once the game’s own folder was in place, its entry in the menu came up with a question mark."
+              ]
+            },
+            "ru": {
+              "heading": "Вопросительный знак в меню",
+              "paragraphs": [
+                "Для новых игр TinyCircuits предлагала MicroPython на чипе Raspberry Pi RP2350. Для игр с первой Thumby инструкция предусматривала ещё один шаг. С компьютера через программу Thonny на приставку копировали папку с библиотеками. Когда на место попадала и папка самой игры, в меню появлялось её название со знаком вопроса."
+              ]
+            },
+            "es": {
+              "heading": "Un signo de interrogación en el menú",
+              "paragraphs": [
+                "Para los nuevos juegos TinyCircuits ofrecía MicroPython en el chip Raspberry Pi RP2350. Para recuperar un juego de la primera Thumby, las instrucciones indicaban un paso adicional. Con el programa Thonny en el ordenador se copiaba una carpeta de bibliotecas a la consola. Una vez instalada la carpeta del juego, el título aparecía en el menú con un signo de interrogación."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma interrogação no menu",
+              "paragraphs": [
+                "Para os novos jogos, a TinyCircuits oferecia MicroPython no chip Raspberry Pi RP2350. Para rodar um jogo do primeiro Thumby, o manual previa um passo a mais. Com o programa Thonny no computador, copiava-se uma pasta de bibliotecas para o console. Depois de transferir também a pasta do jogo, o título aparecia no menu com um ponto de interrogação."
+              ]
+            },
+            "fr": {
+              "heading": "Un point d’interrogation dans le menu",
+              "paragraphs": [
+                "Pour les nouveaux jeux, TinyCircuits proposait MicroPython sur la puce Raspberry Pi RP2350. Pour reprendre un jeu de la première Thumby, la notice prévoyait une étape de plus. Avec le logiciel Thonny sur ordinateur, on copiait un dossier de bibliothèques sur la console. Une fois le dossier du jeu en place, le titre apparaissait dans le menu avec un point d’interrogation."
+              ]
+            },
+            "de": {
+              "heading": "Das Fragezeichen im Menü",
+              "paragraphs": [
+                "Für neue Spiele bot TinyCircuits MicroPython auf dem Raspberry Pi RP2350 an. Bei Spielen der ersten Thumby sah die Anleitung einen zusätzlichen Schritt vor. Mit dem Programm Thonny auf dem Computer übertrug man einen Ordner mit Bibliotheken auf die Konsole. War auch der Spielordner an seinem Platz, erschien der Titel im Menü mit einem Fragezeichen."
+              ]
+            },
+            "ja": {
+              "heading": "メニューの疑問符",
+              "paragraphs": [
+                "TinyCircuits は新作向けに Raspberry Pi RP2350 上で動く MicroPython を用意した。初代 Thumby のゲームには説明書にもう一手間ある。パソコンの Thonny というソフトでライブラリーの入ったフォルダーを本体に転送する。ゲームのフォルダーも所定の場所に移すと、メニューに疑問符のアイコン付きでタイトルが現れる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "菜单里的问号",
+              "paragraphs": [
+                "TinyCircuits 为新游戏提供了在树莓派 RP2350 芯片上运行的 MicroPython。要玩初代 Thumby 的游戏，说明里还多了一步。先在电脑上用 Thonny 把存放程序库的文件夹复制到掌机。等游戏自身的文件夹也放到指定位置，菜单里就会出现游戏名，图标是个问号。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "espboy",
