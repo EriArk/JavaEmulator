@@ -4573,10 +4573,22 @@
       "image": "design-concepts/platform-stickers/tamagotchi.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://github.com/jcrona/tamalib/tree/ce304d55f9a73c60232ce3f552e7983db3fa399c",
-        "https://tamagotchi-official.com/us/series/original/",
+        "https://www.tes.com/magazine/archive/gotchi-gotcha-gone",
         "https://tamagotchi-official.com/jp/history/",
-        "https://www.bandainamco.co.jp/en/ir/library/2026_feature_07.html"
+        "https://www.bandai.co.jp/press/2025/251119.php",
+        "https://www.mplus.org.hk/en/magazine/from-the-collections-tamagotchi-1997-hong-kong-collectors-edition/",
+        "https://patents.google.com/patent/US5966526A/en",
+        "https://www.works-i.com/works/item/w_016.pdf#page=9",
+        "https://www.mimitchi.com/html/aki.htm",
+        "https://smbiz.asahi.com/article/14607988",
+        "https://github.com/jcrona/tamalib/blob/ce304d55f9a73c60232ce3f552e7983db3fa399c/hw.h",
+        "https://bandainamco-bcpombucket1.s3.amazonaws.com/docs/answers/url/4549660209300.pdf",
+        "https://bandainamco-bcpombucket1.s3.amazonaws.com/docs/answers/url/4549660209386.pdf",
+        "https://www.mimitchi.com/html/q2.htm",
+        "https://www.mimitchi.com/html/q13.htm",
+        "https://www.mimitchi.com/html/q14.htm",
+        "https://www.mimitchi.com/html/tamapics.htm",
+        "https://www.mimitchi.com/html/log6.htm"
       ],
       "specs": {
         "display": "32 × 16",
@@ -4584,38 +4596,579 @@
       },
       "copy": {
         "en": {
-          "headline": "Life with three buttons",
-          "article": "In November 1996, Bandai released Tamagotchi in Japan: a tiny digital pet with a clock of its own. Unlike an ordinary game that could wait until a free evening, the creature might demand attention while its owner was busy elsewhere. Simple pixel characters unexpectedly became part of everyday life for millions of people. Tamagotchi turned caring for a virtual creature into a form of entertainment in its own right, demonstrating how little hardware an emotional connection could require."
+          "headline": "Who minds the egg during school?",
+          "article": "On a Saturday morning in 1997, reporter Wendy Wallace joined a queue outside a British toy shop. She wanted a Tamagotchi for her son’s tenth birthday. By nine, more than 200 people were waiting for perhaps 120 toys. By a quarter past it was all over. Her son had his pet. Wallace had a new job. She’d ruled that he couldn’t take it to school."
         },
         "ru": {
-          "headline": "Жизнь на трёх кнопках",
-          "article": "В ноябре 1996 года Bandai выпустила в Японии Tamagotchi — маленького цифрового питомца, живущего по собственным часам. В отличие от обычной игры, которую можно отложить до следующего свободного вечера, питомец требовал внимания и тогда, когда хозяин был занят другими делами. Простые пиксельные существа неожиданно стали частью повседневной жизни миллионов людей. Tamagotchi превратила заботу о виртуальном персонаже в самостоятельный вид развлечения и наглядно показала, как мало железа нужно для эмоциональной связи."
+          "headline": "С кем оставить яйцо на время уроков",
+          "article": "В одно из субботних утр 1997 года журналистка Венди Уоллес встала в очередь у британского магазина игрушек. Сыну исполнялось десять, и она хотела подарить ему тамагочи. К девяти утра на партию примерно в 120 штук претендовали больше двухсот человек. К четверти десятого всё закончилось. Сыну достался питомец, а маме работа няни. Она сама запретила брать игрушку в школу."
         },
         "es": {
-          "headline": "La vida con tres botones",
-          "article": "En noviembre de 1996, Bandai lanzó Tamagotchi en Japón: una pequeña mascota digital con su propio reloj. A diferencia de un juego normal que podía esperar hasta una noche libre, la criatura podía exigir atención mientras su dueño estaba ocupado en otra parte. Los simples caracteres de píxeles se convirtieron inesperadamente en parte de la vida cotidiana de millones de personas. Tamagotchi convirtió el cuidado de una criatura virtual en una forma de entretenimiento en sí misma, demostrando cuán poco hardware puede requerir una conexión emocional."
+          "headline": "¿Quién cuida del huevo en horario escolar?",
+          "article": "Un sábado de 1997 la periodista Wendy Wallace hizo cola ante una juguetería británica. Quería regalarle un Tamagotchi a su hijo por su décimo cumpleaños. A las nueve ya había más de 200 personas para unos 120 juguetes. A las nueve y cuarto se había acabado todo. El niño tenía mascota y Wallace, trabajo de niñera. Ella misma le había prohibido llevarla al colegio."
         },
         "pt-BR": {
-          "headline": "Vida com três botões",
-          "article": "Em novembro de 1996, a Bandai lançou o Tamagotchi no Japão: um pequeno animal de estimação digital com relógio próprio. Ao contrário de um jogo comum que poderia esperar até uma noite livre, a criatura poderia exigir atenção enquanto seu dono estivesse ocupado em outro lugar. Caracteres simples de pixels tornaram-se inesperadamente parte da vida cotidiana de milhões de pessoas. Tamagotchi transformou o cuidado de uma criatura virtual em uma forma de entretenimento por si só, demonstrando quão pouco hardware uma conexão emocional pode exigir."
+          "headline": "Quem cuida do ovo na hora da aula?",
+          "article": "Num sábado de 1997, a repórter Wendy Wallace entrou na fila de uma loja de brinquedos britânica. Queria dar um Tamagotchi ao filho de presente de dez anos. Às nove da manhã, mais de 200 pessoas esperavam por cerca de 120 brinquedos. Às nove e quinze já tinha acabado. O filho ganhou um bichinho e a mãe, um emprego de babá. Ela mesma o proibira de levá-lo à escola."
         },
         "fr": {
-          "headline": "La vie avec trois boutons",
-          "article": "En novembre 1996, Bandai a lancé Tamagotchi au Japon : un petit animal de compagnie numérique doté de sa propre horloge. Contrairement à un jeu ordinaire qui pouvait attendre une soirée libre, la créature pouvait exiger de l'attention pendant que son propriétaire était occupé ailleurs. De simples personnages en pixels sont devenus de manière inattendue partie intégrante de la vie quotidienne de millions de personnes. Tamagotchi a transformé le fait de prendre soin d'une créature virtuelle en une forme de divertissement à part entière, démontrant à quel point une connexion émotionnelle pouvait nécessiter peu de matériel."
+          "headline": "Qui garde l’œuf pendant la classe ?",
+          "article": "Un samedi matin de 1997, la journaliste Wendy Wallace fait la queue devant un magasin de jouets britannique. Elle veut offrir un Tamagotchi à son fils pour ses dix ans. À neuf heures, plus de 200 personnes attendent quelque 120 jouets. À neuf heures et quart, tout est fini. Le garçon a un animal de compagnie et sa mère un emploi de nounou. C’est elle qui lui a interdit de l’emporter en classe."
         },
         "de": {
-          "headline": "Leben mit drei Knöpfen",
-          "article": "Im November 1996 brachte Bandai in Japan Tamagotchi auf den Markt: ein kleines digitales Haustier mit einer eigenen Uhr. Im Gegensatz zu einem gewöhnlichen Spiel, das bis zu einem freien Abend warten kann, kann es sein, dass die Kreatur Aufmerksamkeit verlangt, während ihr Besitzer woanders beschäftigt ist. Einfache Pixelzeichen gehörten für Millionen von Menschen unerwartet zum Alltag. Tamagotchi machte die Pflege einer virtuellen Kreatur zu einer eigenständigen Form der Unterhaltung und zeigte, wie wenig Hardware für eine emotionale Verbindung erforderlich sein kann."
+          "headline": "Wer hütet das Ei während der Schule?",
+          "article": "An einem Samstagmorgen 1997 stellte sich die Reporterin Wendy Wallace vor einem britischen Spielzeugladen an. Ihr Sohn sollte zum zehnten Geburtstag ein Tamagotchi bekommen. Um neun warteten über 200 Menschen auf schätzungsweise 120 Spielzeuge. Um Viertel nach neun war alles vorbei. Der Sohn hatte ein Haustier und Wallace einen neuen Job als Babysitterin. Sie hatte ihm verboten, es in die Schule mitzunehmen."
         },
         "ja": {
-          "headline": "ボタンが 3 つある生活",
-          "article": "1996 年 11 月、バンダイは日本でたまごっちを発売しました。これは、独自の時計を備えた小さなデジタル ペットです。自由な夜まで待つことができる通常のゲームとは異なり、生き物は飼い主が他の場所で忙しいときに注意を要求する可能性があります。シンプルなピクセル文字は、思いがけず何百万もの人々の日常生活の一部になりました。たまごっちは、仮想の生き物の世話をそれ自体でエンターテイメントの形式に変え、感情的なつながりに必要なハードウェアがいかに少ないかを示しました。"
+          "headline": "授業中、たまごを預かるのは誰？",
+          "article": "1997年のある土曜の朝、記者のウェンディ・ウォレスは英国のおもちゃ屋の行列に加わった。息子の10歳の誕生日に「たまごっち」を贈りたい。入荷はおよそ120個。午前9時には200人以上が並び、9時15分にはもう決着がついた。息子にはペットが、母には留守中の世話という仕事ができた。学校には持っていかせないと決めたのは母自身だった。"
         },
         "zh-CN": {
-          "headline": "三个按键，照料一个生命",
-          "article": "1996 年 11 月，万代在日本推出拓麻歌子。这只小小的电子宠物有自己的时钟。普通游戏可以留到有空的晚上再玩，它却可能在主人忙别的事时也需要照顾。几个像素组成的角色，就这样走进了数百万人的日常生活。拓麻歌子让照料虚拟生命本身成为一种娱乐，也让人发现，建立情感联系所需的硬件其实可以非常简单。"
+          "headline": "上课时谁看着这颗蛋？",
+          "article": "1997年一个星期六的早晨，记者温迪·华莱士在英国一家玩具店门口排起了队。她想买个拓麻歌子，给儿子当十岁生日礼物。早上九点，等着买这约120个玩具的已有200多人。九点一刻，一切尘埃落定。儿子有了宠物，妈妈多了份保姆的活儿。不许带去上学的规矩就是她自己定的。"
         }
-      }
+      },
+      "sourceLabels": [
+        "The Times Educational Supplement · Gotchi, gotcha, gone... · 1997-06-20",
+        "バンダイ · たまごっちの歴史",
+        "バンダイ · 1996年に誕生した「たまごっち」30周年施策開始 · 2025-11-19",
+        "M+ · From the Collections: Tamagotchi (1997 Hong Kong Collector’s Edition) · 2019-02-11",
+        "Bandai and WiZ · Simulation device for fostering a virtual creature · 1999-10-12",
+        "リクルート · 上司との“茶飲み話”が生んだ「たまごっち」 · 1997-07",
+        "Pathfinder, preserved by Katherine Drake · Just Another Day’s Work · 1997-07-25",
+        "朝日新聞社 · 【11月23日は何の日】26年前、バンダイが「たまごっち」を発売 · 2022-11-23",
+        "TamaLIB · hw.h · 2025-04-03",
+        "バンダイ · 祝20しゅーねん！ たまごっち 研究レポート · 2017",
+        "バンダイ · 祝20しゅーねん！ 新種発見!! たまごっち 研究レポート · 2017",
+        "Tamagotchi Planet · Differences between American Versions P1 & P2 · 2025-07-25",
+        "Tamagotchi Planet · Differences between Japanese and American P1 · 2025-07-25",
+        "Tamagotchi Planet · Differences between Japanese and American P2 · 2025-07-25",
+        "Tamagotchi Planet · A Glimpse of Tamagotchi · 1997",
+        "Tamagotchi Planet · Tamagotchi Log 12/16/97 · 1997-12-16"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Wallace in the queue",
+          "The first two releases",
+          "The wristwatch sketch",
+          "Yokoi and Maita",
+          "Yokoi’s growth model",
+          "Tea with the department head",
+          "The Shibuya test",
+          "First weekend in Japan",
+          "The display in TamaLIB",
+          "Direction game, 2017 reissue",
+          "Number game, 2017 reissue",
+          "Drake compares P1 and P2",
+          "Rice or bread",
+          "Rice or a hamburger",
+          "Eleven on the scanner",
+          "Drake’s diary, 16 December"
+        ],
+        "ru": [
+          "Уоллес в очереди",
+          "Два первых выпуска",
+          "Эскиз наручных часов",
+          "Ёкои и Маита",
+          "Модель роста Ёкои",
+          "Чай с начальником отдела",
+          "Проба в Сибуе",
+          "Первые выходные в Японии",
+          "Экран в TamaLIB",
+          "Куда смотрит питомец, переиздание 2017 года",
+          "Игра с числами, переиздание 2017 года",
+          "Дрейк сравнивает P1 и P2",
+          "Рис или хлеб",
+          "Рис или гамбургер",
+          "Одиннадцать на сканере",
+          "Дневник Дрейк, 16 декабря"
+        ],
+        "es": [
+          "Wallace en la cola",
+          "Los dos primeros lanzamientos",
+          "Boceto del reloj",
+          "Yokoi y Maita",
+          "Modelo de crecimiento de Yokoi",
+          "Té con el jefe",
+          "Prueba en Shibuya",
+          "Primer fin de semana en Japón",
+          "Pantalla en TamaLIB",
+          "Juego de dirección, reedición de 2017",
+          "Juego de números, reedición de 2017",
+          "Drake compara P1 y P2",
+          "Arroz o pan",
+          "Arroz o hamburguesa",
+          "Once en el escáner",
+          "Diario de Drake, 16 de diciembre"
+        ],
+        "pt-BR": [
+          "Wallace na fila",
+          "Os dois primeiros lançamentos",
+          "Esboço do relógio",
+          "Yokoi e Maita",
+          "Modelo de crescimento de Yokoi",
+          "Chá com o chefe",
+          "Teste em Shibuya",
+          "Primeiro fim de semana no Japão",
+          "Tela no TamaLIB",
+          "Jogo da direção, reedição de 2017",
+          "Jogo de números, reedição de 2017",
+          "Drake compara P1 e P2",
+          "Arroz ou pão",
+          "Arroz ou hambúrguer",
+          "Onze no scanner",
+          "Diário de Drake, 16 de dezembro"
+        ],
+        "fr": [
+          "Wallace fait la queue",
+          "Les deux premières sorties",
+          "Croquis de la montre",
+          "Yokoi et Maita",
+          "Le modèle de croissance de Yokoi",
+          "Le thé avec le chef de service",
+          "Essai à Shibuya",
+          "Premier week-end au Japon",
+          "Écran dans TamaLIB",
+          "Deviner la direction, réédition de 2017",
+          "Jeu de chiffres, réédition de 2017",
+          "Drake compare P1 et P2",
+          "Riz ou pain",
+          "Riz ou hamburger",
+          "Onze au scanner",
+          "Journal de Drake, 16 décembre"
+        ],
+        "de": [
+          "Wallace in der Warteschlange",
+          "Die ersten beiden Modelle",
+          "Entwurf der Armbanduhr",
+          "Yokoi und Maita",
+          "Yokois Wachstumsmodell",
+          "Tee mit dem Abteilungsleiter",
+          "Test in Shibuya",
+          "Erstes Wochenende in Japan",
+          "Anzeige in TamaLIB",
+          "Blickrichtung, Neuauflage 2017",
+          "Zahlenspiel, Neuauflage 2017",
+          "Drake vergleicht P1 und P2",
+          "Reis oder Brot",
+          "Reis oder Hamburger",
+          "Elf auf dem Scanner",
+          "Drakes Tagebuch, 16. Dezember"
+        ],
+        "ja": [
+          "行列に並んだ記者",
+          "初期2機種の発売時期",
+          "腕時計型の企画書",
+          "横井と真板",
+          "横井の育成モデル",
+          "事業部長との茶飲み話",
+          "渋谷での調査",
+          "発売直後の日本",
+          "TamaLIBの表示領域",
+          "向きを当てるゲーム、2017年復刻版",
+          "数字ゲーム、2017年復刻版",
+          "ドレイクが比べたP1とP2",
+          "ごはんかパンか",
+          "ごはんかハンバーガーか",
+          "11個をスキャン",
+          "ドレイクの12月16日の日記"
+        ],
+        "zh-CN": [
+          "华莱士排队买玩具",
+          "最早两款的发售时间",
+          "手表的设计草图",
+          "横井与真板",
+          "横井的成长模型",
+          "和部门主管喝茶",
+          "涩谷试用调查",
+          "日本首发周末",
+          "TamaLIB 的显示区域",
+          "猜方向，2017年复刻版",
+          "猜数字，2017年复刻版",
+          "德雷克对比 P1 和 P2",
+          "米饭还是面包",
+          "米饭还是汉堡",
+          "扫描十一台掌机",
+          "德雷克12月16日的日记"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              3,
+              6,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The watch inside the name",
+              "paragraphs": [
+                "An early drawing shows a pink wrist strap and an egg that opens to reveal a watch. The name joins the Japanese tamago, an egg, to the English word watch. Akihiro Yokoi of WiZ and Aki Maita of Bandai helped turn the idea into a pet to carry around.",
+                "Maita worked with sales figures. She and her department head would talk over tea about what was catching on. In October 1996 she took prototypes to Shibuya in Tokyo. Some 200 high school girls tried them. White was a favourite. The toy went on sale with a ball chain, handy for hanging it from a schoolbag."
+              ]
+            },
+            "ru": {
+              "heading": "Часы, которые остались в названии",
+              "paragraphs": [
+                "На раннем эскизе к розовому ремешку приделано яйцо. Скорлупа откидывается, а под ней часы. В названии сошлись японское «тамаго», яйцо, и английское watch, часы. Над тем, как превратить эту задумку в питомца, которого всюду берёшь с собой, работали Акихиро Ёкои из WiZ и Аки Маита из Bandai.",
+                "Маита сводила данные о продажах, а за чаем обсуждала с начальником отдела, что сейчас входит в моду. В октябре 1996 года в токийском районе Сибуя она раздала пробные экземпляры примерно двумстам старшеклассницам. Особенно понравились белые. В продажу игрушка поступила на цепочке из шариков. Её удобно было повесить на школьную сумку."
+              ]
+            },
+            "es": {
+              "heading": "El reloj que quedó en el nombre",
+              "paragraphs": [
+                "Un boceto muestra una correa rosa y un huevo que se abre para revelar un reloj. El nombre junta tamago, huevo en japonés, y watch, reloj en inglés. Akihiro Yokoi, de WiZ, y Aki Maita, de Bandai, trabajaron en convertir aquella idea en una mascota que se pudiera llevar a todas partes.",
+                "Maita se ocupaba de las cifras de ventas. A la hora del té comentaba con su jefe de departamento lo que se estaba poniendo de moda. En octubre de 1996 llevó prototipos a Shibuya, en Tokio. Los probaron unas 200 estudiantes de secundaria. El blanco fue uno de los colores favoritos. El juguete salió al mercado con una cadena de bolitas que venía muy bien para colgarlo de la mochila."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O relógio que ficou no nome",
+              "paragraphs": [
+                "Um dos primeiros desenhos mostra uma pulseira rosa e um ovo que se abre e revela um relógio. O nome junta tamago, ovo em japonês, e watch, relógio em inglês. Akihiro Yokoi, da WiZ, e Aki Maita, da Bandai, ajudaram a transformar a ideia num bichinho de levar para todo lado.",
+                "Maita cuidava dos números de vendas. Na hora do chá, conversava com o chefe do departamento sobre o que estava entrando na moda. Em outubro de 1996 levou protótipos a Shibuya, em Tóquio. Cerca de 200 estudantes do ensino médio os experimentaram. O branco foi um dos favoritos. O brinquedo chegou às lojas com uma correntinha de bolinhas, ótima para pendurar na mochila."
+              ]
+            },
+            "fr": {
+              "heading": "La montre qui a laissé son nom",
+              "paragraphs": [
+                "Sur une première esquisse, un œuf fixé à un bracelet rose s’ouvre sur une montre. Le nom marie le japonais tamago, « œuf », à l’anglais watch, « montre ». Akihiro Yokoi, de WiZ, et Aki Maita, de Bandai, ont contribué à faire de cette idée un animal à emmener partout.",
+                "Maita compilait les chiffres de ventes. À l’heure du thé, elle parlait avec son chef de service de ce qui était en train de devenir à la mode. En octobre 1996, elle a fait essayer des prototypes à environ 200 lycéennes dans le quartier de Shibuya à Tokyo. Le blanc a beaucoup plu. Le jouet est arrivé en boutique muni d’une chaînette à boules, bien pratique pour l’accrocher au cartable."
+              ]
+            },
+            "de": {
+              "heading": "Die Uhr im Namen",
+              "paragraphs": [
+                "Eine frühe Zeichnung zeigt ein rosa Armband mit einem Ei. Klappt man die Schale auf, kommt eine Uhr zum Vorschein. Im Namen stecken das japanische Wort tamago für Ei und das englische watch für Uhr. Akihiro Yokoi von WiZ und Aki Maita von Bandai wirkten daran mit, aus dieser Idee ein Haustier zum Mitnehmen zu machen.",
+                "Maita wertete Verkaufszahlen aus. Beim Tee sprach sie mit ihrem Abteilungsleiter darüber, was gerade in Mode kam. Im Oktober 1996 ließ sie in Tokios Stadtteil Shibuya rund 200 Oberschülerinnen Prototypen ausprobieren. Weiß kam besonders gut an. In den Handel kam das Spielzeug mit einer Kugelkette, praktisch zum Anhängen an die Schultasche."
+              ]
+            },
+            "ja": {
+              "heading": "名前に残った腕時計",
+              "paragraphs": [
+                "初期の企画書にはピンクのバンドが付いたたまごが描かれている。殻を開けると中は腕時計。「たまご」に「ウォッチ」を合わせて「たまごっち」だ。どこにでも連れていけるペットの開発には、ウィズの横井昭裕とバンダイの真板亜紀が携わった。",
+                "販売データを集計していた真板は、事業部長とお茶を飲みながら、最近何がはやっているかを話していた。1996年10月、東京の渋谷に試作品を持ち込み、女子高校生約200人に試してもらった。人気の色は白。発売時には通学かばんに付けやすいボールチェーンが付いていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "留在名字里的手表",
+              "paragraphs": [
+                "早期设计图上，一根粉红色的表带连着一颗蛋。掀开蛋壳，里面是一块手表。日语里的“蛋”（tamago）和英语里的“手表”（watch）合成了这个名字。WiZ 的横井昭裕和万代的真板亚纪一起参与开发，把这个点子做成了能随身携带的宠物。",
+                "真板平时负责汇总销售数据，喝茶时常和部门主管聊最近流行什么。1996年10月，她带着样机来到东京涩谷，请大约200名女高中生试用。白色很受欢迎。上市的成品带着一条珠链，挂在书包上正合适。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              8
+            ],
+            [
+              4,
+              5,
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Five minutes to hatch",
+              "paragraphs": [
+                "Bandai put Tamagotchi on sale in Japan on 23 November 1996 for 1,980 yen. The Asahi Shimbun reported 60,000 sold in two days.",
+                "Set the clock and in about five minutes a creature hatches on a screen of 32 by 16 dots. Its clock keeps running when you put it down. A selects an icon, B confirms, C cancels. A call for attention can mean hunger, illness or a demand for a game. If your pet calls when it’s full and perfectly happy, it may need a scolding. The adult it becomes depends on how you answer."
+              ]
+            },
+            "ru": {
+              "heading": "Пять минут до вылупления",
+              "paragraphs": [
+                "23 ноября 1996 года Bandai выпустила тамагочи в Японии по цене 1980 иен. По данным газеты «Асахи симбун», за два дня разошлось 60 тысяч штук.",
+                "Выставьте время, и примерно через пять минут на экранчике размером 32 на 16 точек из яйца кто-то вылупится. Отложите игрушку, а часы всё равно идут. Кнопкой A выбирают значок, B подтверждают, C отменяют выбор. Питомец запищал. Проголодался, заболел, хочет поиграть? А если зовёт сытый и довольный, пора его пожурить. От ваших ответов зависит, кем он вырастет."
+              ]
+            },
+            "es": {
+              "heading": "Cinco minutos para salir del huevo",
+              "paragraphs": [
+                "Bandai puso a la venta el Tamagotchi en Japón el 23 de noviembre de 1996 por 1980 yenes. Según el diario Asahi Shimbun, en dos días se vendieron 60 000 unidades.",
+                "Pon el reloj en hora y en unos cinco minutos nacerá una criatura en la pantalla de 32 por 16 puntos. Aunque dejes el juguete a un lado, el reloj sigue en marcha. Con A eliges un icono, con B confirmas y con C cancelas. Un pitido puede indicar hambre, enfermedad o ganas de jugar. Si te llama con la barriga llena y de muy buen humor, quizá toque regañarla. De tus respuestas depende en qué se convertirá de adulta."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Cinco minutos para nascer",
+              "paragraphs": [
+                "A Bandai lançou o Tamagotchi no Japão em 23 de novembro de 1996 por 1.980 ienes. Segundo o jornal Asahi Shimbun, foram vendidas 60 mil unidades em dois dias.",
+                "Acerte o relógio e em cerca de cinco minutos nasce uma criatura na tela de 32 por 16 pontos. Mesmo que você guarde o brinquedo, o relógio continua correndo. A escolhe um ícone, B confirma e C cancela. O apito pode indicar fome, doença ou vontade de brincar. Se o bichinho chamar de barriga cheia e de ótimo humor, talvez mereça uma bronca. A maneira como você reage decide o que ele vai ser quando crescer."
+              ]
+            },
+            "fr": {
+              "heading": "Cinq minutes avant l’éclosion",
+              "paragraphs": [
+                "Bandai a mis le Tamagotchi en vente au Japon le 23 novembre 1996 au prix de 1 980 yens. Selon le quotidien Asahi Shimbun, il s’en est vendu 60 000 en deux jours.",
+                "Réglez l’heure et au bout de cinq minutes environ, une créature éclôt sur l’écran de 32 points sur 16. L’horloge tourne même quand on range le jouet. A sélectionne une icône, B confirme, C annule. Un bip peut signaler la faim, une maladie ou l’envie de jouer. Si l’animal réclame de l’attention alors qu’il est repu et ravi, il faut peut-être le gronder. De vos réponses dépend l’adulte qu’il deviendra."
+              ]
+            },
+            "de": {
+              "heading": "Fünf Minuten bis zum Schlüpfen",
+              "paragraphs": [
+                "Am 23. November 1996 brachte Bandai das Tamagotchi in Japan für 1.980 Yen auf den Markt. Laut der Zeitung Asahi Shimbun verkauften sich in zwei Tagen 60.000 Stück.",
+                "Stellt man die Uhr, schlüpft nach etwa fünf Minuten auf der Anzeige mit 32 mal 16 Punkten ein kleines Wesen. Die Uhr läuft weiter, wenn man das Spielzeug weglegt. Mit A wählt man ein Symbol, B bestätigt, C bricht ab. Ein Piepen kann Hunger, Krankheit oder Lust auf ein Spiel bedeuten. Ruft das Tier, obwohl es satt und rundum glücklich ist, muss man vielleicht mit ihm schimpfen. Wie man reagiert, bestimmt, was aus ihm wird."
+              ]
+            },
+            "ja": {
+              "heading": "生まれるまでの5分間",
+              "paragraphs": [
+                "バンダイは1996年11月23日に日本で「たまごっち」を1980円で発売した。朝日新聞の報道によれば、最初の2日間で6万個が売れた。",
+                "時計を合わせて約5分。横32ドット、縦16ドットの画面でたまごがかえる。おもちゃを置いても時計は進む。Aでマークを選び、Bで決定、Cで取り消す。呼び出し音がしたら、おなかがすいたのか、病気か、遊びたいのか。おなかもごきげんも満点なのに呼んだら、しつけの出番かもしれない。どう応じるかで、どのアダルトっちに育つかが変わる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "五分钟就能孵出来",
+              "paragraphs": [
+                "1996年11月23日，万代在日本推出拓麻歌子，售价1980日元。据《朝日新闻》当年报道，头两天就卖出了6万个。",
+                "对好时间，等上约五分钟，横32点、纵16点的屏幕上就有小家伙破壳而出。放下玩具，时钟照走。按 A 选图标，B 确认，C 取消。听见叫声，它可能是饿了、病了，也可能想找你玩。吃得饱饱的，心情也好，还在叫你？这时也许该管教一下了。你怎么回应，决定了它长大会变成什么样子。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              10,
+              11,
+              12
+            ],
+            [
+              8,
+              13,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Which way will it look?",
+              "paragraphs": [
+                "Collectors call the first two versions P1 and P2. In the first, guess whether your pet will look left or right. Get three out of five right to fill a heart on its happiness gauge. In February 1997 Japan got Shinshu Hakken!! Tamagotchi. Now you had to guess whether a hidden number was higher or lower than the one on the screen.",
+                "Sales in the US and Europe began in May. Even lunch changed on the way across the Pacific. Japanese owners served rice in both versions. In the US the P1 ate bread and the P2 ate a hamburger."
+              ]
+            },
+            "ru": {
+              "heading": "Куда он посмотрит?",
+              "paragraphs": [
+                "Первые две версии коллекционеры называют P1 и P2. В первой надо угадать, куда посмотрит питомец, влево или вправо. Три раза угадали из пяти, и на шкале настроения заполнилось сердечко. В феврале 1997 года в Японии вышла Shinshu Hakken!! Tamagotchi. Здесь уже нужно было решить, больше или меньше загаданное число того, что видно на экране.",
+                "В мае начались продажи в США и Европе. По пути через Тихий океан переменилось даже меню. В Японии в обеих версиях на обед подавали рис. В Америке питомец из P1 ел хлеб, а из P2 гамбургер."
+              ]
+            },
+            "es": {
+              "heading": "¿Hacia dónde va a mirar?",
+              "paragraphs": [
+                "Los coleccionistas llaman P1 y P2 a las dos primeras versiones. En la primera hay que adivinar si la mascota mirará a la izquierda o a la derecha. Tres aciertos de cinco llenan un corazón en el indicador de felicidad. En febrero de 1997 salió en Japón Shinshu Hakken!! Tamagotchi. Ahora había que adivinar si un número oculto era mayor o menor que el de la pantalla.",
+                "En mayo empezaron las ventas en Estados Unidos y Europa. Al cruzar el Pacífico cambió hasta la comida. En Japón ambas versiones comían arroz. En Estados Unidos el P1 comía pan y el P2, una hamburguesa."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Para onde ele vai olhar?",
+              "paragraphs": [
+                "Os colecionadores chamam as duas primeiras versões de P1 e P2. Na primeira, você tenta adivinhar se o bichinho vai olhar para a esquerda ou para a direita. Três acertos em cinco tentativas enchem um coração no indicador de felicidade. Em fevereiro de 1997 chegou ao Japão o Shinshu Hakken!! Tamagotchi. Agora era preciso adivinhar se um número escondido era maior ou menor que o da tela.",
+                "As vendas nos Estados Unidos e na Europa começaram em maio. Na travessia do Pacífico mudou até o almoço. No Japão as duas versões comiam arroz. Nos Estados Unidos o P1 comia pão e o P2, hambúrguer."
+              ]
+            },
+            "fr": {
+              "heading": "De quel côté va-t-il regarder ?",
+              "paragraphs": [
+                "Les collectionneurs appellent les deux premières versions P1 et P2. Dans la première, devinez si l’animal va regarder à gauche ou à droite. Trois bonnes réponses sur cinq remplissent un cœur sur la jauge de bonheur. En février 1997, Shinshu Hakken!! Tamagotchi est sorti au Japon. Il fallait désormais deviner si un chiffre caché était supérieur ou inférieur à celui qu’affichait l’écran.",
+                "La commercialisation aux États-Unis et en Europe a commencé en mai. Même le déjeuner a changé en traversant le Pacifique. Au Japon, les deux versions mangeaient du riz. Aux États-Unis, le P1 mangeait du pain et le P2 un hamburger."
+              ]
+            },
+            "de": {
+              "heading": "Wohin schaut es gleich?",
+              "paragraphs": [
+                "Sammler nennen die beiden ersten Fassungen P1 und P2. Beim ersten muss man erraten, ob das Tier gleich nach links oder rechts schaut. Drei Treffer in fünf Versuchen füllen ein Herz auf der Glücksanzeige. Im Februar 1997 erschien in Japan Shinshu Hakken!! Tamagotchi. Nun galt es zu raten, ob eine verdeckte Zahl größer oder kleiner war als die angezeigte.",
+                "Im Mai begann der Verkauf in den USA und Europa. Auf dem Weg über den Pazifik änderte sich sogar das Mittagessen. In Japan gab es bei beiden Fassungen Reis. In den USA bekam das P1 Brot und das P2 einen Hamburger."
+              ]
+            },
+            "ja": {
+              "heading": "どっちを向くかな",
+              "paragraphs": [
+                "コレクターは最初の2機種をP1、P2と呼ぶ。初代ではたまごっちが左右どちらを向くか当てる。5回のうち3回当たると、ごきげんのハートが一つ埋まる。1997年2月に日本で発売された「新種発見!!たまごっち」では、隠れた数字が画面の数字より大きいか小さいかを当てる。",
+                "5月には米国と欧州でも発売された。太平洋を渡ると食事まで変わった。日本ではどちらもごはんだが、米国ではP1はパン、P2はハンバーガーを食べた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "它会往哪边看？",
+              "paragraphs": [
+                "收藏者把最早的两款叫作 P1 和 P2。第一款要猜小家伙下一刻往左看还是往右看。五次猜对三次，心情栏里就能填满一颗心。1997年2月，日本推出《新种发现!! 拓麻歌子》，这回要猜藏起来的数字比屏幕上的大还是小。",
+                "5月，拓麻歌子开始在美国和欧洲发售。跨过太平洋，连午餐都换了。在日本，两款吃的都是米饭。在美国，P1 吃面包，P2 吃汉堡。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two London school rules",
+              "paragraphs": [
+                "In June Wallace reported that at Brookland Junior School children wrote their names on their Tamagotchi. They could keep them at school as long as they didn’t wear them round their necks.",
+                "At the Japanese School in Acton, children could play on a long bus ride to school. Even at break they had to put the toys away. Wallace bought a second one for her other son and ended up looking after both."
+              ]
+            },
+            "ru": {
+              "heading": "Правила двух лондонских школ",
+              "paragraphs": [
+                "В июне Уоллес рассказала о порядках в начальной школе Брукленд. Дети подписывали свои тамагочи. Держать игрушки при себе разрешалось, только вешать на шею было нельзя.",
+                "В японской школе в районе Актон можно было играть в автобусе по дороге на занятия, если ехать далеко. В самой школе игрушку полагалось убирать даже на перемене. Уоллес купила тамагочи и второму сыну. Теперь под её присмотром оставались сразу двое."
+              ]
+            },
+            "es": {
+              "heading": "Dos colegios de Londres",
+              "paragraphs": [
+                "En junio Wallace contó que los alumnos de Brookland Junior School ponían su nombre en los Tamagotchi. Podían tenerlos en el colegio con tal de que no se los colgaran del cuello.",
+                "Los alumnos de la escuela japonesa de Acton podían jugar en el autobús si el trayecto era largo. En el colegio debían guardarlos hasta en el recreo. Wallace compró un segundo Tamagotchi para su otro hijo y acabó cuidando de los dos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Duas escolas de Londres",
+              "paragraphs": [
+                "Em junho Wallace contou que os alunos da Brookland Junior School escreviam o nome no Tamagotchi. Podiam ficar com o brinquedo na escola desde que não o pendurassem no pescoço.",
+                "Na escola japonesa de Acton, quem tinha uma longa viagem de ônibus até a escola podia jogar no caminho. Na escola o brinquedo ficava guardado até no recreio. Wallace comprou um segundo Tamagotchi para o outro filho e acabou cuidando dos dois."
+              ]
+            },
+            "fr": {
+              "heading": "Deux écoles de Londres",
+              "paragraphs": [
+                "En juin, Wallace rapporte qu’à Brookland Junior School les élèves inscrivent leur nom sur leur Tamagotchi. Ils peuvent le garder à l’école à condition de ne pas le porter autour du cou.",
+                "À l’école japonaise d’Acton, les enfants qui ont un long trajet en car peuvent jouer en chemin. À l’école, le jouet reste rangé même pendant la récréation. Wallace en a acheté un deuxième pour son autre fils et se retrouve à garder les deux."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Londoner Schulen",
+              "paragraphs": [
+                "Im Juni berichtete Wallace, dass die Kinder der Brookland Junior School ihren Namen auf ihr Tamagotchi schrieben. Sie durften es in der Schule behalten, solange sie es sich nicht um den Hals hängten.",
+                "An der japanischen Schule in Acton durften Kinder auf langen Busfahrten zur Schule spielen. In der Schule musste das Spielzeug selbst in der Pause in der Tasche bleiben. Wallace kaufte ihrem zweiten Sohn auch eins und betreute nun beide Tiere."
+              ]
+            },
+            "ja": {
+              "heading": "ロンドンの二つの学校",
+              "paragraphs": [
+                "6月、ウォレスはブルックランド小学校の様子を伝えた。子どもたちは自分のたまごっちに名前を書き、首から下げなければ学校で持っていてもよかった。",
+                "アクトンの日本人学校では、長い道のりをバスで通う子が車内で遊ぶのは許された。校内では休み時間もかばんにしまう。もう一人の息子にも買ったウォレスは、結局2個とも預かることになった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "伦敦两所学校的规矩",
+              "paragraphs": [
+                "华莱士在6月的报道里写道，布鲁克兰小学的孩子会在各自的拓麻歌子上写名字。学校准许随身带着，只要别挂在脖子上。",
+                "在阿克顿的日本人学校，坐校车路途远的孩子可以在车上玩。进了学校，连课间都得收起来。华莱士给另一个儿子也买了一只，结果两只都归她照看。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              15,
+              16
+            ],
+            [
+              12,
+              16
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Four goodbyes in one shift",
+              "paragraphs": [
+                "In November 1997 Katherine Drake took up a dare to care for twelve at once. The gold one malfunctioned, but she managed to scan the other eleven. A month later she recorded four losses in a single day at work.",
+                "At 17:24 on 16 December, a game with Mimitchi broke off. A skull flashed up. Drake heard a heartbeat, saw an egg appear and then a spaceship among the stars. Her longest-lived Mimitchi had reached the age of 24 on the little counter. In the story he’d gone home. To Drake he’d died. She signed off to tend a hatchling she hoped would grow into another Mimitchi."
+              ]
+            },
+            "ru": {
+              "heading": "Четыре прощания за смену",
+              "paragraphs": [
+                "В ноябре 1997 года Кэтрин Дрейк взялась на спор растить сразу дюжину тамагочи. Золотистый забарахлил, но остальных одиннадцать ей удалось запечатлеть на сканере. Месяц спустя в её дневнике появилась запись о четырёх потерях за один рабочий день.",
+                "16 декабря в 17:24 оборвалась игра с Мимитчи. Мелькнул череп. Дрейк услышала стук сердца, увидела яйцо, а потом космический корабль среди звёзд. Её Мимитчи впервые дожил до отметки 24 на счётчике возраста. По сюжету он улетел домой. Для Дрейк он умер. Закончила она запись, отправляясь к только что вылупившемуся малышу. Надеялась, что из него вырастет ещё один Мимитчи."
+              ]
+            },
+            "es": {
+              "heading": "Cuatro despedidas en un turno",
+              "paragraphs": [
+                "En noviembre de 1997 Katherine Drake aceptó el reto de criar a doce a la vez. El dorado falló, pero consiguió poner a los otros once juntos en el escáner. Un mes después anotó en su diario cuatro pérdidas en una sola jornada de trabajo.",
+                "El 16 de diciembre a las 17:24 se interrumpió una partida con Mimitchi. Apareció fugazmente una calavera. Drake oyó un corazón, vio un huevo y luego una nave entre las estrellas. Su Mimitchi más longevo había llegado a marcar 24 en el contador de edad. Según la historia había vuelto a casa. Para Drake había muerto. Cerró la entrada para atender a una cría de la que esperaba que saliera otro Mimitchi."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quatro despedidas no mesmo expediente",
+              "paragraphs": [
+                "Em novembro de 1997 Katherine Drake aceitou o desafio de cuidar de doze ao mesmo tempo. O dourado deu defeito, mas ela conseguiu registrar os outros onze no scanner. Um mês depois, anotou no diário quatro perdas num só dia de trabalho.",
+                "Às 17h24 de 16 de dezembro, o jogo com Mimitchi foi interrompido. Uma caveira piscou na tela. Drake ouviu um coração bater, viu um ovo e depois uma nave entre as estrelas. Seu Mimitchi mais longevo tinha chegado aos 24 no marcador de idade. Na história ele tinha voltado para casa. Para Drake ele tinha morrido. Ela encerrou o relato para cuidar de um filhote que esperava ver crescer e se tornar outro Mimitchi."
+              ]
+            },
+            "fr": {
+              "heading": "Quatre adieux en une journée de travail",
+              "paragraphs": [
+                "En novembre 1997, Katherine Drake a relevé le défi d’en élever douze à la fois. Le doré est tombé en panne, mais elle a réussi à passer les onze autres au scanner. Un mois plus tard, elle a consigné dans son journal quatre pertes en une seule journée au travail.",
+                "Le 16 décembre à 17 h 24, une partie avec Mimitchi s’est interrompue. Une tête de mort est apparue un instant. Drake a entendu battre un cœur, vu un œuf, puis un vaisseau parmi les étoiles. Son Mimitchi le plus âgé avait atteint 24 au compteur. Dans l’histoire, il était rentré chez lui. Pour Drake, il était mort. Elle a terminé son récit pour s’occuper d’un nouveau-né dont elle espérait faire un autre Mimitchi."
+              ]
+            },
+            "de": {
+              "heading": "Vier Abschiede in einer Schicht",
+              "paragraphs": [
+                "Im November 1997 ließ sich Katherine Drake auf eine Wette ein. Sie wollte zwölf Tiere gleichzeitig versorgen. Das goldene Gerät streikte, doch die anderen elf konnte sie einscannen. Einen Monat später verzeichnete sie in ihrem Tagebuch vier Verluste an einem einzigen Arbeitstag.",
+                "Am 16. Dezember um 17.24 Uhr brach eine Partie mit Mimitchi ab. Kurz blitzte ein Totenkopf auf. Drake hörte ein Herz schlagen, sah ein Ei und dann ein Raumschiff zwischen den Sternen. Die Altersanzeige ihres langlebigsten Mimitchi war auf 24 gestiegen. In der Geschichte war er heimgekehrt. Für Drake war er gestorben. Sie beendete ihren Eintrag, um ein frisch geschlüpftes Wesen zu versorgen. Sie hoffte auf einen neuen Mimitchi."
+              ]
+            },
+            "ja": {
+              "heading": "仕事中に4回のお別れ",
+              "paragraphs": [
+                "1997年11月、キャサリン・ドレイクは一度に12個の世話ができるかと挑まれ、やってみることにした。金色の1個が故障したものの、残り11個はスキャナーで画像に収めた。翌月の日記には、仕事中に1日で4匹と別れた記録がある。",
+                "12月16日17時24分、みみっちとのゲームが突然止まった。一瞬ドクロが出る。心臓の音が聞こえ、たまごが現れ、やがて星の間に宇宙船が浮かんだ。年齢表示は24歳。今まで育てたみみっちでいちばんの長生きだった。物語では故郷に帰った。ドレイクにとっては死だった。日記を切り上げ、生まれたばかりの子の世話に向かった。またみみっちに育ってほしいと願いながら。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一个班次，四次告别",
+              "paragraphs": [
+                "1997年11月，有人问凯瑟琳·德雷克敢不敢同时养十二只。她接下了挑战。金色那台出了故障，其余十一台都让她用扫描仪留下了影像。到了12月，她在日记里记下了一个工作日里的四次离别。",
+                "12月16日17时24分，和 Mimitchi 玩到一半，游戏突然停了。骷髅一闪而过。德雷克听见心跳声，看见一颗蛋，接着星空中出现了一艘飞船。年龄栏显示24，这是她养过最长寿的一只 Mimitchi。按故事里的说法，它回家了。在德雷克心里，它死了。写到这里，她去照料刚破壳的小家伙了，盼着能再养出一只 Mimitchi。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "gamewatch",

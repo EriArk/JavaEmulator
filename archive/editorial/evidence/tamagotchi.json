@@ -1,0 +1,248 @@
+{
+  "id": "tamagotchi",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.tes.com/magazine/archive/gotchi-gotcha-gone",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1997-06-20",
+      "by": "Wendy Wallace / The Times Educational Supplement",
+      "title": "Gotchi, gotcha, gone...",
+      "locator": "Saturday queue, two London schools and the last two paragraphs",
+      "supports": "Wallace’s account of a birthday purchase, estimated stock, queue at opening and home and school rules.",
+      "passages": [
+        "card",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://tamagotchi-official.com/jp/history/",
+      "type": "primary",
+      "language": "ja",
+      "date": null,
+      "by": "バンダイ",
+      "title": "たまごっちの歴史",
+      "locator": "1996.11, 1997.02 and 1997.05",
+      "supports": "Japanese release day, second Japanese title and month, overseas model.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.bandai.co.jp/press/2025/251119.php",
+      "type": "primary",
+      "language": "ja",
+      "date": "2025-11-19",
+      "by": "バンダイ",
+      "title": "1996年に誕生した「たまごっち」30周年施策開始",
+      "locator": "1996 first boom and facsimile of the proposal, img_small_01",
+      "supports": "Egg-shaped wristwatch with opening shell, naming, street research and ball chain on schoolbags.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.mplus.org.hk/en/magazine/from-the-collections-tamagotchi-1997-hong-kong-collectors-edition/",
+      "type": "collection",
+      "language": "en",
+      "date": "2019-02-11",
+      "by": "William Seung / M+",
+      "title": "From the Collections: Tamagotchi (1997 Hong Kong Collector’s Edition)",
+      "locator": "Who Made It? Collaboration between WiZ and Bandai",
+      "supports": "Yokoi, Maita, research in Shibuya. The museum object is a distinct collector’s edition.",
+      "passages": [
+        "facts",
+        "1.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://patents.google.com/patent/US5966526A/en",
+      "type": "primary",
+      "language": "en",
+      "date": "1999-10-12",
+      "by": "Akihiro Yokoi / Bandai and WiZ",
+      "title": "Simulation device for fostering a virtual creature",
+      "locator": "US5966526A, front page, abstract and description",
+      "supports": "Inventor, original assignees, care and discipline affecting the creature. Patent issued after release.",
+      "passages": [
+        "1.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.works-i.com/works/item/w_016.pdf#page=9",
+      "type": "interview",
+      "language": "ja",
+      "date": "1997-07",
+      "by": "Works / リクルート",
+      "title": "上司との“茶飲み話”が生んだ「たまごっち」",
+      "locator": "No. 16, July–August 1997, p. 16, Aki Maita profile",
+      "supports": "Maita’s sales figures work, rest space, conversations with her department head and subsequent market research.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.mimitchi.com/html/aki.htm",
+      "type": "interview",
+      "language": "en",
+      "date": "1997-07-25",
+      "by": "Mutsuko Murakami / Pathfinder, preserved by Katherine Drake",
+      "title": "Just Another Day’s Work",
+      "locator": "Maita interview, Shibuya and questionnaire paragraphs",
+      "supports": "Reported distribution of prototypes to about 200 high school girls, preferred colour and chain.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://smbiz.asahi.com/article/14607988",
+      "type": "secondary",
+      "language": "ja",
+      "date": "2022-11-23",
+      "by": "bizble編集部 / 朝日新聞社",
+      "title": "【11月23日は何の日】26年前、バンダイが「たまごっち」を発売",
+      "locator": "Reproductions and discussion of 1996–97 Asahi coverage",
+      "supports": "Launch price, 60,000 in two days attributed to the paper’s contemporary reporting and Western sales in May.",
+      "passages": [
+        "2.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/jcrona/tamalib/blob/ce304d55f9a73c60232ce3f552e7983db3fa399c/hw.h",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2025-04-03",
+      "by": "Jean-Christophe Rona / TamaLIB",
+      "title": "hw.h",
+      "locator": "LCD_WIDTH, LCD_HEIGHT and button_t in the P1/P2 project",
+      "supports": "32 by 16 pixel area as represented by the emulator. Date of repository revision.",
+      "passages": [
+        "facts",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://bandainamco-bcpombucket1.s3.amazonaws.com/docs/answers/url/4549660209300.pdf",
+      "type": "manual",
+      "language": "ja",
+      "date": "2017",
+      "by": "バンダイ",
+      "title": "祝20しゅーねん！ たまごっち 研究レポート",
+      "locator": "Reissue 209300, sections 1–5 and note on 1996 program",
+      "supports": "Clock, five-minute wait, A/B/C, care menu, direction game, discipline, branching growth and death.",
+      "passages": [
+        "facts",
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://bandainamco-bcpombucket1.s3.amazonaws.com/docs/answers/url/4549660209386.pdf",
+      "type": "manual",
+      "language": "ja",
+      "date": "2017",
+      "by": "バンダイ",
+      "title": "祝20しゅーねん！ 新種発見!! たまごっち 研究レポート",
+      "locator": "Reissue 209386, sections 1–5 and note on 1997 program",
+      "supports": "Same care menu and new number game, drawing of different growth paths.",
+      "passages": [
+        "facts",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.mimitchi.com/html/q2.htm",
+      "type": "collection",
+      "language": "en",
+      "date": "2025-07-25",
+      "by": "Katherine Drake / Tamagotchi Planet",
+      "title": "Differences between American Versions P1 & P2",
+      "locator": "Terminology note, growth charts and game differences",
+      "supports": "Collector names, Mimitchi in P2, left or right and higher or lower, three correct guesses for a heart. Date of update.",
+      "passages": [
+        "facts",
+        "3.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.mimitchi.com/html/q13.htm",
+      "type": "collection",
+      "language": "en",
+      "date": "2025-07-25",
+      "by": "Katherine Drake / Tamagotchi Planet",
+      "title": "Differences between Japanese and American P1",
+      "locator": "Food table, original 1990s models",
+      "supports": "Rice and bread on Japanese and American P1. Date of update.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.mimitchi.com/html/q14.htm",
+      "type": "collection",
+      "language": "en",
+      "date": "2025-07-25",
+      "by": "Katherine Drake / Tamagotchi Planet",
+      "title": "Differences between Japanese and American P2",
+      "locator": "Food table and versions",
+      "supports": "Rice and hamburger in Japanese and American P2. Date of update.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.mimitchi.com/html/tamapics.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "1997",
+      "by": "Katherine Drake / Tamagotchi Planet",
+      "title": "A Glimpse of Tamagotchi",
+      "locator": "Captions dated November and December 1997",
+      "supports": "Dare to care for twelve at once, malfunctioning gold unit and group scan, from the dated caption. Full image unavailable.",
+      "passages": [
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.mimitchi.com/html/log6.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "1997-12-16",
+      "by": "Katherine Drake / Tamagotchi Planet",
+      "title": "Tamagotchi Log 12/16/97",
+      "locator": "Events at 12:17, 12:35, 14:24 and 17:24",
+      "supports": "Four losses at work including Mimitchi, age, scene, player’s interpretation of the departure and next hatchling.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "P1 and P2 follow collector terminology, not verified expansions or retail names. The Japanese manuals are 2017 reissues explicitly citing the earlier programs, checked against accounts of original units. The 32 × 16 figure covers the picture, not the rows of icons. No modern Original Tamagotchi guide was used for a 1990s rule.",
+    "Early origin stories assign the first idea differently. The text credits the collaboration and specific work without choosing a single originator. The surviving interview copy supplies the approximate test group. The US patent is later evidence, not the launch date. The store shipment is a reporter’s estimate. Drake’s diary is one player’s experience, not a universal death sequence for all markets."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

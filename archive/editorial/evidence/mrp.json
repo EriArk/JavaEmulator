@@ -1,0 +1,171 @@
+{
+  "id": "mrp",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1500252/000119312511225477/d20f.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-08-17",
+      "by": "Sky-mobi Limited / US SEC",
+      "title": "Form 20-F for the year ended March 31, 2011",
+      "locator": "Item 4, Maopao, Mobile Social Games and Social Network Functions, Single-Player Games, Our Technology. Signature date",
+      "supports": "Launch in 2006, free SDKs, comparison of MRP storage and runtime memory to Java, catalogue and download counts, named titles, typical prices and K Currency.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://finance.sina.cn/sa/2009-08-21/detail-ikftssan9852957.d.html",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2009-08-21",
+      "by": "斳志辉 / 环球企业家 via 新浪财经",
+      "title": "山寨手机平台斯凯网络",
+      "locator": "“镀金”产业链, comments by Song Tao and Lai Qiusen",
+      "supports": "Hangzhou company’s origins, cost of targeting many phones, focus on inexpensive Chinese devices, free MiniJ licensing and the MRP format.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1500252/000095012311028529/h04940exv99w1.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-03-23",
+      "by": "Sky-mobi Limited / US SEC",
+      "title": "Sky-mobi and Sohu Sign Advertising Agreement",
+      "locator": "Description of Sky-mobi above About Sohu.com",
+      "supports": "Manufacturer preinstallation, claim of over 6,600 models, operator billing and distribution of revenue.",
+      "passages": [
+        "card",
+        "1.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.cnfina.com/company/20110420_771.html",
+      "type": "interview",
+      "language": "zh-CN",
+      "date": "2011-04-20",
+      "by": "环球企业家 / 华财网",
+      "title": "斯凯：“中间”路线",
+      "locator": "【贴身定制】, Li Jinsong and Pan Yuwen. Date of republication",
+      "supports": "Hangzhou studio 酷玩 and its 2008 prices, development advances and typical delay before revenue-sharing payments. Publisher omits the author credit.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://jingyan.baidu.com/article/e73e26c0ce691624adb6a7dc.html",
+      "type": "archive",
+      "language": "zh-CN",
+      "date": "2014-03-02",
+      "by": "h653835477 / 百度经验",
+      "title": "国产MTK手机各平台软件使用和安装",
+      "locator": "国产手机软件mrp格式, signs ①–②",
+      "supports": "Game list update and possible card directories, particularly mythroad. Warning that a different phone might have created the same directory.",
+      "passages": [
+        "facts",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://postel.go.id/downloads/43/RHU-200910.htm",
+      "type": "primary",
+      "language": "id",
+      "date": "2009-10-30",
+      "by": "Direktorat Jenderal Pos dan Telekomunikasi",
+      "title": "Rekapitulasi Hasil Uji, Oktober 2009",
+      "locator": "Entry 73, PT K-Touch Indonesia, 1641/SPRHU/BBPPT/X/09 of 12 October",
+      "supports": "E329 by K-Touch, Chinese manufacture, GSM and CDMA in Indonesian equipment test register.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://slametsentoloyo.wordpress.com/2009/11/30/smart-phone-k-touch-e329-prepaid/",
+      "type": "contemporary report",
+      "language": "id",
+      "date": "2009-11-30",
+      "by": "slametsentoloyo / Blog Berbagi",
+      "title": "Smart Phone K-Touch E329 Prepaid",
+      "locator": "Opening paragraph, promotion dates and Bonnie’s Bandung purchase report of 6 December 2009",
+      "supports": "Indonesian Smart prepaid bundle, price before tax and contemporary report of purchase in December.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://dayreviewhp.blogspot.com/2010/06/smart-ponsel-k-touch-e329-best-value.html",
+      "type": "contemporary review",
+      "language": "id",
+      "date": "2010-06-25",
+      "by": "day@rh / Dayreviewhp",
+      "title": "Smart Ponsel K-Touch E329: Best Value for Money",
+      "locator": "Opening, physical controls, screen, Permainan and Konektivitas",
+      "supports": "Owner’s June trade-in, phone identification, display, stylus, keypad preference, USB functions, Dice and Java titles.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://karebosinews.blogspot.com/2010/06/smartfren-promo-gila-di-mtc-karebosi.html",
+      "type": "contemporary report",
+      "language": "id",
+      "date": "2010-06-02",
+      "by": "Karebosi News",
+      "title": "Smartfren “Promo Gila” di MTC Karebosi",
+      "locator": "June offer, first paragraph",
+      "supports": "Advertised 150,000 rupiah trade-in at MTC Karebosi, Makassar, with E329 among the choices.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://beritafajar.blogspot.com/2010/06/k-touch-smart-e329-ponsel-dual-on-cdma.html",
+      "type": "archive",
+      "language": "id",
+      "date": "2010-06-14",
+      "by": "Berita Fajar",
+      "title": "K-Touch SMART E329 : Ponsel Dual ON CDMA GSM Pertama untuk Smart di Indonesia",
+      "locator": "File Manager and features, text reprinted without original attribution",
+      "supports": "Review lists the mythroad folder on a microSD, Java folder and built-in games. This is a reported directory listing only.",
+      "passages": [
+        "facts",
+        "5.1",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Distinguish MiniJ (software platform), MRP (format) and Maopao (store) in China. Sky-mobi’s estimates of relative size are marketing comparisons, not independent benchmarks. Download events are not unique customers. English game names follow the company’s filing. The price of a paid version does not establish the cost of any specific title.",
+    "The sticker identifies a K-Touch E329, previously catalogued under the platform name. The year is the documented Indonesian sale, not a claim to the first worldwide launch. The owner and mall disagree about tax on the later offer, so only the trade-in value is used for 2010. Indonesian review and Chinese identification guide do not prove MRP execution on this firmware. No local Maopao access or MRP support for the named E329 games inferred."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

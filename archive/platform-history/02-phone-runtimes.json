@@ -5259,56 +5259,545 @@
     },
     {
       "id": "mrp",
-      "device": "Mythroad / Sky-Mobi MRP",
-      "year": "2006",
-      "maker": "Sky-Mobi",
+      "device": "K-Touch E329",
+      "year": "2009",
+      "maker": "K-Touch",
       "country": "CN",
       "image": "design-concepts/platform-stickers/mrp.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1500252/000095012311028529/h04940exv99w1.htm",
-        "https://www.sec.gov/Archives/edgar/data/1500252/000095012311007604/h04820exv99w1.htm",
         "https://www.sec.gov/Archives/edgar/data/1500252/000119312511225477/d20f.htm",
-        "https://www.sec.gov/Archives/edgar/data/1500252/000119312512288658/d372967d20f.htm"
+        "https://finance.sina.cn/sa/2009-08-21/detail-ikftssan9852957.d.html",
+        "https://www.sec.gov/Archives/edgar/data/1500252/000095012311028529/h04940exv99w1.htm",
+        "https://www.cnfina.com/company/20110420_771.html",
+        "https://jingyan.baidu.com/article/e73e26c0ce691624adb6a7dc.html",
+        "https://postel.go.id/downloads/43/RHU-200910.htm",
+        "https://slametsentoloyo.wordpress.com/2009/11/30/smart-phone-k-touch-e329-prepaid/",
+        "https://dayreviewhp.blogspot.com/2010/06/smart-ponsel-k-touch-e329-best-value.html",
+        "https://karebosinews.blogspot.com/2010/06/smartfren-promo-gila-di-mtc-karebosi.html",
+        "https://beritafajar.blogspot.com/2010/06/k-touch-smart-e329-ponsel-dual-on-cdma.html"
       ],
       "specs": {
-        "software": "MRP",
-        "input": "Keypad"
+        "display": "240 × 320 px",
+        "media": "microSD",
+        "connectivity": "GSM / CDMA"
       },
       "copy": {
         "ru": {
-          "headline": "Китайский магазин игр до смартфонов",
-          "article": "В 2006 году Sky-Mobi запустила Maopao и договорилась с производителями о предустановке магазина приложений на недорогие телефоны. Их владельцам не требовался смартфон, чтобы загружать новые игры. В каталоге соседствовали карточные игры и RPG Legend of Sky and Swordsman, а со временем у Maopao появились собственные социальные игры и виртуальная валюта. К марту 2011 года компания сообщала уже о более чем пяти миллиардах загрузок приложений и другого контента за всё время работы магазина."
+          "headline": "Один предмет или целая игра?",
+          "article": "В китайском магазине Maopao один предмет для сетевой игры мог стоить дороже целой игры на одного. По данным компании Sky-mobi за 2011 год, за загрузку платной одиночной игры обычно просили от двух до четырёх юаней. Вещи в Fantasy of the Three Kingdoms обходились в сумму от одного до десяти. Магазин открылся в 2006 году. Игры в формате MRP попали на недорогие телефоны благодаря тому, что Sky-mobi бесплатно давала производителям лицензию на платформу MiniJ."
         },
         "en": {
-          "headline": "China's app store before smartphones",
-          "article": "Sky-Mobi launched Maopao in 2006, working with handset manufacturers to put its application store on inexpensive phones. Owners could download games without buying a smartphone. The catalogue ranged from card games to the role-playing Legend of Sky and Swordsman, and Maopao developed its own social games and virtual currency. By March 2011 the company reported more than five billion cumulative downloads of applications and other content. This was mobile digital distribution on a scale rarely associated with keypad phones."
+          "headline": "One item or a whole game?",
+          "article": "On the Chinese phone store Maopao, an item for an online game could cost more than a whole game for one player. In 2011 Sky-mobi put the usual price of a paid single-player download at two to four yuan. Items in Fantasy of the Three Kingdoms ran from one to ten. The store had opened in 2006. A free licence for Sky-mobi’s MiniJ software helped put games in MRP format on inexpensive phones."
         },
         "es": {
-          "headline": "La tienda de aplicaciones china anterior al smartphone",
-          "article": "Sky-Mobi lanzó Maopao en 2006, trabajando con fabricantes de teléfonos para poner su tienda de aplicaciones en teléfonos baratos. Los propietarios podían descargar juegos sin comprar un teléfono inteligente. El catálogo abarcaba desde juegos de cartas hasta el juego de rol Legend of Sky y Swordsman, y Maopao desarrolló sus propios juegos sociales y moneda virtual. En marzo de 2011, la compañía informó más de cinco mil millones de descargas acumuladas de aplicaciones y otros contenidos. Esta fue una distribución digital móvil a una escala rara vez asociada con teléfonos con teclado."
+          "headline": "¿Un objeto o un juego entero?",
+          "article": "En Maopao, la tienda china de aplicaciones para móviles, un objeto para un juego en línea podía salir más caro que un juego entero para una persona. En 2011 Sky-mobi calculaba que la descarga de un juego individual de pago solía costar de dos a cuatro yuanes. Los objetos de Fantasy of the Three Kingdoms costaban de uno a diez. La tienda abrió en 2006. La licencia gratuita de MiniJ facilitó la llegada de juegos en formato MRP a los teléfonos económicos."
         },
         "pt-BR": {
-          "headline": "A loja de aplicativos chinesa antes dos smartphones",
-          "article": "A Sky-Mobi lançou o Maopao em 2006, trabalhando com fabricantes de celulares para colocar sua loja de aplicativos em telefones baratos. Os proprietários podiam baixar jogos sem comprar um smartphone. O catálogo variava de jogos de cartas ao RPG Legend of Sky e Swordsman, e o Maopaos desenvolveu seus próprios jogos sociais e moeda virtual. Em março de 2011, a empresa relatou mais de cinco bilhões de downloads cumulativos de aplicativos e outros conteúdos."
+          "headline": "Um item ou um jogo inteiro?",
+          "article": "Na Maopao, loja chinesa de aplicativos para celular, um item de jogo on-line podia custar mais que um jogo inteiro para uma pessoa. Segundo a Sky-mobi, em 2011 era comum pagar de dois a quatro yuans para baixar um jogo individual. Os itens de Fantasy of the Three Kingdoms custavam de um a dez. A loja abriu em 2006. A licença gratuita do MiniJ ajudou a levar os jogos em formato MRP aos celulares mais baratos."
         },
         "fr": {
-          "headline": "Une boutique d’applications chinoise avant le smartphone",
-          "article": "Sky-Mobi a lancé Maopao en 2006, en travaillant avec les fabricants de téléphones portables pour mettre son magasin d'applications sur les téléphones peu coûteux. Les propriétaires pouvaient télécharger des jeux sans acheter un smartphone. Le catalogue allait des jeux de cartes aux jeux de rôle Legend of Sky et Swordsman, et Maopao a développé ses propres jeux sociaux et monnaie virtuelle. En mars 2011, la société a déclaré plus de cinq milliards de téléchargements cumulés d’applications et d’autres contenus."
+          "headline": "Un objet ou un jeu entier ?",
+          "article": "Sur Maopao, boutique chinoise d’applications mobiles, un objet pour un jeu en ligne pouvait coûter plus cher qu’un jeu solo complet. En 2011, selon Sky-mobi, le téléchargement d’un jeu solo payant coûtait couramment de deux à quatre yuans. Les objets de Fantasy of the Three Kingdoms se vendaient de un à dix yuans. La boutique avait ouvert en 2006. La licence gratuite de MiniJ a facilité l’arrivée des jeux au format MRP sur les téléphones bon marché."
         },
         "de": {
-          "headline": "Chinas App-Store vor dem Smartphone",
-          "article": "Sky-Mobi startete Maopao im Jahr 2006 und arbeitete mit Handy-Herstellern zusammen, um seinen Anwendungs-Store auf günstigen Telefonen zu platzieren. Besitzer konnten Spiele herunterladen, ohne ein Smartphone zu kaufen. Der Katalog reichte von Kartenspielen bis zu den Rollenspielen Legend of Sky und Swordsman, und Maopao entwickelte eigene soziale Spiele und virtuelle Währung. Bis März 2011 berichtete das Unternehmen über mehr als fünf Milliarden kumulative Downloads von Anwendungen und anderen Inhalten. Dies war eine mobile digitale Verteilung in einem Umfang, der selten mit Tastaturtelefonen in Verbindung gebracht wird."
+          "headline": "Ein Gegenstand oder ein ganzes Spiel?",
+          "article": "Im chinesischen Handyshop Maopao konnte ein einziger Gegenstand für ein Onlinespiel mehr kosten als ein ganzes Spiel für eine Person. Laut Sky-mobi kostete der Download eines kostenpflichtigen Einzelspielertitels 2011 meist zwei bis vier Yuan. Für Gegenstände in Fantasy of the Three Kingdoms zahlte man einen bis zehn Yuan. Der Shop eröffnete 2006. Dank einer kostenlosen Lizenz für die Software MiniJ kamen Spiele im MRP-Format auf preiswerte Handys."
         },
         "ja": {
-          "headline": "スマートフォン以前の中国のアプリストア",
-          "article": "Sky-Mobiは2006年にスマートフォンメーカーと協力して安価な携帯電話にアプリケーションストアを設置するMaopaoを立ち上げた。スマートフォンを買わずにゲームをダウンロードできる。カタログはカードゲームからロールプレイングゲーム『Legend of Sky』や『Swordsman』まで幅広く、Maopaoは独自のソーシャルゲームや仮想通貨を開発した。2011年3月にはアプリケションやその他のコンテンツの累計ダウンロード数が50億を超えた。これはキーボード電話とほとんど関係のない規模のモバイルデジタル配信であった。"
+          "headline": "アイテム一つとゲーム一本、どちらが高い？",
+          "article": "中国の携帯向けストア、冒泡（Maopao）では、オンラインゲームのアイテム一つが、一人用ゲーム一本より高いこともあった。運営元のスカイモビによると、2011年当時、有料の一人用ゲームは通常一本2〜4元。『Fantasy of the Three Kingdoms』のアイテムは1〜10元だった。冒泡が開店したのは2006年。スカイモビがソフトウェア基盤のMiniJを無償で提供したことで、安価な携帯にもMRP形式のゲームが広がった。"
         },
         "zh-CN": {
-          "headline": "智能手机之前的中国应用商店",
-          "article": "Sky-Mobi于2006年推出了Maopao,与手机制造商合作,将其应用商店放在低成本手机上。 拥有者可以在不购买智能手机的情况下下载游戏,游戏目录从纸牌游戏到角色扮演游戏《天空传奇 》 ( Legend of Sky)和《剑士 》 ( Swordsman ) , Maopao还开发了自己的社交游戏和虚拟货币。 截至2011年3月,该公司报告了超过50亿的应用程序和其他内容累计下载量,这是移动数字发行的规模,很少与键盘手机相关联。"
+          "headline": "一件道具和一款游戏，谁更贵？",
+          "article": "在中国的冒泡应用商店，一件网游道具可能比一整款单机游戏还贵。按斯凯网络2011年年报的说法，下载一款付费单机游戏通常花两到四元。年报中名为 Fantasy of the Three Kingdoms 的网游，一件道具就卖一到十元。冒泡在2006年上线。斯凯把自家的 MiniJ 软件平台免费授权给手机厂商，也把 MRP 格式的游戏带到了低价手机上。"
         }
-      }
+      },
+      "sourceLabels": [
+        "US SEC · Form 20-F for the year ended March 31, 2011 · 2011-08-17",
+        "环球企业家 via 新浪财经 · 山寨手机平台斯凯网络 · 2009-08-21",
+        "US SEC · Sky-mobi and Sohu Sign Advertising Agreement · 2011-03-23",
+        "华财网 · 斯凯：“中间”路线 · 2011-04-20",
+        "百度经验 · 国产MTK手机各平台软件使用和安装 · 2014-03-02",
+        "Direktorat Jenderal Pos dan Telekomunikasi · Rekapitulasi Hasil Uji, Oktober 2009 · 2009-10-30",
+        "Blog Berbagi · Smart Phone K-Touch E329 Prepaid · 2009-11-30",
+        "Dayreviewhp · Smart Ponsel K-Touch E329: Best Value for Money · 2010-06-25",
+        "Karebosi News · Smartfren “Promo Gila” di MTC Karebosi · 2010-06-02",
+        "Berita Fajar · K-Touch SMART E329 : Ponsel Dual ON CDMA GSM Pertama untuk Smart di Indonesia · 2010-06-14"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Maopao games and prices",
+          "Song Tao on MiniJ",
+          "The shop on 6,600 models",
+          "How Kuwan financed games",
+          "The mythroad clue",
+          "E329 in the Indonesian test register",
+          "The 2009 Smart offer",
+          "An owner on the keypad and games",
+          "June trade-in in Makassar",
+          "The E329’s memory card folders"
+        ],
+        "ru": [
+          "Игры и цены в Maopao",
+          "Сун Тао о MiniJ",
+          "Магазин на 6600 моделях",
+          "На что «Кувань» делала игры",
+          "Папка mythroad как примета",
+          "E329 в индонезийском реестре испытаний",
+          "Предложение Smart в 2009 году",
+          "Владелец о кнопках и играх",
+          "Июньский обмен в Макасаре",
+          "Папки на карте памяти E329"
+        ],
+        "es": [
+          "Juegos y precios de Maopao",
+          "Song Tao habla de MiniJ",
+          "La tienda en 6600 modelos",
+          "Cómo financiaba Kuwan sus juegos",
+          "La pista de mythroad",
+          "El E329 en el registro indonesio de pruebas",
+          "Oferta de Smart en 2009",
+          "El teclado y los juegos según su dueño",
+          "Plan de canje de junio en Macasar",
+          "Carpetas de la tarjeta del E329"
+        ],
+        "pt-BR": [
+          "Jogos e preços da Maopao",
+          "Song Tao fala do MiniJ",
+          "A loja em 6.600 modelos",
+          "Como a Kuwan financiava os jogos",
+          "A pista da pasta mythroad",
+          "E329 no registro de testes da Indonésia",
+          "Oferta da Smart em 2009",
+          "O dono comenta o teclado e os jogos",
+          "Troca de aparelhos em junho em Makassar",
+          "Pastas do cartão do E329"
+        ],
+        "fr": [
+          "Jeux et prix sur Maopao",
+          "Song Tao présente MiniJ",
+          "La boutique sur 6 600 modèles",
+          "Le financement des jeux de Kuwan",
+          "La piste du dossier mythroad",
+          "Le E329 au registre des essais indonésiens",
+          "L’offre Smart de 2009",
+          "Le clavier et les jeux vus par un usager",
+          "Reprise de juin à Makassar",
+          "Dossiers de la carte mémoire du E329"
+        ],
+        "de": [
+          "Spiele und Preise bei Maopao",
+          "Song Tao über MiniJ",
+          "Der Shop auf 6.600 Modellen",
+          "Wie Kuwan Spiele finanzierte",
+          "Der Hinweis im Ordnernamen mythroad",
+          "E329 im indonesischen Prüfregister",
+          "Smarts Angebot von 2009",
+          "Ein Käufer über Tasten und Spiele",
+          "Eintauschaktion im Juni in Makassar",
+          "Ordner auf der Speicherkarte des E329"
+        ],
+        "ja": [
+          "冒泡のゲームと価格",
+          "宋涛が語るMiniJ",
+          "6,600機種に載ったストア",
+          "酷玩の開発資金",
+          "mythroadという手がかり",
+          "インドネシアの試験記録に残るE329",
+          "スマートの2009年の販売プラン",
+          "購入者が語るキーとゲーム",
+          "マカッサルの6月の下取り",
+          "E329のメモリーカードのフォルダー"
+        ],
+        "zh-CN": [
+          "冒泡的游戏与价格",
+          "宋涛谈 MiniJ",
+          "6600 款手机上的商店",
+          "酷玩的游戏开发资金",
+          "mythroad 文件夹这条线索",
+          "印尼检测记录中的 E329",
+          "Smart 在 2009 年的套餐",
+          "机主谈按键和游戏",
+          "望加锡六月以旧换新活动",
+          "E329 存储卡上的文件夹"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Three names on one phone",
+              "paragraphs": [
+                "When Song Tao and his partners in Hangzhou started out, writing a game meant making it work on hundreds of different phones. They offered manufacturers a common software platform, MiniJ, free of charge. It ran programs in a format called MRP. Players knew the shop as Maopao, written 冒泡 in Chinese.",
+                "On a cheap phone every bit of memory cost money. Sky-mobi reckoned that an MRP game could take up about a third as much storage as a similar Java game. The difference grew once the game started. By the company’s estimate it used just a sixth as much working memory."
+              ]
+            },
+            "ru": {
+              "heading": "Три названия в одном телефоне",
+              "paragraphs": [
+                "Когда Сун Тао с партнёрами начинал дело в Ханчжоу, автору игры приходилось приспосабливать её к сотням разных телефонов. Компания предложила производителям общую программную платформу MiniJ и разрешила ставить её бесплатно. На ней работали программы в формате MRP. А магазин игроки знали под названием Maopao. По-китайски оно пишется 冒泡.",
+                "В дешёвом телефоне на счету был каждый байт. По оценке Sky-mobi, игра в формате MRP занимала в памяти телефона примерно втрое меньше места, чем похожая игра на Java. После запуска разница становилась ещё заметнее. По расчётам компании, оперативной памяти требовалось уже в шесть раз меньше."
+              ]
+            },
+            "es": {
+              "heading": "Tres nombres en un teléfono",
+              "paragraphs": [
+                "En los comienzos de Song Tao y sus socios en Hangzhou, quien escribía un juego tenía que adaptarlo a cientos de teléfonos. La empresa ofreció a los fabricantes una plataforma de software común, MiniJ, con licencia gratuita. Los programas se distribuían en formato MRP. Los jugadores conocían la tienda por el nombre de Maopao, en chino 冒泡.",
+                "En un teléfono barato, cada byte contaba. Según Sky-mobi, un juego MRP podía ocupar alrededor de un tercio del espacio que requería uno similar en Java. Al empezar la partida, la diferencia aumentaba. La empresa calculaba que el juego necesitaba apenas la sexta parte de la memoria de trabajo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Três nomes no mesmo celular",
+              "paragraphs": [
+                "Quando Song Tao e seus sócios começaram a trabalhar em Hangzhou, quem criava um jogo precisava adaptá-lo a centenas de celulares diferentes. A empresa ofereceu aos fabricantes uma plataforma de software comum, o MiniJ, com licença gratuita. Os programas rodavam no formato MRP. Os jogadores conheciam a loja pelo nome de Maopao, que em chinês se escreve 冒泡.",
+                "Num celular barato, cada byte fazia diferença. Pelas contas da Sky-mobi, um jogo em MRP podia ocupar cerca de um terço do espaço de armazenamento de um jogo parecido em Java. Ao iniciar a partida, a diferença aumentava. A empresa calculava que o jogo usava apenas um sexto da memória de trabalho."
+              ]
+            },
+            "fr": {
+              "heading": "Trois noms sur un téléphone",
+              "paragraphs": [
+                "Quand Song Tao et ses associés se lancent à Hangzhou, il faut adapter chaque jeu à des centaines de téléphones différents. Leur entreprise propose aux fabricants une plateforme logicielle commune, MiniJ, sous licence gratuite. Elle exécute des programmes au format MRP. Les joueurs, eux, connaissent la boutique sous le nom de Maopao, qui s’écrit 冒泡 en chinois.",
+                "Sur un téléphone à bas prix, chaque octet compte. Selon Sky-mobi, un jeu MRP peut occuper environ trois fois moins de place dans le téléphone qu’un jeu Java comparable. L’écart se creuse au début de la partie. L’entreprise estime que le jeu consomme alors six fois moins de mémoire vive."
+              ]
+            },
+            "de": {
+              "heading": "Drei Namen auf einem Handy",
+              "paragraphs": [
+                "Als Song Tao und seine Partner in Hangzhou anfingen, mussten Entwickler ihr Spiel an Hunderte verschiedener Handys anpassen. Das Unternehmen bot den Herstellern eine gemeinsame Softwareplattform an, MiniJ. Die Lizenz war kostenlos. Auf MiniJ liefen Programme im MRP-Format. Die Spieler kannten den Shop unter dem Namen Maopao, auf Chinesisch 冒泡.",
+                "Bei einem billigen Handy zählte jedes Byte. Nach Schätzung von Sky-mobi brauchte ein MRP-Spiel etwa ein Drittel so viel Speicherplatz wie ein vergleichbares Java-Spiel. Sobald das Spiel lief, wuchs der Abstand. Beim Arbeitsspeicher kam es laut Firmenangaben mit einem Sechstel aus."
+              ]
+            },
+            "ja": {
+              "heading": "一台の携帯に三つの名前",
+              "paragraphs": [
+                "宋涛らが杭州で事業を始めた頃、ゲームを作るには、何百もの機種に合わせて調整が必要だった。そこで各社の端末に共通のソフトウェア基盤、MiniJをメーカーに無償で提供した。ここで動くプログラムの形式がMRP。プレイヤーになじみ深いのは店の名前、冒泡だった。",
+                "低価格の携帯では、メモリーを1バイトでも節約したい。スカイモビの試算では、MRPのゲームは同様のJavaゲームに比べて保存に必要な容量が約3分の1。ゲームを始めると差はさらに開き、作業用のメモリーは約6分の1で済んだという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一部手机，三个名字",
+              "paragraphs": [
+                "宋涛和伙伴们在杭州创业时，做一款游戏，往往要设法让它在几百种不同的手机上都能运行。斯凯给各家厂商提供了一套通用的软件平台 MiniJ，免收授权费。在上面运行的程序采用 MRP 格式。玩家熟悉的则是商店的名字，冒泡。",
+                "在低价手机上，存储空间能省一点是一点。据斯凯估算，一款 MRP 游戏占用的存储空间约为同类 Java 游戏的三分之一。等到游戏运行起来，差距就更大了。按公司的说法，运行时用的内存只有后者的六分之一。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              4
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two months until payday",
+              "paragraphs": [
+                "In 2008 a Hangzhou studio called Kuwan sold games to Sky-mobi for about 30,000 yuan apiece. Its founder Li Jinsong told the magazine Global Entrepreneur how an advance from Sky-mobi helped the team finish a game. Their share of sales could take two months to arrive after launch.",
+                "Several other companies had a stake in that sale. The money came in through mobile operators and their service providers. Sky-mobi split the proceeds with the service providers, phone makers and suppliers of games and other material. In March 2011 it said more than 6,600 phone models came with the shop installed."
+              ]
+            },
+            "ru": {
+              "heading": "Два месяца до первых денег",
+              "paragraphs": [
+                "В 2008 году студия «Кувань» из Ханчжоу продавала игры компании Sky-mobi примерно по 30 тысяч юаней за штуку. Её основатель Ли Цзиньсун рассказал журналу «Хуаньцю циэ цзя», как студию выручал аванс от Sky-mobi. Он позволял закончить игру, а свою долю выручки приходилось ждать ещё месяца два после выхода.",
+                "На эти деньги претендовали ещё несколько участников сделки. Платежи шли через сотовых операторов и их поставщиков услуг. Sky-mobi делилась с поставщиками услуг, изготовителями телефонов, авторами игр и других материалов. В марте 2011 года компания сообщила, что её магазин уже ставят более чем на 6600 моделей телефонов."
+              ]
+            },
+            "es": {
+              "heading": "Dos meses hasta cobrar",
+              "paragraphs": [
+                "En 2008 el estudio Kuwan, de Hangzhou, vendía juegos a Sky-mobi a unos 30.000 yuanes cada uno. Su fundador, Li Jinsong, contó a la revista Global Entrepreneur cómo un anticipo de Sky-mobi ayudaba al equipo a terminar el juego. Podían pasar dos meses desde el lanzamiento hasta que cobraban su parte de las ventas.",
+                "Había varias empresas más en el reparto. El dinero llegaba a través de los operadores de telefonía móvil y sus proveedores de servicios. Sky-mobi repartía los ingresos con estos últimos, los fabricantes de teléfonos y los proveedores de juegos y otros contenidos. En marzo de 2011 anunció que más de 6600 modelos de teléfono ya traían la tienda instalada."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois meses até o pagamento",
+              "paragraphs": [
+                "Em 2008 o estúdio Kuwan, de Hangzhou, vendia jogos à Sky-mobi por cerca de 30 mil yuans cada. O fundador do estúdio, Li Jinsong, contou à revista Global Entrepreneur como um adiantamento da Sky-mobi ajudava a equipe a terminar o jogo. A parte do estúdio nas vendas podia levar dois meses para chegar após o lançamento.",
+                "Várias outras empresas participavam da divisão. O dinheiro vinha pelas operadoras de celular e suas prestadoras de serviços. A Sky-mobi repartia a receita com as prestadoras, os fabricantes de celulares e os fornecedores de jogos e outros conteúdos. Em março de 2011, informou que mais de 6.600 modelos já saíam de fábrica com a loja instalada."
+              ]
+            },
+            "fr": {
+              "heading": "Deux mois avant de toucher sa part",
+              "paragraphs": [
+                "En 2008, le studio Kuwan de Hangzhou vend ses jeux à Sky-mobi pour environ 30 000 yuans pièce. Son fondateur, Li Jinsong, a raconté au magazine Global Entrepreneur comment une avance de Sky-mobi aidait son équipe à terminer un jeu. Il fallait parfois patienter deux mois après la sortie pour toucher sa part des ventes.",
+                "Plusieurs autres entreprises se partagent la recette. Les paiements passent par les opérateurs mobiles et leurs prestataires. Sky-mobi reverse une partie des recettes aux prestataires, aux fabricants de téléphones et aux fournisseurs de jeux et autres contenus. En mars 2011, elle annonce que plus de 6 600 modèles de téléphones sont livrés avec sa boutique."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Monate bis zur Auszahlung",
+              "paragraphs": [
+                "2008 verkaufte das Studio Kuwan aus Hangzhou Spiele für rund 30.000 Yuan pro Stück an Sky-mobi. Gründer Li Jinsong erzählte der Zeitschrift Global Entrepreneur, wie ein Vorschuss von Sky-mobi seinem Team half, ein Spiel fertigzustellen. Bis das Studio seinen Anteil am Umsatz bekam, konnten nach dem Erscheinen zwei Monate vergehen.",
+                "Am Verkauf verdienten mehrere weitere Unternehmen. Die Zahlungen liefen über die Mobilfunkbetreiber und ihre Dienstleister. Sky-mobi teilte die Erlöse mit den Dienstleistern, den Handyherstellern und den Anbietern von Spielen und anderen Inhalten. Im März 2011 meldete das Unternehmen, dass mehr als 6.600 Handymodelle mit vorinstalliertem Shop auf den Markt kamen."
+              ]
+            },
+            "ja": {
+              "heading": "売り上げが届くまで二か月",
+              "paragraphs": [
+                "2008年、杭州のゲーム会社、酷玩はスカイモビに一本約3万元でゲームを売っていた。創業者の李勁松は雑誌『環球企業家』に、スカイモビからの前払いがあったおかげで開発を最後まで続けられたと語っている。売り上げの分け前が入るのは配信開始から二か月も後になることがあった。",
+                "代金を受け取る会社はほかにもあった。利用者が払ったお金は携帯電話会社とそのサービス事業者を経由し、スカイモビは収入をサービス事業者、端末メーカー、ゲームなどのコンテンツ提供元と分け合った。2011年3月の同社の発表では、冒泡をあらかじめ組み込んだ端末は6,600機種を超えていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "等两个月才拿到分成",
+              "paragraphs": [
+                "2008年，杭州的游戏开发商酷玩把游戏卖给斯凯，一款能卖三万元左右。创始人李劲松告诉《环球企业家》，斯凯会先垫一笔钱，帮团队撑到游戏做完。等游戏上线，通常还得过两个月才能拿到销售分成。",
+                "分钱的还有好几家。用户付的钱经过移动运营商和服务商，斯凯再与服务商、手机厂商以及游戏等内容的提供商分账。2011年3月，斯凯宣布，预装冒泡商店的手机已超过6600款。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A card game for one",
+              "paragraphs": [
+                "In the year to March 2011 Maopao offered some 826 single-player games. Sky-mobi counted over 1.35 billion downloads in this category alone. Favourites included the card game Happy Dou Di Zhu and the role-playing game Legend of Sky and Swordsman.",
+                "Players could also make friends, keep a blog and buy presents with a virtual currency called K. A game like Fantasy of the Three Kingdoms connected the phone to a server. Players could start for free and browse more than a hundred items for sale."
+              ]
+            },
+            "ru": {
+              "heading": "Карты на одного",
+              "paragraphs": [
+                "За год к концу марта 2011-го в Maopao можно было найти около 826 одиночных игр. Только в этом разделе Sky-mobi насчитала свыше 1,35 миллиарда загрузок. Особой любовью пользовались карточная Happy Dou Di Zhu и ролевая Legend of Sky and Swordsman.",
+                "В сообществе Maopao можно было заводить друзей, вести дневник и покупать подарки за виртуальные деньги K. В сетевой Fantasy of the Three Kingdoms телефон связывался с сервером. Начать игру можно было бесплатно, а на продажу выставлялось больше сотни разных предметов."
+              ]
+            },
+            "es": {
+              "heading": "Una partida de cartas en solitario",
+              "paragraphs": [
+                "En los doce meses hasta marzo de 2011, Maopao ofreció unos 826 juegos para un solo jugador. Sky-mobi contó más de 1350 millones de descargas solo en esa categoría. Entre los favoritos estaban el juego de cartas Happy Dou Di Zhu y el juego de rol Legend of Sky and Swordsman.",
+                "La comunidad de Maopao permitía hacer amigos, llevar un blog y comprar regalos con una moneda virtual llamada K. Al entrar en Fantasy of the Three Kingdoms, el teléfono se conectaba a un servidor. Se podía empezar a jugar gratis y elegir entre más de cien objetos a la venta."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Cartas para jogar sozinho",
+              "paragraphs": [
+                "Nos doze meses até março de 2011, a Maopao ofereceu cerca de 826 jogos para uma pessoa. A Sky-mobi contabilizou mais de 1,35 bilhão de downloads só nessa categoria. Entre os favoritos estavam o jogo de cartas Happy Dou Di Zhu e o RPG Legend of Sky and Swordsman.",
+                "Na comunidade Maopao dava para fazer amigos, manter um blog e comprar presentes com uma moeda virtual chamada K. Ao abrir Fantasy of the Three Kingdoms, o celular se conectava a um servidor. Era possível começar a jogar de graça e escolher entre mais de cem itens à venda."
+              ]
+            },
+            "fr": {
+              "heading": "Une partie de cartes en solitaire",
+              "paragraphs": [
+                "Sur les douze mois qui s’achèvent en mars 2011, Maopao a proposé quelque 826 jeux solo. Sky-mobi a compté plus de 1,35 milliard de téléchargements pour cette seule catégorie. Parmi les favoris figurent le jeu de cartes Happy Dou Di Zhu et le jeu de rôle Legend of Sky and Swordsman.",
+                "Dans la communauté Maopao, on peut aussi se faire des amis, tenir un blog et acheter des cadeaux avec une monnaie virtuelle, le K. Dans Fantasy of the Three Kingdoms, le téléphone se connecte à un serveur. Les joueurs peuvent commencer gratuitement et faire leur choix parmi plus d’une centaine d’objets en vente."
+              ]
+            },
+            "de": {
+              "heading": "Kartenspielen für eine Person",
+              "paragraphs": [
+                "In den zwölf Monaten bis Ende März 2011 bot Maopao rund 826 Einzelspielertitel an. Allein in dieser Rubrik zählte Sky-mobi mehr als 1,35 Milliarden Downloads. Besonders beliebt waren das Kartenspiel Happy Dou Di Zhu und das Rollenspiel Legend of Sky and Swordsman.",
+                "In der Maopao-Community konnte man Freundschaften schließen, ein Blog führen und mit einer virtuellen Währung namens K Geschenke kaufen. Bei Fantasy of the Three Kingdoms nahm das Handy Verbindung zu einem Server auf. Der Einstieg war kostenlos. Mehr als hundert verschiedene Gegenstände standen zum Verkauf."
+              ]
+            },
+            "ja": {
+              "heading": "一人で遊ぶカードゲーム",
+              "paragraphs": [
+                "2011年3月までの一年間に、冒泡が扱った一人用ゲームは約826本。この部門だけでダウンロード数は13億5千万回を超えた。人気作として同社の年次報告書には、カードゲーム『Happy Dou Di Zhu』とロールプレイングゲーム『Legend of Sky and Swordsman』が挙がっている。",
+                "冒泡のコミュニティでは、友達を作ったり、ブログを書いたり、仮想通貨Kで贈り物を買ったりできた。『Fantasy of the Three Kingdoms』では端末がサーバーにつながる。無料で遊び始めることができ、売り場には100種類を超すアイテムが並んだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一个人也能斗地主",
+              "paragraphs": [
+                "截至2011年3月的一年里，冒泡提供了约826款单机游戏。单是这一类，斯凯就统计到超过13.5亿次下载。公司在英文年报中列举了两款热门游戏，分别是纸牌游戏 Happy Dou Di Zhu 和角色扮演游戏 Legend of Sky and Swordsman。",
+                "在冒泡社区，用户还可以交朋友、写博客、用虚拟货币 K 买礼物。玩 Fantasy of the Three Kingdoms 时，手机会连上服务器。玩家可以免费开始游戏，店里另有一百多种道具可供选购。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              6,
+              7,
+              8,
+              9
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A trade-in worth more than the old phone",
+              "paragraphs": [
+                "In November 2009 Indonesia’s Smart offered the K-Touch E329 with prepaid service for 1,360,000 rupiah before tax. In June 2010 the blogger day@rh took up a trade-in offer. Smart gave the buyer 150,000 rupiah in credit for a ZTE X178 that had cost just 120,000.",
+                "The E329 could stay on both GSM and CDMA networks and double as a modem for a computer. The 2.4-inch screen responded to a fingertip and the phone had a little slot for a stylus. The new owner preferred the keys. They did everything the touchscreen could do."
+              ]
+            },
+            "ru": {
+              "heading": "Старый телефон подорожал",
+              "paragraphs": [
+                "В ноябре 2009 года индонезийский оператор Smart предложил K-Touch E329 с предоплаченным тарифом за 1 360 000 рупий без налога. В июне 2010-го автор блога day@rh сдал в зачёт покупки старый ZTE X178. За аппарат, который в своё время обошёлся ему в 120 тысяч рупий, Smart зачёл все 150 тысяч.",
+                "E329 мог одновременно оставаться на связи в сетях GSM и CDMA и работать модемом для компьютера. Экран диагональю 2,4 дюйма откликался на касание пальца, в корпусе прятался стилус. Новый хозяин предпочитал кнопки. С их помощью удавалось сделать всё то же, что и на сенсорном экране."
+              ]
+            },
+            "es": {
+              "heading": "Un teléfono usado que subió de valor",
+              "paragraphs": [
+                "En noviembre de 2009 la operadora indonesia Smart ofreció el K-Touch E329 con servicio de prepago por 1.360.000 rupias antes de impuestos. En junio de 2010, quien firmaba el blog como day@rh aprovechó una promoción. Al entregar un ZTE X178 que le había costado 120.000 rupias, Smart le descontó 150.000 del precio de compra.",
+                "El E329 podía estar conectado a las redes GSM y CDMA a la vez y servir de módem para un ordenador. La pantalla de 2,4 pulgadas respondía al tacto y el teléfono tenía un hueco para guardar un lápiz óptico. Su nuevo dueño prefería las teclas. Con ellas podía hacer todo lo que hacía en la pantalla táctil."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um celular usado que se valorizou",
+              "paragraphs": [
+                "Em novembro de 2009, a operadora indonésia Smart ofereceu o K-Touch E329 com plano pré-pago por 1.360.000 rupias antes dos impostos. Em junho de 2010, o blogueiro day@rh aproveitou uma promoção. A Smart lhe deu 150 mil rupias de desconto na compra em troca de um ZTE X178 que havia custado só 120 mil.",
+                "O E329 podia ficar conectado às redes GSM e CDMA ao mesmo tempo e servir de modem para o computador. A tela de 2,4 polegadas respondia ao toque do dedo e o celular tinha um compartimento para a caneta. O novo dono preferia as teclas. Com elas, conseguia fazer tudo o que a tela de toque permitia."
+              ]
+            },
+            "fr": {
+              "heading": "Un téléphone d’occasion qui prend de la valeur",
+              "paragraphs": [
+                "En novembre 2009, l’opérateur indonésien Smart propose le K-Touch E329 avec une formule prépayée à 1 360 000 roupies hors taxes. En juin 2010, le blogueur day@rh profite d’une offre de reprise. Pour un ZTE X178 acheté 120 000 roupies, Smart lui en accorde 150 000 sur son nouvel achat.",
+                "Le E329 peut rester joignable sur les réseaux GSM et CDMA à la fois et servir de modem pour un ordinateur. Son écran de 2,4 pouces réagit au doigt et le boîtier dissimule un stylet. Son nouveau propriétaire préfère les touches. Il arrive à tout faire avec le clavier."
+              ]
+            },
+            "de": {
+              "heading": "Ein gebrauchtes Handy gewinnt an Wert",
+              "paragraphs": [
+                "Im November 2009 bot der indonesische Mobilfunkanbieter Smart das K-Touch E329 mit Prepaid-Tarif für 1.360.000 Rupiah vor Steuern an. Im Juni 2010 nutzte der Blogger day@rh eine Eintauschaktion. Für ein ZTE X178, das einmal 120.000 Rupiah gekostet hatte, schrieb ihm Smart beim Kauf 150.000 Rupiah gut.",
+                "Das E329 war gleichzeitig in GSM- und CDMA-Netzen erreichbar und konnte als Modem für den Computer dienen. Der 2,4-Zoll-Bildschirm reagierte auf die Fingerspitze, im Gehäuse steckte ein Stift. Der neue Besitzer zog die Tasten vor. Mit ihnen ging alles, was auch auf dem Touchscreen möglich war."
+              ]
+            },
+            "ja": {
+              "heading": "買値を超えた下取り額",
+              "paragraphs": [
+                "2009年11月、インドネシアの通信会社スマートはK-Touch E329をプリペイド契約とセットで税別136万ルピアで売り出した。翌年6月、ブログの筆者day@rhは下取りキャンペーンを利用した。12万ルピアで買ったZTE X178を差し出すと、スマートは新しい端末の代金から15万ルピアを引いてくれた。",
+                "E329はGSMとCDMAの両方の回線で同時に待ち受けができ、パソコンのモデムにもなった。2.4インチの画面は指先に反応し、本体にはタッチペンが収まる。それでも筆者はキー操作を好んだ。タッチパネルでできることはすべてキーでできたからだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "旧手机还升值了",
+              "paragraphs": [
+                "2009年11月，印尼运营商 Smart 推出天语 K-Touch E329 预付费套餐，连手机税前卖136万印尼盾。到了2010年6月，博主 day@rh 赶上以旧换新。原先花12万印尼盾买的中兴 ZTE X178，交给 Smart，竟然抵了15万。",
+                "E329 可以同时在 GSM 和 CDMA 两张网上待机，还能给电脑当调制解调器。2.4英寸的屏幕用手指一碰就有反应，机身里还藏着一支触控笔。新机主却更喜欢用按键。在触摸屏上能做的事，按键都能办到。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              8,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A clue on the memory card",
+              "paragraphs": [
+                "The owner found Dice, a game that simply rolled dice, and a separate choice of Java games. Another Indonesian review listed the folders on the microSD card. Among the familiar names like Java and Video was one curious word, mythroad.",
+                "A Chinese guide to recognising MRP phones suggested looking for that very folder. The author also pointed out the snag. A memory card might have been in another phone first. Which games the Indonesian handset could actually run in MRP format remains an open question."
+              ]
+            },
+            "ru": {
+              "heading": "След на карте памяти",
+              "paragraphs": [
+                "Среди игр владелец нашёл Dice, где можно было просто бросать кости, а отдельно шла подборка игр на Java. В другом индонезийском обзоре перечислены папки на карте microSD. Среди привычных Java и Video встречается загадочное слово mythroad.",
+                "Именно такую папку советовал искать автор китайской инструкции о том, как распознать телефон с поддержкой MRP. Он же объяснил, в чём подвох. Карта могла до этого побывать в другом телефоне. Какие игры в формате MRP действительно шли на индонезийском аппарате, пока неизвестно."
+              ]
+            },
+            "es": {
+              "heading": "Una pista en la tarjeta de memoria",
+              "paragraphs": [
+                "Entre los juegos encontró Dice, que se limitaba a tirar los dados, y una selección aparte de juegos en Java. Otra reseña indonesia enumeraba las carpetas de la tarjeta microSD. Entre nombres conocidos como Java y Video figuraba una palabra curiosa, mythroad.",
+                "Una guía china para reconocer teléfonos compatibles con MRP aconsejaba buscar precisamente esa carpeta. Su autor advertía de una pega. La tarjeta podía haber pasado antes por otro teléfono. Queda por saber qué juegos en formato MRP funcionaban en el modelo indonesio."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma pista no cartão de memória",
+              "paragraphs": [
+                "Entre os jogos, o dono encontrou Dice, que se limitava a lançar dados, e uma seleção à parte de jogos em Java. Outra resenha indonésia listou as pastas do cartão microSD. Entre nomes familiares como Java e Video aparecia uma palavra curiosa, mythroad.",
+                "Um guia chinês sobre como identificar celulares compatíveis com MRP sugeria procurar justamente essa pasta. O autor alertava para um detalhe. O cartão podia ter passado antes por outro aparelho. Ainda não se sabe quais jogos em formato MRP de fato rodavam no modelo indonésio."
+              ]
+            },
+            "fr": {
+              "heading": "Une piste sur la carte mémoire",
+              "paragraphs": [
+                "Au rayon des jeux, le propriétaire découvre Dice, qui se contente de lancer des dés, et une sélection distincte de jeux Java. Un autre essai indonésien énumère les dossiers de la carte microSD. Parmi les noms familiers comme Java et Video se glisse un mot curieux, mythroad.",
+                "Un guide chinois pour reconnaître les téléphones compatibles MRP conseille de chercher précisément ce dossier. Son auteur signale aussi un piège. La carte a pu servir dans un autre appareil auparavant. Reste à savoir quels jeux au format MRP fonctionnaient effectivement sur le modèle indonésien."
+              ]
+            },
+            "de": {
+              "heading": "Eine Spur auf der Speicherkarte",
+              "paragraphs": [
+                "Unter den Spielen fand der Besitzer Dice, mit dem man einfach nur würfeln konnte, und eine eigene Auswahl an Java-Spielen. Ein anderer indonesischer Testbericht listete die Ordner auf der microSD-Karte auf. Zwischen vertrauten Namen wie Java und Video tauchte ein seltsames Wort auf, mythroad.",
+                "Ein chinesischer Ratgeber zur Erkennung von MRP-Handys empfahl, genau nach diesem Ordner zu suchen. Der Autor wies auch auf einen Haken hin. Die Karte konnte vorher in einem anderen Telefon gesteckt haben. Welche Spiele im MRP-Format auf dem indonesischen Modell tatsächlich liefen, bleibt offen."
+              ]
+            },
+            "ja": {
+              "heading": "メモリーカードの手がかり",
+              "paragraphs": [
+                "筆者が見つけたゲームの一つが、ただサイコロを振るだけの『Dice』。Javaゲームは別にまとめてあった。インドネシアの別のレビューでは、microSDカードのフォルダーが列挙されている。JavaやVideoといった見慣れた名前に交じって、mythroadという不思議な単語が目に留まる。",
+                "中国のある手引きでMRP対応機を見分ける目印に挙げているのが、まさにこのフォルダーだ。ただし、筆者は注意も促している。同じカードを別の携帯で使っていた可能性がある。インドネシアのE329で実際にどのMRPゲームが動いたかは、まだわからない。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "存储卡上的线索",
+              "paragraphs": [
+                "机主找到了一款只管掷骰子的 Dice，另有几款 Java 游戏单独列出。印尼的另一篇评测列出了 microSD 卡上的文件夹。在 Java、Video 这些熟悉的名字中间，夹着一个有些奇怪的词，mythroad。",
+                "一篇教人辨认手机是否支持 MRP 的中文教程，建议找的正是这个文件夹。作者也提醒读者，卡可能先在别的手机上用过。印尼版 E329 究竟能运行哪些 MRP 游戏，目前还没有确证。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "coolbar",

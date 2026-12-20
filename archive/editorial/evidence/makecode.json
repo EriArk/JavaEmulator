@@ -1,0 +1,205 @@
+{
+  "id": "makecode",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://github.com/microsoft/pxt-arcade/pull/187",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-06-27",
+      "by": "Richard Knoll / Microsoft",
+      "title": "Adding some blocks examples · 187",
+      "locator": "Opening note and list of three programs, merge 2449a0c",
+      "supports": "Blocks Games category, Space Destroyer, Dodge Rocks and Level up!, maintenance intent and team ownership.",
+      "passages": [
+        "card",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://github.com/microsoft/pxt-arcade/blob/2449a0c0eb49bf27712b94fab0ac0653574c723e/docs/examples/space-destroyer.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-06-27",
+      "by": "Microsoft",
+      "title": "Space Destroyer · 2449a0c",
+      "locator": "Player collision, controller.controlSprite, projectile, bottom and interval",
+      "supports": "Horizontal movement only, A to shoot, first hit ends game, interval 200 ms.",
+      "passages": [
+        "card",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://github.com/microsoft/pxt-arcade/commit/53a325791762b61753f204e61481897cf2e9ed2d",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-01-17",
+      "by": "Peli de Halleux / Microsoft",
+      "title": "Effect games · 628",
+      "locator": "Patch to docs/examples/space-destroyer.md",
+      "supports": "Vertical movement enabled, faster shot, fire, half-second screen shake, three lives, enemies every 500 ms.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://github.com/microsoft/pxt-arcade/blob/0642e6159d3fdb652fb1465a0aff73c5b8188578/docs/blocks-games/space-destroyer.md",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Microsoft",
+      "title": "Space Destroyer · 0642e61",
+      "locator": "Both onOverlap handlers, A button, controller and update timer",
+      "supports": "At the revision used in the archive, the ship moves in two dimensions. Later version uses three lives and one point per hit.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://makecode.com/blog/arcade/general-release",
+      "type": "primary",
+      "language": "en",
+      "date": "2020-01-06",
+      "by": "Jacqueline Russell (Jaqster) / Microsoft",
+      "title": "MakeCode Arcade Released for General Availability!",
+      "locator": "Opening through Simulator, Sprite Editor and Download to Hardware",
+      "supports": "About two years in development and one year of beta. Named testers and touchscreen changes.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://github.com/jaqster",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Jacqueline Russell / GitHub",
+      "title": "Jaqster",
+      "locator": "Profile header",
+      "supports": "Name of the writer of the January post.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://makecode.com/blog/arcade/game-jam",
+      "type": "primary",
+      "language": "en",
+      "date": "2019-09-12",
+      "by": "shakao / Microsoft",
+      "title": "MakeCode Arcade Game Jam",
+      "locator": "Opening, starting 16 September. Date and byline from blog index",
+      "supports": "First jam invitation, a week to make a five-second game for a larger sequence.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://makecode.com/blog/arcade/game-jam-2",
+      "type": "primary",
+      "language": "en",
+      "date": "2020-04-07",
+      "by": "Microsoft",
+      "title": "MakeCode Arcade One Room Game Jam",
+      "locator": "Introduction and NineCarpets. Date from blog index",
+      "supports": "Single tilemap rule. phillowcompiler’s two-button puzzle and cat.",
+      "passages": [
+        "2.3"
+      ]
+    },
+    {
+      "url": "https://makecode.com/blog/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Microsoft",
+      "title": "Microsoft MakeCode Blog",
+      "locator": "Entries for September 2019, January 2020 and April 2020",
+      "supports": "Bylines, order, blog dates and which jam came second.",
+      "passages": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    },
+    {
+      "url": "https://www.mclibre.org/descargar/docs/revistas/wireframe/wireframe-13-en-201905.pdf#page=24",
+      "type": "interview",
+      "language": "en",
+      "date": "2019-05",
+      "by": "Limor Fried in Wireframe 13",
+      "title": "The console you can wear as a badge",
+      "locator": "pp. 24–25, interview about the PyBadge",
+      "supports": "Convention badges, group effort, PICO-8 inspiration and the appeal of quickly trying game ideas.",
+      "passages": [
+        "facts",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://learn.adafruit.com/adafruit-pybadge?view=all",
+      "type": "manual",
+      "language": "en",
+      "date": "2019-05-25",
+      "by": "Kattni Rembor / Adafruit",
+      "title": "Adafruit PyBadge and PyBadge LC",
+      "locator": "Overview, Pinouts, differences between models, MakeCode Arcade and Drag and Drop. Updated January 2025",
+      "supports": "ATSAMD51J19, 1.8-inch TFT and dimensions, eight buttons, five LEDs versus one, data cable, reset and UF2 transfer.",
+      "passages": [
+        "facts",
+        "3.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://arcade.makecode.com/hardware/adding",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Microsoft",
+      "title": "Creating your own Arcade hardware",
+      "locator": "Display and Hardware design notes",
+      "supports": "160 × 120 active pixels on a 160 × 128 screen. Bottom rows left out for scaling to 320 × 240.",
+      "passages": [
+        "facts",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://learn.adafruit.com/making-a-name-tag-in-makecode-arcade?view=all",
+      "type": "manual",
+      "language": "en",
+      "date": "2019-07-31",
+      "by": "Anne Barela / Adafruit",
+      "title": "Making a Name Tag in MakeCode Arcade",
+      "locator": "Overview, Saving Your Work, Adding Your Name, loading on board. Updated March 2024",
+      "supports": "Wearable lanyard, hand lettering in blocks, editable PNG, JavaScript view and the different UF2 for a particular board.",
+      "passages": [
+        "facts",
+        "3.1",
+        "4.1",
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Wireframe reports on pre-release equipment. The interview discusses inspiration. The adjacent caption about PICO-8 compatibility is not a basis for an emulator claim. Adafruit’s guide documents two board variants. The item price in today’s shop is not used as a historical retail price. No unit shipment figure found in these sources.",
+    "The 2021 Adafruit newsletter gives 22 January for the official release. Microsoft’s dated first-person post and blog index give 6 January 2020 for the announcement. The date in the article identifies the announcement. The first commit used here establishes a working example in the repository, not the original author of all of its code.",
+    "Both MakeCode files in the signed baseline were downloaded and matched their listed checksums. Their main.ts contents matched the blocks code fences in the two upstream snapshots with exterior whitespace removed. Only Space Destroyer is discussed here. The January revision changed gameplay. Later commits also changed this sample, including the star background."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

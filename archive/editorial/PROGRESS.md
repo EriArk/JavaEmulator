@@ -77,3 +77,7 @@ The Portfolio’s manual, 2TIC, two Chinese patent applications and a surviving 
 ## 2026-12-20 · 10:08 UTC · A timer, a hinge and a label promising 96 games
 
 Trace MicroRace’s petrol consumption in source, distinguish two SnowFish trial periods, and follow the ordinary AA cells that gave the Series 3 its tilting keyboard. For Brick Game, distinguish the Mark II pictured here from two documented purchases in Spain. The ten texts for each exhibit and the reference map pass the structural checks. This remains source work.
+
+## 2026-12-20 · 10:15 UTC · A second chance in Space Destroyer
+
+The January 2019 change to Space Destroyer explains its three lives and the ship’s new freedom of movement. Memory and Space Destroyer match both the checksums and the cited Microsoft source blocks. Other records distinguish evidence for MRP on the E329, Sharp’s MessagePad hardware, and the experience of a single Tamagotchi owner. Ten editions each, source checks only.

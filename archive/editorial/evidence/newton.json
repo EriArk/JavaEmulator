@@ -1,0 +1,174 @@
+{
+  "id": "newton",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://allthingsd.com/19930812/the-apple-newton-messagepad-review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1993-08-12",
+      "by": "Walt Mossberg / The Wall Street Journal, reprinted by AllThingsD",
+      "title": "The Apple Newton MessagePad Review",
+      "locator": "Date on reprint. Part 1, base package and modem, Part 2, light bulb and lunch",
+      "supports": "Names, restaurant, calendar, time inferred and confirmed with full name. Separate fax modem price and limitations of base unit.",
+      "passages": [
+        "card",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.savagetaylor.com/wp-content/uploads/documents/Apple_Directions/Apple_Directions_1993/Apple_Directions_09-93.pdf#page=7",
+      "type": "primary",
+      "language": "en",
+      "date": "1993-09",
+      "by": "Apple Computer",
+      "title": "Apple Directions, September 1993",
+      "locator": "pp. 1, 7 and 9, Newton MessagePad Hardware Architecture and Newton Titles From Apple",
+      "supports": "Sculley at Symphony Hall on 2 August, Macworld and local resellers, anticipated price range, passive pen, ARM610, LCD, card slot and software catalogue.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.penbasedcomputing.com/timeline/apple-computer-and-paragraph-announce-recognition-technology-agreement/",
+      "type": "primary",
+      "language": "en",
+      "date": "1993-06-07",
+      "by": "Apple Computer, archived by the Pen-Based Computing History Museum",
+      "title": "Apple Computer and ParaGraph Announce Recognition Technology Agreement",
+      "locator": "Opening announcement and Stepan Pachikov statement",
+      "supports": "Origin of cursive software in Moscow, agreement with ParaGraph, further work in Sunnyvale.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://tidbits.com/1993/08/16/using-the-newton-messagepad/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1993-08-16",
+      "by": "Tom Thompson / TidBITS",
+      "title": "Using the Newton MessagePad",
+      "locator": "Opening, Text Entry and conclusion",
+      "supports": "Beta unit. Spring-loaded switch, Names, Dates, Extras and ROM cards. Alternatives including ink, deletion, delayed dots and hyphens.",
+      "passages": [
+        "1.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.penbasedcomputing.com/timeline/first-newton-titles-from-pies-starcore-publishing-group/",
+      "type": "primary",
+      "language": "en",
+      "date": "1993-07-30",
+      "by": "Apple Computer, archived by the Pen-Based Computing History Museum",
+      "title": "First Newton Titles From PIE’s Starcore Publishing Group",
+      "locator": "Six titles and list of developers",
+      "supports": "Full names and suggested US prices of Dell games and Columbo, shortened floppy edition of Dell, text and illustrations and pen search, more than 40 mysteries announced.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.atarimagazines.com/compute/issue161/92_Sims_and_Newton_game.php",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1994-02",
+      "by": "Shay Addams / COMPUTE!",
+      "title": "Sims and Newton games",
+      "locator": "No. 161, p. 92, Game Insider, closing paragraphs",
+      "supports": "Infocom alumni Marc Blank and Michael Berlyn, Dell and Columbo on PCMCIA, 40 cases, prospect of a Game Boy for executives.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.journaldulapin.com/2021/04/06/columbo-apple-newton/",
+      "type": "contemporary review",
+      "language": "fr",
+      "date": "2021-04-06",
+      "by": "Pierre Dandumont / Le journal du lapin",
+      "title": "Un jeu Columbo pour l’Apple Newton",
+      "locator": "Account of testing the German card and captions to screen captures",
+      "supports": "German title, 110 reader problem, how to find clues and identify the culprit, approximately 40 cases, eMate 300 screenshots.",
+      "passages": [
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.penbasedcomputing.com/timeline/newton-messagepad-sales-exceed-50000/",
+      "type": "primary",
+      "language": "en",
+      "date": "1993-09-30",
+      "by": "Apple Computer, archived by the Pen-Based Computing History Museum",
+      "title": "Newton MessagePad Sales Exceed 50,000",
+      "locator": "Announcement, paragraphs 1–2",
+      "supports": "Apple reports sales of 50,000 in the US and Europe after the Boston launch.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.apple.com/ca/fr/press/1998/03/NewtonOS.html",
+      "type": "primary",
+      "language": "fr",
+      "date": "1998-02-27",
+      "by": "Apple Computer Canada",
+      "title": "Apple interrompt le développement de Newton OS",
+      "locator": "Markham release, opening and statement on stock",
+      "supports": "Decision under interim CEO Steve Jobs to concentrate development on Macintosh OS, remaining stock of MessagePad 2100 and eMate 300.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co409514/apple-newton-messagepad-with-case",
+      "type": "collection",
+      "language": "en",
+      "date": "1993",
+      "by": "Science Museum Group",
+      "title": "Apple Newton MessagePad with case",
+      "locator": "Object co409514, maker and manufacturer",
+      "supports": "Apple, Sharp and 1993 manufacture in Japan.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.ardent-tool.com/CPU/docs/MPR/19931004/071303.pdf#page=3",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1993-10-04",
+      "by": "Michael Slater / Microprocessor Report",
+      "title": "First Newton Offers High-Integration Design",
+      "locator": "Vol. 7, no. 13, pp. 2–3, Display and Digitizer",
+      "supports": "20 MHz CPU, transparent digitizer, Sharp display, integrated frame buffer and lack of traffic while static.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "COMPUTE! shortens both game names and gives 40 cases. Apple announces more than 40. The article uses the publisher’s English titles and an approximate count. The German game was documented on a later eMate. Thompson worked with a beta unit. No lifetime volume, precise retail sell-through or causal link between recognition errors and cancellation is established. Apple’s French release is dated 27 February despite its March URL."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

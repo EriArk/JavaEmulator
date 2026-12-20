@@ -3005,8 +3005,19 @@
       "image": "design-concepts/platform-stickers/makecode.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.adafruit.com/product/4200",
-        "https://arcade.makecode.com/hardware/adding"
+        "https://github.com/microsoft/pxt-arcade/pull/187",
+        "https://github.com/microsoft/pxt-arcade/blob/2449a0c0eb49bf27712b94fab0ac0653574c723e/docs/examples/space-destroyer.md",
+        "https://github.com/microsoft/pxt-arcade/commit/53a325791762b61753f204e61481897cf2e9ed2d",
+        "https://github.com/microsoft/pxt-arcade/blob/0642e6159d3fdb652fb1465a0aff73c5b8188578/docs/blocks-games/space-destroyer.md",
+        "https://makecode.com/blog/arcade/general-release",
+        "https://github.com/jaqster",
+        "https://makecode.com/blog/arcade/game-jam",
+        "https://makecode.com/blog/arcade/game-jam-2",
+        "https://makecode.com/blog/",
+        "https://www.mclibre.org/descargar/docs/revistas/wireframe/wireframe-13-en-201905.pdf#page=24",
+        "https://learn.adafruit.com/adafruit-pybadge?view=all",
+        "https://arcade.makecode.com/hardware/adding",
+        "https://learn.adafruit.com/making-a-name-tag-in-makecode-arcade?view=all"
       ],
       "specs": {
         "display": "160 × 128 TFT",
@@ -3014,38 +3025,487 @@
       },
       "copy": {
         "en": {
-          "headline": "Games you can make yourself",
-          "article": "MakeCode Arcade offered beginners a path from their first lines of code to a game running on a real handheld. Projects could be assembled from visual blocks or written in TypeScript, then transferred to compatible hardware such as Adafruit's PyBadge. Even a game cartridge could take the form of an ordinary PNG image carrying its project inside. This ecosystem is particularly interesting because the distance between playing a game and becoming its creator is surprisingly small."
+          "headline": "The second time the ship caught fire",
+          "article": "The first time a rock hit your ship in the June 2018 version of Space Destroyer, the game was over. Try the copy in the Archive. The screen shakes, your red ship catches fire and you can keep shooting. You can even survive a second hit. A programmer at Microsoft gave the ship two extra chances while working on a set of examples for MakeCode Arcade."
         },
         "ru": {
-          "headline": "Игры, которые можно написать самому",
-          "article": "MakeCode Arcade предложила начинающим разработчикам путь от первых строк кода до настоящей карманной игры. В браузере можно собрать проект из блоков или написать его на TypeScript, а затем перенести на совместимое устройство, например Adafruit PyBadge. Игровой картридж здесь может выглядеть как обычная PNG-картинка, внутри которой спрятан проект. Эта экосистема особенно интересна тем, что граница между игроком и создателем игры оказывается удивительно тонкой."
+          "headline": "Корабль горит во второй раз",
+          "article": "В июньской версии Space Destroyer 2018 года первое столкновение с астероидом заканчивало игру. Попробуйте ту, что лежит в Архиве. Экран тряхнёт, красный корабль загорится, а стрелять по-прежнему можно. Даже второе столкновение удастся пережить. Два лишних шанса кораблю подарил программист Microsoft, когда дорабатывал учебные игры для MakeCode Arcade."
         },
         "es": {
-          "headline": "Juegos que puedes hacer tú mismo",
-          "article": "MakeCode Arcade ofreció a los principiantes un camino desde sus primeras líneas de código hasta un juego que se ejecuta en una computadora de mano real. Los proyectos podrían ensamblarse a partir de bloques visuales o escribirse en TypeScript y luego transferirse a hardware compatible como PyBadge de Adafruit. Incluso un cartucho de juego podría tomar la forma de una imagen PNG ordinaria que lleve su proyecto en su interior. Este ecosistema es particularmente interesante porque la distancia entre jugar un juego y convertirse en su creador es sorprendentemente pequeña."
+          "headline": "La segunda vez que ardió la nave",
+          "article": "En la versión de Space Destroyer de junio de 2018 bastaba con que una roca rozara la nave para acabar la partida. Prueba la copia del Archivo. La pantalla tiembla, tu nave roja se incendia y puedes seguir disparando. Hasta puedes sobrevivir a un segundo choque. Un programador de Microsoft le dio dos oportunidades más al revisar una colección de ejemplos para MakeCode Arcade."
         },
         "pt-BR": {
-          "headline": "Jogos que você mesmo pode fazer",
-          "article": "MakeCode Arcade ofereceu aos iniciantes um caminho desde as primeiras linhas de código até um jogo rodando em um dispositivo portátil real. Os projetos podem ser montados a partir de blocos visuais ou escritos em TypeScript e depois transferidos para hardware compatível, como o PyBadge da Adafruit. Até mesmo um cartucho de jogo pode assumir a forma de uma imagem PNG comum contendo seu projeto. Este ecossistema é particularmente interessante porque a distância entre jogar um jogo e tornar-se o seu criador é surpreendentemente pequena."
+          "headline": "Quando a nave pegou fogo pela segunda vez",
+          "article": "Na versão de junho de 2018 de Space Destroyer, bastava uma pedra atingir a nave para acabar a partida. Experimente a cópia do Arquivo. A tela treme, a nave vermelha pega fogo e você continua atirando. Dá até para sobreviver a uma segunda batida. Um programador da Microsoft deu essas duas chances extras à nave ao revisar os exemplos do MakeCode Arcade."
         },
         "fr": {
-          "headline": "Des jeux que vous pouvez créer vous-même",
-          "article": "MakeCode Arcade a offert aux débutants un chemin depuis leurs premières lignes de code jusqu'à un jeu fonctionnant sur un véritable ordinateur de poche. Les projets peuvent être assemblés à partir de blocs visuels ou écrits en TypeScript, puis transférés vers du matériel compatible tel que PyBadge d'Adafruit. Même une cartouche de jeu pourrait prendre la forme d’une image PNG ordinaire contenant son projet à l’intérieur. Cet écosystème est particulièrement intéressant car la distance entre jouer à un jeu et en devenir le créateur est étonnamment petite."
+          "headline": "La deuxième fois que le vaisseau a pris feu",
+          "article": "Dans la version de juin 2018 de Space Destroyer, le premier choc avec un astéroïde mettait fin à la partie. Essayez la version de l’Archive. L’écran tremble, votre vaisseau rouge s’enflamme et vous pouvez continuer à tirer. Vous pouvez même survivre à un deuxième choc. Un programmeur de Microsoft a donné deux chances de plus au vaisseau en retravaillant des exemples pour MakeCode Arcade."
         },
         "de": {
-          "headline": "Spiele zum Selbermachen",
-          "article": "MakeCode Arcade bot Anfängern den Weg von den ersten Codezeilen bis hin zu einem Spiel, das auf einem echten Handheld läuft. Projekte könnten aus visuellen Blöcken zusammengestellt oder in TypeScript geschrieben und dann auf kompatible Hardware wie PyBadge von Adafruit übertragen werden. Sogar eine Spielkassette könnte die Form eines gewöhnlichen PNG-Bildes annehmen, das sein Projekt enthält. Dieses Ökosystem ist besonders interessant, da der Abstand zwischen dem Spielen eines Spiels und dem Werden zu seinem Schöpfer überraschend gering ist."
+          "headline": "Als das Schiff zum zweiten Mal brannte",
+          "article": "In der Fassung von Space Destroyer vom Juni 2018 beendete der erste Zusammenstoß mit einem Felsbrocken das Spiel. Probieren Sie die Version im Archiv aus. Der Bildschirm wackelt, Ihr rotes Raumschiff brennt und Sie können weiterschießen. Sogar einen zweiten Treffer überstehen Sie. Diese beiden zusätzlichen Chancen verdankt das Schiff einem Microsoft-Programmierer, der die Beispiele für MakeCode Arcade überarbeitete."
         },
         "ja": {
-          "headline": "自分で作れるゲーム",
-          "article": "MakeCode Arcade は、初心者にコードの最初の行から実際のハンドヘルドで実行されるゲームへの道を提供しました。プロジェクトはビジュアル ブロックから組み立てたり、TypeScript で記述したりして、Adafruit の PyBadge などの互換性のあるハードウェアに転送できます。ゲーム カートリッジでも、そのプロジェクトを内部に保持する通常の PNG イメージの形式を取ることができます。このエコシステムは、ゲームをプレイしてからその作成者になるまでの距離が驚くほど短いため、特に興味深いです。"
+          "headline": "宇宙船が2度目に燃えたとき",
+          "article": "2018年6月の『Space Destroyer』では、岩に一度でもぶつかればゲームオーバーだった。アーカイブの版を試してみよう。画面が揺れ、赤い宇宙船が火を噴いても、まだ撃ち続けられる。もう一度ぶつかっても大丈夫だ。マイクロソフトのプログラマーがMakeCode Arcadeのサンプル集に手を入れたときに、2回分の余裕が生まれた。"
         },
         "zh-CN": {
-          "headline": "自己动手做游戏",
-          "article": "MakeCode Arcade 为初学者搭起了一条从写下第一行代码到在真正的掌机上玩自己作品的路。项目可以用可视化积木拼成，也可以用 TypeScript 编写，再传到 Adafruit PyBadge 等兼容设备上。连游戏卡带也可以是一张普通的 PNG 图片，整个项目就保存在图中。在这个生态里，从玩游戏的人变成制作游戏的人，两者之间的距离短得出人意料。"
+          "headline": "飞船第二次起火时",
+          "article": "在2018年6月版的《Space Destroyer》里，飞船撞上第一块岩石，游戏就结束了。试试档案馆里这份。屏幕一震，红色飞船起火，你却还能继续射击。甚至再撞一次也能活下来。微软的一位程序员在修改MakeCode Arcade的教学示例时，给飞船多留了两次机会。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Microsoft · Adding some blocks examples · 187 · 2018-06-27",
+        "Microsoft · Space Destroyer · 2449a0c · 2018-06-27",
+        "Microsoft · Effect games · 628 · 2019-01-17",
+        "Microsoft · Space Destroyer · 0642e61",
+        "Microsoft · MakeCode Arcade Released for General Availability! · 2020-01-06",
+        "GitHub · Jaqster",
+        "Microsoft · MakeCode Arcade Game Jam · 2019-09-12",
+        "Microsoft · MakeCode Arcade One Room Game Jam · 2020-04-07",
+        "Microsoft · Microsoft MakeCode Blog",
+        "Limor Fried in Wireframe 13 · The console you can wear as a badge · 2019-05",
+        "Adafruit · Adafruit PyBadge and PyBadge LC · 2019-05-25",
+        "Microsoft · Creating your own Arcade hardware",
+        "Adafruit · Making a Name Tag in MakeCode Arcade · 2019-07-31"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Knoll’s three examples",
+          "One hit ends the game",
+          "The change to three lives",
+          "Code of the Archive edition",
+          "Russell’s release announcement",
+          "The writer behind Jaqster",
+          "The five-second challenge",
+          "A room with a cat",
+          "Dates of both contests",
+          "Fried on the idea for PyBadge",
+          "Buttons, lights and reset",
+          "Why 120 rows?",
+          "Barela’s three blocks"
+        ],
+        "ru": [
+          "Три примера Нолла",
+          "Конец игры от первого удара",
+          "От одной жизни к трём",
+          "Код игры из Архива",
+          "Расселл о выходе Arcade",
+          "Кто пишет под именем Jaqster",
+          "Конкурс пятисекундных игр",
+          "Комната с котом",
+          "Даты двух конкурсов",
+          "Фрид о замысле PyBadge",
+          "Кнопки, огни и сброс",
+          "Почему 120 строк?",
+          "Три блока Барелы"
+        ],
+        "es": [
+          "Los tres ejemplos de Knoll",
+          "Un golpe y fin de la partida",
+          "El cambio a tres vidas",
+          "Código de la versión del Archivo",
+          "Russell anuncia el lanzamiento",
+          "Quién firma como Jaqster",
+          "El reto de cinco segundos",
+          "Una habitación con gato",
+          "Fechas de los dos concursos",
+          "Fried sobre el origen de la PyBadge",
+          "Botones, luces y reinicio",
+          "¿Por qué 120 filas?",
+          "Los tres bloques de Barela"
+        ],
+        "pt-BR": [
+          "Os três exemplos de Knoll",
+          "Uma batida e fim de jogo",
+          "A mudança para três vidas",
+          "Código da versão do Arquivo",
+          "Russell anuncia o lançamento",
+          "Quem assina como Jaqster",
+          "O desafio de cinco segundos",
+          "Um cômodo com um gato",
+          "Datas dos dois concursos",
+          "Fried conta como surgiu o PyBadge",
+          "Botões, luzes e reinício",
+          "Por que 120 linhas?",
+          "Os três blocos de Barela"
+        ],
+        "fr": [
+          "Les trois exemples de Knoll",
+          "Un choc et la partie s’arrête",
+          "Le passage à trois vies",
+          "Code de la version de l’Archive",
+          "L’annonce de Jacqueline Russell",
+          "Qui signe Jaqster ?",
+          "Le défi des cinq secondes",
+          "Une pièce avec un chat",
+          "Dates des deux concours",
+          "Fried et l’idée du PyBadge",
+          "Boutons, voyants et réinitialisation",
+          "Pourquoi 120 lignes ?",
+          "Les trois blocs de Barela"
+        ],
+        "de": [
+          "Knolls drei Beispiele",
+          "Ein Treffer beendet das Spiel",
+          "Der Wechsel zu drei Leben",
+          "Quelltext der Archivfassung",
+          "Russells Ankündigung",
+          "Wer hinter Jaqster steht",
+          "Fünf Sekunden Spielzeit",
+          "Ein Zimmer mit Katze",
+          "Termine beider Wettbewerbe",
+          "Fried zur Idee für den PyBadge",
+          "Tasten, Lichter und Reset",
+          "Warum 120 Zeilen?",
+          "Barelas drei Blöcke"
+        ],
+        "ja": [
+          "ノールの3本のサンプル",
+          "一度当たれば終了",
+          "残機を含めて3機に",
+          "アーカイブ版のコード",
+          "ラッセルの公開発表",
+          "Jaqsterのプロフィール",
+          "5秒のゲームに挑戦",
+          "猫のいる部屋",
+          "2つの大会の日程",
+          "フリードが語るPyBadgeの発想",
+          "ボタンとランプとリセット",
+          "なぜ120行なのか",
+          "バレラの3個のブロック"
+        ],
+        "zh-CN": [
+          "诺尔的三款示例",
+          "一撞就结束",
+          "改成三条命",
+          "档案馆版本的代码",
+          "拉塞尔的发布公告",
+          "Jaqster是谁",
+          "五秒钟挑战",
+          "有猫的房间",
+          "两届比赛的日期",
+          "弗里德谈PyBadge的构思",
+          "按键、灯光与复位",
+          "为什么用120行",
+          "巴雷拉的三块积木"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "facts": [
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A way out of the bottom row",
+              "paragraphs": [
+                "In June 2018 Richard Knoll put three games on the team’s list of examples made entirely with blocks. In Space Destroyer you could move the ship along the bottom of the screen and press A to fire straight up. A fresh asteroid appeared every fifth of a second.",
+                "On 17 January 2019 Peli de Halleux changed a few numbers. He gave the ship three lives, made the shots faster and spaced the rocks half a second apart. One change opened up most of the screen. Where the speed for moving up and down had been zero, he put 100. Now you could chase an asteroid."
+              ]
+            },
+            "ru": {
+              "heading": "Как оторваться от нижнего края",
+              "paragraphs": [
+                "В июне 2018 года Ричард Нолл добавил в коллекцию примеров три игры, целиком собранные из блоков. В Space Destroyer корабль двигался вдоль нижнего края экрана. По нажатию A стрелял строго вверх. Новый астероид появлялся каждые две десятых секунды.",
+                "17 января 2019 года Пели де Аллё изменил в программе несколько чисел. Дал кораблю три жизни, ускорил полёт снарядов, увеличил промежуток между астероидами до полусекунды. Одна поправка открыла игроку почти весь экран. Там, где задавалась скорость движения по вертикали, вместо нуля появилось 100. Теперь за астероидом можно было погнаться."
+              ]
+            },
+            "es": {
+              "heading": "Cómo despegar del borde inferior",
+              "paragraphs": [
+                "En junio de 2018 Richard Knoll incorporó al catálogo de ejemplos tres juegos hechos enteramente con bloques. En Space Destroyer podías mover la nave por el borde inferior de la pantalla y pulsar A para disparar hacia arriba. Cada dos décimas de segundo aparecía un asteroide.",
+                "El 17 de enero de 2019 Peli de Halleux cambió unas cuantas cifras. Le dio tres vidas a la nave, aceleró los disparos y espació la aparición de las rocas a medio segundo. Un solo cambio puso casi toda la pantalla al alcance del jugador. Donde decía cero para la velocidad vertical, puso 100. Ya podías salir en busca de un asteroide."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Como sair da borda inferior",
+              "paragraphs": [
+                "Em junho de 2018, Richard Knoll adicionou à coleção de exemplos três jogos feitos inteiramente com blocos. Em Space Destroyer você podia mover a nave pela borda inferior da tela e apertar A para atirar para cima. A cada dois décimos de segundo surgia um asteroide.",
+                "Em 17 de janeiro de 2019, Peli de Halleux mudou alguns números. Deu três vidas à nave, acelerou os tiros e aumentou para meio segundo o intervalo entre as pedras. Uma única alteração abriu quase a tela inteira para o jogador. Onde havia um zero para a velocidade de movimento na vertical, ele pôs 100. Agora dava para sair atrás de um asteroide."
+              ]
+            },
+            "fr": {
+              "heading": "Quitter le bas de l’écran",
+              "paragraphs": [
+                "En juin 2018, Richard Knoll a ajouté au catalogue des exemples trois jeux entièrement construits avec des blocs. Dans Space Destroyer, on déplaçait le vaisseau le long du bord inférieur de l’écran et on appuyait sur A pour tirer vers le haut. Un astéroïde apparaissait tous les deux dixièmes de seconde.",
+                "Le 17 janvier 2019, Peli de Halleux a changé quelques chiffres. Il a donné trois vies au vaisseau, accéléré les tirs et espacé les arrivées de rochers d’une demi-seconde. Une seule modification a ouvert presque tout l’écran au joueur. À la place du zéro qui réglait la vitesse de déplacement vertical, il a mis 100. On pouvait désormais partir à la poursuite d’un astéroïde."
+              ]
+            },
+            "de": {
+              "heading": "Weg vom unteren Bildschirmrand",
+              "paragraphs": [
+                "Im Juni 2018 ergänzte Richard Knoll die Beispielsammlung um drei Spiele, die ausschließlich aus Programmierblöcken bestanden. In Space Destroyer konnte man das Schiff am unteren Bildschirmrand entlangsteuern und mit A senkrecht nach oben feuern. Alle zwei Zehntelsekunden erschien ein neuer Asteroid.",
+                "Am 17. Januar 2019 änderte Peli de Halleux einige Zahlen. Er gab dem Schiff drei Leben, beschleunigte die Geschosse und ließ die Brocken im Abstand von einer halben Sekunde auftauchen. Eine Änderung erschloss fast den ganzen Bildschirm. Wo für die Geschwindigkeit in senkrechter Richtung eine Null stand, setzte er 100 ein. Nun konnte man einem Asteroiden hinterherfliegen."
+              ]
+            },
+            "ja": {
+              "heading": "画面の下から飛び出す",
+              "paragraphs": [
+                "2018年6月、リチャード・ノールはブロックだけで組んだゲームを3本、サンプル集に加えた。『Space Destroyer』では画面の下端に沿って宇宙船を左右に動かし、Aボタンで真上に撃つ。0.2秒ごとに新しい小惑星が現れた。",
+                "2019年1月17日、ペリ・ド・アルーがプログラムの数値をいくつか変えた。残機を合わせて3機にし、弾を速くして、岩が出てくる間隔を0.5秒に広げた。画面のほぼ全体を使えるようにしたのは、たった1か所の変更だった。上下方向の移動速度に、0の代わりに100と入れたのだ。これで小惑星を追いかけられる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "飞离屏幕底边",
+              "paragraphs": [
+                "2018年6月，理查德·诺尔在示例集里加入了三款完全用积木块拼出来的游戏。《Space Destroyer》里，飞船能沿着屏幕底边左右移动，按A键朝正上方开火。每隔0.2秒就有一颗小行星出现。",
+                "2019年1月17日，佩利·德阿勒改了几个数字。他给了飞船三条命，让子弹飞得更快，把岩石出现的间隔拉长到半秒。其中一处修改让玩家几乎可以飞遍整块屏幕。他把上下移动的速度从0改成了100。现在你可以追着小行星跑了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              9
+            ],
+            [
+              5,
+              6,
+              9
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A week to make five seconds",
+              "paragraphs": [
+                "That September, while Arcade was still in testing, the team invited its players to make games of their own. They had a week. Each game had to fit into five seconds so the organisers could string them all together.",
+                "On 6 January 2020 Jacqueline Russell announced the official release after about two years of work, one of them in public testing. She thanked Kevin J Walters and Alex Kulcsar for finding so many bugs. On phones and tablets the controls in the browser had grown bigger. The simulator could now tell that a player was touching two buttons at once.",
+                "For the next contest the organisers limited each game to a single room. In NineCarpets, by phillowcompiler, A turned a tile over and B swapped two tiles. If the pressure of the clock got to you, you could stop to pet the cat."
+              ]
+            },
+            "ru": {
+              "heading": "Неделя на пять секунд",
+              "paragraphs": [
+                "В сентябре, пока Arcade ещё проходила испытания, команда предложила игрокам самим придумать по игре. На работу отвели неделю. А вся игра должна была уложиться в пять секунд, чтобы организаторы могли собрать из них одну длинную цепочку.",
+                "6 января 2020 года Жаклин Расселл объявила об официальном выпуске Arcade. Разработка заняла около двух лет, из них год шло открытое тестирование. За множество найденных ошибок Расселл отдельно поблагодарила Кевина Дж. Уолтерса и Алекса Кульчара. На телефонах и планшетах кнопки в браузере стали крупнее. Симулятор научился распознавать одновременное нажатие двух кнопок.",
+                "По условиям второго конкурса вся игра должна была уместиться в одной комнате. В головоломке NineCarpets автора под именем phillowcompiler кнопка A переворачивала плитку, а B меняла две плитки местами. Если начинала нервировать спешка, можно было отвлечься и погладить кота."
+              ]
+            },
+            "es": {
+              "heading": "Una semana para cinco segundos",
+              "paragraphs": [
+                "En septiembre, con Arcade todavía en pruebas, el equipo animó a los jugadores a crear sus propios juegos. Les dio una semana de plazo. Cada juego debía durar cinco segundos para que los organizadores pudieran encadenarlos todos.",
+                "El 6 de enero de 2020 Jacqueline Russell anunció el lanzamiento oficial tras dos años de trabajo, más o menos, uno de ellos en pruebas públicas. Agradeció a Kevin J Walters y Alex Kulcsar los muchos fallos que habían detectado. En móviles y tabletas habían crecido los botones del navegador. El simulador ya distinguía si el jugador tocaba dos a la vez.",
+                "Para el segundo concurso había que encajar cada juego en una sola habitación. En NineCarpets, obra de phillowcompiler, A daba la vuelta a una baldosa y B intercambiaba dos de sitio. Si te agobiaba el reloj, podías tomarte un descanso y acariciar al gato."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma semana para fazer cinco segundos",
+              "paragraphs": [
+                "Em setembro, com o Arcade ainda em testes, a equipe convidou os jogadores a criar seus próprios jogos. Tinham uma semana. Cada jogo precisava caber em cinco segundos para que os organizadores pudessem emendar um no outro.",
+                "Em 6 de janeiro de 2020, Jacqueline Russell anunciou o lançamento oficial após cerca de dois anos de trabalho, um deles em testes públicos. Agradeceu a Kevin J Walters e Alex Kulcsar pelos muitos erros que encontraram. No navegador de celulares e tablets, os botões de controle tinham ficado maiores. O simulador já conseguia reconhecer o toque em dois botões ao mesmo tempo.",
+                "Para o segundo concurso era preciso fazer um jogo que se passasse num único cômodo. Em NineCarpets, de phillowcompiler, o botão A virava uma peça do piso e o B trocava duas de lugar. Se o relógio deixasse você nervoso, dava para fazer uma pausa e um carinho no gato."
+              ]
+            },
+            "fr": {
+              "heading": "Une semaine pour faire cinq secondes",
+              "paragraphs": [
+                "En septembre, alors qu’Arcade était encore en phase de test, l’équipe a proposé aux joueurs de créer leurs propres jeux. Ils disposaient d’une semaine. Chaque jeu devait tenir en cinq secondes pour que les organisateurs puissent les enchaîner.",
+                "Le 6 janvier 2020, Jacqueline Russell a annoncé la sortie officielle après deux ans de travail environ, dont un de tests publics. Elle a remercié Kevin J Walters et Alex Kulcsar pour les nombreux bugs qu’ils avaient débusqués. Sur téléphone et tablette, les boutons de commande dans le navigateur avaient grandi. Le simulateur reconnaissait désormais deux touches pressées à la fois.",
+                "Le deuxième concours imposait de faire tenir chaque jeu dans une seule pièce. Dans NineCarpets, de phillowcompiler, le bouton A retournait un carreau et le bouton B en échangeait deux. Si le chronomètre vous mettait les nerfs à vif, vous pouviez prendre le temps de caresser le chat."
+              ]
+            },
+            "de": {
+              "heading": "Eine Woche für fünf Sekunden",
+              "paragraphs": [
+                "Im September, noch während der Testphase von Arcade, lud das Team die Spieler ein, eigene Spiele zu entwickeln. Dafür hatten sie eine Woche Zeit. Jedes Spiel sollte in fünf Sekunden zu schaffen sein, damit die Veranstalter sie alle aneinanderreihen konnten.",
+                "Am 6. Januar 2020 gab Jacqueline Russell die offizielle Freigabe bekannt. Rund zwei Jahre hatte die Entwicklung gedauert, davon ein Jahr im öffentlichen Test. Russell dankte Kevin J Walters und Alex Kulcsar für die vielen Fehler, die sie aufgespürt hatten. Auf Handys und Tablets waren die Tasten im Browser größer geworden. Der Simulator erkannte jetzt auch, wenn man zwei davon gleichzeitig berührte.",
+                "Beim zweiten Wettbewerb musste jedes Spiel in einem einzigen Raum spielen. In NineCarpets von phillowcompiler drehte man mit A eine Fliese um und vertauschte mit B zwei Fliesen. Wer sich von der Uhr gehetzt fühlte, konnte kurz die Katze streicheln."
+              ]
+            },
+            "ja": {
+              "heading": "5秒を作るための1週間",
+              "paragraphs": [
+                "その年の9月、まだArcadeがテスト中のころ、開発チームは遊び手にもゲーム作りを呼びかけた。制作期間は1週間。各作品をつないで連続して遊べるように、1本につき5秒で遊び終えることが条件だった。",
+                "2020年1月6日、ジャクリーン・ラッセルが正式公開を発表した。約2年の開発期間のうち1年は公開テストに費やした。ラッセルは多くの不具合を見つけてくれたケビン・J・ウォルターズとアレックス・クルチャールに謝意を表した。スマートフォンやタブレットのブラウザーでは操作ボタンが大きくなり、シミュレーターが2つのボタンの同時押しも認識するようになった。",
+                "第2回の募集では、ゲームの舞台をひと部屋に収めるのが条件だった。phillowcompilerの『NineCarpets』はAでタイルを裏返し、Bで2枚を入れ替えるパズル。時間に追われて焦ってきたら、ちょっと手を休めて猫をなでることもできた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "花一周做五秒钟的游戏",
+              "paragraphs": [
+                "同年9月，Arcade还在测试，开发团队邀请玩家自己来做游戏。给大家的时间是一周。每款游戏都得在五秒钟内玩完，方便主办方把所有作品串起来，接连玩下去。",
+                "2020年1月6日，杰奎琳·拉塞尔宣布Arcade正式发布。开发用了约两年，其中有一年是公开测试。她特别感谢凯文·J·沃尔特斯和亚历克斯·库尔查尔找出了那么多程序错误。在手机和平板电脑的浏览器上，操作按钮变大了，模拟器也能识别同时按下两个按钮的动作了。",
+                "第二届比赛要求整个游戏只能发生在一个房间里。phillowcompiler做的《NineCarpets》用A键翻转地砖，B键交换两块地砖的位置。倒计时让人紧张的话，还可以停下来摸摸猫。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              10,
+              13
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Eight rows to spare",
+              "paragraphs": [
+                "Adafruit founder Limor Fried had seen groups invest a great deal of work in badges for conventions. She also liked how quickly a programmer could try out an idea on the virtual console PICO-8. In 2019 Adafruit put a game machine on a board the size of a credit card. You could hang the PyBadge around your neck.",
+                "Alongside eight buttons and five coloured lights sat a 1.8-inch screen with 160 dots across and 128 down. MakeCode used only the top 120 rows. Double each dimension and the picture would fit exactly on a larger 320 by 240 display."
+              ]
+            },
+            "ru": {
+              "heading": "Восемь свободных строк",
+              "paragraphs": [
+                "Основательница Adafruit Лимор Фрид видела, сколько труда уходит у целых команд на изготовление бейджей для встреч энтузиастов. А в виртуальной консоли PICO-8 ей нравилось, как быстро программист может проверить на деле новую идею. В 2019 году Adafruit уместила игровую приставку на плате размером с банковскую карту. PyBadge можно было повесить на шею.",
+                "Рядом с восемью кнопками и пятью цветными огоньками поместился экран диагональю 1,8 дюйма. По горизонтали 160 точек, по вертикали 128. MakeCode занимала только верхние 120 строк. Зато если удвоить ширину и высоту картинки, она точно ляжет на экран побольше, 320 на 240."
+              ]
+            },
+            "es": {
+              "heading": "Ocho filas de sobra",
+              "paragraphs": [
+                "Limor Fried, fundadora de Adafruit, había visto a grupos enteros volcarse en el diseño de acreditaciones para convenciones. También le gustaba lo rápido que se podía probar una idea en la consola virtual PICO-8. En 2019 Adafruit puso una consola en una placa del tamaño de una tarjeta de crédito. Podías llevar la PyBadge colgada del cuello.",
+                "Junto a ocho botones y cinco luces de colores había una pantalla de 1,8 pulgadas con 160 puntos de ancho por 128 de alto. MakeCode solo usaba las 120 filas superiores. Al duplicar el ancho y el alto, la imagen encajaba justo en una pantalla mayor de 320 por 240."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Oito linhas de sobra",
+              "paragraphs": [
+                "Limor Fried, fundadora da Adafruit, já tinha visto grupos inteiros dedicarem um trabalhão ao projeto de crachás para convenções. Também gostava da rapidez com que se podia testar uma ideia no console virtual PICO-8. Em 2019, a Adafruit pôs um videogame numa placa do tamanho de um cartão de crédito. Dava para pendurar o PyBadge no pescoço.",
+                "Ao lado de oito botões e cinco luzes coloridas havia uma tela de 1,8 polegada com 160 pontos de largura por 128 de altura. O MakeCode só usava as 120 linhas de cima. Dobrando as duas medidas, a imagem cabia direitinho numa tela maior de 320 por 240."
+              ]
+            },
+            "fr": {
+              "heading": "Huit lignes de rab",
+              "paragraphs": [
+                "Limor Fried, fondatrice d’Adafruit, avait vu des groupes entiers consacrer un travail considérable à la création de badges pour les conventions. Elle aimait aussi la rapidité avec laquelle on pouvait essayer une idée sur la console virtuelle PICO-8. En 2019, Adafruit a logé une console de jeu sur un circuit imprimé de la taille d’une carte de crédit. On pouvait porter le PyBadge autour du cou.",
+                "À côté des huit boutons et des cinq voyants de couleur se trouvait un écran de 1,8 pouce, de 160 points de large sur 128 de haut. MakeCode n’utilisait que les 120 premières lignes. En doublant la largeur et la hauteur, l’image tenait tout juste sur un écran de 320 par 240."
+              ]
+            },
+            "de": {
+              "heading": "Acht Zeilen übrig",
+              "paragraphs": [
+                "Adafruit-Gründerin Limor Fried hatte erlebt, wie viel Arbeit ganze Gruppen in die Gestaltung von Namensschildern für Veranstaltungen steckten. An der virtuellen Konsole PICO-8 gefiel ihr, wie schnell man eine Spielidee ausprobieren konnte. 2019 brachte Adafruit eine Spielkonsole auf einer Platine im Kreditkartenformat unter. Den PyBadge konnte man sich um den Hals hängen.",
+                "Zwischen acht Tasten und fünf bunten Lichtern saß ein 1,8-Zoll-Display mit 160 Punkten in der Breite und 128 in der Höhe. MakeCode nutzte nur die oberen 120 Zeilen. Verdoppelte man Breite und Höhe, passte das Bild genau auf einen größeren Bildschirm mit 320 mal 240 Punkten."
+              ]
+            },
+            "ja": {
+              "heading": "余った8行",
+              "paragraphs": [
+                "アダフルーツ創業者のリモー・フリードは、イベントの名札作りに大勢がかりで手間をかける様子を見てきた。一方、仮想ゲーム機PICO-8では、思いついたゲームをすぐ試せるところが気に入っていた。2019年、同社はクレジットカード大の基板にゲーム機を載せた。首から下げられるPyBadgeだ。",
+                "8個のボタンと5個の色とりどりのランプのそばに、横160ドット、縦128ドットの1.8インチ画面がある。MakeCodeが使うのは上から120行だけ。縦横を2倍にすると、320×240ドットの大きな画面にぴったり収まる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "留出八行",
+              "paragraphs": [
+                "Adafruit创始人利莫尔·弗里德见过一群人为了设计一枚展会胸牌花上大把时间。她也很欣赏虚拟游戏机PICO-8，程序员有了新点子，很快就能动手试试。2019年，Adafruit把一台游戏机装进信用卡大小的电路板里。把带子穿上，就能把这台PyBadge挂在脖子上。",
+                "八个按键、五盏彩灯旁边，是一块1.8英寸的屏幕，横向160个像素，纵向128个。MakeCode只用上面的120行。这样一来，长宽各翻一番，画面就刚好铺满一个320×240像素的大屏幕。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              13
+            ],
+            [
+              11,
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two files for one badge",
+              "paragraphs": [
+                "In July 2019 Anne Barela showed how to make a name tag with three blocks in the Arcade editor. She had readers draw their names pixel by pixel on a white stripe. Save the project and you got a PNG picture. Give someone that picture and they could open it in Arcade with all your blocks in place.",
+                "The board took a different file. Choose PyBadge in the editor to get a UF2. Connect the board with a USB data cable and press reset on the back to make it appear as a drive. Drag the file there and the badge would restart with your name on it."
+              ]
+            },
+            "ru": {
+              "heading": "Два файла для одного бейджа",
+              "paragraphs": [
+                "В июле 2019 года Энн Барела показала, как собрать именной бейдж из трёх блоков в редакторе Arcade. Имя читатели выводили по точкам на белой полосе. Сохранишь проект, получишь картинку PNG. Отправишь её приятелю, а он откроет картинку в Arcade и увидит все твои блоки на своих местах.",
+                "Для самой платы нужен был другой файл. В редакторе выбирали PyBadge и скачивали UF2. Плату подключали по USB кабелем для передачи данных и нажимали кнопку сброса с обратной стороны. На компьютере появлялся новый диск. Оставалось перетащить туда файл, и после перезагрузки на бейдже появлялось ваше имя."
+              ]
+            },
+            "es": {
+              "heading": "Dos archivos para una acreditación",
+              "paragraphs": [
+                "En julio de 2019 Anne Barela enseñó a hacer una acreditación con tres bloques en el editor de Arcade. Los lectores dibujaban su nombre píxel a píxel sobre una franja blanca. Al guardar el proyecto obtenías una imagen PNG. Se la pasabas a un amigo y al abrirla en Arcade encontraba todos tus bloques en su sitio.",
+                "La placa necesitaba otro archivo. Elegías PyBadge en el editor y descargabas un UF2. Conectabas la placa por USB con un cable de datos y pulsabas el botón de reinicio de atrás. En el ordenador aparecía una unidad de disco. Arrastrabas allí el archivo y la placa se reiniciaba con tu nombre en pantalla."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois arquivos para um crachá",
+              "paragraphs": [
+                "Em julho de 2019, Anne Barela ensinou a fazer um crachá com três blocos no editor do Arcade. A proposta era desenhar o próprio nome ponto por ponto sobre uma faixa branca. Ao salvar o projeto, você recebia uma imagem PNG. Podia passar a imagem para um amigo e, quando ele a abrisse no Arcade, os blocos estariam todos no lugar.",
+                "A placa precisava de outro arquivo. Você escolhia PyBadge no editor e baixava um UF2. Ligava a placa ao computador com um cabo USB de dados e apertava o botão de reiniciar na parte de trás. Aparecia uma unidade de disco. Era só arrastar o arquivo para lá e o crachá reiniciava com seu nome na tela."
+              ]
+            },
+            "fr": {
+              "heading": "Deux fichiers pour un badge",
+              "paragraphs": [
+                "En juillet 2019, Anne Barela a montré comment réaliser un badge nominatif avec trois blocs dans l’éditeur d’Arcade. Elle proposait de tracer son prénom point par point sur une bande blanche. En enregistrant le projet, on obtenait une image PNG. Un ami à qui on passait cette image pouvait l’ouvrir dans Arcade et y retrouver tous les blocs en place.",
+                "Il fallait un autre fichier pour la carte. On choisissait PyBadge dans l’éditeur pour obtenir un UF2. On branchait la carte à l’ordinateur avec un câble USB de données et on appuyait sur le bouton de réinitialisation au dos. Un disque apparaissait. On y glissait le fichier et le badge redémarrait en affichant le prénom."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Dateien für ein Namensschild",
+              "paragraphs": [
+                "Im Juli 2019 zeigte Anne Barela, wie man im Arcade-Editor aus drei Blöcken ein Namensschild baut. Die Leser sollten ihren Namen Punkt für Punkt auf einen weißen Streifen zeichnen. Beim Speichern entstand ein PNG-Bild. Gab man dieses Bild weiter, konnte der Empfänger es in Arcade öffnen und fand alle Blöcke an ihrem Platz vor.",
+                "Die Platine brauchte eine andere Datei. Man wählte im Editor PyBadge aus und bekam eine UF2-Datei. Dann schloss man die Platine per USB-Datenkabel an und drückte die Reset-Taste auf der Rückseite. Am Computer erschien ein Laufwerk. Zog man die Datei darauf, startete das Gerät neu und zeigte den Namen an."
+              ]
+            },
+            "ja": {
+              "heading": "名札1枚にファイルが2つ",
+              "paragraphs": [
+                "2019年7月、アン・バレラはArcadeのエディターでブロックを3個使って名札を作る手順を紹介した。白い帯の上に自分の名前を1ドットずつ描く。プロジェクトを保存するとPNG画像ができる。この画像を友人に渡してArcadeで開いてもらうと、組み立てたブロックがそのまま現れた。",
+                "基板に入れるのは別のファイルだ。エディターでPyBadgeを選び、UF2ファイルをダウンロードする。データ通信用のUSBケーブルでつないで裏のリセットボタンを押すと、パソコンにドライブが現れる。そこにファイルをドラッグすると、名札が再起動して自分の名前が表示された。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一张胸牌，两个文件",
+              "paragraphs": [
+                "2019年7月，安妮·巴雷拉示范了如何在Arcade编辑器里用三块积木做一张姓名牌。她让读者在白色横条上一点一点画出自己的名字。保存项目时会得到一张PNG图片。把图片发给朋友，朋友用Arcade打开，拼好的积木就原封不动地出现在眼前。",
+                "电路板需要的是另一个文件。在编辑器中选PyBadge，下载UF2文件。用USB数据线连接电脑，按一下板子背面的复位键，电脑上就会出现一个新盘。把文件拖进去，胸牌重启，屏幕上便出现了你的名字。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "pewpew",
