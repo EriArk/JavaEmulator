@@ -3511,54 +3511,521 @@
       "id": "pewpew",
       "device": "PewPew Lite FeatherWing",
       "maker": "Radomir Dopieralski",
-      "country": "—",
+      "country": "CH",
       "year": "2017",
       "image": "design-concepts/platform-stickers/pewpew.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://pewpew.readthedocs.io/de/latest/tutorial.html",
         "https://pewpew.readthedocs.io/en/latest/pewpewlite/hardware.html",
-        "https://pewpew.readthedocs.io/en/latest/pewpew10/hardware.html",
-        "https://github.com/pypewpew/game-snake",
-        "https://certification.oshwa.org/ch000013.html"
+        "https://www.tindie.com/products/deshipu/pewpew-lite-featherwing/",
+        "https://hackaday.io/project/21578-pewpew-featherwing/log/62471-pewpew-lite",
+        "https://hackaday.io/project/21578-pewpew-featherwing/log/65171-final-version-for-the-pewpew-lite",
+        "https://hackaday.io/project/21578-pewpew-featherwing/log/69951-sanity-check",
+        "https://hackaday.io/project/21578-pewpew-featherwing/log/145952-pewpew-lite-version-42",
+        "https://pyweek.org/e/pewpew/",
+        "https://pyweek.org/u/sheep/",
+        "https://hackaday.io/deshipu",
+        "https://pyweek.org/e/pewpew/ratings/",
+        "https://raw.githubusercontent.com/pypewpew/game-snake/f7df821143f14353c6ff23cca1fe042e589b4a87/snake.py",
+        "https://raw.githubusercontent.com/pypewpew/game-frog/a676f1ff2a8801eaaa990ab9c9a88f3511d47757/frog.py",
+        "https://pewpew.readthedocs.io/de/latest/pew.html",
+        "https://hackaday.io/project/159733-pewpew-standalone/log/164674-europython-2019",
+        "https://ep2019.europython.eu/events/pewpew-workshops/index.html"
       ],
       "specs": {
         "display": "8 × 8 LED",
-        "input": "D-pad, O, X"
+        "input": "← ↑ ↓ → · O · X"
       },
       "copy": {
         "en": {
-          "headline": "A whole game in 64 lights",
-          "article": "PewPew approached handheld gaming from the direction of electronics education. Its Lite FeatherWing used an eight-by-eight LED matrix, with no separate pixels available for scores, detailed characters or scenery. In a game of Snake, the moving line and the food each had to be expressed using these few lights. Python-based tools allowed learners to see how simple rules became visible movement. The project turned a small hardware exercise into a playable lesson in game logic."
+          "headline": "What went wrong with the ball?",
+          "article": "The German instructions for PewPew teach you to bounce a ball. Halfway through the lesson you have a diagonal line instead. The program lights one dot at a time across the little square and forgets to switch the last one off. Now the ball has run off the edge. Its entire journey is still there, shining back at you. There are just 64 lights to play with."
         },
         "ru": {
-          "headline": "Целая игра на 64 светодиодах",
-          "article": "PewPew пришла к портативным играм со стороны обучения электронике. В Lite FeatherWing использовалась матрица восемь на восемь светодиодов: отдельных пикселей для подробных персонажей, декораций или счёта попросту не хватало. В игре Snake и движущуюся змейку, и её еду нужно было изобразить этими немногими огоньками. Инструменты на Python помогали начинающим увидеть, как простые правила превращаются в движение на экране. Небольшое электронное упражнение становилось наглядным уроком игровой логики."
+          "headline": "Куда делся мячик?",
+          "article": "В немецком самоучителе для PewPew первое упражнение с мячиком. Он должен отскакивать от края экрана. На полпути к цели вместо мячика получается диагональная черта. Программа зажигает на маленьком квадратном табло одну точку за другой, а гасить предыдущую забывает. Сам мячик уже улетел за край. Весь его путь ещё светится перед вами. На всё про всё у вас 64 огонька."
         },
         "es": {
-          "headline": "Un juego entero en 64 luces",
-          "article": "Su Lite FeatherWing utilizaba una matriz led de ocho por ocho, sin píxeles separados disponibles para las puntuaciones, los personajes detallados o el escenario. En un juego de Snake, la línea en movimiento y la comida tenían que expresarse utilizando estas pocas luces. Las herramientas basadas en Python permitieron a los estudiantes ver cómo las reglas simples se convirtieron en movimiento visible. El proyecto convirtió un pequeño ejercicio de hardware en una lección jugable de lógica de juegos."
+          "headline": "¿Adónde ha ido la pelota?",
+          "article": "El tutorial en alemán de PewPew te enseña a hacer rebotar una pelota. A mitad de la lección, en su lugar tienes una diagonal. El programa enciende un punto tras otro en la pequeña pantalla cuadrada y se olvida de apagar el anterior. La pelota ya se ha salido por el borde. Todo su recorrido sigue ahí, iluminado. En total tienes 64 luces para jugar."
         },
         "pt-BR": {
-          "headline": "Um jogo inteiro em 64 luzes",
-          "article": "Seu Lite FeatherWing usava uma matriz LED de oito por oito, sem pixels separados disponíveis para pontuações, personagens detalhados ou cenários. Em um jogo de Snake, a linha em movimento e a comida tinham que ser expressas usando essas poucas luzes. Ferramentas baseadas em Python permitiram que os alunos vissem como regras simples se tornaram movimentos visíveis. O projeto transformou um pequeno exercício de hardware em uma lição jogável de lógica de jogos."
+          "headline": "Cadê a bolinha?",
+          "article": "O tutorial em alemão do PewPew ensina a fazer uma bola quicar. Na metade da aula, em vez da bola, você tem uma linha diagonal. O programa acende um ponto de cada vez naquele quadradinho e esquece de apagar o anterior. A bola já saiu da tela. O caminho inteiro que ela percorreu continua aceso. Ao todo, você tem 64 luzes para brincar."
         },
         "fr": {
-          "headline": "Tout un jeu en 64 lumières",
-          "article": "PewPew aborde le jeu portable par l’apprentissage de l’électronique. Sa Lite FeatherWing utilisait une matrice de huit LED sur huit. Aucun pixel de plus pour afficher le score, détailler un personnage ou dessiner le décor : dans Snake, le serpent et sa nourriture devaient partager ces quelques lumières. Avec des outils fondés sur Python, les élèves pouvaient voir les règles qu’ils écrivaient se traduire en mouvement. Un petit exercice de montage devenait une leçon de logique à laquelle on pouvait jouer."
+          "headline": "Où est passée la balle ?",
+          "article": "Le tutoriel en allemand du PewPew vous apprend à faire rebondir une balle. À mi-parcours, vous avez une diagonale à la place. Le programme allume les points du petit carré l’un après l’autre et oublie d’éteindre le précédent. La balle a déjà quitté l’écran. Tout son trajet brille encore sous vos yeux. En tout, vous disposez de 64 lumières."
         },
         "de": {
-          "headline": "Ein ganzes Spiel in 64 Lichtern",
-          "article": "PewPew näherte sich Handheld-Gaming aus der Perspektive der Elektronik-Ausbildung an. Sein Lite FeatherWing verwendete eine achtmal acht LED-Matrix, ohne separate Pixel für Scores, detaillierte Charaktere oder Landschaften. In einem Snake-Spiel mussten die bewegliche Linie und das Essen jeweils mit diesen wenigen Lichtern dargestellt werden. Python-basierte Werkzeuge ermöglichten es den Lernenden zu sehen, wie einfache Regeln zu sichtbarer Bewegung werden. Das Projekt verwandelte eine kleine Hardware-Übung in eine spielbare Lektion in Spiellogik."
+          "headline": "Wo ist der Ball geblieben?",
+          "article": "Die deutsche Anleitung für den PewPew zeigt, wie man einen Gummiball vom Rand abprallen lässt. Auf halbem Weg durch die Lektion hat man stattdessen eine schräge Linie. Das Programm lässt auf dem kleinen Quadrat einen Punkt nach dem anderen aufleuchten und vergisst, den vorigen zu löschen. Der Ball ist längst über den Rand hinaus. Sein ganzer Weg leuchtet noch. Insgesamt stehen 64 Lichter zur Verfügung."
         },
         "ja": {
-          "headline": "64個の光でひとつのゲーム",
-          "article": "PewPew はエレクトロニクス教育の方向からハンドヘルドゲームにアプローチしました。その Lite FeatherWing はスコア、詳細なキャラクター、景色のための別々のピクセルを持たない 8x8 LED マトリックスを使用しました。Snake のゲームでは、動く線と食べ物はそれぞれこの少ない数の光で表現しなければなりません。Python をベースとしたツールは学習者に簡単なルールが可視的な動きになる方法を見せます。プロジェクトは小さなハードウェア実験をゲーム論理のプレイ可能なレッスンに変えました。"
+          "headline": "ボールはどこへ消えた？",
+          "article": "PewPewのドイツ語の教材には、ボールを弾ませる練習がある。ところが途中まで進めると、ボールの代わりに斜めの線が現れる。小さな正方形の中で、プログラムが点を順番に灯しては、ひとつ前の点を消し忘れているからだ。ボールはとっくに画面の外。通った道筋がそっくり光っている。使える光は全部で64個だ。"
         },
         "zh-CN": {
-          "headline": "64 盏灯里的完整游戏",
-          "article": "PewPew 从电子教育的角度来看待手持式游戏,其 Lite FeatherWing 使用了一个 8x8 LED 矩阵,没有单独的像素可用于分数、详细的角色或场景。 在 Snake 游戏中,移动的线条和食物都必须通过这些少量的灯光来表达。 Python 工具让学习者看到简单的规则如何变成可见的运动。 该项目将小型硬件练习转化为可玩的游戏逻辑课程。"
+          "headline": "小球去哪儿了？",
+          "article": "PewPew的德语教程教你做一颗会反弹的小球。学到一半，屏幕上却是一条斜线。程序把小方屏上的点一个个点亮，忘了熄灭前一个。小球早就飞出了屏幕，走过的路却还在眼前闪亮。你手上一共就这64盏灯。"
         }
-      }
+      },
+      "sourceLabels": [
+        "PewPew · Gummiball-Tutorial",
+        "PewPew · PewPew Lite FeatherWing",
+        "Tindie · PewPew Lite FeatherWing",
+        "Hackaday.io · PewPew Lite · 2017-07-02",
+        "Hackaday.io · Final version for the PewPew Lite · 2017-08-15",
+        "Hackaday.io · Sanity Check · 2017-11-02",
+        "Hackaday.io · PewPew Lite Version 4.2 · 2018-05-08",
+        "PyWeek 24 · PewPew · 2017-10",
+        "PyWeek · sheep",
+        "Hackaday.io · deʃhipu’s Profile",
+        "PyWeek 24 participants · PewPew · feedback · 2017-10",
+        "GitHub · snake.py · f7df821 · 2019-03-02",
+        "GitHub · frog.py · a676f1f · 2019-03-02",
+        "PewPew · Referenz zur PewPew-Bibliothek",
+        "Hackaday.io · EuroPython 2019 · 2019-06-15",
+        "EuroPython Society · PewPew Workshops · 2019-07"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The line left by the ball",
+          "Inside the Lite",
+          "What the kit includes",
+          "One chip and four colours",
+          "An evening with the soldering iron",
+          "After the Zürich fair",
+          "Ten boards for Tindie",
+          "A week at PyWeek",
+          "The name used for PyWeek",
+          "The maker in Zürich",
+          "Players look for the trigger",
+          "Snake’s first apple",
+          "How Frog crosses",
+          "Buttons, frames and timing",
+          "The orange board order",
+          "Who got a badge?"
+        ],
+        "ru": [
+          "След от мячика",
+          "Устройство Lite",
+          "Что входило в комплект",
+          "Один чип и четыре цвета",
+          "Вечер с паяльником",
+          "После ярмарки в Цюрихе",
+          "Десять плат для Tindie",
+          "Неделя на PyWeek",
+          "Под каким именем выступал автор",
+          "Автор платы в Цюрихе",
+          "Игроки ищут кнопку стрельбы",
+          "Первое яблоко змейки",
+          "Как прыгает лягушка",
+          "Кнопки, кадры и время",
+          "Заказ оранжевых плат",
+          "Кому полагалась приставка"
+        ],
+        "es": [
+          "El rastro de la pelota",
+          "Dentro de la Lite",
+          "Contenido del kit",
+          "Un chip y cuatro colores",
+          "Una tarde con el soldador",
+          "Tras la feria de Zúrich",
+          "Diez placas para Tindie",
+          "Una semana en PyWeek",
+          "El alias de PyWeek",
+          "El creador en Zúrich",
+          "En busca del botón de disparo",
+          "La primera manzana de Snake",
+          "Cómo cruza la rana",
+          "Botones y ritmo de imagen",
+          "El pedido de placas naranjas",
+          "¿A quién le tocaba una consola?"
+        ],
+        "pt-BR": [
+          "O rastro da bola",
+          "Por dentro do Lite",
+          "O que vem no kit",
+          "Um chip e quatro cores",
+          "Uma noite de solda",
+          "Depois da feira em Zurique",
+          "Dez placas para o Tindie",
+          "Uma semana na PyWeek",
+          "O apelido na PyWeek",
+          "O criador em Zurique",
+          "À procura do botão de tiro",
+          "A primeira maçã de Snake",
+          "Como o sapo atravessa",
+          "Botões e intervalos entre quadros",
+          "A encomenda de placas laranja",
+          "Quem tinha direito a um console?"
+        ],
+        "fr": [
+          "La trace de la balle",
+          "À l’intérieur du Lite",
+          "Contenu du kit",
+          "Une puce et quatre couleurs",
+          "Une soirée de soudure",
+          "Après la foire de Zurich",
+          "Dix cartes pour Tindie",
+          "Une semaine à la PyWeek",
+          "Le pseudonyme de PyWeek",
+          "Le créateur à Zurich",
+          "À la recherche du bouton de tir",
+          "La première pomme de Snake",
+          "La traversée de la grenouille",
+          "Boutons et rythme d’affichage",
+          "La commande des cartes orange",
+          "À qui destinait-on le badge ?"
+        ],
+        "de": [
+          "Die Spur des Gummiballs",
+          "Das Innenleben des Lite",
+          "Inhalt des Bausatzes",
+          "Ein Chip und vier Farben",
+          "Ein Abend am Lötkolben",
+          "Nach der Zürcher Messe",
+          "Zehn Platinen für Tindie",
+          "Eine Woche bei PyWeek",
+          "Der Name bei PyWeek",
+          "Der Entwickler in Zürich",
+          "Auf der Suche nach der Feuertaste",
+          "Der erste Apfel in Snake",
+          "Mit Frog über die Straße",
+          "Tasten und Bildfolge",
+          "Auftrag für orange Platinen",
+          "Für wen war die Konsole gedacht?"
+        ],
+        "ja": [
+          "ボールの軌跡",
+          "Liteの構造",
+          "キットの中身",
+          "チップ1個と4色",
+          "はんだ付けの晩",
+          "チューリヒの工作イベントの後",
+          "Tindie向けの10枚",
+          "PyWeekの1週間",
+          "PyWeekでの名前",
+          "チューリヒの開発者",
+          "発射ボタンを探す参加者",
+          "ヘビの最初のリンゴ",
+          "カエルの横断",
+          "ボタンと描画間隔",
+          "オレンジの基板の注文",
+          "配布の対象"
+        ],
+        "zh-CN": [
+          "小球的轨迹",
+          "Lite的构造",
+          "套件包含什么",
+          "一块芯片和四种颜色",
+          "焊接的一晚",
+          "苏黎世创客展之后",
+          "Tindie上的十块板",
+          "参加PyWeek的一周",
+          "PyWeek上的网名",
+          "苏黎世的设计者",
+          "玩家在找射击键",
+          "小蛇的第一个苹果",
+          "青蛙怎么过马路",
+          "按键与帧间隔",
+          "橙色电路板的订单",
+          "哪些人可以领到"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          2,
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5,
+              6,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One chip for fingers and lights",
+              "paragraphs": [
+                "In Zürich, Radomir Dopieralski wanted beginners to be able to plug a board into a computer and start making games in Python. In July 2017 he found a way to make the hardware cheaper and easier to solder. On the PewPew Lite one chip could read six buttons and run the display. He gave up control over the brightness of individual dots. Each could show red, green or yellow, or stay dark.",
+                "The board pictured here needed another one underneath, an Adafruit Feather. Add a battery and the parts could come to $40. After a maker fair in Zürich, Dopieralski reported what people had told him about the kit. It was a nuisance having to order the parts from several places. In May 2018 he offered ten of his latest boards on Tindie with the display already soldered on."
+              ]
+            },
+            "ru": {
+              "heading": "Одна микросхема на кнопки и свет",
+              "paragraphs": [
+                "Радомиру Доперальскому из Цюриха хотелось, чтобы новичок мог подключить плату к компьютеру и тут же начать сочинять игры на Python. В июле 2017 года он нашёл способ удешевить плату и упростить пайку. В PewPew Lite за экран и опрос шести кнопок отвечала одна микросхема. Пришлось пожертвовать регулировкой яркости отдельных точек. Каждая могла гореть красным, зелёным или жёлтым либо оставаться тёмной.",
+                "Под платой на иллюстрации нужна была ещё одна, Adafruit Feather. С аккумулятором комплект мог обойтись в 40 долларов. После ярмарки самодельщиков в Цюрихе Доперальский рассказал, на что жаловались посетители. Детали приходилось заказывать в разных местах. В мае 2018 года он выставил на Tindie десять новых плат с уже припаянной матрицей."
+              ]
+            },
+            "es": {
+              "heading": "Un chip para botones y luces",
+              "paragraphs": [
+                "En Zúrich, Radomir Dopieralski quería que un principiante pudiera conectar una placa al ordenador y empezar a hacer juegos en Python. En julio de 2017 dio con una forma de abaratar la placa y hacerla más fácil de soldar. En la PewPew Lite, un mismo chip leía los seis botones y controlaba la pantalla. A cambio, ya no se podía ajustar el brillo de cada punto por separado. Podía encenderse en rojo, verde o amarillo, o quedarse apagado.",
+                "Debajo de la placa de la ilustración hacía falta otra, una Adafruit Feather. Con la batería, las piezas podían salir por 40 dólares. Tras una feria de aficionados a la electrónica en Zúrich, Dopieralski contó qué les molestaba a los visitantes. Tenían que pedir las piezas en varias tiendas. En mayo de 2018 puso a la venta en Tindie diez placas de la nueva versión con la pantalla ya soldada."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um chip para os botões e as luzes",
+              "paragraphs": [
+                "Em Zurique, Radomir Dopieralski queria que um iniciante pudesse ligar uma placa ao computador e já começar a criar jogos em Python. Em julho de 2017, encontrou um jeito de baratear a placa e facilitar a soldagem. No PewPew Lite, um único chip lia os seis botões e controlava a tela. Em troca, perdeu-se o ajuste individual de brilho dos pontos. Cada um podia acender em vermelho, verde ou amarelo, ou ficar apagado.",
+                "Debaixo da placa da ilustração era preciso encaixar outra, uma Adafruit Feather. Com a bateria, as peças podiam chegar a 40 dólares. Depois de uma feira de inventores em Zurique, Dopieralski contou do que as pessoas reclamavam. Era uma trabalheira encomendar as peças em lugares diferentes. Em maio de 2018, ele pôs à venda no Tindie dez placas da versão nova com a tela já soldada."
+              ]
+            },
+            "fr": {
+              "heading": "Une puce pour les touches et les lumières",
+              "paragraphs": [
+                "À Zurich, Radomir Dopieralski voulait que les débutants puissent brancher une carte sur un ordinateur et aussitôt se mettre à créer des jeux en Python. En juillet 2017, il trouva un moyen de réduire le coût de la carte et de faciliter les soudures. Sur le PewPew Lite, une seule puce lisait les six boutons et pilotait l’affichage. En contrepartie, impossible de régler la luminosité des points séparément. Chacun pouvait s’allumer en rouge, en vert ou en jaune, ou rester éteint.",
+                "Sous la carte représentée ici, il fallait en placer une autre, une Adafruit Feather. Avec la batterie, le tout pouvait revenir à 40 dollars. Après une foire de bricoleurs à Zurich, Dopieralski raconta ce qui gênait les visiteurs. Il fallait commander les pièces à droite et à gauche. En mai 2018, il mit en vente sur Tindie dix exemplaires de sa dernière carte avec l’afficheur déjà soudé."
+              ]
+            },
+            "de": {
+              "heading": "Ein Chip für Tasten und Lichter",
+              "paragraphs": [
+                "Radomir Dopieralski aus Zürich wollte, dass Anfänger eine Platine am Computer anschließen und gleich ihr erstes Spiel in Python schreiben können. Im Juli 2017 fand er eine Lösung, die weniger kostete und leichter zu löten war. Beim PewPew Lite übernahm ein einziger Chip die Abfrage der sechs Tasten und die Ansteuerung der Anzeige. Dafür entfiel die Helligkeitsregelung für einzelne Punkte. Jeder konnte rot, grün oder gelb leuchten oder dunkel bleiben.",
+                "Die abgebildete Platine brauchte darunter noch eine zweite, einen Adafruit Feather. Mit Akku konnten die Teile bis zu 40 Dollar kosten. Nach einer Maker-Messe in Zürich berichtete Dopieralski, was die Besucher am Bausatz störte. Sie mussten sich die Teile bei verschiedenen Händlern zusammensuchen. Im Mai 2018 bot er auf Tindie zehn Platinen der neuen Version mit bereits aufgelöteter Anzeige an."
+              ]
+            },
+            "ja": {
+              "heading": "ボタンと光をひとつのチップで",
+              "paragraphs": [
+                "チューリヒのラドミル・ドピエラルスキは、初心者がパソコンに基板をつないですぐにPythonでゲームを作れるようにしたかった。2017年7月、部品代を抑え、はんだ付けも楽にする方法を見つけた。PewPew Liteでは6個のボタンの読み取りと画面の制御をひとつのチップに任せた。その代わりに点ごとの明るさの調節はあきらめた。各点は赤、緑、黄に光るか、消えているかの4通りだ。",
+                "図の基板の下には、もう1枚、Adafruit Featherという基板が要る。電池も入れると部品代は高くて40ドルほど。チューリヒの工作イベントの後、ドピエラルスキは来場者の不満を紹介した。何か所にも分けて部品を注文するのが面倒だったのだ。2018年5月には表示器をはんだ付けした新版の基板を10枚、Tindieで売りに出した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一块芯片管按键和灯",
+              "paragraphs": [
+                "在苏黎世，拉多米尔·多佩拉尔斯基希望初学者把电路板接到电脑上，就能动手用Python做游戏。2017年7月，他找到了一个既省钱又容易焊接的办法。PewPew Lite只用一块芯片就能读取六个按键、控制显示屏。代价是没法单独调节每个点的亮度。每个点可以亮红灯、绿灯、黄灯，或者保持熄灭。",
+                "图中这块电路板下面还得接一块Adafruit Feather。算上电池，全套零件最高要花40美元。参加完苏黎世的创客展，多佩拉尔斯基说起了参观者的抱怨。为了凑齐零件，得分好几家店下单。2018年5月，他在Tindie上架了十块新版电路板，显示屏都已焊好。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              8,
+              9,
+              10
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Which button fires?",
+              "paragraphs": [
+                "In October 2017 Dopieralski entered a week-long game contest under the name sheep. He wrote an emulator so people could try his PewPew game on a computer. By Wednesday a dot could explore a scrolling map and shoot at other dots. When he tried it on real hardware, he ran out of memory.",
+                "He had it working the next day. On Sunday he turned in what he had. The monsters could follow you, but the next level was still out of reach. Eleven people rated the game. One player could tell which dot was a monster and which was the hero right away, yet never worked out how to fire."
+              ]
+            },
+            "ru": {
+              "heading": "Чем стрелять?",
+              "paragraphs": [
+                "В октябре 2017 года под именем sheep Доперальский записался на недельный конкурс игр. Чтобы участники могли попробовать его игру для PewPew на компьютере, он написал эмулятор. К среде точка уже бегала по прокручивающейся карте и стреляла в другие точки. Попробовал запустить на настоящем устройстве, а памяти не хватило.",
+                "На следующий день игра заработала и там. В воскресенье Доперальский сдал что успел. Чудовища уже умели преследовать игрока, а на следующий уровень было не попасть. Игру оценили одиннадцать человек. Один из них сразу разобрался, какая точка герой, а какая чудовище, зато так и не понял, как выстрелить."
+              ]
+            },
+            "es": {
+              "heading": "¿Con qué botón se dispara?",
+              "paragraphs": [
+                "En octubre de 2017 Dopieralski se inscribió con el nombre de sheep en un concurso de una semana de duración. Escribió un emulador para que los demás pudieran probar su juego de PewPew en el ordenador. El miércoles ya tenía un punto que recorría un mapa en movimiento y disparaba contra otros puntos. Cuando lo probó en la consola, se quedó sin memoria.",
+                "Al día siguiente ya funcionaba allí también. El domingo entregó lo que tenía. Los monstruos podían perseguirte, aunque aún no se podía pasar al siguiente nivel. Once personas puntuaron el juego. Una de ellas distinguió enseguida al héroe del monstruo, pero no llegó a averiguar cómo disparar."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Qual é o botão de tiro?",
+              "paragraphs": [
+                "Em outubro de 2017, Dopieralski se inscreveu como sheep num concurso de criação de jogos que durava uma semana. Escreveu um emulador para que os outros pudessem experimentar seu jogo de PewPew no computador. Na quarta-feira, um pontinho já percorria um mapa que deslizava pela tela e atirava em outros pontos. Quando ele foi testar no aparelho de verdade, faltou memória.",
+                "No dia seguinte o jogo já rodava no aparelho. No domingo ele entregou o que tinha em mãos. Os monstros já perseguiam o jogador, mas ainda não dava para passar de fase. Onze pessoas avaliaram o jogo. Uma delas soube logo qual ponto era o herói e qual era o monstro, mas não conseguiu descobrir como atirar."
+              ]
+            },
+            "fr": {
+              "heading": "Quel bouton pour tirer ?",
+              "paragraphs": [
+                "En octobre 2017, Dopieralski s’inscrivit sous le nom de sheep à un concours de création de jeux d’une semaine. Il écrivit un émulateur pour que chacun puisse essayer son jeu PewPew sur ordinateur. Le mercredi, un point pouvait déjà parcourir une carte défilante et tirer sur d’autres points. Au premier essai sur l’appareil, la mémoire vint à manquer.",
+                "Le lendemain, le jeu tournait sur la console. Le dimanche, Dopieralski rendit son travail en l’état. Les monstres vous suivaient, mais le niveau suivant restait inaccessible. Onze personnes notèrent le jeu. L’une d’elles distingua d’emblée le héros du monstre, sans jamais trouver comment tirer."
+              ]
+            },
+            "de": {
+              "heading": "Womit schießt man?",
+              "paragraphs": [
+                "Im Oktober 2017 nahm Dopieralski unter dem Namen sheep an einem einwöchigen Spielewettbewerb teil. Er schrieb einen Emulator, damit die anderen sein PewPew-Spiel am Computer ausprobieren konnten. Bis Mittwoch konnte ein Punkt eine mitlaufende Karte erkunden und auf andere Punkte schießen. Beim Versuch auf dem Gerät selbst ging ihm der Speicher aus.",
+                "Am nächsten Tag lief das Spiel auch dort. Am Sonntag reichte er ein, was er hatte. Die Monster konnten den Spieler schon verfolgen, ins nächste Level kam man noch nicht. Elf Leute bewerteten das Spiel. Einer erkannte sofort, welcher Punkt der Held und welcher das Monster war, fand aber nie heraus, wie man schießt."
+              ]
+            },
+            "ja": {
+              "heading": "どのボタンで撃つの？",
+              "paragraphs": [
+                "2017年10月、ドピエラルスキはsheepという名で1週間のゲーム制作コンテストに参加した。PewPew用のゲームをほかの人がパソコンで試せるよう、エミュレーターも書いた。水曜日にはひとつの点がスクロールするマップを歩き、ほかの点を撃てるようになった。実機で試すとメモリーが足りなかった。",
+                "翌日には実機でも動いた。日曜日にそこまでの成果を提出した。怪物は追いかけてくるが、次の面には進めない。11人がゲームを採点した。ある人は、どの点が主人公でどれが怪物かはすぐ分かったのに、最後まで撃ち方が分からなかったという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "按哪个键开火？",
+              "paragraphs": [
+                "2017年10月，多佩拉尔斯基以sheep的名字参加了一场为期一周的游戏开发比赛。为了让大家在电脑上也能玩到他的PewPew游戏，他还写了模拟器。到了星期三，屏幕上的一个点已经能在滚动的地图上四处探索，朝别的点开枪。放到真机上一试，内存不够了。",
+                "第二天，游戏在真机上跑起来了。到星期天，他把手头的成果交了上去。怪物会跟着玩家走，但还没法进入下一关。十一人给游戏打了分。有位玩家一眼就认出了哪个点是主角，哪个是怪物，却始终没弄明白怎么开枪。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A four-step breakfast",
+              "paragraphs": [
+                "Leave the controls alone at the start of Dopieralski’s Snake and the snake eats its first apple in four steps. It picks up speed with each bite. Run off the edge and you come back on the other side. The real danger is your own tail.",
+                "In Frog, let go of the button between hops. A pedestrian occupies one dot, a car takes up two. You can catch your breath on the two rows of grass in the middle. Reach the far bank and the traffic keeps moving. There’s nothing in this version to end the game until something hits you."
+              ]
+            },
+            "ru": {
+              "heading": "Четыре шага до завтрака",
+              "paragraphs": [
+                "Если в начале игры Snake Доперальского не трогать кнопок, на четвёртом шаге змейка съест первое яблоко. С каждым яблоком она ползёт всё быстрее. Ушли за край, вернулись с другой стороны. Опасаться стоит собственного хвоста.",
+                "В Frog между прыжками отпускайте кнопку. Пешеход занимает одну точку, машина две. На двух полосках травы посередине можно перевести дух. Доберётесь до противоположного края, а движение так и будет идти своим чередом. В этой версии игра заканчивается, только когда вас собьют."
+              ]
+            },
+            "es": {
+              "heading": "Cuatro pasos hasta el desayuno",
+              "paragraphs": [
+                "En Snake, de Dopieralski, deja los botones en paz al empezar y la serpiente se comerá la primera manzana en cuatro pasos. Con cada manzana va más deprisa. Si sales por un borde, vuelves por el lado opuesto. El peligro es tu propia cola.",
+                "En Frog, suelta el botón entre saltos. Un peatón ocupa un punto y un coche, dos. En las dos hileras de hierba del centro puedes tomarte un respiro. Llegas a la otra acera y el tráfico sigue su curso. En esta versión la partida solo termina si te atropellan."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quatro passos até o café da manhã",
+              "paragraphs": [
+                "Deixe os botões em paz no início de Snake, de Dopieralski. Em quatro passos a cobra come a primeira maçã. A cada mordida ela fica mais rápida. Se sair pela borda da tela, reaparece do outro lado. O perigo é o próprio rabo.",
+                "Em Frog, solte o botão entre um pulo e outro. Um pedestre ocupa um ponto, um carro ocupa dois. Dá para tomar fôlego nas duas fileiras de grama no meio da tela. Mesmo quando você chega ao outro lado, o trânsito continua. Nessa versão a partida só termina quando alguém atropela você."
+              ]
+            },
+            "fr": {
+              "heading": "Quatre pas avant le petit déjeuner",
+              "paragraphs": [
+                "Au début de Snake, de Dopieralski, ne touchez à rien. Le serpent mange sa première pomme en quatre pas. Chaque pomme lui fait prendre de la vitesse. Sortez d’un côté de l’écran et vous revenez de l’autre. Le vrai danger, c’est votre propre queue.",
+                "Dans Frog, relâchez la touche entre deux bonds. Un piéton occupe un point, une voiture en prend deux. Les deux rangées d’herbe au milieu vous permettent de souffler. Une fois de l’autre côté, vous voyez toujours passer les voitures. Dans cette version, la partie ne s’arrête que si vous vous faites renverser."
+              ]
+            },
+            "de": {
+              "heading": "Vier Schritte bis zum Frühstück",
+              "paragraphs": [
+                "Wer in Dopieralskis Snake anfangs keine Taste drückt, sieht die Schlange nach vier Schritten ihren ersten Apfel verspeisen. Mit jedem Apfel wird sie schneller. Kriecht sie über den Rand, kommt sie auf der anderen Seite wieder herein. Gefährlich ist der eigene Schwanz.",
+                "Lassen Sie in Frog zwischen den Sprüngen die Taste los. Ein Fußgänger braucht einen Punkt, ein Auto zwei. Auf den beiden Grasstreifen in der Mitte können Sie kurz verschnaufen. Auch wenn Sie die andere Seite erreicht haben, rollt der Verkehr weiter. In dieser Fassung endet die Partie erst, wenn Sie jemand erwischt."
+              ]
+            },
+            "ja": {
+              "heading": "朝ごはんまで4歩",
+              "paragraphs": [
+                "ドピエラルスキの『Snake』を始めたら、ボタンを押さずに見ていよう。ヘビは4歩で最初のリンゴを食べる。食べるたびに速くなる。画面からはみ出すと反対側から戻ってくる。怖いのは自分のしっぽだ。",
+                "『Frog』ではひと跳びごとにボタンを離そう。歩行者は1ドット、車は2ドット。真ん中に2列ある草地でひと息つける。向こう岸に着いても車の流れは止まらない。この版では何かにぶつからない限りゲームは終わらない。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "早餐只差四步",
+              "paragraphs": [
+                "多佩拉尔斯基写的《Snake》一开场，先别碰按键。小蛇走四步就会吃到第一个苹果。每吃一个，它就爬得更快。出了屏幕边界，会从另一侧回来。真正得提防的是自己的尾巴。",
+                "玩《Frog》时，每跳一下记得松开按键。行人占一个点，汽车占两个。中间有两行草地，可以歇口气。就算到了对面，路上的车还是照常开。在这个版本里，只有被撞到才会结束游戏。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              15,
+              16
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A badge in Basel",
+              "paragraphs": [
+                "For EuroPython in Basel in July 2019, Dopieralski redesigned a later, self-contained PewPew to hang from a lanyard. He ordered 1,400 boards in the conference colours. The display and buttons were blue, the board orange. Organisers planned to hand one out with each conference or training badge. Want to use the connector at the top? You could snap off the hanger."
+              ]
+            },
+            "ru": {
+              "heading": "Бейдж для Базеля",
+              "paragraphs": [
+                "Для конференции EuroPython, которая проходила в июле 2019 года в Базеле, Доперальский переделал более позднюю самостоятельную приставку PewPew. Теперь её можно было повесить на шею. Он заказал 1400 плат в цветах конференции. Экран и кнопки синие, плата оранжевая. Организаторы собирались выдавать по приставке с бейджем участника конференции или учебных занятий. А если понадобится разъём наверху, ушко для шнурка можно отломить."
+              ]
+            },
+            "es": {
+              "heading": "Una acreditación para Basilea",
+              "paragraphs": [
+                "Para la EuroPython de julio de 2019 en Basilea, Dopieralski adaptó una PewPew posterior y autónoma para colgarla del cuello. Encargó 1400 unidades con los colores del congreso. La pantalla y los botones eran azules y la placa, naranja. Los organizadores pensaban entregar una consola con cada acreditación de congreso o de formación. ¿Necesitabas usar el conector de arriba? Bastaba con partir la pestaña de la cinta."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um crachá na Basileia",
+              "paragraphs": [
+                "Para a EuroPython de julho de 2019, na Basileia, Dopieralski adaptou uma versão posterior do PewPew, que já funcionava por conta própria, para pendurar no pescoço. Encomendou 1.400 unidades nas cores da conferência. A tela e os botões eram azuis e a placa, laranja. Os organizadores planejavam entregar um aparelho com cada crachá de conferência ou treinamento. Precisou do conector de cima? Era só quebrar a lingueta do cordão."
+              ]
+            },
+            "fr": {
+              "heading": "Un badge pour Bâle",
+              "paragraphs": [
+                "Pour la conférence EuroPython de juillet 2019 à Bâle, Dopieralski adapta une version autonome plus récente du PewPew afin de pouvoir la porter en sautoir. Il commanda 1 400 exemplaires aux couleurs de la conférence, écran et boutons bleus sur carte orange. Les organisateurs prévoyaient d’en remettre un avec chaque badge de conférence ou de formation. Besoin du connecteur en haut de la carte ? Il suffisait de casser la patte de fixation."
+              ]
+            },
+            "de": {
+              "heading": "Ein Namensschild für Basel",
+              "paragraphs": [
+                "Für die EuroPython in Basel im Juli 2019 baute Dopieralski eine spätere, eigenständige Version des PewPew zum Umhängen um. Er bestellte 1.400 Stück in den Farben der Konferenz. Anzeige und Tasten waren blau, die Platine orange. Die Veranstalter wollten mit jedem Konferenz- oder Schulungsausweis ein Gerät ausgeben. Wer an die Stiftleiste oben wollte, konnte die Öse abbrechen."
+              ]
+            },
+            "ja": {
+              "heading": "バーゼルで配る名札",
+              "paragraphs": [
+                "2019年7月にバーゼルで開かれたEuroPythonに向け、ドピエラルスキは後発の単体で動くPewPewを首から下げられるように設計し直した。大会の色に合わせ、青い画面とボタンにオレンジ色の基板を組み合わせて1,400台を注文した。主催者は会議や講習の参加証と一緒に1台ずつ渡す予定だった。上端のコネクターが使いたくなったら、ひもを通す部分を折り取ればよかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "巴塞尔的胸牌",
+              "paragraphs": [
+                "2019年7月，欧洲Python大会在巴塞尔举行。多佩拉尔斯基把后来能独立运行的PewPew改成了可以挂在脖子上的样式。他按大会的配色订了1400台，蓝色显示屏和按键配橙色电路板。主办方计划随每张会议证或培训证发一台。要用顶端的接口怎么办？把挂绳的小耳朵掰掉就行了。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "picopad",

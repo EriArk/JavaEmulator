@@ -1,0 +1,192 @@
+{
+  "id": "gamewatch",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://nostoylgia.com/wp-content/uploads/2024/05/Donkey_Kong_II.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Nintendo / Replacementdocs via Nostoylgia",
+      "title": "Game & Watch Multi Screen Donkey Kong II (JR-55) Instruction",
+      "locator": "Cover and pp. 2–13, especially Alarm Set, Points and Operation of Control Buttons",
+      "supports": "Silent alarm in play, batteries, controls, key, four locks, Game A/B, points and viewing angle.",
+      "passages": [
+        "card",
+        "facts",
+        "3.2",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.lombardiabeniculturali.it/scienza-tecnologia/schede-complete/ST140-00093/",
+      "type": "collection",
+      "language": "it",
+      "date": "2011",
+      "by": "Geraldine Testa and Vincenzo Iannone / Museo Nazionale della Scienza e della Tecnologia Leonardo da Vinci",
+      "title": "Donkey Kong II/ Codice JR-55",
+      "locator": "SIRBeC ST140-00093, pp. 5–7, 9–13",
+      "supports": "Measurements, controls, lid illustration, alarm and battery identification, 1983 rear inscription. Photos by Rodolfo Colombo.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.asahi-net.or.jp/~ua4s-njm/gw/gw.html",
+      "type": "collection",
+      "language": "ja",
+      "date": "2007-11-23",
+      "by": "GAME & WATCH MANIAX!",
+      "title": "Lists of GAME ＆ WATCH",
+      "locator": "Multi Screen, entry JR-55. Revision date.",
+      "supports": "Collector chronology identifies 7 March 1983 in Japan.",
+      "passages": [
+        "facts",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://nintendogameandwatch.com/multi-screen/donkey-kong-ii",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "NintendoGameAndWatch.com",
+      "title": "Donkey Kong II (JR-55)",
+      "locator": "Multi Screen, Specifications and photographs",
+      "supports": "Independent catalogue entry for model, date and two modes. Use the manual for difficulty differences.",
+      "passages": [
+        "facts",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.nintendo.co.jp/n10/interview/game_and_watch/vol1/index2.html",
+      "type": "interview",
+      "language": "ja",
+      "date": "2010-04-15",
+      "by": "岩田聡 / 任天堂",
+      "title": "社長が訊く「ゲーム＆ウオッチ」",
+      "locator": "2. 電卓用のチップをそのまま利用, note 6 and 72-segment discussion",
+      "supports": "Ball launch, calculator hardware, four digits and 44 remaining segments.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.nintendo.co.jp/n10/interview/game_and_watch/vol1/index3.html",
+      "type": "interview",
+      "language": "ja",
+      "date": "2010-04-15",
+      "by": "岩田聡 / 任天堂",
+      "title": "社長が訊く「ゲーム＆ウオッチ」",
+      "locator": "3. 麦球を使って試作機を“工作”, prototype exchange",
+      "supports": "Negatives, sawing the acrylic, lamps and size of prototypes. General series practice.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.nintendo.co.jp/n10/interview/game_and_watch/vol1/index.html",
+      "type": "interview",
+      "language": "ja",
+      "date": "2010-04-15",
+      "by": "岩田聡 / 任天堂",
+      "title": "社長が訊く「ゲーム＆ウオッチ」",
+      "locator": "1. 開発者が何でもやる時代, opening introductions and note 1",
+      "supports": "Kano’s art and packaging, Izushi and Yamamoto, Multi Screen history.",
+      "passages": [
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.nintendo.co.jp/n10/interview/game_and_watch/vol1/index5.html",
+      "type": "interview",
+      "language": "ja",
+      "date": "2010-04-15",
+      "by": "岩田聡 / 任天堂",
+      "title": "社長が訊く「ゲーム＆ウオッチ」",
+      "locator": "5. ３０年前の『ボール』を忠実に復刻, notes 21–22 and compact anecdote",
+      "supports": "First Donkey Kong, directional pad trials, Yokoi’s aim and Kano’s surviving half of the compact.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Iwata-Asks-Game-Watch/Iwata-Asks-Game-Watch/1-When-Developers-Did-Everything/1-When-Developers-Did-Everything-222941.html",
+      "type": "interview",
+      "language": "en",
+      "date": null,
+      "by": "Satoru Iwata / Nintendo UK",
+      "title": "Iwata Asks: Game & Watch",
+      "locator": "1. When Developers Did Everything, note 1",
+      "supports": "English title Oil Panic and Japanese release in May 1982.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://gameplay.co/directional-pad-nintendo-video-games-controller-ergonomics/",
+      "type": "secondary",
+      "language": "en",
+      "date": "2020-10-01",
+      "by": "James Parkinson / Gameplay",
+      "title": "Up, Down, Left, Right",
+      "locator": "Transcript, Game & Watch team and prototype discussion",
+      "supports": "Romanised names of the development team and discussion of the compact and pad.",
+      "passages": [
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.worldradiohistory.com/UK/Record-Mirror/80s/83/Record-Mirror-1983-05-07-OCR.pdf#page=5",
+      "type": "primary",
+      "language": "en",
+      "date": "1983-05-07",
+      "by": "W. H. Smith / Record Mirror",
+      "title": "A small price to play.",
+      "locator": "p. 5, upper left and centre",
+      "supports": "Separate UK prices for Donkey Kong Junior and Donkey Kong, with photographs of both. Neither is the JR-55.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.worldradiohistory.com/UK/Number-One/1983/Number-One-1983-07-30-No.13-OCR.pdf#page=10",
+      "type": "primary",
+      "language": "en",
+      "date": "1983-07-30",
+      "by": "Computer Games Limited / Number One",
+      "title": "Game & Watch brings you the continuing adventures of Donkey Kong",
+      "locator": "No. 13, p. 10, British Donkey Kong II advertisement",
+      "supports": "Rebus typography, new two-screen machine, key and lock, clock and bell.",
+      "passages": [
+        "3.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Two collector lists agree on 7 March for JR-55. The Italian museum records 1983 and the UK advertisement proves promotion there by July. No day-specific Nintendo announcement or UK price for II established. Prices quoted are for two clearly labelled other models. The alarm timing and game rules are from the printed English JR-55 instructions, not an emulator test.",
+    "Team memories concern the series and first Donkey Kong. No individual designer is credited here with the sequel. The calculator chip example is specific to Ball. Interview publication day checked against Nintendo’s 社長が訊く リンク集. The oft-repeated train anecdote is hearsay in Iwata’s question and has not been used."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

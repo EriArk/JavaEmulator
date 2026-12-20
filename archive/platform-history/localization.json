@@ -277,7 +277,8 @@
       "DE": "Germany",
       "CZ": "Czechia",
       "BR": "Brazil",
-      "CA": "Canada"
+      "CA": "Canada",
+      "CH": "Switzerland"
     },
     "es": {
       "FI": "Finlandia",
@@ -295,7 +296,8 @@
       "DE": "Alemania",
       "CZ": "Chequia",
       "BR": "Brasil",
-      "CA": "Canadá"
+      "CA": "Canadá",
+      "CH": "Suiza"
     },
     "pt-BR": {
       "FI": "Finlândia",
@@ -313,7 +315,8 @@
       "DE": "Alemanha",
       "CZ": "Tchéquia",
       "BR": "Brasil",
-      "CA": "Canadá"
+      "CA": "Canadá",
+      "CH": "Suíça"
     },
     "ru": {
       "FI": "Финляндия",
@@ -331,7 +334,8 @@
       "DE": "Германия",
       "CZ": "Чехия",
       "BR": "Бразилия",
-      "CA": "Канада"
+      "CA": "Канада",
+      "CH": "Швейцария"
     },
     "fr": {
       "FI": "Finlande",
@@ -349,7 +353,8 @@
       "DE": "Allemagne",
       "CZ": "Tchéquie",
       "BR": "Brésil",
-      "CA": "Canada"
+      "CA": "Canada",
+      "CH": "Suisse"
     },
     "de": {
       "FI": "Finnland",
@@ -367,7 +372,8 @@
       "DE": "Deutschland",
       "CZ": "Tschechien",
       "BR": "Brasilien",
-      "CA": "Kanada"
+      "CA": "Kanada",
+      "CH": "Schweiz"
     },
     "ja": {
       "FI": "フィンランド",
@@ -385,7 +391,8 @@
       "DE": "ドイツ",
       "CZ": "チェコ",
       "BR": "ブラジル",
-      "CA": "カナダ"
+      "CA": "カナダ",
+      "CH": "スイス"
     },
     "zh-CN": {
       "FI": "芬兰",
@@ -403,7 +410,8 @@
       "DE": "德国",
       "CZ": "捷克",
       "BR": "巴西",
-      "CA": "加拿大"
+      "CA": "加拿大",
+      "CH": "瑞士"
     }
   },
   "specValues": {

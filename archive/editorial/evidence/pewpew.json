@@ -1,0 +1,240 @@
+{
+  "id": "pewpew",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://pewpew.readthedocs.io/de/latest/tutorial.html",
+      "type": "manual",
+      "language": "de",
+      "date": null,
+      "by": "PewPew",
+      "title": "Gummiball-Tutorial",
+      "locator": "First program, unbroken diagonal, erasing the previous point and reversing direction",
+      "supports": "The ball starts as a single point. The tutorial deliberately leaves earlier points lit, then erases them and adds a bounce. File code.py.",
+      "passages": [
+        "card"
+      ]
+    },
+    {
+      "url": "https://pewpew.readthedocs.io/en/latest/pewpewlite/hardware.html",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "PewPew",
+      "title": "PewPew Lite FeatherWing",
+      "locator": "Hardware, Specification, Open Development",
+      "supports": "Feather add-on board, 8 × 8 two-colour matrix, four colour states, six buttons, no sound, optional battery, HT16K33.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.tindie.com/products/deshipu/pewpew-lite-featherwing/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Radomir Dopieralski / Tindie",
+      "title": "PewPew Lite FeatherWing",
+      "locator": "Product description, Why did you make it, What makes it special, film note and seller location",
+      "supports": "Maker based in Zürich. Feather is required, battery is optional. Six buttons, CircuitPython via USB, header fit, camera overexposure.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://hackaday.io/project/21578-pewpew-featherwing/log/62471-pewpew-lite",
+      "type": "developer",
+      "language": "en",
+      "date": "2017-07-02",
+      "by": "Radomir Dopieralski / Hackaday.io",
+      "title": "PewPew Lite",
+      "locator": "Opening paragraph and colour limits",
+      "supports": "Combining display and key scan, cheaper part, hand soldering, losing individual brightness.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://hackaday.io/project/21578-pewpew-featherwing/log/65171-final-version-for-the-pewpew-lite",
+      "type": "developer",
+      "language": "en",
+      "date": "2017-08-15",
+      "by": "Radomir Dopieralski / Hackaday.io",
+      "title": "Final version for the PewPew Lite",
+      "locator": "First three paragraphs",
+      "supports": "Board arrival, assembly on the previous evening and second thoughts about selling as a kit.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://hackaday.io/project/21578-pewpew-featherwing/log/69951-sanity-check",
+      "type": "developer",
+      "language": "en",
+      "date": "2017-11-02",
+      "by": "Radomir Dopieralski / Hackaday.io",
+      "title": "Sanity Check",
+      "locator": "Opening through the four prototypes",
+      "supports": "Maker’s reported feedback after Mini Maker Faire Zürich. Up to $40 for all parts and separate orders. Four prototypes, further plans.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://hackaday.io/project/21578-pewpew-featherwing/log/145952-pewpew-lite-version-42",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-05-08",
+      "by": "Radomir Dopieralski / Hackaday.io",
+      "title": "PewPew Lite Version 4.2",
+      "locator": "First two paragraphs",
+      "supports": "Ten assembled after a move, Tindie, already attached display, offset holes and battery wiring.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://pyweek.org/e/pewpew/",
+      "type": "developer",
+      "language": "en",
+      "date": "2017-10",
+      "by": "sheep / PyWeek 24",
+      "title": "PewPew",
+      "locator": "Entry, diary, files and result",
+      "supports": "CircuitPython, desktop emulator for judges, lost memory on real hardware and changes the following day, missing mechanics in submitted entry. Eleven respondents.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://pyweek.org/u/sheep/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "PyWeek",
+      "title": "sheep",
+      "locator": "Profile",
+      "supports": "Identifies the account with deshipu. The Hackaday profile names Radomir.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://hackaday.io/deshipu",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Radomir Dopieralski / Hackaday.io",
+      "title": "deʃhipu’s Profile",
+      "locator": "Heading and author bio",
+      "supports": "Name, project alias and Zürich location.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://pyweek.org/e/pewpew/ratings/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2017-10",
+      "by": "PyWeek 24 participants",
+      "title": "PewPew · feedback",
+      "locator": "Comments on controls, specifically the one about distinguishing a monster",
+      "supports": "One respondent could pick out the player and a monster but could not find the fire button. Separate PC report refers to Z.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pypewpew/game-snake/f7df821143f14353c6ff23cca1fe042e589b4a87/snake.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-03-02",
+      "by": "Radomir Dopieralski / GitHub",
+      "title": "snake.py · f7df821",
+      "locator": "Starting coordinates, tick, modulo, self-collision, apple and speed",
+      "supports": "Snake begins heading right, first food four steps away, wrap on each axis, 4 to 4.2 steps per second after one apple.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pypewpew/game-frog/a676f1ff2a8801eaaa990ab9c9a88f3511d47757/frog.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-03-02",
+      "by": "Radomir Dopieralski / GitHub",
+      "title": "frog.py · a676f1f",
+      "locator": "Sprites, pressing latch, blit, collision and end",
+      "supports": "Cars and pedestrians differ in width. Need to release. Rows 3 and 4 are grass. No check for a win at the top.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://pewpew.readthedocs.io/de/latest/pew.html",
+      "type": "manual",
+      "language": "de",
+      "date": null,
+      "by": "PewPew",
+      "title": "Referenz zur PewPew-Bibliothek",
+      "locator": "pew.keys, pew.tick, Pix and blit",
+      "supports": "Reading the buttons, time in seconds, pixel grid and meaning of the image offsets.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://hackaday.io/project/159733-pewpew-standalone/log/164674-europython-2019",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-06-15",
+      "by": "Radomir Dopieralski / Hackaday.io",
+      "title": "EuroPython 2019",
+      "locator": "Second and third paragraphs on the order from Makerfabs",
+      "supports": "Order size, platform v10.3, blue display and buttons, orange solder mask, breakaway hanger.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://ep2019.europython.eu/events/pewpew-workshops/index.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2019-07",
+      "by": "EuroPython Society",
+      "title": "PewPew Workshops",
+      "locator": "Basel, 8–14 July, ticket eligibility and Free Workshops",
+      "supports": "Intended distribution with training and conference badges, day tickets excluded. Teaching sessions.",
+      "passages": [
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "Country denotes the maker’s documented location at Zürich, also the location of the fair in his 2017 report. No claim is made about board fabrication in Switzerland. CH000013, linked in the earlier card, certifies a 2022 LCD version, not the pictured Lite. Read the German-language Swiss spelling edition of the tutorial and reference, the maker’s English log and French coverage. A search in Polish located a later event, not a Polish launch of the Lite.",
+    "PyWeek records a PewPew and an emulator. The diary does not specify the exact board revision. The game is not Frog or Snake. The ten boards are an individual batch and the 1,400 figure an order for a different, standalone version, neither a sell-through total nor a claim that 1,400 people received kits. The conference organiser’s precise eligibility rule takes precedence over a broader recollection.",
+    "The archive ZIP files matched the signed catalogue hashes, and the two scripts matched the cited GitHub revisions byte for byte. Speed is a requested interval, not a physical stopwatch measurement."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

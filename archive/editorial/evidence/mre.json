@@ -1,0 +1,176 @@
+{
+  "id": "mre",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://zoom.cnews.ru/publication/item/54527",
+      "type": "contemporary review",
+      "language": "ru",
+      "date": "2015-05-19",
+      "by": "Самсон Карапетян / ZOOM.CNews",
+      "title": "Обзор кнопочного телефона Nokia 215 Dual SIM: сбалансированная «звонилка»",
+      "locator": "Внешний вид, «Железо», производительность и автономность, Операционная система и софт",
+      "supports": "Russian Dual SIM review identifies five preloaded Gameloft demos, three 90-second plays per game and price range, feel of keys and centre control, torch tint and a week without recharging.",
+      "passages": [
+        "card",
+        "facts",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://news.microsoft.com/source/2015/01/05/meet-the-new-nokia-215-microsofts-most-affordable-internet-ready-phone/",
+      "type": "primary",
+      "language": "en",
+      "date": "2015-01-05",
+      "by": "Microsoft Devices Group / Microsoft Source",
+      "title": "Meet the new Nokia 215, Microsoft’s most affordable Internet-ready phone",
+      "locator": "Opening, colour and price paragraph, technical specifications and footnote",
+      "supports": "Single and Dual SIM models, $29 estimate before taxes and subsidies, Series 30+, green shell, 2.4-inch QVGA, microSD, Opera Mini, FM radio and torch.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.mediatek.com/zh-cn/press-room/mediatek-announces-global-partnership-to-bring-facebook-to-smart-feature-phones?hs_amp=true",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2011-11-08",
+      "by": "联发科技 / MediaTek",
+      "title": "联发科技与Facebook携手打造更丰富多元的MRE类智能手机平台",
+      "locator": "Opening, paragraphs 2–4 and statements from Spice and Micromax",
+      "supports": "MAUI Runtime Environment expansion, feature phone app downloads and internet access, term smart feature phone, Facebook plans.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://tech.sina.com.cn/t/2011-07-04/11265726943.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2011-07-04",
+      "by": "杨志杰 / 通信产业网 via 新浪科技",
+      "title": "联发科3G后来者居上 剑指海外新兴市场",
+      "locator": "Opening and 剑指海外新兴市场, remarks by 謝清江",
+      "supports": "Early 2011 MRE 1.0, late June announcement of 2.0, C and mobile software strategy. Distinguishes Vogins VRE.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://github.com/UstadMobile/ustadmobile-mre/blob/7d09041d870aa61d25e5cba5c5ffa41d2b24721b/README.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2017-02-07",
+      "by": "UstadMobile",
+      "title": "UstadMobile Mediatek MRE Application",
+      "locator": "README, commit 7d09041d, Quick notes of an MRE app and Development Setup",
+      "supports": "Firsthand notes on Windows simulator versus separate phone build, .vxp executable, input events, drawing and audio, missing vendor materials. Date of pinned revision.",
+      "passages": [
+        "facts",
+        "1.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.techcircle.in/2012/04/19/indiagames-partners-momagic-for-the-development-of-mobile-games",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2012-04-19",
+      "by": "Anand Rai and Aashish Bhinde / Techcircle",
+      "title": "Indiagames Partners VAS Startup MoMagic For Developing Mobile Games",
+      "locator": "Opening paragraphs and catalogue",
+      "supports": "MoMagic in Noida, Indiagames’ MRE titles, swords and cannon as game mechanics.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.mediatek.com/zh-cn/press-room/mediatek-announces-global-partnership-with-mobile-gaming-giant-gameloft?hs_amp=true",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2012-05-11",
+      "by": "联发科技 / MediaTek",
+      "title": "联发科技与手机游戏巨头Gameloft启动全球战略合作",
+      "locator": "MT6255 and 深圳 at end of third paragraph",
+      "supports": "Named game bundle and proposed Shenzhen engineering support for MRE games, development in France, Vietnam and China.",
+      "passages": [
+        "card",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.gameloft.com/newsroom/mediatek-announces-global-partnership-with-mobile-2281",
+      "type": "primary",
+      "language": "en",
+      "date": "2012-05-11",
+      "by": "MediaTek / Gameloft",
+      "title": "MediaTek Announces Global Partnership with Mobile Gaming Giant Gameloft",
+      "locator": "Hsinchu announcement, first two paragraphs",
+      "supports": "English game titles and distinction between Asphalt and three trials, no additional manufacturer charge.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://news.cntv.cn/20120521/107407.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2012-05-21",
+      "by": "赛迪网 / 中国网络电视台",
+      "title": "联发科携手游戏巨头Gameloft推全线平台",
+      "locator": "Report from Shanghai, third paragraph 记者在发布会现场看到",
+      "supports": "Firsthand description of Asphalt 6 and Block Breaker 3 on an MRE MT6255 handset, comparison of motion and clarity.",
+      "passages": [
+        "card",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://news.microsoft.com/source/asia/2015/03/18/nokia-215-comes-to-india-microsofts-most-affordable-internet-ready-phone/",
+      "type": "primary",
+      "language": "en",
+      "date": "2015-03-18",
+      "by": "Microsoft / Source Asia",
+      "title": "Nokia 215 comes to India – Microsoft’s Most Affordable Internet-Ready Phone!",
+      "locator": "Launch in India, first three paragraphs and feature list",
+      "supports": "Nokia 215 Dual SIM, 2,149 rupees and nine local languages for Facebook.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://github.com/gtrxAC/peanut.vxp/blob/0e2f8d0a822ac152650cbfaa99fa25f7e91dbe9f/README.md",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-02-15",
+      "by": "gtrxAC / peanut.vxp",
+      "title": "peanut.vxp",
+      "locator": "README, commit 0e2f8d0a, lines 1–21 and 43–54",
+      "supports": "Game Boy emulator for MRE. Developer’s list names the 215 as working. Softkeys, fast-forward binding, configurable controls and experimental sound. Date of pinned revision.",
+      "passages": [
+        "facts",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Frontal photograph is identified only as Nokia 215. Original 2015 model under Microsoft Mobile, no inference about SIM count of the specimen. The Indian launch and the reviewer’s Russian test concern the Dual SIM variant. Offers and trial lengths can vary. The green light and week of use are observations on one unit, not controlled tests.",
+    "MT6255 was the platform at the 2012 demonstration. No identification of it with the Nokia 215 or claim that same-name games shared binaries. Distinguish the 2012 offer to manufacturers and 2015 retail demos. The developer’s much later compatibility report does not establish commercial availability, a stock feature or universal game support. No new hardware or emulator test."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
