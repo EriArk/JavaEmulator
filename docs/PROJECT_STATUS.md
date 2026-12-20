@@ -19,15 +19,19 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 ## Museum editorial revision (2026-12-20)
 
 [Research log and inventory](../archive/editorial/PROGRESS.md) for #192 and
-#195. The deployed showcase and the app source have different historical
-copy for 21 exhibits. The signed package catalogue matched the live feed
+#195. At intake the deployed showcase and app source differed on
+21 exhibits. The signed package catalogue matched the live feed
 at intake. [Reviewed records](../archive/editorial/review.tsv) track paragraphs
 and references by ID. Android and the website can import the same
 [edition](../tools/archive/museum_edition.py). The private emulator build at
 3653eccc contained six revised records and tour 07. The emulator journey
 through the NEC exhibit and back passed in all eight app languages.
-Short translated source subjects and the first additional Arabic and Hebrew
-web readings followed in source. The full collection and web deployment are pending. See the [checks](../archive/editorial/PROGRESS.md).
+At 25e68a8a the source included 24 rewritten exhibits with 298 reference
+entries and one six-stop tour. The eight app languages and two additional
+website languages (Arabic, Hebrew) share the same paragraph references.
+The [inventory](../archive/editorial/review.tsv) tracks subsequent groups.
+The full collection and web deployment are pending. See the
+[checks](../archive/editorial/PROGRESS.md).
 
 ## Per-game saving and settings navigation (2026-12-19)
 

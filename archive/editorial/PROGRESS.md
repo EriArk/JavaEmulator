@@ -57,3 +57,7 @@ The 6600 trial count comes from Nokia. Its Polish review identifies the two game
 ## 2026-12-20 · 09:37 UTC · A kit, a loan, a clearance sale and two places to look for a game
 
 The French META account checks a shipping invitation against a buyer’s choices and separates the rear lamps in Firebuino from the on-screen signal. For Caanoo the Korean loan conditions and launch sit beside the PC transfer procedure. The Wiz article traces the relocated controls and two incarnations of Boomshine2x. For Gizmondo, compare the company papers with what one buyer found at HMV. The Palm III chapter distinguishes software on the disc from later releases of Space Trader. Ten languages per exhibit in source. The published service is unchanged.
+
+## 2026-12-20 · 09:39 UTC · Progress at 24 exhibits
+
+Across the first 24 exhibits the ledger has 298 reference rows. This counts appearances, including two editions of the same release when the language matters. One route has all six new stops. The ten languages include the two additional web editions. The earlier device-size checks used a smaller collection.

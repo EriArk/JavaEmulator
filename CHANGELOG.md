@@ -24,7 +24,12 @@ Five offline checks passed in the API 30 emulator. At 3653eccc the emulator
 journey reached the NEC sources, returned to the stop and advanced to the
 game prompt in eight languages. All 101 Museum assets matched. The source
 now includes local-language subject lines for references and the first
-Arabic and Hebrew web texts. These checks do not cover the production site.
+Arabic and Hebrew web texts. A second group of work through 25e68a8a
+brings the total to 24 exhibits in ten languages. A Polish handset test
+documents what the trials on the 6600 cost to unlock. The Caanoo article
+traces a week-long loan offer in Korea. Gamebuino follows two players
+who both defend the left edge of the screen. These checks do not cover
+the production site.
 
 ## 2026-12-19 — Save controls from the editor
 
